@@ -40,6 +40,20 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.526", date: "2026-11-28", level: "menor", topic: "vigilancia",
+    title: { es: "La vigilancia vive al final de Central y se pliega", en: "The watch lives at the end of Central and folds" },
+    points: {
+      es: [
+        "La tarjeta «La vigilancia» ya no ocupa el espacio de arriba: vive al final de Central, debajo de tu lista.",
+        "Su ficha se puede plegar con la flecha de su cabecera, y queda como la dejes, desplegada o plegada, hasta que tú la cambies.",
+      ],
+      en: [
+        "The “Watch” card no longer takes the space at the top: it lives at the end of Central, below your list.",
+        "Its card folds with the arrow in its head, and stays as you leave it, open or folded, until you change it.",
+      ],
+    },
+  },
+  {
     version: "1.3.525", date: "2026-11-28", level: "menor", topic: "manual",
     title: { es: "El Asesor responde lo que tu libro dice, y el Manual creció", en: "The Advisor answers what your book says, and the Manual grew" },
     points: {

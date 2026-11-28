@@ -1,4 +1,5 @@
-import { Eye, X } from "lucide-react";
+import { useState } from "react";
+import { ChevronDown, ChevronRight, Eye, X } from "lucide-react";
 import { useFaro } from "./provider";
 import { Hint } from "./hint";
 import { driftCandidates, type AskAlert } from "@/lib/faro/ask2";
@@ -47,6 +48,12 @@ export function vigilKey(c: VigilCandidate): string {
  */
 export function DriftCard() {
   const { session, lang, names, has, commit } = useFaro();
+  /* 1.3.526 (fallo de Oscar): la tarjeta vive al final de Central y
+   * se puede plegar; nace desplegada y queda como la persona la
+   * deje — el pliegue se guarda en el aparato, no en el libro. */
+  const [open, setOpen] = useState(() => {
+    try { return localStorage.getItem("faro-drift-open") !== "0"; } catch { return true; }
+  });
   if (!session || !has("central.drift")) return null;
   const ledger = session.ledger;
   const today = todayIso();
@@ -102,13 +109,24 @@ export function DriftCard() {
     },
     L(lang, "Ingreso anotado", "Income recorded"));
 
+  const toggle = () => {
+    setOpen((v) => {
+      try { localStorage.setItem("faro-drift-open", v ? "0" : "1"); } catch { /* ignore */ }
+      return !v;
+    });
+  };
+
   return (
     <section className="card drift-card" data-anchor="drift-card">
       <div className="drift-head">
         <Eye aria-hidden />
         <h2 className="serif">{L(lang, "La vigilancia", "The watch")}</h2>
         <Hint topic="vigilancia" />
+        <button type="button" className="drift-pill" data-anchor="drift-fold" aria-label={L(lang, open ? "Plegar" : "Desplegar", open ? "Fold" : "Unfold")} onClick={toggle}>
+          {open ? <ChevronDown aria-hidden /> : <ChevronRight aria-hidden />}
+        </button>
       </div>
+      {open ? (
       <div className="drift-rows">
         {drift.map((a) => (
           <div key={a.id} className="drift-row" data-anchor="drift-row">
@@ -129,7 +147,8 @@ export function DriftCard() {
           </div>
         ))}
       </div>
-      {vigilMore > 0 ? <p className="drift-more">{L(lang, `y ${vigilMore} más en la vigilancia de tus programas`, `and ${vigilMore} more in the watch over your schedules`)}</p> : null}
+      ) : null}
+      {open && vigilMore > 0 ? <p className="drift-more">{L(lang, `y ${vigilMore} más en la vigilancia de tus programas`, `and ${vigilMore} more in the watch over your schedules`)}</p> : null}
     </section>
   );
 }

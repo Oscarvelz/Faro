@@ -3698,11 +3698,8 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
       <DueAlertsCard />
       {/* 1.3.425 (Oscar): el cumpleaños, en Central, con su propio acabado. */}
       <BirthdayCards />
-      {/* 1.3.496 (Ola 33): la vigilancia se presenta sola — las
-          candidatas medidas del libro, sin que nadie pregunte. */}
-      <DriftCard />
       {/* 1.3.522: los presupuestos — la tarjeta nace solo si hay al
-          menos un tope fijado, junto a la vigilancia. */}
+          menos un tope fijado. */}
       <BudgetsCard />
       <div className="lenses" data-focus={btnOn ?? cardOn ?? undefined}>
         <div className="lens-wrap">
@@ -4757,6 +4754,13 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
             persona está parada; pintarlo también aquí lo duplicaría. */}
       </section>
       )}
+      {/* 1.3.496 (Ola 33): la vigilancia se presenta sola — las
+          candidatas medidas del libro, sin que nadie pregunte.
+          1.3.526 (fallo de Oscar): vive AL FINAL de Central, debajo
+          de la lista y de su primer ingreso, para que no ocupe el
+          espacio de arriba; su ficha se pliega y queda como la
+          persona la deje. */}
+      <DriftCard />
     </div>
   );
 }

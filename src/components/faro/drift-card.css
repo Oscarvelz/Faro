@@ -5,6 +5,15 @@
 .drift-head { display: flex; align-items: center; gap: 8px; }
 .drift-head svg { width: 18px; height: 18px; color: var(--accent); }
 .drift-head h2 { font-size: 17px; margin: 0; flex: 1; }
+/* 1.3.526: la pastilla del pliegue, la forma sobria de la casa
+ * (la misma de la tarjeta de presupuestos). */
+.drift-pill {
+  width: 26px; height: 26px; padding: 0; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: inherit; background: none; cursor: pointer;
+  border: 1px solid var(--line, rgba(127, 127, 127, 0.35)); border-radius: 999px;
+}
+.drift-pill svg { width: 14px; height: 14px; color: inherit; }
 .drift-rows { display: flex; flex-direction: column; margin-top: 4px; }
 .drift-row {
   display: flex; flex-direction: column; gap: 2px; width: 100%;
