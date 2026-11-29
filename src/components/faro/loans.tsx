@@ -176,8 +176,11 @@ export function LoanForm({ mode, onCancel, onSave, initial, parkKey }: { mode: "
  * inicial, cada abono restando con su fecha, hasta lo que queda hoy.
  * La tarjeta es una sola para prestar y para deber (la ley de la casa),
  * así que Préstamos viste la misma cara con sus nombres. */
-export function LoanCard({ name, rate, leftView, leftLabel, amountView, amountLabel, startIso, aprBps, pays, storyKind, payWord, emptyPays, interestView, payLabel, paying, onPaying, onPay, onPaySplit, prefillInterest, archiveBody, onArchive, hint, extra, onWho }: {
+export function LoanCard({ name, rate, leftView, leftLabel, amountView, amountLabel, startIso, aprBps, pays, storyKind, payWord, emptyPays, interestView, payLabel, paying, onPaying, onPay, onPaySplit, prefillInterest, archiveBody, onArchive, hint, extra, onWho, storyId }: {
   onWho?: () => void;
+  /** 1.3.530: la llave del pliegue de la historia (el id del préstamo) —
+   *  cada tarjeta recuerda si su historia quedó abierta o plegada. */
+  storyId?: string;
   name: string; rate: boolean; leftView: number; leftLabel: string; amountView: number; amountLabel: string; startIso: string; aprBps: number;
   pays: { date: string; view: number }[]; storyKind: "lend" | "borrow"; payWord: string; emptyPays: string; interestView?: number; payLabel: string; paying: boolean; onPaying: (on: boolean) => void;
   /** PREJUDICE PJ-12: both hands are optional — a side whose mode does not reach the
@@ -194,6 +197,12 @@ export function LoanCard({ name, rate, leftView, leftLabel, amountView, amountLa
   const [on, setOn] = useState("");
   const [intAmt, setIntAmt] = useState("");
   const [tallyOpen, setTallyOpen] = useState(false);
+  // 1.3.530 (Oscar): la historia se pliega — arriba del desplegado queda
+  // el último pago con su fecha y su porcentaje; la cola entera vive
+  // detrás del pliegue y queda como la persona la deje (por tarjeta).
+  const storyKey = storyId ? `faro-story-${storyId}` : null;
+  const [storyOpen, setStoryOpen] = useState<boolean>(() => { try { return storyKey ? localStorage.getItem(storyKey) === "1" : false; } catch { return false; } });
+  const toggleStory = () => setStoryOpen((v) => { const next = !v; try { if (storyKey) localStorage.setItem(storyKey, next ? "1" : "0"); } catch { /* ignore */ } return next; });
   const intAuto = useRef(true);
   // Oleada de botones 4 (R7): el abono sigue la misma política — la línea base es la
   // forma recién abierta (vacía, con la fecha de hoy) y Cancelar pregunta solo si cambió.
@@ -221,6 +230,7 @@ export function LoanCard({ name, rate, leftView, leftLabel, amountView, amountLa
     const pct = totalView > 0 ? Math.min(100, Math.max(0, Math.round((Math.round(runPaid) / Math.max(1, Math.round(totalView))) * 100))) : 0;
     return { date: p.date, view: p.view, pct };
   });
+  const lastRow = storyRows.length ? storyRows[storyRows.length - 1] : null;
   const lastPay = counted.length ? counted[counted.length - 1] : null;
   const ageDays = lastPay ? Math.round((Date.parse(`${today}T12:00:00`) - Date.parse(`${lastPay.date}T12:00:00`)) / 86400000) : null;
   const ageNode = ageDays === null ? emptyPays : ageDays <= 0 ? L("hoy", "today")
@@ -254,22 +264,40 @@ export function LoanCard({ name, rate, leftView, leftLabel, amountView, amountLa
           una historia sobre su línea — prestado, cada abono con su
           fecha y cuánto va cobrado, y hoy con su punto abierto. */}
       <div className="loan-facts">
-        <ol className="loan-story">
-          <li className="loan-ev">
-            <span className="loan-ev-main"><small>{amountLabel}</small><strong className="num">{fmt(amountView)}</strong></span>
-            <span className="loan-ev-date">{stampOf(startIso)}</span>
-          </li>
-          {storyRows.map((r, i) => (
-            <li className="loan-ev" key={`${r.date}|${i}`}>
-              <span className="loan-ev-main"><small>{payWord}</small><strong className="num">{fmt(r.view)} <span className="loan-ev-pct">· {storyKind === "lend" ? L(`cobrado el ${r.pct}%`, `${r.pct}% collected`) : L(`pagado el ${r.pct}%`, `${r.pct}% paid`)}</span></strong></span>
-              <span className="loan-ev-date">{stampOf(r.date)}</span>
+        {/* 1.3.530 (Oscar): plegada, la bandeja enseña solo el último pago
+            — su monto, cuánto va cobrado o pagado y su fecha — y la cola
+            entera (lo prestado, cada pago y hoy) vive en el desplegado. */}
+        {counted.length && !storyOpen && lastRow ? (
+          <ol className="loan-story is-folded">
+            <li className="loan-ev">
+              <span className="loan-ev-main"><small>{payWord}</small><strong className="num">{fmt(lastRow.view)} <span className="loan-ev-pct">· {storyKind === "lend" ? L(`cobrado el ${lastRow.pct}%`, `${lastRow.pct}% collected`) : L(`pagado el ${lastRow.pct}%`, `${lastRow.pct}% paid`)}</span></strong></span>
+              <span className="loan-ev-date">{stampOf(lastRow.date)}</span>
             </li>
-          ))}
-          <li className="loan-ev is-now">
-            <span className="loan-ev-main"><small>{L("Hoy", "Today")}</small></span>
-            <span className="loan-ev-date">{lang === "en" ? `${fmt(leftView)} left` : `quedan ${fmt(leftView)}`}</span>
-          </li>
-        </ol>
+          </ol>
+        ) : (
+          <ol className="loan-story">
+            <li className="loan-ev">
+              <span className="loan-ev-main"><small>{amountLabel}</small><strong className="num">{fmt(amountView)}</strong></span>
+              <span className="loan-ev-date">{stampOf(startIso)}</span>
+            </li>
+            {storyRows.map((r, i) => (
+              <li className="loan-ev" key={`${r.date}|${i}`}>
+                <span className="loan-ev-main"><small>{payWord}</small><strong className="num">{fmt(r.view)} <span className="loan-ev-pct">· {storyKind === "lend" ? L(`cobrado el ${r.pct}%`, `${r.pct}% collected`) : L(`pagado el ${r.pct}%`, `${r.pct}% paid`)}</span></strong></span>
+                <span className="loan-ev-date">{stampOf(r.date)}</span>
+              </li>
+            ))}
+            <li className="loan-ev is-now">
+              <span className="loan-ev-main"><small>{L("Hoy", "Today")}</small></span>
+              <span className="loan-ev-date">{lang === "en" ? `${fmt(leftView)} left` : `quedan ${fmt(leftView)}`}</span>
+            </li>
+          </ol>
+        )}
+        {counted.length ? (
+          <button type="button" className="loan-story-fold" data-anchor="loan-story-fold" aria-expanded={storyOpen} onClick={toggleStory}>
+            <span>{storyOpen ? L("Plegar la historia", "Fold the story") : L("Ver la historia", "See the story")}</span>
+            <ChevronDown className={storyOpen ? "size-4 fold-chev is-open" : "size-4 fold-chev"} aria-hidden />
+          </button>
+        ) : null}
         {extra}
         <div className="loan-tray-foot">
           <span className="loan-foot-note">
@@ -537,7 +565,7 @@ export function DueLoans({ libros = false, onWho, facts, between }: { libros?: b
           <LoanCard key={loan.id} name={loan.lender} rate={canInterest && loan.kind === "interest"} leftView={view(f.left, loan.currency)} leftLabel={lang === "en" ? "You owe" : "Debes"}
             amountView={view(loan.amountMinor, loan.currency)} amountLabel={t("cobro.loan.got")} startIso={loan.takenOn} aprBps={canInterest ? loan.aprBps : 0}
             pays={loanPays(ledger, loan.id).map((line) => ({ date: line.bookedOn || `${line.monthKey}-01`, view: view(line.amountMinor, line.currency) }))}
-            storyKind="borrow" payWord={lang === "en" ? "Payment" : "Pago"} emptyPays={lang === "en" ? "no payments" : "sin pagos"} interestView={view(f.interest, loan.currency)}
+            storyKind="borrow" storyId={loan.id} payWord={lang === "en" ? "Payment" : "Pago"} emptyPays={lang === "en" ? "no payments" : "sin pagos"} interestView={view(f.interest, loan.currency)}
             extra={<><p className="cobro-meta loan-book">{t(loan.who === "entity" ? "cobro.loan.who.entity" : "cobro.loan.who.person")} · {t(loan.book === "variable" ? "cobro.loan.book.variable" : "cobro.loan.book.fixed")}{canInterest && f.interest > 0 ? <> · {t("cobro.loan.interest")} <b className="num">{fmt(view(f.interest, loan.currency))}</b></> : null}{loan.dueDay ? <> · {t("cobro.loan.dueday")} <b className="num">{loan.dueDay}</b></> : null}{(() => { if (!has("loans.interest-paid")) return null; const ip = loanInterestPaid(ledger, loan); if (ip <= 0) return null; const yr = new Date().getFullYear(); const ipy = loanInterestPaid(ledger, loan, yr); return <> · {t("cobro.loan.intpaid")} <b className="num">{fmt(view(ip, loan.currency))}</b>{ipy > 0 && ipy < ip ? <> · {t("cobro.loan.intpaid.year")} <b className="num">{fmt(view(ipy, loan.currency))}</b></> : null}</>; })()}</p>{facts ? facts(loan.id, view(f.interest, loan.currency)) : null}</>}
             onWho={onWho ? () => onWho(loan.lender) : undefined}
             payLabel={t("cobro.loan.pay")} paying={payFor === loan.id} onPaying={(on) => setPayFor(on ? loan.id : null)}

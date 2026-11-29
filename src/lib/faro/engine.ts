@@ -44,7 +44,14 @@ export function roleOf(structure: Structure, categoryId: string): string {
  * Es el predicado único de summarize.spend, del insight «Contra el mes
  * anterior», del «Gasto por día» y (vía pointSums) de los puntos. */
 export function isSpendLine(structure: Structure, l: Line): boolean {
-  return (l.kind === "expense-fixed" || l.kind === "expense-variable" || l.kind === "purchase" || l.kind === "subscription") && roleOf(structure, l.categoryId) !== "savings";
+  // ESPACIO LÓGICO T01 (L1-25): una transferencia no es gasto en ninguna lectura.
+  // El criterio de la casa que budgets.ts declara («inactivo, en descanso o
+  // transferencia no cuenta») vivía partido: budgetOf miraba el xfer por su
+  // cuenta y este predicado no, así que una transferencia importada activa
+  // (bankparse la nace expense-variable con xfer) inflaba el gasto del mes de
+  // summarize, el gasto por persona y la descomposición del Asesor, mientras
+  // el presupuesto la excluía: dos cuentas del mismo mes no coincidían.
+  return (l.kind === "expense-fixed" || l.kind === "expense-variable" || l.kind === "purchase" || l.kind === "subscription") && !l.xfer && roleOf(structure, l.categoryId) !== "savings";
 }
 
 export function inView(line: Line, display: Currency, rateE4: number): number {

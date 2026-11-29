@@ -155,6 +155,12 @@ const STOP = new Set(["de", "del", "la", "el", "los", "las", "un", "una", "unos"
    * misma clase de basura que la caza del «añádelos» de Oscar. */
   "le", "les"]);
 const CUR_WORDS = new Set(["dolares", "dollars", "pesos", "cordobas", "usd", "nio", "dolar", "reales"]);
+/* POD 3 · OLEADA DE ENTRADA (2026-11-29): el aproximador («gasté
+ * COMO 25 en el uber», «roughly ninety») nombra la vaguedad del
+ * monto, jamás la cosa: sin esta cerca se asentaba un gasto con
+ * concepto «Como». El aproximador sale del concepto como salen
+ * las palabras de función. */
+const APPROX = new Set(["como", "casi", "about", "around", "roughly", "like", "aprox", "aproximadamente"]);
 /** Los verbos de precio: la cláusula no dice «pagué» — dice lo que la
  *  cosa VALE («vale 150», «costó 40», «salió en 200»): es un gasto cuyo
  *  concepto suele venir de la cláusula anterior. */
@@ -360,6 +366,16 @@ function dateOf(toks: string[], today: string): { date: string; dayTok: number; 
     const t = toks[i];
     const n1 = toks[i + 1] ?? "";
     const n2 = toks[i + 2] ?? "";
+    /* POD 3 · OLEADA DE ENTRADA (2026-11-29): el día de la semana
+     * nombrado («el viernes») no se leía: el hecho caía HOY y el
+     * nombre del día se pegaba a la persona («Coworker viernes»).
+     * El día nombrado es su ocurrencia pasada más reciente (hoy,
+     * si hoy es ese día), y el token queda marcado como tiempo. */
+    if (t in WEEKDAY) {
+      const dow = new Date(`${today}T12:00:00`).getDay();
+      const delta = (dow - WEEKDAY[t] + 7) % 7;
+      return hit(shiftDay(today, -delta), [i]);
+    }
     if (t === "ayer" || t === "yesterday" || t === "anoche") return hit(shiftDay(today, -1), [i]);
     if (t === "anteayer" || t === "antier") return hit(shiftDay(today, -2), [i]);
     if (t === "day" && n1 === "before" && n2 === "yesterday") return hit(shiftDay(today, -2), [i, i + 1, i + 2]);
@@ -863,12 +879,25 @@ function simpleClause(
   places: RelatoPlace[], idx: Map<string, Filing>, lang: Lang,
   pending: Filing | null, foodCat: string, def: Currency = "USD",
 ): ClauseOut {
+  /* POD 3 · OLEADA DE ENTRADA (2026-11-29): el ingreso de un
+   * TERCERO («a mi hijo le pagaron 150 de su trabajo») se asentaba
+   * como ingreso PROPIO con concepto «Hijo» — basura que entra,
+   * basura que el Asesor procesa después. El dinero de otro,
+   * nombrado como de otro (un pariente u otro cercano + el verbo
+   * de pago en tercera persona), no se asienta: la cláusula pasa
+   * sin borrador. «Me pagaron» — el usuario como destino — sigue
+   * entrando por su bigrama de siempre. */
+  if (verb === "ingreso") {
+    const KIN3 = new Set(["hijo", "hija", "hijos", "hijas", "esposo", "esposa", "marido", "mujer", "mama", "papa", "madre", "padre", "hermano", "hermana", "sobrino", "sobrina", "nieto", "nieta", "primo", "prima", "tio", "tia", "amigo", "amiga", "novio", "novia", "jefe", "vecino", "vecina", "son", "daughter", "wife", "husband", "mom", "dad", "mother", "father", "brother", "sister", "friend", "boss"]);
+    const thirdVerb = toks.some((t) => ["pagaron", "depositaron", "dieron", "paid", "gave", "deposited"].includes(t));
+    if (thirdVerb && toks.some((t) => KIN3.has(t))) return { drafts: [] };
+  }
   const spans = amountSpans(toks, dayTok, def);
   if (!spans.length) {
     // Sin monto, pero con la cosa nombrada y ubicada, la pregunta la
     // nombra: «¿de cuánto fue lo de la luz?» clarifica más que un
     // «¿de cuánto fue?» a secas.
-    const words = toks.filter((t, i) => !STOP.has(t) && !isVerbToken(toks, i) && !FRAME.has(t) && !PRECIO.has(t) && !FOOD.has(t) && !CUR_WORDS.has(t));
+    const words = toks.filter((t, i) => !STOP.has(t) && !APPROX.has(t) && !isVerbToken(toks, i) && !FRAME.has(t) && !PRECIO.has(t) && !FOOD.has(t) && !CUR_WORDS.has(t));
     const residual = words.join(" ").trim();
     const filed = residual ? filingFor(residual, clause, idx, foodCat) : null;
     if (filed && filed.concept) {
@@ -931,7 +960,7 @@ function simpleClause(
     const take = (i: number) => {
       if (used.has(i) || claimed.has(i) || (i >= s.start && i < s.end)) return;
       const t = toks[i];
-      if (STOP.has(t) || ALL_VERBS.has(t) || ME_PAGO.has(t) || FRAME.has(t)) return;
+      if (STOP.has(t) || APPROX.has(t) || ALL_VERBS.has(t) || ME_PAGO.has(t) || FRAME.has(t)) return;
       words.push(t);
       claimed.add(i);
     };

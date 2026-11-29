@@ -40,6 +40,27 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.530",
+    date: "2026-11-29",
+    level: "menor",
+    title: { es: "La historia de cada préstamo se pliega", en: "Each loan's story now folds" },
+    topic: "me-deben",
+    points: {
+      es: [
+        "La bandeja de cada tarjeta de préstamo ya no enseña la cola entera de pagos: arriba queda el último pago, con su fecha y cuánto va cobrado o pagado.",
+        "«Ver la historia» despliega la cola entera — lo prestado, cada pago y lo de hoy — y el pliegue queda como lo dejes, en cada tarjeta.",
+        "Vale igual para lo que te deben y para lo que debes.",
+        "El Asesor entiende mejor el tiempo y las cuentas en palabras — «hace quince días», «tres cuartos de lo que gano», la propina de una cuenta — y cuando el libro no guarda algo, lo declara en vez de inventar la cifra.",
+      ],
+      en: [
+        "Each loan card's tray no longer shows the whole queue of payments: on top stays the last payment, with its date and how much is collected or paid so far.",
+        "“See the story” unfolds the whole queue — what was lent, each payment and today — and the fold stays as you leave it, on each card.",
+        "It works the same for what you are owed and for what you owe.",
+        "The Advisor understands time and worded math better — “two weeks ago”, “three quarters of what I earn”, the tip on a check — and when the book does not keep something, it says so instead of inventing the figure.",
+      ],
+    },
+  },
+  {
     version: "1.3.529",
     date: "2026-11-29",
     level: "menor",
