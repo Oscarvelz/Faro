@@ -40,6 +40,20 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.527", date: "2026-11-28", level: "menor", topic: "preguntar-asesor",
+    title: { es: "El saldo de una tarjeta, por su nombre", en: "A card's balance, by its name" },
+    points: {
+      es: [
+        "Preguntar «¿Cuánto debo en la Visa?» ya no responde el total de todo: responde el saldo de esa tarjeta, el que su último corte dice.",
+        "«¿Cuál es el saldo de la Mastercard?» también tiene su respuesta, y nombrar una tarjeta ya no la declara ausente de tu libro.",
+      ],
+      en: [
+        "Asking “How much do I owe on the Visa?” no longer answers the total of everything: it answers that card's balance, the one its latest statement gives.",
+        "“What is the balance on the Mastercard?” has its answer too, and naming a card no longer declares it absent from your book.",
+      ],
+    },
+  },
+  {
     version: "1.3.526", date: "2026-11-28", level: "menor", topic: "vigilancia",
     title: { es: "La vigilancia vive al final de Central y se pliega", en: "The watch lives at the end of Central and folds" },
     points: {

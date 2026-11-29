@@ -10660,6 +10660,37 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
       return { kind: "answer", family: "deudas", verdict: L(c.lang, `En préstamos te quedan ${c.money(totalLeft)} por pagar en total.`, `On loans you have ${c.money(totalLeft)} left to pay in total.`), pieces: loans.slice(0, 5).map((l) => ({ label: nameOf(l), minor: vw(loanState(c.state, l, c.today).left, l.currency) })), note: null, source: ["cobros.debo"], lines: 0 };
     }
   }
+  /* LA TARJETA POR SU NOMBRE (hueco vecino del examen de
+   * conversaciones, registrado en la 1.3.525 y construido en
+   * canon, 2026-11-28): el saldo de una tarjeta preguntado por
+   * su nombre no tenía puerta — «¿cuánto debo en la Visa?»
+   * recibía el total de todas las deudas, «¿cuál es el saldo
+   * de la Visa?» caía en silencio y «¿cuánto le debo a
+   * Mastercard?» declaraba ausente una tarjeta que el libro sí
+   * guarda, porque las ramas de persona la buscaban entre la
+   * gente. La puerta nombra las tarjetas guardadas y no
+   * archivadas: la nombrada responde su propio saldo, de
+   * cardFigures, la fuente de siempre de esta familia; con
+   * varias nombradas, responde cada una; sin corte anotado, lo
+   * declara. Sin nombre no dispara: el total y el listado
+   * siguen donde estaban. */
+  if (/(saldo|balance|debo|debe|deuda|debt|owes?|cuanto|cuanta|how much)/.test(folded)) {
+    const cards = storedCards(c.state).filter((x) => !x.archived);
+    const named = cards.filter((card) => {
+      const f = foldQ(card.name);
+      if (f.length >= 3 && folded.includes(f)) return true;
+      return f.split(/\s+/).some((w) => w.length >= 4 && folded.includes(w) || w.length === 3 && new RegExp(`\\b${w}\\b`).test(folded));
+    });
+    if (named.length) {
+      const parts = named.map((card) => {
+        const f = cardFigures(c.state, card, c.today);
+        if (!f.known) return { card, f, text: L(c.lang, `De «${card.name}» no consta ningún corte todavía: no hay saldo anotado.`, `No statement is recorded yet for "${card.name}": there is no balance on record.`) };
+        if (f.balance <= 0) return { card, f, text: L(c.lang, `«${card.name}» está en cero: no debes nada en ella.`, `"${card.name}" is at zero: you owe nothing on it.`) };
+        return { card, f, text: L(c.lang, `En «${card.name}» debes ${c.money(f.balance)}.`, `On "${card.name}" you owe ${c.money(f.balance)}.`) };
+      });
+      return { kind: "answer", family: "deudas", verdict: parts.map((p) => p.text).join(" "), pieces: parts.map((p) => ({ label: p.card.name, minor: p.f.balance })), note: null, source: ["cobros.debo", "cobros.tarjetas"], lines: 0 };
+    }
+  }
   const owed = peopleOf(c.state, "owed", c.today); // ellos me deben
   const owe = peopleOf(c.state, "owe", c.today);   // yo les debo
   // OLA 20 (el instrumento cazó el disfraz): «no quiero saber cuánto
