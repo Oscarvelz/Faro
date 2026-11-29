@@ -13,7 +13,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createInitial } from "./defaults.ts";
-import { interpretNotice, isCodeNotice, learnNoticeRule, parseNotices, type NoticeItem } from "./notices.ts";
+import { NOTICE_SENDERS, interpretNotice, isCodeNotice, learnNoticeRule, parseNotices, senderAppOf, type NoticeItem } from "./notices.ts";
 import { FEATURES } from "./mode.ts";
 import type { Line } from "./types.ts";
 
@@ -92,6 +92,43 @@ test("388 · la cola del puente se lee con desconfianza", () => {
   assert.deepEqual(ok.map((i) => i.id), ["a"]);
   assert.deepEqual(parseNotices(""), []);
   assert.deepEqual(parseNotices("{broken"), []);
+});
+
+test("528 · PayPal se escucha y el comercio llega limpio", () => {
+  const s = book();
+  const PAYPAL = "com.paypal.android.p2pmobile";
+  assert.ok(NOTICE_SENDERS.some((x) => x.pkg === PAYPAL), "PayPal está en la lista cerrada de remitentes");
+  assert.equal(senderAppOf(PAYPAL), "PayPal");
+  const pp = interpretNotice(item(PAYPAL, "PayPal", "You paid $25.70 at MARATHON with PayPal"), ctx(s));
+  assert.ok(pp);
+  assert.equal(pp.fromApp, "PayPal");
+  assert.equal(pp.concept, "MARATHON", "la billetera nombrada al final no se pega al comercio");
+  // La cola de la tarjeta tras el comercio se corta, en las dos lenguas.
+  const sw = interpretNotice(item(SAMSUNG, "Samsung Wallet", "Pagaste $25.70 en MARATHON con Visa ****1234"), ctx(s));
+  assert.equal(sw?.concept, "MARATHON");
+  const gw = interpretNotice(item(GOOGLE, "Google Wallet", "Pagaste $12.30 en Starbucks con Visa ••••1234"), ctx(s));
+  assert.equal(gw?.concept, "Starbucks");
+  const gw5 = interpretNotice(item(GOOGLE, "Google Wallet", "Payment made: $12.30 at Starbucks using Visa ••••1234"), ctx(s));
+  assert.equal(gw5?.concept, "Starbucks");
+  // El comercio en el título se lee cuando el cuerpo no lo trae;
+  // el verbo que abre el cuerpo («You sent») jamás es el comercio.
+  const gw2 = interpretNotice(item(GOOGLE, "Starbucks", "$12.30 with Visa ••••1234"), ctx(s));
+  assert.equal(gw2?.concept, "Starbucks");
+  const pp3 = interpretNotice(item(PAYPAL, "PayPal", "You sent $25.70 to MARATHON"), ctx(s));
+  assert.ok(pp3);
+  assert.equal(pp3.concept, "", "«You sent» no nace como comercio: el concepto queda en rojo y la mesa decide");
+  assert.ok(pp3.unsure.includes("concept"));
+});
+
+test("528 · la elección se reafirma y el oyente se re-enlaza", () => {
+  const host = read("../../components/faro/widget-host.tsx");
+  assert.match(host, /pushChoice/, "la recogida reafirma la elección de escucha en cada arranque y cada vuelta");
+  assert.match(host, /listenApps\(JSON\.stringify\(\{ on, apps \}\)\)/);
+  const listener = read("../../../android/app/src/main/java/com/oscarvelz/faro/FaroListener.kt");
+  assert.match(listener, /onListenerDisconnected/, "el oyente pide su re-enlace al desenlazarse");
+  assert.match(listener, /requestRebind/, "el re-enlace vive en la cáscara");
+  const main = read("../../../android/app/src/main/java/com/oscarvelz/faro/MainActivity.kt");
+  assert.match(main, /FaroNotices\.rebind\(this\)/, "cada vuelta a la app re-pide el enlace del oyente");
 });
 
 test("388 · los asientos y el tema nacen con la oleada", () => {

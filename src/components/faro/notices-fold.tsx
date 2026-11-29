@@ -97,8 +97,8 @@ export function NoticesFold() {
         {open ? (
           <div className="aj-body">
             <p className="aj-note">{L(lang,
-              "Faro lee los avisos de pago de las apps que elijas aquí — Samsung Wallet, Google Wallet — y redacta un borrador en tu bandeja con el monto y el comercio. Nada se anota sin que lo revises en la mesa.",
-              "Faro reads the payment notices of the apps you choose here — Samsung Wallet, Google Wallet — and drafts an entry in your tray with the amount and the store. Nothing is noted without your review at the table.")}</p>
+              "Faro lee los avisos de pago de las apps que elijas aquí — Samsung Wallet, Google Wallet, PayPal — y redacta un borrador en tu bandeja con el monto y el comercio. Nada se anota sin que lo revises en la mesa.",
+              "Faro reads the payment notices of the apps you choose here — Samsung Wallet, Google Wallet, PayPal — and drafts an entry in your tray with the amount and the store. Nothing is noted without your review at the table.")}</p>
             <p className="aj-note">{L(lang,
               "Los códigos de verificación se ignoran siempre: no se leen, no se guardan, no llegan a la bandeja. Ningún aviso sale de tu teléfono. Si apagas la escucha, deja de escuchar en el acto y lo ya anotado no se toca.",
               "Verification codes are always ignored: never read, never kept, never reaching the tray. No notice ever leaves your phone. If you turn listening off, it stops at once and what is already noted is untouched.")}</p>

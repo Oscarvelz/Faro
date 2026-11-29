@@ -1,6 +1,7 @@
 package com.oscarvelz.faro
 
 import android.app.Notification
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
@@ -34,6 +35,20 @@ import java.util.Locale
  * la página lo lee con noticesState y lo pide con requestNotices.
  */
 class FaroListener : NotificationListenerService() {
+    /** 1.3.528: LA MUERTE SILENCIOSA DEL OYENTE — Android (y el
+     *  gestor de batería de Samsung) desenlaza el servicio de
+     *  escucha tras actualizaciones, reinicios o cierres por
+     *  batería, y el permiso sigue figurando como concedido: la
+     *  hoja dice «Escuchando» y ningún aviso llega jamás. Al
+     *  desenlazarse, el servicio pide su re-enlace en el acto; y
+     *  cada vuelta a la app (MainActivity.onResume) lo vuelve a
+     *  pedir por FaroNotices.rebind. El sistema solo re-enlaza si
+     *  el permiso sigue concedido: pedirlo nunca concede nada. */
+    override fun onListenerDisconnected() {
+        super.onListenerDisconnected()
+        runCatching { requestRebind(ComponentName(this, FaroListener::class.java)) }
+    }
+
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
         runCatching {
             val n = sbn ?: return
@@ -106,6 +121,15 @@ object FaroNotices {
     /** ¿El sistema concedió el acceso a notificaciones a esta app? */
     fun granted(ctx: Context): Boolean =
         NotificationManagerCompat.getEnabledListenerPackages(ctx).contains(ctx.packageName)
+
+    /** 1.3.528: pide al sistema que re-enlace el oyente si quedó
+     *  desenlazado en silencio (ver onListenerDisconnected). Solo
+     *  actúa con el permiso concedido; sin él, no hace nada. */
+    fun rebind(ctx: Context) {
+        runCatching {
+            if (granted(ctx)) NotificationListenerService.requestRebind(ComponentName(ctx, FaroListener::class.java))
+        }
+    }
 
     /** La puerta a la pantalla del sistema que concede el acceso. */
     fun openSettings(ctx: Context) {

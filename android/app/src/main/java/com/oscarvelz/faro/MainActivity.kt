@@ -909,6 +909,11 @@ class MainActivity : Activity() {
      *  recoge la cola siempre; recoger dos veces no duplica (el id del apunte es el de la línea). */
     override fun onResume() {
         super.onResume()
+        // 1.3.528: cada vuelta a la app re-pide el enlace del oyente
+        // de la billetera — si el sistema lo desenlazó en silencio
+        // (actualización, reinicio, batería), el permiso figura
+        // concedido pero ningún aviso llega; rebind lo despierta.
+        FaroNotices.rebind(this)
         if (pageReady) dispatch("dispatchEvent(new Event('faronative-resume'))")
     }
 

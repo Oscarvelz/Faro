@@ -40,10 +40,14 @@ export type NoticeItem = {
   at: string; // ISO — cuándo lo puso la app
 };
 
-/** La gramática de remitentes, como dato: paquete → nombre legible. */
+/** La gramática de remitentes, como dato: paquete → nombre legible.
+ *  1.3.528: PayPal entra en la lista — Oscar lo usa y su app avisa
+ *  de los pagos con su tarjeta (palabra suya, 2026-11-22); sin su
+ *  paquete en la lista cerrada, sus avisos no podían oírse jamás. */
 export const NOTICE_SENDERS: { pkg: string; app: string }[] = [
   { pkg: "com.samsung.android.spay", app: "Samsung Wallet" },
   { pkg: "com.google.android.apps.walletnfcrel", app: "Google Wallet" },
+  { pkg: "com.paypal.android.p2pmobile", app: "PayPal" },
 ];
 
 export function senderAppOf(pkg: string): string {
@@ -216,6 +220,17 @@ function stripStoreCode(name: string): string {
   return name;
 }
 
+/** 1.3.528: la cola de tarjeta tras el comercio — «en MARATHON con
+ *  Visa ****1234», «at Starbucks with Visa ••••1234», «en MARATHON
+ *  with PayPal» — no es parte del nombre: la marca de tarjeta, su
+ *  máscara o la billetera misma cierran el nombre. Sin este corte
+ *  el comercio nacía con la cola entera pegada. */
+const CARD_TAIL = ["visa", "mastercard", "amex", "discover", "paypal", "tarjeta", "card"];
+function isCardTailWord(w: string): boolean {
+  const f = fold(w);
+  return /[*•]/.test(w) || CARD_TAIL.includes(f);
+}
+
 function merchantOf(item: NoticeItem): string {
   const body = `${item.text}`;
   const m = /\b(?:en|at)\s+/i.exec(body);
@@ -229,9 +244,14 @@ function merchantOf(item: NoticeItem): string {
     const stopAt = rest.search(/[,;.·\n]|\b(?:us\$|c\$|\$)\s?\d/i);
     const words = (stopAt >= 0 ? rest.slice(0, stopAt) : rest).trim().split(/\s+/).slice(0, 5);
     const kept: string[] = [];
-    for (const w of words) {
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i];
       const f = fold(w);
       if (MOVE_WORDS.some((mw) => f === mw) || f === "usted" || f === "you") break;
+      // 1.3.528: «con/with/using» seguido de la tarjeta cierra el
+      // nombre, y una palabra de tarjeta o de máscara también.
+      if ((f === "con" || f === "with" || f === "using") && i + 1 < words.length && isCardTailWord(words[i + 1])) break;
+      if (kept.length && isCardTailWord(w)) break;
       kept.push(w);
       if (/^#\d+$/.test(w) || /^\d{3,}(?:-\d+)?$/.test(w) || /^\d+-\d+$/.test(w)) break;
     }
@@ -248,7 +268,28 @@ function merchantOf(item: NoticeItem): string {
   if (amtIdx > 0) {
     const head = stripStoreCode(body.slice(0, amtIdx).replace(/[:·|–-]+$/, "").trim().replace(/\s+/g, " "));
     const letters = head.replace(/[^a-záéíóúüñ]/gi, "").length;
-    if (head.length >= 2 && head.length <= 40 && letters >= 2 && !/\d{3,}/.test(head) && !MOVE_WORDS.some((w) => fold(head).includes(w))) return head;
+    // 1.3.528: la cabeza que abre con el verbo del aviso («You sent
+    // $25.70 to…») no es un comercio: el juez de verbos de la cabeza
+    // lee también las listas de sentido (sent/received…), no solo
+    // MOVE_WORDS — «You sent» nacía como comercio.
+    if (head.length >= 2 && head.length <= 40 && letters >= 2 && !/\d{3,}/.test(head) && ![...MOVE_WORDS, ...IN_WORDS, ...OUT_WORDS].some((w) => fold(head).includes(w))) return head;
+  }
+  // 1.3.528: EL COMERCIO EN EL TÍTULO — hay billeteras cuyo aviso
+  // nombra el comercio arriba y deja el cuerpo en la tarjeta y el
+  // monto («Starbucks» / «$12.30 with Visa ••••1234»): sin esta
+  // lectura el borrador nacía sin comercio. El título sirve solo
+  // si no es el nombre de una app escuchada (ni su alias «Pay»),
+  // ni una tarjeta — marca o máscara — ni un verbo de movimiento:
+  // la tarjeta jamás es el comercio, como ya manda esta función.
+  const t = item.title.trim().replace(/\s+/g, " ");
+  const APP_TITLES = [...NOTICE_SENDERS.map((s) => fold(s.app)), "samsung pay", "google pay"];
+  if (t.length >= 2 && t.length <= 40
+    && !APP_TITLES.includes(fold(t))
+    && !/[*•]/.test(t) && !/\d{3,}/.test(t)
+    && !t.split(/\s+/).some((w) => isCardTailWord(w))
+    && !MOVE_WORDS.some((w) => fold(t).includes(w))) {
+    const name = stripStoreCode(t);
+    if (name.length >= 2) return name;
   }
   return "";
 }

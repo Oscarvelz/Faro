@@ -40,6 +40,22 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.528", date: "2026-11-29", level: "menor", topic: "billetera-notificaciones",
+    title: { es: "La billetera vuelve a oírse, y PayPal entra", en: "The wallet is heard again, and PayPal joins" },
+    points: {
+      es: [
+        "La escucha de avisos se reafirma sola cada vez que abres Faro: si el teléfono había soltado el oyente o la app se reinstaló, tu elección vuelve a la cáscara sin que tengas que abrir Ajustes.",
+        "PayPal ya se puede escuchar, como Samsung Wallet y Google Wallet: sus avisos de pago también redactan su borrador en la bandeja.",
+        "El comercio del borrador llega limpio: «MARATHON», no «MARATHON con Visa ****1234»; y cuando el aviso nombra el comercio en su título, el borrador lo lee de ahí.",
+      ],
+      en: [
+        "Notice listening re-asserts itself every time you open Faro: if the phone had dropped the listener or the app was reinstalled, your choice goes back to the shell without your opening Settings.",
+        "PayPal can now be listened to, like Samsung Wallet and Google Wallet: its payment notices also draft their entry in the tray.",
+        "The draft's store arrives clean: “MARATHON”, not “MARATHON with Visa ****1234”; and when the notice names the store in its title, the draft reads it from there.",
+      ],
+    },
+  },
+  {
     version: "1.3.527", date: "2026-11-28", level: "menor", topic: "preguntar-asesor",
     title: { es: "El saldo de una tarjeta, por su nombre", en: "A card's balance, by its name" },
     points: {

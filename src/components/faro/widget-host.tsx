@@ -39,7 +39,7 @@ import type { LedgerState, WidgetPin } from "@/lib/faro/types";
 import { todayIso } from "@/lib/faro/loans";
 import { buildWidgetSnapshot, parseWidgetPushRecord, widgetHide, WIDGET_HIDE_KEY, WIDGET_LASTPUSH_KEY, type WidgetGo, type WidgetPushRecord } from "@/lib/faro/widget";
 import { hasStorePin, hasWidgetPin, ingestQuick, parseQuickEntries, pinGroups, searchPinCandidates, toggleStorePin, toggleWidgetPin, type PinCandidate, type QuickEntry } from "@/lib/faro/quickadd";
-import { interpretNotices, parseNotices } from "@/lib/faro/notices";
+import { NOTICE_SENDERS, interpretNotices, parseNotices } from "@/lib/faro/notices";
 import { addDrafts } from "@/lib/faro/drafts";
 import { uid } from "@/lib/faro/money";
 import { BrandMark, Glyph } from "./icons";
@@ -319,7 +319,26 @@ export default function WidgetHost() {
   useEffect(() => {
     const n = native();
     if (!n?.peekNotices || !n?.ackNotices || !hasSession) return;
+    // 1.3.528: LA ELECCIÓN SE REAFIRMA EN CADA ARRANQUE Y CADA
+    // VUELTA — antes solo viajaba a la cáscara cuando la hoja de
+    // Ajustes montaba, y una cáscara con sus datos borrados (app
+    // reinstalada, teléfono nuevo con el libro restaurado) quedaba
+    // sorda para siempre mientras la hoja decía «Escuchando»: el
+    // libro manda y su elección se le entrega a la cáscara aquí,
+    // con las mismas llaves que disparan la recogida.
+    const pushChoice = () => {
+      try {
+        if (!n.listenApps) return;
+        const st = sessionLive.current?.ledger.settings;
+        if (!st) return;
+        const on = st.noticesListen === true;
+        const apps = st.noticesApps ?? NOTICE_SENDERS.map((s) => s.pkg);
+        n.listenApps(JSON.stringify({ on, apps }));
+      } catch { /* la próxima vuelta lo intenta de nuevo */ }
+    };
+    pushChoice();
     const drain = () => {
+      pushChoice();
       if (sealedOn()) return;
       try {
         if (!n.peekNotices || !n.ackNotices) return;
