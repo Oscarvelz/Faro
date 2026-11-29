@@ -495,6 +495,13 @@ export type Settings = {
    *  SOLO el selector de Ajustes y la pantalla inicial de elección (cerca en
    *  modos293.test.ts); la lectura canónica es `modeOf` en lib/faro/mode.ts. */
   mode?: "esencial" | "ritmo" | "completo";
+  /** LA PUERTA DE CATEGORÍAS (1.3.529): la persona eligió en la puerta las
+   *  categorías con las que su libro nace. Lo escribe SOLO el continuar de
+   *  esa puerta, en el mismo commit que poda la estructura. Ausente = la
+   *  puerta no ha pasado por este libro (todo libro anterior a la 529, y
+   *  ningún libro que ya existe la ve: la puerta es de nacimiento, no una
+   *  visita). Aditivo: un libro viejo sin el campo funciona igual. */
+  catsBorn?: boolean;
   debtGreenPct: number;
   debtYellowPct: number;
   /** 1.3.422 (Oscar): la guía del libro — el reparto de la regla 50·30·20

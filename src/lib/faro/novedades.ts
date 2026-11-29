@@ -40,6 +40,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.529",
+    date: "2026-11-29",
+    level: "menor",
+    title: { es: "Tu libro nace con tus categorías", en: "Your book is born with your categories" },
+    topic: "estructura",
+    points: {
+      es: [
+        "Al entrar por primera vez, después de elegir el modo, Faro te deja elegir tus categorías: vienen todas encendidas y solo nacen las que dejes así.",
+        "En la misma puerta puedes crear la tuya, con su nombre, su icono y su color, en gastos fijos o variables: nace contigo y suma desde el primer día.",
+        "Si apagas todas, nace el catálogo completo: tu libro nunca nace vacío. Y lo que no elijas hoy se crea cuando quieras en Estructura.",
+      ],
+      en: [
+        "The first time you come in, after choosing your mode, Faro lets you choose your categories: they all start lit and only the lit ones are born.",
+        "On that same door you can create your own, with its name, icon and color, under fixed or variable costs: it is born with you and counts from day one.",
+        "If you turn them all off, the full catalog is born: your book is never born empty. And whatever you skip today can be created whenever you like in Structure.",
+      ],
+    },
+  },
+  {
     version: "1.3.528", date: "2026-11-29", level: "menor", topic: "billetera-notificaciones",
     title: { es: "La billetera vuelve a oírse, y PayPal entra", en: "The wallet is heard again, and PayPal joins" },
     points: {

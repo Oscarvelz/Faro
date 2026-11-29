@@ -457,7 +457,15 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // se encabeza con su propia cerca (shouldAutoRate: la manual jamás) y
   // solo escribe si el valor o la fecha cambian; aterrizaje idempotente.
   "components/faro/provider.tsx|commit|shouldAutoRate|—": ["aterrizaje", 1],
-  "components/faro/provider.tsx|commit|inline|—": ["aterrizaje", 10], // 1.3.367: +1 — el asentamiento de la Bitácora al abrir (settleLogbook en línea, como el del autopay)
+  "components/faro/provider.tsx|commit|inline|—": ["aterrizaje", 11], // 1.3.367: +1 — el asentamiento de la Bitácora al abrir (settleLogbook en línea, como el del autopay) · 1.3.529: +1 — crear la suya en la puerta de categorías comete en línea, anexando la categoría a la estructura viva
+  // 1.3.529: el continuar de la puerta de categorías — poda la estructura
+  // por birthChoiceStructure y escribe catsBorn en el mismo commit: un
+  // aterrizaje (compone el estado entero o no escribe), como todo nacer.
+  "components/faro/provider.tsx|commit|birthChoiceStructure|—": ["aterrizaje", 1],
+  // 1.3.529: crear la suya en la puerta de categorías — la receta se nombra
+  // por su primera llamada con nombre (uid, el id fresco de la categoría);
+  // compone el estado entero anexando la categoría: aterrizaje.
+  "components/faro/provider.tsx|commit|uid|—": ["aterrizaje", 1],
   "components/faro/provider.tsx|commit|ref:recipe|—": ["aterrizaje", 2], // OLA 32: +1 — commitFlushed reenvía la receta del llamante a la puerta llana (su maquinaria, clasificada aquí)
   // 1.3.357 (la lista-plan): la hoja del plan comete sus marcas por
   // aterrizaje — cada receta compone el estado entero o no escribe.

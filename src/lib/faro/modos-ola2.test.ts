@@ -464,9 +464,17 @@ describe("ola2 · cerca estructural: todo componente de cara nombra al sistema d
   // la figura es contenido de la respuesta, y la respuesta no se
   // castiga (ningún modo filtra lo que una respuesta trae); su cara
   // madre, ask-box.tsx, nombra el sistema por sus asientos.
+  // ENMIENDA 1.3.529 (La puerta de categorías): category-gate.tsx entra
+  // en los exentos por una familia nueva — las puertas del nacimiento:
+  // corre ANTES de que el sistema de modos gobierne el libro (es la
+  // puerta que sigue a la elección del modo, encadenada por el
+  // proveedor) y no decide nada de modo: el catálogo que ofrece es el
+  // mismo en los tres modos, y sus escrituras viajan por los commits
+  // del proveedor. Su hermana, mode-gate.tsx, no está aquí porque ella
+  // sí nombra el sistema (importa el tipo Mode de lib/faro/mode).
   const EXEMPT = [
     "bank-figure.tsx", "bank-guides.tsx", "bank-import.tsx", "bank-mark.tsx", "bank-pick.tsx",
-    "bank-settings.tsx", "battery-row.tsx", "book-side.tsx", "card-art.tsx",
+    "bank-settings.tsx", "battery-row.tsx", "book-side.tsx", "card-art.tsx", "category-gate.tsx",
     "color-pick.tsx", "draft-row.tsx", "earnings.tsx", "finish.tsx", "focus-host.tsx", "folios-chips.tsx",
     "icons.tsx", "manual-figure.tsx", "manual-text.tsx", "rewards-real.tsx",
     "sample-mode.tsx", "selection.tsx", "shared-view.tsx", "signature.tsx", "slip-apply.tsx", "stmt-scan.tsx", "sub-presets.tsx",

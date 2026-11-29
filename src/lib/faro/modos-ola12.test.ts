@@ -2309,6 +2309,8 @@ const FORMAS_INLINE: Record<string, [Doctrina, string]> = {
   "components/faro/screens.tsx:savePlan#1": ["campo", "la pieza editada se mapea sobre el catálogo vivo y su línea se sincroniza en el mismo commit. Ola 18 (BR18-1): viaja por la puerta guardada — la pieza que ya no vive aborta sin marco"],
   "components/faro/share-product.tsx:toStore#1": ["anexa", "1.3.362 (§18.1): la cuarta puerta de la hoja del producto compone la pieza de la tienda EN LÍNEA y la anexa al catálogo vivo dentro del commit — la pieza nace con la forma de cualquier pieza a mano de Tiendas y servicios; ninguna línea ni total se toca"],
   "components/faro/drift-card.tsx:bookVigil#1": ["anexa", "1.3.501: «Anotarlo hoy» de la vigilancia — la línea esperada nace como línea NUEVA en el mes en curso dentro del commit (id fresco, la identidad de su línea de origen leída del s vivo: misma serie, concepto, monto y categoría; sin marcas de recurrencia ni de reparto — es un asiento, no un programa)"],
+  "components/faro/provider.tsx:FaroProvider#1": ["campo", "1.3.529: el continuar de la puerta de categorías compone la estructura podada DESDE el s vivo dentro del commit (birthChoiceStructure sobre el vivo) y escribe la marca catsBorn en el mismo commit — puerta y marca son un solo hecho; la elección viaja como dato (los ids apagados)"],
+  "components/faro/provider.tsx:FaroProvider#2": ["anexa", "1.3.529: crear la suya en la puerta de categorías anexa la categoría nueva a la estructura viva dentro del commit, con la forma exacta de la casa (la de Estructura: id c-, nameKey vacío, customName, su grupo fijado por la pestaña) — la creada vive en el libro desde que nace, regla del mecanismo"],
 };
 
 /* ENMIENDA CAPTURA OLA 1: sale «receipt-scan.tsx:save#1» — el save() de

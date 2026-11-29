@@ -11,7 +11,7 @@ import {
 } from "react";
 import { CLOUD_READY, fetchOfficialRate, pullLedger, pushLedger, type RemoteRow } from "@/lib/faro/api";
 import { advicePrints, readStoredGoals, wake, type WakeLog, type WakeResult } from "@/lib/faro/awake";
-import { applyTemplate, createInitial, isLedger, isLedgerDeep, makeNamer, moveNamed, withRemesas, withSeguroDeVida } from "@/lib/faro/defaults";
+import { applyTemplate, birthChoiceStructure, createInitial, isLedger, isLedgerDeep, makeNamer, moveNamed, withRemesas, withSeguroDeVida } from "@/lib/faro/defaults";
 import { announcedAbsent, apartDecision, browserPackStorage, listQuarantine, localWorkVerdict, packLedgerOk, quarantinePack, readQuarantine, storedRevision, tabConflictOutcome, tabVerdict, type QuarantineEntry } from "@/lib/faro/packguard";
 import { applyDeviceLayer, deviceSectionOf, snapshotDeviceLayer } from "@/lib/faro/devicelayer";
 import { bootPlace, isMainSection, lastMainPlace, readPlace, writePlace } from "@/lib/faro/navplace";
@@ -31,9 +31,10 @@ import { isPureSample, stripSample, withSampleArc } from "@/lib/faro/sample";
 import { dataMode, sampleOn, sealedOn, stageOn, takeSwitchRemount } from "@/lib/faro/samplemode";
 import { featureForGo, featureMinMode, hasFeature, isMode, modeOf, modeReaches, type FeatureId, type Mode } from "@/lib/faro/mode";
 import { ModeGate } from "./mode-gate";
+import { CategoryGate } from "./category-gate";
 import { importToast } from "./bank-dock";
 import { autoBackup, backupBlob, gunzip, listBackups, readBackup, type BackupInfo } from "@/spa/vault";
-import type { Lang, LedgerState, Line, SectionId, TemplateId, ThemeId } from "@/lib/faro/types";
+import type { Category, Lang, LedgerState, Line, SectionId, TemplateId, ThemeId } from "@/lib/faro/types";
 import "@/lib/manual/back";
 import { readY, requestFocus, writeY } from "@/lib/manual/nav";
 import { findTopic } from "@/lib/manual/topics";
@@ -398,6 +399,12 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
   // existe y jamás la ve. Vive aquí, hermana de la puerta del candado: antes de
   // la primera sesión útil, nunca en medio de una.
   const [modeGateOpen, setModeGateOpen] = useState(false);
+  // LA PUERTA DE CATEGORÍAS (1.3.529): la segunda puerta del nacimiento.
+  // La abre SOLO la mano que cierra la del modo (chooseMode/skipModeGate):
+  // nace encadenada a la elección del modo en esta misma sesión, así ningún
+  // libro traído por la nube o restaurado la ve jamás — su candidatura es la
+  // del modo (libro fresco, sin paquete, sin sello) y nada más.
+  const [catsGateOpen, setCatsGateOpen] = useState(false);
   const modeBirthRef = useRef(false);
   const remoteBookRef = useRef(false);
   const modeGateDoneRef = useRef(false);
@@ -1333,10 +1340,34 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
   const chooseMode = useCallback((mode: Mode) => {
     setModeGateOpen(false);
     commit((s) => ({ ...s, settings: { ...s.settings, mode } }), mode);
+    setCatsGateOpen(true); // 1.3.529: tras el modo, la puerta de categorías
   }, [commit]);
   const skipModeGate = useCallback(() => {
     setModeGateOpen(false);
     commit((s) => ({ ...s, settings: { ...s.settings, mode: "esencial" as Mode } }), "esencial");
+    setCatsGateOpen(true); // 1.3.529: saltar el modo no salta las categorías
+  }, [commit]);
+  // LA PUERTA DE CATEGORÍAS (1.3.529): sus tres manos. El continuar poda la
+  // estructura con la elección y escribe catsBorn en el MISMO commit — la
+  // puerta y su marca son un solo hecho, deshacible como cualquier otro.
+  // Crear escribe en el acto (la creada ya vive en el libro, regla del
+  // mecanismo) con la forma exacta de la casa (la de Estructura). El idioma
+  // de las pastillas sigue el rito de Ajustes: espejo faro-lang y commit.
+  const continueCatsGate = useCallback((offIds: string[]) => {
+    setCatsGateOpen(false);
+    commit((s) => ({ ...s, settings: { ...s.settings, catsBorn: true }, structure: birthChoiceStructure(s.structure, offIds) }), "cats");
+  }, [commit]);
+  const createCatsGate = useCallback((name: string, icon: string, color: string, group: "fixed" | "variable") => {
+    commit((s) => {
+      const id = `c-${uid().slice(0, 8)}`;
+      const order = s.structure.categories.filter((c) => c.group === group).length;
+      const cat: Category = { id, nameKey: "", customName: name, icon, hidden: false, order, group, role: "", subs: [], color };
+      return { ...s, structure: { ...s.structure, categories: [...s.structure.categories, cat] } };
+    }, name);
+  }, [commit]);
+  const catsGateLang = useCallback((next: Lang) => {
+    try { localStorage.setItem("faro-lang", next); } catch { /* el commit manda */ }
+    commit((s) => ({ ...s, settings: { ...s.settings, lang: next } }), next);
   }, [commit]);
   // La resolución de la pantalla inicial: espera a que la primera sincronía
   // asiente (syncNow se autoprotege de la concurrencia; el bucle solo observa).
@@ -2268,6 +2299,12 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
           nace; al salir del escenario, la puerta aparece para el libro real. */}
       {modeGateOpen && session && !stageOn() && session.ledger.settings.mode === undefined ? (
         <ModeGate lang={session.ledger.settings.lang} onChoose={chooseMode} onSkip={skipModeGate} />
+      ) : null}
+      {/* LA PUERTA DE CATEGORÍAS (1.3.529): se monta solo cuando la cadena
+          del nacimiento la abrió (tras elegir o saltar el modo) y el libro
+          aún no lleva su marca; un libro sellado jamás la ve. */}
+      {catsGateOpen && session && !stageOn() && !session.ledger.settings.catsBorn ? (
+        <CategoryGate lang={session.ledger.settings.lang} structure={session.ledger.structure} onLang={catsGateLang} onCreate={createCatsGate} onContinue={continueCatsGate} />
       ) : null}
     </Ctx.Provider>
   );

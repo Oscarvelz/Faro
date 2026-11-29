@@ -258,6 +258,41 @@ export function restoreDefaultCategories(state: LedgerState, group?: Category["g
   return { ...state, structure: { ...state.structure, categories: next } };
 }
 
+/**
+ * LA PUERTA DE CATEGORÍAS (1.3.529 — el mecanismo de elección al entrar,
+ * copiado entero por regla de Oscar de la puerta de Lukas, con el catálogo
+ * y la forma de Faro): la persona entra a un libro recién nacido, apaga las
+ * categorías del catálogo que no va a usar y crea las suyas; al continuar,
+ * el libro se queda SOLO con las encendidas más las creadas. Las reglas,
+ * leídas del mecanismo: (1) todas vienen encendidas — apagar es la decisión;
+ * (2) las creadas a mano durante la puerta ya viven en el libro y NUNCA se
+ * podan (no son del catálogo: ningún id suyo está en defaultStructure);
+ * (3) si apaga TODAS las del catálogo, nace el catálogo completo — vacío no
+ * significa vacío. La poda es una cirugía de estructura como cualquier otra
+ * de esta casa: no toca líneas, ni compras, ni el catálogo de tiendas.
+ */
+export function birthChoiceStructure(structure: Structure, offIds: readonly string[]): Structure {
+  const defaults = defaultStructure().categories;
+  const defIds = new Set(defaults.map((c) => c.id));
+  const off = new Set(offIds.filter((id) => defIds.has(id)));
+  if (off.size === 0) return structure;
+  const on = defaults.filter((c) => !off.has(c.id)).length;
+  if (on === 0) return structure; // todas apagadas: nace el catálogo completo
+  return { ...structure, categories: structure.categories.filter((c) => !off.has(c.id)) };
+}
+
+/** El número del botón de la puerta: cuántas categorías nacerán si la
+ *  persona continúa ahora — las encendidas del catálogo (o el catálogo
+ *  entero si apagó todas) más las que creó en la puerta. */
+export function birthChoiceCount(structure: Structure, offIds: readonly string[]): number {
+  const defaults = defaultStructure().categories;
+  const defIds = new Set(defaults.map((c) => c.id));
+  const off = new Set(offIds.filter((id) => defIds.has(id)));
+  const created = structure.categories.filter((c) => !defIds.has(c.id)).length;
+  const on = defaults.filter((c) => !off.has(c.id)).length;
+  return (on === 0 ? defaults.length : on) + created;
+}
+
 /** 1.3.86: Remesas (fixed and variable) added once to ledgers made before it existed. The "remesas" seed flag keeps a deleted one deleted. */
 export function withRemesas(state: LedgerState): { ledger: LedgerState; added: boolean } {
   const seeds = state.settings.seeds ?? [];
