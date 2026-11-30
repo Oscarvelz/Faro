@@ -18,6 +18,7 @@ import { useFaroRoot } from "./provider";
 import { FoldEndArrow } from "./fold-end";
 import { useFaroUser } from "@/spa/gates";
 import { readPending, wasAsked } from "@/lib/faro/lockoffer";
+import { recordSettingVisit } from "@/lib/faro/setting-visits";
 import { browserPackStorage } from "@/lib/faro/packguard";
 import { screenPatch } from "@/lib/manual/places";
 import { dataMode, enterStage, exitStage, stageOn } from "@/lib/faro/samplemode";
@@ -165,6 +166,21 @@ export function PresentacionesCard() {
     return () => window.removeEventListener("focus", onFocus);
   }, []);
 
+  // 1.3.534: la puerta del ajuste a la mano puede pedir esta tarjeta
+  // abierta desde la fila de la ficha: se abre y se desliza hasta ella.
+  useEffect(() => {
+    const onDoor = () => {
+      setOpen(true);
+      window.setTimeout(() => {
+        document.querySelector('[data-anchor="aj-presentaciones"]')?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }, 90);
+    };
+    window.addEventListener("faro:open-presentaciones", onDoor);
+    return () => window.removeEventListener("faro:open-presentaciones", onDoor);
+  }, []);
+
+  const togglePres = () => { if (!open) recordSettingVisit("presentaciones"); setOpen(!open); };
+
   const play = (mod: Module, resume: boolean) => {
     if (stageOn()) return; // dentro de una presentación no se lanza otra
     // El módulo se camina SIEMPRE en la vista del modo de la persona: las
@@ -237,8 +253,8 @@ export function PresentacionesCard() {
      * demás (veredicto telefónico de Oscar sobre la 1.3.277; arreglo 1.3.278). */
     <section className="card manual-card aj-card" data-anchor="aj-presentaciones">
       <div role="button" tabIndex={0} className="manual-row fold-btn aj-row" aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}
-        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen((o) => !o); } }}>
+        onClick={togglePres}
+        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); togglePres(); } }}>
         <Presentation aria-hidden />
         <span className="manual-row-text">
           <div className="fold-title aj-title"><h2 className="serif">{L(lang, "Presentaciones", "Presentations")}</h2></div>

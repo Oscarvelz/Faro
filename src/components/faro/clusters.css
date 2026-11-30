@@ -20,7 +20,16 @@
 /* La fichita Plegar/Desplegar (1.3.531): arriba de «La app», a la derecha,
    en el tinte sutil de la casa. Su anuncio de la primera vez es un anillo
    que respira dos veces y se apaga — sutil, como se pidió. */
-.clusters-chip-row { display: flex; justify-content: flex-end; margin-bottom: -2px; }
+.clusters-chip-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: -2px; }
+/* 1.3.534 · La puerta del ajuste a la mano: sobria (la tinte de la fila
+   es de la ficha Plegar, por la refinación de la 522b), con su icono en
+   el acento; letras de 12.5px, a la par de la ficha, sin estirarse. */
+.setting-door { display: inline-flex; align-items: center; gap: 6px; min-width: 0; padding: 6px 11px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  font: 600 12.5px/1.25 inherit; cursor: pointer; }
+.setting-door svg { width: 14px; height: 14px; flex: none; color: var(--accent); }
+.setting-door span { min-width: 0; }
+html[data-theme="cyberpunk"] .setting-door { border-radius: 2px; clip-path: var(--cp-cut-sm); }
 .clusters-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 999px; }
 .clusters-chip svg { width: 15px; height: 15px; }
 .clusters-chip.is-new { animation: chip-announce 1.6s ease-in-out 2; }

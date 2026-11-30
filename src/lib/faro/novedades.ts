@@ -48,6 +48,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.534",
+    date: "2026-11-29",
+    level: "grande",
+    title: { es: "Tu ajuste de siempre, a un toque", en: "Your go-to setting, one tap away" },
+    topic: "novedades",
+    points: {
+      es: [
+        "Arriba de los grupos de Ajustes, junto a la ficha de Plegar, vive ahora una puerta con tu ajuste a la mano: un toque abre su grupo y su pliegue y te desliza hasta él.",
+        "Al principio sugiere por dónde empezar; con el uso ofrece tu último ajuste, y cuando un pliegue se abre cinco veces o más y más que ningún otro, la puerta lo nombra tu ajuste frecuente.",
+        "El conteo vive solo en tu teléfono y se borra con su estado: nada sale de tu aparato.",
+      ],
+      en: [
+        "Above the Settings groups, beside the Fold chip, there is now a door with your setting at hand: one tap opens its group and its fold and slides you to it.",
+        "At first it suggests where to start; with use it offers your last setting, and when a fold has been opened five times or more and more than any other, the door names it your go-to setting.",
+        "The count lives only on your phone and is erased with its state: nothing leaves your device.",
+      ],
+    },
+  },
+  {
     version: "1.3.533",
     date: "2026-11-29",
     level: "grande",

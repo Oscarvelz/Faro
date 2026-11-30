@@ -38,7 +38,7 @@ import { AskLearnedManager } from "@/components/faro/ask-learned";
 import { WaitlistSection, WishEntry, WishSheet } from "@/components/faro/waitlist";
 import { ProjectionSection } from "@/components/faro/projection";
 import { useMasonry, usePinchZoom } from "@/components/faro/pinch";
-import { RotateCcw, Languages, FolderTree, SlidersHorizontal, Keyboard, Hand, Hourglass, Lock, LockOpen, ShieldCheck, UserRound, ArrowDownLeft, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Check, ChevronDown, ChevronUp, CreditCard, Eraser, Eye, EyeOff, Filter, Gauge, GraduationCap, GripVertical, Image as ImageIcon, Info, Landmark, ListChecks, ClipboardList, Minus, Palette, Pencil, Pin, Plus, Repeat2, Search, Send, Settings as Gear, Smartphone, Sparkles, Trash2, Users, Wallet, X, FoldVertical, UnfoldVertical } from "lucide-react";
+import { RotateCcw, Languages, FolderTree, SlidersHorizontal, Keyboard, Hand, Hourglass, Lock, LockOpen, ShieldCheck, UserRound, ArrowDownLeft, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Check, ChevronDown, ChevronUp, CreditCard, Eraser, Eye, EyeOff, Filter, Gauge, GraduationCap, GripVertical, Image as ImageIcon, Info, Landmark, ListChecks, ClipboardList, Minus, Palette, Pencil, Pin, Plus, Repeat2, Search, Send, Settings as Gear, Smartphone, Sparkles, Trash2, Users, Wallet, X, FoldVertical, UnfoldVertical, Star, History } from "lucide-react";
 import { APK_URL, androidBrowser, inAndroidApp, nativeCanPickContactName, nativePickContactName } from "@/spa/native";
 import { WidgetCard, WIDGET_REFRESH } from "./widget-host";
 import { AccountLocalNote, NameRow, UserButton } from "@/lib/auth/gates";
@@ -68,6 +68,7 @@ import { cadenceLabel, customFreqsFor, freqPresetsOf, nextDueFrom } from "@/lib/
 import { dateFmt } from "@/lib/faro/datefmt";
 import { formatMoney, formatRate, convertMinor, fxRateBroken, parseAmount, payDates, productHref, uid, GUEST_CURRENCIES, guestDef } from "@/lib/faro/money";
 import { cmpVersion, visibleNews } from "@/lib/faro/novedades";
+import { readSettingVisits, recordSettingVisit, settingDoorTarget, subscribeSettingVisits } from "@/lib/faro/setting-visits";
 import { accounts } from "@/lib/faro/bankbook";
 import { insPaid, insTiming, insTotals, monthsSince, syncInsLine } from "@/lib/faro/insurance";
 import { deleteLine, patchLine, patchLineWith, upsertLine } from "@/lib/faro/reducer";
@@ -5981,9 +5982,43 @@ function Cluster({ id, title, hint, children }: { id: string; title: string; hin
  * plegados, su nombre cambia a Desplegar, y viceversa. Se anuncia sutil
  * solo la primera vez que se abren los Ajustes (la marca vive en el
  * aparato: faro.clusters.seen) — un respiro del anillo, nada más. */
-function ClustersChip({ lang }: { lang: string }) {
+/* 1.3.534 · El ajuste a la mano: cada pliegue de Ajustes, con el nombre
+ * que la puerta le da y el grupo que lo aloja. La puerta ofrece solo
+ * pliegues que la vista actual trae: lo que el modo esconde no se
+ * promete (cero promesas falsas). */
+const SETTING_NAMES: Record<string, { es: string; en: string }> = {
+  lang: { es: "Idioma", en: "Language" },
+  modo: { es: "Modo", en: "Mode" },
+  askpresets: { es: "Preguntas a la mano", en: "Questions at hand" },
+  asklearned: { es: "Lo que tu Asesor ha aprendido", en: "What your Advisor has learned" },
+  guest: { es: "Moneda invitada", en: "Guest currency" },
+  theme: { es: "Tema", en: "Theme" },
+  keys: { es: "Atajos de teclado", en: "Keyboard shortcuts" },
+  gestures: { es: "Atajos de Central", en: "Central shortcuts" },
+  acerca: { es: "Acerca de", en: "About" },
+  structure: { es: "Estructura", en: "Structure" },
+  banks: { es: "Bancos y recompensas", en: "Banks and rewards" },
+  rate: { es: "Tasa de cambio", en: "Exchange rate" },
+  presentaciones: { es: "Presentaciones", en: "Presentations" },
+  novedades: { es: "Novedades", en: "What's new" },
+  widget: { es: "Widget", en: "Widget" },
+  backup: { es: "Copias de seguridad", en: "Backups" },
+  account: { es: "Cuenta", en: "Account" },
+  share: { es: "El libro compartido", en: "The shared book" },
+};
+
+const SETTING_CLUSTER: Record<string, string> = {
+  lang: "app", modo: "app", askpresets: "app", asklearned: "app", guest: "app", theme: "app", keys: "app", gestures: "app", acerca: "app",
+  structure: "book", banks: "book", rate: "book",
+  presentaciones: "learn", novedades: "learn",
+  widget: "phone",
+  backup: "data", account: "data", share: "data",
+};
+
+function ClustersChip({ lang, onGoSetting, availableSettings }: { lang: string; onGoSetting: (id: string) => void; availableSettings: ReadonlySet<string> }) {
   const closedMap = useClusters();
   const allClosed = CLUSTER_IDS.every((id) => closedMap[id]);
+  const visits = useSyncExternalStore(subscribeSettingVisits, readSettingVisits);
   const [fresh] = useState<boolean>(() => {
     try {
       if (localStorage.getItem("faro.clusters.seen")) return false;
@@ -5992,8 +6027,19 @@ function ClustersChip({ lang }: { lang: string }) {
     } catch { return false; }
   });
   const flip = () => { for (const id of CLUSTER_IDS) writeCluster(id, !allClosed); };
+  const target = settingDoorTarget(visits, availableSettings);
+  const doorName = SETTING_NAMES[target.id]?.[lang === "en" ? "en" : "es"] ?? target.id;
+  const doorLabel = target.kind === "start"
+    ? (lang === "en" ? `To start: ${doorName}` : `Para empezar: ${doorName}`)
+    : target.kind === "frequent"
+      ? (lang === "en" ? `Your go-to setting: ${doorName}` : `Tu ajuste frecuente: ${doorName}`)
+      : (lang === "en" ? `Last setting: ${doorName}` : `Último ajuste: ${doorName}`);
   return (
     <div className="clusters-chip-row">
+      <button type="button" className="setting-door" data-anchor="setting-door" aria-label={doorLabel} onClick={() => onGoSetting(target.id)}>
+        {target.kind === "frequent" ? <Star aria-hidden /> : target.kind === "last" ? <History aria-hidden /> : <Sparkles aria-hidden />}
+        <span>{doorLabel}</span>
+      </button>
       <button type="button" className={`clusters-chip${fresh ? " is-new" : ""}`} data-anchor="clusters-chip" aria-label={allClosed ? (lang === "en" ? "Unfold all the settings groups" : "Desplegar todos los grupos de ajustes") : (lang === "en" ? "Fold all the settings groups" : "Plegar todos los grupos de ajustes")} onClick={flip}>
         {allClosed ? <UnfoldVertical aria-hidden /> : <FoldVertical aria-hidden />}
         {allClosed ? (lang === "en" ? "Unfold" : "Desplegar") : (lang === "en" ? "Fold" : "Plegar")}
@@ -6343,7 +6389,8 @@ export function Settings() {
     </>
   );
   function toggle(id: string) {
-    const apply = () => setOpenFold((cur) => (cur === id ? null : id));
+    const opening = openFold !== id;
+    const apply = () => { setOpenFold((cur) => (cur === id ? null : id)); if (opening) recordSettingVisit(id); };
     // 1.3.182: plegar Estructura — o saltar a otra sección, que la pliega igual —
     // desmonta la tarjeta abierta que vive en ella: su salida manda (panel-exit).
     // Pregunta si hay trabajo sin aplicar y solo pliega tras su confirmación;
@@ -6351,10 +6398,32 @@ export function Settings() {
     if (openFold === "structure") { guardPanelExit(apply); return; }
     apply();
   }
+  // 1.3.534: la puerta del ajuste a la mano abre el grupo y el pliegue y
+  // desliza hasta él; la apertura cuenta como la visita que es. Saltar
+  // fuera de Estructura pasa por su misma guarda de salida.
+  const goToSetting = (id: string) => {
+    const apply = () => {
+      recordSettingVisit(id);
+      if (id === "presentaciones") {
+        writeCluster("learn", false);
+        window.dispatchEvent(new Event("faro:open-presentaciones"));
+        return;
+      }
+      const cluster = SETTING_CLUSTER[id];
+      if (cluster) writeCluster(cluster, false);
+      setOpenFold(id);
+      window.setTimeout(() => {
+        document.querySelector(`[data-fold="${id}"]`)?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }, 90);
+    };
+    if (openFold === "structure" && id !== "structure") { guardPanelExit(apply); return; }
+    apply();
+  };
+  const availableSettings = new Set(Object.keys(SETTING_NAMES).filter((id) => (id === "novedades" ? has("settings.news") : id === "share" ? has("books.share-admin") : true)));
   return (
     <>
     <div ref={boardRef} className="grid gap-3 settings-board">
-      <ClustersChip lang={lang} />
+      <ClustersChip lang={lang} onGoSetting={goToSetting} availableSettings={availableSettings} />
       <Cluster id="app" title={lang === "en" ? "The app" : "La app"} hint={lang === "en" ? "How it looks and how it handles" : "Cómo se ve y cómo se maneja"}>
       <Fold id="lang" icon={Languages} sub={lang === "en" ? "Spanish or English" : "Español o inglés"} topic="idioma" title={t("settings.lang")} open={openFold === "lang"} onToggle={() => toggle("lang")}>
         <div className="aj-seg" role="group" aria-label={t("settings.lang")}>
