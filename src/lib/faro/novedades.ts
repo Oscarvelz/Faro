@@ -48,6 +48,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.536",
+    date: "2026-11-29",
+    level: "grande",
+    title: { es: "Tu pregunta se reedita al tocarla", en: "Your question re-edits on tap" },
+    topic: "preguntar-asesor",
+    points: {
+      es: [
+        "El lápiz de la tarjeta de tu pregunta se va: tocar la tarjeta devuelve tu pregunta a la caja, tal como la escribiste, para corregirla y enviarla otra vez.",
+        "En su esquina superior derecha vive ahora una X pequeña: la toca y la respuesta se cierra sin confirmación, y vuelven las preguntas base y las sugeridas.",
+        "Antes, dos gestos peleaban por la misma tarjeta — tocarla cerraba y el lápiz reeditaba. Ahora cada gesto tiene su sitio y ninguno estorba al otro.",
+      ],
+      en: [
+        "The pencil on your question's card is gone: tapping the card brings your question back to the box, exactly as you wrote it, to correct it and send it again.",
+        "A small X now lives in its top-right corner: tap it and the answer closes with no confirmation, and the base and suggested questions come back.",
+        "Before, two gestures fought over the same card — tapping closed it and the pencil re-edited. Now each gesture has its own place and neither gets in the other's way.",
+      ],
+    },
+  },
+  {
     version: "1.3.535",
     date: "2026-11-29",
     level: "grande",

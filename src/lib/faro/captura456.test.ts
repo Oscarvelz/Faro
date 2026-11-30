@@ -66,13 +66,19 @@ describe("captura456 · la caja obedece", () => {
     }
   });
 
-  it("el lapicito vive en la tarjeta y devuelve lo dicho a la caja", () => {
-    assert.ok(box.includes('data-anchor="ask-q-edit"'), "el ancla del lápiz está");
-    assert.ok(box.includes("Pencil"), "el icono Pencil está");
+  it("la tarjeta devuelve lo dicho a la caja al tocarla; la X cierra (1.3.536)", () => {
+    // ENMIENDA 1.3.536 (fallo de Oscar, 2026-11-29): el lapicito no
+    // cumplía buena función — la tarjeta misma reedita al tocarla, y
+    // una X pequeña en su esquina superior derecha cierra sin
+    // confirmación. editAsked y su vuelta a la caja quedan intactos.
+    assert.ok(!box.includes('data-anchor="ask-q-edit"'), "el ancla del lápiz se fue");
+    assert.ok(!box.includes("Pencil"), "el icono Pencil se fue de la caja");
+    assert.ok(box.includes('data-anchor="ask-q-close"'), "el ancla de la X está");
     assert.ok(box.includes("function editAsked()"), "editAsked está");
     assert.ok(box.includes("setText(asked)"), "lo dicho vuelve a la caja tal como se escribió");
-    assert.ok(css.includes(".ask-q-edit"), "el lápiz tiene su estilo");
-    assert.ok(css.includes(".ask-q-wrap"), "la envoltura del lápiz está");
+    assert.ok(css.includes(".ask-q-close"), "la X tiene su estilo");
+    assert.ok(!css.includes(".ask-q-edit"), "el estilo del lápiz se retiró");
+    assert.ok(css.includes(".ask-q-wrap"), "la envoltura de la tarjeta está");
   });
 
   it("lo dicho queda arriba también en las órdenes: la tarjeta nombra los cuatro flujos", () => {

@@ -570,8 +570,8 @@ button.a2-sum-row:active, button.a2-sum-row.is-open { background: rgba(255,255,2
    la derecha en .ask-q). El lápiz es un botón quieto con los tokens
    del tema, nunca un color propio. */
 .ask-q-wrap { position: relative; }
-.ask-q-edit { position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 8px; border: 1px solid color-mix(in oklab, var(--accent) 40%, var(--line)); background: var(--surface); color: var(--accent); cursor: pointer; padding: 0; }
-.ask-q-edit:hover { background: color-mix(in oklab, var(--accent) 10%, var(--surface)); }
+.ask-q-close { position: absolute; right: 8px; top: 8px; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 8px; border: 1px solid color-mix(in oklab, var(--accent) 40%, var(--line)); background: var(--surface); color: var(--accent); cursor: pointer; padding: 0; }
+.ask-q-close:hover { background: color-mix(in oklab, var(--accent) 10%, var(--surface)); }
 .ask-card { background: var(--surface2); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; padding: 12px 13px; display: flex; flex-direction: column; gap: 9px; }
 /* 1.3.436 (Oscar, 2026-11-23, en su teléfono y en la línea de Q&A: «the
    response should not be in bold»): el veredicto es prosa y se lee como

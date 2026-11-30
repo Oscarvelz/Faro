@@ -69,7 +69,7 @@
  * emitido resuelva a un tema con ruta.
  */
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Compass, CreditCard, Pencil, Send, Settings, Sparkles } from "lucide-react";
+import { ArrowRight, ChevronDown, Compass, CreditCard, Send, Settings, Sparkles, X } from "lucide-react";
 import { answerBankQuestion, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
 import { parsePrograma, parseRelato, programaCadenceText, type ProgramaResult, type RelatoDraft, type RelatoResult } from "@/lib/faro/relato";
 import { parseOrden, type OrdenResult } from "@/lib/faro/orden";
@@ -586,10 +586,12 @@ export function AskBox() {
     setText("");
   }
 
-  // 1.3.456 (Oscar): EL LAPICITO de la tarjeta — lo dicho vuelve a la
-  // caja tal como se escribió, para corregirlo sin reescribirlo, con
-  // el cursor al final; la respuesta vigente se queda en pantalla
-  // hasta que la versión editada se envíe.
+  // 1.3.456 (Oscar): lo dicho vuelve a la caja tal como se escribió,
+  // para corregirlo sin reescribirlo, con el cursor al final; la
+  // respuesta vigente se queda en pantalla hasta que la versión
+  // editada se envíe. 1.3.536 (fallo de Oscar): el lápiz que lo pedía
+  // se va — desde hoy lo pide la tarjeta misma al tocarla, que es lo
+  // natural; el cierre se muda a la X de su esquina.
   function editAsked() {
     if (!asked) return;
     setText(asked);
@@ -602,9 +604,12 @@ export function AskBox() {
     });
   }
 
-  // 1.3.373 (Oscar, 2026-11-21 19:42): tocar la tarjeta de la pregunta
-  // CIERRA la respuesta — la tarjeta se va, la respuesta se va, y las
-  // preguntas sugeridas del banco reaparecen (viven solo sin respuesta).
+  // 1.3.373 (Oscar, 2026-11-21 19:42): cerrar la respuesta — la tarjeta
+  // se va, la respuesta se va, y las preguntas sugeridas del banco
+  // reaparecen (viven solo sin respuesta). 1.3.536 (fallo de Oscar):
+  // el cierre lo pide la X de la esquina de la tarjeta, sin
+  // confirmación; tocar la tarjeta ya no cierra — reedita (editAsked).
+  // Así se resuelve el conflicto: dos gestos peleaban por una tarjeta.
   function closeAnswer() {
     setResult(null);
     setRelato(null);
@@ -655,12 +660,12 @@ export function AskBox() {
       </div>
       {(result || caps || relato || programa || orden || crear) && asked ? (
         <div className="ask-q-wrap">
-          <button type="button" className="ask-q" data-anchor="ask-q" onClick={closeAnswer} aria-label={L("Cerrar la respuesta", "Close the answer")}>
+          <button type="button" className="ask-q" data-anchor="ask-q" onClick={editAsked} aria-label={L("Reeditar tu pregunta", "Re-edit your question")}>
             <span className="ask-q-label">{L("Tu pregunta", "Your question")}</span>
             <span className="ask-q-text">{asked}</span>
           </button>
-          <button type="button" className="ask-q-edit" data-anchor="ask-q-edit" onClick={editAsked} aria-label={L("Reeditar tu pregunta", "Re-edit your question")}>
-            <Pencil size={14} />
+          <button type="button" className="ask-q-close" data-anchor="ask-q-close" onClick={closeAnswer} aria-label={L("Cerrar la respuesta", "Close the answer")}>
+            <X size={13} />
           </button>
         </div>
       ) : null}

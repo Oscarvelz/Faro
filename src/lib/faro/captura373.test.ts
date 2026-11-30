@@ -55,8 +55,14 @@ test("373-2 · lo que todavía no va en su grupo, y los límites conservan su fo
   }
 });
 
-test("373-3 · tocar la pregunta cierra la respuesta y vuelven las sugeridas", () => {
-  assert.match(boxSrc, /<button[^>]*className="ask-q"[^>]*onClick=\{closeAnswer\}/, "la tarjeta de la pregunta es un botón que cierra");
+test("373-3 · la X cierra la respuesta y vuelven las sugeridas; la tarjeta reedita (1.3.536)", () => {
+  // ENMIENDA 1.3.536 (fallo de Oscar, 2026-11-29): tocar la tarjeta ya
+  // no cierra — reedita, que es lo natural; el lápiz se fue y el cierre
+  // vive en la X de la esquina, sin confirmación. La ley de fondo no
+  // cambia: cerrar devuelve el reposo y sus sugeridas.
+  assert.match(boxSrc, /<button[^>]*className="ask-q"[^>]*onClick=\{editAsked\}/, "la tarjeta de la pregunta es un botón que reedita");
+  assert.match(boxSrc, /<button[^>]*className="ask-q-close"[^>]*onClick=\{closeAnswer\}/, "la X de la esquina es el botón que cierra");
+  assert.ok(!boxSrc.includes('data-anchor="ask-q-edit"'), "el lápiz se fue de la tarjeta");
   const close = boxSrc.slice(boxSrc.indexOf("function closeAnswer"), boxSrc.indexOf("function closeAnswer") + 220);
   assert.ok(close.includes("setResult(null)"), "el cierre apaga la respuesta");
   assert.ok(close.includes("setCaps(false)"), "el cierre apaga la descripción");
