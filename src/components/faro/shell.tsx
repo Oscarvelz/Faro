@@ -55,7 +55,7 @@ import WidgetHost from "./widget-host";
 import { PeopleInbox } from "./people";
 import { BankDock, importToast, newsCard } from "./bank-dock";
 import { FARO_VERSION } from "@/lib/faro/build-version";
-import { announcementsFor } from "@/lib/faro/novedades";
+import { announcementsFor, summaryFor } from "@/lib/faro/novedades";
 import { ToTop } from "./to-top";
 import { inAndroidApp } from "@/spa/native";
 import { LockOffer } from "@/spa/lockoffer";
@@ -1119,7 +1119,9 @@ export function Shell() {
    * nueva se marca vista en silencio — nada es «nuevo» para quien
    * llega. Si entre lo no visto hay una nota grande, se anuncia UNA
    * vez con la tarjeta; las menores viven en Ajustes sin interrumpir.
-   * Funciona igual si la actualización llegó por la web, sin APK. */
+   * Funciona igual si la actualización llegó por la web, sin APK.
+   * 1.3.533: sin grandes en el tramo, las menores se presentan una vez
+   * resumidas en un punto (summaryFor), como cambio de versión a versión. */
   const newsChecked = useRef(false);
   useEffect(() => {
     if (!ready || !session || newsChecked.current) return;
@@ -1150,6 +1152,25 @@ export function Shell() {
         of: lang === "en" ? "of" : "de",
         current: FARO_VERSION,
       });
+    } else {
+      // 1.3.533 (fallo de Oscar): un tramo sin grandes tampoco calla —
+      // sus menores se presentan una vez, resumidas en un solo punto,
+      // como el cambio de la versión vista a la nueva. Una sola tarjeta.
+      const sum = summaryFor(seen, FARO_VERSION);
+      if (sum) {
+        newsCard({
+          cards: [{
+            kicker: lang === "en" ? `What's new · ${FARO_VERSION}` : `Novedades · ${FARO_VERSION}`,
+            title: sum.title[lang],
+            points: [sum.point[lang]],
+          }],
+          ok: lang === "en" ? "Got it" : "Entendido",
+          next: lang === "en" ? "Next" : "Siguiente",
+          back: lang === "en" ? "Back" : "Atrás",
+          of: lang === "en" ? "of" : "de",
+          current: FARO_VERSION,
+        });
+      }
     }
   }, [ready, !!session, lang]);
   // 1.3.205: the Cyberpunk city only behind the drawn screens (never the boot frame, gates or teardown).

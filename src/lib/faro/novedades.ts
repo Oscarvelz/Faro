@@ -12,6 +12,14 @@
  * Ajustes, en el pliegue «Novedades». Después del anuncio, silencio:
  * la nota queda guardada en Ajustes para releerla.
  *
+ * Fallo de Oscar (2026-11-29, ola 533): lo que él pide nace «grande» —
+ * una función que el usuario encargó no pasa en silencio jamás; «menor»
+ * queda para arreglos y puertos internos. Y un tramo sin grandes tampoco
+ * calla: sus menores se presentan una vez al abrir, resumidas en UN solo
+ * punto, como el cambio de una versión a la otra (summaryFor, abajo).
+ * La sequía de menores 473–531 — funciones pedidas que nadie anunció —
+ * es el caso que este fallo cierra.
+ *
  * El área «Acerca de» vive en el mismo pliegue de Ajustes: qué es Faro
  * y qué busca, con la versión al pie. */
 
@@ -40,6 +48,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.533",
+    date: "2026-11-29",
+    level: "grande",
+    title: { es: "Las novedades se presentan solas", en: "What's new now presents itself" },
+    topic: "novedades",
+    points: {
+      es: [
+        "Lo que pediste en estos días — la billetera que vuelve a oírse con PayPal, tu libro que nace con tus categorías, la historia de cada préstamo plegada y unos Ajustes que se pliegan — ahora se anuncia al abrir, como esta nota: ninguna función encargada pasa en silencio.",
+        "Y cuando una etapa no trae cambios grandes, los menores tampoco se quedan mudos: se presentan una vez al abrir, resumidos en un solo punto, como el cambio de tu última versión a la nueva.",
+        "Todo sigue guardado en Ajustes, en el pliegue de Novedades, para releerlo cuando quieras.",
+      ],
+      en: [
+        "What you asked for in these days — the wallet heard again with PayPal, your book born with your categories, each loan's story folded and Settings that fold — now announces itself on open, like this note: no requested feature passes in silence.",
+        "And when a stretch brings no big changes, the smaller ones no longer stay quiet either: they present themselves once on open, summed up in a single point, as the change from your last version to the new one.",
+        "Everything stays kept in Settings, in the What's new fold, to re-read whenever you like.",
+      ],
+    },
+  },
+  {
     version: "1.3.532",
     date: "2026-11-29",
     level: "grande",
@@ -59,7 +86,7 @@ export const NEWS: NewsEntry[] = [
   {
     version: "1.3.531",
     date: "2026-11-29",
-    level: "menor",
+    level: "grande",
     title: { es: "Ajustes se pliega", en: "Settings now fold" },
     topic: "novedades",
     points: {
@@ -78,7 +105,7 @@ export const NEWS: NewsEntry[] = [
   {
     version: "1.3.530",
     date: "2026-11-29",
-    level: "menor",
+    level: "grande",
     title: { es: "La historia de cada préstamo se pliega", en: "Each loan's story now folds" },
     topic: "me-deben",
     points: {
@@ -99,7 +126,7 @@ export const NEWS: NewsEntry[] = [
   {
     version: "1.3.529",
     date: "2026-11-29",
-    level: "menor",
+    level: "grande",
     title: { es: "Tu libro nace con tus categorías", en: "Your book is born with your categories" },
     topic: "estructura",
     points: {
@@ -116,7 +143,7 @@ export const NEWS: NewsEntry[] = [
     },
   },
   {
-    version: "1.3.528", date: "2026-11-29", level: "menor", topic: "billetera-notificaciones",
+    version: "1.3.528", date: "2026-11-29", level: "grande", topic: "billetera-notificaciones",
     title: { es: "La billetera vuelve a oírse, y PayPal entra", en: "The wallet is heard again, and PayPal joins" },
     points: {
       es: [
@@ -3391,6 +3418,37 @@ export function announcementFor(seen: string, current: string): NewsEntry | null
  * presenta. Las menores nunca entran en el anuncio: viven en Ajustes. */
 export function announcementsFor(seen: string, current: string): NewsEntry[] {
   return newsBetween(seen, current).filter((n) => n.level === "grande");
+}
+
+export interface NewsSummary {
+  title: { es: string; en: string };
+  point: { es: string; en: string };
+}
+
+/** El resumen de un tramo sin grandes (1.3.533, fallo de Oscar): si entre
+ * lo no visto no hay ninguna nota grande pero sí menores, el tramo se
+ * presenta UNA vez al abrir como una sola tarjeta — el cambio de la
+ * versión vista a la nueva, con los títulos de las menores resumidos en
+ * UN punto por idioma, leídos de la más vieja a la más nueva. Con alguna
+ * grande dentro manda la serie de grandes y esto calla (null); sin nada
+ * nuevo, también. Pasados cinco títulos, el punto se corta con «y más
+ * cambios menores». */
+export function summaryFor(seen: string, current: string): NewsSummary | null {
+  const fresh = newsBetween(seen, current);
+  if (fresh.length === 0 || fresh.some((n) => n.level === "grande")) return null;
+  const oldestFirst = [...fresh].reverse();
+  const MAX = 5;
+  const join = (list: string[], lang: "es" | "en"): string => {
+    const shown = list.slice(0, MAX);
+    const and = lang === "es" ? " y " : " and ";
+    let s = shown.length <= 2 ? shown.join(and) : `${shown.slice(0, -1).join(", ")}${and}${shown[shown.length - 1]}`;
+    if (list.length > MAX) s += lang === "es" ? " y más cambios menores" : " and more smaller changes";
+    return `${s}.`;
+  };
+  return {
+    title: { es: `De la ${seen} a la ${current}`, en: `From ${seen} to ${current}` },
+    point: { es: join(oldestFirst.map((n) => n.title.es), "es"), en: join(oldestFirst.map((n) => n.title.en), "en") },
+  };
 }
 
 /** Cuántas notas recientes guarda el pliegue (1.3.354, Oscar). */
