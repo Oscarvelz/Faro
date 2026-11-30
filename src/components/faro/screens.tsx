@@ -42,7 +42,7 @@ import { RotateCcw, Languages, FolderTree, SlidersHorizontal, Keyboard, Hand, Ho
 import { APK_URL, androidBrowser, inAndroidApp, nativeCanPickContactName, nativePickContactName } from "@/spa/native";
 import { WidgetCard, WIDGET_REFRESH } from "./widget-host";
 import { AccountLocalNote, NameRow, UserButton } from "@/lib/auth/gates";
-import { useFaroUser } from "@/spa/gates";
+import { AdvisorNameRow, useFaroUser } from "@/spa/gates";
 import { addressHeadline, chosenNameOf } from "@/lib/faro/personname";
 import { applyCardEdits, applyTemplate, catalogLinesSummary, displayName, dropSubLines, lineListVisible, missingDefaults, replaceCandidates, replaceCatalogItem, restoreDefaultCategories, showAllExample, showAllPreview, showAllStructure, structureStatusLine, subLinesSummary, templateExample, templatePreview, treeSubLine, type CardEdits, type ReplaceTarget, type SubLinesSummary } from "@/lib/faro/defaults";
 import { hasStorePin, hasWidgetPin, toggleStorePin, toggleWidgetPin } from "@/lib/faro/quickadd";
@@ -6811,6 +6811,7 @@ export function Settings() {
       <Fold id="account" icon={UserRound} sub={lang === "en" ? "Login, sync, fingerprint" : "Sesión, nube y huella"} topic="cuenta" title={t("account")} open={openFold === "account"} onToggle={() => toggle("account")}>
         <UserButton />
         {has("account.name") ? <NameRow /> : null}
+        {has("account.name") ? <AdvisorNameRow /> : null}
         <AccountLocalNote />
       </Fold>
       {has("books.share-admin") ? (

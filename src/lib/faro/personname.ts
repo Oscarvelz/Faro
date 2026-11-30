@@ -31,6 +31,15 @@
  * diría, jamás como muletilla. Las respuestas de Preguntar, las cifras
  * y los avisos siguen fuera de la lista.
  *
+ * AMPLIACIÓN 1.3.537 (fallo de Oscar del 2026-11-29): un asiento más —
+ * la respuesta al llamado: cuando la persona escribe solo el nombre
+ * del Asesor y lo envía, la caja compone la respuesta con el nombre de
+ * la persona («¿Sí, María?»; o el saludo del tramo con su oferta,
+ * cuando el saludo está pendiente). Es trato directo, como la
+ * apertura y la espera; el motor solo oye el llamado, no compone el
+ * nombre. (El nombre DEL ASESOR es otro nombre, con su propio módulo:
+ * advisorname.ts.)
+ *
  * El nombre vive en la cuenta, nunca en el libro (cerca 5): este módulo
  * no lee ni escribe ningún LedgerState, y renombrar no reescribe nada
  * ya guardado (cerca 4) porque nada guardado lo contiene.

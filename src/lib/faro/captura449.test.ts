@@ -33,7 +33,11 @@ describe("captura449 · las figuras declaradas (puerto Rama Agente, Adenda 2)", 
   it("el contrato: la respuesta declara su figura, con las seis formas del censo", () => {
     assert.ok(ask2.includes("export type BankFigure = {"), "el tipo BankFigure existe");
     assert.ok(ask2.includes('kind: "escala" | "barras" | "camino" | "lado" | "meses" | "arbol"'), "las seis formas, cerradas");
-    assert.ok(ask2.includes("graph?: AskNode[]; figure?: BankFigure }"), "la figura viaja en la respuesta");
+    // 1.3.537 (fallo de Oscar): el contrato crece con dos declaraciones
+    // del mismo estilo — rename (el renombre propuesto, que la caja
+    // confirma) y nameCall (el llamado por su nombre) — declaradas al
+    // final del tipo, tras la figura.
+    assert.ok(ask2.includes("graph?: AskNode[]; figure?: BankFigure; rename?:"), "la figura viaja en la respuesta");
     assert.ok(ask2.includes("Las piezas de una figura de barras SUMAN el total"), "la condición de exactitud está escrita en el contrato");
   });
 

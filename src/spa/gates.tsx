@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { askSignInAgain, deleteAccountForever, lastUser, onUser, saveChosenName, sessionGone, signOutEverywhereLocal, type FaroUser } from "./cloud";
+import { askSignInAgain, deleteAccountForever, lastUser, onUser, saveAdvisorName, saveChosenName, sessionGone, signOutEverywhereLocal, type FaroUser } from "./cloud";
 import { LOCK_ASK_KEY } from "@/lib/faro/lockoffer";
 import { chosenNameOf, NAME_ASK_KEY } from "@/lib/faro/personname";
+import { advisorNameOf } from "@/lib/faro/advisorname";
 import { disableLock, enableLock, lockCredential, lockSupported } from "./lock";
 import { w } from "./words";
 import { useFaro } from "@/components/faro/provider";
@@ -232,6 +233,76 @@ export function NameRow() {
           onClick={() => { setDraft(name ?? ""); setMsg(""); setOpen(true); }}
         >
           {name ?? w("name.none")}
+        </button>
+      )}
+    </div>
+  );
+}
+
+/**
+ * 1.3.537 — la fila «Cómo se llama tu Asesor» del pliegue Cuenta, la
+ * gemela de NameRow: muestra el nombre del Asesor o «Asesor, como
+ * nació» y abre la misma hoja mínima. El nombre vive en la cuenta
+ * (saveAdvisorName), jamás en un libro; quitarlo lo devuelve a su
+ * nombre de nacimiento. Es la segunda puerta del renombre — la
+ * primera es el chat, con su confirmación en primera persona — y las
+ * dos leen y escriben el mismo hogar. Sin cuenta no hay fila, como
+ * con el nombre de la persona.
+ */
+export function AdvisorNameRow() {
+  const user = useFaroUser();
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
+  const [gone, setGone] = useState(sessionGone);
+  useEffect(() => {
+    const on = () => setGone(sessionGone());
+    window.addEventListener("faro-session", on);
+    return () => window.removeEventListener("faro-session", on);
+  }, []);
+  if (!user) return null;
+  const name = advisorNameOf(user);
+  const save = async (value: string) => {
+    setBusy(true);
+    setMsg("");
+    const u = await saveAdvisorName(value);
+    setBusy(false);
+    if (!u) { setMsg(w("name.failed")); return; }
+    setOpen(false);
+  };
+  return (
+    <div className="grid gap-1" data-anchor="aj-advisor-name">
+      <span className="text-sm font-medium lab-head">{w("advisorname.row")}<Hint topic="nombre" /></span>
+      {gone ? (
+        <span className="text-sm text-muted">{w("acct.gone")}</span>
+      ) : open ? (
+        <div className="grid gap-2">
+          <input
+            className="field"
+            value={draft}
+            maxLength={30}
+            onChange={(e) => setDraft(e.target.value)}
+            placeholder={name ?? ""}
+            aria-label={w("advisorname.row")}
+          />
+          <span className="text-sm text-muted">{w("advisorname.note")}</span>
+          <div className="flex gap-2">
+            <button type="button" className="btn" disabled={busy} onClick={() => void save(draft)}>{w("name.save")}</button>
+            {name ? (
+              <button type="button" className="btn secondary" disabled={busy} onClick={() => void save("")}>{w("advisorname.remove")}</button>
+            ) : null}
+            <button type="button" className="btn secondary" disabled={busy} onClick={() => setOpen(false)}>{w("name.cancel")}</button>
+          </div>
+          {msg ? <span className="text-sm text-bad">{msg}</span> : null}
+        </div>
+      ) : (
+        <button
+          type="button"
+          className="btn secondary"
+          onClick={() => { setDraft(name ?? ""); setMsg(""); setOpen(true); }}
+        >
+          {name ?? w("advisorname.none")}
         </button>
       )}
     </div>

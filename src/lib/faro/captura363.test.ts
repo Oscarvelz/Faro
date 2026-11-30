@@ -76,7 +76,15 @@ test("363 cerca 2 — la lista cerrada: la apertura, la espera y (1.3.535) el sa
   const screens = src("../../components/faro/screens.tsx");
   assert.ok(screens.includes("addressHeadline(reading.headline, personName)"), "la apertura se presenta con nombre");
   const askbox = src("../../components/faro/ask-box.tsx");
-  assert.ok(askbox.includes("addressHeadline(c.intro, personName)"), "la presentación de la caja se presenta con nombre");
+  // 1.3.537 (fallo de Oscar): la intro se firma primero con el nombre
+  // del propio Asesor (selfIntro — "" sin nombre elegido, la línea
+  // queda intacta) y se sigue presentando por addressHeadline; y la
+  // lista gana UN asiento más, del mismo fallo: la respuesta al
+  // llamado por su nombre, que la caja compone al presentar
+  // (summonLine / greetCallLine) — «¿Sí, María?» — porque es trato
+  // directo, como la apertura y la espera, no una cifra.
+  assert.ok(askbox.includes("addressHeadline(selfIntro(lang, advisorName) + c.intro, personName)"), "la presentación de la caja se presenta con nombre");
+  assert.ok(askbox.includes("summonLine(lang, personName"), "la respuesta al llamado se compone con nombre, al presentar");
   assert.ok(askbox.includes('data-anchor="ask-greet"'), "el saludo vive en la caja, al abrir");
 });
 

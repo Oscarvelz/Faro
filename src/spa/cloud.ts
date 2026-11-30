@@ -38,7 +38,7 @@ export const supabase = createClient(CLOUD_READY ? SUPABASE_URL : "https://place
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "faro-auth", storage: authStorage },
 });
 
-export type FaroUser = { id: string; email: string; name: string; given?: string | null };
+export type FaroUser = { id: string; email: string; name: string; given?: string | null; advisorName?: string | null };
 
 export function rememberUser(s: Session | null): FaroUser | null {
   if (!s?.user) return null;
@@ -47,11 +47,15 @@ export function rememberUser(s: Session | null): FaroUser | null {
   // propio (lib/faro/personname.ts) acepta como nombre elegido. `name` sigue
   // siendo la etiqueta del registro, con su caída al correo de siempre.
   const given = (s.user.user_metadata?.name as string | undefined) || (s.user.user_metadata?.full_name as string | undefined) || null;
+  // 1.3.537: el nombre del Asesor viaja en la misma cuenta
+  // (user_metadata.advisor_name), junto al nombre de la persona.
+  const advisorName = (s.user.user_metadata?.advisor_name as string | undefined) || null;
   const u: FaroUser = {
     id: s.user.id,
     email: s.user.email ?? "",
     name: given || s.user.email || "",
     given,
+    advisorName,
   };
   // 1.3.257 (la oferta de huella): este es el único momento en que las huellas del
   // aparato todavía distinguen un registro genuino — después, las marcas de abajo
@@ -135,6 +139,23 @@ export async function deleteAccountForever(): Promise<boolean> {
 export async function saveChosenName(name: string): Promise<FaroUser | null> {
   try {
     const { error } = await supabase.auth.updateUser({ data: { name: name.trim() } });
+    if (error) return null;
+    const { data } = await supabase.auth.getSession();
+    const u = rememberUser(data.session);
+    if (u) emitUser(u);
+    return u;
+  } catch { return null; }
+}
+
+/**
+ * 1.3.537: guardar el nombre del Asesor en la CUENTA
+ * (user_metadata.advisor_name), nunca en un libro — el gemelo de
+ * saveChosenName, con la misma ley: sin confirmación de la nube no
+ * se finge. Vacío = quitarlo, y el Asesor vuelve a llamarse Asesor.
+ */
+export async function saveAdvisorName(name: string): Promise<FaroUser | null> {
+  try {
+    const { error } = await supabase.auth.updateUser({ data: { advisor_name: name.trim() } });
     if (error) return null;
     const { data } = await supabase.auth.getSession();
     const u = rememberUser(data.session);

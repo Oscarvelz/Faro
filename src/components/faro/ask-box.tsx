@@ -96,6 +96,8 @@ import { useFaro } from "./provider";
 import { useFaroUser } from "@/spa/gates";
 import { addressHeadline, chosenNameOf } from "@/lib/faro/personname";
 import { dayPartOf, greetingLine, markGreeted, shouldGreet } from "@/lib/faro/greeting";
+import { advisorNameOf, askTitle, cleanAdvisorName, greetCallLine, houseQuestion, renameAskBack, renameQuestion, selfIntro, summonLine } from "@/lib/faro/advisorname";
+import { saveAdvisorName } from "@/spa/cloud";
 
 /** LA PALABRA DEL USUARIO PARA SU CUENTA (Ola 11, integración
  * 1.3.383): de la pregunta que trajo la vuelta («¿cuánto me queda en
@@ -141,8 +143,19 @@ export function AskBox() {
   // saluda según la hora — y por el nombre elegido, si lo hay — una vez
   // por tramo del día, no a cada pregunta. La marca vive en el aparato
   // (greeting.ts); sin nombre, saluda igual, sin nombre.
-  const personName = chosenNameOf(useFaroUser());
-  const [greet] = useState<string | null>(() => {
+  const faroUser = useFaroUser();
+  const personName = chosenNameOf(faroUser);
+  // 1.3.537 · EL NOMBRE DEL ASESOR: vive en la misma cuenta
+  // (advisorname.ts); la caja lo lee al presentar — el título, la
+  // pregunta de la casa y la firma de su presentación lo gastan, y
+  // el motor lo recibe enhebrado para oír su renombre y su llamado.
+  const advisorName = advisorNameOf(faroUser);
+  const houseQ = houseQuestion(lang, advisorName);
+  const [pendingRename, setPendingRename] = useState<{ name: string } | null>(null);
+  const [pendingNameAsk, setPendingNameAsk] = useState(false);
+  const nameCallCount = useRef(0);
+  const greetSpentRef = useRef(false);
+  const [greet, setGreet] = useState<string | null>(() => {
     const now = new Date();
     const lg = lang === "en" ? "en" : "es";
     if (!shouldGreet(now, lg)) return null;
@@ -279,7 +292,29 @@ export function AskBox() {
       setText("");
       return;
     }
+    // 1.3.537 · EL TURNO DEL NOMBRE: si el Asesor acaba de preguntar
+    // «¿Cómo quieres llamarme?», lo escrito ES el nombre propuesto y
+    // pasa por la confirmación en primera persona. Si lo escrito es
+    // otra pregunta, el turno se suelta y la pregunta corre normal.
+    if (!pin && pendingNameAsk) {
+      setPendingNameAsk(false);
+      if (!/[?]/.test(clean) && clean.split(/\s+/).length <= 3) {
+        setCaps(false);
+        setAsked(clean);
+        const cand = cleanAdvisorName(clean);
+        if (cand) {
+          setResult({ kind: "answer", family: "meta", verdict: renameQuestion(lang, cand), pieces: [], note: null, source: [], lines: 0, rename: { name: cand } });
+          setPendingRename({ name: cand });
+        } else {
+          setResult({ kind: "answer", family: "meta", verdict: renameAskBack(lang), pieces: [], note: null, source: [], lines: 0, rename: { name: null } });
+          setPendingNameAsk(true);
+        }
+        setText("");
+        return;
+      }
+    }
     setCaps(false);
+    setPendingRename(null);
     setRelato(null);
     setPrograma(null);
     setOrden(null);
@@ -376,7 +411,26 @@ export function AskBox() {
     // OLA 32 (Familia 4, Q32-4): la caja enhebra también su marco §20
     // vivo a la cascada — el turno del «¿por qué?» lo devuelve intacto
     // (porqueResult lo conserva), en vez de cerrarlo con r.frame ?? null.
-    const r = fu ?? answerBankQuestion(session.ledger, key, lang, names, clean, ctx(), todayLocal(), pin, mode, patterns, convo, frame);
+    let r = fu ?? answerBankQuestion(session.ledger, key, lang, names, clean, ctx(), todayLocal(), pin, mode, patterns, convo, frame, { advisorName, greetPending: greet != null && !greetSpentRef.current, callIndex: nameCallCount.current });
+    // 1.3.537 · EL LLAMADO Y EL RENOMBRE, al presentar: el motor oye
+    // el nombre a solas y el renombre; la línea que la persona lee
+    // la compone la caja — con SU nombre, por la lista cerrada — y
+    // el renombre espera su sí en las fichas de abajo.
+    if (!fu && r.kind === "answer" && r.nameCall) {
+      nameCallCount.current += 1;
+      const composed = r.nameCall.form === "greet"
+        ? greetCallLine(lang, personName, dayPartOf(new Date()))
+        : summonLine(lang, personName, r.nameCall.variant);
+      if (r.nameCall.form === "greet") setGreet(null);
+      r = { ...r, verdict: composed };
+    }
+    if (r.kind === "answer") {
+      greetSpentRef.current = true;
+      if (r.rename) {
+        if (r.rename.name) setPendingRename({ name: r.rename.name });
+        else setPendingNameAsk(true);
+      }
+    }
     // 1.3.447 · E4, la puerta de reserva del verbo buscar: «¿dónde
     // está…?» tiene forma de pregunta y el banco no la conoce — solo
     // si la cascada se abstiene (unknown) se oye como orden de
@@ -580,7 +634,7 @@ export function AskBox() {
   function showCaps() {
     setResult(null);
     setFrame(null);
-    setAsked(FIXED_PRESET_Q[lang]);
+    setAsked(houseQ);
     setCaps(true);
     setCapsOpen(-1);
     setText("");
@@ -620,7 +674,28 @@ export function AskBox() {
     setCaps(false);
     setAsked("");
     setCapsOpen(-1);
+    setPendingRename(null);
+    setPendingNameAsk(false);
   }
+
+  // 1.3.537 · EL SÍ DEL RENOMBRE: guardar es escribir en la cuenta
+  // (saveAdvisorName) — la nube confirma o no se finge; el nombre
+  // nuevo se lee al momento en el título, la casa y Ajustes, porque
+  // todos leen el mismo hogar. Sin cuenta (modo local) se dice tal
+  // cual: el nombre vive en la cuenta y aquí no hay dónde guardarlo.
+  const confirmRename = async () => {
+    if (!pendingRename) return;
+    const name = pendingRename.name;
+    setPendingRename(null);
+    const u = await saveAdvisorName(name);
+    if (u) {
+      setResult({ kind: "answer", family: "meta", verdict: L(`Hecho: desde ahora me llamo ${name}. Pregúntame lo que quieras.`, `Done: from now on my name is ${name}. Ask me anything.`), pieces: [], note: null, source: [], lines: 0 });
+    } else {
+      setResult({ kind: "answer", family: "meta", verdict: faroUser
+        ? L("No pude guardar mi nombre nuevo. Revisa tu conexión e inténtalo de nuevo.", "I couldn't save my new name. Check your connection and try again.")
+        : L("No pude guardar mi nombre nuevo: vive en tu cuenta, y este aparato está en modo local. Con tu cuenta puesta, dime «quiero llamarte…» y lo guardo.", "I couldn't save my new name: it lives in your account, and this device is in local mode. Once your account is on, say “I want to call you…” and I'll save it."), pieces: [], note: null, source: [], lines: 0 });
+    }
+  };
 
   const presets = askPresetsOf(session.ledger);
   const presetsTopic = findTopic("preguntas-a-la-mano");
@@ -635,7 +710,7 @@ export function AskBox() {
     <section className="ask-box" data-anchor="advisor-ask">
       <div className="ask-head">
         <span className="ask-ico" aria-hidden><Compass size={16} /></span>
-        <strong>{L("Pregúntale a tu Asesor", "Ask your Advisor")}</strong>
+        <strong>{askTitle(lang, advisorName)}</strong>
         <Hint topic="preguntar-asesor" />
         {has("settings.ask-presets") && presetsTopic?.go ? (
           <button type="button" className="ask-gear" data-anchor="ask-presets-gear" aria-label={L("Ajustar las preguntas a la mano", "Adjust the questions at hand")} onClick={() => goTopic(presetsTopic.id, presetsTopic.go!, "preguntar-asesor")}>
@@ -672,7 +747,7 @@ export function AskBox() {
       {caps ? (
         <div className="ask-card" data-anchor="ask-card">
           {(() => { const c = capabilitiesText(lang); return (<>
-            <p className="ask-verdict">{addressHeadline(c.intro, personName)}</p>
+            <p className="ask-verdict">{addressHeadline(selfIntro(lang, advisorName) + c.intro, personName)}</p>
             {/* 1.3.412 (Oscar): la descripción deja la lista interminable —
                 cada grupo es una tarjeta desplegable, una abierta a la vez,
                 todas cerradas al llegar. El texto no cambia: sale del banco. */}
@@ -973,6 +1048,17 @@ export function AskBox() {
               </div>
             </div>
           ) : null}
+          {/* 1.3.537 · EL SÍ DEL RENOMBRE: la pregunta ya la hizo el
+              veredicto, en primera persona («¿Quieres llamarme
+              “Lumi” desde ahora?»); aquí solo van las dos fichas. */}
+          {pendingRename ? (
+            <div className="ask-proposal" data-anchor="ask-rename">
+              <div className="ask-chips">
+                <button type="button" className="ask-chip is-fixed" data-anchor="ask-rename-yes" onClick={() => void confirmRename()}>{L("Sí, desde ahora", "Yes, from now on")}</button>
+                <button type="button" className="ask-chip" data-anchor="ask-rename-no" onClick={() => { setPendingRename(null); closeAnswer(); }}>{L("Ahora no", "Not now")}</button>
+              </div>
+            </div>
+          ) : null}
           {doorTopic ? (
             <div className="ask-door-row">
               <button type="button" className="ask-door" data-anchor="ask-door" onClick={() => goTopic(doorTopic.id, doorTopic.go!, "preguntar-asesor")}>
@@ -1006,7 +1092,7 @@ export function AskBox() {
       <div className="ask-presets" data-anchor="ask-presets">
         <span className="ask-presets-label">{L("A la mano", "At hand")}</span>
         <div className="ask-chips">
-          <button type="button" className="ask-chip is-house" data-anchor="ask-preset-fixed" onClick={showCaps}><Compass size={13} aria-hidden /> {FIXED_PRESET_Q[lang]}</button>
+          <button type="button" className="ask-chip is-house" data-anchor="ask-preset-fixed" onClick={showCaps}><Compass size={13} aria-hidden /> {houseQ}</button>
           {presets.map((p) => (
             <button key={p.id} type="button" className="ask-chip" data-anchor="ask-preset" onClick={() => ask(p.text)}>{p.text}</button>
           ))}

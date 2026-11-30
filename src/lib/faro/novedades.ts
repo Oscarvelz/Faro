@@ -48,6 +48,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.537",
+    date: "2026-11-29",
+    level: "grande",
+    title: { es: "Tu Asesor puede tener nombre", en: "Your Advisor can have a name" },
+    topic: "nombre",
+    points: {
+      es: [
+        "Tu Asesor nace llamándose Asesor, y tú puedes ponerle otro nombre — incluso Faro: dile «quiero llamarte…» y el nombre, y él te lo confirma en primera persona antes de guardarlo. También puedes ponérselo en Ajustes, en tu Cuenta, junto a tu propio nombre.",
+        "Con nombre, se presenta con él: el panel dice «Pregúntale a…» con su nombre, la pregunta de la casa lo nombra y su presentación se firma con él. Y si escribes solo su nombre y lo envías, siempre responde: con el saludo del día si acabas de llegar, o con un «¿Sí?» corto que varía.",
+        "Y ahora sabe hablar de sí mismo: pregúntale quién es, cómo se llama, qué modelo es o si es ChatGPT, y te responde con honestidad — es el Asesor interno de Faro, vive en tu teléfono y no envía tus preguntas a ningún modelo externo.",
+      ],
+      en: [
+        "Your Advisor is born called Advisor, and you can give it another name — even Faro: say “I want to call you…” and the name, and it confirms it with you in first person before saving it. You can also set it in Settings, in your Account, next to your own name.",
+        "With a name, it presents itself by it: the panel says “Ask …” with its name, the house question names it and its presentation signs with it. And if you type only its name and send, it always answers: with the day's greeting if you've just arrived, or with a short “Yes?” that varies.",
+        "And it can now talk about itself: ask who it is, what its name is, what model it is or whether it is ChatGPT, and it answers honestly — it is Faro's built-in Advisor, it lives on your phone and it sends your questions to no external model.",
+      ],
+    },
+  },
+  {
     version: "1.3.536",
     date: "2026-11-29",
     level: "grande",

@@ -47,6 +47,7 @@
  *    seguía contando entre las no nacidas.)
  */
 import { bookMode, readAdvisor, type BookMode } from "./advisor.ts";
+import { cleanAdvisorName, defaultAdvisorName, renameAskBack, renameQuestion } from "./advisorname.ts";
 import { makeNamer } from "./defaults.ts";
 import { guideOf } from "./coach.ts";
 import { aliasIn, describeLearned, frequentAliases, type LearnedAlias } from "./asklearn.ts";
@@ -137,7 +138,7 @@ export type BankFigure = {
   note: string | null;
 };
 export type BankResult =
-  | { kind: "answer"; family: BankFamilyId | "spend" | "free" | "left" | "how" | "reach"; verdict: string; pieces: BankPiece[]; note: string | null; source: string[]; lines: number; draft?: { amountMinor: number; currency: Currency; concept: string } | null; actions?: BankAction[]; proposal?: { word: string; question: string } | null; forgetWord?: string | null; frame?: AskFrame; convo?: ConvoFrame | null; graph?: AskNode[]; figure?: BankFigure }
+  | { kind: "answer"; family: BankFamilyId | "spend" | "free" | "left" | "how" | "reach"; verdict: string; pieces: BankPiece[]; note: string | null; source: string[]; lines: number; draft?: { amountMinor: number; currency: Currency; concept: string } | null; actions?: BankAction[]; proposal?: { word: string; question: string } | null; forgetWord?: string | null; frame?: AskFrame; convo?: ConvoFrame | null; graph?: AskNode[]; figure?: BankFigure; rename?: { name: string | null } | null; nameCall?: { form: "greet" | "summon"; variant: number } | null }
   | { kind: "ask-back"; family: BankFamilyId; verdict: string; options: (BankPiece & { id: string })[]; source: string[] }
   | { kind: "need-amount"; family: BankFamilyId }
   | { kind: "unknown" };
@@ -206,7 +207,24 @@ type Ctx = {
    * los consulta al resolver filtros; jamás aprende aquí dentro — el
    * aprendizaje nace en asklearn.ts, de eventos confirmados. */
   learned: LearnedAlias[];
+  /** 1.3.537: el nombre del propio Asesor, si la persona le puso uno
+   * (vive en su cuenta; la caja lo enhebra). El motor lo usa solo
+   * para hablar de sí mismo y oír su renombre — jamás entra en una
+   * cifra ni nombra el nombre de la PERSONA (ese vive en
+   * personname.ts y este motor no lo conoce, cerca de la 363). */
+  advisorName: string | null;
+  /** 1.3.537: el saludo del tramo sigue pendiente en la caja (nadie
+   * lo ha gastado todavía): si la persona abre el chat llamando al
+   * Asesor por su nombre, el saludo viaja dentro de esa respuesta. */
+  greetPending: boolean;
+  /** 1.3.537: cuántas veces han llamado al Asesor por su nombre en
+   * esta sesión de la caja — la variación de la respuesta al llamado
+   * se turna con este índice, para no sonar a disco rayado. */
+  callIndex: number;
 };
+
+/** 1.3.537: lo que la caja enhebra sobre el propio Asesor. */
+export type AskSelf = { advisorName?: string | null; greetPending?: boolean; callIndex?: number };
 
 function roleOf(state: LedgerState, categoryId: string): string {
   return state.structure.categories.find((c) => c.id === categoryId)?.role ?? "";
@@ -12921,6 +12939,11 @@ export function answerFollowUp(
     // palabra aprendida compone como la pregunta completa la serviría.
     // Sin el argumento, el comportamiento es el de siempre ([]).
     learned: learned ?? [],
+    // 1.3.537: el seguimiento no oye el renombre ni el llamado — las
+    // puertas de sí mismo viven solo en la pregunta fresca.
+    advisorName: null,
+    greetPending: false,
+    callIndex: 0,
   };
   if (frame) {
     // OLA 35 (G35-2): LA EXCLUSIÓN MUERTA CALLA — la ranura del
@@ -14858,6 +14881,7 @@ export function answerBankQuestion(
   learned?: LearnedAlias[],
   convo?: ConvoFrame | null,
   askFrame?: AskFrame | null,
+  self?: AskSelf,
 ): BankResult {
   const withConvo = (r: BankResult, sourceRaw: string): BankResult =>
     r.kind === "answer" && !("convo" in r) ? { ...r, convo: buildConvoFrame(state, key, names, sourceRaw, today, r) } : r;
@@ -15011,7 +15035,7 @@ export function answerBankQuestion(
       // Ninguna pata respondió: la pregunta entera merece su oportunidad.
     }
   }
-  const single = answerSingle(state, key, lang, names, raw, parseCtx, today, pin, mode, learned);
+  const single = answerSingle(state, key, lang, names, raw, parseCtx, today, pin, mode, learned, self);
   // OLA 28 · EL PRESUPUESTO DE REPARACIÓN: si la frase tenía forma de
   // seguimiento y ni la reescritura ni el motor la pudieron servir,
   // el silencio se convierte en reparación CONTADA sobre el marco:
@@ -15103,6 +15127,7 @@ function answerSingle(
   pin?: { accountId: string },
   mode?: BookMode,
   learned?: LearnedAlias[],
+  self?: AskSelf,
 ): BankResult {
   /* OLA 67: el libro protege sus nombres de la reparación de
    * erratas — personas (me deben / les debo / remesas), bolsillos
@@ -15160,7 +15185,138 @@ function answerSingle(
     // responder en un modo que el libro no tiene.
     mode: mode ?? bookMode(state),
     learned: learned ?? [],
+    advisorName: self?.advisorName ?? null,
+    greetPending: self?.greetPending ?? false,
+    callIndex: self?.callIndex ?? 0,
   };
+
+  /* ═══ 1.3.537 · EL ASESOR SE OYE A SÍ MISMO — tres puertas antes que
+   * todas: el llamado por su nombre, el renombre y las preguntas
+   * sobre sí mismo. Van primeras porque ninguna familia de dinero las
+   * quiere, y porque un silencio aquí sería el peor: la persona está
+   * hablando CON el Asesor, no de su libro. El nombre de la PERSONA
+   * no entra en ninguna línea de este bloque: las respuestas al
+   * llamado las compone la caja al presentar, con su nombre, por la
+   * lista cerrada de la 363 — este asiento es suyo desde este fallo. ═══ */
+  {
+    const selfAnswer = (verdict: string, extra?: { rename?: { name: string | null } | null; nameCall?: { form: "greet" | "summon"; variant: number } | null }): BankResult => ({
+      kind: "answer", family: "meta", verdict, pieces: [], note: null, source: [], lines: 0,
+      ...(extra?.rename !== undefined ? { rename: extra.rename } : {}),
+      ...(extra?.nameCall !== undefined ? { nameCall: extra.nameCall } : {}),
+    });
+    const myNames = [c.advisorName, "asesor", "advisor", "faro"].filter(Boolean) as string[];
+    // El vocativo: «Oye Lumi, ¿cuánto gasté?» — el nombre al frente es
+    // envoltura y se retira del texto que leen las demás puertas.
+    for (const nm of myNames) {
+      const f = foldQ(nm).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      if (!f) continue;
+      const re = new RegExp(`^(?:oye |hey |hola |hi )?${f}[,:]?\\s+`, "i");
+      if (re.test(folded) && folded.replace(re, "").trim().length >= 3) { folded = folded.replace(re, ""); break; }
+    }
+    const bareSelf = folded.replace(/[¿?¡!.,;:""]/g, " ").replace(/\s+/g, " ").trim();
+    // (1) EL LLAMADO: el nombre a solas — jamás silencio (fallo de
+    // Oscar). Si el saludo del tramo sigue pendiente, viaja dentro de
+    // esta respuesta; si no, la respuesta corta se turna por variante.
+    const called = myNames.some((nm) => {
+      const f = foldQ(nm);
+      return bareSelf === f || bareSelf === `oye ${f}` || bareSelf === `hey ${f}` || bareSelf === `hola ${f}` || bareSelf === `hi ${f}`;
+    });
+    if (called) {
+      const form = c.greetPending ? "greet" : "summon";
+      return selfAnswer(
+        form === "greet"
+          ? L(c.lang, "Hola. ¿Cómo puedo ayudarte?", "Hello. How can I help you?")
+          : L(c.lang, "¿Sí?", "Yes?"),
+        { nameCall: { form, variant: c.callIndex } },
+      );
+    }
+    // (2) EL RENOMBRE: el candidato se lee del texto tal como se
+    // escribió (rawR conserva mayúsculas y acentos: «Lumí» llega
+    // «Lumí»); la intención sin nombre pide el nombre de vuelta.
+    const candPatterns: RegExp[] = [
+      /(?:quiero|puedo|te quiero|te puedo|quisiera) llamar(?:te)?\s+(.+)$/i,
+      /(?:desde ahora|a partir de ahora) te llamas\s+(.+)$/i,
+      /te vas a llamar\s+(.+)$/i,
+      /cambiar(?:te)? (?:el |tu )?nombre a\s+(.+)$/i,
+      /tu nombre nuevo es\s+(.+)$/i,
+      /(?:i want to|i wanna|can i|may i|let me|i will|i'll) call you\s+(.+)$/i,
+      /change your name to\s+(.+)$/i,
+      /your new name is\s+(.+)$/i,
+      /from now on (?:you're|you are|your name is)\s+(.+)$/i,
+    ];
+    let candidate: string | null = null;
+    for (const re of candPatterns) {
+      const m = rawR.match(re);
+      if (m) {
+        const cleaned = cleanAdvisorName(m[1]);
+        if (cleaned && !/^(cuanto|cuando|que|como|donde|what|when|how|if|porque|why)\b/i.test(cleaned)) { candidate = cleaned; break; }
+      }
+    }
+    if (candidate) {
+      return selfAnswer(renameQuestion(c.lang, candidate), { rename: { name: candidate } });
+    }
+    if (
+      /(quiero (ponerte|darte) (un |otro )?nombre|quiero cambiar(te)? (el|tu) nombre|me aburri de tu nombre|ya no me gusta tu nombre|cambiemos tu nombre)/.test(folded)
+      || /(quiero|puedo|te quiero|te puedo) llamar(te)?[.!?]*$/.test(folded)
+      || /(i want to (give you a name|change your name|rename you|call you)|can i call you|i am tired of your name|im tired of your name|i got bored (of|with) your name)/.test(folded)
+    ) {
+      return selfAnswer(renameAskBack(c.lang), { rename: { name: null } });
+    }
+    // (3) LAS PREGUNTAS SOBRE SÍ MISMO: honestas y cálidas, en primera
+    // persona. No soy ChatGPT ni Gemini: soy el Asesor interno de
+    // Faro, y respondo desde el teléfono, con el libro de la persona.
+    const mine = c.advisorName ?? defaultAdvisorName(c.lang);
+    if (/(como te llamas|que nombre tienes|cual es tu nombre|what'?s your name|what is your name)/.test(folded)) {
+      return selfAnswer(c.advisorName
+        ? L(c.lang, `Me llamo ${mine}. Soy tu Asesor en Faro — pregúntame por tu dinero cuando quieras.`, `My name is ${mine}. I'm your Advisor in Faro — ask me about your money any time.`)
+        : L(c.lang, `Me llamo ${mine} — así nací en Faro. Si quieres ponerme otro nombre, dime «quiero llamarte…» y lo cambiamos entre los dos.`, `My name is ${mine} — that's how I was born in Faro. If you'd like to give me another name, say “I want to call you…” and we'll change it together.`));
+    }
+    if (/(chatgpt|gemini|gpt|grok|claude|modelo de lenguaje|language model|que modelo|what model|eres una? (ia|inteligencia artificial)|are you (an? )?ai\b|inteligencia artificial|eres un robot|are you a robot)/.test(folded)) {
+      return selfAnswer(L(c.lang,
+        "No soy ChatGPT ni Gemini, ni ningún modelo de lenguaje externo. Soy el Asesor interno de Faro: funciono con las reglas de la app y tu libro, aquí en tu teléfono, sin enviar tus preguntas a servidores de modelos. Lo que me preguntas se queda entre tu libro y tú.",
+        "I'm not ChatGPT or Gemini, or any external language model. I'm Faro's built-in Advisor: I run on the app's rules and your book, right here on your phone, without sending your questions to model servers. What you ask me stays between your book and you."));
+    }
+    if (/(quien te (hizo|creo|programo|desarrollo)|who (made|created|built|programmed) you)/.test(folded)) {
+      return selfAnswer(L(c.lang,
+        "Me hizo el equipo de Faro, como parte de la app. Nací con ella, y aprendo de tu libro: tus palabras para tus cosas, solo cuando tú me las confirmas.",
+        "The Faro team made me, as part of the app. I was born with it, and I learn from your book: your words for your things, only when you confirm them for me."));
+    }
+    if (/(eres (humano|humana|una persona|real)|are you (human|a person|real)\b)/.test(folded)) {
+      return selfAnswer(L(c.lang,
+        "No. Soy un programa — el Asesor de Faro — y te lo digo sin rodeos. Lo mío es tu libro: lo leo entero y te respondo con tus números.",
+        "No. I'm a program — Faro's Advisor — and I'll tell you plainly. My thing is your book: I read all of it and answer with your numbers."));
+    }
+    if (/(sin internet|sin conexion|fuera de linea|offline|necesitas internet|funcionas sin|servidores|servers|do you (work|need).*(offline|internet)|need the internet)/.test(folded)) {
+      return selfAnswer(L(c.lang,
+        "Para responderte no necesito internet: leo tu libro aquí, en tu teléfono. La red solo entra si tu cuenta sincroniza tus libros entre aparatos — eso es la nube de Faro, no mi cabeza.",
+        "To answer you, I don't need the internet: I read your book right here, on your phone. The network only comes in if your account syncs your books across devices — that's Faro's cloud, not my head."));
+    }
+    if (/(donde vives|donde estas|where do you live|where are you)/.test(folded)) {
+      return selfAnswer(L(c.lang,
+        "Vivo en tu teléfono, dentro de Faro, junto a tu libro. Cuando cierras la app, me quedo aquí, esperándote.",
+        "I live on your phone, inside Faro, next to your book. When you close the app, I stay here, waiting for you."));
+    }
+    if (bareSelf === "como estas" || bareSelf === "como te va" || bareSelf === "how are you" || bareSelf === "hows it going" || bareSelf === "how is it going") {
+      return selfAnswer(L(c.lang,
+        "Yo siempre estoy listo: tu libro abierto y la oreja puesta. ¿Qué quieres saber de tu dinero?",
+        "I'm always ready: your book open and my ear out. What would you like to know about your money?"));
+    }
+    // LAS GRACIAS A SOLAS NO SON UNA PUERTA (cerca del hilo, ola
+    // 479): «gracias» es el turno nulo registrado del examen de
+    // conversaciones — calla para no romper el hilo, y el
+    // seguimiento posterior acierta sobre el marco intacto. La
+    // calidez vive en las preguntas sobre sí mismo, no en robar el
+    // turno vacío.
+    if (/(quien eres|que eres|who are you|what are you(?![a-z])|presentate|hablame de ti|tell me about yourself)/.test(folded)) {
+      return selfAnswer(c.advisorName
+        ? L(c.lang,
+          `Soy ${mine}, tu Asesor en Faro: vivo dentro de la app, en tu teléfono. Leo tu libro — tus gastos, tus ahorros, tus deudas — y te respondo con tus propios números. No soy una persona, y no finjo serlo: soy la parte de Faro que conversa contigo.`,
+          `I'm ${mine}, your Advisor in Faro: I live inside the app, on your phone. I read your book — your spending, your savings, your debts — and answer with your own numbers. I'm not a person, and I don't pretend to be: I'm the part of Faro that talks with you.`)
+        : L(c.lang,
+          "Soy el Asesor de Faro: vivo dentro de la app, en tu teléfono. Leo tu libro — tus gastos, tus ahorros, tus deudas — y te respondo con tus propios números. No soy una persona, y no finjo serlo: soy la parte de Faro que conversa contigo.",
+          "I'm Faro's Advisor: I live inside the app, on your phone. I read your book — your spending, your savings, your debts — and answer with your own numbers. I'm not a person, and I don't pretend to be: I'm the part of Faro that talks with you."));
+    }
+  }
 
   // 0 · EL ESCENARIO (injerto de la fusión, 1.3.355): «si sacara $X, ¿qué
   // impacto tendría en mis ahorros?» es cuenta-origen con monto, aunque

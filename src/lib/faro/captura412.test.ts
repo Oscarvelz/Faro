@@ -33,7 +33,11 @@ test("412 · la introducción y los límites se quedan; «lo que todavía no» e
   // con nombre elegido la abre el nombre; sin nombre vuelve intacta,
   // palabra por palabra (la cerca de la 363). El texto sigue siendo el
   // del banco; lo que cambia es solo la presentación.
-  assert.ok(box.includes('<p className="ask-verdict">{addressHeadline(c.intro, personName)}</p>'), "la introducción abre la respuesta");
+  // 1.3.537 (fallo de Oscar): la presentación se FIRMA con el nombre
+  // del propio Asesor — selfIntro antepone «Soy Lumi. » cuando la
+  // persona le puso nombre; sin nombre elegido, selfIntro es "" y la
+  // línea queda como la dejó la 535, palabra por palabra.
+  assert.ok(box.includes('<p className="ask-verdict">{addressHeadline(selfIntro(lang, advisorName) + c.intro, personName)}</p>'), "la introducción abre la respuesta, firmada si el Asesor tiene nombre");
   assert.ok(box.includes('<p className="ask-note">{c.limits}</p>'), "los límites cierran, como siempre");
   assert.ok(box.includes("capsOpen === c.groups.length"), "el grupo de lo que falta es una tarjeta más, la última");
   assert.ok(box.includes('className="ask-caps-note"'), "su nota vive dentro de su tarjeta");
