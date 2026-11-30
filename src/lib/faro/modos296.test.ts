@@ -213,7 +213,11 @@ describe("modos296: las reglas nacen acotadas (registro §3.5)", () => {
   it("la regla pace en Ritmo es descripción: sin % de hoy ni cierre proyectado", () => {
     const { book, key } = house("ritmo");
     const names = makeNamer(book.structure, "es");
-    const pace = adviceRules(book, key, "es", names, { today: new Date() }).find((r) => r.id === "pace");
+    // OLA 539 (enmienda de calendario): «hoy» fijado a mitad del
+    // mes del arco, como la 297 ya hacía con su censo — pace
+    // calla por diseño el último día del mes y la fecha real
+    // mataba la cerca cada fin de mes.
+    const pace = adviceRules(book, key, "es", names, { today: new Date(`${key}-15T12:00:00`) }).find((r) => r.id === "pace");
     assert.ok(pace, "la casa de muestra hace hablar a la regla pace en Ritmo");
     assert.ok(!/cerrarías en unos/.test(pace.say), pace.say);
     assert.ok(!/%/.test(pace.num), pace.num);

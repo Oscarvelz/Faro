@@ -169,10 +169,26 @@ describe("el nombre del Asesor · las preguntas sobre sí mismo", () => {
     assert.match(es, /Asesor interno de Faro/);
     assert.match(es, /sin enviar tus preguntas a servidores de modelos/);
     assert.match(verdict(ask("¿Qué modelo de lenguaje eres?", "es")), /No soy ChatGPT/);
-    assert.match(verdict(ask("¿Eres una IA?", "es")), /No soy ChatGPT/);
     const en = verdict(ask("Are you Gemini?", "en"));
     assert.match(en, /not ChatGPT or Gemini/);
     assert.match(en, /built-in Advisor/);
+  });
+  test("la IA genérica no arrastra marcas, y «qué IA eres» ya no calla (fallo de Oscar, ola 539)", () => {
+    // Fallo de Oscar (2026-11-30, con su captura): no hay
+    // necesidad de mencionar a ChatGPT o Gemini cuando la
+    // pregunta sobre IA es genérica. La honestidad es la misma;
+    // los nombres solo salen cuando la pregunta los trae.
+    const es = verdict(ask("¿Eres una IA?", "es"));
+    assert.match(es, /inteligencia artificial/);
+    assert.match(es, /Asesor interno de Faro/);
+    assert.ok(!/ChatGPT|Gemini/.test(es), "la genérica no nombra marcas");
+    assert.ok(!/ChatGPT|Gemini/.test(verdict(ask("¿Eres un robot?", "es"))), "el robot tampoco");
+    const en = verdict(ask("Are you an AI?", "en"));
+    assert.match(en, /artificial intelligence/);
+    assert.ok(!/ChatGPT|Gemini/.test(en), "the generic one names no brands");
+    // «¿Qué IA eres?» caía en silencio: es del mismo espacio.
+    assert.match(verdict(ask("¿Qué IA eres?", "es")), /inteligencia artificial/);
+    assert.match(verdict(ask("What AI are you?", "en")), /artificial intelligence/);
   });
   test("quién es, quién lo hizo, si es humano, dónde vive, sin internet", () => {
     assert.match(verdict(ask("¿Quién eres?", "es")), /Soy el Asesor de Faro/);

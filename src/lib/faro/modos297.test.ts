@@ -82,9 +82,15 @@ describe("modos297: el censo de alertas nace en la fuente (T-5)", () => {
     const key = Object.keys(book.months).filter((k) => (book.months[k]?.lines.length ?? 0) > 0).sort().at(-1)!;
     const census = alertCensus(book, key, "es", names, { today: new Date(`${key}-15T12:00:00`) });
     const paceCount = census.find((c) => c.id === "pace")?.count ?? 0;
-    const toRitmo = modeImpact(book, "ritmo", "es");
-    const toEsencial = modeImpact(book, "esencial", "es");
-    const toCompleto = modeImpact(book, "completo", "es");
+    // OLA 539 (enmienda de calendario): el impacto se cuenta
+    // contra la MISMA fecha fijada del censo, con el refDay que
+    // modeImpact trae para eso (C3-2) — sin fijarla, el impacto
+    // leía la fecha real y pace, que calla el último día del
+    // mes por diseño, desaparecía del impacto pero no del
+    // censo: la cerca moría cada fin de mes.
+    const toRitmo = modeImpact(book, "ritmo", "es", `${key}-15`);
+    const toEsencial = modeImpact(book, "esencial", "es", `${key}-15`);
+    const toCompleto = modeImpact(book, "completo", "es", `${key}-15`);
     assert.equal(toCompleto.alerts.length, 0, "sin bajada no hay impacto de avisos");
     assert.ok(!toRitmo.alerts.some((a) => a.id === "pace"), "bajar a Ritmo NO cuenta pace: sigue llegando en forma lineal");
     if (paceCount > 0) {

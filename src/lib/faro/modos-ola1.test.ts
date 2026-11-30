@@ -301,7 +301,12 @@ describe("ola1 · el Asesor sin disfraces", () => {
     book.settings.mode = "ritmo";
     const key = Object.keys(book.months).filter((k) => (book.months[k]?.lines.length ?? 0) > 0).sort().at(-1)!;
     const names = makeNamer(book.structure, "es");
-    const pace = adviceRules(book, key, "es", names, { today: new Date() }).find((r) => r.id === "pace");
+    // OLA 539 (enmienda de calendario): «hoy» se fija a mitad del
+    // mes del arco — la regla pace calla por diseño el último día
+    // del mes (no quedan días que describir), así que leer la
+    // fecha real hacía morir esta cerca cada fin de mes y para
+    // siempre al salir el calendario del arco (jun–nov 2026).
+    const pace = adviceRules(book, key, "es", names, { today: new Date(`${key}-15T12:00:00`) }).find((r) => r.id === "pace");
     assert.ok(pace, "la casa de muestra hace hablar a la regla pace en Ritmo");
     assert.ok(!/cierras el mes con|se acaba el|close the month with|runs out on/.test(pace.say), `proyección en la frase: ${pace.say}`);
     assert.ok(!/días$|days$/.test(pace.num.trim()), `la cifra-teaser ya no es «días que dura»: ${pace.num}`);

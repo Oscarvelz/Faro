@@ -48,6 +48,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.539",
+    date: "2026-11-30",
+    level: "grande",
+    topic: "preguntar-asesor",
+    title: { es: "La última compra, oída como la preguntas", en: "The last purchase, heard the way you ask it" },
+    points: {
+      es: [
+        "Preguntar «qué fue lo último que compré» — con o sin acentos y con o sin signos — ya tiene respuesta: tu última compra, con su monto y su fecha.",
+        "El espacio entero quedó oído: mi última compra, la compra más reciente, “my last purchase”, “what did I buy last?” y sus hermanas, en los dos idiomas.",
+        "Y si le preguntas si es una IA sin nombrar a nadie, responde con la misma honestidad sin arrastrar marcas: las nombra solo cuando tu pregunta las trae.",
+      ],
+      en: [
+        "Asking “what was the last thing I bought” — with or without accents or question marks — now gets its answer: your last purchase, with its amount and its date.",
+        "The whole space is heard now: my last purchase, the most recent purchase, “¿cuál fue mi última compra?” and their sisters, in both languages.",
+        "And if you ask whether it is an AI without naming anyone, it answers with the same honesty and no dragged-in brands: it names them only when your question does.",
+      ],
+    },
+  },
+  {
     version: "1.3.538",
     date: "2026-11-29",
     level: "grande",

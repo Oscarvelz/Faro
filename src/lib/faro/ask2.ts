@@ -2139,8 +2139,16 @@ function recenciaAnswer(c: Ctx, folded: string): BankResult | null {
   } else if (/tienda|store/.test(folded)) {
     pool = lines.filter((l) => l.kind === "purchase" && !!l.storeId);
     what = L(c.lang, "la última tienda", "the last store");
-  } else if (/compre|compra|bought|purchase/.test(folded)) {
+  } else if (/compre|compra|bought|purchase|buy/.test(folded)) {
     pool = lines.filter((l) => l.kind === "purchase");
+    // OLA 539 (captura de Oscar, 2026-11-30): «¿qué fue lo último
+    // que compré?» — sin acentos y sin signos — caía en silencio
+    // sobre su propio libro: la rama solo miraba las líneas de la
+    // clase «purchase», y el libro de una persona anota sus
+    // compras como salidas. Si el libro trae compras de esa
+    // clase, mandan ellas; si no, la última compra de la persona
+    // es su última salida — la misma dirección que el gasto.
+    if (!pool.length) pool = lines.filter((l) => isOut(l));
     what = L(c.lang, "la última compra", "the last purchase");
   } else if (/gasto|gaste|gastado|spent|spending|expense/.test(folded)) {
     // OLA 60: «¿cuál fue mi último gasto?» no tenía rama — caía al
@@ -15265,16 +15273,26 @@ function answerSingle(
     // (3) LAS PREGUNTAS SOBRE SÍ MISMO: honestas y cálidas, en primera
     // persona. No soy ChatGPT ni Gemini: soy el Asesor interno de
     // Faro, y respondo desde el teléfono, con el libro de la persona.
+    // OLA 539 (fallo de Oscar, 2026-11-30): las marcas solo se
+    // nombran cuando la pregunta las nombra o pregunta por el
+    // modelo; la pregunta genérica («¿eres una IA?») recibe la
+    // misma honestidad sin arrastrar nombres que nadie mencionó.
+    // Y «¿qué IA eres?» entra al espacio: caía en silencio.
     const mine = c.advisorName ?? defaultAdvisorName(c.lang);
     if (/(como te llamas|que nombre tienes|cual es tu nombre|what'?s your name|what is your name)/.test(folded)) {
       return selfAnswer(c.advisorName
         ? L(c.lang, `Me llamo ${mine}. Soy tu Asesor en Faro — pregúntame por tu dinero cuando quieras.`, `My name is ${mine}. I'm your Advisor in Faro — ask me about your money any time.`)
         : L(c.lang, `Me llamo ${mine} — así nací en Faro. Si quieres ponerme otro nombre, dime «quiero llamarte…» y lo cambiamos entre los dos.`, `My name is ${mine} — that's how I was born in Faro. If you'd like to give me another name, say “I want to call you…” and we'll change it together.`));
     }
-    if (/(chatgpt|gemini|gpt|grok|claude|modelo de lenguaje|language model|que modelo|what model|eres una? (ia|inteligencia artificial)|are you (an? )?ai\b|inteligencia artificial|eres un robot|are you a robot)/.test(folded)) {
+    if (/(chatgpt|gemini|gpt(?![a-z])|grok|claude|modelo de lenguaje|language model|que modelo|what model)/.test(folded)) {
       return selfAnswer(L(c.lang,
         "No soy ChatGPT ni Gemini, ni ningún modelo de lenguaje externo. Soy el Asesor interno de Faro: funciono con las reglas de la app y tu libro, aquí en tu teléfono, sin enviar tus preguntas a servidores de modelos. Lo que me preguntas se queda entre tu libro y tú.",
         "I'm not ChatGPT or Gemini, or any external language model. I'm Faro's built-in Advisor: I run on the app's rules and your book, right here on your phone, without sending your questions to model servers. What you ask me stays between your book and you."));
+    }
+    if (/(eres una? (ia|inteligencia artificial)|are you (an? )?ai\b|inteligencia artificial|eres un robot|are you a robot|que ia eres|what ai are you)/.test(folded)) {
+      return selfAnswer(L(c.lang,
+        "Soy una inteligencia artificial, pero no un modelo de lenguaje de los que viven en servidores: soy el Asesor interno de Faro. Funciono con las reglas de la app y tu libro, aquí en tu teléfono, sin enviar tus preguntas a ninguna parte. Lo que me preguntas se queda entre tu libro y tú.",
+        "I'm an artificial intelligence, but not one of the language models that live on servers: I'm Faro's built-in Advisor. I run on the app's rules and your book, right here on your phone, without sending your questions anywhere. What you ask me stays between your book and you."));
     }
     if (/(quien te (hizo|creo|programo|desarrollo)|who (made|created|built|programmed) you)/.test(folded)) {
       return selfAnswer(L(c.lang,
@@ -16087,7 +16105,13 @@ function answerSingle(
   // pagar de nuevo?» es su otra mitad y el gatillo viejo («ultim»)
   // no la dejaba ni entrar; las voces de la próxima paga se suman
   // a las de la Ola 28 sin quitar ninguna.
-  if (/(ultim|last time|last thing|last (remittance|remesa|amount|send|sent|payment|pago)|last (get|got) paid|cuando fue|pagar de nuevo|van a pagar|cuando (me pagan|cobro)|proximo (pago|sueldo|salario|ingreso)|proxima paga|next pay|get paid again|when (will|do) i get paid|when did i last|what was the last|the last (amount|payment|paycheck|remittance)|ya (cayo|callo|entro|llego|aparecio)|todavia no (cayo|entro|llego|aparece)|(revisa|checa|fijate|confirmame|revisame|verifica) si ya|has it arrived|come in yet|has (my|the|it) .* (landed|arrived)|llego mi (salario|sueldo|pago|cheque)|ha llegado mi)/.test(folded)) {
+  // OLA 539: la puerta aprende el resto del espacio de lo último
+  // que se compró (captura de Oscar, 2026-11-30): «my last
+  // purchase», «my last expense», «what did I buy last», «la
+  // compra más reciente», «most recently» — la puerta solo oía
+  // «ultim» y las formas inglesas con «the last», y la mitad del
+  // espacio moría antes de llegar a la familia.
+  if (/(ultim|last time|last thing|last (remittance|remesa|amount|send|sent|payment|pago|purchase|expense|buy)|last (get|got) paid|buy last|bought last|(compra|gasto|pago|ingreso|remesa) mas reciente|lo mas reciente|most recent|cuando fue|pagar de nuevo|van a pagar|cuando (me pagan|cobro)|proximo (pago|sueldo|salario|ingreso)|proxima paga|next pay|get paid again|when (will|do) i get paid|when did i last|what was the last|the last (amount|payment|paycheck|remittance)|ya (cayo|callo|entro|llego|aparecio)|todavia no (cayo|entro|llego|aparece)|(revisa|checa|fijate|confirmame|revisame|verifica) si ya|has it arrived|come in yet|has (my|the|it) .* (landed|arrived)|llego mi (salario|sueldo|pago|cheque)|ha llegado mi)/.test(folded)) {
     const r = recenciaAnswer(c, folded);
     if (r) return r;
   }
