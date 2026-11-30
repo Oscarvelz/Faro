@@ -48,6 +48,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.538",
+    date: "2026-11-29",
+    level: "grande",
+    title: { es: "La pregunta de muestra rota", en: "The sample question rotates" },
+    topic: "preguntar-asesor",
+    points: {
+      es: [
+        "La pregunta de ejemplo de la caja ya no es siempre la misma: rota entre doce, todas del mismo largo, y cada vez que abres Preguntar sale la siguiente.",
+        "Todas son preguntas que el Asesor sí sabe responder: cuánto gastaste, cuánto te queda, cuánto debes, cuándo vence algo, cómo vas.",
+      ],
+      en: [
+        "The sample question in the box is no longer always the same: it rotates among twelve, all about the same length, and each time you open Ask the next one shows.",
+        "Every one is a question the Advisor really can answer: how much you spent, what you have left, what you owe, when something is due, how you're doing.",
+      ],
+    },
+  },
+  {
     version: "1.3.537",
     date: "2026-11-29",
     level: "grande",

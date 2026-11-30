@@ -97,6 +97,7 @@ import { useFaroUser } from "@/spa/gates";
 import { addressHeadline, chosenNameOf } from "@/lib/faro/personname";
 import { dayPartOf, greetingLine, markGreeted, shouldGreet } from "@/lib/faro/greeting";
 import { advisorNameOf, askTitle, cleanAdvisorName, greetCallLine, houseQuestion, renameAskBack, renameQuestion, selfIntro, summonLine } from "@/lib/faro/advisorname";
+import { sampleQuestion, takeSampleIndex } from "@/lib/faro/samples";
 import { saveAdvisorName } from "@/spa/cloud";
 
 /** LA PALABRA DEL USUARIO PARA SU CUENTA (Ola 11, integración
@@ -162,6 +163,11 @@ export function AskBox() {
     markGreeted(now, lg);
     return greetingLine(lg, personName, dayPartOf(now));
   });
+  // 1.3.538 · LA MUESTRA QUE ROTA (samples.ts): cada apertura de la
+  // caja toma la siguiente pregunta del banco de muestras; el par
+  // va alineado por intención, así que cambiar de idioma enseña la
+  // pareja de la misma pregunta.
+  const [sampleIdx] = useState(() => takeSampleIndex());
   const [text, setText] = useState("");
   const [result, setResult] = useState<BankResult | null>(null);
   const [asked, setAsked] = useState("");
@@ -725,7 +731,7 @@ export function AskBox() {
           data-anchor="ask-input"
           rows={1}
           value={text}
-          placeholder={L("¿Puedo gastar $100 en zapatos?", "Can I spend $100 on shoes?")}
+          placeholder={sampleQuestion(lang, sampleIdx)}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(text); } }}
         />
