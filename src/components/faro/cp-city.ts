@@ -55,6 +55,18 @@ export function mountCpCity() {
     // the city stuck still (and the sweep silenced) for the rest of the session.
     const still = () => { if (moving()) html.setAttribute("data-cp-still", ""); else html.removeAttribute("data-cp-still"); };
     new MutationObserver(still).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-moving"] });
+
+    // 1.3.532: the frames that hide the city (the cold-start splash, the sign-in gate, the boot frame) and the
+    // Archive that dims it are watched from here and carried as attributes on <html> — data-cp-blocked and
+    // data-cp-arch. The CSS gates used to read the same frames through :has(): one selector the whole display
+    // hung from, and a WebView that cannot evaluate :has() drops the rule entire, so the city never showed at
+    // all (Oscar's phone, 2026-11-29). querySelector and a plain attribute selector evaluate everywhere.
+    const frames = () => {
+      if (document.querySelector(".sp, main.gate, main.splash")) html.setAttribute("data-cp-blocked", ""); else html.removeAttribute("data-cp-blocked");
+      if (document.querySelector(".arch")) html.setAttribute("data-cp-arch", ""); else html.removeAttribute("data-cp-arch");
+    };
+    frames();
+    new MutationObserver(frames).observe(document.body, { subtree: true, childList: true });
   };
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount, { once: true });
 

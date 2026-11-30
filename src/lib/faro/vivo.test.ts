@@ -122,9 +122,15 @@ test("hud: no money figure is ever animated (Faro's figure law); motion sits beh
 });
 
 test("vivo 1.3.205: the city and the sweep live only behind the drawn screens (never splash, boot, gates or teardown)", () => {
-  const gate = 'html[data-theme="cyberpunk"][data-cp-shell]:not(.booting):not(:has(.sp, main.gate, main.splash))';
+  // ENMIENDA 1.3.532: la puerta ya no lee los marcos con :has() — un WebView que no sabe
+  // evaluarlo tira la regla entera y la ciudad no se veía nunca (el teléfono de Oscar).
+  // Ahora cp-city.ts vigila los marcos y los lleva como atributo data-cp-blocked; la
+  // puerta CSS es un selector de atributo plano. La semántica es la misma de la 205.
+  const gate = 'html[data-theme="cyberpunk"][data-cp-shell]:not([data-cp-blocked])';
   assert.ok(strip.includes(`${gate} .cp-city {`), "city shown only with the shell gate");
   assert.ok(strip.includes(`${gate} .cp-scan {`), "sweep layer shown only with the shell gate");
+  assert.match(ts, /document\.querySelector\("\.sp, main\.gate, main\.splash"\)/, "cp-city vigila los marcos que la esconden");
+  assert.match(ts, /html\.setAttribute\("data-cp-blocked", ""\)/, "el marco presente se lleva como atributo");
   assert.match(ts, /export function cpShellLive\(\)/);
   assert.match(ts, /!html\.hasAttribute\("data-cp-shell"\)\) return;/);
   assert.match(ts, /childList: true, attributes: true, attributeFilter: \["data-moving"\]/);

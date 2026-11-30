@@ -40,6 +40,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.532",
+    date: "2026-11-29",
+    level: "grande",
+    title: { es: "La ciudad de Cyberpunk vuelve a verse", en: "Cyberpunk's city is visible again" },
+    topic: "temas",
+    points: {
+      es: [
+        "La ciudad que vive al fondo de Cyberpunk — sus torres, su lluvia, sus luces — dejó de verse en algunos teléfonos: su puerta dependía de una pieza que no todo navegador sabe leer, y al fallar esa pieza la ciudad entera se apagaba en silencio.",
+        "Ahora la puerta es simple y la vigila la propia app: la ciudad se muestra tras tus pantallas y se esconde solo en el arranque y en las puertas de entrada, como siempre debió ser.",
+      ],
+      en: [
+        "The city that lives behind Cyberpunk — its towers, its rain, its lights — had stopped showing on some phones: its gate depended on a piece not every browser can read, and when that piece failed the whole city went dark in silence.",
+        "Now the gate is simple and the app itself watches it: the city shows behind your screens and hides only at start-up and at the entry gates, as it always should have.",
+      ],
+    },
+  },
+  {
     version: "1.3.531",
     date: "2026-11-29",
     level: "menor",

@@ -16,7 +16,7 @@
 //    se anima; y la cabecera se remonta con la firma de la vista para re-dispararlo;
 //  - la guardia de Sunset: el peligro de la puerta es var(--bad), nunca el
 //    melocotón de var(--accent);
-//  - el Archivo calma la ciudad de Cyberpunk por lugar (:has(.arch)).
+//  - el Archivo calma la ciudad de Cyberpunk por lugar (data-cp-arch desde la 1.3.532; antes :has(.arch)).
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -160,8 +160,10 @@ describe("el envoltorio por temas del Historial y el Archivo", () => {
   });
 
   it("Cyberpunk: el Archivo calma la ciudad por lugar, y la puerta va plana, sin resplandor", () => {
-    assert.ok(rules.some((r) => r.sel.includes('[data-theme="cyberpunk"]:has(.arch)') && r.sel.includes(".cp-city") && /opacity/.test(r.body)), "la ciudad se atenúa sobre el Archivo");
-    assert.ok(rules.some((r) => r.sel.includes(":has(.arch)") && /animation-play-state: paused/.test(r.body)), "sus capas quedan en pausa");
+    // ENMIENDA 1.3.532: el Archivo se lee como atributo data-cp-arch, que cp-city.ts vigila —
+    // la misma cura que la puerta de la ciudad (nada de :has() en su encendido).
+    assert.ok(rules.some((r) => r.sel.includes('[data-theme="cyberpunk"][data-cp-arch]') && r.sel.includes(".cp-city") && /opacity/.test(r.body)), "la ciudad se atenúa sobre el Archivo");
+    assert.ok(rules.some((r) => r.sel.includes("[data-cp-arch]") && /animation-play-state: paused/.test(r.body)), "sus capas quedan en pausa");
     const door = rules.find((r) => r.sel.includes('[data-theme="cyberpunk"]') && r.sel.includes(".ask-btn.is-danger"));
     assert.ok(door && /box-shadow: none/.test(door.body) && /text-shadow: none/.test(door.body), "el botón de peligro, plano");
     assert.ok(rules.some((r) => r.sel.includes(".ask.is-danger .ask-glow") && /display: none/.test(r.body)), "la ventana pierde su halo");

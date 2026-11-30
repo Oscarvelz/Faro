@@ -408,8 +408,8 @@
 /* El Archivo es el sótano de la ciudad: por LUGAR, no por batería, la ciudad
    ambiente cae a su estado más calmado sobre lo que descansa — atenuada y con
    sus capas en pausa, como manda la disciplina de .cp-city en vivo. */
-html[data-theme="cyberpunk"]:has(.arch) .cp-city { opacity: .38; }
-html[data-theme="cyberpunk"]:has(.arch) :is(.cp-city i, .cp-city b, .cp-kata) {
+html[data-theme="cyberpunk"][data-cp-arch] .cp-city { opacity: .38; }
+html[data-theme="cyberpunk"][data-cp-arch] :is(.cp-city i, .cp-city b, .cp-kata) {
   animation-play-state: paused !important;
 }
 
