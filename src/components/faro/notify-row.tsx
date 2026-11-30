@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Bell, BellOff, CalendarCheck, CalendarClock, ChevronDown, Gauge } from "lucide-react";
 import { useFaro } from "./provider";
+import { FoldEndArrow } from "./fold-end";
 import { Hint } from "./hint";
 import { inAndroidApp, native } from "@/spa/native";
 import "./sample-mode.css";
@@ -173,6 +174,7 @@ export function NotifyRow() {
             {kindRow("dues", CalendarClock, "Vencimientos", "Due dates", "Cuando un pago vence o está por vencer", "When a payment is due or about to be")}
             {paceWord ? kindRow("pace", Gauge, "Ritmo de gasto", "Spending pace", "Una vez por semana, si tu gasto se sale de tu patrón", "Once a week, if your spending leaves your pattern") : null}
             {kindRow("close", CalendarCheck, "Cierre del mes", "Month's close", "El resumen del mes que termina", "The finished month's summary")}
+            <FoldEndArrow lang={lang} onClose={() => setOpen(false)} />
           </div>
         ) : null}
         {canState && perm === "denied" ? (

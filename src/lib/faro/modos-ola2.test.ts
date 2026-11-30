@@ -472,10 +472,16 @@ describe("ola2 · cerca estructural: todo componente de cara nombra al sistema d
   // mismo en los tres modos, y sus escrituras viajan por los commits
   // del proveedor. Su hermana, mode-gate.tsx, no está aquí porque ella
   // sí nombra el sistema (importa el tipo Mode de lib/faro/mode).
+  // ENMIENDA 1.3.531 (La flechita del fondo): fold-end.tsx entra por
+  // la familia del cromo de pliegue — es la flecha que cierra un pliegue
+  // de Ajustes y desliza a su cabecera: no decide nada de modo, vive
+  // dentro de pliegues que sí nombran el sistema (Fold, Presentaciones,
+  // las tarjetas de Ajustes) y su única escritura es el desplazamiento
+  // de la vista.
   const EXEMPT = [
     "bank-figure.tsx", "bank-guides.tsx", "bank-import.tsx", "bank-mark.tsx", "bank-pick.tsx",
     "bank-settings.tsx", "battery-row.tsx", "book-side.tsx", "card-art.tsx", "category-gate.tsx",
-    "color-pick.tsx", "draft-row.tsx", "earnings.tsx", "finish.tsx", "focus-host.tsx", "folios-chips.tsx",
+    "color-pick.tsx", "draft-row.tsx", "earnings.tsx", "finish.tsx", "focus-host.tsx", "fold-end.tsx", "folios-chips.tsx",
     "icons.tsx", "manual-figure.tsx", "manual-text.tsx", "rewards-real.tsx",
     "sample-mode.tsx", "selection.tsx", "shared-view.tsx", "signature.tsx", "slip-apply.tsx", "stmt-scan.tsx", "sub-presets.tsx",
     "passive-folios.tsx", "to-top.tsx", "ui.tsx",

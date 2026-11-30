@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { BellOff, ChevronDown, Wallet } from "lucide-react";
 import { useFaro } from "./provider";
+import { FoldEndArrow } from "./fold-end";
 import { Hint } from "./hint";
 import { inAndroidApp, native } from "@/spa/native";
 import { NOTICE_SENDERS, forgetNoticeRule, noticeRulesOf } from "@/lib/faro/notices";
@@ -150,6 +151,7 @@ export function NoticesFold() {
                 ) : null}
               </>
             )}
+            <FoldEndArrow lang={lang} onClose={() => setOpen(false)} />
           </div>
         ) : null}
       </div>

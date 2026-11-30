@@ -40,6 +40,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.531",
+    date: "2026-11-29",
+    level: "menor",
+    title: { es: "Ajustes se pliega", en: "Settings now fold" },
+    topic: "novedades",
+    points: {
+      es: [
+        "Cada pliegue abierto de Ajustes lleva ahora, al fondo y a la derecha, una flechita en el color de la casa: un toque lo cierra y te desliza de vuelta a su cabecera.",
+        "Los grupos de Ajustes — La app, El libro, Aprender, El teléfono y Tus datos — también se pliegan desde su cabecera, y quedan como los dejes.",
+        "Arriba de La app va una ficha, Plegar, que los pliega todos de una vez; con todos plegados cambia a Desplegar.",
+      ],
+      en: [
+        "Every open fold in Settings now carries, at the bottom right, a little arrow in the house color: one tap closes it and slides you back to its header.",
+        "The Settings groups — The app, The book, Learn, The phone and Your data — also fold from their header, and stay as you leave them.",
+        "Above The app sits a chip, Fold, that folds them all at once; with all of them folded it changes to Unfold.",
+      ],
+    },
+  },
+  {
     version: "1.3.530",
     date: "2026-11-29",
     level: "menor",

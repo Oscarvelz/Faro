@@ -1,4 +1,5 @@
 import { AreaAdvisor } from "./area-advisor";
+import { FoldEndArrow } from "./fold-end";
 import { useTabletOne as useTabletOneAA } from "./book-side";
 import { DueAlertsCard } from "./due-alerts";
 import { BirthdayCards } from "./birthday-card";
@@ -24,7 +25,7 @@ import { peopleOf } from "@/lib/faro/people";
 import { formDirty } from "@/lib/faro/dirty";
 import { clearPanelExit, guardPanelExit, setPanelExit, type PanelExit } from "@/lib/faro/panel-exit";
 import { hasKeyNumbers } from "@/lib/faro/keynumbers";
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent, type ReactNode, type CSSProperties } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent, type ReactNode, type CSSProperties } from "react";
 import { AgendaCard, CoachHero, HealthCard, MoversCard, PaceCard, PulseCard, RuleCard, WaffleCard, takeHistoryMonth, useCoach } from "@/components/faro/panorama";
 import { CushionCard, KeyNumbers, LimitsCard, TimeCard } from "@/components/faro/study2";
 import { RemitCard } from "@/components/faro/remesas";
@@ -37,7 +38,7 @@ import { AskLearnedManager } from "@/components/faro/ask-learned";
 import { WaitlistSection, WishEntry, WishSheet } from "@/components/faro/waitlist";
 import { ProjectionSection } from "@/components/faro/projection";
 import { useMasonry, usePinchZoom } from "@/components/faro/pinch";
-import { RotateCcw, Languages, FolderTree, SlidersHorizontal, Keyboard, Hand, Hourglass, Lock, LockOpen, ShieldCheck, UserRound, ArrowDownLeft, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Check, ChevronDown, ChevronUp, CreditCard, Eraser, Eye, EyeOff, Filter, Gauge, GraduationCap, GripVertical, Image as ImageIcon, Info, Landmark, ListChecks, ClipboardList, Minus, Palette, Pencil, Pin, Plus, Repeat2, Search, Send, Settings as Gear, Smartphone, Sparkles, Trash2, Users, Wallet, X } from "lucide-react";
+import { RotateCcw, Languages, FolderTree, SlidersHorizontal, Keyboard, Hand, Hourglass, Lock, LockOpen, ShieldCheck, UserRound, ArrowDownLeft, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Check, ChevronDown, ChevronUp, CreditCard, Eraser, Eye, EyeOff, Filter, Gauge, GraduationCap, GripVertical, Image as ImageIcon, Info, Landmark, ListChecks, ClipboardList, Minus, Palette, Pencil, Pin, Plus, Repeat2, Search, Send, Settings as Gear, Smartphone, Sparkles, Trash2, Users, Wallet, X, FoldVertical, UnfoldVertical } from "lucide-react";
 import { APK_URL, androidBrowser, inAndroidApp, nativeCanPickContactName, nativePickContactName } from "@/spa/native";
 import { WidgetCard, WIDGET_REFRESH } from "./widget-host";
 import { AccountLocalNote, NameRow, UserButton } from "@/lib/auth/gates";
@@ -5902,6 +5903,7 @@ export function FoldShell({ open, tier = "md", className, children }: { open: bo
 function Fold({ id, topic, title, sub, icon: Icon, open, onToggle, children }: { id: string; topic: string; title: ReactNode; sub: string; icon: typeof Gear; open: boolean; onToggle: () => void; children: ReactNode }) {
   // Same row as Manual de uso / Importar movimientos: icon, bold title + (?), one-line subtitle, chevron.
   // The header is a div-button so the title's (?) can sit right after the title without nesting buttons.
+  const { lang } = useFaro();
   return (
     <section className="card manual-card aj-card" data-anchor={`aj-${id === "rate" ? "rules" : id}`} data-fold={id}>
       <div role="button" tabIndex={0} className="manual-row fold-btn aj-row" aria-expanded={open} onClick={onToggle}
@@ -5913,7 +5915,7 @@ function Fold({ id, topic, title, sub, icon: Icon, open, onToggle, children }: {
         </span>
         <ChevronDown className={open ? "fold-chev is-open" : "fold-chev"} />
       </div>
-      {open ? <div className="mt-3">{children}</div> : null}
+      {open ? <div className="mt-3">{children}<FoldEndArrow lang={lang} onClose={onToggle} /></div> : null}
     </section>
   );
 }
@@ -5922,15 +5924,81 @@ function Fold({ id, topic, title, sub, icon: Icon, open, onToggle, children }: {
  * piezas de siempre por territorio, sin tocar su contenido — el patrón de
  * Brizna, derivado de los tokens de Faro (clusters.css). En pantallas anchas
  * la masonería del tablero reparte por bandeja. */
-function Cluster({ title, hint, children }: { title: string; hint: string; children: ReactNode }) {
+/* EL PLIEGUE DE LOS GRUPOS (Oscar, 2026-11-29, con sus fotos): por orden y
+ * espacio, según la ley del envoltorio, cada grupo de Ajustes se pliega
+ * desde su cabecera, y una fichita arriba de «La app» los pliega o despliega
+ * todos de una vez. El estado vive fuera de React (un almacén del módulo,
+ * guardado por grupo en el aparato: faro.cluster.<id>) porque la ficha y
+ * los cinco grupos lo leen a la vez sin subirlo al árbol de Ajustes. Nacen
+ * abiertos, como siempre estuvieron; quedan como la persona los deje. */
+const CLUSTER_IDS = ["app", "book", "learn", "phone", "data"] as const;
+let clustersSnapshot: Record<string, boolean> | null = null;
+const clusterSubs = new Set<() => void>();
+function readClusters(): Record<string, boolean> {
+  if (clustersSnapshot) return clustersSnapshot;
+  const out: Record<string, boolean> = {};
+  for (const id of CLUSTER_IDS) {
+    try { out[id] = localStorage.getItem(`faro.cluster.${id}`) === "1"; } catch { out[id] = false; }
+  }
+  clustersSnapshot = out;
+  return out;
+}
+function writeCluster(id: string, closed: boolean) {
+  clustersSnapshot = { ...readClusters(), [id]: closed };
+  try { localStorage.setItem(`faro.cluster.${id}`, closed ? "1" : "0"); } catch { /* ignore */ }
+  for (const fn of clusterSubs) fn();
+}
+function useClusters(): Record<string, boolean> {
+  return useSyncExternalStore(
+    (fn) => { clusterSubs.add(fn); return () => { clusterSubs.delete(fn); }; },
+    readClusters,
+    readClusters,
+  );
+}
+
+function Cluster({ id, title, hint, children }: { id: string; title: string; hint: string; children: ReactNode }) {
+  const closedMap = useClusters();
+  const closed = !!closedMap[id];
   return (
-    <section className="cluster">
+    <section className={closed ? "cluster is-closed" : "cluster"} data-anchor={`aj-cluster-${id}`}>
       <header className="cluster-head">
-        <h2 className="cluster-title serif">{title}</h2>
-        <p className="cluster-hint">{hint}</p>
+        <div role="button" tabIndex={0} className="cluster-fold-btn" aria-expanded={!closed}
+          onClick={() => writeCluster(id, !closed)}
+          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); writeCluster(id, !closed); } }}>
+          <span className="cluster-head-text">
+            <h2 className="cluster-title serif">{title}</h2>
+            <p className="cluster-hint">{hint}</p>
+          </span>
+          <ChevronDown className={closed ? "fold-chev" : "fold-chev is-open"} />
+        </div>
       </header>
-      <div className="cluster-body">{children}</div>
+      {closed ? null : <div className="cluster-body">{children}</div>}
     </section>
+  );
+}
+
+/** La fichita de arriba de «La app»: pliega todos los grupos; con todos
+ * plegados, su nombre cambia a Desplegar, y viceversa. Se anuncia sutil
+ * solo la primera vez que se abren los Ajustes (la marca vive en el
+ * aparato: faro.clusters.seen) — un respiro del anillo, nada más. */
+function ClustersChip({ lang }: { lang: string }) {
+  const closedMap = useClusters();
+  const allClosed = CLUSTER_IDS.every((id) => closedMap[id]);
+  const [fresh] = useState<boolean>(() => {
+    try {
+      if (localStorage.getItem("faro.clusters.seen")) return false;
+      localStorage.setItem("faro.clusters.seen", "1");
+      return true;
+    } catch { return false; }
+  });
+  const flip = () => { for (const id of CLUSTER_IDS) writeCluster(id, !allClosed); };
+  return (
+    <div className="clusters-chip-row">
+      <button type="button" className={`clusters-chip${fresh ? " is-new" : ""}`} data-anchor="clusters-chip" aria-label={allClosed ? (lang === "en" ? "Unfold all the settings groups" : "Desplegar todos los grupos de ajustes") : (lang === "en" ? "Fold all the settings groups" : "Plegar todos los grupos de ajustes")} onClick={flip}>
+        {allClosed ? <UnfoldVertical aria-hidden /> : <FoldVertical aria-hidden />}
+        {allClosed ? (lang === "en" ? "Unfold" : "Desplegar") : (lang === "en" ? "Fold" : "Plegar")}
+      </button>
+    </div>
   );
 }
 
@@ -6286,7 +6354,8 @@ export function Settings() {
   return (
     <>
     <div ref={boardRef} className="grid gap-3 settings-board">
-      <Cluster title={lang === "en" ? "The app" : "La app"} hint={lang === "en" ? "How it looks and how it handles" : "Cómo se ve y cómo se maneja"}>
+      <ClustersChip lang={lang} />
+      <Cluster id="app" title={lang === "en" ? "The app" : "La app"} hint={lang === "en" ? "How it looks and how it handles" : "Cómo se ve y cómo se maneja"}>
       <Fold id="lang" icon={Languages} sub={lang === "en" ? "Spanish or English" : "Español o inglés"} topic="idioma" title={t("settings.lang")} open={openFold === "lang"} onToggle={() => toggle("lang")}>
         <div className="aj-seg" role="group" aria-label={t("settings.lang")}>
           {(["es", "en"] as const).map((id) => (
@@ -6478,7 +6547,7 @@ export function Settings() {
         </Fold>
       ) : null}
       </Cluster>
-      <Cluster title={lang === "en" ? "The book" : "El libro"} hint={lang === "en" ? "How your money is organized" : "Cómo se organiza tu dinero"}>
+      <Cluster id="book" title={lang === "en" ? "The book" : "El libro"} hint={lang === "en" ? "How your money is organized" : "Cómo se organiza tu dinero"}>
       <Fold id="structure" icon={FolderTree} sub={has("settings.structure-tree") ? (lang === "en" ? "Categories and stores" : "Categorías y tiendas") : t("settings.catalog")} topic="estructura" title={t("settings.structure")} open={openFold === "structure"} onToggle={() => toggle("structure")}>
         {/* Ola 10 (CARA-1): la tarjeta es de Ritmo (settings.structure-card),
             pero las SELECCIONES de plantilla son de Completo (fallo 35,
@@ -6586,7 +6655,7 @@ export function Settings() {
       </Fold>
       ) : null}
       </Cluster>
-      <Cluster title={lang === "en" ? "Learn" : "Aprender"} hint={lang === "en" ? "The manual and the lessons, at your pace" : "El manual y las lecciones, a tu paso"}>
+      <Cluster id="learn" title={lang === "en" ? "Learn" : "Aprender"} hint={lang === "en" ? "The manual and the lessons, at your pace" : "El manual y las lecciones, a tu paso"}>
       <section className="card manual-card" data-anchor="aj-manual" data-topic-box="manual">
         <button type="button" className="manual-row fold-btn" onClick={() => openManual("")}>
           <BookOpen aria-hidden />
@@ -6632,7 +6701,7 @@ export function Settings() {
         </Fold>
       ) : null}
       </Cluster>
-      <Cluster title={lang === "en" ? "The phone" : "El teléfono"} hint={lang === "en" ? "Faro also lives outside the app" : "Faro también vive fuera de la app"}>
+      <Cluster id="phone" title={lang === "en" ? "The phone" : "El teléfono"} hint={lang === "en" ? "Faro also lives outside the app" : "Faro también vive fuera de la app"}>
       <WidgetCard open={openFold === "widget"} onToggle={() => toggle("widget")} />
       <NotifyRow />
       <NoticesFold />
@@ -6655,7 +6724,7 @@ export function Settings() {
         </section>
       ) : null}
       </Cluster>
-      <Cluster title={lang === "en" ? "Your data" : "Tus datos"} hint={lang === "en" ? "Yours, saved and safe" : "Lo tuyo, guardado y a salvo"}>
+      <Cluster id="data" title={lang === "en" ? "Your data" : "Tus datos"} hint={lang === "en" ? "Yours, saved and safe" : "Lo tuyo, guardado y a salvo"}>
       <SampleRow />
       <Fold id="backup" icon={ShieldCheck} sub={lang === "en" ? "On device and in cloud" : "En el equipo y la nube"} topic="copias" title={t("settings.backup")} open={openFold === "backup"} onToggle={() => toggle("backup")}>
         <BackupPanel backups={backups} onNow={backupNow} onRestore={restoreBackup} />

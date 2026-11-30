@@ -27,6 +27,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, EyeOff, LayoutGrid, Pin, Search, X } from "lucide-react";
 import { useFaro, useFaroRoot } from "./provider";
 import { FoldShell } from "./screens";
+import { FoldEndArrow } from "./fold-end";
 import { Hint } from "./hint";
 import { preferOweTab } from "./debts";
 import { preferHistoryMonth } from "./panorama";
@@ -517,6 +518,7 @@ export function WidgetCard({ open, onToggle }: { open: boolean; onToggle: () => 
             {ledger ? <WidgetPinsSection /> : null}
             {pushLine ? <span className="wpush-line">{pushLine}</span> : null}
           </div>
+          <FoldEndArrow lang={lang} onClose={onToggle} />
         </div>
       ) : null}
     </section>

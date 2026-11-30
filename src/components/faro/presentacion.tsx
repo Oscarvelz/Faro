@@ -15,6 +15,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Bookmark, Camera, Check, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, Gauge, Globe, Hand, List, MessageCircle, Music, Pause, Play, Presentation, X } from "lucide-react";
 import { useFaroRoot } from "./provider";
+import { FoldEndArrow } from "./fold-end";
 import { useFaroUser } from "@/spa/gates";
 import { readPending, wasAsked } from "@/lib/faro/lockoffer";
 import { browserPackStorage } from "@/lib/faro/packguard";
@@ -302,6 +303,7 @@ export function PresentacionesCard() {
             {L(lang, "Nada de lo que veas toca tus libros: cada presentación actúa en un escenario vacío.",
               "Nothing you see touches your books: every presentation performs on an empty stage.")}
           </p>
+          <FoldEndArrow lang={lang} onClose={() => setOpen(false)} />
         </div>
       ) : null}
     </section>

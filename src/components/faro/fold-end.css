@@ -1,0 +1,36 @@
+/* La flechita del fondo: el tinte sutil de la casa (fondo del acento al
+ * 13%, borde al 45%, flecha en el acento entero), como los botones de
+ * tinte de Presupuesto. Su forma la manda el tema, como a toda la casa:
+ * los temas de esquinas cuadradas la heredan de sus propias reglas. */
+.fold-end {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+.fold-end-btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  cursor: pointer;
+}
+.fold-end-btn svg {
+  width: 20px;
+  height: 20px;
+}
+/* La cabecera de cada pliegue deja aire al deslizar hasta ella: la barra
+ * superior de la app no la tapa. */
+section.aj-card {
+  scroll-margin-top: 84px;
+}
+/* Cyberpunk imprime plano: la flecha hereda su corte, como los botones de
+ * confirmación (fallo de la 465). */
+[data-theme="cyberpunk"] .fold-end-btn {
+  border-radius: 2px;
+  clip-path: var(--cp-cut-sm);
+}
