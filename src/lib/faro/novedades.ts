@@ -48,6 +48,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.535",
+    date: "2026-11-29",
+    level: "grande",
+    title: { es: "El Asesor te saluda por tu nombre", en: "The Advisor greets you by name" },
+    topic: "nombre",
+    points: {
+      es: [
+        "Al abrir Preguntar, el Asesor saluda según la hora — buenos días, buenas tardes o buenas noches — y con tu nombre, si elegiste uno. Saluda al llegar, no a cada pregunta: vuelve a saludar cuando cambia el tramo del día.",
+        "La presentación de «¿Qué puede hacer el asesor?» también te nombra al abrir, como ya hacían la apertura de su lectura y la pregunta de la lista de espera.",
+        "Nada más lleva tu nombre: ni las cifras, ni los avisos, ni las respuestas de cada día. Se lee donde una persona lo diría, para que quieras leerlo y no odiarlo.",
+      ],
+      en: [
+        "When you open Ask, the Advisor greets you by the time of day — good morning, good afternoon or good evening — and by your name, if you chose one. It greets you on arrival, not at every question: it greets again when the day's stretch changes.",
+        "The presentation of “What can the Advisor do?” now names you as it opens, as the opening of its reading and the waiting list's question already did.",
+        "Nothing else carries your name: not the figures, not the notices, not the everyday answers. It reads where a person would say it, so you want to read it, not hate it.",
+      ],
+    },
+  },
+  {
     version: "1.3.534",
     date: "2026-11-29",
     level: "grande",

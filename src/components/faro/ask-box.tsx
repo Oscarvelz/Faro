@@ -93,6 +93,9 @@ import { findTopic } from "@/lib/manual/topics";
 import { Hint } from "./hint";
 import { importToast } from "./bank-dock";
 import { useFaro } from "./provider";
+import { useFaroUser } from "@/spa/gates";
+import { addressHeadline, chosenNameOf } from "@/lib/faro/personname";
+import { dayPartOf, greetingLine, markGreeted, shouldGreet } from "@/lib/faro/greeting";
 
 /** LA PALABRA DEL USUARIO PARA SU CUENTA (Ola 11, integración
  * 1.3.383): de la pregunta que trajo la vuelta («¿cuánto me queda en
@@ -134,6 +137,18 @@ function todayLocal(): string {
 
 export function AskBox() {
   const { session, lang, names, key, commit, commitGuarded, chooseMode, has, mode, fmt, goTopic } = useFaro();
+  // 1.3.535 · EL SALUDO (fallo de Oscar): al abrir la caja, el Asesor
+  // saluda según la hora — y por el nombre elegido, si lo hay — una vez
+  // por tramo del día, no a cada pregunta. La marca vive en el aparato
+  // (greeting.ts); sin nombre, saluda igual, sin nombre.
+  const personName = chosenNameOf(useFaroUser());
+  const [greet] = useState<string | null>(() => {
+    const now = new Date();
+    const lg = lang === "en" ? "en" : "es";
+    if (!shouldGreet(now, lg)) return null;
+    markGreeted(now, lg);
+    return greetingLine(lg, personName, dayPartOf(now));
+  });
   const [text, setText] = useState("");
   const [result, setResult] = useState<BankResult | null>(null);
   const [asked, setAsked] = useState("");
@@ -652,7 +667,7 @@ export function AskBox() {
       {caps ? (
         <div className="ask-card" data-anchor="ask-card">
           {(() => { const c = capabilitiesText(lang); return (<>
-            <p className="ask-verdict">{c.intro}</p>
+            <p className="ask-verdict">{addressHeadline(c.intro, personName)}</p>
             {/* 1.3.412 (Oscar): la descripción deja la lista interminable —
                 cada grupo es una tarjeta desplegable, una abierta a la vez,
                 todas cerradas al llegar. El texto no cambia: sale del banco. */}
@@ -967,6 +982,9 @@ export function AskBox() {
             </button>
           ) : null}
         </div>
+      ) : null}
+      {greet && !result && !caps && !relato && !programa && !orden && !crear ? (
+        <p className="ask-greet" data-anchor="ask-greet">{greet}</p>
       ) : null}
       {/* LA FILA «A LA MANO» (1.3.369; sitio corregido en la 1.3.371;
           orden fallado en la 1.3.376): vive SIEMPRE — también tras una

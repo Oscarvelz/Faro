@@ -21,6 +21,16 @@
  * aviso de vencimiento lo interpolan jamás: el Reading mismo no conoce
  * el nombre — se antepone al presentarlo, no al componerlo.
  *
+ * AMPLIACIÓN DE LA LISTA (1.3.535, fallo de Oscar del 2026-11-29): la
+ * lista crece con dos asientos, y solo dos: el saludo al abrir Preguntar
+ * (greeting.ts lo compone con el nombre ya leído, una vez por tramo del
+ * día) y la presentación de «¿Qué puede hacer el asesor?» (su intro,
+ * antepuesta al presentarla en ask-box, por la misma addressHeadline).
+ * La regla que manda, en su palabra: la persona debe querer leer su
+ * nombre, no odiar leerlo — el nombre se gasta donde una persona lo
+ * diría, jamás como muletilla. Las respuestas de Preguntar, las cifras
+ * y los avisos siguen fuera de la lista.
+ *
  * El nombre vive en la cuenta, nunca en el libro (cerca 5): este módulo
  * no lee ni escribe ningún LedgerState, y renombrar no reescribe nada
  * ya guardado (cerca 4) porque nada guardado lo contiene.
@@ -60,6 +70,9 @@ export function chosenNameOf(u: NameCarrier | null | undefined): string | null {
  */
 export function addressHeadline(headline: string, name: string | null): string {
   if (!name || !headline) return headline;
+  // El «I» inglés es pronombre, no mayúscula de apertura: no se baja
+  // («Oscar, I read your book», nunca «Oscar, i read…») — 1.3.535.
+  if (/^I[\s']/.test(headline)) return `${name}, ${headline}`;
   const first = headline.charAt(0);
   const lowered = /[A-ZÁÉÍÓÚÑ]/.test(first) ? first.toLowerCase() + headline.slice(1) : headline;
   return `${name}, ${lowered}`;

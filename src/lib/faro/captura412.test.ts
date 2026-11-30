@@ -29,7 +29,11 @@ test("412 · una abierta a la vez, y todas cerradas al llegar", () => {
 });
 
 test("412 · la introducción y los límites se quedan; «lo que todavía no» es la última tarjeta", () => {
-  assert.ok(box.includes('<p className="ask-verdict">{c.intro}</p>'), "la introducción abre la respuesta");
+  // 1.3.535 (fallo de Oscar): la intro se PRESENTA por addressHeadline —
+  // con nombre elegido la abre el nombre; sin nombre vuelve intacta,
+  // palabra por palabra (la cerca de la 363). El texto sigue siendo el
+  // del banco; lo que cambia es solo la presentación.
+  assert.ok(box.includes('<p className="ask-verdict">{addressHeadline(c.intro, personName)}</p>'), "la introducción abre la respuesta");
   assert.ok(box.includes('<p className="ask-note">{c.limits}</p>'), "los límites cierran, como siempre");
   assert.ok(box.includes("capsOpen === c.groups.length"), "el grupo de lo que falta es una tarjeta más, la última");
   assert.ok(box.includes('className="ask-caps-note"'), "su nota vive dentro de su tarjeta");

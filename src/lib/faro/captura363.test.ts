@@ -46,14 +46,23 @@ test("363 umbrales — la apertura y la pregunta gastan el nombre una vez, delan
   );
   // Lo que no empieza con letra mayúscula no se toca tras el nombre.
   assert.equal(addressHeadline("$340 es tu saldo.", "María"), "María, $340 es tu saldo.");
+  // 1.3.535: el «I» inglés es pronombre y no se baja al anteponer.
+  assert.equal(
+    addressHeadline("I read your book and answer with your own numbers.", "María"),
+    "María, I read your book and answer with your own numbers.",
+  );
   assert.equal(waitQuestion("es", "María"), "María, ¿todavía lo quieres?");
   assert.equal(waitQuestion("en", "María"), "María, do you still want it?");
 });
 
-test("363 cerca 2 — la lista cerrada: solo la apertura del Asesor y la pregunta de la espera gastan el nombre", () => {
+test("363 cerca 2 — la lista cerrada: la apertura, la espera y (1.3.535) el saludo y la presentación de la caja", () => {
   // El Reading se compone sin nombre: ni el motor del Asesor ni Preguntar
   // conocen chosenNameOf — el nombre se antepone SOLO al presentar la
   // apertura (screens) y en la tarjeta de la espera (waitlist).
+  // AMPLIACIÓN 1.3.535 (fallo de Oscar, 2026-11-29): la caja (ask-box)
+  // entra en la lista con dos asientos — el saludo al abrir y la intro
+  // de «¿Qué puede hacer el asesor?» — y nada más: las respuestas, las
+  // cifras y los avisos siguen sin nombre, para que no sea muletilla.
   assert.ok(!src("./advisor.ts").includes("chosenNameOf"), "advisor.ts no conoce el nombre");
   assert.ok(!src("./ask.ts").includes("chosenNameOf"), "ask.ts no conoce el nombre");
   assert.ok(!src("./ask2.ts").includes("chosenNameOf"), "ask2.ts no conoce el nombre");
@@ -63,9 +72,12 @@ test("363 cerca 2 — la lista cerrada: solo la apertura del Asesor y la pregunt
     .filter((f) => f.endsWith(".tsx"))
     .filter((f) => readFileSync(join(dir.pathname, f), "utf8").includes("chosenNameOf"))
     .sort();
-  assert.deepEqual(spenders, ["screens.tsx", "waitlist.tsx"]);
+  assert.deepEqual(spenders, ["ask-box.tsx", "screens.tsx", "waitlist.tsx"]);
   const screens = src("../../components/faro/screens.tsx");
   assert.ok(screens.includes("addressHeadline(reading.headline, personName)"), "la apertura se presenta con nombre");
+  const askbox = src("../../components/faro/ask-box.tsx");
+  assert.ok(askbox.includes("addressHeadline(c.intro, personName)"), "la presentación de la caja se presenta con nombre");
+  assert.ok(askbox.includes('data-anchor="ask-greet"'), "el saludo vive en la caja, al abrir");
 });
 
 test("363 cerca 5 — el nombre vive en la cuenta: ningún libro lo guarda y el lector no toca libros", () => {
