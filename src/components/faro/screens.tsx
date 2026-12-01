@@ -4586,7 +4586,12 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
       </section>
       {/* 1.3.122 tablet: the Asesor for whatever Central has picked (a card, an open pocket), else the month. */}
       {!focus && tabletOneAA && has("area.bars-6m") ? <AreaAdvisor area={deskArea} label={deskArea === "subs" ? (lang === "en" ? "Payments" : "Pagos") : undefined} onLeave={() => { lensReturn = lens === "all" ? null : { depth, lens }; }} /> : null}
-      {focus ? null : (
+      {/* 1.3.542 (Oscar, con fotos): sin ficha encendida, la lista de los
+          lentes no se enseña — Central en reposo muestra sus otros datos
+          y la vigilancia, no el contenido que aparece al tocar las tres
+          fichas (la «Oportunidad de mejora» incluida, que es de Gastaré
+          encendida). El libro vacío conserva su puerta de arranque. */}
+      {focus || (lensMode === "all" && lines.length > 0) ? null : (
       <section key={lens} data-anchor="desk-list" className={`card span-all swipe-pane${lensSwapped.current ? " is-swap" : ""}${ringFresh() ? " is-ring" : ""}`} data-dir={flowDir < 0 ? "-1" : "1"}>
         {/* 1.3.421 (Oscar, con fotos): el espacio desplegado lleva el nombre
             de su ficha por cabecera — la lista de un lente se abre con

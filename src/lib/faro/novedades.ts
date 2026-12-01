@@ -48,6 +48,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.542",
+    date: "2026-12-01",
+    level: "grande",
+    topic: "central",
+    title: { es: "Central en reposo y la flecha al fondo", en: "Central at rest, and an arrow to the bottom" },
+    points: {
+      es: [
+        "Sin ninguna ficha encendida, Central ya no enseña la lista de las fichas: enseña sus otros datos y la vigilancia. La lista, con su «Oportunidad de mejora», aparece solo cuando enciendes Tengo, Gastaré o Pagos, y se va cuando sueltas la ficha.",
+        "Una flecha nueva, gemela de la de subir, te lleva al fondo de Central de un toque: vive encima de la de subir, aparece y se mueve con ella, y se esconde cuando ya estás en el fondo.",
+      ],
+      en: [
+        "With no card lit, Central no longer shows the cards' list: it shows its other data and the watch. The list, with its “Room to improve”, appears only when you light Have, Will spend or Payments, and goes away when you let the card go.",
+        "A new arrow, twin of the up one, takes you to the bottom of Central in one tap: it lives above the up arrow, appears and moves with it, and hides when you are already at the bottom.",
+      ],
+    },
+  },
+  {
     version: "1.3.541",
     date: "2026-12-01",
     level: "grande",

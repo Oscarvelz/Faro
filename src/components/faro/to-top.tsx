@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import "./to-top.css";
 
 // "Back to top" (after Brizna's ScrollTop): one small framed arrow for whichever element is scrolling
 // (the window on phones, the Manual layer, a tool sheet, a split pane). Shows after a long scroll down,
 // hides near the top, and keeps clear of the dock, the floating bubble and the edge drawer handle.
+// 1.3.542 (Oscar): Central gains a twin arrow ABOVE this one that slides to the bottom — same
+// appearance, same placement clock (it rides the same dock travel), shown only while Central's
+// desk is on screen, and hidden once the bottom is reached (a button that goes nowhere is a
+// false promise).
 type Scroller = HTMLElement | null; // null = the window
 
 const topOf = (s: Scroller) => (s ? s.scrollTop : window.scrollY || document.documentElement.scrollTop);
@@ -18,9 +22,11 @@ const vis = (e: Element | null): e is HTMLElement => {
 
 export function ToTop({ lang }: { lang: string }) {
   const [show, setShow] = useState(false);
+  const [showEnd, setShowEnd] = useState(false);
   const [pos, setPos] = useState({ right: 12, bottom: 88, z: 32 });
   const target = useRef<Scroller>(null);
   const shown = useRef(false);
+  const shownEnd = useRef(false);
 
   useEffect(() => {
     let raf = 0;
@@ -75,6 +81,12 @@ export function ToTop({ lang }: { lang: string }) {
       const next = shown.current ? t > Math.min(180, vh * 0.25) : t > Math.max(300, vh * 0.5);
       if (next !== shown.current) { shown.current = next; setShow(next); }
       if (next) place();
+      // La gemela del fondo: vive solo con el escritorio de Central en
+      // pantalla (sus tres fichas) y se apaga al llegar al fondo.
+      const full = s ? s.scrollHeight : document.documentElement.scrollHeight;
+      const atEnd = t + vh >= full - 48;
+      const nextEnd = next && !atEnd && !!document.querySelector(".lenses");
+      if (nextEnd !== shownEnd.current) { shownEnd.current = nextEnd; setShowEnd(nextEnd); }
     };
     const onScroll = (e: Event) => {
       const el = e.target;
@@ -86,7 +98,7 @@ export function ToTop({ lang }: { lang: string }) {
       } else return;
       if (!raf) raf = requestAnimationFrame(check);
     };
-    const tick = window.setInterval(() => { if (shown.current) check(); }, 700);
+    const tick = window.setInterval(() => { if (shown.current || shownEnd.current) check(); }, 700);
     document.addEventListener("scroll", onScroll, { capture: true, passive: true });
     window.addEventListener("resize", check);
     return () => {
@@ -104,18 +116,39 @@ export function ToTop({ lang }: { lang: string }) {
     else window.scrollTo({ top: 0, behavior });
   };
 
+  const down = () => {
+    const behavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    const s = target.current;
+    if (s) s.scrollTo({ top: s.scrollHeight, behavior });
+    else window.scrollTo({ top: document.documentElement.scrollHeight, behavior });
+  };
+
   return (
-    <button
-      type="button"
-      data-anchor="to-top"
-      className={`to-top${show ? " is-on" : ""}`}
-      style={{ right: `calc(${pos.right}px + env(safe-area-inset-right, 0px))`, bottom: `max(${pos.bottom}px, calc(16px + env(safe-area-inset-bottom, 0px)))`, zIndex: pos.z }}
-      aria-label={lang === "en" ? "Back to top" : "Volver arriba"}
-      aria-hidden={show ? undefined : true}
-      tabIndex={show ? 0 : -1}
-      onClick={up}
-    >
-      <ChevronUp aria-hidden />
-    </button>
+    <>
+      <button
+        type="button"
+        data-anchor="to-end"
+        className={`to-top to-end${showEnd ? " is-on" : ""}`}
+        style={{ right: `calc(${pos.right}px + env(safe-area-inset-right, 0px))`, bottom: `max(${pos.bottom + 39}px, calc(55px + env(safe-area-inset-bottom, 0px)))`, zIndex: pos.z }}
+        aria-label={lang === "en" ? "Go to the bottom" : "Ir al fondo"}
+        aria-hidden={showEnd ? undefined : true}
+        tabIndex={showEnd ? 0 : -1}
+        onClick={down}
+      >
+        <ChevronDown aria-hidden />
+      </button>
+      <button
+        type="button"
+        data-anchor="to-top"
+        className={`to-top${show ? " is-on" : ""}`}
+        style={{ right: `calc(${pos.right}px + env(safe-area-inset-right, 0px))`, bottom: `max(${pos.bottom}px, calc(16px + env(safe-area-inset-bottom, 0px)))`, zIndex: pos.z }}
+        aria-label={lang === "en" ? "Back to top" : "Volver arriba"}
+        aria-hidden={show ? undefined : true}
+        tabIndex={show ? 0 : -1}
+        onClick={up}
+      >
+        <ChevronUp aria-hidden />
+      </button>
+    </>
   );
 }
