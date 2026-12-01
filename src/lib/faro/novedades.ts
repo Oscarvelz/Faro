@@ -48,6 +48,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.543",
+    date: "2026-12-01",
+    level: "menor",
+    topic: "vigilancia",
+    title: { es: "La vigilancia, en orden", en: "The watch, in order" },
+    points: {
+      es: [
+        "La vigilancia se ordena: primero lo que hay que cubrir, después lo que no llegó, después lo sin programar y al final los cambios. Y el aviso de lo descubierto trae sus cifras en renglones con nombre, sin el párrafo suelto.",
+      ],
+      en: [
+        "The watch is ordered: first what needs covering, then what did not arrive, then the unscheduled, and last the changes. And the uncovered flag carries its figures in named rows, without the loose paragraph.",
+      ],
+    },
+  },
+  {
     version: "1.3.542",
     date: "2026-12-01",
     level: "grande",

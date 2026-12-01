@@ -41,6 +41,16 @@
 .drift-act:hover, .drift-act:active { background: var(--accent); color: var(--accent-fg, var(--bg)); }
 .drift-concept { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .drift-detail { font-size: 13px; line-height: 1.45; opacity: 0.85; }
+/* 1.3.543: las cifras del descubierto en renglones con nombre —
+ * cada cifra en su sitio, la etiqueta a la izquierda y el número
+ * a la derecha, en vez del párrafo suelto. */
+.drift-facts { display: flex; flex-direction: column; gap: 2px; margin-top: 3px; }
+.drift-fact { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; font-size: 13px; }
+/* La etiqueta nunca se parte en dos líneas; el valor, cuando es
+ * largo (lo mayor trae nombre, monto y fecha), se quiebra en su
+ * propia columna, alineado a la derecha. */
+.drift-fact em { font-style: normal; opacity: 0.75; white-space: nowrap; flex: none; }
+.drift-fact b.num { text-align: right; min-width: 0; }
 .drift-top b.num { white-space: nowrap; margin-left: auto; }
 .drift-more { margin: 6px 0 0; font-size: 12.5px; opacity: 0.7; }
 .drift-x {

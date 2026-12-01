@@ -8704,6 +8704,12 @@ export type AskAlert = {
   kind: "deriva" | "salto" | "ausencia" | "duplicado" | "primero" | "descubierto";
   concept: string;
   detail: string;
+  /* 1.3.543 (Oscar, con foto): el descubierto trae además sus cifras
+   * como renglones con nombre — la tarjeta de Central los presenta
+   * así, cada cifra en su renglón, en vez del párrafo suelto que la
+   * ley de envoltorio prohíbe. El detalle en prosa queda para el
+   * Asesor, que responde hablando. */
+  facts?: [string, string][];
   amountMinor: number;
   evidence: number;
   score: number;
@@ -8871,6 +8877,12 @@ export function driftCandidates(state: LedgerState, key: string, lang: Lang, nam
       out.push({
         id: `descubierto|${key}`, kind: "descubierto", concept: biggest.name,
         detail: L(lang, `Entre lo vencido y lo que vence en los próximos 14 días hay ${money(dueSum)} por cubrir (lo mayor: «${biggest.name}», ${money(biggest.amt as number)}, el ${fechaDe(biggest.on)}) y lo que hoy te queda del mes es ${money(reading.left)}: faltan ${money(gapAmt)} si nada más entra. Las cuotas de este mes ya están contadas en tu queda: esto es solo lo que hay que cubrir y todavía no está cubierto.`, `Between what's overdue and what comes due in the next 14 days there is ${money(dueSum)} to cover (the largest: "${biggest.name}", ${money(biggest.amt as number)}, on ${fechaDe(biggest.on)}) and what's left of your month today is ${money(reading.left)}: ${money(gapAmt)} short if nothing else comes in. This month's installments are already counted in what's left: this is only what needs covering and isn't covered yet.`),
+        facts: [
+          [L(lang, "Por cubrir en 14 días", "To cover in 14 days"), money(dueSum)],
+          [L(lang, "Lo mayor", "The largest"), L(lang, `«${biggest.name}», ${money(biggest.amt as number)}, el ${fechaDe(biggest.on)}`, `"${biggest.name}", ${money(biggest.amt as number)}, on ${fechaDe(biggest.on)}`)],
+          [L(lang, "Te queda del mes", "Left of your month"), money(reading.left)],
+          [L(lang, "Faltan si nada más entra", "Short if nothing else comes in"), money(gapAmt)],
+        ],
         amountMinor: gapAmt, evidence: dueNext.length, score: gapAmt * dueNext.length,
       });
     }
