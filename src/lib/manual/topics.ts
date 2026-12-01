@@ -3216,8 +3216,12 @@ export const MANUAL_CHAPTERS: Chapter[] = [
         title: ["Datos de ejemplo", "Sample data"],
         sum: ["Prueba Faro con libros de ejemplo sin tocar los tuyos.", "Try Faro on sample books without touching yours."],
         what: [
-          "Un interruptor que cambia a unos libros de ejemplo (la muestra de agosto). Viven aparte: tus datos se quedan congelados tal cual hasta que lo apagas.",
-          "A switch that moves you to sample books (the August sample). They live apart: your data stays frozen exactly as it was until you turn it off.",
+          "Un interruptor que cambia a una casa de ejemplo completa: seis meses de movimientos que terminan en el mes en curso, con su cuenta, sus fondos, una tarjeta, préstamos, topes de presupuesto, un deseo en espera y su bitácora al día.\n\nVive aparte: tus datos se quedan congelados tal cual hasta que lo apagas, y la casa se corre sola al mes en curso cuando vuelve a empezar un mes.",
+          "A switch that moves you to a complete sample household: six months of entries ending in the current month, with its account, its funds, a card, loans, budget caps, a wish on hold and its logbook up to date.\n\nIt lives apart: your data stays frozen exactly as it was until you turn it off, and the household rolls itself to the current month when a new month begins.",
+        ],
+        bubble: [
+          "Una casa de ejemplo completa y al día: seis meses que terminan en el mes en curso, con todo Faro habitado.",
+          "A complete, current sample household: six months ending in the current month, with all of Faro inhabited.",
         ],
         how: [
           "En [[Ajustes]], Datos de ejemplo, toca el interruptor. Arriba, junto a FARO, aparece EJEMPLO y una línea fina mientras está activo.\nJuega como quieras: agrega, edita, borra, importa o cambia la tasa.\nApágalo y vuelves a tus libros al instante.\nReiniciar ejemplo deja el ejemplo como venía.",

@@ -17,7 +17,7 @@ import { describe, it } from "node:test";
 import { createInitial } from "./defaults.ts";
 import { cushionOf, keptTotal, libreOf } from "./funds.ts";
 import {
-  buildSampleArc, isPureArcSample, isPureArcSampleV2, isPureSample, sampleArcCard, sampleArcLent,
+  buildSampleArc, isPureArcSample, isPureArcSampleV2, isPureArcSampleV5, isPureSample, sampleArcCard, sampleArcLent,
   sampleArcLines, sampleArcLinesV2, sampleArcLoan, sampleArcPerson, sampleArcRemitPerson, stripSample,
   withSampleArc, SAMPLE_ACCOUNT_ID, SAMPLE_ARC_PINS,
 } from "./sample.ts";
@@ -194,11 +194,13 @@ describe("foto 291 — pureza de tres plantillas y ascenso de generación", () =
     assert.equal(isPureArcSample(v2), false, "la casa vieja no se disfraza de la nueva");
   });
 
-  it("la casa pura v2 asciende entera al arco v3; con la marca v3 es no-op", () => {
+  // 1.3.540: el ascenso ya no se detiene en la v4 — toda casa pura de una
+  // generación anterior sube a la v5 (relativa); el no-op es la casa v5 al día.
+  it("la casa pura v2 asciende entera a la casa v5; la v5 al día es no-op", () => {
     const up = withSampleArc(v2Book());
     assert.equal(up.added, true);
-    assert.equal(isPureArcSample(up.ledger), true);
-    assert.equal(withSampleArc(arc).added, false);
+    assert.equal(isPureArcSampleV5(up.ledger), true);
+    assert.equal(withSampleArc(up.ledger).added, false);
   });
 
   it("cualquier toque rompe la pureza v3: una fila, o quitar el sub de la cuenta", () => {

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { buildSampleArc, countSampleRows, isPureArcSample, isPureLegacySample, isPureSample, sampleArcLines, stripSample, withAugustSample, withSampleArc } from "./sample.ts";
+import { buildSampleArc, countSampleRows, isPureArcSample, isPureArcSampleV5, isPureLegacySample, isPureSample, sampleArcLines, stripSample, withAugustSample, withSampleArc } from "./sample.ts";
 import { copyRecurring } from "./reducer.ts";
 import { createInitial } from "./defaults.ts";
 import { summarize } from "./engine.ts";
@@ -205,19 +205,28 @@ describe("ejemplo 280: pureza de plantillas y regla de ascenso (§3.3)", () => {
     assert.equal(isPureSample(c), false);
   });
 
-  it("(d) un namespace fresco recibe el arco directo; (b) con la marca es no-op", () => {
+  // 1.3.540: la generación que manda es la v5 (relativa al mes en curso);
+  // las aserciones de ascenso apuntan a su pureza, no a la v4 congelada.
+  it("(d) un namespace fresco recibe el arco directo; (b) la casa v5 al día es no-op", () => {
     const fresh = withSampleArc(createInitial("es"));
     assert.equal(fresh.added, true);
-    assert.equal(isPureArcSample(fresh.ledger), true);
-    assert.equal(withSampleArc(arc).added, false);
+    assert.equal(isPureArcSampleV5(fresh.ledger), true);
+    assert.equal(isPureSample(fresh.ledger), true);
+    assert.equal(withSampleArc(fresh.ledger).added, false);
   });
 
   it("(a) la muestra legada pura se reemplaza entera por el arco", () => {
     const legacy = withAugustSample(createInitial("es")).ledger;
     const up = withSampleArc(legacy);
     assert.equal(up.added, true);
-    assert.equal(isPureArcSample(up.ledger), true);
+    assert.equal(isPureArcSampleV5(up.ledger), true);
     assert.equal(countSampleRows(up.ledger), 128);
+  });
+
+  it("(a') el arco v4 puro también asciende a la casa v5", () => {
+    const up = withSampleArc(arc);
+    assert.equal(up.added, true);
+    assert.equal(isPureArcSampleV5(up.ledger), true);
   });
 
   it("(c) la caja de arena editada — de cualquiera de las generaciones — queda intacta", () => {

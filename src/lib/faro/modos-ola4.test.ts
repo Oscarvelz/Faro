@@ -36,7 +36,7 @@ import { createInitial, makeNamer } from "./defaults.ts";
 import { translate } from "./i18n.ts";
 import { FEATURES, type FeatureId, type Mode } from "./mode.ts";
 import { payDates } from "./money.ts";
-import { buildSampleArc, isPureArcSample, isPureArcSampleV3, sampleArcLines, sampleArcLinesV3, withSampleArc, SAMPLE_V4_SEED } from "./sample.ts";
+import { buildSampleArc, isPureArcSample, isPureArcSampleV3, isPureArcSampleV5, sampleArcLines, sampleArcLinesV3, withSampleArc, SAMPLE_V4_SEED } from "./sample.ts";
 import { findTopic, topicMode } from "../manual/topics.ts";
 import type { LedgerState, Line } from "./types.ts";
 
@@ -285,7 +285,7 @@ describe("ola4 · la casa trae una línea fija fechada y el arco asciende a v4 (
     assert.equal(isPureArcSample(arc), true, "la casa construida es pura en su generación");
   });
 
-  it("la regla de ascenso: la casa v3 pura se reemplaza por la v4; la editada jamás se toca", () => {
+  it("la regla de ascenso: la casa v3 pura se reemplaza por la generación que manda (v5 desde 1.3.540); la editada jamás se toca", () => {
     const built = buildSampleArc(createInitial("es"));
     const v3: LedgerState = {
       ...built,
@@ -300,7 +300,8 @@ describe("ola4 · la casa trae una línea fija fechada y el arco asciende a v4 (
     assert.equal(isPureArcSample(v3), false, "la casa v3 no se disfraza de v4");
     const up = withSampleArc(v3);
     assert.equal(up.added, true, "la casa v3 pura asciende");
-    assert.equal(isPureArcSample(up.ledger), true);
+    // 1.3.540: el ascenso llega hasta la v5 (relativa), no se detiene en la v4.
+    assert.equal(isPureArcSampleV5(up.ledger), true);
     assert.ok((up.ledger.settings.seeds ?? []).includes(SAMPLE_V4_SEED));
     const edited = structuredClone(v3);
     edited.months["2026-08"]!.lines[0]!.amountMinor += 500;

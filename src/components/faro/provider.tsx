@@ -27,7 +27,7 @@ import { convertMinor, eventCombo, formatGuest, formatMoney, formatMoneyShort, f
 import { blankSession, commit as commitSession, commitAnnounced as commitAnnouncedSession, commitFinal as commitFinalSession, commitGuarded as commitGuardedSession, copyRecurring, redo as redoSession, undo as undoSession, type Session } from "@/lib/faro/reducer";
 import { searchLedger, type Hit } from "@/lib/faro/search";
 import { deleteRestingLines, deleteSpan, hideLines, hidePeriod, restoreSpan } from "@/lib/faro/descanso";
-import { isPureSample, stripSample, withSampleArc } from "@/lib/faro/sample";
+import { isPureSample, sampleLanding, stripSample, withSampleArc } from "@/lib/faro/sample";
 import { dataMode, sampleOn, sealedOn, stageOn, takeSwitchRemount } from "@/lib/faro/samplemode";
 import { featureForGo, featureMinMode, hasFeature, isMode, modeOf, modeReaches, type FeatureId, type Mode } from "@/lib/faro/mode";
 import { ModeGate } from "./mode-gate";
@@ -834,8 +834,10 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
       const now = new Date();
       const currentKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
       const currentEmpty = (ledger.months[currentKey]?.lines.length ?? 0) === 0;
-      const hasDemo = (ledger.months["2026-08"]?.lines ?? []).some((line) => line.id.startsWith("demo-ago-"));
-      if (seeded.sample || (currentEmpty && hasDemo)) setUi({ year: 2026, month: 8, section: "desk" });
+      // 1.3.540: el aterrizaje se lee de la ventana del propio libro (su tercer
+      // mes), no de un agosto fijo: el arco v5 se corre con el calendario.
+      const landing = sampleLanding(ledger);
+      if (landing && (seeded.sample || currentEmpty)) setUi({ year: landing.year, month: landing.month, section: "desk" });
       setHasConflict(Boolean(localStorage.getItem(conflictKey(userId)) || localStorage.getItem(tabConflictKey(userId))));
     } catch {
       // 1.3.166: el pack existía pero el arranque falló — se aparta SIEMPRE (force), aunque
@@ -978,7 +980,7 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
     const seeded = seedLedger(session.ledger);
     if (seeded.added) {
       setSession(blankSession(seeded.ledger, true));
-      if (seeded.sample) setUi({ year: 2026, month: 8, section: "desk" });
+      if (seeded.sample) { const landing = sampleLanding(seeded.ledger); if (landing) setUi({ year: landing.year, month: landing.month, section: "desk" }); }
       return;
     }
     // Oleada 2 del corazón (1.3.166, C2): antes de escribir, esta pestaña comprueba que el

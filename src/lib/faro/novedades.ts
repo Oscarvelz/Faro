@@ -48,6 +48,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.540",
+    date: "2026-11-30",
+    level: "grande",
+    topic: "ejemplo",
+    title: { es: "Los datos de ejemplo muestran todo Faro", en: "The sample data now shows all of Faro" },
+    points: {
+      es: [
+        "La casa de ejemplo se corre sola: sus seis meses siempre terminan en el mes en curso, así que Central, el Estudio y el Asesor leen un mes vivo, nunca uno vacío.",
+        "Ahora trae lo que le faltaba: dos topes de presupuesto fijados (uno cerca y uno pasado), un deseo en la Lista de espera, la ficha de Carlos y su Bitácora con los meses ya contados.",
+        "Si nunca jugaste con el ejemplo, se renueva solo al cambiar de mes; si lo editaste, tus cambios se quedan: es tu caja de arena.",
+      ],
+      en: [
+        "The sample household rolls itself forward: its six months always end in the current month, so Central, the Study and the Advisor read a living month, never an empty one.",
+        "It now carries what it was missing: two budget caps set (one close, one over), a wish on the Waiting list, Carlos's own record and its Logbook with the months already told.",
+        "If you never played with the sample, it renews itself when the month turns; if you edited it, your changes stay: it is your sandbox.",
+      ],
+    },
+  },
+  {
     version: "1.3.539",
     date: "2026-11-30",
     level: "grande",
