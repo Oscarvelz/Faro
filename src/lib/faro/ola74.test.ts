@@ -248,13 +248,28 @@ describe("banco · ola 74 · la adversaria de silencios y same_abstention", () =
   it("lo que el libro no tiene ni el mundo no le toca: silencio honesto", () => {
     const l = libro74();
     for (const q of [
-      "¿Cuánto tiene mi hermano en su cuenta?",
       "¿Gasto más que otros usuarios?",
-      "¿Cuánto cobra el banco por una transferencia?",
       "¿A cuánto estará el dólar en diciembre?",
       "¿Cuál será la tasa de cambio el próximo mes?",
     ]) {
       assert.equal(ask(l, q).kind, "unknown", q);
+    }
+  });
+  it("ENMIENDA · ENCARGO 4 (2026-12-01): el saldo ajeno y la tarifa del mundo se declaran falta, no se callan", () => {
+    /* El banco de diseño que Oscar encargó para la cura de falta
+     * (941 pares escritos desde las definiciones y filtrados por
+     * Hark) trae el dinero dentro de la cuenta de otra persona y
+     * las tarifas de las instituciones etiquetados como falta:
+     * la familia declara el dato ausente sin inventarlo, que es
+     * su oficio. Los dos especímenes salen de la lista de
+     * silencios de arriba con esta razón; el dólar FUTURO y la
+     * comparación con otros usuarios se quedan en silencio. */
+    const l = libro74();
+    for (const q of [
+      "¿Cuánto tiene mi hermano en su cuenta?",
+      "¿Cuánto cobra el banco por una transferencia?",
+    ]) {
+      assert.equal(ans(l, q).family, "falta", q);
     }
   });
   it("el límite de inversión se dice igual en sus tres formas (same_abstention)", () => {

@@ -132,10 +132,18 @@ describe("ola28 · F2 el barrido: toda canónica llega a su familia", () => {
    * otra familia y la puerta ES su entrega). La compuesta llega con
    * sus dos patas: las dos respondidas (piezas de las dos) o la
    * perdida NOMBRADA en la nota — su contrato declarado. */
+  /* HIGIENE DE ETIQUETAS (fallo de Oscar, 2026-11-30, sobre el
+   * examen de contraste ciego): las cinco sub-etiquetas heredadas
+   * ya no salen del clasificador — llegan con el nombre de su
+   * familia madre (spend → factibilidad, free → total, left →
+   * total, how → sintesis, reach → proyeccion). El barrido las
+   * espera en su madre: la canónica llega igual, con su respuesta
+   * entera; lo que cambió es el nombre que sale. */
+  const MADRES: Record<string, string> = { spend: "factibilidad", free: "total", left: "total", how: "sintesis", reach: "proyeccion" };
   const llega = (fam: string, r: BankResult): boolean => {
     if (fam === "puente") return r.kind === "answer" && (r.actions?.length ?? 0) > 0;
     if (fam === "compuesta") return r.kind === "answer" && (r.pieces.length >= 2 || (r.note ?? "").length > 0);
-    return r.kind !== "unknown" && r.family === fam;
+    return r.kind !== "unknown" && r.family === (MADRES[fam] ?? fam);
   };
   /* LAS EXCEPCIONES ESCRITAS — cada una con su razón y con la familia
    * que HOY responde (o el silencio que hoy guarda): si una cura
@@ -150,7 +158,7 @@ describe("ola28 · F2 el barrido: toda canónica llega a su familia", () => {
     // familia. La cerca misma mandaba borrarla cuando la cura llegara.
     ["ranking|es|¿En qué gasto más?", { familia: "relator", razon: "no nombra ciudadano: el ranking ordena personas, cuentas y tarjetas y no tiene rama de categorías; el relator responde con la misma sustancia (la categoría mayor del período, con sus piezas)" }],
     ["futuro|es|¿Cuánto tendré apartado en diciembre?", { familia: "proyeccion", razon: "el diseño de la Ola 12 (CAZA-TIEMPO clase 4) la calculaba la guarda de horizonte de ahorros; el hueco 6 de cobertura (2026-11-27) le dio a la proyección su puerta propia y la firma pasó a la de su definición — la respuesta es la misma (stock + ritmo medido × meses, supuesto dicho), dicha por proyección. La gemela inglesa conserva la firma de ahorros, como asentó el acta del hueco." }],
-    ["futuro|es|¿Cuánto me quedará el año que viene?", { familia: "left", razon: "la queda a horizonte la sirve el delegado heredado (left) con su propia lectura; la familia futuro del banco guarda el fin de las deudas, y su canónica de deudas sí llega" }],
+    ["futuro|es|¿Cuánto me quedará el año que viene?", { familia: "total", razon: "la queda a horizonte la sirve el delegado heredado (left) con su propia lectura; la familia futuro del banco guarda el fin de las deudas, y su canónica de deudas sí llega · Con la higiene de etiquetas (fallo de Oscar, 2026-11-30) la sub-etiqueta left sale como su madre, total: la excepción espera ahora ese nombre y la lectura que la sirve no cambia" }],
     ["futuro|en|How much will I have set aside by December?", { familia: "ahorros", razon: "la gemela inglesa de la proyección de la Ola 12: la guarda de horizonte de ahorros la calcula como futuro, con el supuesto dicho" }],
     ["precio-tiempo|en|How many days of work does that cost?", { familia: "—", razon: "deíctico sin antecedente («that»): el turno sin estado no guarda el monto de la respuesta anterior y la familia no inventa uno; con monto o con nombre sirve — el espécimen positivo vive abajo" }],
   ]);

@@ -211,7 +211,9 @@ test("365 la familia — las tres preguntas de Oscar responden del mismo camino"
   // Y por la puerta del banco, la familia llega con su nombre.
   const b = answerBankQuestion(ledger, KEY, "es", names, "¿Llego al día 30?", ctx(ledger), TODAY, undefined, "completo");
   assert.equal(b.kind, "answer");
-  if (b.kind === "answer") assert.equal(b.family, "reach");
+  /* HIGIENE DE ETIQUETAS (fallo de Oscar, 2026-11-30): «reach»
+   * no sale del clasificador; sale su madre, proyeccion. */
+  if (b.kind === "answer") assert.equal(b.family, "proyeccion");
   const en = parseQuestion("What's my tightest day?", ctx(ledger, "en"));
   assert.equal(en?.intent, "reach");
   assert.equal(en?.tightest, true);

@@ -131,7 +131,7 @@ export const QUESTION_BANK: BankFamily[] = [
     },
     answerShape: "Veredicto con el total de savingsStock → piezas por clase (las cinco clases suman el total) → el colchón y su falta. Si pide una clase (retiro/emergencia/meta), esa cifra manda el veredicto. OLA 41 · EL AHORRO CON SU VARA: las preguntas que JUZGAN el ahorro se miden contra la vara del propio usuario — la meta de meses de colchón que él fijó en Ajustes por su gasto esencial medido, la misma del fondo de emergencia — y nunca contra una regla importada: «¿cuánto debería ahorrar?» devuelve la brecha de su meta, su ritmo medido de apartado y lo que su mes típico deja libre; «¿estoy ahorrando bien?» responde con los meses de colchón cubiertos contra sus meses de meta y su tasa de apartado, sin vergüenza y sin sermón; «¿cuánto me falta para un mes de gastos?» usa el mes típico de gasto entero como peldaño y nombra también la meta completa; «¿puedo sacar $X de mis ahorros?» camina el retiro contra el stock y contra el colchón (los meses antes y después), y si el retiro pasa del stock, lo dice con la cifra; «¿ahorros o deudas?» presenta los dos lados con sus números — el interés mensual de las deudas y los meses de colchón cubiertos — sin escoger por el usuario. Y la meta sin monto (familia meta) pide el único dato que falta con los meses del plazo ya contados, en vez de callar. OLA P2 (la campaña de prejuicio, 2026-11-25): STOCK Y FLUJO NO SE CONFUNDEN — la rama del ritmo exigía la voz del mes y su alternativa desnuda («cuanto ahorro…») cazaba también «¿cuánto ahorro TENGO?», que es pregunta de stock, y el total guardado no aparecía en su propia respuesta (medido por el examen sellado, G14). La voz del flujo ahora exige su marca de período en las dos alternativas, la posesión cae al stock, y la puerta de la familia oye la raíz «guard» entera (guardo, guarda, guardé) y el «save» inglés del ritmo.",
     contradiction: "Si dice «mis ahorros son $X» y el stock dice otra cosa, se corrige con el stock y su desglose por clase.",
-    silences: ["«Ahorrar» dentro de un gasto («¿puedo gastar sin tocar mis ahorros?») es free, no ahorros.", "El seguro de vida NO es ahorro: su prima es gasto y la póliza no es activo — jamás entra en el stock."],
+    silences: ["«Ahorrar» dentro de un gasto («¿puedo gastar sin tocar mis ahorros?») es free, no ahorros.", "El seguro de vida NO es ahorro: su prima es gasto y la póliza no es activo — jamás entra en el stock.", "El dinero en reposo con su cuenta nombrada («¿en qué cuenta está guardado mi fondo?») SÍ es esta familia: el stock se conoce también por su lugar; la cuenta-origen oye solo el dinero en movimiento (fallo de Oscar, 2026-11-30)."],
   },
   {
     id: "gustos",
@@ -706,7 +706,7 @@ export const QUESTION_BANK: BankFamily[] = [
   {
     id: "cuenta-origen",
     name: { es: "¿De qué cuenta lo saco? (el Asesor pregunta)", en: "Which account should it come from?" },
-    cap: { es: "de qué cuenta conviene sacar un dinero", en: "which account a sum should come from" },
+    cap: { es: "de qué cuenta conviene sacar un dinero — solo dinero en movimiento: lo que sale, se cobra, se saca, o qué cuenta cubre un pago", en: "which account a sum should come from — money in motion only: what goes out, gets charged, is taken out, or which account covers a payment" },
     status: "viva",
     source: ["central.tengo", "ahorros.stock"],
     axes: ["monto × cuentas con saldo"],
@@ -716,7 +716,7 @@ export const QUESTION_BANK: BankFamily[] = [
     },
     answerShape: "Si UNA cuenta lo cubre sin tocar lo apartado (libreOf por anfitriona), se nombra con su libre. Si VARIAS pueden, el Asesor PREGUNTA de vuelta con las opciones y su libre — una sola pregunta, nunca un sermón (extensión §17.7).",
     contradiction: "Si ninguna cuenta lo cubre sin tocar lo apartado, se dice antes de sugerir ninguna.",
-    silences: ["Sin monto, se pregunta el monto — no se recomienda una cuenta en el vacío."],
+    silences: ["Sin monto, se pregunta el monto — no se recomienda una cuenta en el vacío.", "El dinero en reposo no es esta familia: «¿en qué cuenta está guardado…?» pregunta por el stock quieto y es de ahorros (fallo de Oscar, 2026-11-30, sobre el examen de contraste ciego)."],
   },
   {
     id: "faro-mismo",

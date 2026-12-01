@@ -7553,6 +7553,36 @@ function ingresoConcepto(c: Ctx, folded: string): { name: string; thisMonth: num
   return null;
 }
 
+/* PARES DE CONTRASTE (2026-11-30) · EL INGRESO HABITUAL, VECINO DE
+ * HISTORIA: el examen de las 4.400 contó 26 de ingreso cayendo y el
+ * banco de pares, 2 de 16 — historia sumaba el mes cerrado a toda
+ * pregunta de ingreso. El discriminador es el ASPECTO: el ingreso
+ * habitual trae su marca («normalmente», «por lo general», «de
+ * siempre», «suelo», «típico», «usually», «tend to», «on average»)
+ * y ningún período cerrado; historia trae el período («el mes
+ * pasado», «en octubre», «last month») y ninguna marca de hábito.
+ * La respuesta es la del kit: el mes típico, la mediana de los
+ * meses anotados del concepto — nunca el mes en curso disfrazado
+ * de costumbre. */
+function ingresoHabitualAnswer(c: Ctx, folded: string): BankResult | null {
+  const habitual = /(normalmente|por lo general|generalmente|de siempre|suelo|solia|tipico|por lo regular|mes con mes|usualmente|normally|usually|typical|tend to|on average|in general|as a rule|my usual|regular)/.test(folded);
+  if (!habitual) return null;
+  if (!/(gano|ganar|ganas|entra|entran|ingreso|sueldo|salario|pagan|make|earn|come in|comes in|income|salary|paycheck|get paid)/.test(folded)) return null;
+  if (/(pasado|pasada|ayer|anteayer|last (month|payday|week|year)|este ano|this year|ultimos|hace \d|en (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b|in (january|february|march|april|may|june|july|august|september|october|november|december)\b)/.test(folded)) return null;
+  const ic = ingresoConcepto(c, folded);
+  if (!ic || ic.typical <= 0) return null;
+  return {
+    kind: "answer", family: "ingreso",
+    verdict: L(c.lang, `Tu ingreso típico es ${c.money(ic.typical)} al mes: es la mediana de tus meses anotados de ${ic.name}. Este mes llevas ${c.money(ic.thisMonth)}.`, `Your typical income is ${c.money(ic.typical)} a month: it's the median of your recorded months of ${ic.name}. This month you're at ${c.money(ic.thisMonth)}.`),
+    pieces: [
+      { label: L(c.lang, "Tu ingreso típico, al mes", "Your typical income, per month"), minor: ic.typical },
+      { label: L(c.lang, "Este mes", "This month"), minor: ic.thisMonth },
+    ],
+    note: L(c.lang, "El típico es la mediana de tus meses, no el mejor ni el peor: la costumbre medida, no un mes disfrazado.", "The typical is the median of your months, not the best or the worst: the measured habit, not one month in disguise."),
+    source: ["historial.stream"], lines: 0,
+  };
+}
+
 function ingresoSensibilidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
   if (!/(bajan|baja|bajara|recort|reduc|drops?|drop|cut|lower|reduced?)/.test(folded)) return null;
   if (!/(sueldo|salario|ingreso|salary|paycheck|income|wage|paga)/.test(folded)) return null;
@@ -7638,6 +7668,103 @@ function ingresoContrafactualAnswer(c: Ctx, folded: string): BankResult | null {
 
 
 function contrafactualAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
+  /* PARES DE CONTRASTE (2026-11-30) · EL CONTRAFACTUAL DEL PASADO:
+   * la familia solo oía «si dejo de gastar…», el futuro que se
+   * apaga. El examen de las 4.400 contó 20 suyos cayendo a ahorros y
+   * el banco de pares, 0 de 16 en su otra boca: el mundo que no
+   * pasó — «si no hubiera comprado…», «sin el gasto de…», «si
+   * hubiera apartado el doble». Se mide contra el libro: el gasto
+   * nombrado vuelve al stock, el apartado doblado suma lo apartado,
+   * el sueldo entero suma lo no apartado; lo que el libro no
+   * nombra como gasto se declara, no se inventa — y lo prestado no
+   * se disfraza de gasto: sin filtro que lo mida, la frase sigue su
+   * cascada. */
+  /* PARES · RONDA 2 (2026-11-30): el estrechamiento de las seis
+   * quitó «would i have / would my / would be» de esta forma para
+   * proteger la pista de respaldo, y el examen de contraste ciego
+   * contó 7 del contrafactual cayendo a ahorros por esa sordera
+   * en inglés. Las formas vuelven: respaldo ya tiene su puerta
+   * temprana propia (respaldoTimeShape, antes de este bloque),
+   * que toma sus frases de duración («How many months would my
+   * savings last?») antes de que el contrafactual las vea — la
+   * protección ya no vive en esta sordera. El hipotético hacia
+   * adelante conserva su asiento: dentro del bloque se juzga
+   * antes que esta familia. */
+  /* Las formas desnudas del would vuelven CON su marca de
+   * pasado al lado: «would I have» a secas también dice el
+   * futuro («…if I add $100 more…» es del ahorro que crece, su
+   * espejo cercado en la ola 63), y solo con el pasado perfecto
+   * en la frase (hadn't, if I'd, hubiera) nombra el mundo que
+   * no pasó. */
+  const cfPast = ((/(hubiera|hubiese|habria|hadn'?t|if i'?d|would have|would'?ve)/.test(folded))
+    || (/(would i have|would my|would be)/.test(folded) && /(hadn'?t|if i'?d|hubiera|hubiese|habria|\bhad\b)/.test(folded))
+    || /((sin|without) (el|la|los|las|mi|ese|esa|the|my|that) )/.test(folded)
+    || /(si no (hubiera|hubiese|me|le))/.test(folded))
+    && /(ahorr|guard|apart|saved|saving|set aside|put away|fondo|fund|would|llevaria|quedaria)/.test(folded);
+  if (cfPast) {
+    const stock = savingsStock(c.state, c.key);
+    if (/(doble|double)/.test(folded)) {
+      const apart = allLines(c).filter((l) => roleOf(c.state, l.categoryId) === "savings").reduce((a, l) => a + view(c, l), 0);
+      if (apart > 0) {
+        return {
+          kind: "answer", family: "contrafactual",
+          verdict: L(c.lang, `Si hubieras apartado el doble, tendrías ${c.money(stock.total + apart)} guardado: el doble suma ${c.money(apart)} más que lo apartado en tu libro, y hoy tienes ${c.money(stock.total)}.`, `If you'd set aside double, you'd have ${c.money(stock.total + apart)} saved: double adds ${c.money(apart)} over what's set aside in your book, and today you have ${c.money(stock.total)}.`),
+          pieces: [
+            { label: L(c.lang, "Lo guardado, en ese mundo", "Saved, in that world"), minor: stock.total + apart },
+            { label: L(c.lang, "Lo guardado hoy", "Saved today"), minor: stock.total },
+          ],
+          note: L(c.lang, "El supuesto, dicho: el mismo libro, con cada apartado contado dos veces. Nada se anota ni se cambia.", "The assumption, stated: the same book, with every set-aside counted twice. Nothing is recorded or changed."),
+          source: ["ahorros.stock", "historial.stream"], lines: 0,
+        };
+      }
+    }
+    if (/(quincena entera|sueldo entero|whole paycheck|entire paycheck)/.test(folded)) {
+      let extra = 0;
+      let months = 0;
+      for (const k of Object.keys(c.state.months).filter((k2) => k2 <= c.key)) {
+        const ls = c.state.months[k].lines;
+        const inc = ls.filter((l) => l.kind.startsWith("income")).reduce((a, l) => a + view(c, l), 0);
+        const sav = ls.filter((l) => roleOf(c.state, l.categoryId) === "savings").reduce((a, l) => a + view(c, l), 0);
+        if (inc > 0) { extra += Math.max(0, inc - sav); months++; }
+      }
+      if (extra > 0 && months > 0) {
+        return {
+          kind: "answer", family: "contrafactual",
+          verdict: L(c.lang, `Si hubieras guardado el sueldo entero en vez del apartado, tendrías ${c.money(stock.total + extra)}: son ${c.money(extra)} más, contando los ${months} meses de tu libro con ingreso anotado. Hoy tienes ${c.money(stock.total)}.`, `If you'd saved the whole paycheck instead of the set-aside, you'd have ${c.money(stock.total + extra)}: that's ${c.money(extra)} more, counting the ${months} months in your book with recorded income. Today you have ${c.money(stock.total)}.`),
+          pieces: [
+            { label: L(c.lang, "Lo guardado, en ese mundo", "Saved, in that world"), minor: stock.total + extra },
+            { label: L(c.lang, "Lo guardado hoy", "Saved today"), minor: stock.total },
+          ],
+          note: L(c.lang, "El supuesto, dicho: cada sueldo del libro guardado entero, sin tocar nada más. Nada se anota ni se cambia.", "The assumption, stated: every paycheck in the book saved whole, nothing else touched. Nothing is recorded or changed."),
+          source: ["ahorros.stock", "historial.stream"], lines: 0,
+        };
+      }
+    }
+    const cfFilter = filterOf(c, folded);
+    if (cfFilter) {
+      const pool = allLines(c).filter((l) => isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && cfFilter(l));
+      const spent = pool.reduce((a, l) => a + view(c, l), 0);
+      if (spent > 0) {
+        return {
+          kind: "answer", family: "contrafactual",
+          verdict: L(c.lang, `Sin ese gasto, lo guardado sería ${c.money(stock.total + spent)}: hoy es ${c.money(stock.total)} y ese gasto suma ${c.money(spent)} en tu libro.`, `Without that spending, what's saved would be ${c.money(stock.total + spent)}: today it's ${c.money(stock.total)} and that spending adds up to ${c.money(spent)} in your book.`),
+          pieces: [
+            { label: L(c.lang, "Lo guardado, en ese mundo", "Saved, in that world"), minor: stock.total + spent },
+            { label: L(c.lang, "Lo guardado hoy", "Saved today"), minor: stock.total },
+          ],
+          note: L(c.lang, "El supuesto, dicho: el mismo libro sin ese gasto; todo lo demás igual. Nada se anota ni se cambia.", "The assumption, stated: the same book without that spending; everything else the same. Nothing is recorded or changed."),
+          source: ["ahorros.stock", "historial.stream"], lines: pool.length,
+        };
+      }
+    }
+    if (/(prest|lent|lend|loan)/.test(folded)) return null;
+    return {
+      kind: "answer", family: "contrafactual",
+      verdict: L(c.lang, `Ese mundo no lo puedo medir con tu libro: lo que nombras no está anotado como gasto tuyo, y sin su monto cualquier cifra sería inventada. Lo guardado hoy es ${c.money(stock.total)} — si ese gasto estuviera anotado, volvería entero a esta cifra.`, `I can't measure that world with your book: what you name isn't recorded as your spending, and without its amount any figure would be invented. Saved today is ${c.money(stock.total)} — if that spending were recorded, it would come back whole into this figure.`),
+      pieces: [{ label: L(c.lang, "Lo guardado hoy", "Saved today"), minor: stock.total }],
+      note: null, source: ["ahorros.stock"], lines: 0,
+    };
+  }
   if (!/(si (dejo|dejara|dejase|quito|elimino|no gast)|dejando de|sin gastar en|dejar de gastar|if i (stop|quit|stopped)|stop spending)/.test(folded)) return null;
   const filter = filterOf(c, folded);
   let monthly: number | null = null;
@@ -7712,8 +7839,35 @@ function contrafactualAnswer(c: Ctx, folded: string, raw: string): BankResult | 
   };
 }
 
+/* PARES DE CONTRASTE (2026-11-30) · EL RESPALDO VECINO DE
+ * AHORROS: la sonda de Hark midió respaldo en 4 de 60 con frases
+ * nuevas y el banco de diseño lo confirmó 1 de 16 — el oído
+ * respondía el stock en dinero a la pregunta por el stock en
+ * tiempo. El discriminador es la MEDIDA: respaldo mide lo
+ * guardado en tiempo (cuánto dura, para cuánto alcanza, cuántos
+ * meses cubre, cuánto se vive de ello) y ahorros lo mide en
+ * dinero. La forma trae las dos mitades siempre: una palabra del
+ * guardado y una medida de tiempo, dicha en varias superficies —
+ * ninguna palabra sola abre la puerta, para que «¿me alcanza lo
+ * ahorrado para la computadora?» siga siendo de la meta (alcanza
+ * sin medida de tiempo) y el stock a secas siga siendo de
+ * ahorros (guardado sin medida de tiempo). */
+function respaldoTimeShape(folded: string): boolean {
+  const stock = /(ahorr|guardad|apartad|colchon|fondo|savings|saved|cushion|emergency fund|lo que tengo)/.test(folded);
+  if (!stock) return false;
+  return /(dura|duraria|aguanta|aguantan)/.test(folded)
+    || (/(alcanza|alcanzaria)/.test(folded) && /(cuanto tiempo|para cuanto|cuantos meses|cuantas semanas)/.test(folded))
+    || (/(cubre|cubren)/.test(folded) && /(meses|semanas|tiempo|months|weeks)/.test(folded))
+    || /(de cuantos meses|de cuantas semanas)/.test(folded)
+    || /(puedo estar sin|puedo vivir|vivir de|estar sin trabajar)/.test(folded)
+    || (/(last|lasts)/.test(folded) && /(savings|saved|cushion|emergency fund)/.test(folded))
+    || /(live (off|on)|get by on)/.test(folded)
+    || (/(covered by|how much time)/.test(folded) && /(savings|saved|cushion)/.test(folded))
+    || (/(how many (months|weeks))/.test(folded) && /(cover|covered|last)/.test(folded));
+}
+
 function respaldoAnswer(c: Ctx, folded: string): BankResult | null {
-  if (!/(cuantos meses (me dura|me dura|aguanta|aguanto|de respaldo|de colchon|me alcanza)|meses de (respaldo|colchon|emergencia)|para cuantos meses me (alcanza|dura)|cuanto tiempo (me dura|aguanta) (lo|mi)|how many months (would|of|can)|runway|emergency fund lasts|sin trabajo|sin ingresos|me despiden|quedo sin|puedo vivir|vivir sin|no tuviera ingresos|pierdo mi trabajo|without (a job|income|work)|lost my job|lose my job|losing my job|how long (could|can|would) i (go|last|survive)|cuanto tiempo aguanto|cuanto aguanto sin|aguanto sin|sin (ningun )?ingreso|no income at all)/.test(folded)) return null;
+  if (!/(cuantos meses (me dura|me dura|aguanta|aguanto|de respaldo|de colchon|me alcanza)|meses de (respaldo|colchon|emergencia)|para cuantos meses me (alcanza|dura)|cuanto tiempo (me dura|aguanta) (lo|mi)|how many months (would|of|can)|runway|emergency fund lasts|sin trabajo|sin ingresos|me despiden|quedo sin|puedo vivir|vivir sin|no tuviera ingresos|pierdo mi trabajo|without (a job|income|work)|lost my job|lose my job|losing my job|how long (could|can|would) i (go|last|survive)|cuanto tiempo aguanto|cuanto aguanto sin|aguanto sin|sin (ningun )?ingreso|no income at all)/.test(folded) && !respaldoTimeShape(folded)) return null;
   const stock = savingsStock(c.state, c.key);
   const m = monthlyAvgSpend(c, null);
   if (m.avg <= 0) {
@@ -7919,10 +8073,174 @@ function ingresoVolatilAnswer(c: Ctx, folded: string): BankResult | null {
   };
 }
 
+/* ENCARGO 4 (2026-12-01) · LA FORMA FUERTE DE LA META, para la
+ * puerta temprana 0--c: las bocas de la meta (la brecha, el
+ * alcance con su propósito, el ritmo con su meta) resumidas en un
+ * discriminador que se juzga ANTES del Camino y de la capacidad,
+ * que oían esas formas con su propio oído (el Camino caminaba el
+ * saldo ante «will I reach $310 for a uniform?»; la capacidad leía
+ * el «si aparto $Y cada semana» como premisa de un gasto). La
+ * puerta solo ADELANTA la llamada a metaAnswer: si la familia no
+ * responde, la cascada sigue intacta. El alcance de esta puerta
+ * exige el propósito o la meta nombrados — el «¿llego a los $500
+ * el viernes?» a secas, sin cosa ni meta, sigue siendo del
+ * Camino, que camina el saldo hacia su fecha. */
+function metaStrongShape(c: Ctx, folded: string, raw: string): boolean {
+  const amounts = amountsIn(raw, c.display);
+  if (/(hubiera|hubiese|habria|tendria|estaria|would|could|without|sin (el|la|los|las|mi|ese|esa|un|una) |if i (had|hadn|would)|si (no |hubiera|hubiese|tuviera))/.test(folded)) return false;
+  if (/(mes de gastos|mes de gasto|month of (expenses|spending))/.test(folded)
+    && !/(cushion|colchon)/.test(folded)
+    && !/(quiero|i want|en caso|in case|por si|if i (lose|get)|si (pierdo|se cierra|me quedo))/.test(folded)) return false;
+  const ctx = /(ahorr|guard|junt|apart|save|saved|saving|set aside|meta|goal|fondo|fund|complet|colchon|cushion|backup|emergency|emergencia)/.test(folded)
+    || (amounts.length > 0 && /(para|for) /.test(folded));
+  const thingVeto = /(pagar|pagando|terminar de pagar|pay off|paying off|to pay\b|prestamo|deuda|tarjeta|loan|debt|credit card|que llegue|que empiece)/.test(folded);
+  const bareThing = /(para|for) (un |una |a |an |the )?[a-z]/.test(folded) && !thingVeto
+    /* La meta a secas, cerrando la frase y sin monto, no es una
+     * cosa nombrada: «¿cuánto me falta para mi meta?» lo responde
+     * el bolsillo (ahorros, OLA 41/61), no la declaración. */
+    && !/(para|for) (mi |my )?(meta|goal)\s*\??$/.test(folded);
+  const gapForm = /(cuanto (es lo que )?(me )?falta|cuanto falta|que (tanto )?(me )?falta|me falta (mucho|poco)|cuanto mas|how much more|how much (am i )?(still )?missing|how much is (still )?missing|missing how much|how much.{0,24}(left|still).{0,16}(raise|gather|save|put together|cover)|how much do i (still )?need|what'?s left|what is missing)/.test(folded)
+    || (/\bmissing\b/.test(folded) && (amounts.length > 0 || /how much/.test(folded)) && /(para|for) /.test(folded));
+  if (gapForm && (ctx || bareThing)) return true;
+  const reachForm = /(llego|llegare|llegaria|voy a llegar|alcanz|will i (hit|reach)|going to reach|reach my|do i (reach|get to|hit)|can i raise|am i far from|how far am i|on track|where am i on|tendre (los |la |el |ese |esa |mis )?(c\$|\$|\d)|raise (c\$|\$|\d))/.test(folded);
+  const foldedNoPace = folded.replace(/(apartando|aparto|set aside|setting aside|saving|save|ahorrando|ahorro|guardando|guardo) (de )?(c\$|\$)?\s?[\d][\d.,]*\s?(dolares|dollars|cordobas)?/g, " ");
+  const pace = /(cada (semana|mes|quincena|viernes|dia)|every (week|month|friday|day)|por (semana|mes|quincena)|a la semana|weekly|monthly|per (week|month))/.test(folded)
+    && /(apart|set aside|setting aside|saving|save|guardando|ahorrando)/.test(folded)
+    && !/(cuanto tendre|cuanto voy a tener|cuanto juntare|cuanto voy a juntar|how much will i have)/.test(folded)
+    && (/(c\$|\$)\s?[\d]/.test(foldedNoPace) || /(viaje|trip|carro|car|casa|house|fondo|fund|emergencia|emergency)/.test(foldedNoPace))
+    && (gapForm || reachForm);
+  if (pace) return true;
+  const purpose = /(para|for) (un |una |a |an |the )?[a-z]|meta|goal|fondo|fund|cushion|colchon|backup/.test(folded);
+  if (reachForm && ctx && purpose && amounts.length > 0) return true;
+  /* El monto dicho en letras («a thousand dollars») no lo lee el
+   * lector de cifras, pero con su contexto de guardado y su fecha
+   * la forma es la misma meta: «will I hit a thousand dollars by
+   * December at my current saving pace?». */
+  const wordAmount = /(thousand|hundred|million|\bmil\b|\bcien\b|doscientos|trescientos|cuatrocientos|quinientos|seiscientos|setecientos|ochocientos|novecientos)/.test(folded);
+  if (reachForm && ctx && wordAmount && /(saving|ahorr|pace|ritmo|meta|goal)/.test(folded)) return true;
+  return false;
+}
+
 function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
   const tardaria = /(tardaria|tardare|cuanto tiempo|how long)/.test(folded) && /(juntar|ahorrar|reunir|save up|reach|get to)/.test(folded);
-  if (!tardaria && !/(cuanto (tengo|debo|necesito|hay) que (ahorrar|guardar)|cuanto (debo|deberia|necesito) ahorrar|cuanto ahorrar|how much (do i|should i|would i) (need to )?save|how much to save)/.test(folded)) return null;
-  const amounts = amountsIn(raw, c.display);
+  /* PARES DE CONTRASTE (2026-11-30) · LA META VECINA DE AHORROS: el
+   * examen sellado de las 4.400 contó 33 de meta cayendo a ahorros y
+   * el banco de pares lo confirmó 0 de 16: la puerta clásica solo oía
+   * «cuánto tengo que ahorrar», y la meta de la gente llega por otras
+   * tres bocas — LA BRECHA («¿cuánto me falta para…?»), EL ALCANCE
+   * («¿llego a…?», «¿me alcanza lo ahorrado para…?») y EL CUÁNDO
+   * («¿en qué mes junto…?», «¿para cuándo…?»). Las tres comparten la
+   * palabra del guardado con ahorros; lo que las separa es el
+   * significado: una cifra-meta contra la que se mide lo guardado.
+   * Por eso cada boca exige su contexto de guardado o de meta, y el
+   * stock a secas («¿cuánto llevo ahorrado?») sigue sin entrar aquí. */
+  const ctxMeta = /(ahorr|guard|junt|apart|save|saved|saving|set aside|meta|goal|fondo|fund|enganche|down payment|complet|colchon|cushion|backup|emergency|emergencia)/.test(folded);
+  /* ENCARGO 4 (2026-12-01) · EL CONTEXTO DE LA META TAMBIÉN LO TRAE
+   * LA COSA CON SU MONTO: el banco de diseño de la otra mano (941
+   * pares, filtrado por Hark) mostró la puerta muriendo en su
+   * propio contexto — «Will I reach $310 for Scarleth's new
+   * uniform before April?» no trae ni una palabra de guardado y es
+   * meta entera: la cifra-meta, la cosa y la fecha. El monto con su
+   * propósito («para…», «for…») hace el contexto, y la cosa a secas
+   * tras el «para» también, con sus vetos: pagar una deuda o un
+   * recibo no es una meta, y la llegada de un día tampoco. */
+  const amountsUp = amountsIn(raw, c.display);
+  const ctxGoal = ctxMeta || (amountsUp.length > 0 && /(para|for) /.test(folded));
+  const thingVeto = /(pagar|pagando|terminar de pagar|pay off|paying off|to pay\b|prestamo|deuda|tarjeta|loan|debt|credit card|que llegue|que empiece|que sea (lunes|martes|miercoles|jueves|viernes|sabado|domingo))/.test(folded);
+  const bareThing = /(para|for) (un |una |a |an |the )?[a-z]/.test(folded) && !thingVeto
+    /* La meta a secas, cerrando la frase y sin monto, no es una
+     * cosa nombrada: «¿cuánto me falta para mi meta?» lo responde
+     * el bolsillo (ahorros, OLA 41/61), no la declaración. */
+    && !/(para|for) (mi |my )?(meta|goal)\s*\??$/.test(folded);
+  /* El marco contrafactual veta las tres bocas: «¿cuánto más
+   * tendría ahorrado sin el gasto del taller?» trae la brecha y el
+   * guardado, pero pregunta por el mundo que no pasó — es del
+   * contrafactual, que la juzga en su bloque. La meta vive en el
+   * mundo real: lo guardado contra la cifra que se quiere. */
+  const cfFrame = /(hubiera|hubiese|habria|tendria|estaria|would|could|without|sin (el|la|los|las|mi|ese|esa|un|una) |if i (had|hadn|would)|si (no |hubiera|hubiese|tuviera))/.test(folded);
+  /* La vara del colchón no es una meta: «¿cuánto me falta para un
+   * mes de gastos?» mide el stock con la vara de ahorros (la OLA 41
+   * la responde en su casa, con el mes típico entero), y la meta a
+   * secas («para mi meta», sin cosa nombrada) también es de esa
+   * rama — la meta de esta puerta trae su cosa a la vista. */
+  /* ENCARGO 4: el veto del colchón se estrecha a su espécimen —
+   * la vara a secas («¿cuánto me falta para un mes de gastos?»,
+   * la medida de la OLA 41 en ahorros). Cuando la frase nombra el
+   * colchón como su meta («a cushion of six months of expenses»,
+   * «quiero un colchón de…», el escenario «por si se cierra el
+   * negocio»), la pregunta es la brecha hacia esa meta y es de
+   * esta familia: el banco de diseño la trae así etiquetada. */
+  const cushion = /(mes de gastos|mes de gasto|month of (expenses|spending)|month'?s worth of (expenses|spending))/.test(folded)
+    && !/(cushion|colchon)/.test(folded)
+    && !/(quiero|i want|en caso|in case|por si|if i (lose|get)|si (pierdo|se cierra|me quedo))/.test(folded);
+  const goalThing = /(viaje|trip|computadora|computer|laptop|carro|car|casa|house|fondo|fund|emergencia|emergency|enganche|down payment|regalo|gift|boda|wedding|telefono|phone)/.test(folded)
+    /* La cantidad dicha en palabras también hace concreta la
+     * meta («los trescientos que quiero guardar»): el monto viene
+     * en letras y no lo lee el lector de cifras, pero la meta está
+     * nombrada — no es el «para mi meta» a secas de la OLA 41. */
+    || /(doscientos|trescientos|cuatrocientos|quinientos|seiscientos|setecientos|ochocientos|novecientos|\bmil\b|\bcien\b|two hundred|three hundred|four hundred|five hundred|six hundred|seven hundred|eight hundred|nine hundred|thousand)/.test(folded);
+  /* ENCARGO 4 · LA BRECHA EN SUS SUPERFICIES: el banco de diseño
+   * trajo la brecha inglesa entera que la puerta no oía — «how
+   * much am I still missing», «how much is left to raise», el
+   * telegráfico «missing how much for…» — y la española «qué tanto
+   * me falta» y «me falta mucho para llegar». La brecha es la
+   * misma en todas: una distancia entre lo guardado y una cifra o
+   * una cosa; por eso la boca es la familia de formas de la
+   * distancia, y el contexto lo da el guardado, el monto con su
+   * propósito o la cosa tras el «para». */
+  const gapForm = /(cuanto (es lo que )?(me )?falta|cuanto falta|que (tanto )?(me )?falta|me falta (mucho|poco)|cuanto mas|how much more|how much (am i )?(still )?missing|how much is (still )?missing|missing how much|how much.{0,24}(left|still).{0,16}(raise|gather|save|put together|cover)|how much do i (still )?need|what'?s left|what is missing)/.test(folded)
+    || (/\bmissing\b/.test(folded) && (amountsUp.length > 0 || /how much/.test(folded)) && /(para|for) /.test(folded));
+  const gap = gapForm && (ctxGoal || bareThing) && !cfFrame && !cushion;
+  /* El alcance exige la meta a la vista (su nombre, su monto o su
+   * fecha): «¿a cuánto llego?» sumando las cuentas de ahorro es el
+   * stock de ahorros, no una meta — sin meta nombrada no hay
+   * alcance que juzgar. */
+  const goalish = /(meta|goal|enganche|down payment|emergency fund|fondo de emergencia|saving|ahorrado|guardado|cushion|colchon)/.test(folded)
+    || amountsIn(raw, c.display).length > 0
+    || /(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)/.test(folded);
+  /* ENCARGO 4 · EL ALCANCE EN SUS SUPERFICIES: «do I reach», «do I
+   * get to», «am I far from hitting», «how far am I from», «¿tendré
+   * los $X para…?» y el telegráfico «raise $X to…» dicen lo mismo
+   * que «¿llego?»: lo guardado contra una cifra-meta. El «tendré»
+   * de esta boca trae su monto con artículo («tendré los 13,500»);
+   * el «¿cuánto tendré?» a secas, sin monto-meta, sigue siendo la
+   * proyección de la vecina. */
+  const reachForm = /(llego|llegare|llegaria|voy a llegar|alcanz|am i going to reach|will i (hit|reach)|going to reach|reach my|me alcanza (lo|el|mi)|do i (reach|get to|hit)|can i raise|am i far from|how far am i|on track|where am i on|tendre (los |la |el |ese |esa |mis )?(c\$|\$|\d)|raise (c\$|\$|\d))/.test(folded);
+  /* El «¿me alcanza?» a secas es de dos casas: con el stock o la
+   * meta nombrados («¿me alcanza lo ahorrado para el viaje?») es
+   * el alcance de la meta; con el marco del gasto («¿me alcanza
+   * para cubrir $X sin faltar a la renta?», «soltar $X, ¿me
+   * alcanza sin tocar…?») es la decisión de factibilidad. La boca
+   * del alcance por «alcanz» sola exige el stock o la meta a la
+   * vista y cede ante el marco del gasto. */
+  const reachOther = /(llego|llegare|llegaria|voy a llegar|am i going to reach|will i (hit|reach)|going to reach|reach my|do i (reach|get to|hit)|can i raise|am i far from|how far am i|on track|where am i on|tendre (los |la |el |ese |esa |mis )?(c\$|\$|\d)|raise (c\$|\$|\d))/.test(folded);
+  const stockNamed = /(lo ahorrado|lo guardado|lo juntado|lo que tengo (ahorrado|guardado)|mis ahorros|my savings|what i have saved|meta|goal)/.test(folded);
+  const spendFrame = /(sin tocar|sin faltar|sin quebrar|without touching|without breaking|soltar|pagar|pague|cubrir|pay for|cover the)/.test(folded);
+  const reach = reachForm && (ctxGoal || bareThing) && goalish && !cfFrame
+    && (reachOther || (stockNamed && !spendFrame));
+  /* ENCARGO 4 · LA META CON SU RITMO («¿tendré los $X para la cosa
+   * si aparto $Y cada semana?», «¿qué me falta para la cosa
+   * apartando $Y cada mes?»): la vecina factibilidad la oía como
+   * una compra a plazos, pero la pregunta no decide un gasto —
+   * mide un plan de guardado contra su meta y su fecha. La boca
+   * pide las tres piezas: el ritmo con su cadencia, el verbo del
+   * guardado y la meta (su monto o su cosa), y una forma de brecha
+   * o de alcance que la pregunte. */
+  /* La boca del ritmo pide la META a la vista, no solo el ritmo:
+   * la gemela de proyección («¿cuánto tendré si aparto $Y cada
+   * semana?») trae el mismo ritmo y pregunta el stock futuro —
+   * el monto que trae es el del apartado, no una cifra-meta. Por
+   * eso la boca se cierra ante la pregunta por el stock futuro
+   * («¿cuánto tendré…?», «how much will I have…?») y exige que,
+   * quitado el monto del ritmo, quede una cifra-meta o la cosa. */
+  const foldedNoPace = folded.replace(/(apartando|aparto|set aside|setting aside|saving|save|ahorrando|ahorro|guardando|guardo) (de )?(c\$|\$)?\s?[\d][\d.,]*\s?(dolares|dollars|cordobas)?/g, " ");
+  const paceGoal = /(cada (semana|mes|quincena|viernes|dia)|every (week|month|friday|day)|por (semana|mes|quincena)|a la semana|weekly|monthly|per (week|month))/.test(folded)
+    && /(apart|set aside|setting aside|saving|save|guardando|ahorrando)/.test(folded)
+    && !/(cuanto tendre|cuanto voy a tener|cuanto juntare|cuanto voy a juntar|how much will i have)/.test(folded)
+    && (/(c\$|\$)\s?[\d]/.test(foldedNoPace) || goalThing) && (gapForm || reachForm) && !cfFrame;
+  const whenForm = /(en que mes|para cuando|cuando (junto|lleg|tengo)|when will i|when do i (reach|have))/.test(folded) && ctxMeta && !cfFrame;
+  if (!tardaria && !gap && !reach && !whenForm && !paceGoal && !/(cuanto (tengo|debo|necesito|hay) que (ahorrar|guardar|apartar)|cuanto (debo|deberia|necesito) (ahorrar|apartar)|cuanto ahorrar|cuanto apartar|how much (do i|should i|would i) (need to )?(save|set aside|put away)|how much to save)/.test(folded)) return null;
+  const amounts = amountsUp;
   // OLA 28 (Familia 2, E28-2): el plazo oye «in» además de «en» —
   // la regex traía «(meses|months)» bilingüe tras un «en» solo
   // español, y «in 10 months» no casaba: la meta inglesa moría con
@@ -7962,10 +8280,51 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
         source: ["ahorros.stock", "ahorros.mes"], lines: 0,
       };
     }
+    /* PARES · LA META NOMBRADA SIN MONTO NI PLAZO («¿cuánto me falta
+     * para completar el fondo de emergencia?», «¿voy a llegar a la
+     * meta del carro?»): el libro no guarda montos-meta por fondo ni
+     * por nombre, así que la brecha no se puede despejar — y callar
+     * la dejaba caer al stock de ahorros. Se declara el dato que
+     * falta con lo guardado en la mano, como la OLA 41 con su plazo.
+     * La cosa nombrada es la guarda: «para mi meta» a secas, sin
+     * cosa, es la rama del bolsillo de ahorros (OLA 41) y no entra. */
+    if ((gap || reach || whenForm || paceGoal) && (goalThing || bareThing)) {
+      const stockM = savingsStock(c.state, c.key);
+      return {
+        kind: "answer", family: "meta",
+        verdict: L(c.lang, `Para decirte eso me falta el monto de la meta: tu libro no guarda cuánto quieres juntar para eso. Guardado hoy tienes ${c.money(stockM.total)}. Con el monto, te digo cuánto falta y para cuándo.`, `To tell you that I'm missing the goal's amount: your book doesn't hold how much you want to save up for that. Saved today you have ${c.money(stockM.total)}. With the amount, I'll tell you how much is missing and by when.`),
+        pieces: [{ label: L(c.lang, "Guardado hoy", "Saved today"), minor: stockM.total }],
+        note: L(c.lang, "No invento la meta: es tuya y su monto no está en tu libro.", "I'm not inventing the goal: it's yours and its amount isn't in your book."),
+        source: ["ahorros.stock"], lines: 0,
+      };
+    }
     return null;
   }
   if (!months) {
-    if (!tardaria) return null;
+    if (!tardaria && !whenForm) {
+      /* PARES · LA BRECHA SIN PLAZO («¿cuánto falta para los
+       * trescientos que quiero guardar?», «¿llego a los quinientos
+       * con lo que tengo?»): traen la cifra-meta y ningún plazo, y la
+       * puerta vieja los devolvía al stock. La brecha se despeja
+       * directa: meta menos lo guardado, sin fecha inventada. */
+      if (gap || reach) {
+        const targetG = Math.max(...amounts.map((a) => convertMinor(a.minor, a.currency, c.display, c.rateE4)));
+        const stockG = savingsStock(c.state, c.key);
+        const missingG = targetG - stockG.total;
+        if (missingG <= 0) return { kind: "answer", family: "meta", verdict: L(c.lang, `Ya lo tienes: tu meta era ${c.money(targetG)} y lo guardado suma ${c.money(stockG.total)}. No te falta nada por ahorrar para eso.`, `You already have it: your goal was ${c.money(targetG)} and what's saved adds up to ${c.money(stockG.total)}. Nothing left to save for that.`), pieces: [{ label: L(c.lang, "La meta", "The goal"), minor: targetG }, { label: L(c.lang, "Lo guardado", "What's saved"), minor: stockG.total }], note: null, source: ["ahorros.stock"], lines: 0 };
+        return {
+          kind: "answer", family: "meta",
+          verdict: L(c.lang, `Te faltan ${c.money(missingG)} para llegar a ${c.money(targetG)}: llevas guardado ${c.money(stockG.total)}.`, `You're ${c.money(missingG)} short of reaching ${c.money(targetG)}: you have ${c.money(stockG.total)} saved.`),
+          pieces: [
+            { label: L(c.lang, "La meta", "The goal"), minor: targetG },
+            { label: L(c.lang, "Lo guardado", "What's saved"), minor: stockG.total },
+            { label: L(c.lang, "Te falta", "Still to go"), minor: missingG },
+          ],
+          note: null, source: ["ahorros.stock"], lines: 0,
+        };
+      }
+      return null;
+    }
     // «¿Cuánto tardaría en juntar X?» — sin plazo: el tiempo sale de tu
     // RITMO medido de apartado, no de un plazo traído.
     const targetT = Math.max(...amounts.map((a) => convertMinor(a.minor, a.currency, c.display, c.rateE4)));
@@ -10267,7 +10626,7 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   // there»), en esta puerta y en la fila «total» del clasificador.
   const bare = folded.replace(/[¿?¡!.,;]/g, "").replace(/\s+/g, " ").trim();
   const classNamed = /(en (mis? |el |la )?(ahorr|retiro|emergencia|meta|cuentas?|banco)|de (mis? )?ahorros|in (my )?(savings|retirement|accounts?))/.test(folded);
-  const moneyHow = /(cuanto (dinero|billete|efectivo) tengo|cuanto (dinero|billete|efectivo) hay|cuanto tengo en total|todo mi dinero|how much (money|cash) do i have|how much (money|cash) is there|how much do i have in total)/.test(folded);
+  const moneyHow = /(cuanto (dinero|billete|efectivo) tengo|cuanto (dinero|billete|efectivo) hay|cuanto tengo en total|todo mi dinero|all my money|how much (money|cash) do i have|how much (money|cash) is there|how much do i have in total)/.test(folded);
   const bareMoney = /^(y )?(no )?(tengo|tenes|me queda|hay) (dinero|billete|efectivo)( para (gastar|comprar|pagar|salir|comer|eso|esto))?$/.test(bare)
     || /^(do i have|have i got) (any )?(money|cash)$/.test(bare);
   // OLA P4 · EL «¿CUÁNTO TENGO?» A SECAS: la forma más corta de la
@@ -10327,8 +10686,49 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * sus piezas — ninguna voz la oía y ahorros contestaba solo con
    * su bolsa. Dos bolsas nombradas y una marca de total abren la
    * puerta; la clase nombrada ya la cerró arriba. */
-  const bagsNamed = [/(guardad|ahorr)/, /(me deben|te deben|a mi favor)/, /(lo que tengo|me queda|queda de hoy)/].filter((r) => r.test(folded)).length;
-  const joinAsked = bagsNamed >= 2 && /(en total|junto|sumando|suma|total)/.test(folded);
+  const bagsNamed = [/(guardad|ahorr|apartad|savings|saved|set aside)/, /(me deben|me debe|te deben|a mi favor|owed|owes me)/, /(lo que tengo|me queda|queda de hoy|cash|efectivo|on hand|a mano)/].filter((r) => r.test(folded)).length;
+  /* PARES DE CONTRASTE (2026-11-30) · EL TOTAL DICHO POR SUS PIEZAS:
+   * el examen de las 4.400 contó 35 de total cayendo a ahorros y el
+   * banco de pares, 1 de 16: la enumeración de POD 3 solo oía las
+   * bolsas en español y pedía «en total» o «junto» — la gente dice
+   * la totalidad de más maneras: contando todo, sumando las piezas
+   * en inglés, «entre todo, sin dejar nada fuera», y la bolsa que
+   * se suma con su «también» («¿cuánto junto si cuento lo que me
+   * debe Carlos también?»). Cada voz nueva trae su guarda: la bolsa
+   * sumada exige su «también/too» para no robarle a deudas su
+   * pregunta desnuda, y la totalidad sin bolsas cede cuando la
+   * frase nombra solo contenedores del ahorro (los apartados, las
+   * cuentas de ahorro), que son de ahorros. */
+  const joinVerbOwed = /(junto|juntando|sumo|sumando|cuento|contando|if i (add|count)|add|count)/.test(folded)
+    && /(me deben|me debe|te deben|a mi favor|owed|owes me)/.test(folded)
+    && /(tambien|too|also)/.test(folded);
+  const totalityAlone = /(entre todo|sin dejar nada fuera|todo junto|todo lo mio|altogether|leaving nothing out|everything i have|all of mine|contando todo|sumando todo|counting everything|counting it all|adding it all|adding everything)/.test(folded)
+    && /(cuanto|how much|what does|a cuanto)/.test(folded)
+    /* «Libre» nombra su cifra (la queda libre, saldo C3): la
+     * clase nombrada manda sobre la marca de totalidad, como
+     * manda sobre «en total» desde la OLA 46. */
+    && !/(libre|free)/.test(folded)
+    /* El verbo de gasto nombra su historia: «¿cuánto gasté
+     * contando todo?» suma salidas, no bolsas (ronda 2). */
+    && !/(gaste|gastado|gastando|spent|spending|compre|comprado)/.test(folded)
+    && !/(apartados|cuentas de ahorro|fondos de ahorro|set-asides|savings accounts|savings funds)/.test(folded);
+  /* PARES · RONDA 2 (2026-11-30) · LA EXCLUSIÓN MANDA: «solo lo
+   * guardado, sin lo que me deben» no es el total — la palabra
+   * que excluye deja una bolsa fuera y la pregunta es por la que
+   * queda, nombrada con su restrictor. El examen de contraste
+   * ciego contó 10 cruces entre ahorros y total porque esta
+   * puerta oía las bolsas y la totalidad y no oía la exclusión.
+   * La forma trae sus tres piezas: el restrictor (solo, only,
+   * just, nada más), la bolsa del guardado y la exclusión dicha
+   * (sin contar, sin lo que, excluding, not counting). Sin
+   * restrictor no hay cesión: «todo junto sin contar lo que me
+   * deben» pide una resta que ninguna familia mide y no se
+   * disfraza de bolsa. */
+  const exclusionVeto = /(solo|solamente|nada mas|nomas|only|just)/.test(folded)
+    && /(guardad|ahorr|apartad|savings|saved|set aside)/.test(folded)
+    && /(sin contar|sin lo que|sin incluir|no cuentes|excluding|not counting|without counting)/.test(folded);
+  if (exclusionVeto) return null;
+  const joinAsked = (bagsNamed >= 2 && /(en total|junto|sumando|suma|total|todo|contando|counting|everything|add|count|altogether)/.test(folded)) || joinVerbOwed || totalityAlone;
   const yesNoAsked = bareMoney || /(tengo feria|me queda algo|estoy limpio)/.test(folded);
   const noSeparate = /(checking|pendings?|cuenta principal|cuenta corriente|en la bolsa|de debito|tarjeta de debito)/.test(folded);
   if ((classNamed && !genericOnly) || instrumentNamed || (!moneyHow && !bareMoney && !bareHave && !bareSaldo && !netAsked && !dispAsked && !walkAsked && !thresholdAsked && !joinAsked)) return null;
@@ -12320,6 +12720,16 @@ function casaHowTo72(c: Ctx, folded: string): BankResult | null {
   const marker = /(como|how|quiero|necesito|donde|can i|se puede)/.test(folded)
     || /(anado|agreg\w*|creo|marco|anoto|apunto|registro|registr\w*|sincronizo|importo)\b/.test(folded);
   if (!marker) return null;
+  /* ENCARGO 4 (2026-12-01): la llave suelta «backup» del mapa leía
+   * «how much am I missing to complete $865 of backup money?»
+   * como la función de la cuenta, y «¿cuánto tengo en backup
+   * money?» como un tema de la casa. Esta puerta juzga TAREAS de
+   * la app (cómo se hace algo); una pregunta DE DINERO — trae su
+   * cuánto — sin verbo de tarea no es suya, aunque nombre una
+   * palabra del mapa: su casa es la familia del dinero que la
+   * pregunta pide. */
+  if (/(cuanto|cuanta|cuantos|cuantas|how much|how many)/.test(folded)
+    && !/(agreg|anad|import|sincron|export|creo\b|crear|marco|marcar|anoto|anotar|apunto|apuntar|registr|add|import|sync|create|change|cambi|set up|configur)/.test(folded)) return null;
   const entry = (id: string) => FARO_FUNCTION_MAP.find((x) => x.id === id)!;
   const casa = (id: string, verdict: string, note: string, door?: [string, string]): BankResult => {
     const f = entry(id);
@@ -14690,6 +15100,12 @@ function rendimientoAnswer(c: Ctx, folded: string): BankResult | null {
  * nombrado, y lo que ese dato desbloquearía. Solo entran las formas
  * medidas en silencio al construir la ola. */
 function faltaAnswer(c: Ctx, folded: string): BankResult | null {
+  /* ENCARGO 4: el pasado propio veta las bocas nuevas de esta
+   * familia — «¿cuánto le pagué al mecánico?», «the driver I
+   * hired charged me how much?», «¿en cuánto me salió el
+   * alquiler?» son historia (mi dinero, ya movido), aunque
+   * nombren al mecánico, el precio o el alquiler. */
+  const pastOwn = /(pague|me costo|me cobraron|me salio|gaste|compre|did i pay|i paid|i bought|cuanto pague|what did i pay|got paid|charged me|\bcosto\b)/.test(folded);
   if (/(patrimonio|valor neto|cuanto valgo|cuanto vale lo mio|net worth|what am i worth)/.test(folded)) {
     const stock = savingsStock(c.state, c.key);
     /* OLA 44 (D1): el patrimonio resta LA deuda única de debts.ts
@@ -14703,6 +15119,117 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
       note: L(c.lang, "El dato que falta tiene nombre: el valor de tus bienes. Sin él, cualquier «patrimonio» cerrado que te diera sería una invención.", "The missing datum has a name: the value of your things. Without it, any closed 'net worth' I gave you would be an invention."),
       source: ["ahorros.stock", "cobros.debo"], lines: 0,
       actions: reportDoor(c, "ahorros.stock", "Ver mis ahorros", "See my savings"),
+    };
+  }
+  /* PARES DE CONTRASTE (2026-11-30) · LA FALTA VECINA DE HISTORIA:
+   * la familia solo oía el patrimonio y el puntaje. El examen de
+   * las 4.400 contó 28 suyos cayendo a historia y el banco de
+   * pares, 2 de 16: el dato que el libro no tiene llega por tres
+   * bocas más — EL VALOR DE UN BIEN («¿cuánto vale mi casa?», «¿en
+   * cuánto podría vender mi carro?»), EL DINERO DE OTRA PERSONA
+   * («¿cuánto gana mi hermano?», «¿cuánto tiene mi mamá
+   * guardado?») y EL PRECIO DE LA CALLE («¿cuánto cuesta un pasaje
+   * a Miami?», «¿cuánto debería costar un seguro?»). Historia oye
+   * el pasado de esas mismas palabras (costó, pagué, envié); el
+   * discriminador es que aquí el dato nunca entró al libro: el
+   * bien no tiene valor anotado, la otra persona no es el dueño
+   * del libro y el precio con artículo indefinido no es una compra
+   * hecha. Cada boca declara su dato ausente, sin inventarlo. */
+  /* ENCARGO 4 (2026-12-01): el bien también es de OTRA persona o
+   * de nadie nombrado — la finca de don Pedro, la moto de mi
+   * primo, el reloj de mi papá en la casa de empeño, esa casa que
+   * se vende. El discriminador no es el dueño: es que el libro no
+   * guarda valores de bienes, de quien sean. El pasado propio
+   * («¿cuánto me costó mi carro?») sigue siendo historia y veta
+   * la boca. */
+  if (/(cuanto vale|en cuanto (podria|puedo|podrias|podrian) vender|en cuanto (se )?vend\w*|what'?s .* worth|how much is .* worth|what could (i|he|she|they) sell|how much would .{0,32}(sell for|get)|sell for|selling for|valor de|value of)/.test(folded)
+    && /(casa|carro|auto|house|car|apartamento|terreno|solar|lote|land|lot|camioneta|truck|moto|motorcycle|bike|reloj|watch|finca|farm|telefono|phone|negocio|business)/.test(folded)
+    && !pastOwn) {
+    return {
+      kind: "answer", family: "falta",
+      verdict: L(c.lang, "Eso no vive en tu libro: Faro guarda lo que pagas, lo que ahorras y lo que debes, no cuánto valen tus bienes. Si me dices su valor, lo tengo en cuenta para tu patrimonio.", "That doesn't live in your book: Faro holds what you pay, what you save and what you owe, not what your things are worth. Tell me its value and I'll count it toward your net worth."),
+      pieces: [], note: null, source: ["libros.lineas"], lines: 0,
+    };
+  }
+  /* ENCARGO 4: la persona se agranda a la familia entera y a los
+   * roles (tíos, primos, socios, el vigilante, don Pedro), y el
+   * verbo también: lo que gana, lo que cobra, lo que guarda, lo
+   * que DEBE. Y la exclusión de la OLA 74 se retira: el banco que
+   * Oscar encargó para esta cura trae el saldo y lo guardado
+   * dentro de la cuenta ajena («how much does my business
+   * partner keep in his bank account?») etiquetado como falta, y
+   * la declaración no inventa el dato — lo nombra ausente, que es
+   * el oficio de esta familia. La cerca de la ola 74 se enmienda
+   * con esta razón. */
+  if ((/(cuanto (dinero )?(tiene|guarda|ahorra|gana|cobra|debe)|cuanto le pagan|cuanto gana|cuanto cobra|cuanto debe|how much (money )?does |what does .{0,28}(make|earn)|what is .{0,28}(debt|salary)|deuda de|sueldo de|salario de|el ahorro de|el saldo de|pension)/.test(folded)
+    && /(mi (mama|papa|hermano|hermana|esposa|esposo|hijo|hija|madre|padre|tio|tia|primo|prima|abuelo|abuela|suegro|suegra|sobrino|sobrina|vecino|vecina|socio|socia|novio|novia|jefe|competencia)|my (mom|dad|mother|father|brother|sister|wife|husband|son|daughter|uncle|aunt|cousin|grandpa|grandma|partner|neighbor|boss|nephew|niece|competitor)|don |dona |mr\.|mrs\.|senor |senora |el vigilante|el guardia|the (security )?guard|the cashiers|los cajeros|la duena|el dueno|el equipo|el club|la empresa|the team|the company)/.test(folded)
+    /* La persona manda sobre SU dinero, no aparece de pasada en
+     * el propósito de lo mío: «how much do I have saved… for my
+     * niece's course?» pregunta por mi stock (ahorros), con la
+     * sobrina en la cláusula del para qué. La primera persona
+     * preguntando veta la boca. */
+    && !/(how much do i|cuanto (tengo|llevo|he) (ahorrado|guardado|juntado))/.test(folded))
+    /* El oficio que gana en la calle también es dinero de otra
+     * persona: «¿cuánto gana un taxista?», «hotel cook makes how
+     * much?» — sin dueño en el libro y sin precio de mi tiempo
+     * (eso es precio-tiempo, que pide MI hora y MI trabajo). */
+    || (/(taxista|chofer|vigilante|guardia|mecanico|plomero|albanil|maestro|cocinero|cajero|barbero|enfermera|enfermero|dependiente|vendedor|mesero|jardinero|taxi driver|cook|trainer|driver|mechanic|plumber|bricklayer|teacher|cashier|barber|nurse|clerk|salesperson|waiter|gardener)/.test(folded)
+      /* El oficio entra como PERSONA que gana o cobra, no como
+       * la cosa que se nombra: «saved how much for a barber
+       * course?» ahorra PARA un curso de barbería — el barbero
+       * no gana nada en esa frase y su casa es ahorros. Por eso
+       * la boca pide el verbo de ganar o cobrar, no el cuánto
+       * a secas. */
+      && /(gana|cobra|make|makes|earn|earns|charge|charges|cuanto gana|cuanto cobra|how much does|how much do|le pagan|sueldo|salario|salary)/.test(folded)
+      && !/(mi hora|my time|mi trabajo|my work)/.test(folded)
+      && !pastOwn && !/(my .{0,20}(salary|paycheck)|mi (sueldo|salario))/.test(folded))
+    /* El dinero quieto en la caja de OTRO negocio («how much
+     * cash sits in the register of the store across the street»)
+     * tampoco vive en este libro. */
+    || (/(cash|dinero|plata|efectivo) .{0,28}(register|in the store|en la tienda|en la caja|la caja)/.test(folded)
+      && /(across|de enfrente|otra tienda|otro negocio|competitor|competencia)/.test(folded))) {
+    return {
+      kind: "answer", family: "falta",
+      verdict: L(c.lang, "Eso es dinero de otra persona, y tu libro guarda solo lo tuyo: lo que ganas, lo que gastas, lo que ahorras y lo que te deben a ti. De los demás solo aparece lo que tú les mandas o les prestas.", "That's someone else's money, and your book only holds yours: what you earn, what you spend, what you save and what's owed to you. For other people, only what you send them or lend them shows up."),
+      pieces: [], note: null, source: ["libros.lineas"], lines: 0,
+    };
+  }
+  /* ENCARGO 4 · EL PRECIO DE LA CALLE EN SUS SUPERFICIES: el
+   * banco pregunta el precio del mundo con todas sus bocas —
+   * «¿qué precio tiene el quintal en el mercado?», «¿en cuánto
+   * está el alquiler de un cuarto?», «¿cuánto pide el mecánico
+   * por…?», «what does a plumber charge», «what is it selling
+   * for», «what are they asking for…», «¿cuál es el sueldo de un
+   * maestro en…?», «¿qué salario le ofrecen a un cajero?». El
+   * discriminador es el mismo de siempre: el dato es del mundo y
+   * no de este libro. Vetos: el pasado propio («¿cuánto pagué?»,
+   * «what did I pay») es historia; «mi hora» es precio-tiempo; el
+   * dólar a secas es la tasa del libro (frontera) — el de la
+   * calle trae su marca (casas de cambio, trading, la calle). */
+  const marketForm = /(cuanto (cuesta|vale|cobra|cobran|pide|piden) |que precio (tiene|hay)|en cuanto (esta|estan|vende|venden|se vende|anda)|cual es el (precio|sueldo|salario|interes) de|que salario le ofrecen|cuanto deberia costar|deberia costar|how much should .* cost|what (does|do|is|are) .{0,44}(cost|charge|selling for|going for|sell for|asking|fetching|trading at)|how much (is|does|do|are) .{0,44}(cost|charge|sell|selling|going for|run|runs|fetching|asking)|.{0,36}(costs what|cuesta cuanto)|what is the (price|fare) of|price (of|per)|precio por|por libra|per pound)/.test(folded)
+    || (/(a como (esta|anda))/.test(folded) && !/(dolar|dollar)/.test(folded))
+    || (/(el precio (de|del)|precio de|the price of)/.test(folded) && /(cuanto|cual|how much|what)/.test(folded))
+    || (/(cuanto|en cuanto|what is|how much|cual es)/.test(folded) && /(alquiler|tuition|colegiatura|matricula|fare|pasaje a|membership|membresia|quintal|rent (for|of|in|at))/.test(folded))
+    || (/(dolar|dollar)/.test(folded) && /(casas de cambio|exchange houses|en la calle|street|trading)/.test(folded))
+    || (/(interes|interest|tasa) .{0,24}(cobra|charge)/.test(folded) && /(financiera|finance company|nuevos clientes|new customers)/.test(folded));
+  if (marketForm && !pastOwn && !/(mi hora|my time|mi tiempo|mi trabajo|faro)/.test(folded)
+    /* El saldo dentro de una cuenta no es un precio de la calle:
+     * «how much is in the account the internet charges?» pregunta
+     * el dinero en reposo en su cuenta (ahorros, por el fallo de
+     * la frontera), no lo que el internet cobra. */
+    && !/(in the account|en la cuenta|in my account|en mi cuenta)/.test(folded)
+    /* El cargo señalado con el dedo es del libro, no de la
+     * calle: «what is this $80 charge?», «¿qué es este cargo?»
+     * preguntan qué es un cargo YA anotado (identidad), no
+     * cuánto cobra nadie. Y lo propio con nombre de arreglo
+     * («how much do my subscriptions cost me a year?») es la
+     * serie del libro, no un precio de mercado. */
+    && !/(this|that|este|ese|esta|esa)\b.{0,16}\b(charge|cargo)\b/.test(folded)
+    && !/((cost|costs|cuesta|cuestan) me\b|(my|mis|mi) (subscriptions?|suscripciones|membership|membresia|internet|rent|alquiler|seguro|insurance|plan|planes)\b)/.test(folded)) {
+    return {
+      kind: "answer", family: "falta",
+      verdict: L(c.lang, "Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni de las tiendas. Si lo compras y lo anotas, ese precio sí queda guardado.", "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."),
+      pieces: [], note: null, source: ["libros.lineas"], lines: 0,
     };
   }
   if (/(puntaje|score|historial crediticio)/.test(folded) && /(credito|credit)/.test(folded)) {
@@ -14721,6 +15248,21 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
 }
 
 function splitCompound(raw: string): [string, string] | null {
+  /* PARES DE CONTRASTE (2026-11-30) · LA ENUMERACIÓN DEL TOTAL NO
+   * SE PARTE: «¿cuál es mi total completo, con ahorros y lo que me
+   * deben?» es UNA pregunta con las bolsas nombradas, y partirla en
+   * la «y» servía la primera bolsa («En ahorros tienes…») como si
+   * fuera la respuesta. La guarda es estrecha: dos bolsas o más,
+   * una marca de totalidad y UNA sola palabra de pregunta en toda
+   * la frase — la compuesta de verdad trae dos («¿cuánto tengo en
+   * ahorros y cuánto me deben?») y sigue partiéndose. */
+  {
+    const fAll = foldQ(raw);
+    const bagsAll = [/(guardad|ahorr|apartad|savings|saved|set aside)/, /(me deben|me debe|te deben|a mi favor|owed|owes me)/, /(lo que tengo|me queda|queda de hoy|cash|efectivo|on hand|a mano)/]
+      .filter((r) => r.test(fAll)).length;
+    const qWords = (fAll.match(/\b(cuanto|cuanta|cuantos|cuantas|cual|cuales|cuando|como|donde|quien|quienes|how much|how many|what|which|when|where|who)\b/g) ?? []).length;
+    if (bagsAll >= 2 && qWords <= 1 && /(total|todo|everything|altogether)/.test(fAll)) return null;
+  }
   const legOk = (side: string): boolean => {
     const c = classifyBankQuestion(side);
     // OLA 28 (Familia 2, E28-2): la pata inglesa también tiene forma
@@ -14876,7 +15418,7 @@ function ecoComparacion(state: LedgerState, key: string, names: Namer, frame: Co
   };
 }
 
-export function answerBankQuestion(
+function answerBankQuestionInner(
   state: LedgerState,
   key: string,
   lang: Lang,
@@ -14920,7 +15462,13 @@ export function answerBankQuestion(
      * «sabes explicar»: el «¿de dónde sale ese número?» a
      * secas sigue entrando aquí. */
     const capProbe = /(sabes|podes) explicar/.test(rawGate) && /de donde/.test(rawGate);
-    if (!chargeShape68 && !capProbe && (/^(y )?(por que|porque)$/.test(bare)
+    /* PARES DE CONTRASTE (2026-11-30): «¿de dónde salió el dinero
+     * del fondo de emergencia?» no interroga la procedencia de una
+     * cifra del Asesor: pregunta la cuenta de origen de un dinero,
+     * y su casa es cuenta-origen. La marca es el dinero nombrado —
+     * el «¿de dónde sale ese número?» a secas sigue entrando aquí. */
+    const moneySource = /(de donde (sale|salio|viene))/.test(rawGate) && /(dinero|plata|money)/.test(rawGate);
+    if (!chargeShape68 && !capProbe && !moneySource && (/^(y )?(por que|porque)$/.test(bare)
       || /(por que (dices|dijiste|dice|sale|es|seria)|de donde (sale|salio|viene)|como (calculaste|lo calculaste|hiciste esa cuenta|se calcula)|why (do you say|did you say|is (it|that))|where does (that|the|this) (number|figure|total|amount) come from|how did you (get|calculate|figure|work out))/.test(rawGate)
       // OLA 27: con grafo vivo, un «¿por qué…?» corto y con blanco
       // («¿por qué el ritmo?», «¿por qué $75?») interroga al grafo.
@@ -15122,6 +15670,45 @@ function repairResult(frame: ConvoFrame, lang: Lang, askFrame?: AskFrame | null)
     convo: { ...frame, repairs },
     ...keep,
   };
+}
+
+/* HIGIENE DE ETIQUETAS (fallo de Oscar, 2026-11-30, sobre el
+ * examen de contraste ciego: la foto emitió «reach» y «left»,
+ * que no son familias): ninguna sub-etiqueta sale del
+ * clasificador. El motor guarda cinco nombres heredados del
+ * delegado que no son familias del canon, y cada uno sale con
+ * el nombre de su familia madre: spend es la caminata de un
+ * gasto traído (su hermana con día ya sale como factibilidad),
+ * free y left son piezas del total (sus voces viven dentro de
+ * la puerta del total), reach es la caminata proyectada del
+ * saldo (proyección) y how es el titular de la lectura del mes
+ * (síntesis). Por dentro nada cambia — la maquinaria que
+ * consume las sub-etiquetas las sigue viendo; lo que se sella
+ * es la salida de esta puerta. */
+const SUBLABEL_MOTHER: Record<string, BankFamilyId> = {
+  spend: "factibilidad", free: "total", left: "total", reach: "proyeccion", how: "sintesis",
+};
+export function answerBankQuestion(
+  state: LedgerState,
+  key: string,
+  lang: Lang,
+  names: Namer,
+  raw: string,
+  parseCtx: ParseCtx,
+  today: string,
+  pin?: { accountId: string },
+  mode?: BookMode,
+  learned?: LearnedAlias[],
+  convo?: ConvoFrame | null,
+  askFrame?: AskFrame | null,
+  self?: AskSelf,
+): BankResult {
+  const r = answerBankQuestionInner(state, key, lang, names, raw, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+  if (r.kind !== "unknown" && "family" in r) {
+    const mother = SUBLABEL_MOTHER[r.family as string];
+    if (mother) return { ...r, family: mother };
+  }
+  return r;
 }
 
 function answerSingle(
@@ -15349,6 +15936,19 @@ function answerSingle(
     && !/(de|del|from)\s+(mi\s+|mis\s+|el\s+|la\s+|the\s+|my\s+)?(retiro|emergencia|emergencias|meta|fondo|ahorros|retirement|emergency|goal|savings)\b/.test(folded)) {
     return cuentaOrigenAnswer(c, raw, parseCtx, pin?.accountId);
   }
+  // 0--c · ENCARGO 4 · LA META FUERTE, antes del Camino y de la
+  // capacidad: la brecha, el alcance con propósito y el ritmo con
+  // meta se juzgan aquí por su discriminador (metaStrongShape),
+  // porque el Camino caminaba el saldo ante el alcance con
+  // cifra-meta («will I reach $310 for a uniform?») y la capacidad
+  // leía el plan de apartado como premisa de un gasto. La puerta
+  // solo adelanta la llamada: si metaAnswer no responde, la
+  // cascada sigue intacta, y el alcance sin propósito ni meta
+  // nombrados sigue siendo del Camino.
+  if (metaStrongShape(c, folded, raw)) {
+    const ms0 = metaAnswer(c, folded, raw);
+    if (ms0) return ms0;
+  }
   // 0r · EL CAMINO (§19.1, 1.3.365 — LA COSTURA OBLIGADA de la
   // integración del banco, DERIVA-378): «¿llego al día X?», «¿cómo
   // llego a fin de mes?», «¿cuál es mi día más apretado?» son del
@@ -15381,6 +15981,21 @@ function answerSingle(
   {
     const fig = figuradaAnswer(c, folded);
     if (fig) return fig;
+  }
+
+  // 0--b · PARES DE CONTRASTE · EL RESPALDO, antes de la capacidad:
+  // su asiento de siempre vive al fondo del bloque 0b y la frase
+  // moría antes en ahorros o en la capacidad, cuya voz de la queda
+  // oye el verbo «quedarse» («si me quedo sin trabajo, ¿cuánto
+  // aguantan mis ahorros?» se leía como premisa de factibilidad).
+  // Aquí se juzga solo su discriminador (el stock medido en
+  // tiempo, respaldoTimeShape): la puerta vieja entera sigue en
+  // su asiento del 0b, la capacidad conserva las suyas (sin medida
+  // de tiempo no hay respaldo que juzgar), y el escenario traído
+  // («si…» con monto) no entra — es del hipotético.
+  if (!(/\bsi\b|if i/.test(folded) && amountsIn(raw, c.display).length) && respaldoTimeShape(folded)) {
+    const rs0 = respaldoAnswer(c, folded);
+    if (rs0) return rs0;
   }
 
   // 0- · OLA 37 · LA CAPACIDAD: «¿podría asumir el gasto?» con sus
@@ -15445,6 +16060,65 @@ function answerSingle(
     const tt = totalTodoAnswer(c, folded, rawR);
     if (tt) return tt;
   }
+  // 0a3b · PARES DE CONTRASTE · LA META, antes del bloque de
+  // hipotéticos y del asiento de ahorros: la meta vecina de ahorros
+  // se juzga aquí por su discriminador (la brecha, el alcance, el
+  // cuándo) y no por la palabra del guardado, que es de las dos
+  // casas. El escenario traído («si…» con monto) no entra: es del
+  // hipotético, que la sigue juzgando dentro de su bloque con la
+  // llamada de siempre — esta puerta no le quita ni una forma.
+  /* ENCARGO 4 (2026-12-01): el marco «si aparto / si ahorro…» no
+   * es un escenario del hipotético — es el plan de la meta con su
+   * ritmo dicho, y entra por esta puerta como las demás formas de
+   * la meta; el escenario traído de verdad (si gasto, si dejo de,
+   * si me quedo) sigue saltándose la puerta. */
+  if (!((/\bsi\b|if i/.test(folded) && amountsIn(raw, c.display).length)
+    && !/(si (aparto|apartando|ahorro|ahorrando|guardo|guardando)|if i (save|set aside|keep saving))/.test(folded))) {
+    const mt0 = metaAnswer(c, folded, raw);
+    if (mt0) return mt0;
+  }
+  // 0a3c · PARES DE CONTRASTE · LA CUENTA-ORIGEN, antes del asiento
+  // de ahorros (paso 1), que se quedaba con toda frase que nombraba
+  // una cuenta: el examen de las 4.400 contó 28 de cuenta-origen
+  // cayendo a ahorros y el banco de pares, 2 de 16. El discriminador
+  // no es la palabra «cuenta» — es la pregunta por el ORIGEN: de
+  // qué cuenta salió, con cuál se cubre, desde cuál se paga. Dos
+  // vetos de la casa se quedan: el superlativo es del ranking
+  // (OLA 28) y el cargo suelto con su fuente es del cargo (OLA 68).
+  // La fuente PASADA se declara, no se calcula: el libro anota el
+  // monto, el concepto y la fecha de cada pago, no su cuenta — la
+  // misma verdad que el total declara de su cifra.
+  {
+    const srcShape = /(de que cuenta|con que cuenta|cual cuenta|que cuenta|desde (la|mi) cuenta|de donde (salio|va a salir|saco|sacar)|which (of (my|the) )?accounts?|what account|where should|where did .* come from|where .* coming out of|(pagar|pay|cubrir|cover) .{0,30}(desde|out of|from) (la |mi |the |my )?(cuenta|savings )?account)/.test(folded);
+    const cargoVeto = /(cargo|charge)/.test(folded) && /(salio|fue|vino|came from|was charged|es este|is this)/.test(folded);
+    /* El ciudadano nombrado guarda su familia: «¿de qué cuenta
+     * sale mi seguro de vida?» la responde el seguro desde su
+     * pieza, que trae la cuenta escrita (OLA 64) — la pregunta por
+     * el origen cede cuando la frase nombra la pieza. */
+    const citizenVeto = /(seguro|insurance|poliza|policy)/.test(folded);
+    /* EL DINERO EN REPOSO (fallo de Oscar, 2026-11-30, sobre el
+     * examen de contraste ciego: 11 de ahorros oídos como
+     * cuenta-origen en preguntas de en qué cuenta está guardado
+     * algo): la regla de la frontera — esta familia oye solo
+     * dinero EN MOVIMIENTO (lo que sale, se cobra, se saca, o
+     * qué cuenta cubre un pago); el dinero en reposo, lo guardado
+     * en una cuenta, es de ahorros. La forma del reposo: la cuenta
+     * preguntada con el dinero quieto en ella (está, tengo
+     * guardado, is in, is kept) y ningún verbo de movimiento en
+     * toda la frase. */
+    const restShape = (/(en que cuenta (esta|tengo|queda)|esta guardad|tengo guardad|se guarda en|which account (is|does) .{0,24}(in|held|kept|sitting)|what account (is|holds) .{0,24}(in|held|kept)|donde (esta|tengo) guardad|where (is|are) .{0,20}(kept|saved|sitting))/.test(folded))
+      && !/(sale|salio|saco|sacar|cobr|pago|pagar|pague|cubre|cubrir|pay|paid|cover|come from|comes from|coming out|take from|withdraw)/.test(folded);
+    if (srcShape && !restShape && !cargoVeto && !citizenVeto && !/(mas|most)/.test(folded)) {
+      if (/(pague|page|cobro|se cobro|se cobra|salio|did\b|was\b|came|gets charged)/.test(folded)) {
+        return {
+          kind: "answer", family: "cuenta-origen",
+          verdict: L(c.lang, "Tu libro no guarda de qué cuenta salió cada pago: anota el monto, el concepto y la fecha, pero no la cuenta de origen. Tu dinero se conoce junto, no separado por cuenta.", "Your book doesn't record which account each payment came from: it records the amount, the concept and the date, but not the source account. Your money is known together, not separated by account."),
+          pieces: [], note: null, source: ["libros.lineas"], lines: 0,
+        };
+      }
+      return cuentaOrigenAnswer(c, raw, parseCtx, pin?.accountId);
+    }
+  }
   // 0b · HIPOTÉTICOS Y CALCULADORA (ola 4): «si…» con números TRAÍDOS
   // manda sobre las familias del libro — la pregunta no habla de lo
   // anotado sino de un escenario, y responderla con la queda a secas
@@ -15457,7 +16131,7 @@ function answerSingle(
   // «need to save» (meta) y «split» (reparto). Cada familia se
   // sigue juzgando a sí misma ahí dentro: la puerta ancha no roba,
   // porque quien no es de la casa devuelve null y la cascada sigue.
-  if (/\bsi\b|if i|divid|repart|parti|parten|partes|la parte de|recibe|reciben|cada quien|a cuanto salimos|a cuanto quedamos|cuanto salimos|cuanto quedamos|cuanto pone cada|cuanto x cabeza|cuanto por cabeza|sumame|sumamelo|suma lo que|pusimos|dieron|pusieron|por ciento|porcentaje|percent|%|cuanto es|cuanto son|cuanto seria|convert|conviert|how much is|how many months|runway|what day|what date|split|need to save|cuantos dias|en cuantos|que dia|que fecha|a la semana|al mes|dejo|dejara|colchon|respaldo|cuantos meses|cuanto.*ahorrar|tardaria|juntar|a como esta|tipo de cambio|me entraron|me depositaron|eramos|la cuenta fue|cuanto.{0,12}toca|aguanto|sin ingresos|sin trabajo|pierdo mi|me despiden|how long|without income|lose my job|no me entra|no entra|me bajan|bajan el sueldo|salary (drops|cut)|pay cut|doesn|come in|no vendo|vendo|how much|how many|\bplus\b|\+|\bmas\b|\btengo\b[^?]{0,50}\b(gasto|gastaria|gastara|gastare|compr|pago|pague|spend|spent)\b|\btuviera\b|\btuviese\b|\b\d+\s+(por|x|entre|menos|times|minus)\s+\d+\b|\b(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(por|entre|times|minus)\s+(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|what is|what's|what s\b|\b(half|double|triple|third|quarter|quarters)\s+of\b|divided by|square root|raiz cuadrada|cuadrado|squared|promedio de|average of|\d\s*[-×÷*/]\s*\d/.test(folded)) {
+  if (/\bsi\b|if i|divid|repart|parti|parten|partes|la parte de|recibe|reciben|cada quien|a cuanto salimos|a cuanto quedamos|cuanto salimos|cuanto quedamos|cuanto pone cada|cuanto x cabeza|cuanto por cabeza|sumame|sumamelo|suma lo que|pusimos|dieron|pusieron|por ciento|porcentaje|percent|%|cuanto es|cuanto son|cuanto seria|convert|conviert|how much is|how many months|runway|what day|what date|split|need to save|cuantos dias|en cuantos|que dia|que fecha|a la semana|al mes|dejo|dejara|colchon|respaldo|cuantos meses|cuanto.*ahorrar|tardaria|juntar|a como esta|tipo de cambio|me entraron|me depositaron|eramos|la cuenta fue|cuanto.{0,12}toca|aguanto|sin ingresos|sin trabajo|pierdo mi|me despiden|how long|without income|lose my job|no me entra|no entra|me bajan|bajan el sueldo|salary (drops|cut)|pay cut|doesn|come in|no vendo|vendo|how much|how many|\bplus\b|\+|\bmas\b|\btengo\b[^?]{0,50}\b(gasto|gastaria|gastara|gastare|compr|pago|pague|spend|spent)\b|\btuviera\b|\btuviese\b|\b\d+\s+(por|x|entre|menos|times|minus)\s+\d+\b|\b(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(por|entre|times|minus)\s+(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|what is|what's|what s\b|\b(half|double|triple|third|quarter|quarters)\s+of\b|divided by|square root|raiz cuadrada|cuadrado|squared|promedio de|average of|\d\s*[-×÷*/]\s*\d|hubiera|hubiese|habria|would|without|hadn/.test(folded)) {
     const h = hipoteticoAnswer(c, folded, rawR, pin?.accountId);
     if (h) return h;
     // OLA 43: la sensibilidad del INGRESO — el hipotético solo
@@ -15504,6 +16178,16 @@ function answerSingle(
     // propio Plan — y su segunda forma camina hasta el día D.
     const sim = simuladorAnswer(c, folded, rawR);
     if (sim) return sim;
+  }
+  // 0a3d · PARES DE CONTRASTE · LA FALTA, antes del seguro y de
+  // historia: el dato que el libro no tiene se declara aquí, en su
+  // asiento temprano — juzgada en su asiento tardío, la frase ya
+  // había sido respondida como un gasto más del historial o como
+  // la póliza misma («¿cuánto debería costar un seguro de vida?»
+  // es el precio que falta, no el seguro que se tiene).
+  {
+    const fa = faltaAnswer(c, folded);
+    if (fa) return fa;
   }
   // 0d · EL SEGURO DE VIDA (ola 64): la frase es inconfundible y su
   // casa es la pieza — antes de que historia lo lea como un gasto
@@ -15854,6 +16538,10 @@ function answerSingle(
     if (cd) return cd;
     const iv = ingresoVolatilAnswer(c, folded);
     if (iv) return iv;
+    // PARES: el ingreso habitual (su aspecto, no su período) se
+    // juzga con el kit, antes que historia sume un mes cerrado.
+    const ih = ingresoHabitualAnswer(c, folded);
+    if (ih) return ih;
   }
   /* POD 3 · OLEADA DE FRONTERA (2026-11-29): «¿cuánto gasté antes
    * de usar Faro?» — «usar» se leía como ciudadano y se declaraba

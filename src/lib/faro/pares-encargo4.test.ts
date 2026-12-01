@@ -1,0 +1,143 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { describe, it } from "node:test";
+import { answerBankQuestion } from "./ask2.ts";
+import { createInitial, makeNamer } from "./defaults.ts";
+import { addLent } from "./debts.ts";
+import { addRemitPerson } from "./remit-people.ts";
+import type { ParseCtx } from "./textparse.ts";
+import type { LedgerState, Line } from "./types.ts";
+/* PARES · EL ENCARGO 4 (2026-12-01) · LA CERCA DE META Y FALTA.
+ * Fallo de Oscar: los 941 pares de meta y falta (sha 2c538160),
+ * escritos por otra mano solo desde las definiciones y filtrados
+ * por Hark, son también el banco de diseño para curar meta y
+ * falta en las reglas. Siguen siendo comida del piloto; no son
+ * examen. El examen de fronteras ya está gastado y el examen de
+ * decisión de 50 familias llegará solo en ciego, para una sola
+ * corrida — nada de lo de aquí se mide contra él.
+ *
+ * LA FOTO DE ANTES (siete fronteras + ronda 2, banco intacto):
+ * bien 577 · mal 456 · sin 849 de 1.882. Meta verdadera 106 de
+ * 746 (el inglés casi sordo: 3 de 373); falta verdadera 23 de 195.
+ * LA PREDICCIÓN, registrada antes de construir: meta verdadera
+ * bien ≥ 400 de 746 con mal ≤ 60; falta verdadera bien ≥ 98 de
+ * 195 con mal ≤ 20; ninguna vecina pierde más de 2 bien.
+ * LA FOTO DE DESPUÉS: bien 1.021 · mal 245 · sin 616.
+ * Meta verdadera 432 bien (la predicción se cumple) con 72 mal
+ * (la cláusula del mal NO se cumple: quedan 12 por encima).
+ * Falta verdadera 139 bien · 15 mal (las dos cláusulas se
+ * cumplen). Vecinas: ahorros 144 (−1), factibilidad 54 (0),
+ * proyección 107 (0), respaldo 68 (+3), historia 77 (0) — la
+ * conservación se cumple en las cinco.
+ *
+ * LA DECISIÓN QUE ESTE BANCO TRAJO (queda asentada): el saldo y
+ * lo guardado de otra persona en su cuenta se llaves como FALTA
+ * — el libro no lo tiene y la familia lo declara sin inventarlo.
+ * El silencio registrado de la OLA 74 para esa forma quedó
+ * enmendado en su propia cerca, con esta razón escrita.
+ *
+ * LO QUE ESTA CERCA ES: material de diseño, como los bancos 1
+ * y 2 — vigila regresiones; la generalización la mide el examen
+ * de decisión ciego, una sola corrida. */
+const KEY = "2026-10";
+const TODAY = "2026-10-22";
+function line(partial: Partial<Line> & Pick<Line, "id" | "kind" | "concept" | "amountMinor">): Line {
+  return {
+    seriesId: partial.id, monthKey: KEY, currency: "USD", active: true, note: "",
+    categoryId: "", subId: "", recurring: false, storeId: "", providerId: "",
+    productCode: "", productUrl: "", cadence: "", nextDue: "", aprBps: 0,
+    balanceMinor: null, balanceCurrency: "USD", icon: "", history: [], ...partial,
+  };
+}
+function libroPares(): LedgerState {
+  let l = createInitial("es", "oscuro");
+  for (const mk of ["2026-08", "2026-09", KEY]) {
+    l.months[mk] = { lines: [
+      line({ id: `sal-${mk}`, kind: "income-fixed", concept: "Salario", amountMinor: 150000, bookedOn: `${mk}-05`, monthKey: mk }),
+      line({ id: `ren-${mk}`, kind: "expense-fixed", concept: "Renta", amountMinor: 45000, categoryId: "f-casa", recurring: true, bookedOn: `${mk}-01`, monthKey: mk }),
+      line({ id: `sup-${mk}`, kind: "expense-fixed", concept: "Súper", amountMinor: 25000, categoryId: "f-alimentos", bookedOn: `${mk}-10`, monthKey: mk }),
+      line({ id: `gas-${mk}`, kind: "expense-fixed", concept: "Gasolina", amountMinor: 12000, categoryId: "f-transporte", bookedOn: `${mk}-15`, monthKey: mk }),
+      line({ id: `apa-${mk}`, kind: "expense-fixed", concept: "Apartado", amountMinor: 20000, categoryId: "f-ahorro", subId: "f.ahorro.emergencia", bookedOn: `${mk}-10`, monthKey: mk }),
+      line({ id: `int-${mk}`, kind: "expense-fixed", concept: "Internet", amountMinor: 4999, categoryId: "f-casa", subId: "f.casa.internet", bookedOn: `${mk}-28`, monthKey: mk, nextDue: mk === KEY ? "2026-10-28" : "", recurring: true }),
+      line({ id: `rem-${mk}`, kind: "expense-fixed", concept: "Remesa", amountMinor: 17000, categoryId: "f-remesas", subId: "f.remesas.envios", bookedOn: `${mk}-10`, monthKey: mk, to: "mama" }),
+    ] };
+  }
+  l.months[KEY].lines.push(line({ id: "sup-x", kind: "expense-fixed", concept: "Súper", amountMinor: 9000, categoryId: "f-alimentos", bookedOn: "2026-10-14" }));
+  l = addRemitPerson(l, "Mamá", "mama").state;
+  l = addLent(l, { id: "len-1", person: "Carlos", kind: "plain", amountMinor: 30000, currency: "USD", aprBps: 0, startedOn: "2026-09-10", dueOn: "2026-12-01", note: "" });
+  l.settings.display = "USD";
+  l.settings.emergencyMonths = 3;
+  return l;
+}
+function parseCsv(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [], field = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else quoted = false; }
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ",") { row.push(field); field = ""; }
+    else if (ch === "\n") { row.push(field); field = ""; rows.push(row); row = []; }
+    else if (ch !== "\r") field += ch;
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+type Cuenta = { bien: number; mal: number; sin: number };
+function contar() {
+  const book = libroPares();
+  const ask = (frase: string, lang: "es" | "en"): string | null => {
+    const ctx: ParseCtx = { ledger: book, lang, today: TODAY, display: "USD", makeId: () => "q1", now: `${TODAY}T12:00:00.000Z` };
+    const res = answerBankQuestion(book, KEY, lang, makeNamer(book.structure, lang), frase, ctx, TODAY);
+    return res.kind === "answer" || res.kind === "ask-back" || res.kind === "need-amount" ? res.family : null;
+  };
+  const rows = parseCsv(readFileSync(new URL("./pares-encargo4.csv", import.meta.url), "utf8"))
+    .slice(1).filter((r) => r.length >= 5);
+  const porLado = new Map<string, Cuenta>();
+  const total: Cuenta = { bien: 0, mal: 0, sin: 0 };
+  for (const [, frontera, idioma, familia, frase] of rows) {
+    const lang = idioma.startsWith("ing") ? "en" : "es";
+    const verdadera = frontera.split("/")[0];
+    const lado = familia === verdadera ? "verdadera" : "vecina";
+    const clave = `${familia} · ${lado}`;
+    const got = ask(frase, lang as "es" | "en");
+    const c = porLado.get(clave) ?? { bien: 0, mal: 0, sin: 0 };
+    if (got === familia) { c.bien++; total.bien++; }
+    else if (got === null) { c.sin++; total.sin++; }
+    else { c.mal++; total.mal++; }
+    porLado.set(clave, c);
+  }
+  const suma = (fams: string[], lado: string): Cuenta => {
+    const out: Cuenta = { bien: 0, mal: 0, sin: 0 };
+    for (const f of fams) {
+      const c = porLado.get(`${f} · ${lado}`);
+      if (c) { out.bien += c.bien; out.mal += c.mal; out.sin += c.sin; }
+    }
+    return out;
+  };
+  return { total, porLado, suma };
+}
+describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
+  const { total, porLado, suma } = contar();
+  it("el banco llega entero: 941 pares, 1.882 frases", () => {
+    assert.equal(total.bien + total.mal + total.sin, 1882);
+  });
+  it("el total queda donde la adjudicación lo dejó: bien 1.021 · mal 245 · sin 616", () => {
+    assert.deepEqual(total, { bien: 1021, mal: 245, sin: 616 });
+  });
+  it("meta verdadera: bien 432 · mal 72 · sin 242 de 746", () => {
+    assert.deepEqual(suma(["meta"], "verdadera"), { bien: 432, mal: 72, sin: 242 });
+  });
+  it("falta verdadera: bien 139 · mal 15 · sin 41 de 195", () => {
+    assert.deepEqual(porLado.get("falta · verdadera"), { bien: 139, mal: 15, sin: 41 });
+  });
+  it("las vecinas se conservan contra la foto de antes", () => {
+    assert.deepEqual(porLado.get("ahorros · vecina"), { bien: 144, mal: 13, sin: 37 });
+    assert.deepEqual(porLado.get("factibilidad · vecina"), { bien: 54, mal: 30, sin: 114 });
+    assert.deepEqual(porLado.get("proyeccion · vecina"), { bien: 107, mal: 29, sin: 42 });
+    assert.deepEqual(porLado.get("respaldo · vecina"), { bien: 68, mal: 43, sin: 65 });
+    assert.deepEqual(porLado.get("historia · vecina"), { bien: 77, mal: 43, sin: 75 });
+  });
+});

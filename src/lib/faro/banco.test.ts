@@ -863,7 +863,14 @@ describe("banco · ola 15: el simulador y la estacionalidad", () => {
     const sinDia = ask(fixture(), "¿Puedo pagar 100 dólares?");
     assert.equal(sinDia.kind, "answer");
     if (sinDia.kind !== "answer") return;
-    assert.equal(sinDia.family, "spend");
+    /* HIGIENE DE ETIQUETAS (fallo de Oscar, 2026-11-30): ninguna
+     * sub-etiqueta heredada sale del clasificador — «spend» sale
+     * como su madre, factibilidad; «free» y «left» como total;
+     * «how» como sintesis; «reach» como proyeccion. Las
+     * aserciones de esta familia en este archivo se enmendaron
+     * con ese fallo: la maquinaria que responde no cambia, solo
+     * el nombre que sale. */
+    assert.equal(sinDia.family, "factibilidad");
   });
 
   it("la estacionalidad nombra el mes mayor y la media", () => {
@@ -1382,11 +1389,11 @@ describe("banco · ola 24: el oído fino + la sensibilidad", () => {
 describe("banco · las trampas y los silencios", () => {
   const ledger = fixture();
 
-  it("«sin tocar mis ahorros» sigue siendo free, no ahorros", () => {
+  it("«sin tocar mis ahorros» sigue siendo el libre del delegado (sale como total), no ahorros", () => {
     const r = ask(ledger, "¿Cuánto puedo sacar sin tocar mis ahorros?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
-    assert.equal(r.family, "free");
+    assert.equal(r.family, "total");
   });
 
   it("la opinión y lo desconocido siguen en silencio honesto", () => {
@@ -1404,10 +1411,10 @@ describe("banco · las trampas y los silencios", () => {
   it("lo heredado de la 5a sigue vivo a través del banco", () => {
     const spend = ask(ledger, "¿Puedo gastar $100 en zapatos?");
     assert.equal(spend.kind, "answer");
-    if (spend.kind === "answer") assert.equal(spend.family, "spend");
+    if (spend.kind === "answer") assert.equal(spend.family, "factibilidad");
     const how = ask(ledger, "¿Cómo voy?");
     assert.equal(how.kind, "answer");
-    if (how.kind === "answer") assert.equal(how.family, "how");
+    if (how.kind === "answer") assert.equal(how.family, "sintesis");
   });
 
   it("FARO MISMO responde desde el mapa, con pantalla", () => {
@@ -2536,7 +2543,7 @@ describe("banco · ola 37: la capacidad y sus voces (la caza de Oscar, 2026-11-2
   it("los guardianes: lo cercado de los vecinos no se toca", () => {
     const g1 = ask(libroCap(), "¿Puedo gastar $100 en zapatos?");
     assert.equal(g1.kind, "answer");
-    if (g1.kind === "answer") assert.equal(g1.family, "spend");
+    if (g1.kind === "answer") assert.equal(g1.family, "factibilidad");
     const g2 = ask(libroCamino(), "¿Puedo pagar $200 el día 28?");
     assert.equal(g2.kind, "answer");
     if (g2.kind === "answer") { assert.equal(g2.family, "factibilidad"); assert.ok(g2.verdict.includes("ese día"), g2.verdict); }
@@ -2689,7 +2696,7 @@ describe("banco · ola 38: la caza del centro — la capacidad social y las cura
   it("guardianes: el gasto simple sigue del delegado y cambiar moneda es conversión", () => {
     const g1 = ask(libroCentro38(), "¿Puedo gastar $100 en zapatos?");
     assert.equal(g1.kind, "answer");
-    if (g1.kind === "answer") assert.equal(g1.family, "spend");
+    if (g1.kind === "answer") assert.equal(g1.family, "factibilidad");
     const g2 = ask(libroCentro38(), "¿Puedo cambiar $100 a córdobas?");
     if (g2.kind === "answer") assert.notEqual(g2.family, "factibilidad");
   });
@@ -3309,7 +3316,14 @@ describe("banco · ola 46 — el total de todo y lo que me deben en total (F1 + 
     // se re-apunta a la frontera que sí sigue viva: la QUEDA
     // («¿cuánto me queda?») no es el total.
     const q = ask(book, "¿Cuánto me queda?");
-    if (q.kind === "answer") assert.notEqual(q.family, "total");
+    /* ENMIENDA · HIGIENE DE ETIQUETAS (fallo de Oscar, 2026-11-30):
+     * la sub-etiqueta «left» ya no sale del clasificador — sale
+     * como su madre, total — así que la frontera viva de este
+     * guardián se juzga en el CONTENIDO, no en el nombre: la
+     * respuesta a la queda a secas es la resta del mes (entró,
+     * salió, queda) y no trae ni la bolsa de ahorros ni la de lo
+     * que me deben — esas dos bolsas son la firma del total. */
+    if (q.kind === "answer") assert.ok(!q.pieces.some((p) => /ahorros|deben/i.test(p.label)), q.verdict);
     const empty = createInitial("es", "oscuro");
     empty.settings.display = "USD";
     const r = ask(empty, "¿Cuánto dinero tengo en total?");
@@ -3900,7 +3914,7 @@ describe("espécimen 2026-11-23 · la cena en córdobas (la premisa de costo) �
     const r = ask(libroCena(), "¿Puedo gastar 100 en zapatos?");
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
-    assert.equal(r.family, "spend", r.verdict);
+    assert.equal(r.family, "factibilidad", r.verdict);
   });
 
   it("el guardián: la conversión pura sigue siendo del conversor", () => {
@@ -5807,7 +5821,7 @@ describe("banco · ola P1 (prejuicio) — las anclas de un día y el fin de sema
     assert.equal(suma(askP1(l, "¿Cuánto gasté este mes?")), 25000);
     const q = askP1(l, "¿Cuánto me queda hoy?");
     if (q.kind !== "answer") assert.fail("debió responder");
-    assert.equal(q.family, "left");
+    assert.equal(q.family, "total");
   });
 });
 

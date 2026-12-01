@@ -48,6 +48,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.541",
+    date: "2026-12-01",
+    level: "grande",
+    topic: "preguntar-asesor",
+    title: { es: "El Asesor distingue lo que se parece", en: "The Advisor tells look-alikes apart" },
+    points: {
+      es: [
+        "Preguntas que suenan casi igual ya no se confunden: cuánto te falta para una meta no es lo mismo que cuánto tienes guardado, y el Asesor ahora responde cada una por su lado.",
+        "El dinero quieto en una cuenta es ahorro; el que sale, se cobra o paga algo es movimiento. Si preguntas dónde está guardado algo, te dice el guardado; si preguntas de qué cuenta sale un pago, te dice la cuenta.",
+        "Lo que el libro no tiene, lo dice: el saldo de otra persona, el precio de la calle o lo que cobra un oficio se declaran como datos que no guarda, en vez de disfrazarse de movimientos tuyos.",
+      ],
+      en: [
+        "Questions that sound almost the same are no longer mixed up: how much you still need for a goal is not the same as how much you have saved, and the Advisor now answers each on its own side.",
+        "Money sitting still in an account is savings; money that leaves, gets collected or pays for something is movement. Ask where something is kept and it tells you the keeping; ask which account a payment comes out of and it names the account.",
+        "What the book doesn't hold, it says so: someone else's balance, a street price or what a trade charges are declared as data it doesn't keep, instead of dressing up as your own movements.",
+      ],
+    },
+  },
+  {
     version: "1.3.540",
     date: "2026-11-30",
     level: "grande",

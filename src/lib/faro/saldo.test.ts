@@ -121,13 +121,24 @@ describe("hueco 5: el saldo con otros nombres (la cura del silencio)", () => {
     const r = ask(libroSaldo(), "cuanto hay en caja");
     assert.notEqual(fam(r), "total");
   });
-  it("C3 (contraria): lo libre sigue de free: «¿Cuánto tengo libre ahorita entre todo?» no es total", () => {
+  it("C3 (contraria): lo libre sigue del delegado libre: «¿Cuánto tengo libre ahorita entre todo?» no es la suma del total", () => {
     const r = ask(libroSaldo(), "¿Cuánto tengo libre ahorita entre todo?");
-    assert.notEqual(fam(r), "total");
+    /* ENMIENDA · HIGIENE DE ETIQUETAS (fallo de Oscar, 2026-11-30):
+     * la sub-etiqueta «free» ya no sale del clasificador — sale
+     * como su madre, total — así que la frontera se juzga en el
+     * contenido: la respuesta del libre es su resta (saldo,
+     * apartado, vencimientos, colchón) y no trae las bolsas de la
+     * suma del total. */
+    if (r.kind === "answer") assert.ok(!r.pieces.some((p) => /en ahorros|que te deben/i.test(p.label)), r.verdict);
   });
-  it("C4 (contraria, la promesa de la queda): «¿Cuánto me queda para el mes?» es de left: el «pa» de la calle no es el «para» entero", () => {
+  it("C4 (contraria, la promesa de la queda): «¿Cuánto me queda para el mes?» es la queda del delegado: el «pa» de la calle no es el «para» entero", () => {
     const r = ask(libroSaldo(), "¿Cuánto me queda para el mes?");
-    assert.notEqual(fam(r), "total");
+    /* ENMIENDA · HIGIENE DE ETIQUETAS (fallo de Oscar, 2026-11-30):
+     * la sub-etiqueta «left» sale como su madre, total; la
+     * frontera se juzga en el contenido, como en la C3: la queda
+     * es la resta del mes (entró, salió, queda), sin la bolsa de
+     * ahorros ni la de lo que me deben. */
+    if (r.kind === "answer") assert.ok(!r.pieces.some((p) => /en ahorros|que te deben/i.test(p.label)), r.verdict);
   });
   it("C5 (contraria): el saldo total de un instrumento nombrado no es el total de todo: «¿Cuál es el saldo total de mi tarjeta?» no responde total", () => {
     const r = ask(libroSaldo(), "¿Cuál es el saldo total de mi tarjeta?");

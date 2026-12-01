@@ -401,7 +401,14 @@ const EXCEPCIONES = new Set<string>([
  * (answerBankQuestion), así que su cerca es responder, no la
  * etiqueta. */
 function promiseKept(b: Base, r: { kind: string; family: string }): boolean {
-  const famOk = b.fam.includes(r.family) || b.fam.includes("*");
+  /* HIGIENE DE ETIQUETAS (fallo de Oscar, 2026-11-30): las cinco
+   * sub-etiquetas heredadas ya no salen del clasificador — salen
+   * con el nombre de su familia madre (spend → factibilidad,
+   * free → total, left → total, how → sintesis, reach →
+   * proyeccion); una promesa asentada sobre la sub-etiqueta se
+   * cumple con la madre. */
+  const MADRES: Record<string, string> = { spend: "factibilidad", free: "total", left: "total", how: "sintesis", reach: "proyeccion" };
+  const famOk = b.fam.includes(r.family) || b.fam.includes("*") || b.fam.some((f) => MADRES[f] === r.family);
   if (r.kind === "answer") return famOk;
   if (r.kind === "ask-back") return famOk;
   if (r.kind === "need-amount") return b.fam.includes("cuenta-origen");

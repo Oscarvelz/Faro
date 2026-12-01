@@ -1,0 +1,151 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { describe, it } from "node:test";
+import { answerBankQuestion } from "./ask2.ts";
+import { createInitial, makeNamer } from "./defaults.ts";
+import { addLent } from "./debts.ts";
+import { addRemitPerson } from "./remit-people.ts";
+import type { ParseCtx } from "./textparse.ts";
+import type { LedgerState, Line } from "./types.ts";
+/* PARES DE CONTRASTE (2026-11-30) · LA CERCA DEL BANCO DE DISEÑO.
+ * La hipótesis de Oscar: el Asesor no distingue el significado del
+ * contenido — oye el vocabulario y pierde la bisagra que decide la
+ * familia. El examen sellado de las 4.400 lo midió: dos sumideros
+ * (ahorros 262, historia 225) se tragaban 487 de los 942 mal. Este
+ * banco de 96 pares (192 frases, ES y EN) se escribió fresco y
+ * sintético desde los conteos de confusión, nunca desde frases del
+ * examen, y las seis curas se construyeron mirándolo: meta,
+ * contrafactual, cuenta-origen y total contra ahorros; falta e
+ * ingreso contra historia.
+ *
+ * LA FOTO DE ANTES (oído 1.3.540): bien 79 · mal 51 · sin 62.
+ * El lado verdadero iba 7 de 96: la bisagra no se oía.
+ * LA FOTO DE DESPUÉS (con las seis curas y su estrechamiento):
+ * bien 159 · mal 10 · sin 23; verdadero 87 · mal 2 · sin 7;
+ * vecino 72 · mal 8 · sin 16 — el lado vecino IDÉNTICO a la foto
+ * de antes: la conservación se cumple al número.
+ *
+ * LA ADJUDICACIÓN (la suite entera sobre las curas): 4.770
+ * pruebas, 11 mal — las 11 eran robos de las puertas nuevas
+ * contra cercas asentadas (la vara del colchón de la OLA 41, la
+ * pista de respaldo, el seguro ciudadano de la OLA 64, lo libre
+ * del saldo C3, el silencio registrado de la OLA 74). Las puertas
+ * se estrecharon por el significado y las 11 volvieron, sin que
+ * este banco perdiera un solo bien: la lectura de arriba es la
+ * de después del estrechamiento.
+ *
+ * LO QUE ESTA CERCA ES Y LO QUE NO ES (cautela de Grok, aceptada
+ * por Oscar): este banco es material de DISEÑO — las reglas se
+ * escribieron mirándolo, así que su lectura vigila regresiones y
+ * no prueba generalización. La confirmación vive en el examen
+ * ciego de pares escrito por otra mano y en el próximo examen
+ * sellado. Si una oleada mueve estos números, la cerca cae y la
+ * oleada adjudica el movimiento por escrito, como se adjudicaron
+ * las 11. */
+const KEY = "2026-10";
+const TODAY = "2026-10-22";
+function line(partial: Partial<Line> & Pick<Line, "id" | "kind" | "concept" | "amountMinor">): Line {
+  return {
+    seriesId: partial.id, monthKey: KEY, currency: "USD", active: true, note: "",
+    categoryId: "", subId: "", recurring: false, storeId: "", providerId: "",
+    productCode: "", productUrl: "", cadence: "", nextDue: "", aprBps: 0,
+    balanceMinor: null, balanceCurrency: "USD", icon: "", history: [], ...partial,
+  };
+}
+function libroPares(): LedgerState {
+  let l = createInitial("es", "oscuro");
+  for (const mk of ["2026-08", "2026-09", KEY]) {
+    l.months[mk] = { lines: [
+      line({ id: `sal-${mk}`, kind: "income-fixed", concept: "Salario", amountMinor: 150000, bookedOn: `${mk}-05`, monthKey: mk }),
+      line({ id: `ren-${mk}`, kind: "expense-fixed", concept: "Renta", amountMinor: 45000, categoryId: "f-casa", recurring: true, bookedOn: `${mk}-01`, monthKey: mk }),
+      line({ id: `sup-${mk}`, kind: "expense-fixed", concept: "Súper", amountMinor: 25000, categoryId: "f-alimentos", bookedOn: `${mk}-10`, monthKey: mk }),
+      line({ id: `gas-${mk}`, kind: "expense-fixed", concept: "Gasolina", amountMinor: 12000, categoryId: "f-transporte", bookedOn: `${mk}-15`, monthKey: mk }),
+      line({ id: `apa-${mk}`, kind: "expense-fixed", concept: "Apartado", amountMinor: 20000, categoryId: "f-ahorro", subId: "f.ahorro.emergencia", bookedOn: `${mk}-10`, monthKey: mk }),
+      line({ id: `int-${mk}`, kind: "expense-fixed", concept: "Internet", amountMinor: 4999, categoryId: "f-casa", subId: "f.casa.internet", bookedOn: `${mk}-28`, monthKey: mk, nextDue: mk === KEY ? "2026-10-28" : "", recurring: true }),
+      line({ id: `rem-${mk}`, kind: "expense-fixed", concept: "Remesa", amountMinor: 17000, categoryId: "f-remesas", subId: "f.remesas.envios", bookedOn: `${mk}-10`, monthKey: mk, to: "mama" }),
+    ] };
+  }
+  l.months[KEY].lines.push(line({ id: "sup-x", kind: "expense-fixed", concept: "Súper", amountMinor: 9000, categoryId: "f-alimentos", bookedOn: "2026-10-14" }));
+  l = addRemitPerson(l, "Mamá", "mama").state;
+  l = addLent(l, { id: "len-1", person: "Carlos", kind: "plain", amountMinor: 30000, currency: "USD", aprBps: 0, startedOn: "2026-09-10", dueOn: "2026-12-01", note: "" });
+  l.settings.display = "USD";
+  l.settings.emergencyMonths = 3;
+  return l;
+}
+type Par = { frontera: string; lang: "es" | "en"; v: string; vf: string; n: string; nf: string };
+const PARES = JSON.parse(readFileSync(new URL("./pares-banco.json", import.meta.url), "utf8")) as Par[];
+const PARES_RESPALDO = JSON.parse(readFileSync(new URL("./pares-banco-respaldo.json", import.meta.url), "utf8")) as Par[];
+type Cuenta = { bien: number; mal: number; sin: number };
+function contar(book: LedgerState, PARES: Par[]) {
+  const porLado = new Map<string, Cuenta>();
+  const total: Cuenta = { bien: 0, mal: 0, sin: 0 };
+  const ask = (frase: string, lang: "es" | "en"): string | null => {
+    const ctx: ParseCtx = { ledger: book, lang, today: TODAY, display: "USD", makeId: () => "q1", now: `${TODAY}T12:00:00.000Z` };
+    const res = answerBankQuestion(book, KEY, lang, makeNamer(book.structure, lang), frase, ctx, TODAY);
+    return res.kind === "answer" || res.kind === "ask-back" || res.kind === "need-amount" ? res.family : null;
+  };
+  for (const p of PARES) {
+    for (const side of ["v", "n"] as const) {
+      const fam = side === "v" ? p.vf : p.nf;
+      const got = ask(p[side], p.lang);
+      const clave = `${p.frontera} · ${side === "v" ? "verdadera" : "vecina"}`;
+      const c = porLado.get(clave) ?? { bien: 0, mal: 0, sin: 0 };
+      if (got === fam) { c.bien++; total.bien++; }
+      else if (got === null) { c.sin++; total.sin++; }
+      else { c.mal++; total.mal++; }
+      porLado.set(clave, c);
+    }
+  }
+  return { porLado, total };
+}
+describe("pares de contraste · el banco de diseño, contado entero", () => {
+  const { porLado, total } = contar(libroPares(), PARES);
+  it("el total queda donde la adjudicación lo dejó: bien 159 · mal 10 · sin 23 de 192", () => {
+    assert.deepEqual(total, { bien: 159, mal: 10, sin: 23 });
+  });
+  it("el lado verdadero por frontera: la bisagra se oye", () => {
+    const esperado: Record<string, Cuenta> = {
+      "meta/ahorros · verdadera": { bien: 14, mal: 0, sin: 2 },
+      "contrafactual/ahorros · verdadera": { bien: 13, mal: 1, sin: 2 },
+      "cuenta-origen/ahorros · verdadera": { bien: 15, mal: 0, sin: 1 },
+      "total/ahorros · verdadera": { bien: 15, mal: 0, sin: 1 },
+      "falta/historia · verdadera": { bien: 15, mal: 0, sin: 1 },
+      "ingreso/historia · verdadera": { bien: 15, mal: 1, sin: 0 },
+    };
+    for (const [clave, cuenta] of Object.entries(esperado)) {
+      assert.deepEqual(porLado.get(clave), cuenta, clave);
+    }
+  });
+  it("el lado vecino no se mueve: la conservación contra la foto de antes (72 · 8 · 16)", () => {
+    let bien = 0, mal = 0, sin = 0;
+    for (const [clave, c] of porLado) {
+      if (!clave.endsWith("vecina")) continue;
+      bien += c.bien; mal += c.mal; sin += c.sin;
+    }
+    assert.deepEqual({ bien, mal, sin }, { bien: 72, mal: 8, sin: 16 });
+  });
+});
+/* LA SÉPTIMA FRONTERA · RESPALDO CONTRA AHORROS (fallo de Oscar,
+ * 2026-11-30: «Que entre respaldo»; ausencia no entró). La sonda
+ * de Hark la midió en 4 de 60 con frases de otra mano y este banco
+ * de diseño (16 pares, escrito desde sus conteos) lo confirmó:
+ * LA FOTO DE ANTES: bien 15 · mal 16 · sin 1; el lado verdadero
+ * 1 de 16, con 14 de sus 15 mal en ahorros. LA FOTO DE DESPUÉS:
+ * bien 30 · mal 1 · sin 1; el lado verdadero 16 de 16 y el vecino
+ * 14 · 1 · 1, idéntico a su foto de antes (su único mal, «¿cuánto
+ * suman mis ahorros?» a factibilidad, ya caía antes de la cura y
+ * es de otra frontera). El discriminador: el stock medido en
+ * tiempo (respaldoTimeShape), juzgado en su puerta temprana antes
+ * de la capacidad, cuya voz de la queda oye el verbo «quedarse». */
+describe("pares de contraste · la séptima frontera, respaldo contra ahorros", () => {
+  const { porLado, total } = contar(libroPares(), PARES_RESPALDO);
+  it("el total de la frontera: bien 30 · mal 1 · sin 1 de 32", () => {
+    assert.deepEqual(total, { bien: 30, mal: 1, sin: 1 });
+  });
+  it("el lado verdadero entero: 16 de 16", () => {
+    assert.deepEqual(porLado.get("respaldo/ahorros · verdadera"), { bien: 16, mal: 0, sin: 0 });
+  });
+  it("el lado vecino no se mueve: 14 · 1 · 1, como en su foto de antes", () => {
+    assert.deepEqual(porLado.get("respaldo/ahorros · vecina"), { bien: 14, mal: 1, sin: 1 });
+  });
+});

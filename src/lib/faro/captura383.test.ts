@@ -77,7 +77,9 @@ test("383 · la costura reach: el futuro con fecha lo responde el proyector de c
   const names = makeNamer(ledger.structure, "es");
   const r = answerBankQuestion(ledger, KEY, "es", names, "¿Cómo llego a fin de mes?", ctx(ledger), TODAY, undefined, "completo");
   assert.equal(r.kind, "answer");
-  if (r.kind === "answer") assert.equal(r.family, "reach");
+  /* HIGIENE DE ETIQUETAS (fallo de Oscar, 2026-11-30): «reach»
+   * no sale del clasificador; sale su madre, proyeccion. */
+  if (r.kind === "answer") assert.equal(r.family, "proyeccion");
 });
 
 test("383 · el banco responde en canon: conteo, compuesta y calculadora de la calle", () => {
