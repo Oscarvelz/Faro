@@ -2429,6 +2429,7 @@ const FORMAS_DELEGADAS: Record<string, [Doctrina, string, string]> = {
   "components/faro/remit-people.tsx:rename#1": ["campo", "renameRemitPerson renombra por id sobre la lista viva, dentro del commit", "renameRemitPerson"],
   "components/faro/remit-people.tsx:color#1": ["campo", "colorRemitPerson recolorea por id sobre la lista viva, dentro del commit", "colorRemitPerson"],
   "components/faro/remit-people.tsx:icon#1": ["campo", "iconRemitPerson cambia el icono por id sobre la lista viva, dentro del commit", "iconRemitPerson"],
+  "components/faro/screens.tsx:savePerson#1": ["campo", "1.3.544: el editor del registro guarda la fila de la persona delegando en upsertPerson, que la escribe por id sobre la lista viva dentro del commit — la fila viaja como dato (nombre, parentesco, cumpleaños, archivo) y la escritura es de la librería (person-registry), la misma lista que la conversación alimenta", "upsertPerson"],
   "components/faro/rewards-real.tsx:save#1": ["campo", "withBook aplica la función sobre el libro de la cuenta, vivo, dentro del commit (el sitio además escribe por setRewardReal)", "withBook"],
   "components/faro/sample-mode.tsx:run#1": ["naturaleza", "stripSample ES la operación: el estado sin las filas de muestra es su objeto, compuesto desde el vivo", "stripSample"],
   "components/faro/screens.tsx:run#1": ["campo", "deleteLine borra la línea por id sobre el vivo (el reducer), dentro del commit", "deleteLine"],

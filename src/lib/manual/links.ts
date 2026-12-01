@@ -26,6 +26,7 @@ export const LINKS: Record<string, string> = {
   "Bitácora": "bitacora", Logbook: "bitacora",
   "Tu año en Faro": "bitacora", "Your year in Faro": "bitacora",
   "Novedades": "novedades", "What's new": "novedades",
+  "Registro de la persona": "registro-persona", "Your record": "registro-persona",
   "Acerca de": "novedades", "About": "novedades",
   Widget: "widget-android",
   Ingresos: "ingresos", Income: "ingresos",

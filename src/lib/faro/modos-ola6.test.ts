@@ -236,9 +236,14 @@ describe("ola6 · los temas re-asentados viven en el modo de su función", () =>
     // 2026-11-27): nace «ayuda» junto a «confirmar», sin modo
     // declarado, Esencial por la misma lectura de su capítulo. La
     // distribución se mueve a 139 · 113 · 131 sobre 383.
+    // ENMIENDA REGISTRO DE LA PERSONA (1.3.544): nace
+    // «registro-persona» junto a «nombre», sin modo declarado,
+    // Esencial por la misma lectura de su capítulo (su función es
+    // account.name, como la de los dos nombres). La distribución
+    // se mueve a 140 · 113 · 131 sobre 384.
     const count = (m: Mode) => MANUAL_TOPICS.filter((t) => topicMode(t) === m).length;
-    assert.equal(MANUAL_TOPICS.length, 383);
-    assert.equal(count("esencial"), 139);
+    assert.equal(MANUAL_TOPICS.length, 384);
+    assert.equal(count("esencial"), 140);
     assert.equal(count("ritmo"), 113);
     assert.equal(count("completo"), 131);
   });

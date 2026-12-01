@@ -94,7 +94,8 @@ import { Hint } from "./hint";
 import { importToast } from "./bank-dock";
 import { useFaro } from "./provider";
 import { useFaroUser } from "@/spa/gates";
-import { addressHeadline, chosenNameOf } from "@/lib/faro/personname";
+import { addressHeadline, chosenNameOf, whoamiLine } from "@/lib/faro/personname";
+import { applyPersonSave, personSaveDone, type PersonSave } from "@/lib/faro/person-registry";
 import { dayPartOf, greetingLine, markGreeted, shouldGreet } from "@/lib/faro/greeting";
 import { advisorNameOf, askTitle, cleanAdvisorName, greetCallLine, houseQuestion, renameAskBack, renameQuestion, selfIntro, summonLine } from "@/lib/faro/advisorname";
 import { sampleQuestion, takeSampleIndex } from "@/lib/faro/samples";
@@ -154,6 +155,9 @@ export function AskBox() {
   const houseQ = houseQuestion(lang, advisorName);
   const [pendingRename, setPendingRename] = useState<{ name: string } | null>(null);
   const [pendingNameAsk, setPendingNameAsk] = useState(false);
+  // 1.3.544 · LA PROPUESTA DEL REGISTRO: lo que la persona cuenta de
+  // sí misma o de su gente espera su sí aquí, como el renombre.
+  const [pendingPersonSave, setPendingPersonSave] = useState<PersonSave | null>(null);
   const nameCallCount = useRef(0);
   const greetSpentRef = useRef(false);
   const [greet, setGreet] = useState<string | null>(() => {
@@ -321,6 +325,7 @@ export function AskBox() {
     }
     setCaps(false);
     setPendingRename(null);
+    setPendingPersonSave(null);
     setRelato(null);
     setPrograma(null);
     setOrden(null);
@@ -430,12 +435,21 @@ export function AskBox() {
       if (r.nameCall.form === "greet") setGreet(null);
       r = { ...r, verdict: composed };
     }
+    // 1.3.544 · LA CARA DEL QUE PREGUNTA, al presentar: «¿quién soy
+    // yo?» se compone con el nombre de la cuenta, por la lista
+    // cerrada de personname.ts (whoamiLine). Sin nombre elegido, el
+    // veredicto del motor queda: trae su razón y su invitación.
+    if (!fu && r.kind === "answer" && r.whoami) {
+      const composed = whoamiLine(lang, personName);
+      if (composed) r = { ...r, verdict: composed };
+    }
     if (r.kind === "answer") {
       greetSpentRef.current = true;
       if (r.rename) {
         if (r.rename.name) setPendingRename({ name: r.rename.name });
         else setPendingNameAsk(true);
       }
+      if (r.personSave) setPendingPersonSave(r.personSave);
     }
     // 1.3.447 · E4, la puerta de reserva del verbo buscar: «¿dónde
     // está…?» tiene forma de pregunta y el banco no la conoce — solo
@@ -682,6 +696,7 @@ export function AskBox() {
     setCapsOpen(-1);
     setPendingRename(null);
     setPendingNameAsk(false);
+    setPendingPersonSave(null);
   }
 
   // 1.3.537 · EL SÍ DEL RENOMBRE: guardar es escribir en la cuenta
@@ -701,6 +716,18 @@ export function AskBox() {
         ? L("No pude guardar mi nombre nuevo. Revisa tu conexión e inténtalo de nuevo.", "I couldn't save my new name. Check your connection and try again.")
         : L("No pude guardar mi nombre nuevo: vive en tu cuenta, y este aparato está en modo local. Con tu cuenta puesta, dime «quiero llamarte…» y lo guardo.", "I couldn't save my new name: it lives in your account, and this device is in local mode. Once your account is on, say “I want to call you…” and I'll save it."), pieces: [], note: null, source: [], lines: 0 });
     }
+  };
+
+  // 1.3.544 · EL SÍ DEL REGISTRO: guardar es escribir en el LIBRO
+  // (applyPersonSave por commit) — el registro viaja con el libro a
+  // Supabase por la misma sincronización, y se ve en Ajustes al
+  // momento, junto a los dos nombres. «Ahora no» no toca nada.
+  const confirmPersonSave = () => {
+    if (!pendingPersonSave || !session) return;
+    const save = pendingPersonSave;
+    setPendingPersonSave(null);
+    commit((s) => applyPersonSave(s, save, uid, todayLocal(), lang), L("Registro de la persona", "Your record"));
+    setResult({ kind: "answer", family: "meta", verdict: personSaveDone(save, lang), pieces: [], note: null, source: [], lines: 0 });
   };
 
   const presets = askPresetsOf(session.ledger);
@@ -1062,6 +1089,17 @@ export function AskBox() {
               <div className="ask-chips">
                 <button type="button" className="ask-chip is-fixed" data-anchor="ask-rename-yes" onClick={() => void confirmRename()}>{L("Sí, desde ahora", "Yes, from now on")}</button>
                 <button type="button" className="ask-chip" data-anchor="ask-rename-no" onClick={() => { setPendingRename(null); closeAnswer(); }}>{L("Ahora no", "Not now")}</button>
+              </div>
+            </div>
+          ) : null}
+          {/* 1.3.544 · EL SÍ DEL REGISTRO: la pregunta ya la hizo el
+              veredicto («¿Guardo que tu mamá se llama Rosa?»); aquí
+              solo van las dos fichas, como en el renombre. */}
+          {pendingPersonSave ? (
+            <div className="ask-proposal" data-anchor="ask-person">
+              <div className="ask-chips">
+                <button type="button" className="ask-chip is-fixed" data-anchor="ask-person-yes" onClick={() => confirmPersonSave()}>{L("Sí, guárdalo", "Yes, save it")}</button>
+                <button type="button" className="ask-chip" data-anchor="ask-person-no" onClick={() => { setPendingPersonSave(null); closeAnswer(); }}>{L("Ahora no", "Not now")}</button>
               </div>
             </div>
           ) : null}

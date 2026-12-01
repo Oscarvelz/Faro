@@ -96,3 +96,22 @@ export function waitQuestion(lang: "es" | "en", name: string | null): string {
   if (!name) return lang === "en" ? "Do you still want it?" : "¿Todavía lo quieres?";
   return lang === "en" ? `${name}, do you still want it?` : `${name}, ¿todavía lo quieres?`;
 }
+
+/**
+ * AMPLIACIÓN 1.3.544 (fallo de Oscar, 2026-12-01): un asiento más de
+ * la lista cerrada — la cara del que pregunta en el territorio del
+ * espejo. Cuando la persona pregunta «¿quién soy yo?» o «¿cómo me
+ * llamo?», la respuesta se compone desde su cuenta: el motor marca
+ * la pregunta (whoami) sin tocar el nombre, y la caja la presenta
+ * con esta línea. Las dos caras del espejo no se mezclan: la del
+ * Asesor se contesta desde su identidad (advisorname.ts y el bloque
+ * del espejo de ask2); esta, desde la cuenta y el registro. Sin
+ * nombre elegido, la caja deja el veredicto del motor, que trae su
+ * razón y la invitación a darlo.
+ */
+export function whoamiLine(lang: "es" | "en", name: string | null): string | null {
+  if (!name) return null;
+  return lang === "en"
+    ? `You're ${name} — that's the name on your account, and it's how I know you: by your name and by your record, the things you've told me about yourself and your people.`
+    : `Eres ${name}: es el nombre de tu cuenta, y así te reconozco — por tu nombre y por tu registro, lo que me has contado de ti y de tu gente.`;
+}

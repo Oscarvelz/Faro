@@ -73,7 +73,8 @@ import { accounts } from "@/lib/faro/bankbook";
 import { insPaid, insTiming, insTotals, monthsSince, syncInsLine } from "@/lib/faro/insurance";
 import { deleteLine, patchLine, patchLineWith, upsertLine } from "@/lib/faro/reducer";
 import { dropPocketLine, isPrimerica, restoreRetiro, retiroHidden, seedRetiro } from "@/lib/faro/retiro";
-import type { CatalogItem, Category, Currency, InsPlan, LedgerState, Line, LineKind, SectionId, Sub, TemplateId, ThemeId } from "@/lib/faro/types";
+import type { CatalogItem, Category, Currency, InsPlan, LedgerState, Line, LineKind, Person, SectionId, Sub, TemplateId, ThemeId } from "@/lib/faro/types";
+import { RELATIONS, ageOn, dateText, ownAgeDeclaredOf, ownBirthdateOf, upsertPerson, withOwnBirthdate } from "@/lib/faro/person-registry";
 import { DAY_THEMES, DEFAULT_SHORTCUTS, NIGHT_THEMES, SHORTCUT_ACTIONS } from "@/lib/faro/types";
 import { BrandMark, Glyph, ICON_NAMES, LOOK_ICONS } from "./icons";
 
@@ -6053,6 +6054,63 @@ function ClustersChip({ lang, onGoSetting, availableSettings }: { lang: string; 
   );
 }
 
+/** 1.3.544 · EL REGISTRO DE LA PERSONA — la puerta segura (fallo de
+ * Oscar, 2026-12-01): el registro entero se mira y se corrige aquí,
+ * en el pliegue Cuenta, junto a los dos nombres. Es la misma lista
+ * de personas del libro con su parentesco, más la fecha de
+ * nacimiento del dueño: lo que el Asesor oye y guarda hablando se ve
+ * aquí al momento, y lo que se corrige aquí es lo que el Asesor
+ * contesta. Todo vive en el libro y viaja con él. */
+function RegistryEditor() {
+  const { session, lang, commit } = useFaro();
+  if (!session) return null;
+  const ledger = session.ledger;
+  const en = lang === "en";
+  const L2 = (es: string, enT: string) => (en ? enT : es);
+  const own = ownBirthdateOf(ledger);
+  const declared = ownAgeDeclaredOf(ledger);
+  const today = new Date();
+  const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  const ownAge = own ? ageOn(own, todayIso) : null;
+  const people = peopleOf(ledger).filter((p) => !p.archived);
+  const savePerson = (p: Person) => commit((s) => upsertPerson(s, p), en ? "Your record" : "Tu registro");
+  return (
+    <div className="grid gap-2" data-anchor="aj-registro">
+      <span className="text-sm font-medium lab-head">{L2("Tu registro", "Your record")}<Hint topic="registro-persona" /></span>
+      <span className="text-sm text-muted">{L2("Lo que el Asesor sabe de ti y de tu gente. Vive en tu libro y viaja con él: si te lo cuentas hablando, aquí se ve; si lo corriges aquí, eso contesta.", "What the Advisor knows about you and your people. It lives in your book and travels with it: tell it in conversation and it shows here; fix it here and that's what it answers.")}</span>
+      <label className="grid gap-1">
+        <span className="text-sm">{L2("Tu fecha de nacimiento", "Your birth date")}</span>
+        <input type="date" className="field" value={own} onChange={(e) => commit((s) => withOwnBirthdate(s, e.target.value), en ? "Your record" : "Tu registro")} aria-label={L2("Tu fecha de nacimiento", "Your birth date")} />
+      </label>
+      {ownAge !== null ? <span className="text-sm text-muted">{L2(`Tienes ${ownAge} años.`, `You are ${ownAge}.`)}</span> : null}
+      {!own && declared ? (
+        <span className="text-sm text-muted">
+          {L2(`Me dijiste que tienes ${declared.age} años (el ${dateText(declared.asOf, lang)}).`, `You told me you are ${declared.age} (on ${dateText(declared.asOf, lang)}).`)}{" "}
+          <button type="button" className="btn ghost" onClick={() => commit((s) => ({ ...s, settings: { ...s.settings, ownAgeDeclared: undefined } }), en ? "Your record" : "Tu registro")}>{L2("Quitar", "Remove")}</button>
+        </span>
+      ) : null}
+      <span className="text-sm font-medium">{L2("Tu gente", "Your people")}</span>
+      {people.map((p) => (
+        <div key={p.id} className="flex gap-2" style={{ alignItems: "flex-end", flexWrap: "wrap" }}>
+          <input className="field" style={{ flex: "1 1 8rem" }} defaultValue={p.name} maxLength={60} placeholder={L2("Nombre", "Name")} aria-label={L2("Nombre", "Name")}
+            onBlur={(e) => { const v = e.target.value.trim(); if (v !== p.name) savePerson({ ...p, name: v }); }} />
+          <select className="field" style={{ flex: "0 1 9rem" }} value={p.relation ?? ""} aria-label={L2("Parentesco", "Relation")}
+            onChange={(e) => savePerson({ ...p, relation: e.target.value || undefined })}>
+            <option value="">{L2("Sin parentesco", "No relation")}</option>
+            {RELATIONS.map((r) => <option key={r.key} value={r.key}>{en ? r.labelEn : r.labelEs}</option>)}
+          </select>
+          <input type="date" className="field" style={{ flex: "0 1 10rem" }} value={p.birthday || ""} aria-label={L2("Cumpleaños", "Birthday")}
+            onChange={(e) => savePerson({ ...p, birthday: e.target.value })} />
+          <button type="button" className="btn ghost" aria-label={L2("Quitar de la lista", "Remove from the list")} onClick={() => savePerson({ ...p, archived: true })}>✕</button>
+        </div>
+      ))}
+      <div>
+        <button type="button" className="btn secondary" onClick={() => savePerson({ id: uid(), name: "", birthday: "", dates: [], note: "" })}>{L2("Añadir una persona", "Add a person")}</button>
+      </div>
+    </div>
+  );
+}
+
 /** Shorten at a word boundary (never mid-word); an ellipsis marks the cut. */
 function clipWords(text: string, max: number): string {
   if (text.length <= max) return text;
@@ -6817,6 +6875,7 @@ export function Settings() {
         <UserButton />
         {has("account.name") ? <NameRow /> : null}
         {has("account.name") ? <AdvisorNameRow /> : null}
+        {has("account.name") ? <RegistryEditor /> : null}
         <AccountLocalNote />
       </Fold>
       {has("books.share-admin") ? (

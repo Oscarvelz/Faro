@@ -312,10 +312,14 @@ describe("tres modos, etapa 5 — el metadato del Manual (T-2)", () => {
     // «confirmar» y «ayuda», los cuatro leídos Esencial: esencial
     // +4 y el total +4, y por alcance ritmo +4 — acumulados
     // 139 · 252 · 383.
-    assert.equal(count("esencial"), 139);
-    assert.equal(count("ritmo"), 252);
-    assert.equal(count("completo"), 383);
-    assert.equal(MANUAL_TOPICS.length, 383);
+    // ENMIENDA REGISTRO DE LA PERSONA (1.3.544): nace
+    // «registro-persona» leído Esencial (account.name, como los dos
+    // nombres): esencial +1 y el total +1, y por alcance ritmo +1
+    // — acumulados 140 · 253 · 384.
+    assert.equal(count("esencial"), 140);
+    assert.equal(count("ritmo"), 253);
+    assert.equal(count("completo"), 384);
+    assert.equal(MANUAL_TOPICS.length, 384);
   });
 
   it("las excepciones de §6.2 llevan su valor exacto", () => {

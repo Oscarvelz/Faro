@@ -48,6 +48,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.544",
+    date: "2026-12-01",
+    level: "grande",
+    topic: "preguntar-asesor",
+    title: { es: "El Asesor te conoce: tu registro", en: "The Advisor knows you: your record" },
+    points: {
+      es: [
+        "El Asesor ya guarda lo que le compartes de ti y de tu gente: tu fecha de nacimiento, tu edad y tu gente con su parentesco y sus cumpleaños. Pregúntale «¿cuándo cumple años mi mamá?» o «¿cuántos años tengo?» y te contesta desde ahí; lo que no le has dicho, no lo inventa: te dice que no se lo has dicho.",
+        "Cuéntaselo hablando y él te lo pregunta antes de guardarlo; o míralo y corrígelo en Ajustes → Cuenta, junto a los dos nombres. El registro vive en tu libro y viaja con él entre tus aparatos.",
+      ],
+      en: [
+        "The Advisor now keeps what you share about yourself and your people: your birth date, your age, and your people with their relation to you and their birthdays. Ask it “when is my mom's birthday?” or “how old am I?” and it answers from there; what you haven't told it, it never invents: it tells you that you haven't told it.",
+        "Tell it in conversation and it asks you before saving anything; or see it and fix it in Settings → Account, next to the two names. The record lives in your book and travels with it across your devices.",
+      ],
+    },
+  },
+  {
     version: "1.3.543",
     date: "2026-12-01",
     level: "menor",

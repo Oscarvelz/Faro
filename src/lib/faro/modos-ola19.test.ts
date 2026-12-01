@@ -567,6 +567,11 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // entra en las predeterminadas de la persona por addAskPreset, la
   // misma receta de aterrizaje que su pliegue de Ajustes.
   "components/faro/ask-box.tsx|commit|addAskPreset|addAskPreset": ["aterrizaje", 1],
+  // 1.3.544: la propuesta del registro aceptada — lo que la persona
+  // contó de sí misma o de su gente entra por applyPersonSave: el
+  // dato viajó confirmado en su pregunta y el sí de la persona lo
+  // asienta, la misma receta de aterrizaje que la propuesta aceptada.
+  "components/faro/ask-box.tsx|commit|applyPersonSave|applyPersonSave+withOwnBirthdate+withOwnAgeDeclared+upsertPerson": ["aterrizaje", 1],
   // 1.3.383 (Ola 11): el pliegue «Lo que tu Asesor ha aprendido»
   // borra un patrón por forgetAlias dentro de su receta — la orden
   // del usuario sobre su almacén, por la puerta ordinaria.
@@ -642,7 +647,14 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // aterrizajes en línea — elegir la moneda, fijar la tasa manual,
   // volver a la del BCE y quitar la invitada — cada uno compone los
   // campos guestCur/guestRate enteros o no escribe.
-  "components/faro/screens.tsx|commit|inline|—": ["aterrizaje", 20],
+  // 1.3.544: el «Quitar» de la edad declarada del registro suma un
+  // aterrizaje en línea en screens (compone el settings sin el campo).
+  "components/faro/screens.tsx|commit|inline|—": ["aterrizaje", 21],
+  // 1.3.544: el registro de la persona en Ajustes — la fila de la
+  // persona por upsertPerson y la fecha propia por withOwnBirthdate,
+  // dos aterrizajes de la librería person-registry.
+  "components/faro/screens.tsx|commit|upsertPerson|upsertPerson": ["aterrizaje", 1],
+  "components/faro/screens.tsx|commit|withOwnBirthdate|withOwnBirthdate": ["aterrizaje", 1],
   "components/faro/screens.tsx|commit|replaceCatalogItem|—": ["aterrizaje", 1],
   "components/faro/screens.tsx|commit|showAllStructure|—": ["aterrizaje", 1],
   "components/faro/screens.tsx|commit|syncInsLine|syncInsLine+ensureInsSeat": ["aterrizaje", 1],

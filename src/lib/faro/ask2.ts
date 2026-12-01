@@ -48,6 +48,8 @@
  */
 import { bookMode, readAdvisor, type BookMode } from "./advisor.ts";
 import { cleanAdvisorName, defaultAdvisorName, renameAskBack, renameQuestion } from "./advisorname.ts";
+import { ageOn, dateText, ownAgeDeclaredOf, ownBirthdateOf, parseDatePhrase, personByRelation, personHasRealName, personSaveQuestion, relationFromText, relationWord, type PersonSave } from "./person-registry.ts";
+import { nextBirthday } from "./people.ts";
 import { makeNamer } from "./defaults.ts";
 import { guideOf } from "./coach.ts";
 import { aliasIn, describeLearned, frequentAliases, type LearnedAlias } from "./asklearn.ts";
@@ -138,7 +140,7 @@ export type BankFigure = {
   note: string | null;
 };
 export type BankResult =
-  | { kind: "answer"; family: BankFamilyId | "spend" | "free" | "left" | "how" | "reach"; verdict: string; pieces: BankPiece[]; note: string | null; source: string[]; lines: number; draft?: { amountMinor: number; currency: Currency; concept: string } | null; actions?: BankAction[]; proposal?: { word: string; question: string } | null; forgetWord?: string | null; frame?: AskFrame; convo?: ConvoFrame | null; graph?: AskNode[]; figure?: BankFigure; rename?: { name: string | null } | null; nameCall?: { form: "greet" | "summon"; variant: number } | null }
+  | { kind: "answer"; family: BankFamilyId | "spend" | "free" | "left" | "how" | "reach"; verdict: string; pieces: BankPiece[]; note: string | null; source: string[]; lines: number; draft?: { amountMinor: number; currency: Currency; concept: string } | null; actions?: BankAction[]; proposal?: { word: string; question: string } | null; forgetWord?: string | null; frame?: AskFrame; convo?: ConvoFrame | null; graph?: AskNode[]; figure?: BankFigure; rename?: { name: string | null } | null; nameCall?: { form: "greet" | "summon"; variant: number } | null; personSave?: PersonSave | null; whoami?: boolean | null }
   | { kind: "ask-back"; family: BankFamilyId; verdict: string; options: (BankPiece & { id: string })[]; source: string[] }
   | { kind: "need-amount"; family: BankFamilyId }
   | { kind: "unknown" };
@@ -15430,6 +15432,217 @@ function ecoComparacion(state: LedgerState, key: string, names: Namer, frame: Co
   };
 }
 
+/* ═══ 1.3.544 · EL REGISTRO DE LA PERSONA — la cara del que pregunta
+ * del territorio del espejo (fallo de Oscar, 2026-12-01). La cara del
+ * Asesor se contesta desde su identidad asentada (el bloque del espejo
+ * de answerSingle, puertas 1–3); esta cara se contesta desde la cuenta
+ * y el registro: lo que la persona le ha compartido sobre sí misma y
+ * su gente (person-registry.ts — el dato vive en el libro y viaja con
+ * él). Las dos caras no se mezclan: esta puerta no sabe el nombre de
+ * la PERSONA (cerca de la 363: lo compone la caja al presentar, por
+ * whoamiLine) y no toca una sola cifra del libro.
+ *
+ * REGLA DE RESPUESTA (el fallo): lo guardado se contesta desde el
+ * registro; lo no compartido se contesta con su razón puesta en
+ * palabras y la invitación a darlo; jamás se inventa un dato de la
+ * persona. Y lo que la persona CUENTA de sí misma o de su gente no se
+ * guarda en silencio: se propone (personSave) y solo el «Sí» de la
+ * caja lo escribe — la misma forma que el renombre de la 1.3.537. ═══ */
+type SelfAnswerFactory = (verdict: string, extra?: { rename?: { name: string | null } | null; nameCall?: { form: "greet" | "summon"; variant: number } | null; personSave?: PersonSave | null; whoami?: boolean | null }) => BankResult;
+
+function registroAnswer(c: Ctx, folded: string, rawR: string, bareSelf: string, mk: SelfAnswerFactory): BankResult | null {
+  const lang = c.lang;
+  const state = c.state;
+  const today = c.today;
+  // (a) LA CARA DEL QUE PREGUNTA: «¿quién soy yo?», «¿cómo me llamo?»
+  // — la marca whoami viaja y la caja compone con el nombre de la
+  // cuenta; el veredicto de aquí es el de SIN nombre elegido: su
+  // razón y su invitación.
+  if (/^(quien soy( yo)?|como me llamo|sabes quien soy|quien es que soy)$/.test(bareSelf)
+    || /^(who am i|what'?s my name|what is my name|do you know who i am|what do you call me)$/.test(bareSelf)) {
+    return mk(L(lang,
+      "Todavía no me has dicho tu nombre: en tu cuenta no hay un nombre elegido, así que no sé cómo te llamas. Puedes ponerlo en Ajustes, junto a mi nombre, y desde ahí te reconozco por él.",
+      "You haven't told me your name yet: there's no chosen name on your account, so I don't know what you're called. You can set it in Settings, next to my name, and from then on I'll know you by it."),
+      { whoami: true });
+  }
+  // EL VETO DE LAS PREGUNTAS (b–d): una pregunta del registro jamás
+  // trae cifras, dinero ni una fiesta — eso es el libro contando un
+  // propósito («¿cuánto es lo guardado para la fiesta de cumpleaños
+  // de mi abuelo?», «si me regalaron 300… y mamá me dio 150, ¿cuánto
+  // sería?»). Sin este veto la puerta robaba calculadora y las
+  // preguntas de meta y ahorros con un cumpleaños de propósito
+  // (suite de la 1.3.544: ola28 y el encargo 4 lo cazaron).
+  const vetoQ = /\d/.test(folded)
+    || /(dolares|cordobas|pesos|euros|dollars|\$|€)/.test(folded)
+    || /(cuanto (gaste|gasta|gastaste|hay|tengo|falta|cuesta|vale|es lo|seria)|how much)/.test(folded)
+    || /(fiesta de cumpleanos|birthday party)/.test(folded);
+  // (b) LA EDAD PROPIA. Veto: «¿cuántos años tengo ahorrando?» es una
+  // pregunta del libro (el tiempo de un hábito), no del registro.
+  if (!vetoQ
+    && /(cuantos anos tengo|que edad tengo|how old am i|what'?s my age|what is my age)/.test(folded)
+    && !/(ahorr|guard|ahorrando|saving|saved|invirtiendo|investing)/.test(folded)) {
+    const birth = ownBirthdateOf(state);
+    const age = birth ? ageOn(birth, today) : null;
+    if (age !== null) {
+      return mk(L(lang,
+        `Tienes ${age} años: naciste el ${dateText(birth, lang)}.`,
+        `You are ${age}: you were born on ${dateText(birth, lang)}.`));
+    }
+    if (birth) {
+      return mk(L(lang,
+        `Sé el día de tu cumpleaños — el ${dateText(birth, lang)} — pero no me has dicho el año en que naciste, así que no puedo saber tu edad. Si me lo dices, lo guardo y te la respondo siempre.`,
+        `I know your birthday — ${dateText(birth, lang)} — but you haven't told me the year you were born, so I can't know your age. Tell me and I'll keep it and always answer it.`));
+    }
+    const declared = ownAgeDeclaredOf(state);
+    if (declared) {
+      return mk(L(lang,
+        `Me dijiste que tienes ${declared.age} años (me lo dijiste el ${dateText(declared.asOf, lang)}). Sin tu fecha de nacimiento no sé tu edad exacta de hoy: si me la das — «nací el…» — la guardo y te la respondo siempre.`,
+        `You told me you are ${declared.age} (you told me on ${dateText(declared.asOf, lang)}). Without your birth date I don't know your exact age today: give it to me — "I was born on…" — and I'll keep it and always answer it.`));
+    }
+    return mk(L(lang,
+      "No me has dicho tu edad ni tu fecha de nacimiento, así que no la sé. Si me la cuentas — «nací el 3 de mayo de 1991» o «tengo 34 años» — la guardo en tu registro y te la respondo siempre.",
+      "You haven't told me your age or your birth date, so I don't know it. Tell me — “I was born on May 3, 1991” or “I am 34 years old” — and I'll keep it in your record and always answer it."));
+  }
+  // (c) EL CUMPLEAÑOS PROPIO.
+  if (!vetoQ && /(cuando es mi cumpleanos|cuando cumplo anos|que dia es mi cumpleanos|cuando naci|when is my birthday|when was i born)/.test(folded)) {
+    const birth = ownBirthdateOf(state);
+    if (birth) {
+      const next = nextBirthday(birth, today);
+      let tail = "";
+      if (next) {
+        if (next.days === 0) tail = L(lang, " ¡Es hoy!", " It's today!");
+        else tail = L(lang,
+          ` El próximo cae el ${dateText(next.date, lang)}: faltan ${next.days} ${next.days === 1 ? "día" : "días"}${next.age !== null ? ` y cumples ${next.age}` : ""}.`,
+          ` The next one falls on ${dateText(next.date, lang)}: ${next.days} ${next.days === 1 ? "day" : "days"} away${next.age !== null ? `, and you turn ${next.age}` : ""}.`);
+      }
+      return mk(L(lang,
+        `Tu cumpleaños es el ${dateText(birth, lang)}.${tail}`,
+        `Your birthday is ${dateText(birth, lang)}.${tail}`));
+    }
+    const declared = ownAgeDeclaredOf(state);
+    if (declared) {
+      return mk(L(lang,
+        `No me has dicho tu fecha de nacimiento: solo sé que me dijiste que tienes ${declared.age} años. Si me la das — «nací el…» — la guardo en tu registro.`,
+        `You haven't told me your birth date: I only know you told me you are ${declared.age}. Give it to me — "I was born on…" — and I'll keep it in your record.`));
+    }
+    return mk(L(lang,
+      "No me has dicho cuándo es tu cumpleaños, así que no lo sé. Si me lo cuentas — «mi cumpleaños es el 3 de mayo» — lo guardo en tu registro y te lo respondo siempre.",
+      "You haven't told me when your birthday is, so I don't know it. Tell me — “my birthday is May 3” — and I'll keep it in your record and always answer it."));
+  }
+  // (d) LA GENTE: la pregunta trae un parentesco y pide uno de sus
+  // tres datos (nombre, cumpleaños, edad). Sin forma de dato, la
+  // frase no es del registro: «¿cuánto le mandé a mi mamá?» sigue su
+  // camino al libro.
+  const rel = relationFromText(folded);
+  if (rel && !vetoQ) {
+    const w = relationWord(rel, lang);
+    const person = personByRelation(state, rel.key);
+    // El cumpleaños como BLANCO de la pregunta, nunca como propósito:
+    // «cumpleaños» suelto robaba las fiestas («birthday party»).
+    const birthQ = /(cuando cumple|cuando es (el |su )?cumpleanos|cumpleanos de|que dia cumple|cuando nacio|fecha de nacimiento|when is .* birthday|when was .* born|what day is .* birthday|date of birth)/.test(folded);
+    const ageQ = /(cuantos anos tiene|que edad tiene|how old is)/.test(folded);
+    const nameQ = /(como se llama|quien es|who is|what'?s .* name|what is .* name|'s name)/.test(folded);
+    if (birthQ || ageQ || nameQ) {
+      if (!person) {
+        return mk(L(lang,
+          `No tengo a nadie guardado como tu ${w}: no me has dicho quién es. Si me lo cuentas — su nombre, cuándo cumple años — lo guardo en tu registro y te lo respondo siempre.`,
+          `I don't have anyone saved as your ${w}: you haven't told me who they are. Tell me — their name, when their birthday is — and I'll keep it in your record and always answer it.`));
+      }
+      const realName = personHasRealName(person, lang) ? person.name.trim() : null;
+      if (nameQ && !ageQ && !birthQ) {
+        if (realName) {
+          return mk(L(lang,
+            `Tu ${w} se llama ${realName}.`,
+            `Your ${w}'s name is ${realName}.`));
+        }
+        return mk(L(lang,
+          `Tu ${w} está en tu registro, pero todavía no me has dicho su nombre. Si me lo dices — «mi ${w} se llama…» — lo guardo.`,
+          `Your ${w} is in your record, but you haven't told me their name yet. Tell me — "my ${w}'s name is…" — and I'll save it.`));
+      }
+      if (birthQ) {
+        if (person.birthday) {
+          const next = nextBirthday(person.birthday, today);
+          let tail = "";
+          if (next) {
+            if (next.days === 0) tail = L(lang, " ¡Es hoy!", " It's today!");
+            else tail = L(lang,
+              ` El próximo cae el ${dateText(next.date, lang)}: faltan ${next.days} ${next.days === 1 ? "día" : "días"}${next.age !== null ? ` y cumple ${next.age}` : ""}.`,
+              ` The next one falls on ${dateText(next.date, lang)}: ${next.days} ${next.days === 1 ? "day" : "days"} away${next.age !== null ? `, turning ${next.age}` : ""}.`);
+          }
+          return mk(L(lang,
+            `Tu ${w}${realName ? `, ${realName},` : ""} cumple años el ${dateText(person.birthday, lang)}.${tail}`,
+            `Your ${w}${realName ? `, ${realName},` : ""} has a birthday on ${dateText(person.birthday, lang)}.${tail}`));
+        }
+        return mk(L(lang,
+          `${realName ? `Sé que tu ${w} es ${realName}, pero` : `Tu ${w} está en tu registro, pero`} no me has dicho cuándo cumple años. Si me lo dices — «mi ${w} cumple años el…» — lo guardo.`,
+          `${realName ? `I know your ${w} is ${realName}, but` : `Your ${w} is in your record, but`} you haven't told me when their birthday is. Tell me — "my ${w}'s birthday is…" — and I'll save it.`));
+      }
+      // ageQ
+      const age = person.birthday ? ageOn(person.birthday, today) : null;
+      if (age !== null) {
+        return mk(L(lang,
+          `Tu ${w}${realName ? `, ${realName},` : ""} tiene ${age} años: nació el ${dateText(person.birthday, lang)}.`,
+          `Your ${w}${realName ? `, ${realName},` : ""} is ${age}: born on ${dateText(person.birthday, lang)}.`));
+      }
+      if (person.birthday) {
+        return mk(L(lang,
+          `Sé cuándo cumple años tu ${w} — el ${dateText(person.birthday, lang)} — pero no el año en que nació, así que no sé su edad. Si me lo dices, lo guardo.`,
+          `I know when your ${w}'s birthday is — ${dateText(person.birthday, lang)} — but not the year they were born, so I don't know their age. Tell me and I'll save it.`));
+      }
+      return mk(L(lang,
+        `No sé la edad de tu ${w}: no me has dicho cuándo nació. Si me lo dices — «mi ${w} nació el…» — lo guardo en tu registro.`,
+        `I don't know your ${w}'s age: you haven't told me when they were born. Tell me — "my ${w} was born on…" — and I'll keep it in your record.`));
+    }
+  }
+  // (e) LAS CAPTURAS: lo que la persona CUENTA de sí misma o de su
+  // gente se propone, no se guarda en silencio. Solo formas de
+  // afirmación: una frase con «?» no propone nada.
+  if (!rawR.includes("?") && !rawR.includes("¿")) {
+    // El nombre de una persona: «mi mamá se llama Rosa».
+    if (rel) {
+      const nm = rawR.match(/(?:se llama|her name is|his name is|'s name is)\s+(.+)$/i);
+      if (nm) {
+        const cleaned = nm[1].replace(/[.!?…]+$/g, "").split(/\s+(?:y|que|and)\s+/i)[0].split(",")[0].trim();
+        const words = cleaned.split(/\s+/).filter(Boolean);
+        if (words.length >= 1 && words.length <= 3 && cleaned.length <= 40 && !/\d/.test(cleaned)
+          && !/^(cuanto|cuando|que|como|donde|quien|what|when|how|why|who)\b/i.test(cleaned)) {
+          return mk(personSaveQuestion({ kind: "person-name", relation: rel.key, name: words.join(" ") }, lang),
+            { personSave: { kind: "person-name", relation: rel.key, name: words.join(" ") } });
+        }
+      }
+      // El cumpleaños de una persona: «mi mamá cumple años el 13 de
+      // diciembre», «el cumpleaños de mi mamá es el…», "my mom's
+      // birthday is December 13".
+      if (/(cumpleanos|cumple anos|nacio|birthday|was born)/.test(folded)) {
+        const date = parseDatePhrase(folded);
+        if (date) {
+          return mk(personSaveQuestion({ kind: "person-birth", relation: rel.key, date }, lang),
+            { personSave: { kind: "person-birth", relation: rel.key, date } });
+        }
+      }
+    }
+    // La fecha propia: «nací el…», «mi cumpleaños es el…».
+    if (/(mi cumpleanos es|naci el|my birthday is|i was born)/.test(folded)) {
+      const date = parseDatePhrase(folded);
+      if (date) {
+        return mk(personSaveQuestion({ kind: "own-birth", date }, lang),
+          { personSave: { kind: "own-birth", date } });
+      }
+    }
+    // La edad propia dicha: «tengo 34 años» — se guarda como
+    // declaración, jamás como fecha inventada.
+    const am = folded.match(/\btengo (\d{1,3}) anos\b/) ?? folded.match(/\bi am (\d{1,3}) years old\b/) ?? folded.match(/\bi'?m (\d{1,3}) years old\b/);
+    if (am) {
+      const age = Number(am[1]);
+      if (age >= 1 && age <= 120) {
+        return mk(personSaveQuestion({ kind: "own-age", age }, lang),
+          { personSave: { kind: "own-age", age } });
+      }
+    }
+  }
+  return null;
+}
+
 function answerBankQuestionInner(
   state: LedgerState,
   key: string,
@@ -15806,10 +16019,12 @@ function answerSingle(
    * llamado las compone la caja al presentar, con su nombre, por la
    * lista cerrada de la 363 — este asiento es suyo desde este fallo. ═══ */
   {
-    const selfAnswer = (verdict: string, extra?: { rename?: { name: string | null } | null; nameCall?: { form: "greet" | "summon"; variant: number } | null }): BankResult => ({
+    const selfAnswer = (verdict: string, extra?: { rename?: { name: string | null } | null; nameCall?: { form: "greet" | "summon"; variant: number } | null; personSave?: PersonSave | null; whoami?: boolean | null }): BankResult => ({
       kind: "answer", family: "meta", verdict, pieces: [], note: null, source: [], lines: 0,
       ...(extra?.rename !== undefined ? { rename: extra.rename } : {}),
       ...(extra?.nameCall !== undefined ? { nameCall: extra.nameCall } : {}),
+      ...(extra?.personSave !== undefined ? { personSave: extra.personSave } : {}),
+      ...(extra?.whoami !== undefined ? { whoami: extra.whoami } : {}),
     });
     const myNames = [c.advisorName, "asesor", "advisor", "faro"].filter(Boolean) as string[];
     // El vocativo: «Oye Lumi, ¿cuánto gasté?» — el nombre al frente es
@@ -15933,6 +16148,16 @@ function answerSingle(
           "Soy el Asesor de Faro: vivo dentro de la app, en tu teléfono. Leo tu libro — tus gastos, tus ahorros, tus deudas — y te respondo con tus propios números. No soy una persona, y no finjo serlo: soy la parte de Faro que conversa contigo.",
           "I'm Faro's Advisor: I live inside the app, on your phone. I read your book — your spending, your savings, your debts — and answer with your own numbers. I'm not a person, and I don't pretend to be: I'm the part of Faro that talks with you."));
     }
+    // (4) 1.3.544 · EL REGISTRO DE LA PERSONA: la cara del que
+    // pregunta — quién es, su edad, su cumpleaños y su gente — y las
+    // capturas de lo que cuenta de sí mismo. Va dentro de este bloque,
+    // antes que toda familia de dinero: ninguna de esas preguntas es
+    // del libro, y un silencio aquí sería el peor (la persona está
+    // hablando de sí misma CON el Asesor). Las dos caras del espejo
+    // no se mezclan: las puertas 1–3 contestan desde la identidad del
+    // Asesor; esta, desde la cuenta y el registro.
+    const reg = registroAnswer(c, folded, rawR, bareSelf, selfAnswer);
+    if (reg) return reg;
   }
 
   // 0 · EL ESCENARIO (injerto de la fusión, 1.3.355): «si sacara $X, ¿qué

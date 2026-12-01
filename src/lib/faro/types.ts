@@ -428,6 +428,14 @@ export type Person = {
   color?: string;
   /** Deleted by the user: hidden from Personas and the pickers, but their lines keep personId and history shows the name. */
   archived?: boolean;
+  /** 1.3.544 · EL REGISTRO DE LA PERSONA (fallo de Oscar, 2026-12-01):
+   * el parentesco de esta persona con el dueño del libro — una llave
+   * de la lista cerrada de person-registry.ts («madre», «hermana»…).
+   * Es lo que le deja al Asesor contestar «¿cuándo cumple años mi mamá?»
+   * desde el registro. Ausente = la persona es de la lista de regalos
+   * de siempre, sin parentesco declarado. Viaja con el libro, como
+   * todo el registro. */
+  relation?: string;
 };
 
 export type RewardClass = "travel" | "dining" | "grocery" | "drug" | "gas" | "online" | "other";
@@ -557,6 +565,17 @@ export type Settings = {
    * pregunta al Asesor NO se suprime: preguntar siempre responde. */
   driftMuted?: string[];
   vigilMuted?: string[];
+  /** 1.3.544 · EL REGISTRO DE LA PERSONA (fallo de Oscar, 2026-12-01):
+   * la fecha de nacimiento del dueño del libro (YYYY-MM-DD; el año
+   * puede ser el de relleno 1904 cuando solo se conoce el día) y la
+   * edad declarada a viva voz cuando la persona dijo «tengo N años»
+   * sin dar su fecha — se guarda COMO DECLARACIÓN, con su día, y las
+   * respuestas la citan como tal: ninguna edad se calcula de una
+   * declaración ni se inventa una fecha. Viven en los ajustes del
+   * LIBRO: viajan con él a Supabase desde su nacimiento, por la misma
+   * sincronización, como manda el fallo. Ausente = no compartido. */
+  ownBirthdate?: string;
+  ownAgeDeclared?: { age: number; asOf: string };
   /** One-time seeds already applied (e.g. "remesas"), so a default the user deleted is not added again. */
   seeds?: string[];
   /** 1.3.246: las categorías fijas del widget — los pares (categoría, sub) que la tarjeta

@@ -814,12 +814,27 @@ describe("banco · ola 14: la segunda mitad (la doble intención)", () => {
   });
 
   it("la pata que no se puede responder se NOMBRA, no se pierde en silencio", () => {
-    const r = ask(ledger, "¿Cuánto gasté en zapatos y cuándo es mi cumpleaños?");
+    // ENMIENDA 1.3.544: el espécimen era «…y cuándo es mi
+    // cumpleaños?» — esa pata dejó de ser irrespondible el día que
+    // nació el registro de la persona: ahora se responde desde él
+    // (la prueba siguiente lo clava). La doctrina de esta cerca no
+    // cambia — la pata perdida se nombra — y su espécimen pasa a un
+    // cumpleaños que el registro no cubre: el del vecino, que no es
+    // parentesco del registro.
+    const r = ask(ledger, "¿Cuánto gasté en zapatos y cuándo es el cumpleaños de mi vecino?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.ok(r.verdict.includes(formatMoney(8000, "USD", "es")), r.verdict);
     assert.ok((r.note ?? "").includes("cumpleaños"), r.note ?? "");
     assert.ok(/no la pierdo en silencio/.test(r.note ?? ""), r.note ?? "");
+  });
+
+  it("1.3.544: la pata del cumpleaños propio se responde desde el registro, con su razón", () => {
+    const r = ask(ledger, "¿Cuánto gasté en zapatos y cuándo es mi cumpleaños?");
+    assert.equal(r.kind, "answer");
+    if (r.kind !== "answer") return;
+    assert.ok(r.verdict.includes(formatMoney(8000, "USD", "es")), r.verdict);
+    assert.ok(/No me has dicho cuándo es tu cumpleaños/.test(r.verdict), r.verdict);
   });
 
   it("la conjunción dentro de UNA pregunta no la parte: «comida y bebida» sigue entera", () => {
