@@ -48,6 +48,20 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.546",
+    date: "2026-12-01",
+    level: "menor",
+    title: { es: "El aviso, en su forma", en: "The notice, in its form" },
+    points: {
+      es: [
+        "El aviso que deja la serie de novedades al cerrarla es ahora una tarjeta breve que se esconde sola, la forma de aviso de la casa: las notas quedan en Ajustes → Novedades.",
+      ],
+      en: [
+        "The note the news series leaves when you close it is now a brief card that hides itself, the house's own notice form: the notes wait in Settings → What's new.",
+      ],
+    },
+  },
+  {
     version: "1.3.545",
     date: "2026-12-01",
     level: "menor",

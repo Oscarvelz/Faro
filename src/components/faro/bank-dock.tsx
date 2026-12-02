@@ -85,6 +85,18 @@ export function BankDock() {
   const [sign, setSign] = useState<ModeSign | null>(null);
   const [ftoast, setFtoast] = useState<string | null>(null);
   const [news, setNews] = useState<NewsCard | null>(null);
+  // 1.3.546 (Oscar): el aviso de dónde quedan las novedades es una
+  // TARJETA breve que se esconde sola — la forma de aviso de la casa
+  // desde la 1.3.307 («nunca una tira toast cuyas palabras se caen de
+  // la caja»); la tira de filtro que la 1.3.545 usó queda eliminada
+  // para esto.
+  const [newsNote, setNewsNote] = useState(false);
+  const newsNoteTimer = useRef(0);
+  const showNewsNote = () => {
+    setNewsNote(true);
+    window.clearTimeout(newsNoteTimer.current);
+    newsNoteTimer.current = window.setTimeout(() => setNewsNote(false), 4200);
+  };
   const [newsIdx, setNewsIdx] = useState(0);
   const [newsDir, setNewsDir] = useState(1);
   const newsTouchX = useRef<number | null>(null);
@@ -154,6 +166,14 @@ export function BankDock() {
           {whisper.target ? <ChevronRight className="whisper-go" aria-hidden /> : null}
         </button>
       ) : null}
+      {newsNote ? (
+        <div className="mode-sign">
+          <div className="mode-sign-card" role="status" data-anchor="news-note" onClick={() => setNewsNote(false)}>
+            <p className="mode-sign-head">{L(lang, "Novedades", "What's new")}</p>
+            <p className="mode-sign-line">{L(lang, "Quedan en Ajustes → Novedades, para cuando quieras.", "They wait in Settings → What's new, for whenever you like.")}</p>
+          </div>
+        </div>
+      ) : null}
       {sign ? (
         <div className="mode-sign">
           <div className="mode-sign-card" role="status" data-anchor="mode-sign" onClick={() => setSign(null)}>
@@ -193,7 +213,7 @@ export function BankDock() {
                   quiere revisarlas todas no debe ser perseguido. La ✕
                   ahora cierra Y marca visto, y un aviso breve dice dónde
                   quedan: en Ajustes → Novedades, para cuando quiera. */}
-              <button type="button" className="news-card-x" data-anchor="news-close" aria-label={L(lang, "Cerrar", "Close")} onClick={() => { markSeen(); setNews(null); window.dispatchEvent(new CustomEvent(FTOAST, { detail: L(lang, "Quedan en Ajustes → Novedades, para cuando quieras.", "They wait in Settings → What's new, for whenever you like.") })); }}>
+              <button type="button" className="news-card-x" data-anchor="news-close" aria-label={L(lang, "Cerrar", "Close")} onClick={() => { markSeen(); setNews(null); showNewsNote(); }}>
                 <X size={16} aria-hidden />
               </button>
               <div className="news-page" key={idx} data-dir={newsDir}>
