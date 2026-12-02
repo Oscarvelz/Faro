@@ -49,7 +49,7 @@ test("430 · el candado vive bajo el riel desplegado y junto al riel plano", () 
 });
 
 test("430 · la palanca de Estudio también lleva su candado", () => {
-  assert.ok(study2.includes('data-anchor="whatif-lock"'), "su botón bajo el riel");
+  assert.ok(study2.includes('data-anchor="whatif-lock"'), "su botón al final del riel (1.3.545: cierra la fila de la palanca)");
   assert.ok(study2.includes('localStorage.getItem("faro-lever-lock:whatif")'), "y se recuerda");
   assert.ok(study2.includes("if (perLocked) { setPerLockNote(true); return; }"), "con el candado, el cambio no pasa");
 });

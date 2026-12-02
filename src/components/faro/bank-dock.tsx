@@ -188,7 +188,12 @@ export function BankDock() {
                 else if (dx >= 40 && idx > 0) goTo(idx - 1);
               }}
             >
-              <button type="button" className="news-card-x" data-anchor="news-close" aria-label={L(lang, "Cerrar sin marcar como visto", "Close without marking as seen")} onClick={() => setNews(null)}>
+              {/* 1.3.545 (Oscar, con su foto): la serie volvía a salir en
+                  cada apertura porque cerrarla no marcaba nada — quien no
+                  quiere revisarlas todas no debe ser perseguido. La ✕
+                  ahora cierra Y marca visto, y un aviso breve dice dónde
+                  quedan: en Ajustes → Novedades, para cuando quiera. */}
+              <button type="button" className="news-card-x" data-anchor="news-close" aria-label={L(lang, "Cerrar", "Close")} onClick={() => { markSeen(); setNews(null); window.dispatchEvent(new CustomEvent(FTOAST, { detail: L(lang, "Quedan en Ajustes → Novedades, para cuando quieras.", "They wait in Settings → What's new, for whenever you like.") })); }}>
                 <X size={16} aria-hidden />
               </button>
               <div className="news-page" key={idx} data-dir={newsDir}>

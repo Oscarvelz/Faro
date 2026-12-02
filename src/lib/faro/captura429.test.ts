@@ -60,7 +60,11 @@ test("429 · cada abono dice cuánto va cobrado hasta él, de las cifras enseña
 });
 
 test("429 · la pastilla de la edad vive dentro de la esquina de la bandeja", () => {
-  const foot = loans.slice(loans.indexOf("loan-tray-foot"), loans.indexOf("loan-tray-foot") + 700);
+  // 1.3.545: la ventana se ancla en el div del pie (la palabra suelta
+  // aparece antes en un comentario) y crece a 900 — el botón de la
+  // historia bajó a este pie por el fallo de Oscar y la cabeza del pie
+  // se alargó; la doctrina (la pastilla vive en el pie) no cambia.
+  const foot = loans.slice(loans.indexOf('className="loan-tray-foot"'), loans.indexOf('className="loan-tray-foot"') + 900);
   assert.ok(foot.includes('className="loan-age"'), "la pastilla está en el pie de la bandeja");
   const tray = loans.slice(loans.indexOf('className="loan-facts"'), loans.indexOf('className="loan-facts"') + 4200);
   assert.ok(tray.includes("loan-tray-foot"), "el pie es parte de la bandeja, no de la tarjeta suelta");

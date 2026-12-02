@@ -183,12 +183,33 @@ b.num.is-out { color: color-mix(in oklab, #c8742a 85%, var(--fg)); }
    nombre entero, a la izquierda de la bandeja, como las de la casa. */
 .loan-story-fold { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 99px; border: 1px solid color-mix(in oklab, var(--fg) 16%, transparent); background: none; color: var(--muted, inherit); font: inherit; font-size: .78rem; font-weight: 600; cursor: pointer; }
 .loan-story-fold svg { width: 14px; height: 14px; }
-.loan-story.is-folded::before { display: none; }
-.loan-tray-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+/* 1.3.545 (Oscar): la cascada plegada — lo prestado y el último abono —
+   se difumina al bajar, antes de llegar a la línea del botón: el fundido
+   dice «hay más debajo» sin una palabra. La máscara cubre también la
+   línea de la cascada, que vuelve a verse plegada (con dos peldaños ya
+   une dos puntos, no cuelga de la nada). */
+.loan-story.is-folded { padding-bottom: 8px; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent); }
+/* 1.3.545 (Oscar): el desplegado baja DESPACIO y fluido — la rejilla
+   crece de 0fr a 1fr con la curva de la casa en .7s, y la lista se
+   asienta con su fundido; sin prisa, que se disfrute. */
+.loan-story-anim { display: grid; grid-template-rows: 1fr; animation: loan-story-in .7s cubic-bezier(.22, 1, .36, 1) both; }
+.loan-story-anim > .loan-story { overflow: hidden; min-height: 0; }
+@keyframes loan-story-in { from { grid-template-rows: 0fr; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .loan-story-anim { animation-duration: .01s; } }
+.loan-tray-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .loan-foot-note { font-size: .78rem; opacity: .65; }
 .loan-age { font-size: .72rem; padding: 2px 8px; border-radius: 99px; border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent); color: var(--accent); white-space: nowrap; }
 .loan-cuenta { margin-top: 10px; }
 .loan-cuenta-btn { display: inline-flex; align-items: center; gap: 6px; background: none; border: none; padding: 0; font: inherit; font-size: .84rem; font-weight: 600; color: var(--accent); cursor: pointer; }
+/* 1.3.545 (Oscar, con su foto): la medalla del despliegue de la cuenta
+   era la de la casa (22px) y se veía demasiado grande junto a su
+   nombre; la de esta puerta es más fina, suya. */
+.loan-cuenta-btn .fold-chev { width: 17px; height: 17px; min-width: 17px; }
+/* 1.3.545 (Oscar, con su foto): en la tarjeta del préstamo, Abonar y
+   Archivar se reparten la fila en partes iguales y respiran — la fila
+   ya no va pegada a lo de arriba. */
+.cobro-acts.is-loan { margin-top: 14px; gap: 10px; }
+.cobro-acts.is-loan .btn { flex: 1 1 0; }
 .loan-tally { list-style: none; margin: 7px 0 0; padding: 0; display: grid; gap: 4px; }
 .loan-tally li { display: grid; grid-template-columns: 52px 1fr auto auto; gap: 8px; align-items: baseline; font-size: .84rem; }
 .loan-tally-day { opacity: .65; font-size: .78rem; white-space: nowrap; }

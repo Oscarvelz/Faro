@@ -9,6 +9,10 @@ import "./to-top.css";
 // appearance, same placement clock (it rides the same dock travel), shown only while Central's
 // desk is on screen, and hidden once the bottom is reached (a button that goes nowhere is a
 // false promise).
+// 1.3.545 (Oscar, con su foto de Estudio): «En Estudio, como en el Asesor, le hace falta la
+// flecha que desplaza hacia abajo. La que está en Central. Aquí es donde más se necesita.»
+// The twin now lives on the three long screens — Central's desk, Estudio's stack and the
+// Advisor — under the same law: hidden at the bottom, where it would go nowhere.
 type Scroller = HTMLElement | null; // null = the window
 
 const topOf = (s: Scroller) => (s ? s.scrollTop : window.scrollY || document.documentElement.scrollTop);
@@ -81,11 +85,12 @@ export function ToTop({ lang }: { lang: string }) {
       const next = shown.current ? t > Math.min(180, vh * 0.25) : t > Math.max(300, vh * 0.5);
       if (next !== shown.current) { shown.current = next; setShow(next); }
       if (next) place();
-      // La gemela del fondo: vive solo con el escritorio de Central en
-      // pantalla (sus tres fichas) y se apaga al llegar al fondo.
+      // La gemela del fondo: vive en las pantallas largas (el escritorio
+      // de Central, la pila de Estudio, el Asesor) y se apaga al llegar
+      // al fondo.
       const full = s ? s.scrollHeight : document.documentElement.scrollHeight;
       const atEnd = t + vh >= full - 48;
-      const nextEnd = next && !atEnd && !!document.querySelector(".lenses");
+      const nextEnd = next && !atEnd && !!document.querySelector(".lenses, .study-stack, .ask-box");
       if (nextEnd !== shownEnd.current) { shownEnd.current = nextEnd; setShowEnd(nextEnd); }
     };
     const onScroll = (e: Event) => {

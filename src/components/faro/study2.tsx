@@ -280,13 +280,16 @@ export function CushionCard({ coach, pockets, goal, have, pledged }: { coach: Co
         <div className="s2-whatif" data-anchor="whatif">
           <p className="s2-whatif-q"><span className="lab-head">{L(lang, "¿Y si apartara cada mes…?", "What if I saved each month…?")}<Hint topic="y-si-apartara" avoid=".s2-whatif" /></span></p>
           <div className="s2-whatif-amt num serif">{fmt(per)}</div>
-          <input type="range" min={step} max={top} step={step} value={per} onPointerDown={() => { if (perLocked) setPerLockNote(true); }} onChange={(e) => { if (perLocked) { setPerLockNote(true); return; } setPer(Number(e.target.value)); }} aria-label={L(lang, "Ahorro al mes", "Monthly saving")} style={{ ["--p" as string]: `${((per - step) / Math.max(1, top - step)) * 100}%` }} />
-          <div className="s2-whatif-lockrow">
+          {/* 1.3.545 (Oscar, con su foto): el candadito vivía solo bajo el
+              riel, sin casa; ahora cierra la fila del riel, al final de la
+              palanca que bloquea — su sitio se lee sin buscarlo. */}
+          <div className="s2-whatif-sliderow">
+            <input type="range" min={step} max={top} step={step} value={per} onPointerDown={() => { if (perLocked) setPerLockNote(true); }} onChange={(e) => { if (perLocked) { setPerLockNote(true); return; } setPer(Number(e.target.value)); }} aria-label={L(lang, "Ahorro al mes", "Monthly saving")} style={{ ["--p" as string]: `${((per - step) / Math.max(1, top - step)) * 100}%` }} />
             <button type="button" className={`lever-lock${perLocked ? " is-on" : ""}`} data-anchor="whatif-lock" aria-pressed={perLocked} aria-label={L(lang, perLocked ? "Desbloquear la palanca" : "Bloquear la palanca", perLocked ? "Unlock the lever" : "Lock the lever")} onClick={togglePerLock}>
               {perLocked ? <Lock /> : <LockOpen />}
             </button>
-            {perLockNote ? <p className="lever-note" role="note">{L(lang, "La palanca está bloqueada: toca el candado para moverla.", "The lever is locked: tap the lock to move it.")}</p> : null}
           </div>
+          {perLockNote ? <p className="lever-note" role="note">{L(lang, "La palanca está bloqueada: toca el candado para moverla.", "The lever is locked: tap the lock to move it.")}</p> : null}
           <div className="s2-whatif-dots" aria-hidden>
             {Array.from({ length: Math.min(runs, 36) }, (_, i) => <i key={i} style={{ animationDelay: `${i * 18}ms` }} />)}
             {runs > 36 ? <b className="num">+{runs - 36}</b> : null}
@@ -294,7 +297,11 @@ export function CushionCard({ coach, pockets, goal, have, pledged }: { coach: Co
           <p className="s2-whatif-a">
             {L(lang, "Llegas al faro en ", "You get there in ")}
             <strong>{runs} {runs === 1 ? L(lang, "mes", "month") : L(lang, "meses", "months")}</strong>
-            {L(lang, `, hacia ${mon(land)}.`, `, around ${mon(land)}.`)}
+            {/* 1.3.545: la cola («hacia el mes del año») nunca se parte —
+                si la frase no cabe entera, se quiebra antes de la cola,
+                jamás dejando el año huérfano en la segunda línea. */}
+            <span className="s2-whatif-tail">{L(lang, `, hacia ${mon(land)}.`, `, around ${mon(land)}.`)}
+            </span>
           </p>
         </div>
       ) : null}

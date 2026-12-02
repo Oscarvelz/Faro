@@ -126,8 +126,11 @@ strong.s2-out { color: var(--c); }
 
 /* What-if */
 .s2-whatif { display: grid; gap: 8px; padding: 14px; border-radius: 20px; border: 1px dashed color-mix(in oklab, #ffd98a 45%, var(--line)); background: radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, #ffd98a 9%, transparent), transparent 60%); }
-/* 1.3.430: el candadito de esta palanca, bajo el riel, con su nota. */
-.s2-whatif-lockrow { display: flex; align-items: center; gap: 10px; }
+/* 1.3.430: el candadito de esta palanca, bajo el riel, con su nota.
+   1.3.545 (Oscar): el candado cierra la fila del riel — la palanca y su
+   candado en una sola línea; la nota baja sola cuando hace falta. */
+.s2-whatif-sliderow { display: flex; align-items: center; gap: 10px; }
+.s2-whatif-sliderow input[type="range"] { flex: 1 1 auto; min-width: 0; }
 .s2-whatif .lever-note { margin: 0; font-size: .82rem; opacity: .85; }
 .s2-whatif-q { margin: 0; font-size: .9rem; color: var(--muted); }
 .s2-whatif-amt { font-size: 1.9rem; line-height: 1; }
@@ -138,7 +141,12 @@ strong.s2-out { color: var(--c); }
 .s2-whatif-dots i { width: 12px; height: 12px; border-radius: 4px; background: color-mix(in oklab, #ffd98a 70%, transparent); animation: s2-pop .3s both; }
 .s2-whatif-dots i:last-of-type { background: #ffd98a; box-shadow: 0 0 8px #ffd98a; }
 .s2-whatif-dots b { font-size: .8rem; color: var(--muted); margin-left: 4px; }
-.s2-whatif-a { margin: 0; font-size: .95rem; }
+/* 1.3.545 (Oscar, con su foto): el veredicto se quebraba dejando el año
+   huérfano en la segunda línea cuando cabe en una; su letra se mide
+   contra la pantalla (con su techo de siempre) y la frase entra entera.
+   La cola no se parte nunca: si un día no cabe, el quiebre cae antes. */
+.s2-whatif-a { margin: 0; font-size: clamp(.8rem, 3.5vw, .95rem); }
+.s2-whatif-tail { white-space: nowrap; }
 .s2-whatif-a strong { color: #ffd98a; }
 
 @keyframes s2-twinkle { 50% { opacity: .15; } }

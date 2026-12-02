@@ -5107,7 +5107,17 @@ export function YearCard() {
         <div className="year-srow"><span>{t("study.year.metas")}</span><strong className="num">{fmt(r.savingsEnd.goals)}</strong></div>
         <div className="year-srow is-total"><span>{t("study.year.total")}</span><strong className="num">{fmt(r.savingsEnd.total)}</strong></div>
       </div>
+      {/* 1.3.545 (Oscar, con su foto): la rejilla de meses bajaba sin
+          nombre tras el bloque de bolsillos y sus tres columnas se
+          leían como si fueran de las bolsas; cada columna lleva ahora
+          su nombre — Entra · Sale · Lo que queda — en su cabecera. */}
       <div className="year-months">
+        <div className="year-months-head" aria-hidden>
+          <span />
+          <span>{t("study.in")}</span>
+          <span>{t("study.out")}</span>
+          <span>{t("study.net")}</span>
+        </div>
         {r.months.map((m, i) => (
           <button key={m.key} type="button" className={`year-month${m.has ? "" : " is-empty"}`} onClick={() => setMonth(year, i + 1)}>
             <span className="year-month-name">{m.label}</span>

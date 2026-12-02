@@ -48,6 +48,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.545",
+    date: "2026-12-01",
+    level: "menor",
+    title: { es: "Pulidos de la casa", en: "House polish" },
+    points: {
+      es: [
+        "La ✕ de las novedades ya responde siempre: una capa de la tarjeta la tapaba y se comía los toques. Y si cierras la serie sin leerla, no insiste: queda guardada en Ajustes → Novedades y un aviso breve te lo dice.",
+        "La historia de un préstamo se presenta en cascada — lo prestado y el último abono — y se difumina al bajar; su botón vive en la misma línea de «hace x días», y al desplegarla baja despacio, con calma.",
+        "La cuenta quedó pulida: su botón de despliegue es más fino, y Abonar y Archivar miden lo mismo y respiran. Y en Próximos pagos el texto ya no va pegado a la línea de arriba.",
+        "Orden donde faltaba: la rejilla de meses de El año nombra sus columnas (Entra · Sale · Lo que queda), el candado de «¿Y si apartara?» cierra la fila de su palanca y su frase cabe en una línea, y la flecha para bajar al fondo llegó a Estudio y a Preguntar.",
+      ],
+      en: [
+        "The news card's ✕ now always responds: a layer of the card covered it and ate the taps. And if you close the series without reading it, it does not insist: it stays in Settings → What's new, and a brief note tells you so.",
+        "A loan's story now shows as a cascade — what was lent and the last payment — fading as it descends; its button lives on the same line as “x days ago”, and unfolding it comes down slowly, unhurried.",
+        "The tally is polished: its fold button is slimmer, and Pay and Archive measure the same and breathe. And in Upcoming payments the text no longer hugs the line above.",
+        "Order where it was missing: the year's month grid names its columns (In · Out · What remains), the “What if I saved?” lock closes its lever's row and its sentence fits on one line, and the go-to-the-bottom arrow reached Study and Ask.",
+      ],
+    },
+  },
+  {
     version: "1.3.544",
     date: "2026-12-01",
     level: "grande",

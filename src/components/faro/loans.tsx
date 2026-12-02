@@ -266,40 +266,62 @@ export function LoanCard({ name, rate, leftView, leftLabel, amountView, amountLa
       <div className="loan-facts">
         {/* 1.3.530 (Oscar): plegada, la bandeja enseña solo el último pago
             — su monto, cuánto va cobrado o pagado y su fecha — y la cola
-            entera (lo prestado, cada pago y hoy) vive en el desplegado. */}
+            entera (lo prestado, cada pago y hoy) vive en el desplegado.
+            1.3.545 (Oscar, con sus fotos): plegada, la cascada presenta
+            DOS peldaños — lo prestado y el último abono — y se difumina
+            al bajar, antes de llegar al botón; el botón baja al pie de
+            la bandeja, a la izquierda de la misma línea de la edad; y
+            el desplegado baja despacio, con su animación larga. */}
         {counted.length && !storyOpen && lastRow ? (
           <ol className="loan-story is-folded">
+            <li className="loan-ev">
+              <span className="loan-ev-main"><small>{amountLabel}</small><strong className="num">{fmt(amountView)}</strong></span>
+              <span className="loan-ev-date">{stampOf(startIso)}</span>
+            </li>
             <li className="loan-ev">
               <span className="loan-ev-main"><small>{payWord}</small><strong className="num">{fmt(lastRow.view)} <span className="loan-ev-pct">· {storyKind === "lend" ? L(`cobrado el ${lastRow.pct}%`, `${lastRow.pct}% collected`) : L(`pagado el ${lastRow.pct}%`, `${lastRow.pct}% paid`)}</span></strong></span>
               <span className="loan-ev-date">{stampOf(lastRow.date)}</span>
             </li>
           </ol>
+        ) : counted.length ? (
+          <div className="loan-story-anim">
+            <ol className="loan-story">
+              <li className="loan-ev">
+                <span className="loan-ev-main"><small>{amountLabel}</small><strong className="num">{fmt(amountView)}</strong></span>
+                <span className="loan-ev-date">{stampOf(startIso)}</span>
+              </li>
+              {storyRows.map((r, i) => (
+                <li className="loan-ev" key={`${r.date}|${i}`}>
+                  <span className="loan-ev-main"><small>{payWord}</small><strong className="num">{fmt(r.view)} <span className="loan-ev-pct">· {storyKind === "lend" ? L(`cobrado el ${r.pct}%`, `${r.pct}% collected`) : L(`pagado el ${r.pct}%`, `${r.pct}% paid`)}</span></strong></span>
+                  <span className="loan-ev-date">{stampOf(r.date)}</span>
+                </li>
+              ))}
+              <li className="loan-ev is-now">
+                <span className="loan-ev-main"><small>{L("Hoy", "Today")}</small></span>
+                <span className="loan-ev-date">{lang === "en" ? `${fmt(leftView)} left` : `quedan ${fmt(leftView)}`}</span>
+              </li>
+            </ol>
+          </div>
         ) : (
           <ol className="loan-story">
             <li className="loan-ev">
               <span className="loan-ev-main"><small>{amountLabel}</small><strong className="num">{fmt(amountView)}</strong></span>
               <span className="loan-ev-date">{stampOf(startIso)}</span>
             </li>
-            {storyRows.map((r, i) => (
-              <li className="loan-ev" key={`${r.date}|${i}`}>
-                <span className="loan-ev-main"><small>{payWord}</small><strong className="num">{fmt(r.view)} <span className="loan-ev-pct">· {storyKind === "lend" ? L(`cobrado el ${r.pct}%`, `${r.pct}% collected`) : L(`pagado el ${r.pct}%`, `${r.pct}% paid`)}</span></strong></span>
-                <span className="loan-ev-date">{stampOf(r.date)}</span>
-              </li>
-            ))}
             <li className="loan-ev is-now">
               <span className="loan-ev-main"><small>{L("Hoy", "Today")}</small></span>
               <span className="loan-ev-date">{lang === "en" ? `${fmt(leftView)} left` : `quedan ${fmt(leftView)}`}</span>
             </li>
           </ol>
         )}
-        {counted.length ? (
-          <button type="button" className="loan-story-fold" data-anchor="loan-story-fold" aria-expanded={storyOpen} onClick={toggleStory}>
-            <span>{storyOpen ? L("Plegar la historia", "Fold the story") : L("Ver la historia", "See the story")}</span>
-            <ChevronDown className={storyOpen ? "size-4 fold-chev is-open" : "size-4 fold-chev"} aria-hidden />
-          </button>
-        ) : null}
         {extra}
         <div className="loan-tray-foot">
+          {counted.length ? (
+            <button type="button" className="loan-story-fold" data-anchor="loan-story-fold" aria-expanded={storyOpen} onClick={toggleStory}>
+              <span>{storyOpen ? L("Plegar la historia", "Fold the story") : L("Ver la historia", "See the story")}</span>
+              <ChevronDown className={storyOpen ? "size-4 fold-chev is-open" : "size-4 fold-chev"} aria-hidden />
+            </button>
+          ) : null}
           <span className="loan-foot-note">
             {rate && aprBps > 0 ? <>{(aprBps / 100).toLocaleString(lang === "en" ? "en-US" : "es-NI", { maximumFractionDigits: 2 })}%</> : null}
           </span>
@@ -372,7 +394,7 @@ export function LoanCard({ name, rate, leftView, leftLabel, amountView, amountLa
           </div>
         </div>
       ) : (
-        <div className="cobro-acts">
+        <div className="cobro-acts is-loan">
           {onPay || onPaySplit ? <button type="button" className="btn" onClick={() => onPaying(true)}>{payLabel}</button> : null}
           {onArchive ? <button type="button" className="btn secondary" onClick={() => confirm({ title: t("cobro.archive"), body: `${name}. ${archiveBody} ${fmt(leftView)}`, yes: t("cobro.archive"), run: onArchive })}>{t("cobro.archive")}</button> : null}
           <Hint topic={hint} className="is-acts" corner />

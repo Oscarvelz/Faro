@@ -7,6 +7,11 @@
  * y deslizar), cada tarjeta con la puerta de su nota cuando la nota
  * nombra un lugar. Terminar la serie — o tomar una puerta — marca la
  * versión como vista; cerrarla sin terminar no marca nada.
+ * (1.3.545, fallo de Oscar con su foto: la serie volvía a salir en cada
+ * apertura y quien no quería revisarlas todas era perseguido — desde
+ * esta ola la ✕ TAMBIÉN marca visto y un aviso breve dice dónde quedan
+ * las notas: en Ajustes → Novedades. La doctrina de la ✕ sin marca
+ * queda reemplazada; la serie y su orden no cambian.)
  *
  * La cerca clava: la serie completa y en orden; announcementFor como
  * su primera; las menores jamás en la serie; y las superficies (el
@@ -47,7 +52,8 @@ test("385 · las superficies: el shell anuncia la serie; el dock la rinde entera
   for (const anchor of ["news-card", "news-ok", "news-next", "news-prev", "news-count", "news-door", "news-close"]) {
     assert.ok(dock.includes(`data-anchor="${anchor}"`), anchor);
   }
-  // La puerta y el Entendido final marcan visto; la ✕ no toca la marca.
+  // La puerta y el Entendido final marcan visto; desde la 1.3.545 la ✕
+  // también marca (fallo de Oscar: la serie no insiste).
   assert.match(dock, /localStorage\.setItem\("faro-news-seen", news\.current\)/);
   assert.match(dock, /goTopic\(doorTopic\.id, doorGo, "news"\)/);
 });
