@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.560",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "El «¿cómo voy?», en todas sus formas", en: "The \"how am I doing?\", in all its forms" },
+    points: {
+      es: [
+        "El Asesor ahora oye la lectura del mes como la preguntas: «¿cómo voy?», «¿cómo pinta este mes?», «¿cómo va mi plata?», «¿cómo están mis finanzas?» — y contesta con el titular honesto de tu mes y tu queda.",
+        "La lectura sigue siendo la última en hablar: si nombras algo concreto (tus ahorros, un gasto, una llegada a fin de mes), contesta esa familia y no el «¿cómo voy?».",
+        "Y el «¿cómo voy a pagar la renta?» ya no recibe el titular: eso pregunta por el medio de un pago futuro, no por cómo vas, y se queda en silencio honesto.",
+      ],
+      en: [
+        "The Advisor now hears the month's reading however you ask it: \"how am I doing?\", \"how's this month looking?\", \"how's my money doing?\", \"how are my finances?\" — and answers with your month's honest headline and your left.",
+        "The reading still speaks last: name anything concrete (your savings, a spend, getting to the end of the month) and that family answers instead of the \"how am I doing?\".",
+        "And \"how am I going to pay the rent?\" no longer gets the headline: that asks about the means of a future payment, not how you're doing, and it stays honestly silent.",
+      ],
+    },
+  },
+  {
     version: "1.3.559",
     date: "2026-12-03",
     level: "grande",

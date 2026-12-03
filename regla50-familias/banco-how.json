@@ -1,0 +1,537 @@
+[
+ {
+  "id": "HW-01",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo voy?",
+  "en": "How am I doing?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "La canónica del registro, la más desnuda de todas. El titular de la Lectura con su queda: los gastos de cada mes caben, ya apartaste $100.00 y aún te quedan $530.01."
+  }
+ },
+ {
+  "id": "HW-02",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo estoy?",
+  "en": "How am I?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "El estar a secas, sin objeto: la lectura del mes. El titular de la Lectura con su queda: los gastos de cada mes caben, ya apartaste $100.00 y aún te quedan $530.01."
+  }
+ },
+ {
+  "id": "HW-03",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Qué tal voy?",
+  "en": "How am I doing this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "El «qué tal» con el voy. El titular de la Lectura con su queda: los gastos de cada mes caben, ya apartaste $100.00 y aún te quedan $530.01."
+  }
+ },
+ {
+  "id": "HW-04",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo anda mi mes?",
+  "en": "How are my finances?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "El andar del mes y las finanzas en inglés. El titular de la Lectura con su queda: los gastos de cada mes caben, ya apartaste $100.00 y aún te quedan $530.01."
+  }
+ },
+ {
+  "id": "HW-05",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo voy este mes?",
+  "en": "How am I doing so far?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "El mes nombrado sin objeto concreto. El titular de la Lectura con su queda: los gastos de cada mes caben, ya apartaste $100.00 y aún te quedan $530.01."
+  }
+ },
+ {
+  "id": "HW-06",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo voy con mi dinero?",
+  "en": "How am I doing with my money?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "El dinero en general no es un objeto: sigue siendo la lectura. El titular de la Lectura con su queda: los gastos de cada mes caben, ya apartaste $100.00 y aún te quedan $530.01."
+  }
+ },
+ {
+  "id": "HW-07",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo estoy de dinero?",
+  "en": "How am I doing money-wise?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "El «de dinero» no nombra una cuenta ni un bolsillo. El titular de la Lectura con su queda: los gastos de cada mes caben, ya apartaste $100.00 y aún te quedan $530.01."
+  }
+ },
+ {
+  "id": "HW-08",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo va mi dinero?",
+  "en": "How's my money?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "El dinero como tema entero. El titular de la Lectura con su queda: los gastos de cada mes caben, ya apartaste $100.00 y aún te quedan $530.01."
+  }
+ },
+ {
+  "id": "HW-09",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo están mis finanzas?",
+  "en": "How are my finances?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "Las finanzas en los dos idiomas. El titular de la Lectura con su queda: los gastos de cada mes caben, ya apartaste $100.00 y aún te quedan $530.01."
+  }
+ },
+ {
+  "id": "HW-10",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo va mi plata?",
+  "en": "How's my money doing?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "La plata, la palabra coloquial del dinero. El titular de la Lectura con su queda: los gastos de cada mes caben, ya apartaste $100.00 y aún te quedan $530.01."
+  }
+ },
+ {
+  "id": "HW-11",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo pinta este mes?",
+  "en": "How's this month looking?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "El «pinta» coloquial del mes. El titular de la Lectura con su queda: los gastos de cada mes caben, ya apartaste $100.00 y aún te quedan $530.01."
+  }
+ },
+ {
+  "id": "HW-12",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Qué tal mi mes?",
+  "en": "How's my month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "El «qué tal» con el mes. El titular de la Lectura con su queda: los gastos de cada mes caben, ya apartaste $100.00 y aún te quedan $530.01."
+  }
+ },
+ {
+  "id": "HW-13",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo ando?",
+  "en": "How am I doing?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "El andar a secas. El titular de la Lectura con su queda: los gastos de cada mes caben, ya apartaste $100.00 y aún te quedan $530.01."
+  }
+ },
+ {
+  "id": "HW-14",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo estoy financieramente?",
+  "en": "How do I stand financially?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "El registro técnico de la misma lectura. El titular de la Lectura con su queda: los gastos de cada mes caben, ya apartaste $100.00 y aún te quedan $530.01."
+  }
+ },
+ {
+  "id": "HW-15",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo va mi mes?",
+  "en": "How's my month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": {
+    "es": [
+     "$869.99"
+    ],
+    "en": [
+     "$530.01"
+    ]
+   },
+   "sustancia": "Las dos síntesis conviven bajo la misma etiqueta: en español contesta la comparación al día (llevas $869.99 contra $250.00 del mes pasado) y en inglés el titular; las dos son la lectura honesta del mes."
+  }
+ },
+ {
+  "id": "HW-16",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo va el mes?",
+  "en": "How is the month going?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": {
+    "es": [
+     "$869.99"
+    ],
+    "en": [
+     "$530.01"
+    ]
+   },
+   "sustancia": "La misma convivencia: español compara al día ($869.99) e inglés da el titular ($530.01)."
+  }
+ },
+ {
+  "id": "HW-17",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Qué tal el mes?",
+  "en": "How's the month looking?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": {
+    "es": [
+     "$530.01"
+    ],
+    "en": [
+     "$869.99"
+    ]
+   },
+   "sustancia": "La convivencia al revés: español da el titular ($530.01) e inglés compara al día ($869.99)."
+  }
+ },
+ {
+  "id": "HW-18",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo va mi mes hasta ahora?",
+  "en": "How's my month so far?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": {
+    "es": [
+     "$869.99"
+    ],
+    "en": [
+     "$530.01"
+    ]
+   },
+   "sustancia": "El «hasta ahora» llama en español a la comparación al día ($869.99); en inglés, el titular ($530.01)."
+  }
+ },
+ {
+  "id": "HW-19",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cuánto me queda?",
+  "en": "How much do I have left?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "total",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "La queda nombrada es left, no la lectura: su resta, no el titular — las dos salen con $530.01 y se distinguen por su forma."
+  }
+ },
+ {
+  "id": "HW-20",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cuánto me queda para fin de mes?",
+  "en": "How much do I have left until the end of the month?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "total",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "El cuánto con su fin de mes es la queda de left."
+  }
+ },
+ {
+  "id": "HW-21",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cuánto tengo ahorrado?",
+  "en": "How much do I have saved?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [
+    "$300.00"
+   ],
+   "sustancia": "El objeto nombrado (ahorros) le gana a la lectura: el stock, $300.00."
+  }
+ },
+ {
+  "id": "HW-22",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo voy en ahorros?",
+  "en": "How am I doing on savings?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [
+    "$300.00"
+   ],
+   "sustancia": "Hasta con el «cómo voy» delante, el objeto manda: ahorros contesta su stock."
+  }
+ },
+ {
+  "id": "HW-23",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Puedo gastar $100?",
+  "en": "Can I spend $100?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "factibilidad",
+   "cifras": [
+    "$430.01"
+   ],
+   "sustancia": "El chequeo de un gasto es spend: quedan $430.01 tras él."
+  }
+ },
+ {
+  "id": "HW-24",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cuánto gasté en el súper?",
+  "en": "How much did I spend at the supermarket?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "historia",
+   "cifras": [
+    "$250.00"
+   ],
+   "sustancia": "El gasto nombrado es historia: el súper de este mes, $250.00."
+  }
+ },
+ {
+  "id": "HW-25",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo llego a fin de mes?",
+  "en": "How do I get to the end of the month?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "proyeccion",
+   "cifras": [],
+   "sustancia": "La llegada es reach: camina el saldo día a día, y en este libro declara que falta una cuenta con su saldo anotado."
+  }
+ },
+ {
+  "id": "HW-26",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cuánto puedo gastar hoy?",
+  "en": "How much can I spend today?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "promedio",
+   "cifras": [
+    "$53.00"
+   ],
+   "sustancia": "El gasto de hoy es la vara del ritmo: $53.00."
+  }
+ },
+ {
+  "id": "HW-27",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo terminaré el mes?",
+  "en": "How will I end the month?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "sintesis",
+   "cifras": [
+    "$1,225.90"
+   ],
+   "sustancia": "La otra síntesis bajo la misma etiqueta: el cierre proyectado del gasto ($1,225.90 al ritmo de hoy), no el titular de la Lectura."
+  }
+ },
+ {
+  "id": "HW-28",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo va mi hermano?",
+  "en": "How is my brother doing?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "how",
+   "cifras": [],
+   "sustancia": "El «cómo va» de otra persona no es la lectura de tu mes: su estado no vive en el libro.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "HW-29",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo va el clima?",
+  "en": "How's the weather?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "how",
+   "cifras": [],
+   "sustancia": "El clima no es cosa de este libro.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "HW-30",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo voy a pagar la renta?",
+  "en": "How am I going to pay the rent?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "how",
+   "cifras": [],
+   "sustancia": "El «cómo voy a + infinitivo» pregunta por el medio de un pago futuro, no por la lectura: la construcción veta el titular.",
+   "razon": "otra-familia"
+  }
+ },
+ {
+  "id": "HW-31",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo vamos?",
+  "en": "How are we doing?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "how",
+   "cifras": [],
+   "sustancia": "El plural no corre: el libro es de una persona y su lectura también.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "HW-32",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo va todo?",
+  "en": "How's everything?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "how",
+   "cifras": [],
+   "sustancia": "El «todo» sin objeto ni mes no alcanza a nombrar la lectura: queda corto y calla.",
+   "razon": "aclaracion"
+  }
+ },
+ {
+  "id": "HW-33",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo gasté tanto?",
+  "en": "How did I spend so much?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "how",
+   "cifras": [],
+   "sustancia": "La pregunta por el cómo del gasto pasado pide el detalle de historia, no el titular: calla en vez de dar la lectura por respuesta.",
+   "razon": "otra-familia"
+  }
+ },
+ {
+  "id": "HW-34",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo se hace una transferencia?",
+  "en": "How do I make a transfer?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "how",
+   "cifras": [],
+   "sustancia": "El procedimiento paso a paso no se contesta con la lectura del mes.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "HW-35",
+  "familia": "how",
+  "clase": "construccion",
+  "es": "¿Cómo va la tarjeta Visa?",
+  "en": "How's the Visa card doing?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "how",
+   "cifras": [],
+   "sustancia": "El estado de una tarjeta que el libro no tiene no se lee con el titular del mes.",
+   "razon": "otra-familia"
+  }
+ }
+]

@@ -175,11 +175,17 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
     patterns: [
       /como voy/,
       /como va (el|mi|este) mes/,
+      /como pinta (el|mi|este) mes/,
+      /como va mi (dinero|plata)/,
+      /como estan mis finanzas/,
       /como estoy/,
+      /como ando\b/,
       /como anda (el|mi) mes/,
       /que tal (voy|el mes|mi mes)/,
       /how am i( doing)?/,
-      /how('s| is) (the|my) month/,
+      /how do i stand\b/,
+      /how('s| is) (the|my|this) month/,
+      /how('s| is) my money/,
       /how are (my|the) finances/,
     ],
   },
@@ -227,6 +233,14 @@ export function parseQuestion(raw: string, ctx: ParseCtx): ParsedQuestion | null
   // mes. La forma con horizonte futuro no es el chequeo: no se
   // clasifica y la cascada sigue (a su silencio honesto).
   if (intent === "spend" && /(mes que viene|proximo mes|mes siguiente|next month)/.test(folded)) return null;
+  // REGLA DE 50 DE HOW (2026-12-03): el «cómo voy a + infinitivo»
+  // no es el «¿cómo voy?» — «¿cómo voy a pagar la renta?» y su
+  // gemelo «how am I going to pay the rent?» preguntan por el
+  // medio de un pago futuro, y el patrón desnudo «como voy» /
+  // «how am i» los servía con el titular del mes. La
+  // construcción de futuro con su infinitivo veta el intento;
+  // el «¿cómo voy?» a secas sigue en casa.
+  if (intent === "how" && (/(como voy a \w+(ar|er|ir)\b)/.test(folded) || /how am i going to/.test(folded))) return null;
   // REGLA DE 50 DE LEFT (2026-12-03): el mismo veto para la
   // queda — «¿cuánto me quedará el mes que viene?» recibía la
   // queda de ESTE mes como si fuera la del siguiente, que no
