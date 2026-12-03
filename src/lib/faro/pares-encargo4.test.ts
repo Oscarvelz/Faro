@@ -180,6 +180,27 @@ import type { LedgerState, Line } from "./types.ts";
  * tocar», el «free money» del léxico) no movió ninguna otra
  * frase de las 1.882.
  *
+ * LA ENMIENDA DE HIPOTÉTICO (Regla de 50, 2026-12-03): la
+ * foto se movió a bien 1.071 · mal 216 · sin 595. Tres
+ * frases se movieron y las tres salen de UNA sola pieza —
+ * la mirada hacia adelante de verbAmounts (el verbo puede
+ * gobernar su monto desde después), probado por bisección:
+ * el clon de la 563 con solo esa pieza reproduce la foto
+ * entera y la lista de caídas exacta. (1) La de proyección
+ * en inglés («How much does the $20 every Friday set aside
+ * yield by November?») pasó del silencio al bien: el «set
+ * aside» firma su monto cruzando la cadencia. (2) La de
+ * falta («Un apartamento de un cuarto en Miami, ¿en cuánto
+ * se alquila?») pasó de mal a silencio: la capacidad le
+ * inventaba una respuesta con cifras del libro y el dato
+ * no vive en ningún libro — el silencio le gana al número
+ * inventado; falta queda 140 · 14 · 41. (3) La de la meta
+ * («¿Completo $760 en agosto ahorrando?») NO se mueve en
+ * el resultado final: la primera versión de la mirada la
+ * robaba para la proyección, y la parada en el horizonte
+ * («en agosto») la devolvió a su silencio — meta queda
+ * exacta, y la parada es parte de la pieza asentada.
+ *
  * LO QUE ESTA CERCA ES: material de diseño, como los bancos 1
  * y 2 — vigila regresiones; la generalización la mide el examen
  * de decisión ciego, una sola corrida. */
@@ -269,18 +290,18 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
     assert.equal(total.bien + total.mal + total.sin, 1882);
   });
   it("el total queda donde la adjudicación lo dejó: bien 1.038 · mal 234 · sin 610", () => {
-    assert.deepEqual(total, { bien: 1070, mal: 217, sin: 595 });
+    assert.deepEqual(total, { bien: 1071, mal: 216, sin: 595 });
   });
   it("meta verdadera: bien 433 · mal 71 · sin 242 de 746", () => {
     assert.deepEqual(suma(["meta"], "verdadera"), { bien: 449, mal: 64, sin: 233 });
   });
   it("falta verdadera: bien 140 · mal 15 · sin 40 de 195", () => {
-    assert.deepEqual(porLado.get("falta · verdadera"), { bien: 140, mal: 15, sin: 40 });
+    assert.deepEqual(porLado.get("falta · verdadera"), { bien: 140, mal: 14, sin: 41 });
   });
   it("las vecinas se conservan contra la foto de antes", () => {
     assert.deepEqual(porLado.get("ahorros · vecina"), { bien: 144, mal: 13, sin: 37 });
     assert.deepEqual(porLado.get("factibilidad · vecina"), { bien: 70, mal: 22, sin: 106 });
-    assert.deepEqual(porLado.get("proyeccion · vecina"), { bien: 107, mal: 27, sin: 44 });
+    assert.deepEqual(porLado.get("proyeccion · vecina"), { bien: 108, mal: 27, sin: 43 });
     assert.deepEqual(porLado.get("respaldo · vecina"), { bien: 83, mal: 33, sin: 60 });
     assert.deepEqual(porLado.get("historia · vecina"), { bien: 77, mal: 43, sin: 75 });
   });

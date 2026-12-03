@@ -5598,16 +5598,27 @@ function verbClassAt(toks: string[], i: number): { sign: 1 | -1 | 0; verb: strin
   if (!t) return null;
   const prev = toks[i - 1] ?? "";
   const next = toks[i + 1] ?? "";
-  if (/^pag/.test(t)) {
+  if (/^(pag|regal)/.test(t)) {
     if (prev === "me") return { sign: 1, verb: t };
     if (/^(pagan|pagaran|pagaron)$/.test(t)) return null;
     return { sign: -1, verb: t };
   }
+  // REGLA DE 50 DE HIPOTÉTICO (2026-12-03): «me regalaran
+  // $300» quedaba sin signo y el camino viejo lo restaba
+  // como gasto — regalar con «me» delante es entrada; sin
+  // él, es salida, como el pagar de arriba. Y el «gave /
+  // given / gifted» inglés con «me» al lado entra igual.
+  if (/^(gave|given|gifted)$/.test(t)) return (prev === "me" || next === "me") ? { sign: 1, verb: t } : { sign: -1, verb: t };
   if (/^(envi|mand)/.test(t)) {
     if (prev === "me") return { sign: 1, verb: t };
     return { sign: -1, verb: t };
   }
   if (/^(pay|paid|pays)$/.test(t)) return next === "me" ? { sign: 1, verb: t } : { sign: -1, verb: t };
+  // REGLA DE 50 DE HIPOTÉTICO (2026-12-03): «got paid» es
+  // entrada aunque el «paid» venga pegado al monto, y
+  // «came in/into» es el entrar inglés sin firmar.
+  if (t === "paid" && prev === "got") return { sign: 1, verb: t };
+  if (t === "came" && (next === "in" || next === "into")) return { sign: 1, verb: t };
   if (/^(get|got)$/.test(t)) return { sign: 1, verb: t };
   if (/^entr/.test(t)) return { sign: 1, verb: t };
   if (t === "ingreso" || t === "ingresos") return { sign: 1, verb: t };
@@ -5718,6 +5729,22 @@ function verbAmounts(raw: string, def?: Currency): { list: VerbAmount[]; toks: s
         if ((t === "ingreso" || t === "ingresos") && toks[i - 1] === "de") found = { sign: 1, verb: "de ingreso" };
         else if ((t === "ahorro" || t === "ahorros" || t === "savings") && (toks[i - 1] === "de" || toks[i - 1] === "a" || toks[i - 2] === "a")) found = { sign: 0, verb: "a ahorros" };
         else if (t === "gasto" && toks[i - 1] === "de") found = { sign: -1, verb: "de gasto" };
+      }
+    }
+    // REGLA DE 50 DE HIPOTÉTICO (2026-12-03): el verbo puede
+    // venir DESPUÉS del monto y gobernarlo igual («$200 came
+    // into my account»; «the $20 every Friday set aside» —
+    // la cadencia en el medio no rompe el gobierno). La
+    // mirada se detiene en un horizonte: «$760 en agosto
+    // ahorrando» — ahí el verbo es el modo de llegar, no el
+    // dueño del monto, y firmarlo robaba la frase de la
+    // meta para la proyección (medido en el encargo 4).
+    if (!found) {
+      const MESES = /^(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)$/;
+      for (let j = sp.end; j <= Math.min(toks.length - 1, sp.end + 4) && !found; j++) {
+        if (MESES.test(toks[j])) break;
+        const vc = verbClassAt(toks, j);
+        if (vc) found = vc;
       }
     }
     return { a: { minor: sp.minor, currency: sp.currency, label: sp.label }, sign: found?.sign ?? null, verb: found?.verb ?? "", start: sp.start, end: sp.end };
@@ -6491,6 +6518,16 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
    * firma y la lista a la vista, cede al reparto. */
   if (/(a cuanto salimos|a cuanto quedamos|cuanto pone cada|pone cada uno|le toca a cada|cuanto le toca a)/.test(folded)
     && /(entre|somos|eramos|vamos)\s+\S+(,|\s+y\s+)/.test(raw)) return null;
+  /* REGLA DE 50 DE HIPOTÉTICO (2026-12-03): el movimiento de
+   * OTRA persona no camina sobre mi queda — «¿si mi hermano
+   * gasta $100, cuánto me queda?» restaba su gasto de mi
+   * mes. Si el verbo del movimiento lo gobierna un tercero
+   * (un pariente nombrado o he/she/they), la premisa no es
+   * mía y esta puerta no la camina. El regalo HACIA mí no
+   * se toca: «mi hermano me regala» no trae verbo de salida
+   * tras el nombre. */
+  if (/(hermano|hermana|madre|padre|mama|papa|hijo|hija|esposo|esposa|marido|amigo|amiga|brother|sister|mother|father|mom|dad|son|daughter|husband|wife|friend)\b[^?]{0,20}\b(gasta|gastara|gastaria|gasto|compra|comprara|paga|pagara|spends|spent|buys|bought|pays|paid)\b/.test(folded)
+    || /\b(he|she|they)\s+(spends|spent|buys|bought|pays|paid)\b/.test(folded)) return null;
   const amounts = amountsIn(raw, c.display);
   // OLA 58/59: el lector con verbo certifica montos que amountsIn
   // no certifica («ahorro doscientos» a secas) — sin ninguno de
@@ -6551,7 +6588,14 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
     const toks = verbAll.toks;
     const tenerIdx = toks.findIndex((t) => /^(tengo|tuviera|tuviese|tendria|have|had)$/.test(t));
     if (tenerIdx < 0) return null;
-    const va = verbAll.list.find((v) => v.start > tenerIdx && !toks.slice(tenerIdx + 1, v.start).some((t) => /^(gast\w*|spend|spent|compr\w*|buy|bought)$/.test(t)));
+    const va = verbAll.list.find((v) => v.start > tenerIdx && !toks.slice(tenerIdx + 1, v.start).some((t) => /^(gast\w*|spend|spent|compr\w*|buy|bought)$/.test(t))
+      // REGLA DE 50 DE HIPOTÉTICO (2026-12-03): la cifra de
+      // un plazo no es la premisa de tener — «how much
+      // would I have in my emergency fund in 6 months…?»
+      // tomaba el 6 de los meses como «lo que dices tener»
+      // ($6.00) y caminaba la queda sobre eso (medido en
+      // la regresión: PR-06 de proyección caía aquí).
+      && !/^(meses|mes|anos|ano|semanas|semana|dias|dia|months|month|years|year|weeks|week|days|day)$/.test(toks[v.end] ?? ""));
     if (!va) return null;
     const named = /(tengo|tuviera|tuviese|tendria|have|had).{0,30}\b(en|de|in)\s+(mi\s+|mis\s+|el\s+|la\s+|los\s+|las\s+|my\s+|the\s+)?(cuenta|paypal|banco|tarjeta|ahorros?|account|bank|savings)\b/.test(folded);
     return { va, named };
@@ -6717,7 +6761,7 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
   // «sube X» trae el delta (el signo lo pone el verbo).
   {
     const filter = filterOf(c, folded);
-    const verb = /(sube|subiera|subiese|baja|bajara|bajase|aumenta|aumentara|cuesta|cueste|costara|valiera|fuera|seria|bajaria|subiria)/.test(folded);
+    const verb = /(sube|subiera|subiese|baja|bajara|bajase|aumenta|aumentara|cuesta|cueste|costara|valiera|fuera|seria|bajaria|subiria|goes up|go up|goes down|go down|rises|rise|drops|drop|increases|increase|costs|cost)/.test(folded); // REGLA DE 50 DE HIPOTÉTICO (2026-12-03): los verbos de cambio en inglés (goes up, drops, costs) — la rama solo oía el español y «what if the internet goes up to $60?» callaba.
     if (amounts.length >= 1 && filter && verb && /\bsi\b|\bif\b/.test(folded)) {
       const monthLines = (c.state.months[c.key]?.lines ?? []).filter((l) => l.active && isOut(l) && roleOf(c.state, l.categoryId) !== "savings");
       const named = monthLines.filter((l) => filter(l));
@@ -6731,7 +6775,7 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
         // $550» costando $1,000 (la caza del centro lo cazó: la forma
         // del centro trae el signo, la de la Ola 24 no lo traía).
         const absolute = /(a|hasta|en|to)\s*\$?\s*$/.test(folded.slice(0, folded.search(/\d/))) || /(cuesta|cueste|costara|valiera|fuera|seria)/.test(folded);
-        const newV = absolute ? amt : /(baja|bajara|bajase|bajaria)/.test(folded) ? oldV - amt : oldV + amt;
+        const newV = absolute ? amt : /(baja|bajara|bajase|bajaria|drops|drop|goes down|go down)/.test(folded) ? oldV - amt : oldV + amt;
         const spendNow = monthLines.reduce((a, l) => a + view(c, l), 0);
         const spendNew = spendNow - oldV + newV;
         const diff = newV - oldV;
@@ -6966,7 +7010,7 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
           };
         }
       }
-      const asksLeft = /(cuanto[^?]{0,24}(quedaria|queda|quedaba|tendria)|how much would i (have|be) left|how much would be left)/.test(folded);
+      const asksLeft = /(cuanto[^?]{0,24}(quedaria|queda|quedaba|tendria)|how much would i (have|be) left|how much would be left|how much would i have\b)/.test(folded);
       if (asksLeft) {
         const onAccount58 = /cuenta|account/.test(folded);
         const hosts58 = hostAccounts(c.state, c.key, stock58).filter((h) => h.minor > 0);
@@ -7061,9 +7105,17 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
   // solo con la premisa del «if» a la vista, para no robar el resto
   // ya hecho de historia.
   const wantsLeft = /(cuanto[^?]{0,24}(quedaria|queda|quedaba|tendria)|how much would i (have|be) left|how much would be left|how much will i have left)/.test(folded)
-    || (/\bif\b/.test(folded) && /how much (?:[a-z]+ ){0,3}(do i have|is) left|what'?s (left|remaining)/.test(folded));
+    || (/\bif\b/.test(folded) && /how much (?:[a-z]+ ){0,3}(do i have|is) left|what'?s (left|remaining)/.test(folded))
+    // REGLA DE 50 DE HIPOTÉTICO (2026-12-03): el «how much
+    // would I have» a secas entra SOLO con un monto traído
+    // a la vista — sin monto no hay escenario que caminar
+    // y la frase es de la proyección («…en mi fondo de
+    // emergencia en 6 meses si sigo así?»), que esta puerta
+    // le robaba con la queda a secas (medido en la
+    // regresión acumulada: PR-06 caía a hipotético).
+    || (amounts.length >= 1 && /how much would i have\b/.test(folded));
   if (!wantsLeft) return null;
-  const incomeSide = /(regalaron|me (dio|dan|dieron)|recibo|recibiera|aumento|me pagaran|gift|gave me|raise|i (got|receive))/.test(folded) && !/(gasto|pago|pague|compro|cuesta)/.test(folded);
+  const incomeSide = /(regalaron|regalaran|me (dio|dan|dieron)|recibo|recibiera|aumento|me pagaran|gift|gave me|given me|raise|i (got|receive))/.test(folded) && !/(gasto|pago|pague|compro|cuesta)/.test(folded);
   const onAccount = /cuenta|account/.test(folded);
   const stock = savingsStock(c.state, c.key);
   const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
@@ -7071,8 +7123,24 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
   // movimientos son los montos que quedan sin ella, y si la
   // premisa llegó hasta aquí (sin cuenta nombrada que su rama
   // tomara), la base es su cifra y no la del libro.
-  const sumMov = premise72 ? sum - disp(premise72.va.a) : sum;
-  const amountsMov = premise72 ? amounts.filter((a, i) => amounts.findIndex((x) => x.minor === premise72.va.a.minor && x.currency === premise72.va.a.currency) !== i) : amounts;
+  const TIME_AFTER = /^(meses|mes|anos|ano|semanas|semana|dias|dia|months|month|years|year|weeks|week|days|day)$/;
+  const timeSpans = verbAll.list.filter((v) => TIME_AFTER.test(verbAll.toks[v.end] ?? ""));
+  const timeSum = timeSpans.reduce((a, v) => a + disp(v.a), 0);
+  const sumMov = (premise72 ? sum - disp(premise72.va.a) : sum) - timeSum;
+  const amountsMov0 = premise72 ? amounts.filter((a, i) => amounts.findIndex((x) => x.minor === premise72.va.a.minor && x.currency === premise72.va.a.currency) !== i) : amounts;
+  // REGLA DE 50 DE HIPOTÉTICO (2026-12-03): la cifra de un
+  // plazo no es un movimiento — «…en 6 meses si sigo así»
+  // caminaba como un gasto de $6.00 contra la queda. Un
+  // monto cuyo tramo lo sigue una palabra de tiempo cuenta
+  // tiempo, no dinero, y sale de los movimientos (el mismo
+  // corte que la premisa de tener recibió arriba).
+  const timeCounts = [...timeSpans];
+  const amountsMov = amountsMov0.filter((a) => {
+    const ix = timeCounts.findIndex((v) => v.a.minor === a.minor && v.a.currency === a.currency);
+    if (ix < 0) return true;
+    timeCounts.splice(ix, 1);
+    return false;
+  });
   const premiseBaseOld = premise72 && !pinId ? disp(premise72.va.a) : null;
   // EL CONTEXTO (ola 6, idea de Oscar 2026-11-21): «en mi cuenta» con
   // VARIAS cuentas no se responde sumando todas — el Asesor REACCIONA:
@@ -7121,6 +7189,11 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
       };
     }
   }
+  // REGLA DE 50 DE HIPOTÉTICO (2026-12-03): sin movimientos
+  // y sin premisa no hay escenario — la caminata no
+  // responde la queda a secas disfrazada de «si» (la frase
+  // de la proyección con su plazo era el espécimen).
+  if (!amountsMov.length && premiseBaseOld === null) return null;
   // EL RESTO PEDIDO «PARA GUSTOS» (banco de gustos, 2026-12-02): si
   // el resto que la pregunta pide es el de gustos, la base no es la
   // queda del mes — es la capacidad de gustos cruzada, la misma
@@ -10919,6 +10992,15 @@ function figuradaAnswer(c: Ctx, folded: string): BankResult | null {
 }
 
 function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
+  // REGLA DE 50 DE HIPOTÉTICO (2026-12-03): la condición con
+  // su pregunta de cuánto quedaría es del hipotético, no de
+  // la capacidad — esta puerta corre antes (asiento 0-) y en
+  // inglés se llevaba «if I spend $100, how much would I
+  // have left?» caminando el mes como alcance, cuando la
+  // pregunta trae su escenario y pide la queda del
+  // escenario. La capacidad conserva su pregunta propia
+  // (¿puedo?, ¿llego a fin de mes?) aunque traiga el «si».
+  if (/^(si|if)\b/.test(folded) && /(cuanto[^?]{0,24}(quedaria|queda|quedaba|tendria)|how much would i (have|be) left|how much would be left|how much would i have\b)/.test(folded)) return null;
   // LOS GUSTOS (banco de gustos de la Regla de 50, 2026-12-02): la
   // pregunta que nombra el gusto como su objeto (en gustos, un antojo
   // de $X, un capricho, a treat) es de su familia aunque traiga monto
@@ -10953,7 +11035,7 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   // sensibilidad es el CAMBIO (sube/baja/aumenta) — «cuesta» a secas
   // ya no cede aquí, porque la premisa de costo («la cena me cuesta
   // 200») es de ESTA puerta (la voz costMine, más abajo).
-  if (/(sube|baja|aumenta)/.test(folded)) {
+  if (/(sube|baja|aumenta|goes up|go up|goes down|go down|drops|increases|costs)/.test(folded)) {
     const filter = filterOf(c, folded);
     if (filter && (c.state.months[c.key]?.lines ?? []).some((l) => l.active && isOut(l) && filter(l))) return null;
   }
@@ -17811,7 +17893,7 @@ function answerSingle(
   // «need to save» (meta) y «split» (reparto). Cada familia se
   // sigue juzgando a sí misma ahí dentro: la puerta ancha no roba,
   // porque quien no es de la casa devuelve null y la cascada sigue.
-  if (/\bsi\b|if i|divid|repart|parti|parten|partes|la parte de|recibe|reciben|cada quien|a cuanto salimos|a cuanto quedamos|cuanto salimos|cuanto quedamos|cuanto pone cada|cuanto x cabeza|cuanto por cabeza|sumame|sumamelo|suma lo que|pusimos|dieron|pusieron|por ciento|porcentaje|percent|%|cuanto es|cuanto son|cuanto seria|convert|conviert|how much is|how many months|runway|what day|what date|split|need to save|cuantos dias|en cuantos|que dia|que fecha|a la semana|al mes|dejo|dejara|colchon|respaldo|cuantos meses|cuanto.*ahorrar|tardaria|juntar|a como esta|tipo de cambio|me entraron|me depositaron|eramos|la cuenta fue|cuanto.{0,12}toca|aguanto|sin ingresos|sin trabajo|pierdo mi|me despiden|how long|without income|lose my job|no me entra|no entra|me bajan|bajan el sueldo|salary (drops|cut)|pay cut|doesn|come in|no vendo|vendo|how much|how many|\bplus\b|\+|\bmas\b|\btengo\b[^?]{0,50}\b(gasto|gastaria|gastara|gastare|compr|pago|pague|spend|spent)\b|\btuviera\b|\btuviese\b|\b\d+\s+(por|x|entre|menos|times|minus)\s+\d+\b|\b(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(por|entre|times|minus)\s+(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|what is|what's|what s\b|\b(half|double|triple|third|quarter|quarters)\s+of\b|divided by|square root|raiz cuadrada|cuadrado|squared|promedio de|average of|\d\s*[-×÷*/]\s*\d|hubiera|hubiese|habria|would|without|hadn/.test(folded)) {
+  if (/\bsi\b|what if|if i|divid|repart|parti|parten|partes|la parte de|recibe|reciben|cada quien|a cuanto salimos|a cuanto quedamos|cuanto salimos|cuanto quedamos|cuanto pone cada|cuanto x cabeza|cuanto por cabeza|sumame|sumamelo|suma lo que|pusimos|dieron|pusieron|por ciento|porcentaje|percent|%|cuanto es|cuanto son|cuanto seria|convert|conviert|how much is|how many months|runway|what day|what date|split|need to save|cuantos dias|en cuantos|que dia|que fecha|a la semana|al mes|dejo|dejara|colchon|respaldo|cuantos meses|cuanto.*ahorrar|tardaria|juntar|a como esta|tipo de cambio|me entraron|me depositaron|eramos|la cuenta fue|cuanto.{0,12}toca|aguanto|sin ingresos|sin trabajo|pierdo mi|me despiden|how long|without income|lose my job|no me entra|no entra|me bajan|bajan el sueldo|salary (is )?(drops|drop|cut|reduced|lowered)|pay cut|doesn|come in|no vendo|vendo|how much|how many|\bplus\b|\+|\bmas\b|\btengo\b[^?]{0,50}\b(gasto|gastaria|gastara|gastare|compr|pago|pague|spend|spent)\b|\btuviera\b|\btuviese\b|\b\d+\s+(por|x|entre|menos|times|minus)\s+\d+\b|\b(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(por|entre|times|minus)\s+(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|what is|what's|what s\b|\b(half|double|triple|third|quarter|quarters)\s+of\b|divided by|square root|raiz cuadrada|cuadrado|squared|promedio de|average of|\d\s*[-×÷*/]\s*\d|hubiera|hubiese|habria|would|without|hadn/.test(folded)) {
     const h = hipoteticoAnswer(c, folded, rawR, pin?.accountId);
     if (h) return h;
     // OLA 43: la sensibilidad del INGRESO — el hipotético solo

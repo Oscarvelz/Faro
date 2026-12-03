@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.564",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "El «si» camina con sus números", en: "The “if” walks with its numbers" },
+    points: {
+      es: [
+        "Pregunta «si gasto esto, ¿cuánto me queda?» y el Asesor camina tu escenario sobre tu queda o sobre el saldo de tu cuenta, con cada monto en su dirección: lo que entraría suma, lo que saldría resta y lo apartado se dice tuyo — nada se anota.",
+        "También camina el cambio de una línea («¿y si el internet sube a $60?»), la baja de tu sueldo en porcentaje o en monto nuevo, y el pago supuesto de tu tarjeta nombrada, siempre con el supuesto dicho.",
+        "Lo que no es tuyo no camina: el gasto de otra persona no se resta de tu mes, y la cifra de un plazo («en 6 meses») nunca se lee como dinero.",
+      ],
+      en: [
+        "Ask “if I spend this, how much would I have left?” and the Advisor walks your scenario over your month's left or your account balance, with every amount in its own direction: what would come in adds, what would go out subtracts, and what's set aside is said to stay yours — nothing is recorded.",
+        "It also walks one line changing (“what if the internet goes up to $60?”), your salary dropping by a percentage or to a new amount, and a supposed payment on your named card, always with the assumption stated.",
+        "What isn't yours doesn't walk: someone else's spending is never subtracted from your month, and a span's number (“in 6 months”) is never read as money.",
+      ],
+    },
+  },
+  {
     version: "1.3.563",
     date: "2026-12-03",
     level: "grande",
