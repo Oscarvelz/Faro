@@ -13347,6 +13347,14 @@ function seriesAnswer(c: Ctx, folded: string): BankResult | null {
  * «¿cuánto gano por día / por hora?»: el ingreso medido convertido a
  * días y horas, con el supuesto dicho (mes de 30 días, día de 8). */
 function precioTiempoAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
+  /* REGLA DE 50 DE PRECIO-TIEMPO (2026-12-03): el ritmo es
+   * del dueño del libro — «¿cuántos días de trabajo LE
+   * cuesta a mi esposa un teléfono de $200?» recibía mis
+   * días con su nombre puesto: lo que a ella le cuesta en
+   * SU trabajo no está en mi libro, y mi ritmo no se le
+   * presta. El tercero en parentesco saca la frase de la
+   * familia, como en las medidas y en el relato. */
+  if (/\b(mi|su) (hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b|my (brother|sister|husband|wife|son|daughter|partner|father|mother)('s)?\b/.test(folded)) return null;
   const inc = avgMonthlyWhere(c, (l) => l.kind.startsWith("income"));
   if (inc.avg <= 0) return null;
   const daily = Math.round(inc.avg / 30);
@@ -13360,11 +13368,27 @@ function precioTiempoAnswer(c: Ctx, folded: string, raw: string): BankResult | n
       source: ["libros.lineas", "asesor.lectura"], lines: 0,
     };
   }
-  if (/(cuantos dias|cuantas horas|dias de trabajo|horas de trabajo|days of work|hours of work|cuanto trabajo|how many (days|hours) of work)/.test(folded)) {
+  if (/(cuantos dias|cuantas horas|dias de trabajo|horas de trabajo|days of work|hours of work|cuanto trabajo|how much work|how many (days|hours) of work)/.test(folded)) {
     let amount: number | null = null;
-    const amounts = amountsIn(raw, c.display);
+    /* REGLA DE 50 DE PRECIO-TIEMPO (2026-12-03): el artículo
+     * no es un precio — «¿cuántos días de trabajo me cuesta
+     * un yate?» servía «eso cuesta $1.00: 0 días», porque el
+     * lector de montos en palabra certifica el «un» tras el
+     * verbo «cuesta». Un monto de exactamente $1 sin dígito
+     * y sin palabra de moneda en la frase es el artículo, no
+     * un precio traído: se deja caer aquí, en esta rama que
+     * lo gasta como precio de una cosa. */
+    const amounts = amountsIn(raw, c.display).filter((a) => a.minor !== 100 || /\d/.test(raw) || /(dolares|dollars|pesos|cordobas|usd|nio|\$)/i.test(raw));
     if (amounts.length) amount = Math.max(...amounts.map((a) => convertMinor(a.minor, a.currency, c.display, c.rateE4)));
     if (amount === null) {
+      /* REGLA DE 50 DE PRECIO-TIEMPO (2026-12-03): sin monto
+       * traído, el filtro no presta su promedio a la VIVIENDA:
+       * «¿cuántos días de trabajo me cuesta mi casa?» servía
+       * el promedio de la categoría casa — la renta de $450 —
+       * como si fuera el precio de la casa. La casa no tiene
+       * precio en el libro; su categoría guarda cuentas, no
+       * el valor de la vivienda. */
+      if (/\b(casa|house|apartamento|apartment)\b/.test(folded)) return null;
       const filter = filterOf(c, folded);
       if (filter) {
         const pool = allLines(c).filter((l) => isOut(l) && filter(l));
@@ -13374,9 +13398,17 @@ function precioTiempoAnswer(c: Ctx, folded: string, raw: string): BankResult | n
     if (amount === null || amount <= 0) return null;
     const inHours = /(horas|hours)/.test(folded);
     const units = inHours ? Math.round((amount / hourly) * 10) / 10 : Math.round((amount / daily) * 10) / 10;
+    /* REGLA DE 50 DE PRECIO-TIEMPO (2026-12-03): la unidad
+     * concuerda — «son 1 días de trabajo» (y «1 days») era
+     * la salida de esta rama para todo precio de un día
+     * justo: la cifra era cierta y la frase salía rota en
+     * los dos idiomas. */
+    const unitWord = inHours
+      ? (units === 1 ? L(c.lang, "hora", "hour") : L(c.lang, "horas", "hours"))
+      : (units === 1 ? L(c.lang, "día", "day") : L(c.lang, "días", "days"));
     return {
       kind: "answer", family: "precio-tiempo",
-      verdict: L(c.lang, `Eso cuesta ${c.money(amount)}: a tu ritmo de ingreso (${c.money(daily)} por día), son ${units} ${inHours ? "horas" : "días"} de trabajo.`, `That costs ${c.money(amount)}: at your income pace (${c.money(daily)} a day), that's ${units} ${inHours ? "hours" : "days"} of work.`),
+      verdict: L(c.lang, `Eso cuesta ${c.money(amount)}: a tu ritmo de ingreso (${c.money(daily)} por día), son ${units} ${unitWord} de trabajo.`, `That costs ${c.money(amount)}: at your income pace (${c.money(daily)} a day), that's ${units} ${unitWord} of work.`),
       pieces: [{ label: L(c.lang, "El precio", "The price"), minor: amount }, { label: inHours ? L(c.lang, "Horas de trabajo", "Hours of work") : L(c.lang, "Días de trabajo", "Days of work"), minor: Math.round(units) }],
       note: L(c.lang, "El supuesto, dicho: tu ingreso promedio medido, mes de 30 días y día de 8 horas. Es el precio en tu tiempo, no un consejo de compra.", "The assumption, stated: your measured average income, a 30-day month and an 8-hour day. It's the price in your time, not buying advice."),
       source: ["libros.lineas", "asesor.lectura"], lines: 0,

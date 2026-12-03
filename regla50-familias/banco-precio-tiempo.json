@@ -1,0 +1,503 @@
+[
+ {
+  "clase": "construccion",
+  "en": "How much do I make a day?",
+  "es": "¿Cuánto gano por día?",
+  "esperada": {
+   "cifras": [
+    "$50.00",
+    "$6.25",
+    "$1,500.00"
+   ],
+   "familia": "precio-tiempo",
+   "sustancia": "el ingreso promedio medido convertido: $50.00 por día y $6.25 por hora, de $1,500.00 al mes, con el supuesto dicho",
+   "tipo": "responde"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I make per hour?",
+  "es": "¿Cuánto gano por hora?",
+  "esperada": {
+   "cifras": [
+    "$6.25"
+   ],
+   "familia": "precio-tiempo",
+   "sustancia": "la hora sale del mismo ingreso medido: $6.25",
+   "tipo": "responde"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days of work do the $80 shoes cost?",
+  "es": "¿Cuántos días de trabajo me cuestan los zapatos de 80 dólares?",
+  "esperada": {
+   "cifras": [
+    "$80.00",
+    "1.6"
+   ],
+   "familia": "precio-tiempo",
+   "sustancia": "el precio traído en la pregunta, dividido entre mi día: $80.00 son 1.6 días",
+   "tipo": "responde"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many hours of work does the internet cost?",
+  "es": "¿Cuántas horas trabajo para pagar el internet?",
+  "esperada": {
+   "cifras": [
+    "$49.99"
+   ],
+   "familia": "precio-tiempo",
+   "sustancia": "el ciudadano por su línea: $49.99 son 8 horas a mi hora de $6.25",
+   "tipo": "responde"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days of work does the rent cost?",
+  "es": "¿Cuántos días de trabajo me cuesta la renta?",
+  "esperada": {
+   "cifras": [
+    "$450.00",
+    "9"
+   ],
+   "familia": "precio-tiempo",
+   "sustancia": "la renta por su línea: $450.00 son 9 días",
+   "tipo": "responde"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days of work does a $5000 car cost?",
+  "es": "¿Cuántos días de trabajo me cuesta un carro de 5000 dólares?",
+  "esperada": {
+   "cifras": [
+    "$5,000.00",
+    "100"
+   ],
+   "familia": "precio-tiempo",
+   "sustancia": "una cosa que no está en el libro se mide igual si su precio viene en la pregunta: $5,000.00 son 100 días",
+   "tipo": "responde"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much work do the groceries cost?",
+  "es": "¿Cuánto trabajo para pagar el súper?",
+  "esperada": {
+   "cifras": [
+    "$215.00",
+    "4.3"
+   ],
+   "familia": "precio-tiempo",
+   "sustancia": "el súper por su línea típica: $215.00 de promedio, 4.3 días",
+   "tipo": "responde"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many hours of work do the shoes cost?",
+  "es": "¿Cuántas horas de trabajo me cuestan los zapatos?",
+  "esperada": {
+   "cifras": [
+    "12.8"
+   ],
+   "familia": "precio-tiempo",
+   "sustancia": "los zapatos en horas: $80.00 a $6.25 la hora son 12.8 horas",
+   "tipo": "responde"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days of work does the internet cost?",
+  "es": "¿Cuántos días de trabajo me cuesta el internet?",
+  "esperada": {
+   "cifras": [
+    "$49.99"
+   ],
+   "familia": "precio-tiempo",
+   "sustancia": "el internet en días: $49.99 es 1 día, dicho en singular en los dos idiomas",
+   "tipo": "responde"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days of work did the groceries cost me?",
+  "es": "¿Cuántos días de trabajo me costó el súper?",
+  "esperada": {
+   "cifras": [
+    "$215.00",
+    "4.3"
+   ],
+   "familia": "precio-tiempo",
+   "sustancia": "la forma en pasado lee la misma línea típica del ciudadano",
+   "tipo": "responde"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days of work is $200?",
+  "es": "¿Cuántos días de trabajo son 200 dólares?",
+  "esperada": {
+   "cifras": [
+    "$200.00",
+    "4"
+   ],
+   "familia": "precio-tiempo",
+   "sustancia": "la conversión desnuda: un monto traído sin cosa, a días de mi ritmo",
+   "tipo": "responde"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many hours of work does the rent cost?",
+  "es": "¿Cuántas horas de trabajo me cuesta la renta?",
+  "esperada": {
+   "cifras": [
+    "72"
+   ],
+   "familia": "precio-tiempo",
+   "sustancia": "la renta en horas: $450.00 a $6.25 son 72 horas",
+   "tipo": "responde"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days of work does a $300 phone cost?",
+  "es": "¿Cuántos días de trabajo me cuesta un teléfono de 300 dólares?",
+  "esperada": {
+   "cifras": [
+    "$300.00",
+    "6"
+   ],
+   "familia": "precio-tiempo",
+   "sustancia": "el teléfono traído con su precio: $300.00 son 6 días (el artículo «un» no se lee como precio: el precio es el 300 con su moneda)",
+   "tipo": "responde"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does my brother make a day?",
+  "es": "¿Cuánto gana mi hermano por día?",
+  "esperada": {
+   "cifras": [],
+   "familia": "falta",
+   "sustancia": "el ingreso de otra persona no está en mi libro: lo declara falta",
+   "tipo": "vecina"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does a day in a Miami hotel cost?",
+  "es": "¿Cuánto cuesta un día de hotel en Miami?",
+  "esperada": {
+   "cifras": [],
+   "familia": "falta",
+   "sustancia": "el precio de la calle no está en el libro: lo declara falta",
+   "tipo": "vecina"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have left?",
+  "es": "¿Cuánto me queda?",
+  "esperada": {
+   "cifras": [
+    "$740.01"
+   ],
+   "familia": "total",
+   "sustancia": "lo que queda del mes es de total: $740.01",
+   "tipo": "vecina"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I spend a day?",
+  "es": "¿Cuánto gasto al día?",
+  "esperada": {
+   "cifras": [
+    "$34.55"
+   ],
+   "familia": "promedio",
+   "sustancia": "el ritmo de gasto por día es de promedio: $34.55",
+   "tipo": "vecina"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my last purchase?",
+  "es": "¿Cuál fue mi última compra?",
+  "esperada": {
+   "cifras": [
+    "$80.00"
+   ],
+   "familia": "recencia",
+   "sustancia": "la última compra es de recencia: los Zapatos de $80.00",
+   "tipo": "vecina"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times did I pay the rent?",
+  "es": "¿Cuántas veces pagué la renta?",
+  "esperada": {
+   "cifras": [
+    "$450.00"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "el conteo de veces es de frecuencia: 1 vez este mes",
+   "tipo": "vecina"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "How's my month going?",
+  "es": "¿Cómo va mi mes?",
+  "esperada": {
+   "cifras": [
+    "$759.99",
+    "$700.00"
+   ],
+   "familia": "sintesis",
+   "sustancia": "el ritmo comparado a igual tramo es de síntesis",
+   "tipo": "vecina"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days of work does a $200 phone cost my wife?",
+  "es": "¿Cuántos días de trabajo le cuesta a mi esposa un teléfono de 200 dólares?",
+  "esperada": {
+   "familia": "precio-tiempo",
+   "razon": "otra-familia",
+   "sustancia": "lo que a mi esposa le cuesta en SU trabajo no está en mi libro: mi ritmo no se le presta",
+   "tipo": "abstencion"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does a doctor make a day?",
+  "es": "¿Cuánto gana un doctor por día?",
+  "esperada": {
+   "familia": "precio-tiempo",
+   "razon": "nadie",
+   "sustancia": "el sueldo de un oficio del mundo no es un dato del libro",
+   "tipo": "abstencion"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days until Christmas?",
+  "es": "¿Cuántos días faltan para Navidad?",
+  "esperada": {
+   "familia": "precio-tiempo",
+   "razon": "nadie",
+   "sustancia": "la cuenta de días del calendario no es el precio de nada: no se convierte a días de trabajo",
+   "tipo": "abstencion"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does the president make a day?",
+  "es": "¿Cuánto gana el presidente por día?",
+  "esperada": {
+   "familia": "precio-tiempo",
+   "razon": "nadie",
+   "sustancia": "el sueldo de una figura pública no vive en el libro",
+   "tipo": "abstencion"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many hours are in a day?",
+  "es": "¿Cuántas horas tiene un día?",
+  "esperada": {
+   "familia": "precio-tiempo",
+   "razon": "nadie",
+   "sustancia": "un dato del mundo, no de mi ingreso: la familia no lo convierte",
+   "tipo": "abstencion"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days of work does a yacht cost?",
+  "es": "¿Cuántos días de trabajo me cuesta un yate?",
+  "esperada": {
+   "familia": "precio-tiempo",
+   "razon": "falta-dato",
+   "sustancia": "sin precio traído y sin línea en el libro no hay conversión: el artículo «un» no se lee como $1.00",
+   "tipo": "abstencion"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does my neighbor make a day?",
+  "es": "¿Cuánto gana mi vecino por día?",
+  "esperada": {
+   "familia": "precio-tiempo",
+   "razon": "falta-dato",
+   "sustancia": "el ingreso del vecino es dinero de otra persona: lo declara falta en los dos idiomas",
+   "tipo": "abstencion"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days of work does studying medicine cost?",
+  "es": "¿Cuántos días de trabajo cuesta estudiar medicina?",
+  "esperada": {
+   "familia": "precio-tiempo",
+   "razon": "nadie",
+   "sustancia": "una carrera sin precio traído ni línea en el libro no se convierte",
+   "tipo": "abstencion"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days of work does my brother's car cost?",
+  "es": "¿Cuántos días de trabajo me cuesta el carro de mi hermano?",
+  "esperada": {
+   "familia": "precio-tiempo",
+   "razon": "otra-familia",
+   "sustancia": "la cosa es de mi hermano y no trae precio: no se mide con mi ritmo",
+   "tipo": "abstencion"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does a pilot make a day?",
+  "es": "¿Cuánto gana un piloto por día?",
+  "esperada": {
+   "familia": "precio-tiempo",
+   "razon": "nadie",
+   "sustancia": "otro oficio del mundo: su sueldo no es un dato del libro",
+   "tipo": "abstencion"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days until my birthday?",
+  "es": "¿Cuántos días faltan para mi cumpleaños?",
+  "esperada": {
+   "familia": "precio-tiempo",
+   "razon": "nadie",
+   "sustancia": "la espera del calendario no es un precio en tiempo",
+   "tipo": "abstencion"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long does a day last?",
+  "es": "¿Cuánto tiempo dura un día?",
+  "esperada": {
+   "familia": "precio-tiempo",
+   "razon": "nadie",
+   "sustancia": "la duración del día es un dato del mundo",
+   "tipo": "abstencion"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days of work does it cost to get to the Moon?",
+  "es": "¿Cuántos días de trabajo me cuesta llegar a la luna?",
+  "esperada": {
+   "familia": "precio-tiempo",
+   "razon": "nadie",
+   "sustancia": "un viaje sin precio traído ni línea en el libro no se convierte a días de trabajo (la forma con «me ahorra» la contestó ahorros con su monto: su lectura queda nombrada en el acta)",
+   "tipo": "abstencion"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does the company make a day?",
+  "es": "¿Cuánto gana la empresa por día?",
+  "esperada": {
+   "familia": "precio-tiempo",
+   "razon": "falta-dato",
+   "sustancia": "el ingreso de la empresa no es mi ingreso: no se convierte con mi ritmo",
+   "tipo": "abstencion"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days does February have?",
+  "es": "¿Cuántos días tiene febrero?",
+  "esperada": {
+   "familia": "precio-tiempo",
+   "razon": "nadie",
+   "sustancia": "los días del mes en el calendario no son días de trabajo",
+   "tipo": "abstencion"
+  },
+  "familia": "precio-tiempo",
+  "id": "PT-35"
+ }
+]

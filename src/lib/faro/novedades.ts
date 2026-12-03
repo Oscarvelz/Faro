@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.575",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "Tu dinero, medido en tu tiempo", en: "Your money, measured in your time" },
+    points: {
+      es: [
+        "El artículo ya no es un precio: «¿cuántos días de trabajo me cuesta un yate?» ya no recibe «eso cuesta $1.00, cero días»; sin precio traído y sin línea en tu libro, la pregunta queda sin conversión, no con una inventada.",
+        "Tu ritmo no se le presta a otra persona: lo que a tu esposa le cuesta un teléfono en su trabajo ya no se mide con tus días, y el precio de tu casa ya no sale del promedio de tu renta.",
+        "La unidad concuerda: un precio de un día justo se dice «1 día de trabajo», no «1 días», en los dos idiomas; y el inglés ganó su forma «how much work» para preguntar cuánto cuesta algo en trabajo.",
+      ],
+      en: [
+        "The article is no longer a price: \"how many days of work does a yacht cost?\" no longer gets \"that costs $1.00, zero days\"; with no price brought and no line in your book, the question stays unconverted, not converted with an invented one.",
+        "Your pace isn't lent to someone else: what a phone costs your wife in her work is no longer measured with your days, and your house's price no longer comes from your rent's average.",
+        "The unit agrees: a price of exactly one day is now \"1 day of work\", not \"1 days\", in both languages; and English gained its \"how much work\" form for asking what something costs in work.",
+      ],
+    },
+  },
+  {
     version: "1.3.574",
     date: "2026-12-03",
     level: "grande",
