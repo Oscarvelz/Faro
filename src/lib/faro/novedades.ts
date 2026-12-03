@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.574",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "Tus veces y tu ritmo, contados de tus fechas", en: "Your times and your pace, counted from your dates" },
+    points: {
+      es: [
+        "La lista de suscripciones ya lee tu libro entero: una suscripción que este mes aún no cobra, como un gimnasio anotado el mes pasado, ya no desaparece de la respuesta.",
+        "El conteo cuenta también lo que entra: «¿cuántas veces me pagaron?» ya no recibe un cero con pagos anotados, y la forma «en total» cuenta el libro entero en vez de servir el mes en curso con otra etiqueta.",
+        "El futuro no se cuenta en ceros: «¿cuántas veces fui la semana que viene?» ya no recibe un «0 veces» disfrazado, y las veces de otra persona no se cuentan con tus líneas.",
+      ],
+      en: [
+        "The subscription list now reads your whole book: a subscription that hasn't charged yet this month, like a gym recorded last month, no longer vanishes from the answer.",
+        "The count now counts what comes in too: \"how many times did I get paid?\" no longer gets a zero with payments recorded, and the \"in total\" form counts the whole book instead of serving the current month under another label.",
+        "The future isn't counted in zeros: \"how many times did I go next week?\" no longer gets a disguised \"0 times\", and someone else's times aren't counted with your lines.",
+      ],
+    },
+  },
+  {
     version: "1.3.573",
     date: "2026-12-03",
     level: "grande",

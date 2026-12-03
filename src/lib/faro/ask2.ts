@@ -13052,6 +13052,20 @@ function relatorAnswer(c: Ctx, folded: string): BankResult | null {
  * suscripciones tengo?»: el conteo y la cadencia de un filtro, desde
  * las fechas reales de sus líneas. */
 function frecuenciaAnswer(c: Ctx, folded: string): BankResult | null {
+  /* REGLA DE 50 DE FRECUENCIA (2026-12-03): el conteo es del
+   * dueño del libro — «¿cuántas veces fue mi hermano al
+   * súper?» contaba MIS veces con su nombre puesto. El
+   * tercero en parentesco saca la frase de la familia
+   * entera, como en las medidas y en el relato. */
+  if (/\b(mi|su) (hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b|my (brother|sister|husband|wife|son|daughter|partner|father|mother)('s)?\b/.test(folded)) return null;
+  /* REGLA DE 50 DE FRECUENCIA (2026-12-03): el conteo de un
+   * período futuro no se sirve — «¿cuántas veces fui al
+   * súper la semana que viene?» recibía «0 veces» con la
+   * etiqueta de ESTA semana: el período futuro no tiene
+   * veces pasadas que contar, y el cero era un disfraz.
+   * (periodOf lee «semana que viene» como esta semana: su
+   * deuda queda asentada en el acta de esta familia.) */
+  if (/\b(semana que viene|mes que viene|proxima semana|proximo mes|semana siguiente|mes siguiente|next week|next month)\b/.test(folded)) return null;
   /* POD 3 · DESCONFIANZA 3 (2026-11-29): «¿cuántas veces pagué el
    * internet TARDE?» recibía el conteo de veces a secas — la
    * tardanza no es un dato del libro: anota las fechas en que se
@@ -13079,7 +13093,20 @@ function frecuenciaAnswer(c: Ctx, folded: string): BankResult | null {
    * verbo de compra que esta puerta oye como conteo. */
   if (/\btendencia\b/.test(folded)) return null;
   if (/(que suscripciones|mis suscripciones|suscripciones tengo|what subscriptions|which subscriptions)/.test(folded)) {
-    const subs = (c.state.months[c.key]?.lines ?? []).filter((l) => l.active && l.kind === "subscription");
+    /* REGLA DE 50 DE FRECUENCIA (2026-12-03): la lista se
+     * lee del libro entero, con la ÚLTIMA línea de cada
+     * serie — la lectura del mes en curso dejaba fuera la
+     * suscripción que este mes aún no cobra: «Gimnasio»,
+     * anotada en septiembre, no existía para la lista de
+     * octubre. Una suscripción es su serie, no su mes. */
+    const byKeyF = new Map<string, Line>();
+    for (const l of allLines(c)) {
+      if (!l.active || l.kind !== "subscription") continue;
+      const k = l.subId || foldQ(l.concept);
+      const prev = byKeyF.get(k);
+      if (!prev || lineDate(l) > lineDate(prev)) byKeyF.set(k, l);
+    }
+    const subs = [...byKeyF.values()].sort((a, b) => lineDate(b).localeCompare(lineDate(a)));
     return {
       kind: "answer", family: "frecuencia",
       verdict: subs.length
@@ -13109,7 +13136,7 @@ function frecuenciaAnswer(c: Ctx, folded: string): BankResult | null {
       note: null, source: ["libros.lineas"], lines: top[1].n,
     };
   }
-  if (/(que dia (de la semana )?(gasto|compro) mas|que dia gasto|what day do i spend|which day.*spend)/.test(folded)) {
+  if (/(que dia (de la semana )?(gasto|compro) mas|que dia gasto|what day do i spend|what day of the week|which day.*spend)/.test(folded)) {
     const names = c.lang === "en" ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] : ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
     const byDay = new Array(7).fill(0) as number[];
     for (const l of allLines(c)) {
@@ -13166,8 +13193,19 @@ function frecuenciaAnswer(c: Ctx, folded: string): BankResult | null {
     return null;
   }
   if (/(cuantas veces|how many times)/.test(folded)) {
+    /* REGLA DE 50 DE FRECUENCIA (2026-12-03): dos lecturas
+     * de esta rama mentían. (1) El conteo contaba solo lo
+     * que SALE: «¿cuántas veces me pagaron el salario?»
+     * recibía «0 veces, $0.00» con tres pagos anotados —
+     * el registro cuenta LÍNEAS del filtro en el período,
+     * y un ingreso anotado es una línea; entran las salidas
+     * y las entradas, nunca los traspasos al apartado.
+     * (2) La forma «en total» se ignoraba en silencio y se
+     * servía el mes en curso con su etiqueta: el total
+     * cuenta el libro entero, sin corte de período. */
+    const totalForm = /\b(en total|in total)\b/.test(folded);
     const p = periodOf(c, folded);
-    const pool = allLines(c).filter((l) => inPeriod(c, l, p) && isOut(l) && filter(l));
+    const pool = allLines(c).filter((l) => (totalForm || inPeriod(c, l, p)) && (isOut(l) || l.kind.startsWith("income")) && roleOf(c.state, l.categoryId) !== "savings" && filter(l));
     const total = pool.reduce((a, l) => a + view(c, l), 0);
     // OLA 50 (la Caza III): la concordancia («fue 1 vez», no «fueron
     // 1 veces» — el generador la cazó) y la doctrina de las piezas:
@@ -13176,7 +13214,7 @@ function frecuenciaAnswer(c: Ctx, folded: string): BankResult | null {
     // cara de dato). El conteo vive en el veredicto, en palabras.
     return {
       kind: "answer", family: "frecuencia",
-      verdict: L(c.lang, `En ${p.label} ${pool.length === 1 ? "fue 1 vez" : `fueron ${pool.length} veces`}, por ${c.money(total)} en total.`, `In ${p.label} it was ${pool.length} ${pool.length === 1 ? "time" : "times"}, for ${c.money(total)} in total.`),
+      verdict: L(c.lang, `En ${totalForm ? "total" : p.label} ${pool.length === 1 ? "fue 1 vez" : `fueron ${pool.length} veces`}, por ${c.money(total)} en total.`, `In ${totalForm ? "total" : p.label} it was ${pool.length} ${pool.length === 1 ? "time" : "times"}, for ${c.money(total)} in total.`),
       pieces: [{ label: L(c.lang, "En total", "In total"), minor: total }],
       note: null, source: ["libros.lineas"], lines: pool.length,
     };

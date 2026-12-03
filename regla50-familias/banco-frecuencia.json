@@ -1,0 +1,506 @@
+[
+ {
+  "clase": "construccion",
+  "en": "How many times did I go to the store in September?",
+  "es": "¿Cuántas veces fui al súper en septiembre?",
+  "esperada": {
+   "cifras": [
+    "$340.00"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "el conteo del filtro en el período: 2 veces, $340.00 en total",
+   "tipo": "responde"
+  },
+  "familia": "frecuencia",
+  "id": "FR-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times did I pay the rent this month?",
+  "es": "¿Cuántas veces pagué la renta este mes?",
+  "esperada": {
+   "cifras": [
+    "$450.00"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "el conteo del mes en curso: 1 vez, $450.00",
+   "tipo": "responde"
+  },
+  "familia": "frecuencia",
+  "id": "FR-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How often do I buy groceries?",
+  "es": "¿Cada cuánto voy al súper?",
+  "esperada": {
+   "cifras": [
+    "21"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "la cadencia se mide entre las fechas reales: 4 veces entre el 8 de agosto y el 10 de octubre, cada 21 días (la forma inglesa con «store» leyó la clase de compras entera: su deuda queda en el acta)",
+   "tipo": "responde"
+  },
+  "familia": "frecuencia",
+  "id": "FR-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How often do I pay rent?",
+  "es": "¿Cada cuánto pago la renta?",
+  "esperada": {
+   "cifras": [
+    "31"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "3 fechas, del 1 de agosto al 1 de octubre: cada 31 días",
+   "tipo": "responde"
+  },
+  "familia": "frecuencia",
+  "id": "FR-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How often do I buy shoes?",
+  "es": "¿Cada cuánto compro zapatos?",
+  "esperada": {
+   "cifras": [
+    "1"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "con una sola fecha no hay cadencia: se dice el conteo y se calla el ritmo, sin inventarlo",
+   "tipo": "responde"
+  },
+  "familia": "frecuencia",
+  "id": "FR-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "What subscriptions do I have?",
+  "es": "¿Qué suscripciones tengo?",
+  "esperada": {
+   "cifras": [
+    "$10.00",
+    "$30.00"
+   ],
+   "familia": "frecuencia",
+   "puerta": "cobros.cuotas",
+   "sustancia": "la lista se lee del libro entero, la última línea de cada serie: Música $10.00 y Gimnasio $30.00, aunque el gimnasio este mes no haya cobrado",
+   "tipo": "responde"
+  },
+  "familia": "frecuencia",
+  "id": "FR-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I have any duplicate charges?",
+  "es": "¿Tengo algún gasto duplicado?",
+  "esperada": {
+   "cifras": [
+    "$5.00"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "un repetido con el mismo concepto y el mismo monto: «Café» $5.00, dos veces",
+   "tipo": "responde"
+  },
+  "familia": "frecuencia",
+  "id": "FR-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my most frequent expense?",
+  "es": "¿Cuál es mi gasto más frecuente?",
+  "esperada": {
+   "cifras": [
+    "$720.00"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "el gasto que más se repite: «Súper», 4 veces, $720.00 en total",
+   "tipo": "responde"
+  },
+  "familia": "frecuencia",
+  "id": "FR-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day of the week do I spend the most?",
+  "es": "¿Qué día de la semana gasto más?",
+  "esperada": {
+   "cifras": [
+    "$840.00"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "el día fuerte de todo el historial: el sábado, $840.00 acumulados",
+   "tipo": "responde"
+  },
+  "familia": "frecuencia",
+  "id": "FR-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times did I pay the rent late?",
+  "es": "¿Cuántas veces pagué la renta tarde?",
+  "esperada": {
+   "cifras": [
+    "3"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "la tardanza no es un dato del libro: se declara sin dato, con el conteo honesto al lado (3 veces anotadas)",
+   "tipo": "responde"
+  },
+  "familia": "frecuencia",
+  "id": "FR-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times did I pay for groceries in total?",
+  "es": "¿Cuántas veces pagué el súper en total?",
+  "esperada": {
+   "cifras": [
+    "$720.00"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "la forma «en total» cuenta el libro entero, sin corte de período: 4 veces, $720.00",
+   "tipo": "responde"
+  },
+  "familia": "frecuencia",
+  "id": "FR-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times did I buy groceries this month?",
+  "es": "¿Cuántas veces fui al súper este mes?",
+  "esperada": {
+   "cifras": [
+    "$180.00"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "el conteo del mes en curso: 1 vez, $180.00 (la forma inglesa con «store» leyó la clase de compras entera también en el conteo: la misma deuda del filtro asentada en el acta)",
+   "tipo": "responde"
+  },
+  "familia": "frecuencia",
+  "id": "FR-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times a month do I buy groceries?",
+  "es": "¿Cuántas veces al mes voy al súper?",
+  "esperada": {
+   "cifras": [
+    "$180.00"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "la forma «al mes» se lee sobre el mes en curso: 1 vez, $180.00",
+   "tipo": "responde"
+  },
+  "familia": "frecuencia",
+  "id": "FR-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "How often do I pay the rent?",
+  "es": "¿Con qué frecuencia pago la renta?",
+  "esperada": {
+   "cifras": [
+    "31"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "la forma «con qué frecuencia» es la misma boca de la cadencia: cada 31 días",
+   "tipo": "responde"
+  },
+  "familia": "frecuencia",
+  "id": "FR-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my most frequent purchase?",
+  "es": "¿Cuál es mi compra más frecuente?",
+  "esperada": {
+   "cifras": [
+    "$720.00"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "la compra que más se repite es el mismo patrón del mundo: «Súper», 4 veces",
+   "tipo": "responde"
+  },
+  "familia": "frecuencia",
+  "id": "FR-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "How often is the music charged?",
+  "es": "¿Cada cuánto se cobra la música?",
+  "esperada": {
+   "cifras": [
+    "30"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "la cadencia de una suscripción se mide de sus cobros: 2 veces, del 15 de septiembre al 15 de octubre, cada 30 días",
+   "tipo": "responde"
+  },
+  "familia": "frecuencia",
+  "id": "FR-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times did I pay the rent in September?",
+  "es": "¿Cuántas veces pagué la renta en septiembre?",
+  "esperada": {
+   "cifras": [
+    "$450.00"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "el conteo con mes nombrado: 1 vez, $450.00",
+   "tipo": "responde"
+  },
+  "familia": "frecuencia",
+  "id": "FR-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times did I pay for music in total?",
+  "es": "¿Cuántas veces pagué la música en total?",
+  "esperada": {
+   "cifras": [
+    "$20.00"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "el total de una suscripción contada en el libro entero: 2 veces, $20.00",
+   "tipo": "responde"
+  },
+  "familia": "frecuencia",
+  "id": "FR-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "How often do I get paid?",
+  "es": "¿Cada cuánto me pagan?",
+  "esperada": {
+   "cifras": [
+    "31"
+   ],
+   "familia": "ingreso",
+   "sustancia": "el ritmo de lo que entra es de ingreso: 31 días entre pago y pago, medido de 3 pagos",
+   "tipo": "vecina"
+  },
+  "familia": "frecuencia",
+  "id": "FR-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on groceries in September?",
+  "es": "¿Cuánto gasté en el súper en septiembre?",
+  "esperada": {
+   "cifras": [
+    "$340.00"
+   ],
+   "familia": "historia",
+   "sustancia": "la suma del período es de historia, no el conteo",
+   "tipo": "vecina"
+  },
+  "familia": "frecuencia",
+  "id": "FR-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many cards do I have?",
+  "es": "¿Cuántas tarjetas tengo?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conteo",
+   "sustancia": "el conteo de objetos del libro es de conteo: este libro no trae tarjetas y se dice",
+   "tipo": "vecina"
+  },
+  "familia": "frecuencia",
+  "id": "FR-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "How was my September?",
+  "es": "¿Cómo fue mi septiembre?",
+  "esperada": {
+   "cifras": [
+    "$830.00",
+    "$450.00"
+   ],
+   "familia": "relator",
+   "sustancia": "el cuento del mes es de relator, no el conteo: septiembre de este libro salió $830.00, con Casa $450.00 de partida mayor",
+   "tipo": "vecina"
+  },
+  "familia": "frecuencia",
+  "id": "FR-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my biggest expense?",
+  "es": "¿Cuál fue mi gasto más grande?",
+  "esperada": {
+   "cifras": [
+    "$450.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "la línea mayor de todo el historial es de extremos",
+   "tipo": "vecina"
+  },
+  "familia": "frecuencia",
+  "id": "FR-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did any of my subscriptions go up?",
+  "es": "¿Me subió alguna suscripción?",
+  "esperada": {
+   "cifras": [],
+   "familia": "series",
+   "sustancia": "la subida de una serie contra su mediana es de series: ninguna subió sobre su variación",
+   "tipo": "vecina"
+  },
+  "familia": "frecuencia",
+  "id": "FR-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will I spend next month?",
+  "es": "¿Cuánto gastaré el mes que viene?",
+  "esperada": {
+   "cifras": [
+    "$730.00"
+   ],
+   "familia": "sintesis",
+   "sustancia": "la proyección al ritmo medido es de síntesis: $730.00 en 22 días es su vara dicha",
+   "tipo": "vecina"
+  },
+  "familia": "frecuencia",
+  "id": "FR-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times did my brother go to the store?",
+  "es": "¿Cuántas veces fue mi hermano al súper?",
+  "esperada": {
+   "familia": "frecuencia",
+   "razon": "otra-familia",
+   "sustancia": "el conteo es del dueño del libro: las veces de mi hermano no se cuentan con mis líneas",
+   "tipo": "abstencion"
+  },
+  "familia": "frecuencia",
+  "id": "FR-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times did I set money aside?",
+  "es": "¿Cuántas veces aparté dinero?",
+  "esperada": {
+   "familia": "frecuencia",
+   "razon": "nadie",
+   "sustancia": "el conteo de los traspasos al apartado no lo sirve esta familia: sus líneas no son gasto ni ingreso contado",
+   "tipo": "abstencion"
+  },
+  "familia": "frecuencia",
+  "id": "FR-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times did I go to the store next week?",
+  "es": "¿Cuántas veces fui al súper la semana que viene?",
+  "esperada": {
+   "familia": "frecuencia",
+   "razon": "nadie",
+   "sustancia": "el período futuro no tiene veces pasadas que contar: no se sirve un cero con la etiqueta de esta semana",
+   "tipo": "abstencion"
+  },
+  "familia": "frecuencia",
+  "id": "FR-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "How often does the dollar price change?",
+  "es": "¿Cada cuánto cambia el precio del dólar?",
+  "esperada": {
+   "familia": "frecuencia",
+   "razon": "falta-dato",
+   "sustancia": "el precio de la calle no está en el libro: lo declara falta en español y calla en inglés",
+   "tipo": "abstencion"
+  },
+  "familia": "frecuencia",
+  "id": "FR-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times did my team win?",
+  "es": "¿Cuántas veces ganó mi equipo?",
+  "esperada": {
+   "familia": "frecuencia",
+   "razon": "nadie",
+   "sustancia": "las victorias de un equipo no son líneas del libro",
+   "tipo": "abstencion"
+  },
+  "familia": "frecuencia",
+  "id": "FR-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times did I eat out this month?",
+  "es": "¿Cuántas veces comí fuera este mes?",
+  "esperada": {
+   "familia": "frecuencia",
+   "razon": "nadie",
+   "sustancia": "comer fuera no es un ciudadano de este libro y la ausencia no se disfraza de conteo",
+   "tipo": "abstencion"
+  },
+  "familia": "frecuencia",
+  "id": "FR-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times did I call my mom?",
+  "es": "¿Cuántas veces llamé a mi mamá?",
+  "esperada": {
+   "familia": "frecuencia",
+   "razon": "nadie",
+   "sustancia": "las llamadas no se anotan en el libro del dinero",
+   "tipo": "abstencion"
+  },
+  "familia": "frecuencia",
+  "id": "FR-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times have I traveled this year?",
+  "es": "¿Cuántas veces he viajado este año?",
+  "esperada": {
+   "familia": "frecuencia",
+   "razon": "nadie",
+   "sustancia": "los viajes no son líneas del libro",
+   "tipo": "abstencion"
+  },
+  "familia": "frecuencia",
+  "id": "FR-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "How often is there a full moon?",
+  "es": "¿Cada cuánto hay luna llena?",
+  "esperada": {
+   "familia": "frecuencia",
+   "razon": "nadie",
+   "sustancia": "la cadencia del cielo no es un dato del libro",
+   "tipo": "abstencion"
+  },
+  "familia": "frecuencia",
+  "id": "FR-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "How often does the bus come?",
+  "es": "¿Cada cuánto pasa el autobús?",
+  "esperada": {
+   "familia": "frecuencia",
+   "razon": "nadie",
+   "sustancia": "el horario del autobús no vive en el libro",
+   "tipo": "abstencion"
+  },
+  "familia": "frecuencia",
+  "id": "FR-35"
+ }
+]
