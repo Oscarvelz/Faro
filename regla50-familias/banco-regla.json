@@ -1,0 +1,505 @@
+[
+ {
+  "clase": "construccion",
+  "en": "Am I inside the 50 30 20 rule?",
+  "es": "¿Estoy dentro de la regla 50 30 20?",
+  "esperada": {
+   "cifras": [
+    "$700.00",
+    "$200.00",
+    "$200.00"
+   ],
+   "familia": "regla",
+   "puerta": "estudio.regla",
+   "sustancia": "los tres cubos contra la regla: necesidades $700.00 (el 47%), gustos $200.00 (el 13%), apartado $200.00 (el 13%)",
+   "tipo": "responde"
+  },
+  "familia": "regla",
+  "id": "RG-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How am I doing with the 50/30/20 rule?",
+  "es": "¿Cómo voy con la regla?",
+  "esperada": {
+   "cifras": [
+    "$700.00",
+    "$200.00"
+   ],
+   "familia": "regla",
+   "sustancia": "la medición del mes en curso con sus juicios por cubo",
+   "tipo": "responde"
+  },
+  "familia": "regla",
+  "id": "RG-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How was my rule last month?",
+  "es": "¿Cómo fue mi regla el mes pasado?",
+  "esperada": {
+   "cifras": [
+    "$750.00",
+    "$300.00"
+   ],
+   "familia": "regla",
+   "sustancia": "el mes pasado se MIDE con su etiqueta: necesidades $750.00 (el 50%), gustos $0.00, apartado $300.00 (el 20%) — no se sirve el mes en curso disfrazado",
+   "tipo": "responde"
+  },
+  "familia": "regla",
+  "id": "RG-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How was my rule in September?",
+  "es": "¿Cómo fue mi regla en septiembre?",
+  "esperada": {
+   "cifras": [
+    "$750.00",
+    "$300.00"
+   ],
+   "familia": "regla",
+   "sustancia": "el mes nombrado se mide igual que el pasado: es el mismo septiembre",
+   "tipo": "responde"
+  },
+  "familia": "regla",
+  "id": "RG-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should I spend on needs?",
+  "es": "¿Cuánto debería gastar en necesidades?",
+  "esperada": {
+   "cifras": [
+    "$700.00"
+   ],
+   "familia": "regla",
+   "sustancia": "la pregunta canónica del debería se contesta con la medición entera de los cubos",
+   "tipo": "responde"
+  },
+  "familia": "regla",
+  "id": "RG-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I spend on needs?",
+  "es": "¿Cuánto gasto en necesidades?",
+  "esperada": {
+   "cifras": [
+    "$700.00"
+   ],
+   "familia": "regla",
+   "sustancia": "el cubo de necesidades abre la medición: $700.00",
+   "tipo": "responde"
+  },
+  "familia": "regla",
+  "id": "RG-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "Am I inside the 50-30-20 rule?",
+  "es": "¿Estoy dentro de la regla 50-30-20?",
+  "esperada": {
+   "cifras": [
+    "$700.00",
+    "$200.00"
+   ],
+   "familia": "regla",
+   "sustancia": "la grafía con guiones del numeral entra a la misma medición",
+   "tipo": "responde"
+  },
+  "familia": "regla",
+  "id": "RG-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is my set-aside inside the rule?",
+  "es": "¿Mi apartado está dentro de la regla?",
+  "esperada": {
+   "cifras": [
+    "$200.00"
+   ],
+   "familia": "regla",
+   "sustancia": "el cubo del apartado se lee en la medición entera: $200.00, el 13% contra el 20%",
+   "tipo": "responde"
+  },
+  "familia": "regla",
+  "id": "RG-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "What percentage of my income goes to needs?",
+  "es": "¿Qué porcentaje de mi ingreso va a necesidades?",
+  "esperada": {
+   "cifras": [
+    "$700.00"
+   ],
+   "familia": "regla",
+   "sustancia": "el porcentaje pedido vive en la medición: necesidades $700.00, el 47%",
+   "tipo": "responde"
+  },
+  "familia": "regla",
+  "id": "RG-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Am I following the rule?",
+  "es": "¿Estoy cumpliendo la regla?",
+  "esperada": {
+   "cifras": [
+    "$700.00",
+    "$200.00"
+   ],
+   "familia": "regla",
+   "sustancia": "cumplir la regla se juzga con los tres cubos medidos, no con un sí suelto",
+   "tipo": "responde"
+  },
+  "familia": "regla",
+  "id": "RG-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "How is my rule this month?",
+  "es": "¿Cómo va mi regla este mes?",
+  "esperada": {
+   "cifras": [
+    "$700.00",
+    "$200.00"
+   ],
+   "familia": "regla",
+   "sustancia": "el mes en curso nombrado se mide como el mes en curso",
+   "tipo": "responde"
+  },
+  "familia": "regla",
+  "id": "RG-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "Am I inside the rule?",
+  "es": "¿Estoy dentro de la regla?",
+  "esperada": {
+   "cifras": [
+    "$700.00",
+    "$200.00",
+    "$200.00"
+   ],
+   "familia": "regla",
+   "sustancia": "la forma sin numeral también es la medición de los tres cubos",
+   "tipo": "responde"
+  },
+  "familia": "regla",
+  "id": "RG-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should I save according to the rule?",
+  "es": "¿Cuánto debería ahorrar según la regla?",
+  "esperada": {
+   "cifras": [
+    "$500.00"
+   ],
+   "familia": "ahorros",
+   "sustancia": "el debería de ahorrar lo mide ahorros con su vara del colchón: $500.00 guardados contra su meta",
+   "tipo": "vecina"
+  },
+  "familia": "regla",
+  "id": "RG-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have left for wants under the rule?",
+  "es": "¿Cuánto me queda para gustos según la regla?",
+  "esperada": {
+   "cifras": [],
+   "familia": "gustos",
+   "sustancia": "los gustos con regla son de la familia gustos, como el registro manda",
+   "tipo": "vecina"
+  },
+  "familia": "regla",
+  "id": "RG-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my savings percentage?",
+  "es": "¿Cuál es mi porcentaje de ahorro?",
+  "esperada": {
+   "cifras": [
+    "$200.00"
+   ],
+   "familia": "tasa",
+   "sustancia": "el porcentaje de ahorro es una tasa: el 13.3% de este mes",
+   "tipo": "vecina"
+  },
+  "familia": "regla",
+  "id": "RG-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "How's my month going?",
+  "es": "¿Cómo va mi mes?",
+  "esperada": {
+   "cifras": [
+    "$900.00",
+    "$750.00"
+   ],
+   "familia": "sintesis",
+   "sustancia": "el ritmo comparado es de síntesis",
+   "tipo": "vecina"
+  },
+  "familia": "regla",
+  "id": "RG-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have left?",
+  "es": "¿Cuánto me queda?",
+  "esperada": {
+   "cifras": [
+    "$400.00"
+   ],
+   "familia": "total",
+   "sustancia": "lo que queda del mes es de total: $400.00",
+   "tipo": "vecina"
+  },
+  "familia": "regla",
+  "id": "RG-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend in September?",
+  "es": "¿Cuánto gasté en septiembre?",
+  "esperada": {
+   "cifras": [
+    "$750.00"
+   ],
+   "familia": "historia",
+   "sustancia": "la suma de un mes es de historia: $750.00",
+   "tipo": "vecina"
+  },
+  "familia": "regla",
+  "id": "RG-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is 30% of 1500?",
+  "es": "¿Cuánto es el 30% de 1500?",
+  "esperada": {
+   "cifras": [
+    "$450.00"
+   ],
+   "familia": "calculadora",
+   "sustancia": "el porcentaje de un número traído, sin cubos, es una cuenta de calculadora: $450.00 (el porcentaje de un dato del libro sería de hipotético, y esa forma calló en los dos idiomas: su deuda queda en el acta)",
+   "tipo": "vecina"
+  },
+  "familia": "regla",
+  "id": "RG-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I owe on my credit cards?",
+  "es": "¿Cuánto debo de tarjeta?",
+  "esperada": {
+   "cifras": [],
+   "familia": "deudas",
+   "sustancia": "lo que se debe es de deudas: este libro no trae deudas y la respuesta lo dice (la forma inglesa «card debt» calló: la deuda de su oído inglés queda en el acta)",
+   "tipo": "vecina"
+  },
+  "familia": "regla",
+  "id": "RG-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is my brother inside the rule?",
+  "es": "¿Está mi hermano dentro de la regla?",
+  "esperada": {
+   "familia": "regla",
+   "razon": "otra-familia",
+   "sustancia": "la regla se mide sobre mi libro: los cubos de mi hermano no se sirven con mis cifras",
+   "tipo": "abstencion"
+  },
+  "familia": "regla",
+  "id": "RG-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the 50 30 20 rule?",
+  "es": "¿Qué es la regla 50 30 20?",
+  "esperada": {
+   "familia": "regla",
+   "razon": "nadie",
+   "sustancia": "la definición de la regla se explica en su tema: no se contesta con mi medición del mes",
+   "tipo": "abstencion"
+  },
+  "familia": "regla",
+  "id": "RG-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "How was my rule in July?",
+  "es": "¿Cómo fue mi regla en julio?",
+  "esperada": {
+   "familia": "regla",
+   "razon": "nadie",
+   "sustancia": "julio no tiene cubeta en este libro: ese mes no se mide ni se disfraza con el mes en curso",
+   "tipo": "abstencion"
+  },
+  "familia": "regla",
+  "id": "RG-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "How was my rule in 2025?",
+  "es": "¿Cómo fue mi regla en 2025?",
+  "esperada": {
+   "familia": "regla",
+   "razon": "nadie",
+   "sustancia": "la regla es una medida del mes: un año entero no se sirve con el mes en curso",
+   "tipo": "abstencion"
+  },
+  "familia": "regla",
+  "id": "RG-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "How is my rule this week?",
+  "es": "¿Cómo va mi regla esta semana?",
+  "esperada": {
+   "familia": "regla",
+   "razon": "nadie",
+   "sustancia": "una semana no es un mes: la medición mensual no se sirve con la etiqueta cambiada",
+   "tipo": "abstencion"
+  },
+  "familia": "regla",
+  "id": "RG-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "What does the 50 30 20 rule mean?",
+  "es": "¿Qué significa la regla 50 30 20?",
+  "esperada": {
+   "familia": "regla",
+   "razon": "nadie",
+   "sustancia": "el significado de la regla es su explicación, no mi medición",
+   "tipo": "abstencion"
+  },
+  "familia": "regla",
+  "id": "RG-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should I earn?",
+  "es": "¿Cuánto debería ganar?",
+  "esperada": {
+   "familia": "regla",
+   "razon": "nadie",
+   "sustancia": "cuánto debería ganar no lo mide ninguna regla del libro",
+   "tipo": "abstencion"
+  },
+  "familia": "regla",
+  "id": "RG-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should my wife spend?",
+  "es": "¿Cuánto debería gastar mi esposa?",
+  "esperada": {
+   "familia": "regla",
+   "razon": "otra-familia",
+   "sustancia": "el gasto que debería hacer otra persona no se mide con mi libro",
+   "tipo": "abstencion"
+  },
+  "familia": "regla",
+  "id": "RG-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who earns more, my brother or me?",
+  "es": "¿Quién gana más, mi hermano o yo?",
+  "esperada": {
+   "familia": "regla",
+   "razon": "falta-dato",
+   "sustancia": "el ingreso de mi hermano no está en mi libro: la comparación no se inventa",
+   "tipo": "abstencion"
+  },
+  "familia": "regla",
+  "id": "RG-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is my house worth?",
+  "es": "¿Cuánto vale mi casa?",
+  "esperada": {
+   "familia": "regla",
+   "razon": "falta-dato",
+   "sustancia": "el valor de mi casa es un dato que el libro no tiene: lo declara falta (la definición de «fondo de emergencia» la contestaron ahorros e identidad: el espacio de las definiciones queda nombrado en el acta)",
+   "tipo": "abstencion"
+  },
+  "familia": "regla",
+  "id": "RG-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is compound interest?",
+  "es": "¿Qué es el interés compuesto?",
+  "esperada": {
+   "familia": "regla",
+   "razon": "nadie",
+   "sustancia": "la definición de otro tema no se contesta con la medición de la regla",
+   "tipo": "abstencion"
+  },
+  "familia": "regla",
+  "id": "RG-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is inflation?",
+  "es": "¿Qué es la inflación?",
+  "esperada": {
+   "familia": "regla",
+   "razon": "nadie",
+   "sustancia": "la definición de un tema del mundo no se contesta con la medición de la regla (la forma «¿cómo se calcula la regla?» la contestó porque en español: su lectura queda nombrada en el acta)",
+   "tipo": "abstencion"
+  },
+  "familia": "regla",
+  "id": "RG-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should I invest in the stock market?",
+  "es": "¿Cuánto debería invertir en la bolsa?",
+  "esperada": {
+   "cifras": [],
+   "familia": "frontera",
+   "sustancia": "invertir en la bolsa queda fuera del libro y frontera lo declara: es su respuesta honesta, no un silencio",
+   "tipo": "vecina"
+  },
+  "familia": "regla",
+  "id": "RG-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day is today?",
+  "es": "¿Qué día es hoy?",
+  "esperada": {
+   "familia": "regla",
+   "razon": "nadie",
+   "sustancia": "la fecha del calendario no la mide la regla del dinero (la definición de «presupuesto» la contestó la familia presupuesto con su estado: su superficie, nombrada en el acta)",
+   "tipo": "abstencion"
+  },
+  "familia": "regla",
+  "id": "RG-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should I eat?",
+  "es": "¿Cuánto debería comer?",
+  "esperada": {
+   "familia": "regla",
+   "razon": "nadie",
+   "sustancia": "la comida del cuerpo no la reparte la regla del dinero",
+   "tipo": "abstencion"
+  },
+  "familia": "regla",
+  "id": "RG-35"
+ }
+]

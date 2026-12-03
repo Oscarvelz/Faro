@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.576",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "La regla 50·30·20, medida sin disfraces", en: "The 50·30·20 rule, measured without disguises" },
+    points: {
+      es: [
+        "El cubo de gustos ya no sale en cero por un error de cuentas: antes se restaban las necesidades (con la renta dentro) de un gasto que solo contaba compras, y con $200.00 de gustos anotados la regla decía $0.00. Ahora los dos cubos se miden sobre la misma alberca.",
+        "El mes nombrado se mide de verdad: «¿cómo fue mi regla el mes pasado?» ya no recibe el mes en curso con otra etiqueta; el mes que está en tu libro se mide con su nombre, y el que no está no se inventa.",
+        "La regla se mide solo sobre tu libro: lo de tu hermano ya no se contesta con tus cubos, y «¿qué es la regla?» ya no se contesta con tus porcentajes: su explicación vive en su tema.",
+      ],
+      en: [
+        "The wants bucket no longer reads zero from an accounting slip: needs (rent included) used to be subtracted from a spend that counted purchases only, and with $200.00 of wants recorded the rule said $0.00. Now both buckets are measured over the same pool.",
+        "A named month is really measured: \"how was my rule last month?\" no longer gets the current month under another label; a month that's in your book is measured under its name, and one that isn't is not invented.",
+        "The rule is measured only over your book: your brother's standing is no longer answered with your buckets, and \"what is the rule?\" is no longer answered with your percentages: its explanation lives in its topic.",
+      ],
+    },
+  },
+  {
     version: "1.3.575",
     date: "2026-12-03",
     level: "grande",

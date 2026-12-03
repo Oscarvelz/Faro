@@ -374,7 +374,6 @@ const CARAS: Record<string, [Clase, string]> = {
   "lib/faro/ask2.ts:compararAnswer:sum.spend": ["gasto", "el resumen de cada lado en la comparación de categorías del banco: solo-gasto, la misma vara"],
   "lib/faro/ask2.ts:compararAnswer:summarize(c.state, k1, c.lang).spend": ["gasto", "un lado de la comparación del banco leído directo del productor: solo-gasto"],
   "lib/faro/ask2.ts:compararAnswer:summarize(c.state, k2, c.lang).spend": ["gasto", "el otro lado de la misma comparación, simétrico: solo-gasto"],
-  "lib/faro/ask2.ts:reglaAnswer:sum.spend": ["gasto", "la regla 50·30·20 del banco reparte el spend del productor en sus tres cubos: solo-gasto, nombrado por cubo"],
   "lib/faro/ask2.ts:totalOf:summarize(c.state, k, c.lang).spend": ["gasto", "el desplazamiento del seguimiento (§20, 1.3.380) relee el spend de cada mes de la ventana corrida: solo-gasto, la misma vara de compararAnswer"],
   "lib/faro/ask2.ts:ensanchar:summarize(c.state, f.monthA, c.lang).spend": ["gasto", "el ensanche del seguimiento (Ola 28, Familia 2) relee el mes del marco SIN el filtro, con el resumen entero del productor: solo-gasto, la misma vara de totalOf"],
   "lib/faro/ask2.ts:ensanchar:summarize(c.state, f.monthB, c.lang).spend": ["gasto", "el otro mes del marco comparado en el mismo ensanche, simétrico: solo-gasto"],

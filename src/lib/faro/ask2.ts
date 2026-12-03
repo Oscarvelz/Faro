@@ -13422,6 +13422,15 @@ function precioTiempoAnswer(c: Ctx, folded: string, raw: string): BankResult | n
  * a Estudio · Regla, donde la regla vive dibujada. */
 function reglaAnswer(c: Ctx, folded: string): BankResult | null {
   if (/(gustos?|antojos?|caprichos?|treats|wants)/.test(folded)) return null; // los gustos con regla son de la familia gustos
+  /* REGLA DE 50 DE REGLA (2026-12-03): dos salidas en la
+   * cabeza. El tercero en parentesco («¿está mi hermano
+   * dentro de la regla?») recibía MIS cubos con su nombre
+   * puesto. Y la pregunta por la DEFINICIÓN («¿qué es la
+   * regla 50 30 20?», «¿cómo se calcula?») recibía mi
+   * medición del mes: qué es la regla se explica en su
+   * tema, no se contesta con mis porcentajes. */
+  if (/\b(mi|su) (hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b|my (brother|sister|husband|wife|son|daughter|partner|father|mother)('s)?\b/.test(folded)) return null;
+  if (/(que es|que significa|como se calcula|como funciona|what is|what does|how does|how is[^?]{0,24}calcul)/.test(folded) && /(regla|rule|50 ?[/\-·.,]? ?30)/.test(folded)) return null;
   // OLA 33 (Familia 5, Q33-5): LA PUERTA OYE SU NOMBRE ENTERO — el
   // numeral solo entraba en su forma con espacios («50 30 20») y el
   // nombre solo en español («regla»): las grafías que el mundo
@@ -13437,13 +13446,34 @@ function reglaAnswer(c: Ctx, folded: string): BankResult | null {
   // números) quedaban fuera de la clase y, sin la palabra «regla»,
   // la pregunta caía en la familia how, que jamás nombra la regla:
   // el daño de Q33-5 con un separador más fuera.
-  if (!/(regla|rule|50 ?[/\-·.,]? ?30 ?[/\-·.,]? ?20|necesidades|should go to needs|on needs)/.test(folded)) return null;
-  const sum = summarize(c.state, c.key, c.lang);
-  if (sum.income <= 0) return { kind: "answer", family: "regla", verdict: L(c.lang, "Este mes no entró ingreso anotado: la regla reparte el ingreso, y sin ingreso no hay reparto que medir.", "No income was recorded this month: the rule splits income, and with no income there's no split to measure."), pieces: [], note: null, source: ["estudio.regla"], lines: 0 };
-  const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
+  if (!/(regla|rule|50 ?[/\-·.,]? ?30 ?[/\-·.,]? ?20|necesidades|should go to needs|on needs|goes to needs|percentage[^?]{0,24}needs)/.test(folded)) return null;
+  /* REGLA DE 50 DE REGLA (2026-12-03): el mes nombrado se
+   * MIDE, no se disfraza — «¿cómo fue mi regla el mes
+   * pasado?» recibía el mes en curso con su «este mes»
+   * puesto. La regla es una medida del mes: el mes con
+   * cubeta se mide con su etiqueta; el año y el rango no
+   * son meses y ceden enteros. */
+  const pRegla = periodOf(c, folded);
+  if (pRegla.kind === "year" || pRegla.kind === "range") return null;
+  const keyR = pRegla.kind === "month" ? pRegla.key : c.key;
+  const pastR = keyR !== c.key;
+  if (pastR && !(keyR in c.state.months)) return null;
+  const sum = summarize(c.state, keyR, c.lang);
+  if (sum.income <= 0) return { kind: "answer", family: "regla", verdict: pastR
+    ? L(c.lang, `En ${pRegla.label} no entró ingreso anotado: la regla reparte el ingreso, y sin ingreso no hay reparto que medir.`, `In ${pRegla.label} no income was recorded: the rule splits income, and with no income there's no split to measure.`)
+    : L(c.lang, "Este mes no entró ingreso anotado: la regla reparte el ingreso, y sin ingreso no hay reparto que medir.", "No income was recorded this month: the rule splits income, and with no income there's no split to measure."), pieces: [], note: null, source: ["estudio.regla"], lines: 0 };
+  const reading = readAdvisor(c.state, keyR, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
   const needs = reading.essentialsMonthly;
-  const saved = (c.state.months[c.key]?.lines ?? []).filter((l) => l.active && roleOf(c.state, l.categoryId) === "savings").reduce((a, l) => a + view(c, l), 0);
-  const wants = Math.max(0, sum.spend - needs);
+  const saved = (c.state.months[keyR]?.lines ?? []).filter((l) => l.active && roleOf(c.state, l.categoryId) === "savings").reduce((a, l) => a + view(c, l), 0);
+  /* REGLA DE 50 DE REGLA (2026-12-03): los gustos se miden
+   * sobre la MISMA alberca que las necesidades — la resta
+   * vieja restaba las necesidades (que cuentan cuentas
+   * como la renta) de sum.spend (que solo cuenta compras):
+   * con $200.00 de gustos anotados, el cubo salía $0.00.
+   * La alberca de los dos cubos es lo que salió sin ser
+   * apartado: cuentas, compras y suscripciones. */
+  const outPoolR = (c.state.months[keyR]?.lines ?? []).filter((l) => l.active && isOut(l) && roleOf(c.state, l.categoryId) !== "savings").reduce((a, l) => a + view(c, l), 0);
+  const wants = Math.max(0, outPoolR - needs);
   const pct = (n: number) => Math.round((n / sum.income) * 100);
   // 1.3.422: la respuesta mide contra LA GUÍA DEL LIBRO (guideOf) — si el
   // usuario puso la suya, la respuesta la nombra como suya; la clásica
@@ -13467,8 +13497,8 @@ function reglaAnswer(c: Ctx, folded: string): BankResult | null {
   return {
     kind: "answer", family: "regla",
     verdict: guide.custom
-      ? L(c.lang, `Contra tu guía ${guide.needs}·${guide.wants}·${guide.save}, este mes vas: necesidades ${c.money(needs)} (el ${pct(needs)}%, tu guía dice ${guide.needs}%), gustos ${c.money(wants)} (el ${pct(wants)}%, dice ${guide.wants}%) y apartado ${c.money(saved)} (el ${pct(saved)}%, dice ${guide.save}%). ${judged}`, `Against your ${guide.needs}·${guide.wants}·${guide.save} guide, this month you're at: needs ${c.money(needs)} (${pct(needs)}%, your guide says ${guide.needs}%), wants ${c.money(wants)} (${pct(wants)}%, it says ${guide.wants}%) and set aside ${c.money(saved)} (${pct(saved)}%, it says ${guide.save}%). ${judged}`)
-      : L(c.lang, `Contra la regla 50·30·20, este mes vas: necesidades ${c.money(needs)} (el ${pct(needs)}%, la regla dice 50%), gustos ${c.money(wants)} (el ${pct(wants)}%, dice 30%) y apartado ${c.money(saved)} (el ${pct(saved)}%, dice 20%). ${judged}`, `Against the 50·30·20 rule, this month you're at: needs ${c.money(needs)} (${pct(needs)}%, the rule says 50%), wants ${c.money(wants)} (${pct(wants)}%, it says 30%) and set aside ${c.money(saved)} (${pct(saved)}%, it says 20%). ${judged}`),
+      ? L(c.lang, `Contra tu guía ${guide.needs}·${guide.wants}·${guide.save}, ${pastR ? `en ${pRegla.label} ibas` : "este mes vas"}: necesidades ${c.money(needs)} (el ${pct(needs)}%, tu guía dice ${guide.needs}%), gustos ${c.money(wants)} (el ${pct(wants)}%, dice ${guide.wants}%) y apartado ${c.money(saved)} (el ${pct(saved)}%, dice ${guide.save}%). ${judged}`, `Against your ${guide.needs}·${guide.wants}·${guide.save} guide, ${pastR ? `in ${pRegla.label} you were at` : "this month you're at"}: needs ${c.money(needs)} (${pct(needs)}%, your guide says ${guide.needs}%), wants ${c.money(wants)} (${pct(wants)}%, it says ${guide.wants}%) and set aside ${c.money(saved)} (${pct(saved)}%, it says ${guide.save}%). ${judged}`)
+      : L(c.lang, `Contra la regla 50·30·20, ${pastR ? `en ${pRegla.label} ibas` : "este mes vas"}: necesidades ${c.money(needs)} (el ${pct(needs)}%, la regla dice 50%), gustos ${c.money(wants)} (el ${pct(wants)}%, dice 30%) y apartado ${c.money(saved)} (el ${pct(saved)}%, dice 20%). ${judged}`, `Against the 50·30·20 rule, ${pastR ? `in ${pRegla.label} you were at` : "this month you're at"}: needs ${c.money(needs)} (${pct(needs)}%, the rule says 50%), wants ${c.money(wants)} (${pct(wants)}%, it says 30%) and set aside ${c.money(saved)} (${pct(saved)}%, it says 20%). ${judged}`),
     pieces: [
       { label: L(c.lang, "Necesidades", "Needs"), minor: needs },
       { label: L(c.lang, "Gustos (el resto del gasto)", "Wants (the rest of spending)"), minor: wants },
