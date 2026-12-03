@@ -58,6 +58,15 @@ banco.
   acciones de la respuesta incluyan ese target de askmap; el valor
   `"ninguna"` exige que la respuesta no traiga ninguna acción — la
   cifra que solo vive en la respuesta no finge una puerta.
+- `esperada.cifras` puede fijarse por idioma (`{"es": […], "en": […]}`)
+  cuando la respuesta honesta difiere por idioma (nació con
+  compuesta): el concepto libre de un libro en español se nombra como
+  ausente en inglés, y esa declaración también se fija como cifra —
+  el texto entre comillas que el veredicto debe nombrar.
+- `esperada.nota` (opcional; nació con compuesta): un texto por idioma
+  (`{"es": "…", "en": "…"}`) que la NOTA de la respuesta debe traer —
+  la mitad perdida de una compuesta se nombra en su nota, y la
+  entrada fija el nombre. Una clave ausente no juzga ese idioma.
 
 ## El corredor
 

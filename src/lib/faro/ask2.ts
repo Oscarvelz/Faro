@@ -10119,6 +10119,27 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   // unos zapatos de $120» nombra un gasto concreto y es la capacidad
   // social — el gusto es su marco, no su objeto.
   if (/(gustos?|antojos?|caprichos?|treats?|whims?|wants)/.test(folded) && !/el gusto de (?![$\d])/.test(folded)) return null;
+  // LA FORMA NOMBRADA DE LA CUOTA (ola 25, asentada; la guarda la
+  // escribió el banco de compuesta, 2026-12-02): «¿me alcanza para
+  // pagar el Internet?» nombra una cuota cuyo monto el libro YA
+  // sabe — es del promedio, que la camina contra la queda y la
+  // nombra con su cifra ($49.99), y la declaración sin monto de
+  // esta puerta sería falsa ahí. La voz «alcanza para» que el
+  // banco de compuesta sumó a la capacidad no toca esta forma:
+  // sin monto en la frase y con una cuota viva y nombrada en el
+  // libro, la capacidad cede entera — con verbo de pago o sin
+  // él, porque la mutación que lo borra no cambia la cuota.
+  if (!/\$\s*\d/.test(raw) && /(alcanza para|can i afford|could i afford)/.test(folded)) {
+    // La cuota debe ser el OBJETO de la pregunta — el tramo que
+    // sigue a la voz de alcanzar, cortado en la primera premisa.
+    // Si la cuota vive en la premisa («…sin que sufra el recibo
+    // de internet»), no es lo que se quiere pagar: es lo que se
+    // protege, y la pregunta es de esta puerta.
+    const m = /(alcanza para|can i afford|could i afford)/.exec(folded);
+    const span = (m ? folded.slice(m.index + m[0].length) : folded).split(/,| sin | a credito| en cuotas| a pagos| a plazos| por adelantado| without | on credit| in installments/)[0];
+    const f = filterOf(c, span);
+    if (f && allLines(c).some((l) => l.active && (l.recurring || !!l.nextDue) && f(l))) return null;
+  }
   // La sensibilidad sobre una línea del libro es del hipotético.
   // PUERTO DE LA RAMA AGENTE (2026-11-24): la señal de la
   // sensibilidad es el CAMBIO (sube/baja/aumenta) — «cuesta» a secas
@@ -10231,6 +10252,19 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   // el resto del mes?», que es de la familia de la queda, no de la
   // capacidad (la caza del centro la cazó pidiendo un monto).
   const asumirVerb = /(asumir|podria con|puedo con|aguanta|\bme da para\b|\bda para\b|puedo darme|darme el gusto|darse el gusto|dar el gusto|el gusto de|permitirme|can i afford|could i afford|afford)/.test(folded);
+  /* LA VOZ «ALCANZA PARA» (banco de compuesta, 2026-12-02, en su
+   * forma fina): NO entra a asumirVerb — la forma desnuda con
+   * monto («¿me alcanza para gastar $100?», "Can I afford to
+   * spend $100?") es del promedio en los dos idiomas (ola 53), y
+   * la forma nombrada de la cuota cede arriba. La capacidad la
+   * oye solo en dos formas: con monto y una premisa de
+   * protección (las frases del encargo 4: «sin faltar», «sin que
+   * sufra», «a crédito», «en cuotas»…), o sin monto y con una
+   * cosa nombrada que no es cuota («¿me alcanza para los
+   * zapatos y la gasolina?»), que es la que pide la declaración
+   * de esta puerta. */
+  const alcanzaFire = /(me alcanza para|alcanza para|can i afford|could i afford)/.test(folded);
+  const proteccion = /(sin faltar|sin que sufra|sin afectar|sin tocar|a credito|en cuotas|a pagos|a plazos|por adelantado|en dos pagos|pagado por partes|pagada por partes|without (hurting|affecting|missing)|on credit|in installments)/.test(folded);
   // OLA 38 · LA CAPACIDAD SOCIAL: la vida también presta, ayuda,
   // invita, regala y cambia — verbos de premisa con monto que el
   // delegado no oye (silencio en la caza del centro) y que se juzgan
@@ -10346,8 +10380,8 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   // de Oscar, 2026-11-23). El «cuánto sería» NOMBRADO del libro
   // («el gasto total», «en total») sigue siendo de esta familia:
   // totalVoice bloquea la cesión.
-  if (sumAskVoice && !asumirVerb && !quedaVoice && !llegaVoice && !maxVoice && !paydayVoice && !socialVerb && !totalVoice) return null;
-  const fire = llegaVoice || totalVoice || quedaMine || maxVoice || paydayVoice || (hasAmt && (asumirVerb || socialVerb || buyMine || costMine || (multiOrRecur && premiseVerb && !plainQuedaAsk))) || (!hasAmt && asumirVerb);
+  if (sumAskVoice && !(asumirVerb || (alcanzaFire && proteccion)) && !quedaVoice && !llegaVoice && !maxVoice && !paydayVoice && !socialVerb && !totalVoice) return null;
+  const fire = llegaVoice || totalVoice || quedaMine || maxVoice || paydayVoice || (hasAmt && (asumirVerb || socialVerb || buyMine || costMine || (multiOrRecur && premiseVerb && !plainQuedaAsk) || (alcanzaFire && proteccion))) || (!hasAmt && (asumirVerb || (alcanzaFire && (proteccion || filterOf(c, folded) !== null))));
   if (!fire) return null;
 
   const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
@@ -15554,10 +15588,33 @@ function splitCompound(raw: string): [string, string] | null {
     const fAll = foldQ(raw);
     const bagsAll = [/(guardad|ahorr|apartad|savings|saved|set aside)/, /(me deben|me debe|te deben|a mi favor|owed|owes me)/, /(lo que tengo|me queda|queda de hoy|cash|efectivo|on hand|a mano)/]
       .filter((r) => r.test(fAll)).length;
-    const qWords = (fAll.match(/\b(cuanto|cuanta|cuantos|cuantas|cual|cuales|cuando|como|donde|quien|quienes|how much|how many|what|which|when|where|who)\b/g) ?? []).length;
+    /* BANCO COMPUESTA (Regla de 50, 2026-12-02): la cláusula de
+     * nombre inglesa («what I'm owed», «what I have») no es una
+     * segunda pregunta — es el nombre de la bolsa. El conteo de
+     * palabras de pregunta la neutraliza antes de contar, o la
+     * enumeración del total en inglés se partía por su propio
+     * nombre y servía la primera bolsa como respuesta. */
+    const fCount = fAll.replace(/\bwhat (i'm|i|we|you|he|she|they)\b/g, "loque");
+    const qWords = (fCount.match(/\b(cuanto|cuanta|cuantos|cuantas|cual|cuales|cuando|como|donde|quien|quienes|how much|how many|what|which|when|where|who)\b/g) ?? []).length;
     if (bagsAll >= 2 && qWords <= 1 && /(total|todo|everything|altogether)/.test(fAll)) return null;
   }
   const legOk = (side: string): boolean => {
+    const fSide = foldQ(side);
+    /* BANCO COMPUESTA (2026-12-02): el fragmento sin forma de
+     * pregunta — artículo + nombre («el préstamo») o el nombre a
+     * secas («préstamos») — NO es una pata aunque el clasificador
+     * grueso le ponga familia: partir ahí servía la primera mitad
+     * y nombraba la segunda como perdida, o la nombraba perdida
+     * AUN contestándola dentro del total («¿cuánto debo en total
+     * entre tarjetas y préstamos?»). La doctrina del registro
+     * manda: una pata sin forma de pregunta propia — tres palabras
+     * o menos, sin palabra de pregunta y sin cifra — detiene la
+     * partición, y la pregunta entera va a la cascada. */
+    {
+      const legWords = fSide.replace(/[¿?¡!]+/g, "").trim().split(/\s+/).filter(Boolean);
+      const legQ = /\b(cuanto|cuanta|cuantos|cuantas|cuando|cual|cuales|quien|quienes|como|donde|que|how much|how many|when|where|who|which|what)\b/.test(fSide);
+      if (legWords.length <= 3 && !legQ && !/\d/.test(fSide)) return false;
+    }
     const c = classifyBankQuestion(side);
     // OLA 28 (Familia 2, E28-2): la pata inglesa también tiene forma
     // de pregunta — el oído de la pata solo oía las interrogativas
@@ -15565,7 +15622,11 @@ function splitCompound(raw: string): [string, string] | null {
     // shoes and…» no se partía: la cascada respondía la segunda pata
     // y la primera se perdía en silencio, el crimen mismo de la
     // familia compuesta con el idioma cambiado.
-    return c.family !== null || /\b(cuanto|cuanta|cuantos|cuantas|cuando|cual|cuales|quien|quienes|como|donde)\b/.test(foldQ(side)) || /\b(how much|how many|when|where|who|which|what)\b/.test(foldQ(side));
+    // BANCO COMPUESTA (2026-12-02): la lista española gana «que» —
+    // «¿qué tiempo hace…?» y «¿a qué hora…?» son patas con forma
+    // propia y sin ella no se partían: su pregunta se perdía entera
+    // dentro de la respuesta de la otra mitad, sin nombrarse.
+    return c.family !== null || /\b(cuanto|cuanta|cuantos|cuantas|cuando|cual|cuales|quien|quienes|como|donde|que)\b/.test(fSide) || /\b(how much|how many|when|where|who|which|what|why)\b/.test(fSide);
   };
   // OLA 60: dos preguntas con sus dos signos («¿…? ¿Y…?») también
   // son una compuesta — la conjunción no es la única costura, y la

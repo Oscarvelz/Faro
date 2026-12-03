@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.549",
+    date: "2026-12-02",
+    level: "grande",
+    title: { es: "Dos preguntas en una, las dos contestadas", en: "Two questions in one, both answered" },
+    points: {
+      es: [
+        "Si preguntas dos cosas en una sola pregunta — cuánto gastaste en zapatos y cuánto te debe Carlos — el Asesor contesta las dos, cada una con su cifra y su fuente.",
+        "Y si una de las dos no se puede contestar con lo que tu libro guarda, la otra llega igual y la que falta se nombra en voz alta: ninguna mitad se pierde en silencio.",
+        "El «¿me alcanza para…?» también se oye entero: si nombras una cuota, el Asesor camina su monto conocido contra tu queda; si el gasto va protegido — «sin faltar a la renta» — lo juzga con ese cuidado.",
+      ],
+      en: [
+        "If you ask two things in a single question — how much you spent on shoes and how much Carlos owes you — the Advisor answers both, each with its figure and its source.",
+        "And if one of the two can't be answered from what your book holds, the other still arrives and the missing one is named out loud: no half is lost in silence.",
+        "“Can I afford…?” is heard whole too: if you name a due, the Advisor walks its known amount against what's left; if the spend is protected — “without missing the rent” — it judges it with that care.",
+      ],
+    },
+  },
+  {
     version: "1.3.548",
     date: "2026-12-02",
     level: "grande",

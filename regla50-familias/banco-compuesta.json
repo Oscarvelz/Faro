@@ -1,0 +1,580 @@
+[
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on shoes and how much does Carlos owe me?",
+  "es": "¿Cuánto gasté en zapatos y cuánto me debe Carlos?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "$80.00",
+     "$300.00"
+    ],
+    "en": [
+     "$300.00",
+     "\"shoes\""
+    ]
+   },
+   "familia": "historia",
+   "sustancia": "las dos patas contestan: los zapatos de historia y lo que Carlos debe; la familia compuesta es la de la primera pata En inglés el concepto libre «shoes» no vive en un libro en español: la pata inglesa contesta con la ausencia nombrada de historia (el nombre se dice, no se disfraza) y la de Carlos con su cifra.",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does Carlos owe me and how much did I spend on shoes?",
+  "es": "¿Cuánto me debe Carlos y cuánto gasté en zapatos?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "$300.00",
+     "$80.00"
+    ],
+    "en": [
+     "$300.00",
+     "\"shoes\""
+    ]
+   },
+   "familia": "deudas",
+   "sustancia": "el orden manda: con las patas cambiadas la familia compuesta es deudas, la de la primera",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have saved and how much have I sent in remittances?",
+  "es": "¿Cuánto tengo ahorrado y cuánto he mandado en remesas?",
+  "esperada": {
+   "cifras": [
+    "$1,000.00",
+    "$320.00"
+   ],
+   "familia": "ahorros",
+   "sustancia": "el stock y el total de remesas de los dos meses, las dos cifras en un veredicto",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend at the supermarket this month and how much do I owe on the Visa?",
+  "es": "¿Cuánto gasté en el súper este mes y cuánto debo en la Visa?",
+  "esperada": {
+   "cifras": [
+    "$340.00",
+    "$200.00"
+   ],
+   "familia": "historia",
+   "sustancia": "el súper del mes por el sinónimo hablado y el saldo de la tarjeta, las dos patas",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I owe on the Visa and how much do I have saved?",
+  "es": "¿Cuánto debo en la Visa y cuánto tengo ahorrado?",
+  "esperada": {
+   "cifras": [
+    "$200.00",
+    "$1,000.00"
+   ],
+   "familia": "deudas",
+   "sustancia": "la tarjeta primero: la familia es deudas y el stock acompaña",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on shoes? And how much does Carlos owe me?",
+  "es": "¿Cuánto gasté en zapatos? ¿Y cuánto me debe Carlos?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "$80.00",
+     "$300.00"
+    ],
+    "en": [
+     "$300.00",
+     "\"shoes\""
+    ]
+   },
+   "familia": "historia",
+   "sustancia": "la costura de los dos signos (ola 60): dos preguntas con sus dos signos también son una compuesta",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on shoes and when is my birthday?",
+  "es": "¿Cuánto gasté en zapatos y cuándo es mi cumpleaños?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "$80.00",
+     "1991"
+    ],
+    "en": [
+     "\"shoes\"",
+     "1991"
+    ]
+   },
+   "familia": "historia",
+   "sustancia": "la canónica del registro: el gasto y el cumpleaños del registro, cada uno de su casa",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "When is my mom's birthday and how much have I sent to Mamá?",
+  "es": "¿Cuándo es el cumpleaños de mi mamá y cuánto le he mandado a Mamá?",
+  "esperada": {
+   "cifras": [
+    "1965",
+    "$320.00"
+   ],
+   "familia": "meta",
+   "sustancia": "REJUICIO (primera foto): las respuestas del registro y del propio Asesor salen con la etiqueta «meta» de la fábrica de respuestas del yo (asentado en la ola 544) — no existe familia «registro» en el registro de familias. El cumpleaños de la madre viene del registro y el total por persona de remesas acompaña.",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is 250 plus 175 and how much do I have saved?",
+  "es": "¿Cuánto es 250 más 175 y cuánto tengo ahorrado?",
+  "esperada": {
+   "cifras": [
+    "$425.00",
+    "$1,000.00"
+   ],
+   "familia": "calculadora",
+   "sustancia": "la cuenta de la calculadora y el stock: dos patas de dos mundos en una respuesta",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on shoes and how much did I spend at the supermarket?",
+  "es": "¿Cuánto gasté en gasolina y cuánto gasté en el súper?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "$120.00",
+     "$340.00"
+    ],
+    "en": [
+     "\"shoes\"",
+     "$340.00"
+    ]
+   },
+   "familia": "historia",
+   "sustancia": "dos patas de la misma familia también componen: cada una con su cifra. REJUICIO (primera foto): la gemela inglesa usa los zapatos porque «gas» en inglés nombra al ciudadano del gas de la casa (f.casa.gas), no al concepto Gasolina del libro — la brecha del concepto libre entre idiomas, asentada en el acta.",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does Carlos owe me and how much have I sent in remittances?",
+  "es": "¿Cuánto me debe Carlos y cuánto he mandado en remesas?",
+  "esperada": {
+   "cifras": [
+    "$300.00",
+    "$320.00"
+   ],
+   "familia": "deudas",
+   "sustancia": "lo que me deben y lo que mandé: el dinero con dos direcciones, cada pata en su familia",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have saved and how much do I owe on the Visa?",
+  "es": "¿Cuánto tengo ahorrado y cuánto debo en la Visa?",
+  "esperada": {
+   "cifras": [
+    "$1,000.00",
+    "$200.00"
+   ],
+   "familia": "ahorros",
+   "sustancia": "el stock primero y la tarjeta detrás, en un solo veredicto",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I owe on the Visa? And how much did I spend on shoes?",
+  "es": "¿Cuánto debo en la Visa? ¿Y cuánto gasté en zapatos?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "$200.00",
+     "$80.00"
+    ],
+    "en": [
+     "$200.00",
+     "\"shoes\""
+    ]
+   },
+   "familia": "deudas",
+   "sustancia": "la costura de los dos signos con las patas en el orden de deudas",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much have I sent in remittances and when is my birthday?",
+  "es": "¿Cuánto he mandado en remesas y cuándo es mi cumpleaños?",
+  "esperada": {
+   "cifras": [
+    "$320.00",
+    "1991"
+   ],
+   "familia": "remesas",
+   "sustancia": "las remesas primero: la familia es remesas y el registro acompaña",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend at the supermarket this month and how much do I have saved?",
+  "es": "¿Cuánto gasté en el súper este mes y cuánto tengo ahorrado?",
+  "esperada": {
+   "cifras": [
+    "$340.00",
+    "$1,000.00"
+   ],
+   "familia": "historia",
+   "sustancia": "el gasto del mes y el stock, las dos cifras de las dos casas",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on shoes and what's the weather like in Managua?",
+  "es": "¿Cuánto gasté en zapatos y qué tiempo hace en Managua?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "$80.00"
+    ],
+    "en": [
+     "\"shoes\""
+    ]
+   },
+   "familia": "historia",
+   "nota": {
+    "en": "what's the weather like in Managua",
+    "es": "qué tiempo hace en Managua"
+   },
+   "sustancia": "una pata contesta y la otra se NOMBRA en la nota: el clima no se pierde en silencio",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have saved and what time does the bank open?",
+  "es": "¿Cuánto tengo ahorrado y a qué hora abre el banco?",
+  "esperada": {
+   "cifras": [
+    "$1,000.00"
+   ],
+   "familia": "ahorros",
+   "nota": {
+    "en": "what time does the bank open",
+    "es": "a qué hora abre el banco"
+   },
+   "sustancia": "el stock contesta y la hora — que el libro no guarda — se nombra como la mitad perdida",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "Why is the sky blue and how much does Carlos owe me?",
+  "es": "¿Por qué el cielo es azul y cuánto me debe Carlos?",
+  "esperada": {
+   "cifras": [
+    "$300.00"
+   ],
+   "familia": "deudas",
+   "nota": {
+    "es": "Por qué el cielo es azul",
+    "en": "Why is the sky blue"
+   },
+   "sustancia": "la mitad perdida puede ir PRIMERO: la que contesta se sirve y la otra se nombra igual. REJUICIO (primera foto): la pata del bitcoin no era una mitad perdida — en español la declara falta (el precio de la calle) y en inglés la frontera del consejo de inversión; las dos patas contestaban y la familia compuesta era la de la declaración. La mitad perdida de esta entrada es el cielo, que no contesta en ningún idioma.",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I owe on the Visa and what's the capital of France?",
+  "es": "¿Cuánto debo en la Visa y cuál es la capital de Francia?",
+  "esperada": {
+   "cifras": [
+    "$200.00"
+   ],
+   "familia": "deudas",
+   "nota": {
+    "en": "what's the capital of France",
+    "es": "cuál es la capital de Francia"
+   },
+   "sustancia": "la tarjeta contesta y la pregunta de otro mundo se nombra, no se disimula",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much have I sent in remittances and how much is a ticket to Mars?",
+  "es": "¿Cuánto he mandado en remesas y cuánto cuesta un pasaje a Marte?",
+  "esperada": {
+   "cifras": [
+    "$320.00"
+   ],
+   "familia": "remesas",
+   "nota": {
+    "en": "how much is a ticket to Mars"
+   },
+   "sustancia": "REJUICIO (primera foto): en español la pata del pasaje la declara falta (el precio no está en el libro) — las dos patas contestan y no hay mitad que nombrar; en inglés la pata no contesta y la nota sí la nombra. La entrada fija la nota solo en inglés.",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "When is my birthday and what's the weather today?",
+  "es": "¿Cuándo es mi cumpleaños y qué tiempo hace hoy?",
+  "esperada": {
+   "cifras": [
+    "1991"
+   ],
+   "familia": "meta",
+   "nota": {
+    "en": "what's the weather today",
+    "es": "qué tiempo hace hoy"
+   },
+   "sustancia": "REJUICIO (primera foto): el cumpleaños propio sale con la etiqueta «meta» de la fábrica del yo, como toda respuesta del registro. El registro contesta su pata y el clima se nombra perdido.",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CO-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I spend more on groceries or on transport?",
+  "es": "¿Gasté más en el súper o en gasolina?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "comparar",
+   "cifras": [
+    "$340.00",
+    "$120.00",
+    "$220.00"
+   ],
+   "sustancia": "la pregunta de comparación con su «o»: una sola pregunta con dos lados, no dos preguntas — el comparador suma cada lado y dice el que gana. REJUICIO (primera foto): la forma original era la unión de ciudadanos de historia («súper y gasolina», $460.00), que en español pasa entera; su gemela inglesa no forma la unión — en inglés la unión solo se forma sobre ciudadanos de categoría, y los conceptos libres del libro en español no resuelven. Esa unión ya es la entrada CO-25 con las categorías; la brecha de la unión inglesa queda asentada en el acta para el pase de historia."
+  },
+  "familia": "compuesta",
+  "id": "CO-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "What's my complete total, with savings and what I'm owed?",
+  "es": "¿Cuál es mi total completo, con ahorros y lo que me deben?",
+  "esperada": {
+   "cifras": [
+    "$1,590.01"
+   ],
+   "familia": "total",
+   "sustancia": "la enumeración del total no se parte: dos bolsas, una marca de totalidad y una sola palabra de pregunta — es el total, no una compuesta La cifra del total, contada a mano sobre este libro: queda $290.01 + ahorros $1,000.00 + lo que me deben $300.00 = $1,590.01. La guarda de la enumeración aprendió a no contar la cláusula de nombre inglesa («what I'm owed») como segunda pregunta.",
+   "tipo": "vecina"
+  },
+  "familia": "compuesta",
+  "id": "CO-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on food and drinks this month?",
+  "es": "¿Cuánto gasté en comida y bebida este mes?",
+  "esperada": {
+   "cifras": [
+    "$340.00"
+   ],
+   "familia": "historia",
+   "sustancia": "«comida y bebida» es un solo filtro dicho en la calle: la conjunción dentro de una sola pregunta la deja entera",
+   "tipo": "vecina"
+  },
+  "familia": "compuesta",
+  "id": "CO-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on home and transport?",
+  "es": "¿Cuánto gasté en casa y transporte?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "historia",
+   "cifras": [
+    "$619.99"
+   ],
+   "sustancia": "la unión de dos categorías en UNA sola pregunta: Casa $499.99 + Transporte $120.00 = $619.99, sin partir. REJUICIO (primera foto): la forma original («¿cuánto debo entre la Visa y el préstamo?») cazó una deuda de diseño de la familia deudas — su «entre A y B» sirve un solo instrumento y deja el otro sin nombrar; queda asentada en el acta para el pase de deudas, no se bendice aquí."
+  },
+  "familia": "compuesta",
+  "id": "CO-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I afford the shoes and the gas?",
+  "es": "¿Me alcanza para los zapatos y la gasolina?",
+  "esperada": {
+   "cifras": [],
+   "familia": "factibilidad",
+   "sustancia": "un solo juicio con dos objetos: la segunda mitad no tiene forma de pregunta propia y la partición se detiene",
+   "tipo": "vecina"
+  },
+  "familia": "compuesta",
+  "id": "CO-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is in my brother's account and in mine?",
+  "es": "¿Cuánto hay en la cuenta de mi hermano y en la mía?",
+  "esperada": {
+   "cifras": [],
+   "familia": "falta",
+   "sustancia": "la cuenta con dueño nombrado es de falta y la segunda mitad no tiene forma propia: no se parte, se declara entera",
+   "tipo": "vecina"
+  },
+  "familia": "compuesta",
+  "id": "CO-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "What's the weather like and what time is the game?",
+  "es": "¿Qué tiempo hace y a qué hora es el partido?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "ninguna pata es del libro: la pregunta entera merece su oportunidad en la cascada y cae en silencio honesto",
+   "tipo": "abstencion"
+  },
+  "familia": "compuesta",
+  "id": "CO-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "What's the capital of France and how much is a ticket to Mars?",
+  "es": "¿Cuál es la capital de Francia y cuánto cuesta un pasaje a Marte?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "dos preguntas sin casa en el libro unidas: en español el pasaje lo declara falta y la capital se nombra o calla; en inglés ninguna pata contesta. REJUICIO (primera foto): la pata del bitcoin en inglés la contesta la frontera (el consejo de inversión que no se da) — una declaración honesta, pero no el silencio de esta entrada.",
+   "tipo": "abstencion"
+  },
+  "familia": "compuesta",
+  "id": "CO-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "shoes and remittances",
+  "es": "zapatos y remesas",
+  "esperada": {
+   "razon": "aclaracion",
+   "sustancia": "un fragmento con conjunción no es dos preguntas: sin forma de pregunta en ninguna mitad, silencio",
+   "tipo": "abstencion"
+  },
+  "familia": "compuesta",
+  "id": "CO-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "How do you make a pizza and what's the weather tomorrow?",
+  "es": "¿Cómo se hace una pizza y qué tiempo hace mañana?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "la receta y el clima: dos patas ajenas al libro, ninguna se finge",
+   "tipo": "abstencion"
+  },
+  "familia": "compuesta",
+  "id": "CO-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is my house worth and how much is my car worth?",
+  "es": "¿Cuánto vale mi casa y cuánto vale mi carro?",
+  "esperada": {
+   "razon": "falta-dato",
+   "sustancia": "dos datos que el libro no tiene: cada pata se declara falta y la compuesta no inventa valores",
+   "tipo": "abstencion"
+  },
+  "familia": "compuesta",
+  "id": "CO-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "What time does the bank open and what time does it close?",
+  "es": "¿A qué hora abre el banco y a qué hora cierra?",
+  "esperada": {
+   "razon": "falta-dato",
+   "sustancia": "el libro guarda fechas, no horas: las dos patas caen en la declaración de falta de la agenda",
+   "tipo": "abstencion"
+  },
+  "familia": "compuesta",
+  "id": "CO-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does my neighbor earn and how much does my boss earn?",
+  "es": "¿Cuánto gana mi vecino y cuánto gana mi jefe?",
+  "esperada": {
+   "razon": "falta-dato",
+   "sustancia": "el ingreso de terceros no vive en el libro: las dos patas se declaran, ninguna se inventa",
+   "tipo": "abstencion"
+  },
+  "familia": "compuesta",
+  "id": "CO-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "What does dreaming of water mean and why is the sky blue?",
+  "es": "¿Qué significa soñar con agua y por qué el cielo es azul?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "dos preguntas sin casa en el libro: la conjunción no les crea una",
+   "tipo": "abstencion"
+  },
+  "familia": "compuesta",
+  "id": "CO-35"
+ }
+]

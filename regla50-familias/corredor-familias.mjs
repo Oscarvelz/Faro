@@ -43,7 +43,12 @@ for (const e of banco) {
     } else {
       if (r.kind !== "answer") { fallos.push(`${lang}: silencio`); continue; }
       if (r.family !== esp.familia) { fallos.push(`${lang}: fue a ${r.family}`); continue; }
-      const faltan = (esp.cifras ?? []).filter((cf) => !r.verdict.includes(cf));
+      // Las cifras pueden fijarse por idioma ({es:[…], en:[…]}) cuando
+      // la respuesta honesta difiere por idioma — el concepto libre de
+      // un libro en español se nombra como ausente en inglés, y esa
+      // declaración también se fija (banco de compuesta, 2026-12-02).
+      const cifrasEsp = Array.isArray(esp.cifras) ? esp.cifras : (esp.cifras?.[lang] ?? []);
+      const faltan = cifrasEsp.filter((cf) => !r.verdict.includes(cf));
       if (faltan.length) fallos.push(`${lang}: familia bien pero faltan cifras ${faltan.join(", ")}`);
       // LA PUERTA (familia puente): cuando la entrada fija una puerta,
       // la respuesta debe llevar la acción a ese destino de askmap; con
@@ -53,6 +58,14 @@ for (const e of banco) {
         const targets = (r.actions ?? []).map((a) => a.target);
         if (esp.puerta === "ninguna") { if (targets.length) fallos.push(`${lang}: lleva puerta ${targets.join(",")} y no debía`); }
         else if (!targets.includes(esp.puerta)) fallos.push(`${lang}: sin la puerta ${esp.puerta} (trae: ${targets.join(",") || "ninguna"})`);
+      }
+      // LA NOTA QUE NOMBRA LA MITAD PERDIDA (familia compuesta):
+      // cuando la entrada fija un texto de nota por idioma, la
+      // respuesta debe traerlo en su nota — la mitad que no se pudo
+      // responder se nombra, jamás se pierde en silencio.
+      if (esp.nota) {
+        const want = esp.nota[lang];
+        if (want && !(r.note ?? "").includes(want)) fallos.push(`${lang}: la nota no nombra «${want}» (trae: ${(r.note ?? "—").slice(0, 90)})`);
       }
     }
   }
