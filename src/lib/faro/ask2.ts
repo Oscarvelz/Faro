@@ -1088,8 +1088,14 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
       };
     }
 
-    /* ¿CUÁNTO DEBERÍA?: la vara es su meta, no una regla importada. */
-    if (/(cuanto deberia|cuanto debo (ahorrar|guardar|apartar)|deberia (estar )?(ahorrando|guardando|apartando)|how much should i (be saving|save|set aside))/.test(folded)) {
+    /* ¿CUÁNTO DEBERÍA?: la vara es su meta, no una regla importada.
+     * REGLA DE 50 DE META (2026-12-03): si la pregunta trae su
+     * propia meta con su cifra («¿cuánto debo ahorrar para tener
+     * $500 en 15 días?»), no es esta boca — la vara del colchón no
+     * contesta una meta traída con su plazo, y servirla disfraza
+     * la respuesta. La boca cede y la cascada sigue. */
+    if (/(cuanto deberia|cuanto debo (ahorrar|guardar|apartar)|deberia (estar )?(ahorrando|guardando|apartando)|how much should i (be saving|save|set aside))/.test(folded)
+      && !/(para (tener|llegar|juntar)|to (have|reach|save up)) (c\$|\$)?\s?\d/.test(folded)) {
       const gap = Math.max(0, targetCushion - haveCushion);
       return {
         kind: "answer", family: "ahorros",
@@ -8765,8 +8771,13 @@ function metaStrongShape(c: Ctx, folded: string, raw: string): boolean {
   if (/(mes de gastos|mes de gasto|month of (expenses|spending))/.test(folded)
     && !/(cushion|colchon)/.test(folded)
     && !/(quiero|i want|en caso|in case|por si|if i (lose|get)|si (pierdo|se cierra|me quedo))/.test(folded)) return false;
-  const ctx = /(ahorr|guard|junt|apart|save|saved|saving|set aside|meta|goal|fondo|fund|complet|colchon|cushion|backup|emergency|emergencia)/.test(folded)
-    || (amounts.length > 0 && /(para|for) /.test(folded));
+  const ctx = /(ahorr|guard|junt|apart|save|saved|saving|set aside|setting aside|meta|goal|fondo|fund|complet|colchon|cushion|backup|emergency|emergencia)/.test(folded)
+    || (amounts.length > 0 && /(para|for) /.test(folded))
+    /* REGLA DE 50 DE META (2026-12-03): la necesidad con su
+     * llegada y su cifra trae su contexto («how much do I still
+     * need to reach $1,000?»): no trae palabra de guardado ni
+     * «para», y la brecha inglesa moría en silencio. */
+    || (amounts.length > 0 && /(reach|get to|hit)/.test(folded) && /(need|missing|short)/.test(folded));
   const thingVeto = /(pagar|pagando|terminar de pagar|pay off|paying off|to pay\b|prestamo|deuda|tarjeta|loan|debt|credit card|que llegue|que empiece)/.test(folded);
   const bareThing = /(para|for) (un |una |a |an |the )?[a-z]/.test(folded) && !thingVeto
     /* La meta a secas, cerrando la frase y sin monto, no es una
@@ -8776,9 +8787,9 @@ function metaStrongShape(c: Ctx, folded: string, raw: string): boolean {
   const gapForm = /(cuanto (es lo que )?(me )?falta|cuanto falta|que (tanto )?(me )?falta|me falta (mucho|poco)|cuanto mas|how much more|how much (am i )?(still )?missing|how much is (still )?missing|missing how much|how much.{0,24}(left|still).{0,16}(raise|gather|save|put together|cover)|how much do i (still )?need|what'?s left|what is missing)/.test(folded)
     || (/\bmissing\b/.test(folded) && (amounts.length > 0 || /how much/.test(folded)) && /(para|for) /.test(folded));
   if (gapForm && (ctx || bareThing)) return true;
-  const reachForm = /(llego|llegare|llegaria|voy a llegar|alcanz|will i (hit|reach)|going to reach|reach my|do i (reach|get to|hit)|can i raise|am i far from|how far am i|on track|where am i on|tendre (los |la |el |ese |esa |mis )?(c\$|\$|\d)|raise (c\$|\$|\d))/.test(folded);
+  const reachForm = /(llego|llegare|llegaria|voy a lleg\w+|alcanz|will i (hit|reach)|going to reach|reach my|do i (reach|get to|hit)|can i raise|am i far from|how far am i|on track|where am i on|tendre (los |la |el |ese |esa |mis )?(c\$|\$|\d)|raise (c\$|\$|\d))/.test(folded);
   const foldedNoPace = folded.replace(/(apartando|aparto|set aside|setting aside|saving|save|ahorrando|ahorro|guardando|guardo) (de )?(c\$|\$)?\s?[\d][\d.,]*\s?(dolares|dollars|cordobas)?/g, " ");
-  const pace = /(cada (semana|mes|quincena|viernes|dia)|every (week|month|friday|day)|por (semana|mes|quincena)|a la semana|weekly|monthly|per (week|month))/.test(folded)
+  const pace = /(cada (semana|mes|quincena|viernes|dia)|every (week|month|friday|day)|por (semana|mes|quincena)|a la semana|al mes|a month|a week|weekly|monthly|per (week|month))/.test(folded)
     && /(apart|set aside|setting aside|saving|save|guardando|ahorrando)/.test(folded)
     && !/(cuanto tendre|cuanto voy a tener|cuanto juntare|cuanto voy a juntar|how much will i have)/.test(folded)
     && (/(c\$|\$)\s?[\d]/.test(foldedNoPace) || /(viaje|trip|carro|car|casa|house|fondo|fund|emergencia|emergency)/.test(foldedNoPace))
@@ -8792,11 +8803,26 @@ function metaStrongShape(c: Ctx, folded: string, raw: string): boolean {
    * December at my current saving pace?». */
   const wordAmount = /(thousand|hundred|million|\bmil\b|\bcien\b|doscientos|trescientos|cuatrocientos|quinientos|seiscientos|setecientos|ochocientos|novecientos)/.test(folded);
   if (reachForm && ctx && wordAmount && /(saving|ahorr|pace|ritmo|meta|goal)/.test(folded)) return true;
+  /* REGLA DE 50 DE META (2026-12-03) · LA PRESCRIPCIÓN Y EL
+   * ALCANCE CON SU COSA: la cuenta recta («¿cuánto tengo que
+   * ahorrar… para llegar a $X en N meses?») no trae brecha ni
+   * alcance y la tasa la oía antes por su «%» traído; y el
+   * alcance con la cosa nombrada («¿voy a llegar a la meta del
+   * carro?») no trae monto y moría en la costura del Camino. La
+   * puerta solo adelanta la llamada: si la familia no responde,
+   * la cascada sigue intacta. */
+  if (/(cuanto (tengo|debo|necesito|hay) que (ahorrar|guardar|apartar)|cuanto (debo|deberia|necesito) (ahorrar|apartar)|how much (do i|should i|would i) (need to )?(save|set aside|put away))/.test(folded)
+    && (amounts.length > 0 || /(en|in) (\d+|un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce) (meses|months)|en un ano|in a year/.test(folded))) return true;
+  if (reachForm && ctx && /(viaje|trip|carro|car|casa|house|fondo|fund|emergencia|emergency|colchon|cushion|meta|goal)/.test(folded)) return true;
   return false;
 }
 
 function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
-  const tardaria = /(tardaria|tardare|cuanto tiempo|how long)/.test(folded) && /(juntar|ahorrar|reunir|save up|reach|get to)/.test(folded);
+  /* REGLA DE 50 DE META (2026-12-03): el cuándo también se
+   * pregunta «¿en cuántos meses junto…?» / «in how many months
+   * do I save up…?» — la misma boca del ritmo medido con la
+   * pregunta por el conteo de meses, no por el tiempo a secas. */
+  const tardaria = /(tardaria|tardare|cuanto tiempo|how long|en cuantos meses|how many months)/.test(folded) && /(juntar|junto|ahorrar|reunir|save up|reach|get to)/.test(folded);
   /* PARES DE CONTRASTE (2026-11-30) · LA META VECINA DE AHORROS: el
    * examen sellado de las 4.400 contó 33 de meta cayendo a ahorros y
    * el banco de pares lo confirmó 0 de 16: la puerta clásica solo oía
@@ -8808,7 +8834,7 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
    * significado: una cifra-meta contra la que se mide lo guardado.
    * Por eso cada boca exige su contexto de guardado o de meta, y el
    * stock a secas («¿cuánto llevo ahorrado?») sigue sin entrar aquí. */
-  const ctxMeta = /(ahorr|guard|junt|apart|save|saved|saving|set aside|meta|goal|fondo|fund|enganche|down payment|complet|colchon|cushion|backup|emergency|emergencia)/.test(folded);
+  const ctxMeta = /(ahorr|guard|junt|apart|save|saved|saving|set aside|setting aside|put together|meta|goal|fondo|fund|enganche|down payment|complet|colchon|cushion|backup|emergency|emergencia)/.test(folded);
   /* ENCARGO 4 (2026-12-01) · EL CONTEXTO DE LA META TAMBIÉN LO TRAE
    * LA COSA CON SU MONTO: el banco de diseño de la otra mano (941
    * pares, filtrado por Hark) mostró la puerta muriendo en su
@@ -8819,7 +8845,11 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
    * tras el «para» también, con sus vetos: pagar una deuda o un
    * recibo no es una meta, y la llegada de un día tampoco. */
   const amountsUp = amountsIn(raw, c.display);
-  const ctxGoal = ctxMeta || (amountsUp.length > 0 && /(para|for) /.test(folded));
+  const ctxGoal = ctxMeta || (amountsUp.length > 0 && /(para|for) /.test(folded))
+    /* REGLA DE 50 DE META (2026-12-03): la necesidad con su
+     * llegada y su cifra («how much do I still need to reach
+     * $1,000?») trae su contexto sin palabra de guardado. */
+    || (amountsUp.length > 0 && /(reach|get to|hit)/.test(folded) && /(need|missing|short)/.test(folded));
   const thingVeto = /(pagar|pagando|terminar de pagar|pay off|paying off|to pay\b|prestamo|deuda|tarjeta|loan|debt|credit card|que llegue|que empiece|que sea (lunes|martes|miercoles|jueves|viernes|sabado|domingo))/.test(folded);
   const bareThing = /(para|for) (un |una |a |an |the )?[a-z]/.test(folded) && !thingVeto
     /* La meta a secas, cerrando la frase y sin monto, no es una
@@ -8879,7 +8909,7 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
    * de esta boca trae su monto con artículo («tendré los 13,500»);
    * el «¿cuánto tendré?» a secas, sin monto-meta, sigue siendo la
    * proyección de la vecina. */
-  const reachForm = /(llego|llegare|llegaria|voy a llegar|alcanz|am i going to reach|will i (hit|reach)|going to reach|reach my|me alcanza (lo|el|mi)|do i (reach|get to|hit)|can i raise|am i far from|how far am i|on track|where am i on|tendre (los |la |el |ese |esa |mis )?(c\$|\$|\d)|raise (c\$|\$|\d))/.test(folded);
+  const reachForm = /(llego|llegare|llegaria|voy a lleg\w+|alcanz|am i going to reach|will i (hit|reach)|will i have (the )?(c\$|\$|\d)|going to reach|reach my|me alcanza (lo|el|mi)|do i (reach|get to|hit)|can i raise|am i far from|how far am i|on track|where am i on|tendre (los |la |el |ese |esa |mis )?(c\$|\$|\d)|raise (c\$|\$|\d)|is (what i'?ve|what i have) saved enough|saved enough|enough saved)/.test(folded);
   /* El «¿me alcanza?» a secas es de dos casas: con el stock o la
    * meta nombrados («¿me alcanza lo ahorrado para el viaje?») es
    * el alcance de la meta; con el marco del gasto («¿me alcanza
@@ -8887,10 +8917,14 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
    * alcanza sin tocar…?») es la decisión de factibilidad. La boca
    * del alcance por «alcanz» sola exige el stock o la meta a la
    * vista y cede ante el marco del gasto. */
-  const reachOther = /(llego|llegare|llegaria|voy a llegar|am i going to reach|will i (hit|reach)|going to reach|reach my|do i (reach|get to|hit)|can i raise|am i far from|how far am i|on track|where am i on|tendre (los |la |el |ese |esa |mis )?(c\$|\$|\d)|raise (c\$|\$|\d))/.test(folded);
-  const stockNamed = /(lo ahorrado|lo guardado|lo juntado|lo que tengo (ahorrado|guardado)|mis ahorros|my savings|what i have saved|meta|goal)/.test(folded);
+  const reachOther = /(llego|llegare|llegaria|voy a lleg\w+|am i going to reach|will i (hit|reach)|will i have (the )?(c\$|\$|\d)|going to reach|reach my|do i (reach|get to|hit)|can i raise|am i far from|how far am i|on track|where am i on|tendre (los |la |el |ese |esa |mis )?(c\$|\$|\d)|raise (c\$|\$|\d))/.test(folded);
+  const stockNamed = /(lo ahorrado|lo guardado|lo juntado|lo que tengo (ahorrado|guardado)|mis ahorros|my savings|what i have saved|what i'?ve saved|saved enough|meta|goal)/.test(folded);
   const spendFrame = /(sin tocar|sin faltar|sin quebrar|without touching|without breaking|soltar|pagar|pague|cubrir|pay for|cover the)/.test(folded);
-  const reach = reachForm && (ctxGoal || bareThing) && goalish && !cfFrame
+  /* REGLA DE 50 DE META (2026-12-03): la cosa nombrada tras el
+   * «para» también es una meta a la vista («is what I've saved
+   * enough FOR THE TRIP?»): el alcance se juzga con ella, no
+   * solo con el monto o el mes. */
+  const reach = reachForm && (ctxGoal || bareThing) && (goalish || bareThing) && !cfFrame
     && (reachOther || (stockNamed && !spendFrame));
   /* ENCARGO 4 · LA META CON SU RITMO («¿tendré los $X para la cosa
    * si aparto $Y cada semana?», «¿qué me falta para la cosa
@@ -8908,11 +8942,71 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
    * («¿cuánto tendré…?», «how much will I have…?») y exige que,
    * quitado el monto del ritmo, quede una cifra-meta o la cosa. */
   const foldedNoPace = folded.replace(/(apartando|aparto|set aside|setting aside|saving|save|ahorrando|ahorro|guardando|guardo) (de )?(c\$|\$)?\s?[\d][\d.,]*\s?(dolares|dollars|cordobas)?/g, " ");
-  const paceGoal = /(cada (semana|mes|quincena|viernes|dia)|every (week|month|friday|day)|por (semana|mes|quincena)|a la semana|weekly|monthly|per (week|month))/.test(folded)
+  const paceGoal = /(cada (semana|mes|quincena|viernes|dia)|every (week|month|friday|day)|por (semana|mes|quincena)|a la semana|al mes|a month|a week|weekly|monthly|per (week|month))/.test(folded)
     && /(apart|set aside|setting aside|saving|save|guardando|ahorrando)/.test(folded)
     && !/(cuanto tendre|cuanto voy a tener|cuanto juntare|cuanto voy a juntar|how much will i have)/.test(folded)
     && (/((c\$|\$)\s?[\d]|[\d][\d.,]*\s?(dolares|dollars|cordobas))/.test(foldedNoPace) || goalThing) && (gapForm || reachForm) && !cfFrame;
-  const whenForm = /(en que mes|para cuando|cuando (junto|lleg|tengo)|when will i|when do i (reach|have))/.test(folded) && ctxMeta && !cfFrame;
+  const whenForm = /(en que mes|para cuando|cuando (junto|lleg|tengo)|when will i|when do i (reach|have)|in which month|which month (will|do) i)/.test(folded) && ctxMeta && !cfFrame;
+  /* REGLA DE 50 DE META (2026-12-03) · LOS MESES COMO META
+   * NOMBRADA: «quiero acumular tres meses de gastos como
+   * respaldo mínimo: ¿cuánto falta para el mínimo?», «la
+   * tranquilidad que busco son tres meses de gastos», «la meta
+   * es aguantar seis meses de gastos» — los meses de gasto son
+   * LA META que la persona se puso, no la vara a secas de
+   * ahorros (esa es «¿cuánto me falta para un mes de gastos?»,
+   * su forma canónica, que sigue vetada de esta familia). Con
+   * el marco de la meta a la vista (el quiero, el busco, la
+   * meta es, el respaldo, el colchón), la brecha se despeja
+   * aquí: N × el mes medido (el esencial; el de sueldo, si la
+   * unidad es el sueldo) contra el colchón de hoy. La rama va
+   * ANTES de la puerta porque el veto del colchón apaga la
+   * brecha de estas formas en la puerta misma. */
+  {
+    const mGoal = folded.match(/(medio ano|half a year) de (gastos|expenses|spending)|(\d+|un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|one|two|three|four|five|six|seven|eight|nine|ten|twelve) (meses|months) de (gastos|expenses|sueldo|salary)|(\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve) months? of (expenses|spending|salary)/);
+    const bareAhorrosForm = /(para|to have) (un|una|a) (mes|month) de (gastos|expenses)/.test(folded);
+    const goalFrame = /(quiero|busco|looking for|la meta es|the goal is|como respaldo|como minimo|as a minimum|para (esa|ese) |para contar|colchon|cushion|backup|respaldo|tranquilidad|the calm|cubrir|covered|guardad)/.test(folded);
+    if (mGoal && !bareAhorrosForm && goalFrame && amountsUp.length === 0 && (gapForm || /(cuanto falta|how much is missing|how much missing)/.test(folded)) && !cfFrame) {
+      const nG = mGoal[1] ? 6 : (Number(mGoal[3] ?? mGoal[6]) || WORD_NUM[mGoal[3] ?? mGoal[6]] || 0);
+      const isSalary = /(sueldo|salary)/.test(mGoal[0]);
+      if (nG > 0) {
+        const raG = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
+        const setMG = c.state.settings.emergencyMonths || 3;
+        let monthG = setMG > 0 ? Math.round(raG.cushionMinor / setMG) : 0;
+        if (isSalary) {
+          const inByMonth = Object.entries(c.state.months).filter(([k]) => k <= c.key).map(([, mo]) => mo.lines.filter((l) => String(l.kind).startsWith("income")).reduce((a, l) => a + Math.abs(view(c, l)), 0)).filter((v) => v > 0).sort((a, b) => a - b);
+          monthG = inByMonth.length ? inByMonth[Math.floor(inByMonth.length / 2)] : 0;
+        }
+        if (monthG > 0) {
+          const targetG2 = monthG * nG;
+          const gapG = targetG2 - raG.cushionStock;
+          const unitTxt = isSalary ? L(c.lang, "meses de sueldo", "months of salary") : L(c.lang, "meses de gastos", "months of expenses");
+          const yardTxt = isSalary ? L(c.lang, "tu ingreso mensual medido", "your measured monthly income") : L(c.lang, "tu mes esencial medido", "your measured essential month");
+          if (gapG <= 0) return { kind: "answer", family: "meta", verdict: L(c.lang, `Ya lo tienes: tu colchón es ${c.money(raG.cushionStock)} y ${nG} ${unitTxt} (${c.money(targetG2)}) ya están cubiertos.`, `You already have it: your cushion is ${c.money(raG.cushionStock)} and ${nG} ${unitTxt} (${c.money(targetG2)}) are already covered.`), pieces: [{ label: L(c.lang, "Tu colchón", "Your cushion"), minor: raG.cushionStock }, { label: L(c.lang, "La meta", "The goal"), minor: targetG2 }], note: null, source: ["ahorros.stock"], lines: 0 };
+          return {
+            kind: "answer", family: "meta",
+            verdict: L(c.lang, `Para juntar ${nG} ${unitTxt} te faltan ${c.money(gapG)}: ${yardTxt} es ${c.money(monthG)}, así que la meta son ${c.money(targetG2)}, y tu colchón hoy es ${c.money(raG.cushionStock)}.`, `To put together ${nG} ${unitTxt} you're ${c.money(gapG)} short: ${yardTxt} is ${c.money(monthG)}, so the goal is ${c.money(targetG2)}, and your cushion today is ${c.money(raG.cushionStock)}.`),
+            pieces: [
+              { label: L(c.lang, "La meta", "The goal"), minor: targetG2 },
+              { label: L(c.lang, "Tu colchón", "Your cushion"), minor: raG.cushionStock },
+              { label: L(c.lang, "Te falta", "Still to go"), minor: gapG },
+            ],
+            note: L(c.lang, "La vara es tu mes medido — la misma con la que Ahorros mide tu colchón; los meses de tu pregunta son la unidad de la meta, no un monto.", "The yardstick is your measured month — the same one Savings measures your cushion with; the months in your question are the goal's unit, not an amount."),
+            source: ["ahorros.stock"], lines: 0,
+          };
+        }
+      }
+    }
+  }
+  /* REGLA DE 50 DE META (2026-12-03) · LA DURACIÓN DEL
+   * GUARDADO NO ES UNA META: «for how many months is what
+   * I've saved enough?» pregunta cuántos meses dura lo
+   * guardado — la medida de respaldo — y la suficiencia
+   * inglesa de la llegada («is what i've saved enough») la
+   * robaba para la declaración de la meta. Sin monto y sin
+   * cosa-meta, la pregunta de duración sobre el guardado no
+   * despeja nada en esta familia: calla aquí y la medida
+   * contesta en su asiento. */
+  if (!amountsUp.length && !goalThing && /(for how many months|how many months (is|will|does|can|would)|para cuantos meses|cuantos meses (me )?(alcanza|dura|aguanta|rinde))/.test(folded)) return null;
   if (!tardaria && !gap && !reach && !whenForm && !paceGoal && !/(cuanto (tengo|debo|necesito|hay) que (ahorrar|guardar|apartar)|cuanto (debo|deberia|necesito) (ahorrar|apartar)|cuanto ahorrar|cuanto apartar|how much (do i|should i|would i) (need to )?(save(?! up)|set aside|put away)|how much to save)/.test(folded)) return null;
   /* PROYECCIÓN (Regla de 50, 2026-12-03): «save up» (juntar) no
    * es «save» (cuánto ahorrar): la puerta de arriba ya no lo oye
@@ -8925,7 +9019,7 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
    * robó 53 bien de ese banco y se retiró entera. La frontera
    * fina quedó del otro lado: la proyección cede la llegada
    * con meta y horizonte en su propia puerta. */
-  const amounts = amountsUp;
+  let amounts = amountsUp;
   // OLA 28 (Familia 2, E28-2): el plazo oye «in» además de «en» —
   // la regex traía «(meses|months)» bilingüe tras un «en» solo
   // español, y «in 10 months» no casaba: la meta inglesa moría con
@@ -8938,7 +9032,16 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
   // próxima ocurrencia de ese mes: de octubre a diciembre hay 2 meses.
   let namedMonths: number | null = null;
   if (!plazo) {
-    for (let i = 1; i <= 12; i++) {
+    /* REGLA DE 50 DE META (2026-12-03): «fin de año» / «end of
+     * the year» es diciembre nombrado sin su nombre — el
+     * horizonte de la caminata y de la cuenta recta. */
+    if (/(fin de ano|fin del ano|end of the year)/.test(folded)) {
+      const curY = Number(c.key.slice(5, 7));
+      let diffY = 12 - curY;
+      if (diffY < 0) diffY += 12;
+      namedMonths = diffY;
+    }
+    for (let i = 1; i <= 12 && namedMonths === null; i++) {
       const [es, en] = MONTH_LABELS[String(i)];
       if (new RegExp(`(^|[^a-z])${es}([^a-z]|$)`).test(folded) || new RegExp(`(^|[^a-z])${en.toLowerCase()}([^a-z]|$)`).test(folded)) {
         const cur = Number(c.key.slice(5, 7));
@@ -8950,6 +9053,122 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
     }
   }
   const months = plazo ? (Number(plazo[1]) || WORD_NUM[plazo[1]] || 0) : (namedMonths ?? 0);
+  /* REGLA DE 50 DE META (2026-12-03) · LOS MESES DE COLCHÓN SON
+   * UNA META CON SU CIFRA: «¿cuánto me falta para tener 3 meses
+   * de colchón?» traía el 3 como si fuera el monto ($3.00) y la
+   * familia declaraba la meta cumplida. El 3 ahí es de MESES: la
+   * meta es N × el mes esencial medido (la misma vara del
+   * colchón de ahorros) y la brecha se mide contra el colchón de
+   * hoy, no contra el stock entero. */
+  const cushionN = folded.match(/(\d+|un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|one|two|three|four|five|six|seven|eight|nine|ten) (meses|months) de colchon|(\d+|one|two|three|four|five|six|seven|eight|nine|ten) months of cushion/);
+  if (cushionN && (gap || reach)) {
+    const nC = Number(cushionN[1] ?? cushionN[3]) || WORD_NUM[cushionN[1] ?? cushionN[3]] || 0;
+    if (nC > 0) {
+      const raC = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
+      const setMonths = c.state.settings.emergencyMonths || 3;
+      const monthMinor = setMonths > 0 ? Math.round(raC.cushionMinor / setMonths) : 0;
+      if (monthMinor > 0) {
+        const targetC = monthMinor * nC;
+        const gapC = targetC - raC.cushionStock;
+        if (gapC <= 0) return { kind: "answer", family: "meta", verdict: L(c.lang, `Ya lo tienes: tu colchón es ${c.money(raC.cushionStock)} y ${nC} meses de tu mes esencial medido (${c.money(monthMinor)}) son ${c.money(targetC)}.`, `You already have it: your cushion is ${c.money(raC.cushionStock)} and ${nC} months of your measured essential month (${c.money(monthMinor)}) come to ${c.money(targetC)}.`), pieces: [{ label: L(c.lang, "Tu colchón", "Your cushion"), minor: raC.cushionStock }, { label: L(c.lang, "La meta", "The goal"), minor: targetC }], note: null, source: ["ahorros.stock"], lines: 0 };
+        return {
+          kind: "answer", family: "meta",
+          verdict: L(c.lang, `Para tener ${nC} meses de colchón te faltan ${c.money(gapC)}: tu mes esencial medido es ${c.money(monthMinor)}, así que la meta son ${c.money(targetC)}, y tu colchón hoy es ${c.money(raC.cushionStock)}.`, `To have ${nC} months of cushion you're ${c.money(gapC)} short: your measured essential month is ${c.money(monthMinor)}, so the goal is ${c.money(targetC)}, and your cushion today is ${c.money(raC.cushionStock)}.`),
+          pieces: [
+            { label: L(c.lang, "La meta", "The goal"), minor: targetC },
+            { label: L(c.lang, "Tu colchón", "Your cushion"), minor: raC.cushionStock },
+            { label: L(c.lang, "Te falta", "Still to go"), minor: gapC },
+          ],
+          note: L(c.lang, "La vara es tu mes esencial medido — la misma con la que Ahorros mide tu colchón; el «meses» de tu pregunta es la unidad, no un monto.", "The yardstick is your measured essential month — the same one Savings measures your cushion with; the \"months\" in your question is the unit, not an amount."),
+          source: ["ahorros.stock"], lines: 0,
+        };
+      }
+    }
+  }
+  /* REGLA DE 50 DE META (2026-12-03) · LA META DICHA EN LETRAS:
+   * «¿cuánto me falta para los quinientos que quiero guardar?»
+   * caía en la declaración de monto ausente, porque el lector de
+   * cifras no lee letras — pero la meta ESTÁ dicha. La cantidad
+   * en palabras se vuelve la cifra-meta y la brecha se despeja
+   * como con cualquier monto. */
+  if (!amounts.length && (gap || reach)) {
+    const WORD_AMT: [RegExp, number][] = [
+      [/\bnovecientos\b|\bnine hundred\b/, 900], [/\bochocientos\b|\beight hundred\b/, 800],
+      [/\bsetecientos\b|\bseven hundred\b/, 700], [/\bseiscientos\b|\bsix hundred\b/, 600],
+      [/\bquinientos\b|\bfive hundred\b/, 500], [/\bcuatrocientos\b|\bfour hundred\b/, 400],
+      [/\btrescientos\b|\bthree hundred\b/, 300], [/\bdoscientos\b|\btwo hundred\b/, 200],
+      [/\bmil\b|\bthousand\b/, 1000], [/\bcien\b|\bhundred\b/, 100],
+    ];
+    for (const [reW, valW] of WORD_AMT) {
+      const mW = folded.match(reW);
+      if (mW) { amounts = [{ minor: valW * 100, currency: c.display, label: mW[0] }]; break; }
+    }
+  }
+  /* REGLA DE 50 DE META (2026-12-03) · LA CAMINATA DEL APORTE
+   * TRAÍDO (la deuda de proyección, su PR-08): «¿llego a $1,000
+   * para fin de año apartando $100 al mes?» recibía la brecha a
+   * secas — la familia ignoraba el aporte y la fecha que la
+   * pregunta trae. Con las tres piezas (meta, aporte con su
+   * cadencia, horizonte) la llegada se CAMINA: el stock más los
+   * aportes completos que caben hasta el horizonte, contra la
+   * meta; si no llega, la brecha a la fecha y el apartado que
+   * haría falta. */
+  if (paceGoal && months > 0 && amounts.length) {
+    const paceM = folded.match(/(?:apartando|aparto|set aside|setting aside|saving|save|ahorrando|ahorro|guardando|guardo)(?: de)? (?:c\$|\$)?\s?(\d[\d.,]*)/);
+    if (paceM) {
+      const paceMinor = Math.round(Number.parseFloat(paceM[1].replace(/,/g, "")) * 100);
+      const conv = amounts.map((a) => convertMinor(a.minor, a.currency, c.display, c.rateE4));
+      const targetW = Math.max(...conv.filter((v) => v !== paceMinor), 0) || Math.max(...conv);
+      if (paceMinor > 0 && targetW > 0 && conv.some((v) => v !== paceMinor)) {
+        const cadM = folded.slice(paceM.index ?? 0).match(/(cada|every|por|per|a la|al|a) (semana|mes|quincena|dia|week|month|fortnight|day)/);
+        const cad = cadM ? cadM[2] : "mes";
+        const stockW = savingsStock(c.state, c.key);
+        const [ty, tm] = [Number(c.today.slice(0, 4)), Number(c.today.slice(5, 7))];
+        const hIdx = (tm - 1) + months;
+        const hDate = new Date(Date.UTC(ty + Math.floor(hIdx / 12), hIdx % 12 + 1, 0));
+        const daysW = Math.max(0, Math.round((hDate.getTime() - new Date(`${c.today}T12:00:00Z`).getTime()) / 86400000));
+        const periods = /semana|week/.test(cad) ? Math.floor(daysW / 7)
+          : /quincena|fortnight/.test(cad) ? Math.floor(daysW / 14)
+          : /dia|day/.test(cad) ? daysW : months;
+        const projected = stockW.total + paceMinor * periods;
+        const horizonTxt = /(fin de ano|fin del ano|end of the year)/.test(folded)
+          ? L(c.lang, "fin de año", "the end of the year")
+          : plazo ? L(c.lang, `en ${months} meses`, `in ${months} months`)
+          : L(c.lang, `para ${MONTH_LABELS[hIdx % 12 + 1][c.lang === "en" ? 1 : 0]}`, `by ${MONTH_LABELS[hIdx % 12 + 1][1]}`);
+        const cadTxt = /semana|week/.test(cad) ? L(c.lang, "a la semana", "a week")
+          : /quincena|fortnight/.test(cad) ? L(c.lang, "a la quincena", "every two weeks")
+          : /dia|day/.test(cad) ? L(c.lang, "al día", "a day") : L(c.lang, "al mes", "a month");
+        if (projected >= targetW) {
+          return {
+            kind: "answer", family: "meta",
+            verdict: projected - targetW === 0
+              ? L(c.lang, `Sí llegas, justo: apartando ${c.money(paceMinor)} ${cadTxt}, para ${horizonTxt} tendrás ${c.money(projected)} — tu meta exacta. Hoy tienes guardado ${c.money(stockW.total)}.`, `Yes, you reach it, exactly: setting aside ${c.money(paceMinor)} ${cadTxt}, by ${horizonTxt} you'll have ${c.money(projected)} — your exact goal. Today you have ${c.money(stockW.total)} saved.`)
+              : L(c.lang, `Sí llegas: apartando ${c.money(paceMinor)} ${cadTxt}, para ${horizonTxt} tendrás ${c.money(projected)} — pasas tu meta de ${c.money(targetW)} por ${c.money(projected - targetW)}. Hoy tienes guardado ${c.money(stockW.total)}.`, `Yes, you reach it: setting aside ${c.money(paceMinor)} ${cadTxt}, by ${horizonTxt} you'll have ${c.money(projected)} — you pass your goal of ${c.money(targetW)} by ${c.money(projected - targetW)}. Today you have ${c.money(stockW.total)} saved.`),
+            pieces: [
+              { label: L(c.lang, "La meta", "The goal"), minor: targetW },
+              { label: L(c.lang, "Lo guardado", "What's saved"), minor: stockW.total },
+              { label: L(c.lang, "Llegarías a", "You'd reach"), minor: projected },
+            ],
+            note: L(c.lang, "El supuesto, dicho: el aporte sigue igual y constante hasta la fecha, sin interés.", "The assumption, stated: the set-aside stays the same and constant until the date, no interest."),
+            source: ["ahorros.stock"], lines: 0,
+          };
+        }
+        const needW = Math.ceil((targetW - stockW.total) / months);
+        return {
+          kind: "answer", family: "meta",
+          verdict: L(c.lang, `No llegas a ${c.money(targetW)} para ${horizonTxt} apartando ${c.money(paceMinor)} ${cadTxt}: tendrás ${c.money(projected)} y te faltarán ${c.money(targetW - projected)}. Para llegar harían falta ${c.money(needW)} al mes; hoy tienes guardado ${c.money(stockW.total)}.`, `You don't reach ${c.money(targetW)} by ${horizonTxt} setting aside ${c.money(paceMinor)} ${cadTxt}: you'll have ${c.money(projected)} and ${c.money(targetW - projected)} will be missing. To reach it you'd need ${c.money(needW)} a month; today you have ${c.money(stockW.total)} saved.`),
+          pieces: [
+            { label: L(c.lang, "La meta", "The goal"), minor: targetW },
+            { label: L(c.lang, "Lo guardado", "What's saved"), minor: stockW.total },
+            { label: L(c.lang, "Llegarías a", "You'd reach"), minor: projected },
+            { label: L(c.lang, "Te faltaría", "Still missing"), minor: targetW - projected },
+          ],
+          note: L(c.lang, "El supuesto, dicho: el aporte sigue igual y constante hasta la fecha, sin interés.", "The assumption, stated: the set-aside stays the same and constant until the date, no interest."),
+          source: ["ahorros.stock"], lines: 0,
+        };
+      }
+    }
+  }
   /* OLA 41 · LA META SIN MONTO PIDE EL MONTO: «¿Cuánto tengo que
    * guardar al mes para el viaje de diciembre?» callaba porque la
    * puerta exigía la cifra. Con el plazo legible, la respuesta pide
@@ -8965,6 +9184,29 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
         source: ["ahorros.stock", "ahorros.mes"], lines: 0,
       };
     }
+    /* REGLA DE 50 DE META (2026-12-03) · EL COLCHÓN POR SU
+     * NOMBRE COMO META: «¿cuánto falta para mi colchón?»,
+     * «how much missing for cushion?» — el colchón nombrado a
+     * secas trae su meta puesta: la vara de Ajustes (la
+     * cushionMinor del lector), y la brecha se mide contra el
+     * colchón de hoy. Sin meses en la frase: los meses de
+     * colchón traídos son la rama de arriba. */
+    if (gap && /(para|for) (mi |my )?(colchon|cushion)\b/.test(folded) && !/(meses|months) de/.test(folded)) {
+      const raP = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
+      const gapP = raP.cushionMinor - raP.cushionStock;
+      const setMP = c.state.settings.emergencyMonths || 3;
+      if (gapP <= 0) return { kind: "answer", family: "meta", verdict: L(c.lang, `Ya lo tienes: tu colchón es ${c.money(raP.cushionStock)} y tu meta de colchón son ${c.money(raP.cushionMinor)} (${setMP} meses de tu mes esencial).`, `You already have it: your cushion is ${c.money(raP.cushionStock)} and your cushion goal is ${c.money(raP.cushionMinor)} (${setMP} months of your essential month).`), pieces: [{ label: L(c.lang, "Tu colchón", "Your cushion"), minor: raP.cushionStock }, { label: L(c.lang, "La meta", "The goal"), minor: raP.cushionMinor }], note: null, source: ["ahorros.stock"], lines: 0 };
+      return {
+        kind: "answer", family: "meta",
+        verdict: L(c.lang, `Para tu colchón te faltan ${c.money(gapP)}: tu meta de colchón son ${c.money(raP.cushionMinor)} (${setMP} meses de tu mes esencial medido) y hoy tu colchón es ${c.money(raP.cushionStock)}.`, `For your cushion you're ${c.money(gapP)} short: your cushion goal is ${c.money(raP.cushionMinor)} (${setMP} months of your measured essential month) and your cushion today is ${c.money(raP.cushionStock)}.`),
+        pieces: [
+          { label: L(c.lang, "La meta", "The goal"), minor: raP.cushionMinor },
+          { label: L(c.lang, "Tu colchón", "Your cushion"), minor: raP.cushionStock },
+          { label: L(c.lang, "Te falta", "Still to go"), minor: gapP },
+        ],
+        note: null, source: ["ahorros.stock"], lines: 0,
+      };
+    }
     /* PARES · LA META NOMBRADA SIN MONTO NI PLAZO («¿cuánto me falta
      * para completar el fondo de emergencia?», «¿voy a llegar a la
      * meta del carro?»): el libro no guarda montos-meta por fondo ni
@@ -8973,7 +9215,19 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
      * falta con lo guardado en la mano, como la OLA 41 con su plazo.
      * La cosa nombrada es la guarda: «para mi meta» a secas, sin
      * cosa, es la rama del bolsillo de ahorros (OLA 41) y no entra. */
-    if ((gap || reach || whenForm || paceGoal) && (goalThing || bareThing)) {
+    /* REGLA DE 50 DE META (2026-12-03): la declaración exige la
+     * COSA nombrada — un nombre tras el «para», no una cláusula
+     * de propósito. «¿Cuánto falta para que termine el año?» y
+     * «¿cuánto me falta para jubilarme?» traen el «para» con un
+     * verbo (que + verbo, el infinitivo con su «me»), y recibían
+     * la declaración como si el año o la jubilación tuvieran
+     * precio. La cosa puede ser cualquiera (un tanque, una
+     * vitrina, unos medicamentos): lo que la separa del propósito
+     * es que se nombra, no que se conjuga. */
+    const paraIdx = [folded.indexOf("para"), folded.indexOf("for ")].filter((x) => x >= 0);
+    const firstParaTxt = paraIdx.length ? folded.slice(Math.min(...paraIdx)) : "";
+    const purposeClause = /^(para (que|ser|estar|poder)\b|para \w+(ar|er|ir)(me|se)?(\s*\?|\s*$|\s+(a|de|en|por)\b)|for (the )?(year|retirement)\b|to (be|retire)\b)/.test(firstParaTxt);
+    if ((gap || reach || whenForm || paceGoal) && (goalThing || (bareThing && !purposeClause))) {
       const stockM = savingsStock(c.state, c.key);
       return {
         kind: "answer", family: "meta",
@@ -16164,6 +16418,15 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
      * forma en su puerta y esta boca la declara. */
     || (/(cuantos meses (le|les) (dura|duraria|aguanta|aguantan)|how many months would .{0,24}(last|cover)|le (dura|aguanta) (lo|el|su))/.test(folded)
       && /(mi (hermano|hermana|madre|padre|mama|papa|esposo|esposa|marido|hijo|hija)|my (brother|sister|mother|father|mom|dad|husband|wife|son|daughter)|a carlos|de carlos)/.test(folded)
+      && !pastOwn)
+    /* LA BRECHA DE OTRA PERSONA (Regla de 50 de meta,
+     * 2026-12-03): «¿cuánto le falta a mi hermano para su
+     * carro?» — la distancia a la meta ajena es el mismo dato
+     * ausente: ni su guardado ni su meta viven en este libro.
+     * Su gemela inglesa ya entraba por la boca del dinero
+     * ajeno; la española callaba. */
+    || (/(cuanto (le|les) (falta|faltaria|falta para)|how much does .{0,30}(still )?(need|miss)|how much is .{0,20}(missing|short) for (him|her|them))/.test(folded)
+      && /(mi (mama|papa|hermano|hermana|esposa|esposo|hijo|hija|madre|padre|tio|tia|primo|prima|abuelo|abuela|suegro|suegra|sobrino|sobrina|vecino|vecina|socio|socia|novio|novia|jefe)|my (mom|dad|mother|father|brother|sister|wife|husband|son|daughter|uncle|aunt|cousin|grandpa|grandma|partner|neighbor|boss|nephew|niece))/.test(folded)
       && !pastOwn)) {
     return {
       kind: "answer", family: "falta",

@@ -47,6 +47,24 @@ import type { LedgerState, Line } from "./types.ts";
  * conservación cede por UNA frase que la cura responde bien, sin
  * un solo mal nuevo — la enmienda se escribe, como manda la cerca.
  *
+ * LA ENMIENDA DE META (Regla de 50, 2026-12-03): la pasada de
+ * meta mueve DOS frases de este banco, las dos del lado
+ * verdadero de la frontera meta/ahorros y las dos de silencio
+ * a bien, adjudicadas frase por frase contra el motor en
+ * reposo de la 1.3.555: «¿Voy a llegar a la meta del carro
+ * este año?» — el oído de la llegada no oía el «voy a llegar»
+ * porque la reparación de la puerta lo deja en «llega», y la
+ * forma fuerte de la meta no adelantaba la llegada con cosa
+ * nombrada — e «Is what I've saved enough for the laptop I
+ * want?» — la suficiencia inglesa de lo guardado no era forma
+ * de llegada en ninguna lista. El total queda bien 162 ·
+ * mal 10 · sin 20 y el lado vecino no se mueve (73 · 8 · 15);
+ * ningún mal nuevo en las 192. (Nota de método: la primera
+ * comparación de esta pasada salió «idéntica» porque la sonda
+ * importa el motor por ruta absoluta del canon y comparó el
+ * motor nuevo consigo mismo; la comparación válida corrió la
+ * sonda con las rutas apuntadas al clon en reposo.)
+ *
  * LO QUE ESTA CERCA ES Y LO QUE NO ES (cautela de Grok, aceptada
  * por Oscar): este banco es material de DISEÑO — las reglas se
  * escribieron mirándolo, así que su lectura vigila regresiones y
@@ -114,11 +132,11 @@ function contar(book: LedgerState, PARES: Par[]) {
 describe("pares de contraste · el banco de diseño, contado entero", () => {
   const { porLado, total } = contar(libroPares(), PARES);
   it("el total queda donde la adjudicación lo dejó: bien 160 · mal 10 · sin 22 de 192", () => {
-    assert.deepEqual(total, { bien: 160, mal: 10, sin: 22 });
+    assert.deepEqual(total, { bien: 162, mal: 10, sin: 20 });
   });
   it("el lado verdadero por frontera: la bisagra se oye", () => {
     const esperado: Record<string, Cuenta> = {
-      "meta/ahorros · verdadera": { bien: 14, mal: 0, sin: 2 },
+      "meta/ahorros · verdadera": { bien: 16, mal: 0, sin: 0 },
       "contrafactual/ahorros · verdadera": { bien: 13, mal: 1, sin: 2 },
       "cuenta-origen/ahorros · verdadera": { bien: 15, mal: 0, sin: 1 },
       "total/ahorros · verdadera": { bien: 15, mal: 0, sin: 1 },

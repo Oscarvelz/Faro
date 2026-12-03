@@ -142,6 +142,31 @@ import type { LedgerState, Line } from "./types.ts";
  * meta, falta y las demás vecinas quedan intactas. La cerca
  * se enmienda con la razón escrita, como manda la disciplina.
  *
+ * LA ENMIENDA DE META (Regla de 50, 2026-12-03): la foto se
+ * movió a bien 1.069 · mal 217 · sin 596, y SOLO se movió la
+ * familia meta (433 · 71 · 242 → 449 · 64 · 233); falta y
+ * las cinco vecinas quedan exactas. La historia, adjudicada
+ * frase por frase contra el motor en reposo de la 1.3.555:
+ * dieciséis frases de meta salen del mal o del silencio y
+ * ninguna cae ni calla de nuevo en las 1.882. Lo que las
+ * trajo: la brecha inglesa de la necesidad («how much do I
+ * still need to reach…») no traía contexto de guardado y
+ * moría en silencio; el «3 meses de colchón» se leía como
+ * una meta de $3.00 ya cumplida y ahora es N × el mes
+ * esencial medido contra el colchón; la llegada con aporte
+ * y fecha se camina (el stock más los aportes que caben)
+ * en vez de contestar la brecha a secas; la meta dicha en
+ * letras («los quinientos») es la cifra-meta; el cuándo oye
+ * «¿en cuántos meses junto…?»; y los meses de gastos COMO
+ * META NOMBRADA (el quiero, el busco, la meta es) se
+ * despejan contra el colchón sin tocar la vara a secas de
+ * ahorros, que se conserva. La primera versión de la
+ * declaración estrechada (solo la cosa de la lista) perdió
+ * 28 bien en esta foto y se corrigió el mismo pase: la
+ * declaración pide la cosa NOMBRADA tras el «para», no una
+ * cláusula de propósito («para que termine el año», «para
+ * jubilarme»), y la lista de cosas no es el discriminador.
+ *
  * LO QUE ESTA CERCA ES: material de diseño, como los bancos 1
  * y 2 — vigila regresiones; la generalización la mide el examen
  * de decisión ciego, una sola corrida. */
@@ -231,10 +256,10 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
     assert.equal(total.bien + total.mal + total.sin, 1882);
   });
   it("el total queda donde la adjudicación lo dejó: bien 1.038 · mal 234 · sin 610", () => {
-    assert.deepEqual(total, { bien: 1053, mal: 224, sin: 605 });
+    assert.deepEqual(total, { bien: 1069, mal: 217, sin: 596 });
   });
   it("meta verdadera: bien 433 · mal 71 · sin 242 de 746", () => {
-    assert.deepEqual(suma(["meta"], "verdadera"), { bien: 433, mal: 71, sin: 242 });
+    assert.deepEqual(suma(["meta"], "verdadera"), { bien: 449, mal: 64, sin: 233 });
   });
   it("falta verdadera: bien 139 · mal 15 · sin 41 de 195", () => {
     assert.deepEqual(porLado.get("falta · verdadera"), { bien: 139, mal: 15, sin: 41 });

@@ -48,6 +48,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.556",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "Tu meta, caminada: si llegas, cuánto falta y en cuánto tiempo", en: "Your goal, walked: whether you make it, what's missing and how long it takes" },
+    points: {
+      es: [
+        "Pregunta «¿llego a $1,000 para fin de año apartando $100 al mes?» y el Asesor camina tu aporte hasta la fecha: te dice si llegas, cuánto tendrás, cuánto te faltaría y qué ritmo haría falta para llegar.",
+        "Tu meta puede ser un colchón en meses: «¿cuánto me falta para tener 3 meses de colchón?» y «quiero acumular tres meses de gastos» ya se miden contra tu mes esencial y tu guardado de hoy — no contra tres dólares.",
+        "La meta también se oye en letras y el juntar tiene su cuándo: «¿cuánto me falta para los quinientos?» y «¿en cuántos meses junto $2,000 apartando lo de siempre?» ya tienen respuesta.",
+        "Y la cosa nombrada sin precio se declara: si preguntas cuánto te falta para un viaje, un carro o un freezer y tu libro no guarda su precio, el Asesor te dice qué dato le falta en vez de callar o inventar una cifra.",
+      ],
+      en: [
+        "Ask \"do I get to $1,000 by the end of the year setting aside $100 a month?\" and the Advisor walks your set-aside to the date: it tells you whether you make it, how much you'll have, how much would be missing and what pace it would take to get there.",
+        "Your goal can be a cushion in months: \"how much do I need for 3 months of cushion?\" and \"I want to build up three months of expenses\" are now measured against your essential month and today's savings — not against three dollars.",
+        "Goals are heard in words too, and saving up has its when: \"how much am I missing for the five hundred?\" and \"in how many months do I save up $2,000 at my usual pace?\" now get an answer.",
+        "And a named thing with no price is declared: if you ask how much you're missing for a trip, a car or a freezer and your book doesn't hold its price, the Advisor tells you which fact it's missing instead of staying silent or making a figure up.",
+      ],
+    },
+  },
+  {
     version: "1.3.555",
     date: "2026-12-03",
     level: "grande",

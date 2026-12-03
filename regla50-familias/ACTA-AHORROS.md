@@ -2,7 +2,11 @@
 
 La novena familia del programa. Banco: `banco-ahorros.json`, 35 de
 construcción — **bien 35 · mal 0 · sin respuesta 0**. Composición:
-responde 19 · vecinas 7 · abstenciones 9 (la cuota de abstención,
+responde 20 · vecinas 7 · abstenciones 8 (la cuota de abstención,
+[Corrección asentada en la pasada de meta, 2026-12-03: la primera
+versión de esta línea decía «responde 19 · abstenciones 9» — se
+escribió antes de que AH-33 se re-bancara; la composición del
+banco asentado es 20 · 7 · 8.]
 entera y con una de más). Libro propio: `libro-ahorros.mjs` (tres
 meses, cada término de la forma de respuesta calculado a mano:
 stock $570.00 — emergencia $300, retiro $150, meta $120 —; colchón

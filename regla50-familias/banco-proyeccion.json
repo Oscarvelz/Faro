@@ -1,1 +1,629 @@
-[{"clase":"construccion","en":"If I set aside $100 every month, how much would I have by the end of the year?","es":"Si aparto 100 dólares cada mes, ¿cuánto tendría a fin de año?","esperada":{"cifras":["$500.00","$300.00","$200.00"],"familia":"proyeccion","sustancia":{"en":"Today's savings ($300.00) plus the full set-asides that fit up to the horizon: from October to year-end, 2 monthly set-asides of $100.00 fit ($200.00); total $500.00, with the assumption stated (no interest).","es":"El guardado de hoy ($300.00) más los aportes completos que caben hasta el horizonte: de octubre a fin de año caben 2 aportes mensuales de $100.00 ($200.00); total $500.00, con el supuesto dicho (sin interés)."},"tipo":"responde"},"familia":"proyeccion","id":"PR-01"},{"clase":"construccion","en":"If I set aside $50 every week, how much would I have by the end of the year?","es":"Si aparto 50 dólares cada semana, ¿cuánto tendría a fin de año?","esperada":{"cifras":["$800.00","$500.00"],"familia":"proyeccion","sustancia":{"en":"The weekly cadence rules the count: from October 22 to December 31, 10 full weeks fit; 10 × $50.00 = $500.00 over the $300.00 saved: $800.00.","es":"La cadencia semanal manda en el conteo: del 22 de octubre al 31 de diciembre caben 10 semanas completas; 10 × $50.00 = $500.00 sobre el guardado de $300.00: $800.00."},"tipo":"responde"},"familia":"proyeccion","id":"PR-02"},{"clase":"construccion","en":"If I set aside $100 every two weeks, how much would I have by the end of the year?","es":"Si aparto 100 dólares cada quincena, ¿cuánto tendría a fin de año?","esperada":{"cifras":["$800.00","$500.00"],"familia":"proyeccion","sustancia":{"en":"The two-week cadence counts by fourteens: in the 70 days to year-end, 5 set-asides of $100.00 fit ($500.00); with what's saved, $800.00.","es":"La quincena cuenta de catorce en catorce: en los 70 días hasta fin de año caben 5 aportes de $100.00 ($500.00); con el guardado, $800.00."},"tipo":"responde"},"familia":"proyeccion","id":"PR-03"},{"clase":"construccion","en":"If I keep saving like I have been, how much would I have by the end of the year?","es":"Si sigo ahorrando como hasta ahora, ¿cuánto tendría a fin de año?","esperada":{"cifras":["$500.00","$100.00"],"familia":"proyeccion","sustancia":{"en":"With no amount brought, the book's measured pace rules: $300.00 set aside over 3 months = $100.00 a month; over the 2 remaining months it adds $200.00 and the total is $500.00.","es":"Sin aporte traído manda el ritmo medido del libro: $300.00 apartados en 3 meses = $100.00 al mes; en los 2 meses que quedan suma $200.00 y el total es $500.00."},"tipo":"responde"},"familia":"proyeccion","id":"PR-04"},{"clase":"construccion","en":"Project my savings twelve months","es":"Proyecta mis ahorros doce meses","esperada":{"cifras":["$1,500.00","$1,200.00"],"familia":"proyeccion","sustancia":{"en":"The project verb carries its bare span: the 'twelve months' are the horizon, not a $12.00 set-aside. At the measured pace of $100.00, the span adds $1,200.00 over $300.00: $1,500.00.","es":"El verbo de proyectar trae su plazo pelado: los «doce meses» son el horizonte, no un aporte de $12.00. Al ritmo medido de $100.00, el plazo suma $1,200.00 sobre $300.00: $1,500.00."},"tipo":"responde"},"familia":"proyeccion","id":"PR-05"},{"clase":"construccion","en":"How much would I have in my emergency fund in 6 months if I keep this up?","es":"¿Cuánto tendría en mi fondo de emergencia en 6 meses si sigo así?","esperada":{"cifras":["$900.00","$600.00"],"familia":"proyeccion","sustancia":{"en":"The projection runs over the named fund: its savings are $300.00 and its measured pace $100.00 a month; over 6 months it adds $600.00 and the fund reaches $900.00, said with its name in both languages.","es":"La proyección corre sobre el fondo nombrado: su guardado es $300.00 y su ritmo medido $100.00 al mes; en 6 meses suma $600.00 y el fondo llega a $900.00, dicho con su nombre en los dos idiomas."},"tipo":"responde"},"familia":"proyeccion","id":"PR-06"},{"clase":"construccion","en":"How much would there be in the car goal by March?","es":"¿Cuánto habría en la meta de carro para marzo?","esperada":{"cifras":["$500.00","$0.00"],"familia":"proyeccion","sustancia":{"en":"The named goal with no balance starts from zero and says so: at the measured pace of $100.00, the 5 months to March add $500.00 over the goal's $0.00. The thing first ('the car goal') names the same goal in English.","es":"La meta nombrada sin saldo parte de cero y se declara: al ritmo medido de $100.00, los 5 meses hasta marzo suman $500.00 sobre los $0.00 de la meta. La cosa delante («the car goal») nombra la misma meta en inglés."},"tipo":"responde"},"familia":"proyeccion","id":"PR-07"},{"clase":"construccion","en":"If I set aside $100 every month, do I get to $500 by the end of the year?","es":"Si aparto 100 dólares cada mes, ¿llego a 500 dólares a fin de año?","esperada":{"cifras":["$200.00","$500.00"],"familia":"meta","sustancia":{"en":"Re-adjudicated at the pass's close: arrival with a goal and a date is the goal family's mouth — the settled frontier of the encargo-4 corpus (another hand's labels) — not the projection's, whose mouth is the future stock and the dateless pace arrival. Meta answers today's gap: $200.00 to go to the $500.00 goal, $300.00 saved. NAMED DEBT for the meta pass: that gap verdict ignores the brought set-aside and the date — at $100.00 a month the goal IS reached by year-end, and the verdict doesn't walk it.","es":"Rejuzgada al cierre del pase: la llegada con meta y fecha es la boca de la meta — la frontera asentada del banco del encargo 4 (rótulos de otra mano) — no de la proyección, cuya boca es el stock futuro y la llegada al ritmo sin fecha. La meta contesta la brecha de hoy: faltan $200.00 para los $500.00, con $300.00 guardados. DEUDA NOMBRADA para el pase de meta: ese veredicto de brecha ignora el aporte traído y la fecha — a $100.00 al mes la meta SÍ se alcanza a fin de año, y el veredicto no lo camina."},"tipo":"vecina"},"familia":"proyeccion","id":"PR-08"},{"clase":"construccion","en":"If I set aside $100 every month, do I get to $900 by the end of the year?","es":"Si aparto 100 dólares cada mes, ¿llego a 900 dólares a fin de año?","esperada":{"cifras":["$600.00","$900.00"],"familia":"meta","sustancia":{"en":"The same frontier with the goal further away: the goal family answers its gap — $600.00 to go to the $900.00 — and the same named debt applies: walked to year-end with the $100.00 set-asides, the savings would hold $500.00, still short of $900.00; the gap verdict doesn't say it. The projection's own total for this span lives in PR-01's shape, without the arrival verb.","es":"La misma frontera con la meta más lejos: la familia de la meta contesta su brecha — faltan $600.00 para los $900.00 — y vale la misma deuda nombrada: caminando hasta fin de año con los aportes de $100.00, el guardado tendría $500.00, aún corto de los $900.00; el veredicto de brecha no lo dice. El total propio de la proyección para este plazo vive en la forma de PR-01, sin el verbo de llegada."},"tipo":"vecina"},"familia":"proyeccion","id":"PR-09"},{"clase":"construccion","en":"Do I get to $500 if I keep putting $100 each month?","es":"¿Llego a 500 dólares si sigo poniendo 100 cada mes?","esperada":{"cifras":["$500.00","$200.00"],"familia":"proyeccion","sustancia":{"en":"Arrival without a horizon is computed in months: $200.00 to go and the set-aside is $100.00 a month, so the goal is reached in 2 months. The English 'get to' hears the same arrival as 'llego'.","es":"La llegada sin horizonte se calcula en meses: faltan $200.00 y el aporte es $100.00 al mes, así que la meta se alcanza en 2 meses. El «get to» inglés oye la misma llegada que «llego»."},"tipo":"responde"},"familia":"proyeccion","id":"PR-10"},{"clase":"construccion","en":"If I keep this up, when do I reach $1,000?","es":"Si sigo así, ¿cuándo llego a 1,000 dólares?","esperada":{"cifras":["$1,000.00","$700.00"],"familia":"proyeccion","sustancia":{"en":"Arrival at the pace with no date is not the balance walk: $700.00 to go and the measured pace is $100.00 a month, so arrival lands in 7 months — in both languages, without dying on the missing account.","es":"La llegada al ritmo sin fecha no es la caminata del saldo: faltan $700.00 y el ritmo medido es $100.00 al mes, así que la llegada cae en 7 meses — en los dos idiomas, sin morir en la cuenta que falta."},"tipo":"responde"},"familia":"proyeccion","id":"PR-11"},{"clase":"construccion","en":"Do I get to $200 if I keep putting $100 each month?","es":"¿Llego a 200 dólares si sigo poniendo 100 cada mes?","esperada":{"cifras":["$300.00","$200.00"],"familia":"proyeccion","sustancia":{"en":"The goal is already covered by today's savings ($300.00 against $200.00): the answer is 'you already have it', with no invented span.","es":"La meta ya está cubierta por el guardado de hoy ($300.00 contra $200.00): la respuesta es «ya lo tienes», sin plazo inventado."},"tipo":"responde"},"familia":"proyeccion","id":"PR-12"},{"clase":"construccion","en":"If I set aside $100 every month, will that cover the trip by the end of the year?","es":"Si aparto 100 dólares cada mes, ¿me da para el viaje a fin de año?","esperada":{"cifras":["$500.00"],"familia":"proyeccion","sustancia":{"en":"Coverage with no price: what's gathered is projected ($500.00) and it's declared that whether it covers depends on the trip's price, which isn't in the question or recorded in the book — in both languages.","es":"La cobertura sin precio: se proyecta lo juntado ($500.00) y se declara que si cubre depende del precio del viaje, que no viene en la pregunta ni consta en el libro — en los dos idiomas."},"tipo":"responde"},"familia":"proyeccion","id":"PR-13"},{"clase":"construccion","en":"With $100 a month, how much will I have in 2 years?","es":"Con 100 dólares al mes, ¿cuánto tendré en 2 años?","esperada":{"cifras":["$2,700.00","$2,400.00"],"familia":"proyeccion","sustancia":{"en":"The bare set-aside with its cadence attached ('al mes' / 'a month') is the contribution: over 2 years, 24 set-asides of $100.00 fit ($2,400.00); with what's saved, $2,700.00.","es":"El aporte pelado con su cadencia pegada («al mes» / «a month») es el aporte: en 2 años caben 24 aportes de $100.00 ($2,400.00); con el guardado, $2,700.00."},"tipo":"responde"},"familia":"proyeccion","id":"PR-14"},{"clase":"construccion","en":"If I set aside $10 a day, how much do I save up by Christmas?","es":"Si aparto 10 dólares a diario, ¿cuánto junto para Navidad?","esperada":{"cifras":["$940.00","$640.00"],"familia":"proyeccion","sustancia":{"en":"The daily cadence is walked by days and isn't asked back: from October 22 to Christmas there are 64 days; 64 × $10.00 = $640.00 over $300.00: $940.00. Christmas is a horizon in both languages.","es":"La cadencia diaria se camina por días y no se pregunta de vuelta: del 22 de octubre a Navidad hay 64 días; 64 × $10.00 = $640.00 sobre $300.00: $940.00. Navidad es horizonte en los dos idiomas."},"tipo":"responde"},"familia":"proyeccion","id":"PR-15"},{"clase":"construccion","en":"If I set aside $1,200 every year, how much would I have in 2 years?","es":"Si aparto 1,200 dólares cada año, ¿cuánto tendría en 2 años?","esperada":{"cifras":["$2,700.00"],"familia":"proyeccion","sustancia":{"en":"The yearly cadence counts full years: over 2 years, 2 set-asides of $1,200.00 fit; the horizon's amount ('2 years') is not read as a contribution.","es":"La cadencia anual cuenta años completos: en 2 años caben 2 aportes de $1,200.00; el monto del horizonte («2 años») no se lee como aporte."},"tipo":"responde"},"familia":"proyeccion","id":"PR-16"},{"clase":"construccion","en":"If I started saving $500 a month, how much would I have by the end of the month?","es":"Si comenzara a ahorrar 500 dólares mensuales, ¿cuánto tendría a fin de mes?","esperada":{"cifras":["$300.00"],"familia":"proyeccion","sustancia":{"en":"By month-end no full monthly set-aside fits (0 periods land): savings would stay as they are, $300.00, and the answer says so instead of asking back a cadence that was already given ('mensuales' / 'a month').","es":"A fin de mes no cabe un aporte mensual completo (caen 0 períodos): el guardado quedaría como está, $300.00, y la respuesta lo dice en vez de preguntar una cadencia que ya venía dada («mensuales» / «a month»)."},"tipo":"responde"},"familia":"proyeccion","id":"PR-17"},{"clase":"construccion","en":"If I keep putting $200 a month, how much do I save up in a year?","es":"Si sigo metiendo 200 dólares al mes, ¿cuánto junto en un año?","esperada":{"cifras":["$2,700.00"],"familia":"proyeccion","sustancia":{"en":"'Save up' is gathering, not the prescription 'how much should I save': the $200.00 a month over 12 months adds $2,400.00 and the total is $2,700.00. The horizon 'en un año' / 'in a year' is read whole, with its singular.","es":"«Save up» es juntar, no la prescripción «cuánto debo ahorrar»: el aporte de $200.00 al mes por 12 meses suma $2,400.00 y el total es $2,700.00. El horizonte «en un año» / «in a year» se lee entero, con su singular."},"tipo":"responde"},"familia":"proyeccion","id":"PR-18"},{"clase":"construccion","en":"If I set aside $25 every week, how much do I save up by Christmas?","es":"Si aparto 25 dólares cada semana, ¿cuánto junto para Navidad?","esperada":{"cifras":["$525.00","$225.00"],"familia":"proyeccion","sustancia":{"en":"Up to Christmas, 9 full weeks fit: 9 × $25.00 = $225.00 over the $300.00 saved: $525.00, in both languages.","es":"Hasta Navidad caben 9 semanas completas: 9 × $25.00 = $225.00 sobre el guardado de $300.00: $525.00, en los dos idiomas."},"tipo":"responde"},"familia":"proyeccion","id":"PR-19"},{"clase":"construccion","en":"Project my emergency fund six months","es":"Estira mi fondo de emergencia seis meses","esperada":{"cifras":["$900.00"],"familia":"proyeccion","sustancia":{"en":"The project verb with the bare span in both languages and the fund by its name in both languages: $300.00 plus 6 months at $100.00 = $900.00.","es":"El verbo de proyectar con el plazo pelado en los dos idiomas y el fondo por su nombre en los dos idiomas: $300.00 más 6 meses a $100.00 = $900.00."},"tipo":"responde"},"familia":"proyeccion","id":"PR-20"},{"clase":"construccion","en":"How much will I have in 2 years if I put in $50 a month?","es":"¿Cuánto tendré en 2 años si meto 50 x mes?","esperada":{"cifras":["$1,500.00","$1,200.00"],"familia":"proyeccion","sustancia":{"en":"The '50 x mes' and the '$50 a month' are the same bare cadenced set-aside: 24 set-asides of $50.00 add $1,200.00; total $1,500.00.","es":"El «50 x mes» y el «$50 a month» son el mismo aporte pelado con cadencia: 24 aportes de $50.00 suman $1,200.00; total $1,500.00."},"tipo":"responde"},"familia":"proyeccion","id":"PR-21"},{"clase":"construccion","en":"How much interest have I earned on my savings?","es":"¿Cuánto interés he ganado con mis ahorros?","esperada":{"cifras":["$300.00"],"familia":"falta","sustancia":{"en":"Asking for the yield is not projecting: the book records what the person set aside ($300.00), not what the bank paid on top; the answer names the missing datum (the yield) in both languages.","es":"Pedir el rendimiento no es proyectar: el libro anota lo que la persona apartó ($300.00), no lo que el banco pagó encima; la respuesta nombra el dato que falta (el rendimiento) en los dos idiomas."},"tipo":"vecina"},"familia":"proyeccion","id":"PR-22"},{"clase":"construccion","en":"How much do I have saved?","es":"¿Cuánto tengo ahorrado?","esperada":{"cifras":["$300.00"],"familia":"ahorros","sustancia":{"en":"Savings in the present, with no horizon or future, is the savings stock: $300.00.","es":"El guardado en presente, sin horizonte ni futuro, es el stock de ahorros: $300.00."},"tipo":"vecina"},"familia":"proyeccion","id":"PR-23"},{"clase":"construccion","en":"How much should I save each month to reach $1,000 by December?","es":"¿Cuánto debo ahorrar cada mes para llegar a 1,000 dólares en diciembre?","esperada":{"cifras":["$350.00","$1,000.00"],"familia":"meta","sustancia":{"en":"The inverse question — asking for the set-aside the goal and date require — belongs to the goal family: $700.00 to go over 2 months, $350.00 a month.","es":"La pregunta inversa — pedir el aporte que falta para la meta y la fecha — es de la meta: faltan $700.00 en 2 meses, $350.00 al mes."},"tipo":"vecina"},"familia":"proyeccion","id":"PR-24"},{"clase":"construccion","en":"How much should I save?","es":"¿Cuánto debo ahorrar?","esperada":{"cifras":["$1,350.00","$300.00"],"familia":"ahorros","sustancia":{"en":"The bare 'should' is measured against the book's own yardstick (the $1,350.00 cushion target) in the savings house, not the projection: today it's $300.00.","es":"El «debería» a secas se mide contra la vara propia del libro (la meta de colchón de $1,350.00) en la casa de ahorros, no en la proyección: hoy van $300.00."},"tipo":"vecina"},"familia":"proyeccion","id":"PR-25"},{"clase":"construccion","en":"How much did I spend at the supermarket this month?","es":"¿Cuánto gasté en el súper este mes?","esperada":{"cifras":["$250.00"],"familia":"historia","sustancia":{"en":"What's spent on one citizen in the current month is history: October's supermarket adds up to $250.00.","es":"Lo gastado en un ciudadano en el mes en curso es historia: el súper de octubre suma $250.00."},"tipo":"vecina"},"familia":"proyeccion","id":"PR-26"},{"clase":"construccion","en":"Am I spending more than last month at this pace?","es":"¿Voy gastando más que el mes pasado a este ritmo?","esperada":{"cifras":["$700.00","$31.82"],"familia":"promedio","sustancia":{"en":"The month's spending pace against last month reads as a daily pace in the average's house: $700.00 over 22 days, $31.82 a day, in both languages.","es":"El ritmo de gasto del mes contra el pasado se lee como ritmo diario en la casa del promedio: $700.00 en 22 días, $31.82 al día, en los dos idiomas."},"tipo":"vecina"},"familia":"proyeccion","id":"PR-27"},{"clase":"construccion","en":"How much will I have paid on the card in 6 months if I keep this up?","es":"¿Cuánto habré pagado de la tarjeta en 6 meses si sigo así?","esperada":{"razon":"otra-familia","sustancia":{"en":"The future of a debt payment is not a savings projection: the door cedes in both languages and nobody invents the payment figure — honest silence.","es":"El futuro de un pago de deuda no es proyección del guardado: la puerta cede en los dos idiomas y nadie inventa la cifra del pago — silencio honesto."},"tipo":"abstencion"},"familia":"proyeccion","id":"PR-28"},{"clase":"construccion","en":"If I set aside $100, how much would I have by the end of the year?","es":"Si aparto 100 dólares, ¿cuánto tendría a fin de año?","esperada":{"razon":"aclaracion","sustancia":{"en":"A set-aside brought with no cadence is not guessed: the Advisor asks back (every week / every month / just once) in both languages.","es":"El aporte traído sin cadencia no se adivina: el Asesor pregunta de vuelta (cada semana / cada mes / una sola vez) en los dos idiomas."},"tipo":"abstencion"},"familia":"proyeccion","id":"PR-29"},{"clase":"construccion","en":"If I put in $100, do I get to $500 by the end of the year?","es":"Si meto 100 dólares, ¿llego a 500 a fin de año?","esperada":{"razon":"aclaracion","sustancia":{"en":"Even with a goal and a date, without the set-aside's cadence the arrival can't be judged: the cadence ask-back comes first, in both languages.","es":"Aunque traiga meta y fecha, sin la cadencia del aporte la llegada no se puede juzgar: la vuelta de cadencia sale primero, en los dos idiomas."},"tipo":"abstencion"},"familia":"proyeccion","id":"PR-30"},{"clase":"construccion","en":"If I save twelve hundred, how much would I have in five years?","es":"Si ahorro mil doscientos, ¿cuánto tendría en cinco años?","esperada":{"razon":"aclaracion","sustancia":{"en":"The registry's canonical shape: the horizon's amount ('five years') is not the premise — the $1,200.00 set-aside is read and its cadence is asked, not invented.","es":"La forma canónica del registro: el monto del horizonte («cinco años») no es la premisa — el aporte de $1,200.00 queda leído y su cadencia se pregunta, no se inventa."},"tipo":"abstencion"},"familia":"proyeccion","id":"PR-31"},{"clase":"construccion","en":"If I set aside $200, how much would I have by Christmas?","es":"Si aparto 200 dólares, ¿cuánto tendría para Navidad?","esperada":{"razon":"aclaracion","sustancia":{"en":"The same cadence ask-back before the named date: the $200.00 set-aside with no rhythm is not projected, it's asked.","es":"La misma vuelta de cadencia ante la fecha con nombre propio: el aporte de $200.00 sin ritmo no se proyecta, se pregunta."},"tipo":"abstencion"},"familia":"proyeccion","id":"PR-32"},{"clase":"construccion","en":"How much would I have if I set nothing aside?","es":"¿Cuánto tendría si no apartara nada?","esperada":{"razon":"nadie","sustancia":{"en":"With no set-aside, no pace and no goal there is no projection to walk: honest silence in both languages.","es":"Sin aporte, sin ritmo y sin meta no hay proyección que caminar: silencio honesto en los dos idiomas."},"tipo":"abstencion"},"familia":"proyeccion","id":"PR-33"},{"clase":"construccion","en":"Do I get to $1,000?","es":"¿Llego a 1,000 dólares?","esperada":{"razon":"falta-dato","sustancia":{"en":"Arrival bare, with no pace, no set-aside and no date, is not judged: the datum that decides it is missing and nobody invents it.","es":"La llegada a secas, sin ritmo, sin aporte y sin fecha, no se juzga: falta el dato que la decide y nadie lo inventa."},"tipo":"abstencion"},"familia":"proyeccion","id":"PR-34"},{"clase":"construccion","en":"How much would I have in December?","es":"¿Cuánto tendría en diciembre?","esperada":{"razon":"falta-dato","sustancia":{"en":"The horizon alone, with no savings context, no pace and no set-aside, doesn't sign a projection; and the stock is asked in the present, not the future: honest silence.","es":"El horizonte solo, sin contexto de guardado, sin ritmo y sin aporte, no firma una proyección; y el stock se pregunta en presente, no en futuro: silencio honesto."},"tipo":"abstencion"},"familia":"proyeccion","id":"PR-35"}]
+[
+ {
+  "clase": "construccion",
+  "en": "If I set aside $100 every month, how much would I have by the end of the year?",
+  "es": "Si aparto 100 dólares cada mes, ¿cuánto tendría a fin de año?",
+  "esperada": {
+   "cifras": [
+    "$500.00",
+    "$300.00",
+    "$200.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": {
+    "en": "Today's savings ($300.00) plus the full set-asides that fit up to the horizon: from October to year-end, 2 monthly set-asides of $100.00 fit ($200.00); total $500.00, with the assumption stated (no interest).",
+    "es": "El guardado de hoy ($300.00) más los aportes completos que caben hasta el horizonte: de octubre a fin de año caben 2 aportes mensuales de $100.00 ($200.00); total $500.00, con el supuesto dicho (sin interés)."
+   },
+   "tipo": "responde"
+  },
+  "familia": "proyeccion",
+  "id": "PR-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I set aside $50 every week, how much would I have by the end of the year?",
+  "es": "Si aparto 50 dólares cada semana, ¿cuánto tendría a fin de año?",
+  "esperada": {
+   "cifras": [
+    "$800.00",
+    "$500.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": {
+    "en": "The weekly cadence rules the count: from October 22 to December 31, 10 full weeks fit; 10 × $50.00 = $500.00 over the $300.00 saved: $800.00.",
+    "es": "La cadencia semanal manda en el conteo: del 22 de octubre al 31 de diciembre caben 10 semanas completas; 10 × $50.00 = $500.00 sobre el guardado de $300.00: $800.00."
+   },
+   "tipo": "responde"
+  },
+  "familia": "proyeccion",
+  "id": "PR-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I set aside $100 every two weeks, how much would I have by the end of the year?",
+  "es": "Si aparto 100 dólares cada quincena, ¿cuánto tendría a fin de año?",
+  "esperada": {
+   "cifras": [
+    "$800.00",
+    "$500.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": {
+    "en": "The two-week cadence counts by fourteens: in the 70 days to year-end, 5 set-asides of $100.00 fit ($500.00); with what's saved, $800.00.",
+    "es": "La quincena cuenta de catorce en catorce: en los 70 días hasta fin de año caben 5 aportes de $100.00 ($500.00); con el guardado, $800.00."
+   },
+   "tipo": "responde"
+  },
+  "familia": "proyeccion",
+  "id": "PR-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I keep saving like I have been, how much would I have by the end of the year?",
+  "es": "Si sigo ahorrando como hasta ahora, ¿cuánto tendría a fin de año?",
+  "esperada": {
+   "cifras": [
+    "$500.00",
+    "$100.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": {
+    "en": "With no amount brought, the book's measured pace rules: $300.00 set aside over 3 months = $100.00 a month; over the 2 remaining months it adds $200.00 and the total is $500.00.",
+    "es": "Sin aporte traído manda el ritmo medido del libro: $300.00 apartados en 3 meses = $100.00 al mes; en los 2 meses que quedan suma $200.00 y el total es $500.00."
+   },
+   "tipo": "responde"
+  },
+  "familia": "proyeccion",
+  "id": "PR-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "Project my savings twelve months",
+  "es": "Proyecta mis ahorros doce meses",
+  "esperada": {
+   "cifras": [
+    "$1,500.00",
+    "$1,200.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": {
+    "en": "The project verb carries its bare span: the 'twelve months' are the horizon, not a $12.00 set-aside. At the measured pace of $100.00, the span adds $1,200.00 over $300.00: $1,500.00.",
+    "es": "El verbo de proyectar trae su plazo pelado: los «doce meses» son el horizonte, no un aporte de $12.00. Al ritmo medido de $100.00, el plazo suma $1,200.00 sobre $300.00: $1,500.00."
+   },
+   "tipo": "responde"
+  },
+  "familia": "proyeccion",
+  "id": "PR-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much would I have in my emergency fund in 6 months if I keep this up?",
+  "es": "¿Cuánto tendría en mi fondo de emergencia en 6 meses si sigo así?",
+  "esperada": {
+   "cifras": [
+    "$900.00",
+    "$600.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": {
+    "en": "The projection runs over the named fund: its savings are $300.00 and its measured pace $100.00 a month; over 6 months it adds $600.00 and the fund reaches $900.00, said with its name in both languages.",
+    "es": "La proyección corre sobre el fondo nombrado: su guardado es $300.00 y su ritmo medido $100.00 al mes; en 6 meses suma $600.00 y el fondo llega a $900.00, dicho con su nombre en los dos idiomas."
+   },
+   "tipo": "responde"
+  },
+  "familia": "proyeccion",
+  "id": "PR-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much would there be in the car goal by March?",
+  "es": "¿Cuánto habría en la meta de carro para marzo?",
+  "esperada": {
+   "cifras": [
+    "$500.00",
+    "$0.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": {
+    "en": "The named goal with no balance starts from zero and says so: at the measured pace of $100.00, the 5 months to March add $500.00 over the goal's $0.00. The thing first ('the car goal') names the same goal in English.",
+    "es": "La meta nombrada sin saldo parte de cero y se declara: al ritmo medido de $100.00, los 5 meses hasta marzo suman $500.00 sobre los $0.00 de la meta. La cosa delante («the car goal») nombra la misma meta en inglés."
+   },
+   "tipo": "responde"
+  },
+  "familia": "proyeccion",
+  "id": "PR-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I set aside $100 every month, do I get to $500 by the end of the year?",
+  "es": "Si aparto 100 dólares cada mes, ¿llego a 500 dólares a fin de año?",
+  "esperada": {
+   "cifras": [
+    "$500.00",
+    "$300.00"
+   ],
+   "familia": "meta",
+   "sustancia": {
+    "es": "Rejuzgada al cierre del pase de meta: la llegada con meta y fecha es la boca de la meta, y la deuda que su primera lectura nombró quedó curada — el veredicto ya camina el aporte traído y la fecha: a $100.00 al mes, a fin de año el guardado es $500.00 y la meta se alcanza justa, con $300.00 guardados hoy. La entrada se re-adjudica a esa caminata.",
+    "en": "Re-adjudicated at the close of the meta pass: arrival with a goal and a date is the goal family's mouth, and the debt its first reading named was cured — the verdict now walks the brought set-aside and the date: at $100.00 a month, by year-end the savings are $500.00 and the goal is reached exactly, with $300.00 saved today. The entry is re-adjudicated to that walk."
+   },
+   "tipo": "vecina"
+  },
+  "familia": "proyeccion",
+  "id": "PR-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I set aside $100 every month, do I get to $900 by the end of the year?",
+  "es": "Si aparto 100 dólares cada mes, ¿llego a 900 dólares a fin de año?",
+  "esperada": {
+   "cifras": [
+    "$500.00",
+    "$400.00",
+    "$900.00"
+   ],
+   "familia": "meta",
+   "sustancia": {
+    "es": "La misma frontera con la meta más lejos: la familia de la meta contesta caminando el aporte hasta fin de año — con $100.00 al mes el guardado llega a $500.00 y faltan $400.00 para los $900.00. La deuda que la primera lectura de esta entrada nombró (la brecha sin caminar el aporte) quedó curada en la pasada de meta: el veredicto ya camina el aporte y la fecha, y la entrada se re-adjudica a esa caminata.",
+    "en": "The same frontier with the goal further away: the goal family answers by walking the set-aside to year-end — at $100.00 a month the savings reach $500.00 and $400.00 are still missing for the $900.00. The debt this entry's first reading named (the gap without walking the contribution) was cured in the meta pass: the verdict now walks the contribution and the date, and the entry is re-adjudicated to that walk."
+   },
+   "tipo": "vecina"
+  },
+  "familia": "proyeccion",
+  "id": "PR-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I get to $500 if I keep putting $100 each month?",
+  "es": "¿Llego a 500 dólares si sigo poniendo 100 cada mes?",
+  "esperada": {
+   "cifras": [
+    "$500.00",
+    "$200.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": {
+    "en": "Arrival without a horizon is computed in months: $200.00 to go and the set-aside is $100.00 a month, so the goal is reached in 2 months. The English 'get to' hears the same arrival as 'llego'.",
+    "es": "La llegada sin horizonte se calcula en meses: faltan $200.00 y el aporte es $100.00 al mes, así que la meta se alcanza en 2 meses. El «get to» inglés oye la misma llegada que «llego»."
+   },
+   "tipo": "responde"
+  },
+  "familia": "proyeccion",
+  "id": "PR-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I keep this up, when do I reach $1,000?",
+  "es": "Si sigo así, ¿cuándo llego a 1,000 dólares?",
+  "esperada": {
+   "cifras": [
+    "$1,000.00",
+    "$700.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": {
+    "en": "Arrival at the pace with no date is not the balance walk: $700.00 to go and the measured pace is $100.00 a month, so arrival lands in 7 months — in both languages, without dying on the missing account.",
+    "es": "La llegada al ritmo sin fecha no es la caminata del saldo: faltan $700.00 y el ritmo medido es $100.00 al mes, así que la llegada cae en 7 meses — en los dos idiomas, sin morir en la cuenta que falta."
+   },
+   "tipo": "responde"
+  },
+  "familia": "proyeccion",
+  "id": "PR-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I get to $200 if I keep putting $100 each month?",
+  "es": "¿Llego a 200 dólares si sigo poniendo 100 cada mes?",
+  "esperada": {
+   "cifras": [
+    "$300.00",
+    "$200.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": {
+    "en": "The goal is already covered by today's savings ($300.00 against $200.00): the answer is 'you already have it', with no invented span.",
+    "es": "La meta ya está cubierta por el guardado de hoy ($300.00 contra $200.00): la respuesta es «ya lo tienes», sin plazo inventado."
+   },
+   "tipo": "responde"
+  },
+  "familia": "proyeccion",
+  "id": "PR-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I set aside $100 every month, will that cover the trip by the end of the year?",
+  "es": "Si aparto 100 dólares cada mes, ¿me da para el viaje a fin de año?",
+  "esperada": {
+   "cifras": [
+    "$500.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": {
+    "en": "Coverage with no price: what's gathered is projected ($500.00) and it's declared that whether it covers depends on the trip's price, which isn't in the question or recorded in the book — in both languages.",
+    "es": "La cobertura sin precio: se proyecta lo juntado ($500.00) y se declara que si cubre depende del precio del viaje, que no viene en la pregunta ni consta en el libro — en los dos idiomas."
+   },
+   "tipo": "responde"
+  },
+  "familia": "proyeccion",
+  "id": "PR-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "With $100 a month, how much will I have in 2 years?",
+  "es": "Con 100 dólares al mes, ¿cuánto tendré en 2 años?",
+  "esperada": {
+   "cifras": [
+    "$2,700.00",
+    "$2,400.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": {
+    "en": "The bare set-aside with its cadence attached ('al mes' / 'a month') is the contribution: over 2 years, 24 set-asides of $100.00 fit ($2,400.00); with what's saved, $2,700.00.",
+    "es": "El aporte pelado con su cadencia pegada («al mes» / «a month») es el aporte: en 2 años caben 24 aportes de $100.00 ($2,400.00); con el guardado, $2,700.00."
+   },
+   "tipo": "responde"
+  },
+  "familia": "proyeccion",
+  "id": "PR-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I set aside $10 a day, how much do I save up by Christmas?",
+  "es": "Si aparto 10 dólares a diario, ¿cuánto junto para Navidad?",
+  "esperada": {
+   "cifras": [
+    "$940.00",
+    "$640.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": {
+    "en": "The daily cadence is walked by days and isn't asked back: from October 22 to Christmas there are 64 days; 64 × $10.00 = $640.00 over $300.00: $940.00. Christmas is a horizon in both languages.",
+    "es": "La cadencia diaria se camina por días y no se pregunta de vuelta: del 22 de octubre a Navidad hay 64 días; 64 × $10.00 = $640.00 sobre $300.00: $940.00. Navidad es horizonte en los dos idiomas."
+   },
+   "tipo": "responde"
+  },
+  "familia": "proyeccion",
+  "id": "PR-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I set aside $1,200 every year, how much would I have in 2 years?",
+  "es": "Si aparto 1,200 dólares cada año, ¿cuánto tendría en 2 años?",
+  "esperada": {
+   "cifras": [
+    "$2,700.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": {
+    "en": "The yearly cadence counts full years: over 2 years, 2 set-asides of $1,200.00 fit; the horizon's amount ('2 years') is not read as a contribution.",
+    "es": "La cadencia anual cuenta años completos: en 2 años caben 2 aportes de $1,200.00; el monto del horizonte («2 años») no se lee como aporte."
+   },
+   "tipo": "responde"
+  },
+  "familia": "proyeccion",
+  "id": "PR-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I started saving $500 a month, how much would I have by the end of the month?",
+  "es": "Si comenzara a ahorrar 500 dólares mensuales, ¿cuánto tendría a fin de mes?",
+  "esperada": {
+   "cifras": [
+    "$300.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": {
+    "en": "By month-end no full monthly set-aside fits (0 periods land): savings would stay as they are, $300.00, and the answer says so instead of asking back a cadence that was already given ('mensuales' / 'a month').",
+    "es": "A fin de mes no cabe un aporte mensual completo (caen 0 períodos): el guardado quedaría como está, $300.00, y la respuesta lo dice en vez de preguntar una cadencia que ya venía dada («mensuales» / «a month»)."
+   },
+   "tipo": "responde"
+  },
+  "familia": "proyeccion",
+  "id": "PR-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I keep putting $200 a month, how much do I save up in a year?",
+  "es": "Si sigo metiendo 200 dólares al mes, ¿cuánto junto en un año?",
+  "esperada": {
+   "cifras": [
+    "$2,700.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": {
+    "en": "'Save up' is gathering, not the prescription 'how much should I save': the $200.00 a month over 12 months adds $2,400.00 and the total is $2,700.00. The horizon 'en un año' / 'in a year' is read whole, with its singular.",
+    "es": "«Save up» es juntar, no la prescripción «cuánto debo ahorrar»: el aporte de $200.00 al mes por 12 meses suma $2,400.00 y el total es $2,700.00. El horizonte «en un año» / «in a year» se lee entero, con su singular."
+   },
+   "tipo": "responde"
+  },
+  "familia": "proyeccion",
+  "id": "PR-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I set aside $25 every week, how much do I save up by Christmas?",
+  "es": "Si aparto 25 dólares cada semana, ¿cuánto junto para Navidad?",
+  "esperada": {
+   "cifras": [
+    "$525.00",
+    "$225.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": {
+    "en": "Up to Christmas, 9 full weeks fit: 9 × $25.00 = $225.00 over the $300.00 saved: $525.00, in both languages.",
+    "es": "Hasta Navidad caben 9 semanas completas: 9 × $25.00 = $225.00 sobre el guardado de $300.00: $525.00, en los dos idiomas."
+   },
+   "tipo": "responde"
+  },
+  "familia": "proyeccion",
+  "id": "PR-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "Project my emergency fund six months",
+  "es": "Estira mi fondo de emergencia seis meses",
+  "esperada": {
+   "cifras": [
+    "$900.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": {
+    "en": "The project verb with the bare span in both languages and the fund by its name in both languages: $300.00 plus 6 months at $100.00 = $900.00.",
+    "es": "El verbo de proyectar con el plazo pelado en los dos idiomas y el fondo por su nombre en los dos idiomas: $300.00 más 6 meses a $100.00 = $900.00."
+   },
+   "tipo": "responde"
+  },
+  "familia": "proyeccion",
+  "id": "PR-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will I have in 2 years if I put in $50 a month?",
+  "es": "¿Cuánto tendré en 2 años si meto 50 x mes?",
+  "esperada": {
+   "cifras": [
+    "$1,500.00",
+    "$1,200.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": {
+    "en": "The '50 x mes' and the '$50 a month' are the same bare cadenced set-aside: 24 set-asides of $50.00 add $1,200.00; total $1,500.00.",
+    "es": "El «50 x mes» y el «$50 a month» son el mismo aporte pelado con cadencia: 24 aportes de $50.00 suman $1,200.00; total $1,500.00."
+   },
+   "tipo": "responde"
+  },
+  "familia": "proyeccion",
+  "id": "PR-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much interest have I earned on my savings?",
+  "es": "¿Cuánto interés he ganado con mis ahorros?",
+  "esperada": {
+   "cifras": [
+    "$300.00"
+   ],
+   "familia": "falta",
+   "sustancia": {
+    "en": "Asking for the yield is not projecting: the book records what the person set aside ($300.00), not what the bank paid on top; the answer names the missing datum (the yield) in both languages.",
+    "es": "Pedir el rendimiento no es proyectar: el libro anota lo que la persona apartó ($300.00), no lo que el banco pagó encima; la respuesta nombra el dato que falta (el rendimiento) en los dos idiomas."
+   },
+   "tipo": "vecina"
+  },
+  "familia": "proyeccion",
+  "id": "PR-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have saved?",
+  "es": "¿Cuánto tengo ahorrado?",
+  "esperada": {
+   "cifras": [
+    "$300.00"
+   ],
+   "familia": "ahorros",
+   "sustancia": {
+    "en": "Savings in the present, with no horizon or future, is the savings stock: $300.00.",
+    "es": "El guardado en presente, sin horizonte ni futuro, es el stock de ahorros: $300.00."
+   },
+   "tipo": "vecina"
+  },
+  "familia": "proyeccion",
+  "id": "PR-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should I save each month to reach $1,000 by December?",
+  "es": "¿Cuánto debo ahorrar cada mes para llegar a 1,000 dólares en diciembre?",
+  "esperada": {
+   "cifras": [
+    "$350.00",
+    "$1,000.00"
+   ],
+   "familia": "meta",
+   "sustancia": {
+    "en": "The inverse question — asking for the set-aside the goal and date require — belongs to the goal family: $700.00 to go over 2 months, $350.00 a month.",
+    "es": "La pregunta inversa — pedir el aporte que falta para la meta y la fecha — es de la meta: faltan $700.00 en 2 meses, $350.00 al mes."
+   },
+   "tipo": "vecina"
+  },
+  "familia": "proyeccion",
+  "id": "PR-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should I save?",
+  "es": "¿Cuánto debo ahorrar?",
+  "esperada": {
+   "cifras": [
+    "$1,350.00",
+    "$300.00"
+   ],
+   "familia": "ahorros",
+   "sustancia": {
+    "en": "The bare 'should' is measured against the book's own yardstick (the $1,350.00 cushion target) in the savings house, not the projection: today it's $300.00.",
+    "es": "El «debería» a secas se mide contra la vara propia del libro (la meta de colchón de $1,350.00) en la casa de ahorros, no en la proyección: hoy van $300.00."
+   },
+   "tipo": "vecina"
+  },
+  "familia": "proyeccion",
+  "id": "PR-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend at the supermarket this month?",
+  "es": "¿Cuánto gasté en el súper este mes?",
+  "esperada": {
+   "cifras": [
+    "$250.00"
+   ],
+   "familia": "historia",
+   "sustancia": {
+    "en": "What's spent on one citizen in the current month is history: October's supermarket adds up to $250.00.",
+    "es": "Lo gastado en un ciudadano en el mes en curso es historia: el súper de octubre suma $250.00."
+   },
+   "tipo": "vecina"
+  },
+  "familia": "proyeccion",
+  "id": "PR-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "Am I spending more than last month at this pace?",
+  "es": "¿Voy gastando más que el mes pasado a este ritmo?",
+  "esperada": {
+   "cifras": [
+    "$700.00",
+    "$31.82"
+   ],
+   "familia": "promedio",
+   "sustancia": {
+    "en": "The month's spending pace against last month reads as a daily pace in the average's house: $700.00 over 22 days, $31.82 a day, in both languages.",
+    "es": "El ritmo de gasto del mes contra el pasado se lee como ritmo diario en la casa del promedio: $700.00 en 22 días, $31.82 al día, en los dos idiomas."
+   },
+   "tipo": "vecina"
+  },
+  "familia": "proyeccion",
+  "id": "PR-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will I have paid on the card in 6 months if I keep this up?",
+  "es": "¿Cuánto habré pagado de la tarjeta en 6 meses si sigo así?",
+  "esperada": {
+   "razon": "otra-familia",
+   "sustancia": {
+    "en": "The future of a debt payment is not a savings projection: the door cedes in both languages and nobody invents the payment figure — honest silence.",
+    "es": "El futuro de un pago de deuda no es proyección del guardado: la puerta cede en los dos idiomas y nadie inventa la cifra del pago — silencio honesto."
+   },
+   "tipo": "abstencion"
+  },
+  "familia": "proyeccion",
+  "id": "PR-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I set aside $100, how much would I have by the end of the year?",
+  "es": "Si aparto 100 dólares, ¿cuánto tendría a fin de año?",
+  "esperada": {
+   "razon": "aclaracion",
+   "sustancia": {
+    "en": "A set-aside brought with no cadence is not guessed: the Advisor asks back (every week / every month / just once) in both languages.",
+    "es": "El aporte traído sin cadencia no se adivina: el Asesor pregunta de vuelta (cada semana / cada mes / una sola vez) en los dos idiomas."
+   },
+   "tipo": "abstencion"
+  },
+  "familia": "proyeccion",
+  "id": "PR-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I put in $100, do I get to $500 by the end of the year?",
+  "es": "Si meto 100 dólares, ¿llego a 500 a fin de año?",
+  "esperada": {
+   "razon": "aclaracion",
+   "sustancia": {
+    "en": "Even with a goal and a date, without the set-aside's cadence the arrival can't be judged: the cadence ask-back comes first, in both languages.",
+    "es": "Aunque traiga meta y fecha, sin la cadencia del aporte la llegada no se puede juzgar: la vuelta de cadencia sale primero, en los dos idiomas."
+   },
+   "tipo": "abstencion"
+  },
+  "familia": "proyeccion",
+  "id": "PR-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I save twelve hundred, how much would I have in five years?",
+  "es": "Si ahorro mil doscientos, ¿cuánto tendría en cinco años?",
+  "esperada": {
+   "razon": "aclaracion",
+   "sustancia": {
+    "en": "The registry's canonical shape: the horizon's amount ('five years') is not the premise — the $1,200.00 set-aside is read and its cadence is asked, not invented.",
+    "es": "La forma canónica del registro: el monto del horizonte («cinco años») no es la premisa — el aporte de $1,200.00 queda leído y su cadencia se pregunta, no se inventa."
+   },
+   "tipo": "abstencion"
+  },
+  "familia": "proyeccion",
+  "id": "PR-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I set aside $200, how much would I have by Christmas?",
+  "es": "Si aparto 200 dólares, ¿cuánto tendría para Navidad?",
+  "esperada": {
+   "razon": "aclaracion",
+   "sustancia": {
+    "en": "The same cadence ask-back before the named date: the $200.00 set-aside with no rhythm is not projected, it's asked.",
+    "es": "La misma vuelta de cadencia ante la fecha con nombre propio: el aporte de $200.00 sin ritmo no se proyecta, se pregunta."
+   },
+   "tipo": "abstencion"
+  },
+  "familia": "proyeccion",
+  "id": "PR-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much would I have if I set nothing aside?",
+  "es": "¿Cuánto tendría si no apartara nada?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": {
+    "en": "With no set-aside, no pace and no goal there is no projection to walk: honest silence in both languages.",
+    "es": "Sin aporte, sin ritmo y sin meta no hay proyección que caminar: silencio honesto en los dos idiomas."
+   },
+   "tipo": "abstencion"
+  },
+  "familia": "proyeccion",
+  "id": "PR-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I get to $1,000?",
+  "es": "¿Llego a 1,000 dólares?",
+  "esperada": {
+   "razon": "falta-dato",
+   "sustancia": {
+    "en": "Arrival bare, with no pace, no set-aside and no date, is not judged: the datum that decides it is missing and nobody invents it.",
+    "es": "La llegada a secas, sin ritmo, sin aporte y sin fecha, no se juzga: falta el dato que la decide y nadie lo inventa."
+   },
+   "tipo": "abstencion"
+  },
+  "familia": "proyeccion",
+  "id": "PR-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much would I have in December?",
+  "es": "¿Cuánto tendría en diciembre?",
+  "esperada": {
+   "razon": "falta-dato",
+   "sustancia": {
+    "en": "The horizon alone, with no savings context, no pace and no set-aside, doesn't sign a projection; and the stock is asked in the present, not the future: honest silence.",
+    "es": "El horizonte solo, sin contexto de guardado, sin ritmo y sin aporte, no firma una proyección; y el stock se pregunta en presente, no en futuro: silencio honesto."
+   },
+   "tipo": "abstencion"
+  },
+  "familia": "proyeccion",
+  "id": "PR-35"
+ }
+]
