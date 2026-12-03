@@ -4243,6 +4243,13 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
      * pedida. La deuda plana con exclusión no la sirve nadie
      * todavía: la familia calla en vez de disfrazar. */
     || (/(cuanto (le )?debo|how much do i owe)/.test(folded) && /\b(sin contar|not counting|without counting|excepto|except|excluding|minus)\b/.test(folded))
+    /* REGLA DE 50 DE PROMEDIO (2026-12-03): el gasto de la
+     * gente en general no es una suma de este libro —
+     * «¿cuánto gasta la gente en promedio en renta?»
+     * recibía MI suma de la renta con la etiqueta de la
+     * pregunta. El sujeto general saca la frase de la
+     * suma, como el tercero nombrado ya lo hacía. */
+    || (/\b(la gente|people|los demas|everyone)\b/.test(folded) && /(gasta|gastan|spend|spends)/.test(folded))
     || /(deberia|debiera)( haber)? gast|should i (spend|be spending|have (spent|paid|bought))/.test(folded)
     || (/(gastare|gastara|gastar|will spend|will i spend)/.test(folded) && /(proximo mes|mes que viene|mes entrante|next month)/.test(folded))) {
     return { kind: "unknown" };
@@ -12662,6 +12669,11 @@ function tasaAhorroAnswer(c: Ctx, folded: string): BankResult | null {
 }
 
 function costoVidaAnswer(c: Ctx, folded: string): BankResult | null {
+  /* REGLA DE 50 DE PROMEDIO (2026-12-03): el costo de
+   * vivir de un tercero en posesivo de parentesco no se
+   * mide con mi mes típico — «how much does my brother
+   * need to live on?» recibía mi cifra entera. */
+  if (/(\b(mi|su)\s+(hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b|\b(my|his|her|their)\s+(brother|sister|husband|wife|son|daughter|partner|father|mother)\b)/.test(folded)) return null;
   const keys = Object.keys(c.state.months).filter((k) => k <= c.key).sort();
   if (!keys.length) return null;
   const monthOut = (k: string) => (c.state.months[k]?.lines ?? []).filter((l) => l.active && isOut(l) && roleOf(c.state, l.categoryId) !== "savings").reduce((a, l) => a + view(c, l), 0);
@@ -12783,6 +12795,13 @@ function costoVidaAnswer(c: Ctx, folded: string): BankResult | null {
   /* EL COSTO DE VIVIR: el mes típico entero, con lo esencial
    * separado de lo que se mueve. */
   if (/(cuanto necesito (al mes |para vivir|mensual)|necesito para vivir|cuanto (me )?cuesta vivir|costo de vida|cuanto necesito al mes|how much do i need (to live|for living|per month)|what does it cost (me )?to live|need to live on|cost of living)/.test(folded)) {
+    /* REGLA DE 50 DE PROMEDIO (2026-12-03): el costo de
+     * vivir EN OTRO LUGAR no es mi mes típico: «¿cuánto
+     * necesito para vivir en Nueva York?» recibía mi
+     * cifra con la etiqueta de la pregunta. Mi libro no
+     * guarda ningún lugar: un lugar nombrado tras el
+     * vivir saca la pregunta de esta casa. */
+    if (/(vivir|viviendo|live|living) (en|in) (nueva york|new york|madrid|barcelona|miami|mexico|espana|spain|francia|france|canada|japon|japan|italia|italy|alemania|germany|otra ciudad|otro pais|otro estado|another city|another country|another state|el extranjero|abroad)/.test(folded)) return null;
     if (typicalOut <= 0) {
       return { kind: "answer", family: "promedio", verdict: L(c.lang, `No puedo medirlo: tu libro no trae gasto anotado en los meses que miro, y el costo de vivir se mide de lo que gastas — no se importa de ninguna tabla.`, `I can't measure it: your book carries no recorded spending in the months I can see, and the cost of living is measured from what you spend — it's not imported from any table.`), pieces: [], note: null, source: ["historial.stream"], lines: 0 };
     }
@@ -12805,6 +12824,13 @@ function costoVidaAnswer(c: Ctx, folded: string): BankResult | null {
 
 
 function promedioAnswer(c: Ctx, folded: string): BankResult | null {
+  /* REGLA DE 50 DE PROMEDIO (2026-12-03): el sujeto manda
+   * también en las medidas: «¿cuánto gasta mi hermano al
+   * día?» recibía MI ritmo, y «¿cuánto gasta la gente en
+   * promedio en renta?» recibía MI promedio de la renta —
+   * el ritmo y el promedio de un tercero, o de la gente en
+   * general, no se miden con mi libro. */
+  if (/(\b(mi|su)\s+(hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b|\b(my|his|her|their)\s+(brother|sister|husband|wife|son|daughter|partner|father|mother)\b|\bla gente\b|\bpeople\b|\blos demas\b|\beveryone\b)/.test(folded)) return null;
   const day = Number(c.today.slice(8, 10));
   const daysIn = new Date(Number(c.key.slice(0, 4)), Number(c.key.slice(5, 7)), 0).getDate();
   // OLA 25 (la caza de lo obvio): la forma desnuda «¿cuánto puedo
@@ -12819,7 +12845,7 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
     // el «¿cuánto puedo gastar?» no pide el ritmo de hoy: pide la
     // resta de lo libre, que es la familia free. La vara cede.
     && !/(sin (tocar|afectar|mover|usar)|without touching)/.test(folded)
-    && !(!/hoy|today/.test(folded) && /(al mes|este mes|al ano|esta semana|por semana|this month|this week)/.test(folded))) {
+    && !(!/hoy|today/.test(folded) && /(al mes|este mes|al ano|esta semana|por semana|this month|this week|manana|tomorrow|semana que viene|proxima semana|semana siguiente|next week|mes que viene|mes siguiente|next month|pasado manana|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)/.test(folded))) {
     const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
     const leftDays = Math.max(1, daysIn - day + 1);
     const per = reading.left > 0 ? Math.floor(reading.left / leftDays) : 0;
@@ -12878,17 +12904,36 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
         actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
       };
     }
-    const sum = summarize(c.state, c.key, c.lang);
-    const per = day > 0 ? Math.round(sum.spend / day) : 0;
+    /* REGLA DE 50 DE PROMEDIO (2026-12-03): el ritmo es el
+     * gasto del mes ENTERO entre los días corridos, como
+     * manda el registro — la lectura resumida dejaba fuera
+     * las cuentas (la renta, el mayor gasto del mes) y el
+     * ritmo salía medido sobre las compras solas: $260.00
+     * dichos «de gasto» cuando el mes lleva $710.00. La
+     * alberca es la misma de la síntesis: todo lo que sale
+     * y no es apartado. */
+    const spendNow = (c.state.months[c.key]?.lines ?? []).filter((l) => l.active && isOut(l) && roleOf(c.state, l.categoryId) !== "savings").reduce((a, l) => a + view(c, l), 0);
+    const per = day > 0 ? Math.round(spendNow / day) : 0;
     return {
       kind: "answer", family: "promedio",
-      verdict: L(c.lang, `Llevas un ritmo de ${c.money(per)} al día: ${c.money(sum.spend)} de gasto en ${day} días de este mes.`, `You're running at ${c.money(per)} a day: ${c.money(sum.spend)} of spending over ${day} days this month.`),
-      pieces: [{ label: L(c.lang, "Gasto del mes", "This month's spend"), minor: sum.spend }, { label: L(c.lang, "Por día", "Per day"), minor: per }],
+      verdict: L(c.lang, `Llevas un ritmo de ${c.money(per)} al día: ${c.money(spendNow)} de gasto en ${day} días de este mes.`, `You're running at ${c.money(per)} a day: ${c.money(spendNow)} of spending over ${day} days this month.`),
+      pieces: [{ label: L(c.lang, "Gasto del mes", "This month's spend"), minor: spendNow }, { label: L(c.lang, "Por día", "Per day"), minor: per }],
       note: null, source: ["libros.lineas", "estudio.flujo"], lines: 0,
       actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
     };
   }
   if (/(en promedio|promedio|average)/.test(folded) && /(gast|spend)/.test(folded)) {
+    /* REGLA DE 50 DE PROMEDIO (2026-12-03): el promedio
+     * medido no lleva mes nombrado ni futuro: «mi gasto
+     * promedio en el súper en diciembre» recibía la media
+     * de TODOS los meses con la etiqueta del promedio, y
+     * «¿cuál será mi gasto promedio el mes que viene?» la
+     * misma media disfrazada de futuro. El mes nombrado es
+     * de historia (su suma de ese mes) y el promedio futuro
+     * no lo mide nadie: las dos formas ceden el asiento. */
+    if (/(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)/.test(folded)
+      || /(mes pasado|last month|mes que viene|next month|proximo mes)/.test(folded)
+      || /(sera|will be)/.test(folded)) return null;
     /* REGLA DE 50 DE CALCULADORA (2026-12-03): el promedio con
      * ciudadano nombrado («mi gasto promedio en el súper») se
      * medía sobre el gasto ENTERO y la cifra salía con el
@@ -19019,8 +19064,14 @@ function answerSingle(
    * formas desnudas («gasto en X», «total en X») solo abren si
    * un ciudadano del libro resuelve o un período se nombra, y
    * el territorio de ahorros (ahorr, apartad, guardad, reserv)
-   * queda fuera entero: sus puertas ya corrieron. */
-  const sumGate5 = /(cuanto (gaste|gasto|gano|gane|entro|ingrese|ingreso|llevo|pago|pague|he pagado|recibi|recibimos|cobre)|cuanto dinero (gaste|gasto|gano|gane|recibi|cobre|pague|compre|entro|ingrese|ingreso)|cuanto recibo|cuanto me (entro|entra|pagaron|depositaron|ingresaron|dieron)|cuanto se (recibio|deposito)|cuanto (pago|cuesta|cuestan|costaron|costo) |cuanto (fue|es|ha sido) lo que (gaste|gano|pague|compre|entro|recibi)|how much (did|do) i (spend|earn|pay)|cuanto he (gastado|ganado|recibido)|cuanto (ha entrado|dinero ha entrado|dinero entro)|cuanto es mi (ingreso|sueldo|salario)|mi ingreso mensual|gasto hormiga|gastos (chicos|pequenos|menores)|how much (did i earn|do i earn|have i earned|has come in|came in)|how much money did i (spend|earn|pay|receive)|how much did i (receive|get paid)|how much have i received|how much (tax|did i pay in tax)|cuanto va (de|del|en) |cuanto (va|vamos) de )/;
+   * queda fuera entero: sus puertas ya corrieron.
+   * REGLA DE 50 DE PROMEDIO (2026-12-03): la suma con el
+   * marco «cuál fue mi gasto promedio» también es de esta
+   * puerta — promedio cede el mes nombrado (su medida es
+   * entre meses) y la suma de ese mes es de historia; sin
+   * esta forma, la pregunta caía en silencio con el dato
+   * en el libro. */
+  const sumGate5 = /(cuanto (gaste|gasto|gano|gane|entro|ingrese|ingreso|llevo|pago|pague|he pagado|recibi|recibimos|cobre)|cuanto dinero (gaste|gasto|gano|gane|recibi|cobre|pague|compre|entro|ingrese|ingreso)|cuanto recibo|cuanto me (entro|entra|pagaron|depositaron|ingresaron|dieron)|cuanto se (recibio|deposito)|cuanto (pago|cuesta|cuestan|costaron|costo) |cuanto (fue|es|ha sido) lo que (gaste|gano|pague|compre|entro|recibi)|how much (did|do) i (spend|earn|pay)|cuanto he (gastado|ganado|recibido)|cuanto (ha entrado|dinero ha entrado|dinero entro)|cuanto es mi (ingreso|sueldo|salario)|mi ingreso mensual|gasto hormiga|gastos (chicos|pequenos|menores)|how much (did i earn|do i earn|have i earned|has come in|came in)|how much money did i (spend|earn|pay|receive)|how much did i (receive|get paid)|how much have i received|how much (tax|did i pay in tax)|cuanto va (de|del|en) |cuanto (va|vamos) de )|cual fue mi gasto promedio|what was my average ([a-z]+ )?(spend|spending)/;
   /* EL HUECO 2 DE COBERTURA: la marca de comparación con su
    * segundo período manda sobre la lista y la suma coloquial —
    * «¿en qué gasté más esta semana comparado con la pasada?» es

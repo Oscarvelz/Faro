@@ -1,0 +1,532 @@
+[
+ {
+  "clase": "construccion",
+  "en": "How much do I spend a day?",
+  "es": "¿Cuánto gasto al día?",
+  "esperada": {
+   "cifras": [
+    "$32.27",
+    "$710.00"
+   ],
+   "familia": "promedio",
+   "sustancia": "el ritmo diario es el gasto del mes entero ($710.00, con la renta adentro) entre los 22 días corridos: $32.27",
+   "tipo": "responde"
+  },
+  "familia": "promedio",
+  "id": "PM-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I spend on groceries per day?",
+  "es": "¿Cuánto gasto en el súper por día?",
+  "esperada": {
+   "cifras": [
+    "$8.18",
+    "$180.00"
+   ],
+   "familia": "promedio",
+   "sustancia": "el ritmo con ciudadano se mide sobre el ciudadano: $180.00 del súper en 22 días, $8.18 al día",
+   "tipo": "responde"
+  },
+  "familia": "promedio",
+  "id": "PM-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I spend a month on average?",
+  "es": "¿Cuánto gasto al mes en promedio?",
+  "esperada": {
+   "cifras": [
+    "$736.67"
+   ],
+   "familia": "promedio",
+   "sustancia": "el promedio medido: $2,210.00 de gasto en 3 meses anotados, $736.67 al mes — no es el mes en curso disfrazado",
+   "tipo": "responde"
+  },
+  "familia": "promedio",
+  "id": "PM-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I spend on groceries on average?",
+  "es": "¿Cuál es mi gasto promedio en el súper?",
+  "esperada": {
+   "cifras": [
+    "$210.00"
+   ],
+   "familia": "promedio",
+   "sustancia": "el promedio del ciudadano: $630.00 del súper en 3 meses, $210.00 al mes (la forma inglesa «what is my average spend on…» la roba identidad buscando un cargo que no se nombró: su deuda queda asentada en el acta)",
+   "tipo": "responde"
+  },
+  "familia": "promedio",
+  "id": "PM-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I spend on rent on average?",
+  "es": "¿Cuánto gasto en promedio en la renta?",
+  "esperada": {
+   "cifras": [
+    "$450.00"
+   ],
+   "familia": "promedio",
+   "sustancia": "el promedio de la renta: $1,350.00 en 3 meses, $450.00 al mes",
+   "tipo": "responde"
+  },
+  "familia": "promedio",
+  "id": "PM-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "What's the most I can spend today?",
+  "es": "¿Cuánto es lo más que puedo gastar hoy?",
+  "esperada": {
+   "cifras": [
+    "$59.00",
+    "$590.00"
+   ],
+   "familia": "promedio",
+   "sustancia": "el gasto seguro de hoy: la queda ($590.00) repartida entre los 10 días que quedan, hoy incluido: $59.00, con el supuesto dicho",
+   "tipo": "responde"
+  },
+  "familia": "promedio",
+  "id": "PM-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much can I spend?",
+  "es": "¿Cuánto puedo gastar?",
+  "esperada": {
+   "cifras": [
+    "$59.00"
+   ],
+   "familia": "promedio",
+   "sustancia": "la forma desnuda sin período se lee como hoy (ola 25): el mismo gasto seguro de $59.00, no un pedido de monto",
+   "tipo": "responde"
+  },
+  "familia": "promedio",
+  "id": "PM-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is my salary enough to live on?",
+  "es": "¿Me alcanza con lo que gano?",
+  "esperada": {
+   "cifras": [
+    "$1,500.00",
+    "$710.00",
+    "$790.00"
+   ],
+   "familia": "promedio",
+   "sustancia": "ingreso típico contra gasto típico: $1,500.00 contra $710.00, quedan $790.00 libres en el mes típico",
+   "tipo": "responde"
+  },
+  "familia": "promedio",
+  "id": "PM-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "What percentage of my income goes to rent?",
+  "es": "¿Qué porcentaje de lo que gano se va en la renta?",
+  "esperada": {
+   "cifras": [
+    "30%",
+    "$450.00",
+    "$1,500.00"
+   ],
+   "familia": "promedio",
+   "sustancia": "la parte se dice en porcentaje y en frecuencia natural con su denominador: 30%, $30 de cada $100, $450.00 al mes contra un ingreso típico de $1,500.00",
+   "tipo": "responde"
+  },
+  "familia": "promedio",
+  "id": "PM-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "What share of my salary goes to groceries?",
+  "es": "¿Qué parte de mi sueldo se va en el súper?",
+  "esperada": {
+   "cifras": [
+    "14%",
+    "$210.00"
+   ],
+   "familia": "promedio",
+   "sustancia": "la parte del súper: $210.00 de $1,500.00, el 14%",
+   "tipo": "responde"
+  },
+  "familia": "promedio",
+  "id": "PM-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does the supermarket cost me per month?",
+  "es": "¿Cuánto me cuesta el súper al mes?",
+  "esperada": {
+   "cifras": [
+    "$210.00",
+    "$180.00"
+   ],
+   "familia": "promedio",
+   "sustancia": "el costo del ciudadano al mes: su promedio medido ($210.00) con el mes en curso al lado ($180.00)",
+   "tipo": "responde"
+  },
+  "familia": "promedio",
+  "id": "PM-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does rent cost per month?",
+  "es": "¿Cuánto cuesta la renta al mes?",
+  "esperada": {
+   "cifras": [
+    "$450.00"
+   ],
+   "familia": "promedio",
+   "sustancia": "la renta cuesta $450.00 al mes en promedio, y este mes van los mismos $450.00",
+   "tipo": "responde"
+  },
+  "familia": "promedio",
+  "id": "PM-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I need to live on per month?",
+  "es": "¿Cuánto necesito para vivir?",
+  "esperada": {
+   "cifras": [
+    "$710.00",
+    "$630.00",
+    "$80.00"
+   ],
+   "familia": "promedio",
+   "sustancia": "el costo de vivir es el mes típico (la mediana, $710.00) con lo esencial separado ($630.00: la renta y la comida de octubre) de lo que se mueve ($80.00)",
+   "tipo": "responde"
+  },
+  "familia": "promedio",
+  "id": "PM-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "Am I spending more than last month at this pace?",
+  "es": "¿Voy gastando más que el mes pasado a este ritmo?",
+  "esperada": {
+   "cifras": [
+    "$710.00",
+    "$32.27"
+   ],
+   "familia": "promedio",
+   "sustancia": "la forma de magnitud del ritmo es de esta casa (la fijó PR-27 en el banco de proyección): el ritmo medido con su total, $710.00 a $32.27 al día — el juicio de dirección (mejor o peor) es el que cede a síntesis",
+   "tipo": "responde"
+  },
+  "familia": "promedio",
+  "id": "PM-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my daily spending pace?",
+  "es": "¿Cuál es mi ritmo diario de gasto?",
+  "esperada": {
+   "cifras": [
+    "$32.27"
+   ],
+   "familia": "promedio",
+   "sustancia": "el ritmo dicho por su nombre técnico: $32.27 al día",
+   "tipo": "responde"
+  },
+  "familia": "promedio",
+  "id": "PM-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does internet cost me per month?",
+  "es": "¿Cuánto me cuesta el internet al mes?",
+  "esperada": {
+   "cifras": [
+    "$0.00"
+   ],
+   "familia": "promedio",
+   "sustancia": "el ciudadano está en la estructura pero no trae gasto anotado: su costo medido se declara $0.00 al mes, como ausencia y no como precio",
+   "tipo": "responde"
+  },
+  "familia": "promedio",
+  "id": "PM-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I need per month to live?",
+  "es": "¿Cuánto necesito al mes para vivir?",
+  "esperada": {
+   "cifras": [
+    "$710.00"
+   ],
+   "familia": "promedio",
+   "sustancia": "la misma medida del costo de vivir por su otra puerta: el mes típico de $710.00",
+   "tipo": "responde"
+  },
+  "familia": "promedio",
+  "id": "PM-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my average spend?",
+  "es": "¿Cuánto es mi gasto promedio?",
+  "esperada": {
+   "cifras": [
+    "$736.67"
+   ],
+   "familia": "promedio",
+   "sustancia": "el promedio desnudo, sin escala nombrada: la media mensual medida, $736.67",
+   "tipo": "responde"
+  },
+  "familia": "promedio",
+  "id": "PM-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "Am I spending faster than last month at this point?",
+  "es": "¿Estoy gastando más rápido que el mes pasado a estas alturas?",
+  "esperada": {
+   "cifras": [
+    "$710.00",
+    "$700.00"
+   ],
+   "familia": "sintesis",
+   "sustancia": "el tramo comparado a estas alturas es síntesis: octubre $710.00 contra los $700.00 de septiembre al día 22",
+   "tipo": "vecina"
+  },
+  "familia": "promedio",
+  "id": "PM-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I normally earn?",
+  "es": "¿Cuánto gano normalmente?",
+  "esperada": {
+   "cifras": [
+    "$1,500.00"
+   ],
+   "familia": "ingreso",
+   "sustancia": "el ingreso habitual es ingreso (su canon de Hark: promedio es otra cosa): el típico de $1,500.00",
+   "tipo": "vecina"
+  },
+  "familia": "promedio",
+  "id": "PM-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "What percentage of my income do I save?",
+  "es": "¿Qué porcentaje de mi ingreso ahorro?",
+  "esperada": {
+   "cifras": [
+    "13.3%",
+    "$200.00",
+    "$1,500.00"
+   ],
+   "familia": "tasa",
+   "sustancia": "el porcentaje que se aparta es la tasa de ahorro: 13.3%, $200.00 de $1,500.00",
+   "tipo": "vecina"
+  },
+  "familia": "promedio",
+  "id": "PM-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the average of 10, 20 and 30?",
+  "es": "¿Cuánto es el promedio de 10, 20 y 30?",
+  "esperada": {
+   "cifras": [
+    "20"
+   ],
+   "familia": "calculadora",
+   "sustancia": "el promedio de números traídos es calculadora: 20, sin tocar el libro",
+   "tipo": "vecina"
+  },
+  "familia": "promedio",
+  "id": "PM-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have saved?",
+  "es": "¿Cuánto tengo guardado?",
+  "esperada": {
+   "cifras": [
+    "$600.00"
+   ],
+   "familia": "ahorros",
+   "sustancia": "el guardado es ahorros: $600.00 de apartado acumulado",
+   "tipo": "vecina"
+  },
+  "familia": "promedio",
+  "id": "PM-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times did I pay for groceries?",
+  "es": "¿Cuántas veces pagué el súper?",
+  "esperada": {
+   "cifras": [
+    "$180.00"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "el conteo de veces es frecuencia: 1 vez este mes, $180.00",
+   "tipo": "vecina"
+  },
+  "familia": "promedio",
+  "id": "PM-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my average supermarket spend in September?",
+  "es": "¿Cuál fue mi gasto promedio en el súper en septiembre?",
+  "esperada": {
+   "cifras": [
+    "$250.00"
+   ],
+   "familia": "historia",
+   "sustancia": "el promedio con mes nombrado cede: de un mes solo, su «promedio» es su suma, y la suma de un mes nombrado es de historia — el súper de septiembre, $250.00 (la forma inglesa con «grocery» no resolvió el ciudadano y la suma salió del mes entero: el filtro inglés de historia queda asentado como deuda en el acta)",
+   "tipo": "vecina"
+  },
+  "familia": "promedio",
+  "id": "PM-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does my brother spend a day?",
+  "es": "¿Cuánto gasta mi hermano al día?",
+  "esperada": {
+   "cifras": [],
+   "familia": "promedio",
+   "razon": "otra-familia",
+   "sustancia": "el ritmo de un tercero no se mide con mi libro",
+   "tipo": "abstencion"
+  },
+  "familia": "promedio",
+  "id": "PM-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does my brother need to live on?",
+  "es": "¿Cuánto necesita mi hermano para vivir?",
+  "esperada": {
+   "cifras": [],
+   "familia": "promedio",
+   "razon": "otra-familia",
+   "sustancia": "el costo de vivir de un tercero no sale de mi mes típico",
+   "tipo": "abstencion"
+  },
+  "familia": "promedio",
+  "id": "PM-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much can I spend tomorrow?",
+  "es": "¿Cuánto puedo gastar mañana?",
+  "esperada": {
+   "cifras": [],
+   "familia": "promedio",
+   "razon": "nadie",
+   "sustancia": "el gasto seguro es de HOY: con el período nombrado y distinto, la rama calla en vez de servir la cifra de hoy con otra etiqueta",
+   "tipo": "abstencion"
+  },
+  "familia": "promedio",
+  "id": "PM-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much can I spend next week?",
+  "es": "¿Cuánto puedo gastar la semana que viene?",
+  "esperada": {
+   "cifras": [],
+   "familia": "promedio",
+   "razon": "nadie",
+   "sustancia": "la semana que viene no es hoy: la cifra de hoy no se sirve con la etiqueta de la semana entrante",
+   "tipo": "abstencion"
+  },
+  "familia": "promedio",
+  "id": "PM-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I need to live in New York?",
+  "es": "¿Cuánto necesito para vivir en Nueva York?",
+  "esperada": {
+   "cifras": [],
+   "familia": "promedio",
+   "razon": "falta-dato",
+   "sustancia": "el costo de vivir en otro lugar no es mi mes típico: mi libro no guarda lugares ni tablas de otras ciudades",
+   "tipo": "abstencion"
+  },
+  "familia": "promedio",
+  "id": "PM-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my average grocery spend in December?",
+  "es": "¿Cuál es mi gasto promedio en el súper en diciembre?",
+  "esperada": {
+   "cifras": [],
+   "familia": "promedio",
+   "razon": "nadie",
+   "sustancia": "diciembre no está en el libro: la media de todos los meses no se sirve con la etiqueta de un mes ausente",
+   "tipo": "abstencion"
+  },
+  "familia": "promedio",
+  "id": "PM-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "What will my average spend be next month?",
+  "es": "¿Cuál será mi gasto promedio el mes que viene?",
+  "esperada": {
+   "cifras": [],
+   "familia": "promedio",
+   "razon": "nadie",
+   "sustancia": "el promedio futuro no se mide: la media de hoy no se disfraza de la del mes que viene",
+   "tipo": "abstencion"
+  },
+  "familia": "promedio",
+  "id": "PM-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do people spend on rent on average?",
+  "es": "¿Cuánto gasta la gente en promedio en renta?",
+  "esperada": {
+   "cifras": [],
+   "familia": "promedio",
+   "razon": "falta-dato",
+   "sustancia": "el promedio de la gente no vive en mi libro: mi media de la renta no es la de la gente",
+   "tipo": "abstencion"
+  },
+  "familia": "promedio",
+  "id": "PM-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the average temperature this month?",
+  "es": "¿Cuál es el promedio de temperatura de este mes?",
+  "esperada": {
+   "cifras": [],
+   "familia": "promedio",
+   "razon": "nadie",
+   "sustancia": "un promedio que no es de dinero ni de números traídos no lo mide nadie en Faro",
+   "tipo": "abstencion"
+  },
+  "familia": "promedio",
+  "id": "PM-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much can I spend in December?",
+  "es": "¿Cuánto puedo gastar en diciembre?",
+  "esperada": {
+   "cifras": [],
+   "familia": "promedio",
+   "razon": "nadie",
+   "sustancia": "el mes nombrado saca la pregunta del gasto seguro de hoy: diciembre tendrá su propia queda cuando exista",
+   "tipo": "abstencion"
+  },
+  "familia": "promedio",
+  "id": "PM-35"
+ }
+]

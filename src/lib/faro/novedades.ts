@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.572",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "Tus medidas, sobre el mes entero", en: "Your measures, over the whole month" },
+    points: {
+      es: [
+        "«¿Cuánto gasto al día?» ya mide el mes entero, con la renta adentro: antes el ritmo se calculaba solo sobre las compras y salía más bajo que tu gasto real.",
+        "El promedio ya no se disfraza: la media de todos tus meses no se sirve con la etiqueta de un mes nombrado ni con la del mes que viene, y la suma de un mes con su marco («¿cuál fue mi gasto promedio en el súper en septiembre?») llega a su dueña.",
+        "Lo que no es tuyo no se mide con tu libro: el ritmo de tu hermano, el costo de vivir de otra persona, el gasto de la gente y el costo de vivir en otra ciudad ya no reciben tus cifras.",
+      ],
+      en: [
+        "\"How much do I spend a day?\" now measures the whole month, rent included: before, the pace was figured on purchases alone and came out below your real spending.",
+        "The average no longer wears a disguise: the mean of all your months isn't served under a named month's label or next month's, and a named month's sum with its frame (\"what was my average supermarket spend in September?\") reaches its owner.",
+        "What isn't yours isn't measured with your book: your brother's pace, someone else's cost of living, people's spending, and the cost of living in another city no longer get your figures.",
+      ],
+    },
+  },
+  {
     version: "1.3.571",
     date: "2026-12-03",
     level: "grande",
