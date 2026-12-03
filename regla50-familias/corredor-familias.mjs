@@ -13,7 +13,7 @@
 // que fue y el idioma de la forma que cayó (regla de Hark).
 import { readFileSync } from "node:fs";
 import { makeNamer } from "../src/lib/faro/defaults.ts";
-import { answerBankQuestion } from "../src/lib/faro/ask2.ts";
+import { answerBankQuestion, answerFollowUp, convoAfterFollowUp } from "../src/lib/faro/ask2.ts";
 
 const fam = process.argv[2];
 if (!fam) { console.error("falta la familia"); process.exit(2); }
@@ -28,12 +28,41 @@ function ask(lang, raw) {
   return answerBankQuestion(ledger, libro.KEY, lang, makeNamer(ledger.structure, lang), raw, { ...ctx, lang }, libro.TODAY);
 }
 
+// EL TURNO DE CONVERSACIÓN (familia seguimiento): el patrón exacto
+// de la caja — answerFollowUp con el marco vivo y, si cede, la
+// cascada con el convo y el marco enhebrados; el marco y el convo
+// solo se renuevan cuando el turno contesta (un turno nulo no rompe
+// el hilo). El estado nace vacío en cada entrada: la previa de la
+// entrada abre su conversación y el turno juzgado la sigue.
+function turno(st, lang, raw) {
+  const names = makeNamer(ledger.structure, lang);
+  const c = { ...ctx, lang };
+  const fu = answerFollowUp(ledger, libro.KEY, lang, names, raw, c, libro.TODAY, st.frame, "completo");
+  const r = fu ?? answerBankQuestion(ledger, libro.KEY, lang, names, raw, c, libro.TODAY, undefined, "completo", undefined, st.convo, st.frame);
+  if (r.kind === "answer") {
+    st.frame = r.frame ?? null;
+    st.convo = fu ? convoAfterFollowUp(ledger, libro.KEY, names, st.convo, raw, libro.TODAY, r) : (r.convo ?? null);
+  }
+  return r;
+}
+
 let bien = 0, mal = 0, sin = 0;
 const caidas = [];
 for (const e of banco) {
   const fallos = [];
   for (const lang of ["es", "en"]) {
-    const r = ask(lang, e[lang]);
+    let r;
+    if (e.previa || e.intermedia) {
+      const st = { frame: null, convo: null };
+      if (e.previa) {
+        const rp = turno(st, lang, e.previa[lang]);
+        if (rp.kind !== "answer") { fallos.push(`${lang}: la previa no contestó`); continue; }
+      }
+      if (e.intermedia) turno(st, lang, e.intermedia[lang]);
+      r = turno(st, lang, e[lang]);
+    } else {
+      r = ask(lang, e[lang]);
+    }
     const esp = e.esperada;
     if (esp.tipo === "abstencion") {
       // La abstención honesta tiene dos formas en este motor: el silencio

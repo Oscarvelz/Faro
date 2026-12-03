@@ -160,7 +160,8 @@ export type AskFrameFilter =
   | { kind: "store"; id: string; label: string }
   | { kind: "purchase-cat"; id: string; label: string }
   | { kind: "remit"; label: string }
-  | { kind: "tiendas"; label: string };
+  | { kind: "tiendas"; label: string }
+  | { kind: "concept"; label: string };
 
 /** OLA 34 (Familia 1, Q34-1): LA EXCLUSIÓN TAMBIÉN ES DEL MARCO —
  * el ciudadano que la respuesta fresca dejó fuera, como dato (su
@@ -3095,6 +3096,16 @@ function filterDescOf(c: Ctx, folded: string): FilterHit | null {
     if (catFolds.includes("alimentos") || catFolds.includes("food")) {
       considerSynD("comida", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
       considerSynD("groceries", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
+      // SEGUIMIENTO (Regla de 50, 2026-12-02): el puente de
+      // sinónimos hablados (spokenSynonymHit) oye también
+      // «supermercado / super / supermarket» para este ciudadano,
+      // y el estrechamiento del §20 leía solo esta puerta: «¿y en
+      // el súper?» sobre un marco vivo caía a la explicación de la
+      // reparación en vez de estrechar. Las dos puertas del filtro
+      // oyen el mismo callejero, como manda su doctrina.
+      considerSynD("supermercado", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
+      considerSynD("super", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
+      considerSynD("supermarket", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
     }
     for (const s of cat.subs) {
       const fHere = foldQ(c.names.sub(s.id)).trim();
@@ -3126,6 +3137,13 @@ function filterFromDesc(c: Ctx, d: AskFrameFilter): (l: Line) => boolean {
     case "purchase-cat": return (l) => l.kind === "purchase" && l.categoryId === d.id;
     case "remit": return (l) => roleOf(c.state, l.categoryId) === "remittance";
     case "tiendas": return (l) => l.kind === "purchase";
+    case "concept": {
+      // SEGUIMIENTO (Regla de 50, 2026-12-02): el concepto libre se
+      // reconstruye por su nombre plegado, el mismo predicado que
+      // el escaneo de conceptos sirvió en vivo.
+      const f = foldQ(d.label).trim();
+      return (l) => !!l.concept && foldQ(l.concept).trim() === f;
+    }
   }
 }
 
@@ -3147,6 +3165,16 @@ export function filterMetaOf(fn: ((l: Line) => boolean) | null): FilterMeta | nu
   return fn ? (FILTER_META.get(fn) ?? null) : null;
 }
 
+/** El descriptor de marco de un filtro de CONCEPTO libre: la meta
+ * del filtro lo nombra y lo marca NO estructural (la estructura
+ * tiene sus propios descriptores; la clase y la palabra aprendida
+ * quedan fuera de esta puerta). */
+function frameConceptOf(c: Ctx, fn: ((l: Line) => boolean) | null): AskFrameFilter | null {
+  void c;
+  const m = filterMetaOf(fn);
+  return m && !m.structural && m.label ? { kind: "concept", label: m.label } : null;
+}
+
 /** El filtro PLENO de la cascada (el de filterOf de siempre, con las
  * clases de la Ola 12, la palabra aprendida de la Ola 11 y los
  * conceptos libres), llevando además el descriptor cuando el filtro
@@ -3165,7 +3193,7 @@ export function filterMetaOf(fn: ((l: Line) => boolean) | null): FilterMeta | nu
  * en ningún mes, la palabra sigue siendo forastera y manda el
  * veredicto que la nombra («lo que no existe se nombra, no se
  * disfraza»): un $0.00 medido sobre un filtro vacío es un disfraz. */
-function spokenSynonymFilter(c: Ctx, folded: string): ((l: Line) => boolean) | null {
+function spokenSynonymHit(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: AskFrameFilter } | null {
   const SYN: Array<[RegExp, RegExp]> = [
     [/\b(comida|supermercado|super|supermarket|groceries|food)\b/, /^(alimentos|food|groceries)$/],
   ];
@@ -3174,10 +3202,14 @@ function spokenSynonymFilter(c: Ctx, folded: string): ((l: Line) => boolean) | n
     for (const cat of c.state.structure.categories) {
       if (!catName.test(foldQ(c.names.cat(cat.id)))) continue;
       if (!allLines(c).some((l) => l.categoryId === cat.id)) continue;
-      return (l: Line) => l.categoryId === cat.id;
+      return { fn: (l: Line) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } };
     }
   }
   return null;
+}
+
+function spokenSynonymFilter(c: Ctx, folded: string): ((l: Line) => boolean) | null {
+  return spokenSynonymHit(c, folded)?.fn ?? null;
 }
 
 function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: AskFrameFilter | null } | null {
@@ -3254,6 +3286,9 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
     const catFoldsH = [foldQ(c.names.cat(cat.id)).trim(), foldQ(otherNames.cat(cat.id)).trim()];
     if (catFoldsH.includes("alimentos") || catFoldsH.includes("food")) {
       considerSyn("comida", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
+      considerSyn("supermercado", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
+      considerSyn("super", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
+      considerSyn("supermarket", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
       considerSyn("groceries", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
     }
     for (const s of cat.subs) {
@@ -3801,7 +3836,7 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
    * tomaba por blanco y la pregunta entera se volvía el mercado. */
   const exc74 = exceptionTail74(c, folded, excl);
   if (exc74) foldedClean = foldedClean.replace(exc74.strip, " ");
-  const hit = filterHitOf(c, foldedClean) ?? (() => { const fn = spokenSynonymFilter(c, foldedClean); return fn ? { fn, desc: null } : null; })();
+  const hit = filterHitOf(c, foldedClean) ?? spokenSynonymHit(c, foldedClean);
   const filter = hit?.fn ?? null;
   /* OLA 74: la unión de dos ciudadanos manda sobre el filtro
    * único cuando la pregunta los une con conjunción — salvo que
@@ -3966,7 +4001,18 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
     // respuesta fresca la aplicó y la nombró; si el marco no la
     // guarda, el seguimiento la pierde en silencio (el total bruto
     // del desplazamiento) o la lee al revés (el estrechamiento).
-    ...(!useUnion && !exc74 && (!hit || hit.desc) ? { frame: { kind: "period1", period: p, income, filter: hit?.desc ?? null, total, exclusion: exclList[0] ? { folded: exclList[0].folded, display: exclList[0].display } : null } as AskFrame } : {}),
+    // SEGUIMIENTO (Regla de 50, 2026-12-02): el filtro de CONCEPTO
+    // libre («el súper», «los zapatos» — la forma más natural de
+    // preguntar sobre el propio libro) nacía sin marco porque su
+    // hit no trae descriptor, y con él morían los verbos que solo
+    // viven del marco (ensanchar, proyectar). El concepto SÍ tiene
+    // descriptor fiel: su propio nombre, reconstruible línea a
+    // línea por filterFromDesc — el predicado es el mismo que el
+    // escaneo sirvió, así que la partición no se mueve. La palabra
+    // aprendida y los filtros de clase siguen sin marco, como
+    // quedaron asentados: su meta los marca estructurales o sin
+    // nombre, y esta puerta solo abre para el concepto nombrado.
+    ...(!useUnion && !exc74 && (!hit || hit.desc || frameConceptOf(c, effFilter)) ? { frame: { kind: "period1", period: p, income, filter: hit?.desc ?? frameConceptOf(c, effFilter), total, exclusion: exclList[0] ? { folded: exclList[0].folded, display: exclList[0].display } : null } as AskFrame } : {}),
   };
 }
 
@@ -13307,7 +13353,12 @@ function historiaPool(c: Ctx, p: Period, income: boolean, filter: ((l: Line) => 
  * libro, no hay predicado: la exclusión murió con él. */
 function frameExclusionFn(c: Ctx, ex: AskFrameExclusion | null | undefined, pool?: Line[]): ((l: Line) => boolean) | null {
   if (!ex) return null;
-  return citizenByName(c.state, c.names, ex.folded, pool)?.fn ?? null;
+  // SEGUIMIENTO (Regla de 50, 2026-12-02): la reconstrucción lee
+  // el ciudadano con los nombres de los DOS idiomas — sin el
+  // quinto argumento, el abrazo de concepto del sub solo cubría
+  // el idioma de la sesión y una exclusión viva («rent» sobre
+  // líneas «Renta») se juzgaba muerta y se sanaba fuera del marco.
+  return citizenByName(c.state, c.names, ex.folded, pool, otherNamer(c.state, c.lang))?.fn ?? null;
 }
 
 /** La alberca del desempate para la ranura del marco: el período
@@ -13555,11 +13606,21 @@ function proyectarSeguimiento(c: Ctx, f: AskFrame): BankResult {
       pieces: [], note: null, source: ["asesor.lectura"], lines: 0, frame: f,
     };
   }
-  const pace = summarize(c.state, c.key, c.lang).spend;
+  // SEGUIMIENTO (Regla de 50, 2026-12-02): el ritmo que se proyecta
+  // es el del MARCO, no el del mes entero — sobre una pregunta de
+  // súper, proyectar el gasto total ($1,209.99 contra los $340.00
+  // preguntados) contesta otra pregunta. El pool se recompone vivo
+  // del marco (período, dirección, filtro y exclusión), como lo
+  // recompone el desplazamiento; la comparación, que no tiene un
+  // solo pool, conserva el ritmo del mes.
+  const pace = f.kind === "period1"
+    ? historiaPool(c, f.period, f.income, f.filter ? filterFromDesc(c, f.filter) : null, frameExclusionFn(c, f.exclusion)).total
+    : summarize(c.state, c.key, c.lang).spend;
+  const paceWhere = f.kind === "period1" && f.filter ? L(c.lang, ` en ${f.filter.label}`, ` on ${f.filter.label}`) : "";
   return {
     kind: "answer", family: "futuro",
-    verdict: `${head}: ${L(c.lang, `si el mes que viene repite el ritmo de este mes, gastarías ${c.money(pace)}.`, `if next month repeats this month's pace, you'd spend ${c.money(pace)}.`)}`,
-    pieces: [{ label: L(c.lang, "Ritmo de este mes", "This month's pace"), minor: pace }],
+    verdict: `${head}: ${L(c.lang, `si el mes que viene repite el ritmo de este mes${paceWhere}, gastarías ${c.money(pace)}.`, `if next month repeats this month's pace${paceWhere}, you'd spend ${c.money(pace)}.`)}`,
+    pieces: [{ label: L(c.lang, `Ritmo de este mes${paceWhere}`, `This month's pace${paceWhere}`), minor: pace }],
     note: L(c.lang, "El supuesto, dicho: el gasto de este mes repetido el que viene. Es una proyección, no una promesa: un mes distinto mueve la cifra.", "The assumption, stated: this month's spend repeated next month. It's a projection, not a promise: a different month moves the figure."),
     source: ["asesor.lectura", "libros.neto"], lines: 0,
     // OLA 31 (Familia 5, Q31-3 de Cara): LA PROYECCIÓN SERVIDA DEJA
@@ -13585,6 +13646,15 @@ const RE_SHIFT_F = /(y el mes anterior|y el anterior|el mes anterior|mes antes d
  * silencio. Ensanchar es lo contrario de estrechar: el mismo marco,
  * el mismo período (o la misma comparación), sin el filtro. */
 const RE_WIDEN_F = /(en total|in total|todo junto|all together|sin filtro|sin filtrar|quitando el filtro|no filter|en conjunto|en general|overall|el panorama|la foto completa|big picture)/;
+/** SEGUIMIENTO (Regla de 50, 2026-12-02): la forma solo-eje del
+ * ensanche — quitada la marca de ensanchar y la puntuación, todo lo
+ * que quede debe ser envoltura (FOLLOWUP_STOP). Una palabra de
+ * contenido («debo», «owe») acusa una pregunta nueva disfrazada. */
+function soloEjeAncho(folded: string): boolean {
+  const m = RE_WIDEN_F.exec(folded);
+  if (!m) return false;
+  return folded.replace(m[0], " ").replace(/[¿?¡!.,;]+/g, " ").split(/\s+/).every((w) => !w || FOLLOWUP_STOP.has(w));
+}
 
 function ensanchar(c: Ctx, f: AskFrame): BankResult {
   if (f.kind === "compare2") {
@@ -13699,7 +13769,7 @@ export function answerFollowUp(
       // que no excluye nada en ninguna parte — la misma muerte con
       // mejor disfraz. Vivo es el ciudadano cuyo predicado toca al
       // menos una línea del libro; el resto es cáscara.
-      const cz = citizenByName(state, names, frame.exclusion.folded);
+      const cz = citizenByName(state, names, frame.exclusion.folded, undefined, otherNamer(state, lang));
       const alive = !!cz && Object.values(state.months).some((m) => m.lines.some((l) => cz.fn(l)));
       if (!alive) {
         // El total del marco también se sana: era neto de un
@@ -13718,7 +13788,7 @@ export function answerFollowUp(
     // «solo en Casa», la negación leída como su contrario. Ahora el
     // eje manda: desplaza con el desplazamiento, se sirve con su
     // verbo propio y jamás llega a la puerta de estrechar.
-    const exclF = exclusionIn(state, names, folded);
+    const exclF = exclusionIn(state, names, folded, frame.kind === "period1" ? frameTiePool(c, frame) : undefined, otherNamer(state, lang));
     // Proyectar y desplazar traen su propio ancla: van primero.
     if (RE_PROJECT_F.test(folded) && !(frame.kind === "period1" && frame.income)) return proyectarSeguimiento(c, frame);
     if (RE_SHIFT_F.test(folded)) {
@@ -13744,7 +13814,12 @@ export function answerFollowUp(
     // pide la descomposición: pide ESTE marco sin su filtro. Con
     // exclusión en la frase manda el verbo de excluir (que también
     // ensancha): ensanchar a secas serviría al ciudadano excluido.
-    if (RE_WIDEN_F.test(folded) && !exclF) return ensanchar(c, frame);
+    // SEGUIMIENTO (Regla de 50, 2026-12-02): ENSANCHAR EXIGE LA
+    // FORMA SOLO-EJE — la marca «en total» dentro de una pregunta
+    // nueva entera («¿cuánto debo en total?») no es un ensanche del
+    // marco: es otra pregunta, y el §20 se la robaba a su familia.
+    // Quitada la marca, el turno debe quedar en puras muletillas.
+    if (RE_WIDEN_F.test(folded) && !exclF && soloEjeAncho(folded)) return ensanchar(c, frame);
     if (RE_DECOMP_F.test(folded)) {
       return frame.kind === "compare2" ? descomponerCompare(c, frame) : descomponerPeriod(c, frame, exclF);
     }
@@ -13755,6 +13830,28 @@ export function answerFollowUp(
     if (exclF) {
       if (frame.kind !== "period1") return null;
       return excluirSeguimiento(c, frame, exclF, RE_WIDEN_F.test(folded));
+    }
+    // SEGUIMIENTO (Regla de 50, 2026-12-02): LA REVOCACIÓN NO SE
+    // ESTRECHA — «con la renta, mejor» sobre un marco que excluye
+    // la renta nombra al ciudadano excluido sin «cuanto» y en
+    // pocas palabras: la puerta de estrechar lo leía como «solo
+    // en Renta» y servía $0.00 sobre el pool que la excluye. La
+    // forma cerrada de la Ola 75 (con/with + el ciudadano exacto
+    // + solo muletillas) es de la reescritura del hilo
+    // (revokeRewrite75, en la cascada): esta puerta CEDE el turno
+    // cuando la reconoce sobre un marco con exclusión viva.
+    if (frame.kind === "period1" && frame.exclusion) {
+      const fR = folded.replace(/[¿?¡!.,;]+/g, " ").replace(/\s+/g, " ").trim();
+      if (fR.split(/\s+/).length <= 8) {
+        const mR = /\b(?:con|with)\s+(?:el |la |los |las |the )?(.+)$/.exec(fR);
+        if (mR) {
+          const citR = citizenByName(c.state, c.names, mR[1].trim(), undefined, otherNamer(c.state, c.lang));
+          if (citR && citR.folded === frame.exclusion.folded) {
+            const restR = fR.replace(mR[0], " ").split(/\s+/).filter((w) => w && !REVOKE_FILLER75.has(w));
+            if (!restR.length) return null;
+          }
+        }
+      }
     }
     // Estrechar: nombra un sujeto y no trae ni monto ni ancla propia.
     if (!/cuanto|how much/.test(folded) && (words <= 7 || /^y /.test(folded) || /solo|only/.test(folded))) {
@@ -14158,7 +14255,7 @@ export function convoAfterFollowUp(state: LedgerState, key: string, names: Namer
   };
 }
 
-const FOLLOWUP_STOP = new Set(["y", "no", "en", "de", "a", "el", "la", "los", "las", "un", "una", "que", "tal", "comparado", "comparada", "con", "por", "favor", "oye", "oiga", "and", "what", "about", "the", "sin", "without",
+const FOLLOWUP_STOP = new Set(["y", "no", "en", "de", "a", "el", "la", "los", "las", "un", "una", "que", "tal", "comparado", "comparada", "con", "por", "favor", "oye", "oiga", "and", "what", "about", "the", "at", "in", "on", "sin", "without",
   // OLA 75: la reformulación del seguimiento trae su voz de pregunta
   // («¿y cuánto fue el mes pasado?») — son envoltura, no una pregunta
   // nueva escondida.
@@ -14198,13 +14295,31 @@ function frameCitizenIn(state: LedgerState, names: Namer, sIn: string, lang: Lan
   const segs = new Set<string>();
   for (const b of bases) {
     segs.add(b);
-    const m = /\b(?:en|de|in|on)\s+(.+)$/.exec(b);
+    const m = /\b(?:en|de|in|on|at)\s+(.+)$/.exec(b);
     if (m) segs.add(m[1]);
   }
   for (const seg of segs) {
     for (const cand of [seg, seg.replace(/^(el|la|los|las|the)\s+/, "")]) {
       const hit = citizenByName(state, names, cand, undefined, otherNamer(state, lang));
       if (hit) return { ...hit, span: hit.folded };
+    }
+  }
+  // SEGUIMIENTO (Regla de 50, 2026-12-02): el ciudadano por su
+  // nombre de la calle — citizenByName escanea la estructura y los
+  // conceptos, pero «supermarket» no es ni lo uno ni lo otro: es el
+  // sinónimo hablado de Alimentos, y el eje del ciudadano moría en
+  // inglés donde el español («super», concepto del libro) pasaba.
+  // El puente de sinónimos resuelve el segmento y la palabra del
+  // usuario queda como tramo y como nombre cosido: la pregunta
+  // guardada sigue siendo la suya.
+  const cLike = { state, names, lang } as unknown as Ctx;
+  for (const seg of segs) {
+    for (const cand of [seg, seg.replace(/^(el|la|los|las|the)\s+/, "")]) {
+      const syn = spokenSynonymHit(cLike, cand);
+      if (!syn) continue;
+      const word = [...cand.matchAll(/\b(comida|supermercado|super|supermarket|groceries|food)\b/g)][0]?.[1];
+      if (!word) continue;
+      return { folded: word, display: syn.desc.label, span: word, fn: syn.fn };
     }
   }
   return null;
@@ -14262,7 +14377,16 @@ function followUpRewrite(state: LedgerState, key: string, names: Namer, frame: C
   const cit2 = frame.family === "historia" ? frameCitizenIn(state, names, f, lang) : null;
   const oldCit = cit2 ? frameCitizenIn(state, names, frame.question, lang) : null;
   const swap = cit2 && oldCit && cit2.folded !== oldCit.folded ? { cit2, oldCit } : null;
-  if (!p2 && !excl && !person2 && !acct2 && !swap) return null;
+  // SEGUIMIENTO (Regla de 50, 2026-12-02): EL CIUDADANO QUE SE
+  // AÑADE — el intercambio exigía un ciudadano viejo en la
+  // pregunta guardada; sobre la pregunta SIN ciudadano («¿cuánto
+  // gasté este mes?») el turno «¿y en el súper el mes pasado?»
+  // nombraba su ciudadano y moría en la reparación, con la palabra
+  // sin consumir en el resto. Añadir el ciudadano a una pregunta
+  // que no lo trae es el mismo eje con la otra mano: se cose en la
+  // pregunta reescrita y el resto lo consume como el intercambio.
+  const insert = cit2 && !oldCit ? cit2 : null;
+  if (!p2 && !excl && !person2 && !acct2 && !swap && !insert) return null;
   // OLA 35 (Q35-9): EL TOTAL ES STOCK DE HOY Y NO TIENE EJE DE
   // PERÍODO — la rama de período AÑADÍA la frase a su pregunta
   // («¿cuánto dinero tengo en total? el mes pasado») y la familia
@@ -14283,6 +14407,7 @@ function followUpRewrite(state: LedgerState, key: string, names: Namer, frame: C
   if (person2) rest = replaceWholeWord(rest, person2, " ");
   if (acct2) rest = replaceWholeWord(rest, acct2, " ");
   if (swap) rest = replaceWholeWord(rest, swap.cit2.span, " ");
+  if (insert) rest = replaceWholeWord(rest, insert.span, " ");
   if (reroutedWord) rest = replaceWholeWord(rest, reroutedWord, " ");
   /* GUARDA DE PERSONA (examen de conversaciones, 2026-11-28):
    * la forma entera también es seguimiento — «¿y a Tía Rosa
@@ -14422,6 +14547,20 @@ function followUpRewrite(state: LedgerState, key: string, names: Namer, frame: C
     });
     forkParts.push(swap.cit2.folded);
   }
+  if (insert) {
+    // La cláusula se cose ANTES de la frase de período que la
+    // pregunta ya trae (la nueva, si el turno la cambió; la del
+    // marco, si no), o al final si no trae ninguna: la pregunta
+    // fabricada es la que el usuario habría escrito.
+    const clause = L(lang, `en ${insert.folded}`, `on ${insert.folded}`);
+    const per = p2 ?? frame.periodPhrase;
+    q = per && wholeWordIn(q, per) ? replaceWholeWord(q, per, `${clause} ${per}`) : `${q} ${clause}`;
+    parts.push({
+      solo: L(lang, `añadí solo el ciudadano, «${insert.display}»`, `I added only the citizen, "${insert.display}"`),
+      plain: L(lang, `el ciudadano «${insert.display}»`, `the citizen "${insert.display}"`),
+    });
+    forkParts.push(insert.folded);
+  }
   if (!parts.length) {
     /* GUARDA DE PERSONA (2026-11-28): el re-servir sin cambios
      * exige que el turno conserve el alcance del marco. Si el
@@ -14468,6 +14607,13 @@ function revokeRewrite75(state: LedgerState, key: string, names: Namer, frame: C
   let q = frame.question;
   const idx = q.lastIndexOf(" sin ");
   if (idx >= 0 && q.slice(idx + 5).replace(/^(el|la|los|las) /, "").startsWith(frame.exclusionName)) q = q.slice(0, idx).trim();
+  // SEGUIMIENTO (Regla de 50, 2026-12-02): la cláusula inglesa se
+  // retira con la misma mano — la revocación solo buscaba « sin »
+  // y la pregunta guardada en inglés conservaba su « without X»:
+  // la reescritura servía la misma cifra excluida que el usuario
+  // acababa de revocar.
+  const idxW = q.lastIndexOf(" without ");
+  if (idxW >= 0 && q.slice(idxW + 9).replace(/^(the )/, "").startsWith(frame.exclusionName)) q = q.slice(0, idxW).trim();
   return { question: q, echo: L(lang, `volví a contar «${cit.display}»: el filtro quedó sin exclusión`, `I counted "${cit.display}" again: the filter now excludes nothing`) };
 }
 

@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.550",
+    date: "2026-12-02",
+    level: "grande",
+    title: { es: "El hilo no se pierde: el Asesor sigue tu pregunta", en: "The thread holds: the Advisor follows your question" },
+    points: {
+      es: [
+        "Si después de una respuesta preguntas «¿y el mes pasado?», «¿y en el súper?» o «¿y en total?», el Asesor entiende que sigues la misma pregunta cambiando una sola cosa, y la vuelve a calcular con ese cambio.",
+        "También oye la corrección: «no, en septiembre» rehace la pregunta en el mes que dijiste, y «con la renta, mejor» vuelve a contar lo que habías dejado fuera.",
+        "Y si tu seguimiento llega sin una pregunta anterior, no adivina: calla, en vez de inventar una cifra sobre otra pregunta.",
+      ],
+      en: [
+        "If after an answer you ask \"and last month?\", \"and at the supermarket?\" or \"and in total?\", the Advisor understands you are following the same question with one thing changed, and recomputes it with that change.",
+        "It also hears the correction: \"no, in September\" remakes the question in the month you named, and \"with the rent, better\" counts again what you had left out.",
+        "And if your follow-up arrives with no earlier question, it does not guess: it stays silent, instead of inventing a figure over some other question.",
+      ],
+    },
+  },
+  {
     version: "1.3.549",
     date: "2026-12-02",
     level: "grande",

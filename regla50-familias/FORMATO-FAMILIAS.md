@@ -68,6 +68,20 @@ banco.
   la mitad perdida de una compuesta se nombra en su nota, y la
   entrada fija el nombre. Una clave ausente no juzga ese idioma.
 
+## Las cadenas (familias de conversación)
+
+Una familia cuyo objeto es el turno siguiente (seguimiento) no se
+juzga con preguntas sueltas: la entrada trae su cadena. `previa`:
+`{es, en}` — la pregunta que abre la conversación; debe contestar, o
+la entrada cae con «la previa no contestó». `intermedia`: `{es, en}`
+opcional — un turno más que no se juzga (el turno nulo, el primer eje
+de una cadena de dos). El corredor corre la cadena con el patrón
+exacto de la caja: `answerFollowUp` con el marco vivo y, si cede, la
+cascada con el convo y el marco enhebrados; el marco y el convo solo
+se renuevan cuando el turno contesta. `esperada` juzga el ÚLTIMO
+turno. Una entrada sin `previa` es un turno suelto sobre la
+conversación vacía — la forma de cercar la abstención sin marco.
+
 ## El corredor
 
 Corre el banco contra `answerBankQuestion` sobre el libro de la familia
