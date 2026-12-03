@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.548",
+    date: "2026-12-02",
+    level: "grande",
+    title: { es: "El puente: cada cifra te lleva a su casa", en: "The bridge: every figure takes you to its home" },
+    points: {
+      es: [
+        "Cuando el Asesor te da una cifra que ya vive en un área de la app, la respuesta trae el botón que te lleva ahí: lo ahorrado, lo que te queda, el saldo de tu tarjeta, tus remesas y los pagos que vienen ya llegan con su puerta.",
+        "El Asesor aprendió preguntas que antes no oía: cuánto te falta para un mes de gastos, de cuánto es tu colchón, cuánto deberías si pagaras un poco más de una tarjeta, y cuánto gastaste en el supermercado dicho con esa palabra.",
+        "Lo que solo vive en un supuesto sigue sin puerta, como debe ser: una cuenta hecha sobre un «si pagara…» no finge que haya una pantalla que la enseñe.",
+      ],
+      en: [
+        "When the Advisor gives you a figure that already lives in an area of the app, the answer carries the button that takes you there: your savings, what's left, your card balance, your remittances and the payments coming up arrive with their door.",
+        "The Advisor learned questions it didn't hear before: how much you need for one month of expenses, how big your cushion is, how much you'd owe if you paid a little more on a card, and how much you spent at the supermarket said in that word.",
+        "What only lives in a supposition still has no door, as it should: math done on an \"if I paid…\" doesn't pretend there's a screen that shows it.",
+      ],
+    },
+  },
+  {
     version: "1.3.547",
     date: "2026-12-02",
     level: "grande",

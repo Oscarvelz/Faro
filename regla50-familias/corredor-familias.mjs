@@ -45,6 +45,15 @@ for (const e of banco) {
       if (r.family !== esp.familia) { fallos.push(`${lang}: fue a ${r.family}`); continue; }
       const faltan = (esp.cifras ?? []).filter((cf) => !r.verdict.includes(cf));
       if (faltan.length) fallos.push(`${lang}: familia bien pero faltan cifras ${faltan.join(", ")}`);
+      // LA PUERTA (familia puente): cuando la entrada fija una puerta,
+      // la respuesta debe llevar la acción a ese destino de askmap; con
+      // "ninguna", no debe llevar acción alguna — la cifra que solo vive
+      // en la respuesta no finge un área.
+      if (esp.puerta !== undefined) {
+        const targets = (r.actions ?? []).map((a) => a.target);
+        if (esp.puerta === "ninguna") { if (targets.length) fallos.push(`${lang}: lleva puerta ${targets.join(",")} y no debía`); }
+        else if (!targets.includes(esp.puerta)) fallos.push(`${lang}: sin la puerta ${esp.puerta} (trae: ${targets.join(",") || "ninguna"})`);
+      }
     }
   }
   if (!fallos.length) bien++;

@@ -53,6 +53,11 @@ banco.
     con su nombre, `nadie`). Cuota: ≥8 de 35 y ≥4 de 15 (regla 3).
   - `vecina`: la pregunta se parece a esta familia pero es de otra; es
     un `responde` con la familia vecina esperada — acusa la frontera.
+- `esperada.puerta` (opcional; nació con puente, la familia
+  transversal): cuando la entrada la trae, BIEN exige además que las
+  acciones de la respuesta incluyan ese target de askmap; el valor
+  `"ninguna"` exige que la respuesta no traiga ninguna acción — la
+  cifra que solo vive en la respuesta no finge una puerta.
 
 ## El corredor
 

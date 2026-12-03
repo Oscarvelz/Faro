@@ -917,6 +917,7 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
       pieces: [{ label: L(c.lang, "Promedio al mes", "Monthly average"), minor: savAvg }, { label: L(c.lang, "Este mes", "This month"), minor: thisMonth }],
       note: L(c.lang, "Es lo que tus líneas de ahorro suman, no lo que el mes dejó libre: apartar es un acto, no un residuo.", "It's what your savings lines add up to, not what the month left over: setting aside is an act, not a residue."),
       source: ["ahorros.mes", "ahorros.stock"], lines: 0,
+      actions: reportDoor(c, "ahorros.stock", "Verlo en Ahorros", "See it in Savings"),
     };
   }
   /* OLA 41 · EL AHORRO CON SU VARA (la caza del centro, clase 4):
@@ -992,8 +993,8 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
 
     /* ¿CUÁNTO ME FALTA PARA UN MES DE GASTOS?: el peldaño de un mes
      * entero de gasto típico, no solo el fondo con su nombre. */
-    if (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)
-      || (/(para tener|para juntar|para completar|para guardar)/.test(folded) && /(un mes|one month)/.test(folded) && /(gasto|expenses)/.test(folded))) {
+    if ((/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)
+      || (/(para tener|para juntar|para completar|para guardar)/.test(folded) && /(un mes|one month)/.test(folded) && /(gasto|expenses)/.test(folded))) && !/(respaldo|backup)/.test(folded)) {
       const gap1 = typicalOut - stock0.total;
       const gapGoal = Math.max(0, targetCushion - haveCushion);
       return {
@@ -1059,6 +1060,27 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
   const flowFloor = askReaches(c.mode, "vault.monthly-setaside")
     ? ""
     : L(c.lang, ` Su lectura vive en ${modeWord(c.lang, "ritmo")}.`, ` Its reading lives in ${modeWord(c.lang, "ritmo")}.`);
+  /* BANCO PUENTE (Regla de 50, 2026-12-02): EL COLCHÓN POR SU NOMBRE.
+   * «¿De cuánto es mi colchón?» no tenía rama: caía al veredicto del
+   * stock, que no contesta lo preguntado. La cifra es la de
+   * cushionOf — el dinero guardado que cuenta como colchón — con su
+   * piso al lado: lo declarado como emergencia manda el piso; sin
+   * piso declarado, se dice. Su puerta es la del colchón. */
+  if (/(colchon|cushion)/.test(folded) && /(de cuanto|cuanto|cuanta|how (big|much)|tengo|tiene|es mi|es de)/.test(folded)) {
+    const cu = cushionOf(stock);
+    return {
+      kind: "answer", family: "ahorros",
+      verdict: cu.emergencyFloor > 0
+        ? L(c.lang, `Tu colchón hoy es ${c.money(cu.cushion)}: tu piso de emergencia declarado es ${c.money(cu.emergencyFloor)}${cu.floorShortfall > 0 ? ` y te faltan ${c.money(cu.floorShortfall)} para cubrirlo` : " y está cubierto"}.`, `Your cushion today is ${c.money(cu.cushion)}: your declared emergency floor is ${c.money(cu.emergencyFloor)}${cu.floorShortfall > 0 ? ` and you're ${c.money(cu.floorShortfall)} short of covering it` : " and it's covered"}.`)
+        : L(c.lang, `Tu colchón hoy es ${c.money(cu.cushion)}: es el dinero guardado que cuenta como colchón. Tu libro no declara un piso de emergencia, así que no hay una meta contra la que medirlo.`, `Your cushion today is ${c.money(cu.cushion)}: it's the saved money that counts as cushion. Your book declares no emergency floor, so there's no target to measure it against.`),
+      pieces: [
+        { label: L(c.lang, "Colchón hoy", "Cushion today"), minor: cu.cushion },
+        ...(cu.emergencyFloor > 0 ? [{ label: L(c.lang, "Piso de emergencia", "Emergency floor"), minor: cu.emergencyFloor }] : []),
+      ],
+      note: null, source: ["ahorros.colchon", "ahorros.stock"], lines: 0,
+      actions: reportDoor(c, "ahorros.colchon", "Verlo en Ahorros · Colchón", "See it in Savings · Cushion"),
+    };
+  }
   // OLA 61: si la pregunta nombra una clase o las cuentas, SU cifra
   // abre el veredicto — antes el titular era siempre el total y la
   // clase quedaba escondida en la primera pieza, así que «¿cuánto
@@ -1090,6 +1112,12 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
       : null,
     source: ["ahorros.stock", "ahorros.colchon", "ahorros.mes"],
     lines: stock.series.size,
+    /* BANCO PUENTE (Regla de 50, 2026-12-02): el veredicto del stock
+     * a secas salía SIN puerta — la cifra más pedida del área era la
+     * única sin su puente a Ahorros, mientras sus ramas hermanas sí
+     * lo llevaban. La puerta es la del stock, que es lo que el
+     * veredicto dice. */
+    actions: reportDoor(c, "ahorros.stock", "Verlo en Ahorros", "See it in Savings"),
   };
 }
 
@@ -2578,6 +2606,7 @@ function agendaAnswer(c: Ctx, folded = ""): BankResult {
       kind: "answer", family: "agenda",
       verdict: L(c.lang, `En ${winEs} no viene ningún pago: la ventana de Cobros está vacía en ese horizonte.`, `In ${winEn} no payment comes up: the Collections window is empty on that horizon.`),
       pieces: [], note: null, source: ["cobros.cuotas", "central.gastare"], lines: 0,
+      actions: reportDoor(c, "central.pagos", "Ver los pagos que se acercan", "See the payments coming up"),
     };
   }
   const first = dues.slice(0, 5);
@@ -2595,6 +2624,10 @@ function agendaAnswer(c: Ctx, folded = ""): BankResult {
       ? L(c.lang, `Y ${dues.length - first.length} más en ese horizonte.`, `And ${dues.length - first.length} more on that horizon.`)
       : null,
     source: ["cobros.cuotas", "central.gastare"], lines: 0,
+    /* BANCO PUENTE (Regla de 50, 2026-12-02): la ventana salía sin
+     * puerta — su cifra vive en los pagos que se acercan de Central,
+     * la misma puerta que sus ramas hermanas ya llevaban. */
+    actions: reportDoor(c, "central.pagos", "Ver los pagos que se acercan", "See the payments coming up"),
   };
 }
 
@@ -3119,6 +3152,34 @@ export function filterMetaOf(fn: ((l: Line) => boolean) | null): FilterMeta | nu
  * conceptos libres), llevando además el descriptor cuando el filtro
  * que ganó es uno de los nombrables — para que historia deje su
  * marco sin cambiar ni una cifra de su pool. */
+/* EL PUENTE DE SINÓNIMOS HABLADOS (un solo ayudante, 2026-12-02):
+ * «comida» ES la categoría Alimentos de la estructura — el usuario
+ * la nombra por su nombre de la calle, y el filtro por nombre no la
+ * oye. Solo pares que son el mismo ciudadano con dos nombres. Vivía
+ * como cierre dentro de la lectura de proporciones y la historia no
+ * lo consultaba: «¿cuánto gasté en el supermercado?» moría en el
+ * veredicto de nombre ausente contra su propia tabla.
+ * LA CONDICIÓN DE VIDA (misma noche, la cerca de la ola 12 la cazó):
+ * el puente solo nombra a un ciudadano que el libro HA USADO — si
+ * la categoría existe en la estructura pero no lleva ni una línea
+ * en ningún mes, la palabra sigue siendo forastera y manda el
+ * veredicto que la nombra («lo que no existe se nombra, no se
+ * disfraza»): un $0.00 medido sobre un filtro vacío es un disfraz. */
+function spokenSynonymFilter(c: Ctx, folded: string): ((l: Line) => boolean) | null {
+  const SYN: Array<[RegExp, RegExp]> = [
+    [/\b(comida|supermercado|super|supermarket|groceries|food)\b/, /^(alimentos|food|groceries)$/],
+  ];
+  for (const [spoken, catName] of SYN) {
+    if (!spoken.test(folded)) continue;
+    for (const cat of c.state.structure.categories) {
+      if (!catName.test(foldQ(c.names.cat(cat.id)))) continue;
+      if (!allLines(c).some((l) => l.categoryId === cat.id)) continue;
+      return (l: Line) => l.categoryId === cat.id;
+    }
+  }
+  return null;
+}
+
 function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: AskFrameFilter | null } | null {
   if (/tiendas|stores?\b/.test(folded)) return { fn: (l) => l.kind === "purchase", desc: { kind: "tiendas", label: L(c.lang, "tiendas", "stores") } };
   if (/remesa/.test(folded)) return { fn: (l) => roleOf(c.state, l.categoryId) === "remittance", desc: { kind: "remit", label: L(c.lang, "remesas", "remittances") } };
@@ -3740,7 +3801,7 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
    * tomaba por blanco y la pregunta entera se volvía el mercado. */
   const exc74 = exceptionTail74(c, folded, excl);
   if (exc74) foldedClean = foldedClean.replace(exc74.strip, " ");
-  const hit = filterHitOf(c, foldedClean);
+  const hit = filterHitOf(c, foldedClean) ?? (() => { const fn = spokenSynonymFilter(c, foldedClean); return fn ? { fn, desc: null } : null; })();
   const filter = hit?.fn ?? null;
   /* OLA 74: la unión de dos ciudadanos manda sobre el filtro
    * único cuando la pregunta los une con conjunción — salvo que
@@ -3971,13 +4032,13 @@ function remesaPersonaAnswer(c: Ctx, folded: string): BankResult | null {
       return {
         kind: "answer", family: "remesas",
         verdict: L(c.lang, `No hay envíos a ${person.name} anotados en ${p.label}: en tu libro no hay ni una remesa suya en ese período.${totalAll > 0 ? ` En total le van ${c.money(totalAll)}.` : ""}`, `No sends to ${person.name} are recorded in ${p.label}: your book doesn't hold a single remittance of theirs in that period.${totalAll > 0 ? ` The all-time total stands at ${c.money(totalAll)}.` : ""}`),
-        pieces: [], note: null, source: ["remesas.personas"], lines: 0,
+        pieces: [], note: null, source: ["remesas.personas"], lines: 0, actions: reportDoor(c, "remesas.personas", "Verlo en Remesas", "See it in Remittances"),
       };
     }
     return {
       kind: "answer", family: "remesas",
       verdict: L(c.lang, `A ${person.name} le has mandado ${c.money(total)} en ${p.label}: ${mine.length} envío${mine.length === 1 ? "" : "s"}.`, `You've sent ${person.name} ${c.money(total)} in ${p.label}: ${mine.length} send${mine.length === 1 ? "" : "s"}.`),
-      pieces: [{ label: person.name, minor: total }], note: null, source: ["remesas.personas"], lines: mine.length,
+      pieces: [{ label: person.name, minor: total }], note: null, source: ["remesas.personas"], lines: mine.length, actions: reportDoor(c, "remesas.personas", "Verlo en Remesas", "See it in Remittances"),
     };
   }
   const { rows } = remitByPerson(c.state, c.key);
@@ -3987,7 +4048,7 @@ function remesaPersonaAnswer(c: Ctx, folded: string): BankResult | null {
     return {
       kind: "answer", family: "remesas",
       verdict: L(c.lang, `No hay envíos a ${person.name} anotados: en tu libro no hay ni una remesa con su nombre.`, `No sends to ${person.name} are recorded: your book doesn't hold a single remittance under their name.`),
-      pieces: [], note: null, source: ["remesas.personas"], lines: 0,
+      pieces: [], note: null, source: ["remesas.personas"], lines: 0, actions: reportDoor(c, "remesas.personas", "Verlo en Remesas", "See it in Remittances"),
     };
   }
   const scope = /este ano|this year/.test(folded) ? "year" : /este mes|this month/.test(folded) ? "month" : "all";
@@ -4004,7 +4065,7 @@ function remesaPersonaAnswer(c: Ctx, folded: string): BankResult | null {
       : L(c.lang, `A ${person.name} le has mandado ${c.money(disp(pair))} ${scopeWord} (${scopeCount} envío${scopeCount === 1 ? "" : "s"}). Su último envío fue el ${row.last ? fmtFecha(c, row.last) : "—"}.`, `You've sent ${person.name} ${c.money(disp(pair))} ${scopeWord} (${scopeCount} send${scopeCount === 1 ? "" : "s"}). Their last send was on ${row.last ? fmtFecha(c, row.last) : "—"}.`),
     pieces: [{ label: person.name, minor: disp(pair) }],
     note: scope === "all" ? L(c.lang, `Este año van ${c.money(disp(row.year))} y este mes ${c.money(disp(row.month))}.`, `This year it's ${c.money(disp(row.year))} and this month ${c.money(disp(row.month))}.`) : null,
-    source: ["remesas.personas"], lines: row.count,
+    source: ["remesas.personas"], lines: row.count, actions: reportDoor(c, "remesas.personas", "Verlo en Remesas", "See it in Remittances"),
   };
 }
 
@@ -4845,7 +4906,7 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
 /* FUTURO — proyección con el supuesto dicho.                         */
 /* ------------------------------------------------------------------ */
 function futuroAnswer(c: Ctx, folded: string): BankResult | null {
-  if (/termino de pagar|libre de deudas|debt[- ]?free|cuando.*pagar.*deuda/.test(folded)) {
+  if (/termino de pagar|libre de deudas|debt[- ]?free|cuando.*pagar.*deuda|salir de deudas|salgo de deudas|plan para salir|get out of debt|payoff plan/.test(folded)) {
     const plan = payoffPlan(c.state, c.today);
     if (!plan.chosen || !plan.debts.length) {
       return {
@@ -6009,6 +6070,37 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
   if (amounts.length < 1 && !verbAll.list.length) return null;
   const disp = (a: FoundAmount) => convertMinor(a.minor, a.currency, c.display, c.rateE4);
   const sum = amounts.reduce((a, x) => a + disp(x), 0);
+  /* BANCO PUENTE (Regla de 50, 2026-12-02) · EL HIPOTÉTICO SOBRE LA
+   * TARJETA (el daño w8.03 del pod 3, por fin construido): «si pago
+   * $100 más de la Visa, ¿cuánto debería?» caía a deudas, que servía
+   * el saldo de hoy ignorando el supuesto. La rama camina el pago
+   * supuesto contra el saldo de la tarjeta NOMBRADA y dice el
+   * resultado como supuesto — la cifra vive en el supuesto, así que
+   * no lleva puerta. Sin tarjeta nombrada o sin saldo conocido, la
+   * frase sigue su cascada. */
+  if (amounts.length >= 1 && /(pago|pagar|abono|abonar|pay|paying)/.test(folded) && /(cuanto deberia|cuanto deberé|cuanto voy a deber|cuanto quedaria debiendo|how much would i (owe|still owe)|how much would i owe)/.test(folded)) {
+    const namedCard = storedCards(c.state).filter((x) => !x.archived).find((card) => {
+      const f = foldQ(card.name);
+      return f.length >= 3 && folded.includes(f);
+    });
+    if (namedCard) {
+      const f = cardFigures(c.state, namedCard, c.today);
+      if (f.known && f.balance > 0) {
+        const pay = disp(amounts[0]);
+        const after = Math.max(0, f.balance - pay);
+        return {
+          kind: "answer", family: "hipotetico",
+          verdict: L(c.lang, `Si pagaras ${c.money(pay)} más de «${namedCard.name}», deberías ${c.money(after)}: hoy debes ${c.money(f.balance)} y el pago supuesto lo baja en lo que pagas.`, `If you paid ${c.money(pay)} more on "${namedCard.name}", you'd owe ${c.money(after)}: today you owe ${c.money(f.balance)} and the supposed payment lowers it by what you pay.`),
+          pieces: [
+            { label: L(c.lang, "Debes hoy", "You owe today"), minor: f.balance },
+            { label: L(c.lang, "El pago supuesto", "The supposed payment"), minor: -pay },
+            { label: L(c.lang, "Deberías", "You'd owe"), minor: after },
+          ],
+          note: null, source: ["cobros.tarjetas"], lines: 0,
+        };
+      }
+    }
+  }
   // OLA 25: el nombre propio de la pieza de un monto traído — su
   // rótulo si lo trae, su cifra en SU moneda si es extranjera, y
   // «Monto N» solo como último recurso, nunca como primera opción.
@@ -6494,7 +6586,7 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
   // total o a gustos con la premisa sin caminar. El presente entra
   // solo con la premisa del «if» a la vista, para no robar el resto
   // ya hecho de historia.
-  const wantsLeft = /(cuanto[^?]{0,24}(quedaria|queda|quedaba|tendria)|how much would i (have|be) left|how much would be left)/.test(folded)
+  const wantsLeft = /(cuanto[^?]{0,24}(quedaria|queda|quedaba|tendria)|how much would i (have|be) left|how much would be left|how much will i have left)/.test(folded)
     || (/\bif\b/.test(folded) && /how much (?:[a-z]+ ){0,3}(do i have|is) left|what'?s (left|remaining)/.test(folded));
   if (!wantsLeft) return null;
   const incomeSide = /(regalaron|me (dio|dan|dieron)|recibo|recibiera|aumento|me pagaran|gift|gave me|raise|i (got|receive))/.test(folded) && !/(gasto|pago|pague|compro|cuesta)/.test(folded);
@@ -6783,6 +6875,7 @@ function conversorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
     pieces: [{ label: fmt(srcMinor, source), minor: inDisplay(usd) }, { label: fmt(out, target), minor: inDisplay(usd) }],
     note: rateNote(c.state, c.lang, gm ? gm.code : null),
     source: ["cambio.mesa"], lines: 0,
+    actions: reportDoor(c, "cambio.mesa", "Ir a la Mesa de cambio", "Go to the Exchange desk"),
   };
 }
 
@@ -7880,7 +7973,7 @@ function contrafactualAnswer(c: Ctx, folded: string, raw: string): BankResult | 
     || (/(would i have|would my|would be)/.test(folded) && /(hadn'?t|if i'?d|hubiera|hubiese|habria|\bhad\b)/.test(folded))
     || /((sin|without) (el|la|los|las|mi|ese|esa|the|my|that) )/.test(folded)
     || /(si no (hubiera|hubiese|me|le))/.test(folded))
-    && /(ahorr|guard|apart|saved|saving|set aside|put away|fondo|fund|would|llevaria|quedaria)/.test(folded);
+    && /(ahorr|guard|apart|saved|saving|set aside|put away|fondo|fund|would|llevaria|quedaria|tendria)/.test(folded);
   if (cfPast) {
     const stock = savingsStock(c.state, c.key);
     if (/(doble|double)/.test(folded)) {
@@ -11362,18 +11455,7 @@ function costoVidaAnswer(c: Ctx, folded: string): BankResult | null {
    * Alimentos de la estructura — el usuario la nombra por su
    * nombre de la calle, y el filtro por nombre no la oye. Solo
    * pares que son el mismo ciudadano con dos nombres. */
-  const synonymFilter = (): ((l: Line) => boolean) | null => {
-    const SYN: Array<[RegExp, RegExp]> = [
-      [/\b(comida|supermercado|super|groceries|food)\b/, /^(alimentos|food|groceries)$/],
-    ];
-    for (const [spoken, catName] of SYN) {
-      if (!spoken.test(folded)) continue;
-      for (const cat of c.state.structure.categories) {
-        if (catName.test(foldQ(c.names.cat(cat.id)))) return (l: Line) => l.categoryId === cat.id;
-      }
-    }
-    return null;
-  };
+  const synonymFilter = (): ((l: Line) => boolean) | null => spokenSynonymFilter(c, folded);
 
   /* ¿ME ALCANZA CON LO QUE GANO?: ingreso típico contra gasto
    * típico, con el veredicto que la resta manda. */
@@ -12133,7 +12215,7 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
         if (f.balance <= 0) return { card, f, text: L(c.lang, `«${card.name}» está en cero: no debes nada en ella.`, `"${card.name}" is at zero: you owe nothing on it.`) };
         return { card, f, text: L(c.lang, `En «${card.name}» debes ${c.money(f.balance)}.`, `On "${card.name}" you owe ${c.money(f.balance)}.`) };
       });
-      return { kind: "answer", family: "deudas", verdict: parts.map((p) => p.text).join(" "), pieces: parts.map((p) => ({ label: p.card.name, minor: p.f.balance })), note: null, source: ["cobros.debo", "cobros.tarjetas"], lines: 0 };
+      return { kind: "answer", family: "deudas", verdict: parts.map((p) => p.text).join(" "), pieces: parts.map((p) => ({ label: p.card.name, minor: p.f.balance })), note: null, source: ["cobros.debo", "cobros.tarjetas"], lines: 0, actions: reportDoor(c, "cobros.tarjetas", "Verlo en Cobros · Tarjetas", "See it in Payments · Cards") };
     }
   }
   const owed = peopleOf(c.state, "owed", c.today); // ellos me deben
@@ -16710,6 +16792,13 @@ function answerSingle(
   // gasté en emergencias?») es de historia, no del stock — sin voz
   // de ahorro, esta puerta no se abre.
   const gastoClassOnly = /(gaste|gasto|gastado|gastando|spent|spending)/.test(folded) && !/(ahorr|apart|guard|set aside|saved|savings)/.test(folded);
+  /* BANCO PUENTE (Regla de 50, 2026-12-02): la forma «¿cuánto me
+   * falta para un mes de gastos?» trae «gastos» y ninguna palabra
+   * de ahorro, así que la guarda de clase la dejaba fuera de su
+   * propia casa — la rama de la ola 41 que la sirve vive dentro de
+   * ahorrosAnswer y su frase canónica moría en la puerta. La forma
+   * entra por su nombre, por encima de la guarda de clase. */
+  const monthOfExpensesSeat = /(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded) && !/(respaldo|backup)/.test(folded);
   // OLA 63: «¿puedo sacar $100 de PayPal?» no trae la palabra
   // «ahorro»: trae el NOMBRE de un bolsillo o cuenta del libro y un
   // verbo de movimiento. La puerta se abre si el nombre resuelve
@@ -16784,7 +16873,7 @@ function answerSingle(
       note: null, source: ["libros.lineas", "ahorros.stock", "cobros.mideben"], lines: 0,
     };
   }
-  if (!isFreeTrap && !esGuardarPregunta && !gastoClassOnly && !origenVoice67 && !deudaRank67 && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set aside|cushion|emergency fund|emergencia|emergency|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|que|como|how much|how|suficiente|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me)/.test(folded)) || /(cuanto (tengo|hay|queda) en|how much (do i have|is) in)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded)))) {
+  if (!isFreeTrap && !esGuardarPregunta && !origenVoice67 && !deudaRank67 && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set aside|cushion|emergency fund|emergencia|emergency|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|que|como|how much|how|suficiente|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me)/.test(folded)) || /(cuanto (tengo|hay|queda) en|how much (do i have|is) in)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded))))))) {
     // OLA 49 (F6): el rendimiento se juzga antes que el stock —
     // «¿cuánto interés he ganado en mis ahorros?» no es una
     // pregunta por el stock, y recibirlo era contestar otra cosa.
@@ -17168,7 +17257,7 @@ function answerSingle(
    * (la cuenta lo cobró: comparar mal subió de 20 a 33). */
   const cmpMark = /(comparad[oa] con|contra la (semana|quincena)|que la (semana|quincena) pasada|que el mes pasado|frente a la)/.test(folded);
   if (!sumGate5.test(folded) && !cmpMark
-    && /(muestra|muestrame|ensena|ensename|dame (el|la|los|las|todo|toda) |lista|listado|historial|movimientos|log de|busca|buscame|que se movio|que (compre|anote|pague|gaste|entro|salio|pagos|cargos|entradas|gastos)\b|que pago (se|hubo|fueron|salieron|cayeron)\b|que cobro (hubo|se|fueron|salieron|cayeron)\b|que hubo\b|lo que anote|todo lo (que|de)|dime todo lo que)/.test(folded)
+    && /(muestra|muestrame|ensena|ensename|dame (el|la|los|las|todo|toda) |lista|listado|historial|movimientos|log de|busca|buscame|que se movio|que (compre|anote|pague|gaste|entro|salio|pagos|cargos|entradas|gastos)\b|que pago (se|hubo|fueron|salieron|cayeron)\b|que cobro (hubo|se|fueron|salieron|cayeron)\b|que hubo\b|lo que anote|todo lo (que|de)|dime todo lo que|what (expenses|charges|payments|movements|purchases) (did|have) i)/.test(folded)
     && !(/\bultim/.test(folded) && !/(semana|mes|quincena|ano|hoy|ayer)/.test(folded) && !/(ultimos|ultimas) (gastos|pagos|cobros|movimientos|compras|cargos|\d)/.test(folded))
     && !/(pesaron|pesan|pesa\b|peso\b)/.test(folded)
     && !/(mas|menos) (grande|caro|cara|alto|alta|fuerte|pesado|pesada|importante)/.test(folded)) {
@@ -17278,7 +17367,7 @@ function answerSingle(
   // próximos 3 días», «what comes in the next 3 days», «come due in
   // two weeks»): la palabra de vencimiento manda y el horizonte la
   // acompaña a 30 caracteres.
-  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|proximo pago|next payment|next due|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|something due|overdue|what'?s next|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded)) return agendaAnswer(c, folded);
+  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|payments? are coming|cuales son mis cuotas|proximo pago|next payment|next due|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|something due|overdue|what'?s next|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded)) return agendaAnswer(c, folded);
   // 6a · RANKING DE FUENTES Y PESO (la ampliación): entra solo con
   // la marca de la fuente, del orden o del peso. Va antes del
   // relator y de extremos porque esas marcas no son suyas: la
@@ -17478,6 +17567,11 @@ function answerSingle(
         : ["asesor.lectura", "cobros.cuotas"],
       lines: 0,
       ...(figure ? { figure } : {}),
+      /* BANCO PUENTE (Regla de 50, 2026-12-02): la queda del delegado
+       * salía sin puerta — su cifra vive en Central y las respuestas
+       * del banco que caminan sobre ella sí llevaban el puente. El
+       * adaptador es la casa de la traducción: aquí nace su puerta. */
+      ...(base.intent === "left" ? { actions: reportDoor(c, "central.queda", "Ver mi Queda en Central", "See my Left in Central") } : {}),
     };
   }
   if (base.kind === "need-amount") return { kind: "need-amount", family: "gustos" };

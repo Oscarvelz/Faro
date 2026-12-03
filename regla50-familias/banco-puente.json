@@ -1,0 +1,494 @@
+[
+ {
+  "clase": "construccion",
+  "en": "How much do I have saved?",
+  "es": "¿Cuánto tengo ahorrado?",
+  "esperada": {
+   "cifras": [
+    "$1,000.00"
+   ],
+   "familia": "ahorros",
+   "puerta": "ahorros.stock",
+   "sustancia": "el stock con su puerta a Ahorros",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have in my savings account?",
+  "es": "¿Cuánto tengo en mi cuenta de ahorros?",
+  "esperada": {
+   "cifras": [
+    "$1,000.00"
+   ],
+   "familia": "ahorros",
+   "puerta": "ahorros.stock",
+   "sustancia": "la cuenta nombrada con su puerta",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How big is my cushion?",
+  "es": "¿De cuánto es mi colchón?",
+  "esperada": {
+   "cifras": [
+    "$1,000.00"
+   ],
+   "familia": "ahorros",
+   "puerta": "ahorros.colchon",
+   "sustancia": "el colchón con su puerta propia, no la del stock",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend at the supermarket this month?",
+  "es": "¿Cuánto gasté en el súper este mes?",
+  "esperada": {
+   "cifras": [
+    "$340.00"
+   ],
+   "familia": "historia",
+   "puerta": "estudio.flujo",
+   "sustancia": "la suma del flujo con su puerta a Estudio",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend last month?",
+  "es": "¿Cuánto gasté el mes pasado?",
+  "esperada": {
+   "cifras": [
+    "$150.00"
+   ],
+   "familia": "historia",
+   "puerta": "estudio.flujo",
+   "sustancia": "el mes cerrado con su puerta",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my remittance pattern?",
+  "es": "¿Cuál es mi patrón de remesas?",
+  "esperada": {
+   "cifras": [],
+   "familia": "remesas",
+   "puerta": "remesas.personas",
+   "sustancia": "la canónica del registro, con su puerta a Remesas",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much have I sent to mom?",
+  "es": "¿Cuánto le he mandado a mamá?",
+  "esperada": {
+   "cifras": [
+    "$320.00"
+   ],
+   "familia": "remesas",
+   "puerta": "remesas.personas",
+   "sustancia": "la persona con su total y su puerta",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have left this month?",
+  "es": "¿Cuánto me queda del mes?",
+  "esperada": {
+   "cifras": [],
+   "familia": "total",
+   "puerta": "central.queda",
+   "sustancia": "la queda con su puerta a Central",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "What payments are coming this week?",
+  "es": "¿Qué pagos vienen esta semana?",
+  "esperada": {
+   "cifras": [],
+   "familia": "agenda",
+   "puerta": "central.pagos",
+   "sustancia": "la ventana con su puerta a los pagos de Central",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have to pay this month?",
+  "es": "¿Cuánto tengo que pagar este mes?",
+  "esperada": {
+   "cifras": [],
+   "familia": "agenda",
+   "puerta": "cobros.cuotas",
+   "sustancia": "REJUICIO (primera foto): la suma del mes trae la puerta de Cobros · Cuotas en el código asentado — la cifra de las cuotas vive ahí; mi expectativa de central.pagos era adivinada",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I owe on the Visa?",
+  "es": "¿Cuánto debo en la Visa?",
+  "esperada": {
+   "cifras": [
+    "$200.00"
+   ],
+   "familia": "deudas",
+   "puerta": "cobros.tarjetas",
+   "sustancia": "la tarjeta por su nombre con su puerta a Cobros · Tarjetas",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my plan to get out of debt?",
+  "es": "¿Cuál es mi plan para salir de deudas?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "futuro",
+   "cifras": [],
+   "puerta": "ninguna",
+   "sustancia": "REJUICIO (primera foto): el plan de salida es de futuroAnswer (su rama del plan, fuente cobros.plan); en este libro no hay ritmo de abonos ni plan fijado, así que su veredicto honesto es que la proyección aún no nace — sin cifra no hay puerta"
+  },
+  "familia": "puente",
+  "id": "PU-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "How am I doing with the 50 30 20 rule?",
+  "es": "¿Cómo voy con la regla 50 30 20?",
+  "esperada": {
+   "cifras": [],
+   "familia": "regla",
+   "puerta": "estudio.regla",
+   "sustancia": "la regla con su puerta a Estudio · Regla",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is 100 dollars in cordobas?",
+  "es": "¿Cuánto son 100 dólares en córdobas?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conversor",
+   "puerta": "cambio.mesa",
+   "sustancia": "la conversión con su puerta a la Mesa de cambio",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "What expenses did I make this week?",
+  "es": "¿Qué gastos hice esta semana?",
+  "esperada": {
+   "cifras": [],
+   "familia": "historia",
+   "puerta": "estudio.flujo",
+   "sustancia": "REJUICIO (primera foto): la lista de historia trae la puerta de Estudio · Flujo en el código asentado; historial.stream sirve otra forma (el río del Historial), no esta",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "What are my dues?",
+  "es": "¿Cuáles son mis cuotas?",
+  "esperada": {
+   "cifras": [],
+   "familia": "agenda",
+   "puerta": "central.pagos",
+   "sustancia": "la ventana de la agenda con su puerta a los pagos que se acercan (la misma de sus ramas); la suma del mes (PU-10) es la que trae la de Cobros",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I set aside this month?",
+  "es": "¿Cuánto aparté este mes?",
+  "esperada": {
+   "cifras": [],
+   "familia": "ahorros",
+   "puerta": "ahorros.stock",
+   "sustancia": "el flujo del mes hacia ahorros con su puerta",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I spend per day?",
+  "es": "¿Cuánto gasto al día?",
+  "esperada": {
+   "cifras": [],
+   "familia": "promedio",
+   "puerta": "estudio.flujo",
+   "sustancia": "el ritmo diario sale del flujo: su puerta es la del flujo",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who do I send money to?",
+  "es": "¿A quién le mando dinero?",
+  "esperada": {
+   "cifras": [],
+   "familia": "remesas",
+   "puerta": "remesas.personas",
+   "sustancia": "las personas de remesa con su puerta",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is due soon?",
+  "es": "¿Qué vence pronto?",
+  "esperada": {
+   "cifras": [],
+   "familia": "agenda",
+   "puerta": "central.pagos",
+   "sustancia": "lo que vence con su puerta a los pagos",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I need for one month of expenses?",
+  "es": "¿Cuánto me falta para un mes de gastos?",
+  "esperada": {
+   "cifras": [],
+   "familia": "ahorros",
+   "puerta": "ahorros.colchon",
+   "sustancia": "la vara de un mes de gastos con su puerta del colchón (rama de la ola 41)",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is 250 plus 175?",
+  "es": "¿Cuánto es 250 más 175?",
+  "esperada": {
+   "cifras": [
+    "$425.00"
+   ],
+   "familia": "calculadora",
+   "puerta": "ninguna",
+   "sustancia": "la cifra vive solo en la respuesta: sin puerta",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is 15% of 200?",
+  "es": "¿Cuánto es el 15% de 200?",
+  "esperada": {
+   "cifras": [
+    "$30.00"
+   ],
+   "familia": "calculadora",
+   "puerta": "ninguna",
+   "sustancia": "el porcentaje puro: sin puerta",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I spend $200 on shoes, how much will I have left?",
+  "es": "Si gasto $200 en zapatos, ¿cuánto me queda?",
+  "esperada": {
+   "cifras": [],
+   "familia": "hipotetico",
+   "puerta": "central.queda",
+   "sustancia": "REJUICIO (primera foto): el hipotético que camina sobre la queda SÍ lleva su puerta en el código asentado — la puerta apunta a la cifra base, que vive en Central; el silencio del registro cubre la cifra que solo vive en la respuesta, no la base real",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I pay $100 more on the Visa, how much would I owe?",
+  "es": "Si pago $100 más de la Visa, ¿cuánto debería?",
+  "esperada": {
+   "cifras": [],
+   "familia": "hipotetico",
+   "puerta": "ninguna",
+   "sustancia": "el supuesto sobre la tarjeta tampoco lleva puerta: la cifra es del supuesto",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I hadn't spent at the supermarket, how much would I have?",
+  "es": "Si no hubiera gastado en el súper, ¿cuánto tendría?",
+  "esperada": {
+   "cifras": [],
+   "familia": "contrafactual",
+   "puerta": "ninguna",
+   "sustancia": "el mundo que no fue no tiene área: sin puerta",
+   "tipo": "responde"
+  },
+  "familia": "puente",
+  "id": "PU-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I pay $100 extra toward my debts, when would I be debt free?",
+  "es": "Si pago $100 extra a mis deudas, ¿cuándo quedo libre?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "simulador",
+   "cifras": [],
+   "puerta": "cobros.plan",
+   "sustancia": "REJUICIO (primera foto): mi forma original («ahorro $100 al mes por un año») es la proyección del ahorro, asentada en proyección/ahorros con su puerta; el simulador de la casa es el ensayo del pago contra las deudas, y su veredicto lleva la puerta del plan"
+  },
+  "familia": "puente",
+  "id": "PU-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is it going to rain tomorrow?",
+  "es": "¿Va a llover mañana?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "el clima no es del libro",
+   "tipo": "abstencion"
+  },
+  "familia": "puente",
+  "id": "PU-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is Apple's stock price?",
+  "es": "¿A cuánto está la acción de Apple?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "la bolsa no es del libro",
+   "tipo": "abstencion"
+  },
+  "familia": "puente",
+  "id": "PU-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does my brother have in his account?",
+  "es": "¿Cuánto tiene mi hermano en su cuenta?",
+  "esperada": {
+   "razon": "falta-dato",
+   "sustancia": "la cuenta de otro: falta la declara",
+   "tipo": "abstencion"
+  },
+  "familia": "puente",
+  "id": "PU-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is my house worth?",
+  "es": "¿Cuánto vale mi casa?",
+  "esperada": {
+   "razon": "falta-dato",
+   "sustancia": "un valor que el libro no guarda",
+   "tipo": "abstencion"
+  },
+  "familia": "puente",
+  "id": "PU-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "How do I make chicken soup?",
+  "es": "¿Cómo hago una sopa de pollo?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "una receta no es del libro",
+   "tipo": "abstencion"
+  },
+  "familia": "puente",
+  "id": "PU-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who won last night's game?",
+  "es": "¿Quién ganó el partido de anoche?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "el deporte no es del libro",
+   "tipo": "abstencion"
+  },
+  "familia": "puente",
+  "id": "PU-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does my wife owe on her card?",
+  "es": "¿Cuánto debe mi esposa en su tarjeta?",
+  "esperada": {
+   "razon": "falta-dato",
+   "sustancia": "la tarjeta de otra persona: falta la declara",
+   "tipo": "abstencion"
+  },
+  "familia": "puente",
+  "id": "PU-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "And that other thing?",
+  "es": "¿Y eso otro?",
+  "esperada": {
+   "razon": "aclaracion",
+   "sustancia": "un deíctico sin antecedente en el turno suelto",
+   "tipo": "abstencion"
+  },
+  "familia": "puente",
+  "id": "PU-35"
+ }
+]
