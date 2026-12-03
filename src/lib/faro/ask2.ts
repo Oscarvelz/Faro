@@ -4952,6 +4952,13 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
    * completo va en la nota, detrás. Cuando el tramo no muerde (el
    * pasado no trae líneas después del día de hoy, ni este mes después
    * de hoy), cada rama responde palabra por palabra como antes. */
+  /* REGLA DE 50 DE SÍNTESIS (2026-12-03): el sujeto manda
+   * también aquí — «¿mi hermano va gastando más rápido que
+   * el mes pasado a estas alturas?» recibía MI tramo a igual
+   * tramo ($710.00 contra $750.00) con la etiqueta de la
+   * comparación: el ritmo de un tercero en posesivo de
+   * parentesco no se compara con mi libro. */
+  if (/(\b(mi|su)\s+(hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b|\b(my|his|her|their)\s+(brother|sister|husband|wife|son|daughter|partner|father|mother)\b)/.test(folded)) return null;
   const dayNow = Number(c.today.slice(8, 10));
   const spanOut = (key: string, pred?: (l: Line) => boolean) => allLines(c).filter((l) => l.monthKey === key && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && Number(lineDate(l).slice(8, 10)) <= dayNow && (!pred || pred(l))).reduce((a, l) => a + view(c, l), 0);
   const fullNote = (fullB: number, spanB: number, prefix = "") => spanB !== fullB
@@ -12838,6 +12845,21 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
     };
   }
   if (/(al dia|por dia|a day|per day|diario|daily|ritmo|pace)/.test(folded) && /(gast|spend)/.test(folded)) {
+    /* REGLA DE 50 DE SÍNTESIS (2026-12-03): el ritmo de esta
+     * familia es la tasa MEDIDA de hoy — dos formas con su
+     * palabra no la piden: la que pregunta el TOTAL futuro
+     * («how much will I spend if this pace keeps up?»,
+     * «¿cuánto gastaría… si sigue este ritmo?») es la
+     * proyección de síntesis, y la que pide el JUICIO de
+     * dirección contra el mes pasado («¿mi ritmo de gasto va
+     * mejor o peor que el mes pasado?») es su tramo a estas
+     * alturas — esta casa contestaba la tasa sola, sin la
+     * comparación pedida. La forma de magnitud («¿voy
+     * gastando más que el mes pasado a este ritmo?») SÍ es
+     * de esta casa: la fijó el banco de proyección (PR-27)
+     * con sus dos cifras, y no se toca. */
+    if (/(gastare|gastara|gastaria|voy a gastar|se va a gastar|will i spend|going to spend)/.test(folded)
+      || (/(mes pasado|mes anterior|last month|previous month)/.test(folded) && /(mejor|peor|better|worse)/.test(folded))) return null;
     /* POD 3 · OLEADA DE ALCANCE (2026-11-29): el ritmo con ciudadano
      * («¿cuánto gasto en comida por día?») se medía sobre el gasto
      * ENTERO y la cifra salía con el alcance cambiado. Con filtro
@@ -12914,6 +12936,13 @@ function relatorAnswer(c: Ctx, folded: string): BankResult | null {
   const howWas = /(como fue|como estuvo|como me fue|resumen de|how was)/.test(folded);
   if (!whereGoes && !howWas) return null;
   const p = periodOf(c, folded);
+  /* REGLA DE 50 DE SÍNTESIS (2026-12-03): el relato de un mes
+   * que el libro NO TIENE no se narra en ceros — «¿cómo iba
+   * en agosto?» con un libro que empieza en septiembre
+   * recibía «entraron $0 y salieron $0», un cero disfrazado
+   * de historia. Si el mes resuelto no tiene ni cubeta en el
+   * libro, la familia cede: ese tiempo no se narra. */
+  if (p.kind === "month" && p.key !== c.key && !(p.key in c.state.months)) return null;
   const pool = allLines(c).filter((l) => inPeriod(c, l, p));
   const spendPool = pool.filter((l) => isOut(l) && roleOf(c.state, l.categoryId) !== "savings");
   const income = pool.filter((l) => l.kind.startsWith("income")).reduce((a, l) => a + view(c, l), 0);
@@ -13893,6 +13922,13 @@ function sintesisAnswer(c: Ctx, folded: string): BankResult | null {
   // LA SÍNTESIS COMPARATIVA (doctrina de Oscar 2026-11-21): pasado
   // medido × futuro proyectado, mostrados en el presente — declarando
   // el cruce y su supuesto, jamás mezclando los tiempos en silencio.
+  /* REGLA DE 50 DE SÍNTESIS (2026-12-03): el sujeto manda en
+   * toda la familia — el ritmo, el cierre y la proyección de
+   * un TERCERO nombrado en posesivo de parentesco no se miden
+   * con mi libro: «¿cómo terminará mi hermano el mes?» y «¿mi
+   * hermano va gastando más rápido…?» recibían mis cifras.
+   * La familia cede entera antes de cualquier rama. */
+  if (/(\b(mi|su)\s+(hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b|\b(my|his|her|their)\s+(brother|sister|husband|wife|son|daughter|partner|father|mother)\b)/.test(folded)) return null;
   const spendTo = (key: string, uptoDay: number | null) => allLines(c)
     .filter((l) => l.monthKey === key && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && (uptoDay == null || Number(lineDate(l).slice(8, 10)) <= uptoDay))
     .reduce((a, l) => a + view(c, l), 0);
@@ -13903,6 +13939,28 @@ function sintesisAnswer(c: Ctx, folded: string): BankResult | null {
    * ahorro). Se proyecta con el supuesto dicho: el ritmo medido
    * de este mes, extendido — y el mes pasado entero como vara. */
   if (/(gastare|gastara|gastaria|voy a gastar|cuanto gastare|will i spend|how much will i spend|how much am i going to spend|cuanto se va a gastar|cuanto gastar (el|en el|este)? ?(mes|ano|semana) que viene|cuanto gastar el proximo)/.test(folded)) {
+    /* REGLA DE 50 DE SÍNTESIS (2026-12-03): tres formas que
+     * traen esta puerta no piden la proyección. (1) LA
+     * AFIRMACIÓN de intención («el mes que viene voy a gastar
+     * menos, ¿verdad?»): trae la señal de confirmación y un
+     * comparativo sin pedir cifra — contestarla con la
+     * proyección es disfrazar un juicio que no se hizo (la
+     * deuda viene del acta de confirmación). (2) EL MES
+     * NOMBRADO que no es el que viene («¿cuánto gastaré en
+     * diciembre?»): la proyección es del mes que viene y
+     * lleva su nombre — no se sirve con el nombre cambiado.
+     * (3) EL FILTRO resuelto («…el próximo mes en comida»):
+     * la proyección es del ritmo ENTERO; el futuro de un
+     * ciudadano no lo camina nadie (la abstención de HI-29
+     * en el banco de historia lo fija). */
+    if (/(verdad|es cierto|cierto|is it true|is that right|right(\?|\.)?\s*$)/.test(folded) && /(menos|mas|less|more)\b/.test(folded) && !/(cuanto|how much)/.test(folded)) return null;
+    const MES_IDX_B1: Record<string, number> = { enero: 0, febrero: 1, marzo: 2, abril: 3, mayo: 4, junio: 5, julio: 6, agosto: 7, septiembre: 8, setiembre: 8, octubre: 9, noviembre: 10, diciembre: 11, january: 0, february: 1, march: 2, april: 3, may: 4, june: 5, july: 6, august: 7, september: 8, october: 9, november: 10, december: 11 };
+    const namedB1 = Object.keys(MES_IDX_B1).filter((m) => new RegExp(`\\b${m}\\b`).test(folded)).map((m) => MES_IDX_B1[m]);
+    if (namedB1.length) {
+      const nextIdx = Number(c.key.slice(5, 7)) % 12;
+      if (!namedB1.includes(nextIdx)) return null;
+    }
+    if (filterOf(c, folded)) return null;
     const spentNow = spendTo(c.key, day);
     const daysIn = new Date(Number(c.key.slice(0, 4)), Number(c.key.slice(5, 7)), 0).getDate();
     const projected = day > 0 ? Math.round((spentNow / day) * daysIn) : spentNow;
@@ -13923,6 +13981,12 @@ function sintesisAnswer(c: Ctx, folded: string): BankResult | null {
    * escrita. Ir bien se mide contra el mismo tramo del mes
    * pasado, y eso se dice con las dos cifras. */
   if (/(voy bien|voy mal|como va (el|mi) mes|how'?s (the|my) month (going|looking)|is my month (ok|going well))/.test(folded)) {
+    /* REGLA DE 50 DE SÍNTESIS (2026-12-03): el dominio manda
+     * sobre la forma — «¿voy bien este mes en el trabajo?»
+     * recibía la lectura del dinero: el voy bien de esta
+     * rama es el del libro, y el del trabajo, la escuela o
+     * la oficina no se contesta con cifras de gasto. */
+    if (/\b(trabajo|escuela|jefe|empleo|oficina|job|work|school|boss|office)\b/.test(folded)) return null;
     const nowB = spendTo(c.key, day);
     const thenB = spendTo(prevKey(c.key), day);
     const moreB = nowB >= thenB;
@@ -13939,6 +14003,12 @@ function sintesisAnswer(c: Ctx, folded: string): BankResult | null {
   // (a) EL RITMO «A ESTAS ALTURAS»: este mes hasta hoy contra el mismo
   // tramo del mes pasado — mismo día, misma vara.
   if (/(a estas alturas|a esta altura|at this point|so far this month|hasta hoy|ritmo)/.test(folded) && /(mes pasado|pasado|antes|last month|comparad|que el|que la)/.test(folded)) {
+    /* REGLA DE 50 DE SÍNTESIS (2026-12-03): la vara de esta
+     * rama es el MES pasado — «a estas alturas del año
+     * pasado» casaba por el «pasado» suelto y se contestaba
+     * con el tramo de septiembre disfrazado de año. El año
+     * pasado no es su vara: la familia cede entera. */
+    if (/(ano pasado|last year)/.test(folded)) return null;
     const now = spendTo(c.key, day);
     const then = spendTo(prevKey(c.key), day);
     const more = now >= then;
@@ -13972,7 +14042,14 @@ function sintesisAnswer(c: Ctx, folded: string): BankResult | null {
   // OLA 28 (Familia 2, E28-2): «cerrar» entra en los verbos del
   // cierre — «¿voy a cerrar el mes mejor que el anterior?» es esta
   // síntesis y su verbo no estaba: solo vivía el sustantivo.
-  if (/(terminare|termino|acabare|acabo|cierre|cerrar|a fin de mes|fin de mes|como termin|will i end|finish (the|this) month|end of (the|this) month|end up)/.test(folded) && /(mes|month)/.test(folded) && !/(pagar|deuda|deudas|tarjeta|prestamo|loan|debt|pay off)/.test(folded)
+  /* REGLA DE 50 DE SÍNTESIS (2026-12-03): la puerta oye el
+   * cierre inglés en sus dos formas — el verbo («will I
+   * close the month…») y el sustantivo con su apellido
+   * («my projected close») — y el clima queda fuera: «¿qué
+   * tiempo hará a fin de mes?» trae la marca de tiempo sin
+   * sujeto de dinero y recibía el cierre proyectado. */
+  if (/(terminare|termino|acabare|acabo|cierre|cerrar|a fin de mes|fin de mes|como termin|will i end|finish (the|this) month|end of (the|this) month|end up|close (the|this) month|projected close|cierre proyectado)/.test(folded) && /(mes|month)/.test(folded) && !/(pagar|deuda|deudas|tarjeta|prestamo|loan|debt|pay off)/.test(folded)
+    && !/(que tiempo|el clima|lluvia|llueve|weather|rain|sunny|cloudy)/.test(folded)
     // REGLA DE 50 DE LEFT (2026-12-03): «¿cuánto me queda para
     // fin de mes?» trae «fin de mes» pero pregunta por la QUEDA,
     // que es la familia left — esta síntesis contestaba el
@@ -14432,7 +14509,15 @@ function casaHowTo72(c: Ctx, folded: string): BankResult | null {
       L(c.lang, "El idioma es del libro entero, no de una pantalla: por eso vive con la estructura, en Ajustes.", "The language belongs to the whole book, not to one screen: that's why it lives with the structure, in Settings."));
   }
   // 3 · el modo.
-  if (/(cambi\w*|change|switch|paso|pongo).{0,20}\b(modo|mode)\b/.test(folded) || /(como|how).{0,14}(esencial|ritmo|completo)\b/.test(folded)) {
+  /* REGLA DE 50 DE SÍNTESIS (2026-12-03): «ritmo» es nombre
+   * de modo Y palabra del dinero — «¿cómo va mi ritmo
+   * comparado con el mes pasado?» entraba por el «cómo…ritmo»
+   * y recibía la explicación del modo. Con compañía de
+   * dinero (la comparación, el mes pasado, el gasto) la
+   * palabra es del ritmo medido, no del modo: la puerta
+   * cede entera. */
+  if ((/(cambi\w*|change|switch|paso|pongo).{0,20}\b(modo|mode)\b/.test(folded) || /(como|how).{0,14}(esencial|ritmo|completo)\b/.test(folded))
+    && !/(comparad|compared|mes pasado|last month|gast|spend)/.test(folded)) {
     return casa("ajustes.estructura",
       L(c.lang, "El modo se cambia en Ajustes → Estructura · Modo: Esencial, Ritmo o Completo. El modo gobierna lo que se gestiona en pantalla, nunca lo que existe: lo que un modo no muestra, ese modo no lo toca al guardar.", "The mode is changed in Settings → Structure · Mode: Essential, Rhythm or Complete. The mode governs what's managed on screen, never what exists: what a mode doesn't show, that mode doesn't touch on save."),
       L(c.lang, "Las respuestas del Asesor no cambian con el modo: contesta igual en los tres.", "The Advisor's answers don't change with the mode: it answers the same in all three."));
@@ -18845,6 +18930,32 @@ function answerSingle(
         note: null, source: ["libros.lineas", "asesor.lectura"], lines: 0,
       };
     }
+  }
+  // REGLA DE 50 DE SÍNTESIS (2026-12-03): la proyección del
+  // gasto futuro se juzga AQUÍ, antes de la historia plana:
+  // su forma impersonal («¿cuánto se va a gastar el mes que
+  // viene?») abre la puerta de historia por su lectura en
+  // presente y moría en su veto terminal del futuro, cuando
+  // la pregunta tiene dueña — la rama 1 de síntesis, cuya
+  // puerta oye la forma entera. Si síntesis la cede (la
+  // afirmación, el mes nombrado que no es el que viene, el
+  // filtro resuelto), la cascada sigue y el veto de historia
+  // la calla como hasta hoy.
+  if (/(gastare|gastara|gastaria|voy a gastar|cuanto gastare|will i spend|how much will i spend|how much am i going to spend|cuanto se va a gastar|cuanto gastar (el|en el|este)? ?(mes|ano|semana) que viene|cuanto gastar el proximo)/.test(folded)) {
+    const r = sintesisAnswer(c, folded);
+    if (r) return r;
+  }
+  // REGLA DE 50 DE SÍNTESIS (2026-12-03): el tramo ABIERTO
+  // comparado («¿cuánto llevo gastado hasta hoy comparado con
+  // el mes pasado?», «a estas alturas…») es la síntesis (a):
+  // su marca es el tramo que aún corre contra el mismo tramo
+  // cerrado, y la puerta de comparar de aquí abajo lo tomaba
+  // por la palabra «comparado» sirviendo el cruce con la
+  // etiqueta cambiada. Se juzga en su casa, antes que la
+  // comparación de totales y que la historia plana.
+  if (/(hasta hoy|a estas alturas|a esta altura|so far|at this point)/.test(folded) && /(mes pasado|mes anterior|last month|previous month)/.test(folded) && /(gast|spend|ritmo|pace)/.test(folded)) {
+    const r = sintesisAnswer(c, folded);
+    if (r) return r;
   }
   // OLA 74 · EL CRUCE COMPARACIÓN × EXCLUSIÓN SE JUZGA ANTES QUE
   // LA HISTORIA PLANA: su forma («comparado con el mes pasado»)

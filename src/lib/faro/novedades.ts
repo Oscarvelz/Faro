@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.571",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "Tu ritmo y tu cierre, cruzados a la vista", en: "Your pace and your close, crossed in plain sight" },
+    points: {
+      es: [
+        "«¿Estoy gastando más rápido que el mes pasado a estas alturas?» ya se contesta con el tramo justo: los mismos días de cada mes, las dos cifras y la diferencia.",
+        "«¿Cómo terminaré el mes?» trae tu cierre proyectado contra el cierre real del mes pasado, con el supuesto dicho: si el ritmo sigue. Y «¿cuánto se va a gastar el mes que viene?» ya oye su forma impersonal.",
+        "Lo que no es tuyo no se mide con tu libro: el ritmo de tu hermano, tu «voy bien» del trabajo y un mes que tu libro no guarda ya no reciben tus cifras ni ceros disfrazados.",
+      ],
+      en: [
+        "\"Am I spending faster than last month at this point?\" is now answered at the fair stretch: the same days of each month, both figures and the difference.",
+        "\"How will I end the month?\" brings your projected close against last month's real close, with the assumption stated: if the pace holds. And \"how much will be spent next month?\" now hears its impersonal form.",
+        "What isn't yours isn't measured with your book: your brother's pace, your doing well at work, and a month your book doesn't hold no longer get your figures or zeros in disguise.",
+      ],
+    },
+  },
+  {
     version: "1.3.570",
     date: "2026-12-03",
     level: "grande",

@@ -1,0 +1,525 @@
+[
+ {
+  "clase": "construccion",
+  "en": "Am I spending faster than last month at this point?",
+  "es": "¿Estoy gastando más rápido que el mes pasado a estas alturas?",
+  "esperada": {
+   "cifras": [
+    "$710.00",
+    "$750.00",
+    "$40.00"
+   ],
+   "familia": "sintesis",
+   "sustancia": "la canónica del ritmo: a igual tramo (día 22) vas por debajo — $710.00 contra $750.00, diferencia $40.00",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SN-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "Am I spending more or less than last month at this point?",
+  "es": "¿Voy gastando más o menos que el mes pasado a estas alturas?",
+  "esperada": {
+   "cifras": [
+    "$710.00",
+    "$750.00"
+   ],
+   "familia": "sintesis",
+   "sustancia": "la pregunta por la dirección se contesta con el tramo comparado: por debajo, con las dos cifras",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SN-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How is my pace compared to last month at this point?",
+  "es": "¿Cómo va mi ritmo comparado con el mes pasado?",
+  "esperada": {
+   "cifras": [
+    "$710.00",
+    "$750.00"
+   ],
+   "familia": "sintesis",
+   "sustancia": "el ritmo nombrado con su comparación entra por la misma puerta del tramo",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SN-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much have I spent so far this month compared to last month?",
+  "es": "¿Cuánto llevo gastado hasta hoy comparado con el mes pasado?",
+  "esperada": {
+   "cifras": [
+    "$710.00",
+    "$750.00"
+   ],
+   "familia": "sintesis",
+   "sustancia": "el hasta hoy con su vara: el tramo de este mes contra el mismo tramo del pasado",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SN-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "At this point last month, was I carrying more or less than today?",
+  "es": "A estas alturas del mes pasado, ¿llevaba más o menos que hoy?",
+  "esperada": {
+   "cifras": [
+    "$710.00",
+    "$750.00"
+   ],
+   "familia": "sintesis",
+   "sustancia": "la pregunta dada vuelta (el tramo pasado como sujeto) se contesta con el mismo cruce",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SN-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will I close the month better than the last one?",
+  "es": "¿Voy a cerrar el mes mejor que el anterior?",
+  "esperada": {
+   "cifras": [
+    "$1,000.45",
+    "$900.00"
+   ],
+   "familia": "sintesis",
+   "sustancia": "el cierre comparado: al ritmo medido cerrarías en $1,000.45, por encima del cierre real pasado de $900.00 — el supuesto va dicho",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SN-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How will I end the month compared to last month?",
+  "es": "¿Cómo terminaré el mes comparado con el pasado?",
+  "esperada": {
+   "cifras": [
+    "$1,000.45",
+    "$900.00"
+   ],
+   "familia": "sintesis",
+   "sustancia": "la canónica del cierre: la proyección con su supuesto contra el cierre real",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SN-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Does my projected close pass last month's?",
+  "es": "¿Mi cierre proyectado pasa el del mes pasado?",
+  "esperada": {
+   "cifras": [
+    "$1,000.45",
+    "$900.00"
+   ],
+   "familia": "sintesis",
+   "sustancia": "el cierre nombrado como proyectado se juzga contra el real: sí, lo pasa",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SN-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will I end the month above or below last month?",
+  "es": "¿Terminaré el mes por encima o por debajo del mes pasado?",
+  "esperada": {
+   "cifras": [
+    "$1,000.45",
+    "$900.00"
+   ],
+   "familia": "sintesis",
+   "sustancia": "la dirección del cierre se dice con sus dos cifras: por encima",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SN-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "At the end of the month, how do I stand compared to last month?",
+  "es": "A fin de mes, ¿cómo quedo comparado con el mes pasado?",
+  "esperada": {
+   "cifras": [
+    "$1,000.45",
+    "$900.00"
+   ],
+   "familia": "sintesis",
+   "sustancia": "el fin de mes con su comparación es el cierre comparado, no la queda",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SN-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will I spend next month?",
+  "es": "¿Cuánto gastaré el mes que viene?",
+  "esperada": {
+   "cifras": [
+    "$1,000.45",
+    "$710.00",
+    "$900.00"
+   ],
+   "familia": "sintesis",
+   "sustancia": "el gasto futuro a secas se proyecta del ritmo medido: $710.00 en 22 días estirado da $1,000.45, con el mes pasado entero como vara",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SN-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will I spend if this pace keeps up?",
+  "es": "¿Se puede saber cuánto voy a gastar el mes que viene?",
+  "esperada": {
+   "cifras": [
+    "$1,000.45"
+   ],
+   "familia": "sintesis",
+   "sustancia": "la misma proyección pedida con rodeo: el ritmo de hoy extendido, con el supuesto a la vista",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SN-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will I spend more next month?",
+  "es": "¿Cuánto se va a gastar el mes que viene?",
+  "esperada": {
+   "cifras": [
+    "$1,000.45"
+   ],
+   "familia": "sintesis",
+   "sustancia": "la proyección del gasto que viene sale del ritmo medido de este mes",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SN-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is my month going well?",
+  "es": "¿Voy bien este mes?",
+  "esperada": {
+   "cifras": [
+    "$710.00",
+    "$750.00"
+   ],
+   "familia": "sintesis",
+   "sustancia": "el voy bien a secas se mide contra el mismo tramo del mes pasado: vas por debajo, $710.00 contra $750.00",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SN-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "How's the month looking?",
+  "es": "¿Cómo va mi mes?",
+  "esperada": {
+   "cifras": [
+    "$710.00",
+    "$750.00"
+   ],
+   "familia": "sintesis",
+   "sustancia": "la lectura del mes sin marca escrita se contesta con el tramo comparado",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SN-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is my month ok?",
+  "es": "¿Voy mal este mes?",
+  "esperada": {
+   "cifras": [
+    "$710.00",
+    "$750.00"
+   ],
+   "familia": "sintesis",
+   "sustancia": "el voy mal se contesta con el hecho del tramo, no con la polaridad de la pregunta: vas por debajo del mes pasado",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SN-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is my pace better or worse than last month at this point?",
+  "es": "¿Mi ritmo de gasto va mejor o peor que el mes pasado?",
+  "esperada": {
+   "cifras": [
+    "$710.00",
+    "$750.00"
+   ],
+   "familia": "sintesis",
+   "sustancia": "el ritmo con su dirección pedida: peor en cifra, mejor en gasto — el tramo dice $710.00 contra $750.00",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SN-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will I spend next month if this pace keeps up?",
+  "es": "¿Cuánto gastaría el mes que viene si sigue este ritmo?",
+  "esperada": {
+   "cifras": [
+    "$1,000.45"
+   ],
+   "familia": "sintesis",
+   "sustancia": "el condicional sobre el ritmo es la proyección misma con su supuesto nombrado por el usuario",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SN-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will I end up above last month's close?",
+  "es": "¿El cierre de este mes va a superar el del pasado?",
+  "esperada": {
+   "cifras": [
+    "$1,000.45",
+    "$900.00"
+   ],
+   "familia": "sintesis",
+   "sustancia": "el cierre de este mes contra el del pasado: la proyección lo supera",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SN-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend last month?",
+  "es": "¿Cuánto gasté el mes pasado?",
+  "esperada": {
+   "cifras": [
+    "$900.00"
+   ],
+   "familia": "historia",
+   "sustancia": "el mes cerrado a secas es historia llana: $900.00",
+   "tipo": "vecina"
+  },
+  "familia": "sintesis",
+  "id": "SN-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend this month?",
+  "es": "¿Cuánto gasté este mes?",
+  "esperada": {
+   "cifras": [
+    "$710.00"
+   ],
+   "familia": "historia",
+   "sustancia": "el mes abierto sin comparación ni futuro es historia: $710.00 hasta hoy",
+   "tipo": "vecina"
+  },
+  "familia": "sintesis",
+  "id": "SN-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I set aside $200 a month, how much do I build in 6 months?",
+  "es": "Si aparto $200 al mes, ¿cuánto junto en 6 meses?",
+  "esperada": {
+   "cifras": [
+    "$1,600.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": "el aporte con su horizonte es proyección: $400.00 de hoy y seis aportes de $200.00",
+   "tipo": "vecina"
+  },
+  "familia": "sintesis",
+  "id": "SN-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I still need to reach $1,000 saved?",
+  "es": "¿Cuánto me falta para juntar $1,000?",
+  "esperada": {
+   "cifras": [
+    "$600.00"
+   ],
+   "familia": "meta",
+   "sustancia": "con $400.00 guardados, para juntar $1,000 faltan $600.00: es meta",
+   "tipo": "vecina"
+  },
+  "familia": "sintesis",
+  "id": "SN-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times did I pay for groceries?",
+  "es": "¿Cuántas veces pagué el súper?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "frecuencia",
+   "cifras": [
+    "$180.00"
+   ],
+   "sustancia": "el conteo de veces de un ciudadano es frecuencia: 1 vez este mes, $180.00 — la comparación entre meses con el mes abierto quedó fuera de este banco dos veces: comparar la lee a igual tramo por fallo de Oscar (2026-11-26), que es el cruce de síntesis con la etiqueta de comparar, y su forma entre ciudadanos no oye el período nombrado ni el inglés (su pasada lo juzga)"
+  },
+  "familia": "sintesis",
+  "id": "SN-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have left this month?",
+  "es": "¿Cuánto me queda este mes?",
+  "esperada": {
+   "cifras": [
+    "$590.00"
+   ],
+   "familia": "total",
+   "sustancia": "la queda del mes con su resta es de total: $590.00",
+   "tipo": "vecina"
+  },
+  "familia": "sintesis",
+  "id": "SN-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "Next month I'm going to spend less, right?",
+  "es": "El mes que viene voy a gastar menos, ¿verdad?",
+  "esperada": {
+   "familia": "sintesis",
+   "razon": "falta-dato",
+   "sustancia": "la afirmación de intención no es una pregunta por la proyección: no se contesta con la cifra del ritmo como si juzgara la afirmación (deuda heredada del acta de confirmación)",
+   "tipo": "abstencion"
+  },
+  "familia": "sintesis",
+  "id": "SN-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "Next month I'm going to earn more, right?",
+  "es": "El mes que viene voy a ganar más, ¿verdad?",
+  "esperada": {
+   "familia": "sintesis",
+   "razon": "falta-dato",
+   "sustancia": "la intención sobre lo que entra no la mide ninguna rama: no se confirma ni se desmiente",
+   "tipo": "abstencion"
+  },
+  "familia": "sintesis",
+  "id": "SN-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "How was I doing at this point in August?",
+  "es": "¿Cómo iba a estas alturas en agosto?",
+  "esperada": {
+   "familia": "sintesis",
+   "razon": "falta-dato",
+   "sustancia": "la vara de esta familia es el mes pasado, no agosto: ese tramo no se compara desde aquí",
+   "tipo": "abstencion"
+  },
+  "familia": "sintesis",
+  "id": "SN-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "At this point last year, was I doing better?",
+  "es": "¿A estas alturas del año pasado iba mejor?",
+  "esperada": {
+   "familia": "sintesis",
+   "razon": "falta-dato",
+   "sustancia": "el año pasado no es el mes pasado: la rama del tramo no puede contestar con septiembre disfrazado de año",
+   "tipo": "abstencion"
+  },
+  "familia": "sintesis",
+  "id": "SN-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will I spend in December?",
+  "es": "¿Cuánto gastaré en diciembre?",
+  "esperada": {
+   "familia": "sintesis",
+   "razon": "falta-dato",
+   "sustancia": "la proyección es del mes que viene y lleva su nombre: un mes nombrado que no es el que viene no recibe la cifra con el nombre cambiado",
+   "tipo": "abstencion"
+  },
+  "familia": "sintesis",
+  "id": "SN-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "How will my brother end the month?",
+  "es": "¿Cómo terminará mi hermano el mes?",
+  "esperada": {
+   "familia": "sintesis",
+   "razon": "nadie",
+   "sustancia": "el cierre de un tercero no se contesta con mi ritmo: el sujeto manda",
+   "tipo": "abstencion"
+  },
+  "familia": "sintesis",
+  "id": "SN-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is my brother spending faster than last month at this point?",
+  "es": "¿Mi hermano va gastando más rápido que el mes pasado a estas alturas?",
+  "esperada": {
+   "familia": "sintesis",
+   "razon": "nadie",
+   "sustancia": "el ritmo de un tercero no se mide con mi libro",
+   "tipo": "abstencion"
+  },
+  "familia": "sintesis",
+  "id": "SN-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is my month going well at work?",
+  "es": "¿Voy bien este mes en el trabajo?",
+  "esperada": {
+   "familia": "sintesis",
+   "razon": "nadie",
+   "sustancia": "el voy bien del trabajo no es el voy bien del dinero: el dominio manda sobre la forma",
+   "tipo": "abstencion"
+  },
+  "familia": "sintesis",
+  "id": "SN-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "What will the weather be like at the end of the month?",
+  "es": "¿Qué tiempo hará a fin de mes?",
+  "esperada": {
+   "familia": "sintesis",
+   "razon": "nadie",
+   "sustancia": "el fin de mes del clima no es el cierre del mes: la marca de tiempo sin sujeto de dinero no abre la síntesis",
+   "tipo": "abstencion"
+  },
+  "familia": "sintesis",
+  "id": "SN-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will I close the year better than last year?",
+  "es": "¿Voy a cerrar el año mejor que el pasado?",
+  "esperada": {
+   "familia": "sintesis",
+   "razon": "falta-dato",
+   "sustancia": "el cierre del año no es el cierre del mes: esta familia cruza meses, no años",
+   "tipo": "abstencion"
+  },
+  "familia": "sintesis",
+  "id": "SN-35"
+ }
+]
