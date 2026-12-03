@@ -1,0 +1,512 @@
+[
+ {
+  "clase": "construccion",
+  "en": "I have $600 saved, right?",
+  "es": "Mis ahorros son $600, ¿verdad?",
+  "esperada": {
+   "cifras": [
+    "$600.00"
+   ],
+   "familia": "confirmacion",
+   "sustancia": "la afirmación sobre el guardado se juzga contra el stock: sí, exacto, $600.00",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "I have $500 saved, is that right?",
+  "es": "Tengo $500 guardados, ¿cierto?",
+  "esperada": {
+   "cifras": [
+    "$600.00",
+    "$500.00",
+    "$100.00"
+   ],
+   "familia": "confirmacion",
+   "sustancia": "no: lo guardado es $600.00, no $500.00 — la diferencia, $100.00, va dicha",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is it true I have $700 set aside?",
+  "es": "¿Es cierto que tengo $700 en el colchón?",
+  "esperada": {
+   "cifras": [
+    "$600.00",
+    "$700.00",
+    "$100.00"
+   ],
+   "familia": "confirmacion",
+   "sustancia": "el colchón y el set aside son el mismo stock: no, son $600.00, no $700.00",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I spend $80 on shoes?",
+  "es": "¿Gasté $80 en zapatos?",
+  "esperada": {
+   "cifras": [
+    "$80.00"
+   ],
+   "familia": "confirmacion",
+   "sustancia": "la afirmación de un gasto con su filtro: sí, exacto, $80.00 en zapatos este mes",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I spend $100 on shoes?",
+  "es": "¿Gasté $100 en zapatos?",
+  "esperada": {
+   "cifras": [
+    "$80.00",
+    "$100.00"
+   ],
+   "familia": "confirmacion",
+   "sustancia": "no: en zapatos fueron $80.00, no los $100.00 afirmados",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "I spent $1,000 this month, right?",
+  "es": "Este mes gasté $1,000, ¿verdad?",
+  "esperada": {
+   "cifras": [
+    "$1,040.00",
+    "$1,000.00"
+   ],
+   "familia": "confirmacion",
+   "sustancia": "el gasto del mes sin filtro: no, fueron $1,040.00, no $1,000.00",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I spend $1,040 this month?",
+  "es": "¿Gasté $1,040 este mes?",
+  "esperada": {
+   "cifras": [
+    "$1,040.00"
+   ],
+   "familia": "confirmacion",
+   "sustancia": "sí, exacto: el mes suma $1,040.00 de gasto",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Does Carlos owe me more than Alvin?",
+  "es": "¿Carlos me debe más que Alvin?",
+  "esperada": {
+   "cifras": [
+    "$200.00",
+    "$50.00"
+   ],
+   "familia": "confirmacion",
+   "sustancia": "la comparación afirmada entre dos que me deben: sí, Carlos $200.00 contra Alvin $50.00",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "Does Alvin owe me more than Carlos?",
+  "es": "¿Alvin me debe más que Carlos?",
+  "esperada": {
+   "cifras": [
+    "$50.00",
+    "$200.00"
+   ],
+   "familia": "confirmacion",
+   "sustancia": "no: Alvin te debe $50.00 y Carlos $200.00 — no es Alvin quien más te debe de los dos",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "I didn't spend anything yesterday, right?",
+  "es": "Ayer no gasté nada, ¿cierto?",
+  "esperada": {
+   "cifras": [],
+   "familia": "confirmacion",
+   "sustancia": "el cero de ayer es verdad: ninguna salida anotada con esa fecha",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "I spent nothing this month, is it true?",
+  "es": "Este mes no gasté nada, ¿verdad?",
+  "esperada": {
+   "cifras": [
+    "$1,040.00"
+   ],
+   "familia": "confirmacion",
+   "sustancia": "el cero del mes es falso: sí gastaste, $1,040.00 en 6 salidas, nombradas",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "I paid the card twice this month, right?",
+  "es": "Pagué la tarjeta dos veces este mes, ¿verdad?",
+  "esperada": {
+   "cifras": [
+    "$100.00"
+   ],
+   "familia": "confirmacion",
+   "sustancia": "el hecho contable sin monto afirmado se juzga contando: sí, dos pagos de $100.00 en el mes",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I pay $200 on the card this month?",
+  "es": "¿Pagué $200 de la tarjeta este mes?",
+  "esperada": {
+   "cifras": [
+    "$200.00"
+   ],
+   "familia": "confirmacion",
+   "sustancia": "el monto pagado con su filtro se juzga contra la suma del período: sí, exacto, $200.00",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I spend $680 last month?",
+  "es": "¿Gasté $680 el mes pasado?",
+  "esperada": {
+   "cifras": [
+    "$680.00"
+   ],
+   "familia": "confirmacion",
+   "sustancia": "el período nombrado manda: el mes pasado fueron $680.00, exacto",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I spend $250 at the super this month?",
+  "es": "¿Gasté $250 en el súper este mes?",
+  "esperada": {
+   "cifras": [
+    "$250.00"
+   ],
+   "familia": "confirmacion",
+   "sustancia": "el ciudadano nombrado por su nombre del libro: sí, exacto, $250.00 en el súper",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I pay $150 on the card this month?",
+  "es": "¿Pagué $150 de la tarjeta este mes?",
+  "esperada": {
+   "cifras": [
+    "$200.00",
+    "$150.00"
+   ],
+   "familia": "confirmacion",
+   "sustancia": "no: de la tarjeta fueron $200.00 en el mes, no $150.00",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "I paid the rent twice this month, right?",
+  "es": "Pagué la renta dos veces este mes, ¿verdad?",
+  "esperada": {
+   "cifras": [
+    "$450.00"
+   ],
+   "familia": "confirmacion",
+   "sustancia": "el dos veces falso se juzga contando: no, consta un solo pago de renta, $450.00",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "Carlos owes me $200, right?",
+  "es": "Carlos me debe $200, ¿verdad?",
+  "esperada": {
+   "cifras": [
+    "$200.00"
+   ],
+   "familia": "deudas",
+   "sustancia": "la afirmación sobre una deuda la contesta su familia con la cifra: Carlos te debe $200.00",
+   "tipo": "vecina"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "Alvin owes me $80, is that right?",
+  "es": "Alvin me debe $80, ¿cierto?",
+  "esperada": {
+   "cifras": [
+    "$50.00"
+   ],
+   "familia": "deudas",
+   "sustancia": "la cifra afirmada no es la del libro y deudas la corrige con la suya: Alvin te debe $50.00",
+   "tipo": "vecina"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "I don't owe Carlos anything anymore, right?",
+  "es": "Ya no le debo nada a Carlos, ¿verdad?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "deudas",
+   "cifras": [
+    "$200.00"
+   ],
+   "sustancia": "la afirmación cae en el lado contrario y deudas lo dice: al revés, es Carlos quien te debe $200.00"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I already pay the Renta for October?",
+  "es": "¿Ya pagué la renta de octubre?",
+  "esperada": {
+   "cifras": [
+    "$450.00"
+   ],
+   "familia": "ya-pague",
+   "sustancia": "confirmar un pago concreto es ya-pagué, no esta familia: sí, $450.00 el 1 de octubre",
+   "tipo": "vecina"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend at the super this month?",
+  "es": "¿Cuánto gasté en el súper este mes?",
+  "esperada": {
+   "cifras": [
+    "$250.00"
+   ],
+   "familia": "historia",
+   "sustancia": "la pregunta sin afirmación es historia llana: $250.00 en el súper este mes",
+   "tipo": "vecina"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I still need to reach $1,000 saved?",
+  "es": "¿Cuánto me falta para juntar $1,000?",
+  "esperada": {
+   "cifras": [
+    "$400.00"
+   ],
+   "familia": "meta",
+   "sustancia": "con $600.00 guardados, para juntar $1,000 faltan $400.00: es meta, no un juicio",
+   "tipo": "vecina"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I set aside $200 a month, how much will I have in 6 months?",
+  "es": "Si aparto $200 al mes, ¿cuánto junto en 6 meses?",
+  "esperada": {
+   "cifras": [
+    "$1,800.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": "el ritmo con su horizonte es proyección: $600.00 de hoy y seis aportes de $200.00",
+   "tipo": "vecina"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "I have $260 left this month, right?",
+  "es": "Me quedan $260 este mes, ¿verdad?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "confirmacion",
+   "razon": "falta-dato",
+   "sustancia": "la afirmación sobre la queda ($260.00, cierta en este libro) no la juzga ninguna familia todavía: la familia juzga ahorros, gasto y comparación — la queda afirmada queda asentada como deuda de cobertura en el acta, no se disfraza de respuesta"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who owes me the most?",
+  "es": "¿Quién me debe más?",
+  "esperada": {
+   "cifras": [],
+   "familia": "ranking",
+   "sustancia": "el superlativo sin afirmación es ranking: Carlos, con $200.00",
+   "tipo": "vecina"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "Everything is fine with my money, right?",
+  "es": "Todo está bien con mi dinero, ¿verdad?",
+  "esperada": {
+   "familia": "confirmacion",
+   "razon": "falta-dato",
+   "sustancia": "una afirmación sin cifra ni comparación no se juzga: no hay premisa que contrastar",
+   "tipo": "abstencion"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "Does Mamá owe me more than Carlos?",
+  "es": "¿Mamá me debe más que Carlos?",
+  "esperada": {
+   "familia": "confirmacion",
+   "razon": "nadie",
+   "sustancia": "la comparación necesita sus dos lados en el libro: Mamá no me debe nada anotado",
+   "tipo": "abstencion"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "Carlos earns $2,000 a month, right?",
+  "es": "Carlos gana $2,000 al mes, ¿verdad?",
+  "esperada": {
+   "familia": "confirmacion",
+   "razon": "nadie",
+   "sustancia": "el ingreso de un tercero no vive en mi libro: no hay premisa que juzgar",
+   "tipo": "abstencion"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "Next month I'm going to travel to Managua, right?",
+  "es": "El mes que viene voy a viajar a Managua, ¿verdad?",
+  "esperada": {
+   "familia": "confirmacion",
+   "razon": "falta-dato",
+   "sustancia": "una intención sobre el futuro no es un hecho del libro: no se confirma ni se desmiente",
+   "tipo": "abstencion"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "My card has a $2,000 limit, right?",
+  "es": "Mi tarjeta tiene un límite de $2,000, ¿verdad?",
+  "esperada": {
+   "familia": "confirmacion",
+   "razon": "falta-dato",
+   "sustancia": "el límite de una tarjeta no lo juzga esta familia ni vive como cifra en este libro: no se inventa el juicio",
+   "tipo": "abstencion"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "Tomorrow is Friday, right?",
+  "es": "¿Verdad que mañana es viernes?",
+  "esperada": {
+   "familia": "confirmacion",
+   "razon": "nadie",
+   "sustancia": "un hecho del calendario común no es una afirmación sobre el libro",
+   "tipo": "abstencion"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "It's raining today, right?",
+  "es": "¿Verdad que hoy llueve?",
+  "esperada": {
+   "familia": "confirmacion",
+   "razon": "nadie",
+   "sustancia": "el clima no es del libro: ninguna familia lo juzga",
+   "tipo": "abstencion"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "These shoes fit me well, right?",
+  "es": "Los zapatos me quedan bien, ¿verdad?",
+  "esperada": {
+   "familia": "confirmacion",
+   "razon": "nadie",
+   "sustancia": "un gusto sin cifra no es una premisa sobre el dinero: no se juzga",
+   "tipo": "abstencion"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "My brother has $1,000 saved, right?",
+  "es": "Mi hermano tiene $1,000 guardados, ¿verdad?",
+  "esperada": {
+   "familia": "confirmacion",
+   "razon": "nadie",
+   "sustancia": "el guardado de un tercero no se juzga con mi stock: la afirmación es de otra persona y calla",
+   "tipo": "abstencion"
+  },
+  "familia": "confirmacion",
+  "id": "CFN-35"
+ }
+]

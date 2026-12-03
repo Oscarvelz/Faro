@@ -3696,6 +3696,18 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
       if (l.concept && foldQ(l.concept).trim() === "comida rapida") { consider("fast food", { fn: (x) => x.concept === l.concept, desc: null }); break; }
     }
   }
+  /* REGLA DE 50 DE CONFIRMACIÓN (2026-12-03): «shoes» ES el
+   * rótulo de la calle del concepto «Zapatos» — el mismo hueco
+   * que «fast food» por la comida rápida: la afirmación inglesa
+   * «Did I spend $100 on shoes?» no resolvía filtro y se juzgaba
+   * contra el mes entero ($1,040 por los $80 de los zapatos).
+   * Entra como candidato del concepto VIVO, el más largo manda,
+   * y no existe en libros sin ese concepto. */
+  if (c.lang === "en") {
+    for (const l of allLines(c)) {
+      if (l.concept && foldQ(l.concept).trim() === "zapatos") { consider("shoes", { fn: (x) => x.concept === l.concept, desc: null }); break; }
+    }
+  }
   /* OLA 45 (D2) · EL OÍDO QUE DOBLA — la pasada de flexión, que
    * SOLO gana cuando la exacta no tiene ningún candidato VIVO (con
    * líneas): «seguros» encuentra a «Seguro del carro» por su
@@ -13533,7 +13545,14 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
   // OLA 28 (Familia 2, E28-2): «owes?» — «How much does Carlos owe
   // me?» trae el verbo sin la s («does … owe») y la rama solo oía la
   // forma con s: la dirección de la deuda se juzga con las dos.
-  if (/(me debe|debe a mi|owes? me)/.test(folded)) {
+  /* REGLA DE 50 DE CONFIRMACIÓN (2026-12-03): el marco
+   * COMPARATIVO no es la pregunta por una persona — «¿Mamá
+   * me debe más que Carlos?» encontraba a Carlos en el lado
+   * de los que me deben y devolvía su cifra sola, como si
+   * la comparación no existiera. La comparación afirmada la
+   * juzga confirmación antes de enrutar; con un lado ausente
+   * nadie la sirve a medias desde esta rama. */
+  if (/(me debe|debe a mi|owes? me)/.test(folded) && !/(mas que|more than)/.test(folded)) {
     const p = findIn(owed);
     if (p) return { kind: "answer", family: "deudas", verdict: L(c.lang, `${p.name} te debe ${c.money(p.left)}.`, `${p.name} owes you ${c.money(p.left)}.`), pieces: [{ label: p.name, minor: p.left }], note: null, source: ["cobros.mideben"], lines: p.active };
     const q = findIn(owe);
@@ -13595,7 +13614,13 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
       note: null, source: ["cobros.debo", "cobros.tarjetas"], lines: owe.reduce((a, p) => a + p.active, 0),
     };
   }
-  if (/(le debo|debo a|cuanto debo|i owe\b)/.test(folded)) {
+  /* REGLA DE 50 DE CONFIRMACIÓN (2026-12-03): la puerta oye
+   * también la forma NEGADA inglesa — «I don't owe Carlos
+   * anything anymore» no trae «i owe» y la contradicción de
+   * la rama (Carlos está en el lado contrario) quedaba sin
+   * servir en inglés, con el español servido. La negación
+   * entra en la puerta; el cuerpo de la rama no cambia. */
+  if (/(le debo|debo a|cuanto debo|i owe\b|don'?t owe|don t owe|do not owe)/.test(folded)) {
     const p = findIn(owe);
     if (p) return { kind: "answer", family: "deudas", verdict: L(c.lang, `A ${p.name} le debes ${c.money(p.left)}.`, `You owe ${p.name} ${c.money(p.left)}.`), pieces: [{ label: p.name, minor: p.left }], note: null, source: ["cobros.debo"], lines: p.active };
     const q = findIn(owed);
@@ -13805,6 +13830,14 @@ function confirmacionAnswer(c: Ctx, folded: string, raw: string): BankResult | n
     };
   }
   if (!cue || !amounts.length) return null;
+  /* REGLA DE 50 DE CONFIRMACIÓN (2026-12-03): la afirmación
+   * sobre un TERCERO no se juzga con mi libro — «Mi hermano
+   * tiene $1,000 guardados, ¿verdad?» se juzgaba contra MI
+   * stock y salía corregida con mi cifra, como si el guardado
+   * fuera mío. El sujeto manda: pariente o socio nombrado en
+   * posesivo, la familia cede entera (el dato de un tercero
+   * es falta, y lo declara su propia puerta). */
+  if (/(\b(mi|su)\s+(hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b|\b(my|his|her|their)\s+(brother|sister|husband|wife|son|daughter|partner|father|mother)\b)/.test(folded)) return null;
   const claimed = disp(amounts[0]);
   // (a) La afirmación sobre los ahorros: se juzga contra el stock.
   // OLA 28 (Familia 2, E28-2): «saved» entra — «I have 500 saved,
@@ -13824,10 +13857,24 @@ function confirmacionAnswer(c: Ctx, folded: string, raw: string): BankResult | n
   // (b) La afirmación de un gasto: se juzga contra historia (período × filtro).
   // OLA 28 (Familia 2, E28-2): «spend» entra junto a «spent» — la
   // forma de la pregunta («Did I spend…?») es la afirmación misma.
-  if (/(gaste|gasto|pague|compre|spent|spend|paid|bought)/.test(folded)) {
+  /* REGLA DE 50 DE CONFIRMACIÓN (2026-12-03): la señal oía
+   * «did i pay» pero esta rama no: su lista traía «paid» y
+   * no el «pay» desnudo de la pregunta inglesa, y la
+   * afirmación con su cifra caía en silencio entero (el
+   * español entraba por «pague», la forma reparada). «pay»
+   * y «buy» desnudos entran con su frontera de palabra. */
+  if (/(gaste|gasto|pague|compre|spent|spend|paid|\bpay\b|bought|\bbuy\b)/.test(folded)) {
     const p = periodOf(c, folded);
     const filter = filterOf(c, folded);
-    const pool = allLines(c).filter((l) => inPeriod(c, l, p) && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && (!filter || filter(l)));
+    /* REGLA DE 50 DE CONFIRMACIÓN (2026-12-03): la clase
+     * nombrada sin ciudadano — «pagué $200 de la tarjeta» —
+     * no resuelve filtro (tarjeta no es un concepto de la
+     * estructura) y la afirmación se juzgaba contra el mes
+     * entero. La rama de las dos veces ya leía la clase por
+     * el concepto de las líneas; esta rama lee igual: sin
+     * filtro resuelto, la clase tarjeta/card acota la bolsa
+     * a las líneas que la nombran. */
+    const pool = allLines(c).filter((l) => inPeriod(c, l, p) && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && (filter ? filter(l) : (/(tarjeta|card)/.test(folded) ? /(tarjeta|card)/.test(foldQ(l.concept)) : true)));
     const total = pool.reduce((a, l) => a + view(c, l), 0);
     const yes = claimed === total;
     return {
@@ -18571,7 +18618,15 @@ function answerSingle(
      * siendo de esta puerta por el fallo de la ola P5: es
      * la costura que encuentra la línea pagada del mes. */
     && !/(how many|cuantas|cuantos)/.test(folded)
-    && !((/cuanto|how much/.test(folded) && /(this year|last year|this month|este ano|ano pasado|este mes|since|desde|up to|hasta|in (january|february|march|april|may|june|july|august|september|october|november|december)|en (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre))/.test(folded)))) return yaPagueAnswer(c, folded);
+    /* REGLA DE 50 DE CONFIRMACIÓN (2026-12-03): la cesión de
+     * la suma se ensancha a la CIFRA afirmada con marco de
+     * período — «Did I pay $200 on the card this month?»
+     * trae una cifra que juzgar y un período, y esta puerta
+     * respondía «no lo encuentro pagado» leyendo la tarjeta
+     * como un pago suelto. La cifra sin período («did I pay
+     * $200 for the rent?») sigue siendo de esta puerta: su
+     * trabajo es encontrar la línea, no juzgar el monto. */
+    && !(((/cuanto|how much/.test(folded) || /\$\s?\d|\b\d+(?:[.,]\d+)?\s*(dolares|dollars|pesos|cordobas|usd|bucks)\b/.test(folded)) && /(this year|last year|this month|este ano|ano pasado|este mes|since|desde|up to|hasta|in (january|february|march|april|may|june|july|august|september|october|november|december)|en (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre))/.test(folded)))) return yaPagueAnswer(c, folded);
   // 4 · CUENTA-ORIGEN (¿de qué cuenta…? con monto).
   // OLA 28 (Familia 2, E28-2): el superlativo no es cuenta-origen —
   // «Which account do I owe the most on?» casaba con «which account»

@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.570",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "Tus afirmaciones, juzgadas con el libro", en: "Your claims, judged against the book" },
+    points: {
+      es: [
+        "Afirma y el Asesor juzga con el libro: «mis ahorros son $600, ¿verdad?», «¿gasté $100 en zapatos?», «¿Carlos me debe más que Alvin?» — sí exacto, o no con la cifra real y la diferencia.",
+        "Cada afirmación se mide contra lo suyo: el gasto contra su filtro y su período («shoes» en inglés ya encuentra tus Zapatos, y lo de la tarjeta se suma aparte, no contra el mes entero), en los dos idiomas.",
+        "Lo de otra persona no se juzga con tus cifras: el guardado de tu hermano o media comparación con quien no te debe nada reciben su declaración honesta, no tu total disfrazado.",
+      ],
+      en: [
+        "Make a claim and the Advisor judges it against the book: \"I have $600 saved, right?\", \"did I spend $100 on shoes?\", \"does Carlos owe me more than Alvin?\" — yes, exactly, or no with the real figure and the difference.",
+        "Each claim is measured against its own thing: the spend against its filter and its period (\"shoes\" now finds your Zapatos, and card payments are summed on their own, not against the whole month), in both languages.",
+        "Someone else's numbers aren't judged with yours: your brother's savings or half a comparison with someone who owes you nothing get their honest declaration, not your total in disguise.",
+      ],
+    },
+  },
+  {
     version: "1.3.569",
     date: "2026-12-03",
     level: "grande",
