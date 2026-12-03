@@ -596,6 +596,17 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
 }
 
 function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
+  /* AHORROS (Regla de 50, 2026-12-03): LO AHORRADO QUE «ALCANZA
+   * PARA» UNA COSA NOMBRADA NO ES EL JUICIO DEL AHORRO —
+   * «is what I've saved enough for the laptop I want?» trae su
+   * blanco puesto (la laptop) y su casa es la meta con su dato;
+   * la puerta lo dejaba morir en silencio hasta que la voz
+   * «enough» lo trajo a este asiento, donde el stock lo servía
+   * como si fuera la respuesta. Con propósito nombrado la
+   * familia calla. El juicio sin propósito («do I have enough
+   * saved?») sí es de esta familia: se mide abajo, contra la
+   * vara del colchón. */
+  if (/(enough|suficiente|bastante|alcanza).{0,30}(for (the|a|my|that)|para (el|la|mi|un|una|esa|ese))/.test(folded) && /(saved|ahorrad|guardad|savings|ahorros)/.test(folded)) return { kind: "unknown" };
   // OLA 12 — EL AHORRO DEL MUNDO NO ES SOLO «¿cuánto tengo?»: la
   // batería mostró las formas ordinarias (el fondo, el ritmo, el
   // porcentaje, la cuenta nombrada) cayendo todas en el stock a secas
@@ -641,7 +652,7 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
      * vez, y la pregunta es lo que el dinero RINDE, no lo que un
      * apartado hace al saldo. Con la palabra del rendimiento a la
      * vista, la caminata de meter no sirve. */
-    const moveIn = !moveOut && !/(interes|rendimiento|interest|earnings|yield)/.test(folded) && /(apartar|aparto|meter|meto|agregar|anadir|sumar|poner|mover|add|put|set aside|move)/.test(folded);
+    const moveIn = !moveOut && !/(interes|rendimiento|interest|earnings|yield)/.test(folded) && /(apartar|aparto|agregar|agrego|agrega|anadir|sumar|sumo|poner|pongo|meter|meto|mover|muevo|add|put|set aside|move)/.test(folded);
     const moveAmts = amountsIn(raw, c.display);
     if ((moveOut || moveIn) && moveAmts.length) {
       const amt = convertMinor(moveAmts[0].minor, moveAmts[0].currency, c.display, c.rateE4);
@@ -815,6 +826,32 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
         note: null, source: ["ahorros.stock"], lines: 0,
       };
     }
+    /* AHORROS (Regla de 50, 2026-12-03): LA CUENTA CON NOMBRE
+     * DE FUERA — «¿cuánto tengo en mi cuenta de Wells Fargo?»
+     * caía al stock: servía el total guardado como si viviera
+     * en ese banco, y ese banco no está en el libro. El
+     * discriminador es el nombre propio de la institución (dos
+     * palabras con mayúscula tras la primera de la frase): la
+     * cuenta genérica del usuario («la cuenta de ahorros»,
+     * «the savings account», «the account the internet
+     * charges») ES su guardado y lo sirve el stock, como falló
+     * Oscar el 2026-11-30 — la primera versión de esta cura
+     * callaba también esas formas canónicas y la cerca de
+     * contraste lo midió (cinco bien caídos); el nombre propio
+     * es la frontera. Sin cuentas en el libro, sin clase ni
+     * bolsillo nombrado y con institución de fuera nombrada:
+     * silencio antes que un total disfrazado. */
+    const anyAcct = [...stock0.series.values()].some((r) => r.cls === "cuenta" || r.cls === "saldo");
+    const anyNamed = [...stock0.series.values()].some((r) => {
+      const nm = c.names.sub(r.subId);
+      if (!nm) return false;
+      const f = foldQ(nm).trim();
+      if (f.length < 3) return false;
+      return new RegExp(`(^|[^a-z0-9])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(folded);
+    });
+    const rawTail = raw.replace(/^[¿¡\s]+/, "").replace(/^\S+\s+/, "");
+    const properName = /[A-ZÁÉÍÓÚ][a-záéíóúñ]{1,} [A-ZÁÉÍÓÚ][a-záéíóúñ]{2,}/.test(rawTail);
+    if (!anyAcct && !anyNamed && !classTarget61() && /(cuenta|cuentas|account|accounts)/.test(folded) && properName) return { kind: "unknown" };
   }
   /* OLA 61 · EL BOLSILLO POR SU NOMBRE: la rama de la cuenta
    * nombrada solo miraba cuentas y saldos; un bolsillo con nombre
@@ -950,6 +987,45 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
       }
     }
   }
+  /* AHORROS (Regla de 50, 2026-12-03): EL FLUJO DEL MES
+   * NOMBRADO — «¿cuánto aparté en septiembre?» caía al stock:
+   * el flujo solo oía «este mes» y «este año», y el total
+   * guardado contestaba una pregunta de período. Un mes
+   * nombrado ya vivido tiene su flujo medido: lo apartado de
+   * ESE mes, con el total al lado. El mes en curso sigue en
+   * sus ramas de siempre y un mes futuro no se juzga aquí:
+   * su flujo todavía no existe. */
+  {
+    const flowVerbM = /(aparte|aparto|guarde|ahorre|meti|puse|set aside|saved|did i save)/.test(folded);
+    if (flowVerbM) {
+      const curM = Number(c.key.slice(5, 7));
+      const curY = Number(c.key.slice(0, 4));
+      for (let i = 1; i <= 12; i++) {
+        const [esM, enM] = MONTH_LABELS[String(i)];
+        if (new RegExp(`(^|[^a-z])${esM}([^a-z]|$)`).test(folded) || new RegExp(`(^|[^a-z])${enM.toLowerCase()}([^a-z]|$)`).test(folded)) {
+          const y = i <= curM ? curY : curY - 1;
+          const mk = `${y}-${String(i).padStart(2, "0")}`;
+          if (mk <= c.key && c.state.months[mk]) {
+            const m = savInMonth(mk);
+            const capEs = esM.charAt(0).toUpperCase() + esM.slice(1);
+            return {
+              kind: "answer", family: "ahorros",
+              verdict: L(c.lang, `En ${capEs} apartaste ${c.money(m)}. En ahorros en total tienes ${c.money(stock0.total)}.`, `In ${enM} you set aside ${c.money(m)}. In savings in total you have ${c.money(stock0.total)}.`),
+              pieces: [{ label: L(c.lang, capEs, enM), minor: m }, { label: L(c.lang, "Ahorros en total", "Savings in total"), minor: stock0.total }],
+              note: null, source: ["ahorros.mes", "ahorros.stock"], lines: 0,
+            };
+          }
+          /* El mes nombrado ya vivido sin mes en el libro (el
+           * libro empieza después, o ese diciembre es el que
+           * viene disfrazado de pasado): su flujo no se puede
+           * contar y el stock no lo disfraza — silencio. Un mes
+           * futuro de verdad sigue su camino por la cascada. */
+          if (mk < c.key) return { kind: "unknown" };
+          break;
+        }
+      }
+    }
+  }
   // OLA P2 · LA VOZ DEL FLUJO EXIGE SU PERÍODO: la segunda
   // alternativa de esta puerta («cuanto ahorro…») cazaba también
   // «¿cuánto ahorro TENGO?», que es pregunta de STOCK, y la
@@ -996,7 +1072,7 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
     /* SACAR DE LOS AHORROS: la premisa se camina contra el stock y
      * contra el colchón — no contra el mes. */
     const amounts41 = amountsIn(raw, c.display);
-    if (/(sacar|retirar|saco|retiro|take out|withdraw)/.test(folded) && amounts41.length >= 1 && /(ahorr|savings)/.test(folded)) {
+    if ((/(sacar|retirar|saco|retiro|take out|withdraw)/.test(folded) || /\btake\b.{0,24}\bout\b/.test(folded)) && amounts41.length >= 1 && /(ahorr|savings)/.test(folded)) {
       const amt = convertMinor(amounts41[0].minor, amounts41[0].currency, c.display, c.rateE4);
       const total = stock0.total;
       if (amt > total) {
@@ -1027,7 +1103,7 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
     }
 
     /* ¿ESTOY AHORRANDO BIEN?: el juicio contra su vara, en cifras. */
-    if (/(estoy ahorrando bien|ahorro bien|ahorrando bien|voy bien (con )?(mis )?ahorros|am i saving (well|enough|ok)|saving enough)/.test(folded)) {
+    if (/(estoy ahorrando bien|ahorro bien|ahorrando bien|voy bien (con )?(mis )?ahorros|tengo suficiente ahorrado|he ahorrado suficiente|am i saving (well|enough|ok)|saving enough|do i have enough saved|have i saved enough)/.test(folded)) {
       const pctSav = typicalIn > 0 ? Math.round((savAvg / typicalIn) * 1000) / 10 : null;
       const rateTxt = pctSav !== null ? L(c.lang, `, el ${pctSav}% de tu ingreso típico`, `, ${pctSav}% of your typical income`) : "";
       return {
@@ -1099,7 +1175,7 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
   else if (cls(/emergencia|emergency/)) { head = stock.emergency; headLabel = L(c.lang, "Emergencia", "Emergency"); }
   else if (cls(/\bmeta\b|goal/)) { head = metaPocket61; headLabel = L(c.lang, "Meta", "Goal"); }
   else if (cls(/todas mis cuentas|en cuentas|in accounts|all my accounts|mis cuentas/)) { head = stock.byClass.cuenta ?? 0; headLabel = L(c.lang, "En cuentas", "In accounts"); }
-  else if (cls(/apartad|set aside/)) { head = stock.kept + stock.pledged; headLabel = L(c.lang, "Apartado (guardado + del saldo)", "Set aside (kept + from balances)") + pieceFloor(c.lang, c.mode, "nature.class-saldo"); }
+  else if (cls(/apartad|set aside/)) { head = stock.total - (stock.byClass.cuenta ?? 0); headLabel = L(c.lang, "Apartado (fuera de cuentas)", "Set aside (outside accounts)"); }
   // A23-3 (cura de la ola 23): el total, las cuentas y lo guardado viven
   // en Esencial y se dicen enteros; el apartado del saldo (su rendición
   // cuelga de nature.class-saldo, Completo) y el colchón (todas sus
@@ -1116,8 +1192,11 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
    * stock, que no contesta lo preguntado. La cifra es la de
    * cushionOf — el dinero guardado que cuenta como colchón — con su
    * piso al lado: lo declarado como emergencia manda el piso; sin
-   * piso declarado, se dice. Su puerta es la del colchón. */
-  if (/(colchon|cushion)/.test(folded) && /(de cuanto|cuanto|cuanta|how (big|much)|tengo|tiene|es mi|es de)/.test(folded)) {
+   * piso declarado, se dice. Su puerta es la del colchón.
+   * AHORROS (Regla de 50, 2026-12-03): la voz gana «¿cómo va…?» /
+   * «how's…?» — la forma canónica del registro caía al total, que
+   * no es el colchón. */
+  if (/(colchon|cushion)/.test(folded) && /(de cuanto|cuanto|cuanta|como va|how (big|much)|how'?s|how is|tengo|tiene|es mi|es de)/.test(folded)) {
     const cu = cushionOf(stock);
     return {
       kind: "answer", family: "ahorros",
@@ -1137,7 +1216,7 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
   // clase quedaba escondida en la primera pieza, así que «¿cuánto
   // tengo en mi retiro?» recibía el total como respuesta.
   const tgt61 = classTarget61();
-  const verdict = cls(/mes|month/) && cls(/apart|set aside/)
+  const verdict = cls(/mes|month/) && cls(/apart|set aside|fue a ahorros|went into|into savings/)
     ? L(c.lang, `Este mes apartaste ${c.money(sum.savingsFlow)}.`, `This month you set aside ${c.money(sum.savingsFlow)}.`) + flowFloor
     : tgt61
       ? (tgt61.label.startsWith("lo apartado") || tgt61.label.startsWith("what's set aside")
@@ -15852,7 +15931,19 @@ function supuestosResult(state: LedgerState, frame: ConvoFrame | null, lang: Lan
  * nombre y su remedio — anótalo como ingreso «Intereses» y aquí
  * se suma solo. */
 function rendimientoAnswer(c: Ctx, folded: string): BankResult | null {
-  if (!/(cuanto (interes|rendimiento)|interes (ganado|de mis ahorros|en mis ahorros)|rendimiento de (mis )?ahorros|he ganado (en|de) intereses|interest (have i|did i) earn|earned on my savings|yield on my savings|what interest have i earned)/.test(folded)) return null;
+  /* AHORROS (Regla de 50, 2026-12-03): la boca inglesa del
+   * rendimiento solo oía el pasado («have I earned»): «how much
+   * interest would my savings earn in a year?» caía al stock, y
+   * era la deuda nombrada de la pasada de proyección. La forma
+   * hipotética inglesa entra con las suyas. Y LA TASA DEL BANCO:
+   * «¿a qué tasa están mis ahorros?» también caía al stock — el
+   * libro no anota tasa para el guardado y esa ausencia es el
+   * mismo dato que esta familia declara. La tasa DE AHORRO (lo
+   * apartado entre lo que entró) es de la familia tasa, cuyo
+   * asiento va antes en la cascada: su forma queda fuera. */
+  const yieldVoice = /(cuanto (interes|rendimiento)|interes (ganado|de mis ahorros|en mis ahorros)|rendimiento de (mis )?ahorros|he ganado (en|de) intereses|interest (have i|did i) earn|earned on my savings|yield on my savings|what interest have i earned|how much interest|interest (would|will) (i|my savings)|interest (on|from) my savings)/.test(folded);
+  const rateVoice = /(a que tasa|que tasa|what rate|what interest rate|interest rate (on|for))/.test(folded) && /(ahorr|savings|guardad|saved)/.test(folded) && !/(tasa de ahorro|savings rate|saving rate)/.test(folded);
+  if (!yieldVoice && !rateVoice) return null;
   const yieldLines = allLines(c).filter((l) => l.active && l.kind.startsWith("income") && /(interes|rendimiento|yield|interest)/.test(foldQ(l.concept || "")));
   const stock = savingsStock(c.state, c.key);
   if (yieldLines.length) {
@@ -15956,7 +16047,7 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
    * la declaración no inventa el dato — lo nombra ausente, que es
    * el oficio de esta familia. La cerca de la ola 74 se enmienda
    * con esta razón. */
-  if ((/(cuanto (dinero )?(tiene|guarda|ahorra|gana|cobra|debe)|cuanto le pagan|cuanto gana|cuanto cobra|cuanto debe|how much (money )?does |what does .{0,28}(make|earn)|what is .{0,28}(debt|salary)|deuda de|sueldo de|salario de|el ahorro de|el saldo de|pension)/.test(folded)
+  if ((/(cuanto (dinero )?(tiene|guarda|ahorra|gana|cobra|debe)|cuanto le pagan|cuanto gana|cuanto cobra|cuanto debe|cuanto deberia|how much should|how much (money )?does |what does .{0,28}(make|earn)|what is .{0,28}(debt|salary)|deuda de|sueldo de|salario de|el ahorro de|el saldo de|pension)/.test(folded)
     && /(mi (mama|papa|hermano|hermana|esposa|esposo|hijo|hija|madre|padre|tio|tia|primo|prima|abuelo|abuela|suegro|suegra|sobrino|sobrina|vecino|vecina|socio|socia|novio|novia|jefe|competencia)|my (mom|dad|mother|father|brother|sister|wife|husband|son|daughter|uncle|aunt|cousin|grandpa|grandma|partner|neighbor|boss|nephew|niece|competitor)|don |dona |mr\.|mrs\.|senor |senora |el vigilante|el guardia|the (security )?guard|the cashiers|los cajeros|la duena|el dueno|el equipo|el club|la empresa|the team|the company)/.test(folded)
     /* La persona manda sobre SU dinero, no aparece de pasada en
      * el propósito de lo mío: «how much do I have saved… for my
@@ -17430,7 +17521,7 @@ function answerSingle(
       note: null, source: ["libros.lineas", "ahorros.stock", "cobros.mideben"], lines: 0,
     };
   }
-  if (!isFreeTrap && !esGuardarPregunta && !origenVoice67 && !deudaRank67 && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set aside|cushion|emergency fund|emergencia|emergency|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|que|como|how much|how|suficiente|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me)/.test(folded)) || /(cuanto (tengo|hay|queda) en|how much (do i have|is) in)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded))))))) {
+  if (!isFreeTrap && !esGuardarPregunta && !origenVoice67 && !deudaRank67 && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set aside|cushion|emergency fund|emergencia|emergency|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me)/.test(folded)) || /(cuanto (tengo|hay|queda) en|how much (do i have|is) in)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
     // OLA 49 (F6): el rendimiento se juzga antes que el stock —
     // «¿cuánto interés he ganado en mis ahorros?» no es una
     // pregunta por el stock, y recibirlo era contestar otra cosa.

@@ -48,6 +48,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.554",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "Tus ahorros, completos: cuánto tienes, cuánto apartas y si te alcanza", en: "Your savings, complete: how much you have, how much you set aside and whether it's enough" },
+    points: {
+      es: [
+        "Pregunta «¿cuánto tengo en mi fondo de emergencia?», «¿cuánto llevo en mi meta?» o «¿cuál de mis ahorros es el más grande?» y el Asesor contesta con la cifra de ese bolsillo y tu total al lado.",
+        "El flujo lleva su mes: «¿cuánto aparté en septiembre?» contesta lo de septiembre, y «¿cuánto se fue a ahorros este mes?» lo de este mes — ya no contesta con el total de hoy una pregunta de un período.",
+        "Sacar y meter se caminan: «¿puedo sacar $200 de mis ahorros?» y «si agrego $50 a mi meta, ¿cuánto tendría?» se miden contra tu guardado, y «¿tengo suficiente ahorrado?» se mide contra tu propia meta de colchón.",
+        "Y lo que tu libro no sabe, lo dice: el interés que el banco te pague o lo que ahorre otra persona no se inventa — te dice qué dato falta en vez de servirte tu total como si fuera eso.",
+      ],
+      en: [
+        "Ask \"how much do I have in my emergency fund?\", \"how much do I have in my goal?\" or \"which of my savings is the biggest?\" and the Advisor answers with that pocket's figure and your total beside it.",
+        "The flow carries its month: \"how much did I set aside in September?\" answers September, and \"how much went into savings this month?\" answers this month — a period question no longer gets today's total.",
+        "Taking out and putting in get walked: \"can I take $200 out of my savings?\" and \"if I add $50 to my goal, how much would I have?\" are measured against what you have, and \"do I have enough saved?\" is measured against your own cushion target.",
+        "And what your book doesn't know, it says: the interest your bank may pay you or what someone else saves is never made up — it tells you which datum is missing instead of serving your total as if it were that.",
+      ],
+    },
+  },
+  {
     version: "1.3.553",
     date: "2026-12-03",
     level: "grande",

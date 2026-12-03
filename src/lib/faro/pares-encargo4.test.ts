@@ -100,6 +100,25 @@ import type { LedgerState, Line } from "./types.ts";
  * cerca se enmienda con la razón escrita, como manda la
  * disciplina.
  *
+ * LA ENMIENDA DE AHORROS (Regla de 50, 2026-12-03): la foto
+ * se movió a bien 1.038 · mal 234 · sin 610, y SOLO se movió
+ * la vecina proyección (107 bien intactos, 29 → 27 mal, 42 →
+ * 44 sin). La historia: el pase de ahorros le dio al flujo su
+ * mes nombrado («¿cuánto aparté en septiembre?» recibía el
+ * stock), con su cerca de libro — un mes que el libro no
+ * cubre no recibe cifra, recibe silencio. Dos frases inglesas
+ * de esta frontera llevaban ese mes sin cubeta y en reposo
+ * recibían el stock de ahorros como si las contestara (mal):
+ * «Saved by February: how much?» (febrero no tiene mes en el
+ * libro del arnés) y «How much does the $20 every Friday set
+ * aside yield by November?» (noviembre se lee como el último
+ * vivido, que tampoco tiene mes; su fondo es el rendimiento
+ * con proyección, la deuda que el acta de proyección dejó
+ * nombrada). Las dos pasan de mal a sin: ninguna bien se
+ * pierde, ninguna otra vecina se mueve, y meta y falta quedan
+ * intactas. La cerca se enmienda con la razón escrita, como
+ * manda la disciplina.
+ *
  * LO QUE ESTA CERCA ES: material de diseño, como los bancos 1
  * y 2 — vigila regresiones; la generalización la mide el examen
  * de decisión ciego, una sola corrida. */
@@ -188,8 +207,8 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
   it("el banco llega entero: 941 pares, 1.882 frases", () => {
     assert.equal(total.bien + total.mal + total.sin, 1882);
   });
-  it("el total queda donde la adjudicación lo dejó: bien 1.038 · mal 236 · sin 608", () => {
-    assert.deepEqual(total, { bien: 1038, mal: 236, sin: 608 });
+  it("el total queda donde la adjudicación lo dejó: bien 1.038 · mal 234 · sin 610", () => {
+    assert.deepEqual(total, { bien: 1038, mal: 234, sin: 610 });
   });
   it("meta verdadera: bien 433 · mal 71 · sin 242 de 746", () => {
     assert.deepEqual(suma(["meta"], "verdadera"), { bien: 433, mal: 71, sin: 242 });
@@ -200,7 +219,7 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
   it("las vecinas se conservan contra la foto de antes", () => {
     assert.deepEqual(porLado.get("ahorros · vecina"), { bien: 144, mal: 13, sin: 37 });
     assert.deepEqual(porLado.get("factibilidad · vecina"), { bien: 70, mal: 22, sin: 106 });
-    assert.deepEqual(porLado.get("proyeccion · vecina"), { bien: 107, mal: 29, sin: 42 });
+    assert.deepEqual(porLado.get("proyeccion · vecina"), { bien: 107, mal: 27, sin: 44 });
     assert.deepEqual(porLado.get("respaldo · vecina"), { bien: 68, mal: 43, sin: 65 });
     assert.deepEqual(porLado.get("historia · vecina"), { bien: 77, mal: 43, sin: 75 });
   });
