@@ -2639,14 +2639,28 @@ function extremosAnswer(c: Ctx, folded: string): BankResult | null {
   // OLA 28 (Familia 2, E28-2): el superlativo oye los dos géneros —
   // «mi compra más cara» moría porque la puerta solo oía «caro»:
   // la compra es femenina y su superlativo también.
-  const max = /(mas grande|mayor|mas car[oa]|mas alt[oa]|biggest|largest|most expensive|highest)/.test(folded);
+  // REGLA DE 50 DE EXTREMOS (2026-12-03): «el gasto más
+  // fuerte» es la forma hablada del mayor — el superlativo
+  // coloquial entra a la puerta, con su polo débil.
+  const max = /(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|biggest|largest|most expensive|highest|strongest)/.test(folded);
   // OLA 52 (la Caza III): el extremo por abajo no oía «más chico» —
   // la forma hablada de media América para «el menor» — y la
   // pregunta caía en silencio (el único par confundido de la
   // batería de vecinos). «Más chico/a» y «más reducido/a» entran,
   // en el estilo con género de la casa.
-  const min = /(mas pequen[oa]|menor|mas barat[oa]|mas baj[oa]|mas chic[oa]|mas reducid[oa]|smallest|cheapest|lowest)/.test(folded);
+  const min = /(mas pequen[oa]|menor|mas barat[oa]|mas baj[oa]|mas chic[oa]|mas reducid[oa]|mas debil|mas floj[oa]|smallest|cheapest|lowest|weakest)/.test(folded);
   if (!max && !min) return null;
+  // REGLA DE 50 DE EXTREMOS (2026-12-03): el extremo en
+  // futuro no se sirve con el pasado («¿cuál será mi gasto
+  // más grande mañana?» recibía el del historial), y el
+  // extremo de OTRA persona del libro no se sirve con el
+  // mío: si la frase nombra a una persona del libro sin
+  // marca de primera persona, no es mi extremo.
+  if (/(sera|seria|will be|manana|tomorrow)/.test(folded)) return null;
+  if (!/(mi|mis|my)\b/.test(folded)) {
+    const names = [...(c.state.remitPeople ?? []).map((p) => p.name), ...lentOf(c.state).map((x) => x.person), ...loansOf(c.state).map((x) => x.lender), ...(c.state.people ?? []).map((p) => p.name)];
+    if (names.some((n) => { const f = foldQ(n); return f.length >= 3 && folded.includes(f); })) return null;
+  }
   let pool = allLines(c);
   let noun = L(c.lang, "gasto", "expense");
   // OLA 52: el adjetivo del mínimo concuerda con el sustantivo —
@@ -2655,12 +2669,71 @@ function extremosAnswer(c: Ctx, folded: string): BankResult | null {
   let fem = false;
   if (/ingreso|entrada|earned|income/.test(folded)) { pool = pool.filter((l) => l.kind.startsWith("income")); noun = L(c.lang, "ingreso", "income"); }
   else if (/remesa|envio|sent|remittance/.test(folded)) { pool = pool.filter((l) => roleOf(c.state, l.categoryId) === "remittance"); noun = L(c.lang, "envío de remesa", "remittance send"); }
-  else if (/cuota|suscripcion|subscription/.test(folded)) { pool = pool.filter((l) => l.kind === "subscription"); noun = L(c.lang, "cuota", "due"); fem = c.lang === "es"; }
+  else if (/cuota|suscripcion|subscription|dues?\b/.test(folded)) { pool = pool.filter((l) => l.kind === "subscription"); noun = L(c.lang, "cuota", "due"); fem = c.lang === "es"; }
   else if (/compra|purchase|bought/.test(folded)) { pool = pool.filter((l) => l.kind === "purchase"); noun = L(c.lang, "compra", "purchase"); fem = c.lang === "es"; }
   else if (/gasto|gasto|spend|expense|he hecho/.test(folded)) { pool = pool.filter((l) => isOut(l) && roleOf(c.state, l.categoryId) !== "savings"); }
-  else return null;
-  if (/este mes|this month/.test(folded)) pool = pool.filter((l) => l.monthKey === c.key);
+  else {
+    // REGLA DE 50 DE EXTREMOS (2026-12-03): sin palabra de
+    // clase pero con un ciudadano nombrado («mi salario más
+    // grande»), el extremo es del ciudadano: la piscina es
+    // su filtro y el sustantivo sale de la clase de sus
+    // líneas (ingreso si todas entran, gasto si todas
+    // salen, línea si mezcla). La marca de primera persona
+    // es parte del discriminador: sin «mi», «la casa más
+    // grande» es la casa del mundo, no la partida Casa.
+    const f = /(mi|mis|my)\b/.test(folded) ? filterOf(c, folded) : null;
+    if (!f) return null;
+    pool = pool.filter(f);
+    if (pool.length && pool.every((l) => roleOf(c.state, l.categoryId) === "savings")) noun = L(c.lang, "apartado", "set-aside");
+    else if (pool.length && pool.every((l) => l.kind.startsWith("income"))) noun = L(c.lang, "ingreso", "income");
+    else if (pool.length && pool.every((l) => isOut(l))) noun = L(c.lang, "gasto", "expense");
+    else noun = L(c.lang, "línea", "entry");
+  }
+  // REGLA DE 50 DE EXTREMOS (2026-12-03): el alcance «el mes
+  // pasado» caía al historial entero y servía el extremo de
+  // ESTE mes como si fuera el pasado — un alcance nombrado
+  // manda: el mes anterior al del libro, calculado de la
+  // clave, con su etiqueta propia en los dos veredictos.
+  const prevKey = (() => { const y = Number(c.key.slice(0, 4)); const m = Number(c.key.slice(5, 7)); return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`; })();
+  const lastMonth = /mes pasado|last month/.test(folded);
+  // Y EL MES NOMBRADO POR SU NOMBRE manda igual: «en
+  // diciembre» con el libro en octubre es diciembre del año
+  // pasado (el diciembre más reciente que ya pasó), no el
+  // historial entero disfrazado; si ese mes no trae líneas
+  // de la clase, la piscina queda vacía y el silencio es el
+  // honesto. El nombre manda sobre las formas relativas.
+  const MONTH_WORDS: [RegExp, number, string, string][] = [
+    [/enero|january/, 1, "enero", "January"], [/febrero|february/, 2, "febrero", "February"],
+    [/marzo|march/, 3, "marzo", "March"], [/abril|april/, 4, "abril", "April"],
+    [/mayo|\bmay\b/, 5, "mayo", "May"], [/junio|june/, 6, "junio", "June"],
+    [/julio|july/, 7, "julio", "July"], [/agosto|august/, 8, "agosto", "August"],
+    [/septiembre|setiembre|september/, 9, "septiembre", "September"], [/octubre|october/, 10, "octubre", "October"],
+    [/noviembre|november/, 11, "noviembre", "November"], [/diciembre|december/, 12, "diciembre", "December"],
+  ];
+  const namedMonth = MONTH_WORDS.find(([re]) => re.test(folded));
+  let namedScope: string | null = null;
+  if (namedMonth) {
+    const curY = Number(c.key.slice(0, 4)); const curM = Number(c.key.slice(5, 7));
+    const y = namedMonth[1] <= curM ? curY : curY - 1;
+    const key = `${y}-${String(namedMonth[1]).padStart(2, "0")}`;
+    pool = pool.filter((l) => l.monthKey === key);
+    namedScope = L(c.lang, `en ${namedMonth[2]}`, `in ${namedMonth[3]}`);
+  } else if (lastMonth) pool = pool.filter((l) => l.monthKey === prevKey);
+  else if (/este mes|this month/.test(folded)) pool = pool.filter((l) => l.monthKey === c.key);
   else if (/este ano|this year/.test(folded)) pool = pool.filter((l) => l.monthKey.startsWith(c.key.slice(0, 4)));
+  // EL FILTRO NOMBRADO NARROW LA PISCINA: «mi gasto más
+  // grande en el súper» servía el boleto del historial
+  // porque la clase oía y el filtro no; con el filtro de
+  // historia nombrado, la piscina se estrecha a sus líneas
+  // («mi salario más grande» entra igual, por su concepto).
+  // Si el filtro no deja ninguna línea, no se estrecha
+  // nada: manda el silencio de la piscina vacía de abajo
+  // solo cuando el filtro sí nombra algo del libro.
+  const namedFilter = filterOf(c, folded);
+  if (namedFilter) {
+    const narrowed = pool.filter(namedFilter);
+    if (narrowed.length && narrowed.length < pool.length) pool = narrowed;
+  }
   const valued = pool.filter((l) => view(c, l) > 0).sort((a, b) => view(c, a) - view(c, b));
   if (!valued.length) return null;
   // OLA 60 · LOS DOS EXTREMOS: «¿cuál fue mi gasto más chiquito en
@@ -2674,7 +2747,7 @@ function extremosAnswer(c: Ctx, folded: string): BankResult | null {
     const diff = view(c, big) - view(c, small);
     const ratio = view(c, small) > 0 ? view(c, big) / view(c, small) : 0;
     const smallWord = fem ? "chiquita" : "chiquito";
-    const scope60 = /este mes|this month/.test(folded) ? L(c.lang, "este mes", "this month") : /este ano|this year/.test(folded) ? L(c.lang, "este año", "this year") : L(c.lang, "en todo tu historial", "in your whole history");
+    const scope60 = namedScope ?? (lastMonth ? L(c.lang, "el mes pasado", "last month") : /este mes|this month/.test(folded) ? L(c.lang, "este mes", "this month") : /este ano|this year/.test(folded) ? L(c.lang, "este año", "this year") : L(c.lang, "en todo tu historial", "in your whole history"));
     return {
       kind: "answer", family: "extremos",
       verdict: L(c.lang, `Tu ${noun} más grande ${scope60} fue «${big.concept}»: ${c.money(view(c, big))}, el ${fmtFecha(c, lineDate(big))}. ${fem ? "La" : "El"} más ${smallWord} fue «${small.concept}»: ${c.money(view(c, small))}, el ${fmtFecha(c, lineDate(small))}. La diferencia entre los dos: ${c.money(diff)}${ratio >= 2 ? ` — el grande es ${Math.round(ratio * 10) / 10} veces ${fem ? "la chiquita" : "el chiquito"}` : ""}.`, `Your biggest ${noun} ${scope60} was "${big.concept}": ${c.money(view(c, big))}, on ${fmtFecha(c, lineDate(big))}. The smallest was "${small.concept}": ${c.money(view(c, small))}, on ${fmtFecha(c, lineDate(small))}. The difference between the two: ${c.money(diff)}${ratio >= 2 ? ` — the biggest is ${Math.round(ratio * 10) / 10} times the smallest` : ""}.`),
@@ -2688,7 +2761,7 @@ function extremosAnswer(c: Ctx, folded: string): BankResult | null {
   }
   const pick = max ? valued[valued.length - 1] : valued[0];
   const runner = max ? valued[valued.length - 2] : valued[1];
-  const scope = /este mes|this month/.test(folded) ? L(c.lang, "este mes", "this month") : /este ano|this year/.test(folded) ? L(c.lang, "este año", "this year") : L(c.lang, "en todo tu historial", "in your whole history");
+  const scope = namedScope ?? (lastMonth ? L(c.lang, "el mes pasado", "last month") : /este mes|this month/.test(folded) ? L(c.lang, "este mes", "this month") : /este ano|this year/.test(folded) ? L(c.lang, "este año", "this year") : L(c.lang, "en todo tu historial", "in your whole history"));
   return {
     kind: "answer", family: "extremos",
     verdict: L(c.lang, `Tu ${noun} ${max ? "más grande" : (fem ? "más pequeña" : "más pequeño")} ${scope} fue «${pick.concept}»: ${c.money(view(c, pick))}, el ${fmtFecha(c, lineDate(pick))}.`, `Your ${max ? "biggest" : "smallest"} ${noun} ${scope} was "${pick.concept}": ${c.money(view(c, pick))}, on ${fmtFecha(c, lineDate(pick))}.`),
@@ -18470,7 +18543,7 @@ function answerSingle(
   // próximos 3 días», «what comes in the next 3 days», «come due in
   // two weeks»): la palabra de vencimiento manda y el horizonte la
   // acompaña a 30 caracteres.
-  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|payments? are coming|cuales son mis cuotas|proximo pago|next payment|next due|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|something due|overdue|what'?s next|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded)) return agendaAnswer(c, folded);
+  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|payments? are coming|cuales son mis cuotas|proximo pago|next payment|next due|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|something due|overdue|what'?s next|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded) && !/(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|mas pequen[oa]|menor|mas barat[oa]|mas baj[oa]|mas chic[oa]|biggest|largest|most expensive|highest|strongest|smallest|cheapest|lowest|weakest)/.test(folded)) return agendaAnswer(c, folded); // REGLA DE 50 DE EXTREMOS (2026-12-03): un superlativo en la frase es un ranking, no lo que viene — «what is my most expensive due?» es el extremo de la cuota, y esta puerta (what.*due) lo robaba a la agenda en inglés.
   // 6a · RANKING DE FUENTES Y PESO (la ampliación): entra solo con
   // la marca de la fuente, del orden o del peso. Va antes del
   // relator y de extremos porque esas marcas no son suyas: la

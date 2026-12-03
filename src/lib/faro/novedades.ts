@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.563",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "Lo más grande y lo más pequeño, con su alcance", en: "The biggest and the smallest, with their scope" },
+    points: {
+      es: [
+        "El Asesor encuentra tu gasto, compra, ingreso, remesa o cuota más grande y la más pequeña, con la línea que sigue para que el extremo se vea contra algo — y apartar nunca cuenta como gastar.",
+        "El alcance que nombras manda: este mes, el mes pasado, este año o el mes que digas por su nombre («en septiembre»); un mes que no está en tu libro se queda en silencio en vez de disfrazarse con tu historial entero.",
+        "También oye la forma hablada («el gasto más fuerte») y el filtro nombrado: tu gasto más grande en el súper es el del súper, no el mayor de todo tu historial.",
+      ],
+      en: [
+        "The Advisor finds your biggest and smallest expense, purchase, income, remittance or due, with the runner-up so the extreme shows against something — and setting money aside never counts as spending.",
+        "The scope you name rules: this month, last month, this year, or the month you name («in September»); a month that isn't in your book stays silent instead of wearing your whole history as a disguise.",
+        "It also hears the spoken form («my strongest expense») and a named filter: your biggest expense at the supermarket is the supermarket's, not the biggest of your whole history.",
+      ],
+    },
+  },
+  {
     version: "1.3.562",
     date: "2026-12-03",
     level: "grande",
