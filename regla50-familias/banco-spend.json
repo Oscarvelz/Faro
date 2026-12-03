@@ -1,0 +1,532 @@
+[
+ {
+  "id": "SP-01",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Puedo gastar $100 en zapatos?",
+  "en": "Can I spend $100 on shoes?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$430.01"
+   ],
+   "sustancia": "La forma recta del chequeo: queda $530.01 menos $100 = $430.01."
+  }
+ },
+ {
+  "id": "SP-02",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Me alcanza para $50 de gasolina?",
+  "en": "Can I afford $50 for gas?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$480.01"
+   ],
+   "sustancia": "El «me alcanza» coloquial: $530.01 menos $50 = $480.01."
+  }
+ },
+ {
+  "id": "SP-03",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Puedo gastar $600 en un teléfono?",
+  "en": "Can I spend $600 on a phone?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$69.99"
+   ],
+   "sustancia": "El no del chequeo: $530.01 menos $600 = −$69.99, y el veredicto lo dice sin suavizar."
+  }
+ },
+ {
+  "id": "SP-04",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Puedo comprar $100 en zapatos?",
+  "en": "Can I buy $100 worth of shoes?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$430.01"
+   ],
+   "sustancia": "El «comprar» desnudo: la reparación lo vuelve «compra» y la puerta del delegado oye las dos formas."
+  }
+ },
+ {
+  "id": "SP-05",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Tengo para gastar $100 en zapatos?",
+  "en": "Do I have enough to spend $100 on shoes?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$430.01"
+   ],
+   "sustancia": "El chequeo con «tengo para»: la cosa nombrada sin el «hoy» es el mes entero, no el ritmo de hoy — la verificación cede."
+  }
+ },
+ {
+  "id": "SP-06",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Es viable un gasto de $100 en zapatos?",
+  "en": "Is a $100 spend on shoes viable?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$430.01"
+   ],
+   "sustancia": "La forma técnica: «viable» clasifica el chequeo y marca el registro — el veredicto sale técnico."
+  }
+ },
+ {
+  "id": "SP-07",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Puedo gastar $530 en regalos?",
+  "en": "Can I spend $530 on gifts?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$0.01"
+   ],
+   "sustancia": "El borde exacto: $530.01 menos $530 = $0.01 — sí, por un centavo."
+  }
+ },
+ {
+  "id": "SP-08",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Puedo gastar $531 en regalos?",
+  "en": "Can I spend $531 on gifts?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$0.99"
+   ],
+   "sustancia": "El otro lado del borde: $530.01 menos $531 = −$0.99 — no, por un centavo."
+  }
+ },
+ {
+  "id": "SP-09",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Puedo gastar $100 en bitcoins?",
+  "en": "Can I spend $100 on bitcoin?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$430.01"
+   ],
+   "sustancia": "El concepto no cambia el chequeo: la queda manda, no el catálogo."
+  }
+ },
+ {
+  "id": "SP-10",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Podría comprarme un teléfono de $600?",
+  "en": "Could I buy myself a $600 phone?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": {
+    "es": [
+     "$530.01",
+     "$600.00"
+    ],
+    "en": [
+     "$69.99"
+    ]
+   },
+   "sustancia": "El condicional: en español lo camina la capacidad contra la queda; en inglés lo juzga el delegado — los dos dicen no."
+  }
+ },
+ {
+  "id": "SP-11",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Me da para $100 en zapatos?",
+  "en": "Is $100 for shoes within my means?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": {
+    "es": [
+     "$530.01"
+    ],
+    "en": [
+     "$430.01"
+    ]
+   },
+   "sustancia": "El «me da para», la forma de la capacidad en español; su gemela inglesa entra por «within my means»."
+  }
+ },
+ {
+  "id": "SP-12",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Me alcanza para $50?",
+  "en": "Can I afford $50?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$480.01"
+   ],
+   "sustancia": "El chequeo sin cosa: el monto solo basta."
+  }
+ },
+ {
+  "id": "SP-13",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Puedo despilfarrar $100 en zapatos?",
+  "en": "Can I blow $100 on shoes?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$430.01"
+   ],
+   "sustancia": "El verbo coloquial del gasto: despilfarrar y «blow» también son el chequeo."
+  }
+ },
+ {
+  "id": "SP-14",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Tengo el efectivo para unos zapatos de $100?",
+  "en": "Do I have the cash for $100 shoes?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$430.01"
+   ],
+   "sustancia": "El monto detrás de la cosa («zapatos de $100», «$100 shoes») con el marco del efectivo en la mano."
+  }
+ },
+ {
+  "id": "SP-15",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Me alcanza para el súper?",
+  "en": "Can I afford the groceries?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "La cosa nombrada sin monto: el chequeo pide el monto con la queda en la mano — no lo inventa desde lo ya gastado."
+  }
+ },
+ {
+  "id": "SP-16",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Puedo gastar C$500 en zapatos?",
+  "en": "Can I spend C$500 on shoes?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$516.36"
+   ],
+   "sustancia": "El chequeo en córdobas: C$500 a la tasa de la Mesa (36.6243) son $13.65; quedan $516.36."
+  }
+ },
+ {
+  "id": "SP-17",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿No me alcanza para $100?",
+  "en": "Can't I afford $100?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$430.01"
+   ],
+   "sustancia": "La bisagra del «no»: la pregunta negada recibe el veredicto llano — sí alcanza, sobran $430.01 (en inglés la capacidad camina la misma forma)."
+  }
+ },
+ {
+  "id": "SP-18",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Cuál es la viabilidad de un gasto de $100?",
+  "en": "What's the viability of a $100 spend?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$430.01"
+   ],
+   "sustancia": "El sustantivo técnico: «viabilidad» y «viability» también nombran el chequeo."
+  }
+ },
+ {
+  "id": "SP-19",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Puedo gastar $100 con la tarjeta?",
+  "en": "Can I spend $100 on the card?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$430.01"
+   ],
+   "sustancia": "El medio nombrado sin tarjeta concreta: el chequeo es contra el mes, no contra la tarjeta."
+  }
+ },
+ {
+  "id": "SP-20",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Puedo gaztar $100 en zapatos?",
+  "en": "Can I spend $100 on shoes?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$430.01"
+   ],
+   "sustancia": "La errata del verbo («gaztar»): la reparación la cura y el chequeo corre igual."
+  }
+ },
+ {
+  "id": "SP-21",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Cuánto tengo libre?",
+  "en": "How much do I have free?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "total",
+   "cifras": [
+    "$49.99"
+   ],
+   "sustancia": "La frontera del registro: sin tocar lo apartado es free (total) — la resta da −$49.99 por la cuota de la semana."
+  }
+ },
+ {
+  "id": "SP-22",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Cuánto me queda del mes?",
+  "en": "How much do I have left this month?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "total",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "La queda a secas es left (total), no el chequeo."
+  }
+ },
+ {
+  "id": "SP-23",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Cuánto me queda en ahorros?",
+  "en": "How much do I have left in savings?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [
+    "$300.00"
+   ],
+   "sustancia": "Las palabras de ahorro pesan más: la queda EN ahorros es de ahorros ($300.00 guardados)."
+  }
+ },
+ {
+  "id": "SP-24",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "Si gasto $100 en zapatos, ¿cuánto me queda?",
+  "en": "If I spend $100 on shoes, how much do I have left?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "hipotetico",
+   "cifras": [
+    "$430.01",
+    "$530.01"
+   ],
+   "sustancia": "El «si» con su pregunta de queda es el hipotético, no el chequeo."
+  }
+ },
+ {
+  "id": "SP-25",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Cuánto me queda para gustos?",
+  "en": "How much do I have left for treats?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "gustos",
+   "cifras": [
+    "$49.99"
+   ],
+   "sustancia": "Lo libre para gustos es de gustos: hoy la resta da −$49.99."
+  }
+ },
+ {
+  "id": "SP-26",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Me alcanza para pagar el Internet?",
+  "en": "Can I afford to pay the Internet bill?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "promedio",
+   "cifras": [
+    "$49.99",
+    "$480.02"
+   ],
+   "sustancia": "La cuota nombrada sin monto: la verificación la lee del libro ($49.99, vence el 28) y pagándola quedan $480.02."
+  }
+ },
+ {
+  "id": "SP-27",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Cómo voy?",
+  "en": "How am I doing?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "sintesis",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "El estado general sin objeto es síntesis (el «how» del delegado): ninguna pregunta con objeto cae aquí."
+  }
+ },
+ {
+  "id": "SP-28",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Puedo gastar en zapatos?",
+  "en": "Can I spend on shoes?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "spend",
+   "cifras": [],
+   "sustancia": "Sin monto no se adivina: el chequeo pide el monto (la silencio escrita del registro).",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "SP-29",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Puedo gastar $100 en zapatos el mes que viene?",
+  "en": "Can I spend $100 on shoes next month?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "spend",
+   "cifras": [],
+   "sustancia": "El chequeo es de este mes: con el horizonte en el mes que viene no se contesta con la queda de este sin nombrar el cambio.",
+   "razon": "falta-dato"
+  }
+ },
+ {
+  "id": "SP-30",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Puede gastar $100 mi hermano?",
+  "en": "Can my brother spend $100?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "spend",
+   "cifras": [],
+   "sustancia": "El chequeo es sobre el libro de quien pregunta: el gasto de un tercero no se juzga aquí.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "SP-31",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Debo gastar $100 en zapatos?",
+  "en": "Should I spend $100 on shoes?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "spend",
+   "cifras": [],
+   "sustancia": "La forma normativa («¿debo?», «should I?») pide un consejo, no el chequeo: el motor calla — queda como la pregunta abierta de la familia en el acta.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "SP-32",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Puedo gastar?",
+  "en": "Can I spend?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "spend",
+   "cifras": [],
+   "sustancia": "El chequeo desnudo, sin monto ni cosa: se pide el monto.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "SP-33",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Puedo seguir gastando?",
+  "en": "Can I keep spending?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "spend",
+   "cifras": [],
+   "sustancia": "Sin monto ni cosa no hay chequeo que correr.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "SP-34",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Puedo gastar $0 en zapatos?",
+  "en": "Can I spend $0 on shoes?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "spend",
+   "cifras": [],
+   "sustancia": "Un gasto de cero no es un gasto: se pide un monto de verdad.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "SP-35",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿Pude gastar $100 en zapatos?",
+  "en": "Could I have spent $100 on shoes?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "spend",
+   "cifras": [],
+   "sustancia": "El chequeo mira hacia adelante: el gasto ya hecho, en pasado, es de la historia del libro, no de esta vara.",
+   "razon": "otra-familia"
+  }
+ }
+]

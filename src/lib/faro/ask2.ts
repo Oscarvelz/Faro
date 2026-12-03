@@ -9444,6 +9444,15 @@ function verificacionAnswer(c: Ctx, folded: string, raw: string): BankResult | n
         : {}),
     };
   }
+  /* REGLA DE 50 DE SPEND (2026-12-03): la verificación es la vara
+   * de HOY — su espécimen trae el «hoy» o ningún objeto. Cuando la
+   * frase nombra la cosa que se compra («…en zapatos», «…on
+   * shoes») y no trae el hoy, la pregunta es el chequeo del mes
+   * entero, la familia spend del delegado: «¿tengo para gastar
+   * $100 en zapatos?» recibía la vara del ritmo de hoy como si
+   * esa fuera la pregunta. La verificación cede esa forma; la
+   * suya («¿tengo $20 para gastar hoy?») queda intacta. */
+  if (/(en|on) (un |una |el |la |los |las |the |a |an )?[a-záéíóúñ]{3,}/.test(folded) && !/(hoy|today)/.test(folded) && /(para gastar|to spend)/.test(folded)) return null;
   if (!/(para gastar|para hoy|gastar.{0,24}hoy|hoy.{0,24}gastar|to spend|spend.{0,24}today)/.test(folded)) return null;
   if (amounts.length !== 1) return null;
   const a = amounts[0];

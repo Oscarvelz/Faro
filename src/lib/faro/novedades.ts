@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.557",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "El chequeo de un gasto, en todas sus formas", en: "The spend check, in all its forms" },
+    points: {
+      es: [
+        "El Asesor ahora oye el chequeo como lo preguntas: «¿puedo comprar…?», «¿tengo para gastar…?», «¿es viable un gasto de…?» — y hasta con la errata en el verbo — y contesta contra la queda de tu mes.",
+        "Si nombras la cosa sin decir «hoy» («¿tengo para gastar $100 en zapatos?»), juzga el mes entero; la vara del ritmo de hoy queda para cuando preguntas por hoy.",
+        "Y si pones el gasto en el mes que viene, ya no te contesta con la queda de este mes: ese chequeo pide otro mes y se queda en silencio honesto.",
+      ],
+      en: [
+        "The Advisor now hears the check however you ask it: \"can I buy…?\", \"do I have enough to spend…?\", \"is a $100 spend viable?\" — even with a typo in the verb — and answers against your month's left.",
+        "Name the thing without saying \"today\" (\"do I have enough to spend $100 on shoes?\") and it judges the whole month; the today's-pace yardstick stays for when you ask about today.",
+        "And if you place the spend next month, it no longer answers with this month's left: that check belongs to another month, and it stays honestly silent.",
+      ],
+    },
+  },
+  {
     version: "1.3.556",
     date: "2026-12-03",
     level: "grande",

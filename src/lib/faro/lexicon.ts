@@ -124,13 +124,25 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
   {
     intent: "spend",
     patterns: [
-      /puedo (gastar|comprar|pagar|darme|permitirme)/,
+      /puedo (gastar|comprar|compra|pagar|darme|permitirme|despilfarrar)/,
+      /tengo para (gastar|comprar|compra|pagar)/,
+      /(tengo|hay) (el )?(efectivo|dinero) para/,
       /me alcanza/,
       /me da para/,
       /puedo (con|gastarme)/,
-      /can i (spend|buy|afford|pay|get)/,
+      /can i (spend|buy|afford|pay|get|blow|swing)/,
+      /could i (spend|buy|afford|pay|get)/,
       /\bafford\b/,
       /should i buy/,
+      /do i have enough to (spend|buy|pay)/,
+      /do i have (the )?(cash|money) (for|to)/,
+      /(within|beyond) my means/,
+      // REGLA DE 50 DE SPEND (2026-12-03): la forma técnica del
+      // chequeo — «¿es viable un gasto de $100?», «is a $100 spend
+      // viable?» — no casaba con ninguna forma y moría en silencio,
+      // cuando el veredicto técnico del delegado ya existía.
+      /(viable|viabilidad|viability|feasible|factible).{0,40}(gasto|compra|dinero|spend|purchase|money|\$|\d)/,
+      /(gasto|compra|spend|purchase).{0,30}(viable|feasible|factible)/,
     ],
   },
   {
@@ -154,6 +166,10 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
 const TECHNICAL_MARKS = [
   "saldo disponible", "flujo", "liquidez", "proyeccion", "presupuesto mensual",
   "available balance", "cash flow", "liquidity", "projection", "monthly budget",
+  // REGLA DE 50 DE SPEND (2026-12-03): quien pregunta si un gasto
+  // «es viable» habla el registro técnico, y el veredicto del
+  // delegado para ese registro ya existe («Viable: el cierre…»).
+  "viable", "feasible", "factible",
 ];
 const COLLOQUIAL_MARKS = [
   "me sobra", "sobra", "alcanza", "feria", "lana", "plata", "billete", "cuanto hay pa",
@@ -179,6 +195,13 @@ export function parseQuestion(raw: string, ctx: ParseCtx): ParsedQuestion | null
     if (fam.patterns.some((p) => p.test(folded))) { intent = fam.intent; break; }
   }
   if (!intent) return null;
+  // REGLA DE 50 DE SPEND (2026-12-03): el chequeo es de ESTE mes
+  // — su queda es la del mes en curso. Con el horizonte puesto en
+  // el mes que viene, el delegado contestaba con la queda de este
+  // mes sin nombrar el cambio de mes: una cifra verdadera de otro
+  // mes. La forma con horizonte futuro no es el chequeo: no se
+  // clasifica y la cascada sigue (a su silencio honesto).
+  if (intent === "spend" && /(mes que viene|proximo mes|mes siguiente|next month)/.test(folded)) return null;
   let amountMinor: number | null = null;
   let currency: Currency | null = null;
   let concept = "";
