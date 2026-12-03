@@ -1273,6 +1273,26 @@ function seguroAnswer(c: Ctx, folded: string): BankResult | null {
   // historia, no del plan. Esta familia lee el plan y dice la ley;
   // la suma de un período cede entera.
   if (/(cuanto (he pagado|pague|llevo pagado)|cuanto pague|how much have i paid|how much did i pay)/.test(folded)) return null;
+  // REGLA DE 50 DE SEGURO (2026-12-03): lo que esta familia
+  // no responde con el plan, medido en su banco:
+  // — el «cómo cancelo» es un cómo de la app (el Manual),
+  //   no un dato del plan; el resumen de la pieza no es su
+  //   respuesta.
+  if (/(como (cancelo|cancela|doy de baja|lo cancelo)|how (do|can) i cancel|how to cancel|cancelar mi seguro|cancel my)/.test(folded)) return null;
+  // — la prima del año que viene no vive en el plan: el
+  //   plan trae la prima de hoy y la del futuro la mueve
+  //   la aseguradora; responder con la de hoy disfraza.
+  if (/(ano que viene|proximo ano|ano siguiente|el otro ano|next year|coming year)/.test(folded)) return null;
+  // — si la prima SUBIÓ es una comparación sobre las
+  //   líneas (historia), no la lectura del plan.
+  if (/(la prima|the premium|mi seguro|my (life )?insurance)[^?]{0,30}(subio|subieron|aumento|bajo|bajaron|cambio|went up|gone up|go up|increase|increased|raised|changed|drop|dropped)/.test(folded)
+    || /(subio|aumento) (la|mi) prima|(did|has) (the|my) premium (go|gone|went|change)/.test(folded)) return null;
+  // — la póliza de OTRA persona nombrada no es la mía:
+  //   «el seguro de vida de mi hermano» recibía mi prima
+  //   en español (falta lo declara en inglés; su pasada
+  //   lo recibe en los dos idiomas con esta cesión).
+  if (/(seguro|insurance)[^?]{0,20}de (mi|my) (hermano|hermana|madre|padre|esposo|esposa|marido|hijo|hija|amigo|amiga)\b/.test(folded)
+    || /(my )?(brother|sister|mother|father|husband|wife|son|daughter|friend)('s|s)? (life )?insurance/.test(folded)) return null;
   // El libro nace con la pieza de fábrica SIN configurar; si hay
   // más de una pieza, manda la que trae el plan escrito.
   const insPieces = c.state.structure.catalog.filter((i) => i.kind === "ins");
@@ -1300,8 +1320,20 @@ function seguroAnswer(c: Ctx, folded: string): BankResult | null {
     : null;
   const premTxt = premAmt !== null ? c.money(premAmt) : null;
   const stock = savingsStock(c.state, c.key);
+  /* LA COBERTURA: vive como TEXTO en la nota de la pieza,
+   * jamás como cifra — preguntarla no recibe la prima. */
+  if (/(cobertura|coverage|cuanto cubre|que cubre|how much coverage|what (does|is) (the|my) cover|what does it cover)/.test(folded)) {
+    const nota = (plan?.note ?? "").trim();
+    return {
+      kind: "answer", family: "seguro",
+      verdict: nota
+        ? L(c.lang, `La cobertura de tu seguro de vida vive como texto en la nota de la pieza, tal como la escribiste: «${nota}». No es una cifra de tu libro ni suma en ningún total — la prima de ${premTxt ?? ""} es otra cosa: lo que pagas por esa protección.`, `Your life insurance coverage lives as text in the piece's note, just as you wrote it: "${nota}". It isn't a figure in your book and adds into no total — the ${premTxt ?? ""} premium is something else: what you pay for that protection.`)
+        : L(c.lang, `La pieza de tu seguro de vida no trae la cobertura escrita: la cobertura vive como texto en la nota de la pieza, no como una cifra de tu libro, y esa nota está vacía. Lo que el plan sí trae es la prima${premTxt ? ` de ${premTxt} al mes` : ""} — lo que pagas por la protección, no lo que la póliza cubre.`, `Your life insurance piece doesn't carry the coverage written: coverage lives as text in the piece's note, not as a figure in your book, and that note is empty. What the plan does carry is the premium${premTxt ? ` of ${premTxt} a month` : ""} — what you pay for the protection, not what the policy covers.`),
+      pieces: [], note: null, source: ["libros.lineas"], lines: premLines.length,
+    };
+  }
   /* LA LEY: no es cuenta ni ahorro, y no guarda saldo. */
-  if (/(cuenta como|cuenta en|es (un )?ahorro|counts? as|is (it |this )?(a )?saving|cuanto tengo en|cuanto hay en|how much do i have in|how much is in|cuanto vale mi seguro|saldo de mi seguro)/.test(folded)) {
+  if (/(cuenta como|cuenta en|es (un )?ahorro|counts? as|is (it |this )?(a )?saving|cuanto tengo en|cuanto hay en|how much do i have in|how much is in|cuanto vale mi seguro|saldo de mi seguro|what is (my|the|this)[^?]{0,24}worth|what'?s my (life insurance|policy) worth|dentro de mis ahorros|parte de mis ahorros|incluido en mis ahorros|part of my savings|in my savings|inside my savings|llevo[^?]{0,16}en la poliza|en la poliza|in the policy|into my (life insurance|policy)|valor en efectivo|cash (value|vale)|valor de rescate|surrender (value|vale))/.test(folded)) {
     return {
       kind: "answer", family: "seguro",
       verdict: L(c.lang, `Tu seguro de vida no es una cuenta ni un ahorro: la póliza no guarda saldo — es protección, no dinero apartado. Lo que tu libro sí trae es la prima${premTxt ? ` de ${premTxt} al mes` : ""}${cobroTxt ? `, cobrada ${cobroTxt}` : ""}${srcName ? ` de tu cuenta ${srcName}` : ""}. Por eso el seguro no suma en tus ahorros (${c.money(stock.total)}) ni en ningún total: lo que sale es la prima, y lo que la póliza vale es su cobertura, que vive en la nota de la pieza, no en una cifra de tu libro.`, `Your life insurance is not an account or savings: the policy holds no balance — it's protection, not money set aside. What your book does carry is the premium${premTxt ? ` of ${premTxt} a month` : ""}${cobroTxt ? `, charged ${cobroTxt}` : ""}${srcName ? ` from your ${srcName} account` : ""}. That's why the insurance doesn't add into your savings (${c.money(stock.total)}) or into any total: what goes out is the premium, and what the policy is worth is its coverage, which lives in the piece's note, not in a figure in your book.`),
@@ -1311,7 +1343,7 @@ function seguroAnswer(c: Ctx, folded: string): BankResult | null {
     };
   }
   /* ¿CUÁNDO SE COBRA? */
-  if (/(cuando se cobra|cuando (es el )?cobro|cuando me cobran|cuando cobran|cuando se paga la prima|when is it charged|when does it charge|when do they charge|when is the premium)/.test(folded)) {
+  if (/(cuando se cobra|cuando (es el )?cobro|cuando me cobran|cuando cobran|cuando se paga la prima|cada cuanto|proximo cobro|siguiente cobro|cuando cae (el|la|mi)? ?(cobro|prima|seguro)|when is it charged|when does it charge|when do they charge|when is the premium|when\b[^?]{0,28}\bcharged\b|when is the next|when'?s the next|how often)/.test(folded)) {
     return {
       kind: "answer", family: "seguro",
       verdict: cobroTxt
@@ -1322,7 +1354,7 @@ function seguroAnswer(c: Ctx, folded: string): BankResult | null {
     };
   }
   /* ¿DE QUÉ CUENTA SALE? */
-  if (/(de que cuenta|de donde (sale|se cobra|sale el cobro)|which account|what account|where does it come from)/.test(folded)) {
+  if (/(de que cuenta|que cuenta|de donde (sale|se cobra|sale el cobro)|which account|what account|where does it come from|cuenta[^?]{0,20}(paga|cobra) mi seguro|de que cueta|cueta (sale|se cobra))/.test(folded)) {
     return {
       kind: "answer", family: "seguro",
       verdict: srcName
@@ -1333,7 +1365,7 @@ function seguroAnswer(c: Ctx, folded: string): BankResult | null {
     };
   }
   /* LOS BENEFICIARIOS. */
-  if (/(beneficiario|beneficiarios|beneficiary|beneficiaries|quien (es|queda|recibe|se queda)|who (is|gets|receives))/.test(folded)) {
+  if (/(beneficiario|beneficiarios|beneficiary|beneficiaries|quien (es|queda|recibe|receive|se queda)|who (is|gets|receives))/.test(folded)) {
     const bens = piece?.bens ?? [];
     return {
       kind: "answer", family: "seguro",
@@ -1353,8 +1385,17 @@ function seguroAnswer(c: Ctx, folded: string): BankResult | null {
       pieces: [], note: null, source: ["libros.lineas"], lines: 0,
     };
   }
+  /* ¿ES UN GASTO FIJO? — la ley lo dice en una línea. */
+  if (/(es (un )?gasto fijo|es un gasto|is (it|this|life insurance) a fixed expense|is it a fixed)/.test(folded)) {
+    return {
+      kind: "answer", family: "seguro",
+      verdict: L(c.lang, `Sí: la prima de tu seguro de vida es un gasto fijo de tu libro${premTxt ? ` — ${premTxt} al mes` : ""}${cobroTxt ? `, cobrada ${cobroTxt}` : ""}. Lo fijo es la prima; la póliza en sí no es un saldo ni un ahorro.`, `Yes: your life insurance premium is a fixed expense in your book${premTxt ? ` — ${premTxt} a month` : ""}${cobroTxt ? `, charged ${cobroTxt}` : ""}. What's fixed is the premium; the policy itself is no balance and no savings.`),
+      pieces: [...(premAmt !== null ? [{ label: L(c.lang, "La prima al mes", "The monthly premium"), minor: premAmt }] : [])],
+      note: null, source: ["libros.lineas"], lines: premLines.length,
+    };
+  }
   /* LA PRIMA: cuánto pago. */
-  if (/(cuanto pago|cuanto es|cuanto cuesta|cuanto sale|la prima|cuanto cobran|how much do i pay|how much is|the premium|what do i pay|how much does it cost)/.test(folded)) {
+  if (/(cuanto pago|cuanto es|cuanto cuesta|cuanto sale|la prima|cuanto cobran|cuanto me (descuentan|quitan|retienen)|how much do i pay|how much is|the premium|what do i pay|how much does it cost|how much does[^?]{0,30}cost)/.test(folded)) {
     return {
       kind: "answer", family: "seguro",
       verdict: premTxt
@@ -1364,7 +1405,14 @@ function seguroAnswer(c: Ctx, folded: string): BankResult | null {
       note: null, source: ["libros.lineas"], lines: premLines.length,
     };
   }
-  /* LA FORMA DESNUDA: «¿tengo seguro de vida?» — el resumen de la pieza. */
+  /* LA FORMA DESNUDA: «¿tengo seguro de vida?» — el resumen
+   * de la pieza. REGLA DE 50 DE SEGURO (2026-12-03): el
+   * resumen SOLO responde la forma de existencia; como
+   * cajón de sastre robaba las preguntas de las vecinas
+   * (el ya-pagué, el vence, el último cobro, el conteo de
+   * primas) con un resumen que no era su respuesta. Lo que
+   * no casa con ninguna rama ni con la existencia CEDE. */
+  if (!/(tengo|hay|contrate|contratado|do i have|have i got|i have|existe|tendra|tendria)/.test(folded)) return null;
   return {
     kind: "answer", family: "seguro",
     verdict: piece
@@ -16715,7 +16763,15 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
      * («how much do my subscriptions cost me a year?») es la
      * serie del libro, no un precio de mercado. */
     && !/(this|that|este|ese|esta|esa)\b.{0,16}\b(charge|cargo)\b/.test(folded)
-    && !/((cost|costs|cuesta|cuestan) me\b|(my|mis|mi) (subscriptions?|suscripciones|membership|membresia|internet|rent|alquiler|seguro|insurance|plan|planes)\b)/.test(folded)) {
+    && !/((cost|costs|cuesta|cuestan) me\b|(my|mis|mi) (subscriptions?|suscripciones|membership|membresia|internet|rent|alquiler|seguro|insurance|plan|planes)\b)/.test(folded)
+    /* REGLA DE 50 DE SEGURO (2026-12-03): el seguro de vida
+     * NOMBRADO COMO MÍO tampoco es precio de la calle — su
+     * precio SÍ vive en el libro (la prima de la pieza), y
+     * el veto de arriba no lo alcanzaba porque «my» no va
+     * pegado a «insurance» («my LIFE insurance»). El genérico
+     * sin posesivo («¿cuánto cuesta un seguro de vida?»)
+     * sigue siendo de la calle y esta familia lo declara. */
+    && !/(mi|mis|my)\b[^?]{0,20}(seguro de vida|life insurance)/.test(folded)) {
     return {
       kind: "answer", family: "falta",
       verdict: L(c.lang, "Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni de las tiendas. Si lo compras y lo anotas, ese precio sí queda guardado.", "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."),
@@ -18217,7 +18273,20 @@ function answerSingle(
   // estado — «How many times did I pay…?» trae «did I pay» dentro y
   // esta puerta se lo robaba. El conteo es de frecuencia y se juzga
   // en su paso. (La guarda de «parecido» es de canon y se queda.)
-  if (!/(parecid|similar|something like|like this|algo asi)/.test(folded) && /(ya pague|ya page|ya salio|ya se (mando|envio)|did i (already )?pay|have i paid|has .* been sent)/.test(folded) && !/(how many times|cuantas veces)/.test(folded)) return yaPagueAnswer(c, folded);
+  if (!/(parecid|similar|something like|like this|algo asi)/.test(folded) && /(ya pague|ya page|ya salio|ya se (mando|envio)|did i (already )?pay|have i paid|has .* been sent)/.test(folded) && !/(how many times|cuantas veces)/.test(folded)
+    /* REGLA DE 50 DE SEGURO (2026-12-03): la pregunta de
+     * SUMA de un período (historia), no el estado de un
+     * pago — «how much have I paid for life insurance this
+     * year?» recibía el «sí, está pagado» de esta puerta
+     * con la prima del mes por toda respuesta. La suma se
+     * reconoce por su marco: el conteo («cuántas») cede
+     * siempre, y el «cuánto» cede cuando trae período
+     * (un mes nombrado, el año, desde, hasta). El «how
+     * much did I pay in rent?» desnudo, sin período, sigue
+     * siendo de esta puerta por el fallo de la ola P5: es
+     * la costura que encuentra la línea pagada del mes. */
+    && !/(how many|cuantas|cuantos)/.test(folded)
+    && !((/cuanto|how much/.test(folded) && /(this year|last year|this month|este ano|ano pasado|este mes|since|desde|up to|hasta|in (january|february|march|april|may|june|july|august|september|october|november|december)|en (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre))/.test(folded)))) return yaPagueAnswer(c, folded);
   // 4 · CUENTA-ORIGEN (¿de qué cuenta…? con monto).
   // OLA 28 (Familia 2, E28-2): el superlativo no es cuenta-origen —
   // «Which account do I owe the most on?» casaba con «which account»

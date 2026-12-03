@@ -201,6 +201,24 @@ import type { LedgerState, Line } from "./types.ts";
  * («en agosto») la devolvió a su silencio — meta queda
  * exacta, y la parada es parte de la pieza asentada.
  *
+ * LA ENMIENDA DE SEGURO (Regla de 50, 2026-12-03): la foto
+ * se movió a bien 1.084 · mal 201 · sin 597, y la vecina
+ * historia a 90 · 28 · 77. Se movieron QUINCE frases, las
+ * quince de la misma forma y la misma pieza: sumas de un
+ * período en inglés («how much did I pay for my lot at the
+ * entrance in April?», «how much have I paid on my house
+ * up to September?»…) que el ya-pagué robaba con su estado
+ * de pago del mes; el asiento del ya-pagué ahora cede ante
+ * «cuánto / how much / how many» y las quince llegan a
+ * historia — trece al bien y dos al silencio, ninguna cae
+ * nueva, ningún silencio se mueve. Probado contra el clon
+ * del motor en reposo (la 564 con solo las piezas de
+ * seguro revertidas), que reproduce la foto anterior
+ * exacta y cuya lista de caídas difiere de la nueva solo
+ * en esas quince. La misma pieza movió el banco de
+ * contraste dos frases (la suma del seguro y la del
+ * crédito, en inglés) de mal a bien.
+ *
  * LO QUE ESTA CERCA ES: material de diseño, como los bancos 1
  * y 2 — vigila regresiones; la generalización la mide el examen
  * de decisión ciego, una sola corrida. */
@@ -290,7 +308,7 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
     assert.equal(total.bien + total.mal + total.sin, 1882);
   });
   it("el total queda donde la adjudicación lo dejó: bien 1.038 · mal 234 · sin 610", () => {
-    assert.deepEqual(total, { bien: 1071, mal: 216, sin: 595 });
+    assert.deepEqual(total, { bien: 1084, mal: 201, sin: 597 });
   });
   it("meta verdadera: bien 433 · mal 71 · sin 242 de 746", () => {
     assert.deepEqual(suma(["meta"], "verdadera"), { bien: 449, mal: 64, sin: 233 });
@@ -303,6 +321,6 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
     assert.deepEqual(porLado.get("factibilidad · vecina"), { bien: 70, mal: 22, sin: 106 });
     assert.deepEqual(porLado.get("proyeccion · vecina"), { bien: 108, mal: 27, sin: 43 });
     assert.deepEqual(porLado.get("respaldo · vecina"), { bien: 83, mal: 33, sin: 60 });
-    assert.deepEqual(porLado.get("historia · vecina"), { bien: 77, mal: 43, sin: 75 });
+    assert.deepEqual(porLado.get("historia · vecina"), { bien: 90, mal: 28, sin: 77 });
   });
 });

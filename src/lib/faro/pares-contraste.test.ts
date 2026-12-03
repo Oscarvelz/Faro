@@ -132,7 +132,13 @@ function contar(book: LedgerState, PARES: Par[]) {
 describe("pares de contraste · el banco de diseño, contado entero", () => {
   const { porLado, total } = contar(libroPares(), PARES);
   it("el total queda donde la adjudicación lo dejó: bien 160 · mal 10 · sin 22 de 192", () => {
-    assert.deepEqual(total, { bien: 162, mal: 10, sin: 20 });
+    // LA ENMIENDA DE SEGURO (Regla de 50, 2026-12-03): el
+    // asiento del ya-pagué cede ante «cuánto / how much» y
+    // las dos sumas en inglés del lado vecino de
+    // falta/historia («How much have I paid for life
+    // insurance this year?», «…in credit this year?») pasan
+    // de mal a bien: total 164 · 8 · 20, vecina 75 · 6 · 15.
+    assert.deepEqual(total, { bien: 164, mal: 8, sin: 20 });
   });
   it("el lado verdadero por frontera: la bisagra se oye", () => {
     const esperado: Record<string, Cuenta> = {
@@ -153,7 +159,7 @@ describe("pares de contraste · el banco de diseño, contado entero", () => {
       if (!clave.endsWith("vecina")) continue;
       bien += c.bien; mal += c.mal; sin += c.sin;
     }
-    assert.deepEqual({ bien, mal, sin }, { bien: 73, mal: 8, sin: 15 });
+    assert.deepEqual({ bien, mal, sin }, { bien: 75, mal: 6, sin: 15 });
   });
 });
 /* LA SÉPTIMA FRONTERA · RESPALDO CONTRA AHORROS (fallo de Oscar,

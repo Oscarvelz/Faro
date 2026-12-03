@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.565",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "El seguro de vida, leído de su pieza", en: "Life insurance, read from its piece" },
+    points: {
+      es: [
+        "Pregunta por tu seguro de vida y el Asesor lo lee de su pieza: cuánto pagas de prima, cuándo se cobra, de qué cuenta sale, quiénes son los beneficiarios y desde cuándo lo tienes — cada dato que la pieza no trae se dice ausente, jamás se adivina.",
+        "La póliza no es un ahorro: no guarda saldo ni suma en tus totales, y preguntar «¿cuánto tengo en mi seguro?» o por su valor en efectivo recibe esa ley con tus cifras, no un saldo inventado.",
+        "La cobertura vive como texto en la nota de la pieza: si la escribiste, se cita; si no, se dice — y nunca se contesta con la prima, que es otra cosa.",
+      ],
+      en: [
+        "Ask about your life insurance and the Advisor reads it from its piece: how much premium you pay, when it's charged, which account it comes from, who the beneficiaries are and since when you've had it — any fact the piece doesn't carry is said to be missing, never guessed.",
+        "The policy is not savings: it holds no balance and adds into no total, and asking “how much do I have in my insurance?” or about its cash value gets that law with your own figures, not an invented balance.",
+        "Coverage lives as text in the piece's note: if you wrote it, it's quoted; if not, that's said — and it's never answered with the premium, which is something else.",
+      ],
+    },
+  },
+  {
     version: "1.3.564",
     date: "2026-12-03",
     level: "grande",
