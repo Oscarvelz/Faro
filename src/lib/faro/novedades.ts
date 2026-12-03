@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.552",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "La prueba del mes, completa: si te alcanza, qué día aprieta y tu punto más bajo", en: "The month proof, complete: whether it reaches, which day squeezes and your lowest point" },
+    points: {
+      es: [
+        "Pregunta «¿me alcanza el mes?» y el Asesor camina tus pagos día a día: te dice si el mes cierra, qué obligación aprieta, qué día y por cuánto — y distingue si el problema es un día o el mes entero.",
+        "También contesta el pago en un día («¿puedo pagar $200 el día 31?»), lo que necesitas para terminar el mes y tu punto más bajo de las próximas 13 semanas, contando solo lo que ya tiene fecha.",
+        "Y entiende las preguntas con el gasto por delante: «Soltar $500 para la estufa en dos pagos, ¿me alcanza sin tocar la renta?» o «¿me alcanza el mes si gasto $100 más en súper?» se caminan con ese gasto incluido.",
+      ],
+      en: [
+        "Ask 'will my money last the month?' and the Advisor walks your payments day by day: it tells you whether the month closes, which obligation squeezes, on which day and by how much — and whether the problem is one day or the whole month.",
+        "It also answers a payment on a given day ('can I pay $200 on the 31st?'), how much you need to finish the month, and your lowest point over the next 13 weeks, counting only what already has a date.",
+        "And it understands questions with the expense up front: 'Letting go of $500 for the stove in two payments, can I afford it without touching the rent?' or 'will my money last the month if I spend $100 more on groceries?' are walked with that expense included.",
+      ],
+    },
+  },
+  {
     version: "1.3.551",
     date: "2026-12-03",
     level: "grande",

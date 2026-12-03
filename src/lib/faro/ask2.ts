@@ -10400,7 +10400,17 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   // La suma de INGRESOS traídos («me regalaron…, me dio…») es de la
   // calculadora; el abono a una deuda nombrada, del simulador.
   if (/(regalaron|me regalo|me dio|me dieron|me pagaron|bono de|aumento de)/.test(folded) && !/(compr|gast|rent|alquil)/.test(folded)) return null;
-  if (/(tarjeta|deuda|prestamo|credito|debt|loan|card)/.test(folded) && /(abono|abonar|pagar|pago|meto|meter|extra|pay)/.test(folded)) return null;
+  /* BANCO DE FACTIBILIDAD (2026-12-03): la cesión leía «crédito»
+   * sin mirar su oficio — «pagar las herramientas a crédito» es
+   * COMPRAR a crédito (una premisa de esta puerta, en su lista de
+   * protección), no abonar a una deuda, y la frase cedía entera al
+   * simulador y moría en otra familia. Las marcas de premisa se
+   * retiran del texto antes de juzgar la cesión: «pagar la tarjeta
+   * de crédito» conserva sus dos palabras y sigue cediendo;
+   * «a crédito / en cuotas / on credit / in installments» son el
+   * modo de la compra, no su objeto. */
+  const foldedSinPremisa = folded.replace(/a credito|en cuotas|a pagos|a plazos|por adelantado|en dos pagos|on credit|in installments|in (two|three|four|\d+) payments/g, " ");
+  if (/(tarjeta|deuda|prestamo|credito|debt|loan|card)/.test(foldedSinPremisa) && /(abono|abonar|pagar|pago|meto|meter|extra|pay)/.test(folded)) return null;
   // El día nombrado también se lee como monto («el 28» → $28): se
   // retira del texto antes de leer las cifras, como hace la prueba.
   const dayM = /(?:el dia|el)\s*(\d{1,2})\b/.exec(folded);
@@ -10427,7 +10437,49 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * zapatos y la gasolina?»), que es la que pide la declaración
    * de esta puerta. */
   const alcanzaFire = /(me alcanza para|alcanza para|can i afford|could i afford)/.test(folded);
-  const proteccion = /(sin faltar|sin que sufra|sin afectar|sin tocar|a credito|en cuotas|a pagos|a plazos|por adelantado|en dos pagos|pagado por partes|pagada por partes|without (hurting|affecting|missing)|on credit|in installments)/.test(folded);
+  const proteccion = /(sin faltar|sin que sufra|sin afectar|sin tocar|a credito|en cuotas|a pagos|a plazos|por adelantado|en dos pagos|pagado por partes|pagada por partes|without (hurting|affecting|missing|touching)|on credit|in installments|in (two|three|four|\d+) payments)/.test(folded);
+  /* BANCO DE FACTIBILIDAD (2026-12-03) · LA DECLARACIÓN PRIMERO:
+   * las dos frases que el pase de la compuesta dejó nombradas —
+   * «Soltar C$ 24,600 para la estufa industrial en dos pagos, ¿me
+   * alcanza sin tocar el salario de la muchacha?» declara el gasto
+   * con su monto y pregunta después, con el «alcanza» desnudo en
+   * su propia cláusula: la voz «alcanza para» nunca se forma y la
+   * puerta no encendía. La forma se reconoce por sus tres piezas:
+   * monto traído, premisa de protección y el alcanza suelto. */
+  const declFirst = hasAmt && proteccion && /(me alcanza|alcanza)\b/.test(folded) && !alcanzaFire;
+  /* EL MES CON GASTO TRAÍDO (banco de factibilidad, 2026-12-03):
+   * «¿me alcanza el mes si gasto $100 más en súper?» — la boca
+   * del mes de la prueba caminaba el mes a secas y la premisa
+   * con su monto caía en silencio dentro de la respuesta: el
+   * veredicto nombraba el conflicto de la cuota sin contar los
+   * $100 preguntados. Con el gasto traído bajo el «si», la
+   * pregunta es de esta puerta, que lo camina (las premisas de
+   * puro ingreso ya cedieron arriba, en la guarda de la ola 58). */
+  const mesSiGasto = (hasAmt && /(me alcanza|alcanza|alcanzo)/.test(folded) && /\bmes\b/.test(folded) && /\bsi\b/.test(folded))
+    || (hasAmt && /(last the month|make it (to|through)|reach the end of the month)/.test(folded) && /\bif i (spend|pay|buy|spent)\b/.test(folded));
+  /* LA VOZ DEL «¿QUÉ TANTO ALCANZA?»: pide LA CIFRA del alcance,
+   * no un juicio sobre un gasto — la respuesta es el paseo del
+   * mes (la queda, lo programado, el cierre), no la petición del
+   * monto. «¿Qué tanto alcanza para pagar las herramientas de
+   * Yader a crédito en mayo sin afectar la cuota del carro?» es
+   * su forma del encargo; su gemela inglesa trae «how much is
+   * there». */
+  /* El gemelo inglés nació ancho y el banco del encargo 4 lo
+   * cazó en su primera corrida: «how much is there» a secas
+   * también pregunta el STOCK apartado («how much is there for
+   * my daughter's graduation party?», «oven money: how much is
+   * there?» — de ahorros) y la proyección con su mes. La forma
+   * de esta puerta trae su marco: pagar, a crédito, en cuotas o
+   * la premisa de protección — sin marco, el «how much is there»
+   * no es de esta familia. */
+  const cuantoAlcanza = /(que tanto alcanza|cuanto me alcanza|cuanto alcanza)/.test(folded)
+    || (/\bhow much is there\b/.test(folded) && /(to pay|for paying|on credit|in installments|without (affecting|touching|hurting|missing))/.test(folded));
+  /* LA COSA NOMBRADA SIN MONTO: «¿me alcanza para el televisor?»
+   * nombra su cosa con artículo o con verbo de pago/compra y pide
+   * el monto que le falta a esta puerta para juzgar — la rama del
+   * filtro solo encendía si la cosa ya vivía en el libro, y la
+   * pregunta caía al need-amount del delegado con otra familia. */
+  const cosaNombrada = /((alcanza para|can i afford|could i afford) )(el|la|los|las|un|una|unos|unas|the|a|an|pagar|comprar|to pay)/.test(folded);
   // OLA 38 · LA CAPACIDAD SOCIAL: la vida también presta, ayuda,
   // invita, regala y cambia — verbos de premisa con monto que el
   // delegado no oye (silencio en la caza del centro) y que se juzgan
@@ -10475,7 +10527,7 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
     // sin «per month / monthly / each month», «Can I afford $100 per
     // month…?» se leía como gasto de una vez y la capacidad lo cedía
     // como forma desnuda, contra su propio guardián.
-    if (/(rent|alquil|mensual|cada mes|al mes|por mes|suscrip|cuota|membres|monthly|per month|each month)/.test(normalizeEs(foldQ(cl)))) recurring += clAmt;
+    if (/(rent|alquil|mensual|cada mes|al mes|por mes|suscrip|cuota|membres|monthly|per month|each month|installments?)/.test(normalizeEs(foldQ(cl)))) recurring += clAmt;
     else oneTime += clAmt;
   }
   const wholeSum = amounts.reduce((a, x) => a + convertMinor(x.minor, x.currency, c.display, c.rateE4), 0);
@@ -10527,7 +10579,15 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   // oye; los especímenes «ola 53» del banco cercan las dos formas
   // y sus guardianes (la premisa compuesta y lo que se repite se
   // quedan en la capacidad).
-  if (hasAmt && amounts.length === 1 && recurring === 0 && !/(podria|podre|could)/.test(folded) && !quedaVoice && !llegaVoice && !totalVoice && !socialVerb && !wordsOnly && (buyVerb || /can i afford/.test(folded))) return null;
+  /* BANCO DE FACTIBILIDAD (2026-12-03): la cesión de la forma
+   * desnuda no eximía la premisa — «Can I afford a $500 TV in
+   * installments?» cedía a la verificación, que juzga contra la
+   * queda cruda y decía SÍ donde la prueba caminada dice NO; la
+   * cesión de la suma (ola 55) ya eximía (alcanzaFire &&
+   * proteccion) y esta no. La forma desnuda sigue siendo de la
+   * verificación; la forma con premisa de protección, de esta
+   * puerta, en los dos idiomas. */
+  if (hasAmt && amounts.length === 1 && recurring === 0 && !/(podria|podre|could)/.test(folded) && !quedaVoice && !llegaVoice && !totalVoice && !socialVerb && !wordsOnly && !(alcanzaFire && proteccion) && (buyVerb || /can i afford/.test(folded))) return null;
   // OLA 55 · LA SUMA PREGUNTADA NO ES UNA PREMISA: «Si envío
   // veinticinco más ciento cuatro más treinta, ¿cuánto serían?»
   // trae «si» y varios montos, y esta puerta la caminaba como
@@ -10543,8 +10603,8 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   // de Oscar, 2026-11-23). El «cuánto sería» NOMBRADO del libro
   // («el gasto total», «en total») sigue siendo de esta familia:
   // totalVoice bloquea la cesión.
-  if (sumAskVoice && !(asumirVerb || (alcanzaFire && proteccion)) && !quedaVoice && !llegaVoice && !maxVoice && !paydayVoice && !socialVerb && !totalVoice) return null;
-  const fire = llegaVoice || totalVoice || quedaMine || maxVoice || paydayVoice || (hasAmt && (asumirVerb || socialVerb || buyMine || costMine || (multiOrRecur && premiseVerb && !plainQuedaAsk) || (alcanzaFire && proteccion))) || (!hasAmt && (asumirVerb || (alcanzaFire && (proteccion || filterOf(c, folded) !== null))));
+  if (sumAskVoice && !(asumirVerb || cuantoAlcanza || (alcanzaFire && proteccion)) && !quedaVoice && !llegaVoice && !maxVoice && !paydayVoice && !socialVerb && !totalVoice) return null;
+  const fire = llegaVoice || totalVoice || quedaMine || maxVoice || paydayVoice || (hasAmt && (asumirVerb || socialVerb || buyMine || costMine || (multiOrRecur && premiseVerb && !plainQuedaAsk) || (alcanzaFire && proteccion) || declFirst || mesSiGasto)) || (!hasAmt && (asumirVerb || cuantoAlcanza || (alcanzaFire && (proteccion || filterOf(c, folded) !== null || cosaNombrada))));
   if (!fire) return null;
 
   const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
@@ -10553,7 +10613,7 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   const src = ["libros.lineas", "cobros.cuotas", "central.queda"];
   const door = reportDoor(c, "central.pagos", "Ver los pagos que se acercan", "See the payments coming up");
 
-  if (!hasAmt && !llegaVoice && !maxVoice && !paydayVoice) {
+  if (!hasAmt && !llegaVoice && !maxVoice && !paydayVoice && !cuantoAlcanza) {
     return {
       kind: "answer", family: "factibilidad",
       verdict: totalVoice
@@ -10688,7 +10748,11 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
     : L(c.lang, `Tu queda de hoy es ${money(start)}; lo programado del mes te deja en ${money(closeSin)}; con ${partsList} el mes cierra en ${closeTxt}${low < close && w2.minOn ? `, y tu punto más bajo es ${money(low)} el ${fmtFecha(c, w2.minOn)}` : ""}.`, `Your left today is ${money(start)}; what's scheduled this month leaves you at ${money(closeSin)}; with ${partsList} the month closes at ${closeTxt}${low < close && w2.minOn ? `, and your low point is ${money(low)} on ${fmtFecha(c, w2.minOn)}` : ""}.`);
 
   let verdict: string;
-  if (totalVoice) {
+  if (cuantoAlcanza && !hasAmt) {
+    // El «¿qué tanto alcanza?» se contesta con el paseo mismo:
+    // la queda de hoy, lo programado y el cierre, sin gasto traído.
+    verdict = L(c.lang, `Esto es lo que alcanza, con lo anotado: `, `Here's what reaches, on what's recorded: `) + walkTxt;
+  } else if (totalVoice) {
     const split = [
       oneTime > 0 ? L(c.lang, `${money(oneTime)} de una vez`, `${money(oneTime)} once`) : null,
       recurring > 0 ? L(c.lang, `${money(recurring)} que se repiten cada mes`, `${money(recurring)} repeating every month`) : null,
@@ -10789,9 +10853,21 @@ function factibilidadAnswer(c: Ctx, folded: string, raw: string): BankResult | n
   // texto antes de leer los montos, o la puerta contaría dos cifras.
   const rawForAmounts = dayM ? raw.replace(new RegExp(`(el\\s+d[ií]a\\s*|el\\s+|on the\\s+|the\\s+)${dayM[1]}(?:st|nd|rd|th)?\\b`, "i"), " ") : raw;
   const amounts = amountsIn(rawForAmounts, c.display);
-  const isDayPay = amounts.length === 1 && /(pagar|pago|pay)\b/.test(folded) && (!!dayM || /\bmanana\b/.test(folded) || /fin de mes/.test(folded));
-  const isMonth = (!isDayPay && /(alcanza|alcanzo)/.test(folded) && /\bmes\b/.test(folded) && !/(pagar|pay)\b/.test(folded))
-    || /(llego a fin de mes|make it (to|through)|last the month|reach the end of the month)/.test(folded);
+  /* BANCO DE FACTIBILIDAD (Regla de 50, 2026-12-03): el mes que
+   * viene no es este mes — la prueba camina el mes en curso y la
+   * forma «¿me alcanza el mes que viene?» recibía el paseo de
+   * octubre como si fuera el de noviembre. El marcador del mes
+   * próximo veta las bocas del mes, del cierre y del pago en su
+   * día (el punto bajo no: su ventana son 13 semanas desde hoy,
+   * declaradas en su propio veredicto). Y el año nombrado sin mes
+   * veta la voz del negativo: «¿voy a terminar el año en
+   * negativo?» recibía el veredicto del mes, con el mes en la
+   * boca — un cambio de ventana en silencio. */
+  const nextMonth = /(mes (que viene|proximo|siguiente)|otro mes|next month)/.test(folded);
+  const yearSpan = /\b(ano|year)\b/.test(folded) && !/\b(mes|month)\b/.test(folded);
+  const isDayPay = amounts.length === 1 && /(pagar|pago|pay)\b/.test(folded) && (!!dayM || /\bmanana\b/.test(folded) || /\btomorrow\b/.test(folded) || /fin de mes/.test(folded)) && !nextMonth;
+  const isMonth = (!isDayPay && /(alcanza|alcanzo)/.test(folded) && /\bmes\b/.test(folded) && !/(pagar|pay)\b/.test(folded) && !nextMonth)
+    || (/(llego a fin de mes|make it (to|through)|last the month|reach the end of the month)/.test(folded) && !nextMonth);
   /* OLA 39 · EL DÍA DEL CERO Y EL CIERRE: tres voces del mismo
    * paseo que la caza del centro cazó en silencio — el signo del
    * cierre («¿voy a terminar el mes en negativo?»), el día del cero
@@ -10803,7 +10879,7 @@ function factibilidadAnswer(c: Ctx, folded: string, raw: string): BankResult | n
   const needVoice = /(cuanto necesito|cuanto me (falta|hace falta)|how much do i need|how much more do i need)/.test(folded)
     && /(terminar|cerrar|llegar|pasar|finish|end|get through)/.test(folded) && /\b(mes|month)\b/.test(folded)
     && !/(ahorrar|juntar|guardar|reunir|save|savings)/.test(folded);
-  const isClose = negVoice || runOutVoice || needVoice;
+  const isClose = (negVoice && !yearSpan) || runOutVoice || (needVoice && !nextMonth);
   if (!isLow && !isDayPay && !isMonth && !isClose) return null;
   const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
   const start = reading.left;
@@ -10882,8 +10958,8 @@ function factibilidadAnswer(c: Ctx, folded: string, raw: string): BankResult | n
     const a = amounts[0];
     const amt = convertMinor(a.minor, a.currency, c.display, c.rateE4);
     let D: string | null = null;
-    if (/pasado manana/.test(folded)) D = addDaysIso(c.today, 2);
-    else if (/\bmanana\b/.test(folded)) D = addDaysIso(c.today, 1);
+    if (/pasado manana/.test(folded) || /day after tomorrow/.test(folded)) D = addDaysIso(c.today, 2);
+    else if (/\bmanana\b/.test(folded) || /\btomorrow\b/.test(folded)) D = addDaysIso(c.today, 1);
     else if (/fin de mes/.test(folded)) D = monthEndIso(c.today);
     else if (dayM) {
       const dnum = Number(dayM[1]);
@@ -10902,7 +10978,11 @@ function factibilidadAnswer(c: Ctx, folded: string, raw: string): BankResult | n
     const w = walkEvents(start, events, D);
     const after = w.end - amt;
     const outSum = -events.filter((e) => e.known && e.delta < 0 && e.on <= D).reduce((a, e) => a + e.delta, 0);
-    const conflictTxt = w.conflict ? L(c.lang, ` Ojo: antes de ese día, el ${fmtFecha(c, w.conflict.ev.on)}, «${w.conflict.ev.name}» ya te deja en ${money(w.conflict.bal)}.`, ` Mind you: before that day, on ${fmtFecha(c, w.conflict.ev.on)}, "${w.conflict.ev.name}" already leaves you at ${money(w.conflict.bal)}.`) : "";
+    /* El «ojo» nombra un conflicto ANTERIOR al día del pago: si la
+     * obligación que rompe cae el MISMO día, el veredicto principal
+     * ya dice el saldo de ese día y el «antes de ese día» se
+     * contradice (banco de factibilidad, 2026-12-03). */
+    const conflictTxt = w.conflict && w.conflict.ev.on < D ? L(c.lang, ` Ojo: antes de ese día, el ${fmtFecha(c, w.conflict.ev.on)}, «${w.conflict.ev.name}» ya te deja en ${money(w.conflict.bal)}.`, ` Mind you: before that day, on ${fmtFecha(c, w.conflict.ev.on)}, "${w.conflict.ev.name}" already leaves you at ${money(w.conflict.bal)}.`) : "";
     /* OLA 32 · EL MENÚ DE VUELTAS de este día: si cabe, el margen
      * (lo máximo que ese día aguanta); si no cabe, las vueltas
      * mínimas RECALCULADAS — pagar menos (la cifra exacta que sí
@@ -11770,7 +11850,7 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
   // período nombrado, «puedo gastar» se lee como hoy (la lectura
   // natural); con período nombrado que no es hoy, esta rama calla.
   // Los gustos quedan fuera: su familia los atiende.
-  if (/(lo mas que puedo gastar|cuanto puedo gastar|puedo gastar hoy|how much can i spend today|how much can i spend|tengo dinero para hoy|dinero para hoy)/.test(folded)
+  if (/(lo mas que puedo gastar|cuanto puedo gastar|puedo gastar hoy|how much can i spend today|how much can i spend|what'?s the most i can spend|most i can spend|tengo dinero para hoy|dinero para hoy)/.test(folded)
     && !/(gustos?|antojos?|caprichos?|treats)/.test(folded)
     && !(!/hoy|today/.test(folded) && /(al mes|este mes|al ano|esta semana|por semana|this month|this week)/.test(folded))) {
     const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
@@ -15685,6 +15765,19 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
    * alquiler?» son historia (mi dinero, ya movido), aunque
    * nombren al mecánico, el precio o el alquiler. */
   const pastOwn = /(pague|me costo|me cobraron|me salio|gaste|compre|did i pay|i paid|i bought|cuanto pague|what did i pay|got paid|charged me|\bcosto\b)/.test(folded);
+  /* BANCO DE FACTIBILIDAD (2026-12-03): la persona nombrada del
+   * propio libro — «¿cuánto tiene Carlos ahorrado en su cuenta?»
+   * caía en ahorros, que contestaba el stock del dueño como si
+   * fuera el de Carlos. Las bocas de la tercera persona pedían un
+   * parentesco o un «don»; el discriminador asentado (el saldo
+   * dentro de la cuenta ajena es falta) no mira el parentesco:
+   * mira al dueño. Si el nombre es una persona del libro (se le
+   * prestó, se le debe, se le manda) y la pregunta trae su cuenta
+   * o su ahorro en posesivo, el dato es suyo y no vive aquí. */
+  const bookPerson = [...peopleOf(c.state, "owed", c.today), ...peopleOf(c.state, "owe", c.today), ...remitPeopleOf(c.state)].some((p) => {
+    const f = foldQ(p.name);
+    return f.length >= 3 && (folded.includes(f) || f.split(/\s+/).some((w) => w.length >= 4 && folded.includes(w)));
+  });
   if (/(patrimonio|valor neto|cuanto valgo|cuanto vale lo mio|net worth|what am i worth)/.test(folded)) {
     const stock = savingsStock(c.state, c.key);
     /* OLA 44 (D1): el patrimonio resta LA deuda única de debts.ts
@@ -15778,7 +15871,10 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
      * medido: la foto volvió exacta (1.021 · 245 · 616) al retirar
      * el verbo y dejar solo la cuenta. */
     || (/(cuenta de mi (mama|papa|hermano|hermana|esposa|esposo|hijo|hija|madre|padre|tio|tia|primo|prima|abuelo|abuela|suegro|suegra|sobrino|sobrina|vecino|vecina|socio|socia|novio|novia|jefe)|my (mom|dad|mother|father|brother|sister|wife|husband|son|daughter|uncle|aunt|cousin|grandpa|grandma|partner|neighbor|boss|nephew|niece)'s account)/.test(folded)
-      && !pastOwn)) {
+      && !pastOwn)
+    /* La persona del libro con su cuenta en posesivo (la cura de
+     * arriba): el nombre no necesita parentesco, necesita dueño. */
+    || (bookPerson && /(su cuenta|su ahorro|ahorrado en su|guardado en su|his account|her account|his savings|her savings|saved in (his|her)|in (his|her) account)/.test(folded) && !pastOwn)) {
     return {
       kind: "answer", family: "falta",
       verdict: L(c.lang, "Eso es dinero de otra persona, y tu libro guarda solo lo tuyo: lo que ganas, lo que gastas, lo que ahorras y lo que te deben a ti. De los demás solo aparece lo que tú les mandas o les prestas.", "That's someone else's money, and your book only holds yours: what you earn, what you spend, what you save and what's owed to you. For other people, only what you send them or lend them shows up."),

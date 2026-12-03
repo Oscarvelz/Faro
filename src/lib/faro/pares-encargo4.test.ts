@@ -80,6 +80,26 @@ import type { LedgerState, Line } from "./types.ts";
  * stock futuro y la llegada al ritmo sin fecha. La cerca se
  * enmienda con la razón escrita, como manda la disciplina.
  *
+ * LA ENMIENDA DE FACTIBILIDAD (Regla de 50, 2026-12-03): la
+ * foto se movió a bien 1.038 · mal 236 · sin 608, y SOLO se
+ * movió la vecina factibilidad (64 → 70 bien, 26 → 22 mal,
+ * 108 → 106 sin). La historia: el pase de la propia familia
+ * cobró las dos frases que la enmienda de compuesta dejó
+ * nombradas — la declaración primero («Soltar $N para X en
+ * dos pagos, ¿me alcanza sin tocar Y?», con su gemela de los
+ * $560 y la de los 640 dólares, tres de este banco) y el
+ * «¿qué tanto alcanza para pagar X a crédito…?» — y dos
+ * formas sin monto con cosa nombrada pasaron del silencio a
+ * la declaración de esta puerta. La voz inglesa del «¿qué
+ * tanto?» («how much is there») nació ancha y robó dos
+ * silencios de ahorros en su primera corrida; se estrechó a
+ * su marco (pagar, a crédito, en cuotas, premisa de
+ * protección) y ahorros volvió EXACTA a su foto (144 · 13 ·
+ * 37), como proyección (107 · 29 · 42), respaldo (68 · 43 ·
+ * 65) e historia (77 · 43 · 75); meta y falta, intactas. La
+ * cerca se enmienda con la razón escrita, como manda la
+ * disciplina.
+ *
  * LO QUE ESTA CERCA ES: material de diseño, como los bancos 1
  * y 2 — vigila regresiones; la generalización la mide el examen
  * de decisión ciego, una sola corrida. */
@@ -168,8 +188,8 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
   it("el banco llega entero: 941 pares, 1.882 frases", () => {
     assert.equal(total.bien + total.mal + total.sin, 1882);
   });
-  it("el total queda donde la adjudicación lo dejó: bien 1.032 · mal 240 · sin 610", () => {
-    assert.deepEqual(total, { bien: 1032, mal: 240, sin: 610 });
+  it("el total queda donde la adjudicación lo dejó: bien 1.038 · mal 236 · sin 608", () => {
+    assert.deepEqual(total, { bien: 1038, mal: 236, sin: 608 });
   });
   it("meta verdadera: bien 433 · mal 71 · sin 242 de 746", () => {
     assert.deepEqual(suma(["meta"], "verdadera"), { bien: 433, mal: 71, sin: 242 });
@@ -179,7 +199,7 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
   });
   it("las vecinas se conservan contra la foto de antes", () => {
     assert.deepEqual(porLado.get("ahorros · vecina"), { bien: 144, mal: 13, sin: 37 });
-    assert.deepEqual(porLado.get("factibilidad · vecina"), { bien: 64, mal: 26, sin: 108 });
+    assert.deepEqual(porLado.get("factibilidad · vecina"), { bien: 70, mal: 22, sin: 106 });
     assert.deepEqual(porLado.get("proyeccion · vecina"), { bien: 107, mal: 29, sin: 42 });
     assert.deepEqual(porLado.get("respaldo · vecina"), { bien: 68, mal: 43, sin: 65 });
     assert.deepEqual(porLado.get("historia · vecina"), { bien: 77, mal: 43, sin: 75 });

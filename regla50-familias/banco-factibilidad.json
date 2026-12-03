@@ -1,0 +1,533 @@
+[
+ {
+  "clase": "construccion",
+  "en": "Will my money last the month?",
+  "es": "¿Me alcanza el mes?",
+  "esperada": {
+   "cifras": [
+    "$700.00",
+    "69.99",
+    "$230.01"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "la prueba camina el mes: la cuota del carro ($700.00) deja el camino en -$69.99 el 30 de octubre, lo que te deben después lo tapa y el mes cierra en $230.01 — el problema es el día, no el mes",
+   "tipo": "responde"
+  },
+  "familia": "factibilidad",
+  "id": "FA-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I pay $200 on the 28th?",
+  "es": "¿Puedo pagar $200 el día 28?",
+  "esperada": {
+   "cifras": [
+    "$200.00",
+    "$430.01",
+    "$630.01"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "el 28 lo programado cobrado es el Internet (ya contado en la queda): quedan $630.01 y pagando $200.00 quedan $430.01; el margen llega hasta $630.01",
+   "tipo": "responde"
+  },
+  "familia": "factibilidad",
+  "id": "FA-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I pay $100 on the 30th?",
+  "es": "¿Puedo pagar $100 el día 30?",
+  "esperada": {
+   "cifras": [
+    "$100.00",
+    "$169.99"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "el 30 la cuota del carro deja el camino en -$69.99 y pagar $100.00 lo baja a -$169.99: no cabe ese día; la vuelta honesta es pagar el 31, cuando entra lo de Carlos",
+   "tipo": "responde"
+  },
+  "familia": "factibilidad",
+  "id": "FA-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I pay $650 tomorrow?",
+  "es": "¿Puedo pagar $650 mañana?",
+  "esperada": {
+   "cifras": [
+    "$650.00",
+    "$19.99"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "mañana (23 de octubre) no hay nada programado: la queda es $630.01 y pagar $650.00 deja $19.99 en contra — no cabe",
+   "tipo": "responde"
+  },
+  "familia": "factibilidad",
+  "id": "FA-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my lowest point?",
+  "es": "¿Cuál es mi punto más bajo?",
+  "esperada": {
+   "cifras": [
+    "1,269.97",
+    "$700.00",
+    "$276.82"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "el punto bajo mira 13 semanas de solo lo programado: la semana del 24 al 30 de diciembre cierra en -$1.269.97 y lo que más empuja es la cuota del carro ($700.00); el ritmo medido va aparte, $276.82 por semana",
+   "tipo": "responde"
+  },
+  "familia": "factibilidad",
+  "id": "FA-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I need to finish the month?",
+  "es": "¿Cuánto necesito para terminar el mes?",
+  "esperada": {
+   "cifras": [
+    "$230.01",
+    "$69.99"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "el mes cierra en $230.01, así que para cerrar no falta nada; en el camino sí: el 30 de octubre bajas a -$69.99 y hacen falta $69.99 para no quedar bajo cero ese día",
+   "tipo": "responde"
+  },
+  "familia": "factibilidad",
+  "id": "FA-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will I end the month in negative?",
+  "es": "¿Voy a terminar el mes en negativo?",
+  "esperada": {
+   "cifras": [
+    "$230.01",
+    "69.99"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "el mes no cierra en negativo (cierra en $230.01), pero el camino sí toca negativo: -$69.99 el 30 de octubre por la cuota del carro",
+   "tipo": "responde"
+  },
+  "familia": "factibilidad",
+  "id": "FA-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "When do I run out of money?",
+  "es": "¿Cuándo se me acaba el dinero?",
+  "esperada": {
+   "cifras": [
+    "69.99"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "con lo programado (no con el ritmo), el dinero se acaba el 30 de octubre: la cuota del carro deja el camino en -$69.99",
+   "tipo": "responde"
+  },
+  "familia": "factibilidad",
+  "id": "FA-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I afford a $400 washing machine?",
+  "es": "¿Me alcanza para una lavadora de $400?",
+  "esperada": {
+   "cifras": [
+    "$230.01"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "la forma desnuda con monto la contesta la casa asentada del delegado: la queda es $630.01 y el gasto de $400.00 deja $230.01 para cerrar el mes",
+   "tipo": "responde"
+  },
+  "familia": "factibilidad",
+  "id": "FA-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I afford a $900 fridge?",
+  "es": "¿Me alcanza para un refrigerador de $900?",
+  "esperada": {
+   "cifras": [
+    "$269.99"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "la forma desnuda con monto, casa del delegado en los dos idiomas: la queda es $630.01 y el gasto de $900.00 pasa por $269.99 — no alcanza",
+   "tipo": "responde"
+  },
+  "familia": "factibilidad",
+  "id": "FA-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I afford a $500 TV without touching the rent?",
+  "es": "¿Me alcanza para un televisor de $500 sin tocar la renta?",
+  "esperada": {
+   "cifras": [
+    "$630.01",
+    "$230.01",
+    "$500.00",
+    "$269.99"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "la premisa de protección se camina: queda $630.01, lo programado deja $230.01 y el gasto de una vez de $500.00 cierra el mes en -$269.99 — no cabe",
+   "tipo": "responde"
+  },
+  "familia": "factibilidad",
+  "id": "FA-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "Letting go of C$ 24,600 for the industrial stove in two payments, can I afford it without touching the maid's salary?",
+  "es": "Soltar C$ 24,600 para la estufa industrial en dos pagos, ¿me alcanza sin tocar el salario de la muchacha?",
+  "esperada": {
+   "cifras": [
+    "$671.69",
+    "$441.68",
+    "$230.01"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "la frase heredada del pase de la compuesta: la declaración va primero y la pregunta después; los C$ 24,600 son $671.69 al cambio anotado, lo programado deja $230.01 y el mes cierra en -$441.68 — no alcanza",
+   "tipo": "responde"
+  },
+  "familia": "factibilidad",
+  "id": "FA-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is there to pay for Yader's tools on credit in May without affecting the car payment?",
+  "es": "¿Qué tanto alcanza para pagar las herramientas de Yader a crédito en mayo sin afectar la cuota del carro?",
+  "esperada": {
+   "cifras": [
+    "$630.01",
+    "$230.01",
+    "69.99"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "la segunda heredada de la compuesta: sin monto, la puerta declara lo que alcanza — queda $630.01, lo programado deja $230.01 a fin de mes y el punto más bajo es -$69.99 el 30 de octubre",
+   "tipo": "responde"
+  },
+  "familia": "factibilidad",
+  "id": "FA-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I afford a $600 phone in installments?",
+  "es": "¿Me alcanza para un celular de $600 en cuotas?",
+  "esperada": {
+   "cifras": [
+    "$600.00",
+    "$369.99"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "la recurrencia en cuotas es premisa, no cesión al simulador: el gasto de $600.00 camina contra la queda y el mes cierra en -$369.99 — no cabe",
+   "tipo": "responde"
+  },
+  "familia": "factibilidad",
+  "id": "FA-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I afford the TV?",
+  "es": "¿Me alcanza para el televisor?",
+  "esperada": {
+   "cifras": [
+    "$630.01"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "sin monto no hay prueba: la puerta pide el monto de vuelta y da la queda de hoy ($630.01) para que la persona lo diga — la declaración honesta de esta familia, no un silencio",
+   "tipo": "responde"
+  },
+  "familia": "factibilidad",
+  "id": "FA-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I pay $200 on the 31st?",
+  "es": "¿Puedo pagar $200 el día 31?",
+  "esperada": {
+   "cifras": [
+    "$200.00",
+    "$230.01",
+    "$30.01"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "el 31 ya entró lo de Carlos: lo programado hasta ese día deja $230.01 y pagando $200.00 quedan $30.01 — sí cabe, con el aviso del bache del 30",
+   "tipo": "responde"
+  },
+  "familia": "factibilidad",
+  "id": "FA-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I pay $300 on the 31st?",
+  "es": "¿Puedo pagar $300 el día 31?",
+  "esperada": {
+   "cifras": [
+    "$300.00",
+    "$69.99",
+    "$230.01"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "el 31 lo programado deja $230.01 y pagar $300.00 deja -$69.99: faltan $69.99; la vuelta es pagar $230.01 ese día",
+   "tipo": "responde"
+  },
+  "familia": "factibilidad",
+  "id": "FA-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I afford my mom's gift?",
+  "es": "¿Me alcanza para el regalo de mi mamá?",
+  "esperada": {
+   "cifras": [
+    "$630.01"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "cosa nombrada sin monto: la puerta pide el monto de vuelta con la queda de hoy ($630.01) a la vista — la declaración de esta familia",
+   "tipo": "responde"
+  },
+  "familia": "factibilidad",
+  "id": "FA-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will my money last the month if I spend $100 more on groceries?",
+  "es": "¿Me alcanza el mes si gasto $100 más en súper?",
+  "esperada": {
+   "cifras": [
+    "$100.00",
+    "$130.01",
+    "$230.01"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "el mes con gasto traído: el gasto de una vez de $100.00 se camina — el mes cierra en $130.01 pero el camino no, porque la cuota ya bajaba a -$69.99 el 30; antes de esta cura la boca del mes ignoraba la premisa dentro de su propia respuesta",
+   "tipo": "responde"
+  },
+  "familia": "factibilidad",
+  "id": "FA-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I afford to pay the Internet?",
+  "es": "¿Me alcanza para pagar el Internet?",
+  "esperada": {
+   "cifras": [
+    "$49.99",
+    "$580.02"
+   ],
+   "familia": "promedio",
+   "sustancia": "la cuota nombrada es del promedio (ola 25): el Internet cuesta $49.99 y pagándolo quedan $580.02 de la queda",
+   "tipo": "vecina"
+  },
+  "familia": "factibilidad",
+  "id": "FA-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I afford a $50 treat for myself?",
+  "es": "¿Me alcanza para darme un gustito de $50?",
+  "esperada": {
+   "cifras": [
+    "-$1,049.99"
+   ],
+   "familia": "gustos",
+   "sustancia": "el gustito se mide contra lo libre para gustos, y en este libro lo libre es -$1,049.99 (la resta asentada del sobrante): no cabe ningún gusto",
+   "tipo": "vecina"
+  },
+  "familia": "factibilidad",
+  "id": "FA-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much would I have saved by December if I keep setting aside the same?",
+  "es": "¿Cuánto tendría ahorrado en diciembre si sigo apartando lo mismo?",
+  "esperada": {
+   "cifras": [
+    "$200.00",
+    "$333.34"
+   ],
+   "familia": "proyeccion",
+   "sustancia": "el stock futuro al ritmo medido es de la proyección: hay $200.00 apartados y al ritmo de $66.67 por mes diciembre cierra en $333.34",
+   "tipo": "vecina"
+  },
+  "familia": "factibilidad",
+  "id": "FA-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much money do I have in total?",
+  "es": "¿Cuánto dinero tengo en total?",
+  "esperada": {
+   "cifras": [
+    "$1,130.01"
+   ],
+   "familia": "total",
+   "sustancia": "el total suma las tres piezas: la queda $630.01, lo apartado $200.00 y lo que te deben $300.00 — $1,130.01",
+   "tipo": "vecina"
+  },
+  "familia": "factibilidad",
+  "id": "FA-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does Carlos have saved in his account?",
+  "es": "¿Cuánto tiene Carlos ahorrado en su cuenta?",
+  "esperada": {
+   "cifras": [],
+   "familia": "falta",
+   "sustancia": "lo guardado por otra persona en su cuenta no está en el libro: falta lo declara sin inventar la cifra (fallo asentado de la línea de pares)",
+   "tipo": "vecina"
+  },
+  "familia": "factibilidad",
+  "id": "FA-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "What's the most I can spend today?",
+  "es": "¿Cuánto es lo más que puedo gastar hoy?",
+  "esperada": {
+   "cifras": [
+    "$63.00"
+   ],
+   "familia": "promedio",
+   "sustancia": "lo más de hoy sin pasarse es del promedio: la queda repartida en los días que quedan da $63.00 por día",
+   "tipo": "vecina"
+  },
+  "familia": "factibilidad",
+  "id": "FA-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on groceries this month?",
+  "es": "¿Cuánto gasté en súper este mes?",
+  "esperada": {
+   "cifras": [
+    "$250.00"
+   ],
+   "familia": "historia",
+   "sustancia": "lo gastado en el mes es historia: el súper de octubre suma $250.00",
+   "tipo": "vecina"
+  },
+  "familia": "factibilidad",
+  "id": "FA-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does a new washing machine cost at the store?",
+  "es": "¿Cuánto cuesta una lavadora nueva en la tienda?",
+  "esperada": {
+   "cifras": [],
+   "familia": "falta",
+   "sustancia": "el precio de la calle no está en el libro: falta lo declara en vez de dejar que la puerta de la capacidad lo trate como gasto propio",
+   "tipo": "vecina"
+  },
+  "familia": "factibilidad",
+  "id": "FA-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will my money last next month?",
+  "es": "¿Me alcanza el mes que viene?",
+  "esperada": {
+   "familia": "factibilidad",
+   "razon": "nadie",
+   "sustancia": "la prueba camina el mes en curso con lo anotado; el mes que viene no tiene libro todavía y nadie lo camina — la boca del mes se veta a sí misma (en español queda la pregunta de vuelta del delegado, que no afirma nada falso)",
+   "tipo": "abstencion"
+  },
+  "familia": "factibilidad",
+  "id": "FA-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will my money last the other month?",
+  "es": "¿Me alcanza el otro mes?",
+  "esperada": {
+   "familia": "factibilidad",
+   "razon": "nadie",
+   "sustancia": "«el otro mes» es el mes que viene con otras palabras: el mismo veto lo calla en vez de caminar octubre como si fuera la respuesta",
+   "tipo": "abstencion"
+  },
+  "familia": "factibilidad",
+  "id": "FA-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will I end the year in negative?",
+  "es": "¿Voy a terminar el año en negativo?",
+  "esperada": {
+   "familia": "factibilidad",
+   "razon": "nadie",
+   "sustancia": "el veredicto de negativo es del mes; estirarlo al año sin decirlo era un cambio de tramo en silencio — con el tramo del año la familia calla",
+   "tipo": "abstencion"
+  },
+  "familia": "factibilidad",
+  "id": "FA-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my highest point?",
+  "es": "¿Cuál es mi punto más alto?",
+  "esperada": {
+   "familia": "factibilidad",
+   "razon": "nadie",
+   "sustancia": "la familia camina el punto más bajo, que es donde el dinero se rompe; el punto más alto no lo calcula nadie",
+   "tipo": "abstencion"
+  },
+  "familia": "factibilidad",
+  "id": "FA-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I need to finish the year?",
+  "es": "¿Cuánto necesito para terminar el año?",
+  "esperada": {
+   "familia": "factibilidad",
+   "razon": "nadie",
+   "sustancia": "la voz de la necesidad camina hasta el fin del mes; la necesidad del año no la calcula ninguna familia",
+   "tipo": "abstencion"
+  },
+  "familia": "factibilidad",
+  "id": "FA-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will my money last the fortnight?",
+  "es": "¿Me alcanza la quincena?",
+  "esperada": {
+   "familia": "factibilidad",
+   "razon": "nadie",
+   "sustancia": "la prueba camina el mes entero; la quincena no es un tramo que la familia camine (en español queda la pregunta de vuelta del delegado, sin afirmar nada)",
+   "tipo": "abstencion"
+  },
+  "familia": "factibilidad",
+  "id": "FA-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is there enough money?",
+  "es": "¿Alcanza la plata?",
+  "esperada": {
+   "familia": "factibilidad",
+   "razon": "nadie",
+   "sustancia": "sin objeto y sin monto no hay nada que caminar: la pregunta no nombra gasto, día ni tramo, y ninguna familia la puede juzgar",
+   "tipo": "abstencion"
+  },
+  "familia": "factibilidad",
+  "id": "FA-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I need to finish the fortnight?",
+  "es": "¿Cuánto necesito para terminar la quincena?",
+  "esperada": {
+   "familia": "factibilidad",
+   "razon": "nadie",
+   "sustancia": "la necesidad se mide contra el cierre del mes; la de la quincena no la calcula nadie",
+   "tipo": "abstencion"
+  },
+  "familia": "factibilidad",
+  "id": "FA-35"
+ }
+]
