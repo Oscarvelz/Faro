@@ -167,6 +167,19 @@ import type { LedgerState, Line } from "./types.ts";
  * cláusula de propósito («para que termine el año», «para
  * jubilarme»), y la lista de cosas no es el discriminador.
  *
+ * LA ENMIENDA DE FREE (Regla de 50, 2026-12-03): la foto se
+ * movió a bien 1.070 · mal 217 · sin 595, y SOLO se movió la
+ * familia falta (139 · 15 · 41 → 140 · 15 · 40); meta y las
+ * cinco vecinas quedan exactas. Una sola frase, del silencio
+ * al bien: el posesivo inglés del dinero ajeno («my brother's
+ * free money») no casaba con la boca del «does» de falta y
+ * callaba; la boca nueva oye el dinero nombrado en posesivo
+ * de un pariente, con o sin verbo de ganar. El resto del pase
+ * de free (la trampa de ahorros con el marco entero en inglés,
+ * las cesiones del total y de la vara del ritmo ante el «sin
+ * tocar», el «free money» del léxico) no movió ninguna otra
+ * frase de las 1.882.
+ *
  * LO QUE ESTA CERCA ES: material de diseño, como los bancos 1
  * y 2 — vigila regresiones; la generalización la mide el examen
  * de decisión ciego, una sola corrida. */
@@ -256,13 +269,13 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
     assert.equal(total.bien + total.mal + total.sin, 1882);
   });
   it("el total queda donde la adjudicación lo dejó: bien 1.038 · mal 234 · sin 610", () => {
-    assert.deepEqual(total, { bien: 1069, mal: 217, sin: 596 });
+    assert.deepEqual(total, { bien: 1070, mal: 217, sin: 595 });
   });
   it("meta verdadera: bien 433 · mal 71 · sin 242 de 746", () => {
     assert.deepEqual(suma(["meta"], "verdadera"), { bien: 449, mal: 64, sin: 233 });
   });
-  it("falta verdadera: bien 139 · mal 15 · sin 41 de 195", () => {
-    assert.deepEqual(porLado.get("falta · verdadera"), { bien: 139, mal: 15, sin: 41 });
+  it("falta verdadera: bien 140 · mal 15 · sin 40 de 195", () => {
+    assert.deepEqual(porLado.get("falta · verdadera"), { bien: 140, mal: 15, sin: 40 });
   });
   it("las vecinas se conservan contra la foto de antes", () => {
     assert.deepEqual(porLado.get("ahorros · vecina"), { bien: 144, mal: 13, sin: 37 });

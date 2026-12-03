@@ -11706,6 +11706,13 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   // — «¿cuánto billete hay?» devolvía unknown sobre un libro con
   // dinero — y entra con su par inglés («how much money is
   // there»), en esta puerta y en la fila «total» del clasificador.
+  // REGLA DE 50 DE FREE (2026-12-03): el marco «sin tocar» es la
+  // marca de free — «¿cuál es mi saldo disponible sin tocar las
+  // reservas?» recibía la suma de todo el dinero del libro, que
+  // es otra cifra: la pregunta pide la resta de lo libre. El
+  // total cede toda frase con ese marco, como la clase nombrada
+  // ya manda sobre el nombre del dinero en esta misma puerta.
+  if (/(sin (tocar|afectar|mover|usar)|without touching)/.test(folded)) return null;
   const bare = folded.replace(/[¿?¡!.,;]/g, "").replace(/\s+/g, " ").trim();
   const classNamed = /(en (mis? |el |la )?(ahorr|retiro|emergencia|meta|cuentas?|banco)|de (mis? )?ahorros|in (my )?(savings|retirement|accounts?))/.test(folded);
   const moneyHow = /(cuanto (dinero|billete|efectivo) tengo|cuanto (dinero|billete|efectivo) hay|cuanto tengo en total|todo mi dinero|all my money|how much (money|cash) do i have|how much (money|cash) is there|how much do i have in total)/.test(folded);
@@ -12364,6 +12371,10 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
   // Los gustos quedan fuera: su familia los atiende.
   if (/(lo mas que puedo gastar|cuanto puedo gastar|puedo gastar hoy|how much can i spend today|how much can i spend|what'?s the most i can spend|most i can spend|tengo dinero para hoy|dinero para hoy)/.test(folded)
     && !/(gustos?|antojos?|caprichos?|treats)/.test(folded)
+    // REGLA DE 50 DE FREE (2026-12-03): con el marco «sin tocar»,
+    // el «¿cuánto puedo gastar?» no pide el ritmo de hoy: pide la
+    // resta de lo libre, que es la familia free. La vara cede.
+    && !/(sin (tocar|afectar|mover|usar)|without touching)/.test(folded)
     && !(!/hoy|today/.test(folded) && /(al mes|este mes|al ano|esta semana|por semana|this month|this week)/.test(folded))) {
     const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
     const leftDays = Math.max(1, daysIn - day + 1);
@@ -16415,6 +16426,14 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
      * el verbo y dejar solo la cuenta. */
     || (/(cuenta de mi (mama|papa|hermano|hermana|esposa|esposo|hijo|hija|madre|padre|tio|tia|primo|prima|abuelo|abuela|suegro|suegra|sobrino|sobrina|vecino|vecina|socio|socia|novio|novia|jefe)|my (mom|dad|mother|father|brother|sister|wife|husband|son|daughter|uncle|aunt|cousin|grandpa|grandma|partner|neighbor|boss|nephew|niece)'s account)/.test(folded)
       && !pastOwn)
+    /* REGLA DE 50 DE FREE (2026-12-03): el posesivo inglés sin
+     * verbo — «how much is my brother's free money?» — no casaba
+     * con la boca del «does» y la resta de lo libre del DUEÑO se
+     * servía como si fuera la del hermano. El dinero nombrado en
+     * posesivo de un pariente es dinero de otra persona, con o
+     * sin verbo de ganar. */
+    || (/(my (mom|dad|mother|father|brother|sister|wife|husband|son|daughter|uncle|aunt|cousin|grandpa|grandma|partner|neighbor|boss|nephew|niece)'s (free money|money|savings|balance|cash|salary|debt))/.test(folded)
+      && !pastOwn)
     /* La persona del libro con su cuenta en posesivo (la cura de
      * arriba): el nombre no necesita parentesco, necesita dueño. */
     || (bookPerson && /(su cuenta|su ahorro|ahorrado en su|guardado en su|his account|her account|his savings|her savings|saved in (his|her)|in (his|her) account)/.test(folded) && !pastOwn)
@@ -17764,7 +17783,13 @@ function answerSingle(
   }
   // 1 · AHORROS antes que todo lo genérico (la cura del desvío) — pero
   // «sin tocar mis ahorros» es free: su trampa manda sobre la palabra.
-  const isFreeTrap = /sin (tocar|afectar|mover|usar).{0,24}(ahorro|apartad|guardad)|without touching/.test(folded);
+  // REGLA DE 50 DE FREE (2026-12-03): el lado inglés de la trampa
+  // solo oía «without touching» — «without affecting my savings»
+  // no era trampa, el asiento servía el stock ($1,000.00) a la
+  // pregunta de cuánto se puede sacar, y la resta de lo libre
+  // nunca se corría. El marco entero (touching|affecting|moving|
+  // using) es la trampa, como su gemelo español ya era.
+  const isFreeTrap = /sin (tocar|afectar|mover|usar).{0,24}(ahorro|apartad|guardad)|without (touching|affecting|moving|using)/.test(folded);
   // OLA 27 (Familia 7, Q27-C2 de Cara): LA GUARDA DE OBJETO DE
   // AHORROS. En inglés «save» también guarda PREGUNTAS: «How do I save
   // a question?» y «Where do I see my saved questions?» casaban con el

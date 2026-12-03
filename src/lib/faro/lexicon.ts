@@ -64,7 +64,7 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
   {
     intent: "free",
     patterns: [
-      /sin (tocar|afectar|mover|usar).{0,24}(ahorro|apartad|guardad)/,
+      /sin (tocar|afectar|mover|usar).{0,24}(ahorro|apartad|guardad|reserva)/,
       /sin (tocar|afectar|mover) (mi|mis|lo|el|los|la)/,
       /cuanto puedo (sacar|retirar|gastar sin)/,
       /cuanto (tengo|hay|queda) libre/,
@@ -73,8 +73,20 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
       /libre para (gastar|sacar)/,
       /que puedo sacar/,
       /how much can i (take out|withdraw|pull out)/,
+      /what can i (take out|withdraw)/,
       /how much (do i have|is) free/,
-      /without touching (my |the )?(savings|set[- ]aside)/,
+      // REGLA DE 50 DE FREE (2026-12-03): «how much free money do
+      // I have?» — el adjetivo delante del sustantivo no casaba
+      // con «how much do I have free» y la forma caía en silencio.
+      /how much free/,
+      /free money/,
+      // REGLA DE 50 DE FREE (2026-12-03): la existencia negada —
+      // «¿no tengo nada libre?», «don't I have anything free?» —
+      // pide la misma resta con su sí o su no: la familia la
+      // contesta con la cifra, no con silencio.
+      /\b(nada|algo) libre\b/,
+      /\b(anything|nothing) free\b/,
+      /without (touching|affecting|moving|using) (my |the )?(savings|set[- ]aside|reserves)/,
       /what('s| is) left over/,
       /spare cash/,
     ],

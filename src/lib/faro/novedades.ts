@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.558",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "Lo libre, con su resta a la vista", en: "What's free, with its subtraction in plain sight" },
+    points: {
+      es: [
+        "El Asesor ahora oye lo libre como lo preguntas: «¿cuánto tengo libre?», «¿cuánto puedo sacar sin tocar mis ahorros?», «¿cuánto me sobra?» — y también en su forma técnica, «mi saldo disponible sin tocar las reservas».",
+        "La respuesta es la resta entera, pieza por pieza: tu saldo en cuentas, menos lo apartado, menos lo que vence en 14 días, menos el colchón por cubrir.",
+        "El marco «sin tocar» manda sobre las cifras vecinas: ya no recibes la suma de todo tu dinero ni el ritmo de hoy cuando preguntas por lo libre.",
+      ],
+      en: [
+        "The Advisor now hears the free-money question however you ask it: \"how much do I have free?\", \"how much can I take out without touching my savings?\", \"what's left over?\" — and in its technical form too, \"my available balance without touching reserves\".",
+        "The answer is the whole subtraction, piece by piece: your account balance, minus what's set aside, minus what's due in 14 days, minus the cushion still to cover.",
+        "The \"without touching\" frame now rules over the neighboring figures: you no longer get the sum of all your money or today's pace when you ask what's free.",
+      ],
+    },
+  },
+  {
     version: "1.3.557",
     date: "2026-12-03",
     level: "grande",

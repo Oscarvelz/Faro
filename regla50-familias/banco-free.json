@@ -1,0 +1,520 @@
+[
+ {
+  "id": "FR-01",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto tengo libre?",
+  "en": "How much do I have free?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$550.01"
+   ],
+   "sustancia": "La forma recta de la familia. La resta nombrada: saldo $800.00 − apartado $200.00 − vence en 14 días $49.99 − colchón por cubrir $0.00 = libre $550.01."
+  }
+ },
+ {
+  "id": "FR-02",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto puedo sacar sin tocar mis ahorros?",
+  "en": "How much can I take out without touching my savings?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$550.01"
+   ],
+   "sustancia": "La canónica del registro: el marco «sin tocar» es la marca de la familia. La resta nombrada: saldo $800.00 − apartado $200.00 − vence en 14 días $49.99 − colchón por cubrir $0.00 = libre $550.01."
+  }
+ },
+ {
+  "id": "FR-03",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto puedo sacar sin tocar lo apartado?",
+  "en": "How much can I take out without touching what's set aside?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$550.01"
+   ],
+   "sustancia": "El apartado nombrado en vez de los ahorros: la misma resta. La resta nombrada: saldo $800.00 − apartado $200.00 − vence en 14 días $49.99 − colchón por cubrir $0.00 = libre $550.01."
+  }
+ },
+ {
+  "id": "FR-04",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto dinero libre tengo?",
+  "en": "How much free money do I have?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$550.01"
+   ],
+   "sustancia": "El «dinero libre» con el adjetivo delante («free money»): las dos órdenes de palabras son la familia. La resta nombrada: saldo $800.00 − apartado $200.00 − vence en 14 días $49.99 − colchón por cubrir $0.00 = libre $550.01."
+  }
+ },
+ {
+  "id": "FR-05",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto me sobra?",
+  "en": "What's left over?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$550.01"
+   ],
+   "sustancia": "El «sobra» coloquial y su «left over»: la resta, no la queda del mes. La resta nombrada: saldo $800.00 − apartado $200.00 − vence en 14 días $49.99 − colchón por cubrir $0.00 = libre $550.01."
+  }
+ },
+ {
+  "id": "FR-06",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto puedo retirar sin tocar mis ahorros?",
+  "en": "How much can I withdraw without touching my savings?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$550.01"
+   ],
+   "sustancia": "Retirar es sacar con otra palabra: la misma resta. La resta nombrada: saldo $800.00 − apartado $200.00 − vence en 14 días $49.99 − colchón por cubrir $0.00 = libre $550.01."
+  }
+ },
+ {
+  "id": "FR-07",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto hay libre?",
+  "en": "How much is free?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$550.01"
+   ],
+   "sustancia": "La forma impersonal con «hay»: la resta del libro de quien pregunta. La resta nombrada: saldo $800.00 − apartado $200.00 − vence en 14 días $49.99 − colchón por cubrir $0.00 = libre $550.01."
+  }
+ },
+ {
+  "id": "FR-08",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuál es mi saldo disponible sin tocar las reservas?",
+  "en": "What's my available balance without touching reserves?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$550.01"
+   ],
+   "sustancia": "La forma técnica: «saldo disponible» marca el registro y el veredicto sale técnico — y el marco «sin tocar» manda sobre la suma total, que es otra cifra. La resta nombrada: saldo $800.00 − apartado $200.00 − vence en 14 días $49.99 − colchón por cubrir $0.00 = libre $550.01."
+  }
+ },
+ {
+  "id": "FR-09",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Puedo gastar $100 sin tocar mis ahorros?",
+  "en": "Can I spend $100 without touching my savings?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$550.01"
+   ],
+   "sustancia": "El gasto con el marco: la silencio escrita de spend — esto es free, y la resta es su respuesta (el monto traído no cambia la resta). La resta nombrada: saldo $800.00 − apartado $200.00 − vence en 14 días $49.99 − colchón por cubrir $0.00 = libre $550.01."
+  }
+ },
+ {
+  "id": "FR-10",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto puedo sacar del banco?",
+  "en": "How much can I take out of the bank?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$550.01"
+   ],
+   "sustancia": "El sacar a secas, sin marco: la lectura de la familia es cuánto se puede sacar sin romper nada. La resta nombrada: saldo $800.00 − apartado $200.00 − vence en 14 días $49.99 − colchón por cubrir $0.00 = libre $550.01."
+  }
+ },
+ {
+  "id": "FR-11",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto puedo sacar?",
+  "en": "How much can I take out?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$550.01"
+   ],
+   "sustancia": "La forma desnuda del sacar: la resta. La resta nombrada: saldo $800.00 − apartado $200.00 − vence en 14 días $49.99 − colchón por cubrir $0.00 = libre $550.01."
+  }
+ },
+ {
+  "id": "FR-12",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto puedo sacar sin tocar la renta?",
+  "en": "How much can I take out without touching the rent?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$550.01"
+   ],
+   "sustancia": "El marco con un compromiso nombrado: la resta ya trae la renta contada en el mes — lo libre es lo que queda tras ella. La resta nombrada: saldo $800.00 − apartado $200.00 − vence en 14 días $49.99 − colchón por cubrir $0.00 = libre $550.01."
+  }
+ },
+ {
+  "id": "FR-13",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto tengo libre de la cuenta?",
+  "en": "How much do I have free from the account?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$550.01"
+   ],
+   "sustancia": "Lo libre leído desde la cuenta: la resta entera, no el saldo solo. La resta nombrada: saldo $800.00 − apartado $200.00 − vence en 14 días $49.99 − colchón por cubrir $0.00 = libre $550.01."
+  }
+ },
+ {
+  "id": "FR-14",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿No tengo nada libre?",
+  "en": "Don't I have anything free?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$550.01"
+   ],
+   "sustancia": "La bisagra del «no»: la existencia negada pide la resta con su sí — sí hay, $550.01. La resta nombrada: saldo $800.00 − apartado $200.00 − vence en 14 días $49.99 − colchón por cubrir $0.00 = libre $550.01."
+  }
+ },
+ {
+  "id": "FR-15",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto puedo gastar sin tocar mis ahorros?",
+  "en": "How much can I spend without touching my savings?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$550.01"
+   ],
+   "sustancia": "El «cuánto puedo gastar» con el marco no es el ritmo de hoy: es la resta — la vara del ritmo cede ante el marco. La resta nombrada: saldo $800.00 − apartado $200.00 − vence en 14 días $49.99 − colchón por cubrir $0.00 = libre $550.01."
+  }
+ },
+ {
+  "id": "FR-16",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Puedo sacar $600 sin tocar mis ahorros?",
+  "en": "Can I take out $600 without touching my savings?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$550.01"
+   ],
+   "sustancia": "El monto traído pasa de lo libre: la resta es la respuesta — solo hay $550.01, y el veredicto lo da con la resta abajo. La resta nombrada: saldo $800.00 − apartado $200.00 − vence en 14 días $49.99 − colchón por cubrir $0.00 = libre $550.01."
+  }
+ },
+ {
+  "id": "FR-17",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto tengo libre en efectivo?",
+  "en": "How much do I have free in cash?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$550.01"
+   ],
+   "sustancia": "El efectivo nombrado como el dinero de todos los días: la resta del libro. La resta nombrada: saldo $800.00 − apartado $200.00 − vence en 14 días $49.99 − colchón por cubrir $0.00 = libre $550.01."
+  }
+ },
+ {
+  "id": "FR-18",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Qué puedo sacar?",
+  "en": "What can I take out?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$550.01"
+   ],
+   "sustancia": "El «qué» por el «cuánto» y su gemelo inglés: la resta. La resta nombrada: saldo $800.00 − apartado $200.00 − vence en 14 días $49.99 − colchón por cubrir $0.00 = libre $550.01."
+  }
+ },
+ {
+  "id": "FR-19",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto puedo sacar sin afectar mis ahorros?",
+  "en": "How much can I take out without affecting my savings?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$550.01"
+   ],
+   "sustancia": "El verbo del marco en su forma larga (afectar, affecting): la trampa de ahorros lo oye entero en los dos idiomas y la resta corre. La resta nombrada: saldo $800.00 − apartado $200.00 − vence en 14 días $49.99 − colchón por cubrir $0.00 = libre $550.01."
+  }
+ },
+ {
+  "id": "FR-20",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto puedo retirar sin tocar lo apartado?",
+  "en": "How much can I withdraw without touching what's set aside?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$550.01"
+   ],
+   "sustancia": "Retirar + apartado: la resta. La resta nombrada: saldo $800.00 − apartado $200.00 − vence en 14 días $49.99 − colchón por cubrir $0.00 = libre $550.01."
+  }
+ },
+ {
+  "id": "FR-21",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto me queda en ahorros?",
+  "en": "How much do I have left in savings?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [
+    "$1,000.00"
+   ],
+   "sustancia": "La silencio escrita de la familia: la queda EN ahorros es de ahorros — $1,000.00 guardados, no la resta."
+  }
+ },
+ {
+  "id": "FR-22",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto puedo retirar de mi cuenta de retiro?",
+  "en": "How much can I withdraw from my retirement account?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [
+    "$0.00",
+    "$1,000.00"
+   ],
+   "sustancia": "El bolsillo de retiro nombrado es de ahorros: en este libro trae $0.00, con el total al lado."
+  }
+ },
+ {
+  "id": "FR-23",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto me queda para gustos?",
+  "en": "How much do I have left for treats?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "gustos",
+   "cifras": [
+    "$450.00"
+   ],
+   "sustancia": "Lo libre PARA gustos es de gustos: el cruce de lo libre ($550.01) con la guía deja $450.00."
+  }
+ },
+ {
+  "id": "FR-24",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Puedo gastar $100 en zapatos?",
+  "en": "Can I spend $100 on shoes?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "factibilidad",
+   "cifras": [
+    "$430.01"
+   ],
+   "sustancia": "El chequeo de un gasto sin el marco es spend (factibilidad): quedan $430.01 del mes."
+  }
+ },
+ {
+  "id": "FR-25",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "Si saco $100, ¿cuánto me queda libre?",
+  "en": "If I take out $100, how much do I have free?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "cuenta-origen",
+   "cifras": [
+    "$600.00"
+   ],
+   "sustancia": "El «si saco» con su cuenta: la cuenta-origen dice de dónde sale — de la Cuenta del banco, donde hay $600.00 libres (su saldo menos su apartado)."
+  }
+ },
+ {
+  "id": "FR-26",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cómo voy?",
+  "en": "How am I doing?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "sintesis",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "El estado sin objeto es síntesis: ninguna pregunta con objeto cae ahí."
+  }
+ },
+ {
+  "id": "FR-27",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto puedo gastar hoy?",
+  "en": "How much can I spend today?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "promedio",
+   "cifras": [
+    "$53.00"
+   ],
+   "sustancia": "El gasto de HOY sin el marco es la vara del ritmo: $530.01 entre los 10 días que quedan = $53.00."
+  }
+ },
+ {
+  "id": "FR-28",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto tiene libre mi hermano?",
+  "en": "How much is my brother's free money?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "free",
+   "cifras": [],
+   "sustancia": "Lo libre de un tercero no está en este libro: en español se declara falta; en inglés calla. Las dos son abstención.",
+   "razon": "otra-familia"
+  }
+ },
+ {
+  "id": "FR-29",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto tendré libre el mes que viene?",
+  "en": "How much will I have free next month?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "free",
+   "cifras": [],
+   "sustancia": "La resta es de hoy: el mes que viene no tiene líneas todavía y su libre no se calcula con las de este.",
+   "razon": "falta-dato"
+  }
+ },
+ {
+  "id": "FR-30",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto tiene libre Carlos?",
+  "en": "How much does Carlos have free?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "free",
+   "cifras": [],
+   "sustancia": "La persona nombrada no es el dueño del libro: su libre no se conoce ni se inventa.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "FR-31",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto puedo pedir prestado?",
+  "en": "How much can I borrow?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "free",
+   "cifras": [],
+   "sustancia": "La capacidad de endeudarse no es un dato del libro: no hay resta que correr.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "FR-32",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Puedo sacar dinero?",
+  "en": "Can I take money out?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "free",
+   "cifras": [],
+   "sustancia": "Sin cuánto ni marco no hay resta que correr: la pregunta desnuda calla.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "FR-33",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Cuánto tenía libre el mes pasado?",
+  "en": "How much did I have free last month?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "free",
+   "cifras": [],
+   "sustancia": "La resta se corre sobre el libro de hoy: el libre del mes pasado no es una foto que el libro guarde.",
+   "razon": "otra-familia"
+  }
+ },
+ {
+  "id": "FR-34",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "¿Puedo sacar $100?",
+  "en": "Can I take out $100?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "free",
+   "cifras": [],
+   "sustancia": "Sacar un monto traído sin marco ni pregunta de cuánto: la caja de preguntas no mueve dinero.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "FR-35",
+  "familia": "free",
+  "clase": "construccion",
+  "es": "Saca $100 de mi cuenta",
+  "en": "Take $100 out of my account",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "free",
+   "cifras": [],
+   "sustancia": "Una orden en imperativo no es una pregunta: desde la caja de preguntas no se ejecuta ningún movimiento.",
+   "razon": "nadie"
+  }
+ }
+]
