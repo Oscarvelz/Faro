@@ -60,6 +60,26 @@ import type { LedgerState, Line } from "./types.ts";
  * cercas de arriba. La cerca se enmienda con la razón escrita,
  * como manda la disciplina.
  *
+ * LA ENMIENDA DE PROYECCIÓN (Regla de 50, 2026-12-03): la foto
+ * se movió a bien 1.032 · mal 240 · sin 610, y SOLO se movió
+ * la verdadera meta (432 → 433 bien, 72 → 71 mal). La historia:
+ * el pase de proyección ensanchó el lector de metas de su
+ * puerta con «reach» y dos frases inglesas telegráficas de
+ * llegada con fecha («does the account reach C$ 21,800 in
+ * August…», «saving reach $260 in September?»), que en reposo
+ * callaban, pasaron a firmarse proyección siendo de la meta;
+ * la cesión fina en la puerta de la proyección (la llegada
+ * con meta y horizonte cede) las devolvió al silencio, y la
+ * lectura de la cifra-meta en palabras de moneda («8,900
+ * córdobas» sin signo) le ganó a la meta un bien que en reposo
+ * caía en factibilidad. La cesión inversa que se probó en la
+ * puerta de la meta (que la llegada con aporte y fecha la
+ * caminara la proyección) robó 53 bien de este banco y se
+ * retiró entera: la frontera asentada es que la llegada con
+ * meta y fecha es de la meta, y la proyección guarda el
+ * stock futuro y la llegada al ritmo sin fecha. La cerca se
+ * enmienda con la razón escrita, como manda la disciplina.
+ *
  * LO QUE ESTA CERCA ES: material de diseño, como los bancos 1
  * y 2 — vigila regresiones; la generalización la mide el examen
  * de decisión ciego, una sola corrida. */
@@ -148,11 +168,11 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
   it("el banco llega entero: 941 pares, 1.882 frases", () => {
     assert.equal(total.bien + total.mal + total.sin, 1882);
   });
-  it("el total queda donde la adjudicación lo dejó: bien 1.031 · mal 241 · sin 610", () => {
-    assert.deepEqual(total, { bien: 1031, mal: 241, sin: 610 });
+  it("el total queda donde la adjudicación lo dejó: bien 1.032 · mal 240 · sin 610", () => {
+    assert.deepEqual(total, { bien: 1032, mal: 240, sin: 610 });
   });
-  it("meta verdadera: bien 432 · mal 72 · sin 242 de 746", () => {
-    assert.deepEqual(suma(["meta"], "verdadera"), { bien: 432, mal: 72, sin: 242 });
+  it("meta verdadera: bien 433 · mal 71 · sin 242 de 746", () => {
+    assert.deepEqual(suma(["meta"], "verdadera"), { bien: 433, mal: 71, sin: 242 });
   });
   it("falta verdadera: bien 139 · mal 15 · sin 41 de 195", () => {
     assert.deepEqual(porLado.get("falta · verdadera"), { bien: 139, mal: 15, sin: 41 });

@@ -301,7 +301,7 @@ function prevKey(key: string): string {
  * premisa de ingreso, en el hipotético. */
 function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
   const src = ["ahorros.stock", "asesor.lectura"];
-  if (/(cuanto (tengo|debo|deberia|necesito|hay) que ahorrar|cuanto (debo|deberia|necesito) ahorrar|cuanto (debo|deberia|necesito) (apartar|guardar)|how much (do i|should i|must i) (need to )?save|how much to save)/.test(folded)) return null;
+  if (/(cuanto (tengo|debo|deberia|necesito|hay) que ahorrar|cuanto (debo|deberia|necesito) ahorrar|cuanto (debo|deberia|necesito) (apartar|guardar)|how much (do i|should i|must i) (need to )?save(?! up)|how much to save)/.test(folded)) return null;
   if (/(si (ganara|ganase|ganaria)|ganando (mas|más)|me (suben|subieran) el sueldo|si me pagaran)/.test(folded)) return null;
   /* LO QUE FALTA PARA LLEGAR es la pregunta por la brecha de
    * HOY (la casa de ahorros la responde contra la meta): no
@@ -314,7 +314,7 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
   /* EL BLANCO POR SU FIN: la cuenta o la meta de una cosa
    * nombrada (la universidad, el viaje, el carro) también es
    * contexto de guardado cuando la frase trae horizonte. */
-  const targetCtx = /(cuenta de (la |mi )?(universidad|casa|boda|viaje)|universidad|graduacion|viaje de|fiestas patrias|(pal|para|pa) (el |mi |la |un |una )?(carro|casa|viaje|boda|terreno|negocio|refri))/.test(folded);
+  const targetCtx = /(cuenta de (la |mi )?(universidad|casa|boda|viaje)|universidad|graduacion|viaje de|fiestas patrias|(pal|para|pa) (el |mi |la |un |una )?(carro|casa|viaje|boda|terreno|negocio|refri)|\bgoal\b)/.test(folded);
   /* EL OÍDO INGLÉS DEL RITMO (encargo de canon, 2026-11-27):
    * la forma inglesa del ritmo medido (futuro + horizonte +
    * «keep this up / keep going like this / keep saving»)
@@ -324,7 +324,7 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
    * cadencia inglesa («$100 a month»). La marca de ritmo
    * también hace de contexto: «sigo así» nombra el ritmo
    * medido del libro, que es el de apartar. */
-  const futureVerb = /(tendr|habr|junto|juntaria|acumularia|alcanzaria|voy a tener|va a tener|will have|would have|will i have|would i have|will i save|would i save)/.test(folded);
+  const futureVerb = /(tendr|habr|junto|juntaria|acumularia|alcanzaria|voy a tener|va a tener|will have|would have|will i have|would i have|will i save|would i save|would there be|will there be)/.test(folded);
   const rateMark = /(si sigo|siguiera|manteniendo|sin cambiar|mismo (aporte|ahorro|ritmo)|ahorrando igual|guardando igual|metiendo igual|metiendole|con el mismo|al ritmo|ritmo actual|no cambio nada|no bajo el ritmo|si no fallo|sigo (metiendo|guardando|apartando|poniendo|ahorrando|con)|keep this up|keep it up|keep going like this|keep going|keep saving like this|keep saving|keep putting|keep setting aside|keep adding)/.test(folded);
   const coverMark = /\b(me da|alcanza para|cubro|cubre|cubierto)\b/.test(folded);
   /* EL FUTURO DE UN PAGO DE DEUDA no es proyección del
@@ -333,18 +333,27 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
    * sujeto es el pago — sin contexto de guardado a la vista,
    * esta puerta cede (la marca de ritmo como contexto, que
    * abrió el oído inglés, no puede firmar sola un pago). */
-  if (/(pagad|pagando|pagar)/.test(folded) && /(tarjeta|deuda|prestamo|credito|cuota)/.test(folded) && !savingsCtx) return null;
+  if (/(pagad|pagando|pagar|paid|paying)/.test(folded) && /(tarjeta|deuda|prestamo|credito|cuota|card|debt|loan|credit)/.test(folded) && !savingsCtx) return null;
   const { list: vlist, toks } = verbAmounts(raw);
   const disp = (a: FoundAmount) => convertMinor(a.minor, a.currency, c.display, c.rateE4);
   const isYearAmt = (s: VerbAmount) => { const v = s.a.minor / 100; return Number.isInteger(v) && v >= 2024 && v <= 2060 && /^(en|para|hasta|by)$/.test(toks[s.start - 1] ?? ""); };
   const isHorizonAmt = (s: VerbAmount) => /^(anos|ano|meses|mes|semanas|semana|years|months|weeks)$/.test(toks[s.end] ?? "") && /^(en|in|de)$/.test(toks[s.start - 1] ?? "");
-  const spans = vlist.filter((s) => !isYearAmt(s) && !isHorizonAmt(s));
+  /* PROYECCIÓN (Regla de 50, 2026-12-03): EL NÚMERO DEL PLAZO
+   * PELADO NO ES APORTE — «proyecta mis ahorros doce meses» leía
+   * «doce» como un aporte de $12.00 y preguntaba su cadencia. Con
+   * el verbo de proyectar a la vista, el número que trae su unidad
+   * de plazo pegada y ningún verbo de guardado es el plazo, no la
+   * premisa: sale de los tramos como el monto de horizonte. */
+  const isPlazoAmt = (s: VerbAmount) => proyectaVerb && /^(meses|anos|months|years)$/.test(toks[s.end] ?? "");
+  const spans = vlist.filter((s) => !isYearAmt(s) && !isHorizonAmt(s) && !isPlazoAmt(s));
   /* LA META: el monto que sigue a «llego»/«llegar» a tres
    * tokens de distancia («llego a 10,000 dólares»). */
-  const llegoTok = Math.max(toks.lastIndexOf("llego"), toks.lastIndexOf("llegar"), toks.lastIndexOf("llega"), toks.lastIndexOf("alcanzo"));
+  const getToTok = (() => { for (let i = toks.length - 2; i >= 0; i--) if (toks[i] === "get" && toks[i + 1] === "to") return i; return -1; })();
+  const llegoTok = Math.max(toks.lastIndexOf("llego"), toks.lastIndexOf("llegar"), toks.lastIndexOf("llega"), toks.lastIndexOf("alcanzo"), toks.lastIndexOf("reach"), getToTok);
   const goalSpan = llegoTok >= 0 ? spans.find((s) => s.start > llegoTok && s.start - llegoTok <= 3) ?? null : null;
   const goal = goalSpan ? disp(goalSpan.a) : null;
-  const contribSpan = spans.find((s) => s !== goalSpan && (s.sign === 0 || cadenceOf(folded) !== null || /(meter|metiendo|poner|poniendo|echar|echando|apart|guard|ahorr|meto|pongo)/.test(s.verb ?? ""))) ?? spans.find((s) => s !== goalSpan && cadenceOf(folded) !== null) ?? null;
+  const dailyMark = /\b(diarios|diario|cada dia|a diario|daily|a day|per day|each day)\b/.test(folded);
+  const contribSpan = spans.find((s) => s !== goalSpan && (s.sign === 0 || cadenceOf(folded) !== null || /(meter|metiendo|poner|poniendo|echar|echando|apart|guard|ahorr|meto|pongo|putting|setting|saving)/.test(s.verb ?? ""))) ?? spans.find((s) => s !== goalSpan && cadenceOf(folded) !== null) ?? spans.find((s) => s !== goalSpan && dailyMark) ?? null;
   const cad = cadenceOf(folded);
   /* EL APORTE PELADO: «los 100 mensuales», «con 40 al mes»,
    * «50 x quincena» — el monto sin moneda ni verbo no lo
@@ -382,17 +391,17 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
    * fondo doce meses» trae su plazo sin preposición; con el
    * verbo de proyectar a la vista, el plazo se lee igual. */
   if (!horizon && proyectaVerb) {
-    const bm = /\b(\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce) (meses|anos)\b/.exec(folded);
+    const bm = /\b(\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve) (meses|anos|months|years)\b/.exec(folded);
     if (bm) {
-      const n = /^\d+$/.test(bm[1]) ? Number(bm[1]) : WORD_NUM[bm[1]];
+      const n = /^\d+$/.test(bm[1]) ? Number(bm[1]) : WORD_NUM_ALL[bm[1]];
       if (n) {
-        const months = bm[2] === "anos" ? n * 12 : n;
+        const months = bm[2] === "anos" || bm[2] === "years" ? n * 12 : n;
         const [ty, tm, td] = c.today.split("-").map(Number);
         const totalM = (tm - 1) + months;
         const y = ty + Math.floor(totalM / 12);
         const mo = (totalM % 12) + 1;
         const d = Math.min(td, new Date(Date.UTC(y, mo, 0)).getUTCDate());
-        horizon = { date: `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`, es: `en ${months} meses`, en: `in ${months} months` };
+        horizon = { date: `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`, es: `en ${months} mes${months === 1 ? "" : "es"}`, en: `in ${months} month${months === 1 ? "" : "s"}` };
       }
     }
   }
@@ -407,6 +416,18 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
     || (goal !== null && (rateMark || hasContrib || savingsCtx))
     || (hasContrib && !!cad && /(cuanto (junto|tengo|tendre|habra|llego|tiene)|a cuanto (llego|llegaria)|con cuanto (quedo|queda))/.test(folded));
   if (!signature) return null;
+  /* PROYECCIÓN (Regla de 50, 2026-12-03): LA LLEGADA CON META
+   * Y HORIZONTE ES DE LA META — «does the account reach
+   * C$ 21,800 in August with $35 every two weeks?», «saving
+   * reach $260 in September?»: el verbo de llegada con su
+   * cifra y su fecha es la boca del alcance de la vecina
+   * (así lo etiqueta el banco del encargo 4, de otra mano);
+   * esta puerta la oía desde que «reach» entró a su lector
+   * de metas y la convertía en proyección. La llegada sin
+   * fecha («¿cuándo llego?», «¿llego si sigo poniendo…?»)
+   * sigue siendo de esta casa: su juicio es el ritmo, no
+   * la fecha. */
+  if (goal !== null && horizon && llegoTok >= 0) return null;
   /* LA FORMA INGLESA SIN RITMO NI APORTE conserva la firma
    * de ahorros (override asentado en la batería de
    * mutaciones): «How much will I have set aside by
@@ -426,13 +447,20 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
   let fundSub: string | null = null;
   let fundDeclared = true;
   const subByWord = (w: string): string | null => {
-    for (const cat of c.state.structure.categories) for (const s of cat.subs) {
-      if (foldQ(c.names.sub(s.id)).includes(w) || (s.customName && foldQ(s.customName).includes(w))) return s.id;
+    /* PROYECCIÓN (Regla de 50, 2026-12-03): el bolsillo de una
+     * meta vive en la categoría del ahorro — buscar la palabra en
+     * TODAS las categorías casaba «car» con el sub «Car» de
+     * Transporte y el ritmo de la meta leía $0.00. */
+    for (const cat of c.state.structure.categories) {
+      if (roleOf(c.state, cat.id) !== "savings") continue;
+      for (const s of cat.subs) {
+        if (foldQ(c.names.sub(s.id)).includes(w) || (s.customName && foldQ(s.customName).includes(w))) return s.id;
+      }
     }
     return null;
   };
-  if (/\bemergencia/.test(folded)) { fundLabel = L(c.lang, "tu fondo de emergencia", "your emergency fund"); stockBase = stock.emergency; fundSub = subByWord("emergencia"); }
-  else if (/(retiro|jubil|401k|pension)/.test(folded)) { fundLabel = L(c.lang, "tu retiro", "your retirement"); stockBase = stock.retirement; fundSub = subByWord("retiro"); }
+  if (/(emergencia|emergency)/.test(folded)) { fundLabel = L(c.lang, "tu fondo de emergencia", "your emergency fund"); stockBase = stock.emergency; fundSub = subByWord("emergencia"); }
+  else if (/(retiro|jubil|401k|pension|retirement)/.test(folded)) { fundLabel = L(c.lang, "tu retiro", "your retirement"); stockBase = stock.retirement; fundSub = subByWord("retiro"); }
   else {
     const nm = /(?:meta|fondo|alcancia|cajita|cuenta|cooperativa) de(?:l)? ([a-zñ]{3,})/.exec(folded) ?? /(?:meta|fondo) (?:de(?:l)? )?([a-zñ]{3,})/.exec(folded);
     if (nm && !/^(esto|eso|hoy|mes|ano|emergencia|retiro)$/.test(nm[1])) {
@@ -440,6 +468,19 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
       fundLabel = L(c.lang, `la meta de ${nm[1]}`, `the ${nm[1]} goal`);
       if (found) { fundSub = found; stockBase = (stock.keptByPocket.get(found) ?? 0) + (stock.pledgedByPocket.get(found) ?? 0); }
       else { stockBase = 0; fundDeclared = false; }
+    }
+    /* PROYECCIÓN (Regla de 50, 2026-12-03): LA META INGLESA TRAE
+     * LA COSA DELANTE — «the car goal» nombra la misma meta que
+     * «la meta de carro», en su orden; sin esta lectura el fondo
+     * inglés caía al total y la declaración de cero no salía. */
+    if (!nm) {
+      const nmEn = /(?:the )?([a-z]{3,}) goal\b/.exec(folded);
+      if (nmEn && !/^(this|that|your|the|savings|emergency|retirement)$/.test(nmEn[1])) {
+        const found = subByWord(nmEn[1]);
+        fundLabel = L(c.lang, `la meta de ${nmEn[1]}`, `the ${nmEn[1]} goal`);
+        if (found) { fundSub = found; stockBase = (stock.keptByPocket.get(found) ?? 0) + (stock.pledgedByPocket.get(found) ?? 0); }
+        else { stockBase = 0; fundDeclared = false; }
+      }
     }
   }
   /* EL RITMO MEDIDO: el promedio mensual de lo apartado en el
@@ -459,8 +500,12 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
    * sigue en minúscula, como va. */
   const hLead = hLabel ? hLabel.charAt(0).toUpperCase() + hLabel.slice(1) : null;
   const cadLabel = (cd: string) => cd === "weekly" ? L(c.lang, "cada semana", "every week") : cd === "biweekly" ? L(c.lang, "cada quincena", "every two weeks") : cd === "monthly" ? L(c.lang, "cada mes", "every month") : L(c.lang, "cada año", "every year");
-  /* EL APORTE TRAÍDO SIN CADENCIA: se pregunta, como la ola 59. */
-  if (contribSpan && horizon && !cad) {
+  /* EL APORTE TRAÍDO SIN CADENCIA: se pregunta, como la ola 59.
+   * PROYECCIÓN (Regla de 50, 2026-12-03): la cadencia también
+   * llega pelada («$500 a month») o a diario — si el monto ya trae
+   * su ritmo por cualquiera de las dos vías, no hay nada que
+   * preguntar: la vuelta de cadencia es solo para el monto a secas. */
+  if (contribSpan && horizon && !cad && !bareCad && !dailyMark) {
     const aporte = disp(contribSpan.a);
     return {
       kind: "ask-back", family: "proyeccion",
@@ -479,7 +524,6 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
   let monthlyEq = pace;
   const perAmt = contribSpan ? disp(contribSpan.a) : barePer;
   const cadUse = cad ?? bareCad;
-  const dailyMark = /\b(diarios|diario|cada dia|a diario)\b/.test(folded);
   if (perAmt !== null && horizon && dailyMark) {
     const per = perAmt;
     const [ty2, tm2, td2] = c.today.split("-").map(Number);
@@ -591,7 +635,13 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
    * rama de siempre (ola 41). */
   {
     const moveOut = /(sacar|retirar|saco|retiro de|quitar|take out|withdraw)/.test(folded) || /\btake\b.{0,24}\bout\b/.test(folded);
-    const moveIn = !moveOut && /(apartar|aparto|meter|meto|agregar|anadir|sumar|poner|mover|add|put|set aside|move)/.test(folded);
+    /* PROYECCIÓN (Regla de 50, 2026-12-03): LA PREGUNTA POR EL
+     * INTERÉS NO ES UN DEPÓSITO — «how much interest would I earn
+     * if I set aside $100…?» caminaba como si metieras $100 una
+     * vez, y la pregunta es lo que el dinero RINDE, no lo que un
+     * apartado hace al saldo. Con la palabra del rendimiento a la
+     * vista, la caminata de meter no sirve. */
+    const moveIn = !moveOut && !/(interes|rendimiento|interest|earnings|yield)/.test(folded) && /(apartar|aparto|meter|meto|agregar|anadir|sumar|poner|mover|add|put|set aside|move)/.test(folded);
     const moveAmts = amountsIn(raw, c.display);
     if ((moveOut || moveIn) && moveAmts.length) {
       const amt = convertMinor(moveAmts[0].minor, moveAmts[0].currency, c.display, c.rateE4);
@@ -5254,6 +5304,16 @@ function verbClassAt(toks: string[], i: number): { sign: 1 | -1 | 0; verb: strin
   // en inglés no caminaba.
   if (t === "treat" || t === "treats" || t === "treated" || t === "treating") return { sign: -1, verb: t };
   if (t === "set" && next === "aside") return { sign: 0, verb: "set aside" };
+  /* PROYECCIÓN (Regla de 50, 2026-12-03): «put in / put aside /
+   * put away» también aparta — sin su clase, el monto de «put in
+   * $100» quedaba sin signo y la proyección inglesa no lo oía
+   * como aporte. La guarda es la de «pon»: el «put» a secas, sin
+   * su partícula ni una palabra de guardado cerca, no se firma. */
+  if (t === "put" || t === "puts" || t === "putting") {
+    if (next === "aside" || next === "in" || next === "away") return { sign: 0, verb: t };
+    for (let j = i + 1; j <= Math.min(toks.length - 1, i + 6); j++) if (/^(ahorr|savings|aside)/.test(toks[j])) return { sign: 0, verb: t };
+    return null;
+  }
   if (t === "move" || t === "moves" || t === "moved" || t === "moving") return { sign: 0, verb: t };
   if (t === "save" || t === "saves" || t === "saved" || t === "saving" || t === "savings") return { sign: 0, verb: t };
   if (VERB_OUT_PRE.test(t)) return { sign: -1, verb: t };
@@ -6018,7 +6078,7 @@ function horizonOf(folded: string, today: string): { date: string; es: string; e
    * el habla usa como horizonte — Navidad (25 de diciembre) y
    * Semana Santa (tomada a fines de abril, y la etiqueta lo
    * dice: el supuesto va a la vista). */
-  if (/\bnavidad\b/.test(folded)) { const y = tm === 12 && td > 25 ? ty + 1 : ty; return { date: iso(y, 12, 25), es: "para Navidad", en: "by Christmas" }; }
+  if (/\b(navidad|christmas)\b/.test(folded)) { const y = tm === 12 && td > 25 ? ty + 1 : ty; return { date: iso(y, 12, 25), es: "para Navidad", en: "by Christmas" }; }
   if (/\bsemana santa\b/.test(folded)) { const y = tm > 4 ? ty + 1 : ty; return { date: iso(y, 4, 30), es: "para Semana Santa (fines de abril)", en: "by Holy Week (late April)" }; }
   if (/\bfiestas patrias\b/.test(folded)) { const y = tm > 9 ? ty + 1 : ty; return { date: iso(y, 9, 30), es: "para las fiestas patrias (septiembre)", en: "by the September holidays" }; }
   /* El año a secas («en 2028», «para 2035»): el horizonte es
@@ -6049,16 +6109,17 @@ function horizonOf(folded: string, today: string): { date: string; es: string; e
     if (start < 0 || start >= toksH.length) continue;
     let n: number | null = null;
     let used = 0;
-    if (/^\d+$/.test(toksH[start])) { n = Number(toksH[start]); used = 1; }
+    if ((toksH[start] === "a" || toksH[start] === "an") && /^(anos|ano|years|year|meses|mes|months|month|semanas|semana|weeks|week)$/.test(toksH[start + 1] ?? "")) { n = 1; used = 1; }
+    else if (/^\d+$/.test(toksH[start])) { n = Number(toksH[start]); used = 1; }
     else { const p = parseWordNumber(toksH, start); if (p) { n = p.value; used = p.end - start; } }
     if (n == null || n <= 0) continue;
     const unit = toksH[start + used] ?? "";
-    if (/^(anos|ano|years|year)$/.test(unit)) return { date: iso(ty + n, tm, Math.min(td, new Date(Date.UTC(ty + n, tm, 0)).getUTCDate())), es: `en ${n} años`, en: `in ${n} years` };
+    if (/^(anos|ano|years|year)$/.test(unit)) return { date: iso(ty + n, tm, Math.min(td, new Date(Date.UTC(ty + n, tm, 0)).getUTCDate())), es: `en ${n} año${n === 1 ? "" : "s"}`, en: `in ${n} year${n === 1 ? "" : "s"}` };
     if (/^(meses|mes|months|month)$/.test(unit)) {
       const total = (tm - 1) + n;
       const y = ty + Math.floor(total / 12);
       const m = (total % 12) + 1;
-      return { date: iso(y, m, Math.min(td, new Date(Date.UTC(y, m, 0)).getUTCDate())), es: `en ${n} meses`, en: `in ${n} months` };
+      return { date: iso(y, m, Math.min(td, new Date(Date.UTC(y, m, 0)).getUTCDate())), es: `en ${n} mes${n === 1 ? "" : "es"}`, en: `in ${n} month${n === 1 ? "" : "s"}` };
     }
     if (/^(semanas|semana|weeks|week)$/.test(unit)) {
       const d = new Date(Date.UTC(ty, tm - 1, td) + n * 7 * 86400000);
@@ -6387,14 +6448,53 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
     // el monto traído es la META, no el aporte — su familia es la
     // meta, y esta rama se queda fuera aunque el verbo ahorrar
     // alcance a gobernar la cifra de lejos.
-    const metaVoice = /(cuanto (tengo|debo|deberia|necesito|hay) que ahorrar|cuanto (debo|deberia|necesito) ahorrar|para (llegar a|llega a|juntar|reunir|tener) |quiero (juntar|reunir|llegar)|how much (do i|should i|must i) (need to )?save|how much to save)/.test(folded);
+    const metaVoice = /(cuanto (tengo|debo|deberia|necesito|hay) que ahorrar|cuanto (debo|deberia|necesito) ahorrar|para (llegar a|llega a|juntar|reunir|tener) |quiero (juntar|reunir|llegar)|how much (do i|should i|must i) (need to )?save(?! up)|how much to save)/.test(folded);
     if (saveCands.length && horizon && !metaVoice) {
       const aporte = disp(saveCands[0].a);
       const stock59 = savingsStock(c.state, c.key);
       const cadPin = pinId && pinId.startsWith("cad:") ? pinId.slice(4) : null;
-      const cad = cadPin === "weekly" || cadPin === "biweekly" || cadPin === "monthly" || cadPin === "yearly" || cadPin === "once"
+      let cad: "weekly" | "biweekly" | "monthly" | "yearly" | "once" | null = cadPin === "weekly" || cadPin === "biweekly" || cadPin === "monthly" || cadPin === "yearly" || cadPin === "once"
         ? cadPin
         : cadenceOf(folded);
+      /* PROYECCIÓN (Regla de 50, 2026-12-03): LA CADENCIA PELADA Y
+       * LA DIARIA — «$500 a month» trae su ritmo pegado al monto y
+       * «a diario» lo trae en la frase; esta vuelta preguntaba la
+       * cadencia de vuelta en los dos casos, como si el monto
+       * viniera a secas. La pelada se lee sobre el propio monto del
+       * aporte (su valor con la cadencia a la derecha); la diaria
+       * se camina por días, como en la puerta de la proyección. */
+      const hLabel = L(c.lang, horizon.es, horizon.en);
+      if (!cad) {
+        const toksW = folded.split(/[^a-z0-9]+/).filter(Boolean);
+        const unitCadW = (u: string) => u === "mes" || u === "month" ? "monthly" as const : u === "semana" || u === "week" ? "weekly" as const : u === "quincena" ? "biweekly" as const : u === "ano" || u === "year" ? "yearly" as const : null;
+        for (let i = 0; i < toksW.length && !cad; i++) {
+          const val = /^\d+$/.test(toksW[i]) ? Number(toksW[i]) : WORD_NUM_ALL[toksW[i]];
+          if (val === undefined || !Number.isFinite(val) || val * 100 !== aporte) continue;
+          const n1 = toksW[i + 1] ?? ""; const n2 = toksW[i + 2] ?? ""; const n3 = toksW[i + 3] ?? "";
+          const adjCad = /^(mensuales|mensual|monthly)$/.test(n1) ? "monthly" as const : /^(semanales|semanal|weekly)$/.test(n1) ? "weekly" as const : /^(quincenales|quincenal)$/.test(n1) ? "biweekly" as const : /^(anuales|anual|yearly)$/.test(n1) ? "yearly" as const : null;
+          const afterCad = n1 === "x" ? unitCadW(n2) : (n1 === "cada" || n1 === "al" || n1 === "por" || n1 === "per") ? unitCadW(n2) : (n1 === "a" && n2 === "la") ? unitCadW(n3) : (n1 === "a" && n2 === "month") ? "monthly" as const : (n1 === "a" && n2 === "week") ? "weekly" as const : (n1 === "a" && n2 === "year") ? "yearly" as const : null;
+          cad = adjCad ?? afterCad;
+        }
+      }
+      if (!cad && /\b(diarios|diario|cada dia|a diario|daily|a day|per day|each day)\b/.test(folded)) {
+        const [ty2, tm2, td2] = c.today.split("-").map(Number);
+        const [hy2, hm2, hd2] = horizon.date.split("-").map(Number);
+        const days = Math.max(0, Math.round((Date.UTC(hy2, hm2 - 1, hd2) - Date.UTC(ty2, tm2 - 1, td2)) / 86400000));
+        const juntoD = aporte * days;
+        const totalD = stock59.total + juntoD;
+        return {
+          kind: "answer", family: "proyeccion",
+          verdict: L(c.lang, `Si apartaras ${c.money(aporte)} a diario, ${hLabel} tendrías ${c.money(totalD)} en ahorros: hoy constan ${c.money(stock59.total)} guardados, y caben ${days} aportes diarios de ${c.money(aporte)} (${c.money(juntoD)}).`, `If you set aside ${c.money(aporte)} every day, ${hLabel} you'd have ${c.money(totalD)} in savings: today shows ${c.money(stock59.total)} saved, and ${days} daily set-asides of ${c.money(aporte)} fit (${c.money(juntoD)}).`),
+          pieces: [
+            { label: L(c.lang, "Consta hoy en ahorros", "Recorded in savings today"), minor: stock59.total },
+            { label: L(c.lang, `${days} aportes diarios de ${c.money(aporte)}`, `${days} daily set-asides of ${c.money(aporte)}`), minor: juntoD },
+            { label: L(c.lang, "Tendrías en ahorros", "You'd have in savings"), minor: totalD },
+          ],
+          note: L(c.lang, "El supuesto, dicho: el aporte se repite sin fallar y no rinde interés — tu libro no promete ninguno — y nada se anotó.", "The assumption, stated: the set-aside repeats without fail and earns no interest — your book promises none — and nothing was recorded."),
+          source: ["ahorros.stock", "asesor.lectura"], lines: 0,
+          actions: reportDoor(c, "ahorros.stock", "Verlo en Ahorros", "See it in Savings"),
+        };
+      }
       if (!cad) {
         return {
           kind: "ask-back", family: "proyeccion",
@@ -6407,7 +6507,6 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
           source: ["ahorros.stock"],
         };
       }
-      const hLabel = L(c.lang, horizon.es, horizon.en);
       if (cad === "once") {
         const total = stock59.total + aporte;
         return {
@@ -6455,9 +6554,16 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
         ],
         note: null,
       };
+      /* PROYECCIÓN (Regla de 50, 2026-12-03): LA COBERTURA SIN
+       * PRECIO — la pregunta «¿me da para…?» pide un sí o un no
+       * sobre un precio que no trae; la caminata daba el total a
+       * secas y el sí quedaba en el aire. El total se dice y la
+       * cobertura se declara atada a su precio, como en la puerta
+       * de la proyección. */
+      const cover59 = /(me da|alcanza para|cubro|cubre|cubierto|does it cover|will (it|that) cover|cover the|enough for)/.test(folded);
       return {
         kind: "answer", family: "proyeccion",
-        verdict: L(c.lang, `Si apartaras ${c.money(aporte)} ${cadLabel}, ${hLabel} tendrías ${c.money(total)} en ahorros: hoy constan ${c.money(stock59.total)} guardados, y de aquí a entonces caben ${n} aportes de ${c.money(aporte)} (${c.money(junto)}).`, `If you set aside ${c.money(aporte)} ${cadLabel}, ${hLabel} you'd have ${c.money(total)} in savings: today shows ${c.money(stock59.total)} saved, and ${n} set-asides of ${c.money(aporte)} fit between now and then (${c.money(junto)}).`),
+        verdict: L(c.lang, `Si apartaras ${c.money(aporte)} ${cadLabel}, ${hLabel} tendrías ${c.money(total)} en ahorros: hoy constan ${c.money(stock59.total)} guardados, y de aquí a entonces caben ${n} aportes de ${c.money(aporte)} (${c.money(junto)}).`, `If you set aside ${c.money(aporte)} ${cadLabel}, ${hLabel} you'd have ${c.money(total)} in savings: today shows ${c.money(stock59.total)} saved, and ${n} set-asides of ${c.money(aporte)} fit between now and then (${c.money(junto)}).`) + (cover59 ? L(c.lang, " Si eso cubre lo que preguntas depende de su precio, que no viene en la pregunta ni consta en tu libro.", " Whether that covers what you ask depends on its price, which isn't in the question or recorded in your book.") : ""),
         pieces: [
           { label: L(c.lang, "Consta hoy en ahorros", "Recorded in savings today"), minor: stock59.total },
           { label: L(c.lang, `${n} aportes de ${c.money(aporte)}`, `${n} set-asides of ${c.money(aporte)}`), minor: junto },
@@ -8556,9 +8662,20 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
   const paceGoal = /(cada (semana|mes|quincena|viernes|dia)|every (week|month|friday|day)|por (semana|mes|quincena)|a la semana|weekly|monthly|per (week|month))/.test(folded)
     && /(apart|set aside|setting aside|saving|save|guardando|ahorrando)/.test(folded)
     && !/(cuanto tendre|cuanto voy a tener|cuanto juntare|cuanto voy a juntar|how much will i have)/.test(folded)
-    && (/(c\$|\$)\s?[\d]/.test(foldedNoPace) || goalThing) && (gapForm || reachForm) && !cfFrame;
+    && (/((c\$|\$)\s?[\d]|[\d][\d.,]*\s?(dolares|dollars|cordobas))/.test(foldedNoPace) || goalThing) && (gapForm || reachForm) && !cfFrame;
   const whenForm = /(en que mes|para cuando|cuando (junto|lleg|tengo)|when will i|when do i (reach|have))/.test(folded) && ctxMeta && !cfFrame;
-  if (!tardaria && !gap && !reach && !whenForm && !paceGoal && !/(cuanto (tengo|debo|necesito|hay) que (ahorrar|guardar|apartar)|cuanto (debo|deberia|necesito) (ahorrar|apartar)|cuanto ahorrar|cuanto apartar|how much (do i|should i|would i) (need to )?(save|set aside|put away)|how much to save)/.test(folded)) return null;
+  if (!tardaria && !gap && !reach && !whenForm && !paceGoal && !/(cuanto (tengo|debo|necesito|hay) que (ahorrar|guardar|apartar)|cuanto (debo|deberia|necesito) (ahorrar|apartar)|cuanto ahorrar|cuanto apartar|how much (do i|should i|would i) (need to )?(save(?! up)|set aside|put away)|how much to save)/.test(folded)) return null;
+  /* PROYECCIÓN (Regla de 50, 2026-12-03): «save up» (juntar) no
+   * es «save» (cuánto ahorrar): la puerta de arriba ya no lo oye
+   * como prescripción — «how much do I save up in a year?»
+   * pregunta el total juntado, no el apartado debido. Y la
+   * llegada con meta y fecha NO cede desde aquí: el banco del
+   * encargo 4 (otra mano, filtrado por Hark) etiqueta esa forma
+   * como de esta familia — la boca del ritmo y del alcance es
+   * de la meta, con cosa o sin ella; la cesión que se probó
+   * robó 53 bien de ese banco y se retiró entera. La frontera
+   * fina quedó del otro lado: la proyección cede la llegada
+   * con meta y horizonte en su propia puerta. */
   const amounts = amountsUp;
   // OLA 28 (Familia 2, E28-2): el plazo oye «in» además de «en» —
   // la regex traía «(meses|months)» bilingüe tras un «en» solo
@@ -16688,15 +16805,29 @@ function answerSingle(
   // crudo y caía a otra familia; el Camino merece la misma
   // ortografía reparada que el resto de la casa.
   if (parseQuestion(rawR, parseCtx)?.intent === "reach") {
-    const base: AskResult = answerQuestion(state, key, lang, names, rawR, parseCtx, today, c.mode);
-    if (base.kind === "answer") {
-      return {
-        kind: "answer", family: "reach", verdict: base.verdict,
-        pieces: base.pieces, note: base.note, draft: base.draft,
-        source: ["asesor.lectura"], lines: 0,
-      };
+    /* PROYECCIÓN (Regla de 50, 2026-12-03): LA LLEGADA A LA META
+     * AL RITMO NO ES LA CAMINATA DEL SALDO — «when do I reach
+     * $1,000 if I keep this up?» trae cifra-meta y ritmo y ninguna
+     * fecha: el Camino la caminaba contra el saldo y moría en la
+     * cuenta que falta, cuando su respuesta es el plazo al ritmo
+     * medido — la llegada sin horizonte de la proyección, que su
+     * gemela española ya sirve. Sin fecha y con meta y ritmo a la
+     * vista, el Camino cede y la cascada sigue; con fecha, o sin
+     * ritmo, el alcance sigue siendo suyo. */
+    const reachGoalPace = amountsIn(rawR, c.display).length > 0
+      && /(keep this up|keep it up|keep going|keep saving|at (this|my)( current)? (pace|rate)|current (pace|saving pace)|ritmo|si sigo|sigo asi|a este ritmo|al ritmo|my pace|this pace)/.test(folded)
+      && !horizonOf(folded, c.today);
+    if (!reachGoalPace) {
+      const base: AskResult = answerQuestion(state, key, lang, names, rawR, parseCtx, today, c.mode);
+      if (base.kind === "answer") {
+        return {
+          kind: "answer", family: "reach", verdict: base.verdict,
+          pieces: base.pieces, note: base.note, draft: base.draft,
+          source: ["asesor.lectura"], lines: 0,
+        };
+      }
+      return { kind: "unknown" };
     }
-    return { kind: "unknown" };
   }
   // 0-- · RAMA AGENTE E2 · LA PREGUNTA EN FIGURADO («¿estoy palmado?»,
   // «¿tengo un dineral?») se juzga ANTES que la capacidad: su voz es

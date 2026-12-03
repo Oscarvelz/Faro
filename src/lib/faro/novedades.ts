@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.551",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "El Asesor proyecta tu guardado: cuánto tendrías y cuándo llegas", en: "The Advisor projects your savings: how much you'd have and when you get there" },
+    points: {
+      es: [
+        "Pregunta «¿cuánto tendría a fin de año si aparto 100 cada mes?» y el Asesor suma tu guardado de hoy con los aportes que caben hasta esa fecha, diciendo el supuesto: sin interés y con el aporte constante.",
+        "También contesta la llegada sin fecha: «¿cuándo llego a 1,000 si sigo así?» se calcula con tu ritmo medido, y si la meta ya está cubierta te dice que ya lo tienes.",
+        "Si traes un monto sin decir cada cuánto lo apartas, no adivina: te pregunta si es cada semana, cada mes o una sola vez.",
+      ],
+      en: [
+        "Ask 'how much would I have by the end of the year if I set aside 100 every month?' and the Advisor adds today's savings to the set-asides that fit up to that date, stating the assumption: no interest and a steady set-aside.",
+        "It also answers arrival with no date: 'when do I reach 1,000 if I keep this up?' is computed at your measured pace, and if the goal is already covered it tells you that you already have it.",
+        "If you bring an amount without saying how often you set it aside, it doesn't guess: it asks whether it's every week, every month or just once.",
+      ],
+    },
+  },
+  {
     version: "1.3.550",
     date: "2026-12-02",
     level: "grande",
