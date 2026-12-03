@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.573",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "El cuento de tu mes, solo de tu dinero", en: "Your month's story, only from your money" },
+    points: {
+      es: [
+        "«¿Cómo fue?» ya no abre el relato de tu mes para cualquier cosa: el clima, un concierto, una fiesta o tus vacaciones ya no reciben el cuento de tu dinero, y el «¿cómo fue?» a secas tampoco.",
+        "El relato es solo tuyo: el mes de tu hermano y los períodos que no se pueden fechar («mi primer mes») ya no se cuentan con tus piezas, y un año que tu libro no guarda no se narra en ceros.",
+        "El inglés ganó sus formas: el resumen de un mes («summary of last month»), el «how did I do» y el año en posesivo («my year») llegan a su respuesta, y el «am I doing well» también.",
+      ],
+      en: [
+        "\"How was it?\" no longer opens your month's story for just anything: the weather, a concert, a party or your vacation no longer get your money's tale, and a bare \"how was it?\" doesn't either.",
+        "The story is yours alone: your brother's month and periods that can't be dated (\"my first month\") are no longer told with your pieces, and a year your book doesn't hold isn't narrated in zeros.",
+        "English gained its forms: a month's summary (\"summary of last month\"), \"how did I do\" and the possessive year (\"my year\") reach their answers, and \"am I doing well\" does too.",
+      ],
+    },
+  },
+  {
     version: "1.3.572",
     date: "2026-12-03",
     level: "grande",

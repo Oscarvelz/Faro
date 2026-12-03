@@ -3327,7 +3327,11 @@ function periodOf(c: Ctx, folded: string): Period {
     const y = String(Number(c.key.slice(0, 4)) - 1);
     return { kind: "year", year: y, label: L(c.lang, "el año pasado", "last year") };
   }
-  if (/\bano\b|este ano|this year/.test(folded)) {
+  /* REGLA DE 50 DE RELATOR (2026-12-03): el año en
+   * posesivo inglés («my year») también es este año — la
+   * rama oía «ano» y «this year», y «how was my year?»
+   * caía al mes en curso con su relato. */
+  if (/\bano\b|este ano|this year|\bmy year\b/.test(folded)) {
     return { kind: "year", year: c.key.slice(0, 4), label: L(c.lang, "este año", "this year") };
   }
   // OLA 23 · LA QUINCENA — el período propio del mundo que cobra por
@@ -12977,8 +12981,31 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
  * el relato de un período compuesto de las piezas de siempre (entró,
  * salió, la mayor partida, la línea mayor), con su puerta a Estudio. */
 function relatorAnswer(c: Ctx, folded: string): BankResult | null {
-  const whereGoes = /(en que se me va|a donde (se )?va mi dinero|en que gasto mas|where does my money go|what do i spend (the )?most|en que se me (esta|va) (yendo|escapando)|se me esta yendo el dinero|where is my money going|where'?s my money going)/.test(folded);
-  const howWas = /(como fue|como estuvo|como me fue|resumen de|how was)/.test(folded);
+  /* REGLA DE 50 DE RELATOR (2026-12-03): el relato es del
+   * dueño del libro y de su dinero — tres vetos en la
+   * cabeza. El tercero en parentesco («¿cómo fue el mes de
+   * mi hermano?») recibía mi mes entero. El mundo fuera del
+   * libro (el clima, el concierto, la fiesta, el examen, las
+   * vacaciones) recibía el relato de mi mes con su etiqueta.
+   * Y el período que no se puede fechar («mi primer mes»)
+   * caía al mes en curso disfrazado. */
+  if (/\b(mi|su) (hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b|my (brother|sister|husband|wife|son|daughter|partner|father|mother)('s)?\b/.test(folded)) return null;
+  if (/\b(clima|weather|concierto|concert|fiesta|party|partido|examen|exam|boda|wedding|vacaciones|vacation|honeymoon)\b/.test(folded)) return null;
+  if (/\b(primer|primera) (mes|semana)|first (month|week)\b/.test(folded)) return null;
+  /* REGLA DE 50 DE RELATOR (2026-12-03): las dos bocas
+   * llevan su ancla. La del «a dónde va» exige la palabra
+   * del dinero o del gasto («¿en qué se me va el tiempo?»
+   * recibía el relato de mi dinero). La del «cómo fue»
+   * desnuda exige un período o el dinero («¿cómo fue?»
+   * sobre cualquier cosa recibía mi mes); las formas con
+   * dueño («cómo me fue», el resumen) ya traen el ancla en
+   * sí. El resumen inglés y el «how did I do» entran a la
+   * boca: callaban o caían en la aclaración de gustos. */
+  const whereGoes = /(en que se me va|a donde (se )?va mi dinero|en que gasto mas|where does my money go|what do i spend (the )?most|en que se me (esta|va) (yendo|escapando)|se me esta yendo el dinero|where is my money going|where'?s my money going)/.test(folded)
+    && /(dinero|money|gast|spend|compr|pago|pay|cobro|charge)/.test(folded);
+  const howWas = /(como me fue|resumen de|summary of|month'?s summary|how did i do)/.test(folded)
+    || (/(como fue|como estuvo|how was)/.test(folded)
+      && /\b(mes|month|ano|year|semana|week|dinero|money|finanzas|gastos|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(folded));
   if (!whereGoes && !howWas) return null;
   const p = periodOf(c, folded);
   /* REGLA DE 50 DE SÍNTESIS (2026-12-03): el relato de un mes
@@ -12988,6 +13015,13 @@ function relatorAnswer(c: Ctx, folded: string): BankResult | null {
    * de historia. Si el mes resuelto no tiene ni cubeta en el
    * libro, la familia cede: ese tiempo no se narra. */
   if (p.kind === "month" && p.key !== c.key && !(p.key in c.state.months)) return null;
+  /* REGLA DE 50 DE RELATOR (2026-12-03): la misma cesión
+   * para el año entero fuera del libro — «¿cómo fue mi año
+   * pasado?» con un libro que empieza este año recibía
+   * «entraron $0 y salieron $0» de un año que el libro no
+   * guarda: el cero disfrazado que la cesión de la 571
+   * mató para los meses. */
+  if (p.kind === "year" && !Object.keys(c.state.months).some((k) => k.startsWith(p.year))) return null;
   const pool = allLines(c).filter((l) => inPeriod(c, l, p));
   const spendPool = pool.filter((l) => isOut(l) && roleOf(c.state, l.categoryId) !== "savings");
   const income = pool.filter((l) => l.kind.startsWith("income")).reduce((a, l) => a + view(c, l), 0);
@@ -14024,8 +14058,11 @@ function sintesisAnswer(c: Ctx, folded: string): BankResult | null {
   /* POD 3 · OLEADA DE AMISTAD (2026-11-29): «¿voy bien este mes?»
    * a secas callaba — la síntesis pedía la marca de comparación
    * escrita. Ir bien se mide contra el mismo tramo del mes
-   * pasado, y eso se dice con las dos cifras. */
-  if (/(voy bien|voy mal|como va (el|mi) mes|how'?s (the|my) month (going|looking)|is my month (ok|going well))/.test(folded)) {
+   * pasado, y eso se dice con las dos cifras.
+   * REGLA DE 50 DE RELATOR (2026-12-03): el espejo inglés de
+   * «voy bien» («am I doing well this month?») no estaba en
+   * la puerta y callaba: entra con su forma. */
+  if (/(voy bien|voy mal|como va (el|mi) mes|how'?s (the|my) month (going|looking)|is my month (ok|going well)|am i doing well)/.test(folded)) {
     /* REGLA DE 50 DE SÍNTESIS (2026-12-03): el dominio manda
      * sobre la forma — «¿voy bien este mes en el trabajo?»
      * recibía la lectura del dinero: el voy bien de esta
