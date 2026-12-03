@@ -2359,12 +2359,26 @@ function recenciaAnswer(c: Ctx, folded: string): BankResult | null {
    * pregunta es de la agenda (su ventana sí fecha lo que viene):
    * esta familia cede. La próxima paga ya volvió por su rama. */
   if (/(proximo|proxima|siguiente|next|upcoming)/.test(folded) && !/(ultim|last)/.test(folded)) return null;
+  // REGLA DE 50 DE RECENCIA (2026-12-03): lo último en futuro
+  // («¿cuándo será la última vez que me paguen?») no se
+  // contesta con una línea pasada como si respondiera: la
+  // rama de la próxima paga ya corrió arriba con sus formas
+  // propias, y lo que queda enmarcado en futuro no es de
+  // esta máquina.
+  if (/(sera|seria|will be|will\b[^.?!]{0,24}\bbe\b)/.test(folded) && /(ultim|last)/.test(folded)) return null;
   let pool: Line[] = [];
   let what = "";
-  if (/pagaron|me pagaron|got paid|get paid|salary|salario/.test(folded) || (/ultim/.test(folded) && /ingreso|pago que recibi/.test(folded))) {
+  if (/pagaron|me pagaron|got paid|get paid|salary|salario/.test(folded) || (/(ultim|last)/.test(folded) && /ingreso|income|pago que recibi/.test(folded))) {
     pool = lines.filter((l) => l.kind.startsWith("income"));
     what = L(c.lang, "el último ingreso", "the last income");
-  } else if (/remesa|remittance|remit|envie|mande|sent/.test(folded)) {
+  } else if (c.lang === "en" ? /remesa|remittance|remit|sent/.test(folded) : /remesa|remittance|remit|envie|mande|sent/.test(folded)) {
+    // REGLA DE 50 DE RECENCIA (2026-12-03): en un libro en
+    // inglés, «envie|mande» no abren esta rama — la reparación
+    // de erratas convierte el «made» inglés («the last entry I
+    // made») en «mande», y la última entrada del libro se
+    // servía como «la última remesa». Las formas españolas del
+    // verbo solo mandan en el libro en español; el inglés abre
+    // la rama con sus propias palabras (sent, remittance).
     // OLA 27 (Familia 5, Q27-3): la persona se resuelve TAMBIÉN por su
     // alias aprendido (remitPersonOf), y la que no se resuelve se
     // nombra — jamás se degrada en silencio a la última remesa global.
@@ -2391,10 +2405,17 @@ function recenciaAnswer(c: Ctx, folded: string): BankResult | null {
       };
     }
     what = person ? L(c.lang, `la última remesa a ${person.name}`, `the last remittance to ${person.name}`) : L(c.lang, "la última remesa", "the last remittance");
-  } else if (/cuota/.test(folded)) {
+  } else if (/(cuota|installment|dues)/.test(folded)) {
     pool = lines.filter((l) => l.kind === "subscription" || (l.recurring && isOut(l)));
     what = L(c.lang, "el último pago de cuotas", "the last dues payment");
-  } else if (filterOf(c, folded) || /pague|pago|paid|pay/.test(folded)) {
+  } else if ((filterOf(c, folded) || /pague|pago|paid|pay/.test(folded)) && !/tienda|store/.test(folded)) {
+    // REGLA DE 50 DE RECENCIA (2026-12-03): la tienda nombrada
+    // se juzga en su rama, no en la amplia — «at what store
+    // did I buy last?» caía en la rama amplia y servía «el
+    // último pago» (el Café) como si fuera la tienda; en
+    // español la misma pregunta callaba en su rama. Con la
+    // tienda nombrada, manda su rama y su silencio honesto
+    // cuando el libro no guarda tiendas.
     // RECENCIA AMPLIA (ola 2, especímenes del 2026-11-21): «la última
     // vez que pagué X» ya no vive solo en los cajones fijos — X se
     // resuelve con el MISMO filtro de historia (palabra entera) y, si
@@ -2402,14 +2423,27 @@ function recenciaAnswer(c: Ctx, folded: string): BankResult | null {
     // línea. Lo que no resuelve cae al registro general, no al silencio.
     const filter = filterOf(c, folded);
     const outs = lines.filter((l) => isOut(l));
-    pool = filter ? outs.filter((l) => filter(l)) : outs.filter((l) =>
+    // REGLA DE 50 DE RECENCIA (2026-12-03): el concepto nombrado
+    // manda sobre la categoría. «When did I last buy at the
+    // supermarket?» resolvía por el filtro de historia a la
+    // categoría de alimentos — y su última línea era el Café,
+    // no el Súper: la palabra del concepto («super») vive como
+    // PREFIJO de la palabra de la frase («supermarket»,
+    // «supermercado»), así que la piscina del concepto se
+    // calcula primero y con ese casamiento ancho; solo si el
+    // concepto no nombra nada manda el filtro de la categoría.
+    const conceptPool = outs.filter((l) =>
+      foldQ(l.concept).split(/[^a-z0-9]+/).some((w) => w.length >= 5 && (new RegExp(`(^|[^a-z0-9])${w}([^a-z0-9]|$)`).test(folded) || folded.split(/[^a-z0-9]+/).some((pw) => pw.length > w.length && pw.startsWith(w)))));
+    if (conceptPool.length) { pool = conceptPool; what = L(c.lang, "la última vez de eso", "the last time of that"); }
+    else if (filter) pool = outs.filter((l) => filter(l));
+    else pool = outs.filter((l) =>
       foldQ(l.concept).split(/[^a-z0-9]+/).some((w) => w.length >= 5 && new RegExp(`(^|[^a-z0-9])${w}([^a-z0-9]|$)`).test(folded)));
-    if (pool.length) what = L(c.lang, "la última vez de eso", "the last time of that");
+    if (!pool.length) { pool = outs; what = L(c.lang, "el último pago", "the last payment"); }
+    else if (!conceptPool.length) what = L(c.lang, "la última vez de eso", "the last time of that");
     // OLA 9 (CAZA-DIARIA C1, el peor crimen de la caza): la caída era
     // TODO el stream — «¿cuál fue la última cosa que pagué?» presentó
     // un INGRESO («Negocio propio») como pago. La caída de una pregunta
     // de pago respeta su dirección: cae a los pagos, jamás al stream.
-    else { pool = outs; what = L(c.lang, "el último pago", "the last payment"); }
   } else if (/tienda|store/.test(folded)) {
     pool = lines.filter((l) => l.kind === "purchase" && !!l.storeId);
     what = L(c.lang, "la última tienda", "the last store");
@@ -2436,7 +2470,22 @@ function recenciaAnswer(c: Ctx, folded: string): BankResult | null {
     // vendí, regalé, cobré) no se disfraza con «el último registro»:
     // ante «¿cuándo presté?» el stream entero respondía con un ingreso.
     // La clase pedida no vive aquí → silencio honesto.
-    if (/(prest|vendi|vend|regal|alquil|cobre|lend| lent|borrow|sold|gave away|rented)/.test(folded)) return null;
+    if (/(prest|vendi|vend|regal|alquil|cobre|lend| lent|borrow|sold|gave away|rented|gave\b[^.?!]{0,20}\baway|charged|travelled|traveled|viaje|viajo|viajar)/.test(folded)) return null;
+    // REGLA DE 50 DE RECENCIA (2026-12-03): el lugar o la cosa
+    // nombrados tras la preposición que el libro no tiene
+    // («fui al cine», «went to the movies») no se disfrazan
+    // con el último registro del libro: la pregunta nombra
+    // algo y ese algo no está — silencio honesto, como manda
+    // el registro de la familia. La palabra se busca en los
+    // conceptos y en las categorías del libro; si vive en
+    // alguno, la caída al registro general sigue en pie.
+    const namedPlace = folded.match(/(?:\b(?:al|a la|a el|to the|to a)\s+)(\w{4,})/);
+    if (namedPlace) {
+      const w = namedPlace[1];
+      const known = lines.some((l) => foldQ(l.concept).split(/[^a-z0-9]+/).includes(w))
+        || Object.values(c.state.structure ?? {}).some((cat: any) => cat && typeof cat === "object" && foldQ(String((cat as any).name ?? (cat as any).nameKey ?? "")).split(/[^a-z0-9]+/).includes(w));
+      if (!known) return null;
+    }
     pool = lines;
     what = L(c.lang, "el último registro", "the last entry");
   }
@@ -18370,7 +18419,7 @@ function answerSingle(
   // compra más reciente», «most recently» — la puerta solo oía
   // «ultim» y las formas inglesas con «the last», y la mitad del
   // espacio moría antes de llegar a la familia.
-  if (/(ultim|last time|last thing|last (remittance|remesa|amount|send|sent|payment|pago|purchase|expense|buy)|last (get|got) paid|buy last|bought last|(compra|gasto|pago|ingreso|remesa) mas reciente|lo mas reciente|most recent|cuando fue|pagar de nuevo|van a pagar|cuando (me pagan|cobro)|proximo (pago|sueldo|salario|ingreso)|proxima paga|next pay|get paid again|when (will|do) i get paid|when did i last|what was the last|the last (amount|payment|paycheck|remittance)|ya (cayo|callo|entro|llego|aparecio)|todavia no (cayo|entro|llego|aparece)|(revisa|checa|fijate|confirmame|revisame|verifica) si ya|has it arrived|come in yet|has (my|the|it) .* (landed|arrived)|llego mi (salario|sueldo|pago|cheque)|ha llegado mi)/.test(folded)) {
+  if (/(ultim|last time|last thing|last (remittance|remesa|amount|send|sent|payment|pago|purchase|expense|buy|entry|record|installment|income|ingreso)|my last (installment|entry|record)|last (get|got) paid|buy last|bought last|(compra|gasto|pago|ingreso|remesa) mas reciente|lo mas reciente|most recent|cuando fue|pagar de nuevo|van a pagar|cuando (me pagan|cobro)|proximo (pago|sueldo|salario|ingreso)|proxima paga|next pay|get paid again|when (will|do) i get paid|when did i last|what was the last|the last (amount|payment|paycheck|remittance|income)|ya (cayo|callo|entro|llego|aparecio)|todavia no (cayo|entro|llego|aparece)|(revisa|checa|fijate|confirmame|revisame|verifica) si ya|has it arrived|come in yet|has (my|the|it) .* (landed|arrived)|llego mi (salario|sueldo|pago|cheque)|ha llegado mi)/.test(folded)) {
     const r = recenciaAnswer(c, folded);
     if (r) return r;
   }

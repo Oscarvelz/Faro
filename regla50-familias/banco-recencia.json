@@ -1,0 +1,523 @@
+[
+ {
+  "clase": "construccion",
+  "en": "When did I last get paid?",
+  "es": "¿Cuándo fue la última vez que me pagaron?",
+  "esperada": {
+   "cifras": [
+    "$1,500.00"
+   ],
+   "familia": "recencia",
+   "sustancia": "La última paga: el Salario del 5 de octubre.",
+   "tipo": "responde"
+  },
+  "id": "RC-01",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was the last amount I sent to Mom?",
+  "es": "¿Cuál fue el último monto que envié a mamá?",
+  "esperada": {
+   "cifras": [
+    "$170.00"
+   ],
+   "familia": "recencia",
+   "sustancia": "La última remesa a Mamá: el 3 de octubre.",
+   "tipo": "responde"
+  },
+  "id": "RC-02",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was the last thing I bought?",
+  "es": "¿Qué fue lo último que compré?",
+  "esperada": {
+   "cifras": [
+    "$6.00"
+   ],
+   "familia": "recencia",
+   "sustancia": "La última compra: el Café del 21 de octubre.",
+   "tipo": "responde"
+  },
+  "id": "RC-03",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "When was my last installment payment?",
+  "es": "¿Cuándo fue el último pago de mis cuotas?",
+  "esperada": {
+   "cifras": [
+    "$68.26"
+   ],
+   "familia": "recencia",
+   "sustancia": "La última cuota: el 15 de octubre. El inglés entra por installment, palabra que la rama de cuotas no oía.",
+   "tipo": "responde"
+  },
+  "id": "RC-04",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "When was the last entry I made?",
+  "es": "¿Cuándo fue el último registro que hice?",
+  "esperada": {
+   "cifras": [
+    "$6.00"
+   ],
+   "familia": "recencia",
+   "sustancia": "El último registro del libro: el Café del 21. El inglés ya no cae en la remesa: la reparación volvía «made» en «mande» y la rama de remesas lo oía como enviar.",
+   "tipo": "responde"
+  },
+  "id": "RC-05",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "When did I last buy at the supermarket?",
+  "es": "¿Cuándo fue la última vez que compré en el súper?",
+  "esperada": {
+   "cifras": [
+    "$90.00"
+   ],
+   "familia": "recencia",
+   "sustancia": "La última vez del súper: el 14 de octubre. El concepto nombrado manda sobre la categoría: la palabra del concepto vive como prefijo de supermarket.",
+   "tipo": "responde"
+  },
+  "id": "RC-06",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "Has my salary landed yet?",
+  "es": "¿Ya cayó el salario?",
+  "esperada": {
+   "cifras": [
+    "$1,500.00"
+   ],
+   "familia": "recencia",
+   "sustancia": "La llegada se confirma con su fecha: cayó el lunes 5 de octubre.",
+   "tipo": "responde"
+  },
+  "id": "RC-07",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my last purchase?",
+  "es": "¿Cuál fue mi última compra?",
+  "esperada": {
+   "cifras": [
+    "$6.00"
+   ],
+   "familia": "recencia",
+   "sustancia": "La última compra: el Café del 21.",
+   "tipo": "responde"
+  },
+  "id": "RC-08",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my last expense?",
+  "es": "¿Cuál fue mi último gasto?",
+  "esperada": {
+   "cifras": [
+    "$6.00"
+   ],
+   "familia": "recencia",
+   "sustancia": "El último gasto: el Café del 21 — la rama del gasto respeta su dirección, salidas.",
+   "tipo": "responde"
+  },
+  "id": "RC-09",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "When was the last time I paid rent?",
+  "es": "¿Cuándo fue la última vez que pagué la renta?",
+  "esperada": {
+   "cifras": [
+    "$450.00"
+   ],
+   "familia": "recencia",
+   "sustancia": "La última vez de la renta: el 1 de octubre, por la rama ancha con el concepto.",
+   "tipo": "responde"
+  },
+  "id": "RC-10",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "When was the last time I paid for gas?",
+  "es": "¿Cuándo fue la última vez que pagué gasolina?",
+  "esperada": {
+   "cifras": [
+    "$120.00"
+   ],
+   "familia": "recencia",
+   "sustancia": "La última vez de la gasolina: el 15 de octubre.",
+   "tipo": "responde"
+  },
+  "id": "RC-11",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "When do I get paid again?",
+  "es": "¿Cuándo me pagan de nuevo?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "4 de noviembre"
+    ],
+    "en": [
+     "November 4"
+    ]
+   },
+   "familia": "recencia",
+   "sustancia": "La otra mitad de la familia, la próxima paga: el 4 de noviembre, cada 30 días desde la última del 5 de octubre. El veredicto fecha la paga que viene; no trae monto.",
+   "tipo": "responde"
+  },
+  "id": "RC-12",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "When was the last time I sent money to Mom?",
+  "es": "¿Cuándo fue la última vez que le mandé dinero a mamá?",
+  "esperada": {
+   "cifras": [
+    "$170.00"
+   ],
+   "familia": "recencia",
+   "sustancia": "La última remesa a Mamá, en la forma larga: el 3 de octubre.",
+   "tipo": "responde"
+  },
+  "id": "RC-13",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was the last remittance?",
+  "es": "¿Cuál fue la última remesa?",
+  "esperada": {
+   "cifras": [
+    "$170.00"
+   ],
+   "familia": "recencia",
+   "sustancia": "La última remesa sin persona nombrada: la de Mamá, el 3 de octubre.",
+   "tipo": "responde"
+  },
+  "id": "RC-14",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my last income?",
+  "es": "¿Cuál fue mi último ingreso?",
+  "esperada": {
+   "cifras": [
+    "$1,500.00"
+   ],
+   "familia": "recencia",
+   "sustancia": "El último ingreso: el Salario del 5. El inglés entra por income, que ni la puerta ni la rama oían.",
+   "tipo": "responde"
+  },
+  "id": "RC-15",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was the last thing I paid?",
+  "es": "¿Qué fue lo último que pagué?",
+  "esperada": {
+   "cifras": [
+    "$6.00"
+   ],
+   "familia": "recencia",
+   "sustancia": "El último pago: el Café del 21 — la caída de la pregunta de pago cae a los pagos, nunca a un ingreso.",
+   "tipo": "responde"
+  },
+  "id": "RC-16",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "When was the last time I bought gas?",
+  "es": "¿Cuándo fue la última vez que compré gasolina?",
+  "esperada": {
+   "cifras": [
+    "$120.00"
+   ],
+   "familia": "recencia",
+   "sustancia": "La última vez de la gasolina por la forma de compra: el 15 de octubre.",
+   "tipo": "responde"
+  },
+  "id": "RC-17",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "When was the last time I went to the supermarket?",
+  "es": "¿Cuándo fue la última vez que fui al súper?",
+  "esperada": {
+   "cifras": [
+    "$90.00"
+   ],
+   "familia": "recencia",
+   "sustancia": "La última vez del súper con el verbo ir: el 14 de octubre — el lugar nombrado SÍ vive en el libro y la rama ancha lo sirve.",
+   "tipo": "responde"
+  },
+  "id": "RC-18",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was the last amount I sent to my brother?",
+  "es": "¿Cuál fue el último monto que envié a mi hermano?",
+  "esperada": {
+   "cifras": [],
+   "familia": "recencia",
+   "sustancia": "La declaración de la persona que no existe: la familia contesta nombrando que no sabe quién es el hermano en el libro, sin entregar la remesa de otra persona.",
+   "tipo": "responde"
+  },
+  "id": "RC-19",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "Has the bonus landed yet?",
+  "es": "¿Ya cayó el bono?",
+  "esperada": {
+   "cifras": [],
+   "familia": "recencia",
+   "sustancia": "La llegada que no se ve: la familia declara que no hay ninguna entrada con ese nombre, sin inventar la fecha.",
+   "tipo": "responde"
+  },
+  "id": "RC-20",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "Has the remittance come in yet?",
+  "es": "¿Ya entró la remesa?",
+  "esperada": {
+   "cifras": [],
+   "familia": "recencia",
+   "sustancia": "La remesa es una salida, no una entrada: la rama de llegadas declara que no hay entrada con ese nombre.",
+   "tipo": "responde"
+  },
+  "id": "RC-21",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have left?",
+  "es": "¿Cuánto me queda?",
+  "esperada": {
+   "cifras": [
+    "$245.74"
+   ],
+   "familia": "total",
+   "sustancia": "La queda del mes es de total, no de recencia.",
+   "tipo": "vecina"
+  },
+  "id": "RC-22",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have saved?",
+  "es": "¿Cuánto tengo ahorrado?",
+  "esperada": {
+   "cifras": [
+    "$300.00"
+   ],
+   "familia": "ahorros",
+   "sustancia": "El guardado es de ahorros.",
+   "tipo": "vecina"
+  },
+  "id": "RC-23",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I send to Mom this month?",
+  "es": "¿Cuánto envié a mamá este mes?",
+  "esperada": {
+   "cifras": [
+    "$170.00"
+   ],
+   "familia": "remesas",
+   "sustancia": "La suma del mes a una persona es de remesas; recencia da la última, no la suma.",
+   "tipo": "vecina"
+  },
+  "id": "RC-24",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "When will my next payment be?",
+  "es": "¿Cuándo será mi próximo pago?",
+  "esperada": {
+   "cifras": [
+    "$68.26"
+   ],
+   "familia": "agenda",
+   "sustancia": "Lo que viene es de la agenda: la cuota del 15 de noviembre.",
+   "tipo": "vecina"
+  },
+  "id": "RC-25",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend at the supermarket this month?",
+  "es": "¿Cuánto gasté en el súper este mes?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "$346.00"
+    ],
+    "es": [
+     "$340.00"
+    ]
+   },
+   "familia": "historia",
+   "sustancia": "La suma del mes es de historia. La divergencia por idioma queda nombrada: el español suma el concepto ($340.00) y el inglés la categoría ($346.00, con el Café) — su cura vive en la pasada de historia.",
+   "tipo": "vecina"
+  },
+  "id": "RC-26",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much can I spend today?",
+  "es": "¿Cuánto puedo gastar hoy?",
+  "esperada": {
+   "cifras": [
+    "$24.57"
+   ],
+   "familia": "promedio",
+   "sustancia": "El ritmo de hoy es de promedio: la queda repartida entre los 10 días que quedan.",
+   "tipo": "vecina"
+  },
+  "id": "RC-27",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "When was the last time I went to the movies?",
+  "es": "¿Cuándo fue la última vez que fui al cine?",
+  "esperada": {
+   "cifras": [],
+   "familia": "recencia",
+   "razon": "falta-dato",
+   "sustancia": "El lugar nombrado tras la preposición que el libro no tiene no se disfraza con el último registro.",
+   "tipo": "abstencion"
+  },
+  "id": "RC-28",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "At what store did I buy last?",
+  "es": "¿En qué tienda compré por última vez?",
+  "esperada": {
+   "cifras": [],
+   "familia": "recencia",
+   "razon": "falta-dato",
+   "sustancia": "El libro no guarda tiendas: la rama de la tienda calla en los dos idiomas, sin servir el último pago como si fuera la tienda.",
+   "tipo": "abstencion"
+  },
+  "id": "RC-29",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "When was the last time I lent money?",
+  "es": "¿Cuándo fue la última vez que presté dinero?",
+  "esperada": {
+   "cifras": [],
+   "familia": "recencia",
+   "razon": "otra-familia",
+   "sustancia": "Prestar no es una clase del stream: silencio honesto.",
+   "tipo": "abstencion"
+  },
+  "id": "RC-30",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "When was the last time I sold something?",
+  "es": "¿Cuándo fue la última vez que vendí algo?",
+  "esperada": {
+   "cifras": [],
+   "familia": "recencia",
+   "razon": "otra-familia",
+   "sustancia": "Vender no es una clase del stream: silencio honesto.",
+   "tipo": "abstencion"
+  },
+  "id": "RC-31",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "When will the last time be?",
+  "es": "¿Cuándo será la última vez que me paguen?",
+  "esperada": {
+   "cifras": [],
+   "familia": "recencia",
+   "razon": "otra-familia",
+   "sustancia": "Lo último enmarcado en futuro no se contesta con una línea pasada.",
+   "tipo": "abstencion"
+  },
+  "id": "RC-32",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "When was the last time I gave something away?",
+  "es": "¿Cuándo fue la última vez que regalé algo?",
+  "esperada": {
+   "cifras": [],
+   "familia": "recencia",
+   "razon": "otra-familia",
+   "sustancia": "Regalar no es una clase del stream, también con la forma inglesa de verbo partido.",
+   "tipo": "abstencion"
+  },
+  "id": "RC-33",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "When was the last time someone lent me money?",
+  "es": "¿Cuál fue la última vez que me prestaron dinero?",
+  "esperada": {
+   "cifras": [],
+   "familia": "recencia",
+   "razon": "otra-familia",
+   "sustancia": "Que me presten tampoco es una clase del stream.",
+   "tipo": "abstencion"
+  },
+  "id": "RC-34",
+  "familia": "recencia"
+ },
+ {
+  "clase": "construccion",
+  "en": "When was the last time I traveled?",
+  "es": "¿Cuándo fue la última vez que viajé?",
+  "esperada": {
+   "cifras": [],
+   "familia": "recencia",
+   "razon": "otra-familia",
+   "sustancia": "Viajar no es una clase del stream: el último registro no se disfraza de viaje.",
+   "tipo": "abstencion"
+  },
+  "id": "RC-35",
+  "familia": "recencia"
+ }
+]

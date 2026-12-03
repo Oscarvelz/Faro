@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.561",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "Lo último que pasó, en todas sus formas", en: "The last thing that happened, in all its forms" },
+    points: {
+      es: [
+        "El Asesor ahora oye lo último como lo preguntas: la última paga, la última compra, la última remesa a tu mamá, la última cuota, el último registro — y te lo enseña con su fecha y su monto.",
+        "Lo nombrado manda: si preguntas por la última vez del súper o de la gasolina, contesta esa línea, no la última de todo el libro; y si preguntas si algo ya cayó, lo confirma con su fecha o declara que no se ve.",
+        "Lo que tu libro no registra (un viaje, un préstamo que diste, el cine) ya no se disfraza con el último registro: se queda en silencio honesto.",
+      ],
+      en: [
+        "The Advisor now hears the latest however you ask it: the last pay, the last purchase, the last remittance to your mom, the last installment, the last entry — and shows it to you with its date and its amount.",
+        "What you name governs: ask for the last time at the supermarket or for gas and it answers that line, not the book's last one; and if you ask whether something landed, it confirms it with its date or declares it can't see it.",
+        "What your book doesn't record (a trip, a loan you gave, the movies) is no longer dressed up as the last entry: it stays honestly silent.",
+      ],
+    },
+  },
+  {
     version: "1.3.560",
     date: "2026-12-03",
     level: "grande",
