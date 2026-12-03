@@ -307,6 +307,15 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
    * HOY (la casa de ahorros la responde contra la meta): no
    * es una proyección aunque traiga «llegar» y una cifra. */
   if (/(cuanto me falta|me falta|cuanto falta)/.test(folded)) return null;
+  /* REGLA DE 50 DE CONTRAFACTUAL (2026-12-03): el mundo que
+   * se apaga no se proyecta — «sin gastar en X, ¿cuánto
+   * junto en un año?» recibía la proyección del ritmo
+   * ($3,000) sobre la pregunta del gasto que se deja, y
+   * «sin el gasto de X, ¿cuánto tendría guardado?» moría en
+   * esta puerta sin llegar a la suya. Las dos formas son
+   * del contrafactual: esta calla y la cascada sigue. */
+  if (/(sin gastar en|dejar de gastar|dejando de gastar|dejo de gastar|dejara de gastar|stop spending|stopped spending|without spending on)/.test(folded)) return null;
+  if (/^(sin|without) (el |la |los |las |mi |the |my )/.test(folded) && /(guardad|ahorrad|saved|saving)/.test(folded)) return null;
   let horizon = horizonOf(folded, c.today);
   const proyectaVerb = /\b(proyecta|proyectame|proyectar|proyeccion|project)\b/.test(folded)
     || /\b(extiende|extendeme|estira|estirame)\b[^.]{0,35}\b(ahorro|fondo|apartado|mensual|semanal|quincenal|ritmo|aporte|meses)/.test(folded);
@@ -607,6 +616,16 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
    * saved?») sí es de esta familia: se mide abajo, contra la
    * vara del colchón. */
   if (/(enough|suficiente|bastante|alcanza).{0,30}(for (the|a|my|that)|para (el|la|mi|un|una|esa|ese))/.test(folded) && /(saved|ahorrad|guardad|savings|ahorros)/.test(folded)) return { kind: "unknown" };
+  /* REGLA DE 50 DE CONTRAFACTUAL (2026-12-03): el escenario
+   * no es el stock — «si dejo de trabajar, ¿cuánto junto?»,
+   * «si no le hubiera prestado a Carlos, ¿cuánto tendría
+   * ahorrado?» y el ritmo con su horizonte («aparto $300 al
+   * mes por 6 meses») se servían aquí como el guardado de
+   * hoy o como un solo aporte suelto. El mundo supuesto es
+   * del contrafactual y el ritmo con horizonte, de la
+   * proyección: esta familia calla para que juzguen. */
+  if (/(si (dejo|dejara|dejase)|dejando de|sin gastar en|if i (stop|quit|stopped)|hubiera|hubiese|habria|hadn'?t|if i'?d|would'?ve)/.test(folded)) return { kind: "unknown" };
+  if (amountsIn(raw, c.display).length && /(al mes|por mes|a month|per month|monthly|mensual)/.test(folded) && /(por \d+ meses|durante \d+ meses|for \d+ months|\d+ meses|\d+ months)/.test(folded)) return { kind: "unknown" };
   // OLA 12 — EL AHORRO DEL MUNDO NO ES SOLO «¿cuánto tengo?»: la
   // batería mostró las formas ordinarias (el fondo, el ritmo, el
   // porcentaje, la cuenta nombrada) cayendo todas en el stock a secas
@@ -3660,6 +3679,23 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
   for (const l of allLines(c)) {
     if (l.concept) consider(l.concept, { fn: (x) => x.concept === l.concept, desc: null });
   }
+  /* REGLA DE 50 DE CONTRAFACTUAL (2026-12-03): «fast food» ES
+   * la comida rápida — el mismo rótulo de la calle que «gas»
+   * por la gasolina (ola de historia): sin él, la pregunta
+   * inglesa por el concepto casaba con la CATEGORÍA entera
+   * (Alimentos) y la cifra salía con el alcance cambiado
+   * ($300 por $60 medidos, $310 por $80 del mes). Entra como
+   * candidato del concepto VIVO bajo la ley de la casa — el
+   * más largo manda: «fast food» (9) gana a «food» (4) cuando
+   * el libro trae el concepto anotado, y no existe en libros
+   * sin ese concepto. (La primera forma, como sinónimo de la
+   * bolsa débil, perdía siempre contra el nombre exacto de
+   * la categoría: medida y corregida en esta pasada.) */
+  if (c.lang === "en") {
+    for (const l of allLines(c)) {
+      if (l.concept && foldQ(l.concept).trim() === "comida rapida") { consider("fast food", { fn: (x) => x.concept === l.concept, desc: null }); break; }
+    }
+  }
   /* OLA 45 (D2) · EL OÍDO QUE DOBLA — la pasada de flexión, que
    * SOLO gana cuando la exacta no tiene ningún candidato VIVO (con
    * líneas): «seguros» encuentra a «Seguro del carro» por su
@@ -3826,6 +3862,13 @@ function exclusionIn(state: LedgerState, names: Namer, folded: string, pool?: Li
    * alberca del desempate de la Ola 35, que se queda; y el oído
    * inglés exclusionWithoutIn de la misma ola sigue vivo en su
    * asiento de historia, ya como segunda puerta del mismo hecho.) */
+  /* REGLA DE 50 DE CONTRAFACTUAL (2026-12-03): el gerundio
+   * tras el operador no es un ciudadano — «without spending
+   * on fast food» es la forma de DEJAR del contrafactual, y
+   * la exclusión lo resolvía como un nombre («spending on»)
+   * y declaraba su ausencia. Sin/contra un verbo de gasto en
+   * gerundio no hay exclusión: hay un mundo que se apaga. */
+  if (/(sin|without)\s+(gastando|comprando|pagando|gastar|comprar|pagar|spending|buying|paying|spend|buy|pay)\b/.test(folded)) return null;
   const m = /\b(?:sin|without|excepto|except|excluding|minus|not counting) (?:(?:contar|contando|counting) )?(?:for )?(?:el |la |los |las |the )?([a-z0-9][a-z0-9 ]{2,})/.exec(folded);
   if (!m) return null;
   const hit = citizenByName(state, names, m[1], pool, namesOther);
@@ -3844,6 +3887,11 @@ function exclusionIn(state: LedgerState, names: Namer, folded: string, pool?: Li
  * en inglés queda como está (OBS-35-C1-Cara, no tocada) — el §20
  * sigue oyendo solo «sin». */
 function exclusionWithoutIn(state: LedgerState, names: Namer, folded: string, pool?: Line[]): { display: string; folded: string; fn: (l: Line) => boolean; strip: string } | null {
+  /* REGLA DE 50 DE CONTRAFACTUAL (2026-12-03): la misma
+   * guarda que en exclusionIn — tras «without» un verbo de
+   * gasto («without spending on…») es la forma de dejar del
+   * contrafactual, no un ciudadano que excluir. */
+  if (/\bwithout\s+(spending|buying|paying|spend|buy|pay)\b/.test(folded)) return null;
   const m = /\bwithout (?:the )?([a-z0-9][a-z0-9 ]{2,})/.exec(folded);
   if (!m) return null;
   const hit = citizenByName(state, names, m[1], pool);
@@ -3873,7 +3921,16 @@ function strayFilterWord(c: Ctx, folded: string, skip?: ReadonlySet<string>): st
   let m: RegExpExecArray | null;
   while ((m = re.exec(folded)) !== null) {
     const w = m[1];
-    if (!STRAY_STOP.has(w) && !months.has(w) && !(skip?.has(w))) return w;
+    if (!STRAY_STOP.has(w) && !months.has(w) && !(skip?.has(w))) {
+      /* REGLA DE 50 DE CONTRAFACTUAL (2026-12-03): el nombre
+       * ausente puede traer dos palabras — «video games» se
+       * nombraba recortado («video»), y la ausencia declarada
+       * debe decir el nombre entero que la persona dijo. La
+       * segunda palabra solo viaja si no es de función. */
+      const w2 = /^\s+([a-z]{3,})/.exec(folded.slice(m.index + m[0].length))?.[1];
+      if (w2 && !STRAY_STOP.has(w2) && !months.has(w2) && !(skip?.has(w2))) return `${w} ${w2}`;
+      return w;
+    }
   }
   return null;
 }
@@ -4151,6 +4208,22 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
      * fracción sobre el libro no la sirve nadie todavía: la
      * familia calla en vez de servir el dato entero. */
     || /(cuanto es|cuanto seria|how much is)\b[^?]{0,20}(mitad|medio|tercio|cuarto|doble|triple|cuarta parte|half|third|quarter|double|triple)\b/.test(folded)
+    /* REGLA DE 50 DE CONTRAFACTUAL (2026-12-03): el escenario
+     * no es historia — la suma del mes se servía a «si mi
+     * hermano dejara de gastar…, ¿cuánto juntaría?» (el mundo
+     * de otra persona) y a «si gasto menos…, ¿cuánto junto?»
+     * (el escenario en presente). La historia cuenta lo que
+     * pasó; la frase que abre con «si/if» y pide lo que se
+     * juntaría o quedaría es un mundo supuesto, y la que
+     * nombra a otra persona con su «dejara» tampoco es la
+     * suma de nadie en este libro. */
+    || /(si (mi|su)|if (my|his|her))\b[^?]{0,26}(hermano|hermana|esposo|esposa|hijo|hija|brother|sister|husband|wife|son|daughter)/.test(folded)
+    || (/^(si|if)\b/.test(folded) && /(junto|juntaria|juntaba|keep|would|tendria|quedaria|ahorraria)/.test(folded))
+    /* y la forma de dejar a secas, abra la frase o no: «¿cuánto
+     * junto en un año sin gastar en comida rápida?» se servía
+     * como la suma del año («en un año» leído como período)
+     * cuando su cláusula es el mundo que se apaga. */
+    || /(sin gastar en|without spending on|dejar de gastar|dejando de gastar)/.test(folded)
     || /(deberia|debiera)( haber)? gast|should i (spend|be spending|have (spent|paid|bought))/.test(folded)
     || (/(gastare|gastara|gastar|will spend|will i spend)/.test(folded) && /(proximo mes|mes que viene|mes entrante|next month)/.test(folded))) {
     return { kind: "unknown" };
@@ -4211,7 +4284,13 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
   if (!excl) {
     const exclM = /\bsin (?:el |la |los |las |the )?([a-z0-9][a-z0-9 ]{2,})/.exec(folded)
       ?? /\bwithout (?:the )?([a-z0-9][a-z0-9 ]{2,})/.exec(folded);
-    if (exclM) {
+    /* REGLA DE 50 DE CONTRAFACTUAL (2026-12-03): el segmento
+     * que abre con un verbo de gasto («sin gastar en…»,
+     * «without spending on…») no es una exclusión muerta: es
+     * la forma de dejar del contrafactual, y esta muerte
+     * nombrada lo acusaba como un nombre ausente («gastar»).
+     * La muerte sigue para los nombres de verdad. */
+    if (exclM && !/^(gastando|comprando|pagando|gastar|comprar|pagar|spending|buying|paying|spend|buy|pay)\b/.test(exclM[1])) {
       const death = exclDeath(exclM[1]);
       if (death) return death;
     }
@@ -8524,8 +8603,19 @@ function ingresoSensibilidadAnswer(c: Ctx, folded: string, raw: string): BankRes
 }
 
 function ingresoContrafactualAnswer(c: Ctx, folded: string): BankResult | null {
-  if (!/(no me entra|no entra|no me entrara|no entrara|no me llega|no llega|no vendo|no vendiera|si no (me )?(entra|vendo)|doesn'?t come in|does not come in|don'?t get (paid|my))/.test(folded)) return null;
-  if (!/(negocio|sueldo|salario|ingreso|trabajo|business|salary|paycheck|income|job|venta|vendo|vender|ventas|sell|selling|sales)/.test(folded)) return null;
+  if (!/(no me entra|no entra|no me entrara|no entrara|no me llega|no llega|no vendo|no vendiera|si no (me )?(entra|vendo)|doesn'?t come in|does not come in|don'?t get (paid|my)|sell nothing|don'?t sell|no sales|not selling)/.test(folded)) return null;
+  /* REGLA DE 50 DE CONTRAFACTUAL (2026-12-03): la fuente se
+   * puede nombrar por su nombre del libro sin palabra
+   * genérica de ingreso — «what if the extra doesn't come
+   * in?» nombra el concepto Extra y la segunda puerta, que
+   * solo oía palabras como sueldo o negocio, lo dejaba
+   * fuera. El nombre de un concepto de ingreso anotado
+   * también abre la puerta; «nada» no nombra ninguno y
+   * sigue fuera. */
+  const srcWord = /(negocio|sueldo|salario|ingreso|trabajo|business|salary|paycheck|income|job|venta|vendo|vender|ventas|sell|selling|sales)/.test(folded);
+  const namedSrc = [...new Set(allLines(c).filter((l) => l.active && /^income/.test(l.kind) && l.concept).map((l) => foldQ(l.concept!).trim()))]
+    .some((n) => n.length >= 3 && new RegExp(`(^|[^a-z0-9])${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(folded));
+  if (!srcWord && !namedSrc) return null;
   const src = ingresoConcepto(c, folded);
   if (!src || src.typical <= 0) return null;
   const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
@@ -8596,6 +8686,25 @@ function contrafactualAnswer(c: Ctx, folded: string, raw: string): BankResult | 
     && /(ahorr|guard|apart|saved|saving|set aside|put away|fondo|fund|would|llevaria|quedaria|tendria)/.test(folded);
   if (cfPast) {
     const stock = savingsStock(c.state, c.key);
+    /* REGLA DE 50 DE CONTRAFACTUAL (2026-12-03): el mundo sin
+     * apartados SÍ se mide — «si no hubiera apartado nada,
+     * ¿cuánto tendría guardado?» caía en la declaración de lo
+     * no anotado, cuando el libro mide ese mundo entero: lo
+     * guardado menos lo apartado, y en este libro da cero. */
+    if (/(hubiera|hubiese|habria|hadn'?t|if i'?d|would have)[^?]{0,48}(apart|guard|saved|set aside|put away)[^?]{0,14}(nada|nothing)\b/.test(folded)) {
+      const apartN = allLines(c).filter((l) => roleOf(c.state, l.categoryId) === "savings").reduce((a, l) => a + view(c, l), 0);
+      const world = stock.total - apartN;
+      return {
+        kind: "answer", family: "contrafactual",
+        verdict: L(c.lang, `Si no hubieras apartado nada, tendrías ${c.money(world)} guardado: todo lo que hoy tienes guardado (${c.money(stock.total)}) entró por apartados, y sin ellos esa cifra sería ${c.money(world)}.`, `If you'd set aside nothing, you'd have ${c.money(world)} saved: everything you have saved today (${c.money(stock.total)}) came in through set-asides, and without them that figure would be ${c.money(world)}.`),
+        pieces: [
+          { label: L(c.lang, "Lo guardado, en ese mundo", "Saved, in that world"), minor: world },
+          { label: L(c.lang, "Lo guardado hoy", "Saved today"), minor: stock.total },
+        ],
+        note: L(c.lang, "El supuesto, dicho: el mismo libro sin un solo apartado. Nada se anota ni se cambia.", "The assumption, stated: the same book without a single set-aside. Nothing is recorded or changed."),
+        source: ["ahorros.stock", "historial.stream"], lines: 0,
+      };
+    }
     if (/(doble|double)/.test(folded)) {
       const apart = allLines(c).filter((l) => roleOf(c.state, l.categoryId) === "savings").reduce((a, l) => a + view(c, l), 0);
       if (apart > 0) {
@@ -8658,7 +8767,15 @@ function contrafactualAnswer(c: Ctx, folded: string, raw: string): BankResult | 
       note: null, source: ["ahorros.stock"], lines: 0,
     };
   }
-  if (!/(si (dejo|dejara|dejase|quito|elimino|no gast)|dejando de|sin gastar en|dejar de gastar|if i (stop|quit|stopped)|stop spending)/.test(folded)) return null;
+  if (!/(si (dejo|dejara|dejase) de (gastar|comprar|pagar|ir|fumar|tomar|beber|jugar)|si (quito|elimino|no gast)|dejando de gastar|sin gastar en|dejar de gastar|without (spending|buying|paying)|if i (stop|quit|stopped|cut)\b[^?]{0,34}\b(spending|buying|paying|going|spend|buy|pay)|stop spending)/.test(folded)) return null;
+  /* REGLA DE 50 DE CONTRAFACTUAL (2026-12-03): DOS filtros en
+   * una frase no se miden con la cifra de uno — «dejo de
+   * gastar en comida rápida y en el súper» recibía solo la
+   * primera, con el alcance cambiado en silencio. Si el
+   * tramo tras la «y» resuelve otro ciudadano, la familia
+   * calla: la cuenta pedida no es la que daría. */
+  const tailY = folded.split(/\b(?:y en|y el|y la|and on|and at|and the)\b/)[1];
+  if (tailY && filterOf(c, tailY)) return null;
   const filter = filterOf(c, folded);
   let monthly: number | null = null;
   let measured = false;
@@ -8669,7 +8786,7 @@ function contrafactualAnswer(c: Ctx, folded: string, raw: string): BankResult | 
     // visita menos. El monto es el ticket promedio (total ÷ veces),
     // no el promedio mensual entero: la primera versión respondía la
     // eliminación total a una pregunta de una sola visita.
-    if (/(una vez|un dia|once|one (time|visit))/.test(folded)) {
+    if (/(una vez|un dia|once|one (time|visit)|one a (month|week|year))/.test(folded)) {
       const pool = allLines(c).filter((l) => isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && filter(l));
       if (pool.length) {
         monthly = Math.round(pool.reduce((a, l) => a + view(c, l), 0) / pool.length);
@@ -8683,10 +8800,23 @@ function contrafactualAnswer(c: Ctx, folded: string, raw: string): BankResult | 
   }
   if (monthly == null) {
     const amounts = amountsIn(raw, c.display);
-    if (amounts.length && /(al mes|por mes|mensual|al ano|por ano|cada mes|per month|monthly)/.test(folded)) {
+    if (amounts.length && /(al mes|por mes|mensual|al ano|por ano|cada mes|per month|monthly|a month|a year)/.test(folded)) {
       const a = amounts[0];
       const d = convertMinor(a.minor, a.currency, c.display, c.rateE4);
-      monthly = /(al ano|por ano|per year|yearly)/.test(folded) ? Math.round(d / 12) : d;
+      /* REGLA DE 50 DE CONTRAFACTUAL (2026-12-03): la cadencia
+       * se lee PEGADA al monto, no en la frase entera — «120
+       * dólares al año…, ¿cuánto junto al mes?» se servía como
+       * 120 al mes porque la pregunta cerraba con «al mes», y
+       * «40 a month…, in a year?» se partía entre 12 por el
+       * horizonte de la pregunta. Los dos tokens que siguen
+       * al monto mandan; sin cadencia pegada, manda la frase. */
+      const va8 = verbAmounts(raw);
+      const after8 = va8.list.length ? va8.toks.slice(va8.list[0].end + 1, va8.list[0].end + 3).join(" ") : "";
+      const adjMonthly = /^(a month|per month|monthly|al mes|por mes|mensual|cada mes)/.test(after8);
+      const adjYearly = /^(a year|per year|yearly|al ano|por ano|anual|cada ano)/.test(after8);
+      monthly = adjMonthly ? d : adjYearly ? Math.round(d / 12)
+        : /(a month|per month|monthly|al mes|por mes|mensual|cada mes)/.test(folded) ? d
+        : /(al ano|por ano|per year|yearly|a year)/.test(folded) ? Math.round(d / 12) : d;
     }
   }
   if (monthly == null || monthly <= 0) {
@@ -16889,6 +17019,20 @@ function splitCompound(raw: string): [string, string] | null {
     const qWords = (fCount.match(/\b(cuanto|cuanta|cuantos|cuantas|cual|cuales|cuando|como|donde|quien|quienes|how much|how many|what|which|when|where|who)\b/g) ?? []).length;
     if (bagsAll >= 2 && qWords <= 1 && /(total|todo|everything|altogether)/.test(fAll)) return null;
   }
+  /* REGLA DE 50 DE CONTRAFACTUAL (2026-12-03): el escenario
+   * único no se parte — «si dejo de gastar en comida rápida
+   * y en el súper, ¿cuánto junto?» es UNA pregunta cuyo
+   * alcance trae dos filtros, y partirla servía la primera
+   * mitad y convertía la segunda en una suma de historia
+   * que nadie pidió («en este mes gastaste $250 en súper»).
+   * La «y» dentro del alcance de un solo «si» con una sola
+   * palabra de pregunta pertenece al escenario; la compuesta
+   * de verdad trae dos preguntas y sigue partiéndose. */
+  {
+    const fSc = foldQ(raw).replace(/\bwhat (i'm|i|we|you|he|she|they)\b/g, "loque");
+    const qSc = (fSc.match(/\b(cuanto|cuanta|cuantos|cuantas|cual|cuales|cuando|como|donde|quien|quienes|how much|how many|what|which|when|where|who)\b/g) ?? []).length;
+    if (qSc <= 1 && /^\s*(si|if)\b/.test(fSc) && /(dejo|dejara|dejase|dejar|stop|quit|stopped|hubiera|hubiese|would)/.test(fSc)) return null;
+  }
   const legOk = (side: string): boolean => {
     const fSide = foldQ(side);
     /* BANCO COMPUESTA (2026-12-02): el fragmento sin forma de
@@ -18022,7 +18166,7 @@ function answerSingle(
   // «need to save» (meta) y «split» (reparto). Cada familia se
   // sigue juzgando a sí misma ahí dentro: la puerta ancha no roba,
   // porque quien no es de la casa devuelve null y la cascada sigue.
-  if (/\bsi\b|what if|if i|divid|repart|parti|parten|partes|la parte de|recibe|reciben|cada quien|a cuanto salimos|a cuanto quedamos|cuanto salimos|cuanto quedamos|cuanto pone cada|cuanto x cabeza|cuanto por cabeza|sumame|sumamelo|suma lo que|pusimos|dieron|pusieron|por ciento|porcentaje|percent|%|cuanto es|cuanto son|cuanto seria|convert|conviert|how much is|how many months|runway|what day|what date|split|need to save|cuantos dias|en cuantos|que dia|que fecha|a la semana|al mes|dejo|dejara|colchon|respaldo|cuantos meses|cuanto.*ahorrar|tardaria|juntar|a como esta|tipo de cambio|me entraron|me depositaron|eramos|la cuenta fue|cuanto.{0,12}toca|aguanto|sin ingresos|sin trabajo|pierdo mi|me despiden|how long|without income|lose my job|no me entra|no entra|me bajan|bajan el sueldo|salary (is )?(drops|drop|cut|reduced|lowered)|pay cut|doesn|come in|no vendo|vendo|how much|how many|\bplus\b|\+|\bmas\b|\btengo\b[^?]{0,50}\b(gasto|gastaria|gastara|gastare|compr|pago|pague|spend|spent)\b|\btuviera\b|\btuviese\b|\b\d+\s+(por|x|entre|menos|times|minus)\s+\d+\b|\b(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(por|entre|times|minus)\s+(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|what is|what's|what s\b|\b(half|double|triple|third|quarter|quarters)\s+of\b|divided by|square root|raiz cuadrada|cuadrado|squared|promedio de|average of|\d\s*[-×÷*/]\s*\d|hubiera|hubiese|habria|would|without|hadn/.test(folded)) {
+  if (/\bsi\b|what if|if i|divid|repart|parti|parten|partes|la parte de|recibe|reciben|cada quien|a cuanto salimos|a cuanto quedamos|cuanto salimos|cuanto quedamos|cuanto pone cada|cuanto x cabeza|cuanto por cabeza|sumame|sumamelo|suma lo que|pusimos|dieron|pusieron|por ciento|porcentaje|percent|%|cuanto es|cuanto son|cuanto seria|convert|conviert|how much is|how many months|runway|what day|what date|split|need to save|cuantos dias|en cuantos|que dia|que fecha|a la semana|al mes|dejo|dejara|colchon|respaldo|cuantos meses|cuanto.*ahorrar|tardaria|juntar|a como esta|tipo de cambio|me entraron|me depositaron|eramos|la cuenta fue|cuanto.{0,12}toca|aguanto|sin ingresos|sin trabajo|pierdo mi|me despiden|how long|without income|lose my job|no me entra|no entra|me bajan|bajan el sueldo|salary (is )?(drops|drop|cut|reduced|lowered)|pay cut|doesn|come in|no vendo|vendo|how much|how many|\bplus\b|\+|\bmas\b|\btengo\b[^?]{0,50}\b(gasto|gastaria|gastara|gastare|compr|pago|pague|spend|spent)\b|\btuviera\b|\btuviese\b|\b\d+\s+(por|x|entre|menos|times|minus)\s+\d+\b|\b(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(por|entre|times|minus)\s+(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|what is|what's|what s\b|\b(half|double|triple|third|quarter|quarters)\s+of\b|divided by|square root|raiz cuadrada|cuadrado|squared|promedio de|average of|\d\s*[-×÷*/]\s*\d|hubiera|hubiese|habria|would|without|hadn|sin (el|la|los|las|mi) |sin gastar|dejar de gastar|dejando de gastar/.test(folded)) {
     const h = hipoteticoAnswer(c, folded, rawR, pin?.accountId);
     if (h) return h;
     // OLA 43: la sensibilidad del INGRESO — el hipotético solo
@@ -18221,6 +18365,16 @@ function answerSingle(
   // porque la alternación de la 62 las necesita hoy: la cerca F2 de
   // modos-ola28 lo probó en canon.)
   const origenVoice67 = /(de que cuenta|de donde saco|from which account|which account (should|do|can) i|where should i take)/.test(folded);
+  /* REGLA DE 50 DE CONTRAFACTUAL (2026-12-03): el mundo sin
+   * un gasto nombrado («sin el gasto del súper, ¿cuánto
+   * tendría guardado?») entraba por esta puerta (guardado +
+   * cuánto) y moría en la guarda de horizonte con un
+   * silencio terminal, sin llegar a su familia: la forma
+   * «sin + el gasto» con su pregunta de guardado es del
+   * contrafactual (su rama del mundo que no pasó), y esta
+   * puerta cede el asiento entero. «Sin tocar mis ahorros»
+   * no es esto: es la trampa de free, ya cerrada arriba. */
+  const sinGastoMundo = /^(sin|without) (el |la |los |las |mi |the |my )/.test(folded) && /(guardad|ahorrad|saved|saving)/.test(folded);
   // OLA 67 (traída adelante por la 62, puerto 1.3.453): «¿en cuál
   // cuenta debo más?» / «which account do I owe the most on?» es el
   // RANKING de deudas (paso 7), no el stock — esta puerta se abría
@@ -18253,7 +18407,7 @@ function answerSingle(
       note: null, source: ["libros.lineas", "ahorros.stock", "cobros.mideben"], lines: 0,
     };
   }
-  if (!isFreeTrap && !esGuardarPregunta && !origenVoice67 && !deudaRank67 && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set aside|cushion|emergency fund|emergencia|emergency|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me)/.test(folded)) || /(cuanto (tengo|hay|queda) en|how much (do i have|is) in)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
+  if (!isFreeTrap && !esGuardarPregunta && !origenVoice67 && !sinGastoMundo && !deudaRank67 && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set aside|cushion|emergency fund|emergencia|emergency|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me)/.test(folded)) || /(cuanto (tengo|hay|queda) en|how much (do i have|is) in)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
     // OLA 49 (F6): el rendimiento se juzga antes que el stock —
     // «¿cuánto interés he ganado en mis ahorros?» no es una
     // pregunta por el stock, y recibirlo era contestar otra cosa.

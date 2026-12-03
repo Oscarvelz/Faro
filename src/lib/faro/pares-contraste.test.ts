@@ -138,12 +138,21 @@ describe("pares de contraste · el banco de diseño, contado entero", () => {
     // falta/historia («How much have I paid for life
     // insurance this year?», «…in credit this year?») pasan
     // de mal a bien: total 164 · 8 · 20, vecina 75 · 6 · 15.
-    assert.deepEqual(total, { bien: 164, mal: 8, sin: 20 });
+    // LA ENMIENDA DE CONTRAFACTUAL (Regla de 50, 2026-12-03):
+    // la puerta 0b aprende el «sin el/la…» y el asiento de
+    // ahorros cede ante el mundo que no pasó: «¿Estaría mejor
+    // mi ahorro sin el viaje de octubre?» pasa de silencio a
+    // bien, y «¿Cómo estaría mi ahorro si no le hubiera
+    // prestado a Carlos?» deja de vestirse de ahorros (lo
+    // prestado no se disfraza de gasto; su silencio es el
+    // honesto): total 165 · 7 · 20, la verdadera de
+    // contrafactual/ahorros 14 · 0 · 2, la vecina no se mueve.
+    assert.deepEqual(total, { bien: 165, mal: 7, sin: 20 });
   });
   it("el lado verdadero por frontera: la bisagra se oye", () => {
     const esperado: Record<string, Cuenta> = {
       "meta/ahorros · verdadera": { bien: 16, mal: 0, sin: 0 },
-      "contrafactual/ahorros · verdadera": { bien: 13, mal: 1, sin: 2 },
+      "contrafactual/ahorros · verdadera": { bien: 14, mal: 0, sin: 2 },
       "cuenta-origen/ahorros · verdadera": { bien: 15, mal: 0, sin: 1 },
       "total/ahorros · verdadera": { bien: 15, mal: 0, sin: 1 },
       "falta/historia · verdadera": { bien: 15, mal: 0, sin: 1 },

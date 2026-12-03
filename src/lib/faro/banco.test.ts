@@ -1657,7 +1657,12 @@ describe("banco · ola 26: la respuesta útil (la caza de utilidad, clase por cl
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "contrafactual");
-    assert.ok(r.verdict.includes("No tienes gasto anotado como «comida»"), r.verdict);
+    // LA ENMIENDA DE CONTRAFACTUAL (Regla de 50, 2026-12-03):
+    // el nombre callejero se nombra ENTERO — «comida rapida»,
+    // no recortado a «comida» — porque la declaración nombra
+    // lo que la persona dijo (la misma cura que nombra
+    // «video games» entero en el banco de la familia).
+    assert.ok(r.verdict.includes("No tienes gasto anotado como «comida rapida»"), r.verdict);
     assert.ok(r.verdict.includes("$0"), r.verdict);
   });
 

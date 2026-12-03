@@ -219,6 +219,18 @@ import type { LedgerState, Line } from "./types.ts";
  * contraste dos frases (la suma del seguro y la del
  * crédito, en inglés) de mal a bien.
  *
+ * LA ENMIENDA DE CONTRAFACTUAL (Regla de 50, 2026-12-03): la
+ * foto se movió a bien 1.084 · mal 200 · sin 598, y la vecina
+ * respaldo a 83 · 32 · 61. Se movió UNA sola frase, probada
+ * por diferencia frase a frase contra el motor de la 567
+ * bajado de la rama source: 04-es-0109, «¿Cuántos meses
+ * llevo cubiertos si dejo de ganar hoy?», que el
+ * contrafactual robaba para sí y ahora calla — la puerta de
+ * dejar exige un verbo de gasto («dejo de ganar» no lo es),
+ * y la forma de respaldo de la frase queda asentada como
+ * deuda en el acta de contrafactual. Ninguna frase cae
+ * nueva; el bien no se mueve.
+ *
  * LO QUE ESTA CERCA ES: material de diseño, como los bancos 1
  * y 2 — vigila regresiones; la generalización la mide el examen
  * de decisión ciego, una sola corrida. */
@@ -308,7 +320,7 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
     assert.equal(total.bien + total.mal + total.sin, 1882);
   });
   it("el total queda donde la adjudicación lo dejó: bien 1.038 · mal 234 · sin 610", () => {
-    assert.deepEqual(total, { bien: 1084, mal: 201, sin: 597 });
+    assert.deepEqual(total, { bien: 1084, mal: 200, sin: 598 });
   });
   it("meta verdadera: bien 433 · mal 71 · sin 242 de 746", () => {
     assert.deepEqual(suma(["meta"], "verdadera"), { bien: 449, mal: 64, sin: 233 });
@@ -320,7 +332,7 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
     assert.deepEqual(porLado.get("ahorros · vecina"), { bien: 144, mal: 13, sin: 37 });
     assert.deepEqual(porLado.get("factibilidad · vecina"), { bien: 70, mal: 22, sin: 106 });
     assert.deepEqual(porLado.get("proyeccion · vecina"), { bien: 108, mal: 27, sin: 43 });
-    assert.deepEqual(porLado.get("respaldo · vecina"), { bien: 83, mal: 33, sin: 60 });
+    assert.deepEqual(porLado.get("respaldo · vecina"), { bien: 83, mal: 32, sin: 61 });
     assert.deepEqual(porLado.get("historia · vecina"), { bien: 90, mal: 28, sin: 77 });
   });
 });

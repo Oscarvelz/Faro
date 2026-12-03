@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.568",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "El mundo que no pasó, medido", en: "The world that didn't happen, measured" },
+    points: {
+      es: [
+        "Pregunta «si dejo de gastar en…» y el Asesor lo mide de tu propio historial: cuánto juntas al mes y en un año si ese gasto se apaga — y si traes un monto con su ritmo, como «$40 al mes en golosinas», la cuenta sale con tu cifra.",
+        "También oye el mundo que no pasó: «si no hubiera comprado…» o «sin el gasto del súper, ¿cuánto tendría guardado?» se miden contra lo que sí pasó; lo que no se puede medir se dice, no se inventa.",
+        "Y el espejo sobre lo que entra: «¿qué pasa si este mes no me entra el negocio?» resta esa fuente de tu mes y dice el cierre con ella y sin ella — y si la ausencia fuera de todos los meses, el agujero y cuántas veces lo cubre lo guardado.",
+      ],
+      en: [
+        "Ask \"if I stop spending on…\" and the Advisor measures it from your own history: how much you'd keep a month and in a year if that spending went dark — and if you bring an amount with its pace, like \"$40 a month on treats\", the math runs on your figure.",
+        "It also hears the world that didn't happen: \"if I hadn't bought…\" or \"without the super spending, how much would I have saved?\" are measured against what did happen; what can't be measured is said, not invented.",
+        "And the mirror over what comes in: \"what if the business doesn't come in this month?\" subtracts that source from your month and states the close with it and without it — and if the absence were every month, the hole and how many times your savings cover it.",
+      ],
+    },
+  },
+  {
     version: "1.3.567",
     date: "2026-12-03",
     level: "grande",
