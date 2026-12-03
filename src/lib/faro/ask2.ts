@@ -2017,7 +2017,7 @@ const REMIT_KINSHIP = new Set(["padre", "madre", "hermano", "hermana", "hijo", "
  * frase hecha, y los determinantes que REMIT_PERSON_STOP no trae).
  * OLA 31 (Familia 1): «in» entra — "in august" viajaba entero dentro
  * del nombre acusado porque la preposición inglesa no era de nadie. */
-const REMIT_FUNCTION_WORDS = new Set(["de", "del", "por", "con", "sin", "en", "in", "of", "by", "for", "from", "through", "via", "it", "un", "an", "its", "our", "their"]);
+const REMIT_FUNCTION_WORDS = new Set(["de", "del", "por", "per", "con", "sin", "en", "in", "of", "by", "for", "from", "through", "via", "it", "un", "an", "its", "our", "their"]);
 
 /** La puntería de una pregunta de remesas: a quién nombra sin
  * resolverlo. Devuelve la candidata (la palabra que la negativa
@@ -6443,7 +6443,11 @@ function calculadoraAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
   // is X plus Y», «what is X plus Y» — y no solo las formas con
   // «en total»: la calle pregunta la suma sin nombrar el total.
   const sumVoice55 = /(cuanto seria|cuanto serian|cuanto son|cuanto es en total|en total|cuanto suman|cuanto (da|dan)\b|how much would (that|it) be|in total|how much would|what('s| is) the (sum|total))/.test(folded)
-    || (/(cuanto es|how much is|what is|what's)/.test(folded) && /(mas|plus)/.test(folded));
+    || (/(cuanto es|how much is|what is|what's)/.test(folded) && /(mas|plus)/.test(folded))
+    /* REGLA DE 50 DE ACCIONES (2026-12-03): la voz inglesa
+     * invertida de la suma («how much 50 plus 50 is») — el
+     * «how much» abre y el «is» cierra tras la cuenta. */
+    || /(how much)\b[^?]{0,48}\b(plus|mas)\b[^?]{0,24}\bis\b/.test(folded);
   // OLA 56 · LA EXPRESIÓN DESNUDA: «10 + 25 + 104 + 30» sin una
   // sola palabra de pregunta (captura de Oscar, 2026-11-23) — si
   // TODA la pregunta son montos unidos por + / más / plus, no hay
@@ -13152,7 +13156,7 @@ function reglaAnswer(c: Ctx, folded: string): BankResult | null {
 /* LA TASA A SECAS — «¿a cómo está el cambio?»: la tasa del libro, sin
  * monto que convertir. */
 function tasaAnswer(c: Ctx, folded: string): BankResult | null {
-  if (!/(a como esta (el cambio|el dolar|la tasa)|tipo de cambio|cual es la tasa|exchange rate|what.?s the (exchange )?rate)/.test(folded)) return null;
+  if (!/(a (como|cuanto) esta (el cambio|el dolar|la tasa)|tipo de cambio|cual es la tasa|exchange rate|what.?s the (exchange )?rate|how much is the (dollar|dolar)|what.?s the (dollar|dolar))/.test(folded)) return null;
   const perUsd = c.rateE4 / 10000;
   return {
     kind: "answer", family: "conversor",
@@ -13791,7 +13795,18 @@ function sintesisAnswer(c: Ctx, folded: string): BankResult | null {
 /* app mientras responde: la acción propuesta es el aprendizaje.      */
 /* ------------------------------------------------------------------ */
 function accionesAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
-  if (!/(enviar|envio|mandar|mando|remesa|send|remit)/.test(folded)) return null;
+  /* REGLA DE 50 DE ACCIONES (2026-12-03): la puerta oye el texto
+   * REPARADO — repairGateTypos vuelve «mandar» en «manda», y la
+   * puerta que solo oía «mandar/mando» dejaba morir «quiero
+   * mandar 300 a mamá» y el imperativo «Manda 30…» enteros. */
+  if (!/(enviar|envio|mandar|manda|mando|remesa|send|remit)/.test(folded)) return null;
+  /* REGLA DE 50 DE ACCIONES (2026-12-03): el objeto nombrado
+   * manda — enviar un PAQUETE, un MENSAJE, un correo o un
+   * informe no es una remesa aunque traiga intención y persona
+   * registrada: la propuesta de dinero solo nace cuando lo
+   * que se envía es dinero (un monto, la palabra dinero o la
+   * remesa misma) o cuando ningún objeto se nombra. */
+  if (/(paquete|mensaje|correo|carta|foto|regalo|informe|package|message|email|letter|photo|gift|report)\b/.test(folded)) return null;
   // OLA 9 (CAZA-DIARIA C9): acciones exige INTENCIÓN de hacer, no solo
   // el verbo de envío — una consulta que lo menciona («¿cuánto envío
   // en remesas al mes?» ya la tomó el patrón de remesas; cualquier otra
@@ -13799,7 +13814,7 @@ function accionesAnswer(c: Ctx, folded: string, raw: string): BankResult | null 
   // quiero/voy a/necesito/quisiera, o el imperativo en primera persona
   // al inicio («Envío 50 a mamá…»). Una pregunta interrogativa pura
   // (cuánto/cuándo/quién/cuál/how/when/who al inicio) jamás dispara.
-  const intent = /(quiero|voy a|pienso|necesito|tengo que|quisiera|hay que|i want|i need|i'?m going|im going)/.test(folded)
+  const intent = /(quiero|voy a|pienso|necesito|tengo que|quisiera|hay que|i want|i need|i'?m going|im going|i'?d like|i have to|i'?m thinking|i'?m planning|i plan|i intend)/.test(folded)
     || /^(envio|envia|mando|manda|remite|send|i send|i'?m sending|im sending)\b/.test(folded.trim());
   if (!intent) return null;
   const people = c.state.remitPeople ?? [];
@@ -13807,8 +13822,18 @@ function accionesAnswer(c: Ctx, folded: string, raw: string): BankResult | null 
   // nombres — si el usuario enseñó que «mami» es Mamá, la acción se
   // propone a Mamá aunque el nombre no aparezca en la pregunta.
   const learnedPerson = aliasIn(c.learned, folded);
+  /* REGLA DE 50 DE ACCIONES (2026-12-03): la persona se busca
+   * también por su parentesco en el otro idioma — quien dice
+   * «Mom» en inglés nombra a la misma Mamá del libro, y «Dad»
+   * al mismo Papá: el nombre de parentesco tiene su traducción
+   * y la acción no cae a genérica por el idioma. */
+  const KIN_HEAR: Record<string, string[]> = { mama: ["mom"], papa: ["dad"], mom: ["mama"], dad: ["papa"] };
   const person = (learnedPerson?.kind === "person" ? people.find((p) => p.id === learnedPerson.targetId) : undefined)
-    ?? people.find((p) => folded.includes(foldQ(p.name)) || foldQ(p.name).split(/\s+/).some((w) => w.length >= 3 && folded.includes(w)));
+    ?? people.find((p) => {
+      const f = foldQ(p.name);
+      const needles = [f, ...f.split(/\s+/).filter((w) => w.length >= 3), ...(KIN_HEAR[f] ?? [])];
+      return needles.some((n) => new RegExp(`(^|[^a-z0-9])${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(folded));
+    });
   const amounts = amountsIn(raw, c.display);
   const disp = (a: FoundAmount) => convertMinor(a.minor, a.currency, c.display, c.rateE4);
   const who = person?.name ?? (folded.match(/(?:a|para)\s+([a-záéíóúñ]{3,})/)?.[1] ?? "");
@@ -18303,7 +18328,7 @@ function answerSingle(
   // 2 · GUSTOS (capacidad o chequeo con la palabra gustos/antojos).
   // OLA 28 (Familia 2, E28-2): «treat» singular entra — la puerta
   // solo oía el plural y «a treat» caía al delegado de spend.
-  if (/(gustos?|antojos?|caprichos?|treats?|whims?|wants)/.test(folded)) {
+  if (/(gustos?|antojos?|caprichos?|treats?|whims?|wants)/.test(folded) && !/\bwants to\b/.test(folded)) {
     const veto = gustosVeto(c, folded);
     if (veto) return veto;
     return gustosAnswer(c, folded, raw, parseCtx);

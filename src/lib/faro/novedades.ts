@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.567",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "El envío que se propone, no se impone", en: "The send that's proposed, not imposed" },
+    points: {
+      es: [
+        "Di «quiero enviar» y el Asesor hace la cuenta de los montos que traes y te propone las acciones con su puerta: enviarlo como remesa, convertirlo en la Mesa de cambio o dejarlo calculado en la bandeja — propone, y el toque dispone.",
+        "La intención se oye entera en los dos idiomas: «quiero mandar» ya no se pierde por el camino, el «I'd like» y el «I have to» ingleses cuentan como intención, y «Mom» encuentra a la misma Mamá de tu libro.",
+        "Enviar una cosa no es enviar dinero: un paquete, un mensaje o un correo ya no reciben la propuesta de remesa, y preguntar por tus remesas o por la tasa del dólar sigue en su familia, sin botones de hacer.",
+      ],
+      en: [
+        "Say “I want to send” and the Advisor adds up the amounts you bring and proposes the actions with their doors: send it as a remittance, convert it at the Exchange desk, or leave it worked out in the tray — it proposes, and your tap decides.",
+        "Intent is heard whole in both languages: “quiero mandar” no longer gets lost on the way, the English “I'd like” and “I have to” count as intent, and “Mom” finds the same Mamá from your book.",
+        "Sending a thing is not sending money: a package, a message or an email no longer gets the remittance proposal, and asking about your remittances or the dollar's rate stays in its own family, with no action buttons.",
+      ],
+    },
+  },
+  {
     version: "1.3.566",
     date: "2026-12-03",
     level: "grande",
