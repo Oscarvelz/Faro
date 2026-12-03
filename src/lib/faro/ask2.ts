@@ -2643,7 +2643,7 @@ function conteoAnswer(c: Ctx, folded: string): BankResult | null {
     // cuenta una UNIDAD del préstamo (sus cuotas, sus meses,
     // sus pagos), cuenta algo DE un préstamo y su casa es
     // deudas, no esta.
-    if (/(cuota|suscripcion|subscription|dues|meses|months|pagos|payments)/.test(folded)) return null;
+    if (/(cuota|suscripcion|subscription|dues|meses|months|pagos|payments|installments?)/.test(folded)) return null;
     const loans = loansOf(c.state).filter((x) => !x.archived);
     return {
       kind: "answer", family: "conteo",
@@ -4224,6 +4224,13 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
      * como la suma del año («en un año» leído como período)
      * cuando su cláusula es el mundo que se apaga. */
     || /(sin gastar en|without spending on|dejar de gastar|dejando de gastar)/.test(folded)
+    /* REGLA DE 50 DE DEUDAS (2026-12-03): el saldo de la deuda
+     * con exclusión («¿cuánto debo sin contar las tarjetas?»)
+     * no es una suma de esta familia — la exclusión se aplicaba
+     * al gasto del mes y se servía como si fuera la deuda
+     * pedida. La deuda plana con exclusión no la sirve nadie
+     * todavía: la familia calla en vez de disfrazar. */
+    || (/(cuanto (le )?debo|how much do i owe)/.test(folded) && /\b(sin contar|not counting|without counting|excepto|except|excluding|minus)\b/.test(folded))
     || /(deberia|debiera)( haber)? gast|should i (spend|be spending|have (spent|paid|bought))/.test(folded)
     || (/(gastare|gastara|gastar|will spend|will i spend)/.test(folded) && /(proximo mes|mes que viene|mes entrante|next month)/.test(folded))) {
     return { kind: "unknown" };
@@ -13311,8 +13318,21 @@ function tasaAnswer(c: Ctx, folded: string): BankResult | null {
  * preposición (o tras «i owe» / «me debe») y se rechaza si trae
  * una palabra genérica o si nombra a alguien que sí vive en el
  * libro (préstamos dados, recibidos o personas de remesa). */
-const DEBT_NAME_STOP = new Set(["nadie", "alguien", "quien", "quienes", "todos", "todas", "todo", "cuenta", "cuentas", "tarjeta", "tarjetas", "banco", "bancos", "alguno", "alguna", "ninguno", "ninguna", "esto", "eso", "total", "mas", "most", "more", "menos", "mucho", "poco", "dinero", "money", "cuanto", "cuanta"]);
-const DEBT_NAME_CUT = new Set(["desde", "en", "por", "para", "con", "sin", "que", "cuando", "este", "esta", "mes", "ano", "semana", "hoy", "ayer", "manana"]);
+const DEBT_NAME_STOP = new Set(["nadie", "alguien", "quien", "quienes", "todos", "todas", "todo", "cuenta", "cuentas", "tarjeta", "tarjetas", "banco", "bancos", "alguno", "alguna", "ninguno", "ninguna", "esto", "eso", "total", "mas", "most", "more", "menos", "mucho", "poco", "dinero", "money", "cuanto", "cuanta",
+  /* REGLA DE 50 DE DEUDAS (2026-12-03): los sujetos genéricos
+   * ingleses no son nombres — la captura de antes del verbo
+   * («how much do people owe me») tragaba «people» como una
+   * persona ausente y declaraba que no estaba en el libro,
+   * robándole la frase al total de lo que me deben. */
+  "people", "they", "anyone", "someone", "everyone", "everybody", "you", "he", "she", "we", "gente"]);
+const DEBT_NAME_CUT = new Set(["desde", "en", "por", "para", "con", "sin", "que", "cuando", "este", "esta", "mes", "ano", "semana", "hoy", "ayer", "manana",
+  /* REGLA DE 50 DE DEUDAS (2026-12-03): el vocabulario de corte
+   * era solo español y la captura inglesa tras «i owe» tragaba
+   * la frase preposicional entera como si fuera un nombre —
+   * «on the mortgage», «on my wife», «in dollars and in…»
+   * salían declarados como personas ausentes. Las palabras de
+   * función inglesas cortan igual que las españolas. */
+  "on", "in", "for", "of", "at", "the", "a", "an", "my", "his", "her", "their", "your"]);
 function debtNameAfter(folded: string, re: RegExp): string | null {
   const m = folded.match(re);
   if (!m) return null;
@@ -13483,9 +13503,14 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
   // («No debes nada») porque la rama «cuanto debo» disparaba primero.
   // Con marca de contraste, manda el lado de la cláusula afirmativa:
   // el marcador que aparece ÚLTIMO. Sin marca, el orden de siempre.
-  if (/(no quiero|no me importa|no necesito|quiero saber|en vez de|mejor dime|instead|i don'?t want|don'?t tell me)/.test(folded)) {
-    const owedPos = Math.max(folded.lastIndexOf("me deben"), folded.lastIndexOf("me debe"));
-    const owePos = Math.max(folded.lastIndexOf("cuanto debo"), folded.lastIndexOf("le debo"), folded.lastIndexOf("debo a"), folded.lastIndexOf("cuanto le debo"));
+  if (/(no quiero|no me importa|no necesito|quiero saber|en vez de|mejor dime|instead|i don'?t want|don'?t tell me|i want to know)/.test(folded)) {
+    /* REGLA DE 50 DE DEUDAS (2026-12-03): los marcadores del
+     * contraste eran solo españoles y la cláusula inglesa
+     * («…I want to know how much I'm owed») caía en la rama
+     * del total de lo que debo: el contraste manda en los dos
+     * idiomas, con sus marcadores en los dos idiomas. */
+    const owedPos = Math.max(folded.lastIndexOf("me deben"), folded.lastIndexOf("me debe"), folded.lastIndexOf("m owed"), folded.lastIndexOf("am i owed"), folded.lastIndexOf("i am owed"), folded.lastIndexOf("owed to me"));
+    const owePos = Math.max(folded.lastIndexOf("cuanto debo"), folded.lastIndexOf("le debo"), folded.lastIndexOf("debo a"), folded.lastIndexOf("cuanto le debo"), folded.lastIndexOf("how much i owe"), folded.lastIndexOf("i owe"));
     if (owedPos >= 0 && owedPos > owePos) {
       if (!owed.length) return { kind: "answer", family: "deudas", verdict: L(c.lang, "Nadie te debe nada anotado: no hay préstamos dados vivos.", "Nobody owes you anything recorded: there are no live loans given."), pieces: [], note: null, source: ["cobros.mideben"], lines: 0 };
       return { kind: "answer", family: "deudas", verdict: L(c.lang, `Te deben ${owed.length} persona${owed.length === 1 ? "" : "s"}: en total ${c.money(owed.reduce((a, p) => a + p.left, 0))}. El mayor: ${owed[0].name}, ${c.money(owed[0].left)}.`, `${owed.length} ${owed.length === 1 ? "person owes" : "people owe"} you: ${c.money(owed.reduce((a, p) => a + p.left, 0))} in total. The biggest: ${owed[0].name}, ${c.money(owed[0].left)}.`), pieces: owed.slice(0, 4).map((p) => ({ label: p.name, minor: p.left })), note: null, source: ["cobros.mideben"], lines: owed.reduce((a, p) => a + p.active, 0) };
@@ -13515,7 +13540,12 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
     if (q) return { kind: "answer", family: "deudas", verdict: L(c.lang, `Al revés: ${q.name} no te debe a ti — eres tú quien le debe ${c.money(q.left)}.`, `The other way around: ${q.name} doesn't owe you — you're the one who owes them ${c.money(q.left)}.`), pieces: [{ label: q.name, minor: q.left }], note: null, source: ["cobros.mideben", "cobros.debo"], lines: q.active };
     // LA PERSONA QUE NO ESTÁ: nombrada tras «me debe» y ausente del
     // libro entero — se dice, no se cae al listado ni al silencio.
-    const candOwed = debtNameAfter(folded, /(?:me debe|owes me)\s+([a-z]+(?:\s+[a-z]+){0,2})/);
+    /* REGLA DE 50 DE DEUDAS (2026-12-03): el nombre inglés va
+     * ANTES del verbo («how much does Pedro owe me?»), y la
+     * captura de después del verbo no lo oía: la persona
+     * ausente en inglés caía en silencio en vez de declararse. */
+    const candOwed = debtNameAfter(folded, /(?:me debe|owes me)\s+([a-z]+(?:\s+[a-z]+){0,2})/)
+      ?? debtNameAfter(folded, /(?:does|do)\s+([a-z]+(?:\s+[a-z]+){0,2})\s+owe me/);
     if (candOwed && !personInBook(c, foldQ(candOwed))) return noSuchPerson(c, candOwed, "owed");
     if (candOwed && personInBook(c, foldQ(candOwed))) return noDebtWith(c, candOwed, "owed");
     // Sin persona nombrada no es esta rama: «¿quién me debe?» cae a la
@@ -13565,14 +13595,42 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
       note: null, source: ["cobros.debo", "cobros.tarjetas"], lines: owe.reduce((a, p) => a + p.active, 0),
     };
   }
-  if (/(le debo|debo a|cuanto debo|i owe)/.test(folded)) {
+  if (/(le debo|debo a|cuanto debo|i owe\b)/.test(folded)) {
     const p = findIn(owe);
     if (p) return { kind: "answer", family: "deudas", verdict: L(c.lang, `A ${p.name} le debes ${c.money(p.left)}.`, `You owe ${p.name} ${c.money(p.left)}.`), pieces: [{ label: p.name, minor: p.left }], note: null, source: ["cobros.debo"], lines: p.active };
     const q = findIn(owed);
     if (q) return { kind: "answer", family: "deudas", verdict: L(c.lang, `Al revés: a ${q.name} no le debes — es ${q.name} quien te debe a ti ${c.money(q.left)}.`, `The other way around: you don't owe ${q.name} — it's ${q.name} who owes you ${c.money(q.left)}.`), pieces: [{ label: q.name, minor: q.left }], note: null, source: ["cobros.mideben", "cobros.debo"], lines: q.active };
+    /* REGLA DE 50 DE DEUDAS (2026-12-03): el total no se sirve
+     * disfrazado — ni al superlativo («¿a quién le debo más?»,
+     * que es de ranking), ni a la comparación («do I owe more
+     * than I earn?»), ni con exclusión («sin contar las
+     * tarjetas», cuyo operador es de historia), ni a la
+     * pregunta por un objeto nombrado que ningún ciudadano
+     * resolvió («¿cuánto debo de la hipoteca?», «…en la
+     * tarjeta de mi esposa?», «…en dólares y en córdobas?»):
+     * esas formas callan aquí y buscan su casa. El total
+     * queda para su forma propia: la palabra de total o el
+     * «¿cuánto debo?» desnudo. Y la puerta de la rama ya no
+     * oye «i owe» dentro de «i owed»: lo que me deben no es
+     * lo que debo. */
+    if (/(mas|most|mayor|biggest|largest|more than|mas de lo que|sin contar|not counting|without counting|excluding)/.test(folded) && !/mas o menos/.test(folded)) return null;
+    const tailObj = /(?:debo|i owe)\b[^?]*?\b(?:de|del|en|in|on|for)\s+(?:la\s+|el\s+|las\s+|los\s+|mi\s+|my\s+|the\s+)?([a-z]{3,})/.exec(folded);
+    /* La cola con la clase genérica de la propia familia
+     * («¿cuánto debo de la card?») sí es del total: la cerca
+     * de la sonda lo fija — la tarjeta sin nombre ni saldo se
+     * declara con el total en cero. La posesión de otra
+     * persona («la tarjeta de mi esposa») vuelve a cerrar la
+     * puerta: eso no es mi deuda en ningún lado. */
+    if (tailObj && !/(total|todo|everything)/.test(tailObj[1])) {
+      const clasePropia = /^(card|cards|tarjeta|tarjetas|prestamo|prestamos|loan|loans|deuda|deudas|debt|debts|credito|credit)$/.test(tailObj[1]);
+      const posesionAjena = /(mi esposa|mi esposo|mi hermano|mi hermana|my wife|my husband|my brother|my sister)/.test(folded);
+      if (!clasePropia || posesionAjena) return null;
+    }
     // LA PERSONA QUE NO ESTÁ: nombrada tras «le debo a» / «i owe» y
     // ausente del libro entero — se dice, no se cae al total ni al
-    // silencio.
+    // silencio. (REGLA DE 50 DE DEUDAS: la captura va DESPUÉS del
+    // rechazo de arriba — «i owe not counting the cards» capturaba
+    // «not counting» como si fuera una persona ausente.)
     const candOwe = debtNameAfter(folded, /(?:le debo|debo)\s+a\s+([a-z]+(?:\s+[a-z]+){0,2})/) ?? debtNameAfter(folded, /(?:i owe)\s+([a-z]+(?:\s+[a-z]+){0,2})/);
     if (candOwe && !personInBook(c, foldQ(candOwe))) return noSuchPerson(c, candOwe, "owe");
     if (candOwe && personInBook(c, foldQ(candOwe))) return noDebtWith(c, candOwe, "owe");

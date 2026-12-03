@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.569",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "Tus deudas, planas y sin disfraz", en: "Your debts, laid flat, no disguises" },
+    points: {
+      es: [
+        "Pregunta «¿cuánto debo en total?», «¿a quién le debo?» o «¿quién me debe?» y el Asesor lo dice de una sola fuente: los préstamos, las tarjetas y lo que te deben, cada persona y cada tarjeta con su cifra.",
+        "El préstamo y la tarjeta se oyen por su nombre: «¿cuánto me queda por pagar del préstamo del Banco?», «¿cuántas cuotas llevo?», «¿cuánto debo en la Visa?» — y si preguntas al revés («¿cuánto le debo a Carlos?» cuando es Carlos quien te debe a ti), la respuesta lo dice al revés y con la dirección correcta.",
+        "Y el total ya no se sirve disfrazado: la hipoteca que no tienes, la tarjeta de otra persona o el «sin contar las tarjetas» no reciben el total como si fuera eso — reciben su declaración o su silencio honesto.",
+      ],
+      en: [
+        "Ask \"how much do I owe in total?\", \"who do I owe?\" or \"who owes me?\" and the Advisor answers from one source: the loans, the cards and what's owed to you, each person and each card with its figure.",
+        "The loan and the card are heard by name: \"how much do I have left to pay on the Banco loan?\", \"how many installments have I paid?\", \"how much do I owe on the Visa?\" — and if you ask it backwards (\"how much do I owe Carlos?\" when Carlos is the one who owes you), the answer says so, reversed, with the right direction.",
+        "And the total is no longer served in disguise: the mortgage you don't have, someone else's card or \"not counting the cards\" don't receive the total as if it were that — they get their declaration or their honest silence.",
+      ],
+    },
+  },
+  {
     version: "1.3.568",
     date: "2026-12-03",
     level: "grande",
