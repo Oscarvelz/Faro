@@ -3826,7 +3826,7 @@ function exclusionIn(state: LedgerState, names: Namer, folded: string, pool?: Li
    * alberca del desempate de la Ola 35, que se queda; y el oído
    * inglés exclusionWithoutIn de la misma ola sigue vivo en su
    * asiento de historia, ya como segunda puerta del mismo hecho.) */
-  const m = /\b(?:sin|without|excepto|except|excluding|minus) (?:(?:contar|contando|counting) )?(?:for )?(?:el |la |los |las |the )?([a-z0-9][a-z0-9 ]{2,})/.exec(folded);
+  const m = /\b(?:sin|without|excepto|except|excluding|minus|not counting) (?:(?:contar|contando|counting) )?(?:for )?(?:el |la |los |las |the )?([a-z0-9][a-z0-9 ]{2,})/.exec(folded);
   if (!m) return null;
   const hit = citizenByName(state, names, m[1], pool, namesOther);
   if (!hit) return null;
@@ -4144,6 +4144,13 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
    * es una suma de este libro: la familia calla en vez de disfrazar. */
   if (/(cuanto|cuanta) gasto (mi|su|la|el) (hermano|hermana|papa|mama|esposo|esposa|hijo|hija|empresa|compania|negocio|gobierno)\b/.test(folded)
     || /(cuando vivia|cuando estaba|when i lived|when i was living)\b/.test(folded)
+    /* REGLA DE 50 DE CALCULADORA (2026-12-03): la fracción de
+     * un dato del libro («¿cuánto es la mitad de mi salario?»)
+     * no es una suma de esta familia — el ingreso nombraba el
+     * salario ENTERO y servía $1,500 por la mitad pedida. La
+     * fracción sobre el libro no la sirve nadie todavía: la
+     * familia calla en vez de servir el dato entero. */
+    || /(cuanto es|cuanto seria|how much is)\b[^?]{0,20}(mitad|medio|tercio|cuarto|doble|triple|cuarta parte|half|third|quarter|double|triple)\b/.test(folded)
     || /(deberia|debiera)( haber)? gast|should i (spend|be spending|have (spent|paid|bought))/.test(folded)
     || (/(gastare|gastara|gastar|will spend|will i spend)/.test(folded) && /(proximo mes|mes que viene|mes entrante|next month)/.test(folded))) {
     return { kind: "unknown" };
@@ -5836,7 +5843,7 @@ function calculadoraAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
   // REPARTO: «divido 1500 en tres partes» / «entre 4 personas».
   const divMatch = folded.match(/(divid|repart|split|divide)/) || folded.match(/(?:entre|into)\s+(?:\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|two|three|four|five|six|seven|eight|nine|ten|twelve)\s+(personas|people)\b/);
   if (divMatch && amounts.length >= 1) {
-    const nWord = folded.match(/(?:en|entre|into)\s+(\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|two|three|four|five|six|seven|eight|nine|ten|twelve)\b/);
+    const nWord = folded.match(/(?:en|entre|into|among)\s+(\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|two|three|four|five|six|seven|eight|nine|ten|twelve)\b/);
     const n = nWord ? (Number(nWord[1]) || WORD_NUM[nWord[1]]) : undefined;
     if (n && n >= 2) {
       const total = disp(amounts[0]);
@@ -5999,9 +6006,9 @@ function calculadoraAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
   // ritmo exige su verbo de equivalencia (cuánto es/equivale/sería) —
   // una cadencia mencionada dentro de otra pregunta no es una
   // conversión pedida.
-  if (amounts.length >= 1 && /(cuanto (es|seria)|equivale|how much is|what is)/.test(folded) && /(a la semana|por semana|semanal|al mes|por mes|mensual|a la quincena|quincenal|al ano|por ano|weekly|monthly|yearly|per week|per month)/.test(folded)) {
+  if (amounts.length >= 1 && /(cuanto (es|seria)|equivale|how much is|what is)/.test(folded) && /(a la semana|por semana|semanal|al mes|por mes|mensual|a la quincena|quincenal|al ano|por ano|weekly|monthly|yearly|per week|per month|a week|a month|a year)/.test(folded)) {
     const a = disp(amounts[0]);
-    const fromWeek = /(a la semana|por semana|semanal|weekly|per week)/.test(folded);
+    const fromWeek = /(a la semana|por semana|semanal|weekly|per week|a week)/.test(folded);
     const fromQuin = /(quincena|quincenal)/.test(folded);
     const toYear = /(al ano|por ano|en un ano|yearly|per year)/.test(folded);
     const toWeek = /(a la semana|por semana|semanal)/.test(folded) && /(cuanto es|seria|equivale)/.test(folded) && /(al mes|por mes|mensual)/.test(folded.replace(/a la semana|por semana|semanal/g, ""));
@@ -6031,7 +6038,7 @@ function calculadoraAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
   // traídos, operadores y palabras de marco, nada más).
   {
     const toksM = folded.match(/[a-z0-9]+(?:[.,][0-9]+)?|[+×÷*/%()-]/g) ?? [];
-    const FRAME_M = new Set(["cuanto", "es", "son", "seria", "serian", "que", "da", "dan", "igual", "how", "much", "is", "what", "whats", "does", "equal", "dime", "calcula", "calculate", "el", "la", "de", "of", "the", "would", "be", "cual", "en", "total", "in", "me", "puedes", "calculas"]);
+    const FRAME_M = new Set(["cuanto", "es", "son", "seria", "serian", "que", "da", "dan", "igual", "how", "much", "is", "what", "whats", "does", "equal", "dime", "calcula", "calculate", "el", "la", "de", "of", "the", "would", "be", "cual", "en", "total", "in", "me", "puedes", "calculas", "dolares", "dollars", "pesos", "cordobas"]);
     const fmtM = (v: number) => {
       const r = Math.round(v * 100) / 100;
       const s = Number.isInteger(r) ? String(Math.round(r)) : r.toFixed(2);
@@ -6139,6 +6146,19 @@ function calculadoraAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
       const powForm = (kindP: "sq" | "cube" | "root", m: RegExpMatchArray, tailFrom: number): BankResult | null => {
         const before = folded.slice(0, m.index).split(/[^a-z0-9]+/).filter(Boolean);
         if (!before.every((t) => FRAME_M.has(t) || t === "el" || t === "la" || t === "the")) return null;
+        /* REGLA DE 50 DE CALCULADORA (2026-12-03): la raíz de un
+         * NEGATIVO — el tokenizador pierde el signo y la puerta
+         * contestaba la raíz del positivo («la raíz cuadrada de
+         * -9» recibía «es 3»: otra cuenta). Como la división
+         * entre cero, se dice imposible en llano. */
+        if (kindP === "root" && /(?:^|\s)(?:-|menos|minus|negativo|negative)\s*\d/.test(folded.slice(tailFrom))) {
+          return {
+            kind: "answer", family: "calculadora",
+            verdict: L(c.lang, "La raíz cuadrada de un número negativo no da un número real: esa cuenta no existe en los reales.", "The square root of a negative number gives no real number: that math doesn't exist in the reals."),
+            pieces: [], note: L(c.lang, "Es aritmética de tu pregunta: no toqué tu libro.", "That's arithmetic from your question: I didn't touch your book."),
+            source: ["asesor.lectura"], lines: 0,
+          };
+        }
         const tail = folded.slice(tailFrom).match(/[a-z0-9]+(?:[.,][0-9]+)?/g) ?? [];
         const n = tail.length ? numAtM(tail, 0) : null;
         if (!n || !tail.slice(n.end).every((t) => FRAME_M.has(t))) return null;
@@ -6209,7 +6229,8 @@ function calculadoraAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
         nums.push(n.value);
         i = n.end;
         if (i < core.length) {
-          if (core[i] === "," || core[i] === "y" || core[i] === "and") i++;
+          if (core[i] === ",") { i++; if (core[i] === "and" || core[i] === "y") i++; }
+          else if (core[i] === "y" || core[i] === "and") i++;
           else okP = false;
         }
       }
@@ -12693,6 +12714,33 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
     };
   }
   if (/(en promedio|promedio|average)/.test(folded) && /(gast|spend)/.test(folded)) {
+    /* REGLA DE 50 DE CALCULADORA (2026-12-03): el promedio con
+     * ciudadano nombrado («mi gasto promedio en el súper») se
+     * medía sobre el gasto ENTERO y la cifra salía con el
+     * alcance cambiado — la misma enfermedad que el ritmo con
+     * ciudadano curó en su día. Con filtro resuelto, el
+     * promedio es el del ciudadano, nombrado; un filtro sin
+     * líneas se declara, no se promedia un cero disfrazado. */
+    const fnA = filterOf(c, folded);
+    if (fnA) {
+      const mA = monthlyAvgSpend(c, fnA);
+      const labelA = filterMetaOf(fnA)?.label ?? L(c.lang, "eso", "that");
+      if (mA.lines === 0) {
+        return {
+          kind: "answer", family: "promedio",
+          verdict: L(c.lang, `En ${labelA} no tienes líneas anotadas: no hay promedio que medir — no es que sea cero, es que el libro no guarda nada de eso.`, `You have no recorded lines in ${labelA}: there's no average to measure — it's not that it's zero, it's that the book holds none of it.`),
+          pieces: [], note: null, source: ["historial.stream", "estudio.flujo"], lines: 0,
+          actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
+        };
+      }
+      return {
+        kind: "answer", family: "promedio",
+        verdict: L(c.lang, `En ${labelA} gastas en promedio ${c.money(mA.avg)} al mes, medido sobre ${mA.months} mes${mA.months === 1 ? "" : "es"} anotados.`, `On ${labelA} you spend ${c.money(mA.avg)} a month on average, measured over ${mA.months} recorded month${mA.months === 1 ? "" : "s"}.`),
+        pieces: [{ label: labelA, minor: mA.avg }],
+        note: null, source: ["historial.stream", "estudio.flujo"], lines: mA.lines,
+        actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
+      };
+    }
     const m = monthlyAvgSpend(c, null);
     return {
       kind: "answer", family: "promedio",

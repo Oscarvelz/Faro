@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.566",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "La calculadora, con todas sus cuentas", en: "The calculator, with all its math" },
+    points: {
+      es: [
+        "Las cuentas con los números que traes salen completas: «15% más de 200» ya no se suma como 200 más 15, el ritmo en inglés pasa de la semana al mes, y el promedio de una lista oye sus comas hasta el final.",
+        "Lo imposible se dice en llano: dividir entre cero y la raíz cuadrada de un número negativo se explican sin fabricar cifras — antes, la raíz de −9 se contestaba como si fuera la de 9.",
+        "Cada pregunta queda en su casa: tu promedio «en el súper» se mide sobre el súper, el «sin contar la renta» también resta en inglés, y la mitad de tu salario ya no se contesta con el salario entero.",
+      ],
+      en: [
+        "Math with the numbers you bring comes out whole: “15% more than 200” is no longer added up as 200 plus 15, an English pace moves from the week to the month, and the average of a list hears its commas to the end.",
+        "The impossible is said plainly: dividing by zero and the square root of a negative number are explained without inventing figures — before, the root of −9 was answered as if it were the root of 9.",
+        "Each question stays in its own home: your average “at the supermarket” is measured on the supermarket, “not counting rent” subtracts in English too, and half your salary is no longer answered with the whole salary.",
+      ],
+    },
+  },
+  {
     version: "1.3.565",
     date: "2026-12-03",
     level: "grande",
