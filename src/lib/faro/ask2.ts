@@ -8114,6 +8114,29 @@ function comparadorAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
 // ataque, la tasa fija, ningún cargo nuevo). Si el ritmo traído no le
 // gana al interés, se dice tal cual: con ese ritmo no se sale.
 function simuladorAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
+  /* REGLA DE 50 DE SIMULADOR (2026-12-03): la forma FECHADA
+   * no es un ensayo — «¿puedo pagar la tarjeta el 15 de
+   * noviembre si abono 200 dólares?» recibía una simulación
+   * de $15.00 al mes por 108 meses: el día del mes se leyó
+   * como el monto del pago. La frontera del registro dice
+   * que la forma fechada no vive aquí (la responde la
+   * delegación con su proyector), y un día del calendario
+   * nunca es el monto de un ensayo. */
+  if (/\b\d{1,2} de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b|\bon (january|february|march|april|may|june|july|august|september|october|november|december) \d{1,2}\b|\bel dia \d{1,2}\b/.test(folded)) return null;
+  /* REGLA DE 50 DE SIMULADOR (2026-12-03): el ensayo es
+   * sobre MIS deudas — «if I pay $200 a month toward my
+   * brother's loan» corría el motor sobre mis deudas y
+   * servía mi fecha como si fuera la de su préstamo. La
+   * deuda de un tercero en parentesco no se ensaya con mi
+   * plan. */
+  if (/\b(mi|su) (hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b|my (brother|sister|husband|wife|son|daughter|partner|father|mother)('s)?\b/.test(folded)) return null;
+  /* REGLA DE 50 DE SIMULADOR (2026-12-03): el ensayo corre
+   * en meses — «si pago $200 SEMANALES a mis deudas» se
+   * corría como si los $200 fueran al mes, y el veredicto
+   * decía «al mes» contra la palabra del usuario. Un ritmo
+   * que no es mensual no se ensaya con la etiqueta
+   * cambiada: cede entero. */
+  if (/(semanal|quincenal|por semana|a la semana|weekly|biweekly|a week|per week|each week|every (two )?weeks?)/.test(folded)) return null;
   // NOTA DE FRONTERA (ola 15): la forma fechada — «¿puedo pagarlo el
   // día D?» — NO se construye aquí: la delegación spend/reach de canon
   // la responde antes que el banco, y el futuro con fecha tiene UN
@@ -8123,8 +8146,16 @@ function simuladorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   // OLA 18 (batería II): el habla real dice «le meto», «pagando»,
   // «if I pay» — la puerta aprende los verbos de la calle sin soltar
   // el contexto de deuda que la protege de robarle a spend.
-  if (!/(abono|abonar|pago extra|pagar|pago|pagando|abonando|meto|meter|salir de deudas|libre de deudas|debt free|pay off|pay|paying)/.test(folded)) return null;
-  if (!/(deuda|tarjeta|prestamo|credito|deudas|debt|card|loan|todo lo que debo)/.test(folded) && !/(abono|abonar|pago extra)/.test(folded)) return null;
+  if (!/(abono|abonar|pago extra|pagar|pago|pagando|abonando|meto|meter|salir de deudas|libre de deudas|debt free|pay off|pay|paying|put|throw)/.test(folded)) return null;
+  /* REGLA DE 50 DE SIMULADOR (2026-12-03): el contexto de
+   * deuda también lo trae el marco del ensayo — «pagando
+   * $200 al mes, ¿en qué mes termino?» no nombra la deuda
+   * y callaba: el ritmo mensual con su pregunta de término
+   * (termino, salgo, finish, done) es contexto bastante,
+   * con el verbo de pago ya oído en la puerta. Y el extra
+   * en inglés («pay $100 extra a month») vale como el
+   * abono en español. */
+  if (!/(deuda|tarjeta|prestamo|credito|deudas|debt|card|loan|todo lo que debo)/.test(folded) && !/(abono|abonar|pago extra|pay extra|extra a month)/.test(folded) && !(/((al mes|a month|monthly|per month))/.test(folded) && /(termino|termine|salgo|finish|done|debt[- ]free)/.test(folded)) && !/(cuanto interes|how much interest)/.test(folded)) return null;
   const amounts = amountsIn(raw, c.display);
   if (!amounts.length) return null;
   const plan = payoffPlan(c.state, c.today);
@@ -11232,6 +11263,16 @@ function figuradaAnswer(c: Ctx, folded: string): BankResult | null {
 }
 
 function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
+  /* REGLA DE 50 DE SIMULADOR (2026-12-03): el ensayo del
+   * pago extra no es una capacidad — «si abono $100 extra
+   * al mes, ¿cuándo salgo?» y «¿cuánto interés pago si
+   * abono $200 al mes?» se caminaban aquí como si el abono
+   * fuera un gasto que cabe o no cabe. El abono con su
+   * marco (el extra, el cuándo-salgo, el interés del
+   * camino) es del simulador, que corre después con el
+   * motor del Plan; la capacidad conserva su pregunta
+   * propia (¿puedo?, ¿me alcanza?). */
+  if (/(abono|abonar|pay extra|extra a month)/.test(folded) && ((/(cuanto interes|how much interest)/.test(folded)) || (/(extra|mas\b|more\b)/.test(folded) && /(cuando (salgo|termino)|when am i done|when do i finish)/.test(folded)))) return null;
   // REGLA DE 50 DE HIPOTÉTICO (2026-12-03): la condición con
   // su pregunta de cuánto quedaría es del hipotético, no de
   // la capacidad — esta puerta corre antes (asiento 0-) y en

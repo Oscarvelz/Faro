@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.577",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "El simulador de deudas, sin trampas de fecha ni de ritmo", en: "The debt simulator, with no date or pace traps" },
+    points: {
+      es: [
+        "La pregunta con fecha ya no se simula con el día como si fuera dinero: «¿puedo pagar la tarjeta el 15 de noviembre si abono $200?» recibía un ensayo de $15.00 al mes por 108 meses; ahora la responde la proyección con fecha, como le toca.",
+        "Un ritmo que no es mensual ya no se sirve como mensual: si dices «$200 semanales» o «cada dos semanas», el simulador no te contesta «$200 al mes» con otra etiqueta; y el ensayo de un préstamo de tu hermano ya no se corre con tus deudas.",
+        "El ensayo se oye en más formas: «pagando $200 al mes, ¿en qué mes termino?» ya no calla por no nombrar la deuda, el «abono extra» ya no se camina como un gasto cualquiera, y en inglés el simulador también oye «put» y «throw».",
+      ],
+      en: [
+        "A dated question is no longer simulated with the day read as money: \"can I pay the card on November 15 if I pay $200?\" used to get a $15.00-a-month run over 108 months; now the dated projection answers it, as it should.",
+        "A pace that isn't monthly is no longer served as monthly: if you say \"$200 a week\" or \"every two weeks\", the simulator won't answer you \"$200 a month\" under a changed label; and your brother's loan is no longer rehearsed against your debts.",
+        "The rehearsal is heard in more shapes: \"paying $200 a month, in what month do I finish?\" no longer goes unanswered for not naming the debt, an extra payment is no longer walked as an ordinary expense, and in English the simulator also hears \"put\" and \"throw\".",
+      ],
+    },
+  },
+  {
     version: "1.3.576",
     date: "2026-12-03",
     level: "grande",

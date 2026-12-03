@@ -1,0 +1,501 @@
+[
+ {
+  "clase": "construccion",
+  "en": "If I pay $200 a month toward my debts, when am I done?",
+  "es": "Si pago 200 dólares al mes a mis deudas, ¿cuándo salgo?",
+  "esperada": {
+   "cifras": [
+    "$200.00",
+    "$25.13"
+   ],
+   "familia": "simulador",
+   "puerta": "cobros.plan",
+   "sustancia": "el ensayo corre con el motor del propio Plan: $200.00 al mes sale en 6 meses (abril de 2027) con $25.13 de interés, contra los 11 meses y $45.78 del ritmo guardado",
+   "tipo": "responde"
+  },
+  "familia": "simulador",
+  "id": "SM-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I pay $50 extra a month on my card, when am I done and what do I save?",
+  "es": "Si abono 50 dólares más al mes a mi tarjeta, ¿cuándo termino y cuánto me ahorro?",
+  "esperada": {
+   "cifras": [
+    "$150.00",
+    "$31.83"
+   ],
+   "familia": "simulador",
+   "sustancia": "el extra se suma al ritmo: $150.00 al mes sale en 7 meses (mayo de 2027) y ahorra 4 meses contra el ritmo",
+   "tipo": "responde"
+  },
+  "familia": "simulador",
+  "id": "SM-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I pay $250 a month, when will I be debt free?",
+  "es": "Si pago 250 dólares al mes, ¿cuándo salgo de deudas?",
+  "esperada": {
+   "cifras": [
+    "$250.00",
+    "$21.62"
+   ],
+   "familia": "simulador",
+   "sustancia": "$250.00 al mes: 5 meses, marzo de 2027, $21.62 de interés",
+   "tipo": "responde"
+  },
+  "familia": "simulador",
+  "id": "SM-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I pay $1000 a month on my debts, when do I finish?",
+  "es": "Si pago 1000 dólares al mes a mis deudas, ¿cuándo termino?",
+  "esperada": {
+   "cifras": [
+    "$1,000.00",
+    "$12.00"
+   ],
+   "familia": "simulador",
+   "sustancia": "$1,000.00 al mes: 2 meses, diciembre de 2026, $12.00 de interés",
+   "tipo": "responde"
+  },
+  "familia": "simulador",
+  "id": "SM-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I put $300 a month on the card, when is it paid off?",
+  "es": "Si le meto 300 dólares al mes a la tarjeta, ¿cuándo la pago?",
+  "esperada": {
+   "cifras": [
+    "$300.00",
+    "$18.60"
+   ],
+   "familia": "simulador",
+   "sustancia": "el verbo de la calle («le meto» / «put») entra igual: $300.00 al mes, 4 meses, febrero de 2027",
+   "tipo": "responde"
+  },
+  "familia": "simulador",
+  "id": "SM-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I pay $100 a month toward my debts, when am I done?",
+  "es": "Si pago 100 dólares al mes a mis deudas, ¿cuándo salgo?",
+  "esperada": {
+   "cifras": [
+    "$100.00",
+    "$45.78"
+   ],
+   "familia": "simulador",
+   "sustancia": "el ensayo al mismo ritmo guardado se corre sin contraste: 11 meses, septiembre de 2027, $45.78 de interés",
+   "tipo": "responde"
+  },
+  "familia": "simulador",
+  "id": "SM-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I pay $100 extra a month, when am I done?",
+  "es": "Si abono 100 dólares extra al mes, ¿cuándo salgo?",
+  "esperada": {
+   "cifras": [
+    "$200.00",
+    "$25.13"
+   ],
+   "familia": "simulador",
+   "sustancia": "el extra de $100.00 lleva el ritmo a $200.00: el mismo camino del ensayo de $200.00",
+   "tipo": "responde"
+  },
+  "familia": "simulador",
+  "id": "SM-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I pay $200 a month on my Visa card, when is it paid off?",
+  "es": "Si pago 200 dólares al mes a mi tarjeta Visa, ¿cuándo la pago?",
+  "esperada": {
+   "cifras": [
+    "$200.00"
+   ],
+   "familia": "simulador",
+   "sustancia": "nombrar una tarjeta no achica el ensayo: el motor corre el plan entero de deudas a ese ritmo",
+   "tipo": "responde"
+  },
+  "familia": "simulador",
+  "id": "SM-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "When do I finish if I pay $200 a month?",
+  "es": "Pagando 200 dólares al mes, ¿en qué mes termino?",
+  "esperada": {
+   "cifras": [
+    "$200.00"
+   ],
+   "familia": "simulador",
+   "sustancia": "la forma con la pregunta por delante entra al mismo ensayo: terminas en abril de 2027 (la forma inglesa con gerundio al frente — «paying $200 a month, when do I finish?» — calla entera: el clasificador de entrada la lee como anotación, no como pregunta; esa frontera queda nombrada en el acta)",
+   "tipo": "responde"
+  },
+  "familia": "simulador",
+  "id": "SM-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I pay $200 a month on my loan, when is it paid off?",
+  "es": "Si pago 200 dólares al mes a mi préstamo, ¿cuándo lo pago?",
+  "esperada": {
+   "cifras": [
+    "$200.00"
+   ],
+   "familia": "simulador",
+   "sustancia": "nombrar el préstamo tampoco achica el ensayo: el plan corre entero",
+   "tipo": "responde"
+  },
+  "familia": "simulador",
+  "id": "SM-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much interest do I pay if I put in $200 a month?",
+  "es": "¿Cuánto interés pago si abono 200 dólares al mes?",
+  "esperada": {
+   "cifras": [
+    "$25.13"
+   ],
+   "familia": "simulador",
+   "sustancia": "el interés del camino es parte del ensayo: $25.13 a ese ritmo",
+   "tipo": "responde"
+  },
+  "familia": "simulador",
+  "id": "SM-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I throw $400 a month at my debts, when am I done?",
+  "es": "Si meto 400 dólares al mes a mis deudas, ¿cuándo salgo?",
+  "esperada": {
+   "cifras": [
+    "$400.00"
+   ],
+   "familia": "simulador",
+   "sustancia": "un ritmo mayor corre el mismo motor: el veredicto abre con los $400.00 al mes",
+   "tipo": "responde"
+  },
+  "familia": "simulador",
+  "id": "SM-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "When will I be debt free?",
+  "es": "¿Cuándo salgo de deudas?",
+  "esperada": {
+   "cifras": [
+    "$45.78"
+   ],
+   "familia": "futuro",
+   "sustancia": "sin monto traído no hay ensayo: futuro responde con el plan guardado (11 meses, $45.78 de interés)",
+   "tipo": "vecina"
+  },
+  "familia": "simulador",
+  "id": "SM-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I owe in total?",
+  "es": "¿Cuánto debo en total?",
+  "esperada": {
+   "cifras": [
+    "$1,000.00"
+   ],
+   "familia": "deudas",
+   "sustancia": "el total que se debe es de deudas: $1,000.00",
+   "tipo": "vecina"
+  },
+  "familia": "simulador",
+  "id": "SM-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I pay the card on November 15 if I pay $200?",
+  "es": "¿Puedo pagar la tarjeta el 15 de noviembre si abono 200 dólares?",
+  "esperada": {
+   "cifras": [],
+   "familia": "factibilidad",
+   "sustancia": "la forma fechada no es un ensayo: la responde la proyección con fecha, y el día 15 no se lee como un pago de $15.00",
+   "tipo": "vecina"
+  },
+  "familia": "simulador",
+  "id": "SM-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I owe on the Visa?",
+  "es": "¿Cuánto debo de la Visa?",
+  "esperada": {
+   "cifras": [
+    "$600.00"
+   ],
+   "familia": "deudas",
+   "sustancia": "el saldo de una tarjeta es de deudas: $600.00",
+   "tipo": "vecina"
+  },
+  "familia": "simulador",
+  "id": "SM-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have left?",
+  "es": "¿Cuánto me queda?",
+  "esperada": {
+   "cifras": [
+    "$1,500.00"
+   ],
+   "familia": "total",
+   "sustancia": "lo que queda del mes es de total: $1,500.00",
+   "tipo": "vecina"
+  },
+  "familia": "simulador",
+  "id": "SM-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much came in this month?",
+  "es": "¿Cuánto entró este mes?",
+  "esperada": {
+   "cifras": [
+    "$1,500.00"
+   ],
+   "familia": "historia",
+   "sustancia": "lo que entró en el mes es una suma de historia: $1,500.00 (el conteo de deudas calló en los dos idiomas: su deuda queda en el acta)",
+   "tipo": "vecina"
+  },
+  "familia": "simulador",
+  "id": "SM-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is 200 times 5?",
+  "es": "¿Cuánto es 200 por 5?",
+  "esperada": {
+   "cifras": [
+    "1,000"
+   ],
+   "familia": "calculadora",
+   "sustancia": "una cuenta desnuda es de calculadora: $1,000.00 (la forma del junto a ritmo la leyó proyección en español y calló en inglés: su frontera queda en el acta)",
+   "tipo": "vecina"
+  },
+  "familia": "simulador",
+  "id": "SM-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I afford a $200 card payment?",
+  "es": "¿Me alcanza para pagar 200 dólares de tarjeta?",
+  "esperada": {
+   "cifras": [],
+   "familia": "factibilidad",
+   "sustancia": "si un pago cabe en mi queda es factibilidad, no un ensayo del plan",
+   "tipo": "vecina"
+  },
+  "familia": "simulador",
+  "id": "SM-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much would a $5000 loan cost me?",
+  "es": "¿Cuánto me costaría un préstamo de 5000 dólares?",
+  "esperada": {
+   "familia": "simulador",
+   "razon": "falta-dato",
+   "sustancia": "el costo de un préstamo que no está en el libro es un dato que falta (la forma de la hipoteca la caminó factibilidad como un gasto que cabe: su lectura queda en el acta)",
+   "tipo": "abstencion"
+  },
+  "familia": "simulador",
+  "id": "SM-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does a bank charge for a loan?",
+  "es": "¿Cuánto cobra un banco por un préstamo?",
+  "esperada": {
+   "familia": "simulador",
+   "razon": "falta-dato",
+   "sustancia": "lo que un banco cobra por un préstamo de la calle no es un dato del libro (el oído inglés de deudas leyó dos formas de interés del mundo como el interés del libro: su frontera queda en el acta)",
+   "tipo": "abstencion"
+  },
+  "familia": "simulador",
+  "id": "SM-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long does a pregnancy last?",
+  "es": "¿Cuánto dura un embarazo?",
+  "esperada": {
+   "familia": "simulador",
+   "razon": "nadie",
+   "sustancia": "una duración del mundo no la corre el motor de mi plan (la forma «¿en cuántos meses se paga una casa?» la contestó historia con una suma: su lectura queda en el acta)",
+   "tipo": "abstencion"
+  },
+  "familia": "simulador",
+  "id": "SM-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "When do I retire?",
+  "es": "¿Cuándo me jubilo?",
+  "esperada": {
+   "familia": "simulador",
+   "razon": "nadie",
+   "sustancia": "la jubilación no es un ensayo de deudas",
+   "tipo": "abstencion"
+  },
+  "familia": "simulador",
+  "id": "SM-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does a loan cost at the bank?",
+  "es": "¿Cuánto cuesta un préstamo en el banco?",
+  "esperada": {
+   "familia": "simulador",
+   "razon": "falta-dato",
+   "sustancia": "el precio de un préstamo de la calle no está en el libro",
+   "tipo": "abstencion"
+  },
+  "familia": "simulador",
+  "id": "SM-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I pay $200 a week toward my debts, when am I done?",
+  "es": "Si pago 200 dólares semanales a mis deudas, ¿cuándo salgo?",
+  "esperada": {
+   "familia": "simulador",
+   "razon": "nadie",
+   "sustancia": "el ensayo corre en meses: un ritmo semanal no se sirve con la etiqueta de «al mes» cambiada",
+   "tipo": "abstencion"
+  },
+  "familia": "simulador",
+  "id": "SM-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I pay $200 every two weeks toward my debts, when am I done?",
+  "es": "Si pago 200 dólares quincenales a mis deudas, ¿cuándo salgo?",
+  "esperada": {
+   "familia": "simulador",
+   "razon": "nadie",
+   "sustancia": "el ritmo quincenal tampoco es el mensual del motor: cede entero",
+   "tipo": "abstencion"
+  },
+  "familia": "simulador",
+  "id": "SM-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does a banker make?",
+  "es": "¿Cuánto gana un banquero?",
+  "esperada": {
+   "familia": "simulador",
+   "razon": "nadie",
+   "sustancia": "el sueldo de un oficio del mundo no se ensaya",
+   "tipo": "abstencion"
+  },
+  "familia": "simulador",
+  "id": "SM-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days are in a month?",
+  "es": "¿Cuántos días tiene un mes?",
+  "esperada": {
+   "familia": "simulador",
+   "razon": "nadie",
+   "sustancia": "los días del calendario no son meses de un plan",
+   "tipo": "abstencion"
+  },
+  "familia": "simulador",
+  "id": "SM-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "Should I pay my neighbor's debt?",
+  "es": "¿Debo pagar la deuda de mi vecino?",
+  "esperada": {
+   "familia": "simulador",
+   "razon": "otra-familia",
+   "sustancia": "la deuda de otra persona, sin monto de ensayo, no corre el motor de mi plan",
+   "tipo": "abstencion"
+  },
+  "familia": "simulador",
+  "id": "SM-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does car insurance cost?",
+  "es": "¿Cuánto cuesta el seguro de un carro?",
+  "esperada": {
+   "familia": "simulador",
+   "razon": "falta-dato",
+   "sustancia": "el precio de un seguro de la calle no está en el libro",
+   "tipo": "abstencion"
+  },
+  "familia": "simulador",
+  "id": "SM-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "What month is Christmas in?",
+  "es": "¿En qué mes es Navidad?",
+  "esperada": {
+   "familia": "simulador",
+   "razon": "nadie",
+   "sustancia": "el mes de una fiesta no es el mes de término de un plan",
+   "tipo": "abstencion"
+  },
+  "familia": "simulador",
+  "id": "SM-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much interest does a savings account pay?",
+  "es": "¿Cuánto interés da una cuenta de ahorros?",
+  "esperada": {
+   "familia": "simulador",
+   "razon": "nadie",
+   "sustancia": "el interés que paga el banco no es el interés de mi camino de deudas",
+   "tipo": "abstencion"
+  },
+  "familia": "simulador",
+  "id": "SM-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I pay $0 a month toward my debts, when am I done?",
+  "es": "Si pago 0 dólares al mes a mis deudas, ¿cuándo salgo?",
+  "esperada": {
+   "familia": "simulador",
+   "razon": "nadie",
+   "sustancia": "un ritmo de cero no es un ensayo: el motor no corre sin monto",
+   "tipo": "abstencion"
+  },
+  "familia": "simulador",
+  "id": "SM-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long is a year?",
+  "es": "¿Cuánto tiempo dura un año?",
+  "esperada": {
+   "familia": "simulador",
+   "razon": "nadie",
+   "sustancia": "la duración de un año no es la fecha de mi plan (la forma «¿cuánto tiempo dura un préstamo?» la contestó deudas con el préstamo del libro: su lectura queda en el acta)",
+   "tipo": "abstencion"
+  },
+  "familia": "simulador",
+  "id": "SM-35"
+ }
+]
