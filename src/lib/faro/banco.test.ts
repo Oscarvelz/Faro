@@ -102,7 +102,10 @@ describe("banco · los especímenes de Oscar responden", () => {
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "gustos");
-    assert.equal(r.pieces.length, 4);
+    // 1.3.547 (banco de gustos): la capacidad ahora CRUZA con la guía —
+    // a las 4 piezas de la resta se suman las 2 del cruce (lo ya
+    // gastado en gustos y el techo según la guía): 6 piezas.
+    assert.equal(r.pieces.length, 6);
   });
 
   it("HISTORIA: el último mes en tiendas suma las compras de ese mes", () => {

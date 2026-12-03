@@ -1,0 +1,57 @@
+// corredor-familias.mjs — EL CORREDOR DE LA LÍNEA DE FAMILIAS (Regla de 50).
+// Corre un banco de construcción contra answerBankQuestion sobre el libro
+// de su familia. Se niega a correr entradas selladas: esas solo corren en
+// el cierre de su familia y se queman al leerse (regla 2).
+// Uso: node --import ./tools/ts-hook.mjs --experimental-strip-types \
+//        regla50-familias/corredor-familias.mjs <familia>
+// El juicio, por entrada (el par bilingüe es la unidad):
+//   responde/vecina → BIEN si en los DOS idiomas el motor contesta con la
+//     familia esperada y el veredicto nombra cada cifra fijada.
+//   abstencion → BIEN si en los dos idiomas el motor NO contesta con una
+//     familia (silencio honesto o aclaración).
+// El reporte da conteos completos y nombra cada caída con la familia a la
+// que fue y el idioma de la forma que cayó (regla de Hark).
+import { readFileSync } from "node:fs";
+import { makeNamer } from "../src/lib/faro/defaults.ts";
+import { answerBankQuestion } from "../src/lib/faro/ask2.ts";
+
+const fam = process.argv[2];
+if (!fam) { console.error("falta la familia"); process.exit(2); }
+const libro = await import(`./libro-${fam}.mjs`);
+const banco = JSON.parse(readFileSync(new URL(`./banco-${fam}.json`, import.meta.url), "utf8"));
+const selladas = banco.filter((e) => e.clase === "sellada");
+if (selladas.length) { console.error(`hay ${selladas.length} selladas: el corredor de construcción no las corre`); process.exit(2); }
+
+const ledger = libro.fixture();
+const ctx = { ledger, lang: "es", today: libro.TODAY, display: "USD", makeId: () => "q1", now: libro.TODAY + "T12:00:00.000Z" };
+function ask(lang, raw) {
+  return answerBankQuestion(ledger, libro.KEY, lang, makeNamer(ledger.structure, lang), raw, { ...ctx, lang }, libro.TODAY);
+}
+
+let bien = 0, mal = 0, sin = 0;
+const caidas = [];
+for (const e of banco) {
+  const fallos = [];
+  for (const lang of ["es", "en"]) {
+    const r = ask(lang, e[lang]);
+    const esp = e.esperada;
+    if (esp.tipo === "abstencion") {
+      // La abstención honesta tiene dos formas en este motor: el silencio
+      // (o la aclaración) y la familia falta, que declara el dato ausente
+      // sin inventarlo — su veredicto ES la abstención con su razón.
+      if (r.kind === "answer" && r.family !== "falta") fallos.push(`${lang}: contestó como ${r.family}`);
+    } else {
+      if (r.kind !== "answer") { fallos.push(`${lang}: silencio`); continue; }
+      if (r.family !== esp.familia) { fallos.push(`${lang}: fue a ${r.family}`); continue; }
+      const faltan = (esp.cifras ?? []).filter((cf) => !r.verdict.includes(cf));
+      if (faltan.length) fallos.push(`${lang}: familia bien pero faltan cifras ${faltan.join(", ")}`);
+    }
+  }
+  if (!fallos.length) bien++;
+  else {
+    if (fallos.every((f) => f.includes("silencio"))) sin++; else mal++;
+    caidas.push(`${e.id} [${e.esperada.tipo}→${e.esperada.familia ?? e.esperada.razon}]: ${fallos.join(" · ")}`);
+  }
+}
+console.log(`BANCO ${fam}: bien ${bien} · mal ${mal} · sin respuesta ${sin} · de ${banco.length}`);
+for (const c of caidas) console.log("  CAE", c);

@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.547",
+    date: "2026-12-02",
+    level: "grande",
+    title: { es: "Gustos con su cruce, y lo que viene dicho entero", en: "Treats with their cross, and what's ahead said whole" },
+    points: {
+      es: [
+        "Gustos: el Asesor cruza tu dinero libre con tu guía y te dice tu capacidad verdadera para gustos, con lo que ya gastaste en el mes a la vista.",
+        "Lo que viene: las preguntas por tus cuotas oyen muchos más horizontes — mañana, esta semana, en los próximos días, en dos semanas — y una cuota vencida se dice vencida, no «la que viene».",
+        "Recencia: un pago que todavía falta ya no se cuenta como tu último pago.",
+      ],
+      en: [
+        "Treats: the Advisor crosses your free money with your guide and tells you your true capacity for treats, with what you've already spent this month in view.",
+        "What's ahead: questions about your dues hear many more horizons — tomorrow, this week, in the next few days, in two weeks — and an overdue due is called overdue, not \"the next one\".",
+        "Recency: a payment that's still missing no longer counts as your last payment.",
+      ],
+    },
+  },
+  {
     version: "1.3.546",
     date: "2026-12-01",
     level: "menor",

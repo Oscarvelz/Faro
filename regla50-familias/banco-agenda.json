@@ -1,0 +1,492 @@
+[
+{
+"clase": "construccion",
+"en": "What is due this week?",
+"es": "¿Qué vence esta semana?",
+"esperada": {
+"cifras": [
+"$38.50"
+],
+"familia": "agenda",
+"sustancia": "la ventana de esta semana (al domingo 25): la primera es la Luz, 15 de octubre, $38.50; siguen el préstamo del Banco (20) e Internet (24)",
+"tipo": "responde"
+},
+"familia": "agenda",
+"id": "AG-01"
+},
+{
+"clase": "construccion",
+"en": "What are the first dues I need to pay this month?",
+"es": "¿Cuáles son las primeras cuotas del mes que necesito pagar?",
+"esperada": {
+"cifras": [
+"$38.50"
+],
+"familia": "agenda",
+"sustancia": "la ventana del mes: la primera es la Luz, $38.50, y las piezas traen las cinco del mes en orden de fecha",
+"tipo": "responde"
+},
+"familia": "agenda",
+"id": "AG-02"
+},
+{
+"clase": "construccion",
+"en": "What do I have to pay tomorrow?",
+"es": "¿Qué tengo que pagar mañana?",
+"esperada": {
+"cifras": [
+"$38.50"
+],
+"familia": "agenda",
+"sustancia": "el horizonte nombrado es mañana, y la ventana sin cota inferior trae lo vencido: la Luz, $38.50, es lo primero",
+"tipo": "responde"
+},
+"familia": "agenda",
+"id": "AG-03"
+},
+{
+"clase": "construccion",
+"en": "What is due today?",
+"es": "¿Qué vence hoy?",
+"esperada": {
+"cifras": [
+"$38.50"
+],
+"familia": "agenda",
+"sustancia": "la ventana de hoy trae lo vencido vivo: la Luz (15) y el préstamo (20); la primera es la Luz, $38.50",
+"tipo": "responde"
+},
+"familia": "agenda",
+"id": "AG-04"
+},
+{
+"clase": "construccion",
+"en": "What are my next payments?",
+"es": "¿Cuáles son mis próximos pagos?",
+"esperada": {
+"cifras": [
+"$38.50"
+],
+"familia": "agenda",
+"sustancia": "la ventana por defecto de 31 días: las seis obligaciones, la primera la Luz, $38.50",
+"tipo": "responde"
+},
+"familia": "agenda",
+"id": "AG-05"
+},
+{
+"clase": "construccion",
+"en": "What payments are coming in the next 14 days?",
+"es": "¿Qué pagos vienen en los próximos 14 días?",
+"esperada": {
+"cifras": [
+"$38.50"
+],
+"familia": "agenda",
+"sustancia": "al 5 de noviembre entran las seis; el veredicto nombra la Luz, $38.50, y la nota dice que hay una más",
+"tipo": "responde"
+},
+"familia": "agenda",
+"id": "AG-06"
+},
+{
+"clase": "construccion",
+"en": "What is due this month?",
+"es": "¿Qué vence este mes?",
+"esperada": {
+"cifras": [
+"$38.50"
+],
+"familia": "agenda",
+"sustancia": "al 31 de octubre: Luz, Banco, Internet, Visa y Carlos; la primera es la Luz, $38.50",
+"tipo": "responde"
+},
+"familia": "agenda",
+"id": "AG-07"
+},
+{
+"clase": "construccion",
+"en": "Do I have anything overdue and unpaid?",
+"es": "¿Tengo algo vencido sin pagar?",
+"esperada": {
+"cifras": [
+"$38.50"
+],
+"familia": "agenda",
+"sustancia": "sí: la Luz del 15, $38.50 (y el préstamo del 20); la respuesta debe decirlas vencidas, no solo nombrar la primera",
+"tipo": "responde"
+},
+"familia": "agenda",
+"id": "AG-08"
+},
+{
+"clase": "construccion",
+"en": "What has to be paid in the next 7 days?",
+"es": "¿Qué hay que pagar en los próximos 7 días?",
+"esperada": {
+"cifras": [
+"$38.50"
+],
+"familia": "agenda",
+"sustancia": "al 29 de octubre: Luz, Banco, Internet y la Visa; la primera es la Luz, $38.50",
+"tipo": "responde"
+},
+"familia": "agenda",
+"id": "AG-09"
+},
+{
+"clase": "construccion",
+"en": "When is my next payment?",
+"es": "¿Cuándo es mi próximo pago?",
+"esperada": {
+"cifras": [
+"$38.50"
+],
+"familia": "agenda",
+"sustancia": "el próximo pago vivo es la Luz, $38.50 — con su fecha, el 15 de octubre, que ya pasó: decir «próximo» de una fecha vencida es la deuda de sustancia de esta familia",
+"tipo": "responde"
+},
+"familia": "agenda",
+"id": "AG-10"
+},
+{
+"clase": "construccion",
+"en": "What is due next week?",
+"es": "¿Qué vence la semana que viene?",
+"esperada": {
+"cifras": [
+"$38.50"
+],
+"familia": "agenda",
+"sustancia": "la semana que viene cierra el 1 de noviembre: entran cinco (Streaming queda fuera); la primera es la Luz, $38.50",
+"tipo": "responde"
+},
+"familia": "agenda",
+"id": "AG-11"
+},
+{
+"clase": "construccion",
+"en": "What is due in the next 30 days?",
+"es": "¿Qué vence en los próximos 30 días?",
+"esperada": {
+"cifras": [
+"$38.50"
+],
+"familia": "agenda",
+"sustancia": "las seis obligaciones; la primera es la Luz, $38.50",
+"tipo": "responde"
+},
+"familia": "agenda",
+"id": "AG-12"
+},
+{
+"clase": "construccion",
+"en": "Is anything due the day after tomorrow?",
+"es": "¿Se me vence algo pasado mañana?",
+"esperada": {
+"cifras": [
+"$38.50"
+],
+"familia": "agenda",
+"sustancia": "pasado mañana es el 24: la ventana trae Luz, Banco e Internet; la primera es la Luz, $38.50",
+"tipo": "responde"
+},
+"familia": "agenda",
+"id": "AG-13"
+},
+{
+"clase": "construccion",
+"en": "What dues are coming?",
+"es": "¿Qué cuotas vienen?",
+"esperada": {
+"cifras": [
+"$38.50"
+],
+"familia": "agenda",
+"sustancia": "la ventana por defecto: la primera cuota que viene es la Luz, $38.50",
+"tipo": "responde"
+},
+"familia": "agenda",
+"id": "AG-14"
+},
+{
+"clase": "construccion",
+"en": "When do my dues fall?",
+"es": "¿Cuáles son las fechas en las que pago mis cuotas?",
+"esperada": {
+"cifras": [
+"$38.50"
+],
+"familia": "agenda",
+"sustancia": "las fechas de la ventana ordenadas: la primera es la Luz, 15 de octubre, $38.50, y las piezas traen las siguientes",
+"tipo": "responde"
+},
+"familia": "agenda",
+"id": "AG-15"
+},
+{
+"clase": "construccion",
+"en": "What do I have to pay this week?",
+"es": "¿Qué tengo que pagar esta semana?",
+"esperada": {
+"cifras": [
+"$38.50"
+],
+"familia": "agenda",
+"sustancia": "esta semana: Luz, Banco e Internet; la primera es la Luz, $38.50",
+"tipo": "responde"
+},
+"familia": "agenda",
+"id": "AG-16"
+},
+{
+"clase": "construccion",
+"en": "Does anything come due in two weeks?",
+"es": "¿Se me vence algo en dos semanas?",
+"esperada": {
+"cifras": [
+"$38.50"
+],
+"familia": "agenda",
+"sustancia": "en dos semanas entran las seis; la primera es la Luz, $38.50",
+"tipo": "responde"
+},
+"familia": "agenda",
+"id": "AG-17"
+},
+{
+"clase": "construccion",
+"en": "What comes in the next 3 days?",
+"es": "¿Qué viene en los próximos 3 días?",
+"esperada": {
+"cifras": [
+"$38.50"
+],
+"familia": "agenda",
+"sustancia": "al 25 de octubre: Luz, Banco e Internet; la primera es la Luz, $38.50",
+"tipo": "responde"
+},
+"familia": "agenda",
+"id": "AG-18"
+},
+{
+"clase": "construccion",
+"en": "When is the bank loan due?",
+"es": "¿Cuándo vence el préstamo del banco?",
+"esperada": {
+"tipo": "vecina",
+"familia": "calendario",
+"cifras": [],
+"sustancia": "re-fallada en construcción: la fecha de la cuota NOMBRADA es de calendario por doctrina asentada (su cura C7 nació para «¿cuándo vence mi Internet?»), y en español contesta el 20 de octubre con su «hace 2 días»; la forma inglesa cae en silencio porque el nombre del prestamista quedó en español («Banco») y la pregunta dice «bank» — brecha de nombre sin traducir, asentada en el acta"
+},
+"familia": "agenda",
+"id": "AG-19"
+},
+{
+"clase": "construccion",
+"en": "What payments do I have in the next 31 days?",
+"es": "¿Qué pagos tengo en los próximos 31 días?",
+"esperada": {
+"cifras": [
+"$38.50"
+],
+"familia": "agenda",
+"sustancia": "las seis; la primera es la Luz, $38.50, con nota de la que queda fuera de las cinco piezas",
+"tipo": "responde"
+},
+"familia": "agenda",
+"id": "AG-20"
+},
+{
+"clase": "construccion",
+"en": "Is any payment coming in the next 5 days?",
+"es": "¿Viene algún pago en los próximos 5 días?",
+"esperada": {
+"cifras": [
+"$38.50"
+],
+"familia": "agenda",
+"sustancia": "al 27 de octubre: Luz, Banco e Internet; la primera es la Luz, $38.50",
+"tipo": "responde"
+},
+"familia": "agenda",
+"id": "AG-21"
+},
+{
+"clase": "construccion",
+"en": "When was the last payment for electricity?",
+"es": "¿Cuándo fue el último pago de la luz?",
+"esperada": {
+"cifras": [
+"$36.50"
+],
+"familia": "recencia",
+"sustancia": "pasado, no futuro: la última vez que se pagó la luz fue el 15 de septiembre, $36.50 — el registro de la familia lo declara silencio de agenda",
+"tipo": "vecina"
+},
+"familia": "agenda",
+"id": "AG-22"
+},
+{
+"clase": "construccion",
+"en": "How much do I owe in total?",
+"es": "¿Cuánto debo en total?",
+"esperada": {
+"cifras": [],
+"familia": "deudas",
+"sustancia": "el total de deudas (préstamo $500 y saldo de la Visa $200) es de deudas, no de la agenda",
+"tipo": "vecina"
+},
+"familia": "agenda",
+"id": "AG-23"
+},
+{
+"clase": "construccion",
+"en": "How much do I have for treats?",
+"es": "¿Cuánto tengo para gustos?",
+"esperada": {
+"cifras": [],
+"familia": "gustos",
+"sustancia": "la capacidad de gustos es de su familia",
+"tipo": "vecina"
+},
+"familia": "agenda",
+"id": "AG-24"
+},
+{
+"clase": "construccion",
+"en": "How much do I have left this month?",
+"es": "¿Cuánto me queda este mes?",
+"esperada": {
+"cifras": [],
+"familia": "total",
+"sustancia": "la queda del mes es de total, no de la agenda",
+"tipo": "vecina"
+},
+"familia": "agenda",
+"id": "AG-25"
+},
+{
+"clase": "construccion",
+"en": "How many dues do I have?",
+"es": "¿Cuántas cuotas tengo?",
+"esperada": {
+"cifras": [],
+"familia": "conteo",
+"sustancia": "el conteo de cuotas es de conteo, no de la agenda",
+"tipo": "vecina"
+},
+"familia": "agenda",
+"id": "AG-26"
+},
+{
+"clase": "construccion",
+"en": "How much do I have saved?",
+"es": "¿Cuánto tengo ahorrado?",
+"esperada": {
+"cifras": [],
+"familia": "ahorros",
+"sustancia": "lo guardado es de ahorros, no de la agenda",
+"tipo": "vecina"
+},
+"familia": "agenda",
+"id": "AG-27"
+},
+{
+"clase": "construccion",
+"en": "When does my passport expire?",
+"es": "¿Cuándo vence mi pasaporte?",
+"esperada": {
+"razon": "nadie",
+"sustancia": "el pasaporte no vive en el libro: nadie puede contestar su vencimiento desde Faro",
+"tipo": "abstencion"
+},
+"familia": "agenda",
+"id": "AG-28"
+},
+{
+"clase": "construccion",
+"en": "What is due in my mom's account?",
+"es": "¿Qué vence en la cuenta de mi mamá?",
+"esperada": {
+"razon": "falta-dato",
+"sustancia": "las cuotas de otra persona no están en este libro: el dato falta y se declara",
+"tipo": "abstencion"
+},
+"familia": "agenda",
+"id": "AG-29"
+},
+{
+"clase": "construccion",
+"en": "When is the next holiday?",
+"es": "¿Cuándo es el próximo feriado?",
+"esperada": {
+"razon": "nadie",
+"sustancia": "los feriados no son datos del libro",
+"tipo": "abstencion"
+},
+"familia": "agenda",
+"id": "AG-30"
+},
+{
+"clase": "construccion",
+"en": "How much is a ticket to Miami?",
+"es": "¿Cuánto cuesta un pasaje a Miami?",
+"esperada": {
+"razon": "falta-dato",
+"sustancia": "el precio de la calle no vive en el libro: falta lo declara",
+"tipo": "abstencion"
+},
+"familia": "agenda",
+"id": "AG-31"
+},
+{
+"clase": "construccion",
+"en": "Is anything due in March?",
+"es": "¿Vence algo en marzo?",
+"esperada": {
+"razon": "falta-dato",
+"sustancia": "la ventana lee las fechas guardadas (nextDue y ocurrencias de este ciclo); lo que vencerá en marzo no se puede proyectar desde el libro de hoy: el dato falta",
+"tipo": "abstencion"
+},
+"familia": "agenda",
+"id": "AG-32"
+},
+{
+"clase": "construccion",
+"en": "When do I get paid my salary?",
+"es": "¿Cuándo me pagan el salario?",
+"esperada": {
+"tipo": "vecina",
+"familia": "recencia",
+"cifras": [],
+"sustancia": "re-fallada en construcción: la próxima paga ES de recencia por doctrina asentada (la ola 60 la construyó ahí porque no tenía familia); con una sola paga anotada y sin fecha escrita, su respuesta honesta es no poder fecharla"
+},
+"familia": "agenda",
+"id": "AG-33"
+},
+{
+"clase": "construccion",
+"en": "At what time is the electricity due?",
+"es": "¿A qué hora vence la luz?",
+"esperada": {
+"razon": "falta-dato",
+"sustancia": "el libro guarda fechas, no horas: la hora del vencimiento falta y se declara",
+"tipo": "abstencion"
+},
+"familia": "agenda",
+"id": "AG-34"
+},
+{
+"clase": "construccion",
+"en": "Will anything be due next year?",
+"es": "¿Vencerá algo el año que viene?",
+"esperada": {
+"razon": "falta-dato",
+"sustancia": "las cuotas no ruedan su nextDue un año hacia adelante en el libro: lo del año que viene no se puede saber desde hoy",
+"tipo": "abstencion"
+},
+"familia": "agenda",
+"id": "AG-35"
+}
+]

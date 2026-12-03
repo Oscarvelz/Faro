@@ -51,7 +51,7 @@ import { cleanAdvisorName, defaultAdvisorName, renameAskBack, renameQuestion } f
 import { ageOn, dateText, ownAgeDeclaredOf, ownBirthdateOf, parseDatePhrase, personByRelation, personHasRealName, personSaveQuestion, relationFromText, relationWord, type PersonSave } from "./person-registry.ts";
 import { nextBirthday } from "./people.ts";
 import { makeNamer } from "./defaults.ts";
-import { guideOf } from "./coach.ts";
+import { guideOf, readCoach } from "./coach.ts";
 import { aliasIn, describeLearned, frequentAliases, type LearnedAlias } from "./asklearn.ts";
 import { answerQuestion, askReaches, askReachesFloor, modeWord, pieceFloor, type AskResult } from "./ask.ts";
 import { functionOfQuestion, FARO_FUNCTION_MAP } from "./askmap.ts";
@@ -1231,25 +1231,105 @@ function freeSubtraction(c: Ctx): { libre: number; pieces: BankPiece[] } {
   };
 }
 
-function gustosAnswer(c: Ctx, folded: string, raw: string, parseCtx: ParseCtx): BankResult {
+/* LA CAPACIDAD DE GUSTOS, UNA SOLA CUENTA (banco de gustos de la
+ * Regla de 50, 2026-12-02): el cruce del dinero libre con lo que la
+ * guía del libro deja para gustos tras lo ya gastado — el cubo Gustos
+ * del coach, la misma lectura que el Estudio dibuja. La comparten la
+ * familia gustos y el hipotético cuando el resto se pide «para
+ * gustos»: las dos superficies dicen la misma cifra. Sin ingreso en
+ * el mes, la guía no tiene base (techo null) y manda el libre solo. */
+function gustosCapacity(c: Ctx): { libre: number; pieces: BankPiece[]; wantsMes: number; bruto: number | null; techo: number | null; capacidad: number; guide: ReturnType<typeof guideOf> } {
   const { libre, pieces } = freeSubtraction(c);
+  const sum = summarize(c.state, c.key, c.lang);
+  const guide = guideOf(c.state.settings);
+  const coach = readCoach(c.state, c.key, c.lang, c.names, new Date(`${c.today}T12:00:00`));
+  const wantsMes = coach.buckets.find((b) => b.id === "wants")?.minor ?? 0;
+  const bruto = sum.income > 0 ? Math.round((sum.income * guide.wants) / 100) : null;
+  const techo = bruto == null ? null : Math.max(0, bruto - wantsMes);
+  const capacidad = techo == null ? libre : Math.min(libre, techo);
+  return { libre, pieces, wantsMes, bruto, techo, capacidad, guide };
+}
+
+/* LOS VETOS DE LA PUERTA DE GUSTOS (banco de gustos, Espacio Lógico,
+ * 2026-12-02): la capacidad es la resta de HOY sobre TU libro. La
+ * pregunta que la pide para otro mes la contesta la familia falta
+ * declarando por qué ese dato no se puede dar; la que pide un
+ * catálogo de gustos también — el libro guarda la capacidad, no una
+ * lista de cosas. El juicio («¿me merezco un gusto?») y el fragmento
+ * sin verbo ni monto quedan en silencio honesto. */
+const MESES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "setiembre", "octubre", "noviembre", "diciembre"];
+const MESES_EN = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+function gustosVeto(c: Ctx, folded: string): BankResult | null {
+  const falta = (es: string, en: string): BankResult => ({ kind: "answer", family: "falta", verdict: L(c.lang, es, en), pieces: [], note: null, source: ["libros.lineas"], lines: 0 });
+  const mesActual = Number(c.key.slice(5, 7)) - 1;
+  // El índice sale de un mapa por idioma: la lista española trae
+  // «septiembre» y «setiembre» para el mismo mes, y contar posiciones
+  // sobre la lista mezclada corría todos los meses en inglés un puesto.
+  const MES_IDX: Record<string, number> = { enero: 0, febrero: 1, marzo: 2, abril: 3, mayo: 4, junio: 5, julio: 6, agosto: 7, septiembre: 8, setiembre: 8, octubre: 9, noviembre: 10, diciembre: 11, january: 0, february: 1, march: 2, april: 3, may: 4, june: 5, july: 6, august: 7, september: 8, october: 9, november: 10, december: 11 };
+  const mesNombrado = Object.keys(MES_IDX).filter((m) => new RegExp(`\\b${m}\\b`).test(folded)).map((m) => MES_IDX[m])[0] ?? -1;
+  if (mesNombrado >= 0 && mesNombrado !== mesActual) {
+    return (mesNombrado < mesActual && !(mesActual === 11 && mesNombrado === 0)) || (mesActual === 0 && mesNombrado === 11)
+      ? falta("La capacidad de gustos se calcula con la resta de hoy — el saldo, lo que vence y el colchón de este momento — y la de otro mes no se puede reconstruir con el libro de hoy.", "Treat capacity is computed with today's subtraction — the balance, what's due and the cushion right now — and another month's can't be rebuilt from today's book.")
+      : falta("La capacidad de gustos se calcula con la resta de hoy; la de un mes que viene depende de ingresos que aún no llegan, así que ese número todavía no existe.", "Treat capacity is computed with today's subtraction; a coming month's depends on income that hasn't arrived yet, so that number doesn't exist yet.");
+  }
+  if (/(el mes que viene|el mes siguiente|el proximo mes|next month|coming month)/.test(folded)) {
+    return falta("La capacidad de gustos se calcula con la resta de hoy; la del mes que viene depende de ingresos que aún no llegan, así que ese número todavía no existe.", "Treat capacity is computed with today's subtraction; next month's depends on income that hasn't arrived yet, so that number doesn't exist yet.");
+  }
+  if (/(el mes pasado|el mes anterior|last month)/.test(folded)) {
+    return falta("La capacidad de gustos se calcula con la resta de hoy — el saldo, lo que vence y el colchón de este momento — y la del mes pasado no se puede reconstruir con el libro de hoy.", "Treat capacity is computed with today's subtraction — the balance, what's due and the cushion right now — and last month's can't be rebuilt from today's book.");
+  }
+  if (/(que gustos|que antojos|que caprichos|what treats|which treats)/.test(folded) && /(comprar|comprarme|puedo|buy|get|can i)/.test(folded)) {
+    return falta("Tu libro no guarda un catálogo de gustos: guarda cuánto puedes gastar en ellos. Sin precios anotados, decirte qué gustos comprar sería inventar la lista.", "Your book doesn't hold a catalog of treats: it holds how much you can spend on them. With no prices recorded, telling you which treats to buy would be inventing the list.");
+  }
+  if (/(merezco|merece|merecer|deserve|deserves|deserved)/.test(folded)) return { kind: "unknown" };
+  const limpia = folded.replace(/[^a-záéíóúñ ]/gi, " ").replace(/\s+/g, " ").trim();
+  if (/^(para )?(gustos?|antojos?|caprichos?|treats?)$/.test(limpia) || limpia === "for treats") return { kind: "unknown" };
+  return null;
+}
+
+function gustosAnswer(c: Ctx, folded: string, raw: string, parseCtx: ParseCtx): BankResult {
+  const { libre, pieces, wantsMes, bruto, techo, capacidad, guide } = gustosCapacity(c);
+  const guiaTxt = guide.custom ? L(c.lang, "tu guía", "your guide") : L(c.lang, "la regla 50·30·20", "the 50·30·20 rule");
+  const allPieces = techo == null ? pieces : [...pieces,
+    { label: L(c.lang, "Ya gastado en gustos", "Already spent on treats"), minor: -wantsMes },
+    { label: L(c.lang, "Techo de gustos según la guía", "Treat ceiling under the guide"), minor: techo }];
   const amt = amountOf(c, raw, parseCtx);
   if (amt != null && amt > 0) {
-    const yes = amt <= libre;
+    if (amt <= capacidad) {
+      return {
+        kind: "answer", family: "gustos",
+        verdict: L(c.lang, `Sí: para gustos tienes ${c.money(capacidad)}, y ese gusto es ${c.money(amt)}.`, `Yes: you have ${c.money(capacidad)} for treats, and that one is ${c.money(amt)}.`),
+        pieces: allPieces, note: null, source: ["estudio.regla", "asesor.lectura", "cobros.cuotas"], lines: 0,
+      };
+    }
+    if (techo != null && amt <= libre) {
+      return {
+        kind: "answer", family: "gustos",
+        verdict: L(c.lang, `No alcanza para gustos: libres hay ${c.money(libre)}, pero ${guiaTxt} solo deja ${c.money(techo)} para gustos tras lo ya gastado.`, `It doesn't fit as a treat: you have ${c.money(libre)} free, but ${guiaTxt} only leaves ${c.money(techo)} for treats after what's already spent.`),
+        pieces: allPieces, note: null, source: ["estudio.regla", "asesor.lectura", "cobros.cuotas"], lines: 0,
+      };
+    }
     return {
       kind: "answer", family: "gustos",
-      verdict: yes
-        ? L(c.lang, `Sí: para gustos tienes ${c.money(libre)} libres, y ese gusto es ${c.money(amt)}.`, `Yes: you have ${c.money(libre)} free for treats, and that one is ${c.money(amt)}.`)
-        : L(c.lang, `No alcanza para gustos: libres hay ${c.money(libre)} y el gusto cuesta ${c.money(amt)}.`, `It doesn't fit as a treat: you have ${c.money(libre)} free and it costs ${c.money(amt)}.`),
-      pieces, note: null, source: ["estudio.regla", "asesor.lectura", "cobros.cuotas"], lines: 0,
+      verdict: L(c.lang, `No alcanza para gustos: libres hay ${c.money(libre)} y el gusto cuesta ${c.money(amt)}.`, `It doesn't fit as a treat: you have ${c.money(libre)} free and it costs ${c.money(amt)}.`),
+      pieces: allPieces, note: null, source: ["estudio.regla", "asesor.lectura", "cobros.cuotas"], lines: 0,
+    };
+  }
+  if (capacidad <= 0) {
+    return {
+      kind: "answer", family: "gustos",
+      verdict: techo != null && techo <= 0
+        ? L(c.lang, `Hoy no hay dinero para gustos: lo que ${guiaTxt} deja para gustos este mes ya se gastó. Abajo ves por qué.`, `There's no treat money today: what ${guiaTxt} leaves for treats this month is already spent. Below is why.`)
+        : L(c.lang, `Hoy no hay dinero para gustos: la resta del dinero libre da ${c.money(libre)}. Abajo ves por qué.`, `There's no treat money today: the free-money subtraction gives ${c.money(libre)}. Below is why.`),
+      pieces: allPieces, note: null, source: ["estudio.regla", "asesor.lectura", "cobros.cuotas"], lines: 0,
     };
   }
   return {
     kind: "answer", family: "gustos",
-    verdict: libre > 0
+    verdict: techo == null
       ? L(c.lang, `Para gustos tienes ${c.money(libre)}: es tu dinero libre, con lo apartado y el colchón intactos. La resta va abajo.`, `For treats you have ${c.money(libre)}: your free money, with what's set aside and the cushion untouched. The subtraction is below.`)
-      : L(c.lang, `Hoy no hay dinero para gustos: la resta del dinero libre da ${c.money(libre)}. Abajo ves por qué.`, `There's no treat money today: the free-money subtraction gives ${c.money(libre)}. Below is why.`),
-    pieces, note: null, source: ["estudio.regla", "asesor.lectura", "cobros.cuotas"], lines: 0,
+      : L(c.lang, `Para gustos tienes ${c.money(capacidad)}: tu dinero libre es ${c.money(libre)} y lo que ${guiaTxt} deja para gustos, tras los ${c.money(wantsMes)} ya gastados, es ${c.money(techo)} — su número entero, el ${guide.wants}% de tu ingreso, es ${c.money(bruto ?? 0)}. Manda ${techo <= libre ? guiaTxt : "tu dinero libre"}. La resta va abajo.`, `For treats you have ${c.money(capacidad)}: your free money is ${c.money(libre)} and what ${guiaTxt} leaves for treats, after the ${c.money(wantsMes)} already spent, is ${c.money(techo)} — its whole number, ${guide.wants}% of your income, is ${c.money(bruto ?? 0)}. ${techo <= libre ? (guide.custom ? "Your guide" : "The 50·30·20 rule") : "Your free money"} rules. The subtraction is below.`),
+    pieces: allPieces, note: null, source: ["estudio.regla", "asesor.lectura", "cobros.cuotas"], lines: 0,
   };
 }
 
@@ -1949,7 +2029,20 @@ function remitUnclearPerson(c: Ctx, family: BankFamilyId): BankResult {
 /* RECENCIA — una sola máquina: la línea más reciente con el filtro.  */
 /* ------------------------------------------------------------------ */
 function recenciaAnswer(c: Ctx, folded: string): BankResult | null {
-  const lines = allLines(c);
+  let lines = allLines(c);
+  /* BANCO DE AGENDA (Regla de 50, 2026-12-02): LA INSTANCIA
+   * PENDIENTE NO ES UN PAGO. La línea que se anuncia A SÍ MISMA en
+   * la ventana de vencimientos — su bookedOn ES la fecha que
+   * anuncia, sin ningún pago anterior sobre ella — es un pago QUE
+   * FALTA, y la recencia la leía como «el último pago»: la Luz
+   * vencida del 15 se servía como si ya se hubiera pagado. El
+   * discriminador es fino a propósito: la línea recurrente que
+   * trae su último pago escrito (bookedOn anterior a su nextDue)
+   * carga las dos verdades y SÍ es evidencia del último pago —
+   * solo se aparta la que no trae pago alguno detrás. La paga
+   * (ingreso) no se anuncia en esa ventana, así que la rama de la
+   * próxima paga, que corre sobre la lista entera, no se toca. */
+  const pendingIds = new Set(duesWindow(c.state, 92, c.today).filter((d) => d.kind === "cuota" && d.line && (d.line.bookedOn || "").slice(0, 10) >= d.on).map((d) => d.line!.id));
   // LAS LLEGADAS (fallo de Oscar en el hueco 1, 2026-11-27;
   // orden de corrida del mismo día): «¿ya cayó el salario?»
   // no pregunta por lo último en general — pregunta si UNA
@@ -2014,7 +2107,14 @@ function recenciaAnswer(c: Ctx, folded: string): BankResult | null {
   // del ingreso (su nextDue) o el ritmo medido entre las dos
   // últimas pagas de la misma fuente. Sin ninguna de las dos, se
   // dice — no se inventa un día.
-  const wantsNextPay = /(pagar de nuevo|van a pagar|pagaran de nuevo|proximo (pago|sueldo|salario|ingreso)|proxima paga|cuando me pagan|cuando cobro|next pay|get paid again|when will i get paid|when do i get paid)/.test(folded);
+  // BANCO DE AGENDA (Regla de 50, 2026-12-02): «mi próximo pago» a
+  // secas — posesivo, sin voz de cobro — es el pago que DEBO, y su
+  // fecha vive en la ventana de vencimientos (agenda); la rama de
+  // la paga solo lo oye cuando la frase nombra el instrumento de
+  // deuda (la cura del POD 3, que sigue intacta) o trae la voz de
+  // quien recibe («me van a pagar», «cuando cobro», «get paid»).
+  const wantsNextPay = /(pagar de nuevo|van a pagar|pagaran de nuevo|proximo (sueldo|salario|ingreso)|proxima paga|cuando me pagan|cuando cobro|next (payday|paycheck|pay)\b|get paid again|when will i get paid|when do i get paid)/.test(folded)
+    || (/(proximo pago|next payment)/.test(folded) && /(prestamo|prestamos|loan|loans|tarjeta|tarjetas|card|cards|deuda|debt)/.test(folded));
   /* POD 3 · DESCONFIANZA 3 (2026-11-29): el pago nombrado de un
    * instrumento de deuda («¿qué día cae mi próximo pago del
    * préstamo?») caía en la rama de la próxima PAGA y servía la
@@ -2087,6 +2187,14 @@ function recenciaAnswer(c: Ctx, folded: string): BankResult | null {
       };
     }
   }
+  if (pendingIds.size) lines = lines.filter((l) => !pendingIds.has(l.id));
+  /* LA MARCA DE FUTURO CEDE (banco de agenda, 2026-12-02): la rama
+   * ancha de abajo lee «pago» sin mirar el tiempo y servía el
+   * ÚLTIMO pago ante «mi PRÓXIMO pago» — el pasado disfrazado de
+   * futuro. Con marca de futuro y sin marca de pasado, la
+   * pregunta es de la agenda (su ventana sí fecha lo que viene):
+   * esta familia cede. La próxima paga ya volvió por su rama. */
+  if (/(proximo|proxima|siguiente|next|upcoming)/.test(folded) && !/(ultim|last)/.test(folded)) return null;
   let pool: Line[] = [];
   let what = "";
   if (/pagaron|me pagaron|got paid|get paid|salary|salario/.test(folded) || (/ultim/.test(folded) && /ingreso|pago que recibi/.test(folded))) {
@@ -2380,9 +2488,32 @@ function agendaAnswer(c: Ctx, folded = ""): BankResult {
   // mañana, esta semana cierra el domingo, este mes cierra el mes.
   // Responder «mañana» con la lista de 31 días sería un disfraz de
   // horizonte; la ventana se dice en el veredicto.
+  // LAS GUARDAS (banco de agenda, Espacio Lógico, 2026-12-02): el
+  // libro guarda FECHAS, no horas — la hora del vencimiento la
+  // declara falta. Y el mes NOMBRADO manda sobre el defecto: el
+  // mes en curso acota la ventana a su fin; otro mes no se puede
+  // proyectar (las cuotas no ruedan su nextDue en el libro), así
+  // que falta lo declara en vez de servir la ventana de 31 días
+  // con otro rótulo.
+  const faltaDe = (es: string, en: string): BankResult => ({ kind: "answer", family: "falta", verdict: L(c.lang, es, en), pieces: [], note: null, source: ["cobros.cuotas"], lines: 0 });
+  if (/(a que hora|at what time|what time)/.test(folded)) {
+    return faltaDe("Tu libro guarda la fecha de cada vencimiento, no la hora: a qué hora vence no está anotado en ninguna línea.", "Your book holds each due date, not the time of day: what time it's due isn't written on any line.");
+  }
+  const MES_IDX_AG: Record<string, number> = { enero: 0, febrero: 1, marzo: 2, abril: 3, mayo: 4, junio: 5, julio: 6, agosto: 7, septiembre: 8, setiembre: 8, octubre: 9, noviembre: 10, diciembre: 11, january: 0, february: 1, march: 2, april: 3, may: 4, june: 5, july: 6, august: 7, september: 8, october: 9, november: 10, december: 11 };
+  const mesActualAg = Number(c.key.slice(5, 7)) - 1;
+  const mesNombradoAg = Object.keys(MES_IDX_AG).filter((m) => new RegExp(`\\b${m}\\b`).test(folded)).map((m) => MES_IDX_AG[m])[0] ?? -1;
+  if (mesNombradoAg >= 0 && mesNombradoAg !== mesActualAg) {
+    return faltaDe("La agenda lee las fechas que el libro trae guardadas — el nextDue de cada cuota y las ocurrencias de este ciclo — y lo que vencerá en otro mes no se puede proyectar desde ahí: ese dato todavía no vive en tu libro.", "The agenda reads the dates your book actually holds — each due's stored date and this cycle's occurrences — and what will fall in another month can't be projected from those: that datum doesn't live in your book yet.");
+  }
   let days = 31;
   let winEs = "los próximos 31 días";
   let winEn = "the next 31 days";
+  if (mesNombradoAg === mesActualAg) {
+    const dayN0 = Number(c.today.slice(8, 10));
+    const daysIn0 = new Date(Number(c.key.slice(0, 4)), Number(c.key.slice(5, 7)), 0).getDate();
+    days = Math.max(0, daysIn0 - dayN0);
+    winEs = "este mes"; winEn = "this month";
+  }
   const NUMT = "(\\d+|un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|twenty|thirty)";
   const numOf = (s: string | undefined) => (s ? Number(s) || TIME_NUM[s] || 0 : 0);
   const grpOf = (m: RegExpMatchArray) => m.slice(1).find((x) => x !== undefined);
@@ -2452,7 +2583,13 @@ function agendaAnswer(c: Ctx, folded = ""): BankResult {
   const first = dues.slice(0, 5);
   return {
     kind: "answer", family: "agenda",
-    verdict: L(c.lang, `En ${winEs}: lo primero que viene es «${first[0].name}», el ${fmtFecha(c, first[0].on)}, por ${c.money(first[0].amt ?? 0)}.`, `In ${winEn}: the first thing ahead is "${first[0].name}", on ${fmtFecha(c, first[0].on)}, for ${c.money(first[0].amt ?? 0)}.`),
+    // LA VENCIDA SE DICE VENCIDA (banco de agenda, 2026-12-02): la
+    // forma de la familia manda que las vencidas se digan primero
+    // Y como vencidas — servir una fecha pasada como «lo primero
+    // que viene» era un disfraz de presente.
+    verdict: first[0].on < c.today
+      ? L(c.lang, `En ${winEs}: lo primero es una vencida — «${first[0].name}», del ${fmtFecha(c, first[0].on)}, por ${c.money(first[0].amt ?? 0)}: su fecha ya pasó.`, `In ${winEn}: the first thing is overdue — "${first[0].name}", from ${fmtFecha(c, first[0].on)}, for ${c.money(first[0].amt ?? 0)}: its date has already passed.`)
+      : L(c.lang, `En ${winEs}: lo primero que viene es «${first[0].name}», el ${fmtFecha(c, first[0].on)}, por ${c.money(first[0].amt ?? 0)}.`, `In ${winEn}: the first thing ahead is "${first[0].name}", on ${fmtFecha(c, first[0].on)}, for ${c.money(first[0].amt ?? 0)}.`),
     pieces: first.map((d) => ({ label: `${d.name} · ${fmtFecha(c, d.on)}`, minor: d.amt ?? 0 })),
     note: dues.length > first.length
       ? L(c.lang, `Y ${dues.length - first.length} más en ese horizonte.`, `And ${dues.length - first.length} more on that horizon.`)
@@ -3445,7 +3582,12 @@ function historiaListaAnswer(c: Ctx, folded: string): BankResult {
   const clean = excl ? folded.replace(excl.strip, " ") : folded;
   const filter = filterOf(c, clean);
   const fname = filter ? (filterMetaOf(filter)?.label ?? null) : null;
-  const income = /entr|ingres|recibi|gana|gano|gane|cobr|depositaron|me pagaron|cuanto recibo|salario|sueldo|earned|came in|salary|wage|aporto|aportaron|trajo|trajeron|brought/.test(folded);
+  // LA DIRECCIÓN (banco de gustos, 2026-12-02): la evidencia de
+  // entrada son los VERBOS de entrar, nunca la sílaba suelta «entr» —
+  // «entretenimiento» la trae dentro y «¿cuánto gasté en
+  // entretenimiento?» se leía como un ingreso; «entre» (la
+  // preposición) tampoco es evidencia.
+  const income = /entr(o|ó|aron|ando|adas?|ados?|é|aste)|entreg(ó|aron|adas?|ados?|ando)|ingres|recibi|gana|gano|gane|cobr|depositaron|me pagaron|cuanto recibo|salario|sueldo|earned|came in|salary|wage|aporto|aportaron|trajo|trajeron|brought/.test(folded);
   let pool = allLines(c).filter((l) => inPeriod(c, l, p) && (income ? l.kind.startsWith("income") : isOut(l) && roleOf(c.state, l.categoryId) !== "savings") && (!filter || filter(l)) && (!excl || !excl.fn(l)));
   const thr = folded.match(/mayores? (a|de) ([\d][\d.,]*)/);
   if (thr) {
@@ -3511,7 +3653,12 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
   // palabras, «¿cuánto gano por día?» recibía el GASTO: la dirección
   // cruzada, peor que el silencio. (Se lee aquí, antes que la
   // exclusión, porque la alberca del desempate la necesita.)
-  const income = /entr|ingres|recibi|gana|gano|gane|cobr|depositaron|me pagaron|cuanto recibo|salario|sueldo|earned|came in|salary|wage|aporto|aportaron|trajo|trajeron|brought/.test(folded);
+  // LA DIRECCIÓN (banco de gustos, 2026-12-02): la evidencia de
+  // entrada son los VERBOS de entrar, nunca la sílaba suelta «entr» —
+  // «entretenimiento» la trae dentro y «¿cuánto gasté en
+  // entretenimiento?» se leía como un ingreso; «entre» (la
+  // preposición) tampoco es evidencia.
+  const income = /entr(o|ó|aron|ando|adas?|ados?|é|aste)|entreg(ó|aron|adas?|ados?|ando)|ingres|recibi|gana|gano|gane|cobr|depositaron|me pagaron|cuanto recibo|salario|sueldo|earned|came in|salary|wage|aporto|aportaron|trajo|trajeron|brought/.test(folded);
   // OLA 35 (C35-1): la alberca del período y la dirección, sin
   // filtro — el desempate del ciudadano (citizenByName) la consulta
   // para no atar a un homónimo que en este período no excluye nada.
@@ -4994,6 +5141,11 @@ function verbClassAt(toks: string[], i: number): { sign: 1 | -1 | 0; verb: strin
     for (let j = i + 1; j <= Math.min(toks.length - 1, i + 6); j++) if (/^(ahorr|savings)/.test(toks[j])) return { sign: 0, verb: t };
     return null;
   }
+  // «treat» como verbo («treat myself to a $200 treat», banco de
+  // gustos, 2026-12-02): darse el gusto es una salida — sin esta
+  // clase, el monto de la premisa quedaba sin signo y el hipotético
+  // en inglés no caminaba.
+  if (t === "treat" || t === "treats" || t === "treated" || t === "treating") return { sign: -1, verb: t };
   if (t === "set" && next === "aside") return { sign: 0, verb: "set aside" };
   if (t === "move" || t === "moves" || t === "moved" || t === "moving") return { sign: 0, verb: t };
   if (t === "save" || t === "saves" || t === "saved" || t === "saving" || t === "savings") return { sign: 0, verb: t };
@@ -6335,7 +6487,15 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
       }
     }
   }
-  const wantsLeft = /(cuanto[^?]{0,24}(quedaria|queda|quedaba|tendria)|how much would i (have|be) left|how much would be left)/.test(folded);
+  // EL RESTO EN INGLÉS (banco de gustos, 2026-12-02): la puerta
+  // pedía el resto en condicional («how much would I have left») y
+  // el presente («how much do I have left», «how much treat room do
+  // I have left», «what's left») devolvía null — la pregunta caía a
+  // total o a gustos con la premisa sin caminar. El presente entra
+  // solo con la premisa del «if» a la vista, para no robar el resto
+  // ya hecho de historia.
+  const wantsLeft = /(cuanto[^?]{0,24}(quedaria|queda|quedaba|tendria)|how much would i (have|be) left|how much would be left)/.test(folded)
+    || (/\bif\b/.test(folded) && /how much (?:[a-z]+ ){0,3}(do i have|is) left|what'?s (left|remaining)/.test(folded));
   if (!wantsLeft) return null;
   const incomeSide = /(regalaron|me (dio|dan|dieron)|recibo|recibiera|aumento|me pagaran|gift|gave me|raise|i (got|receive))/.test(folded) && !/(gasto|pago|pague|compro|cuesta)/.test(folded);
   const onAccount = /cuenta|account/.test(folded);
@@ -6395,8 +6555,15 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
       };
     }
   }
-  const base = premiseBaseOld !== null ? premiseBaseOld : onAccount ? (stock.byClass.cuenta ?? 0) : reading.left;
-  const baseLabel = premiseBaseOld !== null ? L(c.lang, "Lo que dices tener", "What you say you have") : onAccount ? L(c.lang, "Hoy en tus cuentas", "In your accounts today") : L(c.lang, "Tu queda de hoy", "Your left-for-the-month today");
+  // EL RESTO PEDIDO «PARA GUSTOS» (banco de gustos, 2026-12-02): si
+  // el resto que la pregunta pide es el de gustos, la base no es la
+  // queda del mes — es la capacidad de gustos cruzada, la misma
+  // cifra que su familia dice, para que las dos superficies nunca
+  // discrepen.
+  const gustosResto = premiseBaseOld === null && !onAccount && !incomeSide
+    && /(para gustos|de gustos|para antojos|de antojos|for treats|of treats|treat room)/.test(folded);
+  const base = gustosResto ? gustosCapacity(c).capacidad : premiseBaseOld !== null ? premiseBaseOld : onAccount ? (stock.byClass.cuenta ?? 0) : reading.left;
+  const baseLabel = gustosResto ? L(c.lang, "Tu capacidad de gustos hoy", "Your treat capacity today") : premiseBaseOld !== null ? L(c.lang, "Lo que dices tener", "What you say you have") : onAccount ? L(c.lang, "Hoy en tus cuentas", "In your accounts today") : L(c.lang, "Tu queda de hoy", "Your left-for-the-month today");
   const result = incomeSide ? base + sumMov : base - sumMov;
   // OLA 25 (espécimen de Oscar en su teléfono, 2026-11-22): el
   // veredicto viejo decía «tu base de hoy… menos los $8.19 del «si»»
@@ -6412,7 +6579,9 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
     ? L(c.lang, `hoy tu queda ya va en negativo (${c.money(base)}: salió más de lo que entró)`, `today your left already runs negative (${c.money(base)}: more went out than came in)`)
     : onAccount
       ? L(c.lang, `lo que hoy tienes en tus cuentas (${c.money(base)})`, `what you hold in your accounts today (${c.money(base)})`)
-      : L(c.lang, `lo que te queda hoy (${c.money(base)})`, `what you have left today (${c.money(base)})`);
+      : gustosResto
+        ? L(c.lang, `tu capacidad de gustos de hoy (${c.money(base)})`, `your treat capacity today (${c.money(base)})`)
+        : L(c.lang, `lo que te queda hoy (${c.money(base)})`, `what you have left today (${c.money(base)})`);
   const foreignOne = amountsMov.length === 1 && amountsMov[0].currency !== c.display ? amountsMov[0] : null;
   const sumText = foreignOne
     ? L(c.lang, `tus ${formatMoney(foreignOne.minor, foreignOne.currency, c.lang)} (que son ${c.money(sumMov)} con la tasa de tu Mesa de cambio)`, `your ${formatMoney(foreignOne.minor, foreignOne.currency, c.lang)} (which is ${c.money(sumMov)} at your Exchange desk's rate)`)
@@ -6628,7 +6797,16 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
   // (OLA 9, CAZA-DIARIA C7: el calendario no tenía rama para la FECHA
   // de una cuota, solo para la distancia en días).
   if (/(cuando vence|que dia cae|cuando cae|cuando es el (pago|cobro)|cuando me toca|cuando se paga|cuando hay que pagar|fecha de|when is .* due|when does .* fall|what day does|when do i pay)/.test(folded)) {
-    const due = duesWindow(c.state, 92, c.today).find((d) => foldQ(d.name).split(/\s+/).some((w) => w.length >= 4 && folded.includes(w)));
+    const winDues = duesWindow(c.state, 92, c.today);
+    // BANCO DE AGENDA (Regla de 50, 2026-12-02): si el nombre no
+    // casa — la pregunta dice «the bank loan» y la cuota se llama
+    // «Banco», nombre propio sin traducir — el INSTRUMENTO nombra
+    // su clase: el préstamo es la cuota de clase préstamo y la
+    // tarjeta la de clase tarjeta, y la primera de su clase en la
+    // ventana es la fecha pedida. El nombre manda cuando casa;
+    // la clase solo entra donde el nombre no llegó.
+    const due = winDues.find((d) => foldQ(d.name).split(/\s+/).some((w) => w.length >= 4 && folded.includes(w)))
+      ?? winDues.find((d) => (/(prestamo|prestamos|loan|loans)/.test(folded) && d.kind === "loan") || (/(tarjeta|tarjetas|card|cards)/.test(folded) && d.kind === "card"));
     if (due) {
       const days = daysBetween(c.today, due.on);
       return {
@@ -8452,7 +8630,7 @@ function avgMonthlyWhere(c: Ctx, pred: (l: Line) => boolean): { avg: number; mon
  * como en el clasificador. (Los grafos de la copia llegan con la
  * Ola 27, que trae el tipo AskNode al canon.) */
 function verificacionAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
-  if (/(gustos|antojos|capricho|treats)/.test(folded)) return null;
+  if (/(gustos?|antojos?|caprichos?|treats)/.test(folded)) return null;
   if (/\bsi\b/.test(folded)) return null;
   if (!/(tengo|puedo|me alcanza|alcanza|hay|have|can i)\b/.test(folded)) return null;
   const amounts = amountsIn(raw, c.display);
@@ -9840,6 +10018,14 @@ function figuradaAnswer(c: Ctx, folded: string): BankResult | null {
 }
 
 function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
+  // LOS GUSTOS (banco de gustos de la Regla de 50, 2026-12-02): la
+  // pregunta que nombra el gusto como su objeto (en gustos, un antojo
+  // de $X, un capricho, a treat) es de su familia aunque traiga monto
+  // y verbo de gasto — esta puerta la leía como capacidad a secas y
+  // se la robaba. LA EXCEPCIÓN ASENTADA (ola 38): «darme el gusto de
+  // unos zapatos de $120» nombra un gasto concreto y es la capacidad
+  // social — el gusto es su marco, no su objeto.
+  if (/(gustos?|antojos?|caprichos?|treats?|whims?|wants)/.test(folded) && !/el gusto de (?![$\d])/.test(folded)) return null;
   // La sensibilidad sobre una línea del libro es del hipotético.
   // PUERTO DE LA RAMA AGENTE (2026-11-24): la señal de la
   // sensibilidad es el CAMBIO (sube/baja/aumenta) — «cuesta» a secas
@@ -11306,7 +11492,7 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
   // natural); con período nombrado que no es hoy, esta rama calla.
   // Los gustos quedan fuera: su familia los atiende.
   if (/(lo mas que puedo gastar|cuanto puedo gastar|puedo gastar hoy|how much can i spend today|how much can i spend|tengo dinero para hoy|dinero para hoy)/.test(folded)
-    && !/(gustos|antojos|capricho|treats)/.test(folded)
+    && !/(gustos?|antojos?|caprichos?|treats)/.test(folded)
     && !(!/hoy|today/.test(folded) && /(al mes|este mes|al ano|esta semana|por semana|this month|this week)/.test(folded))) {
     const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
     const leftDays = Math.max(1, daysIn - day + 1);
@@ -11711,7 +11897,7 @@ function precioTiempoAnswer(c: Ctx, folded: string, raw: string): BankResult | n
  * necesidades?»: tus tres cubos medidos contra la regla, con la puerta
  * a Estudio · Regla, donde la regla vive dibujada. */
 function reglaAnswer(c: Ctx, folded: string): BankResult | null {
-  if (/(gustos|antojos|treats|wants)/.test(folded)) return null; // los gustos con regla son de la familia gustos
+  if (/(gustos?|antojos?|caprichos?|treats|wants)/.test(folded)) return null; // los gustos con regla son de la familia gustos
   // OLA 33 (Familia 5, Q33-5): LA PUERTA OYE SU NOMBRE ENTERO — el
   // numeral solo entraba en su forma con espacios («50 30 20») y el
   // nombre solo en español («regla»): las grafías que el mundo
@@ -15201,7 +15387,19 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
      * cash sits in the register of the store across the street»)
      * tampoco vive en este libro. */
     || (/(cash|dinero|plata|efectivo) .{0,28}(register|in the store|en la tienda|en la caja|la caja)/.test(folded)
-      && /(across|de enfrente|otra tienda|otro negocio|competitor|competencia)/.test(folded))) {
+      && /(across|de enfrente|otra tienda|otro negocio|competitor|competencia)/.test(folded))
+    /* LA CUENTA NOMBRADA DE OTRA PERSONA (banco de gustos,
+     * 2026-12-02): «¿cuánto hay para gustos en la cuenta de mi
+     * mamá?», «how much is there for treats in my mom's account?»
+     * — el discriminador es la CUENTA con dueño nombrado, no el
+     * verbo. La primera versión de esta cura ensanchó los verbos
+     * («cuánto hay», «how much is there») y robó cinco filas de
+     * ahorros en el banco del encargo 4 — lo apartado para la
+     * fiesta de mi hija también dice «how much is there» —;
+     * medido: la foto volvió exacta (1.021 · 245 · 616) al retirar
+     * el verbo y dejar solo la cuenta. */
+    || (/(cuenta de mi (mama|papa|hermano|hermana|esposa|esposo|hijo|hija|madre|padre|tio|tia|primo|prima|abuelo|abuela|suegro|suegra|sobrino|sobrina|vecino|vecina|socio|socia|novio|novia|jefe)|my (mom|dad|mother|father|brother|sister|wife|husband|son|daughter|uncle|aunt|cousin|grandpa|grandma|partner|neighbor|boss|nephew|niece)'s account)/.test(folded)
+      && !pastOwn)) {
     return {
       kind: "answer", family: "falta",
       verdict: L(c.lang, "Eso es dinero de otra persona, y tu libro guarda solo lo tuyo: lo que ganas, lo que gastas, lo que ahorras y lo que te deben a ti. De los demás solo aparece lo que tú les mandas o les prestas.", "That's someone else's money, and your book only holds yours: what you earn, what you spend, what you save and what's owed to you. For other people, only what you send them or lend them shows up."),
@@ -16661,7 +16859,11 @@ function answerSingle(
   // 2 · GUSTOS (capacidad o chequeo con la palabra gustos/antojos).
   // OLA 28 (Familia 2, E28-2): «treat» singular entra — la puerta
   // solo oía el plural y «a treat» caía al delegado de spend.
-  if (/(gustos|antojos|treats?|wants)/.test(folded)) return gustosAnswer(c, folded, raw, parseCtx);
+  if (/(gustos?|antojos?|caprichos?|treats?|whims?|wants)/.test(folded)) {
+    const veto = gustosVeto(c, folded);
+    if (veto) return veto;
+    return gustosAnswer(c, folded, raw, parseCtx);
+  }
   // 3 · YA PAGUÉ (la premisa se juzga primero).
   // OLA 28 (Familia 3, E28-3): EL PARECIDO NO ES UN PAGO. «Have I
   // paid something like this before?» y «¿Ya pagué algo parecido?»
@@ -17068,7 +17270,15 @@ function answerSingle(
   // OLA 28 (Familia 2, E28-2): «when do my dues fall» entra — la
   // agenda oía «when do i pay» y «what … due», pero no la forma con
   // «my dues»: la canónica inglesa de la familia moría en la puerta.
-  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos vienen|viene esta semana|proximos pagos|pagos de esta semana|payments (coming|due)|proximo pago|next payment|next due|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|something due|overdue|what'?s next)/.test(folded)) return agendaAnswer(c, folded);
+  // BANCO DE AGENDA (Regla de 50, 2026-12-02): la puerta se escribe
+  // contra el texto REPARADO — el reparador singulariza «pagos» a
+  // «pago», y las alternativas en plural («pagos vienen», «próximos
+  // pagos») morían antes de leerse. Entran además los puentes de
+  // horizonte que agendaAnswer ya entiende («qué viene en los
+  // próximos 3 días», «what comes in the next 3 days», «come due in
+  // two weeks»): la palabra de vencimiento manda y el horizonte la
+  // acompaña a 30 caracteres.
+  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|proximo pago|next payment|next due|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|something due|overdue|what'?s next|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded)) return agendaAnswer(c, folded);
   // 6a · RANKING DE FUENTES Y PESO (la ampliación): entra solo con
   // la marca de la fuente, del orden o del peso. Va antes del
   // relator y de extremos porque esas marcas no son suyas: la

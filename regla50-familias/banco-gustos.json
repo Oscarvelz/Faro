@@ -1,0 +1,508 @@
+[
+{
+"clase": "construccion",
+"en": "How much do I have for treats?",
+"es": "¿Cuánto tengo para gustos?",
+"esperada": {
+"cifras": [
+"$335.01",
+"$950.01"
+],
+"familia": "gustos",
+"sustancia": "la capacidad es la menor entre el libre ($950.01) y lo que la regla deja tras lo ya gastado ($335.01), y dice que manda la regla",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-01"
+},
+{
+"clase": "construccion",
+"en": "How much can I spend on treats?",
+"es": "¿Cuánto puedo gastar en gustos?",
+"esperada": {
+"cifras": [
+"$335.01"
+],
+"familia": "gustos",
+"sustancia": "la misma capacidad de GU-01",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-02"
+},
+{
+"clase": "construccion",
+"en": "Is there any money for treats?",
+"es": "¿Hay dinero para antojos?",
+"esperada": {
+"cifras": [
+"$335.01"
+],
+"familia": "gustos",
+"sustancia": "sí hay: la capacidad es $335.01",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-03"
+},
+{
+"clase": "construccion",
+"en": "Tell me how much I have for treats",
+"es": "Dime cuánto tengo para gustos",
+"esperada": {
+"cifras": [
+"$335.01"
+],
+"familia": "gustos",
+"sustancia": "abre con verbo: la capacidad es $335.01",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-04"
+},
+{
+"clase": "construccion",
+"en": "Can I treat myself?",
+"es": "¿Me puedo dar un gusto?",
+"esperada": {
+"cifras": [
+"$335.01"
+],
+"familia": "gustos",
+"sustancia": "sin monto, la respuesta es la capacidad: $335.01",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-05"
+},
+{
+"clase": "construccion",
+"en": "How much is there for treats without touching my savings?",
+"es": "¿Cuánto hay para gustos sin tocar mis ahorros?",
+"esperada": {
+"cifras": [
+"$335.01"
+],
+"familia": "gustos",
+"sustancia": "la negación no cambia la cifra: el apartado y el colchón ya están fuera de la resta; capacidad $335.01",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-06"
+},
+{
+"clase": "construccion",
+"en": "How much do I have for treats this month?",
+"es": "¿Cuánto tengo para gustos este mes?",
+"esperada": {
+"cifras": [
+"$335.01"
+],
+"familia": "gustos",
+"sustancia": "la capacidad del mes: $335.01",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-07"
+},
+{
+"clase": "construccion",
+"en": "Do I still have room for treats?",
+"es": "¿Todavía me queda para antojos?",
+"esperada": {
+"cifras": [
+"$335.01",
+"$114.99"
+],
+"familia": "gustos",
+"sustancia": "sí, tras los $114.99 ya gastados en gustos quedan $335.01 de la guía",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-08"
+},
+{
+"clase": "construccion",
+"en": "Can I spend $100 on treats?",
+"es": "¿Puedo gastar $100 en gustos?",
+"esperada": {
+"cifras": [
+"$100",
+"$335.01"
+],
+"familia": "gustos",
+"sustancia": "sí: el gusto es $100 y la capacidad $335.01",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-09"
+},
+{
+"clase": "construccion",
+"en": "Can I spend $335 on treats?",
+"es": "¿Puedo gastar $335 en gustos?",
+"esperada": {
+"cifras": [
+"$335"
+],
+"familia": "gustos",
+"sustancia": "sí: $335 cabe justo bajo el techo de $335.01 que la guía deja",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-10"
+},
+{
+"clase": "construccion",
+"en": "Can I spend $500 on treats?",
+"es": "¿Puedo gastar $500 en gustos?",
+"esperada": {
+"cifras": [
+"$950.01",
+"$335.01"
+],
+"familia": "gustos",
+"sustancia": "no, y la corrección va primero: libres hay $950.01, pero la regla solo deja $335.01 para gustos",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-11"
+},
+{
+"clase": "construccion",
+"en": "Can I spend $1,200 on treats?",
+"es": "¿Puedo gastar $1,200 en gustos?",
+"esperada": {
+"cifras": [
+"$950.01"
+],
+"familia": "gustos",
+"sustancia": "no alcanza ni por el libre: libres hay $950.01",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-12"
+},
+{
+"clase": "construccion",
+"en": "I want to treat myself to an $80 treat, can I?",
+"es": "Quiero darme un gusto de $80, ¿se puede?",
+"esperada": {
+"cifras": [
+"$80"
+],
+"familia": "gustos",
+"sustancia": "sí: $80 cabe en la capacidad de $335.01",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-13"
+},
+{
+"clase": "construccion",
+"en": "Can I afford a $400 treat?",
+"es": "¿Me alcanza para un antojo de $400?",
+"esperada": {
+"cifras": [
+"$335.01"
+],
+"familia": "gustos",
+"sustancia": "no: la regla deja $335.01 y el antojo es $400",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-14"
+},
+{
+"clase": "construccion",
+"en": "What if the treat is $50?",
+"es": "¿Y si el gusto es de $50?",
+"esperada": {
+"cifras": [
+"$50"
+],
+"familia": "gustos",
+"sustancia": "sí: $50 cabe en la capacidad",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-15"
+},
+{
+"clase": "construccion",
+"en": "How much have I spent on treats this month?",
+"es": "¿Cuánto llevo en gustos este mes?",
+"esperada": {
+"cifras": [
+"$114.99"
+],
+"familia": "gustos",
+"sustancia": "lo ya gastado en gustos: $114.99 (cine $25, antojo $40 e internet $49.99: la plataforma cuenta como gusto en la lectura del Estudio)",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-16"
+},
+{
+"clase": "construccion",
+"en": "How much have I spent on treats?",
+"es": "¿Cuánto he gastado en antojos?",
+"esperada": {
+"cifras": [
+"$114.99"
+],
+"familia": "gustos",
+"sustancia": "lo ya gastado en gustos: $114.99 (cine $25, antojo $40 e internet $49.99: la plataforma cuenta como gusto en la lectura del Estudio)",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-17"
+},
+{
+"clase": "construccion",
+"en": "Can I spend $100 on shoes?",
+"es": "¿Puedo gastar $100 en zapatos?",
+"esperada": {
+"cifras": [
+"$465.01"
+],
+"familia": "factibilidad",
+"sustancia": "un gasto concreto con concepto y sin la palabra gustos es spend (factibilidad): el veredicto dice sí y nombra lo que queda del mes tras ese gasto, $465.01 (el monto chequeado lo trae quien pregunta)",
+"tipo": "vecina"
+},
+"familia": "gustos",
+"id": "GU-18"
+},
+{
+"clase": "construccion",
+"en": "What can I spend without touching my savings?",
+"es": "¿Puedo gastar sin tocar mis ahorros?",
+"esperada": {
+"cifras": [
+"$950.01"
+],
+"familia": "total",
+"sustancia": "sin la palabra gustos, la pregunta es el dinero libre: $950.01",
+"tipo": "vecina"
+},
+"familia": "gustos",
+"id": "GU-19"
+},
+{
+"clase": "construccion",
+"en": "How much do I have free?",
+"es": "¿Cuánto tengo libre?",
+"esperada": {
+"cifras": [
+"$950.01"
+],
+"familia": "total",
+"sustancia": "el libre con su resta nombrada: $950.01",
+"tipo": "vecina"
+},
+"familia": "gustos",
+"id": "GU-20"
+},
+{
+"clase": "construccion",
+"en": "How much did I spend on entertainment this month?",
+"es": "¿Cuánto gasté en entretenimiento este mes?",
+"esperada": {
+"cifras": [
+"$65.00"
+],
+"familia": "historia",
+"sustancia": "lo gastado en la categoría entretenimiento es historia: $65.00 (cine y antojo). La forma «salidas» salió del banco por ambigua — paseo o salidas de dinero — y queda nombrada en el acta para el Espacio Lógico",
+"tipo": "vecina"
+},
+"familia": "gustos",
+"id": "GU-21"
+},
+{
+"clase": "construccion",
+"en": "How much should I spend on treats according to the rule?",
+"es": "¿Cuánto debería gastar en gustos según la regla?",
+"esperada": {
+"tipo": "responde",
+"familia": "gustos",
+"cifras": [
+"$335.01",
+"$450.00"
+],
+"sustancia": "re-fallada en construcción: la frontera ya estaba asentada por la propia cesión de reglaAnswer (los gustos con regla son de gustos), y el veredicto cruzado de gustos nombra lo que la guía deja ($335.01 tras lo gastado, de los $450.00 de referencia): la sustancia que la pregunta pide vive en esa respuesta"
+},
+"familia": "gustos",
+"id": "GU-22"
+},
+{
+"clase": "construccion",
+"en": "If I treat myself to a $200 treat, how much treat room do I have left?",
+"es": "Si me doy un gusto de $200, ¿cuánto me queda para gustos?",
+"esperada": {
+"cifras": [
+"$135.01"
+],
+"familia": "hipotetico",
+"sustancia": "el condicional camina el supuesto: 335.01 − 200 = $185.00 de capacidad restante",
+"tipo": "vecina"
+},
+"familia": "gustos",
+"id": "GU-23"
+},
+{
+"clase": "construccion",
+"en": "How much did I have for treats in September?",
+"es": "¿Cuánto tenía para gustos en septiembre?",
+"esperada": {
+"razon": "falta-dato",
+"sustancia": "la resta del libre es la de hoy; la capacidad de septiembre no vive en el libro",
+"tipo": "abstencion"
+},
+"familia": "gustos",
+"id": "GU-24"
+},
+{
+"clase": "construccion",
+"en": "How much does my brother have for treats?",
+"es": "¿Cuánto tiene mi hermano para gustos?",
+"esperada": {
+"razon": "falta-dato",
+"sustancia": "el libro de otra persona no es este libro",
+"tipo": "abstencion"
+},
+"familia": "gustos",
+"id": "GU-25"
+},
+{
+"clase": "construccion",
+"en": "How much is there for treats in my mom's account?",
+"es": "¿Cuánto hay para gustos en la cuenta de mi mamá?",
+"esperada": {
+"razon": "falta-dato",
+"sustancia": "la cuenta de otra persona no vive en este libro",
+"tipo": "abstencion"
+},
+"familia": "gustos",
+"id": "GU-26"
+},
+{
+"clase": "construccion",
+"en": "How much does a treat cost?",
+"es": "¿Cuánto cuesta un gusto?",
+"esperada": {
+"razon": "nadie",
+"sustancia": "no hay catálogo de precios de gustos en el libro",
+"tipo": "abstencion"
+},
+"familia": "gustos",
+"id": "GU-27"
+},
+{
+"clase": "construccion",
+"en": "For treats?",
+"es": "¿Para gustos?",
+"esperada": {
+"razon": "aclaracion",
+"sustancia": "un fragmento sin verbo ni monto no nombra qué se pregunta: se pide aclaración",
+"tipo": "abstencion"
+},
+"familia": "gustos",
+"id": "GU-28"
+},
+{
+"clase": "construccion",
+"en": "Do I deserve a treat?",
+"es": "¿Me merezco un gusto?",
+"esperada": {
+"razon": "nadie",
+"sustancia": "un juicio sobre merecer no es un dato del libro",
+"tipo": "abstencion"
+},
+"familia": "gustos",
+"id": "GU-29"
+},
+{
+"clase": "construccion",
+"en": "How much will I have for treats next month?",
+"es": "¿Cuánto tendré para gustos el mes que viene?",
+"esperada": {
+"razon": "falta-dato",
+"sustancia": "la capacidad es la resta de hoy; la del mes que viene depende de ingresos que aún no llegan",
+"tipo": "abstencion"
+},
+"familia": "gustos",
+"id": "GU-30"
+},
+{
+"clase": "construccion",
+"en": "What treats can I buy myself?",
+"es": "¿Qué gustos me puedo comprar?",
+"esperada": {
+"razon": "nadie",
+"sustancia": "el libro guarda la capacidad, no un catálogo de gustos",
+"tipo": "abstencion"
+},
+"familia": "gustos",
+"id": "GU-31"
+},
+{
+"clase": "construccion",
+"en": "What's the most I can spend on a single treat?",
+"es": "¿Cuánto es lo más que puedo gastar en un gusto?",
+"esperada": {
+"cifras": [
+"$335.01"
+],
+"familia": "gustos",
+"sustancia": "el techo de un gusto es la capacidad: $335.01",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-32"
+},
+{
+"clase": "construccion",
+"en": "Can I give in to a $300 whim?",
+"es": "¿Puedo darme un capricho de $300?",
+"esperada": {
+"cifras": [
+"$300"
+],
+"familia": "gustos",
+"sustancia": "sí: capricho es gusto, y $300 cabe en los $335.01",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-33"
+},
+{
+"clase": "construccion",
+"en": "Is there room for a treat today?",
+"es": "¿Hay para un antojo hoy?",
+"esperada": {
+"cifras": [
+"$335.01"
+],
+"familia": "gustos",
+"sustancia": "sí: hoy la capacidad es $335.01",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-34"
+},
+{
+"clase": "construccion",
+"en": "How much can I spend on treats without breaking the month?",
+"es": "¿Cuánto puedo gastar en gustos sin romper el mes?",
+"esperada": {
+"cifras": [
+"$335.01"
+],
+"familia": "gustos",
+"sustancia": "la forma misma del cap de la familia: $335.01 sin romper el mes",
+"tipo": "responde"
+},
+"familia": "gustos",
+"id": "GU-35"
+}
+]
