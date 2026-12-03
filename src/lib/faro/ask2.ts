@@ -4120,6 +4120,12 @@ function exceptionTail74(c: Ctx, folded: string, excl: { strip: string } | null)
  * filtro se nombra por su etiqueta, como manda la redacción
  * clara de la 499: nada de «en eso».) */
 function historiaListaAnswer(c: Ctx, folded: string): BankResult {
+  /* REGLA DE 50 DE APRENDIZAJE (2026-12-03): la misma cesión
+   * de la suma, en la lista — «olvida todo lo que aprendiste»
+   * se servía aquí como la lista de salidas del mes («todo»
+   * leído como todos los movimientos). Una orden de olvido
+   * no pide la lista de nada. */
+  if (/(olvida|borra|forget)\b/.test(folded)) return { kind: "unknown" };
   const p = periodOf(c, folded);
   const excl = exclusionIn(c.state, c.names, folded, undefined, otherNamer(c.state, c.lang));
   const clean = excl ? folded.replace(excl.strip, " ") : folded;
@@ -4185,6 +4191,16 @@ function synonymExclusion(c: Ctx, folded: string): { display: string; folded: st
 }
 
 function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResult {
+  /* REGLA DE 50 DE APRENDIZAJE (2026-12-03): una orden de
+   * olvido no es una suma — «olvida todo lo que aprendiste»
+   * se servía como los $230.00 que salieron este mes («todo»
+   * leído como el total de salidas). La cesión va en la
+   * CABEZA, antes de cualquier asiento de la familia
+   * (doctrina de la 571: de una familia que nunca devuelve
+   * nulo se cede por la puerta temprana, no por su lista
+   * de vetos del final): olvida y borra abren una orden
+   * sobre los patrones, jamás una cuenta del pasado. */
+  if (/(olvida|borra|forget)\b/.test(folded)) return { kind: "unknown" };
   const p = periodOf(c, folded);
   /* POD 3 · ALCANCE TEMPORAL (2026-11-29): el período que termina
    * ANTES de que el libro empiece recibía «$0.00» como si el libro
@@ -8470,8 +8486,16 @@ function repartoAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
 // señal (forgetWord) para que la caja aplique forgetAlias: el banco
 // es puro y no muta el libro, pero la orden del usuario no se pierde.
 function aprendizajeAnswer(c: Ctx, folded: string): BankResult | null {
-  const forget = /(olvida|borra|forget|desaprend)/.test(folded) && /(patron|aprendid|learned|palabra)/.test(folded + " ");
-  const asks = /(que has aprendido|lo que has aprendido|tus patrones|aprendido de mi|que patrones|what have you learned|your patterns)/.test(folded);
+  /* REGLA DE 50 DE APRENDIZAJE (2026-12-03): la puerta oía
+   * solo la forma canónica — «¿qué palabras has aprendido?»
+   * y «what words have you learned?» callaban con el
+   * almacén lleno, y el «forget a word» en inglés no
+   * llegaba a la respuesta que pide la palabra porque su
+   * lista de formas no traía «word» ni «pattern». La
+   * pregunta por las palabras y el olvido sin palabra se
+   * oyen en las dos lenguas. */
+  const forget = /(olvida|borra|forget|desaprend)/.test(folded) && /(patron|aprendi|learned|palabra|\bpattern\b|\bwords?\b)/.test(folded + " ");
+  const asks = /(que has aprendido|lo que has aprendido|tus patrones|aprendido de mi|que patrones|what have you learned|your patterns|palabras has aprendido|que palabras has|what words have you|what patterns|tus palabras|your words|has aprendido|have you learned)/.test(folded);
   if (!asks && !forget && !/(olvida|borra|forget)/.test(folded)) return null;
   const resolve = (id: string, kind: string) => kind === "cat" ? (c.names.cat(id) || id) : kind === "person" ? (c.state.remitPeople?.find((p) => p.id === id)?.name ?? id) : (c.names.sub(id) || id);
   if (/(olvida|borra|forget)/.test(folded)) {

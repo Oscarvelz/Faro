@@ -24,8 +24,14 @@ if (selladas.length) { console.error(`hay ${selladas.length} selladas: el corred
 
 const ledger = libro.fixture();
 const ctx = { ledger, lang: "es", today: libro.TODAY, display: "USD", makeId: () => "q1", now: libro.TODAY + "T12:00:00.000Z" };
+// LOS PATRONES APRENDIDOS DEL LIBRO (familia aprendizaje, 2026-12-03):
+// el almacén de palabras aprendidas es una entrada del motor como el
+// libro mismo — la caja lo enhebra desde fuera del estado. Si el libro
+// de la familia exporta LEARNED, el corredor lo enhebra igual; los
+// demás libros no lo exportan y su corrida no cambia.
+const LEARNED = libro.LEARNED ?? undefined;
 function ask(lang, raw) {
-  return answerBankQuestion(ledger, libro.KEY, lang, makeNamer(ledger.structure, lang), raw, { ...ctx, lang }, libro.TODAY);
+  return answerBankQuestion(ledger, libro.KEY, lang, makeNamer(ledger.structure, lang), raw, { ...ctx, lang }, libro.TODAY, undefined, undefined, LEARNED);
 }
 
 // EL TURNO DE CONVERSACIÓN (familia seguimiento): el patrón exacto
@@ -38,7 +44,7 @@ function turno(st, lang, raw) {
   const names = makeNamer(ledger.structure, lang);
   const c = { ...ctx, lang };
   const fu = answerFollowUp(ledger, libro.KEY, lang, names, raw, c, libro.TODAY, st.frame, "completo");
-  const r = fu ?? answerBankQuestion(ledger, libro.KEY, lang, names, raw, c, libro.TODAY, undefined, "completo", undefined, st.convo, st.frame);
+  const r = fu ?? answerBankQuestion(ledger, libro.KEY, lang, names, raw, c, libro.TODAY, undefined, "completo", LEARNED, st.convo, st.frame);
   if (r.kind === "answer") {
     st.frame = r.frame ?? null;
     st.convo = fu ? convoAfterFollowUp(ledger, libro.KEY, names, st.convo, raw, libro.TODAY, r) : (r.convo ?? null);

@@ -1,0 +1,479 @@
+[
+ {
+  "clase": "construccion",
+  "en": "What have you learned from me?",
+  "es": "¿Qué has aprendido de mí?",
+  "esperada": {
+   "cifras": [],
+   "familia": "aprendizaje",
+   "nota": {
+    "en": "no digit lives in them",
+    "es": "ningún dígito vive en ellos"
+   },
+   "sustancia": "la lista legible del almacén: «la luz» es Servicios, «mami» es Mamá, y la propuesta de la palabra usada 4 veces; la nota fija la doctrina: ningún dígito vive en un patrón",
+   "tipo": "responde"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "What words have you learned?",
+  "es": "¿Qué palabras has aprendido?",
+  "esperada": {
+   "cifras": [],
+   "familia": "aprendizaje",
+   "sustancia": "la pregunta por las palabras, sin la forma canónica, llega a la misma lista",
+   "tipo": "responde"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "What are your patterns?",
+  "es": "¿Cuáles son tus patrones?",
+  "esperada": {
+   "cifras": [],
+   "familia": "aprendizaje",
+   "sustancia": "los patrones nombrados como patrones traen la misma cuenta",
+   "tipo": "responde"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "Forget the pattern for la luz",
+  "es": "Olvida el patrón de la luz",
+  "esperada": {
+   "cifras": [
+    "la luz"
+   ],
+   "familia": "aprendizaje",
+   "sustancia": "el olvido de una palabra viva se confirma con su nombre y su ciudadano: «la luz» deja de ser Servicios",
+   "tipo": "responde"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "Forget the mami pattern",
+  "es": "Borra el patrón de mami",
+  "esperada": {
+   "cifras": [
+    "mami"
+   ],
+   "familia": "aprendizaje",
+   "sustancia": "el olvido de la palabra de persona también se confirma: «mami» deja de ser Mamá",
+   "tipo": "responde"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "Forget a word of mine",
+  "es": "Olvida una palabra",
+  "esperada": {
+   "cifras": [],
+   "familia": "aprendizaje",
+   "sustancia": "el olvido sin palabra nombrada pide la palabra: no se borra nada a ciegas",
+   "tipo": "responde"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "Forget a word",
+  "es": "Olvida una palabra mía",
+  "esperada": {
+   "cifras": [],
+   "familia": "aprendizaje",
+   "sustancia": "la misma petición en su otra grafía: se pide la palabra antes de borrar",
+   "tipo": "responde"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Forget everything you learned",
+  "es": "Olvida todo lo que aprendiste",
+  "esperada": {
+   "cifras": [],
+   "familia": "aprendizaje",
+   "sustancia": "el «olvida todo» no se camina como una suma del mes ni se borra en masa: se pide la palabra, una por una",
+   "tipo": "responde"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "What patterns do you have?",
+  "es": "¿Qué patrones tienes?",
+  "esperada": {
+   "cifras": [],
+   "familia": "aprendizaje",
+   "sustancia": "la forma «qué patrones» entra a la misma lista",
+   "tipo": "responde"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "What have you learned?",
+  "es": "¿Qué has aprendido?",
+  "esperada": {
+   "cifras": [],
+   "familia": "aprendizaje",
+   "sustancia": "la forma corta, sin el «de mí», también es la cuenta del almacén",
+   "tipo": "responde"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "Forget the word mami",
+  "es": "Borra la palabra mami",
+  "esperada": {
+   "cifras": [
+    "mami"
+   ],
+   "familia": "aprendizaje",
+   "sustancia": "la palabra nombrada como palabra también se olvida con su confirmación",
+   "tipo": "responde"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "Show me your patterns",
+  "es": "Muéstrame tus patrones",
+  "esperada": {
+   "cifras": [],
+   "familia": "aprendizaje",
+   "sustancia": "el pedido de mostrar los patrones trae la lista, no otra superficie",
+   "tipo": "responde"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "What have you learned so far?",
+  "es": "¿Qué has aprendido hasta ahora?",
+  "esperada": {
+   "cifras": [],
+   "familia": "aprendizaje",
+   "sustancia": "la cuenta del almacén con su «hasta ahora»: la misma lista",
+   "tipo": "responde"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on la luz?",
+  "es": "¿Cuánto gasté en la luz?",
+  "esperada": {
+   "cifras": [
+    "$60.00"
+   ],
+   "familia": "historia",
+   "sustancia": "la palabra aprendida resuelve en la pregunta de dinero: la suma de Servicios, $60.00, por la familia de la suma",
+   "tipo": "vecina"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I send mami?",
+  "es": "¿Cuánto le mandé a mami?",
+  "esperada": {
+   "cifras": [
+    "$170.00"
+   ],
+   "familia": "remesas",
+   "sustancia": "el alias de persona manda en la remesa: $170.00 a Mamá por la familia de las remesas",
+   "tipo": "vecina"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on utilities?",
+  "es": "¿Cuánto gasté en servicios?",
+  "esperada": {
+   "cifras": [
+    "$60.00"
+   ],
+   "familia": "historia",
+   "sustancia": "el ciudadano por su nombre propio da la misma suma: el alias no cambia la cifra",
+   "tipo": "vecina"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I send Mom?",
+  "es": "¿Cuánto le mandé a Mamá?",
+  "esperada": {
+   "cifras": [
+    "$170.00"
+   ],
+   "familia": "remesas",
+   "sustancia": "la persona por su nombre da la misma remesa: $170.00",
+   "tipo": "vecina"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have left?",
+  "es": "¿Cuánto me queda?",
+  "esperada": {
+   "cifras": [
+    "$1,270.00"
+   ],
+   "familia": "total",
+   "sustancia": "la queda del mes es de total: $1,270.00",
+   "tipo": "vecina"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend this month?",
+  "es": "¿Cuánto gasté este mes?",
+  "esperada": {
+   "cifras": [
+    "$230.00"
+   ],
+   "familia": "historia",
+   "sustancia": "la suma del mes es de historia: $230.00",
+   "tipo": "vecina"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I owe?",
+  "es": "¿Cuánto debo?",
+  "esperada": {
+   "cifras": [],
+   "familia": "deudas",
+   "sustancia": "lo que se debe es de deudas: este libro no trae deudas y la respuesta lo dice",
+   "tipo": "vecina"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "What has my brother learned?",
+  "es": "¿Qué ha aprendido mi hermano?",
+  "esperada": {
+   "familia": "aprendizaje",
+   "razon": "otra-familia",
+   "sustancia": "lo aprendido por otra persona no es el almacén del Asesor: su lista no se sirve",
+   "tipo": "abstencion"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "How do you learn my words?",
+  "es": "¿Cómo aprendes mis palabras?",
+  "esperada": {
+   "familia": "aprendizaje",
+   "razon": "nadie",
+   "sustancia": "cómo aprende el Asesor es la explicación de su tema, no la lista del almacén",
+   "tipo": "abstencion"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "What did my son learn at school?",
+  "es": "¿Qué aprendió mi hijo en la escuela?",
+  "esperada": {
+   "familia": "aprendizaje",
+   "razon": "nadie",
+   "sustancia": "lo que otra persona aprendió en la escuela no vive en ningún patrón",
+   "tipo": "abstencion"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "Forget what I told you yesterday",
+  "es": "Olvida lo que te dije ayer",
+  "esperada": {
+   "familia": "aprendizaje",
+   "razon": "nadie",
+   "sustancia": "lo dicho en la conversación no es un patrón del almacén: no hay palabra que olvidar ahí",
+   "tipo": "abstencion"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who taught you that?",
+  "es": "¿Quién te enseñó eso?",
+  "esperada": {
+   "familia": "aprendizaje",
+   "razon": "nadie",
+   "sustancia": "el maestro del Asesor no es un dato del almacén",
+   "tipo": "abstencion"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "What did I learn at school?",
+  "es": "¿Qué aprendí en la escuela?",
+  "esperada": {
+   "familia": "aprendizaje",
+   "razon": "nadie",
+   "sustancia": "mi propio aprendizaje no es el almacén del Asesor (la forma con «cuánto» la leyó historia en inglés como una ganancia — «learn» oído como «earn»: su lectura queda en el acta)",
+   "tipo": "abstencion"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "Delete the photo",
+  "es": "Borra la foto",
+  "esperada": {
+   "familia": "aprendizaje",
+   "razon": "nadie",
+   "sustancia": "borrar una foto no es olvidar un patrón: la orden no entra al almacén",
+   "tipo": "abstencion"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many letters are in the word pattern?",
+  "es": "¿Cuántas letras tiene la palabra patrón?",
+  "esperada": {
+   "familia": "aprendizaje",
+   "razon": "nadie",
+   "sustancia": "las letras de una palabra no son un patrón del almacén (la definición «¿qué es un patrón?» la contestó identidad: el espacio de las definiciones, otra vez, queda en el acta)",
+   "tipo": "abstencion"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long is a course?",
+  "es": "¿Cuánto dura un curso?",
+  "esperada": {
+   "familia": "aprendizaje",
+   "razon": "nadie",
+   "sustancia": "la duración de un curso del mundo no es un patrón",
+   "tipo": "abstencion"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who is your teacher?",
+  "es": "¿Quién es tu maestro?",
+  "esperada": {
+   "familia": "aprendizaje",
+   "razon": "nadie",
+   "sustancia": "el maestro del Asesor no vive en el almacén de palabras del usuario",
+   "tipo": "abstencion"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did you forget the password?",
+  "es": "¿Olvidaste la clave?",
+  "esperada": {
+   "familia": "aprendizaje",
+   "razon": "nadie",
+   "sustancia": "olvidar una clave no es la orden de olvidar un patrón: sin palabra del almacén, no hay olvido que aplicar",
+   "tipo": "abstencion"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "What words are in the dictionary?",
+  "es": "¿Qué palabras hay en el diccionario?",
+  "esperada": {
+   "familia": "aprendizaje",
+   "razon": "nadie",
+   "sustancia": "las palabras del diccionario no son las aprendidas: la puerta pide la forma de la pregunta por el almacén, no la palabra suelta",
+   "tipo": "abstencion"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "What color is a word?",
+  "es": "¿De qué color es una palabra?",
+  "esperada": {
+   "familia": "aprendizaje",
+   "razon": "nadie",
+   "sustancia": "el color de una palabra no es un patrón ni una suma (las formas del peso — «¿cuánto debería pesar?», «¿cuánto pesa una palabra?» — las robó ranking en tres pasadas ya: su espécimen crece para su pasada)",
+   "tipo": "abstencion"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "Learn to cook",
+  "es": "Aprende a cocinar",
+  "esperada": {
+   "familia": "aprendizaje",
+   "razon": "nadie",
+   "sustancia": "una orden de aprender otra cosa no abre el almacén ni crea un patrón",
+   "tipo": "abstencion"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "What have you done today?",
+  "es": "¿Qué has hecho hoy?",
+  "esperada": {
+   "familia": "aprendizaje",
+   "razon": "nadie",
+   "sustancia": "lo hecho hoy no es lo aprendido: el «has» sin su «aprendido» no abre la lista",
+   "tipo": "abstencion"
+  },
+  "familia": "aprendizaje",
+  "id": "AP-35"
+ }
+]

@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.578",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "Tus palabras aprendidas, contadas y olvidadas a tu orden", en: "Your learned words, counted and forgotten at your word" },
+    points: {
+      es: [
+        "Preguntar «¿qué palabras has aprendido?» ya trae la lista: antes solo entraba la frase exacta de siempre y la pregunta natural callaba con tus palabras ya guardadas. En inglés la lista también llega por «what words have you learned?» y por «what patterns».",
+        "«Olvida todo lo que aprendiste» ya no se contesta con la suma de lo que salió este mes: era una orden sobre tus patrones y se leía como una cuenta. Ahora el olvido pide su palabra, una por una, y en inglés «forget a word» también llega a esa respuesta.",
+        "La palabra dentro de otra no manda: «did you forget the password?» ya no abre el olvido de patrones, porque «password» no es una palabra tuya aprendida.",
+      ],
+      en: [
+        "\"What words have you learned?\" now brings the list: before, only the one exact phrasing got in and the natural question went unanswered with your words already saved. The list also arrives by \"what patterns\" now.",
+        "\"Forget everything you learned\" is no longer answered with the sum of what went out this month: it was an order over your patterns and it was read as an account. Now forgetting asks for its word, one by one, and \"forget a word\" reaches that answer too.",
+        "A word inside another word doesn't rule: \"did you forget the password?\" no longer opens pattern forgetting, because \"password\" isn't one of your learned words.",
+      ],
+    },
+  },
+  {
     version: "1.3.577",
     date: "2026-12-03",
     level: "grande",
