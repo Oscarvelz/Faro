@@ -2565,7 +2565,18 @@ function conteoAnswer(c: Ctx, folded: string): BankResult | null {
       note: null, source: ["cobros.tarjetas"], lines: cards.length,
     };
   }
-  if (/prestamo|loan/.test(folded) && /debo|deuda|owe|borrowed/.test(folded)) {
+  if (/prestamo|loan/.test(folded) && !/(puedo|can i|could i|deberia|should i)/.test(folded)) {
+    // REGLA DE 50 DE CONTEO (2026-12-03): el conteo pelado de
+    // préstamos («¿cuántos préstamos tengo?») no trae verbo de
+    // deuda y moría en silencio: la rama exigía debo/deuda/owe.
+    // El conteo es del ciudadano nombrado; la forma de
+    // capacidad («¿cuántos préstamos puedo tomar?») sí queda
+    // fuera, porque no pide el conteo de los que hay.
+    // Y la cesión del Punto 4 se conserva entera: si la frase
+    // cuenta una UNIDAD del préstamo (sus cuotas, sus meses,
+    // sus pagos), cuenta algo DE un préstamo y su casa es
+    // deudas, no esta.
+    if (/(cuota|suscripcion|subscription|dues|meses|months|pagos|payments)/.test(folded)) return null;
     const loans = loansOf(c.state).filter((x) => !x.archived);
     return {
       kind: "answer", family: "conteo",

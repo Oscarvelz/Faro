@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.562",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "Cuántas cosas tienes, contadas bien", en: "How many things you have, counted right" },
+    points: {
+      es: [
+        "El Asesor ahora cuenta cada clase como la preguntas: cuántas cuotas estás pagando (con lo que suman por cobro), cuántas tarjetas tienes anotadas, cuántas personas te deben, cuántas cuentas con saldo y cuántos préstamos tienes.",
+        "El conteo sale de lo anotado de verdad: las tarjetas son las que guardaste, no el catálogo; las cuotas son las series vivas que pagas.",
+        "Y lo que no se cuenta como ciudadano (los gastos en bloque, las casas, las mascotas) no recibe un número inventado: se queda en silencio honesto.",
+      ],
+      en: [
+        "The Advisor now counts each kind however you ask it: how many dues you're paying (with what they add up to per charge), how many cards you have recorded, how many people owe you, how many accounts with a balance and how many loans you have.",
+        "The count comes from what's really recorded: the cards are the ones you saved, not the catalog; the dues are the live series you're paying.",
+        "And what isn't counted as a citizen (expenses as a block, houses, pets) gets no invented number: it stays honestly silent.",
+      ],
+    },
+  },
+  {
     version: "1.3.561",
     date: "2026-12-03",
     level: "grande",
