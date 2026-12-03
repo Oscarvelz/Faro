@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.579",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "El reparto oye el singular y la cuenta sin nombres va a su sitio", en: "Splitting hears the singular, and the nameless split goes to its place" },
+    points: {
+      es: [
+        "Los aportes ya se oyen como la gente los dice: «mamá dio 40, Carlos puso 30 y yo 50» callaba entero porque solo se oían los verbos en plural. Ahora la suma llega con sus nombres, también en inglés («Mom gave 40»), y la forma de dos puntos («mamá, Carlos y yo: 40, 30 y 50») también entra.",
+        "Repartir entre un número de personas sin nombres («reparto 100 dólares entre 3 personas») ya no se disfraza de lista con la cifra y la palabra «people» tomadas por personas: es una cuenta de la calculadora y ahí se contesta, con el centavo que sobra declarado.",
+        "«Reparte entre mamá y un desconocido» ya no parte el dinero entre dos como si el desconocido fuera una persona traída: un nombre que no se puede nombrar no se reparte.",
+      ],
+      en: [
+        "Contributions are now heard the way people say them: \"mom gave 40, Carlos put in 30 and I gave 50\" went unanswered because only the plural verbs were heard. Now the sum arrives with its names, in English too, and the colon form (\"mom, Carlos and me: 40, 30 and 50\") gets in as well.",
+        "Splitting among a number of people with no names (\"split $100 between 3 people\") is no longer dressed up as a list with the figure and the word \"people\" taken as people: it's a calculator sum and it's answered there, with the leftover cent declared.",
+        "\"Split it between mom and a stranger\" no longer divides the money in two as if the stranger were a person you brought: a name that can't be named doesn't get a share.",
+      ],
+    },
+  },
+  {
     version: "1.3.578",
     date: "2026-12-03",
     level: "grande",

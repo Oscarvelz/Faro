@@ -1,0 +1,506 @@
+[
+ {
+  "clase": "construccion",
+  "en": "Split the $120: 40 for mom, 30 for Carlos and 50 for me",
+  "es": "Reparte los 120 dólares: 40 para mamá, 30 para Carlos y 50 para mí",
+  "esperada": {
+   "cifras": [
+    "$120.00",
+    "$40.00",
+    "$30.00",
+    "$50.00"
+   ],
+   "familia": "reparto",
+   "puerta": "remesas.personas",
+   "sustancia": "el reparto nombrado contra su total: cada parte con su nombre y su cifra, y la puerta de Remesas, porque repartir es el primer paso de enviar",
+   "tipo": "responde"
+  },
+  "familia": "reparto",
+  "id": "RP-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "40 for mom, 30 for Carlos and 50 for me, what's the total?",
+  "es": "40 para mamá, 30 para Carlos y 50 para mí, ¿cuánto es el total?",
+  "esperada": {
+   "cifras": [
+    "$120.00"
+   ],
+   "familia": "reparto",
+   "sustancia": "los repartos nombrados sin total traído se suman y se nombran: el total es $120.00",
+   "tipo": "responde"
+  },
+  "familia": "reparto",
+  "id": "RP-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "Split the $100: 40 for mom, 30 for Carlos and 50 for me",
+  "es": "Reparte los 100 dólares: 40 para mamá, 30 para Carlos y 50 para mí",
+  "esperada": {
+   "cifras": [
+    "$120.00",
+    "$100.00",
+    "$20.00"
+   ],
+   "familia": "reparto",
+   "sustancia": "la contradicción se dice, no se reparte mal en silencio: las partes suman $120.00 contra un total de $100.00, pasadas por $20.00",
+   "tipo": "responde"
+  },
+  "familia": "reparto",
+  "id": "RP-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "Split from the $150: 40 for mom and 30 for Carlos",
+  "es": "Reparte de los 150 dólares: 40 para mamá y 30 para Carlos",
+  "esperada": {
+   "cifras": [
+    "$150.00",
+    "$80.00"
+   ],
+   "familia": "reparto",
+   "sustancia": "la sobra se nombra: de los $150.00 quedan $80.00 sin repartir",
+   "tipo": "responde"
+  },
+  "familia": "reparto",
+  "id": "RP-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "The check was $90, split it between mom, Carlos and me",
+  "es": "La cuenta fue de 90 dólares, reparte entre mamá, Carlos y yo",
+  "esperada": {
+   "cifras": [
+    "$90.00",
+    "$30.00"
+   ],
+   "familia": "reparto",
+   "puerta": "remesas.personas",
+   "sustancia": "el reparto igual entre la lista nombrada: $30.00 por cabeza",
+   "tipo": "responde"
+  },
+  "familia": "reparto",
+  "id": "RP-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "Split $100 between mom, Carlos and me",
+  "es": "Reparte 100 dólares entre mamá, Carlos y yo",
+  "esperada": {
+   "cifras": [
+    "$33.34",
+    "$33.33"
+   ],
+   "familia": "reparto",
+   "sustancia": "el centavo indivisible se reparte de uno en uno y se declara: $33.34, $33.33, $33.33",
+   "tipo": "responde"
+  },
+  "familia": "reparto",
+  "id": "RP-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "Mom gave 40, Carlos put in 30 and I gave 50, what's the total?",
+  "es": "Mamá dio 40, Carlos puso 30 y yo 50, ¿cuánto es el total?",
+  "esperada": {
+   "cifras": [
+    "$120.00",
+    "$40.00",
+    "$30.00",
+    "$50.00"
+   ],
+   "familia": "reparto",
+   "sustancia": "los aportes con nombre se suman como reparto: el verbo de la calle es el singular («dio», «puso», «gave») y la suma lleva los nombres",
+   "tipo": "responde"
+  },
+  "familia": "reparto",
+  "id": "RP-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Mom, Carlos and me: 40, 30 and 50, what's the total?",
+  "es": "Mamá, Carlos y yo: 40, 30 y 50, ¿cuánto es el total?",
+  "esperada": {
+   "cifras": [
+    "$120.00"
+   ],
+   "familia": "reparto",
+   "sustancia": "la forma de dos puntos — nombres a un lado, cifras al otro — suma los aportes con sus nombres",
+   "tipo": "responde"
+  },
+  "familia": "reparto",
+  "id": "RP-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "Split $90 between Pedro, Juan and me",
+  "es": "Reparte 90 dólares entre Pedro, Juan y yo",
+  "esperada": {
+   "cifras": [
+    "$30.00"
+   ],
+   "familia": "reparto",
+   "sustancia": "el reparto igual toma los nombres como la pregunta los trae — nadie nace en el libro por esto — y la nota lo dice",
+   "tipo": "responde"
+  },
+  "familia": "reparto",
+  "id": "RP-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Split the $60: 20 for mom and 40 for me",
+  "es": "Reparte los 60 dólares: 20 para mamá y 40 para mí",
+  "esperada": {
+   "cifras": [
+    "$60.00",
+    "$20.00",
+    "$40.00"
+   ],
+   "familia": "reparto",
+   "sustancia": "el reparto nombrado de dos partes contra su total exacto",
+   "tipo": "responde"
+  },
+  "familia": "reparto",
+  "id": "RP-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "The check was $50, split it between Carlos and me",
+  "es": "La cuenta fue de 50 dólares, reparte entre Carlos y yo",
+  "esperada": {
+   "cifras": [
+    "$25.00"
+   ],
+   "familia": "reparto",
+   "sustancia": "el reparto igual entre dos: $25.00 por cabeza",
+   "tipo": "responde"
+  },
+  "familia": "reparto",
+  "id": "RP-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "Split $100 between mom, Carlos, Alvin and me",
+  "es": "Reparte 100 dólares entre mamá, Carlos, Alvin y yo",
+  "esperada": {
+   "cifras": [
+    "$25.00"
+   ],
+   "familia": "reparto",
+   "sustancia": "el reparto igual entre cuatro personas del libro: $25.00 por cabeza",
+   "tipo": "responde"
+  },
+  "familia": "reparto",
+  "id": "RP-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "Mom put in 40, Carlos gave 30 and I gave 50, how much did we raise?",
+  "es": "Mamá puso 40, Carlos dio 30 y yo 50, ¿cuánto es el total?",
+  "esperada": {
+   "cifras": [
+    "$120.00"
+   ],
+   "familia": "reparto",
+   "sustancia": "los aportes con el verbo en la forma de la calle: la suma lleva los nombres y el total (la forma con «¿cuánto se juntó?» calló en español — la compuesta la partió y su mitad de pregunta no alcanzó la lista: su caída queda en el acta)",
+   "tipo": "responde"
+  },
+  "familia": "reparto",
+  "id": "RP-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "Split $100 between 3 people",
+  "es": "Reparto 100 dólares entre 3 personas",
+  "esperada": {
+   "cifras": [
+    "$33.33"
+   ],
+   "familia": "calculadora",
+   "sustancia": "el reparto por cuenta sin nombres es de la calculadora (fallo de la Ola 16): $33.33 por parte y el centavo declarado — reparto no lo disfraza de lista con «3» y «people» como nombres",
+   "tipo": "vecina"
+  },
+  "familia": "reparto",
+  "id": "RP-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much am I owed?",
+  "es": "¿Cuánto me deben?",
+  "esperada": {
+   "cifras": [
+    "$250.00"
+   ],
+   "familia": "deudas",
+   "sustancia": "lo que me deben es de deudas: $250.00 entre dos personas",
+   "tipo": "vecina"
+  },
+  "familia": "reparto",
+  "id": "RP-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I owe?",
+  "es": "¿Cuánto debo?",
+  "esperada": {
+   "cifras": [],
+   "familia": "deudas",
+   "sustancia": "lo que debo es de deudas: este libro no trae deudas y la respuesta lo dice",
+   "tipo": "vecina"
+  },
+  "familia": "reparto",
+  "id": "RP-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I send mom?",
+  "es": "¿Cuánto le mandé a mamá?",
+  "esperada": {
+   "cifras": [],
+   "familia": "remesas",
+   "sustancia": "lo mandado a una persona es de remesas: este libro no trae envíos y su respuesta lo declara",
+   "tipo": "vecina"
+  },
+  "familia": "reparto",
+  "id": "RP-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have left?",
+  "es": "¿Cuánto me queda?",
+  "esperada": {
+   "cifras": [
+    "$1,500.00"
+   ],
+   "familia": "total",
+   "sustancia": "la queda del mes es de total: $1,500.00",
+   "tipo": "vecina"
+  },
+  "familia": "reparto",
+  "id": "RP-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is half of 120?",
+  "es": "¿Cuánto es la mitad de 120?",
+  "esperada": {
+   "cifras": [],
+   "familia": "calculadora",
+   "sustancia": "la mitad de un número desnudo es una cuenta de calculadora",
+   "tipo": "vecina"
+  },
+  "familia": "reparto",
+  "id": "RP-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much came in this month?",
+  "es": "¿Cuánto entró este mes?",
+  "esperada": {
+   "cifras": [
+    "$1,500.00"
+   ],
+   "familia": "historia",
+   "sustancia": "lo que entró en el mes es una suma de historia: $1,500.00",
+   "tipo": "vecina"
+  },
+  "familia": "reparto",
+  "id": "RP-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "40 for Pedro and 30 for Juan",
+  "es": "40 para Pedro y 30 para Juan",
+  "esperada": {
+   "familia": "reparto",
+   "razon": "falta-dato",
+   "sustancia": "las partes nombradas con monto piden gente del libro: Pedro y Juan no están en él, y partir sobre un nombre adivinado sería inventar una persona (la lista del reparto igual es otra forma: ahí los nombres vienen como lista, no como partes con monto)",
+   "tipo": "abstencion"
+  },
+  "familia": "reparto",
+  "id": "RP-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "How is an inheritance split?",
+  "es": "¿Cómo se reparte una herencia?",
+  "esperada": {
+   "familia": "reparto",
+   "razon": "nadie",
+   "sustancia": "cómo se reparte una herencia en el mundo no es un reparto de este libro",
+   "tipo": "abstencion"
+  },
+  "familia": "reparto",
+  "id": "RP-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who deals the cards?",
+  "es": "¿Quién reparte las cartas?",
+  "esperada": {
+   "familia": "reparto",
+   "razon": "nadie",
+   "sustancia": "repartir las cartas de un juego no es repartir dinero",
+   "tipo": "abstencion"
+  },
+  "familia": "reparto",
+  "id": "RP-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "Split the cake",
+  "es": "Reparte el pastel",
+  "esperada": {
+   "familia": "reparto",
+   "razon": "nadie",
+   "sustancia": "sin monto no hay reparto que correr: la orden sobre un pastel no trae dinero",
+   "tipo": "abstencion"
+  },
+  "familia": "reparto",
+  "id": "RP-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much cake does each person get?",
+  "es": "¿Cuánto le toca a cada uno del pastel?",
+  "esperada": {
+   "familia": "reparto",
+   "razon": "nadie",
+   "sustancia": "la parte de un pastel no es una parte de dinero del libro",
+   "tipo": "abstencion"
+  },
+  "familia": "reparto",
+  "id": "RP-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "When are dividends paid out?",
+  "es": "¿Cuándo reparten los dividendos?",
+  "esperada": {
+   "familia": "reparto",
+   "razon": "nadie",
+   "sustancia": "los dividendos del mundo no se reparten en este libro",
+   "tipo": "abstencion"
+  },
+  "familia": "reparto",
+  "id": "RP-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "Split $100 between mom and a stranger",
+  "es": "Reparte 100 dólares entre mamá y un desconocido",
+  "esperada": {
+   "familia": "reparto",
+   "razon": "falta-dato",
+   "sustancia": "una lista con un nombre que no se puede nombrar no se parte a medias: partir entre menos personas de las nombradas daría una cifra equivocada con seguridad",
+   "tipo": "abstencion"
+  },
+  "familia": "reparto",
+  "id": "RP-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did each person put in at the party?",
+  "es": "¿Cuánto puso cada uno en la fiesta?",
+  "esperada": {
+   "familia": "reparto",
+   "razon": "falta-dato",
+   "sustancia": "los aportes de una fiesta que no está anotada no existen en el libro: sin lista ni montos no hay suma que servir",
+   "tipo": "abstencion"
+  },
+  "familia": "reparto",
+  "id": "RP-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long does a card deal take?",
+  "es": "¿Cuánto dura un reparto de cartas?",
+  "esperada": {
+   "familia": "reparto",
+   "razon": "nadie",
+   "sustancia": "la duración de un reparto de cartas no es un reparto de dinero (la definición «¿qué es un reparto?» la contestó identidad: el espacio de las definiciones, otra vez, queda en el acta)",
+   "tipo": "abstencion"
+  },
+  "familia": "reparto",
+  "id": "RP-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does a delivery driver make?",
+  "es": "¿Cuánto gana un repartidor?",
+  "esperada": {
+   "familia": "reparto",
+   "razon": "nadie",
+   "sustancia": "el sueldo de un repartidor no es un reparto, aunque la palabra se le parezca",
+   "tipo": "abstencion"
+  },
+  "familia": "reparto",
+  "id": "RP-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "Divide and conquer",
+  "es": "Divide y vencerás",
+  "esperada": {
+   "familia": "reparto",
+   "razon": "nadie",
+   "sustancia": "el dicho no trae monto ni personas: no hay reparto que correr",
+   "tipo": "abstencion"
+  },
+  "familia": "reparto",
+  "id": "RP-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "How do I split my time?",
+  "es": "¿Cómo divido mi tiempo?",
+  "esperada": {
+   "familia": "reparto",
+   "razon": "nadie",
+   "sustancia": "dividir el tiempo no es dividir dinero entre personas",
+   "tipo": "abstencion"
+  },
+  "familia": "reparto",
+  "id": "RP-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who gets the profit sharing?",
+  "es": "¿Quién recibe el reparto de utilidades?",
+  "esperada": {
+   "familia": "reparto",
+   "razon": "falta-dato",
+   "sustancia": "quién recibe las utilidades de una empresa no es un dato de este libro (la forma del presupuesto nacional la contestó presupuesto por su palabra: su frontera queda en el acta)",
+   "tipo": "abstencion"
+  },
+  "familia": "reparto",
+  "id": "RP-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "Carlos paid the check",
+  "es": "La cuenta la pagó Carlos",
+  "esperada": {
+   "familia": "reparto",
+   "razon": "otra-familia",
+   "sustancia": "un hecho ya pasado, sin pregunta ni orden de repartir, no abre el reparto: es la frontera de la entrada entre el hecho y la pregunta",
+   "tipo": "abstencion"
+  },
+  "familia": "reparto",
+  "id": "RP-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is the profit sharing?",
+  "es": "¿Cuánto es el reparto de utilidades?",
+  "esperada": {
+   "familia": "reparto",
+   "razon": "falta-dato",
+   "sustancia": "las utilidades de una empresa no son un dato de este libro",
+   "tipo": "abstencion"
+  },
+  "familia": "reparto",
+  "id": "RP-35"
+ }
+]

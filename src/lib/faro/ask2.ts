@@ -8295,19 +8295,24 @@ function repartoAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
    * y 25». La Forma 1 solo veía los aportes cuyo nombre el
    * libro resolvía; aquí el nombre se toma como la pregunta lo
    * trae, como en la Forma 2, y la suma es el total. */
-  if (/(suma|sumame|sumamelo|junt|pusimos|dieron|pusieron)/.test(folded)) {
+  /* REGLA DE 50 DE REPARTO (2026-12-03): la puerta de los
+   * aportes solo oía el plural («dieron», «pusieron») y la
+   * forma de la calle es el singular: «Mamá dio 40, Carlos
+   * puso 30 y yo 50» callaba entera. La puerta oye el
+   * singular en los dos idiomas. */
+  if (/(suma|sumame|sumalo|junt|pusimos|dieron|pusieron|\bdio\b|\bpuso\b|\bpuse\b|\bdi\b|gave|put in)/.test(folded) || /^[A-ZÁÉÍÓÚÑ][^:]{2,}:\s*\d/.test(raw)) {
     const aportes: Array<{ name: string; minor: number }> = [];
     const curA = /\b(cordobas|córdoba|nio)\b|c\$/i.test(raw) ? "NIO" : "USD";
     const toDisp = (v: number) => convertMinor(Math.round(v * 100), curA as Currency, c.display, c.rateE4);
     const capTail = (chunk: string): string | null => {
       const t = chunk.trim();
-      if (/\byo\b/i.test(t)) return L(c.lang, "Tú", "You");
+      if (/\byo\b/i.test(t) || /^\s*me\s*$/i.test(t)) return L(c.lang, "Tú", "You");
       const all = [...t.matchAll(/([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?: [A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)/g)].map((x) => x[1]);
       return all.length ? all[all.length - 1] : null;
     };
     const colonAt = raw.lastIndexOf(":");
     if (colonAt > 0 && /\d/.test(raw.slice(colonAt))) {
-      const leftNames = raw.slice(0, colonAt).split(/,|\s+y\s+|\s+e\s+/).map(capTail).filter((x): x is string => !!x);
+      const leftNames = raw.slice(0, colonAt).split(/,|\s+y\s+|\s+e\s+|\s+and\s+/).map(capTail).filter((x): x is string => !!x);
       const rightNums = (raw.slice(colonAt + 1).match(/\d[\d.,]*/g) ?? []).map((s) => parseNumberToken(s)).filter((v) => Number.isFinite(v) && v > 0);
       if (leftNames.length >= 2 && leftNames.length === rightNums.length) {
         leftNames.forEach((n, i) => aportes.push({ name: personName(n) ?? n, minor: toDisp(rightNums[i]) }));
@@ -8315,10 +8320,14 @@ function repartoAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
     }
     if (aportes.length < 2) {
       aportes.length = 0;
-      for (const ch of raw.split(/,|\s+y\s+|\s+e\s+/)) {
+      for (const ch of raw.split(/,|\s+y\s+|\s+e\s+|\s+and\s+/)) {
         const t = ch.trim();
         const m = t.match(/([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?: [A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)\s+(?:dio|puso|dieron|pusieron|aporto|aportó|trajo)\s+\$?\s*(\d[\d.,]*)/)
+          ?? t.match(/([a-záéíóúñ]+(?: [a-záéíóúñ]+)?)\s+(?:dio|puso|dieron|pusieron|aporto|trajo)\s+\$?\s*(\d[\d.,]*)/)
+          ?? t.match(/([A-Z][a-z]+(?: [A-Z][a-z]+)?)\s+(?:gave|put in|put|paid|chipped in)\s+\$?\s*(\d[\d.,]*)/)
+          ?? t.match(/\bI\s+(?:gave|put in|put|paid)\s+\$?\s*(\d[\d.,]*)/)
           ?? t.match(/^.*?([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?: [A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)\s+\$?\s*(\d[\d.,]*)\s*(?:dolares|dólares|cordobas|córdoba|pesos)?\s*\.?\s*$/)
+          ?? t.match(/^([a-záéíóúñ]+(?: [a-záéíóúñ]+)?)\s+\$?\s*(\d[\d.,]*)\s*$/)
           ?? t.match(/\byo\s+(?:di|puse)\s+\$?\s*(\d[\d.,]*)/i)
           ?? t.match(/\byo\s+\$?\s*(\d[\d.,]*)/i);
         if (m) {
@@ -8394,9 +8403,9 @@ function repartoAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
     : null;
   const trySpan = (spanUse: string): BankResult | null => {
     if (total2 === null) return null;
-    const FILLER = /^(a|mi|mis|el|la|los|las|de|del|al|tres|dos|cuatro|cinco|seis|hijos|hijas|hermano|hermana|hermanos|hermanas|primos|primas|amigos|amigas|personas|gente)$/;
+    const FILLER = /^(a|mi|mis|el|la|los|las|de|del|al|tres|dos|cuatro|cinco|seis|hijos|hijas|hermano|hermana|hermanos|hermanas|primos|primas|amigos|amigas|personas|gente|people|persons|ways|parts)$/;
     const KINSHIP = /^(papa|mama|padre|madre|hermano|hermana|tio|tia|abuelo|abuela|esposo|esposa|hijo|hija|primo|prima|novio|novia|suegro|suegra|cunado|cunada)$/;
-    const NOUN_GUARD = /^(cada|uno|una|unos|unas|quien|quienes|todo|todos|todas|otro|otra|otros|otras|semana|mes|ano|dia|noche|manana|tarde|lunes|martes|miercoles|jueves|viernes|sabado|domingo|casa|carro|coche|banco|cuenta|tarjeta|viaje|comida|cena|pizza|fiesta|hotel|cuarto|sala|cocina|bano|patio|calle|ciudad|pais|mundo|luz|agua|renta|alquiler|gasolina|super|mercado|trabajo|escuela|colegio|oficina|tienda|playa|regalo|dinero|plata|dolares|cordobas|pesos|cabeza|partes|mitad|total|gasto|gastos|pago|pagos|cobro|cobros|cargos|compras|ventas|deudas|prestamo|credito|debito|efectivo|transferencia|apartamento|cuota|iglesia|local|negocio|brunch|airbnb|uber|netflix|spotify|cable|internet|celular|telefono)$/;
+    const NOUN_GUARD = /^(cada|uno|una|unos|unas|quien|quienes|todo|todos|todas|otro|otra|otros|otras|desconocido|desconocida|stranger|unknown|semana|mes|ano|dia|noche|manana|tarde|lunes|martes|miercoles|jueves|viernes|sabado|domingo|casa|carro|coche|banco|cuenta|tarjeta|viaje|comida|cena|pizza|fiesta|hotel|cuarto|sala|cocina|bano|patio|calle|ciudad|pais|mundo|luz|agua|renta|alquiler|gasolina|super|mercado|trabajo|escuela|colegio|oficina|tienda|playa|regalo|dinero|plata|dolares|cordobas|pesos|cabeza|partes|mitad|total|gasto|gastos|pago|pagos|cobro|cobros|cargos|compras|ventas|deudas|prestamo|credito|debito|efectivo|transferencia|apartamento|cuota|iglesia|local|negocio|brunch|airbnb|uber|netflix|spotify|cable|internet|celular|telefono)$/;
     let usedBrought = false;
     /* Cada trozo de la lista resuelve a uno o más nombres ([] si
      * es puro relleno), o la lista entera se declara incierta
@@ -8426,7 +8435,7 @@ function repartoAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
       const isCap = (w: string) => /^[A-ZÁÉÍÓÚÑ]/.test(w);
       if (!f0.some((w) => FILLER.test(w))) {
         if (words0.every(isCap)) { usedBrought = true; return [words0.join(" ")]; }
-        if (words0.length <= 2 && f0.every((w) => !NOUN_GUARD.test(w) && !FILLER.test(w))) { usedBrought = true; return [...words0]; }
+        if (words0.length <= 2 && f0.every((w) => !NOUN_GUARD.test(w) && !FILLER.test(w) && !/^\d+$/.test(w))) { usedBrought = true; return [...words0]; }
         return null;
       }
       const li = words0.length - 1;
