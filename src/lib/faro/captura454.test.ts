@@ -7,6 +7,17 @@
  * (mutaciones.test.ts). Estas cercas fijan las costuras del puerto:
  * la maquinaria, el hilo del texto reparado (rawR), el puente de
  * parentesco, y las adjudicaciones propias de canon.
+ *
+ * ENMIENDA (Regla de 50 de respaldo, 2026-12-03): el pin de la
+ * primera persona del respaldo («aguanta|aguanto|de respaldo»)
+ * apuntaba a la regex vieja de su puerta, que el pase de
+ * respaldo partió en dos mitades (fuertes y de duración pelada);
+ * la primera persona vive ahora en la lista de verbos de la
+ * forma de la medida (respaldoTimeShape: «aguanta|aguantan|
+ * aguanto»), donde oye MÁS que antes — también abre la puerta
+ * temprana y cobra la deuda del «si dejo de ganar» que el
+ * contrafactual robaba. El pin se mueve a la forma nueva con
+ * la misma intención.
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -51,7 +62,7 @@ describe("captura454 · el paquete 65–67 vive en canon", () => {
   it("el dinero con su nombre (66) y las voces adjudicadas en el puerto", () => {
     assert.ok(ask2.includes("const bareMoney"), "la forma desnuda «¿tengo billete?» vive en el total");
     assert.ok(ask2.includes("cuanto (debo|deberia|necesito) ahorrar"), "la meta oye «debería»");
-    assert.ok(ask2.includes("aguanta|aguanto|de respaldo"), "el respaldo oye la primera persona («aguanto»)");
+    assert.ok(ask2.includes("aguanta|aguantan|aguanto"), "el respaldo oye la primera persona («aguanto»)");
     assert.ok(ask2.includes("debt[- ]?free"), "el futuro oye «debtfree» sin guion ni espacio");
     assert.ok(ask2.includes("dime si|estoy|ando|am i"), "la figurada oye «Am I broke» sin signos");
     assert.ok(ask2.includes("right(\\?|\\.)?\\s*$"), "la confirmación oye «right» sin signo de cierre");

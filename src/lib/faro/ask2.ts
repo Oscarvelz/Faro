@@ -8461,21 +8461,63 @@ function contrafactualAnswer(c: Ctx, folded: string, raw: string): BankResult | 
  * sin medida de tiempo) y el stock a secas siga siendo de
  * ahorros (guardado sin medida de tiempo). */
 function respaldoTimeShape(folded: string): boolean {
-  const stock = /(ahorr|guardad|apartad|colchon|fondo|savings|saved|cushion|emergency fund|lo que tengo)/.test(folded);
+  /* RESPALDO (Regla de 50, 2026-12-03): LA FORMA SIN NOMBRAR
+   * EL GUARDADO — «¿cuánto tiempo puedo estar sin trabajar?»
+   * no nombra el stock, pero su pregunta entera es vivir de
+   * él: el marco de estar sin trabajo o sin ingresos, con su
+   * pregunta de duración, es la medida dicha por su otro
+   * lado. Sin marco de duración no abre («estoy sin trabajo»
+   * a secas no pregunta cuánto dura nada). */
+  if (/(puedo estar sin|estar sin trabajar|puedo vivir sin|vivir sin trabajar|without (working|a job|income|work)|cuanto tiempo.{0,24}sin (trabaj|ingres)|aguanto sin (trabaj|ingres|que entre|ganar|cobrar|sueldo))/.test(folded) && /(cuanto|cuantos|tiempo|aguant|how long)/.test(folded)) return true;
+  const stock = /(ahorr|guardad|apartad|colchon|fondo|savings|saved|cushion|emergency fund|backup|lo que tengo|what i have)/.test(folded);
   if (!stock) return false;
-  return /(dura|duraria|aguanta|aguantan)/.test(folded)
+  return /(dura|duraria|aguanta|aguantan|aguanto)/.test(folded)
     || (/(alcanza|alcanzaria)/.test(folded) && /(cuanto tiempo|para cuanto|cuantos meses|cuantas semanas)/.test(folded))
     || (/(cubre|cubren)/.test(folded) && /(meses|semanas|tiempo|months|weeks)/.test(folded))
     || /(de cuantos meses|de cuantas semanas)/.test(folded)
     || /(puedo estar sin|puedo vivir|vivir de|estar sin trabajar)/.test(folded)
-    || (/(last|lasts)/.test(folded) && /(savings|saved|cushion|emergency fund)/.test(folded))
+    || (/(last|lasts)/.test(folded) && /(savings|saved|cushion|emergency fund|backup)/.test(folded))
     || /(live (off|on)|get by on)/.test(folded)
     || (/(covered by|how much time)/.test(folded) && /(savings|saved|cushion)/.test(folded))
-    || (/(how many (months|weeks))/.test(folded) && /(cover|covered|last)/.test(folded));
+    || (/(how many (months|weeks))/.test(folded) && /(cover|covered|last)/.test(folded))
+    || (/(reaches|completes|complete|holds|hold)/.test(folded) && /(how many (months|weeks)|cuantos meses)/.test(folded));
 }
 
 function respaldoAnswer(c: Ctx, folded: string): BankResult | null {
-  if (!/(cuantos meses (me dura|me dura|aguanta|aguanto|de respaldo|de colchon|me alcanza)|meses de (respaldo|colchon|emergencia)|para cuantos meses me (alcanza|dura)|cuanto tiempo (me dura|aguanta) (lo|mi)|how many months (would|of|can)|runway|emergency fund lasts|sin trabajo|sin ingresos|me despiden|quedo sin|puedo vivir|vivir sin|no tuviera ingresos|pierdo mi trabajo|without (a job|income|work)|lost my job|lose my job|losing my job|how long (could|can|would) i (go|last|survive)|cuanto tiempo aguanto|cuanto aguanto sin|aguanto sin|sin (ningun )?ingreso|no income at all)/.test(folded) && !respaldoTimeShape(folded)) return null;
+  /* RESPALDO (Regla de 50, 2026-12-03): LOS TRES VETOS DE LA
+   * MEDIDA — la familia mide el guardado en tiempo, y tres
+   * formas llegaban a su veredicto sin ser su medida:
+   * (1) LA NORMA («¿cuántos meses de respaldo debería
+   * tener?», «should I have more runway?»): la familia es una
+   * medida, no un consejo — el registro lo dice — y servía
+   * los meses de hoy como si fueran la norma pedida.
+   * (2) LA PREMISA DE GASTO («¿cuánto aguanto si gasto el
+   * doble?», «si no gasto nada»): el ritmo de la medida es el
+   * medido; la premisa traída es del contrafactual o del
+   * simulador, y servir la medida sin nombrarla la disfraza.
+   * (3) LA OTRA PERSONA («¿cuántos meses le dura lo ahorrado
+   * a mi hermano?»): servía MI stock como si fuera el suyo —
+   * su duración es dato que el libro no guarda (falta). */
+  if (/(deberia|deberias|should|ought|conviene|recomiend|recommend)/.test(folded)) return null;
+  if (/(la gente|las personas|los demas|en general|people|everyone|anyone else|los ricos|millonario)/.test(folded)) return null;
+  if (/(without (eating|food|sleeping|sleep)|sin (comer|dormir|comida))/.test(folded)) return null;
+  if (/(si (gasto|gastara|gastase|gastando)|si no gasto|si dejara de gastar|if i (spend|spent|stop spending))/.test(folded)) return null;
+  if (/(le (dura|duraria|aguanta|aguantan)\b|de mi (hermano|hermana|madre|padre|mama|papa|esposo|esposa|marido|hijo|hija)\b|my (brother|sister|mother|father|mom|dad|husband|wife|son|daughter)'?s?\b|(su|sus) (ahorros|colchon|respaldo)\b)/.test(folded)) return null;
+  /* LA PUERTA, EN DOS MITADES (Regla de 50, 2026-12-03): las
+   * formas fuertes traen su referencia puesta (la norma del
+   * colchón, el trabajo perdido, el ingreso que falta) y abren
+   * solas; las formas de duración pelada («¿cuántos meses me
+   * dura…?», «how many months would…») abren solo con la
+   * palabra del guardado al lado — sin ella, «¿cuántos meses
+   * me dura la batería del carro?» y «¿cuántos meses me dura
+   * el sueldo?» recibían esta medida como si la batería o el
+   * sueldo fueran el numerador, y el numerador de la familia
+   * es el stock, por su definición. La forma de la medida
+   * (respaldoTimeShape) sigue abriendo como siempre. */
+  const stockW = /(ahorr|guardad|apartad|colchon|fondo|emergencia|savings|saved|cushion|emergency fund|backup|lo que tengo|what i have|respaldo|runway)/.test(folded);
+  const gateStrong = /(meses de (respaldo|colchon|emergencia)|cuantos meses de (respaldo|colchon)|runway|emergency fund lasts|sin trabaj|sin ingresos|me despiden|quedo sin|puedo vivir|vivir sin|no tuviera ingresos|pierdo mi trabajo|without (a job|income|work)|lost my job|lose my job|losing my job|how long (could|can|would) i (go|last|survive)|aguanto sin (trabaj|ingres|que entre|ganar|cobrar|sueldo)|sin (ningun )?ingreso|no income at all|nothing coming in|no income coming)/.test(folded);
+  const gateBare = /(cuantos meses (me dura|aguanta|aguanto|me alcanza)|para cuantos meses me (alcanza|dura)|cuanto tiempo (me dura|aguanta)|cuanto tiempo aguanto|how many months (would|could|of|can|is|do|does)|how many weeks (would|could|of|can|is|do|does))/.test(folded);
+  if (!gateStrong && !(gateBare && stockW) && !respaldoTimeShape(folded)) return null;
   const stock = savingsStock(c.state, c.key);
   const m = monthlyAvgSpend(c, null);
   if (m.avg <= 0) {
@@ -8487,9 +8529,33 @@ function respaldoAnswer(c: Ctx, folded: string): BankResult | null {
   }
   const months = stock.total / m.avg;
   const whole = Math.floor(months);
+  /* RESPALDO (Regla de 50, 2026-12-03): LA DURACIÓN SE DICE EN
+   * SU UNIDAD VERDADERA — el veredicto redondeaba la medida a
+   * meses enteros y un guardado de 0.8 meses salía como «te
+   * dura unos 0 meses»: un cero que no es una duración. Si no
+   * llega al mes entero, la duración se dice en días (el mes
+   * promedio de 30.44 días, redondeado), y si la pregunta pide
+   * semanas — la forma las oye desde los pares — la medida se
+   * rinde en semanas, con su propio piso y su propio «no
+   * llega». El mes entero y su plural no se tocan. */
+  const days = Math.max(1, Math.round(months * 30.44));
+  const weeksAsked = /(semanas|weeks)/.test(folded);
+  const weeks = Math.floor(months * 4.349);
+  const mark = weeksAsked && weeks >= 1
+    ? L(c.lang, `${weeks} semana${weeks === 1 ? "" : "s"}`, `${weeks} week${weeks === 1 ? "" : "s"}`)
+    : whole === 0
+      ? L(c.lang, "menos de un mes", "under one month")
+      : L(c.lang, `${whole} mes${whole === 1 ? "" : "es"}`, `${whole} month${whole === 1 ? "" : "s"}`);
+  const verdict = weeksAsked
+    ? weeks >= 1
+      ? L(c.lang, `Lo que tienes apartado y guardado (${c.money(stock.total)}) te dura unas ${weeks} semana${weeks === 1 ? "" : "s"} al ritmo de tu gasto (${c.money(m.avg)} al mes en promedio).`, `What you have set aside and saved (${c.money(stock.total)}) lasts about ${weeks} week${weeks === 1 ? "" : "s"} at your spending pace (${c.money(m.avg)} a month on average).`)
+      : L(c.lang, `Lo que tienes apartado y guardado (${c.money(stock.total)}) no te llega a una semana entera al ritmo de tu gasto (${c.money(m.avg)} al mes en promedio): te dura unos ${days} días.`, `What you have set aside and saved (${c.money(stock.total)}) doesn't reach a full week at your spending pace (${c.money(m.avg)} a month on average): it lasts about ${days} days.`)
+    : whole === 0
+      ? L(c.lang, `Lo que tienes apartado y guardado (${c.money(stock.total)}) no te llega a un mes entero al ritmo de tu gasto (${c.money(m.avg)} al mes en promedio): te dura unos ${days} días.`, `What you have set aside and saved (${c.money(stock.total)}) doesn't reach a full month at your spending pace (${c.money(m.avg)} a month on average): it lasts about ${days} days.`)
+      : L(c.lang, `Lo que tienes apartado y guardado (${c.money(stock.total)}) te dura unos ${whole} mes${whole === 1 ? "" : "es"} al ritmo de tu gasto (${c.money(m.avg)} al mes en promedio).`, `What you have set aside and saved (${c.money(stock.total)}) lasts about ${whole} month${whole === 1 ? "" : "s"} at your spending pace (${c.money(m.avg)} a month on average).`);
   return {
     kind: "answer", family: "respaldo",
-    verdict: L(c.lang, `Lo que tienes apartado y guardado (${c.money(stock.total)}) te dura unos ${whole} mes${whole === 1 ? "" : "es"} al ritmo de tu gasto (${c.money(m.avg)} al mes en promedio).`, `What you have set aside and saved (${c.money(stock.total)}) lasts about ${whole} month${whole === 1 ? "" : "s"} at your spending pace (${c.money(m.avg)} a month on average).`),
+    verdict,
     pieces: [
       { label: L(c.lang, "Lo guardado", "What's saved"), minor: stock.total },
       { label: L(c.lang, "Tu gasto, al mes", "Your spending, per month"), minor: m.avg },
@@ -8505,7 +8571,7 @@ function respaldoAnswer(c: Ctx, folded: string): BankResult | null {
       ? {
           figure: {
             kind: "escala" as const,
-            points: [{ label: L(c.lang, `Tu marca: ${whole} mes${whole === 1 ? "" : "es"} de colchón`, `Your mark: ${whole} month${whole === 1 ? "" : "s"} of cushion`), minor: stock.total }],
+            points: [{ label: L(c.lang, `Tu marca: ${mark} de colchón`, `Your mark: ${mark} of cushion`), minor: stock.total }],
             band: { floor: m.avg, total: stock.total },
             note: L(c.lang, "La banda se mide en meses de tu gasto promedio.", "The band is measured in months of your average spending."),
           },
@@ -16088,7 +16154,17 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
       && !pastOwn)
     /* La persona del libro con su cuenta en posesivo (la cura de
      * arriba): el nombre no necesita parentesco, necesita dueño. */
-    || (bookPerson && /(su cuenta|su ahorro|ahorrado en su|guardado en su|his account|her account|his savings|her savings|saved in (his|her)|in (his|her) account)/.test(folded) && !pastOwn)) {
+    || (bookPerson && /(su cuenta|su ahorro|ahorrado en su|guardado en su|his account|her account|his savings|her savings|saved in (his|her)|in (his|her) account)/.test(folded) && !pastOwn)
+    /* EL RESPALDO DE OTRA PERSONA (Regla de 50 de respaldo,
+     * 2026-12-03): «¿cuántos meses le dura lo ahorrado a mi
+     * hermano?», «how many months would my brother's savings
+     * last him?» — la duración del guardado ajeno es el mismo
+     * dato ausente con otra ropa: ni su stock ni su ritmo
+     * viven en este libro. La familia del respaldo veta la
+     * forma en su puerta y esta boca la declara. */
+    || (/(cuantos meses (le|les) (dura|duraria|aguanta|aguantan)|how many months would .{0,24}(last|cover)|le (dura|aguanta) (lo|el|su))/.test(folded)
+      && /(mi (hermano|hermana|madre|padre|mama|papa|esposo|esposa|marido|hijo|hija)|my (brother|sister|mother|father|mom|dad|husband|wife|son|daughter)|a carlos|de carlos)/.test(folded)
+      && !pastOwn)) {
     return {
       kind: "answer", family: "falta",
       verdict: L(c.lang, "Eso es dinero de otra persona, y tu libro guarda solo lo tuyo: lo que ganas, lo que gastas, lo que ahorras y lo que te deben a ti. De los demás solo aparece lo que tú les mandas o les prestas.", "That's someone else's money, and your book only holds yours: what you earn, what you spend, what you save and what's owed to you. For other people, only what you send them or lend them shows up."),
@@ -17114,7 +17190,15 @@ function answerSingle(
   // (rawR) — «¿Llgo a fin de mes?» no trae la intención reach en
   // crudo y caía a otra familia; el Camino merece la misma
   // ortografía reparada que el resto de la casa.
-  if (parseQuestion(rawR, parseCtx)?.intent === "reach") {
+  // RESPALDO (Regla de 50, 2026-12-03): LA CESIÓN DE LA MEDIDA
+  // EN TIEMPO — el delegado lee «¿cuánto tiempo puedo estar
+  // sin trabajar?» como una llegada (reach) y la costura la
+  // cerraba en silencio, cuando su forma es la del respaldo
+  // (el guardado medido en tiempo, respaldoTimeShape) y su
+  // asiento propio (0--b) vive justo debajo. Con la forma de
+  // la medida a la vista, la costura cede y la cascada sigue;
+  // la llegada del saldo no pierde nada: su forma no es esta.
+  if (parseQuestion(rawR, parseCtx)?.intent === "reach" && !respaldoTimeShape(folded)) {
     /* PROYECCIÓN (Regla de 50, 2026-12-03): LA LLEGADA A LA META
      * AL RITMO NO ES LA CAMINATA DEL SALDO — «when do I reach
      * $1,000 if I keep this up?» trae cifra-meta y ritmo y ninguna

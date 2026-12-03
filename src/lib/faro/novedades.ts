@@ -48,6 +48,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.555",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "Tu respaldo, medido en tiempo: cuánto te dura lo que tienes", en: "Your runway, measured in time: how long what you have lasts you" },
+    points: {
+      es: [
+        "Pregunta «¿cuántos meses me dura lo que tengo?», «¿cuánto aguanto si me quedo sin trabajo?» o «¿cuánto tiempo puedo estar sin trabajar?» y el Asesor te da la medida: tu guardado dividido por tu ritmo de gasto, con las dos cifras a la vista.",
+        "La duración se dice en su unidad verdadera: si lo guardado no llega a un mes entero, te dice cuántos días te dura en vez de redondear a cero, y si preguntas por semanas, la respuesta sale en semanas.",
+        "El respaldo ajeno se declara, no se sirve: cuánto le dura lo ahorrado a otra persona es un dato que tu libro no guarda, y el Asesor te lo dice en vez de darte tu medida como si fuera la suya.",
+        "Y lo que no es la medida, calla: cuánto respaldo deberías tener, o cuánto dura una batería, ya no reciben tu cifra como respuesta — la norma la pones tú, con tu meta de colchón.",
+      ],
+      en: [
+        "Ask \"how many months would what I have last me?\", \"how long would I last if I lost my job?\" or \"how long can I go without working?\" and the Advisor gives you the measure: what you've saved divided by your spending pace, with both figures in view.",
+        "The duration is told in its true unit: if what you've saved doesn't reach a full month, it tells you how many days it lasts instead of rounding down to zero, and if you ask in weeks, the answer comes in weeks.",
+        "Someone else's runway is declared, not served: how long another person's savings would last them is a fact your book doesn't hold, and the Advisor says so instead of giving you your measure as if it were theirs.",
+        "And what isn't the measure stays silent: how much runway you should have, or how long a battery lasts, no longer get your figure as an answer — the standard is yours to set, with your cushion target.",
+      ],
+    },
+  },
+  {
     version: "1.3.554",
     date: "2026-12-03",
     level: "grande",

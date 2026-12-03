@@ -119,6 +119,29 @@ import type { LedgerState, Line } from "./types.ts";
  * intactas. La cerca se enmienda con la razón escrita, como
  * manda la disciplina.
  *
+ * LA ENMIENDA DE RESPALDO (Regla de 50, 2026-12-03): la foto
+ * se movió a bien 1.053 · mal 224 · sin 605, y SOLO se movió
+ * la vecina respaldo (68 · 43 · 65 → 83 · 33 · 60). La
+ * historia, adjudicada frase por frase contra el motor en
+ * reposo de la 1.3.554: quince frases de esta frontera, todas
+ * con respaldo por familia esperada, salen del sumidero o del
+ * silencio. Diez recibían el stock de ahorros (mal): las
+ * formas inglesas de «how many months do/does … savings/
+ * cushion» y dos españolas con el «aguanto» de primera
+ * persona, que la forma de la medida no oía — el discriminador
+ * de la familia es el guardado medido en tiempo, dicho entero.
+ * Cinco callaban: cuatro nombran el guardado por su nombre
+ * inglés de la casa, «backup» («Backup holds how many
+ * months?», «The family backup reaches how many months
+ * without my paycheck?»), que ninguna lista del guardado
+ * traía, y una trae el marco sin ingreso con su propósito
+ * («With what I have today for our church sound system, how
+ * many months do I survive with no income?»). Ninguna bien se
+ * pierde, ninguna caída nueva aparece en las 1.882, el banco
+ * de contraste sale idéntico al reposo frase por frase, y
+ * meta, falta y las demás vecinas quedan intactas. La cerca
+ * se enmienda con la razón escrita, como manda la disciplina.
+ *
  * LO QUE ESTA CERCA ES: material de diseño, como los bancos 1
  * y 2 — vigila regresiones; la generalización la mide el examen
  * de decisión ciego, una sola corrida. */
@@ -208,7 +231,7 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
     assert.equal(total.bien + total.mal + total.sin, 1882);
   });
   it("el total queda donde la adjudicación lo dejó: bien 1.038 · mal 234 · sin 610", () => {
-    assert.deepEqual(total, { bien: 1038, mal: 234, sin: 610 });
+    assert.deepEqual(total, { bien: 1053, mal: 224, sin: 605 });
   });
   it("meta verdadera: bien 433 · mal 71 · sin 242 de 746", () => {
     assert.deepEqual(suma(["meta"], "verdadera"), { bien: 433, mal: 71, sin: 242 });
@@ -220,7 +243,7 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
     assert.deepEqual(porLado.get("ahorros · vecina"), { bien: 144, mal: 13, sin: 37 });
     assert.deepEqual(porLado.get("factibilidad · vecina"), { bien: 70, mal: 22, sin: 106 });
     assert.deepEqual(porLado.get("proyeccion · vecina"), { bien: 107, mal: 27, sin: 44 });
-    assert.deepEqual(porLado.get("respaldo · vecina"), { bien: 68, mal: 43, sin: 65 });
+    assert.deepEqual(porLado.get("respaldo · vecina"), { bien: 83, mal: 33, sin: 60 });
     assert.deepEqual(porLado.get("historia · vecina"), { bien: 77, mal: 43, sin: 75 });
   });
 });
