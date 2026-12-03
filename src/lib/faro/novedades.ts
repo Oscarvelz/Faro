@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.553",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "Tu historia, completa: cuánto fue, en qué y en qué período", en: "Your history, complete: how much it was, on what and in which period" },
+    points: {
+      es: [
+        "Pregunta «¿cuánto gasté el mes pasado en comida?», «¿cuánto entró este año?» o «¿cuánto gasté el fin de semana?» y el Asesor suma ese período con su filtro, diciendo el período y cuántos gastos o ingresos lo forman.",
+        "También resta y une: «¿cuánto gasté sin la comida, salvo el mercado?» re-incluye la excepción, y «¿cuánto gasté en gasolina y comida este año?» nombra cada parte con su subtotal.",
+        "En inglés entiende las formas de cobrar («how much did I get paid?», «how much did I receive?») y «gas» es tu gasolina. Y si pides un tiempo que tu libro no alcanza, te dice que no llega hasta allá en vez de inventarte un cero.",
+      ],
+      en: [
+        "Ask 'how much did I spend on food last month?', 'how much came in this year?' or 'how much did I spend last weekend?' and the Advisor adds up that period with its filter, naming the period and how many expenses or incomes make it up.",
+        "It also subtracts and joins: 'how much did I spend without food, except the market?' puts the exception back in, and 'how much did I spend on gas and food this year?' names each part with its subtotal.",
+        "In English it understands the pay forms ('how much did I get paid?', 'how much did I receive?') and 'gas' is your fuel. And if you ask about a time your book doesn't reach, it tells you it doesn't go back that far instead of inventing a zero.",
+      ],
+    },
+  },
+  {
     version: "1.3.552",
     date: "2026-12-03",
     level: "grande",

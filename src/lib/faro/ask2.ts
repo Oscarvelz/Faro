@@ -2864,11 +2864,23 @@ function periodOf(c: Ctx, folded: string): Period {
     const mm = MONTH_NAMES[named[1]];
     const curY = Number(c.key.slice(0, 4));
     const curM = Number(c.key.slice(5, 7));
-    const year = mm > curM ? curY - 1 : curY;
+    /* HISTORIA (Regla de 50, 2026-12-03): el año DICHO manda sobre
+     * la ocurrencia reciente — «septiembre de 2019» servía
+     * septiembre de 2026 con su etiqueta, el año en silencio. */
+    const yM = folded.match(/\b(?:19|20)\d{2}\b/);
+    const year = yM ? Number(yM[0]) : (mm > curM ? curY - 1 : curY);
     const key = `${year}-${String(mm).padStart(2, "0")}`;
     const [es, en] = MONTH_LABELS[String(mm)];
     return { kind: "month", key, label: L(c.lang, `${es} de ${year}`, `${en} ${year}`) };
   }
+  /* HISTORIA (Regla de 50, 2026-12-03): el año desnudo también es
+   * un período — «¿cuánto gasté en 2019?» caía al mes en curso
+   * porque ninguna rama oía el año solo; y el siglo nombrado («el
+   * siglo pasado», «last century») es un tramo que el libro declara
+   * fuera de su alcance en vez de servir este mes disfrazado. */
+  const bareY = folded.match(/\b(?:en|in|during) ((?:19|20)\d{2})\b/);
+  if (bareY) return { kind: "year", year: bareY[1], label: bareY[1] };
+  if (/(siglo pasado|last century)/.test(folded)) return { kind: "range", from: "1900-01-01", to: "1999-12-31", label: L(c.lang, "el siglo pasado", "last century") };
   const hace = folded.match(/hace (\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen) meses?\b/) ?? folded.match(/(\d+) months? ago/);
   if (hace) {
     const n = Number(hace[1]) || TIME_NUM[hace[1]] || 0;
@@ -2949,6 +2961,14 @@ function periodOf(c: Ctx, folded: string): Period {
       return { kind: "year", year: y, label: L(c.lang, `hace ${n} año${n === 1 ? "" : "s"}`, `${n} year${n === 1 ? "" : "s"} ago`) };
     }
   }
+  /* HISTORIA (Regla de 50, 2026-12-03): el mes antepasado también
+   * se nombra — «el mes antepasado» caía al mes en curso porque la
+   * rama del pasado exige «mes pasado» entero y esta forma no lo
+   * trae; el desplazamiento es de dos meses, con su rótulo. */
+  if (/mes antepasado|month before last/.test(folded)) {
+    const k = shiftKey(c.key, -2);
+    return { kind: "month", key: k, label: L(c.lang, "el mes antepasado", "the month before last") };
+  }
   if (/mes pasado|el ultimo mes|last month/.test(folded)) {
     const k = prevKey(c.key);
     return { kind: "month", key: k, label: L(c.lang, "el mes pasado", "last month") };
@@ -2971,7 +2991,7 @@ function periodOf(c: Ctx, folded: string): Period {
     const MES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
     const MES_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     const one = (d: Date, es: string, en: string) => ({ from: iso(d), to: iso(d), label: L(c.lang, `${es} (${d.getDate()} de ${MES_ES[d.getMonth()]})`, `${en} (${MES_EN[d.getMonth()]} ${d.getDate()})`) });
-    if (/\bantier\b|\banteayer\b|day before yesterday/.test(folded)) return one(shift(-2), "el día de antier", "the day before yesterday");
+    if (/antier|anteayer|antes de ayer|day before yesterday/.test(folded)) return one(shift(-2), "el día de antier", "the day before yesterday");
     if (/\bayer\b|\byesterday\b/.test(folded)) return one(shift(-1), "el día de ayer", "yesterday");
     if (/\bhoy\b|\btoday\b/.test(folded)) return one(t, "el día de hoy", "today");
     if (/fin de semana|weekend/.test(folded)) {
@@ -3160,8 +3180,13 @@ function filterDescOf(c: Ctx, folded: string): FilterHit | null {
     for (const s of cat.subs) {
       const fHere = foldQ(c.names.sub(s.id)).trim();
       const fOther = foldQ(otherNames.sub(s.id)).trim();
-      consider(c.names.sub(s.id), { fn: (l) => l.subId === s.id
-        || (!!l.concept && (foldQ(l.concept).trim() === fHere || foldQ(l.concept).trim() === fOther)), desc: { kind: "sub", id: s.id, label: c.names.sub(s.id) } });
+      const subHitD: FilterHit = { fn: (l) => l.subId === s.id
+        || (!!l.concept && (foldQ(l.concept).trim() === fHere || foldQ(l.concept).trim() === fOther)), desc: { kind: "sub", id: s.id, label: c.names.sub(s.id) } };
+      consider(c.names.sub(s.id), subHitD);
+      /* HISTORIA (Regla de 50, 2026-12-03): «gas» en inglés es la
+       * gasolina — el mismo rótulo de la calle que en filterHitOf,
+       * para que el filtro sea el mismo en las dos puertas. */
+      if (c.lang === "en" && (fHere === "gasolina" || fOther === "gasolina")) considerSynD("gas", subHitD);
     }
   }
   for (const p of c.state.structure.purchases) consider(c.names.purchase(p.id), { fn: (l) => l.kind === "purchase" && l.categoryId === p.id, desc: { kind: "purchase-cat", id: p.id, label: c.names.purchase(p.id) } });
@@ -3344,8 +3369,19 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
     for (const s of cat.subs) {
       const fHere = foldQ(c.names.sub(s.id)).trim();
       const fOther = foldQ(otherNames.sub(s.id)).trim();
-      consider(c.names.sub(s.id), { fn: (l) => l.subId === s.id
-        || (!!l.concept && (foldQ(l.concept).trim() === fHere || foldQ(l.concept).trim() === fOther)), desc: { kind: "sub", id: s.id, label: c.names.sub(s.id) } });
+      const subHit: { fn: (l: Line) => boolean; desc: AskFrameFilter | null } = { fn: (l) => l.subId === s.id
+        || (!!l.concept && (foldQ(l.concept).trim() === fHere || foldQ(l.concept).trim() === fOther)), desc: { kind: "sub", id: s.id, label: c.names.sub(s.id) } };
+      consider(c.names.sub(s.id), subHit);
+      /* HISTORIA (Regla de 50, 2026-12-03): «gas» en inglés ES la
+       * gasolina — el mundo pregunta «how much did I spend on gas»
+       * y el sub se llama «Gasolina»: sin este rótulo de la calle la
+       * palabra casaba con el sub «Gas» del servicio de la casa (sin
+       * líneas en este libro) y la ausencia se nombraba contra el
+       * gasto sentado en el libro. Entra como sinónimo (la bolsa que
+       * solo manda si ningún nombre exacto VIVO la reclama): un sub
+       * «Gas» con líneas sigue siendo el dueño de su palabra. Solo
+       * en inglés: en español «gas» es el nombre propio del servicio. */
+      if (c.lang === "en" && (fHere === "gasolina" || fOther === "gasolina")) considerSyn("gas", subHit);
     }
   }
   for (const p of c.state.structure.purchases) consider(c.names.purchase(p.id), { fn: (l) => l.kind === "purchase" && l.categoryId === p.id, desc: { kind: "purchase-cat", id: p.id, label: c.names.purchase(p.id) } });
@@ -3655,6 +3691,28 @@ function citizensUnion74(c: Ctx, foldedClean: string): { parts: Array<{ display:
   for (const m of Object.values(c.state.months)) for (const l of m.lines) {
     if (l.concept) cands.push({ display: l.concept, folded: foldQ(l.concept), fn: (x) => x.concept === l.concept });
   }
+  /* HISTORIA (Regla de 50, 2026-12-03): la unión también oye «gas»
+   * por la gasolina en inglés, con la condición de vida del filtro:
+   * el puente solo entra si el ciudadano «Gas» del libro no lleva
+   * líneas — si las lleva, su nombre es el dueño de la palabra y la
+   * unión lo suma a él, como manda el arbitraje de la Ola 38. El
+   * puente entra ANTES que los candidatos de la estructura: a igual
+   * posición y largo, el orden de la lista desempata, y el ciudadano
+   * muerto no puede ganarle al vivo. */
+  if (c.lang === "en") {
+    const linesU = allLines(c);
+    const gasHomeAlive = c.state.structure.categories.some((cat2) => cat2.subs.some((s2) => {
+      const f2 = new Set([foldQ(c.names.sub(s2.id)), foldQ(namesOther.sub(s2.id))]);
+      return f2.has("gas") && linesU.some((l) => l.active && (l.subId === s2.id || (!!l.concept && f2.has(foldQ(l.concept)))));
+    }));
+    if (!gasHomeAlive) {
+      for (const cat of c.state.structure.categories) for (const s of cat.subs) {
+        const folds = new Set([foldQ(c.names.sub(s.id)), foldQ(namesOther.sub(s.id))]);
+        if (!folds.has("gasolina")) continue;
+        cands.push({ display: c.names.sub(s.id), folded: "gas", fn: (x) => x.subId === s.id || (!!x.concept && folds.has(foldQ(x.concept))) });
+      }
+    }
+  }
   for (const cat of c.state.structure.categories) {
     for (const s of cat.subs) {
       const folds = new Set([foldQ(c.names.sub(s.id)), foldQ(namesOther.sub(s.id))]);
@@ -3733,7 +3791,7 @@ function historiaListaAnswer(c: Ctx, folded: string): BankResult {
   // «entretenimiento» la trae dentro y «¿cuánto gasté en
   // entretenimiento?» se leía como un ingreso; «entre» (la
   // preposición) tampoco es evidencia.
-  const income = /entr(o|ó|aron|ando|adas?|ados?|é|aste)|entreg(ó|aron|adas?|ados?|ando)|ingres|recibi|gana|gano|gane|cobr|depositaron|me pagaron|cuanto recibo|salario|sueldo|earned|came in|salary|wage|aporto|aportaron|trajo|trajeron|brought/.test(folded);
+  const income = /entr(o|ó|aron|ando|adas?|ados?|é|aste)|entreg(ó|aron|adas?|ados?|ando)|ingres|recibi|gana|gano|gane|cobr|depositaron|me pagaron|cuanto recibo|salario|sueldo|earned|came in|salary|wage|receiv|get paid|got paid|\bearn|aporto|aportaron|trajo|trajeron|brought/.test(folded);
   let pool = allLines(c).filter((l) => inPeriod(c, l, p) && (income ? l.kind.startsWith("income") : isOut(l) && roleOf(c.state, l.categoryId) !== "savings") && (!filter || filter(l)) && (!excl || !excl.fn(l)));
   const thr = folded.match(/mayores? (a|de) ([\d][\d.,]*)/);
   if (thr) {
@@ -3768,6 +3826,25 @@ function historiaListaAnswer(c: Ctx, folded: string): BankResult {
   };
 }
 
+/* HISTORIA (Regla de 50, 2026-12-03) · LA EXCLUSIÓN TAMBIÉN OYE EL
+ * NOMBRE DE LA CALLE: citizenByName no conoce «comida» y «¿cuánto
+ * gasté sin la comida?» moría nombrada con la categoría sentada en
+ * el libro — el filtro sí oye el puente de sinónimos hablados, pero
+ * la exclusión nunca lo consultaba. Si el ciudadano no resuelve por
+ * su nombre y la PRIMERA palabra del segmento es una voz del
+ * puente, la exclusión es esa categoría, con la condición de vida
+ * del puente (la categoría lleva líneas en el libro). */
+function synonymExclusion(c: Ctx, folded: string): { display: string; folded: string; fn: (l: Line) => boolean; strip: string } | null {
+  const m = /\b(sin|without|except|excluding|minus) (?:contar |contando |counting )?(?:el |la |los |las |the )?([a-z0-9][a-z0-9 ]{2,})/.exec(folded);
+  if (!m) return null;
+  if (!/^(comida|supermercado|super|supermarket|groceries|food)\b/.test(m[2])) return null;
+  const hit = spokenSynonymHit(c, m[2]);
+  if (!hit) return null;
+  const w = m[2].split(/\s+/)[0];
+  const at = m[0].indexOf(w);
+  return { display: hit.desc.label, folded: w, fn: hit.fn, strip: at >= 0 ? m[0].slice(0, at + w.length) : m[0] };
+}
+
 function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResult {
   const p = periodOf(c, folded);
   /* POD 3 · ALCANCE TEMPORAL (2026-11-29): el período que termina
@@ -3790,6 +3867,21 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
       }
     }
   }
+  /* HISTORIA (Regla de 50, 2026-12-03) · LAS SALIDAS HONESTAS: la
+   * suma de esta familia es del dueño del libro, del pasado que el
+   * libro guarda y de lo ya hecho — tres formas la pedían y recibían
+   * el mes en curso disfrazado: el gasto de OTRA persona nombrada
+   * («¿cuánto gastó mi hermano?» servía MI mes entero; el inglés ya
+   * callaba), el tiempo que el libro no puede fechar («cuando vivía
+   * en…» se caía y se servía este mes) y el futuro o el deber
+   * («gastaré el próximo mes», «¿cuánto debería gastar?»). Ninguna
+   * es una suma de este libro: la familia calla en vez de disfrazar. */
+  if (/(cuanto|cuanta) gasto (mi|su|la|el) (hermano|hermana|papa|mama|esposo|esposa|hijo|hija|empresa|compania|negocio|gobierno)\b/.test(folded)
+    || /(cuando vivia|cuando estaba|when i lived|when i was living)\b/.test(folded)
+    || /(deberia|debiera)( haber)? gast|should i (spend|be spending|have (spent|paid|bought))/.test(folded)
+    || (/(gastare|gastara|gastar|will spend|will i spend)/.test(folded) && /(proximo mes|mes que viene|mes entrante|next month)/.test(folded))) {
+    return { kind: "unknown" };
+  }
   // OLA 28: la exclusión se lee ANTES que el filtro y se retira del
   // texto que el filtro escanea — «sin la casa» no es un filtro de
   // casa: es su contrario. El total sale sin ese ciudadano, y el
@@ -3804,7 +3896,7 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
   // «entretenimiento» la trae dentro y «¿cuánto gasté en
   // entretenimiento?» se leía como un ingreso; «entre» (la
   // preposición) tampoco es evidencia.
-  const income = /entr(o|ó|aron|ando|adas?|ados?|é|aste)|entreg(ó|aron|adas?|ados?|ando)|ingres|recibi|gana|gano|gane|cobr|depositaron|me pagaron|cuanto recibo|salario|sueldo|earned|came in|salary|wage|aporto|aportaron|trajo|trajeron|brought/.test(folded);
+  const income = /entr(o|ó|aron|ando|adas?|ados?|é|aste)|entreg(ó|aron|adas?|ados?|ando)|ingres|recibi|gana|gano|gane|cobr|depositaron|me pagaron|cuanto recibo|salario|sueldo|earned|came in|salary|wage|receiv|get paid|got paid|\bearn|aporto|aportaron|trajo|trajeron|brought/.test(folded);
   // OLA 35 (C35-1): la alberca del período y la dirección, sin
   // filtro — el desempate del ciudadano (citizenByName) la consulta
   // para no atar a un homónimo que en este período no excluye nada.
@@ -3813,7 +3905,10 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
     // OLA 35 (Q35-1-Cara): el oído inglés de la puerta fresca.
     // (Desde la sonda del code-switching, exclusionIn ya oye el
     // inglés por sí mismo; este oído queda como segunda puerta.)
-    ?? exclusionWithoutIn(c.state, c.names, folded, tiePool);
+    ?? exclusionWithoutIn(c.state, c.names, folded, tiePool)
+    // HISTORIA (Regla de 50, 2026-12-03): el nombre de la calle,
+    // como último oído de la exclusión (synonymExclusion).
+    ?? synonymExclusion(c, folded);
   // OLA 34 (Familia 2, Q34-2): LA EXCLUSIÓN FRESCA QUE NO RESUELVE
   // TAMBIÉN MUERE NOMBRADA — el seguimiento con «sin Juan»
   // irresoluble moría en la reparación honesta, pero la pregunta
@@ -3860,11 +3955,19 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
   // resuelve muere nombrada, como la primera (Familia 2). La
   // ranura del marco guarda la primera — la vara del §20, que en
   // su propio camino aplica la primera y la nombra.
+  /* HISTORIA (Regla de 50, 2026-12-03) · LA EXCEPCIÓN SE LEE ANTES
+   * QUE LA SEGUNDA EXCLUSIÓN: «except» es marcador de las dos —
+   * «excluding food, except transport» perdía su excepción porque
+   * la pasada de la segunda exclusión se la comía como otra resta
+   * (el español no sufría: «salvo» no es marcador de exclusión).
+   * La excepción se retira primero del texto donde la segunda
+   * exclusión busca; su álgebra sigue siendo la de la Ola 74. */
+  const exc74 = exceptionTail74(c, folded, excl);
   const exclList: Array<{ display: string; folded: string; fn: (l: Line) => boolean }> = [];
-  let foldedClean = folded;
+  let foldedClean = exc74 ? folded.replace(exc74.strip, " ") : folded;
   if (excl) {
     exclList.push(excl);
-    foldedClean = folded.replace(excl.strip, " ");
+    foldedClean = foldedClean.replace(excl.strip, " ");
     const second = exclusionIn(c.state, c.names, foldedClean, tiePool, otherNamer(c.state, c.lang)) ?? exclusionWithoutIn(c.state, c.names, foldedClean, tiePool);
     if (second) {
       // La cláusula se retira siempre del texto del filtro; el
@@ -3883,8 +3986,9 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
   /* OLA 74: la excepción se lee y se retira del texto que el
    * filtro escanea, como la exclusión desde la Ola 28 — si el
    * segmento «salvo el mercado» quedaba en el texto, el filtro lo
-   * tomaba por blanco y la pregunta entera se volvía el mercado. */
-  const exc74 = exceptionTail74(c, folded, excl);
+   * tomaba por blanco y la pregunta entera se volvía el mercado.
+   * (Desde la cura de historia de 2026-12-03 la excepción ya salió
+   * del texto arriba, antes de la segunda exclusión.) */
   if (exc74) foldedClean = foldedClean.replace(exc74.strip, " ");
   const hit = filterHitOf(c, foldedClean) ?? spokenSynonymHit(c, foldedClean);
   const filter = hit?.fn ?? null;
@@ -4559,7 +4663,7 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
   // (En canon esta rama no había entrado con la Ola 67 — el puerto
   // de la 454 trajo solo el puente de parentesco — y entra ahora
   // con la mitad del banco de la Ola 74, que vive dentro de ella.)
-  if (/(este mes|this month)/.test(folded) && /(que el pasado|que el mes pasado|que el anterior|than last|than the previous|comparado con el mes pasado|comparar con el mes pasado|frente al mes pasado|versus last month|compared (to|with) last month)/.test(folded) && /(gast|spend|compr|went|se fue)/.test(folded)) {
+  if (/(este mes|this month)/.test(folded) && /(que el pasado|que el mes pasado|que el anterior|than last|than the previous|comparado con el mes pasado|comparar con el mes pasado|frente al mes pasado|versus last month|compared (to|with) last month|o el pasado|o el mes pasado|or last month|or last one)/.test(folded) && /(gast|spend|compr|went|se fue)/.test(folded)) {
     /* OLA 74 · LA COMPARACIÓN TAMBIÉN LLEVA LA EXCLUSIÓN: «¿cuánto
      * gasté este mes sin la renta, comparado con el mes pasado?»
      * moría en la historia, que contestaba UN solo período (el
@@ -12675,7 +12779,26 @@ function confirmacionAnswer(c: Ctx, folded: string, raw: string): BankResult | n
   const rawSinTiempo = raw
     .replace(new RegExp(`\\bhace\\s+${NUMW}\\s+${UNITW}\\b`, "gi"), "hace tantos")
     .replace(new RegExp(`\\b${NUMW}\\s+${UNITW}\\s+ago\\b`, "gi"), "some time ago");
-  const amounts = amountsIn(rawSinTiempo, c.display);
+  /* HISTORIA (Regla de 50, 2026-12-03): LA VARA Y LA FECHA TAMPOCO
+   * SON UNA AFIRMACIÓN — la misma doctrina de la cantidad de
+   * tiempo, sobre las otras dos cantidades que no afirman un total:
+   * la vara de un umbral («purchases over $100», «cosas de menos de
+   * $50» — el $100 mide, no afirma) y la cantidad de una fecha
+   * («February 30th», «in 2019», «this one» leído como $1). Esta
+   * familia juzga antes de enrutar y robaba las tres a la historia,
+   * respondiendo «no, fueron $0, no $100» a una pregunta de umbral
+   * con el libro lleno. Se borran del texto que lee los montos; un
+   * monto afirmado de verdad («gasté $50 el 3 de mayo, ¿verdad?»)
+   * vive fuera de esas frases y queda intacto. */
+  const rawSinAfirmar = rawSinTiempo
+    .replace(/\b(over|under|more than|less than|above|below|mas de|menos de|mayores de|menores de)\s+\$?\s*\d[\d.,]*/gi, "tantos")
+    .replace(/\b(january|february|march|april|may|june|july|august|september|october|november|december|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\s+\d{1,2}(st|nd|rd|th)?\b/gi, "ese dia")
+    .replace(/\b\d{1,2}\s+de\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\b/gi, "ese dia")
+    .replace(/\b(january|february|march|april|may|june|july|august|september|october|november|december|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\s+(19|20)\d{2}\b/gi, "ese mes")
+    .replace(/\b(january|february|march|april|may|june|july|august|september|october|november|december|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\s+de\s+(19|20)\d{2}\b/gi, "ese mes")
+    .replace(/\b(in|en|during|del|de)\s+(19|20)\d{2}\b/gi, "ese ano")
+    .replace(/\b(this|that)\s+one\b/gi, "$1");
+  const amounts = amountsIn(rawSinAfirmar, c.display);
   const disp = (a: FoundAmount) => convertMinor(a.minor, a.currency, c.display, c.rateE4);
   // (c) La comparación afirmada: «¿Ana me debe más que Carlos?»
   // OLA 28 (Familia 2, E28-2): «owes?» — «Does Ana owe me more than
@@ -17683,7 +17806,7 @@ function answerSingle(
    * un ciudadano del libro resuelve o un período se nombra, y
    * el territorio de ahorros (ahorr, apartad, guardad, reserv)
    * queda fuera entero: sus puertas ya corrieron. */
-  const sumGate5 = /(cuanto (gaste|gasto|gano|gane|entro|ingrese|ingreso|llevo|pago|pague|he pagado|recibi|recibimos|cobre)|cuanto dinero (gaste|gasto|gano|gane|recibi|cobre|pague|compre|entro|ingrese|ingreso)|cuanto recibo|cuanto me (entro|entra|pagaron|depositaron|ingresaron|dieron)|cuanto se (recibio|deposito)|cuanto (pago|cuesta|cuestan|costaron|costo) |cuanto (fue|es|ha sido) lo que (gaste|gano|pague|compre|entro|recibi)|how much (did|do) i (spend|earn|pay)|cuanto he (gastado|ganado|recibido)|cuanto (ha entrado|dinero ha entrado|dinero entro)|cuanto es mi (ingreso|sueldo|salario)|mi ingreso mensual|gasto hormiga|gastos (chicos|pequenos|menores)|how much (did i earn|do i earn|have i earned|has come in|came in)|how much (tax|did i pay in tax)|cuanto va (de|del|en) |cuanto (va|vamos) de )/;
+  const sumGate5 = /(cuanto (gaste|gasto|gano|gane|entro|ingrese|ingreso|llevo|pago|pague|he pagado|recibi|recibimos|cobre)|cuanto dinero (gaste|gasto|gano|gane|recibi|cobre|pague|compre|entro|ingrese|ingreso)|cuanto recibo|cuanto me (entro|entra|pagaron|depositaron|ingresaron|dieron)|cuanto se (recibio|deposito)|cuanto (pago|cuesta|cuestan|costaron|costo) |cuanto (fue|es|ha sido) lo que (gaste|gano|pague|compre|entro|recibi)|how much (did|do) i (spend|earn|pay)|cuanto he (gastado|ganado|recibido)|cuanto (ha entrado|dinero ha entrado|dinero entro)|cuanto es mi (ingreso|sueldo|salario)|mi ingreso mensual|gasto hormiga|gastos (chicos|pequenos|menores)|how much (did i earn|do i earn|have i earned|has come in|came in)|how much money did i (spend|earn|pay|receive)|how much did i (receive|get paid)|how much have i received|how much (tax|did i pay in tax)|cuanto va (de|del|en) |cuanto (va|vamos) de )/;
   /* EL HUECO 2 DE COBERTURA: la marca de comparación con su
    * segundo período manda sobre la lista y la suma coloquial —
    * «¿en qué gasté más esta semana comparado con la pasada?» es
@@ -17725,11 +17848,18 @@ function answerSingle(
        * una persona nombrada manda sobre el ciudadano que la
        * frase también trae («¿cuánto le mandé a Luz?» es de la
        * persona, no del servicio que se llama igual). */
+      /* HISTORIA (Regla de 50, 2026-12-03): la suma desnuda no roba
+       * la comparación de un filtro contra su pasado («¿cuánto más
+       * gasté en alimentos este mes que el pasado?»): la marca
+       * comparativa con su segundo período es de comparar, cuya
+       * puerta corre después — sin este veto la historia servía un
+       * solo lado y la mitad de la pregunta moría en su veredicto. */
+      const cmpFrameBare = /(mas|more|menos|less)/.test(folded) && /(que el|que la|than)/.test(folded) && /(pasado|pasada|anterior|last|previous)/.test(folded);
       const descBare = filterHitOf(c, folded)?.desc;
       const roleBare = descBare?.kind === "category" ? roleOf(c.state, descBare.id) : descBare?.kind === "remit" ? "remittance" : "";
       const personHitBare = [...remitPeopleOf(c.state).map((p) => p.name), ...peopleOf(c.state, "owed", c.today).map((p) => p.name), ...peopleOf(c.state, "owe", c.today).map((p) => p.name)]
         .some((nm) => { const f = foldQ(nm).trim(); return f.length >= 3 && new RegExp(`(^|[^a-z0-9])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(folded); });
-      if (roleBare !== "savings" && roleBare !== "remittance" && !/(remesa|remittance)/.test(folded) && !personHitBare && !/(sin tocar|without touching|can i (take|spend|use)|puedo (sacar|gastar|usar))/.test(folded)) {
+      if (roleBare !== "savings" && roleBare !== "remittance" && !cmpFrameBare && !/(remesa|remittance)/.test(folded) && !personHitBare && !/(sin tocar|without touching|can i (take|spend|use)|puedo (sacar|gastar|usar))/.test(folded)) {
         return historiaAnswer(c, folded);
       }
     }

@@ -34,6 +34,19 @@ import type { LedgerState, Line } from "./types.ts";
  * este banco perdiera un solo bien: la lectura de arriba es la
  * de después del estrechamiento.
  *
+ * LA ENMIENDA DE HISTORIA (Regla de 50, 2026-12-03): la pasada
+ * de historia le enseñó a la puerta inglesa del ingreso sus
+ * verbos de cobrar («get paid», «receive», «earn» — la puerta y
+ * la familia volvían a coincidir, como en la Ola 74 con el
+ * pretérito de recibir en español). Una sola frase de este banco
+ * se mueve, adjudicada contra el motor en reposo de la 1.3.552
+ * (diff frase por frase): «How much did I get paid in October?»
+ * (frontera ingreso/historia, lado vecino) pasa de sin a bien —
+ * historia la suma, que es su familia verdadera. El total queda
+ * bien 160 · mal 10 · sin 22 y el lado vecino 73 · 8 · 15: la
+ * conservación cede por UNA frase que la cura responde bien, sin
+ * un solo mal nuevo — la enmienda se escribe, como manda la cerca.
+ *
  * LO QUE ESTA CERCA ES Y LO QUE NO ES (cautela de Grok, aceptada
  * por Oscar): este banco es material de DISEÑO — las reglas se
  * escribieron mirándolo, así que su lectura vigila regresiones y
@@ -100,8 +113,8 @@ function contar(book: LedgerState, PARES: Par[]) {
 }
 describe("pares de contraste · el banco de diseño, contado entero", () => {
   const { porLado, total } = contar(libroPares(), PARES);
-  it("el total queda donde la adjudicación lo dejó: bien 159 · mal 10 · sin 23 de 192", () => {
-    assert.deepEqual(total, { bien: 159, mal: 10, sin: 23 });
+  it("el total queda donde la adjudicación lo dejó: bien 160 · mal 10 · sin 22 de 192", () => {
+    assert.deepEqual(total, { bien: 160, mal: 10, sin: 22 });
   });
   it("el lado verdadero por frontera: la bisagra se oye", () => {
     const esperado: Record<string, Cuenta> = {
@@ -116,13 +129,13 @@ describe("pares de contraste · el banco de diseño, contado entero", () => {
       assert.deepEqual(porLado.get(clave), cuenta, clave);
     }
   });
-  it("el lado vecino no se mueve: la conservación contra la foto de antes (72 · 8 · 16)", () => {
+  it("el lado vecino no se mueve: la conservación contra la foto de antes (73 · 8 · 15)", () => {
     let bien = 0, mal = 0, sin = 0;
     for (const [clave, c] of porLado) {
       if (!clave.endsWith("vecina")) continue;
       bien += c.bien; mal += c.mal; sin += c.sin;
     }
-    assert.deepEqual({ bien, mal, sin }, { bien: 72, mal: 8, sin: 16 });
+    assert.deepEqual({ bien, mal, sin }, { bien: 73, mal: 8, sin: 15 });
   });
 });
 /* LA SÉPTIMA FRONTERA · RESPALDO CONTRA AHORROS (fallo de Oscar,
