@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.559",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "La queda, del mes y del año", en: "What's left, of the month and of the year" },
+    points: {
+      es: [
+        "El Asesor ahora oye la queda como la preguntas: «¿cuánto me queda?», «¿qué me queda?», «¿no me queda nada?», «¿cuál es mi queda del mes?» — y contesta con la resta del mes: lo que entró, lo que salió y lo que queda.",
+        "La queda del año es una proyección con el supuesto dicho en voz alta: la queda de este mes repetida en los meses que faltan. Nunca se presenta como promesa.",
+        "Y lo que no se puede correr calla en vez de disfrazarse: la queda del mes que viene, la del mes pasado, la de otra persona y el «queda por pagar», que es deuda y no queda.",
+      ],
+      en: [
+        "The Advisor now hears the left question however you ask it: \"how much do I have left?\", \"what do I have left?\", \"don't I have anything left?\", \"what is my left for the month?\" — and answers with the month's subtraction: what came in, what went out, and what's left.",
+        "The year's left is a projection with its assumption stated out loud: this month's left repeated over the months remaining. It is never presented as a promise.",
+        "And what can't be run stays silent instead of dressing up: next month's left, last month's, someone else's, and \"left to pay\", which is debt, not left.",
+      ],
+    },
+  },
+  {
     version: "1.3.558",
     date: "2026-12-03",
     level: "grande",

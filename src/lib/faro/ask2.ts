@@ -13422,7 +13422,14 @@ function sintesisAnswer(c: Ctx, folded: string): BankResult | null {
   // OLA 28 (Familia 2, E28-2): «cerrar» entra en los verbos del
   // cierre — «¿voy a cerrar el mes mejor que el anterior?» es esta
   // síntesis y su verbo no estaba: solo vivía el sustantivo.
-  if (/(terminare|termino|acabare|acabo|cierre|cerrar|a fin de mes|fin de mes|como termin|will i end|finish (the|this) month|end of (the|this) month|end up)/.test(folded) && /(mes|month)/.test(folded) && !/(pagar|deuda|deudas|tarjeta|prestamo|loan|debt|pay off)/.test(folded)) {
+  if (/(terminare|termino|acabare|acabo|cierre|cerrar|a fin de mes|fin de mes|como termin|will i end|finish (the|this) month|end of (the|this) month|end up)/.test(folded) && /(mes|month)/.test(folded) && !/(pagar|deuda|deudas|tarjeta|prestamo|loan|debt|pay off)/.test(folded)
+    // REGLA DE 50 DE LEFT (2026-12-03): «¿cuánto me queda para
+    // fin de mes?» trae «fin de mes» pero pregunta por la QUEDA,
+    // que es la familia left — esta síntesis contestaba el
+    // cierre proyectado del GASTO, que es otra cifra. La forma
+    // del cuánto-queda cede el asiento; el «¿cómo terminaré el
+    // mes?» sin cuánto sigue en casa.
+    && !/(cuanto (me )?queda|how much .{0,20}left)/.test(folded)) {
     const soFar = spendTo(c.key, null);
     const y = Number(c.key.slice(0, 4));
     const m = Number(c.key.slice(5, 7));

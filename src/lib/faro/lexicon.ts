@@ -131,6 +131,19 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
       /how much (do i have )?left/,
       /left (for|until) (the|this) (month|year)/,
       /until the end of the (month|year)/,
+      // REGLA DE 50 DE LEFT (2026-12-03): las formas que la
+      // ronda cazó en silencio — el mes en medio («how much of
+      // the month do I have left?»), el «qué» sin cuánto en los
+      // dos idiomas, el «what's left?» desnudo, el sustantivo
+      // («¿cuál es mi queda del mes?») y la existencia negada
+      // («¿no me queda nada?» pide la queda con su sí, como su
+      // gemela de free).
+      /how much (?:(?!road|way).){0,24}\bleft\b/,
+      /\bque me queda/,
+      /what do i have left/,
+      /what'?s left\b/,
+      /\bmi queda\b/,
+      /(\bno me queda\b|\bnada me queda\b|nothing left|anything left)/,
     ],
   },
   {
@@ -214,6 +227,35 @@ export function parseQuestion(raw: string, ctx: ParseCtx): ParsedQuestion | null
   // mes. La forma con horizonte futuro no es el chequeo: no se
   // clasifica y la cascada sigue (a su silencio honesto).
   if (intent === "spend" && /(mes que viene|proximo mes|mes siguiente|next month)/.test(folded)) return null;
+  // REGLA DE 50 DE LEFT (2026-12-03): el mismo veto para la
+  // queda — «¿cuánto me quedará el mes que viene?» recibía la
+  // queda de ESTE mes como si fuera la del siguiente, que no
+  // tiene líneas. La forma del año sí es de la familia (es
+  // proyección con el supuesto dicho); el mes que viene, no.
+  if (intent === "left" && /(mes que viene|proximo mes|mes siguiente|next month)/.test(folded)) return null;
+  // REGLA DE 50 DE LEFT (2026-12-03): dos vetos más de la
+  // misma familia — el pasado («¿cuánto me quedaba el mes
+  // pasado?» recibía la queda de ESTE mes: la queda pasada es
+  // de historia o de nadie, no del delegado) y el «queda por
+  // pagar» («¿cuánto me queda por pagar?» es la deuda que
+  // falta pagar, no la queda del mes: recibía los $530.01).
+  if (intent === "left" && /(quedaba|quedaron|el mes pasado|last month|did i have left|was left)/.test(folded)) return null;
+  if (intent === "left" && /(queda por (pagar|cobrar)|quedan por (pagar|cobrar)|left to pay)/.test(folded)) return null;
+  // REGLA DE 50 DE LEFT (2026-12-03): el año NOMBRADO que no es
+  // el corriente — «¿cuánto me queda para el año 2027?» recibía
+  // la proyección del año en curso como si fuera la de 2027.
+  // La proyección de la familia es del año que corre; un año
+  // con número y otro número no se calcula con este libro.
+  const namedYear = folded.match(/(?:ano|year) (20\d\d|19\d\d)|(?:para|for) (20\d\d|19\d\d)\b/);
+  if (intent === "left" && namedYear && Number(namedYear[1] ?? namedYear[2]) !== Number(ctx.today.slice(0, 4))) return null;
+  // REGLA DE 50 DE LEFT (2026-12-03): la tercera persona no es
+  // el dueño — «how much does Carlos have left in his
+  // account?» casaba con la queda por la alternación ancha
+  // «how much … left» y el delegado servía la queda del dueño
+  // como si fuera la de Carlos. El delegado solo sirve el
+  // libro de quien pregunta: el marco «does <nombre> have» y
+  // su gemelo «¿cuánto le queda…?» vetan los cinco intentos.
+  if (/\bdoes [a-z]+ have\b/.test(folded) || /cuanto (le|les) (queda|tiene|falta|debe)/.test(folded)) return null;
   let amountMinor: number | null = null;
   let currency: Currency | null = null;
   let concept = "";
