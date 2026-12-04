@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.584",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "El calendario cuenta los días sin inventarlos", en: "The calendar counts the days without inventing them" },
+    points: {
+      es: [
+        "El mes nombrado manda: «¿qué día cae el 30 de noviembre?» ya no se contesta con el 30 de este mes. Y el día que no existe no se disfraza: el 29 de febrero cae en su próximo año bisiesto, y el día 32 ya no recibe un «faltan NaN días».",
+        "Tres cuentas nuevas con su ancla en la pregunta: qué día es hoy, cuántos días tiene el mes que nombras con su año («febrero de 2024 tuvo 29»), y cuántos días hay entre hoy y la fecha que nombras.",
+        "Lo que te deben se dice en su dirección: la fecha de lo que prestaste es el día en que te lo devuelven, no una obligación tuya. Y la cuenta de días en inglés ya entra por la puerta: «how many days until…» no se queda contando préstamos ni vistiendo números como precios.",
+      ],
+      en: [
+        "A named month rules: what day is November 30th? is no longer answered with the 30th of this month. And a day that doesn't exist is not disguised: February 29 lands on its next leap year, and the 32nd no longer gets a NaN days answer.",
+        "Three new counts anchored in the question itself: what day today is, how many days the month you name has in its year (February 2024 had 29), and how many days lie between today and the date you name.",
+        "Money owed to you is spoken in its direction: the date on what you lent is the day you get it back, not a bill of yours. And day counts in English now come through the door: how many days until… no longer ends up counting loans or dressing numbers up as prices.",
+      ],
+    },
+  },
+  {
     version: "1.3.583",
     date: "2026-12-03",
     level: "grande",

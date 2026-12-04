@@ -58,7 +58,7 @@ import { functionOfQuestion, FARO_FUNCTION_MAP } from "./askmap.ts";
 import { cardFigures, cardsOf, storedCards } from "./cards.ts";
 import { payoffPlan, monthAhead, peopleOf, lentOf, lentState, simulatePlan, planDebts, netBalance, totalDebt, lineDebtLines, type PlanRun } from "./debts.ts";
 import { loanPays, loansOf, loanState } from "./loans.ts";
-import { duesWindow } from "./dues.ts";
+import { duesWindow, nextDueDayOn } from "./dues.ts";
 import { intervalOf, stepDate } from "./cadence.ts";
 import { inView, isSpendLine, monthLines, summarize } from "./engine.ts";
 import { budgetFigures, type BudgetFigure } from "./budgets.ts";
@@ -7718,10 +7718,44 @@ function daysBetween(fromIso: string, toIso: string): number {
 }
 
 function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
+  /* REGLA DE 50 DE CALENDARIO (2026-12-03): el hoy a secas y
+   * el largo del mes nombrado son aritmética de esta familia
+   * con su ancla en la misma pregunta — callaban enteros. */
+  const wdNames = c.lang === "en" ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] : ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  const MES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const MES_EN = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+  if (/(que dia es hoy|que fecha es hoy|que dia cae hoy|what day is (it )?today|what.?s today.?s date|what date is (it )?today)/.test(folded)) {
+    const wdT = new Date(`${c.today}T12:00:00`).getDay();
+    return {
+      kind: "answer", family: "calendario",
+      verdict: L(c.lang, `Hoy es ${wdNames[wdT]}, ${fmtFecha(c, c.today)}.`, `Today is ${wdNames[wdT]}, ${fmtFecha(c, c.today)}.`),
+      pieces: [], note: null, source: ["cobros.cuotas"], lines: 0,
+    };
+  }
+  {
+    const ml = folded.match(/(?:cuantos dias tiene|how many days (?:does|has|did|are in|in))\s+(?:el mes de\s+|the month of\s+)?([a-z]+)(?:\s+(?:de|del|in|of))?\s*(\d{4})?/)
+      ?? folded.match(/(?:dias de|days in)\s+([a-z]+)(?:\s+(?:de|del|in|of))?\s*(\d{4})?/);
+    if (ml) {
+      const mi = MES_ES.indexOf(ml[1]) >= 0 ? MES_ES.indexOf(ml[1]) : MES_EN.indexOf(ml[1]);
+      if (mi >= 0) {
+        /* REGLA DE 50 DE CALENDARIO (2026-12-03): el año
+         * NOMBRADO manda — «febrero de 2024» se medía con el
+         * año en curso y su 29 salía 28. */
+        const yy = ml[2] ? Number(ml[2]) : Number(c.today.slice(0, 4));
+        const dim = new Date(yy, mi + 1, 0).getDate();
+        const mName = c.lang === "en" ? MES_EN[mi][0].toUpperCase() + MES_EN[mi].slice(1) : MES_ES[mi];
+        return {
+          kind: "answer", family: "calendario",
+          verdict: L(c.lang, `${mName} tiene ${dim} días.`, `${mName} has ${dim} days.`),
+          pieces: [], note: null, source: ["cobros.cuotas"], lines: 0,
+        };
+      }
+    }
+  }
   // ¿QUÉ DÍA CAE / CUÁNDO VENCE X? — la fecha de la cuota nombrada
   // (OLA 9, CAZA-DIARIA C7: el calendario no tenía rama para la FECHA
   // de una cuota, solo para la distancia en días).
-  if (/(cuando vence|que dia cae|cuando cae|cuando es el (pago|cobro)|cuando me toca|cuando se paga|cuando hay que pagar|fecha de|when is .* due|when does .* fall|what day does|when do i pay)/.test(folded)) {
+  if (/(cuando vence|que dia cae|cuando cae|cuando es el (pago|cobro)|cuando me toca|cuando se paga|cuando hay que pagar|fecha de|when is .* due|when does .* fall|what day does|when do i pay|when do i have to pay|when must i pay)/.test(folded)) {
     const winDues = duesWindow(c.state, 92, c.today);
     // BANCO DE AGENDA (Regla de 50, 2026-12-02): si el nombre no
     // casa — la pregunta dice «the bank loan» y la cuota se llama
@@ -7734,6 +7768,25 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
       ?? winDues.find((d) => (/(prestamo|prestamos|loan|loans)/.test(folded) && d.kind === "loan") || (/(tarjeta|tarjetas|card|cards)/.test(folded) && d.kind === "card"));
     if (due) {
       const days = daysBetween(c.today, due.on);
+      /* REGLA DE 50 DE CALENDARIO (2026-12-03): lo PRESTADO
+       * por mí también trae su fecha en la ventana, pero su
+       * dirección es la contraria — no «cae» una obligación
+       * mía: es el día en que me lo devuelven, y el veredicto
+       * lo dice en su dirección (la deuda asentada del
+       * simulador: el préstamo del hermano se leía como un
+       * pago mío). */
+      if (due.kind === "lent") {
+        return {
+          kind: "answer", family: "calendario",
+          verdict: days < 0
+            ? L(c.lang, `«${due.name}» te lo devolvía el ${fmtFecha(c, due.on)} (hace ${-days} día${days === -1 ? "" : "s"}).`, `"${due.name}" was to pay you back on ${fmtFecha(c, due.on)} (${-days} day${days === -1 ? "" : "s"} ago).`)
+            : days === 0
+              ? L(c.lang, `«${due.name}» te lo devuelve HOY (${fmtFecha(c, due.on)}).`, `"${due.name}" pays you back TODAY (${fmtFecha(c, due.on)}).`)
+              : L(c.lang, `«${due.name}» te lo devuelve el ${fmtFecha(c, due.on)} — en ${days} día${days === 1 ? "" : "s"}.`, `"${due.name}" pays you back on ${fmtFecha(c, due.on)} — in ${days} day${days === 1 ? "" : "s"}.`),
+          pieces: [{ label: due.name, minor: due.amt ?? 0 }],
+          note: null, source: ["cobros.cuotas"], lines: 0,
+        };
+      }
       return {
         kind: "answer", family: "calendario",
         verdict: days < 0
@@ -7773,30 +7826,80 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
   // OLA 18 (batería II): «¿qué día cae el 28?» — el día de la semana de
   // un día del mes a secas, sin cuota nombrada: este mes si aún viene,
   // el próximo si ya pasó.
+  // REGLA DE 50 DE CALENDARIO (2026-12-03): el mes NOMBRADO manda —
+  // «el 30 de noviembre» se resolvía al 30 de ESTE mes ignorando el
+  // nombre, y la forma «qué día de la semana es…» no entraba por la
+  // puerta. Con mes nombrado, la fecha es esa (este año si viene, el
+  // próximo si ya pasó); sin mes, la lectura de la Ola 18 queda.
   {
-    const bare = folded.match(/que dia (cae|es)( el)? (\d{1,2})\b|what day is the (\d{1,2})\b|cae el (\d{1,2})\b/);
-    if (bare) {
-      const day = Number(bare[3] ?? bare[4] ?? bare[5]);
+    const named = folded.match(/(\d{1,2})(?:st|nd|rd|th)?\s+de\s+([a-z]+)/) ?? folded.match(/([a-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?\b/) ?? folded.match(/(\d{1,2})(?:st|nd|rd|th)?\s+of\s+([a-z]+)/);
+    const bare = folded.match(/que dia (cae|es)( el)? (\d{1,2})\b|what day is the (\d{1,2})(?:st|nd|rd|th)?\b|cae el (\d{1,2})\b/);
+    const gateBare = /(que dia( de la semana)? (cae|es)|what day( of the week)? is|cae el \d)/.test(folded);
+    if (gateBare && (named || bare)) {
+      const MES_ALL = [...MES_ES, ...MES_EN];
+      let day = 0, monthIdx = -1;
+      if (named) {
+        const g = [named[1], named[2]];
+        const dFirst = /^\d+$/.test(g[0]);
+        day = Number(dFirst ? g[0] : g[1]);
+        const mWord = dFirst ? g[1] : g[0];
+        monthIdx = MES_ALL.indexOf(mWord) % 12;
+        if (!MES_ALL.includes(mWord)) { day = 0; monthIdx = -1; }
+      }
       const [y, m] = [Number(c.today.slice(0, 4)), Number(c.today.slice(5, 7))];
       const dim2 = (yy: number, mm: number) => new Date(yy, mm, 0).getDate();
-      let ty = y, tm = m;
-      if (day < Number(c.today.slice(8, 10)) || day > dim2(y, m)) { tm = m === 12 ? 1 : m + 1; ty = m === 12 ? y + 1 : y; }
-      const target = `${ty}-${String(tm).padStart(2, "0")}-${String(Math.min(day, dim2(ty, tm))).padStart(2, "0")}`;
-      const wd = new Date(`${target}T12:00:00`).getDay();
-      const names = c.lang === "en" ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] : ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-      const days = daysBetween(c.today, target);
-      return {
-        kind: "answer", family: "calendario",
-        verdict: L(c.lang, `El día ${day} cae ${names[wd]} — el ${fmtFecha(c, target)}, ${days === 0 ? "hoy mismo" : `en ${days} día${days === 1 ? "" : "s"}`}.`, `Day ${day} falls on a ${names[wd]} — ${fmtFecha(c, target)}, ${days === 0 ? "today itself" : `in ${days} day${days === 1 ? "" : "s"}`}.`),
-        pieces: [], note: null, source: ["cobros.cuotas"], lines: 0,
-      };
+      let target = "";
+      if (day > 0 && day <= 31 && monthIdx >= 0) {
+        /* REGLA DE 50 DE CALENDARIO (2026-12-03): el día que
+         * el mes no tiene no se disfraza con el último día
+         * del mes — el 29 de febrero CAE en el próximo año
+         * bisiesto, y la cuenta avanza años hasta que el día
+         * existe (tope de 4 años, el ciclo bisiesto). */
+        for (let ty = y; ty <= y + 4 && !target; ty++) {
+          if (day > dim2(ty, monthIdx + 1)) continue;
+          const cand = `${ty}-${String(monthIdx + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          if (cand >= c.today) target = cand;
+        }
+      } else if (bare && day <= 31) {
+        day = Number(bare[3] ?? bare[4] ?? bare[5]);
+        let ty = y, tm = m;
+        if (day < Number(c.today.slice(8, 10)) || day > dim2(y, m)) { tm = m === 12 ? 1 : m + 1; ty = m === 12 ? y + 1 : y; }
+        target = `${ty}-${String(tm).padStart(2, "0")}-${String(Math.min(day, dim2(ty, tm))).padStart(2, "0")}`;
+      }
+      if (target) {
+        const wd = new Date(`${target}T12:00:00`).getDay();
+        const days = daysBetween(c.today, target);
+        return {
+          kind: "answer", family: "calendario",
+          verdict: L(c.lang, `El día ${day} cae ${wdNames[wd]} — el ${fmtFecha(c, target)}, ${days === 0 ? "hoy mismo" : `en ${days} día${days === 1 ? "" : "s"}`}.`, `Day ${day} falls on a ${wdNames[wd]} — ${fmtFecha(c, target)}, ${days === 0 ? "today itself" : `in ${days} day${days === 1 ? "" : "s"}`}.`),
+          pieces: [], note: null, source: ["cobros.cuotas"], lines: 0,
+        };
+      }
     }
   }
   // ¿EN CUÁNTOS DÍAS VENCE X? — contra la ventana de cuotas.
-  if (/(en cuantos dias|cuantos dias (faltan|quedan)|cuando vence|how many days (until|left)|when is .* due)/.test(folded)) {
-    const due = duesWindow(c.state, 92, c.today).find((d) => foldQ(d.name).split(/\s+/).some((w) => w.length >= 4 && folded.includes(w)));
+  if (/(en cuantos dias|cuantos dias (faltan|quedan|hay)|cuando vence|how many days (until|left|are left|before|are there)|when is .* due)/.test(folded)) {
+    /* REGLA DE 50 DE CALENDARIO (2026-12-03): esta rama no
+     * traía el recurso de CLASE que la rama de la fecha sí
+     * tiene desde el banco de agenda — «the bank loan» no
+     * nombra «Banco» en ningún idioma, y la pregunta caía en
+     * conteo, que contaba el préstamo en vez de sus días. */
+    const due = duesWindow(c.state, 92, c.today).find((d) => foldQ(d.name).split(/\s+/).some((w) => w.length >= 4 && folded.includes(w)))
+      ?? duesWindow(c.state, 92, c.today).find((d) => (/(prestamo|prestamos|loan|loans)/.test(folded) && d.kind === "loan") || (/(tarjeta|tarjetas|card|cards)/.test(folded) && d.kind === "card"));
     if (due) {
       const days = daysBetween(c.today, due.on);
+      if (due.kind === "lent") {
+        return {
+          kind: "answer", family: "calendario",
+          verdict: days < 0
+            ? L(c.lang, `«${due.name}» te lo devolvía hace ${-days} día${days === -1 ? "" : "s"} (el ${fmtFecha(c, due.on)}).`, `"${due.name}" was to pay you back ${-days} day${days === -1 ? "" : "s"} ago (${fmtFecha(c, due.on)}).`)
+            : days === 0
+              ? L(c.lang, `«${due.name}» te lo devuelve HOY (${fmtFecha(c, due.on)}).`, `"${due.name}" pays you back TODAY (${fmtFecha(c, due.on)}).`)
+              : L(c.lang, `A «${due.name}» le faltan ${days} día${days === 1 ? "" : "s"} para devolverte: el ${fmtFecha(c, due.on)}.`, `"${due.name}" has ${days} day${days === 1 ? "" : "s"} to pay you back: ${fmtFecha(c, due.on)}.`),
+          pieces: [{ label: due.name, minor: due.amt ?? 0 }],
+          note: null, source: ["cobros.cuotas"], lines: 0,
+        };
+      }
       return {
         kind: "answer", family: "calendario",
         verdict: days < 0
@@ -7809,15 +7912,22 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
       };
     }
     // ¿Cuántos días faltan para el día N (del mes)?
-    const dayM = folded.match(/para el (dia )?(\d{1,2})\b/);
+    const dayM = folded.match(/para el (dia )?(\d{1,2})\b/) ?? folded.match(/(?:until|for) the (\d{1,2})(?:st|nd|rd|th)?\b/);
     if (dayM) {
-      const day = Number(dayM[2]);
+      const day = Number(dayM[2] ?? dayM[1]);
+      /* REGLA DE 50 DE CALENDARIO (2026-12-03): el día
+       * imposible no se contesta con NaN ni con una fecha
+       * que no existe — fuera de 1..31 no hay ancla, y el
+       * día se acota al largo del mes como en la rama del
+       * día a secas. */
+      if (day >= 1 && day <= 31) {
       const [y, m] = [Number(c.today.slice(0, 4)), Number(c.today.slice(5, 7))];
-      let target = `${y}-${String(m).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+      const dimM = (yy: number, mm: number) => new Date(yy, mm, 0).getDate();
+      let target = `${y}-${String(m).padStart(2, "0")}-${String(Math.min(day, dimM(y, m))).padStart(2, "0")}`;
       if (target <= c.today) {
         const nm = m === 12 ? 1 : m + 1;
         const ny = m === 12 ? y + 1 : y;
-        target = `${ny}-${String(nm).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        target = `${ny}-${String(nm).padStart(2, "0")}-${String(Math.min(day, dimM(ny, nm))).padStart(2, "0")}`;
       }
       const days = daysBetween(c.today, target);
       return {
@@ -7825,6 +7935,72 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
         verdict: L(c.lang, `Para el día ${day} faltan ${days} día${days === 1 ? "" : "s"}: cae el ${fmtFecha(c, target)}.`, `Day ${day} is ${days} day${days === 1 ? "" : "s"} away: it falls on ${fmtFecha(c, target)}.`),
         pieces: [], note: null, source: ["cobros.cuotas"], lines: 0,
       };
+      }
+    }
+    /* REGLA DE 50 DE CALENDARIO (2026-12-03): tres anclas que
+     * la rama no leía — el fin del mes en curso (síntesis la
+     * servía como proyección del cierre), el próximo día de
+     * paga leído del propio ingreso (su día del mes, la
+     * ocurrencia que viene) y la diferencia entre hoy y una
+     * fecha nombrada (precio-tiempo leía el «15» de la fecha
+     * como un precio). */
+    if (/(fin de mes|fin del mes|end of the month)/.test(folded)) {
+      const [yy2, mm2] = [Number(c.today.slice(0, 4)), Number(c.today.slice(5, 7))];
+      const last = new Date(yy2, mm2, 0).getDate();
+      const target = `${yy2}-${String(mm2).padStart(2, "0")}-${String(last).padStart(2, "0")}`;
+      const days = daysBetween(c.today, target);
+      return {
+        kind: "answer", family: "calendario",
+        verdict: days === 0
+          ? L(c.lang, `Hoy es fin de mes: el ${fmtFecha(c, target)}.`, `Today is the end of the month: ${fmtFecha(c, target)}.`)
+          : L(c.lang, `Para fin de mes faltan ${days} día${days === 1 ? "" : "s"}: el ${fmtFecha(c, target)}.`, `The end of the month is ${days} day${days === 1 ? "" : "s"} away: ${fmtFecha(c, target)}.`),
+        pieces: [], note: null, source: ["cobros.cuotas"], lines: 0,
+      };
+    }
+    if (/(me pague|me paguen|me pagan|nomina|payday|get paid|salary (comes|arrives|lands))/.test(folded)) {
+      const inc = allLines(c).filter((l) => l.active && l.kind.startsWith("income")).sort((a, b) => lineDate(b).localeCompare(lineDate(a)))[0];
+      if (inc) {
+        const payDay = Number(lineDate(inc).slice(8, 10));
+        const target = nextDueDayOn(payDay, lineDate(inc) >= c.today ? addDaysIso(c.today, 1) : c.today);
+        const days = daysBetween(c.today, target);
+        return {
+          kind: "answer", family: "calendario",
+          verdict: days === 0
+            ? L(c.lang, `Te pagan HOY (${fmtFecha(c, target)}).`, `You get paid TODAY (${fmtFecha(c, target)}).`)
+            : L(c.lang, `Te pagan el ${fmtFecha(c, target)} — en ${days} día${days === 1 ? "" : "s"}.`, `You get paid on ${fmtFecha(c, target)} — in ${days} day${days === 1 ? "" : "s"}.`),
+          pieces: [{ label: inc.concept, minor: view(c, inc) }],
+          note: null, source: ["libros.lineas"], lines: 1,
+        };
+      }
+    }
+    if (/(cuantos dias hay entre|cuantos dias entre|how many days (are there )?between|how many days from today)/.test(folded)) {
+      const nm2 = folded.match(/(\d{1,2})(?:st|nd|rd|th)?\s+de\s+([a-z]+)/) ?? folded.match(/([a-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?\b/) ?? folded.match(/(\d{1,2})(?:st|nd|rd|th)?\s+of\s+([a-z]+)/);
+      const MES_ALL2 = [...MES_ES, ...MES_EN];
+      let target = "";
+      if (nm2) {
+        const dFirst = /^\d+$/.test(nm2[1]);
+        const dN = Number(dFirst ? nm2[1] : nm2[2]);
+        const mW = dFirst ? nm2[2] : nm2[1];
+        if (MES_ALL2.includes(mW) && dN >= 1 && dN <= 31) {
+          const mi2 = MES_ALL2.indexOf(mW) % 12;
+          const yy3 = Number(c.today.slice(0, 4));
+          /* El día que el mes no tiene no se disfraza:
+           * se avanza el año hasta que existe (bisiesto). */
+          for (let ty = yy3; ty <= yy3 + 4 && !target; ty++) {
+            if (dN > new Date(ty, mi2 + 1, 0).getDate()) continue;
+            const cand = `${ty}-${String(mi2 + 1).padStart(2, "0")}-${String(dN).padStart(2, "0")}`;
+            if (cand >= c.today) target = cand;
+          }
+        }
+      }
+      if (target) {
+        const days = daysBetween(c.today, target);
+        return {
+          kind: "answer", family: "calendario",
+          verdict: L(c.lang, `Entre hoy y el ${fmtFecha(c, target)} hay ${days} día${days === 1 ? "" : "s"}.`, `Between today and ${fmtFecha(c, target)} there are ${days} day${days === 1 ? "" : "s"}.`),
+          pieces: [], note: null, source: ["cobros.cuotas"], lines: 0,
+        };
+      }
     }
     return null;
   }
@@ -13651,6 +13827,14 @@ function precioTiempoAnswer(c: Ctx, folded: string, raw: string): BankResult | n
    * presta. El tercero en parentesco saca la frase de la
    * familia, como en las medidas y en el relato. */
   if (/\b(mi|su) (hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b|my (brother|sister|husband|wife|son|daughter|partner|father|mother)('s)?\b/.test(folded)) return null;
+  /* REGLA DE 50 DE CALENDARIO (2026-12-03): el marco de
+   * CUENTA DE DÍAS DEL CALENDARIO nunca es un precio —
+   * «¿cuántos días faltan para el día 32?» salía de
+   * calendario por su día imposible y esta familia vestía
+   * el «32» como un costo de $32.00. La cesión es del
+   * marco (faltan/hay/hasta), no de la palabra: los días
+   * DE TRABAJO que esta familia mide siguen suyos. */
+  if (/(cuantos dias (faltan|quedan|hay|son)|how many days (until|left|are left|before|are there))/.test(folded) && !/(de trabajo|cuesta|cuestan|of work|does it cost)/.test(folded)) return null;
   const inc = avgMonthlyWhere(c, (l) => l.kind.startsWith("income"));
   if (inc.avg <= 0) return null;
   const daily = Math.round(inc.avg / 30);
@@ -18688,7 +18872,13 @@ function answerSingle(
   // asiento propio (0--b) vive justo debajo. Con la forma de
   // la medida a la vista, la costura cede y la cascada sigue;
   // la llegada del saldo no pierde nada: su forma no es esta.
-  if (parseQuestion(rawR, parseCtx)?.intent === "reach" && !respaldoTimeShape(folded)) {
+  if (parseQuestion(rawR, parseCtx)?.intent === "reach" && !respaldoTimeShape(folded) && !/(how many days|cuantos dias|en cuantos dias)/.test(folded)) {
+    /* CALENDARIO (Regla de 50, 2026-12-03): la cuenta de días
+     * hasta la paga («how many days until I get paid?») se leía
+     * como una llegada (reach) y la costura la cerraba en
+     * silencio antes de la cascada, cuando su forma es la
+     * aritmética del calendario. Con el marco de días a la
+     * vista, la costura cede como cedió con el respaldo. */
     /* PROYECCIÓN (Regla de 50, 2026-12-03): LA LLEGADA A LA META
      * AL RITMO NO ES LA CAMINATA DEL SALDO — «when do I reach
      * $1,000 if I keep this up?» trae cifra-meta y ritmo y ninguna
@@ -18870,7 +19060,7 @@ function answerSingle(
   // «need to save» (meta) y «split» (reparto). Cada familia se
   // sigue juzgando a sí misma ahí dentro: la puerta ancha no roba,
   // porque quien no es de la casa devuelve null y la cascada sigue.
-  if (/\bsi\b|what if|if i|divid|repart|parti|parten|partes|la parte de|recibe|reciben|cada quien|a cuanto salimos|a cuanto quedamos|cuanto salimos|cuanto quedamos|cuanto pone cada|cuanto x cabeza|cuanto por cabeza|sumame|sumamelo|suma lo que|pusimos|dieron|pusieron|por ciento|porcentaje|percent|%|cuanto es|cuanto son|cuanto seria|convert|conviert|how much is|how many months|runway|what day|what date|split|need to save|cuantos dias|en cuantos|que dia|que fecha|a la semana|al mes|dejo|dejara|colchon|respaldo|cuantos meses|cuanto.*ahorrar|tardaria|juntar|a como esta|a cuanto esta|tipo de cambio|cual es la tasa|me entraron|me depositaron|eramos|la cuenta fue|cuanto.{0,12}toca|aguanto|sin ingresos|sin trabajo|pierdo mi|me despiden|how long|without income|lose my job|no me entra|no entra|me bajan|bajan el sueldo|salary (is )?(drops|drop|cut|reduced|lowered)|pay cut|doesn|come in|no vendo|vendo|how much|how many|\bplus\b|\+|\bmas\b|\btengo\b[^?]{0,50}\b(gasto|gastaria|gastara|gastare|compr|pago|pague|spend|spent)\b|\btuviera\b|\btuviese\b|\b\d+\s+(por|x|entre|menos|times|minus)\s+\d+\b|\b(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(por|entre|times|minus)\s+(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|what is|what's|what s\b|\b(half|double|triple|third|quarter|quarters)\s+of\b|divided by|square root|raiz cuadrada|cuadrado|squared|promedio de|average of|\d\s*[-×÷*/]\s*\d|hubiera|hubiese|habria|would|without|hadn|sin (el|la|los|las|mi) |sin gastar|dejar de gastar|dejando de gastar/.test(folded)) {
+  if (/\bsi\b|what if|if i|divid|repart|parti|parten|partes|la parte de|recibe|reciben|cada quien|a cuanto salimos|a cuanto quedamos|cuanto salimos|cuanto quedamos|cuanto pone cada|cuanto x cabeza|cuanto por cabeza|sumame|sumamelo|suma lo que|pusimos|dieron|pusieron|por ciento|porcentaje|percent|%|cuanto es|cuanto son|cuanto seria|convert|conviert|how much is|how many months|runway|what day|what date|split|need to save|cuantos dias|en cuantos|que dia|que fecha|a la semana|al mes|dejo|dejara|colchon|respaldo|cuantos meses|cuanto.*ahorrar|tardaria|juntar|a como esta|a cuanto esta|tipo de cambio|cual es la tasa|when is|when do|when does|what day|how many days|me entraron|me depositaron|eramos|la cuenta fue|cuanto.{0,12}toca|aguanto|sin ingresos|sin trabajo|pierdo mi|me despiden|how long|without income|lose my job|no me entra|no entra|me bajan|bajan el sueldo|salary (is )?(drops|drop|cut|reduced|lowered)|pay cut|doesn|come in|no vendo|vendo|how much|how many|\bplus\b|\+|\bmas\b|\btengo\b[^?]{0,50}\b(gasto|gastaria|gastara|gastare|compr|pago|pague|spend|spent)\b|\btuviera\b|\btuviese\b|\b\d+\s+(por|x|entre|menos|times|minus)\s+\d+\b|\b(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(por|entre|times|minus)\s+(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|what is|what's|what s\b|\b(half|double|triple|third|quarter|quarters)\s+of\b|divided by|square root|raiz cuadrada|cuadrado|squared|promedio de|average of|\d\s*[-×÷*/]\s*\d|hubiera|hubiese|habria|would|without|hadn|sin (el|la|los|las|mi) |sin gastar|dejar de gastar|dejando de gastar/.test(folded)) {
     const h = hipoteticoAnswer(c, folded, rawR, pin?.accountId);
     if (h) return h;
     // OLA 43: la sensibilidad del INGRESO — el hipotético solo
