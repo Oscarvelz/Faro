@@ -5385,3 +5385,8 @@ Fuente 1544f9ae · cola main b9c3b48f.
 
 - Banco de ingreso: 35 de 35 (16 responde, 10 vecinas, 9 abstenciones). Regresión acumulada: 1.995 de 1.995 en 57 bancos. Suite completa: 4.815 de 4.815. Cercas tras el build: 110 de 110.
 - La lista de marcas del hábito no traía la palabra de la propia familia: «¿cuál es mi ingreso habitual?» callaba entera. La marca «habitual» entra, y «en promedio» también («¿cuánto gano en promedio?» caía en el mes en curso); la puerta sigue exigiendo el verbo del ingreso, así que el promedio del gasto queda intacto en su casa.
+## 1.3.604 — 2026-12-04 · LA VIGILANCIA DEL LIBRO: SU CANÓNICA INGLESA YA ENTRA (familia deriva del programa de cobertura; Novedades grande)
+
+- Banco de deriva: 35 de 35 (16 responde, 9 vecinas, 10 abstenciones). Regresión acumulada: 2.030 de 2.030 en 58 bancos. Suite completa: 4.815 de 4.815. Cercas tras el build: 110 de 110.
+- La reparación del texto convierte «changed» en «change», así que la canónica inglesa «what changed?» era letra muerta en la puerta y callaba entera. Su forma reparada entra junto a la original y la pregunta recibe los avisos medidos.
+- El libro de la pasada se construyó con dos avisos medidos: el salto de la categoría de alimentos ($320 contra su base de $200) y la ausencia de la cuota del Gimnasio (78 días contra su paso de 31).
