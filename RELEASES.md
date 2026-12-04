@@ -5381,3 +5381,7 @@ Fuente 1544f9ae · cola main b9c3b48f.
 
 - Banco de figurada: 35 de 35 (16 responde, 8 vecinas, 11 abstenciones). Regresión acumulada: 1.960 de 1.960 en 56 bancos. Suite completa: 4.815 de 4.815 (una cerca de texto, captura454, se enmendó al texto nuevo de los marcos y reverificó verde en aislamiento). Cercas tras el build: 110 de 110.
 - Los marcos de la puerta de la figura nacieron partidos por idioma: el poco oía «dime si» pero no «tell me if», y el mucho oía «do i have» pero no «am i» — «am I flush?», «am I loaded?» y «tell me if I'm broke» callaban enteros. Los dos marcos quedan bilingües; el juicio no cambia (la queda contra los pagos que vienen, con la vara declarada).
+## 1.3.603 — 2026-12-04 · EL INGRESO HABITUAL, CON SU PROPIA PALABRA EN LA PUERTA (familia ingreso del programa de cobertura; Novedades grande)
+
+- Banco de ingreso: 35 de 35 (16 responde, 10 vecinas, 9 abstenciones). Regresión acumulada: 1.995 de 1.995 en 57 bancos. Suite completa: 4.815 de 4.815. Cercas tras el build: 110 de 110.
+- La lista de marcas del hábito no traía la palabra de la propia familia: «¿cuál es mi ingreso habitual?» callaba entera. La marca «habitual» entra, y «en promedio» también («¿cuánto gano en promedio?» caía en el mes en curso); la puerta sigue exigiendo el verbo del ingreso, así que el promedio del gasto queda intacto en su casa.
