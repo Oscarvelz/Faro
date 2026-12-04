@@ -5220,3 +5220,9 @@ Fuente 1544f9ae · cola main b9c3b48f.
 - La pregunta por el mes suave ya nombra el mes suave (antes servía el más fuerte); la media a secas va a promedio y promedio ya oye «media»; las palabras de pregunta en inglés ya no se leen como ciudadanos ausentes (STRAY_STOP ganó which/what/when/where/who/whom/whose/why/how); la pregunta por el mes de entrada y el gasto de la gente ya no reciben mis meses de gasto (cesión de ingreso y vetos de sujeto en la cabeza).
 - Deudas asentadas en el acta: el veredicto de comparar sobre el mes de entrada en un libro sin ingresos (inventa una entrada negativa) y la respuesta de síntesis al gasto futuro del propio Asesor.
 - Fuente 99a1419b; cola principal d7c90654; vivo verificado: sw faro-1.3.580, precache 28 de 28 md5, árbol contra dist sin diferencias.
+
+## 1.3.581 — Las flechitas, en una sola línea (2026-12-03)
+- Orden de Oscar con su captura: la flechita que baja al fondo se DESPLAZA a la izquierda de la que sube — el mismo botón, otro sitio: misma línea horizontal, mismo bottom, 39 px a la izquierda (31 del botón + 8 de aire). La caja de la burbuja flotante ahora cubre la pareja entera (70 px de ancho) para que ninguna de las dos quede debajo de ella.
+- La cerca 374-4 se enmendó con su razón escrita: la aritmética de la burbuja ya no mide 31 porque la pareja ocupa 70 en su línea.
+- Verificado: suite 4.815 de 4.815, cercas post-build 104 de 104, tipos en su base de 3; banco con la geometría medida (las dos a la misma altura, encendidas) y la foto leída.
+- Fuente 1603e895; cola principal 3bfd1a2a; vivo verificado: sw faro-1.3.581, precache 28 de 28 md5, árbol contra dist sin diferencias.
