@@ -3934,7 +3934,15 @@ const STRAY_STOP = new Set(["mes", "ano", "semana", "dia", "dias", "total", "eso
    * y el inglés ninguna, así que «in which month…» nombraba
    * «which» como un ciudadano ausente. Una palabra de
    * pregunta tras una preposición nunca es un filtro. */
-  "which", "what", "when", "where", "who", "whom", "whose", "why", "how"]);
+  "which", "what", "when", "where", "who", "whom", "whose", "why", "how",
+  /* REGLA DE 50 DE CONVERSOR (2026-12-03): las palabras de
+   * MONEDA tampoco son ciudadanos — «¿cuánto gasté en
+   * dólares el mes pasado?» nombraba «dolares» como un
+   * ciudadano ausente y declaraba el libro vacío de él,
+   * cuando la moneda es la UNIDAD de las líneas, no una
+   * cosa anotada: con la palabra parada, la suma del mes
+   * se sirve entera. */
+  "dolares", "dollar", "dollars", "cordobas", "pesos", "euros", "euro", "moneda", "monedas", "currency", "centavos", "cents"]);
 
 /** OLA 12 — LA HONESTIDAD DEL FILTRO: la palabra que la pregunta pone
  * en forma de filtro («en comida», «de juguetes») y que no casa con
@@ -7598,6 +7606,10 @@ function guestNoRateResult(state: LedgerState, lang: Lang, code: string): Extrac
       ? L(lang, `Para convertir con ${guestName(lang, code)} necesito su tasa en tu Mesa de cambio, y no la tengo: tu moneda invitada es ${configured}${state.settings.guestRate ? ` (1 USD = ${state.settings.guestRate.per})` : ""}. No invento tasas — fíjala en la Mesa y te convierto al instante.`, `To convert with ${guestName(lang, code)} I need its rate at your Exchange desk, and I don't have it: your guest currency is ${configured}${state.settings.guestRate ? ` (1 USD = ${state.settings.guestRate.per})` : ""}. I don't invent rates — set it at the desk and I'll convert instantly.`)
       : L(lang, `Para convertir con ${guestName(lang, code)} necesito su tasa, y tu libro no tiene moneda invitada configurada en la Mesa de cambio. No invento tasas — configúrala y te convierto al instante.`, `To convert with ${guestName(lang, code)} I need its rate, and your book has no guest currency set at the Exchange desk. I don't invent rates — set one and I'll convert instantly.`),
     pieces: [], note: null, source: ["cambio.mesa"], lines: 0,
+    /* REGLA DE 50 DE CONVERSOR (2026-12-03): el veredicto manda
+     * a fijar la tasa en la Mesa — sin la puerta, el texto sería
+     * una promesa sin puerta en la misma superficie. */
+    actions: [{ id: "goto", label: L(lang, "Ir a la Mesa de cambio", "Go to the Exchange desk"), target: "cambio.mesa" }],
   };
 }
 
@@ -7609,7 +7621,19 @@ function conversorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   // la guardan igual que a la preguntada. La costura de la moneda
   // invitada de canon (444) queda como estaba.
   if (!/(cuanto (es|son|seria|vale)|convertir|convierte|a cuanto|en (dolares|cordobas|pesos)|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|how much is|convert)/.test(folded) && !guestIn(folded)) return null;
-  const amounts = amountsIn(raw, c.display);
+  let amounts = amountsIn(raw, c.display);
+  /* REGLA DE 50 DE CONVERSOR (2026-12-03): el artículo con
+   * su moneda SÍ es un monto en el marco de conversión —
+   * «¿cuánto es un dólar en córdobas?» callaba porque el
+   * lector de montos no certifica el «un» suelto (la lección
+   * del artículo de precio-tiempo, al revés: allí el «un»
+   * sin moneda era el artículo; aquí la moneda va pegada y
+   * solo puede ser $1 / C$1). Solo las dos monedas de la
+   * casa: el artículo de una invitada sigue en silencio. */
+  if (amounts.length !== 1) {
+    const art = /\b(un|una|one)\s+(dolares|dolar|dollars|dollar|cordobas)\b/.test(folded) ? folded.match(/\b(un|una|one)\s+(dolares|dolar|dollars|dollar|cordobas)\b/) : null;
+    if (art) amounts = [{ minor: 100, currency: /cordobas/.test(art[2]) ? "NIO" : "USD", label: "" } as (typeof amounts)[number]];
+  }
   // OLA 9 (CAZA-TRAMPAS clase 2): el conversor solo convierte cuando
   // convertir es LA operación de la pregunta — exactamente un monto y
   // ninguna operación competidora. «¿El 20% de 1500 dólares en
@@ -7617,7 +7641,7 @@ function conversorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   // ¿total?» trataba los NIO como USD. Con competencia, calla y la
   // operación verdadera (o el silencio honesto) toma la palabra.
   if (amounts.length !== 1) return null;
-  if (/%|por ciento|porcentaje|percent|\btotal\b|suma|suman|envio|enviar|divid|repart|\bmitad\b|\bdoble\b|\btriple\b/.test(folded)) return null;
+  if (/%|por ciento|porcentaje|percent|\btotal\b|suma|suman|envio|enviar|shipping|shipment|divid|repart|\bmitad\b|\bdoble\b|\btriple\b/.test(folded)) return null;
   const a = amounts[0];
   /* LA INVITADA ENTRA A LA CONVERSIÓN (puerto de la Rama Agente,
    * 2026-11-24): la pared vieja («esa moneda no la proceso») cae. Si
@@ -13785,7 +13809,27 @@ function reglaAnswer(c: Ctx, folded: string): BankResult | null {
 /* LA TASA A SECAS — «¿a cómo está el cambio?»: la tasa del libro, sin
  * monto que convertir. */
 function tasaAnswer(c: Ctx, folded: string): BankResult | null {
-  if (!/(a (como|cuanto) esta (el cambio|el dolar|la tasa)|tipo de cambio|cual es la tasa|exchange rate|what.?s the (exchange )?rate|how much is the (dollar|dolar)|what.?s the (dollar|dolar))/.test(folded)) return null;
+  /* REGLA DE 50 DE CONVERSOR (2026-12-03): la tasa de la
+   * INVITADA configurada también se pregunta a secas —
+   * «¿a cuánto está el euro?» caía en la rama de euros de
+   * deudas, que declaraba falsa la falta de tasa. Con
+   * invitada y tasa en la Mesa, la respuesta es su tasa
+   * con su fecha y su fuente; sin tasa, la honestidad de
+   * la invitada sin tasa. */
+  const gmT = guestMatch(folded);
+  if (gmT && /(a (como|cuanto) esta|a cuanto|cuanto esta|what is the \w+ at|what.?s the \w+ at|exchange rate)/.test(folded) && !/(cuanto (es|son) \d|how much is \d)/.test(folded)) {
+    const g = c.state.settings.guestRate;
+    if (c.state.settings.guestCur === gmT.code && g) {
+      return {
+        kind: "answer", family: "conversor",
+        verdict: L(c.lang, `En tu Mesa de cambio, ${guestName(c.lang, gmT.code)} está a ${g.per} por dólar${g.asOf ? ` — tasa del ${g.asOf}${g.source ? `, ${g.source}` : ""}` : ""}.`, `At your Exchange desk, ${guestName(c.lang, gmT.code)} is at ${g.per} per dollar${g.asOf ? ` — rate as of ${g.asOf}${g.source ? `, ${g.source}` : ""}` : ""}.`),
+        pieces: [], note: null, source: ["cambio.mesa"], lines: 0,
+        actions: reportDoor(c, "cambio.mesa", "Ir a la Mesa de cambio", "Go to the Exchange desk"),
+      };
+    }
+    return guestNoRateResult(c.state, c.lang, gmT.code);
+  }
+  if (!/(a (como|cuanto) esta (el cambio|el dolar|la tasa)|tipo de cambio|cual es la tasa|exchange rate|what.?s the (exchange )?rate|how much is the (dollar|dolar)|what.?s the (dollar|dolar)|what is the (dollar|dolar) at)/.test(folded)) return null;
   const perUsd = c.rateE4 / 10000;
   return {
     kind: "answer", family: "conversor",
@@ -13980,8 +14024,17 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
   /* POD 3 · DESCONFIANZA 3 (2026-11-29): el total de deudas «en
    * euros» callaba — el libro convierte solo con la tasa que trae
    * anotada (córdobas), y de euros no guarda ninguna. Se declara
-   * la falta de tasa y se da la cifra en la moneda del libro. */
-  if (/\b(euros?|eur)\b/.test(folded)) {
+   * la falta de tasa y se da la cifra en la moneda del libro.
+   * REGLA DE 50 DE CONVERSOR (2026-12-03): la premisa envejeció
+   * — desde la 1.3.344 la Mesa guarda la tasa de la invitada, y
+   * con un euro configurado CON tasa la afirmación «no trae una
+   * tasa de euros anotada» es FALSA; y la rama disparaba con la
+   * sola palabra «euros», robando hasta la pregunta por la tasa
+   * del euro («¿a cuánto está el euro?»), que no es de deudas.
+   * La rama ahora exige su forma (una palabra de deuda) y su
+   * premisa (que de verdad no haya tasa de euros en la Mesa). */
+  if (/\b(euros?|eur)\b/.test(folded) && /(debo|debes|debe|debemos|deuda|deudas|owe|owes|owed|debt|debts)/.test(folded)
+    && !(c.state.settings.guestCur === "EUR" && c.state.settings.guestRate)) {
     const nbE = netBalance(c.state, c.today);
     return {
       kind: "answer", family: "deudas",
@@ -18817,7 +18870,7 @@ function answerSingle(
   // «need to save» (meta) y «split» (reparto). Cada familia se
   // sigue juzgando a sí misma ahí dentro: la puerta ancha no roba,
   // porque quien no es de la casa devuelve null y la cascada sigue.
-  if (/\bsi\b|what if|if i|divid|repart|parti|parten|partes|la parte de|recibe|reciben|cada quien|a cuanto salimos|a cuanto quedamos|cuanto salimos|cuanto quedamos|cuanto pone cada|cuanto x cabeza|cuanto por cabeza|sumame|sumamelo|suma lo que|pusimos|dieron|pusieron|por ciento|porcentaje|percent|%|cuanto es|cuanto son|cuanto seria|convert|conviert|how much is|how many months|runway|what day|what date|split|need to save|cuantos dias|en cuantos|que dia|que fecha|a la semana|al mes|dejo|dejara|colchon|respaldo|cuantos meses|cuanto.*ahorrar|tardaria|juntar|a como esta|tipo de cambio|me entraron|me depositaron|eramos|la cuenta fue|cuanto.{0,12}toca|aguanto|sin ingresos|sin trabajo|pierdo mi|me despiden|how long|without income|lose my job|no me entra|no entra|me bajan|bajan el sueldo|salary (is )?(drops|drop|cut|reduced|lowered)|pay cut|doesn|come in|no vendo|vendo|how much|how many|\bplus\b|\+|\bmas\b|\btengo\b[^?]{0,50}\b(gasto|gastaria|gastara|gastare|compr|pago|pague|spend|spent)\b|\btuviera\b|\btuviese\b|\b\d+\s+(por|x|entre|menos|times|minus)\s+\d+\b|\b(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(por|entre|times|minus)\s+(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|what is|what's|what s\b|\b(half|double|triple|third|quarter|quarters)\s+of\b|divided by|square root|raiz cuadrada|cuadrado|squared|promedio de|average of|\d\s*[-×÷*/]\s*\d|hubiera|hubiese|habria|would|without|hadn|sin (el|la|los|las|mi) |sin gastar|dejar de gastar|dejando de gastar/.test(folded)) {
+  if (/\bsi\b|what if|if i|divid|repart|parti|parten|partes|la parte de|recibe|reciben|cada quien|a cuanto salimos|a cuanto quedamos|cuanto salimos|cuanto quedamos|cuanto pone cada|cuanto x cabeza|cuanto por cabeza|sumame|sumamelo|suma lo que|pusimos|dieron|pusieron|por ciento|porcentaje|percent|%|cuanto es|cuanto son|cuanto seria|convert|conviert|how much is|how many months|runway|what day|what date|split|need to save|cuantos dias|en cuantos|que dia|que fecha|a la semana|al mes|dejo|dejara|colchon|respaldo|cuantos meses|cuanto.*ahorrar|tardaria|juntar|a como esta|a cuanto esta|tipo de cambio|cual es la tasa|me entraron|me depositaron|eramos|la cuenta fue|cuanto.{0,12}toca|aguanto|sin ingresos|sin trabajo|pierdo mi|me despiden|how long|without income|lose my job|no me entra|no entra|me bajan|bajan el sueldo|salary (is )?(drops|drop|cut|reduced|lowered)|pay cut|doesn|come in|no vendo|vendo|how much|how many|\bplus\b|\+|\bmas\b|\btengo\b[^?]{0,50}\b(gasto|gastaria|gastara|gastare|compr|pago|pague|spend|spent)\b|\btuviera\b|\btuviese\b|\b\d+\s+(por|x|entre|menos|times|minus)\s+\d+\b|\b(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(por|entre|times|minus)\s+(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|what is|what's|what s\b|\b(half|double|triple|third|quarter|quarters)\s+of\b|divided by|square root|raiz cuadrada|cuadrado|squared|promedio de|average of|\d\s*[-×÷*/]\s*\d|hubiera|hubiese|habria|would|without|hadn|sin (el|la|los|las|mi) |sin gastar|dejar de gastar|dejando de gastar/.test(folded)) {
     const h = hipoteticoAnswer(c, folded, rawR, pin?.accountId);
     if (h) return h;
     // OLA 43: la sensibilidad del INGRESO — el hipotético solo

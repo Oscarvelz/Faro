@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.583",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "El conversor convierte lo que le pides, y solo eso", en: "The converter converts what you ask, and only that" },
+    points: {
+      es: [
+        "«¿Cuánto es 100 dólares en euros?» ya no se invierte: convierte en el sentido que pediste. Y con dos monedas invitadas nombradas, la segunda es el destino, no un adorno que se ignora.",
+        "La tasa de tu moneda invitada se pregunta a secas — «¿a cuánto está el euro?» — y se contesta con su fecha y su fuente. Sin tasa anotada, la respuesta lo dice y te lleva a la Mesa de cambio, sin inventar ninguna.",
+        "Lo que no es conversión ya no se convierte: la mitad de un monto va a la calculadora, tu gasto «en dólares» del mes pasado va a tu historia, y la moneda dejó de declararse un nombre ausente en tu libro.",
+      ],
+      en: [
+        "How much is 100 dollars in euros? no longer comes out inverted: it converts in the direction you asked. And with two guest currencies named, the second one is the target, not a decoration that gets ignored.",
+        "Your guest currency's rate can be asked plainly — what is the euro at? — and is answered with its date and its source. With no rate recorded, the answer says so and takes you to the Exchange desk, inventing none.",
+        "What isn't a conversion no longer gets converted: half of an amount goes to the calculator, your spending in dollars last month goes to your history, and a currency is no longer declared a missing name in your book.",
+      ],
+    },
+  },
+  {
     version: "1.3.582",
     date: "2026-12-03",
     level: "grande",
