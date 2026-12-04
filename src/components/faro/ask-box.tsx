@@ -93,6 +93,7 @@ import { findTopic } from "@/lib/manual/topics";
 import { Hint } from "./hint";
 import { descargarOido, guardarCorreccion, oidoDisponible, oidoInstalado, oidoNuevoDisponible, oir } from "@/lib/faro/oido/cliente";
 import { familiaDelBanco } from "@/lib/faro/oido/mapa";
+import { acuseSolo, sinMuletillas } from "@/lib/faro/acuse";
 import type { BankFamily } from "@/lib/faro/questionbank";
 import { importToast } from "./bank-dock";
 import { useFaro } from "./provider";
@@ -282,7 +283,8 @@ export function AskBox() {
 
   function oirPregunta(clean: string) {
     const turno = oidoTurno.current;
-    void oir(clean).then((fams) => {
+    if (acuseSolo(clean)) return;
+    void oir(sinMuletillas(clean)).then((fams) => {
       if (turno !== oidoTurno.current) return;
       const cands: OidoCand[] = [];
       for (const f of fams.slice(0, 6)) {
@@ -512,6 +514,19 @@ export function AskBox() {
     // búsqueda (y, en general, como orden: «¿puedes cambiar el modo
     // a ritmo?» también llega por aquí). El banco tuvo su turno
     // primero; nada se le roba.
+    // 1.3.609 · EL ACUSE SIN ACCIÓN: «ok», «gracias», «chale» a solas
+    // no son preguntas. Si el banco no los contestó, no van al oído ni
+    // a las órdenes: un acuse breve y el hilo queda intacto.
+    if (!pin && r.kind === "unknown") {
+      const ac = acuseSolo(clean);
+      if (ac) {
+        setResult(null);
+        setText("");
+        if (ac === "gracias") importToast({ text: L("Con gusto.", "You're welcome.") });
+        else if (ac === "frustracion") importToast({ text: L("Aquí sigo, cuando quieras lo revisamos.", "I'm here whenever you want to go over it.") });
+        return;
+      }
+    }
     if (!pin && r.kind === "unknown" && has("advisor.orden")) {
       const orr = parseOrden(session.ledger, key, lang, names, clean, todayLocal());
       if (orr.kind !== "unknown") {
