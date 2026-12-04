@@ -5395,3 +5395,8 @@ Fuente 1544f9ae · cola main b9c3b48f.
 - Banco de presupuesto: 35 de 35 (16 responde, 10 vecinas, 9 abstenciones). Regresión acumulada: 2.065 de 2.065 en 59 bancos. Suite completa: 4.815 de 4.815. Cercas tras el build: 110 de 110.
 - La puerta no oía «cap»: «what is my cap on food?» caía en identidad y «did I go over my home cap?» callaba. La palabra entra con su borde («capacidad» no abre la puerta) y las dos preguntas reciben la cuenta completa contra el tope fijado.
 - Asiento entre pasadas: la definición «¿qué es un presupuesto?» sigue siendo de esta familia, como la falló la pasada de identidad; una cesión probada en esta pasada se revirtió el mismo día.
+## 1.3.606 — 2026-12-04 · LO QUE FALTA EN TU LIBRO: SU FORMA INGLESA YA ENTRA (familia ausencia del programa de cobertura, la segunda adjudicación; Novedades grande)
+
+- Banco de ausencia: 35 de 35 (16 responde, 10 vecinas, 9 abstenciones). Regresión acumulada: 2.100 de 2.100 en 60 bancos. Suite completa: 4.815 de 4.815. Cercas tras el build: 110 de 110.
+- La puerta no oía «what am I missing?», la forma con el sujeto en medio: entra tal cual y la ausencia se dice igual, juzgada contra el ritmo del propio libro.
+- La otra adjudicación, remesas-periodo, quedó fallada como medida dentro de la pasada de remesas, con su acta y sin cambio de motor.
