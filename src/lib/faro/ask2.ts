@@ -5789,7 +5789,20 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
 /* FUTURO — proyección con el supuesto dicho.                         */
 /* ------------------------------------------------------------------ */
 function futuroAnswer(c: Ctx, folded: string): BankResult | null {
-  if (/termino de pagar|libre de deudas|debt[- ]?free|cuando.*pagar.*deuda|salir de deudas|salgo de deudas|plan para salir|get out of debt|payoff plan/.test(folded)) {
+  // REGLA DE 50 DE FUTURO: el plan es del que pregunta. Si la
+  // frase nombra a un pariente como sujeto («cuándo terminará
+  // de pagar mi hermano», «when will my brother be debt-free»),
+  // la familia calla: contestar con el plan propio sería una
+  // respuesta segura de sí sobre la deuda de otro.
+  if (/(mi hermano|mi hermana|mi mama|mi papa|mi esposo|mi esposa|mi hijo|mi hija|my brother|my sister|my mother|my father|my husband|my wife|my son|my daughter)/.test(folded)) return null;
+  // REGLA DE 50 DE FUTURO: la pregunta por el MONTO que falta
+  // no es la pregunta por la FECHA: «¿cuánto me falta para
+  // salir de deudas?» y «how much do I still need to get out
+  // of debt?» recibían el veredicto de la fecha sin la cifra
+  // pedida ($1,300 en el libro de la pasada). La familia cede
+  // la forma de la falta: su casa juzga el monto.
+  if (/(cuanto me falta|cuanto falta|how much (do i|is) (still|left)|how much more)/.test(folded)) return null;
+  if (/termino de pagar|libre de deudas|debt[- ]?free|cuando.*pagar.*deuda|salir de deudas|salgo de deudas|plan para salir|get out of debt|payoff plan|when will i (finish paying|pay off)|finish paying off|pay off all|paying off the|acabo de pagar|cuando (acabo|termino) de pagar|en cuanto tiempo (salgo|termino|acabo)|how long (until|till)|cuanto interes (pagar|voy a pagar)|how much interest will i pay/.test(folded)) {
     const plan = payoffPlan(c.state, c.today);
     if (!plan.chosen || !plan.debts.length) {
       return {
@@ -8303,7 +8316,17 @@ function prioridadesAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
    * no es una línea: es saldo × tasa, y el libro trae los dos. */
   const interesVoice = /(interes|interest)/.test(folded)
     && /(cuanto (pago|es lo que pago|me sale|cuesta|hay)|cuanto de interes|how much (do i pay|interest|is my interest))/.test(folded)
-    && !/(pasado|pague|pagado|last month|el mes pasado)/.test(folded);
+    && !/(pasado|pague|pagado|last month|el mes pasado)/.test(folded)
+    // REGLA DE 50 DE FUTURO: el interés TOTAL del camino, en
+    // futuro («how much interest will I pay»), es la cifra del
+    // plan y la firma futuro; esta voz es el interés del mes.
+    && !/(will i pay|voy a pagar)/.test(folded)
+    // REGLA DE 50 DE FUTURO: el interés que el dinero GANA
+    // («how much interest will my money earn», «¿cuánto
+    // interés ganará mi dinero?») no es el interés de las
+    // deudas: esta voz contestaba sobre las tasas de las
+    // deudas a una pregunta sobre el rendimiento del guardado.
+    && !/(earn|ganara|ganaria|rinde|rendimiento|yield)/.test(folded);
   if (interesVoice) {
     if (!debts.length) return { kind: "answer", family: "deudas", verdict: L(c.lang, "No tienes deudas anotadas: sin saldos ni tasas, no hay interés que sumar.", "You have no recorded debts: with no balances or rates, there's no interest to add up."), pieces: [], note: null, source: src, lines: 0 };
     const withInt = debts.filter((d) => d.monthlyInterest > 0);
@@ -11258,6 +11281,14 @@ function antiguedadAnswer(c: Ctx, folded: string): BankResult | null {
    * nivel, no por la edad de una deuda — la firma del cambio
    * cede la frase a la deriva. */
   if (/(se quedo|quedo arriba|quedo asi|empezo a (subir|bajar)|fue para arriba|se (me )?fue para arriba)/.test(folded)) return null;
+  // REGLA DE 50 DE FUTURO: la salida de la deuda no es su edad.
+  // «¿En cuánto tiempo salgo de deudas?» y «how long until I'm
+  // debt-free?» son la proyección del plan (futuro), y la puerta
+  // de la antigüedad las tomaba por su «cuánto tiempo / how
+  // long» + la marca de deuda. La cesión nombra las formas de
+  // salida; la antigüedad de una deuda que sigue viva no las
+  // trae.
+  if (/(salgo de deudas|salir de deudas|libre de deudas|debt[- ]?free|get out of debt)/.test(folded)) return null;
   if (!/(que tan viej|antiguedad|desde cuando|cuanto tiempo.{0,24}(deud|debo|prestam)|how old|age of (my|the) debt|how long.{0,20}(owed|debt))/.test(folded)) return null;
   /* POD 3 · OLEADAS DE ALCANCE Y LIBRO (2026-11-29): la puerta oía
    * TODO «desde cuándo» y contestaba solo del lado de mis deudas —

@@ -48,6 +48,29 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.593",
+    date: "2026-12-04",
+    level: "grande",
+    title: {
+      es: "La fecha de salir de deudas, en todas sus formas",
+      en: "The debt-free date, in all its forms",
+    },
+    points: {
+      es: [
+        "La pregunta por el fin de la deuda ya se oye entera en los dos idiomas: «When will I finish paying off the Banco loan?», «When will I pay off all my debts?», «¿Cuándo acabo de pagar el préstamo del Banco?» y «¿Cuánto interés pagaré en total?» reciben la fecha del plan con su supuesto — 2027-11 en el libro de la prueba — en vez de silencio.",
+        "«¿En cuánto tiempo salgo de deudas?» recibía la edad de las deudas («tus deudas por edad…»): la salida no es la edad, y la duración del plan la contesta ahora la proyección.",
+        "Dos respuestas seguras de sí cayeron: «¿Cuándo terminará de pagar mi hermano sus deudas?» recibía tu plan como si fuera el suyo — el plan es del que pregunta, y la familia calla — y «¿Cuánto me falta para salir de deudas?» recibía la fecha sin la cifra pedida: la pregunta por el monto ya no se contesta con la pregunta por la fecha.",
+        "El interés que tu dinero gana ya no recibe la declaración de las tasas de tus deudas: «How much interest will my money earn?» preguntaba por el rendimiento del guardado y la respuesta hablaba de otra cosa.",
+      ],
+      en: [
+        "The end-of-debt question is now heard whole in both languages: “When will I finish paying off the Banco loan?”, “When will I pay off all my debts?”, “When will I finish paying my debts?” and “How much interest will I pay in total?” receive the plan's date with its assumption — 2027-11 in the test book — instead of silence.",
+        "“How long until I'm out of debt?” received the debts' age (“your debts by age…”): getting out is not an age, and the plan's length is now answered by the projection.",
+        "Two confident wrong answers fell: “When will my brother be debt-free?” received your plan as if it were his — the plan belongs to the asker, and the family stays silent — and “How much do I still need to get out of debt?” received the date without the figure asked for: the amount question is no longer answered with the date question.",
+        "The interest your money earns no longer receives your debts' rate declaration: “How much interest will my money earn?” asked about the yield of your savings and the answer talked about something else.",
+      ],
+    },
+  },
+  {
     version: "1.3.592",
     date: "2026-12-04",
     level: "grande",

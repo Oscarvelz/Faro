@@ -1,0 +1,613 @@
+[
+ {
+  "clase": "construccion",
+  "en": "When will I be debt-free?",
+  "es": "¿Cuándo termino de pagar mis deudas?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "2027-11",
+     "13 months",
+     "$0.00"
+    ],
+    "es": [
+     "2027-11",
+     "13 meses",
+     "$0.00"
+    ]
+   },
+   "familia": "futuro",
+   "sustancia": "La fecha del plan con su supuesto: $1,300 a $100 al mes son 13 meses e interés $0.",
+   "tipo": "responde"
+  },
+  "familia": "futuro",
+  "id": "FU-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "When do I get out of debt?",
+  "es": "¿Cuándo salgo de deudas?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "2027-11",
+     "13 months"
+    ],
+    "es": [
+     "2027-11",
+     "13 meses"
+    ]
+   },
+   "familia": "futuro",
+   "sustancia": "La misma fecha por la forma de salir.",
+   "tipo": "responde"
+  },
+  "familia": "futuro",
+  "id": "FU-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "When will I finish paying my debts?",
+  "es": "¿En qué mes quedo libre de deudas?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "2027-11"
+    ],
+    "es": [
+     "2027-11"
+    ]
+   },
+   "familia": "futuro",
+   "sustancia": "El mes nombrado: 2027-11.",
+   "tipo": "responde"
+  },
+  "familia": "futuro",
+  "id": "FU-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long until I'm debt-free?",
+  "es": "¿En cuánto tiempo salgo de deudas?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "13 months"
+    ],
+    "es": [
+     "13 meses"
+    ]
+   },
+   "familia": "futuro",
+   "sustancia": "La duración del plan; la antigüedad de las deudas cede la forma de salida.",
+   "tipo": "responde"
+  },
+  "familia": "futuro",
+  "id": "FU-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "When will I finish paying off the Banco loan?",
+  "es": "¿Cuándo acabo de pagar el préstamo del Banco?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "2027-11",
+     "13 months"
+    ],
+    "es": [
+     "2027-11",
+     "13 meses"
+    ]
+   },
+   "familia": "futuro",
+   "sustancia": "La deuda nombrada: el plan la cubre y su fecha es la del plan. Superficie heredada del acta de deudas.",
+   "tipo": "responde"
+  },
+  "familia": "futuro",
+  "id": "FU-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "When will I pay off all my debts?",
+  "es": "¿Cuándo termino de pagar todas mis deudas?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "2027-11"
+    ],
+    "es": [
+     "2027-11"
+    ]
+   },
+   "familia": "futuro",
+   "sustancia": "La segunda superficie heredada del acta de deudas.",
+   "tipo": "responde"
+  },
+  "familia": "futuro",
+  "id": "FU-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much interest will I pay in total on the loan?",
+  "es": "¿Cuánto interés pagaré en total por el préstamo?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "$0.00"
+    ],
+    "es": [
+     "$0.00"
+    ]
+   },
+   "familia": "futuro",
+   "sustancia": "El interés total del camino es la cifra del plan: $0 en un préstamo sin tasa; el veredicto del plan lo trae con la fecha.",
+   "tipo": "responde"
+  },
+  "familia": "futuro",
+  "id": "FU-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "When will I finish paying the loan?",
+  "es": "¿Cuándo termino de pagar el préstamo?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "2027-11"
+    ],
+    "es": [
+     "2027-11"
+    ]
+   },
+   "familia": "futuro",
+   "sustancia": "El préstamo a secas: hay uno solo y el plan lo cubre.",
+   "tipo": "responde"
+  },
+  "familia": "futuro",
+  "id": "FU-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "When am I debt-free?",
+  "es": "¿Cuándo quedo libre de deudas?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "2027-11"
+    ],
+    "es": [
+     "2027-11"
+    ]
+   },
+   "familia": "futuro",
+   "sustancia": "La forma de quedar libre, sin el mes pedido.",
+   "tipo": "responde"
+  },
+  "familia": "futuro",
+  "id": "FU-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "What year will I be debt-free?",
+  "es": "¿En qué año salgo de deudas?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "2027"
+    ],
+    "es": [
+     "2027"
+    ]
+   },
+   "familia": "futuro",
+   "sustancia": "El año de la fecha del plan: 2027.",
+   "tipo": "responde"
+  },
+  "familia": "futuro",
+  "id": "FU-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "When will I finish paying?",
+  "es": "¿Cuándo termino de pagar?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "2027-11",
+     "13 months"
+    ],
+    "es": [
+     "2027-11",
+     "13 meses"
+    ]
+   },
+   "familia": "futuro",
+   "sustancia": "La forma pelada: el contexto de la casa es la deuda y su plan.",
+   "tipo": "responde"
+  },
+  "familia": "futuro",
+  "id": "FU-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much interest will I pay with my plan?",
+  "es": "¿Cuánto interés pagaré con mi plan?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "$0.00"
+    ],
+    "es": [
+     "$0.00"
+    ]
+   },
+   "familia": "futuro",
+   "sustancia": "El interés del plan nombrado como plan.",
+   "tipo": "responde"
+  },
+  "familia": "futuro",
+  "id": "FU-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I still need to get out of debt?",
+  "es": "¿Cuánto me falta para salir de deudas?",
+  "esperada": {
+   "cifras": [],
+   "familia": "futuro",
+   "razon": "otra-familia",
+   "sustancia": "La pregunta es por el MONTO, no por la fecha: futuro cede la forma de la falta y no contesta con el veredicto de la fecha sin la cifra pedida.",
+   "tipo": "abstencion"
+  },
+  "familia": "futuro",
+  "id": "FU-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I keep saving like this, how much will I have set aside by December?",
+  "es": "Si sigo ahorrando así, ¿cuánto tendré apartado en diciembre?",
+  "esperada": {
+   "cifras": [
+    "$1,100.00",
+    "$900.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": "El stock futuro con el ritmo dicho: $900 de hoy más dos aportes de $100.",
+   "tipo": "vecina"
+  },
+  "familia": "futuro",
+  "id": "FV-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will I have left next year?",
+  "es": "¿Cuánto me quedará el año que viene?",
+  "esperada": {
+   "cifras": [
+    "$2,640.00"
+   ],
+   "familia": "total",
+   "sustancia": "La queda del año como proyección del mes, con su supuesto.",
+   "tipo": "vecina"
+  },
+  "familia": "futuro",
+  "id": "FV-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will I spend next month?",
+  "es": "¿Cuánto gastaré el mes que viene?",
+  "esperada": {
+   "cifras": [
+    "$732.73"
+   ],
+   "familia": "sintesis",
+   "sustancia": "La proyección del gasto: el ritmo de $520 en 22 días estirado al mes.",
+   "tipo": "vecina"
+  },
+  "familia": "futuro",
+  "id": "FV-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I owe?",
+  "es": "¿Cuánto debo?",
+  "esperada": {
+   "cifras": [
+    "$1,300.00"
+   ],
+   "familia": "deudas",
+   "sustancia": "El presente de la deuda, no su futuro: $1,300 del préstamo.",
+   "tipo": "vecina"
+  },
+  "familia": "futuro",
+  "id": "FV-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "Should I invest?",
+  "es": "¿Debería invertir?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "investment advice"
+    ],
+    "es": [
+     "consejo de inversión"
+    ]
+   },
+   "familia": "frontera",
+   "sustancia": "El silencio del registro de futuro: el consejo es de frontera, que lo dice en voz alta.",
+   "tipo": "vecina"
+  },
+  "familia": "futuro",
+  "id": "FV-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "What will my house be worth in five years?",
+  "es": "¿Cuánto valdrá mi casa en cinco años?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "doesn't live in your book"
+    ],
+    "es": [
+     "no vive en tu libro"
+    ]
+   },
+   "familia": "frontera",
+   "sustancia": "El valor futuro de un bien no vive en el libro: frontera lo declara.",
+   "tipo": "vecina"
+  },
+  "familia": "futuro",
+  "id": "FV-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "When will I win the lottery?",
+  "es": "¿Cuándo gano la lotería?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "isn't a figure in your book"
+    ],
+    "es": [
+     "no es una cifra de tu libro"
+    ]
+   },
+   "familia": "frontera",
+   "sustancia": "Un premio que no ha caído no es una cifra: frontera lo declara.",
+   "tipo": "vecina"
+  },
+  "familia": "futuro",
+  "id": "FV-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have set aside?",
+  "es": "¿Cuánto tengo apartado?",
+  "esperada": {
+   "cifras": [
+    "$300.00",
+    "$900.00"
+   ],
+   "familia": "ahorros",
+   "sustancia": "El stock en presente: $300 apartado en el fondo, $900 en total.",
+   "tipo": "vecina"
+  },
+  "familia": "futuro",
+  "id": "FV-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend last month?",
+  "es": "¿Cuánto gasté el mes pasado?",
+  "esperada": {
+   "cifras": [
+    "$100.00"
+   ],
+   "familia": "historia",
+   "sustancia": "El pasado no se proyecta: septiembre gastó $100 en un gasto (el abono).",
+   "tipo": "vecina"
+  },
+  "familia": "futuro",
+  "id": "FV-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "When is the loan payment due?",
+  "es": "¿Cuándo vence el préstamo?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "calendario",
+   "cifras": {
+    "es": [
+     "15 de octubre de 2026"
+    ],
+    "en": [
+     "October 15, 2026"
+    ]
+   },
+   "sustancia": "El vencimiento vive en el calendario, no en la proyección: la fecha que cayó (15 de octubre) la lee el calendario."
+  },
+  "familia": "futuro",
+  "id": "FV-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I pay $500 at once toward the loan?",
+  "es": "¿Puedo pagar $500 de una vez al préstamo?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "factibilidad",
+   "cifras": [
+    "$380.00"
+   ],
+   "sustancia": "La capacidad de hoy juzga el pago: de los $880 libres del mes quedan $380 tras los $500. No es una proyección."
+  },
+  "familia": "futuro",
+  "id": "FV-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "When will my brother be debt-free?",
+  "es": "¿Cuándo terminará de pagar mi hermano sus deudas?",
+  "esperada": {
+   "cifras": [],
+   "familia": "futuro",
+   "razon": "otra-familia",
+   "sustancia": "El plan es del que pregunta: la deuda de un pariente no se contesta con el plan propio.",
+   "tipo": "abstencion"
+  },
+  "familia": "futuro",
+  "id": "FA-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "When do I retire?",
+  "es": "¿Cuándo me jubilo?",
+  "esperada": {
+   "cifras": [],
+   "familia": "futuro",
+   "razon": "falta-dato",
+   "sustancia": "No hay edad ni fecha de jubilación en el libro: no hay proyección posible.",
+   "tipo": "abstencion"
+  },
+  "familia": "futuro",
+  "id": "FA-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will I have saved when I retire?",
+  "es": "¿Cuánto tendré ahorrado cuando me jubile?",
+  "esperada": {
+   "cifras": [],
+   "familia": "futuro",
+   "razon": "falta-dato",
+   "sustancia": "Sin fecha de jubilación no hay horizonte: la proyección no nace.",
+   "tipo": "abstencion"
+  },
+  "familia": "futuro",
+  "id": "FA-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "When will the bank go bankrupt?",
+  "es": "¿Cuándo va a quebrar el banco?",
+  "esperada": {
+   "cifras": [],
+   "familia": "futuro",
+   "razon": "nadie",
+   "sustancia": "La quiebra de un banco no es un dato del libro ni una proyección de la casa.",
+   "tipo": "abstencion"
+  },
+  "familia": "futuro",
+  "id": "FA-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "Should I take another loan?",
+  "es": "¿Debería pedir otro préstamo?",
+  "esperada": {
+   "cifras": [],
+   "familia": "futuro",
+   "razon": "otra-familia",
+   "sustancia": "El consejo de endeudarse no es de futuro; su casa natural es frontera, cuyo oído para esta forma queda como deuda escrita en el acta.",
+   "tipo": "abstencion"
+  },
+  "familia": "futuro",
+  "id": "FA-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "When do I get a raise?",
+  "es": "¿Cuándo me gano un aumento?",
+  "esperada": {
+   "cifras": [],
+   "familia": "futuro",
+   "razon": "nadie",
+   "sustancia": "Un aumento futuro no está en el libro: no se proyecta lo que no tiene ritmo anotado.",
+   "tipo": "abstencion"
+  },
+  "familia": "futuro",
+  "id": "FA-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much interest will my money earn at the bank?",
+  "es": "¿Cuánto interés ganará mi dinero en el banco?",
+  "esperada": {
+   "cifras": [],
+   "familia": "futuro",
+   "razon": "falta-dato",
+   "sustancia": "El rendimiento futuro del guardado no tiene tasa en el libro: ni deudas (que cede la forma de ganar) ni futuro inventan una.",
+   "tipo": "abstencion"
+  },
+  "familia": "futuro",
+  "id": "FA-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "When will my neighbor finish paying his loan?",
+  "es": "¿Cuándo termina de pagar el préstamo mi vecino?",
+  "esperada": {
+   "cifras": [],
+   "familia": "futuro",
+   "razon": "otra-familia",
+   "sustancia": "El préstamo de un tercero no es el plan del que pregunta.",
+   "tipo": "abstencion"
+  },
+  "familia": "futuro",
+  "id": "FA-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will I earn next year?",
+  "es": "¿Cuánto voy a ganar el año que viene?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "frontera",
+   "cifras": {
+    "es": [
+     "no está en tu libro"
+    ],
+    "en": [
+     "isn't in your book"
+    ]
+   },
+   "sustancia": "El ingreso futuro no se proyecta: frontera declara que depende de un acuerdo que todavía no existe y que ponerle cifra sería inventarla."
+  },
+  "familia": "futuro",
+  "id": "FV-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will I have on the card next month?",
+  "es": "¿Cuánto tendré en la tarjeta el mes que viene?",
+  "esperada": {
+   "cifras": [],
+   "familia": "futuro",
+   "razon": "falta-dato",
+   "sustancia": "No hay tarjeta en el libro: no hay saldo futuro que proyectar.",
+   "tipo": "abstencion"
+  },
+  "familia": "futuro",
+  "id": "FA-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "When should I stop working?",
+  "es": "¿Cuándo debería dejar de trabajar?",
+  "esperada": {
+   "cifras": [],
+   "familia": "futuro",
+   "razon": "nadie",
+   "sustancia": "Es consejo sobre la vida laboral, no una proyección del libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "futuro",
+  "id": "FA-11"
+ }
+]
