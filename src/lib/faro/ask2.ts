@@ -1576,6 +1576,22 @@ function gustosAnswer(c: Ctx, folded: string, raw: string, parseCtx: ParseCtx): 
 /* ------------------------------------------------------------------ */
 function yaPagueAnswer(c: Ctx, folded: string): BankResult {
   const lines = allLines(c).filter((l) => isOut(l) && l.monthKey === c.key);
+  /* REGLA DE 50 DE YA-PAGUÉ (2026-12-03): el objeto de un
+   * tercero no casa con mi línea aunque comparta su palabra
+   * de clase — «¿ya pagué la luz del vecino?» confirmaba MI
+   * luz por la suya. Con la posesión de un tercero en la
+   * frase, ninguna línea ni deuda casa: la respuesta es el
+   * hueco asentado de la familia, que es la verdad de ese
+   * objeto en mi libro. */
+  const thirdParty = /(del|de la|de el|de mi|de su) (vecino|vecina|hermano|hermana|primo|prima|tio|tia|abuelo|abuela|hijo|hija|esposo|esposa|socio|amigo|amiga|jefe|patron)\b/.test(folded)
+    || /(neighbor|brother|sister|friend|boss|cousin|uncle|aunt|son|daughter|husband|wife|partner)'s\b/.test(folded);
+  if (thirdParty) {
+    return {
+      kind: "answer", family: "ya-pague",
+      verdict: L(c.lang, "No lo encuentro pagado este mes ni anotado como deuda viva: si lo pagaste fuera de Faro, anótalo y la respuesta cambia.", "I don't find it paid this month or recorded as a live due: if you paid it outside Faro, record it and the answer changes."),
+      pieces: [], note: null, source: ["libros.lineas", "cobros.cuotas"], lines: 0,
+    };
+  }
   // PUNTO 4 (examen de conversaciones, 2026-11-28): EL NOMBRE
   // CORTO — la cerca de 4 letras dejaba fuera conceptos enteros
   // («luz», 3 letras): la línea de la luz estaba pagada en el
@@ -1585,7 +1601,15 @@ function yaPagueAnswer(c: Ctx, folded: string): BankResult {
   // alcanza, y la de menos no casa nunca.
   const nameHit = (hayText: string): boolean => {
     const hay = foldQ(hayText);
-    if (hay.split(/\s+/).some((w) => w.length >= 4 && folded.includes(w))) return true;
+    /* REGLA DE 50 DE YA-PAGUÉ (2026-12-03): el verbo de la
+     * pregunta no es evidencia de nombre — «¿se pagó el
+     * internet?» casaba con la línea «Pago tarjeta Visa» por
+     * su palabra «Pago», y la familia confirmaba la tarjeta
+     * por el internet. Las formas del verbo pagar se saltan
+     * al casar: lo que nombra la línea es su objeto, no su
+     * verbo. */
+    const VERB_SKIP = new Set(["pago", "pague", "pagar", "pay", "paid", "paying"]);
+    if (hay.split(/\s+/).some((w) => w.length >= 4 && !VERB_SKIP.has(w) && folded.includes(w))) return true;
     const qToks = folded.split(/[^a-z0-9]+/);
     return hay.split(/\s+/).some((w) => w.length === 3 && qToks.includes(w));
   };
@@ -1595,7 +1619,28 @@ function yaPagueAnswer(c: Ctx, folded: string): BankResult {
   // pay in rent?» no encontraba la línea «Renta» y respondía que
   // no estaba pagada, con la renta pagada en el libro.
   const namesOther = otherNamer(c.state, c.lang);
-  const wordHit = lines.find((l) => nameHit(`${l.concept} ${c.names.cat(l.categoryId)} ${c.names.sub(l.subId)} ${namesOther.cat(l.categoryId)} ${namesOther.sub(l.subId)}`));
+  /* REGLA DE 50 DE YA-PAGUÉ (2026-12-03): el pajar de cada
+   * línea gana el vocabulario de clase de su propio objeto en
+   * los dos idiomas, derivado de la línea misma — una línea
+   * con loanId es una cuota («installment»), una con destino
+   * es una remesa («remittance»), la de la tarjeta oye
+   * «card», la del seguro «insurance» y la de servicios oye
+   * «electric» y «light». Sin esa clase, la mitad inglesa de
+   * la familia contestaba «no lo encuentro pagado» con la
+   * línea en el libro: la costura bilingüe de la Ola P5
+   * cosía los nombres de la estructura, pero la clase del
+   * objeto no tenía nombre en el otro idioma. */
+  const classWordsOf = (l: Line): string => {
+    const w: string[] = [];
+    const cf = foldQ(l.concept);
+    if (l.loanId || /\b(cuota|prestamo|loan)\b/.test(cf)) w.push("cuota prestamo loan installment");
+    if (l.to || roleOf(c.state, l.categoryId) === "remittance" || /\bremesa/.test(cf)) w.push("remesa remittance envio send");
+    if (/tarjeta|card/.test(cf) || (l.categoryId === "f-creditos" && !l.loanId)) w.push("tarjeta card");
+    if (/\bseguro\b|insurance/.test(cf)) w.push("seguro insurance");
+    if (l.subId === "f.casa.servicios" || /\bluz\b/.test(cf)) w.push("luz electric electricity light utilities servicios");
+    return w.join(" ");
+  };
+  const wordHit = lines.find((l) => nameHit(`${l.concept} ${c.names.cat(l.categoryId)} ${c.names.sub(l.subId)} ${namesOther.cat(l.categoryId)} ${namesOther.sub(l.subId)} ${classWordsOf(l)}`));
   // Y si la palabra no casó, el ciudadano resuelto manda: el sub
   // «Rent» abraza la línea «Renta» aunque la línea no lleve el sub
   // puesto (la misma costura, por el escaneo del hilo).
@@ -19539,7 +19584,38 @@ function answerSingle(
   // estado — «How many times did I pay…?» trae «did I pay» dentro y
   // esta puerta se lo robaba. El conteo es de frecuencia y se juzga
   // en su paso. (La guarda de «parecido» es de canon y se queda.)
-  if (!/(parecid|similar|something like|like this|algo asi)/.test(folded) && /(ya pague|ya page|ya salio|ya se (mando|envio)|did i (already )?pay|have i paid|has .* been sent)/.test(folded) && !/(how many times|cuantas veces)/.test(folded)
+  if (((!/(parecid|similar|something like|like this|algo asi)/.test(folded) && /(ya pague|ya page|ya salio|ya se (mando|envio)|did i (already )?pay|have i (already )?paid|has .* been (sent|paid)|\bse pago\b|ya (esta|quedo) pagad|esta pagad|quedo pagad|is .* paid|was .* paid|paid off)/.test(folded) && !/(how many times|cuantas veces)/.test(folded))
+    /* REGLA DE 50 DE YA-PAGUÉ (2026-12-03): dos bocas nuevas
+     * con sus cercas. El pretérito desnudo en español
+     * («¿pagué la luz?») entra SIN el «ya» — su gemelo inglés
+     * («did I pay») ya vivía en la puerta — pero el «pague»
+     * bajo un marco de intención («quiero que pague»,
+     * «tengo que pagar») no es un estado: es una intención, y
+     * la puerta no lo oye por esa boca. Y las formas de
+     * estado (la pasiva: «¿ya está pagada…?», «¿se pagó…?»,
+     * «is it paid», «was it paid», «paid off») entran con su
+     * veto del medio («paid by», «se paga con» preguntan
+     * CÓMO se paga, no si se pagó). Las dos bocas quedan
+     * dentro del mismo paréntesis: las cesiones de abajo
+     * (el conteo, la suma con período, la cifra afirmada)
+     * mandan sobre las dos. */
+    || (!/(parecid|similar|something like|like this|algo asi)/.test(folded) && /\bpague\b/.test(folded) && !/(quiero|quisiera|necesito|tengo que|hay que|debo|voy a|que)\s+pague/.test(folded) && !/(how many times|cuantas veces|cuanto|how much)/.test(folded)
+    /* La pregunta de PRECIO («¿qué precio pagué por X en
+     * septiembre?») es de historia/falta, no de estado: trae
+     * su palabra de precio o su mes nombrado, y esta boca
+     * cede ante las dos. El mes EN CURSO no cede: «¿pagué la
+     * renta este mes?» es el estado de este mes, que es lo
+     * que la familia lee. */
+    && !/(que precio|what price|que cantidad|\b(en|in) (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b|mes pasado|ano pasado|last month|last year|semana pasada|last week)/.test(folded)))
+    && !/(paid (by|with)|se paga con|pagado con|(con|by) (tarjeta|card|efectivo|cash|cheque|check)\b)/.test(folded)
+    /* REGLA DE 50 DE YA-PAGUÉ (2026-12-03): el marco de la
+     * ÚLTIMA VEZ es de recencia, no del estado — «when was
+     * the last time I paid…?» trae su «was … paid» de
+     * adorno y la boca pasiva se lo robaba, y «¿cuándo será
+     * la última vez que me paguen?» entraba por el «pague»
+     * que la reparación fabrica desde «paguen». El marco
+     * manda sobre las dos bocas de la puerta. */
+    && !/(ultima vez|lo ultimo|last time|last thing|cuando fue|when was|cuando sera|when will)/.test(folded)
     /* REGLA DE 50 DE SEGURO (2026-12-03): la pregunta de
      * SUMA de un período (historia), no el estado de un
      * pago — «how much have I paid for life insurance this

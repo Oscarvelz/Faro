@@ -48,6 +48,29 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.589",
+    date: "2026-12-04",
+    level: "grande",
+    title: {
+      es: "El «¿ya pagué?» oye su objeto en los dos idiomas",
+      en: "“Did I pay it?” hears its object in both languages",
+    },
+    points: {
+      es: [
+        "El objeto se oye también en inglés: «electric bill», «card», «installment», «insurance» y «remittance» encuentran su línea — antes la mitad inglesa de la familia contestaba «no lo encuentro pagado» con el pago anotado en el libro.",
+        "El pretérito desnudo y la pasiva ya entran: «¿pagué la luz?», «¿ya está pagada la renta?», «¿se pagó el internet?» y «is it paid?» reciben el mismo juicio con su prueba, la línea con su fecha y su monto.",
+        "El objeto de un tercero no se confirma con tu línea: «la luz del vecino» recibe el hueco que le toca, no el «sí» de la tuya.",
+        "La última vez sigue siendo de recencia: «¿cuándo fue la última vez que pagué…?» pregunta cuándo fue, no si ya pagaste, y la familia lo deja pasar a su casa.",
+      ],
+      en: [
+        "The object is heard in English too: “electric bill”, “card”, “installment”, “insurance” and “remittance” find their line — before, the family's English half answered “I don't find it paid” with the payment recorded in the book.",
+        "The bare preterite and the passive now come in: “did I pay the light bill?”, “is the rent already paid?”, “was the internet paid?” get the same judgment with its proof, the line with its date and amount.",
+        "A third party's object isn't confirmed with your line: “the neighbor's electric bill” gets the gap that belongs to it, not your bill's “yes”.",
+        "The last time still belongs to recency: “when was the last time I paid…?” asks when it was, not whether you already paid, and the family lets it pass to its home.",
+      ],
+    },
+  },
+  {
     version: "1.3.588",
     date: "2026-12-03",
     level: "grande",
