@@ -48,6 +48,29 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.588",
+    date: "2026-12-03",
+    level: "grande",
+    title: {
+      es: "Las remesas oyen el «mandado» y nombran a cada quien",
+      en: "Remittances hear the everyday verbs and name everyone right",
+    },
+    points: {
+      es: [
+        "«¿Cuánto le he mandado a mamá?» ya entra por su puerta: el participio y el presente de mandar y enviar se oyen en las dos sumas de la familia, la de la persona y la del período.",
+        "La persona anotada sin envíos se declara como lo que es — «no hay envíos a Carlos» — en vez de salir con un total de $0.00, y la que no está en el libro se nombra sin asignarle la remesa de otra.",
+        "La pregunta por el costo descompone los envíos de la persona nombrada también cuando la nombras en inglés: «Mom» encuentra a «Mamá» y la cuenta sale con sus $450, no con los de todos.",
+        "«¿Cuánto mandé ayer?» y «¿cuánto mandé hoy?» ya tienen respuesta: el día nombrado suma sus envíos o dice su cero con su fecha, sin rellenar con el total de siempre.",
+      ],
+      en: [
+        "“How much have I sent Mom?” now comes in through its own door: the everyday forms of the sending verbs are heard by both sums of the family, the person's and the period's.",
+        "A recorded person with no sends is declared as what they are — “no sends to Carlos” — instead of coming out with a $0.00 total, and someone who isn't in the book is named without being assigned anyone else's remittance.",
+        "The cost question breaks down the named person's sends when you name them in English too: “Mom” finds “Mamá” and the math comes out with her $450, not everyone's.",
+        "“How much did I send yesterday?” and “how much did I send today?” now have an answer: the named day adds up its sends or states its zero with its date, never filled in with the all-time total.",
+      ],
+    },
+  },
+  {
     version: "1.3.587",
     date: "2026-12-03",
     level: "grande",

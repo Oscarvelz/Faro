@@ -4658,7 +4658,7 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
 /* ------------------------------------------------------------------ */
 function remesaPersonaAnswer(c: Ctx, folded: string): BankResult | null {
   if (!/(cuanto|how much)/.test(folded)) return null;
-  if (!/(mande|envie|enviado|enviando|remesa|remittance|sent|send)/.test(folded)) return null;
+  if (!/(mande|envie|enviado|enviando|mandado|mandando|envio|remesa|remittance|sent|send)/.test(folded)) return null;
   // OLA 34 (enmienda de canon): la voz del COSTO («¿cuánto me cuesta
   // la remesa a Mamá?») no es la suma por persona — es la remesa
   // descompuesta, que vive en remesasAnswer (el paso 8 ya oye
@@ -4687,7 +4687,14 @@ function remesaPersonaAnswer(c: Ctx, folded: string): BankResult | null {
   // período: sus envíos dentro del período, sumados de las líneas
   // vivas. Sin envíos suyos en ese período, la contradicción se dice
   // acotada al período — no se rellena con su total de siempre.
-  if ((REMIT_PERIOD_MARKER.test(folded) || periodHalfRe(PERIOD_HALF_ALL).test(folded)) && !/este ano|this year|este mes|this month/.test(folded)) {
+  /* REGLA DE 50 DE REMESAS (2026-12-03): el marcador se
+   * prueba SIN las anclas de un día — hoy y ayer entraron al
+   * marcador para la suma del período (la familia hija), pero
+   * en la suma por persona el ancla de un día no acota: la
+   * cerca de la Ola 31 lo asienta («a Al ayer» sirve el total
+   * de Al). El mes, el año y la semana acotan aquí; el día,
+   * no. */
+  if ((REMIT_PERIOD_MARKER.test(folded.replace(/\b(hoy|ayer|today|yesterday)\b/g, " ")) || periodHalfRe(PERIOD_HALF_ALL).test(folded)) && !/este ano|this year|este mes|this month/.test(folded)) {
     const p = periodOf(c, folded);
     const mine = allLines(c).filter((l) => roleOf(c.state, l.categoryId) === "remittance" && inPeriod(c, l, p) && (recipientName(c.state, l) === person.name || l.to === person.id));
     const total = mine.reduce((a, l) => a + view(c, l), 0);
@@ -4755,15 +4762,27 @@ function remesaPersonaAnswer(c: Ctx, folded: string): BankResult | null {
 /* por persona, que tampoco conocen piso. El período vacío se         */
 /* responde como ausencia — jamás rellenado con el total de siempre.  */
 /* ------------------------------------------------------------------ */
-const REMIT_PERIOD_MARKER = /(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december|hace (\d+|dos|tres|cuatro|cinco|seis|ocho|doce)|months? ago|mes pasado|el ultimo mes|last month|semana pasada|last week|semana|week|este mes|this month|este ano|this year|last year|\bano\b|quincena|pay period|half month|hace (?:un|una) (?:mes|semana|ano)|(?:a|one) (?:month|week|year)s? ago)/;
+const REMIT_PERIOD_MARKER = /(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december|hace (\d+|dos|tres|cuatro|cinco|seis|ocho|doce)|months? ago|mes pasado|el ultimo mes|last month|semana pasada|last week|semana|week|este mes|this month|este ano|this year|last year|\bano\b|quincena|pay period|half month|hace (?:un|una) (?:mes|semana|ano)|(?:a|one) (?:month|week|year)s? ago|\bhoy\b|\bayer\b|\btoday\b|\byesterday\b)/;
 function remesaPeriodoAnswer(c: Ctx, folded: string): BankResult | null {
   if (!/(cuanto|how much)/.test(folded)) return null;
-  if (!/(mande|envie|enviado|enviando|sent|send)/.test(folded)) return null;
+  if (!/(mande|envie|enviado|enviando|mandado|mandando|envio|sent|send)/.test(folded)) return null;
   // OLA 32 (Familia 1): el marcador oye también la familia entera de
   // la quincena desde la fuente única — su oído viejo (quincena /
   // pay period / half month) dejaba "first half" y "second half"
   // fuera de la familia aunque periodOf ya supiera servirlas.
   if (!REMIT_PERIOD_MARKER.test(folded) && !periodHalfRe(PERIOD_HALF_ALL).test(folded)) return null;
+  /* REGLA DE 50 DE REMESAS (2026-12-03): el ancla de un día
+   * (hoy, ayer) entra al marcador con una cerca más dura que
+   * las demás ventanas: la capa de reparación convierte
+   * «ends» en «sends» («if my income ends today» salía con
+   * «income sends today» y esta familia contestaba el día
+   * vacío a una pregunta de respaldo). Cuando la ÚNICA
+   * ventana de la frase es el ancla de un día, el verbo de
+   * envío tiene que venir en su marco de primera persona
+   * (mandé, he mandado, did I send, I sent), no en la forma
+   * suelta que la reparación puede fabricar. */
+  if (!REMIT_PERIOD_MARKER.test(folded.replace(/\b(hoy|ayer|today|yesterday)\b/g, " ")) && !periodHalfRe(PERIOD_HALF_ALL).test(folded)
+    && !/(mande|mandado|envie|enviado|he mandado|he enviado|did i send|i sent)/.test(folded)) return null;
   // OLA 31 (Familia 1, Q31-1 del Asesor): LA PERSONA NOMBRADA MANDA
   // SOBRE EL PERÍODO PRESENTE — esta familia sirve la suma del
   // período solo cuando nadie fue nombrado. Si el escaneo resuelve
@@ -4778,6 +4797,16 @@ function remesaPeriodoAnswer(c: Ctx, folded: string): BankResult | null {
   // hubiera sido nombrado: la degradación silenciosa misma, con la
   // ropa de la familia nueva. La persona manda; el período espera.
   if (remitPersonOf(c, folded)) return null;
+  /* REGLA DE 50 DE REMESAS (2026-12-03): el destinatario de
+   * parentesco que el libro no resuelve («a mi hermano»)
+   * también manda sobre el período — la caminata no lo
+   * nombra como candidato y la suma del período salía con
+   * los envíos de todos como si nadie hubiera sido
+   * nombrado. Si el parentesco SÍ resuelve, el paso 7b ya
+   * sirvió arriba; si no resuelve, esta familia calla y la
+   * frase sigue su camino (falta la juzga en su frontera). */
+  if (/(a|para) (mi|su|tu) (hermano|hermana|madre|padre|mama|papa|hijo|hija|esposo|esposa|tio|tia|abuelo|abuela|primo|prima|sobrino|sobrina)\b/.test(folded)
+    || /(to|for) (my|his|her|their) (brother|sister|mother|father|mom|dad|son|daughter|husband|wife|uncle|aunt|cousin|nephew|niece)\b/.test(folded)) return null;
   const aim = remitPersonAimOf(folded);
   // OLA 35 (Q35-5): con la comparación de años en la frase, la
   // puntería «ambigua» de la caminata es el vocabulario
@@ -4904,11 +4933,18 @@ function remesasAnswer(c: Ctx, folded = ""): BankResult {
   // margen exacto. Los promedios de corredor están prohibidos en el
   // veredicto: la única vara es la tasa del usuario.
   if (folded && /(cuesta|cuestan|costo|margen|se pierde|pierdo|comision|cuanto llega|cuanto le llega|fee|cost|margin|what arrives)/.test(folded)) {
-    const namedRow2 = rows.find((r) => {
-      if (!r.person) return false;
-      const f = foldQ(r.person.name).trim();
-      return f.length >= 3 && new RegExp(`(^|[^a-z0-9])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(folded);
-    });
+    /* REGLA DE 50 DE REMESAS (2026-12-03): la persona nombrada
+     * se resuelve con el puente entero de la familia
+     * (personNamedIn: parentesco y errata) — la búsqueda
+     * literal vieja perdía a «Mom» contra «Mamá» y la
+     * descompuesta inglesa salía con los envíos de TODOS.
+     * La persona desconocida NO se declara aquí, a propósito:
+     * en la forma de costo, «la remesa a X» es una ranura de
+     * destino y X puede ser un país («a Nicaragua» recibía
+     * «no sé quién es nicaragua») — la declaración de la
+     * persona que no está vive en la suma por persona, cuya
+     * ranura sí es de persona. */
+    const namedRow2 = rows.find((r) => r.person && personNamedIn(folded, r.person.name));
     const useRows = namedRow2 ? [namedRow2] : withMoney;
     const entries = useRows.flatMap((r) => remitHistory(c.state, r.id));
     const sentUsd = entries.reduce((a, e) => a + e.usd, 0);
@@ -4940,11 +4976,10 @@ function remesasAnswer(c: Ctx, folded = ""): BankResult {
   // familia solo sabía contar el patrón. El período sin nombrar es el
   // total; el período vacío dice su cero con el total al lado.
   if (folded && /(cuanto|how much)/.test(folded) && !/(patron|ritmo|cuando|a quien|frecuencia|pattern|pace|when|who)/.test(folded)) {
-    const namedRow = rows.find((r) => {
-      if (!r.person) return false;
-      const f = foldQ(r.person.name).trim();
-      return f.length >= 3 && new RegExp(`(^|[^a-z0-9])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(folded);
-    });
+    // REGLA DE 50 DE REMESAS (2026-12-03): el mismo puente
+    // entero de la familia (personNamedIn) en vez de la
+    // búsqueda literal: «Mom» también nombra a «Mamá» aquí.
+    const namedRow = rows.find((r) => r.person && personNamedIn(folded, r.person.name));
     if (namedRow?.person) {
       const name = namedRow.person.name;
       const p = periodOf(c, folded);
@@ -20035,7 +20070,7 @@ function answerSingle(
       const f = foldQ(r.person.name).trim();
       return f.length >= 3 && new RegExp(`(^|[^a-z0-9])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(folded);
     });
-    if ((/(remesa|remittance)/.test(folded) && /(cuando|quien|cuanto|cual|ritmo|patron|pattern|when|who|which|how much|cuesta|costo|margen|comision|fee|cost|margin|es gasto|es ayuda|gasto o|naturaleza)/.test(folded))
+    if ((/(remesa|remittance)/.test(folded) && /(cuando|quien|cuanto|cual|ritmo|patron|pattern|when|who|which|how much|cuesta|costo|margen|comision|fee|cost|margin|es gasto|es ayuda|gasto o|expense or|is it an expense|naturaleza)/.test(folded))
       || (personNamed && /(enviado|envie|mande|mandado|he enviado|sent|send)/.test(folded) && /(cuanto|how much)/.test(folded))
       /* POD 3 · OLEADA DEL LIBRO (2026-11-29): «¿a quién le mando
        * dinero?» es la pregunta de remesas dicha sin la palabra
