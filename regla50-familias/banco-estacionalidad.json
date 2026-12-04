@@ -1,0 +1,497 @@
+[
+ {
+  "clase": "construccion",
+  "en": "In which month do I spend the most?",
+  "es": "¿En qué mes gasto más?",
+  "esperada": {
+   "cifras": [
+    "$600.00",
+    "$337.50",
+    "$262.50"
+   ],
+   "familia": "estacionalidad",
+   "puerta": "estudio.flujo",
+   "sustancia": "la forma del año: septiembre 2026 manda con $600.00, la media por mes anotado es $337.50 y ese mes corrió $262.50 por encima",
+   "tipo": "responde"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "In which month do I spend the most at the supermarket?",
+  "es": "¿En qué mes gasto más en el súper?",
+  "esperada": {
+   "cifras": [
+    "$500.00",
+    "$312.50"
+   ],
+   "familia": "estacionalidad",
+   "sustancia": "con el filtro del súper, el mes fuerte es el mismo con otra cifra: septiembre, $500.00, y la media del filtro es $312.50",
+   "tipo": "responde"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which month do I spend the most?",
+  "es": "¿Qué mes es el que más gasto?",
+  "esperada": {
+   "cifras": [
+    "$600.00"
+   ],
+   "familia": "estacionalidad",
+   "sustancia": "la forma de la calle, sin el «en», llega a la misma forma del año",
+   "tipo": "responde"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which month does my money go the most?",
+  "es": "¿En qué mes se me va más dinero?",
+  "esperada": {
+   "cifras": [
+    "$600.00"
+   ],
+   "familia": "estacionalidad",
+   "sustancia": "el dinero que «se va» es el gasto: septiembre manda en los dos idiomas",
+   "tipo": "responde"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "In which month do I spend the least?",
+  "es": "¿En qué mes gasto menos?",
+  "esperada": {
+   "cifras": [
+    "$200.00",
+    "$137.50"
+   ],
+   "familia": "estacionalidad",
+   "sustancia": "la otra punta del año: julio es el mes más suave con $200.00, $137.50 por debajo de la media — nunca el mes fuerte disfrazado",
+   "tipo": "responde"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "In which month does the least money go out?",
+  "es": "¿En qué mes se me va menos dinero?",
+  "esperada": {
+   "cifras": [
+    "$200.00"
+   ],
+   "familia": "estacionalidad",
+   "sustancia": "el menor con la forma del «se me va»: julio, $200.00",
+   "tipo": "responde"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "In which month do I spend the most on shoes?",
+  "es": "¿En qué mes gasto más en zapatos?",
+  "esperada": {
+   "cifras": [],
+   "familia": "estacionalidad",
+   "sustancia": "el filtro que el libro no conoce se nombra ausente en los dos idiomas: sin gasto como «zapatos» no hay mes fuerte que buscar — la palabra de la pregunta en inglés («which») no es ese nombre",
+   "tipo": "responde"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which is my most expensive month?",
+  "es": "¿Cuál es mi mes más caro?",
+  "esperada": {
+   "cifras": [
+    "$600.00"
+   ],
+   "familia": "estacionalidad",
+   "sustancia": "el mes «más caro» es el mes más fuerte: septiembre, $600.00",
+   "tipo": "responde"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "In which month do I spend the most on gas?",
+  "es": "¿En qué mes gasto más en gasolina?",
+  "esperada": {
+   "cifras": [
+    "$100.00"
+   ],
+   "familia": "estacionalidad",
+   "sustancia": "la gasolina solo existe en septiembre: su mes fuerte es septiembre con $100.00 y corre en su propia media",
+   "tipo": "responde"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my high-spending season?",
+  "es": "¿Cuál es mi temporada de más gasto?",
+  "esperada": {
+   "cifras": [
+    "$600.00"
+   ],
+   "familia": "estacionalidad",
+   "sustancia": "la temporada de más gasto se lee en los meses anotados: septiembre manda",
+   "tipo": "responde"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which month do I spend the most at the supermarket?",
+  "es": "¿Qué mes gasto más en el súper?",
+  "esperada": {
+   "cifras": [
+    "$500.00"
+   ],
+   "familia": "estacionalidad",
+   "sustancia": "el filtro con la otra forma de la pregunta: septiembre, $500.00 en el súper",
+   "tipo": "responde"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "In which month do I spend the most on travel?",
+  "es": "¿En qué mes gasto más en viajes?",
+  "esperada": {
+   "cifras": [],
+   "familia": "estacionalidad",
+   "sustancia": "los viajes no están en este libro: la ausencia se nombra, no se contesta con el mes total",
+   "tipo": "responde"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "In which month do I spend the most on groceries?",
+  "es": "¿En qué mes gasto más en comida?",
+  "esperada": {
+   "cifras": [
+    "$500.00"
+   ],
+   "familia": "estacionalidad",
+   "sustancia": "la comida es la categoría del súper en este libro: su mes fuerte es septiembre con $500.00",
+   "tipo": "responde"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my average monthly spending?",
+  "es": "¿Cuál es mi media de gasto por mes?",
+  "esperada": {
+   "cifras": [
+    "$337.50"
+   ],
+   "familia": "promedio",
+   "sustancia": "la media a secas es de promedio, también dicha «media» en español: $337.50 — estacionalidad no la disfraza con su veredicto del mes fuerte",
+   "tipo": "vecina"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my average spend per month?",
+  "es": "¿Cuál es mi gasto promedio por mes?",
+  "esperada": {
+   "cifras": [
+    "$337.50"
+   ],
+   "familia": "promedio",
+   "sustancia": "el promedio por mes es de promedio: $337.50",
+   "tipo": "vecina"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend in September?",
+  "es": "¿Cuánto gasté en septiembre?",
+  "esperada": {
+   "cifras": [
+    "$600.00"
+   ],
+   "familia": "historia",
+   "sustancia": "la suma de un mes nombrado es de historia: $600.00",
+   "tipo": "vecina"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I spend more in August or in September?",
+  "es": "¿Gasté más en agosto o en septiembre?",
+  "esperada": {
+   "cifras": [
+    "$300.00",
+    "$600.00"
+   ],
+   "familia": "comparar",
+   "sustancia": "dos meses cara a cara son de comparar: agosto $300.00 contra septiembre $600.00",
+   "tipo": "vecina"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend at the supermarket in September?",
+  "es": "¿Cuánto gasté en el súper en septiembre?",
+  "esperada": {
+   "cifras": [
+    "$500.00"
+   ],
+   "familia": "historia",
+   "sustancia": "la suma con filtro en un mes nombrado es de historia: $500.00",
+   "tipo": "vecina"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my biggest single expense?",
+  "es": "¿Cuál fue mi gasto más grande?",
+  "esperada": {
+   "cifras": [
+    "$500.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "la línea más grande es de extremos: el súper de septiembre, $500.00",
+   "tipo": "vecina"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I owe?",
+  "es": "¿Cuánto debo?",
+  "esperada": {
+   "cifras": [],
+   "familia": "deudas",
+   "sustancia": "lo que debo es de deudas: este libro no trae deudas y la respuesta lo dice",
+   "tipo": "vecina"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "In which month was my son born?",
+  "es": "¿En qué mes nació mi hijo?",
+  "esperada": {
+   "familia": "estacionalidad",
+   "razon": "nadie",
+   "sustancia": "el mes de un nacimiento no es la forma de mi año de gasto",
+   "tipo": "abstencion"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "In which month is Christmas?",
+  "es": "¿En qué mes es Navidad?",
+  "esperada": {
+   "familia": "estacionalidad",
+   "razon": "nadie",
+   "sustancia": "el mes de una fiesta del mundo no sale de mis meses anotados",
+   "tipo": "abstencion"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which month is the coldest?",
+  "es": "¿Cuál es el mes más frío?",
+  "esperada": {
+   "familia": "estacionalidad",
+   "razon": "nadie",
+   "sustancia": "el mes más frío es del clima, no de mi gasto: sin la palabra del gasto la puerta no se abre",
+   "tipo": "abstencion"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "In which month does school start?",
+  "es": "¿En qué mes empieza el año escolar?",
+  "esperada": {
+   "familia": "estacionalidad",
+   "razon": "nadie",
+   "sustancia": "el año escolar no es mi año de gasto",
+   "tipo": "abstencion"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which month has 28 days?",
+  "es": "¿Qué mes tiene 28 días?",
+  "esperada": {
+   "familia": "estacionalidad",
+   "razon": "nadie",
+   "sustancia": "los días de un mes del calendario no son una forma de gasto",
+   "tipo": "abstencion"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "In which month am I getting married?",
+  "es": "¿En qué mes me caso?",
+  "esperada": {
+   "familia": "estacionalidad",
+   "razon": "nadie",
+   "sustancia": "mi boda no está en los meses del libro",
+   "tipo": "abstencion"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which is the longest month of the year?",
+  "es": "¿Cuál es el mes más largo del año?",
+  "esperada": {
+   "familia": "estacionalidad",
+   "razon": "nadie",
+   "sustancia": "el mes más largo es del calendario: el «más» sin gasto no abre esta puerta",
+   "tipo": "abstencion"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "In which month does Easter fall?",
+  "es": "¿En qué mes cae Semana Santa?",
+  "esperada": {
+   "familia": "estacionalidad",
+   "razon": "nadie",
+   "sustancia": "la Semana Santa es del calendario del mundo, no de mi año de gasto (la forma del gasto futuro del propio Asesor la contestó síntesis en español y esta familia en inglés antes del veto de sujeto: su caída queda en el acta)",
+   "tipo": "abstencion"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long is the rainy season?",
+  "es": "¿Cuánto dura la temporada de lluvias?",
+  "esperada": {
+   "familia": "estacionalidad",
+   "razon": "nadie",
+   "sustancia": "la temporada de lluvias es del clima: la palabra «temporada» sin mi gasto no abre la puerta",
+   "tipo": "abstencion"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "In which month do mangoes bloom?",
+  "es": "¿En qué mes florecen los mangos?",
+  "esperada": {
+   "familia": "estacionalidad",
+   "razon": "nadie",
+   "sustancia": "la floración de los mangos no es un mes de mi libro",
+   "tipo": "abstencion"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "How do you spell seasonality?",
+  "es": "¿Cómo se escribe estacionalidad?",
+  "esperada": {
+   "familia": "estacionalidad",
+   "razon": "nadie",
+   "sustancia": "la ortografía de la palabra no es la forma del año",
+   "tipo": "abstencion"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "In which month do I spend the most on the moon?",
+  "es": "¿En qué mes gasto más en la luna?",
+  "esperada": {
+   "cifras": [],
+   "familia": "estacionalidad",
+   "sustancia": "gastar «en la luna» no nombra ningún ciudadano y la ausencia se nombra, como con los zapatos: sin gasto con ese nombre no hay mes que buscar",
+   "tipo": "responde"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which is my lucky month?",
+  "es": "¿Cuál es mi mes de suerte?",
+  "esperada": {
+   "familia": "estacionalidad",
+   "razon": "nadie",
+   "sustancia": "mi mes de suerte no se mide en el gasto",
+   "tipo": "abstencion"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "In which month was Faro born?",
+  "es": "¿En qué mes nació Faro?",
+  "esperada": {
+   "familia": "estacionalidad",
+   "razon": "nadie",
+   "sustancia": "el nacimiento de la app no es un mes de mi gasto",
+   "tipo": "abstencion"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "In which month do people go on vacation?",
+  "es": "¿En qué mes se va de vacaciones la gente?",
+  "esperada": {
+   "familia": "estacionalidad",
+   "razon": "nadie",
+   "sustancia": "las vacaciones de la gente no son los meses de mi libro",
+   "tipo": "abstencion"
+  },
+  "familia": "estacionalidad",
+  "id": "ET-35"
+ }
+]

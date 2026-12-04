@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.580",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "El año tiene dos puntas y la media ya se pide por su nombre", en: "The year has two ends, and the average is asked by its name" },
+    points: {
+      es: [
+        "«¿En qué mes gasto menos?» ya no contesta con tu mes de más gasto: el año tiene dos puntas y ahora la pregunta por la suave nombra tu mes más suave, con la misma media de siempre al lado.",
+        "«¿Cuál es mi media de gasto por mes?» ya va a su sitio: la media se contesta como media, sin disfrazarla con el veredicto del mes fuerte, y el Asesor ya oye la palabra «media» en español como oye «promedio».",
+        "En inglés, «in which month do I spend the most?» ya no recibe un «no tengo nada anotado como «which»»: una palabra de pregunta no es una cosa que falte en tu libro. Y tu mes de más gasto ya no se contesta a quien pregunta en qué mes entra más dinero, ni al gasto de la gente en general: la forma es de tu año y de tu gasto.",
+      ],
+      en: [
+        "\"In which month do I spend the least?\" no longer answers with your biggest spending month: the year has two ends, and now the soft-end question names your softest month, with the same average beside it.",
+        "\"What is my average monthly spending?\" goes to its place now: the average is answered as an average, not dressed up in the strongest month's verdict.",
+        "In English, \"in which month do I spend the most?\" no longer gets an \"I have nothing recorded as 'which'\": a question word isn't something missing from your book. And your biggest spending month is no longer served to someone asking which month the most money comes in, or what people in general spend: the shape is your year and your spending.",
+      ],
+    },
+  },
+  {
     version: "1.3.579",
     date: "2026-12-03",
     level: "grande",

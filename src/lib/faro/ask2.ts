@@ -3920,7 +3920,14 @@ const STRAY_STOP = new Set(["mes", "ano", "semana", "dia", "dias", "total", "eso
   /* POD 3 · OLEADA DE AMISTAD (2026-11-29): las palabras de
    * discurso («¿en qué se me fue la plata, EN RESUMEN?») no son
    * un ciudadano ausente: son el modo de pedir la respuesta. */
-  "resumen", "summary", "overall", "brief", "short", "corto", "corta", "plata", "money", "dinero", "billete", "cash", "gasto", "gastos", "spend", "spending", "salidas", "salida", "outgoings"]);
+  "resumen", "summary", "overall", "brief", "short", "corto", "corta", "plata", "money", "dinero", "billete", "cash", "gasto", "gastos", "spend", "spending", "salidas", "salida", "outgoings",
+  /* REGLA DE 50 DE ESTACIONALIDAD (2026-12-03): las palabras
+   * de pregunta en inglés faltaban en la lista — el español
+   * traía las suyas (que, como, cuando, donde, cual, quien)
+   * y el inglés ninguna, así que «in which month…» nombraba
+   * «which» como un ciudadano ausente. Una palabra de
+   * pregunta tras una preposición nunca es un filtro. */
+  "which", "what", "when", "where", "who", "whom", "whose", "why", "how"]);
 
 /** OLA 12 — LA HONESTIDAD DEL FILTRO: la palabra que la pregunta pone
  * en forma de filtro («en comida», «de juguetes») y que no casa con
@@ -8536,8 +8543,24 @@ function estacionalidadAnswer(c: Ctx, folded: string): BankResult | null {
   // «which month do i spend the most») moría fuera — y comparar
   // disfrazaba la segunda con su «mejor mes». La puerta ahora pide la
   // forma (un mes) y el tema (el gasto), en las palabras de la calle.
-  if (!/(en que mes|que mes|cual mes|which month|mes (mas caro|de mas gasto|mas fuerte)|gasto por mes|estacional|temporada)/.test(folded)) return null;
-  if (!/(gasto|gasta|gaste|gastar|compro|compra|se me va|se va|spend|spent|dinero|sale|salio)/.test(folded)) return null;
+  if (!/(en que mes|que mes|cual mes|which month|expensive month|mes (mas caro|de mas gasto|mas fuerte)|gasto por mes|estacional|temporada|season)/.test(folded)) return null;
+  if (!/(gasto|gasta|gaste|gastar|compro|compra|se me va|se va|spend|spent|dinero|money|sale|salio|caro|expensive)/.test(folded)) return null;
+  /* REGLA DE 50 DE ESTACIONALIDAD (2026-12-03): dos cesiones
+   * en la cabeza. La pregunta por la MEDIA a secas es de
+   * promedio — «¿cuál es mi media de gasto por mes?» se
+   * servía con el veredicto del mes fuerte, y su gemela
+   * inglesa ya iba a promedio: sin forma de extremo no hay
+   * forma del año que mostrar, solo la media, y es suya.
+   * Y la pregunta por el mes en que ENTRA más dinero no es
+   * esta familia, que mide el gasto: «¿en qué mes entra
+   * más dinero?» recibía el mes de más gasto. */
+  if (/(media|promedio|average)/.test(folded) && !/(mas gasto|mas fuerte|mas caro|gasto mas|most|strongest|biggest|menos|least|lowest)/.test(folded)) return null;
+  if (/(entra|ingres|recib|gano|gane|cobr|come in|comes in|came in|earned|income)/.test(folded) && !/(gasto|gasta|gaste|spend|spent|sale|salio|se me va|se va)/.test(folded)) return null;
+  /* Y la forma es de MI año: la pregunta por el gasto del
+   * propio Asesor («¿en qué mes gastarás tú?») o por el de
+   * la gente en general no se contesta con mis meses — el
+   * sujeto manda sobre la forma. */
+  if (/(gastaras|gastas tu|do you spend|will you spend|you spend|la gente|todo el mundo|everyone|people (go|spend|travel))/.test(folded)) return null;
   const filter = filterOf(c, folded);
   // OLA 26 (U5, el disfraz): el filtro que no resuelve NO se ignora —
   // la versión anterior respondía el mes TOTAL a «¿en qué mes gasto
@@ -8577,6 +8600,28 @@ function estacionalidadAnswer(c: Ctx, folded: string): BankResult | null {
   const rows = [...byMonth.entries()].sort((a, b) => b[1] - a[1]);
   const avg = Math.round(rows.reduce((a, r) => a + r[1], 0) / rows.length);
   const label = (mk: string) => { const [y, m] = mk.split("-").map(Number); return `${MONTH_LABELS[m][c.lang === "en" ? 1 : 0]} ${y}`; };
+  /* REGLA DE 50 DE ESTACIONALIDAD (2026-12-03): el año
+   * tiene dos puntas y la familia solo nombraba una —
+   * «¿en qué mes gasto menos?» recibía el mes MÁS fuerte,
+   * la respuesta contraria a la pregunta. La forma del
+   * menor nombra el mes más suave con la misma media, y
+   * la figura sigue siendo el año entero. */
+  if (/(gasto menos|menos gasto|mes mas suave|mes mas bajo|se me va menos|menos se me va|spend the least|least|lowest|smallest)/.test(folded)) {
+    const low = rows[rows.length - 1];
+    return {
+      kind: "answer", family: "estacionalidad",
+      verdict: L(c.lang, `Tu mes más suave es ${label(low[0])}: ${c.money(low[1])}. Tu media por mes anotado es ${c.money(avg)} — ese mes gastaste ${avg - low[1] > 0 ? `${c.money(avg - low[1])} por debajo` : "en la media"}.`, `Your softest month is ${label(low[0])}: ${c.money(low[1])}. Your average per recorded month is ${c.money(avg)} — that month ran ${avg - low[1] > 0 ? `${c.money(avg - low[1])} below` : "at the average"}.`),
+      pieces: [...rows].reverse().slice(0, 3).map((r) => ({ label: label(r[0]), minor: r[1] })),
+      note: null, source: ["historial.stream"], lines: rows.length,
+      actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
+      figure: {
+        kind: "meses",
+        points: [...byMonth.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map((r) => ({ label: label(r[0]), minor: r[1] })),
+        band: { floor: 0, median: avg, total: rows[0][1] },
+        note: null,
+      },
+    };
+  }
   return {
     kind: "answer", family: "estacionalidad",
     verdict: L(c.lang, `Tu mes más fuerte es ${label(rows[0][0])}: ${c.money(rows[0][1])}. Tu media por mes anotado es ${c.money(avg)} — ese mes gastaste ${rows[0][1] - avg > 0 ? `${c.money(rows[0][1] - avg)} por encima` : "en la media"}.`, `Your strongest month is ${label(rows[0][0])}: ${c.money(rows[0][1])}. Your average per recorded month is ${c.money(avg)} — that month ran ${rows[0][1] - avg > 0 ? `${c.money(rows[0][1] - avg)} above` : "at the average"}.`),
@@ -13000,7 +13045,7 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
       actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
     };
   }
-  if (/(en promedio|promedio|average)/.test(folded) && /(gast|spend)/.test(folded)) {
+  if (/(en promedio|promedio|average|\bmedia\b)/.test(folded) && /(gast|spend|mensual|monthly|por mes|al mes)/.test(folded)) {
     /* REGLA DE 50 DE PROMEDIO (2026-12-03): el promedio
      * medido no lleva mes nombrado ni futuro: «mi gasto
      * promedio en el súper en diciembre» recibía la media
