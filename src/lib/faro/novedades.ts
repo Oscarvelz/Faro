@@ -48,6 +48,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.602",
+    date: "2026-12-04",
+    level: "grande",
+    title: {
+      es: "La pregunta en figurado, con sus marcos en los dos idiomas",
+      en: "The figurative question, with its frames in both languages",
+    },
+    points: {
+      es: [
+        "La familia que entiende tu forma de hablar («¿estoy palmado?», «¿tengo un dineral?») tenía los marcos de su puerta partidos por idioma: «am I flush?» y «am I loaded?» callaban donde sus gemelas en español se juzgaban, y «tell me if I'm broke» tampoco entraba. Los marcos quedan bilingües y las tres formas reciben el mismo juicio.",
+        "El juicio no cambia: la figura se mide contra los pagos que te quedan este mes, con la vara declarada en la respuesta — poco es que la queda no cubra lo que viene, y mucho es que sobre más del doble.",
+      ],
+      en: [
+        "The family that understands your way of speaking (“am I broke?”, “do I have a fortune?”) had its door frames split by language: “am I flush?” and “am I loaded?” fell silent where their Spanish twins were judged, and “tell me if I'm broke” didn't get in either. The frames are now bilingual and all three forms receive the same judgment.",
+        "The judgment itself doesn't change: the figure is measured against this month's remaining payments, with the yardstick declared in the answer — a little means what's left won't cover what's coming, and a lot means more than twice what's coming is left over.",
+      ],
+    },
+  },
+  {
     version: "1.3.601",
     date: "2026-12-04",
     level: "grande",

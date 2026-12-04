@@ -64,7 +64,7 @@ describe("captura454 · el paquete 65–67 vive en canon", () => {
     assert.ok(ask2.includes("cuanto (debo|deberia|necesito) ahorrar"), "la meta oye «debería»");
     assert.ok(ask2.includes("aguanta|aguantan|aguanto"), "el respaldo oye la primera persona («aguanto»)");
     assert.ok(ask2.includes("debt[- ]?free"), "el futuro oye «debtfree» sin guion ni espacio");
-    assert.ok(ask2.includes("dime si|estoy|ando|am i"), "la figurada oye «Am I broke» sin signos");
+    assert.ok(ask2.includes("dime si|tell me if|estoy|ando|am i"), "la figurada oye «Am I broke» sin signos (y «tell me if» desde la 1.3.602, los marcos bilingües de la Regla de 50 de figurada)");
     assert.ok(ask2.includes("right(\\?|\\.)?\\s*$"), "la confirmación oye «right» sin signo de cierre");
   });
 

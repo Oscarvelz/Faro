@@ -11915,8 +11915,14 @@ function figuradaAnswer(c: Ctx, folded: string): BankResult | null {
   const highFig = /\b(dineral|millonada|fortuna|fortune|flush|loaded)\b/.test(folded);
   if (!lowFig && !highFig) return null;
   const q = folded.includes("?");
-  const isLow = lowFig && (q || /\b(dime si|estoy|ando|am i)\b/.test(folded));
-  const isHigh = !isLow && highFig && (/\b(dime si|tengo|do i have)\b/.test(folded) || (/\bdineral\b/.test(folded) && q));
+  /* REGLA DE 50 DE FIGURADA (2026-12-04): los marcos de la puerta
+   * nacieron partidos por idioma — el bajo oía «dime si» y el alto
+   * no oía «am i» — y «am I flush?», «am I loaded?» y «tell me if
+   * I'm broke» callaban enteros donde sus gemelas firmaban. Los
+   * dos marcos quedan bilingües: la figura manda, el marco solo
+   * confirma que es pregunta de estado. */
+  const isLow = lowFig && (q || /\b(dime si|tell me if|estoy|ando|am i)\b/.test(folded));
+  const isHigh = !isLow && highFig && (/\b(dime si|tell me if|tengo|do i have|am i)\b/.test(folded) || (/\bdineral\b/.test(folded) && q));
   if (!isLow && !isHigh) return null;
   const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
   const left = reading.left;
