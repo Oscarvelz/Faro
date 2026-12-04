@@ -48,6 +48,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.604",
+    date: "2026-12-04",
+    level: "grande",
+    title: {
+      es: "La vigilancia del libro: su canónica inglesa ya entra",
+      en: "The book's watch: its English canonical now gets in",
+    },
+    points: {
+      es: [
+        "La familia que avisa lo que cambió en tu libro sin que preguntes no oía su canónica inglesa: «what changed?» callaba entera, porque la reparación del texto convierte «changed» en «change» y la puerta esperaba la forma sin reparar. La forma reparada entra en la puerta y la pregunta recibe los avisos medidos, como su gemela en español.",
+        "Los avisos no cambian: el salto que pasa la cerca de lo típico, la cuota esperada que no llegó, la deriva paciente — hasta tres por vez, en orden de peso, con la vara declarada en la respuesta.",
+      ],
+      en: [
+        "The family that flags what changed in your book without you asking couldn't hear its English canonical: “what changed?” fell silent, because the text repair turns “changed” into “change” and the door waited for the unrepaired form. The repaired form is now at the door and the question receives the measured flags, like its Spanish twin.",
+        "The flags themselves don't change: the jump that clears the fence of the typical, the expected payment that didn't arrive, the patient drift — at most three at a time, in order of weight, with the bar stated in the answer.",
+      ],
+    },
+  },
+  {
     version: "1.3.603",
     date: "2026-12-04",
     level: "grande",

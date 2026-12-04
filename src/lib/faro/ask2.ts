@@ -11116,10 +11116,14 @@ function derivaAnswer(c: Ctx, folded: string): BankResult | null {
   // «Did anything change…?» no entraba por la puerta («anything
   // change» no era «anything new/off/unusual» ni «what changed») —
   // el barrido F2 de canon la caza; la copia no tenía ese barrido.
+  // REGLA DE 50 DE DERIVA (2026-12-04): la reparación de la puerta
+  // convierte «changed» en «change», así que la alternativa «what
+  // changed» de la puerta era letra muerta — su forma reparada
+  // («what change») entra junto a ella y la canónica firma.
   // HUECO 6 (2026-11-27): la puerta gana las formas de la serie y
   // las formas en singular que normalizeEs deja («donde ves
   // cambio», «hay cambio», «cambio sostenidos»).
-  if (!/(algo (cambio|raro|nuevo)|que cambio|que hay de nuevo|deberia saber|hay (avisos|algo)|avisos|what changed|anything (new|off|unusual|change|changed)|heads up|should i know|did anything|something (change|changed)|que ha cambiado|que categoria cambio|cambio sostenidos|cambio de nivel|algo se disparo|se disparo algo|donde ves cambio|hay cambio|cambiado (mas )?de nivel|cambiaron de nivel|que categoria ha cambiado|se quedo arriba|se quedo asi|se me disparo algo|se quedaron|mantenido (bajando|subiendo)|bajando varios meses|haya disparado|(algun|alguna) cambio|cambio raro|ha crecido mas|crecido mas rapido|algo de mis gastos cambio|haya ido (subiendo|creciendo|aumentando|encareciendo)|ha ido (encareciendo|subiendo|creciendo)|varios meses (subiendo|bajando)|subiendo seguido)/.test(folded)) return null;
+  if (!/(algo (cambio|raro|nuevo)|que cambio|que hay de nuevo|deberia saber|hay (avisos|algo)|avisos|what changed|what change|anything (new|off|unusual|change|changed)|heads up|should i know|did anything|something (change|changed)|que ha cambiado|que categoria cambio|cambio sostenidos|cambio de nivel|algo se disparo|se disparo algo|donde ves cambio|hay cambio|cambiado (mas )?de nivel|cambiaron de nivel|que categoria ha cambiado|se quedo arriba|se quedo asi|se me disparo algo|se quedaron|mantenido (bajando|subiendo)|bajando varios meses|haya disparado|(algun|alguna) cambio|cambio raro|ha crecido mas|crecido mas rapido|algo de mis gastos cambio|haya ido (subiendo|creciendo|aumentando|encareciendo)|ha ido (encareciendo|subiendo|creciendo)|varios meses (subiendo|bajando)|subiendo seguido)/.test(folded)) return null;
   const alerts = driftCandidates(c.state, c.key, c.lang, c.names, c.today);
   const src = ["libros.lineas", "asesor.lectura"];
   if (!alerts.length) {
