@@ -295,6 +295,21 @@ export const FARO_FUNCTION_MAP: FunctionEntry[] = [
     keys: ["asesor", "como voy", "lectura", "advisor", "how am i doing"],
   },
   {
+    // ESCUDRIÑIO · FRENTE C (1.3.610): el trato vivo — la familia
+    // social cita esta función como su fuente: los saludos, las
+    // despedidas y el plural inclusivo viven en la caja misma, con
+    // el repertorio de social.ts; no leen el libro ni abren área.
+    id: "asesor.trato",
+    area: { es: "Asesor", en: "Advisor" },
+    name: { es: "El trato del Asesor", en: "The Advisor's treatment" },
+    does: { es: "Saluda, se despide y conversa en confianza — el trato vivo de la caja, sin cifras.", en: "It greets, says goodbye and talks warmly — the box's live treatment, with no figures." },
+    screen: { es: "Asesor, la caja de preguntas", en: "Advisor, the ask box" },
+    engine: "social.ts · socialKindOf/socialLine + ask2.ts (el espejo)",
+    figures: [],
+    counts: "El trato no cuenta nada del libro: es la forma de hablar, no una lectura. Su repertorio se turna para no repetir la misma forma dos veces seguidas.",
+    keys: ["hola", "saludo", "despedida", "hello", "greeting", "bye"],
+  },
+  {
     id: "asesor.escenarios",
     minMode: "completo",
     area: { es: "Asesor", en: "Advisor" },

@@ -1001,6 +1001,26 @@ export const QUESTION_BANK: BankFamily[] = [
     contradiction: "Un tope calculado del historial («sueles gastar unos 300») NO es un presupuesto: si el usuario no lo fijó, la respuesta no lo disfraza de tope — eso es promedio, otra familia.",
     silences: ["Sin tope fijado para lo nombrado, la única respuesta honesta es la ausencia dicha (la cerca de la fase 1): jamás un tope inventado ni la queda del mes disfrazada.", "«¿Cuánto puedo gastar en…?» sin tope nombrado es factibilidad; «¿cuánto llevo en…?» sin la palabra presupuesto o tope es historia: la palabra manda."],
   },
+  {
+    // ESCUDRIÑIO · FRENTES C Y F (2026-12-04): EL ESPACIO SOCIAL —
+    // nace por el escudriñio, fuera del orden del registro viejo:
+    // los saludos y las despedidas caían en la abstención general
+    // sin ser preguntas de dinero. Su motor es el repertorio de
+    // social.ts, turnado por el índice de la caja (Frente F).
+    id: "social",
+    cap: { es: "el trato vivo: saludos, despedidas y el plural inclusivo, contestados como trato, breves, sin cifras", en: "the live treatment: greetings, farewells and the inclusive plural, answered as treatment, briefly, with no figures" },
+    name: { es: "Social: el saludo, la despedida y el plural inclusivo", en: "Social: the greeting, the farewell and the inclusive plural" },
+    status: "viva",
+    source: ["asesor.trato"],
+    axes: ["la clase (saludo × despedida × plural inclusivo) × la forma del repertorio (turnada, sin repetición seguida)"],
+    canonical: {
+      es: ["Buenas noches", "Hola", "¿Qué tal?", "¿Cómo estamos?", "Hasta luego"],
+      en: ["Good evening", "Hello", "How are we doing?", "See you later"],
+    },
+    answerShape: "El saludo se devuelve en su forma (quien dice buenas noches recibe buenas noches), breve, con la puerta abierta («¿En qué te ayudo?») y NINGUNA sugerencia de dinero. El plural inclusivo («¿cómo estamos?», «¿cómo andamos?») se resuelve a la persona que pregunta y puede contestarse en esa misma forma: muy en confianza, no muy serio, también muy cálido (anexo de Oscar, 2026-12-03). El saludo que ABRE una pregunta se contesta en media línea y la pregunta sigue en su familia. Las gracias a solas no son de esta familia: son el turno nulo del hilo (ola 479) y las acusa la caja sin tocar el marco (1.3.609).",
+    contradiction: "Un saludo con pregunta pegada no se queda en saludo: saluda en media línea y contesta la pregunta.",
+    silences: ["«¿Cómo estás?» y «how are you» no entran aquí: su respuesta vive asentada en el espejo desde antes.", "El saludo jamás dispara sugerencias de preguntas de dinero."],
+  },
 ];
 
 /** Las familias vivas o heredadas: las únicas que un motor puede

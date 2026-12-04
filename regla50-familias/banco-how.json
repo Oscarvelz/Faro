@@ -471,11 +471,10 @@
   "es": "¿Cómo vamos?",
   "en": "How are we doing?",
   "esperada": {
-   "tipo": "abstencion",
-   "familia": "how",
+   "tipo": "vecina",
+   "familia": "social",
    "cifras": [],
-   "sustancia": "El plural no corre: el libro es de una persona y su lectura también.",
-   "razon": "nadie"
+   "sustancia": "ENMIENDA DE CANON (Frente C, 2026-12-04): el anexo del plural inclusivo (Oscar, 2026-12-03) manda sobre la lectura vieja — «¿cómo vamos?» se resuelve a la persona que pregunta y se contesta en su forma, desde el espacio social."
   }
  },
  {
@@ -485,11 +484,10 @@
   "es": "¿Cómo va todo?",
   "en": "How's everything?",
   "esperada": {
-   "tipo": "abstencion",
-   "familia": "how",
+   "tipo": "vecina",
+   "familia": "social",
    "cifras": [],
-   "sustancia": "El «todo» sin objeto ni mes no alcanza a nombrar la lectura: queda corto y calla.",
-   "razon": "aclaracion"
+   "sustancia": "ENMIENDA DE CANON (Frente C, 2026-12-04): «¿cómo va todo?» a secas es un saludo (variante de «¿qué tal?»), no la lectura del mes: lo contesta el espacio social. Con objeto de dinero («¿cómo va todo con mis deudas?») sigue sin ser saludo y calla igual que antes."
   }
  },
  {

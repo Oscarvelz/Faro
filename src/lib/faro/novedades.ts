@@ -48,6 +48,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.610",
+    date: "2026-12-04",
+    level: "grande",
+    topic: "asesor",
+    title: {
+      es: "El Asesor saluda, se despide y te entiende en plural",
+      en: "The Advisor greets you, says goodbye and understands the inclusive plural",
+    },
+    points: {
+      es: [
+        "El trato vivo ya tiene su espacio: «Hola», «Buenas noches», «¿Qué tal?» y «Hasta luego» se contestan como saludo y despedida, breves y con formas variadas — ya no caen en el silencio de «eso no lo sé responder».",
+        "El plural inclusivo se entiende como lo que es: «¿Cómo estamos con las finanzas?» se lee sobre tu libro, igual que «¿Cómo voy?», y «¿Cómo estamos?» a secas se contesta en esa misma forma, en confianza.",
+        "Preguntarle por ti y por él funciona entero: «¿Cómo me llamo yo?» y «¿Sabes mi nombre?» ya no te mandan a Ajustes (eso sigue siendo para «¿Dónde cambio mi nombre?»), y «¿Cuántos años tienes?» o «¿Desde cuándo estás en mi teléfono?» reciben su verdad corta en vez de silencio.",
+      ],
+      en: [
+        "Live treatment now has its own space: “Hello”, “Good evening”, “How's everything?” and “See you later” are answered as greetings and farewells, briefly and in varied forms — they no longer fall into the “I can't answer that” silence.",
+        "The inclusive plural is understood for what it is: “How are we doing with my finances?” is read over your book, just like “How am I doing?”, and a bare “How are we doing?” is answered in that same warm form.",
+        "Asking about yourself and about it works in full: “What's my name?” and “Do you know my name?” no longer send you to Settings (that's still for “Where do I change my name?”), and “How old are you?” or “How long have you been on my phone?” get their short truth instead of silence.",
+      ],
+    },
+  },
+  {
     version: "1.3.608",
     date: "2026-12-04",
     level: "grande",

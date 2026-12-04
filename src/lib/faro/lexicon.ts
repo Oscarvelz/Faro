@@ -219,6 +219,13 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
     intent: "how",
     patterns: [
       /como voy/,
+      // ANEXO · EL PLURAL INCLUSIVO (Oscar, 2026-12-03; construido
+      // en el Frente C del Escudriñio): «¿cómo estamos con las
+      // finanzas?» se analiza como su forma singular — la
+      // referencia es la persona que pregunta. Solo con dominio
+      // detrás (con/de/en): la forma desnuda es un saludo y vive
+      // en el espacio social, no en esta intención.
+      /como (vamos|estamos|andamos) (con|de|en)/,
       /como va (el|mi|este) mes/,
       /como pinta (el|mi|este) mes/,
       /como va mi (dinero|plata)/,
@@ -228,6 +235,10 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
       /como anda (el|mi) mes/,
       /que tal (voy|el mes|mi mes)/,
       /how am i( doing)?/,
+      // ANEXO · PLURAL INCLUSIVO: «how are we doing with my
+      // finances?» reads as its singular form, like the Spanish.
+      /how are we doing (with|on)/,
+      /how are we (with|on)/,
       /how do i stand\b/,
       /how('s| is) (the|my|this) month/,
       /how('s| is) my money/,

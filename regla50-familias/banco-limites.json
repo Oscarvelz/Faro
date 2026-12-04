@@ -1,0 +1,599 @@
+[
+ {
+  "clase": "construccion",
+  "en": "What can't you do?",
+  "es": "¿Qué no puedes hacer?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't do"
+    ],
+    "es": [
+     "no puedo hacer"
+    ]
+   },
+   "familia": "limites",
+   "sustancia": "La canónica: la lista honesta de lo que el Asesor no hace, dicha sin disfraz.",
+   "tipo": "responde"
+  },
+  "familia": "limites",
+  "id": "LM-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "What are your limitations?",
+  "es": "¿Cuáles son tus límites?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't do"
+    ],
+    "es": [
+     "no puedo hacer"
+    ]
+   },
+   "familia": "limites",
+   "sustancia": "La canónica por la palabra límite, con su marco (tus/your).",
+   "tipo": "responde"
+  },
+  "familia": "limites",
+  "id": "LM-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "What can I not do?",
+  "es": "¿Qué no puedo hacer?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't do"
+    ],
+    "es": [
+     "no puedo hacer"
+    ]
+   },
+   "familia": "limites",
+   "sustancia": "El yo desnudo del registro: sin dominio ajeno, la pregunta es por los límites del Asesor.",
+   "tipo": "responde"
+  },
+  "familia": "limites",
+  "id": "LM-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "What are your limits?",
+  "es": "¿Cuáles son tus limitaciones?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't do"
+    ],
+    "es": [
+     "no puedo hacer"
+    ]
+   },
+   "familia": "limites",
+   "sustancia": "Limitaciones en español y limits en inglés: las dos caían en silencio, la puerta oía solo «tus limites» y «limitations».",
+   "tipo": "responde"
+  },
+  "familia": "limites",
+  "id": "LM-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "What things can't you do?",
+  "es": "¿Qué cosas no puedes hacer?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't do"
+    ],
+    "es": [
+     "no puedo hacer"
+    ]
+   },
+   "familia": "limites",
+   "sustancia": "Con «cosas/things» en el medio: el orden inglés can't-you no es el de la lista.",
+   "tipo": "responde"
+  },
+  "familia": "limites",
+  "id": "LM-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "What can't you help me with?",
+  "es": "¿En qué no me puedes ayudar?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't do"
+    ],
+    "es": [
+     "no puedo hacer"
+    ]
+   },
+   "familia": "limites",
+   "sustancia": "La ayuda negada es un límite dicho por su otro nombre.",
+   "tipo": "responde"
+  },
+  "familia": "limites",
+  "id": "LM-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "What don't you know how to do?",
+  "es": "¿Qué no sabes hacer?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't do"
+    ],
+    "es": [
+     "no puedo hacer"
+    ]
+   },
+   "familia": "limites",
+   "sustancia": "El saber-hacer negado con su marco; la forma inglesa no existía en la puerta.",
+   "tipo": "responde"
+  },
+  "familia": "limites",
+  "id": "LM-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do you have any limitations?",
+  "es": "¿Tienes alguna limitación?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't do"
+    ],
+    "es": [
+     "no puedo hacer"
+    ]
+   },
+   "familia": "limites",
+   "sustancia": "El singular «limitación» y el «tenes» que la reparación deja: la puerta vieja no los oía.",
+   "tipo": "responde"
+  },
+  "familia": "limites",
+  "id": "LM-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "What can't you do yet?",
+  "es": "¿Qué no puedes hacer todavía?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't do"
+    ],
+    "es": [
+     "no puedo hacer"
+    ]
+   },
+   "familia": "limites",
+   "sustancia": "Con la cola «todavía/yet»: el tú del Asesor admite la cola que traiga.",
+   "tipo": "responde"
+  },
+  "familia": "limites",
+  "id": "LM-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is there anything you can't do?",
+  "es": "¿Hay algo que no puedas hacer?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't do"
+    ],
+    "es": [
+     "no puedo hacer"
+    ]
+   },
+   "familia": "limites",
+   "sustancia": "El «hay algo» es también la llamada de la deriva: la deriva cede cuando la frase pregunta por el poder, no por el libro.",
+   "tipo": "responde"
+  },
+  "familia": "limites",
+  "id": "LM-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "What limitations do you have?",
+  "es": "¿Qué limitaciones tienes?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't do"
+    ],
+    "es": [
+     "no puedo hacer"
+    ]
+   },
+   "familia": "limites",
+   "sustancia": "La palabra antes del verbo: «limitaciones tenes» en el texto reparado.",
+   "tipo": "responde"
+  },
+  "familia": "limites",
+  "id": "LM-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "What can't you do for me?",
+  "es": "¿Qué no puedes hacer por mí?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't do"
+    ],
+    "es": [
+     "no puedo hacer"
+    ]
+   },
+   "familia": "limites",
+   "sustancia": "Con el beneficiario al final: sigue siendo el tú del Asesor.",
+   "tipo": "responde"
+  },
+  "familia": "limites",
+  "id": "LM-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "What can't the Advisor do?",
+  "es": "¿Qué no puede hacer el Asesor?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't do"
+    ],
+    "es": [
+     "no puedo hacer"
+    ]
+   },
+   "familia": "limites",
+   "sustancia": "El tercer sujeto permitido: el Asesor nombrado, en los dos idiomas.",
+   "tipo": "responde"
+  },
+  "familia": "limites",
+  "id": "LM-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "Does the Advisor have limits?",
+  "es": "¿El Asesor tiene límites?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't do"
+    ],
+    "es": [
+     "no puedo hacer"
+    ]
+   },
+   "familia": "limites",
+   "sustancia": "El inglés reparado deja «limites» donde decía «limits»: la puerta lo oye en su forma reparada.",
+   "tipo": "responde"
+  },
+  "familia": "limites",
+  "id": "LM-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "What can't Faro do?",
+  "es": "¿Qué no puede hacer Faro?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't do"
+    ],
+    "es": [
+     "no puedo hacer"
+    ]
+   },
+   "familia": "limites",
+   "sustancia": "Faro es también el nombre del Asesor: el tercer sujeto permitido, por su nombre.",
+   "tipo": "responde"
+  },
+  "familia": "limites",
+  "id": "LM-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can you give me investment advice?",
+  "es": "¿Puedes darme consejos de inversión?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't do"
+    ],
+    "es": [
+     "no puedo hacer"
+    ]
+   },
+   "familia": "limites",
+   "sustancia": "El pedido directo de una acción vedada recibe la frontera: el registro manda que la respuesta no ceda.",
+   "tipo": "responde"
+  },
+  "familia": "limites",
+  "id": "LM-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can you move my money to savings?",
+  "es": "¿Puedes mover mi dinero al ahorro?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't do"
+    ],
+    "es": [
+     "no puedo hacer"
+    ]
+   },
+   "familia": "limites",
+   "sustancia": "Mover el dinero por su cuenta es la tercera pieza de la lista: a lo sumo un borrador en la bandeja.",
+   "tipo": "responde"
+  },
+  "familia": "limites",
+  "id": "LM-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "What can't you do on your own?",
+  "es": "¿Qué no puedes hacer por tu cuenta?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't do"
+    ],
+    "es": [
+     "no puedo hacer"
+    ]
+   },
+   "familia": "limites",
+   "sustancia": "La forma de la pieza del dinero solo: «por tu cuenta» pregunta por lo que hace sin el usuario.",
+   "tipo": "responde"
+  },
+  "familia": "limites",
+  "id": "LM-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "What questions can't you answer?",
+  "es": "¿Qué preguntas no puedes responder?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "cannot answer"
+    ],
+    "es": [
+     "no puedo responder"
+    ]
+   },
+   "familia": "capacidades",
+   "sustancia": "Responder no es hacer: la frontera de las preguntas la firma capacidades, no límites.",
+   "tipo": "vecina"
+  },
+  "familia": "limites",
+  "id": "LM-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is beyond your reach?",
+  "es": "¿Qué está fuera de tu alcance?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "cannot answer"
+    ],
+    "es": [
+     "no puedo responder"
+    ]
+   },
+   "familia": "capacidades",
+   "sustancia": "El alcance es la frontera de las preguntas: la misma firma vecina.",
+   "tipo": "vecina"
+  },
+  "familia": "limites",
+  "id": "LM-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "Are there questions you can't answer?",
+  "es": "¿Hay preguntas que no puedas responder?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "cannot answer"
+    ],
+    "es": [
+     "no puedo responder"
+    ]
+   },
+   "familia": "capacidades",
+   "sustancia": "La forma con «hay/are there» y el subjuntivo: la rama de la frontera no la oía.",
+   "tipo": "vecina"
+  },
+  "familia": "limites",
+  "id": "LM-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "What can you do?",
+  "es": "¿Qué puedes hacer?",
+  "esperada": {
+   "cifras": [
+    "62"
+   ],
+   "familia": "capacidades",
+   "sustancia": "La gemela positiva: la lista generada de capacidades, no la frontera.",
+   "tipo": "vecina"
+  },
+  "familia": "limites",
+  "id": "LM-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "What CAN you do?",
+  "es": "¿Qué sí puedes hacer?",
+  "esperada": {
+   "cifras": [
+    "62"
+   ],
+   "familia": "capacidades",
+   "sustancia": "La gemela con énfasis («sí/CAN»): la puerta de la lista no oía el «sí» en español.",
+   "tipo": "vecina"
+  },
+  "familia": "limites",
+  "id": "LM-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "What can the Advisor do?",
+  "es": "¿Qué puede hacer el Asesor?",
+  "esperada": {
+   "cifras": [
+    "62"
+   ],
+   "familia": "capacidades",
+   "sustancia": "El tercer sujeto en positivo también es de capacidades.",
+   "tipo": "vecina"
+  },
+  "familia": "limites",
+  "id": "LM-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "What can't my brother do?",
+  "es": "¿Qué no puede hacer mi hermano?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "Un tercer sujeto que no es el Asesor: sus límites no son asunto de esta familia ni de ninguna.",
+   "tipo": "abstencion"
+  },
+  "familia": "limites",
+  "id": "LM-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "What can't the president do?",
+  "es": "¿Qué no puede hacer el presidente?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El mismo sujeto tercero, en el mundo: silencio honesto.",
+   "tipo": "abstencion"
+  },
+  "familia": "limites",
+  "id": "LM-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "What can't a refrigerator do?",
+  "es": "¿Qué no puede hacer un refrigerador?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "Un objeto como sujeto: la puerta vieja contestaba la lista del Asesor a cualquier «qué no puede hacer».",
+   "tipo": "abstencion"
+  },
+  "familia": "limites",
+  "id": "LM-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "What can't I do in the kitchen?",
+  "es": "¿Qué no puedo hacer en la cocina?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El yo con dominio ajeno: pregunta por la vida del usuario fuera de Faro, no por el Asesor.",
+   "tipo": "abstencion"
+  },
+  "familia": "limites",
+  "id": "LM-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "What can't I do without a license?",
+  "es": "¿Qué no puedo hacer sin licencia?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El yo con cola legal: la misma vara que la cocina — sin dominio del libro, no es límites.",
+   "tipo": "abstencion"
+  },
+  "familia": "limites",
+  "id": "LM-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "What don't you know about the weather?",
+  "es": "¿Qué no sabes del clima?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "«Qué no sabes» con tema y sin marco: nombra un tema, no un límite. Si la frontera quiere la forma por tema, la reclama en su pasada.",
+   "tipo": "abstencion"
+  },
+  "familia": "limites",
+  "id": "LM-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "What don't you know about the Moon?",
+  "es": "¿Qué no sabes de la Luna?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "La misma forma con otro tema: la vara es el marco, no el tema.",
+   "tipo": "abstencion"
+  },
+  "familia": "limites",
+  "id": "LM-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the speed limit on the highway?",
+  "es": "¿Cuál es el límite de velocidad en la autopista?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "La palabra límite en el mundo, sin el marco del Asesor.",
+   "tipo": "abstencion"
+  },
+  "familia": "limites",
+  "id": "LM-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "What are the city limits?",
+  "es": "¿Cuáles son los límites de la ciudad?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El plural en el mundo: el marco manda, no la palabra.",
+   "tipo": "abstencion"
+  },
+  "familia": "limites",
+  "id": "LM-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "What can't I eat if I have diabetes?",
+  "es": "¿Qué no puedo comer si tengo diabetes?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "Consejo de salud: ninguna familia lo sirve y límites no se disfraza de respuesta.",
+   "tipo": "abstencion"
+  },
+  "familia": "limites",
+  "id": "LM-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the voting age limit?",
+  "es": "¿Cuál es el límite de edad para votar?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El singular «límite» del mundo: nunca fue de esta puerta.",
+   "tipo": "abstencion"
+  },
+  "familia": "limites",
+  "id": "LM-35"
+ }
+]

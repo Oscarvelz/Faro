@@ -48,6 +48,7 @@
  */
 import { bookMode, readAdvisor, type BookMode } from "./advisor.ts";
 import { cleanAdvisorName, defaultAdvisorName, renameAskBack, renameQuestion } from "./advisorname.ts";
+import { greetingPrefixOf, socialKindOf, socialLine } from "./social.ts";
 import { ageOn, dateText, ownAgeDeclaredOf, ownBirthdateOf, parseDatePhrase, personByRelation, personHasRealName, personSaveQuestion, relationFromText, relationWord, type PersonSave } from "./person-registry.ts";
 import { nextBirthday } from "./people.ts";
 import { makeNamer } from "./defaults.ts";
@@ -88,7 +89,7 @@ export type BankFamilyId =
   | "deudas" | "confirmacion" | "sintesis"
   | "promedio" | "relator" | "frecuencia" | "precio-tiempo" | "regla"
   | "simulador" | "estacionalidad" | "reparto" | "aprendizaje"
-  | "porque" | "falta" | "series" | "factibilidad" | "ingreso" | "deriva" | "ausencia" | "identidad" | "total" | "figurada" | "proyeccion" | "seguro" | "cargo" | "tasa" | "frontera";
+  | "porque" | "falta" | "series" | "factibilidad" | "ingreso" | "deriva" | "ausencia" | "identidad" | "total" | "figurada" | "proyeccion" | "seguro" | "cargo" | "tasa" | "frontera" | "social";
 
 export type BankPiece = { label: string; minor: number };
 /* OLA 27 · EL GRAFO QUE EXPLICA (investigación II, mecanismos #1 y
@@ -18859,8 +18860,10 @@ function registroAnswer(c: Ctx, folded: string, rawR: string, bareSelf: string, 
   // — la marca whoami viaja y la caja compone con el nombre de la
   // cuenta; el veredicto de aquí es el de SIN nombre elegido: su
   // razón y su invitación.
-  if (/^(quien soy( yo)?|como me llamo|sabes quien soy|quien es que soy)$/.test(bareSelf)
-    || /^(who am i|what'?s my name|what is my name|do you know who i am|what do you call me)$/.test(bareSelf)) {
+  if (/^(quien soy( yo)?|como me llamo|como me llamo yo|sabes quien soy|quien es que soy|sabes mi nombre|conoces mi nombre|sabes como me llamo|sabes como me llamo yo)$/.test(bareSelf)
+    || /^(sabes|conoces) mi nombre como me llamo( yo)?$/.test(bareSelf)
+    || /^(who am i|what'?s my name|what is my name|do you know who i am|what do you call me|do you know my name)$/.test(bareSelf)
+    || /^do you know my name what'?s my name$/.test(bareSelf)) {
     return mk(L(lang,
       "Todavía no me has dicho tu nombre: en tu cuenta no hay un nombre elegido, así que no sé cómo te llamas. Puedes ponerlo en Ajustes, junto a mi nombre, y desde ahí te reconozco por él.",
       "You haven't told me your name yet: there's no chosen name on your account, so I don't know what you're called. You can set it in Settings, next to my name, and from then on I'll know you by it."),
@@ -19335,10 +19338,21 @@ export function answerBankQuestion(
   askFrame?: AskFrame | null,
   self?: AskSelf,
 ): BankResult {
-  const r = answerBankQuestionInner(state, key, lang, names, raw, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+  const r0 = answerBankQuestionInner(state, key, lang, names, raw, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+  let r = r0;
   if (r.kind !== "unknown" && "family" in r) {
     const mother = SUBLABEL_MOTHER[r.family as string];
-    if (mother) return { ...r, family: mother };
+    if (mother) r = { ...r, family: mother };
+  }
+  /* ESCUDRIÑIO · FRENTE C (2026-12-04): EL SALUDO QUE ABRE UNA
+   * PREGUNTA — «Buenas noches, ¿cuánto me queda?» se contesta
+   * saludo corto y la pregunta, en ese orden: la media línea del
+   * saludo va antepuesta al veredicto, sin tocar la respuesta. El
+   * saludo a solas y las respuestas del espejo (persona, Asesor)
+   * no la reciben: ya son trato en sí mismas. */
+  if (r.kind === "answer" && "verdict" in r && r.family !== "social" && r.family !== "meta") {
+    const g = greetingPrefixOf(raw);
+    if (g) r = { ...r, verdict: `${g} ${r.verdict}` };
   }
   return r;
 }
@@ -19459,6 +19473,22 @@ function answerSingle(
         { nameCall: { form, variant: c.callIndex } },
       );
     }
+    // (1b) ESCUDRIÑIO · FRENTES C Y F (2026-12-04) · EL ESPACIO
+    // SOCIAL: el saludo a solas, la despedida y el plural
+    // inclusivo («¿cómo estamos?») no son preguntas de dinero ni
+    // la abstención general: son trato, con su repertorio en
+    // social.ts, turnado por el índice de la caja para no sonar a
+    // disco rayado. No dispara ninguna sugerencia de dinero: abre
+    // la puerta y nada más. Las gracias a solas no entran: son el
+    // turno nulo del hilo (ola 479) y las acusa la caja (1.3.609).
+    const sk = socialKindOf(bareSelf, c.lang);
+    if (sk) {
+      return {
+        kind: "answer", family: "social",
+        verdict: socialLine(c.lang, sk, c.callIndex),
+        pieces: [], note: null, source: [], lines: 0,
+      };
+    }
     // (2) EL RENOMBRE: el candidato se lee del texto tal como se
     // escribió (rawR conserva mayúsculas y acentos: «Lumí» llega
     // «Lumí»); la intención sin nombre pide el nombre de vuelta.
@@ -19504,6 +19534,24 @@ function answerSingle(
       return selfAnswer(c.advisorName
         ? L(c.lang, `Me llamo ${mine}. Soy tu Asesor en Faro — pregúntame por tu dinero cuando quieras.`, `My name is ${mine}. I'm your Advisor in Faro — ask me about your money any time.`)
         : L(c.lang, `Me llamo ${mine} — así nací en Faro. Si quieres ponerme otro nombre, dime «quiero llamarte…» y lo cambiamos entre los dos.`, `My name is ${mine} — that's how I was born in Faro. If you'd like to give me another name, say “I want to call you…” and we'll change it together.`));
+    }
+    /* ESCUDRIÑIO · FRENTE C (2026-12-04): LA EDAD DEL ASESOR Y SU
+     * DESDE CUÁNDO. «¿Cuántos años tienes tú?» caía en la
+     * abstención general y «¿desde cuándo estás en mi teléfono?»
+     * la robaba la antigüedad de las deudas. Las dos son del
+     * Asesor mismo: la edad se contesta con la verdad corta (no
+     * tengo años: no nací, vengo con la app) y el desde cuándo
+     * declara su dato ausente — el día en que Faro llegó al
+     * teléfono no vive en el libro, y no se inventa una fecha. */
+    if (/(cuantos anos tienes|que edad tienes|how old are you|what'?s your age|what is your age)/.test(folded)) {
+      return selfAnswer(c.callIndex % 2 === 0
+        ? L(c.lang, "No tengo años: no nací como las personas — vengo con Faro, dentro de la app, en tu teléfono. Los años que sí cuento son los de tu libro.", "I have no age: I wasn't born like people are — I come with Faro, inside the app, on your phone. The years I do count are your book's.")
+        : L(c.lang, "Años, ninguno: soy el Asesor de Faro y existo dentro de la app, no en un calendario. Si me preguntas por tiempo, el que mido es el de tu dinero.", "Years, none: I'm Faro's Advisor and I exist inside the app, not on a calendar. If you ask me about time, the kind I measure is your money's."));
+    }
+    if (/(desde cuando (estas|vives|andas|trabajas)|cuanto tiempo (llevas|tienes) (aqui|en mi telefono|en este telefono|conmigo|en faro)|how long have you been (here|on my phone|with me|in faro)|since when (are|have) you)/.test(folded)) {
+      return selfAnswer(L(c.lang,
+        "Eso no te lo puedo decir con fecha: el día en que Faro llegó a tu teléfono no vive en tu libro. Estoy aquí desde que abriste la app por primera vez, y desde entonces leo este libro contigo.",
+        "That I can't tell you with a date: the day Faro arrived on your phone doesn't live in your book. I've been here since you first opened the app, and since then I've been reading this book with you."));
     }
     if (/(chatgpt|gemini|gpt(?![a-z])|grok|claude|modelo de lenguaje|language model|que modelo|what model)/.test(folded)) {
       return selfAnswer(L(c.lang,

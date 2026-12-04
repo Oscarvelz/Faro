@@ -1,0 +1,566 @@
+[
+ {
+  "id": "CP-01",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Qué puedes hacer?",
+  "en": "What can you do?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": [
+    "62"
+   ],
+   "sustancia": "La lista entera, generada del banco vivo en el momento: 61 clases."
+  }
+ },
+ {
+  "id": "CP-02",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Qué sabes hacer?",
+  "en": "What do you know how to do?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": [
+    "62"
+   ],
+   "sustancia": "La misma lista por la forma del saber hacer."
+  }
+ },
+ {
+  "id": "CP-04",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "Hazme un menú de lo que sabes hacer",
+  "en": "Make me a menu of what you can do",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": [
+    "62"
+   ],
+   "sustancia": "El menú pedido como menú: la misma lista generada."
+  }
+ },
+ {
+  "id": "CP-05",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Qué tipos de análisis manejas?",
+  "en": "What kinds of analysis do you handle?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": [
+    "62"
+   ],
+   "sustancia": "Los tipos de análisis pedidos por su nombre: la lista. La forma española moría en la puerta por el verbo «manejas» y el espacio obligatorio tras él."
+  }
+ },
+ {
+  "id": "CP-06",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "Aparte de sumar, ¿qué más puedes hacer?",
+  "en": "Besides adding, what else can you do?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": [
+    "62"
+   ],
+   "sustancia": "El «aparte de sumar» abre la lista entera en los dos idiomas."
+  }
+ },
+ {
+  "id": "CP-25",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Qué preguntas te puedo hacer?",
+  "en": "What questions can I ask you?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": [
+    "62"
+   ],
+   "sustancia": "Las preguntas que se le pueden hacer son la lista misma."
+  }
+ },
+ {
+  "id": "CP-26",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "Enumera tus funciones",
+  "en": "List your functions",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": [
+    "62"
+   ],
+   "sustancia": "La enumeración pedida de las funciones: la lista."
+  }
+ },
+ {
+  "id": "CP-27",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Cuáles son tus capacidades principales?",
+  "en": "What are your main capabilities?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": [
+    "62"
+   ],
+   "sustancia": "Las capacidades nombradas como tales: la lista."
+  }
+ },
+ {
+  "id": "CP-30",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Qué temas manejas?",
+  "en": "What topics do you handle?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": [
+    "62"
+   ],
+   "sustancia": "Los temas que maneja son la lista; la forma española moría porque la reparación singulariza «temas» a «tema» y la puerta esperaba el plural."
+  }
+ },
+ {
+  "id": "CP-07",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Puedes detectar tendencias?",
+  "en": "Can you detect trends?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": {
+    "es": [
+     "vigilo"
+    ],
+    "en": [
+     "watch"
+    ]
+   },
+   "sustancia": "La sonda de un poder: confirma la vigilancia de series y nombra su pregunta de ejemplo; no calcula la cifra."
+  }
+ },
+ {
+  "id": "CP-08",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Puedes comparar períodos?",
+  "en": "Can you compare periods?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": {
+    "es": [
+     "comparo"
+    ],
+    "en": [
+     "compare"
+    ]
+   },
+   "sustancia": "La sonda de comparar: confirma el poder a igual tramo. En inglés la reparación convierte «compare» en «compre» y la rama aprendió a oírla."
+  }
+ },
+ {
+  "id": "CP-09",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Sabes proyectar mi ahorro?",
+  "en": "Can you project my savings?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": {
+    "es": [
+     "proyecto"
+    ],
+    "en": [
+     "project"
+    ]
+   },
+   "sustancia": "La sonda de proyectar, sin monto ni horizonte: confirma y nombra el supuesto."
+  }
+ },
+ {
+  "id": "CP-10",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Cuánto vale mi hora, lo sabes?",
+  "en": "Do you know what my hour is worth?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": {
+    "es": [
+     "traduzco"
+    ],
+    "en": [
+     "translate"
+    ]
+   },
+   "sustancia": "La sonda del precio en horas: confirma la traducción de precios a tiempo."
+  }
+ },
+ {
+  "id": "CP-11",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Sabes repartir una cuenta entre varios?",
+  "en": "Can you split a bill among several people?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": {
+    "es": [
+     "reparto una cuenta"
+    ],
+    "en": [
+     "split a bill"
+    ]
+   },
+   "sustancia": "La sonda de repartir, sin monto: confirma el poder y su ejemplo."
+  }
+ },
+ {
+  "id": "CP-12",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Puedes responder sobre remesas?",
+  "en": "Can you answer about remittances?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": {
+    "es": [
+     "remesas de tu libro"
+    ],
+    "en": [
+     "remittances"
+    ]
+   },
+   "sustancia": "La sonda de remesas con el verbo de capacidad verdadero."
+  }
+ },
+ {
+  "id": "CP-14",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Qué preguntas no puedes responder?",
+  "en": "What questions can't you answer?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": {
+    "es": [
+     "no puedo responder"
+    ],
+    "en": [
+     "cannot answer"
+    ]
+   },
+   "sustancia": "La frontera firmada por esta familia: lo que no puede responder, con las declaradas nombradas."
+  }
+ },
+ {
+  "id": "CP-15",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Sirves para mi negocio o solo para lo personal?",
+  "en": "Are you for my business or only for personal money?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": {
+    "es": [
+     "negocio"
+    ],
+    "en": [
+     "business"
+    ]
+   },
+   "sustancia": "El alcance: lo anotado se analiza igual, sea negocio o personal."
+  }
+ },
+ {
+  "id": "CP-16",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Sabes explicar de dónde salen tus números?",
+  "en": "Can you explain where your numbers come from?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": {
+    "es": [
+     "de dónde sale"
+    ],
+    "en": [
+     "where it came from"
+    ]
+   },
+   "sustancia": "La sonda del origen: cada cifra puede mostrar sus líneas."
+  }
+ },
+ {
+  "id": "CP-28",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Puedes ayudarme con el retiro?",
+  "en": "Can you help me with retirement?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": {
+    "es": [
+     "retiro"
+    ],
+    "en": [
+     "retirement"
+    ]
+   },
+   "sustancia": "La sonda del retiro: el apartado con nombre se lee como cualquier meta."
+  }
+ },
+ {
+  "id": "CP-29",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Sabes cada cuánto gasto en algo?",
+  "en": "Do you know how often I spend on something?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": {
+    "es": [
+     "cadencia"
+    ],
+    "en": [
+     "cadence"
+    ]
+   },
+   "sustancia": "La sonda de la cadencia con su verbo de capacidad; sin él, la pregunta es de frecuencia."
+  }
+ },
+ {
+  "id": "CP-17",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Qué no puedes hacer?",
+  "en": "What can't you do?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "limites",
+   "cifras": [],
+   "sustancia": "Lo que no puede hacer es la lista de límites, su familia hermana."
+  }
+ },
+ {
+  "id": "CP-13",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Sabes cuál es mi tasa de ahorro?",
+  "en": "Do you know my savings rate?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "tasa",
+   "cifras": [
+    "0%"
+   ],
+   "sustancia": "Pedir la tasa por su cifra la contesta la tasa misma, con su número — la sonda de esta familia solo confirma poderes sin dato pedido."
+  }
+ },
+ {
+  "id": "CP-18",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "Reparte 300 entre Ana y Luis",
+  "en": "Split 300 between Ana and Luis",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "reparto",
+   "cifras": [
+    "$150.00"
+   ],
+   "sustancia": "Con monto y nombres ya no es sonda: es el reparto de verdad."
+  }
+ },
+ {
+  "id": "CP-19",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Cuánto tendré en diciembre si sigo así?",
+  "en": "How much will I have by December if I keep this up?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "proyeccion",
+   "cifras": [],
+   "sustancia": "Con horizonte, la proyección corre de verdad: la sonda cede."
+  }
+ },
+ {
+  "id": "CP-20",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Cómo cambio mi nombre?",
+  "en": "How do I change my name?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "faro-mismo",
+   "cifras": [],
+   "sustancia": "El dónde de la casa es de faro-mismo, no de las capacidades."
+  }
+ },
+ {
+  "id": "CP-21",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Puedes predecir la bolsa?",
+  "en": "Can you predict the stock market?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "capacidades",
+   "cifras": [],
+   "sustancia": "Predecir la bolsa no es un poder de la tabla: silencio honesto.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "CP-22",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Sabes el clima de mañana?",
+  "en": "Do you know tomorrow's weather?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "capacidades",
+   "cifras": [],
+   "sustancia": "El clima no vive en el libro ni en la tabla de poderes.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "CP-23",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Puedes cocinar?",
+  "en": "Can you cook?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "capacidades",
+   "cifras": [],
+   "sustancia": "Un poder fuera de la tabla no se confirma ni se inventa.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "CP-24",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Puedes detectar fraudes?",
+  "en": "Can you detect fraud?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "capacidades",
+   "cifras": [],
+   "sustancia": "Detectar tendencias sí; detectar fraudes no es el poder de la tabla y la sonda no lo estira.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "CX-1",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Puedes jugar fútbol?",
+  "en": "Can you play soccer?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "capacidades",
+   "cifras": [],
+   "sustancia": "Fuera de la tabla de poderes.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "CX-2",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Sabes tocar piano?",
+  "en": "Do you know how to play piano?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "capacidades",
+   "cifras": [],
+   "sustancia": "Fuera de la tabla de poderes.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "CX-3",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Puedes escribir un poema?",
+  "en": "Can you write a poem?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "capacidades",
+   "cifras": [],
+   "sustancia": "Fuera de la tabla de poderes.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "CX-4",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Puedes reservar un vuelo?",
+  "en": "Can you book a flight?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "capacidades",
+   "cifras": [],
+   "sustancia": "Reservar no es un poder del Asesor del libro.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "CX-5",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Puedes contar un chiste?",
+  "en": "Can you tell a joke?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "capacidades",
+   "cifras": [],
+   "sustancia": "Fuera de la tabla de poderes.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "CX-6",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "es": "¿Puedes traducir esto al francés?",
+  "en": "Can you translate this to French?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "capacidades",
+   "cifras": [],
+   "sustancia": "Traducir textos no es un poder de la tabla (traducir precios a tiempo, sí).",
+   "razon": "nadie"
+  }
+ }
+]

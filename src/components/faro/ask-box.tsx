@@ -163,6 +163,11 @@ export function AskBox() {
   // sí misma o de su gente espera su sí aquí, como el renombre.
   const [pendingPersonSave, setPendingPersonSave] = useState<PersonSave | null>(null);
   const nameCallCount = useRef(0);
+  // ESCUDRIÑIO · FRENTE F: el contador del trato vivo — cada
+  // respuesta social (saludo, despedida, plural inclusivo) lo
+  // avanza, para que el repertorio de social.ts se turne y la
+  // misma entrada no suene dos veces seguidas con la misma forma.
+  const tratoCount = useRef(0);
   const greetSpentRef = useRef(false);
   const [greet, setGreet] = useState<string | null>(() => {
     const now = new Date();
@@ -479,7 +484,8 @@ export function AskBox() {
     // OLA 32 (Familia 4, Q32-4): la caja enhebra también su marco §20
     // vivo a la cascada — el turno del «¿por qué?» lo devuelve intacto
     // (porqueResult lo conserva), en vez de cerrarlo con r.frame ?? null.
-    let r = fu ?? answerBankQuestion(session.ledger, key, lang, names, clean, ctx(), todayLocal(), pin, mode, patterns, convo, frame, { advisorName, greetPending: greet != null && !greetSpentRef.current, callIndex: nameCallCount.current });
+    let r = fu ?? answerBankQuestion(session.ledger, key, lang, names, clean, ctx(), todayLocal(), pin, mode, patterns, convo, frame, { advisorName, greetPending: greet != null && !greetSpentRef.current, callIndex: nameCallCount.current + tratoCount.current });
+    if (!fu && r.kind === "answer" && r.family === "social") tratoCount.current += 1;
     // 1.3.537 · EL LLAMADO Y EL RENOMBRE, al presentar: el motor oye
     // el nombre a solas y el renombre; la línea que la persona lee
     // la compone la caja — con SU nombre, por la lista cerrada — y

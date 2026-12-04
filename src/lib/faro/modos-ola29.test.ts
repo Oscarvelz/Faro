@@ -349,8 +349,8 @@ const MAPA_EXCEPCIONES: Record<string, { llega: string; razon: string }> = {
 };
 
 describe("ola29 · F5b el barrido del mapa: cada entrada se alcanza por sus keys (E29-F2)", () => {
-  it("las 38 entradas × sus keys por functionOfQuestion, con las excepciones escritas", () => {
-    assert.equal(FARO_FUNCTION_MAP.length, 38, "el mapa tiene 38 entradas");
+  it("las 39 entradas × sus keys por functionOfQuestion, con las excepciones escritas", () => {
+    assert.equal(FARO_FUNCTION_MAP.length, 39, "el mapa tiene 39 entradas (la 39, «asesor.trato», nació con la familia social en la 1.3.610 — Frente C del Escudriñio)");
     for (const f of FARO_FUNCTION_MAP) {
       for (const k of f.keys) {
         const got = functionOfQuestion(foldQ(k))?.id ?? null;
