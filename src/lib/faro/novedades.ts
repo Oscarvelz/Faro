@@ -48,6 +48,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.603",
+    date: "2026-12-04",
+    level: "grande",
+    title: {
+      es: "El ingreso habitual, con su propia palabra en la puerta",
+      en: "Your habitual income, with its own word at the door",
+    },
+    points: {
+      es: [
+        "La familia que responde cuánto ganas normalmente no oía su propia palabra: «¿cuál es mi ingreso habitual?» callaba entera donde su gemela en inglés firmaba. La marca «habitual» entra en su puerta y la forma se sirve con el típico de tus meses.",
+        "«¿Cuánto gano en promedio?» caía en el mes en curso donde su gemela inglesa firmaba la costumbre: la marca entra también, y el promedio de tu gasto queda intacto en su propia familia, porque la puerta sigue exigiendo el verbo del ingreso.",
+      ],
+      en: [
+        "The family that answers how much you normally earn couldn't hear its own word: “what is my habitual income?” in Spanish fell silent where its English twin was answered. The “habitual” mark is now at its door and the form is served with the typical of your months.",
+        "“How much do I earn?” with “en promedio” in Spanish fell to the current month where its English twin signed the habit: that mark is in too, and the average of your spending stays untouched in its own family, because the door still requires the income verb.",
+      ],
+    },
+  },
+  {
     version: "1.3.602",
     date: "2026-12-04",
     level: "grande",

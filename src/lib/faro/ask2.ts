@@ -9219,7 +9219,15 @@ function ingresoConcepto(c: Ctx, folded: string): { name: string; thisMonth: num
  * meses anotados del concepto — nunca el mes en curso disfrazado
  * de costumbre. */
 function ingresoHabitualAnswer(c: Ctx, folded: string): BankResult | null {
-  const habitual = /(normalmente|por lo general|generalmente|de siempre|suelo|solia|tipico|por lo regular|mes con mes|usualmente|normally|usually|typical|tend to|on average|in general|as a rule|my usual|regular)/.test(folded);
+  /* REGLA DE 50 DE INGRESO (2026-12-04): la lista de marcas del
+   * hábito no traía la palabra de la propia familia — «habitual»
+   * — y «¿cuál es mi ingreso habitual?» callaba entera donde su
+   * gemela firmaba por «usual»; y «en promedio» tampoco estaba,
+   * así que «¿cuánto gano en promedio?» caía en historia (el mes)
+   * donde «on average» firmaba el hábito. Las dos marcas entran:
+   * la puerta sigue exigiendo el verbo del ingreso, así que los
+   * promedios del gasto quedan en su casa. */
+  const habitual = /(normalmente|por lo general|generalmente|de siempre|suelo|solia|tipico|habitual|en promedio|por lo regular|mes con mes|usualmente|normally|usually|typical|tend to|on average|in general|as a rule|my usual|regular)/.test(folded);
   if (!habitual) return null;
   if (!/(gano|ganar|ganas|entra|entran|ingreso|sueldo|salario|pagan|make|earn|come in|comes in|income|salary|paycheck|get paid)/.test(folded)) return null;
   if (/(pasado|pasada|ayer|anteayer|last (month|payday|week|year)|este ano|this year|ultimos|hace \d|en (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b|in (january|february|march|april|may|june|july|august|september|october|november|december)\b)/.test(folded)) return null;
