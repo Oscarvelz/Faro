@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.582",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "Las suscripciones, medidas contra sí mismas", en: "Subscriptions, measured against themselves" },
+    points: {
+      es: [
+        "Pregunta por una suscripción por su nombre y el Asesor mide ESA: si subió, si no subió, o si solo tiene un cobro anotado. Ya no contesta con la subida de otra.",
+        "También dice cuándo se cobra la que nombras, y el costo de tus suscripciones al año ya entiende el «pago» en los dos idiomas.",
+        "Y lo que no es una serie de tu libro ya no recibe su respuesta: el precio de la gasolina, la renta o las suscripciones de otra persona quedan fuera, cada uno con su razón.",
+      ],
+      en: [
+        "Ask about a subscription by name and the Advisor measures THAT one: whether it went up, whether it didn't, or whether it only has one recorded charge. It no longer answers with another one's rise.",
+        "It also says when the one you name is charged, and the yearly cost of your subscriptions now understands the pay forms in both languages.",
+        "And what isn't a series in your book no longer gets its answer: the price of gas, the rent, or someone else's subscriptions stay out, each with its reason.",
+      ],
+    },
+  },
+  {
     version: "1.3.581",
     date: "2026-12-03",
     level: "menor",

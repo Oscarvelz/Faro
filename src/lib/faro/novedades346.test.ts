@@ -104,10 +104,11 @@ test("346 · el anuncio: una sola tarjeta, la grande más nueva sin ver", () => 
   // 1.3.567 («El envío que se propone, no se impone») y la
   // 1.3.568 («El mundo que no pasó, medido») y la
   // 1.3.569 («Tus deudas, planas y sin disfraz») y la
-  // 1.3.580 («El año tiene dos puntas y la media ya se pide por su nombre») — la grande más nueva es la 580 (la 543 nació menor: la cura de un defecto señalado).
-  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.580");
+  // 1.3.580 («El año tiene dos puntas y la media ya se pide por su nombre») y la
+  // 1.3.582 («Las suscripciones, medidas contra sí mismas») — la grande más nueva es la 582 (la 543 nació menor: la cura de un defecto señalado).
+  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.582");
   // Desde la 342 (menor): la grande más nueva del tramo es una sola, no una pila.
-  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.580");
+  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.582");
   // El tramo (seen, current] no incluye lo ya visto ni lo futuro.
   const tramo = newsBetween("1.3.340", "1.3.344").map((n) => n.version);
   assert.deepEqual(tramo, ["1.3.344", "1.3.343", "1.3.342"]);

@@ -625,6 +625,13 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
    * del contrafactual y el ritmo con horizonte, de la
    * proyección: esta familia calla para que juzguen. */
   if (/(si (dejo|dejara|dejase)|dejando de|sin gastar en|if i (stop|quit|stopped)|hubiera|hubiese|habria|hadn'?t|if i'?d|would'?ve)/.test(folded)) return { kind: "unknown" };
+  /* REGLA DE 50 DE SERIES (2026-12-03): el ahorro QUE
+   * TRAERÍA cancelar algo tampoco es el stock — «¿cuánto me
+   * ahorraría si cancelo el gimnasio?» se servía como «En
+   * ahorros tienes $0.00»: el condicional con su cancelación
+   * es un escenario supuesto, y su casa es el contrafactual. */
+  if (/(ahorraria|ahorrarias|me ahorro si|would (i|you) save if|how much would i save)/.test(folded) && /(si |if )/.test(folded)) return { kind: "unknown" };
+  if (/(si (cancelo|cancelara|dejo de pagar|quito|elimino)|if i (cancel|cancelled|drop|stop paying))/.test(folded) && /(ahorr|save|saving)/.test(folded)) return { kind: "unknown" };
   if (amountsIn(raw, c.display).length && /(al mes|por mes|a month|per month|monthly|mensual)/.test(folded) && /(por \d+ meses|durante \d+ meses|for \d+ months|\d+ meses|\d+ months)/.test(folded)) return { kind: "unknown" };
   // OLA 12 — EL AHORRO DEL MUNDO NO ES SOLO «¿cuánto tengo?»: la
   // batería mostró las formas ordinarias (el fondo, el ritmo, el
@@ -4133,6 +4140,15 @@ function historiaListaAnswer(c: Ctx, folded: string): BankResult {
    * leído como todos los movimientos). Una orden de olvido
    * no pide la lista de nada. */
   if (/(olvida|borra|forget)\b/.test(folded)) return { kind: "unknown" };
+  /* REGLA DE 50 DE SERIES (2026-12-03): el pariente como
+   * SUJETO del verbo de dinero no es mi historia — «¿cuánto
+   * paga mi hermano en suscripciones?» se servía con MI mes
+   * entero ($70.00), como en el robo de la esposa de
+   * precio-tiempo. El verbo pegado al pariente, en los dos
+   * órdenes, saca la frase de la familia; gastar CON un
+   * pariente (mi dinero, su compañía) no lleva el verbo
+   * pegado a su nombre y no se toca. */
+  if (/((paga|gasta|cobra|gana|ahorra|debe) (mi|su) (hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b)|((mi|su) (hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio) (paga|gasta|cobra|gana|ahorra|debe)\b)/.test(folded)) return { kind: "unknown" };
   const p = periodOf(c, folded);
   const excl = exclusionIn(c.state, c.names, folded, undefined, otherNamer(c.state, c.lang));
   const clean = excl ? folded.replace(excl.strip, " ") : folded;
@@ -4208,6 +4224,11 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
    * de vetos del final): olvida y borra abren una orden
    * sobre los patrones, jamás una cuenta del pasado. */
   if (/(olvida|borra|forget)\b/.test(folded)) return { kind: "unknown" };
+  /* REGLA DE 50 DE SERIES (2026-12-03): la misma cesión de
+   * la lista, en la suma — el pariente como sujeto del verbo
+   * de dinero no es mi historia: «¿cuánto paga mi hermano en
+   * suscripciones?» se servía con MI mes entero. */
+  if (/((paga|gasta|cobra|gana|ahorra|debe) (mi|su) (hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b)|((mi|su) (hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio) (paga|gasta|cobra|gana|ahorra|debe)\b)/.test(folded)) return { kind: "unknown" };
   const p = periodOf(c, folded);
   /* POD 3 · ALCANCE TEMPORAL (2026-11-29): el período que termina
    * ANTES de que el libro empiece recibía «$0.00» como si el libro
@@ -7504,11 +7525,21 @@ const GUEST_WORDS: Array<{ code: string; re: RegExp }> = [
   { code: "JPY", re: /\b(yen|yenes|jpy)\b/ },
 ];
 function guestMatch(folded: string): { code: string; index: number; end: number } | null {
+  return guestMatches(folded)[0] ?? null;
+}
+/* REGLA DE 50 DE CONVERSOR (2026-12-03): TODAS las
+ * invitadas nombradas, en el orden del TEXTO — la versión
+ * vieja devolvía la primera del CATÁLOGO (el euro va
+ * primero en la lista) aunque la frase la nombrara
+ * segunda: «100 euros en yenes» convertía a dólares y el
+ * yen ni se leía, contestando otra conversión. */
+function guestMatches(folded: string): Array<{ code: string; index: number; end: number }> {
+  const out: Array<{ code: string; index: number; end: number }> = [];
   for (const g of GUEST_WORDS) {
     const m = g.re.exec(folded);
-    if (m) return { code: g.code, index: m.index, end: m.index + m[0].length };
+    if (m) out.push({ code: g.code, index: m.index, end: m.index + m[0].length });
   }
-  return null;
+  return out.sort((a, b) => a.index - b.index);
 }
 function guestIn(folded: string): string | null {
   return guestMatch(folded)?.code ?? null;
@@ -7586,7 +7617,7 @@ function conversorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   // ¿total?» trataba los NIO como USD. Con competencia, calla y la
   // operación verdadera (o el silencio honesto) toma la palabra.
   if (amounts.length !== 1) return null;
-  if (/%|por ciento|porcentaje|percent|\btotal\b|suma|suman|envio|enviar|divid|repart/.test(folded)) return null;
+  if (/%|por ciento|porcentaje|percent|\btotal\b|suma|suman|envio|enviar|divid|repart|\bmitad\b|\bdoble\b|\btriple\b/.test(folded)) return null;
   const a = amounts[0];
   /* LA INVITADA ENTRA A LA CONVERSIÓN (puerto de la Rama Agente,
    * 2026-11-24): la pared vieja («esa moneda no la proceso») cae. Si
@@ -7594,12 +7625,30 @@ function conversorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * con las tasas DEL LIBRO (rateE4 y la guestRate configurada); si
    * el libro no tiene la tasa de ESA invitada, la respuesta lo dice
    * y no inventa ninguna. */
-  const gm = guestMatch(folded);
+  const gmAll = guestMatches(folded);
+  const gm = gmAll[0] ?? null;
   let source: AnyCur = a.currency;
   let srcMinor = a.minor;
   let target: AnyCur | null = null;
-  if (gm) {
-    const otherRe = /(dolares|dollar|usd|cordobas|nio|pesos)\b/g;
+  /* REGLA DE 50 DE CONVERSOR (2026-12-03): DOS invitadas
+   * nombradas son los dos lados de la conversión — la
+   * segunda, tras el puente (en/a/to/in), es el destino:
+   * «100 euros en yenes» pide euros → yenes, y si el yen no
+   * trae tasa la respuesta honesta es la de la invitada sin
+   * tasa, no una conversión a dólares que nadie pidió. */
+  const gmSecond = gmAll.length >= 2 && /\b(en|a|to|in)\s+(\w{1,12}\s+)?$/.test(folded.slice(0, gmAll[1].index)) ? gmAll[1] : null;
+  if (gm && gmSecond) {
+    source = gm.code;
+    const dec = guestDef(gm.code).dec;
+    srcMinor = dec === 0 ? Math.round(a.minor / 100) : a.minor;
+    target = gmSecond.code;
+  } else if (gm) {
+    /* REGLA DE 50 DE CONVERSOR (2026-12-03): el otro lado en
+     * inglés plural — «dollars» no casaba con el «dollar» de
+     * la búsqueda y «100 dollars in euros» se invertía
+     * (leía el euro como origen): la palabra va en sus dos
+     * números, y el puente oye también el «in» inglés. */
+    const otherRe = /(dolares|dollars?|usd|cordobas|nio|pesos)\b/g;
     let otherM: RegExpExecArray | null;
     let other: { cur: Currency; index: number } | null = null;
     while ((otherM = otherRe.exec(folded)) !== null) {
@@ -7607,7 +7656,7 @@ function conversorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
       other = { cur: /^(cordobas|nio|pesos)$/.test(otherM[1]) ? "NIO" : "USD", index: otherM.index };
       break;
     }
-    const guestIsTarget = /\b(en|a|to)\s+(\w{1,12}\s+)?$/.test(folded.slice(0, gm.index))
+    const guestIsTarget = /\b(en|a|to|in)\s+(\w{1,12}\s+)?$/.test(folded.slice(0, gm.index))
       || (other !== null && other.index < gm.index);
     if (guestIsTarget) {
       target = gm.code;
@@ -8538,6 +8587,13 @@ function aprendizajeAnswer(c: Ctx, folded: string): BankResult | null {
 
 // ── OLA 15 · LA ESTACIONALIDAD — el año también tiene forma ─────────
 function estacionalidadAnswer(c: Ctx, folded: string): BankResult | null {
+  /* REGLA DE 50 DE SERIES (2026-12-03): la TEMPORADA de una
+   * serie de televisión no es la forma de mi año — «¿cuándo
+   * sale la nueva temporada de mi serie?» se servía con mi
+   * mes más fuerte, porque la puerta oye «temporada» y el
+   * tema oye «sale». La temporada con su estreno nombrado
+   * saca la frase de la familia entera. */
+  if (/(nueva temporada|new season)/.test(folded)) return null;
   // OLA 18 (batería II): la puerta era de diccionario y el habla real
   // («que mes es el que mas gasto», «en que mes se me va mas dinero»,
   // «which month do i spend the most») moría fuera — y comparar
@@ -13389,20 +13445,66 @@ const medianOf = (xs: number[]): number => {
 function seriesAnswer(c: Ctx, folded: string): BankResult | null {
   /* HUECO 6 · LA DERIVA: la disyuntiva «¿de golpe o ha ido
    * subiendo de a poco?» pregunta por la FORMA del cambio, no
-   * por la subida de un precio — cede a la deriva. */
-  if (/(de golpe|de un golpe)/.test(folded) && /(ha ido|han ido|ido (subiendo|aumentando|creciendo|bajando)|o fue|o era)/.test(folded)) return null;
+   * por la subida de un precio — cede a la deriva. REGLA DE
+   * 50 DE SERIES (2026-12-03): la disyuntiva también habla
+   * inglés — «all at once or has it been going up little by
+   * little» caía en la rama de la subida y contestaba el
+   * hecho en vez de la forma. */
+  if (/(de golpe|de un golpe|all at once|all at one|suddenly)/.test(folded) && /(ha ido|han ido|ido (subiendo|aumentando|creciendo|bajando)|o fue|o era|been (going up|rising|increasing|climbing)|going up little by little)/.test(folded)) return null;
+  /* REGLA DE 50 DE SERIES (2026-12-03): el PORQUÉ de la
+   * subida no es la subida — «¿por qué subió la música?» /
+   * "why did the music go up?" preguntan la causa, que el
+   * libro no guarda; la familia cede (porque decide). */
+  if (/^(por que|porque)\b/.test(folded) || /^why (did|has|is|does)\b/.test(folded)) return null;
   const series = seriesOf(c);
   // LA SUBIDA, medida contra la propia serie.
   if (/(ha subido|subieron|han subido|price (increase|went up|raise)|prices went up|went up|go up|gone up|going up)/.test(folded)
     || (/(subio|aumento|encareci)/.test(folded) && /(suscripcion|precio|cuota)/.test(folded))) {
+    /* REGLA DE 50 DE SERIES (2026-12-03): la serie NOMBRADA
+     * manda. «¿Me subió el precio del video?» recibía la
+     * subida de la Música, y «¿me subió el precio de la
+     * gasolina?» también: la subida global solo se sirve
+     * cuando la frase no nombra a nadie. Con nombre, se mide
+     * SOLO la serie nombrada — su subida, su no-subida con
+     * su monto típico, o su único cobro si no hay medida
+     * (el silencio del registro: con menos de dos cobros la
+     * serie se nombra en su monto, sin acusación) — y si el
+     * nombre no es una serie del libro, la familia cede. */
+    const filter = filterOf(c, folded);
+    const named = filter ? series.filter((s) => (s.current ? filter(s.current) : folded.includes(foldQ(s.name)))) : null;
+    if (named && !named.length) return null;
+    const pool = named ?? series;
     const rises: Array<{ name: string; from: number; to: number; pts: Array<{ date: string; minor: number }> }> = [];
-    for (const s of series) {
+    for (const s of pool) {
       if (s.points.length < 2) continue;
       const prev = s.points.slice(0, -1).map((p) => p.minor);
       const med = medianOf(prev);
       const noise = prev.reduce((a, v) => Math.max(a, Math.abs(v - med)), 0);
       const last = s.points[s.points.length - 1].minor;
       if (last > med && last - med > noise) rises.push({ name: s.name, from: med, to: last, pts: s.points });
+    }
+    if (!rises.length && named && named.length === 1) {
+      const s = named[0];
+      const last = s.points[s.points.length - 1];
+      if (s.points.length < 2) {
+        return {
+          kind: "answer", family: "series",
+          verdict: L(c.lang, `«${s.name}» no tiene subida que medir: tiene un solo cobro anotado, de ${c.money(last.minor)}.`, `"${s.name}" has no rise to measure: it has a single recorded charge, of ${c.money(last.minor)}.`),
+          pieces: [{ label: s.name, minor: last.minor }],
+          note: L(c.lang, "Con menos de dos cobros no hay medida posible: la serie se nombra en su monto, sin acusación.", "With fewer than two charges there is no measure to take: the series is named at its amount, with no accusation."),
+          source: ["libros.lineas", "cobros.cuotas"], lines: 1,
+          actions: reportDoor(c, "cobros.cuotas", "Verlo en Cobros", "See it in Payments"),
+        };
+      }
+      const med = medianOf(s.points.slice(0, -1).map((p) => p.minor));
+      return {
+        kind: "answer", family: "series",
+        verdict: L(c.lang, `«${s.name}» no subió: su último cobro es ${c.money(last.minor)} y su monto típico es ${c.money(med)} — está dentro de su propia variación.`, `"${s.name}" didn't go up: its latest charge is ${c.money(last.minor)} and its typical amount is ${c.money(med)} — it sits within its own variation.`),
+        pieces: [{ label: s.name, minor: last.minor }],
+        note: L(c.lang, "La medida: el último cobro contra la MEDIANA de los anteriores, y solo llamo subida a lo que supera la variación que la propia serie ya mostraba — una serie que siempre baila no acusa por bailar.", "The measure: the latest charge against the MEDIAN of the previous ones, and I only call it a rise when it beats the variation the series itself already showed — a series that always dances doesn't get accused for dancing."),
+        source: ["libros.lineas", "cobros.cuotas"], lines: 0,
+        actions: reportDoor(c, "cobros.cuotas", "Verlo en Cobros", "See it in Payments"),
+      };
     }
     return {
       kind: "answer", family: "series",
@@ -13426,7 +13528,10 @@ function seriesAnswer(c: Ctx, folded: string): BankResult | null {
     };
   }
   // LA CUOTA QUE NO LLEGÓ: la fecha pasó y no hay cobro nuevo anotado.
-  if (/(no se (cobro|cargo)|no (llego|vino) (el|mi|un|ningun)|que (suscripcion|pago|cuota) no|falta (un|algun) (pago|cobro)|no me cobraron|sin cobrar|missed|didn'?t (charge|come through))/.test(folded)) {
+  // REGLA DE 50 DE SERIES (2026-12-03): la puerta inglesa oye
+  // también el verbo suelto — "did any subscription charge
+  // miss?" callaba porque la puerta solo traía «missed».
+  if (/(no se (cobro|cargo)|no (llego|vino) (el|mi|un|ningun)|que (suscripcion|pago|cuota) no|falta (un|algun) (pago|cobro)|no me cobraron|sin cobrar|missed|didn'?t (charge|come through)|\bmiss\b)/.test(folded)) {
     const missed = series.filter((s) => s.current?.nextDue && s.current.nextDue < c.today)
       .map((s) => ({ name: s.name, due: s.current!.nextDue as string, days: daysBetween(s.current!.nextDue as string, c.today), minor: view(c, s.current!) }));
     return {
@@ -13440,13 +13545,61 @@ function seriesAnswer(c: Ctx, folded: string): BankResult | null {
       actions: reportDoor(c, "cobros.cuotas", "Verlo en Cobros", "See it in Payments"),
     };
   }
+  // LA FECHA DEL PRÓXIMO COBRO de una serie nombrada.
+  /* REGLA DE 50 DE SERIES (2026-12-03): «¿cuándo se cobra
+   * la música?» callaba en los dos idiomas — la fecha vive
+   * en la serie misma (su línea en curso trae el próximo
+   * cobro) y ninguna familia la servía: la sirve la dueña
+   * del dato, solo con la serie nombrada. */
+  if (/(cuando (se cobra|cobra|vuelve a cobrar)|proximo cobro|siguiente cobro|next charge|when (is|does) .{0,24}(charged|charge))/.test(folded)) {
+    const filter = filterOf(c, folded);
+    const named = filter ? series.filter((s) => (s.current ? filter(s.current) : folded.includes(foldQ(s.name)))) : [];
+    if (named.length === 1) {
+      const s = named[0];
+      const due = s.current?.nextDue;
+      return {
+        kind: "answer", family: "series",
+        verdict: due
+          ? L(c.lang, `«${s.name}» se cobra el ${fmtFecha(c, due)}.`, `"${s.name}" is charged on ${fmtFecha(c, due)}.`)
+          : L(c.lang, `«${s.name}» no trae fecha de próximo cobro anotada.`, `"${s.name}" carries no recorded date for its next charge.`),
+        pieces: [{ label: s.name, minor: view(c, s.current!) }],
+        note: L(c.lang, "La fecha es la que la línea en curso trae anotada; si la compañía la mueve, se mueve al anotarla.", "The date is the one the current line carries; if the company moves it, it moves when you record it."),
+        source: ["cobros.cuotas"], lines: 1,
+        actions: reportDoor(c, "cobros.cuotas", "Verlo en Cobros", "See it in Payments"),
+      };
+    }
+    if (named.length > 1) return null;
+  }
   // EL COSTO ANUALIZADO: cada serie por su ritmo, y el conjunto.
-  if (/(al ano|por ano|anual|a year|per year|yearly|annual)/.test(folded) && /(suscripcion|cuesta|cuestan|pago|pagar|sale|salen|cost)/.test(folded)) {
+  // REGLA DE 50 DE SERIES (2026-12-03): el tema inglés gana
+  // sus palabras — "subscriptions" y "pay" no estaban, y la
+  // forma "how much do I pay a year in subscriptions?"
+  // caía fuera de la familia entera.
+  if (/(al ano|por ano|anual|a year|per year|yearly|annual)/.test(folded) && /(suscripcion|subscription|cuesta|cuestan|pago|pagar|\bpay\b|\bpays\b|\bpaid\b|sale|salen|cost)/.test(folded)) {
     const factor = (l: Line): number => /ano|year/.test(l.cadence ?? "") ? 1 : /semana|week/.test(l.cadence ?? "") ? 52 : /quincena/.test(l.cadence ?? "") ? 24 : 12;
     const filter = filterOf(c, folded);
     const rows = series.filter((s) => s.current && (!filter || filter(s.current)))
       .map((s) => ({ name: s.name, monthly: view(c, s.current!), annual: view(c, s.current!) * factor(s.current!) }));
-    if (!rows.length) return null;
+    if (!rows.length) {
+      /* REGLA DE 50 DE SERIES (2026-12-03): el ciudadano
+       * nombrado que no es una serie recibe la ausencia de
+       * ESTA familia, con su marco — «¿cuánto me cuesta el
+       * internet al año?» recibía la ausencia de historia
+       * con el marco de la suma del año, que no es lo que
+       * se preguntó. Sin nombre no hay ausencia: silencio.
+       * El nombre sale de la palabra suelta tras preposición
+       * o de la etiqueta del filtro que no cazó serie. */
+      const stray = strayFilterWord(c, folded) ?? filterMetaOf(filter)?.label ?? null;
+      if (!stray) return null;
+      return {
+        kind: "answer", family: "series",
+        verdict: L(c.lang, `No tienes ninguna suscripción anotada como «${stray}»: el costo al año solo se mide sobre las series que tu libro trae.`, `You have no subscription recorded as "${stray}": the yearly cost is only measured over the series your book carries.`),
+        pieces: [],
+        note: L(c.lang, "Si la anotas como suscripción, su año se mide con las demás.", "If you record it as a subscription, its year is measured with the rest."),
+        source: ["cobros.cuotas"], lines: 0,
+        actions: reportDoor(c, "cobros.cuotas", "Verlo en Cobros", "See it in Payments"),
+      };
+    }
     const total = rows.reduce((a, r) => a + r.annual, 0);
     return {
       kind: "answer", family: "series",
@@ -17444,7 +17597,14 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
     || (/(cuanto|en cuanto|what is|how much|cual es)/.test(folded) && /(alquiler|tuition|colegiatura|matricula|fare|pasaje a|membership|membresia|quintal|rent (for|of|in|at))/.test(folded))
     || (/(dolar|dollar)/.test(folded) && /(casas de cambio|exchange houses|en la calle|street|trading)/.test(folded))
     || (/(interes|interest|tasa) .{0,24}(cobra|charge)/.test(folded) && /(financiera|finance company|nuevos clientes|new customers)/.test(folded));
-  if (marketForm && !pastOwn && !/(mi hora|my time|mi tiempo|mi trabajo|faro)/.test(folded)
+  /* REGLA DE 50 DE SERIES (2026-12-03): la subida de una
+   * serie PROPIA nombrada no es un precio de la calle —
+   * "did the price of the music go up?" caía en esta forma
+   * por el «price of» suelto y recibía la ausencia de
+   * mercado, cuando la subida vive en el libro (series). */
+  const seriesRise = /(went up|go up|gone up|going up|subio|aumento|increase|raised?)/.test(folded)
+    && (() => { const f = filterOf(c, folded); return f ? seriesOf(c).some((s) => s.current && f(s.current)) : false; })();
+  if (marketForm && !seriesRise && !pastOwn && !/(mi hora|my time|mi tiempo|mi trabajo|faro)/.test(folded)
     /* El saldo dentro de una cuenta no es un precio de la calle:
      * «how much is in the account the internet charges?» pregunta
      * el dinero en reposo en su cuenta (ahorros, por el fallo de
