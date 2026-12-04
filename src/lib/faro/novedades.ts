@@ -48,6 +48,27 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.601",
+    date: "2026-12-04",
+    level: "grande",
+    title: {
+      es: "El total de todo, entero en los dos idiomas",
+      en: "The total of everything, whole in both languages",
+    },
+    points: {
+      es: [
+        "Dos voces del total nacieron solo en español y ya son bilingües: el neto («what is my net balance?» callaba donde «¿cuál es mi saldo neto?» restaba a la vista) y el umbral («do I have at least $500?» callaba donde «¿me sobran $500?» juzgaba contra el total).",
+        "La moneda nombrada no tenía puerta propia: «¿cuánto tengo en córdobas?» caía en ahorros y recibía solo su bolsa, como si la moneda fuera una clase. Ya abre la puerta del total y convierte la suma entera con la tasa de tu libro, nombrada.",
+        "El ámbito del mundo ya no recibe tu suma: «¿cuánto dinero hay en el país?» se contestaba con tus tres bolsas. Y «¿cuánto vale todo lo mío?» era el valor de tus cosas, de la familia que declara el dato que falta, no la suma de tu dinero.",
+      ],
+      en: [
+        "Two of the total's voices were born only in Spanish and are now bilingual: the net (“what is my net balance?” fell silent where its Spanish twin subtracted in plain sight) and the threshold (“do I have at least $500?” fell silent where “¿me sobran $500?” judged against the total).",
+        "The named currency had no door of its own: “how much do I have in cordobas?” fell to savings and received only its bag, as if the currency were a class. It now opens the total's door and converts the whole sum at your book's rate, named.",
+        "The world's scope no longer receives your sum: “how much money is there in the country?” used to be answered with your three bags. And “how much is everything I own worth?” was the value of your things — the missing-datum family's question, not the sum of your money.",
+      ],
+    },
+  },
+  {
     version: "1.3.600",
     date: "2026-12-04",
     level: "grande",

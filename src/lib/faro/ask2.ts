@@ -12925,6 +12925,20 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   // total cede toda frase con ese marco, como la clase nombrada
   // ya manda sobre el nombre del dinero en esta misma puerta.
   if (/(sin (tocar|afectar|mover|usar)|without touching)/.test(folded)) return null;
+  /* REGLA DE 50 DE TOTAL (2026-12-04): el «hay» de esta puerta es
+   * el dinero del dueño («¿cuánto billete hay?» es su forma
+   * asentada); con el ámbito del mundo nombrado («¿cuánto dinero
+   * hay en el país?») la frase ya no pregunta por el libro y la
+   * suma de las tres bolsas sería una respuesta falsa con cifra
+   * verdadera. El ámbito del mundo cede la puerta entera. */
+  if (/(en el (pais|mundo)|in the (country|world)|de todo el pais)/.test(folded)) return null;
+  /* REGLA DE 50 DE TOTAL: la totalidad con verbo de VALER no es
+   * la suma de las bolsas: «¿cuánto vale todo lo mío?» pregunta el
+   * valor de las cosas, que es el dato ausente de falta — la
+   * marca «todo lo mío» abría esta puerta y robaba la frase. Y el
+   * verbo físico (pesar) tampoco suma bolsas: «¿cuánto pesa todo
+   * mi dinero?» es un dato del mundo. */
+  if (/(pesa|pesan|weighs?|how heavy)/.test(folded)) return null;
   const bare = folded.replace(/[¿?¡!.,;]/g, "").replace(/\s+/g, " ").trim();
   const classNamed = /(en (mis? |el |la )?(ahorr|retiro|emergencia|meta|cuentas?|banco)|de (mis? )?ahorros|in (my )?(savings|retirement|accounts?))/.test(folded);
   const moneyHow = /(cuanto (dinero|billete|efectivo) tengo|cuanto (dinero|billete|efectivo) hay|cuanto tengo en total|todo mi dinero|all my money|how much (money|cash) do i have|how much (money|cash) is there|how much do i have in total)/.test(folded);
@@ -12963,7 +12977,7 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   const genericPlace = /(en el banco|cuenta principal|cuenta corriente|en checking|en la de debito|en la bolsa)/.test(folded);
   const classSpecific = /(ahorr|retiro|emergencia|\bmeta\b|cuenta de|de ahorro|paypal|cochinito|savings|retirement)/.test(folded);
   const genericOnly = genericPlace && !classSpecific;
-  const netAsked = /(saldo neto|quitando (las |mis )?deudas|sin contar (lo q(ue)? debo|las deudas|mis deudas)|descontando (lo que debo|las deudas|mis deudas))/.test(folded);
+  const netAsked = /(saldo neto|quitando (las |mis )?deudas|sin contar (lo q(ue)? debo|las deudas|mis deudas)|descontando (lo que debo|las deudas|mis deudas)|net balance|net of (my )?debts|subtracting (what i owe|my debts)|after (paying|i pay) (off )?(my )?debts|not counting (what i owe|my debts))/.test(folded);
   const hasNIO = /(cordobas|corodbas|pesos|\bnio\b|c\$)/.test(folded);
   const hasUSD = /(dolares|\busd\b|\$)/.test(folded);
   const bothCur = /(ambas monedas?|por separado)/.test(folded) || (hasNIO && hasUSD);
@@ -12980,7 +12994,17 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
      * contar con un aporte repetido hacia una fecha, no. */
     || (/(con cuanto cuento|cuanto cuento)/.test(folded) && !/(al mes|por mes|cada (mes|semana|quincena|ano)|\b20\d\d\b|retir|en \d+ (meses|anos))/.test(folded));
   const amts5 = amountsIn(raw);
-  const thresholdAsked = /(siquiera|me sobran)/.test(folded) && amts5.length > 0;
+  /* REGLA DE 50 DE TOTAL: el umbral nació solo en español
+   * («siquiera», «me sobran»); su gemelo inglés («do I have at
+   * least $500?», «…to spare?») callaba entero. La guarda del
+   * monto traído sigue mandando: sin monto no hay umbral. */
+  const thresholdAsked = /(siquiera|me sobran|at least|to spare)/.test(folded) && amts5.length > 0;
+  /* REGLA DE 50 DE TOTAL: la moneda nombrada no tenía puerta
+   * propia — solo montaba sobre otra voz — y «¿cuánto tengo en
+   * córdobas?» caía en ahorros, que contestaba su bolsa como si
+   * la moneda fuera una clase. La forma desnuda con la moneda
+   * nombrada abre la puerta y la rama de la moneda convierte. */
+  const curBare = /^(cuanto tengo en (cordobas|corodbas|dolares|pesos)|how much do i have in (cordobas|dollars|pesos))$/.test(bare);
   /* POD 3 · OLEADA DE UTILIDAD (2026-11-29): la enumeración de las
    * bolsas («entre lo que tengo, lo guardado y lo que me deben,
    * ¿cuánto junto en total?») es la pregunta del total dicha por
@@ -13012,7 +13036,10 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
     /* El verbo de gasto nombra su historia: «¿cuánto gasté
      * contando todo?» suma salidas, no bolsas (ronda 2). */
     && !/(gaste|gastado|gastando|spent|spending|compre|comprado)/.test(folded)
-    && !/(apartados|cuentas de ahorro|fondos de ahorro|set-asides|savings accounts|savings funds)/.test(folded);
+    && !/(apartados|cuentas de ahorro|fondos de ahorro|set-asides|savings accounts|savings funds)/.test(folded)
+    /* REGLA DE 50 DE TOTAL: «vale» es el verbo del valor de las
+     * cosas (falta), no el de la suma: la totalidad cede con él. */
+    && !/(vale|valen|worth)/.test(folded);
   /* PARES · RONDA 2 (2026-11-30) · LA EXCLUSIÓN MANDA: «solo lo
    * guardado, sin lo que me deben» no es el total — la palabra
    * que excluye deja una bolsa fuera y la pregunta es por la que
@@ -13032,7 +13059,7 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   const joinAsked = (bagsNamed >= 2 && /(en total|junto|sumando|suma|total|todo|contando|counting|everything|add|count|altogether)/.test(folded)) || joinVerbOwed || totalityAlone;
   const yesNoAsked = bareMoney || /(tengo feria|me queda algo|estoy limpio)/.test(folded);
   const noSeparate = /(checking|pendings?|cuenta principal|cuenta corriente|en la bolsa|de debito|tarjeta de debito)/.test(folded);
-  if ((classNamed && !genericOnly) || instrumentNamed || (!moneyHow && !bareMoney && !bareHave && !bareSaldo && !netAsked && !dispAsked && !walkAsked && !thresholdAsked && !joinAsked)) return null;
+  if ((classNamed && !genericOnly) || instrumentNamed || (!moneyHow && !bareMoney && !bareHave && !bareSaldo && !netAsked && !dispAsked && !walkAsked && !thresholdAsked && !joinAsked && !curBare)) return null;
   const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
   const stock = savingsStock(c.state, c.key);
   const nb = netBalance(c.state, c.today);
