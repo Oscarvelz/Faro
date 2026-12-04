@@ -5400,3 +5400,8 @@ Fuente 1544f9ae · cola main b9c3b48f.
 - Banco de ausencia: 35 de 35 (16 responde, 10 vecinas, 9 abstenciones). Regresión acumulada: 2.100 de 2.100 en 60 bancos. Suite completa: 4.815 de 4.815. Cercas tras el build: 110 de 110.
 - La puerta no oía «what am I missing?», la forma con el sujeto en medio: entra tal cual y la ausencia se dice igual, juzgada contra el ritmo del propio libro.
 - La otra adjudicación, remesas-periodo, quedó fallada como medida dentro de la pasada de remesas, con su acta y sin cambio de motor.
+## 1.3.607 — 2026-12-04 · LA ANOTACIÓN LARGA: NINGÚN MOVIMIENTO SE PIERDE (Escudriñio del Asesor, Frente A; Novedades grande)
+
+- El dictado largo producía 4 borradores rotos de 8 movimientos; ahora produce los 8: 6 gastos y 2 ingresos, cada tramo con su moneda y su concepto limpio. Batería del frente en textparse.test.ts: 26 de 26; suite completa: 4.820 de 4.820; regresión de familias: 2.100 de 2.100; cercas tras el build: 110 de 110.
+- La disciplina nueva: primero unir cada concepto con su monto en el texto entero, cortar después; vender es entrada; fuera los verbos del relato y los rellenos del concepto; el artículo «un» ya no se lee como el número uno.
+- La cuenta de control: una oración con verbo de dinero y sin monto nace como borrador sin monto, y la hoja de captura avisa en voz alta cuando una parte no se formó.
