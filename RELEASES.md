@@ -5390,3 +5390,8 @@ Fuente 1544f9ae · cola main b9c3b48f.
 - Banco de deriva: 35 de 35 (16 responde, 9 vecinas, 10 abstenciones). Regresión acumulada: 2.030 de 2.030 en 58 bancos. Suite completa: 4.815 de 4.815. Cercas tras el build: 110 de 110.
 - La reparación del texto convierte «changed» en «change», así que la canónica inglesa «what changed?» era letra muerta en la puerta y callaba entera. Su forma reparada entra junto a la original y la pregunta recibe los avisos medidos.
 - El libro de la pasada se construyó con dos avisos medidos: el salto de la categoría de alimentos ($320 contra su base de $200) y la ausencia de la cuota del Gimnasio (78 días contra su paso de 31).
+## 1.3.605 — 2026-12-04 · TUS PRESUPUESTOS: LA PALABRA INGLESA DEL TOPE YA ENTRA (familia presupuesto del programa de cobertura, la última del registro; Novedades grande)
+
+- Banco de presupuesto: 35 de 35 (16 responde, 10 vecinas, 9 abstenciones). Regresión acumulada: 2.065 de 2.065 en 59 bancos. Suite completa: 4.815 de 4.815. Cercas tras el build: 110 de 110.
+- La puerta no oía «cap»: «what is my cap on food?» caía en identidad y «did I go over my home cap?» callaba. La palabra entra con su borde («capacidad» no abre la puerta) y las dos preguntas reciben la cuenta completa contra el tope fijado.
+- Asiento entre pasadas: la definición «¿qué es un presupuesto?» sigue siendo de esta familia, como la falló la pasada de identidad; una cesión probada en esta pasada se revirtió el mismo día.
