@@ -48,6 +48,27 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.597",
+    date: "2026-12-04",
+    level: "grande",
+    title: {
+      es: "La tasa de ahorro habla en tus palabras",
+      en: "The savings rate speaks in your words",
+    },
+    points: {
+      es: [
+        "La tasa de ahorro ya se oye entera en inglés: «what part of my income do I end up saving?», «did I save a lot or a little for what I earned?» y «am I saving a bigger share than usual?» callaban o recibían el saldo guardado, y sus gemelas en español sí firmaban. Las voces de la razón — la parte, el juicio y la comparación contra tu costumbre — quedan bilingües, y el verbo «put away» ya es verbo de apartar.",
+        "Quien rechaza el porcentaje en voz alta ya no lo recibe: «not the percentage, the amount» firmaba la tasa contra la orden expresa de la pregunta; ahora cede a ahorros como su gemelo en español. Y la pregunta por si la tasa está entre mis lecturas («do you help with the savings rate or only with expenses?») llega a capacidades en los dos idiomas.",
+        "La tasa de otro no recibe la tuya: «la tasa de ahorro de mi hermano» y «mi tasa en 2020» firmaban tu 30% de este mes. La puerta solo mide tu mes en curso o tu último mes con ingreso, y esas dos formas ceden.",
+      ],
+      en: [
+        "The savings rate is now heard whole in English: “what part of my income do I end up saving?”, “did I save a lot or a little for what I earned?” and “am I saving a bigger share than usual?” used to fall silent or receive the saved balance, while their Spanish twins signed. The voices of the ratio — the part, the judgment and the comparison against your habit — are now bilingual, and “put away” is a setting-aside verb.",
+        "Rejecting the percentage out loud no longer earns you one: “not the percentage, the amount” used to sign the rate against the question's express order; now it yields to savings like its Spanish twin. And asking whether the rate is among my readings (“do you help with the savings rate or only with expenses?”) reaches capabilities in both languages.",
+        "Someone else's rate no longer receives yours: “my brother's savings rate” and “my savings rate in 2020” used to sign your 30% for this month. The door only measures your current month or your last month with income, and those two forms yield.",
+      ],
+    },
+  },
+  {
     version: "1.3.596",
     date: "2026-12-04",
     level: "grande",

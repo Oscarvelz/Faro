@@ -13336,6 +13336,20 @@ function tasaAhorroAnswer(c: Ctx, folded: string): BankResult | null {
    * promedio?») tampoco, y sigue en promedio; la pregunta de
    * poder («¿puedo apartar...?») cede entera a factibilidad. */
   if (/\b(puedo|podria|can i|can we)\b/.test(folded)) return null;
+  /* REGLA DE 50 DE TASA (2026-12-04): la tasa es de la
+   * persona que pregunta y de su libro — la de un tercero
+   * («la tasa de ahorro de mi hermano», «la que tiene la
+   * gente») recibía MI tasa firmada, y un año nombrado
+   * distinto del corriente («mi tasa en 2020») recibía la
+   * de este mes: las dos formas ceden, porque esta puerta
+   * solo mide el mes en curso o el último con ingreso del
+   * propio libro. */
+  if (/(\b(mi|su)\s+(hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b|\bde la gente\b|\bla gente\b|\bmy\s+(brother|sister|husband|wife|son|daughter|partner|father|mother)\b|\bpeople\b)/.test(folded)) return null;
+  /* REGLA DE 50 DE TASA (2026-12-04): la guarda de ayuda de
+   * capacidades también es inglesa — «do you help with the
+   * savings rate or only with expenses?» firmaba la tasa
+   * entera donde su gemelo español cedía a capacidades. */
+  if (/(help|helps|handle|cover).{0,30}(savings rate)|or only (with )?(expenses|spending|bills)/.test(folded)) return null;
   /* HUECO 6 · CAPACIDADES: la sonda sobre el poder mismo
    * («¿me ayudas con la tasa de ahorro o solo con gastos?»)
    * pregunta si la tasa está entre mis lecturas, no pide la
@@ -13356,22 +13370,53 @@ function tasaAhorroAnswer(c: Ctx, folded: string): BankResult | null {
    * a ahorros; la parte de la tasa siempre nombra su fuente
    * (el ingreso, el sueldo, el aguinaldo, lo que entró),
    * nunca el montón. */
+  /* REGLA DE 50 DE TASA: el rechazo del porcentaje también
+   * se dice en inglés («not the percentage, the amount»):
+   * la guarda vieja solo oía el español y el inglés firmaba
+   * la tasa contra la orden expresa de la pregunta. */
   if (/\bno (?:es )?el porcentaje\b/.test(folded) || /\bdej[aá] el porcentaje\b/.test(folded) || /\ben plata\b/.test(folded)) return null;
-  if (/\bparte\b/.test(folded) && /(mis ahorros|mi ahorro|del ahorro|tengo ahorrado|parquead|est[aá] en)/.test(folded)) return null;
+  if (/\bnot the (percentage|percent)\b/.test(folded) || /\bforget the (percentage|percent)\b/.test(folded) || /\bin (actual|real) money\b/.test(folded)) return null;
+  /* REGLA DE 50 DE TASA: la guarda de la DISTRIBUCIÓN del
+   * montón también es inglesa — con la voz de la parte
+   * aprendiendo «part» y «portion», «what part of my
+   * savings is in emergency?» entraría por la tasa si esta
+   * guarda no la cediera antes a ahorros, como su gemela. */
+  if (/\b(parte|partes|part|parts)\b/.test(folded) && /(mis ahorros|mi ahorro|del ahorro|tengo ahorrado|parquead|est[aá] en|my savings|of (the|my) savings|parked)/.test(folded)) return null;
   /* El interés traído es de la meta, no de la tasa: «¿cuánto
    * debo ahorrar para juntar $X con un interés del 12%?» trae
    * el % del interés, no el porcentaje apartado. Sin la voz
    * explícita de la tasa de ahorro, un interés nombrado cierra
    * esta puerta. */
   if (/(interes|interest|apr|rendimiento)/.test(folded) && !/(tasa de ahorro|savings rate|saving rate)/.test(folded)) return null;
-  const savVerb = /(ahorr|guard|apart|sav|set aside)/.test(folded);
+  /* REGLA DE 50 DE TASA: las voces de la razón eran
+   * españolas en tres de sus cuatro formas — la parte
+   * («part», «portion», «share», «fraction»), el juicio
+   * («did I put away little for what came in») y la
+   * comparación contra la costumbre («a bigger share than
+   * usual») callaban en inglés donde sus gemelas firmaban;
+   * y el verbo de apartar no oía «put away». Las cuatro
+   * voces quedan bilingües, con la misma marca exigida: la
+   * razón siempre nombra su fuente (lo que entró). */
+  const savVerb = /(ahorr|guard|apart|sav|set aside|put away|put aside|putting away|putting aside)/.test(folded);
   const rateVoice = /(tasa de ahorro|savings rate|saving rate|save rate|ritmo de ahorro|savings percentage|mi tasa de ahorro|my savings rate)/.test(folded);
   const pctVoice = /(porcentaje|por ciento|percent|%)/.test(folded) && savVerb;
-  const partVoice = /(proporcion|porcion|tajada|pedazo|fraccion|relacion entre|ratio|\bparte\b|\bpartes\b)/.test(folded) && savVerb;
+  const partVoice = /(proporcion|porcion|tajada|pedazo|fraccion|relacion entre|ratio|\bparte\b|\bpartes\b|\bpart\b|\bparts\b|portion|share|fraction)/.test(folded) && savVerb;
   const refVoice = (savVerb && /(recomend|normalmente|lo normal|la referencia|frente a lo)/.test(folded))
-    || (savVerb && /(mas|menos|mejor|peor|por encima|por debajo)/.test(folded) && /(promedio|de siempre|normal)/.test(folded));
+    || (savVerb && /(mas|menos|mejor|peor|por encima|por debajo)/.test(folded) && /(promedio|de siempre|normal)/.test(folded))
+    || (savVerb && /(more|less|bigger|smaller|higher|lower)/.test(folded) && /(average|usual|usually|normal|normally)/.test(folded));
   const enoughVoice = /((ahorr|guard|apart)(ando|o|e|ar)? (lo )?suficiente|suficiente de lo que|saving enough|save enough|ahorro (mas|menos) que|ahorre (mas|menos)|save (more|less) than|saving (more|less) than|ahorro mas|ahorro menos)/.test(folded);
-  const judgeVoice = /(ahorre|aparte|guarde|ahorrado|apartado|guardado)/.test(folded) && /(mucho|poco|poquito)/.test(folded) && /(para (lo que|mi)|de lo que|lo que (gane|entro|gano))/.test(folded);
+  const judgeVoice = /(ahorre|aparte|guarde|ahorrado|apartado|guardado)/.test(folded) && /(mucho|poco|poquito)/.test(folded) && /(para (lo que|mi)|de lo que|lo que (gane|entro|gano))/.test(folded)
+    || (/(save|saved|set aside|put away|put aside)/.test(folded) && /(a lot|little|much|too much|too little)/.test(folded) && /((for|of) what (i|we) (earned|make|made|got)|what came in)/.test(folded));
+  /* REGLA DE 50 DE TASA: el veto del año nombrado, en su
+   * sitio exacto — la tasa pedida COMO DATO de un año
+   * distinto («¿cuál fue mi tasa en 2020?») cede, porque
+   * esta puerta no lee ese año; el JUICIO sobre un año
+   * («¿lo que ahorré en 2025 fue mucho para lo que
+   * gané?», espécimen asentado de la batería del hueco 4)
+   * no pide el dato del año: pide el juicio, y el juicio
+   * se da contra las referencias medidas. */
+  const yearM = folded.match(/\b(19|20)\d{2}\b/);
+  if (yearM && !folded.includes(c.today.slice(0, 4)) && !judgeVoice && !enoughVoice) return null;
   if (!rateVoice && !pctVoice && !partVoice && !refVoice && !enoughVoice && !judgeVoice) return null;
   const monthKeys = Object.keys(c.state.months).filter((k) => k <= c.key).sort();
   const savInMonth = (key: string) => (c.state.months[key]?.lines ?? []).filter((l) => l.active && roleOf(c.state, l.categoryId) === "savings").reduce((a, l) => a + view(c, l), 0);
