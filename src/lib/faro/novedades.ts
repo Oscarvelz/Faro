@@ -48,6 +48,29 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.591",
+    date: "2026-12-04",
+    level: "grande",
+    title: {
+      es: "De qué cuenta sale un dinero, con su dueño y su cuenta exactos",
+      en: "Which account money comes from, with its owner and its exact account",
+    },
+    points: {
+      es: [
+        "El pago con su cuenta nombrada se juzga contra esa cuenta y no contra el mes entero: «¿puedo pagar $200 de la vaquita?» ya no recibe un sí del mes cuando la cuenta tiene $150 en total — la familia dice su efecto exacto, si cabe en lo libre, si toca lo apartado o si ni con todo el saldo alcanza.",
+        "El retiro de otra persona ya no recibe tus cuentas: «¿de qué cuenta sacó mi hermano los $50?» calla en vez de ofrecer las tuyas con su libre, y el parentesco como destinatario no estorba — «¿de qué cuenta saco $50 para mi hermano?» sigue siendo tu retiro y pregunta de vuelta igual.",
+        "«¿Con qué cuenta pago la renta?» pregunta cuál cuenta y ya recibe la cuenta: el chequeo de si alcanza no se queda con una pregunta que trae la cuenta en la cabeza.",
+        "La fuente de un pago pasado se declara también cuando nombras las dos cuentas: «¿pagué el internet de la vaquita o de la cuenta del banco?» recibe la verdad del libro — anota el monto, el concepto y la fecha, pero no la cuenta de origen — en vez del estado de otra familia.",
+      ],
+      en: [
+        "A payment with its account named is judged against that account, not the whole month: “can I pay $200 from the Vaquita?” no longer gets the month's yes when the account holds $150 in all — the family states its exact effect, whether it fits in what's free, touches what's set aside, or isn't covered even by the whole balance.",
+        "Someone else's withdrawal no longer receives your accounts: “which account should my brother take $50 from?” stays silent instead of offering yours with their free amounts, and a relative as the recipient doesn't get in the way — “which account do I take $50 from to pay my brother?” is still your withdrawal and asks back the same.",
+        "“Which account do I pay the rent with?” asks which account and now receives the account: the affordability check no longer keeps a question that carries the account in its head.",
+        "The source of a past payment is declared even when you name both accounts: “did I pay the internet from the Vaquita or the bank account?” receives the book's truth — it records the amount, the concept and the date, but not the source account — instead of another family's status.",
+      ],
+    },
+  },
+  {
     version: "1.3.590",
     date: "2026-12-04",
     level: "grande",

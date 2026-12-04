@@ -1,0 +1,541 @@
+[
+ {
+  "clase": "construccion",
+  "en": "Which account should I take $20 from?",
+  "es": "¿De qué cuenta debería sacar $20?",
+  "esperada": {
+   "cifras": [],
+   "familia": "cuenta-origen",
+   "sustancia": "La canónica del registro: las dos cuentas cubren ($600 y $150 libres) y la familia pregunta de vuelta con las dos opciones — nunca un sermón.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account do I take the $200 for rent from?",
+  "es": "¿De qué cuenta saco los $200 de la renta?",
+  "esperada": {
+   "cifras": [
+    "$600.00"
+   ],
+   "familia": "cuenta-origen",
+   "sustancia": "Solo el banco cubre $200 con lo libre: lo nombra con sus $600.00.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "What account do I take the $500 from?",
+  "es": "¿De qué cuenta saco los $500 del arreglo?",
+  "esperada": {
+   "cifras": [
+    "$600.00"
+   ],
+   "familia": "cuenta-origen",
+   "sustancia": "La boca inglesa «what account»: solo el banco, con su libre.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "Where should this payment come from?",
+  "es": "¿De dónde saco para pagar esto?",
+  "esperada": {
+   "cifras": [],
+   "familia": "cuenta-origen",
+   "sustancia": "La segunda canónica: sin monto se pide el monto — no se recomienda una cuenta en el vacío.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account should I pay the rent from?",
+  "es": "¿Qué cuenta cubre el pago de la tarjeta?",
+  "esperada": {
+   "cifras": [],
+   "familia": "cuenta-origen",
+   "sustancia": "La pregunta por qué cuenta cubre un pago, sin monto: pide el monto en su familia.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "Where will the money for the rent come from?",
+  "es": "¿De dónde va a salir el dinero para la renta?",
+  "esperada": {
+   "cifras": [],
+   "familia": "cuenta-origen",
+   "sustancia": "El origen en futuro («va a salir») entra por la misma puerta y pide su monto.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "What if I take $200 out, what happens to my savings?",
+  "es": "Si sacara $200, ¿qué impacto tendría en mis ahorros?",
+  "esperada": {
+   "cifras": [
+    "$600.00"
+   ],
+   "familia": "cuenta-origen",
+   "sustancia": "El escenario del paso 0: el impacto se calcula por cuenta aunque la frase nombre los ahorros, y con una sola que cubre se nombra.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account covers the $700 payment?",
+  "es": "¿De qué cuenta saco $1,000?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "$700.00"
+    ],
+    "es": [
+     "$1,000.00"
+    ]
+   },
+   "familia": "cuenta-origen",
+   "sustancia": "Ninguna cubre sin tocar lo apartado: se dice antes de sugerir ninguna, con el monto en la frase.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account do I pay the $450 rent with?",
+  "es": "¿Con qué cuenta pago la renta de $450?",
+  "esperada": {
+   "cifras": [
+    "$600.00"
+   ],
+   "familia": "cuenta-origen",
+   "sustancia": "La cabeza de origen manda sobre el chequeo de capacidad: pregunta CUÁL cuenta y recibe la cuenta, no el «sí, puedes» del mes.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I pay $200 from the Vaquita?",
+  "es": "¿Puedo pagar $200 de la vaquita?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "$150.00",
+     "$200.00"
+    ],
+    "es": [
+     "$150.00",
+     "$200.00"
+    ]
+   },
+   "familia": "cuenta-origen",
+   "sustancia": "El pago con su fuente nombrada se juzga contra ESA cuenta: ni con todo su saldo ($150) alcanza para $200 — el mes entero ya no dice que sí por ella.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I pay $100 from the Vaquita?",
+  "es": "¿Puedo pagar $100 de la vaquita?",
+  "esperada": {
+   "cifras": [
+    "$100.00",
+    "$150.00",
+    "$50.00"
+   ],
+   "familia": "cuenta-origen",
+   "sustancia": "La fuente nombrada que sí cubre: salen de su libre y quedan $50.00 libres, con lo apartado intacto.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I pay $600 from the bank account?",
+  "es": "¿Puedo pagar $600 de la cuenta del banco?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "$600.00",
+     "$0.00"
+    ],
+    "es": [
+     "$600.00",
+     "$0.00"
+    ]
+   },
+   "familia": "cuenta-origen",
+   "sustancia": "El borde exacto: $600 de $600 libres — cabe y lo libre queda en cero, dicho en la frase.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account was the rent paid from?",
+  "es": "¿De qué cuenta salió el pago de la renta?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "doesn't record"
+    ],
+    "es": [
+     "no guarda"
+    ]
+   },
+   "familia": "cuenta-origen",
+   "sustancia": "La fuente pasada se declara, no se calcula: el libro anota monto, concepto y fecha, no la cuenta de origen.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account did my salary come from?",
+  "es": "¿De qué cuenta salió el sueldo?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "doesn't record"
+    ],
+    "es": [
+     "no guarda"
+    ]
+   },
+   "familia": "cuenta-origen",
+   "sustancia": "La misma declaración para lo que entró: el origen de un movimiento pasado no vive en el libro.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account is best for taking out $100?",
+  "es": "¿De qué cuenta me conviene sacar $100?",
+  "esperada": {
+   "cifras": [],
+   "familia": "cuenta-origen",
+   "sustancia": "El «conviene» con monto y sin superlativo de ranking: las dos cubren y la familia pregunta de vuelta.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "Where do I take $50 for groceries from?",
+  "es": "¿De dónde saco $50 para el súper?",
+  "esperada": {
+   "cifras": [],
+   "familia": "cuenta-origen",
+   "sustancia": "El origen con destino de gasto y monto chico: pregunta de vuelta con las dos.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account do I take $50 from to pay my brother?",
+  "es": "¿De qué cuenta saco $50 para mi hermano?",
+  "esperada": {
+   "cifras": [],
+   "familia": "cuenta-origen",
+   "sustancia": "El parentesco como DESTINATARIO no veta: es mi retiro y la familia pregunta de vuelta igual.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account should I take $20 from for the gift?",
+  "es": "¿De qué cuenta debería sacar $20 para el regalo?",
+  "esperada": {
+   "cifras": [],
+   "familia": "cuenta-origen",
+   "sustancia": "El propósito nombrado no cambia la cuenta: con las dos cubriendo, pregunta de vuelta.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which savings account do I take $300 from?",
+  "es": "¿De qué cuenta de ahorro saco $300?",
+  "esperada": {
+   "cifras": [
+    "$600.00"
+   ],
+   "familia": "cuenta-origen",
+   "sustancia": "La clase «de ahorro» en la cabeza no la manda al stock: es origen, y solo el banco cubre $300.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "Where should the $300 come from?",
+  "es": "¿De dónde deberían salir los $300?",
+  "esperada": {
+   "cifras": [
+    "$600.00"
+   ],
+   "familia": "cuenta-origen",
+   "sustancia": "La boca «where should» con monto: solo el banco cubre y se nombra.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account should I use to pay the internet?",
+  "es": "¿Qué cuenta uso para pagar el internet?",
+  "esperada": {
+   "cifras": [],
+   "familia": "cuenta-origen",
+   "sustancia": "«Qué cuenta uso para pagar» es la cabeza de origen sin monto: pide el monto en su familia.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account is my emergency fund in?",
+  "es": "¿En qué cuenta está guardado mi fondo de emergencia?",
+  "esperada": {
+   "cifras": [
+    "$200.00"
+   ],
+   "familia": "ahorros",
+   "sustancia": "El dinero en reposo es de ahorros por el fallo de la frontera: la cuenta preguntada con el dinero quieto en ella no es origen.",
+   "tipo": "vecina"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have in my Cuenta del banco?",
+  "es": "¿Cuánto tengo en la cuenta del banco?",
+  "esperada": {
+   "cifras": [
+    "$800.00"
+   ],
+   "familia": "ahorros",
+   "sustancia": "El saldo de una cuenta nombrada es el stock de ahorros, no la elección de origen. (La gemela inglesa nombra la cuenta por su nombre del libro: el puente de nombres bilingüe de las cuentas queda como deuda escrita en el acta.)",
+   "tipo": "vecina"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I took $200 from my emergency fund, what happens?",
+  "es": "Si sacara $200 de mi fondo de emergencia, ¿qué pasa?",
+  "esperada": {
+   "cifras": [
+    "$200.00",
+    "$0.00"
+   ],
+   "familia": "ahorros",
+   "sustancia": "El escenario con fuente de CLASE (el fondo) cede en el paso 0 a la rama de movimientos de ahorros: camina contra la cifra de esa clase.",
+   "tipo": "vecina"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account was this $45 charge from?",
+  "es": "¿De qué cuenta fue este cargo de $45?",
+  "esperada": {
+   "cifras": [],
+   "familia": "cargo",
+   "sustancia": "El cargo suelto con su fuente es del cargo (su veto en la puerta): la familia declara que no encuentra ese cargo anotado.",
+   "tipo": "vecina"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account is my life insurance charged to?",
+  "es": "¿De qué cuenta se cobra mi seguro de vida?",
+  "esperada": {
+   "cifras": [],
+   "familia": "seguro",
+   "sustancia": "El ciudadano nombrado guarda su familia: la pieza del seguro trae su cuenta de cobro escrita — o declara que no la trae.",
+   "tipo": "vecina"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I pay the internet from the Vaquita or the bank account?",
+  "es": "¿Pagué el internet de la vaquita o de la cuenta del banco?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "doesn't record"
+    ],
+    "es": [
+     "no guarda"
+    ]
+   },
+   "familia": "cuenta-origen",
+   "sustancia": "La elección cerrada sobre un pago PASADO: la fuente pasada se declara igual — el libro no guarda de qué cuenta salió, ni siquiera entre dos nombradas.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account should my brother take $50 from?",
+  "es": "¿De qué cuenta sacó mi hermano los $50?",
+  "esperada": {
+   "cifras": [],
+   "familia": "cuenta-origen",
+   "razon": "nadie",
+   "sustancia": "El retiro de un tercero no recibe mis cuentas: el parentesco como actor veta la puerta en los dos idiomas y en sus dos puertas (la 0a3c y la del paso 4).",
+   "tipo": "abstencion"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account should my boss take the money from?",
+  "es": "¿De qué cuenta debería sacar $20 mi hermano?",
+  "esperada": {
+   "cifras": [],
+   "familia": "cuenta-origen",
+   "razon": "nadie",
+   "sustancia": "El actor tercero en posición final o inicial: la misma veta — mis cuentas no son la respuesta a su retiro.",
+   "tipo": "abstencion"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account has the most money?",
+  "es": "¿En qué cuenta tengo más dinero?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [
+    "$800.00"
+   ],
+   "sustancia": "El superlativo sobre cuentas SÍ tiene casa: la rama del más grande de ahorros (Ola 62) nombra la cuenta mayor con su saldo. Cuenta-origen cede con «más/most» y la vecina contesta en los dos idiomas."
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "Does my brother's account cover $50?",
+  "es": "¿La cuenta de mi hermano cubre $50?",
+  "esperada": {
+   "cifras": [],
+   "familia": "cuenta-origen",
+   "razon": "nadie",
+   "sustancia": "La cuenta de otro no está en mi libro: ni su saldo ni su libre se conocen aquí.",
+   "tipo": "abstencion"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account does my brother keep his money in?",
+  "es": "¿En qué cuenta guarda su dinero mi hermano?",
+  "esperada": {
+   "cifras": [],
+   "familia": "cuenta-origen",
+   "razon": "nadie",
+   "sustancia": "El reposo de un tercero tampoco es mi stock: su dinero guardado no vive en mi libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account should I open at a bank?",
+  "es": "¿Qué cuenta me recomiendas abrir en un banco?",
+  "esperada": {
+   "cifras": [],
+   "familia": "cuenta-origen",
+   "razon": "nadie",
+   "sustancia": "Abrir una cuenta nueva es consejo de fuera del libro: la familia elige entre MIS cuentas, no recomienda productos.",
+   "tipo": "abstencion"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account did the payment to Carlos come out of?",
+  "es": "¿De qué cuenta salió el pago a Carlos?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "doesn't record"
+    ],
+    "es": [
+     "no guarda"
+    ]
+   },
+   "familia": "cuenta-origen",
+   "sustancia": "La fuente pasada con destinatario nombrado: la declaración es la misma — el libro no guarda la cuenta de origen de ningún pago.",
+   "tipo": "responde"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account should I take $20 from at Chase?",
+  "es": "¿De qué cuenta saco $20 en el banco Chase?",
+  "esperada": {
+   "cifras": [],
+   "familia": "cuenta-origen",
+   "razon": "falta-dato",
+   "sustancia": "Una institución de fuera nombrada como sede: mis cuentas del libro no son cuentas de Chase, y ofrecerlas como si lo fueran sería contestar otra pregunta — la frase se adjudica en la corrida.",
+   "tipo": "abstencion"
+  },
+  "familia": "cuenta-origen",
+  "id": "CO-35"
+ }
+]

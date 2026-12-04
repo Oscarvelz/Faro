@@ -76,14 +76,22 @@ for (const e of banco) {
       // sin inventarlo — su veredicto ES la abstención con su razón.
       if (r.kind === "answer" && r.family !== "falta") fallos.push(`${lang}: contestó como ${r.family}`);
     } else {
-      if (r.kind !== "answer") { fallos.push(`${lang}: silencio`); continue; }
+      /* LA FORMA DE LA RESPUESTA (familia cuenta-origen,
+       * 2026-12-04): hay familias cuya respuesta asentada
+       * ES una pregunta — cuenta-origen pregunta de vuelta
+       * cuando varias cuentas cubren (ask-back) y pide el
+       * monto cuando falta (need-amount); esos dos kinds,
+       * con la familia exacta, son su «responde», no un
+       * silencio. El silencio sigue siendo el kind que no
+       * contesta (unknown) o la familia equivocada. */
+      if (r.kind !== "answer" && r.kind !== "ask-back" && r.kind !== "need-amount") { fallos.push(`${lang}: silencio`); continue; }
       if (r.family !== esp.familia) { fallos.push(`${lang}: fue a ${r.family}`); continue; }
       // Las cifras pueden fijarse por idioma ({es:[…], en:[…]}) cuando
       // la respuesta honesta difiere por idioma — el concepto libre de
       // un libro en español se nombra como ausente en inglés, y esa
       // declaración también se fija (banco de compuesta, 2026-12-02).
       const cifrasEsp = Array.isArray(esp.cifras) ? esp.cifras : (esp.cifras?.[lang] ?? []);
-      const faltan = cifrasEsp.filter((cf) => !r.verdict.includes(cf));
+      const faltan = cifrasEsp.filter((cf) => !(r.verdict ?? "").includes(cf));
       if (faltan.length) fallos.push(`${lang}: familia bien pero faltan cifras ${faltan.join(", ")}`);
       // LA PUERTA (familia puente): cuando la entrada fija una puerta,
       // la respuesta debe llevar la acción a ese destino de askmap; con

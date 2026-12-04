@@ -605,6 +605,23 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
 }
 
 function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
+  /* REGLA DE 50 DE CUENTA-ORIGEN (2026-12-04): la fuente
+   * de un cargo no es el stock — «which account was this
+   * $45 charge from?» recibía el total de ahorros en este
+   * asiento, que corre antes que el del cargo. El cargo
+   * con su cuenta preguntada cede entero a su familia. */
+  if (/(cargo|charge)/.test(folded) && /(de que cuenta|which account|what account|salio|fue|vino|was|from)/.test(folded)) return { kind: "unknown" };
+  /* REGLA DE 50 DE CUENTA-ORIGEN (2026-12-04): el retiro
+   * de un tercero con su cuenta preguntada no es el
+   * stock — «which account should my brother take $50
+   * from?» recibía «you have $1,150.00 in savings», mi
+   * total por toda respuesta a la cuenta de otro. La
+   * cabeza de origen con parentesco actor y verbo de
+   * movimiento cede entera: no es mi dinero en reposo ni
+   * en movimiento. */
+  if (/(de que cuenta|which account|what account)/.test(folded)
+    && /(hermano|hermana|esposo|esposa|hijo|hija|padre|madre|primo|prima|tio|tia|amigo|amiga|jefe|vecino|brother|sister|husband|wife|son|daughter|father|mother|cousin|uncle|aunt|friend|boss|neighbor)/.test(folded)
+    && /(sacar|saco|retiro|retirar|take|withdraw|pay|pagar)/.test(folded)) return { kind: "unknown" };
   /* AHORROS (Regla de 50, 2026-12-03): LO AHORRADO QUE «ALCANZA
    * PARA» UNA COSA NOMBRADA NO ES EL JUICIO DEL AHORRO —
    * «is what I've saved enough for the laptop I want?» trae su
@@ -671,7 +688,7 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
    * blanco nombrado, esta rama no corre: el total sigue en la
    * rama de siempre (ola 41). */
   {
-    const moveOut = /(sacar|retirar|saco|retiro de|quitar|take out|withdraw)/.test(folded) || /\btake\b.{0,24}\bout\b/.test(folded);
+    const moveOut = /(sacar|retirar|saco|retiro de|quitar|take out|withdraw|took|withdrawn)/.test(folded) || /\btake\b.{0,24}\bout\b/.test(folded) || /\b(take|took)\b.{0,24}\bfrom\b/.test(folded);
     /* PROYECCIÓN (Regla de 50, 2026-12-03): LA PREGUNTA POR EL
      * INTERÉS NO ES UN DEPÓSITO — «how much interest would I earn
      * if I set aside $100…?» caminaba como si metieras $100 una
@@ -11918,6 +11935,14 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   if (/(si (dejo|dejara|dejase|quito|elimino|no gast)|dejando de|sin gastar en|dejar de gastar|if i (stop|quit|stopped)|stop spending)/.test(folded)) return null;
   // El retiro de una cuenta nombrada es del escenario cuenta-origen.
   if (/(sacara|saco|retiro|retirara|retirase|de mi cuenta|de mis ahorros|what if i (take|withdraw)|if i (take|took|withdraw))/.test(folded)) return null;
+  /* REGLA DE 50 DE CUENTA-ORIGEN (2026-12-04): la cabeza
+   * de origen manda también sobre esta voz — «¿con qué
+   * cuenta pago la renta de $450?» pregunta CUÁL cuenta
+   * y la capacidad contestaba «sí, puedes con ese gasto»
+   * con la queda del mes. La cabeza de origen (de qué
+   * cuenta, con qué cuenta, de dónde saco, which/what
+   * account, where should) cede entera a su puerta. */
+  if (/(de que cuenta|con que cuenta|de donde (saco|sacar|va a salir|salio)|which account|what account|where should)/.test(folded)) return null;
   // Las formas cercadas de los vecinos: la división y el porcentaje
   // son de la calculadora; la conversión pura («¿cuánto es X a la
   // semana al mes?») del conversor; la meta con plazo, de la meta
@@ -12426,6 +12451,14 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   };
 }
 function factibilidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
+  /* REGLA DE 50 DE CUENTA-ORIGEN (2026-12-04): la cabeza
+   * de origen manda sobre el chequeo — «¿con qué cuenta
+   * pago la renta de $450?» pregunta CUÁL cuenta, y la
+   * familia contestaba «sí, puedes» con la queda del
+   * mes: otra pregunta. La forma de la cabeza (de qué
+   * cuenta, con qué cuenta, de dónde saco) es de
+   * cuenta-origen y la cascada la juzga en su puerta. */
+  if (/(de que cuenta|con que cuenta|de donde (saco|sacar|va a salir|salio)|which account|what account|where should)/.test(folded)) return null;
   /* HUECO 6 · LA DERIVA: «cada mes gasto un poco más» es la
    * subida gradual con su cadencia nombrada, no una pregunta
    * de si alcanza — la firma cede la frase a la deriva. */
@@ -19344,8 +19377,8 @@ function answerSingle(
   // monto, el concepto y la fecha de cada pago, no su cuenta — la
   // misma verdad que el total declara de su cifra.
   {
-    const srcShape = /(de que cuenta|con que cuenta|cual cuenta|que cuenta|desde (la|mi) cuenta|de donde (salio|va a salir|saco|sacar)|which (of (my|the) )?accounts?|what account|where should|where did .* come from|where .* coming out of|(pagar|pay|cubrir|cover) .{0,30}(desde|out of|from) (la |mi |the |my )?(cuenta|savings )?account)/.test(folded);
-    const cargoVeto = /(cargo|charge)/.test(folded) && /(salio|fue|vino|came from|was charged|es este|is this)/.test(folded);
+    const srcShape = /(de que cuenta|con que cuenta|cual cuenta|que cuenta|desde (la|mi) cuenta|de donde (salio|va a salir|van a salir|deberia salir|deberian salir|sale\b|saco|sacar)|which (of (my|the) )?(savings )?accounts?|what account|where should|where (will|would) .{0,24}come from|where did .* come from|where (do|should|can) i take|where .* coming out of|(pagar|pague|pay|cubrir|cover) .{0,44}(desde|out of|from|de) (la |mi |the |my )?(cuenta|savings |bank )?account|(pagar|pague|pay|cubrir|cover) .{0,44}(desde|out of|from|de) (la |mi |the |my )?\S+ (o|or) (la |mi |the |my )?(cuenta|savings |bank )?account|(pagar|pague|cubrir) .{0,30}\bde\b.{0,20}\bcuenta\b)/.test(folded);
+    const cargoVeto = /(cargo|charge)/.test(folded) && /(salio|fue|vino|came from|was charged|was this|was that|es este|is this)/.test(folded);
     /* El ciudadano nombrado guarda su familia: «¿de qué cuenta
      * sale mi seguro de vida?» la responde el seguro desde su
      * pieza, que trae la cuenta escrita (OLA 64) — la pregunta por
@@ -19361,9 +19394,66 @@ function answerSingle(
      * preguntada con el dinero quieto en ella (está, tengo
      * guardado, is in, is kept) y ningún verbo de movimiento en
      * toda la frase. */
-    const restShape = (/(en que cuenta (esta|tengo|queda)|esta guardad|tengo guardad|se guarda en|which account (is|does) .{0,24}(in|held|kept|sitting)|what account (is|holds) .{0,24}(in|held|kept)|donde (esta|tengo) guardad|where (is|are) .{0,20}(kept|saved|sitting))/.test(folded))
+    const restShape = (/(en que cuenta (esta|tengo|queda)|esta guardad|tengo guardad|se guarda en|which account (is|does) .{0,24}(\bin\b|held|kept|sitting)|what account (is|holds) .{0,24}(\bin\b|held|kept)|donde (esta|tengo) guardad|where (is|are) .{0,20}(kept|saved|sitting))/.test(folded))
       && !/(sale|salio|saco|sacar|cobr|pago|pagar|pague|cubre|cubrir|pay|paid|cover|come from|comes from|coming out|take from|withdraw)/.test(folded);
-    if (srcShape && !restShape && !cargoVeto && !citizenVeto && !/(mas|most)/.test(folded)) {
+    /* REGLA DE 50 DE CUENTA-ORIGEN (2026-12-04): el sujeto
+     * manda — la puerta no tenía guardia de sujeto y el
+     * retiro de un tercero recibía MIS cuentas con su
+     * libre («¿de qué cuenta sacó mi hermano los $50?»
+     * ofrecía las dos mías). El parentesco como ACTOR del
+     * retiro veta la puerta; como destinatario no («saco
+     * $50 para mi hermano» es mi retiro y sigue). */
+    const kinActor = /(hermano|hermana|esposo|esposa|marido|mujer|hijo|hija|padre|madre|papa|mama|primo|prima|tio|tia|amigo|amiga|jefe|vecino|vecina|brother|sister|husband|wife|son|daughter|father|mother|dad|mom|cousin|uncle|aunt|friend|boss|neighbor)/;
+    /* El destinatario se retira antes de juzgar el actor:
+     * «saco $50 para mi hermano» es MI retiro con un
+     * destinatario, y la ventana de proximidad lo cazaba
+     * como actor. Sin la frase de destino, el actor es el
+     * parentesco que queda pegado al verbo de retiro. */
+    const sinDestino = folded
+      .replace(new RegExp(`(para|a)\\s+(mi\\s+)?${kinActor.source}\\b`, "g"), " · ")
+      .replace(new RegExp(`to\\s+(pay\\s+)?(my\\s+)?${kinActor.source}\\b`, "g"), " · ");
+    const thirdActor = new RegExp(`(saco|saca|sacar|retiro|retira|retirar|take|takes|took|withdraw|withdraws).{0,18}\\b${kinActor.source}\\b`).test(sinDestino)
+      || new RegExp(`\\b${kinActor.source}\\b.{0,20}(sacar|sacaria|deberia sacar|should take|should withdraw|va a sacar|quiere sacar|take|withdraw)`).test(sinDestino);
+    /* REGLA DE 50 DE CUENTA-ORIGEN (2026-12-04): el pago
+     * con su fuente NOMBRADA es la pregunta de esta
+     * familia con la cuenta ya elegida — «¿puedo pagar
+     * $200 de la vaquita?» lo juzgaba factibilidad contra
+     * el mes entero y decía que sí con una cuenta cuyo
+     * saldo entero es $150. Si la frase trae el verbo de
+     * movimiento y nombra una anfitriona tras de/desde/
+     * from, la cuenta entra clavada por su nombre y la
+     * familia dice su efecto exacto. */
+    /* La ruta solo toma el PAGO con fuente nombrada: el
+     * «sacar de <cuenta>» desnudo es el movimiento
+     * nombrado de ahorros (Ola 63, cercado: «¿puedo sacar
+     * $100 de PayPal?» lo camina ahorros contra su saldo)
+     * y esta ruta no lo toca. */
+    if (!thirdActor && /\b(pago|pagar|cubro|cubrir|pay|cover)\b/.test(folded)
+      && !/(pague|page|salio|fue|did|was|came|se cobro|gets charged)/.test(folded)) {
+      const stockH = savingsStock(c.state, c.key);
+      for (const h of hostAccounts(c.state, c.key, stockH)) {
+        /* El nombre se compara en las DOS formas que el
+         * texto plegado puede traer: la cruda y la pasada
+         * por normalizeEs — esa capa convierte «vaquita»
+         * en «vaca» solo en algunos contextos («la vaquita
+         * es mía», «…de la vaquita o…») y la deja intacta
+         * en otros («de la vaquita?»), así que una sola
+         * forma pierde la mitad de las frases. */
+        const nmCrudo = foldQ(c.names.sub(h.id) || "");
+        if (!nmCrudo) continue;
+        const nm = nmCrudo;
+        const nmNorm = normalizeEs(nmCrudo);
+        const nmAlt = nm.split(" ").map((w) => ({ banco: "bank", cuenta: "account", bank: "banco", account: "cuenta" }[w] ?? w)).join(" ");
+        const cands = new Set([nm, nmAlt, nmNorm]);
+        if (/\b(cuenta|account)\b/.test(nm) && /\b(banco|bank)\b/.test(nm)) { cands.add("bank account"); cands.add("cuenta del banco"); cands.add("cuenta de banco"); }
+        for (const cand of cands) {
+          if (new RegExp(`(de|desde|from)\\s+(la\\s+|el\\s+|mi\\s+|the\\s+|my\\s+)?${cand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(folded)) {
+            return cuentaOrigenAnswer(c, raw, parseCtx, h.id);
+          }
+        }
+      }
+    }
+    if (srcShape && !restShape && !cargoVeto && !citizenVeto && !thirdActor && !/(mas|most)/.test(folded)) {
       if (/(pague|page|cobro|se cobro|se cobra|salio|did\b|was\b|came|gets charged)/.test(folded)) {
         return {
           kind: "answer", family: "cuenta-origen",
@@ -19522,6 +19612,15 @@ function answerSingle(
   // («En ahorros tienes $0.00») — la cura de la Ola 26 de modos,
   // con su control en la Ola 27, no se mueve.
   const esGuardarPregunta = /(save[sd]?|saving|guardo|guardar|guardas)\b[^?]{0,24}\b(questions?|pregunta)\b|\bquestions? at hand\b/.test(folded);
+  /* REGLA DE 50 DE CUENTA-ORIGEN (2026-12-04): la fuente
+   * de un cargo no entra a este asiento — «which account
+   * was this $45 charge from?» casaba con la rama «which
+   * account» de la puerta y la cesión de ahorrosAnswer
+   * devolvía un silencio TERMINAL, así que el cargo
+   * (4b9) nunca la juzgaba. La veta vive en la puerta:
+   * con cargo y su cuenta preguntada, el asiento no se
+   * abre y la cascada sigue hasta el cargo. */
+  const cargoOrigenVeto = /(cargo|charge)/.test(folded) && /(de que cuenta|which account|what account|salio|fue|vino|was|from)/.test(folded);
   // OLA 28 (Familia 2, E28-2): el pretérito entra por su forma
   // exacta — «aparté»/«guardé» (plegados: aparte/guarde) morían en
   // la puerta de su propia casa, que solo oía «apartad»/«guardad».
@@ -19549,7 +19648,7 @@ function answerSingle(
   // contra el libro — un nombre genérico («mi cuenta») no abre
   // nada, porque no nombra ningún bolsillo de este libro.
   const namedMove63 = (() => {
-    if (!/(sacar|retirar|saco|aparto|apartar|meter|take out|withdraw|add|put)/.test(folded)) return false;
+    if (!/(sacar|retirar|saco|aparto|apartar|meter|take out|withdraw|took|add|put)/.test(folded) && !/\b(take|took)\b.{0,24}\bfrom\b/.test(folded)) return false;
     const st = savingsStock(c.state, c.key);
     for (const row of st.series.values()) {
       const nm = c.names.sub(row.subId);
@@ -19627,7 +19726,7 @@ function answerSingle(
       note: null, source: ["libros.lineas", "ahorros.stock", "cobros.mideben"], lines: 0,
     };
   }
-  if (!isFreeTrap && !esGuardarPregunta && !origenVoice67 && !sinGastoMundo && !deudaRank67 && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set aside|cushion|emergency fund|emergencia|emergency|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me)/.test(folded)) || /(cuanto (tengo|hay|queda) en|how much (do i have|is) in)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
+  if (!isFreeTrap && !esGuardarPregunta && !cargoOrigenVeto && !origenVoice67 && !sinGastoMundo && !deudaRank67 && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set aside|cushion|emergency fund|emergencia|emergency|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me)/.test(folded)) || /(cuanto (tengo|hay|queda) en|how much (do i have|is) in)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
     // OLA 49 (F6): el rendimiento se juzga antes que el stock —
     // «¿cuánto interés he ganado en mis ahorros?» no es una
     // pregunta por el stock, y recibirlo era contestar otra cosa.
@@ -19782,7 +19881,8 @@ function answerSingle(
   // de dónde sacar: pregunta la fuente de un cargo ya anotado, en
   // pasado y con la palabra cargo — es del cargo suelto (4b9).
   if (/(de que cuenta|de donde saco|which account|where should i take)/.test(folded) && !/(mas|most)/.test(folded)
-    && !((/(cargo|charge)/.test(folded) && /(salio|fue|vino|came from|was charged)/.test(folded)))) return cuentaOrigenAnswer(c, raw, parseCtx, pin?.accountId);
+    && !/(hermano|hermana|esposo|esposa|hijo|hija|padre|madre|primo|prima|tio|tia|amigo|amiga|jefe|vecino|brother|sister|husband|wife|son|daughter|father|mother|cousin|uncle|aunt|friend|boss|neighbor)/.test(folded)
+    && !((/(cargo|charge)/.test(folded) && /(salio|fue|vino|came from|was charged|was this|was that)/.test(folded)))) return cuentaOrigenAnswer(c, raw, parseCtx, pin?.accountId);
   // 4b · CONTEO (ola 2): «¿cuántas X…?» cuenta un ciudadano del mapa;
   // su patrón (cuántas/cuántos + nombre) no pisa a ninguna otra familia.
   {
