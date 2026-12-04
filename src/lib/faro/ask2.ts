@@ -15581,7 +15581,14 @@ function capacidadesProbeAnswer(c: Ctx, folded: string): BankResult | null {
  * cuenta contra el tope llega con el dato, tras el diseño que
  * Oscar apruebe. */
 function presupuestoAnswer(c: Ctx, folded: string): BankResult | null {
-  if (!/(presupuest|budget|\btope\b|\btopes\b)/.test(folded)) return null;
+  /* REGLA DE 50 DE PRESUPUESTO (2026-12-04): la puerta oía
+   * «presupuesto», «budget» y «tope», pero no la palabra inglesa
+   * del tope — «cap» — y «what is my cap on food?» caía en
+   * identidad y «did I go over my home cap?» callaba entera,
+   * donde sus gemelas con «tope» y «budget» firmaban. La palabra
+   * entra con su borde: «cap» suelta, nunca dentro de otra
+   * («capacidad» no es un tope). */
+  if (!/(presupuest|budget|\btope\b|\btopes\b|\bcaps?\b)/.test(folded)) return null;
   const figs = budgetFigures(c.state, c.key);
   const hit = filterHitOf(c, folded);
   const fm = (minor: number, cur: Currency) => formatMoney(minor, cur, c.lang);

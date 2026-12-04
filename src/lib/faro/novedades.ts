@@ -48,6 +48,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.605",
+    date: "2026-12-04",
+    level: "grande",
+    title: {
+      es: "Tus presupuestos: la palabra inglesa del tope ya entra",
+      en: "Your budgets: the English word for the cap now gets in",
+    },
+    points: {
+      es: [
+        "La cuenta de tu gasto contra el presupuesto que fijaste no oía la palabra inglesa del tope: «what is my cap on food?» caía en otra familia y «did I go over my home cap?» callaba, donde las mismas preguntas con «tope» o «budget» recibían su cuenta. La palabra entra con su borde — «capacidad» no abre la puerta — y las dos preguntas reciben la cuenta completa.",
+        "La cuenta no cambia: con tope en la categoría, lo llevado contra el tope, lo que queda o el pase con su monto; sin nombre, el resumen de tus topes peor primero; y sin tope fijado, la ausencia se dice con lo que sí consta, sin inventar ningún número.",
+      ],
+      en: [
+        "The account of your spending against the budget you set couldn't hear the English word for the cap: “what is my cap on food?” fell into another family and “did I go over my home cap?” fell silent, where the same questions with “tope” or “budget” received their account. The word is now at the door with its boundary — “capacity” doesn't open it — and both questions receive the full account.",
+        "The account itself doesn't change: with a cap on the category, what's spent against the cap, what's left or the overage with its amount; with no name, the summary of your caps worst first; and with no cap set, the absence is stated with what is recorded, without inventing any number.",
+      ],
+    },
+  },
+  {
     version: "1.3.604",
     date: "2026-12-04",
     level: "grande",
