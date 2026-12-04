@@ -48,6 +48,27 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.598",
+    date: "2026-12-04",
+    level: "grande",
+    title: {
+      es: "La frontera se dice entera, y sus cifras por fin se atan",
+      en: "The frontier is spoken whole, and its figures finally tie",
+    },
+    points: {
+      es: [
+        "Pedir otro préstamo ya no cae en silencio: «¿debería pedir otro préstamo?» y «¿me conviene una hipoteca?» no tenían puerta en ninguna familia. Endeudarse es consejo, como consolidar: el Asesor dice el límite y te entrega la foto de tu deuda — lo que debes, lo que te cuesta al mes en intereses y tu tasa más cara — contra la que cualquier préstamo nuevo se mide.",
+        "Dos temas que callaban enteros hablan: si es buen momento para comprar, y si deberías vender un bien. El momento lo pone el mercado y tu vida, no tu libro; y una venta se juzga con el valor del bien, que tu libro no guarda — por eso el límite se dice con su razón.",
+        "Un defecto de signo dejaba dos respuestas sin su cifra: los impuestos del año y la vivienda se sumaban con el signo de salida y la suma nunca pasaba de cero, así que «¿cuánto me van a quitar de impuestos?» decía que no traías pagos anotados aunque tu libro trajera $350. Las sumas toman el monto, y la foto del libro por fin se entrega.",
+      ],
+      en: [
+        "Taking out another loan no longer falls silent: “should I take out another loan?” and “should I get a mortgage?” had no door in any family. Borrowing is advice, like consolidating: the Advisor states the limit and hands you your debt picture — what you owe, what it costs you a month in interest and your highest rate — against which any new loan is measured.",
+        "Two topics that were wholly silent now speak: whether it's a good time to buy, and whether you should sell an asset. Timing is set by the market and your life, not your book; and a sale is judged with the asset's value, which your book doesn't hold — so the limit is stated with its reason.",
+        "A sign defect left two answers without their figure: the year's taxes and the housing were summed with the outflow sign and the sum never rose above zero, so “how much will they withhold in taxes?” said you had no tax payments recorded even when your book held $350. The sums now take the amount, and the book's picture is finally handed over.",
+      ],
+    },
+  },
+  {
     version: "1.3.597",
     date: "2026-12-04",
     level: "grande",

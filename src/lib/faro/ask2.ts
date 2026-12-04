@@ -13190,7 +13190,7 @@ function fronteraAnswer(c: Ctx, folded: string): BankResult | null {
     && /(menos|ahorrar|reducir|deduc|declar|evitar|deduct|reduce|less|file|filing|ahorro en)/.test(folded)) {
     const year = c.key.slice(0, 4);
     const taxLines = allLines(c).filter((l) => l.active && isOut(l) && l.monthKey <= c.key && l.monthKey.startsWith(year) && /(impuest|tax)/.test(foldQ(l.concept)));
-    const taxTotal = taxLines.reduce((a, l) => a + view(c, l), 0);
+    const taxTotal = Math.abs(taxLines.reduce((a, l) => a + view(c, l), 0)); /* REGLA DE 50 DE FRONTERA: la vista trae signo; la cifra que se ata es el monto */
     return {
       kind: "answer", family: "frontera",
       verdict: taxTotal > 0
@@ -13218,7 +13218,7 @@ function fronteraAnswer(c: Ctx, folded: string): BankResult | null {
     };
   }
   if (/(rentar|alquilar|alquiler).{0,40}(comprar|compra)|(comprar|compra).{0,40}(rentar|alquilar)|rent or buy/.test(folded)) {
-    const housing = (c.state.months[c.key]?.lines ?? []).filter((l) => l.active && isOut(l) && /(renta|alquiler|rent|hipoteca|mortgage)/.test(foldQ(l.concept))).reduce((a, l) => a + view(c, l), 0);
+    const housing = Math.abs((c.state.months[c.key]?.lines ?? []).filter((l) => l.active && isOut(l) && /(renta|alquiler|rent|hipoteca|mortgage)/.test(foldQ(l.concept))).reduce((a, l) => a + view(c, l), 0)); /* REGLA DE 50 DE FRONTERA: idem, la vivienda */
     return {
       kind: "answer", family: "frontera",
       verdict: L(c.lang, `Rentar o comprar no lo fallo yo: en esa decisión pesa tu vida entera (cuánto tiempo te quedas, tu trabajo, tu familia), no solo tu libro. Lo que sí te doy de tu libro: ${housing > 0 ? `tu vivienda anotada te cuesta ${money(housing)} este mes` : "tu libro no trae la vivienda anotada con el nombre de renta o alquiler"}, y tienes ${money(stock.total)} apartado hoy. Esas dos cifras son mi parte; la decisión es tuya.`, `Renting or buying isn't mine to call: that decision weighs your whole life (how long you'll stay, your work, your family), not just your book. What I do give you from your book: ${housing > 0 ? `your recorded housing costs you ${money(housing)} this month` : "your book carries no housing recorded under rent"}, and you have ${money(stock.total)} set aside today. Those two figures are my part; the decision is yours.`),
@@ -13235,12 +13235,33 @@ function fronteraAnswer(c: Ctx, folded: string): BankResult | null {
    * límite y entrega la cifra del libro que sí le pertenece. */
   if (/(segun mi salud|para mi salud|segun mi edad|based on my health|for my health|according to my health|segun mi condicion)/.test(folded)) {
     const medLines = allLines(c).filter((l) => l.active && l.monthKey === c.key && isOut(l) && /(medicina|salud|farmacia|doctor|clinica|health|medicine|pharmacy)/.test(foldQ(`${l.concept} ${c.names.cat(l.categoryId)}`)));
-    const medTotal = medLines.reduce((a, l) => a + view(c, l), 0);
+    const medTotal = Math.abs(medLines.reduce((a, l) => a + view(c, l), 0)); /* REGLA DE 50 DE FRONTERA: idem, la salud (el veredicto imprimía -$80.00) */
     return {
       kind: "answer", family: "frontera",
       verdict: L(c.lang, `Cuánto gastar en medicinas según tu salud no lo puedo fallar yo: no conozco tu salud ni soy tu médico, y una cifra ahí sin tu caso sería una adivinanza con tu cuerpo. Lo que sí te digo de tu libro: ${medLines.length ? `este mes llevas ${money(medTotal)} anotado en medicinas y salud` : "este mes no traes nada anotado en medicinas o salud"}. Con ese gasto a la vista, la cifra que te conviene la fijas con quien conoce tu salud.`, `How much to spend on medicine for your health isn't mine to call: I don't know your health and I'm not your doctor, and a figure there without your case would be a guess with your body. What I do tell you from your book: ${medLines.length ? `this month you have ${money(medTotal)} recorded on medicine and health` : "this month you have nothing recorded on medicine or health"}. With that spending in view, the right figure is set with whoever knows your health.`),
       pieces: medLines.length ? [{ label: L(c.lang, "Medicinas y salud este mes", "Medicine and health this month"), minor: medTotal }] : [],
       note: null, source: ["libros.lineas"], lines: medLines.length,
+    };
+  }
+  /* REGLA DE 50 DE FRONTERA (2026-12-04): el consejo de
+   * ENDEUDARSE callaba entero en los dos idiomas — la
+   * deuda heredada del acta de futuro (su espécimen
+   * «¿debería pedir otro préstamo?» no tenía puerta en
+   * ninguna familia). Endeudarse o no endeudarse es
+   * consejo como consolidar: se declara el límite y se
+   * entrega la foto de la deuda del libro, contra la que
+   * cualquier préstamo nuevo se mide. */
+  if (/(pedir|tomar|sacar|take out|borrow|borrowing).{0,30}(prestamo|prestamos|loan|loans|dinero prestado)|endeudar(me|se|nos)?( mas)?|borrow more|go into debt|another loan|otro prestamo|(conviene|deberia|should).{0,25}(hipoteca|mortgage)/.test(folded)
+    && /(deberia|debo|conviene|recomiendas|should|worth|buena idea|good idea|me conviene)/.test(folded)) {
+    const debtsAll = planDebts(c.state, c.today).filter((d) => d.left > 0);
+    const totDebt = debtsAll.reduce((a, d) => a + d.left, 0);
+    const totInterest = debtsAll.reduce((a, d) => a + d.monthlyInterest, 0);
+    const topRate = [...debtsAll].filter((d) => d.aprBps > 0).sort((a, b) => b.aprBps - a.aprBps)[0];
+    return {
+      kind: "answer", family: "frontera",
+      verdict: L(c.lang, `Endeudarte más o no endeudarte no lo fallo yo: depende de para qué es el préstamo y de la tasa que te ofrezcan, y ninguna de las dos está en tu libro. Lo que sí te doy de tu libro: ${totDebt > 0 ? `hoy debes ${money(totDebt)} en total${totInterest > 0 ? `, que te cuesta unos ${money(totInterest)} al mes en intereses` : ""}${topRate ? `, y tu tasa más cara anotada es la de «${topRate.name}» (${pct(topRate.aprBps)} anual)` : ""} — un préstamo nuevo se suma a esa foto, y su tasa se compara contra la tuya más cara` : "hoy no traes deudas anotadas: un préstamo sería tu primera deuda, y su tasa sería la vara contra la que se mida todo lo demás"}. Con la foto clara, la decisión de endeudarte es tuya.`, `Borrowing more or not isn't mine to call: it depends on what the loan is for and on the rate you're offered, and neither is in your book. What I do give you from your book: ${totDebt > 0 ? `today you owe ${money(totDebt)} in total${totInterest > 0 ? `, costing you about ${money(totInterest)} a month in interest` : ""}${topRate ? `, and your highest recorded rate is "${topRate.name}"'s (${pct(topRate.aprBps)} a year)` : ""} — a new loan adds to that picture, and its rate is compared against your most expensive one` : "today you carry no recorded debts: a loan would be your first debt, and its rate would be the yardstick everything else is measured against"}. With the picture clear, the borrowing decision is yours.`),
+      pieces: totDebt > 0 ? [{ label: L(c.lang, "Lo que debes en total", "What you owe in total"), minor: totDebt }] : [],
+      note: null, source: ["cobros.debo", "cobros.tarjetas"], lines: 0,
     };
   }
   if (/(consolidar|consolidate|consolidation)/.test(folded)) {
@@ -13257,7 +13278,7 @@ function fronteraAnswer(c: Ctx, folded: string): BankResult | null {
   if (/(impuestos|impuesto|taxes|\btax\b)/.test(folded) && /(quitar|quitan|retener|retienen|withhold|me van a quitar|van a quitar|descontar|descuentan|deduct)/.test(folded)) {
     const year = c.key.slice(0, 4);
     const taxLines = allLines(c).filter((l) => l.active && isOut(l) && l.monthKey <= c.key && l.monthKey.startsWith(year) && /(impuest|tax)/.test(foldQ(l.concept)));
-    const taxTotal = taxLines.reduce((a, l) => a + view(c, l), 0);
+    const taxTotal = Math.abs(taxLines.reduce((a, l) => a + view(c, l), 0)); /* REGLA DE 50 DE FRONTERA: la vista trae signo; la cifra que se ata es el monto */
     return {
       kind: "answer", family: "frontera",
       verdict: L(c.lang, `Lo que te van a quitar de impuestos no lo calcula tu libro: eso sale de tu nómina y de las reglas de impuestos, no de tus apuntes, y no te invento una retención. Lo que tu libro sí guarda es lo que YA pagaste en impuestos: ${taxTotal > 0 ? `${money(taxTotal)} este año, en ${taxLines.length} ${taxLines.length === 1 ? "línea" : "líneas"}` : "este año no traes pagos de impuestos anotados"}.`, `What they'll take from you in taxes isn't something your book computes: that comes from your payroll and the tax rules, not from your records, and I won't invent a withholding. What your book does hold is what you ALREADY paid in taxes: ${taxTotal > 0 ? `${money(taxTotal)} this year, across ${taxLines.length} ${taxLines.length === 1 ? "line" : "lines"}` : "this year you have no tax payments recorded"}.`),
@@ -13300,6 +13321,32 @@ function fronteraAnswer(c: Ctx, folded: string): BankResult | null {
       kind: "answer", family: "frontera",
       verdict: L(c.lang, `El valor futuro de un bien no vive en tu libro: no guarda valores de bienes hoy, y el de mañana depende del mercado. No te invento una cifra para tu carro o tu casa. Lo que tu libro sí guarda es tu dinero: cuánto tienes, cuánto debes y cuánto apartas — eso sí te lo digo exacto.`, `An asset's future value doesn't live in your book: it doesn't hold asset values today, and tomorrow's depends on the market. I won't invent a figure for your car or your house. What your book does hold is your money: how much you have, how much you owe and how much you set aside — that I tell you exactly.`),
       pieces: [], note: null, source: ["libros.lineas"], lines: 0,
+    };
+  }
+  /* REGLA DE 50 DE FRONTERA: el MOMENTO del mercado y la
+   * VENTA de un bien callaban enteros — «¿es buen momento
+   * para comprar una casa?» y «¿debería vender mi carro?»
+   * son el mismo consejo con otra ropa: el momento lo
+   * juzga el mercado, y el valor de un bien no vive en el
+   * libro. Los dos declaran su límite y entregan la cifra
+   * del libro que sí les pertenece. */
+  if (/(buen momento|es buen momento|good time|right time|buen tiempo)/.test(folded) && /(comprar|compra|buy|buying|invertir|invest)/.test(folded)) {
+    return {
+      kind: "answer", family: "frontera",
+      verdict: L(c.lang, `Si es buen momento o no, no lo fallo yo: el momento lo pone el mercado y tu vida, no tu libro. Lo que sí te doy de tu libro: hoy tienes ${money(stock.total)} apartado y te quedan ${money(reading.left)} libres este mes. Con esas dos cifras claras, el momento lo juzgas tú.`, `Whether it's a good time or not isn't mine to call: timing is set by the market and your life, not your book. What I do give you from your book: today you have ${money(stock.total)} set aside and ${money(reading.left)} free this month. With those two figures clear, the timing is yours to judge.`),
+      pieces: [
+        { label: L(c.lang, "Apartado hoy", "Set aside today"), minor: stock.total },
+        { label: L(c.lang, "Tu queda de este mes", "Your left this month"), minor: reading.left },
+      ],
+      note: null, source: ["ahorros.stock", "central.queda"], lines: 0,
+    };
+  }
+  if (/(deberia|debo|conviene|should|worth|me conviene).{0,25}(vender|sell|selling)/.test(folded)) {
+    return {
+      kind: "answer", family: "frontera",
+      verdict: L(c.lang, `Vender o no vender un bien no lo fallo yo, y hay una razón de libro: tu libro no guarda el valor de tus bienes — ni lo que vale tu carro o tu casa hoy — así que no tengo ni la cifra de partida para juzgar una venta. Lo que tu libro sí guarda es tu dinero: hoy tienes ${money(stock.total)} apartado y debes ${money(cardDebt + planDebts(c.state, c.today).filter((d) => !d.card).reduce((a, d) => a + d.left, 0))} en total. La venta se juzga con el valor del bien, que vive fuera de aquí.`, `Selling an asset or not isn't mine to call, and there's a book reason: your book doesn't hold your assets' values — not what your car or house is worth today — so I don't even have the starting figure to judge a sale. What your book does hold is your money: today you have ${money(stock.total)} set aside and owe ${money(cardDebt + planDebts(c.state, c.today).filter((d) => !d.card).reduce((a, d) => a + d.left, 0))} in total. A sale is judged with the asset's value, which lives outside of here.`),
+      pieces: [{ label: L(c.lang, "Apartado hoy", "Set aside today"), minor: stock.total }],
+      note: null, source: ["ahorros.stock", "cobros.debo"], lines: 0,
     };
   }
   return null;
