@@ -5226,3 +5226,10 @@ Fuente 1544f9ae · cola main b9c3b48f.
 - La cerca 374-4 se enmendó con su razón escrita: la aritmética de la burbuja ya no mide 31 porque la pareja ocupa 70 en su línea.
 - Verificado: suite 4.815 de 4.815, cercas post-build 104 de 104, tipos en su base de 3; banco con la geometría medida (las dos a la misma altura, encendidas) y la foto leída.
 - Fuente 1603e895; cola principal 3bfd1a2a; vivo verificado: sw faro-1.3.581, precache 28 de 28 md5, árbol contra dist sin diferencias.
+
+## 1.3.582 — Las suscripciones, medidas contra sí mismas (2026-12-03)
+- Pasada de SERIES del programa de cobertura (banco 35 de 35, regresión acumulada 1.260 de 1.260, pares sin movimiento): la serie nombrada se mide sola — su subida, su no-subida con su monto típico o su único cobro sin acusación — y lo que no es una serie del libro ya no recibe su subida (ni la gasolina, ni la renta, ni las suscripciones de otra persona).
+- La fecha del próximo cobro de la serie nombrada se sirve de su línea en curso; el costo al año declara la ausencia de la familia cuando el nombre no es una serie, y sus puertas inglesas oyen «miss» y «pay» con frontera de palabra.
+- Cesiones en las vecinas: falta ya no declara precio de calle la subida de una serie propia; ahorros ya no sirve el escenario de cancelar con el stock; historia ya no sirve mi mes al pariente como sujeto; estacionalidad ya no sirve mi mes fuerte a la nueva temporada de un programa.
+- Verificado: suite 4.815 de 4.815, tipos en su base de 3; vivo verificado: sw faro-1.3.582, precache 28 de 28 md5, árbol contra dist sin diferencias.
+- Fuente 4e8af38d; cola principal be9efaff; tags v1.3.582 y rollback-pre-583.
