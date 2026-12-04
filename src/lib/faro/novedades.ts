@@ -48,6 +48,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.606",
+    date: "2026-12-04",
+    level: "grande",
+    title: {
+      es: "Lo que falta en tu libro: su forma inglesa ya entra",
+      en: "What's missing in your book: its English form now gets in",
+    },
+    points: {
+      es: [
+        "La familia que dice lo que debería estar en tu libro y no está — juzgado contra el ritmo de tu propio libro — no oía su forma inglesa con el sujeto en medio: «what am I missing?» callaba, donde «¿qué me falta?» recibía la respuesta. La forma entra y la ausencia se dice igual: la serie que no llegó, con sus días contra su paso.",
+        "La vara no cambia: una categoría que solía empezar después de hoy no falta todavía, y la respuesta lo dice del libro, no del mundo — si lo pagaste sin anotarlo, no falta nada.",
+      ],
+      en: [
+        "The family that says what should be in your book and isn't — judged against your own book's rhythm — couldn't hear its English form with the subject in the middle: “what am I missing?” fell silent, where “¿qué me falta?” received the answer. The form is now in and the absence is stated the same way: the payment that didn't arrive, with its days against its pace.",
+        "The bar doesn't change: a category that used to start later than today isn't missing yet, and the answer speaks of the book, not the world — if you paid it without recording it, nothing is missing.",
+      ],
+    },
+  },
+  {
     version: "1.3.605",
     date: "2026-12-04",
     level: "grande",

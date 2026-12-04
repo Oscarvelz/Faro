@@ -11493,7 +11493,11 @@ function ausenciaAnswer(c: Ctx, folded: string): BankResult | null {
   // «What hasn't shown up?» no entraba por la puerta («what haven»
   // no oye «hasn») — el barrido F2 de canon lo cazó; la copia no
   // barría sus propias canónicas.
-  if (!/(que (me )?falta|que no (he|ha) |que no aparece|que gasto no|falta por (pagar|anotar)|what('s| is) missing|what (haven|hasn)|anything missing|shown up)/.test(folded)) return null;
+  /* REGLA DE 50 DE AUSENCIA (2026-12-04): la puerta oía «what's
+   * missing» y «what is missing», pero no la forma con el sujeto
+   * en medio — «what am I missing?» — que callaba entera donde
+   * «¿qué me falta?» firmaba. La forma entra tal cual. */
+  if (!/(que (me )?falta|que no (he|ha) |que no aparece|que gasto no|falta por (pagar|anotar)|what('s| is) missing|what am i missing|what (haven|hasn)|anything missing|shown up)/.test(folded)) return null;
   const parts: string[] = [];
   const pieces: BankPiece[] = [];
   for (const a of driftCandidates(c.state, c.key, c.lang, c.names, c.today).filter((x) => x.kind === "ausencia")) {
