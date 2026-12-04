@@ -5233,3 +5233,10 @@ Fuente 1544f9ae · cola main b9c3b48f.
 - Cesiones en las vecinas: falta ya no declara precio de calle la subida de una serie propia; ahorros ya no sirve el escenario de cancelar con el stock; historia ya no sirve mi mes al pariente como sujeto; estacionalidad ya no sirve mi mes fuerte a la nueva temporada de un programa.
 - Verificado: suite 4.815 de 4.815, tipos en su base de 3; vivo verificado: sw faro-1.3.582, precache 28 de 28 md5, árbol contra dist sin diferencias.
 - Fuente 4e8af38d; cola principal be9efaff; tags v1.3.582 y rollback-pre-583.
+
+## 1.3.583 — El conversor convierte lo que le pides, y solo eso (2026-12-03)
+- Pasada de CONVERSOR del programa de cobertura (banco 35 de 35, regresión acumulada 1.295 de 1.295, pares sin movimiento tras una adjudicación): la conversión ya no se invierte en inglés — el plural «dollars» se oye en la búsqueda del otro lado — y con dos monedas invitadas nombradas, la segunda es el destino por el orden del texto, no por el del catálogo.
+- La tasa de la moneda invitada se pregunta a secas y se contesta con su fecha y su fuente; la invitada sin tasa se declara con la puerta de la Mesa en la misma respuesta. Sus puertas se ciñen al marco de tasa: la libra como peso y la tasa de las casas de cambio quedan en falta.
+- Lo que no es conversión ya no se convierte: la mitad de un monto y la conversión menos el envío vetan en los dos idiomas; la moneda dejó de ser un ciudadano ausente para historia; la rama de euros de deudas exige su premisa verdadera (con un euro configurado con tasa, ya no declara que no hay ninguna); y el artículo con su moneda («un dólar») sí es un monto en el marco de conversión.
+- Verificado: suite 4.815 de 4.815, tipos en su base de 3; vivo verificado: sw faro-1.3.583, precache 28 de 28 md5, árbol contra dist sin diferencias.
+- Fuente bb4012db; cola principal c4087a2d; tags v1.3.583 y rollback-pre-584.
