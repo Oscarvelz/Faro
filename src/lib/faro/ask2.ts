@@ -2981,14 +2981,22 @@ function rankingAnswer(c: Ctx, folded: string): BankResult | null {
   if (/me debe|owes me/.test(folded)) {
     const people = peopleOf(c.state, "owed", c.today).filter((p) => p.left > 0);
     if (!people.length) return null;
+    /* REGLA DE 50 DE RANKING (2026-12-03): el superlativo tiene
+     * dos direcciones — la rama coronaba siempre al mayor y
+     * «¿quién me debe menos?» recibía el total de deudas con
+     * el mayor nombrado: la dirección manda sobre la corona. */
+    const wantMin = /(menos|menor|least|smallest)/.test(folded);
+    const pick = wantMin ? people[people.length - 1] : people[0];
     return {
       kind: "answer", family: "ranking",
-      verdict: L(c.lang, `Quien más te debe es ${people[0].name}: ${c.money(people[0].left)}.`, `The one who owes you the most is ${people[0].name}: ${c.money(people[0].left)}.`),
+      verdict: wantMin
+        ? L(c.lang, `Quien menos te debe es ${pick.name}: ${c.money(pick.left)}.`, `The one who owes you the least is ${pick.name}: ${c.money(pick.left)}.`)
+        : L(c.lang, `Quien más te debe es ${people[0].name}: ${c.money(people[0].left)}.`, `The one who owes you the most is ${people[0].name}: ${c.money(people[0].left)}.`),
       pieces: people.slice(0, 3).map((p) => ({ label: p.name, minor: p.left })),
       note: null, source: ["cobros.mideben"], lines: 0,
     };
   }
-  if (/debo|cuenta|tarjeta|i owe|card|account/.test(folded)) {
+  if (/debo|cuenta|tarjeta|deuda|i owe|card|account|debt/.test(folded)) {
     /* OLA 44 (D1): el ranking lee TAMBIÉN los saldos anotados en
      * líneas de deuda — la misma fuente única del total (debts.ts
      * la llama totalDebt: préstamos + tarjetas + líneas). Una
@@ -2998,21 +3006,42 @@ function rankingAnswer(c: Ctx, folded: string): BankResult | null {
     const cards = [...cardsOf(c.state).map((card) => ({ name: card.name, bal: cardFigures(c.state, card, c.today).balance })), ...lineCards]
       .filter((x) => x.bal > 0).sort((a, b) => b.bal - a.bal);
     const lenders = peopleOf(c.state, "owe", c.today).filter((p) => p.left > 0);
+    /* REGLA DE 50 DE RANKING (2026-12-03): la dirección manda
+     * — «menos» corona al menor, no al mayor: la rama
+     * contestaba «donde MÁS debes es la Mastercard» a «¿cuál
+     * es mi tarjeta con menos saldo?». La corona sigue
+     * UNIFICADA, tarjetas y préstamos en una sola lista, como
+     * la Ola 44 la asentó y su cerca la fija: ni con la
+     * tarjeta nombrada se parte en dos rankings. */
+    const wantMin = /(menos|menor|least|lowest|smallest)/.test(folded);
+    const cardVerdict = (x: { name: string; bal: number }) => ({
+      kind: "answer", family: "ranking",
+      verdict: wantMin
+        ? L(c.lang, `Donde menos debes es la tarjeta ${x.name}: ${c.money(x.bal)}.`, `Where you owe the least is the ${x.name} card: ${c.money(x.bal)}.`)
+        : L(c.lang, `Donde más debes es la tarjeta ${x.name}: ${c.money(x.bal)}.`, `Where you owe the most is the ${x.name} card: ${c.money(x.bal)}.`),
+      pieces: cards.slice(0, 3).map((y) => ({ label: y.name, minor: y.bal })),
+      note: null, source: ["cobros.tarjetas", "cobros.debo"], lines: 0,
+    }) as BankResult;
+    const lenderVerdict = (p: { name: string; left: number }) => ({
+      kind: "answer", family: "ranking",
+      verdict: wantMin
+        ? L(c.lang, `Donde menos debes es con ${p.name}: ${c.money(p.left)}.`, `Where you owe the least is with ${p.name}: ${c.money(p.left)}.`)
+        : L(c.lang, `Donde más debes es con ${p.name}: ${c.money(p.left)}.`, `Where you owe the most is with ${p.name}: ${c.money(p.left)}.`),
+      pieces: lenders.slice(0, 3).map((y) => ({ label: y.name, minor: y.left })),
+      note: null, source: ["cobros.debo"], lines: 0,
+    }) as BankResult;
+    if (wantMin) {
+      const minCard = cards.length ? cards[cards.length - 1] : null;
+      const minLender = lenders.length ? lenders[lenders.length - 1] : null;
+      if (minCard && (!minLender || minCard.bal <= minLender.left)) return cardVerdict(minCard);
+      if (minLender) return lenderVerdict(minLender);
+      return null;
+    }
     if (cards.length && (!lenders.length || cards[0].bal >= (lenders[0]?.left ?? 0))) {
-      return {
-        kind: "answer", family: "ranking",
-        verdict: L(c.lang, `Donde más debes es la tarjeta ${cards[0].name}: ${c.money(cards[0].bal)}.`, `Where you owe the most is the ${cards[0].name} card: ${c.money(cards[0].bal)}.`),
-        pieces: cards.slice(0, 3).map((x) => ({ label: x.name, minor: x.bal })),
-        note: null, source: ["cobros.tarjetas", "cobros.debo"], lines: 0,
-      };
+      return cardVerdict(cards[0]);
     }
     if (lenders.length) {
-      return {
-        kind: "answer", family: "ranking",
-        verdict: L(c.lang, `Donde más debes es con ${lenders[0].name}: ${c.money(lenders[0].left)}.`, `Where you owe the most is with ${lenders[0].name}: ${c.money(lenders[0].left)}.`),
-        pieces: lenders.slice(0, 3).map((p) => ({ label: p.name, minor: p.left })),
-        note: null, source: ["cobros.debo"], lines: 0,
-      };
+      return lenderVerdict(lenders[0]);
     }
     return null;
   }
@@ -3032,7 +3061,7 @@ function rankingFuentesAnswer(c: Ctx, folded: string): BankResult | null {
   const wantMin = /(menos|menor|least|smallest)/.test(folded);
   // LA FUENTE: se agrega por concepto sobre las líneas de ingreso
   // del período; dos líneas del mismo concepto son una sola fuente.
-  if (((/fuente|source/.test(folded) || /(de donde|de que) (entro|vino|llego) (mas|menos)/.test(folded)) && /(ingreso|income|aporto|aportaron|entro|entraron|trajo|trajeron|brought|earned|gano|gana)/.test(folded)) || (wantOrder && /(ingreso|income|fuente)/.test(folded)) || (/(ingreso|income)/.test(folded) && /(aporto|aportaron|trajo|trajeron|brought)/.test(folded) && /(mas|menos|mayor|menor|most|least)/.test(folded))) {
+  if (((/fuente|source/.test(folded) || /(de donde|de que) (entro|vino|llego) (mas|menos)/.test(folded)) && /(ingreso|income|aporto|aportaron|entro|entraron|trajo|trajeron|brought|earned|gano|gana)/.test(folded)) || (wantOrder && /(ingreso|income|fuente)/.test(folded)) || (/(ingreso|income)/.test(folded) && /(aporto|aportaron|trajo|trajeron|brought)/.test(folded) && /(mas|menos|mayor|menor|most|least)/.test(folded)) || (/(where did|where does|de donde)\b.{0,34}(came from|come from|entro|vino|llego)/.test(folded) && /(mas|menos|most|least)/.test(folded))) {
     const bySource = new Map<string, number>();
     let total = 0;
     let n = 0;
@@ -3073,7 +3102,12 @@ function rankingFuentesAnswer(c: Ctx, folded: string): BankResult | null {
   // EL PESO: la salida agregada por categoría contra el ingreso
   // del mismo período. Apartar no es salir: el rol de ahorros no
   // pesa como salida, como en el gasto de extremos.
-  if (/(pesa|pesan|pesaron|peso|weigh|weighed|weighs|outflow)/.test(folded) || /(se (fue|llevo)|fueron) mas de lo que entr/.test(folded)) {
+  // REGLA DE 50 DE RANKING (2026-12-03): el peso sin marco de
+  // dinero pesaba el mundo — «¿cuánto debería pesar?», «¿cuánto
+  // pesa una palabra?», el kilo de plomo contra el de plumas
+  // recibían la salida mayor del libro. La palabra pesar entra
+  // solo con su marco: gasto, salida, ingreso, dinero.
+  if ((/(pesa|pesan|pesaron|peso|weigh|weighed|weighs|outflow)/.test(folded) && /(gasto|gastos|salida|salidas|ingreso|ingresos|dinero|plata|entro|entraron|came in|income|spend|spending|outflows|expense|expenses|money)/.test(folded)) || /(se (fue|llevo)|fueron) mas de lo que entr/.test(folded)) {
     const byCat = new Map<string, number>();
     let income = 0;
     let n = 0;
@@ -5022,6 +5056,12 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
    * comparación: el ritmo de un tercero en posesivo de
    * parentesco no se compara con mi libro. */
   if (/(\b(mi|su)\s+(hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b|\b(my|his|her|their)\s+(brother|sister|husband|wife|son|daughter|partner|father|mother)\b)/.test(folded)) return null;
+  /* REGLA DE 50 DE RANKING (2026-12-03): la pregunta por la
+   * FUENTE no es una comparación de períodos — ranking la
+   * juzga en su asiento, y si llega hasta aquí es porque su
+   * período no trae datos: compararla contra el gasto del
+   * mes sería inventarle otra pregunta. */
+  if (/(fuente|source)/.test(folded) && /(ingreso|income)/.test(folded)) return null;
   const dayNow = Number(c.today.slice(8, 10));
   const spanOut = (key: string, pred?: (l: Line) => boolean) => allLines(c).filter((l) => l.monthKey === key && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && Number(lineDate(l).slice(8, 10)) <= dayNow && (!pred || pred(l))).reduce((a, l) => a + view(c, l), 0);
   const fullNote = (fullB: number, spanB: number, prefix = "") => spanB !== fullB
@@ -14120,7 +14160,7 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
   // cedía su total («debes $X en total») a una pregunta que pedía
   // CUÁL. Con el superlativo y su objeto, la familia calla y el
   // paso 7 sirve la suya.
-  if (/(cual|which|what)\b[^?]{0,24}(cuenta|tarjeta|account|card)/.test(folded) && /(mas|most)/.test(folded)) return null;
+  if (/(cual|which|what)\b[^?]{0,24}(cuenta|tarjeta|account|card)/.test(folded) && /(mas|most|menos|menor|least|lowest|smallest)/.test(folded)) return null;
   /* PUNTO 4 (examen de conversaciones, 2026-11-28): EL PRÉSTAMO
    * POR SUS CIFRAS — «¿cuántas cuotas he pagado del préstamo?»,
    * «¿cuánto me queda por pagar del préstamo?», «¿de cuánto es
@@ -14412,7 +14452,7 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
     }
     return null;
   }
-  if (/(quien me debe|a quien le preste|who owes me)/.test(folded) && !/(mas|most)/.test(folded)) {
+  if (/(quien me debe|a quien le preste|who owes me)/.test(folded) && !/(mas|most|menos|least|menor|smallest)/.test(folded)) {
     if (!owed.length) return { kind: "answer", family: "deudas", verdict: L(c.lang, "Nadie te debe nada anotado: no hay préstamos dados vivos.", "Nobody owes you anything recorded: there are no live loans given."), pieces: [], note: null, source: ["cobros.mideben"], lines: 0 };
     return { kind: "answer", family: "deudas", verdict: L(c.lang, `Te deben ${owed.length} persona${owed.length === 1 ? "" : "s"}: en total ${c.money(owed.reduce((a, p) => a + p.left, 0))}. El mayor: ${owed[0].name}, ${c.money(owed[0].left)}.`, `${owed.length} ${owed.length === 1 ? "person owes" : "people owe"} you: ${c.money(owed.reduce((a, p) => a + p.left, 0))} in total. The biggest: ${owed[0].name}, ${c.money(owed[0].left)}.`), pieces: owed.slice(0, 4).map((p) => ({ label: p.name, minor: p.left })), note: null, source: ["cobros.mideben"], lines: owed.reduce((a, p) => a + p.active, 0) };
   }
@@ -19931,7 +19971,7 @@ function answerSingle(
   // relator y de extremos porque esas marcas no son suyas: la
   // línea suelta sigue en extremos y la suma por filtro ya quedó
   // en historia, que corre antes.
-  if (/fuente|source|pesa|pesan|pesaron|weigh|outflow/.test(folded) || (/(ordena|ordenar|ordenad)/.test(folded) && /(ingreso|fuente|salida|gasto|income)/.test(folded)) || /(de donde|de que) (entro|vino|llego) (mas|menos)/.test(folded) || /(se (fue|llevo)|fueron) mas de lo que entr/.test(folded) || (/(ingreso|income)/.test(folded) && /(aporto|aportaron|trajo|trajeron|brought)/.test(folded) && /(mas|menos|mayor|menor|most|least)/.test(folded))) {
+  if (/fuente|source|pesa|pesan|pesaron|weigh|outflow/.test(folded) || (/(ordena|ordenar|ordenad)/.test(folded) && /(ingreso|fuente|salida|gasto|income)/.test(folded)) || /(de donde|de que) (entro|vino|llego) (mas|menos)/.test(folded) || /(se (fue|llevo)|fueron) mas de lo que entr/.test(folded) || (/(ingreso|income)/.test(folded) && /(aporto|aportaron|trajo|trajeron|brought)/.test(folded) && /(mas|menos|mayor|menor|most|least)/.test(folded)) || (/(where did|where does)\b.{0,34}(came from|come from)/.test(folded) && /(mas|menos|most|least)/.test(folded))) {
     const r = rankingFuentesAnswer(c, folded);
     if (r) return r;
   }
@@ -19958,7 +19998,7 @@ function answerSingle(
   // / account…» entran — la puerta pedía «en cuál» o «which…most» y
   // la canónica del saldo («¿Cuál es mi tarjeta con más saldo?»)
   // moría fuera de su casa.
-  if (/(quien|who).*(mas|most)|en cual (cuenta|tarjeta).*(mas|debo)|which.*most|cual es mi (tarjeta|cuenta)|which (card|account)/.test(folded)) {
+  if (/(quien|who)\b.{0,30}(mas|menos|mayor|menor|most|least|biggest|smallest)|en (cual|que) (cuenta|tarjeta)\b.{0,24}(mas|menos|debo|most|least)|which\b.{0,40}(most|least|highest|lowest|biggest|smallest)|which of my (cards|accounts)|cual es mi (tarjeta|cuenta)|which (card|account)|\b(donde|where)\b.{0,22}(debo|i owe|do i owe)\b.{0,16}(mas|most)|(deuda|debt)\b.{0,24}(mas grande|mayor|biggest|largest)|(mas grande|mayor|biggest|largest)\b.{0,24}(deuda|debt)/.test(folded)) {
     const r = rankingAnswer(c, folded);
     if (r) return r;
   }

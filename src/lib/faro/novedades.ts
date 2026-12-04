@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.587",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "El ranking corona en las dos direcciones", en: "The ranking crowns in both directions" },
+    points: {
+      es: [
+        "Preguntar por el menor ya no recibe al mayor: «¿cuál es mi tarjeta con menos saldo?» y «¿quién me debe menos?» coronan al menor, con su nombre y su cifra. Antes la primera recibía exactamente la tarjeta contraria y la segunda, el total con el mayor nombrado.",
+        "El peso aprendió su marco: «¿cuánto debería pesar?» y «¿cuánto pesa una palabra?» ya no reciben la salida mayor de tu libro — pesar solo entra cuando la pregunta trae dinero: gasto, salida o ingreso.",
+        "Tres preguntas que callaban ya tienen su corona: «¿cuál es mi deuda más grande?», «¿dónde debo más?» y, en inglés, which card has the highest balance y where did the most money come from.",
+      ],
+      en: [
+        "Asking for the least no longer gets you the most: which of my cards has the lowest balance? and who owes me the least? now crown the smallest, with its name and figure. Before, the first got exactly the opposite card and the second got the total with the biggest named.",
+        "Weighing learned its frame: how much should I weigh? and how much does a word weigh? no longer receive your book's largest outflow — weighing only enters when the question carries money: spending, outflows or income.",
+        "Three questions that used to fall silent now have their crown: what is my biggest debt?, where do I owe the most? and, in Spanish, cuál es mi deuda más grande and dónde debo más.",
+      ],
+    },
+  },
+  {
     version: "1.3.586",
     date: "2026-12-03",
     level: "grande",
