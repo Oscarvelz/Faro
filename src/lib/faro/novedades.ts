@@ -48,6 +48,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.607",
+    date: "2026-12-04",
+    level: "grande",
+    title: {
+      es: "La anotación larga: ningún movimiento se pierde",
+      en: "The long note: no movement gets lost",
+    },
+    points: {
+      es: [
+        "Cuando dictas una frase larga con varias compras, Faro primero une cada cosa con su monto y corta después: ya no se pega un tramo con el siguiente, ya no se pierde un ingreso entero y vender cuenta como entrada, con su moneda en cada tramo — la del signo que trae, no la del vecino.",
+        "Y si una parte de tu frase trae un verbo de dinero y no logra formarse como movimiento, la hoja te lo avisa en voz alta en vez de ofrecerte el asiento en silencio.",
+      ],
+      en: [
+        "When you dictate a long phrase with several purchases, Faro now joins each thing with its amount first and cuts afterwards: one part no longer sticks to the next, a whole income no longer gets lost, and selling counts as income — with each part's own currency, from its own sign, not its neighbor's.",
+        "And if part of your phrase carries a money verb that couldn't be formed into a movement, the sheet tells you out loud instead of offering the settle in silence.",
+      ],
+    },
+  },
+  {
     version: "1.3.606",
     date: "2026-12-04",
     level: "grande",

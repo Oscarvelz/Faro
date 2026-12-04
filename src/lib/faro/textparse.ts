@@ -206,13 +206,18 @@ const SIGN_IN: [RegExp, string][] = [
   [/\bsalario\b/, "salario"], [/\bquincena\b/, "quincena"], [/\bgot paid\b/, "got paid"], [/\bwas paid\b/, "was paid"],
   [/\breceived\b/, "received"], [/\bi earned\b/, "i earned"], [/\bpaycheck\b/, "paycheck"], [/\bsalary\b/, "salary"],
   [/\bcobre\b(?!\s+el\s+(?:recibo|luz|agua))/, "cobre"],
+  /* ESCUDRIÑIO · FRENTE A (2026-12-04): vender es ENTRADA — «vendí
+   * un reloj por 500 pesos» no traía verbo de entrada y su tramo
+   * salía como gasto con el concepto del tramo vecino: el ingreso
+   * no solo se perdía, se invertía. */
+  [/\bvend[ií]\b/, "vendi"], [/\bvendio\b/, "vendio"], [/\bsold\b/, "sold"],
 ];
 const SIGN_OUT: [RegExp, string][] = [
   [/\bme cobraron\b/, "me cobraron"], [/\bpague\b/, "pague"], [/\bpago de\b/, "pago de"], [/\bgaste\b/, "gaste"],
   [/\bcompre\b/, "compre"], [/\bme costo\b/, "me costo"], [/\bcosto\b/, "costo"],
   [/\bpaid\b/, "paid"], [/\bspent\b/, "spent"], [/\bbought\b/, "bought"], [/\bwas charged\b/, "was charged"], [/\bit cost\b/, "it cost"],
 ];
-const SIGN_ANY = /\b(pague|gaste|compre|recibi|cobre|me pagaron|paid|spent|bought|received)\b/;
+const SIGN_ANY = /\b(pague|gaste|compre|recibi|cobre|me pagaron|vend[ií]|vendio|sold|paid|spent|bought|received)\b/;
 
 function signIn(folded: string): { sign: "in" | "out" | null; verb: string } {
   // la entrada se pregunta primero: «me pagaron» contiene la raíz de «pagar»
@@ -282,10 +287,24 @@ function cleanConcept(seg: string, cuts: [number, number][], verb: string): stri
   const LB = "(?<![a-záéíóúüñ])";
   const RB = "(?![a-záéíóúüñ])";
   if (verb) c = c.replace(new RegExp(`${LB}${wordRe(verb).replace(/ /g, "\\s+")}${RB}`, "i"), " ");
+  /* ESCUDRIÑIO · FRENTE A (2026-12-04): la limpieza vieja quitaba
+   * artículos y preposiciones pero dejaba los verbos del RELATO y
+   * los rellenos dentro del concepto («Tambien boleto avion
+   * nicaragua port», «Fui tienda compra pan»). Fuera los verbos de
+   * narración en cualquier tiempo (comprar, vender, pagar, gastar,
+   * ir) y los rellenos (además, también, luego, entonces): el
+   * concepto queda en su núcleo de nombre. Los nombres que se
+   * parecen («compra», «venta», «pago» como sustantivos) no están
+   * en la lista y no se tocan. */
+  c = c.replace(new RegExp(`${LB}(${wordRe("ademas")}|${wordRe("tambien")}|luego|entonces|also|then|${wordRe("fui")}|${wordRe("fue")}|${wordRe("comprar")}|${wordRe("compre")}|${wordRe("compro")}|${wordRe("vend[ií]")}|${wordRe("vendio")}|${wordRe("vender")}|${wordRe("pague")}|${wordRe("gaste")}|comprando|vendiendo)${RB}`, "gi"), " ");
   c = c
     .replace(new RegExp(`${LB}(me|le|se|i|the|a|an)${RB}`, "gi"), " ")
     .replace(/\s+/g, " ")
     .trim()
+    /* ESCUDRIÑIO · FRENTE A: el relleno retirado puede dejar su
+     * coma al frente («Además, un boleto…») y esa coma bloqueaba
+     * el corte del artículo inicial — el borde se limpia antes. */
+    .replace(FILLER_EDGE, "")
     .replace(/^((en|de|del|a|por|para|con|of|on|in|at|for)\s+)?(el|la|los|las|un|una|the)\s+/i, "")
     .replace(/^(en|de|del|a|por|para|con|of|on|in|at|for)\s+/i, "")
     .replace(/\s+(en|de|del|por|para|con)\s*$/i, "")
@@ -293,6 +312,11 @@ function cleanConcept(seg: string, cuts: [number, number][], verb: string): stri
     .replace(/\s+/g, " ")
     .replace(FILLER_EDGE, "")
     .trim();
+  /* El marco del mandado: «fui a la tienda a comprar pan» — la
+   * tienda es el lugar del relato, no la cosa; con el marco en el
+   * tramo, su nombre sale del concepto (al final de la cadena,
+   * cuando el concepto ya quedó en su núcleo). */
+  if (/\b(fui|fue)\s+a\s+la\s+tienda\b/i.test(seg)) c = c.replace(/^tienda\s+/i, "");
   if (!c) return "";
   // mayúscula inicial sin romper las marcas con forma propia (eBay, iPhone)
   return /^[a-z][A-Z]/.test(c) ? c : c[0].toUpperCase() + c.slice(1);
@@ -310,14 +334,22 @@ function splitSegments(raw: string): string[] {
   return ok ? parts : [raw];
 }
 
-function draftFromSegment(seg: string, raw: string, ctx: ParseCtx, sharedSign: "in" | "out" | null): Draft {
+function draftFromSegment(seg: string, raw: string, ctx: ParseCtx, sharedSign: "in" | "out" | null, forced?: MoneyHit): Draft {
   const folded = fold(seg);
-  const money = moneyIn(seg, folded);
+  const money = forced ? [forced] : moneyIn(seg, folded);
   const own = signIn(folded);
   const sign = own.sign ?? sharedSign;
   const pastTense = sign != null;
   const { day, span: daySpan } = dayIn(folded, ctx.today, pastTense);
-  const cuts: [number, number][] = money.map((h) => [h.from, h.to]);
+  const cuts: [number, number][] = money.map((h) => {
+    /* ESCUDRIÑIO · FRENTE A: el corte del monto se extiende sobre
+     * la preposición que lo enmarca («blazer POR $35»): sin esto el
+     * concepto quedaba con el resto («Blazer por», y en la captura
+     * original, «port»). */
+    const before = seg.slice(0, h.from);
+    const m = /\b(por|de|en|a|for|of|on|in|at)\s+$/i.exec(before);
+    return [m ? h.from - m[0].length : h.from, h.to] as [number, number];
+  });
   if (daySpan) cuts.push(daySpan);
   const concept = cleanConcept(seg, cuts, own.verb);
 
@@ -406,13 +438,188 @@ export function parseList(raw: string, ctx: ParseCtx, batchSign: "in" | "out"): 
   return out;
 }
 
+/* --------------------------------------------------- frente A: unir, luego cortar */
+
+/* ESCUDRIÑIO · FRENTE A (2026-12-04): LA ANOTACIÓN LARGA. La
+ * disciplina vieja cortaba la frase por las «y» antes de unir cada
+ * concepto con su monto, y el dictado largo se deshacía: los tramos
+ * sin «y» se pegaban al vecino, un ingreso entero salía como gasto
+ * del tramo anterior y la moneda de un tramo teñía al siguiente.
+ * La disciplina nueva: primero UNIR — se buscan todos los montos
+ * del texto entero, cada uno con su moneda firmada en su tramo —
+ * y después CORTAR: cada tramo va del fin del anterior a la
+ * primera frontera de cláusula (coma, punto, punto y coma o «y»)
+ * que sigue a su monto y precede al monto siguiente. Un punto
+ * dentro de un par no lo parte, porque el corte nunca cae entre
+ * el concepto y su monto: cae después del monto. */
+
+/** Los montos del texto ENTERO, con la disciplina de moneyIn pero
+ * a escala de dictado: lo firmado manda igual; el entero desnudo
+ * solo entra con marco fuerte («por 30», «200 de luz») — todos los
+ * que lo traigan, no uno solo — y la palabra-número entra con su
+ * moneda cerca, o enmarcada («dos de antojos») cuando el texto ya
+ * trae dinero firmado o un verbo de dinero que la sostiene. */
+function moneyInText(folded: string): MoneyHit[] {
+  const hits: MoneyHit[] = [];
+  const taken: [number, number][] = [];
+  const free = (a: number, b: number) => !taken.some(([x, y]) => a < y && b > x);
+  const push = (h: MoneyHit) => { if (free(h.from, h.to) && h.minor > 0) { hits.push(h); taken.push([h.from, h.to]); } };
+  for (const m of folded.matchAll(new RegExp(String.raw`(US\$|C\$|\$)\s?(${NUM})`, "gi"))) {
+    const v = toMinor(m[2]); if (v == null) continue;
+    push({ minor: v, currency: /c\$/i.test(m[1]) ? "NIO" : "USD", from: m.index ?? 0, to: (m.index ?? 0) + m[0].length, signed: true });
+  }
+  for (const m of folded.matchAll(new RegExp(String.raw`(${NUM})\s*(d[oó]lares|dollars?|usd|c[oó]rdobas|nio|euros?|eur|pesos(\s+nicaragu\w*)?)\b`, "gi"))) {
+    const v = toMinor(m[1]); if (v == null) continue;
+    const cur = CUR_WORDS.find(([re]) => re.test(fold(m[2])))?.[1] ?? "";
+    push({ minor: v, currency: cur, from: m.index ?? 0, to: (m.index ?? 0) + m[0].length, signed: true });
+  }
+  for (const m of folded.matchAll(/\b(d[oó]lares|dollars?|c[oó]rdobas|euros?|pesos)\s+(\d[\d.,\s]*\d|\d)/gi)) {
+    const v = toMinor(m[2]); if (v == null) continue;
+    const cur = CUR_WORDS.find(([re]) => re.test(fold(m[1])))?.[1] ?? "";
+    push({ minor: v, currency: cur, from: m.index ?? 0, to: (m.index ?? 0) + m[0].length, signed: true });
+  }
+  // desnudo con decimales
+  for (const m of folded.matchAll(/\d+[.,]\d{2}\b/g)) {
+    const v = toMinor(m[0]); if (v == null) continue;
+    push({ minor: v, currency: "", from: m.index ?? 0, to: (m.index ?? 0) + m[0].length, signed: false });
+  }
+  // enteros desnudos con marco fuerte
+  const strong: MoneyHit[] = [];
+  for (const m of folded.matchAll(/\b\d[\d.,]*\b/g)) {
+    const at = m.index ?? 0;
+    if (!free(at, at + m[0].length)) continue;
+    const after = folded.slice(at + m[0].length, at + m[0].length + 16);
+    if (/^\s*(de\s+)?(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(after)) continue;
+    if (/^\s*:\d{2}/.test(folded.slice(at + m[0].length))) continue;
+    const before = folded.slice(Math.max(0, at - 6), at);
+    const isStrong = /\b(de|por)\s*$/.test(before) || /^\s+de\b/.test(after);
+    if (!isStrong) continue;
+    const v = toMinor(m[0]); if (v == null) continue;
+    strong.push({ minor: v, currency: "", from: at, to: at + m[0].length, signed: false });
+  }
+  for (const h of strong) push(h);
+  // palabras-número
+  const wn = wordNumbers(folded);
+  for (const h of wn) {
+    if (!free(h.from, h.to)) continue;
+    /* La moneda tiene que ABRAZAR a la palabra-número (±10): con
+     * la ventana ancha, el artículo «un» de «vendí un reloj por
+     * 500 pesos» se leía como el número uno con la moneda del
+     * monto verdadero, y nacía un movimiento fantasma de $1. */
+    const near = folded.slice(h.to, h.to + 10) + folded.slice(Math.max(0, h.from - 10), h.from);
+    const cur = CUR_WORDS.find(([re]) => re.test(near))?.[1] ?? "";
+    const framed = /^\s+de\s/.test(folded.slice(h.to, h.to + 6));
+    if (cur || (framed && (hits.length > 0 || SIGN_ANY.test(folded)))) {
+      push({ minor: h.minor, currency: cur, from: h.from, to: h.to, signed: cur !== "" });
+    }
+  }
+  return hits.sort((a, b) => a.from - b.from);
+}
+
+/** Las fronteras de cláusula del texto: comas, puntos, punto y
+ * coma y las conjunciones «y/e/and», con su tramo. */
+function clauseBounds(folded: string): { at: number; end: number }[] {
+  const out: { at: number; end: number }[] = [];
+  for (const m of folded.matchAll(/[,;.]/g)) out.push({ at: m.index ?? 0, end: (m.index ?? 0) + 1 });
+  for (const m of folded.matchAll(/\s+(y|e|and)\s+/gi)) out.push({ at: m.index ?? 0, end: (m.index ?? 0) + m[0].length });
+  return out.sort((a, b) => a.at - b.at);
+}
+
+/** La cuenta de control del Frente A: ¿trae el texto un verbo de
+ * dinero cuyo movimiento no se formó (un borrador sin monto)?
+ * La superficie lo dice en voz alta en vez de ofrecer el asiento
+ * en silencio. */
+export function unformedMoneyPart(raw: string, drafts: Draft[]): boolean {
+  if (!SIGN_ANY.test(fold(raw))) return false;
+  return drafts.some((d) => d.amountMinor == null);
+}
+
 /** La entrada del intérprete: una frase → uno o más borradores hermanos. */
 export function parsePhrase(raw: string, ctx: ParseCtx): Draft[] {
   // NFC primero: el teclado del teléfono compone los acentos (á = un
   // carácter); un texto descompuesto (á = a + ´) rompería los patrones.
   const text = raw.normalize("NFC").replace(/\s+/g, " ").trim();
   if (!text) return [];
-  const segments = splitSegments(text);
-  const headSign = signIn(fold(segments[0])).sign;
-  return segments.map((seg) => draftFromSegment(seg, text, ctx, segments.length > 1 ? headSign : null));
+  const folded = fold(text);
+  const hits = moneyInText(folded);
+  if (!hits.length) {
+    // Sin montos: el camino de siempre (un borrador que la mesa
+    // interroga, o la partición segura por «y» si aparece).
+    const segments = splitSegments(text);
+    const headSign = signIn(fold(segments[0])).sign;
+    return segments.map((seg) => draftFromSegment(seg, text, ctx, segments.length > 1 ? headSign : null));
+  }
+  /* Unir, luego cortar: un tramo por monto, en el orden del texto. */
+  const bounds = clauseBounds(folded);
+  const spans: { from: number; to: number; hit: MoneyHit }[] = [];
+  let cursor = 0;
+  hits.forEach((hit, i) => {
+    const next = hits[i + 1];
+    let to = text.length;
+    let endAt = text.length;
+    if (next) {
+      /* La frontera que corta es la primera tras el monto y antes
+       * del monto siguiente — SALVO que la cláusula que sigue a la
+       * frontera traiga el verbo de ESTE movimiento y ningún monto
+       * («$300 en eBay, me compré un celular nuevo»): esa cláusula
+       * es narración del mismo movimiento y el corte pasa de largo. */
+      const cands = bounds.filter((x) => x.at >= hit.to && x.at < next.from);
+      for (let ci = 0; ci < cands.length; ci++) {
+        const b = cands[ci];
+        /* la cláusula que sigue a la frontera llega hasta la
+         * frontera siguiente o hasta el FIN del monto siguiente
+         * (su frase de moneda es parte de su cláusula: «…reloj
+         * por 500 pesos» — cortar la mirada en el inicio del
+         * monto la dejaba sin monto y la frontera se saltaba). */
+        const clauseEnd = ci + 1 < cands.length ? cands[ci + 1].at : next.to;
+        const clause = folded.slice(b.end, clauseEnd);
+        const clauseHasHit = hits.some((h) => h.from >= b.end && h.from < clauseEnd);
+        if (!clauseHasHit && SIGN_ANY.test(clause)) continue;
+        to = b.at; endAt = b.end;
+        break;
+      }
+      if (to === text.length) { to = next.from; endAt = next.from; }
+    }
+    const from = cursor;
+    spans.push({ from, to, hit });
+    cursor = endAt;
+    // la conjunción que abre el tramo siguiente no es concepto
+    while (cursor < text.length && /[\s,;.]+/.test(text[cursor])) cursor++;
+    const conj = /^(y|e|and)\s+/i.exec(text.slice(cursor));
+    if (conj && next) cursor += conj[0].length;
+  });
+  const headSign = signIn(fold(text.slice(spans[0].from, spans[0].to))).sign;
+  const drafts = spans.map((s) => {
+    const seg = text.slice(s.from, s.to);
+    // el golpe forzado va en coordenadas del tramo
+    const forced: MoneyHit = { ...s.hit, from: s.hit.from - s.from, to: s.hit.to - s.from };
+    return draftFromSegment(seg, text, ctx, spans.length > 1 ? headSign : null, forced);
+  });
+  /* La cuenta de control: una oración con verbo de dinero y SIN
+   * monto no desaparece — nace como borrador sin monto, en su
+   * orden, y la mesa pregunta por él. */
+  const sentences = text.split(/(?<=[.;])\s+/);
+  let offset = 0;
+  const extras: { at: number; d: Draft }[] = [];
+  for (const sent of sentences) {
+    const sFrom = offset; offset += sent.length + 1;
+    if (!SIGN_ANY.test(fold(sent))) continue;
+    /* cubierta = la oración trae su propio MONTO (no basta que un
+     * tramo la abarque: el tramo del último monto llega al fin del
+     * texto y se tragaría la oración sin monto que le sigue), o es
+     * la narración de un movimiento cuyo monto viene en la oración
+     * siguiente («…un boleto para Nicaragua. Por 750, …»: el punto
+     * movido no parte el par, y su verbo ya formó el movimiento). */
+    const covered = hits.some((h) => h.from >= sFrom && h.from < sFrom + sent.length)
+      || spans.some((s) => s.from <= sFrom && s.hit.from >= sFrom + sent.length);
+    if (covered) continue;
+    extras.push({ at: sFrom, d: draftFromSegment(sent, text, ctx, null) });
+  }
+  if (!extras.length) return drafts;
+  const merged = [...drafts];
+  for (const e of extras) {
+    const idx = spans.findIndex((s) => s.from > e.at);
+    if (idx === -1) merged.push(e.d); else merged.splice(idx, 0, e.d);
+  }
+  return merged;
 }

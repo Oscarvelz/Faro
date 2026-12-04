@@ -7,7 +7,7 @@
  */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { parsePhrase, type ParseCtx } from "./textparse.ts";
+import { parsePhrase, unformedMoneyPart, type ParseCtx } from "./textparse.ts";
 import type { LedgerState } from "./types.ts";
 
 const TODAY = "2026-11-20"; // viernes
@@ -177,6 +177,64 @@ describe("ola2 · el intérprete: los silencios honestos (la batería de ataque)
 
   it("frase vacía: ningún borrador", () => {
     assert.deepEqual(parsePhrase("   ", ctx()), []);
+  });
+});
+
+describe("escudriñio · frente A: la anotación larga (unir, luego cortar)", () => {
+  const BASE = "Me compré un blazer por $35, una camisa por 30 y un pantalón por $100. Además, también me compré un boleto de avión para Nicaragua por 750, 20 pesos de chivería y dos de antojos. Vendí un reloj por 500 pesos. Y me pagaron de mi trabajo extra ayer $100.";
+  const foto = (ds: ReturnType<typeof parsePhrase>) => ds.map((d) => [d.sign, d.amountMinor, d.currency, d.concept]);
+  const ESPERADA: [string | null, number | null, string | null, string][] = [
+    ["out", 3500, "USD", "Blazer"],
+    ["out", 3000, "USD", "Camisa"],
+    ["out", 10000, "USD", "Pantalón"],
+    ["out", 75000, "USD", "Boleto de avión para Nicaragua"],
+    ["out", 2000, "NIO", "Chivería"],
+    ["out", 200, "USD", "Antojos"],
+    ["in", 50000, "NIO", "Reloj"],
+    ["in", 10000, "USD", "Mi trabajo extra"],
+  ];
+
+  it("el caso base: 8 movimientos — 6 gastos y 2 ingresos, cada tramo con su moneda", () => {
+    const ds = parsePhrase(BASE, ctx({ today: "2026-11-20" }));
+    assert.equal(ds.length, 8, "ni uno perdido ni uno fantasma");
+    assert.deepEqual(foto(ds), ESPERADA);
+    assert.equal(ds[7].day, "2026-11-19", "el «ayer» del último tramo es su día");
+    assert.ok(ds[1].unsure.includes("currency"), "el 30 sin signo: moneda de vista, en ámbar");
+    assert.ok(!unformedMoneyPart(BASE, ds), "todo verbo de dinero formó su movimiento");
+  });
+
+  it("el punto movido a tres lugares: el mismo resultado en los tres", () => {
+    const v1 = "Me compré un blazer por $35. Una camisa por 30 y un pantalón por $100, además, también me compré un boleto de avión para Nicaragua por 750, 20 pesos de chivería y dos de antojos. Vendí un reloj por 500 pesos. Y me pagaron de mi trabajo extra ayer $100.";
+    const v2 = "Me compré un blazer por $35, una camisa por 30. Y un pantalón por $100. Además, también me compré un boleto de avión para Nicaragua. Por 750, 20 pesos de chivería y dos de antojos. Vendí un reloj por 500 pesos. Y me pagaron de mi trabajo extra ayer $100.";
+    const v3 = "Me compré un blazer por $35, una camisa por 30 y un pantalón por $100, además, también me compré un boleto de avión para Nicaragua por 750. 20 pesos de chivería y dos de antojos, vendí un reloj por 500 pesos. Y me pagaron de mi trabajo extra ayer $100.";
+    for (const v of [v1, v2, v3]) {
+      const ds = parsePhrase(v, ctx({ today: "2026-11-20" }));
+      assert.deepEqual(foto(ds), ESPERADA, "el corte por oraciones ya no rompe ningún par");
+    }
+  });
+
+  it("«fui a la tienda a comprar pan por 14»: el concepto es «Pan», sin los verbos del relato", () => {
+    const [d] = parsePhrase("fui a la tienda a comprar pan por 14", ctx());
+    assert.equal(d.amountMinor, 1400);
+    assert.equal(d.concept, "Pan");
+  });
+
+  it("la cuenta de control: «vendí mi carro» sin monto no desaparece — nace sin monto y se avisa", () => {
+    const raw = "compré pan por 100. Vendí mi carro.";
+    const ds = parsePhrase(raw, ctx());
+    assert.equal(ds.length, 2);
+    assert.equal(ds[0].amountMinor, 10000);
+    assert.equal(ds[1].amountMinor, null);
+    assert.equal(ds[1].sign, "in", "vender es entrada también sin monto");
+    assert.ok(unformedMoneyPart(raw, ds), "la superficie avisa: hay una parte sin formar");
+  });
+
+  it("el artículo no es un número: «vendí un reloj por 500 pesos» no crea un movimiento de $1", () => {
+    const ds = parsePhrase("Vendí un reloj por 500 pesos", ctx());
+    assert.equal(ds.length, 1);
+    assert.equal(ds[0].amountMinor, 50000);
+    assert.equal(ds[0].sign, "in");
+    assert.equal(ds[0].concept, "Reloj");
   });
 });
 

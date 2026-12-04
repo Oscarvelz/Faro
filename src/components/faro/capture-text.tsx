@@ -12,7 +12,7 @@ import { createPortal } from "react-dom";
 import { PenLine, X } from "lucide-react";
 import { addDrafts, patchDraft } from "@/lib/faro/drafts";
 import { DraftResultRow, mirrorPatch } from "./draft-row";
-import { parsePhrase } from "@/lib/faro/textparse";
+import { parsePhrase, unformedMoneyPart } from "@/lib/faro/textparse";
 import { uid } from "@/lib/faro/money";
 import type { Draft } from "@/lib/faro/types";
 import { useLayer } from "@/lib/manual/back";
@@ -86,6 +86,13 @@ export function CaptureTextSheet({ onClose, onReview }: { onClose: () => void; o
           ) : (
             <div className="tray-group">
               <p className="tray-day">{L(lang, `${made.length} en la bandeja`, `${made.length} in the tray`)}</p>
+              {/* ESCUDRIÑIO · FRENTE A (2026-12-04): la cuenta de
+                  control — si la frase trae un verbo de dinero cuyo
+                  movimiento no se formó, se dice en voz alta en vez
+                  de ofrecer el asiento en silencio. */}
+              {unformedMoneyPart(text, made) ? (
+                <p className="cap-text-note">{L(lang, "Ojo: hay una parte de tu frase con un verbo de dinero que no logré formar como movimiento. Revísala antes de asentar.", "Heads up: part of your phrase has a money verb I couldn't form into a movement. Check it before you settle.")}</p>
+              ) : null}
               {made.map((d) => (
                 <DraftResultRow key={d.id} d={d} lang={lang} anchor="capture-text-row" onFix={fix} />
               ))}
