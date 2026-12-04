@@ -73,7 +73,11 @@ test("374-3 · el aterrizaje enmarca la caja entera", () => {
 test("374-4 · Vista y Subir, 31px, y la aritmética de Subir con el mismo número", () => {
   assert.ok(/\.to-top \{[^}]*width: 31px; height: 31px/.test(toTopCss), "Subir mide 31");
   assert.ok(/\.view-fab \{[^}]*width: 31px; height: 31px/.test(floatCss), "Vista mide 31");
-  assert.ok(toTopSrc.includes("const ax = W - right - 31") && toTopSrc.includes("const ay = H - bottom - 31"), "la burbuja de Subir se calcula con 31");
+  // 1.3.581: la caja de la burbuja ya no mide 31 — desde que la gemela se
+  // desplazó a la izquierda de Subir (orden de Oscar), la pareja ocupa 70 px
+  // en su línea y la aritmética cubre a las dos, o la de bajar quedaría
+  // bajo la burbuja.
+  assert.ok(toTopSrc.includes("const ax = W - right - 70") && toTopSrc.includes("const ay = H - bottom - 31"), "la burbuja se calcula con la pareja entera: 70 de ancho, 31 de alto");
   assert.ok(!toTopSrc.includes("- 36;"), "ningún 36 queda en la aritmética");
 });
 

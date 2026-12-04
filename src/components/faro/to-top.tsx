@@ -5,10 +5,13 @@ import "./to-top.css";
 // "Back to top" (after Brizna's ScrollTop): one small framed arrow for whichever element is scrolling
 // (the window on phones, the Manual layer, a tool sheet, a split pane). Shows after a long scroll down,
 // hides near the top, and keeps clear of the dock, the floating bubble and the edge drawer handle.
-// 1.3.542 (Oscar): Central gains a twin arrow ABOVE this one that slides to the bottom — same
+// 1.3.542 (Oscar): Central gains a twin arrow that slides to the bottom — same
 // appearance, same placement clock (it rides the same dock travel), shown only while Central's
 // desk is on screen, and hidden once the bottom is reached (a button that goes nowhere is a
 // false promise).
+// 1.3.581 (Oscar, con su captura): la gemela ya no vive ENCIMA de la de subir — se
+// DESPLAZA a su izquierda, en la misma línea horizontal, bien alineada: mismo
+// bottom, 39 px más a la derecha en la cuenta del right (31 del botón + 8 de aire).
 // 1.3.545 (Oscar, con su foto de Estudio): «En Estudio, como en el Asesor, le hace falta la
 // flecha que desplaza hacia abajo. La que está en Central. Aquí es donde más se necesita.»
 // The twin now lives on the three long screens — Central's desk, Estudio's stack and the
@@ -57,11 +60,12 @@ export function ToTop({ lang }: { lang: string }) {
         const r = e.getBoundingClientRect();
         if (r.left > W / 2) right = Math.max(right, W - r.left + 10);
       });
-      // The floating bubble can be parked anywhere: lift the arrow over it when they would meet.
+      // The floating bubble can be parked anywhere: lift the arrows over it when they would meet.
+      // 1.3.581: la pareja ocupa 70 px de ancho (las dos flechas en su línea), no 31.
       const bub = document.querySelector(".float-bubble");
       if (vis(bub)) {
         const r = bub.getBoundingClientRect();
-        const ax = W - right - 31;
+        const ax = W - right - 70;
         const ay = H - bottom - 31;
         if (r.left < W - right && r.right > ax && r.top < H - bottom && r.bottom > ay) bottom = H - r.top + 10;
       }
@@ -134,7 +138,7 @@ export function ToTop({ lang }: { lang: string }) {
         type="button"
         data-anchor="to-end"
         className={`to-top to-end${showEnd ? " is-on" : ""}`}
-        style={{ right: `calc(${pos.right}px + env(safe-area-inset-right, 0px))`, bottom: `max(${pos.bottom + 39}px, calc(55px + env(safe-area-inset-bottom, 0px)))`, zIndex: pos.z }}
+        style={{ right: `calc(${pos.right + 39}px + env(safe-area-inset-right, 0px))`, bottom: `max(${pos.bottom}px, calc(16px + env(safe-area-inset-bottom, 0px)))`, zIndex: pos.z }}
         aria-label={lang === "en" ? "Go to the bottom" : "Ir al fondo"}
         aria-hidden={showEnd ? undefined : true}
         tabIndex={showEnd ? 0 : -1}

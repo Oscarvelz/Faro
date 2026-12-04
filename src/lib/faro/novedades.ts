@@ -48,6 +48,20 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.581",
+    date: "2026-12-03",
+    level: "menor",
+    title: { es: "Las flechitas, en una sola línea", en: "The little arrows, on one line" },
+    points: {
+      es: [
+        "La flechita que baja al fondo ya no está encima de la que sube: se desplazó a su izquierda, en la misma línea horizontal, bien alineadas las dos.",
+      ],
+      en: [
+        "The arrow that goes to the bottom no longer sits above the one that goes back up: it moved to its left, on the same horizontal line, the two of them neatly aligned.",
+      ],
+    },
+  },
+  {
     version: "1.3.580",
     date: "2026-12-03",
     level: "grande",
