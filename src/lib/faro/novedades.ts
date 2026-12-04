@@ -48,6 +48,29 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.595",
+    date: "2026-12-04",
+    level: "grande",
+    title: {
+      es: "El cargo se nombra con su evidencia",
+      en: "The charge is named with its evidence",
+    },
+    points: {
+      es: [
+        "Preguntar «¿Qué es este cargo de $80?» ya no funde dos cargos en uno: si el monto casa con dos nombres distintos, el Asesor los lista como candidatas — Tintorería el 9 de octubre, Farmacia el 18 en el libro de la prueba — con la fecha y el monto típico que las distinguen, y no elige por ti.",
+        "La misma pregunta en su forma inglesa con artículo — «What is a $30 charge?» — caía en el precio de la calle o en otra familia; ahora recibe su identidad como su gemela española: el Gimnasio, dos veces anotadas, típico de $30.00.",
+        "La exactitud manda: «¿Qué es este cargo de $45?» no señala los $50 de Internet por parecido. Declara que no encuentra ningún cargo así y pide el monto exacto o el nombre tal cual aparece — y «¿Qué es esto?» recibe esa misma declaración en español, donde antes callaba.",
+        "«¿Qué es mi gasto promedio en Internet?» ya no recibe la identidad de Internet: pide una cifra de ritmo, y ahora la contesta el promedio con su número — $33.33 al mes, medido sobre los meses anotados.",
+      ],
+      en: [
+        "Asking “What is this $80 charge?” no longer melts two charges into one: if the amount matches two different names, the Advisor lists them as candidates — Tintorería on October 9, Farmacia on October 18 in the test book — with the dates and typical amounts that tell them apart, and won't pick for you.",
+        "The same question in its English article form — “What is a $30 charge?” — used to fall to a street price or to another family; now it receives its identity like its Spanish twin: the Gym, recorded twice, typically $30.00.",
+        "Exactness rules: “What is this $45 charge?” does not point at Internet's $50 by resemblance. It declares that no such charge is in the book and asks for the exact amount or the name as it appears — and “What is this?” receives that same declaration, where before it could stay silent.",
+        "“What is my average spend on Internet?” no longer receives Internet's identity: it asks for a rhythm figure, and now the average answers with its number — $33.33 a month, measured over the recorded months.",
+      ],
+    },
+  },
+  {
     version: "1.3.594",
     date: "2026-12-04",
     level: "grande",

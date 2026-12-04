@@ -11553,6 +11553,12 @@ function cargoAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
    * hostil de las mutaciones cazó el robo sobre las canónicas
    * inglesas de identidad. */
   const identifyAsk = /(de que es|que cargo es|cual (es|fue) el cargo|what was [^?]{0,40}charge|what is (the|a) [^?]{0,30}charge|which charge|what charge)/.test(folded);
+  /* REGLA DE 50 DE IDENTIDAD: el artículo indefinido con MONTO
+   * («what is a $30 charge?») es la canónica de identidad por
+   * monto — la puerta del artículo de esta casa vive del
+   * NOMBRE del comercio («what is the Amazon charge»); con la
+   * cifra por delante y sin nombre, la identidad juzga. */
+  if (/what is (a|an)\b/.test(folded) && amountsIn(raw).length > 0 && !unrec && !twice && !sourceAsk && !originAsk) return null;
   if (!unrec && !twice && !sourceAsk && !originAsk && !identifyAsk) return null;
   type Hit = { l: Line; mk: string };
   const all: Hit[] = [];
@@ -11675,11 +11681,19 @@ function cargoAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
  * evidencia dicha y el criterio declarado, nunca una adivinanza.
  * Si hay varias, se listan con el dato que las distingue. */
 function identidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
+  /* REGLA DE 50 DE IDENTIDAD: LA CESIÓN DEL PROMEDIO — «¿qué
+   * es mi gasto promedio en Internet?» trae la forma de esta
+   * casa («¿qué es…?» más un ciudadano) pero pide una CIFRA
+   * de ritmo, no una identidad: la palabra del promedio con
+   * la del gasto manda, y la familia cede antes de resolver
+   * nombre alguno — el promedio juzga su figura en su
+   * asiento. */
+  if (/(promedio|average)/.test(folded) && /(gasto|gast|spend|spending)/.test(folded)) return null;
   // Dos formas: con determinante («¿qué es este cargo?») y desnuda
   // («¿qué es Internet?») — la desnuda solo entra si un ciudadano
   // del libro resuelve en la pregunta; un «¿qué es…?» sin ciudadano
   // no es de esta familia (la caza de la ola 35).
-  const detForm = /(que es (este|ese|esta|un|una)|what is (this|that))/.test(folded);
+  const detForm = /(que es (este|ese|esta|esto|un|una)|what is (this|that)|what is (a|an) [^?]{0,30}(charge|expense|payment|fee))/.test(folded);
   let named: { display: string; folded: string; fn: (l: Line) => boolean } | null = null;
   if (!detForm) {
     // ENMIENDA DE CANON (integración de la Ola 35): el dato que vive
@@ -11735,11 +11749,14 @@ function identidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
     const median = amounts[Math.floor(amounts.length / 2)];
     const first = g[0].l;
     const name = first.concept || c.names.cat(first.categoryId);
-    const catTxt = c.names.cat(first.categoryId) + (first.subId ? ` · ${c.names.sub(first.subId)}` : "");
+    const catName = c.names.cat(first.categoryId);
+    const catTxt = catName ? catName + (first.subId ? ` · ${c.names.sub(first.subId)}` : "") : "";
     const kindTxt = first.kind === "subscription"
       ? L(c.lang, "una suscripción", "a subscription")
       : first.kind.startsWith("income") ? L(c.lang, "un ingreso", "an income") : L(c.lang, "un gasto", "a charge");
-    return L(c.lang, `«${name}» es ${kindTxt} de ${catTxt}: ${g.length} ${g.length === 1 ? "vez anotada" : "veces anotadas"}${dates.length ? `, del ${fmtFecha(c, dates[0])} al ${fmtFecha(c, dates[dates.length - 1])}` : ""}, con monto típico de ${c.money(median)}.`, `"${name}" is ${kindTxt} under ${catTxt}: recorded ${g.length} time${g.length === 1 ? "" : "s"}${dates.length ? `, from ${fmtFecha(c, dates[0])} to ${fmtFecha(c, dates[dates.length - 1])}` : ""}, with a typical amount of ${c.money(median)}.`);
+    /* Sin categoría anotada (un ingreso pelado) el veredicto no
+     * deja el «de :» colgando: la frase nombra el tipo y sigue. */
+    return L(c.lang, `«${name}» es ${kindTxt}${catTxt ? ` de ${catTxt}` : ""}: ${g.length} ${g.length === 1 ? "vez anotada" : "veces anotadas"}${dates.length ? `, del ${fmtFecha(c, dates[0])} al ${fmtFecha(c, dates[dates.length - 1])}` : ""}, con monto típico de ${c.money(median)}.`, `"${name}" is ${kindTxt}${catTxt ? ` under ${catTxt}` : ""}: recorded ${g.length} time${g.length === 1 ? "" : "s"}${dates.length ? `, from ${fmtFecha(c, dates[0])} to ${fmtFecha(c, dates[dates.length - 1])}` : ""}, with a typical amount of ${c.money(median)}.`);
   };
   if (groups.length > 1) {
     return {
@@ -18265,7 +18282,7 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
      * cuánto cobra nadie. Y lo propio con nombre de arreglo
      * («how much do my subscriptions cost me a year?») es la
      * serie del libro, no un precio de mercado. */
-    && !/(this|that|este|ese|esta|esa)\b.{0,16}\b(charge|cargo)\b/.test(folded)
+    && !/((this|that|este|ese|esta|esa)\b.{0,16}\b(charge|cargo)\b|(que es|what is)\b[^?]{0,24}\b(charge|cargo)\b)/.test(folded)
     && !/((cost|costs|cuesta|cuestan) me\b|(my|mis|mi) (subscriptions?|suscripciones|membership|membresia|internet|rent|alquiler|seguro|insurance|plan|planes)\b)/.test(folded)
     /* REGLA DE 50 DE SEGURO (2026-12-03): el seguro de vida
      * NOMBRADO COMO MÍO tampoco es precio de la calle — su
