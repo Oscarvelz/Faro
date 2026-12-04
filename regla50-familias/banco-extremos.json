@@ -1,1 +1,524 @@
-[{"clase":"construccion","en":"What has been my biggest expense?","es":"¿Cuál ha sido mi gasto más grande?","esperada":{"cifras":["$750.00"],"familia":"extremos","sustancia":"El mayor del historial: el Boleto de avión. El apartado de $900.00 no entra: apartar no es gastar.","tipo":"responde"},"familia":"extremos","id":"EX-01"},{"clase":"construccion","en":"What has been my smallest expense?","es":"¿Cuál ha sido mi gasto más pequeño?","esperada":{"cifras":["$2.00"],"familia":"extremos","sustancia":"El menor del historial: el Chicle de septiembre.","tipo":"responde"},"familia":"extremos","id":"EX-02"},{"clase":"construccion","en":"What was my most expensive purchase?","es":"¿Cuál fue mi compra más cara?","esperada":{"cifras":["$750.00"],"familia":"extremos","sustancia":"La compra mayor: el Boleto, de la clase purchase.","tipo":"responde"},"familia":"extremos","id":"EX-03"},{"clase":"construccion","en":"What has been my biggest income?","es":"¿Cuál ha sido mi ingreso más grande?","esperada":{"cifras":["$1,500.00"],"familia":"extremos","sustancia":"El ingreso mayor: el Salario.","tipo":"responde"},"familia":"extremos","id":"EX-04"},{"clase":"construccion","en":"What was my smallest expense this month?","es":"¿Cuál fue mi gasto más chico este mes?","esperada":{"cifras":["$6.00"],"familia":"extremos","sustancia":"El menor del mes: el Café. El «más chico» es la forma hablada del menor.","tipo":"responde"},"familia":"extremos","id":"EX-05"},{"clase":"construccion","en":"What was my biggest expense this month?","es":"¿Cuál fue mi gasto más grande este mes?","esperada":{"cifras":["$750.00"],"familia":"extremos","sustancia":"El mayor del mes: el Boleto.","tipo":"responde"},"familia":"extremos","id":"EX-06"},{"clase":"construccion","en":"What was my cheapest purchase?","es":"¿Cuál fue mi compra más barata?","esperada":{"cifras":["$20.00"],"familia":"extremos","sustancia":"La compra menor: el Libro.","tipo":"responde"},"familia":"extremos","id":"EX-07"},{"clase":"construccion","en":"What was my smallest income?","es":"¿Cuál fue mi ingreso más pequeño?","esperada":{"cifras":["$200.00"],"familia":"extremos","sustancia":"El ingreso menor: el Bono.","tipo":"responde"},"familia":"extremos","id":"EX-08"},{"clase":"construccion","en":"What is my most expensive due?","es":"¿Cuál es mi cuota más cara?","esperada":{"cifras":["$49.99"],"familia":"extremos","sustancia":"La cuota mayor: Internet. En inglés la agenda ya no roba el «due» con superlativo, y la rama oye dues.","tipo":"responde"},"familia":"extremos","id":"EX-09"},{"clase":"construccion","en":"What is my cheapest due?","es":"¿Cuál es mi cuota más barata?","esperada":{"cifras":["$9.99"],"familia":"extremos","sustancia":"La cuota menor: Música.","tipo":"responde"},"familia":"extremos","id":"EX-10"},{"clase":"construccion","en":"What has been my biggest remittance?","es":"¿Cuál ha sido mi remesa más grande?","esperada":{"cifras":["$170.00"],"familia":"extremos","sustancia":"El envío de remesa mayor: $170.00.","tipo":"responde"},"familia":"extremos","id":"EX-11"},{"clase":"construccion","en":"What was my biggest expense and my smallest?","es":"¿Cuál fue mi gasto más grande y el más pequeño?","esperada":{"cifras":["$750.00","$2.00"],"familia":"extremos","sustancia":"Los dos polos pedidos juntos: el Boleto y el Chicle, con su diferencia.","tipo":"responde"},"familia":"extremos","id":"EX-12"},{"clase":"construccion","en":"What was my most expensive purchase this month?","es":"¿Cuál fue mi compra más cara este mes?","esperada":{"cifras":["$750.00"],"familia":"extremos","sustancia":"La compra mayor del mes: el Boleto.","tipo":"responde"},"familia":"extremos","id":"EX-13"},{"clase":"construccion","en":"What is my strongest expense?","es":"¿Cuál es el gasto más fuerte?","esperada":{"cifras":["$750.00"],"familia":"extremos","sustancia":"El «más fuerte» es la forma hablada del mayor: el Boleto.","tipo":"responde"},"familia":"extremos","id":"EX-14"},{"clase":"construccion","en":"What was my highest income?","es":"¿Cuál fue mi ingreso más alto?","esperada":{"cifras":["$1,500.00"],"familia":"extremos","sustancia":"El ingreso más alto: el Salario.","tipo":"responde"},"familia":"extremos","id":"EX-15"},{"clase":"construccion","en":"What was my biggest expense last month?","es":"¿Cuál fue mi gasto más grande el mes pasado?","esperada":{"cifras":["$250.00"],"familia":"extremos","sustancia":"El mayor del mes pasado: el Súper de septiembre. El alcance relativo ya no cae al historial.","tipo":"responde"},"familia":"extremos","id":"EX-16"},{"clase":"construccion","en":"What was my biggest expense in the supermarket?","es":"¿Cuál fue mi gasto más grande en el súper?","esperada":{"cifras":["$250.00"],"familia":"extremos","sustancia":"El extremo con filtro nombrado: dentro del súper manda el de septiembre, no el boleto del historial.","tipo":"responde"},"familia":"extremos","id":"EX-17"},{"clase":"construccion","en":"What was my smallest purchase this month?","es":"¿Cuál fue mi compra más pequeña este mes?","esperada":{"cifras":["$20.00"],"familia":"extremos","sustancia":"La compra menor del mes: el Libro.","tipo":"responde"},"familia":"extremos","id":"EX-18"},{"clase":"construccion","en":"What was my biggest income this month?","es":"¿Cuál fue mi ingreso más grande este mes?","esperada":{"cifras":["$1,500.00"],"familia":"extremos","sustancia":"El ingreso mayor del mes: el Salario.","tipo":"responde"},"familia":"extremos","id":"EX-19"},{"clase":"construccion","en":"What has been my smallest remittance?","es":"¿Cuál ha sido mi remesa más pequeña?","esperada":{"cifras":["$170.00"],"familia":"extremos","sustancia":"El envío menor: el mismo monto, el de septiembre.","tipo":"responde"},"familia":"extremos","id":"EX-20"},{"clase":"construccion","en":"What was my biggest due this month?","es":"¿Cuál fue mi cuota más grande este mes?","esperada":{"cifras":["$49.99"],"familia":"extremos","sustancia":"La cuota mayor del mes: Internet.","tipo":"responde"},"familia":"extremos","id":"EX-21"},{"clase":"construccion","en":"What was my biggest expense in September?","es":"¿Cuál fue mi gasto más grande en septiembre?","esperada":{"cifras":["$250.00"],"familia":"extremos","sustancia":"El mes nombrado por su nombre manda: en septiembre el mayor es el Súper, con su etiqueta.","tipo":"responde"},"familia":"extremos","id":"EX-22"},{"clase":"construccion","en":"How much do I have left?","es":"¿Cuánto me queda?","esperada":{"cifras":["$404.02"],"familia":"total","sustancia":"La queda es de total: entró $1,500.00 y salió $1,095.98.","tipo":"vecina"},"familia":"extremos","id":"EX-23"},{"clase":"construccion","en":"How much do I have saved?","es":"¿Cuánto tengo ahorrado?","esperada":{"cifras":["$900.00"],"familia":"ahorros","sustancia":"El guardado es de ahorros.","tipo":"vecina"},"familia":"extremos","id":"EX-24"},{"clase":"construccion","en":"How much did I spend at the supermarket this month?","es":"¿Cuánto gasté en el súper este mes?","esperada":{"cifras":{"en":["$96.00"],"es":["$90.00"]},"familia":"historia","sustancia":"La suma del mes es de historia. Divergencia cercada por idioma: el español suma el concepto ($90.00) y el inglés la categoría entera ($96.00, con el café).","tipo":"vecina"},"familia":"extremos","id":"EX-25"},{"clase":"construccion","en":"How many dues am I paying?","es":"¿Cuántas cuotas estoy pagando?","esperada":{"cifras":["$59.98"],"familia":"conteo","sustancia":"El conteo de cuotas de este libro es de conteo: dos series, $59.98 por cobro.","tipo":"vecina"},"familia":"extremos","id":"EX-26"},{"clase":"construccion","en":"What was my last purchase?","es":"¿Cuál fue mi última compra?","esperada":{"cifras":["$750.00"],"familia":"recencia","sustancia":"Lo último es de recencia: el Boleto.","tipo":"vecina"},"familia":"extremos","id":"EX-27"},{"clase":"construccion","en":"What has been my biggest debt?","es":"¿Cuál ha sido mi deuda más grande?","esperada":{"cifras":[],"familia":"extremos","razon":"otra-familia","sustancia":"Las deudas no son líneas del stream: su extremo vive en deudas, no aquí.","tipo":"abstencion"},"familia":"extremos","id":"EX-28"},{"clase":"construccion","en":"What was my biggest expense in December?","es":"¿Cuál fue mi gasto más grande en diciembre?","esperada":{"cifras":[],"familia":"extremos","razon":"otra-familia","sustancia":"Diciembre no está en el libro: el mes nombrado manda y su piscina está vacía.","tipo":"abstencion"},"familia":"extremos","id":"EX-29"},{"clase":"construccion","en":"What is the biggest house?","es":"¿Cuál es la casa más grande?","esperada":{"cifras":[],"familia":"extremos","razon":"nadie","sustancia":"La casa más grande del mundo no vive en el libro.","tipo":"abstencion"},"familia":"extremos","id":"EX-30"},{"clase":"construccion","en":"What has been my best month?","es":"¿Cuál ha sido mi mejor mes?","esperada":{"cifras":[],"familia":"extremos","razon":"nadie","sustancia":"El mejor mes no es un extremo de monto: sin clase no hay extremo.","tipo":"abstencion"},"familia":"extremos","id":"EX-31"},{"clase":"construccion","en":"What was my biggest expense in January?","es":"¿Cuál fue mi gasto más grande en enero?","esperada":{"cifras":[],"familia":"extremos","razon":"otra-familia","sustancia":"Enero de este año no trae líneas: el mes nombrado manda y calla.","tipo":"abstencion"},"familia":"extremos","id":"EX-32"},{"clase":"construccion","en":"What is the biggest river?","es":"¿Cuál es el río más grande?","esperada":{"cifras":[],"familia":"extremos","razon":"nadie","sustancia":"El río más grande no vive en el libro.","tipo":"abstencion"},"familia":"extremos","id":"EX-33"},{"clase":"construccion","en":"What is my biggest card?","es":"¿Cuál es mi tarjeta más grande?","esperada":{"cifras":[],"familia":"extremos","razon":"nadie","sustancia":"Las tarjetas no son líneas del stream: no tienen extremo aquí.","tipo":"abstencion"},"familia":"extremos","id":"EX-34"},{"clase":"construccion","en":"What will be my biggest expense tomorrow?","es":"¿Cuál será mi gasto más grande mañana?","esperada":{"cifras":[],"familia":"extremos","razon":"otra-familia","sustancia":"El extremo en futuro no se sirve con el pasado.","tipo":"abstencion"},"familia":"extremos","id":"EX-35"}]
+[
+ {
+  "clase": "construccion",
+  "en": "What has been my biggest expense?",
+  "es": "¿Cuál ha sido mi gasto más grande?",
+  "esperada": {
+   "cifras": [
+    "$750.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "El mayor del historial: el Boleto de avión. El apartado de $900.00 no entra: apartar no es gastar.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "What has been my smallest expense?",
+  "es": "¿Cuál ha sido mi gasto más pequeño?",
+  "esperada": {
+   "cifras": [
+    "$2.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "El menor del historial: el Chicle de septiembre.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my most expensive purchase?",
+  "es": "¿Cuál fue mi compra más cara?",
+  "esperada": {
+   "cifras": [
+    "$750.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "La compra mayor: el Boleto, de la clase purchase.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "What has been my biggest income?",
+  "es": "¿Cuál ha sido mi ingreso más grande?",
+  "esperada": {
+   "cifras": [
+    "$1,500.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "El ingreso mayor: el Salario.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my smallest expense this month?",
+  "es": "¿Cuál fue mi gasto más chico este mes?",
+  "esperada": {
+   "cifras": [
+    "$6.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "El menor del mes: el Café. El «más chico» es la forma hablada del menor.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my biggest expense this month?",
+  "es": "¿Cuál fue mi gasto más grande este mes?",
+  "esperada": {
+   "cifras": [
+    "$750.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "El mayor del mes: el Boleto.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my cheapest purchase?",
+  "es": "¿Cuál fue mi compra más barata?",
+  "esperada": {
+   "cifras": [
+    "$20.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "La compra menor: el Libro.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my smallest income?",
+  "es": "¿Cuál fue mi ingreso más pequeño?",
+  "esperada": {
+   "cifras": [
+    "$200.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "El ingreso menor: el Bono.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my most expensive due?",
+  "es": "¿Cuál es mi cuota más cara?",
+  "esperada": {
+   "cifras": [
+    "$49.99"
+   ],
+   "familia": "extremos",
+   "sustancia": "La cuota mayor: Internet. En inglés la agenda ya no roba el «due» con superlativo, y la rama oye dues.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my cheapest due?",
+  "es": "¿Cuál es mi cuota más barata?",
+  "esperada": {
+   "cifras": [
+    "$9.99"
+   ],
+   "familia": "extremos",
+   "sustancia": "La cuota menor: Música.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "What has been my biggest remittance?",
+  "es": "¿Cuál ha sido mi remesa más grande?",
+  "esperada": {
+   "cifras": [
+    "$170.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "El envío de remesa mayor: $170.00.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my biggest expense and my smallest?",
+  "es": "¿Cuál fue mi gasto más grande y el más pequeño?",
+  "esperada": {
+   "cifras": [
+    "$750.00",
+    "$2.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "Los dos polos pedidos juntos: el Boleto y el Chicle, con su diferencia.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my most expensive purchase this month?",
+  "es": "¿Cuál fue mi compra más cara este mes?",
+  "esperada": {
+   "cifras": [
+    "$750.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "La compra mayor del mes: el Boleto.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my strongest expense?",
+  "es": "¿Cuál es el gasto más fuerte?",
+  "esperada": {
+   "cifras": [
+    "$750.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "El «más fuerte» es la forma hablada del mayor: el Boleto.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my highest income?",
+  "es": "¿Cuál fue mi ingreso más alto?",
+  "esperada": {
+   "cifras": [
+    "$1,500.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "El ingreso más alto: el Salario.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my biggest expense last month?",
+  "es": "¿Cuál fue mi gasto más grande el mes pasado?",
+  "esperada": {
+   "cifras": [
+    "$250.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "El mayor del mes pasado: el Súper de septiembre. El alcance relativo ya no cae al historial.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my biggest expense in the supermarket?",
+  "es": "¿Cuál fue mi gasto más grande en el súper?",
+  "esperada": {
+   "cifras": [
+    "$250.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "El extremo con filtro nombrado: dentro del súper manda el de septiembre, no el boleto del historial.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my smallest purchase this month?",
+  "es": "¿Cuál fue mi compra más pequeña este mes?",
+  "esperada": {
+   "cifras": [
+    "$20.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "La compra menor del mes: el Libro.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my biggest income this month?",
+  "es": "¿Cuál fue mi ingreso más grande este mes?",
+  "esperada": {
+   "cifras": [
+    "$1,500.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "El ingreso mayor del mes: el Salario.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "What has been my smallest remittance?",
+  "es": "¿Cuál ha sido mi remesa más pequeña?",
+  "esperada": {
+   "cifras": [
+    "$170.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "El envío menor: el mismo monto, el de septiembre.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my biggest due this month?",
+  "es": "¿Cuál fue mi cuota más grande este mes?",
+  "esperada": {
+   "cifras": [
+    "$49.99"
+   ],
+   "familia": "extremos",
+   "sustancia": "La cuota mayor del mes: Internet.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my biggest expense in September?",
+  "es": "¿Cuál fue mi gasto más grande en septiembre?",
+  "esperada": {
+   "cifras": [
+    "$250.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "El mes nombrado por su nombre manda: en septiembre el mayor es el Súper, con su etiqueta.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EX-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have left?",
+  "es": "¿Cuánto me queda?",
+  "esperada": {
+   "cifras": [
+    "$404.02"
+   ],
+   "familia": "total",
+   "sustancia": "La queda es de total: entró $1,500.00 y salió $1,095.98.",
+   "tipo": "vecina"
+  },
+  "familia": "extremos",
+  "id": "EX-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have saved?",
+  "es": "¿Cuánto tengo ahorrado?",
+  "esperada": {
+   "cifras": [
+    "$900.00"
+   ],
+   "familia": "ahorros",
+   "sustancia": "El guardado es de ahorros.",
+   "tipo": "vecina"
+  },
+  "familia": "extremos",
+  "id": "EX-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend at the supermarket this month?",
+  "es": "¿Cuánto gasté en el súper este mes?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "$96.00"
+    ],
+    "es": [
+     "$90.00"
+    ]
+   },
+   "familia": "historia",
+   "sustancia": "La suma del mes es de historia. Divergencia cercada por idioma: el español suma el concepto ($90.00) y el inglés la categoría entera ($96.00, con el café).",
+   "tipo": "vecina"
+  },
+  "familia": "extremos",
+  "id": "EX-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many dues am I paying?",
+  "es": "¿Cuántas cuotas estoy pagando?",
+  "esperada": {
+   "cifras": [
+    "$59.98"
+   ],
+   "familia": "conteo",
+   "sustancia": "El conteo de cuotas de este libro es de conteo: dos series, $59.98 por cobro.",
+   "tipo": "vecina"
+  },
+  "familia": "extremos",
+  "id": "EX-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my last purchase?",
+  "es": "¿Cuál fue mi última compra?",
+  "esperada": {
+   "cifras": [
+    "$750.00"
+   ],
+   "familia": "recencia",
+   "sustancia": "Lo último es de recencia: el Boleto.",
+   "tipo": "vecina"
+  },
+  "familia": "extremos",
+  "id": "EX-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "What has been my biggest debt?",
+  "es": "¿Cuál ha sido mi deuda más grande?",
+  "esperada": {
+   "cifras": [],
+   "familia": "extremos",
+   "razon": "otra-familia",
+   "sustancia": "Las deudas no son líneas del stream: su extremo vive en deudas, no aquí.",
+   "tipo": "abstencion"
+  },
+  "familia": "extremos",
+  "id": "EX-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my biggest expense in December?",
+  "es": "¿Cuál fue mi gasto más grande en diciembre?",
+  "esperada": {
+   "cifras": [],
+   "familia": "extremos",
+   "razon": "otra-familia",
+   "sustancia": "Diciembre no está en el libro: el mes nombrado manda y su piscina está vacía.",
+   "tipo": "abstencion"
+  },
+  "familia": "extremos",
+  "id": "EX-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the biggest house?",
+  "es": "¿Cuál es la casa más grande?",
+  "esperada": {
+   "cifras": [],
+   "familia": "extremos",
+   "razon": "nadie",
+   "sustancia": "La casa más grande del mundo no vive en el libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "extremos",
+  "id": "EX-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "What has been my best month?",
+  "es": "¿Cuál ha sido mi mejor mes?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "comparar",
+   "cifras": [],
+   "sustancia": "ENMIENDA DE LA PASADA DE COMPARAR (2026-12-04): cuando este banco se escribió, «mejor mes» era sordo en toda la casa — la capa de reparación volvía «mejor» en «mejora» y «best» en «vet» — y la abstención registraba ese hueco, no una frontera de extremos. Curada la reparación, la pregunta es de comparar (su rama del mejor mes) y la contesta en su casa: la expectativa se mueve con su razón escrita, como manda la disciplina de la casa."
+  },
+  "familia": "extremos",
+  "id": "EX-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my biggest expense in January?",
+  "es": "¿Cuál fue mi gasto más grande en enero?",
+  "esperada": {
+   "cifras": [],
+   "familia": "extremos",
+   "razon": "otra-familia",
+   "sustancia": "Enero de este año no trae líneas: el mes nombrado manda y calla.",
+   "tipo": "abstencion"
+  },
+  "familia": "extremos",
+  "id": "EX-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the biggest river?",
+  "es": "¿Cuál es el río más grande?",
+  "esperada": {
+   "cifras": [],
+   "familia": "extremos",
+   "razon": "nadie",
+   "sustancia": "El río más grande no vive en el libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "extremos",
+  "id": "EX-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my biggest card?",
+  "es": "¿Cuál es mi tarjeta más grande?",
+  "esperada": {
+   "cifras": [],
+   "familia": "extremos",
+   "razon": "nadie",
+   "sustancia": "Las tarjetas no son líneas del stream: no tienen extremo aquí.",
+   "tipo": "abstencion"
+  },
+  "familia": "extremos",
+  "id": "EX-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "What will be my biggest expense tomorrow?",
+  "es": "¿Cuál será mi gasto más grande mañana?",
+  "esperada": {
+   "cifras": [],
+   "familia": "extremos",
+   "razon": "otra-familia",
+   "sustancia": "El extremo en futuro no se sirve con el pasado.",
+   "tipo": "abstencion"
+  },
+  "familia": "extremos",
+  "id": "EX-35"
+ }
+]

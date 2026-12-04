@@ -48,6 +48,29 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.590",
+    date: "2026-12-04",
+    level: "grande",
+    title: {
+      es: "Comparar compara lo que la pregunta cierra, en su dirección",
+      en: "Compare compares what the question closes, in its direction",
+    },
+    points: {
+      es: [
+        "«¿En qué mes gasté más, agosto o septiembre?» ya contesta entre esos dos meses: la elección cerrada no se abre al año entero, y si uno de los meses nombrados no tiene nada anotado, la familia lo dice en vez de declarar un ganador entre dos ceros.",
+        "La dirección se lee de la frase: «¿cuál fue mi peor mes?» corona el peor mes, no el mejor con otro nombre — y el «mejor» y el «best» ya no se estropean al entrar, así que «¿cuál fue mi mejor mes?» y «which was my best month?» reciben su respuesta.",
+        "«¿Debo más de lo que gano?» ya no recibe la respuesta del flujo: la deuda contra el ingreso no es el ingreso contra el gasto, y la familia cede esa pregunta en vez de contestar otra.",
+        "La comparación de dos gastos obedece el mes que la frase nombra: «¿gasté más en comida o en transporte el mes pasado?» suma el mes pasado y lo dice en su etiqueta, y las formas inglesas «or last» y «more than last month» ya entran por su puerta.",
+      ],
+      en: [
+        "“Which month did I spend more, August or September?” now answers between those two months: the closed choice isn't opened to the whole year, and if one of the named months has nothing recorded, the family says so instead of declaring a winner between two zeros.",
+        "The direction is read from the phrase: “which was my worst month?” crowns the worst month, not the best under another name — and “best” is no longer mangled on the way in, so “which was my best month?” gets its answer.",
+        "“Do I owe more than I earn?” no longer gets the flow's answer: debt against income isn't income against spending, and the family cedes that question instead of answering a different one.",
+        "A two-spend comparison obeys the month the phrase names: “did I spend more on food or transport last month?” sums last month and says so on its label, and the English forms “or last” and “more than last month” now come through their door.",
+      ],
+    },
+  },
+  {
     version: "1.3.589",
     date: "2026-12-04",
     level: "grande",

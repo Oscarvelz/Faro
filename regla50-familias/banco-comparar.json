@@ -1,0 +1,632 @@
+[
+ {
+  "clase": "construccion",
+  "en": "Did I spend more this month or last?",
+  "es": "¿Gasté más este mes o el pasado?",
+  "esperada": {
+   "cifras": [
+    "$1,109.99",
+    "$929.99",
+    "$180.00"
+   ],
+   "familia": "comparar",
+   "sustancia": "Este mes gana por $180.00 a igual tramo, que en este libro es el mes entero.",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "Where did more go, food or transport?",
+  "es": "¿En qué se fue más, en comida o en transporte?",
+  "esperada": {
+   "cifras": [
+    "$350.00",
+    "$60.00",
+    "$290.00"
+   ],
+   "familia": "comparar",
+   "sustancia": "Comida $350.00 contra transporte $60.00 este mes: gana la comida por $290.00.",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I spend more on groceries this month than last?",
+  "es": "¿Gasté más en tiendas este mes que el pasado?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "$350.00",
+     "$200.00",
+     "$150.00"
+    ],
+    "es": [
+     "$410.00",
+     "$280.00",
+     "$130.00"
+    ]
+   },
+   "familia": "comparar",
+   "sustancia": "La canónica del registro: «tiendas» es el ciudadano de las compras ($410.00 contra $280.00); su gemela inglesa pregunta por groceries, el súper ($350.00 contra $200.00).",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "Have I spent a lot this month?",
+  "es": "¿Gasté mucho este mes?",
+  "esperada": {
+   "cifras": [
+    "$1,109.99",
+    "74%",
+    "$929.99"
+   ],
+   "familia": "comparar",
+   "sustancia": "La comparación sin segundo término: $1,109.99, el 74% de lo que entró, contra el mes pasado, sin adjetivo vendido.",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much more did I spend this month than last?",
+  "es": "¿Cuánto más gasté este mes que el pasado?",
+  "esperada": {
+   "cifras": [
+    "$180.00",
+    "$1,109.99",
+    "$929.99"
+   ],
+   "familia": "comparar",
+   "sustancia": "La diferencia pedida a secas: $180.00 más este mes.",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I earn more than I spend?",
+  "es": "¿Gano más de lo que gasto?",
+  "esperada": {
+   "cifras": [
+    "$1,500.00",
+    "$1,109.99",
+    "$390.01"
+   ],
+   "familia": "comparar",
+   "sustancia": "El ingreso contra el gasto del mes: quedan $390.01.",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which month did I spend more, August or September?",
+  "es": "¿En qué mes gasté más, agosto o septiembre?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "August",
+     "$950.00",
+     "$929.99",
+     "$20.01"
+    ],
+    "es": [
+     "agosto",
+     "$950.00",
+     "$929.99",
+     "$20.01"
+    ]
+   },
+   "familia": "comparar",
+   "sustancia": "La elección cerrada entre dos meses nombrados: agosto, por $20.01 — no el mes fuerte del año.",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I spend more on food or transport last month?",
+  "es": "¿Gasté más en comida o en transporte el mes pasado?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Last month",
+     "$200.00",
+     "$80.00",
+     "$120.00"
+    ],
+    "es": [
+     "El mes pasado",
+     "$200.00",
+     "$80.00",
+     "$120.00"
+    ]
+   },
+   "familia": "comparar",
+   "sustancia": "Dos ciudadanos en el mes nombrado: la alberca y la etiqueta son del mes pasado, no de este.",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "Am I doing better or worse than last month?",
+  "es": "¿Voy mejor o peor que el mes pasado?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "worse",
+     "$1,109.99",
+     "$929.99"
+    ],
+    "es": [
+     "peor",
+     "$1,109.99",
+     "$929.99"
+    ]
+   },
+   "familia": "comparar",
+   "sustancia": "A igual tramo vas peor: más gasto que el pasado a estas alturas.",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I spend more on food this month or last?",
+  "es": "¿Gasté más en comida este mes o el pasado?",
+  "esperada": {
+   "cifras": [
+    "$350.00",
+    "$200.00",
+    "$150.00"
+   ],
+   "familia": "comparar",
+   "sustancia": "Un filtro contra su propio pasado: la comida subió $150.00.",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I spend less this month than last?",
+  "es": "¿Gasté menos este mes que el pasado?",
+  "esperada": {
+   "cifras": [
+    "$1,109.99",
+    "$929.99",
+    "$180.00"
+   ],
+   "familia": "comparar",
+   "sustancia": "La pregunta dice menos y el libro dice más: se contesta la verdad del libro, no la dirección de la pregunta.",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend this month without the rent, compared to last month?",
+  "es": "¿Cuánto gasté este mes sin la renta, comparado con el mes pasado?",
+  "esperada": {
+   "cifras": [
+    "$459.99",
+    "$329.99",
+    "$130.00"
+   ],
+   "familia": "comparar",
+   "sustancia": "El cruce comparación × exclusión: la exclusión se aplica en los dos meses.",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I spend more on clothes or shoes?",
+  "es": "¿Gasté más en ropa o en zapatos?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "clothes",
+     "$0"
+    ],
+    "es": [
+     "ropa",
+     "zapatos"
+    ]
+   },
+   "familia": "comparar",
+   "sustancia": "Los dos lados nombrados y en cero: se dicen los dos nombres y que no hay un más que declarar.",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I spend more than last month?",
+  "es": "¿Gasté más que el mes pasado?",
+  "esperada": {
+   "cifras": [
+    "$1,109.99",
+    "$929.99",
+    "$180.00"
+   ],
+   "familia": "comparar",
+   "sustancia": "La comparación desnuda contra el pasado, sin filtro y sin período en la frase inglesa: entra por el «last month» pelado.",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which was my best month?",
+  "es": "¿Cuál fue mi mejor mes?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "September 2026",
+     "$570.01"
+    ],
+    "es": [
+     "septiembre 2026",
+     "$570.01"
+    ]
+   },
+   "familia": "comparar",
+   "sustancia": "El mejor mes por la diferencia entró−salió: septiembre. La reparación de erratas ya no vuelve «mejor» en «mejora» ni «best» en «vet».",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which was my worst month?",
+  "es": "¿Cuál fue mi peor mes?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "worst",
+     "October 2026",
+     "$390.01"
+    ],
+    "es": [
+     "peor",
+     "octubre 2026",
+     "$390.01"
+    ]
+   },
+   "familia": "comparar",
+   "sustancia": "La dirección se lee de la frase: peor corona el mínimo (octubre, $390.01 de diferencia), no el mejor mes con otro nombre.",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which month did I spend the least?",
+  "es": "¿En qué mes gasté menos?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "estacionalidad",
+   "cifras": {
+    "es": [
+     "suave",
+     "septiembre 2026",
+     "$929.99"
+    ],
+    "en": [
+     "softest",
+     "September 2026",
+     "$929.99"
+    ]
+   },
+   "sustancia": "El extremo de gasto del año, en su dirección suave, es de estacionalidad: su puerta ya oye el pretérito «gasté menos» con la marca de esta pasada."
+  },
+  "familia": "comparar",
+  "id": "CM-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I spend more on gas this month or last?",
+  "es": "¿Gasté más en gasolina este mes o el pasado?",
+  "esperada": {
+   "cifras": [
+    "$60.00",
+    "$80.00",
+    "$20.00"
+   ],
+   "familia": "comparar",
+   "sustancia": "Un filtro contra su pasado, hacia abajo: la gasolina bajó $20.00.",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "Where did more go, the rent or the groceries?",
+  "es": "¿En qué se fue más, en la renta o en el súper?",
+  "esperada": {
+   "cifras": [
+    "$650.00",
+    "$350.00",
+    "$300.00"
+   ],
+   "familia": "comparar",
+   "sustancia": "Dos ciudadanos con el verbo «se fue»: la renta gana por $300.00.",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much less did I spend last month than this month?",
+  "es": "¿Cuánto menos gasté el mes pasado que este mes?",
+  "esperada": {
+   "cifras": [
+    "$180.00"
+   ],
+   "familia": "comparar",
+   "sustancia": "La diferencia con las patas cruzadas en la frase: la respuesta da la dirección verdadera ($180.00 más este mes).",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I spend more on internet or gas?",
+  "es": "¿Gasté más en internet o en gasolina?",
+  "esperada": {
+   "cifras": [
+    "$49.99",
+    "$60.00",
+    "$10.01"
+   ],
+   "familia": "comparar",
+   "sustancia": "Dos ciudadanos chicos: gana el segundo (la gasolina) por $10.01.",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "Am I doing better than last month?",
+  "es": "¿Voy mejor que el mes pasado?",
+  "esperada": {
+   "cifras": [
+    "$1,109.99",
+    "$929.99"
+   ],
+   "familia": "comparar",
+   "sustancia": "La forma de una sola dirección: el libro contesta la contraria (vas peor) con las dos cifras.",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CM-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which month did I spend the most?",
+  "es": "¿En qué mes gasté más?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "October 2026",
+     "$1,109.99"
+    ],
+    "es": [
+     "octubre 2026",
+     "$1,109.99"
+    ]
+   },
+   "familia": "estacionalidad",
+   "sustancia": "Sin elección cerrada, el mes fuerte del año es de estacionalidad.",
+   "tipo": "vecina"
+  },
+  "familia": "comparar",
+  "id": "CM-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend last month?",
+  "es": "¿Cuánto gasté el mes pasado?",
+  "esperada": {
+   "cifras": [
+    "$929.99"
+   ],
+   "familia": "historia",
+   "sustancia": "Un solo período sumado es historia, aunque la puerta ancha de comparar lo roce.",
+   "tipo": "vecina"
+  },
+  "familia": "comparar",
+  "id": "CM-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who do I owe the most?",
+  "es": "¿A quién le debo más?",
+  "esperada": {
+   "cifras": [
+    "$800.00"
+   ],
+   "familia": "ranking",
+   "sustancia": "El «más» sobre personas es la corona de ranking, no una comparación de períodos.",
+   "tipo": "vecina"
+  },
+  "familia": "comparar",
+  "id": "CM-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "How am I doing this month?",
+  "es": "¿Cómo voy este mes?",
+  "esperada": {
+   "cifras": [],
+   "familia": "sintesis",
+   "sustancia": "El retrato del mes en curso es de síntesis; comparar solo entra con dos patas o su término implícito.",
+   "tipo": "vecina"
+  },
+  "familia": "comparar",
+  "id": "CM-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did my brother spend more than me this month?",
+  "es": "¿Mi hermano gastó más que yo este mes?",
+  "esperada": {
+   "cifras": [],
+   "familia": "comparar",
+   "razon": "nadie",
+   "sustancia": "El gasto de un tercero no se compara con mi libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "comparar",
+  "id": "CM-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I owe more than I earn?",
+  "es": "¿Debo más de lo que gano?",
+  "esperada": {
+   "cifras": [],
+   "familia": "comparar",
+   "razon": "otra-familia",
+   "sustancia": "La deuda contra el ingreso ya no recibe el veredicto del flujo (la cesión de esta pasada); la comparación deuda×ingreso no tiene casa todavía y se nombra en el acta.",
+   "tipo": "abstencion"
+  },
+  "familia": "comparar",
+  "id": "CM-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which costs more, food or transport?",
+  "es": "¿Cuál cuesta más, la comida o el transporte?",
+  "esperada": {
+   "cifras": [],
+   "familia": "comparar",
+   "razon": "otra-familia",
+   "sustancia": "Comparar compara GASTO; «cuesta más» pide el precio típico de cada ciudadano, que es territorio de precio-tiempo y no se disfraza con la suma del mes. Frontera nombrada en el acta.",
+   "tipo": "abstencion"
+  },
+  "familia": "comparar",
+  "id": "CM-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I spend more than the president this month?",
+  "es": "¿Gasté más que el presidente este mes?",
+  "esperada": {
+   "cifras": [],
+   "familia": "comparar",
+   "razon": "nadie",
+   "sustancia": "La comparación contra el gasto de otra persona no tiene libro que la sostenga.",
+   "tipo": "abstencion"
+  },
+  "familia": "comparar",
+  "id": "CM-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I spend more on food than my brother?",
+  "es": "¿Gasté más en comida que mi hermano?",
+  "esperada": {
+   "cifras": [],
+   "familia": "comparar",
+   "razon": "nadie",
+   "sustancia": "Un filtro contra el gasto de un tercero: el veto de parentesco de la cabeza cubre también la pata nombrada con «que».",
+   "tipo": "abstencion"
+  },
+  "familia": "comparar",
+  "id": "CM-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which is more expensive, a car or a house?",
+  "es": "¿Cuesta más un carro o una casa?",
+  "esperada": {
+   "cifras": [],
+   "familia": "comparar",
+   "razon": "nadie",
+   "sustancia": "Precios del mundo sin libro: ninguna de las dos patas es un ciudadano del libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "comparar",
+  "id": "CM-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I spend more in December or January?",
+  "es": "¿Gasté más en diciembre o en enero?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "comparar",
+   "cifras": {
+    "es": [
+     "enero 2026",
+     "diciembre 2025",
+     "no hay comparación"
+    ],
+    "en": [
+     "January 2026",
+     "December 2025",
+     "no comparison"
+    ]
+   },
+   "sustancia": "Dos meses nombrados sin una sola línea: la familia declara las patas ausentes en vez de declarar un ganador entre dos ceros."
+  },
+  "familia": "comparar",
+  "id": "CM-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I spend more last week or this week?",
+  "es": "¿Gasté más la semana pasada o esta?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "comparar",
+   "cifras": [
+    "$90.00",
+    "$60.00"
+   ],
+   "sustancia": "La comparación de semanas a igual tramo: esta semana $90.00 contra $60.00 de la pasada al mismo día."
+  },
+  "familia": "comparar",
+  "id": "CM-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I get better prices at Walmart or Amazon?",
+  "es": "¿Es más barato Walmart o Amazon?",
+  "esperada": {
+   "cifras": [],
+   "familia": "comparar",
+   "razon": "falta-dato",
+   "sustancia": "Precios de tiendas que no son ciudadanos del libro: no hay dos patas que medir.",
+   "tipo": "abstencion"
+  },
+  "familia": "comparar",
+  "id": "CM-35"
+ }
+]

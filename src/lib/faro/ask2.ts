@@ -5224,7 +5224,7 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
   // (En canon esta rama no había entrado con la Ola 67 — el puerto
   // de la 454 trajo solo el puente de parentesco — y entra ahora
   // con la mitad del banco de la Ola 74, que vive dentro de ella.)
-  if (/(este mes|this month)/.test(folded) && /(que el pasado|que el mes pasado|que el anterior|than last|than the previous|comparado con el mes pasado|comparar con el mes pasado|frente al mes pasado|versus last month|compared (to|with) last month|o el pasado|o el mes pasado|or last month|or last one)/.test(folded) && /(gast|spend|compr|went|se fue)/.test(folded)) {
+  if (/(este mes|this month)/.test(folded) && /(que el pasado|que el mes pasado|que el anterior|than last|than the previous|comparado con el mes pasado|comparar con el mes pasado|frente al mes pasado|versus last month|compared (to|with) last month|o el pasado|o el mes pasado|or last month|or last one|or last(?![a-z]))/.test(folded) && /(gast|spend|compr|went|se fue)/.test(folded)) {
     /* OLA 74 · LA COMPARACIÓN TAMBIÉN LLEVA LA EXCLUSIÓN: «¿cuánto
      * gasté este mes sin la renta, comparado con el mes pasado?»
      * moría en la historia, que contestaba UN solo período (el
@@ -5294,7 +5294,19 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
     if (halves.length === 2 && /(gast|spend|compr|pago|se fue|se me fue|went|\bgo\b)/.test(folded)) {
       const f1 = filterOf(c, halves[0]);
       const f2 = filterOf(c, halves[1]);
-      const t = (f: ((l: Line) => boolean) | null) => f ? allLines(c).filter((l) => l.monthKey === c.key && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && f(l)).reduce((a, l) => a + view(c, l), 0) : 0;
+      /* REGLA DE 50 DE COMPARAR (2026-12-04): la rama leía
+       * SIEMPRE el mes en curso — «¿gasté más en comida o
+       * en transporte el mes pasado?» recibía las cifras
+       * de ESTE mes con su etiqueta («Este mes: …»). Si la
+       * frase nombra solo el mes pasado, la alberca es la
+       * del mes pasado y la etiqueta lo dice; si nombra
+       * los dos meses, no es esta rama (la de un filtro
+       * contra su pasado juzga arriba). */
+      const pastOnly = /(mes pasado|last month)/.test(folded) && !/(este mes|this month)/.test(folded);
+      const poolKey = pastOnly ? prevKey(c.key) : c.key;
+      const poolLbl = pastOnly ? L(c.lang, "El mes pasado", "Last month") : L(c.lang, "Este mes", "This month");
+      const poolIn = pastOnly ? L(c.lang, "el mes pasado", "last month") : L(c.lang, "este mes", "this month");
+      const t = (f: ((l: Line) => boolean) | null) => f ? allLines(c).filter((l) => l.monthKey === poolKey && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && f(l)).reduce((a, l) => a + view(c, l), 0) : 0;
       const [t1, t2] = [t(f1), t(f2)];
       const w1 = strayFilterWord(c, halves[0]);
       const w2 = strayFilterWord(c, halves[1]);
@@ -5306,7 +5318,7 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
       if (f1 && f2 && t1 + t2 > 0 && !wordedZero) {
         return {
           kind: "answer", family: "comparar",
-          verdict: L(c.lang, `Este mes: el primer lado suma ${c.money(t1)} y el segundo ${c.money(t2)} — ${t1 === t2 ? "van parejos" : `gana el ${t1 > t2 ? "primero" : "segundo"} por ${c.money(Math.abs(t1 - t2))}`}.`, `This month: the first side adds up to ${c.money(t1)} and the second ${c.money(t2)} — ${t1 === t2 ? "they're tied" : `the ${t1 > t2 ? "first" : "second"} wins by ${c.money(Math.abs(t1 - t2))}`}.`),
+          verdict: L(c.lang, `${poolLbl}: el primer lado suma ${c.money(t1)} y el segundo ${c.money(t2)} — ${t1 === t2 ? "van parejos" : `gana el ${t1 > t2 ? "primero" : "segundo"} por ${c.money(Math.abs(t1 - t2))}`}.`, `${poolLbl}: the first side adds up to ${c.money(t1)} and the second ${c.money(t2)} — ${t1 === t2 ? "they're tied" : `the ${t1 > t2 ? "first" : "second"} wins by ${c.money(Math.abs(t1 - t2))}`}.`),
           pieces: [{ label: L(c.lang, "Primer lado", "First side"), minor: t1 }, { label: L(c.lang, "Segundo lado", "Second side"), minor: t2 }],
           note: L(c.lang, "Cada lado es el filtro que su nombre resuelve en tu libro; si un nombre no es el que esperabas, pregúntame por el otro.", "Each side is the filter its name resolves to in your book; if a name isn't the one you meant, ask me by the other."),
           source: ["libros.lineas", "estudio.flujo"], lines: 0,
@@ -5336,8 +5348,8 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
         return {
           kind: "answer", family: "comparar",
           verdict: known > 0
-            ? L(c.lang, `Este mes: ${knownWord ? `en «${knownWord}» van ${c.money(known)}` : `el otro lado suma ${c.money(known)}`} y en «${missing}» no tienes nada anotado ($0) — ${knownWord ? `gana «${knownWord}»` : "gana el otro lado"} por ${c.money(known)}.`, `This month: ${knownWord ? `"${knownWord}" is at ${c.money(known)}` : `the other side adds up to ${c.money(known)}`} and on "${missing}" you have nothing recorded ($0) — ${knownWord ? `"${knownWord}" wins` : "the other side wins"} by ${c.money(known)}.`)
-            : L(c.lang, `En «${missing}» no tienes nada anotado${knownWord ? `, y en «${knownWord}» tampoco hay gasto anotado este mes` : ", y el otro lado también va en $0 este mes"}: no hay un «más» que declarar.`, `On "${missing}" you have nothing recorded${knownWord ? `, and on "${knownWord}" there's no recorded spending this month either` : ", and the other side is also at $0 this month"}: there's no "more" to declare.`),
+            ? L(c.lang, `${poolLbl}: ${knownWord ? `en «${knownWord}» van ${c.money(known)}` : `el otro lado suma ${c.money(known)}`} y en «${missing}» no tienes nada anotado ($0) — ${knownWord ? `gana «${knownWord}»` : "gana el otro lado"} por ${c.money(known)}.`, `${poolLbl}: ${knownWord ? `"${knownWord}" is at ${c.money(known)}` : `the other side adds up to ${c.money(known)}`} and on "${missing}" you have nothing recorded ($0) — ${knownWord ? `"${knownWord}" wins` : "the other side wins"} by ${c.money(known)}.`)
+            : L(c.lang, `En «${missing}» no tienes nada anotado${knownWord ? `, y en «${knownWord}» tampoco hay gasto anotado ${poolIn}` : `, y el otro lado también va en $0 ${poolIn}`}: no hay un «más» que declarar.`, `On "${missing}" you have nothing recorded${knownWord ? `, and on "${knownWord}" there's no recorded spending ${poolIn} either` : `, and the other side is also at $0 ${poolIn}`}: there's no "more" to declare.`),
           pieces: [{ label: w1 ?? L(c.lang, "Primer lado", "First side"), minor: t1 }, { label: w2 ?? L(c.lang, "Segundo lado", "Second side"), minor: t2 }],
           note: null, source: ["libros.lineas", "estudio.flujo"], lines: 0,
           actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
@@ -5346,7 +5358,7 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
       if (f1 && f2 && t1 + t2 === 0) {
         return {
           kind: "answer", family: "comparar",
-          verdict: L(c.lang, "Este mes ninguno de los dos lados tiene gasto anotado: van parejos en $0.", "This month neither side has recorded spending: they're tied at $0."),
+          verdict: L(c.lang, `${poolLbl} ninguno de los dos lados tiene gasto anotado: van parejos en $0.`, `${poolLbl} neither side has recorded spending: they're tied at $0.`),
           pieces: [{ label: L(c.lang, "Primer lado", "First side"), minor: 0 }, { label: L(c.lang, "Segundo lado", "Second side"), minor: 0 }],
           note: null, source: ["libros.lineas", "estudio.flujo"], lines: 0,
         };
@@ -5378,7 +5390,64 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
         actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
       };
     }
-    if (/(en que mes|mejor mes|peor mes|best month|worst month)/.test(folded)) {
+    /* REGLA DE 50 DE COMPARAR (2026-12-04): la elección
+     * entre dos meses NOMBRADOS se juzga ANTES que el
+     * mejor mes del año — la rama del mejor mes caza
+     * «en qué mes» y coronaba el año entero (octubre)
+     * cuando la pregunta cerraba entre agosto y
+     * septiembre. La misma cuenta de la rama de abajo,
+     * adelantada a su sitio. */
+    {
+      const namedEarly: string[] = [];
+      for (let i = 1; i <= 12; i++) {
+        const [esE, enE] = MONTH_LABELS[String(i)];
+        if (new RegExp(`(^|[^a-z])${esE}([^a-z]|$)`).test(folded) || new RegExp(`(^|[^a-z])${enE.toLowerCase()}([^a-z]|$)`).test(folded)) {
+          let y = Number(c.key.slice(0, 4));
+          if (i > Number(c.key.slice(5, 7))) y -= 1;
+          namedEarly.push(`${y}-${String(i).padStart(2, "0")}`);
+        }
+      }
+      if (namedEarly.length >= 2 && /(mas|more|mayor)/.test(folded)) {
+        const [k1, k2] = [namedEarly[0], namedEarly[1]];
+        const s1 = summarize(c.state, k1, c.lang).spend;
+        const s2 = summarize(c.state, k2, c.lang).spend;
+        const lblE = (k: string) => `${MONTH_LABELS[k.slice(5, 7).replace(/^0/, "")][c.lang === "en" ? 1 : 0]} ${k.slice(0, 4)}`;
+        /* REGLA DE 50 DE COMPARAR (2026-12-04): la
+         * contradicción del registro — si una pata no
+         * tiene datos se dice cuál, no se compara contra
+         * un invento. La rama declaraba un ganador entre
+         * dos meses sin una sola línea («gastaste más en
+         * enero: $0.00 contra $0.00»). */
+        if (!c.state.months[k1] || !c.state.months[k2]) {
+          const missE = !c.state.months[k1] && !c.state.months[k2] ? `${lblE(k1)} y ${lblE(k2)}` : !c.state.months[k1] ? lblE(k1) : lblE(k2);
+          const missEn = !c.state.months[k1] && !c.state.months[k2] ? `${lblE(k1)} and ${lblE(k2)}` : !c.state.months[k1] ? lblE(k1) : lblE(k2);
+          return {
+            kind: "answer", family: "comparar",
+            verdict: L(c.lang, `De ${missE} no hay nada anotado en tu libro, así que no hay comparación que hacer: una de las dos patas no existe.`, `There's nothing recorded in your book for ${missEn}, so there's no comparison to make: one of the two legs doesn't exist.`),
+            pieces: [{ label: lblE(k1), minor: s1 }, { label: lblE(k2), minor: s2 }],
+            note: null, source: ["libros.lineas", "estudio.flujo"], lines: 0,
+            actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
+          };
+        }
+        return {
+          kind: "answer", family: "comparar",
+          verdict: L(c.lang, `Gastaste más en ${s1 >= s2 ? lblE(k1) : lblE(k2)}: ${c.money(Math.max(s1, s2))} contra ${c.money(Math.min(s1, s2))} (diferencia de ${c.money(Math.abs(s1 - s2))}).`, `You spent more in ${s1 >= s2 ? lblE(k1) : lblE(k2)}: ${c.money(Math.max(s1, s2))} vs ${c.money(Math.min(s1, s2))} (a difference of ${c.money(Math.abs(s1 - s2))}).`),
+          pieces: [{ label: lblE(k1), minor: s1 }, { label: lblE(k2), minor: s2 }],
+          note: null, source: ["libros.lineas", "estudio.flujo"], lines: 0,
+          actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
+        };
+      }
+    }
+    /* REGLA DE 50 DE COMPARAR (2026-12-04): la rama del
+     * mejor mes cede cuando la frase pide una CIFRA de
+     * ese mes y el mes es solo el localizador — «what
+     * came in during my worst month this year?» pregunta
+     * cuánto entró, no cuál fue el mes: es de historia,
+     * cuya puerta española ya la servía y cuya puerta
+     * inglesa la callaba; con «worst» ya legible la
+     * corona la robaba. La cesión devuelve la frase a su
+     * foto: historia la suma o la calla, nunca la corona. */
+    if (/(en que mes|mejor mes|peor mes|best month|worst month)/.test(folded) && !/(cuanto entro|que entro|what came in|how much came in)/.test(folded)) {
       const keys = Object.keys(c.state.months).filter((k) => k <= c.key).sort();
       if (keys.length >= 2) {
         const bySpend = /(gaste mas|gaste menos|spent (the )?most|spent (the )?least)/.test(folded);
@@ -5386,13 +5455,27 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
           const s = summarize(c.state, k, c.lang);
           return { k, v: bySpend ? s.spend : s.income - s.spend };
         });
-        const best = [...scored].sort((a, b) => b.v - a.v)[0];
+        /* REGLA DE 50 DE COMPARAR (2026-12-04): la rama
+         * coronaba SIEMPRE el máximo — «¿cuál fue mi peor
+         * mes?» recibía el mejor mes con su veredicto
+         * («el mes en que mejor te fue»), la dirección
+         * exacta contraria con plena seguridad. La
+         * dirección se lee de la frase en las dos medidas:
+         * peor/menos corona el mínimo. */
+        const down = /(peor|worst|gaste menos|spent (the )?least)/.test(folded);
+        const best = [...scored].sort((a, b) => down ? a.v - b.v : b.v - a.v)[0];
         const lbl = (k: string) => `${MONTH_LABELS[k.slice(5, 7).replace(/^0/, "")][c.lang === "en" ? 1 : 0]} ${k.slice(0, 4)}`;
         return {
           kind: "answer", family: "comparar",
           verdict: bySpend
-            ? L(c.lang, `El mes en que más gastaste fue ${lbl(best.k)}: ${c.money(best.v)}.`, `Your biggest spending month was ${lbl(best.k)}: ${c.money(best.v)}.`)
-            : L(c.lang, `El mes en que mejor te fue fue ${lbl(best.k)}: entraron ${c.money(best.v)} más de lo que salió (la diferencia entre lo que entró y lo que gastaste).`, `Your best month was ${lbl(best.k)}: ${c.money(best.v)} more came in than went out (the gap between what came in and what you spent).`),
+            ? (down
+              ? L(c.lang, `El mes en que menos gastaste fue ${lbl(best.k)}: ${c.money(best.v)}.`, `Your smallest spending month was ${lbl(best.k)}: ${c.money(best.v)}.`)
+              : L(c.lang, `El mes en que más gastaste fue ${lbl(best.k)}: ${c.money(best.v)}.`, `Your biggest spending month was ${lbl(best.k)}: ${c.money(best.v)}.`))
+            : (down
+              ? (best.v >= 0
+                ? L(c.lang, `El mes en que peor te fue fue ${lbl(best.k)}: entraron ${c.money(best.v)} más de lo que salió (la diferencia entre lo que entró y lo que gastaste).`, `Your worst month was ${lbl(best.k)}: ${c.money(best.v)} more came in than went out (the gap between what came in and what you spent).`)
+                : L(c.lang, `El mes en que peor te fue fue ${lbl(best.k)}: salieron ${c.money(-best.v)} más de lo que entró (la diferencia entre lo que gastaste y lo que entró).`, `Your worst month was ${lbl(best.k)}: ${c.money(-best.v)} more went out than came in (the gap between what you spent and what came in).`))
+              : L(c.lang, `El mes en que mejor te fue fue ${lbl(best.k)}: entraron ${c.money(best.v)} más de lo que salió (la diferencia entre lo que entró y lo que gastaste).`, `Your best month was ${lbl(best.k)}: ${c.money(best.v)} more came in than went out (the gap between what came in and what you spent).`)),
           pieces: scored.map((s) => ({ label: lbl(s.k), minor: s.v })),
           note: null, source: ["libros.lineas", "estudio.flujo"], lines: 0,
           actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
@@ -5403,7 +5486,14 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
   // OLA 12 — LAS COMPARACIONES DEL MUNDO: el ingreso contra el gasto,
   // la diferencia pedida a secas, dos meses nombrados, y el «¿voy
   // mejor o peor?» a igual tramo.
-  if (/(gano mas de lo que gasto|gasto mas de lo que (gano|entra)|gastando mas de lo que gano|gano mas o gasto mas|earn more than i spend|spend more than i (earn|make)|more than i earn|mas de lo que (gano|entra))/.test(folded)) {
+  /* REGLA DE 50 DE COMPARAR (2026-12-04): la deuda contra
+   * el ingreso no es el ingreso contra el gasto — «¿debo
+   * más de lo que gano?» caía en esta rama por su cola
+   * «más de lo que gano» y recibía el veredicto del flujo
+   * («ganas más de lo que gastas… te quedan $390.01»),
+   * que contesta otra pregunta. Con marco de deuda la
+   * rama cede y deudas juzga en su casa. */
+  if (/(gano mas de lo que gasto|gasto mas de lo que (gano|entra)|gastando mas de lo que gano|gano mas o gasto mas|earn more than i spend|spend more than i (earn|make)|more than i earn|mas de lo que (gano|entra))/.test(folded) && !/(debo|deuda|deudas|debiendo|owe|owed|owing|debt|debts)/.test(folded)) {
     const sum = summarize(c.state, c.key, c.lang);
     const ahead = sum.income >= sum.spend;
     return {
@@ -5447,6 +5537,21 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
       const s1 = summarize(c.state, k1, c.lang).spend;
       const s2 = summarize(c.state, k2, c.lang).spend;
       const lbl = (k: string) => `${MONTH_LABELS[k.slice(5, 7).replace(/^0/, "")][c.lang === "en" ? 1 : 0]} ${k.slice(0, 4)}`;
+      /* REGLA DE 50 DE COMPARAR (2026-12-04): la misma
+       * declaración de la pata ausente que en la rama
+       * adelantada — las dos copias de la cuenta la
+       * llevan, o la de abajo desharía la de arriba. */
+      if (!c.state.months[k1] || !c.state.months[k2]) {
+        const missE = !c.state.months[k1] && !c.state.months[k2] ? `${lbl(k1)} y ${lbl(k2)}` : !c.state.months[k1] ? lbl(k1) : lbl(k2);
+        const missEn = !c.state.months[k1] && !c.state.months[k2] ? `${lbl(k1)} and ${lbl(k2)}` : !c.state.months[k1] ? lbl(k1) : lbl(k2);
+        return {
+          kind: "answer", family: "comparar",
+          verdict: L(c.lang, `De ${missE} no hay nada anotado en tu libro, así que no hay comparación que hacer: una de las dos patas no existe.`, `There's nothing recorded in your book for ${missEn}, so there's no comparison to make: one of the two legs doesn't exist.`),
+          pieces: [{ label: lbl(k1), minor: s1 }, { label: lbl(k2), minor: s2 }],
+          note: null, source: ["libros.lineas", "estudio.flujo"], lines: 0,
+          actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
+        };
+      }
       return {
         kind: "answer", family: "comparar",
         verdict: L(c.lang, `Gastaste más en ${s1 >= s2 ? lbl(k1) : lbl(k2)}: ${c.money(Math.max(s1, s2))} contra ${c.money(Math.min(s1, s2))} (diferencia de ${c.money(Math.abs(s1 - s2))}).`, `You spent more in ${s1 >= s2 ? lbl(k1) : lbl(k2)}: ${c.money(Math.max(s1, s2))} vs ${c.money(Math.min(s1, s2))} (a difference of ${c.money(Math.abs(s1 - s2))}).`),
@@ -5494,7 +5599,7 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
       actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
     };
   }
-  if (/este mes o el pasado|este mes que el (pasado|anterior)|mes pasado|this month or last|this month than last/.test(folded) && !filterOf(c, folded)) {
+  if (/este mes o el pasado|este mes que el (pasado|anterior)|mes pasado|this month or last|this month than last|last month/.test(folded) && !filterOf(c, folded)) {
     const a = summarize(c.state, c.key, c.lang);
     const b = summarize(c.state, prevKey(c.key), c.lang);
     if (!c.state.months[prevKey(c.key)]) {
@@ -8937,6 +9042,21 @@ function estacionalidadAnswer(c: Ctx, folded: string): BankResult | null {
    * la gente en general no se contesta con mis meses — el
    * sujeto manda sobre la forma. */
   if (/(gastaras|gastas tu|do you spend|will you spend|you spend|la gente|todo el mundo|everyone|people (go|spend|travel))/.test(folded)) return null;
+  /* REGLA DE 50 DE COMPARAR (2026-12-04): dos meses
+   * NOMBRADOS unidos por la «o» son una elección cerrada
+   * entre dos patas, no el año entero — «¿en qué mes
+   * gasté más, agosto o septiembre?» recibía el mes
+   * fuerte del año (octubre), que nadie preguntó. La
+   * comparación de dos meses nombrados es de comparar;
+   * esta familia guarda el año sin elección cerrada. */
+  {
+    const namedMonths = new Set<string>();
+    for (let i = 1; i <= 12; i++) {
+      const [esM, enM] = MONTH_LABELS[String(i)];
+      if (new RegExp(`(^|[^a-z])${esM}([^a-z]|$)`).test(folded) || new RegExp(`(^|[^a-z])${enM.toLowerCase()}([^a-z]|$)`).test(folded)) namedMonths.add(String(i));
+    }
+    if (namedMonths.size >= 2 && /( o | or )/.test(folded)) return null;
+  }
   const filter = filterOf(c, folded);
   // OLA 26 (U5, el disfraz): el filtro que no resuelve NO se ignora —
   // la versión anterior respondía el mes TOTAL a «¿en qué mes gasto
@@ -8982,7 +9102,7 @@ function estacionalidadAnswer(c: Ctx, folded: string): BankResult | null {
    * la respuesta contraria a la pregunta. La forma del
    * menor nombra el mes más suave con la misma media, y
    * la figura sigue siendo el año entero. */
-  if (/(gasto menos|menos gasto|mes mas suave|mes mas bajo|se me va menos|menos se me va|spend the least|least|lowest|smallest)/.test(folded)) {
+  if (/(gasto menos|gaste menos|menos gasto|mes mas suave|mes mas bajo|se me va menos|menos se me va|spend the least|least|lowest|smallest)/.test(folded)) {
     const low = rows[rows.length - 1];
     return {
       kind: "answer", family: "estacionalidad",
@@ -17336,6 +17456,22 @@ const NEVER_REPAIR = new Set([
    * nombraba «personal» en vez de la frase. Una palabra real con
    * papel en la casa jamás es una errata. */
   "persona", "person",
+  /* REGLA DE 50 DE COMPARAR (2026-12-04): «mejor» tampoco
+   * es una errata — la reparación la volvía «mejora» (la
+   * palabra-puerta del puntaje a una letra caída en
+   * fonética) y TODA puerta que oye el comparativo moría:
+   * «¿cuál fue mi mejor mes?» llegaba a comparar como
+   * «mi mejora mes» y su rama no casaba. Palabra real con
+   * papel en la casa, como «persona» en su día. */
+  "mejor",
+  /* REGLA DE 50 DE COMPARAR (2026-12-04): «best» corría
+   * la misma suerte en inglés — la reparación la volvía
+   * «vet» (b/v son el mismo fonema en el pliegue y la s
+   * cae) y «which was my best month?» llegaba como «my
+   * vet month». «Worst» entra con ella: los dos
+   * comparativos son palabras reales con papel en la
+   * casa, jamás erratas. */
+  "best", "worst",
   /* PUERTO A CANON (1.3.454, segunda vuelta): «medio» es la
    * palabra de las frases de canal («por medio de») y la
    * reparación la volvía «medico» (una subcategoría del libro a
@@ -20190,7 +20326,7 @@ function answerSingle(
   // gasto?», «¿en qué mes gasté más, agosto o septiembre?») muriendo
   // en una puerta que solo dejaba pasar dos frases. compararAnswer
   // devuelve null ante lo que no es suyo: la puerta ancha no roba.
-  if (/(mas|more|menos|less|mejor|peor|better|worse|diferencia|difference|mucho|poco|a lot|too much)/.test(folded)
+  if (/(mas|more|menos|less|mejor|peor|better|worse|best|worst|diferencia|difference|mucho|poco|a lot|too much)/.test(folded)
     || /(compara|comparame|comparar|comparando|versus|vs\b)/.test(folded)
     || (/(contra|frente a)/.test(folded) && /(semana|quincena|mes|ano|trimestre|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|week|month|year)/.test(folded))) {
     const r = compararAnswer(c, folded);
