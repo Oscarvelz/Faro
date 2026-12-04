@@ -14903,6 +14903,7 @@ function capacidadesProbeAnswer(c: Ctx, folded: string): BankResult | null {
   // no puede responder, dicho con las familias declaradas.
   if (/(que|cu[aá]les|cuales) (cosas|preguntas|temas|datos) no (puedes|podes|sabes) (responder|contestar)/
       .test(q)
+    || /what (questions|things|topics) (can'?t|cannot|can you not) you (answer|reply)|beyond your (reach|abilities)|outside your scope/.test(q)
     || /fuera de tu alcance|que (queda|esta|hay) fuera de/.test(q)) {
     const declared = QUESTION_BANK.filter((f) => f.status === "declarada");
     return {
@@ -14916,7 +14917,7 @@ function capacidadesProbeAnswer(c: Ctx, folded: string): BankResult | null {
     };
   }
   // EL ALCANCE: ¿el negocio o solo lo personal?
-  if (/negocio o solo|solo (lo|para lo) personal|para (el|mi) negocio o/.test(q)) {
+  if (/negocio o solo|solo (lo|para lo) personal|para (el|mi) negocio o|business or (just|only)|only (for )?personal|for (my )?business or/.test(q)) {
     return power(
       "Para lo que anotes: si tu libro trae el negocio, lo analizo igual que lo personal — las mismas preguntas, sobre tus líneas anotadas. No separo mundos que tu libro no separa.",
       "For whatever you write down: if your book holds the business, I analyze it just like the personal side — the same questions, over your recorded lines. I don't split worlds your book doesn't split.",
@@ -14925,21 +14926,22 @@ function capacidadesProbeAnswer(c: Ctx, folded: string): BankResult | null {
   }
   // EL MENÚ Y EL «APARTE DE SUMAR»: la lista entera.
   if (/aparte de (sumar|contar)|ademas de sumar|que mas (puedes|podes|haces)|para que te uso/.test(q)
-    || /(que|cu[aá]les|cuales) (cosas|tipos?|temas|preguntas|funciones|analisis|clases) (puedes|podes|sabes|puede|haces|me (puedes|podes)|sabes tu) (analizar|responder|contestar|calcular|hacer|manejar|ver)?/.test(q)
+    || /(que|cu[aá]les|cuales) (cosas|tipos?|temas?|preguntas|funciones|analisis|clases)( de [a-záéíóú]+)? (puedes|podes|sabes|puede|haces|manejas|maneja|me (puedes|podes)|sabes tu)( (analizar|responder|contestar|calcular|hacer|manejar|ver))?/.test(q)
     || /(que|cu[aá]les|cuales) (puedes|podes|sabes) (analizar|responder|contestar|calcular|hacer|manejar|responderme)/.test(q)
     || /\b(que|q) preguntas (entiendes|te puedo hacer|puedo hacerte|puedo preguntarte|sabes contestar|sabes responder|puedes responder|te puedo preguntar)/.test(q)
     || /(dime|decime|enumera|dame|hazme|tirame|ense[ñn]ame|muestrame|explicame) (todo |todas |la |el |un )?.{0,28}(capacidades|funciones|menu|lista|tipos de analisis|lo que (puedes|podes|sabes)|que (puedes|podes|sabes|puedo) (hacer|preguntarte|preguntar))/.test(q)
-    || /(tus|mis) (capacidades|funciones)|capacidades principales|tipos de analisis (que manejas|hace|del asesor|que hace)|que temas manejas|que funciones (tiene|tenes|tienes)|funciones (del asesor|que (tenes|tienes))|todo lo que sabes hacer|que sabes hacer|q sabes hacer|que (podes|puedes) responder(me)?( del| sobre)?( el| mi)? (libro|dinero)|que cosas (me )?(puedes|podes) responder|que cosas (nuevas )?sabes (calcular|hacer)|que tipo de (preguntas|cosas) (sabes|puedes|podes)|what can you (do|answer|analyze)|what kind of advisor|what (questions|things) (can|do) you/.test(q)) {
+    || /(tus|mis) (capacidades|funciones)|capacidades principales|tipos de analisis (que manejas|hace|del asesor|que hace)|que temas? manejas|que funciones (tiene|tenes|tienes)|funciones (del asesor|que (tenes|tienes))|todo lo que sabes hacer|que sabes hacer|q sabes hacer|que (podes|puedes) responder(me)?( del| sobre)?( el| mi)? (libro|dinero)|que cosas (me )?(puedes|podes) responder|que cosas (nuevas )?sabes (calcular|hacer)|que tipo de (preguntas|cosas) (sabes|puedes|podes)|what can you (do|answer|analyze)|what kind of advisor|what (questions|things) (can|do) you/.test(q)
+    || /what (kinds|types) of (analysis|analyses|questions|things)|what topics do you (handle|cover)|what questions can i (ask|put to) you|(make|give|show) me a menu|menu of what you can do|besides (adding|summing)|what else can you do|your (main )?(capabilities|functions|abilities)|\b(list|show|enumerate) (me )?your (functions|capabilities|abilities)/.test(q)) {
     return capacidadesAnswer(c);
   }
   // LA SONDA DE UN PODER: exige el verbo de capacidad; con
   // monto u horizonte la pregunta es de su familia, no sonda.
-  if (!/(puedes|podes|sabes|haces|hace|ayudas|ayudarme|sirves|alcanzas|alcance|llegas|contestas|respondes|comparas|detectas|proyectas)/.test(q)) return null;
+  if (!/(puedes|podes|sabes|haces|hace|ayudas|ayudarme|sirves|alcanzas|alcance|llegas|contestas|respondes|comparas|compara|detectas|proyectas|can you|do you|are you able)/.test(q)) return null;
   const hasAmt = amountsIn(q).length > 0;
   const hasHor = horizonOf(q, c.today) !== null;
   // DETECTAR Y AVISAR (la deriva).
-  if (/(detectar|detectas|detecta|avisar|avisas|avisa|darme cuenta)/.test(q)
-    && /(tendencia|cuando|sube|subiendo|disparando|dispara|empieza|aumenta|solo|gasto|categoria)/.test(q)) {
+  if (/(detectar|detectas|detecta|avisar|avisas|avisa|darme cuenta|detect|spot|notice|warn)/.test(q)
+    && /(tendencia|cuando|sube|subiendo|disparando|dispara|empieza|aumenta|solo|gasto|categoria|trend|climbing|rising|going up|spike|spending|category)/.test(q)) {
     return power(
       "Sí: vigilo tus series mes a mes y te digo cuándo una viene subiendo, bajando o se disparó de golpe — no solo saco totales.",
       "Yes: I watch your series month by month and tell you when one is climbing, falling or suddenly spiked — I don't just add up totals.",
@@ -14947,8 +14949,15 @@ function capacidadesProbeAnswer(c: Ctx, folded: string): BankResult | null {
       "Ask me «what's been climbing?» or name a series: «how's the rent going?»");
   }
   // COMPARAR PERÍODOS.
-  if (/(comparar|comparas|comparaciones|compares|comparo)/.test(q)
-    && /(periodo|mes|meses|semana|trimestre|ano|entre)/.test(q)) {
+  // COMPARAR PERÍODOS. La sonda pregunta por el poder
+  // (¿puedes…?, ¿comparas…? al abrir); el imperativo con su
+  // objeto («compara mis gastos de esta semana con la
+  // anterior») es la orden de verdad y corre en comparar —
+  // la cerca de comparar-periodos lo cazó en la suite de la
+  // 585: la rama oía «compara» a secas y se llevaba la orden.
+  if (/\b(comparar|compara|comparas|comparaciones|compares|comparo|compare|comparing|compre)\b/.test(q)
+    && /(periodo|mes|meses|semana|trimestre|ano|entre|period|month|months|week|quarter|year|between)/.test(q)
+    && (/(puedes|podes|sabes|can you|do you|are you able)/.test(q) || /^¿?(comparas|compares)\b/.test(q))) {
     return power(
       "Sí: comparo períodos a igual tramo — este mes contra el pasado a la misma altura, o dos meses que me nombres.",
       "Yes: I compare periods over the same span — this month against last month at the same point, or two months you name.",
@@ -14957,7 +14966,7 @@ function capacidadesProbeAnswer(c: Ctx, folded: string): BankResult | null {
   }
   // PROYECTAR (sin monto ni horizonte: la sonda).
   if (!hasAmt && !hasHor
-    && /(proyect|proyeccion|proyecciones|ahorro a futuro|ahorrado en el futuro|voy a tener ahorrado|cuanto voy a tener)/.test(q)) {
+    && /(proyect|proyeccion|proyecciones|ahorro a futuro|ahorrado en el futuro|voy a tener ahorrado|cuanto voy a tener|project|projection|forecast)/.test(q)) {
     return power(
       "Sí: proyecto tu guardado — lo que tienes apartado más tu ritmo o el aporte que me digas, hasta la fecha que me nombres, sin interés y con el supuesto dicho.",
       "Yes: I project your savings — what you have set aside plus your pace or the contribution you give me, up to the date you name, with no interest and the assumption stated.",
@@ -14965,7 +14974,7 @@ function capacidadesProbeAnswer(c: Ctx, folded: string): BankResult | null {
       "Ask me «how much will I have by December if I keep this up?» and I'll work it out.");
   }
   // EL PRECIO EN HORAS (precio-tiempo).
-  if (/horas de trabajo|cuanto vale mi hora|vale mi hora|cuanto vale (una|tu) hora/.test(q)) {
+  if (/horas de trabajo|cuanto vale mi hora|vale mi hora|cuanto vale (una|tu) hora|what('s| is) my hour worth|what my hour is worth|how much is my hour|value of my hour|worth of (an|my) hour/.test(q)) {
     return power(
       "Sí: traduzco un precio a tu tiempo — cuántas horas o días de tu ingreso cuesta una cosa, con tu ingreso anotado como la vara.",
       "Yes: I translate a price into your time — how many hours or days of your income a thing costs, with your recorded income as the yardstick.",
@@ -14973,8 +14982,8 @@ function capacidadesProbeAnswer(c: Ctx, folded: string): BankResult | null {
       "Ask me «how many hours of work does the new phone cost me?» with its price.");
   }
   // REPARTIR (sin monto: la sonda).
-  if (!hasAmt && /(repartir|repartes|dividir|dividis|dividir una|repartir una)/.test(q)
-    && /(cuenta|entre|gasto|monto|varios|varias)/.test(q)) {
+  if (!hasAmt && /(repartir|repartes|dividir|dividis|dividir una|repartir una|split|divide|splitting)/.test(q)
+    && /(cuenta|entre|gasto|monto|varios|varias|bill|check|among|between|people)/.test(q)) {
     return power(
       "Sí: reparto una cuenta entre las personas que me nombres — en partes iguales o con el aporte de cada quien.",
       "Yes: I split a bill among the people you name — in equal parts or with what each one put in.",
@@ -14985,8 +14994,8 @@ function capacidadesProbeAnswer(c: Ctx, folded: string): BankResult | null {
   // cae remesa a mi tío» es una pregunta de remesas, no una
   // sonda — las ramas de TEMA (remesas, tasa, retiro) exigen
   // el verbo de capacidad verdadero, no el «hace» del gate.
-  const capVerb = /(puedes|podes|sabes|ayudas|ayudarme|sirves|contestas|respondes)/.test(q);
-  if (capVerb && /remesa/.test(q)) {
+  const capVerb = /(puedes|podes|sabes|ayudas|ayudarme|sirves|contestas|respondes|can you|do you|are you able)/.test(q);
+  if (capVerb && /remesa|remittance/.test(q)) {
     return power(
       "Sí: las remesas de tu libro son una serie como cualquier otra — cuánto enviaste, a quién, cada cuánto y cómo viene cambiando.",
       "Yes: your book's remittances are a series like any other — how much you sent, to whom, how often and how it's been changing.",
@@ -15002,7 +15011,7 @@ function capacidadesProbeAnswer(c: Ctx, folded: string): BankResult | null {
       "Ask me «what's my savings rate so far?» and I'll compute it from your book.");
   }
   // EL RETIRO.
-  if (capVerb && /retiro|retirement/.test(q) && /(ahorro|preguntas|contestas|puedes|sabes|ayudas)/.test(q)) {
+  if (capVerb && /retiro|retirement/.test(q) && /(ahorro|preguntas|contestas|puedes|sabes|ayudas|savings|questions|can you|help)/.test(q)) {
     return power(
       "Sí: tu apartado de retiro es un fondo con nombre en tu libro — su saldo, su ritmo y su proyección se leen como los de cualquier meta.",
       "Yes: your retirement set-aside is a named fund in your book — its balance, pace and projection read like any goal's.",
@@ -15010,7 +15019,7 @@ function capacidadesProbeAnswer(c: Ctx, folded: string): BankResult | null {
       "Ask me «how much do I have set aside for retirement?» and I'll show you.");
   }
   // LA CADENCIA (frecuencia).
-  if (/cada cuanto|cada cuando/.test(q)) {
+  if (/cada cuanto|cada cuando|(do you know|can you (tell|say)).{0,24}how often/.test(q)) {
     return power(
       "Sí: leo la cadencia de tus líneas — cada cuánto gastas en algo, con las fechas reales de tu libro.",
       "Yes: I read the cadence of your lines — how often you spend on something, with the real dates from your book.",
@@ -15018,8 +15027,8 @@ function capacidadesProbeAnswer(c: Ctx, folded: string): BankResult | null {
       "Ask me «how often do I pay for internet?» and I'll tell you from your dates.");
   }
   // EL ORIGEN DE LAS CIFRAS (el porqué).
-  if (/(de donde|de que) salen|explicar(me)? (de donde|el origen)|sabes explicar/.test(q)
-    && /(numero|cifra|cuenta|resultado)/.test(q)) {
+  if (/(de donde|de que) salen|explicar(me)? (de donde|el origen)|sabes explicar|where (do|does).{0,24}(come from|figures|numbers)|explain where/.test(q)
+    && /(numero|cifra|cuenta|resultado|figure|number|result)/.test(q)) {
     return power(
       "Sí: cada cifra que te doy puede decirte de dónde sale — las líneas que la forman, con su fecha y su monto. Nada sale de memoria ni se inventa.",
       "Yes: every figure I give you can tell you where it came from — the lines that form it, with their date and amount. Nothing comes from memory or gets made up.",
@@ -19985,7 +19994,7 @@ function answerSingle(
   // OLA 28 (Familia 2, E28-2): «What do you know how to do?» entra —
   // la forma inglesa plena de la capacidad no casaba con ninguna
   // alternativa de la puerta y la canónica moría en silencio.
-  if (/(que puedes hacer|que sabes hacer|para que sirves|que puede hacer|what can you do|what can the advisor do|what do you do|what do you know how to do)/.test(folded)) return capacidadesAnswer(c);
+  if (/(que puedes hacer|que sabes hacer|para que sirves|que puede hacer|what can you do|what can the advisor do|what do you do|what do you know how to do|what are you for)/.test(folded)) return capacidadesAnswer(c);
   // 12 · FARO MISMO (dónde veo / cómo hago).
   // OLA 25 (Q25-1) — la puerta, re-cosida en la integración (1.3.383):
   // «¿cómo comparto…?», «¿cómo me llama Faro?» y «¿dónde cambio el

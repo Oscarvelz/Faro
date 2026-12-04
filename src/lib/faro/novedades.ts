@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.585",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "El Asesor se describe entero, también en inglés", en: "The Advisor describes itself in full, in English too" },
+    points: {
+      es: [
+        "La lista de lo que el Asesor sabe hacer sale de su propio banco en el momento, así que nunca promete lo que no tiene. Esa puerta era casi solo española: el menú, la frontera de lo que no puede responder y el alcance (negocio o personal) ya se piden y se contestan en los dos idiomas.",
+        "Las sondas de un poder — «¿puedes detectar tendencias?», «¿sabes repartir una cuenta?», «¿cuánto vale mi hora, lo sabes?» — confirman el poder y nombran su pregunta de ejemplo sin calcular la cifra. En inglés caían en silencio; ahora confirman igual que en español.",
+        "Dos formas españolas estaban muertas por dentro: la que termina justo en el verbo («¿qué tipos de análisis manejas?») y la que nombra los temas en plural. Las dos entran ya por su puerta.",
+      ],
+      en: [
+        "The list of what the Advisor can do is generated from its own bank on the spot, so it never promises what it doesn't have. That door was almost Spanish-only: the menu, the boundary of what it cannot answer, and the scope (business or personal) can now be asked and answered in both languages.",
+        "Probes of a single power — can you detect trends?, can you split a bill?, do you know what my hour is worth? — confirm the power and name its example question without computing the figure. In English they fell silent; now they confirm just like in Spanish.",
+        "Two Spanish forms were dead from the inside: the one ending right on the verb (what kinds of analysis do you handle?) and the one naming topics in the plural. Both now come through their door.",
+      ],
+    },
+  },
+  {
     version: "1.3.584",
     date: "2026-12-03",
     level: "grande",
