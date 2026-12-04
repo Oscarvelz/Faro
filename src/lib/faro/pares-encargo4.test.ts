@@ -319,14 +319,14 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
   it("el banco llega entero: 941 pares, 1.882 frases", () => {
     assert.equal(total.bien + total.mal + total.sin, 1882);
   });
-  it("el total queda donde la adjudicación lo dejó: bien 1.038 · mal 234 · sin 610", () => {
-    assert.deepEqual(total, { bien: 1084, mal: 200, sin: 598 });
+  it("el total queda donde la adjudicación lo dejó: bien 1.085 · mal 200 · sin 597 (1.3.600, Regla de 50 de falta: «how much is a full beauty salon equipment set worth?» entra por el «worth» del precio de la calle — era sin, ahora bien de falta)", () => {
+    assert.deepEqual(total, { bien: 1085, mal: 200, sin: 597 });
   });
   it("meta verdadera: bien 433 · mal 71 · sin 242 de 746", () => {
     assert.deepEqual(suma(["meta"], "verdadera"), { bien: 449, mal: 64, sin: 233 });
   });
-  it("falta verdadera: bien 140 · mal 15 · sin 40 de 195", () => {
-    assert.deepEqual(porLado.get("falta · verdadera"), { bien: 140, mal: 14, sin: 41 });
+  it("falta verdadera: bien 141 · mal 14 · sin 40 de 195 (1.3.600: la frase del equipo de salón, sin→bien)", () => {
+    assert.deepEqual(porLado.get("falta · verdadera"), { bien: 141, mal: 14, sin: 40 });
   });
   it("las vecinas se conservan contra la foto de antes", () => {
     assert.deepEqual(porLado.get("ahorros · vecina"), { bien: 144, mal: 13, sin: 37 });

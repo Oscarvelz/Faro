@@ -11310,6 +11310,14 @@ function antiguedadAnswer(c: Ctx, folded: string): BankResult | null {
   const lentNamed = lentRows.some((r) => foldQ(r.name).split(/[^a-z0-9]+/).some((w) => w.length >= 3 && new RegExp(`(^|[^a-z0-9])${w}([^a-z0-9]|$)`).test(folded)))
     || /(me debe|me deben|le preste|preste a|owes me|owed to me)/.test(folded);
   const debtMarks = /(deud|debo|deben|prest|debt|owe|owed|loan)/.test(folded);
+  /* REGLA DE 50 DE FALTA (2026-12-04): la cesión del POD 3 («sin
+   * marca de deuda ni persona de ningún lado, la frase no es de
+   * esta familia») solo guardaba el camino sin préstamos fechados:
+   * con préstamos vivos, un «how old» desnudo sobre un sujeto del
+   * mundo («how old is the president?») caía en las cubetas de
+   * edad de MIS deudas. La edad desnuda sin marca de deuda y sin
+   * persona del libro se cede también con filas vivas. */
+  if (/(how old|que tan viej)/.test(folded) && !debtMarks && !lentNamed) return null;
   if (lentNamed && lentRows.length) {
     const named = lentRows.filter((r) => foldQ(r.name).split(/[^a-z0-9]+/).some((w) => w.length >= 3 && new RegExp(`(^|[^a-z0-9])${w}([^a-z0-9]|$)`).test(folded)));
     const use = named.length ? named : lentRows;
@@ -18293,7 +18301,14 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
    * guarda valores de bienes, de quien sean. El pasado propio
    * («¿cuánto me costó mi carro?») sigue siendo historia y veta
    * la boca. */
-  if (/(cuanto vale|en cuanto (podria|puedo|podrias|podrian) vender|en cuanto (se )?vend\w*|what'?s .* worth|how much is .* worth|what could (i|he|she|they) sell|how much would .{0,32}(sell for|get)|sell for|selling for|valor de|value of)/.test(folded)
+  /* REGLA DE 50 DE FALTA (2026-12-04): la boca inglesa del bien
+   * solo oía «what's … worth» y «how much is … worth»: «what is
+   * my car worth?» y «how much could I sell my car for?» callaban
+   * donde sus gemelas con «house» firmaban. Y el «worth» entra en
+   * los verbos del precio de la calle: «how much is gold worth
+   * today?» es el mismo dato ausente con un nombre que no es un
+   * bien de la lista. */
+  if (/(cuanto vale|en cuanto (podria|puedo|podrias|podrian) vender|en cuanto (se )?vend\w*|what'?s .* worth|what is .* worth|how much is .* worth|what could (i|he|she|they) sell|how much could (i|he|she|they) sell|how much would .{0,32}(sell for|get)|sell for|selling for|valor de|value of)/.test(folded)
     && /(casa|carro|auto|house|car|apartamento|terreno|solar|lote|land|lot|camioneta|truck|moto|motorcycle|bike|reloj|watch|finca|farm|telefono|phone|negocio|business)/.test(folded)
     && !pastOwn) {
     return {
@@ -18399,7 +18414,7 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
    * «what did I pay») es historia; «mi hora» es precio-tiempo; el
    * dólar a secas es la tasa del libro (frontera) — el de la
    * calle trae su marca (casas de cambio, trading, la calle). */
-  const marketForm = /(cuanto (cuesta|vale|cobra|cobran|pide|piden) |que precio (tiene|hay)|en cuanto (esta|estan|vende|venden|se vende|anda)|cual es el (precio|sueldo|salario|interes) de|que salario le ofrecen|cuanto deberia costar|deberia costar|how much should .* cost|what (does|do|is|are) .{0,44}(cost|charge|selling for|going for|sell for|asking|fetching|trading at)|how much (is|does|do|are) .{0,44}(cost|charge|sell|selling|going for|run|runs|fetching|asking)|.{0,36}(costs what|cuesta cuanto)|what is the (price|fare) of|price (of|per)|precio por|por libra|per pound)/.test(folded)
+  const marketForm = /(cuanto (cuesta|vale|cobra|cobran|pide|piden) |que precio (tiene|hay)|en cuanto (esta|estan|vende|venden|se vende|anda)|cual es el (precio|sueldo|salario|interes) de|que salario le ofrecen|cuanto deberia costar|deberia costar|how much should .* cost|what (does|do|is|are) .{0,44}(cost|charge|selling for|going for|sell for|asking|fetching|trading at)|how much (is|does|do|are) .{0,44}(cost|charge|sell|selling|going for|run|runs|fetching|asking|worth)|.{0,36}(costs what|cuesta cuanto)|what is the (price|fare) of|price (of|per)|precio por|por libra|per pound)/.test(folded)
     || (/(a como (esta|anda))/.test(folded) && !/(dolar|dollar)/.test(folded))
     || (/(el precio (de|del)|precio de|the price of)/.test(folded) && /(cuanto|cual|how much|what)/.test(folded))
     || (/(cuanto|en cuanto|what is|how much|cual es)/.test(folded) && /(alquiler|tuition|colegiatura|matricula|fare|pasaje a|membership|membresia|quintal|rent (for|of|in|at))/.test(folded))

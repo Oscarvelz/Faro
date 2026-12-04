@@ -48,6 +48,27 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.600",
+    date: "2026-12-04",
+    level: "grande",
+    title: {
+      es: "El dato que falta se nombra entero en inglés también",
+      en: "The missing datum is now named whole in English too",
+    },
+    points: {
+      es: [
+        "Preguntar cuánto vale un bien en inglés callaba en dos de sus formas plenas: «what is my car worth?» y «how much could I sell my car for?» no recibían la declaración que sus gemelas sí recibían — el libro no guarda valores de bienes, y ahora se dice en todas sus formas.",
+        "El precio del oro era el mismo dato ausente con otro nombre y callaba en inglés: «how much is gold worth today?» no entraba porque «worth» no era verbo del precio de la calle. Ya declara como su gemela española.",
+        "Una edad del mundo recibía las cubetas de edad de tus deudas: «how old is the president?» se contestaba con la antigüedad de tus préstamos. La cesión que ya guardaba esa puerta sin préstamos ahora la guarda también con préstamos vivos, y la pregunta calla.",
+      ],
+      en: [
+        "Asking what a thing is worth in English used to fall silent in two of its full forms: “what is my car worth?” and “how much could I sell my car for?” never got the declaration their twins received — the book doesn't hold values for things, and now it says so in every form.",
+        "The price of gold was the same missing datum under another name and fell silent in English: “how much is gold worth today?” never entered because “worth” wasn't a verb of the street-price form. It now declares like its Spanish twin.",
+        "An age from the world used to receive your debts' age buckets: “how old is the president?” was answered with the age of your loans. The cession that already guarded that door without loans now guards it with live loans too, and the question falls silent.",
+      ],
+    },
+  },
+  {
     version: "1.3.599",
     date: "2026-12-04",
     level: "grande",
