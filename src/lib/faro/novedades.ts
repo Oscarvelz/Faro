@@ -48,6 +48,29 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.596",
+    date: "2026-12-04",
+    level: "grande",
+    title: {
+      es: "El cargo suelto dice su origen",
+      en: "The single charge tells where it came from",
+    },
+    points: {
+      es: [
+        "El doble cobro se juzga con honestidad: «¿Me cobraron dos veces el Internet?» ya no dice «aparece una sola vez» de un cargo que aparece dos — dice que aparece una vez por mes, el 28 de agosto y el 28 de septiembre, y que eso es su ritmo, no un duplicado. El duplicado de verdad, el mismo cargo dos veces en el mismo mes, se dice «sí» con sus dos fechas.",
+        "La misma pregunta en inglés recibía la foto de repeticiones del mes y respondía por otro cargo cualquiera; ahora la juzga la familia del cargo en los dos idiomas, sobre el cargo que nombraste.",
+        "El origen se nombra cuando el libro lo guarda: «¿De dónde salió este cargo de $250?» dice que salió de tu Banco Azul, porque la línea lo trae anotado; y cuando no lo trae, como la Renta, lo declara en vez de inventarlo. La declaración genérica de que «el libro no guarda cuentas de origen» ya no tapa los cargos que sí la traen.",
+        "«¿Con qué tarjeta pagué el cargo del Súper?» ya no recibe un «sí, está pagado»: la pregunta por la fuente la contesta la familia del cargo, con la fuente a la vista.",
+      ],
+      en: [
+        "A double charge is now judged honestly: “Was I charged twice for Internet?” no longer says “it appears only once” about a charge that appears twice — it says it appears once a month, on August 28 and September 28, and that this is its rhythm, not a duplicate. A true duplicate, the same charge twice in the same month, gets a “yes” with both its dates.",
+        "The same question in English used to receive the month's repeat photo and answer about some other charge; now the charge's own family judges it in both languages, about the charge you named.",
+        "The source is named when the book keeps it: “Where did this $250 charge come from?” says it came from your Banco Azul, because the line carries it; and when it doesn't, like the Rent, it declares that instead of inventing one. The generic “the book doesn't record source accounts” declaration no longer covers charges that do carry one.",
+        "“What card did I pay the Súper charge with?” no longer receives a “yes, it's paid”: the source question is answered by the charge's family, with the source in view.",
+      ],
+    },
+  },
+  {
     version: "1.3.595",
     date: "2026-12-04",
     level: "grande",

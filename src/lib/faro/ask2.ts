@@ -11546,7 +11546,7 @@ function cargoAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
   const unrec = /(no (lo |la )?reconozco|no reconozco|no se que es|no se de que es|no recuerdo (este|ese|haber)|don't recogn|do not recogn|don't remember|unrecogn)/.test(folded);
   const twice = /(dos veces|twice|double[- ]?charg|cobraron dos|cobrado dos|charged twice)/.test(folded);
   const sourceAsk = /(con tarjeta|con que (pague|tarjeta|cuenta)|de mi cuenta salio|de que cuenta (salio|fue)|from which account|which (card|account) (was|did)|what card|fue con (tarjeta|efectivo))/.test(folded);
-  const originAsk = /(de donde (salio|es|vino)|where did (this|that|the) charge come from)/.test(folded);
+  const originAsk = /(de donde (salio|es|vino)|where did (this|that|the) charge come from|where (is|did) [^?]{0,30}charge (come )?from|where did [^?]{0,30} come from)/.test(folded);
   /* La forma inglesa «what is this/that charge» es de identidad
    * (su detForm): esta puerta solo toma el pasado («what was the
    * Amazon charge») y el artículo sin demostrativo — la onda
@@ -11613,13 +11613,50 @@ function cargoAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
       const k = `${seriesKey(h.l)}|${view(c, h.l)}`;
       byKey.set(k, [...(byKey.get(k) ?? []), h]);
     }
-    const dup = [...byKey.values()].filter((g) => g.length >= 2 && g.some((h) => h.mk === c.key));
-    if (dup.length) {
-      const g = dup[0];
+    /* REGLA DE 50 DE CARGO: el duplicado que la pregunta teme
+     * es el del MISMO MES — dos líneas iguales en meses
+     * distintos son el RITMO del cargo, no un doble cobro.
+     * La rama vieja exigía una línea en el mes en curso para
+     * el «sí» y su «no» decía «aparece una sola vez» de un
+     * cargo que aparecía dos (el Internet de agosto y
+     * septiembre): el no honesto nombra las veces y sus
+     * fechas, y separa el ritmo del duplicado. Y cuando la
+     * llave trae VARIOS grupos (la música de las series: la
+     * suscripción de $10 y el cargo de $12 de este mes), el
+     * juicio es sobre el grupo del mes en curso — el que la
+     * pregunta mira — no sobre el grupo mayor. */
+    const groupsAll = [...byKey.values()];
+    const groups = groupsAll.filter((g) => g.length >= 2);
+    const dupMonth = groups.find((g) => {
+      const months = g.map((h) => h.mk);
+      return new Set(months).size < months.length;
+    });
+    if (dupMonth) {
+      const g = dupMonth;
       const dates = g.map((h) => lineDate(h.l)).filter(Boolean).sort();
       return {
         kind: "answer", family: "cargo",
         verdict: L(c.lang, `Sí: ${describeHit(g[0])} Y aparece ${g.length} veces con el mismo monto${dates.length ? ` (el ${dates.map((d) => fmtFecha(c, d)).join(" y el ")})` : ""}. Repetido no quiere decir cobrado mal por fuerza: una suscripción y su cobro de este mes se parecen; si solo esperabas un cobro, el que sobra es el que hay que mirar.`, `Yes: ${describeHit(g[0])} And it appears ${g.length} times with the same amount${dates.length ? ` (on ${dates.map((d) => fmtFecha(c, d)).join(" and ")})` : ""}. Repeated doesn't automatically mean wrongly charged: a subscription and this month's charge look alike; if you expected only one charge, the extra one is the one to look at.`),
+        pieces: [], note: null, source: src, lines: g.length, actions: door,
+      };
+    }
+    const curGroup = groupsAll.filter((g) => g.some((h) => h.mk === c.key)).sort((a, b) => b.length - a.length)[0];
+    if (curGroup && curGroup.length >= 2) {
+      const g = curGroup;
+      const dates = g.map((h) => lineDate(h.l)).filter(Boolean).sort();
+      const cur = g.filter((h) => h.mk === c.key).sort((a, b) => (lineDate(b.l) || "").localeCompare(lineDate(a.l) || ""))[0];
+      return {
+        kind: "answer", family: "cargo",
+        verdict: L(c.lang, `No: ${describeHit(cur)} Este mes aparece una sola vez; en tu libro aparece ${g.length} veces, una por mes${dates.length ? ` (el ${dates.map((d) => fmtFecha(c, d)).join(" y el ")})` : ""}: es su ritmo, no un doble cobro.`, `No: ${describeHit(cur)} This month it appears only once; in your book it appears ${g.length} times, once a month${dates.length ? ` (on ${dates.map((d) => fmtFecha(c, d)).join(" and ")})` : ""}: that is its rhythm, not a double charge.`),
+        pieces: [], note: null, source: src, lines: g.length, actions: door,
+      };
+    }
+    if (!curGroup && groups.length) {
+      const g = groups[0];
+      const dates = g.map((h) => lineDate(h.l)).filter(Boolean).sort();
+      return {
+        kind: "answer", family: "cargo",
+        verdict: L(c.lang, `No: ${describeHit(g[0])} Aparece ${g.length} veces en tu libro, una por mes${dates.length ? ` (el ${dates.map((d) => fmtFecha(c, d)).join(" y el ")})` : ""}: es su ritmo, no un doble cobro en el mismo mes.`, `No: ${describeHit(g[0])} It appears ${g.length} times in your book, once a month${dates.length ? ` (on ${dates.map((d) => fmtFecha(c, d)).join(" and ")})` : ""}: that is its rhythm, not a double charge in the same month.`),
         pieces: [], note: null, source: src, lines: g.length, actions: door,
       };
     }
@@ -11637,8 +11674,11 @@ function cargoAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
     };
   }
   if (!hits.length) return notFound;
-  // LA FUENTE: ¿de qué cuenta o tarjeta salió?
-  if (sourceAsk) {
+  // LA FUENTE Y EL ORIGEN: ¿de qué cuenta o tarjeta salió, de
+  // dónde vino? Las dos preguntas leen el mismo dato de la
+  // línea: si la trae anotada se nombra; si no, se declara
+  // (el silencio asentado del registro).
+  if (sourceAsk || originAsk) {
     const h = hits[0];
     if (h.l.sourceId) {
       return {
@@ -13761,6 +13801,16 @@ function relatorAnswer(c: Ctx, folded: string): BankResult | null {
  * suscripciones tengo?»: el conteo y la cadencia de un filtro, desde
  * las fechas reales de sus líneas. */
 function frecuenciaAnswer(c: Ctx, folded: string): BankResult | null {
+  /* REGLA DE 50 DE CARGO: la pregunta por el DOBLE COBRO de
+   * un cargo («was I charged twice for Internet?», «¿me
+   * cobraron dos veces el Streaming?») no es un conteo de
+   * veces: es el juicio de cargo sobre ESE cargo, y esta
+   * foto del mes respondía por otro cargo cualquiera. Sin
+   * palabra de conteo a la vista, la forma del dos-veces
+   * con su verbo de cobro cede entera a cargo. */
+  if (/(charged twice|double[- ]?charg|cobraron dos|cobrado dos|me cobraron dos|dos veces)/.test(folded)
+    && /(carg|charge|cobr)/.test(folded)
+    && !/(cuantas veces|cuantos|how many times|how often)/.test(folded)) return null;
   /* REGLA DE 50 DE FRECUENCIA (2026-12-03): el conteo es del
    * dueño del libro — «¿cuántas veces fue mi hermano al
    * súper?» contaba MIS veces con su nombre puesto. El
@@ -19462,7 +19512,7 @@ function answerSingle(
   // misma verdad que el total declara de su cifra.
   {
     const srcShape = /(de que cuenta|con que cuenta|cual cuenta|que cuenta|desde (la|mi) cuenta|de donde (salio|va a salir|van a salir|deberia salir|deberian salir|sale\b|saco|sacar)|which (of (my|the) )?(savings )?accounts?|what account|where should|where (will|would) .{0,24}come from|where did .* come from|where (do|should|can) i take|where .* coming out of|(pagar|pague|pay|cubrir|cover) .{0,44}(desde|out of|from|de) (la |mi |the |my )?(cuenta|savings |bank )?account|(pagar|pague|pay|cubrir|cover) .{0,44}(desde|out of|from|de) (la |mi |the |my )?\S+ (o|or) (la |mi |the |my )?(cuenta|savings |bank )?account|(pagar|pague|cubrir) .{0,30}\bde\b.{0,20}\bcuenta\b)/.test(folded);
-    const cargoVeto = /(cargo|charge)/.test(folded) && /(salio|fue|vino|came from|was charged|was this|was that|es este|is this)/.test(folded);
+    const cargoVeto = /(cargo|charge)/.test(folded) && /(salio|fue|vino|came from|come from|was charged|was this|was that|es este|is this)/.test(folded);
     /* El ciudadano nombrado guarda su familia: «¿de qué cuenta
      * sale mi seguro de vida?» la responde el seguro desde su
      * pieza, que trae la cuenta escrita (OLA 64) — la pregunta por
@@ -19927,6 +19977,12 @@ function answerSingle(
      * que la familia lee. */
     && !/(que precio|what price|que cantidad|\b(en|in) (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b|mes pasado|ano pasado|last month|last year|semana pasada|last week)/.test(folded)))
     && !/(paid (by|with)|se paga con|pagado con|(con|by) (tarjeta|card|efectivo|cash|cheque|check)\b)/.test(folded)
+    /* REGLA DE 50 DE CARGO: la pregunta por la FUENTE con su
+     * «pagué» dentro («¿con qué tarjeta pagué el cargo del
+     * Súper?», «what card did I pay the charge with?») no
+     * pregunta si está pagado: pregunta de dónde salió, y
+     * esa puerta es la del cargo suelto — esta cede. */
+    && !/(con que (tarjeta|cuenta)|de que cuenta (salio|fue)|what card|which (card|account)|from which account)/.test(folded)
     /* REGLA DE 50 DE YA-PAGUÉ (2026-12-03): el marco de la
      * ÚLTIMA VEZ es de recencia, no del estado — «when was
      * the last time I paid…?» trae su «was … paid» de
@@ -19966,7 +20022,7 @@ function answerSingle(
   // pasado y con la palabra cargo — es del cargo suelto (4b9).
   if (/(de que cuenta|de donde saco|which account|where should i take)/.test(folded) && !/(mas|most)/.test(folded)
     && !/(hermano|hermana|esposo|esposa|hijo|hija|padre|madre|primo|prima|tio|tia|amigo|amiga|jefe|vecino|brother|sister|husband|wife|son|daughter|father|mother|cousin|uncle|aunt|friend|boss|neighbor)/.test(folded)
-    && !((/(cargo|charge)/.test(folded) && /(salio|fue|vino|came from|was charged|was this|was that)/.test(folded)))) return cuentaOrigenAnswer(c, raw, parseCtx, pin?.accountId);
+    && !((/(cargo|charge)/.test(folded) && /(salio|fue|vino|came from|come from|was charged|was this|was that)/.test(folded)))) return cuentaOrigenAnswer(c, raw, parseCtx, pin?.accountId);
   // 4b · CONTEO (ola 2): «¿cuántas X…?» cuenta un ciudadano del mapa;
   // su patrón (cuántas/cuántos + nombre) no pisa a ninguna otra familia.
   {
