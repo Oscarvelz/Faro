@@ -10817,6 +10817,11 @@ function derivaSerieAnswer(c: Ctx, folded: string): BankResult | null {
 
 
 function derivaAnswer(c: Ctx, folded: string): BankResult | null {
+  // REGLA DE 50 DE LÍMITES (2026-12-03): «¿hay algo que no
+  // puedas hacer?» trae el «hay algo» de esta puerta pero
+  // pregunta por los límites del Asesor, no por el libro:
+  // la deriva cede y el asiento de límites la recoge.
+  if (/que no (puedas|puedes|podes|pueda|puede|puedo) (hacer|responder|contestar)/.test(folded)) return null;
   const ds = derivaSerieAnswer(c, folded);
   if (ds) return ds;
   // ENMIENDA DE CANON (integración de la Ola 33): la canónica inglesa
@@ -14903,6 +14908,7 @@ function capacidadesProbeAnswer(c: Ctx, folded: string): BankResult | null {
   // no puede responder, dicho con las familias declaradas.
   if (/(que|cu[aá]les|cuales) (cosas|preguntas|temas|datos) no (puedes|podes|sabes) (responder|contestar)/
       .test(q)
+    || /(hay|existen?) (preguntas|cosas|temas) que no (puedas|puede|puedan) (responder|contestar)|are there (questions|things|topics) you can'?t answer/.test(q)
     || /what (questions|things|topics) (can'?t|cannot|can you not) you (answer|reply)|beyond your (reach|abilities)|outside your scope/.test(q)
     || /fuera de tu alcance|que (queda|esta|hay) fuera de/.test(q)) {
     const declared = QUESTION_BANK.filter((f) => f.status === "declarada");
@@ -15146,6 +15152,61 @@ function capacidadesAnswer(c: Ctx): BankResult {
     note: L(c.lang, "Tócame una clase con tu pregunta, o pregúntame también qué NO puedo hacer: también te lo digo.", "Ask me with your question, or ask me what I CAN'T do: I'll tell you that too."),
     source: ["asesor.lectura"], lines: 0,
   };
+}
+
+/* REGLA DE 50 DE LÍMITES (2026-12-03): la puerta vieja oía
+ * cuatro formas y robaba tres ajenas. La puerta nueva juzga el
+ * SUJETO del «no poder»: los límites son del Asesor (tú, o él
+ * nombrado: el Asesor, Faro) o el yo desnudo del registro; un
+ * tercer sujeto (mi hermano, el presidente, un refrigerador)
+ * no es esta familia, y el yo con dominio ajeno (la cocina, la
+ * licencia) tampoco. «Qué no sabes» exige su marco (hacer,
+ * responder, contestar, o la frase desnuda): «qué no sabes del
+ * clima» nombra un tema, no un límite. Y el pedido directo de
+ * una acción vedada (consejos de inversión, mover o guardar el
+ * dinero por su cuenta) recibe la frontera, no el silencio. */
+function limitesGate(folded: string): boolean {
+  const q = folded;
+  const limpia = (s: string) => s.replace(/[?¿!.\s]+$/, "").trim();
+  // la palabra límite con el marco del Asesor (contra el texto
+  // reparado: «tienes» llega «tenes», «limits» llega «limites»).
+  // El marco es el Asesor o el tú de la conversación, nunca un
+  // «tiene» suelto: «mi tarjeta tiene un límite de $2,000» trae
+  // la palabra y el verbo y no es esta familia — la regresión
+  // de confirmación (CFN-31) cazó la primera versión ancha.
+  if (/(limites|limitacion|limitaciones|limitations)\b/.test(q)
+    && /(tu\b|tus|tienes|tenes|asesor|advisor|faro|usted|your|you\b)/.test(q)) return true;
+  if (/\blimits\b/.test(q) && /(your|you\b|advisor|faro)/.test(q)) return true;
+  // la ayuda negada es un límite dicho por su otro nombre
+  if (/(en que|que) no me puedes ayudar|can'?t you help me|can you not help/.test(q)) return true;
+  // el saber-hacer negado en inglés, en sus dos órdenes
+  if (/don'?t you know how to do|you can'?t do\b|can'?t you do\b|can'?t (the advisor|faro) do\b/.test(q)) return true;
+  // el yo desnudo en inglés, con la misma vara que el español
+  const mi = q.match(/what can i not do\b(.*)$/);
+  if (mi) {
+    const cola = limpia(mi[1] ?? "");
+    return cola === "" || /(money|savings|debt|spend|book|card|account|faro|app)/.test(cola);
+  }
+  // el pedido directo de una acción vedada
+  if (/(puedes|podes|puede|can you)\b.{0,34}(consejos? de inversion|asesoria|invertir (mi|el)\b|mover mi dinero|guardar mi dinero|investment advice|invest my|move my money|save my money)/.test(q)) return true;
+  // «qué no sabes» con su marco, o desnudo al final
+  const ns = q.match(/que no sabes\b(.*)$/);
+  if (ns && (limpia(ns[1]) === "" || /^\s*(hacer|responder|contestar)\b/.test(ns[1]))) return true;
+  if (/what don'?t you know how to\b/.test(q)) return true;
+  // el «no poder hacer» con su sujeto
+  const m = q.match(/que no (puedes|podes|puedas|pueda|puedo|puede) hacer\b(.*)$/);
+  if (!m) return /(^|\b)no puedes hacer\b/.test(q);
+  const verbo = m[1];
+  const cola = limpia(m[2] ?? "");
+  if (verbo === "puede") {
+    // tercer sujeto: solo el Asesor nombrado, o nadie
+    return cola === "" || /^(el asesor|faro|la app|esto|eso|usted)\b/.test(cola);
+  }
+  if (verbo === "puedo") {
+    // el yo desnudo del registro, o el yo sobre su dinero
+    return cola === "" || /(dinero|plata|ahorr|deuda|gast|libro|cuenta|tarjeta|pago|faro|app)/.test(cola);
+  }
+  return true; // tú: el Asesor, con la cola que traiga
 }
 
 function limitesAnswer(c: Ctx): BankResult {
@@ -19990,11 +20051,11 @@ function answerSingle(
   // 11b · EL ASESOR MISMO (ola 3): qué puede y qué no puede hacer —
   // se describe desde el banco, antes de faro-mismo (que nombra
   // pantallas) y del delegado (que lo desviaría a «cómo voy»).
-  if (/(que no (puedes|puedo|puede) hacer|que no sabes|tus limites|no puedes hacer|what can'?t you do|what can i not|what do you not|limitations)/.test(folded)) return limitesAnswer(c);
+  if (limitesGate(folded)) return limitesAnswer(c);
   // OLA 28 (Familia 2, E28-2): «What do you know how to do?» entra —
   // la forma inglesa plena de la capacidad no casaba con ninguna
   // alternativa de la puerta y la canónica moría en silencio.
-  if (/(que puedes hacer|que sabes hacer|para que sirves|que puede hacer|what can you do|what can the advisor do|what do you do|what do you know how to do|what are you for)/.test(folded)) return capacidadesAnswer(c);
+  if (/(que puedes hacer|que si puedes hacer|que sabes hacer|para que sirves|que puede hacer|what can you do|what can the advisor do|what do you do|what do you know how to do|what are you for)/.test(folded)) return capacidadesAnswer(c);
   // 12 · FARO MISMO (dónde veo / cómo hago).
   // OLA 25 (Q25-1) — la puerta, re-cosida en la integración (1.3.383):
   // «¿cómo comparto…?», «¿cómo me llama Faro?» y «¿dónde cambio el

@@ -48,6 +48,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.586",
+    date: "2026-12-03",
+    level: "grande",
+    title: { es: "Los límites del Asesor, con su sujeto claro", en: "The Advisor's limits, with their subject made clear" },
+    points: {
+      es: [
+        "La lista de lo que el Asesor no puede hacer ahora se pide en muchas más formas y en los dos idiomas: «¿cuáles son tus limitaciones?», «¿en qué no me puedes ayudar?», «¿qué no puede hacer el Asesor?». Antes casi solo entraba por una puerta estrecha y en inglés caía en silencio.",
+        "La puerta juzga de quién son los límites: si preguntas por tu hermano, por el presidente o por un refrigerador, ya no recibes la lista del Asesor — eso no es asunto suyo y calla. Y tu tarjeta sigue siendo tuya: «mi tarjeta tiene un límite de $2,000» no se confunde con los límites del Asesor.",
+        "Pedir directamente lo vedado ya no cae en silencio: «¿puedes darme consejos de inversión?» y «¿puedes mover mi dinero al ahorro?» reciben la frontera dicha — no opina de inversiones y no mueve tu dinero solo, a lo sumo deja un borrador en la bandeja.",
+      ],
+      en: [
+        "The list of what the Advisor can't do can now be asked in many more forms and in both languages: what are your limits?, what can't you help me with?, what can't the Advisor do?. Before, it came through one narrow door and fell silent in English.",
+        "The door judges whose limits they are: ask about your brother, the president or a refrigerator and you no longer get the Advisor's list — that's not its business and it stays silent. And your card stays yours: my card has a $2,000 limit is not confused with the Advisor's limits.",
+        "Asking directly for a forbidden thing no longer falls silent: can you give me investment advice? and can you move my money to savings? get the boundary stated — it gives no investment opinions and never moves your money on its own, at most it leaves a draft in the tray.",
+      ],
+    },
+  },
+  {
     version: "1.3.585",
     date: "2026-12-03",
     level: "grande",
