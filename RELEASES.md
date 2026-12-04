@@ -5405,3 +5405,5 @@ Fuente 1544f9ae · cola main b9c3b48f.
 - El dictado largo producía 4 borradores rotos de 8 movimientos; ahora produce los 8: 6 gastos y 2 ingresos, cada tramo con su moneda y su concepto limpio. Batería del frente en textparse.test.ts: 26 de 26; suite completa: 4.820 de 4.820; regresión de familias: 2.100 de 2.100; cercas tras el build: 110 de 110.
 - La disciplina nueva: primero unir cada concepto con su monto en el texto entero, cortar después; vender es entrada; fuera los verbos del relato y los rellenos del concepto; el artículo «un» ya no se lee como el número uno.
 - La cuenta de control: una oración con verbo de dinero y sin monto nace como borrador sin monto, y la hoja de captura avisa en voz alta cuando una parte no se formó.
+## 1.3.609 (Dec 4, 2026) main 7e1a2aa, source 2379d380, tag rollback-pre-1.3.609
+- El acuse sin acción (idea de Oscar): src/lib/faro/acuse.ts. «ok», «dale», «gracias», «chale», «me lleva»… a solas: si el banco no contesta, no van al oído ni a órdenes; «Con gusto.» / «Aquí sigo…» y el hilo intacto. Muletillas del borde se recortan antes de oír. Sin revisión independiente.
