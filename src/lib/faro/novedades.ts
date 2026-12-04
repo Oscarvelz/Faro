@@ -48,6 +48,27 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.592",
+    date: "2026-12-04",
+    level: "grande",
+    title: {
+      es: "Dónde se ve cada cosa y cómo se hace, sin pantallas inventadas",
+      en: "Where each thing lives and how it's done, with no invented screens",
+    },
+    points: {
+      es: [
+        "Cuatro preguntas morían una pantalla antes de llegar al mapa que ya traía su respuesta: «¿Dónde puedo exportar?», «¿Dónde se activa la billetera por notificaciones?», «Where is the logbook?» y «Where does what I share from another app go?» ya reciben su pantalla, porque la puerta aprendió sus formas.",
+        "«¿Dónde veo el historial?» recibía los movimientos del mes, porque la palabra «historial» abría la puerta de la lista: la forma de dónde pura nombra la pantalla y ahora la recibe — la lista solo sale cuando pides la lista.",
+        "Tres tareas que Faro no tiene ya no reciben la pantalla de su objeto: «How do I pay my card?» no recibe la pantalla de las tarjetas (pagarla no es una tarea de Faro), «How do I apply for a loan in Faro?» no recibe la de los préstamos (Faro no presta: registra), y «¿Cómo cambio mi contraseña?» no recibe la Mesa de cambio por la palabra «cambio» — la contraseña vive en la capa de acceso.",
+      ],
+      en: [
+        "Four questions died one screen before reaching the map that already held their answer: “Where can I export?”, “Where do I turn on the notification wallet?”, “Where is the logbook?” and “Where does what I share from another app go?” now receive their screen, because the door learned their forms.",
+        "“Where do I see the history?” received the month's movements, because the word “history” opened the list's door: the pure where-form names the screen and now receives it — the list only comes out when you ask for the list.",
+        "Three tasks Faro doesn't have no longer receive their object's screen: “How do I pay my card?” doesn't receive the cards screen (paying it is not a task of Faro's), “How do I apply for a loan in Faro?” doesn't receive the loans screen (Faro doesn't lend: it records), and “How do I change my password?” doesn't receive the Exchange desk over the word “change” — the password lives in the access layer.",
+      ],
+    },
+  },
+  {
     version: "1.3.591",
     date: "2026-12-04",
     level: "grande",

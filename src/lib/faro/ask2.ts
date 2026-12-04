@@ -15607,6 +15607,20 @@ function casaHowTo72(c: Ctx, folded: string): BankResult | null {
 /* FARO MISMO — la respuesta sale del mapa, con su pantalla.          */
 /* ------------------------------------------------------------------ */
 function faroMismoAnswer(c: Ctx, folded: string): BankResult | null {
+  /* REGLA DE 50 DE FARO-MISMO (2026-12-04): LAS TAREAS QUE FARO
+   * NO TIENE no reciben pantalla. La puerta ancha («how do i»)
+   * dejaba puntuar el objeto y la persona recibía la pantalla
+   * del objeto por una tarea que la casa no hace: «how do I pay
+   * my card?» recibía la pantalla de las tarjetas (pagarla no es
+   * una tarea de Faro, lo dice el registro), «how do I apply
+   * for a loan in Faro?» la de los préstamos (Faro no presta) y
+   * «¿cómo cambio mi contraseña?» la Mesa de cambio (la palabra
+   * «cambio» puntuaba; la contraseña vive en la capa de acceso,
+   * no en el mapa). Las tres formas se nombran y la familia
+   * calla: un desvío es peor que el silencio. */
+  if (/(contrasena|password)/.test(folded)) return null;
+  if (/(como|how).{0,26}\b(pago|pagar|pay)\b.{0,30}(tarjeta|card|cuenta|account|factura|renta|bill|rent|prestamo|loan|deuda|debt)/.test(folded)) return null;
+  if (/(apply for|solicit\w*|pedir|pido|borrow).{0,26}(prestamo|loan)/.test(folded)) return null;
   // OLA 25 (Q25-1) — re-cosido en la integración del banco (1.3.383):
   // EL NOMBRE PROPIO GANA A LA MESA, a nivel de patrón — no de
   // puntaje. «¿Cómo cambio mi nombre?» casaba con cambio.mesa por la
@@ -20194,7 +20208,18 @@ function answerSingle(
    * comparar, y las puertas del hueco 1 la tomaban por historia
    * (la cuenta lo cobró: comparar mal subió de 20 a 33). */
   const cmpMark = /(comparad[oa] con|contra la (semana|quincena)|que la (semana|quincena) pasada|que el mes pasado|frente a la)/.test(folded);
-  if (!sumGate5.test(folded) && !cmpMark
+  /* REGLA DE 50 DE FARO-MISMO (2026-12-04): «¿dónde veo el
+   * historial?» nombra la PANTALLA, no pide la lista — la
+   * palabra suelta «historial» de esta puerta servía los
+   * movimientos del mes a quien preguntaba dónde vive la
+   * cara. La forma de dónde pura (sin contenido de lista: ni
+   * movimientos, ni gastos, ni período) se veta AQUÍ, en la
+   * puerta, para que el paso 12 la juzgue con el mapa; el
+   * veto dentro de la función sería terminal y la mataría. */
+  const whereHistorial = /(donde (veo|esta|puedo ver)|where (do i see|can i see|is the history))/.test(folded)
+    && /(historial|history)/.test(folded)
+    && !/(movimientos|gastos|pagos|cargos|entradas|movements|expenses|charges|payments|este mes|this month|pasado|pasada|last|hoy|ayer|today|yesterday)/.test(folded);
+  if (!sumGate5.test(folded) && !cmpMark && !whereHistorial
     && /(muestra|muestrame|ensena|ensename|dame (el|la|los|las|todo|toda) |lista|listado|historial|movimientos|log de|busca|buscame|que se movio|que (compre|anote|pague|gaste|entro|salio|pagos|cargos|entradas|gastos)\b|que pago (se|hubo|fueron|salieron|cayeron)\b|que cobro (hubo|se|fueron|salieron|cayeron)\b|que hubo\b|lo que anote|todo lo (que|de)|dime todo lo que|what (expenses|charges|payments|movements|purchases) (did|have) i)/.test(folded)
     && !(/\bultim/.test(folded) && !/(semana|mes|quincena|ano|hoy|ayer)/.test(folded) && !/(ultimos|ultimas) (gastos|pagos|cobros|movimientos|compras|cargos|\d)/.test(folded))
     && !/(pesaron|pesan|pesa\b|peso\b)/.test(folded)
@@ -20464,7 +20489,7 @@ function answerSingle(
   // Q27-C2): «Where are my saved questions?» entra — la puerta oía
   // «where do/can i» y la forma con «are my» moría una pantalla
   // antes del mapa, cuya entrada de la fila a la mano ya existía.
-  if (/(donde (veo|esta|encuentro|cambio|guardo|exporto)|como (hago|importo|cambio|veo|comparto|guardo|exporto)|como me (llama|llamo)|donde cae lo que comparto|questions at hand|preguntas a la mano|where (do|can) i|where (are|is) my|how do i)/.test(folded)) {
+  if (/(donde (veo|esta|encuentro|cambio|guardo|exporto|puedo|se)|como (hago|importo|cambio|veo|comparto|guardo|exporto)|como me (llama|llamo)|donde cae lo que comparto|questions at hand|preguntas a la mano|where (do|can) i|where (are|is) my|where is the|where does|how do i)/.test(folded)) {
     const r = faroMismoAnswer(c, folded);
     if (r) return r;
   }
