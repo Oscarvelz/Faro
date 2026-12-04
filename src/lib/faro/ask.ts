@@ -253,6 +253,37 @@ function reachAnswer(
     { label: L(lang, "Apartado del saldo", "Set aside from the balance"), minor: -p.pledgedMinor },
   ];
   if (q.tightest) {
+    /* REGLA DE 50 DE REACH: EL MÁS APRETADO CON MES NOMBRADO
+     * se lee DENTRO de ese mes («¿cuál es mi día más apretado
+     * en diciembre?»): si el mes cae fuera de la caminata, la
+     * respuesta es la declaración del horizonte, no el día de
+     * otro mes con acento seguro. */
+    if (q.month != null) {
+      const y = Number(today.slice(0, 4));
+      const curM = Number(today.slice(5, 7));
+      const yFor = q.month >= curM ? y : y + 1;
+      const prefix = `${yFor}-${String(q.month).padStart(2, "0")}`;
+      const scoped = p.days.filter((d) => d.day.startsWith(prefix));
+      if (!scoped.length) {
+        return {
+          kind: "answer", intent: "reach", register: q.register,
+          verdict: L(lang,
+            `Mi camino llega hasta ${dayName(lang, p.horizonEnd, today)}: ese día te quedan ${money(p.endFree)} libres. Más allá no camino todavía.`,
+            `My walk reaches ${dayName(lang, p.horizonEnd, today)}: that day you have ${money(p.endFree)} free. I don't walk further yet.`),
+          pieces: [...startPieces, { label: L(lang, `Libre ${dayName(lang, p.horizonEnd, today)}`, `Free on ${dayName(lang, p.horizonEnd, today)}`), minor: p.endFree }],
+          note: assumption, draft: null,
+        };
+      }
+      const t = scoped.reduce((a, d) => (d.free < a.free ? d : a), scoped[0]!);
+      return {
+        kind: "answer", intent: "reach", register: q.register,
+        verdict: L(lang,
+          `Tu día más apretado de ese mes es ${dayName(lang, t.day, today)}: te quedan ${money(t.free)} libres.`,
+          `Your tightest day that month is ${dayName(lang, t.day, today)}: you have ${money(t.free)} free.`),
+        pieces: [...startPieces, { label: L(lang, `Libre ${dayName(lang, t.day, today)}`, `Free on ${dayName(lang, t.day, today)}`), minor: t.free }],
+        note: assumption, draft: null,
+      };
+    }
     if (!p.tightest || !p.events.length) {
       return {
         kind: "answer", intent: "reach", register: q.register,
@@ -270,13 +301,104 @@ function reachAnswer(
       note: assumption, draft: null,
     };
   }
-  const target = q.day != null ? resolveAskedDay(today, q.day) : p.monthEnd;
+  /* REGLA DE 50 DE REACH: EL DÍA MÁS HOLGADO, el espejo del
+   * más apretado: el techo de la caminata (el primer día en
+   * que lo libre toca su máximo). Sin esta lectura, «¿cuál
+   * es mi día más flojo?» recibía el fin de mes a secas —
+   * otra pregunta con acento seguro. */
+  if (q.loosest) {
+    const peak = p.days.reduce((a, d) => (d.free > a.free ? d : a), p.days[0]!);
+    return {
+      kind: "answer", intent: "reach", register: q.register,
+      verdict: L(lang,
+        `Tu día más holgado es ${dayName(lang, peak.day, today)}: te quedan ${money(peak.free)} libres.`,
+        `Your easiest day is ${dayName(lang, peak.day, today)}: you have ${money(peak.free)} free.`),
+      pieces: [...startPieces, { label: L(lang, `Libre ${dayName(lang, peak.day, today)}`, `Free on ${dayName(lang, peak.day, today)}`), minor: peak.free }],
+      note: assumption, draft: null,
+    };
+  }
+  /* REGLA DE 50 DE REACH: LA CIFRA-META PELADA («¿llego a los
+   * $2,000?», «will I reach $2,000?») la juzga la caminata
+   * misma: el primer día en que lo libre toca la cifra, o el
+   * techo del camino si no se toca. La llegada con meta y
+   * ritmo ya cedió en la costura a la proyección, y la de
+   * propósito nombrado a la meta fuerte: lo que llega aquí es
+   * el alcance pelado contra el saldo. */
+  if (q.goalMinor != null && q.goalMinor > 0 && q.month == null && q.day == null && q.weekday == null) {
+    const goal = q.goalMinor;
+    const hit = p.days.find((d) => d.free >= goal);
+    const peak = p.days.reduce((a, d) => (d.free > a.free ? d : a), p.days[0]!);
+    return {
+      kind: "answer", intent: "reach", register: q.register,
+      verdict: hit
+        ? L(lang, `Llegas a los ${money(goal)}: ${dayName(lang, hit.day, today)} te quedan ${money(hit.free)} libres.`, `You reach ${money(goal)}: on ${dayName(lang, hit.day, today)} you have ${money(hit.free)} free.`)
+        : L(lang, `En este camino no llegas a los ${money(goal)}: lo más alto es ${money(peak.free)} libres, ${dayName(lang, peak.day, today)}.`, `On this walk you don't reach ${money(goal)}: the highest point is ${money(peak.free)} free, on ${dayName(lang, peak.day, today)}.`),
+      pieces: [...startPieces, { label: L(lang, hit ? `Libre ${dayName(lang, hit.day, today)}` : `Techo ${dayName(lang, peak.day, today)}`, hit ? `Free on ${dayName(lang, hit.day, today)}` : `Peak on ${dayName(lang, peak.day, today)}`), minor: hit ? hit.free : peak.free }],
+      note: assumption, draft: null,
+    };
+  }
+  /* REGLA DE 50 DE REACH: EL BLANCO CON NOMBRE — el mes
+   * nombrado se resuelve a su fecha (y si esa fecha ya pasó,
+   * se DICE y se lee el mismo día del mes que viene: la
+   * caminata es hacia adelante, no una foto del ayer, como
+   * manda el registro de la familia), el día de semana al
+   * próximo con ese nombre, y el día pelado que ya pasó en
+   * este mes se declara igual que el nombrado. */
+  let target: string;
+  let pastNote: string | null = null;
+  if (q.month != null && q.day == null) {
+    /* El mes nombrado sin día («¿llego a diciembre?», «¿llego
+     * a los $2,000 en diciembre?») lee el CIERRE de ese mes:
+     * el blanco es el mes entero, y si cae fuera de la
+     * caminata la rama del horizonte lo declara abajo. */
+    const y = Number(today.slice(0, 4));
+    const curM = Number(today.slice(5, 7));
+    const yFor = q.month >= curM ? y : y + 1;
+    const lastD = new Date(yFor, q.month, 0, 12).getDate();
+    target = `${yFor}-${String(q.month).padStart(2, "0")}-${String(lastD).padStart(2, "0")}`;
+  } else if (q.month != null && q.day != null) {
+    const y = Number(today.slice(0, 4));
+    const last = new Date(y, q.month, 0, 12).getDate();
+    const named = `${y}-${String(q.month).padStart(2, "0")}-${String(Math.min(q.day, last)).padStart(2, "0")}`;
+    if (named >= today) {
+      target = named;
+    } else if (q.month === Number(today.slice(5, 7))) {
+      /* El mes nombrado es ESTE mes y el día ya pasó: el
+       * próximo día con ese número es el del mes que viene,
+       * y se dice. */
+      target = resolveAskedDay(today, q.day);
+      pastNote = L(lang,
+        `El ${q.day} de ${["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"][q.month - 1]} ya pasó: la caminata es hacia adelante, y leo el próximo día ${q.day}.`,
+        `${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][q.month - 1]} ${q.day} has already passed: the walk goes forward, and I read the next day ${q.day}.`);
+    } else {
+      /* Un mes nombrado que ya pasó este año («¿llego al 20
+       * de septiembre?», «¿al 29 de febrero?») vuelve el año
+       * que viene: esa fecha cae fuera de la caminata y la
+       * rama del horizonte lo declara — no se lee el día
+       * pelado de otro mes como si fuera el nombrado. */
+      const lastN = new Date(y + 1, q.month, 0, 12).getDate();
+      target = `${y + 1}-${String(q.month).padStart(2, "0")}-${String(Math.min(q.day, lastN)).padStart(2, "0")}`;
+    }
+  } else if (q.weekday != null) {
+    const base = new Date(`${today}T12:00:00`);
+    let add = (q.weekday - base.getDay() + 7) % 7;
+    target = (() => { const d = new Date(base); d.setDate(d.getDate() + add); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
+  } else if (q.day != null) {
+    target = resolveAskedDay(today, q.day);
+    if (q.day < Number(today.slice(8, 10))) {
+      pastNote = L(lang,
+        `El día ${q.day} de este mes ya pasó: la caminata es hacia adelante, y leo el ${q.day} del mes que viene.`,
+        `Day ${q.day} of this month has already passed: the walk goes forward, and I read next month's day ${q.day}.`);
+    }
+  } else {
+    target = p.monthEnd;
+  }
   const targetName = dayName(lang, target, today);
   // La frase de destino en la voz de la respuesta: «al día 20», «al 3 de
   // diciembre», «a fin de mes» — nunca «a el».
   const MONTHS_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const targetPhrase = q.day == null
+  const targetPhrase = (q.day == null && q.weekday == null && q.month == null)
     ? L(lang, "a fin de mes", "to the end of the month")
     : target.slice(0, 7) === today.slice(0, 7)
       ? L(lang, `al día ${Number(target.slice(8, 10))}`, `to day ${Number(target.slice(8, 10))}`)
@@ -288,7 +410,7 @@ function reachAnswer(
         `Mi camino llega hasta ${dayName(lang, p.horizonEnd, today)}: ese día te quedan ${money(p.endFree)} libres. Más allá no camino todavía.`,
         `My walk reaches ${dayName(lang, p.horizonEnd, today)}: that day you have ${money(p.endFree)} free. I don't walk further yet.`),
       pieces: [...startPieces, { label: L(lang, `Libre ${dayName(lang, p.horizonEnd, today)}`, `Free on ${dayName(lang, p.horizonEnd, today)}`), minor: p.endFree }],
-      note: assumption, draft: null,
+      note: pastNote ? `${pastNote} ${assumption}` : assumption, draft: null,
     };
   }
   const at = freeAt(p, target);
@@ -313,7 +435,9 @@ function reachAnswer(
   return {
     kind: "answer", intent: "reach", register: q.register, verdict,
     pieces: [...startPieces, { label: L(lang, `Libre ${targetName}`, `Free on ${targetName}`), minor: free }],
-    note: p.tightestText && p.tightest && p.tightest.day !== target ? `${p.tightestText} ${assumption}` : assumption,
+    note: pastNote
+      ? `${pastNote} ${p.tightestText && p.tightest && p.tightest.day !== target ? `${p.tightestText} ` : ""}${assumption}`
+      : p.tightestText && p.tightest && p.tightest.day !== target ? `${p.tightestText} ${assumption}` : assumption,
     draft: null,
   };
 }

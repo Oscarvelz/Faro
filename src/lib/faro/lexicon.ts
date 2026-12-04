@@ -48,6 +48,19 @@ export type ParsedQuestion = {
   day: number | null;
   /** Solo para reach: true cuando pregunta por su día más apretado. */
   tightest: boolean;
+  /** Solo para reach (Regla de 50): el mes nombrado junto al día
+   * («15 de noviembre», «November 15»), 1–12; null si no se nombró. */
+  month?: number | null;
+  /** Solo para reach (Regla de 50): el día de semana nombrado
+   * («al viernes», «to Friday»), con la numeración de Date
+   * (0 = domingo); null si no se nombró. */
+  weekday?: number | null;
+  /** Solo para reach (Regla de 50): la cifra-meta pelada («¿llego
+   * a los $2,000?»), en la moneda de la vista; null si no hay. */
+  goalMinor?: number | null;
+  /** Solo para reach (Regla de 50): true cuando pregunta por su
+   * día más holgado, el espejo del más apretado. */
+  loosest?: boolean;
 };
 
 const FOLD_MAP: Record<string, string> = {
@@ -100,7 +113,13 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
       /llego al dia \d{1,2}/,
       /llegare al dia \d{1,2}/,
       /llego a fin de mes/,
-      /como llego/,
+      // REGLA DE 50 DE REACH: «¿cómo llego…?» a secas oía
+      // también el camino a pie («¿cómo llego a la casa de mi
+      // hermano?») y le contestaba el fin de mes: la forma del
+      // Camino es «cómo llego» CON su blanco de dinero (el fin
+      // de mes o un día), no el verbo solo.
+      /como llego a fin de mes/,
+      /como llego al dia/,
       /dia mas apretado/,
       /cual es mi dia/,
       /el dia que mas aprieta/,
@@ -117,6 +136,32 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
       /reach the end/,
       /tightest day/,
       /how do i get to the end of the month/,
+      // REGLA DE 50 DE REACH: las formas del blanco que la puerta
+      // no oía — la fecha con su mes nombrado en los dos idiomas
+      // («¿llego al 15 de noviembre?», «do I reach November
+      // 15?»), el día pelado («¿llego al 20?»), el pasado de la
+      // fecha nombrada («did I reach October 10?» — la caminata
+      // declara que ya pasó), el día de semana («¿llego al
+      // viernes?», «make it to Friday»), el peor día como el
+      // más apretado («¿cuál es mi peor día?», «worst day») y
+      // la cifra-meta pelada en español («¿llego a los
+      // $2,000?»; el inglés ya entra por «will i reach»).
+      /llego al (dia )?\d{1,2} de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)/,
+      /llego al (dia )?\d{1,2}\b/,
+      /(do i|will i|did i) reach (january|february|march|april|may|june|july|august|september|october|november|december) \d{1,2}/,
+      /did i reach/,
+      /llego al (lunes|martes|miercoles|jueves|viernes|sabado|domingo)/,
+      /(make it|reach) to (monday|tuesday|wednesday|thursday|friday|saturday|sunday)/,
+      /peor dia|worst day|hardest day/,
+      /dia mas (flojo|holgado)|loosest day|easiest day/,
+      /llego a (los|las) (\$|\d)/,
+      /llego a \$/,
+      /llego a navidad/,
+      /make it to christmas/,
+      /reach christmas/,
+      /llego a fin de ano/,
+      /llego a (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)/,
+      /(make it|reach) to (january|february|march|april|may|june|july|august|september|october|november|december)/,
     ],
   },
   {
@@ -283,6 +328,84 @@ export function parseQuestion(raw: string, ctx: ParseCtx): ParsedQuestion | null
     }
   }
   const dayMatch = intent === "reach" ? folded.match(/(?:dia|day) (\d{1,2})/) : null;
+  /* REGLA DE 50 DE REACH: el blanco completo de la caminata —
+   * el mes nombrado junto al día, el ordinal inglés («the
+   * 20th»), el día pelado tras «llego al», el día de semana y
+   * la cifra-meta pelada. Cada forma nombra su blanco sin
+   * tocar las demás: el día sigue siendo un número del mes y
+   * el mes y la semana viajan en sus propios campos. */
+  const MONTH_NUM_R: Record<string, number> = {
+    enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5, junio: 6, julio: 7, agosto: 8,
+    septiembre: 9, setiembre: 9, octubre: 10, noviembre: 11, diciembre: 12,
+    january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8,
+    september: 9, october: 10, november: 11, december: 12,
+  };
+  const WEEKDAY_NUM_R: Record<string, number> = {
+    domingo: 0, lunes: 1, martes: 2, miercoles: 3, jueves: 4, viernes: 5, sabado: 6,
+    sunday: 0, monday: 1, tuesday: 2, wednesday: 3, thursday: 4, friday: 5, saturday: 6,
+  };
+  let day: number | null = dayMatch ? Math.min(31, Math.max(1, Number(dayMatch[1]))) : null;
+  let month: number | null = null;
+  let weekday: number | null = null;
+  let goalMinor: number | null = null;
+  let loosest = false;
+  let tightFrame = false;
+  if (intent === "reach") {
+    const namedEs = folded.match(/(\d{1,2}) de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\b/);
+    const namedEn = folded.match(/\b(january|february|march|april|may|june|july|august|september|october|november|december) (\d{1,2})\b/);
+    if (namedEs) { day = Math.min(31, Math.max(1, Number(namedEs[1]))); month = MONTH_NUM_R[namedEs[2]] ?? null; }
+    else if (namedEn) { day = Math.min(31, Math.max(1, Number(namedEn[2]))); month = MONTH_NUM_R[namedEn[1]] ?? null; }
+    if (month === null) {
+      const bareMonth = folded.match(/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/);
+      if (bareMonth) month = MONTH_NUM_R[bareMonth[1]] ?? null;
+    }
+    if (day === null) {
+      const ord = folded.match(/\b(\d{1,2})(?:st|nd|rd|th)\b/);
+      if (ord) day = Math.min(31, Math.max(1, Number(ord[1])));
+    }
+    if (day === null) {
+      const bare = folded.match(/llego al (\d{1,2})\b/);
+      if (bare) day = Math.min(31, Math.max(1, Number(bare[1])));
+    }
+    const wd = folded.match(/\b(domingo|lunes|martes|miercoles|jueves|viernes|sabado|sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/);
+    if (wd && day === null) weekday = WEEKDAY_NUM_R[wd[1]] ?? null;
+    /* Navidad es un día nombrado con fecha propia (25 de
+     * diciembre): entra como mes y día para que la caminata
+     * declare su horizonte cuando queda fuera. */
+    if (day === null && /\b(navidad|christmas)\b/.test(folded)) { day = 25; month = 12; }
+    /* El fin de año es el 31 de diciembre con otro nombre:
+     * sin esta lectura, el inglés caía al fin de mes y el
+     * español a silencio, cuando el blanco es el mismo día
+     * fuera del horizonte y su respuesta es la declaración
+     * del horizonte. */
+    if (day === null && /(fin de ano|fin del ano|end of the year)/.test(folded)) { day = 31; month = 12; }
+    /* El día más holgado es el espejo del más apretado: la
+     * caminata lo trae como su techo y la pregunta lo nombra
+     * («¿cuál es mi día más flojo?», «loosest day»). */
+    if (/(dia mas (flojo|holgado)|loosest day|easiest day|dia mas tranquilo)/.test(folded)) loosest = true;
+    /* El marco superlativo del día («¿cuál es mi día más
+     * apreado?») es la pregunta por el día extremo aunque la
+     * letra del adjetivo caiga o se cambie en el camino: el
+     * único «mi día más» del Camino, fuera del más holgado,
+     * es el más apretado — la batería de mutaciones lo cerca. */
+    if (!loosest && /(cual es mi dia|which is my day|what'?s my day)/.test(folded) && /\b(mas|most)\b/.test(folded)) tightFrame = true;
+    if (/\$|\bdolares\b|\bdollars\b/.test(folded)) {
+      const d = parsePhrase(raw, ctx)[0];
+      if (d && d.amountMinor != null && d.amountMinor > 0) goalMinor = d.amountMinor;
+    }
+  }
+  /* REGLA DE 50 DE REACH: UNA LLEGADA SIN BLANCO NO ES EL
+   * CAMINO — «do I reach the moon?», «do I reach the goal?»
+   * casaban el verbo y el delegado contestaba el fin de mes
+   * por defecto: una pregunta distinta con acento seguro. El
+   * Camino exige su blanco (un día, un mes, una semana, una
+   * cifra, su día extremo) o su forma de fin de mes; sin
+   * ninguno de los dos, la frase no es de esta familia. */
+  if (intent === "reach" && day === null && month === null && weekday === null && goalMinor === null && !loosest && !tightFrame
+    && !/apretado|aprieta|tightest|peor dia|worst day|hardest day/.test(folded)
+    && !/(fin de mes|end of the month|end of the year|fin de ano)/.test(folded)) {
+    return null;
+  }
   return {
     intent,
     register: registerOf(folded),
@@ -290,8 +413,12 @@ export function parseQuestion(raw: string, ctx: ParseCtx): ParsedQuestion | null
     currency,
     concept,
     year: intent === "left" && /\bano\b|\byear\b/.test(folded),
-    day: dayMatch ? Math.min(31, Math.max(1, Number(dayMatch[1]))) : null,
-    tightest: intent === "reach" && /apretado|aprieta|tightest/.test(folded),
+    day,
+    month,
+    weekday,
+    goalMinor,
+    loosest,
+    tightest: intent === "reach" && (/apretado|aprieta|tightest|peor dia|worst day|hardest day/.test(folded) || tightFrame),
   };
 }
 

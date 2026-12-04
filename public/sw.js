@@ -108,19 +108,6 @@ self.addEventListener("fetch", (event) => {
     })());
     return;
   }
-  // On-device ear: ./oido/ holds only the public ORT runtime; the 236 MB model lives in Faro's PRIVATE Supabase bucket
-  // (signed links, cached by cliente.ts itself). Same-origin only. Never in precache.json; kept in its own cache "oido-1" (no "faro-" prefix: a release never throws it away).
-  if (url.origin === self.location.origin && url.pathname.includes("/oido/") && !url.pathname.endsWith("/manifest.json")) {
-    event.respondWith((async () => {
-      const cache = await caches.open("oido-1");
-      const hit = await cache.match(req, { ignoreSearch: true });
-      if (hit) return hit;
-      const res = await fetch(req);
-      if (res.ok && !/\.bin$/.test(url.pathname)) cache.put(req, res.clone());
-      return res;
-    })());
-    return;
-  }
   if (req.mode === "navigate") {
     event.respondWith((async () => {
       try {

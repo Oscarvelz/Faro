@@ -5802,7 +5802,7 @@ function futuroAnswer(c: Ctx, folded: string): BankResult | null {
   // pedida ($1,300 en el libro de la pasada). La familia cede
   // la forma de la falta: su casa juzga el monto.
   if (/(cuanto me falta|cuanto falta|how much (do i|is) (still|left)|how much more)/.test(folded)) return null;
-  if (/termino de pagar|libre de deudas|debt[- ]?free|cuando.*pagar.*deuda|salir de deudas|salgo de deudas|plan para salir|get out of debt|payoff plan|when will i (finish paying|pay off)|finish paying off|pay off all|paying off the|acabo de pagar|cuando (acabo|termino) de pagar|en cuanto tiempo (salgo|termino|acabo)|how long (until|till)|cuanto interes (pagar|voy a pagar)|how much interest will i pay/.test(folded)) {
+  if (/termino de pagar|libre de deudas|debt[- ]?free|cuando.*pagar.*deuda|salir de deudas|salgo de deudas|plan para salir|get out of debt|payoff plan|when will i (finish paying|pay off)|when do i finish paying|finish paying off|pay off all|paying off the|acabo de pagar|cuando (acabo|termino) de pagar|en cuanto tiempo (salgo|termino|acabo)|how long (until|till)|cuanto interes (pagar|voy a pagar)|how much interest will i pay/.test(folded)) {
     const plan = payoffPlan(c.state, c.today);
     if (!plan.chosen || !plan.debts.length) {
       return {
@@ -12518,7 +12518,15 @@ function factibilidadAnswer(c: Ctx, folded: string, raw: string): BankResult | n
   const yearSpan = /\b(ano|year)\b/.test(folded) && !/\b(mes|month)\b/.test(folded);
   const isDayPay = amounts.length === 1 && /(pagar|pago|pay)\b/.test(folded) && (!!dayM || /\bmanana\b/.test(folded) || /\btomorrow\b/.test(folded) || /fin de mes/.test(folded)) && !nextMonth;
   const isMonth = (!isDayPay && /(alcanza|alcanzo)/.test(folded) && /\bmes\b/.test(folded) && !/(pagar|pay)\b/.test(folded) && !nextMonth)
-    || (/(llego a fin de mes|make it (to|through)|last the month|reach the end of the month)/.test(folded) && !nextMonth);
+    || (/(llego a fin de mes|make it (to|through) the end|make it through the month|last the month|reach the end of the month)/.test(folded) && !nextMonth);
+  /* REGLA DE 50 DE REACH: la forma inglesa de esta voz era
+   * «make it (to|through)» a secas, y tragaba cualquier
+   * destino — «make it to my appointment», «make it to
+   * December», el día 20 de otra persona — caminándolos a
+   * fin de mes con acento seguro. La voz del mes nombra el
+   * mes; los demás destinos con fecha son del Camino, cuya
+   * costura vive arriba, y los que no son dinero no son de
+   * nadie en esta casa. */
   /* OLA 39 · EL DÍA DEL CERO Y EL CIERRE: tres voces del mismo
    * paseo que la caza del centro cazó en silencio — el signo del
    * cierre («¿voy a terminar el mes en negativo?»), el día del cero
@@ -19295,7 +19303,21 @@ function answerSingle(
     const reachGoalPace = amountsIn(rawR, c.display).length > 0
       && /(keep this up|keep it up|keep going|keep saving|at (this|my)( current)? (pace|rate)|current (pace|saving pace)|ritmo|si sigo|sigo asi|a este ritmo|al ritmo|my pace|this pace)/.test(folded)
       && !horizonOf(folded, c.today);
-    if (!reachGoalPace) {
+    /* REGLA DE 50 DE REACH: LA META DE GUARDADO CON HORIZONTE
+     * NOMBRADO TAMPOCO ES LA CAMINATA — «¿ahorrando llego a
+     * $260 en septiembre?» trae cifra-meta, mes nombrado y la
+     * palabra del guardado: su casa asentada es la meta
+     * fuerte y la proyección del guardado, que la cascada
+     * juzga más abajo. La costura la interceptaba desde que
+     * «llego a $» entró a las formas del Camino y la cerraba
+     * con la declaración del horizonte del SALDO — otra
+     * pregunta. Con guardado y horizonte a la vista, el
+     * Camino cede; la cifra pelada sin guardado ni mes (o
+     * con el mes como cierre del saldo) sigue siendo suya. */
+    const reachGoalHorizon = amountsIn(rawR, c.display).length > 0
+      && !!horizonOf(folded, c.today)
+      && /(ahorr|saving|guardad|apartad|set aside)/.test(folded);
+    if (!reachGoalPace && !reachGoalHorizon) {
       const base: AskResult = answerQuestion(state, key, lang, names, rawR, parseCtx, today, c.mode);
       if (base.kind === "answer") {
         return {

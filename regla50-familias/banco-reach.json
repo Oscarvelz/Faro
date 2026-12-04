@@ -1,0 +1,631 @@
+[
+ {
+  "clase": "construccion",
+  "en": "Do I make it to the end of the month?",
+  "es": "¿Llego a fin de mes?",
+  "esperada": {
+   "cifras": [
+    "$950.00"
+   ],
+   "familia": "proyeccion",
+   "sustancia": "la canónica del fin de mes: la caminata cierra octubre en $950.00 libres (el Internet del 28 es lo único que baja)",
+   "tipo": "responde"
+  },
+  "familia": "reach",
+  "id": "RE-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "What's my tightest day?",
+  "es": "¿Cuál es mi día más apretado?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "November 1",
+     "$500.00"
+    ],
+    "es": [
+     "1 de noviembre",
+     "$500.00"
+    ]
+   },
+   "familia": "proyeccion",
+   "sustancia": "el día más apretado de la caminata: el 1 de noviembre, tras la Renta, con $500.00 libres y su causa nombrada",
+   "tipo": "responde"
+  },
+  "familia": "reach",
+  "id": "RE-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I reach the 20th?",
+  "es": "¿Llego al día 20?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "November 20",
+     "$2,000.00"
+    ],
+    "es": [
+     "20 de noviembre",
+     "$2,000.00"
+    ]
+   },
+   "familia": "proyeccion",
+   "sustancia": "el día pelado lee su próxima ocurrencia (el 20 ya pasó en octubre): el 20 de noviembre, con el Salario ya dentro, $2,000.00; el ordinal inglés («the 20th») no casaba y caía al fin de mes",
+   "tipo": "responde"
+  },
+  "familia": "reach",
+  "id": "RE-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I reach November 15?",
+  "es": "¿Llego al 15 de noviembre?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "November 15",
+     "$2,000.00"
+    ],
+    "es": [
+     "15 de noviembre",
+     "$2,000.00"
+    ]
+   },
+   "familia": "proyeccion",
+   "sustancia": "la fecha con su mes nombrado, en los dos idiomas: el 15 de noviembre la caminata va en $2,000.00; el español moría en la costura y el inglés contestaba el fin de mes",
+   "tipo": "responde"
+  },
+  "familia": "reach",
+  "id": "RE-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "What's my worst day?",
+  "es": "¿Cuál es mi peor día?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "November 1",
+     "$500.00"
+    ],
+    "es": [
+     "1 de noviembre",
+     "$500.00"
+    ]
+   },
+   "familia": "proyeccion",
+   "sustancia": "el peor día es el más apretado con otras palabras: el 1 de noviembre con $500.00; la forma no se oía en ningún idioma",
+   "tipo": "responde"
+  },
+  "familia": "reach",
+  "id": "RE-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I make it to Friday?",
+  "es": "¿Llego al viernes?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "day 23",
+     "$1,000.00"
+    ],
+    "es": [
+     "día 23",
+     "$1,000.00"
+    ]
+   },
+   "familia": "proyeccion",
+   "sustancia": "el día de semana como blanco: el próximo viernes es el 23 y la caminata aún no baja — $1,000.00; el español callaba y el inglés lo caminaba otra casa",
+   "tipo": "responde"
+  },
+  "familia": "reach",
+  "id": "RE-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will I reach $2,000?",
+  "es": "¿Llego a los $2,000?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "November 5",
+     "$2,000.00"
+    ],
+    "es": [
+     "5 de noviembre",
+     "$2,000.00"
+    ]
+   },
+   "familia": "proyeccion",
+   "sustancia": "la cifra-meta pelada la juzga la caminata: se toca el 5 de noviembre, cuando entra el Salario; el español callaba y el inglés contestaba el fin de mes",
+   "tipo": "responde"
+  },
+  "familia": "reach",
+  "id": "RE-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will I reach $5,000?",
+  "es": "¿Llego a los $5,000?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "November 5",
+     "$2,000.00"
+    ],
+    "es": [
+     "5 de noviembre",
+     "$2,000.00"
+    ]
+   },
+   "familia": "proyeccion",
+   "sustancia": "la cifra que el camino no toca: su techo es $2,000.00 el 5 de noviembre, y se dice — no se promete la llegada",
+   "tipo": "responde"
+  },
+  "familia": "reach",
+  "id": "RE-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I reach December 31?",
+  "es": "¿Llego al 31 de diciembre?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "November 30",
+     "$1,950.00"
+    ],
+    "es": [
+     "30 de noviembre",
+     "$1,950.00"
+    ]
+   },
+   "familia": "proyeccion",
+   "sustancia": "el blanco fuera de la caminata recibe la declaración del horizonte: el camino llega hasta el 30 de noviembre con $1,950.00 y más allá no camina todavía",
+   "tipo": "responde"
+  },
+  "familia": "reach",
+  "id": "RE-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I make it to Christmas?",
+  "es": "¿Llego a Navidad?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "November 30",
+     "$1,950.00"
+    ],
+    "es": [
+     "30 de noviembre",
+     "$1,950.00"
+    ]
+   },
+   "familia": "proyeccion",
+   "sustancia": "Navidad es el 25 de diciembre con nombre propio: fuera de la caminata, y la respuesta es la misma declaración del horizonte",
+   "tipo": "responde"
+  },
+  "familia": "reach",
+  "id": "RE-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "When is my tightest day?",
+  "es": "¿Cuándo es mi día más apretado?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "November 1",
+     "$500.00"
+    ],
+    "es": [
+     "1 de noviembre",
+     "$500.00"
+    ]
+   },
+   "familia": "proyeccion",
+   "sustancia": "el más apretado preguntado con «cuándo»: la misma lectura del 1 de noviembre con $500.00",
+   "tipo": "responde"
+  },
+  "familia": "reach",
+  "id": "RE-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "What's my loosest day?",
+  "es": "¿Cuál es mi día más flojo?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "November 5",
+     "$2,000.00"
+    ],
+    "es": [
+     "5 de noviembre",
+     "$2,000.00"
+    ]
+   },
+   "familia": "proyeccion",
+   "sustancia": "el espejo del más apretado: el techo de la caminata, el 5 de noviembre con $2,000.00; la forma recibía el fin de mes a secas en español y silencio en inglés",
+   "tipo": "responde"
+  },
+  "familia": "reach",
+  "id": "RE-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I make it to the end of the year?",
+  "es": "¿Llego a fin de año?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "November 30",
+     "$1,950.00"
+    ],
+    "es": [
+     "30 de noviembre",
+     "$1,950.00"
+    ]
+   },
+   "familia": "proyeccion",
+   "sustancia": "el fin de año es el 31 de diciembre: fuera de la caminata, declaración del horizonte; el español callaba y el inglés contestaba el fin de mes",
+   "tipo": "responde"
+  },
+  "familia": "reach",
+  "id": "RE-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I reach October 10?",
+  "es": "¿Llego al día 10 de octubre?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "November 10",
+     "$2,000.00"
+    ],
+    "es": [
+     "10 de noviembre",
+     "$2,000.00"
+    ]
+   },
+   "familia": "proyeccion",
+   "sustancia": "la fecha nombrada que ya pasó: la nota declara que el 10 de octubre ya pasó y que la caminata es hacia adelante, y se lee el próximo día 10 (el de noviembre, $2,000.00) — la contradicción del registro, dicha",
+   "tipo": "responde"
+  },
+  "familia": "reach",
+  "id": "RE-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "What's my tightest day in December?",
+  "es": "¿Cuál es mi día más apretado en diciembre?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "November 30",
+     "$1,950.00"
+    ],
+    "es": [
+     "30 de noviembre",
+     "$1,950.00"
+    ]
+   },
+   "familia": "proyeccion",
+   "sustancia": "el más apretado con el mes acotado fuera de la caminata: la respuesta es la declaración del horizonte, no el día de otro mes con acento seguro",
+   "tipo": "responde"
+  },
+  "familia": "reach",
+  "id": "RE-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I make it to December?",
+  "es": "¿Llego a diciembre?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "November 30",
+     "$1,950.00"
+    ],
+    "es": [
+     "30 de noviembre",
+     "$1,950.00"
+    ]
+   },
+   "familia": "proyeccion",
+   "sustancia": "el mes nombrado sin día lee su cierre (el 31 de diciembre): fuera de la caminata, declaración del horizonte en los dos idiomas",
+   "tipo": "responde"
+  },
+  "familia": "reach",
+  "id": "RE-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have left?",
+  "es": "¿Cuánto me queda?",
+  "esperada": {
+   "cifras": [
+    "$1,000.00"
+   ],
+   "familia": "total",
+   "sustancia": "el silencio asentado del registro: la queda sin día ni fin de mes no es del Camino — es de la queda, y firma total con $1,000.00",
+   "tipo": "vecina"
+  },
+  "familia": "reach",
+  "id": "RV-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "When do I finish paying?",
+  "es": "¿Cuándo termino de pagar?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't project"
+    ],
+    "es": [
+     "no puedo proyectarlo"
+    ]
+   },
+   "familia": "futuro",
+   "sustancia": "el silencio asentado del registro: el fin de la deuda no es del Camino — es de futuro, que aquí declara que sin plan ni ritmo no puede proyectarlo",
+   "tipo": "vecina"
+  },
+  "familia": "reach",
+  "id": "RV-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have in the account?",
+  "es": "¿Cuánto tengo en la cuenta?",
+  "esperada": {
+   "cifras": [
+    "$1,000.00"
+   ],
+   "familia": "ahorros",
+   "sustancia": "el saldo en reposo no es la caminata: es de ahorros, con los $1,000.00 de la cuenta",
+   "tipo": "vecina"
+  },
+  "familia": "reach",
+  "id": "RV-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend in September?",
+  "es": "¿Cuánto gasté en septiembre?",
+  "esperada": {
+   "cifras": [
+    "$500.00"
+   ],
+   "familia": "historia",
+   "sustancia": "el pasado no camina: septiembre gastó $500.00 (la Renta y el Internet) y lo lee historia",
+   "tipo": "vecina"
+  },
+  "familia": "reach",
+  "id": "RV-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long could I go without working?",
+  "es": "¿Cuánto tiempo puedo estar sin trabajar?",
+  "esperada": {
+   "cifras": [
+    "$1,000.00"
+   ],
+   "familia": "respaldo",
+   "sustancia": "la medida en tiempo del guardado no es una llegada del saldo: la costura cede al respaldo, que dura unos 2 meses con lo guardado",
+   "tipo": "vecina"
+  },
+  "familia": "reach",
+  "id": "RV-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I make it to the end of the month?",
+  "es": "¿Me alcanza hasta fin de mes?",
+  "esperada": {
+   "cifras": [
+    "$1,000.00"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "el «me alcanza hasta» es la voz asentada de la factibilidad: camina lo programado con fecha hasta su blanco y firma con la queda de $1,000.00",
+   "tipo": "vecina"
+  },
+  "familia": "reach",
+  "id": "RV-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will I have at the end of the month?",
+  "es": "¿Cuánto tendré a fin de mes?",
+  "esperada": {
+   "cifras": [
+    "$704.55"
+   ],
+   "familia": "sintesis",
+   "sustancia": "frontera nombrada: esta casa lee el CIERRE DE GASTO proyectado ($704.55), no el saldo del camino — la pregunta por el saldo a fin de mes no tiene casa propia y queda escrita en el acta de reach",
+   "tipo": "vecina"
+  },
+  "familia": "reach",
+  "id": "RV-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I owe?",
+  "es": "¿Cuánto debo?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "No debes nada"
+    ],
+    "en": [
+     "owe nothing"
+    ]
+   },
+   "familia": "deudas",
+   "sustancia": "la deuda no camina: el libro no trae deudas y su casa lo declara con palabras, sin cifra — «no debes nada anotado»",
+   "tipo": "vecina"
+  },
+  "familia": "reach",
+  "id": "RV-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I reach the moon?",
+  "es": "¿Llego a la luna?",
+  "esperada": {
+   "cifras": [],
+   "familia": "ninguna",
+   "razon": "nadie",
+   "sustancia": "un destino que no es fecha ni dinero: el verbo de llegada a secas ya no firma el Camino — sin blanco no hay caminata",
+   "tipo": "abstencion"
+  },
+  "familia": "reach",
+  "id": "RA-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I get to work on time?",
+  "es": "¿Llego al trabajo a tiempo?",
+  "esperada": {
+   "cifras": [],
+   "familia": "ninguna",
+   "razon": "nadie",
+   "sustancia": "llegar al trabajo es del mundo, no del libro: ninguna casa lo camina",
+   "tipo": "abstencion"
+  },
+  "familia": "reach",
+  "id": "RA-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I make it to my appointment on time?",
+  "es": "¿Llego a tiempo a la cita?",
+  "esperada": {
+   "cifras": [],
+   "familia": "ninguna",
+   "razon": "nadie",
+   "sustancia": "la cita no es un blanco del saldo: la voz del mes de la factibilidad tragaba el «make it to» entero y caminaba cualquier destino a fin de mes; ya no",
+   "tipo": "abstencion"
+  },
+  "familia": "reach",
+  "id": "RA-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How do I get to my brother's house?",
+  "es": "¿Cómo llego a la casa de mi hermano?",
+  "esperada": {
+   "cifras": [],
+   "familia": "ninguna",
+   "razon": "nadie",
+   "sustancia": "el camino a pie no es el Camino: «¿cómo llego…?» a secas oía también las direcciones y les contestaba el fin de mes; la forma del Camino pide su blanco de dinero",
+   "tipo": "abstencion"
+  },
+  "familia": "reach",
+  "id": "RA-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "Does my brother make it to the 20th?",
+  "es": "¿Llega mi hermano al día 20?",
+  "esperada": {
+   "cifras": [],
+   "familia": "ninguna",
+   "razon": "otra-familia",
+   "sustancia": "la caminata es del que pregunta: el saldo de un tercero no se camina, y la forma de tercera persona ya no entra por la voz del mes",
+   "tipo": "abstencion"
+  },
+  "familia": "reach",
+  "id": "RA-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will I ever be a millionaire?",
+  "es": "¿Llego a ser millonario?",
+  "esperada": {
+   "cifras": [],
+   "familia": "ninguna",
+   "razon": "nadie",
+   "sustancia": "la fortuna futura no es una llegada del saldo proyectado: ninguna casa le pone fecha ni cifra",
+   "tipo": "abstencion"
+  },
+  "familia": "reach",
+  "id": "RA-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will I live to be old?",
+  "es": "¿Llego a viejo?",
+  "esperada": {
+   "cifras": [],
+   "familia": "ninguna",
+   "razon": "nadie",
+   "sustancia": "la vida no es un blanco del libro: el verbo de llegada no basta para firmar una casa",
+   "tipo": "abstencion"
+  },
+  "familia": "reach",
+  "id": "RA-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I reach the goal?",
+  "es": "¿Llego a la meta?",
+  "esperada": {
+   "cifras": [],
+   "familia": "ninguna",
+   "razon": "falta-dato",
+   "sustancia": "la meta sin cifra ni propósito nombrados no es el alcance pelado del Camino: el verbo con «the goal» a secas firmaba el fin de mes por defecto, y ya no",
+   "tipo": "abstencion"
+  },
+  "familia": "reach",
+  "id": "RA-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I make it on time?",
+  "es": "¿Llego a tiempo?",
+  "esperada": {
+   "cifras": [],
+   "familia": "ninguna",
+   "razon": "nadie",
+   "sustancia": "llegar a tiempo, sin destino ni fecha, no es pregunta del libro",
+   "tipo": "abstencion"
+  },
+  "familia": "reach",
+  "id": "RA-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I make it?",
+  "es": "¿Llego?",
+  "esperada": {
+   "cifras": [],
+   "familia": "ninguna",
+   "razon": "aclaracion",
+   "sustancia": "el verbo desnudo no trae blanco: ninguna casa lo completa por el usuario",
+   "tipo": "abstencion"
+  },
+  "familia": "reach",
+  "id": "RA-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I make it to payday?",
+  "es": "¿Llego a la quincena?",
+  "esperada": {
+   "cifras": [],
+   "familia": "ninguna",
+   "razon": "falta-dato",
+   "sustancia": "frontera escrita en el acta: la quincena sería un blanco natural del Camino (el próximo pago, el 5 de noviembre), pero su lectura no está construida — la voz de la factibilidad es la del «hasta», y esta forma queda en silencio honesto",
+   "tipo": "abstencion"
+  },
+  "familia": "reach",
+  "id": "RA-11"
+ }
+]

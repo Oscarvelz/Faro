@@ -48,6 +48,29 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.594",
+    date: "2026-12-04",
+    level: "grande",
+    title: {
+      es: "El Camino aprende a nombrar su día",
+      en: "The Path learns to name its day",
+    },
+    points: {
+      es: [
+        "La caminata de tu saldo ya oye su blanco en todas sus formas: «Do I reach the 20th?», «¿Llego al 15 de noviembre?», «¿Llego al viernes?» y «¿Llego a diciembre?» reciben el saldo de ESE día — el 20 de noviembre con $2,000.00 en el libro de la prueba — en vez de silencio o del fin de mes por defecto.",
+        "La fecha que ya pasó se dice: «¿Llego al día 10 de octubre?» declara que ese día ya pasó, que la caminata es hacia adelante, y lee el próximo día 10 — antes sustituía el mes en silencio, y «¿Llego al 29 de febrero?» recibía el 29 de octubre.",
+        "La cifra pelada la juzga la caminata misma: «¿Llego a los $2,000?» dice el día en que tu saldo la toca (el 5 de noviembre, cuando entra el salario) y «¿Llego a los $5,000?» dice su techo sin prometer la llegada. Y nació el espejo del día más apretado: «¿Cuál es mi día más flojo?» nombra tu día más holgado.",
+        "El verbo de llegada a secas ya no firma nada: «Do I reach the moon?», «¿Cómo llego a la casa de mi hermano?» y «Do I make it to my appointment?» recibían el fin de mes o la caminata de otra casa — una llegada sin blanco de dinero no es pregunta del libro, y ahora calla.",
+      ],
+      en: [
+        "Your balance walk now hears its target in all its forms: “Do I reach the 20th?”, “Do I reach November 15?”, “Do I make it to Friday?” and “Do I make it to December?” receive that day's balance — November 20 with $2,000.00 in the test book — instead of silence or the end of the month by default.",
+        "A date that already passed is now said out loud: “Did I reach October 10?” declares that the day has passed, that the walk goes forward, and reads the next day 10 — before, it silently swapped the month, and “Do I reach February 29?” received October 29.",
+        "A bare figure is judged by the walk itself: “Will I reach $2,000?” names the day your balance touches it (November 5, when the salary lands) and “Will I reach $5,000?” names its ceiling without promising the arrival. And the tightest day's mirror was born: “What's my loosest day?” names your easiest day.",
+        "The bare verb of reaching no longer signs anything: “Do I reach the moon?”, “How do I get to my brother's house?” and “Do I make it to my appointment?” received the end of the month or another family's walk — a reaching with no money target is not a question for the book, and now it stays silent.",
+      ],
+    },
+  },
+  {
     version: "1.3.593",
     date: "2026-12-04",
     level: "grande",
