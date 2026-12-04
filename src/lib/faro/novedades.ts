@@ -48,6 +48,27 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.599",
+    date: "2026-12-04",
+    level: "grande",
+    title: {
+      es: "El «¿por qué?» despliega su cuenta en tus dos idiomas",
+      en: "The “why?” unfolds its math in both your languages",
+    },
+    points: {
+      es: [
+        "Preguntar «¿por qué?» por una cifra ya se oye entero en inglés: «Why?» a secas callaba donde «¿Por qué?» desplegaba la cuenta anterior pieza por pieza. La puerta desnuda queda bilingüe.",
+        "Dos maneras naturales de pedir la procedencia no entraban en ningún idioma: «¿de dónde sacaste eso?» y «¿cómo lo sabes?» — y sus gemelas en inglés — callaban enteras. Ya despliegan la misma cuenta: la pregunta que la produjo y las líneas que la forman.",
+        "Una forma inglesa moría por la reparación de faltas de la propia puerta: «calculate» se reparaba a «calculaste» y «how did you calculate that?» jamás casaba. La puerta oye también la forma reparada.",
+      ],
+      en: [
+        "Asking “why?” about a figure is now heard whole in English: a bare “Why?” used to fall silent where “¿Por qué?” unfolded the previous answer piece by piece. The bare door is now bilingual.",
+        "Two natural ways of asking for provenance entered in neither language: “where did you get that?” and “how do you know that?” — and their Spanish twins — used to fall wholly silent. They now unfold the same account: the question that produced it and the lines that form it.",
+        "One English form died by the door's own typo repair: “calculate” was repaired into “calculaste” and “how did you calculate that?” never matched. The door now also hears the repaired form.",
+      ],
+    },
+  },
+  {
     version: "1.3.598",
     date: "2026-12-04",
     level: "grande",

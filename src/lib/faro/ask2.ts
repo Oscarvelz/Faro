@@ -18928,8 +18928,14 @@ function answerBankQuestionInner(
      * y su casa es cuenta-origen. La marca es el dinero nombrado —
      * el «¿de dónde sale ese número?» a secas sigue entrando aquí. */
     const moneySource = /(de donde (sale|salio|viene))/.test(rawGate) && /(dinero|plata|money)/.test(rawGate);
-    if (!chargeShape68 && !capProbe && !moneySource && (/^(y )?(por que|porque)$/.test(bare)
-      || /(por que (dices|dijiste|dice|sale|es|seria)|de donde (sale|salio|viene)|como (calculaste|lo calculaste|hiciste esa cuenta|se calcula)|why (do you say|did you say|is (it|that))|where does (that|the|this) (number|figure|total|amount) come from|how did you (get|calculate|figure|work out))/.test(rawGate)
+    /* REGLA DE 50 DE PORQUE (2026-12-04): la puerta desnuda
+     * solo existía en español — «Why?» a secas callaba donde
+     * «¿Por qué?» desplegaba — y dos anáforas naturales no
+     * entraban en ningún idioma: «¿de dónde sacaste eso?» y
+     * «¿cómo lo sabes?» (y sus gemelas inglesas). La puerta
+     * las oye con los mismos tres vetos de siempre. */
+    if (!chargeShape68 && !capProbe && !moneySource && (/^(y )?(por que|porque|why|and why)$/.test(bare)
+      || /(por que (dices|dijiste|dice|sale|es|seria)|de donde (sale|salio|viene|sacaste)|como (calculaste|lo calculaste|hiciste esa cuenta|se calcula|lo sabes|sabes eso)|why (do you say|did you say|is (it|that))|where does (that|the|this) (number|figure|total|amount) come from|where did you get (that|it)|how do you know( that| it)?|how did you (get|calculate|calculaste|figure|work out))/.test(rawGate)
       // OLA 27: con grafo vivo, un «¿por qué…?» corto y con blanco
       // («¿por qué el ritmo?», «¿por qué $75?») interroga al grafo.
       || (convo?.graph?.length && /(por que|porque|why)/.test(rawGate) && bare.split(/\s+/).length <= 7))) {
