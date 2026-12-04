@@ -48,6 +48,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.608",
+    date: "2026-12-04",
+    level: "grande",
+    title: {
+      es: "Dos preguntas ya caen en su familia: el crédito disponible y el porcentaje con condición",
+      en: "Two questions now land in their family: available credit and the conditional percentage",
+    },
+    points: {
+      es: [
+        "«¿Cuál es el total de mi crédito disponible?» ya no recibe la suma de tu dinero: recibe tu crédito disponible de verdad — el límite de cada tarjeta menos lo usado, por tarjeta y en total.",
+        "«Si ahorro el 10% de mi salario, ¿cuánto sería eso?» ya no recibe tu tasa de ahorro real: recibe la cuenta — el 10% de tu ingreso típico, en su línea principal.",
+      ],
+      en: [
+        "“What is my total available credit?” no longer receives the sum of your money: it receives your real available credit — each card's limit minus what's used, per card and in total.",
+        "“If I save 10% of my salary, how much would that be?” no longer receives your real savings rate: it receives the math — 10% of your typical income, in its main line.",
+      ],
+    },
+  },
+  {
     version: "1.3.607",
     date: "2026-12-04",
     level: "grande",

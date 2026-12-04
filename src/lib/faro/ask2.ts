@@ -7007,6 +7007,42 @@ function periodsBetween(today: string, horizon: string, cad: "weekly" | "biweekl
 }
 
 function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): BankResult | null {
+  /* ESCUDRIÑIO · FRENTE B (2026-12-04): el porcentaje de un dato
+   * del libro bajo condición — «si ahorro el 10% de mi salario,
+   * ¿cuánto sería eso?» — es una CUENTA, no la tasa real del mes:
+   * el porcentaje se aplica al ingreso que el libro conoce (el
+   * típico) y la respuesta es la cuenta en su línea principal.
+   * Sin ingreso anotado, se declara el dato que falta. La guarda
+   * gemela vive en la puerta de la tasa, que cede esta forma. */
+  const pctDatum = folded.match(/(\d+(?:[.,]\d+)?)\s*(?:%|por ciento|percent)\s*(?:de|of)\s+(?:mi\s+|my\s+|el\s+|la\s+|the\s+)?(salario|sueldo|ingreso|salary|income|paycheck)/);
+  if (pctDatum && /\b(si|if)\b/.test(folded) && !/(tasa|rate)/.test(folded)) {
+    const p = Number(pctDatum[1].replace(",", "."));
+    if (p > 0 && p < 100) {
+      const ic = ingresoConcepto(c, folded);
+      const base = ic ? (ic.typical > 0 ? ic.typical : ic.thisMonth) : 0;
+      if (!ic || base <= 0) {
+        return {
+          kind: "answer", family: "hipotetico",
+          verdict: L(c.lang, `Para esa cuenta me falta tu ingreso: tu libro no trae un ingreso anotado contra el que aplicar el ${p}%. En cuanto entre tu salario, la cuenta sale en el acto.`, `For that math I'm missing your income: your book carries no recorded income to apply the ${p}% to. As soon as your salary comes in, the math comes out on the spot.`),
+          pieces: [], note: null, source: ["historial.stream"], lines: 0,
+        };
+      }
+      const result = Math.round(base * p / 100);
+      const verb = /(ahorr|save)/.test(folded) ? L(c.lang, "ahorraras", "saved")
+        : /(apart|set aside)/.test(folded) ? L(c.lang, "apartaras", "set aside")
+        : /(gast|spend)/.test(folded) ? L(c.lang, "gastaras", "spent")
+          : L(c.lang, "aplicaras", "applied");
+      return {
+        kind: "answer", family: "hipotetico",
+        verdict: L(c.lang, `Si ${verb} el ${p}% de tu salario, serían ${c.money(result)}: tu ingreso típico es ${c.money(base)} y el ${p}% de eso es ${c.money(result)}.`, `If you ${verb} ${p}% of your salary, that would be ${c.money(result)}: your typical income is ${c.money(base)} and ${p}% of that is ${c.money(result)}.`),
+        pieces: [
+          { label: L(c.lang, "Tu ingreso típico", "Your typical income"), minor: base },
+          { label: L(c.lang, `El ${p}%`, `The ${p}%`), minor: result },
+        ],
+        note: null, source: ["historial.stream"], lines: 0,
+      };
+    }
+  }
   /* EL HUECO 3 DE COBERTURA: la firma del reparto con su lista
    * («¿a cuánto quedamos del regalo de 200 si somos Noelia,
    * Kevin, Mía y yo?») no es una premisa: el «si somos» abría
@@ -12925,6 +12961,57 @@ function factibilidadAnswer(c: Ctx, folded: string, raw: string): BankResult | n
  * el dinero que el LIBRO conoce — no cuenta efectivo fuera del
  * libro ni bienes, y NO resta lo que debes (eso es el patrimonio,
  * la pregunta de la familia falta). */
+/* ESCUDRIÑIO · FRENTE B (2026-12-04): EL CRÉDITO DISPONIBLE.
+ * Es límite menos usado, por tarjeta y en total. La palabra
+ * «total» arrastraba la pregunta a la suma del dinero («¿cuál es
+ * el total de mi crédito disponible?» recibía la suma de las tres
+ * bolsas) y «disponible» no pesaba: la puerta es la frase de
+ * crédito disponible, con o sin «total», y su asiento va ANTES
+ * del total. Sin límite anotado en una tarjeta, su disponible no
+ * se inventa: se declara. */
+function creditoDisponibleAnswer(c: Ctx, folded: string): BankResult | null {
+  if (!/(credito disponible|available credit|credit available|disponible en (la|mi) tarjeta|available on (the|my) card|cuanto me queda de credito|cuanto credito me queda|cuanto credito disponible|credito me queda|how much credit do i have left|how much available credit)/.test(folded)) return null;
+  const cards = storedCards(c.state).filter((x) => !x.archived);
+  if (!cards.length) {
+    return {
+      kind: "answer", family: "deudas",
+      verdict: L(c.lang, "Tu libro no trae ninguna tarjeta anotada: sin tarjeta no hay crédito disponible que contar. Cuando anotes una con su límite, su disponible sale de ahí.", "Your book carries no recorded card: with no card there is no available credit to count. Once you record one with its limit, its available credit comes from there."),
+      pieces: [], note: null, source: ["cobros.tarjetas"], lines: 0,
+    };
+  }
+  const parts: string[] = [];
+  const pieces: { label: string; minor: number }[] = [];
+  let totalAvail: number | null = null;
+  let totalCur: Currency | null = null;
+  let mixed = false;
+  for (const card of cards) {
+    const f = cardFigures(c.state, card, c.today);
+    const fm = (n: number) => formatMoney(n, card.currency, c.lang);
+    if (f.limit != null && f.avail != null) {
+      parts.push(L(c.lang, `en «${card.name}» te quedan ${fm(f.avail)} de crédito disponible (límite ${fm(f.limit)}, usado ${fm(f.balance)})`, `on "${card.name}" you have ${fm(f.avail)} of available credit (limit ${fm(f.limit)}, used ${fm(f.balance)})`));
+      pieces.push({ label: L(c.lang, `Disponible en «${card.name}»`, `Available on "${card.name}"`), minor: f.avail });
+      if (totalCur === null) { totalCur = card.currency; totalAvail = f.avail; }
+      else if (totalCur === card.currency) totalAvail = (totalAvail ?? 0) + f.avail;
+      else mixed = true;
+    } else {
+      parts.push(L(c.lang, `de «${card.name}» no te puedo decir el disponible: tu libro no guarda su límite`, `for "${card.name}" I can't tell you the available credit: your book doesn't hold its limit`));
+    }
+  }
+  const head = cards.length > 1 && totalAvail != null && !mixed
+    ? L(c.lang, `Tu crédito disponible en total es ${formatMoney(totalAvail, totalCur ?? c.display, c.lang)}: `, `Your total available credit is ${formatMoney(totalAvail, totalCur ?? c.display, c.lang)}: `)
+    : "";
+  const body = parts.length === 1 && !head
+    ? parts[0].charAt(0).toUpperCase() + parts[0].slice(1) + "."
+    : L(c.lang, `Tu crédito disponible: ${parts.join("; ")}.`, `Your available credit: ${parts.join("; ")}.`);
+  return {
+    kind: "answer", family: "deudas",
+    verdict: head + body,
+    pieces,
+    note: L(c.lang, "El disponible es el límite menos lo usado, tarjeta por tarjeta: no es dinero que tengas, es crédito que aún no usas.", "Available credit is the limit minus what's used, card by card: it isn't money you have, it's credit you haven't used yet."),
+    source: ["cobros.tarjetas"], lines: 0,
+  };
+}
+
 function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
   // OLA 66 · EL DINERO CON SU NOMBRE DE TODOS LOS DÍAS (palabra
   // traída por Oscar, 2026-11-24: «preguntarle tengo billete — para
@@ -13440,6 +13527,14 @@ function tasaAhorroAnswer(c: Ctx, folded: string): BankResult | null {
    * promedio?») tampoco, y sigue en promedio; la pregunta de
    * poder («¿puedo apartar...?») cede entera a factibilidad. */
   if (/\b(puedo|podria|can i|can we)\b/.test(folded)) return null;
+  /* ESCUDRIÑIO · FRENTE B (2026-12-04): la guarda del hipotético
+   * va ANTES que la tasa — «si ahorro el 10% de mi salario,
+   * ¿cuánto sería eso?» recibía la tasa real del mes y nunca la
+   * cuenta pedida. La forma es condición (si…) + un porcentaje +
+   * un dato del libro (el salario, el ingreso): eso lo contesta
+   * el hipotético con la cuenta. La pregunta que nombra la tasa
+   * no se mueve de su casa. */
+  if (/\b(si|if)\b/.test(folded) && /(\d+(?:[.,]\d+)?)\s*(%|por ciento|percent)/.test(folded) && /(salario|sueldo|ingreso|salary|income|paycheck)/.test(folded) && !/(tasa|rate)/.test(folded)) return null;
   /* REGLA DE 50 DE TASA (2026-12-04): la tasa es de la
    * persona que pregunta y de su libro — la de un tercero
    * («la tasa de ahorro de mi hermano», «la que tiene la
@@ -19641,6 +19736,15 @@ function answerSingle(
   {
     const cv = costoVidaAnswer(c, folded);
     if (cv) return cv;
+  }
+
+  // 0a2z · ESCUDRIÑIO · FRENTE B: EL CRÉDITO DISPONIBLE, antes
+  // del total — su frase trae «total» a menudo y la suma del
+  // dinero se la quedaba («¿cuál es el total de mi crédito
+  // disponible?» recibía las tres bolsas).
+  {
+    const cd = creditoDisponibleAnswer(c, folded);
+    if (cd) return cd;
   }
 
   // 0a3 · OLA 46 (F1) · EL TOTAL DE TODO: «¿cuánto dinero tengo en
