@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.620",
+    date: "2026-12-05",
+    level: "menor",
+    title: {
+      es: "La tasa estimada ya se nombra estimada",
+      en: "The estimated rate is now named as an estimate",
+    },
+    points: {
+      es: [
+        "Cuando una tarjeta no trae su tasa anotada, el Asesor corría sus cuentas con una tasa supuesta y la servía como si fuera la de tu tarjeta; ahora cada cifra que sale de esa suposición viene marcada como estimada, y «la tasa más cara» se lee solo entre las tasas que tu libro sí trae.",
+      ],
+      en: [
+        "When a card carried no recorded rate, the Advisor ran its math on an assumed rate and served it as if it were your card's own; now every figure that comes from that assumption is marked as an estimate, and “the most expensive rate” is read only among the rates your book actually carries.",
+      ],
+    },
+  },
+  {
     version: "1.3.619",
     date: "2026-12-05",
     level: "menor",
