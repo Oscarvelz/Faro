@@ -337,6 +337,13 @@ const PUERTAS = new Set(["commit", "commitGuarded", "commitAnnounced", "commitFi
 // las puertas, por la puerta que ejecuta: aterrizaje.
 type ClasePuerta = "guardada" | "anunciada" | "final" | "aterrizaje";
 const CENSO19: Record<string, [ClasePuerta, number]> = {
+  // 1.3.632 (la cosecha, la Papelera espejo): el pliegue de Ajustes
+  // purga lo vencido al abrir (aterrizaje automático de la casa),
+  // restaura la línea a su mes y borra para siempre tras la
+  // confirmación de la casa — las tres por la puerta ordinaria.
+  "components/faro/papelera-fold.tsx|commit|purgeTrash|purgeTrash": ["aterrizaje", 1],
+  "components/faro/papelera-fold.tsx|commit|restoreTrashed|restoreTrashed+withoutTrashEntry": ["aterrizaje", 1],
+  "components/faro/papelera-fold.tsx|commit|withoutTrashEntry|withoutTrashEntry": ["aterrizaje", 1],
   // 1.3.367 (la Bitácora): cerrar la serie anota que la edición fue
   // vista — el aterrizaje de la propia lectura; nada que confirmar.
   "components/faro/bitacora.tsx|commit|markEditionSeen|markEditionSeen": ["aterrizaje", 1],
@@ -392,7 +399,7 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   "components/faro/fit-pick.tsx|commit|inline|—": ["aterrizaje", 3],
   "components/faro/fit-pick.tsx|commit|markUserVis|—": ["aterrizaje", 2],
   "components/faro/instruments.tsx|commit|inline|—": ["aterrizaje", 1],
-  "components/faro/line-form.tsx|commit|upsertLine|upsertLine+declareSeries": ["aterrizaje", 1],
+  "components/faro/line-form.tsx|commit|upsertLine|upsertLine+withoutTrashEntry+declareSeries": ["aterrizaje", 1],
   "components/faro/loans.tsx|commitGuarded|archiveLoan|archiveLoan": ["guardada", 2],
   "components/faro/loans.tsx|commitGuarded|loansOf|—": ["guardada", 1],
   "components/faro/loans.tsx|commitGuarded|payLoan|payLoan": ["guardada", 2],
@@ -433,7 +440,7 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   "components/faro/drift-card.tsx|commit|uid|—": ["aterrizaje", 1],
   "components/faro/people.tsx|commitGuarded|peopleOf|—": ["guardada", 1],
   "components/faro/people.tsx|commit|mergeContacts|—": ["aterrizaje", 1],
-  "components/faro/people.tsx|commit|upsertLine|upsertLine": ["aterrizaje", 1],
+  "components/faro/people.tsx|commit|upsertLine|upsertLine+withoutTrashEntry": ["aterrizaje", 1],
   "components/faro/presentacion.tsx|commit|ref:sow|sow+addLent+addLoan+putCard+addReading+hidePeriod+sowBanco+hideFactoryVaults": ["aterrizaje", 3],
   // CURA OLA 25 (familia 1, G25-1): las dos puertas del Archivo
   // componen ahora el paso único de migración del autopay
@@ -587,8 +594,8 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // receta de borrado compone; la firma de deleteLine lo nombra ahora
   // a él en vez del upsertLine con que la cura 24 estampaba. La clase
   // no cambia: guardada, con la misma cuenta en sus dos puertas.
-  "components/faro/remesas.tsx|commitGuarded|deleteLine|deleteLine+migrateAutopayConfig": ["guardada", 1],
-  "components/faro/remesas.tsx|commit|upsertLine|upsertLine": ["aterrizaje", 1],
+  "components/faro/remesas.tsx|commitGuarded|deleteLine|deleteLine+migrateAutopayConfig+withTrashed": ["guardada", 1],
+  "components/faro/remesas.tsx|commit|upsertLine|upsertLine+withoutTrashEntry": ["aterrizaje", 1],
   "components/faro/remit-people.tsx|commitGuarded|addRemitPerson|—": ["guardada", 1],
   "components/faro/remit-people.tsx|commitGuarded|colorRemitPerson|colorRemitPerson": ["guardada", 1],
   "components/faro/remit-people.tsx|commitGuarded|dropRemitPeople|dropRemitPeople": ["guardada", 1],
@@ -603,7 +610,7 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
    * aterriza por la puerta guardada) ni la cuenta (1). La llave vieja
    * (cabeza patchDraft) murió con el bucle en línea que la enfermedad
    * G22-2 habitaba. */
-  "components/faro/review-table.tsx|commitGuarded|applyTableEdits|dropDraft+commitDrafts+upsertLine+learnFromSaved": ["guardada", 1],
+  "components/faro/review-table.tsx|commitGuarded|applyTableEdits|dropDraft+commitDrafts+upsertLine+withoutTrashEntry+learnFromSaved": ["guardada", 1],
   // 1.3.388 (Ola 8): «esto no es un movimiento» — la mesa enseña la
   // forma y descarta el borrador en el mismo acto guardado.
   // ENMIENDA 1.3.422 («La guía es tuya»): el editor de la guía en la
@@ -616,7 +623,7 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   "components/faro/sample-mode.tsx|commit|stripSample|stripSample": ["aterrizaje", 1],
   "components/faro/screens.tsx|commitAnnounced|modeOf|—": ["anunciada", 1],
   "components/faro/screens.tsx|commitGuarded|declareSeries|declareSeries": ["guardada", 6],
-  "components/faro/screens.tsx|commitGuarded|deleteLine|deleteLine+migrateAutopayConfig": ["guardada", 3],
+  "components/faro/screens.tsx|commitGuarded|deleteLine|deleteLine+migrateAutopayConfig+withTrashed": ["guardada", 3],
   "components/faro/screens.tsx|commitGuarded|dropPocketLine|—": ["guardada", 2],
   "components/faro/screens.tsx|commitGuarded|inline|—": ["guardada", 8],
   // CURA OLA 25 (familia 1, G25-1): la firma es transitiva — el paso
@@ -629,12 +636,12 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // justo tras patchLineWith en la cadena de patchLine. La llave se
   // re-clasifica con su razón, como manda la ley de este censo: la
   // clase no cambia (guardada: la puerta de la forma) ni la cuenta.
-  "components/faro/screens.tsx|commitGuarded|patchLine|patchLine+patchLineWith+migrateAutopayConfig+upsertLine+deleteLine": ["guardada", 13],
+  "components/faro/screens.tsx|commitGuarded|patchLine|patchLine+patchLineWith+migrateAutopayConfig+upsertLine+withoutTrashEntry+deleteLine+withTrashed": ["guardada", 13],
   // ENMIENDA OLA 26 (familia 1, G26-1): la misma re-clasificación
   // para la cabeza directa — patchLineWith compone la migración en
   // las dos rutas y su firma la nombra en su orden nuevo. Clase y
   // cuenta intactas.
-  "components/faro/screens.tsx|commitGuarded|patchLineWith|patchLineWith+migrateAutopayConfig+upsertLine+deleteLine": ["guardada", 5],
+  "components/faro/screens.tsx|commitGuarded|patchLineWith|patchLineWith+migrateAutopayConfig+upsertLine+withoutTrashEntry+deleteLine+withTrashed": ["guardada", 5],
   "components/faro/screens.tsx|commitGuarded|restoreDefaultCategories|restoreDefaultCategories": ["guardada", 1],
   "components/faro/screens.tsx|commitGuarded|restoreRetiro|restoreRetiro+seedRetiro": ["guardada", 2],
   "components/faro/screens.tsx|commitGuarded|run|—": ["guardada", 1],
@@ -660,13 +667,13 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   "components/faro/screens.tsx|commit|showAllStructure|—": ["aterrizaje", 1],
   "components/faro/screens.tsx|commit|syncInsLine|syncInsLine+ensureInsSeat": ["aterrizaje", 1],
   "components/faro/screens.tsx|commit|toggleStorePin|—": ["aterrizaje", 1],
-  "components/faro/screens.tsx|commit|uid|upsertLine": ["aterrizaje", 1],
+  "components/faro/screens.tsx|commit|uid|upsertLine+withoutTrashEntry": ["aterrizaje", 1],
   "components/faro/screens.tsx|commit|uid|—": ["aterrizaje", 3],
-  "components/faro/screens.tsx|commit|upsertLine|upsertLine": ["aterrizaje", 7],
-  "components/faro/screens.tsx|commit|vaultGlyph|upsertLine": ["aterrizaje", 1],
-  "components/faro/screens.tsx|commit|withDeskSeedFlag|upsertLine": ["aterrizaje", 1],
+  "components/faro/screens.tsx|commit|upsertLine|upsertLine+withoutTrashEntry": ["aterrizaje", 7],
+  "components/faro/screens.tsx|commit|vaultGlyph|upsertLine+withoutTrashEntry": ["aterrizaje", 1],
+  "components/faro/screens.tsx|commit|withDeskSeedFlag|upsertLine+withoutTrashEntry": ["aterrizaje", 1],
   "components/faro/shell.tsx|commit|inline|—": ["aterrizaje", 2],
-  "components/faro/slip-apply.tsx|commit|upsertLine|upsertLine": ["aterrizaje", 1],
+  "components/faro/slip-apply.tsx|commit|upsertLine|upsertLine+withoutTrashEntry": ["aterrizaje", 1],
   "components/faro/tray.tsx|commitGuarded|dropDraft|dropDraft": ["guardada", 1],
   // 1.3.360 (5c, la lista de espera): las recetas de la espera viajan por
   // la puerta ordinaria — ninguna puede negarse: anotar, poner precio,
@@ -705,7 +712,7 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // 1.3.360: el ajuste «Tiempo de espera» compone settings.waitHours en
   // línea (la cabeza derivada es Number, la conversión del paso elegido).
   "components/faro/screens.tsx|commit|Number|—": ["aterrizaje", 1],
-  "components/faro/widget-host.tsx|commit|ingestQuick|ingestQuick+upsertLine": ["aterrizaje", 1],
+  "components/faro/widget-host.tsx|commit|ingestQuick|ingestQuick+upsertLine+withoutTrashEntry": ["aterrizaje", 1],
   // 1.3.388 (Ola 8): el drenaje de avisos aterriza sus borradores por
   // la misma puerta ordinaria que toda la captura — addDrafts jamás
   // se niega: la bandeja recibe, la mesa decide.

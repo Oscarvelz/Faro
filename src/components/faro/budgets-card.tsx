@@ -3,6 +3,7 @@ import { ChevronDown, ChevronRight, Wallet, X } from "lucide-react";
 import { useFaro } from "./provider";
 import { Hint } from "./hint";
 import { budgetFigures, type BudgetFigure } from "@/lib/faro/budgets";
+import { flexFigures } from "@/lib/faro/flex";
 import type { Lang } from "@/lib/faro/types";
 import { categoryColor } from "@/lib/faro/colors";
 import { formatMoney } from "@/lib/faro/money";
@@ -89,16 +90,6 @@ export function BudgetsCard() {
   if (session.ledger.settings.budgetsCardHidden) return null;
   const key = todayIso().slice(0, 7);
   const rows = budgetFigures(session.ledger, key);
-  if (!rows.length) return null;
-  const shown = rows.slice(0, 3);
-  const more = rows.length - shown.length;
-  const topic = findTopic("presupuestos");
-  const toggle = () => {
-    setOpen((v) => {
-      try { localStorage.setItem("faro-budgets-open", v ? "0" : "1"); } catch { /* ignore */ }
-      return !v;
-    });
-  };
   const hide = () => {
     confirm({
       title: L(lang, "Quitar la tarjeta de Central", "Remove the card from Central"),
@@ -109,6 +100,47 @@ export function BudgetsCard() {
       run: () => commit(
         (s) => ({ ...s, settings: { ...s.settings, budgetsCardHidden: true } }),
         L(lang, "Tarjeta de Presupuestos quitada de Central", "Budgets card removed from Central")),
+    });
+  };
+  // La puerta permanente (fallo de Oscar, 2026-12-02): Presupuestos es
+  // muy útil para estar escondido — la tarjeta nace aunque no haya
+  // ningún presupuesto fijado, con su estado vacío que invita al
+  // primero y su puerta a Estructura. Antes de esta pieza, sin topes
+  // no había tarjeta, ni pliegue, ni puerta en ninguna parte.
+  if (!rows.length) {
+    const topic0 = findTopic("presupuestos");
+    return (
+      <section className="card bud-card" data-anchor="budgets-card">
+        <div className="bud-head">
+          <Wallet aria-hidden />
+          <h2 className="serif">{L(lang, "Presupuestos", "Budgets")}</h2>
+          <span className="bud-head-actions">
+            <Hint topic="presupuestos" />
+            <button type="button" className="bud-pill" data-anchor="budgets-hide" aria-label={L(lang, "Quitar de Central", "Remove from Central")} onClick={hide}>
+              <X aria-hidden />
+            </button>
+          </span>
+        </div>
+        <p className="bud-empty">
+          {L(lang,
+            "Todavía no tienes presupuestos. Un presupuesto es el tope que le pones a una categoría, por ejemplo cuánto quieres gastar en comida este mes: Faro lleva la cuenta y te dice cuánto te queda.",
+            "You have no budgets yet. A budget is the cap you put on a category, for example how much you want to spend on food this month: Faro keeps the count and tells you how much is left.")}
+        </p>
+        {topic0?.go ? (
+          <button type="button" className="bud-more" data-anchor="budgets-first" onClick={() => goTopic(topic0.id, topic0.go!, "presupuestos")}>
+            {L(lang, "Poner mi primer presupuesto", "Set my first budget")}
+          </button>
+        ) : null}
+      </section>
+    );
+  }
+  const shown = rows.slice(0, 3);
+  const more = rows.length - shown.length;
+  const topic = findTopic("presupuestos");
+  const toggle = () => {
+    setOpen((v) => {
+      try { localStorage.setItem("faro-budgets-open", v ? "0" : "1"); } catch { /* ignore */ }
+      return !v;
     });
   };
   return (
@@ -135,6 +167,53 @@ export function BudgetsCard() {
             </button>
           ) : null}
         </>
+      ) : null}
+    </section>
+  );
+}
+
+/**
+ * EL NÚMERO FLEXIBLE (cosecha): el pliegue de Estudio que lee flex.ts.
+ * La cifra grande es lo que queda por gastar en lo flexible; debajo, los
+ * tres grupos con su tope y su llevado, y el aviso de las categorías con
+ * presupuesto que la persona todavía no clasifica — sin clasificar no
+ * cuentan, y el pliegue lo dice en vez de adivinarlas.
+ */
+export function FlexCard() {
+  const { session, lang, key } = useFaro();
+  if (!session) return null;
+  const f = flexFigures(session.ledger, key);
+  const cur = session.ledger.settings.display;
+  const fmt = (n: number) => formatMoney(n, cur, lang);
+  const group = (label: string, g: { cap: number; spent: number; count: number }) => (
+    <div className="bud-row">
+      <div className="bud-top"><span className="bud-name">{label} · {g.count}</span></div>
+      <p className="bud-figs">
+        <span className="bud-fig">{L(lang, "llevado", "spent")} <b className="num">{fmt(g.spent)}</b></span>
+        <span className="bud-fig">{L(lang, "de", "of")} <b className="num">{fmt(g.cap)}</b></span>
+      </p>
+    </div>
+  );
+  return (
+    <section className="card bud-card is-study" data-anchor="flex-card">
+      <div className="bud-head">
+        <Wallet aria-hidden />
+        <h2 className="serif">{L(lang, "Tu número flexible", "Your flexible number")}</h2>
+        <Hint topic="presupuestos" />
+      </div>
+      <p className="bud-figs"><span className="bud-fig"><b className="num" style={{ fontSize: "1.4rem" }}>{fmt(f.flexibleNumber)}</b></span></p>
+      <p className="bud-empty">{L(lang,
+        "Eso te queda por gastar este mes en lo flexible, lo que sí puedes apretar. Lo fijo sale igual y lo no mensual sale fuerte algunos meses: ninguno de los dos manda en tu semana, este sí.",
+        "That is what you have left to spend this month on the flexible things, the ones you can actually tighten. Fixed costs leave the same every month and non-monthly ones hit hard some months: neither rules your week, this one does.")}</p>
+      <div className="bud-rows">
+        {group(L(lang, "Fijo", "Fixed"), f.fixed)}
+        {group(L(lang, "No mensual", "Non-monthly"), f.nonmonthly)}
+        {group(L(lang, "Flexible", "Flexible"), f.flexible)}
+      </div>
+      {f.unclassified ? (
+        <p className="bud-empty">{L(lang,
+          `${f.unclassified} ${f.unclassified === 1 ? "categoría con presupuesto" : "categorías con presupuesto"} sin clasificar: no cuentan en ningún grupo hasta que les digas su clase en Estructura.`,
+          `${f.unclassified} ${f.unclassified === 1 ? "budgeted category is" : "budgeted categories are"} unclassified: they count in no group until you give them their class in Structure.`)}</p>
       ) : null}
     </section>
   );

@@ -478,6 +478,14 @@ describe("ola2 · cerca estructural: todo componente de cara nombra al sistema d
   // dentro de pliegues que sí nombran el sistema (Fold, Presentaciones,
   // las tarjetas de Ajustes) y su única escritura es el desplazamiento
   // de la vista.
+  // ENMIENDA 1.3.632 (La cosecha integrada): panel.tsx, queda-card.tsx y
+  // papelera-fold.tsx entran por la familia (1) — cromo montado dentro de
+  // caras que nombran el sistema y que no decide nada de modo: el panel
+  // vive en el marco de shell (que nombra el sistema) y sus avisos nacen
+  // del libro, iguales en todo modo por el fallo de Oscar del 2026-12-01;
+  // la tarjeta de Queda explica la cifra de Central dentro de Desk
+  // (screens nombra el sistema); el pliegue de la Papelera vive en
+  // Ajustes junto a los demás pliegues y solo restaura o purga.
   const EXEMPT = [
     "bank-figure.tsx", "bank-guides.tsx", "bank-import.tsx", "bank-mark.tsx", "bank-pick.tsx",
     "bank-settings.tsx", "battery-row.tsx", "book-side.tsx", "card-art.tsx", "category-gate.tsx",
@@ -485,6 +493,7 @@ describe("ola2 · cerca estructural: todo componente de cara nombra al sistema d
     "icons.tsx", "manual-figure.tsx", "manual-text.tsx", "rewards-real.tsx",
     "sample-mode.tsx", "selection.tsx", "shared-view.tsx", "signature.tsx", "slip-apply.tsx", "stmt-scan.tsx", "sub-presets.tsx",
     "passive-folios.tsx", "to-top.tsx", "ui.tsx",
+    "panel.tsx", "papelera-fold.tsx", "queda-card.tsx",
   ];
   const NAMES_SYSTEM = /has\("|hasFeature|modeOf|modeReaches|featureForGo|topicMode|bookMode|modeRank|modeImpact|unlockedGroups|settings\.mode|lib\/faro\/mode/;
 

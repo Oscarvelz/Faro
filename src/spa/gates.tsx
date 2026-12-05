@@ -154,6 +154,14 @@ export function UserButton() {
         </button>
         <Hint topic="eliminar-cuenta" />
       </div>
+      {/* Documentos legales (paquete de publicación): las páginas viven en
+          public/legal y se sirven junto a la app. La tienda pide la política
+          enlazada desde dentro de la app y el borrado también desde la web. */}
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        <a href="legal/privacidad.html" target="_blank" rel="noreferrer">{w("legal.privacy")}</a>
+        <a href="legal/terminos.html" target="_blank" rel="noreferrer">{w("legal.terms")}</a>
+        <a href="legal/borrar-cuenta.html" target="_blank" rel="noreferrer">{w("legal.delete")}</a>
+      </div>
     </div>
   );
 }

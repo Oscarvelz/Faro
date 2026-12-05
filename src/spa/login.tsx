@@ -174,6 +174,12 @@ export function Login({ note, recovery }: { note?: string; recovery?: boolean })
         {mode === "in" ? <button type="button" className="gate-link" onClick={() => { setError(""); setMode("forgot"); }}>{t("login.forgot")}</button> : null}
         {mode === "forgot" ? <button type="button" className="gate-link" onClick={() => swap("in")}>{t("login.back")}</button> : null}
       </section>
+      <p className="gate-foot">
+        {t("legal.note")}{" "}
+        <a href="legal/terminos.html" target="_blank" rel="noreferrer">{t("legal.terms")}</a>
+        {" · "}
+        <a href="legal/privacidad.html" target="_blank" rel="noreferrer">{t("legal.privacy")}</a>
+      </p>
       {mode !== "up" ? <p className="gate-foot">{t("login.lead")}</p> : null}
     </main>
   );

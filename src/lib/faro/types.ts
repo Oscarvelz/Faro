@@ -99,6 +99,13 @@ export type Category = Named & {
    * funciona igual. */
   capMinor?: number;
   capCurrency?: string;
+  /** LA CLASE FLEXIBLE (cosecha del chat de Inspiración): cómo se
+   *  comporta el gasto de esta categoría según la persona — «fixed» lo
+   *  que sale igual cada mes, «nonmonthly» lo que sale fuerte algunos
+   *  meses, «flexible» lo que se puede apretar. La declara la persona en
+   *  Estructura; jamás se infiere de la historia. Ausente = sin
+   *  clasificar, y el número flexible no la cuenta. Aditivo. */
+  flexClass?: "fixed" | "nonmonthly" | "flexible";
 };
 
 export type PurchaseCat = Named & { color?: string };
@@ -610,6 +617,12 @@ export type SubPreset = { id: string; name?: string; icon?: string };
  * la misma línea que hoy produce DraftCard — el código ganó y el brief se
  * corrige con esta nota. */
 export type DraftSource = "text" | "voice" | "photo" | "excel" | "pdf" | "list" | "notice" | "bank" | "wish" | "share";
+/** Una línea en la papelera espejo: la línea entera, su mes y cuándo cayó. */
+export type TrashEntry = {
+  line: Line;
+  monthKey: string;
+  deletedAt: string; // ISO
+};
 export type Draft = {
   id: string;
   source: DraftSource;
@@ -855,6 +868,15 @@ export type LedgerState = {
    *  ningún total, estudio ni lectura del Asesor puede verla — es dinero todavía no.
    *  Ausente en libros viejos = bandeja vacía. Viaja con el libro (D1). */
   drafts?: Draft[];
+  /** LA PAPELERA ESPEJO (cosecha del chat de Inspiración): borrar es
+   *  mover, no destruir. Cada línea que deleteLine quita cae aquí con
+   *  su mes y su fecha de borrado; vive FUERA de months (ningún total la
+   *  lee), viaja con el libro, se restaura a su mes con un toque y se
+   *  purga sola a los 30 días (papelera.ts). Ausente en libros viejos =
+   *  papelera vacía. Un movimiento de mes compone deleteLine + upsert de
+   *  la MISMA línea: el upsert retira su entrada de la papelera, así que
+   *  mover nunca deja un fantasma aquí. */
+  trash?: TrashEntry[];
   /** La lista-plan (D6, 1.3.357): el índice de listas y, al cerrar, su
    *  folio. Una lista viva (closedAt "") tiene sus filas en drafts como
    *  Draft kind "plan" con su planId; al cerrarse, las filas se escriben

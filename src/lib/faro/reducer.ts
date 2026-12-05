@@ -3,6 +3,7 @@ import { FREQ_DEFAULT, intervalOf, nextDueFrom } from "./cadence.ts";
 import { ISO_DAY } from "./loans.ts";
 import { modeOf } from "./mode.ts";
 import { migrateAutopayConfig } from "./autopay.ts";
+import { withTrashed, withoutTrashEntry } from "./papelera.ts";
 import type { LedgerState, Line } from "./types";
 
 export type Session = {
@@ -252,7 +253,10 @@ export function upsertLine(state: LedgerState, line: Line): LedgerState {
   const bucket = state.months[line.monthKey] ?? { lines: [] };
   const exists = bucket.lines.some((l) => l.id === line.id);
   const lines = exists ? bucket.lines.map((l) => (l.id === line.id ? line : l)) : [...bucket.lines, line];
-  return { ...state, months: { ...state.months, [line.monthKey]: { lines } } };
+  // Papelera espejo: una línea que vive no está en la papelera — el
+  // movimiento de mes (deleteLine + upsert de la misma línea) no deja
+  // fantasma, y una restauración compone su propia salida.
+  return withoutTrashEntry({ ...state, months: { ...state.months, [line.monthKey]: { lines } } }, line.id);
 }
 
 /** Ola 14 (Guardián G14-6): el parche contra lo VIVO. upsertLine sustituye
@@ -327,7 +331,12 @@ export function deleteLine(state: LedgerState, monthKey: string, id: string): Le
   // con el upsert de la MISMA línea: si una estampa nace, es copia de
   // la misma instrucción que la línea que vuelve trae, y la resolución
   // — de la más nueva a la más vieja — lee la misma palabra.)
-  return migrateAutopayConfig(state, without);
+  const migrated = migrateAutopayConfig(state, without);
+  // LA PAPELERA ESPEJO (cosecha): la línea quitada cae en la papelera
+  // con su mes y su fecha, para poder volver. El movimiento de mes no
+  // deja fantasma: su upsert gemelo retira la entrada (upsertLine).
+  const gone = bucket.lines.find((l) => l.id === id);
+  return gone ? withTrashed(migrated, gone, monthKey, new Date().toISOString()) : migrated;
 }
 
 export function copyRecurring(state: LedgerState, from: string, to: string): { state: LedgerState; count: number } {

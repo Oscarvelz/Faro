@@ -1131,6 +1131,19 @@ export function isLedgerDeep(x: unknown): x is LedgerState {
       if (d.amountMinor !== undefined && d.amountMinor !== null && !isFinD(d.amountMinor)) return false;
     }
   }
+  // trash (la papelera espejo, cosecha): si está, es una lista de entradas
+  // con su forma — la línea entera como objeto con id, su mes y su fecha de
+  // borrado como texto. El pliegue de la papelera desreferencia esos campos
+  // sin red (e.line.id, e.monthKey, e.deletedAt), así que la puerta los
+  // exige; el resto de la línea se lee con desconfianza, como el descanso.
+  if (s.trash !== undefined) {
+    if (!Array.isArray(s.trash)) return false;
+    for (const e of s.trash as unknown[]) {
+      if (!isObjD(e)) return false;
+      if (!isObjD(e.line) || !isStrD(e.line.id)) return false;
+      if (!isStrD(e.monthKey) || !isStrD(e.deletedAt)) return false;
+    }
+  }
   // plans (la lista-plan, 1.3.357): si está, es una lista de registros con
   // su forma — el juicio es de FORMA, no de presencia (cura de la ola 23,
   // G23-4): cada plan es un objeto con id de texto; closedAt, si está, es

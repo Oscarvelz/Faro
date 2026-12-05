@@ -69,7 +69,7 @@
  * emitido resuelva a un tema con ruta.
  */
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Compass, CreditCard, Send, Settings, Sparkles, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Compass, CreditCard, Send, Settings, Sparkles, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import { answerBankQuestion, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
 import { parsePrograma, parseRelato, programaCadenceText, type ProgramaResult, type RelatoDraft, type RelatoResult } from "@/lib/faro/relato";
 import { parseOrden, type OrdenResult } from "@/lib/faro/orden";
@@ -83,7 +83,7 @@ import { BankFigureView } from "./bank-figure";
 import { aliasIn, askPatternsOf, forgetAlias, learnAlias, touchAlias } from "@/lib/faro/asklearn";
 import { foldQ } from "@/lib/faro/lexicon";
 import { askPresetsOf, addAskPreset, capabilitiesText, FIXED_PRESET_Q, nextAskEntry, suggestionTrio } from "@/lib/faro/askpresets";
-import { FUNCTION_TOPIC } from "@/lib/faro/askmap";
+import { FUNCTION_TOPIC, FARO_FUNCTION_MAP } from "@/lib/faro/askmap";
 import { MANUAL_TOPICS } from "@/lib/manual/topics";
 import { addDrafts, findDup, validateDraft } from "@/lib/faro/drafts";
 import type { Draft } from "@/lib/faro/types";
@@ -1234,6 +1234,21 @@ export function AskBox() {
               <Sparkles size={14} /> {L("Registrarlo", "Record it")}
             </button>
           ) : null}
+          {/* DE DÓNDE SALE ESTA CIFRA (cosecha del chat de Inspiración,
+              en su forma verdadera): la respuesta declara su procedencia
+              en `source` — las CLAVES del mapa de funciones, no ids de
+              líneas (la forma que la rama trajo resolvía source como ids
+              y no habría pintado nunca: corrección del Canon al integrar,
+              asentada en el acta de la ola). Cada clave se resuelve contra
+              el mapa y se nombra; la que no resuelve, no se pinta. Las
+              piezas de la cifra ya viven arriba, en ask-pieces. */}
+          {result.source.length ? (
+            <SourceRows ids={result.source} lang={lang} />
+          ) : null}
+          {/* LOS PULGARES (cosecha): señal de campo, no examen — el voto
+              se guarda en el aparato con la pregunta y la familia, y no
+              toca el libro ni sale del teléfono. */}
+          <AnswerVote q={asked} family={result.family} lang={lang} />
         </div>
       ) : null}
       {greet && !result && !caps && !relato && !programa && !orden && !crear ? (
@@ -1275,5 +1290,64 @@ export function AskBox() {
         </div>
       ) : null}
     </section>
+  );
+}
+
+/** De dónde sale esta cifra: resuelve las claves de procedencia de la
+ * respuesta contra el mapa de funciones y nombra cada fuente, hasta
+ * cuatro. Una clave que el mapa no conoce no se pinta: la tarjeta nunca
+ * inventa una procedencia. (La forma de la cosecha resolvía `source`
+ * como ids de líneas del libro; en el motor, `source` trae las claves
+ * del mapa — corrección del Canon al integrar.) */
+function SourceRows({ ids, lang }: { ids: string[]; lang: string }) {
+  const en = lang === "en";
+  const seen = new Set<string>();
+  const rows: string[] = [];
+  for (const id of ids) {
+    const fn = FARO_FUNCTION_MAP.find((f) => f.id === id);
+    if (!fn || seen.has(fn.id)) continue;
+    seen.add(fn.id);
+    rows.push(en ? fn.name.en : fn.name.es);
+    if (rows.length >= 4) break;
+  }
+  if (!rows.length) return null;
+  return (
+    <div className="ask-source" data-anchor="ask-source">
+      <span className="ask-source-label">{en ? "Where this figure comes from" : "De dónde sale esta cifra"}</span>
+      {rows.map((name) => (
+        <div key={name} className="ask-source-row">
+          <span>{name}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** El voto de la respuesta: dos pulgares tranquilos al pie de la tarjeta.
+ * Se guarda en el aparato (faro-answer-votes, tope 200) con la pregunta,
+ * la familia y la fecha. Es señal de campo para mejorar el Asesor, no
+ * una calificación pública, y no sale del teléfono. */
+function AnswerVote({ q, family, lang }: { q: string; family: string; lang: string }) {
+  const [vote, setVote] = useState<"up" | "down" | null>(null);
+  const cast = (v: "up" | "down") => {
+    setVote(v);
+    try {
+      const raw = localStorage.getItem("faro-answer-votes");
+      const list = raw ? (JSON.parse(raw) as unknown[]) : [];
+      list.push({ q, family, vote: v, at: new Date().toISOString() });
+      localStorage.setItem("faro-answer-votes", JSON.stringify(list.slice(-200)));
+    } catch { /* ignore */ }
+  };
+  return (
+    <div className="ask-vote" data-anchor="ask-vote">
+      <span>{lang === "en" ? "Did this answer help?" : "¿Te sirvió esta respuesta?"}</span>
+      <button type="button" className={`ask-vote-btn${vote === "up" ? " is-on" : ""}`} aria-label={lang === "en" ? "Yes" : "Sí"} aria-pressed={vote === "up"} onClick={() => cast("up")}>
+        <ThumbsUp size={14} />
+      </button>
+      <button type="button" className={`ask-vote-btn${vote === "down" ? " is-on" : ""}`} aria-label={lang === "en" ? "No" : "No"} aria-pressed={vote === "down"} onClick={() => cast("down")}>
+        <ThumbsDown size={14} />
+      </button>
+      {vote ? <span className="ask-vote-thanks">{lang === "en" ? "Noted. Thank you." : "Anotado. Gracias."}</span> : null}
+    </div>
   );
 }

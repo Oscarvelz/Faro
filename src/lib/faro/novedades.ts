@@ -50,6 +50,29 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.632",
+    date: "2026-12-05",
+    level: "grande",
+    title: {
+      es: "La cosecha llega a Faro: Queda con su cuenta, el panel de avisos y la papelera",
+      en: "The harvest reaches Faro: Left with its math, the notice panel and the trash",
+    },
+    points: {
+      es: [
+        "La cifra de Queda en Central ahora es la cuenta entera: lo que entró, menos lo que salió, menos los pagos programados que faltan y menos lo que queda sin gastar de tus presupuestos. Tócala y Faro te la muestra renglón por renglón, con tus números.",
+        "Faro tiene un panel lateral de avisos en toda la app: los pagos que se acercan, tus borradores en espera y el resumen del mes cerrado. Lo que importa lo puedes fijar arriba de Central, y lo que ya no sirve va a una papelera del panel que se vacía sola.",
+        "Borrar un movimiento ya no lo destruye: cae en la Papelera de Ajustes y vuelve a su mes con un toque; a los 30 días se purga sola. Y Presupuestos ya no se esconde: su tarjeta nace en Central y su pliegue en Estudio aunque todavía no tengas ningún tope.",
+        "En Estudio vive tu número flexible: clasifica tus categorías en Estructura (fijo, no mensual o flexible) y Faro te dice cuánto te queda de verdad en lo que sí puedes apretar. Y cada respuesta del Asesor dice ahora de dónde sale su cifra, con sus pulgares para decir si te sirvió.",
+      ],
+      en: [
+        "The Left figure on Desk is now the whole math: what came in, minus what went out, minus the scheduled payments still ahead and minus what is left unspent in your budgets. Tap it and Faro shows it to you row by row, with your numbers.",
+        "Faro has a side panel of notices across the whole app: the payments coming up, your waiting drafts and the closed month's recap. What matters can be pinned above Desk, and what is done goes to a panel trash that empties itself.",
+        "Deleting an entry no longer destroys it: it falls into the Trash in Settings and returns to its month with one tap; after 30 days it purges itself. And Budgets no longer hides: its card is born on Desk and its fold in Study even if you have no cap yet.",
+        "Study now holds your flexible number: classify your categories in Structure (fixed, non-monthly or flexible) and Faro tells you how much you truly have left in what you can actually tighten. And every Advisor answer now says where its figure comes from, with thumbs to say whether it helped.",
+      ],
+    },
+  },
+  {
     version: "1.3.631",
     date: "2026-12-05",
     level: "grande",

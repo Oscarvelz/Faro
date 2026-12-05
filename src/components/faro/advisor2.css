@@ -703,3 +703,14 @@ button.a2-sum-row:active, button.a2-sum-row.is-open { background: rgba(255,255,2
 .ask-proposal { display: flex; flex-direction: column; gap: 7px; background: var(--surface2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
 .ask-proposal .ask-note { border-top: 0; padding-top: 0; }
 .ask-proposal-q { margin: 0; font-size: .92rem; font-weight: 600; line-height: 1.4; }
+
+/* De dónde sale esta cifra y los pulgares (cosecha): filas
+   tranquilas dentro de la tarjeta de respuesta, sin color de alarma. */
+.ask-source { margin-top: .7rem; border-top: 1px solid var(--border, #e7e5e4); padding-top: .6rem; display: flex; flex-direction: column; gap: .3rem; }
+.ask-source-label { font-size: .85rem; color: var(--muted, #57534e); font-weight: 600; }
+.ask-source-row { display: flex; justify-content: space-between; gap: 1rem; font-size: .92rem; }
+.ask-source-more { font-size: .85rem; color: var(--muted, #57534e); }
+.ask-vote { margin-top: .7rem; display: flex; align-items: center; gap: .5rem; font-size: .88rem; color: var(--muted, #57534e); }
+.ask-vote-btn { background: none; border: 1px solid var(--border, #e7e5e4); border-radius: 999px; padding: .3rem .5rem; cursor: pointer; color: inherit; display: grid; place-items: center; }
+.ask-vote-btn.is-on { background: color-mix(in srgb, var(--accent, #b45309) 16%, transparent); color: var(--text, #1c1917); }
+.ask-vote-thanks { font-size: .85rem; }

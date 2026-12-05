@@ -409,6 +409,9 @@ const CARAS: Record<string, [Clase, string]> = {
   "lib/faro/year.ts:yearReport:s.opportunity": ["interna", "compone los netos de la rejilla del año; la cara clasificada es YearCard"],
   "lib/faro/year.ts:yearReport:s.savingsFlow": ["interna", "compone savedFlow del año (BR12-5b); su cara clasificada es YearCard"],
   "lib/faro/year.ts:yearReport:s.spend": ["interna", "compone spend del año (BR12-5b); su cara clasificada es YearCard"],
+  "lib/faro/avisos.ts:buildAvisos:s.expense": ["movimiento", "el mismo aviso nombra lo que salió del mes cerrado junto a lo que entró — la pareja de flujos, nunca «gasto» a secas"],
+  "lib/faro/avisos.ts:buildAvisos:s.savingsFlow": ["movimiento", "el mismo aviso nombra el apartado del mes cerrado como apartado a ahorros"],
+  "lib/faro/queda.ts:quedaFigure:summary.opportunity": ["movimiento", "la base de Queda fusionado (cosecha 1.3.632) es la caja del mes (entró − salió) y la cara la presenta como Queda con su cuenta de reservas renglón por renglón; jamás se nombra gasto"],
 };
 
 /* ENMIENDA CAPTURA OLA 1: sale «receipt-scan.tsx:ScanSheet» — la hoja ya
@@ -2390,6 +2393,7 @@ const FORMAS_DELEGADAS: Record<string, [Doctrina, string, string]> = {
   "components/faro/ask-box.tsx:confirmOrden#3": ["campo", "1.3.447 (puerto de la Rama Agente, E4): «Hacerlo así» corrige la línea nombrada delegando en applyOrdenDraft, que parchea SOLO esa línea del s vivo dentro del commit (su monto o su fecha, los del eco confirmado) — la orden viaja como dato y la ejecución es de la librería (orden-settle)", "applyOrdenDraft"],
   "components/faro/bitacora.tsx:close#1": ["campo", "la Bitácora (1.3.367): al cerrar la serie, markEditionSeen anota el seenAt de la edición sobre el libro vivo dentro del commit — la foto no se toca, solo la marca de leída", "markEditionSeen"],
   "components/faro/bitacora.tsx:close#2": ["campo", "la Bitácora (1.3.618): al cerrar el brief del mes, markMonthSeen anota el seenAt de la foto sobre el libro vivo dentro del commit — la foto no se toca, solo la marca de leída", "markMonthSeen"],
+  "components/faro/papelera-fold.tsx:PapeleraFold#1": ["campo", "la Papelera espejo (cosecha 1.3.632): «Volver» restaura la línea delegando en restoreTrashed, que la devuelve a su mes DESDE el s vivo dentro del commit y retira su entrada de la papelera en la misma composición (papelera.ts)", "restoreTrashed"],
   "components/faro/review-table.tsx:save#1": ["anexa", "Captura Ola 1: la mesa guarda en UN commit compuesto desde el s vivo — commitDrafts anexa las líneas nacidas de los borradores marcados, patchDraft/dropDraft resuelven los demás, y learnFromSaved aprende la regla del comercio cuya casa se corrigió (ley 9)", "learnFromSaved"],
   "components/faro/archivo.tsx:ArchivoScreen#1": ["campo", "restaura el «Me deben» archivado por id sobre el vivo, dentro del commit", "restoreLent"],
   "components/faro/archivo.tsx:ArchivoScreen#2": ["campo", "restaura el préstamo archivado por id sobre el vivo, dentro del commit", "restoreLoan"],

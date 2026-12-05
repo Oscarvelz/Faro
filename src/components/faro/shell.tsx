@@ -25,6 +25,7 @@ import { clampSplit, isSplitSection, pairedSection, SPLIT_MAX, SPLIT_MIN, stepSe
 import { guardPanelExit } from "@/lib/faro/panel-exit";
 import { installModalityGate } from "@/lib/faro/modality";
 import { Advisor, Books, Desk, Help, Settings as SettingsScreen, Shops, Study, SubsReadOnly } from "./screens";
+import { FaroPanel } from "./panel";
 import { HistorialScreen } from "./historial";
 import { ArchivoScreen } from "./archivo";
 import { BitacoraScreen } from "./bitacora";
@@ -1280,6 +1281,9 @@ export function Shell() {
     <BankDock />
     <Suspense fallback={null}><LinkInbox /></Suspense>
     <div ref={frameRef} className={`app-frame${split ? " is-split" : ""}${wide && split && splitAxis === "col" ? " is-cols" : ""}${dragging ? " is-dragging" : ""}${dockClass}`}>
+      {/* El panel lateral es de toda la app (recomendación 7): su manija
+          vive en el marco, no en una pantalla. */}
+      <FaroPanel />
       <nav ref={railRef} className="rail" aria-label={t("nav.desk")}>
         <div className="dock-face">
         <i className="dock-glass" aria-hidden />

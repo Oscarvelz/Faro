@@ -4,7 +4,10 @@ import { useTabletOne as useTabletOneAA } from "./book-side";
 import { DueAlertsCard } from "./due-alerts";
 import { BirthdayCards } from "./birthday-card";
 import { DriftCard } from "./drift-card";
-import { BudgetsCard, BudgetRows, BudgetsShowCentralPill } from "./budgets-card";
+import { BudgetsCard, BudgetRows, BudgetsShowCentralPill, FlexCard } from "./budgets-card";
+import { QuedaDetail } from "./queda-card";
+import { PinnedNotices } from "./panel";
+import { quedaFigure } from "@/lib/faro/queda";
 import { LogbookAnnouncementCard } from "./bitacora";
 import type { AreaId } from "@/lib/faro/area-advice";
 import { PeopleAdviceCard, PeopleBox, PeopleStudy } from "./people";
@@ -13,6 +16,7 @@ import { SampleRow } from "./sample-mode";
 import { PresentacionesCard } from "./presentacion";
 import { NotifyRow } from "./notify-row";
 import { NoticesFold } from "./notices-fold";
+import { PapeleraFold } from "./papelera-fold";
 import { ShareMesa } from "./share-mesa";
 import { SharedWithMe } from "./shared-view";
 import { DueAlertsRow } from "./due-alerts-row";
@@ -2023,6 +2027,10 @@ function EncounterDialog({ accountId, pending, onClose }: { accountId: string; p
 
 export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergencia" } = {}) {
   const { t, summary, fmt, fmtShort, lines, copyPrev, ui, setUi, viewLine, names, session, commit, commitGuarded, confirm, key, lang, goTopic, guestOn } = useFaro();
+  // Queda fusionado (cosecha del chat de Inspiración, fallo del 2026-12-02):
+  // la cifra mayor de la barra es la cuenta con reservas de queda.ts; el
+  // opportunity del motor sigue siendo la base y lo leen las demás caras.
+  const qf = session ? quedaFigure(session.ledger, key, lang) : null;
   const { depth } = useFaro();
   // Etapa 3.1: la cara se recompone por el registro, solo vía el contexto (has).
   // `mode` a secas ya es la postura de naturalezas en esta función; el modo de la
@@ -3659,11 +3667,13 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
       <div className="desk-bar" data-over={summary.spentPct !== null && summary.spentPct > 100 ? "" : undefined} style={{ ["--usedf" as string]: String(Math.max(0, Math.min(1, (summary.spentPct ?? 0) / 100))) }}>
         <span data-anchor="desk-left">
           <em className="bar-head">{t("desk.bar.left")}<Hint topic="queda" className="is-bar" /></em>
-          <strong className={`num ${summary.opportunity < 0 ? "bad" : ""}`}>{fmt(summary.opportunity)}</strong>
+          <button type="button" className="queda-fig" aria-label={t("desk.bar.left")} onClick={() => window.dispatchEvent(new CustomEvent("faro-queda"))}>
+            <strong className={`num ${(qf?.queda ?? summary.opportunity) < 0 ? "bad" : ""}`}>{fmt(qf?.queda ?? summary.opportunity)}</strong>
+          </button>
           {/* La doble lectura de la invitada (mapa F7): con la vista activa,
               la cifra grande va traducida y el original queda pequeño
               debajo — solo en esta figura mayor de Central. */}
-          {guestOn && session ? <small className="guest-sub num">{formatMoney(summary.opportunity, session.ledger.settings.display, lang)}</small> : null}
+          {guestOn && session ? <small className="guest-sub num">{formatMoney(qf?.queda ?? summary.opportunity, session.ledger.settings.display, lang)}</small> : null}
         </span>
         <span data-anchor="desk-used">
           <em className="bar-head">{t("desk.bar.used")}<Hint topic="usado" alt={summary.spentPct !== null && summary.spentPct > 100} className="is-bar" avoid='.desk-bar @[data-anchor="desk-rate"]' fallback='[data-anchor="desk-used"] > strong|[data-anchor="desk-rate"]' /></em>
@@ -3680,6 +3690,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
         {/* The Tasa (?) cannot live inside the button; it is laid just after the button's own label (measured), so nothing moves. */}
         <RateHint />
       </div>
+      <QuedaDetail />
       {todayFig ? (
         <div className="desk-today" data-anchor="desk-hoy">
           <SourceNote
@@ -3696,6 +3707,9 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
           </SourceNote>
         </div>
       ) : null}
+      {/* Los avisos fijados desde el panel viven arriba de Central, en
+          filas delgadas, como notas en el escritorio. */}
+      <PinnedNotices />
       {/* 1.3.381 (Oscar): la tarjeta de pagos que se acercan vive ARRIBA
           de las fichas, para que estas se desplieguen normalmente. */}
       <DueAlertsCard />
@@ -5308,7 +5322,7 @@ export function Study() {
   const FOLD_FEATURE = {
     pulse: "pano.month-ring", health: "pano.health-note", pace: "pano.runway-linear", agenda: "pano.next-dues-reduced",
     waffle: "pano.hundred", where: "study.where", rule: "pano.rule-503020", movers: "pano.movers", time: "study.flow-simple",
-    cushion: "study.month-jar", plan: "study.budget-caps", budgets: "study.budgets", numeros: "study.key-numbers", sankey: "study.sankey",
+    cushion: "study.month-jar", plan: "study.budget-caps", budgets: "study.budgets", flex: "study.budgets", numeros: "study.key-numbers", sankey: "study.sankey",
     owed: "study.owed", loans: "study.loans", people: "study.people", remesas: "study.remit", earnings: "study.income-sources",
     prices: "study.prices",
     year: "study.income-sources", rewards: "cards.rewards", seguro: "ins.premiums-paid",
@@ -5337,6 +5351,7 @@ export function Study() {
         { id: "rule", label: es ? "La regla 50 · 30 · 20" : "The 50 · 30 · 20 rule", section: "general" },
         { id: "plan", label: es ? "¿Vas dentro del tope?" : "Within your limits?", section: "general" },
         { id: "budgets", label: es ? "Presupuestos" : "Budgets", section: "general" },
+        { id: "flex", label: es ? "Tu número flexible" : "Your flexible number", section: "general" },
         { id: "movers", label: es ? "Qué se movió" : "What moved", section: "general" },
         { id: "time", label: es ? "Entra, sale y queda" : "In, out and left", section: "time" },
         { id: "earnings", label: es ? "De dónde viene tu dinero" : "Where your money comes from", section: "time" },
@@ -5380,7 +5395,8 @@ export function Study() {
       {earnAny && has("study.income-sources") ? <StatFold id="earnings"><EarningsStudy /></StatFold> : null}
       {pricesAny && has("study.prices") ? <StatFold id="prices"><PriceWatchStudy /></StatFold> : null}
       {board?.envelopes.length && has("study.budget-caps") ? <StatFold id="plan"><LimitsCard rows={board.envelopes} /></StatFold> : null}
-      {budgetRows.length && has("study.budgets") ? <StatFold id="budgets"><section className="card bud-card is-study"><div className="bud-head"><Wallet aria-hidden /><h2 className="serif">{es ? "Presupuestos" : "Budgets"}</h2><BudgetsShowCentralPill /><Hint topic="presupuestos" /></div><BudgetRows rows={budgetRows} lang={lang} names={names} /></section></StatFold> : null}
+      {has("study.budgets") ? <StatFold id="budgets"><section className="card bud-card is-study"><div className="bud-head"><Wallet aria-hidden /><h2 className="serif">{es ? "Presupuestos" : "Budgets"}</h2><BudgetsShowCentralPill /><Hint topic="presupuestos" /></div>{budgetRows.length ? <BudgetRows rows={budgetRows} lang={lang} names={names} /> : <p className="bud-empty">{es ? "Todavía no tienes presupuestos. Pon el primero abriendo una categoría en Estructura y fijándole su tope." : "You have no budgets yet. Set the first one by opening a category in Structure and giving it its cap."}</p>}</section></StatFold> : null}
+      {has("study.budgets") ? <StatFold id="flex"><FlexCard /></StatFold> : null}
       {numerosAny && has("study.key-numbers") ? <StatFold id="numeros"><KeyNumbers items={insights} /></StatFold> : null}
       <StudyCharts
         points={points}
@@ -6847,6 +6863,7 @@ export function Settings() {
       <WidgetCard open={openFold === "widget"} onToggle={() => toggle("widget")} />
       <NotifyRow />
       <NoticesFold />
+      <PapeleraFold />
       <DueAlertsRow />
       <BatteryRow />
       {androidBrowser() ? (
@@ -8169,6 +8186,35 @@ function TreePanel({ cat, onClose, exitRef }: { cat: Category; onClose: () => vo
             <button type="button" className="bud-quiet-btn" data-anchor="est-budget-stage" onClick={stageCap}>{t("budget.stage")}</button>
           </div>
         ) : null}
+      </div>
+      {/* LA CLASE FLEXIBLE (cosecha): bajo el presupuesto, su clase — la
+          declara la persona y se prepara como todo en esta tarjeta;
+          Guardar la confirma en el mismo commit. Sin clase, la categoría
+          no cuenta en el número flexible, y el pliegue de Estudio lo
+          dice. */}
+      <div className="tree-budget" data-anchor="est-flex">
+        <div className="tree-budget-head">
+          <Wallet className="size-4 tree-budget-ico" aria-hidden />
+          <span className="tree-budget-lab">{lang === "en" ? "Its class" : "Su clase"}</span>
+          <FieldTip topic="presupuestos" />
+        </div>
+        <div className="tree-budget-row">
+          <span className="tree-budget-btns" role="group" aria-label={lang === "en" ? "Its class" : "Su clase"}>
+            {([["fixed", lang === "en" ? "Fixed" : "Fijo"], ["nonmonthly", lang === "en" ? "Non-monthly" : "No mensual"], ["flexible", "Flexible"]] as const).map(([cls, label]) => (
+              <button
+                key={cls}
+                type="button"
+                className={cat.flexClass === cls ? "bud-cur is-on" : "bud-cur"}
+                aria-pressed={cat.flexClass === cls}
+                data-anchor={`est-flex-${cls}`}
+                onClick={() => patch((c) => ({ ...c, flexClass: c.flexClass === cls ? undefined : cls }), "flex")}
+              >
+                {label}
+              </button>
+            ))}
+          </span>
+          <span className="tree-budget-none">{cat.flexClass ? "" : (lang === "en" ? "Unclassified: it counts in no group." : "Sin clasificar: no cuenta en ningún grupo.")}</span>
+        </div>
       </div>
       {/* 1.3.223 (pedido de Oscar): una línea profesional separa la cabecera de
           la categoría (nombre y color) de su rejilla de subconceptos — sin ella
