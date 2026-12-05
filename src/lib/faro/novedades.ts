@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.619",
+    date: "2026-12-05",
+    level: "menor",
+    title: {
+      es: "«¿Saldo?» vuelve a ser pregunta de dinero",
+      en: "“¿Saldo?” is a money question again",
+    },
+    points: {
+      es: [
+        "Preguntar «¿Saldo?» a solas volvía con un saludo, porque la puerta social leía la palabra como un «saludo» mal escrito; ya contesta el total de tu libro, con sus partes.",
+      ],
+      en: [
+        "Asking “¿Saldo?” on its own came back with a greeting, because the social door read the word as a misspelled “saludo”; it now answers your book's total, with its parts.",
+      ],
+    },
+  },
+  {
     version: "1.3.618",
     date: "2026-12-05",
     level: "grande",

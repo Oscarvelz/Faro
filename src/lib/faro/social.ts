@@ -23,6 +23,10 @@ import { foldQ } from "./lexicon.ts";
 export type SocialKind =
   | "hola" | "dias" | "tardes" | "noches" | "buenas" | "quetal" | "estamos" | "despedida";
 
+/** Las palabras del libro que la onda de un edit nunca reclama
+ * (ola 619): ver la nota en socialKindOf. */
+const BOOK_WORDS_NO_FUZZY = new Set(["saldo", "saldos", "queda", "bolsa"]);
+
 /** La clase de trato de un texto desnudo (sin puntuación, plegado),
  * o null si no es trato a solas. «¿Cómo estás?» y «how are you» ya
  * tienen su respuesta asentada en el espejo y no entran aquí. */
@@ -30,13 +34,24 @@ export function socialKindOf(bare: string, lang: "es" | "en"): SocialKind | null
   const b = bare.trim().replace(/['’]/g, "");
   const exact = socialKindExact(b, lang);
   if (exact) return exact;
+  /* LAS PALABRAS DEL LIBRO QUE LA ONDA NO TOCA (ola 619, la
+   * re-verificación de la cacería contra la viva): la cerca de un
+   * edit presume que ninguna pregunta de dinero cae dentro, y la
+   * medición la desmiente en cuatro palabras — «saldo» y «saldos»
+   * caen a un edit de «saludo», «queda» a dos sustituciones de
+   * «buena» y «bolsa» a un edit de «hola». Dicha a solas, cada una
+   * es una palabra del libro, nunca un saludo mal escrito: la onda
+   * las deja pasar y decide el motor de dinero. Medido sobre 148
+   * palabras del libro y 36 fragmentos en los dos idiomas: solo
+   * estas cuatro caen. */
+  if (BOOK_WORDS_NO_FUZZY.has(b)) return null;
   /* LA ONDA HOSTIL (la cerca de mutaciones): el saludo con una
    * letra caída o cambiada sigue siendo el saludo — la puerta
    * exacta lo dejaba en silencio y la campaña lo acusa. La
    * tolerancia es de palabra: mismo número de palabras y cada
    * palabra igual o a una edición de distancia (las cortas,
-   * exactas); el vocabulario es cerrado, así que ninguna pregunta
-   * de dinero cae dentro de esa cerca. */
+   * exactas); el vocabulario es cerrado, y las cuatro palabras
+   * del libro que sí caen dentro quedan guardadas arriba (619). */
   for (const [form, kind] of SOCIAL_FORMS[lang]) {
     if (typoClose(b, form)) return kind;
   }
