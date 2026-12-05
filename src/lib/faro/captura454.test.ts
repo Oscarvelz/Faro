@@ -46,7 +46,7 @@ describe("captura454 · el paquete 65–67 vive en canon", () => {
 
   it("el hilo del texto reparado (67): la cascada, el delegado y el Camino leen rawR", () => {
     assert.ok(ask2.includes("let folded = normalizeEs(repairGateTypos(foldQ(raw), protect67, lang))"), "la cascada juzga el texto reparado con los nombres del libro protegidos");
-    assert.ok(ask2.includes("const rawR = repairRawText(raw);"), "rawR conserva la voz del usuario");
+    assert.ok(ask2.includes("const rawR = corregirEnFrase630(repairRawText(raw));"), "rawR conserva la voz del usuario — y desde la ola 630, su corrección dentro de la frase: «digo» / «no, …» manda sobre la primera mitad");
     assert.ok(ask2.includes("answerQuestion(state, key, lang, names, rawR, parseCtx, today, c.mode)"), "el delegado y la costura del Camino leen el texto reparado");
     assert.ok(ask2.includes("hipoteticoAnswer(c, folded, rawR, pin?.accountId)"), "el hipotético lee las premisas reparadas");
     assert.ok(ask2.includes("quiero saber|quisiera saber"), "la forma de la pregunta se retira una sola vez antes de la cascada");

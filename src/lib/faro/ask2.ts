@@ -13968,8 +13968,12 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * que sigue al marco), nunca de la frase entera: «¿cuánto
    * tengo guardado para el curso sin contar préstamos?» nombra
    * «guardado» en su pregunta principal y excluye préstamos —
-   * es de ahorros, y esta rama no la toca. */
-  const exclM = /(sin contar|sin incluir|sin lo que|no contando|si no cuento|si no contamos|excluding|not counting|without counting|except)\b/.exec(folded);
+   * es de ahorros, y esta rama no la toca.
+   * OLA 630: el marco oye también el «sin» a secas («sin los
+   * ahorros, ¿cuánto tengo en total?», C363): la bolsa se
+   * sigue leyendo solo del tramo, así que un «sin» que no
+   * nombra bolsa («sin pagar», «sin falta») no abre nada. */
+  const exclM = /(sin contar|sin incluir|sin lo que|no contando|si no cuento|si no contamos|excluding|not counting|without counting|except|sin|without)\b/.exec(folded);
   const exclSpan = exclM ? folded.slice(exclM.index + exclM[0].length, exclM.index + exclM[0].length + 42) : "";
   const exclBag: "savings" | "owed" | "left" | null = !exclM ? null
     : /(ahorr|guardad|apartad|savings|saved|set aside)/.test(exclSpan) ? "savings"
@@ -15560,7 +15564,12 @@ const DEBT_NAME_STOP = new Set(["nadie", "alguien", "quien", "quienes", "todos",
    * («how much do people owe me») tragaba «people» como una
    * persona ausente y declaraba que no estaba en el libro,
    * robándole la frase al total de lo que me deben. */
-  "people", "they", "anyone", "someone", "everyone", "everybody", "you", "he", "she", "we", "gente"]);
+  "people", "they", "anyone", "someone", "everyone", "everybody", "you", "he", "she", "we", "gente",
+  /* OLA 630: los superlativos ingleses tampoco son nombres —
+   * al retirar el artículo «the», «who owes me the least?»
+   * capturaba «least» como persona ausente y esta rama robaba
+   * el superlativo que es de ranking. */
+  "least", "less", "fewest", "biggest", "smallest", "largest", "highest", "lowest"]);
 const DEBT_NAME_CUT = new Set(["desde", "en", "por", "para", "con", "sin", "que", "cuando", "este", "esta", "mes", "ano", "semana", "hoy", "ayer", "manana",
   /* REGLA DE 50 DE DEUDAS (2026-12-03): el vocabulario de corte
    * era solo español y la captura inglesa tras «i owe» tragaba
@@ -15572,7 +15581,12 @@ const DEBT_NAME_CUT = new Set(["desde", "en", "por", "para", "con", "sin", "que"
 function debtNameAfter(folded: string, re: RegExp): string | null {
   const m = folded.match(re);
   if (!m) return null;
-  const raw = (m[1] ?? "").replace(/[^a-z\s]/g, " ").split(/\s+/).filter((w) => w && !["el", "la", "los", "las", "un", "una", "de", "del", "o", "y"].includes(w));
+  /* OLA 630: los artículos ingleses se retiran como los
+   * españoles — «did I lend the Cousin» capturaba «the» como
+   * primera palabra y el corte la mataba antes de leer el
+   * nombre, así que la falta por nombre inglesa con artículo
+   * caía en silencio donde la española se declaraba. */
+  const raw = (m[1] ?? "").replace(/[^a-z\s]/g, " ").split(/\s+/).filter((w) => w && !["el", "la", "los", "las", "un", "una", "de", "del", "o", "y", "the", "a", "an"].includes(w));
   const words: string[] = [];
   for (const w of raw) { if (DEBT_NAME_CUT.has(w)) break; words.push(w); }
   if (!words.length || words.length > 3) return null;
@@ -15810,6 +15824,34 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
     if (candOwed && personInBook(c, foldQ(candOwed))) return noDebtWith(c, candOwed, "owed");
     // Sin persona nombrada no es esta rama: «¿quién me debe?» cae a la
     // rama del listado, no al silencio.
+  }
+  /* OLA 630 · EL PRESTAR NOMBRADO (la otra mitad de la
+   * corrección de la persona, C518, y su control C519):
+   * «¿cuánto le presté a X?» no tenía puerta en ninguna
+   * dirección — con el nombre en el libro callaba igual que
+   * con el nombre ausente, mientras su espejo «¿cuánto me
+   * debe X?» sí respondía. Es la misma deuda por el otro
+   * verbo: la persona nombrada tras «le presté / presté /
+   * i lent» se juzga con las mismas tres salidas de la rama
+   * de arriba — su cifra, el revés si vive en el lado
+   * contrario, la falta por nombre si no vive en el libro —
+   * y la persona en el libro sin préstamo cae en el cero
+   * declarado. Sin nombre no es esta rama: «¿cuánto
+   * presté?» a secas sigue su camino. Y el total histórico
+   * («¿cuánto le presté a X en total?», DE-32) no es esta
+   * puerta: esta rama dice el saldo vivo, no la suma de lo
+   * prestado en la vida, y servirlo como si fuera el total
+   * sería una cifra falsa — la forma con «en total» queda
+   * fuera entera. */
+  if (/(le preste|preste a|preste|i lent|did i lend|have i lent)/.test(folded) && !/(mas que|more than|en total|in total|en la vida|altogether)/.test(folded)) {
+    const p = findIn(owed);
+    if (p) return { kind: "answer", family: "deudas", verdict: L(c.lang, `A ${p.name} le prestaste y te debe ${c.money(p.left)}.`, `You lent ${p.name} and they owe you ${c.money(p.left)}.`), pieces: [{ label: p.name, minor: p.left }], note: null, source: ["cobros.mideben"], lines: p.active };
+    const q = findIn(owe);
+    if (q) return { kind: "answer", family: "deudas", verdict: L(c.lang, `Al revés: a ${q.name} no le prestaste tú — eres tú quien le debe ${c.money(q.left)}.`, `The other way around: you didn't lend ${q.name} — you're the one who owes them ${c.money(q.left)}.`), pieces: [{ label: q.name, minor: q.left }], note: null, source: ["cobros.mideben", "cobros.debo"], lines: q.active };
+    const candLent = debtNameAfter(folded, /(?:le preste|preste|i lent|lent)\s+(?:a\s+|to\s+)?([a-z]+(?:\s+[a-z]+){0,2})/)
+      ?? debtNameAfter(folded, /(?:did i lend|have i lent)\s+([a-z]+(?:\s+[a-z]+){0,2})/);
+    if (candLent && !personInBook(c, foldQ(candLent))) return noSuchPerson(c, candLent, "owed");
+    if (candLent && personInBook(c, foldQ(candLent))) return noDebtWith(c, candLent, "owed");
   }
   // OLA 12: «¿a quién le debo?» se juzga ANTES de la rama «le debo» —
   // esa rama la tragaba y la devolvía en silencio cuando no había
@@ -20223,6 +20265,101 @@ function registroAnswer(c: Ctx, folded: string, rawR: string, bareSelf: string, 
   return null;
 }
 
+/* OLA 630 · LA CORRECCIÓN DENTRO DE LA FRASE (clase 10 del
+ * registro de la cacería: C275, C396, C514–C519, C592, C685,
+ * C847, C849, C851): quien pregunta se corrige en la misma
+ * frase — «¿cuánto gasté en la casa, digo, en el
+ * supermercado?», «¿puedo gastar 2000, no, 200?», «¿cuánto
+ * debo del préstamo, no, de la tarjeta?» — y el motor servía
+ * lo primero nombrado, o lo que su prioridad interna
+ * prefiriera (el préstamo contra la tarjeta, la casa contra
+ * el súper), porque ninguna puerta leía la marca de
+ * corrección. La corrección manda: el texto que lee la
+ * cascada se reescribe aquí, una sola vez, con la mitad
+ * corregida en el lugar de la desechada — tanto el plegado
+ * como el texto reparado que lee el delegado heredado
+ * (la corrección del monto, C516, vive en ese delegado). Las formas de la
+ * cola: si es pregunta entera, manda sola; si trae «sin»,
+ * se suma como exclusión; si trae monto, reemplaza el
+ * último monto de la cabeza; si trae preposición o
+ * artículo, empalma en el último tramo de su clase. Sin
+ * empalme seguro no hay reescritura: la frase sigue tal
+ * cual. La corrección en cadena ya mandaba (C303): esto es
+ * su gemela dentro de la frase suelta. */
+function corregirEnFrase630(f0: string): string {
+  let f = f0;
+  for (let iter = 0; iter < 3; iter++) {
+    let mi = -1;
+    let mlen = 0;
+    const marks: { i: number; l: number }[] = [];
+    const mNo = f.match(/,\s*no\s*,|\bno\s*,/i);
+    if (mNo && mNo.index !== undefined) marks.push({ i: mNo.index, l: mNo[0].length });
+    const mWord = f.match(/\b(digo|perdón|perdon|sorry|mejor dicho|i mean)\b[:,]?/i);
+    if (mWord && mWord.index !== undefined) marks.push({ i: mWord.index, l: mWord[0].length });
+    if (!marks.length) return f;
+    marks.sort((a, b) => b.i - a.i);
+    mi = marks[0].i;
+    mlen = marks[0].l;
+    const head = f.slice(0, mi).replace(/[,.?\s]+$/, "").trim();
+    const tail = f.slice(mi + mlen).replace(/^\s+/, "").replace(/[?¿!.\s]+$/, "").trim();
+    if (head.split(/\s+/).length < 2 || tail.length < 2) return f;
+    const q = head.startsWith("¿") || /\?\s*$/.test(f) ? "?" : "";
+    let next: string | null = null;
+    if (/^(sin|without)\b/i.test(tail)) {
+      next = `${head}, ${tail}`;
+    } else if (/^(cuanto|cuánto|cuanta|cuánta|cuantos|cuántos|cuantas|cuántas|que|qué|como|cómo|cuando|cuándo|donde|dónde|cual|cuál|cuales|cuáles|quien|quién|quienes|quiénes|puedo|debo|tengo|hay|es|son|cuesta|vale|how|what|when|where|which|who|can|could|do|does|did|is|are|will|would)\b/i.test(tail)) {
+      next = (head.startsWith("¿") && !tail.startsWith("¿") ? "¿" : "") + tail;
+    } else if (/^(\$|c\$)?\s*\d/.test(tail)) {
+      const amts = [...head.matchAll(/(\$|c\$)?\s*\d[\d.,]*/g)];
+      const last = amts[amts.length - 1];
+      if (last && last.index !== undefined) {
+        const before = head.slice(0, last.index);
+        next = before + (before && !before.endsWith(" ") ? " " : "") + tail + head.slice(last.index + last[0].length);
+      }
+    } else {
+      const pp = /^(del|de)\b/i.test(tail) ? ["del", "de"]
+        : /^(al|a)\b/i.test(tail) ? ["al", "a"]
+        : /^(en|in|on)\b/i.test(tail) ? ["en", "in", "on"]
+        : /^(para|for)\b/i.test(tail) ? ["para", "for"]
+        : /^(con|with)\b/i.test(tail) ? ["con", "with"]
+        : /^(por)\b/i.test(tail) ? ["por"]
+        : null;
+      const anchors = pp ?? ["el", "la", "los", "las", "un", "una", "mi", "tu", "su", "al", "del", "the", "a", "an", "my"];
+      const re = new RegExp(`\\b(${anchors.join("|")})\\b`, "gi");
+      let lastIdx = -1;
+      let mm: RegExpExecArray | null;
+      while ((mm = re.exec(head))) lastIdx = mm.index;
+      if (lastIdx >= 0) {
+        const discarded = head.slice(lastIdx);
+        if (discarded.split(/\s+/).length <= 3 && tail.split(/\s+/).length <= 4
+          && !/^(gaste|gasté|gasto|pague|pagué|pago|debo|tengo|compre|compré|compro|cobra|vence|es|son|hay|cuesta|vale)\b/i.test(tail)) {
+          next = head.slice(0, lastIdx) + tail;
+        }
+      }
+      /* Sin ancla de artículo: el nombre desnudo tras el verbo
+       * («did I lend Carlos, I mean, the Cousin», «me debe
+       * Carlos, digo, el Primo») — la cola con artículo
+       * reemplaza la última palabra si la precede un verbo de
+       * deuda o de pago. */
+      if (next === null && /^(el|la|los|las|the|a|an)\b/i.test(tail)) {
+        const hw = head.split(/\s+/);
+        const lastW = hw[hw.length - 1] ?? "";
+        const prevW = hw[hw.length - 2] ?? "";
+        if (lastW.length >= 3 && !/\d/.test(lastW)
+          && /^(lend|lent|preste|presté|presto|prestó|owe|owes|debe|deben|pague|pagué|pago|pagó|llame|llamé|llamo)$/i.test(prevW)
+          && tail.split(/\s+/).length <= 4) {
+          next = hw.slice(0, -1).join(" ") + " " + tail;
+        }
+      }
+    }
+    if (next === null) return f;
+    const nf = next + (q && !next.endsWith("?") ? q : "");
+    if (nf === f) return f;
+    f = nf;
+  }
+  return f;
+}
+
 function answerBankQuestionInner(
   state: LedgerState,
   key: string,
@@ -20628,6 +20765,9 @@ function answerSingle(
     .replace(/\s*\b(por favor|please)\b\s*/g, " ")
     .replace(/\s+\?$/, "?")
     .trim();
+  /* OLA 630: la corrección dentro de la frase manda sobre el
+   * texto que lee la cascada (ver corregirEnFrase630). */
+  folded = corregirEnFrase630(folded);
   /* OLA 67 · EL TEXTO REPARADO CONSERVA LA VOZ DEL USUARIO: los
    * lectores de premisas leen rawR, y su primera versión era el
    * texto PLEGADO — los rótulos salían sin acentos ni mayúsculas
@@ -20644,7 +20784,7 @@ function answerSingle(
     const r = repairGateTypos(f, protect67, lang);
     return r === f ? tok : r;
   });
-  const rawR = repairRawText(raw);
+  const rawR = corregirEnFrase630(repairRawText(raw));
   const { display, rateE4 } = state.settings;
   const reading = readAdvisor(state, key, lang, names, { today: new Date(`${today}T12:00:00`) });
   const c: Ctx = {

@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.630",
+    date: "2026-12-05",
+    level: "menor",
+    title: {
+      es: "Si te corriges en la misma frase, la corrección manda",
+      en: "If you correct yourself mid-sentence, the correction rules",
+    },
+    points: {
+      es: [
+        "«¿Cuánto gasté en la casa, digo, en el supermercado?», «¿cuánto debo del préstamo, no, de la tarjeta?» y «¿puedo gastar 2000, no, 200?» recibían la primera mitad de la frase, o la suma de las dos: la corrección quedaba ignorada. Ahora el Asesor oye el «no», el «digo» y el «perdón» y responde la mitad corregida, en cualquier familia: la partida, el mes, la deuda, el monto y la persona. Y su espejo también nació: «¿cuánto le presté a alguien?» ya tiene puerta, con su cifra si está en tu libro y con la falta dicha si el nombre no está.",
+      ],
+      en: [
+        "\"How much did I spend on the house, I mean, on groceries?\", \"how much do I owe on the loan, no, on the card?\" and \"can I spend 2000, no, 200?\" used to get the first half of the sentence, or the sum of both: the correction was ignored. Now the Advisor hears the \"no\", the \"I mean\" and the \"sorry\" and answers the corrected half, in any family: the item, the month, the debt, the amount and the person. And its mirror was born too: \"how much did I lend someone?\" now has a door, with its figure if they're in your book and the absence said out loud if the name isn't.",
+      ],
+    },
+  },
+  {
     version: "1.3.629",
     date: "2026-12-05",
     level: "menor",
