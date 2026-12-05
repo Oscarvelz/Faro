@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.621",
+    date: "2026-12-05",
+    level: "menor",
+    title: {
+      es: "La exclusión ya resta, no se invierte",
+      en: "Excluding now subtracts — it no longer flips",
+    },
+    points: {
+      es: [
+        "Preguntar «si no cuento la casa, ¿cuánto gasté?» servía la casa sola, y «¿cuánto tengo sin contar mis ahorros?» servía los ahorros solos: lo excluido se volvía la respuesta. Ahora la exclusión resta en el gasto y en el total, con la parte excluida nombrada y su cifra.",
+      ],
+      en: [
+        "Asking “if I don't count the house, how much did I spend?” served the house alone, and “how much do I have not counting my savings?” served the savings alone: the excluded part became the answer. Now the exclusion subtracts in spending and in the total, with the excluded part named and its figure shown.",
+      ],
+    },
+  },
+  {
     version: "1.3.620",
     date: "2026-12-05",
     level: "menor",

@@ -4285,7 +4285,15 @@ function exclusionIn(state: LedgerState, names: Namer, folded: string, pool?: Li
    * y declaraba su ausencia. Sin/contra un verbo de gasto en
    * gerundio no hay exclusión: hay un mundo que se apaga. */
   if (/(sin|without)\s+(gastando|comprando|pagando|gastar|comprar|pagar|spending|buying|paying|spend|buy|pay)\b/.test(folded)) return null;
-  const m = /\b(?:sin|without|excepto|except|excluding|minus|not counting) (?:(?:contar|contando|counting) )?(?:for )?(?:el |la |los |las |the )?([a-z0-9][a-z0-9 ]{2,})/.exec(folded);
+  const m = /\b(?:sin|without|excepto|except|excluding|minus|not counting) (?:(?:contar|contando|counting) )?(?:for )?(?:el |la |los |las |the )?([a-z0-9][a-z0-9 ]{2,})/.exec(folded)
+    /* OLA 621 · LA EXCLUSIÓN INVERTIDA (la clase 1 de la cacería,
+     * su forma peor en C47): el marco condicional «si no cuento
+     * la casa» no lo oía ningún operador, y la palabra excluida
+     * se volvía el blanco — «si no cuento la casa, ¿cuánto gasté
+     * en diciembre?» servía la casa sola ($949.99) en vez de
+     * diciembre sin ella ($469.99). El marco entra como operador
+     * con su ciudadano detrás, en los dos idiomas. */
+    ?? /\b(?:si no (?:cuento|cuentas|cuenta|contamos|contar)|no contando|if i (?:don t|dont|do not) count|if we (?:don t|dont|do not) count) (?:(?:el|la|los|las|the) )?([a-z0-9][a-z0-9 ]{2,})/.exec(folded);
   if (!m) return null;
   const hit = citizenByName(state, names, m[1], pool, namesOther);
   if (!hit) return null;
@@ -13629,10 +13637,38 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
     && /(guardad|ahorr|apartad|savings|saved|set aside)/.test(folded)
     && /(sin contar|sin lo que|sin incluir|no cuentes|excluding|not counting|without counting)/.test(folded);
   if (exclusionVeto) return null;
+  /* OLA 621 · LA EXCLUSIÓN INVERTIDA, EN EL TOTAL (C47): «¿cuánto
+   * tengo sin contar mis ahorros?» servía la bolsa excluida sola
+   * ($200 de ahorros), porque nombrar la bolsa cedía la pregunta
+   * entera a su familia. La exclusión sobre UNA bolsa del total
+   * es una resta del total, como el neto resta las deudas: la
+   * bolsa nombrada queda fuera, nombrada con su cifra, y el
+   * resto se da con sus partes. El veto de arriba (solo +
+   * guardado + exclusión) sigue mandando: esa forma pide la
+   * bolsa, no el total. La bolsa se lee del tramo EXCLUIDO (lo
+   * que sigue al marco), nunca de la frase entera: «¿cuánto
+   * tengo guardado para el curso sin contar préstamos?» nombra
+   * «guardado» en su pregunta principal y excluye préstamos —
+   * es de ahorros, y esta rama no la toca. */
+  const exclM = /(sin contar|sin incluir|sin lo que|no contando|si no cuento|si no contamos|excluding|not counting|without counting|except)\b/.exec(folded);
+  const exclSpan = exclM ? folded.slice(exclM.index + exclM[0].length, exclM.index + exclM[0].length + 42) : "";
+  const exclBag: "savings" | "owed" | "left" | null = !exclM ? null
+    : /(ahorr|guardad|apartad|savings|saved|set aside)/.test(exclSpan) ? "savings"
+    : /(lo que me deben|lo prestado|lo que preste|me deben|owed to me|what i am owed|money i lent|i lent)/.test(exclSpan) ? "owed"
+    : /(la queda|mi queda|el sobrante|the left|my left)/.test(exclSpan) ? "left"
+    : null;
+  /* La cesión se levanta solo si la pregunta pide el total: sin
+   * señal de totalidad, la exclusión es de otra familia. La señal
+   * incluye el núcleo «¿cuánto tengo…?» con la exclusión como
+   * única cola — bareHave es forma exacta y no la oye, pero la
+   * resta pedida es de esta casa. */
+  const haveCore = /^(cuanto tengo|cuanto dinero tengo|how much do i have|how much money do i have)\b/.test(bare)
+    || /(cuanto tengo|cuanto dinero tengo|how much do i have|how much money do i have)$/.test(bare);
+  const exclTotal = exclBag !== null && (bareHave || bareMoney || bareSaldo || moneyHow || curBare || totalityAlone || haveCore);
   const joinAsked = (bagsNamed >= 2 && /(en total|junto|sumando|suma|total|todo|contando|counting|everything|add|count|altogether)/.test(folded)) || joinVerbOwed || totalityAlone;
   const yesNoAsked = bareMoney || /(tengo feria|me queda algo|estoy limpio)/.test(folded);
   const noSeparate = /(checking|pendings?|cuenta principal|cuenta corriente|en la bolsa|de debito|tarjeta de debito)/.test(folded);
-  if ((classNamed && !genericOnly) || instrumentNamed || (!moneyHow && !bareMoney && !bareHave && !bareSaldo && !netAsked && !dispAsked && !walkAsked && !thresholdAsked && !joinAsked && !curBare)) return null;
+  if (((classNamed && !genericOnly) || instrumentNamed || (!moneyHow && !bareMoney && !bareHave && !bareSaldo && !netAsked && !dispAsked && !walkAsked && !thresholdAsked && !joinAsked && !curBare)) && !exclTotal) return null;
   const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
   const stock = savingsStock(c.state, c.key);
   const nb = netBalance(c.state, c.today);
@@ -13647,6 +13683,29 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
     return { kind: "answer", family: "total", verdict: L(c.lang, "En total, tu libro no guarda dinero en ningún lado todavía: ni queda del mes, ni ahorros, ni préstamos dados por cobrar. Lo que se anote, se suma aquí.", "In total, your book doesn't hold money anywhere yet: no month's left, no savings, and no loans given to collect. Whatever gets recorded adds up here."), pieces: [], note: note5, source: ["libros.lineas", "ahorros.stock", "cobros.mideben"], lines: 0 };
   }
   const bagsTxt = L(c.lang, `${c.money(left)} de queda de hoy, ${c.money(stock.total)} en ahorros y ${c.money(nb.owed)} que te deben`, `${c.money(left)} of today's left, ${c.money(stock.total)} in savings and ${c.money(nb.owed)} owed to you`);
+  /* OLA 621 · EL TOTAL SIN UNA BOLSA: la resta pedida sobre una
+   * de las tres bolsas, con la bolsa excluida nombrada con su
+   * cifra y el total completo a la vista — la misma forma que el
+   * neto usa con las deudas. */
+  if (exclTotal) {
+    const bagMinor = exclBag === "savings" ? stock.total : exclBag === "owed" ? nb.owed : left;
+    const bagName = exclBag === "savings" ? L(c.lang, "tus ahorros", "your savings") : exclBag === "owed" ? L(c.lang, "lo que te deben", "what you're owed") : L(c.lang, "tu queda de hoy", "your left today");
+    const bagLabel = exclBag === "savings" ? L(c.lang, "En ahorros", "In savings") : exclBag === "owed" ? L(c.lang, "Que te deben", "Owed to you") : L(c.lang, "Tu queda de hoy", "Your left today");
+    const rest = total - bagMinor;
+    const restTxt = exclBag === "savings"
+      ? L(c.lang, `${c.money(left)} de queda de hoy y ${c.money(nb.owed)} que te deben`, `${c.money(left)} of today's left and ${c.money(nb.owed)} owed to you`)
+      : exclBag === "owed"
+        ? L(c.lang, `${c.money(left)} de queda de hoy y ${c.money(stock.total)} en ahorros`, `${c.money(left)} of today's left and ${c.money(stock.total)} in savings`)
+        : L(c.lang, `${c.money(stock.total)} en ahorros y ${c.money(nb.owed)} que te deben`, `${c.money(stock.total)} in savings and ${c.money(nb.owed)} owed to you`);
+    const exPieces = [...pieces.filter((p) => p.label !== bagLabel), { label: bagLabel, minor: -bagMinor }, { label: L(c.lang, "Tu total sin esa bolsa", "Your total without that bag"), minor: rest }];
+    return {
+      kind: "answer", family: "total",
+      verdict: L(c.lang, `Sin contar ${bagName} (${c.money(bagMinor)}), tienes ${c.money(rest)}: ${restTxt}. Con ${bagName}, tu total es ${c.money(total)} (${bagsTxt}).`, `Not counting ${bagName} (${c.money(bagMinor)}), you have ${c.money(rest)}: ${restTxt}. Counting ${bagName}, your total is ${c.money(total)} (${bagsTxt}).`),
+      pieces: exPieces.slice(0, 5),
+      note: note5, source: ["libros.lineas", "ahorros.stock", "cobros.mideben"], lines: 0,
+      actions: reportDoor(c, "ahorros.stock", "Ver mis ahorros", "See my savings"),
+    };
+  }
   /* EL NETO (hueco 5): la resta pedida en palabras se hace, con
    * las dos cifras a la vista: el total y lo que debes. */
   if (netAsked) {
