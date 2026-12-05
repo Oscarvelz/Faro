@@ -48,6 +48,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.611",
+    date: "2026-12-04",
+    level: "grande",
+    topic: "preguntar-asesor",
+    title: {
+      es: "Los seguimientos aprenden dos cambios nuevos",
+      en: "Follow-ups learn two new changes",
+    },
+    points: {
+      es: [
+        "El porcentaje ahora es un cambio del hilo: tras «Si ahorro el 10% de mi salario, ¿cuánto sería eso?», «¿Y el 20%?» recalcula y responde solo el resultado. El monto de la condición corre la misma suerte: «¿Y $200?» tras preguntar por $100.",
+        "La selección también: tras «¿Cuál es mi gasto más fuerte?», «¿Y el menor?» sirve el gasto menor, y al revés igual. Antes los dos caían en la explicación larga de siempre.",
+        "Cuando un cambio no se puede aplicar, la respuesta es corta: dos líneas que dicen que no se pudo y cómo pedirlo, sin citar tu pregunta anterior ni recitar listas.",
+      ],
+      en: [
+        "The percentage is now a change the thread applies: after “If I save 10% of my salary, how much would that be?”, “And 20%?” recomputes and answers with just the result. The amount in the condition gets the same treatment: “And $200?” after asking about $100.",
+        "Selection too: after “What is my biggest expense?”, “And the smallest?” serves the smallest expense, and the other way around as well. Both used to fall into the same long explanation.",
+        "When a change can't be applied, the answer is short now: two lines saying it couldn't be done and how to ask for it, without quoting your previous question or reciting lists.",
+      ],
+    },
+  },
+  {
     version: "1.3.610",
     date: "2026-12-04",
     level: "grande",

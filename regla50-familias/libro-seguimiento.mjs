@@ -1,3 +1,4 @@
+// @ts-nocheck — módulo de trabajo de la granja de bancos; lo importa un test de la app desde la 1.3.611 y no forma parte del programa de tipos.
 // EL LIBRO DE SEGUIMIENTO (Regla de 50, familias) — la foto a mano.
 //
 // KEY 2026-10 · TODAY 2026-10-22 (jueves) · display USD · tasa 36.6243.

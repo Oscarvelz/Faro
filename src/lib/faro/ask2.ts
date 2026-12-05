@@ -17194,7 +17194,40 @@ function followUpRewrite(state: LedgerState, key: string, names: Namer, frame: C
   // que no lo trae es el mismo eje con la otra mano: se cose en la
   // pregunta reescrita y el resto lo consume como el intercambio.
   const insert = cit2 && !oldCit ? cit2 : null;
-  if (!p2 && !excl && !person2 && !acct2 && !swap && !insert) return null;
+  /* ESCUDRIÑIO · FRENTE D (2026-12-04): LOS DOS EJES QUE FALTABAN.
+   * (1) PORCENTAJE O MONTO de la condición: «¿Y el 20%?» tras «Si
+   * ahorro el 10% de mi salario…» — el porcentaje es un parámetro
+   * de la pregunta anterior, como el período. El monto corre la
+   * misma suerte con su cerca: la pregunta guardada trae UN solo
+   * monto con signo ($). (2) SELECCIÓN: «¿Y el menor?» tras «¿cuál
+   * es mi gasto más fuerte?» — mayor y menor son el parámetro de
+   * selección de extremos. Los dos ejes se detectan sobre el texto
+   * del turno y se sustituyen en la pregunta guardada, como los
+   * demás; su aplicación se sirve SIN eco (corrección 3 del
+   * frente: si el seguimiento se aplica, responde solo el
+   * resultado recalculado). */
+  const pctInQ = /(\d+(?:[.,]\d+)?)\s*(%|por ciento|percent)/.exec(frame.question);
+  const pctInF = /(\d+(?:[.,]\d+)?)\s*(%|por ciento|percent)/.exec(f);
+  const pctAxis = pctInQ && pctInF && pctInQ[1] !== pctInF[1] ? { from: pctInQ[0], to: pctInF[0], label: pctInF[0] } : null;
+  const amtInQ = [...frame.question.matchAll(/\$\s*(\d+(?:[.,]\d+)?)/g)];
+  const amtInF = /\$\s*(\d+(?:[.,]\d+)?)/.exec(f);
+  const amtAxis = !pctAxis && amtInQ.length === 1 && amtInF && amtInQ[0][1] !== amtInF[1] ? { from: amtInQ[0][0], to: amtInF[0], label: amtInF[0] } : null;
+  const EXTREMES: { span: string; side: "max" | "min" }[] = [
+    { span: "most expensive", side: "max" }, { span: "mas fuerte", side: "max" }, { span: "mas grande", side: "max" },
+    { span: "mas caro", side: "max" }, { span: "mas alto", side: "max" }, { span: "el mayor", side: "max" },
+    { span: "la mayor", side: "max" }, { span: "biggest", side: "max" }, { span: "largest", side: "max" },
+    { span: "highest", side: "max" }, { span: "mayor", side: "max" },
+    { span: "mas chico", side: "min" }, { span: "mas chica", side: "min" }, { span: "mas pequeno", side: "min" },
+    { span: "mas pequena", side: "min" }, { span: "el menor", side: "min" }, { span: "la menor", side: "min" },
+    { span: "smallest", side: "min" }, { span: "lowest", side: "min" }, { span: "cheapest", side: "min" },
+    { span: "least", side: "min" }, { span: "menor", side: "min" },
+  ];
+  const extremeInQ = EXTREMES.find((e) => wholeWordIn(frame.question, e.span));
+  const extremeInF = EXTREMES.find((e) => wholeWordIn(f, e.span));
+  const selAxis = extremeInQ && extremeInF && extremeInQ.side !== extremeInF.side
+    ? { from: extremeInQ.span, to: extremeInF.span, askSpan: extremeInF.span }
+    : null;
+  if (!p2 && !excl && !person2 && !acct2 && !swap && !insert && !pctAxis && !amtAxis && !selAxis) return null;
   // OLA 35 (Q35-9): EL TOTAL ES STOCK DE HOY Y NO TIENE EJE DE
   // PERÍODO — la rama de período AÑADÍA la frase a su pregunta
   // («¿cuánto dinero tengo en total? el mes pasado») y la familia
@@ -17216,6 +17249,9 @@ function followUpRewrite(state: LedgerState, key: string, names: Namer, frame: C
   if (acct2) rest = replaceWholeWord(rest, acct2, " ");
   if (swap) rest = replaceWholeWord(rest, swap.cit2.span, " ");
   if (insert) rest = replaceWholeWord(rest, insert.span, " ");
+  if (pctAxis && pctInF) rest = rest.replace(pctInF[0], " ");
+  if (amtAxis && amtInF) rest = rest.replace(amtInF[0], " ");
+  if (selAxis) rest = replaceWholeWord(rest, selAxis.askSpan, " ");
   if (reroutedWord) rest = replaceWholeWord(rest, reroutedWord, " ");
   /* GUARDA DE PERSONA (examen de conversaciones, 2026-11-28):
    * la forma entera también es seguimiento — «¿y a Tía Rosa
@@ -17369,6 +17405,24 @@ function followUpRewrite(state: LedgerState, key: string, names: Namer, frame: C
     });
     forkParts.push(insert.folded);
   }
+  /* ESCUDRIÑIO · FRENTE D: la aplicación de los dos ejes nuevos
+   * (su detección vive arriba, junto a la del ciudadano). */
+  const oldPartsCount = parts.length;
+  if (pctAxis) {
+    q = q.replace(pctAxis.from, pctAxis.to);
+    parts.push({ solo: L(lang, `cambié solo el porcentaje, a «${pctAxis.label}»`, `I changed only the percentage, to "${pctAxis.label}"`), plain: L(lang, `el porcentaje a «${pctAxis.label}»`, `the percentage to "${pctAxis.label}"`) });
+    forkParts.push(pctAxis.label);
+  }
+  if (amtAxis) {
+    q = q.replace(amtAxis.from, amtAxis.to);
+    parts.push({ solo: L(lang, `cambié solo el monto, a «${amtAxis.label}»`, `I changed only the amount, to "${amtAxis.label}"`), plain: L(lang, `el monto a «${amtAxis.label}»`, `the amount to "${amtAxis.label}"`) });
+    forkParts.push(amtAxis.label);
+  }
+  if (selAxis) {
+    q = replaceWholeWord(q, selAxis.from, selAxis.to);
+    parts.push({ solo: L(lang, `cambié solo la selección, a «${selAxis.to}»`, `I changed only the selection, to "${selAxis.to}"`), plain: L(lang, `la selección a «${selAxis.to}»`, `the selection to "${selAxis.to}"`) });
+    forkParts.push(selAxis.to);
+  }
   if (!parts.length) {
     /* GUARDA DE PERSONA (2026-11-28): el re-servir sin cambios
      * exige que el turno conserve el alcance del marco. Si el
@@ -17387,6 +17441,14 @@ function followUpRewrite(state: LedgerState, key: string, names: Namer, frame: C
     if (fullReask && frame.personName && !person2) return null;
     if (fullReask && frame.accountName && !acct2) return null;
     return { question: frame.question, echo: null, fork: frame.forkName };
+  }
+  /* ESCUDRIÑIO · FRENTE D (corrección 3 del frente): cuando el
+   * único cambio es de los ejes nuevos (porcentaje, monto o
+   * selección), la respuesta se sirve SOLA, sin la nota del eco —
+   * el seguimiento aplicado no se anuncia a sí mismo. Mezclado
+   * con un eje viejo, el eco compuesto de siempre manda. */
+  if (oldPartsCount === 0 && parts.length) {
+    return { question: q, echo: null, fork: forkParts.join(" · ") };
   }
   const echo = parts.length === 1
     ? parts[0].solo
@@ -19277,23 +19339,26 @@ function roboGenerico(state: LedgerState, key: string, names: Namer, frame: Conv
 function followUpShaped(raw: string): boolean {
   const f = foldQ(raw).replace(/[¿?¡!.,;]+/g, " ").replace(/\s+/g, " ").trim();
   if (f.split(/\s+/).length > 8) return false;
-  return /^(y|no)\b/.test(f) || periodPhraseIn(f) !== null || /\bsin [a-z]/.test(f);
+  return /^(y|no|and)\b/.test(f) || periodPhraseIn(f) !== null || /\bsin [a-z]/.test(f);
 }
 
 function repairResult(frame: ConvoFrame, lang: Lang, askFrame?: AskFrame | null): BankResult {
   const keep = askFrame ? { frame: askFrame } : {};
   const repairs = (frame.repairs ?? 0) + 1;
   const exhausted = repairs >= 2;
-  /* POD 3 · OLEADA DE SEGUIMIENTO (2026-11-29): algunos marcos no
-   * traen la pregunta guardada y el veredicto imprimía «undefined»
-   * al usuario. Sin pregunta guardada, la frase va sin la cita. */
-  const prevEs = frame.question ? ` («${frame.question}»)` : "";
-  const prevEn = frame.question ? ` ("${frame.question}")` : "";
+  /* ESCUDRIÑIO · FRENTE D (2026-12-04): LA PLANTILLA CORTA — la
+   * vieja citaba la pregunta anterior entera y recitaba el
+   * catálogo de ejes: larga y oscura, y una respuesta que confunde
+   * es peor que ninguna. Dos líneas: no pude aplicar ese cambio, y
+   * la forma corta de pedirlo (un ejemplo breve, no el catálogo).
+   * Sin cita: la frase guardada ya no se imprime aquí, así que el
+   * «undefined» de la oleada POD 3 tampoco puede volver. La forma
+   * agotada conserva su salida: el conteo de intentos y la puerta. */
   return {
     kind: "answer", family: "porque",
     verdict: exhausted
-      ? L(lang, `Llevamos ${repairs} intentos de ajustar tu pregunta anterior${prevEs} y no logro aplicarlo con palabras. El camino seguro es tocar la cifra donde vive: abre su área y desde ahí la ves entera — la puerta está abajo.`, `We've made ${repairs} attempts to adjust your previous question${prevEn} and I can't apply it in words. The sure path is to tap the figure where it lives: open its area and see it whole — the door is below.`)
-      : L(lang, `Eso suena a un ajuste sobre tu pregunta anterior${prevEs}, pero no logro aplicarlo tal como vino. Los ejes que sí puedo cambiar de una pregunta son el período («¿y el mes pasado?»), el concepto («¿y en gasolina?»), la persona o la cuenta si la pregunta las traía, o excluir un concepto de un total («sin la casa»). Dímelo en esa forma y lo recalculo.`, `That sounds like an adjustment to your previous question${prevEn}, but I can't apply it as it came. The axes I can change on a question are the period ("and last month?"), the concept ("and in gas?"), the person or account if the question carried them, or leaving a concept out of a total ("without the house"). Say it in that shape and I'll recompute it.`),
+      ? L(lang, `Llevamos ${repairs} intentos y ese cambio no logro aplicarlo con palabras. El camino seguro es tocar la cifra donde vive: abre su área y desde ahí la ves entera — la puerta está abajo.`, `We've made ${repairs} attempts and I can't apply that change in words. The sure path is to tap the figure where it lives: open its area and see it whole from there — the door is below.`)
+      : L(lang, `Ese cambio no logro aplicarlo tal como vino. Dime qué cambia: el mes, el concepto o el monto, y lo recalculo.`, `I can't apply that change as it came. Tell me what changes: the month, the concept or the amount, and I'll recompute it.`),
     // OLA P3: la reparación explica, no cifra — sus piezas ya no
     // son las del marco. Traerlas presentaba la cifra de la
     // pregunta anterior como si fuera la respuesta a la nueva (el

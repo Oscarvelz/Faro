@@ -603,6 +603,7 @@ export const FUNCTION_TOPIC: Record<string, string> = {
   "estudio.flujo": "estudio",
   "estudio.regla": "estudio",
   "asesor.lectura": "asesor",
+  "asesor.trato": "asesor",
   "asesor.escenarios": "asesor",
   "asesor.aprender": "preguntar-asesor",
   "account.name": "nombre",
