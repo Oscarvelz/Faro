@@ -1515,6 +1515,84 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
    * ahorros tienes $0.00» — presentaba el vacío como saldo. Con
    * el libro entero vacío, la frase lo declara. */
   const bookVoid = stock.total === 0 && allLines(c).every((l) => !l.active);
+  /* OLA 629 · EL CAJÓN ÚNICO (clase 8 del registro de la
+   * cacería: C246, C247, C248): todo LUGAR del dinero (el
+   * banco, mi cuenta, el efectivo, la casa) y todo DESTINO
+   * del ahorro (para la casa, para un viaje) que no nombra
+   * un bolsillo ni una clase del libro caía a este veredicto
+   * y recibía el stock del apartado como si fuera la cifra
+   * de ese lugar o de ese destino — $200.00 servidos como
+   * «el banco» de un libro que conoce $1,830.01 junto. El
+   * libro no separa el dinero por dónde está ni el ahorro
+   * por destino: cuando el lugar o el destino no resuelve
+   * (el bolsillo nombrado ya respondió arriba, en su rama;
+   * la clase nombrada la sirve tgt61), la respuesta lo
+   * DECLARA y da la cifra junta que el libro sí conoce —
+   * para el lugar, todo el dinero junto con sus bolsas;
+   * para el destino, el ahorro entero. La cuenta de
+   * ahorros nombrada como tal ES el guardado (fallo de
+   * Oscar, 2026-11-30) y no entra: la sirve el stock. */
+  if (!tgt61 && !bookVoid) {
+    const place629: { es: string; en: string } | null =
+      /(en el banco|en mi banco|en un banco|en la banco)/.test(folded) ? { es: "del banco", en: "for the bank" }
+      : /(in the bank|at the bank|in my bank)/.test(folded) ? { es: "del banco", en: "for the bank" }
+      : /(en efectivo|en cash)/.test(folded) ? { es: "del efectivo", en: "for cash" }
+      : /(in cash)/.test(folded) ? { es: "del efectivo", en: "for cash" }
+      : /(en casa)/.test(folded) && /(tengo|guardad|ahorrad|hay)/.test(folded) ? { es: "de la casa", en: "for money kept at home" }
+      : /(at home)/.test(folded) && /(have|saved)/.test(folded) ? { es: "de la casa", en: "for money kept at home" }
+      : (/(en mi cuenta|en la cuenta|en tu cuenta)/.test(folded) && !/cuenta(s)? de ahorros/.test(folded)) ? { es: "de tu cuenta", en: "for your account" }
+      : (/(in my account|in the account|in my checking)/.test(folded) && !/savings account/.test(folded)) ? { es: "de tu cuenta", en: "for your account" }
+      : null;
+    if (place629) {
+      const reading629 = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
+      const nb629 = netBalance(c.state, c.today);
+      const total629 = reading629.left + stock.total + nb629.owed;
+      {
+        const bags629: { label: string; minor: number }[] = [];
+        if (reading629.left !== 0) bags629.push({ label: L(c.lang, "Tu queda de hoy", "Your left today"), minor: reading629.left });
+        if (stock.total !== 0) bags629.push({ label: L(c.lang, "En ahorros", "In savings"), minor: stock.total });
+        if (nb629.owed !== 0) bags629.push({ label: L(c.lang, "Que te deben", "Owed to you"), minor: nb629.owed });
+        const bagsTxt629 = L(c.lang,
+          `${c.money(reading629.left)} de queda de hoy, ${c.money(stock.total)} en ahorros y ${c.money(nb629.owed)} que te deben`,
+          `${c.money(reading629.left)} of today's left, ${c.money(stock.total)} in savings and ${c.money(nb629.owed)} owed to you`);
+        return {
+          kind: "answer", family: "ahorros",
+          verdict: L(c.lang,
+            `Tu libro no guarda tu dinero separado por dónde está: no hay una cifra ${place629.es} aparte. Tu dinero junto es ${c.money(total629)} — ${bagsTxt629}.`,
+            `Your book doesn't keep your money separated by where it is: there's no separate figure ${place629.en}. All your money together is ${c.money(total629)} — ${bagsTxt629}.`),
+          pieces: bags629,
+          note: null, source: ["ahorros.stock", "cobros.mideben"], lines: 0,
+          actions: reportDoor(c, "ahorros.stock", "Verlo en Ahorros", "See it in Savings"),
+        };
+      }
+    }
+    const destM629 = folded.match(/\bpara (el |la |un |una |mi |tu |ese |esa |este |esta |los |las )?([a-z0-9 ]{2,36})/)
+      ?? folded.match(/\bfor (the |a |an |my |that |this )?([a-z0-9 ]{2,36})/);
+    if (destM629) {
+      const destSpan = (destM629[2] ?? "")
+        .replace(/[?¿!.\s]+$/, "")
+        .split(/\b(sin|without|except|excluding|not counting)\b/)[0]
+        .trim()
+        .split(/\s+/)
+        .slice(0, 5)
+        .join(" ");
+      const destOk = destSpan.length >= 3
+        && !/(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december|\bmes\b|\bmonth\b|gastar|pagar|comprar|colchon|cushion|emergencia|emergency|retiro|retirement|\bmeta\b|goal|spend|pay|buy)/.test(destSpan)
+        && !/(para (gastar|pagar|comprar)|for (spending|paying|buying))/.test(folded);
+      if (destOk) {
+        const destTxt = ((destM629[1] ?? "") + destSpan).trim();
+        return {
+          kind: "answer", family: "ahorros",
+          verdict: L(c.lang,
+            `Tu libro no separa el ahorro por destino: no hay un bolsillo aparte para ${destTxt}. Todo tu ahorro junto es ${c.money(stock.total)}.`,
+            `Your book doesn't separate savings by purpose: there's no separate pocket for ${destTxt}. All your savings together are ${c.money(stock.total)}.`),
+          pieces: [{ label: L(c.lang, "Ahorros en total", "Savings in total"), minor: stock.total }],
+          note: null, source: ["ahorros.stock"], lines: 0,
+          actions: reportDoor(c, "ahorros.stock", "Verlo en Ahorros", "See it in Savings"),
+        };
+      }
+    }
+  }
   const verdict = cls(/mes|month/) && cls(/apart|set aside|fue a ahorros|went into|into savings/)
     ? L(c.lang, `Este mes apartaste ${c.money(sum.savingsFlow)}.`, `This month you set aside ${c.money(sum.savingsFlow)}.`) + flowFloor
     : tgt61

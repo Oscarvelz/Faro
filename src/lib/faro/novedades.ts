@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.629",
+    date: "2026-12-05",
+    level: "menor",
+    title: {
+      es: "Ni el lugar ni el destino inventan un cajón",
+      en: "Neither place nor purpose invents a drawer",
+    },
+    points: {
+      es: [
+        "«¿Cuánto tengo en el banco?», «¿cuánto tengo en efectivo?» y «¿cuánto tengo guardado para un viaje?» recibían el ahorro entero como si fuera la cifra de ese lugar o de ese destino. Ahora el Asesor lo dice claro: tu libro no separa tu dinero por dónde está ni tu ahorro por destino, y te da la cifra junta que sí conoce — todo tu dinero con sus partes, o todo tu ahorro. Si el lugar o el destino es un bolsillo que tu libro sí guarda por su nombre, ese bolsillo sigue respondiendo el suyo.",
+      ],
+      en: [
+        "\"How much do I have in the bank?\", \"how much do I have in cash?\" and \"how much have I saved for a trip?\" used to get your whole savings as if it were that place's or that purpose's figure. Now the Advisor says it plainly: your book doesn't separate your money by where it is or your savings by purpose, and it gives you the combined figure it does know — all your money with its parts, or all your savings. If the place or purpose is a pocket your book does keep by name, that pocket still answers with its own figure.",
+      ],
+    },
+  },
+  {
     version: "1.3.628",
     date: "2026-12-05",
     level: "menor",
