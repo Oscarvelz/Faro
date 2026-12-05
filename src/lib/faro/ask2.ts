@@ -2899,7 +2899,7 @@ function conteoAnswer(c: Ctx, folded: string): BankResult | null {
       source: ["cobros.cuotas", "libros.lineas"], lines: series.length,
     };
   }
-  if (/tarjeta|card/.test(folded)) {
+  if (/tarjeta|card/.test(folded) && !/(sin contar|sin incluir|excepto|excluyendo|not counting|excluding|except)/.test(folded)) {
     /* PUNTO 4 (examen de conversaciones, 2026-11-28): LAS
      * TARJETAS ANOTADAS SON LAS GUARDADAS — el conteo leía
      * cardsOf, la lista de pantalla, que trae los presets
@@ -2915,7 +2915,7 @@ function conteoAnswer(c: Ctx, folded: string): BankResult | null {
       note: null, source: ["cobros.tarjetas"], lines: cards.length,
     };
   }
-  if (/prestamo|loan/.test(folded) && !/(puedo|can i|could i|deberia|should i)/.test(folded)) {
+  if (/prestamo|loan/.test(folded) && !/(puedo|can i|could i|deberia|should i)/.test(folded) && !/(sin contar|sin incluir|excepto|excluyendo|not counting|excluding|except)/.test(folded)) {
     // REGLA DE 50 DE CONTEO (2026-12-03): el conteo pelado de
     // préstamos («¿cuántos préstamos tengo?») no trae verbo de
     // deuda y moría en silencio: la rama exigía debo/deuda/owe.
@@ -2933,6 +2933,89 @@ function conteoAnswer(c: Ctx, folded: string): BankResult | null {
       verdict: L(c.lang, `Tienes ${loans.length} préstamo${loans.length === 1 ? "" : "s"} recibido${loans.length === 1 ? "" : "s"} anotado${loans.length === 1 ? "" : "s"}.`, `You have ${loans.length} recorded loan${loans.length === 1 ? "" : "s"} you took.`),
       pieces: loans.slice(0, 5).map((x) => ({ label: x.lender, minor: 0 })),
       note: null, source: ["cobros.debo"], lines: loans.length,
+    };
+  }
+  if (/deuda|debt/.test(folded) && !/(puedo|can i|could i|deberia|should i|gobierno|government|(de|tiene|tienen|has|does)\s+(mi|su|my)\s+(hermano|hermana|esposo|esposa|marido|madre|padre|hijo|hija|mama|papa|primo|prima|tio|tia|amigo|amiga|socio|jefe|brother|sister|husband|wife|mother|father|son|daughter|friend|boss|partner))/.test(folded)) {
+    /* CANON 10 CASOS · GRUPO D (2026-12-04): LA DEUDA EN
+     * BLOQUE SÍ ES CONTABLE — «¿cuántas deudas tengo?» pide
+     * el NÚMERO de registros vivos (préstamos recibidos +
+     * tarjetas con saldo), con sus nombres; el total en $ es
+     * otra métrica y no manda en esta respuesta. El fallo de
+     * la 562 («la deuda en abstracto no es un ciudadano
+     * contable») queda sustituido por este canon, posterior
+     * y específico de este espécimen. */
+    const loansD = loansOf(c.state).filter((x) => !x.archived);
+    const cardsD = storedCards(c.state).filter((x) => !x.archived)
+      .map((card) => ({ card, fig: cardFigures(c.state, card, c.today) }))
+      .filter((x) => x.fig.known && x.fig.balance > 0);
+    /* La exclusión nombrada manda en el conteo: «sin contar
+     * las tarjetas» cuenta solo préstamos, y al revés. */
+    const exclD = /(sin contar|sin incluir|excepto|excluyendo|not counting|excluding|except)/.test(folded);
+    const rowsD: Array<{ label: string; minor: number }> = [
+      ...(!exclD || !/prestamo|loan/.test(folded) ? loansD.map((x) => ({ label: x.lender, minor: convertMinor(loanState(c.state, x, c.today).left, x.currency, c.display, c.rateE4) })) : []),
+      ...(!exclD || !/tarjeta|card/.test(folded) ? cardsD.map((x) => ({ label: x.card.name, minor: x.fig.balance })) : []),
+    ];
+    const nD = rowsD.length;
+    return {
+      kind: "answer", family: "conteo",
+      verdict: nD
+        ? L(c.lang, `Tienes ${nD} deuda${nD === 1 ? "" : "s"}: ${rowsD.map((r) => `«${r.label}»`).join(", ")}.`, `You have ${nD} debt${nD === 1 ? "" : "s"}: ${rowsD.map((r) => `“${r.label}”`).join(", ")}.`)
+        : L(c.lang, "No tienes deudas anotadas: ni préstamos recibidos ni tarjetas con saldo.", "You have no recorded debts: no loans taken and no cards with a balance."),
+      pieces: rowsD.slice(0, 5).map((r) => ({ label: r.label, minor: r.minor })),
+      note: L(c.lang, "El conteo nombra cada deuda; lo que suman en dinero es otra pregunta («¿cuánto debo en total?»).", "The count names each debt; what they add up to in money is a different question (“how much do I owe in total?”)."),
+      source: ["cobros.debo", "cobros.tarjetas"], lines: nD,
+    };
+  }
+  if (/gasto|gastos|expense|expenses/.test(folded) && !/(cuantos?\s+meses|how many months)/.test(folded) && !/(puedo|puedes|puede|podria|can i|can you|could i|should i|gobierno|government|(de|tiene|tienen|has|does)\s+(mi|su|my)\s+(hermano|hermana|esposo|esposa|marido|madre|padre|hijo|hija|mama|papa|primo|prima|tio|tia|amigo|amiga|socio|jefe|brother|sister|husband|wife|mother|father|son|daughter|friend|boss|partner))/.test(folded)) {
+    /* CANON 10 CASOS · GRUPO D (2026-12-04): EL GASTO DEL
+     * MES SÍ SE CUENTA — «¿cuántos gastos tengo?» pide el
+     * número de líneas de salida del mes (sin las de rol
+     * ahorro: sacar de ahorros no es gastar), con el mes
+     * declarado y sus conceptos. El fallo de la 562 («los
+     * gastos no se cuentan como ciudadanos») queda
+     * sustituido por este canon. El mes se obedece: el
+     * pasado, el nombrado o este mes por defecto. */
+    if (/\b(hoy|today)\b/.test(folded)) {
+      /* El alcance de hoy manda sobre el del mes: se cuentan
+       * las líneas de salida asentadas hoy, y se declara. */
+      const hoyG = (c.state.months[c.key]?.lines ?? []).filter((l) => l.active && /^(expense|subscription)/.test(l.kind) && roleOf(c.state, l.categoryId) !== "savings" && view(c, l) !== 0 && (l.bookedOn || "") === c.today);
+      return {
+        kind: "answer", family: "conteo",
+        verdict: hoyG.length
+          ? L(c.lang, `Hoy tienes ${hoyG.length} gasto${hoyG.length === 1 ? "" : "s"} anotado${hoyG.length === 1 ? "" : "s"}.`, `Today you have ${hoyG.length} recorded expense${hoyG.length === 1 ? "" : "s"}.`)
+          : L(c.lang, "Hoy no tienes gastos anotados.", "You have no recorded expenses today."),
+        pieces: hoyG.slice(0, 5).map((l) => ({ label: l.concept, minor: view(c, l) })),
+        note: null, source: ["libros.lineas"], lines: hoyG.length,
+      };
+    }
+    let mkG = /(mes pasado|last month)/.test(folded) ? prevKey(c.key) : c.key;
+    let whenEsG = /(mes pasado|last month)/.test(folded) ? "el mes pasado" : "este mes";
+    let whenEnG = /(mes pasado|last month)/.test(folded) ? "last month" : "this month";
+    {
+      const curM = Number(c.key.slice(5, 7));
+      const curY = Number(c.key.slice(0, 4));
+      for (let i = 1; i <= 12; i++) {
+        const [esM, enM] = MONTH_LABELS[String(i)];
+        if (new RegExp(`(^|[^a-z])${esM}([^a-z]|$)`).test(folded) || new RegExp(`(^|[^a-z])${enM.toLowerCase()}([^a-z]|$)`).test(folded)) {
+          const y = i <= curM ? curY : curY - 1;
+          mkG = `${y}-${String(i).padStart(2, "0")}`;
+          whenEsG = `en ${esM}`;
+          whenEnG = `in ${enM}`;
+          break;
+        }
+      }
+    }
+    const outsG = (c.state.months[mkG]?.lines ?? []).filter((l) => l.active && /^(expense|subscription)/.test(l.kind) && roleOf(c.state, l.categoryId) !== "savings" && view(c, l) !== 0);
+    const headEsG = whenEsG === "este mes" ? "Este mes tienes" : whenEsG === "el mes pasado" ? "El mes pasado tuviste" : `En ${whenEsG.slice(3)} tuviste`;
+    const headEnG = whenEnG === "this month" ? "This month you have" : whenEnG === "last month" ? "Last month you had" : `In ${whenEnG.slice(3)} you had`;
+    return {
+      kind: "answer", family: "conteo",
+      verdict: outsG.length
+        ? L(c.lang, `${headEsG} ${outsG.length} gasto${outsG.length === 1 ? "" : "s"} anotado${outsG.length === 1 ? "" : "s"}.`, `${headEnG} ${outsG.length} recorded expense${outsG.length === 1 ? "" : "s"}.`)
+        : L(c.lang, `No tienes gastos anotados ${whenEsG}.`, `You have no recorded expenses ${whenEnG}.`),
+      pieces: outsG.slice(0, 5).map((l) => ({ label: l.concept, minor: view(c, l) })),
+      note: outsG.length > 5 ? L(c.lang, `Y ${outsG.length - 5} más, en el mes de tu Libro.`, `And ${outsG.length - 5} more, in that month of your Book.`) : null,
+      source: ["libros.lineas"], lines: outsG.length,
     };
   }
   if (/persona|gente|people|who/.test(folded) || /me deben|me debe/.test(folded)) {

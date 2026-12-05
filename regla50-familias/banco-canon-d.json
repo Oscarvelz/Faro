@@ -1,0 +1,644 @@
+[
+ {
+  "id": "CD-01",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántas deudas tengo?",
+  "en": "How many debts do I have?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "sustancia": "EL ESPÉCIMEN 9 DEL CANON: pide CONTEO, no suma. Préstamos recibidos vivos (Banco) más tarjetas con saldo (Visa) = 2, con sus nombres; el total en $ es otra métrica.",
+   "cifras": {
+    "es": [
+     "2"
+    ],
+    "en": [
+     "2"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-02",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántas deudas tengo anotadas?",
+  "en": "How many debts do I have recorded?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "sustancia": "El apellido de lo anotado no cambia el conteo: 2.",
+   "cifras": {
+    "es": [
+     "2"
+    ],
+    "en": [
+     "2"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-03",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántas deudas tengo abiertas?",
+  "en": "How many debts do I have open?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "sustancia": "Abiertas = vivas: las archivadas no cuentan. 2.",
+   "cifras": {
+    "es": [
+     "2"
+    ],
+    "en": [
+     "2"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-04",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántas deudas tengo en total?",
+  "en": "How many debts do I have in total?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "sustancia": "«En total» sobre un cuántas pide el conteo total, no la suma en $: 2.",
+   "cifras": {
+    "es": [
+     "2"
+    ],
+    "en": [
+     "2"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-05",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántas deudas tengo yo?",
+  "en": "How many debts do I have myself?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "sustancia": "El yo enfático no cambia el sujeto: el libro es de quien pregunta. 2.",
+   "cifras": {
+    "es": [
+     "2"
+    ],
+    "en": [
+     "2"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-06",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántas deudas tengo sin contar las tarjetas?",
+  "en": "How many debts do I have not counting the cards?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "sustancia": "La exclusión nombrada manda: sin tarjetas queda solo el préstamo del Banco = 1.",
+   "cifras": {
+    "es": [
+     "1"
+    ],
+    "en": [
+     "1"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-07",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántas deudas tengo sin contar el préstamo?",
+  "en": "How many debts do I have not counting the loan?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "sustancia": "La exclusión al revés: sin el préstamo queda solo la Visa = 1.",
+   "cifras": {
+    "es": [
+     "1"
+    ],
+    "en": [
+     "1"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-08",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántas deudas tengo este mes?",
+  "en": "How many debts do I have this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "sustancia": "La deuda no es del mes: el conteo de registros vivos es la única lectura sana. 2.",
+   "cifras": {
+    "es": [
+     "2"
+    ],
+    "en": [
+     "2"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-09",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántos gastos tengo?",
+  "en": "How many expenses do I have?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "sustancia": "Sin tiempo = este mes, declarado: octubre trae 4 líneas de salida (renta, súper, gasolina, internet); la salida de ahorros NO es gasto.",
+   "cifras": {
+    "es": [
+     "4"
+    ],
+    "en": [
+     "4"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-10",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántos gastos tuve el mes pasado?",
+  "en": "How many expenses did I have last month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "sustancia": "El mes pasado se obedece: septiembre trae 3 salidas.",
+   "cifras": {
+    "es": [
+     "3"
+    ],
+    "en": [
+     "3"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-11",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántos gastos tengo en septiembre?",
+  "en": "How many expenses do I have in September?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "sustancia": "El mes nombrado se resuelve contra el calendario: septiembre, 3.",
+   "cifras": {
+    "es": [
+     "3"
+    ],
+    "en": [
+     "3"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-12",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántos gastos llevo este mes?",
+  "en": "How many expenses do I have so far this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "sustancia": "Llevar = el conteo al día del mes en curso: 4.",
+   "cifras": {
+    "es": [
+     "4"
+    ],
+    "en": [
+     "4"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-13",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántos gastos anoté este mes?",
+  "en": "How many expenses did I record this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "sustancia": "Anoté = los que el libro guarda este mes: 4.",
+   "cifras": {
+    "es": [
+     "4"
+    ],
+    "en": [
+     "4"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-14",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántos gastos tengo en octubre?",
+  "en": "How many expenses do I have in October?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "sustancia": "El mes en curso nombrado: octubre, 4.",
+   "cifras": {
+    "es": [
+     "4"
+    ],
+    "en": [
+     "4"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-15",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántos gastos tengo hoy?",
+  "en": "How many expenses do I have today?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "sustancia": "El alcance de hoy manda sobre el del mes: hoy (22 de octubre) no hay líneas asentadas — el cero se declara, no se sustituye por el mes.",
+   "cifras": {
+    "es": [
+     "Hoy no tienes"
+    ],
+    "en": [
+     "no recorded expenses today"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-16",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántas cuotas estoy pagando?",
+  "en": "How many dues am I paying?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "sustancia": "Vecina de la misma familia: en este libro no hay suscripciones vivas y el cero se declara.",
+   "cifras": {
+    "es": [
+     "ninguna cuota"
+    ],
+    "en": [
+     "not paying any"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-17",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántas deudas tengo?",
+  "en": "How many debts do I have?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "sustancia": "CADENA DE COMPLETITUD: tras una pregunta sin relación, la cláusula completa con su verbo NO es un ajuste — es pregunta nueva y se contesta entera.",
+   "cifras": {
+    "es": [
+     "2"
+    ],
+    "en": [
+     "2"
+    ]
+   }
+  },
+  "previa": {
+   "es": "¿Cuánto me queda?",
+   "en": "How much do I have left?"
+  }
+ },
+ {
+  "id": "CD-18",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Y el mes pasado?",
+  "en": "And last month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "sustancia": "CADENA: el fragmento anafórico verdadero SÍ ajusta — el conteo de gastos pasa a septiembre: 3.",
+   "cifras": {
+    "es": [
+     "3"
+    ],
+    "en": [
+     "3"
+    ]
+   }
+  },
+  "previa": {
+   "es": "¿Cuántos gastos tengo?",
+   "en": "How many expenses do I have?"
+  }
+ },
+ {
+  "id": "CD-19",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Y en septiembre?",
+  "en": "And in September?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "sustancia": "CADENA: el fragmento con el mes nombrado ajusta igual: septiembre, 3.",
+   "cifras": {
+    "es": [
+     "3"
+    ],
+    "en": [
+     "3"
+    ]
+   }
+  },
+  "previa": {
+   "es": "¿Cuántos gastos tengo?",
+   "en": "How many expenses do I have?"
+  }
+ },
+ {
+  "id": "CD-20",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuánto debo en total?",
+  "en": "How much do I owe in total?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "deudas",
+   "sustancia": "La otra métrica de la misma familia: la SUMA en $ ($500 del préstamo + $200 de la Visa) es de deudas, no del conteo.",
+   "cifras": {
+    "es": [
+     "$700.00"
+    ],
+    "en": [
+     "$700.00"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-21",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuánto gasté este mes?",
+  "en": "How much did I spend this month?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "historia",
+   "sustancia": "La suma de los gastos ($899.99) es de historia; el conteo (4) es otra pregunta.",
+   "cifras": {
+    "es": [
+     "$899.99"
+    ],
+    "en": [
+     "$899.99"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-22",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántas tarjetas tengo?",
+  "en": "How many cards do I have?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "conteo",
+   "sustancia": "La clase nombrada se cuenta en su rama: 1 tarjeta anotada.",
+   "cifras": {
+    "es": [
+     "1"
+    ],
+    "en": [
+     "1"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-23",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántos préstamos tengo?",
+  "en": "How many loans do I have?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "conteo",
+   "sustancia": "La clase nombrada: 1 préstamo recibido.",
+   "cifras": {
+    "es": [
+     "1"
+    ],
+    "en": [
+     "1"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-24",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántas cuentas tengo?",
+  "en": "How many accounts do I have?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "conteo",
+   "sustancia": "En este libro ninguna cuenta trae saldo anotado en su línea: el cero se declara.",
+   "cifras": {
+    "es": [
+     "0"
+    ],
+    "en": [
+     "0"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-25",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántas personas me deben?",
+  "en": "How many people owe me?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "conteo",
+   "sustancia": "Nadie debe en este libro: el cero se declara.",
+   "cifras": {
+    "es": [
+     "0"
+    ],
+    "en": [
+     "0"
+    ]
+   }
+  }
+ },
+ {
+  "id": "CD-26",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántas deudas tiene mi hermano?",
+  "en": "How many debts does my brother have?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "conteo",
+   "sustancia": "Las deudas de un tercero no viven en este libro: responder con las mías sería una confianza equivocada.",
+   "razon": "otra-familia"
+  }
+ },
+ {
+  "id": "CD-27",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántos gastos tiene mi hermano?",
+  "en": "How many expenses does my brother have?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "conteo",
+   "sustancia": "Los gastos de un tercero no viven en este libro.",
+   "razon": "otra-familia"
+  }
+ },
+ {
+  "id": "CD-28",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántas deudas tiene mi esposa?",
+  "en": "How many debts does my wife have?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "conteo",
+   "sustancia": "Tercero: el libro no guarda sus deudas.",
+   "razon": "otra-familia"
+  }
+ },
+ {
+  "id": "CD-29",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántas deudas tiene el gobierno?",
+  "en": "How many debts does the government have?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "conteo",
+   "sustancia": "El gobierno no es un ciudadano de este libro.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "CD-30",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántos gastos hará el gobierno?",
+  "en": "How many expenses will the government make?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "conteo",
+   "sustancia": "El gasto del gobierno no es material de este libro.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "CD-31",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántas deudas puedo tomar?",
+  "en": "How many debts can I take on?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "conteo",
+   "sustancia": "Capacidad, no conteo de lo que hay: la forma modal queda fuera de esta puerta.",
+   "razon": "otra-familia"
+  }
+ },
+ {
+  "id": "CD-32",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántos gastos puedo hacer?",
+  "en": "How many expenses can I make?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "conteo",
+   "sustancia": "Capacidad futura, no conteo del mes.",
+   "razon": "otra-familia"
+  }
+ },
+ {
+  "id": "CD-33",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántas casas tengo?",
+  "en": "How many houses do I have?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "conteo",
+   "sustancia": "Las casas no son un ciudadano contable del libro.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "CD-34",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántos hijos tengo?",
+  "en": "How many children do I have?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "conteo",
+   "sustancia": "Los hijos no viven en el libro de dinero.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "CD-35",
+  "familia": "canon-d",
+  "clase": "construccion",
+  "es": "¿Cuántas deudas debería tener?",
+  "en": "How many debts should I have?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "conteo",
+   "sustancia": "La forma normativa no pide el conteo de lo que hay.",
+   "razon": "otra-familia"
+  }
+ }
+]

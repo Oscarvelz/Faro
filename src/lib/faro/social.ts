@@ -48,7 +48,8 @@ const SOCIAL_FORMS: Record<"es" | "en", [string, SocialKind][]> = {
     ["hola", "hola"], ["holaa", "hola"], ["ola", "hola"],
     ["buenos dias", "dias"], ["buen dia", "dias"],
     ["buenas tardes", "tardes"], ["buenas noches", "noches"],
-    ["buenas", "buenas"], ["buena", "buenas"],
+    ["buenas", "buenas"], ["buena", "buenas"], ["muy buenas", "buenas"], ["buenas buenas", "buenas"],
+    ["hola buenas", "hola"], ["saludos", "hola"], ["saludo", "hola"],
     ["que tal", "quetal"], ["que tal todo", "quetal"], ["como va todo", "quetal"],
     ["como estamos", "estamos"], ["como andamos", "estamos"], ["que tal estamos", "estamos"], ["como vamos", "estamos"],
     ["adios", "despedida"], ["hasta luego", "despedida"], ["nos vemos", "despedida"], ["chao", "despedida"],
@@ -56,7 +57,7 @@ const SOCIAL_FORMS: Record<"es" | "en", [string, SocialKind][]> = {
   ],
   en: [
     ["hello", "hola"], ["hi", "hola"], ["hey", "hola"], ["hello there", "hola"], ["hi there", "hola"], ["hey there", "hola"],
-    ["good morning", "dias"], ["good afternoon", "tardes"], ["good evening", "noches"],
+    ["good morning", "dias"], ["good afternoon", "tardes"], ["good evening", "noches"], ["good day", "dias"], ["greetings", "hola"],
     ["how are we", "estamos"], ["how are we doing", "estamos"], ["how is it going with us", "estamos"],
     ["hows everything", "quetal"], ["how is everything", "quetal"], ["whats up", "quetal"], ["how is it all going", "quetal"],
     ["bye", "despedida"], ["goodbye", "despedida"], ["good bye", "despedida"], ["see you", "despedida"],

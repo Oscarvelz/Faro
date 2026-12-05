@@ -1,1 +1,535 @@
-[{"clase":"construccion","en":"How many dues am I paying?","es":"¿Cuántas cuotas estoy pagando?","esperada":{"cifras":["$84.98"],"familia":"conteo","sustancia":"Tres series vivas de suscripción (Internet, Música, Gimnasio) que suman $84.98 por cobro. Las series se cuentan por su seriesId compartido, no por línea.","tipo":"responde"},"familia":"conteo","id":"CT-01"},{"clase":"construccion","en":"How many subscriptions do I have?","es":"¿Cuántas cuotas tengo?","esperada":{"cifras":["$84.98"],"familia":"conteo","sustancia":"El mismo conteo de cuotas en la forma pelada.","tipo":"responde"},"familia":"conteo","id":"CT-02"},{"clase":"construccion","en":"How many subscriptions am I paying for?","es":"¿Cuántas suscripciones estoy pagando?","esperada":{"cifras":["$84.98"],"familia":"conteo","sustancia":"El conteo por la palabra suscripción.","tipo":"responde"},"familia":"conteo","id":"CT-03"},{"clase":"construccion","en":"How many subscriptions do I have?","es":"¿Cuántas suscripciones tengo?","esperada":{"cifras":["$84.98"],"familia":"conteo","sustancia":"El conteo de suscripciones en la forma de tener.","tipo":"responde"},"familia":"conteo","id":"CT-04"},{"clase":"construccion","en":"How many dues do I pay per month?","es":"¿Cuántas cuotas pago al mes?","esperada":{"cifras":["$84.98"],"familia":"conteo","sustancia":"El conteo con el ritmo nombrado: las mismas tres series.","tipo":"responde"},"familia":"conteo","id":"CT-05"},{"clase":"construccion","en":"How many cards do I have?","es":"¿Cuántas tarjetas tengo?","esperada":{"cifras":["2"],"familia":"conteo","sustancia":"Dos tarjetas anotadas: Visa y Mastercard. El conteo sale de las tarjetas guardadas, no del catálogo.","tipo":"responde"},"familia":"conteo","id":"CT-06"},{"clase":"construccion","en":"How many credit cards do I have?","es":"¿Cuántas tarjetas de crédito tengo?","esperada":{"cifras":["2"],"familia":"conteo","sustancia":"El conteo de tarjetas con su apellido.","tipo":"responde"},"familia":"conteo","id":"CT-07"},{"clase":"construccion","en":"How many cards do I have recorded?","es":"¿Cuántas tarjetas tengo anotadas?","esperada":{"cifras":["2"],"familia":"conteo","sustancia":"El conteo de tarjetas en la forma de lo anotado.","tipo":"responde"},"familia":"conteo","id":"CT-08"},{"clase":"construccion","en":"How many people owe me?","es":"¿Cuántas personas me deben?","esperada":{"cifras":["2"],"familia":"conteo","sustancia":"Dos personas con préstamo vivo: Carlos y Alvin.","tipo":"responde"},"familia":"conteo","id":"CT-09"},{"clase":"construccion","en":"How many people owe me money?","es":"¿Cuántas personas me deben dinero?","esperada":{"cifras":["2"],"familia":"conteo","sustancia":"El conteo de personas con el dinero nombrado.","tipo":"responde"},"familia":"conteo","id":"CT-10"},{"clase":"construccion","en":"How many people still owe me?","es":"¿Cuántas personas me deben todavía?","esperada":{"cifras":["2"],"familia":"conteo","sustancia":"El conteo de personas con el todavía: los préstamos siguen vivos.","tipo":"responde"},"familia":"conteo","id":"CT-11"},{"clase":"construccion","en":"How many people have I lent to?","es":"¿A cuántas personas les presté?","esperada":{"cifras":["2"],"familia":"conteo","sustancia":"El conteo de personas desde el verbo prestar: las mismas dos.","tipo":"responde"},"familia":"conteo","id":"CT-12"},{"clase":"construccion","en":"How many accounts do I have?","es":"¿Cuántas cuentas tengo?","esperada":{"cifras":["1"],"familia":"conteo","sustancia":"Una cuenta con saldo anotado: la Cuenta del banco, la única bóveda del libro.","tipo":"responde"},"familia":"conteo","id":"CT-13"},{"clase":"construccion","en":"How many bank accounts do I have?","es":"¿Cuántas cuentas de banco tengo?","esperada":{"cifras":["1"],"familia":"conteo","sustancia":"El conteo de cuentas con el banco nombrado.","tipo":"responde"},"familia":"conteo","id":"CT-14"},{"clase":"construccion","en":"How many accounts with a balance do I have?","es":"¿Cuántas cuentas con saldo tengo?","esperada":{"cifras":["1"],"familia":"conteo","sustancia":"El conteo de cuentas con el saldo nombrado.","tipo":"responde"},"familia":"conteo","id":"CT-15"},{"clase":"construccion","en":"How many loans do I owe?","es":"¿Cuántos préstamos debo?","esperada":{"cifras":["1"],"familia":"conteo","sustancia":"Un préstamo recibido anotado: el del Banco.","tipo":"responde"},"familia":"conteo","id":"CT-16"},{"clase":"construccion","en":"How many loans do I have?","es":"¿Cuántos préstamos tengo?","esperada":{"cifras":["1"],"familia":"conteo","sustancia":"El conteo pelado de préstamos, sin verbo de deuda: la rama ya no lo exige, y la forma de capacidad queda fuera.","tipo":"responde"},"familia":"conteo","id":"CT-17"},{"clase":"construccion","en":"How many loans do I have recorded?","es":"¿Cuántos préstamos tengo anotados?","esperada":{"cifras":["1"],"familia":"conteo","sustancia":"El conteo de préstamos en la forma de lo anotado.","tipo":"responde"},"familia":"conteo","id":"CT-18"},{"clase":"construccion","en":"How much do I have left?","es":"¿Cuánto me queda?","esperada":{"cifras":["$715.02"],"familia":"total","sustancia":"La queda es de total: entró $1,500.00 y salieron $784.98 (renta, súper y las tres cuotas del mes).","tipo":"vecina"},"familia":"conteo","id":"CT-19"},{"clase":"construccion","en":"How much money does Carlos owe me?","es":"¿Cuánta plata me debe Carlos?","esperada":{"cifras":["$300.00"],"familia":"deudas","sustancia":"El monto de una persona nombrada es de deudas, afinado: la puerta del conteo cede cuando la frase trae la palabra del dinero o el nombre.","tipo":"vecina"},"familia":"conteo","id":"CT-20"},{"clase":"construccion","en":"How much do people owe me in total?","es":"¿Cuánto me deben en total?","esperada":{"cifras":["$350.00"],"familia":"deudas","sustancia":"La suma de lo que me deben ($300.00 + $50.00) es de deudas.","tipo":"vecina"},"familia":"conteo","id":"CT-21"},{"clase":"construccion","en":"How many times did I pay the internet?","es":"¿Cuántas veces pagué el internet?","esperada":{"cifras":["$49.99"],"familia":"frecuencia","sustancia":"Contar veces es de frecuencia, no de conteo de ciudadanos.","tipo":"vecina"},"familia":"conteo","id":"CT-22"},{"clase":"construccion","en":"How many times did I go to the supermarket?","es":"¿Cuántas veces fui al súper?","esperada":{"cifras":["$250.00"],"familia":"frecuencia","sustancia":"Las veces del súper en el mes son de frecuencia.","tipo":"vecina"},"familia":"conteo","id":"CT-23"},{"clase":"construccion","en":"How much do I have saved?","es":"¿Cuánto tengo ahorrado?","esperada":{"cifras":["$800.00"],"familia":"ahorros","sustancia":"El guardado es de ahorros: el saldo de la cuenta.","tipo":"vecina"},"familia":"conteo","id":"CT-24"},{"clase":"construccion","en":"How much did I spend at the supermarket this month?","es":"¿Cuánto gasté en el súper este mes?","esperada":{"cifras":["$250.00"],"familia":"historia","sustancia":"La suma del mes es de historia.","tipo":"vecina"},"familia":"conteo","id":"CT-25"},{"clase":"construccion","en":"How many houses do I have?","es":"¿Cuántas casas tengo?","esperada":{"cifras":[],"familia":"conteo","razon":"nadie","sustancia":"Las casas no son un ciudadano del mapa: silencio honesto.","tipo":"abstencion"},"familia":"conteo","id":"CT-26"},{"clase":"construccion","en":"How many expenses do I have?","es":"¿Cuántos gastos tengo?","esperada":{"cifras":[],"familia":"conteo","razon":"otra-familia","sustancia":"Los gastos no se cuentan como ciudadanos: el mapa no los lista.","tipo":"abstencion"},"familia":"conteo","id":"CT-27"},{"clase":"construccion","en":"How many debts do I have?","es":"¿Cuántas deudas tengo?","esperada":{"cifras":[],"familia":"conteo","razon":"otra-familia","sustancia":"La deuda en abstracto no es un ciudadano contable del mapa: se cuenta por clase (tarjetas, préstamos), no en bloque.","tipo":"abstencion"},"familia":"conteo","id":"CT-28"},{"clase":"construccion","en":"How many children do I have?","es":"¿Cuántos hijos tengo?","esperada":{"cifras":[],"familia":"conteo","razon":"nadie","sustancia":"Los hijos no son un ciudadano de este mapa.","tipo":"abstencion"},"familia":"conteo","id":"CT-29"},{"clase":"construccion","en":"How many cars do I have?","es":"¿Cuántos carros tengo?","esperada":{"cifras":[],"familia":"conteo","razon":"nadie","sustancia":"Los carros no son un ciudadano del mapa.","tipo":"abstencion"},"familia":"conteo","id":"CT-30"},{"clase":"construccion","en":"How many pets do I have?","es":"¿Cuántas mascotas tengo?","esperada":{"cifras":[],"familia":"conteo","razon":"nadie","sustancia":"Las mascotas no son un ciudadano del mapa.","tipo":"abstencion"},"familia":"conteo","id":"CT-31"},{"clase":"construccion","en":"How many hours did I work?","es":"¿Cuántas horas trabajé?","esperada":{"cifras":[],"familia":"conteo","razon":"nadie","sustancia":"Las horas de trabajo no viven en el libro.","tipo":"abstencion"},"familia":"conteo","id":"CT-32"},{"clase":"construccion","en":"How many loans can I take?","es":"¿Cuántos préstamos puedo tomar?","esperada":{"cifras":[],"familia":"conteo","razon":"otra-familia","sustancia":"La capacidad no es un conteo: la rama de préstamos no la sirve como si contara los que hay.","tipo":"abstencion"},"familia":"conteo","id":"CT-33"},{"clase":"construccion","en":"How many jobs do I have?","es":"¿Cuántos trabajos tengo?","esperada":{"cifras":[],"familia":"conteo","razon":"nadie","sustancia":"Los trabajos no son un ciudadano del mapa.","tipo":"abstencion"},"familia":"conteo","id":"CT-34"},{"clase":"construccion","en":"How many debts do I have recorded?","es":"¿Cuántas deudas tengo anotadas?","esperada":{"cifras":[],"familia":"conteo","razon":"otra-familia","sustancia":"Ni con el apellido de lo anotado la deuda en bloque se vuelve contable.","tipo":"abstencion"},"familia":"conteo","id":"CT-35"}]
+[
+ {
+  "clase": "construccion",
+  "en": "How many dues am I paying?",
+  "es": "¿Cuántas cuotas estoy pagando?",
+  "esperada": {
+   "cifras": [
+    "$84.98"
+   ],
+   "familia": "conteo",
+   "sustancia": "Tres series vivas de suscripción (Internet, Música, Gimnasio) que suman $84.98 por cobro. Las series se cuentan por su seriesId compartido, no por línea.",
+   "tipo": "responde"
+  },
+  "familia": "conteo",
+  "id": "CT-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many subscriptions do I have?",
+  "es": "¿Cuántas cuotas tengo?",
+  "esperada": {
+   "cifras": [
+    "$84.98"
+   ],
+   "familia": "conteo",
+   "sustancia": "El mismo conteo de cuotas en la forma pelada.",
+   "tipo": "responde"
+  },
+  "familia": "conteo",
+  "id": "CT-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many subscriptions am I paying for?",
+  "es": "¿Cuántas suscripciones estoy pagando?",
+  "esperada": {
+   "cifras": [
+    "$84.98"
+   ],
+   "familia": "conteo",
+   "sustancia": "El conteo por la palabra suscripción.",
+   "tipo": "responde"
+  },
+  "familia": "conteo",
+  "id": "CT-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many subscriptions do I have?",
+  "es": "¿Cuántas suscripciones tengo?",
+  "esperada": {
+   "cifras": [
+    "$84.98"
+   ],
+   "familia": "conteo",
+   "sustancia": "El conteo de suscripciones en la forma de tener.",
+   "tipo": "responde"
+  },
+  "familia": "conteo",
+  "id": "CT-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many dues do I pay per month?",
+  "es": "¿Cuántas cuotas pago al mes?",
+  "esperada": {
+   "cifras": [
+    "$84.98"
+   ],
+   "familia": "conteo",
+   "sustancia": "El conteo con el ritmo nombrado: las mismas tres series.",
+   "tipo": "responde"
+  },
+  "familia": "conteo",
+  "id": "CT-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many cards do I have?",
+  "es": "¿Cuántas tarjetas tengo?",
+  "esperada": {
+   "cifras": [
+    "2"
+   ],
+   "familia": "conteo",
+   "sustancia": "Dos tarjetas anotadas: Visa y Mastercard. El conteo sale de las tarjetas guardadas, no del catálogo.",
+   "tipo": "responde"
+  },
+  "familia": "conteo",
+  "id": "CT-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many credit cards do I have?",
+  "es": "¿Cuántas tarjetas de crédito tengo?",
+  "esperada": {
+   "cifras": [
+    "2"
+   ],
+   "familia": "conteo",
+   "sustancia": "El conteo de tarjetas con su apellido.",
+   "tipo": "responde"
+  },
+  "familia": "conteo",
+  "id": "CT-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many cards do I have recorded?",
+  "es": "¿Cuántas tarjetas tengo anotadas?",
+  "esperada": {
+   "cifras": [
+    "2"
+   ],
+   "familia": "conteo",
+   "sustancia": "El conteo de tarjetas en la forma de lo anotado.",
+   "tipo": "responde"
+  },
+  "familia": "conteo",
+  "id": "CT-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many people owe me?",
+  "es": "¿Cuántas personas me deben?",
+  "esperada": {
+   "cifras": [
+    "2"
+   ],
+   "familia": "conteo",
+   "sustancia": "Dos personas con préstamo vivo: Carlos y Alvin.",
+   "tipo": "responde"
+  },
+  "familia": "conteo",
+  "id": "CT-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many people owe me money?",
+  "es": "¿Cuántas personas me deben dinero?",
+  "esperada": {
+   "cifras": [
+    "2"
+   ],
+   "familia": "conteo",
+   "sustancia": "El conteo de personas con el dinero nombrado.",
+   "tipo": "responde"
+  },
+  "familia": "conteo",
+  "id": "CT-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many people still owe me?",
+  "es": "¿Cuántas personas me deben todavía?",
+  "esperada": {
+   "cifras": [
+    "2"
+   ],
+   "familia": "conteo",
+   "sustancia": "El conteo de personas con el todavía: los préstamos siguen vivos.",
+   "tipo": "responde"
+  },
+  "familia": "conteo",
+  "id": "CT-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many people have I lent to?",
+  "es": "¿A cuántas personas les presté?",
+  "esperada": {
+   "cifras": [
+    "2"
+   ],
+   "familia": "conteo",
+   "sustancia": "El conteo de personas desde el verbo prestar: las mismas dos.",
+   "tipo": "responde"
+  },
+  "familia": "conteo",
+  "id": "CT-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many accounts do I have?",
+  "es": "¿Cuántas cuentas tengo?",
+  "esperada": {
+   "cifras": [
+    "1"
+   ],
+   "familia": "conteo",
+   "sustancia": "Una cuenta con saldo anotado: la Cuenta del banco, la única bóveda del libro.",
+   "tipo": "responde"
+  },
+  "familia": "conteo",
+  "id": "CT-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many bank accounts do I have?",
+  "es": "¿Cuántas cuentas de banco tengo?",
+  "esperada": {
+   "cifras": [
+    "1"
+   ],
+   "familia": "conteo",
+   "sustancia": "El conteo de cuentas con el banco nombrado.",
+   "tipo": "responde"
+  },
+  "familia": "conteo",
+  "id": "CT-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many accounts with a balance do I have?",
+  "es": "¿Cuántas cuentas con saldo tengo?",
+  "esperada": {
+   "cifras": [
+    "1"
+   ],
+   "familia": "conteo",
+   "sustancia": "El conteo de cuentas con el saldo nombrado.",
+   "tipo": "responde"
+  },
+  "familia": "conteo",
+  "id": "CT-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many loans do I owe?",
+  "es": "¿Cuántos préstamos debo?",
+  "esperada": {
+   "cifras": [
+    "1"
+   ],
+   "familia": "conteo",
+   "sustancia": "Un préstamo recibido anotado: el del Banco.",
+   "tipo": "responde"
+  },
+  "familia": "conteo",
+  "id": "CT-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many loans do I have?",
+  "es": "¿Cuántos préstamos tengo?",
+  "esperada": {
+   "cifras": [
+    "1"
+   ],
+   "familia": "conteo",
+   "sustancia": "El conteo pelado de préstamos, sin verbo de deuda: la rama ya no lo exige, y la forma de capacidad queda fuera.",
+   "tipo": "responde"
+  },
+  "familia": "conteo",
+  "id": "CT-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many loans do I have recorded?",
+  "es": "¿Cuántos préstamos tengo anotados?",
+  "esperada": {
+   "cifras": [
+    "1"
+   ],
+   "familia": "conteo",
+   "sustancia": "El conteo de préstamos en la forma de lo anotado.",
+   "tipo": "responde"
+  },
+  "familia": "conteo",
+  "id": "CT-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have left?",
+  "es": "¿Cuánto me queda?",
+  "esperada": {
+   "cifras": [
+    "$715.02"
+   ],
+   "familia": "total",
+   "sustancia": "La queda es de total: entró $1,500.00 y salieron $784.98 (renta, súper y las tres cuotas del mes).",
+   "tipo": "vecina"
+  },
+  "familia": "conteo",
+  "id": "CT-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much money does Carlos owe me?",
+  "es": "¿Cuánta plata me debe Carlos?",
+  "esperada": {
+   "cifras": [
+    "$300.00"
+   ],
+   "familia": "deudas",
+   "sustancia": "El monto de una persona nombrada es de deudas, afinado: la puerta del conteo cede cuando la frase trae la palabra del dinero o el nombre.",
+   "tipo": "vecina"
+  },
+  "familia": "conteo",
+  "id": "CT-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do people owe me in total?",
+  "es": "¿Cuánto me deben en total?",
+  "esperada": {
+   "cifras": [
+    "$350.00"
+   ],
+   "familia": "deudas",
+   "sustancia": "La suma de lo que me deben ($300.00 + $50.00) es de deudas.",
+   "tipo": "vecina"
+  },
+  "familia": "conteo",
+  "id": "CT-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times did I pay the internet?",
+  "es": "¿Cuántas veces pagué el internet?",
+  "esperada": {
+   "cifras": [
+    "$49.99"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "Contar veces es de frecuencia, no de conteo de ciudadanos.",
+   "tipo": "vecina"
+  },
+  "familia": "conteo",
+  "id": "CT-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times did I go to the supermarket?",
+  "es": "¿Cuántas veces fui al súper?",
+  "esperada": {
+   "cifras": [
+    "$250.00"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "Las veces del súper en el mes son de frecuencia.",
+   "tipo": "vecina"
+  },
+  "familia": "conteo",
+  "id": "CT-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have saved?",
+  "es": "¿Cuánto tengo ahorrado?",
+  "esperada": {
+   "cifras": [
+    "$800.00"
+   ],
+   "familia": "ahorros",
+   "sustancia": "El guardado es de ahorros: el saldo de la cuenta.",
+   "tipo": "vecina"
+  },
+  "familia": "conteo",
+  "id": "CT-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend at the supermarket this month?",
+  "es": "¿Cuánto gasté en el súper este mes?",
+  "esperada": {
+   "cifras": [
+    "$250.00"
+   ],
+   "familia": "historia",
+   "sustancia": "La suma del mes es de historia.",
+   "tipo": "vecina"
+  },
+  "familia": "conteo",
+  "id": "CT-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many houses do I have?",
+  "es": "¿Cuántas casas tengo?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conteo",
+   "razon": "nadie",
+   "sustancia": "Las casas no son un ciudadano del mapa: silencio honesto.",
+   "tipo": "abstencion"
+  },
+  "familia": "conteo",
+  "id": "CT-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many expenses do I have?",
+  "es": "¿Cuántos gastos tengo?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "cifras": {
+    "es": [
+     "5"
+    ],
+    "en": [
+     "5"
+    ]
+   },
+   "sustancia": "EL CANON DE LOS 10 CASOS (2026-12-03, grupo D) manda sobre el fallo de la 562: el gasto del mes SÍ se cuenta. En este libro, octubre trae 5 líneas de salida (renta, súper y las tres cuotas); la rama de gastos de conteo las cuenta con el mes declarado."
+  },
+  "familia": "conteo",
+  "id": "CT-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many debts do I have?",
+  "es": "¿Cuántas deudas tengo?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "cifras": {
+    "es": [
+     "3"
+    ],
+    "en": [
+     "3"
+    ]
+   },
+   "sustancia": "EL CANON DE LOS 10 CASOS (2026-12-03, grupo D) manda sobre el fallo de la 562: la deuda en bloque SÍ es contable — préstamos recibidos vivos más tarjetas con saldo, con sus nombres. En este libro: el préstamo del Banco y las dos tarjetas con saldo = 3."
+  },
+  "familia": "conteo",
+  "id": "CT-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many children do I have?",
+  "es": "¿Cuántos hijos tengo?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conteo",
+   "razon": "nadie",
+   "sustancia": "Los hijos no son un ciudadano de este mapa.",
+   "tipo": "abstencion"
+  },
+  "familia": "conteo",
+  "id": "CT-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many cars do I have?",
+  "es": "¿Cuántos carros tengo?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conteo",
+   "razon": "nadie",
+   "sustancia": "Los carros no son un ciudadano del mapa.",
+   "tipo": "abstencion"
+  },
+  "familia": "conteo",
+  "id": "CT-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many pets do I have?",
+  "es": "¿Cuántas mascotas tengo?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conteo",
+   "razon": "nadie",
+   "sustancia": "Las mascotas no son un ciudadano del mapa.",
+   "tipo": "abstencion"
+  },
+  "familia": "conteo",
+  "id": "CT-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many hours did I work?",
+  "es": "¿Cuántas horas trabajé?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conteo",
+   "razon": "nadie",
+   "sustancia": "Las horas de trabajo no viven en el libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "conteo",
+  "id": "CT-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many loans can I take?",
+  "es": "¿Cuántos préstamos puedo tomar?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conteo",
+   "razon": "otra-familia",
+   "sustancia": "La capacidad no es un conteo: la rama de préstamos no la sirve como si contara los que hay.",
+   "tipo": "abstencion"
+  },
+  "familia": "conteo",
+  "id": "CT-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many jobs do I have?",
+  "es": "¿Cuántos trabajos tengo?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conteo",
+   "razon": "nadie",
+   "sustancia": "Los trabajos no son un ciudadano del mapa.",
+   "tipo": "abstencion"
+  },
+  "familia": "conteo",
+  "id": "CT-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many debts do I have recorded?",
+  "es": "¿Cuántas deudas tengo anotadas?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "cifras": {
+    "es": [
+     "3"
+    ],
+    "en": [
+     "3"
+    ]
+   },
+   "sustancia": "EL CANON DE LOS 10 CASOS (2026-12-03, grupo D): ni el apellido de lo anotado cambia la regla — la deuda en bloque se cuenta: 3 en este libro (préstamo del Banco, Visa y Mastercard)."
+  },
+  "familia": "conteo",
+  "id": "CT-35"
+ }
+]

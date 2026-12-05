@@ -50,6 +50,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.615",
+    date: "2026-12-04",
+    level: "grande",
+    topic: "preguntar-asesor",
+    title: {
+      es: "El conteo de deudas y gastos, y el saludo entero",
+      en: "Counting debts and expenses, and the full greeting",
+    },
+    points: {
+      es: [
+        "«¿Cuántas deudas tengo?» ya se contesta: el número de deudas vivas con sus nombres — préstamos y tarjetas con saldo — y separado de lo que suman en dinero, que es otra pregunta. Y «sin contar las tarjetas» excluye de verdad lo que nombras.",
+        "«¿Cuántos gastos tengo?» cuenta las salidas del mes que digas — este, el pasado, el que nombres o hoy — con el mes declarado; sacar de ahorros no cuenta como gasto. Y el saludo gana sus formas: muy buenas, saludos, hola buenas ya tienen su puerta, sin volverse nunca sugerencias de dinero.",
+      ],
+      en: [
+        "“How many debts do I have?” is now answered: the number of live debts with their names — loans and cards with a balance — kept separate from what they add up to in money, which is a different question. And “not counting the cards” truly excludes what you name.",
+        "“How many expenses do I have?” counts the month's outgoings for the month you say — this one, last one, a named one or today — with the month declared; taking money out of savings does not count as an expense. And greetings gain more of their forms — “good day”, “greetings”, a doubled hello — each with its own door, and never turning into money suggestions.",
+      ],
+    },
+  },
+  {
     version: "1.3.614",
     date: "2026-12-04",
     level: "grande",
