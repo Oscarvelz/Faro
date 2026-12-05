@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.631",
+    date: "2026-12-05",
+    level: "grande",
+    title: {
+      es: "El Asesor ya sabe qué es tu pegue",
+      en: "The Advisor now knows what your pegue is",
+    },
+    points: {
+      es: [
+        "«Pegue» — y «laburo» — ya son palabras de tu Asesor: pegue es trabajo. «¿Cuánto gané en el pegue?», «¿cuál fue mi último pegue?», «¿cuántos pegues tengo?» y «¿cómo me fue en el pegue?» se responden con tu ingreso de trabajo, separado del resto.",
+        "La frontera es honesta: una remesa que te mandan no es pegue, ni vender una cosa, ni una pensión. Y si tu libro tiene ingresos pero ninguno se lee como trabajo, el Asesor lo dice en vez de sumar todo como si fuera tu sueldo.",
+      ],
+      en: [
+        "\"Pegue\" — and \"laburo\" — are now words your Advisor knows: pegue means work. \"How much did I make at my pegue?\", \"what was my last pegue?\", \"how many pegues do I have?\" and \"how did I do at my pegue?\" are answered with your work income, kept apart from the rest.",
+        "The boundary is honest: a remittance someone sends you is not a pegue, and neither is selling a thing or a pension. And if your book has income but none of it reads as work, the Advisor says so instead of adding it all up as if it were your pay.",
+      ],
+    },
+  },
+  {
     version: "1.3.630",
     date: "2026-12-05",
     level: "menor",

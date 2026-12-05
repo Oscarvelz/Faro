@@ -9994,6 +9994,111 @@ function estacionalidadAnswer(c: Ctx, folded: string): BankResult | null {
   };
 }
 
+/* OLA 631 · «PEGUE» ENTRA A LA MENTE DEL ASESOR (orden de
+ * Oscar, 2026-12-05): en el diccionario popular nicaragüense
+ * «pegue» es TRABAJO («¿cómo me fue en el pegue?», «¿cuál fue
+ * mi último pegue?», «¿cuántos pegues tengo?»); «laburo» es
+ * la misma palabra en Argentina. La palabra nace con su
+ * espacio medido contra el motor vivo: el conteo callaba, la
+ * recencia servía el último registro de cualquier clase y la
+ * historia sumaba TODO el ingreso mezclado. SU FRONTERA,
+ * declarada antes de curar: pegue es el ingreso DEL TRABAJO
+ * — el concepto que se lee como trabajo (salario, sueldo,
+ * trabajo, empleo, negocio, jornal, oficio; salary, wage,
+ * paycheck, job, work, business; «Ventas» a secas es un
+ * oficio, «venta de la moto» es vender una cosa y NO es
+ * pegue) — y una remesa recibida NO es pegue, ni una pensión
+ * ni una renta cobrada. Lo que el libro no deja distinguir
+ * se declara: si hay ingresos pero ninguno se lee como
+ * trabajo, la respuesta lo dice en vez de sumar todo. Las
+ * formas que oye: el último (recencia sobre las líneas de
+ * trabajo), cuántos (las fuentes de trabajo, no los pagos),
+ * cuánto con su mes (la suma del trabajo de ese mes), el
+ * hábito (el típico del trabajo) y cómo me fue (el mes del
+ * trabajo contra su típico y su parte de todo lo que entró).
+ * El gasto con la palabra («¿cuánto gasté en el pegue?») no
+ * es esta puerta: sigue su camino de filtro nombrado. */
+function pegueAnswer(c: Ctx, folded: string): BankResult | null {
+  if (!/\b(pegues?|laburos?)\b/.test(folded)) return null;
+  const word = /\blaburos?\b/.test(folded) ? (/\blaburos\b/.test(folded) ? "laburos" : "laburo") : (/\bpegues\b/.test(folded) ? "pegues" : "pegue");
+  const wordOne = word === "laburos" ? "laburo" : word === "pegues" ? "pegue" : word;
+  const WORK_RE = /(salario|sueldo|trabajo|empleo|empleada|negocio|jornal|oficio|patron|salary|wage|paycheck|\bjob\b|\bwork\b|business)/;
+  type W = { name: string; byMonth: Map<string, number>; lastDate: string; lastMinor: number; lastConcept: string };
+  const works = new Map<string, W>();
+  const otherIncome = new Set<string>();
+  for (const l of allLines(c)) {
+    if (!l.active || !/^income/.test(l.kind) || !l.concept) continue;
+    const cf = foldQ(l.concept);
+    const isWork = WORK_RE.test(cf) || /^(ventas|sales)$/.test(cf.trim());
+    if (!isWork) { otherIncome.add(l.concept); continue; }
+    if (!works.has(l.concept)) works.set(l.concept, { name: l.concept, byMonth: new Map(), lastDate: "", lastMinor: 0, lastConcept: l.concept });
+    const w = works.get(l.concept)!;
+    w.byMonth.set(l.monthKey, (w.byMonth.get(l.monthKey) ?? 0) + view(c, l));
+    const d = lineDate(l);
+    if (d >= w.lastDate) { w.lastDate = d; w.lastMinor = view(c, l); w.lastConcept = l.concept; }
+  }
+  const medianOf = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : 0; };
+  const typicalOf = (w: W) => medianOf([...w.byMonth.entries()].filter(([k]) => k <= c.key).map(([, v]) => v));
+  const faltaPegue = (): BankResult => otherIncome.size
+    ? { kind: "answer", family: "falta", verdict: L(c.lang, `Tu libro tiene ingresos (${[...otherIncome].join(", ")}), pero ninguno se lee como trabajo: el ${wordOne} es el ingreso del trabajo, y sin una fuente que se lea así no lo puedo separar de tus otros ingresos.`, `Your book has income (${[...otherIncome].join(", ")}), but none of it reads as work: the ${wordOne} is work income, and without a source that reads that way I can't separate it from your other income.`), pieces: [], note: null, source: ["historial.stream"], lines: 0 }
+    : { kind: "answer", family: "falta", verdict: L(c.lang, `En tu libro no hay ingresos anotados: sin ingresos no hay ${wordOne} que leer.`, `Your book has no income recorded: with no income there's no ${wordOne} to read.`), pieces: [], note: null, source: ["historial.stream"], lines: 0 };
+  // EL ÚLTIMO: la recencia solo sobre las líneas de trabajo.
+  if (/(ultimo|reciente|mas reciente|latest|last)/.test(folded)) {
+    if (!works.size) return faltaPegue();
+    let best: W | null = null;
+    for (const w of works.values()) if (!best || w.lastDate > best.lastDate) best = w;
+    const b = best!;
+    return { kind: "answer", family: "recencia", verdict: L(c.lang, `Tu último ${wordOne} fue el ${fmtFecha(c, b.lastDate)}: ${b.lastConcept}, ${c.money(b.lastMinor)}.`, `Your last ${wordOne} was on ${fmtFecha(c, b.lastDate)}: ${b.lastConcept}, ${c.money(b.lastMinor)}.`), pieces: [{ label: b.lastConcept, minor: b.lastMinor }], note: null, source: ["historial.stream"], lines: 1 };
+  }
+  // CUÁNTOS: las fuentes de trabajo, no los pagos.
+  if (/(cuantos|cuantas|how many)/.test(folded)) {
+    if (!works.size) return faltaPegue();
+    const ws = [...works.values()];
+    const sumThis = ws.reduce((a, w) => a + (w.byMonth.get(c.key) ?? 0), 0);
+    if (ws.length === 1) return { kind: "answer", family: "conteo", verdict: L(c.lang, `Tienes un ${wordOne} anotado: ${ws[0].name}. Este mes te dio ${c.money(sumThis)}.`, `You have one ${wordOne} recorded: ${ws[0].name}. This month it paid you ${c.money(sumThis)}.`), pieces: [{ label: ws[0].name, minor: ws[0].byMonth.get(c.key) ?? 0 }], note: null, source: ["historial.stream"], lines: 0 };
+    return { kind: "answer", family: "conteo", verdict: L(c.lang, `Tienes ${ws.length} ${word}: ${ws.map((w) => w.name).join(", ")}. Este mes te dieron ${c.money(sumThis)} entre todos.`, `You have ${ws.length} ${word}: ${ws.map((w) => w.name).join(", ")}. This month they paid you ${c.money(sumThis)} between them.`), pieces: ws.map((w) => ({ label: w.name, minor: w.byMonth.get(c.key) ?? 0 })), note: null, source: ["historial.stream"], lines: 0 };
+  }
+  // CÓMO ME FUE: el mes del trabajo contra su típico y su parte.
+  if (/(como me fue|como voy en|que tal me fue|como me esta yendo|como me esta llendo)/.test(folded)) {
+    if (!works.size) return faltaPegue();
+    const ws = [...works.values()];
+    const sumThis = ws.reduce((a, w) => a + (w.byMonth.get(c.key) ?? 0), 0);
+    const typ = ws.reduce((a, w) => a + typicalOf(w), 0);
+    let allIn = 0;
+    for (const l of allLines(c)) if (l.active && /^income/.test(l.kind) && l.monthKey === c.key) allIn += view(c, l);
+    const share = allIn > 0 && sumThis < allIn ? L(c.lang, ` Es el ${Math.round((sumThis / allIn) * 100)}% de todo lo que entró este mes.`, ` It's ${Math.round((sumThis / allIn) * 100)}% of everything that came in this month.`) : "";
+    return { kind: "answer", family: "ingreso", verdict: L(c.lang, `En el ${wordOne} este mes te entraron ${c.money(sumThis)}${typ > 0 ? `; tu mes típico de trabajo es ${c.money(typ)}` : ""}.${share}`, `From your ${wordOne} this month you took in ${c.money(sumThis)}${typ > 0 ? `; your typical work month is ${c.money(typ)}` : ""}.${share}`), pieces: ws.map((w) => ({ label: w.name, minor: w.byMonth.get(c.key) ?? 0 })), note: null, source: ["historial.stream"], lines: 0 };
+  }
+  // CUÁNTO: con mes nombrado o pasado, la suma de ese mes; con
+  // marca de hábito, el típico; si no, el mes en curso.
+  if (/(cuanto|cuanta|how much)/.test(folded) && /(gane|gané|cobre|cobré|recibi|recibí|pagaron|pagan|pagó|pago|gano|ganas|ganado|entra|entran|entró|entro|make|made|earn|earned|paid|get paid|come in|came in)/.test(folded)) {
+    if (!works.size) return faltaPegue();
+    const ws = [...works.values()];
+    if (/(normalmente|por lo general|generalmente|de siempre|tipico|habitual|en promedio|por lo regular|usualmente|normally|usually|typical|on average|in general|as a rule|regular)/.test(folded)) {
+      const typ = ws.reduce((a, w) => a + typicalOf(w), 0);
+      const sumThis = ws.reduce((a, w) => a + (w.byMonth.get(c.key) ?? 0), 0);
+      return { kind: "answer", family: "ingreso", verdict: L(c.lang, `Tu ${wordOne} te da típicamente ${c.money(typ)} al mes: es la mediana de tus meses anotados de trabajo. Este mes llevas ${c.money(sumThis)}.`, `Your ${wordOne} typically pays you ${c.money(typ)} a month: it's the median of your recorded work months. This month you're at ${c.money(sumThis)}.`), pieces: ws.map((w) => ({ label: w.name, minor: typicalOf(w) })), note: L(c.lang, "El típico es la mediana de tus meses, no el mejor ni el peor.", "The typical is the median of your months, not the best or the worst."), source: ["historial.stream"], lines: 0 };
+    }
+    const MES_IDX: Record<string, number> = { enero: 0, febrero: 1, marzo: 2, abril: 3, mayo: 4, junio: 5, julio: 6, agosto: 7, septiembre: 8, setiembre: 8, octubre: 9, noviembre: 10, diciembre: 11, january: 0, february: 1, march: 2, april: 3, may: 4, june: 5, july: 6, august: 7, september: 8, october: 9, november: 10, december: 11 };
+    let mk = c.key;
+    const named = Object.keys(MES_IDX).filter((m) => new RegExp(`\\b${m}\\b`).test(folded)).map((m) => MES_IDX[m])[0];
+    if (named !== undefined) {
+      const curM = Number(c.key.slice(5, 7)) - 1;
+      const yr = Number(c.key.slice(0, 4)) - (named > curM ? 1 : 0);
+      mk = `${yr}-${String(named + 1).padStart(2, "0")}`;
+    } else if (/(mes pasado|mes anterior|last month)/.test(folded)) {
+      const d = new Date(`${c.key}-02T12:00:00`);
+      d.setMonth(d.getMonth() - 1);
+      mk = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    }
+    const sum = ws.reduce((a, w) => a + (w.byMonth.get(mk) ?? 0), 0);
+    const monthLabel = mk === c.key ? L(c.lang, "este mes", "this month") : (c.lang === "en" ? `${MONTH_LABELS[String(Number(mk.slice(5, 7)))][1]} ${mk.slice(0, 4)}` : `${MONTH_LABELS[String(Number(mk.slice(5, 7)))][0]} de ${mk.slice(0, 4)}`);
+    if (sum <= 0) return { kind: "answer", family: "historia", verdict: L(c.lang, `En ${monthLabel} no entró nada de tu ${wordOne}.`, `In ${monthLabel} nothing came in from your ${wordOne}.`), pieces: [], note: null, source: ["historial.stream"], lines: 0 };
+    return { kind: "answer", family: "historia", verdict: L(c.lang, `En ${monthLabel} tu ${wordOne} te dio ${c.money(sum)}: ${ws.filter((w) => (w.byMonth.get(mk) ?? 0) > 0).map((w) => `${w.name} ${c.money(w.byMonth.get(mk) ?? 0)}`).join(", ")}.`, `In ${monthLabel} your ${wordOne} paid you ${c.money(sum)}: ${ws.filter((w) => (w.byMonth.get(mk) ?? 0) > 0).map((w) => `${w.name} ${c.money(w.byMonth.get(mk) ?? 0)}`).join(", ")}.`), pieces: ws.map((w) => ({ label: w.name, minor: w.byMonth.get(mk) ?? 0 })), note: null, source: ["historial.stream"], lines: 0 };
+  }
+  return null;
+}
+
 /* OLA 43 · EL INGRESO QUE SE MUEVE (la caza del centro, clase 6):
  * la sensibilidad y el contrafactual existían solo para el GASTO.
  * El ingreso también se mueve — baja el sueldo, no entra el
@@ -21824,6 +21929,11 @@ function answerSingle(
     if (cd) return cd;
     const iv = ingresoVolatilAnswer(c, folded);
     if (iv) return iv;
+    // OLA 631: «pegue» (y «laburo») es trabajo — su puerta va
+    // antes del habitual, porque el habitual resuelve UN
+    // concepto y el pegue puede ser dos fuentes a la vez.
+    const pg = pegueAnswer(c, folded);
+    if (pg) return pg;
     // PARES: el ingreso habitual (su aspecto, no su período) se
     // juzga con el kit, antes que historia sume un mes cerrado.
     const ih = ingresoHabitualAnswer(c, folded);
