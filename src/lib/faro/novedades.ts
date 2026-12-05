@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.622",
+    date: "2026-12-05",
+    level: "menor",
+    title: {
+      es: "El cero ahora declara el vacío",
+      en: "Zero now declares the void",
+    },
+    points: {
+      es: [
+        "Sobre un libro vacío, varias respuestas daban un $0.00 con forma de medición: la proyección a «tu ritmo medido», el promedio como «tu media real», el «no te alcanza». Ahora cada una declara lo que hay: nada anotado, y un mes que falta en el medio del libro se declara faltante en vez de sumarse como cero.",
+      ],
+      en: [
+        "On an empty book, several answers gave a $0.00 shaped like a measurement: the projection at “your measured pace”, the average as “your real mean”, the “it doesn't reach”. Now each one declares what's there: nothing recorded, and a month missing from the middle of the book is declared missing instead of being summed as zero.",
+      ],
+    },
+  },
+  {
     version: "1.3.621",
     date: "2026-12-05",
     level: "menor",

@@ -363,6 +363,7 @@ const CARAS: Record<string, [Clase, string]> = {
   "lib/faro/coach.ts:readCoach:t.saved": ["movimiento", "monthTotals.saved: el apartado nombrado como apartado en el coach"],
 
   "lib/faro/ask.ts:leftAnswer:reading.outTotal": ["movimiento", "«Salió»: el total del río nombrado como salida junto a «Entró», nunca como gasto a secas"],
+  "lib/faro/ask.ts:spendAnswer:reading.outTotal": ["interna", "la guarda del mes vacío (1.3.622) lee la salida total del mes solo para declarar el vacío antes de juzgar el gasto; la cifra no se presenta"],
   "lib/faro/ask2.ts:ahorrosAnswer:sum.savingsFlow": ["movimiento", "la nota de ahorros del banco nombra el flujo como «flujo hacia el ahorro»: el apartado nombrado en la respuesta"],
   "lib/faro/ask2.ts:ahorrosAnswer:sum.spend": ["gasto", "el juicio de las dos cosas (Ola 60, puerto 1.3.452) mide el gasto del mes contra lo que entró: monthTotals.spend, solo-gasto por construcción, nombrado como «el gasto» en la respuesta"],
   "lib/faro/ask2.ts:compararAnswer:a.spend": ["gasto", "la comparación de gastos del banco lee el spend de cada lado: solo-gasto en ambos lados"],
@@ -414,6 +415,7 @@ const CARAS: Record<string, [Clase, string]> = {
  * no suma partidas: enseña resúmenes de solo lectura y los borradores
  * caen en la bandeja; la suma vive en la mesa (draftTotals, librería). */
 const AGREGADORES: Record<string, [Clase, string]> = {
+  "lib/faro/ask2.ts:historiaAnswer": ["interna", "la guarda del hueco interior (1.3.622) recorre las líneas del mes o del año nombrado solo para probar si existe una activa y declarar el tiempo faltante; no suma — las sumas de la familia salen de sus productores"],
   "lib/faro/ask2.ts:conteoAnswer": ["movimiento", "el conteo del Canon de los 10 casos (grupo D) recorre las líneas de salida del mes para contar cuántas hay — cuenta movimientos, no los suma: el número ES la respuesta, con el mes declarado; las demás ramas cuentan registros (tarjetas, préstamos, personas, cuentas)"],
   "lib/faro/ask2.ts:flujoCanonAnswer": ["movimiento", "el flujo del Canon de los 10 casos suma las líneas de rol ahorro del mes separando entradas y salidas por el signo de view(): movimiento en las dos direcciones, nombrado como «lo que metiste / sacaste de ahorros» en la respuesta"],
   "lib/faro/ask2.ts:inSubs": ["movimiento", "el flujo por clase (Ola 61 del banco, puerto 1.3.453) suma las líneas de ahorro de la clase nombrada dentro del mes en curso para decir cuánto entró a esa clase: lee movimientos de apartado; no gasta, no escribe"],

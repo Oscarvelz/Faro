@@ -141,6 +141,20 @@ function spendAnswer(
 ): AskResult {
   if (q.amountMinor == null || q.amountMinor <= 0) return { kind: "need-amount", register: q.register };
   const amt = convertMinor(q.amountMinor, q.currency ?? display, display, rateE4);
+  /* OLA 622 · EL CERO SEGURO (clase 2 de la cacería, C2): sobre
+   * un mes sin una entrada ni una salida anotadas, el «no te
+   * alcanza» salía de un cero disfrazado de lectura del mes. El
+   * mes vacío se declara; el borrador del gasto se sigue
+   * ofreciendo, porque anotarlo es asunto del usuario. */
+  if (reading.income === 0 && reading.outTotal === 0) {
+    return {
+      kind: "answer", intent: "spend", register: q.register,
+      verdict: L(lang, "Tu libro no guarda nada anotado este mes — ni entradas ni salidas — así que no hay una queda contra la que medir ese gasto: no es que no te alcance, es que el mes está vacío en el libro.", "Your book holds nothing recorded this month — no income, no spending — so there's no left to measure that spend against: it's not that it doesn't reach, it's that the month is empty in the book."),
+      pieces: [{ label: L(lang, "Queda del mes hoy", "Left this month today"), minor: 0 }],
+      note: null,
+      draft: { amountMinor: q.amountMinor, currency: q.currency ?? display, concept: q.concept || L(lang, "Compra", "Purchase") },
+    };
+  }
   const leftAfter = reading.left - amt;
   const yes = leftAfter >= 0;
   const verdict = lang === "en"
@@ -453,7 +467,9 @@ function leftAnswer(
       // con su causa en palabras: salió más de lo que entró.
       verdict: reading.left < 0
         ? L(lang, `Este mes tu queda va en negativo (${money(reading.left)}): salió ${money(reading.outTotal)} y entró ${money(reading.income)}. Es la resta del mes tal como va — no un castigo.`, `This month your left runs negative (${money(reading.left)}): ${money(reading.outTotal)} went out and ${money(reading.income)} came in. It's the month's subtraction as it stands — not a punishment.`)
-        : L(lang, `Te quedan ${money(reading.left)} para cerrar el mes.`, `You have ${money(reading.left)} left to close the month.`),
+        : reading.income === 0 && reading.outTotal === 0
+          ? L(lang, "Este mes no tiene nada anotado: no entró ni salió nada, así que no hay una queda que cerrar — ese cero es el vacío del mes, no una medida.", "This month has nothing recorded: nothing came in or went out, so there's no left to close — that zero is the month's void, not a measurement.")
+          : L(lang, `Te quedan ${money(reading.left)} para cerrar el mes.`, `You have ${money(reading.left)} left to close the month.`),
       pieces: [
         { label: L(lang, "Entró", "Came in"), minor: reading.income },
         { label: L(lang, "Salió", "Went out"), minor: -reading.outTotal },

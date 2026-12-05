@@ -500,6 +500,12 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
     const sum = allLines(c).filter((l) => l.active && roleOf(c.state, l.categoryId) === "savings" && (fundSub ? l.subId === fundSub : true)).reduce((a, l) => a + view(c, l), 0);
     return keysAll.length ? Math.round(sum / keysAll.length) : 0;
   })();
+  /* OLA 622 · EL CERO SEGURO (clase 2 de la cacería, C13): sin
+   * UNA línea de apartado en el libro, el «ritmo medido» es un
+   * cero disfrazado de medición («a tu ritmo medido de $0.00 al
+   * mes, en 3 meses tendrías $0.00»). La llegada sin horizonte ya
+   * declaraba la falta de ritmo; el horizonte la disfrazaba. */
+  const paceLines = allLines(c).filter((l) => l.active && roleOf(c.state, l.categoryId) === "savings" && (fundSub ? l.subId === fundSub : true)).length;
   const noteBase = L(c.lang, "El supuesto, dicho: el aporte se repite sin fallar y no rinde interés — tu libro no promete ninguno — y nada se anotó.", "The assumption, stated: the set-aside repeats without fail and earns no interest — your book promises none — and nothing was recorded.");
   const note = fundDeclared ? noteBase : L(c.lang, `Esa meta no trae saldo anotado en tu libro hoy: la proyección parte de cero en ella. ${noteBase}`, `That goal carries no recorded balance in your book today: the projection starts from zero for it. ${noteBase}`);
   const hLabel = horizon ? L(c.lang, horizon.es, horizon.en) : null;
@@ -554,6 +560,18 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
     juntoTxt = L(c.lang, `a tu ritmo medido de ${c.money(pace)} al mes, el plazo suma ${c.money(junto)} en ${months} mes${months === 1 ? "" : "es"}`, `at your measured pace of ${c.money(pace)} a month, the span adds ${c.money(junto)} over ${months} month${months === 1 ? "" : "s"}`);
   }
   const total = stockBase + junto;
+  /* OLA 622: la proyección que corre SOLO con el ritmo (sin un
+   * aporte traído por la pregunta) y sin una línea de apartado
+   * en el libro no proyecta: declara el vacío, con lo que hoy
+   * consta a la vista. */
+  if (perAmt === null && paceLines === 0 && horizon) {
+    return {
+      kind: "answer", family: "proyeccion",
+      verdict: L(c.lang, `En ${fundLabel} constan ${c.money(stockBase)} y tu libro no trae ningún apartado anotado: sin un ritmo medido no hay proyección que dar — cualquier cifra sería inventada, no medida.`, `${fundLabel} shows ${c.money(stockBase)} and your book holds no recorded set-aside: with no measured pace there's no projection to give — any figure would be invented, not measured.`),
+      pieces: [{ label: L(c.lang, `Hoy en ${fundLabel}`, `Today in ${fundLabel}`), minor: stockBase }],
+      note, source: src, lines: 0,
+    };
+  }
   const pieces = [
     { label: L(c.lang, `Hoy en ${fundLabel}`, `Today in ${fundLabel}`), minor: stockBase },
     { label: L(c.lang, "Lo que el plazo suma", "What the span adds"), minor: junto },
@@ -1294,6 +1312,19 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
   // misma ola trae «guardo» y el «save» del ritmo a la primera
   // alternativa, con su período como cerca.
   if (/(ahorr\w*|guarde|guardo|aparte|saved|save|set aside).{0,28}(al mes|por mes|mensual|cada mes|each month|per month|monthly)|(cuanto (ahorro|guarde|guardo|aparte|ahorr)).{0,30}(al mes|por mes|este mes|al ano|este ano|por ano|cada mes|cada ano|per month|this month|per year|this year)/.test(folded)) {
+    /* OLA 622 · EL CERO SEGURO (clase 2 de la cacería, C47):
+     * sin una línea de ahorro en ningún mes, el promedio del
+     * flujo salía «medido sobre 0 meses» con su $0.00 — un cero
+     * con forma de medición sobre el vacío. Se declara. */
+    const anySavLines = monthKeys.some((k) => (c.state.months[k]?.lines ?? []).some((l) => l.active && roleOf(c.state, l.categoryId) === "savings"));
+    if (!anySavLines) {
+      return {
+        kind: "answer", family: "ahorros",
+        verdict: L(c.lang, "No tienes apartado anotado en ningún mes: sin líneas de ahorro no hay un promedio que medir — no es que apartes $0.00, es que el libro no guarda apartados todavía.", "You have no set-aside recorded in any month: with no savings lines there's no average to measure — it's not that you set aside $0.00, it's that the book holds no set-asides yet."),
+        pieces: [], note: null, source: ["ahorros.mes", "ahorros.stock"], lines: 0,
+        actions: reportDoor(c, "ahorros.stock", "Verlo en Ahorros", "See it in Savings"),
+      };
+    }
     const thisMonth = savInMonth(c.key);
     return {
       kind: "answer", family: "ahorros",
@@ -1479,13 +1510,18 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
   // clase quedaba escondida en la primera pieza, así que «¿cuánto
   // tengo en mi retiro?» recibía el total como respuesta.
   const tgt61 = classTarget61();
+  /* OLA 622 · EL CERO SEGURO (clase 2 de la cacería, C47): el
+   * stock a secas sobre un libro sin una sola línea — «En
+   * ahorros tienes $0.00» — presentaba el vacío como saldo. Con
+   * el libro entero vacío, la frase lo declara. */
+  const bookVoid = stock.total === 0 && allLines(c).every((l) => !l.active);
   const verdict = cls(/mes|month/) && cls(/apart|set aside|fue a ahorros|went into|into savings/)
     ? L(c.lang, `Este mes apartaste ${c.money(sum.savingsFlow)}.`, `This month you set aside ${c.money(sum.savingsFlow)}.`) + flowFloor
     : tgt61
       ? (tgt61.label.startsWith("lo apartado") || tgt61.label.startsWith("what's set aside")
         ? L(c.lang, `Apartado tienes ${c.money(tgt61.minor)}. En ahorros en total tienes ${c.money(stock.total)}.`, `Set aside you have ${c.money(tgt61.minor)}. In savings in total you have ${c.money(stock.total)}.`)
         : L(c.lang, `En ${tgt61.label} tienes ${c.money(tgt61.minor)}. En ahorros en total tienes ${c.money(stock.total)}.`, `In ${tgt61.label} you have ${c.money(tgt61.minor)}. In savings in total you have ${c.money(stock.total)}.`))
-      : L(c.lang, `En ahorros tienes ${c.money(stock.total)}.`, `You have ${c.money(stock.total)} in savings.`);
+      : L(c.lang, `En ahorros tienes ${c.money(stock.total)}.${bookVoid ? " Tu libro no guarda nada anotado todavía: ese cero es el vacío, no un saldo medido." : ""}`, `You have ${c.money(stock.total)} in savings.${bookVoid ? " Your book holds nothing recorded yet: that zero is the void, not a measured balance." : ""}`);
   return {
     kind: "answer", family: "ahorros", verdict,
     pieces: tgt61
@@ -4654,6 +4690,28 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
         return {
           kind: "answer", family: "historia",
           verdict: L(c.lang, `Tu libro no guarda nada de ${p.label}: empieza en ${firstLabelH} de ${firstKH.slice(0, 4)}. No es que la cifra sea cero — es que el libro no llega hasta allá, y no te invento un total de un tiempo que no registra.`, `Your book holds nothing from ${p.label}: it starts in ${firstLabelH} ${firstKH.slice(0, 4)}. It's not that the figure is zero — the book doesn't reach back that far, and I won't invent a total for a time it doesn't record.`),
+          pieces: [], note: null, source: ["libros.lineas"], lines: 0,
+        };
+      }
+      /* OLA 622 · EL HUECO INTERIOR (clase 2 de la cacería,
+       * C40): el mes que falta EN EL MEDIO del libro recibía el
+       * cero seguro («en noviembre gastaste $0.00 (0 gastos)»
+       * con octubre y diciembre anotados), mientras el mes
+       * anterior al primero recibía la abstención de arriba. La
+       * misma doctrina manda en el medio: un mes pasado sin una
+       * sola línea activa, con libro a su alrededor, se declara
+       * faltante — no se suma como cero. El mes en curso queda
+       * fuera: su cero es una lectura en vivo, no un hueco. */
+      const lastKH = bookKeysH[bookKeysH.length - 1];
+      const monthHole = p.kind === "month" && p.key < c.key && !(c.state.months[p.key]?.lines ?? []).some((l) => l.active);
+      const yearHole = p.kind === "year" && `${p.year}-12` < c.key && lastKH > `${p.year}-12`
+        && !Object.keys(c.state.months).some((k) => k.startsWith(`${p.year}-`) && (c.state.months[k]?.lines ?? []).some((l) => l.active));
+      if (monthHole || yearHole) {
+        const firstLabelH2 = MONTH_LABELS[String(Number(firstKH.slice(5, 7)))][c.lang === "en" ? 1 : 0];
+        const lastLabelH = MONTH_LABELS[String(Number(lastKH.slice(5, 7)))][c.lang === "en" ? 1 : 0];
+        return {
+          kind: "answer", family: "historia",
+          verdict: L(c.lang, `Tu libro no guarda nada de ${p.label}: ese tiempo no está anotado, aunque el libro guarda de ${firstLabelH2} de ${firstKH.slice(0, 4)} a ${lastLabelH} de ${lastKH.slice(0, 4)}. No es que la cifra sea cero — es que ese tiempo falta en el libro, y no te invento un total de un tiempo que no registra.`, `Your book holds nothing from ${p.label}: that time isn't recorded, even though the book runs from ${firstLabelH2} ${firstKH.slice(0, 4)} to ${lastLabelH} ${lastKH.slice(0, 4)}. It's not that the figure is zero — that time is missing from the book, and I won't invent a total for a time it doesn't record.`),
           pieces: [], note: null, source: ["libros.lineas"], lines: 0,
         };
       }
@@ -14490,6 +14548,19 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
       };
     }
     const m = monthlyAvgSpend(c, null);
+    /* OLA 622 · EL CERO SEGURO (clase 2 de la cacería): el
+     * brazo filtrado de esta misma puerta ya declaraba el filtro
+     * vacío («no es que sea cero, es que el libro no guarda nada
+     * de eso»); el brazo entero servía «tu media real» de $0.00
+     * sobre un libro sin un gasto. La misma declaración manda. */
+    if (m.lines === 0) {
+      return {
+        kind: "answer", family: "promedio",
+        verdict: L(c.lang, "No tienes gastos anotados: no hay promedio que medir — no es que gastes $0.00, es que el libro no guarda gastos todavía.", "You have no recorded spending: there's no average to measure — it's not that you spend $0.00, it's that the book holds no spending yet."),
+        pieces: [], note: null, source: ["historial.stream", "estudio.flujo"], lines: 0,
+        actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
+      };
+    }
     return {
       kind: "answer", family: "promedio",
       verdict: L(c.lang, `Gastas en promedio ${c.money(m.avg)} al mes, medido sobre ${m.months} mes${m.months === 1 ? "" : "es"} anotados — no es el mes en curso disfrazado: es tu media real.`, `You spend ${c.money(m.avg)} a month on average, measured over ${m.months} recorded month${m.months === 1 ? "" : "s"} — not the current month in disguise: your real mean.`),
