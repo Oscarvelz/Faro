@@ -1121,7 +1121,8 @@ export function Shell() {
    * vez con la tarjeta; las menores viven en Ajustes sin interrumpir.
    * Funciona igual si la actualización llegó por la web, sin APK.
    * 1.3.533: sin grandes en el tramo, las menores se presentan una vez
-   * resumidas en un punto (summaryFor), como cambio de versión a versión. */
+   * resumidas en un punto (summaryFor), con el título por su tema
+   * (1.3.612, Frente E: nunca el tramo de versiones). */
   const newsChecked = useRef(false);
   useEffect(() => {
     if (!ready || !session || newsChecked.current) return;
@@ -1154,8 +1155,10 @@ export function Shell() {
       });
     } else {
       // 1.3.533 (fallo de Oscar): un tramo sin grandes tampoco calla —
-      // sus menores se presentan una vez, resumidas en un solo punto,
-      // como el cambio de la versión vista a la nueva. Una sola tarjeta.
+      // sus menores se presentan una vez, resumidas en un solo punto.
+      // 1.3.612 (Escudriñio, Frente E): el título de esa tarjeta nombra
+      // el TEMA de los cambios, nunca el tramo «De la X a la Y» — la
+      // versión ya va en el encabezado de la tarjeta.
       const sum = summaryFor(seen, FARO_VERSION);
       if (sum) {
         newsCard({

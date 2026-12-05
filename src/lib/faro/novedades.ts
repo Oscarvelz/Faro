@@ -23,6 +23,8 @@
  * El área «Acerca de» vive en el mismo pliegue de Ajustes: qué es Faro
  * y qué busca, con la versión al pie. */
 
+import { findTopic } from "../manual/topics.ts";
+
 export type NewsLevel = "grande" | "menor";
 
 export interface NewsEntry {
@@ -47,6 +49,26 @@ export interface NewsEntry {
 /** De la más nueva a la más vieja — el orden de esta lista ES el orden
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
+  {
+    version: "1.3.612",
+    date: "2026-12-04",
+    level: "grande",
+    topic: "novedades",
+    title: {
+      es: "El título de Novedades dice de qué trata el cambio",
+      en: "The What's New title says what the change is about",
+    },
+    points: {
+      es: [
+        "Cuando una actualización trae solo cambios menores, su tarjeta se titulaba «De la 1.3.545 a la 1.3.546»: la versión dos veces y ningún tema. Ahora el título nombra de qué tratan los cambios, y la versión aparece una sola vez, en la línea de arriba de la tarjeta.",
+        "Con un solo cambio menor, el título es el suyo; con varios del mismo tema, el nombre del tema; con varios mezclados, «Cambios menores», y la lista de abajo los nombra uno a uno como siempre.",
+      ],
+      en: [
+        "When an update brought only smaller changes, its card was titled “From 1.3.545 to 1.3.546”: the version twice and no theme at all. Now the title names what the changes are about, and the version appears only once, in the card's top line.",
+        "With a single smaller change, the title is its own; with several on the same theme, the theme's name; with a mixed set, “Smaller changes”, and the list below names each one as always.",
+      ],
+    },
+  },
   {
     version: "1.3.611",
     date: "2026-12-04",
@@ -4887,12 +4909,20 @@ export interface NewsSummary {
 
 /** El resumen de un tramo sin grandes (1.3.533, fallo de Oscar): si entre
  * lo no visto no hay ninguna nota grande pero sí menores, el tramo se
- * presenta UNA vez al abrir como una sola tarjeta — el cambio de la
- * versión vista a la nueva, con los títulos de las menores resumidos en
- * UN punto por idioma, leídos de la más vieja a la más nueva. Con alguna
- * grande dentro manda la serie de grandes y esto calla (null); sin nada
- * nuevo, también. Pasados cinco títulos, el punto se corta con «y más
- * cambios menores». */
+ * presenta UNA vez al abrir como una sola tarjeta, con los títulos de
+ * las menores resumidos en UN punto por idioma, leídos de la más vieja
+ * a la más nueva. Con alguna grande dentro manda la serie de grandes
+ * y esto calla (null); sin nada nuevo, también. Pasados cinco títulos,
+ * el punto se corta con «y más cambios menores».
+ * ESCUDRIÑIO · FRENTE E (1.3.612): EL TÍTULO NOMBRA EL TEMA, NO EL
+ * TRAMO — la tarjeta ya dice «Novedades · {versión}» en su línea de
+ * arriba, y el título «De la X a la Y» repetía los números sin decir
+ * de qué trata el cambio. Prohibido ese formato como título: con una
+ * sola menor, el título es el suyo; con varias del mismo territorio
+ * (un solo tema entre todas), el título es el nombre de ese tema en
+ * el Manual; con varias de territorios mezclados, el tema verdadero
+ * que comparten es ser cambios menores, y el punto de abajo los
+ * nombra uno a uno. La versión vive solo en el encabezado. */
 export function summaryFor(seen: string, current: string): NewsSummary | null {
   const fresh = newsBetween(seen, current);
   if (fresh.length === 0 || fresh.some((n) => n.level === "grande")) return null;
@@ -4905,8 +4935,17 @@ export function summaryFor(seen: string, current: string): NewsSummary | null {
     if (list.length > MAX) s += lang === "es" ? " y más cambios menores" : " and more smaller changes";
     return `${s}.`;
   };
+  const theme = (lang: "es" | "en"): string => {
+    if (oldestFirst.length === 1) return oldestFirst[0].title[lang];
+    const topics = new Set(oldestFirst.map((n) => n.topic).filter(Boolean));
+    if (topics.size === 1) {
+      const tp = findTopic([...topics][0]);
+      if (tp) return tp.title[lang === "es" ? 0 : 1];
+    }
+    return lang === "es" ? "Cambios menores" : "Smaller changes";
+  };
   return {
-    title: { es: `De la ${seen} a la ${current}`, en: `From ${seen} to ${current}` },
+    title: { es: theme("es"), en: theme("en") },
     point: { es: join(oldestFirst.map((n) => n.title.es), "es"), en: join(oldestFirst.map((n) => n.title.en), "en") },
   };
 }

@@ -9,11 +9,11 @@ import { summaryFor } from "./novedades.ts";
  * serie de grandes; sin nada nuevo, silencio. Los casos corren contra las
  * notas reales de novedades.ts. */
 
-test("resumen · una sola menor: su título, en un punto, con su marco de versiones", () => {
+test("resumen · una sola menor: el título es el tema de la nota, no el tramo de versiones (Frente E: «De la X a la Y» prohibido como título; la versión vive solo en el encabezado)", () => {
   const s = summaryFor("1.3.526", "1.3.527");
   assert.ok(s, "hay resumen");
-  assert.equal(s.title.es, "De la 1.3.526 a la 1.3.527");
-  assert.equal(s.title.en, "From 1.3.526 to 1.3.527");
+  assert.equal(s.title.es, "El saldo de una tarjeta, por su nombre");
+  assert.equal(s.title.en, "A card's balance, by its name");
   assert.equal(s.point.es, "El saldo de una tarjeta, por su nombre.");
   assert.equal(s.point.en, "A card's balance, by its name.");
 });
