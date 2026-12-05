@@ -13,12 +13,17 @@
 //   Ingreso del mes: $1,500.00 → la guía (50·30·20) deja 30% = $450.00
 //   Gustos ya gastados en el mes, con la lectura del Estudio (el cubo
 //   Gustos del coach: salidas, compras, plataformas, antojos):
-//   Cine $25.00 (10-10) + Antojo $40.00 (10-18) + Internet $49.99
-//   (suscripción: plataforma) = $114.99. El súper y la gasolina NO son
-//   gustos: su serie viene de septiembre (recurrente) y su clase es
-//   esencial; la renta es esencial fija.
-//   → Lo que la guía aún deja: 450.00 − 114.99 = $335.01
-//   → CAPACIDAD DE GUSTOS = la menor de las dos = $335.01 (manda la regla)
+//   Cine $25.00 (10-10) + Antojo $40.00 (10-18) = $65.00. El Internet
+//   de $49.99 NO es gusto: es la suscripción de Casa (f.casa.internet)
+//   y clasifica como necesidad. LA FOTO VIEJA lo sumaba a los gustos
+//   ($114.99) porque la tabla del clasificador mandaba toda
+//   suscripción a «discretionary»; esa tabla es la clase 4 del
+//   registro de la cacería (C14 y C15) y la ola 624 la curó, así que
+//   esta foto se re-derivó a mano el 2026-12-05. El súper y la
+//   gasolina NO son gustos: su serie viene de septiembre
+//   (recurrente) y su clase es esencial; la renta es esencial fija.
+//   → Lo que la guía aún deja: 450.00 − 65.00 = $385.00
+//   → CAPACIDAD DE GUSTOS = la menor de las dos = $385.00 (manda la regla)
 //
 // Las cifras de mano viven también en CIFRAS para que el corredor las
 // compare sin reinterpretar este comentario.
@@ -34,9 +39,9 @@ export const CIFRAS = {
   libre: 95001,
   ingresoMes: 150000,
   reglaDeja: 45000,
-  gustosMes: 11499,
-  reglaQueda: 33501,
-  capacidad: 33501,
+  gustosMes: 6500,
+  reglaQueda: 38500,
+  capacidad: 38500,
 };
 
 function line(partial) {

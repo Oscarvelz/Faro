@@ -251,7 +251,23 @@ function classify(line: Line, state: LedgerState, key: string, income = 0, minor
     }
     return { cls: essential ? "essential-variable" : "discretionary", recurrent: true, unconfirmed: false };
   }
-  if (line.kind === "subscription") return { cls: "discretionary", recurrent: true, unconfirmed: false };
+  /* OLA 624 · LA SUSCRIPCIÓN ESENCIAL NO ES UN GUSTO (clase 4
+   * del registro de la cacería, C14 y C15): esta rama corría
+   * antes de mirar el contenido y mandaba TODA suscripción a
+   * «discretionary» — la suscripción de internet, anotada bajo
+   * Casa, salía como el único gusto del mes en las familias de
+   * gustos y de regla, y las necesidades — la base del colchón
+   * — quedaban cortas por su monto. La clase de una suscripción
+   * es la de su contenido, medido con la vara fina de la casa
+   * (la misma del respaldo de isEssential: la sub esencial o el
+   * nombre esencial), NO la del rol entero: Casa mezcla
+   * necesidad y ocio (renta e internet contra YouTube, que su
+   * propio catálogo trae como sub de Casa), así que heredar el
+   * rol haría esencial hasta el ocio suscrito. */
+  if (line.kind === "subscription") {
+    const subEssential = ESSENTIAL_SUBS.has(line.subId) || ESSENTIAL_RE.test(line.concept || "");
+    return { cls: subEssential ? "essential-fixed" : "discretionary", recurrent: true, unconfirmed: false };
+  }
   if (!essential) return { cls: "discretionary", recurrent: true, unconfirmed: false };
   if (line.kind === "expense-variable") return { cls: "essential-variable", recurrent: true, unconfirmed: false };
   return { cls: "essential-fixed", recurrent: true, unconfirmed: false };

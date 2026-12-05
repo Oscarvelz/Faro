@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.624",
+    date: "2026-12-05",
+    level: "menor",
+    title: {
+      es: "El internet ya no cuenta como gusto",
+      en: "Internet no longer counts as a treat",
+    },
+    points: {
+      es: [
+        "La suscripción de internet, anotada en Casa, contaba como gusto en la regla 50·30·20 y en tu sobre de gustos, y las necesidades — la base de tu colchón — quedaban cortas por su monto. Ahora cada suscripción clasifica por su contenido: la esencial es necesidad, y la de ocio sigue siendo gusto.",
+      ],
+      en: [
+        "The internet subscription, recorded under Home, counted as a want in the 50·30·20 rule and in your treats envelope, and needs — the base of your cushion — came up short by its amount. Now every subscription is classified by what it is: an essential one is a need, and a leisure one is still a want.",
+      ],
+    },
+  },
+  {
     version: "1.3.623",
     date: "2026-12-05",
     level: "menor",
