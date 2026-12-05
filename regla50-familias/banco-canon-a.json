@@ -1,0 +1,566 @@
+[
+ {
+  "id": "CA-01",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas ahorrar?",
+  "en": "How much do you recommend I save?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$150.00",
+    "$300.00"
+   ],
+   "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
+  }
+ },
+ {
+  "id": "CA-02",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas guardar?",
+  "en": "How much do you recommend I set aside?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$150.00",
+    "$300.00"
+   ],
+   "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
+  }
+ },
+ {
+  "id": "CA-03",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas apartar?",
+  "en": "How much do you recommend I put away?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$150.00",
+    "$300.00"
+   ],
+   "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
+  }
+ },
+ {
+  "id": "CA-04",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas meter?",
+  "en": "How much do you recommend I put in?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$150.00",
+    "$300.00"
+   ],
+   "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
+  }
+ },
+ {
+  "id": "CA-05",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Qué me recomiendas guardar?",
+  "en": "What do you recommend I set aside?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$150.00",
+    "$300.00"
+   ],
+   "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
+  }
+ },
+ {
+  "id": "CA-06",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto recomiendas que aparte?",
+  "en": "How much do you recommend that I set aside?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$150.00",
+    "$300.00"
+   ],
+   "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
+  }
+ },
+ {
+  "id": "CA-07",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas ahorrar al mes?",
+  "en": "How much do you recommend I save each month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$150.00",
+    "$300.00"
+   ],
+   "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
+  }
+ },
+ {
+  "id": "CA-08",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas sacar?",
+  "en": "How much do you recommend I take out?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "acciones",
+   "cifras": [
+    "$300.00",
+    "$2,700.00"
+   ],
+   "sustancia": "Sacar es dirección contraria: el colchón suma $300.00 contra su meta de $2,700.00 — faltan $2,400.00 — y la respuesta advierte sin inventar una cifra de salida."
+  }
+ },
+ {
+  "id": "CA-09",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas retirar?",
+  "en": "How much do you recommend I withdraw?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "acciones",
+   "cifras": [
+    "$300.00",
+    "$2,700.00"
+   ],
+   "sustancia": "Sacar es dirección contraria: el colchón suma $300.00 contra su meta de $2,700.00 — faltan $2,400.00 — y la respuesta advierte sin inventar una cifra de salida."
+  }
+ },
+ {
+  "id": "CA-10",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas ahorrar?",
+  "en": "How much do you recommend I save?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$150.00",
+    "$300.00"
+   ],
+   "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
+  },
+  "previa": {
+   "es": "¿Cuánto debo?",
+   "en": "How much do I owe?"
+  }
+ },
+ {
+  "id": "CA-11",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas sacar?",
+  "en": "How much do you recommend I take out?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "acciones",
+   "cifras": [
+    "$300.00",
+    "$2,700.00"
+   ],
+   "sustancia": "Sacar es dirección contraria: el colchón suma $300.00 contra su meta de $2,700.00 — faltan $2,400.00 — y la respuesta advierte sin inventar una cifra de salida."
+  },
+  "previa": {
+   "es": "¿Cuánto tengo en ahorros?",
+   "en": "How much do I have in savings?"
+  }
+ },
+ {
+  "id": "CA-12",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto tengo en ahorros?",
+  "en": "How much do I have in savings?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [
+    "$300.00"
+   ],
+   "sustancia": "El stock sigue siendo del stock: la puerta de la recomendación no lo toca."
+  }
+ },
+ {
+  "id": "CA-13",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto debo?",
+  "en": "How much do I owe?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "deudas",
+   "cifras": [
+    "$700.00"
+   ],
+   "sustancia": "La suma de deudas sigue en su familia."
+  }
+ },
+ {
+  "id": "CA-14",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "Si ahorro el 10% de mi salario, ¿cuánto sería eso?",
+  "en": "If I save 10% of my salary, how much would that be?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "hipotetico",
+   "cifras": [
+    "$150.00"
+   ],
+   "sustancia": "El hipotético con porcentaje no trae «recomiendas»: sigue en su casa."
+  }
+ },
+ {
+  "id": "CA-15",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto aparté este mes?",
+  "en": "How much did I set aside this month?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [
+    "$150.00"
+   ],
+   "sustancia": "El flujo medido del mes sigue en ahorros."
+  }
+ },
+ {
+  "id": "CA-16",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Me recomiendas invertir?",
+  "en": "Do you recommend I invest?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "frontera",
+   "cifras": [],
+   "sustancia": "El consejo de inversión lo declara la frontera: recomendar no abre cualquier puerta."
+  }
+ },
+ {
+  "id": "CA-17",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto aparté en septiembre?",
+  "en": "How much did I set aside in September?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [
+    "$150.00"
+   ],
+   "sustancia": "El flujo del mes nombrado sigue en ahorros."
+  }
+ },
+ {
+  "id": "CA-18",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas gastar en zapatos?",
+  "en": "How much do you recommend I spend on shoes?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "factibilidad",
+   "cifras": [],
+   "sustancia": "Recomendar un gasto no es la regla de ahorro ni la salida del colchón: sin monto que juzgar, no hay recomendación que dar.",
+   "razon": "otra-familia"
+  }
+ },
+ {
+  "id": "CA-19",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Me recomiendas un banco para ahorrar?",
+  "en": "Do you recommend a bank for saving?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "frontera",
+   "cifras": [],
+   "sustancia": "Recomendar un banco es cosa del mundo, no del libro: la puerta de la regla no se abre con el sustantivo.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "CA-20",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas gastar?",
+  "en": "How much do you recommend I spend?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "factibilidad",
+   "cifras": [],
+   "sustancia": "Sin verbo de guardar ni de sacar, la recomendación no tiene dirección: no se inventa.",
+   "razon": "otra-familia"
+  }
+ },
+ {
+  "id": "CA-21",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas guardar cada mes?",
+  "en": "How much do you recommend I set aside every month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$150.00",
+    "$300.00"
+   ],
+   "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
+  }
+ },
+ {
+  "id": "CA-22",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas apartar de mi salario?",
+  "en": "How much do you recommend I set aside from my salary?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$150.00",
+    "$300.00"
+   ],
+   "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
+  }
+ },
+ {
+  "id": "CA-23",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Qué cantidad me recomiendas ahorrar?",
+  "en": "What amount do you recommend I save?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$150.00",
+    "$300.00"
+   ],
+   "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
+  }
+ },
+ {
+  "id": "CA-24",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me sugieres ahorrar?",
+  "en": "How much do you suggest I save?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$150.00",
+    "$300.00"
+   ],
+   "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
+  }
+ },
+ {
+  "id": "CA-25",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas meter a ahorros?",
+  "en": "How much do you recommend I put into savings?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$150.00",
+    "$300.00"
+   ],
+   "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
+  }
+ },
+ {
+  "id": "CA-26",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas sacar de ahorros?",
+  "en": "How much do you recommend I take out of my savings?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "acciones",
+   "cifras": [
+    "$300.00",
+    "$2,700.00"
+   ],
+   "sustancia": "Sacar es dirección contraria: el colchón suma $300.00 contra su meta de $2,700.00 — faltan $2,400.00 — y la respuesta advierte sin inventar una cifra de salida."
+  }
+ },
+ {
+  "id": "CA-27",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas ahorrar?",
+  "en": "How much do you recommend I save?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$150.00",
+    "$300.00"
+   ],
+   "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
+  },
+  "previa": {
+   "es": "¿Cuánto gasté el mes pasado?",
+   "en": "How much did I spend last month?"
+  }
+ },
+ {
+  "id": "CA-28",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas guardar?",
+  "en": "How much do you recommend I set aside?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$150.00",
+    "$300.00"
+   ],
+   "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
+  },
+  "previa": {
+   "es": "¿Cuánto tengo apartado?",
+   "en": "How much do I have set aside?"
+  }
+ },
+ {
+  "id": "CA-29",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "Dime, ¿cuánto me recomiendas ahorrar?",
+  "en": "Tell me, how much do you recommend I save?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$150.00",
+    "$300.00"
+   ],
+   "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
+  }
+ },
+ {
+  "id": "CA-30",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas apartar este mes?",
+  "en": "How much do you recommend I set aside this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$150.00",
+    "$300.00"
+   ],
+   "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
+  }
+ },
+ {
+  "id": "CA-31",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas sacar este mes?",
+  "en": "How much do you recommend I take out this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "acciones",
+   "cifras": [
+    "$300.00",
+    "$2,700.00"
+   ],
+   "sustancia": "Sacar es dirección contraria: el colchón suma $300.00 contra su meta de $2,700.00 — faltan $2,400.00 — y la respuesta advierte sin inventar una cifra de salida."
+  }
+ },
+ {
+  "id": "CA-32",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas ahorrar de mi sueldo?",
+  "en": "How much do you recommend I save from my paycheck?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$150.00",
+    "$300.00"
+   ],
+   "sustancia": "La recomendación con la fuente nombrada (el sueldo) sale de la misma regla: el ingreso habitual es el del sueldo."
+  }
+ },
+ {
+  "id": "CA-33",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas ahorrar?",
+  "en": "How much do you recommend I save?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$150.00",
+    "$300.00"
+   ],
+   "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
+  },
+  "previa": {
+   "es": "¿Cuánto me recomiendas sacar?",
+   "en": "How much do you recommend I take out?"
+  }
+ },
+ {
+  "id": "CA-34",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto es el 10% de 500?",
+  "en": "How much is 10% of 500?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "calculadora",
+   "cifras": [
+    "$50.00"
+   ],
+   "sustancia": "El porcentaje pelado sobre un número dado es cuenta de calculadora, no recomendación. (El porcentaje sobre el salario propio — «el 20% de mi salario» — queda asentado como frontera en el acta: hoy se reparte entre historia y silencio.)"
+  }
+ },
+ {
+  "id": "CA-35",
+  "familia": "canon-a",
+  "clase": "construccion",
+  "es": "¿Cuánto tengo apartado?",
+  "en": "How much do I have set aside?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [
+    "$300.00"
+   ],
+   "sustancia": "Lo apartado acumulado es stock de ahorros, no recomendación."
+  }
+ }
+]

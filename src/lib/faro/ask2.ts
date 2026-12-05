@@ -469,7 +469,7 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
     }
     return null;
   };
-  if (/(emergencia|emergency)/.test(folded)) { fundLabel = L(c.lang, "tu fondo de emergencia", "your emergency fund"); stockBase = stock.emergency; fundSub = subByWord("emergencia"); }
+  if (/(emergencia|emergencias|emergency|emergencies)/.test(folded)) { fundLabel = L(c.lang, "tu fondo de emergencia", "your emergency fund"); stockBase = stock.emergency; fundSub = subByWord("emergencia"); }
   else if (/(retiro|jubil|401k|pension|retirement)/.test(folded)) { fundLabel = L(c.lang, "tu retiro", "your retirement"); stockBase = stock.retirement; fundSub = subByWord("retiro"); }
   else {
     const nm = /(?:meta|fondo|alcancia|cajita|cuenta|cooperativa) de(?:l)? ([a-zñ]{3,})/.exec(folded) ?? /(?:meta|fondo) (?:de(?:l)? )?([a-zñ]{3,})/.exec(folded);
@@ -605,7 +605,206 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
   };
 }
 
+/* CANON 10 CASOS (2026-12-04) · LA RECOMENDACIÓN DE AHORRO —
+ * «¿cuánto me recomiendas ahorrar?» recibía el STOCK de
+ * ahorros: contestaba cuánto hay a una pregunta de cuánto
+ * DEBERÍA ir. La recomendación es de la regla (50/30/20 sobre
+ * el ingreso habitual, menos lo ya apartado este mes) y la de
+ * sacar es de acciones condicionada por el colchón — nunca el
+ * saldo disfrazado de consejo. Sin ingreso habitual no hay
+ * base: la abstención es por falta y nombra el dato. */
+function recomendacionAnswer(c: Ctx, folded: string): BankResult | null {
+  if (!/(recomiend|recommend|sugier|suggest)/.test(folded)) return null;
+  /* El mundo no se recomienda desde el libro: «¿me recomiendas
+   * un banco / un restaurante?» no pide la regla de ahorro. */
+  if (/(restaurante|restaurant|hotel|pelicula|movie|libro|book|banco para|bank for|which bank)/.test(folded)) return null;
+  const outVerb = /(sacar|saco|retir|withdraw|take out)/.test(folded);
+  /* El verbo de acción de guardar manda sobre el sustantivo:
+   * «¿cuánto me recomiendas sacar de ahorros?» trae «ahorros»
+   * como el lugar de donde sale, no como la acción de meter —
+   * sin un verbo de guardar, la dirección es la de sacar. */
+  const saveVerb = /(ahorrar|ahorre|guardar|guarde|apartar|aparte|meter|meto|save|set aside|put away|put in)/.test(folded);
+  if (!outVerb && !saveVerb) return null;
+  if (outVerb && !saveVerb) {
+    /* REGLA B DEL CANON: sacar no inventa una cifra de salida —
+     * el colchón manda: si falta por cubrir, se advierte con
+     * sus cifras; si está cubierto, se pregunta el para qué. */
+    const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
+    const gap = reading.cushionMinor - reading.cushionStock;
+    if (gap > 0) {
+      return {
+        kind: "answer", family: "acciones",
+        verdict: L(c.lang, `Mi recomendación es no sacar de tus ahorros todavía: tu colchón suma ${c.money(reading.cushionStock)} y su meta es ${c.money(reading.cushionMinor)} — te faltan ${c.money(gap)} por cubrir, y sacar ahora lo deja más descubierto. Si es una emergencia de verdad, dime para qué y lo vemos con esa cifra.`, `My recommendation is not to take from your savings yet: your cushion adds up to ${c.money(reading.cushionStock)} and its target is ${c.money(reading.cushionMinor)} — you're ${c.money(gap)} short of covering it, and taking out now leaves it more uncovered. If it's a real emergency, tell me what for and we'll look at it with that figure.`),
+        pieces: [
+          { label: L(c.lang, "Tu colchón hoy", "Your cushion today"), minor: reading.cushionStock },
+          { label: L(c.lang, "La meta del colchón", "The cushion target"), minor: reading.cushionMinor },
+          { label: L(c.lang, "Falta por cubrir", "Still to cover"), minor: gap },
+        ],
+        note: L(c.lang, "El colchón es tu red para lo esencial: se juzga contra su meta, no contra las ganas del momento.", "The cushion is your net for essentials: it's judged against its target, not against the urge of the moment."),
+        source: ["ahorros.colchon"], lines: 0,
+      };
+    }
+    return {
+      kind: "answer", family: "acciones",
+      verdict: L(c.lang, `Tu colchón está cubierto: suma ${c.money(reading.cushionStock)} contra una meta de ${c.money(reading.cushionMinor)}. ¿Para qué sacarías? Dime el para qué y te digo cómo queda tu colchón si sale esa cantidad.`, `Your cushion is covered: it adds up to ${c.money(reading.cushionStock)} against a target of ${c.money(reading.cushionMinor)}. What would you take it out for? Tell me the purpose and I'll tell you how your cushion stands if that amount leaves.`),
+      pieces: [
+        { label: L(c.lang, "Tu colchón hoy", "Your cushion today"), minor: reading.cushionStock },
+        { label: L(c.lang, "La meta del colchón", "The cushion target"), minor: reading.cushionMinor },
+      ],
+      note: null, source: ["ahorros.colchon"], lines: 0,
+    };
+  }
+  /* REGLA A DEL CANON: la recomendación de entrada sale de la
+   * regla — 20% del ingreso habitual menos el flujo neto ya
+   * ido al ahorro este mes — con su base a la vista. */
+  const ic = ingresoConcepto(c, folded);
+  if (!ic || ic.typical <= 0) {
+    return {
+      kind: "answer", family: "falta",
+      verdict: L(c.lang, "Para recomendarte cuánto apartar me falta tu ingreso habitual: no veo ingresos anotados en tu libro, y sin esa base la regla no tiene de dónde salir. En cuanto anotes tu ingreso, la cuenta es el 20% de eso menos lo que ya apartaste este mes.", "To recommend how much to set aside I'm missing your habitual income: I see no income recorded in your book, and without that base the rule has nothing to start from. Once you record your income, the math is 20% of it minus what you already set aside this month."),
+      pieces: [], note: null, source: ["libros.lineas"], lines: 0,
+    };
+  }
+  const meta = Math.round(ic.typical * 0.2);
+  let inSum = 0, outSum = 0;
+  for (const l of (c.state.months[c.key]?.lines ?? [])) {
+    if (!l.active || roleOf(c.state, l.categoryId) !== "savings") continue;
+    const v = view(c, l);
+    if (v > 0) inSum += v; else outSum += -v;
+  }
+  const yaNeto = inSum - outSum;
+  const faltaAmt = meta - yaNeto;
+  if (faltaAmt > 0) {
+    return {
+      kind: "answer", family: "regla",
+      verdict: L(c.lang, `Te recomiendo apartar ${c.money(faltaAmt)} más este mes. La cuenta, a la vista: tu ingreso habitual es ${c.money(ic.typical)}; la regla 50/30/20 aparta el 20% para ahorro, ${c.money(meta)}; y este mes ya apartaste ${c.money(yaNeto)} netos — te faltan ${c.money(faltaAmt)}.`, `I recommend setting aside ${c.money(faltaAmt)} more this month. The math, in plain sight: your habitual income is ${c.money(ic.typical)}; the 50/30/20 rule sets 20% aside for savings, ${c.money(meta)}; and this month you already set aside ${c.money(yaNeto)} net — you're ${c.money(faltaAmt)} short.`),
+      pieces: [
+        { label: L(c.lang, "Tu ingreso habitual", "Your habitual income"), minor: ic.typical },
+        { label: L(c.lang, "La meta del 20%", "The 20% target"), minor: meta },
+        { label: L(c.lang, "Ya apartado este mes (neto)", "Already set aside this month (net)"), minor: yaNeto },
+        { label: L(c.lang, "Por apartar", "Still to set aside"), minor: faltaAmt },
+      ],
+      note: L(c.lang, "La recomendación sale de la regla y de tu libro — no del saldo que tengas guardado hoy.", "The recommendation comes from the rule and your book — not from the balance you happen to hold today."),
+      source: ["estudio.regla", "ahorros.mes"], lines: 0,
+    };
+  }
+  return {
+    kind: "answer", family: "regla",
+    verdict: L(c.lang, `Este mes ya cubriste tu meta de ahorro: apartaste ${c.money(yaNeto)} netos y tu meta — el 20% de tu ingreso habitual de ${c.money(ic.typical)} — es ${c.money(meta)}. Nada más que apartar por la regla este mes.`, `This month you've already covered your savings target: you set aside ${c.money(yaNeto)} net and your target — 20% of your habitual income of ${c.money(ic.typical)} — is ${c.money(meta)}. Nothing more to set aside by the rule this month.`),
+    pieces: [
+      { label: L(c.lang, "Tu ingreso habitual", "Your habitual income"), minor: ic.typical },
+      { label: L(c.lang, "La meta del 20%", "The 20% target"), minor: meta },
+      { label: L(c.lang, "Ya apartado este mes (neto)", "Already set aside this month (net)"), minor: yaNeto },
+    ],
+    note: null, source: ["estudio.regla", "ahorros.mes"], lines: 0,
+  };
+}
+
+/* CANON 10 CASOS (2026-12-04) · EL FLUJO CON VERBO DE
+ * MOVIMIENTO — «¿cuánto metí?», «¿cuánto saqué el mes
+ * pasado?»: cláusulas completas con su verbo en pasado, no
+ * ajustes de una pregunta anterior. El objeto implícito es
+ * el ahorro y la respuesta lo declara; meter y sacar se
+ * miden por separado sobre el mes pedido (sin mes, este,
+ * declarado). Una clase nombrada (emergencia, la meta, el
+ * retiro-fondo) cede a las ramas de clase de ahorros; un
+ * monto en la frase o un préstamo o tarjeta nombrados no
+ * son este flujo. Se asienta ANTES de la puerta del stock:
+ * las formas desnudas no traen la palabra «ahorros» y la
+ * puerta ancha no las dejaba llegar a su función. */
+function flujoCanonAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
+  const inVerbF = /(meti|ingrese|deposite|deposit|put in|put into|deposited)/.test(folded);
+  /* «Retire» es dos verbos con el mismo plegado: en español,
+   * retiré (sacar); en inglés, jubilarse — la jubilación no
+   * es una salida de ahorros y en inglés la salida se dice
+   * withdraw / take out. */
+  const outVerbF = c.lang === "es"
+    ? /(saque|retire|took out|take out|withdrew|withdraw)/.test(folded)
+    : /(saque|took out|take out|withdrew|withdraw)/.test(folded);
+  if (!inVerbF && !outVerbF) return null;
+  /* Lo modal no es flujo pasado («¿cuánto puedo sacar?» es
+   * capacidad, no movimiento) y lo colectivo no es el ahorro
+   * propio («¿cuánto puso cada uno…?» reparte entre varios).
+   * La pasiva de tercera persona tampoco: «¿cuánto me
+   * depositaron este mes?» es el ingreso recibido, historia
+   * de la ola 74 — el verbo de esta puerta es el activo de
+   * primera persona (metí, deposité). */
+  if (/(depositaron|ingresaron)/.test(folded)) return null;
+  if (/(puedo|puedes|puede|podria|can i|can you|could i|should i)/.test(folded)) return null;
+  if (/(cada uno|cada quien|each one|each person|each of us|per person|entre todos|de cada uno)/.test(folded)) return null;
+  if (!/(cuanto|cuanta|how much)/.test(folded)) return null;
+  const classObjF = /(emergencia|emergencias|emergency|emergencies|\bretiro\b|\bmeta\b|fondo|fund|retirement|\bgoal\b)/.test(folded);
+  if (classObjF) return null;
+  /* Las fuentes que no son el ahorro (la billetera, la
+   * caja, el registro) y la pregunta por el costo nombran
+   * otro movimiento u otro dato: no son este flujo. */
+  if (/(billetera|wallet|purse|register|de mi caja|de la caja|from my wallet|from my purse|from the register|of my register)/.test(folded)) return null;
+  if (/(costo|coste|cuesta|cost|precio|price)/.test(folded)) return null;
+  /* El banco y la cuenta genérica nombran otra fuente que
+   * este flujo no mide. Un mes nombrado SÍ es de este flujo:
+   * se resuelve contra el calendario como la rama del mes
+   * nombrado de ahorros (el año en curso si el mes ya pasó,
+   * el anterior si aún no llega), y su nombre entra en la
+   * respuesta. */
+  if (/(del banco|de mi banco|from the bank|from my bank|of the bank|of my bank|a mi cuenta|en mi cuenta|into my account|in my account)/.test(folded)) return null;
+  if (/(prestamo|loan|tarjeta|card)/.test(folded)) return null;
+  if (/(de mi (hijo|hija|hermano|hermana|esposa|esposo|madre|padre|mama|papa)|para mi (hijo|hija|hermano|hermana)|alcancia de|my (son|daughter|kid|child|wife|husband|brother|sister|mother|father))/.test(folded)) return null;
+  if (amountsIn(raw, c.display).length > 0) return null;
+  const prevF = /(mes pasado|last month)/.test(folded);
+  let mkF = prevF ? prevKey(c.key) : c.key;
+  let namedEs = "", namedEn = "";
+  {
+    const curM = Number(c.key.slice(5, 7));
+    const curY = Number(c.key.slice(0, 4));
+    for (let i = 1; i <= 12; i++) {
+      const [esM, enM] = MONTH_LABELS[String(i)];
+      if (new RegExp(`(^|[^a-z])${esM}([^a-z]|$)`).test(folded) || new RegExp(`(^|[^a-z])${enM.toLowerCase()}([^a-z]|$)`).test(folded)) {
+        const y = i <= curM ? curY : curY - 1;
+        mkF = `${y}-${String(i).padStart(2, "0")}`;
+        namedEs = `en ${esM}`;
+        namedEn = `in ${enM}`;
+        break;
+      }
+    }
+  }
+  let inF = 0, outF = 0;
+  for (const l of (c.state.months[mkF]?.lines ?? [])) {
+    if (!l.active || roleOf(c.state, l.categoryId) !== "savings") continue;
+    const v = view(c, l);
+    if (v > 0) inF += v; else outF += -v;
+  }
+  const whenEs = namedEs || (prevF ? "el mes pasado" : "este mes");
+  const whenEn = namedEn || (prevF ? "last month" : "this month");
+  if (inVerbF) {
+    return {
+      kind: "answer", family: "ahorros",
+      verdict: inF > 0
+        ? L(c.lang, `Lo que metiste a ahorros ${whenEs}: ${c.money(inF)}.`, `What you put into savings ${whenEn}: ${c.money(inF)}.`)
+        : L(c.lang, `Lo que metiste a ahorros ${whenEs}: nada — no veo entradas a ahorros ${whenEs}.`, `What you put into savings ${whenEn}: nothing — I see no savings deposits ${whenEn}.`),
+      pieces: [{ label: L(c.lang, `Metido ${whenEs}`, `Put in ${whenEn}`), minor: inF }],
+      note: outF > 0 ? L(c.lang, `Y sacaste ${c.money(outF)} ${whenEs}: el neto del mes en ahorros es ${c.money(inF - outF)}.`, `And you took out ${c.money(outF)} ${whenEn}: the month's net in savings is ${c.money(inF - outF)}.`) : null,
+      source: ["ahorros.mes", "asesor.lectura"], lines: 0,
+    };
+  }
+  return {
+    kind: "answer", family: "ahorros",
+    verdict: outF > 0
+      ? L(c.lang, `Lo que sacaste de ahorros ${whenEs}: ${c.money(outF)}.`, `What you took out of savings ${whenEn}: ${c.money(outF)}.`)
+      : L(c.lang, `Lo que sacaste de ahorros ${whenEs}: nada — no veo salidas de ahorros ${whenEs}.`, `What you took out of savings ${whenEn}: nothing — I see no savings withdrawals ${whenEn}.`),
+    pieces: [{ label: L(c.lang, `Sacado ${whenEs}`, `Taken out ${whenEn}`), minor: outF }],
+    note: inF > 0 ? L(c.lang, `Y metiste ${c.money(inF)} ${whenEs}: el neto del mes en ahorros es ${c.money(inF - outF)}.`, `And you put in ${c.money(inF)} ${whenEn}: the month's net in savings is ${c.money(inF - outF)}.`) : null,
+    source: ["ahorros.mes", "asesor.lectura"], lines: 0,
+  };
+}
+
 function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
+  /* CANON 10 CASOS (2026-12-04): la DURACIÓN del guardado
+   * es de respaldo, no del stock — «Emergencies: how long
+   * do I hold?», «separated for emergencies, how long does
+   * what is there last me?» recibían el total guardado
+   * cuando la puerta ancha del asiento aprendió el plural
+   * «emergencies». La forma de duración cede entera. */
+  if (/(how long|cuanto (me )?(dura|duraria|aguanta|aguantan|alcanza|alcanzan)|cuanto tiempo (me )?(dura|aguanta|alcanza)|para cuanto tiempo|for how long)/.test(folded)) return { kind: "unknown" };
   /* REGLA DE 50 DE CUENTA-ORIGEN (2026-12-04): la fuente
    * de un cargo no es el stock — «which account was this
    * $45 charge from?» recibía el total de ahorros en este
@@ -1026,6 +1225,20 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
           kind: "answer", family: "ahorros",
           verdict: L(c.lang, `Este año apartaste ${c.money(y)} para ${tgt.label}. En total, ${tgt.label} suma ${c.money(tgt.minor)}.`, `This year you set aside ${c.money(y)} for ${tgt.label}. In total, ${tgt.label} adds up to ${c.money(tgt.minor)}.`),
           pieces: [{ label: L(c.lang, "Este año", "This year"), minor: y }, { label: tgt.label, minor: tgt.minor }],
+          note: null, source: ["ahorros.mes", "ahorros.stock"], lines: 0,
+        };
+      }
+      /* CANON 10 CASOS (2026-12-04): la forma desnuda de la
+       * clase («¿cuánto metí en emergencias?») no traía marca
+       * de período y caía al stock de la clase en español y a
+       * silencio en inglés. Sin marca, el período es este mes
+       * y se declara — la misma regla de tiempo del canon. */
+      if (!/(mes pasado|last month|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)/.test(folded)) {
+        const m = inSubs(c.key);
+        return {
+          kind: "answer", family: "ahorros",
+          verdict: L(c.lang, `Este mes metiste ${c.money(m)} a ${tgt.label}. En total, ${tgt.label} suma ${c.money(tgt.minor)}.`, `This month you put ${c.money(m)} into ${tgt.label}. In total, ${tgt.label} adds up to ${c.money(tgt.minor)}.`),
+          pieces: [{ label: L(c.lang, "Este mes", "This month"), minor: m }, { label: tgt.label, minor: tgt.minor }],
           note: null, source: ["ahorros.mes", "ahorros.stock"], lines: 0,
         };
       }
@@ -9626,6 +9839,12 @@ function respaldoTimeShape(folded: string): boolean {
 }
 
 function respaldoAnswer(c: Ctx, folded: string): BankResult | null {
+  /* CANON 10 CASOS (2026-12-04): el flujo pasado de ahorros
+   * («¿cuánto metí en ahorros el mes pasado?», "how much did
+   * I put into savings last month?") no es la medida de
+   * cobertura: trae su verbo de movimiento y su «cuánto», y
+   * su casa es el flujo — esta familia cede. */
+  if (/(meti|saque|ingrese|deposite|deposit|put in|put into|took out|take out|withdrew|withdraw)/.test(folded) && /(cuanto|how much)/.test(folded)) return null;
   /* RESPALDO (Regla de 50, 2026-12-03): LOS TRES VETOS DE LA
    * MEDIDA — la familia mide el guardado en tiempo, y tres
    * formas llegaban a su veredicto sin ser su medida:
@@ -13315,7 +13534,7 @@ function fronteraAnswer(c: Ctx, folded: string): BankResult | null {
   const cardDebts = planDebts(c.state, c.today).filter((d) => d.card);
   const cardDebt = cardDebts.reduce((a, d) => a + d.left, 0);
   if (/(invertir|invierto|inversion|acciones|bolsa|cripto|bitcoin|bonos|fondos mutuos|invest|investing|stocks|crypto|mutual funds)/.test(folded)
-    && /(deberia|debo|conviene|recomiendas|recomienda|donde|en que|que hago|should|worth|buena idea|good idea|me conviene|compro|comprar|buy|buying)/.test(folded)) {
+    && /(deberia|debo|conviene|recomiendas|recomienda|recommend|donde|en que|que hago|should|worth|buena idea|good idea|me conviene|compro|comprar|buy|buying)/.test(folded)) {
     const leftText = reading.left < 0
       ? L(c.lang, `y este mes tu queda ya va en negativo (${money(reading.left)}: salió más de lo que entró)`, `and this month your left already runs negative (${money(reading.left)}: more went out than came in)`)
       : L(c.lang, `y te quedan ${money(reading.left)} libres este mes`, `and you have ${money(reading.left)} free this month`);
@@ -20290,7 +20509,19 @@ function answerSingle(
       note: null, source: ["libros.lineas", "ahorros.stock", "cobros.mideben"], lines: 0,
     };
   }
-  if (!isFreeTrap && !esGuardarPregunta && !cargoOrigenVeto && !origenVoice67 && !sinGastoMundo && !deudaRank67 && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set aside|cushion|emergency fund|emergencia|emergency|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me)/.test(folded)) || /(cuanto (tengo|hay|queda) en|how much (do i have|is) in)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
+  /* CANON 10 CASOS (2026-12-04): la recomendación de ahorro se
+   * juzga antes que el stock — «¿cuánto me recomiendas
+   * ahorrar?» no pregunta cuánto hay guardado. */
+  if (!isFreeTrap && !esGuardarPregunta && !cargoOrigenVeto && !origenVoice67 && !sinGastoMundo && !deudaRank67) {
+    const rec = recomendacionAnswer(c, folded);
+    if (rec) return rec;
+    /* CANON 10 CASOS: el flujo de meter/sacar con su verbo en
+     * pasado se juzga en la misma puerta — es una pregunta
+     * nueva y completa, no el stock ni un ajuste. */
+    const flu = flujoCanonAnswer(c, folded, raw);
+    if (flu) return flu;
+  }
+  if (!isFreeTrap && !esGuardarPregunta && !cargoOrigenVeto && !origenVoice67 && !sinGastoMundo && !deudaRank67 && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set aside|cushion|emergency fund|emergencia|emergencias|emergency|emergencies|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me)/.test(folded)) || /(cuanto (tengo|hay|queda) en|how much (do i have|is) in)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
     // OLA 49 (F6): el rendimiento se juzga antes que el stock —
     // «¿cuánto interés he ganado en mis ahorros?» no es una
     // pregunta por el stock, y recibirlo era contestar otra cosa.

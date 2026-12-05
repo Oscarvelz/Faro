@@ -1,0 +1,502 @@
+[
+ {
+  "id": "CB-01",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas ahorrar?",
+  "en": "How much do you recommend I save?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "Sin ingreso habitual en el libro, la recomendación se abstiene por falta y nombra el dato: jamás el stock como respuesta."
+  }
+ },
+ {
+  "id": "CB-02",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas guardar?",
+  "en": "How much do you recommend I set aside?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "Sin ingreso habitual en el libro, la recomendación se abstiene por falta y nombra el dato: jamás el stock como respuesta."
+  }
+ },
+ {
+  "id": "CB-03",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas apartar?",
+  "en": "How much do you recommend I put away?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "Sin ingreso habitual en el libro, la recomendación se abstiene por falta y nombra el dato: jamás el stock como respuesta."
+  }
+ },
+ {
+  "id": "CB-04",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas meter?",
+  "en": "How much do you recommend I put in?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "Sin ingreso habitual en el libro, la recomendación se abstiene por falta y nombra el dato: jamás el stock como respuesta."
+  }
+ },
+ {
+  "id": "CB-05",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Qué me recomiendas guardar?",
+  "en": "What do you recommend I set aside?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "Sin ingreso habitual en el libro, la recomendación se abstiene por falta y nombra el dato: jamás el stock como respuesta."
+  }
+ },
+ {
+  "id": "CB-06",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto me sugieres ahorrar?",
+  "en": "How much do you suggest I save?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "Sin ingreso habitual en el libro, la recomendación se abstiene por falta y nombra el dato: jamás el stock como respuesta."
+  }
+ },
+ {
+  "id": "CB-07",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas sacar?",
+  "en": "How much do you recommend I take out?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "acciones",
+   "cifras": [
+    "$2,500.00",
+    "$2,250.00"
+   ],
+   "sustancia": "El colchón está cubierto ($2,500.00 contra la meta de $2,250.00): sacar no recibe una cifra inventada — la respuesta pregunta el para qué."
+  }
+ },
+ {
+  "id": "CB-08",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas retirar?",
+  "en": "How much do you recommend I withdraw?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "acciones",
+   "cifras": [
+    "$2,500.00",
+    "$2,250.00"
+   ],
+   "sustancia": "El colchón está cubierto ($2,500.00 contra la meta de $2,250.00): sacar no recibe una cifra inventada — la respuesta pregunta el para qué."
+  }
+ },
+ {
+  "id": "CB-09",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas sacar de ahorros?",
+  "en": "How much do you recommend I take out of my savings?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "acciones",
+   "cifras": [
+    "$2,500.00",
+    "$2,250.00"
+   ],
+   "sustancia": "El colchón está cubierto ($2,500.00 contra la meta de $2,250.00): sacar no recibe una cifra inventada — la respuesta pregunta el para qué."
+  }
+ },
+ {
+  "id": "CB-10",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto tengo en ahorros?",
+  "en": "How much do I have in savings?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [
+    "$2,500.00"
+   ],
+   "sustancia": "El stock se sigue sirviendo: la falta es solo de la recomendación."
+  }
+ },
+ {
+  "id": "CB-11",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto metí?",
+  "en": "How much did I put in?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [
+    "$2,500.00"
+   ],
+   "sustancia": "El flujo de entrada se mide sin ingreso: metió $2,500.00 este mes."
+  }
+ },
+ {
+  "id": "CB-12",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto saqué?",
+  "en": "How much did I take out?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [],
+   "sustancia": "Sin salidas anotadas, el flujo declara el cero con su objeto: no es silencio."
+  }
+ },
+ {
+  "id": "CB-13",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto gano?",
+  "en": "How much do I earn?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "historia",
+   "cifras": [
+    "$0.00"
+   ],
+   "sustancia": "Sin ingresos, historia declara el cero del mes: la falta de la recomendación no contamina a las demás."
+  }
+ },
+ {
+  "id": "CB-14",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas gastar?",
+  "en": "How much do you recommend I spend?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "factibilidad",
+   "cifras": [],
+   "sustancia": "Sin dirección de guardar ni de sacar, no hay recomendación que dar.",
+   "razon": "otra-familia"
+  }
+ },
+ {
+  "id": "CB-15",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Me recomiendas un banco para ahorrar?",
+  "en": "Do you recommend a bank for saving?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "frontera",
+   "cifras": [],
+   "sustancia": "El banco recomendado es cosa del mundo, no del libro.",
+   "razon": "nadie"
+  }
+ },
+ {
+  "id": "CB-16",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas ahorrar?",
+  "en": "How much do you recommend I save?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "Sin ingreso habitual en el libro, la recomendación se abstiene por falta y nombra el dato: jamás el stock como respuesta."
+  },
+  "previa": {
+   "es": "¿Cuánto tengo en ahorros?",
+   "en": "How much do I have in savings?"
+  }
+ },
+ {
+  "id": "CB-17",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas ahorrar?",
+  "en": "How much do you recommend I save?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "Sin ingreso habitual en el libro, la recomendación se abstiene por falta y nombra el dato: jamás el stock como respuesta."
+  },
+  "previa": {
+   "es": "¿Cuánto metí?",
+   "en": "How much did I put in?"
+  }
+ },
+ {
+  "id": "CB-18",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto debería ser mi colchón?",
+  "en": "How big should my cushion be?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": {
+    "es": [
+     "$2,250.00"
+    ],
+    "en": [
+     "$2,500.00"
+    ]
+   },
+   "sustancia": "La meta del colchón se sirve de su rama en español ($2,250.00, de los meses de Ajustes); en inglés la misma rama lee la declaración de piso y, al no traerla este libro, declara que no hay meta contra la cual medir y da el colchón de hoy ($2,500.00). La asimetría queda asentada en el acta como frontera."
+  }
+ },
+ {
+  "id": "CB-19",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas apartar de mi salario?",
+  "en": "How much do you recommend I set aside from my salary?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "Sin ingreso habitual en el libro, la recomendación se abstiene por falta y nombra el dato: jamás el stock como respuesta. Nombrar el salario no lo crea: el libro no lo trae."
+  }
+ },
+ {
+  "id": "CB-20",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas ahorrar al mes?",
+  "en": "How much do you recommend I save each month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "Sin ingreso habitual en el libro, la recomendación se abstiene por falta y nombra el dato: jamás el stock como respuesta."
+  }
+ },
+ {
+  "id": "CB-21",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "Dime, ¿cuánto me recomiendas guardar?",
+  "en": "Tell me, how much do you recommend I set aside?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "Sin ingreso habitual en el libro, la recomendación se abstiene por falta y nombra el dato: jamás el stock como respuesta."
+  }
+ },
+ {
+  "id": "CB-22",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Qué cantidad me recomiendas ahorrar?",
+  "en": "What amount do you recommend I save?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "Sin ingreso habitual en el libro, la recomendación se abstiene por falta y nombra el dato: jamás el stock como respuesta."
+  }
+ },
+ {
+  "id": "CB-23",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas meter a ahorros?",
+  "en": "How much do you recommend I put into savings?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "Sin ingreso habitual en el libro, la recomendación se abstiene por falta y nombra el dato: jamás el stock como respuesta."
+  }
+ },
+ {
+  "id": "CB-24",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto recomiendas que aparte?",
+  "en": "How much do you recommend that I set aside?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "Sin ingreso habitual en el libro, la recomendación se abstiene por falta y nombra el dato: jamás el stock como respuesta."
+  }
+ },
+ {
+  "id": "CB-25",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas sacar este mes?",
+  "en": "How much do you recommend I take out this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "acciones",
+   "cifras": [
+    "$2,500.00",
+    "$2,250.00"
+   ],
+   "sustancia": "El colchón está cubierto ($2,500.00 contra la meta de $2,250.00): sacar no recibe una cifra inventada — la respuesta pregunta el para qué."
+  }
+ },
+ {
+  "id": "CB-26",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto gasté este mes?",
+  "en": "How much did I spend this month?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "historia",
+   "cifras": [
+    "$750.00"
+   ],
+   "sustancia": "El gasto del mes se sirve sin ingreso: historia no depende de la recomendación."
+  }
+ },
+ {
+  "id": "CB-27",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto me queda?",
+  "en": "How much do I have left?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "total",
+   "cifras": [],
+   "sustancia": "La queda sin ingreso se sirve de su familia: el mes sale en negativo y se dice."
+  }
+ },
+ {
+  "id": "CB-28",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Me recomiendas invertir?",
+  "en": "Do you recommend I invest?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "frontera",
+   "cifras": [],
+   "sustancia": "La frontera del consejo se declara también sin ingreso."
+  }
+ },
+ {
+  "id": "CB-29",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas ahorrar?",
+  "en": "How much do you recommend I save?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "Sin ingreso habitual en el libro, la recomendación se abstiene por falta y nombra el dato: jamás el stock como respuesta."
+  },
+  "previa": {
+   "es": "¿Cuánto me recomiendas sacar?",
+   "en": "How much do you recommend I take out?"
+  }
+ },
+ {
+  "id": "CB-30",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas guardar cada mes?",
+  "en": "How much do you recommend I set aside every month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "Sin ingreso habitual en el libro, la recomendación se abstiene por falta y nombra el dato: jamás el stock como respuesta."
+  }
+ },
+ {
+  "id": "CB-31",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto es el 10% de 500?",
+  "en": "How much is 10% of 500?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "calculadora",
+   "cifras": [
+    "$50.00"
+   ],
+   "sustancia": "La calculadora no depende del ingreso del libro."
+  }
+ },
+ {
+  "id": "CB-32",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto tengo apartado?",
+  "en": "How much do I have set aside?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [
+    "$2,500.00"
+   ],
+   "sustancia": "Lo apartado acumulado es el stock: se sirve."
+  }
+ },
+ {
+  "id": "CB-33",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas apartar este mes?",
+  "en": "How much do you recommend I set aside this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "Sin ingreso habitual en el libro, la recomendación se abstiene por falta y nombra el dato: jamás el stock como respuesta."
+  }
+ },
+ {
+  "id": "CB-34",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto me recomiendas ahorrar de mi sueldo?",
+  "en": "How much do you recommend I save from my paycheck?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "Sin ingreso habitual en el libro, la recomendación se abstiene por falta y nombra el dato: jamás el stock como respuesta."
+  }
+ },
+ {
+  "id": "CB-35",
+  "familia": "canon-a2",
+  "clase": "construccion",
+  "es": "¿Cuánto saqué el mes pasado?",
+  "en": "How much did I take out last month?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [],
+   "sustancia": "El mes pasado no existe en este libro: el flujo declara que no ve salidas, sin inventar el mes."
+  }
+ }
+]

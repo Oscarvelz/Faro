@@ -50,6 +50,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.614",
+    date: "2026-12-04",
+    level: "grande",
+    topic: "preguntar-asesor",
+    title: {
+      es: "La recomendación de ahorro y el flujo de ahorros",
+      en: "The savings recommendation and the savings flow",
+    },
+    points: {
+      es: [
+        "«¿Cuánto me recomiendas ahorrar?» ya tiene respuesta con su cuenta a la vista: la quinta parte de tu ingreso habitual, menos lo que ya apartaste este mes. Y si pides sacar de ahorros con el colchón sin cubrir, el aviso trae sus tres cifras: lo que hay, la meta y lo que falta.",
+        "«¿Cuánto metí en ahorros?» y «¿cuánto saqué?» se contestan con el flujo del mes — este mes, el pasado o el mes que nombres — con su objeto declarado. Antes callaban, o el ajuste del hilo se los llevaba como si fueran otra pregunta.",
+      ],
+      en: [
+        "“How much do you recommend I save?” now gets an answer with its working shown: a fifth of your usual income, minus what you already set aside this month. And if you ask to take money out of savings with your cushion not yet covered, the warning carries its three figures: what is there, the target and what is missing.",
+        "“How much did I put into savings?” and “how much did I take out?” are answered with the month's flow — this month, last month or a month you name — with the object stated. Before, they stayed silent, or the thread's adjuster carried them off as if they were a different question.",
+      ],
+    },
+  },
+  {
     version: "1.3.613",
     date: "2026-12-04",
     level: "grande",

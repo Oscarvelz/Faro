@@ -18,7 +18,7 @@ const pkg = readFileSync(new URL("../../../package.json", import.meta.url), "utf
 describe("captura453 · el paquete 61–64 vive en canon", () => {
   it("la clase nombrada manda (61): la puerta gana las clases y su guarda espejo", () => {
     assert.ok(ask2.includes("const gastoClassOnly"), "la guarda espejo del gasto sobre una clase está");
-    assert.ok(ask2.includes("emergency fund|emergencia|emergency|\\bmeta\\b|goal|retiro|retirement"), "la puerta oye las clases por su nombre");
+    assert.ok(ask2.includes("emergency fund|emergencia|emergencias|emergency|emergencies|\\bmeta\\b|goal|retiro|retirement"), "la puerta oye las clases por su nombre (1.3.614: la puerta ancha aprende los plurales «emergencias / emergencies» por el Canon de los 10 casos, CC-21)");
     assert.ok(ask2.includes("classTarget61"), "ahorrosAnswer camina la clase nombrada");
   });
 

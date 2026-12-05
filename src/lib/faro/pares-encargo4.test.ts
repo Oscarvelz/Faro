@@ -319,8 +319,8 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
   it("el banco llega entero: 941 pares, 1.882 frases", () => {
     assert.equal(total.bien + total.mal + total.sin, 1882);
   });
-  it("el total queda donde la adjudicación lo dejó: bien 1.085 · mal 200 · sin 597 (1.3.600, Regla de 50 de falta: «how much is a full beauty salon equipment set worth?» entra por el «worth» del precio de la calle — era sin, ahora bien de falta)", () => {
-    assert.deepEqual(total, { bien: 1085, mal: 200, sin: 597 });
+  it("el total queda donde la adjudicación lo dejó: bien 1.085 · mal 198 · sin 599 (1.3.614, Canon de los 10 casos: la cesión de duración de ahorros devuelve dos frases de respaldo del stock al silencio — «my savings hold how long…?» y «¿cuánto tiempo me alcanza lo que hay?» eran mal de ahorros, ahora sin; ninguna frase empeoró)", () => {
+    assert.deepEqual(total, { bien: 1085, mal: 198, sin: 599 });
   });
   it("meta verdadera: bien 433 · mal 71 · sin 242 de 746", () => {
     assert.deepEqual(suma(["meta"], "verdadera"), { bien: 449, mal: 64, sin: 233 });
@@ -332,7 +332,7 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
     assert.deepEqual(porLado.get("ahorros · vecina"), { bien: 144, mal: 13, sin: 37 });
     assert.deepEqual(porLado.get("factibilidad · vecina"), { bien: 70, mal: 22, sin: 106 });
     assert.deepEqual(porLado.get("proyeccion · vecina"), { bien: 108, mal: 27, sin: 43 });
-    assert.deepEqual(porLado.get("respaldo · vecina"), { bien: 83, mal: 32, sin: 61 });
+    assert.deepEqual(porLado.get("respaldo · vecina"), { bien: 83, mal: 30, sin: 63 });
     assert.deepEqual(porLado.get("historia · vecina"), { bien: 90, mal: 28, sin: 77 });
   });
 });

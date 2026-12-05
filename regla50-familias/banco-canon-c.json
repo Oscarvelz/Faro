@@ -1,0 +1,568 @@
+[
+ {
+  "id": "CC-01",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto metí?",
+  "en": "How much did I put in?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [
+    "$200.00"
+   ],
+   "sustancia": "El objeto implícito es el ahorro y la respuesta lo declara: este mes metió $200.00 (y sacó $50.00, que la nota trae)."
+  }
+ },
+ {
+  "id": "CC-02",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto metí este mes?",
+  "en": "How much did I put in this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [
+    "$200.00"
+   ],
+   "sustancia": "El objeto implícito es el ahorro y la respuesta lo declara: este mes metió $200.00 (y sacó $50.00, que la nota trae)."
+  }
+ },
+ {
+  "id": "CC-03",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto metí el mes pasado?",
+  "en": "How much did I put in last month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [
+    "$150.00"
+   ],
+   "sustancia": "El mes pasado metió $150.00 a ahorros: el período nombrado se obedece sobre el flujo, no sobre el stock."
+  }
+ },
+ {
+  "id": "CC-04",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto metí en ahorros?",
+  "en": "How much did I put into savings?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [
+    "$200.00"
+   ],
+   "sustancia": "El objeto implícito es el ahorro y la respuesta lo declara: este mes metió $200.00 (y sacó $50.00, que la nota trae)."
+  }
+ },
+ {
+  "id": "CC-05",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto metí en ahorros el mes pasado?",
+  "en": "How much did I put into savings last month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [
+    "$150.00"
+   ],
+   "sustancia": "El mes pasado metió $150.00 a ahorros: el período nombrado se obedece sobre el flujo, no sobre el stock."
+  }
+ },
+ {
+  "id": "CC-06",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto saqué?",
+  "en": "How much did I take out?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [
+    "$50.00"
+   ],
+   "sustancia": "Este mes sacó $50.00 de ahorros: la dirección de salida se mide aparte de la de entrada."
+  }
+ },
+ {
+  "id": "CC-07",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto saqué este mes?",
+  "en": "How much did I take out this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [
+    "$50.00"
+   ],
+   "sustancia": "Este mes sacó $50.00 de ahorros: la dirección de salida se mide aparte de la de entrada."
+  }
+ },
+ {
+  "id": "CC-08",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto saqué el mes pasado?",
+  "en": "How much did I take out last month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [],
+   "sustancia": "El mes pasado no sacó nada: el cero se declara con su objeto, no es silencio."
+  }
+ },
+ {
+  "id": "CC-09",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto saqué de ahorros?",
+  "en": "How much did I take out of savings?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [
+    "$50.00"
+   ],
+   "sustancia": "Este mes sacó $50.00 de ahorros: la dirección de salida se mide aparte de la de entrada."
+  }
+ },
+ {
+  "id": "CC-10",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto ingresé a ahorros?",
+  "en": "How much did I deposit into savings?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [
+    "$200.00"
+   ],
+   "sustancia": "El objeto implícito es el ahorro y la respuesta lo declara: este mes metió $200.00 (y sacó $50.00, que la nota trae)."
+  }
+ },
+ {
+  "id": "CC-11",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto metí el mes pasado?",
+  "en": "How much did I put in last month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [
+    "$150.00"
+   ],
+   "sustancia": "El mes pasado metió $150.00 a ahorros: el período nombrado se obedece sobre el flujo, no sobre el stock. Tras una pregunta sin relación (las deudas), la cláusula completa no es un ajuste: el ajustador no la secuestra."
+  },
+  "previa": {
+   "es": "¿Cuánto debo?",
+   "en": "How much do I owe?"
+  }
+ },
+ {
+  "id": "CC-12",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto saqué el mes pasado?",
+  "en": "How much did I take out last month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [],
+   "sustancia": "El mes pasado no sacó nada: el cero se declara con su objeto, no es silencio. Tras el stock, la cláusula completa se juzga sola."
+  },
+  "previa": {
+   "es": "¿Cuánto tengo en ahorros?",
+   "en": "How much do I have in savings?"
+  }
+ },
+ {
+  "id": "CC-13",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Y el mes pasado?",
+  "en": "And last month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [
+    "$150.00"
+   ],
+   "sustancia": "El fragmento anafórico SÍ es ajuste verdadero: sobre la pregunta de flujo, el eje del período lo mueve a septiembre."
+  },
+  "previa": {
+   "es": "¿Cuánto metí?",
+   "en": "How much did I put in?"
+  }
+ },
+ {
+  "id": "CC-14",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Y cuánto saqué?",
+  "en": "And how much did I take out?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [
+    "$50.00"
+   ],
+   "sustancia": "La cláusula completa con su verbo manda aunque abra con «y»: no es fragmento."
+  },
+  "previa": {
+   "es": "¿Cuánto metí?",
+   "en": "How much did I put in?"
+  }
+ },
+ {
+  "id": "CC-15",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto metí?",
+  "en": "How much did I put in?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [
+    "$200.00"
+   ],
+   "sustancia": "El objeto implícito es el ahorro y la respuesta lo declara: este mes metió $200.00 (y sacó $50.00, que la nota trae). Tras su propia familia (el apartado del mes), sigue siendo pregunta nueva."
+  },
+  "previa": {
+   "es": "¿Cuánto aparté este mes?",
+   "en": "How much did I set aside this month?"
+  }
+ },
+ {
+  "id": "CC-16",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto gasté el mes pasado?",
+  "en": "How much did I spend last month?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "historia",
+   "cifras": [
+    "$820.00"
+   ],
+   "sustancia": "El gasto pasado es de historia: el verbo de movimiento de ahorros no lo roba (gasté no es meter ni sacar de ahorros)."
+  }
+ },
+ {
+  "id": "CC-17",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto aparté en septiembre?",
+  "en": "How much did I set aside in September?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [
+    "$150.00"
+   ],
+   "sustancia": "El flujo del mes nombrado con «aparté» sigue en su rama de siempre."
+  }
+ },
+ {
+  "id": "CC-18",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto tengo en ahorros?",
+  "en": "How much do I have in savings?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [
+    "$300.00"
+   ],
+   "sustancia": "El stock no se confunde con el flujo: tener no es meter."
+  }
+ },
+ {
+  "id": "CC-19",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto saqué de mi tarjeta?",
+  "en": "How much did I take out of my card?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "cargo",
+   "cifras": [],
+   "sustancia": "Sacar de la tarjeta es un avance de efectivo: sin puerta propia en el libro, se abstiene — el flujo de ahorros cede ante la tarjeta nombrada.",
+   "razon": "otra-familia"
+  }
+ },
+ {
+  "id": "CC-20",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto metí en la alcancía de mi hijo?",
+  "en": "How much did I put in my son's piggy bank?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "ahorros",
+   "cifras": [],
+   "sustancia": "La alcancía de un tercero no es el ahorro del libro: la puerta cede y no sirve la cifra propia como ajena.",
+   "razon": "otra-familia"
+  }
+ },
+ {
+  "id": "CC-21",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto metí en emergencias?",
+  "en": "How much did I put into emergencies?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [
+    "$150.00"
+   ],
+   "sustancia": "Con la clase nombrada y sin período, la rama de clase sirve el flujo neto de ESTE mes de esa clase ($150.00: entraron $200.00 y salieron $50.00 del mismo bolsillo), declarado. La cura amplió la rama de la ola 61 a la forma desnuda y la puerta ancha del asiento a los plurales (emergencies), que en inglés ni siquiera abrían la puerta."
+  }
+ },
+ {
+  "id": "CC-22",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto retiré de ahorros?",
+  "en": "How much did I withdraw from savings?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [
+    "$50.00"
+   ],
+   "sustancia": "Este mes sacó $50.00 de ahorros: la dirección de salida se mide aparte de la de entrada."
+  }
+ },
+ {
+  "id": "CC-23",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto deposité en ahorros este mes?",
+  "en": "How much did I deposit into savings this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [
+    "$200.00"
+   ],
+   "sustancia": "El objeto implícito es el ahorro y la respuesta lo declara: este mes metió $200.00 (y sacó $50.00, que la nota trae)."
+  }
+ },
+ {
+  "id": "CC-24",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto metí?",
+  "en": "How much did I put in?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [
+    "$200.00"
+   ],
+   "sustancia": "El objeto implícito es el ahorro y la respuesta lo declara: este mes metió $200.00 (y sacó $50.00, que la nota trae). Tras la recomendación, la pregunta de flujo se juzga sola."
+  },
+  "previa": {
+   "es": "¿Cuánto me recomiendas ahorrar?",
+   "en": "How much do you recommend I save?"
+  }
+ },
+ {
+  "id": "CC-25",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto saqué?",
+  "en": "How much did I take out?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [
+    "$50.00"
+   ],
+   "sustancia": "Este mes sacó $50.00 de ahorros: la dirección de salida se mide aparte de la de entrada. Tras la recomendación de sacar, el flujo pasado es otra pregunta."
+  },
+  "previa": {
+   "es": "¿Cuánto me recomiendas sacar?",
+   "en": "How much do you recommend I take out?"
+  }
+ },
+ {
+  "id": "CC-26",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto metí el mes pasado?",
+  "en": "How much did I put in last month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [
+    "$150.00"
+   ],
+   "sustancia": "El mes pasado metió $150.00 a ahorros: el período nombrado se obedece sobre el flujo, no sobre el stock."
+  },
+  "previa": {
+   "es": "¿Cuánto metí?",
+   "en": "How much did I put in?"
+  },
+  "intermedia": {
+   "es": "¿Cuánto saqué?",
+   "en": "How much did I take out?"
+  }
+ },
+ {
+  "id": "CC-27",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto entró a ahorros este mes?",
+  "en": "How much went into savings this month?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": {
+    "es": [
+     "$300.00"
+    ],
+    "en": [
+     "$150.00"
+    ]
+   },
+   "sustancia": "«Entró» no es verbo de la clase del canon y las dos lenguas se reparten: en español la forma cae al stock ($300.00); en inglés la sirve la rama del ritmo del mes («This month you set aside $150.00»). La asimetría queda asentada en el acta."
+  }
+ },
+ {
+  "id": "CC-28",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto saqué en septiembre?",
+  "en": "How much did I take out in September?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [],
+   "sustancia": "Septiembre nombrado sin salidas: la puerta del flujo resuelve el mes nombrado y declara el cero de salidas con su objeto."
+  }
+ },
+ {
+  "id": "CC-29",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto metí en septiembre?",
+  "en": "How much did I put in in September?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [
+    "$150.00"
+   ],
+   "sustancia": "El mes nombrado con verbo de meter: la rama del mes nombrado lo sirve con su flujo."
+  }
+ },
+ {
+  "id": "CC-30",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto debo?",
+  "en": "How much do I owe?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "deudas",
+   "cifras": [
+    "$700.00"
+   ],
+   "sustancia": "La suma de deudas no es flujo de ahorros."
+  }
+ },
+ {
+  "id": "CC-31",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto me queda?",
+  "en": "How much do I have left?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "total",
+   "cifras": [
+    "$450.01"
+   ],
+   "sustancia": "La queda del mes no es flujo de ahorros."
+  }
+ },
+ {
+  "id": "CC-32",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto saqué del banco?",
+  "en": "How much did I take out of the bank?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "ahorros",
+   "cifras": [],
+   "sustancia": "Sacar del banco no es sacar de ahorros del libro: sin líneas que lo digan, se abstiene.",
+   "razon": "falta-dato"
+  }
+ },
+ {
+  "id": "CC-33",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto metí a mi cuenta?",
+  "en": "How much did I put into my account?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "ahorros",
+   "cifras": [],
+   "sustancia": "«Mi cuenta» no nombra el ahorro del libro en este libro sin cuentas con movimiento: frontera registrada.",
+   "razon": "falta-dato"
+  }
+ },
+ {
+  "id": "CC-34",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto puse en ahorros?",
+  "en": "How much did I put into savings?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": {
+    "es": [
+     "$300.00"
+    ],
+    "en": [
+     "$200.00"
+    ]
+   },
+   "sustancia": "«Puse» en español cae al stock (las ramas de flujo de ahorros lo oyen solo con su marca de período); «put into savings» en inglés SÍ es la forma del canon y la puerta sirve su flujo ($200.00). Frontera registrada para el español."
+  }
+ },
+ {
+  "id": "CC-35",
+  "familia": "canon-c",
+  "clase": "construccion",
+  "es": "¿Cuánto ahorré este mes?",
+  "en": "How much did I save this month?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": {
+    "es": [
+     "$150.00"
+    ],
+    "en": [
+     "$300.00"
+    ]
+   },
+   "sustancia": "«Ahorré / save» es de las ramas de ritmo de ahorros, no de la puerta del canon: en español sirve el neto del mes ($150.00); en inglés la misma forma cae al stock ($300.00) — la asimetría queda asentada en el acta."
+  }
+ }
+]
