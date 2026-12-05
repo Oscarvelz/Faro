@@ -50,6 +50,19 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.617",
+    date: "2026-12-04",
+    level: "menor",
+    title: {
+      es: "Las reglas de las metas y del dato que falta, escritas con su frontera",
+      en: "The goal and missing-datum rules, written with their boundary",
+    },
+    points: {
+      es: ["La auditoría del canon dejó escritas las dos fronteras que faltaban: la brecha y el chequeo contra una meta son de la familia de la meta, y el dato de dinero que tu libro no guarda — tuyo, de un tercero nombrado o el precio de una cosa — lo nombra la familia del dato que falta; el hecho del mundo sin cifra sigue en silencio."],
+      en: ["The canon audit wrote down the two boundaries that were missing: the gap to a goal and the check against it belong to the goal family, and a money datum your book doesn't hold — yours, a named person's, or a thing's price — is named by the missing-datum family; a world fact with no money figure stays silent."],
+    },
+  },
+  {
     version: "1.3.616",
     date: "2026-12-04",
     level: "grande",
