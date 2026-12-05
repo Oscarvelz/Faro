@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.633",
+    date: "2026-12-05",
+    level: "menor",
+    title: {
+      es: "La carpeta legal ya no rompe la instalación",
+      en: "The legal folder no longer breaks installation",
+    },
+    points: {
+      es: [
+        "La lista de instalación de la app incluía la carpeta de las páginas legales como si fuera un archivo: su lectura fallaba y la versión 1.3.632 nunca se activaba en ningún teléfono. La carpeta queda fuera de la lista (sus páginas se abren al tocarlas, como siempre) y la instalación vuelve a completarse.",
+      ],
+      en: [
+        "The app's install list included the legal pages' folder as if it were a file: reading it failed and version 1.3.632 never activated on any phone. The folder is out of the list (its pages open on tap, as always) and installation completes again.",
+      ],
+    },
+  },
+  {
     version: "1.3.632",
     date: "2026-12-05",
     level: "grande",
