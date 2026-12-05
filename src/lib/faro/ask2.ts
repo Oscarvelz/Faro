@@ -7499,6 +7499,113 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
    * tras el nombre. */
   if (/(hermano|hermana|madre|padre|mama|papa|hijo|hija|esposo|esposa|marido|amigo|amiga|brother|sister|mother|father|mom|dad|son|daughter|husband|wife|friend)\b[^?]{0,20}\b(gasta|gastara|gastaria|gasto|compra|comprara|paga|pagara|spends|spent|buys|bought|pays|paid)\b/.test(folded)
     || /\b(he|she|they)\s+(spends|spent|buys|bought|pays|paid)\b/.test(folded)) return null;
+  /* OLA 628 · EL CONDICIONAL CON OBJETO DEL LIBRO Y LA DEUDA
+   * NUEVA (clase 7 del registro de la cacería: C63, C228, C229,
+   * C230): este hipotético solo caminaba cifras dictadas en la
+   * frase; un monto que vive en el libro era invisible para la
+   * condición — pagar la tarjeta caía a su saldo pelado (la rama
+   * de la tarjeta por su nombre cede esta forma, ver deudas),
+   * cobrar lo que me deben callaba, y pedir prestado no tenía
+   * puerta. Tres ramas sobre la base de siempre (la queda de
+   * hoy de readAdvisor): la deuda nueva se suma al total de
+   * deudas, el pago entero de la tarjeta se resta de la queda,
+   * y el cobro de lo que me deben se suma. Sin objeto claro
+   * (varias tarjetas con saldo y ninguna nombrada en singular),
+   * la rama no inventa: sigue la cascada. */
+  const amounts628 = amountsIn(raw, c.display);
+  const disp628 = (a: FoundAmount) => convertMinor(a.minor, a.currency, c.display, c.rateE4);
+  const leftToday628 = () => readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) }).left;
+  // (a) La deuda nueva: pedir prestado con monto y pregunta de deber.
+  if (amounts628.length && /(pido|pedir|pidiera|borrow)/.test(folded) && /(prestamo|prestados|prestado|prestada|loan|borrow)/.test(folded)
+    && /(cuanto deberia|cuanto debere|cuanto voy a deber|how much would i owe|how much would i still owe)/.test(folded)) {
+    const amt = amounts628.reduce((a, x) => a + disp628(x), 0);
+    const now = planDebts(c.state, c.today).reduce((a, d) => a + d.left, 0);
+    const after = now + amt;
+    return {
+      kind: "answer", family: "hipotetico",
+      verdict: L(c.lang,
+        now > 0
+          ? `Si pidieras ${c.money(amt)} prestados, deberías ${c.money(after)} en total: hoy debes ${c.money(now)} y el préstamo supuesto sumaría ${c.money(amt)}.`
+          : `Si pidieras ${c.money(amt)} prestados, deberías ${c.money(after)}: hoy no debes nada y esa sería tu deuda.`,
+        now > 0
+          ? `If you borrowed ${c.money(amt)}, you'd owe ${c.money(after)} in total: today you owe ${c.money(now)} and the supposed loan would add ${c.money(amt)}.`
+          : `If you borrowed ${c.money(amt)}, you'd owe ${c.money(after)}: today you owe nothing and that would be your debt.`),
+      pieces: [
+        ...(now > 0 ? [{ label: L(c.lang, "Debes hoy", "You owe today"), minor: now }] : []),
+        { label: L(c.lang, "El préstamo supuesto", "The supposed loan"), minor: amt },
+        { label: L(c.lang, "Deberías", "You'd owe"), minor: after },
+      ],
+      note: null, source: ["cobros.debo"], lines: 0,
+    };
+  }
+  // (b) Pagar la tarjeta entera: el monto es el saldo del libro.
+  if (!amounts628.length && /\b(si|if)\b/.test(folded) && /(pago|pagar|pague|pagara|pay|paying)\b/.test(folded)
+    && /(cuanto[^?]{0,24}(queda|quedaria|quedaba|tendria)|how much would i (have|be) left|how much would be left)/.test(folded)) {
+    const cards628 = storedCards(c.state).filter((x) => !x.archived)
+      .map((card) => ({ card, f: cardFigures(c.state, card, c.today) }))
+      .filter((x) => x.f.known && x.f.balance > 0);
+    const namedC = cards628.filter((x) => folded.includes(foldQ(x.card.name)));
+    const cardWord = /(tarjeta|tarjetas|card|cards)\b/.test(folded);
+    const plural = /(tarjetas|cards)\b/.test(folded);
+    const pick = namedC.length ? namedC : (cardWord ? (plural ? cards628 : (cards628.length === 1 ? cards628 : [])) : []);
+    if (pick.length) {
+      const pay = pick.reduce((a, x) => a + x.f.balance, 0);
+      const base = leftToday628();
+      const result = base - pay;
+      return {
+        kind: "answer", family: "hipotetico",
+        verdict: L(c.lang,
+          pick.length === 1
+            ? `Si pagaras «${pick[0].card.name}» entera, te quedarían ${c.money(result)}: lo que te queda hoy (${c.money(base)}) menos los ${c.money(pay)} que debes en esa tarjeta.`
+            : `Si pagaras tus tarjetas enteras, te quedarían ${c.money(result)}: lo que te queda hoy (${c.money(base)}) menos los ${c.money(pay)} que debes en ellas.`,
+          pick.length === 1
+            ? `If you paid "${pick[0].card.name}" in full, you'd have ${c.money(result)} left: what you have left today (${c.money(base)}) minus the ${c.money(pay)} you owe on that card.`
+            : `If you paid your cards in full, you'd have ${c.money(result)} left: what you have left today (${c.money(base)}) minus the ${c.money(pay)} you owe on them.`),
+        pieces: [
+          { label: L(c.lang, "Tu queda de hoy", "Your left today"), minor: base },
+          { label: pick.length === 1 ? pick[0].card.name : L(c.lang, "Tus tarjetas", "Your cards"), minor: -pay },
+          { label: L(c.lang, "Te quedarían", "You'd have left"), minor: result },
+        ],
+        note: null, source: ["cobros.tarjetas"], lines: 0,
+      };
+    }
+  }
+  // (c) Que me paguen lo que me deben: el monto es el cobro del libro.
+  if (!amounts628.length && /\b(si|if)\b/.test(folded)
+    && /(me pagan|me pague|me pagara|me pagase|me pagaran|me paga\b|pays me|pay me|paid me)/.test(folded)
+    && /(cuanto[^?]{0,24}(tendria|queda|quedaria)|how much would i have|how much would i (have|be) left)/.test(folded)) {
+    const owed628 = peopleOf(c.state, "owed", c.today).filter((p) => p.left > 0);
+    const namedP = owed628.filter((p) => {
+      if (folded.includes(foldQ(p.name)) || personNamedIn(folded, p.name)) return true;
+      // La pregunta puede nombrar solo la primera palabra del
+      // nombre guardado («si el Primo me paga» por «Primo
+      // Inventado»): esa palabra, entera y de 4+ letras, nombra.
+      const first = foldQ(p.name).split(/\s+/)[0];
+      return first.length >= 4 && new RegExp(`\\b${first}\\b`).test(folded);
+    });
+    const pick = namedP.length ? namedP : owed628;
+    if (pick.length) {
+      const gain = pick.reduce((a, p) => a + p.left, 0);
+      const base = leftToday628();
+      const result = base + gain;
+      return {
+        kind: "answer", family: "hipotetico",
+        verdict: namedP.length
+          ? L(c.lang,
+            `Si ${pick.map((p) => p.name).join(" y ")} te pagara, tendrías ${c.money(result)}: lo que te queda hoy (${c.money(base)}) más los ${c.money(gain)} que te ${pick.length === 1 ? "debe" : "deben"}.`,
+            `If ${pick.map((p) => p.name).join(" and ")} paid you, you'd have ${c.money(result)}: what you have left today (${c.money(base)}) plus the ${c.money(gain)} you're owed there.`)
+          : L(c.lang,
+            `Si te pagaran lo que te deben, tendrías ${c.money(result)}: lo que te queda hoy (${c.money(base)}) más los ${c.money(gain)} que te deben.`,
+            `If you were paid what you're owed, you'd have ${c.money(result)}: what you have left today (${c.money(base)}) plus the ${c.money(gain)} you're owed.`),
+        pieces: [
+          { label: L(c.lang, "Tu queda de hoy", "Your left today"), minor: base },
+          { label: L(c.lang, "Lo que te deben", "What you're owed"), minor: gain },
+          { label: L(c.lang, "Tendrías", "You'd have"), minor: result },
+        ],
+        note: null, source: ["cobros.mideben"], lines: 0,
+      };
+    }
+  }
   const amounts = amountsIn(raw, c.display);
   // OLA 58/59: el lector con verbo certifica montos que amountsIn
   // no certifica («ahorro doscientos» a secas) — sin ninguno de
@@ -15525,6 +15632,13 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
       return f.split(/\s+/).some((w) => w.length >= 4 && folded.includes(w) || w.length === 3 && new RegExp(`\\b${w}\\b`).test(folded));
     });
     if (named.length) {
+      // OLA 628: la condición sobre la queda («¿cuánto me queda
+      // si pago la tarjeta?») no pide el saldo: cede al
+      // hipotético, que camina el pago entero contra la queda
+      // de hoy (clase 7 del registro: C228).
+      const condLeft628 = /\b(si|if)\b/.test(folded) && /(pago|pagar|pague|pay|paying)\b/.test(folded)
+        && /(cuanto[^?]{0,24}(queda|quedaria|quedaba|tendria)|how much would i (have|be) left|how much would be left)/.test(folded);
+      if (!condLeft628) {
       const parts = named.map((card) => {
         const f = cardFigures(c.state, card, c.today);
         if (!f.known) return { card, f, text: L(c.lang, `De «${card.name}» no consta ningún corte todavía: no hay saldo anotado.`, `No statement is recorded yet for "${card.name}": there is no balance on record.`) };
@@ -15532,6 +15646,7 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
         return { card, f, text: L(c.lang, `En «${card.name}» debes ${c.money(f.balance)}.`, `On "${card.name}" you owe ${c.money(f.balance)}.`) };
       });
       return { kind: "answer", family: "deudas", verdict: parts.map((p) => p.text).join(" "), pieces: parts.map((p) => ({ label: p.card.name, minor: p.f.balance })), note: null, source: ["cobros.debo", "cobros.tarjetas"], lines: 0, actions: reportDoor(c, "cobros.tarjetas", "Verlo en Cobros · Tarjetas", "See it in Payments · Cards") };
+      }
     }
   }
   const owed = peopleOf(c.state, "owed", c.today); // ellos me deben
@@ -15996,8 +16111,12 @@ function confirmacionAnswer(c: Ctx, folded: string, raw: string): BankResult | n
         };
       }
     }
-    // (iv) El estado del apartado en el período.
-    if (/(ya (aparte|ahorre)|aparte algo|ahorre algo|guarde algo|have i (saved|set aside)|did i (save|set aside)|set anything aside|saved anything)/.test(folded)) {
+    // (iv) El estado del apartado en el período. Sin «cuánto»
+    // en ninguna parte: «how much did I set aside?» pide la
+    // CANTIDAD y es de ahorros (TV-03 del banco de tasa lo
+    // cazó en la regresión de la 628: esta rama se lo robaba).
+    if (!/(cuanto|cuanta|how much|how many)/.test(folded)
+      && /(ya (aparte|ahorre)|aparte algo|ahorre algo|guarde algo|have i (saved|set aside)|did i (save|set aside)|set anything aside|saved anything)/.test(folded)) {
       const savLines = allLines(c).filter((l) => inPeriod(c, l, p626) && roleOf(c.state, l.categoryId) === "savings");
       const net = savLines.reduce((a, l) => a + view(c, l), 0);
       return {

@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.628",
+    date: "2026-12-05",
+    level: "menor",
+    title: {
+      es: "El «si» ya usa las cifras de tu libro",
+      en: "The \"what if\" now uses your book's figures",
+    },
+    points: {
+      es: [
+        "El supuesto solo caminaba cifras dictadas en la frase: «¿cuánto me queda si pago la tarjeta?» recibía el saldo pelado y «¿cuánto tendría si me pagan lo que me deben?» callaba. Ahora la condición toma el monto del libro — el saldo de la tarjeta, lo que te deben, y también la deuda nueva: «si pido 500 prestados, ¿cuánto debería?» ya suma el préstamo supuesto a lo que debes hoy.",
+      ],
+      en: [
+        "The what-if only walked figures stated in the question: \"how much would I have left if I paid the card?\" got the bare balance and \"how much would I have if I were paid what I'm owed?\" went unanswered. Now the condition takes the amount from the book — the card's balance, what you're owed — and new debt works too: \"if I borrowed 500, how much would I owe?\" adds the supposed loan to what you owe today.",
+      ],
+    },
+  },
+  {
     version: "1.3.627",
     date: "2026-12-05",
     level: "menor",
