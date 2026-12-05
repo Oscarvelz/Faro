@@ -141,7 +141,7 @@ export type BankFigure = {
   note: string | null;
 };
 export type BankResult =
-  | { kind: "answer"; family: BankFamilyId | "spend" | "free" | "left" | "how" | "reach"; verdict: string; pieces: BankPiece[]; note: string | null; source: string[]; lines: number; draft?: { amountMinor: number; currency: Currency; concept: string } | null; actions?: BankAction[]; proposal?: { word: string; question: string } | null; forgetWord?: string | null; frame?: AskFrame; convo?: ConvoFrame | null; graph?: AskNode[]; figure?: BankFigure; rename?: { name: string | null } | null; nameCall?: { form: "greet" | "summon"; variant: number } | null; personSave?: PersonSave | null; whoami?: boolean | null }
+  | { kind: "answer"; family: BankFamilyId | "spend" | "free" | "left" | "how" | "reach"; verdict: string; pieces: BankPiece[]; note: string | null; source: string[]; lines: number; draft?: { amountMinor: number; currency: Currency; concept: string } | null; actions?: BankAction[]; proposal?: { word: string; question: string } | null; forgetWord?: string | null; frame?: AskFrame; convo?: ConvoFrame | null; graph?: AskNode[]; figure?: BankFigure; rename?: { name: string | null } | null; nameCall?: { form: "greet" | "summon"; variant: number } | null; personSave?: PersonSave | null; whoami?: boolean | null; fechaBase?: string | null }
   | { kind: "ask-back"; family: BankFamilyId; verdict: string; options: (BankPiece & { id: string })[]; source: string[] }
   | { kind: "need-amount"; family: BankFamilyId }
   | { kind: "unknown" };
@@ -8305,6 +8305,129 @@ function daysBetween(fromIso: string, toIso: string): number {
   return Math.round((b - a) / 86400000);
 }
 
+/* ------------------------------------------------------------------ */
+/* CANON DE LA FECHA (2026-12-04): EL RESOLVEDOR DE BLANCOS DE FECHA. */
+/* El espacio tiene tres tipos de blanco: los deícticos a distancia   */
+/* fija desde hoy (antier −2 … pasado mañana +2), el día de semana   */
+/* nombrado en tres direcciones (pasado / sin marca / que viene) y   */
+/* el secuencial, que es relativo al último punto y vive solo en el  */
+/* eje de seguimiento. El ancla de los dos primeros es HOY y no se   */
+/* mueve en la cadena. Sin marca: si el día nombrado es hoy, es hoy; */
+/* si no, el primero después de hoy (adjudicación asentada en el     */
+/* acta del grupo). Toda respuesta lleva día de semana, número, mes  */
+/* y año, y el tiempo verbal acompaña: fue / es / será.              */
+/* ------------------------------------------------------------------ */
+const WD_FOLD_ES = ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"];
+const WD_FOLD_EN = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+const WD_LABEL_ES = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+const WD_LABEL_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+type FechaTarget =
+  | { kind: "deictic"; offset: number; es: string; en: string }
+  | { kind: "weekday"; offset: number; wd: number; dir: "pasado" | "marca" | "viene" };
+
+function fmtFechaLang(lang: Lang, iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso ?? "");
+  if (!m) return iso;
+  const y = Number(m[1]); const mo = Number(m[2]); const d = Number(m[3]);
+  if (mo < 1 || mo > 12 || d < 1) return iso;
+  return lang === "en" ? `${MONTH_WORDS_EN[mo - 1]} ${d}, ${y}` : `${d} de ${MONTH_WORDS_ES[mo - 1]} de ${y}`;
+}
+
+function resolveFechaTarget(folded: string, todayIso: string): FechaTarget | null {
+  const deictics: [RegExp, number, string, string][] = [
+    [/\bpasado manana\b/, 2, "Pasado mañana", "The day after tomorrow"],
+    [/\bday after tomorrow\b/, 2, "Pasado mañana", "The day after tomorrow"],
+    [/\b(antier|anteayer)\b/, -2, "Antier", "The day before yesterday"],
+    [/\bday before yesterday\b/, -2, "Antier", "The day before yesterday"],
+    [/\bmanana\b/, 1, "Mañana", "Tomorrow"],
+    [/\btomorrow\b/, 1, "Mañana", "Tomorrow"],
+    [/\bayer\b/, -1, "Ayer", "Yesterday"],
+    [/\byesterday\b/, -1, "Ayer", "Yesterday"],
+    [/\bhoy\b/, 0, "Hoy", "Today"],
+    [/\btoday\b/, 0, "Hoy", "Today"],
+  ];
+  for (const [re, offset, es, en] of deictics) {
+    if (re.test(folded)) return { kind: "deictic", offset, es, en };
+  }
+  const wdT = new Date(`${todayIso}T12:00:00`).getDay();
+  let wd = -1;
+  for (let i = 0; i < 7; i++) {
+    if (new RegExp(`\\b${WD_FOLD_ES[i]}\\b`).test(folded) || new RegExp(`\\b${WD_FOLD_EN[i]}\\b`).test(folded)) { wd = i; break; }
+  }
+  if (wd < 0) return null;
+  let dir: "pasado" | "marca" | "viene" = "marca";
+  if (/\b(pasado|pasada|last)\b/.test(folded)) dir = "pasado";
+  else if (/(que viene|proximo|proxima|next|coming|que entra)/.test(folded)) dir = "viene";
+  let offset: number;
+  if (dir === "pasado") { const d = (wdT - wd + 7) % 7; offset = d === 0 ? -7 : -d; }
+  else if (dir === "viene") { const d = (wd - wdT + 7) % 7; offset = d === 0 ? 7 : d; }
+  else { offset = (wd - wdT + 7) % 7; }
+  return { kind: "weekday", offset, wd, dir };
+}
+
+function fechaVerdict(lang: Lang, todayIso: string, t: FechaTarget): { verdict: string; iso: string } {
+  const iso = addDaysIso(todayIso, t.offset);
+  const wdIdx = new Date(`${iso}T12:00:00`).getDay();
+  const wdName = L(lang, WD_LABEL_ES[wdIdx], WD_LABEL_EN[wdIdx]);
+  const fecha = fmtFechaLang(lang, iso);
+  const verb = t.offset < 0 ? L(lang, "fue", "was") : t.offset > 0 ? L(lang, "será", "will be") : L(lang, "es", "is");
+  if (t.kind === "deictic") {
+    return { verdict: `${L(lang, t.es, t.en)} ${verb} ${wdName}, ${fecha}.`, iso };
+  }
+  if (t.offset === 0) {
+    return { verdict: L(lang, `Hoy es ${wdName}, ${fecha}.`, `Today is ${wdName}, ${fecha}.`), iso };
+  }
+  const subj = lang === "en"
+    ? `${t.dir === "pasado" ? "Last" : t.dir === "viene" ? "Next" : "This"} ${WD_LABEL_EN[t.wd]}`
+    : `El ${WD_LABEL_ES[t.wd]}${t.dir === "pasado" ? " pasado" : t.dir === "viene" ? " que viene" : ""}`;
+  return { verdict: `${subj} ${verb} ${wdName}, ${fecha}.`, iso };
+}
+
+/* EL EJE DE DESPLAZAMIENTO DE DÍAS (regla A del canon): sobre un
+ * marco de calendario, el seguimiento desnudo que nombra un día —
+ * deíctico o día de semana — es un ajuste VÁLIDO de la pregunta de
+ * fecha: se recalcula desde hoy (el ancla no se mueve) y se
+ * contesta, no se repara. El secuencial es el cuarto tipo: se mueve
+ * desde la última fecha resuelta (fechaBase del marco), no desde
+ * hoy. La forma completa con su propio verbo («¿y ayer gasté
+ * mucho?») no es desnuda y no entra: sigue su camino de siempre. */
+function fechaFollowUpAnswer(convo: ConvoFrame, raw: string, lang: Lang, today: string): BankResult | null {
+  if (convo.family !== "calendario") return null;
+  const f = foldQ(raw).replace(/[¿?¡!.,;:]+/g, " ").replace(/\s+/g, " ").trim().replace(/^(y|and)\s+/, "");
+  const seq = /^(al dia siguiente|el dia siguiente|dia siguiente|the next day|next day)$/.test(f) ? 1
+    : /^(al dia anterior|el dia anterior|dia anterior|the day before|day before)$/.test(f) ? -1 : 0;
+  if (seq !== 0) {
+    const baseT = resolveFechaTarget(convo.question, today);
+    const base = convo.fechaBase ?? (baseT ? addDaysIso(today, baseT.offset) : today);
+    const iso = addDaysIso(base, seq);
+    const wdIdx = new Date(`${iso}T12:00:00`).getDay();
+    const wdName = L(lang, WD_LABEL_ES[wdIdx], WD_LABEL_EN[wdIdx]);
+    const verb = iso < today ? L(lang, "fue", "was") : iso > today ? L(lang, "será", "will be") : L(lang, "es", "is");
+    const subj = seq > 0 ? L(lang, "El día siguiente", "The next day") : L(lang, "El día anterior", "The day before");
+    const verdict = `${subj} ${verb} ${wdName}, ${fmtFechaLang(lang, iso)}.`;
+    return {
+      kind: "answer", family: "calendario", verdict,
+      pieces: [], note: null, source: ["cobros.cuotas"], lines: 0, fechaBase: iso,
+      convo: { question: convo.question, family: "calendario", pieces: [], source: ["cobros.cuotas"], verdict, fechaBase: iso },
+    };
+  }
+  const bare = /^(antier|anteayer|ayer|hoy|manana|pasado manana)$/.test(f)
+    || /^(el |la )?(lunes|martes|miercoles|jueves|viernes|sabado|domingo)( pasado| pasada| que viene| proximo| proxima)?$/.test(f)
+    || /^(yesterday|today|tomorrow|the day before yesterday|the day after tomorrow|day before yesterday|day after tomorrow)$/.test(f)
+    || /^((last|next|this|this coming|coming) )?(the )?(monday|tuesday|wednesday|thursday|friday|saturday|sunday)$/.test(f);
+  if (!bare) return null;
+  const t = resolveFechaTarget(f, today);
+  if (!t) return null;
+  const { verdict, iso } = fechaVerdict(lang, today, t);
+  const verbF = t.offset < 0 ? "fue" : t.offset > 0 ? "sera" : "es";
+  return {
+    kind: "answer", family: "calendario", verdict,
+    pieces: [], note: null, source: ["cobros.cuotas"], lines: 0, fechaBase: iso,
+    convo: { question: `que dia ${verbF} ${f}`, family: "calendario", pieces: [], source: ["cobros.cuotas"], verdict, fechaBase: iso },
+  };
+}
+
 function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
   /* REGLA DE 50 DE CALENDARIO (2026-12-03): el hoy a secas y
    * el largo del mes nombrado son aritmética de esta familia
@@ -8317,8 +8440,24 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
     return {
       kind: "answer", family: "calendario",
       verdict: L(c.lang, `Hoy es ${wdNames[wdT]}, ${fmtFecha(c, c.today)}.`, `Today is ${wdNames[wdT]}, ${fmtFecha(c, c.today)}.`),
-      pieces: [], note: null, source: ["cobros.cuotas"], lines: 0,
+      pieces: [], note: null, source: ["cobros.cuotas"], lines: 0, fechaBase: c.today,
     };
+  }
+  /* CANON DE LA FECHA (2026-12-04): EL ESPACIO ENTERO EN FORMA
+   * COMPLETA — los deícticos a distancia fija y el día de semana
+   * nombrado en sus tres direcciones callaban enteros fuera del
+   * centro. La rama exige blanco de fecha resuelto: la cuota
+   * nombrada sin blanco («¿qué día cae la renta?») no entra y
+   * sigue a su rama de vencimientos, más abajo. */
+  if (/(que dia|que fecha|what day|what date)/.test(folded)) {
+    const t = resolveFechaTarget(folded, c.today);
+    if (t) {
+      const { verdict, iso } = fechaVerdict(c.lang, c.today, t);
+      return {
+        kind: "answer", family: "calendario", verdict,
+        pieces: [], note: null, source: ["cobros.cuotas"], lines: 0, fechaBase: iso,
+      };
+    }
   }
   {
     const ml = folded.match(/(?:cuantos dias tiene|how many days (?:does|has|did|are in|in))\s+(?:el mes de\s+|the month of\s+)?([a-z]+)(?:\s+(?:de|del|in|of))?\s*(\d{4})?/)
@@ -17070,6 +17209,14 @@ export type ConvoFrame = {
   forkName?: string;
   exclusionName?: string;
   repairs?: number;
+  // CANON DE LA FECHA (2026-12-04): la última fecha que una
+  // respuesta de calendario dejó resuelta — el secuencial («al día
+  // siguiente») se mueve desde ella; los deícticos no la leen (su
+  // ancla es hoy, inmóvil). Y la firma del blanco de la última
+  // reparación: el contador de intentos cuenta sobre el MISMO
+  // blanco; un blanco nuevo abre su propio conteo.
+  fechaBase?: string;
+  repairTarget?: string;
 };
 
 const FRAME_PERIODS = [
@@ -17308,6 +17455,10 @@ function buildConvoFrame(state: LedgerState, key: string, names: Namer, raw: str
     source: result.source,
     verdict: result.verdict,
     graph: result.graph,
+    // CANON DE LA FECHA (2026-12-04): la fecha resuelta viaja de
+    // la respuesta al marco — sin ella el secuencial no tiene
+    // último punto desde el que moverse.
+    ...(result.fechaBase ? { fechaBase: result.fechaBase } : {}),
     // OLA 28: la horquilla se nombra por sus ejes — la pila que la
     // caja guarda se navega por este nombre.
     ...(excl ? { exclusionName: excl.folded } : {}),
@@ -19534,6 +19685,14 @@ function answerBankQuestionInner(
   // cualquier otra lectura — es una pregunta sobre la pregunta
   // anterior, no una pregunta nueva.
   if (!pin && convo) {
+    /* CANON DE LA FECHA · REGLA A (2026-12-04): EL EJE DE
+     * DESPLAZAMIENTO DE DÍAS — sobre un marco de fecha, «¿y
+     * ayer?», «¿y el jueves?», «¿y al día siguiente?» son ajustes
+     * válidos que se RECALCULAN, no reescrituras de ejes de cifra:
+     * se juzgan antes que la reescritura general y antes que la
+     * reparación, para que ningún vecino de fecha herede un fallo. */
+    const fup = fechaFollowUpAnswer(convo, raw, lang, today);
+    if (fup) return fup;
     /* OLA 75: la revocación de la exclusión y la suma que añade se
      * juzgan ANTES de la sustitución de ejes — la primera no es un
      * eje nuevo y la segunda no es un reemplazo. Y el eco de todo
@@ -19625,7 +19784,7 @@ function answerBankQuestionInner(
   // donde la cifra vive. Una pregunta nueva que el motor SÍ responde
   // jamás pasa por aquí: la reparación solo sustituye al silencio.
   if (single.kind === "unknown" && convo && !pin && followUpShaped(raw)) {
-    return repairResult(convo, lang, askFrame ?? null, self?.callIndex ?? 0);
+    return repairResult(convo, lang, askFrame ?? null, self?.callIndex ?? 0, raw, today);
   }
   /* HERENCIA · EL VETO DEL ROBO GENÉRICO (examen de
    * conversaciones, 2026-11-28): un seguimiento corto y
@@ -19638,7 +19797,7 @@ function answerBankQuestionInner(
    * el veto no inventa la respuesta del hilo, se niega a
    * servir la ajena. */
   if (single.kind === "answer" && convo && !pin && roboGenerico(state, key, names, convo, raw, lang, today, single)) {
-    return repairResult(convo, lang, askFrame ?? null, self?.callIndex ?? 0);
+    return repairResult(convo, lang, askFrame ?? null, self?.callIndex ?? 0, raw, today);
   }
   return withConvo(single, raw);
 }
@@ -19670,10 +19829,44 @@ function followUpShaped(raw: string): boolean {
   return /^(y|no|and)\b/.test(f) || periodPhraseIn(f) !== null || /\bsin [a-z]/.test(f);
 }
 
-function repairResult(frame: ConvoFrame, lang: Lang, askFrame?: AskFrame | null, variant = 0): BankResult {
+function repairResult(frame: ConvoFrame, lang: Lang, askFrame?: AskFrame | null, variant = 0, rawTarget?: string, todayIso?: string): BankResult {
   const keep = askFrame ? { frame: askFrame } : {};
-  const repairs = (frame.repairs ?? 0) + 1;
+  /* CANON DE LA FECHA · REGLA B (2026-12-04): EL CONTADOR CUENTA
+   * SOBRE EL MISMO BLANCO — la firma del blanco es el seguimiento
+   * plegado sin su apertura («y»/«no»/«and»). Un blanco nuevo abre
+   * su propio conteo en 1: ningún vecino hereda los fallos de otro
+   * (el espécimen: «¿y ayer?» y «¿y mañana?» son dos preguntas
+   * distintas sobre la misma madre, no dos intentos de una). El
+   * mismo blanco repetido acumula, como clava el Frente D.
+   * EL ALCANCE ES EL ESPACIO DE LA FECHA: la regla nace del canon
+   * de la fecha y manda sobre marcos de calendario; sobre las
+   * demás familias manda la doctrina vieja del Frente D (dos
+   * desvaríos seguidos, aunque cambie su texto, abren la puerta —
+   * clava utilidad E: «en la luna» y luego «en marte»). */
+  const target = rawTarget
+    ? foldQ(rawTarget).replace(/[¿?¡!.,;:]+/g, " ").replace(/\s+/g, " ").trim().replace(/^(y|no|and)\s+/, "")
+    : undefined;
+  const repairs = frame.family === "calendario" && target && frame.repairTarget && target !== frame.repairTarget ? 1 : (frame.repairs ?? 0) + 1;
   const exhausted = repairs >= 2;
+  /* CANON DE LA FECHA · REGLA C (2026-12-04): UNA FECHA NO ES UNA
+   * CIFRA — sobre un marco de calendario la reparación jamás
+   * ofrece la puerta «donde vive la cifra» (esa área no guarda
+   * fechas: sería una promesa falsa). La salida dice la fecha que
+   * sí se sabe, la de hoy, y pide el día en forma completa. */
+  if (frame.family === "calendario") {
+    const hoyCore = todayIso
+      ? fechaVerdict(lang, todayIso, { kind: "deictic", offset: 0, es: "Hoy", en: "Today" }).verdict.replace(/^(Hoy es|Today is)\s+/, "").replace(/\.$/, "")
+      : null;
+    const verdict = exhausted && hoyCore
+      ? L(lang, `La fecha que sí sé es la de hoy: ${hoyCore}. Dime el día en forma completa — «¿qué día fue el lunes pasado?» — y te lo digo.`, `The date I do know is today's: ${hoyCore}. Tell me the day in full form — "What day was last Monday?" — and I'll tell you.`)
+      : L(lang, `Ese día no lo logro ubicar así. Dime el día en forma completa — «¿qué día fue el lunes pasado?» — y te lo digo.`, `I can't place that day as it came. Tell me the day in full form — "What day was last Monday?" — and I'll tell you.`);
+    return {
+      kind: "answer", family: "porque", verdict,
+      pieces: [], note: null, source: frame.source, lines: 0,
+      convo: { ...frame, repairs, ...(target ? { repairTarget: target } : {}) },
+      ...keep,
+    };
+  }
   /* ESCUDRIÑIO · FRENTE D (2026-12-04): LA PLANTILLA CORTA — la
    * vieja citaba la pregunta anterior entera y recitaba el
    * catálogo de ejes: larga y oscura, y una respuesta que confunde
@@ -19704,7 +19897,7 @@ function repairResult(frame: ConvoFrame, lang: Lang, askFrame?: AskFrame | null,
     note: null,
     source: frame.source, lines: 0,
     ...(exhausted && frame.source[0] ? { actions: [{ id: "goto", label: L(lang, "Abrir donde vive la cifra", "Open where the figure lives"), target: frame.source[0] }] } : {}),
-    convo: { ...frame, repairs },
+    convo: { ...frame, repairs, ...(target ? { repairTarget: target } : {}) },
     ...keep,
   };
 }

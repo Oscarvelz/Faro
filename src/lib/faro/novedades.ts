@@ -50,6 +50,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.616",
+    date: "2026-12-04",
+    level: "grande",
+    topic: "preguntar-asesor",
+    title: {
+      es: "La fecha entera: ayer, mañana y el día que nombres",
+      en: "The whole date: yesterday, tomorrow and the day you name",
+    },
+    points: {
+      es: [
+        "Preguntar por un día ya funciona entero: «¿qué día fue ayer?», «¿qué día será mañana?», «¿qué día fue el jueves pasado?», «¿qué día es el domingo que viene?» — cada respuesta lleva el día de la semana, el número, el mes y el año, con su tiempo verbal (fue, es, será).",
+        "Y en cadena, «¿y ayer?», «¿y mañana?», «¿y el jueves?» se recalculan desde hoy, sin que un vecino herede los intentos de otro; «¿y al día siguiente?» avanza desde el último día dicho. Si un día no se puede ubicar, el Asesor dice la fecha de hoy y pide el día en forma completa — una fecha no vive en ningún área y nunca te manda a una puerta falsa.",
+      ],
+      en: [
+        "Asking about a day now works in full: “What day was yesterday?”, “What day will tomorrow be?”, “What day was last Thursday?”, “What day is this coming Sunday?” — every answer carries the weekday, the day number, the month and the year, with its verb tense (was, is, will be).",
+        "And in a chain, “And yesterday?”, “And tomorrow?”, “And Thursday?” are recomputed from today, with no neighbor inheriting another's attempts; “And the next day?” moves forward from the last day named. If a day can't be placed, the Advisor states today's date and asks for the day in full form — a date lives in no area, and it never sends you to a false door.",
+      ],
+    },
+  },
+  {
     version: "1.3.615",
     date: "2026-12-04",
     level: "grande",
