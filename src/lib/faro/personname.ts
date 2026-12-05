@@ -109,9 +109,22 @@ export function waitQuestion(lang: "es" | "en", name: string | null): string {
  * nombre elegido, la caja deja el veredicto del motor, que trae su
  * razón y la invitación a darlo.
  */
-export function whoamiLine(lang: "es" | "en", name: string | null): string | null {
+export function whoamiLine(lang: "es" | "en", name: string | null, variant = 0): string | null {
   if (!name) return null;
-  return lang === "en"
-    ? `You're ${name} — that's the name on your account, and it's how I know you: by your name and by your record, the things you've told me about yourself and your people.`
-    : `Eres ${name}: es el nombre de tu cuenta, y así te reconozco — por tu nombre y por tu registro, lo que me has contado de ti y de tu gente.`;
+  /* ESCUDRIÑIO · FRENTE F (2026-12-04): el dato es fijo (el nombre
+   * de la cuenta), la forma de decirlo gana repertorio — tres
+   * formas por idioma, turnadas por la caja; las tres nombran el
+   * nombre y su fuente (la cuenta y el registro). */
+  const forms = lang === "en"
+    ? [
+        `You're ${name} — that's the name on your account, and it's how I know you: by your name and by your record, the things you've told me about yourself and your people.`,
+        `Your name is ${name}: it's the one on your account, and the one your record carries — what you've told me about yourself and your people.`,
+        `I know you as ${name} — the name on your account. Your record, what you've shared about yourself and your people, is how I place you.`,
+      ]
+    : [
+        `Eres ${name}: es el nombre de tu cuenta, y así te reconozco — por tu nombre y por tu registro, lo que me has contado de ti y de tu gente.`,
+        `Te llamas ${name}: es el nombre de tu cuenta, y el que trae tu registro — lo que me has contado de ti y de tu gente.`,
+        `Te reconozco como ${name} — el nombre de tu cuenta. Tu registro, lo que me has compartido de ti y de tu gente, es como te ubico.`,
+      ];
+  return forms[Math.abs(variant) % forms.length];
 }

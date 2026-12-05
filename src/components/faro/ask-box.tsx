@@ -93,7 +93,7 @@ import { findTopic } from "@/lib/manual/topics";
 import { Hint } from "./hint";
 import { descargarOido, guardarCorreccion, oidoDisponible, oidoInstalado, oidoNuevoDisponible, oir } from "@/lib/faro/oido/cliente";
 import { familiaDelBanco } from "@/lib/faro/oido/mapa";
-import { acuseSolo, sinMuletillas } from "@/lib/faro/acuse";
+import { acuseLine, acuseSolo, sinMuletillas } from "@/lib/faro/acuse";
 import type { BankFamily } from "@/lib/faro/questionbank";
 import { importToast } from "./bank-dock";
 import { useFaro } from "./provider";
@@ -503,7 +503,11 @@ export function AskBox() {
     // cerrada de personname.ts (whoamiLine). Sin nombre elegido, el
     // veredicto del motor queda: trae su razón y su invitación.
     if (!fu && r.kind === "answer" && r.whoami) {
-      const composed = whoamiLine(lang, personName);
+      // ESCUDRIÑIO · FRENTE F: la línea del nombre rota su forma —
+      // el índice es el de la sesión y el contador avanza al
+      // presentarla, para no repetir la misma forma seguida.
+      const composed = whoamiLine(lang, personName, nameCallCount.current + tratoCount.current);
+      nameCallCount.current += 1;
       if (composed) r = { ...r, verdict: composed };
     }
     if (r.kind === "answer") {
@@ -528,8 +532,10 @@ export function AskBox() {
       if (ac) {
         setResult(null);
         setText("");
-        if (ac === "gracias") importToast({ text: L("Con gusto.", "You're welcome.") });
-        else if (ac === "frustracion") importToast({ text: L("Aquí sigo, cuando quieras lo revisamos.", "I'm here whenever you want to go over it.") });
+        // ESCUDRIÑIO · FRENTE F: la línea del acuse rota su forma
+        // con el índice de trato de la sesión.
+        const line = acuseLine(ac, lang, tratoCount.current);
+        if (line) { tratoCount.current += 1; importToast({ text: line }); }
         return;
       }
     }

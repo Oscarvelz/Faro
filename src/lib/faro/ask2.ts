@@ -15776,11 +15776,25 @@ function presupuestoAnswer(c: Ctx, folded: string): BankResult | null {
 
 function capacidadesAnswer(c: Ctx): BankResult {
   const live = QUESTION_BANK.filter((f) => f.status !== "declarada");
+  /* ESCUDRIÑIO · FRENTE F (2026-12-04): EL MENÚ TAMBIÉN ES TRATO —
+   * la lista de clases no cambia, pero su presentación gana
+   * repertorio: tres marcos por idioma, turnados por el índice de
+   * la sesión, todos con la cuenta exacta delante. El dato no
+   * cambia; la forma sí. */
+  const frames = [
+    L(c.lang, `Puedo responder ${live.length} clases de preguntas sobre tu dinero, siempre con las cifras de tus propios motores — nunca de memoria ni inventadas. Esto es lo que sé hacer:`, `I can answer ${live.length} kinds of questions about your money, always with figures from your own engines — never from memory or made up. This is what I can do:`),
+    L(c.lang, `Esto es lo que sé hacer con tu libro: ${live.length} clases de preguntas, y cada respuesta sale de tus propios motores, nunca de memoria. Son estas:`, `This is what I can do with your book: ${live.length} kinds of questions, and every answer comes from your own engines, never from memory. They are these:`),
+    L(c.lang, `Si me preguntas por tu dinero, respondo ${live.length} clases de preguntas — todas con cifras de tus motores, ninguna inventada. El menú es este:`, `Ask me about your money and I answer ${live.length} kinds of questions — all with figures from your engines, none made up. The menu is this:`),
+  ];
+  const notes = [
+    L(c.lang, "Tócame una clase con tu pregunta, o pregúntame también qué NO puedo hacer: también te lo digo.", "Ask me with your question, or ask me what I CAN'T do: I'll tell you that too."),
+    L(c.lang, "Elige una clase y pregúntame en tus palabras; y si quieres saber qué no hago, también te lo digo.", "Pick a kind and ask me in your own words; and if you want to know what I don't do, I'll tell you that too."),
+  ];
   return {
     kind: "answer", family: "capacidades",
-    verdict: L(c.lang, `Puedo responder ${live.length} clases de preguntas sobre tu dinero, siempre con las cifras de tus propios motores — nunca de memoria ni inventadas. Esto es lo que sé hacer:`, `I can answer ${live.length} kinds of questions about your money, always with figures from your own engines — never from memory or made up. This is what I can do:`),
+    verdict: frames[Math.abs(c.callIndex ?? 0) % frames.length],
     pieces: live.map((f) => ({ label: c.lang === "en" ? f.name.en : f.name.es, minor: 0 })),
-    note: L(c.lang, "Tócame una clase con tu pregunta, o pregúntame también qué NO puedo hacer: también te lo digo.", "Ask me with your question, or ask me what I CAN'T do: I'll tell you that too."),
+    note: notes[Math.abs(c.callIndex ?? 0) % notes.length],
     source: ["asesor.lectura"], lines: 0,
   };
 }
@@ -15842,9 +15856,21 @@ function limitesGate(folded: string): boolean {
 
 function limitesAnswer(c: Ctx): BankResult {
   const declared = QUESTION_BANK.filter((f) => f.status === "declarada");
+  /* ESCUDRIÑIO · FRENTE F (2026-12-04): la frontera también es
+   * trato — su lista no cambia, su marco gana una segunda forma
+   * turnada por el índice de la sesión. */
+  const leads = [
+    L(c.lang, "Te lo digo honesto: hay cosas que no puedo hacer, y prefiero que las sepas a que me oigas inventar.", "Honestly: there are things I can't do, and I'd rather you know them than hear me make things up."),
+    L(c.lang, "Mi frontera, sin rodeos: esto es lo que no hago — lo que no sé, lo digo; inventar, nunca.", "My boundary, plainly: this is what I don't do — what I don't know, I say; making things up, never."),
+  ];
+  const notes = [
+    L(c.lang, "Lo que no sé responder, lo digo y te ofrezco lo que sí sé: ese silencio también es parte de mi trabajo.", "What I can't answer, I say so and offer what I can: that silence is part of my job too."),
+    L(c.lang, "Cuando algo no lo sé, te lo digo y te ofrezco lo más cercano que sí sé: así trabajo.", "When I don't know something, I tell you and offer the closest thing I do know: that's how I work."),
+  ];
+  const pick = Math.abs(c.callIndex ?? 0) % 2;
   return {
     kind: "answer", family: "limites",
-    verdict: L(c.lang, "Te lo digo honesto: hay cosas que no puedo hacer, y prefiero que las sepas a que me oigas inventar.", "Honestly: there are things I can't do, and I'd rather you know them than hear me make things up."),
+    verdict: leads[pick],
     pieces: [
       { label: L(c.lang, "Opinar o aconsejar inversiones: eso no es una cifra de tu libro", "Give opinions or investment advice: that's not a figure from your book"), minor: 0 },
       { label: L(c.lang, "Inventar una cifra que ningún motor calcula", "Make up a figure no engine computes"), minor: 0 },
@@ -15852,7 +15878,7 @@ function limitesAnswer(c: Ctx): BankResult {
       ...declared.map((f) => ({ label: L(c.lang, `Todavía no: ${f.name.es}`, `Not yet: ${f.name.en}`), minor: 0 })),
       { label: L(c.lang, "Mostrarte cifras de un piso de modo que no estás usando", "Show you figures from a mode floor you're not on"), minor: 0 },
     ],
-    note: L(c.lang, "Lo que no sé responder, lo digo y te ofrezco lo que sí sé: ese silencio también es parte de mi trabajo.", "What I can't answer, I say so and offer what I can: that silence is part of my job too."),
+    note: notes[pick],
     source: ["asesor.lectura"], lines: 0,
   };
 }
@@ -19297,7 +19323,7 @@ function answerBankQuestionInner(
   // donde la cifra vive. Una pregunta nueva que el motor SÍ responde
   // jamás pasa por aquí: la reparación solo sustituye al silencio.
   if (single.kind === "unknown" && convo && !pin && followUpShaped(raw)) {
-    return repairResult(convo, lang, askFrame ?? null);
+    return repairResult(convo, lang, askFrame ?? null, self?.callIndex ?? 0);
   }
   /* HERENCIA · EL VETO DEL ROBO GENÉRICO (examen de
    * conversaciones, 2026-11-28): un seguimiento corto y
@@ -19310,7 +19336,7 @@ function answerBankQuestionInner(
    * el veto no inventa la respuesta del hilo, se niega a
    * servir la ajena. */
   if (single.kind === "answer" && convo && !pin && roboGenerico(state, key, names, convo, raw, lang, today, single)) {
-    return repairResult(convo, lang, askFrame ?? null);
+    return repairResult(convo, lang, askFrame ?? null, self?.callIndex ?? 0);
   }
   return withConvo(single, raw);
 }
@@ -19342,7 +19368,7 @@ function followUpShaped(raw: string): boolean {
   return /^(y|no|and)\b/.test(f) || periodPhraseIn(f) !== null || /\bsin [a-z]/.test(f);
 }
 
-function repairResult(frame: ConvoFrame, lang: Lang, askFrame?: AskFrame | null): BankResult {
+function repairResult(frame: ConvoFrame, lang: Lang, askFrame?: AskFrame | null, variant = 0): BankResult {
   const keep = askFrame ? { frame: askFrame } : {};
   const repairs = (frame.repairs ?? 0) + 1;
   const exhausted = repairs >= 2;
@@ -19353,12 +19379,21 @@ function repairResult(frame: ConvoFrame, lang: Lang, askFrame?: AskFrame | null)
    * la forma corta de pedirlo (un ejemplo breve, no el catálogo).
    * Sin cita: la frase guardada ya no se imprime aquí, así que el
    * «undefined» de la oleada POD 3 tampoco puede volver. La forma
-   * agotada conserva su salida: el conteo de intentos y la puerta. */
+   * agotada conserva su salida: el conteo de intentos y la puerta.
+   * ESCUDRIÑIO · FRENTE F (2026-12-04): la primera reparación gana
+   * una segunda forma, turnada por el índice de la sesión más el
+   * conteo del marco — el índice par conserva la forma canónica
+   * del Frente D, que es la que las cercas clavan. Las dos dicen
+   * lo mismo en dos líneas, sin cita y sin catálogo. */
+  const firstForms = [
+    L(lang, `Ese cambio no logro aplicarlo tal como vino. Dime qué cambia: el mes, el concepto o el monto, y lo recalculo.`, `I can't apply that change as it came. Tell me what changes: the month, the concept or the amount, and I'll recompute it.`),
+    L(lang, `Ese cambio no lo puedo aplicar así como llegó. Si me dices qué cambia — el mes, el concepto o el monto — lo recalculo al momento.`, `I can't apply that change the way it arrived. Tell me what changes — the month, the concept or the amount — and I'll recompute it right away.`),
+  ];
   return {
     kind: "answer", family: "porque",
     verdict: exhausted
       ? L(lang, `Llevamos ${repairs} intentos y ese cambio no logro aplicarlo con palabras. El camino seguro es tocar la cifra donde vive: abre su área y desde ahí la ves entera — la puerta está abajo.`, `We've made ${repairs} attempts and I can't apply that change in words. The sure path is to tap the figure where it lives: open its area and see it whole from there — the door is below.`)
-      : L(lang, `Ese cambio no logro aplicarlo tal como vino. Dime qué cambia: el mes, el concepto o el monto, y lo recalculo.`, `I can't apply that change as it came. Tell me what changes: the month, the concept or the amount, and I'll recompute it.`),
+      : firstForms[Math.abs(variant + repairs - 1) % firstForms.length],
     // OLA P3: la reparación explica, no cifra — sus piezas ya no
     // son las del marco. Traerlas presentaba la cifra de la
     // pregunta anterior como si fuera la respuesta a la nueva (el
@@ -19596,9 +19631,18 @@ function answerSingle(
     // Y «¿qué IA eres?» entra al espacio: caía en silencio.
     const mine = c.advisorName ?? defaultAdvisorName(c.lang);
     if (/(como te llamas|que nombre tienes|cual es tu nombre|what'?s your name|what is your name)/.test(folded)) {
+      /* ESCUDRIÑIO · FRENTE F (2026-12-04): el nombre no cambia, su
+       * presentación gana una segunda forma por caso, turnada por
+       * el índice de la sesión — las dos abren con «Me llamo …»,
+       * que es lo que las cercas clavan. */
+      const alt = Math.abs(c.callIndex ?? 0) % 2 === 1;
       return selfAnswer(c.advisorName
-        ? L(c.lang, `Me llamo ${mine}. Soy tu Asesor en Faro — pregúntame por tu dinero cuando quieras.`, `My name is ${mine}. I'm your Advisor in Faro — ask me about your money any time.`)
-        : L(c.lang, `Me llamo ${mine} — así nací en Faro. Si quieres ponerme otro nombre, dime «quiero llamarte…» y lo cambiamos entre los dos.`, `My name is ${mine} — that's how I was born in Faro. If you'd like to give me another name, say “I want to call you…” and we'll change it together.`));
+        ? (alt
+          ? L(c.lang, `Me llamo ${mine}, tu Asesor en Faro. Pregúntame por tu dinero cuando quieras.`, `My name is ${mine}, your Advisor in Faro. Ask me about your money any time.`)
+          : L(c.lang, `Me llamo ${mine}. Soy tu Asesor en Faro — pregúntame por tu dinero cuando quieras.`, `My name is ${mine}. I'm your Advisor in Faro — ask me about your money any time.`))
+        : (alt
+          ? L(c.lang, `Me llamo ${mine} — así nací en Faro. Si un día quieres llamarme de otro modo, dime «quiero llamarte…» y lo cambiamos entre los dos.`, `My name is ${mine} — that's how I was born in Faro. If one day you'd like to call me something else, say “I want to call you…” and we'll change it together.`)
+          : L(c.lang, `Me llamo ${mine} — así nací en Faro. Si quieres ponerme otro nombre, dime «quiero llamarte…» y lo cambiamos entre los dos.`, `My name is ${mine} — that's how I was born in Faro. If you'd like to give me another name, say “I want to call you…” and we'll change it together.`)));
     }
     /* ESCUDRIÑIO · FRENTE C (2026-12-04): LA EDAD DEL ASESOR Y SU
      * DESDE CUÁNDO. «¿Cuántos años tienes tú?» caía en la

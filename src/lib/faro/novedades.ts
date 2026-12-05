@@ -50,6 +50,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.613",
+    date: "2026-12-04",
+    level: "grande",
+    topic: "preguntar-asesor",
+    title: {
+      es: "El Asesor ya no repite siempre la misma frase",
+      en: "The Advisor no longer always repeats the same phrase",
+    },
+    points: {
+      es: [
+        "Las respuestas de trato que antes salían con una sola redacción ahora tienen repertorio: el menú de lo que puede hacer, su frontera de lo que no hace, su nombre y el tuyo, la primera reparación de un seguimiento y el acuse de un «gracias» varían su forma dentro de la conversación, sin repetir la misma dos veces seguidas.",
+        "El dato nunca cambia: la cuenta de clases, tu nombre y el suyo salen exactos en cada forma. Lo que rota es solo la manera de decirlo — como se lo diría una persona, no una máquina de plantillas.",
+      ],
+      en: [
+        "The everyday answers that used to come out in a single wording now have a repertoire: the menu of what he can do, his boundary of what he doesn't, his name and yours, a follow-up's first repair and the reply to a “thanks” vary their form within the conversation, never repeating the same one twice in a row.",
+        "The facts never change: the count of kinds, your name and his come out exact in every form. What rotates is only the way of saying it — the way a person would, not a template machine.",
+      ],
+    },
+  },
+  {
     version: "1.3.612",
     date: "2026-12-04",
     level: "grande",
