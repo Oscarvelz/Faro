@@ -2,10 +2,13 @@
  * La Bitácora (1.3.367) — el registro callado de los meses y la edición
  * anual «Tu año en Faro». Dos oficios y solo dos:
  *
- *  1. CONGELAR. Al cerrar un mes, su foto se guarda callada en el libro
- *     (sin ceremonia en Central — F-B1). Al cerrar el año, los meses se
- *     ENCUADERNAN en la edición anual y desaparecen de la lista: la
- *     apertura de la edición lo dice en su primera línea.
+ *  1. CONGELAR Y PRESENTAR. Al cerrar un mes, su foto se guarda en el
+ *     libro y se presenta UNA VEZ en Central, ligera (fallo de Oscar,
+ *     2026-12-05, sobre el estudio REPENSAR LA BITÁCORA). Al cerrar el
+ *     año, la edición anual se compone y los meses NO desaparecen:
+ *     quedan preservados como capítulos dentro de la carpeta de su
+ *     año, debajo de la edición — un resumen anual jamás tendrá todo
+ *     lo que un mes guarda.
  *  2. CONTAR UNA SOLA VEZ. La edición se compone desde los motores de
  *     siempre (yearReport, savingsStock, préstamos, la cuenta de la
  *     espera) y queda congelada en el libro: corregir el libro después
@@ -76,6 +79,11 @@ export function logbookOf(state: LedgerState): Logbook {
         if (!isFin(v.income) || !isFin(v.expense) || !isFin(v.net) || !isFin(v.savedFlow) || !isFin(v.topMinor)) continue;
         if (typeof v.countedOn !== "string" || typeof v.currency !== "string") continue;
         if (v.topName !== null && !isText(v.topName)) continue;
+        // 1.3.618: seenAt es el opcional que Central desreferencia al
+        // decidir el anuncio (la doctrina de la OLA 26: el opcional
+        // que la cara lee se juzga en la puerta). Ausente vale sin ver;
+        // presente y no texto, el folio no se reconoce.
+        if (v.seenAt !== undefined && typeof v.seenAt !== "string") continue;
         months[k] = v as unknown as LogMonth;
       }
     }
@@ -517,13 +525,18 @@ function persistedLogbook(
   return { ...(raw ?? {}), months: outMonths, editions: outEditions } as unknown as Logbook;
 }
 
-/* ---------- el asentamiento callado (al abrir, como el autopay) ---------- */
+/* ---------- el asentamiento (al abrir, como el autopay) ---------- */
 
 /**
- * Congela lo que ya cerró y encuaderna lo que ya es año: meses cerrados
- * sin foto ganan su foto; años pasados con registro suficiente ganan su
- * edición y pierden sus folios sueltos. Devuelve el mismo estado si no
- * hay nada que asentar (el proveedor solo confirma cuando cambia).
+ * Congela lo que ya cerró y compone la edición de lo que ya es año:
+ * meses cerrados sin foto ganan su foto; años pasados con registro
+ * suficiente ganan su edición Y CONSERVAN sus folios como capítulos
+ * (fallo de Oscar, 2026-12-05: la encuadernación ya no borra — la
+ * carpeta del año guarda la edición delante y los meses debajo).
+ * Las fotos van primero, para que la apertura de la edición cuente
+ * los meses que de verdad quedan encuadernados. Devuelve el mismo
+ * estado si no hay nada que asentar (el proveedor solo confirma
+ * cuando cambia).
  */
 export function settleLogbook(state: LedgerState, today: string): { state: LedgerState; changed: boolean } {
   const book = logbookOf(state);
@@ -558,6 +571,12 @@ export function settleLogbook(state: LedgerState, today: string): { state: Ledge
     const y = Number(key.slice(0, 4));
     if (Number.isInteger(y) && y > 0) years.add(y);
   }
+  for (const mk of Object.keys(state.months).sort()) {
+    if (mk >= curMonth || months[mk] || occupiedMonths.has(mk)) continue;
+    if ((state.months[mk]?.lines.length ?? 0) === 0) continue;
+    months[mk] = monthSnap(state, mk, today);
+    changed = true;
+  }
   for (const y of [...years].sort((a, b) => a - b)) {
     if (String(y) >= curYear || editions[String(y)] || occupiedEditions.has(String(y))) continue;
     const span = recordedSpan(state, y);
@@ -566,17 +585,7 @@ export function settleLogbook(state: LedgerState, today: string): { state: Ledge
     const ed = composeYearEdition(state, y, today, boundCount);
     if (!ed) continue;
     editions[String(y)] = ed;
-    for (const k of Object.keys(months)) if (k.startsWith(`${y}-`)) delete months[k];
     changed = true;
-  }
-  for (const mk of Object.keys(state.months).sort()) {
-    if (mk >= curMonth || months[mk] || editions[mk.slice(0, 4)] || occupiedMonths.has(mk)) continue;
-    if ((state.months[mk]?.lines.length ?? 0) === 0) continue;
-    months[mk] = monthSnap(state, mk, today);
-    changed = true;
-  }
-  for (const k of Object.keys(months)) {
-    if (editions[k.slice(0, 4)]) { delete months[k]; changed = true; }
   }
   if (!changed) return { state, changed: false };
   // Familia 9: el libro que persiste conserva lo no reconocido
@@ -601,4 +610,24 @@ export function pendingEdition(state: LedgerState): LogEdition | null {
   const book = logbookOf(state);
   const unseen = Object.values(book.editions).filter((e) => !e.seenAt).sort((a, b) => b.year - a.year);
   return unseen[0] ?? null;
+}
+
+/** El brief de mes más reciente aún no visto: el que Central anuncia
+ * (fallo de Oscar, 2026-12-05 — el brief del mes SE VE, una vez, en
+ * Central; antes la foto se congelaba callada y nadie la veía nunca). */
+export function pendingMonthBrief(state: LedgerState): LogMonth | null {
+  const book = logbookOf(state);
+  const unseen = Object.values(book.months).filter((m) => !m.seenAt).sort((a, b) => (a.month < b.month ? 1 : -1));
+  return unseen[0] ?? null;
+}
+
+/** Marca el brief de un mes como visto (su tarjeta se cerró). */
+export function markMonthSeen(state: LedgerState, monthKey: string, today: string): LedgerState {
+  const book = logbookOf(state);
+  const m = book.months[monthKey];
+  if (!m || m.seenAt) return state;
+  // Familia 9: marcar visto reescribe el libro — y conserva lo no
+  // reconocido, como todo asentamiento (persistedLogbook).
+  const months = { ...book.months, [monthKey]: { ...m, seenAt: today } };
+  return { ...state, logbook: persistedLogbook(state, book, months, book.editions) };
 }

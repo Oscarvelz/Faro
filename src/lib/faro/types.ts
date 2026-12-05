@@ -765,7 +765,11 @@ export type LogEdition = {
   seenAt: string;
 };
 
-/** La foto callada de un mes cerrado: el registro vivo del año en curso. */
+/** La foto de un mes cerrado: se presenta una vez en Central al
+ * cerrarlo y queda como capítulo preservado dentro de la carpeta de
+ * su año (fallo de Oscar, 2026-12-05: la edición anual va delante y
+ * los meses quedan debajo, porque un resumen anual jamás tendrá todo
+ * lo que un mes guarda). */
 export type LogMonth = {
   month: string; // "2026-10"
   countedOn: string;
@@ -776,6 +780,10 @@ export type LogMonth = {
   savedFlow: number;
   topName: LogText | null;
   topMinor: number;
+  /** El día en que su brief se vio en Central ("" o ausente = sin ver;
+   * los libros anteriores a la 1.3.618 no lo traen y la puerta lo lee
+   * como sin ver). */
+  seenAt?: string;
 };
 
 export type Logbook = {

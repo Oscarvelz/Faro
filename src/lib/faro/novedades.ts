@@ -50,6 +50,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.618",
+    date: "2026-12-05",
+    level: "grande",
+    topic: "bitacora",
+    title: {
+      es: "La Bitácora se presenta: el mes se ve y el año guarda sus meses",
+      en: "The Logbook presents itself: the month is seen and the year keeps its months",
+    },
+    points: {
+      es: [
+        "El brief de tu mes ya no se guarda en silencio: al cerrar un mes, Central te lo presenta una vez en una tarjeta ligera, con su neto, lo que entró, lo que salió, lo apartado y dónde se fue más.",
+        "Al cerrar el año, la edición «Tu año en Faro» abre la carpeta del año y debajo quedan tus meses, preservados como capítulos que se tocan y abren su foto: un resumen anual jamás tendrá todo lo que un mes guarda.",
+        "Si hay dos cosas pendientes en Central, se muestra una tarjeta a la vez: la del hecho más reciente primero.",
+      ],
+      en: [
+        "Your month's brief is no longer kept in silence: when a month closes, Central presents it to you once in one light card, with its net, what came in, what went out, what you set aside and where most of it went.",
+        "When the year closes, the “Your year in Faro” edition opens the year's folder and below it your months stay, preserved as chapters you can tap to open their photo: a yearly summary will never hold everything a month keeps.",
+        "If two things are waiting in Central, one card shows at a time: the most recent fact first.",
+      ],
+    },
+  },
+  {
     version: "1.3.617",
     date: "2026-12-04",
     level: "menor",

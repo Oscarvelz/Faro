@@ -5,7 +5,7 @@ import { DueAlertsCard } from "./due-alerts";
 import { BirthdayCards } from "./birthday-card";
 import { DriftCard } from "./drift-card";
 import { BudgetsCard, BudgetRows, BudgetsShowCentralPill } from "./budgets-card";
-import { YearAnnouncementCard } from "./bitacora";
+import { LogbookAnnouncementCard } from "./bitacora";
 import type { AreaId } from "@/lib/faro/area-advice";
 import { PeopleAdviceCard, PeopleBox, PeopleStudy } from "./people";
 import { ActivityLog, Note } from "./finish";
@@ -3751,7 +3751,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
         </div>
         ) : null}
       </div>
-      <YearAnnouncementCard />
+      <LogbookAnnouncementCard />
       {quick ? (
         <div ref={quickRef} className="sheet-swap" data-mode={quick} data-anchor="quick-window">
           {/* Oscar (2026-11-20): la puerta de Escanear también vive en los

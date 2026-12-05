@@ -3,14 +3,16 @@
  * La aceptación del brief sobre un libro calculado a mano: la serie se
  * compone en su arco fijo con sus umbrales (mínimo 4, máximo 9 — el
  * espécimen da 10 candidatas y la serie recorta el segundo mes); el año
- * delgado no tiene edición; los meses se congelan callados y el año se
- * encuaderna (los folios sueltos desaparecen); la edición guardada NO se
- * recalcula cuando el libro cambia; el año parcial se declara; y la
- * puerta juzga el contenedor sin mandar el libro a cuarentena.
+ * delgado no tiene edición; los meses se congelan y el año se
+ * encuaderna CONSERVANDO sus folios como capítulos (fallo de Oscar,
+ * 2026-12-05 — hasta la 1.3.617 el asentamiento los borraba); la
+ * edición guardada NO se recalcula cuando el libro cambia; el año
+ * parcial se declara; y la puerta juzga el contenedor sin mandar el
+ * libro a cuarentena.
  */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { composeYearEdition, logbookOf, markEditionSeen, pendingEdition, recordedSpan, settleLogbook } from "./bitacora";
+import { composeYearEdition, logbookOf, markEditionSeen, markMonthSeen, pendingEdition, pendingMonthBrief, recordedSpan, settleLogbook } from "./bitacora";
 import { createInitial, isLedgerDeep } from "./defaults";
 import { FEATURES } from "./mode";
 import { NEWS } from "./novedades";
@@ -106,7 +108,7 @@ test("367 · el año delgado no tiene edición (menos de ~6 semanas)", () => {
   assert.ok(logbookOf(state).months["2025-11"], "la foto de noviembre existe");
 });
 
-test("367 · el asentamiento encuaderna: los meses del año desaparecen en la edición", () => {
+test("367 · el asentamiento encuaderna y CONSERVA los meses como capítulos (fallo 2026-12-05)", () => {
   const ledger = specimen();
   // Fotos previas de algunos meses de 2025, como las dejó el año en curso.
   ledger.logbook = { months: {}, editions: {} };
@@ -116,7 +118,12 @@ test("367 · el asentamiento encuaderna: los meses del año desaparecen en la ed
   assert.equal(bound.changed, true);
   const book = logbookOf(bound.state);
   assert.ok(book.editions["2025"], "la edición de 2025 existe");
-  assert.equal(Object.keys(book.months).filter((k) => k.startsWith("2025-")).length, 0, "ningún folio suelto de 2025 queda");
+  // RE-APUNTADO en la 1.3.618 con su acta: hasta la 1.3.617 esta cerca
+  // exigía que ningún folio de 2025 quedara; el fallo de Oscar del
+  // 2026-12-05 lo revirtió — los meses se preservan como capítulos de
+  // la carpeta del año, porque un resumen anual jamás tendrá todo lo
+  // que un mes guarda.
+  assert.equal(Object.keys(book.months).filter((k) => k.startsWith("2025-")).length, 12, "los doce meses de 2025 quedan preservados como capítulos");
   const again = settleLogbook(bound.state, TODAY);
   assert.equal(again.changed, false, "el asentamiento es idempotente");
 });
@@ -172,4 +179,43 @@ test("367 · la puerta y el censo: el contenedor se juzga, la entrada rota se fi
   assert.ok(topic, "el tema del Manual nace con la ola");
   assert.deepEqual(topic.keys, ["folios.logbook"]);
   assert.ok(NEWS.some((n) => n.version === "1.3.367" && n.topic === "bitacora"), "la nota de Novedades nace con su puerta");
+});
+
+test("618 · el brief del mes se anuncia una vez: pendingMonthBrief y markMonthSeen", () => {
+  const { state } = settleLogbook(specimen(), TODAY);
+  const pending = pendingMonthBrief(state);
+  assert.ok(pending && pending.month === "2025-12", "Central anuncia el mes sin ver más reciente");
+  const seen = markMonthSeen(state, "2025-12", TODAY);
+  assert.equal(logbookOf(seen).months["2025-12"].seenAt, TODAY, "la vista queda asentada en la foto");
+  const next = pendingMonthBrief(seen);
+  assert.ok(next && next.month === "2025-11", "visto diciembre, el anuncio pasa al siguiente sin ver");
+  const all = Object.keys(logbookOf(seen).months).reduce((s, k) => markMonthSeen(s, k, TODAY), seen);
+  assert.equal(pendingMonthBrief(all), null, "vistos todos, no hay anuncio");
+  assert.equal(markMonthSeen(all, "2025-12", "2026-02-01"), all, "marcar dos veces no reescribe el libro");
+});
+
+test("618 · un mes de un año ya encuadernado gana su foto sin tocar la edición", () => {
+  // Un libro viejo: la edición de 2025 existe y el folio de marzo se
+  // perdió en su día (la 1.3.617 lo borraba al encuadernar). El
+  // asentamiento nuevo lo restaura como capítulo, con su fecha de hoy.
+  const { state } = settleLogbook(specimen(), TODAY);
+  const book = logbookOf(state);
+  const months = { ...book.months };
+  delete months["2025-03"];
+  const host = { ...state, logbook: { months, editions: book.editions } };
+  const out = settleLogbook(host, "2026-02-01");
+  assert.equal(out.changed, true, "hay algo que asentar: la foto que falta");
+  const after = logbookOf(out.state);
+  assert.ok(after.months["2025-03"], "marzo vuelve como capítulo de su año");
+  assert.equal(after.months["2025-03"].countedOn, "2026-02-01", "la foto restaurada lleva la fecha en que se contó");
+  assert.deepEqual(after.editions["2025"], book.editions["2025"], "la edición congelada no se toca");
+});
+
+test("618 · la puerta juzga el seenAt del folio: presente y no texto, no se reconoce", () => {
+  const { state } = settleLogbook(specimen(), TODAY);
+  const book = logbookOf(state);
+  const dirty = { ...state, logbook: { months: { ...book.months, "2025-12": { ...book.months["2025-12"], seenAt: 42 } }, editions: book.editions } } as unknown as LedgerState;
+  assert.equal(logbookOf(dirty).months["2025-12"], undefined, "el folio con seenAt corrupto no entra al lector");
+  const clean = { ...state, logbook: { months: { ...book.months, "2025-12": { ...book.months["2025-12"], seenAt: "2026-01-20" } }, editions: book.editions } };
+  assert.equal(pendingMonthBrief(clean)?.month, "2025-11", "con diciembre visto, el pendiente es noviembre");
 });

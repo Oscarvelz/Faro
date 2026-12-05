@@ -2,10 +2,12 @@
  * La Bitácora (1.3.367) — la tercera pastilla de Folios y el conductor
  * hermano de «Tu año en Faro».
  *
- * La sección guarda dos cosas: las fotos calladas de los meses del año
- * en curso (con su aviso permanente de encuadernación) y las ediciones
- * anuales ya encuadernadas, que se reabren IDÉNTICAS — la edición es un
- * documento congelado, no una consulta viva.
+ * La sección guarda dos cosas: las fotos de los meses, que se
+ * presentan UNA VEZ en Central al cerrarse (1.3.618, fallo de Oscar
+ * del 2026-12-05) y quedan preservadas como capítulos dentro de la
+ * carpeta de su año, y las ediciones anuales, que abren cada carpeta
+ * y se reabren IDÉNTICAS — la edición es un documento congelado, no
+ * una consulta viva.
  *
  * El conductor toma la FORMA de la Presentación Guiada (una idea por
  * tarjeta, Interactivo ⇄ Automático en un reloj, hilo de progreso en el
@@ -17,7 +19,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { BookOpen, ChevronLeft, ChevronRight, Pause, Play, Sparkles, X } from "lucide-react";
-import { logbookOf, markEditionSeen, monthName, pendingEdition } from "@/lib/faro/bitacora";
+import { logbookOf, markEditionSeen, markMonthSeen, monthName, pendingEdition, pendingMonthBrief } from "@/lib/faro/bitacora";
 import { todayIso } from "@/lib/faro/loans";
 import { formatMoney } from "@/lib/faro/money";
 import type { LogCard, LogEdition, LogMonth } from "@/lib/faro/types";
@@ -245,11 +247,116 @@ export function YearSeries({ edition, onClose }: { edition: LogEdition; onClose:
 /* ================================================== la tarjeta de Central */
 
 const OPEN_KEY = "faro-log-open";
+const OPEN_MONTH_KEY = "faro-log-open-month";
 
-export function YearAnnouncementCard() {
+/** La tarjeta del brief de un mes, compuesta SOLO desde su foto
+ * congelada (contar una sola vez: la cara formatea, no calcula). */
+function monthBriefCard(m: LogMonth, lang: Lg): LogCard {
+  const money = (minor: number) => formatMoney(minor, m.currency, lang);
+  const year = m.month.slice(0, 4);
+  const flow = m.savedFlow > 0
+    ? { es: ` Apartaste ${money(m.savedFlow)}.`, en: ` You set aside ${money(m.savedFlow)}.` }
+    : m.savedFlow < 0
+      ? { es: ` Sacaste ${money(-m.savedFlow)} de tus ahorros.`, en: ` You took ${money(-m.savedFlow)} out of your savings.` }
+      : { es: "", en: "" };
+  const top = m.topName
+    ? { es: ` Donde más se fue: ${m.topName.es} · ${money(m.topMinor)}.`, en: ` Where most of it went: ${m.topName.en} · ${money(m.topMinor)}.` }
+    : { es: "", en: "" };
+  return {
+    kind: "big",
+    title: { es: `${monthName(m.month, "es")} de ${year}`, en: `${monthName(m.month, "en")} ${year}` },
+    figure: { minor: m.net, currency: m.currency },
+    figureLabel: m.net >= 0
+      ? { es: "Te quedó en el mes", en: "Left over in the month" }
+      : { es: "Saliste por debajo en el mes", en: "You ended the month short" },
+    context: {
+      es: `Entraron ${money(m.income)} y salieron ${money(m.expense)}.${flow.es}${top.es}`,
+      en: `${money(m.income)} came in and ${money(m.expense)} went out.${flow.en}${top.en}`,
+    },
+    explain: {
+      what: { es: "La foto de tu mes, contada una sola vez al cerrarlo y guardada tal como se contó.", en: "Your month's photo, counted once when it closed and kept exactly as counted." },
+      how: { es: "Lo que entró, lo que salió y lo apartado salen de las líneas de ese mes; el neto es lo que entró menos lo que salió, y el apartado cuenta como salida porque salió de tus cuentas.", en: "What came in, what went out and what was set aside come from that month's lines; the net is what came in minus what went out, and set-asides count as money out because they left your accounts." },
+      so: { es: "Queda como capítulo de la carpeta de su año: corregir el libro después no la reescribe.", en: "It stays as a chapter in its year's folder: correcting the book later does not rewrite it." },
+    },
+  };
+}
+
+/** El brief de un mes: una sola tarjeta, la foto entera. Al cerrarla,
+ * el mes queda visto y el anuncio de Central se retira. */
+export function MonthBrief({ m, onClose }: { m: LogMonth; onClose: () => void }) {
+  const { session, lang, commit } = useFaro();
+  const lg: Lg = lang === "en" ? "en" : "es";
+  const seenRef = useRef(false);
+  const card = monthBriefCard(m, lg);
+  const close = () => {
+    if (!seenRef.current && !m.seenAt && session?.ledger) {
+      seenRef.current = true;
+      commit((s) => markMonthSeen(s, m.month, todayIso()), W(lg, "Bitácora vista", "Logbook seen"));
+    }
+    onClose();
+  };
+  useLayer(true, close);
+  return createPortal(
+    <div className="lg-scrim" data-anchor="log-month-brief" role="dialog" aria-modal="true" aria-label={card.title[lg]}>
+      <div className="lg-frame">
+        <header className="lg-head">
+          <div className="lg-head-row">
+            <span className="lg-count">1 / 1</span>
+            <span className="lg-year">{card.title[lg]}</span>
+            <span className="lg-head-actions">
+              <button type="button" className="icon-btn" aria-label={W(lg, "Salir", "Exit")} onClick={close}>
+                <X className="size-4" aria-hidden />
+              </button>
+            </span>
+          </div>
+        </header>
+        <div className="lg-stage">
+          <div className="lg-main">
+            <CardBody card={card} lang={lg} wide={false} />
+            <p className="lg-foot">
+              {W(lg, `Contado el ${m.countedOn} con los datos de ese día. Ya está en tu Bitácora.`,
+                `Counted on ${m.countedOn} with that day's data. It is already in your Logbook.`)}
+            </p>
+            <div className="lg-nav">
+              <span />
+              <button type="button" className="lg-nav-done" onClick={close}>{W(lg, "Verla otro día", "See it another day")}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+/** El anuncio de Central (fallo 2026-12-05, recomendación C): UNA
+ * tarjeta a la vez — el hecho más reciente primero entre el brief del
+ * mes y la edición del año; al verse uno, el otro aparece si sigue
+ * pendiente. El empate (el mes de diciembre y su año) lo gana la
+ * edición, que contiene al mes. */
+export function LogbookAnnouncementCard() {
   const { session, lang, setUi } = useFaro();
   const lg: Lg = lang === "en" ? "en" : "es";
   const edition = session?.ledger ? pendingEdition(session.ledger) : null;
+  const month = session?.ledger ? pendingMonthBrief(session.ledger) : null;
+  const monthWins = !!month && (!edition || `${month.month}-31` > `${edition.year}-12-31`);
+  if (monthWins && month) {
+    const name = monthName(month.month, lg);
+    const open = () => {
+      try { sessionStorage.setItem(OPEN_MONTH_KEY, month.month); } catch { /* sin sesión: la sección la ofrece igual */ }
+      setUi({ section: "bitacora" });
+    };
+    return (
+      <section className="lg-announce" data-anchor="log-announce">
+        <span className="lg-announce-star" aria-hidden><Sparkles /></span>
+        <div className="lg-announce-body">
+          <p className="lg-announce-title">{W(lg, `Tu bitácora de ${name.charAt(0).toLowerCase() + name.slice(1)} está lista`, `Your ${name} logbook is ready`)}</p>
+          <p className="lg-announce-sub">{W(lg, `La foto de ${name.charAt(0).toLowerCase() + name.slice(1)}, contada con tus propios números. Te espera sin prisa.`, `The photo of ${name}, counted with your own numbers. It waits, in no hurry.`)}</p>
+        </div>
+        <button type="button" className="lg-announce-btn" onClick={open}>{W(lg, "Verla", "See it")}</button>
+      </section>
+    );
+  }
   if (!edition) return null;
   const open = () => {
     try { sessionStorage.setItem(OPEN_KEY, String(edition.year)); } catch { /* sin sesión: la sección la ofrece igual */ }
@@ -269,12 +376,15 @@ export function YearAnnouncementCard() {
 
 /* ============================================================ la sección */
 
-function MonthRow({ m, lang }: { m: LogMonth; lang: Lg }) {
+function MonthRow({ m, lang, onOpen }: { m: LogMonth; lang: Lg; onOpen: () => void }) {
   return (
-    <li className="lg-month" data-anchor="log-month">
-      <span className="lg-month-name">{monthName(m.month, lang)}</span>
-      <span className="lg-month-net">{formatMoney(m.net, m.currency, lang)}</span>
-      {m.topName ? <span className="lg-month-top">{m.topName[lang]} · {formatMoney(m.topMinor, m.currency, lang)}</span> : null}
+    <li>
+      <button type="button" className="lg-month" data-anchor="log-month" onClick={onOpen}>
+        <span className="lg-month-name">{monthName(m.month, lang)}</span>
+        <span className="lg-month-net">{formatMoney(m.net, m.currency, lang)}</span>
+        {m.topName ? <span className="lg-month-top">{m.topName[lang]} · {formatMoney(m.topMinor, m.currency, lang)}</span> : null}
+        <ChevronRight className="size-4" aria-hidden />
+      </button>
     </li>
   );
 }
@@ -291,6 +401,13 @@ export function BitacoraScreen() {
       return Number.isInteger(y) && y > 0 ? y : null;
     } catch { return null; }
   });
+  const [openMonth, setOpenMonth] = useState<string | null>(() => {
+    try {
+      const k = sessionStorage.getItem(OPEN_MONTH_KEY);
+      sessionStorage.removeItem(OPEN_MONTH_KEY);
+      return k && /^\d{4}-\d{2}$/.test(k) ? k : null;
+    } catch { return null; }
+  });
   if (!state || !has("folios.logbook")) return null;
   const editions = Object.values(book.editions).sort((a, b) => b.year - a.year);
   const months = Object.values(book.months).sort((a, b) => (a.month < b.month ? 1 : -1));
@@ -299,7 +416,13 @@ export function BitacoraScreen() {
     const y = m.month.slice(0, 4);
     byYear.set(y, [...(byYear.get(y) ?? []), m]);
   }
+  // La carpeta del año (fallo de Oscar, 2026-12-05): cada año abre con
+  // su edición delante y debajo quedan sus meses, preservados y
+  // separados por mes; el año en curso, sin edición todavía, abre con
+  // su título y sus meses.
+  const yearKeys = [...new Set([...editions.map((e) => String(e.year)), ...byYear.keys()])].sort().reverse();
   const openEdition = openYear != null ? book.editions[String(openYear)] ?? null : null;
+  const openBrief = openMonth ? book.months[openMonth] ?? null : null;
   const empty = editions.length === 0 && months.length === 0;
   return (
     <div className="lg-screen" data-anchor="logbook">
@@ -317,48 +440,49 @@ export function BitacoraScreen() {
           icono, marco y tinte del tema — como sus hermanas Historial y
           Archivo, nunca párrafos sueltos ni cajas a medio hacer. */}
       <Note kind="tip">
-        {W(lg, "Al cerrar el año, tus meses se encuadernan en «Tu año en Faro»: los folios sueltos se vuelven capítulos del tomo, y la edición lo dice en su primera línea.",
-          "When the year closes, your months are bound into “Your year in Faro”: the loose folios become chapters of the volume, and the edition says so in its first line.")}
+        {W(lg, "Al cerrar el año, la edición «Tu año en Faro» abre la carpeta de ese año y debajo quedan tus meses, preservados como capítulos: un resumen anual jamás tendrá todo lo que un mes guarda.",
+          "When the year closes, the “Your year in Faro” edition opens that year's folder and below it your months stay, preserved as chapters: a yearly summary will never hold everything a month keeps.")}
       </Note>
 
       {empty ? (
         <div data-anchor="log-empty">
           <Note kind="empty">
-            {W(lg, "Tu primera bitácora llegará al cerrar tu primer año con registro. Cada mes cerrado guarda aquí su foto, callada. Con menos de unas seis semanas de registro todavía no hay edición: un estado vacío explicado vale más que una serie vacía.", "Your first logbook will arrive when your first recorded year closes. Each closed month quietly keeps its photo here. With less than about six weeks of record there is no edition yet: an explained empty state is worth more than an empty series.")}
+            {W(lg, "Tu primera bitácora llegará al cerrar tu primer mes con registro. Cada mes cerrado guarda aquí su foto y se presenta una vez en Central. La edición de un año pide más registro: con menos de unas seis semanas todavía no hay edición — un estado vacío explicado vale más que una serie vacía.", "Your first logbook entry will arrive when your first recorded month closes. Each closed month keeps its photo here and is presented once in Central. A year's edition asks for more record: with less than about six weeks there is no edition yet — an explained empty state is worth more than an empty series.")}
           </Note>
         </div>
       ) : null}
 
-      {editions.length > 0 ? (
-        <section className="lg-editions">
-          <h3 className="lg-h">{W(lg, "Tus años", "Your years")}</h3>
-          <ul className="lg-edition-list">
-            {editions.map((e) => (
-              <li key={e.year}>
-                <button type="button" className="lg-edition" data-anchor="log-edition" onClick={() => setOpenYear(e.year)}>
-                  <span className="lg-edition-year">{e.year}</span>
-                  <span className="lg-edition-meta">
-                    {W(lg, `Contado el ${e.countedOn} · ${e.cards.length} tarjetas`, `Counted on ${e.countedOn} · ${e.cards.length} cards`)}
-                    {e.partial ? W(lg, " · año parcial", " · partial year") : ""}
-                  </span>
-                  <ChevronRight className="size-4" aria-hidden />
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      {[...byYear.entries()].map(([y, ms]) => (
-        <section key={y} className="lg-months">
-          <h3 className="lg-h">{W(lg, `Los meses de ${y}`, `The months of ${y}`)}</h3>
-          <ul className="lg-month-list">
-            {ms.map((m) => <MonthRow key={m.month} m={m} lang={lg} />)}
-          </ul>
-        </section>
-      ))}
+      {yearKeys.map((y) => {
+        const ed = book.editions[y] ?? null;
+        const ms = byYear.get(y) ?? [];
+        return (
+          <section key={y} className="lg-year-folder">
+            {ed ? (
+              <button type="button" className="lg-edition" data-anchor="log-edition" onClick={() => setOpenYear(ed.year)}>
+                <span className="lg-edition-year">{ed.year}</span>
+                <span className="lg-edition-meta">
+                  {W(lg, `Contado el ${ed.countedOn} · ${ed.cards.length} tarjetas`, `Counted on ${ed.countedOn} · ${ed.cards.length} cards`)}
+                  {ed.partial ? W(lg, " · año parcial", " · partial year") : ""}
+                </span>
+                <ChevronRight className="size-4" aria-hidden />
+              </button>
+            ) : (
+              <h3 className="lg-h">{W(lg, `Los meses de ${y}`, `The months of ${y}`)}</h3>
+            )}
+            {ms.length > 0 ? (
+              <>
+                {ed ? <h3 className="lg-h">{W(lg, `Los meses de ${y}`, `The months of ${y}`)}</h3> : null}
+                <ul className="lg-month-list">
+                  {ms.map((m) => <MonthRow key={m.month} m={m} lang={lg} onOpen={() => setOpenMonth(m.month)} />)}
+                </ul>
+              </>
+            ) : null}
+          </section>
+        );
+      })}
 
       {openEdition ? <YearSeries edition={openEdition} onClose={() => setOpenYear(null)} /> : null}
+      {openBrief ? <MonthBrief m={openBrief} onClose={() => setOpenMonth(null)} /> : null}
     </div>
   );
 }

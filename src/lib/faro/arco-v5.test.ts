@@ -81,10 +81,14 @@ describe("arco v5: las áreas que nacieron después vienen habitadas", () => {
     assert.deepEqual(Object.keys(book.logbook?.editions ?? {}), []);
   });
 
-  it("Bitácora al cruzar el año: el año cerrado se encuaderna y el folio suelto queda", () => {
+  it("Bitácora al cruzar el año: el año cerrado se encuaderna y sus folios quedan como capítulos", () => {
     const crossed = buildSampleArcV5(createInitial("es"), "2027-02");
     assert.deepEqual(Object.keys(crossed.logbook?.editions ?? {}), ["2026"]);
-    assert.deepEqual(Object.keys(crossed.logbook?.months ?? {}).sort(), ["2027-01"]);
+    // RE-APUNTADO en la 1.3.618 con su acta: hasta la 1.3.617 la
+    // encuadernación BORRABA los folios del año y aquí solo quedaba
+    // 2027-01; el fallo de Oscar del 2026-12-05 lo revirtió — los
+    // meses del año cerrado se preservan como capítulos de su carpeta.
+    assert.deepEqual(Object.keys(crossed.logbook?.months ?? {}).sort(), ["2026-09", "2026-10", "2026-11", "2026-12", "2027-01"]);
   });
 });
 

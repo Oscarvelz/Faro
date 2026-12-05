@@ -340,6 +340,7 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // 1.3.367 (la Bitácora): cerrar la serie anota que la edición fue
   // vista — el aterrizaje de la propia lectura; nada que confirmar.
   "components/faro/bitacora.tsx|commit|markEditionSeen|markEditionSeen": ["aterrizaje", 1],
+  "components/faro/bitacora.tsx|commit|markMonthSeen|markMonthSeen": ["aterrizaje", 1],
   // 1.3.369 (las preguntas a la mano): la persona guarda SU lista —
   // añadir (del catálogo o escrita), reordenar y quitar aterrizan por
   // la puerta ordinaria, como los guardados de Ajustes de screens.
