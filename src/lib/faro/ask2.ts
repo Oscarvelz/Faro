@@ -3316,7 +3316,7 @@ function agendaAnswer(c: Ctx, folded = ""): BankResult {
     const dayN = Number(c.today.slice(8, 10));
     const daysIn = new Date(Number(c.key.slice(0, 4)), Number(c.key.slice(5, 7)), 0).getDate();
     days = Math.max(0, daysIn - dayN);
-    winEs = "de aquí a fin de mes"; winEn = "from here to month's end";
+    winEs = "lo que queda del mes"; winEn = "what's left of the month";
   } else if (/semana que viene|proxima semana|next week/.test(folded)) {
     const dow = new Date(`${c.today}T12:00:00`).getDay();
     days = ((7 - dow) % 7) + 7;
@@ -3338,26 +3338,66 @@ function agendaAnswer(c: Ctx, folded = ""): BankResult {
     days = shiftDays(0, n);
     winEs = `${n} año${n === 1 ? "" : "s"}`; winEn = `${n} year${n === 1 ? "" : "s"}`;
   } else if (prox) { days = numOf(grpOf(prox)); winEs = `los próximos ${days} días`; winEn = `the next ${days} days`; }
-  const dues = duesWindow(c.state, days, c.today).slice().sort((a, b) => a.on.localeCompare(b.on));
+  /* OLA 623 · LA CONFUSIÓN DE LADOS EN LA AGENDA (clase 3 del
+   * registro de la cacería, C47): la ventana única trae los dos
+   * lados — lo que pagas y lo que te deben (kind "lent") — y
+   * esta familia servía la ventana entera como «pagos»: «¿qué
+   * tengo que pagar en diciembre?» coronaba el cobro «Primo
+   * Inventado» como tu próximo pago. Los demás consumidores de
+   * la ventana ya filtraban por lado (advisor.ts, las voces del
+   * plan); estas dos sillas de la agenda no. Ahora el lado
+   * manda: la pregunta por pagar lee solo salidas, la de cobrar
+   * lee solo cobros — que hasta hoy no tenían puerta — y la
+   * forma neutra nombra el lado de cada entrada. Y la deuda sin
+   * cuota modelada (amt null) ya no se sirve «por $0.00»: el
+   * libro guarda su día, no su monto, y eso se dice. */
+  const sideAg = /(tengo que cobra|que cobrar?|cobros?|proximo cobro|siguiente cobro|collect|owed to me|me tienen que pagar|has to pay me|have to pay me)/.test(folded)
+    ? "cobrar"
+    : /(pagar|pagos?|pay|payments?|vence|vencen|cuotas?|dues?)/.test(folded) ? "pagar" : "ambos";
+  const duesAll = duesWindow(c.state, days, c.today).slice().sort((a, b) => a.on.localeCompare(b.on));
+  const dues = sideAg === "cobrar" ? duesAll.filter((d) => d.kind === "lent")
+    : sideAg === "pagar" ? duesAll.filter((d) => d.kind !== "lent") : duesAll;
   if (!dues.length) {
     return {
       kind: "answer", family: "agenda",
-      verdict: L(c.lang, `En ${winEs} no viene ningún pago: la ventana de Cobros está vacía en ese horizonte.`, `In ${winEn} no payment comes up: the Collections window is empty on that horizon.`),
+      verdict: sideAg === "cobrar"
+        ? L(c.lang, `En ${winEs} no viene ningún cobro: nadie te debe con fecha en ese horizonte.`, `In ${winEn} no collection comes up: nobody owes you with a date on that horizon.`)
+        : sideAg === "ambos"
+          ? L(c.lang, `En ${winEs} no viene nada: ni pagos ni cobros en ese horizonte.`, `In ${winEn} nothing comes up: no payments or collections on that horizon.`)
+          : L(c.lang, `En ${winEs} no viene ningún pago: la ventana de Cobros está vacía en ese horizonte.`, `In ${winEn} no payment comes up: the Collections window is empty on that horizon.`),
       pieces: [], note: null, source: ["cobros.cuotas", "central.gastare"], lines: 0,
       actions: reportDoor(c, "central.pagos", "Ver los pagos que se acercan", "See the payments coming up"),
     };
   }
   const first = dues.slice(0, 5);
+  const amtTxt = (d: (typeof dues)[number]) => d.amt === null
+    ? L(c.lang, "el libro guarda el día de pago de esa deuda, no el monto de su cuota", "your book holds that debt's pay day, not its installment amount")
+    : L(c.lang, `por ${c.money(d.amt ?? 0)}`, `for ${c.money(d.amt ?? 0)}`);
+  const firstVerdict = (winE: string, winN: string): string => {
+    const f = first[0];
+    const overdue = f.on < c.today;
+    if (sideAg === "cobrar") {
+      return overdue
+        ? L(c.lang, `En ${winE}: el primer cobro ya venció — «${f.name}», del ${fmtFecha(c, f.on)}, por ${c.money(f.amt ?? 0)}: te lo deben y su fecha ya pasó.`, `In ${winN}: the first collection is already overdue — "${f.name}", from ${fmtFecha(c, f.on)}, for ${c.money(f.amt ?? 0)}: it's owed to you and its date has passed.`)
+        : L(c.lang, `En ${winE}: lo primero que cobras es «${f.name}», el ${fmtFecha(c, f.on)}, por ${c.money(f.amt ?? 0)}.`, `In ${winN}: the first thing you collect is "${f.name}", on ${fmtFecha(c, f.on)}, for ${c.money(f.amt ?? 0)}.`);
+    }
+    if (sideAg === "ambos" && f.kind === "lent") {
+      return overdue
+        ? L(c.lang, `En ${winE}: lo primero es un cobro vencido — «${f.name}», del ${fmtFecha(c, f.on)}, por ${c.money(f.amt ?? 0)}: te lo deben y su fecha ya pasó.`, `In ${winN}: the first thing is an overdue collection — "${f.name}", from ${fmtFecha(c, f.on)}, for ${c.money(f.amt ?? 0)}: it's owed to you and its date has passed.`)
+        : L(c.lang, `En ${winE}: lo primero que viene es un cobro — «${f.name}», el ${fmtFecha(c, f.on)}, por ${c.money(f.amt ?? 0)}: eso te lo deben a ti.`, `In ${winN}: the first thing ahead is a collection — "${f.name}", on ${fmtFecha(c, f.on)}, for ${c.money(f.amt ?? 0)}: that one is owed to you.`);
+    }
+    return overdue
+      ? L(c.lang, `En ${winE}: lo primero es una vencida — «${f.name}», del ${fmtFecha(c, f.on)}, ${amtTxt(f)}: su fecha ya pasó.`, `In ${winN}: the first thing is overdue — "${f.name}", from ${fmtFecha(c, f.on)}, ${amtTxt(f)}: its date has already passed.`)
+      : L(c.lang, `En ${winE}: lo primero que viene es «${f.name}», el ${fmtFecha(c, f.on)}, ${amtTxt(f)}.`, `In ${winN}: the first thing ahead is "${f.name}", on ${fmtFecha(c, f.on)}, ${amtTxt(f)}.`);
+  };
   return {
     kind: "answer", family: "agenda",
     // LA VENCIDA SE DICE VENCIDA (banco de agenda, 2026-12-02): la
     // forma de la familia manda que las vencidas se digan primero
     // Y como vencidas — servir una fecha pasada como «lo primero
     // que viene» era un disfraz de presente.
-    verdict: first[0].on < c.today
-      ? L(c.lang, `En ${winEs}: lo primero es una vencida — «${first[0].name}», del ${fmtFecha(c, first[0].on)}, por ${c.money(first[0].amt ?? 0)}: su fecha ya pasó.`, `In ${winEn}: the first thing is overdue — "${first[0].name}", from ${fmtFecha(c, first[0].on)}, for ${c.money(first[0].amt ?? 0)}: its date has already passed.`)
-      : L(c.lang, `En ${winEs}: lo primero que viene es «${first[0].name}», el ${fmtFecha(c, first[0].on)}, por ${c.money(first[0].amt ?? 0)}.`, `In ${winEn}: the first thing ahead is "${first[0].name}", on ${fmtFecha(c, first[0].on)}, for ${c.money(first[0].amt ?? 0)}.`),
-    pieces: first.map((d) => ({ label: `${d.name} · ${fmtFecha(c, d.on)}`, minor: d.amt ?? 0 })),
+    verdict: firstVerdict(winEs, winEn),
+    pieces: first.map((d) => ({ label: `${d.name} · ${fmtFecha(c, d.on)}${sideAg === "ambos" ? (d.kind === "lent" ? L(c.lang, " · cobro", " · collection") : L(c.lang, " · pago", " · payment")) : ""}${d.amt === null ? L(c.lang, " · sin cuota anotada", " · no installment recorded") : ""}`, minor: d.amt ?? 0 })),
     note: dues.length > first.length
       ? L(c.lang, `Y ${dues.length - first.length} más en ese horizonte.`, `And ${dues.length - first.length} more on that horizon.`)
       : null,
@@ -21539,13 +21579,25 @@ function answerSingle(
   if (/(cuanto tengo que pagar|cuanto me toca pagar|cuanto hay que pagar|how much do i have to pay)/.test(folded)) {
     const dayN = Number(c.today.slice(8, 10));
     const daysIn = new Date(Number(c.key.slice(0, 4)), Number(c.key.slice(5, 7)), 0).getDate();
-    const items = duesWindow(c.state, Math.max(0, daysIn - dayN), c.today);
+    /* OLA 623 · EL LADO MANDA TAMBIÉN EN LA SUMA (clase 3 de la
+     * cacería): esta rama sumaba la ventana entera — el cobro
+     * «Primo Inventado» entraba en «tus pagos» y la deuda sin
+     * cuota modelada sumaba $0.00 en silencio. Ahora lee solo el
+     * lado de pagar, y la deuda sin monto se cuenta como pago
+     * pero se declara fuera del total. */
+    const items = duesWindow(c.state, Math.max(0, daysIn - dayN), c.today).filter((d) => d.kind !== "lent");
     const total = items.reduce((a, d) => a + (d.amt ?? 0), 0);
+    const sinMonto = items.filter((d) => d.amt === null).length;
     return {
       kind: "answer", family: "agenda",
-      verdict: L(c.lang, `Antes de fin de mes te tocan ${items.length} pago${items.length === 1 ? "" : "s"} por ${c.money(total)} en total.`, `Before month's end you have ${items.length} payment${items.length === 1 ? "" : "s"} due, ${c.money(total)} in total.`),
-      pieces: items.slice(0, 4).map((d) => ({ label: `${d.name} · ${d.on}`, minor: d.amt ?? 0 })),
-      note: null, source: ["cobros.cuotas"], lines: items.length,
+      verdict: items.length === 0
+        ? L(c.lang, "Antes de fin de mes no te toca pagar nada: la ventana de pagos está vacía.", "Before month's end you have nothing to pay: the payments window is empty.")
+        : L(c.lang, `Antes de fin de mes te tocan ${items.length} pago${items.length === 1 ? "" : "s"} por ${c.money(total)} en total.`, `Before month's end you have ${items.length} payment${items.length === 1 ? "" : "s"} due, ${c.money(total)} in total.`),
+      pieces: items.slice(0, 4).map((d) => ({ label: `${d.name} · ${d.on}${d.amt === null ? L(c.lang, " · sin cuota anotada", " · no installment recorded") : ""}`, minor: d.amt ?? 0 })),
+      note: sinMonto > 0
+        ? L(c.lang, `De ${sinMonto} deuda${sinMonto === 1 ? "" : "s"} el libro guarda el día de pago, no el monto de la cuota: no entra en el total.`, `For ${sinMonto} debt${sinMonto === 1 ? "" : "s"} your book holds the pay day, not the installment amount: it isn't in the total.`)
+        : null,
+      source: ["cobros.cuotas"], lines: items.length,
       actions: reportDoor(c, "cobros.cuotas", "Verlo en Cobros", "See it in Payments"),
     };
   }
@@ -21560,7 +21612,7 @@ function answerSingle(
   // próximos 3 días», «what comes in the next 3 days», «come due in
   // two weeks»): la palabra de vencimiento manda y el horizonte la
   // acompaña a 30 caracteres.
-  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|payments? are coming|cuales son mis cuotas|proximo pago|next payment|next due|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|something due|overdue|what'?s next|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded) && !/(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|mas pequen[oa]|menor|mas barat[oa]|mas baj[oa]|mas chic[oa]|biggest|largest|most expensive|highest|strongest|smallest|cheapest|lowest|weakest)/.test(folded)) return agendaAnswer(c, folded); // REGLA DE 50 DE EXTREMOS (2026-12-03): un superlativo en la frase es un ranking, no lo que viene — «what is my most expensive due?» es el extremo de la cuota, y esta puerta (what.*due) lo robaba a la agenda en inglés.
+  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|payments? are coming|cuales son mis cuotas|proximo pago|next payment|next due|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|something due|overdue|what'?s next|que pago tengo|que me toca pagar|que tengo que cobra|que hay que cobra|que cobro|proximo cobro|next collection|what do i have to collect|cobros? vien|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded) && !/(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|mas pequen[oa]|menor|mas barat[oa]|mas baj[oa]|mas chic[oa]|biggest|largest|most expensive|highest|strongest|smallest|cheapest|lowest|weakest)/.test(folded)) return agendaAnswer(c, folded); // REGLA DE 50 DE EXTREMOS (2026-12-03): un superlativo en la frase es un ranking, no lo que viene — «what is my most expensive due?» es el extremo de la cuota, y esta puerta (what.*due) lo robaba a la agenda en inglés.
   // 6a · RANKING DE FUENTES Y PESO (la ampliación): entra solo con
   // la marca de la fuente, del orden o del peso. Va antes del
   // relator y de extremos porque esas marcas no son suyas: la

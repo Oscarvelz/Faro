@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.623",
+    date: "2026-12-05",
+    level: "menor",
+    title: {
+      es: "La agenda ya no mezcla los lados",
+      en: "The schedule no longer mixes sides",
+    },
+    points: {
+      es: [
+        "La agenda separa lo que pagas de lo que te deben: «¿qué tengo que pagar?» ya no corona un cobro como tu próximo pago, «¿qué tengo que cobrar?» tiene por fin su respuesta, y una deuda sin cuota anotada dice que el libro guarda su día, no su monto, en vez de salir por $0.00.",
+      ],
+      en: [
+        "The schedule now keeps what you pay apart from what you're owed: “what do I have to pay?” no longer crowns a collection as your next payment, “what do I have to collect?” finally has its answer, and a debt with no installment recorded says the book holds its pay day, not its amount, instead of showing $0.00.",
+      ],
+    },
+  },
+  {
     version: "1.3.622",
     date: "2026-12-05",
     level: "menor",
