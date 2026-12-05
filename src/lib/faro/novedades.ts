@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.625",
+    date: "2026-12-05",
+    level: "menor",
+    title: {
+      es: "Cada pregunta abre con su respuesta",
+      en: "Each question opens with its own answer",
+    },
+    points: {
+      es: [
+        "En gustos y en la regla, preguntas distintas recibían la misma respuesta entera: la de si ya te pasaste no recibía su sí o su no, y la de cuánto deberías gastar en necesidades nunca decía su cifra. Ahora cada una abre con lo suyo — el sí o el no, lo que llevas gastado, la cifra que la regla deja — y la lectura completa sigue detrás.",
+      ],
+      en: [
+        "In treats and in the rule, different questions got the same whole answer: the one asking if you'd gone over never got its yes or no, and the one asking how much you should spend on needs never stated its figure. Now each opens with its own — the yes or no, what you've spent, the figure the rule leaves — with the full reading right behind it.",
+      ],
+    },
+  },
+  {
     version: "1.3.624",
     date: "2026-12-05",
     level: "menor",

@@ -1820,20 +1820,56 @@ function gustosAnswer(c: Ctx, folded: string, raw: string, parseCtx: ParseCtx): 
       pieces: allPieces, note: null, source: ["estudio.regla", "asesor.lectura", "cobros.cuotas"], lines: 0,
     };
   }
+  const canVerdict = techo == null
+    ? L(c.lang, `Para gustos tienes ${c.money(libre)}: es tu dinero libre, con lo apartado y el colchón intactos. La resta va abajo.`, `For treats you have ${c.money(libre)}: your free money, with what's set aside and the cushion untouched. The subtraction is below.`)
+    : L(c.lang, `Para gustos tienes ${c.money(capacidad)}: tu dinero libre es ${c.money(libre)} y lo que ${guiaTxt} deja para gustos, tras los ${c.money(wantsMes)} ya gastados, es ${c.money(techo)} — su número entero, el ${guide.wants}% de tu ingreso, es ${c.money(bruto ?? 0)}. Manda ${techo <= libre ? guiaTxt : "tu dinero libre"}. La resta va abajo.`, `For treats you have ${c.money(capacidad)}: your free money is ${c.money(libre)} and what ${guiaTxt} leaves for treats, after the ${c.money(wantsMes)} already spent, is ${c.money(techo)} — its whole number, ${guide.wants}% of your income, is ${c.money(bruto ?? 0)}. ${techo <= libre ? (guide.custom ? "Your guide" : "The 50·30·20 rule") : "Your free money"} rules. The subtraction is below.`);
+  const zeroVerdict = techo != null && techo <= 0
+    ? L(c.lang, `Hoy no hay dinero para gustos: lo que ${guiaTxt} deja para gustos este mes ya se gastó. Abajo ves por qué.`, `There's no treat money today: what ${guiaTxt} leaves for treats this month is already spent. Below is why.`)
+    : L(c.lang, `Hoy no hay dinero para gustos: la resta del dinero libre da ${c.money(libre)}. Abajo ves por qué.`, `There's no treat money today: the free-money subtraction gives ${c.money(libre)}. Below is why.`);
+  /* OLA 625 · EL VEREDICTO ENLATADO (clase 5 del registro de
+   * la cacería, C14): tres preguntas distintas de esta
+   * familia — cuánto queda, cuánto llevo gastado y si ya me
+   * pasé — recibían la misma lata palabra por palabra, y la
+   * de sí o no nunca recibía su no. Cada forma abre con SU
+   * respuesta y la lectura de la capacidad sigue detrás como
+   * respaldo: lo enlatado era el orden, no la lectura. La
+   * forma del debería (GU-22) abre con el número entero de
+   * la guía, que es lo que la pregunta pide. Las formas de
+   * sí o no y de lo gastado van ANTES de la rama del cero:
+   * con el sobre agotado, esa rama se comía las dos. */
+  if (bruto != null && /(ya me pase|me pase|me he pasado|me excedi|me sobrepase|did i go over|have i overspent|did i overspend|am i over)/.test(folded)) {
+    return {
+      kind: "answer", family: "gustos",
+      verdict: wantsMes > bruto
+        ? L(c.lang, `Sí: te pasaste. Llevas ${c.money(wantsMes)} en gustos y ${guiaTxt} deja ${c.money(bruto)} para todo el mes (el ${guide.wants}% de tu ingreso): vas ${c.money(wantsMes - bruto)} por encima de ese sobre. ${capacidad > 0 ? canVerdict : zeroVerdict}`, `Yes: you went over. You've spent ${c.money(wantsMes)} on treats and ${guiaTxt} leaves ${c.money(bruto)} for the whole month (${guide.wants}% of your income): you're ${c.money(wantsMes - bruto)} over that envelope. ${capacidad > 0 ? canVerdict : zeroVerdict}`)
+        : L(c.lang, `No: no te has pasado. Llevas ${c.money(wantsMes)} en gustos de los ${c.money(bruto)} que ${guiaTxt} deja para el mes (el ${guide.wants}% de tu ingreso). ${capacidad > 0 ? canVerdict : zeroVerdict}`, `No: you haven't gone over. You've spent ${c.money(wantsMes)} on treats of the ${c.money(bruto)} ${guiaTxt} leaves for the month (${guide.wants}% of your income). ${capacidad > 0 ? canVerdict : zeroVerdict}`),
+      pieces: allPieces, note: null, source: ["estudio.regla", "asesor.lectura", "cobros.cuotas"], lines: 0,
+    };
+  }
+  if (/(llevo gastad|he gastado|cuanto gastad|cuanto llevo|cuanto he |how much have i (spent|spend)|how much did i spend|what have i spent)/.test(folded)) {
+    return {
+      kind: "answer", family: "gustos",
+      verdict: L(c.lang, `En gustos llevas gastado ${c.money(wantsMes)} este mes. ${capacidad > 0 ? canVerdict : zeroVerdict}`, `On treats you've spent ${c.money(wantsMes)} this month. ${capacidad > 0 ? canVerdict : zeroVerdict}`),
+      pieces: allPieces, note: null, source: ["estudio.regla", "asesor.lectura", "cobros.cuotas"], lines: 0,
+    };
+  }
+  if (bruto != null && techo != null && /(cuanto deberia|deberia (gastar|ir)|how much should|what should i spend)/.test(folded)) {
+    return {
+      kind: "answer", family: "gustos",
+      verdict: L(c.lang, `Según ${guiaTxt}, para gustos van ${c.money(bruto)} — el ${guide.wants}% de tu ingreso. Ya gastaste ${c.money(wantsMes)} en gustos: de ese sobre te quedan ${c.money(techo)}. ${capacidad > 0 ? canVerdict : zeroVerdict}`, `Under ${guiaTxt}, treats get ${c.money(bruto)} — ${guide.wants}% of your income. You've already spent ${c.money(wantsMes)} on treats: ${c.money(techo)} of that envelope is left. ${capacidad > 0 ? canVerdict : zeroVerdict}`),
+      pieces: allPieces, note: null, source: ["estudio.regla", "asesor.lectura", "cobros.cuotas"], lines: 0,
+    };
+  }
   if (capacidad <= 0) {
     return {
       kind: "answer", family: "gustos",
-      verdict: techo != null && techo <= 0
-        ? L(c.lang, `Hoy no hay dinero para gustos: lo que ${guiaTxt} deja para gustos este mes ya se gastó. Abajo ves por qué.`, `There's no treat money today: what ${guiaTxt} leaves for treats this month is already spent. Below is why.`)
-        : L(c.lang, `Hoy no hay dinero para gustos: la resta del dinero libre da ${c.money(libre)}. Abajo ves por qué.`, `There's no treat money today: the free-money subtraction gives ${c.money(libre)}. Below is why.`),
+      verdict: zeroVerdict,
       pieces: allPieces, note: null, source: ["estudio.regla", "asesor.lectura", "cobros.cuotas"], lines: 0,
     };
   }
   return {
     kind: "answer", family: "gustos",
-    verdict: techo == null
-      ? L(c.lang, `Para gustos tienes ${c.money(libre)}: es tu dinero libre, con lo apartado y el colchón intactos. La resta va abajo.`, `For treats you have ${c.money(libre)}: your free money, with what's set aside and the cushion untouched. The subtraction is below.`)
-      : L(c.lang, `Para gustos tienes ${c.money(capacidad)}: tu dinero libre es ${c.money(libre)} y lo que ${guiaTxt} deja para gustos, tras los ${c.money(wantsMes)} ya gastados, es ${c.money(techo)} — su número entero, el ${guide.wants}% de tu ingreso, es ${c.money(bruto ?? 0)}. Manda ${techo <= libre ? guiaTxt : "tu dinero libre"}. La resta va abajo.`, `For treats you have ${c.money(capacidad)}: your free money is ${c.money(libre)} and what ${guiaTxt} leaves for treats, after the ${c.money(wantsMes)} already spent, is ${c.money(techo)} — its whole number, ${guide.wants}% of your income, is ${c.money(bruto ?? 0)}. ${techo <= libre ? (guide.custom ? "Your guide" : "The 50·30·20 rule") : "Your free money"} rules. The subtraction is below.`),
+    verdict: canVerdict,
     pieces: allPieces, note: null, source: ["estudio.regla", "asesor.lectura", "cobros.cuotas"], lines: 0,
   };
 }
@@ -15244,11 +15280,36 @@ function reglaAnswer(c: Ctx, folded: string): BankResult | null {
     ? L(c.lang, "por encima de su número — y en este cubo, por encima juega a tu favor", "above its number — and in this bucket, above plays in your favor")
     : cap(pct(saved), guide.save);
   const judged = L(c.lang, `En palabras: necesidades ${cap(pct(needs), guide.needs)}, gustos ${cap(pct(wants), guide.wants)} y apartado ${savedWord}.`, `In words: needs ${cap(pct(needs), guide.needs)}, wants ${cap(pct(wants), guide.wants)} and set aside ${savedWord}.`);
+  const report = guide.custom
+    ? L(c.lang, `Contra tu guía ${guide.needs}·${guide.wants}·${guide.save}, ${pastR ? `en ${pRegla.label} ibas` : "este mes vas"}: necesidades ${c.money(needs)} (el ${pct(needs)}%, tu guía dice ${guide.needs}%), gustos ${c.money(wants)} (el ${pct(wants)}%, dice ${guide.wants}%) y apartado ${c.money(saved)} (el ${pct(saved)}%, dice ${guide.save}%). ${judged}`, `Against your ${guide.needs}·${guide.wants}·${guide.save} guide, ${pastR ? `in ${pRegla.label} you were at` : "this month you're at"}: needs ${c.money(needs)} (${pct(needs)}%, your guide says ${guide.needs}%), wants ${c.money(wants)} (${pct(wants)}%, it says ${guide.wants}%) and set aside ${c.money(saved)} (${pct(saved)}%, it says ${guide.save}%). ${judged}`)
+    : L(c.lang, `Contra la regla 50·30·20, ${pastR ? `en ${pRegla.label} ibas` : "este mes vas"}: necesidades ${c.money(needs)} (el ${pct(needs)}%, la regla dice 50%), gustos ${c.money(wants)} (el ${pct(wants)}%, dice 30%) y apartado ${c.money(saved)} (el ${pct(saved)}%, dice 20%). ${judged}`, `Against the 50·30·20 rule, ${pastR ? `in ${pRegla.label} you were at` : "this month you're at"}: needs ${c.money(needs)} (${pct(needs)}%, the rule says 50%), wants ${c.money(wants)} (${pct(wants)}%, it says 30%) and set aside ${c.money(saved)} (${pct(saved)}%, it says 20%). ${judged}`);
+  /* OLA 625 · EL VEREDICTO ENLATADO (clase 5 del registro de
+   * la cacería, C15): el reporte del reparto es bueno, pero
+   * era la respuesta entera para tres preguntas distintas —
+   * la del cumplimiento y la de la cifra debida salían sin
+   * su respuesta propia (la cifra debida de necesidades, el
+   * 50% del ingreso, nunca se decía). Cada forma abre ahora
+   * con lo suyo y el reporte sigue detrás entero: la del
+   * debería abre con la cifra que la guía deja para ese
+   * cubo, y la del cumplimiento abre con el juicio por
+   * cubos — que no es un sí suelto (el fallo RG-10 sigue
+   * mandando: se juzga con los tres cubos medidos). */
+  let lead625 = "";
+  if (/(cuanto deberia|deberia (gastar|ir)|how much should|what should i spend)/.test(folded)) {
+    const guiaNombre = guide.custom ? L(c.lang, `tu guía ${guide.needs}·${guide.wants}·${guide.save}`, `your ${guide.needs}·${guide.wants}·${guide.save} guide`) : L(c.lang, "la regla 50·30·20", "the 50·30·20 rule");
+    if (/(apartad|ahorr|set aside|sav)/.test(folded)) {
+      const target = Math.round((sum.income * guide.save) / 100);
+      lead625 = L(c.lang, `Para el apartado, ${guiaNombre} deja ${c.money(target)} — el ${guide.save}% de tu ingreso de ${c.money(sum.income)}. Vas en ${c.money(saved)} (el ${pct(saved)}%).`, `For setting aside, ${guiaNombre} leaves ${c.money(target)} — ${guide.save}% of your income of ${c.money(sum.income)}. You're at ${c.money(saved)} (${pct(saved)}%).`);
+    } else {
+      const target = Math.round((sum.income * guide.needs) / 100);
+      lead625 = L(c.lang, `Para necesidades, ${guiaNombre} deja ${c.money(target)} — el ${guide.needs}% de tu ingreso de ${c.money(sum.income)}. Vas en ${c.money(needs)} (el ${pct(needs)}%).`, `For needs, ${guiaNombre} leaves ${c.money(target)} — ${guide.needs}% of your income of ${c.money(sum.income)}. You're at ${c.money(needs)} (${pct(needs)}%).`);
+    }
+  } else if (/(estoy cumpliendo|cumpliendo|estoy dentro|voy dentro|estoy siguiendo|ando dentro|am i (within|following|complying|keeping)|do i follow)/.test(folded)) {
+    lead625 = L(c.lang, `Por cubos: necesidades ${cap(pct(needs), guide.needs)}, gustos ${cap(pct(wants), guide.wants)} y apartado ${savedWord}.`, `By bucket: needs ${cap(pct(needs), guide.needs)}, wants ${cap(pct(wants), guide.wants)} and set aside ${savedWord}.`);
+  }
   return {
     kind: "answer", family: "regla",
-    verdict: guide.custom
-      ? L(c.lang, `Contra tu guía ${guide.needs}·${guide.wants}·${guide.save}, ${pastR ? `en ${pRegla.label} ibas` : "este mes vas"}: necesidades ${c.money(needs)} (el ${pct(needs)}%, tu guía dice ${guide.needs}%), gustos ${c.money(wants)} (el ${pct(wants)}%, dice ${guide.wants}%) y apartado ${c.money(saved)} (el ${pct(saved)}%, dice ${guide.save}%). ${judged}`, `Against your ${guide.needs}·${guide.wants}·${guide.save} guide, ${pastR ? `in ${pRegla.label} you were at` : "this month you're at"}: needs ${c.money(needs)} (${pct(needs)}%, your guide says ${guide.needs}%), wants ${c.money(wants)} (${pct(wants)}%, it says ${guide.wants}%) and set aside ${c.money(saved)} (${pct(saved)}%, it says ${guide.save}%). ${judged}`)
-      : L(c.lang, `Contra la regla 50·30·20, ${pastR ? `en ${pRegla.label} ibas` : "este mes vas"}: necesidades ${c.money(needs)} (el ${pct(needs)}%, la regla dice 50%), gustos ${c.money(wants)} (el ${pct(wants)}%, dice 30%) y apartado ${c.money(saved)} (el ${pct(saved)}%, dice 20%). ${judged}`, `Against the 50·30·20 rule, ${pastR ? `in ${pRegla.label} you were at` : "this month you're at"}: needs ${c.money(needs)} (${pct(needs)}%, the rule says 50%), wants ${c.money(wants)} (${pct(wants)}%, it says 30%) and set aside ${c.money(saved)} (${pct(saved)}%, it says 20%). ${judged}`),
+    verdict: lead625 ? `${lead625} ${report}` : report,
     pieces: [
       { label: L(c.lang, "Necesidades", "Needs"), minor: needs },
       { label: L(c.lang, "Gustos (el resto del gasto)", "Wants (the rest of spending)"), minor: wants },
