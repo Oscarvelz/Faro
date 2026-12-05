@@ -92,6 +92,7 @@ import type { ParseCtx } from "@/lib/faro/textparse";
 import { findTopic } from "@/lib/manual/topics";
 import { Hint } from "./hint";
 import { descargarOido, guardarCorreccion, oidoDisponible, oidoInstalado, oidoNuevoDisponible, oir } from "@/lib/faro/oido/cliente";
+import { decidir } from "@/lib/faro/oido/decidir";
 import { familiaDelBanco } from "@/lib/faro/oido/mapa";
 import { acuseLine, acuseSolo, sinMuletillas } from "@/lib/faro/acuse";
 import type { BankFamily } from "@/lib/faro/questionbank";
@@ -291,18 +292,18 @@ export function AskBox() {
     if (acuseSolo(clean)) return;
     void oir(sinMuletillas(clean)).then((fams) => {
       if (turno !== oidoTurno.current) return;
+      const decision = decidir(fams);
+      if (decision.modo === "NO ENTENDI") return;
       const cands: OidoCand[] = [];
-      for (const f of fams.slice(0, 6)) {
+      for (const f of decision.familias) {
         const fam = familiaDelBanco(f.familia);
         if (!fam || cands.some((c) => c.fam.id === fam.id)) continue;
-        if (cands.length && f.p < 0.05) break;
         cands.push({ oido: f.familia, fam });
-        if (cands.length === 3) break;
       }
       if (!cands.length) return;
-      const primera = fams[0] && familiaDelBanco(fams[0].familia) && fams[0].p >= 0.5 ? cands[0] : null;
-      setOido({ texto: clean, cands, actual: primera ? primera.fam.id : null });
-      if (primera) ask(canonDe(primera.fam), undefined, true);
+      const unica = decision.modo === "UNICA" ? cands[0] : null;
+      setOido({ texto: clean, cands, actual: unica ? unica.fam.id : null });
+      if (unica) ask(canonDe(unica.fam), undefined, true);
     }).catch(() => { /* el oído falló: queda la respuesta de siempre */ });
   }
   function canonDe(f: BankFamily): string {

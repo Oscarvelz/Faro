@@ -1,8 +1,9 @@
 /**
- * oido/cabeza.ts — la cabeza del oído: 48 familias sobre el vector de 768
- * del codificador. Pura: recibe el vector y devuelve las familias en orden
- * con su probabilidad (softmax). Pesos = cabeza50 (2026-12-03), la misma
- * que se midió en las manos selladas.
+ * oido/cabeza.ts — la cabeza del oído: las familias del modelo vigente
+ * sobre el vector de 768 del codificador. Pura: recibe el vector y
+ * devuelve las familias en orden con su probabilidad (softmax).
+ * Pesos = cabeza del afinado 4 (2026-12-05, 63 clases), medida en las
+ * manos selladas con el decidor congelado de oido/decidir.ts.
  */
 export type OidoCabezaJson = { clases: string[]; dim: number; W: string; b: string };
 export type OidoCabeza = { clases: string[]; dim: number; W: Float32Array; b: Float32Array };
