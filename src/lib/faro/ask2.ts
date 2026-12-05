@@ -15877,6 +15877,183 @@ function confirmacionAnswer(c: Ctx, folded: string, raw: string): BankResult | n
       note: null, source: ["libros.lineas"], lines: nT,
     };
   }
+  /* OLA 626 · LA DESIGUALDAD (clase 6 del registro de la
+   * cacería, C39 y C41): esta familia solo sabía comparar por
+   * IGUALDAD. «¿Gasté más de 1000 en noviembre?» recibía «No:
+   * fueron $1,280.00, no $1,000.00» — la respuesta se refutaba
+   * a sí misma — y las formas con «menos de» callaban enteras,
+   * porque el borrador de afirmaciones de arriba se traga su
+   * monto (la «más» con acento se le escapaba al borrador en
+   * el texto crudo; la «menos» no). La desigualdad se juzga
+   * aquí, con su dirección: el umbral se lee del texto plegado
+   * (sin acentos, donde «mas de» y «menos de» se oyen igual),
+   * y cada bolsa compara su cifra medida contra él. Entran
+   * también las comparaciones entre dos cifras del libro
+   * (gasté contra lo que entró; una parte contra la mitad de
+   * lo que gasto), la igualdad y el umbral sobre lo entrado,
+   * la del salario nombrado y el estado del apartado. Las
+   * preguntas de «cuánto» no entran: son de historia, y su
+   * umbral mide otra cosa (la cerca de arriba sigue mandando
+   * para ellas). */
+  const kinVeto626 = /(\b(mi|su)\s+(hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b|\b(my|his|her|their)\s+(brother|sister|husband|wife|son|daughter|partner|father|mother)\b)/.test(folded);
+  const howMuchOpener = /^\s*¿?\s*(cuanto|cuanta|cuantos|cuantas|how much|how many)\b/.test(folded);
+  const thrM626 = folded.match(/\b(mas de|menos de|more than|less than)\s+\$?\s*(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d{1,2})?|mil|thousand)\s*(mil|thousand)?/);
+  let thr626: { gt: boolean; minor: number } | null = null;
+  if (thrM626) {
+    const tok = thrM626[2];
+    let v: number;
+    if (tok === "mil" || tok === "thousand") v = 1000;
+    else if (/^\d{1,3}([.,]\d{3})+$/.test(tok)) v = parseInt(tok.replace(/[.,]/g, ""), 10);
+    else v = parseFloat(tok.replace(",", "."));
+    if (thrM626[3]) v *= 1000;
+    let minor = Math.round(v * 100);
+    if (/\b(cordobas|cordoba|c\$)/.test(folded.slice(thrM626.index ?? 0, (thrM626.index ?? 0) + 40))) minor = convertMinor(minor, "NIO", c.display, c.rateE4);
+    thr626 = { gt: /^(mas de|more than)$/.test(thrM626[1]), minor };
+  }
+  const thrVerdict = (total: number, label: string, nounEs: string, nounEn: string): string => {
+    const t = thr626!;
+    const head = (es: boolean) => `${label}${(es ? nounEs : nounEn) ? ` ${es ? nounEs : nounEn}` : ""} ${c.money(total)}`;
+    if (t.gt) return total > t.minor
+      ? L(c.lang, `Sí: ${head(true)} — más de los ${c.money(t.minor)} que preguntas.`, `Yes: ${head(false)} — more than the ${c.money(t.minor)} you ask about.`)
+      : L(c.lang, `No: ${head(true)}, no más de ${c.money(t.minor)}.`, `No: ${head(false)}, not more than ${c.money(t.minor)}.`);
+    return total < t.minor
+      ? L(c.lang, `Sí: ${head(true)} — menos de los ${c.money(t.minor)} que preguntas.`, `Yes: ${head(false)} — less than the ${c.money(t.minor)} you ask about.`)
+      : L(c.lang, `No: ${head(true)}, no menos de ${c.money(t.minor)}.`, `No: ${head(false)}, not less than ${c.money(t.minor)}.`);
+  };
+  const personNamed626 = [...peopleOf(c.state, "owed", c.today), ...peopleOf(c.state, "owe", c.today)].some((p) => folded.includes(foldQ(p.name)) || personNamedIn(folded, p.name));
+  if (!kinVeto626 && !personNamed626 && !howMuchOpener) {
+    // El período se lee SIN el umbral: «más de 2000 en
+    // noviembre» trae un «de 2000» que periodOf lee como el
+    // AÑO 2000 y muda la lectura a un año vacío.
+    const foldedP626 = thrM626 ? folded.replace(/\b(mas de|menos de|more than|less than)\s+\$?\s*(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d{1,2})?|mil|thousand)\s*(mil|thousand)?/g, " tantos ") : folded;
+    const p626 = periodOf(c, foldedP626);
+    const spendOf626 = (filt: ((l: Line) => boolean) | null) => allLines(c).filter((l) => inPeriod(c, l, p626) && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && (filt ? filt(l) : true)).reduce((a, l) => a + view(c, l), 0);
+    const incomeOf626 = () => allLines(c).filter((l) => inPeriod(c, l, p626) && /^income/.test(l.kind)).reduce((a, l) => a + view(c, l), 0);
+    // (i) Dos cifras del libro frente a frente, en pasado.
+    const cmpTwo = folded.match(/\b(gaste|gasto|spent|spend|entro|entraron|came in)\b[^?]*?\b(?:(mas|menos) de lo que|(more|less) than (?:i|we|what))\b[^?]*?\b(gane|ganaste|entro|entraron|salio|salieron|gaste|gasto|earned|came in|went out|spent)\b/);
+    if (cmpTwo && !thr626) {
+      const firstIsSpend = /(gaste|gasto|spent|spend)/.test(cmpTwo[1]);
+      const gt = /^(mas|more)$/.test(cmpTwo[2] ?? cmpTwo[3] ?? "");
+      const spendT = spendOf626(null); const incT = incomeOf626();
+      const a = firstIsSpend ? spendT : incT; const b = firstIsSpend ? incT : spendT;
+      const yes = gt ? a > b : a < b;
+      const aTxt = firstIsSpend ? L(c.lang, `gastaste ${c.money(spendT)}`, `you spent ${c.money(spendT)}`) : L(c.lang, `entraron ${c.money(incT)}`, `${c.money(incT)} came in`);
+      const bTxt = firstIsSpend ? L(c.lang, `entraron ${c.money(incT)}`, `${c.money(incT)} came in`) : L(c.lang, `salieron ${c.money(spendT)}`, `${c.money(spendT)} went out`);
+      return {
+        kind: "answer", family: "confirmacion",
+        verdict: L(c.lang, `${yes ? "Sí" : "No"}: en ${p626.label} ${aTxt} y ${bTxt}.`, `${yes ? "Yes" : "No"}: in ${p626.label} ${aTxt} and ${bTxt}.`),
+        pieces: [{ label: L(c.lang, "Lo que salió", "What went out"), minor: spendT }, { label: L(c.lang, "Lo que entró", "What came in"), minor: incT }],
+        note: null, source: ["historial.stream"], lines: 0,
+      };
+    }
+    // (ii) Una parte contra la mitad de lo que se gasta.
+    if (/(mas|menos) de la mitad de lo que (gasto|gaste|gastamos)|more than half of what i (spend|spent)|less than half of what i (spend|spent)/.test(folded)) {
+      const filtH = filterOf(c, folded) ?? (/\b(casa|house|home)\b/.test(folded) ? (l: Line) => roleOf(c.state, l.categoryId) === "housing" : null);
+      if (filtH) {
+        const whole = spendOf626(null); const part = spendOf626(filtH);
+        const gtH = /(mas de la mitad|more than half)/.test(folded);
+        const yesH = gtH ? part * 2 > whole : part * 2 < whole;
+        return {
+          kind: "answer", family: "confirmacion",
+          verdict: L(c.lang, `${yesH ? "Sí" : "No"}: esa parte suma ${c.money(part)} de los ${c.money(whole)} que gastaste en ${p626.label} — ${gtH ? (part * 2 > whole ? "más" : "no más") : (part * 2 < whole ? "menos" : "no menos")} de la mitad.`, `${yesH ? "Yes" : "No"}: that part adds up to ${c.money(part)} of the ${c.money(whole)} you spent in ${p626.label} — ${gtH ? (part * 2 > whole ? "more" : "not more") : (part * 2 < whole ? "less" : "not less")} than half.`),
+          pieces: [{ label: L(c.lang, "La parte", "The part"), minor: part }, { label: L(c.lang, "Todo lo gastado", "All the spending"), minor: whole }],
+          note: null, source: ["historial.stream"], lines: 0,
+        };
+      }
+    }
+    // (iii) El ingreso nombrado (el salario y su familia): su
+    // cifra típica contra la afirmada o el umbral. La puerta
+    // es estrecha a propósito: pide el nombre o la palabra del
+    // sueldo PREDICADA («mi salario es de…», «is my salary…?»)
+    // y ninguna forma de gasto ni de alcance ni un «cuánto»
+    // suelto — «¿me alcanza para cubrir X sin faltar al
+    // salario?» nombra el sueldo pero pregunta de alcance, y
+    // «quiero X de respaldo, ¿cuánto falta?» lo nombra sin
+    // predicarlo: ninguna de las dos afirma una cifra DEL
+    // salario (la foto de pares lo cazó: 5 frases robadas).
+    const salConcept = ingresoConcepto(c, folded);
+    const salFrame626 = /(salario|sueldo|salary|paycheck)\s+(es|son|is|are|de)\b/.test(folded)
+      || /^\s*¿?\s*(is|es)\s+(mi|my)\s+(salario|sueldo|salary|paycheck)\b/.test(folded)
+      || (folded.includes(foldQ(salConcept?.name ?? "\u0000")) && /\b(es|son|is|are)\b/.test(folded));
+    if (salConcept && salFrame626 && (thr626 || amounts.length) && !/(gaste|gasto|pague|compre|compro|comprar|spent|spend|paid|bought|\bbuy\b|alcanza|alcanzar|puedo|cubrir|doable|afford|cover|cuanto|cuanta|how much|how many)/.test(folded)) {
+      const figure = salConcept.typical || salConcept.thisMonth;
+      if (figure > 0) {
+        if (thr626) {
+          return {
+            kind: "answer", family: "confirmacion",
+            verdict: thrVerdict(figure, L(c.lang, `tu ${salConcept.name} anotado`, `your recorded ${salConcept.name}`), "es", "is"),
+            pieces: [{ label: salConcept.name, minor: figure }], note: null, source: ["historial.stream"], lines: 0,
+          };
+        }
+        const claimedS = disp(amounts[0]);
+        const yesS = claimedS === figure;
+        return {
+          kind: "answer", family: "confirmacion",
+          verdict: yesS
+            ? L(c.lang, `Sí: tu ${salConcept.name} anotado es ${c.money(figure)}.`, `Yes: your recorded ${salConcept.name} is ${c.money(figure)}.`)
+            : L(c.lang, `No: tu ${salConcept.name} anotado es ${c.money(figure)}, no ${c.money(claimedS)}.`, `No: your recorded ${salConcept.name} is ${c.money(figure)}, not ${c.money(claimedS)}.`),
+          pieces: [{ label: salConcept.name, minor: figure }], note: null, source: ["historial.stream"], lines: 0,
+        };
+      }
+    }
+    // (iv) El estado del apartado en el período.
+    if (/(ya (aparte|ahorre)|aparte algo|ahorre algo|guarde algo|have i (saved|set aside)|did i (save|set aside)|set anything aside|saved anything)/.test(folded)) {
+      const savLines = allLines(c).filter((l) => inPeriod(c, l, p626) && roleOf(c.state, l.categoryId) === "savings");
+      const net = savLines.reduce((a, l) => a + view(c, l), 0);
+      return {
+        kind: "answer", family: "confirmacion",
+        verdict: savLines.length === 0
+          ? L(c.lang, `No: en ${p626.label} no consta ningún apartado.`, `No: in ${p626.label} there's no set-aside recorded.`)
+          : net > 0
+            ? L(c.lang, `Sí: en ${p626.label} apartaste ${c.money(net)}${savLines.length > 1 ? ` en ${savLines.length} movimientos` : ""}.`, `Yes: in ${p626.label} you set aside ${c.money(net)}${savLines.length > 1 ? ` across ${savLines.length} moves` : ""}.`)
+            : L(c.lang, `No: en ${p626.label} el apartado neto es ${c.money(net)} — lo apartado y lo retirado se cancelan o gana el retiro.`, `No: in ${p626.label} the net set-aside is ${c.money(net)} — what was set aside and what was withdrawn cancel out, or the withdrawal wins.`),
+        pieces: [{ label: L(c.lang, "Apartado neto", "Net set aside"), minor: net }],
+        note: null, source: ["ahorros.mes"], lines: savLines.length,
+      };
+    }
+    // (v) El umbral sobre cada bolsa, y la igualdad sobre lo entrado.
+    if (thr626 && /(ahorr|guardad|apartad|savings|saved|set aside)/.test(folded)) {
+      const stock = savingsStock(c.state, c.key);
+      return {
+        kind: "answer", family: "confirmacion",
+        verdict: thrVerdict(stock.total, L(c.lang, "tienes en ahorros", "you have in savings"), "", ""),
+        pieces: [{ label: L(c.lang, "Lo guardado", "What's saved"), minor: stock.total }],
+        note: null, source: ["ahorros.stock"], lines: 0,
+      };
+    }
+    if (thr626 && /(gaste|gasto|pague|compre|spent|spend|paid|\bpay\b|bought|\bbuy\b)/.test(folded)) {
+      const filtT = filterOf(c, folded);
+      const poolT = allLines(c).filter((l) => inPeriod(c, l, p626) && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && (filtT ? filtT(l) : (/(tarjeta|card)/.test(folded) ? /(tarjeta|card)/.test(foldQ(l.concept)) : true)));
+      const totalT = poolT.reduce((a, l) => a + view(c, l), 0);
+      return {
+        kind: "answer", family: "confirmacion",
+        verdict: thrVerdict(totalT, L(c.lang, `en ${p626.label}`, `in ${p626.label}`), "fueron", "it was"),
+        pieces: [{ label: p626.label, minor: totalT }],
+        note: null, source: ["historial.stream"], lines: poolT.length,
+      };
+    }
+    if (/(gano|gane|ganando|entro|entraron|entrando|ingres|came in|come in|earn|earned|earning)/.test(folded) && (thr626 || (cue && amounts.length))) {
+      const incT = incomeOf626();
+      if (thr626) {
+        return {
+          kind: "answer", family: "confirmacion",
+          verdict: thrVerdict(incT, L(c.lang, `en ${p626.label}`, `in ${p626.label}`), "entraron", "came in"),
+          pieces: [{ label: L(c.lang, "Lo que entró", "What came in"), minor: incT }],
+          note: null, source: ["historial.stream"], lines: 0,
+        };
+      }
+      const claimedI = disp(amounts[0]);
+      const yesI = claimedI === incT;
+      return {
+        kind: "answer", family: "confirmacion",
+        verdict: yesI
+          ? L(c.lang, `Sí, exacto: en ${p626.label} entraron ${c.money(incT)}.`, `Yes, exactly: in ${p626.label} ${c.money(incT)} came in.`)
+          : L(c.lang, `No: en ${p626.label} entraron ${c.money(incT)}, no ${c.money(claimedI)}.`, `No: in ${p626.label} ${c.money(incT)} came in, not ${c.money(claimedI)}.`),
+        pieces: [{ label: L(c.lang, "Lo que entró", "What came in"), minor: incT }],
+        note: null, source: ["historial.stream"], lines: 0,
+      };
+    }
+  }
   if (!cue || !amounts.length) return null;
   /* REGLA DE 50 DE CONFIRMACIÓN (2026-12-03): la afirmación
    * sobre un TERCERO no se juzga con mi libro — «Mi hermano

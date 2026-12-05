@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.627",
+    date: "2026-12-05",
+    level: "menor",
+    title: {
+      es: "La confirmación ya compara",
+      en: "Confirmation now compares",
+    },
+    points: {
+      es: [
+        "Preguntar «¿gasté más de $1,000 en noviembre?» recibía un «no» aunque hubieras gastado $1,280: la confirmación solo sabía comparar por igualdad, y las preguntas con «menos de» callaban. Ahora la desigualdad se juzga con su dirección — en lo gastado, en lo entrado, en lo guardado y en tu salario — y también las comparaciones entre dos cifras de tu libro, como lo gastado contra lo que entró.",
+      ],
+      en: [
+        "Asking \"did I spend more than $1,000 in November?\" got a \"no\" even when you had spent $1,280: confirmation only knew how to compare by equality, and questions with \"less than\" went unanswered. Now inequality is judged with its direction — over spending, income, savings and your salary — and so are comparisons between two figures in your book, like what you spent against what came in.",
+      ],
+    },
+  },
+  {
     version: "1.3.626",
     date: "2026-12-05",
     level: "grande",
