@@ -53,8 +53,13 @@ describe("atajos de Central: las palabras", () => {
   });
 
   it("la ayuda ancla la escena: tres tarjetas, tres botones, su esquina", () => {
-    assert.ok(i18n.includes("+ en Tengo, − en Gastaré y el de Pagos"), "la ayuda ES nombra los tres botones");
-    assert.ok(i18n.includes("+ on Have, − on Spending, and the Payments button"), "la ayuda EN nombra los tres botones — con los nombres de la cara inglesa (cura de la ola 23, Q23-1: esta cerca clavaba los nombres españoles que la caza condenó)");
+    // ENMIENDA 1.3.640 (el rediseño, auditoría de textos): la ayuda se
+    // recortó a lo esencial y ya no nombra las tarjetas — nombra los
+    // botones mismos, en el idioma de cada cara. La ley que queda en
+    // pie es la de la ola 23: ningún nombre de la otra cara.
+    assert.ok(i18n.includes("Los botones de esquina de Central (+, − y Pagos) abren las puertas"), "la ayuda ES nombra los tres botones en su idioma");
+    assert.ok(i18n.includes("Central's corner buttons (+, − and Payments) open the doors"), "la ayuda EN nombra los tres botones en su idioma");
+    assert.ok(!i18n.includes("+ en Tengo, − en Gastaré"), "la forma vieja, con las tarjetas nombradas, ya no vive en la ayuda");
   });
 
   it("ninguna superficie sigue llamando a la tarjeta por el nombre viejo", () => {

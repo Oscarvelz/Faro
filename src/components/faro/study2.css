@@ -146,6 +146,10 @@ strong.s2-out { color: var(--c); }
    contra la pantalla (con su techo de siempre) y la frase entra entera.
    La cola no se parte nunca: si un día no cabe, el quiebre cae antes. */
 .s2-whatif-a { margin: 0; font-size: clamp(.8rem, 3.5vw, .95rem); }
+/* La cifra y su palabra son una sola pieza (fallo de Oscar,
+ * 2026-12-05): «9 meses» jamás se parte entre el número y la palabra;
+ * la frase se quiebra, si tiene que, antes de la pieza entera. */
+.s2-whatif-a strong { white-space: nowrap; }
 .s2-whatif-tail { white-space: nowrap; }
 .s2-whatif-a strong { color: #ffd98a; }
 

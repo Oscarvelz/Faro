@@ -98,7 +98,10 @@ describe("1.3.319 §D — la frase", () => {
     }
   });
   it("la frase dice «modo» y nombra el modo actual y el dueño", () => {
-    assert.ok(i18n.includes('"mode.whisper.hide-row": "Estás en el modo {mode}. Tocar una fila para ocultarla vive en el modo {owner}."'), "la frase ES");
-    assert.ok(i18n.includes('"mode.whisper.hide-row": "You\'re in {mode} mode. Tapping a row to hide it lives in {owner} mode."'), "la frase EN");
+    // ENMIENDA 1.3.640 (el Plan de Envoltorio, fallo expreso de Oscar):
+    // el toque de la fila ya no aparta — edita la línea en su sitio; la
+    // frase del susurro lo dice, con su «modo», su {mode} y su {owner}.
+    assert.ok(i18n.includes('"mode.whisper.hide-row": "Estás en el modo {mode}. Tocar una fila para editarla en su sitio vive en el modo {owner}."'), "la frase ES");
+    assert.ok(i18n.includes('"mode.whisper.hide-row": "You\'re in {mode} mode. Tapping a row to edit it at its source lives in {owner} mode."'), "la frase EN");
   });
 });

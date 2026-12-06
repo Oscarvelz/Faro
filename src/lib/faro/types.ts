@@ -563,6 +563,10 @@ export type Settings = {
    * Presupuestos en Estudio queda, y desde él vuelve la tarjeta.
    * Missing = la tarjeta se muestra. */
   budgetsCardHidden?: boolean;
+  /** Los días que una línea borrada se queda en la Papelera antes de
+   * purgarse sola (fallo de Oscar, 2026-12-05: la retención la elige
+   * la persona). Missing = 30, el plazo con que nació la papelera. */
+  trashDays?: number;
   /** 1.3.496 (Ola 33): los episodios de la vigilancia que la persona
    * quitó de Central — los ids de episodio de driftCandidates (el id
    * lleva el mes: la histéresis hace que el episodio del mes próximo
@@ -616,7 +620,7 @@ export type SubPreset = { id: string; name?: string; icon?: string };
  * Line (kind e icon) y sin ellos un borrador del escaneo no podría volverse
  * la misma línea que hoy produce DraftCard — el código ganó y el brief se
  * corrige con esta nota. */
-export type DraftSource = "text" | "voice" | "photo" | "excel" | "pdf" | "list" | "notice" | "bank" | "wish" | "share";
+export type DraftSource = "text" | "voice" | "photo" | "excel" | "pdf" | "list" | "notice" | "bank" | "wish" | "share" | "panel";
 /** Una línea en la papelera espejo: la línea entera, su mes y cuándo cayó. */
 export type TrashEntry = {
   line: Line;

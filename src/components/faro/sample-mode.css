@@ -83,6 +83,16 @@
 .aj-body { margin-top: 6px; border-top: 1px solid var(--line); padding-top: 8px; display: grid; gap: 8px; }
 .aj-note { color: var(--muted); font-size: .86rem; line-height: 1.45; margin: 0; }
 .aj-row-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+/* La fila del permiso (auditoría 2026-12-05): apilada, nunca apretada
+ * contra su botón — el texto arriba en su línea y el botón debajo con
+ * su ancho entero, para que nada se quiebre ni se sobreponga. */
+.aj-perm { display: grid; gap: 8px; justify-items: start; }
+/* Las fichas de días de la Papelera: la elegida se pinta como las
+ * demás elecciones de Ajustes (la regla de .aj-pick). */
+.aj-days-row { display: grid; gap: 6px; }
+.aj-days { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.aj-days .btn { padding: 4px 11px; }
+.aj-days .btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
 .aj-check { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: .92rem; }
 .aj-title-line { font-weight: 600; }
 [data-anchor="aj-notices"] .manual-row > svg { transition: transform .18s ease; }

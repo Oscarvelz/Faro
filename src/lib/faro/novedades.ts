@@ -50,6 +50,29 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.640",
+    date: "2026-12-06",
+    level: "grande",
+    title: {
+      es: "Faro se ve mejor: el rediseño de la casa",
+      en: "Faro looks better: the house redesign",
+    },
+    points: {
+      es: [
+        "El panel y la vigilancia estrenan forma: cada aviso va en su bandeja hundida, los fijados son filas delgadas y ningún texto queda suelto.",
+        "Presupuestos vive ahora en su propia ficha ámbar en Central, debajo de tus fichas de ahorros: se abre en su sitio, y si aún no tienes ninguno, su puerta te lleva a crear el primero.",
+        "La puerta de tu ajuste de siempre dice «Para empezar» una sola vez en la vida de la app y después dice su nombre, cambiando con un fundido suave; y la Papelera te deja elegir cuántos días guarda lo que borras: 7, 15, 30, 60 o 90.",
+        "El panel gana una bandeja de oficios al pie: ahí escribes un aviso tuyo con su día y su momento, dejas un borrador para revisar y pausas los avisos cuando lo necesitas. Y en Folios, tocar una ficha te lleva a su línea con el editor abierto.",
+      ],
+      en: [
+        "The panel and the watch have a new shape: every notice sits in its own sunken tray, pinned items are slim rows, and no text floats loose.",
+        "Budgets now lives in its own amber card on Central, below your savings cards: it opens in place, and if you have none yet, its door takes you to create the first one.",
+        "Your usual setting's door says \"To start\" just once in the app's life and then says its name, changing with a soft crossfade; and the Trash now lets you choose how many days it keeps what you delete: 7, 15, 30, 60, or 90.",
+        "The panel gains a tray of its own jobs at its foot: there you write a notice of your own with its day and moment, leave a draft for review, and pause the notices when you need to. And in Folios, tapping a slip takes you to its line with the editor open.",
+      ],
+    },
+  },
+  {
     version: "1.3.639",
     date: "2026-12-05",
     level: "menor",

@@ -16,9 +16,12 @@ const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
  * de la casa, porque ese sí es el final. El pliegue nace aunque la
  * papelera esté vacía: la puerta no depende de que haya algo adentro.
  */
+const TRASH_DAY_CHOICES = [7, 15, 30, 60, 90];
+
 export function PapeleraFold() {
   const { lang, session, commit, confirm, names } = useFaro();
   const [open, setOpen] = useState(false);
+  const days = session?.ledger.settings.trashDays && session.ledger.settings.trashDays > 0 ? session.ledger.settings.trashDays : 30;
   useEffect(() => {
     if (open && session?.ledger.trash?.length) {
       commit((s) => purgeTrash(s, new Date().toISOString()), L(lang, "Papelera purgada", "Trash purged"));
@@ -41,11 +44,26 @@ export function PapeleraFold() {
         </div>
         {open ? (
           <div className="aj-body">
+            {/* AUDITORÍA DE TEXTOS (2026-12-05): una línea, no un
+                párrafo — y la retención se ajusta aquí mismo, en
+                fichas de días, como mandó Oscar. Borrar para siempre
+                ya vive por renglón, con su confirmación. */}
             <p className="aj-note">{L(lang,
-              "Lo que borras cae aquí antes de irse: vuelve a su mes con un toque. Lo que nadie reclama en 30 días se borra solo.",
-              "What you delete lands here before it goes: it returns to its month with one tap. What nobody claims in 30 days is deleted on its own.")}</p>
+              `Lo que borras cae aquí. Se borra solo a los ${days} días.`,
+              `What you delete lands here. It deletes itself after ${days} days.`)}</p>
+            <div className="aj-days-row" data-anchor="papelera-days">
+              <span className="aj-sub">{L(lang, "Días que se queda", "Days it stays")}</span>
+              <span className="aj-days">
+                {TRASH_DAY_CHOICES.map((d) => (
+                  <button key={d} type="button" className="btn ghost" aria-pressed={d === days}
+                    onClick={() => commit((s) => ({ ...s, settings: { ...s.settings, trashDays: d } }), L(lang, "Días de la papelera", "Trash days"))}>
+                    {d}
+                  </button>
+                ))}
+              </span>
+            </div>
             {trash.length === 0 ? (
-              <p className="aj-note">{L(lang, "La papelera está vacía.", "The trash is empty.")}</p>
+              <p className="aj-note">{L(lang, "Vacía.", "Empty.")}</p>
             ) : trash.map((e) => (
               <div key={e.line.id} className="aj-row">
                 <span className="manual-row-text">

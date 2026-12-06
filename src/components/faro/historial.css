@@ -214,7 +214,19 @@
   background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
   padding: 10px 14px 6px; margin-bottom: 12px;
 }
-.hist-day-head { margin: 0 0 2px; font-family: var(--font-serif); font-size: 1rem; font-weight: 560; letter-spacing: -.01em; }
+.hist-day-head {
+  display: inline-block;
+  margin: 12px 0 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--accent) 25%, transparent);
+  background: color-mix(in oklab, var(--accent) 9%, transparent);
+  font-family: var(--font-serif);
+  font-size: .95rem;
+  font-weight: 560;
+  letter-spacing: -.01em;
+}
+.hist-row-date { color: var(--fg); font-weight: 650; }
 @media (min-width: 840px) {
   .hist-days { column-count: 2; column-gap: 14px; }
   .hist-day { break-inside: avoid; }
@@ -228,7 +240,7 @@
 .hist-row + .hist-row { border-top: 1px solid var(--line); }
 .hist-row-main { flex: 1; min-width: 0; display: grid; }
 .hist-row-concept { overflow-wrap: anywhere; line-height: 1.25; font-size: .95rem; }
-.hist-row-meta { color: var(--muted); font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hist-row-meta { color: var(--muted); font-size: .78rem; white-space: nowrap; overflow: hidden; }
 .hist-badge {
   flex: none; padding: 2px 7px; border-radius: 999px;
   border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--line));

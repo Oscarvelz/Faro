@@ -4,7 +4,7 @@ import { useTabletOne as useTabletOneAA } from "./book-side";
 import { DueAlertsCard } from "./due-alerts";
 import { BirthdayCards } from "./birthday-card";
 import { DriftCard } from "./drift-card";
-import { BudgetsCard, BudgetRows, BudgetsShowCentralPill, FlexCard } from "./budgets-card";
+import { BudgetsChip, BudgetRows, BudgetsShowCentralPill, FlexCard } from "./budgets-card";
 import { QuedaDetail } from "./queda-card";
 import { PinnedNotices } from "./panel";
 import { quedaFigure } from "@/lib/faro/queda";
@@ -34,6 +34,7 @@ import { AgendaCard, CoachHero, HealthCard, MoversCard, PaceCard, PulseCard, Rul
 import { CushionCard, KeyNumbers, LimitsCard, TimeCard } from "@/components/faro/study2";
 import { RemitCard } from "@/components/faro/remesas";
 import { RemitPeopleBox } from "@/components/faro/remit-people";
+import { recipientName } from "@/lib/faro/remit-people";
 import { remitTrend } from "@/lib/faro/remesas";
 import { LongVisual, MediumVisual, MonthTower, PlanRoute, RulesCard, ShortVisual, adviceTeaser, useRules } from "@/components/faro/advisor2";
 import { AskBox } from "@/components/faro/ask-box";
@@ -1170,11 +1171,20 @@ export function LinesBlock({ kind, title, categoryId, storeId, menu }: { kind: L
         <>
           <div className="spend-cloud" data-anchor="book-cloud">
             {[...chipRows].sort((a, b) => b.amountMinor - a.amountMinor).map((line) => {
-              const share = line.amountMinor / Math.max(chipRows.reduce((sum, item) => sum + item.amountMinor, 0), 1);
-              const label = line.concept || names.cat(line.categoryId) || names.purchase(line.categoryId) || "";
-              const span = Math.max(label.length > 12 ? 5 : 4, Math.min(8, Math.round(4 + share * 9)));
+              // EL NOMBRE Y LA MEDIDA (fallo de Oscar, 2026-12-05): la
+              // burbuja de una remesa dice la PERSONA, no la categoría; y
+              // el tamaño sigue declarando el monto, con la proporción
+              // pulida: la raíz del cociente contra la mayor del tramo
+              // manda en ancho y alto a la vez, con la razón de áreas
+              // acotada (la mayor se lee mayor de un vistazo y ninguna
+              // llega a monstruo ni queda ilegible).
+              const person = line.to && session ? recipientName(session.ledger, line) : "";
+              const label = person || line.concept || names.cat(line.categoryId) || names.purchase(line.categoryId) || "";
+              const maxAmt = Math.max(...chipRows.map((item) => item.amountMinor), 1);
+              const grow = Math.sqrt(Math.max(line.amountMinor, 0) / maxAmt);
+              const span = Math.max(label.length > 12 ? 5 : 4, Math.min(7, Math.round(4 + grow * 3)));
               return (
-                <div key={line.id} className="spend-slot" style={{ gridColumn: `span ${span}`, minHeight: `${78 + share * 64}px` }}>
+                <div key={line.id} className="spend-slot" style={{ gridColumn: `span ${span}`, minHeight: `${Math.round(84 * (0.82 + 0.36 * grow))}px` }}>
                 <button
                   type="button"
                   className={`spend-bubble${selection.sel.has(line.id) ? " is-selected" : ""}`}
@@ -1197,7 +1207,7 @@ export function LinesBlock({ kind, title, categoryId, storeId, menu }: { kind: L
                 >
                   {selection.mode ? <SelMark on={selection.sel.has(line.id)} /> : null}
                   <i className="spend-mark" aria-hidden><Glyph name={lineGlyph(line, session?.ledger.structure)} /></i>
-                  <strong>{line.concept || names.cat(line.categoryId) || names.purchase(line.categoryId)}</strong>
+                  <strong>{label}</strong>
                   <span className="num">{draftKind.startsWith("income") ? "" : "−"}{viewLine(line)}</span>
                   {line.by ? <Signature by={line.by} byName={line.byName} lang={lang} bubble /> : null}
                 </button>
@@ -3715,9 +3725,9 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
       <DueAlertsCard />
       {/* 1.3.425 (Oscar): el cumpleaños, en Central, con su propio acabado. */}
       <BirthdayCards />
-      {/* 1.3.522: los presupuestos — la tarjeta nace solo si hay al
-          menos un tope fijado. */}
-      <BudgetsCard />
+      {/* REDISEÑO (2026-12-05): la tarjeta suelta de Presupuestos se
+          retira de aquí; su lugar es la chip de la bóveda, debajo de
+          los chips de Ahorros y encima de Tus cuentas. */}
       <div className="lenses" data-focus={btnOn ?? cardOn ?? undefined}>
         <div className="lens-wrap">
           <Hint topic="tengo" className="is-lens" group="lens" avoid=".lens-wrap .lens-kicker > span:last-child" />
@@ -4277,6 +4287,11 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
           </div>
           </div>
         ) : null}
+        {/* REDISEÑO (2026-12-05): la chip de Presupuestos, en Central,
+            directamente debajo de los chips de Ahorros y encima de
+            Tus cuentas. En el modo de enfoque de Ahorros no se monta:
+            su casa es la vista entera. */}
+        {!focus ? <BudgetsChip /> : null}
         {accountsOpen || !focus ? (
           <div className={focus === "save" ? "vault-block" : "vault-pass"} style={focus === "save" ? { order: blockAt("accounts") } : undefined}>
             {focus === "save" && vaultSort ? blockArrows("accounts") : null}
@@ -6066,11 +6081,47 @@ function ClustersChip({ lang, onGoSetting, availableSettings }: { lang: string; 
     : target.kind === "frequent"
       ? (lang === "en" ? `Your go-to setting: ${doorName}` : `Tu ajuste frecuente: ${doorName}`)
       : (lang === "en" ? `Last setting: ${doorName}` : `Último ajuste: ${doorName}`);
+  // REDISEÑO (2026-12-05, fallo de Oscar): la estrellita no se mueve;
+  // lo que cambia es el TEXTO de la puerta, en el mismo lugar: una
+  // sola vez dice «Para empezar» y después dice el nombre del ajuste,
+  // entero, en una línea y sin puntos suspensivos.
+  const [hintSeen] = useState<boolean>(() => { try { return !!localStorage.getItem("faro.door.hint.seen"); } catch { return true; } });
+  // La puerta cambia su texto UNA vez, y el cambio es un fundido
+  // cruzado, nunca un salto (fallo de Oscar, 2026-12-05: «tiene que
+  // haber un difuminado premium, como desvanecido del texto»): el
+  // texto viejo se desvanece con un toque de desenfoque mientras el
+  // nombre entra igual, en el mismo lugar.
+  const [phase, setPhase] = useState<"hint" | "swap" | "name">("hint");
+  const showHint = target.kind === "start" && !hintSeen && phase !== "name";
+  const doorRef = useRef<HTMLButtonElement | null>(null);
+  useEffect(() => {
+    // La vez cuenta cuando se VE: el reloj corre solo con la puerta
+    // en pantalla, no desde que la app arranca.
+    if (!showHint || phase !== "hint" || !doorRef.current) return;
+    let t = 0;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting) || t) return;
+      t = window.setTimeout(() => {
+        try { localStorage.setItem("faro.door.hint.seen", "1"); } catch { /* sin guarda, se va igual */ }
+        setPhase("swap");
+        window.setTimeout(() => setPhase("name"), 700);
+      }, 2800);
+    }, { threshold: 0.5 });
+    io.observe(doorRef.current);
+    return () => { io.disconnect(); window.clearTimeout(t); };
+  }, [showHint, phase]);
   return (
     <div className="clusters-chip-row">
-      <button type="button" className="setting-door" data-anchor="setting-door" aria-label={doorLabel} onClick={() => onGoSetting(target.id)}>
+      <button type="button" className="setting-door" ref={doorRef} data-anchor="setting-door" aria-label={doorLabel} onClick={() => onGoSetting(target.id)}>
         {target.kind === "frequent" ? <Star aria-hidden /> : target.kind === "last" ? <History aria-hidden /> : <Sparkles aria-hidden />}
-        <span>{doorLabel}</span>
+        {showHint && phase === "swap" ? (
+          <span className="door-text" aria-hidden>
+            <span className="is-out">{lang === "en" ? "To start" : "Para empezar"}</span>
+            <span className="is-in">{doorName}</span>
+          </span>
+        ) : (
+          <span>{showHint ? (lang === "en" ? "To start" : "Para empezar") : doorName}</span>
+        )}
       </button>
       <button type="button" className={`clusters-chip${fresh ? " is-new" : ""}`} data-anchor="clusters-chip" aria-label={allClosed ? (lang === "en" ? "Unfold all the settings groups" : "Desplegar todos los grupos de ajustes") : (lang === "en" ? "Fold all the settings groups" : "Plegar todos los grupos de ajustes")} onClick={flip}>
         {allClosed ? <UnfoldVertical aria-hidden /> : <FoldVertical aria-hidden />}

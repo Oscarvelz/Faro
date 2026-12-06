@@ -366,8 +366,13 @@ describe("ola23 · §D: la familia gesture.* en inglés nombra las tarjetas como
         assert.ok(!val("en", g).includes(esName), `${g} EN no dice «${esName}»: dice «${enName}»`);
       }
     }
-    assert.ok(val("en", "gesture.help").includes("Have") && val("en", "gesture.help").includes("Payments"),
-      "y la ayuda inglesa nombra las tarjetas como el escritorio inglés las titula");
+    // ENMIENDA 1.3.640 (el rediseño, auditoría de textos): la ayuda se
+    // recortó y ya no nombra las tarjetas; nombra los botones en el
+    // idioma de la cara. El pin positivo pasa a ser el botón de Pagos
+    // en su nombre inglés, y el lazo de arriba sigue cazando cualquier
+    // nombre español en la cara inglesa.
+    assert.ok(val("en", "gesture.help").includes("Payments"),
+      "y la ayuda inglesa nombra el botón de Pagos como la cara inglesa lo titula");
   });
 });
 

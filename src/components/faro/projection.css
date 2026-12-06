@@ -11,10 +11,16 @@
 .proj-verdict {
   display: grid; gap: 6px;
   border: 1px solid color-mix(in oklab, var(--accent) 22%, var(--line));
-  border-radius: 14px; padding: 12px 14px;
+  border-radius: 14px; padding: 14px 16px;
   background: color-mix(in oklab, var(--surface) 92%, var(--bg));
 }
-.proj-verdict .advice-lead { margin: 0; }
+/* REDISEÑO (2026-12-05, fallo de Oscar: «este texto necesito que se
+ * alinee mejor»): la .advice-lead global trae su propio relleno
+ * (12px 14px 0) pensado para correr sobre la tarjeta madre; dentro
+ * de esta caja ese relleno se sumaba al de la caja y el titular
+ * quedaba corrido a la derecha frente al renglón de abajo. Aquí los
+ * dos párrafos comparten el mismo borde izquierdo: el de la caja. */
+.proj-verdict .advice-lead { margin: 0; padding: 0; }
 .proj-tight { font-size: .92rem; margin: 0; opacity: .9; }
 .proj-figs { display: flex; align-items: stretch; gap: 8px; }
 .proj-fig {

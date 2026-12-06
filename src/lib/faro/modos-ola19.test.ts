@@ -344,6 +344,7 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   "components/faro/papelera-fold.tsx|commit|purgeTrash|purgeTrash": ["aterrizaje", 1],
   "components/faro/papelera-fold.tsx|commit|restoreTrashed|restoreTrashed+withoutTrashEntry": ["aterrizaje", 1],
   "components/faro/papelera-fold.tsx|commit|withoutTrashEntry|withoutTrashEntry": ["aterrizaje", 1],
+  "components/faro/papelera-fold.tsx|commit|inline|—": ["aterrizaje", 1], // 1.3.640 (el rediseño): el selector de días de retención de la Papelera comete el ajuste en línea por la puerta ordinaria
   // 1.3.367 (la Bitácora): cerrar la serie anota que la edición fue
   // vista — el aterrizaje de la propia lectura; nada que confirmar.
   "components/faro/bitacora.tsx|commit|markEditionSeen|markEditionSeen": ["aterrizaje", 1],
@@ -482,6 +483,7 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   "components/faro/plan-sheet.tsx|commit|markBoughtLess|markBoughtLess": ["aterrizaje", 1],
   "components/faro/plan-sheet.tsx|commit|closePlan|—": ["aterrizaje", 1],
   "components/faro/plan-sheet.tsx|commit|addDrafts|addDrafts": ["aterrizaje", 1],
+  "components/faro/panel.tsx|commit|addDrafts|addDrafts": ["aterrizaje", 1], // 1.3.640 (el Plan de Envoltorio): el borrador de la bandeja de oficios del panel aterriza en la bandeja de revisión, como sus hermanas
   "components/faro/plan-sheet.tsx|commitGuarded|dropDraft|dropDraft": ["guardada", 1],
   "components/faro/receipt-scan.tsx|commit|saveScanRewards|saveScanRewards+addRewards+putCard+addDrafts": ["aterrizaje", 1],
   "components/faro/capture-text.tsx|commit|addDrafts|addDrafts": ["aterrizaje", 1],

@@ -130,7 +130,7 @@ export function DriftCard() {
   const vigilOrdered = [...vigil.filter((c) => c.kind === "no-llego"), ...vigil.filter((c) => c.kind !== "no-llego")];
   const driftRow = (a: AskAlert) => (
     <div key={a.id} className="drift-row" data-anchor="drift-row">
-      <span className="drift-top"><span className="drift-bullet" aria-hidden>•</span><span className="drift-concept">{a.concept}</span><span className="drift-kind">- {L(lang, ...KIND_WORD[a.kind])}</span>{a.amountMinor ? <b className="num">{formatMoney(a.amountMinor, ledger.settings.display, lang)}</b> : null}<button type="button" className="drift-x" data-anchor="drift-dismiss" aria-label={L(lang, "No avisar de este episodio", "Do not flag this episode")} onClick={() => muteDrift(a.id)}>
+      <span className="drift-top"><span className="drift-bullet" aria-hidden>•</span><span className="drift-concept">{a.concept}</span><span className="drift-kind">{L(lang, ...KIND_WORD[a.kind])}</span>{a.amountMinor ? <b className="num">{formatMoney(a.amountMinor, ledger.settings.display, lang)}</b> : null}<button type="button" className="drift-x" data-anchor="drift-dismiss" aria-label={L(lang, "No avisar de este episodio", "Do not flag this episode")} onClick={() => muteDrift(a.id)}>
         <X aria-hidden />
       </button></span>
       {a.facts ? (
@@ -144,7 +144,7 @@ export function DriftCard() {
   );
   const vigilRow = (c: VigilCandidate) => (
     <div key={vigilKey(c)} className="drift-row" data-anchor="drift-row">
-      <span className="drift-top"><span className="drift-bullet" aria-hidden>•</span><span className="drift-concept">{c.concept}</span><span className="drift-kind">- {c.kind === "no-llego" ? L(lang, "No llegó", "Did not arrive") : L(lang, "Sin programar", "Not scheduled")}</span>{c.amountMinor ? <b className="num">{formatMoney(c.amountMinor, c.currency, lang)}</b> : null}<button type="button" className="drift-x" data-anchor="drift-dismiss" aria-label={L(lang, "No avisar de este episodio", "Do not flag this episode")} onClick={() => muteVigil(c)}>
+      <span className="drift-top"><span className="drift-bullet" aria-hidden>•</span><span className="drift-concept">{c.concept}</span><span className="drift-kind">{c.kind === "no-llego" ? L(lang, "No llegó", "Did not arrive") : L(lang, "Sin programar", "Not scheduled")}</span>{c.amountMinor ? <b className="num">{formatMoney(c.amountMinor, c.currency, lang)}</b> : null}<button type="button" className="drift-x" data-anchor="drift-dismiss" aria-label={L(lang, "No avisar de este episodio", "Do not flag this episode")} onClick={() => muteVigil(c)}>
         <X aria-hidden />
       </button></span>
       <span className="drift-detail">{c.text}</span>

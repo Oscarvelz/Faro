@@ -1094,6 +1094,9 @@ export function isLedgerDeep(x: unknown): x is LedgerState {
   if (set.guideNeedsPct !== undefined && !isFinD(set.guideNeedsPct)) return false;
   if (set.guideWantsPct !== undefined && !isFinD(set.guideWantsPct)) return false;
   if (set.guideSavePct !== undefined && !isFinD(set.guideSavePct)) return false;
+  // trashDays (la retención de la Papelera, 2026-12-05): si está, es un
+  // número finito — la purga lo lee con desconfianza en papelera.ts.
+  if (set.trashDays !== undefined && !isFinD(set.trashDays)) return false;
   // guestCur / guestRate (la invitada, 1.3.344): si están, tienen su forma —
   // la capa que pinta desreferencia guestRate.per sin red al convertir.
   if (set.guestCur !== undefined && !isStrD(set.guestCur)) return false;

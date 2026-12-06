@@ -169,7 +169,11 @@ test("365 cerca 4 — el veredicto cambia de grado: tocando lo apartado, y no ll
   // Con $100: el saldo mismo cae el primer día, tras la tarjeta.
   const short = readProjection(specimen(10000), "es", TODAY);
   assert.equal(short.firstBalanceNegative, "2026-11-21");
-  assert.ok(short.verdict.includes("no llegas"), short.verdict);
+  // ENMIENDA 1.3.640 (el rediseño por la ley de envoltorio): el
+  // veredicto dice lo mismo con menos palabras — «No llegas» abre la
+  // frase, sin el marco «Con lo que ya está comprometido»; el día, el
+  // monto y la causa quedan intactos.
+  assert.ok(short.verdict.includes("No llegas:"), short.verdict);
   assert.ok(short.verdict.includes("Visa Banco"), short.verdict);
 });
 
@@ -183,7 +187,10 @@ test("365 sin base — sin una cuenta con saldo, la lectura lo declara y no cami
   const p = projectWalk(ledger, TODAY);
   assert.equal(p.hasBase, false);
   const r = readProjection(ledger, "es", TODAY);
-  assert.ok(r.verdict.includes("falta una cuenta con su saldo anotado"), r.verdict);
+  // ENMIENDA 1.3.640 (el rediseño): la declaración se acortó a su
+  // frase entera — «Falta una cuenta con su saldo anotado para
+  // caminar tu saldo día a día» — y abre la frase, con mayúscula.
+  assert.ok(r.verdict.includes("Falta una cuenta con su saldo anotado"), r.verdict);
 });
 
 test("365 la familia — las tres preguntas de Oscar responden del mismo camino", () => {

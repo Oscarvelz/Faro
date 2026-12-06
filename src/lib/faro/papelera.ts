@@ -39,7 +39,9 @@ export function restoreTrashed(state: LedgerState, lineId: string): LedgerState 
 
 export function purgeTrash(state: LedgerState, nowIso: string): LedgerState {
   if (!state.trash?.length) return state;
-  const limit = Date.parse(nowIso) - TRASH_DAYS * 86400000;
+  // La retención la elige la persona (trashDays); sin ajuste, 30.
+  const days = state.settings.trashDays && state.settings.trashDays > 0 ? state.settings.trashDays : TRASH_DAYS;
+  const limit = Date.parse(nowIso) - days * 86400000;
   const alive = state.trash.filter((e) => Date.parse(e.deletedAt) >= limit);
   return alive.length === state.trash.length ? state : { ...state, trash: alive };
 }

@@ -97,15 +97,19 @@ export function NoticesFold() {
         </div>
         {open ? (
           <div className="aj-body">
+            {/* AUDITORÍA DE TEXTOS (2026-12-05, orden de Oscar): lo
+                mismo en pocas palabras directas. El detalle entero —
+                la lista cerrada, lo que jamás se toca — vive en el
+                tema del Manual, tras la ayuda «?» de esta tarjeta. */}
             <p className="aj-note">{L(lang,
-              "Faro lee los avisos de pago de las apps que elijas aquí — Samsung Wallet, Google Wallet, PayPal — y redacta un borrador en tu bandeja con el monto y el comercio. Nada se anota sin que lo revises en la mesa.",
-              "Faro reads the payment notices of the apps you choose here — Samsung Wallet, Google Wallet, PayPal — and drafts an entry in your tray with the amount and the store. Nothing is noted without your review at the table.")}</p>
+              "Los avisos de pago de las apps que elijas se vuelven borradores en tu bandeja. Nada se anota sin que lo revises.",
+              "Payment notices from the apps you choose become drafts in your tray. Nothing is noted without your review.")}</p>
             <p className="aj-note">{L(lang,
-              "Los códigos de verificación se ignoran siempre: no se leen, no se guardan, no llegan a la bandeja. Ningún aviso sale de tu teléfono. Si apagas la escucha, deja de escuchar en el acto y lo ya anotado no se toca.",
-              "Verification codes are always ignored: never read, never kept, never reaching the tray. No notice ever leaves your phone. If you turn listening off, it stops at once and what is already noted is untouched.")}</p>
+              "Los códigos de verificación nunca se leen, y ningún aviso sale de tu teléfono.",
+              "Verification codes are never read, and no notice ever leaves your phone.")}</p>
             {canState && perm !== "granted" ? (
-              <div className="aj-row-line">
-                <span className="aj-sub">{L(lang, "Android concede este permiso en su propia pantalla, fuera de la app.", "Android grants this permission on its own screen, outside the app.")}</span>
+              <div className="aj-perm">
+                <span className="aj-sub">{L(lang, "Android da este permiso fuera de la app.", "Android grants this permission outside the app.")}</span>
                 <button type="button" className="btn secondary" data-anchor="notices-perm" onClick={() => { try { bridge?.requestNotices?.(); } catch { /* ignore */ } }}>
                   {L(lang, "Abrir los ajustes del sistema", "Open the system settings")}
                 </button>
@@ -125,7 +129,7 @@ export function NoticesFold() {
                 </div>
                 {canAdmin ? (
                   <div data-anchor="notices-apps">
-                    <p className="aj-note">{L(lang, "Qué apps se escuchan — una lista cerrada, elegida por ti, nunca «todas»:", "Which apps are listened to — a closed list, chosen by you, never “all of them”:")}</p>
+                    <p className="aj-note">{L(lang, "Apps que se escuchan:", "Apps listened to:")}</p>
                     {NOTICE_SENDERS.map((s) => (
                       <label key={s.pkg} className="aj-check">
                         <input type="checkbox" checked={apps.includes(s.pkg)} onChange={() => toggleApp(s.pkg)} />
@@ -138,7 +142,7 @@ export function NoticesFold() {
                 )}
                 {canAdmin && rules.length ? (
                   <div data-anchor="notices-rules">
-                    <p className="aj-note">{L(lang, "Formas que enseñaste que no son un movimiento — ya no producen borradores:", "Shapes you taught are not a movement — they no longer produce drafts:")}</p>
+                    <p className="aj-note">{L(lang, "Formas que no son un movimiento:", "Shapes that are not a movement:")}</p>
                     {rules.map((r) => (
                       <div key={r.key} className="aj-row-line">
                         <span className="aj-sub"><BellOff aria-hidden /> {r.app} · {r.label}</span>

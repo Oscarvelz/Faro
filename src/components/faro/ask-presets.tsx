@@ -47,8 +47,8 @@ export function AskPresetsManager() {
           hermanas de Ajustes. */}
       <Note kind="tip">
         {L(
-          `La primera es de Faro y no se quita: «${FIXED_PRESET_Q.es}». Después van las tuyas, en tu orden — un toque en la caja del Asesor y la respuesta llega al instante.`,
-          `The first one is Faro's and can't be removed: “${FIXED_PRESET_Q.en}”. Then come yours, in your order — one tap in the Advisor's box and the answer comes at once.`,
+          `La primera es de Faro y no se quita: «${FIXED_PRESET_Q.es}». Después van las tuyas, en tu orden.`,
+          `The first one is Faro's and can't be removed: “${FIXED_PRESET_Q.en}”. Then yours, in your order.`,
         )}
       </Note>
       {list.length ? (

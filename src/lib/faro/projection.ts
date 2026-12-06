@@ -453,8 +453,8 @@ export function readProjection(state: LedgerState, lang: Lang, today: string = t
     return {
       ...withText,
       verdict: L(lang,
-        "Todavía no puedo caminar tu saldo: falta una cuenta con su saldo anotado. En cuanto una cuenta tenga saldo, camino día a día lo que ya está comprometido.",
-        "I can't walk your balance yet: an account with its balance recorded is missing. As soon as an account has a balance, I walk what is already committed, day by day."),
+        "Falta una cuenta con su saldo anotado para caminar tu saldo día a día.",
+        "An account with its balance recorded is needed to walk your balance day by day."),
       tightestText: null,
     };
   }
@@ -465,24 +465,24 @@ export function readProjection(state: LedgerState, lang: Lang, today: string = t
     const cause = dayEv.length ? dayEv.reduce((a, b) => (b.minor < a.minor ? b : a)).name : "";
     const at = dayBalance(p.days, p.firstBalanceNegative);
     verdict = L(lang,
-      `Con lo que ya está comprometido, no llegas: ${dayName(lang, p.firstBalanceNegative, today)} el saldo cae a ${money(at?.balance ?? 0)}${cause ? ` tras ${cause}` : ""}.`,
-      `With what is already committed, you don't make it: on ${dayName(lang, p.firstBalanceNegative, today)} the balance falls to ${money(at?.balance ?? 0)}${cause ? ` after ${cause}` : ""}.`);
+      `No llegas: ${dayName(lang, p.firstBalanceNegative, today)} el saldo cae a ${money(at?.balance ?? 0)}${cause ? ` tras ${cause}` : ""}.`,
+      `You don't make it: on ${dayName(lang, p.firstBalanceNegative, today)} the balance falls to ${money(at?.balance ?? 0)}${cause ? ` after ${cause}` : ""}.`);
   } else if (p.firstFreeNegative) {
     const at = dayBalance(p.days, p.firstFreeNegative);
     verdict = L(lang,
-      `Llegas hasta ${endName}, pero tocando lo apartado: ${dayName(lang, p.firstFreeNegative, today)} lo libre cae a ${money(at?.free ?? 0)} — el saldo aguanta (${money(at?.balance ?? 0)}) solo usando lo que apartaste.`,
-      `You make it to ${endName}, but touching what you set aside: on ${dayName(lang, p.firstFreeNegative, today)} the free balance falls to ${money(at?.free ?? 0)} — the balance holds (${money(at?.balance ?? 0)}) only by using what you set aside.`);
+      `Llegas hasta ${endName}, pero tocando lo apartado: ${dayName(lang, p.firstFreeNegative, today)} lo libre cae a ${money(at?.free ?? 0)}.`,
+      `You make it to ${endName}, but touching what you set aside: on ${dayName(lang, p.firstFreeNegative, today)} the free balance falls to ${money(at?.free ?? 0)}.`);
   } else {
     verdict = L(lang,
-      `Llegas hasta ${endName} con lo que ya está comprometido: te quedan ${money(p.endFree)} libres.`,
-      `You make it to ${endName} with what is already committed: ${money(p.endFree)} free left.`);
+      `Llegas hasta ${endName}: te quedan ${money(p.endFree)} libres.`,
+      `You make it to ${endName}: ${money(p.endFree)} free left.`);
   }
   let tightestText: string | null = null;
   if (p.tightest && p.events.length) {
     const t = p.tightest;
     tightestText = L(lang,
-      `Tu día más apretado es ${dayName(lang, t.day, today)}${t.cause ? `, con ${t.cause}` : ""}: te quedan ${money(t.free)} libres.`,
-      `Your tightest day is ${dayName(lang, t.day, today)}${t.cause ? `, with ${t.cause}` : ""}: ${money(t.free)} free left.`);
+      `Día más apretado: ${dayName(lang, t.day, today)}${t.cause ? `, con ${t.cause}` : ""} — te quedan ${money(t.free)} libres.`,
+      `Tightest day: ${dayName(lang, t.day, today)}${t.cause ? `, with ${t.cause}` : ""} — ${money(t.free)} free left.`);
   }
   return { ...withText, verdict, tightestText };
 }

@@ -218,3 +218,72 @@ export function FlexCard() {
     </section>
   );
 }
+
+/* REDISEÑO (chat de Inspiración, 2026-12-05, fallo de Oscar): la
+ * tarjeta suelta de Presupuestos en Central se retira y en su lugar
+ * vive una CHIP profesional en la bóveda, directamente debajo de los
+ * tres chips de Ahorros y encima de Tus cuentas, con su propio color
+ * (el ámbar de los presupuestos). La chip se abre en su mismo lugar —
+ * el cuerpo crece dentro de su bandeja — y al cerrarse vuelve a ser
+ * la chip: nunca salta a otra pantalla ni pierde su sitio. El estado
+ * vacío es corto y su puerta va a Estructura, que es donde se crea
+ * (la tarjeta vieja llevaba a sí misma). El resumen de la chip no suma
+ * monedas distintas: con un solo presupuesto enseña su restante en su
+ * moneda; con varios, solo la cuenta. */
+export function BudgetsChip() {
+  const { session, lang, names, has, goTopic } = useFaro();
+  const [open, setOpen] = useState<boolean>(() => {
+    try { return localStorage.getItem("faro-budgets-chip-open") === "1"; } catch { return false; }
+  });
+  if (!session || !has("central.budgets")) return null;
+  if (session.ledger.settings.budgetsCardHidden) return null;
+  const rows = budgetFigures(session.ledger, todayIso().slice(0, 7));
+  const shown = rows.slice(0, 3);
+  const more = rows.length - shown.length;
+  const toggle = () => setOpen((v) => {
+    try { localStorage.setItem("faro-budgets-chip-open", v ? "0" : "1"); } catch { /* sin memoria: se queda como está */ }
+    return !v;
+  });
+  const goCreate = () => {
+    const tp = findTopic("estructura");
+    if (tp?.go) goTopic(tp.id, tp.go, "central");
+  };
+  const summary = rows.length === 0
+    ? L(lang, "Sin presupuestos", "No budgets yet")
+    : rows.length === 1
+      ? `${L(lang, "te quedan", "left")} ${formatMoney(Math.max(0, rows[0].leftMinor), rows[0].capCurrency, lang)}`
+      : `${rows.length} ${L(lang, "este mes", "this month")}`;
+  return (
+    <div className={`bud-chip${open ? " is-open" : ""}`} data-anchor="budgets-chip">
+      <button type="button" className="bud-chip-bar" aria-expanded={open} onClick={toggle}>
+        <span className="bud-chip-ico"><Wallet aria-hidden /></span>
+        <span className="bud-chip-name">{L(lang, "Presupuestos", "Budgets")}</span>
+        <span className="bud-chip-sum num">{summary}</span>
+        <ChevronDown aria-hidden className={open ? "fold-chev is-open" : "fold-chev"} />
+      </button>
+      {open ? (
+        <div className="bud-chip-body">
+          {rows.length ? (
+            <>
+              <BudgetRows rows={shown} lang={lang} names={names} />
+              {more > 0 ? (
+                <p className="bud-chip-more">{L(lang, `y ${more} más en Estudio`, `and ${more} more in Study`)}</p>
+              ) : null}
+            </>
+          ) : (
+            <>
+              <p className="bud-chip-empty">
+                {L(lang,
+                  "Un presupuesto es el tope mensual de una categoría. Faro cuenta el gasto contra él y te dice cuánto te queda.",
+                  "A budget is a category's monthly cap. Faro counts the spending against it and tells you how much is left.")}
+              </p>
+              <button type="button" className="bud-chip-cta" onClick={goCreate}>
+                {L(lang, "Poner mi primer presupuesto", "Set my first budget")}
+              </button>
+            </>
+          )}
+        </div>
+      ) : null}
+    </div>
+  );
+}

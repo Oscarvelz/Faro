@@ -27,7 +27,7 @@ import type { Lang, LedgerState } from "./types";
 
 export type Aviso = {
   id: string;
-  kind: "due" | "drafts" | "recap";
+  kind: "due" | "drafts" | "recap" | "mine";
   title: string;
   body: string;
   /** Fecha de vencimiento (solo pagos): manda en el orden. */
@@ -39,6 +39,9 @@ export type Aviso = {
 const L = (lang: Lang, es: string, en: string) => (lang === "en" ? en : es);
 
 export function buildAvisos(state: LedgerState, lang: Lang, today: string = todayIso()): Aviso[] {
+  // Pausar avisos: mientras la pausa vive, el panel calla entero; su
+  // estado se lee aparte (avisosPausedUntil) y se muestra en la bandeja.
+  if (avisosPausedUntil() && (avisosPausedUntil() as string) >= today) return [];
   const out: Aviso[] = [];
   const cur = state.settings.display;
   const money = (n: number) => formatMoney(n, cur, lang);
@@ -53,6 +56,18 @@ export function buildAvisos(state: LedgerState, lang: Lang, today: string = toda
       title: L(lang, `Vence el ${d.on}: ${d.name}`, `Due on ${d.on}: ${d.name}`),
       body: d.amt !== null ? money(d.amt) : L(lang, "Sin monto anotado todavía.", "No amount noted yet."),
       dueOn: d.on,
+      pinnable: true,
+    });
+  }
+  // Los avisos de la persona (Aviso mío): con su día y su momento, en
+  // orden de día, después de los pagos y antes que los borradores.
+  for (const c of customAvisos()) {
+    out.push({
+      id: `mine:${c.id}`,
+      kind: "mine",
+      title: c.text,
+      body: customWhenLabel(c, lang, today),
+      dueOn: c.day,
       pinnable: true,
     });
   }
@@ -134,4 +149,60 @@ export function trashAviso(id: string, now: number = Date.now()) {
 }
 export function restoreAviso(id: string) {
   writeJson(TRASH_KEY, readJson<TrashEntry[]>(TRASH_KEY, []).filter((e) => e.id !== id));
+}
+
+/* --------------------------------------- avisos de la persona y pausa */
+
+/**
+ * AVISO MÍO y PAUSAR (plan de envoltorio de Oscar, 2026-12-05): la
+ * bandeja de oficios al pie del panel. El aviso mío lo escribe la
+ * persona con su día y su momento (mañana, mediodía, noche o una hora);
+ * vive en el aparato, como los fijados, y a su momento se presenta en
+ * el panel y — con el permiso dado — como notificación mientras la app
+ * está abierta. La pausa calla todos los avisos hasta su día, con su
+ * estado visible en la misma bandeja.
+ */
+export type CustomMoment = "manana" | "mediodia" | "noche" | "hora";
+export type CustomAviso = { id: string; text: string; day: string; moment: CustomMoment; time?: string; createdAt: string };
+
+const MINE_KEY = "faro-avisos-mios";
+const PAUSE_KEY = "faro-avisos-pausa";
+export const MOMENT_HOUR: Record<CustomMoment, number> = { manana: 9, mediodia: 13, noche: 20, hora: 9 };
+
+export function customAvisos(): CustomAviso[] {
+  const list = readJson<CustomAviso[]>(MINE_KEY, []);
+  return Array.isArray(list) ? [...list].sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0)) : [];
+}
+export function addCustomAviso(c: CustomAviso) {
+  writeJson(MINE_KEY, [...customAvisos(), c]);
+}
+export function removeCustomAviso(id: string) {
+  writeJson(MINE_KEY, customAvisos().filter((c) => c.id !== id));
+  unpinAviso(`mine:${id}`);
+}
+export function customWhenLabel(c: CustomAviso, lang: Lang, today: string): string {
+  const moment = c.moment === "hora" && c.time
+    ? L(lang, `a las ${c.time}`, `at ${c.time}`)
+    : c.moment === "manana" ? L(lang, "en la mañana", "in the morning")
+    : c.moment === "mediodia" ? L(lang, "al mediodía", "at midday")
+    : L(lang, "en la noche", "in the evening");
+  if (c.day === today) return L(lang, `Hoy, ${moment}.`, `Today, ${moment}.`);
+  if (c.day < today) return L(lang, `Era el ${c.day}, ${moment}.`, `It was ${c.day}, ${moment}.`);
+  return L(lang, `El ${c.day}, ${moment}.`, `On ${c.day}, ${moment}.`);
+}
+/** El instante en que el aviso mío se presenta: su día a su hora. */
+export function customDueAt(c: CustomAviso): number {
+  const hour = c.moment === "hora" && c.time ? Number(c.time.split(":")[0]) || 9 : MOMENT_HOUR[c.moment];
+  const min = c.moment === "hora" && c.time ? Number(c.time.split(":")[1]) || 0 : 0;
+  const d = new Date(`${c.day}T00:00:00`);
+  d.setHours(hour, min, 0, 0);
+  return d.getTime();
+}
+
+export function avisosPausedUntil(): string | null {
+  const v = readJson<{ until?: string }>(PAUSE_KEY, {});
+  return v && typeof v.until === "string" ? v.until : null;
+}
+export function setAvisosPause(until: string | null) {
+  writeJson(PAUSE_KEY, until ? { until } : {});
 }

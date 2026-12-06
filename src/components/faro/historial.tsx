@@ -121,7 +121,7 @@ export function StreamRow({ m, state, sel, anchor, onWhisper, hold }: { m: Movem
       {plate}
       <div className="hist-row-main">
         <strong className="hist-row-concept">{m.concept}</strong>
-        <span className="hist-row-meta">{meta}</span>
+        <span className="hist-row-meta"><span className="hist-row-date">{shortDay(lang, m.date)}</span> · {meta}</span>
         {m.saveKind ? (
           <SaveNote
             kind={m.saveKind}
@@ -142,7 +142,7 @@ export function StreamRow({ m, state, sel, anchor, onWhisper, hold }: { m: Movem
 }
 
 export function HistorialScreen() {
-  const { session, t, lang, fmt, names, confirm, hidePeriodRange, hideLineSelection, has } = useFaro();
+  const { session, t, lang, fmt, names, confirm, hidePeriodRange, hideLineSelection, has, setUi } = useFaro();
   const state = session?.ledger ?? null;
   const today = todayIso();
   const [lens, setLens] = useState<Lens>("month");
@@ -378,17 +378,23 @@ export function HistorialScreen() {
       "completo",
     );
   };
+  // TOCAR PARA EDITAR (fallo de Oscar, 2026-12-05): el toque llano de
+  // una ficha del río lleva a su origen — el libro, el mes y la línea
+  // con su editor abierto — para verla y editarla con calma. Este toque
+  // era antes el de apartar la línea; el apartado queda en la barra de
+  // selección, y el fallo nuevo manda sobre el toque.
+  const goEdit = (m: Movement) => {
+    const line = state?.months[m.monthKey]?.lines.find((l) => l.id === m.lineId);
+    if (!line) return;
+    const section = line.kind.startsWith("income") ? "income"
+      : line.kind === "expense-fixed" ? "fixed"
+      : line.kind === "expense-variable" ? "variable"
+      : line.kind === "purchase" ? "shops" : "subs";
+    setUi({ section, year: Number(m.monthKey.slice(0, 4)), month: Number(m.monthKey.slice(5, 7)), editing: m.lineId, highlight: m.lineId });
+  };
   const rowTap = (m: Movement) => {
     if (selection.mode) { selection.toggle(m.lineId); return; }
-    confirm({
-      title: t("hist.hideOne.title"),
-      body: t("hist.hideOne.body")
-        .replace("{concept}", m.concept)
-        .replace("{amount}", formatMoney(m.amountMinor, m.currency, lang))
-        .replace("{day}", dayLabel(lang, m.date)),
-      yes: t("hist.hide.yes"),
-      run: () => hideLineSelection([m.lineId]),
-    });
+    goEdit(m);
   };
   const askHideSel = () => {
     const ids = [...selection.sel];

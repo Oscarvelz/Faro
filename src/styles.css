@@ -852,7 +852,7 @@ html:is([data-theme="oscuro"], [data-theme="oled"], [data-theme="naturaleza"], [
 .lens-wrap:has(.is-spend) .lens-corner { box-shadow: 0 0 0 2px color-mix(in oklab, #c6ae86 42%, transparent); }
 .lens .lens-kicker { display: flex; align-items: center; gap: 4px; }
 .lens .lens-mark { display: inline-grid; place-items: center; }
-.lens .lens-note { color: var(--muted); font-size: 0.72rem; line-height: 1.25; }
+.lens .lens-note { color: var(--muted); font-size: 0.72rem; line-height: 1.25; white-space: nowrap; }
 .lens-corner { position: absolute; right: 7px; bottom: 7px; z-index: 2; width: 22px; height: 22px; min-width: 22px; padding: 0; border: 0; border-radius: 999px; display: grid; place-items: center; font: inherit; font-size: 1rem; line-height: 1; font-weight: 650; transition: box-shadow .22s ease; }
 .lens-corner.is-plus { background: #1b6b48; color: #f4fbf6; }
 .lens-corner.is-minus { background: #8a5a2b; color: #fff8ee; }

@@ -24,13 +24,28 @@
 /* 1.3.534 · La puerta del ajuste a la mano: sobria (la tinte de la fila
    es de la ficha Plegar, por la refinación de la 522b), con su icono en
    el acento; letras de 12.5px, a la par de la ficha, sin estirarse. */
-.setting-door { display: inline-flex; align-items: center; gap: 6px; min-width: 0; padding: 6px 11px; border-radius: 999px;
+.setting-door { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: calc(100% - 116px); padding: 6px 11px; border-radius: 999px;
   background: var(--surface); border: 1px solid var(--border); color: var(--text);
-  font: 600 12.5px/1.25 inherit; cursor: pointer; }
+  font: 600 12.5px/1.25 inherit; cursor: pointer; text-align: left; }
+/* UNA SOLA LÍNEA, SIN PUNTOS (fallos de Oscar, 2026-12-05): la puerta
+   lleva el nombre solo y entero — nada de puntos suspensivos en esta
+   casa; si un texto no cabe, se achica la letra o se acorta el texto,
+   nunca se corta. El prefijo («Para empezar») va en su propia ficha
+   y aparece una sola vez. */
 .setting-door svg { width: 14px; height: 14px; flex: none; color: var(--accent); }
-.setting-door span { min-width: 0; }
+.setting-door span { min-width: 0; white-space: nowrap; }
+/* El fundido cruzado de la puerta: los dos textos viven un instante
+   en la misma celda; el que sale se desvanece subiendo con desenfoque
+   y el que entra baja igual hasta quedar nítido. */
+.setting-door .door-text { display: grid; }
+.setting-door .door-text > span { grid-area: 1 / 1; }
+.setting-door .door-text .is-out { animation: door-out .65s cubic-bezier(.22, 1, .36, 1) forwards; }
+.setting-door .door-text .is-in { animation: door-in .65s cubic-bezier(.22, 1, .36, 1) forwards; }
+@keyframes door-out { from { opacity: 1; filter: blur(0); transform: translateY(0); } to { opacity: 0; filter: blur(3px); transform: translateY(-3px); } }
+@keyframes door-in { from { opacity: 0; filter: blur(3px); transform: translateY(3px); } to { opacity: 1; filter: blur(0); transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .setting-door .door-text .is-out, .setting-door .door-text .is-in { animation: none; } }
 html[data-theme="cyberpunk"] .setting-door { border-radius: 2px; clip-path: var(--cp-cut-sm); }
-.clusters-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 999px; }
+.clusters-chip { display: inline-flex; align-items: center; gap: 6px; flex: none; white-space: nowrap; padding: 6px 13px; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 999px; }
 .clusters-chip svg { width: 15px; height: 15px; }
 .clusters-chip.is-new { animation: chip-announce 1.6s ease-in-out 2; }
 @keyframes chip-announce { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent); } }

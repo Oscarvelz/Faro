@@ -14,13 +14,21 @@
   border: 1px solid var(--line, rgba(127, 127, 127, 0.35)); border-radius: 999px;
 }
 .drift-pill svg { width: 14px; height: 14px; color: inherit; }
-.drift-rows { display: flex; flex-direction: column; margin-top: 4px; }
+/* REDISEÑO (chat de Inspiración, 2026-12-05, con la foto de Oscar):
+ * con muchos avisos, las líneas separadas por una raya se leían como
+ * texto suelto, sin orden ni ley. Ahora cada aviso es su propia
+ * bandeja hundida dentro de la tarjeta — la receta de la casa (fondo
+ * del frente al 3%, borde de la línea al 80%, sombra interior) — y la
+ * clase del aviso es una pastilla en tinte, no un guion suelto. */
+.drift-rows { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 .drift-row {
-  display: flex; flex-direction: column; gap: 2px; width: 100%;
-  padding: 9px 2px;
-  border-top: 1px solid var(--hatch-widget-border, rgba(127, 127, 127, 0.18));
+  display: flex; flex-direction: column; gap: 3px; width: 100%;
+  padding: 11px 12px 12px;
+  background: color-mix(in oklab, var(--fg, #1c1917) 3%, transparent);
+  border: 1px solid color-mix(in oklab, var(--line, rgba(127, 127, 127, 0.35)) 80%, transparent);
+  border-radius: 14px;
+  box-shadow: inset 0 2px 8px rgb(0 0 0 / .13);
 }
-.drift-row:first-child { border-top: none; }
 /* La línea de arriba lleva la clase, el concepto, la cifra y la
  * ✕; el detalle corre a todo el ancho debajo. Antes la cifra y
  * la ✕ eran columnas hermanas y reservaban su banda a todo el
@@ -30,8 +38,14 @@
 /* El orden del renglón (fallo de Oscar, 1.3.501): viñeta, el
  * concepto primero y el problema después del guion, en su caso
  * normal — «• Salario - No llegó». */
-.drift-bullet { color: var(--accent); font-weight: 700; flex: none; }
-.drift-kind { font-size: 13.5px; white-space: nowrap; opacity: 0.9; }
+.drift-bullet { display: none; }
+.drift-kind {
+  font-size: 11.5px; font-weight: 650; white-space: nowrap; flex: none;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 999px; padding: 1px 8px 2px;
+}
 .drift-act {
   align-self: flex-start; margin-top: 7px; padding: 6px 13px;
   font-size: 12.5px; font-weight: 600; cursor: pointer;
@@ -44,8 +58,13 @@
 /* 1.3.543: las cifras del descubierto en renglones con nombre —
  * cada cifra en su sitio, la etiqueta a la izquierda y el número
  * a la derecha, en vez del párrafo suelto. */
-.drift-facts { display: flex; flex-direction: column; gap: 2px; margin-top: 3px; }
-.drift-fact { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; font-size: 13px; }
+.drift-facts { display: flex; flex-direction: column; margin-top: 5px; }
+.drift-fact {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  font-size: 13px; padding: 4px 0;
+  border-top: 1px solid color-mix(in oklab, var(--line, rgba(127, 127, 127, 0.35)) 55%, transparent);
+}
+.drift-fact:first-child { border-top: none; padding-top: 1px; }
 /* La etiqueta nunca se parte en dos líneas; el valor, cuando es
  * largo (lo mayor trae nombre, monto y fecha), se quiebra en su
  * propia columna, alineado a la derecha. */

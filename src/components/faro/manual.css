@@ -102,7 +102,7 @@ html.manual-open { overflow: hidden; }
   border-radius: 999px; -webkit-tap-highlight-color: transparent;
 }
 .mn-back svg { width: 20px; height: 20px; flex: none; }
-.mn-back-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.mn-back-text { min-width: 0; }
 .mn-esc {
   display: none; margin-left: 6px; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line);
   color: var(--muted); font: inherit; font-size: .7rem; font-weight: 600; line-height: 1.5;
@@ -125,7 +125,18 @@ html.manual-open { overflow: hidden; }
 .mn-num { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 600; font-size: .78em; margin-right: 8px; letter-spacing: 0; }
 
 /* Cover */
-.mn-cover { padding: 26px 0 20px; }
+/* LA PORTADA COMO VITRINA DE LA LEY (fallo de Oscar, 2026-12-05): la
+   primera superficie del Manual cumple el envoltorio de forma ejemplar
+   — su título y su línea viven en su bandeja hundida, con la receta de
+   las bandejas de la casa, y nada va suelto sobre el fondo. */
+.mn-cover {
+  margin: 18px 0 20px;
+  padding: 18px 18px 16px;
+  border: 1px solid color-mix(in oklab, var(--line) 80%, transparent);
+  border-radius: 18px;
+  background: color-mix(in oklab, var(--fg) 3%, transparent);
+  box-shadow: inset 0 2px 8px rgb(0 0 0 / .14);
+}
 .mn-kicker { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); font-size: .8rem; font-weight: 650; letter-spacing: .02em; }
 .mn-mark { width: 22px; height: 22px; flex: none; color: var(--accent); }
 .mn-cover-title { margin: 10px 0 6px; font-family: var(--font-serif); font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem); font-weight: 560; letter-spacing: -.02em; line-height: 1.15; }
@@ -149,7 +160,7 @@ html.manual-open { overflow: hidden; }
   min-height: 54px; padding: 6px 0; border: 0; background: none; color: var(--fg); font: inherit; text-align: left; cursor: pointer;
 }
 .mn-ch-num { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
-.mn-ch-name { font-size: 1.02rem; font-weight: 620; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mn-ch-name { font-size: 1.02rem; font-weight: 620; }
 .mn-ch-count { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .mn-ch-chev { width: 18px; height: 18px; color: var(--muted); transition: transform .2s cubic-bezier(.22, 1, .36, 1); }
 .mn-ch.is-open .mn-ch-chev { transform: rotate(180deg); }

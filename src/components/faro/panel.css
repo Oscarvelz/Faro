@@ -1,101 +1,253 @@
-/* El panel lateral y sus fijados — la ley de envoltorio manda: cada aviso
-   su tarjeta hundida, el tinte sutil del acento para el conteo, y ningún
-   rojo de alarma permanente. */
+/* El panel lateral y sus fijados — REDISEÑO (chat de Inspiración,
+ * 2026-12-05, con las fotos de Oscar): la ley de envoltorio manda de
+ * verdad — cada aviso su bandeja hundida con la receta de la casa (la
+ * de la bandeja del Manual: fondo del frente al 3%, borde de la línea
+ * al 80%, sombra interior), las acciones como botones en tinte y no
+ * texto suelto, y la manija chica y arriba: una pestaña, no un letrero
+ * sentado en el medio de la pantalla. */
 .panel-handle {
   position: fixed;
   left: 0;
-  top: 38%;
+  top: 13%;
   z-index: 60;
   display: flex;
   align-items: center;
-  gap: .3rem;
-  padding: .55rem .45rem .55rem .3rem;
+  gap: .28rem;
+  padding: .42rem .38rem .42rem .22rem;
   border: 1px solid var(--border, #d6d3d1);
   border-left: 0;
-  border-radius: 0 .8rem .8rem 0;
+  border-radius: 0 .7rem .7rem 0;
   background: var(--surface, #fff);
   color: var(--muted, #57534e);
-  opacity: .35;
+  opacity: .32;
   cursor: pointer;
+  box-shadow: 1px 1px 6px rgb(0 0 0 / .18);
 }
+.panel-handle svg { width: 15px; height: 15px; }
 .panel-handle.has-count { opacity: 1; color: var(--text, #1c1917); }
 .panel-count {
-  background: color-mix(in srgb, var(--accent, #b45309) 18%, transparent);
+  background: color-mix(in srgb, var(--accent, #b45309) 20%, transparent);
   color: var(--text, #1c1917);
   border-radius: 999px;
-  padding: .05rem .45rem;
-  font-size: .8rem;
-  font-weight: 600;
+  padding: .02rem .4rem;
+  font-size: .76rem;
+  font-weight: 700;
+  line-height: 1.35;
 }
 .panel-veil {
   position: fixed;
   inset: 0;
   z-index: 70;
-  background: rgb(0 0 0 / .35);
+  background: rgb(0 0 0 / .45);
 }
 .panel-sheet {
   position: absolute;
   left: 0;
   top: 0;
   bottom: 0;
-  width: min(360px, 88vw);
-  overflow-y: auto;
+  width: min(368px, 90vw);
+  overflow: hidden;
   background: var(--bg, #faf9f7);
-  padding: 1rem;
+  border-right: 1px solid var(--line, var(--border, #e7e5e4));
+  padding: 1rem .9rem .8rem;
   display: flex;
   flex-direction: column;
-  gap: .8rem;
-  box-shadow: 2px 0 18px rgb(0 0 0 / .18);
+  gap: .7rem;
+  box-shadow: 2px 0 18px rgb(0 0 0 / .22);
 }
+.panel-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+}
+/* La bandeja de oficios: fija al pie de la hoja, siempre con oficio. */
+.panel-foot {
+  border-top: 1px solid color-mix(in oklab, var(--line, var(--border, #e7e5e4)) 80%, transparent);
+  padding-top: .6rem;
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+}
+.panel-foot-row { display: flex; gap: .45rem; }
+.panel-foot-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  padding: .5rem .3rem;
+  border-radius: 10px;
+  border: 1px solid color-mix(in oklab, var(--accent) 35%, transparent);
+  background: color-mix(in oklab, var(--accent) 10%, transparent);
+  color: var(--fg, var(--text));
+  font-size: .78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.panel-foot-btn svg { width: 15px; height: 15px; }
+.panel-foot-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg, #fff); }
+.panel-form {
+  border: 1px solid color-mix(in oklab, var(--line, var(--border, #e7e5e4)) 80%, transparent);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--fg, #1c1917) 3%, transparent);
+  box-shadow: inset 0 2px 8px rgb(0 0 0 / .14);
+  padding: .7rem;
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+}
+.panel-form-lab { display: flex; flex-direction: column; gap: .3rem; font-size: .78rem; font-weight: 600; color: var(--muted, #78716c); flex: 1; }
+.panel-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: .5rem .6rem;
+  border-radius: 10px;
+  border: 1px solid var(--line, var(--border, #e7e5e4));
+  background: var(--surface, #fff);
+  color: var(--fg, var(--text));
+  font-size: .9rem;
+  font-weight: 400;
+}
+.panel-time { width: auto; }
+.panel-chips { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
+.panel-chip {
+  padding: .4rem .6rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--accent) 35%, transparent);
+  background: transparent;
+  color: var(--fg, var(--text));
+  font-size: .78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.panel-chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg, #fff); }
+.panel-form-line { display: flex; gap: .5rem; align-items: end; }
+.panel-save {
+  padding: .55rem .8rem;
+  border-radius: 10px;
+  border: 1px solid color-mix(in oklab, var(--accent) 35%, transparent);
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+  color: var(--fg, var(--text));
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex: 1;
+}
+.panel-save:disabled { opacity: .45; cursor: default; }
+.panel-form-note { margin: 0; font-size: .8rem; color: var(--muted, #78716c); }
 @media (min-width: 1100px) {
-  .panel-sheet { width: 360px; }
+  .panel-sheet { width: 368px; }
 }
-.panel-head { display: flex; align-items: center; justify-content: space-between; }
-.panel-head h2 { margin: 0; font-size: 1.3rem; }
+.panel-head { display: flex; align-items: center; gap: .5rem; }
+.panel-head h2 { margin: 0; font-size: 1.28rem; }
+.panel-count-chip {
+  background: color-mix(in srgb, var(--accent, #b45309) 18%, transparent);
+  border-radius: 999px;
+  padding: .08rem .5rem;
+  font-size: .8rem;
+  font-weight: 700;
+}
+.panel-head .panel-x { margin-left: auto; }
 .panel-x {
-  background: none; border: 0; cursor: pointer; color: inherit;
-  display: grid; place-items: center; padding: .3rem;
+  width: 30px; height: 30px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: none; cursor: pointer; color: inherit;
+  border: 1px solid var(--line, rgba(127, 127, 127, 0.35)); border-radius: 999px;
+  padding: 0;
 }
+.panel-x svg { width: 15px; height: 15px; }
+/* La fila del oído: una bandeja hundida y callada, con su punto de
+ * estado — el acento cuando escucha, apagado cuando no. */
 .panel-ear {
   margin: 0;
-  font-size: .9rem;
+  display: flex; gap: .5rem; align-items: flex-start;
+  font-size: .88rem; line-height: 1.4;
   color: var(--muted, #57534e);
-  background: var(--surface, #fff);
-  border: 1px solid var(--border, #e7e5e4);
-  border-radius: .8rem;
-  padding: .6rem .8rem;
+  background: color-mix(in oklab, var(--fg, #1c1917) 3%, transparent);
+  border: 1px solid color-mix(in oklab, var(--line, #e7e5e4) 80%, transparent);
+  border-radius: 14px;
+  box-shadow: inset 0 2px 8px rgb(0 0 0 / .14);
+  padding: .6rem .75rem;
 }
-.panel-list { display: flex; flex-direction: column; gap: .6rem; }
-.panel-empty { color: var(--muted, #57534e); font-size: .95rem; }
+.panel-ear-dot {
+  flex: none; width: 8px; height: 8px; border-radius: 999px; margin-top: .32rem;
+  background: var(--muted, #57534e); opacity: .55;
+}
+.panel-ear-dot[data-on="true"] { background: var(--accent, #b45309); opacity: 1; }
+.panel-list { display: flex; flex-direction: column; gap: .65rem; }
+.panel-empty { color: var(--muted, #57534e); font-size: .95rem; padding: .4rem .2rem; }
+/* Cada aviso, su bandeja hundida: nombre y cifra en la línea de
+ * arriba (la geometría de las filas de la casa), la fecha callada
+ * debajo, el cuerpo cuando lo hay, y las acciones en botones. */
 .panel-row {
-  display: flex; flex-direction: column; gap: .25rem;
-  background: var(--surface, #fff);
-  border: 1px solid var(--border, #e7e5e4);
-  border-radius: .8rem;
-  padding: .7rem .8rem;
+  display: flex; flex-direction: column; gap: .3rem;
+  background: color-mix(in oklab, var(--fg, #1c1917) 3%, transparent);
+  border: 1px solid color-mix(in oklab, var(--line, #e7e5e4) 80%, transparent);
+  border-radius: 16px;
+  box-shadow: inset 0 2px 8px rgb(0 0 0 / .14);
+  padding: .75rem .85rem .8rem;
 }
-.panel-row-title { font-weight: 600; }
-.panel-row-body { color: var(--muted, #57534e); font-size: .92rem; }
-.panel-row-acts { display: flex; gap: .8rem; margin-top: .3rem; }
+.panel-row-top { display: flex; align-items: baseline; gap: .6rem; }
+.panel-row-name { font-weight: 650; font-size: 1rem; min-width: 0; }
+.panel-row-amt { margin-left: auto; font-size: 1.05rem; white-space: nowrap; }
+.panel-row-when { font-size: .82rem; color: var(--muted, #57534e); }
+.panel-row-body { color: var(--muted, #57534e); font-size: .92rem; line-height: 1.45; }
+.panel-row-acts { display: flex; gap: .5rem; margin-top: .45rem; flex-wrap: wrap; }
 .panel-act {
-  background: none; border: 0; padding: 0; cursor: pointer;
-  color: var(--accent, #b45309); font-size: .88rem;
-  display: inline-flex; align-items: center; gap: .3rem;
+  display: inline-flex; align-items: center; gap: .32rem;
+  padding: .38rem .7rem; cursor: pointer;
+  font-size: .85rem; font-weight: 600;
+  color: var(--accent, #b45309);
+  background: color-mix(in srgb, var(--accent, #b45309) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent, #b45309) 55%, transparent);
+  border-radius: 9px;
 }
+.panel-act svg { width: 14px; height: 14px; }
+.panel-act.is-quiet {
+  color: inherit;
+  background: none;
+  border-color: var(--line, rgba(127, 127, 127, 0.35));
+}
+.panel-act:active { background: color-mix(in srgb, var(--accent, #b45309) 16%, transparent); }
+.panel-act.is-quiet:active { background: color-mix(in oklab, var(--fg, #1c1917) 6%, transparent); }
 .panel-row-note { font-size: .85rem; color: var(--muted, #57534e); }
-.panel-trash { border-top: 1px solid var(--border, #e7e5e4); padding-top: .6rem; display: flex; flex-direction: column; gap: .5rem; }
-.panel-trash h3 { margin: 0; font-size: 1rem; }
-.panel-trash-note { margin: 0; font-size: .85rem; color: var(--muted, #57534e); }
-.panel-row.is-trash { opacity: .75; }
-.pinned-stack { display: flex; flex-direction: column; gap: .45rem; margin-bottom: .6rem; }
+/* La papelera del panel: otra bandeja, más callada que las demás. */
+.panel-trash {
+  background: color-mix(in oklab, var(--fg, #1c1917) 2%, transparent);
+  border: 1px solid color-mix(in oklab, var(--line, #e7e5e4) 70%, transparent);
+  border-radius: 16px;
+  box-shadow: inset 0 2px 8px rgb(0 0 0 / .10);
+  padding: .7rem .85rem .8rem;
+  display: flex; flex-direction: column; gap: .45rem;
+}
+.panel-trash h3 { margin: 0; font-size: .98rem; }
+.panel-trash-note { margin: 0; font-size: .83rem; color: var(--muted, #57534e); }
+.panel-trash-row {
+  display: flex; align-items: center; gap: .6rem;
+  padding-top: .45rem;
+  border-top: 1px solid color-mix(in oklab, var(--line, #e7e5e4) 60%, transparent);
+}
+.panel-trash-row .panel-row-name { font-size: .92rem; font-weight: 550; flex: 1; min-width: 0; }
+.panel-trash-row .panel-act { margin-left: auto; flex: none; }
+/* Los fijados en Central: filas delgadas en su bandeja con el tinte
+ * del acento, el título en una línea y la cifra a la derecha. */
+.pinned-stack { display: flex; flex-direction: column; gap: .5rem; margin-bottom: .65rem; }
 .pinned-row {
   display: flex; align-items: center; gap: .55rem;
-  background: color-mix(in srgb, var(--accent, #b45309) 8%, var(--surface, #fff));
-  border: 1px solid var(--border, #e7e5e4);
-  border-radius: .8rem;
-  padding: .45rem .7rem;
+  background: color-mix(in srgb, var(--accent, #b45309) 8%, color-mix(in oklab, var(--fg, #1c1917) 2%, transparent));
+  border: 1px solid color-mix(in oklab, var(--line, #e7e5e4) 80%, transparent);
+  border-radius: 14px;
+  box-shadow: inset 0 2px 8px rgb(0 0 0 / .10);
+  padding: .5rem .7rem;
   font-size: .92rem;
 }
-.pinned-title { font-weight: 600; }
-.pinned-body { color: var(--muted, #57534e); }
-.pinned-row .panel-x { margin-left: auto; }
+.pinned-row > svg { width: 15px; height: 15px; flex: none; color: var(--accent, #b45309); }
+.pinned-title { font-weight: 600; white-space: nowrap; min-width: 0; }
+.pinned-body { color: var(--muted, #57534e); white-space: nowrap; }
+.pinned-row .panel-x { margin-left: auto; width: 26px; height: 26px; }
+.pinned-row .panel-x svg { width: 13px; height: 13px; }

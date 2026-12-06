@@ -3042,6 +3042,7 @@ export const MANUAL_CHAPTERS: Chapter[] = [
         depth: "tip",
         title: ["En total", "All time"],
         sum: ["Todo lo enviado a esa persona desde el principio.", "Everything sent to that person from the start."],
+        bubble: ["Todo lo enviado, sin corte de fecha. En la cabecera suma a todas las personas; en cada fila, solo a esa persona.", "Everything sent, with no date cut. In the header it adds up everyone; in each row, only that person."],
         what: ["Suma todas sus líneas de [[Remesas]] de todos los meses guardados. Las líneas apagadas no cuentan; si borras a la persona, su total pasa a Sin persona.", "Adds all their [[Remittances]] lines from every saved month. Lines switched off do not count; if you delete the person, their total moves to No person."],
         go: { screen: "variable", anchor: "book-remit|book-people", where: ["Libros → Variables, Remesas", "Books → Variable, Remittances"] },
       },

@@ -26,6 +26,7 @@ const sym = (c: string) => (c === "USD" ? "$" : "C$");
 const fmtAmt = (minor: number, c: string) => `${sym(c)}${(minor / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 const SOURCE_WORD: Record<DraftSource, [string, string]> = {
+  panel: ["Panel", "Panel"],
   photo: ["Foto", "Photo"],
   bank: ["Banco", "Bank"],
   text: ["Texto", "Text"],

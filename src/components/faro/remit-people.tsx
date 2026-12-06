@@ -137,9 +137,11 @@ export function RemitPeople({ monthKey, where }: { monthKey: string; where: "boo
   // 1.3.175: this all-history scan ran unmemoised on every render; the mount of
   // the Variables book paid it again and again. Same inputs, same result.
   const entries = useMemo(() => (sel ? remitHistory(state, sel.id) : []), [state, sel]);
-  const cols: [Col, string, string][] = [
-    ["month", L(lang, "Este mes", "This month"), "rp-mes"],
-    ["year", L(lang, "Este año", "This year"), "rp-ano"],
+  // REDISEÑO (2026-12-05, fallo de Oscar): la ayuda chica vive solo en
+  // «En total» — la de este mes y este año sobra, se entiende sola.
+  const cols: [Col, string, string?][] = [
+    ["month", L(lang, "Este mes", "This month")],
+    ["year", L(lang, "Este año", "This year")],
     ["all", L(lang, "En total", "All time"), "rp-total"],
   ];
   const book = where === "book";
@@ -167,7 +169,7 @@ export function RemitPeople({ monthKey, where }: { monthKey: string; where: "boo
         <div className="pp-hero rp-hero">
           <span className="pp-pic rp-pic" aria-hidden><Send /></span>
           <div className="pp-hero-text">
-            <em>{L(lang, `Enviado en ${year}`, `Sent in ${year}`)}<Hint topic="rp-ano" /></em>
+            <em>{L(lang, `Enviado en ${year}`, `Sent in ${year}`)}</em>
             <strong className="num" data-test="rp-year-total">{money(data.year, display)}</strong>
             <span className="num">{money(data.year, other)}</span>
           </div>
@@ -176,7 +178,8 @@ export function RemitPeople({ monthKey, where }: { monthKey: string; where: "boo
       <div className="rp-split">
         <div className="rp-list" role="list">
           <div className="rp-cols">
-            {cols.map(([k, label, topic]) => <span key={k} className="rp-col">{label}<Hint topic={topic} /></span>)}
+            <span className="rp-col-spacer" aria-hidden />
+            {cols.map(([k, label, topic]) => <span key={k} className="rp-col">{label}{topic ? <Hint topic={topic} /> : null}</span>)}
           </div>
           {rows.map((r) => (
             <button key={r.id || "none"} type="button" role="listitem" className={`rp-row${r.id === selId ? " is-sel" : ""}${r.person ? "" : " is-none"}`} data-test="rp-row" data-id={r.id} aria-pressed={picked === r.id} style={{ ["--pp" as string]: remitHue(r.person) }} onClick={() => setPicked(r.id)}>
@@ -201,7 +204,7 @@ export function RemitPeople({ monthKey, where }: { monthKey: string; where: "boo
             <div className="rp-tiles">
               {cols.map(([k, label, topic]) => (
                 <div key={k} className="rp-tile" data-k={k}>
-                  <em>{label}<Hint topic={topic} /></em>
+                  <em>{label}{topic ? <Hint topic={topic} /> : null}</em>
                   <b className="num" data-test={`rp-d-${k}`}>{money(sel[k], display)}</b>
                   <small className="num">{money(sel[k], other)}</small>
                 </div>

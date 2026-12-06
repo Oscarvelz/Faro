@@ -17,18 +17,23 @@ html:is([data-theme="oscuro"], [data-theme="oled"], [data-theme="naturaleza"], [
 .rp-face.is-sm svg { width: 13px; height: 13px; }
 .rp-face.is-none { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--fg) 18%, transparent); }
 
-/* The list: one name line, then this month · this year · all time under the three column labels. */
+/* The list: UNA sola rejilla para la cabecera y para cada fila
+ * (rediseño 2026-12-05, fallo de Oscar: «los textos no se alinean» y
+ * con más personas no lucía limpio). La persona vive en la primera
+ * columna, en la misma línea que sus montos, y las tres columnas de
+ * dinero son las mismas arriba y abajo: cada monto cae exactamente
+ * bajo su rótulo, haya una persona o haya veinte. */
 .rp-split { display: grid; margin-top: 12px; }
 .rp-list { display: grid; align-content: start; }
-.rp-cols, .rp-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 8px; }
+.rp-cols, .rp-row { display: grid; grid-template-columns: minmax(78px, 1fr) repeat(3, minmax(0, auto)); column-gap: 8px; align-items: center; }
 .rp-cols { padding: 0 2px 6px; }
 .rp-col { display: inline-flex; align-items: center; justify-content: flex-end; gap: 3px; white-space: nowrap; color: var(--muted); font-size: clamp(.58rem, 3cqi, .7rem); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.rp-row { row-gap: 6px; width: 100%; padding: 10px 2px; border: 0; border-top: 1px solid color-mix(in oklab, var(--fg) 9%, transparent); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.rp-who { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; min-width: 0; }
-.rp-who strong { min-width: 0; font-weight: 650; line-height: 1.2; overflow-wrap: anywhere; }
+.rp-row { width: 100%; padding: 10px 2px; border: 0; border-top: 1px solid color-mix(in oklab, var(--fg) 9%, transparent); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rp-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.rp-who strong { min-width: 0; font-weight: 650; line-height: 1.2; overflow-wrap: normal; }
 .rp-row.is-none .rp-who strong { color: var(--muted); font-weight: 600; }
 .rp-cell { display: grid; justify-items: end; min-width: 0; }
-.rp-cell b { font-size: clamp(.62rem, 3.9cqi, .98rem); font-weight: 700; white-space: nowrap; }
+.rp-cell b { font-size: clamp(.6rem, 3.3cqi, .95rem); font-weight: 700; white-space: nowrap; }
 .rp-cell small { font-size: clamp(.56rem, 3.1cqi, .76rem); color: var(--muted); white-space: nowrap; }
 .rp-cell.is-zero b { color: var(--muted); font-weight: 600; }
 .rp-note { margin: 10px 0 0; color: var(--muted); font-size: .86rem; line-height: 1.35; }
