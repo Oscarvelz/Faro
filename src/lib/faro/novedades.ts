@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.645",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "Lo que tu libro no tiene, se dice",
+      en: "What your book doesn't hold gets said",
+    },
+    points: {
+      es: [
+        "Si preguntas por un cambio en algo que tu libro no trae — «¿hay algo raro con la luz?», «¿qué cambió en mi tarjeta?» — el Asesor ya no te contesta con los avisos de otras cosas: nombra el hueco y te dice que, si lo anotas, la vigilancia lo lee como cualquier otra serie.",
+        "El futuro no se promete: «¿va a seguir subiendo el súper?» no recibe el nivel de hoy disfrazado de respuesta. Y dos precisiones honestas: el medio de un pago no vive en ninguna línea y se dice («¿por qué medio pagué la renta?»), y «¿ya pagué?» sin decir qué pide el nombre antes de buscar.",
+      ],
+      en: [
+        "Ask about a change in something your book doesn't hold — “is anything off with the electric bill?”, “what changed on my card?” — and the Advisor no longer answers with flags about other things: it names the gap and tells you that, once recorded, the watch reads it like any other series.",
+        "The future isn't promised: “are groceries going to keep going up?” no longer gets today's level dressed as an answer. And two honest precisions: a payment's means lives in no line and gets said (“what did I pay the rent with?”), and “did I pay?” with no object asks for the name before searching.",
+      ],
+    },
+  },
+  {
     version: "1.3.644",
     date: "2026-12-06",
     level: "menor",

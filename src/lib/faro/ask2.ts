@@ -1971,6 +1971,37 @@ function gustosAnswer(c: Ctx, folded: string, raw: string, parseCtx: ParseCtx): 
 /* YA PAGUÉ — la premisa se juzga contra el libro antes de responder.  */
 /* ------------------------------------------------------------------ */
 function yaPagueAnswer(c: Ctx, folded: string): BankResult {
+  /* OLA 645 (examen sellado, abstenciones): la pregunta por el
+   * MEDIO de pago («¿Por qué medio pagué la renta?», "What did
+   * I pay the rent with?") no pide el estado del pago: pide un
+   * dato que el libro no anota en ninguna línea. La familia
+   * confirmaba el pago y el hueco quedaba sin decir; ahora el
+   * hueco se nombra como falta, con la puerta para anotarlo. */
+  if (/(por que medio|con que medio|por cual medio|con que (pague|lo pague)|medio de pago|what did i pay|what did i use to pay|with what did i|payment method)/.test(folded)) {
+    return {
+      kind: "answer", family: "falta",
+      verdict: L(c.lang, "El medio no lo anota tu libro: de tus pagos las líneas guardan cuánto y cuándo, pero no con qué se pagaron — efectivo, tarjeta o transferencia no vive en ninguna línea. Si anotas el medio en la línea, esta pregunta se contesta con él.", "Your book doesn't record the means: of your payments the lines hold how much and when, but not what they were paid with — cash, card or transfer lives in no line. If you record the means on the line, this question answers with it."),
+      pieces: [], note: null, source: ["asesor.lectura"], lines: 0,
+    };
+  }
+  /* OLA 645 (examen sellado, abstenciones): LA PREGUNTA SIN
+   * OBJETO («¿ya pagué?», "did I pay?") no tiene pago que
+   * buscar: el veredicto del hueco habla de un «lo» que la
+   * pregunta nunca nombró. Sin una sola palabra de objeto tras
+   * quitar la voz del pago y su marco de tiempo, la respuesta
+   * pide el objeto como falta. Con objeto nombrado manda la
+   * doctrina de siempre: el hueco de la familia, dicho. */
+  {
+    const STOP645 = new Set(["ya", "pague", "pago", "pagar", "se", "esta", "estan", "pagada", "pagado", "pagadas", "pagados", "quedo", "quede", "el", "la", "los", "las", "un", "una", "mi", "mis", "de", "del", "en", "este", "esta", "esto", "mes", "que", "por", "con", "al", "lo", "le", "did", "have", "pay", "paid", "yet", "already", "this", "month", "it", "its", "was", "is"]);
+    const rest645 = folded.replace(/[¿?¡!.,;]+/g, " ").split(/\s+/).filter((w) => w.length >= 3 && !STOP645.has(w));
+    if (!rest645.length) {
+      return {
+        kind: "answer", family: "falta",
+        verdict: L(c.lang, "¿De qué me preguntas? Sin el nombre no hay pago que buscar en tu libro: dime qué — la renta, la luz, la tarjeta — y te digo si consta pagado, y cuándo.", "What are you asking about? Without the name there's no payment to look for in your book: tell me what — the rent, the light bill, the card — and I'll tell you whether it stands paid, and when."),
+        pieces: [], note: null, source: ["asesor.lectura"], lines: 0,
+      };
+    }
+  }
   const lines = allLines(c).filter((l) => isOut(l) && l.monthKey === c.key);
   /* REGLA DE 50 DE YA-PAGUÉ (2026-12-03): el objeto de un
    * tercero no casa con mi línea aunque comparta su palabra
@@ -12297,8 +12328,50 @@ function derivaAnswer(c: Ctx, folded: string): BankResult | null {
   // OLA 641: la cesión oye también la «q» del dictado y del
   // chat («hay algo q no puedas hacer?»), que es la misma frase.
   if (/(?:^|\s)(que|q) no (puedas|puedes|podes|pueda|puede|puedo) (hacer|responder|contestar)/.test(folded)) return null;
+  /* OLA 645 (examen sellado, abstenciones): LA PREDICCIÓN NO ES
+   * UNA DERIVA — «¿va a seguir subiendo el súper?» pregunta por
+   * el futuro y la puerta contestaba con el nivel presente, que
+   * suena a promesa. Nadie puede prometer el futuro desde el
+   * libro: la familia cede y la forma calla, como su gemela
+   * inglesa ya callaba. La deriva medida (viene subiendo, se
+   * quedó arriba) no trae la marca del futuro y sigue entera. */
+  if (/(va a seguir|seguira|va a continuar|seguira (subiendo|bajando|creciendo|igual)|will (it|the|they) (keep|continue)|going to (keep|continue)|is it going to)/.test(folded)) return null;
   const ds = derivaSerieAnswer(c, folded);
   if (ds) return ds;
+  /* OLA 645 (examen sellado, abstenciones): EL NOMBRE SIN LIBRO
+   * NO RECIBE LOS AVISOS DE OTRO — la puerta general contestaba
+   * «¿hay algo raro con la luz?» y «¿qué cambió en mi tarjeta?»
+   * con los avisos de las series que sí existen, como si la
+   * pregunta no trajera nombre. Cuando la pregunta nombra una
+   * cosa y esa cosa no vive en el libro — ninguna línea, ningún
+   * ciudadano con ese nombre — la respuesta es el hueco con su
+   * nombre, como falta: no hay meses que leer de eso. El nombre
+   * que sí resuelve sigue a la puerta general de siempre. */
+  {
+    const named645 = /(?:con|en|sobre) (?:la|el|mi|tu|su|los|las) ([a-zñ]{3,})\b/.exec(folded)?.[1]
+      ?? /(?:with|on|about|in) (?:the|my|your) ([a-z]{3,})\b/.exec(folded)?.[1];
+    const changeVoice645 = /(algo (cambio|raro|nuevo)|que cambio|que hay de nuevo|hay (avisos|algo)|avisos|what changed|what change|anything (new|off|unusual|change|changed)|something (off|change|changed)|did anything|que ha cambiado)/.test(folded);
+    if (named645 && changeVoice645 && !/^(libro|book|mes|month|ano|year|gastos|spending|cuenta|account|dinero|money|pagos|payments)$/.test(named645)) {
+      const namesOther645 = otherNamer(c.state, c.lang);
+      /* OLA 645: la resolución se mide sobre las LÍNEAS, no
+       * sobre la estructura — la estructura guarda un cajón
+       * «Electricity» aunque no viva ninguna luz en el libro, y
+       * el cajón vacío no es una serie que vigilar. Un ciudadano
+       * solo resuelve si alguna línea cae bajo su predicado. */
+      const cit645 = citizenByName(c.state, c.names, named645, undefined, namesOther645);
+      const resolves645 = allLines(c).some((l) => {
+        const hay = foldQ(`${l.concept} ${c.names.cat(l.categoryId)} ${c.names.sub(l.subId)} ${namesOther645.cat(l.categoryId)} ${namesOther645.sub(l.subId)}`);
+        return hay.split(/[^a-z0-9]+/).includes(named645);
+      }) || (!!cit645 && allLines(c).some((l) => cit645.fn(l)));
+      if (!resolves645) {
+        return {
+          kind: "answer", family: "falta",
+          verdict: L(c.lang, `De «${named645}» tu libro no trae nada: no hay una serie ni una línea con ese nombre, así que no tengo meses que leer ni cambios que vigilar de eso. Si lo anotas, la vigilancia lo lee como cualquier otra serie.`, `Your book holds nothing under "${named645}": there's no series or line by that name, so I have no months to read and no changes to watch for it. Record it and the watch reads it like any other series.`),
+          pieces: [], note: null, source: ["asesor.lectura"], lines: 0,
+        };
+      }
+    }
+  }
   // ENMIENDA DE CANON (integración de la Ola 33): la canónica inglesa
   // «Did anything change…?» no entraba por la puerta («anything
   // change» no era «anything new/off/unusual» ni «what changed») —
@@ -21376,9 +21449,15 @@ function answerBankQuestionInner(
      * «¿Por qué?» desplegaba — y dos anáforas naturales no
      * entraban en ningún idioma: «¿de dónde sacaste eso?» y
      * «¿cómo lo sabes?» (y sus gemelas inglesas). La puerta
-     * las oye con los mismos tres vetos de siempre. */
+     * las oye con los mismos tres vetos de siempre.
+     * OLA 645 (examen sellado, abstenciones): los tallos de la
+     * puerta ganan su frontera de palabra — sin ella, el «es»
+     * de «¿por qué es…?» casaba DENTRO de «está», y el porqué
+     * del precio del mundo («¿por qué está tan caro el
+     * dólar?») entraba a desplegar una cuenta que no existe:
+     * el porqué del mundo calla, como fijan los PX del banco. */
     if (!chargeShape68 && !capProbe && !moneySource && (/^(y )?(por que|porque|why|and why)$/.test(bare)
-      || /(por que (dices|dijiste|dice|sale|es|seria)|de donde (sale|salio|viene|sacaste)|como (calculaste|lo calculaste|hiciste esa cuenta|se calcula|lo sabes|sabes eso)|why (do you say|did you say|is (it|that))|where does (that|the|this) (number|figure|total|amount) come from|where did you get (that|it)|how do you know( that| it)?|how did you (get|calculate|calculaste|figure|work out))/.test(rawGate)
+      || /(por que (dices|dijiste|dice|sale|es|seria)\b|de donde (sale|salio|viene|sacaste)\b|como (calculaste|lo calculaste|hiciste esa cuenta|se calcula|lo sabes|sabes eso)|why (do you say|did you say|is (it|that))|where does (that|the|this) (number|figure|total|amount) come from|where did you get (that|it)|how do you know( that| it)?|how did you (get|calculate|calculaste|figure|work out))/.test(rawGate)
       // OLA 27: con grafo vivo, un «¿por qué…?» corto y con blanco
       // («¿por qué el ritmo?», «¿por qué $75?») interroga al grafo.
       || (convo?.graph?.length && /(por que|porque|why)/.test(rawGate) && bare.split(/\s+/).length <= 7))) {
