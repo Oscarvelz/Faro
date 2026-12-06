@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.644",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "El reparto se pide como se habla",
+      en: "Splitting, asked the way people talk",
+    },
+    points: {
+      es: [
+        "Si partes algo entre tu gente, dilo en tus palabras: «parte 75 entre Alvin y yo», «de 200: 80 pa mi mamá, 70 pa Alvin y lo demás pa mí», o «son 300, le doy 100 a mi mamá y 100 a Carlos». El Asesor reparte con los nombres y dice la sobra, y si las partes se pasan del total, lo dice en vez de repartir mal.",
+        "Y lo de siempre sigue firme: repartir entre gente que tu libro no conoce con montos nombrados no se hace, y «mándale ya los 40 a mi mamá» propone el envío sin enviar nada solo.",
+      ],
+      en: [
+        "Split something among your people in your own words: “split 75 between Alvin and me”, “out of 200: 80 for my mom, 70 for Alvin and the rest for me”, or “it's 300, I'm giving 100 to my mom and 100 to Carlos”. The Advisor splits it by name and states what's left, and if the shares add up past the total, it says so instead of splitting it wrong.",
+        "And the standing rules hold: named amounts are not split among people your book doesn't know, and “send the 40 to my mom right now” proposes the send without sending anything on its own.",
+      ],
+    },
+  },
+  {
     version: "1.3.643",
     date: "2026-12-06",
     level: "menor",

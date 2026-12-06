@@ -6620,7 +6620,15 @@ export function amountsIn(raw: string, def: Currency = "USD"): FoundAmount[] {
     // concepto — el reparto inglés nombra sus partes con «40 for mom»
     // y sin la etiqueta la parte quedaba anónima y el reparto moría.
     // La etiqueta solo la consume repartoAnswer (su Forma 1).
-    const concept = (rest.match(/^\s*(?:en|de|para|por|a|for)\s+([a-záéíóúñ ]{2,24}?)(?=[,.]|\s+y\s|\s*\d|\?|$)/i)?.[1] ?? "").trim();
+    /* OLA 644 (examen sellado, reparto): la calle nombra las
+     * partes con «pa» («80 pa mi mama») y el inglés con «to»
+     * («60 to Carlos») — sin esas dos preposiciones la etiqueta
+     * salía vacía y la Forma 1 moría con las partes anónimas,
+     * aunque el total y las cifras vinieran enteros. Y la
+     * etiqueta inglesa cierra también en su «and»: sin él, la
+     * captura se comía la lista entera («carlos and the rest
+     * for me») y la parte quedaba muda igual. */
+    const concept = (rest.match(/^\s*(?:en|de|para|por|a|for|to|pa)\s+([a-záéíóúñ ]{2,24}?)(?=[,.]|\s+y\s|\s+and\s|\s*\d|\?|$)/i)?.[1] ?? "").trim();
     // OLA 26 (U3): el rótulo también vive ATRÁS — «mamá me dio 150»:
     // el lector solo buscaba hacia adelante y la pieza salía «Monto
     // 3». Atrás solo se acepta una PERSONA en palabras llanas (la
@@ -6860,7 +6868,14 @@ function calculadoraAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
   const divMatch = folded.match(/(divid|repart|split|divide)/) || folded.match(/(?:entre|into)\s+(?:\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|two|three|four|five|six|seven|eight|nine|ten|twelve)\s+(personas|people)\b/);
   if (divMatch && amounts.length >= 1) {
     const nWord = folded.match(/(?:en|entre|into|among)\s+(\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|two|three|four|five|six|seven|eight|nine|ten|twelve)\b/);
-    const n = nWord ? (Number(nWord[1]) || WORD_NUM[nWord[1]]) : undefined;
+    /* OLA 644 (examen sellado, vecina calculadora): el inglés
+     * parte «divide 90 by 4» — el divisor viene tras «by», no
+     * tras en/entre/into, y el brazo moría con el número en la
+     * mano. El «by» solo vale con el verbo de partir a la
+     * vista, que es el mismo divMatch que abrió el brazo. */
+    const byWord = /(divid|repart|split|divide)/.test(folded) ? folded.match(/\bby\s+(\d+|two|three|four|five|six|seven|eight|nine|ten|twelve)\b/) : null;
+    const nPick = nWord ?? byWord;
+    const n = nPick ? (Number(nPick[1]) || WORD_NUM[nPick[1]]) : undefined;
     if (n && n >= 2) {
       const total = disp(amounts[0]);
       const each = Math.floor(total / n);
@@ -9663,6 +9678,16 @@ function repartoAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
   // ¿cuánto es el total?») son un reparto aunque la pregunta no traiga
   // el verbo repartir; y la lista puede venir tras «éramos».
   const hasVerb = /(repart|divid|distribu|parti|parte|partes|desglos|corresponde|recibe|reciben|queda|quedan|toca|tocan|pone|ponen|la cuenta|pagamos entre|split|eramos|somos|fuimos|a cuanto|por cabeza|x cabeza|salimos|quedamos)/.test(folded);
+  /* OLA 644 (examen sellado): la intención de envío con
+   * destinos nombrados («Envío 60 a mamá y 40 a Carlos») es
+   * de acciones — sus montos se suman en una sola propuesta,
+   * fijado por su banco — y la Forma 1 la leía como reparto
+   * desde que la firma de las etiquetas abre la puerta del
+   * bloque. El verbo de envío manda cuando abre la frase,
+   * antes de la primera cifra: el reparto cede entero y
+   * acciones juzga en su asiento. */
+  const firstDigit644 = folded.search(/\d/);
+  if (/(envio|envia|enviar|mando|manda|mandar|remito|remite|remitir|sending|send)\b/.test(firstDigit644 < 0 ? folded : folded.slice(0, firstDigit644))) return null;
   const amounts = amountsIn(raw, c.display);
   if (!amounts.length) return null;
   const disp = (a: FoundAmount) => convertMinor(a.minor, a.currency, c.display, c.rateE4);
@@ -9690,7 +9715,17 @@ function repartoAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
   if (shares.length >= 2) {
     const sum = shares.reduce((s, x) => s + x.minor, 0);
     if (total !== null && sum > total) return { kind: "answer", family: "reparto", verdict: L(c.lang, `Esos repartos suman ${c.money(sum)} y el total que trajiste es ${c.money(total)}: se pasan por ${c.money(sum - total)}. Revísalos y te lo reparto bien.`, `Those shares add to ${c.money(sum)} and the total you brought is ${c.money(total)}: they're ${c.money(sum - total)} over. Check them and I'll split it properly.`), pieces: shares.map((s) => ({ label: s.name, minor: s.minor })), note: null, source: ["cobros.mideben", "cobros.debo"], lines: 0 };
-    const rest = total !== null ? total - sum : 0;
+    let rest = total !== null ? total - sum : 0;
+    /* OLA 644 (examen sellado): la sobra también se nombra
+     * cuando la pregunta la reparte — «lo demás pa mí», «the
+     * rest for me» — y la Forma 1 la dejaba «sin repartir»
+     * contra la palabra del usuario: la sobra con dueño dicho
+     * entra como su parte, y solo la sobra sin dueño queda
+     * sin repartir. */
+    if (rest > 0 && /(lo demas|el resto|la sobra|what'?s left|the rest)\b[^?]{0,20}(pa|para|for)\s+(mi|me|yo)\b/.test(folded)) {
+      shares.push({ name: L(c.lang, "Tú", "You"), minor: rest });
+      rest = 0;
+    }
     return {
       kind: "answer", family: "reparto",
       verdict: L(c.lang, total !== null ? `Repartido de los ${c.money(total)}: ${shares.map((s) => `${s.name} ${c.money(s.minor)}`).join(" · ")}.${rest > 0 ? ` Y quedan ${c.money(rest)} sin repartir.` : ""}` : `El total es ${c.money(sum)}: ${shares.map((s) => `${s.name} ${c.money(s.minor)}`).join(" · ")}.`, total !== null ? `Split of the ${c.money(total)}: ${shares.map((s) => `${s.name} ${c.money(s.minor)}`).join(" · ")}.${rest > 0 ? ` And ${c.money(rest)} is left unassigned.` : ""}` : `The total is ${c.money(sum)}: ${shares.map((s) => `${s.name} ${c.money(s.minor)}`).join(" · ")}.`),
@@ -11056,6 +11091,17 @@ function metaStrongShape(c: Ctx, folded: string, raw: string): boolean {
 }
 
 function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
+  /* OLA 644 (examen sellado, reparto): la lista de partes
+   * nombradas con su total («de 200: 80 pa mi mama, 70 pa
+   * Alvin y lo demás pa mí») es la firma del reparto, y su
+   * forma inglesa con la sobra («…and what's left for me»)
+   * se leía aquí como la brecha de una meta del total. La
+   * firma es de cifras, no de palabras: tres montos o más
+   * con dos etiquetas leídas — ninguna pregunta de meta
+   * trae las partes nombradas de un reparto. La cesión vive
+   * en la familia, así que sus dos asientos ceden igual. */
+  const amountsMeta644 = amountsIn(raw, c.display);
+  if (amountsMeta644.length >= 3 && amountsMeta644.filter((a) => a.label).length >= 2) return null;
   /* REGLA DE 50 DE META (2026-12-03): el cuándo también se
    * pregunta «¿en cuántos meses junto…?» / «in how many months
    * do I save up…?» — la misma boca del ritmo medido con la
@@ -12305,6 +12351,10 @@ function derivaAnswer(c: Ctx, folded: string): BankResult | null {
  * reparto sobre el libro: «me toca» solo cuenta con compañía de
  * grupo (éramos, entre, repartir), porque «¿cuánto me toca del
  * aguinaldo?» no es un reparto.
+ * OLA 644 (examen sellado, vecina falta): la compañía de grupo
+ * también se dice «pagamos juntos» y «a medias» — «¿cuánto me
+ * toca a mí del súper que pagamos juntos?» callaba porque su
+ * compañía no estaba en la lista, y la forma es la misma.
  * 1.3.489: LA MARCA EXISTE (Line.split, construida en el editor de
  * la línea). Cuando el ámbito trae líneas marcadas, la puerta
  * responde con las partes por la rama markedAnswer; la forma de
@@ -12324,7 +12374,7 @@ function splitPersonName(state: LedgerState, id: string): string | null {
 
 function repartoLibroAnswer(c: Ctx, folded: string): BankResult | null {
   const splitVoice = /(cuanto puso cada (uno|quien)|cada (uno|quien) puso|cuanto (salio|toco) a cada (uno|quien)|gastos? compartidos?|pague (yo )?por todos|pagamos entre todos|how much did each|each of us (put|paid)|shared expenses|my share of)/.test(folded);
-  const meToca = /(cuanto me toca)/.test(folded) && /(eramos|somos|fuimos|entre|repart)/.test(folded);
+  const meToca = /(cuanto me toca)/.test(folded) && /(eramos|somos|fuimos|entre|repart|pagamos|juntos|a medias|between us)/.test(folded);
   if (!splitVoice && !meToca) return null;
   let citizen: { display: string; folded: string; fn: (l: Line) => boolean } | null = null;
   for (const w of folded.split(/[^a-z0-9]+/).filter((x) => x.length >= 4)) {
@@ -17332,7 +17382,13 @@ function accionesAnswer(c: Ctx, folded: string, raw: string): BankResult | null 
   /* REGLA DE 50 DE ACCIONES (2026-12-03): la puerta oye el texto
    * REPARADO — repairGateTypos vuelve «mandar» en «manda», y la
    * puerta que solo oía «mandar/mando» dejaba morir «quiero
-   * mandar 300 a mamá» y el imperativo «Manda 30…» enteros. */
+   * mandar 300 a mamá» y el imperativo «Manda 30…» enteros.
+   * OLA 644 (examen sellado, vecina acciones): el imperativo
+   * con su pronombre pegado («mándale ya los 40 a mi mamá»)
+   * moría igual — la reparación vuelve «mándale» en «mandar»,
+   * y el brazo del inicio no oía ni el infinitivo reparado ni
+   * el imperativo con su enclítico (le/les/me/nos); los dos
+   * entran en el brazo, que sigue anclado al inicio. */
   if (!/(enviar|envio|mandar|manda|mando|remesa|send|remit)/.test(folded)) return null;
   /* REGLA DE 50 DE ACCIONES (2026-12-03): el objeto nombrado
    * manda — enviar un PAQUETE, un MENSAJE, un correo o un
@@ -17349,7 +17405,7 @@ function accionesAnswer(c: Ctx, folded: string, raw: string): BankResult | null 
   // al inicio («Envío 50 a mamá…»). Una pregunta interrogativa pura
   // (cuánto/cuándo/quién/cuál/how/when/who al inicio) jamás dispara.
   const intent = /(quiero|voy a|pienso|necesito|tengo que|quisiera|hay que|i want|i need|i'?m going|im going|i'?d like|i have to|i'?m thinking|i'?m planning|i plan|i intend)/.test(folded)
-    || /^(envio|envia|mando|manda|remite|send|i send|i'?m sending|im sending)\b/.test(folded.trim());
+    || /^(envio|enviar|envia(?:le|les|me|nos)?|mando|mandar|manda(?:le|les|me|nos)?|remite(?:le|les|me)?|send|i send|i'?m sending|im sending)\b/.test(folded.trim());
   if (!intent) return null;
   const people = c.state.remitPeople ?? [];
   // OLA 17: el alias de PERSONA aprendido manda sobre el escaneo de
@@ -22239,7 +22295,15 @@ function answerSingle(
   // «need to save» (meta) y «split» (reparto). Cada familia se
   // sigue juzgando a sí misma ahí dentro: la puerta ancha no roba,
   // porque quien no es de la casa devuelve null y la cascada sigue.
-  if (/\bsi\b|what if|if i|divid|repart|parti|parten|partes|la parte de|recibe|reciben|cada quien|a cuanto salimos|a cuanto quedamos|cuanto salimos|cuanto quedamos|cuanto pone cada|cuanto x cabeza|cuanto por cabeza|sumame|sumamelo|suma lo que|pusimos|dieron|pusieron|por ciento|porcentaje|percent|%|cuanto es|cuanto son|cuanto seria|convert|conviert|how much is|how many months|runway|what day|what date|split|need to save|cuantos dias|en cuantos|que dia|que fecha|a la semana|al mes|dejo|dejara|colchon|respaldo|cuantos meses|cuanto.*ahorrar|tardaria|juntar|a como esta|a cuanto esta|tipo de cambio|cual es la tasa|when is|when do|when does|what day|how many days|me entraron|me depositaron|eramos|la cuenta fue|cuanto.{0,12}toca|aguanto|sin ingresos|sin trabajo|pierdo mi|me despiden|how long|without income|lose my job|no me entra|no entra|me bajan|bajan el sueldo|salary (is )?(drops|drop|cut|reduced|lowered)|pay cut|doesn|come in|no vendo|vendo|how much|how many|\bplus\b|\+|\bmas\b|\btengo\b[^?]{0,50}\b(gasto|gastaria|gastara|gastare|compr|pago|pague|spend|spent)\b|\btuviera\b|\btuviese\b|\b\d+\s+(por|x|entre|menos|times|minus)\s+\d+\b|\b(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(por|entre|times|minus)\s+(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|what is|what's|what s\b|\b(half|double|triple|third|quarter|quarters)\s+of\b|divided by|square root|raiz cuadrada|cuadrado|squared|promedio de|average of|\d\s*[-×÷*/]\s*\d|hubiera|hubiese|habria|would|without|hadn|sin (el|la|los|las|mi) |sin gastar|dejar de gastar|dejando de gastar/.test(folded)) {
+  // OLA 644 (examen sellado, reparto): la puerta dejaba fuera dos
+  // firmas del reparto entero — el «parte» del presente al inicio
+  // («parte 75 entre Alvin y yo»: la lista traía «parten»,
+  // «partes» y «la parte de», pero no el verbo desnudo) y la
+  // lista de partes nombradas sin verbo («de 200: 80 pa mi
+  // mama…», «son 300, le doy 100 a…»), cuya firma no es una
+  // palabra sino dos montos con su etiqueta leída. Las dos
+  // entran; el juicio sigue siendo de cada familia de dentro.
+  if (/(?:^|[¿¡]\s*)(?:parte|parto|partan|parta)\b|\bsi\b|what if|if i|divid|repart|parti|parten|partes|la parte de|recibe|reciben|cada quien|a cuanto salimos|a cuanto quedamos|cuanto salimos|cuanto quedamos|cuanto pone cada|cuanto x cabeza|cuanto por cabeza|sumame|sumamelo|suma lo que|pusimos|dieron|pusieron|por ciento|porcentaje|percent|%|cuanto es|cuanto son|cuanto seria|convert|conviert|how much is|how many months|runway|what day|what date|split|need to save|cuantos dias|en cuantos|que dia|que fecha|a la semana|al mes|dejo|dejara|colchon|respaldo|cuantos meses|cuanto.*ahorrar|tardaria|juntar|a como esta|a cuanto esta|tipo de cambio|cual es la tasa|when is|when do|when does|what day|how many days|me entraron|me depositaron|eramos|la cuenta fue|cuanto.{0,12}toca|aguanto|sin ingresos|sin trabajo|pierdo mi|me despiden|how long|without income|lose my job|no me entra|no entra|me bajan|bajan el sueldo|salary (is )?(drops|drop|cut|reduced|lowered)|pay cut|doesn|come in|no vendo|vendo|how much|how many|\bplus\b|\+|\bmas\b|\btengo\b[^?]{0,50}\b(gasto|gastaria|gastara|gastare|compr|pago|pague|spend|spent)\b|\btuviera\b|\btuviese\b|\b\d+\s+(por|x|entre|menos|times|minus)\s+\d+\b|\b(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(por|entre|times|minus)\s+(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|what is|what's|what s\b|\b(half|double|triple|third|quarter|quarters)\s+of\b|divided by|square root|raiz cuadrada|cuadrado|squared|promedio de|average of|\d\s*[-×÷*/]\s*\d|hubiera|hubiese|habria|would|without|hadn|sin (el|la|los|las|mi) |sin gastar|dejar de gastar|dejando de gastar/.test(folded) || amountsIn(raw, c.display).filter((a) => a.label).length >= 2) {
     const h = hipoteticoAnswer(c, folded, rawR, pin?.accountId);
     if (h) return h;
     // OLA 43: la sensibilidad del INGRESO — el hipotético solo
