@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.634",
+    date: "2026-12-05",
+    level: "menor",
+    title: {
+      es: "El Asesor reconoce más formas de preguntar qué es un cargo",
+      en: "The Advisor recognizes more ways to ask what a charge is",
+    },
+    points: {
+      es: [
+        "Preguntar por el monto ya alcanza: «¿y el de 450 qué es?», «oye, ¿lo de 25?», «me salió un cobro de 80, ¿qué es?» y sus formas en inglés ya reciben nombre y apellido del cargo, y cuando dos cargos comparten el monto el Asesor nombra a los dos en vez de elegir por ti.",
+      ],
+      en: [
+        "Asking by the amount is now enough: \"and the 450 one, what is it?\", \"hey, and the 25 one?\", \"I got an 80 charge, what is it?\" and their Spanish forms now get the charge's full identification, and when two charges share an amount the Advisor names both instead of picking for you.",
+      ],
+    },
+  },
+  {
     version: "1.3.633",
     date: "2026-12-05",
     level: "menor",

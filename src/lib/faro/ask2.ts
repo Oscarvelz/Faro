@@ -12685,11 +12685,65 @@ function identidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * nombre alguno — el promedio juzga su figura en su
    * asiento. */
   if (/(promedio|average)/.test(folded) && /(gasto|gast|spend|spending)/.test(folded)) return null;
+  /* OLA 634, el ajuste tras la red: tres formas que las puertas
+   * nuevas convertían de silencio en respuesta equivocada, y una
+   * respuesta equivocada es peor que ninguna. (1) La parte de un
+   * gasto compartido («what's my share of the groceries…», «¿qué
+   * es mi parte del súper?») pide una cifra de reparto, no una
+   * identidad: veto en la cabeza. (2) «what is in the emergency
+   * set-aside» pregunta cuánto hay DENTRO de un bolsillo — es el
+   * stock de ahorros, no un nombre: el «what is in» no entra por
+   * la vía desnuda. (3) El cargo con su día («hay un cobro de 250
+   * del 10, ¿qué es?») es la instancia de cargo, no el concepto:
+   * el ancla de fecha veta la puerta del monto. */
+  if (/(mi parte|my share|share of|portion of|la parte de)/.test(folded)) return null;
   // Dos formas: con determinante («¿qué es este cargo?») y desnuda
   // («¿qué es Internet?») — la desnuda solo entra si un ciudadano
   // del libro resuelve en la pregunta; un «¿qué es…?» sin ciudadano
   // no es de esta familia (la caza de la ola 35).
-  const detForm = /(que es (este|ese|esta|esto|un|una)|what is (this|that)|what is (a|an) [^?]{0,30}(charge|expense|payment|fee))/.test(folded);
+  /* OLA 634 — LA FORMA REAL DE IDENTIFICAR (clase mayor del examen
+   * sellado, medida con variantes nuevas de la forma, no con las
+   * frases del examen): la gente identifica por el MONTO y con
+   * deícticos, y el inglés pregunta con «what's», que el plegado no
+   * expande. Tres puertas nuevas, todas de esta familia:
+   * (1) f2: «what's» leído como «what is» solo para las puertas de
+   *     aquí — «what's this Librería…» y «what's the internet
+   *     thing?» entran por el nombre como su forma llena.
+   * (2) amtForm: hay un monto Y la pregunta lo cuelga de un «qué
+   *     es» — al frente («¿qué es el cargo de 250?», «what is the
+   *     250 one?»), en la cola tras el relato («me salió un cobro
+   *     de 80 dólares, ¿qué es?», «that charge for 80, what is
+   *     it?», «y ese de 50 q es») o en el deíctico corto («oye y
+   *     lo de 25?», «¿y el de 450?»). Sin monto no hay puerta: las
+   *     abstenciones de la casa («¿qué es el interés?», «¿qué es
+   *     la felicidad?») quedan fuera como hoy.
+   * (3) Veto aritmético: «¿qué es 2 + 2?» trae dígitos y no es un
+   *     cargo — la calculadora no se roba. */
+  const f2 = folded.replace(/\bwhat's\b/g, "what is");
+  const detForm = /(que es (este|ese|esta|esto|un|una)|what is (this|that)|what is (a|an) [^?]{0,30}(charge|expense|payment|fee))/.test(f2);
+  const amtsGate = amountsIn(raw, c.display);
+  const tailQueEs = /(que es|q es|what is it)[?¿!.\s]*$/.test(f2);
+  const deicticAmt = /^(?:oye[ ,]?)?[¿\s]*(?:y\s*)?(?:el|lo|ese|esa|este|esta) de \d/.test(f2) || /^(?:hey[ ,]*)?(?:and )?(?:the|that) \d+ (?:one|charge)\b/.test(f2);
+  const shortQ = f2.replace(/[¿?¡!]/g, "").trim().split(/\s+/).length <= 7;
+  /* El ancla del frente sola robaba: «what is due in the next 30
+   * days?» (agenda), «what is 20 percent?» y «what is the interest
+   * on 1000 dollars?» (calculadora/tasa), «what is the 50 30 20
+   * rule?» (regla) y «what's the viability of a $100 spend?»
+   * (factibilidad) entraban por traer un número. El frente exige
+   * ahora el marco del cargo: el sustantivo del cargo, el signo o
+   * la palabra de dinero, o el deíctico del monto; y el interés,
+   * el porcentaje y la viabilidad vetan siempre — nunca son una
+   * identidad. */
+  const chargeFrame = /(cargo|cobro|gasto|charge|expense|payment|fee)/.test(f2)
+    || /(\$|dolar|dolares|dollar|dollars|pesos|cordobas)/.test(f2)
+    || /\b(?:the|that) \d+ (?:one|charge)\b/.test(f2)
+    || /(?:el|lo|ese|esa|este|esta) de \d/.test(f2);
+  const amtForm = amtsGate.length > 0
+    && !/(\+|\bplus\b|\bmas\b|\bmenos\b|\bminus\b|\btimes\b|\bdivided\b|\bentre\b)/.test(f2)
+    && !/(cuanto|cuanta|how much|how many)/.test(f2)
+    && !/(interes|interest|percent|por ciento|porciento|%|viabilidad|viability|factibilidad|feasibility)/.test(f2)
+    && !/(del \d{1,2}\b|from the \d{1,2}(st|nd|rd|th)?\b)/.test(f2)
+    && ((/^[¿¡\s]*(que es|what is)\b/.test(f2) && chargeFrame) || tailQueEs || (deicticAmt && shortQ));
   let named: { display: string; folded: string; fn: (l: Line) => boolean } | null = null;
   if (!detForm) {
     // ENMIENDA DE CANON (integración de la Ola 35): el dato que vive
@@ -12698,12 +12752,20 @@ function identidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
     // la identidad se tragaba la canónica inglesa de FALTA (el
     // barrido F2 de canon lo cazó; la copia no barría esa canónica).
     if (/(patrimonio|valor neto|net worth|puntaje|credit score|score de credito)/.test(folded)) return null;
-    if (!/^[¿¡\s]*(que es|what is)\b/.test(folded)) return null;
-    for (const w of folded.split(/[^a-z0-9]+/).filter((x) => x.length >= 4)) {
-      named = citizenByName(c.state, c.names, w, undefined, otherNamer(c.state, c.lang));
-      if (named) break;
+    if (!amtForm) {
+      if (/^[\s]*what is in\b/.test(f2)) return null;
+      /* La totalidad del ciudadano («What's all my savings
+       * added up today?») es la suma de ahorros/total, no su
+       * identidad: la cerca de pares la cazó viniendo de
+       * silencio a mal por el ancla expandida. */
+      if (/(added up|all my|sum of|total de|todo mi|todos mis)/.test(f2)) return null;
+      if (!/^[¿¡\s]*(que es|what is)\b/.test(f2)) return null;
+      for (const w of folded.split(/[^a-z0-9]+/).filter((x) => x.length >= 4)) {
+        named = citizenByName(c.state, c.names, w, undefined, otherNamer(c.state, c.lang));
+        if (named) break;
+      }
+      if (!named) return null;
     }
-    if (!named) return null;
   }
   type Hit = { l: Line; mk: string };
   const all: Hit[] = [];
