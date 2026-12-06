@@ -12420,6 +12420,17 @@ function allenAnswer(c: Ctx, folded: string): BankResult | null {
  * cuyo mes en curso va en cero y que solía empezar antes de hoy).
  * La ausencia se dice DEL LIBRO, no del mundo: si fue a
  * propósito, no falta nada — y la respuesta lo admite. */
+/* OLA 636 · LOS ALIAS CERRADOS DEL CONCEPTO A MANO: pares de
+ * vocabulario escritos (la palabra de la calle y la palabra del
+ * libro), usados por las comprobaciones nombradas de ausencia y
+ * de series. No es parecido difuso: un par entra o no entra, y
+ * la lista entera es esta. */
+const CONCEPT_ALIASES_636: Array<[string, string]> = [
+  ["gym", "gimnasio"],
+  ["remittance", "remesa"],
+  ["gas", "gasolina"],
+];
+
 function ausenciaAnswer(c: Ctx, folded: string): BankResult | null {
   // ENMIENDA DE CANON (integración de la Ola 35): la canónica inglesa
   // «What hasn't shown up?» no entraba por la puerta («what haven»
@@ -12429,9 +12440,96 @@ function ausenciaAnswer(c: Ctx, folded: string): BankResult | null {
    * missing» y «what is missing», pero no la forma con el sujeto
    * en medio — «what am I missing?» — que callaba entera donde
    * «¿qué me falta?» firmaba. La forma entra tal cual. */
-  if (!/(que (me )?falta|que no (he|ha) |que no aparece|que gasto no|falta por (pagar|anotar)|what('s| is) missing|what am i missing|what (haven|hasn)|anything missing|shown up)/.test(folded)) return null;
-  const parts: string[] = [];
+  /* OLA 636 · LAS FORMAS REALES DE LA AUSENCIA (clase del examen
+   * sellado, medida con variantes nuevas): la puerta oía la
+   * forma de constructor y la gente pregunta de otro modo — por
+   * el olvido de anotar («¿se me olvidó anotar algo?», "did I
+   * forget to log something?"), por la falta desnuda («¿falta
+   * algo por ahí?»), por lo que no se ve («la gasolina, no la
+   * veo», "I don't see it"), por lo que siempre sale y no
+   * aparece («¿qué hay que siempre sale y no aparece?», "what
+   * usually shows up that isn't there?"), por la comprobación
+   * en negativo («¿la remesa no falta?», "rent isn't missing,
+   * is it?") y por la normalidad de lo nombrado («¿todo normal
+   * con la renta?», "is rent all normal?"). La puerta crece con
+   * esas voces; el juicio sigue siendo el mismo de siempre: el
+   * ritmo del propio libro. La comprobación nombrada gana
+   * además su propio brazo dentro: lo nombrado se contesta
+   * primero por su nombre — presente y normal, o ausente con
+   * su ritmo — y la lista general sigue detrás. */
+  const gate636 = /(se me olvido (anotar|apuntar|registrar)|olvide (anotar|apuntar|registrar)|se me paso (anotar|apuntar)|falta (algo|algun|alguna|alguno)|\bno (la|lo|las|los) veo|\bno aparece|\bno falta\b|\btodo normal|\btodo en orden|forgot to (log|record|enter)|forget to (log|record|enter)|miss (logging|recording)|don'?t see|not showing|isn'?t there|doesn'?t (show|how)|isn'?t missing|all normal|everything normal|shows up)/.test(folded);
+  if (!gate636 && !/(que (me )?falta|que no (he|ha) |que no aparece|que gasto no|falta por (pagar|anotar)|what('s| is) missing|what am i missing|what (haven|hasn)|anything missing|shown up)/.test(folded)) return null;
+  /* EL NOMBRADO (ola 636): cuando la pregunta trae un nombre del
+   * libro («¿la renta no falta?», «la gasolina, no la veo»,
+   * "is rent all normal?"), lo nombrado se contesta primero y
+   * por su nombre — presente y normal con su último apunte, o
+   * ausente con su propio ritmo: si su día típico aún no llega,
+   * todavía no falta, y se dice, que es la respuesta que el
+   * ritmo del libro manda. La lista general sigue detrás, sin
+   * repetir al nombrado. */
   const pieces: BankPiece[] = [];
+  let namedPart: string | null = null;
+  let namedFold = "";
+  let namedMissing636 = false;
+  {
+    type Cit = { display: string; folded: string; fn: (l: Line) => boolean };
+    const mineOf = (fn: (l: Line) => boolean): Line[] => {
+      const out: Line[] = [];
+      for (const mk of Object.keys(c.state.months)) for (const l of c.state.months[mk]?.lines ?? []) if (l.active && isOut(l) && fn(l)) out.push(l);
+      return out;
+    };
+    /* Los candidatos se juntan todos — el directo y el del alias
+     * — y manda el que TIENE apuntes: «gas» casa con un ciudadano
+     * de la estructura sin líneas, mientras el concepto
+     * «Gasolina» del alias trae la historia entera; declarar
+     * «sin apuntes» desde el ciudadano vacío sería falso. */
+    const candidates: Array<{ citizen: Cit; mine: Line[] }> = [];
+    for (const w of folded.split(/[^a-z0-9]+/).filter((x) => x.length >= 3)) {
+      if (/^(falta|faltan|algo|este|esta|mes|month|missing|normal|todo|libro|book|este mes)$/.test(w)) continue;
+      const direct = citizenByName(c.state, c.names, w, undefined, otherNamer(c.state, c.lang)) as Cit | null;
+      if (direct) candidates.push({ citizen: direct, mine: mineOf(direct.fn) });
+      /* OLA 636 · EL ALIAS DE LA CALLE: el concepto a mano del
+       * libro trae un solo idioma («Gimnasio», «Remesa»,
+       * «Gasolina») y la persona lo nombra con su palabra de
+       * siempre («gym», "remittance", "gas"). La ley de la 595
+       * prohíbe el parecido difuso, no el vocabulario: tres
+       * alias cerrados, escritos, y ningún otro. */
+      const alias = CONCEPT_ALIASES_636.find(([a, b]) => a === w || b === w);
+      if (alias) {
+        const via = citizenByName(c.state, c.names, alias[0] === w ? alias[1] : alias[0], undefined, otherNamer(c.state, c.lang)) as Cit | null;
+        if (via && via !== direct) candidates.push({ citizen: via, mine: mineOf(via.fn) });
+      }
+    }
+    const picked = candidates.find((x) => x.mine.some((l) => l.monthKey === c.key))
+      ?? candidates.find((x) => x.mine.length > 0)
+      ?? candidates[0];
+    const citizen = picked?.citizen ?? null;
+    if (citizen) {
+      namedFold = citizen.folded;
+      const mine = picked.mine;
+      const cur = mine.filter((l) => l.monthKey === c.key).sort((a, b) => lineDate(a).localeCompare(lineDate(b)));
+      if (cur.length) {
+        const last = cur[cur.length - 1];
+        namedPart = L(c.lang, `De «${citizen.display}» todo normal este mes: su apunte más reciente es del ${fmtFecha(c, lineDate(last))} por ${c.money(view(c, last))}.`, `"${citizen.display}" is all normal this month: its most recent entry is from ${fmtFecha(c, lineDate(last))} for ${c.money(view(c, last))}.`);
+        pieces.push({ label: citizen.display, minor: view(c, last) });
+      } else if (mine.length) {
+        const byMonth = new Map<string, string>();
+        for (const l of mine) { const d = lineDate(l); const prev = byMonth.get(l.monthKey); if (!prev || d < prev) byMonth.set(l.monthKey, d); }
+        const firsts = [...byMonth.values()].map((d) => Number(d.slice(8, 10))).sort((a, b) => a - b);
+        const med = firsts[Math.floor(firsts.length / 2)];
+        const lastEverLine = mine.slice().sort((a, b) => lineDate(a).localeCompare(lineDate(b))).pop() as Line;
+        const lastEver = lineDate(lastEverLine);
+        namedPart = med >= Number(c.today.slice(8, 10))
+          ? L(c.lang, `De «${citizen.display}» aún no aparece nada, pero su ritmo es empezar hacia el día ${med}: todavía no falta — su último apunte fue el ${fmtFecha(c, lastEver)} por ${c.money(view(c, lastEverLine))}.`, `Nothing shows under "${citizen.display}" yet, but its rhythm is to start around day ${med}: it isn't missing yet — its last entry was on ${fmtFecha(c, lastEver)} for ${c.money(view(c, lastEverLine))}.`)
+          : L(c.lang, `De «${citizen.display}» no aparece nada este mes y solía empezar hacia el día ${med}: su último apunte fue el ${fmtFecha(c, lastEver)} por ${c.money(view(c, lastEverLine))}.`, `Nothing shows under "${citizen.display}" this month and it used to start around day ${med}: its last entry was on ${fmtFecha(c, lastEver)} for ${c.money(view(c, lastEverLine))}.`);
+        if (med < Number(c.today.slice(8, 10))) namedMissing636 = true;
+      } else {
+        namedMissing636 = true;
+        namedPart = L(c.lang, `De «${citizen.display}» no hay ningún apunte en tu libro.`, `There are no entries at all under "${citizen.display}" in your book.`);
+      }
+    }
+  }
+  const parts: string[] = [];
   for (const a of driftCandidates(c.state, c.key, c.lang, c.names, c.today).filter((x) => x.kind === "ausencia")) {
     parts.push(a.detail);
     pieces.push({ label: a.concept, minor: a.amountMinor });
@@ -12462,6 +12560,20 @@ function ausenciaAnswer(c: Ctx, folded: string): BankResult | null {
     pieces.push({ label: c.names.cat(cat.id), minor: typical });
   }
   const src = ["libros.lineas", "cobros.cuotas"];
+  if (namedPart) {
+    const restParts = namedFold ? parts.filter((p) => !foldQ(p).includes(namedFold)) : parts;
+    const restPieces = namedFold ? pieces.filter((p) => foldQ(p.label) !== namedFold) : pieces;
+    const declares = namedMissing636 || restParts.length > 0;
+    return {
+      kind: "answer", family: "ausencia",
+      verdict: restParts.length
+        ? `${namedPart} ${L(c.lang, "Lo demás que tu libro echa en falta:", "The rest your book is missing:")} ${restParts.join(" ")}`
+        : namedPart,
+      pieces: restPieces,
+      note: declares ? L(c.lang, "Ojo: esto es ausencia EN EL LIBRO, no en el mundo — si lo pagaste sin anotarlo, o si este mes fue a propósito, no falta nada. La vara es el ritmo del propio libro: la serie que solía llegar y la categoría que solía empezar antes de hoy.", "Note: this is absence IN THE BOOK, not in the world — if you paid it without recording it, or this month was on purpose, nothing is missing. The bar is the book's own rhythm: the series that used to land and the category that used to start before today.") : null,
+      source: src, lines: 0,
+    };
+  }
   if (!parts.length) {
     return {
       kind: "answer", family: "ausencia",
@@ -15393,6 +15505,13 @@ function seriesAnswer(c: Ctx, folded: string): BankResult | null {
   // REGLA DE 50 DE SERIES (2026-12-03): la puerta inglesa oye
   // también el verbo suelto — "did any subscription charge
   // miss?" callaba porque la puerta solo traía «missed».
+  /* OLA 636: el olvido de ANOTAR no es una cuota que no llegó —
+   * «did I miss logging anything?» / «¿se me olvidó anotar?»
+   * preguntan por la completud del libro entero, que es la
+   * ausencia; el \bmiss\b suelto de esta puerta lo firmaba como
+   * cuota perdida. Cesión escrita: con la voz de anotar, la
+   * familia calla y decide ausencia. */
+  if (/(miss (logging|recording|entering)|olvide anotar|se me olvido|se me paso anotar)/.test(folded)) return null;
   if (/(no se (cobro|cargo)|no (llego|vino) (el|mi|un|ningun)|que (suscripcion|pago|cuota) no|falta (un|algun) (pago|cobro)|no me cobraron|sin cobrar|missed|didn'?t (charge|come through)|\bmiss\b)/.test(folded)) {
     const missed = series.filter((s) => s.current?.nextDue && s.current.nextDue < c.today)
       .map((s) => ({ name: s.name, due: s.current!.nextDue as string, days: daysBetween(s.current!.nextDue as string, c.today), minor: view(c, s.current!) }));
@@ -15405,6 +15524,35 @@ function seriesAnswer(c: Ctx, folded: string): BankResult | null {
       note: L(c.lang, "Reporto la ausencia en TU libro — que no haya un cobro anotado; si la compañía cobró y no lo anotaste, anótalo y la ausencia se cierra.", "I'm reporting the absence in YOUR book — that no charge is recorded; if the company did charge and you didn't record it, record it and the absence closes."),
       source: ["cobros.cuotas"], lines: missed.length,
       actions: reportDoor(c, "cobros.cuotas", "Verlo en Cobros", "See it in Payments"),
+    };
+  }
+  /* OLA 636 · LA SERIE QUE DEJÓ DE COBRAR (clase de ausencia del
+   * examen sellado, espécimen vecino de series): «¿el gym dejó
+   * de cobrarme?» / "did the gym stop charging me?" callaban —
+   * la cuota que no llegó habla de una fecha vencida, no de una
+   * serie que se detuvo. Con la serie nombrada, la dueña del
+   * dato contesta con su último cobro: la fecha, el monto y el
+   * tamaño de la serie. Sin nombre, o con un nombre que no es
+   * serie del libro, la familia cede. */
+  if (/(dejo de cobrar|dejaron de cobrar|ha dejado de cobrar|stop charging|stopped charging|no longer charges)/.test(folded)) {
+    const filter = filterOf(c, folded);
+    const named = series.filter((s) => {
+      if (filter && s.current) return filter(s.current);
+      const fn = foldQ(s.name);
+      if (folded.includes(fn)) return true;
+      /* OLA 636: el alias cerrado también nombra a la serie
+       * («gym» por «Gimnasio») — ver CONCEPT_ALIASES_636. */
+      return CONCEPT_ALIASES_636.some(([a, b]) => (fn === a && folded.includes(b)) || (fn === b && folded.includes(a)));
+    });
+    if (named.length !== 1) return null;
+    const s = named[0];
+    const last = s.points[s.points.length - 1];
+    if (!last) return null;
+    return {
+      kind: "answer", family: "series",
+      verdict: L(c.lang, `De «${s.name}» no hay cobro nuevo: su último cobro anotado fue el ${fmtFecha(c, last.date)} por ${c.money(last.minor)}, y la serie trae ${s.points.length} cobro${s.points.length === 1 ? "" : "s"} en tu libro. Si la compañía dejó de cobrar o si falta anotarlo, eso el libro no lo distingue.`, `There's no new charge from "${s.name}": its last recorded charge was on ${fmtFecha(c, last.date)} for ${c.money(last.minor)}, and the series holds ${s.points.length} charge${s.points.length === 1 ? "" : "s"} in your book. Whether the company stopped charging or a charge went unrecorded, the book can't tell apart.`),
+      pieces: [{ label: s.name, minor: last.minor }],
+      note: null, source: ["cobros.cuotas"], lines: s.points.length,
     };
   }
   // LA FECHA DEL PRÓXIMO COBRO de una serie nombrada.
@@ -19802,6 +19950,23 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
     const f = foldQ(p.name);
     return f.length >= 3 && (folded.includes(f) || f.split(/\s+/).some((w) => w.length >= 4 && folded.includes(w)));
   });
+  /* OLA 636 · EL DOCUMENTO EXTERNO (clase de ausencia del examen
+   * sellado): «¿qué cobros faltan en el estado de cuenta del
+   * banco?» no es una ausencia del libro — es pedirle al libro
+   * que se compare contra el papel del banco, y ese papel no
+   * vive aquí. La familia declaraba el hueco solo cuando la
+   * pregunta caía en sus bocas viejas; con el documento nombrado
+   * y la voz de falta, la declaración es de esta casa y se dice
+   * antes de que historia o cargo lean la forma como un gasto
+   * más. */
+  if (/(estado de cuenta|bank statement|extracto bancario)/.test(folded)
+    && /(falta|faltan|missing|no aparece|not showing|no esta|isn|not there)/.test(folded)) {
+    return {
+      kind: "answer", family: "falta",
+      verdict: L(c.lang, "Eso no lo puedo saber desde tu libro: el estado de cuenta es el papel del banco, y tu libro guarda lo que tú anotaste. Si un cobro está en el estado y no está aquí, nunca se anotó — y si está aquí, lo encuentras preguntándome por su nombre o su monto.", "That I can't know from your book: the bank statement is the bank's paper, and your book holds what you recorded. If a charge is on the statement and not here, it was never recorded — and if it is here, you'll find it by asking me its name or its amount."),
+      pieces: [], note: null, source: ["libros.lineas"], lines: 0,
+    };
+  }
   if (/(patrimonio|valor neto|cuanto valgo|cuanto vale lo mio|net worth|what am i worth)/.test(folded)) {
     const stock = savingsStock(c.state, c.key);
     /* OLA 44 (D1): el patrimonio resta LA deuda única de debts.ts

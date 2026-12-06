@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.636",
+    date: "2026-12-05",
+    level: "menor",
+    title: {
+      es: "El Asesor reconoce más formas de preguntar qué falta",
+      en: "The Advisor recognizes more ways to ask what is missing",
+    },
+    points: {
+      es: [
+        "Preguntar por lo que falta como se pregunta ya alcanza: «¿se me olvidó anotar algo?», «la gasolina no la veo», «¿la renta no falta?», «¿todo normal con el súper?» y sus formas en inglés reciben la respuesta por el ritmo de tu libro, nombrando lo que preguntas; y si una serie dejó de cobrar, el Asesor te dice su último cobro.",
+      ],
+      en: [
+        "Asking what is missing the way people ask is enough now: \"did I forget to log something?\", \"I don't see the gas\", \"rent isn't missing, is it?\", \"is everything normal with rent?\" and their Spanish forms get the answer from your book's own rhythm, naming what you asked about; and if a series stopped charging, the Advisor tells you its last charge.",
+      ],
+    },
+  },
+  {
     version: "1.3.635",
     date: "2026-12-05",
     level: "menor",

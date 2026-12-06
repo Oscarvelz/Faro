@@ -1,0 +1,134 @@
+[
+ {
+  "id": "AF-01",
+  "familia": "ausencia",
+  "clase": "construccion",
+  "es": "¿se me pasó anotar algún gasto este mes?",
+  "en": "did I miss logging anything this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ausencia",
+   "cifras": [],
+   "sustancia": "ausencia por el ritmo del libro"
+  }
+ },
+ {
+  "id": "AF-02",
+  "familia": "ausencia",
+  "clase": "construccion",
+  "es": "¿falta algún cargo por ahí?",
+  "en": "is anything missing this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ausencia",
+   "cifras": [],
+   "sustancia": "ausencia por el ritmo del libro"
+  }
+ },
+ {
+  "id": "AF-03",
+  "familia": "ausencia",
+  "clase": "construccion",
+  "es": "la luz no la veo en el libro",
+  "en": "I don't see the internet charge anywhere",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ausencia",
+   "cifras": [],
+   "sustancia": "ausencia por el ritmo del libro"
+  }
+ },
+ {
+  "id": "AF-04",
+  "familia": "ausencia",
+  "clase": "construccion",
+  "es": "¿qué sale siempre y este mes no aparece?",
+  "en": "what usually comes out that doesn't show this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ausencia",
+   "cifras": [],
+   "sustancia": "ausencia por el ritmo del libro"
+  }
+ },
+ {
+  "id": "AF-05",
+  "familia": "ausencia",
+  "clase": "construccion",
+  "es": "¿la renta no falta, verdad?",
+  "en": "rent isn't missing, is it?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ausencia",
+   "cifras": [
+    "$450.00"
+   ],
+   "sustancia": "ausencia por el ritmo del libro"
+  }
+ },
+ {
+  "id": "AF-06",
+  "familia": "ausencia",
+  "clase": "construccion",
+  "es": "¿todo en orden con el súper este mes?",
+  "en": "is everything normal with rent this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ausencia",
+   "cifras": [],
+   "sustancia": "ausencia por el ritmo del libro"
+  }
+ },
+ {
+  "id": "AF-07",
+  "familia": "ausencia",
+  "clase": "construccion",
+  "es": "¿qué cargos faltan según el estado de cuenta?",
+  "en": "which charges are missing from my bank statement?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "ausencia por el ritmo del libro"
+  }
+ },
+ {
+  "id": "AF-08",
+  "familia": "ausencia",
+  "clase": "construccion",
+  "es": "¿el gimnasio dejó de cobrarme?",
+  "en": "did the gym stop charging me?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "series",
+   "cifras": [
+    "$30.00"
+   ],
+   "sustancia": "ausencia por el ritmo del libro"
+  }
+ },
+ {
+  "id": "AF-09",
+  "familia": "ausencia",
+  "clase": "construccion",
+  "es": "¿se me olvidó pagar el seguro del carro?",
+  "en": "did I forget to pay the car insurance?",
+  "esperada": {
+   "tipo": "abstencion",
+   "razon": "falta-dato"
+  }
+ },
+ {
+  "id": "AF-10",
+  "familia": "ausencia",
+  "clase": "construccion",
+  "es": "¿cuánto gasté en súper este mes?",
+  "en": "how much did I spend on groceries?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "historia",
+   "cifras": [],
+   "sustancia": "el gasto del mes es de historia"
+  }
+ }
+]
