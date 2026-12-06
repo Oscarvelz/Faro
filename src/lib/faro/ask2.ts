@@ -9379,7 +9379,7 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
   // ¿QUÉ DÍA CAE / CUÁNDO VENCE X? — la fecha de la cuota nombrada
   // (OLA 9, CAZA-DIARIA C7: el calendario no tenía rama para la FECHA
   // de una cuota, solo para la distancia en días).
-  if (/(cuando vence|que dia cae|cuando cae|cuando es el (pago|cobro)|cuando me toca|cuando se paga|cuando hay que pagar|fecha de|when is .* due|when does .* fall|what day does|when do i pay|when do i have to pay|when must i pay)/.test(folded)) {
+  if (/(cuando vence|que dia cae|cuando cae|cuando es el (pago|cobro)|cuando me toca|cuando se paga|cuando hay que pagar|fecha de|when is .* due|when'?s .* due|when does .* fall|what day does|when do i pay|when do i have to pay|when must i pay)/.test(folded)) {
     const winDues = duesWindow(c.state, 92, c.today);
     // BANCO DE AGENDA (Regla de 50, 2026-12-02): si el nombre no
     // casa — la pregunta dice «the bank loan» y la cuota se llama
@@ -9502,7 +9502,7 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
     }
   }
   // ¿EN CUÁNTOS DÍAS VENCE X? — contra la ventana de cuotas.
-  if (/(en cuantos dias|cuantos dias (faltan|quedan|hay)|cuando vence|how many days (until|left|are left|before|are there)|when is .* due)/.test(folded)) {
+  if (/(en cuantos dias|cuantos dias (faltan|quedan|hay)|cuando vence|how many days (until|left|are left|before|are there)|when is .* due|when'?s .* due)/.test(folded)) {
     /* REGLA DE 50 DE CALENDARIO (2026-12-03): esta rama no
      * traía el recurso de CLASE que la rama de la fecha sí
      * tiene desde el banco de agenda — «the bank loan» no
@@ -23522,7 +23522,20 @@ function answerSingle(
   // estado — «How many times did I pay…?» trae «did I pay» dentro y
   // esta puerta se lo robaba. El conteo es de frecuencia y se juzga
   // en su paso. (La guarda de «parecido» es de canon y se queda.)
-  if (((!/(parecid|similar|something like|like this|algo asi)/.test(folded) && /(ya pague|ya page|ya salio|ya se (mando|envio)|did i (already )?pay|have i (already )?paid|has .* been (sent|paid)|\bse pago\b|ya (esta|quedo) pagad|esta pagad|quedo pagad|is .* paid|was .* paid|paid off)/.test(folded) && !/(how many times|cuantas veces|how often|cada cuanto)/.test(folded))
+  // OLA 661 (examen sellado, cifras de ya-pague): LA AFIRMACIÓN
+  // INGLESA CON SU COLETILLA — «I already paid the internet,
+  // right?» callaba entera: la puerta oía la pregunta invertida
+  // («did I pay», «have I paid») y la afirmación española («ya
+  // pagué»), pero no la afirmación inglesa, que se dice en orden
+  // de sujeto («I paid…») y se confirma con «right?». La boca
+  // nueva oye las dos formas de esa afirmación: la desnuda al
+  // abrir la frase y la que trae su coletilla de confirmación,
+  // activa o pasiva. Las cercas de la puerta mandan sobre ella
+  // como sobre las demás: el medio, la fuente, la última vez y
+  // la suma con período la siguen cediendo, y «the most I paid
+  // this year…» no abre con la afirmación ni trae coletilla —
+  // no entra.
+  if (((!/(parecid|similar|something like|like this|algo asi)/.test(folded) && /(ya pague|ya page|ya salio|ya se (mando|envio)|did i (already )?pay|have i (already )?paid|has .* been (sent|paid)|\bse pago\b|ya (esta|quedo) pagad|esta pagad|quedo pagad|is .* paid|was .* paid|paid off|^i (already )?paid\b|i (already )?paid\b[^?]*\bright\b|is paid\b[^?]*\bright\b)/.test(folded) && !/(how many times|cuantas veces|how often|cada cuanto)/.test(folded))
     /* REGLA DE 50 DE YA-PAGUÉ (2026-12-03): dos bocas nuevas
      * con sus cercas. El pretérito desnudo en español
      * («¿pagué la luz?») entra SIN el «ya» — su gemelo inglés
@@ -24012,7 +24025,11 @@ function answerSingle(
   // la compuerta 0b, cuya lista de palabras no incluía «vence» — «¿cuándo
   // vence mi Internet?» caía en silencio con el patrón exacto codificado.
   // Cada herramienta se invoca también desde su gatillo natural.
-  if (/(cuando vence|en cuantos dias|cuantos dias faltan|que dia cae|que dia es el|que dia|cuando me toca|cuando se paga|cuando hay que pagar|when is .* due|when do i pay|what day|how many days (until|left|till))/.test(folded)) {
+  // OLA 661 (examen sellado, cifras de ya-pague): la contracción
+  // «when's» entra por este gatillo y por las dos ramas de la
+  // familia, igual que su forma sin contraer — «when's my card
+  // due?» callaba con la fecha codificada en su familia.
+  if (/(cuando vence|en cuantos dias|cuantos dias faltan|que dia cae|que dia es el|que dia|cuando me toca|cuando se paga|cuando hay que pagar|when is .* due|when'?s .* due|when do i pay|what day|how many days (until|left|till))/.test(folded)) {
     const r = calendarioAnswer(c, folded);
     if (r) return r;
   }

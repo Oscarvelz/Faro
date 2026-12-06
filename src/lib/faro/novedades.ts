@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.661",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "Afirmar también es preguntar",
+      en: "Stating it is asking too",
+    },
+    points: {
+      es: [
+        "Si afirmas un pago en inglés —«I already paid the internet, right?»—, el Asesor juzga tu afirmación igual que en español: confirma el pago con su línea o te corrige con la cuota que sigue viva.",
+        "«When's my card due?» ya se oye entero: la contracción entra por la misma puerta que «when is» y la fecha de tu cuota se sirve como siempre.",
+      ],
+      en: [
+        "If you state a payment in English —“I already paid the internet, right?”— the Advisor judges your claim just as in Spanish: it confirms the payment with its line or corrects you with the due that is still live.",
+        "“When's my card due?” is now heard whole: the contraction comes through the same door as “when is” and your due date is served as always.",
+      ],
+    },
+  },
+  {
     version: "1.3.660",
     date: "2026-12-06",
     level: "grande",
