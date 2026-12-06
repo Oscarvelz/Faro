@@ -1916,7 +1916,23 @@ function gustosVeto(c: Ctx, folded: string): BankResult | null {
     return falta("Tu libro no guarda un catálogo de gustos: guarda cuánto puedes gastar en ellos. Sin precios anotados, decirte qué gustos comprar sería inventar la lista.", "Your book doesn't hold a catalog of treats: it holds how much you can spend on them. With no prices recorded, telling you which treats to buy would be inventing the list.");
   }
   if (/(merezco|merece|merecer|deserve|deserves|deserved)/.test(folded)) return { kind: "unknown" };
+  /* OLA 651 (examen sellado, abstenciones): DOS MARCOS QUE NO
+   * SON LA CAPACIDAD. La RECOMENDACIÓN («¿qué gusto me
+   * recomiendas darme?») pide un consejo que el libro no
+   * guarda — no un catálogo (esa es la cerca de arriba, con su
+   * falta) sino el gusto mismo — y recibía la lectura de la
+   * capacidad como respuesta. Y el MEDIO («¿cuántos gustos
+   * pagué con tarjeta?») pide el dato que ninguna línea anota,
+   * la doctrina del medio de las olas 645 y 647: las dos
+   * formas ceden en silencio. */
+  if (/(recomiendas|recomienda|recomendar|aconsejas|aconseja|sugieres|sugiere|recommend|recommends|suggest|suggests)/.test(folded)) return { kind: "unknown" };
+  if (/(con (la |mi |una )?tarjeta|en efectivo|con efectivo|by card|in cash|with (a |the )?card)/.test(folded) && /(pague|pagaste|pago|pagar|paid|pay|compre|compraste|bought|gast|spend|spent)/.test(folded)) return { kind: "unknown" };
   const limpia = folded.replace(/[^a-záéíóúñ ]/gi, " ").replace(/\s+/g, " ").trim();
+  /* OLA 651: la ORDEN de asentar («anótame un gusto de 30 de
+   * pupusas») tampoco es una lectura: recibía el sí de la
+   * capacidad como si el gusto ya estuviera asentado.
+   * Asentarlo es la puerta de captura; esta familia cede. */
+  if (/^(anota|apunta|registra|agrega|asienta)(me|nos|lo|la|le)?\s/.test(limpia.normalize("NFD").replace(/[̀-ͯ]/g, "")) || /^(log|record|note|add)\b/.test(limpia)) return { kind: "unknown" };
   if (/^(para )?(gustos?|antojos?|caprichos?|treats?)$/.test(limpia) || limpia === "for treats") return { kind: "unknown" };
   return null;
 }
@@ -3155,6 +3171,14 @@ function conteoAnswer(c: Ctx, folded: string): BankResult | null {
       source: ["cobros.cuotas", "libros.lineas"], lines: series.length,
     };
   }
+  /* OLA 651 (examen sellado): el conteo DEL MEDIO no es el
+   * conteo de las tarjetas — «¿cuántas veces pagué con
+   * tarjeta?» contaba las tarjetas guardadas (cero) como si
+   * contara los pagos. El medio no vive en ninguna línea
+   * (doctrina de las olas 645 y 647): la forma cede antes de
+   * la rama de las tarjetas, y «¿cuántas tarjetas tengo?»,
+   * sin verbo de pago con medio, sigue contando las suyas. */
+  if (/(cuantas veces|how many times)/.test(folded) && /(con tarjeta|by card|con efectivo|in cash|with (a |the )?card)/.test(folded)) return null;
   if (/tarjeta|card/.test(folded) && !/(sin contar|sin incluir|excepto|excluyendo|not counting|excluding|except)/.test(folded)) {
     /* PUNTO 4 (examen de conversaciones, 2026-11-28): LAS
      * TARJETAS ANOTADAS SON LAS GUARDADAS — el conteo leía
@@ -4909,6 +4933,12 @@ function historiaListaAnswer(c: Ctx, folded: string): BankResult {
    * pariente (mi dinero, su compañía) no lleva el verbo
    * pegado a su nombre y no se toca. */
   if (/((paga|gasta|cobra|gana|ahorra|debe) (mi|su) (hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b)|((mi|su) (hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio) (paga|gasta|cobra|gana|ahorra|debe)\b)/.test(folded)) return { kind: "unknown" };
+  /* OLA 651 (examen sellado): el HÁBITO de la gente tampoco
+   * es mi suma — «¿cada cuánto va la gente al súper?» cedía
+   * en frecuencia y caía en esta suma, que servía MI súper
+   * del mes. El sujeto del mundo con marco de hábito cede
+   * en la cabeza, antes de cualquier asiento de la familia. */
+  if (/(la gente|las personas|\bpeople\b|everyone)/.test(folded) && /(cada cuanto|how often|va al|van al|goes to|go to|gasta|gastan|spend|spends)/.test(folded)) return { kind: "unknown" };
   const p = periodOf(c, folded);
   const excl = exclusionIn(c.state, c.names, folded, undefined, otherNamer(c.state, c.lang));
   const clean = excl ? folded.replace(excl.strip, " ") : folded;
@@ -4989,6 +5019,13 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
    * de dinero no es mi historia: «¿cuánto paga mi hermano en
    * suscripciones?» se servía con MI mes entero. */
   if (/((paga|gasta|cobra|gana|ahorra|debe) (mi|su) (hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b)|((mi|su) (hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio) (paga|gasta|cobra|gana|ahorra|debe)\b)/.test(folded)) return { kind: "unknown" };
+  /* OLA 651 (examen sellado): el HÁBITO de la gente tampoco
+   * es mi suma — «¿cada cuánto va la gente al súper?» cedía
+   * en frecuencia y caía en esta suma, que servía MI súper
+   * del mes. El sujeto del mundo con marco de hábito cede
+   * en la cabeza, antes de cualquier asiento de la familia
+   * (la misma cesión vive en la lista, su otra boca). */
+  if (/(la gente|las personas|\bpeople\b|everyone)/.test(folded) && /(cada cuanto|how often|va al|van al|goes to|go to|gasta|gastan|spend|spends)/.test(folded)) return { kind: "unknown" };
   /* OLA 647 (examen sellado, clase de abstenciones): EL MEDIO
    * TAMPOCO VIVE EN LA SUMA. «¿Cuánto gasté en efectivo?» en
    * español caía en el veredicto del nombre desconocido — la
@@ -15825,6 +15862,22 @@ function frecuenciaAnswer(c: Ctx, folded: string): BankResult | null {
    * tercero en parentesco saca la frase de la familia
    * entera, como en las medidas y en el relato. */
   if (/\b(mi|su) (hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b|my (brother|sister|husband|wife|son|daughter|partner|father|mother)('s)?\b/.test(folded)) return null;
+  /* OLA 651 (examen sellado): el hábito de LA GENTE tampoco es
+   * mi conteo — «¿cada cuánto va la gente al súper?» recibía
+   * MI ritmo con su nombre puesto. El sujeto del mundo cede
+   * como cede el parentesco. */
+  if (/(\bla gente\b|\blas personas\b|\bl[aos] demas\b|\bpeople\b|\beveryone\b|\baverage person\b)/.test(folded)) return null;
+  /* OLA 651 (examen sellado): el AÑO nombrado que no es el
+   * que corre tampoco se cuenta aquí — «¿cada cuánto pagué
+   * la luz en 2025?» recibía el veredicto vacío del nombre
+   * (cero anotadas, sin cadencia) con el marco de 2025 sin
+   * decir: el libro empieza en 2026 y esa es la razón que
+   * manda, la que historia declara en español. El año cede
+   * la frase entera. */
+  {
+    const yr651 = folded.match(/\b(19|20)\d\d\b/);
+    if (yr651 && Number(yr651[0]) !== Number(c.today.slice(0, 4))) return null;
+  }
   /* REGLA DE 50 DE FRECUENCIA (2026-12-03): el conteo de un
    * período futuro no se sirve — «¿cuántas veces fui al
    * súper la semana que viene?» recibía «0 veces» con la
@@ -22938,7 +22991,7 @@ function answerSingle(
   // estado — «How many times did I pay…?» trae «did I pay» dentro y
   // esta puerta se lo robaba. El conteo es de frecuencia y se juzga
   // en su paso. (La guarda de «parecido» es de canon y se queda.)
-  if (((!/(parecid|similar|something like|like this|algo asi)/.test(folded) && /(ya pague|ya page|ya salio|ya se (mando|envio)|did i (already )?pay|have i (already )?paid|has .* been (sent|paid)|\bse pago\b|ya (esta|quedo) pagad|esta pagad|quedo pagad|is .* paid|was .* paid|paid off)/.test(folded) && !/(how many times|cuantas veces)/.test(folded))
+  if (((!/(parecid|similar|something like|like this|algo asi)/.test(folded) && /(ya pague|ya page|ya salio|ya se (mando|envio)|did i (already )?pay|have i (already )?paid|has .* been (sent|paid)|\bse pago\b|ya (esta|quedo) pagad|esta pagad|quedo pagad|is .* paid|was .* paid|paid off)/.test(folded) && !/(how many times|cuantas veces|how often|cada cuanto)/.test(folded))
     /* REGLA DE 50 DE YA-PAGUÉ (2026-12-03): dos bocas nuevas
      * con sus cercas. El pretérito desnudo en español
      * («¿pagué la luz?») entra SIN el «ya» — su gemelo inglés

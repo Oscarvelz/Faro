@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.651",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "Los gustos no recomiendan ni asientan, y el conteo guarda su medio",
+      en: "Treats don't recommend or log, and counts keep their means",
+    },
+    points: {
+      es: [
+        "«¿Qué gusto me recomiendas darme?» ya no recibe la lectura de tu capacidad como respuesta: recomendar un gusto es un consejo que tu libro no guarda. «Anótame un gusto de 30 de pupusas» tampoco recibe el sí de la capacidad como si ya estuviera asentado: asentar es la puerta de captura, no una pregunta.",
+        "El medio de pago sigue sin inventarse en dos casas más: «¿cuántos gustos pagué con tarjeta?» y «¿cuántas veces pagué con tarjeta?» ya no reciben la capacidad ni el conteo de tus tarjetas guardadas — el medio no vive en ninguna línea. Y «¿cada cuánto va la gente al súper?» ya no se contesta con tu ritmo ni con tu suma: el hábito de la gente no es tu conteo.",
+      ],
+      en: [
+        "“What treat do you recommend I give myself?” no longer gets your capacity reading as its answer: recommending a treat is advice your book doesn't hold. “Log me a 30 treat for pupusas” doesn't get the capacity's yes as if it were already logged either: logging is the capture door, not a question.",
+        "The payment means stays uninvented in two more houses: “how many treats did I pay for by card?” and “how many times did I pay by card?” no longer get the capacity or the count of your saved cards — the means lives in no line. And “how often do people go to the grocery store?” is no longer answered with your rhythm or your sum: people's habit isn't your count.",
+      ],
+    },
+  },
+  {
     version: "1.3.650",
     date: "2026-12-06",
     level: "menor",
