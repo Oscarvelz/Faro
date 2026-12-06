@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.654",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "Lo que tu libro no anota, no se inventa",
+      en: "What your book doesn't record isn't invented",
+    },
+    points: {
+      es: [
+        "El medio de pago no vive en tus líneas: «¿cuál fue mi gasto más caro pagando en efectivo?» ya no recibe tu gasto mayor del historial como si el medio no se hubiera nombrado; la familia declara el hueco. Lo mismo con el banco que custodia tu retiro, la tasa del dólar en diciembre y el envío que cobra una tienda: dato que no está, dato que se declara.",
+        "Las órdenes y los consejos ya no se disfrazan de cuentas: «cámbiame la renta a 500» no es un chequeo de gasto, «¿cuántas tarjetas me van a aprobar?» no se contesta con las que tienes, y «¿qué gasto debería recortar?» no recibe la línea mayor a secas. Y la comparación contra un mes vacío ya no se sirve con el tramo de otro mes.",
+      ],
+      en: [
+        "The payment means doesn't live in your lines: “what was my priciest expense paid in cash?” no longer gets your biggest expense ever as if the means hadn't been named; the family declares the gap. Same with the bank that holds your retirement money, the dollar's rate in December and a store's shipping charge: a fact that isn't there gets declared, not invented.",
+        "Orders and advice no longer dress up as math: “change my rent to 500” isn't a spending check, “how many cards am I going to get approved for?” isn't answered with the ones you hold, and “which expense should I cut?” doesn't just get the biggest line. And a comparison against an empty month is no longer served with another month's stretch.",
+      ],
+    },
+  },
+  {
     version: "1.3.653",
     date: "2026-12-06",
     level: "menor",

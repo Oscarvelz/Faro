@@ -1577,6 +1577,20 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
   // abre el veredicto — antes el titular era siempre el total y la
   // clase quedaba escondida en la primera pieza, así que «¿cuánto
   // tengo en mi retiro?» recibía el total como respuesta.
+  /* OLA 654 (examen sellado): LA INSTITUCIÓN DE UN FONDO NO
+   * VIVE EN EL LIBRO — «en qué banco tengo la plata del
+   * retiro?» servía el stock del retiro ($150.00) como si
+   * contestara dónde está: el libro guarda el fondo y su
+   * cifra, no la institución que lo custodia, y ese hueco
+   * se nombra como falta antes de que la clase sirva su
+   * cifra. */
+  if (/(en que banco|en cual banco|que banco|which bank|what bank)/.test(folded) && /(retiro|emergencia|ahorros|plata|dinero|fondo|retirement|emergency|savings|money|fund)/.test(folded)) {
+    return {
+      kind: "answer", family: "falta",
+      verdict: L(c.lang, "Tu libro no guarda en qué institución está cada fondo: guarda el fondo y su cifra, no el banco que lo custodia — ese es el dato que falta.", "Your book doesn't record which institution holds each fund: it keeps the fund and its figure, not the bank that holds it — that's the missing fact."),
+      pieces: [], note: null, source: ["asesor.lectura"], lines: 0,
+    };
+  }
   const tgt61 = classTarget61();
   /* OLA 622 · EL CERO SEGURO (clase 2 de la cacería, C47): el
    * stock a secas sobre un libro sin una sola línea — «En
@@ -2040,6 +2054,12 @@ function gustosAnswer(c: Ctx, folded: string, raw: string, parseCtx: ParseCtx): 
 /* YA PAGUÉ — la premisa se juzga contra el libro antes de responder.  */
 /* ------------------------------------------------------------------ */
 function yaPagueAnswer(c: Ctx, folded: string): BankResult {
+  /* OLA 654 (examen sellado): EL SUPERLATIVO CON MEDIO NO
+   * ES UN YA-PAGUÉ — «what was my priciest expense paid in
+   * cash?» caía en el veredicto de no-encontrado de esta
+   * familia: la pregunta es el extremo filtrado por el
+   * medio, y su hueco lo nombra extremos como falta. */
+  if (/(biggest|priciest|most expensive|largest|mas caro|mas grande|mayor)/.test(folded) && /(paid in|paid with|paying in|in cash|by card|en efectivo|con tarjeta|pagando)/.test(folded)) return { kind: "unknown" };
   /* OLA 645 (examen sellado, abstenciones): la pregunta por el
    * MEDIO de pago («¿Por qué medio pagué la renta?», "What did
    * I pay the rent with?") no pide el estado del pago: pide un
@@ -3196,6 +3216,12 @@ function conteoAnswer(c: Ctx, folded: string): BankResult | null {
    * la rama de las tarjetas, y «¿cuántas tarjetas tengo?»,
    * sin verbo de pago con medio, sigue contando las suyas. */
   if (/(cuantas veces|how many times)/.test(folded) && /(con tarjeta|by card|con efectivo|in cash|with (a |the )?card)/.test(folded)) return null;
+  /* OLA 654 (examen sellado): LA APROBACIÓN FUTURA NO SE
+   * CUENTA — «¿cuántas tarjetas me van a aprobar?» servía
+   * el conteo de las tarjetas anotadas como si fuera el de
+   * las que aprobarán: nadie anota el futuro, y el conteo
+   * de lo que hay no contesta lo que vendrá. */
+  if (/(van a aprobar|me aprobaran|van a aprobarme|going to (get|be) approved|will i get approved|get approved for)/.test(folded)) return null;
   if (/tarjeta|card/.test(folded) && !/(sin contar|sin incluir|excepto|excluyendo|not counting|excluding|except)/.test(folded)) {
     /* PUNTO 4 (examen de conversaciones, 2026-11-28): LAS
      * TARJETAS ANOTADAS SON LAS GUARDADAS — el conteo leía
@@ -3372,7 +3398,7 @@ function extremosAnswer(c: Ctx, folded: string): BankResult | null {
   // REGLA DE 50 DE EXTREMOS (2026-12-03): «el gasto más
   // fuerte» es la forma hablada del mayor — el superlativo
   // coloquial entra a la puerta, con su polo débil.
-  const max = /(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|biggest|largest|most expensive|highest|strongest)/.test(folded);
+  const max = /(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|biggest|largest|most expensive|priciest|highest|strongest)/.test(folded);
   // OLA 52 (la Caza III): el extremo por abajo no oía «más chico» —
   // la forma hablada de media América para «el menor» — y la
   // pregunta caía en silencio (el único par confundido de la
@@ -3387,6 +3413,23 @@ function extremosAnswer(c: Ctx, folded: string): BankResult | null {
   // mío: si la frase nombra a una persona del libro sin
   // marca de primera persona, no es mi extremo.
   if (/(sera|seria|will be|manana|tomorrow)/.test(folded)) return null;
+  /* OLA 654 (examen sellado): EL MEDIO NO SE PUEDE FILTRAR
+   * EN EL EXTREMO — «¿cuál fue mi gasto más caro pagando en
+   * efectivo?» servía el boleto de avión del historial como
+   * si el medio no se hubiera nombrado: ninguna línea anota
+   * el medio (doctrina de la 647 en la suma, dicha aquí en
+   * el extremo), y el hueco se nombra como falta. Y EL
+   * RECORTE NO ES UN EXTREMO: «¿cuál es el gasto más grande
+   * que debería recortar?» pide un consejo, no la línea
+   * mayor — la frase cede entera. */
+  if (/(pagando (en|con)|pagado (en|con)|pague (en|con)|paid (in|with)|paying (in|with)|in cash|by card|en efectivo|con efectivo|con tarjeta|by check|con cheque)/.test(folded)) {
+    return {
+      kind: "answer", family: "falta",
+      verdict: L(c.lang, "Eso no lo puedo filtrar: tus líneas no anotan el medio de pago, así que no sé cuáles gastos fueron en efectivo, con tarjeta o de otra manera. El extremo sin el medio sí te lo digo.", "I can't filter by that: your lines don't record the payment means, so I don't know which expenses were in cash, by card or some other way. The extreme without the means I can tell you."),
+      pieces: [], note: null, source: ["asesor.lectura"], lines: 0,
+    };
+  }
+  if (/(deberia recortar|debo recortar|should i cut|should i trim|recortar|recorte|cut back on)/.test(folded)) return null;
   if (!/(mi|mis|my)\b/.test(folded)) {
     const names = [...(c.state.remitPeople ?? []).map((p) => p.name), ...lentOf(c.state).map((x) => x.person), ...loansOf(c.state).map((x) => x.lender), ...(c.state.people ?? []).map((p) => p.name)];
     if (names.some((n) => { const f = foldQ(n); return f.length >= 3 && folded.includes(f); })) return null;
@@ -4963,6 +5006,23 @@ function historiaListaAnswer(c: Ctx, folded: string): BankResult {
    * la cobertura del seguro, cuya casa juzga su hueco. La
    * misma cesión vive en la suma, al lado de esta. */
   if (/(si (me )?muero|si muero|cuando muera|if i die|when i die|i were to die)/.test(folded)) return { kind: "unknown" };
+  /* OLA 654 (examen sellado): CUATRO MARCOS QUE NO SON LA
+   * SUMA — el precio FUTURO («a cuánto va a subir la luz en
+   * diciembre» servía el veredicto del período pasado,
+   * contra un diciembre equivocado), el VALOR de una cosa
+   * («¿cuánto vale ya mi póliza?» servía el veredicto del
+   * nombre sin líneas: el valor no es un gasto), el ENVÍO
+   * cobrado por una tienda («cuánto me cobró amazon de
+   * envío» servía el total de Amazon: el envío no se
+   * desglosa en la línea) y el DÓNDE SE VE («¿dónde veo lo
+   * que gasto en restaurantes?» servía la suma: la puerta
+   * de las secciones es de faro-mismo, FM-01..07). La misma
+   * cesión vive en la suma, su otra boca. */
+  if (/(va a (subir|bajar|aumentar|encarecer)|is going (up|down)|going to (rise|go up|increase|drop|fall)|will (rise|go up|increase|drop|fall))/.test(folded)) return { kind: "unknown" };
+  if (/(going up|going down|is rising|is falling)/.test(folded) && /(diciembre|december|enero|january|next month|otro mes|el mes que viene|next year)/.test(folded)) return { kind: "unknown" };
+  if (/(cuanto vale|vale (ya )?mi|how much is .{0,40} worth|what('s| is) .{0,40} worth)/.test(folded)) return { kind: "unknown" };
+  if (/((me )?cobr(o|ó|aron)|did \w+ charge|charge me).{0,40}(envio|shipping)|shipping (fee|cost|charge)/.test(folded)) return { kind: "unknown" };
+  if (/(donde (veo|puedo ver|miro|encuentro)|where (do|can) i (see|find|look))/.test(folded)) return { kind: "unknown" };
   const p = periodOf(c, folded);
   const excl = exclusionIn(c.state, c.names, folded, undefined, otherNamer(c.state, c.lang));
   const clean = excl ? folded.replace(excl.strip, " ") : folded;
@@ -5057,6 +5117,23 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
    * la cobertura del seguro, cuya casa juzga su hueco. La
    * misma cesión vive en la lista, su otra boca. */
   if (/(si (me )?muero|si muero|cuando muera|if i die|when i die|i were to die)/.test(folded)) return { kind: "unknown" };
+  /* OLA 654 (examen sellado): CUATRO MARCOS QUE NO SON LA
+   * SUMA — el precio FUTURO («a cuánto va a subir la luz en
+   * diciembre» servía el veredicto del período pasado,
+   * contra un diciembre equivocado), el VALOR de una cosa
+   * («¿cuánto vale ya mi póliza?» servía el veredicto del
+   * nombre sin líneas: el valor no es un gasto), el ENVÍO
+   * cobrado por una tienda («cuánto me cobró amazon de
+   * envío» servía el total de Amazon: el envío no se
+   * desglosa en la línea) y el DÓNDE SE VE («¿dónde veo lo
+   * que gasto en restaurantes?» servía la suma: la puerta
+   * de las secciones es de faro-mismo, FM-01..07). La misma
+   * cesión vive en la lista, su otra boca. */
+  if (/(va a (subir|bajar|aumentar|encarecer)|is going (up|down)|going to (rise|go up|increase|drop|fall)|will (rise|go up|increase|drop|fall))/.test(folded)) return { kind: "unknown" };
+  if (/(going up|going down|is rising|is falling)/.test(folded) && /(diciembre|december|enero|january|next month|otro mes|el mes que viene|next year)/.test(folded)) return { kind: "unknown" };
+  if (/(cuanto vale|vale (ya )?mi|how much is .{0,40} worth|what('s| is) .{0,40} worth)/.test(folded)) return { kind: "unknown" };
+  if (/((me )?cobr(o|ó|aron)|did \w+ charge|charge me).{0,40}(envio|shipping)|shipping (fee|cost|charge)/.test(folded)) return { kind: "unknown" };
+  if (/(donde (veo|puedo ver|miro|encuentro)|where (do|can) i (see|find|look))/.test(folded)) return { kind: "unknown" };
   /* OLA 647 (examen sellado, clase de abstenciones): EL MEDIO
    * TAMPOCO VIVE EN LA SUMA. «¿Cuánto gasté en efectivo?» en
    * español caía en el veredicto del nombre desconocido — la
@@ -6345,13 +6422,44 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
   if (/(mejor o peor|voy mejor|voy peor|better or worse|am i doing better)/.test(folded)) {
     const day = Number(c.today.slice(8, 10));
     const soFar = (key: string) => allLines(c).filter((l) => l.monthKey === key && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && Number(lineDate(l).slice(8, 10)) <= day).reduce((a, l) => a + view(c, l), 0);
+    /* OLA 654 (examen sellado): EL MES NOMBRADO MANDA EN EL
+     * TRAMO — «¿voy mejor que en agosto a estas alturas?»
+     * servía el tramo de SEPTIEMBRE (el mes pasado a secas)
+     * como si fuera el de agosto: agosto en ese libro es un
+     * cubo vacío y no se compara contra un mes vacío ni se
+     * sustituye por otro. Con mes nombrado, el tramo es el
+     * suyo; si ese mes no trae líneas, la pata se declara
+     * ausente en la voz de la familia, como en el borde de
+     * Hark de abajo. */
+    let namedKey654: string | null = null;
+    for (let i = 1; i <= 12; i++) {
+      const [es, en] = MONTH_LABELS[String(i)];
+      if (new RegExp(`(^|[^a-z])${es}([^a-z]|$)`).test(folded) || new RegExp(`(^|[^a-z])${en.toLowerCase()}([^a-z]|$)`).test(folded)) {
+        let y = Number(c.key.slice(0, 4));
+        if (i > Number(c.key.slice(5, 7))) y -= 1;
+        namedKey654 = `${y}-${String(i).padStart(2, "0")}`;
+      }
+    }
+    if (namedKey654 && namedKey654 !== c.key && (!c.state.months[namedKey654] || !allLines(c).some((l) => l.monthKey === namedKey654))) {
+      const lbl654 = `${MONTH_LABELS[namedKey654.slice(5, 7).replace(/^0/, "")][c.lang === "en" ? 1 : 0]} ${namedKey654.slice(0, 4)}`;
+      return {
+        kind: "answer", family: "comparar",
+        verdict: L(c.lang, `De ${lbl654} no hay nada anotado en tu libro, así que no hay comparación que hacer: no se compara contra un mes vacío.`, `There's nothing recorded in your book for ${lbl654}, so there's no comparison to make: you can't compare against an empty month.`),
+        pieces: [{ label: L(c.lang, "Este mes, al día " + day, "This month, by day " + day), minor: soFar(c.key) }],
+        note: null, source: ["libros.lineas", "estudio.flujo"], lines: 0,
+        actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
+      };
+    }
     const a = soFar(c.key);
-    const b = soFar(prevKey(c.key));
+    const b = soFar(namedKey654 ?? prevKey(c.key));
     const better = a <= b;
+    const otherLbl654 = namedKey654 ? `${MONTH_LABELS[namedKey654.slice(5, 7).replace(/^0/, "")][c.lang === "en" ? 1 : 0]} ${namedKey654.slice(0, 4)}` : null;
     return {
       kind: "answer", family: "comparar",
-      verdict: L(c.lang, `A igual tramo (día ${day} contra día ${pastCap}), vas ${better ? "mejor" : "peor"} que el mes pasado: llevas ${c.money(a)} de gasto contra ${c.money(b)} a estas alturas del pasado.`, `At the same stretch (day ${day} vs day ${pastCap}), you're doing ${better ? "better" : "worse"} than last month: ${c.money(a)} spent so far vs ${c.money(b)} at this point last month.`),
-      pieces: [{ label: L(c.lang, "Este mes, al día " + day, "This month, by day " + day), minor: a }, { label: L(c.lang, "El pasado, al día " + pastCap, "Last month, by day " + pastCap), minor: b }],
+      verdict: otherLbl654
+        ? L(c.lang, `A igual tramo (día ${day} contra día ${pastCap}), vas ${better ? "mejor" : "peor"} que en ${otherLbl654}: llevas ${c.money(a)} de gasto contra ${c.money(b)} a estas alturas de ese mes.`, `At the same stretch (day ${day} vs day ${pastCap}), you're doing ${better ? "better" : "worse"} than in ${otherLbl654}: ${c.money(a)} spent so far vs ${c.money(b)} at this point in that month.`)
+        : L(c.lang, `A igual tramo (día ${day} contra día ${pastCap}), vas ${better ? "mejor" : "peor"} que el mes pasado: llevas ${c.money(a)} de gasto contra ${c.money(b)} a estas alturas del pasado.`, `At the same stretch (day ${day} vs day ${pastCap}), you're doing ${better ? "better" : "worse"} than last month: ${c.money(a)} spent so far vs ${c.money(b)} at this point last month.`),
+      pieces: [{ label: L(c.lang, "Este mes, al día " + day, "This month, by day " + day), minor: a }, { label: otherLbl654 ?? L(c.lang, "El pasado, al día " + pastCap, "Last month, by day " + pastCap), minor: b }],
       note: L(c.lang, "Mejor o peor se mide aquí solo por el gasto a igual tramo: es una pata de la comparación, dicha como tal.", "Better or worse is measured here only by spending at the same stretch: one leg of the comparison, stated as such.") + (partialTxt ? ` ${partialTxt}` : ""),
       source: ["historial.stream", "estudio.flujo"], lines: 0,
       actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
@@ -8867,6 +8975,12 @@ function conversorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   // la guardan igual que a la preguntada. La costura de la moneda
   // invitada de canon (444) queda como estaba.
   if (!/(cuanto (es|son|seria|vale)|convertir|convierte|a cuanto|en (dolares|cordobas|pesos)|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|how much is|convert)/.test(folded) && !guestIn(folded)) return null;
+  /* OLA 654 (examen sellado): LA TASA FUTURA NO VIVE EN LA
+   * MESA — «what's the dollar going to be at in December»
+   * servía la tasa de hoy como si fuera la de diciembre;
+   * su gemela española ya callaba. La mesa convierte con
+   * la tasa que tiene, no con la que vendrá. */
+  if (/(va a estar|va a valer|estara a|going to be at|going to be worth|will the dollar|will it be at)/.test(folded)) return null;
   let amounts = amountsIn(raw, c.display);
   /* REGLA DE 50 DE CONVERSOR (2026-12-03): el artículo con
    * su moneda SÍ es un monto en el marco de conversión —
@@ -9474,7 +9588,17 @@ function prioridadesAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
      * y si la trae, se sirve solo el suyo. El préstamo se
      * busca entre las deudas del plan por las palabras de su
      * nombre, como la puerta de préstamos de deudas hace. */
-    const namedDebt649 = debts.find((d) => foldQ(d.name).split(/[^a-z0-9]+/).some((w) => w.length >= 4 && folded.includes(w)));
+    /* OLA 654 (examen sellado): el nombre del prestamista
+     * también cruza el idioma por el vocabulario cerrado de
+     * la 642 (banco↔bank) — «how much interest is the bank
+     * charging me» no casaba con la deuda «Banco» y servía
+     * el interés estimado de la Visa como si fuera el del
+     * banco, cuyo préstamo no trae tasa. */
+    const namedDebt649 = debts.find((d) => foldQ(d.name).split(/[^a-z0-9]+/).some((w) => {
+      if (w.length < 4) return false;
+      const alts = w === "banco" ? ["banco", "bank"] : w === "bank" ? ["bank", "banco"] : [w];
+      return alts.some((a) => folded.includes(a));
+    }));
     if (namedDebt649) {
       if (namedDebt649.monthlyInterest > 0) {
         return { kind: "answer", family: "deudas", verdict: L(c.lang, `«${namedDebt649.name}» te cobra unos ${money(namedDebt649.monthlyInterest)} de interés al mes (${pct(namedDebt649.aprBps)} anual sobre ${money(namedDebt649.left)}).`, `"${namedDebt649.name}" charges you about ${money(namedDebt649.monthlyInterest)} of interest a month (${pct(namedDebt649.aprBps)} a year on ${money(namedDebt649.left)}).`), pieces: [{ label: namedDebt649.name, minor: namedDebt649.monthlyInterest }], note: null, source: src, lines: 0 };
@@ -13693,6 +13817,13 @@ function figuradaAnswer(c: Ctx, folded: string): BankResult | null {
   const isLow = lowFig && (q || /\b(dime si|tell me if|estoy|ando|am i)\b/.test(folded));
   const isHigh = !isLow && highFig && (/\b(dime si|tell me if|tengo|do i have|am i)\b/.test(folded) || (/\bdineral\b/.test(folded) && q));
   if (!isLow && !isHigh) return null;
+  /* OLA 654 (examen sellado): LA FIGURA SOLO LEE EL MES EN
+   * CURSO — «¿estuve palmado en julio?» y «¿voy a estar
+   * palmado en enero?» servían la lectura de hoy con su
+   * queda de hoy: julio no vive en el libro y enero no ha
+   * pasado. El mes nombrado que no es este saca la frase
+   * de la familia entera. */
+  if (namedMonthNotCurrent(folded, c.key)) return null;
   const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
   const left = reading.left;
   const [yy, mm, dd] = c.today.split("-").map(Number);
@@ -13770,6 +13901,30 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * motor del Plan; la capacidad conserva su pregunta
    * propia (¿puedo?, ¿me alcanza?). */
   if (/(abono|abonar|pay extra|extra a month)/.test(folded) && ((/(cuanto interes|how much interest)/.test(folded)) || (/(extra|mas\b|more\b)/.test(folded) && /(cuando (salgo|termino)|when am i done|when do i finish)/.test(folded)))) return null;
+  /* OLA 654 (examen sellado): DOS FORMAS QUE NO SON UN
+   * CHEQUEO — la ORDEN DE EDICIÓN («cámbiame la renta a 500
+   * en el libro» servía el chequeo de los $500 como si
+   * «cambiar» fuera «gastar»: editar es de la ruta de
+   * captura, no de esta puerta) y el MÍNIMO CON FECHA
+   * («¿puedo pagar el mínimo de la tarjeta el 28?» servía
+   * el sí de hoy: el libro no guarda el día de corte contra
+   * el que se juzga ese pago, y el chequeo sin fecha no
+   * contesta la pregunta con fecha). Las dos cabezas de la
+   * familia (capacidad y factibilidad) llevan la cesión. */
+  if (/^(cambiame|cambia|change|set)\b/.test(folded.trim()) && /(a|to)\s*\$?\s*\d/.test(folded) && /(en el libro|in the book|mi |my )/.test(folded)) return null;
+  if (/(minimo de la tarjeta|pago minimo|card minimum|minimum payment|pay the minimum)/.test(folded) && /(el \d{1,2}\b|on the \d{1,2}(st|nd|rd|th)?\b|el dia \d)/.test(folded)) return null;
+  /* OLA 654 (examen sellado): DOS FORMAS QUE NO SON UN
+   * CHEQUEO — la ORDEN DE EDICIÓN («cámbiame la renta a 500
+   * en el libro» servía el chequeo de los $500 como si
+   * «cambiar» fuera «gastar»: editar es de la ruta de
+   * captura, no de esta puerta) y el MÍNIMO CON FECHA
+   * («¿puedo pagar el mínimo de la tarjeta el 28?» servía
+   * el sí de hoy: el libro no guarda el día de corte contra
+   * el que se juzga ese pago, y el chequeo sin fecha no
+   * contesta la pregunta con fecha). Las dos cabezas de la
+   * familia (capacidad y factibilidad) llevan la cesión. */
+  if (/^(cambiame|cambia|change|set)\b/.test(folded.trim()) && /(a|to)\s*\$?\s*\d/.test(folded) && /(en el libro|in the book|mi |my )/.test(folded)) return null;
+  if (/(minimo de la tarjeta|pago minimo|card minimum|minimum payment|pay the minimum)/.test(folded) && /(el \d{1,2}\b|on the \d{1,2}(st|nd|rd|th)?\b|el dia \d)/.test(folded)) return null;
   // REGLA DE 50 DE HIPOTÉTICO (2026-12-03): la condición con
   // su pregunta de cuánto quedaría es del hipotético, no de
   // la capacidad — esta puerta corre antes (asiento 0-) y en
@@ -16696,6 +16851,12 @@ function reglaAnswer(c: Ctx, folded: string): BankResult | null {
 /* LA TASA A SECAS — «¿a cómo está el cambio?»: la tasa del libro, sin
  * monto que convertir. */
 function tasaAnswer(c: Ctx, folded: string): BankResult | null {
+  /* OLA 654 (examen sellado): LA TASA FUTURA NO VIVE EN LA
+   * MESA — «what's the dollar going to be at in December»
+   * pasaba la puerta de la tasa a secas y servía la de hoy
+   * como si fuera la de diciembre. La misma cesión vive en
+   * el conversor de montos. */
+  if (/(va a estar|va a valer|estara a|going to be at|going to be worth|will the dollar|will it be at)/.test(folded)) return null;
   /* REGLA DE 50 DE CONVERSOR (2026-12-03): la tasa de la
    * INVITADA configurada también se pregunta a secas —
    * «¿a cuánto está el euro?» caía en la rama de euros de
@@ -17926,7 +18087,15 @@ function accionesAnswer(c: Ctx, folded: string, raw: string): BankResult | null 
    * («enviarle a Manda se hace desde Remesas»): nadie sabe
    * lo que mandará y la forma no trae monto ni orden. */
   if (/(cuanto|how much)/.test(folded) && /(voy a (mand|envi)|mandare|enviare|going to send|will i send|am i going to send)/.test(folded)) return null;
-  const who = person?.name ?? (folded.match(/(?:a|para)\s+([a-záéíóúñ]{3,})/)?.[1] ?? "");
+  const whoCaptured = person?.name ?? (folded.match(/(?:a|para)\s+([a-záéíóúñ]{3,})/)?.[1] ?? "");
+  /* OLA 654 (examen sellado, S-acciones-12): «alguien» NO ES
+   * UNA PERSONA — «mándale algo a alguien» servía la tarjeta
+   * nombrando a «Alguien» como si viviera en el libro. La
+   * palabra vaga se trata como lo que es: ninguna persona
+   * nombrada, y la orden sin monto ni persona no propone
+   * nada (la forma asentada con persona o con «quiero»,
+   * AC-22, no se toca). */
+  const who = REMIT_PERSON_STOP.has(foldQ(whoCaptured)) ? "" : whoCaptured;
   const whoLabel = who ? who.charAt(0).toUpperCase() + who.slice(1) : "";
   const actions: BankAction[] = [
     { id: "remit", label: whoLabel ? L(c.lang, `Enviarlo como remesa a ${whoLabel}`, `Send it as a remittance to ${whoLabel}`) : L(c.lang, "Enviarlo como remesa", "Send it as a remittance"), target: "remesas.personas" },
@@ -18522,6 +18691,15 @@ function faroMismoAnswer(c: Ctx, folded: string): BankResult | null {
    * no en el mapa). Las tres formas se nombran y la familia
    * calla: un desvío es peor que el silencio. */
   if (/(contrasena|password)/.test(folded)) return null;
+  /* OLA 654 (examen sellado): DOS TRÁMITES DEL MUNDO que el
+   * puntaje disfrazaba de pantallas — «¿cómo hago la disputa
+   * con el banco?» recibía Importar del banco (la palabra
+   * «banco» puntuaba) y «¿cómo hago para que me aprueben un
+   * préstamo?» recibía la pantalla de los préstamos: ni la
+   * disputa ni la aprobación son tareas de Faro, y un desvío
+   * es peor que el silencio. */
+  if (/(disputa|disputo|disputar|dispute|chargeback)/.test(folded)) return null;
+  if (/(me aprueben|aprueben un|aprueben el|get (a |the |my )?loan approved|loan approval|get approved for)/.test(folded)) return null;
   if (/(como|how).{0,26}\b(pago|pagar|pay)\b.{0,30}(tarjeta|card|cuenta|account|factura|renta|bill|rent|prestamo|loan|deuda|debt)/.test(folded)) return null;
   if (/(apply for|solicit\w*|pedir|pido|borrow).{0,26}(prestamo|loan)/.test(folded)) return null;
   // OLA 25 (Q25-1) — re-cosido en la integración del banco (1.3.383):
@@ -23236,7 +23414,13 @@ function answerSingle(
      * como un pago suelto. La cifra sin período («did I pay
      * $200 for the rent?») sigue siendo de esta puerta: su
      * trabajo es encontrar la línea, no juzgar el monto. */
-    && !(((/cuanto|how much/.test(folded) || /\$\s?\d|\b\d+(?:[.,]\d+)?\s*(dolares|dollars|pesos|cordobas|usd|bucks)\b/.test(folded)) && /(this year|last year|this month|este ano|ano pasado|este mes|since|desde|up to|hasta|in (january|february|march|april|may|june|july|august|september|october|november|december)|en (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre))/.test(folded)))) return yaPagueAnswer(c, folded);
+    && !(((/cuanto|how much/.test(folded) || /\$\s?\d|\b\d+(?:[.,]\d+)?\s*(dolares|dollars|pesos|cordobas|usd|bucks)\b/.test(folded)) && /(this year|last year|this month|este ano|ano pasado|este mes|since|desde|up to|hasta|in (january|february|march|april|may|june|july|august|september|october|november|december)|en (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre))/.test(folded)))
+    /* OLA 654 (examen sellado): el superlativo con medio es
+     * el extremo de extremos — su hueco lo nombra esa familia
+     * como falta — y no el estado de un pago: esta puerta
+     * servía su no-encontrado y cerraba la cascada antes de
+     * que extremos oyera la frase. */
+    && !((/(biggest|priciest|most expensive|largest|mas caro|mas grande|mayor)/.test(folded) && /(paid in|paid with|paying in|in cash|by card|en efectivo|con tarjeta|pagando)/.test(folded)))) return yaPagueAnswer(c, folded);
   // 4 · CUENTA-ORIGEN (¿de qué cuenta…? con monto).
   // OLA 28 (Familia 2, E28-2): el superlativo no es cuenta-origen —
   // «Which account do I owe the most on?» casaba con «which account»
@@ -23901,6 +24085,15 @@ function answerSingle(
    * cedió. El mes nombrado que no es el que corre veta la
    * queda como vetó el gasto en la 637. */
   if (base.kind === "answer" && base.intent === "left" && namedMonthNotCurrent(folded, key) !== null) return { kind: "unknown" };
+  /* OLA 654 (examen sellado): EL MÍNIMO CON FECHA Y LA ORDEN
+   * DE EDICIÓN TAMPOCO LOS SIRVE EL DELEGADO — la capacidad
+   * cede en su cabeza, pero el delegado recogía «¿puedo
+   * pagar el mínimo de la tarjeta el 28?» como un chequeo de
+   * gasto con el monto del mínimo y servía el sí de hoy. El
+   * libro no guarda el día de corte contra el que se juzga
+   * ese pago, y editar una línea no es gastar. */
+  if (base.kind === "answer" && /(minimo de la tarjeta|pago minimo|card minimum|minimum payment|pay the minimum)/.test(folded) && /(el \d{1,2}\b|on the \d{1,2}(st|nd|rd|th)?\b|el dia \d)/.test(folded)) return { kind: "unknown" };
+  if (base.kind === "answer" && /^(cambiame|cambia|change|set)\b/.test(folded.trim()) && /(a|to)\s*\$?\s*\d/.test(folded) && /(en el libro|in the book|mi |my )/.test(folded)) return { kind: "unknown" };
   if (base.kind === "answer" && base.intent === "how") {
     if (/(en (el|la|mi) (juego|partido|examen|clase)|in (the|my) (game|match|exam|class)|last night'?s game|juego de anoche)/.test(folded)) return { kind: "unknown" };
     let namedNoBucket648 = false;
