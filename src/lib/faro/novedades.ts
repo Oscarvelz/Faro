@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.653",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "Cada pregunta se juzga contra el libro que sí tienes",
+      en: "Every question is judged against the book you actually have",
+    },
+    points: {
+      es: [
+        "La deuda nombrada manda: «si pago 200 al mes a la deuda del carro» ya no corre el ensayo sobre todas tus deudas si no tienes deuda del carro, y «¿cuándo termino de pagar la tarjeta?» o «a Carlos» ya no reciben la fecha del plan de otra deuda. La tasa del año pasado y la tasa promedio de un país se declaran como lo que son: datos que tu libro no guarda.",
+        "El sujeto manda también: lo que paga tu hermano, lo que aguanta tu mamá, lo que manda la gente y lo que cobrará la remesadora ya no se contestan con tus cifras ni con tu patrón. Y «¿cuánto me rinde lo del retiro?» ya no recibe el monto guardado como si fuera su rendimiento.",
+      ],
+      en: [
+        "The named debt rules: “if I pay 200 a month on the car loan” no longer runs the trial over all your debts when you hold no car loan, and “when do I finish paying off the card?” or “paying Carlos back” no longer get another debt's plan date. Last year's rate and a country's average rate are declared for what they are: data your book doesn't hold.",
+        "The subject rules too: what your brother pays, what your mom can hold out on, what people send and what the transfer company charges are no longer answered with your figures or your pattern. And “how much does my retirement money earn?” no longer gets the saved amount as if it were its yield.",
+      ],
+    },
+  },
+  {
     version: "1.3.652",
     date: "2026-12-06",
     level: "menor",

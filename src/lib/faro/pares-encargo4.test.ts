@@ -319,11 +319,11 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
   it("el banco llega entero: 941 pares, 1.882 frases", () => {
     assert.equal(total.bien + total.mal + total.sin, 1882);
   });
-  it("el total queda donde la adjudicación lo dejó: bien 1.085 · mal 197 · sin 600 (1.3.637, clase spend del examen sellado: el veto del mes nombrado devuelve al silencio UNA frase de meta que se contestaba mal — «¿Me alcanza el tiempo para juntar 13,900 córdobas… antes de abril?» era mal y ahora calla; las dos frases de escenario con mes (cuotas y protección) conservaron su bien con la excepción de la premisa; ninguna frase empeoró y ningún bien se perdió)", () => {
-    assert.deepEqual(total, { bien: 1085, mal: 197, sin: 600 });
+  it("el total queda donde la adjudicación lo dejó: bien 1.086 · mal 197 · sin 599 (1.3.653, clase de abstenciones del examen sellado: la boca de la brecha aprende «how much am I short» y UNA frase de meta que callaba — «how much am I short for that idea?» — pasa a bien; ninguna frase empeoró y ningún bien se perdió)", () => {
+    assert.deepEqual(total, { bien: 1086, mal: 197, sin: 599 });
   });
-  it("meta verdadera: bien 449 · mal 63 · sin 234 de 746 (1.3.637: la frase de abril, mal→sin por el veto del mes nombrado)", () => {
-    assert.deepEqual(suma(["meta"], "verdadera"), { bien: 449, mal: 63, sin: 234 });
+  it("meta verdadera: bien 450 · mal 63 · sin 233 de 746 (1.3.653: la frase «how much am I short for that idea?», sin→bien por la boca de la brecha)", () => {
+    assert.deepEqual(suma(["meta"], "verdadera"), { bien: 450, mal: 63, sin: 233 });
   });
   it("falta verdadera: bien 141 · mal 14 · sin 40 de 195 (1.3.600: la frase del equipo de salón, sin→bien)", () => {
     assert.deepEqual(porLado.get("falta · verdadera"), { bien: 141, mal: 14, sin: 40 });
