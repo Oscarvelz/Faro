@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.658",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "La mente del Asesor, a la vista",
+      en: "The Advisor's mind, in plain sight",
+    },
+    points: {
+      es: [
+        "El botón para bajar la mente del Asesor ya no espera a que una pregunta falle: vive fijo en la caja, en su renglón «Mente», hasta que la bajas una vez con Wi‑Fi.",
+      ],
+      en: [
+        "The button to get the Advisor's mind no longer waits for a question to fail: it stays in the box, on its own “Mind” row, until you download it once on Wi‑Fi.",
+      ],
+    },
+  },
+  {
     version: "1.3.657",
     date: "2026-12-06",
     level: "menor",
@@ -629,17 +646,17 @@ export const NEWS: NewsEntry[] = [
     date: "2026-12-05",
     level: "grande",
     title: {
-      es: "Un oído nuevo para tus preguntas",
-      en: "A new ear for your questions",
+      es: "Una mente nueva para tus preguntas",
+      en: "A new mind for your questions",
     },
     points: {
       es: [
-        "El Asesor estrena oído: entiende muchas más formas de preguntar lo mismo, entrenado con miles de frases auditadas una por una.",
+        "El Asesor estrena mente: entiende muchas más formas de preguntar lo mismo, entrenado con miles de frases auditadas una por una.",
         "Cuando está seguro, contesta directo. Cuando duda entre dos o tres lecturas, te las muestra para que toques la buena, en vez de adivinar.",
         "Y cuando de plano no entiende, te lo dice: ya no firma una respuesta que no sabe.",
       ],
       en: [
-        "The Advisor has a new ear: it understands many more ways of asking the same thing, trained on thousands of phrases audited one by one.",
+        "The Advisor has a new mind: it understands many more ways of asking the same thing, trained on thousands of phrases audited one by one.",
         "When it is sure, it answers directly. When it hesitates between two or three readings, it shows them to you so you tap the right one, instead of guessing.",
         "And when it truly does not understand, it says so: it no longer signs an answer it does not know.",
       ],

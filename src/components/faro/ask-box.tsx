@@ -325,7 +325,7 @@ export function AskBox() {
       if (asked) oirPregunta(asked);
     }).catch(() => {
       setOidoBaja(null);
-      importToast({ text: L("No pude bajar el oído. Prueba con Wi‑Fi.", "I couldn't download the ear. Try on Wi‑Fi.") });
+      importToast({ text: L("No pude bajar la mente. Prueba con Wi‑Fi.", "I couldn't download the mind. Try on Wi‑Fi.") });
     });
   }
 
@@ -1115,8 +1115,8 @@ export function AskBox() {
                 <div className="ask-chips">
                   <button type="button" className="ask-chip is-fixed" data-anchor="ask-oido-bajar" onClick={bajarOido}>
                     {oidoBaja == null
-                      ? L("Bajar el oído nuevo · 236 MB, una vez", "Get the new ear · 236 MB, once")
-                      : L(`Bajando el oído · ${Math.round(oidoBaja * 100)} %`, `Downloading the ear · ${Math.round(oidoBaja * 100)}%`)}
+                      ? L("Bajar la mente nueva · 236 MB, una vez", "Get the new mind · 236 MB, once")
+                      : L(`Bajando la mente · ${Math.round(oidoBaja * 100)} %`, `Downloading the mind · ${Math.round(oidoBaja * 100)}%`)}
                   </button>
                 </div>
               ) : null}
@@ -1286,6 +1286,24 @@ export function AskBox() {
             {suggestionTrio(chips, entry).map((c) => (
               <button key={c} type="button" className="ask-chip" data-anchor="ask-chip" onClick={() => { setText(c); ask(c); }}>{c}</button>
             ))}
+          </div>
+        </div>
+      ) : null}
+      {/* 1.3.657 · EL OÍDO A LA VISTA (Oscar 12-06 13:43: «si tú no me
+          dices, yo no me entero»): la bajada ya no espera a una
+          pregunta que el banco no sepa; en reposo, mientras el oído no
+          esté en el aparato o haya uno nuevo, su chip vive aquí. */}
+      {!result && session && (!oidoListo || oidoNuevo) && oidoDisponible() ? (
+        <div className="ask-presets" data-anchor="ask-oido-reposo">
+          <span className="ask-presets-label">{L("Mente", "Mind")}</span>
+          <div className="ask-chips">
+            <button type="button" className="ask-chip is-fixed" data-anchor="ask-oido-bajar" onClick={bajarOido}>
+              {oidoBaja == null
+                ? (oidoListo
+                    ? L("Bajar la mente nueva · 236 MB, una vez", "Get the new mind · 236 MB, once")
+                    : L("Bajar la mente del Asesor · 236 MB, una vez", "Get the Advisor's mind · 236 MB, once"))
+                : L(`Bajando la mente · ${Math.round(oidoBaja * 100)} %`, `Downloading the mind · ${Math.round(oidoBaja * 100)}%`)}
+            </button>
           </div>
         </div>
       ) : null}
