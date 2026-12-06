@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.643",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "El relato del mes se pide en tus palabras",
+      en: "The month's story, asked in your words",
+    },
+    points: {
+      es: [
+        "Si preguntas qué tal estuvo tu mes, cómo va un mes con nombre, o pides que te lo resuma rapidito, el Asesor te cuenta el período con sus piezas: lo que entró, lo que salió y tu mayor partida.",
+        "Y el relato sigue siendo solo tuyo: el mes de tu pareja, de tu hermano o de cualquier otra persona no se cuenta con tu libro.",
+      ],
+      en: [
+        "Ask how your month went in your own words, how a named month is going, or ask for it in a nutshell, and the Advisor tells the period's story with its pieces: what came in, what went out, and your biggest bucket.",
+        "And the story is still only yours: your partner's, your brother's, or anyone else's month is not told from your book.",
+      ],
+    },
+  },
+  {
     version: "1.3.642",
     date: "2026-12-06",
     level: "menor",

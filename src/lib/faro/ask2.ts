@@ -15412,12 +15412,17 @@ function relatorAnswer(c: Ctx, folded: string): BankResult | null {
   /* REGLA DE 50 DE RELATOR (2026-12-03): el relato es del
    * dueño del libro y de su dinero — tres vetos en la
    * cabeza. El tercero en parentesco («¿cómo fue el mes de
-   * mi hermano?») recibía mi mes entero. El mundo fuera del
+   * mi hermano?») recibía mi mes entero. OLA 643 (examen
+   * sellado): la lista del parentesco creció con la pareja,
+   * el marido, los novios, los sobrinos, los primos, los
+   * tíos, los cuñados y el jefe — «el mes de mi pareja»
+   * recibía mi mes entero porque «pareja» no estaba en la
+   * lista, y el inglés ganó su espejo. El mundo fuera del
    * libro (el clima, el concierto, la fiesta, el examen, las
    * vacaciones) recibía el relato de mi mes con su etiqueta.
    * Y el período que no se puede fechar («mi primer mes»)
    * caía al mes en curso disfrazado. */
-  if (/\b(mi|su) (hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b|my (brother|sister|husband|wife|son|daughter|partner|father|mother)('s)?\b/.test(folded)) return null;
+  if (/\b(mi|su) (hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio|pareja|marido|novio|novia|sobrino|sobrina|primo|prima|tio|tia|cunado|cunada|jefe)\b|my (brother|sister|husband|wife|son|daughter|partner|father|mother|boyfriend|girlfriend|boss|nephew|niece|cousin|uncle|aunt)('s)?\b/.test(folded)) return null;
   if (/\b(clima|weather|concierto|concert|fiesta|party|partido|examen|exam|boda|wedding|vacaciones|vacation|honeymoon)\b/.test(folded)) return null;
   if (/\b(primer|primera) (mes|semana)|first (month|week)\b/.test(folded)) return null;
   /* REGLA DE 50 DE RELATOR (2026-12-03): las dos bocas
@@ -15429,11 +15434,37 @@ function relatorAnswer(c: Ctx, folded: string): BankResult | null {
    * dueño («cómo me fue», el resumen) ya traen el ancla en
    * sí. El resumen inglés y el «how did I do» entran a la
    * boca: callaban o caían en la aclaración de gustos. */
-  const whereGoes = /(en que se me va|a donde (se )?va mi dinero|en que gasto mas|where does my money go|what do i spend (the )?most|en que se me (esta|va) (yendo|escapando)|se me esta yendo el dinero|where is my money going|where'?s my money going)/.test(folded)
-    && /(dinero|money|gast|spend|compr|pago|pay|cobro|charge)/.test(folded);
-  const howWas = /(como me fue|resumen de|summary of|month'?s summary|how did i do)/.test(folded)
+  const whereGoes = /(en que se me va|en que se me escapa|a donde (se )?va mi dinero|en que gasto mas|where does my (money|cash) go|what do i spend (the )?most|en que se me (esta|va) (yendo|escapando)|se me esta yendo el dinero|where is my (money|cash) going|where'?s my (money|cash) going)/.test(folded)
+    && /(dinero|money|\bplata\b|\bcash\b|gast|spend|compr|pago|pay|cobro|charge)/.test(folded);
+  /* OLA 643 (examen sellado, clase de silencios de relator):
+   * el relato tiene más bocas humanas que el «cómo fue». El
+   * «qué tal estuvo / se portó» con su período, el «cómo va /
+   * viene» del mes en curso, el «how did my September go» y
+   * el «how's October shaping up» del inglés, el «tell me how
+   * … went» y el resumen imperativo («resumime», «give me the
+   * month in a nutshell») callaban enteros: la historia era la
+   * misma y la puerta no oía la forma. Cada boca nueva lleva
+   * el mismo ancla de período o de dinero de la casa, y los
+   * vetos de la cabeza (el tercero, el mundo fuera del libro)
+   * corren antes: «¿qué tal estuvo la fiesta?» sigue fuera. */
+  const anchor643 = /\b(mes|month|ano|year|semana|week|dinero|money|finanzas|gastos|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(folded);
+  /* OLA 643, la frontera con síntesis: el «cómo va» del mes
+   * SIN NOMBRE («¿cómo va mi mes?», "how's my month going?")
+   * es el ritmo comparado de síntesis, fijado por su banco y
+   * por el de relator como vecina — la boca del presente solo
+   * entra con el mes nombrado o con el mes pasado, que es
+   * donde la pregunta pide la historia y no el ritmo. */
+  const namedAnchor643 = /\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december|mes pasado|last month)\b/.test(folded);
+  const howWas = /(como me fue|resumen de|summary of|month'?s summary|how did i do|resumime|resumeme|resumilo)/.test(folded)
     || (/(como fue|como estuvo|how was)/.test(folded)
-      && /\b(mes|month|ano|year|semana|week|dinero|money|finanzas|gastos|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(folded));
+      && /\b(mes|month|ano|year|semana|week|dinero|money|finanzas|gastos|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(folded))
+    || (/(que tal (estuvo|fue|salio|cerro|se porto))/.test(folded) && anchor643)
+    || (/(que tal va|como (va|viene|anda))/.test(folded) && namedAnchor643 && !/(ritmo|pace)\b/.test(folded))
+    || (/(cuentame|contame)\b[^?]{0,34}(como|mes|ano|semana)/.test(folded))
+    || (/how did\b[^?]{0,28}\bgo\b/.test(folded) && /\b(my|last month|this month|the month|january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(folded))
+    || (/(how'?s|how is)\b[^?]{0,24}(going|shaping up|looking)\b/.test(folded) && namedAnchor643 && !/(ritmo|pace)\b/.test(folded))
+    || (/tell me how\b[^?]{0,30}(went|was|did)\b/.test(folded) && anchor643)
+    || (/(give me|gimme)\b[^?]{0,30}(nutshell|summary|the month|my month)\b/.test(folded));
   if (!whereGoes && !howWas) return null;
   const p = periodOf(c, folded);
   /* REGLA DE 50 DE SÍNTESIS (2026-12-03): el relato de un mes
