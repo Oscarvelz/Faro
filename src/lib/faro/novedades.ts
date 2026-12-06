@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.637",
+    date: "2026-12-05",
+    level: "menor",
+    title: {
+      es: "El Asesor reconoce más formas de chequear un gasto",
+      en: "The Advisor recognizes more ways to check a spend",
+    },
+    points: {
+      es: [
+        "Chequear un gasto como se pregunta ya alcanza: «una tele de 600, ¿la puedo agarrar?», «¿estoy bien para gastar 60?», «quiero gastar 200, ¿se puede?», «chequeame si puedo echarle 50 al tanque» y sus formas en inglés reciben el chequeo con tu queda y tu cierre; y un gasto fechado en otro mes ya no se juzga con la queda de este.",
+      ],
+      en: [
+        "Checking a spend the way people ask is enough now: \"a 600 tv, can I grab it?\", \"is $60 for a night out ok?\", \"I want to spend 200, is that doable?\", \"check if I can put 50 in the tank\" and their Spanish forms get the check with your left and your close; and a spend dated in another month is no longer judged against this month's left.",
+      ],
+    },
+  },
+  {
     version: "1.3.636",
     date: "2026-12-05",
     level: "menor",

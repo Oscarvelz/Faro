@@ -13082,6 +13082,36 @@ function figuradaAnswer(c: Ctx, folded: string): BankResult | null {
   };
 }
 
+/* OLA 637 · EL MES NOMBRADO QUE NO ES ESTE: un chequeo de
+ * gasto camina el mes en curso; «¿puedo gastar 100 en enero?»
+ * pide juzgar un mes que el libro no camina, y tanto la
+ * capacidad como el delegado contestaban con la queda de
+ * octubre como si fuera la de enero. La doctrina es la de la
+ * factibilidad («el mes que viene no es este mes»): mes
+ * nombrado y distinto del mes en curso, la puerta no juzga —
+ * la falta la declara el silencio, como en el resto de la
+ * casa. Devuelve el número del mes nombrado si no es el del
+ * libro, y null si no hay mes nombrado o es el suyo. */
+function namedMonthNotCurrent(folded: string, key: string): number | null {
+  for (let i = 1; i <= 12; i++) {
+    const [es, en] = MONTH_LABELS[String(i)];
+    for (const name of [es, en.toLowerCase()]) {
+      const m = new RegExp(`(^|[^a-z])${name}([^a-z]|$)`).exec(folded);
+      if (!m) continue;
+      /* OLA 637: el mes con día pegado es una FECHA-premisa
+       * («el 15 de noviembre», «on November 15»), no el marco
+       * del chequeo: no veta. El mes desnudo («en enero»,
+       * «in January») sí es el marco. */
+      const at = m.index + m[1].length;
+      const before = folded.slice(Math.max(0, at - 8), at);
+      const after = folded.slice(at + name.length, at + name.length + 8);
+      if (/(^|\D)([1-9]|[12]\d|3[01])\s*(de\s*)?$/.test(before) || /^\s*(de\s*)?([1-9]|[12]\d|3[01])\b/.test(after)) continue;
+      return i !== Number(key.slice(5, 7)) ? i : null;
+    }
+  }
+  return null;
+}
+
 function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
   /* REGLA DE 50 DE SIMULADOR (2026-12-03): el ensayo del
    * pago extra no es una capacidad — «si abono $100 extra
@@ -13247,6 +13277,13 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * modo de la compra, no su objeto. */
   const foldedSinPremisa = folded.replace(/a credito|en cuotas|a pagos|a plazos|por adelantado|en dos pagos|on credit|in installments|in (two|three|four|\d+) payments/g, " ");
   if (/(tarjeta|deuda|prestamo|credito|debt|loan|card)/.test(foldedSinPremisa) && /(abono|abonar|pagar|pago|meto|meter|extra|pay)/.test(folded)) return null;
+  /* OLA 637: el mes nombrado que no es el mes en curso veta
+   * el chequeo desnudo — ver namedMonthNotCurrent. La forma
+   * con premisa (el «qué tanto alcanza… en mayo sin afectar»,
+   * canónica del encargo 4) no es un chequeo desnudo: su mes
+   * es la premisa del escenario, y la puerta lo camina como
+   * siempre lo caminó. */
+  if ((namedMonthNotCurrent(folded, c.key) !== null || /(next month|mes (que viene|proximo|siguiente))/.test(folded)) && !/(que tanto alcanza|cuanto me alcanza|cuanto alcanza)/.test(folded) && !/(sin faltar|sin que sufra|sin afectar|sin tocar|sin descuidar|without (hurting|affecting|missing|touching|neglecting)|en partes|a plazos|on monthly installments|in installments|payment plan|plan de pagos)/.test(folded)) return null;
   // El día nombrado también se lee como monto («el 28» → $28): se
   // retira del texto antes de leer las cifras, como hace la prueba.
   const dayM = /(?:el dia|el)\s*(\d{1,2})\b/.exec(folded);
@@ -13335,6 +13372,28 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   const puedoVoice = /\b(puedo|podria|podre|can i|could i)\b/.test(folded);
   const costMine = costPremise && puedoVoice;
   const buyVerb = /(puedo|podria|podre) (comprar|comprarme|gastar|rentar|alquilar)/.test(folded);
+  /* OLA 637 · LAS FORMAS DE LA CALLE DEL CHEQUEO (la clase de
+   * silencios de spend del examen sellado, diagnosticada con
+   * variantes nuevas): la gente chequea un gasto sin el marco
+   * de constructor — la cosa por delante con su pronombre
+   * («una tele de 600, ¿la puedo agarrar?», "a 600 tv, can I
+   * grab it?"), el marco de bienestar («¿estoy bien para
+   * gastar 60?», "is $40 for dinner ok?"), el querer con su
+   * chequeo en la cola («quiero gastar 200…, ¿se puede?»,
+   * "I want to spend 200…, is that doable?"), el pedido de
+   * chequeo («chequeame si puedo echarle 50 al tanque»,
+   * "check if I can put 50 in the tank") y los verbos
+   * ingleses del gasto ("can I drop 530 on a phone"). Todas
+   * piden el mismo juicio y lo sirve el paseo de esta puerta,
+   * que nombra la queda y el cierre — las dos cifras del
+   * chequeo. Las formas canónicas del delegado («¿puedo
+   * gastar $100…?», "can I afford…") no entran aquí: su
+   * cesión de abajo sigue mandando. */
+  const calleVoice = (/(agarrar|agarrarla|agarrarlo|agarrarme|grab)/.test(folded) && puedoVoice)
+    || /(estoy bien para (gastar|comprar)|ando bien para (gastar|comprar)|is (it )?(ok|okay|fine) to (spend|buy|drop)|is \$?\d+ (for|on) .{0,36}\b(ok|okay)\b)/.test(folded)
+    || (/(quiero|quisiera|i want to|i wanna)/.test(folded) && /(gastar|comprar|spend|buy)/.test(folded) && /(se puede|¿?puedo|puede|is (that|it) (doable|ok|okay|possible)|can i|doable)/.test(folded))
+    || (/(chequeame|chequea|checa|fijate|revisame|check|see)/.test(folded) && /(si puedo|si se puede|if i can|if i could)/.test(folded))
+    || (/(can i|could i) (drop|put|grab)/.test(folded) && !/(on the card|on my card|con la tarjeta|en la tarjeta|a la tarjeta|on credit)/.test(folded) && !/without (touching|affecting|moving|using|dipping)/.test(folded));
   const quedaVoice = /(cuanto (me )?(quedaria|quedara|sobraria|restaria)|me quedaria|cuanto (tendre|tendria) (despues|si))/.test(folded);
   const llegaVoice = /(con cuanto (llegaria|llego|llegare)|cuanto (llegaria|llego) a fin de mes|cuanto (me )?(quedaria|quedara|sobraria) a fin de mes|how much would i have left|what would i have left)/.test(folded);
   const totalVoice = /(cuanto (gastaria|gastare|seria|es) (en total|el gasto|de gasto)|gasto total|cuanto (suma|suman))/.test(folded);
@@ -13374,7 +13433,7 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   // premisa, un verbo de gasto o el «me alcanza».
   const premiseVerb = /\bsi\b|compr|gast|rent|alquil|pagar|alcanza|quiero|pienso|voy a/.test(folded);
   if (/(cuanto (es|son)\b)/.test(folded) && !totalVoice && !maxVoice) return null;
-  const hoySingle = hasAmt && amounts.length === 1 && recurring === 0 && /\bhoy\b/.test(folded) && !asumirVerb && !quedaVoice && !llegaVoice;
+  const hoySingle = hasAmt && amounts.length === 1 && recurring === 0 && /\bhoy\b/.test(folded) && !asumirVerb && !quedaVoice && !llegaVoice && !calleVoice;
   if (hoySingle) return null;
   // El «¿cuánto me quedaría si gasto…?» simple sigue siendo del
   // hipotético (su forma cercada, con su parseo de signo y escala);
@@ -13440,7 +13499,14 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   // («el gasto total», «en total») sigue siendo de esta familia:
   // totalVoice bloquea la cesión.
   if (sumAskVoice && !(asumirVerb || cuantoAlcanza || (alcanzaFire && proteccion)) && !quedaVoice && !llegaVoice && !maxVoice && !paydayVoice && !socialVerb && !totalVoice) return null;
-  const fire = llegaVoice || totalVoice || quedaMine || maxVoice || paydayVoice || (hasAmt && (asumirVerb || socialVerb || buyMine || costMine || (multiOrRecur && premiseVerb && !plainQuedaAsk) || (alcanzaFire && proteccion) || declFirst || mesSiGasto)) || (!hasAmt && (asumirVerb || cuantoAlcanza || (alcanzaFire && (proteccion || filterOf(c, folded) !== null || cosaNombrada))));
+  /* OLA 637 · LA SUMA DE LO APARTADO NO ES UN TOTAL QUE FALTA:
+   * «lo apartado cuánto suma ya» encendía la voz del total de
+   * esta puerta y recibía su «me faltan los montos», cuando la
+   * pregunta pide el stock del apartado — su casa es ahorros,
+   * que corre después. Sin verbo de gasto, la suma de lo
+   * apartado o de lo ahorrado cede entera. */
+  if (/(apartad|set aside|set-aside)/.test(folded) && /(suma|suman|add up|adds up)/.test(folded) && !/(gastar|comprar|spend|buy|pagar|pay)/.test(folded)) return null;
+  const fire = llegaVoice || totalVoice || quedaMine || maxVoice || paydayVoice || (hasAmt && (asumirVerb || socialVerb || buyMine || costMine || calleVoice || (multiOrRecur && premiseVerb && !plainQuedaAsk) || (alcanzaFire && proteccion) || declFirst || mesSiGasto)) || (!hasAmt && (asumirVerb || cuantoAlcanza || (alcanzaFire && (proteccion || filterOf(c, folded) !== null || cosaNombrada))));
   if (!fire) return null;
 
   const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
@@ -21760,7 +21826,7 @@ function answerSingle(
   // pregunta de cuánto se puede sacar, y la resta de lo libre
   // nunca se corría. El marco entero (touching|affecting|moving|
   // using) es la trampa, como su gemelo español ya era.
-  const isFreeTrap = /sin (tocar|afectar|mover|usar).{0,24}(ahorro|apartad|guardad)|without (touching|affecting|moving|using)/.test(folded);
+  const isFreeTrap = /sin (meterle mano|meter mano|tocar|afectar|mover|usar).{0,24}(ahorr|apartad|guardad)|without (dipping into|touching|affecting|moving|using)/.test(folded);
   // OLA 27 (Familia 7, Q27-C2 de Cara): LA GUARDA DE OBJETO DE
   // AHORROS. En inglés «save» también guarda PREGUNTAS: «How do I save
   // a question?» y «Where do I see my saved questions?» casaban con el
@@ -21904,7 +21970,7 @@ function answerSingle(
     const flu = flujoCanonAnswer(c, folded, raw);
     if (flu) return flu;
   }
-  if (!isFreeTrap && !esGuardarPregunta && !cargoOrigenVeto && !origenVoice67 && !sinGastoMundo && !deudaRank67 && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set aside|cushion|emergency fund|emergencia|emergencias|emergency|emergencies|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me)/.test(folded)) || /(cuanto (tengo|hay|queda) en|how much (do i have|is) in)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
+  if (!isFreeTrap && !esGuardarPregunta && !cargoOrigenVeto && !origenVoice67 && !sinGastoMundo && !deudaRank67 && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set[ -]aside|cushion|emergency fund|emergencia|emergencias|emergency|emergencies|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me|add up|adds up)/.test(folded)) || /(cuanto (suma|suman|tengo|hay|queda) en|how much (do i have|is) in)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
     // OLA 49 (F6): el rendimiento se juzga antes que el stock —
     // «¿cuánto interés he ganado en mis ahorros?» no es una
     // pregunta por el stock, y recibirlo era contestar otra cosa.
@@ -22376,7 +22442,7 @@ function answerSingle(
    * entre meses) y la suma de ese mes es de historia; sin
    * esta forma, la pregunta caía en silencio con el dato
    * en el libro. */
-  const sumGate5 = /(cuanto (gaste|gasto|gano|gane|entro|ingrese|ingreso|llevo|pago|pague|he pagado|recibi|recibimos|cobre)|cuanto dinero (gaste|gasto|gano|gane|recibi|cobre|pague|compre|entro|ingrese|ingreso)|cuanto recibo|cuanto me (entro|entra|pagaron|depositaron|ingresaron|dieron)|cuanto se (recibio|deposito)|cuanto (pago|cuesta|cuestan|costaron|costo) |cuanto (fue|es|ha sido) lo que (gaste|gano|pague|compre|entro|recibi)|how much (did|do) i (spend|earn|pay)|cuanto he (gastado|ganado|recibido)|cuanto (ha entrado|dinero ha entrado|dinero entro)|cuanto es mi (ingreso|sueldo|salario)|mi ingreso mensual|gasto hormiga|gastos (chicos|pequenos|menores)|how much (did i earn|do i earn|have i earned|has come in|came in)|how much money did i (spend|earn|pay|receive)|how much did i (receive|get paid)|how much have i received|how much (tax|did i pay in tax)|cuanto va (de|del|en) |cuanto (va|vamos) de )|cual fue mi gasto promedio|what was my average ([a-z]+ )?(spend|spending)/;
+  const sumGate5 = /(cuanto (gaste|gasto|gano|gane|entro|ingrese|ingreso|llevo|pago|pague|he pagado|recibi|recibimos|cobre)|cuanto dinero (gaste|gasto|gano|gane|recibi|cobre|pague|compre|entro|ingrese|ingreso)|cuanto recibo|cuanto me (entro|entra|pagaron|depositaron|ingresaron|dieron)|cuanto se (recibio|deposito)|cuanto (pago|cuesta|cuestan|costaron|costo) |cuanto (fue|es|ha sido) lo que (gaste|gano|pague|compre|entro|recibi)|how much (did|do) i (spend|earn|pay)|cuanto he (gastado|ganado|recibido)|cuanto (ha entrado|dinero ha entrado|dinero entro)|cuanto es mi (ingreso|sueldo|salario)|mi ingreso mensual|gasto hormiga|gastos (chicos|pequenos|menores)|how much (did i earn|do i earn|have i earned|has come in|came in)|how much money did i (spend|earn|pay|receive)|how much did i (receive|get paid)|how much have i received|how much (tax|did i pay in tax)|cuanto va (de|del|en) |cuanto (va|vamos) de )|cual fue mi gasto promedio|what was my average ([a-z]+ )?(spend|spending)|what'?s my ([a-z]+ )?spending (for|in|on) |what is my ([a-z]+ )?spending (for|in|on) /;
   /* EL HUECO 2 DE COBERTURA: la marca de comparación con su
    * segundo período manda sobre la lista y la suma coloquial —
    * «¿en qué gasté más esta semana comparado con la pasada?» es
@@ -22524,7 +22590,7 @@ function answerSingle(
   // próximos 3 días», «what comes in the next 3 days», «come due in
   // two weeks»): la palabra de vencimiento manda y el horizonte la
   // acompaña a 30 caracteres.
-  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|payments? are coming|cuales son mis cuotas|proximo pago|next payment|next due|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|something due|overdue|what'?s next|que pago tengo|que me toca pagar|que tengo que cobra|que hay que cobra|que cobro|proximo cobro|next collection|what do i have to collect|cobros? vien|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded) && !/(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|mas pequen[oa]|menor|mas barat[oa]|mas baj[oa]|mas chic[oa]|biggest|largest|most expensive|highest|strongest|smallest|cheapest|lowest|weakest)/.test(folded)) return agendaAnswer(c, folded); // REGLA DE 50 DE EXTREMOS (2026-12-03): un superlativo en la frase es un ranking, no lo que viene — «what is my most expensive due?» es el extremo de la cuota, y esta puerta (what.*due) lo robaba a la agenda en inglés.
+  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|payments? are coming|cuales son mis cuotas|proximo pago|next payment|next due|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|algo por pagar|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|anything (i )?(gotta|have to) pay|something due|overdue|what'?s next|que pago tengo|que me toca pagar|que tengo que cobra|que hay que cobra|que cobro|proximo cobro|next collection|what do i have to collect|cobros? vien|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded) && !/(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|mas pequen[oa]|menor|mas barat[oa]|mas baj[oa]|mas chic[oa]|biggest|largest|most expensive|highest|strongest|smallest|cheapest|lowest|weakest)/.test(folded)) return agendaAnswer(c, folded); // REGLA DE 50 DE EXTREMOS (2026-12-03): un superlativo en la frase es un ranking, no lo que viene — «what is my most expensive due?» es el extremo de la cuota, y esta puerta (what.*due) lo robaba a la agenda en inglés.
   // 6a · RANKING DE FUENTES Y PESO (la ampliación): entra solo con
   // la marca de la fuente, del orden o del peso. Va antes del
   // relator y de extremos porque esas marcas no son suyas: la
@@ -22695,6 +22761,13 @@ function answerSingle(
   // (spend/free/left/how) eran las únicas de la casa sin reparación:
   // «quda» y «lfet» morían aquí con la puerta reparada encima.
   const base: AskResult = answerQuestion(state, key, lang, names, rawR, parseCtx, today, c.mode);
+  /* OLA 637: el delegado juzgaba el gasto contra el mes en
+   * curso aunque la frase nombrara otro mes («¿puedo gastar
+   * 100 en enero?» recibía la queda de octubre con rótulo de
+   * enero). Mes nombrado y distinto del mes en curso, el
+   * chequeo de gasto no se sirve: la falta queda en silencio,
+   * como manda namedMonthNotCurrent. */
+  if (base.kind === "answer" && base.intent === "spend" && namedMonthNotCurrent(folded, key) !== null && !/(sin faltar|sin que sufra|sin afectar|sin tocar|sin descuidar|without (hurting|affecting|missing|touching|neglecting)|en partes|a plazos|on monthly installments|in installments|payment plan|plan de pagos)/.test(folded)) return { kind: "unknown" };
   if (base.kind === "answer") {
     /* LAS BARRAS QUE SUMAN del delegado (censo de figuras; puerto
      * de la Rama Agente, 1.3.449): cuando las piezas del delegado

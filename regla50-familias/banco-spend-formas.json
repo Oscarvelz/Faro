@@ -1,0 +1,173 @@
+[
+ {
+  "id": "SF-01",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "una tele de 600, ¿la puedo agarrar?",
+  "en": "a 600 tv, can I grab it?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$530.01",
+    "$69.99"
+   ],
+   "sustancia": "el chequeo del gasto contra la queda"
+  }
+ },
+ {
+  "id": "SF-02",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿estoy bien para gastar 60 en una salida hoy?",
+  "en": "is $60 for a night out tonight ok?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$530.01",
+    "$470.01"
+   ],
+   "sustancia": "el chequeo del gasto contra la queda"
+  }
+ },
+ {
+  "id": "SF-03",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "quiero gastar 200 en el cumpleaños, ¿se puede?",
+  "en": "I want to spend 200 on the birthday, is that doable?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$530.01",
+    "$330.01"
+   ],
+   "sustancia": "el chequeo del gasto contra la queda"
+  }
+ },
+ {
+  "id": "SF-04",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "chequeame si puedo echarle 40 al carro",
+  "en": "check if I can put 40 in the tank",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$530.01",
+    "$490.01"
+   ],
+   "sustancia": "el chequeo del gasto contra la queda"
+  }
+ },
+ {
+  "id": "SF-05",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿me da para unos zapatos de 120?",
+  "en": "can I drop 120 on a jacket?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$530.01",
+    "$410.01"
+   ],
+   "sustancia": "el chequeo del gasto contra la queda"
+  }
+ },
+ {
+  "id": "SF-06",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿puedo pasar 200 con la tarjeta?",
+  "en": "can I put 200 on the card?",
+  "esperada": {
+   "tipo": "abstencion",
+   "razon": "falta-dato"
+  }
+ },
+ {
+  "id": "SF-07",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "lo apartado cuánto suma ya",
+  "en": "what does my set-aside add up to by now",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [
+    "$300.00"
+   ],
+   "sustancia": "el chequeo del gasto contra la queda"
+  }
+ },
+ {
+  "id": "SF-08",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿cuánto puedo usar sin meterle mano a lo ahorrado?",
+  "en": "how much can I use without dipping into what I saved?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "total",
+   "cifras": [],
+   "sustancia": "el chequeo del gasto contra la queda"
+  }
+ },
+ {
+  "id": "SF-09",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "esta semana tengo algo por pagar?",
+  "en": "anything I gotta pay this week?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "agenda",
+   "cifras": [],
+   "sustancia": "el chequeo del gasto contra la queda"
+  }
+ },
+ {
+  "id": "SF-10",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿cuánto llevo de gasolina?",
+  "en": "what's my gas spending for October?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "historia",
+   "cifras": [
+    "$120.00"
+   ],
+   "sustancia": "el chequeo del gasto contra la queda"
+  }
+ },
+ {
+  "id": "SF-11",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿puedo gastar 100 en enero?",
+  "en": "can I spend 100 in January?",
+  "esperada": {
+   "tipo": "abstencion",
+   "razon": "falta-dato"
+  }
+ },
+ {
+  "id": "SF-12",
+  "familia": "spend",
+  "clase": "construccion",
+  "es": "¿puedo gastar $100 sin tocar mis ahorros?",
+  "en": "can I spend $100 without touching my savings?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "total",
+   "cifras": [],
+   "sustancia": "el libre sin tocar el ahorro es de total"
+  }
+ }
+]

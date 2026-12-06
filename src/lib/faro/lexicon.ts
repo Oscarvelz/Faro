@@ -78,6 +78,8 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
     intent: "free",
     patterns: [
       /sin (tocar|afectar|mover|usar).{0,24}(ahorro|apartad|guardad|reserva)/,
+      /sin (meterle mano|meter mano).{0,24}ahorr/,
+      /cuanto puedo (usar|gastar|puse).{0,48}sin .{0,24}ahorr/,
       /sin (tocar|afectar|mover) (mi|mis|lo|el|los|la)/,
       /cuanto puedo (sacar|retirar|gastar sin)/,
       /cuanto (tengo|hay|queda) libre/,
@@ -100,6 +102,8 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
       /\b(nada|algo) libre\b/,
       /\b(anything|nothing) free\b/,
       /without (touching|affecting|moving|using) (my |the )?(savings|set[- ]aside|reserves)/,
+      /without dipping into/,
+      /how much can i (use|puse|spend).{0,48}without/,
       /what('s| is) left over/,
       /spare cash/,
     ],
