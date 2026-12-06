@@ -50,6 +50,27 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.662",
+    date: "2026-12-06",
+    level: "grande",
+    title: {
+      es: "Lo nuevo te llega solo, y la ventana obedece",
+      en: "New versions reach you on their own, and the window obeys",
+    },
+    points: {
+      es: [
+        "La perilla nueva de los avisos, el punto sobre la línea divisora, ya estaba publicada y tu teléfono seguía con la pestaña anterior: la sesión no recargaba. Ahora Faro busca la actualización cada vez que vuelve al frente y entra solo en cuanto está lista, sin interrumpirte a media escritura.",
+        "Con la ventana de avisos abierta, el botón de atrás la cierra primero, plegándose con su transición, también por la ruta de la cáscara de Android, que era la que fallaba. Solo con la ventana ya cerrada el botón hace su trabajo normal.",
+        "La pregunta de salida y el paso atrás de siempre quedan intactos: nada cambia cuando la ventana está cerrada.",
+      ],
+      en: [
+        "The new notices knob, the dot on the divider line, was already published and your phone still showed the old tab: the session never reloaded. Faro now checks for the update every time it comes back to the front and steps into it as soon as it is ready, without interrupting you mid-writing.",
+        "With the notices window open, the Back button closes it first, folding away with its transition, also on the Android shell's route, which was the one that failed. Only with the window already closed does the button do its normal work.",
+        "The exit question and the usual step back stay exactly as they were: nothing changes while the window is closed.",
+      ],
+    },
+  },
+  {
     version: "1.3.661",
     date: "2026-12-06",
     level: "menor",

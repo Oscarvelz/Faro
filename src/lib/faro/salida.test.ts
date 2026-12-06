@@ -44,6 +44,14 @@ describe("la ley de la salida — desde Ajustes no se sale de la app", () => {
     assert.match(provider, /const onRootBack = \(\) => \{\s*if \(confirmRef\.current\) return;/);
   });
 
+  it("el Atrás de raíz ofrece primero el toque a la ventana de avisos (ola 662)", () => {
+    // Orden de Oscar desde su teléfono (2026-12-06): con la ventana
+    // abierta, el atrás de la cáscara la cierra primero — la ruta de
+    // raíz lanza el «faro-back» cancelable antes de mirar la sección
+    // o preguntar la salida, como ya hacía la ruta de popstate.
+    assert.match(provider, /if \(!window\.dispatchEvent\(new CustomEvent\("faro-back", \{ cancelable: true \}\)\)\) return;\s*if \(!isMainSection\(uiRef\.current\.section\)\) \{ guardPanelExit\(leaveSettings\); return; \}/);
+  });
+
   it("leaveSettings aterriza en la última principal o en Central, y rearma la guardia", () => {
     assert.match(provider, /const leaveSettings = \(\) => \{/);
     assert.match(provider, /section: "desk",/);

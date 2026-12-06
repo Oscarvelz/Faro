@@ -751,6 +751,18 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
     // of asking, and with the question already up it does nothing.
     const onRootBack = () => {
       if (confirmRef.current) return;
+      /* OLA 662 (orden de Oscar desde su teléfono, 2026-12-06): LA
+       * VENTANA DE AVISOS VA PRIMERA TAMBIÉN EN ESTA RUTA. Cuando la
+       * cáscara no encuentra paso de historial, el atrás llega por
+       * «faro-root-back» y esta ruta iba directa a Ajustes o a la
+       * pregunta de salida sin ofrecerle el toque a la ventana — en
+       * su teléfono, atrás con la ventana abierta preguntaba la
+       * salida con la ventana abierta encima. La ruta de popstate
+       * sí lanza el «faro-back» cancelable antes de retroceder; esta
+       * hace lo mismo: si la ventana está abierta, la cancela, se
+       * pliega con su transición y el atrás se gasta ahí; solo con
+       * la ventana cerrada el atrás sigue su camino normal. */
+      if (!window.dispatchEvent(new CustomEvent("faro-back", { cancelable: true }))) return;
       if (!isMainSection(uiRef.current.section)) { guardPanelExit(leaveSettings); return; }
       showExitConfirmRef.current();
     };

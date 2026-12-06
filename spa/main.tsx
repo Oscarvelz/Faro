@@ -311,6 +311,27 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
         });
       });
       setInterval(() => void reg.update(), 60 * 60 * 1000);
+      // OLA 662 (Oscar's phone, 2026-12-06): his phone kept showing the pre-660 panel tab
+      // hours after 1.3.660 was live and verified — the published CSS was already the 36px
+      // dot, but his session never reloaded into it: the update check ran on the hourly
+      // timer and on fresh navigations, and a session that only ever comes back to the
+      // foreground (the way the app is actually used, above all inside the Android shell)
+      // could sit on the old build indefinitely. Two landings added: every return to the
+      // foreground asks for an update check at once, and a controller change — a new
+      // worker taking over by any road, including one installed before this page's
+      // listeners attached — lands the same guarded reload. The first-install case is
+      // excluded (no controller at boot means nothing was replaced), and the reload
+      // still waits for the user's hands to be free, by the 1.3.163 rule above.
+      const hadController = !!navigator.serviceWorker.controller;
+      let controllerReloaded = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!hadController || controllerReloaded) return;
+        controllerReloaded = true;
+        reloadWhenClear();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") void reg.update().catch(() => undefined);
+      });
     }).catch(() => undefined);
   });
 }
