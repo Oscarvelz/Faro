@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.647",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "La suma también sabe lo que no puede medir",
+      en: "The sum also knows what it can't measure",
+    },
+    points: {
+      es: [
+        "«¿Cuánto gasté en efectivo?» o «con la tarjeta» ya no recibe tu mes entero como si el medio no se hubiera nombrado: tu libro no anota el medio de pago, y el Asesor lo dice — las líneas guardan cuánto y cuándo, no con qué. Si el medio se anota en la línea, la pregunta se contesta con él.",
+        "La suma es solo de tu libro y de ti: «¿cuánto gasta una familia en comida?» es una estadística del mundo y ya no se contesta con tu comida, y «¿y en eso cuánto se me fue?», sin un mensaje previo que le dé a «eso» su nombre, ya no se rellena con el mes entero.",
+      ],
+      en: [
+        "“How much did I spend in cash?” or “with the card” no longer gets your whole month as if the means hadn't been named: your book doesn't record the payment means, and the Advisor says so — lines hold how much and when, not with what. If the means is recorded on the line, the question answers with it.",
+        "The sum belongs to your book and to you alone: “how much does a family spend on food?” is a statistic of the world and is no longer answered with your food, and “and how much went on that?”, with no earlier message to give “that” its name, is no longer filled in with the whole month.",
+      ],
+    },
+  },
+  {
     version: "1.3.646",
     date: "2026-12-06",
     level: "menor",

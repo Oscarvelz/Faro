@@ -4953,6 +4953,30 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
    * de dinero no es mi historia: «¿cuánto paga mi hermano en
    * suscripciones?» se servía con MI mes entero. */
   if (/((paga|gasta|cobra|gana|ahorra|debe) (mi|su) (hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b)|((mi|su) (hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio) (paga|gasta|cobra|gana|ahorra|debe)\b)/.test(folded)) return { kind: "unknown" };
+  /* OLA 647 (examen sellado, clase de abstenciones): EL MEDIO
+   * TAMPOCO VIVE EN LA SUMA. «¿Cuánto gasté en efectivo?» en
+   * español caía en el veredicto del nombre desconocido — la
+   * razón equivocada: el efectivo no es un nombre que falte,
+   * es un dato que ninguna línea anota — y su gemela inglesa
+   * y «con la tarjeta» servían el mes entero como si el medio
+   * no se hubiera nombrado. La doctrina es la de la 645 en
+   * ya-pague, dicha aquí en la familia de la suma: el hueco
+   * se nombra como falta, con su puerta. La unión con una
+   * parte medible NO entra aquí: «¿cuánto gasté en zapatos
+   * o en efectivo?» la sirve la propia historia sumando lo
+   * medible y declarando la parte del medio en su veredicto
+   * (ola P4 de prejuicio, F6) — este brazo solo manda cuando
+   * el medio es el único calificador y ningún filtro
+   * resuelve. */
+  if (/(en efectivo|con (la|mi|una) tarjeta|por transferencia|en cheque|con cheque|in cash|with (the|my|a) (credit )?card|by (transfer|check|card))\b/.test(folded)
+    && /(gast|spend|spent|pagu|paid|pay|compr|bought)/.test(folded)
+    && !filterOf(c, folded)) {
+    return {
+      kind: "answer", family: "falta",
+      verdict: L(c.lang, "Tu libro no anota el medio de pago: las líneas guardan cuánto y cuándo se gastó, no si fue en efectivo, con tarjeta o por transferencia — esa parte de tu gasto no se puede medir desde el libro. Si el medio se anota en la línea, la pregunta se contesta con él.", "Your book doesn't record the payment means: lines hold how much and when it was spent, not whether it was cash, card or transfer — that part of your spending can't be measured from the book. If the means is recorded on the line, the question answers with it."),
+      pieces: [], note: null, source: ["asesor.lectura"], lines: 0,
+    };
+  }
   const p = periodOf(c, folded);
   /* POD 3 · ALCANCE TEMPORAL (2026-11-29): el período que termina
    * ANTES de que el libro empiece recibía «$0.00» como si el libro
@@ -5044,6 +5068,20 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
      * pregunta. El sujeto general saca la frase de la
      * suma, como el tercero nombrado ya lo hacía. */
     || (/\b(la gente|people|los demas|everyone)\b/.test(folded) && /(gasta|gastan|spend|spends)/.test(folded))
+    /* OLA 647 (examen sellado): el sujeto genérico con su
+     * nombre — «¿cuánto gasta una familia nica en comida?»,
+     * "how much does a family spend on food?" — es la misma
+     * estadística del mundo que el brazo de la gente ya
+     * cedía: la suma es del dueño del libro, y una familia
+     * cualquiera no vive en él. */
+    || (/\b(una|un|a|an) [a-zñ]{0,14} ?(familia|family|persona|person|hogar|household)\b/.test(folded) && /(gasta|gastan|spend|spends)/.test(folded))
+    /* OLA 647 (examen sellado): EL DEÍCTICO DESNUDO. «¿Y en
+     * eso cuánto se me fue?» servía el mes entero: «eso» no
+     * nombra filtro alguno y, sin mensaje previo, no tiene a
+     * qué referirse. Con referente («en eso del súper») el
+     * filtro resuelve y la suma manda; sin él, la familia
+     * cede en vez de disfrazar el mes de respuesta. */
+    || (/(en eso|en esa|en ese|on that|in that)\b/.test(folded) && /(cuanto|cuanta|how much)/.test(folded) && /(gast|se me fue|se fue|spend|spent|went)/.test(folded) && !filterOf(c, folded))
     || /(deberia|debiera)( haber)? gast|should i (spend|be spending|have (spent|paid|bought))/.test(folded)
     || (/(gastare|gastara|gastar|will spend|will i spend)/.test(folded) && /(proximo mes|mes que viene|mes entrante|next month)/.test(folded))) {
     return { kind: "unknown" };
