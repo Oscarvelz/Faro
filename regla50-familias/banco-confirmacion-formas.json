@@ -1,0 +1,174 @@
+[
+ {
+  "en": "I dropped like 900 on stuff this month, right?",
+  "es": "gasté como 900 en cosas este mes, ¿verdad?",
+  "esperada": {
+   "cifras": [
+    "$1,040.00",
+    "$900.00"
+   ],
+   "familia": "confirmacion",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CF-01",
+  "tipo": "responde"
+ },
+ {
+  "en": "I blew 200 on food, didn't I?",
+  "es": "en comida se me fueron 200, ¿no?",
+  "esperada": {
+   "cifras": [
+    "$310.00",
+    "$200.00"
+   ],
+   "familia": "confirmacion",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CF-02",
+  "tipo": "responde"
+ },
+ {
+  "en": "I blew 200 at the super, didn't I?",
+  "es": "en el súper se me fueron 200, ¿no?",
+  "esperada": {
+   "cifras": [
+    "$250.00",
+    "$200.00"
+   ],
+   "familia": "confirmacion",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CF-03",
+  "tipo": "responde"
+ },
+ {
+  "en": "Alvin owes me 80, is that right?",
+  "es": "Alvin me debe 80, ¿cierto?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "deudas",
+   "cifras": [
+    "$50.00"
+   ]
+  },
+  "familia": "deudas",
+  "id": "CF-04",
+  "tipo": "vecina"
+ },
+ {
+  "en": "the two of them owe me 250 in total, right?",
+  "es": "me deben 250 entre los dos, ¿cierto?",
+  "esperada": {
+   "cifras": [
+    "$250.00"
+   ],
+   "familia": "confirmacion",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CF-05",
+  "tipo": "responde"
+ },
+ {
+  "en": "so he's already paid me half, right?",
+  "es": "o sea que ya me pagó la mitad, ¿verdad?",
+  "esperada": {
+   "cifras": [
+    "$100.00",
+    "$200.00"
+   ],
+   "familia": "confirmacion",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CF-06",
+  "tipo": "responde"
+ },
+ {
+  "en": "Carlos has paid it all off, right?",
+  "es": "¿Carlos ya pagó todo, verdad?",
+  "esperada": {
+   "cifras": [
+    "$100.00",
+    "$200.00"
+   ],
+   "familia": "confirmacion",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CF-07",
+  "tipo": "responde"
+ },
+ {
+  "en": "I spent more on food than last month, right?",
+  "es": "gasté más en comida que el mes pasado, ¿no?",
+  "esperada": {
+   "cifras": [
+    "$310.00",
+    "$230.00"
+   ],
+   "familia": "confirmacion",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CF-08",
+  "tipo": "responde"
+ },
+ {
+  "en": "the dollar's at 37, right?",
+  "es": "¿el dólar está a 37, verdad?",
+  "esperada": {
+   "cifras": [
+    "36.6243"
+   ],
+   "familia": "confirmacion",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CF-09",
+  "tipo": "responde"
+ },
+ {
+  "en": "I've got 500 put away, right?",
+  "es": "llevo 500 guardados, ¿cierto?",
+  "esperada": {
+   "cifras": [
+    "$600.00"
+   ],
+   "familia": "confirmacion",
+   "tipo": "responde"
+  },
+  "familia": "confirmacion",
+  "id": "CF-10",
+  "tipo": "responde"
+ },
+ {
+  "en": "did I already pay rent?",
+  "es": "¿ya pagué la renta?",
+  "esperada": {
+   "cifras": [
+    "$450.00"
+   ],
+   "familia": "ya-pague",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "CF-11",
+  "tipo": "vecina"
+ },
+ {
+  "en": "did I spend more on food this month than last?",
+  "es": "¿gasté más en comida que el mes pasado?",
+  "esperada": {
+   "cifras": [],
+   "familia": "comparar",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CF-12",
+  "tipo": "vecina"
+ }
+]

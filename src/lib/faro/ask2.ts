@@ -2019,6 +2019,12 @@ function yaPagueAnswer(c: Ctx, folded: string): BankResult {
     if (/tarjeta|card/.test(cf) || (l.categoryId === "f-creditos" && !l.loanId)) w.push("tarjeta card");
     if (/\bseguro\b|insurance/.test(cf)) w.push("seguro insurance");
     if (l.subId === "f.casa.servicios" || /\bluz\b/.test(cf)) w.push("luz electric electricity light utilities servicios");
+    /* OLA 638: la línea de la renta también gana su clase en el
+     * otro idioma, derivada de su propio concepto como las demás:
+     * sin ella, «did I already pay rent?» no encontraba la línea
+     * «Renta» y la familia declaraba no hallarla, con la renta
+     * pagada en el libro. */
+    if (/\b(renta|alquiler|arriendo|rent)\b/.test(cf)) w.push("renta alquiler arriendo rent");
     return w.join(" ");
   };
   const wordHit = lines.find((l) => nameHit(`${l.concept} ${c.names.cat(l.categoryId)} ${c.names.sub(l.subId)} ${namesOther.cat(l.categoryId)} ${namesOther.sub(l.subId)} ${classWordsOf(l)}`));
@@ -16450,7 +16456,14 @@ function confirmacionAnswer(c: Ctx, folded: string, raw: string): BankResult | n
   // afirmación con su signo de pregunta.
   const cue = /(verdad|es cierto|es verdad|no es asi|cierto|is it true|is that right|right(\?|\.)?\s*$)/.test(folded)
     || /^¿?(gaste|pague|compre|ahorre|guarde|spent|paid|bought|saved)\b/.test(folded.trim())
-    || /\b(did i (spend|pay|buy|save)|have i (spent|paid|bought|saved))\b/.test(folded);
+    || /\b(did i (spend|pay|buy|save)|have i (spent|paid|bought|saved))\b/.test(folded)
+    /* OLA 638 (clases del examen sellado): la muletilla de cierre
+     * también es «¿no?» en español y «didn't I?» / «isn't it?»
+     * en inglés — sin ellas, la afirmación con su coletilla más
+     * común no se oía como afirmación y la familia callaba o
+     * cedía el turno a la puerta vecina. */
+    || /\bno\s*\?\s*$/.test(folded)
+    || /\b(didn'?t (i|he|she|we|they)|isn'?t it)\b/.test(folded);
   /* POD 3 · DESCONFIANZA 3 (2026-11-29): dos afirmaciones sin
    * monto callaban enteras — la del CERO («ayer no gasté nada,
    * ¿cierto?») y la de la DUPLICACIÓN («pagué la tarjeta dos
@@ -16674,6 +16687,76 @@ function confirmacionAnswer(c: Ctx, folded: string, raw: string): BankResult | n
       };
     }
   }
+  /* OLA 638 (clases del examen sellado): DOS AFIRMACIONES SIN
+   * MONTO que la puerta dejaba caer por su exigencia de cifra.
+   * (i) LA COMPARACIÓN DEL MISMO FILTRO CONTRA EL MES PASADO
+   * («gasté más en comida que el mes pasado, ¿no?»): la señal
+   * manda — sin coletilla la pregunta es de comparar y queda
+   * suya; con coletilla se juzga aquí, con las dos cifras del
+   * filtro, este mes contra el pasado. (ii) EL PAGO DE UNA
+   * PERSONA AFIRMADO ENTERO O POR LA MITAD («o sea que ya me
+   * pagó la mitad, ¿verdad?», «so he's already paid me half,
+   * right?»): se juzga contra sus eventos — lo prestado y lo
+   * abonado viven en peopleOf — y la persona sin nombre se
+   * resuelve solo si hay UNA con abonos: con dos candidatas la
+   * familia cede, porque adivinar el sujeto es otra cosa. Las
+   * dos ramas piden la coletilla EXPRESA (tagCue638), no la
+   * señal entera: la señal también oye la apertura «¿gasté…?»,
+   * que es la forma de la pregunta de comparar — sin coletilla
+   * la comparación queda de comparar, que es su casa. */
+  const tagCue638 = /(verdad|es cierto|es verdad|cierto|is it true|is that right|right(\?|\.)?\s*$|\bno\s*\?\s*$|didn'?t (i|he|she|we|they)|isn'?t it)/.test(folded);
+  if (tagCue638 && /(gaste|gasto|spent|spend)\b/.test(folded) && /\b(mas|menos|more|less)\b/.test(folded) && /(que el mes pasado|que la del mes pasado|than last month|than the month before)\b/.test(folded)) {
+    const filtC = filterOf(c, folded);
+    if (filtC) {
+      const sumC = (k: string) => allLines(c).filter((l) => l.monthKey === k && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && filtC(l)).reduce((a, l) => a + view(c, l), 0);
+      const curC = sumC(c.key); const prevC = sumC(prevKey(c.key));
+      const gtC = /\b(mas|more)\b/.test(folded);
+      const yesC = gtC ? curC > prevC : curC < prevC;
+      return {
+        kind: "answer", family: "confirmacion",
+        verdict: L(c.lang, `${yesC ? "Sí" : "No"}: eso suma ${c.money(curC)} este mes contra ${c.money(prevC)} del mes pasado — diferencia de ${c.money(Math.abs(curC - prevC))}.`, `${yesC ? "Yes" : "No"}: that adds up to ${c.money(curC)} this month against ${c.money(prevC)} last month — a difference of ${c.money(Math.abs(curC - prevC))}.`),
+        pieces: [{ label: L(c.lang, "Este mes", "This month"), minor: curC }, { label: L(c.lang, "El mes pasado", "Last month"), minor: prevC }],
+        note: null, source: ["historial.stream"], lines: 0,
+      };
+    }
+  }
+  if (tagCue638) {
+    const allClaim = /(pago|paid|pay)\b[^?]*\b(todo|toda|all|everything|it all|off)\b|\bpaid (it all|all of it|everything|me back in full)\b/.test(folded);
+    const halfClaim = /(pago|paid|pay)\b[^?]*\b(la mitad|mitad|half)\b|\bpaid me half\b/.test(folded);
+    if (allClaim || halfClaim) {
+      const owed638 = peopleOf(c.state, "owed", c.today).filter((p) => p.active > 0);
+      const lentOf638 = (p: (typeof owed638)[number]) => p.events.filter((e) => e.kind === "loan").reduce((a, e) => a + e.view, 0);
+      const paidOf638 = (p: (typeof owed638)[number]) => p.events.filter((e) => e.kind === "pay").reduce((a, e) => a + e.view, 0);
+      const named638 = owed638.filter((p) => folded.includes(foldQ(p.name)) || personNamedIn(folded, p.name));
+      const withPays = owed638.filter((p) => paidOf638(p) > 0);
+      const person638 = named638.length === 1 ? named638[0] : (named638.length === 0 && withPays.length === 1 ? withPays[0] : null);
+      if (person638) {
+        const lent638 = lentOf638(person638); const paid638 = paidOf638(person638); const left638 = person638.left;
+        if (lent638 > 0) {
+          if (allClaim) {
+            const yesA = left638 === 0;
+            return {
+              kind: "answer", family: "confirmacion",
+              verdict: yesA
+                ? L(c.lang, `Sí: ${person638.name} ya pagó todo — abonó ${c.money(paid638)} de los ${c.money(lent638)} que le prestaste.`, `Yes: ${person638.name} has paid it all — ${c.money(paid638)} paid of the ${c.money(lent638)} you lent.`)
+                : L(c.lang, `No: ${person638.name} ha abonado ${c.money(paid638)} de los ${c.money(lent638)} que le prestaste; todavía te debe ${c.money(left638)}.`, `No: ${person638.name} has paid ${c.money(paid638)} of the ${c.money(lent638)} you lent; ${c.money(left638)} is still owed to you.`),
+              pieces: [{ label: L(c.lang, "Abonado", "Paid"), minor: paid638 }, { label: L(c.lang, "Le queda", "Still owed"), minor: left638 }],
+              note: null, source: ["cobros.mideben"], lines: 0,
+            };
+          }
+          const yesH = paid638 * 2 >= lent638;
+          return {
+            kind: "answer", family: "confirmacion",
+            verdict: yesH
+              ? L(c.lang, `Sí: ${person638.name} ya te pagó la mitad — abonó ${c.money(paid638)} de los ${c.money(lent638)}; le quedan ${c.money(left638)}.`, `Yes: ${person638.name} has already paid you half — ${c.money(paid638)} paid of ${c.money(lent638)}; ${c.money(left638)} to go.`)
+              : L(c.lang, `No: ${person638.name} ha abonado ${c.money(paid638)} de los ${c.money(lent638)} — la mitad serían ${c.money(Math.round(lent638 / 2))}; todavía te debe ${c.money(left638)}.`, `No: ${person638.name} has paid ${c.money(paid638)} of ${c.money(lent638)} — half would be ${c.money(Math.round(lent638 / 2))}; ${c.money(left638)} is still owed to you.`),
+            pieces: [{ label: L(c.lang, "Abonado", "Paid"), minor: paid638 }, { label: L(c.lang, "Le queda", "Still owed"), minor: left638 }],
+            note: null, source: ["cobros.mideben"], lines: 0,
+          };
+        }
+      }
+    }
+  }
   if (!cue || !amounts.length) return null;
   /* REGLA DE 50 DE CONFIRMACIÓN (2026-12-03): la afirmación
    * sobre un TERCERO no se juzga con mi libro — «Mi hermano
@@ -16683,11 +16766,62 @@ function confirmacionAnswer(c: Ctx, folded: string, raw: string): BankResult | n
    * posesivo, la familia cede entera (el dato de un tercero
    * es falta, y lo declara su propia puerta). */
   if (/(\b(mi|su)\s+(hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b|\b(my|his|her|their)\s+(brother|sister|husband|wife|son|daughter|partner|father|mother)\b)/.test(folded)) return null;
+  /* OLA 638: LA AFIRMACIÓN SOBRE LA TASA («el dólar está a 37
+   * ¿no?», "the dollar's at 37, right?") — la cifra afirmada
+   * no es dinero: es el precio del dólar, y se juzga contra la
+   * tasa del libro, no contra un total. Sin la coletilla la
+   * pregunta es del conversor y queda suya; la afirmación con
+   * su cifra se corrige aquí, con la tasa entera a la vista. */
+  {
+    const rateM = folded.match(/\b(dolar|dollar)\b[^?]*?\b(?:esta a|esta en|is at|at)\s*\$?\s*(\d+(?:[.,]\d+)?)/);
+    if (rateM) {
+      const claimedRate = parseFloat((rateM[2] ?? "").replace(",", "."));
+      const realRate = c.rateE4 / 10000;
+      if (Number.isFinite(claimedRate) && claimedRate > 0 && realRate > 0) {
+        const realTxt = realRate.toFixed(4).replace(/\.?0+$/, "");
+        const yesR = Math.abs(claimedRate - realRate) < 0.01;
+        return {
+          kind: "answer", family: "confirmacion",
+          verdict: yesR
+            ? L(c.lang, `Sí: el dólar está a ${realTxt} en tu libro.`, `Yes: the dollar is at ${realTxt} in your book.`)
+            : L(c.lang, `No: el dólar está a ${realTxt} en tu libro, no a ${rateM[2]}.`, `No: the dollar is at ${realTxt} in your book, not at ${rateM[2]}.`),
+          pieces: [], note: null, source: ["cambio.mesa"], lines: 0,
+        };
+      }
+    }
+  }
   const claimed = disp(amounts[0]);
+  /* OLA 638: LA AFIRMACIÓN AGREGADA DE LA DEUDA («me deben
+   * 250 entre los dos, ¿cierto?») se juzga contra la suma de
+   * lo que queda de todos. La afirmación NOMBRADA («Carlos
+   * me debe $200, ¿verdad?») NO entra: el banco de
+   * construcción la asentó como vecina de deudas (CFN-18 y
+   * CFN-19), que la contesta y la corrige con su cifra — la
+   * frontera asentada manda sobre la forma nueva. */
+  if (/\b(me deben|owe me)\b/.test(folded)) {
+    const owed638 = peopleOf(c.state, "owed", c.today).filter((p) => p.active > 0);
+    const aggregate638 = /\b(entre (los|las|todos)|entre todos|in total|between them|all together|combined|sumando)\b/.test(folded);
+    if (aggregate638 && owed638.length >= 2) {
+      const total638 = owed638.reduce((a, p) => a + p.left, 0);
+      const yesG = claimed === total638;
+      const names638 = owed638.map((p) => `${p.name} ${c.money(p.left)}`).join(" y ");
+      return {
+        kind: "answer", family: "confirmacion",
+        verdict: yesG
+          ? L(c.lang, `Sí, exacto: entre todos te deben ${c.money(total638)} — ${names638}.`, `Yes, exactly: between them they owe you ${c.money(total638)} — ${names638}.`)
+          : L(c.lang, `No: entre todos te deben ${c.money(total638)}, no ${c.money(claimed)} — ${names638}.`, `No: between them they owe you ${c.money(total638)}, not ${c.money(claimed)} — ${names638}.`),
+        pieces: owed638.map((p) => ({ label: p.name, minor: p.left })),
+        note: null, source: ["cobros.mideben"], lines: 0,
+      };
+    }
+  }
   // (a) La afirmación sobre los ahorros: se juzga contra el stock.
   // OLA 28 (Familia 2, E28-2): «saved» entra — «I have 500 saved,
   // right?» afirma sobre el stock y la rama solo oía «savings».
-  if (/(ahorr|guardad|apartad|colchon|savings|saved|set aside)/.test(folded)) {
+  /* OLA 638: «put away» entra con las demás — «I've got 600
+   * put away, right?» es la misma afirmación del stock en la
+   * forma inglesa de la calle y callaba. */
+  if (/(ahorr|guardad|apartad|colchon|savings|saved|set aside|put away)/.test(folded)) {
     const stock = savingsStock(c.state, c.key);
     const yes = claimed === stock.total;
     return {
@@ -16708,7 +16842,12 @@ function confirmacionAnswer(c: Ctx, folded: string, raw: string): BankResult | n
    * afirmación con su cifra caía en silencio entero (el
    * español entraba por «pague», la forma reparada). «pay»
    * y «buy» desnudos entran con su frontera de palabra. */
-  if (/(gaste|gasto|pague|compre|spent|spend|paid|\bpay\b|bought|\bbuy\b)/.test(folded)) {
+  /* OLA 638: la afirmación del gasto también se dice con el
+   * dinero que SE FUE («se me fueron 200 en el súper») y con
+   * los verbos ingleses de la calle («I blew 200», «I dropped
+   * 900») — la lista cerrada de la construcción no los oía y
+   * la afirmación callaba entera en los dos idiomas. */
+  if (/(gaste|gasto|pague|compre|spent|spend|paid|\bpay\b|bought|\bbuy\b|se me (fue|fueron)\b|blew|dropped)/.test(folded)) {
     const p = periodOf(c, folded);
     const filter = filterOf(c, folded);
     /* REGLA DE 50 DE CONFIRMACIÓN (2026-12-03): la clase
@@ -16726,7 +16865,7 @@ function confirmacionAnswer(c: Ctx, folded: string, raw: string): BankResult | n
       kind: "answer", family: "confirmacion",
       verdict: yes
         ? L(c.lang, `Sí, exacto: en ${p.label} fueron ${c.money(total)}.`, `Yes, exactly: in ${p.label} it was ${c.money(total)}.`)
-        : L(c.lang, `No: en ${p.label} fueron ${c.money(total)}, no ${c.money(claimed)}.`, `No: in ${p.label} it was ${c.money(total)}, not ${c.money(claimed)}.`),
+        : L(c.lang, `No: en ${p.label} fueron ${c.money(total)}, no ${c.money(claimed)} — la diferencia es ${c.money(Math.abs(total - claimed))}.`, `No: in ${p.label} it was ${c.money(total)}, not ${c.money(claimed)} — the difference is ${c.money(Math.abs(total - claimed))}.`),
       pieces: [{ label: p.label, minor: total }],
       note: null, source: ["historial.stream"], lines: pool.length,
     };

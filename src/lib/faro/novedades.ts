@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.638",
+    date: "2026-12-05",
+    level: "menor",
+    title: {
+      es: "El Asesor reconoce más formas de confirmar una cifra",
+      en: "The Advisor recognizes more ways to confirm a figure",
+    },
+    points: {
+      es: [
+        "Confirmar como se habla ya alcanza: «se me fueron 200 en el súper, ¿no?», «me deben 250 entre los dos, ¿cierto?», «o sea que ya me pagó la mitad, ¿verdad?», «gasté más en comida que el mes pasado, ¿no?» y «el dólar está a 37, ¿verdad?» reciben su juicio con las cifras de tu libro, y «did I already pay rent?» ya encuentra tu renta.",
+      ],
+      en: [
+        "Confirming the way people talk is enough now: \"I blew 200 at the super, didn't I?\", \"the two of them owe me 250 in total, right?\", \"so he's already paid me half, right?\", \"I spent more on food than last month, right?\" and \"the dollar's at 37, right?\" get their judgment with your book's figures, and \"did I already pay rent?\" now finds your rent.",
+      ],
+    },
+  },
+  {
     version: "1.3.637",
     date: "2026-12-05",
     level: "menor",
