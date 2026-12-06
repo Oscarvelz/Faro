@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.635",
+    date: "2026-12-05",
+    level: "menor",
+    title: {
+      es: "El Asesor reconoce más formas de saludar y despedirse",
+      en: "The Advisor recognizes more ways to say hello and goodbye",
+    },
+    points: {
+      es: [
+        "Saludar como se saluda ya alcanza: «holaaa», «buenas tardes pues», «buenos días, Faro», «quiubo», «¿qué tal, cómo estamos hoy?» y «bueno, me voy, hasta mañana» reciben su respuesta de trato, con sus formas en inglés («heyyy», «see ya», «ok, I'm off, see you tomorrow»).",
+      ],
+      en: [
+        "Greeting the way people greet is enough now: \"holaaa\", \"buenas tardes pues\", \"buenos días, Faro\", \"quiubo\", \"¿qué tal, cómo estamos hoy?\" and \"bueno, me voy, hasta mañana\" get their social reply, with their English forms (\"heyyy\", \"see ya\", \"ok, I'm off, see you tomorrow\").",
+      ],
+    },
+  },
+  {
     version: "1.3.634",
     date: "2026-12-05",
     level: "menor",

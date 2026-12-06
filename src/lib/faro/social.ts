@@ -55,6 +55,72 @@ export function socialKindOf(bare: string, lang: "es" | "en"): SocialKind | null
   for (const [form, kind] of SOCIAL_FORMS[lang]) {
     if (typoClose(b, form)) return kind;
   }
+  /* OLA 635 — LA FORMA REAL DEL TRATO (clase de los silencios de
+   * social en el examen sellado, medida con variantes nuevas de la
+   * forma): la gente alarga las letras al saludar («holaaa»,
+   * «heyyy»), le cuelga una partícula o el nombre de la app
+   * («buenas tardes pues», «buenos dias faro», «good morning to
+   * you», «como vamos hoy») y compone dos tratos en un turno
+   * («bueno, me voy, hasta mañana», «ok, I'm off, see you
+   * tomorrow», «¿qué tal, cómo estamos hoy?»). Tres lecturas más,
+   * todas sobre vocabulario cerrado:
+   * (1) EL ALARGUE: las letras repetidas se exprimen (3+ a una, y
+   *     si no alcanza, 2+ a una: «heyy» = «hey») y el resultado
+   *     pasa por la misma guarda de la 619, para que «saldoo» no
+   *     se vuelva «saludo». El exprimido solo se intenta cuando
+   *     la forma cruda ya falló: «hello» nunca llega aquí.
+   * (2) LA PARTÍCULA FINAL: un solo token de la lista (y el «to
+   *     you» inglés) se retira y se reintenta la cadena entera.
+   *     En español la lista trae «puse» además de «pues»: la
+   *     reparación de erratas del motor lee la partícula como el
+   *     verbo («buenas tardes pues» llega «buenas tardes puse»),
+   *     y es esa forma reparada la que aquí se encuentra.
+   * (3) EL COMPUESTO: si el texto TERMINA en una forma social y
+   *     lo de antes, quitadas las muletillas de la lista, es otra
+   *     forma social o nada, manda la forma del final — el
+   *     último trato es el que queda sonando. Una pregunta de
+   *     dinero no descompone así: su cabeza no es forma ni
+   *     muletilla, y queda fuera. */
+  const matchAny = (t: string): SocialKind | null => {
+    const e = socialKindExact(t, lang);
+    if (e) return e;
+    for (const [form, kind] of SOCIAL_FORMS[lang]) {
+      if (typoClose(t, form)) return kind;
+    }
+    for (const sq of [t.replace(/([a-z])\1{2,}/g, "$1"), t.replace(/([a-z])\1+/g, "$1")]) {
+      if (sq === t || BOOK_WORDS_NO_FUZZY.has(sq)) continue;
+      const se = socialKindExact(sq, lang);
+      if (se) return se;
+      for (const [form, kind] of SOCIAL_FORMS[lang]) {
+        if (typoClose(sq, form)) return kind;
+      }
+    }
+    return null;
+  };
+  const m0 = matchAny(b);
+  if (m0) return m0;
+  const stripTail = (t: string): string | null => {
+    if (lang === "en" && t.endsWith(" to you")) return t.slice(0, -7);
+    const parts = t.split(/\s+/);
+    const last = parts[parts.length - 1];
+    const tails = lang === "es" ? ["pues", "puse", "faro", "hoy"] : ["faro", "today"];
+    if (parts.length > 1 && tails.includes(last)) return parts.slice(0, -1).join(" ");
+    return null;
+  };
+  const stripped = stripTail(b);
+  if (stripped) {
+    const m = matchAny(stripped);
+    if (m) return m;
+  }  const FILLER = new Set(["bueno", "ok", "oye", "hey", "so", "well", "pues", "puse", "y", "and"]);
+  const formsByLen = [...SOCIAL_FORMS[lang]].sort((x, y) => y[0].length - x[0].length);
+  for (const cand of [b, stripped]) {
+    if (!cand) continue;
+    for (const [form, kind] of formsByLen) {
+      if (!cand.endsWith(" " + form)) continue;
+      const head = cand.slice(0, cand.length - form.length - 1).split(/\s+/).filter((w) => !FILLER.has(w)).join(" ");
+      if (head === "" || socialKindExact(head, lang)) return kind;
+    }
+  }
   return null;
 }
 
@@ -65,6 +131,7 @@ const SOCIAL_FORMS: Record<"es" | "en", [string, SocialKind][]> = {
     ["buenas tardes", "tardes"], ["buenas noches", "noches"],
     ["buenas", "buenas"], ["buena", "buenas"], ["muy buenas", "buenas"], ["buenas buenas", "buenas"],
     ["hola buenas", "hola"], ["saludos", "hola"], ["saludo", "hola"],
+    ["quiubo", "quetal"],
     ["que tal", "quetal"], ["que tal todo", "quetal"], ["como va todo", "quetal"],
     ["como estamos", "estamos"], ["como andamos", "estamos"], ["que tal estamos", "estamos"], ["como vamos", "estamos"],
     ["adios", "despedida"], ["hasta luego", "despedida"], ["nos vemos", "despedida"], ["chao", "despedida"],
@@ -72,11 +139,12 @@ const SOCIAL_FORMS: Record<"es" | "en", [string, SocialKind][]> = {
   ],
   en: [
     ["hello", "hola"], ["hi", "hola"], ["hey", "hola"], ["hello there", "hola"], ["hi there", "hola"], ["hey there", "hola"],
-    ["good morning", "dias"], ["good afternoon", "tardes"], ["good evening", "noches"], ["good day", "dias"], ["greetings", "hola"],
-    ["how are we", "estamos"], ["how are we doing", "estamos"], ["how is it going with us", "estamos"],
+    ["good morning", "dias"], ["morning", "dias"], ["good afternoon", "tardes"], ["good evening", "noches"], ["good day", "dias"], ["greetings", "hola"],
+    ["how are we", "estamos"], ["how are we doing", "estamos"], ["how is it going with us", "estamos"], ["how are we holding up", "estamos"],
     ["hows everything", "quetal"], ["how is everything", "quetal"], ["whats up", "quetal"], ["how is it all going", "quetal"],
     ["bye", "despedida"], ["goodbye", "despedida"], ["good bye", "despedida"], ["see you", "despedida"],
     ["see you later", "despedida"], ["see you soon", "despedida"], ["good night", "despedida"],
+    ["see ya", "despedida"], ["see you tomorrow", "despedida"], ["im off", "despedida"],
     ["take care", "despedida"], ["got to go", "despedida"], ["i have to go", "despedida"],
   ],
 };
@@ -116,20 +184,21 @@ function socialKindExact(b: string, lang: "es" | "en"): SocialKind | null {
     if (b === "buenas tardes") return "tardes";
     if (b === "buenas noches") return "noches";
     if (b === "buenas" || b === "buena") return "buenas";
-    if (b === "que tal" || b === "que tal todo" || b === "como va todo") return "quetal";
+    if (b === "que tal" || b === "que tal todo" || b === "como va todo" || b === "quiubo") return "quetal";
     if (b === "como estamos" || b === "como andamos" || b === "que tal estamos" || b === "como vamos") return "estamos";
     if (b === "adios" || b === "hasta luego" || b === "nos vemos" || b === "chao" || b === "chau"
       || b === "hasta manana" || b === "hasta pronto" || b === "me voy" || b === "buenas noches gracias") return "despedida";
     return null;
   }
   if (b === "hello" || b === "hi" || b === "hey" || b === "hello there" || b === "hi there" || b === "hey there") return "hola";
-  if (b === "good morning") return "dias";
+  if (b === "good morning" || b === "morning") return "dias";
   if (b === "good afternoon") return "tardes";
   if (b === "good evening") return "noches";
-  if (b === "how are we" || b === "how are we doing" || b === "how is it going with us") return "estamos";
+  if (b === "how are we" || b === "how are we doing" || b === "how is it going with us" || b === "how are we holding up") return "estamos";
   if (b === "hows everything" || b === "how is everything" || b === "whats up" || b === "how is it all going") return "quetal";
   if (b === "bye" || b === "goodbye" || b === "good bye" || b === "see you" || b === "see you later"
-    || b === "see you soon" || b === "good night" || b === "take care" || b === "got to go" || b === "i have to go") return "despedida";
+    || b === "see you soon" || b === "good night" || b === "take care" || b === "got to go" || b === "i have to go"
+    || b === "see ya" || b === "see you tomorrow" || b === "im off") return "despedida";
   return null;
 }
 
