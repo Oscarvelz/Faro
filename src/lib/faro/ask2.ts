@@ -15152,8 +15152,21 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   if (/(en dias|cuantos dias|how many days|in days|vacaciones|vacation|dias libres|days off)/.test(folded)) return null;
   const bare = folded.replace(/[¿?¡!.,;]/g, "").replace(/\s+/g, " ").trim();
   const classNamed = /(en (mis? |el |la )?(ahorr|retiro|emergencia|meta|cuentas?|banco)|de (mis? )?ahorros|in (my )?(savings|retirement|accounts?))/.test(folded);
-  const moneyHow = /(cuanto (dinero|billete|efectivo) tengo|cuanto (dinero|billete|efectivo) hay|cuanto tengo en total|todo mi dinero|all my money|how much (money|cash) do i have|how much (money|cash) is there|how much do i have in total)/.test(folded);
-  const bareMoney = /^(y )?(no )?(tengo|tenes|me queda|hay) (dinero|billete|efectivo)( para (gastar|comprar|pagar|salir|comer|eso|esto))?$/.test(bare)
+  /* OLA 663 (examen sellado, cifras de total): LA PLATA NO EXISTÍA
+   * PARA ESTA PUERTA. «sumame toda mi plata», «toda mi plata
+   * junta, ¿a cuánto llega?», «mi plata toda cuanto es» y «¿cuánta
+   * plata tengo?» callaban enteras mientras cada gemela con
+   * «dinero» servía el total: la lista de nombres del dinero de
+   * esta familia (dinero, billete, efectivo) no traía el nombre
+   * de la calle, que el motor sí conoce en otras casas (la forma
+   * del dinero de extremos oye lana y plata). La lista crece con
+   * plata y lana, en su género («cuánta plata», «toda mi plata»)
+   * y en el orden invertido («mi plata toda»), y el nombre desnudo
+   * («¿tengo plata?») entra con los demás. La clase nombrada
+   * sigue mandando: «¿cuánta plata tengo en ahorros?» cede a
+   * ahorros por la guarda de arriba, como su gemela de dinero. */
+  const moneyHow = /(cuant[oa] (dinero|billete|efectivo|plata|lana) tengo|cuant[oa] (dinero|billete|efectivo|plata|lana) hay|cuanto tengo en total|tod[oa] mi (dinero|billete|efectivo|plata|lana)|mi (dinero|billete|efectivo|plata|lana) tod[oa]|all my money|how much (money|cash) do i have|how much (money|cash) is there|how much do i have in total)/.test(folded);
+  const bareMoney = /^(y )?(no )?(tengo|tenes|me queda|hay) (dinero|billete|efectivo|plata|lana)( para (gastar|comprar|pagar|salir|comer|eso|esto))?$/.test(bare)
     || /^(do i have|have i got) (any )?(money|cash)$/.test(bare);
   // OLA P4 · EL «¿CUÁNTO TENGO?» A SECAS: la forma más corta de la
   // familia callaba entera (medido por la sonda y el examen
@@ -23429,7 +23442,23 @@ function answerSingle(
     const flu = flujoCanonAnswer(c, folded, raw);
     if (flu) return flu;
   }
-  if (!isFreeTrap && !esGuardarPregunta && !cargoOrigenVeto && !origenVoice67 && !sinGastoMundo && !deudaRank67 && !insistenciaVedada641(folded) && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set[ -]aside|cushion|emergency fund|emergencia|emergencias|emergency|emergencies|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me|add up|adds up)/.test(folded)) || /(cuanto (suma|suman|tengo|hay|queda) en|how much (do i have|is) in)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
+  /* OLA 663 (examen sellado, cifras de total): dos huecos de esta
+   * puerta. (1) El marco inglés de la suma de la bolsa —«what's
+   * the savings come to»— no traía palabra de pregunta que la
+   * puerta oyera (ni «how» ni «total»): la frase caía fuera y
+   * identidad la robaba con una lectura de cargo. «come to» entra
+   * a la lista de voces de la pregunta, siempre bajo la palabra
+   * de ahorro de la misma guarda: sin bolsa nombrada, «come to»
+   * no abre nada («what's the rent come to» sigue en identidad).
+   * (2) La lista oía «cuanto» y no «cuanta»: «¿cuánta plata tengo
+   * en ahorros?» callaba con su gemela de «cuánto dinero» servida.
+   * La femenina entra CON su nombre del dinero o con el verbo de
+   * tenencia de la rama vecina («¿cuánta tengo en…?»), nunca a
+   * secas: «cuántas» a secas es la voz del conteo de frecuencia
+   * («¿cuántas veces aparté dinero?» es su abstención asentada,
+   * FR-27 — la primera red de la ola lo cazó y la boca se
+   * estrechó a esta forma). */
+  if (!isFreeTrap && !esGuardarPregunta && !cargoOrigenVeto && !origenVoice67 && !sinGastoMundo && !deudaRank67 && !insistenciaVedada641(folded) && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set[ -]aside|cushion|emergency fund|emergencia|emergencias|emergency|emergencies|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|cuanta (plata|lana|dinero|billete|efectivo)|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me|add up|adds up|come to)/.test(folded)) || /(cuant[oa] (suma|suman|tengo|hay|queda) en|how much (do i have|is) in)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
     // OLA 49 (F6): el rendimiento se juzga antes que el stock —
     // «¿cuánto interés he ganado en mis ahorros?» no es una
     // pregunta por el stock, y recibirlo era contestar otra cosa.

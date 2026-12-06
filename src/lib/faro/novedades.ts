@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.663",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "La plata también es dinero",
+      en: "“Plata” is money too",
+    },
+    points: {
+      es: [
+        "El Asesor ya oye el nombre de la calle del dinero: «sumame toda mi plata», «¿cuánta plata tengo?» y «mi plata toda, ¿cuánto es?» reciben el total con sus tres bolsas, igual que sus gemelas con «dinero».",
+        "Y la suma de la bolsa dicha en inglés («what's the savings come to») cae en ahorros con su cifra, no en una lectura de un cargo que no pediste.",
+      ],
+      en: [
+        "The Advisor now hears the everyday word for money: “add up all my money”, “how much cash have I got?” and the inverted orders receive the total with its three bags, just like their formal twins.",
+        "And the savings sum asked the English way (“what's the savings come to”) lands in savings with its figure, not in a charge reading you never asked for.",
+      ],
+    },
+  },
+  {
     version: "1.3.662",
     date: "2026-12-06",
     level: "grande",
