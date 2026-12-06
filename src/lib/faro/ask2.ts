@@ -317,6 +317,19 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
    * del contrafactual: esta calla y la cascada sigue. */
   if (/(sin gastar en|dejar de gastar|dejando de gastar|dejo de gastar|dejara de gastar|stop spending|stopped spending|without spending on)/.test(folded)) return null;
   if (/^(sin|without) (el |la |los |las |mi |the |my )/.test(folded) && /(guardad|ahorrad|saved|saving)/.test(folded)) return null;
+  /* OLA 649 (examen sellado, clase de abstenciones): LA
+   * FUENTE NOMBRADA QUE EL LIBRO NO TRAE no se proyecta con
+   * el ritmo de otro dinero — «si sigo guardando lo del
+   * aguinaldo, ¿cuánto junto?» recibía en inglés la
+   * proyección del ritmo del ahorro con la etiqueta del
+   * aguinaldo, y este libro no trae ningún aguinaldo anotado:
+   * no hay monto de esa fuente que repetir. Si una línea de
+   * ingreso trae la fuente en su concepto, la proyección
+   * sigue su camino. */
+  {
+    const srcWord649 = /(aguinaldo|christmas bonus|bono navideno|regalia|decimo)/.exec(folded)?.[1];
+    if (srcWord649 && !allLines(c).some((l) => (l.kind === "income-fixed" || l.kind === "income-variable") && foldQ(l.concept).includes(srcWord649))) return null;
+  }
   let horizon = horizonOf(folded, c.today);
   const proyectaVerb = /\b(proyecta|proyectame|proyectar|proyeccion|project)\b/.test(folded)
     || /\b(extiende|extendeme|estira|estirame)\b[^.]{0,35}\b(ahorro|fondo|apartado|mensual|semanal|quincenal|ritmo|aporte|meses)/.test(folded);
@@ -867,6 +880,29 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
    * es un escenario supuesto, y su casa es el contrafactual. */
   if (/(ahorraria|ahorrarias|me ahorro si|would (i|you) save if|how much would i save)/.test(folded) && /(si |if )/.test(folded)) return { kind: "unknown" };
   if (/(si (cancelo|cancelara|dejo de pagar|quito|elimino)|if i (cancel|cancelled|drop|stop paying))/.test(folded) && /(ahorr|save|saving)/.test(folded)) return { kind: "unknown" };
+  /* OLA 649 (examen sellado, clase de abstenciones): EL
+   * AHORRO FUTURO DE UN TERCERO no es mi stock — «¿cuánto va
+   * a tener ahorrado mi hermano para el otro año?» recibía mi
+   * guardado entero, en español disfrazado de bolsillo de
+   * destino («para el otro año») y en inglés a secas. El
+   * ritmo y el debería de otra persona ya cedían (AH-28,
+   * AH-31); su futuro cede igual. */
+  if (/(\b(mi|su) (hermano|hermana|esposo|esposa|hijo|hija|padre|madre|primo|prima|tio|tia)\b|\b(my|his|her) (brother|sister|husband|wife|son|daughter|father|mother|cousin|uncle|aunt)\b)/.test(folded)
+    && /(va a tener|va a ahorrar|tendr|habr|will have|will save|para el otro ano|by next year)/.test(folded)
+    && /(ahorr|guardad|saved|saving|savings)/.test(folded)) return { kind: "unknown" };
+  /* OLA 649 (examen sellado): LA FUENTE NOMBRADA QUE EL
+   * LIBRO NO TRAE tampoco es el stock — al ceder la
+   * proyección, «si sigo guardando lo del aguinaldo, ¿cuánto
+   * junto?» caía en esta casa y recibía el guardado de hoy
+   * con la etiqueta de la fuente. Con la voz de seguir
+   * guardando y ninguna línea de ingreso con ese nombre, la
+   * frase no es de esta familia (la misma cerca que la
+   * proyección lleva en su cabeza). */
+  {
+    const srcWord649b = /(aguinaldo|christmas bonus|bono navideno|regalia|decimo)/.exec(folded)?.[1];
+    if (srcWord649b && /(sigo|seguir|keep|junto|juntar|build up|si sigo|if i keep)/.test(folded)
+      && !allLines(c).some((l) => (l.kind === "income-fixed" || l.kind === "income-variable") && foldQ(l.concept).includes(srcWord649b))) return { kind: "unknown" };
+  }
   if (amountsIn(raw, c.display).length && /(al mes|por mes|a month|per month|monthly|mensual)/.test(folded) && /(por \d+ meses|durante \d+ meses|for \d+ months|\d+ meses|\d+ months)/.test(folded)) return { kind: "unknown" };
   // OLA 12 — EL AHORRO DEL MUNDO NO ES SOLO «¿cuánto tengo?»: la
   // batería mostró las formas ordinarias (el fondo, el ritmo, el
@@ -9303,8 +9339,31 @@ function prioridadesAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
     // interés ganará mi dinero?») no es el interés de las
     // deudas: esta voz contestaba sobre las tasas de las
     // deudas a una pregunta sobre el rendimiento del guardado.
-    && !/(earn|ganara|ganaria|rinde|rendimiento|yield)/.test(folded);
+    && !/(earn|ganara|ganaria|rinde|rendimiento|yield)/.test(folded)
+    /* OLA 649 (examen sellado): el rendimiento preguntado en
+     * condicional con su marco de depósito («¿cuánto me daría
+     * de intereses si lo dejo un año en el banco?», "how much
+     * interest would I get if I leave it in the bank") tampoco
+     * es el interés que pago: es la misma frontera de AH-27
+     * con otras palabras, y esta voz servía el interés de las
+     * deudas — o su ausencia — como respuesta. */
+    && !/(would i (get|earn|pay)|me daria|daria de interes|si lo dejo|dejar(lo|la)? en el banco|leave it|left in the bank|interest would)/.test(folded);
   if (interesVoice) {
+    /* OLA 649 (examen sellado): LA TASA NOMBRADA MANDA SOLA —
+     * «¿cuánto interés me cobra la tía Rosa?» nombra UN
+     * préstamo: si ese préstamo no trae tasa anotada, el dato
+     * falta y se dice de ESE préstamo, en vez de servir el
+     * interés sumado de las demás deudas como si contestara;
+     * y si la trae, se sirve solo el suyo. El préstamo se
+     * busca entre las deudas del plan por las palabras de su
+     * nombre, como la puerta de préstamos de deudas hace. */
+    const namedDebt649 = debts.find((d) => foldQ(d.name).split(/[^a-z0-9]+/).some((w) => w.length >= 4 && folded.includes(w)));
+    if (namedDebt649) {
+      if (namedDebt649.monthlyInterest > 0) {
+        return { kind: "answer", family: "deudas", verdict: L(c.lang, `«${namedDebt649.name}» te cobra unos ${money(namedDebt649.monthlyInterest)} de interés al mes (${pct(namedDebt649.aprBps)} anual sobre ${money(namedDebt649.left)}).`, `"${namedDebt649.name}" charges you about ${money(namedDebt649.monthlyInterest)} of interest a month (${pct(namedDebt649.aprBps)} a year on ${money(namedDebt649.left)}).`), pieces: [{ label: namedDebt649.name, minor: namedDebt649.monthlyInterest }], note: null, source: src, lines: 0 };
+      }
+      return { kind: "answer", family: "falta", verdict: L(c.lang, `El préstamo de «${namedDebt649.name}» no trae tasa anotada en tu libro: sin su tasa, el interés que te cobra no se puede calcular — ese es el dato que falta. Si la anotas en su ficha, la cifra sale de ahí.`, `The "${namedDebt649.name}" loan carries no recorded rate in your book: without its rate, the interest it charges you can't be computed — that's the missing fact. Record it on its card and the figure comes from there.`), pieces: [], note: null, source: ["asesor.lectura"], lines: 0 };
+    }
     if (!debts.length) return { kind: "answer", family: "deudas", verdict: L(c.lang, "No tienes deudas anotadas: sin saldos ni tasas, no hay interés que sumar.", "You have no recorded debts: with no balances or rates, there's no interest to add up."), pieces: [], note: null, source: src, lines: 0 };
     const withInt = debts.filter((d) => d.monthlyInterest > 0);
     const total = withInt.reduce((a, d) => a + d.monthlyInterest, 0);
@@ -16447,6 +16506,11 @@ const DEBT_NAME_STOP = new Set(["nadie", "alguien", "quien", "quienes", "todos",
    * persona ausente y declaraba que no estaba en el libro,
    * robándole la frase al total de lo que me deben. */
   "people", "they", "anyone", "someone", "everyone", "everybody", "you", "he", "she", "we", "gente",
+  /* OLA 649 (examen sellado): la cola de la pregunta desnuda
+   * inglesa («do I owe or not?») tampoco es un nombre — «or
+   * not» salía declarado como una persona ausente llamada
+   * «Or not». */
+  "or", "not",
   /* OLA 630: los superlativos ingleses tampoco son nombres —
    * al retirar el artículo «the», «who owes me the least?»
    * capturaba «least» como persona ausente y esta rama robaba
@@ -16528,6 +16592,13 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
   // CUÁL. Con el superlativo y su objeto, la familia calla y el
   // paso 7 sirve la suya.
   if (/(cual|which|what)\b[^?]{0,24}(cuenta|tarjeta|account|card)/.test(folded) && /(mas|most|menos|menor|least|lowest|smallest)/.test(folded)) return null;
+  /* OLA 649 (examen sellado, clase de abstenciones): la forma
+   * desnuda «¿le debo o no?» no nombra a nadie: en español
+   * recibía el total de todas las deudas como si el total
+   * contestara por la persona que falta, y en inglés la cola
+   * «or not» se leía como un nombre. Sin persona ni mensaje
+   * previo no hay deuda de quién medir: la familia cede. */
+  if (/(le debo o no|debo o no|do i owe or not|i owe or not)/.test(folded)) return null;
   /* PUNTO 4 (examen de conversaciones, 2026-11-28): EL PRÉSTAMO
    * POR SUS CIFRAS — «¿cuántas cuotas he pagado del préstamo?»,
    * «¿cuánto me queda por pagar del préstamo?», «¿de cuánto es

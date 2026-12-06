@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.649",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "La tasa nombrada manda sola, y la fuente que no está no se proyecta",
+      en: "A named rate stands alone, and an unrecorded source isn't projected",
+    },
+    points: {
+      es: [
+        "«¿Cuánto interés me cobra la tía Rosa?» ya no recibe el interés sumado de tus otras deudas: si el préstamo nombrado no trae su tasa anotada, el Asesor dice que ese es el dato que falta, y si la trae, te da solo el interés de ese préstamo. Y el rendimiento de un depósito («¿cuánto me daría si lo dejo en el banco?») ya no se contesta con el interés de las deudas.",
+        "«¿Le debo o no?» sin nombrar a nadie ya no recibe el total de tus deudas como respuesta, y una fuente que tu libro no trae («si sigo guardando lo del aguinaldo, ¿cuánto junto?») ya no se proyecta con el ritmo de otro dinero. El ahorro futuro de otra persona («¿cuánto va a tener ahorrado mi hermano?») tampoco se contesta con tu guardado.",
+      ],
+      en: [
+        "“How much interest is Aunt Rosa charging me?” no longer gets the summed interest of your other debts: if the named loan carries no recorded rate, the Advisor says that's the missing fact, and if it does, it gives you that loan's interest alone. And a deposit's yield (“how much would I get if I leave it in the bank?”) is no longer answered with the debts' interest.",
+        "“Do I owe or not?” with nobody named no longer gets your total debt as its answer, and a source your book doesn't hold (“if I keep saving my Christmas bonus, how much do I build up?”) is no longer projected with another money's pace. Someone else's future savings (“how much will my brother have saved?”) isn't answered with your savings either.",
+      ],
+    },
+  },
+  {
     version: "1.3.648",
     date: "2026-12-06",
     level: "menor",
