@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.655",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "El pago que te cayó es tu paga, no tu último gasto",
+      en: "The pay that landed for you is your paycheck, not your last expense",
+    },
+    points: {
+      es: [
+        "«¿Cuándo me cayó el último pago?» ya no recibe tu último gasto como si fuera tu paga: la familia enseña el último ingreso, con su línea y su fecha. Y la última remesa a una persona se enseña con su línea también en inglés, no con la suma del mes.",
+        "El total mandado a una persona ahora dice el patrón entero: si todos los envíos valen lo mismo, el veredicto lo dice («dos envíos de $170.00»), no solo la suma.",
+      ],
+      en: [
+        "“When did my last paycheck land?” no longer gets your last expense as if it were your pay: the family shows the last income, with its line and its date. And the last remittance to a person is shown with its line in English too, not with the month's sum.",
+        "The total sent to a person now states the whole pattern: when every send is worth the same, the verdict says so (“two sends of $170.00 each”), not just the sum.",
+      ],
+    },
+  },
+  {
     version: "1.3.654",
     date: "2026-12-06",
     level: "menor",

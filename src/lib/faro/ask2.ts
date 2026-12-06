@@ -3025,7 +3025,7 @@ function recenciaAnswer(c: Ctx, folded: string): BankResult | null {
   if (/pagaron|me pagaron|got paid|get paid|salary|salario/.test(folded) || (/(ultim|last)/.test(folded) && /ingreso|income|pago que recibi/.test(folded))) {
     pool = lines.filter((l) => l.kind.startsWith("income"));
     what = L(c.lang, "el último ingreso", "the last income");
-  } else if (c.lang === "en" ? /remesa|remittance|remit|sent|\bsend\b/.test(folded) : /remesa|remittance|remit|envie|mande|sent/.test(folded)) {
+  } else if (c.lang === "en" ? /remesa|remittance|remit|sent|\bsend\b|transfer/.test(folded) : /remesa|remittance|remit|envie|mande|sent/.test(folded)) {
     // REGLA DE 50 DE RECENCIA (2026-12-03): en un libro en
     // inglés, «envie|mande» no abren esta rama — la reparación
     // de erratas convierte el «made» inglés («the last entry I
@@ -3064,6 +3064,15 @@ function recenciaAnswer(c: Ctx, folded: string): BankResult | null {
       };
     }
     what = person ? L(c.lang, `la última remesa a ${person.name}`, `the last remittance to ${person.name}`) : L(c.lang, "la última remesa", "the last remittance");
+  } else if (/(me (cayo|callo|llego|entro)|cayo (el|mi|un) (pago|sueldo|salario)|paycheck|last pay (land|come|came)|did my .* (pay|paycheck) (land|come))/.test(folded)) {
+    // OLA 655 (clase cifras del examen sellado, S-recencia-01): el
+    // pago que ME CAYÓ es un ingreso — «¿cuándo me cayó el último
+    // pago?» caía en la rama amplia de pagos y servía el Café, la
+    // última salida, como si fuera la paga; su gemela inglesa
+    // («when did my last paycheck land?») callaba. La piscina es
+    // la de ingresos y el veredicto la nombra como lo que es.
+    pool = lines.filter((l) => l.kind.startsWith("income"));
+    what = L(c.lang, "el último pago que te cayó", "the last pay that landed for you");
   } else if (/(cuota|installment|dues)/.test(folded)) {
     pool = lines.filter((l) => l.kind === "subscription" || (l.recurring && isOut(l)));
     what = L(c.lang, "el último pago de cuotas", "the last dues payment");
@@ -4978,6 +4987,10 @@ function exceptionTail74(c: Ctx, folded: string, excl: { strip: string } | null)
  * filtro se nombra por su etiqueta, como manda la redacción
  * clara de la 499: nada de «en eso».) */
 function historiaListaAnswer(c: Ctx, folded: string): BankResult {
+  /* OLA 655 (examen sellado, S-recencia-02): la misma cesión
+   * de la suma, en la lista — la última remesa a una persona
+   * es de la recencia, no la suma del mes de Transfers. */
+  if (/(last|latest) (transfer|remittance|send|sending) /.test(folded) || /(ultima|ultimo) (remesa|envio|transferencia) /.test(folded)) return { kind: "unknown" };
   /* REGLA DE 50 DE APRENDIZAJE (2026-12-03): la misma cesión
    * de la suma, en la lista — «olvida todo lo que aprendiste»
    * se servía aquí como la lista de salidas del mes («todo»
@@ -5088,6 +5101,15 @@ function synonymExclusion(c: Ctx, folded: string): { display: string; folded: st
 }
 
 function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResult {
+  /* OLA 655 (clase cifras del examen sellado, S-recencia-02):
+   * la ÚLTIMA remesa a una persona no es la suma del mes —
+   * «how much was that last transfer to my mom» servía el
+   * total de Transfers de octubre, sin la línea ni su fecha;
+   * la recencia, cuya casa es lo último por persona, asienta
+   * DESPUÉS en la cascada y nunca llegaba. La cesión va en la
+   * cabeza, como las demás de esta familia (su gemela vive en
+   * la lista). */
+  if (/(last|latest) (transfer|remittance|send|sending) /.test(folded) || /(ultima|ultimo) (remesa|envio|transferencia) /.test(folded)) return { kind: "unknown" };
   /* REGLA DE 50 DE APRENDIZAJE (2026-12-03): una orden de
    * olvido no es una suma — «olvida todo lo que aprendiste»
    * se servía como los $230.00 que salieron este mes («todo»
@@ -5668,10 +5690,21 @@ function remesaPersonaAnswer(c: Ctx, folded: string): BankResult | null {
   // total la dice — y la fecha del último se dice en palabras (U6).
   const histP = remitHistory(c.state, person.id);
   const scopeCount = scope === "year" ? histP.filter((h) => h.monthKey.startsWith(c.key.slice(0, 4))).length : scope === "month" ? histP.filter((h) => h.monthKey === c.key).length : row.count;
+  // OLA 655 (clase cifras del examen sellado, S-recencia-09): cuando
+  // todos los envíos del alcance valen lo mismo, el veredicto del
+  // total también dice el monto de cada envío — el patrón de la
+  // persona se lee entero («dos envíos de $170.00»), no solo su suma.
+  const eachTxt = (() => {
+    const hs = scope === "year" ? histP.filter((h) => h.monthKey.startsWith(c.key.slice(0, 4))) : scope === "month" ? histP.filter((h) => h.monthKey === c.key) : histP;
+    if (hs.length < 2) return "";
+    const first = hs[0].usd;
+    if (!hs.every((h) => h.usd === first)) return "";
+    return L(c.lang, ` de ${c.money(first)} cada uno`, ` of ${c.money(first)} each`);
+  })();
   return {
     kind: "answer", family: "remesas",
     verdict: scope === "all"
-      ? L(c.lang, `A ${person.name} le has mandado ${c.money(disp(pair))} en total: ${row.count} envío${row.count === 1 ? "" : "s"} anotados, el último el ${row.last ? fmtFecha(c, row.last) : "—"}.`, `You've sent ${person.name} ${c.money(disp(pair))} in total: ${row.count} recorded send${row.count === 1 ? "" : "s"}, the last on ${row.last ? fmtFecha(c, row.last) : "—"}.`)
+      ? L(c.lang, `A ${person.name} le has mandado ${c.money(disp(pair))} en total: ${row.count} envío${row.count === 1 ? "" : "s"} anotados${eachTxt}, el último el ${row.last ? fmtFecha(c, row.last) : "—"}.`, `You've sent ${person.name} ${c.money(disp(pair))} in total: ${row.count} recorded send${row.count === 1 ? "" : "s"}${eachTxt}, the last on ${row.last ? fmtFecha(c, row.last) : "—"}.`)
       : L(c.lang, `A ${person.name} le has mandado ${c.money(disp(pair))} ${scopeWord} (${scopeCount} envío${scopeCount === 1 ? "" : "s"}). Su último envío fue el ${row.last ? fmtFecha(c, row.last) : "—"}.`, `You've sent ${person.name} ${c.money(disp(pair))} ${scopeWord} (${scopeCount} send${scopeCount === 1 ? "" : "s"}). Their last send was on ${row.last ? fmtFecha(c, row.last) : "—"}.`),
     pieces: [{ label: person.name, minor: disp(pair) }],
     note: scope === "all" ? L(c.lang, `Este año van ${c.money(disp(row.year))} y este mes ${c.money(disp(row.month))}.`, `This year it's ${c.money(disp(row.year))} and this month ${c.money(disp(row.month))}.`) : null,
@@ -23837,7 +23870,7 @@ function answerSingle(
   // compra más reciente», «most recently» — la puerta solo oía
   // «ultim» y las formas inglesas con «the last», y la mitad del
   // espacio moría antes de llegar a la familia.
-  if (/(ultim|last time|last thing|last (remittance|remesa|amount|send|sent|payment|pago|purchase|expense|buy|entry|record|installment|income|ingreso)|my last (installment|entry|record)|last (get|got) paid|buy last|bought last|(compra|gasto|pago|ingreso|remesa) mas reciente|lo mas reciente|most recent|cuando fue|pagar de nuevo|van a pagar|cuando (me pagan|cobro)|proximo (pago|sueldo|salario|ingreso)|proxima paga|next pay|get paid again|when (will|do) i get paid|when did i last|what was the last|the last (amount|payment|paycheck|remittance|income)|ya (cayo|callo|entro|llego|aparecio)|todavia no (cayo|entro|llego|aparece)|(revisa|checa|fijate|confirmame|revisame|verifica) si ya|has it arrived|come in yet|has (my|the|it) .* (landed|arrived)|llego mi (salario|sueldo|pago|cheque)|ha llegado mi)/.test(folded)) {
+  if (/(ultim|last time|last thing|last (remittance|remesa|amount|send|sent|payment|pago|purchase|expense|buy|entry|record|installment|income|ingreso|transfer|paycheck)|my last (installment|entry|record|paycheck)|last (get|got) paid|buy last|bought last|(compra|gasto|pago|ingreso|remesa) mas reciente|lo mas reciente|most recent|cuando fue|pagar de nuevo|van a pagar|cuando (me pagan|cobro)|proximo (pago|sueldo|salario|ingreso)|proxima paga|next pay|get paid again|when (will|do) i get paid|when did i last|when did my last|what was the last|the last (amount|payment|paycheck|remittance|income)|ya (cayo|callo|entro|llego|aparecio)|todavia no (cayo|entro|llego|aparece)|(revisa|checa|fijate|confirmame|revisame|verifica) si ya|has it arrived|come in yet|has (my|the|it) .* (landed|arrived)|llego mi (salario|sueldo|pago|cheque)|ha llegado mi)/.test(folded)) {
     const r = recenciaAnswer(c, folded);
     if (r) return r;
   }
