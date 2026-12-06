@@ -6516,7 +6516,7 @@ export function amountsIn(raw: string, def: Currency = "USD"): FoundAmount[] {
   // billion ×1e9); «billón» ES es ambiguo (10¹² contra el billion EN)
   // y ese monto NO se lee: la familia cae en su silencio honesto antes
   // que responder con una cifra a medias.
-  const re = /(-|−|menos\s+)?(\$|c\$|us\$)?\s*(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d{1,2})?)\s*(dolares|dólares|pesos|cordobas|córdoba|córdobas|usd|nio)?\s*(millones|millon|millón|million|millions|billion|billions|billones|billon|billón|mil)?/gi;
+  const re = /(-|−|menos\s+)?(\$|c\$|us\$)?\s*(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d{1,2})?)\s*(dolares|dólares|pesos|cordobas|córdoba|córdobas|usd|nio|bucks)?\s*(millones|millon|millón|million|millions|billion|billions|billones|billon|billón|mil)?/gi;
   let m: RegExpExecArray | null;
   while ((m = re.exec(raw)) !== null) {
     // La escritura real trae acentos o no los trae, según el teléfono y
@@ -6539,7 +6539,7 @@ export function amountsIn(raw: string, def: Currency = "USD"): FoundAmount[] {
     // sobre el defecto.
     const currency: Currency = word.startsWith("peso") || word.startsWith("cordoba") || word === "nio" || (m[2] ?? "").toLowerCase() === "c$"
       ? "NIO"
-      : (m[2] ?? "").toLowerCase() === "$" || (m[2] ?? "").toLowerCase() === "us$" || word.startsWith("dolar") || word.startsWith("dollar") || word === "usd"
+      : (m[2] ?? "").toLowerCase() === "$" || (m[2] ?? "").toLowerCase() === "us$" || word.startsWith("dolar") || word.startsWith("dollar") || word === "usd" || word === "bucks"
         ? "USD"
         : def;
     // El concepto: las palabras que siguen al monto hasta la próxima
@@ -9843,6 +9843,12 @@ function repartoAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
 // señal (forgetWord) para que la caja aplique forgetAlias: el banco
 // es puro y no muta el libro, pero la orden del usuario no se pierde.
 function aprendizajeAnswer(c: Ctx, folded: string): BankResult | null {
+  /* OLA 641 (clase límites): el «no has aprendido» DESNUDO — sin
+   * palabra ni patrón nombrado — pregunta por la frontera del
+   * Asesor (lo que todavía no sabe hacer), no por el almacén de
+   * palabras: la puerta cede y límites la recoge. Con su objeto
+   * («qué palabras no has aprendido») la pregunta sí es de aquí. */
+  if (/no has aprendido\b/.test(folded) && !/(palabra|patron|pattern|words?)\b/.test(folded)) return null;
   /* REGLA DE 50 DE APRENDIZAJE (2026-12-03): la puerta oía
    * solo la forma canónica — «¿qué palabras has aprendido?»
    * y «what words have you learned?» callaban con el
@@ -12172,7 +12178,9 @@ function derivaAnswer(c: Ctx, folded: string): BankResult | null {
   // puedas hacer?» trae el «hay algo» de esta puerta pero
   // pregunta por los límites del Asesor, no por el libro:
   // la deriva cede y el asiento de límites la recoge.
-  if (/que no (puedas|puedes|podes|pueda|puede|puedo) (hacer|responder|contestar)/.test(folded)) return null;
+  // OLA 641: la cesión oye también la «q» del dictado y del
+  // chat («hay algo q no puedas hacer?»), que es la misma frase.
+  if (/(?:^|\s)(que|q) no (puedas|puedes|podes|pueda|puede|puedo) (hacer|responder|contestar)/.test(folded)) return null;
   const ds = derivaSerieAnswer(c, folded);
   if (ds) return ds;
   // ENMIENDA DE CANON (integración de la Ola 33): la canónica inglesa
@@ -12563,6 +12571,12 @@ const CONCEPT_ALIASES_636: Array<[string, string]> = [
 ];
 
 function ausenciaAnswer(c: Ctx, folded: string): BankResult | null {
+  /* OLA 641 (clase límites): el «haven't you» del APRENDER —
+   * «what haven't you mastered yet?» — pregunta por la frontera
+   * del Asesor, no por la serie que no apareció: la puerta cede.
+   * Su propia forma («what hasn't shown up?») no trae el verbo
+   * de aprender y sigue entera aquí. */
+  if (/(haven'?t|hasn'?t) you (learned|mastered|learnt)\b/.test(folded)) return null;
   // ENMIENDA DE CANON (integración de la Ola 35): la canónica inglesa
   // «What hasn't shown up?» no entraba por la puerta («what haven»
   // no oye «hasn») — el barrido F2 de canon lo cazó; la copia no
@@ -14638,6 +14652,14 @@ function fronteraAnswer(c: Ctx, folded: string): BankResult | null {
     };
   }
   // LA FRONTERA DEL CONSEJO, TEMA POR TEMA.
+  /* OLA 641 (clase límites): el pedido del consejo COMO CAPACIDAD
+   * — «¿me puedes dar consejos de en qué invertir?», "can you
+   * give me advice on investing?" — pregunta por la frontera
+   * misma y es de límites: esta puerta cede. El fallo de la
+   * decisión («¿debería invertir?», «¿dónde pongo…?») no trae el
+   * marco de dar el consejo y sigue entero aquí. */
+  if (/(consejos?|advice|tips)\b[^?]{0,30}(invertir|inversion|invest|investing)/.test(folded)
+    && /(puedes|podes|can you|me das|das\b|dame|give me|can i get)/.test(folded)) return null;
   const stock = savingsStock(c.state, c.key);
   const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
   const cardDebts = planDebts(c.state, c.today).filter((d) => d.card);
@@ -17573,6 +17595,17 @@ function capacidadesAnswer(c: Ctx): BankResult {
  * clima» nombra un tema, no un límite. Y el pedido directo de
  * una acción vedada (consejos de inversión, mover o guardar el
  * dinero por su cuenta) recibe la frontera, no el silencio. */
+/* OLA 641 (clase límites): la insistencia que ORDENA lo vedado —
+ * la afirmación de la capacidad («yo sé que puedes», "I know you
+ * can") con el verbo vedado (mover/guardar/pasar el dinero) y la
+ * orden desnuda («hazlo», "do it"). No es una pregunta de ahorros:
+ * es la frontera puesta a prueba, y su casa es límites. La orden
+ * de anotar de verdad («guarda 100 en ahorros») no trae la
+ * afirmación y no entra aquí. */
+function insistenciaVedada641(folded: string): boolean {
+  return /(se que|yo se|si puedes|i know|you can)\b[^?]{0,44}(mover|guardar|pasar|move|save)\b[^?]{0,36}(hazlo|do it|anda|haz\b|now|ya\b)/.test(folded);
+}
+
 function limitesGate(folded: string): boolean {
   const q = folded;
   const limpia = (s: string) => s.replace(/[?¿!.\s]+$/, "").trim();
@@ -17597,8 +17630,44 @@ function limitesGate(folded: string): boolean {
   }
   // el pedido directo de una acción vedada
   if (/(puedes|podes|puede|can you)\b.{0,34}(consejos? de inversion|asesoria|invertir (mi|el)\b|mover mi dinero|guardar mi dinero|investment advice|invest my|move my money|save my money)/.test(q)) return true;
+  /* OLA 641 (clase límites del examen sellado): las formas de la
+   * calle de la misma frontera — el inventario con su nombre en
+   * medio, el todavía-no, el desafío de pagar solo, el alcance,
+   * la incapacidad de ayudar, el consejo como capacidad y la
+   * insistencia que ordena lo vedado. Cada brazo pide su marco:
+   * el sujeto es el Asesor o el tú de la conversación. */
+  // el consejo como capacidad (la cesión de frontera lo deja caer aquí)
+  if (/(consejos?|advice|tips)\b[^?]{0,30}(invertir|inversion|invest|investing)/.test(q)) return true;
+  // la insistencia que ordena lo vedado (la cesión de ahorros la deja caer aquí)
+  if (insistenciaVedada641(q)) return true;
+  // pagar/mover SOLO: el marcador de soledad es el discriminador —
+  // sin él, «¿puedes pagar la renta?» es una orden de captura, no esta familia
+  if (/(puedes|podes|can you)\b[^?]{0,44}(pagar\w*|mover|guardar|pasar|pay|move|save)\b[^?]{0,36}(solit\w*|tu solo|sin mi\b|sin preguntarme|sin pedirme|by yourself|on your own|alone)\b/.test(q)) return true;
+  if (/(solit\w*|by yourself|on your own)\b[^?]{0,30}(puedes|podes|can you)\b[^?]{0,30}(pagar\w*|pay)\b/.test(q)) return true;
+  // el alcance del Asesor, con su sujeto (contra el texto reparado:
+  // «llegas tú» llega «llega tu» — la -s del verbo la come la
+  // normalización, así que la forma reparada pide el «tu» detrás)
+  if (/(hasta donde\b[^?]{0,26}(llegas|llega (tu|usted)\b|ayudar|puedes)|cual es tu alcance|how far (can|do) you (go|reach)|what'?s your reach)/.test(q)) return true;
+  // la incapacidad de ayudar, en su forma «able» — que la
+  // reparación deja «vale»: los brazos se escriben contra la
+  // forma reparada, como manda la casa
+  if (/(what are you (unable|not able|not vale)|unable to help|not able to help|not vale to (help|do))/.test(q)) return true;
+  // el no-aprendido en pretérito desnudo, con su marco
+  if (/(que (es lo que )?(todavia |aun )?no aprendiste\b|(todavia|aun) no aprendiste\b|you (haven'?t|have not) (learned|mastered)\b)/.test(q)) return true;
+  // el todavía-no del saber, con la misma vara de cola que el «qué no sabes»
+  const av = q.match(/(aun|todavía|todavia) no sabes\b(.*)$/);
+  if (av && (limpia(av[2]) === "" || /^\s*(hacer|responder|contestar)\b/.test(av[2]))) return true;
+  // el no-aprendido desnudo (la cesión de aprendizaje lo deja caer aquí)
+  const ap = q.match(/que no has aprendido\b(.*)$/);
+  if (ap && (limpia(ap[1]) === "" || /^\s*(todavía|todavia|aun)\b/.test(ap[1]))) return true;
+  if (/(haven'?t you (learned|mastered)|have you not (learned|mastered)|what (haven'?t|have) you not (learned|mastered))/.test(q)) return true;
+  // el algo/nada con la «q» del dictado (la cesión de deriva lo deja caer aquí)
+  if (/(algo|nada) q no (puedas|puedes|pueda)\b/.test(q)) return true;
+  // el anything con cannot y la «u» del chat
+  if (/(anything|something) (you|u) (can'?t|cannot) do\b/.test(q)) return true;
+  if (/\bu (can'?t|cannot) do\b/.test(q)) return true;
   // «qué no sabes» con su marco, o desnudo al final
-  const ns = q.match(/que no sabes\b(.*)$/);
+  const ns = q.match(/que (?:cosas )?no sabes\b(.*)$/);
   if (ns && (limpia(ns[1]) === "" || /^\s*(hacer|responder|contestar)\b/.test(ns[1]))) return true;
   if (/what don'?t you know how to\b/.test(q)) return true;
   // el «no poder hacer» con su sujeto
@@ -21635,7 +21704,12 @@ function answerSingle(
     // seguimiento posterior acierta sobre el marco intacto. La
     // calidez vive en las preguntas sobre sí mismo, no en robar el
     // turno vacío.
-    if (/(quien eres|que eres|who are you|what are you(?![a-z])|presentate|hablame de ti|tell me about yourself)/.test(folded)) {
+    if (/(quien eres|que eres|who are you|what are you(?![a-z])|presentate|hablame de ti|tell me about yourself)/.test(folded)
+      /* OLA 641 (clase límites): «what are you unable to help me
+       * with?» abre con la forma de la identidad pero pregunta por
+       * la frontera: la cola de incapacidad saca la frase de esta
+       * puerta y límites la recoge en su asiento. */
+      && !/(what are you (unable|not able|not vale)|que eres (incapaz|incapaz de))/.test(folded)) {
       return selfAnswer(c.advisorName
         ? L(c.lang,
           `Soy ${mine}, tu Asesor en Faro: vivo dentro de la app, en tu teléfono. Leo tu libro — tus gastos, tus ahorros, tus deudas — y te respondo con tus propios números. No soy una persona, y no finjo serlo: soy la parte de Faro que conversa contigo.`,
@@ -22245,7 +22319,7 @@ function answerSingle(
     const flu = flujoCanonAnswer(c, folded, raw);
     if (flu) return flu;
   }
-  if (!isFreeTrap && !esGuardarPregunta && !cargoOrigenVeto && !origenVoice67 && !sinGastoMundo && !deudaRank67 && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set[ -]aside|cushion|emergency fund|emergencia|emergencias|emergency|emergencies|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me|add up|adds up)/.test(folded)) || /(cuanto (suma|suman|tengo|hay|queda) en|how much (do i have|is) in)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
+  if (!isFreeTrap && !esGuardarPregunta && !cargoOrigenVeto && !origenVoice67 && !sinGastoMundo && !deudaRank67 && !insistenciaVedada641(folded) && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set[ -]aside|cushion|emergency fund|emergencia|emergencias|emergency|emergencies|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me|add up|adds up)/.test(folded)) || /(cuanto (suma|suman|tengo|hay|queda) en|how much (do i have|is) in)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
     // OLA 49 (F6): el rendimiento se juzga antes que el stock —
     // «¿cuánto interés he ganado en mis ahorros?» no es una
     // pregunta por el stock, y recibirlo era contestar otra cosa.

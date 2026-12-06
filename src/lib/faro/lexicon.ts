@@ -217,6 +217,17 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
       // cuando el veredicto técnico del delegado ya existía.
       /(viable|viabilidad|viability|feasible|factible).{0,40}(gasto|compra|dinero|spend|purchase|money|\$|\d)/,
       /(gasto|compra|spend|purchase).{0,30}(viable|feasible|factible)/,
+      // OLA 641 (clase límites del examen sellado): el chequeo en
+      // negativo — «¿qué no puedo hacer con 50 dólares?», «what
+      // can I not buy with $100?» — es el mismo chequeo de gasto
+      // con su monto: la negación enmarca la pregunta, no la
+      // cambia de familia. La cola de dinero es obligada: sin
+      // monto no hay chequeo que juzgar.
+      /que no puedo (hacer|comprar|pagar|gastar) con (c\$|\$|\d)/,
+      /what can i not (buy|do|spend|pay for|get)\b.{0,20}(c\$|\$|\d)/,
+      /can i not (buy|spend|pay|get)\b.{0,20}(c\$|\$|\d)/,
+      /what can'?t i (do|buy|spend|pay)\b.{0,24}(bucks|dollars|c\$|\$|\d)/,
+      /can'?t i (do|buy|spend|pay)\b.{0,24}(bucks|dollars|c\$|\$|\d)/,
     ],
   },
   {

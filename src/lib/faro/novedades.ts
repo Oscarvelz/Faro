@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.641",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "El Asesor dice su frontera en más formas",
+      en: "The Advisor states its boundary in more forms",
+    },
+    points: {
+      es: [
+        "Si le preguntas qué no sabe hacer, qué todavía no aprendió o hasta dónde llega, ahora te contesta con su frontera completa: lo que no hace y lo que todavía no.",
+        "Y si le insistes en que pague, mueva o guarde tu dinero él solo, la frontera no cede: te lo dice claro y a lo sumo te deja un borrador en la bandeja.",
+      ],
+      en: [
+        "Ask it what it can't do, what it hasn't learned yet, or how far it goes, and it now answers with its full boundary: what it doesn't do and what it doesn't do yet.",
+        "And if you insist it pay, move, or save your money on its own, the boundary holds: it tells you plainly and at most leaves a draft in the tray.",
+      ],
+    },
+  },
+  {
     version: "1.3.640",
     date: "2026-12-06",
     level: "grande",
