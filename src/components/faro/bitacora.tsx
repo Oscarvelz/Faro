@@ -350,8 +350,8 @@ export function LogbookAnnouncementCard() {
       <section className="lg-announce" data-anchor="log-announce">
         <span className="lg-announce-star" aria-hidden><Sparkles /></span>
         <div className="lg-announce-body">
-          <p className="lg-announce-title">{W(lg, `Tu bitácora de ${name.charAt(0).toLowerCase() + name.slice(1)} está lista`, `Your ${name} logbook is ready`)}</p>
-          <p className="lg-announce-sub">{W(lg, `La foto de ${name.charAt(0).toLowerCase() + name.slice(1)}, contada con tus propios números. Te espera sin prisa.`, `The photo of ${name}, counted with your own numbers. It waits, in no hurry.`)}</p>
+          <p className="lg-announce-title">{W(lg, `Tu bitácora de ${name.charAt(0).toLowerCase() + name.slice(1)}, lista`, `Your ${name} logbook is ready`)}</p>
+          <p className="lg-announce-sub">{W(lg, `Con tus propios números, sin prisa.`, `Your own numbers, in no hurry.`)}</p>
         </div>
         <button type="button" className="lg-announce-btn" onClick={open}>{W(lg, "Verla", "See it")}</button>
       </section>
@@ -367,7 +367,7 @@ export function LogbookAnnouncementCard() {
       <span className="lg-announce-star" aria-hidden><Sparkles /></span>
       <div className="lg-announce-body">
         <p className="lg-announce-title">{W(lg, `Tu año en Faro está listo`, `Your year in Faro is ready`)}</p>
-        <p className="lg-announce-sub">{W(lg, `La edición de ${edition.year}, contada con tus propios números. Te espera sin prisa.`, `The ${edition.year} edition, counted with your own numbers. It waits, in no hurry.`)}</p>
+        <p className="lg-announce-sub">{W(lg, `La edición de ${edition.year}, sin prisa.`, `The ${edition.year} edition, in no hurry.`)}</p>
       </div>
       <button type="button" className="lg-announce-btn" onClick={open}>{W(lg, "Verlo", "See it")}</button>
     </section>
@@ -430,7 +430,7 @@ export function BitacoraScreen() {
         <span className="lg-screen-ico" aria-hidden><BookOpen /></span>
         <div>
           <h2 className="lg-screen-title">{W(lg, "Bitácora", "Logbook")}</h2>
-          <p className="lg-screen-sub">{W(lg, "El registro de tus meses y tus años, contado una sola vez y guardado tal como se contó.", "The record of your months and years, counted once and kept exactly as counted.")}</p>
+          <p className="lg-screen-sub">{W(lg, "Tus meses y tus años, contados una sola vez.", "Your months and years, counted once.")}</p>
         </div>
       </header>
 
@@ -439,15 +439,19 @@ export function BitacoraScreen() {
           encuadernación y el estado vacío visten la Note de la casa —
           icono, marco y tinte del tema — como sus hermanas Historial y
           Archivo, nunca párrafos sueltos ni cajas a medio hacer. */}
+      {/* LA CURA DEL TEXTO (Oscar, 2026-12-06, con su foto: «Too much
+          text! I'm not reading all that»): la superficie dice solo lo
+          esencial en una línea; el resto ya vive en el tema del Manual
+          «La Bitácora y Tu año en Faro», que es donde se lee. */}
       <Note kind="tip">
-        {W(lg, "Al cerrar el año, la edición «Tu año en Faro» abre la carpeta de ese año y debajo quedan tus meses, preservados como capítulos: un resumen anual jamás tendrá todo lo que un mes guarda.",
-          "When the year closes, the “Your year in Faro” edition opens that year's folder and below it your months stay, preserved as chapters: a yearly summary will never hold everything a month keeps.")}
+        {W(lg, "Al cerrar el año, su edición abre la carpeta y tus meses quedan debajo, como capítulos.",
+          "When the year closes, its edition opens the folder and your months stay below, as chapters.")}
       </Note>
 
       {empty ? (
         <div data-anchor="log-empty">
           <Note kind="empty">
-            {W(lg, "Tu primera bitácora llegará al cerrar tu primer mes con registro. Cada mes cerrado guarda aquí su foto y se presenta una vez en Central. La edición de un año pide más registro: con menos de unas seis semanas todavía no hay edición — un estado vacío explicado vale más que una serie vacía.", "Your first logbook entry will arrive when your first recorded month closes. Each closed month keeps its photo here and is presented once in Central. A year's edition asks for more record: with less than about six weeks there is no edition yet — an explained empty state is worth more than an empty series.")}
+            {W(lg, "Tu primera bitácora llega al cerrar tu primer mes con registro.", "Your first logbook entry arrives when your first recorded month closes.")}
           </Note>
         </div>
       ) : null}

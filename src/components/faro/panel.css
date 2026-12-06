@@ -5,41 +5,63 @@
  * al 80%, sombra interior), las acciones como botones en tinte y no
  * texto suelto, y la manija chica y arriba: una pestaña, no un letrero
  * sentado en el medio de la pantalla. */
+/* La perilla asentada (fallo de Oscar, 2026-12-06): el punto
+   flotante de la familia B, con la campana en el color de la casa
+   como rótulo y la cuenta en una insignia en su esquina. Su asiento:
+   centrada sobre la línea divisora del chrome superior (la línea
+   pasa por el centro de la burbuja; medido en el banco: la línea va
+   a 109px y el punto mide 36, de ahí top: 91px). INTEGRADA por
+   Canon (2026-12-06): el 91px es solo el nacimiento — el asiento
+   vivo se mide del divisor de .top-chrome en panel.tsx, porque en
+   el aparato la altura del encabezado varía con el área segura.
+   Sin cuenta duerme a media presencia; con cuenta, entera. */
 .panel-handle {
   position: fixed;
-  left: 0;
-  top: 13%;
+  left: .55rem;
+  top: 91px;
   z-index: 60;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   display: flex;
   align-items: center;
-  gap: .28rem;
-  padding: .42rem .38rem .42rem .22rem;
-  border: 1px solid var(--border, #d6d3d1);
-  border-left: 0;
-  border-radius: 0 .7rem .7rem 0;
+  justify-content: center;
+  border: 1px solid var(--line, var(--border, #d6d3d1));
+  border-radius: 999px;
   background: var(--surface, #fff);
   color: var(--muted, #57534e);
-  opacity: .32;
+  opacity: .45;
   cursor: pointer;
-  box-shadow: 1px 1px 6px rgb(0 0 0 / .18);
+  box-shadow: 0 4px 14px rgb(0 0 0 / .28);
 }
-.panel-handle svg { width: 15px; height: 15px; }
-.panel-handle.has-count { opacity: 1; color: var(--text, #1c1917); }
+.panel-handle svg { width: 17px; height: 17px; color: var(--accent, #b45309); }
+.panel-handle.has-count { opacity: 1; }
 .panel-count {
-  background: color-mix(in srgb, var(--accent, #b45309) 20%, transparent);
-  color: var(--text, #1c1917);
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 .2rem;
   border-radius: 999px;
-  padding: .02rem .4rem;
-  font-size: .76rem;
+  background: var(--accent, #b45309);
+  color: var(--accent-fg, #fff);
+  font-size: .66rem;
   font-weight: 700;
-  line-height: 1.35;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 .panel-veil {
   position: fixed;
   inset: 0;
   z-index: 70;
   background: rgb(0 0 0 / .45);
+  animation: panel-veil-in .3s ease both;
 }
+.panel-veil.is-closing { animation: panel-veil-out .27s ease both; }
+@keyframes panel-veil-in { from { opacity: 0; } }
+@keyframes panel-veil-out { to { opacity: 0; } }
 .panel-sheet {
   position: absolute;
   left: 0;
@@ -49,11 +71,18 @@
   overflow: hidden;
   background: var(--bg, #faf9f7);
   border-right: 1px solid var(--line, var(--border, #e7e5e4));
-  padding: 1rem .9rem .8rem;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: .7rem;
   box-shadow: 2px 0 18px rgb(0 0 0 / .22);
+  animation: panel-sheet-in .38s cubic-bezier(.22, 1, .36, 1) both;
+}
+.panel-veil.is-closing .panel-sheet { animation: panel-sheet-out .27s cubic-bezier(.55, 0, .55, 1) both; }
+@keyframes panel-sheet-in { from { transform: translateX(-104%); } }
+@keyframes panel-sheet-out { to { transform: translateX(-104%); } }
+@media (prefers-reduced-motion: reduce) {
+  .panel-veil, .panel-veil.is-closing, .panel-sheet, .panel-veil.is-closing .panel-sheet { animation: none; }
 }
 .panel-scroll {
   flex: 1;
@@ -62,6 +91,114 @@
   display: flex;
   flex-direction: column;
   gap: .7rem;
+  padding: .35rem 1rem .7rem;
+}
+/* LA ZONA DEL PIE (fallo de Oscar, 2026-12-06): la lista de avisos
+   termina ANTES de esta zona, con su línea y su sombra — nada pasa
+   por debajo de los botones. Aquí vive el widget mayor de la
+   ventana, abajo como él lo pidió, y debajo de él los tres chips. */
+.panel-footzone {
+  background: var(--bg, #faf9f7);
+  border-top: 1px solid color-mix(in oklab, var(--line, var(--border, #e7e5e4)) 85%, transparent);
+  box-shadow: 0 -14px 18px -14px rgb(0 0 0 / .45);
+  padding: .6rem 1rem .8rem;
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  position: relative;
+  z-index: 2;
+}
+.panel-footzone .panel-foot { border-top: 0; padding-top: .05rem; }
+.panel-swipe-hint { margin: 0; color: var(--muted, #57534e); font-size: .78rem; }
+.panel-act.is-icon { padding: .42rem .5rem; }
+.panel-act.is-icon svg { width: 16px; height: 16px; }
+.panel-row { touch-action: pan-y; }
+.panel-row.is-swiping { box-shadow: 0 6px 18px rgb(0 0 0 / .25); }
+.panel-confirm-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: color-mix(in oklab, var(--bg, #000) 55%, transparent);
+  display: grid;
+  place-items: center;
+  padding: 1.2rem;
+  animation: panel-veil-in .25s ease both;
+}
+.panel-confirm {
+  background: var(--surface);
+  /* El borde marcado que la separa del fondo (Oscar, 2026-12-06):
+     la tarjeta no se funde con las filas que tiene detrás. */
+  border: 1px solid color-mix(in oklab, var(--fg, #1c1917) 32%, transparent);
+  border-radius: 16px;
+  /* La tarjeta a la medida de su contenido (la ley entera, no una
+     relación: clase 8 con clase 1 — nada de tarjeta ancha para una
+     pregunta corta ni rincón muerto junto a los botones). */
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  width: min(252px, 100%);
+  box-shadow: 0 22px 48px rgb(0 0 0 / .55);
+}
+.panel-confirm p { margin: 0; font-size: 1rem; font-weight: 600; }
+.panel-confirm-head { display: flex; align-items: center; gap: 9px; }
+.panel-confirm-head p { flex: 1; min-width: 0; }
+.panel-confirm .panel-confirm-where { font-size: .88rem; font-weight: 400; color: var(--muted, #57534e); margin-top: -4px; }
+/* EL BALANCE DE LA VENTANA (Oscar, 2026-12-06, en tres tiempos:
+   los botones superaban a la pregunta, la pregunta dominó, y los
+   botones volvieron a superar): la proporción se mide en PESO
+   VISUAL, no en tamaño de letra — la pregunta lleva el peso (600)
+   y los botones bajan el suyo (500) con su caja, para que ninguno
+   de los dos lados gane. */
+.panel-confirm .panel-act { padding: .34rem .7rem; font-size: .86rem; font-weight: 500; }
+/* Los dos botones comparten la fila entera, mitad y mitad: la
+   fila de acciones tiene la misma geometría que el texto de
+   arriba y no queda hueco muerto a la izquierda. */
+.panel-confirm-row { display: flex; gap: 8px; }
+.panel-confirm-row .panel-act { flex: 1; justify-content: center; text-align: center; }
+/* El widget mayor de la ventana: la tarjeta principal de la hoja —
+   superficie entera, no bandeja hundida, porque es la que manda. */
+.panel-hero {
+  background: var(--surface);
+  border: 1px solid var(--line, var(--border, #e7e5e4));
+  border-radius: 18px;
+  padding: 13px 14px 12px;
+  display: grid;
+  gap: 5px;
+}
+.panel-hero-lab { color: var(--muted, #57534e); font-size: .7rem; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
+/* EL DISTINTIVO DE LA TARJETA (Oscar, 2026-12-06: «Dale a esta
+   tarjeta su distintivo. Luce sin importancia»): el faro de la casa
+   en su sello de tinte — la marca que solo Faro tiene, en la línea
+   del rótulo, con el color del acento. */
+.panel-hero-top { display: flex; align-items: center; gap: 8px; }
+.panel-hero-seal {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--accent, #b45309);
+  background: color-mix(in oklab, var(--accent, #b45309) 15%, transparent);
+  border: 1px solid color-mix(in oklab, var(--accent, #b45309) 38%, transparent);
+}
+.panel-hero-seal svg { width: 18px; height: 18px; }
+.panel-hero-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.panel-hero-name { font-family: var(--font-serif); font-size: 1.18rem; font-weight: 560; min-width: 0; }
+.panel-hero-amt { font-size: 1.05rem; font-weight: 650; white-space: nowrap; }
+.panel-hero-when { margin: 0; color: var(--muted, #57534e); font-size: .86rem; }
+.panel-hero-door {
+  justify-self: start;
+  margin-top: 3px;
+  border: 1px solid color-mix(in oklab, var(--accent, #b45309) 40%, transparent);
+  background: color-mix(in oklab, var(--accent, #b45309) 10%, transparent);
+  color: inherit;
+  border-radius: 999px;
+  padding: .36rem .8rem;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 /* La bandeja de oficios: fija al pie de la hoja, siempre con oficio. */
 .panel-foot {
@@ -143,7 +280,7 @@
 @media (min-width: 1100px) {
   .panel-sheet { width: 368px; }
 }
-.panel-head { display: flex; align-items: center; gap: .5rem; }
+.panel-head { display: flex; align-items: center; gap: .5rem; padding: .95rem 1rem .15rem; }
 .panel-head h2 { margin: 0; font-size: 1.28rem; }
 .panel-count-chip {
   background: color-mix(in srgb, var(--accent, #b45309) 18%, transparent);
@@ -184,19 +321,36 @@
 /* Cada aviso, su bandeja hundida: nombre y cifra en la línea de
  * arriba (la geometría de las filas de la casa), la fecha callada
  * debajo, el cuerpo cuando lo hay, y las acciones en botones. */
+/* EL ACABADO DE LAS TARJETAS DE AVISO (Oscar, 2026-12-06: «Lucen
+   prototipos inacabados»): la bandeja hundida de la casa con su
+   sombra interior entera, el icono del oficio en su cuadro de
+   tinte a la izquierda, el nombre en la serif de la casa, la fecha
+   en palabras de persona y el clip al final de la línea de abajo —
+   sin el hueco que el botón solo dejaba en la tarjeta plana. */
 .panel-row {
-  display: flex; flex-direction: column; gap: .3rem;
-  background: color-mix(in oklab, var(--fg, #1c1917) 3%, transparent);
+  display: flex; gap: .65rem; align-items: flex-start;
+  background: color-mix(in oklab, var(--fg, #1c1917) 4%, transparent);
   border: 1px solid color-mix(in oklab, var(--line, #e7e5e4) 80%, transparent);
   border-radius: 16px;
-  box-shadow: inset 0 2px 8px rgb(0 0 0 / .14);
-  padding: .75rem .85rem .8rem;
+  box-shadow: inset 0 2px 9px rgb(0 0 0 / .20), inset 0 -1px 0 rgb(255 255 255 / .04);
+  padding: .8rem .85rem .85rem;
 }
+.panel-row-ic {
+  width: 31px; height: 31px; flex: none;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  color: var(--accent, #b45309);
+  background: color-mix(in oklab, var(--accent, #b45309) 13%, transparent);
+  border: 1px solid color-mix(in oklab, var(--accent, #b45309) 30%, transparent);
+}
+.panel-row-ic svg { width: 16px; height: 16px; }
+.panel-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .3rem; }
 .panel-row-top { display: flex; align-items: baseline; gap: .6rem; }
-.panel-row-name { font-weight: 650; font-size: 1rem; min-width: 0; }
+.panel-row-name { font-family: var(--font-serif); font-weight: 560; font-size: 1.04rem; min-width: 0; }
 .panel-row-amt { margin-left: auto; font-size: 1.05rem; white-space: nowrap; }
-.panel-row-when { font-size: .82rem; color: var(--muted, #57534e); }
+.panel-row-when { font-size: .84rem; color: var(--muted, #57534e); }
 .panel-row-body { color: var(--muted, #57534e); font-size: .92rem; line-height: 1.45; }
+.panel-row-bot { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 30px; }
 .panel-row-acts { display: flex; gap: .5rem; margin-top: .45rem; flex-wrap: wrap; }
 .panel-act {
   display: inline-flex; align-items: center; gap: .32rem;
@@ -251,3 +405,5 @@
 .pinned-body { color: var(--muted, #57534e); white-space: nowrap; }
 .pinned-row .panel-x { margin-left: auto; width: 26px; height: 26px; }
 .pinned-row .panel-x svg { width: 13px; height: 13px; }
+
+

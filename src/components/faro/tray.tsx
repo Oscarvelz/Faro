@@ -54,6 +54,15 @@ export function TrayCard() {
     () => (session && has("capture.plan") ? livePlans(session.ledger) : []),
     [session, has],
   );
+  /* La puerta desde el widget del panel lateral (2026-12-06): el
+   * panel despacha «faro-open» con detalle «tray» y la hoja de
+   * revisión se abre, con la misma disciplina de las demás puertas
+   * de evento de la casa. Sin borradores no abre: no promete vacío. */
+  useEffect(() => {
+    const onOpen = (e: Event) => { if ((e as CustomEvent).detail === "tray" && drafts.length > 0) setView("sheet"); };
+    window.addEventListener("faro-open", onOpen);
+    return () => window.removeEventListener("faro-open", onOpen);
+  }, [drafts.length]);
   /* Ola 21 (Q21-1): el guardia anti-cadáver gobierna la TARJETA, no la
    * vida de la hoja que hospeda. Antes, el `return null` con la bandeja
    * vacía se llevaba también la hoja y la mesa abiertas cuando otra

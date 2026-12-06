@@ -27,6 +27,7 @@ const REGISTRY: Record<string, "center" | "rides" | "anchored" | "button" | "sta
   "stm-scrim": "center",
   "shr-scrim": "center",
   "modal-back": "center",
+  "panel-confirm-scrim": "center", // 1.3.660 — la confirmación del descarte en la ventana de avisos: telón propio dentro de la hoja, con su tarjeta al centro preciso (place-items: center)
   "debt-person-back": "rides",
   "card-scrim": "rides",
   "scn-pop-scrim": "anchored",

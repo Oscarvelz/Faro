@@ -50,6 +50,29 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.660",
+    date: "2026-12-06",
+    level: "grande",
+    title: {
+      es: "La ventana de avisos, acabada",
+      en: "The notices window, finished",
+    },
+    points: {
+      es: [
+        "La perilla de los avisos es ahora un punto con la campana en el color de tu tema, sentado sobre la línea que divide el título: duerme a media presencia y despierta entera con su cuenta en una insignia cuando algo te espera.",
+        "Abajo en la ventana vive su widget: «Lo próximo» te dice el vencimiento más cercano con su monto y su día en palabras («Vence mañana»), cuánto sale esta semana y, si hay borradores esperando, su puerta a la Bandeja.",
+        "Fijar un aviso es tocar su clip, sin más texto; descartarlo es deslizarlo a la derecha, y la ventana te pregunta antes y te dice dónde queda: en el área de descarte, al final de la misma ventana. El botón de atrás también cierra la ventana, sin cerrar la app.",
+        "La Bitácora dice solo lo esencial, en una línea cada cosa: su anuncio en Central trae la estrella junto al título y ningún texto se parte, y lo que la pantalla ya no repite vive entero en su tema del Manual.",
+      ],
+      en: [
+        "The notices knob is now a dot with the bell in your theme's color, seated on the line that divides the title: it sleeps at half presence and wakes whole with its count in a badge when something waits for you.",
+        "Down in the window lives its widget: “Next up” tells you the nearest due payment with its amount and its day in words (“Due tomorrow”), how much goes out this week and, when drafts are waiting, its door to the Tray.",
+        "Pinning a notice is tapping its clip, no extra text; discarding it is sliding it right, and the window asks first and tells you where it lands: the discard area, at the end of that same window. The back button also closes the window, without closing the app.",
+        "The Logbook says only what matters, one line each: its card in Central carries the star beside the title and no text breaks, and what the screen no longer repeats lives whole in its Manual topic.",
+      ],
+    },
+  },
+  {
     version: "1.3.659",
     date: "2026-12-06",
     level: "menor",

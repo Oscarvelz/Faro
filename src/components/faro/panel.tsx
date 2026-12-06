@@ -1,11 +1,13 @@
-import { useEffect, useMemo, useState } from "react";
-import { Bell, BellOff, ListPlus, PenLine, Pin, PinOff, Trash2, Undo2, X } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Bell, BellOff, CalendarClock, Inbox, ListPlus, PenLine, Pin, PinOff, ScrollText, Trash2, Undo2, X } from "lucide-react";
+import { Mark } from "./icons";
 import { useFaro } from "./provider";
 import { addCustomAviso, avisosPausedUntil, buildAvisos, customAvisos, customDueAt, pinAviso, pinnedIds, removeCustomAviso, restoreAviso, setAvisosPause, trashAviso, trashedIds, unpinAviso, type Aviso, type CustomMoment } from "@/lib/faro/avisos";
 import { addDrafts } from "@/lib/faro/drafts";
+import { duesWindow } from "@/lib/faro/dues";
 import { todayIso } from "@/lib/faro/loans";
-import { uid } from "@/lib/faro/money";
-import type { Draft } from "@/lib/faro/types";
+import { formatMoney, uid } from "@/lib/faro/money";
+import type { Draft, Lang, LedgerState } from "@/lib/faro/types";
 import { inAndroidApp, native } from "@/spa/native";
 import "./panel.css";
 
@@ -26,13 +28,110 @@ const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
  * roto), la papelera con deshacer al fondo, y nada de Ajustes ni de
  * comandos: eso ya tiene sus puertas.
  */
+/* EL WIDGET MAYOR DE LA VENTANA (idea de Oscar, 2026-12-06,
+ * aclarada por él el mismo día): la ventana lateral no es una
+ * lista con botones — ABAJO, sobre la zona del pie, lleva un widget
+ * pensado como el de ahorros de Central pero para esta ventana:
+ * dice lo próximo que vence con su monto, cuánto sale esta semana
+ * y cuántos borradores esperan, con su puerta a la Bandeja. Nace
+ * solo con contenido (la doctrina de las vitrinas); los tres
+ * oficios de la bandeja del pie quedan debajo de él. */
+/* La fecha en palabras de persona, una sola voz para el widget y
+ * para las filas: hoy, mañana, o el día con su mes corto. La fecha
+ * de máquina (2026-12-07) no aparece en ninguna superficie. */
+function whenWord(iso: string, lang: string): string {
+  const today = todayIso();
+  if (iso === today) return L(lang, "hoy", "today");
+  if (iso < today) return L(lang, "ya venció", "overdue");
+  const t = new Date(`${today}T12:00:00`);
+  t.setDate(t.getDate() + 1);
+  const tm = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+  if (iso === tm) return L(lang, "mañana", "tomorrow");
+  return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" }).format(new Date(`${iso}T12:00:00`));
+}
+
+function PanelHero({ ledger, lang, onDrafts }: { ledger: LedgerState; lang: Lang; onDrafts: () => void }) {
+  const dues = duesWindow(ledger, 7);
+  const drafts = (ledger.drafts ?? []).filter((d) => d.kind === "line");
+  if (!dues.length && !drafts.length) return null;
+  const next = dues[0];
+  const disp = ledger.settings.display;
+  const weekTotal = dues.reduce((s, d) => s + (d.amt ?? 0), 0);
+  const when = (iso: string) => whenWord(iso, lang);
+  return (
+    <section className="panel-hero">
+      {next ? (
+        <>
+          <span className="panel-hero-top">
+            <span className="panel-hero-seal"><Mark bold /></span>
+            <span className="panel-hero-lab">{L(lang, "Lo próximo", "Next up")}</span>
+          </span>
+          <div className="panel-hero-row">
+            <strong className="panel-hero-name">{next.name}</strong>
+            {next.amt !== null ? <strong className="panel-hero-amt num">{formatMoney(next.amt, disp, lang)}</strong> : null}
+          </div>
+          {/* INTEGRACIÓN DE CANON (2026-12-06): con el vencimiento
+              ya pasado, la palabra de whenWord es «ya venció» y la
+              línea no puede decir «Vence ya venció» — el vencido se
+              nombra solo, sin el «Vence» delante. */}
+          <p className="panel-hero-when">{next.on < todayIso() ? L(lang, "Ya venció", "Overdue") : `${L(lang, "Vence", "Due")} ${when(next.on)}`}</p>
+          {dues.length > 1 ? (
+            <p className="panel-hero-when">{L(lang, `Esta semana salen ${dues.length} pagos`, `${dues.length} payments this week`)}: <span className="num">{formatMoney(weekTotal, disp, lang)}</span></p>
+          ) : null}
+        </>
+      ) : null}
+      {drafts.length ? (
+        <button type="button" className="panel-hero-door" onClick={onDrafts}>
+          {L(lang, `${drafts.length} ${drafts.length === 1 ? "borrador espera" : "borradores esperan"} tu revisión`, `${drafts.length} ${drafts.length === 1 ? "draft is" : "drafts are"} waiting for your review`)}
+        </button>
+      ) : null}
+    </section>
+  );
+}
+
 export function FaroPanel() {
-  const { session, lang, commit } = useFaro();
-  const [open, setOpen] = useState(false);
+  const { session, lang, commit, setUi } = useFaro();
+  // La hoja vive en dos tiempos (petición de Oscar, 2026-12-06):
+  // `render` la mantiene montada mientras dura la salida y `closing`
+  // le pone la clase que la anima hacia fuera; abrir y cerrar son
+  // transiciones, no cortes.
+  const [render, setRender] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const closeTimer = useRef(0);
+  const openPanel = useCallback(() => {
+    window.clearTimeout(closeTimer.current);
+    setClosing(false);
+    setRender(true);
+  }, []);
+  const closePanel = useCallback(() => {
+    setClosing(true);
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => { setRender(false); setClosing(false); }, 290);
+  }, []);
+  const closePanelRef = useRef(closePanel);
+  closePanelRef.current = closePanel;
+  // La puerta del widget a la Bandeja: cierra la ventana y abre la
+  // hoja de revisión en Central (la TrayCard escucha «faro-open»).
+  const goDrafts = useCallback(() => {
+    closePanelRef.current();
+    setUi({ section: "desk" });
+    window.setTimeout(() => window.dispatchEvent(new CustomEvent("faro-open", { detail: "tray" })), 60);
+  }, [setUi]);
   const [form, setForm] = useState<null | "mine" | "draft" | "pause">(null);
   const [tick, setTick] = useState(0);
+  // El descarte por deslizamiento pide su ventana de confirmación
+  // antes de mover el aviso al área de descarte (fallo de Oscar,
+  // 2026-12-06: deslizar a la derecha, tras ventana de confirmación).
+  const [confirmAviso, setConfirmAviso] = useState<Aviso | null>(null);
+  const doDiscard = () => {
+    if (!confirmAviso) return;
+    if (confirmAviso.kind === "mine") removeCustomAviso(confirmAviso.id.slice(5));
+    else trashAviso(confirmAviso.id);
+    setConfirmAviso(null);
+    refresh();
+  };
   const refresh = () => setTick((n) => n + 1);
-  const avisos = useMemo(() => (session ? buildAvisos(session.ledger, lang) : []), [session, lang, open, tick]);
+  const avisos = useMemo(() => (session ? buildAvisos(session.ledger, lang) : []), [session, lang, render, tick]);
   const trashed = trashedIds();
   const visible = avisos.filter((a) => !trashed.includes(a.id));
   const pins = pinnedIds();
@@ -41,9 +140,54 @@ export function FaroPanel() {
   const earOn = inAndroidApp() && bridge?.noticesState ? (() => { try { return bridge.noticesState() === "granted"; } catch { return false; } })() : null;
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closePanelRef.current(); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  // El botón de atrás cierra la hoja antes de tocar la app (orden de
+  // Oscar, 2026-12-06: «que el atrás cierre la ventana de avisos, no
+  // la app»). La puerta es la de la casa: el proveedor, antes de
+  // retroceder un lugar o preguntar la salida, lanza el evento
+  // cancelable «faro-back»; quien lo cancela se queda con ese atrás.
+  // Con la hoja abierta, el panel lo cancela y se cierra; con la hoja
+  // cerrada, no toca nada y el atrás sigue su camino normal.
+  const renderRef = useRef(false);
+  renderRef.current = render;
+  useEffect(() => {
+    const onBack = (e: Event) => {
+      if (!renderRef.current) return;
+      e.preventDefault();
+      closePanelRef.current();
+    };
+    window.addEventListener("faro-back", onBack);
+    return () => window.removeEventListener("faro-back", onBack);
+  }, []);
+
+  /* EL ASIENTO DE LA PERILLA, ANCLADO (integración de Canon de la
+   * entrega de la Ventana, 2026-12-06): la perilla se sienta
+   * centrada sobre la línea divisoria del chrome superior — la
+   * línea pasa por el centro de la burbuja. En el banco la línea
+   * medía 109px y el CSS trae ese 91px de nacimiento, pero en el
+   * aparato la altura del encabezado varía con el área segura:
+   * el asiento se MIDE del divisor vivo (el borde inferior de
+   * .top-chrome menos la mitad del punto, 18px) y se remide al
+   * girar y cada segundo, como el reloj de las flechas de Ajustes.
+   * Sin chrome a la vista, manda el número del CSS. */
+  const handleRef = useRef<HTMLButtonElement | null>(null);
+  useEffect(() => {
+    const place = () => {
+      const el = handleRef.current;
+      if (!el) return;
+      const chrome = document.querySelector(".top-chrome");
+      if (!chrome) return;
+      const bottom = chrome.getBoundingClientRect().bottom;
+      if (bottom > 0) el.style.top = `${Math.round(bottom - 18)}px`;
+    };
+    place();
+    const t = setInterval(place, 1000);
+    window.addEventListener("resize", place);
+    return () => { clearInterval(t); window.removeEventListener("resize", place); };
   }, []);
 
   // El aviso mío a su momento: con el permiso dado, suena como
@@ -74,23 +218,24 @@ export function FaroPanel() {
     <>
       <button
         type="button"
+        ref={handleRef}
         className={`panel-handle${visible.length ? " has-count" : ""}`}
         data-anchor="panel-handle"
         aria-label={L(lang, `Abrir el panel de avisos (${visible.length})`, `Open the notices panel (${visible.length})`)}
-        onClick={() => setOpen(true)}
+        onClick={openPanel}
       >
         <Bell aria-hidden className="size-4" />
         {visible.length ? <span className="panel-count num">{visible.length}</span> : null}
       </button>
-      {open ? (
-        <div className="panel-veil" role="presentation" onClick={() => setOpen(false)}>
+      {render ? (
+        <div className={`panel-veil${closing ? " is-closing" : ""}`} role="presentation" onClick={closePanel}>
           <aside className="panel-sheet" role="dialog" aria-modal="true" aria-label={L(lang, "Panel de avisos", "Notices panel")} onClick={(e) => e.stopPropagation()}>
-           <div className="panel-scroll">
             <div className="panel-head">
               <h2 className="serif">{L(lang, "Avisos", "Notices")}</h2>
               {visible.length ? <span className="panel-count-chip num">{visible.length}</span> : null}
-              <button type="button" className="panel-x" aria-label={L(lang, "Cerrar", "Close")} onClick={() => setOpen(false)}><X aria-hidden /></button>
+              <button type="button" className="panel-x" aria-label={L(lang, "Cerrar", "Close")} onClick={closePanel}><X aria-hidden /></button>
             </div>
+           <div className="panel-scroll">
             {earOn !== null ? (
               <p className="panel-ear">
                 <span className="panel-ear-dot" data-on={earOn} aria-hidden />
@@ -104,13 +249,18 @@ export function FaroPanel() {
                 <p className="panel-empty">{avisosPausedUntil() && (avisosPausedUntil() as string) >= todayIso()
                   ? L(lang, `Los avisos están en pausa hasta el ${avisosPausedUntil()}.`, `Notices are paused until ${avisosPausedUntil()}.`)
                   : L(lang, "Nada pendiente. Cuando algo necesite tus ojos, caerá aquí.", "Nothing pending. When something needs your eyes, it will land here.")}</p>
-              ) : visible.map((a) => (
-                <AvisoRow key={a.id} a={a} lang={lang} pinned={pins.includes(a.id)} onChange={refresh} />
-              ))}
+              ) : (
+                <>
+                  <p className="panel-swipe-hint">{L(lang, "Desliza un aviso a la derecha para descartarlo.", "Swipe a notice right to dismiss it.")}</p>
+                  {visible.map((a) => (
+                    <AvisoRow key={a.id} a={a} lang={lang} pinned={pins.includes(a.id)} onChange={refresh} onSwipe={() => setConfirmAviso(a)} />
+                  ))}
+                </>
+              )}
             </div>
             {inTrash.length ? (
               <div className="panel-trash">
-                <h3>{L(lang, "Papelera del panel", "Panel trash")}</h3>
+                <h3>{L(lang, "Área de descarte", "Discard area")}</h3>
                 <p className="panel-trash-note">{L(lang, "Se vacía sola a los 7 días.", "It empties itself after 7 days.")}</p>
                 {inTrash.map((a) => (
                   <div key={a.id} className="panel-trash-row">
@@ -123,8 +273,40 @@ export function FaroPanel() {
               </div>
             ) : null}
            </div>
-            <PanelFoot lang={lang} form={form} setForm={setForm} pausedUntil={avisosPausedUntil()} onChange={refresh} currency={session.ledger.settings.display}
-              onDraft={(d) => commit((s) => addDrafts(s, [d]), L(lang, "Borrador desde el panel", "Draft from the panel"))} />
+            <div className="panel-footzone">
+              <PanelHero ledger={session.ledger} lang={lang} onDrafts={goDrafts} />
+              <PanelFoot lang={lang} form={form} setForm={setForm} pausedUntil={avisosPausedUntil()} onChange={refresh} currency={session.ledger.settings.display}
+                onDraft={(d) => commit((s) => addDrafts(s, [d]), L(lang, "Borrador desde el panel", "Draft from the panel"))} />
+            </div>
+            {confirmAviso ? (
+              <div className="panel-confirm-scrim" role="presentation" onClick={() => setConfirmAviso(null)}>
+                <div className="panel-confirm" role="alertdialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+                  {/* El icono de descarte junto a la pregunta
+                      (Oscar, 2026-12-06: «su icono de descarte
+                      junto a la pregunta. Por eso es que se ve
+                      vacío»): la ventana lleva su cara, el mismo
+                      cuadro de tinte de las filas de aviso. */}
+                  <div className="panel-confirm-head">
+                    <span className="panel-row-ic"><Trash2 aria-hidden /></span>
+                    <p>{confirmAviso.kind === "mine"
+                      ? L(lang, "¿Borrar tu aviso?", "Delete your notice?")
+                      : L(lang, "¿Descartar este aviso?", "Dismiss this notice?")}</p>
+                  </div>
+                  {/* La ayuda necesaria (Oscar, 2026-12-06): la ventana
+                      dice DÓNDE queda lo descartado, para que nadie
+                      pierda algo y no lo encuentre en toda la app.
+                      No repite la pregunta: trae el dato nuevo, el
+                      lugar y su nombre exacto. */}
+                  <p className="panel-confirm-where">{confirmAviso.kind === "mine"
+                    ? L(lang, "Es tuyo y se borra del todo: no va al área de descarte.", "It is yours and it is deleted for good: it does not go to the discard area.")
+                    : L(lang, "Lo encuentras en el área de descarte, al final de esta ventana.", "You will find it in the discard area, at the end of this window.")}</p>
+                  <div className="panel-confirm-row">
+                    <button type="button" className="panel-act is-quiet" onClick={() => setConfirmAviso(null)}>{L(lang, "Cancelar", "Cancel")}</button>
+                    <button type="button" className="panel-act" onClick={doDiscard}>{confirmAviso.kind === "mine" ? L(lang, "Borrar", "Delete") : L(lang, "Descartar", "Dismiss")}</button>
+                  </div>
+                </div>
+              </div>
+            ) : null}
           </aside>
         </div>
       ) : null}
@@ -132,54 +314,86 @@ export function FaroPanel() {
   );
 }
 
-function AvisoRow({ a, lang, pinned, onChange }: { a: Aviso; lang: string; pinned: boolean; onChange: () => void }) {
+function AvisoRow({ a, lang, pinned, onChange, onSwipe }: { a: Aviso; lang: string; pinned: boolean; onChange: () => void; onSwipe: () => void }) {
   const [full, setFull] = useState(false);
+  // EL DESCARTE ES UN GESTO (fallo de Oscar, 2026-12-06): se desliza
+  // la fila a la derecha y la ventana de confirmación pregunta antes
+  // de moverla al área de descarte. Sin botón de texto: fijar es
+  // solo el icono del clip, el estándar que todos usan.
+  const drag = useRef<{ x: number; moved: boolean } | null>(null);
+  const dragEnd = useRef(0);
+  const dxNow = useRef(0);
+  const [dx, setDx] = useState(0);
+  const [snap, setSnap] = useState(false);
+  const swipeHandlers = {
+    onPointerDown: (e: React.PointerEvent) => { if (e.button !== 0) return; drag.current = { x: e.clientX, moved: false }; dxNow.current = 0; setSnap(false); },
+    onPointerMove: (e: React.PointerEvent) => {
+      if (!drag.current) return;
+      const d = e.clientX - drag.current.x;
+      if (d > 6) drag.current.moved = true;
+      dxNow.current = Math.max(0, Math.min(d, 150));
+      setDx(dxNow.current);
+    },
+    onPointerUp: () => {
+      if (!drag.current) return;
+      const wasDrag = drag.current.moved;
+      const wasDx = dxNow.current;
+      drag.current = null;
+      dxNow.current = 0;
+      setSnap(true);
+      if (wasDx > 88) onSwipe();
+      if (wasDrag) dragEnd.current = Date.now();
+      setDx(0);
+      window.setTimeout(() => setSnap(false), 280);
+    },
+    onPointerCancel: () => { drag.current = null; setSnap(true); setDx(0); },
+    onClickCapture: (e: React.MouseEvent) => { if (Date.now() - dragEnd.current < 350 && dragEnd.current > 0) { e.preventDefault(); e.stopPropagation(); dragEnd.current = 0; } },
+  };
   // REDISEÑO (2026-12-05): el pago presenta como las filas de la casa —
   // el nombre y la cifra en la línea de arriba, la fecha callada
   // debajo. El título del aviso trae «Vence el …: Nombre» en una sola
   // frase; aquí se parte en su fecha y su nombre, sin tocar la cuenta.
   const dueParts = a.kind === "due" && /^[$C]/.test(a.body) ? a.title.split(/: (.+)/) : null;
+  const iso = a.kind === "due" ? (a.title.match(/\d{4}-\d{2}-\d{2}/) || [null])[0] : null;
+  const KindIcon = a.kind === "due" ? CalendarClock : a.kind === "drafts" ? Inbox : a.kind === "mine" ? PenLine : ScrollText;
+  const pinBtn = a.pinnable ? (
+    pinned ? (
+      <button type="button" className="panel-act is-icon" aria-label={L(lang, "Desfijar", "Unpin")} onClick={() => { unpinAviso(a.id); onChange(); }}>
+        <PinOff aria-hidden />
+      </button>
+    ) : (
+      <button type="button" className="panel-act is-icon" aria-label={L(lang, "Fijar en Central", "Pin on Desk")} onClick={() => { if (pinAviso(a.id)) onChange(); else setFull(true); }}>
+        <Pin aria-hidden />
+      </button>
+    )
+  ) : null;
   return (
-    <div className="panel-row" data-anchor={`aviso-${a.kind}`}>
-      {dueParts && dueParts.length > 1 ? (
-        <>
-          <span className="panel-row-top">
-            <span className="panel-row-name">{dueParts[1]}</span>
-            <b className="panel-row-amt num">{a.body}</b>
-          </span>
-          <span className="panel-row-when">{dueParts[0]}</span>
-        </>
-      ) : (
-        <>
-          <span className="panel-row-top">
-            <span className="panel-row-name">{a.title}</span>
-          </span>
-          <span className="panel-row-body">{a.body}</span>
-        </>
-      )}
-      <span className="panel-row-acts">
-        {a.pinnable ? (
-          pinned ? (
-            <button type="button" className="panel-act" onClick={() => { unpinAviso(a.id); onChange(); }}>
-              <PinOff aria-hidden /> {L(lang, "Desfijar", "Unpin")}
-            </button>
-          ) : (
-            <button type="button" className="panel-act" onClick={() => { if (pinAviso(a.id)) onChange(); else setFull(true); }}>
-              <Pin aria-hidden /> {L(lang, "Fijar en Central", "Pin on Desk")}
-            </button>
-          )
-        ) : null}
-        {a.kind === "mine" ? (
-          <button type="button" className="panel-act is-quiet" onClick={() => { removeCustomAviso(a.id.slice(5)); onChange(); }}>
-            <Trash2 aria-hidden /> {L(lang, "Borrar", "Delete")}
-          </button>
+    <div className={`panel-row${dx > 0 ? " is-swiping" : ""}`} data-anchor={`aviso-${a.kind}`} {...swipeHandlers}
+      style={dx > 0 || snap ? { transform: dx ? `translateX(${dx}px)` : undefined, transition: snap ? "transform .25s ease" : undefined } : undefined}>
+      <span className="panel-row-ic"><KindIcon aria-hidden /></span>
+      <span className="panel-row-main">
+        {dueParts && dueParts.length > 1 ? (
+          <>
+            <span className="panel-row-top">
+              <span className="panel-row-name">{dueParts[1]}</span>
+              <b className="panel-row-amt num">{a.body}</b>
+            </span>
+            <span className="panel-row-bot">
+              <span className="panel-row-when">{iso ? `${L(lang, "Vence", "Due")} ${whenWord(iso, lang)}` : dueParts[0]}</span>
+              {pinBtn}
+            </span>
+          </>
         ) : (
-          <button type="button" className="panel-act is-quiet" onClick={() => { trashAviso(a.id); onChange(); }}>
-            <Trash2 aria-hidden /> {L(lang, "Descartar", "Dismiss")}
-          </button>
+          <>
+            <span className="panel-row-top">
+              <span className="panel-row-name">{a.title}</span>
+            </span>
+            <span className="panel-row-body">{a.body}</span>
+            {pinBtn ? <span className="panel-row-bot"><span />{pinBtn}</span> : null}
+          </>
         )}
+        {full ? <span className="panel-row-note">{L(lang, "Ya hay tres avisos fijados en Central: desfija uno para fijar este.", "Three notices are already pinned on Desk: unpin one to pin this one.")}</span> : null}
       </span>
-      {full ? <span className="panel-row-note">{L(lang, "Ya hay tres avisos fijados en Central: desfija uno para fijar este.", "Three notices are already pinned on Desk: unpin one to pin this one.")}</span> : null}
     </div>
   );
 }
