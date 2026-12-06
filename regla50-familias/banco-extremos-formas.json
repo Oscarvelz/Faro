@@ -1,1 +1,85 @@
-[{"en":"what was my priciest expense paid in cash?","es":"¿cuál fue mi gasto más caro pagando en efectivo?","esperada":{"familia":"falta","sustancia":"OLA 654: el medio no se puede filtrar en el extremo — ninguna línea anota el medio de pago (doctrina de la 647), y la familia servía el boleto del historial como si el medio no se hubiera nombrado. El hueco se nombra como falta.","tipo":"vecina"},"familia":"extremos","id":"EXF-01","tipo":"vecina"},{"en":"Which big expense should I cut?","es":"¿Cuál es el gasto más grande que debería recortar?","esperada":{"familia":"extremos","sustancia":"OLA 654: el recorte pide un consejo, no la línea mayor — la familia servía el extremo a secas.","tipo":"abstencion"},"familia":"extremos","id":"EXF-02","razon":"otra-familia","tipo":"abstencion"},{"en":"what was my biggest expense?","es":"¿cuál fue mi gasto más grande?","esperada":{"cifras":["$750.00"],"familia":"extremos","sustancia":"Control: el extremo del historial se sigue sirviendo.","tipo":"responde"},"familia":"extremos","id":"EXF-03","tipo":"responde"}]
+[
+ {
+  "en": "what was my priciest expense paid in cash?",
+  "es": "¿cuál fue mi gasto más caro pagando en efectivo?",
+  "esperada": {
+   "familia": "falta",
+   "sustancia": "OLA 654: el medio no se puede filtrar en el extremo — ninguna línea anota el medio de pago (doctrina de la 647), y la familia servía el boleto del historial como si el medio no se hubiera nombrado. El hueco se nombra como falta.",
+   "tipo": "vecina"
+  },
+  "familia": "extremos",
+  "id": "EXF-01",
+  "tipo": "vecina"
+ },
+ {
+  "en": "Which big expense should I cut?",
+  "es": "¿Cuál es el gasto más grande que debería recortar?",
+  "esperada": {
+   "familia": "extremos",
+   "sustancia": "OLA 654: el recorte pide un consejo, no la línea mayor — la familia servía el extremo a secas.",
+   "tipo": "abstencion"
+  },
+  "familia": "extremos",
+  "id": "EXF-02",
+  "razon": "otra-familia",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "what was my biggest expense?",
+  "es": "¿cuál fue mi gasto más grande?",
+  "esperada": {
+   "cifras": [
+    "$750.00"
+   ],
+   "familia": "extremos",
+   "sustancia": "Control: el extremo del historial se sigue sirviendo.",
+   "tipo": "responde"
+  },
+  "familia": "extremos",
+  "id": "EXF-03",
+  "tipo": "responde"
+ },
+ {
+  "id": "EXF-04",
+  "familia": "extremos",
+  "es": "¿cuál es mi mayor gasto?",
+  "en": "what is my biggest expense?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "extremos",
+   "cifras": [
+    "$750.00"
+   ],
+   "sustancia": "OLA 656: el superlativo ordinario «mayor» sirve — la tabla de meses leía «mayo» dentro de «mayor» y cercaba la piscina al mes de mayo, vacío: silencio. Con el borde de palabra, el extremo del historial se sirve."
+  }
+ },
+ {
+  "id": "EXF-05",
+  "familia": "extremos",
+  "es": "el mayor gasto fue el apartado de 900 verdad?",
+  "en": "my biggest expense was the 900 set-aside, right?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "extremos",
+   "cifras": [
+    "$900.00",
+    "$750.00"
+   ],
+   "sustancia": "OLA 656: la afirmación falsa del superlativo se corrige con las dos cifras — lo nombrado es ahorro ($900.00), no gasto; el gasto mayor es el Boleto ($750.00). La confirmación ya no confirma la mitad verdadera («tienes $900 guardado») dejando pasar la mentira entera."
+  }
+ },
+ {
+  "id": "EXF-06",
+  "familia": "extremos",
+  "es": "¿cuál fue mi mayor gasto en octubre?",
+  "en": "what was my biggest expense in October?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "extremos",
+   "cifras": [
+    "$750.00"
+   ],
+   "sustancia": "OLA 656 (control): «mayor» con mes nombrado de verdad sirve el extremo DE ese mes — el borde de palabra no rompió el alcance nombrado."
+  }
+ }
+]

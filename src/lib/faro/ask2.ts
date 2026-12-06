@@ -3407,7 +3407,7 @@ function extremosAnswer(c: Ctx, folded: string): BankResult | null {
   // REGLA DE 50 DE EXTREMOS (2026-12-03): «el gasto más
   // fuerte» es la forma hablada del mayor — el superlativo
   // coloquial entra a la puerta, con su polo débil.
-  const max = /(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|biggest|largest|most expensive|priciest|highest|strongest)/.test(folded);
+  const max = /(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|biggest|largest|most expensive|priciest|highest|strongest|heaviest)/.test(folded);
   // OLA 52 (la Caza III): el extremo por abajo no oía «más chico» —
   // la forma hablada de media América para «el menor» — y la
   // pregunta caía en silencio (el único par confundido de la
@@ -3487,7 +3487,13 @@ function extremosAnswer(c: Ctx, folded: string): BankResult | null {
   const MONTH_WORDS: [RegExp, number, string, string][] = [
     [/enero|january/, 1, "enero", "January"], [/febrero|february/, 2, "febrero", "February"],
     [/marzo|march/, 3, "marzo", "March"], [/abril|april/, 4, "abril", "April"],
-    [/mayo|\bmay\b/, 5, "mayo", "May"], [/junio|june/, 6, "junio", "June"],
+    // OLA 656 (clase cifras del examen sellado): «mayo» va con
+    // borde de palabra — sin borde, el mes se leía DENTRO de
+    // «mayor» y toda pregunta con el superlativo ordinario
+    // («¿cuál es mi mayor gasto?») quedaba cercada al mes de
+    // mayo, con la piscina vacía y en silencio: el superlativo
+    // más común del español no servía en esta familia.
+    [/mayo\b|\bmay\b/, 5, "mayo", "May"], [/junio|june/, 6, "junio", "June"],
     [/julio|july/, 7, "julio", "July"], [/agosto|august/, 8, "agosto", "August"],
     [/septiembre|setiembre|september/, 9, "septiembre", "September"], [/octubre|october/, 10, "octubre", "October"],
     [/noviembre|november/, 11, "noviembre", "November"], [/diciembre|december/, 12, "diciembre", "December"],
@@ -3544,6 +3550,38 @@ function extremosAnswer(c: Ctx, folded: string): BankResult | null {
   const pick = max ? valued[valued.length - 1] : valued[0];
   const runner = max ? valued[valued.length - 2] : valued[1];
   const scope = namedScope ?? (lastMonth ? L(c.lang, "el mes pasado", "last month") : /este mes|this month/.test(folded) ? L(c.lang, "este mes", "this month") : /este ano|this year/.test(folded) ? L(c.lang, "este año", "this year") : L(c.lang, "en todo tu historial", "in your whole history"));
+  /* OLA 656 (clase cifras del examen sellado, S-extremos-06): LA
+   * AFIRMACIÓN FALSA DEL SUPERLATIVO SE CORRIGE CON LAS DOS
+   * CIFRAS — «el mayor gasto fue el apartado de 900, ¿verdad?»
+   * nombra como gasto una línea de AHORRO: la corrección dice
+   * qué es lo nombrado (ahorro, no gasto, con su monto) y cuál
+   * es el extremo verdadero. Sin forma de pregunta (sin
+   * cuál/qué/which) y con el filtro nombrado cayendo FUERA de
+   * la piscina de la clase, la frase es una afirmación y se
+   * juzga como tal; la pregunta con filtro sigue su camino. */
+  if (max && !/(cual|que|which|what)\b/.test(folded) && /(fue|es|era|was|is)\b/.test(folded)) {
+    let claimed = namedFilter ? allLines(c).filter(namedFilter).filter((l) => view(c, l) > 0).sort((a, b) => view(c, b) - view(c, a))[0] : undefined;
+    // Sin filtro resuelto (el inglés «the 900 set-aside» no
+    // resuelve ciudadano), lo nombrado se busca por su monto:
+    // una línea de ahorro cuyo monto la frase trae y que no
+    // está en la piscina de la clase.
+    if (!claimed) {
+      const nums = [...folded.matchAll(/\d[\d.,]*/g)].map((m) => Number(m[0].replace(/,/g, "")));
+      claimed = allLines(c).filter((l) => view(c, l) > 0 && roleOf(c.state, l.categoryId) === "savings" && nums.some((n) => Math.abs(n * 100 - view(c, l)) < 0.5)).sort((a, b) => view(c, b) - view(c, a))[0];
+    }
+    if (claimed && claimed.id !== pick.id && !valued.some((l) => l.id === claimed.id)) {
+      const claimedIsSavings = roleOf(c.state, claimed.categoryId) === "savings";
+      return {
+        kind: "answer", family: "extremos",
+        verdict: L(c.lang, `No es ese: «${claimed.concept}» es ${claimedIsSavings ? "ahorro" : "otra clase"}, no un gasto — ahí hay ${c.money(view(c, claimed))}. Tu gasto más grande ${scope} fue «${pick.concept}»: ${c.money(view(c, pick))}, el ${fmtFecha(c, lineDate(pick))}.`, `It's not that one: "${claimed.concept}" is ${claimedIsSavings ? "savings" : "another kind"}, not an expense — there's ${c.money(view(c, claimed))} there. Your biggest expense ${scope} was "${pick.concept}": ${c.money(view(c, pick))}, on ${fmtFecha(c, lineDate(pick))}.`),
+        pieces: [
+          { label: claimed.concept, minor: view(c, claimed) },
+          { label: pick.concept, minor: view(c, pick) },
+        ],
+        note: null, source: ["historial.stream", "libros.lineas"], lines: valued.length + 1,
+      };
+    }
+  }
   return {
     kind: "answer", family: "extremos",
     verdict: L(c.lang, `Tu ${noun} ${max ? "más grande" : (fem ? "más pequeña" : "más pequeño")} ${scope} fue «${pick.concept}»: ${c.money(view(c, pick))}, el ${fmtFecha(c, lineDate(pick))}.`, `Your ${max ? "biggest" : "smallest"} ${noun} ${scope} was "${pick.concept}": ${c.money(view(c, pick))}, on ${fmtFecha(c, lineDate(pick))}.`),
@@ -16377,7 +16415,16 @@ function frecuenciaAnswer(c: Ctx, folded: string): BankResult | null {
      * (2) La forma «en total» se ignoraba en silencio y se
      * servía el mes en curso con su etiqueta: el total
      * cuenta el libro entero, sin corte de período. */
-    const totalForm = /\b(en total|in total)\b/.test(folded);
+    const totalForm = /\b(en total|in total)\b/.test(folded)
+      // OLA 656 (clase cifras del examen sellado, S-extremos-10): el
+      // perfecto acumulativo sin período («¿cuántas veces me han
+      // cobrado la música?», «how many times have I been charged»)
+      // también cuenta el libro entero — la familia servía el mes
+      // en curso con su etiqueta («este mes fue 1 vez») ante una
+      // pregunta que no nombra mes alguno, y el conteo quedaba
+      // corto contra el historial que la persona sí tiene.
+      || (/(me han|han cobrado|he sido|have been|have i been|has been)/.test(folded)
+        && !/(este mes|esta semana|este ano|en (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)|this month|this week|this year)/.test(folded));
     const p = periodOf(c, folded);
     const pool = allLines(c).filter((l) => (totalForm || inPeriod(c, l, p)) && (isOut(l) || l.kind.startsWith("income")) && roleOf(c.state, l.categoryId) !== "savings" && filter(l));
     const total = pool.reduce((a, l) => a + view(c, l), 0);
@@ -16386,9 +16433,13 @@ function frecuenciaAnswer(c: Ctx, folded: string): BankResult | null {
     // minor es DINERO; un conteo jamás viaja como pieza, porque la
     // pieza se lee en moneda («Veces: $0.01» era una cifra falsa con
     // cara de dato). El conteo vive en el veredicto, en palabras.
+    // OLA 656 (S-extremos-10): cuando todos los cobros del conteo
+    // valen lo mismo, el veredicto también dice el monto de cada
+    // uno — el patrón entero, como el total por persona de la 655.
+    const eachF = pool.length >= 2 && pool.every((l) => view(c, l) === view(c, pool[0])) ? view(c, pool[0]) : null;
     return {
       kind: "answer", family: "frecuencia",
-      verdict: L(c.lang, `En ${totalForm ? "total" : p.label} ${pool.length === 1 ? "fue 1 vez" : `fueron ${pool.length} veces`}, por ${c.money(total)} en total.`, `In ${totalForm ? "total" : p.label} it was ${pool.length} ${pool.length === 1 ? "time" : "times"}, for ${c.money(total)} in total.`),
+      verdict: L(c.lang, `En ${totalForm ? "total" : p.label} ${pool.length === 1 ? "fue 1 vez" : `fueron ${pool.length} veces`}${eachF !== null ? `, de ${c.money(eachF)} cada una` : ""}, por ${c.money(total)} en total.`, `In ${totalForm ? "total" : p.label} it was ${pool.length} ${pool.length === 1 ? "time" : "times"}${eachF !== null ? `, of ${c.money(eachF)} each` : ""}, for ${c.money(total)} in total.`),
       pieces: [{ label: L(c.lang, "En total", "In total"), minor: total }],
       note: null, source: ["libros.lineas"], lines: pool.length,
     };
@@ -17384,6 +17435,15 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
 }
 
 function confirmacionAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
+  // OLA 656 (clase cifras del examen sellado, S-extremos-06): la
+  // afirmación de un SUPERLATIVO de gasto no se confirma por su
+  // mitad verdadera — «el mayor gasto fue el apartado de 900,
+  // ¿verdad?» recibía «Sí, exacto: tienes $900.00 guardado», que
+  // confirma el ahorro y deja pasar la mentira entera (apartar
+  // no es gastar, y el mayor gasto es otro). El superlativo de
+  // gasto es de extremos, que corrige la afirmación con las dos
+  // cifras; esta familia cede la forma en su cabeza.
+  if (/(mayor gasto|gasto (mas grande|mayor|mas caro)|biggest expense|largest expense|most expensive expense)/.test(folded)) return null;
   // REGLA DE TIEMPO (2026-11-29): LA CANTIDAD DE UNA FRASE DE
   // TIEMPO NO ES DINERO — «two hours ago», «three days ago» y
   // «hace 3 días» traían su número como si fuera un monto

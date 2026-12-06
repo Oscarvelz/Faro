@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.656",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "«Mayor» ya no se lee como el mes de mayo",
+      en: "“Biggest” no longer reads as a month",
+    },
+    points: {
+      es: [
+        "«¿Cuál es mi mayor gasto?» callaba: el motor leía el mes de mayo dentro de la palabra «mayor» y buscaba el extremo en un mes sin líneas. El superlativo más común ya sirve en toda la familia de extremos, con su mes nombrado cuando lo nombras de verdad.",
+        "Si afirmas un extremo falso («mi mayor gasto fue el apartado»), el Asesor corrige con las dos cifras: lo apartado es ahorro, no gasto, y el gasto mayor es otro. Y «¿cuántas veces me han cobrado…?» cuenta tu historial entero, no solo este mes.",
+      ],
+      en: [
+        "“What is my biggest expense?” went unanswered: the engine read the month of May inside the Spanish word for “biggest” and looked for the extreme in a month with no lines. The most common superlative now works across the extremes family, with its named month when you truly name one.",
+        "If you state a false extreme (“my biggest expense was the set-aside”), the Advisor corrects it with both figures: a set-aside is savings, not an expense, and the biggest expense is another line. And “how many times have I been charged…?” counts your whole history, not just this month.",
+      ],
+    },
+  },
+  {
     version: "1.3.655",
     date: "2026-12-06",
     level: "menor",
