@@ -16,6 +16,9 @@ import "./to-top.css";
 // flecha que desplaza hacia abajo. La que está en Central. Aquí es donde más se necesita.»
 // The twin now lives on the three long screens — Central's desk, Estudio's stack and the
 // Advisor — under the same law: hidden at the bottom, where it would go nowhere.
+// 1.3.657 (Oscar, con su captura de Ajustes): «En ajustes le hace falta la flechita que te
+// lleva al fondo de forma rápida. Solo está la flechita que te sube.» La gemela entra
+// también al tablero de Ajustes (.settings-board), bajo la misma ley que las demás.
 type Scroller = HTMLElement | null; // null = the window
 
 const topOf = (s: Scroller) => (s ? s.scrollTop : window.scrollY || document.documentElement.scrollTop);
@@ -90,11 +93,11 @@ export function ToTop({ lang }: { lang: string }) {
       if (next !== shown.current) { shown.current = next; setShow(next); }
       if (next) place();
       // La gemela del fondo: vive en las pantallas largas (el escritorio
-      // de Central, la pila de Estudio, el Asesor) y se apaga al llegar
-      // al fondo.
+      // de Central, la pila de Estudio, el Asesor y el tablero de Ajustes)
+      // y se apaga al llegar al fondo.
       const full = s ? s.scrollHeight : document.documentElement.scrollHeight;
       const atEnd = t + vh >= full - 48;
-      const nextEnd = next && !atEnd && !!document.querySelector(".lenses, .study-stack, .ask-box");
+      const nextEnd = next && !atEnd && !!document.querySelector(".lenses, .study-stack, .ask-box, .settings-board");
       if (nextEnd !== shownEnd.current) { shownEnd.current = nextEnd; setShowEnd(nextEnd); }
     };
     const onScroll = (e: Event) => {

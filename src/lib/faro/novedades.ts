@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.657",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "Ajustes también baja de un toque",
+      en: "Settings gets the jump-to-bottom arrow too",
+    },
+    points: {
+      es: [
+        "La flecha que te lleva al fondo de la pantalla llega también a Ajustes, sentada junto a la de subir, como ya estaba en Central, en Estudio y en el Asesor: la lista de ajustes es larga y bajarla a pulso costaba lo suyo.",
+        "Al llegar al fondo, la flecha de bajar se apaga sola: un botón que no lleva a ninguna parte no se ofrece. La de subir sigue naciendo cuando ya bajaste un tramo, igual que en las demás pantallas.",
+      ],
+      en: [
+        "The arrow that takes you to the bottom of the screen now lives in Settings too, sitting beside the back-to-top arrow, just as it already did on Central, in the Studio and in the Advisor: the settings list is long and thumbing your way down cost real effort.",
+        "Once you reach the bottom, the down arrow switches itself off: a button that goes nowhere is never offered. The up arrow still appears once you have scrolled a stretch, same as on the other screens.",
+      ],
+    },
+  },
+  {
     version: "1.3.656",
     date: "2026-12-06",
     level: "menor",
