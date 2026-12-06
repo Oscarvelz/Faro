@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.648",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "La queda y el cómo voy respetan su denominador",
+      en: "What's left and how you're doing respect their measure",
+    },
+    points: {
+      es: [
+        "«¿Cuánto me queda para que acabe el año, en días?» ya no recibe tu dinero con la etiqueta de los días, ni «¿cuánto me queda de vacaciones?» la queda del mes: lo que se pide en días, o de un haber que no es dinero, no se contesta con la cifra del dinero.",
+        "«¿Cuánto me queda en la tarjeta?» va ahora a su puerta: si tu libro no trae ninguna tarjeta anotada, el Asesor lo dice, y si la trae, te da su crédito disponible. Y el «¿cómo voy?» guarda su vara: un referente del mundo («¿cómo voy en el juego de anoche?») o un mes que tu libro no trae («¿cómo voy a ir en noviembre?») ya no reciben la lectura de salud de este mes.",
+      ],
+      en: [
+        "“How many days do I have left until the year ends?” no longer gets your money under the days' label, and “how much vacation do I have left?” no longer gets the month's left: what's asked in days, or about a stock that isn't money, isn't answered with the money figure.",
+        "“How much do I have left on the card?” now goes to its own door: if your book carries no recorded card, the Advisor says so, and if it does, it gives you its available credit. And “how am I doing?” keeps its yardstick: a referent from the world (“how am I doing in last night's game?”) or a month your book doesn't hold (“how am I going to be doing in November?”) no longer gets this month's health reading.",
+      ],
+    },
+  },
+  {
     version: "1.3.647",
     date: "2026-12-06",
     level: "menor",

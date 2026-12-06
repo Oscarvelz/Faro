@@ -14538,7 +14538,13 @@ function factibilidadAnswer(c: Ctx, folded: string, raw: string): BankResult | n
  * del total. Sin límite anotado en una tarjeta, su disponible no
  * se inventa: se declara. */
 function creditoDisponibleAnswer(c: Ctx, folded: string): BankResult | null {
-  if (!/(credito disponible|available credit|credit available|disponible en (la|mi) tarjeta|available on (the|my) card|cuanto me queda de credito|cuanto credito me queda|cuanto credito disponible|credito me queda|how much credit do i have left|how much available credit)/.test(folded)) return null;
+  /* OLA 648 (examen sellado, clase de abstenciones): la forma
+   * desnuda «¿cuánto me queda en la tarjeta?» entra a la
+   * misma puerta — es la cola de tarjeta que el total cede
+   * por doctrina (TT-07): con tarjeta se sirve su disponible
+   * y sin tarjeta se nombra el hueco, en vez de servir la
+   * queda del mes como si fuera la de la tarjeta. */
+  if (!/(credito disponible|available credit|credit available|disponible en (la|mi) tarjeta|available on (the|my) card|cuanto me queda de credito|cuanto credito me queda|cuanto credito disponible|credito me queda|cuanto me queda en (la|mi) tarjeta|cuanto me queda de (la|mi) tarjeta|how much credit do i have left|how much available credit|how much (do i have|is) left on (the|my) card|what'?s left on (the|my) card)/.test(folded)) return null;
   const cards = storedCards(c.state).filter((x) => !x.archived);
   if (!cards.length) {
     return {
@@ -14616,6 +14622,14 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * verbo físico (pesar) tampoco suma bolsas: «¿cuánto pesa todo
    * mi dinero?» es un dato del mundo. */
   if (/(pesa|pesan|weighs?|how heavy)/.test(folded)) return null;
+  /* OLA 648 (examen sellado, clase de abstenciones): la queda
+   * pedida EN DÍAS o DE VACACIONES no es una suma de bolsas:
+   * «¿cuánto me queda pa que acabe el año, en días?» recibía
+   * el total del dinero con la etiqueta de los días, y la de
+   * vacaciones la queda del mes. El denominador manda: si la
+   * pregunta cuenta días o un haber que no es dinero, la
+   * puerta cede entera. */
+  if (/(en dias|cuantos dias|how many days|in days|vacaciones|vacation|dias libres|days off)/.test(folded)) return null;
   const bare = folded.replace(/[¿?¡!.,;]/g, "").replace(/\s+/g, " ").trim();
   const classNamed = /(en (mis? |el |la )?(ahorr|retiro|emergencia|meta|cuentas?|banco)|de (mis? )?ahorros|in (my )?(savings|retirement|accounts?))/.test(folded);
   const moneyHow = /(cuanto (dinero|billete|efectivo) tengo|cuanto (dinero|billete|efectivo) hay|cuanto tengo en total|todo mi dinero|all my money|how much (money|cash) do i have|how much (money|cash) is there|how much do i have in total)/.test(folded);
@@ -23536,6 +23550,29 @@ function answerSingle(
    * chequeo de gasto no se sirve: la falta queda en silencio,
    * como manda namedMonthNotCurrent. */
   if (base.kind === "answer" && base.intent === "spend" && namedMonthNotCurrent(folded, key) !== null && !/(sin faltar|sin que sufra|sin afectar|sin tocar|sin descuidar|without (hurting|affecting|missing|touching|neglecting)|en partes|a plazos|on monthly installments|in installments|payment plan|plan de pagos)/.test(folded)) return { kind: "unknown" };
+  /* OLA 648 (examen sellado, clase de abstenciones): EL
+   * DENOMINADOR Y EL REFERENTE DEL DELEGADO. La queda pedida
+   * en días o de vacaciones recibía la queda del mes en
+   * dinero (la misma cerca que el total lleva en su cabeza),
+   * y el «¿cómo voy?» del delegado servía la lectura de salud
+   * del mes en curso para un referente del mundo («¿cómo voy
+   * en el juego de anoche?») y para un mes nombrado sin una
+   * sola línea («¿cómo voy a ir en noviembre?»): la vara de
+   * esta familia es el mes en curso, y el mes sin cubeta no
+   * se narra, como el relator ya manda en su casa. */
+  if (base.kind === "answer" && base.intent === "left" && /(en dias|cuantos dias|how many days|in days|vacaciones|vacation|dias libres|days off)/.test(folded)) return { kind: "unknown" };
+  if (base.kind === "answer" && base.intent === "how") {
+    if (/(en (el|la|mi) (juego|partido|examen|clase)|in (the|my) (game|match|exam|class)|last night'?s game|juego de anoche)/.test(folded)) return { kind: "unknown" };
+    let namedNoBucket648 = false;
+    for (let i = 1; i <= 12; i++) {
+      const [esM, enM] = MONTH_LABELS[String(i)];
+      if (new RegExp(`(^|[^a-z])${esM}([^a-z]|$)`).test(folded) || new RegExp(`(^|[^a-z])${enM.toLowerCase()}([^a-z]|$)`).test(folded)) {
+        const mk = `${key.slice(0, 4)}-${String(i).padStart(2, "0")}`;
+        if (mk !== key && !(state.months[mk]?.lines ?? []).some((l) => l.active)) namedNoBucket648 = true;
+      }
+    }
+    if (namedNoBucket648) return { kind: "unknown" };
+  }
   if (base.kind === "answer") {
     /* LAS BARRAS QUE SUMAN del delegado (censo de figuras; puerto
      * de la Rama Agente, 1.3.449): cuando las piezas del delegado
