@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.652",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "Dejar de pagar una deuda no es dejar de gastar",
+      en: "Stopping a debt payment isn't stopping a spend",
+    },
+    points: {
+      es: [
+        "«Si dejo de pagar la tarjeta, ¿cuánto me ahorro?» ya no recibe el cero de un gasto que no existe: no pagar una deuda no ahorra su pago, porque la deuda sigue y crece. La pregunta sale de la familia que mide los gastos que se apagan.",
+        "Las preguntas de identidad sin respuesta en tu libro guardan su declaración: si el monto no aparece, la familia lo declara sin adivinar por parecido y te pide el dato exacto, como siempre hizo.",
+      ],
+      en: [
+        "“If I stop paying the card, how much do I save?” no longer gets the zero of a spend that doesn't exist: not paying a debt doesn't save its payment, because the debt stays and grows. The question leaves the family that measures spends you switch off.",
+        "Identity questions with no answer in your book keep their declaration: if the amount doesn't appear, the family says so without guessing by resemblance and asks you for the exact datum, as it always did.",
+      ],
+    },
+  },
+  {
     version: "1.3.651",
     date: "2026-12-06",
     level: "menor",

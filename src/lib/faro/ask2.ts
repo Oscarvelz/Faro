@@ -10605,6 +10605,16 @@ function ingresoContrafactualAnswer(c: Ctx, folded: string): BankResult | null {
 
 
 function contrafactualAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
+  /* OLA 652 (examen sellado): DEJAR DE PAGAR UNA DEUDA NO ES
+   * DEJAR DE GASTAR — «si dejo de pagar la tarjeta, ¿cuánto me
+   * ahorro?» recibía en español el cero del filtro ausente
+   * («no tienes gasto anotado en eso»), como si la tarjeta
+   * fuera un gasto que se apaga: no pagar una deuda no ahorra
+   * su pago, la deuda sigue y crece. El marco de no-pago de
+   * una deuda cede entero; el filtro de gasto ausente con su
+   * cero nombrado (CF-07) no se toca. */
+  if (/(dejo|dejar|dejara|dejase|deje) de pagar\b/.test(folded) && /(tarjeta|deuda|prestamo|cuota|credito|card|debt|loan|credit)/.test(folded)) return null;
+  if (/(stop|stops|stopped|stopping) paying\b/.test(folded) && /(tarjeta|deuda|prestamo|cuota|credito|card|debt|loan|credit)/.test(folded)) return null;
   /* PARES DE CONTRASTE (2026-11-30) · EL CONTRAFACTUAL DEL PASADO:
    * la familia solo oía «si dejo de gastar…», el futuro que se
    * apaga. El examen de las 4.400 contó 20 suyos cayendo a ahorros y
@@ -13429,6 +13439,21 @@ function identidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   }
   const src = ["libros.lineas", "historial.stream"];
   if (!hits.length) {
+    /* OLA 652 (examen sellado, FALLO DE ADJUDICACIÓN): las
+     * tres formas del examen que caen en este brazo — el
+     * deíctico desnudo («¿qué es esto?»), el monto sin línea
+     * («¿qué es un cargo de 33 dólares?») y la definición
+     * («¿qué es una hipoteca?») — reciben la declaración de
+     * no-encuentro, y esa declaración ES la respuesta
+     * asentada de la casa para la pregunta de identidad sin
+     * resolución: ID-13 la fija para el monto que no
+     * encuentra (la ley de la exactitud: no adivina por
+     * parecido, declara y pide el dato exacto), ID-14 para
+     * la definición (el libro no es un diccionario) e IF-14
+     * para la forma con nombre por la puerta del «this».
+     * Las etiquetas de abstención del examen quedan
+     * DECLARADAS en el acta de la ola: no se cura contra el
+     * banco de la casa. */
     return {
       kind: "answer", family: "identidad",
       verdict: L(c.lang, "No encuentro ningún cargo así en tu libro: ni por el monto ni por el nombre que trajiste. Si me das el monto exacto o el nombre tal cual aparece, lo busco de nuevo — no adivino cuál podría ser.", "I can't find any charge like that in your book: not by the amount, not by the name you brought. Give me the exact amount or the name as it appears and I'll look again — I don't guess which one it might be."),
