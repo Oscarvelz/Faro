@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.650",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "El promedio y los topes guardan su sujeto y su mes",
+      en: "Averages and budgets keep their subject and their month",
+    },
+    points: {
+      es: [
+        "«¿Cuánto gasta en promedio una familia como la mía?» ya no se contesta con tu libro: el Asesor leía «familia» como una categoría tuya y declaraba su hueco, cuando la pregunta es por las familias del mundo. El promedio de un sujeto que no eres tú no se mide con tus líneas.",
+        "«¿Cuál es el presupuesto del gobierno?» ya no recibe tu lista de topes, «¿cuánto me queda del presupuesto de diciembre?» ya no recibe las cifras de este mes con la etiqueta de diciembre — los topes viven en el mes que corre — y «ponme un tope de 300 en comida» ya no se contesta con el estado de un tope: fijarlo es una orden, y su puerta es Estructura.",
+      ],
+      en: [
+        "“How much does a family like mine spend on average?” is no longer answered with your book: the Advisor read “family” as one of your categories and declared its hole, when the question is about the world's families. An average for a subject that isn't you isn't measured with your lines.",
+        "“What's the government's budget?” no longer gets your list of caps, “how much of my December budget do I have left?” no longer gets this month's figures under December's label — caps live in the current month — and “set me a cap of 300 on food” is no longer answered with a cap's status: setting one is an order, and its door is Structure.",
+      ],
+    },
+  },
+  {
     version: "1.3.649",
     date: "2026-12-06",
     level: "menor",

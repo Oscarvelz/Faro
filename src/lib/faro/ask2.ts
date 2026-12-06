@@ -15540,6 +15540,14 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
    * el ritmo y el promedio de un tercero, o de la gente en
    * general, no se miden con mi libro. */
   if (/(\b(mi|su)\s+(hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b|\b(my|his|her|their)\s+(brother|sister|husband|wife|son|daughter|partner|father|mother)\b|\bla gente\b|\bpeople\b|\blos demas\b|\beveryone\b)/.test(folded)) return null;
+  /* OLA 650 (examen sellado): el sujeto genérico con artículo
+   * («¿cuánto gasta en promedio una familia como la mía?»)
+   * tampoco se mide con mi libro — la familia leía «familia»
+   * como una categoría del libro y declaraba su hueco, una
+   * negativa honesta con la razón equivocada: la pregunta es
+   * por las familias del mundo, no por un cajón. La misma
+   * cerca que historia ganó en la 647. */
+  if (/\b(una|un|a|an) [a-zñ]{0,14}?(familia|family|persona|person|hogar|household)\b/.test(folded) && /(gasta|gastan|spend|spends)/.test(folded)) return null;
   const day = Number(c.today.slice(8, 10));
   const daysIn = new Date(Number(c.key.slice(0, 4)), Number(c.key.slice(5, 7)), 0).getDate();
   // OLA 25 (la caza de lo obvio): la forma desnuda «¿cuánto puedo
@@ -17899,6 +17907,20 @@ function presupuestoAnswer(c: Ctx, folded: string): BankResult | null {
    * entra con su borde: «cap» suelta, nunca dentro de otra
    * («capacidad» no es un tope). */
   if (!/(presupuest|budget|\btope\b|\btopes\b|\bcaps?\b)/.test(folded)) return null;
+  /* OLA 650 (examen sellado, clase de abstenciones): TRES
+   * MARCOS QUE NO SON LA LECTURA DE MIS TOPES. El presupuesto
+   * DEL GOBIERNO es un dato del mundo y recibía mi lista de
+   * topes. El mes NOMBRADO que no es el que corre tampoco se
+   * lee aquí: los topes viven en el mes en curso, y «¿cuánto
+   * me queda del presupuesto de diciembre?» recibía las
+   * cifras de octubre con la etiqueta de diciembre. Y la
+   * ORDEN de fijar un tope («ponme un tope de 300 en comida»)
+   * no es una pregunta de lectura: recibía el estado del tope
+   * como si ya estuviera fijado — fijarlo es puerta de
+   * Estructura, no de esta familia. */
+  if (/(del gobierno|del estado|del pais|government)/.test(folded)) return null;
+  if (namedMonthNotCurrent(folded, c.key) !== null) return null;
+  if (/(?:^|[¿¡]\s*)(ponme|pone|pon|fijame|fija|fijar|crea|crear|agrega|set|put|create|add)\b[^?]{0,30}(tope|presupuesto|budget|\bcap\b)/.test(folded)) return null;
   const figs = budgetFigures(c.state, c.key);
   const hit = filterHitOf(c, folded);
   const fm = (minor: number, cur: Currency) => formatMoney(minor, cur, c.lang);
@@ -23632,6 +23654,13 @@ function answerSingle(
    * esta familia es el mes en curso, y el mes sin cubeta no
    * se narra, como el relator ya manda en su casa. */
   if (base.kind === "answer" && base.intent === "left" && /(en dias|cuantos dias|how many days|in days|vacaciones|vacation|dias libres|days off)/.test(folded)) return { kind: "unknown" };
+  /* OLA 650 (examen sellado): la queda del delegado tampoco
+   * lee el mes nombrado — «¿cuánto me queda del presupuesto
+   * de diciembre?» recibía la queda de octubre con la
+   * etiqueta de diciembre cuando la familia de los topes
+   * cedió. El mes nombrado que no es el que corre veta la
+   * queda como vetó el gasto en la 637. */
+  if (base.kind === "answer" && base.intent === "left" && namedMonthNotCurrent(folded, key) !== null) return { kind: "unknown" };
   if (base.kind === "answer" && base.intent === "how") {
     if (/(en (el|la|mi) (juego|partido|examen|clase)|in (the|my) (game|match|exam|class)|last night'?s game|juego de anoche)/.test(folded)) return { kind: "unknown" };
     let namedNoBucket648 = false;
