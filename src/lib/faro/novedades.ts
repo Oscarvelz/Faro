@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.639",
+    date: "2026-12-05",
+    level: "menor",
+    title: {
+      es: "El Asesor reconoce más formas de preguntar por tu ingreso",
+      en: "The Advisor recognizes more ways to ask about your income",
+    },
+    points: {
+      es: [
+        "Tu ingreso ya se puede preguntar como se habla: si es parejo o sube y baja, cuánto entra en un mes flojo y en uno bueno, cuál es la mediana, cuánto dejaron de más los meses buenos, con cuánto puedes contar como mínimo, si una cifra sirve para planear el mes y qué parte de tu piso se come un apartado.",
+      ],
+      en: [
+        "Your income can now be asked about the way people talk: whether it's steady or goes up and down, how much comes in during a slow month and a good one, what the median is, how much extra the good months left, the least you can count on, whether a figure works for planning the month, and what share of your floor a set-aside eats.",
+      ],
+    },
+  },
+  {
     version: "1.3.638",
     date: "2026-12-05",
     level: "menor",

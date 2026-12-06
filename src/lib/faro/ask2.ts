@@ -10159,7 +10159,7 @@ function ingresoHabitualAnswer(c: Ctx, folded: string): BankResult | null {
    * donde «on average» firmaba el hábito. Las dos marcas entran:
    * la puerta sigue exigiendo el verbo del ingreso, así que los
    * promedios del gasto quedan en su casa. */
-  const habitual = /(normalmente|por lo general|generalmente|de siempre|suelo|solia|tipico|habitual|en promedio|por lo regular|mes con mes|usualmente|normally|usually|typical|tend to|on average|in general|as a rule|my usual|regular)/.test(folded);
+  const habitual = /(normalmente|por lo general|generalmente|de siempre|suelo|solia|tipico|habitual|en promedio|por lo regular|mes con mes|usualmente|mediana|median|del medio|middle|normally|usually|typical|tend to|on average|in general|as a rule|my usual|regular)/.test(folded);
   if (!habitual) return null;
   if (!/(gano|ganar|ganas|entra|entran|ingreso|sueldo|salario|pagan|make|earn|come in|comes in|income|salary|paycheck|get paid)/.test(folded)) return null;
   if (/(pasado|pasada|ayer|anteayer|last (month|payday|week|year)|este ano|this year|ultimos|hace \d|en (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b|in (january|february|march|april|may|june|july|august|september|october|november|december)\b)/.test(folded)) return null;
@@ -10754,12 +10754,38 @@ function umbralAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
 }
 
 function ingresoVolatilAnswer(c: Ctx, folded: string): BankResult | null {
+  /* OLA 639: EL EXCEDENTE DE LOS MESES BUENOS, por su propia
+   * boca («¿cuánto dejaron por encima los meses buenos?») — no
+   * trae palabra de ingreso y la puerta genérica lo dejaba
+   * fuera: se juzga aquí, con el excedente del kit (lo que los
+   * meses dejaron POR ENCIMA de la mediana, declarado). */
+  if (/(meses buenos|good months)/.test(folded) && /(de mas|extra|por encima|on top|above|dejaron|deja|left)/.test(folded)) {
+    const kitE = incomeKit(c);
+    if (kitE && kitE.months.length >= 2) {
+      return {
+        kind: "answer", family: "ingreso",
+        verdict: L(c.lang, `Los meses buenos dejaron ${c.money(kitE.surplus)} por encima de tu mediana (${c.money(kitE.median)}) en total: ese excedente es aparte, no es tu ritmo — tu piso es ${c.money(kitE.floor)}.`, `The good months left ${c.money(kitE.surplus)} above your median (${c.money(kitE.median)}) in total: that surplus is separate, not your pace — your floor is ${c.money(kitE.floor)}.`),
+        pieces: [{ label: L(c.lang, "Excedente de los meses buenos", "Good months' surplus"), minor: kitE.surplus }, { label: L(c.lang, "Mediana del ingreso", "Income median"), minor: kitE.median }],
+        note: null, source: ["libros.lineas", "asesor.lectura"], lines: 0,
+      };
+    }
+  }
   // ENMIENDA DE CANON (integración de la Ola 30): la voz inglesa del
   // ingreso también dice «make» («what do I make in a bad month?») y
   // la española «hago» — la segunda puerta (piso, mes malo, estable…)
   // sigue mandando, así que la palabra ancha no roba nada.
-  if (!/(ingreso|gano|sueldo|salario|income|salary|hago|make)/.test(folded)) return null;
-  if (!/(piso|estable|volatil|varia|mes malo|peor mes|mejor mes|cuanto baja|floor|stable|volatile|worst month|bad month)/.test(folded)) return null;
+  /* OLA 639: «entra» entra a la lista de voces y «mes flojo» /
+   * «mes bueno» / «slow month» / «good month» a las marcas —
+   * el mes flojo caía en historia y el bueno también, con el
+   * kit midiendo los dos. Pero el mes bueno NOMBRADO y cerrado
+   * («¿cuánto ganó en el mes bueno de septiembre?») es de
+   * historia: las marcas nuevas ceden ante el período nombrado,
+   * como manda el discriminador de aspecto de la familia. */
+  if (/(mes flojo|mes bueno|slow month|good month)/.test(folded)
+    && /\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(folded)
+    && !/(piso|estable|volatil|varia|mes malo|peor mes|mejor mes|cuanto baja|floor|stable|volatile|worst month|bad month)/.test(folded)) return null;
+  if (!/(ingreso|gano|sueldo|salario|income|salary|hago|make|entra|entran|come in|comes in)/.test(folded)) return null;
+  if (!/(piso|estable|volatil|varia|mes malo|peor mes|mejor mes|mes flojo|mes bueno|cuanto baja|floor|stable|volatile|worst month|bad month|slow month|good month)/.test(folded)) return null;
   const kit = incomeKit(c);
   const src = ["libros.lineas", "asesor.lectura"];
   if (!kit) {
@@ -10787,6 +10813,105 @@ function ingresoVolatilAnswer(c: Ctx, folded: string): BankResult | null {
       band: { floor: kit.floor, median: kit.median, total: kit.best },
       note: null,
     },
+  };
+}
+
+/* OLA 639 (clases del examen sellado) · LA PUERTA TEMPRANA DEL
+ * PISO: cuatro formas del ingreso viven antes que el kit en la
+ * cascada y morían robadas o en silencio — la capacidad oía el
+ * «contar con» y el «planear con» como un chequeo de gasto, la
+ * tasa oía la «parte» del apartado, series oía el «sube y
+ * baja», y el kit, que sí sabe medirlas, se sienta demasiado
+ * tarde. La puerta solo ADELANTA la llamada, como la de la
+ * meta fuerte: su discriminador es estrecho (la forma entera,
+ * con su veto) y si la familia no responde, la cascada sigue
+ * intacta. El «pegue» queda fuera: su territorio es el ingreso
+ * de trabajo y su puerta es la del kit. */
+function ingresoFuerteShape639(folded: string, raw: string, display: Currency, rateE4: number): "steady" | "counton" | "plan" | "share" | null {
+  if (/(pegue|laburo)/.test(folded)) return null;
+  const amounts = amountsIn(raw, display);
+  const amt = amounts.length ? convertMinor(amounts[0].minor, amounts[0].currency, display, rateE4) : null;
+  if (/(parejo|sube y baja|fijo o cambia|es fijo|steady|up and down|goes up and down|go up and down|fixed or (does|changes))/.test(folded)
+    && /(ingreso|sueldo|salario|pay|income|gano|me pagan|entra|entran)/.test(folded)) return "steady";
+  if (/(con cuanto puedo contar|cuanto puedo contar|puedo contar con|contar como minimo|como minimo que me entra|least i can count on|lowest i can count on|count on (making|coming in|getting)|seguro que (me )?(entra|cae))/.test(folded)) return "counton";
+  if (amt !== null && /(mi piso|de mi piso|del piso|my floor|of my floor)/.test(folded)
+    && /(apart|aparto|set aside|setting aside|guardo|guardar|save|saving)/.test(folded)
+    && /(come|eat|parte|share|cuanto|how much|porcentaje|percent|%)/.test(folded)) return "share";
+  if (amt !== null
+    && /(voy a planear|pienso planear|quiero planear|planeo con|planear con|plan around|planning on|planning around|gonna plan|i'?ll plan)/.test(folded)
+    && /(al mes|por mes|a month|per month|mensual|monthly)/.test(folded)
+    && !/\b(gastar|gastando|comprar|pagar|pagando|spend|spending|buy|buying|paying|deuda|debt|cuota|installment|viaje|trip|carro|car|casa|house|tele|tv)\b/.test(folded)) return "plan";
+  return null;
+}
+
+function ingresoPisoAnswer639(c: Ctx, folded: string, raw: string): BankResult | null {
+  const shape = ingresoFuerteShape639(folded, raw, c.display, c.rateE4);
+  if (!shape) return null;
+  const kit = incomeKit(c);
+  const src = ["libros.lineas", "asesor.lectura"];
+  if (!kit) {
+    return { kind: "answer", family: "ingreso", verdict: L(c.lang, "No hay meses con ingreso anotado en tu libro: sin meses medidos no hay piso que calcular, y no lo invento.", "There are no months with recorded income in your book: without measured months there's no floor to compute, and I won't invent one."), pieces: [], note: null, source: src, lines: 0 };
+  }
+  if (kit.months.length < 2) {
+    return { kind: "answer", family: "ingreso", verdict: L(c.lang, `Solo hay un mes anotado con ingreso (${c.money(kit.months[0].total)}): el piso y la mediana piden al menos dos meses medidos — con uno, cualquier piso sería inventado.`, `Only one month of income is recorded (${c.money(kit.months[0].total)}): a floor and a median need at least two measured months — with one, any floor would be invented.`), pieces: [{ label: L(c.lang, "El único mes", "The only month"), minor: kit.months[0].total }], note: null, source: src, lines: 0 };
+  }
+  const n = kit.months.length;
+  if (shape === "steady") {
+    const steady = kit.best === kit.worst;
+    return {
+      kind: "answer", family: "ingreso",
+      verdict: steady
+        ? L(c.lang, `Es parejo: tus ${n} meses anotados traen lo mismo, ${c.money(kit.median)} al mes — ni sube ni baja en lo anotado.`, `It's steady: your ${n} recorded months all bring the same, ${c.money(kit.median)} a month — it neither rises nor falls in what's recorded.`)
+        : L(c.lang, `Sube y baja: tu mejor mes trajo ${c.money(kit.best)} y el peor, ${c.money(kit.worst)}; la mediana es ${c.money(kit.median)} y tu piso, ${c.money(kit.floor)}.`, `It goes up and down: your best month brought ${c.money(kit.best)} and the worst, ${c.money(kit.worst)}; the median is ${c.money(kit.median)} and your floor, ${c.money(kit.floor)}.`),
+      pieces: [{ label: L(c.lang, "Mediana del ingreso", "Income median"), minor: kit.median }, { label: L(c.lang, "Piso (percentil 25)", "Floor (25th percentile)"), minor: kit.floor }, { label: L(c.lang, "Mejor mes", "Best month"), minor: kit.best }, { label: L(c.lang, "Peor mes", "Worst month"), minor: kit.worst }],
+      note: null, source: src, lines: 0,
+    };
+  }
+  if (shape === "counton") {
+    return {
+      kind: "answer", family: "ingreso",
+      verdict: L(c.lang, `Puedes contar con tu piso: ${c.money(kit.floor)} al mes — el percentil 25 de tus ${n} meses anotados, declarado. Tu mediana es ${c.money(kit.median)} y tu peor mes, ${c.money(kit.worst)}: contar con el piso es contar con lo que un mes malo sí da.`, `You can count on your floor: ${c.money(kit.floor)} a month — the 25th percentile of your ${n} recorded months, stated. Your median is ${c.money(kit.median)} and your worst month, ${c.money(kit.worst)}: counting on the floor is counting on what a bad month does deliver.`),
+      pieces: [{ label: L(c.lang, "Piso (percentil 25)", "Floor (25th percentile)"), minor: kit.floor }, { label: L(c.lang, "Mediana del ingreso", "Income median"), minor: kit.median }],
+      note: null, source: src, lines: 0,
+    };
+  }
+  const amounts = amountsIn(raw, c.display);
+  const amt = convertMinor(amounts[0].minor, amounts[0].currency, c.display, c.rateE4);
+  if (shape === "share") {
+    if (kit.floor <= 0) return null;
+    const pct = (amt / kit.floor) * 100;
+    const pctTxt = `${Math.round(pct * 10) / 10}`.replace(/\.0$/, "") + "%";
+    return {
+      kind: "answer", family: "ingreso",
+      verdict: L(c.lang, `Apartar ${c.money(amt)} al mes se come el ${pctTxt} de tu piso (${c.money(kit.floor)}): del piso te quedarían ${c.money(kit.floor - amt)} para todo lo demás.`, `Setting aside ${c.money(amt)} a month eats ${pctTxt} of your floor (${c.money(kit.floor)}): from the floor you'd have ${c.money(kit.floor - amt)} left for everything else.`),
+      pieces: [{ label: L(c.lang, "El apartado", "The set-aside"), minor: amt }, { label: L(c.lang, "Piso (percentil 25)", "Floor (25th percentile)"), minor: kit.floor }],
+      note: null, source: src, lines: 0,
+    };
+  }
+  // shape === "plan": la cifra de planeación se juzga contra el
+  // piso primero y la mediana después — planear sobre el mejor
+  // mes es la trampa que el piso existe para declarar.
+  if (amt <= kit.floor) {
+    return {
+      kind: "answer", family: "ingreso",
+      verdict: L(c.lang, `Sí, está bien: planear con ${c.money(amt)} al mes queda en tu piso (${c.money(kit.floor)}) o bajo él — ni un mes malo de los anotados te deja corto. Tu mediana es ${c.money(kit.median)}.`, `Yes, that's fine: planning around ${c.money(amt)} a month sits at your floor (${c.money(kit.floor)}) or below it — no recorded bad month leaves you short. Your median is ${c.money(kit.median)}.`),
+      pieces: [{ label: L(c.lang, "Tu plan", "Your plan"), minor: amt }, { label: L(c.lang, "Piso (percentil 25)", "Floor (25th percentile)"), minor: kit.floor }],
+      note: null, source: src, lines: 0,
+    };
+  }
+  if (amt <= kit.median) {
+    return {
+      kind: "answer", family: "ingreso",
+      verdict: L(c.lang, `Con cuidado: planear con ${c.money(amt)} al mes queda bajo tu mediana (${c.money(kit.median)}) pero sobre tu piso (${c.money(kit.floor)}) — un mes malo te dejaría ${c.money(amt - kit.floor)} corto contra ese plan.`, `Carefully: planning around ${c.money(amt)} a month sits below your median (${c.money(kit.median)}) but above your floor (${c.money(kit.floor)}) — a bad month would leave you ${c.money(amt - kit.floor)} short against that plan.`),
+      pieces: [{ label: L(c.lang, "Tu plan", "Your plan"), minor: amt }, { label: L(c.lang, "Piso (percentil 25)", "Floor (25th percentile)"), minor: kit.floor }, { label: L(c.lang, "Mediana del ingreso", "Income median"), minor: kit.median }],
+      note: null, source: src, lines: 0,
+    };
+  }
+  return {
+    kind: "answer", family: "ingreso",
+    verdict: L(c.lang, `No: planear con ${c.money(amt)} al mes pasa tu mediana (${c.money(kit.median)}) y tu piso (${c.money(kit.floor)}) — ni el mes típico de los anotados trae eso. Planea contra el piso y el plan aguanta el mes malo.`, `No: planning around ${c.money(amt)} a month passes your median (${c.money(kit.median)}) and your floor (${c.money(kit.floor)}) — not even the typical recorded month brings that. Plan against the floor and the plan survives a bad month.`),
+    pieces: [{ label: L(c.lang, "Tu plan", "Your plan"), minor: amt }, { label: L(c.lang, "Piso (percentil 25)", "Floor (25th percentile)"), minor: kit.floor }, { label: L(c.lang, "Mediana del ingreso", "Income median"), minor: kit.median }],
+    note: null, source: src, lines: 0,
   };
 }
 
@@ -15721,7 +15846,7 @@ function precioTiempoAnswer(c: Ctx, folded: string, raw: string): BankResult | n
   if (inc.avg <= 0) return null;
   const daily = Math.round(inc.avg / 30);
   const hourly = Math.max(1, Math.round(daily / 8));
-  if (/(cuanto gano (por|al) (dia|hora)|gano por (dia|hora)|cuanto gano al dia|per hour|per day|how much do i (make|earn) (a|per) (day|hour))/.test(folded) && !/(cuesta|cuestan|pagar|cost)/.test(folded)) {
+  if (/(cuanto gano (por|al) (dia|hora)|gano por (dia|hora)|cuanto gano al dia|cuanto me cae (por|al) (dia|hora)|por (dia|hora) cuanto me (cae|entra)|per hour|per day|how much do i (make|earn) (a|per) (day|hour))/.test(folded) && !/(cuesta|cuestan|pagar|cost)/.test(folded)) {
     return {
       kind: "answer", family: "precio-tiempo",
       verdict: L(c.lang, `Ganas unos ${c.money(daily)} por día y ${c.money(hourly)} por hora, medido de tu ingreso promedio (${c.money(inc.avg)} al mes).`, `You make about ${c.money(daily)} a day and ${c.money(hourly)} an hour, measured from your average income (${c.money(inc.avg)} a month).`),
@@ -21556,6 +21681,17 @@ function answerSingle(
   if (metaStrongShape(c, folded, raw)) {
     const ms0 = metaAnswer(c, folded, raw);
     if (ms0) return ms0;
+  }
+  // 0--d · OLA 639 · EL PISO DEL INGRESO, antes de la capacidad:
+  // el «contar con», el «planear con», la parte del piso y el
+  // «¿es parejo?» se juzgan aquí por su discriminador, porque
+  // la capacidad los oía como chequeo de gasto, la tasa como
+  // porcentaje suelto y series como ritmo de cobro — y el kit
+  // que los mide se sienta al fondo de la cascada. La puerta
+  // solo adelanta la llamada: si no responde, todo sigue.
+  {
+    const ip639 = ingresoPisoAnswer639(c, folded, rawR);
+    if (ip639) return ip639;
   }
   // 0r · EL CAMINO (§19.1, 1.3.365 — LA COSTURA OBLIGADA de la
   // integración del banco, DERIVA-378): «¿llego al día X?», «¿cómo
