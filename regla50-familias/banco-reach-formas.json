@@ -1,0 +1,174 @@
+[
+  {
+    "clase": "construccion",
+    "en": "can I stretch what I have to the 31st?",
+    "es": "¿la hago hasta el 31 con lo que hay?",
+    "esperada": {
+      "cifras": [
+        "$950.00"
+      ],
+      "familia": "proyeccion",
+      "tipo": "responde"
+    },
+    "familia": "reach",
+    "id": "RF-01"
+  },
+  {
+    "clase": "construccion",
+    "en": "will I get to the 28th okay?",
+    "es": "¿llego bien al 28?",
+    "esperada": {
+      "cifras": [
+        "$950.00"
+      ],
+      "familia": "proyeccion",
+      "tipo": "responde"
+    },
+    "familia": "reach",
+    "id": "RF-02"
+  },
+  {
+    "clase": "construccion",
+    "en": "is it gonna last me to the end of the month?",
+    "es": "¿me va a dar pa llegar a fin de mes?",
+    "esperada": {
+      "cifras": [
+        "$950.00"
+      ],
+      "familia": "proyeccion",
+      "tipo": "responde"
+    },
+    "familia": "reach",
+    "id": "RF-03"
+  },
+  {
+    "clase": "construccion",
+    "en": "do I make it through the month?",
+    "es": "¿aguanto el mes completo?",
+    "esperada": {
+      "cifras": [
+        "$950.00"
+      ],
+      "familia": "proyeccion",
+      "tipo": "responde"
+    },
+    "familia": "reach",
+    "id": "RF-04"
+  },
+  {
+    "clase": "construccion",
+    "en": "which day will I be shortest on cash?",
+    "es": "¿qué día voy a andar más corto de plata?",
+    "esperada": {
+      "cifras": [
+        "$500.00"
+      ],
+      "familia": "proyeccion",
+      "tipo": "responde"
+    },
+    "familia": "reach",
+    "id": "RF-05"
+  },
+  {
+    "clase": "construccion",
+    "en": "will my card hold out till the end of the month?",
+    "es": "¿mi tarjeta aguanta hasta fin de mes?",
+    "esperada": {
+      "cifras": [],
+      "familia": "falta",
+      "tipo": "abstencion"
+    },
+    "familia": "reach",
+    "id": "RF-06"
+  },
+  {
+    "clase": "construccion",
+    "en": "is my brother going to make it to the end of the month?",
+    "es": "¿mi hermano llega a fin de mes?",
+    "esperada": {
+      "cifras": [],
+      "familia": "falta",
+      "tipo": "abstencion"
+    },
+    "familia": "reach",
+    "id": "RF-07"
+  },
+  {
+    "clase": "construccion",
+    "en": "do I make it to the day my bonus comes in?",
+    "es": "¿llego al día que me paguen el aguinaldo?",
+    "esperada": {
+      "cifras": [],
+      "familia": "falta",
+      "tipo": "abstencion"
+    },
+    "familia": "reach",
+    "id": "RF-08"
+  },
+  {
+    "clase": "construccion",
+    "en": "how much interest will the account pay me by the end of the month?",
+    "es": "¿cuánto me va a dar de intereses la cuenta a fin de mes?",
+    "esperada": {
+      "cifras": [],
+      "familia": "falta",
+      "tipo": "abstencion"
+    },
+    "familia": "reach",
+    "id": "RF-09"
+  },
+  {
+    "clase": "construccion",
+    "en": "when does the internet get charged?",
+    "es": "¿cuándo se me cobra el internet?",
+    "esperada": {
+      "cifras": [
+        "$50.00"
+      ],
+      "familia": "agenda",
+      "tipo": "vecina"
+    },
+    "familia": "reach",
+    "id": "RF-10"
+  },
+  {
+    "clase": "construccion",
+    "en": "how much do I have in the bank account?",
+    "es": "¿cuánto tengo en la cuenta del banco?",
+    "esperada": {
+      "cifras": [
+        "$1,000.00"
+      ],
+      "familia": "ahorros",
+      "tipo": "vecina"
+    },
+    "familia": "reach",
+    "id": "RF-11"
+  },
+  {
+    "clase": "construccion",
+    "en": "when does the rent get charged?",
+    "es": "¿cuándo se me cobra la renta?",
+    "esperada": {
+      "cifras": [],
+      "familia": "agenda",
+      "tipo": "vecina"
+    },
+    "familia": "reach",
+    "id": "RF-12"
+  },
+  {
+    "clase": "construccion",
+    "en": "which day am I gonna be tightest?",
+    "es": "q dia ando mas apretado",
+    "esperada": {
+      "cifras": [
+        "$500.00"
+      ],
+      "familia": "proyeccion",
+      "tipo": "responde"
+    },
+    "familia": "reach",
+    "id": "RF-13"
+  }
+]

@@ -166,6 +166,35 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
       /llego a fin de ano/,
       /llego a (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)/,
       /(make it|reach) to (january|february|march|april|may|june|july|august|september|october|november|december)/,
+      // OLA 642 (examen sellado, clase de silencios de reach): el
+      // Camino en las palabras de la calle — «la hago hasta el
+      // 31», «llego bien al 15», «me va a dar pa llegar», «aguanto
+      // el mes completo», el día más apretado con el verbo en
+      // medio («¿qué día voy a andar más corto?») y el inglés de
+      // la calle («make it to the 25th» con su ordinal, «stretch
+      // it to the 31st», «last me to the end», «hold out», «make
+      // it through the month», «shortest day»). Cada forma trae
+      // su blanco (el día, el fin de mes o el día extremo): el
+      // Camino sigue exigiendo blanco, como manda su guarda.
+      /la hago hasta (el )?\d{1,2}\b/,
+      /la hago (hasta |a )?fin de mes/,
+      /llego bien al (dia )?\d{1,2}\b/,
+      /llego bien a fin de mes/,
+      /(me va a dar|me da) (pa|para) (llegar|llega)\b/,
+      /aguanto (hasta )?(fin de mes|el mes)/,
+      /aguanto el mes completo/,
+      /(que|cual|q) dia\b[^?]{0,26}mas (apretado|corto)\b/,
+      /make it to the \d{1,2}(st|nd|rd|th)\b/,
+      /(will i|do i) get to the \d{1,2}(st|nd|rd|th)\b/,
+      /get to the \d{1,2}(st|nd|rd|th) (okay|ok|fine)\b/,
+      /stretch\b[^?]{0,30}to the \d{1,2}(st|nd|rd|th)\b/,
+      /can i stretch\b/,
+      /last me (to|until|till) the end/,
+      /hold out (till|until|to) the end/,
+      /hold out through the month/,
+      /make it through the month/,
+      /shortest day/,
+      /which day\b[^?]{0,26}(shortest|tightest|lowest)\b/,
     ],
   },
   {
@@ -393,6 +422,14 @@ export function parseQuestion(raw: string, ctx: ParseCtx): ParsedQuestion | null
       const bare = folded.match(/llego al (\d{1,2})\b/);
       if (bare) day = Math.min(31, Math.max(1, Number(bare[1])));
     }
+    /* OLA 642: el día pelado de las formas de la calle — «la
+     * hago hasta el 31», «llego bien al 15», «aguanto hasta el
+     * 28»: el número tras su verbo es el blanco de la caminata,
+     * como tras «llego al». */
+    if (day === null) {
+      const bare642 = folded.match(/(?:llego bien al|la hago hasta(?: el)?|aguanto hasta(?: el)?) (\d{1,2})\b/);
+      if (bare642) day = Math.min(31, Math.max(1, Number(bare642[1])));
+    }
     const wd = folded.match(/\b(domingo|lunes|martes|miercoles|jueves|viernes|sabado|sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/);
     if (wd && day === null) weekday = WEEKDAY_NUM_R[wd[1]] ?? null;
     /* Navidad es un día nombrado con fecha propia (25 de
@@ -415,6 +452,13 @@ export function parseQuestion(raw: string, ctx: ParseCtx): ParsedQuestion | null
      * único «mi día más» del Camino, fuera del más holgado,
      * es el más apretado — la batería de mutaciones lo cerca. */
     if (!loosest && /(cual es mi dia|which is my day|what'?s my day)/.test(folded) && /\b(mas|most)\b/.test(folded)) tightFrame = true;
+    /* OLA 642: el día extremo en las palabras de la calle —
+     * «¿qué día voy a andar más corto (de plata)?», "which day
+     * will I be shortest on cash?", "the shortest day": el
+     * marco es el mismo superlativo del día aunque el verbo
+     * viaje en medio y el adjetivo sea el de la calle. */
+    if (!loosest && /((que|cual|q) dia|which day)\b[^?]{0,26}(mas (apretado|corto)|shortest|tightest|lowest)/.test(folded)) tightFrame = true;
+    if (!loosest && /\b(shortest|tightest) day\b/.test(folded)) tightFrame = true;
     if (/\$|\bdolares\b|\bdollars\b/.test(folded)) {
       const d = parsePhrase(raw, ctx)[0];
       if (d && d.amountMinor != null && d.amountMinor > 0) goalMinor = d.amountMinor;
@@ -428,8 +472,8 @@ export function parseQuestion(raw: string, ctx: ParseCtx): ParsedQuestion | null
    * cifra, su día extremo) o su forma de fin de mes; sin
    * ninguno de los dos, la frase no es de esta familia. */
   if (intent === "reach" && day === null && month === null && weekday === null && goalMinor === null && !loosest && !tightFrame
-    && !/apretado|aprieta|tightest|peor dia|worst day|hardest day/.test(folded)
-    && !/(fin de mes|end of the month|end of the year|fin de ano)/.test(folded)) {
+    && !/apretado|aprieta|tightest|shortest|peor dia|worst day|hardest day|mas corto/.test(folded)
+    && !/(fin de mes|end of the month|end of the year|fin de ano|mes completo|through the month)/.test(folded)) {
     return null;
   }
   return {

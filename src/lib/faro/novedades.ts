@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.642",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "El Camino se pregunta en tus palabras",
+      en: "The Walk answers in your words",
+    },
+    points: {
+      es: [
+        "Si preguntas si la haces hasta fin de mes, si te va a dar para llegar, si aguantas el mes completo o qué día vas a andar más corto, el Asesor camina tu saldo y te contesta con su día y su cifra.",
+        "Y lo que tu libro no puede caminar te lo dice claro: si la tarjeta aguanta, si otra persona llega a fin de mes, el día de un ingreso sin fecha anotada o los intereses que el banco te pagará.",
+      ],
+      en: [
+        "Ask if you'll stretch it to month's end, if it'll last you, if you'll make it through the month, or which day you'll be shortest on cash, and the Advisor walks your balance and answers with its day and its figure.",
+        "And what your book can't walk, it says plainly: whether your card holds out, whether someone else makes it to month's end, the day of an income with no recorded date, or the interest the bank will pay you.",
+      ],
+    },
+  },
+  {
     version: "1.3.641",
     date: "2026-12-06",
     level: "menor",

@@ -1130,8 +1130,23 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
         if (!name) continue;
         const f = foldQ(name).trim();
         if (f.length < 3) continue;
-        const whole = new RegExp(`(^|[^a-z0-9])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`);
-        if (whole.test(folded) && (!bestP || f.length > bestP.len)) bestP = { name, minor, len: f.length, subId };
+        /* OLA 642: el nombre del bolsillo también se oye en su
+         * otra lengua y en su forma genérica del banco — la
+         * cuenta «Banco» de un libro se nombra «the bank
+         * account» en inglés y «cuenta del banco» en español
+         * (el mismo canje palabra por palabra que la ruta de
+         * cuenta-origen ya hacía): sin estos candidatos, la
+         * pregunta inglesa por la cuenta nombrada caía a la
+         * declaración de que el libro no separa por lugar. */
+        const fAlt642 = f.split(" ").map((w) => ({ banco: "bank", cuenta: "account", bank: "banco", account: "cuenta" } as Record<string, string>)[w] ?? w).join(" ");
+        const cand642 = [f, fAlt642];
+        if (/\b(cuenta|account)\b/.test(f) && /\b(banco|bank)\b/.test(f)) cand642.push("bank account", "cuenta del banco", "cuenta de banco");
+        let matched642 = 0;
+        for (const cf of cand642) {
+          const whole = new RegExp(`(^|[^a-z0-9])${cf.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`);
+          if (whole.test(folded)) matched642 = Math.max(matched642, cf.length);
+        }
+        if (matched642 && (!bestP || matched642 > bestP.len)) bestP = { name, minor, len: matched642, subId };
       }
       if (bestP) {
         const b = bestP as { name: string; minor: number; subId: string };
@@ -3390,6 +3405,61 @@ function agendaAnswer(c: Ctx, folded = ""): BankResult {
   const mesNombradoAg = Object.keys(MES_IDX_AG).filter((m) => new RegExp(`\\b${m}\\b`).test(folded)).map((m) => MES_IDX_AG[m])[0] ?? -1;
   if (mesNombradoAg >= 0 && mesNombradoAg !== mesActualAg) {
     return faltaDe("La agenda lee las fechas que el libro trae guardadas — el nextDue de cada cuota y las ocurrencias de este ciclo — y lo que vencerá en otro mes no se puede proyectar desde ahí: ese dato todavía no vive en tu libro.", "The agenda reads the dates your book actually holds — each due's stored date and this cycle's occurrences — and what will fall in another month can't be projected from those: that datum doesn't live in your book yet.");
+  }
+  /* OLA 642 · EL COBRO CON NOMBRE Y SU DÍA (examen sellado,
+   * vecina de reach): «¿cuándo se me cobra el internet?» no
+   * pide la ventana — pide el día de UN cobro nombrado, y la
+   * familia servía la lista o callaba. El nombre se resuelve
+   * contra los cobros de la ventana ancha y contra los
+   * conceptos del libro: con cobro a la vista, su día y su
+   * monto; con concepto y sin cobro fechado, la declaración de
+   * que no hay un próximo cobro anotado con ese nombre; sin
+   * nombre resuelto, la ventana de siempre sigue. */
+  if (/(cuando|when)\b/.test(folded) && /(se (me )?cobra|se cobra|me cobran|get(s)? charged|is charged|next charge|cobro)/.test(folded)
+    && !/(fue|ultimo|ultima|pasad|last|was|did)\b/.test(folded)) {
+    const esc642 = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const whole642 = (name: string) => new RegExp(`(^|[^a-z0-9])${esc642(name)}([^a-z0-9]|$)`).test(folded);
+    const wide642 = duesWindow(c.state, 366, c.today).slice().sort((a, b) => a.on.localeCompare(b.on));
+    /* OLA 642 (segunda fuente): el cobro fechado por venir que
+     * vive como línea — la ventana de cuotas lee nextDue, pero
+     * un cargo ya anotado con su día futuro (el internet del 28,
+     * asentado como línea de suscripción) es un cobro con fecha
+     * que el libro sí guarda: entra como ocurrencia con su
+     * concepto y su monto. */
+    const future642 = allLines(c)
+      .filter((l) => l.active && !l.rest && !l.xfer && !l.kind.startsWith("income") && roleOf(c.state, l.categoryId) !== "savings"
+        && (l.bookedOn || "").slice(0, 10) >= c.today && (l.concept || "").trim().length >= 3)
+      .map((l) => ({ on: (l.bookedOn || "").slice(0, 10), name: (l.concept || "").trim(), amt: convertMinor(l.amountMinor, l.currency, c.display, c.rateE4) as number | null }));
+    const named642 = [...wide642, ...future642]
+      .filter((d) => { const f = foldQ(d.name).trim(); return f.length >= 3 && whole642(f); })
+      .sort((a, b) => a.on.localeCompare(b.on));
+    if (named642.length) {
+      const d = named642[0];
+      return {
+        kind: "answer", family: "agenda",
+        verdict: d.amt === null
+          ? L(c.lang, `«${d.name}» se cobra el ${fmtFecha(c, d.on)} — el libro guarda el día de ese cobro, no el monto de su cuota.`, `"${d.name}" is charged on ${fmtFecha(c, d.on)} — the book holds that charge's day, not its installment amount.`)
+          : L(c.lang, `«${d.name}» se cobra el ${fmtFecha(c, d.on)}, por ${c.money(d.amt)}.`, `"${d.name}" is charged on ${fmtFecha(c, d.on)}, for ${c.money(d.amt)}.`),
+        pieces: [{ label: `${d.name} · ${fmtFecha(c, d.on)}`, minor: d.amt ?? 0 }],
+        note: named642.length > 1
+          ? L(c.lang, `Y vuelve a caer el ${fmtFecha(c, named642[1].on)}.`, `And it falls again on ${fmtFecha(c, named642[1].on)}.`)
+          : null,
+        source: ["cobros.cuotas"], lines: 0,
+        actions: reportDoor(c, "central.pagos", "Ver los pagos que se acercan", "See the payments coming up"),
+      };
+    }
+    const concept642 = [...new Set(allLines(c).map((l) => (l.concept || "").trim()).filter(Boolean))]
+      .map((n) => ({ name: n, f: foldQ(n).trim() }))
+      .filter((x) => x.f.length >= 3 && whole642(x.f))
+      .sort((a, b) => b.f.length - a.f.length)[0];
+    if (concept642) {
+      return {
+        kind: "answer", family: "agenda",
+        verdict: L(c.lang, `De «${concept642.name}» no hay un próximo cobro anotado con fecha en tu libro: consta el concepto, pero ningún cobro suyo trae día por venir.`, `For "${concept642.name}" there's no next charge recorded with a date in your book: the concept is there, but no charge of it carries a day ahead.`),
+        pieces: [], note: null, source: ["cobros.cuotas"], lines: 0,
+        actions: reportDoor(c, "central.pagos", "Ver los pagos que se acercan", "See the payments coming up"),
+      };
+    }
   }
   let days = 31;
   let winEs = "los próximos 31 días";
@@ -15636,6 +15706,22 @@ const medianOf = (xs: number[]): number => {
 };
 
 function seriesAnswer(c: Ctx, folded: string): BankResult | null {
+  /* OLA 642 · LA FECHA DEL COBRO NOMBRADO, CON SU DUEÑA: la
+   * fecha de un cobro vive en dos sitios — el nextDue que la
+   * línea en curso de una serie guarda (esa es de ESTA familia:
+   * «¿cuándo se cobra la música?» se contesta desde la serie,
+   * como fijó su banco) y el día de una línea ya anotada por
+   * venir, sin nextDue (esa vive en la ventana de la agenda).
+   * La cesión es estrecha por ese dato: si el concepto nombrado
+   * trae una línea con nextDue, la serie NO cede — su fecha es
+   * suya; si el nombre no guarda nextDue en ninguna línea, la
+   * serie calla y la agenda responde con el día anotado. */
+  if (/(cuando|when)\b/.test(folded) && /(se (me )?cobra|se cobra|me cobran|get(s)? charged|is charged|next charge)/.test(folded)) {
+    const named642 = [...new Set(allLines(c).map((l) => (l.concept || "").trim()).filter(Boolean))]
+      .filter((n) => { const f = foldQ(n).trim(); return f.length >= 3 && new RegExp(`(^|[^a-z0-9])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(folded); });
+    const withDue642 = allLines(c).some((l) => (l.nextDue || "").length >= 10 && named642.includes((l.concept || "").trim()));
+    if (!withDue642) return null;
+  }
   /* HUECO 6 · LA DERIVA: la disyuntiva «¿de golpe o ha ido
    * subiendo de a poco?» pregunta por la FORMA del cambio, no
    * por la subida de un precio — cede a la deriva. REGLA DE
@@ -21091,6 +21177,63 @@ function corregirEnFrase630(f0: string): string {
   return f;
 }
 
+/* OLA 642 · LA FRONTERA DEL CAMINO (examen sellado, clase de
+ * abstenciones rotas de reach): el Camino camina EL DINERO DEL
+ * DUEÑO contra las fechas que su libro guarda. Cuatro formas
+ * traen la silueta de la llegada con un sujeto o un blanco que
+ * el libro no tiene, y la cascada las caminaba igual — la
+ * capacidad leía la tarjeta como un chequeo, la síntesis leía
+ * el interés del banco como un ritmo, ya-pagué leía el
+ * aguinaldo como un pago. Esta puerta las juzga ANTES de la
+ * costura del Camino y declara el dato que falta, con su
+ * nombre: (a) LA TARJETA como sujeto — el libro guarda su saldo
+ * y su límite, no lo que le vas a cargar; (b) LA TERCERA
+ * PERSONA — su llegada no se camina desde un libro ajeno;
+ * (c) EL DÍA DE UN INGRESO SIN FECHA — el aguinaldo o el bono
+ * que no son una serie del libro no tienen día al que caminar;
+ * (d) EL INTERÉS QUE EL BANCO PAGA — el libro calcula el
+ * interés de lo que el dueño debe, no el rendimiento que el
+ * banco dará. El discriminador es siempre el sujeto o el
+ * blanco: la llegada del dueño contra sus fechas sigue entera
+ * en la costura de abajo. */
+function caminoFrontera642(c: Ctx, folded: string): BankResult | null {
+  const walkVoice = /(llego|llega|llegar|aguanto|aguanta|aguantar|alcanzo|alcanza|me da (pa|para) llegar|make it|reach|hold out|gonna last|last me)/.test(folded);
+  const monthFrame = /(fin de mes|fin del mes|end of the month|mes completo|through the month|fin de ano|end of the year)/.test(folded);
+  const falta642 = (es: string, en: string): BankResult => ({
+    kind: "answer", family: "falta",
+    verdict: L(c.lang, es, en),
+    pieces: [], note: null, source: ["asesor.lectura"], lines: 0,
+  });
+  if (walkVoice && monthFrame && /\b(tarjeta|card)\b/.test(folded) && !/(saldo|balance|limite|limit|debo|deuda|debt|interes|interest)\b[^?]{0,20}\b(tarjeta|card)\b/.test(folded)) {
+    return falta642(
+      "Eso no lo camina tu libro: el Camino camina tu dinero junto, no lo que una tarjeta aguanta. De tu tarjeta el libro guarda su saldo y su límite, pero no lo que le vas a cargar de aquí a fin de mes — y sin eso, decirte si aguanta sería inventarlo.",
+      "Your book doesn't walk that: the Walk walks your money as a whole, not what one card can hold. Of your card the book holds its balance and its limit, but not what you'll charge to it between now and month's end — and without that, telling you it holds out would be inventing it.");
+  }
+  if (walkVoice && (monthFrame || /(al dia \d{1,2}|al \d{1,2}\b|to the \d{1,2}(st|nd|rd|th)|to day \d{1,2})/.test(folded)) && /\b(esposo|esposa|marido|hermano|hermana|hijo|hija|mama|papa|madre|padre|novio|novia|primo|prima|sobrino|sobrina|husband|wife|brother|sister|son|daughter|mom|dad|mother|father)\b/.test(folded)) {
+    return falta642(
+      "Esa llegada no se puede caminar desde tu libro: el Camino lee tus ingresos y tus pagos, y de esa persona tu libro no guarda ni lo que gana ni lo que gasta. Su fin de mes vive en su propio libro, no en el tuyo.",
+      "That arrival can't be walked from your book: the Walk reads your income and your payments, and of that person your book holds neither what they earn nor what they spend. Their month's end lives in their own book, not in yours.");
+  }
+  const payday642 = folded.match(/\b(aguinaldo|bono|bonus|regalia|decimo|christmas bonus)\b/);
+  if (payday642 && /(llego|llega|make it|reach)\b[^?]{0,40}(al dia que|el dia que|the day|cuando|when)\b/.test(folded)) {
+    const word = payday642[1];
+    const known = allLines(c).some((l) => (l.kind === "income-fixed" || l.kind === "income-variable") && foldQ(l.concept || "").includes(word));
+    if (!known) {
+      return falta642(
+        `Ese día no vive en tu libro: no hay ningún ${word} anotado con su fecha, así que no hay un día al que caminar. Si me dices qué día te lo pagan, camino hasta ahí con lo que hay.`,
+        `That day doesn't live in your book: there's no ${word} recorded with its date, so there's no day to walk to. Tell me which day it comes in and I'll walk to it with what's there.`);
+    }
+  }
+  if (/(cuanto|cuanta|how much)\b[^?]{0,36}\b(interes|intereses|interest)\b/.test(folded)
+    && /\b(cuenta|banco|account|bank)\b/.test(folded)
+    && /(va a dar|me va a dar|me dara|dara|va a pagar|will pay|pay me|pays me)\b/.test(folded)) {
+    return falta642(
+      "Eso no lo calcula tu libro: los intereses que el banco te paga dependen de su tasa y de su corte, y ninguno de los dos está anotado aquí. Lo que tu libro sí calcula es el interés de lo que tú debes, en tus deudas.",
+      "Your book doesn't compute that: the interest the bank pays you depends on its rate and its cut-off, and neither is recorded here. What your book does compute is the interest on what you owe, in your debts.");
+  }
+  return null;
+}
+
 function answerBankQuestionInner(
   state: LedgerState,
   key: string,
@@ -21766,6 +21909,14 @@ function answerSingle(
   {
     const ip639 = ingresoPisoAnswer639(c, folded, rawR);
     if (ip639) return ip639;
+  }
+  // OLA 642 · LA FRONTERA DEL CAMINO: la tarjeta, la tercera
+  // persona, el día sin fecha y el interés del banco se
+  // declaran falta ANTES de la costura — la llegada que el
+  // libro no puede caminar no se camina con otro nombre.
+  {
+    const cf642 = caminoFrontera642(c, folded);
+    if (cf642) return cf642;
   }
   // 0r · EL CAMINO (§19.1, 1.3.365 — LA COSTURA OBLIGADA de la
   // integración del banco, DERIVA-378): «¿llego al día X?», «¿cómo
@@ -22939,7 +23090,7 @@ function answerSingle(
   // próximos 3 días», «what comes in the next 3 days», «come due in
   // two weeks»): la palabra de vencimiento manda y el horizonte la
   // acompaña a 30 caracteres.
-  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|payments? are coming|cuales son mis cuotas|proximo pago|next payment|next due|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|algo por pagar|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|anything (i )?(gotta|have to) pay|something due|overdue|what'?s next|que pago tengo|que me toca pagar|que tengo que cobra|que hay que cobra|que cobro|proximo cobro|next collection|what do i have to collect|cobros? vien|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded) && !/(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|mas pequen[oa]|menor|mas barat[oa]|mas baj[oa]|mas chic[oa]|biggest|largest|most expensive|highest|strongest|smallest|cheapest|lowest|weakest)/.test(folded)) return agendaAnswer(c, folded); // REGLA DE 50 DE EXTREMOS (2026-12-03): un superlativo en la frase es un ranking, no lo que viene — «what is my most expensive due?» es el extremo de la cuota, y esta puerta (what.*due) lo robaba a la agenda en inglés.
+  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|payments? are coming|cuales son mis cuotas|proximo pago|next payment|next due|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|algo por pagar|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|anything (i )?(gotta|have to) pay|something due|overdue|what'?s next|que pago tengo|que me toca pagar|que tengo que cobra|que hay que cobra|que cobro|proximo cobro|cuando se cobra|cuando se me cobra|cuando es el cobro|cuando cae el cobro|cuando\b[^?]{0,32}se (me )?cobra|when\b[^?]{0,36}(get charged|gets charged|is charged|be charged)|next charge|next collection|what do i have to collect|cobros? vien|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded) && !/(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|mas pequen[oa]|menor|mas barat[oa]|mas baj[oa]|mas chic[oa]|biggest|largest|most expensive|highest|strongest|smallest|cheapest|lowest|weakest)/.test(folded)) return agendaAnswer(c, folded); // REGLA DE 50 DE EXTREMOS (2026-12-03): un superlativo en la frase es un ranking, no lo que viene — «what is my most expensive due?» es el extremo de la cuota, y esta puerta (what.*due) lo robaba a la agenda en inglés.
   // 6a · RANKING DE FUENTES Y PESO (la ampliación): entra solo con
   // la marca de la fuente, del orden o del peso. Va antes del
   // relator y de extremos porque esas marcas no son suyas: la
