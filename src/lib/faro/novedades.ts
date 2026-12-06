@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.646",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "El marco de la pregunta manda",
+      en: "The question's frame rules",
+    },
+    points: {
+      es: [
+        "«¿En qué mes gasté más el año pasado?» ya no recibe el mes fuerte de todo tu libro como si el año no se hubiera nombrado: si ese año no trae ni un mes anotado, el Asesor lo dice y te nombra el primer mes que tu libro sí trae. Y el futuro no se contesta con el pasado: «¿diciembre va a ser mi mes más caro?» no recibe septiembre disfrazado de respuesta.",
+        "Lo último también respeta a su dueño: la compra de otra persona («¿mi hermana qué compró de último?») ya no se contesta con tu última compra, y «lo último» a secas, sin decir de qué, ya no se rellena con el último registro. En inglés, el envío encuentra a su persona como en español: «when did I last send money to my mom?» da su remesa, y un nombre que tu libro no trae se nombra como hueco en los dos idiomas.",
+      ],
+      en: [
+        "“Which month did I spend the most last year?” no longer gets your book's strongest month overall as if the year hadn't been named: if that year holds not a single recorded month, the Advisor says so and names the first month your book does carry. And the future isn't answered with the past: “is December going to be my most expensive month?” doesn't get September dressed as a reply.",
+        "The latest also respects its owner: someone else's purchase (“what did my sister buy most recently?”) is no longer answered with your last purchase, and a bare “the last one,” with no say of what, is no longer filled in with the last entry. In English, a send now finds its person as in Spanish: “when did I last send money to my mom?” returns her remittance, and a name your book doesn't hold is named as a gap in both languages.",
+      ],
+    },
+  },
+  {
     version: "1.3.645",
     date: "2026-12-06",
     level: "menor",

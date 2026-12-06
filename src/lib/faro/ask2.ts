@@ -2918,12 +2918,25 @@ function recenciaAnswer(c: Ctx, folded: string): BankResult | null {
   // propias, y lo que queda enmarcado en futuro no es de
   // esta máquina.
   if (/(sera|seria|will be|will\b[^.?!]{0,24}\bbe\b)/.test(folded) && /(ultim|last)/.test(folded)) return null;
+  /* OLA 646 (examen sellado, clase de abstenciones): LA
+   * COMPRA DE OTRA PERSONA Y EL «LO ÚLTIMO» DESNUDO. «¿Mi
+   * hermana qué compró de último?» recibía MI última compra:
+   * el libro solo trae mis líneas, y la compra con sujeto de
+   * parentesco no es una clase de mi stream — la familia
+   * cede, como callan sus clases ausentes (RC-28 a RC-35). El
+   * dativo me saca de la cesión: «le compré a mi hermana» sí
+   * es mi compra. Y «lo último» a secas, sin verbo ni clase,
+   * no nombra de qué es lo último: sin filtro ni pregunta
+   * previa la familia no juzga y cede. */
+  if (/(mi|su|my) (hermana|hermano|esposa|esposo|marido|novia|novio|pareja|hijo|hija|mama|papa|madre|padre|amigo|amiga|sister|brother|wife|husband|girlfriend|boyfriend|partner|son|daughter|mom|dad|mother|father|friend) (que )?(compro|compra|gasto|pago|buy|bought|purchase|purchased|spend|spent|pay|paid)\b/.test(folded)
+    && !/(le (compre|mande|envie|di|preste)|for (my|mi)\b|para (mi|su) )/.test(folded)) return null;
+  if (["lo ultimo", "el ultimo", "la ultima", "the last one", "the last", "last one"].includes(folded.replace(/[¿?¡!]/g, "").trim())) return null;
   let pool: Line[] = [];
   let what = "";
   if (/pagaron|me pagaron|got paid|get paid|salary|salario/.test(folded) || (/(ultim|last)/.test(folded) && /ingreso|income|pago que recibi/.test(folded))) {
     pool = lines.filter((l) => l.kind.startsWith("income"));
     what = L(c.lang, "el último ingreso", "the last income");
-  } else if (c.lang === "en" ? /remesa|remittance|remit|sent/.test(folded) : /remesa|remittance|remit|envie|mande|sent/.test(folded)) {
+  } else if (c.lang === "en" ? /remesa|remittance|remit|sent|\bsend\b/.test(folded) : /remesa|remittance|remit|envie|mande|sent/.test(folded)) {
     // REGLA DE 50 DE RECENCIA (2026-12-03): en un libro en
     // inglés, «envie|mande» no abren esta rama — la reparación
     // de erratas convierte el «made» inglés («the last entry I
@@ -2934,6 +2947,11 @@ function recenciaAnswer(c: Ctx, folded: string): BankResult | null {
     // OLA 27 (Familia 5, Q27-3): la persona se resuelve TAMBIÉN por su
     // alias aprendido (remitPersonOf), y la que no se resuelve se
     // nombra — jamás se degrada en silencio a la última remesa global.
+    // OLA 646 (examen sellado): el inglés gana su presente «send»
+    // con frontera de palabra — «when did I last send money to
+    // my dad?» no abría la rama (solo vivía «sent») y servía la
+    // última entrada del libro como si fuera el envío, mientras
+    // su gemela española nombraba el hueco de la persona.
     // OLA 28 (Familia 1, Q28-2): la rama también oye «remittance» —
     // sin la palabra inglesa, «the last remittance» no tenía rama y
     // la negativa nombrada en inglés era inalcanzable.
@@ -10051,6 +10069,44 @@ function estacionalidadAnswer(c: Ctx, folded: string): BankResult | null {
    * la gente en general no se contesta con mis meses — el
    * sujeto manda sobre la forma. */
   if (/(gastaras|gastas tu|do you spend|will you spend|you spend|la gente|todo el mundo|everyone|people (go|spend|travel))/.test(folded)) return null;
+  /* OLA 646 (examen sellado, clase de abstenciones): EL MARCO
+   * DE AÑO SIN LIBRO Y EL MES FUTURO. «En qué mes gasté más
+   * el año pasado» recibía el mes fuerte de TODO el libro
+   * (septiembre 2026): el marco de año se ignoraba entero.
+   * Si el año nombrado no trae ni un mes anotado, el hueco se
+   * nombra como falta, con el primer mes que el libro sí
+   * trae — la misma lectura de año sin cubeta que el relator
+   * hace al ceder, dicha aquí con su nombre. Y el mes futuro
+   * enmarcado como predicción («¿diciembre va a ser mi mes
+   * más caro?») no se contesta con el mes fuerte del pasado:
+   * nadie puede saberlo, y la familia cede como la deriva
+   * cedió en la 645. */
+  if (/(ano pasado|last year)/.test(folded)) {
+    const prevYear = String(Number(c.today.slice(0, 4)) - 1);
+    if (!Object.keys(c.state.months).some((mk) => mk.startsWith(prevYear))) {
+      const first = Object.keys(c.state.months).sort()[0];
+      const firstLabel = first
+        ? L(c.lang, `${MONTH_WORDS_ES[Number(first.slice(5, 7)) - 1]} de ${first.slice(0, 4)}`, `${MONTH_WORDS_EN[Number(first.slice(5, 7)) - 1]} ${first.slice(0, 4)}`)
+        : "";
+      return {
+        kind: "answer", family: "falta",
+        verdict: L(c.lang, `De ${prevYear} tu libro no trae nada${firstLabel ? `: tus meses anotados empiezan en ${firstLabel}` : ""}. Sin meses de ese año no hay un mes fuerte que nombrar.`, `Your book holds nothing from ${prevYear}${firstLabel ? `: your recorded months start in ${firstLabel}` : ""}. With no months from that year there's no strongest month to name.`),
+        pieces: [], note: null, source: ["asesor.lectura"], lines: 0,
+      };
+    }
+  }
+  if (/(va a ser|sera|va ser|going to be|will be)/.test(folded)) {
+    let namedFuture646 = false;
+    for (let i = 1; i <= 12; i++) {
+      const [esM, enM] = MONTH_LABELS[String(i)];
+      if (new RegExp(`(^|[^a-z])${esM}([^a-z]|$)`).test(folded) || new RegExp(`(^|[^a-z])${enM.toLowerCase()}([^a-z]|$)`).test(folded)) {
+        const cur = Number(c.today.slice(5, 7));
+        const yr = i > cur ? c.today.slice(0, 4) : String(Number(c.today.slice(0, 4)) + 1);
+        if (`${yr}-${String(i).padStart(2, "0")}` > c.key) namedFuture646 = true;
+      }
+    }
+    if (namedFuture646 || /(mes|month)/.test(folded)) return null;
+  }
   /* REGLA DE 50 DE COMPARAR (2026-12-04): dos meses
    * NOMBRADOS unidos por la «o» son una elección cerrada
    * entre dos patas, no el año entero — «¿en qué mes
