@@ -7251,6 +7251,16 @@ function verbAmounts(raw: string, def?: Currency): { list: VerbAmount[]; toks: s
 }
 
 function calculadoraAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
+  /* OLA 659 · EL NOMBRE DE LA REGLA NO ES UNA CUENTA: las
+   * grafías pegadas del numeral («50-30-20», «50/30/20»,
+   * «50·30·20», «50, 30, 20») son el nombre entero de la regla
+   * (su puerta, ola 33/34), y con el borde tolerante de esta ola
+   * la expresión las parseaba como resta o división y se las
+   * robaba sin nombrar la regla. La firma pegada — el separador
+   * va pegado al número, sin espacio delante — cede entera; la
+   * forma con espacios («50 - 30 - 20») sí es una cuenta y se
+   * queda aquí. */
+  if (/\b50[/\-·,]\s?30[/\-·,]\s?20\b/.test(folded)) return null;
   const amounts = amountsIn(raw, c.display);
   const disp = (a: FoundAmount) => convertMinor(a.minor, a.currency, c.display, c.rateE4);
   // OLA 58 · LA DIFERENCIA ENTRE LO QUE ENTRA Y LO QUE SALE:
@@ -7488,7 +7498,7 @@ function calculadoraAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
   // traídos, operadores y palabras de marco, nada más).
   {
     const toksM = folded.match(/[a-z0-9]+(?:[.,][0-9]+)?|[+×÷*/%()-]/g) ?? [];
-    const FRAME_M = new Set(["cuanto", "es", "son", "seria", "serian", "que", "da", "dan", "igual", "how", "much", "is", "what", "whats", "does", "equal", "dime", "calcula", "calculate", "el", "la", "de", "of", "the", "would", "be", "cual", "en", "total", "in", "me", "puedes", "calculas", "dolares", "dollars", "pesos", "cordobas"]);
+    const FRAME_M = new Set(["cuanto", "es", "son", "seria", "serian", "que", "da", "dan", "igual", "how", "much", "is", "what", "whats", "does", "equal", "dime", "calcula", "calculate", "el", "la", "de", "of", "the", "would", "be", "cual", "en", "total", "in", "me", "puedes", "calculas", "dolares", "dollars", "pesos", "cordobas", "suma", "sumame", "resuelve", "resta", "multiplica", "add", "compute", "subtract", "multiply"]);
     const fmtM = (v: number) => {
       const r = Math.round(v * 100) / 100;
       const s = Number.isInteger(r) ? String(Math.round(r)) : r.toFixed(2);
@@ -7507,10 +7517,45 @@ function calculadoraAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
       const p = parseWordNumber(t, i);
       return p ? { value: p.value, end: p.end } : null;
     };
+    /* OLA 658 · EL BORDE QUE JUZGA POR LO QUE UNA PALABRA NO ES
+     * (capturas de Oscar, 2026-12-06): el marco cercado moría por
+     * la palabra del dictado rota en su borde («cuanto as…»,
+     * «cuanrtl as…») — la palabra no nombraba nada y aun así
+     * cerraba la puerta. El borde delantero ahora retira, tras el
+     * marco cerrado (que gana además los imperativos de la cuenta:
+     * suma, resuelve, add…), hasta cinco palabras puras que NO son
+     * contenido: no abren un número (la palabra-número manda y
+     * detiene el retiro), no son verbo ni bisagra del libro (la
+     * lista de bloqueo) y no nombran nada de ESTE libro (su
+     * vocabulario, construido como el protect67 de la ola 67). El
+     * borde trasero NO se mueve: la palabra de contenido pegada al
+     * final («…de la renta», «…en el super») sigue cerrando la
+     * puerta, y el núcleo que queda debe parsear entero en cada
+     * brazo — la tolerancia no sirve nada por sí sola. */
+    const ENV_BLOCK_658 = new Set(["gaste", "gasto", "gastos", "pague", "pago", "pagos", "compre", "compra", "compras", "debo", "debe", "deben", "deuda", "deudas", "cobro", "cobre", "cobraron", "pagaron", "gastaron", "tengo", "tiene", "queda", "quedan", "cuando", "donde", "quien", "quienes", "porque", "como", "interes", "interest", "tasa", "rate", "porcentaje", "percent", "propina", "tip", "descuento", "discount", "impuesto", "tax", "comision", "regla", "rule", "renta", "rent", "salario", "salary", "sueldo", "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre", "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]);
+    const bookVocab658 = new Set<string>();
+    const addWords658 = (s: string) => { for (const w of foldQ(s).split(/[^a-z0-9]+/)) if (w.length >= 3) bookVocab658.add(w); };
+    for (const p of peopleOf(c.state, "owed", c.today)) addWords658(p.name);
+    for (const p of peopleOf(c.state, "owe", c.today)) addWords658(p.name);
+    for (const p of c.state.remitPeople ?? []) addWords658(p.name);
+    for (const cat of c.state.structure.categories) for (const sub of cat.subs) { addWords658(c.names.sub(sub.id)); if (sub.customName) addWords658(sub.customName); }
+    for (const item of c.state.structure.catalog) { addWords658(c.names.catalog(item.id)); if (item.customName) addWords658(item.customName); }
+    for (const m of Object.values(c.state.months)) for (const l of m.lines) if (l.concept) addWords658(l.concept);
     const stripFrameM = (t: string[]): string[] => {
       let a = 0, b = t.length;
       while (a < b && FRAME_M.has(t[a])) a++;
       while (b > a && FRAME_M.has(t[b - 1])) b--;
+      // OLA 658: el retiro de envoltura, solo en el borde delantero.
+      let dropped658 = 0;
+      while (a < b && dropped658 < 5) {
+        const w = t[a];
+        if (FRAME_M.has(w)) { a++; continue; }
+        if (!/^[a-zñ]+$/.test(w)) break;
+        if (numAtM(t, a)) break;
+        if (ENV_BLOCK_658.has(w) || bookVocab658.has(w)) break;
+        a++; dropped658++;
+      }
+      while (a < b && FRAME_M.has(t[a])) a++;
       return t.slice(a, b);
     };
     // T15-A · EL CAMBIO PORCENTUAL: «15% más de 200» es 200 con
@@ -7774,7 +7819,16 @@ function calculadoraAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
       if (okE) {
         const allAdd = ops.every((o) => o.op === "add");
         const sumVoice = /(cuanto seria|cuanto serian|cuanto son|cuanto es en total|en total|cuanto suman|cuanto (da|dan)\b|how much would (that|it) be|in total|how much would|what('s| is) the (sum|total))/.test(folded)
-          || (/(cuanto es|how much is|what is|what's)/.test(folded) && /(mas|plus)/.test(folded));
+          || (/(cuanto es|how much is|what is|what's)/.test(folded) && /(mas|plus)/.test(folded))
+          /* OLA 658: la voz invertida de la suma («how much 50
+           * plus 50 is») es de la suma desde la regla de 50 de
+           * acciones y el brazo de la suma la oye (su sumVoice55),
+           * pero esta guardia no la traía: con el borde tolerante
+           * de esta ola, la expresión le robaba su veredicto en
+           * dinero ($100.00) y servía la cuenta deletreada. La
+           * guardia oye ahora la voz entera de la suma, como el
+           * brazo. */
+          || /(how much)\b[^?]{0,48}\b(plus|mas)\b[^?]{0,24}\bis\b/.test(folded);
         const exprT = folded.split(/[^a-z0-9+]+/).filter(Boolean);
         const purePlus = amounts.length >= 2 && exprT.some((t) => t === "+" || t === "mas" || t === "plus")
           && exprT.every((t) => t === "+" || t === "mas" || t === "plus" || t === "y" || t === "and" || /\d/.test(t) || WORD_NUM_ALL[t] !== undefined || t === "mil" || t === "millon" || t === "millones" || t === "thousand" || t === "million" || t === "millions" || t === "hundred");
@@ -22517,6 +22571,25 @@ function answerSingle(
     .replace(/\s*\b(por favor|please)\b\s*/g, " ")
     .replace(/\s+\?$/, "?")
     .trim();
+  /* OLA 658 · LA ENVOLTURA QUE FALTABA (capturas de Oscar,
+   * 2026-12-06): la lista de la 67 no oía «ayudame a saber» ni
+   * ninguna apertura inglesa — la misma cuenta desnuda servía y
+   * con su forma humana de abrir moría («Ayudame a saber cuanto
+   * es 2 + 782 - 29» callaba; «cuanto es…» daba 755). La
+   * envoltura pura — la que no nombra nada del libro ni pide otra
+   * cosa que la respuesta misma — se retira con la misma regla:
+   * una sola vez, al inicio, antes de la cascada. */
+  folded = folded.replace(/^([¿¡]\s*)?(ayudame a saber|ayudame a calcular|ayuda a saber|dejame saber|necesito saber|help me figure out|help me find out|help me know|help me calculate|let me know)\s+/, "$1");
+  /* OLA 658 · LO QUE LA RED MIDIO Y ESTA LISTA NO LLEVA: las
+   * aperturas inglesas del saber y del decir («i want to know»,
+   * «i need to know», «tell me», «can you tell me») NO son
+   * envoltura pura en esta casa — la puerta de la suma traída
+   * oye «want to know» y sirve su veredicto en dinero ($100.00),
+   * y la puerta inglesa de la figura oye «tell me if» entera:
+   * los bancos de acciones (AC-26) y de figurada (FG-06/10/15)
+   * cayeron al retirarlas. Esas frases quedan en el texto; su
+   * caso de calculadora lo cura el borde de la expresión (la
+   * capa local de esta misma ola), que las retira solo ahí. */
   /* OLA 630: la corrección dentro de la frase manda sobre el
    * texto que lee la cascada (ver corregirEnFrase630). */
   folded = corregirEnFrase630(folded);

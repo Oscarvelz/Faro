@@ -1,0 +1,120 @@
+[
+ {
+  "clase": "construccion",
+  "en": "help me figure out how much is 2 + 782 - 29",
+  "es": "ayudame a saber cuanto es 2 + 782 - 29",
+  "esperada": {
+   "cifras": [
+    "755"
+   ],
+   "familia": "calculadora",
+   "sustancia": "OLA 658 (capturas de Oscar, 2026-12-06): la envoltura de ayuda («ayudame a saber», «help me figure out») no es contenido — la misma cuenta desnuda ya servía («La cuenta da 755») y con su forma humana de abrir moría. La envoltura se retira en la cabeza de la cascada (capa de la ola 67) y la cuenta sirve.",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CAF-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "let me know how much is 150 divided by 6",
+  "es": "dejame saber cuanto da 150 entre 6",
+  "esperada": {
+   "cifras": [
+    "25"
+   ],
+   "familia": "calculadora",
+   "sustancia": "OLA 658: «dejame saber» y «let me know» son la misma envoltura con otra boca; retiradas, la división sirve en las dos lenguas (la inglesa la sirve el brazo del reparto anónimo como partes de $25.00, la española la expresión entera).",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CAF-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "tell me how much is 9 times 7",
+  "es": "cuanto as 9 por 7",
+  "esperada": {
+   "cifras": [
+    "63"
+   ],
+   "familia": "calculadora",
+   "sustancia": "OLA 658 (captura de Oscar): el dictado rompe la palabra de la pregunta («cuanto as» por «cuanto es») y el borde cercado de la expresión moría por una palabra que no nombra nada del libro. La puerta de la expresión tolera en su borde delantero la palabra que no es contenido (no nombra ciudadano, concepto, persona ni mes del libro, ni es verbo del libro), con tope de cinco; la inglesa entra por el mismo borde («tell me» se retira solo ahí dentro: en la cabeza de la cascada esa frase es oído de otra puerta y no se toca).",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CAF-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "i want to know how much is 12 times 5",
+  "es": "cuanrtl as 12 x 5",
+  "esperada": {
+   "cifras": [
+    "60"
+   ],
+   "familia": "calculadora",
+   "sustancia": "OLA 658 (captura de Oscar): la palabra de la pregunta llega molida por el dictado («cuanrtl») — no se repara por parecido; se juzga por lo que NO es: no nombra nada del libro y va delante de una expresión completa, así que es envoltura y la expresión sirve. La inglesa entra por el mismo borde: «i want to know» se retira solo dentro de la puerta de la expresión, porque en la cabeza de la cascada esa frase es la voz de la suma traída (AC-26) y ahí manda ella.",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CAF-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "add 120 + 30",
+  "es": "suma 120 + 30",
+  "esperada": {
+   "cifras": [
+    "150"
+   ],
+   "familia": "calculadora",
+   "sustancia": "OLA 658: el imperativo de la cuenta («suma», «add») es marco de la calculadora como ya lo eran «calcula» y «calculate» — entra a su tabla de marco, que solo vive dentro de esta familia.",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CAF-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "what is 100 + 50 of my rent",
+  "es": "gaste 100 + 50 en el super",
+  "esperada": {
+   "cifras": [
+    "$800.00"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "OLA 658 (control de robo): la expresión con palabra de contenido del libro NO es de la calculadora — «gaste» es verbo del libro y «super» su concepto; «rent» nombra su ciudadano. La tolerancia de envoltura se detiene ante el contenido y la familia del libro sirve su lectura ($800.00 de queda), medida en sonda antes de la cura.",
+   "tipo": "vecina"
+  },
+  "familia": "calculadora",
+  "id": "CAF-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "how much is 100 + 50 of the rent",
+  "es": "cuanto es 100 + 50 de la renta",
+  "esperada": {
+   "cifras": [
+    "$450.00"
+   ],
+   "familia": "historia",
+   "sustancia": "OLA 658 (control de robo): la expresión con el concepto pegado tras el «de» es pregunta del libro, no aritmética suelta — el núcleo no se cierra (la palabra de contenido va en medio, no en el borde) y historia sirve lo gastado en Renta ($450.00), medido en sonda antes de la cura.",
+   "tipo": "vecina"
+  },
+  "familia": "calculadora",
+  "id": "CAF-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "am I within the 50-30-20?",
+  "es": "¿estoy dentro del 50-30-20?",
+  "esperada": {
+   "cifras": [],
+   "familia": "regla",
+   "sustancia": "OLA 659 (control de robo, fallado por la suite ola33 F5): el numeral pegado («50-30-20», «50/30/20», «50·30·20», «50, 30, 20») es el nombre entero de la regla, no una resta ni una división — la calculadora cede la firma pegada en su cabeza. La forma con espacios («50 - 30 - 20») sí es una cuenta y se queda en la calculadora.",
+   "tipo": "vecina"
+  },
+  "familia": "calculadora",
+  "id": "CAF-08"
+ }
+]

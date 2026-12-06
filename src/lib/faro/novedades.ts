@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.659",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "La forma de preguntar ya no cierra la cuenta",
+      en: "How you ask no longer closes the sum",
+    },
+    points: {
+      es: [
+        "«Ayudame a saber cuanto es 2 + 782 - 29» ya sirve su cuenta, igual que la forma desnuda: la envoltura de ayuda, en español y en inglés («let me know», «help me figure out»), ya no cierra el oído del Asesor.",
+        "Y si el dictado rompe la palabra de la pregunta («cuanto as», «cuanrtl as»), la cuenta sirve igual: la palabra que no nombra nada de tu libro es envoltura, no contenido. Lo que sí nombra algo de tu libro sigue siendo de su familia: «gaste 100 + 50 en el super» lo sigue juzgando tu queda, no la calculadora.",
+      ],
+      en: [
+        "“Help me figure out how much is 2 + 782 - 29” now serves its sum, same as the bare form: the helping wrapper, in English and in Spanish (“ayudame a saber”, “dejame saber”), no longer closes the Advisor's ear.",
+        "And if dictation breaks the question's own word (“cuanrtl as”), the sum still serves: a word that names nothing in your book is wrapper, not content. What does name something in your book still belongs to its family: “I spent 100 + 50” is still judged against your money left, not by the calculator.",
+      ],
+    },
+  },
+  {
     version: "1.3.658",
     date: "2026-12-06",
     level: "menor",
