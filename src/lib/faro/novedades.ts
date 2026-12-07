@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.692", date: "2026-12-07", level: "menor",
+    title: { es: "La llegada con ritmo se suma, no se camina", en: "Arrival with a pace adds up, it doesn't walk" },
+    points: {
+      es: ["«Si guardo 50 a la semana, ¿con cuánto llego a fin de año?» ya suma tu guardado de hoy más los aportes que caben: la llegada con ritmo es la proyección, no la caminata del saldo.",
+        "Y el mes con su día es el horizonte en ese día: «hasta el 1 de diciembre» cuenta 5 semanas completas, no el mes entero."],
+      en: ["“If I put away 50 a week, how much will I have by the end of the year?” now adds today's savings plus the set-asides that fit: arrival with a pace is the projection, not the balance walk.",
+        "And a month with its day is the horizon on that day: “until December 1st” counts 5 whole weeks, not the full month."],
+    },
+  },
+  {
     version: "1.3.691", date: "2026-12-07", level: "menor",
     title: { es: "Los envíos se suman por su tramo", en: "Sends add up over their span" },
     points: {

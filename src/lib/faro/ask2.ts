@@ -8368,13 +8368,24 @@ function calculadoraAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
   // DESCONFIANZA T15: la cerca cubre también el operador en
   // palabras entre dos números («3 por 4 en total» se sumaba) y
   // la operación incompleta («2 plus 2 minus» se sumaba).
-  if (amounts.length >= 2 && (sumVoice55 || pureExpression) && !/[×÷]|\d\s*[-/]\s*\d/.test(folded)
+  /* OLA 692 (examen sellado, cifras de proyección): EL DÍA
+   * DEL MES CON NOMBRE NO ES UN OPERANDO — «I drop 25 in
+   * every week until December 1st, how much would I…» sumaba
+   * 25 + 1 = 26, porque el «1» de la fecha entraba como
+   * monto. Con el mes fechado a la vista, el monto que vale
+   * el día sale de la suma; si no quedan dos operandos, la
+   * suma no firma y la cascada sigue (la proyección juzga
+   * su ritmo contra esa fecha). */
+  const dayDate692 = folded.match(/\b(?:january|february|march|april|may|june|july|august|september|october|november|december) (\d{1,2})(?:st|nd|rd|th)?\b/)
+    ?? folded.match(/\b(\d{1,2}) de (?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\b/);
+  const sumAmounts692 = dayDate692 ? amounts.filter((a) => disp(a) !== Number(dayDate692[1]) * 100) : amounts;
+  if (sumAmounts692.length >= 2 && (sumVoice55 || pureExpression) && !/[×÷]|\d\s*[-/]\s*\d/.test(folded)
     && !/(\d|mil|millones|millon|thousand|millions|million|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(por|entre|menos|minus|times|divided)\b/.test(folded)) {
-    const total = amounts.reduce((a, x) => a + disp(x), 0);
+    const total = sumAmounts692.reduce((a, x) => a + disp(x), 0);
     return {
       kind: "answer", family: "calculadora",
       verdict: L(c.lang, `En total serían ${c.money(total)}.`, `In total that would be ${c.money(total)}.`),
-      pieces: amounts.map((a, i) => ({ label: a.label || L(c.lang, `Monto ${i + 1}`, `Amount ${i + 1}`), minor: disp(a) })),
+      pieces: sumAmounts692.map((a, i) => ({ label: a.label || L(c.lang, `Monto ${i + 1}`, `Amount ${i + 1}`), minor: disp(a) })),
       note: L(c.lang, "Es la suma de los números de tu pregunta: no toqué tu libro.", "That's the sum of your question's numbers: I didn't touch your book."),
       source: ["asesor.lectura"], lines: 0,
     };
@@ -8422,7 +8433,29 @@ function horizonOf(folded: string, today: string): { date: string; es: string; e
    * horizonte inglés de mes nombrado no existía; la paridad
    * con el «en marzo» español la trae, con su misma regla de
    * ciclo (el mes pasado de este año rueda al que viene). */
-  const named = folded.match(/(en|para|a|hasta|de|by|in)\s+(enero|ene|febrero|marzo|abril|abr|mayo|junio|julio|agosto|ago|septiembre|sept|setiembre|octubre|oct|noviembre|nov|diciembre|dic|january|february|march|april|may|june|july|august|september|october|november|december)\b/);
+  /* OLA 692 (examen sellado, cifras de proyección): EL MES
+   * CON SU DÍA — «hasta el 1 de diciembre», «until December
+   * 1st» — el horizonte es ESE día, no el cierre del mes:
+   * la rama del mes nombrado lo cerraba al 31 y la cuenta
+   * de semanas salía doble (10 por 5). La regla de ciclo es
+   * la de la rama del mes (el mes pasado rueda al año que
+   * viene; el año dicho manda). */
+  const dated692 = folded.match(/\b(\d{1,2}) de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\b/)
+    ?? folded.match(/\b(january|february|march|april|may|june|july|august|september|october|november|december) (\d{1,2})(?:st|nd|rd|th)?\b/);
+  if (dated692) {
+    const esForm = /^\d/.test(dated692[1]);
+    const dNum = Number(esForm ? dated692[1] : dated692[2]);
+    const mName = esForm ? dated692[2] : dated692[1];
+    const mNum = MONTH_NUM[mName];
+    if (mNum && dNum >= 1 && dNum <= 31) {
+      let y = mNum < tm || (mNum === tm && dNum < td) ? ty + 1 : ty;
+      const yrAfter = folded.slice(dated692.index ?? 0, (dated692.index ?? 0) + 24).match(/\b(20\d{2})\b/);
+      if (yrAfter) y = Number(yrAfter[1]);
+      const dd = Math.min(dNum, new Date(Date.UTC(y, mNum, 0)).getUTCDate());
+      return { date: iso(y, mNum, dd), es: `para el ${dNum} de ${mName}`, en: `by ${mName} ${dNum}` };
+    }
+  }
+  const named = folded.match(/(en|para|a|hasta|de|by|in|until)\s+(enero|ene|febrero|marzo|abril|abr|mayo|junio|julio|agosto|ago|septiembre|sept|setiembre|octubre|oct|noviembre|nov|diciembre|dic|january|february|march|april|may|june|july|august|september|october|november|december)\b/);
   if (named) {
     const mNum = MONTH_NUM[named[2]] ?? { ene: 1, abr: 4, ago: 8, sept: 9, set: 9, oct: 10, nov: 11, dic: 12 }[named[2]];
     let y = mNum < tm ? ty + 1 : ty;
@@ -8541,6 +8574,7 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
    * firma y la lista a la vista, cede al reparto. */
   if (/(a cuanto salimos|a cuanto quedamos|cuanto pone cada|pone cada uno|le toca a cada|cuanto le toca a)/.test(folded)
     && /(entre|somos|eramos|vamos)\s+\S+(,|\s+y\s+)/.test(raw)) return null;
+
   /* REGLA DE 50 DE HIPOTÉTICO (2026-12-03): el movimiento de
    * OTRA persona no camina sobre mi queda — «¿si mi hermano
    * gasta $100, cuánto me queda?» restaba su gasto de mi
@@ -9254,6 +9288,24 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
   // total o a gustos con la premisa sin caminar. El presente entra
   // solo con la premisa del «if» a la vista, para no robar el resto
   // ya hecho de historia.
+  /* OLA 692 (examen sellado, cifras de proyección): LA SUMA
+   * DEL GUARDADO CON SU RITMO Y SU HORIZONTE no es el resto
+   * de un gasto — «what if it was 100 a week, how much
+   * would I have saved in a year?» entraba a esta cola por
+   * el «how much would I have» y salía como gastar 100 de
+   * la queda ($600.00), cuando la pregunta trae el verbo de
+   * guardar, su cadencia y su plazo y pregunta la suma del
+   * guardado: su casa es la proyección. La cesión vive
+   * AQUÍ, a la entrada de la cola sin signo — la rama de la
+   * ola 59 y la firmada de la 58, que ya juzgaron el
+   * guardado arriba, no se tocan; y sin cadencia o sin
+   * horizonte la premisa sigue siendo de esta casa («si
+   * ahorro 200, ¿cómo quedo este mes?» es el hipotético
+   * asentado). */
+  if (/(ahorr|guard|apart|saving|savings|saved|set aside|put aside|put away)/.test(folded)
+    && (cadenceOf(folded) !== null || /\b\d[\d.,]*\s+(a|per)\s+(week|month|year)\b/.test(folded))
+    && horizonOf(folded, c.today) !== null
+    && /(how much would i have|cuanto (tendre|habre|junto|tendria)|have saved|habria (ahorrado|guardado|apartado))/.test(folded)) return null;
   const wantsLeft = /(cuanto[^?]{0,24}(quedaria|queda|quedaba|tendria)|how much would i (have|be) left|how much would be left|how much will i have left)/.test(folded)
     || (/\bif\b/.test(folded) && /how much (?:[a-z]+ ){0,3}(do i have|is) left|what'?s (left|remaining)/.test(folded))
     // REGLA DE 50 DE HIPOTÉTICO (2026-12-03): el «how much
@@ -12282,7 +12334,19 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
    * «para» también es una meta a la vista («is what I've saved
    * enough FOR THE TRIP?»): el alcance se juzga con ella, no
    * solo con el monto o el mes. */
-  const reach = reachForm && (ctxGoal || bareThing) && (goalish || bareThing) && !cfFrame
+  /* OLA 692 (examen sellado, cifras de proyección): EL MONTO
+   * DEL RITMO NO ES LA META — «si guardo 50 a la semana, ¿con
+   * cuánto llego a fin de año?» leía los 50 del aporte como
+   * la cifra-meta («tu meta era $50.00») y el alcance cerraba
+   * la pregunta, que es de la proyección del ritmo. La
+   * prueba es la de la boca del ritmo, espejada: quitado el
+   * monto que sigue al verbo de guardar, si no queda ni otra
+   * cifra ni la cosa, el alcance no tiene blanco y cede. */
+  const foldedNoPace692 = folded.replace(/(apartando|aparto|set aside|setting aside|saving|save|ahorrando|ahorro|guardando|guardo) (de )?(c\$|\$)?\s?[\d][\d.,]*\s?(dolares|dollars|cordobas)?/g, " ");
+  const paceOnly692 = amountsUp.length > 0
+    && !/((c\$|\$)\s?[\d]|[\d][\d.,]*\s?(dolares|dollars|cordobas))/.test(foldedNoPace692)
+    && !goalThing;
+  const reach = reachForm && (ctxGoal || bareThing) && (goalish || bareThing) && !cfFrame && !paceOnly692
     && (reachOther || (stockNamed && !spendFrame));
   /* ENCARGO 4 · LA META CON SU RITMO («¿tendré los $X para la cosa
    * si aparto $Y cada semana?», «¿qué me falta para la cosa
@@ -23992,7 +24056,14 @@ function answerSingle(
      * con el mes como cierre del saldo) sigue siendo suya. */
     const reachGoalHorizon = amountsIn(rawR, c.display).length > 0
       && !!horizonOf(folded, c.today)
-      && /(ahorr|saving|guardad|apartad|set aside)/.test(folded);
+      /* OLA 692 (examen sellado, cifras de proyección): la
+       * palabra del guardado también es el verbo en primera
+       * persona — «si guardo 50 a la semana, ¿con cuánto
+       * llego a fin de año?» no traía «guardado» ni
+       * «apartado», traía «guardo», y la costura caminaba el
+       * saldo en vez de ceder a la proyección del ritmo. Los
+       * tallos son los del contexto de guardado de la casa. */
+      && /(ahorr|guard|apart|saving|saved|set aside)/.test(folded);
     if (!reachGoalPace && !reachGoalHorizon) {
       const base: AskResult = answerQuestion(state, key, lang, names, rawR, parseCtx, today, c.mode);
       if (base.kind === "answer") {

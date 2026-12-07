@@ -1,1 +1,95 @@
-[{"en":"if I keep saving my Christmas bonus, how much do I build up?","es":"si sigo guardando lo del aguinaldo, ¿cuánto junto?","esperada":{"razon":"falta-dato","sustancia":"OLA 649: la fuente nombrada que el libro no trae no se proyecta con el ritmo de otro dinero — la inglesa recibía la proyección del ritmo del ahorro con la etiqueta del aguinaldo, y al ceder la proyección caía en el stock de ahorros; las dos casas ceden ahora, y ninguna línea de ingreso trae esa fuente en este libro.","tipo":"abstencion"},"familia":"proyeccion","id":"PYF-01","razon":"falta-dato","tipo":"abstencion"},{"en":"how much will my brother have saved by next year?","es":"¿cuánto va a tener ahorrado mi hermano para el otro año?","esperada":{"razon":"nadie","sustancia":"OLA 649 (vecina ahorros): el ahorro futuro de un tercero no es mi stock — recibía mi guardado entero, en español disfrazado de bolsillo de destino y en inglés a secas; el ritmo y el debería de otra persona ya cedían (AH-28, AH-31) y su futuro cede igual.","tipo":"abstencion"},"familia":"proyeccion","id":"PYF-02","razon":"nadie","tipo":"abstencion"}]
+[
+ {
+  "en": "if I keep saving my Christmas bonus, how much do I build up?",
+  "es": "si sigo guardando lo del aguinaldo, ¿cuánto junto?",
+  "esperada": {
+   "razon": "falta-dato",
+   "sustancia": "OLA 649: la fuente nombrada que el libro no trae no se proyecta con el ritmo de otro dinero — la inglesa recibía la proyección del ritmo del ahorro con la etiqueta del aguinaldo, y al ceder la proyección caía en el stock de ahorros; las dos casas ceden ahora, y ninguna línea de ingreso trae esa fuente en este libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "proyeccion",
+  "id": "PYF-01",
+  "razon": "falta-dato",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "how much will my brother have saved by next year?",
+  "es": "¿cuánto va a tener ahorrado mi hermano para el otro año?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "OLA 649 (vecina ahorros): el ahorro futuro de un tercero no es mi stock — recibía mi guardado entero, en español disfrazado de bolsillo de destino y en inglés a secas; el ritmo y el debería de otra persona ya cedían (AH-28, AH-31) y su futuro cede igual.",
+   "tipo": "abstencion"
+  },
+  "familia": "proyeccion",
+  "id": "PYF-02",
+  "razon": "nadie",
+  "tipo": "abstencion"
+ },
+ {
+  "id": "PRF-03",
+  "familia": "proyeccion",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "si guardo 50 a la semana, ¿con cuánto llego a fin de año?",
+  "en": "if I put away 50 a week, how much will I have by the end of the year?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "proyeccion",
+   "cifras": [
+    "$800.00",
+    "$300.00",
+    "10",
+    "$50.00"
+   ],
+   "sustancia": "OLA 692: la llegada con el aporte y su cadencia no es la caminata del saldo ni la meta — la costura del Camino cede con la palabra del guardado en su verbo («guardo»), y la meta no lee el monto del ritmo como su blanco: la proyección suma el stock de hoy más 10 aportes semanales."
+  }
+ },
+ {
+  "id": "PRF-04",
+  "familia": "proyeccion",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "meto 25 cada semana hasta el 1 de diciembre, cuanto tendria",
+  "en": "I drop 25 in every week until December 1st, how much would I end up with",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "proyeccion",
+   "cifras": [
+    "$425.00",
+    "5",
+    "$300.00"
+   ],
+   "sustancia": "OLA 692: el mes con su día es el horizonte en ese día, no el cierre del mes — caben 5 semanas completas al 1 de diciembre, no 10 al 31; y el día fechado no es un operando de la calculadora (25 + 1 no es la cuenta)."
+  }
+ },
+ {
+  "id": "PRF-05",
+  "familia": "proyeccion",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "si fueran 100 semanales, en un año cuanto junto",
+  "en": "what if it was 100 a week, how much would I have saved in a year?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "proyeccion",
+   "cifras": [
+    "$5,500.00",
+    "52",
+    "$300.00"
+   ],
+   "sustancia": "OLA 692: la suma del guardado con su ritmo y su horizonte no es el resto de un gasto — la cola sin signo del hipotético cede a la entrada, y la proyección suma el stock más 52 aportes semanales."
+  }
+ },
+ {
+  "id": "PRF-06",
+  "familia": "proyeccion",
+  "clase": "construccion",
+  "tipo": "abstencion",
+  "es": "¿cuánto me daría de intereses si lo dejo un año en el banco?",
+  "en": "how much interest would I get if I leave it in the bank for a year?",
+  "esperada": {
+   "tipo": "abstencion",
+   "sustancia": "Control OLA 692: el interés que el banco pagaría no lo promete el libro — sin tasa de rendimiento anotada no se calcula, y la proyección del ritmo no lo disfraza."
+  }
+ }
+]
