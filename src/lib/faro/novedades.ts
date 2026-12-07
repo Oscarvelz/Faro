@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.687", date: "2026-12-07", level: "menor",
+    title: { es: "El gusto con monto se juzga con su cifra", en: "A treat with an amount is judged with its figure" },
+    points: {
+      es: ["Preguntar por un gusto con monto («¿puedo gastar 500 en gustos?», «¿me puedo volar mil en gustos?») ya no recibe la capacidad pelada: el veredicto nombra tu cifra y la juzga contra el libre y contra la regla, en las dos lenguas.",
+        "Y el cine se encuentra también como “movies”: la historia del mes lo nombra con su cifra en inglés igual que en español."],
+      en: ["Asking about a treat with an amount (“can I spend 500 on treats?”, “can I blow a grand on fun stuff?”) no longer gets the bare capacity back: the verdict names your figure and judges it against your free money and the rule, in both languages.",
+        "And the movies are found as “movies” too: the month's history names them with their figure in English just as in Spanish."],
+    },
+  },
+  {
     version: "1.3.686", date: "2026-12-07", level: "menor",
     title: { es: "El porqué despliega las líneas", en: "The why unfolds the lines" },
     points: {

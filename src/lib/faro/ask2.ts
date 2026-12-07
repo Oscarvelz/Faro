@@ -2023,7 +2023,34 @@ function gustosAnswer(c: Ctx, folded: string, raw: string, parseCtx: ParseCtx): 
   const allPieces = techo == null ? pieces : [...pieces,
     { label: L(c.lang, "Ya gastado en gustos", "Already spent on treats"), minor: -wantsMes },
     { label: L(c.lang, "Techo de gustos según la guía", "Treat ceiling under the guide"), minor: techo }];
-  const amt = amountOf(c, raw, parseCtx);
+  let amt = amountOf(c, raw, parseCtx);
+  /* OLA 687 (examen sellado, cifras de gustos): EL MONTO QUE EL
+   * INTÉRPRETE NO OYE EN ESTA FORMA — el inglés desnudo tras el
+   * verbo («can I spend 500 on treats?», «if I drop 400 on
+   * treats?») y el monto en palabra de la calle («volar mil»,
+   * «blow a grand») llegaban sin monto y la familia contestaba
+   * la capacidad pelada, sin juzgar la cifra preguntada. La
+   * misma lectura de la ola 685: el primer número desnudo del
+   * texto, con sus reglas de separador; y mil/grand como mil.
+   * Solo corre cuando amountOf calló, dentro de esta familia,
+   * tras todos los vetos: las abstenciones con dígitos (la
+   * orden de asentar) nunca llegan hasta aquí. */
+  if (amt == null) {
+    const tok = /\d[\d.,]*/.exec(foldQ(raw))?.[0];
+    if (tok) {
+      let v: number | null = null;
+      if (/^\d+$/.test(tok)) v = Number(tok);
+      else if (tok.includes(".") && tok.includes(",")) v = Number(tok.replace(/\./g, "").replace(",", "."));
+      else if (tok.includes(",")) { const p = tok.split(","); v = (p.length === 2 && p[1].length === 3) ? Number(p.join("")) : Number(tok.replace(",", ".")); }
+      else if (tok.includes(".")) { const p = tok.split("."); v = (p.length === 2 && p[1].length === 3 && p[0].length <= 3) ? Number(p.join("")) : Number(tok); }
+      if (v != null && Number.isFinite(v) && v > 0) amt = Math.round(v * 100);
+    }
+    /* «grand» llega como «grande»: la reparación de la puerta lo
+     * españoliza antes de que esta familia lo lea (la misma clase
+     * de mangle que «best» → «vet»); la palabra se oye en sus dos
+     * formas. */
+    if (amt == null && /\b(mil|a grand|a grande)\b/.test(folded)) amt = 100000;
+  }
   if (amt != null && amt > 0) {
     if (amt <= capacidad) {
       return {
@@ -2035,7 +2062,7 @@ function gustosAnswer(c: Ctx, folded: string, raw: string, parseCtx: ParseCtx): 
     if (techo != null && amt <= libre) {
       return {
         kind: "answer", family: "gustos",
-        verdict: L(c.lang, `No alcanza para gustos: libres hay ${c.money(libre)}, pero ${guiaTxt} solo deja ${c.money(techo)} para gustos tras lo ya gastado.`, `It doesn't fit as a treat: you have ${c.money(libre)} free, but ${guiaTxt} only leaves ${c.money(techo)} for treats after what's already spent.`),
+        verdict: L(c.lang, `No alcanza para gustos: ese gusto es ${c.money(amt)}; libres hay ${c.money(libre)}, pero ${guiaTxt} solo deja ${c.money(techo)} para gustos tras lo ya gastado.`, `It doesn't fit as a treat: that one is ${c.money(amt)}; you have ${c.money(libre)} free, but ${guiaTxt} only leaves ${c.money(techo)} for treats after what's already spent.`),
         pieces: allPieces, note: null, source: ["estudio.regla", "asesor.lectura", "cobros.cuotas"], lines: 0,
       };
     }
@@ -4767,6 +4794,18 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
   if (c.lang === "en") {
     for (const l of allLines(c)) {
       if (l.concept && foldQ(l.concept).trim() === "cafe") { consider("coffee", { fn: (x) => x.concept === l.concept, desc: null }); break; }
+    }
+  }
+  /* OLA 687 (examen sellado, cifras de gustos): «movies» ES el
+   * rótulo de la calle del concepto «Cine» — el mismo hueco que
+   * «coffee» por el café: «how much did I spend at the movies
+   * this month?» no resolvía filtro y la historia del mes
+   * entero contestaba por el cine, donde su gemela española
+   * nombraba los $25.00 del cine. Entra como candidato del
+   * concepto VIVO, y no existe en libros sin ese concepto. */
+  if (c.lang === "en") {
+    for (const l of allLines(c)) {
+      if (l.concept && foldQ(l.concept).trim() === "cine") { consider("movies", { fn: (x) => x.concept === l.concept, desc: null }); consider("movie", { fn: (x) => x.concept === l.concept, desc: null }); break; }
     }
   }
   /* OLA 680: «salary» ES el rótulo de la calle del concepto

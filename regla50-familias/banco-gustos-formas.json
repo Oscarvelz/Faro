@@ -1,1 +1,113 @@
-[{"en":"What treat do you recommend I give myself?","es":"¿Qué gusto me recomiendas darme?","esperada":{"razon":"otra-familia","sustancia":"OLA 651: la recomendación pide un consejo que el libro no guarda y recibía la lectura de la capacidad como respuesta; la forma cede en el veto de la familia.","tipo":"abstencion"},"familia":"gustos","id":"GUF-01","razon":"otra-familia","tipo":"abstencion"},{"en":"How many treats did I pay for by card this month?","es":"¿Cuántos gustos pagué con tarjeta este mes?","esperada":{"razon":"falta-dato","sustancia":"OLA 651: el medio de pago no vive en ninguna línea (la doctrina de las olas 645 y 647) y la pregunta recibía la lectura de la capacidad, en su forma de conteo («pagué con tarjeta») y en la de suma («gasté en gustos con la tarjeta»); la cerca del veto oye las dos, con el artículo y sin él.","tipo":"abstencion"},"familia":"gustos","id":"GUF-02","razon":"falta-dato","tipo":"abstencion"},{"en":"Log me a 30 treat for pupusas","es":"Anótame un gusto de 30 de pupusas","esperada":{"razon":"otra-familia","sustancia":"OLA 651: la orden de asentar no es una lectura — recibía el sí de la capacidad como si el gusto ya estuviera asentado; asentar es la puerta de captura y la familia cede en su veto. La cerca oye el imperativo con su clítico («anótame») sin tocar la pregunta por el pasado («¿anotaste…?»).","tipo":"abstencion"},"familia":"gustos","id":"GUF-03","razon":"otra-familia","tipo":"abstencion"},{"en":"can I afford a 50 treat?","es":"¿me puedo dar un gusto de 50?","esperada":{"familia":"gustos","sustancia":"OLA 651 (control): el chequeo de capacidad con su monto sigue entero en los dos idiomas.","tipo":"responde"},"familia":"gustos","id":"GUF-04","tipo":"responde"}]
+[
+ {
+  "en": "What treat do you recommend I give myself?",
+  "es": "¿Qué gusto me recomiendas darme?",
+  "esperada": {
+   "razon": "otra-familia",
+   "sustancia": "OLA 651: la recomendación pide un consejo que el libro no guarda y recibía la lectura de la capacidad como respuesta; la forma cede en el veto de la familia.",
+   "tipo": "abstencion"
+  },
+  "familia": "gustos",
+  "id": "GUF-01",
+  "razon": "otra-familia",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "How many treats did I pay for by card this month?",
+  "es": "¿Cuántos gustos pagué con tarjeta este mes?",
+  "esperada": {
+   "razon": "falta-dato",
+   "sustancia": "OLA 651: el medio de pago no vive en ninguna línea (la doctrina de las olas 645 y 647) y la pregunta recibía la lectura de la capacidad, en su forma de conteo («pagué con tarjeta») y en la de suma («gasté en gustos con la tarjeta»); la cerca del veto oye las dos, con el artículo y sin él.",
+   "tipo": "abstencion"
+  },
+  "familia": "gustos",
+  "id": "GUF-02",
+  "razon": "falta-dato",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "Log me a 30 treat for pupusas",
+  "es": "Anótame un gusto de 30 de pupusas",
+  "esperada": {
+   "razon": "otra-familia",
+   "sustancia": "OLA 651: la orden de asentar no es una lectura — recibía el sí de la capacidad como si el gusto ya estuviera asentado; asentar es la puerta de captura y la familia cede en su veto. La cerca oye el imperativo con su clítico («anótame») sin tocar la pregunta por el pasado («¿anotaste…?»).",
+   "tipo": "abstencion"
+  },
+  "familia": "gustos",
+  "id": "GUF-03",
+  "razon": "otra-familia",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "can I afford a 50 treat?",
+  "es": "¿me puedo dar un gusto de 50?",
+  "esperada": {
+   "familia": "gustos",
+   "sustancia": "OLA 651 (control): el chequeo de capacidad con su monto sigue entero en los dos idiomas.",
+   "tipo": "responde"
+  },
+  "familia": "gustos",
+  "id": "GUF-04",
+  "tipo": "responde"
+ },
+ {
+  "clase": "construccion",
+  "id": "GUF-05",
+  "familia": "gustos",
+  "es": "¿puedo gastar 500 en gustos?",
+  "en": "can I spend 500 on treats?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "gustos",
+   "cifras": [
+    "$500.00"
+   ],
+   "sustancia": "OLA 687: el número desnudo tras el verbo inglés no lo oía el intérprete y la familia contestaba la capacidad pelada; el veredicto de no alcanza nombra ahora la cifra preguntada."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "GUF-06",
+  "familia": "gustos",
+  "es": "¿Me puedo volar mil en gustos este mes?",
+  "en": "Can I blow a grand on fun stuff this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "gustos",
+   "cifras": [
+    "$1,000.00"
+   ],
+   "sustancia": "OLA 687: el monto en palabra de la calle (mil, a grand — que la reparación de la puerta deja «a grande») se oye como mil y se juzga contra el libre."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "GUF-07",
+  "familia": "gustos",
+  "es": "¿y si me gasto 400 en antojos?",
+  "en": "and if I drop 400 on treats?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "gustos",
+   "cifras": [
+    "$400.00"
+   ],
+   "sustancia": "OLA 687: el hipotético de bolsillo con monto que pasa el techo pero no el libre nombra su cifra en el no alcanza."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "GUF-08",
+  "familia": "gustos",
+  "es": "¿cuánto gasté en el cine este mes?",
+  "en": "how much did I spend at the movies this month?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "historia",
+   "cifras": [
+    "$25.00"
+   ],
+   "sustancia": "OLA 687, control vecina: «movies» es el rótulo de la calle del concepto Cine en el filtro; la historia del cine nombra sus $25.00 en las dos lenguas."
+  }
+ }
+]
