@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.684", date: "2026-12-07", level: "menor",
+    title: { es: "Lo que falta, con su parte contada", en: "What's missing, with its countable part" },
+    points: {
+      es: ["Preguntar por tu patrimonio ya no recibe la suma de todo tu dinero: cuenta tus ahorros contra tus deudas y nombra el dato que falta, el valor de tus bienes.",
+        "Cuando el dato no vive en tu libro, la respuesta cuenta la parte que sí vive: lo que Carlos te debe al preguntar por su cuenta, la tasa anotada en tu Mesa al preguntar por la de la calle, y el préstamo sin tasa al preguntar por su interés."],
+      en: ["Asking your net worth no longer gets the sum of all your money: it counts your savings against your debts and names the missing fact, the value of your things.",
+        "When the fact doesn't live in your book, the answer counts the part that does: what Carlos owes you when you ask about his account, the rate recorded at your Exchange desk when you ask for the street rate, and the loan recorded without a rate when you ask about its interest."],
+    },
+  },
+  {
     version: "1.3.683", date: "2026-12-07", level: "grande",
     title: { es: "El bolsillo aterriza exacto", en: "The pocket lands exactly" },
     points: {

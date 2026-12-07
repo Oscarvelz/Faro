@@ -1159,7 +1159,15 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
       actions: reportDoor(c, "ahorros.colchon", "Verlo en Ahorros · Colchón", "See it in Savings · Cushion"),
     };
   }
-  const namedAccount = /(cuanto tengo en|tengo en|cuanto hay en|hay en|cuanto queda en|balance (in|of)|how much (do i have|is) in)/.test(folded);
+  /* OLA 684 (examen sellado, cifras de falta): LA BOCA INGLESA DEL
+   * GUARDADO — «how much have I got stashed in the Banco pocket?»
+   * callaba entera: la puerta de la cuenta nombrada solo oía «how
+   * much do i have in» y «how much is in», y el guardado con su
+   * verbo de la calle (stashed) no entraba. La gemela española
+   * («¿cuánto tengo en el Banco guardado?») servía la cifra del
+   * bolsillo. La puerta oye también el «have I got» y el
+   * «stashed in»; el nombre sigue mandando en el escaneo. */
+  const namedAccount = /(cuanto tengo en|tengo en|cuanto hay en|hay en|cuanto queda en|balance (in|of)|how much (do i have|is) in|how much have i got|stashed in|have i got .* in)/.test(folded);
   if (namedAccount) {
     let best: { name: string; minor: number; len: number } | null = null;
     for (const row of stock0.series.values()) {
@@ -15804,6 +15812,17 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   const joinAsked = (bagsNamed >= 2 && /(en total|junto|sumando|suma|total|todo|contando|counting|everything|add|count|altogether)/.test(folded)) || joinVerbOwed || totalityAlone;
   const yesNoAsked = bareMoney || /(tengo feria|me queda algo|estoy limpio)/.test(folded);
   const noSeparate = /(checking|pendings?|cuenta principal|cuenta corriente|en la bolsa|de debito|tarjeta de debito)/.test(folded);
+  /* OLA 684 (examen sellado, cifras de falta): LA SUMA CON MARCO
+   * DE PATRIMONIO NO ES EL TOTAL — «¿cuánto valgo en plata,
+   * sumando todo lo que tengo y debo?» trae la marca de totalidad
+   * («sumando todo») y esta puerta la sumaba como tres bolsas,
+   * mientras su gemela inglesa y el «¿mi patrimonio?» los sirve
+   * falta contando ahorros contra deudas y nombrando el dato de
+   * los bienes. La frontera ya está asentada en esta casa (las
+   * vecinas TV-04 y TV-09 del propio banco de total: el patrimonio
+   * es de falta y esta familia lo cede). El neto pedido en su
+   * forma propia (saldo neto, quitando deudas) sigue aquí. */
+  if (/(patrimonio|valor neto|cuanto valgo|cuanto vale lo mio|net worth|what am i worth)/.test(folded) && !netAsked) return null;
   if (((classNamed && !genericOnly) || instrumentNamed || (!moneyHow && !bareMoney && !bareHave && !bareSaldo && !netAsked && !dispAsked && !walkAsked && !thresholdAsked && !joinAsked && !curBare)) && !exclTotal) return null;
   const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
   const stock = savingsStock(c.state, c.key);
@@ -17536,6 +17555,14 @@ function tasaAnswer(c: Ctx, folded: string): BankResult | null {
    * como si fuera la de diciembre. La misma cesión vive en
    * el conversor de montos. */
   if (/(va a estar|va a valer|estara a|going to be at|going to be worth|will the dollar|will it be at)/.test(folded)) return null;
+  /* OLA 684 (examen sellado, cifras de falta): LA TASA DE LA
+   * CALLE NO ES LA DE LA MESA — «¿a cuánto compran el dólar
+   * en la calle?» la sirve falta (vecina CV-23 del banco de
+   * conversor): la calle pone su precio y el libro no lo
+   * guarda. La tasa a secas, sin la marca de la calle, sigue
+   * siendo de esta casa (CV-10), y la conversión con monto,
+   * aunque nombre la calle, también (CV-12). */
+  if (/(en la calle|on the street|street rate|tasa de la calle)/.test(folded)) return null;
   /* REGLA DE 50 DE CONVERSOR (2026-12-03): la tasa de la
    * INVITADA configurada también se pregunta a secas —
    * «¿a cuánto está el euro?» caía en la rama de euros de
@@ -21981,6 +22008,45 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
       actions: reportDoor(c, "ahorros.stock", "Ver mis ahorros", "See my savings"),
     };
   }
+  /* OLA 684 (examen sellado, cifras de falta): EL INTERÉS QUE EL
+   * LIBRO NO ANOTÓ — «¿qué interés me está cobrando el banco por
+   * el préstamo?», «what interest is the bank charging me on the
+   * loan?»: si el préstamo no trae tasa anotada, la cifra del
+   * interés no vive en el libro y la familia la declara, contando
+   * el préstamo que sí vive (lo que queda y su fecha). Si el
+   * préstamo trae tasa, el interés es cuenta de deudas y esta
+   * boca no entra. La definición de la tasa («qué es eso») es de
+   * frontera: esta boca pide el cobro, no el concepto. Y la boca
+   * oye solo el cargo PRESENTE («me están cobrando», «charging
+   * me»): el interés TOTAL del camino («pagaré en total», «will
+   * I pay in total») es cuenta del plan y lo sirve futuro (FU-07
+   * lo clava). */
+  if (/(me (esta|estan) cobra\w*|me cobra\w*|me cobran|cobr\w* de interes|interest .{0,28}charg|charging me|charges? me)/.test(folded)
+    && /(prestamo|loan)/.test(folded)
+    && !/(en total|in total|pagare|pagara|will (i )?pay)/.test(folded)) {
+    const loans684 = loansOf(c.state).filter((l) => !l.archived);
+    const named684 = loans684.filter((l) => { const f = foldQ(l.lender); return f.length >= 3 && folded.includes(f); });
+    const pool684 = named684.length ? named684 : loans684;
+    const plan684 = planDebts(c.state, c.today);
+    const live684 = pool684
+      .map((l) => ({ loan: l, pd: plan684.find((d) => d.id === l.id) }))
+      .filter((x) => x.pd !== undefined && x.pd.left > 0);
+    if (live684.length && live684.every((x) => (x.pd ? x.pd.aprBps : 0) <= 0)) {
+      const first684 = live684[0];
+      const pd684 = first684.pd;
+      if (pd684) {
+        const parts684 = (first684.loan.takenOn || "").split("-").map(Number);
+        const dateTxt = parts684.length === 3 && parts684[0] > 0
+          ? L(c.lang, `el ${parts684[2]} de ${MONTHS_ES_F[parts684[1] - 1]} de ${parts684[0]}`, `on ${MONTHS_EN_F[parts684[1] - 1]} ${parts684[2]}, ${parts684[0]}`)
+          : "";
+        return {
+          kind: "answer", family: "falta",
+          verdict: L(c.lang, `Tu libro no anota la tasa de ese préstamo: el préstamo de ${first684.loan.lender} se anotó sin tasa, así que el interés que te cobra no vive aquí y no lo invento. Lo que sí vive: ese préstamo, tomado ${dateTxt}, del que quedan ${c.money(pd684.left)}. Si me dices la tasa, te calculo el interés.`, `Your book doesn't record that loan's rate: the ${first684.loan.lender} loan was recorded without a rate, so the interest it charges you doesn't live here and I won't invent it. What does live here: that loan, taken ${dateTxt}, with ${c.money(pd684.left)} left. Tell me the rate and I'll work out the interest.`),
+          pieces: [], note: null, source: ["cobros.debo"], lines: 0,
+        };
+      }
+    }
+  }
   /* PARES DE CONTRASTE (2026-11-30) · LA FALTA VECINA DE HISTORIA:
    * la familia solo oía el patrimonio y el puntaje. El examen de
    * las 4.400 contó 28 suyos cayendo a historia y el banco de
@@ -22077,7 +22143,7 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
       && !pastOwn)
     /* La persona del libro con su cuenta en posesivo (la cura de
      * arriba): el nombre no necesita parentesco, necesita dueño. */
-    || (bookPerson && /(su cuenta|su ahorro|ahorrado en su|guardado en su|his account|her account|his savings|her savings|saved in (his|her)|in (his|her) account)/.test(folded) && !pastOwn)
+    || (bookPerson && /(su cuenta|su ahorro|ahorrado en su|guardado en su|his account|her account|his savings|her savings|saved in (his|her)|in (his|her) (bank )?account|(his|her) bank account)/.test(folded) && !pastOwn)
     /* EL RESPALDO DE OTRA PERSONA (Regla de 50 de respaldo,
      * 2026-12-03): «¿cuántos meses le dura lo ahorrado a mi
      * hermano?», «how many months would my brother's savings
@@ -22097,10 +22163,46 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
     || (/(cuanto (le|les) (falta|faltaria|falta para)|how much does .{0,30}(still )?(need|miss)|how much is .{0,20}(missing|short) for (him|her|them))/.test(folded)
       && /(mi (mama|papa|hermano|hermana|esposa|esposo|hijo|hija|madre|padre|tio|tia|primo|prima|abuelo|abuela|suegro|suegra|sobrino|sobrina|vecino|vecina|socio|socia|novio|novia|jefe)|my (mom|dad|mother|father|brother|sister|wife|husband|son|daughter|uncle|aunt|cousin|grandpa|grandma|partner|neighbor|boss|nephew|niece))/.test(folded)
       && !pastOwn)) {
+    /* OLA 684 (examen sellado, cifras de falta): LA PARTE QUE SÍ
+     * SE PUEDE CONTAR — la declaración del dinero ajeno suma lo
+     * que el libro sí sabe de esa persona cuando le debe al
+     * dueño: «¿cuánta plata tiene Carlos en su cuenta?» no puede
+     * decir el saldo de Carlos, pero lo que Carlos te debe sí
+     * vive aquí, y la familia cuenta la parte contable junto a
+     * la que falta (su propia regla del patrimonio, FA-01). */
+    const owedPerson = peopleOf(c.state, "owed", c.today).find((p) => {
+      if (p.left <= 0) return false;
+      const f = foldQ(p.name);
+      return f.length >= 3 && (folded.includes(f) || f.split(/\s+/).some((w) => w.length >= 4 && folded.includes(w)));
+    });
+    const owedTail = owedPerson
+      ? L(c.lang, ` Lo que tu libro sí sabe: ${owedPerson.name} te debe ${c.money(owedPerson.left)}.`, ` What your book does know: ${owedPerson.name} owes you ${c.money(owedPerson.left)}.`)
+      : "";
     return {
       kind: "answer", family: "falta",
-      verdict: L(c.lang, "Eso es dinero de otra persona, y tu libro guarda solo lo tuyo: lo que ganas, lo que gastas, lo que ahorras y lo que te deben a ti. De los demás solo aparece lo que tú les mandas o les prestas.", "That's someone else's money, and your book only holds yours: what you earn, what you spend, what you save and what's owed to you. For other people, only what you send them or lend them shows up."),
+      verdict: L(c.lang, "Eso es dinero de otra persona, y tu libro guarda solo lo tuyo: lo que ganas, lo que gastas, lo que ahorras y lo que te deben a ti. De los demás solo aparece lo que tú les mandas o les prestas.", "That's someone else's money, and your book only holds yours: what you earn, what you spend, what you save and what's owed to you. For other people, only what you send them or lend them shows up.") + owedTail,
       pieces: [], note: null, source: ["libros.lineas"], lines: 0,
+    };
+  }
+  /* OLA 684 (examen sellado, cifras de falta): LA TASA DE LA
+   * CALLE — «a como esta el dolar en la calle?», «what's the
+   * street rate for the dollar?»: la calle pone su precio y el
+   * libro no lo guarda; lo que sí guarda es SU tasa, la de la
+   * Mesa, y la familia cuenta esa parte con su precisión
+   * entera (36.6243, no el redondeo de dos decimales de la
+   * conversión) y declara la que falta. La tasa a secas, sin
+   * la marca de la calle, es del conversor (CV-10); la
+   * conversión con monto, aunque nombre la calle, también
+   * (CV-12) — por eso esta boca pide la marca de la calle con
+   * palabra de tasa o de dólar y ningún monto. */
+  if (/(en la calle|on the street|street rate|tasa de la calle)/.test(folded)
+    && /(dolar|dollar|cambio|tasa|rate)/.test(folded)
+    && !/\d/.test(folded)) {
+    const rateTxt = String(c.rateE4 / 10000);
+    return {
+      kind: "answer", family: "falta",
+      verdict: L(c.lang, `La tasa de la calle no la guarda tu libro: la calle pone su precio cada día y aquí no se anota. La única tasa anotada en tu libro es la de tu Mesa de cambio: ${rateTxt} córdobas por dólar — con esa convierte Faro todo.`, `The street rate isn't kept in your book: the street sets its price every day and it isn't recorded here. The only rate recorded in your book is your Exchange desk's: ${rateTxt} cordobas per dollar — that's the one Faro converts everything with.`),
+      pieces: [], note: null, source: ["cambio.mesa"], lines: 0,
     };
   }
   /* ENCARGO 4 · EL PRECIO DE LA CALLE EN SUS SUPERFICIES: el
@@ -24066,7 +24168,7 @@ function answerSingle(
    * («¿cuántas veces aparté dinero?» es su abstención asentada,
    * FR-27 — la primera red de la ola lo cazó y la boca se
    * estrechó a esta forma). */
-  if (!isFreeTrap && !esGuardarPregunta && !cargoOrigenVeto && !origenVoice67 && !sinGastoMundo && !deudaRank67 && !insistenciaVedada641(folded) && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set[ -]aside|cushion|emergency fund|emergencia|emergencias|emergency|emergencies|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|cuanta (plata|lana|dinero|billete|efectivo)|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me|add up|adds up|come to)/.test(folded)) || /(cuant[oa] (suma|suman|tengo|hay|queda) en|how much (do i have|is) in)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
+  if (!isFreeTrap && !esGuardarPregunta && !cargoOrigenVeto && !origenVoice67 && !sinGastoMundo && !deudaRank67 && !insistenciaVedada641(folded) && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set[ -]aside|cushion|emergency fund|emergencia|emergencias|emergency|emergencies|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|cuanta (plata|lana|dinero|billete|efectivo)|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me|add up|adds up|come to)/.test(folded)) || /(cuant[oa] (suma|suman|tengo|hay|queda) en|how much (do i have|is) in|how much have i got|how much[^?]{0,30}stashed in)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
     // OLA 49 (F6): el rendimiento se juzga antes que el stock —
     // «¿cuánto interés he ganado en mis ahorros?» no es una
     // pregunta por el stock, y recibirlo era contestar otra cosa.
