@@ -4182,10 +4182,11 @@ function periodOf(c: Ctx, folded: string): Period {
   for (const r of remitByPerson(c.state, c.key).rows) if (r.person) for (const w of foldQ(r.person.name).split(/[^a-z]+/)) if (MONTH_NAMES[w]) monthPeople.add(w);
   for (const side of ["owed", "owe"] as const) for (const p of peopleOf(c.state, side, c.today)) for (const w of foldQ(p.name).split(/[^a-z]+/)) if (MONTH_NAMES[w]) monthPeople.add(w);
   let named: RegExpMatchArray | null = null;
+  const allNamed691: number[] = [];
   for (const m of folded.matchAll(/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/g)) {
     if (monthPeople.has(m[1]) && /(?:\ba|\bto|\bpara)\s$/.test(folded.slice(0, m.index))) continue;
-    named = m;
-    break;
+    if (!named) named = m;
+    allNamed691.push(MONTH_NAMES[m[1]]);
   }
   if (named) {
     const mm = MONTH_NAMES[named[1]];
@@ -4195,9 +4196,47 @@ function periodOf(c: Ctx, folded: string): Period {
      * la ocurrencia reciente — «septiembre de 2019» servía
      * septiembre de 2026 con su etiqueta, el año en silencio. */
     const yM = folded.match(/\b(?:19|20)\d{2}\b/);
-    const year = yM ? Number(yM[0]) : (mm > curM ? curY - 1 : curY);
+    const yearOf691 = (m691: number) => (yM ? Number(yM[0]) : (m691 > curM ? curY - 1 : curY));
+    const year = yearOf691(mm);
     const key = `${year}-${String(mm).padStart(2, "0")}`;
     const [es, en] = MONTH_LABELS[String(mm)];
+    /* OLA 691 (examen sellado, cifras de remesas-periodo): EL
+     * TRAMO ENTRE DOS MESES — «entre septiembre y octubre» /
+     * "between september and october" servía solo el primer
+     * mes nombrado: el tramo entero es el período, del día 1
+     * del mes más temprano al último día del más tardío, cada
+     * uno con su año de ocurrencia reciente. */
+    const distinct691 = [...new Set(allNamed691)];
+    if (distinct691.length >= 2 && /\b(entre|between)\b/.test(folded)) {
+      const spans691 = distinct691.map((m691) => ({ y: yearOf691(m691), m: m691 })).sort((a, b) => (a.y - b.y) || (a.m - b.m));
+      const f691 = spans691[0];
+      const t691 = spans691[spans691.length - 1];
+      const lastDay691 = new Date(t691.y, t691.m, 0).getDate();
+      const [fes, fen] = MONTH_LABELS[String(f691.m)];
+      const [tes, ten] = MONTH_LABELS[String(t691.m)];
+      return {
+        kind: "range",
+        from: `${f691.y}-${String(f691.m).padStart(2, "0")}-01`,
+        to: `${t691.y}-${String(t691.m).padStart(2, "0")}-${String(lastDay691).padStart(2, "0")}`,
+        label: L(c.lang, `entre ${fes} y ${tes} de ${t691.y}`, `between ${fen} and ${ten} ${t691.y}`),
+      };
+    }
+    /* OLA 691: LA QUINCENA DE UN MES NOMBRADO — «la primera
+     * quincena de octubre» servía el mes entero: la rama de la
+     * quincena, al fondo de esta función, solo sabe partir el
+     * mes en curso. Con mes nombrado, la mitad cae sobre ESE
+     * mes, con su año. */
+    const isFirst691 = periodHalfRe(PERIOD_HALF_PHRASES.first).test(folded);
+    const isSecond691 = !isFirst691 && periodHalfRe(PERIOD_HALF_PHRASES.second).test(folded);
+    if (isFirst691 || isSecond691) {
+      const di691 = new Date(year, mm, 0).getDate();
+      return {
+        kind: "range",
+        from: isFirst691 ? `${key}-01` : `${key}-16`,
+        to: isFirst691 ? `${key}-15` : `${key}-${String(di691).padStart(2, "0")}`,
+        label: L(c.lang, `${isFirst691 ? "la primera quincena" : "la segunda quincena"} de ${es} de ${year} (del ${isFirst691 ? "1 al 15" : `16 al ${di691}`})`, `${isFirst691 ? "the first half" : "the second half"} of ${en} ${year} (${isFirst691 ? "the 1st to the 15th" : `the 16th to the ${di691}th`})`),
+      };
+    }
     return { kind: "month", key, label: L(c.lang, `${es} de ${year}`, `${en} ${year}`) };
   }
   /* HISTORIA (Regla de 50, 2026-12-03): el año desnudo también es
@@ -5896,6 +5935,11 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
 /* contradicción declarada del banco: «no hay envíos a esa persona».  */
 /* Sin persona nombrada devuelve null: el patrón (paso 8) sirve.      */
 /* ------------------------------------------------------------------ */
+/* OLA 691 (examen sellado, cifras de remesas-periodo): EL
+ * TRAMO ENTRE DOS MESES, como regex de la casa — dos asientos
+ * lo juzgan (la suma por persona y la suma del período): el
+ * tramo es vocabulario de período, nunca una persona. */
+const RANGE_MONTHS_RE691 = /\b(entre|between)\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b[^?]{0,24}\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/;
 function remesaPersonaAnswer(c: Ctx, folded: string): BankResult | null {
   if (!/(cuanto|how much)/.test(folded)) return null;
   if (!/(mande|envie|enviado|enviando|mandado|mandando|envio|remesa|remittance|sent|send)/.test(folded)) return null;
@@ -5930,7 +5974,10 @@ function remesaPersonaAnswer(c: Ctx, folded: string): BankResult | null {
   if (!person) {
     const aim = remitPersonAimOf(folded);
     if (aim.word) return remitUnknownPerson(c, aim.word, "remesas");
-    if (aim.ambiguous) return remitUnclearPerson(c, "remesas");
+    /* OLA 691: con el tramo entre dos meses a la vista, la
+     * puntería «ambigua» es el vocabulario del tramo — esta
+     * suma cede y la del período sirve el tramo entero. */
+    if (aim.ambiguous && !RANGE_MONTHS_RE691.test(folded)) return remitUnclearPerson(c, "remesas");
     return null;
   }
   // OLA 30 (Familia 2, Q30-2): persona Y período — si la pregunta trae
@@ -6078,12 +6125,21 @@ function remesaPeriodoAnswer(c: Ctx, folded: string): BankResult | null {
   if (/(a|para) (mi|su|tu) (hermano|hermana|madre|padre|mama|papa|hijo|hija|esposo|esposa|tio|tia|abuelo|abuela|primo|prima|sobrino|sobrina)\b/.test(folded)
     || /(to|for) (my|his|her|their) (brother|sister|mother|father|mom|dad|son|daughter|husband|wife|uncle|aunt|cousin|nephew|niece)\b/.test(folded)) return null;
   const aim = remitPersonAimOf(folded);
+  /* OLA 691 (examen sellado, cifras de remesas-periodo): EL
+   * TRAMO ENTRE DOS MESES es vocabulario de período, no una
+   * persona — "how much have I sent between september and
+   * october" moría en la negativa de nombre incierto, porque
+   * la caminata leía los meses como un nombre consumido. Con
+   * el tramo a la vista, ni el veto de puntería ni la
+   * negativa corren: periodOf sirve el tramo entero, como
+   * con el vocabulario comparativo de la Ola 35. */
+  const rangeMonths691 = RANGE_MONTHS_RE691.test(folded);
   // OLA 35 (Q35-5): con la comparación de años en la frase, la
   // puntería «ambigua» de la caminata es el vocabulario
   // comparativo, no un nombre — el veto no corre y la familia
   // sirve el lado que periodOf nombra (el año pasado).
-  if ((aim.word || aim.ambiguous) && !/(comparad|compared|contra|versus|vs\.)/.test(folded)) return null;
-  if (remitConsumedName(folded)) return remitUnclearPerson(c, "remesas");
+  if ((aim.word || aim.ambiguous) && !/(comparad|compared|contra|versus|vs\.)/.test(folded) && !rangeMonths691) return null;
+  if (remitConsumedName(folded) && !rangeMonths691) return remitUnclearPerson(c, "remesas");
   // OLA 33 (Familia 3, Q33-3): EL MODIFICADOR SIN PUERTA MANDA
   // SOBRE LA QUINCENA NOMBRADA — «la próxima quincena», «la 1ra
   // quincena»: la caminata ya no acusa al modificador (es

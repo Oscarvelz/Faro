@@ -334,10 +334,20 @@ describe("ola34 · F6 — mitad+mes se cose entero", () => {
   it("«¿Y la segunda quincena?» sobre «la primera quincena de octubre» no fabrica la pregunta ni sirve la primera mitad: el porqué cita «la segunda quincena de octubre»", () => {
     const c = new Convo(fixtureMitadMes());
     const t1 = c.ask("¿Cuánto mandé la primera quincena de octubre?");
-    assert.equal(total(t1), 32000);
+    /* OLA 691 (examen sellado, cifras de remesas-periodo):
+     * la quincena de un mes nombrado se sirve COMO QUINCENA
+     * — el examen adjudicó la cifra de la mitad ($300.00
+     * contra los $500.00 del mes en su libro), y periodOf
+     * parte el mes nombrado. Los totales de esta prueba se
+     * re-fijan a las mitades de su propio libro ($140 la
+     * primera, $180 la segunda); la costura que la prueba
+     * guarda — el hilo hereda octubre, la nota nombra la
+     * segunda quincena y el porqué cita la mitad cosida —
+     * queda intacta. */
+    assert.equal(total(t1), 14000);
     assert.equal(c.convo?.periodPhrase, "octubre");
     const t2 = c.ask("¿Y la segunda quincena?");
-    assert.equal(total(t2), 32000);
+    assert.equal(total(t2), 18000);
     assert.doesNotMatch(verdict(t2), /\$140\.00/);
     assert.match(note(t2), /segunda quincena/);
     const t3 = c.ask("¿Por qué?");

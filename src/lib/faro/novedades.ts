@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.691", date: "2026-12-07", level: "menor",
+    title: { es: "Los envíos se suman por su tramo", en: "Sends add up over their span" },
+    points: {
+      es: ["«En la primera quincena de octubre, ¿cuánto mandé?» ya parte el mes nombrado: trae solo los envíos de esa quincena, con su conteo.",
+        "Y «entre septiembre y octubre» suma el tramo entero de los dos meses, no solo el primero que se nombra."],
+      en: ["“How much did I send in the first half of October?” now splits the named month: it brings only that half's sends, with their count.",
+        "And “between september and october” sums the whole two-month span, not just the first month named."],
+    },
+  },
+  {
     version: "1.3.690", date: "2026-12-07", level: "menor",
     title: { es: "La subida se pregunta desnuda, con su nombre de la calle", en: "A rise can be asked bare, by its street name" },
     points: {

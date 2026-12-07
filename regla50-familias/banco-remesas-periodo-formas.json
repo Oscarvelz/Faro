@@ -1,1 +1,88 @@
-[{"en":"how much am I going to send next month?","es":"¿cuánto voy a mandar el otro mes?","esperada":{"familia":"remesas-periodo","sustancia":"OLA 653: el envío futuro no vive en ningún libro — en español las acciones leían «mandar» como una persona («enviarle a Manda») y en inglés la caminata resolvía «send» como nombre desconocido. Las tres casas ceden el marco futuro.","tipo":"abstencion"},"familia":"remesas-periodo","id":"RPF-01","razon":"nadie","tipo":"abstencion"},{"en":"How much did my brother send this week?","es":"¿Cuánto mandó mi hermano esta semana?","esperada":{"familia":"remesas-periodo","sustancia":"OLA 653: el período servía en inglés la suma de MIS envíos para los envíos de mi hermano como remitente: el remitente tercero no es un destinatario que el período resuelva.","tipo":"abstencion"},"familia":"remesas-periodo","id":"RPF-02","razon":"nadie","tipo":"abstencion"}]
+[
+ {
+  "en": "how much am I going to send next month?",
+  "es": "¿cuánto voy a mandar el otro mes?",
+  "esperada": {
+   "familia": "remesas-periodo",
+   "sustancia": "OLA 653: el envío futuro no vive en ningún libro — en español las acciones leían «mandar» como una persona («enviarle a Manda») y en inglés la caminata resolvía «send» como nombre desconocido. Las tres casas ceden el marco futuro.",
+   "tipo": "abstencion"
+  },
+  "familia": "remesas-periodo",
+  "id": "RPF-01",
+  "razon": "nadie",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "How much did my brother send this week?",
+  "es": "¿Cuánto mandó mi hermano esta semana?",
+  "esperada": {
+   "familia": "remesas-periodo",
+   "sustancia": "OLA 653: el período servía en inglés la suma de MIS envíos para los envíos de mi hermano como remitente: el remitente tercero no es un destinatario que el período resuelva.",
+   "tipo": "abstencion"
+  },
+  "familia": "remesas-periodo",
+  "id": "RPF-02",
+  "razon": "nadie",
+  "tipo": "abstencion"
+ },
+ {
+  "clase": "construccion",
+  "id": "RPF-03",
+  "familia": "remesas-periodo",
+  "es": "en la primera quincena de octubre cuanto mande",
+  "en": "how much did I send in the first half of October",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "remesas-periodo",
+   "cifras": [
+    "$300.00",
+    "2"
+   ],
+   "sustancia": "OLA 691: la quincena de un mes nombrado cae sobre ESE mes: periodOf parte octubre y la familia sirve sus dos envíos, $300.00."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "RPF-04",
+  "familia": "remesas-periodo",
+  "es": "cuanto e mandado entre septiembre y octubre",
+  "en": "how much have I sent between september and october",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "remesas-periodo",
+   "cifras": [
+    "$750.00",
+    "5"
+   ],
+   "sustancia": "OLA 691: el tramo entre dos meses es el período entero: periodOf lo resuelve como rango y la caminata de personas no lo lee como nombre — 5 envíos, $750.00."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "RPF-05",
+  "familia": "remesas-periodo",
+  "es": "¿cuánto mandó mi hermano entre septiembre y octubre?",
+  "en": "how much did my brother send between september and october?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "remesas-periodo",
+   "sustancia": "OLA 691, control: el tramo no abre la puerta al remitente tercero — sus envíos no viven en este libro y la abstención se sostiene."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "RPF-06",
+  "familia": "remesas-periodo",
+  "es": "¿cuánto le mandé a mi mamá entre septiembre y octubre?",
+  "en": "how much did I send my mom between september and october",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "remesas",
+   "cifras": [
+    "$450.00",
+    "3"
+   ],
+   "sustancia": "OLA 691, control vecina: con persona nombrada manda la suma por persona, y su período es el tramo entero: $450.00 en 3 envíos."
+  }
+ }
+]
