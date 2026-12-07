@@ -710,7 +710,10 @@ button.a2-sum-row:active, button.a2-sum-row.is-open { background: rgba(255,255,2
 .ask-source-label { font-size: .85rem; color: var(--muted, #57534e); font-weight: 600; }
 .ask-source-row { display: flex; justify-content: space-between; gap: 1rem; font-size: .92rem; }
 .ask-source-more { font-size: .85rem; color: var(--muted, #57534e); }
-.ask-vote { margin-top: .7rem; display: flex; align-items: center; gap: .5rem; font-size: .88rem; color: var(--muted, #57534e); }
-.ask-vote-btn { background: none; border: 1px solid var(--border, #e7e5e4); border-radius: 999px; padding: .3rem .5rem; cursor: pointer; color: inherit; display: grid; place-items: center; }
-.ask-vote-btn.is-on { background: color-mix(in srgb, var(--accent, #b45309) 16%, transparent); color: var(--text, #1c1917); }
-.ask-vote-thanks { font-size: .85rem; }
+.ask-vote { margin-top: .7rem; display: flex; align-items: center; flex-wrap: nowrap; gap: .45rem; font-size: .84rem; color: var(--muted, #57534e); }
+/* Ola 675 · la pregunta y las gracias viven en una línea cada una: no se
+   quiebran ni se cortan; la fila entera respira con letra un punto menor. */
+.ask-vote-q { white-space: nowrap; }
+.ask-vote-btn { background: none; border: 1px solid var(--border, #e7e5e4); border-radius: 999px; padding: .3rem .5rem; cursor: pointer; color: inherit; display: grid; place-items: center; flex-shrink: 0; }
+.ask-vote-btn.is-on { background: color-mix(in srgb, var(--accent, #b45309) 13%, transparent); border-color: color-mix(in srgb, var(--accent, #b45309) 45%, transparent); color: var(--accent, #b45309); }
+.ask-vote-thanks { font-size: .84rem; white-space: nowrap; }

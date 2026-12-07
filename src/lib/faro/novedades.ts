@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.675",
+    date: "2026-12-07",
+    level: "menor",
+    title: {
+      es: "La fila de las manos, en una línea",
+      en: "The thumbs row, on one line",
+    },
+    points: {
+      es: [
+        "Al votar una respuesta, las gracias toman el asiento de la pregunta: «Anotado. Gracias.» se lee entero, en una línea, y la mano elegida se queda con el color de la casa.",
+      ],
+      en: [
+        "When you vote on an answer, the thanks take the question's seat: \"Noted. Thank you.\" reads whole, on one line, and the chosen thumb keeps the house color.",
+      ],
+    },
+  },
+  {
     version: "1.3.674",
     date: "2026-12-07",
     level: "grande",

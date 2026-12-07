@@ -1378,14 +1378,15 @@ function AnswerVote({ q, family, lang }: { q: string; family: string; lang: stri
   };
   return (
     <div className="ask-vote" data-anchor="ask-vote">
-      <span>{lang === "en" ? "Did this answer help?" : "¿Te sirvió esta respuesta?"}</span>
+      {/* Ola 675 · al votar, las gracias toman el asiento de la pregunta:
+          la fila queda en una línea siempre, con el texto entero. */}
+      {vote ? <span className="ask-vote-thanks">{lang === "en" ? "Noted. Thank you." : "Anotado. Gracias."}</span> : <span className="ask-vote-q">{lang === "en" ? "Did this answer help?" : "¿Te sirvió esta respuesta?"}</span>}
       <button type="button" className={`ask-vote-btn${vote === "up" ? " is-on" : ""}`} aria-label={lang === "en" ? "Yes" : "Sí"} aria-pressed={vote === "up"} onClick={() => cast("up")}>
         <ThumbsUp size={14} />
       </button>
       <button type="button" className={`ask-vote-btn${vote === "down" ? " is-on" : ""}`} aria-label={lang === "en" ? "No" : "No"} aria-pressed={vote === "down"} onClick={() => cast("down")}>
         <ThumbsDown size={14} />
       </button>
-      {vote ? <span className="ask-vote-thanks">{lang === "en" ? "Noted. Thank you." : "Anotado. Gracias."}</span> : null}
     </div>
   );
 }
