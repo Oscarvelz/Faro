@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.665",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "La regla 50·30·20 oye el reparto en tus palabras",
+      en: "The 50·30·20 rule hears the split in your words",
+    },
+    points: {
+      es: [
+        "El reparto de la regla ya se pide como se habla: «cuánto me toca gastar en lo básico según el 50 30 20» y «cuánto me toca para gustos» abren con la cifra que la regla deja para ese cubo, y la firma de la regla ya no se lee como un gasto de $50.",
+        "Y dos preguntas de tu historial ganan su oído en inglés: lo gastado en salidas mide la salida y no el mes entero, y «the salary that came in» trae la lista de entradas del mes que nombras.",
+      ],
+      en: [
+        "The rule's split can now be asked the way people talk: “how much am I supposed to spend on the basics by 50 30 20” and “how much do I get for fun stuff?” open with the figure the rule leaves for that bucket, and the rule's signature is no longer read as a $50 expense.",
+        "And two history questions gain their English hearing: spending on going out measures the night out, not the whole month, and “the salary that came in” brings the list of that month's income.",
+      ],
+    },
+  },
+  {
     version: "1.3.664",
     date: "2026-12-06",
     level: "menor",

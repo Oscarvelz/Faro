@@ -155,7 +155,16 @@ describe("pares de contraste · el banco de diseño, contado entero", () => {
     // misma cura que el sellado S-total-10 («what's the savings
     // come to») pidió: total 166 · 7 · 19, vecina 76 · 6 · 14,
     // la verdadera no se mueve.
-    assert.deepEqual(total, { bien: 166, mal: 7, sin: 19 });
+    // LA ENMIENDA DE LA OLA 665 (examen sellado, cifras de
+    // regla, 2026-12-06): la puerta de la lista aprende la
+    // forma relativa inglesa del ingreso («what came in») y el
+    // lado vecino de ingreso/historia lo cobra: «What came in
+    // during my worst month this year?» pasa de silencio a
+    // bien en historia, la misma cura que el sellado
+    // S-regla-11 («the salary that came in for October»)
+    // pidió: total 167 · 7 · 18, vecina 77 · 6 · 13, la
+    // verdadera no se mueve.
+    assert.deepEqual(total, { bien: 167, mal: 7, sin: 18 });
   });
   it("el lado verdadero por frontera: la bisagra se oye", () => {
     const esperado: Record<string, Cuenta> = {
@@ -176,7 +185,7 @@ describe("pares de contraste · el banco de diseño, contado entero", () => {
       if (!clave.endsWith("vecina")) continue;
       bien += c.bien; mal += c.mal; sin += c.sin;
     }
-    assert.deepEqual({ bien, mal, sin }, { bien: 76, mal: 6, sin: 14 });
+    assert.deepEqual({ bien, mal, sin }, { bien: 77, mal: 6, sin: 13 });
   });
 });
 /* LA SÉPTIMA FRONTERA · RESPALDO CONTRA AHORROS (fallo de Oscar,

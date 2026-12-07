@@ -2029,7 +2029,7 @@ function gustosAnswer(c: Ctx, folded: string, raw: string, parseCtx: ParseCtx): 
       pieces: allPieces, note: null, source: ["estudio.regla", "asesor.lectura", "cobros.cuotas"], lines: 0,
     };
   }
-  if (bruto != null && techo != null && /(cuanto deberia|deberia (gastar|ir)|how much should|what should i spend)/.test(folded)) {
+  if (bruto != null && techo != null && /(cuanto deberia|deberia (gastar|ir)|how much should|what should i spend|cuanto me toca|how much do i get)/.test(folded)) {
     return {
       kind: "answer", family: "gustos",
       verdict: L(c.lang, `Según ${guiaTxt}, para gustos van ${c.money(bruto)} — el ${guide.wants}% de tu ingreso. Ya gastaste ${c.money(wantsMes)} en gustos: de ese sobre te quedan ${c.money(techo)}. ${capacidad > 0 ? canVerdict : zeroVerdict}`, `Under ${guiaTxt}, treats get ${c.money(bruto)} — ${guide.wants}% of your income. You've already spent ${c.money(wantsMes)} on treats: ${c.money(techo)} of that envelope is left. ${capacidad > 0 ? canVerdict : zeroVerdict}`),
@@ -4592,6 +4592,18 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
   if (c.lang === "en") {
     for (const l of allLines(c)) {
       if (l.concept && foldQ(l.concept).trim() === "zapatos") { consider("shoes", { fn: (x) => x.concept === l.concept, desc: null }); break; }
+    }
+  }
+  /* OLA 665 (examen sellado, cifras de regla): «going out» ES
+   * el rótulo de la calle del concepto «Salida» — el mismo
+   * hueco que «shoes» por los zapatos: «how much did I spend
+   * going out this month» no resolvía filtro y la suma salía
+   * con el mes entero ($900 por los $120 de la salida). Entra
+   * como candidato del concepto VIVO, y no existe en libros
+   * sin ese concepto. */
+  if (c.lang === "en") {
+    for (const l of allLines(c)) {
+      if (l.concept && foldQ(l.concept).trim() === "salida") { consider("going out", { fn: (x) => x.concept === l.concept, desc: null }); break; }
     }
   }
   /* OLA 45 (D2) · EL OÍDO QUE DOBLA — la pasada de flexión, que
@@ -14038,6 +14050,14 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * familia (capacidad y factibilidad) llevan la cesión. */
   if (/^(cambiame|cambia|change|set)\b/.test(folded.trim()) && /(a|to)\s*\$?\s*\d/.test(folded) && /(en el libro|in the book|mi |my )/.test(folded)) return null;
   if (/(minimo de la tarjeta|pago minimo|card minimum|minimum payment|pay the minimum)/.test(folded) && /(el \d{1,2}\b|on the \d{1,2}(st|nd|rd|th)?\b|el dia \d)/.test(folded)) return null;
+  /* OLA 665 (examen sellado, cifras de regla): LA FIRMA DE
+   * LA REGLA NO ES UN MONTO — «cuánto me toca gastar según
+   * el 50 30 20» leía su primer número como un gasto de
+   * $50 y servía el chequeo entero. La firma en cualquiera
+   * de sus grafías (pegada o con espacios) es de la regla,
+   * cuya puerta corre después: esta cabeza cede. La misma
+   * cesión vive en la cabeza de la factibilidad. */
+  if (/\b50 ?[\/\-·.,]? ?30 ?[\/\-·.,]? ?20\b/.test(folded)) return null;
   /* OLA 654 (examen sellado): DOS FORMAS QUE NO SON UN
    * CHEQUEO — la ORDEN DE EDICIÓN («cámbiame la renta a 500
    * en el libro» servía el chequeo de los $500 como si
@@ -14124,6 +14144,16 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * cuenta, con qué cuenta, de dónde saco, which/what
    * account, where should) cede entera a su puerta. */
   if (/(de que cuenta|con que cuenta|de donde (saco|sacar|va a salir|salio)|which account|what account|where should)/.test(folded)) return null;
+  /* OLA 665 (examen sellado, cifras de regla): LA FIRMA DE
+   * LA REGLA NO ES UN MONTO — la misma cesión que en la
+   * cabeza de la capacidad: «50 30 20» en cualquiera de sus
+   * grafías nombra la regla, no un gasto de $50. */
+  if (/\b50 ?[\/\-·.,]? ?30 ?[\/\-·.,]? ?20\b/.test(folded)) return null;
+  /* OLA 665 (examen sellado, cifras de regla): LA FIRMA DE
+   * LA REGLA NO ES UN MONTO — la misma cesión que en la
+   * cabeza de la capacidad: «50 30 20» en cualquiera de sus
+   * grafías nombra la regla, no un gasto de $50. */
+  if (/\b50 ?[\/\-·.,]? ?30 ?[\/\-·.,]? ?20\b/.test(folded)) return null;
   /* OLA 653 (examen sellado): EL SUJETO ES OTRA PERSONA —
    * «si mi hermano paga 100 al mes, ¿cuándo sale él?» y
    * «¿cuánto aguanta mi mamá con lo que tiene?» recibían mi
@@ -14688,6 +14718,11 @@ function factibilidadAnswer(c: Ctx, folded: string, raw: string): BankResult | n
    * cuenta, con qué cuenta, de dónde saco) es de
    * cuenta-origen y la cascada la juzga en su puerta. */
   if (/(de que cuenta|con que cuenta|de donde (saco|sacar|va a salir|salio)|which account|what account|where should)/.test(folded)) return null;
+  /* OLA 665 (examen sellado, cifras de regla): LA FIRMA DE
+   * LA REGLA NO ES UN MONTO — la misma cesión que en la
+   * cabeza de la capacidad: «50 30 20» en cualquiera de sus
+   * grafías nombra la regla, no un gasto de $50. */
+  if (/\b50 ?[\/\-·.,]? ?30 ?[\/\-·.,]? ?20\b/.test(folded)) return null;
   /* OLA 653 (examen sellado): EL SUJETO ES OTRA PERSONA —
    * «si mi hermano paga 100 al mes, ¿cuándo sale él?» y
    * «¿cuánto aguanta mi mamá con lo que tiene?» recibían mi
@@ -16885,7 +16920,7 @@ function precioTiempoAnswer(c: Ctx, folded: string, raw: string): BankResult | n
  * necesidades?»: tus tres cubos medidos contra la regla, con la puerta
  * a Estudio · Regla, donde la regla vive dibujada. */
 function reglaAnswer(c: Ctx, folded: string): BankResult | null {
-  if (/(gustos?|antojos?|caprichos?|treats|wants)/.test(folded)) return null; // los gustos con regla son de la familia gustos
+  if (/(gustos?|antojos?|caprichos?|treats|wants|fun stuff)/.test(folded)) return null; // los gustos con regla son de la familia gustos
   /* REGLA DE 50 DE REGLA (2026-12-03): dos salidas en la
    * cabeza. El tercero en parentesco («¿está mi hermano
    * dentro de la regla?») recibía MIS cubos con su nombre
@@ -16910,7 +16945,18 @@ function reglaAnswer(c: Ctx, folded: string): BankResult | null {
   // números) quedaban fuera de la clase y, sin la palabra «regla»,
   // la pregunta caía en la familia how, que jamás nombra la regla:
   // el daño de Q33-5 con un separador más fuera.
-  if (!/(regla|rule|50 ?[/\-·.,]? ?30 ?[/\-·.,]? ?20|necesidades|should go to needs|on needs|goes to needs|percentage[^?]{0,24}needs)/.test(folded)) return null;
+  /* OLA 665 (examen sellado, cifras de regla): LA PUERTA OYE
+   * DOS FORMAS MÁS — «lo básico / the basics» ES el cubo de
+   * necesidades dicho por su nombre de la calle, y entra solo
+   * con el marco de la regla a la vista (la firma, el nombre o
+   * la voz del reparto: «me toca», «debería», «supposed»):
+   * «¿cuánto gasté en lo básico?» sin ese marco sigue siendo
+   * de historia. Y la forma inglesa de la parte del sueldo
+   * («how much of my pay do my needs take up?») es la pregunta
+   * de RG-09 sin la palabra «percentage»: la puerta la oye por
+   * su forma entera. */
+  if (!/(regla|rule|50 ?[/\-·.,]? ?30 ?[/\-·.,]? ?20|necesidades|should go to needs|on needs|goes to needs|percentage[^?]{0,24}needs|how much of my (pay|income|salary)[^?]{0,40}needs)/.test(folded)
+    && !(/(lo basico|the basics)/.test(folded) && /(regla|rule|\b50\b|me toca|deberia|supposed|should)/.test(folded))) return null;
   /* REGLA DE 50 DE REGLA (2026-12-03): el mes nombrado se
    * MIDE, no se disfraza — «¿cómo fue mi regla el mes
    * pasado?» recibía el mes en curso con su «este mes»
@@ -16973,7 +17019,12 @@ function reglaAnswer(c: Ctx, folded: string): BankResult | null {
    * cubos — que no es un sí suelto (el fallo RG-10 sigue
    * mandando: se juzga con los tres cubos medidos). */
   let lead625 = "";
-  if (/(cuanto deberia|deberia (gastar|ir)|how much should|what should i spend)/.test(folded)) {
+  /* OLA 665: la voz del REPARTO también abre con su cifra —
+   * «cuánto me toca gastar» y «how much am I supposed to
+   * spend» piden el mismo número que el «debería»: el que la
+   * guía deja para el cubo. La voz vive solo dentro de esta
+   * puerta (la firma o el cubo ya pasaron su puerta). */
+  if (/(cuanto deberia|deberia (gastar|ir)|how much should|what should i spend|me toca|supposed to spend)/.test(folded)) {
     const guiaNombre = guide.custom ? L(c.lang, `tu guía ${guide.needs}·${guide.wants}·${guide.save}`, `your ${guide.needs}·${guide.wants}·${guide.save} guide`) : L(c.lang, "la regla 50·30·20", "the 50·30·20 rule");
     if (/(apartad|ahorr|set aside|sav)/.test(folded)) {
       const target = Math.round((sum.income * guide.save) / 100);
@@ -23533,7 +23584,7 @@ function answerSingle(
   // 2 · GUSTOS (capacidad o chequeo con la palabra gustos/antojos).
   // OLA 28 (Familia 2, E28-2): «treat» singular entra — la puerta
   // solo oía el plural y «a treat» caía al delegado de spend.
-  if (/(gustos?|antojos?|caprichos?|treats?|whims?|wants)/.test(folded) && !/\bwants to\b/.test(folded)) {
+  if (/(gustos?|antojos?|caprichos?|treats?|whims?|wants|fun stuff)/.test(folded) && !/\bwants to\b/.test(folded)) {
     const veto = gustosVeto(c, folded);
     if (veto) return veto;
     return gustosAnswer(c, folded, raw, parseCtx);
@@ -23968,9 +24019,9 @@ function answerSingle(
     && /(historial|history)/.test(folded)
     && !/(movimientos|gastos|pagos|cargos|entradas|movements|expenses|charges|payments|este mes|this month|pasado|pasada|last|hoy|ayer|today|yesterday)/.test(folded);
   if (!sumGate5.test(folded) && !cmpMark && !whereHistorial
-    && /(muestra|muestrame|ensena|ensename|dame (el|la|los|las|todo|toda) |lista|listado|historial|movimientos|log de|busca|buscame|que se movio|que (compre|anote|pague|gaste|entro|salio|pagos|cargos|entradas|gastos)\b|que pago (se|hubo|fueron|salieron|cayeron)\b|que cobro (hubo|se|fueron|salieron|cayeron)\b|que hubo\b|lo que anote|todo lo (que|de)|dime todo lo que|what (expenses|charges|payments|movements|purchases) (did|have) i)/.test(folded)
+    && /(muestra|muestrame|ensena|ensename|dame (el|la|los|las|todo|toda) |lista|listado|historial|movimientos|log de|busca|buscame|que se movio|que (compre|anote|pague|gaste|entro|salio|pagos|cargos|entradas|gastos)\b|que pago (se|hubo|fueron|salieron|cayeron)\b|que cobro (hubo|se|fueron|salieron|cayeron)\b|que hubo\b|lo que anote|todo lo (que|de)|dime todo lo que|what (expenses|charges|payments|movements|purchases) (did|have) i|what came in|the (salary|paycheck|income|pay|wages) that came in)/.test(folded)
     && !(/\bultim/.test(folded) && !/(semana|mes|quincena|ano|hoy|ayer)/.test(folded) && !/(ultimos|ultimas) (gastos|pagos|cobros|movimientos|compras|cargos|\d)/.test(folded))
-    && !/(pesaron|pesan|pesa\b|peso\b)/.test(folded)
+    && !/(pesaron|pesan|pesa\b|peso\b|weighed|weighs)/.test(folded)
     && !/(mas|menos) (grande|caro|cara|alto|alta|fuerte|pesado|pesada|importante)/.test(folded)) {
     return historiaListaAnswer(c, folded);
   }
