@@ -5775,3 +5775,13 @@ Orden de Oscar desde su teléfono: «Cuando le doy a descargar, Faro me saca y p
 - LA PRUEBA DE BANCO (banco681, navegador real): bajada de 23 MiB, página muerta a las 2 tajadas (8 MiB exactos guardados), reanudación con el primer pedido en el byte 8.388.608, archivo final completo y su SHA-256 idéntico al del servidor. La unidad nueva (oido/bajada.ts) trae su red propia: 6/6.
 - Novedades: la nota nace GRANDE (lo pedido por Oscar no pasa en silencio). El Manual no cambia: la puerta y los textos de la bajada son los mismos.
 - Redes: regresión 2.334·0·0 (69 bancos), formas 346·0·0 (50 bancos), quemado 439·379·112 idéntico al de la 680 familia por familia (esta ola no toca el motor de respuestas), suite 4.879/4.879 (las 4.873 de siempre más las 6 de la bajada), tsc en su base de 3.
+
+## 1.3.682 · La ventana entera se mueve, y los iconos dicen su nombre (2026-12-07)
+
+Dos órdenes de Oscar desde su teléfono: «Cuando deslizo para ocultar la ventana de aviso, se desliza el contenido, no la ventana completa, como debería» y «Presionar sobre estos íconos debería decirme el nombre de lo que es. Al igual de ubicar el cursor sobre ellos».
+
+- EL PANEL: el jalón de cierre movía la envoltura interior de la hoja; el marco (fondo, sombra, bordes) es de la hoja misma y se quedaba quieto, así que el contenido se deslizaba dentro de un marco parado. Ahora el dedo mueve la hoja entera: el marco y su contenido viajan juntos, y al soltar pasado el umbral la salida nace de la posición del dedo. La animación de entrada pasa a relleno hacia atrás, para que el transform del dedo mande desde el primer instante.
+- LOS ICONOS: los botones de solo icono de las manos del Catálogo y de los subconceptos llevan su nombre en una burbuja propia: al pasar el cursor, al enfocar y al presionar, y al toque la burbuja se presenta sola y se va sola en menos de dos segundos. El nombre de la burbuja es el mismo texto que el botón ya anunciaba a los lectores de pantalla.
+- LA PRUEBA DE BANCO (banco682, teléfono): a mitad de jalón la hoja entera va desplazada con su marco y la envoltura interior no lleva transform propio; pasado el umbral la ventana cierra y en jalón corto regresa a su sitio. En la mano abierta del Catálogo, los seis botones llevan nombre y nombre anunciado idénticos; al tocar Reemplazar, la burbuja se presenta con opacidad plena y a los 2,5 s ya se fue.
+- El Manual cuenta las dos cosas en sus temas («ventana-avisos» y «estructura»). Novedades: la nota nace GRANDE.
+- Redes: regresión 2.334·0·0 (69 bancos), formas 346·0·0 (50 bancos), quemado 439·379·112 idéntico al de la 681 familia por familia (esta ola no toca el motor de respuestas), suite 4.879/4.879, tsc en su base de 3.
