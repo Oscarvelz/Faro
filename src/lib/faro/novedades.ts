@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.696", date: "2026-12-07", level: "menor",
+    title: { es: "La propuesta nombra sus partes", en: "The proposal names its parts" },
+    points: {
+      es: ["«Mándale 50 a mamá y 30 a Carlos» se propone como dos remesas nombradas, y un envío con su desglose («120: 70 de comida y 50 de medicina») se dice entero, parte por parte."],
+      en: ["“Send 50 to mom and 30 to Carlos” is proposed as two named remittances, and a send with its breakdown (“120: 70 for food and 50 for medicine”) is said whole, part by part."],
+    },
+  },
+  {
     version: "1.3.695", date: "2026-12-07", level: "menor",
     title: { es: "El pago en su día también mira el resto del mes", en: "A payment on its day also looks at the rest of the month" },
     points: {

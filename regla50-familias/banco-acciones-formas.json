@@ -1,1 +1,91 @@
-[{"en":"send something to someone","es":"mándale algo a alguien","esperada":{"familia":"acciones","sustancia":"OLA 654: la orden sin monto y sin persona no propone nada — «alguien» no es una persona del libro y la tarjeta lo nombraba como si lo fuera. La palabra vaga se trata como ninguna persona (REMIT_PERSON_STOP ya la guardaba).","tipo":"abstencion"},"familia":"acciones","id":"ACF-01","razon":"aclaracion","tipo":"abstencion"},{"en":"I want to send money","es":"Quiero enviar dinero","esperada":{"familia":"acciones","sustancia":"Control de AC-22: la intención declarada sin monto ni persona sigue recibiendo la tarjeta de la puerta, con su «dime el monto».","tipo":"responde"},"familia":"acciones","id":"ACF-02","tipo":"responde"},{"en":"Send 30 dollars to Carlos","es":"Manda 30 dólares a Carlos","esperada":{"familia":"acciones","sustancia":"Control de AC-18: el imperativo con monto y persona propone la acción como siempre.","tipo":"responde"},"familia":"acciones","id":"ACF-03","tipo":"responde"}]
+[
+ {
+  "en": "send something to someone",
+  "es": "mándale algo a alguien",
+  "esperada": {
+   "familia": "acciones",
+   "sustancia": "OLA 654: la orden sin monto y sin persona no propone nada — «alguien» no es una persona del libro y la tarjeta lo nombraba como si lo fuera. La palabra vaga se trata como ninguna persona (REMIT_PERSON_STOP ya la guardaba).",
+   "tipo": "abstencion"
+  },
+  "familia": "acciones",
+  "id": "ACF-01",
+  "razon": "aclaracion",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "I want to send money",
+  "es": "Quiero enviar dinero",
+  "esperada": {
+   "familia": "acciones",
+   "sustancia": "Control de AC-22: la intención declarada sin monto ni persona sigue recibiendo la tarjeta de la puerta, con su «dime el monto».",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "ACF-02",
+  "tipo": "responde"
+ },
+ {
+  "en": "Send 30 dollars to Carlos",
+  "es": "Manda 30 dólares a Carlos",
+  "esperada": {
+   "familia": "acciones",
+   "sustancia": "Control de AC-18: el imperativo con monto y persona propone la acción como siempre.",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "ACF-03",
+  "tipo": "responde"
+ },
+ {
+  "id": "ACF-04",
+  "familia": "acciones",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "mándale 50 a mamá y 30 a Carlos",
+  "en": "send 50 to mom and 30 to Carlos",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "acciones",
+   "cifras": [
+    "$80.00",
+    "$50.00",
+    "$30.00"
+   ],
+   "sustancia": "OLA 696: dos pares monto→persona se proponen como dos remesas nombradas, cada una con su monto y su persona, y el total al final."
+  }
+ },
+ {
+  "id": "ACF-05",
+  "familia": "acciones",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "envío 120 a mamá: 70 de comida y 50 de medicina",
+  "en": "sending mom 120: 70 for food and 50 for medicine",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "acciones",
+   "cifras": [
+    "$120.00",
+    "$70.00",
+    "$50.00"
+   ],
+   "sustancia": "OLA 696: el primer monto es el total y los demás lo desglosan — el veredicto nombra el total, su persona y cada parte con su destino dicho; el gerundio inglés «sending» al inicio también es intención."
+  }
+ },
+ {
+  "id": "ACF-06",
+  "familia": "conversor",
+  "clase": "construccion",
+  "tipo": "vecina",
+  "es": "¿cuánto es 170 dólares en córdobas?",
+  "en": "what's 170 dollars in córdobas",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conversor",
+   "cifras": [
+    "C$6,226.13"
+   ],
+   "sustancia": "OLA 696 (vecina de acciones): el «what's» inglés con su par de monedas es la misma conversión que el «how much is» — la puerta del conversor lo oye y la identidad de la línea de $170 no lo roba."
+  }
+ }
+]

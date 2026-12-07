@@ -9638,7 +9638,7 @@ function conversorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   // cercas de siempre (un solo monto, ninguna operación rival)
   // la guardan igual que a la preguntada. La costura de la moneda
   // invitada de canon (444) queda como estaba.
-  if (!/(cuanto (es|son|seria|vale)|convertir|convierte|a cuanto|en (dolares|cordobas|pesos)|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|how much is|convert)/.test(folded) && !guestIn(folded)) return null;
+  if (!/(cuanto (es|son|seria|vale)|convertir|convierte|a cuanto|en (dolares|cordobas|pesos)|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|how much is|convert)/.test(folded) && !guestIn(folded) && !(/what'?s\b/.test(folded) && /\b(dollars?|dolares|cordobas|pesos)\b[^?]*\b(in|en|to|a)\s+(cordobas|dollars?|dolares|pesos)\b/.test(folded))) return null;
   /* OLA 654 (examen sellado): LA TASA FUTURA NO VIVE EN LA
    * MESA — «what's the dollar going to be at in December»
    * servía la tasa de hoy como si fuera la de diciembre;
@@ -19190,7 +19190,7 @@ function accionesAnswer(c: Ctx, folded: string, raw: string): BankResult | null 
   // al inicio («Envío 50 a mamá…»). Una pregunta interrogativa pura
   // (cuánto/cuándo/quién/cuál/how/when/who al inicio) jamás dispara.
   const intent = /(quiero|voy a|pienso|necesito|tengo que|quisiera|hay que|i want|i need|i'?m going|im going|i'?d like|i have to|i'?m thinking|i'?m planning|i plan|i intend)/.test(folded)
-    || /^(envio|enviar|envia(?:le|les|me|nos)?|mando|mandar|manda(?:le|les|me|nos)?|remite(?:le|les|me)?|send|i send|i'?m sending|im sending)\b/.test(folded.trim());
+    || /^(envio|enviar|envia(?:le|les|me|nos)?|mando|mandar|manda(?:le|les|me|nos)?|remite(?:le|les|me)?|send|sending|i send|i'?m sending|im sending)\b/.test(folded.trim());
   if (!intent) return null;
   const people = c.state.remitPeople ?? [];
   // OLA 17: el alias de PERSONA aprendido manda sobre el escaneo de
@@ -19234,11 +19234,56 @@ function accionesAnswer(c: Ctx, folded: string, raw: string): BankResult | null 
   ];
   if (amounts.length >= 1) {
     const total = amounts.reduce((a, x) => a + disp(x), 0);
+    /* OLA 696 (examen sellado, cifras de acciones): LA
+     * PROPUESTA NOMBRA SUS PARTES — con varios montos el
+     * veredicto daba el total pelado y las piezas quedaban
+     * mudas en la tarjeta. Dos formas traídas se leen como
+     * lo que son: (a) el DESGLOSE — el primer monto es el
+     * total y los demás lo parten (suman lo mismo): se
+     * nombra el total, su persona y cada parte con su
+     * destino dicho («70 de comida»); (b) VARIAS REMESAS —
+     * dos o más pares monto→persona resueltos contra la
+     * lista de remesas: se propone una por persona, con su
+     * monto, y el total al final. Lo demás conserva el
+     * veredicto de siempre. */
+    let shaped696: string | null = null;
+    if (amounts.length >= 3 && disp(amounts[0]) === amounts.slice(1).reduce((a, x) => a + disp(x), 0)) {
+      const lowRaw = raw.toLowerCase();
+      const parts = amounts.slice(1).map((a) => {
+        const v = disp(a);
+        const intStr = v % 100 === 0 ? String(v / 100) : null;
+        const m = intStr ? lowRaw.match(new RegExp(`\\b${intStr}\\b[^\\d]{0,4}?(?:de|for)\\s+([a-záéíóúñ]+)`, "i")) : null;
+        return m ? L(c.lang, `${c.money(v)} de ${m[1]}`, `${c.money(v)} for ${m[1]}`) : c.money(v);
+      });
+      shaped696 = L(c.lang, `Son ${c.money(disp(amounts[0]))}${whoLabel ? ` para ${whoLabel}` : ""}, desglosados: ${parts.join(" y ")}. Abajo te propongo la remesa.`, `That's ${c.money(disp(amounts[0]))}${whoLabel ? ` for ${whoLabel}` : ""}, broken down: ${parts.join(" and ")}. Below I propose the remittance.`);
+    } else if (amounts.length >= 2) {
+      const pairRe = /(\d[\d.,]*)\s*(?:a|para|to)\s+([a-záéíóúñ]+)/g;
+      const pairs696: Array<{ minor: number; name: string }> = [];
+      let pm: RegExpExecArray | null;
+      while ((pm = pairRe.exec(folded)) !== null) {
+        const tok = pm[2];
+        const hit = people.find((p) => {
+          const f = foldQ(p.name);
+          const needles = [f, ...f.split(/\s+/).filter((w) => w.length >= 3), ...(KIN_HEAR[f] ?? []), ...(Object.entries(KIN_HEAR).filter(([, v]) => v.includes(f)).map(([k]) => k))];
+          return needles.includes(tok);
+        });
+        if (!hit) continue;
+        const num = Number(pm[1].replace(",", "."));
+        if (!Number.isFinite(num) || num <= 0) continue;
+        const minor = Math.round(num * 100);
+        if (pairs696.some((x) => x.name === hit.name)) continue;
+        pairs696.push({ minor, name: hit.name });
+      }
+      if (pairs696.length >= 2) {
+        const list = pairs696.map((x) => L(c.lang, `${c.money(x.minor)} a ${x.name}`, `${c.money(x.minor)} to ${x.name}`)).join(L(c.lang, " y ", " and "));
+        shaped696 = L(c.lang, `Te propongo ${pairs696.length === 2 ? "dos remesas" : `${pairs696.length} remesas`}: ${list} — ${c.money(total)} en total. Abajo van las acciones.`, `I propose ${pairs696.length === 2 ? "two remittances" : `${pairs696.length} remittances`}: ${list} — ${c.money(total)} in total. The actions are below.`);
+      }
+    }
     return {
       kind: "answer", family: "acciones",
-      verdict: amounts.length > 1
+      verdict: shaped696 ?? (amounts.length > 1
         ? L(c.lang, `La cuenta da ${c.money(total)} en total. Abajo te propongo qué hacer con eso — la remesa${whoLabel ? ` a ${whoLabel}` : ""}, la conversión o la bandeja.`, `That adds up to ${c.money(total)} in total. Below I propose what to do with it — the remittance${whoLabel ? ` to ${whoLabel}` : ""}, the conversion, or the tray.`)
-        : L(c.lang, `Son ${c.money(total)}${whoLabel ? ` para ${whoLabel}` : ""}. Abajo te propongo la acción: enviarlo como remesa, convertirlo o dejarlo en la bandeja.`, `That's ${c.money(total)}${whoLabel ? ` for ${whoLabel}` : ""}. Below I propose the action: send it as a remittance, convert it, or leave it in the tray.`),
+        : L(c.lang, `Son ${c.money(total)}${whoLabel ? ` para ${whoLabel}` : ""}. Abajo te propongo la acción: enviarlo como remesa, convertirlo o dejarlo en la bandeja.`, `That's ${c.money(total)}${whoLabel ? ` for ${whoLabel}` : ""}. Below I propose the action: send it as a remittance, convert it, or leave it in the tray.`)),
       pieces: amounts.map((a, i) => ({ label: a.label || L(c.lang, `Monto ${i + 1}`, `Amount ${i + 1}`), minor: disp(a) })),
       note: L(c.lang, "Yo propongo y tú dispones: nada se envía ni se guarda hasta que toques una acción.", "I propose and you decide: nothing is sent or saved until you tap an action."),
       source: ["remesas.personas", "cambio.mesa", "captura.bandeja"], lines: 0, actions,
