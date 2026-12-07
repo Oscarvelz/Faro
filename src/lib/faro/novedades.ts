@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.698", date: "2026-12-07", level: "menor",
+    title: { es: "Cada medida se mide en su mes", en: "Each measure is measured in its own month" },
+    points: {
+      es: ["El ritmo diario de un mes nombrado se mide en ese mes, y la media de un gasto se mide sobre los meses en que ese gasto aparece, sin repartirla entre meses ajenos."],
+      en: ["A named month's daily pace is measured in that month, and a spend's average is measured over the months where that spend appears, without spreading it over months that aren't its own."],
+    },
+  },
+  {
     version: "1.3.697", date: "2026-12-07", level: "menor",
     title: { es: "La lista de destinatarios se dice entera", en: "The recipients list is said whole" },
     points: {

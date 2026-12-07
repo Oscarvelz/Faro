@@ -4876,6 +4876,18 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
       if (l.concept && foldQ(l.concept).trim() === "cine") { consider("movies", { fn: (x) => x.concept === l.concept, desc: null }); consider("movie", { fn: (x) => x.concept === l.concept, desc: null }); break; }
     }
   }
+  /* OLA 698 (examen sellado, cifras de promedio): «pharmacy»
+   * ES el rótulo de la calle del concepto «Farmacia» — el
+   * mismo hueco que «movies» por el cine: «how much goes on
+   * pharmacy each month?» no resolvía filtro y la pregunta
+   * callaba en inglés, donde su gemela española sí medía.
+   * Entra como candidato del concepto VIVO, y no existe en
+   * libros sin ese concepto. */
+  if (c.lang === "en") {
+    for (const l of allLines(c)) {
+      if (l.concept && foldQ(l.concept).trim() === "farmacia") { consider("pharmacy", { fn: (x) => x.concept === l.concept, desc: null }); break; }
+    }
+  }
   /* OLA 690 (examen sellado, cifras de series): «gym» ES el
    * rótulo de la calle del concepto «Gimnasio» en las DOS
    * lenguas («el gym subio», "did the gym go up?") y
@@ -5487,6 +5499,14 @@ function synonymExclusion(c: Ctx, folded: string): { display: string; folded: st
 }
 
 function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResult {
+  /* OLA 698 (examen sellado, cifras de promedio): el costo
+   * de CADA MES no es la suma de este mes — «how much goes
+   * on pharmacy each month?» servía el mes en curso ($0.00)
+   * porque el filtro resolvía, y la media mensual medida
+   * es de promedio, cuya puerta oye el «each month». Con
+   * marco de cada mes y filtro resuelto, la suma cede en
+   * la cabeza. */
+  if (/(each month|every month)/.test(folded) && /(how much|cuanto)/.test(folded) && filterOf(c, folded)) return { kind: "unknown" };
   /* OLA 655 (clase cifras del examen sellado, S-recencia-02):
    * la ÚLTIMA remesa a una persona no es la suma del mes —
    * «how much was that last transfer to my mom» servía el
@@ -16848,8 +16868,8 @@ function costoVidaAnswer(c: Ctx, folded: string): BankResult | null {
   /* ¿CUÁNTO ME CUESTA X / CUÁNTO GASTAMOS EN X AL MES?: el promedio
    * mensual de ese ciudadano, medido — la puerta del promedio no oía
    * «cuesta» ni «gastamos». */
-  const cuestaVoice = /(cuanto (me |nos |se )?(cuesta|cuestan)|cuanto gastamos en|cuanto gasto en|cuanto se (me |nos )?va en|how much does .{1,30} cost|how much do (we|i) spend on)/.test(folded)
-    && /(al mes|por mes|mensual|per month|monthly|a month)/.test(folded);
+  const cuestaVoice = /(cuanto (me |nos |se )?(cuesta|cuestan)|cuanto gastamos en|cuanto gasto en|cuanto se (me |nos )?va en|how much does .{1,30} cost|how much do (we|i) spend on|how much goes (on|to))/.test(folded)
+    && /(al mes|por mes|mensual|per month|monthly|a month|each month|every month)/.test(folded);
   if (cuestaVoice) {
     const filter = filterOf(c, folded) ?? synonymFilter();
     if (!filter) {
@@ -16866,6 +16886,35 @@ function costoVidaAnswer(c: Ctx, folded: string): BankResult | null {
       return { kind: "answer", family: "promedio", verdict: L(c.lang, `${name} está en tu estructura, pero no trae gasto anotado en los meses que miro: su costo medido es $0.00 al mes.`, `${name} is in your structure, but it carries no recorded spending in the months I can see: its measured cost is $0.00 a month.`), pieces: [], note: null, source: ["libros.lineas"], lines: 0 };
     }
     const thisMonth = (c.state.months[c.key]?.lines ?? []).filter((l) => l.active && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && filter(l)).reduce((a, l) => a + view(c, l), 0);
+    /* OLA 698 (examen sellado, cifras de promedio): la media
+     * de un ciudadano que aparece en MENOS meses que el
+     * libro no se reparte entre los meses en que no estuvo:
+     * la farmacia de un solo mes ($50.00 en agosto) salía a
+     * $16.67 «al mes» dividiendo entre los tres meses del
+     * libro, una media de varios presentada donde solo hay
+     * un mes medido. La media se mide sobre los meses CON
+     * líneas del ciudadano, y el veredicto lo dice. Cuando
+     * aparece en todos los meses anotados, la cuenta es la
+     * de siempre. */
+    const pool698 = allLines(c).filter((l) => isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && filter(l));
+    const pres698 = new Set(pool698.map((l) => l.monthKey)).size;
+    /* La suscripción queda fuera de la vara de presencia:
+     * es un cargo parado sobre el calendario — su media se
+     * mide contra los meses del libro (el banco de
+     * identidad lo asentó: su Internet, $100 en 2 meses de
+     * serie dentro de un libro de 3, promedia $33.33). La
+     * presencia manda sobre el gasto suelto, que solo
+     * «está» en los meses en que aparece. */
+    if (pres698 >= 1 && pres698 < m.months && !pool698.some((l) => l.kind === "subscription")) {
+      const avgP698 = Math.round(pool698.reduce((a, l) => a + view(c, l), 0) / pres698);
+      return {
+        kind: "answer", family: "promedio",
+        verdict: L(c.lang, `${name} te cuesta ${c.money(avgP698)} al mes en promedio — medido sobre ${pres698} mes${pres698 === 1 ? "" : "es"} con líneas suyas, no sobre los ${m.months} meses del libro. Este mes van ${c.money(thisMonth)}.`, `${name} costs you ${c.money(avgP698)} a month on average — measured over ${pres698} month${pres698 === 1 ? "" : "s"} with lines of its own, not over the book's ${m.months} months. This month it's at ${c.money(thisMonth)}.`),
+        pieces: [{ label: L(c.lang, `${name}, al mes`, `${name}, a month`), minor: avgP698 }, { label: L(c.lang, "Este mes", "This month"), minor: thisMonth }],
+        note: null, source: ["historial.stream"], lines: m.lines,
+        actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
+      };
+    }
     return {
       kind: "answer", family: "promedio",
       verdict: L(c.lang, `${name} te cuesta ${c.money(m.avg)} al mes en promedio — medido sobre ${m.months} mes${m.months === 1 ? "" : "es"} anotados, no solo este. Este mes van ${c.money(thisMonth)}.`, `${name} costs you ${c.money(m.avg)} a month on average — measured over ${m.months} recorded month${m.months === 1 ? "" : "s"}, not just this one. This month it's at ${c.money(thisMonth)}.`),
@@ -16977,6 +17026,39 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
      * con sus dos cifras, y no se toca. */
     if (/(gastare|gastara|gastaria|voy a gastar|se va a gastar|will i spend|going to spend)/.test(folded)
       || (/(mes pasado|mes anterior|last month|previous month)/.test(folded) && /(mejor|peor|better|worse)/.test(folded))) return null;
+    /* OLA 698 (examen sellado, cifras de promedio): el ritmo
+     * diario con MES NOMBRADO distinto del en curso se medía
+     * SIEMPRE sobre el mes en curso: «¿y en septiembre cuánto
+     * gastaba por día?» recibía el ritmo de octubre ($32.27)
+     * con la etiqueta de la pregunta, y los $26.67 de
+     * septiembre ($800.00 entre sus 30 días) no se decían.
+     * Con mes nombrado y gasto en él, el ritmo es el de ESE
+     * mes: su gasto entero entre los días de su mes. El mes
+     * nombrado sin gasto cede el asiento: su silencio honesto
+     * lo da la falta de dato, no esta media disfrazada. */
+    const pDay698 = periodOf(c, folded);
+    if (pDay698 && pDay698.kind === "month" && pDay698.key !== c.key
+      /* La forma de magnitud contra el mes pasado («¿voy
+       * gastando más que el mes pasado a este ritmo?») NO
+       * pide el ritmo de ese mes: pide el de ESTE con su
+       * comparación — la fijó el banco (PM-14/PR-27) y su
+       * asiento sigue abajo. */
+      && !((/(mas que|more than)/.test(folded) && /(ritmo|pace)/.test(folded)))) {
+      const fn698 = filterOf(c, folded);
+      const pool698 = (c.state.months[pDay698.key]?.lines ?? []).filter((l) => l.active && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && (!fn698 || fn698(l)));
+      const tot698 = pool698.reduce((a, l) => a + view(c, l), 0);
+      if (tot698 <= 0) return null;
+      const dim698 = new Date(Number(pDay698.key.slice(0, 4)), Number(pDay698.key.slice(5, 7)), 0).getDate();
+      const per698 = Math.round(tot698 / dim698);
+      const lab698 = fn698 ? (filterMetaOf(fn698)?.label ?? null) : null;
+      return {
+        kind: "answer", family: "promedio",
+        verdict: L(c.lang, `En ${pDay698.label} gastabas ${c.money(per698)} al día${lab698 ? ` en ${lab698}` : ""}: ${c.money(tot698)} de gasto en ${dim698} días.`, `In ${pDay698.label} you were spending ${c.money(per698)} a day${lab698 ? ` on ${lab698}` : ""}: ${c.money(tot698)} of spending over ${dim698} days.`),
+        pieces: [{ label: L(c.lang, "Gasto del mes", "The month's spend"), minor: tot698 }, { label: L(c.lang, "Por día", "Per day"), minor: per698 }],
+        note: null, source: ["libros.lineas", "estudio.flujo"], lines: pool698.length,
+        actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
+      };
+    }
     /* POD 3 · OLEADA DE ALCANCE (2026-11-29): el ritmo con ciudadano
      * («¿cuánto gasto en comida por día?») se medía sobre el gasto
      * ENTERO y la cifra salía con el alcance cambiado. Con filtro
@@ -17041,6 +17123,22 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
           kind: "answer", family: "promedio",
           verdict: L(c.lang, `En ${labelA} no tienes líneas anotadas: no hay promedio que medir — no es que sea cero, es que el libro no guarda nada de eso.`, `You have no recorded lines in ${labelA}: there's no average to measure — it's not that it's zero, it's that the book holds none of it.`),
           pieces: [], note: null, source: ["historial.stream", "estudio.flujo"], lines: 0,
+          actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
+        };
+      }
+      /* OLA 698: la misma vara de presencia que la puerta
+       * del costo — la media de un ciudadano se mide sobre
+       * sus meses con líneas, no sobre los meses del libro
+       * en que no estuvo. */
+      const poolA698 = allLines(c).filter((l) => isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && fnA(l));
+      const presA698 = new Set(poolA698.map((l) => l.monthKey)).size;
+      if (presA698 >= 1 && presA698 < mA.months && !poolA698.some((l) => l.kind === "subscription")) {
+        const avgA698 = Math.round(poolA698.reduce((a, l) => a + view(c, l), 0) / presA698);
+        return {
+          kind: "answer", family: "promedio",
+          verdict: L(c.lang, `En ${labelA} gastas en promedio ${c.money(avgA698)} al mes, medido sobre ${presA698} mes${presA698 === 1 ? "" : "es"} con líneas suyas, no sobre los ${mA.months} del libro.`, `On ${labelA} you spend ${c.money(avgA698)} a month on average, measured over ${presA698} month${presA698 === 1 ? "" : "s"} with lines of its own, not over the book's ${mA.months} months.`),
+          pieces: [{ label: labelA, minor: avgA698 }],
+          note: null, source: ["historial.stream", "estudio.flujo"], lines: mA.lines,
           actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
         };
       }
