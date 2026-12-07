@@ -4632,7 +4632,13 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
   // mundo pregunta «¿cuánto gasto en suscripciones?» y el escaneo de
   // nombres no la encontraba: la respuesta salía con el gasto entero,
   // disfrazado de filtro (batería del mundo).
-  if (/suscrip/.test(folded)) return { fn: (l) => l.kind === "subscription", desc: null };
+  /* OLA 690 (examen sellado, cifras de series, vecina
+   * historia): la clase también se llama «subscriptions» —
+   * "how much did I spend on subscriptions this month" no
+   * resolvía la clase y la historia rehusaba el mes entero
+   * como si «subscriptions» fuera un nombre ausente, donde
+   * su gemela española servía los $70.00 del mes. */
+  if (/suscrip|subscription/.test(folded)) return { fn: (l) => l.kind === "subscription", desc: null };
   /* OLA 680 (examen sellado, cifras de frecuencia): «grocery
    * shopping» NO es la clase compras — es el viaje al súper,
    * y esta puerta ancha se lo tragaba entero: «when was the
@@ -4806,6 +4812,27 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
   if (c.lang === "en") {
     for (const l of allLines(c)) {
       if (l.concept && foldQ(l.concept).trim() === "cine") { consider("movies", { fn: (x) => x.concept === l.concept, desc: null }); consider("movie", { fn: (x) => x.concept === l.concept, desc: null }); break; }
+    }
+  }
+  /* OLA 690 (examen sellado, cifras de series): «gym» ES el
+   * rótulo de la calle del concepto «Gimnasio» en las DOS
+   * lenguas («el gym subio», "did the gym go up?") y
+   * «magazine» el de «Revista» en inglés — sin ellos, la
+   * subida nombrada no resolvía su serie y la rama global
+   * servía la subida de la Música por el gimnasio y por la
+   * revista. Entran como candidatos del concepto VIVO, sin
+   * puerta de lengua: la calle dice «gym» en español también.
+   * Con marca de TERCERO no entran: «¿cada cuánto va mi
+   * esposa al gym?» pregunta el hábito de otra persona, que
+   * el libro no guarda, y el rótulo la vestía con MI serie
+   * (el examen quemado lo cazó en frecuencia: un bien
+   * asentado caía). */
+  if (!/\b(mi|my) (esposa|esposo|novia|novio|hermano|hermana|mama|papa|madre|padre|wife|husband|girlfriend|boyfriend|brother|sister|mother|father|mom|dad)\b/.test(folded)) {
+    for (const l of allLines(c)) {
+      if (l.concept && foldQ(l.concept).trim() === "gimnasio") { consider("gym", { fn: (x) => x.concept === l.concept, desc: null }); break; }
+    }
+    for (const l of allLines(c)) {
+      if (l.concept && foldQ(l.concept).trim() === "revista") { consider("magazine", { fn: (x) => x.concept === l.concept, desc: null }); break; }
     }
   }
   /* OLA 680: «salary» ES el rótulo de la calle del concepto
@@ -17235,11 +17262,25 @@ function seriesAnswer(c: Ctx, folded: string): BankResult | null {
    * subida no es la subida — «¿por qué subió la música?» /
    * "why did the music go up?" preguntan la causa, que el
    * libro no guarda; la familia cede (porque decide). */
-  if (/^(por que|porque)\b/.test(folded) || /^why (did|has|is|does)\b/.test(folded)) return null;
+  /* OLA 690: la cesión oye también la apertura con «¿» —
+   * el texto doblado conserva el signo, y con la puerta de
+   * la subida ensanchada en esta misma ola, «¿por qué subió
+   * la música?» entraba a la rama y contestaba el hecho en
+   * vez de ceder la causa (SR-33 lo cazó). */
+  if (/^¿?(por que|porque)\b/.test(folded) || /^¿?why (did|has|is|does)\b/.test(folded)) return null;
   const series = seriesOf(c);
   // LA SUBIDA, medida contra la propia serie.
+  /* OLA 690 (examen sellado, cifras de series): la subida
+   * española DESNUDA con su serie nombrada — «el gym subio»,
+   * «y la revista? subio?» — callaba entera: la puerta pedía
+   * la palabra de contexto (suscripción, precio, cuota) y la
+   * forma de la calle no la trae. Con un filtro que resuelve
+   * en el libro, la puerta abre y el chequeo de la serie
+   * nombrada decide: si lo nombrado no es serie, la rama
+   * cede como siempre (la gasolina y la renta del banco
+   * quedan intactas). */
   if (/(ha subido|subieron|han subido|price (increase|went up|raise)|prices went up|went up|go up|gone up|going up)/.test(folded)
-    || (/(subio|aumento|encareci)/.test(folded) && /(suscripcion|precio|cuota)/.test(folded))) {
+    || (/(subio|aumento|encareci)/.test(folded) && (/(suscripcion|precio|cuota)/.test(folded) || !!filterOf(c, folded)))) {
     /* REGLA DE 50 DE SERIES (2026-12-03): la serie NOMBRADA
      * manda. «¿Me subió el precio del video?» recibía la
      * subida de la Música, y «¿me subió el precio de la

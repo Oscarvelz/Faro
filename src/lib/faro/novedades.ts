@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.690", date: "2026-12-07", level: "menor",
+    title: { es: "La subida se pregunta desnuda, con su nombre de la calle", en: "A rise can be asked bare, by its street name" },
+    points: {
+      es: ["«El gym subio?» y «y la revista? subio?» ya contestan de su propia serie: «gym» nombra a tu gimnasio y «magazine» a tu revista, sin pedir la palabra «suscripción» ni «precio».",
+        "Y la clase inglesa cuenta entera: «how much did I spend on subscriptions this month?» trae el total de la clase, como su gemela en español."],
+      en: ["“Did the gym go up?” and “and the magazine? did it go up?” now answer from their own series: “gym” names your gym and “magazine” your magazine series, without asking for the word “subscription” or “price”.",
+        "And the English class counts whole: “how much did I spend on subscriptions this month?” brings the class total, like its Spanish twin."],
+    },
+  },
+  {
     version: "1.3.689", date: "2026-12-07", level: "menor",
     title: { es: "La deuda nombrada se nombra con su saldo", en: "A named debt is named with its balance" },
     points: {

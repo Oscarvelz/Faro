@@ -1,1 +1,85 @@
-[{"en":"Did Netflix go up on me?","es":"¿Me subió Netflix?","esperada":{"familia":"series","sustancia":"OLA 653: la doctrina de SR-24 (el nombre que no es serie cede) no alcanzaba la forma inglesa con «did», que no resolvía filtro y recibía la subida global de la Música. La palabra tras el «did» se juzga contra las series del libro.","tipo":"abstencion"},"familia":"series","id":"SRF-01","razon":"falta-dato","tipo":"abstencion"},{"en":"did that one go up?","es":"¿esa subió?","esperada":{"familia":"series","sustancia":"OLA 653: el deíctico desnudo en inglés recibía la subida de la Música como si «that one» la nombrara: sin antecedente no hay serie que medir.","tipo":"abstencion"},"familia":"series","id":"SRF-02","razon":"aclaracion","tipo":"abstencion"},{"en":"Did any of my subscriptions go up?","es":"¿Me subió alguna suscripción?","esperada":{"familia":"series","sustancia":"Control de SR-01: la subida global sin nombre se sigue sirviendo.","tipo":"responde"},"familia":"series","id":"SRF-03","tipo":"responde"}]
+[
+ {
+  "en": "Did Netflix go up on me?",
+  "es": "¿Me subió Netflix?",
+  "esperada": {
+   "familia": "series",
+   "sustancia": "OLA 653: la doctrina de SR-24 (el nombre que no es serie cede) no alcanzaba la forma inglesa con «did», que no resolvía filtro y recibía la subida global de la Música. La palabra tras el «did» se juzga contra las series del libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "series",
+  "id": "SRF-01",
+  "razon": "falta-dato",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "did that one go up?",
+  "es": "¿esa subió?",
+  "esperada": {
+   "familia": "series",
+   "sustancia": "OLA 653: el deíctico desnudo en inglés recibía la subida de la Música como si «that one» la nombrara: sin antecedente no hay serie que medir.",
+   "tipo": "abstencion"
+  },
+  "familia": "series",
+  "id": "SRF-02",
+  "razon": "aclaracion",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "Did any of my subscriptions go up?",
+  "es": "¿Me subió alguna suscripción?",
+  "esperada": {
+   "familia": "series",
+   "sustancia": "Control de SR-01: la subida global sin nombre se sigue sirviendo.",
+   "tipo": "responde"
+  },
+  "familia": "series",
+  "id": "SRF-03",
+  "tipo": "responde"
+ },
+ {
+  "clase": "construccion",
+  "id": "SRF-04",
+  "familia": "series",
+  "es": "el gym subio?",
+  "en": "did the gym go up?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "series",
+   "cifras": [
+    "$30.00"
+   ],
+   "sustancia": "OLA 690: «gym» nombra al Gimnasio en las dos lenguas y la subida española desnuda abre con su serie resuelta: no subió, su cobro es $30.00."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "SRF-05",
+  "familia": "series",
+  "es": "y la revista? subio?",
+  "en": "and the magazine? did it go up?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "series",
+   "cifras": [
+    "$8.00"
+   ],
+   "sustancia": "OLA 690: «magazine» nombra a la Revista; con un solo cobro no hay subida que medir y la serie se nombra en su monto, $8.00."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "SRF-06",
+  "familia": "series",
+  "es": "cuanto gaste en suscripciones este mes",
+  "en": "how much did I spend on subscriptions this month",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "historia",
+   "cifras": [
+    "$70.00"
+   ],
+   "sustancia": "OLA 690, control vecina: la clase inglesa «subscriptions» resuelve como su gemela «suscripciones» y la historia del mes sirve los $70.00 de la clase."
+  }
+ }
+]
