@@ -5785,3 +5785,14 @@ Dos órdenes de Oscar desde su teléfono: «Cuando deslizo para ocultar la venta
 - LA PRUEBA DE BANCO (banco682, teléfono): a mitad de jalón la hoja entera va desplazada con su marco y la envoltura interior no lleva transform propio; pasado el umbral la ventana cierra y en jalón corto regresa a su sitio. En la mano abierta del Catálogo, los seis botones llevan nombre y nombre anunciado idénticos; al tocar Reemplazar, la burbuja se presenta con opacidad plena y a los 2,5 s ya se fue.
 - El Manual cuenta las dos cosas en sus temas («ventana-avisos» y «estructura»). Novedades: la nota nace GRANDE.
 - Redes: regresión 2.334·0·0 (69 bancos), formas 346·0·0 (50 bancos), quemado 439·379·112 idéntico al de la 681 familia por familia (esta ola no toca el motor de respuestas), suite 4.879/4.879, tsc en su base de 3.
+
+## 1.3.683 · El bolsillo aterriza exacto (2026-12-07)
+
+Orden de Oscar desde su teléfono: al deslizar en Central para cruzar de los lentes a los bolsillos de Ahorros, el contenido cambiaba sin que él lo viera: la pantalla lo dejaba a mitad y el principio del widget quedaba escondido arriba. «El auto-scroll tiene que ser exacto.»
+
+- EL DEFECTO: los dos caminos del cambio de bolsillo hacían el scroll mínimo. El toque pedía «el borde más cercano» de la caja del bolsillo, y el anillo solo movía si la caja estaba fuera de pantalla, y apuntaba a la caja, no a la banda: lo que importa, el principio del widget, quedaba fuera de la vista.
+- LA CURA: nace el aterrizaje exacto (ringShowExact): al cambiar de bolsillo, por el anillo o por el toque, la banda de Ahorros se asienta siempre con su principio a 12 px bajo la barra superior. Tocar el bolsillo ya abierto lo cierra sin mover la pantalla.
+- LA TRAMPA QUE EL BANCO CAZÓ: la barra superior se esconde al bajar, subiendo su propio alto, y su borde momentáneo lee 0. La primera versión medía contra ese borde y la banda paraba 97 px demasiado arriba, tapada por la barra al volver. El asiento se mide ahora por el alto de la barra, que no cambia, y la misma corrección entra en el aterrizaje viejo (ringShow).
+- LA PRUEBA DE BANCO (banco683, teléfono): desde la posición de Oscar (la banda a mitad, su principio escondido), el toque a Retiro y el paso del anillo a Emergencia aterrizan los dos con el hueco exacto de 12,1 px bajo la barra, con la cabeza de la banda y su caja abiertas a la vista; el cierre del bolsillo no mueve la pantalla ni un píxel.
+- El Manual lo cuenta en el tema «Central». Novedades: la nota nace GRANDE.
+- Redes: regresión 2.334·0·0 (69 bancos), formas 346·0·0 (50 bancos), quemado 439·379·112 idéntico al de la 682 familia por familia (esta ola no toca el motor de respuestas), suite 4.879/4.879, tsc en su base de 3.
