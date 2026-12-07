@@ -316,10 +316,14 @@ describe("tres modos, etapa 5 — el metadato del Manual (T-2)", () => {
     // «registro-persona» leído Esencial (account.name, como los dos
     // nombres): esencial +1 y el total +1, y por alcance ritmo +1
     // — acumulados 140 · 253 · 384.
-    assert.equal(count("esencial"), 140);
-    assert.equal(count("ritmo"), 253);
-    assert.equal(count("completo"), 384);
-    assert.equal(MANUAL_TOPICS.length, 384);
+    // ENMIENDA VENTANA DE AVISOS (1.3.667): nace «ventana-avisos»
+    // leído Esencial (el capítulo Central, sin función propia):
+    // esencial +1 y el total +1, y por alcance ritmo +1
+    // — acumulados 141 · 254 · 385.
+    assert.equal(count("esencial"), 141);
+    assert.equal(count("ritmo"), 254);
+    assert.equal(count("completo"), 385);
+    assert.equal(MANUAL_TOPICS.length, 385);
   });
 
   it("las excepciones de §6.2 llevan su valor exacto", () => {

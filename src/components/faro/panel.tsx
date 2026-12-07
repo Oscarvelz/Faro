@@ -171,23 +171,156 @@ export function FaroPanel() {
    * medía 109px y el CSS trae ese 91px de nacimiento, pero en el
    * aparato la altura del encabezado varía con el área segura:
    * el asiento se MIDE del divisor vivo (el borde inferior de
-   * .top-chrome menos la mitad del punto, 18px) y se remide al
-   * girar y cada segundo, como el reloj de las flechas de Ajustes.
-   * Sin chrome a la vista, manda el número del CSS. */
+   * .top-chrome menos la mitad del punto, 18px).
+   * OLA 667 (orden de Oscar, 2026-12-06, con capturas: la perilla
+   * «no sabe cómo comportarse y termina moviéndose erráticamente»):
+   * la medición corría una vez por segundo mientras el chrome se
+   * desliza cuadro a cuadro con su propio lazo — la perilla quedaba
+   * atrás y luego brincaba a la nueva posición, y cuando el chrome
+   * se escondía entero la guardia bottom > 0 la dejaba varada a
+   * mitad de pantalla. La cura: el asiento sigue al divisor vivo
+   * paso a paso y se escribe solo cuando el número entero cambia;
+   * la perilla sube con la divisora al bajar y baja con ella al
+   * subir, sin saltos, y se va con ella cuando el chrome se
+   * esconde. Sin chrome a la vista, manda el número del CSS.
+   * La primera versión de esta cura medía en un lazo de cuadros
+   * propio y el banco la cazó un cuadro atrás del deslizamiento
+   * (46px en el pico): el asiento se engancha ahora al estilo mismo
+   * del chrome con un observador — el chrome se mueve escribiendo
+   * su transform, y la perilla se remide en el mismo instante, antes
+   * de que el cuadro se pinte. El reloj de un segundo queda solo
+   * como red: reengancha el observador si el chrome se remonta y
+   * cubre lo que no pasa por su estilo. */
   const handleRef = useRef<HTMLButtonElement | null>(null);
   useEffect(() => {
+    let last = Number.NaN;
+    let observed: Element | null = null;
+    let mo: MutationObserver | null = null;
     const place = () => {
       const el = handleRef.current;
-      if (!el) return;
       const chrome = document.querySelector(".top-chrome");
-      if (!chrome) return;
-      const bottom = chrome.getBoundingClientRect().bottom;
-      if (bottom > 0) el.style.top = `${Math.round(bottom - 18)}px`;
+      if (!el || !chrome) return;
+      const top = Math.round(chrome.getBoundingClientRect().bottom - 18);
+      if (top !== last) { last = top; el.style.top = `${top}px`; }
     };
-    place();
-    const t = setInterval(place, 1000);
-    window.addEventListener("resize", place);
-    return () => { clearInterval(t); window.removeEventListener("resize", place); };
+    const watch = () => {
+      const chrome = document.querySelector(".top-chrome");
+      if (chrome !== observed) {
+        mo?.disconnect();
+        mo = null;
+        observed = chrome;
+        if (chrome && typeof MutationObserver !== "undefined") {
+          mo = new MutationObserver(place);
+          mo.observe(chrome, { attributes: true, attributeFilter: ["style"] });
+        }
+      }
+      place();
+    };
+    watch();
+    const t = setInterval(watch, 1000);
+    window.addEventListener("resize", watch);
+    return () => { clearInterval(t); window.removeEventListener("resize", watch); mo?.disconnect(); };
+  }, []);
+
+  /* LAS PUERTAS DEL GESTO (ola 667, propuesta de Oscar, 2026-12-06):
+   * la perilla deja de ser la única puerta de la ventana. Un
+   * deslizamiento que nace en el borde izquierdo de la pantalla y
+   * corre a la derecha abre la ventana desde cualquier página — el
+   * panel vive montado en la carcasa, no subordinado a Central — y
+   * un jalón a la izquierda sobre la hoja la cierra siguiendo el
+   * dedo. La ✕ y el atrás de la 662 se quedan. El gesto de abrir
+   * pide nacer en los primeros 24px y correr 56px con dominio
+   * horizontal claro, para no pelear con el desplazamiento vertical
+   * de la página ni con toques que solo rozan el borde. */
+  useEffect(() => {
+    let start: { x: number; y: number } | null = null;
+    const onStart = (e: TouchEvent) => {
+      if (renderRef.current || e.touches.length !== 1) { start = null; return; }
+      const t = e.touches[0];
+      start = t.clientX <= 24 ? { x: t.clientX, y: t.clientY } : null;
+    };
+    const onMove = (e: TouchEvent) => {
+      if (!start) return;
+      const t = e.touches[0];
+      const dx = t.clientX - start.x;
+      const dy = t.clientY - start.y;
+      if (dx >= 56 && dx > Math.abs(dy) * 1.6) { start = null; openPanel(); }
+      else if (Math.abs(dy) > 24 || dx < -8) start = null;
+    };
+    const onEnd = () => { start = null; };
+    window.addEventListener("touchstart", onStart, { passive: true });
+    window.addEventListener("touchmove", onMove, { passive: true });
+    window.addEventListener("touchend", onEnd);
+    window.addEventListener("touchcancel", onEnd);
+    return () => {
+      window.removeEventListener("touchstart", onStart);
+      window.removeEventListener("touchmove", onMove);
+      window.removeEventListener("touchend", onEnd);
+      window.removeEventListener("touchcancel", onEnd);
+    };
+  }, [openPanel ]);
+
+  /* El jalón de cierre corre sobre la envoltura interior de la hoja
+   * (.panel-sheet-in), nunca sobre la hoja misma: la hoja guarda sus
+   * animaciones de entrada y salida intactas, y la envoltura, que no
+   * tiene ninguna, recibe el transform del dedo. Si el jalón pasa de
+   * 72px, la envoltura termina de salir con su transición y el cierre
+   * de la casa desmonta a su tiempo; si no llega, regresa a su sitio.
+   * La ventana de confirmación del descarte queda fuera del gesto:
+   * su toque es el suyo. */
+  const sheetInRef = useRef<HTMLDivElement | null>(null);
+  const sheetDrag = useRef<{ x: number; y: number; dx: number; live: boolean } | null>(null);
+  const onSheetTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length !== 1) { sheetDrag.current = null; return; }
+    if ((e.target as HTMLElement).closest(".panel-confirm-scrim")) { sheetDrag.current = null; return; }
+    const t = e.touches[0];
+    sheetDrag.current = { x: t.clientX, y: t.clientY, dx: 0, live: false };
+  };
+  const onSheetTouchMove = (e: React.TouchEvent) => {
+    const d = sheetDrag.current;
+    const el = sheetInRef.current;
+    if (!d || !el) return;
+    const t = e.touches[0];
+    const dx = t.clientX - d.x;
+    const dy = t.clientY - d.y;
+    if (!d.live) {
+      if (dx < -10 && Math.abs(dx) > Math.abs(dy)) { d.live = true; el.style.transition = "none"; }
+      else if (Math.abs(dy) > 10 || dx > 10) { sheetDrag.current = null; return; }
+      else return;
+    }
+    d.dx = Math.max(-el.offsetWidth, Math.min(0, dx));
+    el.style.transform = `translateX(${d.dx}px)`;
+  };
+  const onSheetTouchEnd = () => {
+    const d = sheetDrag.current;
+    const el = sheetInRef.current;
+    sheetDrag.current = null;
+    if (!d || !el || !d.live) return;
+    if (d.dx <= -72) {
+      el.style.transition = "transform .22s cubic-bezier(.55, 0, .55, 1)";
+      el.style.transform = "translateX(-104%)";
+      closePanelRef.current();
+    } else {
+      el.style.transition = "transform .25s ease";
+      el.style.transform = "";
+      window.setTimeout(() => { if (sheetInRef.current) sheetInRef.current.style.transition = ""; }, 280);
+    }
+  };
+
+  /* LA TARJETA DEL FIJAR (ola 667, orden de Oscar, 2026-12-06): al
+   * fijar un aviso, una tarjeta centrada dice a dónde fue — queda
+   * arriba de todo en Central — y se queda unos 3-4 segundos antes
+   * de irse sola. Tarjeta de la casa, no cintillo: su icono en el
+   * cuadro de tinte, junto al título, y cada dato una sola vez. */
+  const [pinCard, setPinCard] = useState<null | "in" | "out">(null);
+  const pinTimer = useRef(0);
+  const showPinCard = useCallback(() => {
+    window.clearTimeout(pinTimer.current);
+    setPinCard("in");
+    pinTimer.current = window.setTimeout(() => {
+      setPinCard("out");
+      pinTimer.current = window.setTimeout(() => setPinCard(null), 320);
+    }, 3400);
   }, []);
 
   // El aviso mío a su momento: con el permiso dado, suena como
@@ -229,7 +362,9 @@ export function FaroPanel() {
       </button>
       {render ? (
         <div className={`panel-veil${closing ? " is-closing" : ""}`} role="presentation" onClick={closePanel}>
-          <aside className="panel-sheet" role="dialog" aria-modal="true" aria-label={L(lang, "Panel de avisos", "Notices panel")} onClick={(e) => e.stopPropagation()}>
+          <aside className="panel-sheet" role="dialog" aria-modal="true" aria-label={L(lang, "Panel de avisos", "Notices panel")} onClick={(e) => e.stopPropagation()}
+            onTouchStart={onSheetTouchStart} onTouchMove={onSheetTouchMove} onTouchEnd={onSheetTouchEnd} onTouchCancel={onSheetTouchEnd}>
+           <div className="panel-sheet-in" ref={sheetInRef}>
             <div className="panel-head">
               <h2 className="serif">{L(lang, "Avisos", "Notices")}</h2>
               {visible.length ? <span className="panel-count-chip num">{visible.length}</span> : null}
@@ -253,7 +388,7 @@ export function FaroPanel() {
                 <>
                   <p className="panel-swipe-hint">{L(lang, "Desliza un aviso a la derecha para descartarlo.", "Swipe a notice right to dismiss it.")}</p>
                   {visible.map((a) => (
-                    <AvisoRow key={a.id} a={a} lang={lang} pinned={pins.includes(a.id)} onChange={refresh} onSwipe={() => setConfirmAviso(a)} />
+                    <AvisoRow key={a.id} a={a} lang={lang} pinned={pins.includes(a.id)} onChange={refresh} onSwipe={() => setConfirmAviso(a)} onPinned={showPinCard} />
                   ))}
                 </>
               )}
@@ -307,14 +442,24 @@ export function FaroPanel() {
                 </div>
               </div>
             ) : null}
+           </div>
           </aside>
+        </div>
+      ) : null}
+      {pinCard ? (
+        <div className={`panel-pin-card${pinCard === "out" ? " is-out" : ""}`} role="status">
+          <span className="panel-pin-card-ic"><Pin aria-hidden /></span>
+          <span className="panel-pin-card-main">
+            <b>{L(lang, "Aviso fijado", "Notice pinned")}</b>
+            <span>{L(lang, "Queda arriba de todo en Central.", "It sits at the very top of Desk now.")}</span>
+          </span>
         </div>
       ) : null}
     </>
   );
 }
 
-function AvisoRow({ a, lang, pinned, onChange, onSwipe }: { a: Aviso; lang: string; pinned: boolean; onChange: () => void; onSwipe: () => void }) {
+function AvisoRow({ a, lang, pinned, onChange, onSwipe, onPinned }: { a: Aviso; lang: string; pinned: boolean; onChange: () => void; onSwipe: () => void; onPinned: () => void }) {
   const [full, setFull] = useState(false);
   // EL DESCARTE ES UN GESTO (fallo de Oscar, 2026-12-06): se desliza
   // la fila a la derecha y la ventana de confirmación pregunta antes
@@ -362,7 +507,7 @@ function AvisoRow({ a, lang, pinned, onChange, onSwipe }: { a: Aviso; lang: stri
         <PinOff aria-hidden />
       </button>
     ) : (
-      <button type="button" className="panel-act is-icon" aria-label={L(lang, "Fijar en Central", "Pin on Desk")} onClick={() => { if (pinAviso(a.id)) onChange(); else setFull(true); }}>
+      <button type="button" className="panel-act is-icon" aria-label={L(lang, "Fijar en Central", "Pin on Desk")} onClick={() => { if (pinAviso(a.id)) { onChange(); onPinned(); } else setFull(true); }}>
         <Pin aria-hidden />
       </button>
     )

@@ -50,6 +50,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.667",
+    date: "2026-12-06",
+    level: "grande",
+    topic: "ventana-avisos",
+    title: {
+      es: "La ventana de avisos se abre con un gesto",
+      en: "The notices window opens with a gesture",
+    },
+    points: {
+      es: [
+        "La perilla de avisos ya no brinca: sigue la línea divisora del encabezado todo el tiempo, sube cuando bajas y baja cuando subes.",
+        "Desliza el dedo desde el borde izquierdo de la pantalla para abrir los avisos en cualquier página, y jala la ventana hacia la izquierda para cerrarla. La ✕ y el botón de atrás siguen cerrándola.",
+        "Al fijar un aviso, una tarjeta en el centro te dice que quedó arriba de todo en Central, y el pin de fijar es un paso más chico.",
+      ],
+      en: [
+        "The notices knob no longer jumps: it follows the header's divider line the whole time, rising as you scroll down and coming back as you scroll up.",
+        "Swipe from the left edge of the screen to open the notices on any page, and pull the window leftward to close it. The ✕ and the back button still close it too.",
+        "When you pin a notice, a card in the center tells you it now sits at the very top of Desk, and the pin button is one step smaller.",
+      ],
+    },
+  },
+  {
     version: "1.3.666",
     date: "2026-12-06",
     level: "menor",

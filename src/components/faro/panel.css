@@ -93,6 +93,56 @@
 .panel-veil.is-closing .panel-sheet { animation: panel-sheet-out .27s cubic-bezier(.55, 0, .55, 1) both; }
 @keyframes panel-sheet-in { from { transform: translateX(-104%); } }
 @keyframes panel-sheet-out { to { transform: translateX(-104%); } }
+/* LA ENVOLTURA DEL JALÓN (ola 667): el contenido entero de la hoja
+   vive en esta envoltura para que el jalón a la izquierda la mueva
+   con el dedo sin tocar las animaciones de la hoja. Es la columna
+   que la hoja era: mismo orden, mismo hueco entre piezas. */
+.panel-sheet-in {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+}
+/* LA TARJETA DEL FIJAR (ola 667, orden de Oscar): tarjeta centrada
+   de la casa — superficie entera, su icono en el cuadro de tinte
+   junto al título, cada dato una sola vez — que dice a dónde fue el
+   aviso fijado y se va sola a los 3-4 segundos. Nunca un cintillo. */
+.panel-pin-card {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  max-width: min(320px, 86vw);
+  padding: .85rem 1rem;
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, var(--border, #e7e5e4));
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / .3);
+  animation: panel-pin-in .28s cubic-bezier(.22, 1, .36, 1) both;
+}
+.panel-pin-card.is-out { animation: panel-pin-out .3s ease both; }
+@keyframes panel-pin-in { from { opacity: 0; transform: translate(-50%, -46%) scale(.96); } }
+@keyframes panel-pin-out { to { opacity: 0; transform: translate(-50%, -46%) scale(.96); } }
+.panel-pin-card-ic {
+  width: 34px; height: 34px; flex: none;
+  border-radius: 11px;
+  display: grid; place-items: center;
+  color: var(--accent, #b45309);
+  background: color-mix(in oklab, var(--accent, #b45309) 13%, transparent);
+  border: 1px solid color-mix(in oklab, var(--accent, #b45309) 30%, transparent);
+}
+.panel-pin-card-ic svg { width: 17px; height: 17px; }
+.panel-pin-card-main { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+.panel-pin-card-main b { font-family: var(--font-serif); font-weight: 560; font-size: 1.02rem; }
+.panel-pin-card-main span { color: var(--muted, #57534e); font-size: .88rem; }
+@media (prefers-reduced-motion: reduce) {
+  .panel-pin-card, .panel-pin-card.is-out { animation: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .panel-veil, .panel-veil.is-closing, .panel-sheet, .panel-veil.is-closing .panel-sheet { animation: none; }
 }
@@ -101,6 +151,9 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* Ola 667: la lista cede los gestos horizontales a la hoja (el
+     jalón de cierre) y se queda solo con el desplazamiento vertical. */
+  touch-action: pan-y;
   display: flex;
   flex-direction: column;
   gap: .7rem;
@@ -123,8 +176,10 @@
 }
 .panel-footzone .panel-foot { border-top: 0; padding-top: .05rem; }
 .panel-swipe-hint { margin: 0; color: var(--muted, #57534e); font-size: .78rem; }
-.panel-act.is-icon { padding: .42rem .5rem; }
-.panel-act.is-icon svg { width: 16px; height: 16px; }
+/* Ola 667 (orden de Oscar): el pin baja un paso — estaba
+   desproporcionado al lado de su fila; un paso, no dos. */
+.panel-act.is-icon { padding: .32rem .4rem; }
+.panel-act.is-icon svg { width: 14px; height: 14px; }
 .panel-row { touch-action: pan-y; }
 .panel-row.is-swiping { box-shadow: 0 6px 18px rgb(0 0 0 / .25); }
 .panel-confirm-scrim {
