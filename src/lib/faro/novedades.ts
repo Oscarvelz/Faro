@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.673",
+    date: "2026-12-07",
+    level: "menor",
+    title: {
+      es: "La calculadora oye las cuentas pegadas",
+      en: "The calculator hears glued arithmetic",
+    },
+    points: {
+      es: [
+        "El Asesor ya entiende «8x2» sin espacios, también a medias («8x 2», «8 x2») y en cadena («8x2x3»).",
+      ],
+      en: [
+        "The Advisor now understands «8x2» with no spaces, half-glued too («8x 2», «8 x2»), and chained («8x2x3»).",
+      ],
+    },
+  },
+  {
     version: "1.3.672",
     date: "2026-12-06",
     level: "grande",

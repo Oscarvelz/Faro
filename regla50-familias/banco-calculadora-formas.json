@@ -116,5 +116,138 @@
   },
   "familia": "calculadora",
   "id": "CAF-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "Tell me how much is 8x2",
+  "es": "Dime cuanto es 8x2",
+  "esperada": {
+   "cifras": [
+    "16"
+   ],
+   "familia": "calculadora",
+   "sustancia": "OLA 670 · LA X PEGADA ENTERA (teléfono de Oscar, 2026-12-06): «8x2» nacía como una sola palabra alfanumérica y el operador x jamás aparecía; el tokenizador del bloque T15 ahora parte el token en número, x, número.",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CAF-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "how much is 8x 2",
+  "es": "cuanto es 8x 2",
+  "esperada": {
+   "cifras": [
+    "16"
+   ],
+   "familia": "calculadora",
+   "sustancia": "OLA 670 · LA X PEGADA A LA IZQUIERDA: el token «8x» se parte en número y x.",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CAF-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "how much is 8 x2",
+  "es": "cuanto es 8 x2",
+  "esperada": {
+   "cifras": [
+    "16"
+   ],
+   "familia": "calculadora",
+   "sustancia": "OLA 670 · LA X PEGADA A LA DERECHA: el token «x2» se parte en x y número.",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CAF-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "8x2",
+  "es": "8x2",
+  "esperada": {
+   "cifras": [
+    "16"
+   ],
+   "familia": "calculadora",
+   "sustancia": "OLA 670 · LA CUENTA DESNUDA PEGADA: sin marco, la puerta de la cascada no oía la firma dígito-x-dígito (su clase de signos no trae la letra x); la firma pegada entra y la cerca del bloque juzga la pregunta entera.",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CAF-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "what is 15x3",
+  "es": "cuanto es 15x3",
+  "esperada": {
+   "cifras": [
+    "45"
+   ],
+   "familia": "calculadora",
+   "sustancia": "OLA 670 · la misma pegada con dos dígitos por lado.",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CAF-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "how much is 8x2x3",
+  "es": "cuanto es 8x2x3",
+  "esperada": {
+   "cifras": [
+    "48"
+   ],
+   "familia": "calculadora",
+   "sustancia": "OLA 670 · LA CADENA PEGADA: el token «8x2x3» se parte en sus cinco piezas y la cuenta camina entera.",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CAF-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "how much is 100x0.5",
+  "es": "cuanto es 100x0.5",
+  "esperada": {
+   "cifras": [
+    "50"
+   ],
+   "familia": "calculadora",
+   "sustancia": "OLA 670 · el decimal pegado a la x conserva su punto al partirse.",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CAF-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "cuanto es 50/30/20",
+  "es": "cuanto es 50/30/20",
+  "esperada": {
+   "cifras": [],
+   "familia": "regla",
+   "sustancia": "OLA 670 · CONTROL: el nombre pegado de la regla con la barra sigue siendo de la regla tras ensanchar la puerta y el tokenizador. La mitad inglesa repite la española porque la forma inglesa del nombre de la regla no es materia de esta ola.",
+   "tipo": "vecina"
+  },
+  "familia": "calculadora",
+  "id": "CAF-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "how much do I have left?",
+  "es": "¿cuánto me queda?",
+  "esperada": {
+   "cifras": [
+    "$800.00"
+   ],
+   "familia": "total",
+   "sustancia": "OLA 670 · CONTROL: la queda del libro no la roba la puerta ensanchada de la calculadora.",
+   "tipo": "vecina"
+  },
+  "familia": "calculadora",
+  "id": "CAF-17"
  }
 ]

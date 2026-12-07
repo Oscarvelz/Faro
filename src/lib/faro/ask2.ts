@@ -7522,7 +7522,29 @@ function calculadoraAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
   // misma cerca: la pregunta ENTERA es la cuenta (números
   // traídos, operadores y palabras de marco, nada más).
   {
-    const toksM = folded.match(/[a-z0-9]+(?:[.,][0-9]+)?|[+×÷*/%()-]/g) ?? [];
+    /* OLA 670 · LA X PEGADA (teléfono de Oscar, 2026-12-06: «Dime
+     * cuanto es 8x2» callaba y «8 x 2» respondía): el tokenizador
+     * traga «8x2» como UNA palabra alfanumérica y el operador «x»
+     * jamás aparece; la ×, el * y los demás signos sí nacen solos
+     * porque viven en su propia clase. La cura es del tokenizador,
+     * no de ningún brazo: un token que empieza en número y lleva la
+     * x entre números (entera, «8x2», «8x2x3», o a medias, «8x»,
+     * «x2») se parte en número, x, número antes de que cualquier
+     * puerta del bloque lo lea. La cerca del bloque no cambia: la
+     * pregunta entera sigue teniendo que ser la cuenta. */
+    const toksM = (folded.match(/[a-z0-9]+(?:[.,][0-9]+)?|[+×÷*/%()-]/g) ?? []).flatMap((tok) => {
+      if (/^\d+(?:[.,]\d+)?(x\d+(?:[.,]\d+)?)+$/.test(tok)) {
+        const parts = tok.split("x");
+        const out: string[] = [];
+        parts.forEach((p, i) => { if (i) out.push("x"); out.push(p); });
+        return out;
+      }
+      const halfL = tok.match(/^(\d+(?:[.,]\d+)?)x$/);
+      if (halfL) return [halfL[1], "x"];
+      const halfR = tok.match(/^x(\d+(?:[.,]\d+)?)$/);
+      if (halfR) return ["x", halfR[1]];
+      return [tok];
+    });
     const FRAME_M = new Set(["cuanto", "es", "son", "seria", "serian", "que", "da", "dan", "igual", "how", "much", "is", "what", "whats", "does", "equal", "dime", "calcula", "calculate", "el", "la", "de", "of", "the", "would", "be", "cual", "en", "total", "in", "me", "puedes", "calculas", "dolares", "dollars", "pesos", "cordobas", "suma", "sumame", "resuelve", "resta", "multiplica", "add", "compute", "subtract", "multiply"]);
     const fmtM = (v: number) => {
       const r = Math.round(v * 100) / 100;
@@ -23290,7 +23312,7 @@ function answerSingle(
   // mama…», «son 300, le doy 100 a…»), cuya firma no es una
   // palabra sino dos montos con su etiqueta leída. Las dos
   // entran; el juicio sigue siendo de cada familia de dentro.
-  if (/(?:^|[¿¡]\s*)(?:parte|parto|partan|parta)\b|\bsi\b|what if|if i|divid|repart|parti|parten|partes|la parte de|recibe|reciben|cada quien|a cuanto salimos|a cuanto quedamos|cuanto salimos|cuanto quedamos|cuanto pone cada|cuanto x cabeza|cuanto por cabeza|sumame|sumamelo|suma lo que|pusimos|dieron|pusieron|por ciento|porcentaje|percent|%|cuanto es|cuanto son|cuanto seria|convert|conviert|how much is|how many months|runway|what day|what date|split|need to save|cuantos dias|en cuantos|que dia|que fecha|a la semana|al mes|dejo|dejara|colchon|respaldo|cuantos meses|cuanto.*ahorrar|tardaria|juntar|a como esta|a cuanto esta|tipo de cambio|cual es la tasa|when is|when do|when does|what day|how many days|me entraron|me depositaron|eramos|la cuenta fue|cuanto.{0,12}toca|aguanto|sin ingresos|sin trabajo|pierdo mi|me despiden|how long|without income|lose my job|no me entra|no entra|me bajan|bajan el sueldo|salary (is )?(drops|drop|cut|reduced|lowered)|pay cut|doesn|come in|no vendo|vendo|how much|how many|\bplus\b|\+|\bmas\b|\btengo\b[^?]{0,50}\b(gasto|gastaria|gastara|gastare|compr|pago|pague|spend|spent)\b|\btuviera\b|\btuviese\b|\b\d+\s+(por|x|entre|menos|times|minus)\s+\d+\b|\b(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(por|entre|times|minus)\s+(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|what is|what's|what s\b|\b(half|double|triple|third|quarter|quarters)\s+of\b|divided by|square root|raiz cuadrada|cuadrado|squared|promedio de|average of|\d\s*[-×÷*/]\s*\d|hubiera|hubiese|habria|would|without|hadn|sin (el|la|los|las|mi) |sin gastar|dejar de gastar|dejando de gastar/.test(folded) || amountsIn(raw, c.display).filter((a) => a.label).length >= 2) {
+  if (/(?:^|[¿¡]\s*)(?:parte|parto|partan|parta)\b|\bsi\b|what if|if i|divid|repart|parti|parten|partes|la parte de|recibe|reciben|cada quien|a cuanto salimos|a cuanto quedamos|cuanto salimos|cuanto quedamos|cuanto pone cada|cuanto x cabeza|cuanto por cabeza|sumame|sumamelo|suma lo que|pusimos|dieron|pusieron|por ciento|porcentaje|percent|%|cuanto es|cuanto son|cuanto seria|convert|conviert|how much is|how many months|runway|what day|what date|split|need to save|cuantos dias|en cuantos|que dia|que fecha|a la semana|al mes|dejo|dejara|colchon|respaldo|cuantos meses|cuanto.*ahorrar|tardaria|juntar|a como esta|a cuanto esta|tipo de cambio|cual es la tasa|when is|when do|when does|what day|how many days|me entraron|me depositaron|eramos|la cuenta fue|cuanto.{0,12}toca|aguanto|sin ingresos|sin trabajo|pierdo mi|me despiden|how long|without income|lose my job|no me entra|no entra|me bajan|bajan el sueldo|salary (is )?(drops|drop|cut|reduced|lowered)|pay cut|doesn|come in|no vendo|vendo|how much|how many|\bplus\b|\+|\bmas\b|\btengo\b[^?]{0,50}\b(gasto|gastaria|gastara|gastare|compr|pago|pague|spend|spent)\b|\btuviera\b|\btuviese\b|\b\d+\s+(por|x|entre|menos|times|minus)\s+\d+\b|\b(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(por|entre|times|minus)\s+(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|what is|what's|what s\b|\b(half|double|triple|third|quarter|quarters)\s+of\b|divided by|square root|raiz cuadrada|cuadrado|squared|promedio de|average of|\d\s*[-×÷*/]\s*\d|\d+(?:[.,]\d+)?x\d+(?:[.,]\d+)?|hubiera|hubiese|habria|would|without|hadn|sin (el|la|los|las|mi) |sin gastar|dejar de gastar|dejando de gastar/.test(folded) || amountsIn(raw, c.display).filter((a) => a.label).length >= 2) {
     const h = hipoteticoAnswer(c, folded, rawR, pin?.accountId);
     if (h) return h;
     // OLA 43: la sensibilidad del INGRESO — el hipotético solo
