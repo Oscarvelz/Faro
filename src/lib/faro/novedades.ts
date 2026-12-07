@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.688", date: "2026-12-07", level: "menor",
+    title: { es: "Las fechas se dicen en dos formas", en: "Dates are said in two forms" },
+    points: {
+      es: ["Cada fecha que el Asesor nombra sale en palabras y en su forma corta entre paréntesis: «vence el 28 de octubre de 2026 (2026-10-28)», sin ambigüedad de año ni de orden.",
+        "La cuenta de días en inglés oye sus formas de la calle: «how many days till it's due?», «in how many days does Carlos have to pay me back?» y «what's the date 10 days from now?»."],
+      en: ["Every date the Advisor names comes in words and in its short form in parentheses: “due October 28, 2026 (2026-10-28)”, with no ambiguity of year or order.",
+        "The English day count hears its street forms: “how many days till it's due?”, “in how many days does Carlos have to pay me back?” and “what's the date 10 days from now?”."],
+    },
+  },
+  {
     version: "1.3.687", date: "2026-12-07", level: "menor",
     title: { es: "El gusto con monto se juzga con su cifra", en: "A treat with an amount is judged with its figure" },
     points: {

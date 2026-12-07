@@ -9693,11 +9693,20 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
   const wdNames = c.lang === "en" ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] : ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
   const MES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   const MES_EN = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+  /* OLA 688 (examen sellado, cifras de calendario): LA FECHA SE
+   * DICE EN SUS DOS FORMAS — la familia cuya respuesta ES una
+   * fecha la nombra en palabras y en su forma ISO entre
+   * paréntesis («el 28 de octubre de 2026 (2026-10-28)»): la
+   * medición de la clase 3 falló las cuatro como cifras reales
+   * ausentes, porque la fecha en palabras sola no fija el día
+   * sin ambigüedad de año ni de orden. F es el fmtFecha de esta
+   * familia; fuera de ella nadie cambia. */
+  const F = (iso: string) => `${fmtFecha(c, iso)} (${iso})`;
   if (/(que dia es hoy|que fecha es hoy|que dia cae hoy|what day is (it )?today|what.?s today.?s date|what date is (it )?today)/.test(folded)) {
     const wdT = new Date(`${c.today}T12:00:00`).getDay();
     return {
       kind: "answer", family: "calendario",
-      verdict: L(c.lang, `Hoy es ${wdNames[wdT]}, ${fmtFecha(c, c.today)}.`, `Today is ${wdNames[wdT]}, ${fmtFecha(c, c.today)}.`),
+      verdict: L(c.lang, `Hoy es ${wdNames[wdT]}, ${F(c.today)}.`, `Today is ${wdNames[wdT]}, ${F(c.today)}.`),
       pieces: [], note: null, source: ["cobros.cuotas"], lines: 0, fechaBase: c.today,
     };
   }
@@ -9712,7 +9721,7 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
     if (t) {
       const { verdict, iso } = fechaVerdict(c.lang, c.today, t);
       return {
-        kind: "answer", family: "calendario", verdict,
+        kind: "answer", family: "calendario", verdict: verdict.replace(/\.$/, ` (${iso}).`),
         pieces: [], note: null, source: ["cobros.cuotas"], lines: 0, fechaBase: iso,
       };
     }
@@ -9764,10 +9773,10 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
         return {
           kind: "answer", family: "calendario",
           verdict: days < 0
-            ? L(c.lang, `«${due.name}» te lo devolvía el ${fmtFecha(c, due.on)} (hace ${-days} día${days === -1 ? "" : "s"}).`, `"${due.name}" was to pay you back on ${fmtFecha(c, due.on)} (${-days} day${days === -1 ? "" : "s"} ago).`)
+            ? L(c.lang, `«${due.name}» te lo devolvía el ${F(due.on)} (hace ${-days} día${days === -1 ? "" : "s"}).`, `"${due.name}" was to pay you back on ${F(due.on)} (${-days} day${days === -1 ? "" : "s"} ago).`)
             : days === 0
-              ? L(c.lang, `«${due.name}» te lo devuelve HOY (${fmtFecha(c, due.on)}).`, `"${due.name}" pays you back TODAY (${fmtFecha(c, due.on)}).`)
-              : L(c.lang, `«${due.name}» te lo devuelve el ${fmtFecha(c, due.on)} — en ${days} día${days === 1 ? "" : "s"}.`, `"${due.name}" pays you back on ${fmtFecha(c, due.on)} — in ${days} day${days === 1 ? "" : "s"}.`),
+              ? L(c.lang, `«${due.name}» te lo devuelve HOY (${F(due.on)}).`, `"${due.name}" pays you back TODAY (${F(due.on)}).`)
+              : L(c.lang, `«${due.name}» te lo devuelve el ${F(due.on)} — en ${days} día${days === 1 ? "" : "s"}.`, `"${due.name}" pays you back on ${F(due.on)} — in ${days} day${days === 1 ? "" : "s"}.`),
           pieces: [{ label: due.name, minor: due.amt ?? 0 }],
           note: null, source: ["cobros.cuotas"], lines: 0,
         };
@@ -9775,10 +9784,10 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
       return {
         kind: "answer", family: "calendario",
         verdict: days < 0
-          ? L(c.lang, `«${due.name}» cayó el ${fmtFecha(c, due.on)} (hace ${-days} día${days === -1 ? "" : "s"}).`, `"${due.name}" fell on ${fmtFecha(c, due.on)} (${-days} day${days === -1 ? "" : "s"} ago).`)
+          ? L(c.lang, `«${due.name}» cayó el ${F(due.on)} (hace ${-days} día${days === -1 ? "" : "s"}).`, `"${due.name}" fell on ${F(due.on)} (${-days} day${days === -1 ? "" : "s"} ago).`)
           : days === 0
-            ? L(c.lang, `«${due.name}» cae HOY (${fmtFecha(c, due.on)}).`, `"${due.name}" falls TODAY (${fmtFecha(c, due.on)}).`)
-            : L(c.lang, `«${due.name}» cae el ${fmtFecha(c, due.on)} — en ${days} día${days === 1 ? "" : "s"}.`, `"${due.name}" falls on ${fmtFecha(c, due.on)} — in ${days} day${days === 1 ? "" : "s"}.`),
+            ? L(c.lang, `«${due.name}» cae HOY (${F(due.on)}).`, `"${due.name}" falls TODAY (${F(due.on)}).`)
+            : L(c.lang, `«${due.name}» cae el ${F(due.on)} — en ${days} día${days === 1 ? "" : "s"}.`, `"${due.name}" falls on ${F(due.on)} — in ${days} day${days === 1 ? "" : "s"}.`),
         pieces: [{ label: due.name, minor: due.amt ?? 0 }],
         note: null, source: ["cobros.cuotas"], lines: 0,
       };
@@ -9800,7 +9809,7 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
         const labelD = filterMetaOf(fnD)?.label ?? L(c.lang, "Ese movimiento", "That movement");
         return {
           kind: "answer", family: "calendario",
-          verdict: L(c.lang, `${labelD} cae el día ${dayD} del mes: la última vez fue el ${fmtFecha(c, lineDate(lastD))}.`, `${labelD} falls on day ${dayD} of the month: last time was ${fmtFecha(c, lineDate(lastD))}.`),
+          verdict: L(c.lang, `${labelD} cae el día ${dayD} del mes: la última vez fue el ${F(lineDate(lastD))}.`, `${labelD} falls on day ${dayD} of the month: last time was ${F(lineDate(lastD))}.`),
           pieces: [{ label: labelD, minor: view(c, lastD) }],
           note: rowsD.length > 1 ? L(c.lang, `El libro trae ${rowsD.length} de estos movimientos; el día es el de la línea más reciente.`, `The book holds ${rowsD.length} of these movements; the day is the most recent line's.`) : null,
           source: ["libros.lineas"], lines: rowsD.length,
@@ -9856,14 +9865,14 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
         const days = daysBetween(c.today, target);
         return {
           kind: "answer", family: "calendario",
-          verdict: L(c.lang, `El día ${day} cae ${wdNames[wd]} — el ${fmtFecha(c, target)}, ${days === 0 ? "hoy mismo" : `en ${days} día${days === 1 ? "" : "s"}`}.`, `Day ${day} falls on a ${wdNames[wd]} — ${fmtFecha(c, target)}, ${days === 0 ? "today itself" : `in ${days} day${days === 1 ? "" : "s"}`}.`),
+          verdict: L(c.lang, `El día ${day} cae ${wdNames[wd]} — el ${F(target)}, ${days === 0 ? "hoy mismo" : `en ${days} día${days === 1 ? "" : "s"}`}.`, `Day ${day} falls on a ${wdNames[wd]} — ${F(target)}, ${days === 0 ? "today itself" : `in ${days} day${days === 1 ? "" : "s"}`}.`),
           pieces: [], note: null, source: ["cobros.cuotas"], lines: 0,
         };
       }
     }
   }
   // ¿EN CUÁNTOS DÍAS VENCE X? — contra la ventana de cuotas.
-  if (/(en cuantos dias|cuantos dias (faltan|quedan|hay)|cuando vence|how many days (until|left|are left|before|are there)|when is .* due|when'?s .* due)/.test(folded)) {
+  if (/(en cuantos dias|cuantos dias (faltan|quedan|hay)|cuando vence|how many days (until|left|are left|before|are there|till|is|does|do)|in how many days|when is .* due|when'?s .* due)/.test(folded)) {
     /* REGLA DE 50 DE CALENDARIO (2026-12-03): esta rama no
      * traía el recurso de CLASE que la rama de la fecha sí
      * tiene desde el banco de agenda — «the bank loan» no
@@ -9877,10 +9886,10 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
         return {
           kind: "answer", family: "calendario",
           verdict: days < 0
-            ? L(c.lang, `«${due.name}» te lo devolvía hace ${-days} día${days === -1 ? "" : "s"} (el ${fmtFecha(c, due.on)}).`, `"${due.name}" was to pay you back ${-days} day${days === -1 ? "" : "s"} ago (${fmtFecha(c, due.on)}).`)
+            ? L(c.lang, `«${due.name}» te lo devolvía hace ${-days} día${days === -1 ? "" : "s"} (el ${F(due.on)}).`, `"${due.name}" was to pay you back ${-days} day${days === -1 ? "" : "s"} ago (${F(due.on)}).`)
             : days === 0
-              ? L(c.lang, `«${due.name}» te lo devuelve HOY (${fmtFecha(c, due.on)}).`, `"${due.name}" pays you back TODAY (${fmtFecha(c, due.on)}).`)
-              : L(c.lang, `A «${due.name}» le faltan ${days} día${days === 1 ? "" : "s"} para devolverte: el ${fmtFecha(c, due.on)}.`, `"${due.name}" has ${days} day${days === 1 ? "" : "s"} to pay you back: ${fmtFecha(c, due.on)}.`),
+              ? L(c.lang, `«${due.name}» te lo devuelve HOY (${F(due.on)}).`, `"${due.name}" pays you back TODAY (${F(due.on)}).`)
+              : L(c.lang, `A «${due.name}» le faltan ${days} día${days === 1 ? "" : "s"} para devolverte: el ${F(due.on)}.`, `"${due.name}" has ${days} day${days === 1 ? "" : "s"} to pay you back: ${F(due.on)}.`),
           pieces: [{ label: due.name, minor: due.amt ?? 0 }],
           note: null, source: ["cobros.cuotas"], lines: 0,
         };
@@ -9888,10 +9897,10 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
       return {
         kind: "answer", family: "calendario",
         verdict: days < 0
-          ? L(c.lang, `«${due.name}» venció hace ${-days} día${days === -1 ? "" : "s"} (el ${fmtFecha(c, due.on)}).`, `"${due.name}" was due ${-days} day${days === -1 ? "" : "s"} ago (${fmtFecha(c, due.on)}).`)
+          ? L(c.lang, `«${due.name}» venció hace ${-days} día${days === -1 ? "" : "s"} (el ${F(due.on)}).`, `"${due.name}" was due ${-days} day${days === -1 ? "" : "s"} ago (${F(due.on)}).`)
           : days === 0
-            ? L(c.lang, `«${due.name}» vence HOY (${fmtFecha(c, due.on)}).`, `"${due.name}" is due TODAY (${fmtFecha(c, due.on)}).`)
-            : L(c.lang, `A «${due.name}» le faltan ${days} día${days === 1 ? "" : "s"}: vence el ${fmtFecha(c, due.on)}.`, `"${due.name}" is ${days} day${days === 1 ? "" : "s"} away: due ${fmtFecha(c, due.on)}.`),
+            ? L(c.lang, `«${due.name}» vence HOY (${F(due.on)}).`, `"${due.name}" is due TODAY (${F(due.on)}).`)
+            : L(c.lang, `A «${due.name}» le faltan ${days} día${days === 1 ? "" : "s"}: vence el ${F(due.on)}.`, `"${due.name}" is ${days} day${days === 1 ? "" : "s"} away: due ${F(due.on)}.`),
         pieces: [{ label: due.name, minor: due.amt ?? 0 }],
         note: null, source: ["cobros.cuotas"], lines: 0,
       };
@@ -9917,7 +9926,7 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
       const days = daysBetween(c.today, target);
       return {
         kind: "answer", family: "calendario",
-        verdict: L(c.lang, `Para el día ${day} faltan ${days} día${days === 1 ? "" : "s"}: cae el ${fmtFecha(c, target)}.`, `Day ${day} is ${days} day${days === 1 ? "" : "s"} away: it falls on ${fmtFecha(c, target)}.`),
+        verdict: L(c.lang, `Para el día ${day} faltan ${days} día${days === 1 ? "" : "s"}: cae el ${F(target)}.`, `Day ${day} is ${days} day${days === 1 ? "" : "s"} away: it falls on ${F(target)}.`),
         pieces: [], note: null, source: ["cobros.cuotas"], lines: 0,
       };
       }
@@ -9937,8 +9946,8 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
       return {
         kind: "answer", family: "calendario",
         verdict: days === 0
-          ? L(c.lang, `Hoy es fin de mes: el ${fmtFecha(c, target)}.`, `Today is the end of the month: ${fmtFecha(c, target)}.`)
-          : L(c.lang, `Para fin de mes faltan ${days} día${days === 1 ? "" : "s"}: el ${fmtFecha(c, target)}.`, `The end of the month is ${days} day${days === 1 ? "" : "s"} away: ${fmtFecha(c, target)}.`),
+          ? L(c.lang, `Hoy es fin de mes: el ${F(target)}.`, `Today is the end of the month: ${F(target)}.`)
+          : L(c.lang, `Para fin de mes faltan ${days} día${days === 1 ? "" : "s"}: el ${F(target)}.`, `The end of the month is ${days} day${days === 1 ? "" : "s"} away: ${F(target)}.`),
         pieces: [], note: null, source: ["cobros.cuotas"], lines: 0,
       };
     }
@@ -9951,8 +9960,8 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
         return {
           kind: "answer", family: "calendario",
           verdict: days === 0
-            ? L(c.lang, `Te pagan HOY (${fmtFecha(c, target)}).`, `You get paid TODAY (${fmtFecha(c, target)}).`)
-            : L(c.lang, `Te pagan el ${fmtFecha(c, target)} — en ${days} día${days === 1 ? "" : "s"}.`, `You get paid on ${fmtFecha(c, target)} — in ${days} day${days === 1 ? "" : "s"}.`),
+            ? L(c.lang, `Te pagan HOY (${F(target)}).`, `You get paid TODAY (${F(target)}).`)
+            : L(c.lang, `Te pagan el ${F(target)} — en ${days} día${days === 1 ? "" : "s"}.`, `You get paid on ${F(target)} — in ${days} day${days === 1 ? "" : "s"}.`),
           pieces: [{ label: inc.concept, minor: view(c, inc) }],
           note: null, source: ["libros.lineas"], lines: 1,
         };
@@ -9982,7 +9991,7 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
         const days = daysBetween(c.today, target);
         return {
           kind: "answer", family: "calendario",
-          verdict: L(c.lang, `Entre hoy y el ${fmtFecha(c, target)} hay ${days} día${days === 1 ? "" : "s"}.`, `Between today and ${fmtFecha(c, target)} there are ${days} day${days === 1 ? "" : "s"}.`),
+          verdict: L(c.lang, `Entre hoy y el ${F(target)} hay ${days} día${days === 1 ? "" : "s"}.`, `Between today and ${F(target)} there are ${days} day${days === 1 ? "" : "s"}.`),
           pieces: [], note: null, source: ["cobros.cuotas"], lines: 0,
         };
       }
@@ -9990,8 +9999,13 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
     return null;
   }
   // ¿QUÉ DÍA ES / CAE en N días-semanas-meses?
-  const off = folded.match(/(?:en|dentro de|in)\s+(\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|two|three|four|five|six|seven|eight|nine|ten|twelve)\s+(dias|semanas|meses|days|weeks|months)/);
-  if (off && /(que dia|que fecha|cae|sera|what day|what date|will it be)/.test(folded)) {
+  const off = folded.match(/(?:en|dentro de|in)\s+(\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|two|three|four|five|six|seven|eight|nine|ten|twelve)\s+(dias|semanas|meses|days|weeks|months)/)
+    /* OLA 688: la forma inglesa de la calle trae la distancia
+     * DETRÁS («10 days from now»), sin el «in» delante, y la
+     * pregunta con contracción («what's the date») — las dos
+     * piezas callaban y la aritmética de fechas no abría. */
+    ?? folded.match(/(\d+|two|three|four|five|six|seven|eight|nine|ten|twelve)\s+(dias|semanas|days|weeks)\s+from now/);
+  if (off && /(que dia|que fecha|cae|sera|what day|what date|what'?s the (day|date)|will it be)/.test(folded)) {
     const n = Number(off[1]) || WORD_NUM[off[1]] || 0;
     const unit = off[2];
     const d = new Date(`${c.today}T12:00:00`);
@@ -10001,7 +10015,7 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
     const iso = d.toISOString().slice(0, 10);
     return {
       kind: "answer", family: "calendario",
-      verdict: L(c.lang, `En ${n} ${unit} será el ${fmtFecha(c, iso)}.`, `In ${n} ${unit} it will be ${fmtFecha(c, iso)}.`),
+      verdict: L(c.lang, `En ${n} ${unit} será el ${F(iso)}.`, `In ${n} ${unit} it will be ${F(iso)}.`),
       pieces: [], note: null, source: ["cobros.cuotas"], lines: 0,
     };
   }
