@@ -289,15 +289,20 @@ export function FaroPanel() {
     };
   }, [openPanel ]);
 
-  /* El jalón de cierre corre sobre la envoltura interior de la hoja
-   * (.panel-sheet-in), nunca sobre la hoja misma: la hoja guarda sus
-   * animaciones de entrada y salida intactas, y la envoltura, que no
-   * tiene ninguna, recibe el transform del dedo. Si el jalón pasa de
-   * 72px, la envoltura termina de salir con su transición y el cierre
-   * de la casa desmonta a su tiempo; si no llega, regresa a su sitio.
-   * La ventana de confirmación del descarte queda fuera del gesto:
-   * su toque es el suyo. */
-  const sheetInRef = useRef<HTMLDivElement | null>(null);
+  /* El jalón de cierre corre sobre LA HOJA ENTERA (.panel-sheet):
+   * su fondo, su borde y su sombra viajan con el contenido, como una
+   * ventana. Hasta la 681 corría sobre la envoltura interior y Oscar
+   * lo falló desde su teléfono (2026-12-07): «se desliza el contenido,
+   * no la ventana completa, como debería». Para que el transform del
+   * dedo mande tras la entrada, la animación de entrada llena solo
+   * hacia atrás (backwards, en panel.css): al terminar no retiene
+   * ningún transform y el estilo en línea es el que vale. Si el jalón
+   * pasa de 72px, el cierre de la casa toma la salida: su animación
+   * nace del punto exacto donde el dedo soltó (su «from» implícito es
+   * el transform vigente) y desmonta a su tiempo; si no llega, la hoja
+   * regresa a su sitio. La ventana de confirmación del descarte queda
+   * fuera del gesto: su toque es el suyo. */
+  const sheetRef = useRef<HTMLElement | null>(null);
   const sheetDrag = useRef<{ x: number; y: number; dx: number; live: boolean } | null>(null);
   const onSheetTouchStart = (e: React.TouchEvent) => {
     if (e.touches.length !== 1) { sheetDrag.current = null; return; }
@@ -307,7 +312,7 @@ export function FaroPanel() {
   };
   const onSheetTouchMove = (e: React.TouchEvent) => {
     const d = sheetDrag.current;
-    const el = sheetInRef.current;
+    const el = sheetRef.current;
     if (!d || !el) return;
     const t = e.touches[0];
     const dx = t.clientX - d.x;
@@ -322,17 +327,18 @@ export function FaroPanel() {
   };
   const onSheetTouchEnd = () => {
     const d = sheetDrag.current;
-    const el = sheetInRef.current;
+    const el = sheetRef.current;
     sheetDrag.current = null;
     if (!d || !el || !d.live) return;
     if (d.dx <= -72) {
-      el.style.transition = "transform .22s cubic-bezier(.55, 0, .55, 1)";
-      el.style.transform = "translateX(-104%)";
+      // La salida es de la casa: su animación nace donde el dedo soltó
+      // y el transform en línea queda bajo ella hasta el desmonte.
+      el.style.transition = "";
       closePanelRef.current();
     } else {
       el.style.transition = "transform .25s ease";
       el.style.transform = "";
-      window.setTimeout(() => { if (sheetInRef.current) sheetInRef.current.style.transition = ""; }, 280);
+      window.setTimeout(() => { if (sheetRef.current) sheetRef.current.style.transition = ""; }, 280);
     }
   };
 
@@ -391,9 +397,9 @@ export function FaroPanel() {
       </button>
       {render ? (
         <div className={`panel-veil${closing ? " is-closing" : ""}`} role="presentation" onClick={closePanel}>
-          <aside className="panel-sheet" role="dialog" aria-modal="true" aria-label={L(lang, "Panel de avisos", "Notices panel")} onClick={(e) => e.stopPropagation()}
+          <aside className="panel-sheet" ref={sheetRef} role="dialog" aria-modal="true" aria-label={L(lang, "Panel de avisos", "Notices panel")} onClick={(e) => e.stopPropagation()}
             onTouchStart={onSheetTouchStart} onTouchMove={onSheetTouchMove} onTouchEnd={onSheetTouchEnd} onTouchCancel={onSheetTouchEnd}>
-           <div className="panel-sheet-in" ref={sheetInRef}>
+           <div className="panel-sheet-in">
             <div className="panel-head">
               <h2 className="serif">{L(lang, "Avisos", "Notices")}</h2>
               {visible.length ? <span className="panel-count-chip num">{visible.length}</span> : null}

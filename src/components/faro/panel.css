@@ -87,16 +87,23 @@
   flex-direction: column;
   gap: .7rem;
   box-shadow: 2px 0 18px rgb(0 0 0 / .22);
-  animation: panel-sheet-in .38s cubic-bezier(.22, 1, .36, 1) both;
+  /* Ola 682: la entrada llena solo HACIA ATRÁS (backwards). Con «both»
+     la animación retenía su transform para siempre y el jalón del dedo
+     no podía mandar sobre la hoja; con backwards, al terminar la
+     entrada el transform de la hoja es el suyo (el del dedo, cuando
+     arrastra). La salida conserva su «both»: retiene el -104% hasta
+     que el cierre desmonta. */
+  animation: panel-sheet-in .38s cubic-bezier(.22, 1, .36, 1) backwards;
   touch-action: none;
 }
 .panel-veil.is-closing .panel-sheet { animation: panel-sheet-out .27s cubic-bezier(.55, 0, .55, 1) both; }
 @keyframes panel-sheet-in { from { transform: translateX(-104%); } }
 @keyframes panel-sheet-out { to { transform: translateX(-104%); } }
-/* LA ENVOLTURA DEL JALÓN (ola 667): el contenido entero de la hoja
-   vive en esta envoltura para que el jalón a la izquierda la mueva
-   con el dedo sin tocar las animaciones de la hoja. Es la columna
-   que la hoja era: mismo orden, mismo hueco entre piezas. */
+/* LA COLUMNA DE LA HOJA: el contenido entero de la hoja vive en esta
+   envoltura, que es solo la columna que la hoja era: mismo orden,
+   mismo hueco entre piezas. Hasta la 681 recibía el transform del
+   jalón de cierre; desde la 682 el jalón mueve la hoja entera y esta
+   envoltura ya no se transforma nunca. */
 .panel-sheet-in {
   flex: 1;
   min-height: 0;

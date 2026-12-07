@@ -2615,6 +2615,52 @@ html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-t
    pen, palette and eye were riding the 44px base button and eating the card's room for
    nothing; now the four sit as equals and the freed space goes back to the name. */
 .cat-tools .icon-btn, .sub-tools .icon-btn { width: 26px; min-width: 26px; height: 26px; }
+/* Ola 682 (orden de Oscar, 2026-12-07: «Presionar sobre estos íconos debería
+   decirme el nombre de lo que es. Al igual de ubicar el cursor sobre ellos»):
+   la mano dice su nombre — al presionar el icono y al pasar el cursor, una
+   burbuja con su nombre se presenta sobre el botón. El nombre es el mismo de
+   su aria-label, llevado en data-name; texto entero en una línea, siempre.
+   La burbuja es el inverso del tema (fondo de tinta, letra de fondo) y no
+   recibe toques. Sin data-name no hay burbuja: el nombre se declara, no se
+   adivina. */
+.cat-card [data-name], .sub-card [data-name] { position: relative; }
+.cat-card [data-name]::after, .sub-card [data-name]::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(2px);
+  background: var(--fg);
+  color: var(--bg);
+  font-size: .68rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 5px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 30;
+  transition: opacity .15s ease, transform .15s ease;
+}
+.cat-card [data-name]:hover::after, .cat-card [data-name]:active::after, .cat-card [data-name]:focus-visible::after,
+.sub-card [data-name]:hover::after, .sub-card [data-name]:active::after, .sub-card [data-name]:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+/* El toque deja el foco en el botón: el nombre se presenta y se va solo.
+   Así la presión dice el nombre en todo aparato, también donde el
+   :active táctil no se pinta; el foco de teclado conserva la regla
+   fija de arriba (esta animación es solo para el foco sin :focus-visible). */
+.cat-card [data-name]:focus:not(:focus-visible)::after, .sub-card [data-name]:focus:not(:focus-visible)::after {
+  animation: name-pop 1.8s ease forwards;
+}
+@keyframes name-pop {
+  0% { opacity: 0; transform: translateX(-50%) translateY(2px); }
+  12% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  78% { opacity: 1; }
+  100% { opacity: 0; }
+}
 /* 1.3.251: el pin PUESTO se lee en su botón, no solo en su relleno — el fondo de
    «pulsado» de la casa (el mismo lavado de acento de los menús de filtro) detrás
    del pin lleno, en la mano de las subs y en la del catálogo por igual. */

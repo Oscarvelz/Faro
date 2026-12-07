@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.682", date: "2026-12-07", level: "grande",
+    title: { es: "La ventana entera se mueve, y los iconos dicen su nombre", en: "The whole window moves, and the icons say their name" },
+    points: {
+      es: ["Al jalar la ventana de avisos para cerrarla, ahora se mueve la ventana entera, con su marco y su fondo, no solo el contenido de adentro.",
+        "Los botones de solo icono de las tarjetas del catálogo y de los subconceptos dicen su nombre al presionarlos y al pasar el cursor sobre ellos: ya no hay que adivinar qué hace cada uno."],
+      en: ["When you pull the notices window to close it, the whole window now moves, frame and background included, not just the content inside.",
+        "The icon-only buttons on the catalogue and subcategory cards say their name when you press them and when the cursor hovers over them: no more guessing what each one does."],
+    },
+  },
+  {
     version: "1.3.681", date: "2026-12-07", level: "grande",
     title: { es: "La mente del Asesor por fin baja", en: "The Advisor's mind finally downloads" },
     points: {

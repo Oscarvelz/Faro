@@ -8086,9 +8086,9 @@ function TreePanel({ cat, onClose, exitRef }: { cat: Category; onClose: () => vo
             {toolsForSub === sub.id ? (
               <span className="sub-tools" data-anchor={sub.id === cat.subs[0]?.id ? "est-hand" : undefined}>
                 {/* The hand — the Catalog's cluster and order: pen · palette · eye · trash. */}
-                <button type="button" className="icon-btn" aria-label={t("rename")} onClick={() => { setEditSub(sub.id); setSubEdit(stagedNames[sub.id] ?? displayName(sub, lang)); }}><Pencil className="size-4" /></button>
-                <button type="button" className="icon-btn" aria-label={t("color")} aria-pressed={subColorId === sub.id} onClick={() => setSubColorId(subColorId === sub.id ? null : sub.id)}><Palette className="size-4" /></button>
-                <button type="button" className="icon-btn" aria-label={effHidden ? t("show") : t("hide")} onClick={() => toggleVis(sub)}>{effHidden ? <Eye className="size-4" /> : <EyeOff className="size-4" />}</button>
+                <button type="button" className="icon-btn" aria-label={t("rename")} data-name={t("rename")} onClick={() => { setEditSub(sub.id); setSubEdit(stagedNames[sub.id] ?? displayName(sub, lang)); }}><Pencil className="size-4" /></button>
+                <button type="button" className="icon-btn" aria-label={t("color")} data-name={t("color")} aria-pressed={subColorId === sub.id} onClick={() => setSubColorId(subColorId === sub.id ? null : sub.id)}><Palette className="size-4" /></button>
+                <button type="button" className="icon-btn" aria-label={effHidden ? t("show") : t("hide")} data-name={effHidden ? t("show") : t("hide")} onClick={() => toggleVis(sub)}>{effHidden ? <Eye className="size-4" /> : <EyeOff className="size-4" />}</button>
                 {/* 1.3.246: la fija del subconcepto — se PREPARA como su ojo (la mano la
                     ofrece junto a él) y Guardar la confirma; el pin lleno la anuncia.
                     1.3.251: el anuncio se completa — el botón lleva la clase pin-btn
@@ -8097,8 +8097,8 @@ function TreePanel({ cat, onClose, exitRef }: { cat: Category; onClose: () => vo
                     que el diccionario guardaba sin uso desde 1.3.246.
                     1.3.260: desde esta ola el toque pregunta primero (askPin, como el
                     ojo desde la 1.3.223) y la ventana es quien prepara. */}
-                <button type="button" className="icon-btn pin-btn" aria-label={effPin(sub.id) ? t("widget.pin.on") : t("widget.pin")} aria-pressed={effPin(sub.id)} onClick={() => askPin(sub.id)}><Pin className="size-4" fill={effPin(sub.id) ? "currentColor" : "none"} /></button>
-                <button type="button" className="icon-btn line-act is-danger" aria-label={t("delete")} onClick={() => dropSub(sub)}><Trash2 className="size-4" /></button>
+                <button type="button" className="icon-btn pin-btn" aria-label={effPin(sub.id) ? t("widget.pin.on") : t("widget.pin")} data-name={effPin(sub.id) ? t("widget.pin.on") : t("widget.pin")} aria-pressed={effPin(sub.id)} onClick={() => askPin(sub.id)}><Pin className="size-4" fill={effPin(sub.id) ? "currentColor" : "none"} /></button>
+                <button type="button" className="icon-btn line-act is-danger" aria-label={t("delete")} data-name={t("delete")} onClick={() => dropSub(sub)}><Trash2 className="size-4" /></button>
               </span>
             ) : null}
           </>
@@ -8147,7 +8147,7 @@ function TreePanel({ cat, onClose, exitRef }: { cat: Category; onClose: () => vo
       <div key={`staged-${i}`} className="sub-card is-staged" data-test="staged-sub">
         <PiecePlate color={categoryColor(cat.id, cat.color)} icon={namedIconFor(cat)} />
         <span className="sub-name">{n}</span>
-        <button type="button" className="icon-btn" aria-label={t("stage.remove")} onClick={() => setStagedSubs((prev) => prev.filter((_, j) => j !== i))}><X className="size-4" /></button>
+        <button type="button" className="icon-btn" aria-label={t("stage.remove")} data-name={t("stage.remove")} onClick={() => setStagedSubs((prev) => prev.filter((_, j) => j !== i))}><X className="size-4" /></button>
       </div>
     );
   });
@@ -8863,7 +8863,7 @@ function CatalogEditor() {
       {renameId === item.id ? (
         <>
           <input className="field cat-rename" value={renameText} autoFocus aria-label={t("rename")} onChange={(e) => setRenameText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") saveRename(item); if (e.key === "Escape") setRenameId(null); }} />
-          <button type="button" className="icon-btn cat-act" aria-label={t("rename")} onClick={() => saveRename(item)}><Check className="size-4" /></button>
+          <button type="button" className="icon-btn cat-act" aria-label={t("rename")} data-name={t("rename")} onClick={() => saveRename(item)}><Check className="size-4" /></button>
         </>
       ) : (
         <>
@@ -8876,26 +8876,26 @@ function CatalogEditor() {
             <span className={`cat-tools${byeHand === item.id && toolsFor !== item.id ? " is-bye" : ""}`}>
               {/* The whole hand, in Oscar's order: pen · palette · eye · trash (red last). The eye
                   belongs to EVERY kind — no piece is special. */}
-              <button type="button" className="icon-btn cat-act" style={{ "--i": 0 } as CSSProperties} aria-label={t("rename")} onClick={() => { setRenameId(item.id); setRenameText(displayName(item, lang)); }}><Pencil className="size-4" /></button>
+              <button type="button" className="icon-btn cat-act" style={{ "--i": 0 } as CSSProperties} aria-label={t("rename")} data-name={t("rename")} onClick={() => { setRenameId(item.id); setRenameText(displayName(item, lang)); }}><Pencil className="size-4" /></button>
               {handFor(item) ? (<>
-              <button type="button" className="icon-btn cat-act" style={{ "--i": 1 } as CSSProperties} aria-label={t("cat.replace")} aria-pressed={replaceFor === item.id} onClick={() => { setReplaceFor(replaceFor === item.id ? null : item.id); setPending(null); setReplaceCustom(""); }}><Palette className="size-4" /></button>
-              <button type="button" className="icon-btn cat-act" style={{ "--i": 2 } as CSSProperties} aria-label={item.hidden ? t("show") : t("hide")} onClick={() => toggleItemVis(item)}>{item.hidden ? <Eye className="size-4" /> : <EyeOff className="size-4" />}</button>
+              <button type="button" className="icon-btn cat-act" style={{ "--i": 1 } as CSSProperties} aria-label={t("cat.replace")} data-name={t("cat.replace")} aria-pressed={replaceFor === item.id} onClick={() => { setReplaceFor(replaceFor === item.id ? null : item.id); setPending(null); setReplaceCustom(""); }}><Palette className="size-4" /></button>
+              <button type="button" className="icon-btn cat-act" style={{ "--i": 2 } as CSSProperties} aria-label={item.hidden ? t("show") : t("hide")} data-name={item.hidden ? t("show") : t("hide")} onClick={() => toggleItemVis(item)}>{item.hidden ? <Eye className="size-4" /> : <EyeOff className="size-4" />}</button>
               {/* 1.3.251: el pin de Tiendas e IA, entre el ojo y la papelera — se
                   guarda al momento, como cada control de esta mano. Su nombre
                   accesible cambia con el estado, como en la mano de las subs.
                   1.3.260: antes de escribir, la ventana de la casa lo confirma
                   (toggleStorePinFor) — el guardado vive dentro de su run. */}
-              {(item.kind === "store" || item.kind === "ai") ? <button type="button" className="icon-btn cat-act pin-btn" style={{ "--i": 3 } as CSSProperties} aria-label={storePinned(item) ? t("widget.pin.on") : t("widget.pin")} aria-pressed={storePinned(item)} onClick={() => toggleStorePinFor(item)}><Pin className="size-4" fill={storePinned(item) ? "currentColor" : "none"} /></button> : null}
+              {(item.kind === "store" || item.kind === "ai") ? <button type="button" className="icon-btn cat-act pin-btn" style={{ "--i": 3 } as CSSProperties} aria-label={storePinned(item) ? t("widget.pin.on") : t("widget.pin")} data-name={storePinned(item) ? t("widget.pin.on") : t("widget.pin")} aria-pressed={storePinned(item)} onClick={() => toggleStorePinFor(item)}><Pin className="size-4" fill={storePinned(item) ? "currentColor" : "none"} /></button> : null}
               {/* 1.3.362: la puerta del catálogo — desde la pieza de una
                   tienda nace un deseo con la tienda puesta (asiento de la
                   lista de espera; sin él, la puerta no se ofrece). */}
-              {item.kind === "store" && has("advisor.waitlist") ? <button type="button" className="icon-btn cat-act" style={{ "--i": 4 } as CSSProperties} aria-label={t("cat.wish")} onClick={() => setWishFor(item)}><Hourglass className="size-4" /></button> : null}
+              {item.kind === "store" && has("advisor.waitlist") ? <button type="button" className="icon-btn cat-act" style={{ "--i": 4 } as CSSProperties} aria-label={t("cat.wish")} data-name={t("cat.wish")} onClick={() => setWishFor(item)}><Hourglass className="size-4" /></button> : null}
               {/* 1.3.271: en el asiento donde iría el pin, el seguro lleva su
                   plan — no se puede fijar, como las suscripciones (la nota de
                   la tarjeta Widget sigue siendo verdad), y su botón abre el
                   panel de hechos y de edición bajo la tarjeta. */}
-              {item.kind === "ins" && canIns ? <button type="button" className="icon-btn cat-act" style={{ "--i": 3 } as CSSProperties} aria-label={t("ins.plan")} aria-pressed={planFor === item.id} onClick={() => { const open = planFor !== item.id; setPlanFor(open ? item.id : null); setPlanEditing(open && !item.ins); setPlanDraft(draftFromPlan(item.ins, session?.ledger.settings.display ?? "NIO", item.bens)); setPlanErr(""); }}><SlidersHorizontal className="size-4" /></button> : null}
-              <button type="button" className="icon-btn line-act is-danger" style={{ "--i": item.kind === "sub" || item.kind === "ins" ? 3 : 4 } as CSSProperties} aria-label={t("delete")} onClick={() => dropItem(item)}><Trash2 className="size-4" /></button>
+              {item.kind === "ins" && canIns ? <button type="button" className="icon-btn cat-act" style={{ "--i": 3 } as CSSProperties} aria-label={t("ins.plan")} data-name={t("ins.plan")} aria-pressed={planFor === item.id} onClick={() => { const open = planFor !== item.id; setPlanFor(open ? item.id : null); setPlanEditing(open && !item.ins); setPlanDraft(draftFromPlan(item.ins, session?.ledger.settings.display ?? "NIO", item.bens)); setPlanErr(""); }}><SlidersHorizontal className="size-4" /></button> : null}
+              <button type="button" className="icon-btn line-act is-danger" style={{ "--i": item.kind === "sub" || item.kind === "ins" ? 3 : 4 } as CSSProperties} aria-label={t("delete")} data-name={t("delete")} onClick={() => dropItem(item)}><Trash2 className="size-4" /></button>
               {/* The membership badge: inside the fold only, after the trash, announcing itself.
                   Not a button — the row signing its name at the end of the hand. Its tap is
                   inert by law: the door above exempts .cat-badge like a tool, so touching the
