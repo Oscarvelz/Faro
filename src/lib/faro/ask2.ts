@@ -4490,14 +4490,28 @@ function filterDescOf(c: Ctx, folded: string): FilterHit | null {
   if ((/tiendas|stores?\b/.test(folded)) && !/grocery stores?\b/.test(folded)) return { fn: (l) => l.kind === "purchase", desc: { kind: "tiendas", label: L(c.lang, "tiendas", "stores") } };
   if (/remesa/.test(folded)) return { fn: (l) => roleOf(c.state, l.categoryId) === "remittance", desc: { kind: "remit", label: L(c.lang, "remesas", "remittances") } };
   let best: { len: number; hit: FilterHit } | null = null;
+  let bestDead: { len: number; hit: FilterHit } | null = null;
   let synBest: { len: number; hit: FilterHit } | null = null;
+  /* OLA 694 (examen sellado, cifras de historia): LA VIDA
+   * TAMBIÉN ARBITRA EN ESTA PUERTA — filterHitOf ya dejaba
+   * caer al ciudadano exacto sin una sola línea en el libro,
+   * y esta puerta no: «and on gas?» estrechaba al sub «Gas»
+   * del servicio de la casa (sin líneas) y servía $0.00,
+   * cuando el vivo era la gasolina por su sinónimo. El
+   * exacto muerto ya no le gana al sinónimo vivo; sin
+   * ninguno vivo, el muerto conserva su palabra, como
+   * último en la fila. */
+  const linesD694 = allLines(c);
   const consider = (label: string, hit: FilterHit) => {
     const f = foldQ(label).trim();
     // Palabra ENTERA, jamás subcadena: «gas» vive dentro de «gasté» y
     // casar por subcadena convierte cada pregunta de gasto en un filtro
     // de gas (la trampa cazada por el banco de esta rama, 2026-11-20).
     const whole = new RegExp(`(^|[^a-z0-9])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`);
-    if (f.length >= 3 && whole.test(folded) && (!best || f.length > best.len)) best = { len: f.length, hit };
+    if (f.length >= 3 && whole.test(folded)) {
+      if (linesD694.some((l) => l.active && hit.fn(l))) { if (!best || f.length > best.len) best = { len: f.length, hit }; }
+      else if (!bestDead || f.length > bestDead.len) bestDead = { len: f.length, hit };
+    }
   };
   /* POD 3 · EL SINÓNIMO, ÚLTIMO EN LA FILA (2026-11-29): como en
    * filterHitOf — el rótulo de la calle solo manda si ningún
@@ -4568,7 +4582,7 @@ function filterDescOf(c: Ctx, folded: string): FilterHit | null {
   }
   for (const p of c.state.structure.purchases) consider(c.names.purchase(p.id), { fn: (l) => l.kind === "purchase" && l.categoryId === p.id, desc: { kind: "purchase-cat", id: p.id, label: c.names.purchase(p.id) } });
   for (const item of c.state.structure.catalog) consider(c.names.catalog(item.id), { fn: (l) => l.storeId === item.id, desc: { kind: "store", id: item.id, label: c.names.catalog(item.id) } });
-  const winD = best ?? synBest;
+  const winD = best ?? synBest ?? bestDead;
   return winD ? (winD as { hit: FilterHit }).hit : null;
 }
 
@@ -5018,6 +5032,7 @@ function citizenByName(state: LedgerState, names: Namer, word: string, pool?: Li
     if (!cand.folded || cand.folded.length < 3) continue;
     if ((seg === cand.folded || seg.startsWith(`${cand.folded} `)) && (!best || cand.folded.length > best.folded.length)) best = cand;
   }
+
   // OLA 35 (C35-1 de Cambios): EL DESEMPATE CONTRA EL PERÍODO —
   // la precedencia de arriba (el concepto manda sobre la categoría
   // a igual rótulo) ata el ciudadano SIN mirar el período, y en
@@ -5038,6 +5053,22 @@ function citizenByName(state: LedgerState, names: Namer, word: string, pool?: Li
   }
   return best;
 }
+/* OLA 694 (examen sellado, cifras de historia): «market» ES
+ * el gemelo inglés del concepto «Mercado» — «how much on
+ * food this month without the market?» declaraba el nombre
+ * ausente y no excluía nada, cuando el libro sí trae su
+ * mercado anotado como concepto. El gemelo vive SOLO en
+ * las dos puertas de la exclusión de primer orden: la
+ * excepción dentro de lo excluido («excluding food, except
+ * the market») conserva su doctrina asentada — en inglés
+ * no re-incluye (banco HI-16). */
+function marketCitizen694(state: LedgerState): { display: string; folded: string; fn: (l: Line) => boolean } | null {
+  for (const m of Object.values(state.months)) for (const l of m.lines) {
+    if (l.concept && foldQ(l.concept).trim() === "mercado") return { display: l.concept, folded: "market", fn: (x) => x.concept === l.concept };
+  }
+  return null;
+}
+
 /** La exclusión hablada: «sin la casa», «sin el carro» — el segmento
  * tras «sin» resuelto a un ciudadano del libro. Sin ciudadano, no hay
  * exclusión (un «sin» suelto no excluye nada). */
@@ -5073,7 +5104,8 @@ function exclusionIn(state: LedgerState, names: Namer, folded: string, pool?: Li
      * con su ciudadano detrás, en los dos idiomas. */
     ?? /\b(?:si no (?:cuento|cuentas|cuenta|contamos|contar)|no contando|if i (?:don t|dont|do not) count|if we (?:don t|dont|do not) count) (?:(?:el|la|los|las|the) )?([a-z0-9][a-z0-9 ]{2,})/.exec(folded);
   if (!m) return null;
-  const hit = citizenByName(state, names, m[1], pool, namesOther);
+  const hit = citizenByName(state, names, m[1], pool, namesOther)
+    ?? (foldQ(m[1]).trim() === "market" ? marketCitizen694(state) : null);
   if (!hit) return null;
   const at = m[0].indexOf(hit.folded);
   return { ...hit, strip: at >= 0 ? m[0].slice(0, at + hit.folded.length) : m[0] };
@@ -5096,7 +5128,8 @@ function exclusionWithoutIn(state: LedgerState, names: Namer, folded: string, po
   if (/\bwithout\s+(spending|buying|paying|spend|buy|pay)\b/.test(folded)) return null;
   const m = /\bwithout (?:the )?([a-z0-9][a-z0-9 ]{2,})/.exec(folded);
   if (!m) return null;
-  const hit = citizenByName(state, names, m[1], pool);
+  const hit = citizenByName(state, names, m[1], pool)
+    ?? (foldQ(m[1]).trim() === "market" ? marketCitizen694(state) : null);
   if (!hit) return null;
   const at = m[0].indexOf(hit.folded);
   return { ...hit, strip: at >= 0 ? m[0].slice(0, at + hit.folded.length) : m[0] };
@@ -5252,6 +5285,16 @@ function citizensUnion74(c: Ctx, foldedClean: string): { parts: Array<{ display:
         cands.push({ display: c.names.sub(s.id), folded: "gas", fn: (x) => x.subId === s.id || (!!x.concept && folds.has(foldQ(x.concept))) });
       }
     }
+  }
+  /* OLA 694 (examen sellado, cifras de historia): la unión
+   * también oye «comida» por la categoría de los alimentos —
+   * el mismo hueco que «gas» por la gasolina: en español la
+   * categoría se llama «Alimentos» y «¿cuánto en comida y
+   * gasolina?» encontraba una sola parte y servía la gasolina
+   * sola, sin la unión ni su total. */
+  for (const cat of c.state.structure.categories) {
+    const foldsU = new Set([foldQ(c.names.cat(cat.id)), foldQ(namesOther.cat(cat.id))]);
+    if (foldsU.has("alimentos") || foldsU.has("food")) cands.push({ display: c.names.cat(cat.id), folded: "comida", fn: (x) => x.categoryId === cat.id });
   }
   for (const cat of c.state.structure.categories) {
     for (const s of cat.subs) {
@@ -20216,7 +20259,7 @@ function estrecharAprendido(c: Ctx, f: AskFrame, learned: LearnedAlias): BankRes
   const { total, lines } = historiaPool(c, f.period, f.income, fn, frameExclusionFn(c, f.exclusion, frameTiePool(c, f)));
   return {
     kind: "answer", family: "historia",
-    verdict: L(c.lang, `Siguiendo tu pregunta — en ${f.period.label}, solo en «${learned.word}»: ${c.money(total)}.`, `Following your question — in ${f.period.label}, only on "${learned.word}": ${c.money(total)}.`),
+    verdict: L(c.lang, `Siguiendo tu pregunta — en ${f.period.label}, solo en «${learned.word}»: ${c.money(total)} — de ${lines} líneas.`, `Following your question — in ${f.period.label}, only on "${learned.word}": ${c.money(total)} — from ${lines} lines.`),
     pieces: [{ label: oficial, minor: total }],
     note: null, source: ["libros.lineas", "historial.stream"], lines, frame: f,
   };
@@ -20243,7 +20286,7 @@ function estrechar(c: Ctx, f: AskFrame, hit: FilterHit): BankResult {
   const nf: AskFrame = { ...f, filter: hit.desc, total };
   return {
     kind: "answer", family: "historia",
-    verdict: L(c.lang, `Siguiendo tu pregunta — en ${f.period.label}, solo en ${hit.desc.label}: ${c.money(total)}.${frameExclText(c, f.exclusion, exclTotal)}`, `Following your question — in ${f.period.label}, only on ${hit.desc.label}: ${c.money(total)}.${frameExclText(c, f.exclusion, exclTotal)}`),
+    verdict: L(c.lang, `Siguiendo tu pregunta — en ${f.period.label}, solo en ${hit.desc.label}: ${c.money(total)} — de ${lines} líneas.${frameExclText(c, f.exclusion, exclTotal)}`, `Following your question — in ${f.period.label}, only on ${hit.desc.label}: ${c.money(total)} — from ${lines} lines.${frameExclText(c, f.exclusion, exclTotal)}`),
     pieces: [{ label: hit.desc.label, minor: total }],
     note: null, source: ["libros.lineas", "historial.stream"], lines, frame: nf,
   };

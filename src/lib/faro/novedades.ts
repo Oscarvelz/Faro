@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.694", date: "2026-12-07", level: "menor",
+    title: { es: "El seguimiento estrecha por vida y cuenta sus líneas", en: "A follow-up narrows by life and counts its lines" },
+    points: {
+      es: ["«Y en gasolina?» ya no cae en el servicio de la casa sin líneas: estrecha a tu gasolina viva, con su total y su cuenta de líneas.",
+        "La unión «comida y gasolina» suma sus dos partes también en español, y «without the market» excluye tu Mercado anotado."],
+      en: ["“And on gas?” no longer lands on the lineless home gas service: it narrows to your live fuel, with its total and its line count.",
+        "The “food and gas” union adds its two parts in Spanish too, and “without the market” excludes your recorded Mercado."],
+    },
+  },
+  {
     version: "1.3.693", date: "2026-12-07", level: "menor",
     title: { es: "Lo nombrado sin tope también tiene su cerca", en: "A named thing with no cap gets its fence too" },
     points: {

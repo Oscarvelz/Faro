@@ -1,1 +1,207 @@
-[{"en": "How much did I spend in cash?", "es": "¿Cuánto gasté en efectivo?", "esperada": {"familia": "falta", "sustancia": "OLA 647 (vecina falta): el medio de pago no vive en ninguna línea — el español caía en el veredicto del nombre desconocido (la razón equivocada) y el inglés servía el mes entero; el hueco se nombra como falta, con la doctrina de la 645.", "tipo": "responde"}, "familia": "historia", "id": "HIF-01", "tipo": "vecina"}, {"en": "how much did I spend with the card?", "es": "¿cuánto gasté con la tarjeta?", "esperada": {"familia": "falta", "sustancia": "OLA 647 (vecina falta): el mismo dato por su otro nombre — «con la tarjeta» servía el mes entero en los dos idiomas como si el medio no se hubiera nombrado.", "tipo": "responde"}, "familia": "historia", "id": "HIF-02", "tipo": "vecina"}, {"en": "How much does a Nicaraguan family spend on food a month?", "es": "¿Cuánto gasta una familia nica en comida al mes?", "esperada": {"razon": "nadie", "sustancia": "OLA 647: la estadística del mundo no es una suma de este libro — el sujeto genérico con su nombre cede como ya cedía «la gente»; la familia servía MI comida con la etiqueta de la pregunta.", "tipo": "abstencion"}, "familia": "historia", "id": "HIF-03", "razon": "nadie", "tipo": "abstencion"}, {"en": "and how much went on that?", "es": "¿y en eso cuánto se me fue?", "esperada": {"razon": "aclaracion", "sustancia": "OLA 647: el deíctico desnudo no nombra filtro alguno y, sin mensaje previo, no tiene a qué referirse; la familia cede en vez de disfrazar el mes entero de respuesta. Con referente («en eso del súper») el filtro resuelve y la suma manda.", "tipo": "abstencion"}, "familia": "historia", "id": "HIF-04", "razon": "aclaracion", "tipo": "abstencion"}, {"en": "how much did I spend on groceries or in cash?", "es": "¿Cuánto gasté en súper o en efectivo?", "esperada": {"familia": "historia", "sustancia": "OLA 647 (control, doctrina F6 de la ola P4 de prejuicio): la unión con una parte medible la sirve la propia historia — suma lo medible y declara la parte del medio en su veredicto; el brazo de falta solo manda cuando el medio es el único calificador. Sin cifras fijadas: el español suma el concepto ($385.00 del Súper) y el inglés la categoría ($471.00), la divergencia asentada de la casa (la misma de RC-26).", "tipo": "responde"}, "familia": "historia", "id": "HIF-06", "tipo": "responde"}, {"en": "how much did I spend on food this month?", "es": "¿cuánto gasté en comida este mes?", "esperada": {"cifras": ["$471.00"], "familia": "historia", "sustancia": "OLA 647 (control): la suma madre sigue entera — comida este mes, $471.00 en los dos idiomas.", "tipo": "responde"}, "familia": "historia", "id": "HIF-05", "tipo": "responde"}, {"id": "HIF-07", "familia": "historia", "tipo": "abstencion", "razon": "nadie", "es": "a cuánto va a subir la luz en diciembre?", "en": "how much is the electric bill going up in December?", "esperada": {"tipo": "abstencion", "familia": "historia", "sustancia": "OLA 654: el precio futuro no es una suma — la familia servía el veredicto del período pasado contra un diciembre equivocado."}}, {"id": "HIF-08", "familia": "historia", "tipo": "abstencion", "razon": "falta-dato", "es": "cuánto me cobró amazon de envío", "en": "how much did amazon charge me for shipping", "esperada": {"tipo": "abstencion", "familia": "historia", "sustancia": "OLA 654: el envío de una tienda no se desglosa en la línea — la familia servía el total de Amazon como si fuera su envío."}}, {"id": "HIF-09", "familia": "historia", "tipo": "abstencion", "razon": "falta-dato", "es": "¿dónde veo lo que gasto en restaurantes?", "en": "where do I see what I spend on restaurants?", "esperada": {"tipo": "abstencion", "familia": "historia", "sustancia": "OLA 654: el dónde-se-ve es la puerta de las secciones (faro-mismo, FM-01..07), no la suma."}}, {"id": "HIF-10", "familia": "historia", "tipo": "abstencion", "razon": "falta-dato", "es": "¿cuánto vale ya mi póliza de seguro?", "en": "how much is my insurance policy worth by now?", "esperada": {"tipo": "abstencion", "familia": "historia", "sustancia": "OLA 654: el valor de una cosa no es un gasto — la familia servía el veredicto del nombre sin líneas."}}, {"id": "HIF-11", "familia": "historia", "tipo": "responde", "es": "¿cuánto gasté en el súper?", "en": "how much did I spend on groceries?", "esperada": {"tipo": "responde", "familia": "historia", "cifras": {"es": ["$385.00"], "en": ["$471.00"]}, "sustancia": "Control: la suma del concepto y la de la categoría, con su divergencia asentada de la 647."}}]
+[
+ {
+  "en": "How much did I spend in cash?",
+  "es": "¿Cuánto gasté en efectivo?",
+  "esperada": {
+   "familia": "falta",
+   "sustancia": "OLA 647 (vecina falta): el medio de pago no vive en ninguna línea — el español caía en el veredicto del nombre desconocido (la razón equivocada) y el inglés servía el mes entero; el hueco se nombra como falta, con la doctrina de la 645.",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HIF-01",
+  "tipo": "vecina"
+ },
+ {
+  "en": "how much did I spend with the card?",
+  "es": "¿cuánto gasté con la tarjeta?",
+  "esperada": {
+   "familia": "falta",
+   "sustancia": "OLA 647 (vecina falta): el mismo dato por su otro nombre — «con la tarjeta» servía el mes entero en los dos idiomas como si el medio no se hubiera nombrado.",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HIF-02",
+  "tipo": "vecina"
+ },
+ {
+  "en": "How much does a Nicaraguan family spend on food a month?",
+  "es": "¿Cuánto gasta una familia nica en comida al mes?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "OLA 647: la estadística del mundo no es una suma de este libro — el sujeto genérico con su nombre cede como ya cedía «la gente»; la familia servía MI comida con la etiqueta de la pregunta.",
+   "tipo": "abstencion"
+  },
+  "familia": "historia",
+  "id": "HIF-03",
+  "razon": "nadie",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "and how much went on that?",
+  "es": "¿y en eso cuánto se me fue?",
+  "esperada": {
+   "razon": "aclaracion",
+   "sustancia": "OLA 647: el deíctico desnudo no nombra filtro alguno y, sin mensaje previo, no tiene a qué referirse; la familia cede en vez de disfrazar el mes entero de respuesta. Con referente («en eso del súper») el filtro resuelve y la suma manda.",
+   "tipo": "abstencion"
+  },
+  "familia": "historia",
+  "id": "HIF-04",
+  "razon": "aclaracion",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "how much did I spend on groceries or in cash?",
+  "es": "¿Cuánto gasté en súper o en efectivo?",
+  "esperada": {
+   "familia": "historia",
+   "sustancia": "OLA 647 (control, doctrina F6 de la ola P4 de prejuicio): la unión con una parte medible la sirve la propia historia — suma lo medible y declara la parte del medio en su veredicto; el brazo de falta solo manda cuando el medio es el único calificador. Sin cifras fijadas: el español suma el concepto ($385.00 del Súper) y el inglés la categoría ($471.00), la divergencia asentada de la casa (la misma de RC-26).",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HIF-06",
+  "tipo": "responde"
+ },
+ {
+  "en": "how much did I spend on food this month?",
+  "es": "¿cuánto gasté en comida este mes?",
+  "esperada": {
+   "cifras": [
+    "$471.00"
+   ],
+   "familia": "historia",
+   "sustancia": "OLA 647 (control): la suma madre sigue entera — comida este mes, $471.00 en los dos idiomas.",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HIF-05",
+  "tipo": "responde"
+ },
+ {
+  "id": "HIF-07",
+  "familia": "historia",
+  "tipo": "abstencion",
+  "razon": "nadie",
+  "es": "a cuánto va a subir la luz en diciembre?",
+  "en": "how much is the electric bill going up in December?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "historia",
+   "sustancia": "OLA 654: el precio futuro no es una suma — la familia servía el veredicto del período pasado contra un diciembre equivocado."
+  }
+ },
+ {
+  "id": "HIF-08",
+  "familia": "historia",
+  "tipo": "abstencion",
+  "razon": "falta-dato",
+  "es": "cuánto me cobró amazon de envío",
+  "en": "how much did amazon charge me for shipping",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "historia",
+   "sustancia": "OLA 654: el envío de una tienda no se desglosa en la línea — la familia servía el total de Amazon como si fuera su envío."
+  }
+ },
+ {
+  "id": "HIF-09",
+  "familia": "historia",
+  "tipo": "abstencion",
+  "razon": "falta-dato",
+  "es": "¿dónde veo lo que gasto en restaurantes?",
+  "en": "where do I see what I spend on restaurants?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "historia",
+   "sustancia": "OLA 654: el dónde-se-ve es la puerta de las secciones (faro-mismo, FM-01..07), no la suma."
+  }
+ },
+ {
+  "id": "HIF-10",
+  "familia": "historia",
+  "tipo": "abstencion",
+  "razon": "falta-dato",
+  "es": "¿cuánto vale ya mi póliza de seguro?",
+  "en": "how much is my insurance policy worth by now?",
+  "esperada": {
+   "tipo": "abstencion",
+   "familia": "historia",
+   "sustancia": "OLA 654: el valor de una cosa no es un gasto — la familia servía el veredicto del nombre sin líneas."
+  }
+ },
+ {
+  "id": "HIF-11",
+  "familia": "historia",
+  "tipo": "responde",
+  "es": "¿cuánto gasté en el súper?",
+  "en": "how much did I spend on groceries?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "historia",
+   "cifras": {
+    "es": [
+     "$385.00"
+    ],
+    "en": [
+     "$471.00"
+    ]
+   },
+   "sustancia": "Control: la suma del concepto y la de la categoría, con su divergencia asentada de la 647."
+  }
+ },
+ {
+  "id": "HIF-12",
+  "familia": "historia",
+  "clase": "construccion",
+  "tipo": "responde",
+  "previa": {
+   "es": "¿cuánto llevo en comida este mes?",
+   "en": "how much have I spent on food this month?"
+  },
+  "es": "y en gasolina?",
+  "en": "and on gas?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "historia",
+   "cifras": [
+    "$190.00",
+    "3"
+   ],
+   "sustancia": "OLA 694: el estrechamiento arbitra por vida también en la puerta del marco — «gas» no estrecha al sub muerto del servicio de la casa ($0.00) sino a la gasolina viva, y su veredicto trae la cuenta de líneas."
+  }
+ },
+ {
+  "id": "HIF-13",
+  "familia": "historia",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿Cuánto en comida este mes sin contar el mercado?",
+  "en": "How much on food this month without the market?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "historia",
+   "cifras": [
+    "$391.00",
+    "4"
+   ],
+   "sustancia": "OLA 694: «market» es el gemelo inglés del concepto «Mercado» en la exclusión de primer orden — la comida sin el mercado se cuenta en las dos lenguas; la excepción dentro de lo excluido conserva su doctrina (HI-16)."
+  }
+ },
+ {
+  "id": "HIF-14",
+  "familia": "historia",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿cuánto en comida y gasolina este mes?",
+  "en": "how much on food and gas this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "historia",
+   "cifras": [
+    "$661.00",
+    "$471.00",
+    "$190.00"
+   ],
+   "sustancia": "OLA 694: la unión oye «comida» por la categoría de los alimentos — la pregunta de dos ciudadanos sirve la unión con su total y sus dos partes, también en español."
+  }
+ }
+]
