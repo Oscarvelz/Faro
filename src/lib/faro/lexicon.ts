@@ -274,6 +274,10 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
       /como pinta (el|mi|este) mes/,
       /como va mi (dinero|plata)/,
       /como estan mis finanzas/,
+      // OLA 678: «¿cómo van mis finanzas?» — el verbo «van» con el
+      // mismo sujeto no estaba: la forma española callaba entera
+      // mientras su gemela inglesa («how are my finances») entraba.
+      /como van mis finanzas/,
       /como estoy/,
       /como ando\b/,
       /como anda (el|mi) mes/,

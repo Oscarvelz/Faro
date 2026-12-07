@@ -50,6 +50,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.678",
+    date: "2026-12-07",
+    level: "grande",
+    topic: "preguntar-asesor",
+    title: {
+      es: "La misma pregunta, en su tiempo",
+      en: "The same question, in its own time",
+    },
+    points: {
+      es: [
+        "La ventana que nombras manda: «¿cómo voy esta semana?» y «¿cómo voy este año?» se leen en su ventana, ya no con la lectura del mes.",
+        "«¿Cuántas compras hice?» ya se oye: el conteo cuenta compras en la semana, el mes o el año que nombres.",
+        "«¿Crees que voy a terminar pobre el próximo año?» lo lee el camino, que declara hasta dónde llega; y una pregunta tuya ya nunca se lee como una corrección de la anterior.",
+      ],
+      en: [
+        "The window you name rules: \"How are my finances this week?\" and \"this year?\" are read in their window, no longer with the month's reading.",
+        "\"How many purchases did I make?\" is heard now: the count counts purchases in the week, month or year you name.",
+        "\"Will I end up broke next year?\" is read by the walk, which declares how far it reaches; and a question of yours is never read as a correction of the previous one again.",
+      ],
+    },
+  },
+  {
     version: "1.3.677",
     date: "2026-12-07",
     level: "menor",

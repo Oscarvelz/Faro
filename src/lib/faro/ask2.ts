@@ -3299,7 +3299,46 @@ function conteoAnswer(c: Ctx, folded: string): BankResult | null {
       source: ["cobros.debo", "cobros.tarjetas"], lines: nD,
     };
   }
-  if (/gasto|gastos|expense|expenses/.test(folded) && !/(cuantos?\s+meses|how many months)/.test(folded) && !/(puedo|puedes|puede|podria|can i|can you|could i|should i|gobierno|government|(de|tiene|tienen|has|does)\s+(mi|su|my)\s+(hermano|hermana|esposo|esposa|marido|madre|padre|hijo|hija|mama|papa|primo|prima|tio|tia|amigo|amiga|socio|jefe|brother|sister|husband|wife|mother|father|son|daughter|friend|boss|partner))/.test(folded)) {
+  if (/gasto|gastos|compra|compras|expense|expenses|purchase|purchases/.test(folded) && !/(cuantos?\s+meses|how many months)/.test(folded) && !/(puedo|puedes|puede|podria|can i|can you|could i|should i|gobierno|government|(de|tiene|tienen|has|does)\s+(mi|su|my)\s+(hermano|hermana|esposo|esposa|marido|madre|padre|hijo|hija|mama|papa|primo|prima|tio|tia|amigo|amiga|socio|jefe|brother|sister|husband|wife|mother|father|son|daughter|friend|boss|partner))/.test(folded)) {
+    /* OLA 678 · «COMPRAS» ES EL NOMBRE DE LA CALLE DE ESTA
+     * CUENTA (teléfono de Oscar, 2026-12-06 23:30): «¿cuántas
+     * compras hice este mes?» callaba en todo idioma y toda
+     * ventana — el brazo contaba «gastos» y el sustantivo de la
+     * gente no estaba en su puerta. Entra con su nombre, y el
+     * veredicto lo dice con la palabra que la pregunta trajo. Y
+     * la ventana nombrada manda como en el resto de la casa: la
+     * semana y el año se cuentan por sus fechas, no por el mes. */
+    const esCompra678 = /(compra|compras|purchase|purchases)/.test(folded);
+    const sustEs678 = esCompra678 ? "compra" : "gasto";
+    const sustEn678 = esCompra678 ? "purchase" : "expense";
+    const partEs678 = esCompra678 ? "anotada" : "anotado";
+    const cuentaLineas678 = (ls: Line[]) => ls.filter((l) => l.active && /^(expense|subscription)/.test(l.kind) && roleOf(c.state, l.categoryId) !== "savings" && view(c, l) !== 0);
+    if (/(esta semana|en la semana|this week)/.test(folded)) {
+      const r678 = periodRange("week", c.today, 1);
+      const to678 = r678.to < c.today ? r678.to : c.today;
+      const sem678 = cuentaLineas678(allLines(c).filter((l) => { const d = lineDate(l); return d >= r678.from && d <= to678; }));
+      return {
+        kind: "answer", family: "conteo",
+        verdict: sem678.length
+          ? L(c.lang, `Esta semana tienes ${sem678.length} ${sustEs678}${sem678.length === 1 ? "" : "s"} ${partEs678}${sem678.length === 1 ? "" : "s"}.`, `This week you have ${sem678.length} recorded ${sustEn678}${sem678.length === 1 ? "" : "s"}.`)
+          : L(c.lang, `Esta semana no tienes ${sustEs678}s anotadas.`, `This week you have no recorded ${sustEn678}s.`),
+        pieces: sem678.slice(0, 5).map((l) => ({ label: l.concept, minor: view(c, l) })),
+        note: sem678.length > 5 ? L(c.lang, `Y ${sem678.length - 5} más, en el mes de tu Libro.`, `And ${sem678.length - 5} more, in that month of your Book.`) : null,
+        source: ["libros.lineas"], lines: sem678.length,
+      };
+    }
+    if (/(este ano|todo el ano|del ano|this year)/.test(folded)) {
+      const ano678 = cuentaLineas678(allLines(c).filter((l) => l.monthKey.slice(0, 4) === c.key.slice(0, 4)));
+      return {
+        kind: "answer", family: "conteo",
+        verdict: ano678.length
+          ? L(c.lang, `En lo que va del año tienes ${ano678.length} ${sustEs678}${ano678.length === 1 ? "" : "s"} ${partEs678}${ano678.length === 1 ? "" : "s"}.`, `So far this year you have ${ano678.length} recorded ${sustEn678}${ano678.length === 1 ? "" : "s"}.`)
+          : L(c.lang, `Este año no tienes ${sustEs678}s anotadas.`, `This year you have no recorded ${sustEn678}s.`),
+        pieces: ano678.slice(0, 5).map((l) => ({ label: l.concept, minor: view(c, l) })),
+        note: ano678.length > 5 ? L(c.lang, `Y ${ano678.length - 5} más, en los meses de tu Libro.`, `And ${ano678.length - 5} more, in your Book's months.`) : null,
+        source: ["libros.lineas"], lines: ano678.length,
+      };
+    }
     /* CANON 10 CASOS · GRUPO D (2026-12-04): EL GASTO DEL
      * MES SÍ SE CUENTA — «¿cuántos gastos tengo?» pide el
      * número de líneas de salida del mes (sin las de rol
@@ -3315,8 +3354,8 @@ function conteoAnswer(c: Ctx, folded: string): BankResult | null {
       return {
         kind: "answer", family: "conteo",
         verdict: hoyG.length
-          ? L(c.lang, `Hoy tienes ${hoyG.length} gasto${hoyG.length === 1 ? "" : "s"} anotado${hoyG.length === 1 ? "" : "s"}.`, `Today you have ${hoyG.length} recorded expense${hoyG.length === 1 ? "" : "s"}.`)
-          : L(c.lang, "Hoy no tienes gastos anotados.", "You have no recorded expenses today."),
+          ? L(c.lang, `Hoy tienes ${hoyG.length} ${sustEs678}${hoyG.length === 1 ? "" : "s"} ${partEs678}${hoyG.length === 1 ? "" : "s"}.`, `Today you have ${hoyG.length} recorded ${sustEn678}${hoyG.length === 1 ? "" : "s"}.`)
+          : L(c.lang, `Hoy no tienes ${sustEs678}s anotadas.`, `You have no recorded ${sustEn678}s today.`),
         pieces: hoyG.slice(0, 5).map((l) => ({ label: l.concept, minor: view(c, l) })),
         note: null, source: ["libros.lineas"], lines: hoyG.length,
       };
@@ -3344,8 +3383,8 @@ function conteoAnswer(c: Ctx, folded: string): BankResult | null {
     return {
       kind: "answer", family: "conteo",
       verdict: outsG.length
-        ? L(c.lang, `${headEsG} ${outsG.length} gasto${outsG.length === 1 ? "" : "s"} anotado${outsG.length === 1 ? "" : "s"}.`, `${headEnG} ${outsG.length} recorded expense${outsG.length === 1 ? "" : "s"}.`)
-        : L(c.lang, `No tienes gastos anotados ${whenEsG}.`, `You have no recorded expenses ${whenEnG}.`),
+        ? L(c.lang, `${headEsG} ${outsG.length} ${sustEs678}${outsG.length === 1 ? "" : "s"} ${partEs678}${outsG.length === 1 ? "" : "s"}.`, `${headEnG} ${outsG.length} recorded ${sustEn678}${outsG.length === 1 ? "" : "s"}.`)
+        : L(c.lang, `No tienes ${sustEs678}s ${partEs678}s ${whenEsG}.`, `You have no recorded ${sustEn678}s ${whenEnG}.`),
       pieces: outsG.slice(0, 5).map((l) => ({ label: l.concept, minor: view(c, l) })),
       note: outsG.length > 5 ? L(c.lang, `Y ${outsG.length - 5} más, en el mes de tu Libro.`, `And ${outsG.length - 5} more, in that month of your Book.`) : null,
       source: ["libros.lineas"], lines: outsG.length,
@@ -8048,6 +8087,9 @@ function horizonOf(folded: string, today: string): { date: string; es: string; e
   const finYr = folded.match(/finales de (20\d{2})/);
   if (finYr && Number(finYr[1]) >= ty) return { date: iso(Number(finYr[1]), 12, 31), es: `a finales de ${finYr[1]}`, en: `by late ${finYr[1]}` };
   if (/(fin de mes|a fin de mes|finales de mes|end of the month)/.test(folded)) return { date: monthEnd(ty, tm), es: "a fin de mes", en: "by the end of the month" };
+  /* OLA 678: «el próximo mes» a secas no resolvía — el horizonte
+   * del mes que viene es su cierre, como el de este es el suyo. */
+  if (/(proximo mes|mes que viene|mes siguiente|next month)/.test(folded)) { const nm = tm === 12 ? 1 : tm + 1; const ny = tm === 12 ? ty + 1 : ty; return { date: monthEnd(ny, nm), es: "a fin del mes que viene", en: "by the end of next month" }; }
   /* HUECO 6 · LA PROYECCIÓN: las fechas con nombre propio que
    * el habla usa como horizonte — Navidad (25 de diciembre) y
    * Semana Santa (tomada a fines de abril, y la etiqueta lo
@@ -14055,7 +14097,7 @@ function lecturaAbierta676(c: Ctx, folded: string, raw: string): BankResult | nu
    * asentada de reach — ninguna cifra inventada pasado el
    * horizonte de la caminata. */
   const horizon = horizonOf(folded, c.today);
-  const estadoFrame = (/\b(sera que|me quedo|quedo|voy a quedar|termino|acabo)\b[^?]{0,26}\b(pobre|sin dinero|sin un peso|sin nada|en cero|quebrado|pelado|palmado)\b/.test(folded)
+  const estadoFrame = (/\b(sera que|me quedo|quedo|quedare|voy a quedar|voy a terminar|termino|terminar|terminare|acabo|acabar|acabare)\b[^?]{0,26}\b(pobre|sin dinero|sin un peso|sin nada|en cero|quebrado|pelado|palmado)\b/.test(folded)
     || /\bvoy a estar bien\b/.test(folded)
     || /\bwill i be (broke|ok|okay|fine|alright|poor)\b/.test(folded)
     || /\bwill i (end up|end|finish) (broke|ok|okay|fine)\b/.test(folded));
@@ -18311,6 +18353,53 @@ function sintesisAnswer(c: Ctx, folded: string): BankResult | null {
    * hermano va gastando más rápido…?» recibían mis cifras.
    * La familia cede entera antes de cualquier rama. */
   if (/(\b(mi|su)\s+(hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b|\b(my|his|her|their)\s+(brother|sister|husband|wife|son|daughter|partner|father|mother)\b)/.test(folded)) return null;
+  /* OLA 678 · LA VENTANA NOMBRADA (teléfono de Oscar, 2026-12-06
+   * 23:30: «Misma pregunta. Varía el tiempo y el asesor se
+   * pierde.»): «¿Cómo voy esta semana?» y «¿Cómo voy este año?»
+   * recibían la lectura del MES, palabra por palabra la misma —
+   * la ventana nombrada no entraba en ninguna parte. La síntesis
+   * sin ventana sigue siendo la del delegado (el titular del
+   * mes); con la semana o el año nombrados, la lectura es DE ESA
+   * VENTANA: lo que entró y lo que salió dentro de ella, con su
+   * saldo, y la ventana dicha en el veredicto. El mes nombrado no
+   * entra aquí: su lectura ES la de siempre. El dominio del
+   * trabajo y la escuela cede como en la rama del «voy bien». */
+  if (/(como voy|como van mis finanzas|como estan mis finanzas|como va mi (dinero|plata)|como estoy|como ando|how am i|how are (my|the) finances|how do i stand|how('s| is) my money)/.test(folded)
+    && !/\b(trabajo|escuela|jefe|empleo|oficina|job|work|school|boss|office)\b/.test(folded)) {
+    const esSemana678 = /(esta semana|this week)/.test(folded);
+    const esAno678 = !esSemana678 && /(este ano|this year)/.test(folded);
+    if (esSemana678 || esAno678) {
+      let desde678 = "";
+      let hasta678 = c.today;
+      if (esSemana678) {
+        const r678 = periodRange("week", c.today, 1);
+        desde678 = r678.from;
+        if (r678.to < hasta678) hasta678 = r678.to;
+      } else {
+        desde678 = `${c.key.slice(0, 4)}-01-01`;
+      }
+      const lineas678 = allLines(c).filter((l) => { const d = lineDate(l); return d >= desde678 && d <= hasta678; });
+      const entro678 = lineas678.filter((l) => !isOut(l)).reduce((a, l) => a + view(c, l), 0);
+      const salio678 = lineas678.filter((l) => isOut(l) && roleOf(c.state, l.categoryId) !== "savings").reduce((a, l) => a + view(c, l), 0);
+      const deja678 = entro678 - salio678;
+      const ventanaEs678 = esSemana678 ? "esta semana" : "en lo que va del año";
+      const ventanaEn678 = esSemana678 ? "this week" : "so far this year";
+      return {
+        kind: "answer", family: "sintesis",
+        verdict: entro678 === 0 && salio678 === 0
+          ? L(c.lang, `De ${ventanaEs678} no entró ni salió nada anotado todavía.`, `Nothing has come in or gone out on record ${ventanaEn678} yet.`)
+          : L(c.lang, `Así va ${esSemana678 ? "tu semana" : "tu año"}: entraron ${c.money(entro678)} y salieron ${c.money(salio678)} — ${deja678 >= 0 ? `la ventana deja ${c.money(deja678)}` : `la ventana va ${c.money(-deja678)} por debajo`}. Es la lectura de ${ventanaEs678}, no la del mes.`, `Here's how ${esSemana678 ? "your week" : "your year"} goes: ${c.money(entro678)} came in and ${c.money(salio678)} went out — ${deja678 >= 0 ? `the window leaves ${c.money(deja678)}` : `the window runs ${c.money(-deja678)} under`}. That's the reading for ${ventanaEn678}, not the month's.`),
+        pieces: [
+          { label: L(c.lang, esSemana678 ? "Entró esta semana" : "Entró en el año", esSemana678 ? "Came in this week" : "Came in this year"), minor: entro678 },
+          { label: L(c.lang, esSemana678 ? "Salió esta semana" : "Salió en el año", esSemana678 ? "Went out this week" : "Went out this year"), minor: salio678 },
+          { label: L(c.lang, esSemana678 ? "Deja la semana" : "Deja el año", esSemana678 ? "The week leaves" : "The year leaves"), minor: deja678 },
+        ],
+        note: L(c.lang, "La ventana se lee con sus fechas: la semana corre de lunes a domingo y el año desde el 1 de enero, solo con lo anotado hasta hoy.", "The window is read by its dates: the week runs Monday to Sunday and the year from January 1, only with what's recorded up to today."),
+        source: ["historial.stream", "estudio.flujo"], lines: lineas678.length,
+        actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
+      };
+    }
+  }
   const spendTo = (key: string, uptoDay: number | null) => allLines(c)
     .filter((l) => l.monthKey === key && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && (uptoDay == null || Number(lineDate(l).slice(8, 10)) <= uptoDay))
     .reduce((a, l) => a + view(c, l), 0);
@@ -22672,7 +22761,28 @@ function answerBankQuestionInner(
   // la segunda, el camino deja de ser verbal — la puerta del área
   // donde la cifra vive. Una pregunta nueva que el motor SÍ responde
   // jamás pasa por aquí: la reparación solo sustituye al silencio.
-  if (single.kind === "unknown" && convo && !pin && followUpShaped(raw)) {
+  /* OLA 678 · UNA PREGUNTA NUNCA ES UNA CORRECCIÓN (teléfono de
+   * Oscar, 2026-12-06 23:30): con el hilo vivo, una pregunta
+   * entera («¿Qué hice ayer?», «Y el año pasado, ¿cuánto
+   * gasté?») podía caer en la reparación — el menú de «qué eje
+   * quieres cambiar» — y leerse como si la app creyera que el
+   * turno era un intento de corregir la pregunta anterior. La
+   * reparación es para el fragmento de seguimiento que no se
+   * pudo servir; el turno con forma de pregunta (su palabra
+   * interrogativa, el criterio de la casa en
+   * classifyBankQuestion, con sus gemelas inglesas) jamás se
+   * sustituye por ella: se sirve su respuesta o su silencio
+   * honesto. El fragmento elíptico con signos («¿y en
+   * comida?») no trae palabra interrogativa y sigue siendo
+   * fragmento: su reparación asentada no se toca. La guarda
+   * manda SOLO sobre la sustitución del silencio: el veto del
+   * robo genérico (la respuesta fresca que sí existe y es de
+   * otra familia) conserva su doctrina entera, porque su
+   * espécimen asentado («¿y en total cuánto llevo?») sí trae
+   * palabra interrogativa y es anáfora, no pregunta nueva. */
+  const esPregunta678 = /\b(cuanto|cuanta|cuantos|cuantas|cuando|donde|cual|cuales|quien|quienes|como|por que|para que|puedo|puedes|puede|debo|hay|tengo|quiero|necesito|sabes|dime|muestrame|ensename|what|when|where|which|who|how|why|can i|could i|do i|did i|does it|is it|are there|have i)\b/.test(rawGate)
+    || /^que\b/.test(rawGate.replace(/^[¿¡\s]+/, ""));
+  if (single.kind === "unknown" && convo && !pin && followUpShaped(raw) && !esPregunta678) {
     return repairResult(convo, lang, askFrame ?? null, self?.callIndex ?? 0, raw, today);
   }
   /* HERENCIA · EL VETO DEL ROBO GENÉRICO (examen de
