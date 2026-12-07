@@ -4438,6 +4438,7 @@ function filterDescOf(c: Ctx, folded: string): FilterHit | null {
       considerSynD("supermarket", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
       considerSynD("grocery store", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
       considerSynD("grocery stores", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
+      considerSynD("grocery shopping", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
     }
     for (const s of cat.subs) {
       const fHere = foldQ(c.names.sub(s.id)).trim();
@@ -4557,7 +4558,15 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
   // nombres no la encontraba: la respuesta salía con el gasto entero,
   // disfrazado de filtro (batería del mundo).
   if (/suscrip/.test(folded)) return { fn: (l) => l.kind === "subscription", desc: null };
-  if (/compras|purchases|shopping/.test(folded)) return { fn: (l) => l.kind === "purchase", desc: null };
+  /* OLA 680 (examen sellado, cifras de frecuencia): «grocery
+   * shopping» NO es la clase compras — es el viaje al súper,
+   * y esta puerta ancha se lo tragaba entero: «when was the
+   * last time i went grocery shopping?» recibía la última
+   * compra cualquiera (el Café) en vez de la última ida al
+   * súper. Con «grocery» a la vista, la clase cede y manda el
+   * escaneo de nombres, donde el sinónimo de la categoría lo
+   * espera. */
+  if (/compras|purchases/.test(folded) || (/shopping/.test(folded) && !/grocery/.test(folded))) return { fn: (l) => l.kind === "purchase", desc: null };
   // OLA 11: la palabra APRENDIDA del usuario manda sobre el escaneo de
   // nombres — si él llama «la luz» a los servicios y lo confirmó con
   // su toque, su palabra ES el nombre de ese ciudadano en su libro.
@@ -4629,6 +4638,7 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
       considerSyn("groceries", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
       considerSyn("grocery store", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
       considerSyn("grocery stores", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
+      considerSyn("grocery shopping", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
     }
     for (const s of cat.subs) {
       const fHere = foldQ(c.names.sub(s.id)).trim();
@@ -4697,6 +4707,34 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
   if (c.lang === "en") {
     for (const l of allLines(c)) {
       if (l.concept && foldQ(l.concept).trim() === "salida") { consider("going out", { fn: (x) => x.concept === l.concept, desc: null }); break; }
+    }
+  }
+  /* OLA 680 (examen sellado, cifras de frecuencia): «coffee» ES
+   * el rótulo de la calle del concepto «Café» — el mismo hueco
+   * que «shoes» por los zapatos: «how often do i grab a coffee»
+   * no resolvía filtro y la cadencia del café callaba en
+   * inglés, donde su gemela española sí contestaba. Entra como
+   * candidato del concepto VIVO, y no existe en libros sin ese
+   * concepto. */
+  if (c.lang === "en") {
+    for (const l of allLines(c)) {
+      if (l.concept && foldQ(l.concept).trim() === "cafe") { consider("coffee", { fn: (x) => x.concept === l.concept, desc: null }); break; }
+    }
+  }
+  /* OLA 680: «salary» ES el rótulo de la calle del concepto
+   * «Salario» — «how many times have i been paid my salary?»
+   * no resolvía filtro y el conteo de la paga callaba en
+   * inglés, donde su gemela española contaba las tres. Entra
+   * en la BOLSA DE SINÓNIMOS, no en la de nombres exactos: el
+   * sueldo es la BASE de otras preguntas («what share of my
+   * salary goes to groceries?» pregunta por el súper contra
+   * el sueldo, y como nombre exacto el sueldo se tragaba el
+   * blanco y la parte salía 0%). Como sinónimo manda solo
+   * cuando ningún nombre exacto vivo lo reclama, y no existe
+   * en libros sin ese concepto. */
+  if (c.lang === "en") {
+    for (const l of allLines(c)) {
+      if (l.concept && foldQ(l.concept).trim() === "salario") { considerSyn("salary", { fn: (x) => x.concept === l.concept, desc: null }); break; }
     }
   }
   /* OLA 45 (D2) · EL OÍDO QUE DOBLA — la pasada de flexión, que
@@ -16831,7 +16869,13 @@ function frecuenciaAnswer(c: Ctx, folded: string): BankResult | null {
    * («¿se ve una tendencia?») es de la deriva aunque traiga un
    * verbo de compra que esta puerta oye como conteo. */
   if (/\btendencia\b/.test(folded)) return null;
-  if (/(que suscripciones|mis suscripciones|suscripciones tengo|what subscriptions|which subscriptions)/.test(folded)) {
+  /* OLA 680 (examen sellado, cifras de frecuencia): la lista
+   * también se pide en primera persona — «¿a qué cosas estoy
+   * suscrito?», "what am i subscribed to?" — y la puerta solo
+   * oía la forma del nombre («qué suscripciones tengo»). Las
+   * formas de la persona entran en la misma puerta; la lista
+   * que sale es la misma del libro entero. */
+  if (/(que suscripciones|mis suscripciones|suscripciones tengo|what subscriptions|which subscriptions|estoy suscrito|estoy suscrita|tengo suscrito|subscribed to|am i subscribed)/.test(folded)) {
     /* REGLA DE 50 DE FRECUENCIA (2026-12-03): la lista se
      * lee del libro entero, con la ÚLTIMA línea de cada
      * serie — la lectura del mes en curso dejaba fuera la
@@ -16950,7 +16994,7 @@ function frecuenciaAnswer(c: Ctx, folded: string): BankResult | null {
       // en curso con su etiqueta («este mes fue 1 vez») ante una
       // pregunta que no nombra mes alguno, y el conteo quedaba
       // corto contra el historial que la persona sí tiene.
-      || (/(me han|han cobrado|he sido|have been|have i been|has been)/.test(folded)
+      || (/(me han|han cobrado|he sido|he (pagado|cobrado|comprado|ido|gastado|hecho)|have been|have i been|has been|have i (paid|gone|bought|spent|made|received)|i have (paid|gone|bought|spent)|has [^.]{0,24}(been paid|come in|comes in|landed))/.test(folded)
         && !/(este mes|esta semana|este ano|en (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)|this month|this week|this year)/.test(folded));
     const p = periodOf(c, folded);
     const pool = allLines(c).filter((l) => (totalForm || inPeriod(c, l, p)) && (isOut(l) || l.kind.startsWith("income")) && roleOf(c.state, l.categoryId) !== "savings" && filter(l));
@@ -16972,13 +17016,21 @@ function frecuenciaAnswer(c: Ctx, folded: string): BankResult | null {
     };
   }
   if (/(cada cuanto|con que frecuencia|how often)/.test(folded)) {
-    const dates = allLines(c).filter((l) => isOut(l) && filter(l)).map((l) => lineDate(l)).filter(Boolean).sort();
+    const cadLines680 = allLines(c).filter((l) => isOut(l) && filter(l) && lineDate(l));
+    const dates = cadLines680.map((l) => lineDate(l)).sort();
     if (dates.length < 2) return { kind: "answer", family: "frecuencia", verdict: L(c.lang, `Solo hay ${dates.length} anotado con ese nombre: con menos de dos fechas no hay cadencia que medir, y no la invento.`, `Only ${dates.length} recorded under that name: with fewer than two dates there's no cadence to measure, and I won't invent one.`), pieces: [], note: null, source: ["libros.lineas"], lines: dates.length };
     const span = daysBetween(dates[0], dates[dates.length - 1]);
     const gap = Math.max(1, Math.round(span / (dates.length - 1)));
+    /* OLA 680 (examen sellado, cifras de frecuencia): la
+     * cadencia también dice el monto cuando todos los cobros
+     * de la serie valen lo mismo — «la música cada cuánto me
+     * la cobran» recibía el ritmo sin el $10.00 que la
+     * pregunta cobra. La misma doctrina del conteo de la 656:
+     * el patrón entero, o nada. */
+    const eachCad680 = cadLines680.length >= 2 && cadLines680.every((l) => view(c, l) === view(c, cadLines680[0])) ? view(c, cadLines680[0]) : null;
     return {
       kind: "answer", family: "frecuencia",
-      verdict: L(c.lang, `Vas cada ${gap} días, en promedio: ${dates.length} veces entre el ${fmtFecha(c, dates[0])} y el ${fmtFecha(c, dates[dates.length - 1])}.`, `You go every ${gap} days on average: ${dates.length} times between ${fmtFecha(c, dates[0])} and ${fmtFecha(c, dates[dates.length - 1])}.`),
+      verdict: L(c.lang, `Vas cada ${gap} días, en promedio${eachCad680 !== null ? `, de ${c.money(eachCad680)} cada una` : ""}: ${dates.length} veces entre el ${fmtFecha(c, dates[0])} y el ${fmtFecha(c, dates[dates.length - 1])}.`, `You go every ${gap} days on average${eachCad680 !== null ? `, of ${c.money(eachCad680)} each` : ""}: ${dates.length} times between ${fmtFecha(c, dates[0])} and ${fmtFecha(c, dates[dates.length - 1])}.`),
       // OLA 50: sin piezas — los días y las veces no son dinero y
       // minor solo lleva dinero; las cifras de esta respuesta viven
       // en el veredicto, en palabras.

@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.680", date: "2026-12-07", level: "menor",
+    title: { es: "Las veces cuentan el libro entero", en: "The counts read the whole book" },
+    points: {
+      es: ["Preguntar «¿cuántas veces he pagado la renta?» ya no contesta solo este mes: sin mes nombrado, el conteo lee tu libro entero. La cadencia dice también el monto cuando cada cobro vale lo mismo, la lista de suscripciones oye «¿a qué cosas estoy suscrito?», y en inglés coffee, salary y grocery shopping ya encuentran su cosa."],
+      en: ["Asking “how many times have I paid the rent?” no longer answers just this month: with no month named, the count reads your whole book. The cadence also says the amount when every charge is the same, the subscription list hears “what am I subscribed to?”, and in English coffee, salary and grocery shopping now find their thing."],
+    },
+  },
+  {
     version: "1.3.679", date: "2026-12-07", level: "menor",
     title: { es: "El plan de deudas se lee en el camino", en: "The debt plan reads along the way" },
     points: {

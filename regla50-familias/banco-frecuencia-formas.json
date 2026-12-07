@@ -51,5 +51,103 @@
    ],
    "sustancia": "OLA 656: el perfecto acumulativo sin período cuenta el libro entero (2 veces), no el mes en curso (1) — y con cobros iguales el veredicto dice el monto de cada uno ($10.00 en este libro), como el total por persona de la 655."
   }
+ },
+ {
+  "id": "FRF-05",
+  "familia": "frecuencia",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿cuántas veces he pagado ya la renta?",
+  "en": "how many times have i paid the rent so far?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "frecuencia",
+   "cifras": [
+    "3"
+   ],
+   "sustancia": "OLA 680: el perfecto sin período («he pagado», «have i paid») cuenta el libro entero: la Renta se pagó 3 veces (agosto, septiembre y octubre), no solo la del mes en curso."
+  }
+ },
+ {
+  "id": "FRF-06",
+  "familia": "frecuencia",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿cuántas veces he cobrado mi salario?",
+  "en": "how many times has my salary come in?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "frecuencia",
+   "cifras": [
+    "3"
+   ],
+   "sustancia": "OLA 680: «salary» es el rótulo inglés del concepto «Salario» vivo: el conteo de la paga cuenta las 3 entradas (5 de agosto, septiembre y octubre)."
+  }
+ },
+ {
+  "id": "FRF-07",
+  "familia": "frecuencia",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿cada cuánto me tomo un café?",
+  "en": "how often do i have a coffee?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "frecuencia",
+   "cifras": [
+    "14"
+   ],
+   "sustancia": "OLA 680: «coffee» es el rótulo inglés del concepto «Café» vivo: 2 veces (3 y 17 de octubre), una cada 14 días."
+  }
+ },
+ {
+  "id": "FRF-08",
+  "familia": "frecuencia",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿qué tengo suscrito?",
+  "en": "which services am i subscribed to?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "frecuencia",
+   "cifras": [
+    "$10.00",
+    "$30.00"
+   ],
+   "sustancia": "OLA 680: la lista de suscripciones también se pide en primera persona («tengo suscrito», «am i subscribed to»): la lista del libro entero, Música $10.00 y Gimnasio $30.00 con sus vencimientos."
+  }
+ },
+ {
+  "id": "FRF-09",
+  "familia": "frecuencia",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "la renta, ¿cada cuánto la pago?",
+  "en": "the rent, how often do i pay it?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "frecuencia",
+   "cifras": [
+    "31",
+    "$450.00"
+   ],
+   "sustancia": "OLA 680: la cadencia dice el monto cuando todos los cobros valen lo mismo: la Renta va cada 31 días, de $450.00 cada una."
+  }
+ },
+ {
+  "id": "FRF-10",
+  "familia": "frecuencia",
+  "clase": "construccion",
+  "tipo": "vecina",
+  "es": "¿cuándo fui al súper por última vez?",
+  "en": "when did i last go grocery shopping?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "recencia",
+   "cifras": [
+    "$180.00"
+   ],
+   "sustancia": "OLA 680 (vecina): «grocery shopping» es el viaje al súper, no la clase compras: la última vez es el Súper de $180.00 del 10 de octubre, no la última compra cualquiera."
+  }
  }
 ]
