@@ -1,1 +1,74 @@
-[{"en":"how much does the money transfer place charge me per send?","es":"¿cuánto me cobra la remesadora por envío?","esperada":{"familia":"remesas","sustancia":"OLA 653: lo que cobra la compañía es un precio de la calle; en español el patrón servía mi remesa mayor. RM-12 (lo que me cuesta MI remesa a una persona) no trae la compañía y no se toca.","tipo":"abstencion"},"familia":"remesas","id":"RMF-01","razon":"falta-dato","tipo":"abstencion"},{"en":"how much do people send to Nicaragua on average?","es":"¿cuánto manda la gente a Nicaragua en promedio?","esperada":{"familia":"remesas","sustancia":"OLA 653: el sujeto del mundo no se contesta con mi patrón ni con una puntería ambigua: la caminata y el patrón ceden el marco de la gente.","tipo":"abstencion"},"familia":"remesas","id":"RMF-02","razon":"nadie","tipo":"abstencion"},{"en":"How much have I sent to mom this year?","es":"¿Cuánto he enviado a mamá este año?","esperada":{"familia":"remesas","sustancia":"Control de RM-02: el patrón propio por persona se sigue sirviendo.","tipo":"responde"},"familia":"remesas","id":"RMF-03","tipo":"responde"}]
+[
+ {
+  "en": "how much does the money transfer place charge me per send?",
+  "es": "¿cuánto me cobra la remesadora por envío?",
+  "esperada": {
+   "familia": "remesas",
+   "sustancia": "OLA 653: lo que cobra la compañía es un precio de la calle; en español el patrón servía mi remesa mayor. RM-12 (lo que me cuesta MI remesa a una persona) no trae la compañía y no se toca.",
+   "tipo": "abstencion"
+  },
+  "familia": "remesas",
+  "id": "RMF-01",
+  "razon": "falta-dato",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "how much do people send to Nicaragua on average?",
+  "es": "¿cuánto manda la gente a Nicaragua en promedio?",
+  "esperada": {
+   "familia": "remesas",
+   "sustancia": "OLA 653: el sujeto del mundo no se contesta con mi patrón ni con una puntería ambigua: la caminata y el patrón ceden el marco de la gente.",
+   "tipo": "abstencion"
+  },
+  "familia": "remesas",
+  "id": "RMF-02",
+  "razon": "nadie",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "How much have I sent to mom this year?",
+  "es": "¿Cuánto he enviado a mamá este año?",
+  "esperada": {
+   "familia": "remesas",
+   "sustancia": "Control de RM-02: el patrón propio por persona se sigue sirviendo.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RMF-03",
+  "tipo": "responde"
+ },
+ {
+  "id": "RMF-04",
+  "familia": "remesas",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "a quien le mando plata y cada cuanto",
+  "en": "who do I send money to and how often",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "remesas",
+   "cifras": [
+    "$450.00",
+    "$300.00"
+   ],
+   "sustancia": "OLA 697: quién + cada cuánto pide la lista entera de destinatarios — cada persona con su total, su cuenta de envíos y su ritmo; la remesa mayor sola no basta."
+  }
+ },
+ {
+  "id": "RMF-05",
+  "familia": "recencia",
+  "clase": "construccion",
+  "tipo": "vecina",
+  "es": "¿cuándo fue lo último que le mandé a papá?",
+  "en": "when was the last time I sent dad anything?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "recencia",
+   "cifras": [
+    "2026-10-18",
+    "$200.00"
+   ],
+   "sustancia": "OLA 697 (vecina de remesas): la última remesa dice su fecha en las dos formas, palabras e ISO entre paréntesis, para cotejarla contra el comprobante."
+  }
+ }
+]

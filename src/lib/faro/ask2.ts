@@ -3290,9 +3290,18 @@ function recenciaAnswer(c: Ctx, folded: string): BankResult | null {
   const when = exactDay
     ? L(c.lang, `el ${fmtFecha(c, lineDate(last))}`, `on ${fmtFecha(c, lineDate(last))}`)
     : L(c.lang, `en ${MONTH_WORDS_ES[Number(last.monthKey.slice(5, 7)) - 1]} de ${last.monthKey.slice(0, 4)}`, `in ${MONTH_WORDS_EN[Number(last.monthKey.slice(5, 7)) - 1]} ${last.monthKey.slice(0, 4)}`);
+  /* OLA 697 (examen sellado, vecina de remesas): la última
+   * REMESA dice su fecha en las dos formas — la remesa es
+   * el envío que se rastrea contra el comprobante, y su
+   * fecha en palabras sola no alcanzaba para cotejarla:
+   * la ISO va entre paréntesis tras la fecha en palabras,
+   * como la familia de las fechas la asentó en la 688.
+   * Solo la línea de remesa la gana; las demás ramas de
+   * recencia quedan como estaban. */
+  const isoTag697 = exactDay && roleOf(c.state, last.categoryId) === "remittance" ? ` (${lineDate(last)})` : "";
   const verdict = store && /tienda|store/.test(folded)
     ? L(c.lang, `Tu última tienda fue ${store}: «${last.concept}», ${c.money(view(c, last))}, ${when}.`, `Your last store was ${store}: "${last.concept}", ${c.money(view(c, last))}, ${when}.`)
-    : L(c.lang, `Esto fue ${what}: «${last.concept}», ${c.money(view(c, last))}, ${when}.`, `This was ${what}: "${last.concept}", ${c.money(view(c, last))}, ${when}.`);
+    : L(c.lang, `Esto fue ${what}: «${last.concept}», ${c.money(view(c, last))}, ${when}${isoTag697}.`, `This was ${what}: "${last.concept}", ${c.money(view(c, last))}, ${when}${isoTag697}.`);
   return {
     kind: "answer", family: "recencia", verdict,
     pieces: [{ label: last.concept, minor: view(c, last) }],
@@ -6439,6 +6448,33 @@ function remesasAnswer(c: Ctx, folded = ""): BankResult {
       kind: "answer", family: "remesas",
       verdict: L(c.lang, `En ${p.label} no anotaste ningún envío.${lastEntry ? ` Tu último envío anotado fue a ${latest.person?.name ?? "sin persona"} el ${fmtFecha(c, lastEntry.date)} (${c.money(c.display === "USD" ? lastEntry.usd : lastEntry.nio)}).` : ""}`, `In ${p.label} you recorded no sends.${lastEntry ? ` Your last recorded send was to ${latest.person?.name ?? "no person"} on ${fmtFecha(c, lastEntry.date)} (${c.money(c.display === "USD" ? lastEntry.usd : lastEntry.nio)}).` : ""}`),
       pieces: [], note: null, source: ["remesas.personas", "asesor.lectura"], lines: 0,
+      actions: reportDoor(c, "remesas.personas", "Verlo en Remesas", "See it in Remittances"),
+    };
+  }
+  /* OLA 697 (examen sellado, cifras de remesas): «¿A QUIÉN
+   * LE MANDO PLATA Y CADA CUÁNTO?» NO ES LA REMESA MAYOR —
+   * la pregunta pide la lista entera de destinatarios con
+   * su ritmo, y la cola de la familia coronaba solo al
+   * mayor: el segundo destinatario quedaba fuera del
+   * veredicto y su total no se decía. Con la forma de
+   * lista (quién + cada cuánto) y dos o más destinatarios
+   * con envíos, el veredicto es la lista: cada persona
+   * con su total, su cuenta de envíos y su ritmo por mes
+   * con envíos. */
+  if (withMoney.length >= 2 && /(a quien|a quienes|quienes|who)\b/.test(folded) && /(cada cuanto|cada cuando|how often|con que frecuencia|que tan seguido|how frequently)/.test(folded)) {
+    const parts697 = withMoney.map((r) => {
+      const h = remitHistory(c.state, r.id);
+      const mset = new Set(h.map((x) => x.monthKey)).size || 1;
+      const avgR = Math.round(h.reduce((a, x) => a + convertMinor(x.amountMinor, x.currency, c.display, c.rateE4), 0) / mset);
+      const cnt = r.count === 1 ? L(c.lang, "1 envío", "1 send") : L(c.lang, `${r.count} envíos`, `${r.count} sends`);
+      return L(c.lang, `${r.person?.name ?? "Sin persona"}: ${c.money(c.display === "USD" ? r.all.usd : r.all.nio)} en total (${cnt}, ${c.money(avgR)} por mes con envíos)`, `${r.person?.name ?? "No person"}: ${c.money(c.display === "USD" ? r.all.usd : r.all.nio)} in total (${cnt}, ${c.money(avgR)} per month with sends)`);
+    });
+    return {
+      kind: "answer", family: "remesas",
+      verdict: L(c.lang, `Le mandas plata a: ${parts697.join("; ")}.`, `You send money to: ${parts697.join("; ")}.`),
+      pieces: withMoney.map((r) => ({ label: r.person?.name ?? L(c.lang, "Sin persona", "No person"), minor: c.display === "USD" ? r.all.usd : r.all.nio })),
+      note: L(c.lang, "El ritmo de cada persona cuenta solo sus meses con envíos.", "Each person's pace counts only their months with sends."),
+      source: ["remesas.personas", "asesor.lectura"], lines: withMoney.reduce((a, r) => a + r.count, 0),
       actions: reportDoor(c, "remesas.personas", "Verlo en Remesas", "See it in Remittances"),
     };
   }

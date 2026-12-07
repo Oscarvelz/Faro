@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.697", date: "2026-12-07", level: "menor",
+    title: { es: "La lista de destinatarios se dice entera", en: "The recipients list is said whole" },
+    points: {
+      es: ["«¿A quién le mando plata y cada cuánto?» trae la lista entera, cada persona con su total y su ritmo, y la última remesa dice su fecha en palabras y en su forma corta."],
+      en: ["“Who do I send money to and how often?” brings the whole list, each person with their total and their pace, and the last remittance says its date in words and in its short form."],
+    },
+  },
+  {
     version: "1.3.696", date: "2026-12-07", level: "menor",
     title: { es: "La propuesta nombra sus partes", en: "The proposal names its parts" },
     points: {
