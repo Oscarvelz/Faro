@@ -5824,3 +5824,12 @@ Orden de Oscar desde su teléfono: al deslizar en Central para cruzar de los len
 - El censo de caras y agregadores (E12-1) enumera las dos caras nuevas de la ola con su clase y su razón.
 - El Manual lo cuenta en el tema «Preguntar al Asesor». Novedades: la nota nace MENOR.
 - Redes: suite 4.879/4.879, regresión 2.334·0·0 (69 bancos), formas 369·0·0 (con el banco porque-formas crecido a 12·0·0), quemado 451·371·108 (solo se mueve porque, 5·8·2 → 9·6·0; ningún bien perdido), tsc en su base de 3. Las cifras reales de la clase 3 bajan de 82 a 78; los mal que quedan en la familia son cuatro de solo formato y los dos declarados en la ola 645 (S-porque-11/14).
+
+## 1.3.687 — 2026-12-07 · CIFRAS XIII: los gustos (clase 3 del examen sellado)
+
+- EL MONTO DESNUDO INGLÉS SE OYE: «can I spend 500 on treats?» y «if I drop 400 on treats?» llegaban sin monto — el intérprete no oye el número pelado tras el verbo inglés — y la familia contestaba la capacidad sin juzgar nada. La familia lee ahora el primer número del texto, con las reglas de separador de la ola 685, solo cuando el intérprete calló.
+- EL MONTO EN PALABRA SE OYE: «¿me puedo volar mil en gustos?» y «can I blow a grand on fun stuff?» son mil, y se juzgan. La reparación de la puerta deja «grand» como «grande» antes de que la familia lo lea; la palabra se oye en sus dos formas.
+- EL NO ALCANZA NOMBRA LA CIFRA: el veredicto de paso del techo («ese gusto es $500.00; libres hay $950.01, pero la regla solo deja $385.00») dice el monto preguntado antes de la resta, en las dos lenguas.
+- «MOVIES» ENCUENTRA EL CINE: el rótulo de la calle entra al filtro como candidato del concepto vivo «Cine», como «coffee» por el café en la ola 680; la historia del cine nombra sus $25.00 también en inglés.
+- El Manual lo cuenta en el tema «Preguntar al Asesor». Novedades: la nota nace MENOR.
+- Redes: suite 4.879/4.879, regresión 2.334·0·0 (69 bancos), formas 373·0·0 (con el banco gustos-formas crecido a 8·0·0), quemado 454·368·108 (solo se mueve gustos, 7·8·0 → 10·5·0; ningún bien perdido), tsc en su base de 3. Las cifras reales de la clase 3 bajan de 78 a 74; los mal que quedan en la familia: S-05 de solo formato ($1,000.00 contra el pin $1000.00, ya juzgado), el robo de S-06 en español (total, clase 4) y la declaración de capacidad de S-07, que es costura de frontera y no de cifras.
