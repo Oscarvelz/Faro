@@ -10540,9 +10540,32 @@ function simuladorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   }
   const guessed = plan.debts.some((d) => d.aprGuess);
   const leftSim679 = plan.debts.reduce((a, d) => a + d.left, 0);
+  /* OLA 689 (examen sellado, cifras de simulador): LA DEUDA
+   * NOMBRADA SE NOMBRA CON SU SALDO — la doctrina asentada
+   * del banco (SM-08/SM-10) manda que nombrar una deuda NO
+   * achica el ensayo: el motor corre el plan entero. Pero el
+   * veredicto servía el total y su fecha sin nombrar jamás el
+   * saldo de la deuda preguntada («si le meto 100 al mes a la
+   * visa» no oía los $600.00 de la Visa; «pagando 150 al
+   * préstamo del banco» no oía sus $400.00). El ensayo no
+   * cambia; el veredicto gana la frase que nombra la deuda
+   * nombrada con su saldo y dice que el ensayo corre entero.
+   * Solo con UNA deuda nombrada sin ambigüedad (por nombre o
+   * por clase) y más de una en el plan. */
+  const byName689 = plan.debts.filter((d) => foldQ(d.name).split(/\s+/).some((w) => w.length >= 4 && folded.includes(w)));
+  const named689 = plan.debts.length > 1
+    ? byName689.length === 1
+      ? byName689[0]
+      : byName689.length === 0
+        ? (() => { const bc = plan.debts.filter((d) => (/(tarjeta|card)/.test(folded) && d.card) || (/(prestamo|loan)/.test(folded) && !d.card)); return bc.length === 1 ? bc[0] : undefined; })()
+        : undefined
+    : undefined;
+  const namedTxt689 = named689
+    ? L(c.lang, ` De ese total, la deuda que nombras, «${named689.name}», son ${c.money(named689.left)}: el ensayo corre el plan entero, no esa deuda sola.`, ` Of that total, the debt you name, "${named689.name}", is ${c.money(named689.left)}: the trial runs the whole plan, not that debt alone.`)
+    : "";
   return {
     kind: "answer", family: "simulador",
-    verdict: L(c.lang, `Pagando ${c.money(newBudget)} al mes${isExtra ? ` (tu ritmo de ${c.money(plan.budget)} más los ${c.money(brought)} extra)` : ""} sobre los ${c.money(leftSim679)} que quedan, sales de deudas en ${run.months} mes${run.months === 1 ? "" : "es"} — terminas en ${whenLabel} — y el interés total del camino es ${c.money(run.interest)}.${cmp}`, `Paying ${c.money(newBudget)} a month${isExtra ? ` (your ${c.money(plan.budget)} pace plus the ${c.money(brought)} extra)` : ""} on the ${c.money(leftSim679)} still owed, you're debt-free in ${run.months} month${run.months === 1 ? "" : "s"} — done in ${whenLabel} — and the path's total interest is ${c.money(run.interest)}.${cmp}`),
+    verdict: L(c.lang, `Pagando ${c.money(newBudget)} al mes${isExtra ? ` (tu ritmo de ${c.money(plan.budget)} más los ${c.money(brought)} extra)` : ""} sobre los ${c.money(leftSim679)} que quedan, sales de deudas en ${run.months} mes${run.months === 1 ? "" : "es"} — terminas en ${whenLabel} — y el interés total del camino es ${c.money(run.interest)}.${cmp}${namedTxt689}`, `Paying ${c.money(newBudget)} a month${isExtra ? ` (your ${c.money(plan.budget)} pace plus the ${c.money(brought)} extra)` : ""} on the ${c.money(leftSim679)} still owed, you're debt-free in ${run.months} month${run.months === 1 ? "" : "s"} — done in ${whenLabel} — and the path's total interest is ${c.money(run.interest)}.${cmp}${namedTxt689}`),
     pieces: [{ label: L(c.lang, "El interés del camino", "The path's interest"), minor: run.interest }, ...(base && newBudget !== plan.budget ? [{ label: L(c.lang, "Interés contra tu ritmo", "Interest vs your pace"), minor: base.interest - run.interest }] : [])],
     note: L(c.lang, `El supuesto, dicho: el motor del propio Plan de la app, atacando ${plan.order === "avalanche" ? "la deuda más cara primero" : "la deuda más pequeña primero"}, tasas fijas y ningún cargo nuevo a las tarjetas.${guessed ? " Una de las tasas es estimada por la app: el resultado hereda esa estima." : ""}`, `The assumption, stated: the app's own Plan engine, attacking ${plan.order === "avalanche" ? "the most expensive debt first" : "the smallest debt first"}, fixed rates and no new card charges.${guessed ? " One rate is the app's estimate: the result inherits it." : ""}`),
     source: ["cobros.plan"], lines: plan.debts.length,
@@ -17892,7 +17915,36 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
         if (f.balance <= 0) return { card, f, text: L(c.lang, `«${card.name}» está en cero: no debes nada en ella.`, `"${card.name}" is at zero: you owe nothing on it.`) };
         return { card, f, text: L(c.lang, `En «${card.name}» debes ${c.money(f.balance)}.`, `On "${card.name}" you owe ${c.money(f.balance)}.`) };
       });
-      return { kind: "answer", family: "deudas", verdict: parts.map((p) => p.text).join(" "), pieces: parts.map((p) => ({ label: p.card.name, minor: p.f.balance })), note: null, source: ["cobros.debo", "cobros.tarjetas"], lines: 0, actions: reportDoor(c, "cobros.tarjetas", "Verlo en Cobros · Tarjetas", "See it in Payments · Cards") };
+      /* OLA 689 (examen sellado, cifras de simulador, vecina
+       * deudas): EL PAR NOMBRADO SE SUMA — «entre la visa y el
+       * banco cuánto ando debiendo» nombraba las dos deudas y
+       * esta rama contestaba solo la tarjeta: el préstamo
+       * nombrado no entraba y la suma del par no salía nunca.
+       * Con un préstamo también nombrado, su parte entra con
+       * su saldo; y con el marco del par («entre» / «between»)
+       * y dos o más deudas nombradas, el veredicto cierra con
+       * la suma de lo nombrado. Sin préstamo nombrado, la
+       * forma asentada de la tarjeta sola no se toca. */
+      const loans689 = loansOf(c.state).filter((x) => !x.archived);
+      const namedLoans689 = loans689.filter((l) => {
+        const f = foldQ(l.lender);
+        if (f.length >= 3 && folded.includes(f)) return true;
+        /* El nombre propio no se traduce, pero su rótulo de la
+         * calle en la otra lengua sí lo nombra: el préstamo del
+         * «Banco» es «the bank» en la pregunta inglesa, como
+         * «coffee» nombra al Café en el filtro. */
+        if (f === "banco" && /\bbank\b/.test(folded)) return true;
+        return f.split(/\s+/).some((w) => w.length >= 4 && folded.includes(w));
+      });
+      const loanParts689 = namedLoans689.map((l) => {
+        const left = convertMinor(loanState(c.state, l, c.today).left, l.currency, c.display, c.rateE4);
+        return { label: l.lender, minor: left, text: L(c.lang, `En «${l.lender}» debes ${c.money(left)}.`, `On "${l.lender}" you owe ${c.money(left)}.`) };
+      });
+      const allParts689 = [...parts.map((p) => ({ label: p.card.name, minor: p.f.balance, text: p.text })), ...loanParts689];
+      const sumTxt689 = allParts689.length >= 2 && /(entre|between)/.test(folded)
+        ? L(c.lang, ` Sumando lo nombrado: debes ${c.money(allParts689.reduce((a, p) => a + p.minor, 0))} en total.`, ` Adding up what's named: you owe ${c.money(allParts689.reduce((a, p) => a + p.minor, 0))} in all.`)
+        : "";
+      return { kind: "answer", family: "deudas", verdict: allParts689.map((p) => p.text).join(" ") + sumTxt689, pieces: allParts689.map((p) => ({ label: p.label, minor: p.minor })), note: null, source: ["cobros.debo", "cobros.tarjetas"], lines: 0, actions: reportDoor(c, "cobros.tarjetas", "Verlo en Cobros · Tarjetas", "See it in Payments · Cards") };
       }
     }
   }

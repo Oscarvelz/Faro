@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.689", date: "2026-12-07", level: "menor",
+    title: { es: "La deuda nombrada se nombra con su saldo", en: "A named debt is named with its balance" },
+    points: {
+      es: ["El ensayo de una deuda nombrada sigue corriendo el plan entero, pero el veredicto ya nombra esa deuda con su saldo: «de ese total, la Visa que nombras son $600.00», y dice que el ensayo corre entero.",
+        "Y cuando nombras dos deudas juntas («entre la visa y el banco, ¿cuánto ando debiendo?»), la respuesta trae las dos partes y su suma."],
+      en: ["A trial naming one debt still runs the whole plan, but the verdict now names that debt with its balance: “of that total, the Visa you name is $600.00”, and says the trial runs whole.",
+        "And when you name two debts together (“between the visa and the bank, how much am I in for?”), the answer brings both parts and their sum."],
+    },
+  },
+  {
     version: "1.3.688", date: "2026-12-07", level: "menor",
     title: { es: "Las fechas se dicen en dos formas", en: "Dates are said in two forms" },
     points: {

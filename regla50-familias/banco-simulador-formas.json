@@ -1,1 +1,89 @@
-[{"en":"if I pay 200 a month on the car loan","es":"si pago 200 al mes a la deuda del carro","esperada":{"familia":"simulador","sustancia":"OLA 653: el ensayo corría sobre todas las deudas y servía su fecha como si fuera la del carro, que no vive en el libro. La deuda nombrada exige vivir entre las del plan.","tipo":"abstencion"},"familia":"simulador","id":"SMF-01","razon":"falta-dato","tipo":"abstencion"},{"en":"if my brother pays 100 a month, when does he get out?","es":"si mi hermano paga 100 al mes, ¿cuándo sale él?","esperada":{"familia":"simulador","sustancia":"OLA 653: el simulador cedía por parentesco y la factibilidad servía mi chequeo para el pago de mi hermano. La cesión del sujeto-tercero vive en la cabeza compartida de capacidad y factibilidad.","tipo":"abstencion"},"familia":"simulador","id":"SMF-02","razon":"nadie","tipo":"abstencion"},{"en":"if I pay 300 a month on my debts, when am I out?","es":"si pago 300 al mes a mis deudas, ¿cuándo salgo?","esperada":{"familia":"simulador","sustancia":"Control: el ensayo sin deuda nombrada se sigue corriendo.","tipo":"responde"},"familia":"simulador","id":"SMF-03","tipo":"responde"}]
+[
+ {
+  "en": "if I pay 200 a month on the car loan",
+  "es": "si pago 200 al mes a la deuda del carro",
+  "esperada": {
+   "familia": "simulador",
+   "sustancia": "OLA 653: el ensayo corría sobre todas las deudas y servía su fecha como si fuera la del carro, que no vive en el libro. La deuda nombrada exige vivir entre las del plan.",
+   "tipo": "abstencion"
+  },
+  "familia": "simulador",
+  "id": "SMF-01",
+  "razon": "falta-dato",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "if my brother pays 100 a month, when does he get out?",
+  "es": "si mi hermano paga 100 al mes, ¿cuándo sale él?",
+  "esperada": {
+   "familia": "simulador",
+   "sustancia": "OLA 653: el simulador cedía por parentesco y la factibilidad servía mi chequeo para el pago de mi hermano. La cesión del sujeto-tercero vive en la cabeza compartida de capacidad y factibilidad.",
+   "tipo": "abstencion"
+  },
+  "familia": "simulador",
+  "id": "SMF-02",
+  "razon": "nadie",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "if I pay 300 a month on my debts, when am I out?",
+  "es": "si pago 300 al mes a mis deudas, ¿cuándo salgo?",
+  "esperada": {
+   "familia": "simulador",
+   "sustancia": "Control: el ensayo sin deuda nombrada se sigue corriendo.",
+   "tipo": "responde"
+  },
+  "familia": "simulador",
+  "id": "SMF-03",
+  "tipo": "responde"
+ },
+ {
+  "clase": "construccion",
+  "id": "SMF-04",
+  "familia": "simulador",
+  "es": "si le meto 100 al mes a la visa, ¿cuándo la termino?",
+  "en": "if I put 100 a month on the visa, when do I finish it?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "simulador",
+   "cifras": [
+    "$100.00",
+    "$600.00"
+   ],
+   "sustancia": "OLA 689: el ensayo corre el plan entero (doctrina SM-08), pero el veredicto nombra la deuda nombrada con su saldo."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "SMF-05",
+  "familia": "simulador",
+  "es": "pagando 150 al mes el préstamo del banco, ¿cuándo lo liquido?",
+  "en": "paying 150 a month on the bank loan, when do I clear it?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "simulador",
+   "cifras": [
+    "$150.00",
+    "$400.00"
+   ],
+   "sustancia": "OLA 689: el préstamo nombrado se nombra con sus $400.00 en el veredicto del plan entero."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "SMF-06",
+  "familia": "simulador",
+  "es": "entre la visa y el banco, ¿cuánto ando debiendo?",
+  "en": "between the visa and the bank, how much am I in for?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "deudas",
+   "cifras": [
+    "$600.00",
+    "$400.00",
+    "$1,000.00"
+   ],
+   "sustancia": "OLA 689, control vecina: el par nombrado (tarjeta y préstamo) se sirve con las dos partes y su suma; «the bank» nombra al préstamo del Banco."
+  }
+ }
+]
