@@ -241,9 +241,13 @@ describe("ola6 · los temas re-asentados viven en el modo de su función", () =>
     // Esencial por la misma lectura de su capítulo (su función es
     // account.name, como la de los dos nombres). La distribución
     // se mueve a 140 · 113 · 131 sobre 384.
+    // ENMIENDA VENTANA DE AVISOS (1.3.667): nace «ventana-avisos»,
+    // Esencial como su capítulo. La distribución se mueve a
+    // 141 · 113 · 131 sobre 385. (La valla quedó sin actualizar en
+    // la 667 y la cazó la suite de la 668.)
     const count = (m: Mode) => MANUAL_TOPICS.filter((t) => topicMode(t) === m).length;
-    assert.equal(MANUAL_TOPICS.length, 384);
-    assert.equal(count("esencial"), 140);
+    assert.equal(MANUAL_TOPICS.length, 385);
+    assert.equal(count("esencial"), 141);
     assert.equal(count("ritmo"), 113);
     assert.equal(count("completo"), 131);
   });

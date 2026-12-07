@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.668",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "Los «si» nombran cada cifra",
+      en: "The what-ifs name every figure",
+    },
+    points: {
+      es: [
+        "Si preguntas «si pago 100 de luz y 60 de agua», la respuesta nombra cada monto, no solo la suma.",
+        "Si una línea sube de precio o te bajan el sueldo, la respuesta dice también en cuánto queda tu mes.",
+      ],
+      en: [
+        "If you ask “if I pay 100 for power and 60 for water,” the answer names each amount, not just the sum.",
+        "If a line's price rises or your pay drops, the answer also says where your month lands.",
+      ],
+    },
+  },
+  {
     version: "1.3.667",
     date: "2026-12-06",
     level: "grande",

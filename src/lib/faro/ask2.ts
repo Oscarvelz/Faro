@@ -8329,9 +8329,21 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
   // del texto crudo es la señal de la otra lectura (la
   // confirmación: «sí, ya sé que tengo 300»): no cambia la
   // cuenta, se DECLARA en la nota.
+  /* OLA 668 (examen sellado, clase 3 · hipotético): el tener
+   * inglés contraído — «i've got 200» tokeniza como
+   * [i, ve, got, 200] y ningún token era «have», así que la
+   * premisa no se veía y el camino general sumaba la partida y
+   * el gasto como un solo gasto de $275. El «got» con «ve» o
+   * «have» delante es el tener de la frase; el «got» a secas
+   * («i got paid») no lo es y no entra. */
+  const tenerIdxOf668 = (toks: string[]): number => {
+    const direct = toks.findIndex((t) => /^(tengo|tuviera|tuviese|tendria|have|had)$/.test(t));
+    if (direct >= 0) return direct;
+    return toks.findIndex((t, i) => t === "got" && (toks[i - 1] === "ve" || toks[i - 1] === "have"));
+  };
   const premise72 = ((): { va: VerbAmount; named: boolean } | null => {
     const toks = verbAll.toks;
-    const tenerIdx = toks.findIndex((t) => /^(tengo|tuviera|tuviese|tendria|have|had)$/.test(t));
+    const tenerIdx = tenerIdxOf668(toks);
     if (tenerIdx < 0) return null;
     const va = verbAll.list.find((v) => v.start > tenerIdx && !toks.slice(tenerIdx + 1, v.start).some((t) => /^(gast\w*|spend|spent|compr\w*|buy|bought)$/.test(t))
       // REGLA DE 50 DE HIPOTÉTICO (2026-12-03): la cifra de
@@ -8442,7 +8454,7 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
     const onNamedAccount = /(tengo|hay|tuviera|tuviese).{0,30}\b(en|de) (mi )?(cuenta|paypal|banco|tarjeta|ahorros?)\b/.test(folded);
     if (asksLeft && !onNamedAccount && verbAll.list.length >= 1) {
       const toks = verbAll.toks;
-      const tenerIdx = toks.findIndex((t) => /^(tengo|tuviera|tuviese|tendria|have|had)$/.test(t));
+      const tenerIdx = tenerIdxOf668(toks);
       const startVA = tenerIdx >= 0 ? verbAll.list.find((v) => v.start > tenerIdx && !toks.slice(tenerIdx + 1, v.start).some((t) => /^(gast\w*|spend|spent|compr\w*|buy|bought)$/.test(t))) : undefined;
       if (startVA) {
         const after = verbAll.list.filter((v) => v.start >= startVA.end);
@@ -8524,9 +8536,17 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
         const spendNow = monthLines.reduce((a, l) => a + view(c, l), 0);
         const spendNew = spendNow - oldV + newV;
         const diff = newV - oldV;
+        /* OLA 668 (examen sellado, clase 3 · hipotético): el
+         * veredicto caminaba el gasto del mes pero no decía qué
+         * le pasa a la QUEDA, que es lo que la pregunta mira —
+         * «y si el internet sube a 65?» recibía el gasto nuevo y
+         * el delta sin el $735.00 en que el mes quedaría. La
+         * queda nueva es la de hoy menos el mismo delta, y se
+         * nombra al final del veredicto. */
+        const left24 = leftToday628();
         return {
           kind: "answer", family: "hipotetico",
-          verdict: L(c.lang, `Si «${line.concept}» costara ${c.money(newV)} en vez de ${c.money(oldV)}, este mes gastarías ${c.money(spendNew)} en vez de ${c.money(spendNow)}: ${diff >= 0 ? `${c.money(diff)} más` : `${c.money(-diff)} menos`}.`, `If "${line.concept}" cost ${c.money(newV)} instead of ${c.money(oldV)}, this month you'd spend ${c.money(spendNew)} instead of ${c.money(spendNow)}: ${diff >= 0 ? `${c.money(diff)} more` : `${c.money(-diff)} less`}.`),
+          verdict: L(c.lang, `Si «${line.concept}» costara ${c.money(newV)} en vez de ${c.money(oldV)}, este mes gastarías ${c.money(spendNew)} en vez de ${c.money(spendNow)}: ${diff >= 0 ? `${c.money(diff)} más` : `${c.money(-diff)} menos`}. Tu queda del mes pasaría de ${c.money(left24)} a ${c.money(left24 - diff)}.`, `If "${line.concept}" cost ${c.money(newV)} instead of ${c.money(oldV)}, this month you'd spend ${c.money(spendNew)} instead of ${c.money(spendNow)}: ${diff >= 0 ? `${c.money(diff)} more` : `${c.money(-diff)} less`}. Your month's left would go from ${c.money(left24)} to ${c.money(left24 - diff)}.`),
           pieces: [{ label: line.concept, minor: oldV }, { label: L(c.lang, "El mes con el cambio", "The month with the change"), minor: spendNew }],
           note: L(c.lang, "El supuesto, dicho: solo cambia esa línea — todo lo demás queda como está anotado, y nada se movió en tu libro.", "The assumption, stated: only that line changes — everything else stays as recorded, and nothing moved in your book."),
           source: ["libros.lineas"], lines: named.length,
@@ -8967,11 +8987,25 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
         ? L(c.lang, `tu capacidad de gustos de hoy (${c.money(base)})`, `your treat capacity today (${c.money(base)})`)
         : L(c.lang, `lo que te queda hoy (${c.money(base)})`, `what you have left today (${c.money(base)})`);
   const foreignOne = amountsMov.length === 1 && amountsMov[0].currency !== c.display ? amountsMov[0] : null;
+  /* OLA 668 (examen sellado, clase 3 · hipotético): con dos o
+   * más gastos traídos, el veredicto los fundía en la suma
+   * («menos los $160.00») y ninguna de las cifras de la
+   * pregunta se leía en la respuesta. La suma se queda y cada
+   * monto se nombra entre paréntesis, en su orden — solo las
+   * cifras: el rótulo que el lector ata al último monto se
+   * come la cola de la pregunta («agua cuanto me queda») y no
+   * es seguro de repetir. */
+  const enumMov = amountsMov.map((a) => c.money(disp(a)));
+  const enumTxt = enumMov.length > 2
+    ? `${enumMov.slice(0, -1).join(", ")} ${L(c.lang, "y", "and")} ${enumMov[enumMov.length - 1]}`
+    : enumMov.join(` ${L(c.lang, "y", "and")} `);
   const sumText = foreignOne
     ? L(c.lang, `tus ${formatMoney(foreignOne.minor, foreignOne.currency, c.lang)} (que son ${c.money(sumMov)} con la tasa de tu Mesa de cambio)`, `your ${formatMoney(foreignOne.minor, foreignOne.currency, c.lang)} (which is ${c.money(sumMov)} at your Exchange desk's rate)`)
     : incomeSide
       ? L(c.lang, `los ${c.money(sumMov)} que entrarían`, `the ${c.money(sumMov)} coming in`)
-      : L(c.lang, `los ${c.money(sumMov)} que gastarías`, `the ${c.money(sumMov)} you'd spend`);
+      : amountsMov.length >= 2
+        ? L(c.lang, `los ${c.money(sumMov)} que gastarías (${enumTxt})`, `the ${c.money(sumMov)} you'd spend (${enumTxt})`)
+        : L(c.lang, `los ${c.money(sumMov)} que gastarías`, `the ${c.money(sumMov)} you'd spend`);
   return {
     kind: "answer", family: "hipotetico",
     verdict: incomeSide
@@ -10873,7 +10907,13 @@ function ingresoHabitualAnswer(c: Ctx, folded: string): BankResult | null {
 
 function ingresoSensibilidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
   if (!/(bajan|baja|bajara|recort|reduc|drops?|drop|cut|lower|reduced?)/.test(folded)) return null;
-  if (!/(sueldo|salario|ingreso|salary|paycheck|income|wage|paga)/.test(folded)) return null;
+  /* OLA 668 (examen sellado, clase 3 · hipotético): el sustantivo
+   * inglés «pay» a secas — «what if my pay drops to $1,200?»
+   * callaba porque la puerta de sustantivos traía paga, salary y
+   * paycheck pero no «pay». Entra con borde de palabra: «payment»
+   * no es el sueldo y el verbo «pay» suelto no abre esta puerta
+   * (lo gobierna el verbo de baja que la acompaña). */
+  if (!/(sueldo|salario|ingreso|salary|paycheck|income|wage|paga|\bpay\b)/.test(folded)) return null;
   const src = ingresoConcepto(c, folded);
   if (!src) return null;
   const base = src.thisMonth > 0 ? src.thisMonth : src.typical;
@@ -10908,10 +10948,16 @@ function ingresoSensibilidadAnswer(c: Ctx, folded: string, raw: string): BankRes
   const booked = src.thisMonth > 0;
   const closeNow = booked ? reading.left : null;
   const closeNew = booked ? reading.left - delta : null;
+  /* OLA 668 (examen sellado, clase 3 · hipotético): el veredicto
+   * con el mes anotado nombraba los dos extremos de la baja pero
+   * nunca su tamaño — «¿y si me bajan el sueldo un 10%?» recibía
+   * el 1,500 y el 1,350 sin el $150.00 que es la baja misma. La
+   * rama del mes típico ya lo nombraba («perdería $X de entrada»);
+   * la del mes anotado lo nombra ahora en su primera frase. */
   return {
     kind: "answer", family: "hipotetico",
     verdict: booked
-      ? L(c.lang, `Si ${src.name} baja de ${c.money(base)} a ${c.money(newAmt)}${pctTxt}, este mes cierra en ${c.money(closeNew!)} en vez de ${c.money(closeNow!)}: ${closeNew! >= 0 ? `sigue cerrando en positivo, con ${c.money(closeNew!)} de margen` : `el mes pasa a negativo por ${c.money(-closeNew!)}`}. El supuesto, dicho: la baja corre el mes entero y todo lo demás queda igual — es el escenario de tu pregunta, no un hecho anotado.`, `If ${src.name} drops from ${c.money(base)} to ${c.money(newAmt)}${pctTxt}, this month closes at ${c.money(closeNew!)} instead of ${c.money(closeNow!)}: ${closeNew! >= 0 ? `it still closes positive, with ${c.money(closeNew!)} of room` : `the month goes negative by ${c.money(-closeNew!)}`}. The assumption, stated: the cut runs the whole month and everything else stays the same — it's your question's scenario, not a recorded fact.`)
+      ? L(c.lang, `Si ${src.name} baja ${c.money(delta)}, de ${c.money(base)} a ${c.money(newAmt)}${pctTxt}, este mes cierra en ${c.money(closeNew!)} en vez de ${c.money(closeNow!)}: ${closeNew! >= 0 ? `sigue cerrando en positivo, con ${c.money(closeNew!)} de margen` : `el mes pasa a negativo por ${c.money(-closeNew!)}`}. El supuesto, dicho: la baja corre el mes entero y todo lo demás queda igual — es el escenario de tu pregunta, no un hecho anotado.`, `If ${src.name} drops ${c.money(delta)}, from ${c.money(base)} to ${c.money(newAmt)}${pctTxt}, this month closes at ${c.money(closeNew!)} instead of ${c.money(closeNow!)}: ${closeNew! >= 0 ? `it still closes positive, with ${c.money(closeNew!)} of room` : `the month goes negative by ${c.money(-closeNew!)}`}. The assumption, stated: the cut runs the whole month and everything else stays the same — it's your question's scenario, not a recorded fact.`)
       : L(c.lang, `Si ${src.name} baja de ${c.money(base)} a ${c.money(newAmt)}${pctTxt}, tu mes típico perdería ${c.money(delta)} de entrada: es la resta de tu escenario, con todo lo demás igual. Este mes esa entrada aún no está anotada, así que la cuenta corre sobre tu mes típico, no sobre el mes en curso.`, `If ${src.name} drops from ${c.money(base)} to ${c.money(newAmt)}${pctTxt}, your typical month would lose ${c.money(delta)} of income: that's your scenario's subtraction, with everything else the same. That income isn't recorded yet this month, so the math runs on your typical month, not the current one.`),
     pieces: [{ label: L(c.lang, `${src.name} hoy`, `${src.name} today`), minor: base }, { label: L(c.lang, "Con la baja", "With the cut"), minor: newAmt }, ...(closeNew !== null ? [{ label: L(c.lang, "El mes cerraría", "The month would close"), minor: closeNew }] : [{ label: L(c.lang, "Lo que se pierde al mes", "Lost per month"), minor: -delta }])],
     note: null, source: ["asesor.lectura", "libros.lineas"], lines: 0,
