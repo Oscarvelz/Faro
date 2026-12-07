@@ -5833,3 +5833,12 @@ Orden de Oscar desde su teléfono: al deslizar en Central para cruzar de los len
 - «MOVIES» ENCUENTRA EL CINE: el rótulo de la calle entra al filtro como candidato del concepto vivo «Cine», como «coffee» por el café en la ola 680; la historia del cine nombra sus $25.00 también en inglés.
 - El Manual lo cuenta en el tema «Preguntar al Asesor». Novedades: la nota nace MENOR.
 - Redes: suite 4.879/4.879, regresión 2.334·0·0 (69 bancos), formas 373·0·0 (con el banco gustos-formas crecido a 8·0·0), quemado 454·368·108 (solo se mueve gustos, 7·8·0 → 10·5·0; ningún bien perdido), tsc en su base de 3. Las cifras reales de la clase 3 bajan de 78 a 74; los mal que quedan en la familia: S-05 de solo formato ($1,000.00 contra el pin $1000.00, ya juzgado), el robo de S-06 en español (total, clase 4) y la declaración de capacidad de S-07, que es costura de frontera y no de cifras.
+
+## 1.3.688 — 2026-12-07 · CIFRAS XIV: el calendario (clase 3 del examen sellado, cierra el grupo de 4)
+
+- LA FECHA SE DICE EN SUS DOS FORMAS: cada fecha que el calendario nombra sale en palabras y en su forma ISO entre paréntesis — «vence el 28 de octubre de 2026 (2026-10-28)» — en todas las ramas de la familia (vencimientos, devoluciones, día de la semana, fin de mes, día de paga, distancias y aritmética). La medición de la clase 3 había fallado cuatro como cifras reales ausentes: la fecha en palabras sola no fija el día sin ambigüedad.
+- LA PUERTA INGLESA DE LOS DÍAS OYE SUS FORMAS: «how many days till it's due?», «in how many days does Carlos have to pay me back?» y «how many days does…» entran por la puerta de los días; las dos primeras las servían conteo y promedio contando otra cosa, y la tercera callaba.
+- LA ARITMÉTICA OYE LA DISTANCIA DETRÁS: «what's the date 10 days from now?» — la contracción y el «from now» sin «in» delante callaban en inglés; su gemela española ya contestaba.
+- De regalo, la misma puerta curó «how many days till the end of the month?» en inglés, que síntesis servía como proyección del cierre.
+- El Manual lo cuenta en el tema «Preguntar al Asesor». Novedades: la nota nace MENOR.
+- Redes: suite 4.879/4.879, regresión 2.334·0·0 (69 bancos), formas 378·0·0 (con el banco calendario-formas nuevo a 5·0·0), quemado 459·363·108 (solo se mueve calendario, 6·9·0 → 11·4·0; ningún bien perdido), tsc en su base de 3. Las cifras reales de la clase 3 bajan de 74 a 70 y el grupo de 4 queda cerrado. Los mal que quedan en la familia: los robos de S-01 y S-08 (clase 4), la cadena de S-06 (clase 5) y S-12 en español, declarado en la 654.
