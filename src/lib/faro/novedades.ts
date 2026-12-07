@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.679", date: "2026-12-07", level: "menor",
+    title: { es: "El plan de deudas se lee en el camino", en: "The debt plan reads along the way" },
+    points: {
+      es: ["El Asesor ahora lee tu plan en el mes que nombras: cuánto deberás en marzo, cuánto habrás pagado a fin de año, y la fecha de salida con lo que queda y tu ritmo."],
+      en: ["The Advisor now reads your plan at the month you name: how much you'll owe in March, how much you'll have paid by year end, and the payoff date with what's left and your pace."],
+    },
+  },
+  {
     version: "1.3.678",
     date: "2026-12-07",
     level: "grande",

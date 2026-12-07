@@ -318,6 +318,15 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
    * del contrafactual: esta calla y la cascada sigue. */
   if (/(sin gastar en|dejar de gastar|dejando de gastar|dejo de gastar|dejara de gastar|stop spending|stopped spending|without spending on)/.test(folded)) return null;
   if (/^(sin|without) (el |la |los |las |mi |the |my )/.test(folded) && /(guardad|ahorrad|saved|saving)/.test(folded)) return null;
+  /* OLA 679: EL MARCO DE LA FACTIBILIDAD no se proyecta —
+   * "does paying C$ 46,800 of the water tank in October fit
+   * without neglecting the weekly market run?" ganaba firma
+   * de proyección con el horizonte nuevo («in October») y el
+   * monto del pago leído como aporte: su pregunta es si el
+   * pago cabe sin descuidar otra cosa, y su casa es la
+   * factibilidad. El marco (pagar + caber/quedar corto/
+   * descuidar) cede entero. */
+  if (/(paying|pagar|pay)\b/.test(folded) && /(fit|fits|leave me short|come up short|short for|without (neglecting|affecting)|sin descuidar|me alcanza|alcanza para pagar)/.test(folded) && /(without|neglect|affect|short|descuidar|corto)/.test(folded)) return null;
   /* OLA 649 (examen sellado, clase de abstenciones): LA
    * FUENTE NOMBRADA QUE EL LIBRO NO TRAE no se proyecta con
    * el ritmo de otro dinero — «si sigo guardando lo del
@@ -334,7 +343,13 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
   let horizon = horizonOf(folded, c.today);
   const proyectaVerb = /\b(proyecta|proyectame|proyectar|proyeccion|project)\b/.test(folded)
     || /\b(extiende|extendeme|estira|estirame)\b[^.]{0,35}\b(ahorro|fondo|apartado|mensual|semanal|quincenal|ritmo|aporte|meses)/.test(folded);
-  const savingsCtx = /(ahorr|guard|apart|fondo|meta|alcancia|cajita|401k|retiro|jubil|emergencia|cooperativa|junto|juntar|acumul|saving|savings|saved|set aside|setting aside|put aside|putting aside)/.test(folded);
+  /* OLA 679: el contexto de guardado inglés nombra su fondo
+   * en inglés — "emergency fund", "the fund" — y sin esas
+   * palabras la firma de la proyección no se formaba y la
+   * forma caía al stock total de ahorros. La forma inglesa
+   * SIN fondo nombrado sigue firmando ahorros, como la casa
+   * lo tiene asentado: lo que entra es el fondo nombrado. */
+  const savingsCtx = /(ahorr|guard|apart|fondo|meta|alcancia|cajita|401k|retiro|jubil|emergencia|cooperativa|junto|juntar|acumul|saving|savings|saved|set aside|setting aside|put aside|putting aside|emergency fund|retirement fund|\bfund\b)/.test(folded);
   /* EL BLANCO POR SU FIN: la cuenta o la meta de una cosa
    * nombrada (la universidad, el viaje, el carro) también es
    * contexto de guardado cuando la frase trae horizonte. */
@@ -451,7 +466,19 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
    * fecha («¿cuándo llego?», «¿llego si sigo poniendo…?»)
    * sigue siendo de esta casa: su juicio es el ritmo, no
    * la fecha. */
-  if (goal !== null && horizon && llegoTok >= 0) return null;
+  /* OLA 679: la cesión de la llegada crece SOLO sobre los
+   * horizontes que esta ola abrió («in <month>» inglés y
+   * «year end»): las llegadas que esos horizontes dejaron
+   * entrar — "do I make it?", "does the goal get met in
+   * November?", "does it land in August?", "do I get
+   * there?", "do my set asides complete $190 by year end?"
+   * — son de la meta, como las de «reach». Las llegadas con
+   * horizonte viejo («se completa en enero», «se cumple en
+   * noviembre») quedan donde la adjudicación del encargo 4
+   * las dejó: esta cesión no reabre su foto. */
+  const arrivalVerb679 = /(get there|get met|be met|make it|does [^.]{0,60}\bland\b|\bcomplete\b[^.]{0,40}\d)/.test(folded);
+  const horizonNuevo679 = /\bin (january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(folded) || /\byear end\b/.test(folded);
+  if (horizon && ((goal !== null && llegoTok >= 0) || (arrivalVerb679 && horizonNuevo679 && spans.length > 0))) return null;
   /* LA FORMA INGLESA SIN RITMO NI APORTE conserva la firma
    * de ahorros (override asentado en la batería de
    * mutaciones): «How much will I have set aside by
@@ -461,7 +488,12 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
    * del aporte traído: el futuro inglés a secas, sin ritmo
    * ni aporte ni meta, cede al asiento de ahorros. */
   const enFutureOnly = /(will|would) (i )?(have|save)/.test(folded) && !/(tendr|habr|juntaria|acumularia|alcanzaria)/.test(folded);
-  if (enFutureOnly && !rateMark && !hasContrib && goal === null) return null;
+  /* OLA 679 (clase 3, cifras de futuro): la cesión del futuro
+   * inglés pelado no corre cuando la pregunta nombra su fondo
+   * y trae horizonte — "how much will I have in the emergency
+   * fund by December?" es la proyección de ese bolsillo
+   * (PR-06 la asienta en esta casa), no el stock de ahorros. */
+  if (enFutureOnly && !rateMark && !hasContrib && goal === null && !(horizon && /(emergency fund|retirement|401k|fondo)/.test(folded))) return null;
   if (!horizon && goal === null) return null;
   /* EL FONDO: emergencia y retiro por su clase; la meta o el
    * fondo con nombre, por su bolsillo; sin nombre, el total. */
@@ -485,6 +517,14 @@ function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
   };
   if (/(emergencia|emergencias|emergency|emergencies)/.test(folded)) { fundLabel = L(c.lang, "tu fondo de emergencia", "your emergency fund"); stockBase = stock.emergency; fundSub = subByWord("emergencia"); }
   else if (/(retiro|jubil|401k|pension|retirement)/.test(folded)) { fundLabel = L(c.lang, "tu retiro", "your retirement"); stockBase = stock.retirement; fundSub = subByWord("retiro"); }
+  /* OLA 679 (clase 3, cifras de futuro): EL FONDO DESNUDO —
+   * «si sigo apartando igual, ¿cuánto tendré en el fondo en
+   * enero?» caía al total del guardado ($900.00) porque el
+   * fondo sin apellido no resolvía a ningún bolsillo; en el
+   * libro que trae bolsillo de emergencia, «el fondo» es ese
+   * bolsillo ($300.00). Sin bolsillo de emergencia, el fondo
+   * desnudo sigue siendo el total, como estaba. */
+  else if (/\b(el|mi|the|my) (fondo|fund)\b/.test(folded) && stock.emergency > 0) { fundLabel = L(c.lang, "tu fondo de emergencia", "your emergency fund"); stockBase = stock.emergency; fundSub = subByWord("emergencia"); }
   else {
     const nm = /(?:meta|fondo|alcancia|cajita|cuenta|cooperativa) de(?:l)? ([a-zñ]{3,})/.exec(folded) ?? /(?:meta|fondo) (?:de(?:l)? )?([a-zñ]{3,})/.exec(folded);
     if (nm && !/^(esto|eso|hoy|mes|ano|emergencia|retiro)$/.test(nm[1])) {
@@ -6865,7 +6905,67 @@ function futuroAnswer(c: Ctx, folded: string): BankResult | null {
   // pedida ($1,300 en el libro de la pasada). La familia cede
   // la forma de la falta: su casa juzga el monto.
   if (/(cuanto me falta|cuanto falta|how much (do i|is) (still|left)|how much more)/.test(folded)) return null;
-  if (/termino de pagar|libre de deudas|debt[- ]?free|cuando.*pagar.*deuda|salir de deudas|salgo de deudas|plan para salir|get out of debt|payoff plan|when will i (finish paying|pay off)|when do i finish paying|finish paying off|pay off all|paying off the|acabo de pagar|cuando (acabo|termino) de pagar|en cuanto tiempo (salgo|termino|acabo)|how long (until|till)|cuanto interes (pagar|voy a pagar)|how much interest will i pay/.test(folded)) {
+  /* OLA 679 (clase 3, cifras de futuro): EL SALDO EN UN MES
+   * NOMBRADO y LO PAGADO A UNA FECHA — «y en marzo cuánto le
+   * voy a deber todavía» y «pa fin de año cuánto le habré
+   * pagado al banco» callaban enteras: la familia sabía la
+   * fecha de salida pero no leía su propio plan en un punto
+   * del camino. Las dos lecturas caminan el plan con su motor
+   * (simulatePlan con su traza de saldos por mes): el saldo en
+   * el mes nombrado sale de la traza, y lo pagado a la fecha
+   * suma lo ya abonado (del préstamo único) con lo que la
+   * traza baja hasta esa fecha. El supuesto va dicho. */
+  {
+    const hz679 = horizonOf(folded, c.today);
+    /* La forma reparada manda: normalizeEs deja el infinitivo
+     * sin su -r final («voy a deber» llega como «voy a deb»),
+     * así que la boca se escribe contra la forma reparada. */
+    const oweForm679 = /(cuanto (le |te )?(voy a deb|debere|debo)|how much will i (still )?owe|how much (will|would) i owe)/.test(folded);
+    const paidForm679 = /(cuanto (le |te )?(habre pagado|habre abonado)|how much will i have paid)/.test(folded);
+    if (hz679 && hz679.date > c.today && (oweForm679 || paidForm679)) {
+      const plan679 = payoffPlan(c.state, c.today);
+      if (plan679.chosen && plan679.debts.length && plan679.budget > 0) {
+        if (!askReaches(c.mode, "loans.payoff-plan")) {
+          return {
+            kind: "answer", family: "futuro",
+            verdict: L(c.lang, `El plan para salir de deudas vive en ${modeWord(c.lang, "completo")}: ahí ves la fecha en que quedas libre y el interés del camino, con su supuesto dicho.`, `The debt payoff plan lives in ${modeWord(c.lang, "completo")}: there you see the date you're debt-free and the interest along the way, with its assumption stated.`),
+            pieces: [], note: null, source: ["cobros.plan"], lines: 0,
+          };
+        }
+        const [ty679, tm679] = c.today.split("-").map(Number);
+        const [hy679, hm679] = hz679.date.split("-").map(Number);
+        const ahead679 = (hy679 * 12 + hm679) - (ty679 * 12 + tm679);
+        const trace679: number[] = [];
+        simulatePlan(plan679.debts, plan679.budget, plan679.order, 600, trace679);
+        const leftNow679 = plan679.debts.reduce((a, d) => a + d.left, 0);
+        const leftAt679 = ahead679 <= 0 ? leftNow679 : ahead679 <= trace679.length ? trace679[ahead679 - 1] : 0;
+        const hLab679 = L(c.lang, hz679.es, hz679.en);
+        const note679 = L(c.lang, `El supuesto, dicho: ${plan679.fromUser ? "el monto que fijaste en tu plan" : "tu ritmo real de abonos de los últimos 90 días"}, sin deudas nuevas — es proyección, no promesa.`, `The assumption, stated: ${plan679.fromUser ? "the amount you set in your plan" : "your real payment pace of the last 90 days"}, with no new debts — a projection, not a promise.`);
+        if (oweForm679) {
+          return {
+            kind: "answer", family: "futuro",
+            verdict: leftAt679 <= 0
+              ? L(c.lang, `${hLab679.charAt(0).toUpperCase() + hLab679.slice(1)} ya no deberías nada: con tu plan actual quedas libre en ${monthAhead(plan679.chosen.months, c.today)}. Hoy quedan ${c.money(leftNow679)}.`, `${hLab679.charAt(0).toUpperCase() + hLab679.slice(1)} you'd owe nothing: on your current plan you're debt-free in ${monthAhead(plan679.chosen.months, c.today)}. Today ${c.money(leftNow679)} is still owed.`)
+              : L(c.lang, `${hLab679.charAt(0).toUpperCase() + hLab679.slice(1)} todavía deberías ${c.money(leftAt679)}: hoy quedan ${c.money(leftNow679)} y tu ritmo de ${c.money(plan679.budget)} al mes los va bajando.`, `${hLab679.charAt(0).toUpperCase() + hLab679.slice(1)} you'd still owe ${c.money(leftAt679)}: today ${c.money(leftNow679)} is still owed and your pace of ${c.money(plan679.budget)} a month keeps bringing it down.`),
+            pieces: [{ label: L(c.lang, "Lo que queda hoy", "Still owed today"), minor: leftNow679 }, { label: L(c.lang, "En el mes nombrado", "In the named month"), minor: leftAt679 }],
+            note: note679, source: ["cobros.plan"], lines: 0,
+          };
+        }
+        const loans679 = loansOf(c.state).filter((l) => !l.archived);
+        if (plan679.debts.length === 1 && loans679.length === 1) {
+          const paidSoFar679 = Math.max(0, convertMinor(loans679[0].amountMinor, loans679[0].currency, c.display, c.rateE4) - leftNow679);
+          const paidBy679 = paidSoFar679 + (leftNow679 - leftAt679);
+          return {
+            kind: "answer", family: "futuro",
+            verdict: L(c.lang, `${hLab679.charAt(0).toUpperCase() + hLab679.slice(1)} le habrás pagado ${c.money(paidBy679)} a ${loans679[0].lender}: ${c.money(paidSoFar679)} ya abonados y ${c.money(leftNow679 - leftAt679)} más de aquí a esa fecha a tu ritmo de ${c.money(plan679.budget)} al mes; quedarían ${c.money(leftAt679)}.`, `${hLab679.charAt(0).toUpperCase() + hLab679.slice(1)} you'll have paid ${c.money(paidBy679)} to ${loans679[0].lender}: ${c.money(paidSoFar679)} already paid and ${c.money(leftNow679 - leftAt679)} more between now and then at your pace of ${c.money(plan679.budget)} a month; ${c.money(leftAt679)} would remain.`),
+            pieces: [{ label: L(c.lang, "Pagado a esa fecha", "Paid by that date"), minor: paidBy679 }, { label: L(c.lang, "Lo que quedaría", "What would remain"), minor: leftAt679 }],
+            note: note679, source: ["cobros.plan"], lines: 0,
+          };
+        }
+      }
+    }
+  }
+  if (/termino de pagar|libre de deudas|debt[- ]?free|cuando.*pagar.*deuda|salir de deudas|salgo de deudas|plan para salir|get out of debt|payoff plan|when will i (finish paying|pay off)|when do i finish paying|finish paying off|pay off all|paying off the|acabo de pagar|cuando (acabo|termino) de pagar|en cuanto tiempo (salgo|termino|acabo)|how long (until|till)|cuanto interes (pagar|voy a pagar)|how much interest will i pay|en cuantos meses (salgo|saldre|quedo|termino|acabo)|how many months (till|until|before|to (pay|get|be))|me libro (de|del)|liberarme de|be done with|done with the|(pa|para) cuando (quedo|salgo|termino|acabo)|quedo sin deudas/.test(folded)) {
     /* OLA 653 (examen sellado): LA DEUDA NOMBRADA QUE NO
      * ESTÁ — «¿cuándo termino de pagar la tarjeta?» y
      * «¿cuándo le termino de pagar a Carlos?» recibían la
@@ -6908,10 +7008,17 @@ function futuroAnswer(c: Ctx, folded: string): BankResult | null {
       };
     }
     const when = monthAhead(plan.chosen.months, c.today);
+    /* OLA 679 (clase 3, cifras de futuro): el veredicto de la
+     * fecha no nombraba ni lo que queda ni el ritmo — el
+     * examen pide las dos cifras ($1,300.00 y $100.00 en su
+     * libro) y el banco de construcción manda la forma (la
+     * fecha ISO y los meses quedan: FU-01…FU-12): las cifras
+     * entran SIN mover la forma asentada. */
+    const left679 = plan.debts.reduce((a, d) => a + d.left, 0);
     return {
       kind: "answer", family: "futuro",
-      verdict: L(c.lang, `Con tu plan actual, quedas libre de deudas en ${when} (${plan.chosen.months} meses), pagando ${c.money(plan.chosen.interest)} de interés en el camino.`, `On your current plan, you're debt-free in ${when} (${plan.chosen.months} months), paying ${c.money(plan.chosen.interest)} of interest along the way.`),
-      pieces: [{ label: L(c.lang, "Interés del plan", "Plan interest"), minor: plan.chosen.interest }],
+      verdict: L(c.lang, `Con tu plan actual, quedas libre de deudas en ${when} (${plan.chosen.months} meses): quedan ${c.money(left679)} por pagar a tu ritmo de ${c.money(plan.budget)} al mes, pagando ${c.money(plan.chosen.interest)} de interés en el camino.`, `On your current plan, you're debt-free in ${when} (${plan.chosen.months} months): ${c.money(left679)} still to pay at your pace of ${c.money(plan.budget)} a month, paying ${c.money(plan.chosen.interest)} of interest along the way.`),
+      pieces: [{ label: L(c.lang, "Lo que queda por pagar", "Still to pay"), minor: left679 }, { label: L(c.lang, "Tu ritmo al mes", "Your monthly pace"), minor: plan.budget }, { label: L(c.lang, "Interés del plan", "Plan interest"), minor: plan.chosen.interest }],
       note: L(c.lang, `El supuesto, dicho: ${plan.fromUser ? "el monto que fijaste en tu plan" : "tu ritmo real de abonos de los últimos 90 días"}, sin deudas nuevas.`, `The assumption, stated: ${plan.fromUser ? "the amount you set in your plan" : "your real payment pace of the last 90 days"}, with no new debts.`),
       source: ["cobros.plan"], lines: 0,
     };
@@ -8082,7 +8189,7 @@ function horizonOf(folded: string, today: string): { date: string; es: string; e
   const [ty, tm, td] = today.split("-").map(Number);
   const iso = (y: number, m: number, d: number) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
   const monthEnd = (y: number, m: number) => iso(y, m, new Date(Date.UTC(y, m, 0)).getUTCDate());
-  if (/(fin de ano|a fin de ano|finales de ano|fin del ano|end of the year)/.test(folded)) return { date: iso(ty, 12, 31), es: "a fin de año", en: "by the end of the year" };
+  if (/(fin de ano|a fin de ano|finales de ano|fin del ano|end of the year|\byear end\b)/.test(folded)) return { date: iso(ty, 12, 31), es: "a fin de año", en: "by the end of the year" };
   if (/(a fin del otro ano|fin del otro ano|a fin del ano que viene)/.test(folded)) return { date: iso(ty + 1, 12, 31), es: "a fin del otro año", en: "by the end of next year" };
   const finYr = folded.match(/finales de (20\d{2})/);
   if (finYr && Number(finYr[1]) >= ty) return { date: iso(Number(finYr[1]), 12, 31), es: `a finales de ${finYr[1]}`, en: `by late ${finYr[1]}` };
@@ -8102,9 +8209,14 @@ function horizonOf(folded: string, today: string): { date: string; es: string; e
   const yr = folded.match(/(?:en|para|hasta|a|by)\s+(20\d{2})\b/);
   if (yr && Number(yr[1]) >= ty) return { date: iso(Number(yr[1]), 12, 31), es: `para ${yr[1]}`, en: `by ${yr[1]}` };
   if (/\ben un ano y medio\b/.test(folded)) { const total = (tm - 1) + 18; return { date: iso(ty + Math.floor(total / 12), (total % 12) + 1, Math.min(td, 28)), es: "en un año y medio", en: "in a year and a half" }; }
-  const named = folded.match(/(?:en|para|a|hasta|de|by)\s+(enero|ene|febrero|marzo|abril|abr|mayo|junio|julio|agosto|ago|septiembre|sept|setiembre|octubre|oct|noviembre|nov|diciembre|dic|january|february|march|april|may|june|july|august|september|october|november|december)\b/);
+  /* OLA 679: la preposición inglesa del mes nombrado — "in
+   * march", "in january" — no estaba en la lista y el
+   * horizonte inglés de mes nombrado no existía; la paridad
+   * con el «en marzo» español la trae, con su misma regla de
+   * ciclo (el mes pasado de este año rueda al que viene). */
+  const named = folded.match(/(en|para|a|hasta|de|by|in)\s+(enero|ene|febrero|marzo|abril|abr|mayo|junio|julio|agosto|ago|septiembre|sept|setiembre|octubre|oct|noviembre|nov|diciembre|dic|january|february|march|april|may|june|july|august|september|october|november|december)\b/);
   if (named) {
-    const mNum = MONTH_NUM[named[1]] ?? { ene: 1, abr: 4, ago: 8, sept: 9, set: 9, oct: 10, nov: 11, dic: 12 }[named[1]];
+    const mNum = MONTH_NUM[named[2]] ?? { ene: 1, abr: 4, ago: 8, sept: 9, set: 9, oct: 10, nov: 11, dic: 12 }[named[2]];
     let y = mNum < tm ? ty + 1 : ty;
     /* «diciembre del otro año» es el diciembre que viene,
      * no el de este ciclo. */
@@ -8113,7 +8225,7 @@ function horizonOf(folded: string, today: string): { date: string; es: string; e
      * «enero de 2028» es ese enero, no el próximo. */
     const yrAfter = folded.slice(named.index ?? 0, (named.index ?? 0) + 24).match(/\b(20\d{2})\b/);
     if (yrAfter) y = Number(yrAfter[1]);
-    return { date: monthEnd(y, mNum), es: `para ${named[1]}`, en: `by ${named[1]}` };
+    return { date: monthEnd(y, mNum), es: `para ${named[2]}`, en: `by ${named[2]}` };
   }
   const toksH = folded.split(/[^a-z0-9]+/).filter(Boolean);
   for (let i = 0; i < toksH.length - 1; i++) {
@@ -10254,7 +10366,13 @@ function simuladorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * se toca. */
   if (/(deuda|prestamo) del (carro|auto|coche)|car loan|auto loan/.test(folded) && !plan.debts.some((d) => /(carro|car|auto|coche)/.test(foldQ(d.name)))) return null;
   const brought = convertMinor(amounts[0].minor, amounts[0].currency, c.display, c.rateE4);
-  const isExtra = /(mas|extra|adicional|de mas|extra al mes)/.test(folded);
+  /* OLA 679 (clase 3, cifras de futuro): el «more» inglés no
+   * era extra — "if I put 50 more a month on the loan" corría
+   * el ensayo con $50.00 como ritmo TOTAL (26 meses) en vez
+   * de ritmo más extra ($150.00, 9 meses): la palabra inglesa
+   * del «más» entra en la marca, con la puerta de deuda ya
+   * pasada. Y el veredicto nombra el saldo del que parte. */
+  const isExtra = /(mas|extra|adicional|de mas|extra al mes|\bmore\b)/.test(folded);
   const newBudget = isExtra ? plan.budget + brought : brought;
   if (newBudget <= 0) return null;
   const run = simulatePlan(plan.debts, newBudget, plan.order);
@@ -10282,9 +10400,10 @@ function simuladorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
       ` Against your current pace (${c.money(plan.budget)} a month, ${base.months} months, ${c.money(base.interest)} of interest), this path ${en}.`);
   }
   const guessed = plan.debts.some((d) => d.aprGuess);
+  const leftSim679 = plan.debts.reduce((a, d) => a + d.left, 0);
   return {
     kind: "answer", family: "simulador",
-    verdict: L(c.lang, `Pagando ${c.money(newBudget)} al mes${isExtra ? ` (tu ritmo de ${c.money(plan.budget)} más los ${c.money(brought)} extra)` : ""} sales de deudas en ${run.months} mes${run.months === 1 ? "" : "es"} — terminas en ${whenLabel} — y el interés total del camino es ${c.money(run.interest)}.${cmp}`, `Paying ${c.money(newBudget)} a month${isExtra ? ` (your ${c.money(plan.budget)} pace plus the ${c.money(brought)} extra)` : ""} you're debt-free in ${run.months} month${run.months === 1 ? "" : "s"} — done in ${whenLabel} — and the path's total interest is ${c.money(run.interest)}.${cmp}`),
+    verdict: L(c.lang, `Pagando ${c.money(newBudget)} al mes${isExtra ? ` (tu ritmo de ${c.money(plan.budget)} más los ${c.money(brought)} extra)` : ""} sobre los ${c.money(leftSim679)} que quedan, sales de deudas en ${run.months} mes${run.months === 1 ? "" : "es"} — terminas en ${whenLabel} — y el interés total del camino es ${c.money(run.interest)}.${cmp}`, `Paying ${c.money(newBudget)} a month${isExtra ? ` (your ${c.money(plan.budget)} pace plus the ${c.money(brought)} extra)` : ""} on the ${c.money(leftSim679)} still owed, you're debt-free in ${run.months} month${run.months === 1 ? "" : "s"} — done in ${whenLabel} — and the path's total interest is ${c.money(run.interest)}.${cmp}`),
     pieces: [{ label: L(c.lang, "El interés del camino", "The path's interest"), minor: run.interest }, ...(base && newBudget !== plan.budget ? [{ label: L(c.lang, "Interés contra tu ritmo", "Interest vs your pace"), minor: base.interest - run.interest }] : [])],
     note: L(c.lang, `El supuesto, dicho: el motor del propio Plan de la app, atacando ${plan.order === "avalanche" ? "la deuda más cara primero" : "la deuda más pequeña primero"}, tasas fijas y ningún cargo nuevo a las tarjetas.${guessed ? " Una de las tasas es estimada por la app: el resultado hereda esa estima." : ""}`, `The assumption, stated: the app's own Plan engine, attacking ${plan.order === "avalanche" ? "the most expensive debt first" : "the smallest debt first"}, fixed rates and no new card charges.${guessed ? " One rate is the app's estimate: the result inherits it." : ""}`),
     source: ["cobros.plan"], lines: plan.debts.length,
@@ -13449,6 +13568,14 @@ function ausenciaAnswer(c: Ctx, folded: string): BankResult | null {
    * Su propia forma («what hasn't shown up?») no trae el verbo
    * de aprender y sigue entera aquí. */
   if (/(haven'?t|hasn'?t) you (learned|mastered|learnt)\b/.test(folded)) return null;
+  /* OLA 679 (clase 3, cifras de futuro): «¿cuánto me falta
+   * por pagar del préstamo?» entraba por el «falta por
+   * pagar» de esta puerta y recibía el veredicto de las
+   * series que no llegaron — pero con la deuda nombrada la
+   * pregunta es el saldo que queda, y su casa es deudas. La
+   * forma desnuda sin deuda nombrada (AU-03) sigue entera
+   * aquí: lo que cede es la forma CON referente de deuda. */
+  if (/(falta por pagar|falta para pagar|faltan por pagar)/.test(folded) && /(prestamo|deuda|tarjeta|credito|loan|debt|card|credit)/.test(folded)) return null;
   // ENMIENDA DE CANON (integración de la Ola 35): la canónica inglesa
   // «What hasn't shown up?» no entraba por la puerta («what haven»
   // no oye «hasn») — el barrido F2 de canon lo cazó; la copia no
@@ -15827,9 +15954,18 @@ function fronteraAnswer(c: Ctx, folded: string): BankResult | null {
     const leftText = reading.left < 0
       ? L(c.lang, `y este mes tu queda ya va en negativo (${money(reading.left)}: salió más de lo que entró)`, `and this month your left already runs negative (${money(reading.left)}: more went out than came in)`)
       : L(c.lang, `y te quedan ${money(reading.left)} libres este mes`, `and you have ${money(reading.left)} free this month`);
+    /* OLA 679 (clase 3, cifras de futuro): si la pregunta
+     * nombra EL FONDO («¿debería invertir lo del fondo?»), la
+     * materia prima abre con la cifra de ese bolsillo — el
+     * examen pide el apartado medido del fondo ($300.00 en su
+     * libro), no solo el total del guardado. Sin fondo
+     * nombrado, el veredicto queda como estaba. */
+    const fundText679 = /(lo del fondo|del fondo|el fondo|the fund|fund money)/.test(folded) && stock.emergency > 0
+      ? L(c.lang, `en tu fondo de emergencia tienes ${money(stock.emergency)} (apartado en total, ${money(stock.total)})`, `in your emergency fund you have ${money(stock.emergency)} (set aside in total, ${money(stock.total)})`)
+      : L(c.lang, `hoy tienes ${money(stock.total)} apartado`, `today you have ${money(stock.total)} set aside`);
     return {
       kind: "answer", family: "frontera",
-      verdict: L(c.lang, `Eso no lo fallo yo: decirte en qué invertir, o si te conviene hacerlo, es consejo de inversión, y mi oficio es tu libro, no el mercado. Lo que sí te doy es la materia prima, de tu libro: hoy tienes ${money(stock.total)} apartado ${leftText}. Con esas dos cifras claras, la decisión de invertir es tuya.`, `That one I don't call: telling you what to invest in, or whether you should, is investment advice, and my trade is your book, not the market. What I do give you is the raw material, from your book: today you have ${money(stock.total)} set aside ${leftText}. With those two figures clear, the investing decision is yours.`),
+      verdict: L(c.lang, `Eso no lo fallo yo: decirte en qué invertir, o si te conviene hacerlo, es consejo de inversión, y mi oficio es tu libro, no el mercado. Lo que sí te doy es la materia prima, de tu libro: ${fundText679} ${leftText}. Con esas dos cifras claras, la decisión de invertir es tuya.`, `That one I don't call: telling you what to invest in, or whether you should, is investment advice, and my trade is your book, not the market. What I do give you is the raw material, from your book: ${fundText679} ${leftText}. With those two figures clear, the investing decision is yours.`),
       pieces: [
         { label: L(c.lang, "Apartado hoy", "Set aside today"), minor: stock.total },
         { label: L(c.lang, "Tu queda de este mes", "Your left this month"), minor: reading.left },

@@ -319,11 +319,11 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
   it("el banco llega entero: 941 pares, 1.882 frases", () => {
     assert.equal(total.bien + total.mal + total.sin, 1882);
   });
-  it("el total queda donde la adjudicación lo dejó: bien 1.086 · mal 197 · sin 599 (1.3.653, clase de abstenciones del examen sellado: la boca de la brecha aprende «how much am I short» y UNA frase de meta que callaba — «how much am I short for that idea?» — pasa a bien; ninguna frase empeoró y ningún bien se perdió)", () => {
-    assert.deepEqual(total, { bien: 1086, mal: 197, sin: 599 });
+  it("el total queda donde la adjudicación lo dejó: bien 1.098 · mal 190 · sin 594 (1.3.679, clase 3 de cifras de futuro: el horizonte inglés «in <month>» y «year end» y el fondo nombrado en inglés abren la proyección — doce frases vecinas que callaban o caían mal pasan a bien, dos llegadas con «reach» dejan de caer mal y quedan en silencio honesto, y la cesión de la llegada con horizonte nuevo devuelve a la meta las que el horizonte le abría; ningún bien se perdió en ningún grupo)", () => {
+    assert.deepEqual(total, { bien: 1098, mal: 190, sin: 594 });
   });
-  it("meta verdadera: bien 450 · mal 63 · sin 233 de 746 (1.3.653: la frase «how much am I short for that idea?», sin→bien por la boca de la brecha)", () => {
-    assert.deepEqual(suma(["meta"], "verdadera"), { bien: 450, mal: 63, sin: 233 });
+  it("meta verdadera: bien 450 · mal 61 · sin 235 de 746 (1.3.679: dos llegadas con «reach» e «in <month>» que la proyección servía mal quedan en silencio honesto por la cesión de la llegada; el bien no se movió)", () => {
+    assert.deepEqual(suma(["meta"], "verdadera"), { bien: 450, mal: 61, sin: 235 });
   });
   it("falta verdadera: bien 141 · mal 14 · sin 40 de 195 (1.3.600: la frase del equipo de salón, sin→bien)", () => {
     assert.deepEqual(porLado.get("falta · verdadera"), { bien: 141, mal: 14, sin: 40 });
@@ -331,7 +331,7 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
   it("las vecinas se conservan contra la foto de antes", () => {
     assert.deepEqual(porLado.get("ahorros · vecina"), { bien: 144, mal: 13, sin: 37 });
     assert.deepEqual(porLado.get("factibilidad · vecina"), { bien: 70, mal: 22, sin: 106 });
-    assert.deepEqual(porLado.get("proyeccion · vecina"), { bien: 108, mal: 27, sin: 43 });
+    assert.deepEqual(porLado.get("proyeccion · vecina"), { bien: 120, mal: 22, sin: 36 });
     assert.deepEqual(porLado.get("respaldo · vecina"), { bien: 83, mal: 30, sin: 63 });
     assert.deepEqual(porLado.get("historia · vecina"), { bien: 90, mal: 28, sin: 77 });
   });
