@@ -632,8 +632,12 @@ button.a2-sum-row:active, button.a2-sum-row.is-open { background: rgba(255,255,2
 .ask-fig-legrow.is-band { opacity: .7; font-size: .74rem; }
 .ask-fig-legrow.is-total { justify-content: flex-end; border-top: 1px solid var(--line); padding-top: 4px; margin-top: 2px; }
 .ask-fig-legrow.is-total span { font-weight: 560; font-variant-numeric: tabular-nums; }
-.ask-fig-row { display: grid; grid-template-columns: minmax(0, 1fr) 84px auto; align-items: center; gap: 8px; padding: 3px 0; font-size: .8rem; }
-.ask-fig-rowlab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ask-fig-row { display: grid; grid-template-columns: auto minmax(48px, 1fr) auto; align-items: center; gap: 8px; padding: 3px 0; font-size: .8rem; }
+/* OLA 677 · LA ETIQUETA ENTERA: la ley de envoltorio prohíbe los puntos
+ * suspensivos — la etiqueta se lee completa en una línea; la columna de
+ * la etiqueta toma lo que su texto pide y la barra absorbe el ajuste
+ * (nunca menos de 48px), con la letra un punto menor. */
+.ask-fig-rowlab { white-space: nowrap; font-size: .78rem; }
 .ask-fig-row strong { font-weight: 560; font-variant-numeric: tabular-nums; }
 .ask-fig-track { display: block; height: 8px; border-radius: 99px; background: color-mix(in oklab, var(--fg) 10%, transparent); overflow: hidden; }
 .ask-fig-fill { display: block; height: 100%; border-radius: 99px; background: var(--accent); }

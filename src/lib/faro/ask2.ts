@@ -18455,7 +18455,7 @@ function sintesisAnswer(c: Ctx, folded: string): BankResult | null {
       verdict: L(c.lang, `Al ritmo que llevas, cerrarías el mes en ${c.money(projected)} de gasto — ${better ? "por debajo" : "por encima"} del cierre real del mes pasado (${c.money(lastTotal)}).`, `At your current pace you'd close the month at ${c.money(projected)} of spending — ${better ? "below" : "above"} last month's actual close (${c.money(lastTotal)}).`),
       pieces: [
         { label: L(c.lang, "El cierre proyectado", "The projected close"), minor: projected },
-        { label: L(c.lang, "El cierre del mes pasado", "Last month's close"), minor: lastTotal },
+        { label: L(c.lang, "El mes pasado", "Last month"), minor: lastTotal },
       ],
       note: L(c.lang, "El supuesto, dicho: la proyección estira tu ritmo medido de estos días hasta fin de mes — si el ritmo cambia, el cierre cambia. Es una síntesis: pasado medido y futuro proyectado, cruzados a la vista.", "The assumption, stated: the projection stretches your measured pace of these days to month's end — if the pace changes, the close changes. It's a synthesis: measured past and projected future, crossed in plain sight."),
       graph: [
@@ -18466,7 +18466,7 @@ function sintesisAnswer(c: Ctx, folded: string): BankResult | null {
             { id: "gasto-hasta-hoy", label: L(c.lang, "El gasto hasta hoy", "Spending so far"), minor: soFar, tense: "medido", flow: "flujo", currency: c.display, sign: 1 },
           ],
         },
-        { id: "cierre-pasado", label: L(c.lang, "El cierre del mes pasado", "Last month's close"), minor: lastTotal, tense: "medido", flow: "flujo", currency: c.display },
+        { id: "cierre-pasado", label: L(c.lang, "El mes pasado", "Last month"), minor: lastTotal, tense: "medido", flow: "flujo", currency: c.display },
       ],
       source: ["historial.stream", "asesor.lectura"], lines: 0,
       actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
@@ -18474,7 +18474,7 @@ function sintesisAnswer(c: Ctx, folded: string): BankResult | null {
         kind: "lado",
         points: [
           { label: L(c.lang, "El cierre proyectado", "The projected close"), minor: projected, mark: "premisa" },
-          { label: L(c.lang, "El cierre del mes pasado", "Last month's close"), minor: lastTotal },
+          { label: L(c.lang, "El mes pasado", "Last month"), minor: lastTotal },
         ],
         note: L(c.lang, "Si el ritmo medido de estos días sigue hasta fin de mes.", "If the measured pace of these days holds to month's end."),
       },

@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.677",
+    date: "2026-12-07",
+    level: "menor",
+    title: {
+      es: "La etiqueta de la comparación, entera",
+      en: "The comparison label, whole",
+    },
+    points: {
+      es: [
+        "La etiqueta de la comparación ya no se corta con puntos suspensivos: «El mes pasado» se lee entero y la barra cede el espacio.",
+      ],
+      en: [
+        "The comparison label no longer gets cut with an ellipsis: \"Last month\" reads whole and the bar yields the room.",
+      ],
+    },
+  },
+  {
     version: "1.3.676",
     date: "2026-12-07",
     level: "grande",
