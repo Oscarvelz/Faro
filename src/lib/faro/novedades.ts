@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.695", date: "2026-12-07", level: "menor",
+    title: { es: "El pago en su día también mira el resto del mes", en: "A payment on its day also looks at the rest of the month" },
+    points: {
+      es: ["«¿Puedo pagar 200 el 25?» ya no cierra en el día: si el pago cabe y una cuota rompe el mes después, el veredicto la nombra con su cifra y el saldo en que quedarías."],
+      en: ["“Can I pay 200 on the 25th?” no longer closes on the day: if the payment fits and a due breaks the month later, the verdict names it with its figure and the balance you'd end at."],
+    },
+  },
+  {
     version: "1.3.694", date: "2026-12-07", level: "menor",
     title: { es: "El seguimiento estrecha por vida y cuenta sus líneas", en: "A follow-up narrows by life and counts its lines" },
     points: {

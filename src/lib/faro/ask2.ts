@@ -15676,10 +15676,29 @@ function factibilidadAnswer(c: Ctx, folded: string, raw: string): BankResult | n
         ? L(c.lang, ` El menú de vueltas — lo mínimo que tendría que cambiar: ${flips.join("; ")}.`, ` The flip menu — the least that would have to change: ${flips.join("; ")}.`)
         : L(c.lang, ` Y ese día no hay vuelta corta: lo programado por sí solo ya te deja en ${money(w.end)}.`, ` And that day has no short flip: the scheduled payments alone already leave you at ${money(w.end)}.`);
     }
+    /* OLA 695 (examen sellado, cifras de factibilidad): EL MES
+     * TRAS EL DÍA — el pago cabe en su día y el veredicto
+     * cerraba ahí, con su margen, sin mirar lo que el mismo
+     * mes trae después: la cuota que rompe el mes quedaba sin
+     * nombrar y el «sí» se leía entero. Si caminando hasta el
+     * fin del mes con este pago hecho el saldo cae en negativo
+     * en un evento posterior, el veredicto lo nombra: el
+     * evento, su cifra y el saldo en que quedaría — el
+     * problema es del mes, no del día, y se dice. */
+    let laterTxt695 = "";
+    if (after >= 0 && D < monthEndIso(c.today)) {
+      const evsM = scheduledEvents(c, daysBetweenIso(c.today, monthEndIso(c.today))).events;
+      const wM = walkEvents(start, evsM, monthEndIso(c.today));
+      const bad = wM.steps.find((s) => s.on > D && s.bal - amt < 0);
+      if (bad) {
+        const evBad = evsM.find((e) => e.known && e.on === bad.on && e.name === bad.name);
+        laterTxt695 = L(c.lang, ` Ojo: el mes no cierra — el ${fmtFecha(c, bad.on)} viene «${bad.name}» (${money(evBad ? -evBad.delta : 0)}) y, pagando esto, el saldo quedaría en ${money(bad.bal - amt)}.`, ` Mind you: the month doesn't close — on ${fmtFecha(c, bad.on)} "${bad.name}" (${money(evBad ? -evBad.delta : 0)}) falls and, with this payment made, the balance would end at ${money(bad.bal - amt)}.`);
+      }
+    }
     return {
       kind: "answer", family: "factibilidad",
       verdict: after >= 0
-        ? L(c.lang, `Sí, con lo anotado: el ${fmtFecha(c, D)}, tras pagar lo programado hasta ese día (${money(outSum)}), te quedan ${money(w.end)} — y pagando ${money(amt)} te quedan ${money(after)}.${conflictTxt}${vueltaTxt}`, `Yes, on what's recorded: on ${fmtFecha(c, D)}, after the scheduled payments up to that day (${money(outSum)}), you'd have ${money(w.end)} — and paying ${money(amt)} leaves you ${money(after)}.${conflictTxt}${vueltaTxt}`)
+        ? L(c.lang, `Sí, con lo anotado: el ${fmtFecha(c, D)}, tras pagar lo programado hasta ese día (${money(outSum)}), te quedan ${money(w.end)} — y pagando ${money(amt)} te quedan ${money(after)}.${conflictTxt}${vueltaTxt}${laterTxt695}`, `Yes, on what's recorded: on ${fmtFecha(c, D)}, after the scheduled payments up to that day (${money(outSum)}), you'd have ${money(w.end)} — and paying ${money(amt)} leaves you ${money(after)}.${conflictTxt}${vueltaTxt}${laterTxt695}`)
         : L(c.lang, `No, con lo anotado: el ${fmtFecha(c, D)} lo programado te deja en ${money(w.end)}, y pagar ${money(amt)} te dejaría en ${money(after)} — te faltan ${money(-after)}.${conflictTxt}${vueltaTxt}`, `No, on what's recorded: on ${fmtFecha(c, D)} the scheduled payments leave you at ${money(w.end)}, and paying ${money(amt)} would leave you at ${money(after)} — you're ${money(-after)} short.${conflictTxt}${vueltaTxt}`),
       pieces: [
         { label: L(c.lang, "Queda de hoy", "Left today"), minor: start },
