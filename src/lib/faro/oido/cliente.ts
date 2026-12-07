@@ -35,13 +35,43 @@ export function oidoDisponible(): boolean {
 }
 const BUCKET = "oido";
 /** Enlace firmado (1 h) a un archivo del cubículo privado; exige sesión. */
+/** Por qué falló la bajada, para decirlo con palabras ciertas (1.3.669, Oscar 2026-12-06:
+ *  el aviso decía «Prueba con Wi‑Fi» aunque ya estaba en Wi‑Fi). */
+export type OidoFallo = "sesion" | "espacio" | "red" | "servidor";
+export class OidoError extends Error {
+  constructor(public causa: OidoFallo, detalle: string) { super(detalle); }
+}
 async function firmado(f: string): Promise<string> {
-  const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(f, 3600);
-  if (error || !data?.signedUrl) throw new Error("oido sin sesión");
+  let r;
+  try { r = await supabase.storage.from(BUCKET).createSignedUrl(f, 3600); }
+  catch (e) { throw new OidoError("red", String(e)); }
+  const { data, error } = r;
+  if (error || !data?.signedUrl) {
+    const { data: s } = await supabase.auth.getSession().catch(() => ({ data: { session: null } }));
+    throw new OidoError(s?.session ? "servidor" : "sesion", error?.message ?? "sin enlace");
+  }
   return data.signedUrl;
 }
+/** fetch con dos reintentos: un corte de la red móvil no tumba toda la bajada. */
+async function traer(f: string): Promise<Response> {
+  let ultimo: unknown;
+  for (let i = 0; i < 3; i++) {
+    try {
+      const res = await fetch(await firmado(f), { cache: "no-store" });
+      if (res.ok && res.body) return res;
+      ultimo = new OidoError("servidor", "oido " + res.status);
+    } catch (e) { ultimo = e instanceof OidoError ? e : new OidoError("red", String(e)); }
+    if (ultimo instanceof OidoError && ultimo.causa === "sesion") break;
+    await new Promise((r) => setTimeout(r, 1500 * (i + 1)));
+  }
+  throw ultimo;
+}
 async function manifest(): Promise<Manifest> {
-  return (await fetch(await firmado("manifest.json"), { cache: "no-store" })).json();
+  return (await traer("manifest.json")).json();
+}
+async function guardar(c: Cache, url: string, r: Response): Promise<void> {
+  try { await c.put(url, r); }
+  catch (e) { throw new OidoError("espacio", String(e)); }
 }
 
 /** Clave local estable de un archivo de una versión del modelo. */
@@ -51,34 +81,38 @@ const clave = (v: string, f: string) => base() + v + "/" + f;
  *  El oído anterior sigue funcionando hasta el final; luego se borran sus archivos. */
 export async function descargarOido(onPaso: (p: number) => void): Promise<void> {
   const m = await manifest();
+  try { await navigator.storage?.persist?.(); } catch { /* sin permiso: sigue igual */ }
+  try {
+    const est = await navigator.storage?.estimate?.();
+    if (est?.quota != null && est.usage != null && est.quota - est.usage < m.bytes * 1.1) throw new OidoError("espacio", "cuota");
+  } catch (e) { if (e instanceof OidoError) throw e; }
   const c = await caches.open(CACHE);
   let hecho = 0;
   for (const p of m.parts) {
     const url = clave(m.version, p.f);
     const ya = await c.match(url);
     if (ya) { hecho += p.n; onPaso(hecho / m.bytes); continue; }
-    const res = await fetch(await firmado(p.f), { cache: "no-store" });
-    if (!res.ok || !res.body) throw new Error("oido " + res.status);
-    const rd = res.body.getReader();
+    const res = await traer(p.f);
+    const rd = res.body!.getReader();
     const trozos: Uint8Array[] = [];
     for (;;) {
-      const { done, value } = await rd.read();
+      let leido;
+      try { leido = await rd.read(); } catch (e) { throw new OidoError("red", String(e)); }
+      const { done, value } = leido;
       if (done) break;
       trozos.push(value);
       hecho += value.byteLength;
       onPaso(Math.min(1, hecho / m.bytes));
     }
-    await c.put(url, new Response(new Blob(trozos as BlobPart[]), { headers: { "content-type": "application/octet-stream" } }));
+    await guardar(c, url, new Response(new Blob(trozos as BlobPart[]), { headers: { "content-type": "application/octet-stream" } }));
   }
   for (const f of ["vocab.json", "cabeza.json"]) {
     const url = clave(m.version, f);
     if (!(await c.match(url))) {
-      const r = await fetch(await firmado(f), { cache: "no-store" });
-      if (!r.ok) throw new Error("oido " + r.status);
-      await c.put(url, r);
+      await guardar(c, url, await traer(f));
     }
   }
-  await c.put(base() + "manifest.json", new Response(JSON.stringify(m), { headers: { "content-type": "application/json" } }));
+  await guardar(c, base() + "manifest.json", new Response(JSON.stringify(m), { headers: { "content-type": "application/json" } }));
   const vivo = base() + m.version + "/";
   for (const k of await c.keys()) {
     if (!k.url.startsWith(vivo) && k.url !== base() + "manifest.json") await c.delete(k);

@@ -91,7 +91,7 @@ import { uid } from "@/lib/faro/money";
 import type { ParseCtx } from "@/lib/faro/textparse";
 import { findTopic } from "@/lib/manual/topics";
 import { Hint } from "./hint";
-import { descargarOido, guardarCorreccion, oidoDisponible, oidoInstalado, oidoNuevoDisponible, oir } from "@/lib/faro/oido/cliente";
+import { OidoError, descargarOido, guardarCorreccion, oidoDisponible, oidoInstalado, oidoNuevoDisponible, oir } from "@/lib/faro/oido/cliente";
 import { decidir } from "@/lib/faro/oido/decidir";
 import { familiaDelBanco } from "@/lib/faro/oido/mapa";
 import { acuseLine, acuseSolo, sinMuletillas } from "@/lib/faro/acuse";
@@ -145,7 +145,7 @@ function todayLocal(): string {
 }
 
 export function AskBox() {
-  const { session, lang, names, key, commit, commitGuarded, chooseMode, has, mode, fmt, goTopic } = useFaro();
+  const { session, lang, names, key, commit, commitGuarded, chooseMode, has, mode, fmt, goTopic, confirm } = useFaro();
   // 1.3.535 · EL SALUDO (fallo de Oscar): al abrir la caja, el Asesor
   // saluda según la hora — y por el nombre elegido, si lo hay — una vez
   // por tramo del día, no a cada pregunta. La marca vive en el aparato
@@ -317,15 +317,35 @@ export function AskBox() {
   }
   function bajarOido() {
     if (oidoBaja != null) return;
+    // 1.3.669 (Oscar, 2026-12-06): baja con Wi‑Fi o con datos; antes de empezar, una ventana
+    // dice el tamaño y que con datos gasta del plan. Nada exige Wi‑Fi.
+    confirm({
+      title: L("Bajar la mente del Asesor", "Get the Advisor's mind"),
+      body: L(
+        "Son 236 MB, una sola vez. Con datos móviles se descuenta de tu plan; con Wi‑Fi no. Mientras baja puedes seguir usando Faro.",
+        "It's 236 MB, only once. On mobile data it counts against your plan; on Wi‑Fi it doesn't. You can keep using Faro while it downloads."),
+      yes: L("Bajar", "Download"),
+      run: empezarBajada,
+    });
+  }
+  function empezarBajada() {
+    if (oidoBaja != null) return;
     setOidoBaja(0);
     void descargarOido((p) => setOidoBaja(p)).then(() => {
       setOidoBaja(null);
       setOidoListo(true);
       setOidoNuevo(false);
       if (asked) oirPregunta(asked);
-    }).catch(() => {
+    }).catch((e: unknown) => {
       setOidoBaja(null);
-      importToast({ text: L("No pude bajar la mente. Prueba con Wi‑Fi.", "I couldn't download the mind. Try on Wi‑Fi.") });
+      const causa = e instanceof OidoError ? e.causa : "red";
+      const text =
+        causa === "sesion" ? L("No pude bajar la mente: tu sesión se cerró. Entra de nuevo y vuelve a intentarlo.", "I couldn't download the mind: you're signed out. Sign in again and retry.")
+        : causa === "espacio" ? L("No pude bajar la mente: el teléfono no tiene 236 MB libres para Faro.", "I couldn't download the mind: the phone doesn't have 236 MB free for Faro.")
+        : causa === "servidor" ? L("No pude bajar la mente: el servidor no respondió. Vuelve a intentarlo en un rato.", "I couldn't download the mind: the server didn't answer. Try again in a while.")
+        : L("No pude bajar la mente: se cortó la conexión. Vuelve a intentarlo; sigue donde quedó.", "I couldn't download the mind: the connection dropped. Try again; it picks up where it left off.");
+      console.warn("oido", e);
+      importToast({ text });
     });
   }
 
