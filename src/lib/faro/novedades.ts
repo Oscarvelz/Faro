@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.664",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "La ventana de avisos ya no mueve lo de atrás",
+      en: "The notices window no longer moves what's behind it",
+    },
+    points: {
+      es: [
+        "Con la ventana de avisos abierta, arrastrar el dedo sobre la franja atenuada, el encabezado, la parte de abajo o la propia lista ya no desplaza la pantalla que está detrás: el gesto muere en la ventana, como debe ser.",
+        "La lista de avisos sigue desplazándose por dentro con normalidad, y al llegar a su principio o a su fin el arrastre ya no se pasa a la pantalla de atrás.",
+      ],
+      en: [
+        "With the notices window open, dragging a finger over the dimmed strip, the header, the bottom zone or the list itself no longer scrolls the screen behind it: the gesture dies in the window, as it should.",
+        "The notices list still scrolls inside as always, and at its top or bottom edge the drag no longer hands itself to the screen behind.",
+      ],
+    },
+  },
+  {
     version: "1.3.663",
     date: "2026-12-06",
     level: "menor",
