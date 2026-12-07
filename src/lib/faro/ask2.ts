@@ -3819,7 +3819,12 @@ function agendaAnswer(c: Ctx, folded = ""): BankResult {
 /* RANKING — el primero del motor, con el segundo a la vista.         */
 /* ------------------------------------------------------------------ */
 function rankingAnswer(c: Ctx, folded: string): BankResult | null {
-  if (/me debe|owes me/.test(folded)) {
+  /* OLA 666 (examen sellado, cifras de ranking): la puerta de la
+   * gente que debe oye también el «owe me» del sujeto plural —
+   * «out of the people who owe me, who owes the biggest chunk»
+   * no trae ningún «owes me» y la rama callaba con la deuda
+   * sentada en el libro. */
+  if (/me debe|owes me|owe me/.test(folded)) {
     const people = peopleOf(c.state, "owed", c.today).filter((p) => p.left > 0);
     if (!people.length) return null;
     /* REGLA DE 50 DE RANKING (2026-12-03): el superlativo tiene
@@ -3902,7 +3907,7 @@ function rankingFuentesAnswer(c: Ctx, folded: string): BankResult | null {
   const wantMin = /(menos|menor|least|smallest)/.test(folded);
   // LA FUENTE: se agrega por concepto sobre las líneas de ingreso
   // del período; dos líneas del mismo concepto son una sola fuente.
-  if (((/fuente|source/.test(folded) || /(de donde|de que) (entro|vino|llego) (mas|menos)/.test(folded)) && /(ingreso|income|aporto|aportaron|entro|entraron|trajo|trajeron|brought|earned|gano|gana)/.test(folded)) || (wantOrder && /(ingreso|income|fuente)/.test(folded)) || (/(ingreso|income)/.test(folded) && /(aporto|aportaron|trajo|trajeron|brought)/.test(folded) && /(mas|menos|mayor|menor|most|least)/.test(folded)) || (/(where did|where does|de donde)\b.{0,34}(came from|come from|entro|vino|llego)/.test(folded) && /(mas|menos|most|least)/.test(folded))) {
+  if (((/fuente|source/.test(folded) || /(de donde|de que) (me |te |se )?(entro|vino|llego) (mas|menos)/.test(folded)) && /(ingreso|income|aporto|aportaron|entro|entraron|trajo|trajeron|brought|earned|gano|gana)/.test(folded)) || (wantOrder && /(ingreso|income|fuente)/.test(folded)) || (/(ingreso|income)/.test(folded) && /(aporto|aportaron|trajo|trajeron|brought)/.test(folded) && /(mas|menos|mayor|menor|most|least)/.test(folded)) || (/(where did|where does|de donde)\b.{0,34}(came from|come from|entro|vino|llego)/.test(folded) && /(mas|menos|most|least)/.test(folded))) {
     const bySource = new Map<string, number>();
     let total = 0;
     let n = 0;
@@ -4284,7 +4289,11 @@ function inPeriod(c: Ctx, l: Line, p: Period): boolean {
  * del seguimiento (la partición exacta de §20 manda). */
 type FilterHit = { fn: (l: Line) => boolean; desc: AskFrameFilter };
 function filterDescOf(c: Ctx, folded: string): FilterHit | null {
-  if (/tiendas|stores?\b/.test(folded)) return { fn: (l) => l.kind === "purchase", desc: { kind: "tiendas", label: L(c.lang, "tiendas", "stores") } };
+  /* OLA 666 (examen sellado, cifras de ranking): «grocery store»
+   * no es la clase tiendas — la frase entera es el súper de la
+   * calle y entra por su sinónimo en el bloque de la comida; el
+   * brazo de tiendas la excluye en las dos puertas del filtro. */
+  if ((/tiendas|stores?\b/.test(folded)) && !/grocery stores?\b/.test(folded)) return { fn: (l) => l.kind === "purchase", desc: { kind: "tiendas", label: L(c.lang, "tiendas", "stores") } };
   if (/remesa/.test(folded)) return { fn: (l) => roleOf(c.state, l.categoryId) === "remittance", desc: { kind: "remit", label: L(c.lang, "remesas", "remittances") } };
   let best: { len: number; hit: FilterHit } | null = null;
   let synBest: { len: number; hit: FilterHit } | null = null;
@@ -4347,6 +4356,8 @@ function filterDescOf(c: Ctx, folded: string): FilterHit | null {
       considerSynD("supermercado", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
       considerSynD("super", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
       considerSynD("supermarket", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
+      considerSynD("grocery store", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
+      considerSynD("grocery stores", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
     }
     for (const s of cat.subs) {
       const fHere = foldQ(c.names.sub(s.id)).trim();
@@ -4459,7 +4470,7 @@ function spokenSynonymFilter(c: Ctx, folded: string): ((l: Line) => boolean) | n
 }
 
 function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: AskFrameFilter | null } | null {
-  if (/tiendas|stores?\b/.test(folded)) return { fn: (l) => l.kind === "purchase", desc: { kind: "tiendas", label: L(c.lang, "tiendas", "stores") } };
+  if ((/tiendas|stores?\b/.test(folded)) && !/grocery stores?\b/.test(folded)) return { fn: (l) => l.kind === "purchase", desc: { kind: "tiendas", label: L(c.lang, "tiendas", "stores") } };
   if (/remesa/.test(folded)) return { fn: (l) => roleOf(c.state, l.categoryId) === "remittance", desc: { kind: "remit", label: L(c.lang, "remesas", "remittances") } };
   // OLA 12: «suscripciones» es una CLASE de línea, no un nombre — el
   // mundo pregunta «¿cuánto gasto en suscripciones?» y el escaneo de
@@ -4536,6 +4547,8 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
       considerSyn("super", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
       considerSyn("supermarket", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
       considerSyn("groceries", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
+      considerSyn("grocery store", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
+      considerSyn("grocery stores", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
     }
     for (const s of cat.subs) {
       const fHere = foldQ(c.names.sub(s.id)).trim();
@@ -24158,7 +24171,7 @@ function answerSingle(
   // relator y de extremos porque esas marcas no son suyas: la
   // línea suelta sigue en extremos y la suma por filtro ya quedó
   // en historia, que corre antes.
-  if (/fuente|source|pesa|pesan|pesaron|weigh|outflow/.test(folded) || (/(ordena|ordenar|ordenad)/.test(folded) && /(ingreso|fuente|salida|gasto|income)/.test(folded)) || /(de donde|de que) (entro|vino|llego) (mas|menos)/.test(folded) || /(se (fue|llevo)|fueron) mas de lo que entr/.test(folded) || (/(ingreso|income)/.test(folded) && /(aporto|aportaron|trajo|trajeron|brought)/.test(folded) && /(mas|menos|mayor|menor|most|least)/.test(folded)) || (/(where did|where does)\b.{0,34}(came from|come from)/.test(folded) && /(mas|menos|most|least)/.test(folded))) {
+  if (/fuente|source|pesa|pesan|pesaron|weigh|outflow/.test(folded) || (/(ordena|ordenar|ordenad|rank)/.test(folded) && /(ingreso|fuente|salida|gasto|income)/.test(folded)) || /(de donde|de que) (me |te |se )?(entro|vino|llego) (mas|menos)/.test(folded) || /(se (fue|llevo)|fueron) mas de lo que entr/.test(folded) || (/(ingreso|income)/.test(folded) && /(aporto|aportaron|trajo|trajeron|brought)/.test(folded) && /(mas|menos|mayor|menor|most|least)/.test(folded)) || (/(where did|where does)\b.{0,34}(came from|come from)/.test(folded) && /(mas|menos|most|least)/.test(folded))) {
     const r = rankingFuentesAnswer(c, folded);
     if (r) return r;
   }
@@ -24185,7 +24198,13 @@ function answerSingle(
   // / account…» entran — la puerta pedía «en cuál» o «which…most» y
   // la canónica del saldo («¿Cuál es mi tarjeta con más saldo?»)
   // moría fuera de su casa.
-  if (/(quien|who)\b.{0,30}(mas|menos|mayor|menor|most|least|biggest|smallest)|en (cual|que) (cuenta|tarjeta)\b.{0,24}(mas|menos|debo|most|least)|which\b.{0,40}(most|least|highest|lowest|biggest|smallest)|which of my (cards|accounts)|cual es mi (tarjeta|cuenta)|which (card|account)|\b(donde|where)\b.{0,22}(debo|i owe|do i owe)\b.{0,16}(mas|most)|(deuda|debt)\b.{0,24}(mas grande|mayor|biggest|largest)|(mas grande|mayor|biggest|largest)\b.{0,24}(deuda|debt)/.test(folded)) {
+  // OLA 666 (examen sellado, cifras de ranking): la pregunta por la
+  // tarjeta sin el «es mi» también entra («¿cuál tarjeta tiene más
+  // saldo?», «¿cuál tarjeta debo más?»), y el asiento 6a de arriba
+  // aprende el «rank» inglés del orden y el clítico del «de dónde»
+  // («¿de dónde me entró más?»), que extremos robaba y la fuente
+  // callaba.
+  if (/(quien|who)\b.{0,30}(mas|menos|mayor|menor|most|least|biggest|smallest)|en (cual|que) (cuenta|tarjeta)\b.{0,24}(mas|menos|debo|most|least)|(cual|que) (tarjeta|cuenta)\b.{0,24}(mas|menos|debo|saldo|most|least|biggest|smallest|highest|lowest)|which\b.{0,40}(most|least|highest|lowest|biggest|smallest)|which of my (cards|accounts)|cual es mi (tarjeta|cuenta)|which (card|account)|\b(donde|where)\b.{0,22}(debo|i owe|do i owe)\b.{0,16}(mas|most)|(deuda|debt)\b.{0,24}(mas grande|mayor|biggest|largest)|(mas grande|mayor|biggest|largest)\b.{0,24}(deuda|debt)/.test(folded)) {
     const r = rankingAnswer(c, folded);
     if (r) return r;
   }

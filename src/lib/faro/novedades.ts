@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.666",
+    date: "2026-12-06",
+    level: "menor",
+    title: {
+      es: "Los rankings oyen la pregunta como viene dicha",
+      en: "Rankings hear the question the way it's asked",
+    },
+    points: {
+      es: [
+        "Quién debe más ya se pregunta en plural («the people who owe me»), la tarjeta con más saldo sin el «es mi» («¿cuál tarjeta tiene más saldo?»), y la fuente que más aportó con su clítico («¿de dónde me entró más plata?»): las tres formas callaban con la respuesta sentada en el libro.",
+        "Ordenar tus ingresos de mayor a menor («rank my income») ya ordena las fuentes agregadas y no la línea suelta, y «grocery store» es el súper de la calle: lo gastado ahí mide tu súper, no la clase de tiendas.",
+      ],
+      en: [
+        "Who owes the most can now be asked in the plural (“the people who owe me”), the card carrying the biggest balance without the “of my” frame, and the source that brought in the most with its natural phrasing: all three forms used to go unanswered with the answer sitting in the book.",
+        "Ranking your income from biggest to smallest now ranks the aggregated sources instead of the single biggest line, and “grocery store” is the street name for your supermarket run: spending there measures your groceries, not the stores class.",
+      ],
+    },
+  },
+  {
     version: "1.3.665",
     date: "2026-12-06",
     level: "menor",
