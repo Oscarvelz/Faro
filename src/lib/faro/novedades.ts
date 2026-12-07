@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.693", date: "2026-12-07", level: "menor",
+    title: { es: "Lo nombrado sin tope también tiene su cerca", en: "A named thing with no cap gets its fence too" },
+    points: {
+      es: ["«¿Ya me pasé del presupuesto de ropa?» ya no contesta por otra categoría: dice que la ropa no tiene tope fijado y cuenta lo que llevas en ella este mes.",
+        "Y «house» nombra a tu casa como «home», y tu presupuesto de remesas dice su ausencia con lo enviado del mes."],
+      en: ["“Am I over my clothes budget?” no longer answers with another category: it says clothes carry no set cap and counts what you've spent on them this month.",
+        "And “house” names your home like “home” does, and your remittance budget states its absence with the month's sends."],
+    },
+  },
+  {
     version: "1.3.692", date: "2026-12-07", level: "menor",
     title: { es: "La llegada con ritmo se suma, no se camina", en: "Arrival with a pace adds up, it doesn't walk" },
     points: {

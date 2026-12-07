@@ -19406,6 +19406,19 @@ function presupuestoAnswer(c: Ctx, folded: string): BankResult | null {
   let namedCat: Category | undefined;
   if (hit?.desc?.kind === "category") namedCat = c.state.structure.categories.find((x) => x.id === (hit.desc as { id: string }).id);
   if (hit?.desc?.kind === "sub") namedCat = c.state.structure.categories.find((x) => x.subs.some((s) => s.id === (hit.desc as { id: string }).id));
+  /* OLA 693 (examen sellado, cifras de presupuesto): «house»
+   * por la casa SOLO dentro de esta puerta. Como rótulo
+   * global del filtro era demasiado ancho (medido en la
+   * foto de pares de esta misma ola: «an extra room at the
+   * house» y «paint someone else's house» nombran la casa
+   * física, y dos frases que callaban con honestidad
+   * pasaron a mal); aquí la pregunta ya trae su marco de
+   * tope y la palabra pide la categoría «Home» con tope
+   * fijado: esa figura es la que se sirve. */
+  if (!namedCat && c.lang === "en" && /\bhouse\b/.test(folded)) {
+    const hf = figs.find((x) => foldQ(c.names.cat(x.cat.id)).trim() === "home");
+    if (hf) namedCat = hf.cat;
+  }
   const figNote = (f: BudgetFigure): string | null => {
     const parts: string[] = [];
     if (f.converted) parts.push(L(c.lang, `Parte del gasto estaba en la otra moneda: lo convertí con la tasa anotada en tu libro (${(f.rateE4 / 10000).toFixed(4).replace(/\.?0+$/, "")} córdobas por dólar).`, `Part of the spending was in the other currency: I converted it at the rate recorded in your book (${(f.rateE4 / 10000).toFixed(4).replace(/\.?0+$/, "")} córdobas per dollar).`));
@@ -19446,6 +19459,46 @@ function presupuestoAnswer(c: Ctx, folded: string): BankResult | null {
       note: L(c.lang, "El dato que falta es el tope: hoy el libro no lo guarda en ninguna categoría.", "The missing datum is the cap: today the book doesn't keep one for any category."),
       source: ["libros.lineas"], lines: hit ? monthLines.filter(hit.fn).length : 0,
     };
+  }
+  /* OLA 693 (examen sellado, cifras de presupuesto): LO
+   * NOMBRADO QUE NO ES CATEGORÍA TAMBIÉN TIENE SU CERCA. El
+   * filtro nombra tres ciudadanos que esta familia no sabía
+   * leer: las remesas (su desc es «remit», no una categoría:
+   * en español la pregunta caía al resumen de topes y la
+   * mitad contada, los $170.00, nunca salía), la compra
+   * nombrada («ropa», desc «purchase-cat») y la tienda. Si
+   * la categoría de remesas trae tope, manda su figura; si
+   * no, la voz de la cerca con su mitad contada, como la
+   * categoría sin tope. La compra y la tienda entran solo
+   * con el marco de pasarse: la pregunta de existencia
+   * («¿tengo un tope para la ropa?») conserva su respuesta
+   * asentada, el resumen (banco PR-10). */
+  if (hit?.desc && (hit.desc.kind === "remit" || hit.desc.kind === "purchase-cat" || hit.desc.kind === "store")) {
+    if (hit.desc.kind === "remit") {
+      const rf = figs.find((x) => roleOf(c.state, x.cat.id) === "remittance");
+      if (rf) {
+        const piece = figPiece(rf);
+        return {
+          kind: "answer", family: "presupuesto",
+          verdict: figVerdict(rf),
+          pieces: piece ? [piece] : [],
+          note: figNote(rf),
+          source: ["libros.lineas"], lines: 0,
+        };
+      }
+    }
+    if (hit.desc.kind === "remit" || /(pase|pasad|exced|over)/.test(folded)) {
+      const monthLines = (c.state.months[c.key]?.lines ?? []).filter((l) => l.active && isOut(l) && roleOf(c.state, l.categoryId) !== "savings");
+      const sum = monthLines.filter(hit.fn).reduce((a, l) => a + convertMinor(l.amountMinor, l.currency, c.display, c.rateE4), 0);
+      const label = hit.desc.label;
+      return {
+        kind: "answer", family: "presupuesto",
+        verdict: L(c.lang, `No tienes presupuesto fijado para ${label}: tu libro no guarda ningún tope todavía. Lo que sí consta: llevas ${c.money(sum)} en ${label} este mes.`, `You have no budget set for ${label}: your book doesn't keep any cap yet. What is recorded: you've spent ${c.money(sum)} on ${label} this month.`),
+        pieces: sum > 0 ? [{ label, minor: sum }] : [],
+        note: L(c.lang, "El dato que falta es el tope: hoy el libro no lo guarda en ninguna categoría.", "The missing datum is the cap: today the book doesn't keep one for any category."),
+        source: ["libros.lineas"], lines: monthLines.filter(hit.fn).length,
+      };
+    }
   }
   if (!figs.length) {
     return {

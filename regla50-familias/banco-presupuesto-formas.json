@@ -1,1 +1,102 @@
-[{"en":"What's the government's budget for 2027?","es":"¿Cuál es el presupuesto del gobierno pa 2027?","esperada":{"razon":"nadie","sustancia":"OLA 650: el presupuesto del gobierno es un dato del mundo y recibía mi lista de topes; el sujeto del mundo hace ceder a la familia.","tipo":"abstencion"},"familia":"presupuesto","id":"PUF-01","razon":"nadie","tipo":"abstencion"},{"en":"How much of my December budget do I have left?","es":"¿Cuánto me queda del presupuesto de diciembre?","esperada":{"razon":"falta-dato","sustancia":"OLA 650: los topes viven en el mes en curso — el mes nombrado que no es el que corre recibía las cifras de octubre con la etiqueta de diciembre, desde esta familia y desde la queda del delegado; las dos casas ceden ante el mes nombrado.","tipo":"abstencion"},"familia":"presupuesto","id":"PUF-02","razon":"falta-dato","tipo":"abstencion"},{"en":"Set me a cap of 300 on food","es":"Ponme un tope de 300 en comida","esperada":{"razon":"otra-familia","sustancia":"OLA 650: la orden de fijar un tope no es una pregunta de lectura — recibía el estado del tope como si ya estuviera fijado (y el libro traía uno de 300 por coincidencia); fijarlo es puerta de Estructura. La forma reparada de «ponme» es «pone», y la cerca la oye en las dos.","tipo":"abstencion"},"familia":"presupuesto","id":"PUF-03","razon":"otra-familia","tipo":"abstencion"},{"en":"how much of my food budget do I have left?","es":"¿cuánto me queda del presupuesto de comida?","esperada":{"familia":"presupuesto","sustancia":"OLA 650 (control): la lectura del tope nombrado, sin mes y sin orden, sigue entera.","tipo":"responde"},"familia":"presupuesto","id":"PUF-04","tipo":"responde"}]
+[
+ {
+  "en": "What's the government's budget for 2027?",
+  "es": "¿Cuál es el presupuesto del gobierno pa 2027?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "OLA 650: el presupuesto del gobierno es un dato del mundo y recibía mi lista de topes; el sujeto del mundo hace ceder a la familia.",
+   "tipo": "abstencion"
+  },
+  "familia": "presupuesto",
+  "id": "PUF-01",
+  "razon": "nadie",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "How much of my December budget do I have left?",
+  "es": "¿Cuánto me queda del presupuesto de diciembre?",
+  "esperada": {
+   "razon": "falta-dato",
+   "sustancia": "OLA 650: los topes viven en el mes en curso — el mes nombrado que no es el que corre recibía las cifras de octubre con la etiqueta de diciembre, desde esta familia y desde la queda del delegado; las dos casas ceden ante el mes nombrado.",
+   "tipo": "abstencion"
+  },
+  "familia": "presupuesto",
+  "id": "PUF-02",
+  "razon": "falta-dato",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "Set me a cap of 300 on food",
+  "es": "Ponme un tope de 300 en comida",
+  "esperada": {
+   "razon": "otra-familia",
+   "sustancia": "OLA 650: la orden de fijar un tope no es una pregunta de lectura — recibía el estado del tope como si ya estuviera fijado (y el libro traía uno de 300 por coincidencia); fijarlo es puerta de Estructura. La forma reparada de «ponme» es «pone», y la cerca la oye en las dos.",
+   "tipo": "abstencion"
+  },
+  "familia": "presupuesto",
+  "id": "PUF-03",
+  "razon": "otra-familia",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "how much of my food budget do I have left?",
+  "es": "¿cuánto me queda del presupuesto de comida?",
+  "esperada": {
+   "familia": "presupuesto",
+   "sustancia": "OLA 650 (control): la lectura del tope nombrado, sin mes y sin orden, sigue entera.",
+   "tipo": "responde"
+  },
+  "familia": "presupuesto",
+  "id": "PUF-04",
+  "tipo": "responde"
+ },
+ {
+  "id": "PUF-05",
+  "familia": "presupuesto",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿Ya me pasé del presupuesto de ropa?",
+  "en": "Am I over my clothes budget?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "presupuesto",
+   "cifras": [
+    "$80.00"
+   ],
+   "sustancia": "OLA 693: la compra nombrada sin tope recibe la voz de la cerca con su mitad contada — el resumen de topes contestaba por Alimentos, una categoría que nadie preguntó."
+  }
+ },
+ {
+  "id": "PUF-06",
+  "familia": "presupuesto",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿Cuánto me queda de mi tope de la casa?",
+  "en": "How much is left of my house cap?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "presupuesto",
+   "cifras": [
+    "$499.99",
+    "$100.01"
+   ],
+   "sustancia": "OLA 693: «house» es el gemelo de la calle de «home» — la categoría Casa se resuelve también con esa palabra y su figura sale entera."
+  }
+ },
+ {
+  "id": "PUF-07",
+  "familia": "presupuesto",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "oye, y mi presupuesto de remesas?",
+  "en": "hey, what about my remittance budget?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "presupuesto",
+   "cifras": [
+    "$170.00"
+   ],
+   "sustancia": "OLA 693: las remesas se nombran por su papel, no por una categoría — su cerca dice la ausencia del tope y cuenta lo enviado del mes, en las dos lenguas."
+  }
+ }
+]
