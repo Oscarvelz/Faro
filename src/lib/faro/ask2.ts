@@ -60,6 +60,7 @@ import { cardFigures, cardsOf, storedCards } from "./cards.ts";
 import { payoffPlan, monthAhead, peopleOf, lentOf, lentState, simulatePlan, planDebts, netBalance, totalDebt, lineDebtLines, type PlanRun } from "./debts.ts";
 import { loanPays, loansOf, loanState } from "./loans.ts";
 import { duesWindow, nextDueDayOn } from "./dues.ts";
+import { readProjection, freeAt, dayName } from "./projection.ts";
 import { intervalOf, stepDate } from "./cadence.ts";
 import { inView, isSpendLine, monthLines, summarize } from "./engine.ts";
 import { budgetFigures, type BudgetFigure } from "./budgets.ts";
@@ -14021,6 +14022,171 @@ function estadoAnswer(c: Ctx, folded: string): BankResult | null {
    más del doble de lo que viene. La vara se declara en la nota. Jamás
    se comprueba si el saldo es literalmente cero: la pregunta no era
    esa, y desmentir la forma de hablar del usuario no es responderla. */
+/* OLA 676 · LA LECTURA ABIERTA DE UN TEMA (teléfono de Oscar,
+ * 2026-12-06 22:48): «¿Qué debo saber sobre mis ganancias?»,
+ * «Dime algo que no sepas sobre mis ingresos», «¿Será que me
+ * quedo pobre a fin de año?» — el motor TENÍA las lecturas
+ * (el relato, la falta, el camino) y ninguna puerta enrutaba
+ * estas formas: en español callaban 11 de 12 y en inglés la
+ * deriva contestaba el marco sin oír el tema (la misma
+ * respuesta para ingresos y para gastos). La puerta es un
+ * marco que enruta: el TEMA manda y cada brazo despacha a la
+ * lectura que ya vive en la casa. El tema se lee por su
+ * primera mención; sin tema del libro no hay puerta (el
+ * clima y la Luna siguen en su frontera). */
+function lecturaAbierta676(c: Ctx, folded: string, raw: string): BankResult | null {
+  const TEMAS676: [RegExp, string][] = [
+    [/\b(ingresos|ganancias|entradas|sueldo|salario|income|earnings|paycheck|salary)\b/, "ingresos"],
+    [/\b(gastos|salidas|compras|expenses|spending)\b/, "gastos"],
+    [/\b(deudas|prestamos|tarjetas|debts|loans|credit cards)\b/, "deudas"],
+    [/\b(ahorros|guardado|apartado|savings)\b/, "ahorros"],
+  ];
+  let tema: string | null = null;
+  let temaAt = Infinity;
+  for (const [re, name] of TEMAS676) {
+    const m = re.exec(folded);
+    if (m && m.index < temaAt) { temaAt = m.index; tema = name; }
+  }
+  /* EL BRAZO DEL HORIZONTE no pide tema: pide el estado a una
+   * fecha («¿será que me quedo pobre a fin de año?», «will I
+   * be broke by the end of the year?»). Lo lee el CAMINO
+   * (readProjection): hasta donde el camino llega, su cifra;
+   * más allá, la declaración del camino, que es la voz
+   * asentada de reach — ninguna cifra inventada pasado el
+   * horizonte de la caminata. */
+  const horizon = horizonOf(folded, c.today);
+  const estadoFrame = (/\b(sera que|me quedo|quedo|voy a quedar|termino|acabo)\b[^?]{0,26}\b(pobre|sin dinero|sin un peso|sin nada|en cero|quebrado|pelado|palmado)\b/.test(folded)
+    || /\bvoy a estar bien\b/.test(folded)
+    || /\bwill i be (broke|ok|okay|fine|alright|poor)\b/.test(folded)
+    || /\bwill i (end up|end|finish) (broke|ok|okay|fine)\b/.test(folded));
+  if (estadoFrame && horizon && horizon.date > c.today) {
+    const p = readProjection(c.state, c.lang, c.today);
+    if (!p.hasBase) {
+      return { kind: "answer", family: "falta", verdict: p.verdict, pieces: [], note: null, source: ["asesor.lectura"], lines: 0 };
+    }
+    const hLabel = L(c.lang, horizon.es, horizon.en);
+    const at = freeAt(p, horizon.date);
+    const free = at ? at.free : p.endFree;
+    let verdict: string;
+    if (horizon.date <= p.horizonEnd) {
+      const t = p.tightest && p.tightest.day <= horizon.date ? p.tightest : null;
+      verdict = free < 0
+        ? L(c.lang, `Con lo que tu libro ya trae comprometido, ${hLabel} lo libre cae a ${c.money(free)}: el camino se queda corto antes de esa fecha.`, `With what your book already has committed, ${hLabel} your free money falls to ${c.money(free)}: the walk runs short before that date.`)
+        : L(c.lang, `Con lo que tu libro ya trae comprometido, ${hLabel} te quedan ${c.money(free)} libres.${t ? ` Tu día más apretado del camino es ${dayName(c.lang, t.day, c.today)}: ${c.money(t.free)} libres.` : ""}`, `With what your book already has committed, ${hLabel} you have ${c.money(free)} free.${t ? ` Your tightest day on the way is ${dayName(c.lang, t.day, c.today)}: ${c.money(t.free)} free.` : ""}`);
+    } else {
+      verdict = L(c.lang, `Mi camino llega hasta ${dayName(c.lang, p.horizonEnd, c.today)}: ese día te quedan ${c.money(p.endFree)} libres. Hasta ${hLabel} no camino todavía — más allá de mi camino, cualquier cifra sería inventada.`, `My walk reaches ${dayName(c.lang, p.horizonEnd, c.today)}: that day you have ${c.money(p.endFree)} free. I don't walk as far as ${hLabel} yet — beyond my walk, any figure would be invented.`);
+    }
+    return {
+      kind: "answer", family: "reach", verdict,
+      pieces: [
+        { label: L(c.lang, "Saldo en cuentas hoy", "Balance in accounts today"), minor: p.startMinor },
+        { label: L(c.lang, `Libre ${horizon.date <= p.horizonEnd ? hLabel : dayName(c.lang, p.horizonEnd, c.today)}`, `Free ${horizon.date <= p.horizonEnd ? hLabel : dayName(c.lang, p.horizonEnd, c.today)}`), minor: horizon.date <= p.horizonEnd ? free : p.endFree },
+      ],
+      note: L(c.lang, "El supuesto, dicho: solo entra lo ya comprometido — cuotas, tarjetas con el pago del mes pasado, tus fijos de cada mes y tu ingreso seguro. Lo variable no entra hasta que se anota.", "The assumption, stated: only what is already committed counts — installments, cards at last month's payment, your every-month fixed charges and your steady income. Variable income doesn't count until it's recorded."),
+      source: ["asesor.lectura"], lines: 0,
+    };
+  }
+  if (!tema) return null;
+  /* EL BRAZO DE LA FALTA: «¿qué no sabes de mi tema?» — la
+   * falta declara el dato que nunca entró al libro, con su
+   * nombre, y dice primero lo que el libro SÍ guarda del
+   * tema. La forma sin tema del libro («¿qué no sabes del
+   * clima?») no entra: es la frontera de límites. */
+  const faltaFrame = (/\bque no (sabes|conoces)\b/.test(folded)
+    || /\balgo que no (sepas|sabes)\b/.test(folded)
+    || /\bque te falta (saber|por saber)\b/.test(folded)
+    || /\bwhat don'?t you know about\b/.test(folded)
+    || /\btell me something you don'?t know about\b/.test(folded)
+    || /\bwhat do you not know about\b/.test(folded));
+  if (faltaFrame) {
+    const p = periodOf(c, folded);
+    const pool = allLines(c).filter((l) => inPeriod(c, l, p));
+    if (tema === "ingresos") {
+      const total = pool.filter((l) => l.kind.startsWith("income")).reduce((a, l) => a + view(c, l), 0);
+      return { kind: "answer", family: "falta",
+        verdict: L(c.lang, `De tus ingresos sé lo que quedó anotado: en ${p.label} entraron ${c.money(total)}. Lo que no sé tiene nombre: el ingreso que no se anota (un pago en efectivo, una ayuda en mano) no existe para tu libro, y lo que vayas a ganar el mes que viene tampoco vive aquí hasta que entre.`, `Of your income I know what got recorded: in ${p.label}, ${c.money(total)} came in. What I don't know has a name: income that never gets recorded (a cash payment, help handed to you) doesn't exist for your book, and what you'll earn next month doesn't live here either until it comes in.`),
+        pieces: [{ label: L(c.lang, "Entró", "Came in"), minor: total }], note: null, source: ["libros.lineas"], lines: 0 };
+    }
+    if (tema === "gastos") {
+      const total = pool.filter((l) => isOut(l) && roleOf(c.state, l.categoryId) !== "savings").reduce((a, l) => a + view(c, l), 0);
+      return { kind: "answer", family: "falta",
+        verdict: L(c.lang, `De tus gastos sé lo que quedó anotado: en ${p.label} salieron ${c.money(total)}. Lo que no sé tiene nombre: el gasto que no se anota (el efectivo que sale sin papel) no deja rastro en tu libro.`, `Of your expenses I know what got recorded: in ${p.label}, ${c.money(total)} went out. What I don't know has a name: spending that never gets recorded (cash that leaves without a paper trail) leaves no trace in your book.`),
+        pieces: [{ label: L(c.lang, "Salió", "Went out"), minor: total }], note: null, source: ["libros.lineas"], lines: 0 };
+    }
+    if (tema === "deudas") {
+      const total = totalDebt(c.state, c.today);
+      return { kind: "answer", family: "falta",
+        verdict: L(c.lang, `De tus deudas sé las que tu libro trae: ${c.money(total)} en total. Lo que no sé tiene nombre: una deuda que no anotes (un préstamo de palabra, una cuenta abierta en una tienda) no vive aquí — si existe, no la veo.`, `Of your debts I know the ones your book holds: ${c.money(total)} in total. What I don't know has a name: a debt you never record (a loan on a word, an open tab at a store) doesn't live here — if it exists, I can't see it.`),
+        pieces: [{ label: L(c.lang, "Lo que debes", "What you owe"), minor: total }], note: null, source: ["cobros.debo"], lines: 0 };
+    }
+    const stock = savingsStock(c.state, c.key);
+    return { kind: "answer", family: "falta",
+      verdict: L(c.lang, `De tus ahorros sé lo que tu libro guarda: ${c.money(stock.total)}. Lo que no sé tiene nombre: el dinero guardado fuera de este libro (efectivo en casa, otra cuenta que no registres) no vive aquí.`, `Of your savings I know what your book holds: ${c.money(stock.total)}. What I don't know has a name: money kept outside this book (cash at home, another account you don't record) doesn't live here.`),
+      pieces: [{ label: L(c.lang, "En ahorros", "In savings"), minor: stock.total }], note: null, source: ["ahorros.stock"], lines: 0 };
+  }
+  /* EL BRAZO DEL SABER: «¿qué debo saber sobre mi tema?»,
+   * «¿qué hay de mis gastos?», «cuéntame de mis ingresos»,
+   * «¿qué me dices de mis deudas?» — el relato del tema: el
+   * período manda como en el relator (el mes en curso si
+   * ninguno se nombra) y la lectura es la del tema, no la
+   * del mes entero. */
+  const saberFrame = (/\bque (debo|deberia|tengo que|hay que|necesito) saber\b/.test(folded)
+    || /\bque hay (de|sobre) (mis|mi|the|my)\b/.test(folded)
+    || /\b(cuentame|contame|hablame|cuenteme) (de |sobre )?(mis |mi |the |my )/.test(folded)
+    || /\bque me (dices|cuentas|dice|cuenta) (de|sobre)\b/.test(folded)
+    || /\bque sabes (de|sobre)\b/.test(folded)
+    || /\bwhat should i know about\b/.test(folded)
+    || /\btell me about my\b/.test(folded)
+    || /\bwhat do you know about (my|the)\b/.test(folded)
+    || /\bwhat (do|can) you tell me about\b/.test(folded));
+  if (!saberFrame) return null;
+  if (tema === "ahorros") {
+    const r = ahorrosAnswer(c, folded, raw);
+    return r.kind === "answer" ? r : null;
+  }
+  const p = periodOf(c, folded);
+  if (p.kind === "month" && p.key !== c.key && !(p.key in c.state.months)) return null;
+  if (p.kind === "year" && !Object.keys(c.state.months).some((k) => k.startsWith(p.year))) return null;
+  const pool = allLines(c).filter((l) => inPeriod(c, l, p));
+  if (tema === "ingresos") {
+    const ins = pool.filter((l) => l.kind.startsWith("income"));
+    const total = ins.reduce((a, l) => a + view(c, l), 0);
+    const biggest = ins.reduce<Line | null>((acc, l) => (acc === null || view(c, l) > view(c, acc) ? l : acc), null);
+    return { kind: "answer", family: "relator",
+      verdict: total <= 0
+        ? L(c.lang, `De tus ingresos: en ${p.label} no entró nada anotado.`, `Of your income: in ${p.label}, nothing came in that was recorded.`)
+        : L(c.lang, `De tus ingresos: en ${p.label} entraron ${c.money(total)}${ins.length > 1 ? ` en ${ins.length} entradas` : ""}.${biggest ? ` La mayor: «${biggest.concept}», ${c.money(view(c, biggest))}.` : ""}`, `Of your income: in ${p.label}, ${c.money(total)} came in${ins.length > 1 ? ` across ${ins.length} entries` : ""}.${biggest ? ` The biggest: "${biggest.concept}", ${c.money(view(c, biggest))}.` : ""}`),
+      pieces: [{ label: L(c.lang, "Entró", "Came in"), minor: total }, ...(biggest ? [{ label: biggest.concept, minor: view(c, biggest) }] : [])],
+      note: null, source: ["libros.lineas", "estudio.flujo"], lines: ins.length,
+      actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow") };
+  }
+  if (tema === "gastos") {
+    const outs = pool.filter((l) => isOut(l) && roleOf(c.state, l.categoryId) !== "savings");
+    const total = outs.reduce((a, l) => a + view(c, l), 0);
+    const byCat = new Map<string, number>();
+    for (const l of outs) byCat.set(l.categoryId, (byCat.get(l.categoryId) ?? 0) + view(c, l));
+    const topCat = [...byCat.entries()].sort((a, b) => b[1] - a[1])[0];
+    const biggest = outs.reduce<Line | null>((acc, l) => (acc === null || view(c, l) > view(c, acc) ? l : acc), null);
+    const topName = topCat ? (c.names.cat(topCat[0]) || c.names.purchase(topCat[0]) || (biggest && biggest.categoryId === topCat[0] ? biggest.concept : "")) : "";
+    return { kind: "answer", family: "relator",
+      verdict: total <= 0
+        ? L(c.lang, `De tus gastos: en ${p.label} no salió nada anotado.`, `Of your expenses: in ${p.label}, nothing went out that was recorded.`)
+        : L(c.lang, `De tus gastos: en ${p.label} salieron ${c.money(total)}.${topCat ? ` Tu mayor partida fue ${topName} con ${c.money(topCat[1])}${total > 0 ? ` (el ${Math.round((topCat[1] / total) * 100)}% de lo que salió)` : ""}.` : ""}${biggest ? ` La línea más grande: «${biggest.concept}», ${c.money(view(c, biggest))}.` : ""}`, `Of your expenses: in ${p.label}, ${c.money(total)} went out.${topCat ? ` Your biggest bucket was ${topName} at ${c.money(topCat[1])}${total > 0 ? ` (${Math.round((topCat[1] / total) * 100)}% of what went out)` : ""}.` : ""}${biggest ? ` The single biggest line: "${biggest.concept}", ${c.money(view(c, biggest))}.` : ""}`),
+      pieces: [{ label: L(c.lang, "Salió", "Went out"), minor: total }, ...(topCat ? [{ label: topName, minor: topCat[1] }] : [])],
+      note: null, source: ["libros.lineas", "estudio.flujo"], lines: outs.length,
+      actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow") };
+  }
+  const debts = planDebts(c.state, c.today).filter((d) => d.left > 0);
+  const total = totalDebt(c.state, c.today);
+  const biggest = debts.reduce<(typeof debts)[number] | null>((acc, d) => (acc === null || d.left > acc.left ? d : acc), null);
+  return { kind: "answer", family: "relator",
+    verdict: total <= 0
+      ? L(c.lang, "De tus deudas: tu libro no trae ninguna deuda viva.", "Of your debts: your book holds no live debt.")
+      : L(c.lang, `De tus deudas: debes ${c.money(total)}${debts.length > 1 ? ` entre ${debts.length} deudas` : ""}.${biggest ? ` La mayor: «${biggest.name}», ${c.money(biggest.left)}.` : ""}`, `Of your debts: you owe ${c.money(total)}${debts.length > 1 ? ` across ${debts.length} debts` : ""}.${biggest ? ` The biggest: "${biggest.name}", ${c.money(biggest.left)}.` : ""}`),
+    pieces: [{ label: L(c.lang, "Lo que debes", "What you owe"), minor: total }, ...(biggest ? [{ label: biggest.name, minor: biggest.left }] : [])],
+    note: null, source: ["cobros.debo"], lines: debts.length };
+}
+
 function figuradaAnswer(c: Ctx, folded: string): BankResult | null {
   const lowFig = /\b(palmado|palmada|pelado|pelada|quebrado|quebrada|sin un real|broke|penniless|strapped)\b/.test(folded);
   const highFig = /\b(dineral|millonada|fortuna|fortune|flush|loaded)\b/.test(folded);
@@ -23085,6 +23251,18 @@ function answerSingle(
   // «¿tengo un dineral?») se juzga ANTES que la capacidad: su voz es
   // estrecha (la figura + la forma de pregunta) y ninguna otra familia
   // la oye — sin este paso cae en silencio o en la queda a secas.
+  /* OLA 676 · LA LECTURA ABIERTA DE UN TEMA va ANTES de la
+   * figurada: su brazo del horizonte («¿será que me quedo
+   * quebrado a fin de año?») trae la figura que la figurada
+   * leería contra el mes en curso, ignorando la fecha
+   * nombrada — la puerta lee la fecha con el Camino. Sus
+   * otros dos brazos (el saber y la falta de un tema) no los
+   * oye ninguna familia de este tramo: en inglés la deriva
+   * los robaba al fondo, contestando el marco sin el tema. */
+  {
+    const la = lecturaAbierta676(c, folded, raw);
+    if (la) return la;
+  }
   {
     const fig = figuradaAnswer(c, folded);
     if (fig) return fig;

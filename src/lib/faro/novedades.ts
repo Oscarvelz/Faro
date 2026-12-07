@@ -50,6 +50,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.676",
+    date: "2026-12-07",
+    level: "grande",
+    topic: "preguntar-asesor",
+    title: {
+      es: "La lectura abierta: pregúntale por un tema",
+      en: "The open reading: ask it by topic",
+    },
+    points: {
+      es: [
+        "«¿Qué debo saber sobre mis gastos?» ya tiene respuesta: el relato de ese tema, con sus cifras.",
+        "«¿Qué no sabes de mis deudas?» también: el Asesor dice lo que tu libro no guarda de ese tema.",
+        "Y «¿será que me quedo pobre a fin de año?» lo lee el camino de tu saldo, hasta donde el camino llega.",
+      ],
+      en: [
+        "\"What should I know about my expenses?\" now gets an answer: the reading of that topic, with its figures.",
+        "\"What don't you know about my debts?\" too: the Advisor says what your book doesn't hold on that topic.",
+        "And \"will I be broke by the end of the year?\" is read by your balance's walk, as far as the walk reaches.",
+      ],
+    },
+  },
+  {
     version: "1.3.675",
     date: "2026-12-07",
     level: "menor",
