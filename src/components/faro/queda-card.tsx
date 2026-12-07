@@ -1,11 +1,29 @@
 import { useEffect, useState } from "react";
+import { Wallet } from "lucide-react";
 import { useFaro } from "./provider";
 import { Hint } from "./hint";
 import { quedaFigure } from "@/lib/faro/queda";
 import { formatMoney } from "@/lib/faro/money";
+import { todayIso } from "@/lib/faro/loans";
 import "./budgets.css";
 
 const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
+
+/**
+ * La fecha en voz humana y sin año (fallo de Oscar, 2026-12-06): en los
+ * hechos operativos la fecha se dice como la dice la ventana de avisos
+ * («hoy», «mañana», «11 dic»); el año solo vive en las superficies que
+ * guardan historia o registros. La misma voz en toda la app.
+ */
+function humanDay(iso: string, lang: string): string {
+  const today = todayIso();
+  if (iso === today) return L(lang, "hoy", "today");
+  const t = new Date(`${today}T12:00:00`);
+  t.setDate(t.getDate() + 1);
+  const tomorrow = todayIso(t);
+  if (iso === tomorrow) return L(lang, "mañana", "tomorrow");
+  return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es", { day: "numeric", month: "short" }).format(new Date(`${iso}T12:00:00`));
+}
 
 /**
  * EL DESGLOSE DE QUEDA (cosecha del chat de Inspiración): tocar la cifra
@@ -16,6 +34,12 @@ const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
  * La barra avisa por el evento «faro-queda» (el mismo patrón «faro-open»
  * de la casa); sin reservas ni pagos pendientes, el desglose dice que
  * Queda es la cuenta de siempre.
+ *
+ * Rediseño del 2026-12-06 (orden de Oscar sobre su foto): la ventana
+ * llevaba todo en negrita al mismo peso y cada renglón desparramado en
+ * dos líneas; ahora lleva su icono junto al título (regla 12), una sola
+ * voz fuerte (el total), los montos a la derecha en la línea de su
+ * nombre y las fechas en voz humana sin año.
  */
 export function QuedaDetail() {
   const { session, lang, names, key } = useFaro();
@@ -34,31 +58,41 @@ export function QuedaDetail() {
   const cur = session.ledger.settings.display;
   const fmt = (n: number) => formatMoney(n, cur, lang);
   return (
-    <section className="card bud-card" data-anchor="queda-detail">
-      <div className="bud-head">
+    <section className="card qd-card" data-anchor="queda-detail">
+      <div className="qd-head">
+        <span className="qd-ic" aria-hidden><Wallet /></span>
         <h2 className="serif">{L(lang, "Queda, con su cuenta", "Left, with its math")}</h2>
         <Hint topic="queda" />
       </div>
-      <div className="bud-rows">
-        <div className="bud-row">
-          <div className="bud-top"><span className="bud-name">{L(lang, "Lo que va del mes (entró − salió)", "The month so far (in − out)")}</span></div>
-          <p className="bud-figs"><span className="bud-fig"><b className="num">{fmt(q.base)}</b></span></p>
+      <div className="qd-rows">
+        <div className="qd-row">
+          <span className="qd-name">{L(lang, "Lo que va del mes", "The month so far")} <span className="qd-sub">{L(lang, "(entró − salió)", "(in − out)")}</span></span>
+          <span className="qd-amt num">{fmt(q.base)}</span>
         </div>
+        {q.dues.length ? (
+          <p className="qd-group">{L(lang, "Falta por salir", "Still to go out")}</p>
+        ) : null}
         {q.dues.map((d) => (
-          <div className="bud-row" key={d.id}>
-            <div className="bud-top"><span className="bud-name">{L(lang, "Falta por salir", "Still to go out")}: {d.name} · {d.on}</span></div>
-            <p className="bud-figs"><span className="bud-fig">− <b className="num">{fmt(d.amt ?? 0)}</b></span></p>
+          <div className="qd-row" key={d.id}>
+            <span className="qd-name">{d.name} <span className="qd-when">· {humanDay(d.on, lang)}</span></span>
+            <span className="qd-amt num">− {fmt(d.amt ?? 0)}</span>
           </div>
         ))}
+        {q.budgets.length ? (
+          <p className="qd-group">{L(lang, "Sin gastar de tus presupuestos", "Unspent from your budgets")}</p>
+        ) : null}
         {q.budgets.map((b) => (
-          <div className="bud-row" key={b.catId}>
-            <div className="bud-top"><span className="bud-name">{L(lang, "Sin gastar de tu presupuesto de", "Unspent from your budget for")} {names.cat(b.catId)}</span></div>
-            <p className="bud-figs"><span className="bud-fig">− <b className="num">{fmt(b.left)}</b></span></p>
+          <div className="qd-row" key={b.catId}>
+            <span className="qd-name">{names.cat(b.catId)}</span>
+            <span className="qd-amt num">− {fmt(b.left)}</span>
           </div>
         ))}
-        <div className="bud-row">
-          <div className="bud-top"><span className="bud-name"><b>{L(lang, "Queda: lo que puedes gastar en cualquier cosa sin tocar lo comprometido", "Left: what you can spend on anything without touching what is committed")}</b></span></div>
-          <p className="bud-figs"><span className="bud-fig"><b className="num">{fmt(q.queda)}</b></span></p>
+        <div className="qd-total">
+          <div className="qd-total-main">
+            <span className="qd-total-name">{L(lang, "Queda", "Left")}</span>
+            <span className="qd-total-amt num">{fmt(q.queda)}</span>
+          </div>
+          <p className="qd-total-sub">{L(lang, "Lo que puedes gastar en cualquier cosa, sin tocar lo comprometido.", "What you can spend on anything, without touching what is committed.")}</p>
         </div>
       </div>
     </section>

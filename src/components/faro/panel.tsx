@@ -50,6 +50,17 @@ function whenWord(iso: string, lang: string): string {
   return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" }).format(new Date(`${iso}T12:00:00`));
 }
 
+/* Los títulos guardados de los avisos traen la fecha en ISO; al
+ * mostrarlos fuera de la ventana se reescriben en voz humana (fallo de
+ * Oscar, 2026-12-06): en Central, superficie operativa, sin año; en el
+ * área de descarte, que es registro, con su año. */
+function humanTitle(title: string, lang: string, withYear: boolean): string {
+  return title.replace(/\d{4}-\d{2}-\d{2}/g, (iso) =>
+    new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI",
+      withYear ? { day: "numeric", month: "short", year: "numeric" } : { day: "numeric", month: "short" },
+    ).format(new Date(`${iso}T12:00:00`)));
+}
+
 function PanelHero({ ledger, lang, onDrafts }: { ledger: LedgerState; lang: Lang; onDrafts: () => void }) {
   const dues = duesWindow(ledger, 7);
   const drafts = (ledger.drafts ?? []).filter((d) => d.kind === "line");
@@ -417,7 +428,7 @@ export function FaroPanel() {
                 <p className="panel-trash-note">{L(lang, "Se vacía sola a los 7 días.", "It empties itself after 7 days.")}</p>
                 {inTrash.map((a) => (
                   <div key={a.id} className="panel-trash-row">
-                    <span className="panel-row-name">{a.title}</span>
+                    <span className="panel-row-name">{humanTitle(a.title, lang, true)}</span>
                     <button type="button" className="panel-act is-quiet" onClick={() => { restoreAviso(a.id); refresh(); }}>
                       <Undo2 aria-hidden /> {L(lang, "Volver", "Restore")}
                     </button>
@@ -582,7 +593,7 @@ export function PinnedNotices() {
       {shown.map((a) => (
         <div key={a.id} className="pinned-row">
           <Pin aria-hidden className="size-4" />
-          <span className="pinned-title">{a.title}</span>
+          <span className="pinned-title">{humanTitle(a.title, lang, false)}</span>
           <span className="pinned-body">{a.body}</span>
           <button type="button" className="panel-x" aria-label={L(lang, "Desfijar", "Unpin")} onClick={() => { unpinAviso(a.id); setTick((n) => n + 1); }}>
             <X aria-hidden />

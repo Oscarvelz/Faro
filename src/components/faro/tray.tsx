@@ -22,6 +22,18 @@ import { ReviewTable } from "./review-table";
 import "./scan.css";
 
 const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
+/* La cabecera del grupo en voz humana y sin año (fallos de Oscar,
+ * 2026-12-06): la fecha de arriba es la que ORGANIZA — agrupa los
+ * borradores por su día de llegada — y se dice como la dice la ventana
+ * de avisos («hoy», «6 dic»). La fecha dentro de la ficha NO se toca:
+ * es el día propio del movimiento, su registro, y va entera. Así las
+ * dos dejan de decir lo mismo: una ordena, la otra registra. */
+const humanDay = (iso: string, lang: string) => {
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  if (iso === today) return L(lang, "hoy", "today");
+  return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es", { day: "numeric", month: "short" }).format(new Date(`${iso}T12:00:00`));
+};
 const sym = (c: string) => (c === "USD" ? "$" : "C$");
 const fmtAmt = (minor: number, c: string) => `${sym(c)}${(minor / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
@@ -154,7 +166,7 @@ function TraySheet({ onClose, onReview }: { onClose: () => void; onReview: () =>
           ) : null}
           {groups.map(([day, ds]) => (
             <div key={day} className="tray-group">
-              <p className="tray-day">{day}</p>
+              <p className="tray-day">{humanDay(day, lang)}</p>
               {ds.map((d) => (
                 <div key={d.id} className="tray-row" data-anchor="tray-row">
                   <span className="tray-src">{L(lang, SOURCE_WORD[d.source][0], SOURCE_WORD[d.source][1])}</span>

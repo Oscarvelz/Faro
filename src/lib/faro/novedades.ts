@@ -50,6 +50,30 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.674",
+    date: "2026-12-07",
+    level: "grande",
+    topic: "queda",
+    title: {
+      es: "Queda rehecha y las fechas en voz humana",
+      en: "Left remade, and dates in a human voice",
+    },
+    points: {
+      es: [
+        "La ventana de Queda muestra su cuenta entera: cada pago con su nombre y su día, y el total con la voz fuerte.",
+        "Las fechas del día a día se dicen como las dice la gente: «hoy», «mañana», «11 dic».",
+        "Los colores de las burbujas se calman un paso: el color que eliges es el que se presenta.",
+        "El índice del Manual y estas Novedades viven en sus bandejas, con el título entero en su línea.",
+      ],
+      en: [
+        "The Left window shows its whole math: each payment with its name and day, and the total in the strong voice.",
+        "Everyday dates are said the way people say them: \"today\", \"tomorrow\", \"Dec 11\".",
+        "The bubble colors calm down one step: the color you pick is the color you get.",
+        "The Manual's index and these Notes live in their trays now, with the whole title on its line.",
+      ],
+    },
+  },
+  {
     version: "1.3.673",
     date: "2026-12-07",
     level: "menor",
@@ -77,14 +101,14 @@ export const NEWS: NewsEntry[] = [
     },
     points: {
       es: [
-        "El desliz que abre los avisos ya no nace en el borde mismo de la pantalla: vale desde el lado izquierdo, sin pelear con el gesto de atrás de tu teléfono ni con las asas de una mano.",
-        "Al abrir tu aviso, el borrador o la pausa, el formulario se sobrepone como una ventana y «Lo próximo» se queda en su sitio, debajo, sin moverse.",
-        "Las filas que se desplazan de lado, como la de bolsillos de Ahorros, siguen siendo suyas: un desliz sobre ellas no abre la ventana.",
+        "El desliz que abre los avisos vale desde el lado izquierdo, sin pelear con el gesto de tu teléfono.",
+        "Tu aviso, el borrador y la pausa se abren como una ventana encima: «Lo próximo» no se mueve.",
+        "Las filas que se desplazan de lado siguen siendo suyas: su desliz no abre la ventana.",
       ],
       en: [
-        "The swipe that opens the notices no longer has to start at the screen's very edge: anywhere from the left side works, without fighting your phone's back gesture or one-hand handles.",
-        "When you open your notice, the draft or the pause, the form now lays over the window like a sheet, and \"Next up\" stays in its place underneath, unmoved.",
-        "Rows that scroll sideways, like the savings pockets row, stay their own: a swipe across them does not open the window.",
+        "The swipe that opens the notices works from the left side, without fighting your phone's gestures.",
+        "Your notice, the draft and the pause open as a sheet on top: \"Next up\" stays put.",
+        "Rows that scroll sideways stay their own: a swipe across them does not open the window.",
       ],
     },
   },
@@ -6046,4 +6070,19 @@ export const NEWS_KEEP = 10;
  * sin almacenamiento), el pliegue muestra las diez recientes. */
 export function visibleNews(seen: string | null): NewsEntry[] {
   return NEWS.filter((n, i) => i < NEWS_KEEP || (seen != null && cmpVersion(n.version, seen) > 0));
+}
+
+/** La fecha de una nota en voz humana CON año (envío de Inspiration,
+ * 2026-12-06): Novedades es superficie de registro, así que su fecha
+ * se dice entera («5 dic 2026» / «Dec 5, 2026»), nunca en ISO. */
+const NEWS_MONTHS: { es: string[]; en: string[] } = {
+  es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+};
+export function newsDateLabel(iso: string, lang: "es" | "en"): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return iso;
+  const month = NEWS_MONTHS[lang][Number(m[2]) - 1] ?? m[2];
+  const day = String(Number(m[3]));
+  return lang === "en" ? `${month} ${day}, ${m[1]}` : `${day} ${month} ${m[1]}`;
 }

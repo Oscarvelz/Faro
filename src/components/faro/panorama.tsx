@@ -164,7 +164,7 @@ export function PulseCard({ coach }: { coach: Coach }) {
   const over = coach.left < 0;
   return (
     <section className="card pano-card">
-      <Head kicker={lang === "en" ? "This month" : "Este mes"} title={lang === "en" ? "Month at a glance" : "Tu mes de un vistazo"} />
+      <Head kicker={lang === "en" ? "What comes in and goes out" : "Lo que entra y sale"} title={lang === "en" ? "Month at a glance" : "Tu mes de un vistazo"} />
       <div className="pano-pulse">
         <svg viewBox="0 0 160 160" className={`pano-ring${pick ? " has-pick" : ""}`} role="img" aria-label={coach.verdict}>
           <circle cx="80" cy="80" r={R} fill="none" stroke="var(--surface-2)" strokeWidth="18" className="pano-ring-base" />

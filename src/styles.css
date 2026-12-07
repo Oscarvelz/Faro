@@ -2731,7 +2731,11 @@ button.piece-plate { cursor: pointer; }
 
 /* Field help "?" in editors (Oscar, Nov 1 2026): one plain sentence per field, on tap. */
 .lab-head { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
-.ftip { position: relative; display: inline-flex; flex: none; }
+/* 2026-12-07 (fallo de Oscar): las ayudas pequeñas «caen abajo» — la
+   caja del círculo se centra en la caja del texto, pero la banda de
+   las letras vive unos 2px más arriba, y el ojo manda. La «?» sube
+   2px en su base, en todas partes: nivelada con el texto. */
+.ftip { position: relative; display: inline-flex; flex: none; transform: translateY(-2px); }
 .ftip-btn { width: 18px; height: 18px; min-height: 18px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: color-mix(in oklab, var(--muted) 80%, transparent); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ftip-btn svg { width: 13px; height: 13px; }
 .ftip-btn[aria-expanded="true"] { color: var(--accent); }
@@ -3683,3 +3687,19 @@ html:is([data-theme="oscuro"], [data-theme="oled"], [data-theme="naturaleza"], [
 html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"], [data-theme="ion"]) .desk-focus-head.is-have .lens-kicker { color: #163028; }
 html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"], [data-theme="ion"]) .desk-focus-head.is-spend .lens-kicker { color: #2a261e; }
 html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"], [data-theme="ion"]) .desk-focus-head.is-debt .lens-kicker { color: #4a1814; }
+
+/* 2026-12-06 (fallo de Oscar, sobre sus capturas del editor abierto
+   entre las burbujas): la caja interior de las secciones de burbujas
+   rozaba los bordes — las burbujas nacían a 16 px del borde de su
+   tarjeta y los campos del editor corrían pegados a los lados de su
+   caja. La caja que mantiene a las burbujas y a los campos se abre:
+   la tarjeta respira 26 px por lado en modo burbujas y el editor
+   gana 12 px propios alrededor de sus campos. Nada toca los bordes. */
+.income-book.is-menu { padding-inline: 26px; }
+.income-book.is-menu .line-edit { padding-inline: 10px; }
+/* Con la caja abierta, la fila de dos campos se estrecha y «Sin
+   especificar» se cortaba: la letra del selector baja un paso en
+   este modo, como manda la regla 4 (se achica la letra, nunca se
+   corta el texto). El tamaño vive en el span del selector (la regla
+   de fit-form lo fija en .95rem), así que ahí se aplica. */
+.income-book.is-menu .line-edit .theme-select-btn > span:first-child { font-size: .8rem; }

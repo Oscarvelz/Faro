@@ -72,7 +72,7 @@ import { FreqPresetEditor, PresetMark, SubPresetEditor } from "./sub-presets";
 import { cadenceLabel, customFreqsFor, freqPresetsOf, nextDueFrom } from "@/lib/faro/cadence";
 import { dateFmt } from "@/lib/faro/datefmt";
 import { formatMoney, formatRate, convertMinor, fxRateBroken, parseAmount, payDates, productHref, uid, GUEST_CURRENCIES, guestDef } from "@/lib/faro/money";
-import { cmpVersion, visibleNews } from "@/lib/faro/novedades";
+import { cmpVersion, newsDateLabel, visibleNews } from "@/lib/faro/novedades";
 import { readSettingVisits, recordSettingVisit, settingDoorTarget, subscribeSettingVisits } from "@/lib/faro/setting-visits";
 import { accounts } from "@/lib/faro/bankbook";
 import { insPaid, insTiming, insTotals, monthsSince, syncInsLine } from "@/lib/faro/insurance";
@@ -6154,7 +6154,7 @@ function RegistryEditor() {
   return (
     <div className="grid gap-2" data-anchor="aj-registro">
       <span className="text-sm font-medium lab-head">{L2("Tu registro", "Your record")}<Hint topic="registro-persona" /></span>
-      <span className="text-sm text-muted">{L2("Lo que el Asesor sabe de ti y de tu gente. Vive en tu libro y viaja con él: si te lo cuentas hablando, aquí se ve; si lo corriges aquí, eso contesta.", "What the Advisor knows about you and your people. It lives in your book and travels with it: tell it in conversation and it shows here; fix it here and that's what it answers.")}</span>
+      <span className="text-sm text-muted">{L2("Lo que el Asesor sabe de ti y de tu gente.", "What the Advisor knows about you and your people.")}</span>
       <label className="grid gap-1">
         <span className="text-sm">{L2("Tu fecha de nacimiento", "Your birth date")}</span>
         <input type="date" className="field" value={own} onChange={(e) => commit((s) => withOwnBirthdate(s, e.target.value), en ? "Your record" : "Tu registro")} aria-label={L2("Tu fecha de nacimiento", "Your birth date")} />
@@ -6889,7 +6889,7 @@ export function Settings() {
               <article key={n.version} className="news-item">
                 <header className="news-head">
                   <strong className="serif">{n.title[lang]}</strong>
-                  <span className="news-ver num">{n.version} · {n.date}</span>
+                  <span className="news-ver num">{n.version} · {newsDateLabel(n.date, lang)}</span>
                 </header>
                 <ul className="news-points">
                   {n.points[lang].map((p, i) => <li key={i}>{p}</li>)}

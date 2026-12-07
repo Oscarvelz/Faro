@@ -68,7 +68,15 @@ export function minGap(colors: string[], render: (c: string) => string = (c) => 
   return best;
 }
 
-/** The light wash a day-theme bubble draws under its dark ink (same rule the bubbles have used since 1.3.x). */
+/** The light wash a day-theme bubble draws under its dark ink (same rule the bubbles have used since 1.3.x).
+ * 2026-12-06 (fallo de Oscar): la saturación baja un paso, mezclando
+ * hacia el propio luma tras el aclarado — el lavado aclaraba pero no
+ * calmaba, y un color ya claro y saturado salía intacto y gritando
+ * contra una app que habla en tintes. La calma vive en esta única
+ * función porque es la cara que el selector promete con: la vista
+ * previa del selector y la burbuja dibujan con la misma cuenta, así
+ * que el color elegido es exactamente el que luego se presenta, en
+ * este lado y en el otro. */
 export function washForInk(hex?: string): string {
   if (!hex || !/^#[0-9a-fA-F]{6}$/.test(hex)) return "#d7e6dc";
   let r = parseInt(hex.slice(1, 3), 16);
@@ -80,6 +88,11 @@ export function washForInk(hex?: string): string {
     g = Math.round(g + (255 - g) * 0.2);
     b = Math.round(b + (255 - b) * 0.2);
   }
+  const luma = (r * 299 + g * 587 + b * 114) / 1000;
+  const CALM = 0.15;
+  r = Math.round(r + (luma - r) * CALM);
+  g = Math.round(g + (luma - g) * CALM);
+  b = Math.round(b + (luma - b) * CALM);
   const h = (n: number) => n.toString(16).padStart(2, "0");
   return `#${h(r)}${h(g)}${h(b)}`;
 }

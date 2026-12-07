@@ -137,3 +137,26 @@
   border-radius: 9px;
 }
 .bud-chip-more { margin: .5rem 0 0; color: var(--muted, #57534e); font-size: .88rem; }
+
+
+/* ——— El desglose de Queda, rediseño del 2026-12-06 ———
+ * Una sola voz fuerte (el total); el resto, nombre a la izquierda en
+ * peso normal y monto a la derecha en su misma línea. Su icono junto
+ * al título, como manda la regla 12 para toda ventana. */
+.qd-card { padding: 16px 18px 14px; margin: 0 0 10px; }
+.qd-head { display: flex; align-items: center; gap: 10px; }
+.qd-ic { flex: none; width: 31px; height: 31px; border-radius: 10px; display: grid; place-items: center; color: var(--accent); background: color-mix(in oklab, var(--accent) 13%, transparent); border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent); }
+.qd-ic svg { width: 16px; height: 16px; }
+.qd-head h2 { font-size: 1.06rem; margin: 0; flex: 1; min-width: 0; }
+.qd-rows { display: flex; flex-direction: column; margin-top: 6px; }
+.qd-row { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 9px 0 8px; border-top: 1px solid var(--line, rgba(127, 127, 127, 0.18)); }
+.qd-name { font-size: 0.94rem; font-weight: 450; min-width: 0; }
+.qd-sub, .qd-when { color: var(--muted); font-weight: 400; }
+.qd-amt { font-size: 0.94rem; font-weight: 550; white-space: nowrap; }
+.qd-group { margin: 12px 0 0; font-size: 0.68rem; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.qd-group + .qd-row { border-top: none; padding-top: 5px; }
+.qd-total { margin-top: 12px; padding-top: 12px; border-top: 1px solid color-mix(in oklab, var(--fg) 26%, transparent); }
+.qd-total-main { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.qd-total-name { font-family: var(--serif, Georgia, serif); font-size: 1.08rem; font-weight: 600; }
+.qd-total-amt { font-family: var(--serif, Georgia, serif); font-size: 1.32rem; font-weight: 650; white-space: nowrap; }
+.qd-total-sub { margin: 5px 0 0; font-size: 0.84rem; font-weight: 400; color: var(--muted); line-height: 1.35; }

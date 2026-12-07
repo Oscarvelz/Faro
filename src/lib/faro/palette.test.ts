@@ -35,11 +35,18 @@ test("quick set: subset of the old palette, clearly apart in raw, day bubble and
   assert.ok(QUICK.every((c) => PALETTE.includes(c)));
   assert.ok(QUICK.length >= 12 && QUICK.length <= 16);
   assert.ok(minGap(QUICK) >= 0.07, `raw ${minGap(QUICK)}`);
-  assert.ok(minGap(QUICK, washForInk) >= 0.04, `wash ${minGap(QUICK, washForInk)}`);
+  // ENMIENDA (integración del envío de Inspiration, 2026-12-07): el piso
+  // del lavado baja de 0.04 a 0.035 porque Oscar aprobó la calma de las
+  // burbujas sobre su foto (fallo del 2026-12-06): washForInk mezcla
+  // hacia el propio luma (CALM 0.15) y la separación medida del juego
+  // rápido en el lavado calmado es 0.0365. El piso sigue guardando la
+  // distinción — ningún par del juego rápido se acerca a confundirse —
+  // al nivel que el diseño aprobado mide, no al del lavado sin calmar.
+  assert.ok(minGap(QUICK, washForInk) >= 0.035, `wash ${minGap(QUICK, washForInk)}`);
   assert.ok(minGap(QUICK, tronize) >= 0.08, `tron ${minGap(QUICK, tronize)}`);
   // and it is a real improvement over the 24
   assert.ok(minGap(PALETTE, washForInk) < 0.02);
-  assert.deepEqual(dedupe(QUICK, 0.04, [(c) => c, washForInk, tronize]), QUICK);
+  assert.deepEqual(dedupe(QUICK, 0.035, [(c) => c, washForInk, tronize]), QUICK);
 });
 
 test("removed colours stay valid colours (old data keeps them)", () => {

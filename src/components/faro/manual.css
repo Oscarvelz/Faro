@@ -262,16 +262,28 @@ html.manual-open { overflow: hidden; }
 .mn-hit-arrow { width: 16px; height: 16px; color: var(--muted); }
 .mn-layer mark { background: color-mix(in oklab, var(--accent) 24%, transparent); color: var(--fg); border-radius: 3px; padding: 0 1px; }
 
-/* A–Z */
-.mn-az { padding-top: 22px; }
+/* A–Z — 2026-12-06 (fallo de Oscar): el índice era la única superficie
+   del Manual sin envoltorio, filas desnudas sobre el fondo general.
+   Ahora vive en su bandeja hundida, como la portada y como las bandejas
+   de los temas: la gramática del índice no cambia (palabra, puntos que
+   la atan a su número), cambia el fondo que la sostiene. Cada letra
+   cierra su cabecera con su línea, y nada roza los bordes de la bandeja. */
+.mn-az {
+  margin-top: 22px; padding: 16px 16px 12px;
+  border: 1px solid color-mix(in oklab, var(--line) 80%, transparent);
+  border-radius: 18px;
+  background: color-mix(in oklab, var(--fg) 3%, transparent);
+  box-shadow: inset 0 2px 8px rgb(0 0 0 / .18);
+}
 .mn-az-note { margin: 0 0 8px; color: var(--muted); font-size: .86rem; }
 .mn-az-cols { columns: 1; column-gap: 26px; }
 @media (min-width: 420px) { .mn-az-cols { columns: 2; } }
 .mn-az-group { break-inside: avoid; padding: 6px 0 8px; }
-.mn-az-letter { margin: 6px 0 2px; color: var(--accent); font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; }
+.mn-az-letter { margin: 6px 0 2px; color: var(--accent); font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.mn-az-letter::after { content: ""; flex: 1; border-top: 1px solid color-mix(in oklab, var(--line) 70%, transparent); }
 .mn-az-group ul { list-style: none; margin: 0; padding: 0; }
 .mn-az-line {
-  display: flex; align-items: center; gap: 6px; width: 100%; min-height: 34px; padding: 0; border: 0; background: none;
+  display: flex; align-items: center; gap: 6px; width: 100%; min-height: 34px; padding: 0 4px; border: 0; background: none; border-radius: 10px;
   color: var(--fg); font: inherit; font-size: .88rem; text-align: left; cursor: pointer;
 }
 .mn-az-term { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
