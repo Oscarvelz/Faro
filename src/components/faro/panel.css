@@ -275,6 +275,32 @@
   display: flex;
   flex-direction: column;
   gap: .55rem;
+  position: relative;
+}
+/* LAS VENTANAS DE LA BANDEJA SE SOBREPONEN (ola 669, orden de
+   Oscar, 2026-12-06: «la ventana de aviso mío es una ventana que
+   se sobrepone a lo próximo; queda abajo, no se mueve hacia
+   arriba»): el formulario de la bandeja ya no crece en el flujo
+   empujando al héroe fuera de su asiento — nace como hoja
+   sobrepuesta anclada sobre el pie, cubre a «Lo próximo» entero
+   y se extiende hacia arriba sobre la lista, que tampoco se
+   mueve. El héroe queda debajo, oculto y en su sitio; los
+   botones de la bandeja quedan visibles al pie de la hoja. */
+.panel-foot .panel-form {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + .55rem);
+  z-index: 5;
+  background: var(--surface);
+  box-shadow: 0 22px 38px -14px rgb(0 0 0 / .55), 0 4px 14px rgb(0 0 0 / .28);
+  max-height: min(58vh, 480px);
+  overflow-y: auto;
+  animation: panel-form-in .18s ease-out;
+}
+@keyframes panel-form-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .panel-foot-row { display: flex; gap: .45rem; }
 .panel-foot-btn {

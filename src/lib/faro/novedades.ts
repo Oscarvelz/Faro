@@ -50,6 +50,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.672",
+    date: "2026-12-06",
+    level: "grande",
+    topic: "ventana-avisos",
+    title: {
+      es: "La ventana se abre sin pelear con el teléfono",
+      en: "The window opens without fighting the phone",
+    },
+    points: {
+      es: [
+        "El desliz que abre los avisos ya no nace en el borde mismo de la pantalla: vale desde el lado izquierdo, sin pelear con el gesto de atrás de tu teléfono ni con las asas de una mano.",
+        "Al abrir tu aviso, el borrador o la pausa, el formulario se sobrepone como una ventana y «Lo próximo» se queda en su sitio, debajo, sin moverse.",
+        "Las filas que se desplazan de lado, como la de bolsillos de Ahorros, siguen siendo suyas: un desliz sobre ellas no abre la ventana.",
+      ],
+      en: [
+        "The swipe that opens the notices no longer has to start at the screen's very edge: anywhere from the left side works, without fighting your phone's back gesture or one-hand handles.",
+        "When you open your notice, the draft or the pause, the form now lays over the window like a sheet, and \"Next up\" stays in its place underneath, unmoved.",
+        "Rows that scroll sideways, like the savings pockets row, stay their own: a swipe across them does not open the window.",
+      ],
+    },
+  },
+  {
     version: "1.3.668",
     date: "2026-12-06",
     level: "menor",

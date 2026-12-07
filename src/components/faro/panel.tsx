@@ -228,24 +228,42 @@ export function FaroPanel() {
    * corre a la derecha abre la ventana desde cualquier página — el
    * panel vive montado en la carcasa, no subordinado a Central — y
    * un jalón a la izquierda sobre la hoja la cierra siguiendo el
-   * dedo. La ✕ y el atrás de la 662 se quedan. El gesto de abrir
-   * pide nacer en los primeros 24px y correr 56px con dominio
-   * horizontal claro, para no pelear con el desplazamiento vertical
-   * de la página ni con toques que solo rozan el borde. */
+   * dedo. La ✕ y el atrás de la 662 se quedan.
+   *
+   * ENMIENDA DE LA FRANJA (ola 669, orden de Oscar, 2026-12-06):
+   * la franja de nacimiento de 24px era inalcanzable en su
+   * teléfono — esa franja es del sistema (el gesto de atrás de
+   * Samsung) y de las asas de One Hand Operation+, que tuvo que
+   * apagar; el desliz abría una vez y no se podía repetir. La
+   * franja se ensancha a los primeros 84px: ahí dentro ni el
+   * sistema ni las asas reclaman nada y el gesto es entero de la
+   * app. A cambio el viaje sube a 64px con dominio horizontal
+   * más estricto, y un dedo que nace sobre una fila con
+   * desplazamiento lateral propio (la de bolsillos de Ahorros)
+   * es de esa fila: la ventana no se abre. */
   useEffect(() => {
     let start: { x: number; y: number } | null = null;
+    const inHScroller = (el: EventTarget | null): boolean => {
+      let n = el instanceof Element ? el : null;
+      while (n && n !== document.body) {
+        const s = getComputedStyle(n);
+        if ((s.overflowX === "auto" || s.overflowX === "scroll") && n.scrollWidth > n.clientWidth + 1) return true;
+        n = n.parentElement;
+      }
+      return false;
+    };
     const onStart = (e: TouchEvent) => {
       if (renderRef.current || e.touches.length !== 1) { start = null; return; }
       const t = e.touches[0];
-      start = t.clientX <= 24 ? { x: t.clientX, y: t.clientY } : null;
+      start = t.clientX <= 84 && !inHScroller(e.target) ? { x: t.clientX, y: t.clientY } : null;
     };
     const onMove = (e: TouchEvent) => {
       if (!start) return;
       const t = e.touches[0];
       const dx = t.clientX - start.x;
       const dy = t.clientY - start.y;
-      if (dx >= 56 && dx > Math.abs(dy) * 1.6) { start = null; openPanel(); }
-      else if (Math.abs(dy) > 24 || dx < -8) start = null;
+      if (dx >= 64 && dx > Math.abs(dy) * 1.8) { start = null; openPanel(); }
+      else if (Math.abs(dy) > 28 || dx < -8) start = null;
     };
     const onEnd = () => { start = null; };
     window.addEventListener("touchstart", onStart, { passive: true });
