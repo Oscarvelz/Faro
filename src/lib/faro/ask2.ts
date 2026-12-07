@@ -2287,7 +2287,45 @@ function amountOf(c: Ctx, raw: string, parseCtx: ParseCtx): number | null {
 }
 
 function cuentaOrigenAnswer(c: Ctx, raw: string, parseCtx: ParseCtx, pinId?: string): BankResult {
-  const amt = amountOf(c, raw, parseCtx);
+  let amt = amountOf(c, raw, parseCtx);
+  /* OLA 685 (examen sellado, cifras de cuenta-origen): el monto que el
+   * intérprete de frases no oyó. (a) El número desnudo de la pregunta:
+   * quien llega a esta familia ya trae el marco de movimiento y de
+   * cuenta juzgado por las puertas, así que el primer número del texto
+   * ES el monto («¿de qué cuenta saco 40 pa la farmacia?», «put down
+   * 5000 on a car»). (b) El pago nombrado sin monto: su cifra vive en
+   * el libro — la cuota que vence o la línea del mes con ese nombre
+   * («¿de dónde saco pa pagar el internet?» → los $49.99 anotados);
+   * solo si UN solo monto casa, para no adivinar entre dos. */
+  if (amt == null) {
+    const mNum = /(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)/.exec(foldQ(raw));
+    if (mNum) {
+      let t = mNum[1];
+      if (t.includes(".") && t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+      else if (t.includes(",")) t = /,\d{3}$/.test(t) && !/,\d{1,2}$/.test(t) ? t.replace(/,/g, "") : t.replace(",", ".");
+      else if ((t.match(/\./g) ?? []).length > 1) t = t.replace(/\./g, "");
+      else if (/\.\d{3}$/.test(t)) t = t.replace(".", "");
+      const v = Number(t);
+      if (Number.isFinite(v) && v > 0) amt = Math.round(v * 100);
+    }
+  }
+  if (amt == null) {
+    const foldedA = foldQ(raw);
+    const amts = new Set<number>();
+    for (const d of duesWindow(c.state, 62, c.today)) {
+      const nm = foldQ(d.name);
+      if (d.amt != null && d.amt > 0 && nm.length >= 4 && foldedA.includes(nm)) amts.add(d.amt);
+    }
+    if (!amts.size) {
+      for (const ln of c.state.months[c.key]?.lines ?? []) {
+        if (!ln.active) continue;
+        const nm = foldQ(ln.concept);
+        const v = view(c, ln);
+        if (nm.length >= 4 && v > 0 && foldedA.includes(nm)) amts.add(v);
+      }
+    }
+    if (amts.size === 1) amt = [...amts][0];
+  }
   if (amt == null || amt <= 0) return { kind: "need-amount", family: "cuenta-origen" };
   // OLA 17: el alias de CUENTA aprendido clava el cálculo en esa
   // cuenta igual que el pin de la vuelta — «mi vaquita» es la cuenta
@@ -2336,7 +2374,9 @@ function cuentaOrigenAnswer(c: Ctx, raw: string, parseCtx: ParseCtx, pinId?: str
   if (fits.length === 1) {
     return {
       kind: "answer", family: "cuenta-origen",
-      verdict: L(c.lang, `Sácalo de ${nameOf(fits[0].id)}: ahí tienes ${c.money(fits[0].libre)} libres sin tocar lo apartado.`, `Take it from ${nameOf(fits[0].id)}: you have ${c.money(fits[0].libre)} free there without touching what's set aside.`),
+      /* OLA 685: el veredicto nombra el monto preguntado — sin él, la
+       * cuenta de la respuesta no trae la cifra de la pregunta. */
+      verdict: L(c.lang, `Sácalo de ${nameOf(fits[0].id)}: los ${c.money(amt)} salen de los ${c.money(fits[0].libre)} libres que tienes ahí, sin tocar lo apartado.`, `Take it from ${nameOf(fits[0].id)}: the ${c.money(amt)} comes out of the ${c.money(fits[0].libre)} free you have there, without touching what's set aside.`),
       pieces: fits.map((h) => ({ label: nameOf(h.id), minor: h.libre })),
       note: null, source: ["central.tengo", "ahorros.stock"], lines: 0,
     };
@@ -2344,7 +2384,7 @@ function cuentaOrigenAnswer(c: Ctx, raw: string, parseCtx: ParseCtx, pinId?: str
   if (fits.length > 1) {
     return {
       kind: "ask-back", family: "cuenta-origen",
-      verdict: L(c.lang, `Puedes sacarlo de más de una cuenta. ¿De cuál lo sacas?`, `More than one account can cover it. Which one should it come from?`),
+      verdict: L(c.lang, `Puedes sacar los ${c.money(amt)} de más de una cuenta. ¿De cuál lo sacas?`, `More than one account can cover the ${c.money(amt)}. Which one should it come from?`),
       options: fits.map((h) => ({ id: h.id, label: nameOf(h.id), minor: h.libre })),
       source: ["central.tengo", "ahorros.stock"],
     };
@@ -24347,7 +24387,12 @@ function answerSingle(
   // OLA 68: «¿de qué cuenta SALIÓ el cargo de $12.34?» no pregunta
   // de dónde sacar: pregunta la fuente de un cargo ya anotado, en
   // pasado y con la palabra cargo — es del cargo suelto (4b9).
-  if (/(de que cuenta|de donde saco|which account|where should i take)/.test(folded) && !/(mas|most)/.test(folded)
+  if ((/(de que cuenta|de donde saco|which account|where should i take)/.test(folded)
+    /* OLA 685: la cola corta «¿de cuál?» con su movimiento y su monto
+     * trae la misma pregunta sin nombrar la cuenta («voy a sacar 15 pa
+     * un taxi, ¿de cuál?») — sin monto o sin movimiento sigue fuera,
+     * que el «¿y de cuál?» suelto es continuación y no pregunta. */
+    || (/(de cual|from which one)/.test(folded) && /(saca\w*|take out|taking out|withdraw\w*)/.test(folded) && /\d/.test(folded))) && !/(mas|most)/.test(folded)
     && !/(hermano|hermana|esposo|esposa|hijo|hija|padre|madre|primo|prima|tio|tia|amigo|amiga|jefe|vecino|brother|sister|husband|wife|son|daughter|father|mother|cousin|uncle|aunt|friend|boss|neighbor)/.test(folded)
     && !((/(cargo|charge)/.test(folded) && /(salio|fue|vino|came from|come from|was charged|was this|was that)/.test(folded)))) return cuentaOrigenAnswer(c, raw, parseCtx, pin?.accountId);
   // 4b · CONTEO (ola 2): «¿cuántas X…?» cuenta un ciudadano del mapa;

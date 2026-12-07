@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.685", date: "2026-12-07", level: "menor",
+    title: { es: "La cuenta de origen dice el monto", en: "The source account speaks the amount" },
+    points: {
+      es: ["Al preguntar de qué cuenta sale un pago, la respuesta ya nombra el monto: el de tu pregunta, o el del pago que nombras, leído de tu libro.",
+        "La forma corta también entra: «voy a sacar 15 para un taxi, ¿de cuál?» recibe su respuesta con los $15.00 dichos."],
+      en: ["When you ask which account a payment comes from, the answer now names the amount: the one in your question, or the named payment's, read from your book.",
+        "The short form gets in too: “I'm taking out 15 for a cab, from which one?” gets its answer with the $15.00 spoken."],
+    },
+  },
+  {
     version: "1.3.684", date: "2026-12-07", level: "menor",
     title: { es: "Lo que falta, con su parte contada", en: "What's missing, with its countable part" },
     points: {
