@@ -7,11 +7,14 @@
  * El modelo (manifest, 5 trozos <50 MB, vocab, cabeza) vive en el cubículo
  * PRIVADO «oido» del Supabase de Faro (orden de Oscar, 2026-12-04): solo
  * quien inició sesión recibe enlaces firmados. En ./oido/ quedan solo los
- * archivos públicos de onnxruntime. Todo se guarda en la caché «oido-1»
- * con la clave estable ./oido/<versión>/<archivo>, nunca con el enlace firmado.
+ * archivos públicos de onnxruntime. Los archivos chicos se guardan en la
+ * caché «oido-1» con la clave estable ./oido/<versión>/<archivo>, nunca
+ * con el enlace firmado; los trozos del modelo viven en el disco del
+ * origen (OPFS, ola 681), bajados por tajadas y reanudables al byte.
  */
 import { OidoTokenizer, type OidoVocab } from "./tokenizer";
 import { cabezaDe, familiasDe, type OidoCabeza, type OidoCabezaJson, type OidoFamilia } from "./cabeza";
+import { BajadaError, bajarPorTajadas, type DestinoTajadas, type RespuestaRango } from "./bajada";
 import { supabase } from "@/spa/cloud";
 
 const CACHE = "oido-1";
@@ -82,6 +85,92 @@ async function guardar(c: Cache, url: string, r: Response): Promise<void> {
 /** Clave local estable de un archivo de una versión del modelo. */
 const clave = (v: string, f: string) => base() + v + "/" + f;
 
+/* OLA 681 (2026-12-07, orden de Oscar: «le doy a descargar, Faro me saca y
+ * pregunta por mi fingerprint; una y otra vez, sin descargar nada»): los
+ * trozos ya no corren enteros por la página hasta la caché. Bajan por
+ * tajadas de 4 MiB (bajada.ts) a un archivo del disco del origen (OPFS):
+ * la memoria viva es una tajada, cada tajada anexada queda guardada aunque
+ * la página muera, y el intento siguiente reanuda en el byte exacto. La
+ * caché de siempre sigue siendo la casa de los archivos chicos y la caída
+ * de los trozos que una versión anterior ya bajó enteros. Sin OPFS (un
+ * WebView viejo), la bajada corre por el camino de la 671, intacto.
+ * Los tipos de abajo son estructurales y mínimos: no dependen de que la
+ * librería DOM del compilador conozca OPFS. */
+type OpfsWritable = {
+  seek(n: number): Promise<void>;
+  write(d: Uint8Array): Promise<void>;
+  truncate(n: number): Promise<void>;
+  close(): Promise<void>;
+};
+type OpfsFile = {
+  getFile(): Promise<{ size: number; arrayBuffer(): Promise<ArrayBuffer> }>;
+  createWritable(o?: { keepExistingData?: boolean }): Promise<OpfsWritable>;
+};
+type OpfsDir = {
+  getDirectoryHandle(n: string, o?: { create?: boolean }): Promise<OpfsDir>;
+  getFileHandle(n: string, o?: { create?: boolean }): Promise<OpfsFile>;
+  removeEntry(n: string, o?: { recursive?: boolean }): Promise<void>;
+  keys(): AsyncIterableIterator<string>;
+};
+
+async function raizOpfs(): Promise<OpfsDir | null> {
+  try {
+    const s = navigator.storage as unknown as { getDirectory?: () => Promise<OpfsDir> };
+    if (!s?.getDirectory) return null;
+    return await s.getDirectory();
+  } catch { return null; }
+}
+
+async function dirVersion(raiz: OpfsDir, version: string): Promise<OpfsDir> {
+  const oido = await raiz.getDirectoryHandle("oido", { create: true });
+  return oido.getDirectoryHandle(version, { create: true });
+}
+
+/** El destino de tajadas sobre un archivo OPFS: cada anexar cierra el
+ *  flujo, y al cerrar, lo escrito queda asentado en el disco. */
+function destinoOpfs(fh: OpfsFile): DestinoTajadas {
+  return {
+    size: async () => (await fh.getFile()).size,
+    truncar: async (n) => { const w = await fh.createWritable(); await w.truncate(n); await w.close(); },
+    anexar: async (buf) => {
+      const w = await fh.createWritable({ keepExistingData: true });
+      await w.seek((await fh.getFile()).size);
+      await w.write(buf);
+      await w.close();
+    },
+  };
+}
+
+/** Un pedido con Range sobre el enlace firmado. El 206 trae la tajada ya
+ *  leída (≤ 4 MiB); el 200 (el servidor no honra rangos) pasa el cuerpo
+ *  como flujo para que corra al disco sin asentarse en la memoria. */
+async function pedirRango(url: string, desde: number, hasta: number): Promise<RespuestaRango> {
+  let res: Response;
+  try {
+    res = await fetch(url, { headers: { Range: `bytes=${desde}-${hasta}` }, cache: "no-store" });
+  } catch (e) { throw new BajadaError("red", String(e)); }
+  if (res.status === 206) {
+    const cr = res.headers.get("content-range");
+    const m = cr ? /bytes (\d+)-/.exec(cr) : null;
+    return { status: 206, cuerpo: new Uint8Array(await res.arrayBuffer()), rangoInicio: m ? Number(m[1]) : null };
+  }
+  if (res.status === 200) return { status: 200, cuerpoFlujo: res.body };
+  return { status: res.status };
+}
+
+/** Los bytes de un trozo guardados en OPFS, si están y cuadran. */
+async function leerParteOpfs(version: string, f: string, n: number): Promise<Uint8Array | null> {
+  const raiz = await raizOpfs();
+  if (!raiz) return null;
+  try {
+    const dir = await dirVersion(raiz, version);
+    const fh = await dir.getFileHandle(f);
+    const file = await fh.getFile();
+    if (file.size !== n) return null;
+    return new Uint8Array(await file.arrayBuffer());
+  } catch { return null; }
+}
+
 /** Baja el modelo de la versión del manifest y lo deja en la caché. onPaso recibe 0..1.
  *  El oído anterior sigue funcionando hasta el final; luego se borran sus archivos. */
 export async function descargarOido(onPaso: (p: number) => void): Promise<void> {
@@ -92,15 +181,41 @@ export async function descargarOido(onPaso: (p: number) => void): Promise<void> 
     if (est?.quota != null && est.usage != null && est.quota - est.usage < m.bytes * 1.1) throw new OidoError("espacio", "cuota");
   } catch (e) { if (e instanceof OidoError) throw e; }
   const c = await caches.open(CACHE);
+  const raiz = await raizOpfs();
+  const dir = raiz ? await dirVersion(raiz, m.version).catch(() => null) : null;
   let hecho = 0;
   for (const p of m.parts) {
     const url = clave(m.version, p.f);
     const ya = await c.match(url);
     if (ya) { hecho += p.n; onPaso(hecho / m.bytes); continue; }
+    if (dir) {
+      // OLA 681: el camino del disco — tajadas con Range a OPFS.
+      const fh = await dir.getFileHandle(p.f, { create: true });
+      const destino = destinoOpfs(fh);
+      const previo = await destino.size();
+      if (previo === p.n) { hecho += p.n; onPaso(hecho / m.bytes); continue; }
+      hecho += Math.min(previo, p.n);
+      onPaso(Math.min(1, hecho / m.bytes));
+      try {
+        await bajarPorTajadas({
+          total: p.n,
+          destino,
+          urlInicial: await firmado(p.f),
+          refrescarUrl: () => firmado(p.f),
+          pedir: pedirRango,
+          alAvanzar: (n) => { hecho += n; onPaso(Math.min(1, hecho / m.bytes)); },
+        });
+      } catch (e) {
+        if (e instanceof BajadaError) throw new OidoError(e.causa, e.message);
+        throw e;
+      }
+      continue;
+    }
     const res = await traer(p.f);
     // 1.3.671 (Oscar, 2026-12-07: «me bota»): antes juntaba cada trozo de 47 MB en la memoria
     // de la página y luego lo copiaba otra vez; el teléfono cerraba Faro. Ahora el trozo corre
     // directo de la red a la caché, contando bytes por el camino, sin quedarse en la memoria.
+    // OLA 681: este camino queda como la caída cuando el aparato no tiene OPFS.
     const contar = new TransformStream<Uint8Array, Uint8Array>({
       transform(trozo, ctl) { hecho += trozo.byteLength; onPaso(Math.min(1, hecho / m.bytes)); ctl.enqueue(trozo); },
     });
@@ -124,6 +239,15 @@ export async function descargarOido(onPaso: (p: number) => void): Promise<void> 
   const vivo = base() + m.version + "/";
   for (const k of await c.keys()) {
     if (!k.url.startsWith(vivo) && k.url !== base() + "manifest.json") await c.delete(k);
+  }
+  if (raiz) {
+    // OLA 681: el mismo barrido en el disco — las versiones viejas del oído salen.
+    try {
+      const oidoDir = await raiz.getDirectoryHandle("oido");
+      for await (const nombre of oidoDir.keys()) {
+        if (nombre !== m.version) await oidoDir.removeEntry(nombre, { recursive: true });
+      }
+    } catch { /* el barrido del disco es cortesía: la bajada ya quedó */ }
   }
   listo = null;
   localStorage.setItem(FLAG, "1");
@@ -150,9 +274,14 @@ async function cargar() {
   const modelo = new Uint8Array(total);
   let o = 0;
   for (const p of parts) {
-    const r = await c.match(clave(version, p.f));
-    if (!r) { localStorage.removeItem(FLAG); throw new Error("oido incompleto"); }
-    const b = new Uint8Array(await r.arrayBuffer());
+    // OLA 681: el trozo vive en el disco (OPFS) si la bajada nueva lo dejó
+    // ahí; la caché guarda los que una versión anterior bajó enteros.
+    let b = await leerParteOpfs(version, p.f, p.n);
+    if (!b) {
+      const r = await c.match(clave(version, p.f));
+      if (!r) { localStorage.removeItem(FLAG); throw new Error("oido incompleto"); }
+      b = new Uint8Array(await r.arrayBuffer());
+    }
     if (o + b.byteLength > total) { localStorage.removeItem(FLAG); throw new Error("oido incompleto"); }
     modelo.set(b, o); o += b.byteLength;
   }

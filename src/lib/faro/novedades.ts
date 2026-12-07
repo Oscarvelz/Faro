@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.681", date: "2026-12-07", level: "grande",
+    title: { es: "La mente del Asesor por fin baja", en: "The Advisor's mind finally downloads" },
+    points: {
+      es: ["Bajar la mente ya no se corta a mitad de camino: baja en tajadas pequeñas que se guardan en tu teléfono en cuanto llegan. Si Faro se cierra o se corta la conexión, el próximo intento sigue donde quedó, sin empezar de cero.",
+        "Antes cada pedazo viajaba entero por la pantalla y, si algo lo interrumpía, no quedaba guardado nada: por eso te sacaba y te pedía la huella una y otra vez, sin bajar nada."],
+      en: ["Getting the mind no longer dies halfway: it downloads in small slices that are stored on your phone as they arrive. If Faro closes or the connection drops, the next try picks up where it left off instead of starting over.",
+        "Before, each piece traveled whole through the screen and, if anything interrupted it, nothing was kept: that's why it kept throwing you out and asking for your fingerprint over and over, without downloading anything."],
+    },
+  },
+  {
     version: "1.3.680", date: "2026-12-07", level: "menor",
     title: { es: "Las veces cuentan el libro entero", en: "The counts read the whole book" },
     points: {
