@@ -380,6 +380,7 @@ const CARAS: Record<string, [Clase, string]> = {
   "lib/faro/ask2.ts:ensanchar:summarize(c.state, f.monthA, c.lang).spend": ["gasto", "el ensanche del seguimiento (Ola 28, Familia 2) relee el mes del marco SIN el filtro, con el resumen entero del productor: solo-gasto, la misma vara de totalOf"],
   "lib/faro/ask2.ts:ensanchar:summarize(c.state, f.monthB, c.lang).spend": ["gasto", "el otro mes del marco comparado en el mismo ensanche, simétrico: solo-gasto"],
   "lib/faro/ask2.ts:proyectarSeguimiento:summarize(c.state, c.key, c.lang).spend": ["gasto", "la proyección del seguimiento (§20, 1.3.380) repite el ritmo del mes en curso: el spend nombrado como ritmo, con su supuesto dicho en la nota"],
+  "lib/faro/ask2.ts:deployNamedFigure686:sum.spend": ["movimiento", "el despliegue de la queda nombrada (Ola 686) nombra la pareja de flujos del mes — «Entró» junto a «Salió» — y la queda misma como su diferencia; jamás «gasto» a secas"],
   "lib/faro/engine.ts:buildAdvice:reading.outTotal": ["movimiento", "las baldosas del Asesor nombran «Sale» junto a «Gasto real» y «Al ahorro»"],
   "lib/faro/engine.ts:buildAdvice:reading.realSpend": ["gasto", "«Gasto real»: el río sin la transferencia al ahorro"],
   "lib/faro/engine.ts:buildAdvice:reading.transferMinor": ["movimiento", "«Al ahorro»: el apartado nombrado en las baldosas"],
@@ -419,6 +420,7 @@ const CARAS: Record<string, [Clase, string]> = {
  * caen en la bandeja; la suma vive en la mesa (draftTotals, librería). */
 const AGREGADORES: Record<string, [Clase, string]> = {
   "lib/faro/ask2.ts:historiaAnswer": ["interna", "la guarda del hueco interior (1.3.622) recorre las líneas del mes o del año nombrado solo para probar si existe una activa y declarar el tiempo faltante; no suma — las sumas de la familia salen de sus productores"],
+  "lib/faro/ask2.ts:porqueResult": ["movimiento", "el despliegue del porqué (Ola 686) suma las líneas del concepto de la pregunta anterior solo para probar que componen la pieza agregada y nombrarlas una a una en el veredicto: lee movimientos del concepto; la cifra madre viene de la respuesta anterior, no de esta suma"],
   "lib/faro/ask2.ts:calculadoraAnswer": ["interna", "la guardia de vocabulario de la ola 659 recorre los conceptos anotados solo para saber qué nombra una palabra del borde de la expresión; no presenta ni suma cifra alguna — la cuenta sale de los números traídos en la pregunta"],
   "lib/faro/ask2.ts:conteoAnswer": ["movimiento", "el conteo del Canon de los 10 casos (grupo D) recorre las líneas de salida del mes para contar cuántas hay — cuenta movimientos, no los suma: el número ES la respuesta, con el mes declarado; las demás ramas cuentan registros (tarjetas, préstamos, personas, cuentas)"],
   "lib/faro/ask2.ts:flujoCanonAnswer": ["movimiento", "el flujo del Canon de los 10 casos suma las líneas de rol ahorro del mes separando entradas y salidas por el signo de view(): movimiento en las dos direcciones, nombrado como «lo que metiste / sacaste de ahorros» en la respuesta"],

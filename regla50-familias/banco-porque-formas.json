@@ -1,1 +1,174 @@
-[{"en":"Why is the dollar so expensive?","es":"¿Por qué está tan caro el dólar?","esperada":{"razon":"nadie","sustancia":"OLA 645: el «es» de la puerta casaba dentro de «está» y el porqué del precio del mundo desplegaba la cuenta sin cifra: con la frontera de palabra, el porqué del mundo calla, como fijan los PX del banco madre.","tipo":"abstencion"},"familia":"porque","id":"PQF-01","razon":"nadie","tipo":"abstencion"},{"en":"Why is gas so expensive?","es":"¿Por qué está tan cara la gasolina?","esperada":{"razon":"nadie","sustancia":"OLA 645: el precio de mercado de una cosa del mundo no es la procedencia de una cifra del libro, aunque la cosa también se anote como gasto: calla en los dos idiomas.","tipo":"abstencion"},"familia":"porque","id":"PQF-02","razon":"nadie","tipo":"abstencion"},{"en":"Why is it that high?","es":"¿Por qué es tan alto mi gasto en súper?","esperada":{"familia":"porque","sustancia":"OLA 645 (control): el «es» verdadero de la puerta sigue entrando — sin cifra previa, la familia declara que primero se pregunta la cifra, como fija PQ-13 del banco madre.","tipo":"responde"},"familia":"porque","id":"PQF-03","tipo":"responde"},{"en":"What did I pay the rent with?","es":"¿Por qué medio pagué la renta?","esperada":{"familia":"falta","sustancia":"OLA 645 (vecina falta): el medio de pago no vive en ninguna línea; ya-pague lo nombra como falta en vez de confirmar el pago y callar el hueco.","tipo":"responde"},"familia":"porque","id":"PQF-04","tipo":"vecina"},{"en":"Why is the sky blue?","es":"¿Por qué el cielo es azul?","esperada":{"razon":"nadie","sustancia":"Control de la puerta estrecha (PX-01 del banco madre): el porqué del mundo sin anáfora calla.","tipo":"abstencion"},"familia":"porque","id":"PQF-05","razon":"nadie","tipo":"abstencion"}]
+[
+ {
+  "en": "Why is the dollar so expensive?",
+  "es": "¿Por qué está tan caro el dólar?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "OLA 645: el «es» de la puerta casaba dentro de «está» y el porqué del precio del mundo desplegaba la cuenta sin cifra: con la frontera de palabra, el porqué del mundo calla, como fijan los PX del banco madre.",
+   "tipo": "abstencion"
+  },
+  "familia": "porque",
+  "id": "PQF-01",
+  "razon": "nadie",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "Why is gas so expensive?",
+  "es": "¿Por qué está tan cara la gasolina?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "OLA 645: el precio de mercado de una cosa del mundo no es la procedencia de una cifra del libro, aunque la cosa también se anote como gasto: calla en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "porque",
+  "id": "PQF-02",
+  "razon": "nadie",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "Why is it that high?",
+  "es": "¿Por qué es tan alto mi gasto en súper?",
+  "esperada": {
+   "familia": "porque",
+   "sustancia": "OLA 645 (control): el «es» verdadero de la puerta sigue entrando — sin cifra previa, la familia declara que primero se pregunta la cifra, como fija PQ-13 del banco madre.",
+   "tipo": "responde"
+  },
+  "familia": "porque",
+  "id": "PQF-03",
+  "tipo": "responde"
+ },
+ {
+  "en": "What did I pay the rent with?",
+  "es": "¿Por qué medio pagué la renta?",
+  "esperada": {
+   "familia": "falta",
+   "sustancia": "OLA 645 (vecina falta): el medio de pago no vive en ninguna línea; ya-pague lo nombra como falta en vez de confirmar el pago y callar el hueco.",
+   "tipo": "responde"
+  },
+  "familia": "porque",
+  "id": "PQF-04",
+  "tipo": "vecina"
+ },
+ {
+  "en": "Why is the sky blue?",
+  "es": "¿Por qué el cielo es azul?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "Control de la puerta estrecha (PX-01 del banco madre): el porqué del mundo sin anáfora calla.",
+   "tipo": "abstencion"
+  },
+  "familia": "porque",
+  "id": "PQF-05",
+  "razon": "nadie",
+  "tipo": "abstencion"
+ },
+ {
+  "clase": "construccion",
+  "id": "PQF-06",
+  "familia": "porque",
+  "es": "Me dijiste que gasté 340 en súper, ¿de dónde salió ese número?",
+  "en": "You told me I spent 340 on groceries, where'd that number come from?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "porque",
+   "cifras": [
+    "$340.00",
+    "$250.00",
+    "$90.00"
+   ],
+   "sustancia": "OLA 686: sin conversación, la cifra nombrada con su concepto se despliega del libro: el súper del mes suma $340.00 de sus dos líneas."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "PQF-07",
+  "familia": "porque",
+  "es": "me pusiste que me quedan 290.01, ¿por qué?",
+  "en": "you said I have 290.01 left, why?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "porque",
+   "cifras": [
+    "$290.01"
+   ],
+   "sustancia": "OLA 686: la afirmación citada con su porqué al final interroga la queda, y la queda se despliega: entró, salió, queda."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "PQF-08",
+  "familia": "porque",
+  "es": "Dijiste 170 de remesa este mes, ¿de dónde lo sacas?",
+  "en": "You said 170 in remittances this month, where's that from?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "porque",
+   "cifras": [
+    "$170.00"
+   ],
+   "sustancia": "OLA 686: la remesa nombrada se despliega de su línea del mes."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "PQF-09",
+  "familia": "porque",
+  "es": "¿De dónde sale ese 1,000 de ahorros que me diste?",
+  "en": "Where does that 1,000 in savings come from?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "porque",
+   "cifras": [
+    "$1,000.00"
+   ],
+   "sustancia": "OLA 686: la cifra que es el saldo de una cuenta se despliega nombrando la cuenta."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "PQF-10",
+  "familia": "porque",
+  "es": "esos 120 de gasolina, ¿de dónde salen?",
+  "en": "that 120 on gas, where's it from?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "porque",
+   "cifras": [
+    "$120.00"
+   ],
+   "sustancia": "OLA 686: la gasolina nombrada se despliega de su línea del mes."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "PQF-11",
+  "familia": "porque",
+  "previa": {
+   "es": "¿cuánto me queda este mes?",
+   "en": "how much do I have left this month?"
+  },
+  "es": "¿y eso de dónde sale?",
+  "en": "and where does that come from?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "porque",
+   "cifras": [
+    "$290.01"
+   ],
+   "sustancia": "OLA 686: la cola inglesa «and where does that come from?» entra a la puerta como su gemela española y despliega la queda anterior."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "PQF-12",
+  "familia": "porque",
+  "es": "Me dijiste que gasté 999 en súper, ¿de dónde salió ese número?",
+  "en": "You told me I spent 999 on groceries, where'd that number come from?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "porque",
+   "cifras": [],
+   "sustancia": "OLA 686, control: la cifra nombrada que el libro no tiene no se despliega inventada — la familia contesta su aclaración de siempre."
+  }
+ }
+]

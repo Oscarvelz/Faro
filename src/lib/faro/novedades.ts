@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.686", date: "2026-12-07", level: "menor",
+    title: { es: "El porqué despliega las líneas", en: "The why unfolds the lines" },
+    points: {
+      es: ["Al preguntar de dónde sale una cifra, el despliegue ya no repite el total pelado: abre la pieza en las líneas que la componen, con su día.",
+        "Y la cifra nombrada sin conversación («me dijiste que gasté 340 en súper, ¿de dónde salió?») se despliega de tu libro igual, en las dos lenguas."],
+      en: ["When you ask where a figure comes from, the unfolding no longer repeats the bare total: it opens the piece into the lines that compose it, with their day.",
+        "And a figure named with no conversation going (“you told me I spent 340 on groceries, where'd that number come from?”) unfolds from your book just the same, in both languages."],
+    },
+  },
+  {
     version: "1.3.685", date: "2026-12-07", level: "menor",
     title: { es: "La cuenta de origen dice el monto", en: "The source account speaks the amount" },
     points: {

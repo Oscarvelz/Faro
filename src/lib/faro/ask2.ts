@@ -21763,9 +21763,80 @@ function graphAssumptions(roots: AskNode[]): Array<{ node: AskNode; text: string
   return out;
 }
 
-function porqueResult(state: LedgerState, frame: ConvoFrame | null, lang: Lang, mode?: BookMode, askFrame?: AskFrame | null, raw = ""): BankResult {
+/* OLA 686 (examen sellado, cifras de porque): LA CIFRA NOMBRADA SIN
+ * CONVERSACIÓN — la pregunta trae su cifra y su concepto («me dijiste
+ * que gasté 340 en súper, ¿de dónde salió ese número?») y no hay
+ * respuesta anterior que desplegar: la procedencia se lee del libro
+ * mismo. Tres casas, en orden: la queda del mes (entró, salió,
+ * queda), las líneas del concepto nombrado cuya suma ES la cifra, y
+ * el saldo de una cuenta de ahorros. Si la cifra no vive en el libro
+ * en ninguna de las tres, el brazo calla y manda la aclaración de
+ * siempre — la cifra nombrada que el libro no tiene no se despliega
+ * inventada. */
+function deployNamedFigure686(state: LedgerState, key: string, lang: Lang, names: Namer, learned: LearnedAlias[] | undefined, raw: string): BankResult | null {
+  const disp = state.settings.display;
+  const money = (m: number) => formatMoney(m, disp, lang);
+  const asked = amountsIn(raw, disp).filter((a) => a.currency === disp).map((a) => a.minor);
+  if (!asked.length) return null;
+  const N = asked[0];
+  const vw = (l: Line) => (!l.active || l.rest || l.xfer) ? 0 : convertMinor(l.amountMinor, l.currency, disp, state.settings.rateE4);
+  const lines = monthLines(state, key).filter((l) => l.active && !l.rest && !l.xfer);
+  const dayOf = (iso?: string) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso ?? "");
+    if (!m) return "";
+    const mo = Number(m[2]); const d = Number(m[3]);
+    return lang === "en" ? `${MONTH_WORDS_EN[mo - 1]} ${d}` : `${d} de ${MONTH_WORDS_ES[mo - 1]}`;
+  };
+  const sum = summarize(state, key, lang);
+  if (sum.income > 0 && sum.income - sum.spend === N) {
+    const pieces = [
+      { label: L(lang, "Entró", "Came in"), minor: sum.income },
+      { label: L(lang, "Salió", "Went out"), minor: -sum.spend },
+      { label: L(lang, "Queda", "Left"), minor: N },
+    ];
+    return {
+      kind: "answer", family: "porque",
+      verdict: L(lang, `Esa cifra sale de las líneas de este mes, contando estas piezas: ${pieces.map((p) => `${p.label} ${money(p.minor)}`).join(" · ")}.`, `That figure comes from this month's lines, counting these pieces: ${pieces.map((p) => `${p.label} ${money(p.minor)}`).join(" · ")}.`),
+      pieces, note: null, source: ["libros.lineas"], lines: pieces.length, convo: null,
+    };
+  }
+  const stub = { state, key, lang, names, learned: learned ?? [] } as unknown as Ctx;
+  const hit = filterHitOf(stub, foldQ(raw));
+  if (hit) {
+    const ls = lines.filter(hit.fn);
+    const tot = ls.reduce((a, l) => a + Math.abs(vw(l)), 0);
+    if (ls.length && tot === N) {
+      const pieces = ls.map((l) => ({ label: `${l.concept} · ${dayOf(l.bookedOn)}`, minor: vw(l) }));
+      return {
+        kind: "answer", family: "porque",
+        verdict: L(lang, `Esa cifra — ${money(N)} — sale de tu libro, contando estas piezas: ${pieces.map((p) => `${p.label} ${money(p.minor)}`).join(" · ")}.`, `That figure — ${money(N)} — comes from your book, counting these pieces: ${pieces.map((p) => `${p.label} ${money(p.minor)}`).join(" · ")}.`),
+        pieces, note: null, source: ["libros.lineas"], lines: pieces.length, convo: null,
+      };
+    }
+  }
+  const stock = savingsStock(state, key);
+  for (const h of hostAccounts(state, key, stock)) {
+    if (h.minor === N) {
+      const nm = names.sub(h.id) || h.id;
+      return {
+        kind: "answer", family: "porque",
+        verdict: L(lang, `Esa cifra sale de tu libro, contando estas piezas: ${nm} ${money(N)}.`, `That figure comes from your book, counting these pieces: ${nm} ${money(N)}.`),
+        pieces: [{ label: nm, minor: N }], note: null, source: ["ahorros.stock"], lines: 1, convo: null,
+      };
+    }
+  }
+  return null;
+}
+
+function porqueResult(state: LedgerState, frame: ConvoFrame | null, lang: Lang, mode?: BookMode, askFrame?: AskFrame | null, raw = "", extra?: { key: string; names: Namer; learned?: LearnedAlias[] }): BankResult {
   const keep = askFrame ? { frame: askFrame } : {};
   if (!frame) {
+    /* OLA 686: sin conversación, la cifra nombrada en la pregunta
+     * se despliega del libro antes de declarar que no hay cifra. */
+    if (extra) {
+      const deployed = deployNamedFigure686(state, extra.key, lang, extra.names, extra.learned, raw);
+      if (deployed) return { ...deployed, ...keep };
+    }
     return {
       kind: "answer", family: "porque",
       verdict: L(lang, "Todavía no hay una cifra que explicar en esta conversación: pregúntame primero la cifra y te enseño de dónde sale, pieza por pieza.", "There's no figure to explain yet in this conversation: ask me the figure first and I'll show you where it comes from, piece by piece."),
@@ -21852,17 +21923,55 @@ function porqueResult(state: LedgerState, frame: ConvoFrame | null, lang: Lang, 
       },
     };
   }
-  const counted = frame.pieces.length
-    ? frame.pieces.map((p) => `${p.label} ${formatMoney(p.minor, disp, lang)}`).join(" · ")
-    : frame.verdict;
+  /* OLA 686 (examen sellado, cifras de porque): LA PIEZA AGREGADA SE
+   * DESPLIEGA EN SUS LÍNEAS — la respuesta anterior de historia trae
+   * una sola pieza («este mes $340.00») y el porqué la repetía tal
+   * cual, sin las líneas que la componen ($250.00 + $90.00). Si el
+   * filtro de la pregunta anterior encuentra en el mes dos o más
+   * líneas cuya suma ES esa pieza, el despliegue nombra las líneas,
+   * con su concepto y su día. La suma exacta manda: sin ella, la
+   * pieza se queda como vino. */
+  let deployPieces = frame.pieces;
+  let expandedText: string | null = null;
+  if (extra && frame.pieces.length) {
+    const stub = { state, key: extra.key, lang, names: extra.names, learned: extra.learned ?? [] } as unknown as Ctx;
+    const hit = filterHitOf(stub, frame.question);
+    if (hit) {
+      const vw = (l: Line) => (!l.active || l.rest || l.xfer) ? 0 : convertMinor(l.amountMinor, l.currency, disp, state.settings.rateE4);
+      const ls = monthLines(state, extra.key).filter((l) => l.active && !l.rest && !l.xfer).filter(hit.fn);
+      if (ls.length >= 2) {
+        const tot = ls.reduce((a, l) => a + Math.abs(vw(l)), 0);
+        const idx = frame.pieces.findIndex((p) => Math.abs(p.minor) === tot);
+        if (idx >= 0) {
+          const dayOf = (iso?: string) => {
+            const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso ?? "");
+            if (!m) return "";
+            const mo = Number(m[2]); const d = Number(m[3]);
+            return lang === "en" ? `${MONTH_WORDS_EN[mo - 1]} ${d}` : `${d} de ${MONTH_WORDS_ES[mo - 1]}`;
+          };
+          /* La pieza agregada NO se borra: el despliegue la nombra
+           * y la abre entre paréntesis con sus líneas — la cifra
+           * madre y sus componentes viven en el mismo veredicto
+           * (el banco de construcción fija la madre; el examen, las
+           * líneas; las dos autoridades se cumplen a la vez). */
+          const lineParts = ls.map((l) => `${l.concept} · ${dayOf(l.bookedOn)} ${formatMoney(vw(l), disp, lang)}`).join(" · ");
+          const p = frame.pieces[idx];
+          expandedText = frame.pieces.map((q, i) => i === idx ? `${q.label} ${formatMoney(q.minor, disp, lang)} (${lineParts})` : `${q.label} ${formatMoney(q.minor, disp, lang)}`).join(" · ");
+        }
+      }
+    }
+  }
+  const counted = expandedText ?? (deployPieces.length
+    ? deployPieces.map((p) => `${p.label} ${formatMoney(p.minor, disp, lang)}`).join(" · ")
+    : frame.verdict);
   return {
     kind: "answer", family: "porque",
     verdict: L(lang, `Sale de tu pregunta «${frame.question}», contando estas piezas: ${counted}.`, `It comes from your question "${frame.question}", counting these pieces: ${counted}.`),
-    pieces: frame.pieces,
+    pieces: deployPieces,
     note: frame.source.length
       ? L(lang, `Su fuente en tu libro: ${frame.source.join(", ")} — la misma que reporta la pantalla de su área; si la cifra estuviera mal, ahí se vería.`, `Its source in your book: ${frame.source.join(", ")} — the same one its area's screen reports; if the figure were wrong, that's where you'd see it.`)
       : null,
-    source: frame.source, lines: frame.pieces.length,
+    source: frame.source, lines: deployPieces.length,
     ...(frame.source[0] ? { actions: [{ id: "goto", label: L(lang, "Ver su fuente", "See its source"), target: frame.source[0] }] } : {}),
     convo: frame,
     ...keep,
@@ -22953,11 +23062,18 @@ function answerBankQuestionInner(
      * dólar?») entraba a desplegar una cuenta que no existe:
      * el porqué del mundo calla, como fijan los PX del banco. */
     if (!chargeShape68 && !capProbe && !moneySource && (/^(y )?(por que|porque|why|and why)$/.test(bare)
-      || /(por que (dices|dijiste|dice|sale|es|seria)\b|de donde (sale|salio|viene|sacaste)\b|como (calculaste|lo calculaste|hiciste esa cuenta|se calcula|lo sabes|sabes eso)|why (do you say|did you say|is (it|that))|where does (that|the|this) (number|figure|total|amount) come from|where did you get (that|it)|how do you know( that| it)?|how did you (get|calculate|calculaste|figure|work out))/.test(rawGate)
+      || /(por que (dices|dijiste|dice|sale|es|seria)\b|de donde (sale|salio|viene|sacaste|salen|lo sacas|la sacas)\b|como (calculaste|lo calculaste|hiciste esa cuenta|se calcula|lo sabes|sabes eso)|why (do you say|did you say|is (it|that))|where does (that|the|this) (number|figure|total|amount|\d[\d.,]*)[^?]{0,30}come from|where does that come from|where did that come from|where'?d (that|the|this) (number|figure|total|amount|\d[\d.,]*)[^?]{0,30}come from|where'?s (that|it|this) from|where did you get (that|it)|how do you know( that| it)?|how'?d you (figure|get|calculate|work out)|how did you (get|calculate|calculaste|figure|work out))/.test(rawGate)
+      /* OLA 686 (examen sellado, cifras de porque): la afirmación
+       * citada con su «¿por qué?» al final («me pusiste que me
+       * quedan 290.01, ¿por qué?», «you said I have 290.01 left,
+       * why?») interroga la misma procedencia — la puerta la oye
+       * por su cabeza de cita y su cola, y el brazo de la cifra
+       * nombrada juzga si la cifra vive en el libro. */
+      || /(dijiste|me pusiste|you said|you told me)\b[^?]{0,70}\b(por que|why)\b[^?]{0,4}\??$/.test(rawGate)
       // OLA 27: con grafo vivo, un «¿por qué…?» corto y con blanco
       // («¿por qué el ritmo?», «¿por qué $75?») interroga al grafo.
       || (convo?.graph?.length && /(por que|porque|why)/.test(rawGate) && bare.split(/\s+/).length <= 7))) {
-      return porqueResult(state, convo ?? null, lang, mode, askFrame ?? null, raw);
+      return porqueResult(state, convo ?? null, lang, mode, askFrame ?? null, raw, { key, names, learned });
     }
   }
   // OLA 27 · EL LIBRO DE SUPUESTOS: «¿qué asumiste?» y la ablación
