@@ -311,7 +311,7 @@ export const MANUAL_CHAPTERS: Chapter[] = [
         title: ["Central", "Desk"],
         sum: ["La pantalla principal del mes.", "The month's main screen."],
         what: ["[[Central]] resume el mes: arriba lo que queda y lo usado, luego tres lentes ([[Tengo]], [[Gastaré]], [[Pagos]]), tus ahorros y la lista del lente elegido.", "[[Desk]] sums up the month: at the top what is left and used, then three lenses ([[Have]], [[Spending]], [[Payments]]), your savings and the list for the chosen lens."],
-        how: ["Toca un lente para ver solo sus líneas; tócalo otra vez para ver todo. Desliza a los lados para pasar de lente.", "Tap a lens to see only its lines; tap it again to see everything. Swipe sideways to change lens."],
+        how: ["Toca un lente para ver solo sus líneas; tócalo otra vez para ver todo. Desliza a los lados para pasar de lente.\nEl mismo desliz sigue hasta los bolsillos de [[Ahorros]], y tocar su caja hace lo mismo: la banda se asienta con su principio a la vista, debajo de la barra.", "Tap a lens to see only its lines; tap it again to see everything. Swipe sideways to change lens.\nThe same swipe runs on into the [[Savings]] pockets, and tapping a pocket's card does the same: the band settles with its start in view, below the top bar."],
         go: { screen: "desk", where: ["Central", "Desk"] },
         terms: [["Inicio", "Home"], ["Resumen", "Summary"], ["Escritorio", "Desk"]],
       },

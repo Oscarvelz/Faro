@@ -136,7 +136,7 @@ import { payoffPlan } from "@/lib/faro/debts";
 import { loanTotals, todayIso } from "@/lib/faro/loans";
 import { lentOf, lentState } from "@/lib/faro/debts";
 import { OwedSide, SeeAll, takeCobrosReturn, DebtsReadOnly } from "./debts";
-import { ringFresh, ringLit, ringShow } from "@/lib/faro/ring";
+import { ringFresh, ringLit, ringShow, ringShowExact } from "@/lib/faro/ring";
 import { asideSplit, declareSeries, guardFor, hostAccounts, keptTotal as keptTotalOf, libreOf, natureMode, segmentAgg, seriesName, stampFor, undeclaredFunds, type FundNature, type PendingFund, type SegmentAgg } from "@/lib/faro/funds";
 import { savingsStock } from "@/lib/faro/savings";
 import { FundLight, NaturePick } from "./fund-light";
@@ -2507,7 +2507,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
         setSaveOn(id); setEditId(null); setAdding(false); setMoving(null);
         setOpenSave(id);
         closeAccountsForPocket();
-        window.setTimeout(() => { ringLit(document.querySelector(".save-seg.is-on")); ringShow(ledgerRef.current); }, 60);
+        window.setTimeout(() => { ringLit(document.querySelector(".save-seg.is-on")); ringShowExact(ledgerRef.current?.closest("section")); }, 60);
       }
     };
     window.addEventListener("faro-lens", onLens);
@@ -2841,12 +2841,14 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
     if (repeat) {
       setOpenSave(id);
       closeAccountsForPocket();
-      window.setTimeout(() => ledgerRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 40);
+      // 1.3.683: el bolsillo aterriza exacto — la banda entera desde su
+      // principio bajo la barra, no el mínimo que asoma la caja.
+      window.setTimeout(() => ringShowExact(ledgerRef.current?.closest("section")), 40);
       return;
     }
     setOpenSave((cur) => {
       const next = cur === id ? null : id;
-      if (next) { closeAccountsForPocket(); window.setTimeout(() => ledgerRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 40); }
+      if (next) { closeAccountsForPocket(); window.setTimeout(() => ringShowExact(ledgerRef.current?.closest("section")), 40); }
       return next;
     });
   }

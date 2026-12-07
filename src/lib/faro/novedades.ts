@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.683", date: "2026-12-07", level: "grande",
+    title: { es: "El bolsillo aterriza exacto", en: "The pocket lands exactly" },
+    points: {
+      es: ["Al pasar de un bolsillo de Ahorros a otro, deslizando o tocando su caja, la banda se asienta con su principio a la vista, debajo de la barra: ya no te deja a mitad de la pantalla con el contenido escondido arriba.",
+        "El desplazamiento es el mismo en los dos caminos, el desliz del anillo y el toque, y llega hasta el principio del widget, no solo hasta donde se asoma su caja."],
+      en: ["When you move from one savings pocket to another, by swiping or by tapping its card, the band now settles with its start in view, below the top bar: it no longer leaves you mid-screen with the content hidden above.",
+        "The scroll is the same on both paths, the ring swipe and the tap, and it lands at the start of the widget, not just where its detail box peeks in."],
+    },
+  },
+  {
     version: "1.3.682", date: "2026-12-07", level: "grande",
     title: { es: "La ventana entera se mueve, y los iconos dicen su nombre", en: "The whole window moves, and the icons say their name" },
     points: {
