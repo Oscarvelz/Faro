@@ -41,14 +41,19 @@ export type OidoFallo = "sesion" | "espacio" | "red" | "servidor";
 export class OidoError extends Error {
   constructor(public causa: OidoFallo, detalle: string) { super(detalle); }
 }
-async function firmado(f: string): Promise<string> {
-  let r;
-  try { r = await supabase.storage.from(BUCKET).createSignedUrl(f, 3600); }
+async function firmarUna(f: string) {
+  try { return await supabase.storage.from(BUCKET).createSignedUrl(f, 3600); }
   catch (e) { throw new OidoError("red", String(e)); }
-  const { data, error } = r;
+}
+async function firmado(f: string): Promise<string> {
+  let { data, error } = await firmarUna(f);
   if (error || !data?.signedUrl) {
-    const { data: s } = await supabase.auth.getSession().catch(() => ({ data: { session: null } }));
-    throw new OidoError(s?.session ? "servidor" : "sesion", error?.message ?? "sin enlace");
+    // 1.3.670 (Oscar, 2026-12-06): el teléfono guardaba un pase vencido o de llaves viejas y el
+    // servidor lo rechazaba. Antes de rendirse, renueva la sesión una vez y vuelve a firmar.
+    const { data: nueva, error: sinRenovar } = await supabase.auth.refreshSession().catch((e) => ({ data: { session: null }, error: e }));
+    if (sinRenovar || !nueva?.session) throw new OidoError("sesion", String(sinRenovar?.message ?? error?.message ?? "sin sesión"));
+    ({ data, error } = await firmarUna(f));
+    if (error || !data?.signedUrl) throw new OidoError("servidor", error?.message ?? "sin enlace");
   }
   return data.signedUrl;
 }
