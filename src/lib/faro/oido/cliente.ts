@@ -98,18 +98,21 @@ export async function descargarOido(onPaso: (p: number) => void): Promise<void> 
     const ya = await c.match(url);
     if (ya) { hecho += p.n; onPaso(hecho / m.bytes); continue; }
     const res = await traer(p.f);
-    const rd = res.body!.getReader();
-    const trozos: Uint8Array[] = [];
-    for (;;) {
-      let leido;
-      try { leido = await rd.read(); } catch (e) { throw new OidoError("red", String(e)); }
-      const { done, value } = leido;
-      if (done) break;
-      trozos.push(value);
-      hecho += value.byteLength;
-      onPaso(Math.min(1, hecho / m.bytes));
+    // 1.3.671 (Oscar, 2026-12-07: «me bota»): antes juntaba cada trozo de 47 MB en la memoria
+    // de la página y luego lo copiaba otra vez; el teléfono cerraba Faro. Ahora el trozo corre
+    // directo de la red a la caché, contando bytes por el camino, sin quedarse en la memoria.
+    const contar = new TransformStream<Uint8Array, Uint8Array>({
+      transform(trozo, ctl) { hecho += trozo.byteLength; onPaso(Math.min(1, hecho / m.bytes)); ctl.enqueue(trozo); },
+    });
+    const antes = hecho;
+    try {
+      await c.put(url, new Response(res.body!.pipeThrough(contar), { headers: { "content-type": "application/octet-stream" } }));
+    } catch (e) {
+      hecho = antes;
+      try { await c.delete(url); } catch { /* nada guardado */ }
+      const t = String(e);
+      throw new OidoError(/quota|space|storage/i.test(t) ? "espacio" : "red", t);
     }
-    await guardar(c, url, new Response(new Blob(trozos as BlobPart[]), { headers: { "content-type": "application/octet-stream" } }));
   }
   for (const f of ["vocab.json", "cabeza.json"]) {
     const url = clave(m.version, f);
@@ -142,16 +145,18 @@ async function cargar() {
   const mc = await c.match(base() + "manifest.json");
   if (!mc) { localStorage.removeItem(FLAG); throw new Error("oido incompleto"); }
   const { version, parts } = (await mc.json()) as Manifest;
-  const bufs: ArrayBuffer[] = [];
+  // 1.3.671: un solo búfer del tamaño final; cada trozo se copia y se suelta (antes había dos copias enteras).
+  const total = parts.reduce((a, p) => a + p.n, 0);
+  const modelo = new Uint8Array(total);
+  let o = 0;
   for (const p of parts) {
     const r = await c.match(clave(version, p.f));
     if (!r) { localStorage.removeItem(FLAG); throw new Error("oido incompleto"); }
-    bufs.push(await r.arrayBuffer());
+    const b = new Uint8Array(await r.arrayBuffer());
+    if (o + b.byteLength > total) { localStorage.removeItem(FLAG); throw new Error("oido incompleto"); }
+    modelo.set(b, o); o += b.byteLength;
   }
-  const total = bufs.reduce((a, b) => a + b.byteLength, 0);
-  const modelo = new Uint8Array(total);
-  let o = 0;
-  for (const b of bufs) { modelo.set(new Uint8Array(b), o); o += b.byteLength; }
+  if (o !== total) { localStorage.removeItem(FLAG); throw new Error("oido incompleto"); }
   const leer = async (f: string) => {
     const r = await c.match(clave(version, f));
     if (!r) { localStorage.removeItem(FLAG); throw new Error("oido incompleto"); }
