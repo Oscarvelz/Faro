@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.705", date: "2026-12-08", level: "grande",
+    title: { es: "El presupuesto nace en su chip", en: "The budget is born on its chip" },
+    points: {
+      es: ["Poner un presupuesto ya no cuesta un viaje a los ajustes: la chip de Presupuestos en Central trae su propio formulario, con la categoría, el tope y su moneda, y lo escribe en el libro con un solo toque.",
+        "Cambiar un tope o quitarlo sigue en la tarjeta de la categoría, en Estructura, como siempre."],
+      en: ["Setting a budget no longer costs a trip to settings: the Budgets chip on Central carries its own form, with the category, the cap and its currency, and writes it into the book with one tap.",
+        "Changing a cap or removing it still lives on the category's card, in Structure, as always."],
+    },
+  },
+  {
     version: "1.3.704", date: "2026-12-08", level: "grande",
     title: { es: "La ciudad se ve, y se queda quieta", en: "The city shows, and stays still" },
     points: {

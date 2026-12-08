@@ -138,6 +138,22 @@
 }
 .bud-chip-more { margin: .5rem 0 0; color: var(--muted, #57534e); font-size: .88rem; }
 
+/* El formulario de añadir EN la chip (2026-12-07): dos campos en la
+ * misma bandeja, la moneda en dos pastillas de tinte ámbar y las
+ * acciones al pie. Nada de viajes a Ajustes. */
+.bud-add-door { margin-top: .6rem; }
+.bud-add { margin-top: .6rem; display: grid; gap: .55rem; }
+.bud-add .label { margin: 0; }
+.bud-add-line { display: flex; gap: 8px; align-items: stretch; }
+.bud-add-line .field { flex: 1; min-width: 0; }
+.bud-add-curs { display: inline-flex; flex: none; border: 1px solid color-mix(in srgb, var(--bud) 45%, transparent); border-radius: 9px; overflow: hidden; }
+.bud-add-curs button {
+  padding: 0 .7rem; cursor: pointer; font: inherit; font-size: .9rem; font-weight: 600;
+  color: var(--muted, #57534e); background: transparent; border: 0;
+}
+.bud-add-curs button.is-on { color: var(--bud); background: color-mix(in srgb, var(--bud) 14%, transparent); }
+.bud-add-actions { display: flex; justify-content: flex-end; gap: 8px; align-items: center; }
+
 
 /* ——— El desglose de Queda, rediseño del 2026-12-06 ———
  * Una sola voz fuerte (el total); el resto, nombre a la izquierda en

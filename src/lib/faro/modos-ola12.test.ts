@@ -2261,6 +2261,7 @@ function scanForms(files: { rel: string; text: string }[]) {
 }
 
 const FORMAS_INLINE: Record<string, [Doctrina, string]> = {
+  "components/faro/budgets-card.tsx:saveBudget#1": ["campo", "el capMinor y el capCurrency de la categoría dentro del commit, desde la estructura viva (la puerta de la chip de Presupuestos, ola 705)"],
   "components/faro/debts.tsx:OwedSide#1": ["campo", "renombra por id dentro del commit, desde lentOf(s0) vivo"],
   "components/faro/debts.tsx:OwedSide#2": ["fusiona", "la edición de «Me deben»: fuseLoanFields con el testigo de la forma (S2)"],
   "components/faro/debts.tsx:setOrder#1": ["campo", "un campo del plan (order) dentro del commit, desde s.debtPlan vivo"],

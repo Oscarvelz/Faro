@@ -6,7 +6,8 @@ import { budgetFigures, type BudgetFigure } from "@/lib/faro/budgets";
 import { flexFigures } from "@/lib/faro/flex";
 import type { Lang } from "@/lib/faro/types";
 import { categoryColor } from "@/lib/faro/colors";
-import { formatMoney } from "@/lib/faro/money";
+import { roleOf } from "@/lib/faro/engine";
+import { formatMoney, parseAmount } from "@/lib/faro/money";
 import { todayIso } from "@/lib/faro/loans";
 import { findTopic } from "@/lib/manual/topics";
 import "./budgets.css";
@@ -225,16 +226,30 @@ export function FlexCard() {
  * tres chips de Ahorros y encima de Tus cuentas, con su propio color
  * (el ámbar de los presupuestos). La chip se abre en su mismo lugar —
  * el cuerpo crece dentro de su bandeja — y al cerrarse vuelve a ser
- * la chip: nunca salta a otra pantalla ni pierde su sitio. El estado
- * vacío es corto y su puerta va a Estructura, que es donde se crea
- * (la tarjeta vieja llevaba a sí misma). El resumen de la chip no suma
- * monedas distintas: con un solo presupuesto enseña su restante en su
- * moneda; con varios, solo la cuenta. */
+ * la chip: nunca salta a otra pantalla ni pierde su sitio. El resumen
+ * de la chip no suma monedas distintas: con un solo presupuesto
+ * enseña su restante en su moneda; con varios, solo la cuenta.
+ *
+ * LA PUERTA EN SU SITIO (2026-12-07, fallo de Oscar): añadir un
+ * presupuesto se hace AQUÍ, en la chip, con su formulario en línea —
+ * antes la única puerta mandaba a la Estructura de Ajustes y poner
+ * un tope costaba un viaje entero por los ajustes. El formulario
+ * escribe el mismo dato que el editor de la tarjeta de categoría
+ * (capMinor y capCurrency sobre la categoría) con un solo commit;
+ * la Estructura queda para el resto de su trabajo. Las categorías
+ * ofrecidas son las que pueden llevar cuenta de gasto: todas menos
+ * el ahorro (la cuenta del presupuesto nunca cuenta el ahorro,
+ * budgets.ts) y menos las que ya tienen tope (esas se ven en los
+ * renglones y se cambian en su tarjeta). */
 export function BudgetsChip() {
-  const { session, lang, names, has, goTopic } = useFaro();
+  const { session, lang, names, has, commit } = useFaro();
   const [open, setOpen] = useState<boolean>(() => {
     try { return localStorage.getItem("faro-budgets-chip-open") === "1"; } catch { return false; }
   });
+  const [adding, setAdding] = useState(false);
+  const [pick, setPick] = useState("");
+  const [amt, setAmt] = useState("");
+  const [cur, setCur] = useState("");
   if (!session || !has("central.budgets")) return null;
   if (session.ledger.settings.budgetsCardHidden) return null;
   const rows = budgetFigures(session.ledger, todayIso().slice(0, 7));
@@ -244,10 +259,45 @@ export function BudgetsChip() {
     try { localStorage.setItem("faro-budgets-chip-open", v ? "0" : "1"); } catch { /* sin memoria: se queda como está */ }
     return !v;
   });
-  const goCreate = () => {
-    const tp = findTopic("estructura");
-    if (tp?.go) goTopic(tp.id, tp.go, "central");
+  const addable = session.ledger.structure.categories.filter((c) => roleOf(session.ledger.structure, c.id) !== "savings" && !(c.capMinor !== undefined && c.capMinor > 0));
+  const picked = pick && addable.some((c) => c.id === pick) ? pick : (addable[0]?.id ?? "");
+  const curEff = (cur === "NIO" || cur === "USD") ? cur : session.ledger.settings.display;
+  const saveBudget = () => {
+    const minor = parseAmount(amt);
+    if (!picked || minor === null || minor <= 0) return;
+    commit(
+      (s) => ({ ...s, structure: { ...s.structure, categories: s.structure.categories.map((c) => (c.id === picked ? { ...c, capMinor: minor, capCurrency: curEff } : c)) } }),
+      L(lang, `Presupuesto en ${names.cat(picked)}`, `Budget on ${names.cat(picked)}`));
+    setAmt("");
+    setPick("");
+    setAdding(false);
   };
+  const addForm = (
+    <div className="bud-add">
+      <label className="label">
+        <span className="lab-head">{L(lang, "Categoría", "Category")}</span>
+        <select className="field" data-anchor="budgets-add-cat" value={picked} onChange={(e) => setPick(e.target.value)}>
+          {addable.map((c) => (
+            <option key={c.id} value={c.id}>{names.cat(c.id)} · {c.group === "fixed" ? L(lang, "Fijos", "Fixed") : L(lang, "Variables", "Variable")}</option>
+          ))}
+        </select>
+      </label>
+      <label className="label">
+        <span className="lab-head">{L(lang, "Tope del mes", "Monthly cap")}</span>
+        <span className="bud-add-line">
+          <input className="field num" data-anchor="budgets-add-amt" inputMode="decimal" value={amt} placeholder="0.00" onChange={(e) => setAmt(e.target.value)} />
+          <span className="bud-add-curs" role="group" aria-label={L(lang, "Moneda", "Currency")}>
+            <button type="button" className={curEff === "USD" ? "is-on" : ""} onClick={() => setCur("USD")}>$</button>
+            <button type="button" className={curEff === "NIO" ? "is-on" : ""} onClick={() => setCur("NIO")}>C$</button>
+          </span>
+        </span>
+      </label>
+      <div className="bud-add-actions">
+        <button type="button" className="bud-quiet-btn" onClick={() => setAdding(false)}>{L(lang, "Cancelar", "Cancel")}</button>
+        <button type="button" className="bud-chip-cta" data-anchor="budgets-add-save" onClick={saveBudget}>{L(lang, "Añadir", "Add")}</button>
+      </div>
+    </div>
+  );
   const summary = rows.length === 0
     ? L(lang, "Sin presupuestos", "No budgets yet")
     : rows.length === 1
@@ -271,17 +321,17 @@ export function BudgetsChip() {
               ) : null}
             </>
           ) : (
-            <>
-              <p className="bud-chip-empty">
-                {L(lang,
-                  "Un presupuesto es el tope mensual de una categoría. Faro cuenta el gasto contra él y te dice cuánto te queda.",
-                  "A budget is a category's monthly cap. Faro counts the spending against it and tells you how much is left.")}
-              </p>
-              <button type="button" className="bud-chip-cta" onClick={goCreate}>
-                {L(lang, "Poner mi primer presupuesto", "Set my first budget")}
-              </button>
-            </>
+            <p className="bud-chip-empty">
+              {L(lang,
+                "Un presupuesto es el tope mensual de una categoría. Faro cuenta el gasto contra él y te dice cuánto te queda.",
+                "A budget is a category's monthly cap. Faro counts the spending against it and tells you how much is left.")}
+            </p>
           )}
+          {adding ? addForm : addable.length ? (
+            <button type="button" className="bud-chip-cta bud-add-door" data-anchor="budgets-add" onClick={() => setAdding(true)}>
+              {rows.length ? L(lang, "Añadir un presupuesto", "Add a budget") : L(lang, "Poner mi primer presupuesto", "Set my first budget")}
+            </button>
+          ) : null}
         </div>
       ) : null}
     </div>
