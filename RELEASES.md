@@ -6045,3 +6045,9 @@ La ciudad por fin se ve donde Oscar la usa: dentro de la app instalada de Androi
 Por orden de Oscar, el horizonte se redibujó: las torres bajan (el punto más alto pasa de 214 a 150 de 260) y cada una lleva su remate: retranqueos, coronas escalonadas, cajas de azotea, tanques de agua y mástiles con sus balizas; las ventanas se reparten por bloque con sus dos capas de luces, y los letreros se sientan sobre torres reales de la fila delantera. Ya no son cajas parejas.
 
 Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 449·0·0, quemado 315·529·86, entrada por entrada idéntico a la 714 (esta ola no toca el motor). Novedades grande 715.
+
+## 1.3.716 — 2026-12-08 — El panel de Avisos abre directo a su lista
+
+Fuera la línea de estado del oído de notificaciones del panel de Avisos, por orden de Oscar: su función es muda, el silencio ahí es el esperado y el usuario no tiene que lidiar con su estado. Salen los dos textos (escuchando y apagado), el punto de estado, su CSS y la plomería que lo alimentaba; el panel abre directo a la lista de avisos. El banco lo verifica por ojo: la hoja abre con el conteo y las tarjetas, sin línea alguna encima.
+
+Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 449·0·0, quemado 315·529·86, idéntico a la 715. Novedades menor 716.
