@@ -137,7 +137,7 @@ import { loanTotals, todayIso } from "@/lib/faro/loans";
 import { lentOf, lentState } from "@/lib/faro/debts";
 import { OwedSide, SeeAll, takeCobrosReturn, DebtsReadOnly } from "./debts";
 import { ringFresh, ringLit, ringShow, ringShowExact } from "@/lib/faro/ring";
-import { asideSplit, declareSeries, guardFor, hostAccounts, keptTotal as keptTotalOf, libreOf, natureMode, segmentAgg, seriesName, stampFor, undeclaredFunds, type FundNature, type PendingFund, type SegmentAgg } from "@/lib/faro/funds";
+import { asideSplit, declareSeries, guardFor, hostAccounts, isMetaSubId, keptTotal as keptTotalOf, libreOf, natureMode, segmentAgg, seriesName, stampFor, undeclaredFunds, type FundNature, type PendingFund, type SegmentAgg } from "@/lib/faro/funds";
 import { savingsStock } from "@/lib/faro/savings";
 import { FundLight, NaturePick } from "./fund-light";
 
@@ -2154,6 +2154,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
   const [accountSign, setAccountSign] = useState<1 | -1 | null>(null);
   const [pocketName, setPocketName] = useState("");
   const [pocketAmt, setPocketAmt] = useState("");
+  const [pocketTarget, setPocketTarget] = useState("");
   // El modelo de ahorros (oleada 2): la respuesta a «¿dónde vive?» del formulario de bolsa,
   // la lista de migración de la ventana Ahorros y el encuentro de §5.2.
   const [pocketNature, setPocketNature] = useState<FundNature | null>(null);
@@ -2803,10 +2804,19 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
                     <span className="lab-head">{t("amount")}<FieldTip topic="f-bolsa-monto" /></span>
                     <input className="field num" data-anchor="pocket-amt" inputMode="decimal" value={pocketAmt} placeholder="0.00" onChange={(e) => setPocketAmt(e.target.value)} />
                   </label>
+                  {/* El blanco de la meta (2026-12-07, fallo de Oscar):
+                      la cifra a la que esta meta quiere llegar. Viaja en
+                      la línea que nace (targetMinor); vacío = sin blanco. */}
+                  {pocketKind === "meta" ? (
+                  <label className="label is-wide">
+                    <span className="lab-head">{t("save.target")}<FieldTip topic="meta" /></span>
+                    <input className="field num" data-anchor="pocket-target" inputMode="decimal" value={pocketTarget} placeholder="0.00" onChange={(e) => setPocketTarget(e.target.value)} />
+                  </label>
+                  ) : null}
                   <NaturePick mode={mode} value={pocketNature} onPick={setPocketNature} host={pocketHost} onHost={setPocketHost} accounts={namedAccts} simple={!has("nature.naturepick-full")} />
                 </div>
                 <div className="ah-actions">
-                  <button type="button" className="btn secondary" onClick={() => { setAdding(false); setPocketName(""); setPocketAmt(""); }}>{t("cancel")}</button>
+                  <button type="button" className="btn secondary" onClick={() => { setAdding(false); setPocketName(""); setPocketAmt(""); setPocketTarget(""); }}>{t("cancel")}</button>
                   <button type="button" className="btn" data-anchor="pocket-save" onClick={addPocket}>{t("save.keep")}</button>
                 </div>
               </div>
@@ -3165,9 +3175,11 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
     // La pregunta de §5.1 manda al nacer: en modo «preguntar», sin respuesta no se guarda.
     const stamp = stampFor(mode, pocketNature, pocketHost, hostAccts);
     if (!stamp.ready) return;
-    commit((s) => upsertLine(s, freshLine(name, minor, openSeg.id === "rest" ? "" : openSeg.id, openSeg.categoryId, { icon: pocketGlyph, color: pocketColor, ...(stamp.fund ? { fund: stamp.fund } : {}), ...(stamp.fundHost ? { fundHost: stamp.fundHost } : {}) })), name);
+    const targetMinor = pocketKind === "meta" && pocketTarget.trim() ? parseAmount(pocketTarget) : null;
+    commit((s) => upsertLine(s, freshLine(name, minor, openSeg.id === "rest" ? "" : openSeg.id, openSeg.categoryId, { icon: pocketGlyph, color: pocketColor, ...(targetMinor != null ? { targetMinor } : {}), ...(stamp.fund ? { fund: stamp.fund } : {}), ...(stamp.fundHost ? { fundHost: stamp.fundHost } : {}) })), name);
     setPocketName("");
     setPocketAmt("");
+    setPocketTarget("");
     setAdding(false);
   }
 
@@ -4274,6 +4286,18 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
                     <strong className="num">{fmt(minor)}</strong>
                   </span>
                   <i aria-hidden><b style={{ width: `${openSeg.minor > 0 ? Math.max(8, Math.round((minor / openSeg.minor) * 100)) : 0}%` }} /></i>
+                  {/* La distancia de la meta (2026-12-07, texto de Oscar):
+                      la fila de la meta dice cuánto falta para su blanco,
+                      o que ya llegó. Sin blanco, no dice nada: la fila
+                      queda como siempre. Vive en la vista de lectura; en
+                      la superficie de gestión el dato se ve en su editor,
+                      en el campo Blanco. */}
+                  {line.targetMinor != null && isMetaSubId(line.subId) ? (() => {
+                    const goal = convertMinor(line.targetMinor, line.currency, rate.display, rate.rateE4);
+                    const left = goal - minor;
+                    const parts = t("save.target.left").split("{x}");
+                    return <p className="save-goal-left">{left > 0 ? <>{parts[0]}<strong className="num">{fmt(left)}</strong>{parts[1]}</> : t("save.target.reached")}</p>;
+                  })() : null}
                   {savEdit(line)}
                 </div>
               );

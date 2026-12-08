@@ -1023,6 +1023,8 @@ export function passiveRecordShapeOk(r: unknown): r is PassiveRecord {
       if (l.aprBps !== undefined && !isFinD(l.aprBps)) return false;
       if (l.by !== undefined && !isStrD(l.by)) return false;
       if (l.byName !== undefined && !isStrD(l.byName)) return false;
+      // El blanco de la meta (2026-12-07): si está, es un número finito.
+      if (l.targetMinor !== undefined && !isFinD(l.targetMinor)) return false;
     }
   }
   if (!Array.isArray(r.categories)) return false;
@@ -1059,6 +1061,8 @@ export function isLedgerDeep(x: unknown): x is LedgerState {
       // La firma de la Pieza C4: si está, es texto (la cuenta y el nombre congelado).
       if (l.by !== undefined && !isStrD(l.by)) return false;
       if (l.byName !== undefined && !isStrD(l.byName)) return false;
+      // El blanco de la meta (2026-12-07): si está, es un número finito.
+      if (l.targetMinor !== undefined && !isFinD(l.targetMinor)) return false;
       // El dinero y el reflejo (Pieza C6, 1.3.396): si están, su forma.
       if (l.fundedBy !== undefined && !isStrD(l.fundedBy)) return false;
       if (l.declaredAccount !== undefined && !isStrD(l.declaredAccount)) return false;

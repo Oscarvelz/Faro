@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.703", date: "2026-12-08", level: "grande",
+    title: { es: "La meta dice su blanco", en: "The goal names its target" },
+    points: {
+      es: ["Al crear una meta, o al editar su fila, puedes escribir su Blanco: la cifra a la que quieres llegar, en su propio campo.",
+        "La fila de la meta dice su distancia bajo su barra: «Faltan … para llegar», o «Ya llegaste» cuando tu saldo alcanza el blanco. Sin blanco, la fila queda como siempre."],
+      en: ["When you create a goal, or when you edit its row, you can set its Target: the figure you want to reach, in its own field.",
+        "The goal's row tells its distance under its bar: the amount left to go, or “You made it” when your balance reaches the target. With no target, the row stays as it always was."],
+    },
+  },
+  {
     version: "1.3.702", date: "2026-12-07", level: "grande",
     title: { es: "Tu palabra manda: el nombre y la respuesta", en: "Your word rules: the name and the answer" },
     points: {

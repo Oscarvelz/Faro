@@ -177,6 +177,12 @@ export type Line = {
   color?: string;
   /** Optional tag: the person this spending was for (a gift). See people.ts. */
   personId?: string;
+  /** El blanco de la meta (2026-12-07, fallo de Oscar): la cifra a la
+   * que una línea de meta (subId «.meta») quiere llegar, en la moneda
+   * de la línea. Ausente = la meta no tiene blanco y su fila no dice
+   * distancia. Vive en la línea porque la meta ES la línea; el bolsillo
+   * es su familia. */
+  targetMinor?: number;
   /** La firma de autoría del libro compartido (Pieza C4, 1.3.393): la
    * cuenta que anotó la línea y su nombre de la Pieza 0 CONGELADO al
    * anotar — renombrarse después no reescribe ninguna firma. Los actos

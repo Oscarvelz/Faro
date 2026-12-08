@@ -682,6 +682,12 @@ html .save-band.is-records .save-ledger.is-manage .save-ledger-head strong,
 .brand-bac .brand-plate { fill: #9b1b2e; }
 .brand-bac .brand-letter { fill: #fff; }
 .save-ledger-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 2px 2px 6px; }
+/* La distancia de la meta (2026-12-07): bajo la fila de la meta, en
+   voz quieta; la cifra manda. La fila es columna (la nota de retiro ya
+   vive debajo en esta misma tarjeta), así que la línea cae en su
+   renglón sin pelear con el saldo. */
+.save-goal-left { flex: 1 0 100%; margin: 0 2px 2px; font-size: .86rem; font-weight: 600; color: var(--mut); }
+.save-goal-left strong { color: var(--fg); font-weight: 700; }
 .save-ledger-head strong { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 560; }
 .save-line { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid color-mix(in oklab, var(--line) 75%, transparent); }
 .save-line .line-edit, .save-line .save-move { grid-column: 1 / -1; }

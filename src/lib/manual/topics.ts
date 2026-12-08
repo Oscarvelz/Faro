@@ -1669,7 +1669,7 @@ export const MANUAL_CHAPTERS: Chapter[] = [
         title: ["Meta", "Goal"],
         sum: ["Ahorro para algo concreto.", "Saving for something specific."],
         what: ["[[Meta]] guarda tus proyectos: algo para lo que ahorras, como un viaje. Cada proyecto es una fila con su monto.", "[[Goal]] keeps your projects: something you save for, like a trip. Each project is a row with its amount."],
-        how: ["Toca + para un proyecto nuevo. Toca una fila para editarla o moverla.", "Tap + for a new project. Tap a row to edit or move it."],
+        how: ["Toca + para un proyecto nuevo. Toca una fila para editarla o moverla.\n\nAl crear el proyecto, o al editar su fila, escribe su Blanco: la cifra a la que quieres llegar. Su fila te dirá cuánto te falta, o que ya llegaste.", "Tap + for a new project. Tap a row to edit or move it.\n\nWhen you create the project, or when you edit its row, set its Target: the figure you want to reach. Its row will tell you how much is left, or that you made it."],
         tip: ["No confundir con la meta del mes, que se fija en [[Meta de ahorro]].", "Not the same as the month's goal, set in [[Savings goal]]."],
         go: { screen: "vault-meta", where: ["Libros → Meta", "Books → Goal"] },
         terms: [["Proyectos", "Projects"], ["Viaje", "Trip"]],

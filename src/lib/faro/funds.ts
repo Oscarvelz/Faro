@@ -44,6 +44,7 @@ export function isVaultSub(state: LedgerState, subId: string): boolean {
 
 /** El Retiro se reconoce por su sufijo, como en toda la casa: nunca lleva el campo. */
 export const isRetiroSubId = (subId: string): boolean => subId.endsWith(".retiro");
+export const isMetaSubId = (subId: string): boolean => subId.endsWith(".meta");
 
 /** ¿Es este sub un FONDO (bolsa que puede declarar naturaleza)? Ahorro sí, cuenta no, Retiro no. */
 export function isFundSub(state: LedgerState, categoryId: string, subId: string): boolean {

@@ -19,7 +19,7 @@ import { iconForName, libraryOff, poolName } from "@/lib/faro/subs";
 import { accounts, CASH_SOURCE, importBook, learnPayHint, manualLineRc, payAcctLabel, payHintFor, targets } from "@/lib/faro/bankbook";
 import { formDirty } from "@/lib/faro/dirty";
 import { clearEditorExit, setEditorExit, type EditorExit } from "@/lib/faro/editor-exit";
-import { declareSeries, guardFor, hostAccounts, isFundSub, isRetiroSubId, natureMode, stampFor, type FundNature } from "@/lib/faro/funds";
+import { declareSeries, guardFor, hostAccounts, isFundSub, isMetaSubId, isRetiroSubId, natureMode, stampFor, type FundNature } from "@/lib/faro/funds";
 import { savingsStock } from "@/lib/faro/savings";
 import { NaturePick } from "./fund-light";
 import { suggestHome } from "@/lib/faro/quickadd";
@@ -303,6 +303,9 @@ export function LineForm({ kind, existing, onClose, preset, money, onMoney, seed
   const [nextDue, setNextDue] = useState(existing?.nextDue ?? seed?.nextDue ?? "");
   const [apr, setApr] = useState(existing?.aprBps ? String(existing.aprBps / 100) : seed?.apr ?? "");
   const [balance, setBalance] = useState(existing?.balanceMinor !== null && existing?.balanceMinor !== undefined ? (existing.balanceMinor / 100).toFixed(2) : seed?.balance ?? "");
+  // El blanco de la meta (2026-12-07): solo vive en líneas de meta; el
+  // campo vacío lo borra (la línea vuelve a no tener blanco).
+  const [target, setTarget] = useState(existing?.targetMinor != null ? (existing.targetMinor / 100).toFixed(2) : "");
   const [active, setActive] = useState(existing?.active ?? true);
   // Oscar (2026-11-20): activar o desactivar Activo/Recurrente se confirma
   // siempre, con una nota breve de qué hace cada interruptor — «y así evitar
@@ -412,7 +415,7 @@ export function LineForm({ kind, existing, onClose, preset, money, onMoney, seed
   // contenido (dirty.ts). El «Pagado con» que el sistema rellena solo desde el aviso
   // del comercio no cuenta como toque: la cuenta sigue el aviso vigente si la mano
   // nunca la tocó.
-  const bag = () => ({ concept, amount, currency, note, categoryId, subId, recurring, storeId, providerId, code, url, cadence, nextDue, apr, balance, active, personId, pay, autopay, autopayAcct, to, icon, bookedOn, startedOn, tone, split: splitOn ? `${splitN}:${[...splitWith].sort().join(",")}` : "", natureKey: fundSubNow ? `${nature ?? ""}|${host}` : "" });
+  const bag = () => ({ concept, amount, currency, note, categoryId, subId, recurring, storeId, providerId, code, url, cadence, nextDue, apr, balance, target, active, personId, pay, autopay, autopayAcct, to, icon, bookedOn, startedOn, tone, split: splitOn ? `${splitN}:${[...splitWith].sort().join(",")}` : "", natureKey: fundSubNow ? `${nature ?? ""}|${host}` : "" });
   const baseRef = useRef<Record<string, unknown> | null>(null);
   if (baseRef.current === null) baseRef.current = bag();
   const baseBag = baseRef.current;
@@ -484,6 +487,7 @@ export function LineForm({ kind, existing, onClose, preset, money, onMoney, seed
     }
     const aprBps = apr.trim() ? Math.round(Number(apr.replace(",", ".")) * 100) : 0;
     const bal = balance.trim() ? parseAmount(balance) : null;
+    const targetMinor = isMetaSubId(subId) && target.trim() ? parseAmount(target) : null;
     // Rewards class for a hand-entered line paid by card: derived from the filed category with the import
     // review's own derivation, so the line earns at its category's rate (a meal at the dining rate) exactly
     // like its imported twin. Imported lines keep the class their statement gave them — never re-derived.
@@ -546,6 +550,9 @@ export function LineForm({ kind, existing, onClose, preset, money, onMoney, seed
       // Only a colour the user actually picked is stored; an untouched default stays a default (follows the category).
       color: swatch || ((bubbleTone || kind === "purchase") && tone !== toneStart ? tone : existing?.color),
       ...(personId ? { personId, ...(existing?.occasionId && existing.personId === personId ? { occasionId: existing.occasionId } : {}) } : {}),
+      // El blanco solo existe entero y solo en su casa (la meta): fuera
+      // de ella, o con el campo vacío, la línea queda sin blanco.
+      ...(targetMinor != null ? { targetMinor } : {}),
       ...(to && group && session && isRemitCat(session.ledger, categoryId) ? { to } : {}),
       // Unspecified stays absent: the line keeps exactly the shape it had before this field existed.
       ...(payEff ? { sourceId: payEff } : {}),
@@ -804,6 +811,12 @@ export function LineForm({ kind, existing, onClose, preset, money, onMoney, seed
           <label className="label fit-f is-num" data-f="balance">
             {head(t("balance.save"), "f-saldo-ahorro")}
             <input className="field num" inputMode="decimal" value={balance} onChange={(e) => setBalance(e.target.value)} onFocus={() => focusAmount((n) => setBalance(n.toFixed(2)))} />
+          </label>
+        ) : null}
+        {role === "savings" && isMetaSubId(subId) ? (
+          <label className="label fit-f is-num" data-f="target">
+            {head(t("save.target"), "meta")}
+            <input className="field num" inputMode="decimal" value={target} onChange={(e) => setTarget(e.target.value)} onFocus={() => focusAmount((n) => setTarget(n.toFixed(2)))} />
           </label>
         ) : null}
         {role === "savings" && fundSubNow ? (
