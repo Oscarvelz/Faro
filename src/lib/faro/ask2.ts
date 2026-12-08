@@ -69,7 +69,8 @@ import { periodRange } from "./historial.ts";
 import { foldQ, parseQuestion } from "./lexicon.ts";
 import { convertMinor, formatGuest, formatMoney, formatRate, fromGuestMinor, guestDef, toGuestMinor } from "./money.ts";
 import { QUESTION_BANK } from "./questionbank.ts";
-import { remitByPerson, remitHistory, recipientName, remitPeopleOf } from "./remit-people.ts";
+import { remitByPerson, remitHistory, recipientName, remitPeopleOf, dateOf } from "./remit-people.ts";
+import { isRemitLine } from "./remesas.ts";
 import { savingsStock } from "./savings.ts";
 import { parsePhrase, type ParseCtx } from "./textparse.ts";
 import type { Category, Currency, Lang, LedgerState, Line } from "./types.ts";
@@ -2544,7 +2545,56 @@ function remitPersonOf(c: Ctx, folded: string) {
     if (kinAltsP5) for (const a of kinAltsP5) if (wholeAt(a)) consider(p, a.length);
   }
   if (best) return (best as { person: (typeof people)[number] }).person;
-  return people.find((p) => foldQ(p.name).split(/\s+/).some((w) => w.length >= 3 && wholeAt(w)));
+  const loose = people.find((p) => foldQ(p.name).split(/\s+/).some((w) => w.length >= 3 && wholeAt(w)));
+  if (loose) return loose;
+  /* OLA 723 (examen sellado, cifras de faro-mismo): LA PERSONA
+   * QUE VIVE EN LAS LÍNEAS — un libro puede traer la remesa
+   * escrita con su destinatario en la etiqueta («to») y el
+   * concepto («Remesa a Mamá») sin que la persona se haya
+   * registrado jamás en la lista: el libro importado, el libro
+   * armado a mano. La negativa «no sé quién es» acusaba a la
+   * propia escritura del libro, con la remesa a la vista. La
+   * persona nacida de las líneas resuelve con la MISMA ley que
+   * la registrada (palabra entera, el puente de parentesco, la
+   * palabra suelta): la etiqueta es del libro, no una adivinanza
+   * — jamás se sirve la remesa de OTRA persona, porque el
+   * encaje sigue siendo por su nombre. El registro manda: esta
+   * pasada solo corre cuando el registro no resolvió a nadie. */
+  const virtuals = remitLineBornPeople(c.state);
+  let vbest: { person: (typeof people)[number]; span: number } | null = null;
+  const vconsider = (person: (typeof people)[number], span: number) => {
+    if (span > 0 && (!vbest || span > vbest.span)) vbest = { person, span };
+  };
+  for (const p of virtuals) {
+    const f = foldQ(p.name).trim();
+    if (f.length >= 3 && wholeAt(f)) vconsider(p, f.length);
+    const kinAlts723 = KIN_BRIDGE[f];
+    if (kinAlts723) for (const a of kinAlts723) if (wholeAt(a)) vconsider(p, a.length);
+  }
+  if (vbest) return (vbest as { person: (typeof people)[number] }).person;
+  return virtuals.find((p) => foldQ(p.name).split(/\s+/).some((w) => w.length >= 3 && wholeAt(w)));
+}
+
+/** OLA 723: las personas que el libro nombra SOLO en sus líneas
+ * de remesa — la etiqueta «to» sin dueño en el registro. El
+ * nombre se lee del concepto de su línea («Remesa a Mamá»),
+ * que es como el libro la nombra; sin esa forma, la etiqueta
+ * misma con su primera letra en alto. Una por etiqueta, en el
+ * orden del libro. */
+function remitLineBornPeople(state: Ctx["state"]): { id: string; name: string }[] {
+  const registered = new Set(remitPeopleOf(state).map((p) => p.id));
+  const out: { id: string; name: string }[] = [];
+  const seen = new Set<string>();
+  for (const b of Object.values(state.months)) {
+    for (const l of b.lines) {
+      if (!l.to || registered.has(l.to) || seen.has(l.to) || !isRemitLine(state, l)) continue;
+      seen.add(l.to);
+      const m = /^\s*(?:remesa|remittance)\s+(?:a|para|to|for)\s+(.+?)\s*$/i.exec(l.concept ?? "");
+      const name = m?.[1] ? m[1] : l.to.charAt(0).toUpperCase() + l.to.slice(1);
+      out.push({ id: l.to, name });
+    }
+  }
+  return out;
 }
 
 const REMIT_PERSON_STOP = new Set(["la", "el", "los", "las", "una", "uno", "mi", "su", "tu", "the", "my", "his", "her", "nombre", "name", "tiempo", "time", "casa", "cuenta", "account", "vez", "persona", "person", "alguien", "someone", "nadie", "anyone", "mes", "month", "semana", "week", "ano", "year", "dia", "day", "hoy", "today", "ayer", "yesterday", "manana", "tomorrow", "meses", "months", "semanas", "weeks", "dias", "days", "total", "todo", "toda", "todos", "todas", "cada", "each", "every", "vez", "veces", "times", "remesa", "remittance", "remittances", "remesas", "dinero", "money"]);
@@ -6124,6 +6174,46 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
  * lo juzgan (la suma por persona y la suma del período): el
  * tramo es vocabulario de período, nunca una persona. */
 const RANGE_MONTHS_RE691 = /\b(entre|between)\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b[^?]{0,24}\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/;
+/* OLA 723: las cifras de la persona nacida de las líneas — las
+ * funciones del registro (remitByPerson, remitHistory) leen la
+ * etiqueta por recipientOf, que solo reconoce dueños
+ * registrados, y la persona de las líneas caía en «Sin
+ * persona». Aquí su fila y su historia se suman de las líneas
+ * mismas, con la misma conversión y el mismo día que usa el
+ * módulo de personas: el mes, el año y el total, la cuenta y
+ * la última fecha; la historia sin las líneas de descanso,
+ * como la suya. */
+function remitVirtualRow723(c: Ctx, id: string): { month: { usd: number; nio: number }; year: { usd: number; nio: number }; all: { usd: number; nio: number }; count: number; last: string } {
+  const rate = c.state.settings.rateE4;
+  const year = c.key.slice(0, 4);
+  const month = { usd: 0, nio: 0 }; const yr = { usd: 0, nio: 0 }; const all = { usd: 0, nio: 0 };
+  let count = 0; let last = "";
+  for (const [mk, b] of Object.entries(c.state.months)) {
+    for (const l of b.lines) {
+      if (!isRemitLine(c.state, l) || l.to !== id) continue;
+      const usd = convertMinor(l.amountMinor, l.currency, "USD", rate);
+      const nio = convertMinor(l.amountMinor, l.currency, "NIO", rate);
+      all.usd += usd; all.nio += nio;
+      if (mk.slice(0, 4) === year) { yr.usd += usd; yr.nio += nio; }
+      if (mk === c.key) { month.usd += usd; month.nio += nio; }
+      count++;
+      const d = dateOf(l, mk);
+      if (d > last) last = d;
+    }
+  }
+  return { month, year: yr, all, count, last };
+}
+function remitVirtualHist723(c: Ctx, id: string): { monthKey: string; usd: number; nio: number }[] {
+  const rate = c.state.settings.rateE4;
+  const out: { monthKey: string; usd: number; nio: number }[] = [];
+  for (const [mk, b] of Object.entries(c.state.months)) {
+    for (const l of b.lines) {
+      if (l.rest || !isRemitLine(c.state, l) || l.to !== id) continue;
+      out.push({ monthKey: mk, usd: convertMinor(l.amountMinor, l.currency, "USD", rate), nio: convertMinor(l.amountMinor, l.currency, "NIO", rate) });
+    }
+  }
+  return out;
+}
 function remesaPersonaAnswer(c: Ctx, folded: string): BankResult | null {
   if (!/(cuanto|how much)/.test(folded)) return null;
   if (!/(mande|envie|enviado|enviando|mandado|mandando|envio|remesa|remittance|sent|send)/.test(folded)) return null;
@@ -6164,6 +6254,11 @@ function remesaPersonaAnswer(c: Ctx, folded: string): BankResult | null {
     if (aim.ambiguous && !RANGE_MONTHS_RE691.test(folded)) return remitUnclearPerson(c, "remesas");
     return null;
   }
+  /* OLA 723: la persona nacida de las líneas trae su fila y su
+   * historia sumadas de las líneas (arriba); la registrada, las
+   * de siempre. */
+  const vRow723 = remitPeopleOf(c.state).some((p) => p.id === person.id) ? null : remitVirtualRow723(c, person.id);
+  const vHist723 = vRow723 ? remitVirtualHist723(c, person.id) : null;
   // OLA 30 (Familia 2, Q30-2): persona Y período — si la pregunta trae
   // un período que no es el año ni el mes en curso (esos los acotan
   // las filas de remitByPerson, abajo), la persona manda CON SU
@@ -6185,7 +6280,7 @@ function remesaPersonaAnswer(c: Ctx, folded: string): BankResult | null {
       // OLA 26 (U8, el contrato): el período vacío dice su cero CON el
       // total al lado — el cero a secas dejaba al usuario sin la cifra
       // que sí existe. (La fila se lee aquí; abajo se reusa.)
-      const rowEarly = remitByPerson(c.state, c.key).rows.find((r) => r.id === person.id);
+      const rowEarly = vRow723 ?? remitByPerson(c.state, c.key).rows.find((r) => r.id === person.id);
       const totalAll = rowEarly ? (c.display === "USD" ? rowEarly.all.usd : rowEarly.all.nio) : 0;
       return {
         kind: "answer", family: "remesas",
@@ -6200,7 +6295,7 @@ function remesaPersonaAnswer(c: Ctx, folded: string): BankResult | null {
     };
   }
   const { rows } = remitByPerson(c.state, c.key);
-  const row = rows.find((r) => r.id === person.id);
+  const row = vRow723 ?? rows.find((r) => r.id === person.id);
   const disp = (p: { usd: number; nio: number }) => (c.display === "USD" ? p.usd : p.nio);
   if (!row || row.count === 0) {
     return {
@@ -6214,7 +6309,7 @@ function remesaPersonaAnswer(c: Ctx, folded: string): BankResult | null {
   const scopeWord = scope === "year" ? L(c.lang, "este año", "this year") : scope === "month" ? L(c.lang, "este mes", "this month") : L(c.lang, "en total", "in total");
   // OLA 26 (U8): el alcance también dice su CUENTA de envíos, como el
   // total la dice — y la fecha del último se dice en palabras (U6).
-  const histP = remitHistory(c.state, person.id);
+  const histP = vHist723 ?? remitHistory(c.state, person.id);
   const scopeCount = scope === "year" ? histP.filter((h) => h.monthKey.startsWith(c.key.slice(0, 4))).length : scope === "month" ? histP.filter((h) => h.monthKey === c.key).length : row.count;
   // OLA 655 (clase cifras del examen sellado, S-recencia-09): cuando
   // todos los envíos del alcance valen lo mismo, el veredicto del

@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.723", date: "2026-12-08", level: "menor",
+    title: { es: "El Asesor ya reconoce a la persona escrita en la remesa misma", en: "The Advisor now recognizes the person written on the remittance itself" },
+    points: {
+      es: ["Si tu libro trae la remesa anotada con su destinatario («Remesa a Mamá») aunque la persona no esté en tu lista, el Asesor la reconoce por ese nombre y te dice cuánto le mandaste: ya no contesta que no sabe quién es."],
+      en: ["If your book holds the remittance written with its recipient (\"Remittance to Mom\") even when that person isn't on your list, the Advisor recognizes them by that name and tells you how much you sent: it no longer answers that it doesn't know who they are."],
+    },
+  },
+  {
     version: "1.3.722", date: "2026-12-08", level: "menor",
     title: { es: "La deriva ya mira el mes en curso, y oye la pregunta en inglés", en: "Drift now looks at the current month, and hears the question in English" },
     points: {

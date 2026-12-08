@@ -36,5 +36,35 @@
   "familia": "faro-mismo",
   "id": "FMF-03",
   "tipo": "responde"
+ },
+ {
+  "clase": "construccion",
+  "id": "FMF-04",
+  "familia": "faro-mismo",
+  "es": "¿cuánto le mandé a mi mamá este mes?",
+  "en": "how much did I send my mom this month?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "remesas",
+   "cifras": [
+    "$170"
+   ],
+   "sustancia": "La forma sellada de S-faro-mismo-09 (ola 723): el libro trae la remesa con su destinatario en la etiqueta y en el concepto («Remesa a Mamá», $170 el 12 de octubre) sin registrar a la persona; la persona nacida de las líneas resuelve por su nombre y por el puente de parentesco, y la suma por persona sirve el mes."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "FMF-05",
+  "familia": "faro-mismo",
+  "es": "¿cuándo fue la última remesa a mi mamá?",
+  "en": "when was the last remittance to my mom?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "recencia",
+   "cifras": [
+    "$170"
+   ],
+   "sustancia": "La recencia de la misma persona nacida de las líneas (ola 723): la última remesa a Mamá es la del 12 de octubre de 2026, $170 — la misma resolución manda en las dos familias."
+  }
  }
 ]
