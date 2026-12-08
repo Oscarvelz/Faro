@@ -47,8 +47,11 @@ test("vivo: ambient keyframes move only transform/opacity; ambient lives behind 
   assert.match(rm, /\.cp-scan \{ display: none; \}/);
 });
 
-test("vivo: the city pauses when hidden, during a float drag, while a screen changes, and calms on battery", () => {
-  assert.match(strip, /:is\(\[data-hidden\], \[data-cp-still\], \[data-cp-calm\]\) :is\(\.cp-city i, \.cp-city b, \.cp-kata\) \{ animation-play-state: paused !important; \}/);
+test("vivo: the city pauses when hidden, during a float drag, while a screen changes, calms on battery, and stays still while the Advisor is open", () => {
+  // 1.3.704 (fallo de Oscar, 2026-12-08): data-cp-ask entra en la misma cerca — cp-city.ts la lleva
+  // mientras la caja de preguntar está montada, y la ciudad entera se queda quieta ante la pregunta.
+  assert.match(strip, /:is\(\[data-hidden\], \[data-cp-still\], \[data-cp-calm\], \[data-cp-ask\]\) :is\(\.cp-city i, \.cp-city b, \.cp-kata\) \{ animation-play-state: paused !important; \}/);
+  assert.match(ts, /data-anchor="ask-input"/);
   assert.match(strip, /\[data-cp-hush\] :is\(\.cp-rain, \.cp-spin\) \{ animation-play-state: paused !important; \}/);
   assert.match(strip, /\[data-cp-calm\] \.cp-city > i:is\(\.cp-rainbox, \.cp-spin\) \{ display: none; \}/);
   assert.match(ts, /attributeFilter: \["data-moving"\]/);

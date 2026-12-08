@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.704", date: "2026-12-08", level: "grande",
+    title: { es: "La ciudad se ve, y se queda quieta", en: "The city shows, and stays still" },
+    points: {
+      es: ["La ciudad de Cyberpunk casi no se veía: sus torres quedaban del color del suelo. Ahora sus cuerpos, sus ventanas encendidas y su lluvia se leen en todas las pantallas, con la misma forma de siempre.",
+        "Y cuando abres el Asesor, la ciudad se queda quieta: deja de moverse mientras preguntas, para que nada compita con tu pregunta."],
+      en: ["The Cyberpunk city could barely be seen: its towers sat at the ground's own colour. Now its bodies, its lit windows and its rain read on every screen, with the same shapes as always.",
+        "And when you open the Advisor, the city stays still: it stops moving while you ask, so nothing competes with your question."],
+    },
+  },
+  {
     version: "1.3.703", date: "2026-12-08", level: "grande",
     title: { es: "La meta dice su blanco", en: "The goal names its target" },
     points: {

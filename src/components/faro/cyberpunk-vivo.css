@@ -31,8 +31,14 @@ html[data-theme="cyberpunk"][data-cp-shell]:not([data-cp-blocked]) .cp-city {
 }
 @keyframes cp-city-in { from { opacity: 0; } to { opacity: 1; } }
 html[data-theme="cyberpunk"] .cp-city > i, html[data-theme="cyberpunk"] .cp-skyline > b { position: absolute; display: block; }
-/* Skyline: two rows of warm towers, a hair lighter than the ground, with a
-   whisper of sodium haze over the roofline (warm, never cyan, never from below). */
+/* Skyline: two rows of warm towers with a whisper of sodium haze over the
+   roofline (warm, never cyan, never from below). 1.3.704 (reporte de Oscar,
+   2026-12-08: «la ciudad ni se ve»): los tonos originales (#14110d/#1a1611
+   sobre el suelo #0a0907, lluvia a .08, ventanas a .42) quedaban bajo el
+   umbral de una pantalla real — la capa corría y nadie la veía. Los cuerpos
+   suben a #2b2115/#3a2b18 con su filo en #6e5732 (en city.svg), las ventanas
+   a .6 (y su parpadeo cp-lit, que manda sobre la base, de .42 a .75), los
+   letreros a .7 y la lluvia a .15: la misma ciudad, visible. */
 html[data-theme="cyberpunk"] .cp-skyline {
   left: 0; right: 0; bottom: 0; height: clamp(150px, 27vh, 300px);
   /* The towers and their steady windows are ONE still layer (a single
@@ -45,12 +51,12 @@ html[data-theme="cyberpunk"] .cp-skyline {
 }
 html[data-theme="cyberpunk"] .cp-skyline::before {
   content: ""; position: absolute; left: 0; right: 0; bottom: 30%; height: 90%;
-  background: linear-gradient(180deg, transparent, rgb(255 140 50 / .035) 70%, transparent);
+  background: linear-gradient(180deg, transparent, rgb(255 140 50 / .07) 70%, transparent);
 }
 html[data-theme="cyberpunk"] .cp-skyline > b { inset: 0; background: left bottom / auto 100% repeat-x; will-change: opacity; }
-html[data-theme="cyberpunk"] .cp-lit { background-image: url("../../assets/cyberpunk/lights-b.svg"); opacity: .42; }
+html[data-theme="cyberpunk"] .cp-lit { background-image: url("../../assets/cyberpunk/lights-b.svg"); opacity: .6; }
 html[data-theme="cyberpunk"] .cp-beacon { background-image: url("../../assets/cyberpunk/beacons.svg"); opacity: .85; }
-html[data-theme="cyberpunk"] .cp-sign { background-image: url("../../assets/cyberpunk/signs.svg"); opacity: .55; }
+html[data-theme="cyberpunk"] .cp-sign { background-image: url("../../assets/cyberpunk/signs.svg"); opacity: .7; }
 /* Rain: near-vertical warm streaks on a 240px tile, falling in the towers'
    band only — where the city lights would catch it. The sheet is one tile
    taller than its box and slides exactly one tile: a seamless loop on the
@@ -67,7 +73,7 @@ html[data-theme="cyberpunk"] .cp-rainbox::after {
 html[data-theme="cyberpunk"] .cp-rain {
   position: absolute; display: block; left: 0; right: 0; top: -240px; bottom: 0;
   background: url("../../assets/cyberpunk/rain.svg") 0 0 / 240px 240px repeat;
-  opacity: .08; will-change: transform; backface-visibility: hidden;
+  opacity: .15; will-change: transform; backface-visibility: hidden;
 }
 /* Spinners: two far lights crossing the sky now and then — the city's own
    meteors. A warm headlight with an orange trail; one each way. */
@@ -120,7 +126,7 @@ html[data-theme="cyberpunk"] .bar-fill::after {
   100% { opacity: 0; transform: translate3d(-60px, 3vh, 0); }
 }
 /* Windows going on and off across the night, in steps (lights switch, they don't fade). */
-@keyframes cp-lit { 0%, 100% { opacity: .42; } 18% { opacity: .2; } 40% { opacity: .42; } 71% { opacity: .12; } 74% { opacity: .42; } }
+@keyframes cp-lit { 0%, 100% { opacity: .75; } 18% { opacity: .45; } 40% { opacity: .75; } 71% { opacity: .3; } 74% { opacity: .75; } }
 @keyframes cp-beacon { 0%, 100% { opacity: .85; } 50% { opacity: .08; } }
 /* A tired sign: buzzes off for a beat now and then. */
 @keyframes cp-sign { 0%, 100% { opacity: .55; } 61% { opacity: .55; } 62% { opacity: .1; } 63% { opacity: .5; } 64% { opacity: .08; } 66% { opacity: .55; } }
@@ -190,7 +196,7 @@ html[data-theme="cyberpunk"] .bar-fill::after {
 }
 
 /* ---------- Pauses: hidden tab, float drag, battery/data saver ---------- */
-html[data-theme="cyberpunk"]:is([data-hidden], [data-cp-still], [data-cp-calm]) :is(.cp-city i, .cp-city b, .cp-kata) { animation-play-state: paused !important; }
+html[data-theme="cyberpunk"]:is([data-hidden], [data-cp-still], [data-cp-calm], [data-cp-ask]) :is(.cp-city i, .cp-city b, .cp-kata) { animation-play-state: paused !important; }
 /* While a screen changes, the rain and the spinners hold their frame (~0.5s). */
 html[data-theme="cyberpunk"][data-cp-hush] :is(.cp-rain, .cp-spin) { animation-play-state: paused !important; }
 /* The tick chases park under the same four states (a frozen frame still shows every tick).

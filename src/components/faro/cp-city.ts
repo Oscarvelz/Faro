@@ -67,6 +67,14 @@ export function mountCpCity() {
     };
     frames();
     new MutationObserver(frames).observe(document.body, { subtree: true, childList: true });
+
+    // 1.3.704 (fallo de Oscar, 2026-12-08): mientras el Asesor está abierto, la ciudad se
+    // queda quieta — su capa deja de pintar para que la pregunta tenga todo el cuadro. La
+    // marca es la caja de preguntar montada ([data-anchor="ask-input"]); el CSS pausa las
+    // animaciones de la ciudad bajo html[data-cp-ask], como ya hace con data-cp-still.
+    const ask = () => { if (document.querySelector('[data-anchor="ask-input"]')) html.setAttribute("data-cp-ask", ""); else html.removeAttribute("data-cp-ask"); };
+    ask();
+    new MutationObserver(ask).observe(document.body, { subtree: true, childList: true });
   };
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount, { once: true });
 
