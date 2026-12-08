@@ -120,7 +120,6 @@ html:is([data-theme="ion-noche"], [data-theme="oscuro"], [data-theme="oled"], [d
 .cs-target { position: relative; display: flex; align-items: center; gap: 6px; height: 38px; min-width: 0; padding: 0 10px; font-weight: 600; }
 .cs-tname { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; font-size: calc(min(.9rem, 4.4cqi) * var(--cs-k, 1)); font-weight: 620; }
 .cs-target svg { width: 15px; height: 15px; flex: none; color: var(--muted); }
-.cs-target select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
 .cs-target.is-unsure, .cs-f.is-unsure .field, .cs-amt.is-unsure .field { border-color: var(--amb, #e3a63a) !important; color: color-mix(in oklab, #e3a63a 75%, var(--fg)); }
 .cs-new { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 .cs-new .btn { white-space: nowrap; height: 38px; min-height: 38px; }

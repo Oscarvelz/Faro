@@ -9,7 +9,8 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ExternalLink, Hourglass, Trash2, X } from "lucide-react";
+import { Coins, ExternalLink, Hourglass, Trash2, X } from "lucide-react";
+import { ListPick } from "./fit-pick";
 import {
   addWish, buyWish, dropWish, isRipe, leaveWish, lookWish, markWishAsked, remainingFraction,
   remainingMs, renewWish, setWishPrice, waitingWishes, wishAskedFor, wishScenario, yearAccount,
@@ -102,10 +103,14 @@ export function WishSheet({ onClose, buyId, initial }: {
             </label>
             <label className="label">
               <span className="lab-head">{L(lang, "Moneda", "Currency")}</span>
-              <select className="field" value={currency} onChange={(e) => setCurrency(e.target.value as Currency)}>
-                <option value="USD">USD $</option>
-                <option value="NIO">NIO C$</option>
-              </select>
+              <ListPick
+                test="wish-currency"
+                title={L(lang, "Moneda", "Currency")}
+                value={currency}
+                mark={<Coins />}
+                onChange={(id) => setCurrency(id as Currency)}
+                options={[{ id: "USD", label: "USD $" }, { id: "NIO", label: "NIO C$" }]}
+              />
             </label>
           </div>
           <label className="label">
@@ -227,10 +232,14 @@ function WishCard({ w, now }: { w: Wish; now: Date }) {
               <p className="wl-noprice-note">{L(lang, "Sin precio todavía: sin precio no hay escenario ni cuenta.", "No price yet: with no price there is no scenario and no tally.")}</p>
               <div className="wl-price-form">
                 <input className="field num" inputMode="decimal" value={priceText} onChange={(e) => setPriceText(e.target.value)} placeholder="0.00" aria-label={L(lang, "Precio", "Price")} />
-                <select className="field" value={priceCur} onChange={(e) => setPriceCur(e.target.value as Currency)} aria-label={L(lang, "Moneda", "Currency")}>
-                  <option value="USD">$</option>
-                  <option value="NIO">C$</option>
-                </select>
+                <ListPick
+                  test="wish-price-currency"
+                  title={L(lang, "Moneda", "Currency")}
+                  value={priceCur}
+                  mark={<Coins />}
+                  onChange={(id) => setPriceCur(id as Currency)}
+                  options={[{ id: "USD", label: "$" }, { id: "NIO", label: "C$" }]}
+                />
                 <button type="button" className="btn secondary" disabled={!priceText.trim()} onClick={savePrice}>{L(lang, "Poner precio", "Set price")}</button>
               </div>
             </div>

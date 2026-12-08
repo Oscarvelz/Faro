@@ -196,6 +196,10 @@
   .hist-flab { flex-basis: 108px; }
 }
 .hist-select { width: auto; flex: 1 1 150px; min-width: 0; }
+/* 1.3.717: el envoltorio del ListPick en las filas de filtro — ocupa
+ * el lugar del viejo select nativo y deja el botón a todo su ancho. */
+.hist-pick { flex: 1 1 150px; min-width: 0; display: flex; }
+.hist-pick .fit-pick-btn { flex: 1; min-width: 0; }
 .hist-amt { width: 104px; flex: none; }
 .hist-view { display: inline-flex; align-items: center; gap: 2px; }
 .hist-view-go {

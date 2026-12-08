@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.717", date: "2026-12-08", level: "grande",
+    title: { es: "Adiós a los menús grises de Android", en: "Goodbye to Android's grey menus" },
+    points: {
+      es: ["Ningún menú del sistema queda en la app: la categoría del presupuesto, los filtros del Historial, la tarjeta destino, la moneda de la lista de espera y el parentesco de tus personas abren ahora una ventana de Faro, con su tema.", "La lista se lee en tarjetas con su marca y su color, y lo elegido se ve marcado antes de cerrar."],
+      en: ["No system menu remains in the app: the budget category, the History filters, the destination card, the waitlist currency and your people's relation now open a Faro window, in your theme.", "The list reads as cards with their mark and colour, and your choice shows marked before you close."],
+    },
+  },
+  {
     version: "1.3.716", date: "2026-12-08", level: "menor",
     title: { es: "El panel de Avisos, directo a su lista", en: "The Notices panel, straight to its list" },
     points: {

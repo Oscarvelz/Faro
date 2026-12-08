@@ -20,13 +20,13 @@
  * dato del libro.
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { ChevronLeft, ChevronRight, EyeOff, Search, SlidersHorizontal, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, EyeOff, Landmark, Search, SlidersHorizontal, X } from "lucide-react";
 import { useFaro } from "./provider";
 import { modeWhisper } from "./bank-dock";
 import { useLongPress } from "./use-longpress";
 import { selectAllOnFocus, useIdleClear } from "./search-behavior";
 import { SelectionBar, SelMark, useSelection } from "./selection";
-import { PiecePlate } from "./fit-pick";
+import { ListPick, PiecePlate } from "./fit-pick";
 import { Signature } from "./signature";
 import { Note } from "./finish";
 import { Hint } from "./hint";
@@ -540,15 +540,27 @@ export function HistorialScreen() {
             </div>
             <div className="hist-frow">
               <span className="hist-flab">{t("hist.f.category")}</span>
-              <select className="select hist-select" value={f.categoryId ?? ""} onChange={(e) => setF({ ...f, categoryId: e.target.value || undefined, subId: undefined })} aria-label={t("hist.f.category")}>
-                <option value="">{t("hist.f.all")}</option>
-                {cats.map((c) => <option key={c.id} value={c.id}>{displayName(c, lang)}</option>)}
-              </select>
+              <span className="hist-pick">
+                <ListPick
+                  test="hist-f-cat"
+                  title={t("hist.f.category")}
+                  value={f.categoryId ?? ""}
+                  none={t("hist.f.all")}
+                  onChange={(id) => setF({ ...f, categoryId: id || undefined, subId: undefined })}
+                  options={cats.map((c) => ({ id: c.id, label: displayName(c, lang), mark: <PiecePlate small color={categoryColor(c.id, c.color)} icon={namedIconFor(c)} /> }))}
+                />
+              </span>
               {f.categoryId ? (
-                <select className="select hist-select" value={f.subId ?? ""} onChange={(e) => setF({ ...f, subId: e.target.value || undefined })} aria-label={t("hist.f.sub")}>
-                  <option value="">{t("hist.f.all")}</option>
-                  {subs.map((s) => <option key={s.id} value={s.id}>{displayName(s, lang)}</option>)}
-                </select>
+                <span className="hist-pick">
+                  <ListPick
+                    test="hist-f-sub"
+                    title={t("hist.f.sub")}
+                    value={f.subId ?? ""}
+                    none={t("hist.f.all")}
+                    onChange={(id) => setF({ ...f, subId: id || undefined })}
+                    options={subs.map((s) => ({ id: s.id, label: displayName(s, lang), mark: <PiecePlate small color={subColorFor(state.structure, f.categoryId!, s.id)} icon={subIconFor(state.structure, f.categoryId!, s.id)} /> }))}
+                  />
+                </span>
               ) : null}
             </div>
             {has("hist.filter-group") ? (
@@ -564,19 +576,32 @@ export function HistorialScreen() {
             {has("hist.filter-store") ? (
             <div className="hist-frow">
               <span className="hist-flab">{t("hist.f.merchant")}</span>
-              <select className="select hist-select" value={f.merchantId ?? ""} onChange={(e) => setF({ ...f, merchantId: e.target.value || undefined })} aria-label={t("hist.f.merchant")}>
-                <option value="">{t("hist.f.all")}</option>
-                {catalog.map((c) => <option key={c.id} value={c.id}>{displayName(c, lang)}</option>)}
-              </select>
+              <span className="hist-pick">
+                <ListPick
+                  test="hist-f-merchant"
+                  title={t("hist.f.merchant")}
+                  value={f.merchantId ?? ""}
+                  none={t("hist.f.all")}
+                  onChange={(id) => setF({ ...f, merchantId: id || undefined })}
+                  options={catalog.map((c) => ({ id: c.id, label: displayName(c, lang), mark: <PiecePlate small color={categoryColor(c.id)} icon={namedIconFor(c)} /> }))}
+                />
+              </span>
             </div>
             ) : null}
             {has("hist.filter-account") ? (
             <div className="hist-frow">
               <span className="hist-flab">{t("hist.f.account")}</span>
-              <select className="select hist-select" value={f.accountId ?? ""} onChange={(e) => setF({ ...f, accountId: e.target.value || undefined })} aria-label={t("hist.f.account")}>
-                <option value="">{t("hist.f.all")}</option>
-                {accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
-              </select>
+              <span className="hist-pick">
+                <ListPick
+                  test="hist-f-account"
+                  title={t("hist.f.account")}
+                  value={f.accountId ?? ""}
+                  none={t("hist.f.all")}
+                  mark={<Landmark />}
+                  onChange={(id) => setF({ ...f, accountId: id || undefined })}
+                  options={accounts.map((a) => ({ id: a.id, label: a.name }))}
+                />
+              </span>
             </div>
             ) : null}
             {canAmount ? (
@@ -596,10 +621,16 @@ export function HistorialScreen() {
                 {segBtn("o-import", f.origin === "import", () => setF({ ...f, origin: "import" }), t("hist.f.import"))}
               </div>
               {f.origin === "import" && batches.length ? (
-                <select className="select hist-select" value={f.batchId ?? ""} onChange={(e) => setF({ ...f, batchId: e.target.value || undefined })} aria-label={t("hist.f.batch")}>
-                  <option value="">{t("hist.f.all")}</option>
-                  {batches.map((b) => <option key={b} value={b}>{b}</option>)}
-                </select>
+                <span className="hist-pick">
+                  <ListPick
+                    test="hist-f-batch"
+                    title={t("hist.f.batch")}
+                    value={f.batchId ?? ""}
+                    none={t("hist.f.all")}
+                    onChange={(id) => setF({ ...f, batchId: id || undefined })}
+                    options={batches.map((b) => ({ id: b, label: b }))}
+                  />
+                </span>
               ) : null}
             </div>
             ) : null}

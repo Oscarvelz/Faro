@@ -6,6 +6,8 @@ import { budgetFigures, type BudgetFigure } from "@/lib/faro/budgets";
 import { flexFigures } from "@/lib/faro/flex";
 import type { Lang } from "@/lib/faro/types";
 import { categoryColor } from "@/lib/faro/colors";
+import { namedIconFor } from "@/lib/faro/faces";
+import { ListPick, PiecePlate } from "./fit-pick";
 import { roleOf } from "@/lib/faro/engine";
 import { formatMoney, parseAmount } from "@/lib/faro/money";
 import { todayIso } from "@/lib/faro/loans";
@@ -276,11 +278,15 @@ export function BudgetsChip() {
     <div className="bud-add">
       <label className="label">
         <span className="lab-head">{L(lang, "Categoría", "Category")}</span>
-        <select className="field" data-anchor="budgets-add-cat" value={picked} onChange={(e) => setPick(e.target.value)}>
-          {addable.map((c) => (
-            <option key={c.id} value={c.id}>{names.cat(c.id)} · {c.group === "fixed" ? L(lang, "Fijos", "Fixed") : L(lang, "Variables", "Variable")}</option>
-          ))}
-        </select>
+        <ListPick
+          test="budgets-add-cat"
+          sheetTest="budgets-add-cat-sheet"
+          title={L(lang, "Categoría", "Category")}
+          value={picked}
+          onChange={setPick}
+          groups={[{ id: "fixed", label: L(lang, "Fijos", "Fixed") }, { id: "variable", label: L(lang, "Variables", "Variable") }]}
+          options={addable.map((c) => ({ id: c.id, label: names.cat(c.id), group: c.group, mark: <PiecePlate small color={categoryColor(c.id, c.color)} icon={namedIconFor(c)} /> }))}
+        />
       </label>
       <label className="label">
         <span className="lab-head">{L(lang, "Tope del mes", "Monthly cap")}</span>

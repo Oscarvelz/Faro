@@ -734,3 +734,44 @@ export function FreqPick({ value, presets, onChange }: { value: string; presets:
     </>
   );
 }
+
+/** 1.3.717 (orden de Oscar, 2026-12-08: «Cúralos todos, no los quiero.
+ * Dales ventanas apropiadas»): el campo de lista de la casa — el botón
+ * de campo y la hoja de siempre, para las listas plain que quedaban en
+ * <select> nativo de Android (la categoría del presupuesto, los filtros
+ * del Historial, la moneda de la lista de espera, el parentesco de
+ * Personas). Sin estado propio más allá de la hoja abierta: el valor y
+ * el cambio viven en quien llama, como con el select. */
+export function ListPick({ value, options, onChange, title, placeholder, none, mark, test, sheetTest, groups }: {
+  value: string;
+  options: { id: string; label: string; mark?: ReactNode; group?: string }[];
+  onChange: (id: string) => void;
+  title: string;
+  placeholder?: string;
+  none?: string;
+  mark?: ReactNode;
+  test?: string;
+  sheetTest?: string;
+  groups?: { id: string; label: string }[];
+}) {
+  const { lang } = useFaro();
+  const [open, setOpen] = useState(false);
+  const cur = options.find((o) => o.id === value);
+  return (
+    <>
+      <PickButton test={test} open={open} onOpen={() => setOpen(true)} mark={cur?.mark ?? mark ?? <Tag />} text={cur ? cur.label : value === "" && none ? none : ""} placeholder={placeholder ?? L(lang, "Elegir", "Choose")} />
+      {open ? (
+        <PickSheet
+          test={sheetTest}
+          title={title}
+          value={value}
+          none={none}
+          groups={groups}
+          items={options.map((o) => ({ id: o.id, label: o.label, mark: o.mark ?? mark ?? <Tag />, group: o.group }))}
+          onClose={() => setOpen(false)}
+          onPick={(id) => { onChange(id); setOpen(false); }}
+        />
+      ) : null}
+    </>
+  );
+}

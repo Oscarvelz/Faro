@@ -17,6 +17,7 @@ import { Hint } from "./hint";
 import { FieldTip } from "./ui";
 import { useLayer } from "@/lib/manual/back";
 import { DayField } from "./line-form";
+import { PickSheet } from "./fit-pick";
 import { ColorPick } from "./color-pick";
 import { CardArt } from "./card-art";
 import { dateFmt } from "@/lib/faro/datefmt";
@@ -1075,6 +1076,38 @@ type Pick = { key: string; src: number; on: boolean; read: CardRead; target: str
 /** 1.3.109: a reading with only rewards and no card name (a cropped screenshot) has no card to match by. */
 const rwOnly = (r: CardRead) => r.balanceMinor == null && r.availMinor == null && (r.rewardsMinor != null || r.rewardsPoints != null);
 
+/** 1.3.717: la tarjeta destino de las filas de escaneo — el nombre
+ * entero en su campo, como siempre, pero la lista ya no es el menú
+ * nativo de Android: es la hoja de la casa (orden de Oscar, 2026-12-08). */
+function CardTargetPick({ value, sure, emptyLabel, withNew, onPick }: { value: string; sure: boolean; emptyLabel: string; withNew?: boolean; onPick: (id: string) => void }) {
+  const { session } = useFaro();
+  const L = useL();
+  const [open, setOpen] = useState(false);
+  const cards = cardsOf(session?.ledger);
+  const card = cards.find((c) => c.id === value) ?? null;
+  return (
+    <>
+      <button type="button" className={`field cs-target${sure ? "" : " is-unsure"}`} aria-haspopup="dialog" aria-expanded={open} aria-label={L("Tarjeta", "Card")} onClick={() => setOpen(true)}>
+        <b className="cs-tname" data-full={card ? card.name : emptyLabel} data-short={card ? shortName(card.name) : ""}>{card ? card.name : emptyLabel}</b>
+        <ChevronDown aria-hidden />
+      </button>
+      {open ? (
+        <PickSheet
+          test="cs-target-sheet"
+          title={L("Tarjeta", "Card")}
+          value={value}
+          items={[
+            ...cards.map((c) => ({ id: c.id, label: c.last4 ? `${c.name} ···${c.last4}` : c.name, mark: <CardIcon /> })),
+            ...(withNew ? [{ id: "new", label: L("Añadir tarjeta", "Add card"), mark: <Plus /> }] : []),
+          ]}
+          onClose={() => setOpen(false)}
+          onPick={(id) => { onPick(id); setOpen(false); }}
+        />
+      ) : null}
+    </>
+  );
+}
+
 export function CardScan({ files, onClose, onAddFrom }: { files: File[]; onClose: () => void; onAddFrom?: (read: CardRead) => void }) {
   const { session, commit, commitGuarded, fmt, lang } = useFaro();
   const L = useL();
@@ -1208,15 +1241,8 @@ export function CardScan({ files, onClose, onAddFrom }: { files: File[]; onClose
           <div key={p.key} className={`cs-card${p.on ? "" : " is-off"}`} data-target={p.target}>
             <div className="cs-r1">
               <CardArt card={artCard} />
-              {/* The whole name, never cut: a label on top of a transparent native picker (one tap opens the system list). */}
-              <span className={`field cs-target${p.sure ? "" : " is-unsure"}`}>
-                <b className="cs-tname" data-full={card ? card.name : L("Añadir tarjeta", "Add card")} data-short={card ? shortName(card.name) : ""}>{card ? card.name : L("Añadir tarjeta", "Add card")}</b>
-                <ChevronDown aria-hidden />
-                <select value={p.target} aria-label={L("Tarjeta", "Card")} onChange={(e) => set(p.key, { target: e.target.value, sure: true })}>
-                  {cards.map((c) => <option key={c.id} value={c.id}>{c.name}{c.last4 ? ` ···${c.last4}` : ""}</option>)}
-                  <option value="new">{L("Añadir tarjeta", "Add card")}</option>
-                </select>
-              </span>
+              {/* The whole name, never cut; one tap opens the house sheet (1.3.717: the native picker is gone). */}
+              <CardTargetPick value={p.target} sure={p.sure} emptyLabel={L("Añadir tarjeta", "Add card")} withNew onPick={(id) => set(p.key, { target: id, sure: true })} />
             </div>
             {p.target === "new" ? (
               <div className="cs-new">
@@ -1382,13 +1408,7 @@ export function ScanRewardsRow({ item, onSet, onDrop }: { item: ScanRw; onSet: (
     <div className={`cs-card scn-rw${item.on ? "" : " is-off"}`} data-anchor="scan-rewards">
       <div className="cs-r1">
         {card ? <CardArt card={card} /> : <span />}
-        <span className={`field cs-target${item.sure ? "" : " is-unsure"}`}>
-          <b className="cs-tname">{card ? card.name : L("Elige la tarjeta", "Pick the card")}</b>
-          <ChevronDown aria-hidden />
-          <select value={item.target} aria-label={L("Tarjeta", "Card")} onChange={(e) => onSet({ target: e.target.value, sure: true })}>
-            {cards.map((c) => <option key={c.id} value={c.id}>{c.name}{c.last4 ? ` ···${c.last4}` : ""}</option>)}
-          </select>
-        </span>
+        <CardTargetPick value={item.target} sure={item.sure} emptyLabel={L("Elige la tarjeta", "Pick the card")} onPick={(id) => onSet({ target: id, sure: true })} />
       </div>
       <div className="cs-delta cs-rw">
         <button type="button" role="switch" className="scn-switch" aria-checked={item.on} aria-label={L("Incluir recompensas", "Include rewards")} onClick={() => onSet({ on: !item.on })}><i /></button>

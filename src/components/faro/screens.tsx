@@ -67,7 +67,7 @@ import { shrinkIcon } from "@/lib/faro/icon";
 import { inkOn, washForInk } from "@/lib/faro/palette";
 import { ColorPick, LookGem, QUICK } from "./color-pick";
 import { iconForName, libraryOff, presetName, subPresetsOf } from "@/lib/faro/subs";
-import { BrandIconPick, CategoryPick, FreqSheet, IconPick, LookPick, PiecePlate, PurchaseCatPick, SubPick } from "./fit-pick";
+import { BrandIconPick, CategoryPick, FreqSheet, IconPick, ListPick, LookPick, PiecePlate, PurchaseCatPick, SubPick } from "./fit-pick";
 import { FreqPresetEditor, PresetMark, SubPresetEditor } from "./sub-presets";
 import { cadenceLabel, customFreqsFor, freqPresetsOf, nextDueFrom } from "@/lib/faro/cadence";
 import { dateFmt } from "@/lib/faro/datefmt";
@@ -6197,11 +6197,17 @@ function RegistryEditor() {
         <div key={p.id} className="flex gap-2" style={{ alignItems: "flex-end", flexWrap: "wrap" }}>
           <input className="field" style={{ flex: "1 1 8rem" }} defaultValue={p.name} maxLength={60} placeholder={L2("Nombre", "Name")} aria-label={L2("Nombre", "Name")}
             onBlur={(e) => { const v = e.target.value.trim(); if (v !== p.name) savePerson({ ...p, name: v }); }} />
-          <select className="field" style={{ flex: "0 1 9rem" }} value={p.relation ?? ""} aria-label={L2("Parentesco", "Relation")}
-            onChange={(e) => savePerson({ ...p, relation: e.target.value || undefined })}>
-            <option value="">{L2("Sin parentesco", "No relation")}</option>
-            {RELATIONS.map((r) => <option key={r.key} value={r.key}>{en ? r.labelEn : r.labelEs}</option>)}
-          </select>
+          <span style={{ flex: "0 1 9rem", display: "flex" }}>
+            <ListPick
+              test="person-relation"
+              title={L2("Parentesco", "Relation")}
+              value={p.relation ?? ""}
+              none={L2("Sin parentesco", "No relation")}
+              mark={<Users />}
+              onChange={(id) => savePerson({ ...p, relation: id || undefined })}
+              options={RELATIONS.map((r) => ({ id: r.key, label: en ? r.labelEn : r.labelEs }))}
+            />
+          </span>
           <input type="date" className="field" style={{ flex: "0 1 10rem" }} value={p.birthday || ""} aria-label={L2("Cumpleaños", "Birthday")}
             onChange={(e) => savePerson({ ...p, birthday: e.target.value })} />
           <button type="button" className="btn ghost" aria-label={L2("Quitar de la lista", "Remove from the list")} onClick={() => savePerson({ ...p, archived: true })}>✕</button>
