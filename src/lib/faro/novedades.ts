@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.724", date: "2026-12-08", level: "menor",
+    title: { es: "«¿Cuánto debo en total?» ya se oye entero en inglés", en: "\"How much do I owe altogether?\" is now heard in full in English" },
+    points: {
+      es: ["Preguntar por tu deuda total en inglés («how much do I owe altogether, cards included?») ya no recibe la cifra de lo que tienes: recibe tu deuda total, con su desglose en préstamos y tarjetas, como en español."],
+      en: ["Asking for your total debt in English (\"how much do I owe altogether, cards included?\") no longer returns the figure for what you have: it returns your total debt, broken down into loans and cards, just as in Spanish."],
+    },
+  },
+  {
     version: "1.3.723", date: "2026-12-08", level: "menor",
     title: { es: "El Asesor ya reconoce a la persona escrita en la remesa misma", en: "The Advisor now recognizes the person written on the remittance itself" },
     points: {

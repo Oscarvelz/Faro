@@ -16456,7 +16456,18 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
     && !/(apartados|cuentas de ahorro|fondos de ahorro|set-asides|savings accounts|savings funds)/.test(folded)
     /* REGLA DE 50 DE TOTAL: «vale» es el verbo del valor de las
      * cosas (falta), no el de la suma: la totalidad cede con él. */
-    && !/(vale|valen|worth)/.test(folded);
+    && !/(vale|valen|worth)/.test(folded)
+    /* OLA 724 (examen sellado, cifras de deudas): LA TOTALIDAD
+     * DE LA DEUDA NO ES LA TOTALIDAD DE LO QUE HAY — «how much
+     * do I owe altogether?», «¿cuánto debo contando todo?»
+     * traen la marca de totalidad y esta casa servía su cifra
+     * de posiciones ($350 de queda, ahorros y lo que me deben)
+     * como si contestara lo que se DEBE ($5,357). Con el verbo
+     * de deber en la frase, la totalidad es de la deuda y la
+     * casa cede: deudas sirve su total de su fuente única. Lo
+     * que me deben («owed», «me deben») no trae «i owe» ni
+     * «cuanto debo» y sigue siendo bolsa de esta casa. */
+    && !/(cuanto (le )?debo|\bi owe\b)/.test(folded);
   /* PARES · RONDA 2 (2026-11-30) · LA EXCLUSIÓN MANDA: «solo lo
    * guardado, sin lo que me deben» no es el total — la palabra
    * que excluye deja una bolsa fuera y la pregunta es por la que
@@ -18846,6 +18857,22 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
      * oye «i owe» dentro de «i owed»: lo que me deben no es
      * lo que debo. */
     if (/(mas|most|mayor|biggest|largest|more than|mas de lo que|sin contar|not counting|without counting|excluding)/.test(folded) && !/mas o menos/.test(folded)) return null;
+    /* OLA 724 (examen sellado, cifras de deudas): LA INCLUSIÓN
+     * NOMBRADA ES DEL TOTAL, NO UNA PERSONA — «how much do I
+     * owe including cards?» leía «including cards» como el
+     * nombre de alguien ausente («You don't have Including
+     * cards in your book»), y su gemela «altogether» ni
+     * siquiera entraba a esta casa: la palabra inglesa del
+     * total no estaba en la puerta y el total de posiciones
+     * (la familia total) se llevaba la pregunta con su cifra
+     * de lo que HAY, que no es lo que se DEBE. La inclusión de
+     * las tarjetas nombrada en cualquier orden («cards
+     * included», «contando tarjetas») es la forma inglesa de
+     * «en total, contando tarjetas»: manda el total de deudas
+     * y veta la captura de persona. */
+    const inclCards724 = /\b(including|included|counting)\b[^?]*\b(cards?|tarjetas?)\b/.test(folded)
+      || /\b(cards?|tarjetas?)\b[^?]*\b(included|incluidas?|incluidos?)\b/.test(folded)
+      || /\bcontando\b[^?]*\btarjetas?\b/.test(folded);
     const tailObj = /(?:debo|i owe)\b[^?]*?\b(?:de|del|en|in|on|for)\s+(?:la\s+|el\s+|las\s+|los\s+|mi\s+|my\s+|the\s+)?([a-z]{3,})/.exec(folded);
     /* La cola con la clase genérica de la propia familia
      * («¿cuánto debo de la card?») sí es del total: la cerca
@@ -18863,14 +18890,18 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
     // silencio. (REGLA DE 50 DE DEUDAS: la captura va DESPUÉS del
     // rechazo de arriba — «i owe not counting the cards» capturaba
     // «not counting» como si fuera una persona ausente.)
-    const candOwe = debtNameAfter(folded, /(?:le debo|debo)\s+a\s+([a-z]+(?:\s+[a-z]+){0,2})/) ?? debtNameAfter(folded, /(?:i owe)\s+([a-z]+(?:\s+[a-z]+){0,2})/);
+    const candOweRaw724 = debtNameAfter(folded, /(?:le debo|debo)\s+a\s+([a-z]+(?:\s+[a-z]+){0,2})/) ?? debtNameAfter(folded, /(?:i owe)\s+([a-z]+(?:\s+[a-z]+){0,2})/);
+    /* OLA 724: la palabra del total tampoco es una persona —
+     * «what do I owe altogether?» acusaba a «Altogether» como
+     * alguien ausente del libro. */
+    const candOwe = (inclCards724 || /^(altogether|in total|en total|counting|adding|including|included|contando|sumando)\b/.test(candOweRaw724 ?? "")) ? null : candOweRaw724;
     if (candOwe && !personInBook(c, foldQ(candOwe))) return noSuchPerson(c, candOwe, "owe");
     if (candOwe && personInBook(c, foldQ(candOwe))) return noDebtWith(c, candOwe, "owe");
     // OLA 18 (batería II): la cerca «a » sin frontera cazaba dentro de
     // las palabras — «mi TARJETA cuanto debo» leía su «a » final como
     // la preposición y la rama del total moría en silencio. La
     // preposición se busca como palabra entera.
-    if (/(en total|total|todo)/.test(folded) || !/\s(a|al|hacia)\s/.test(folded)) {
+    if (/(en total|total|todo|altogether)/.test(folded) || inclCards724 || !/\s(a|al|hacia)\s/.test(folded)) {
       /* OLA 44 (D1) · LA DEUDA SE CUENTA DE UNA SOLA FUENTE: la
        * rama vieja sumaba personas + tarjetas del registro y no
        * veía ni los préstamos de entidades ni los saldos anotados

@@ -61,5 +61,35 @@
   "id": "DUF-05",
   "razon": "otra-familia",
   "tipo": "abstencion"
+ },
+ {
+  "clase": "construccion",
+  "id": "DUF-06",
+  "familia": "deudas",
+  "es": "¿cuánto debo en total, contando tarjetas?",
+  "en": "how much do I owe altogether, cards included?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "deudas",
+   "cifras": [
+    "$5,357"
+   ],
+   "sustancia": "La forma sellada de S-deudas-01 (ola 724): la totalidad inglesa de la deuda — «altogether» y la inclusión nombrada de las tarjetas — sirve el total de deudas de su fuente única ($5,357: $4,500 en préstamos y $857 en tarjetas). Antes la familia del total de posiciones se llevaba la pregunta inglesa con la cifra de lo que hay, y «including cards» se leía como una persona ausente."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "DUF-07",
+  "familia": "deudas",
+  "es": "¿cuánto debo contando todo?",
+  "en": "how much do I owe counting everything?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "deudas",
+   "cifras": [
+    "$5,357"
+   ],
+   "sustancia": "La totalidad contada (ola 724): con el verbo de deber en la frase, la marca de totalidad es de la deuda y el total de posiciones cede; la captura de persona veta las frases de conteo («counting everything» no es alguien). El total servido es el de deudas, $5,357."
+  }
  }
 ]
