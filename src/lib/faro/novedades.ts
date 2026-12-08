@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.715", date: "2026-12-08", level: "grande",
+    title: { es: "La ciudad, en tu app y con torres nuevas", en: "The city, in your app with new towers" },
+    points: {
+      es: ["La ciudad ya se ve dentro de la app instalada igual que en el navegador: el suelo de la página la tapaba solo ahí, y la tapa salió.", "Y el horizonte se redibujó: torres más bajas y con diseño, retranqueos, coronas, tanques y antenas, en vez de cajas parejas."],
+      en: ["The city now shows inside the installed app just as it does in the browser: the page's own ground covered it only there, and the cover is gone.", "And the skyline was redrawn: lower towers with design, setbacks, crowns, tanks and antennas, instead of plain matching boxes."],
+    },
+  },
+  {
     version: "1.3.714", date: "2026-12-08", level: "menor",
     title: { es: "Cuatro familias, medidas y cerradas", en: "Four families, measured and closed" },
     points: {
