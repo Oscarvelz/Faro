@@ -6037,3 +6037,11 @@ Red completa de la ola, corrida entera en una pasada (red714): suite 4.521 · 0 
 Novedades MENOR 714: «Cuatro familias, medidas y cerradas».
 
 Datos de publicación: fuente a1064e259793e5b9645594340bc3f7c0e9f020e6, cola main 79f87c62271319a893f9b0c154820c17e342cfc6; treediff DIFFER [] y EXTRA 0 contra la cabeza nueva de main; vivo verificado por mi mano: sw faro-1.3.714 y precache vivo 28/28 con md5 iguales al dist.
+
+## 1.3.715 — 2026-12-08 — La ciudad entra en la app instalada y el horizonte se redibuja
+
+La ciudad por fin se ve donde Oscar la usa: dentro de la app instalada de Android. La causa, confirmada con una sola variable y probada por el propio Oscar en su teléfono (en Chrome la ciudad ya se veía con la 713), era una tapa: la regla de 1.3.123 que pinta el fondo de la página para el cascarón de Android excluía los temas tron e ion, que pintan su fondo en el cuerpo, pero olvidó cyberpunk, que también lo pinta ahí; el fondo de la página caía entonces SOBRE la ciudad y la tapaba entera, cielo incluido. La cura excluye cyberpunk de esa regla, al lado de tron e ion, y la puerta de la clave sigue intacta. La verificación de esta ola corre con la marca del cascarón puesta (data-android) y la foto leída por ojo: con la marca, el fondo de la página lee transparente y la ciudad llena la franja.
+
+Por orden de Oscar, el horizonte se redibujó: las torres bajan (el punto más alto pasa de 214 a 150 de 260) y cada una lleva su remate: retranqueos, coronas escalonadas, cajas de azotea, tanques de agua y mástiles con sus balizas; las ventanas se reparten por bloque con sus dos capas de luces, y los letreros se sientan sobre torres reales de la fila delantera. Ya no son cajas parejas.
+
+Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 449·0·0, quemado 315·529·86, entrada por entrada idéntico a la 714 (esta ola no toca el motor). Novedades grande 715.
