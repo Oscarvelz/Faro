@@ -4645,9 +4645,22 @@ export function filterMetaOf(fn: ((l: Line) => boolean) | null): FilterMeta | nu
  * tiene sus propios descriptores; la clase y la palabra aprendida
  * quedan fuera de esta puerta). */
 function frameConceptOf(c: Ctx, fn: ((l: Line) => boolean) | null): AskFrameFilter | null {
-  void c;
   const m = filterMetaOf(fn);
-  return m && !m.structural && m.label ? { kind: "concept", label: m.label } : null;
+  if (!m || m.structural || !m.label) return null;
+  /* OLA 709 (examen sellado, cifras de contrafactual): EL
+   * MARCO GUARDA EL NOMBRE DEL CONCEPTO, NO SU RÓTULO DE LA
+   * CALLE — los puentes de la calle («supermarket» por el
+   * concepto «Súper», «fast food» por «Comida rápida»)
+   * registran en la meta el rótulo con que la pregunta llegó,
+   * y el descriptor reconstruido con ese rótulo no casaba con
+   * ninguna línea (el concepto se llama «Súper», no
+   * «supermarket»): el seguimiento servía $0 de 0 líneas
+   * contra el concepto sentado en el libro. El nombre fiel
+   * sale de la primera línea que el filtro abraza y que trae
+   * concepto; sin línea que lo nombre, manda el rótulo de la
+   * meta, como antes. */
+  const named = fn ? allLines(c).find((l) => l.active && l.concept && fn(l)) : undefined;
+  return { kind: "concept", label: named?.concept ?? m.label };
 }
 
 /** El filtro PLENO de la cascada (el de filterOf de siempre, con las
@@ -4886,6 +4899,37 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
   if (c.lang === "en") {
     for (const l of allLines(c)) {
       if (l.concept && foldQ(l.concept).trim() === "farmacia") { consider("pharmacy", { fn: (x) => x.concept === l.concept, desc: null }); break; }
+    }
+  }
+  /* OLA 709 (examen sellado, cifras de contrafactual):
+   * «supermarket» ES el rótulo de la calle del concepto
+   * «Súper» — el mismo hueco que «pharmacy» por la farmacia:
+   * "how much would I save if I stopped going to the
+   * supermarket?" no resolvía el concepto y el sinónimo de
+   * la categoría de la comida servía su promedio entero
+   * ($300 con la comida rápida dentro, por los $240 medidos
+   * del súper), donde su gemela española nombraba el súper.
+   * Entra como candidato del concepto VIVO, y no existe en
+   * libros sin ese concepto: sin él, «supermarket» sigue
+   * siendo el sinónimo de la categoría, como quedó en la
+   * oleada de utilidad del 2026-11-29. */
+  if (c.lang === "en") {
+    for (const l of allLines(c)) {
+      if (l.concept && foldQ(l.concept).trim() === "super") { consider("supermarket", { fn: (x) => x.concept === l.concept, desc: null }); break; }
+    }
+  }
+  /* OLA 709 (examen sellado, cifras de contrafactual, su
+   * vecina de historia): «business» ES el rótulo de la calle
+   * del concepto «Negocio» — el mismo hueco: "how much came
+   * in from the business in September" no resolvía la fuente
+   * y la historia sumaba el mes entero ($2,400 con el salario
+   * y el extra dentro, por los $600 del negocio), donde su
+   * gemela española nombraba la fuente. Entra como candidato
+   * del concepto VIVO, y no existe en libros sin ese
+   * concepto. */
+  if (c.lang === "en") {
+    for (const l of allLines(c)) {
+      if (l.concept && foldQ(l.concept).trim() === "negocio") { consider("business", { fn: (x) => x.concept === l.concept, desc: null }); break; }
     }
   }
   /* OLA 690 (examen sellado, cifras de series): «gym» ES el
@@ -11736,7 +11780,30 @@ function contrafactualAnswer(c: Ctx, folded: string, raw: string): BankResult | 
    * calla: la cuenta pedida no es la que daría. */
   const tailY = folded.split(/\b(?:y en|y el|y la|and on|and at|and the)\b/)[1];
   if (tailY && filterOf(c, tailY)) return null;
-  const filter = filterOf(c, folded);
+  let filter = filterOf(c, folded);
+  /* OLA 709 (examen sellado, cifras de contrafactual): EL
+   * VERBO DEL AHORRO NO ES EL CIUDADANO — «cuánto me AHORRO
+   * al año si dejo de ir al súper?» coronaba al ciudadano
+   * del ahorro (sus líneas son apartados, no gasto) y la
+   * familia declaraba «no tienes gasto anotado en eso»
+   * contra el súper sentado en el libro: la palabra que
+   * nombra el acto de ahorrar tapaba al gasto que la frase
+   * sí nombra. Cuando el filtro ganador no mide gasto
+   * alguno y la frase, sin su rótulo, resuelve otro filtro
+   * que sí lo mide, manda el que mide: esta familia cuenta
+   * gasto, y un ganador sin gasto no puede declarar el
+   * cero contra un gasto nombrado y vivo. Sin segundo
+   * filtro medible, el camino de siempre queda intacto
+   * (el cero nombrado de CF-07 no se toca). */
+  if (filter && monthlyAvgSpend(c, filter).lines === 0) {
+    const meta709 = filterMetaOf(filter);
+    const label709 = meta709?.label ? foldQ(meta709.label).trim() : "";
+    if (label709) {
+      const stripped709 = folded.replace(new RegExp(`(^|[^a-z0-9])${label709.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`, "g"), " ");
+      const second709 = filterOf(c, stripped709);
+      if (second709 && second709 !== filter && monthlyAvgSpend(c, second709).lines > 0) filter = second709;
+    }
+  }
   let monthly: number | null = null;
   let measured = false;
   let lines = 0;
@@ -12343,6 +12410,17 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
    * en la familia, así que sus dos asientos ceden igual. */
   const amountsMeta644 = amountsIn(raw, c.display);
   if (amountsMeta644.length >= 3 && amountsMeta644.filter((a) => a.label).length >= 2) return null;
+  /* OLA 709 (examen sellado, cifras de contrafactual): EL
+   * AHORRO DEL QUE DEJA DE GASTAR NO ES UNA META — «how much
+   * would I save in a year if I stopped going to the
+   * supermarket?» leía su «in a year» como plazo de una meta
+   * sin nombre y pedía el monto de la meta, robándole la
+   * pregunta al contrafactual: aquí no hay cosa que juntar,
+   * hay un gasto que se apaga, y su «save» es lo que se
+   * queda, no lo que se aparta. La firma de dejar (la misma
+   * de la puerta del contrafactual) cede la frase entera;
+   * la meta con su cosa y su plazo no trae firma de dejar. */
+  if (/(si (dejo|dejara|dejase) de (gastar|comprar|pagar|ir|fumar|tomar|beber|jugar)|if i (stop|quit|stopped|cut)\b[^?]{0,34}\b(spending|buying|paying|going|spend|buy|pay)|stop spending|dejar de gastar)/.test(folded)) return null;
   /* REGLA DE 50 DE META (2026-12-03): el cuándo también se
    * pregunta «¿en cuántos meses junto…?» / «in how many months
    * do I save up…?» — la misma boca del ritmo medido con la

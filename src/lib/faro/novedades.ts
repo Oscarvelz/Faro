@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.709", date: "2026-12-08", level: "menor",
+    title: { es: "Dejar el súper se mide contra el súper", en: "Stopping the supermarket is measured against the supermarket" },
+    points: {
+      es: ["«¿Cuánto me ahorro al año si dejo de ir al súper?» ya se mide contra tu súper ($240 al mes, $2,880 al año): la palabra «ahorro» no tapa al gasto que nombras, y en inglés «supermarket» y «business» nombran tus conceptos de siempre."],
+      en: ["'How much would I save in a year if I stopped going to the supermarket?' is now measured against your supermarket spending ($240 a month, $2,880 a year): the word 'save' no longer hides the spending you name, and 'supermarket' and 'business' name your usual concepts."],
+    },
+  },
+  {
     version: "1.3.708", date: "2026-12-08", level: "menor",
     title: { es: "La escala no se traga la moneda, y la tasa se dice entera", en: "The scale no longer swallows the currency, and the rate is stated in full" },
     points: {

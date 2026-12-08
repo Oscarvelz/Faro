@@ -367,14 +367,14 @@
   "esperada": {
    "cifras": {
     "en": [
-     "$96"
+     "$90"
     ],
     "es": [
      "$90"
     ]
    },
    "familia": "historia",
-   "sustancia": "La suma del mes es de historia. Divergencia cercada por idioma: el español suma el concepto ($90.00) y el inglés la categoría entera ($96.00, con el café).",
+   "sustancia": "La suma del mes es de historia. OLA 709: la divergencia por idioma quedó curada en la pasada de contrafactual — «supermarket» nombra al concepto vivo «Súper» también en la suma del mes, y las dos lenguas suman el concepto ($90). Antes el inglés sumaba la categoría entera ($96, con el café).",
    "tipo": "vecina"
   },
   "familia": "extremos",

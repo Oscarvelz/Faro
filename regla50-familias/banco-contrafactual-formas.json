@@ -23,5 +23,66 @@
   "familia": "contrafactual",
   "id": "CFF-02",
   "tipo": "responde"
+ },
+ {
+  "id": "CFF-03",
+  "familia": "contrafactual",
+  "clase": "construccion",
+  "es": "cuánto me ahorro al año si dejo de ir al súper?",
+  "en": "how much would I save in a year if I stopped going to the supermarket?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "contrafactual",
+   "cifras": [
+    "$240",
+    "$2,880"
+   ],
+   "sustancia": "OLA 709 (la forma de S-contrafactual-01): el verbo del ahorro no corona al ciudadano del ahorro (la familia re-pregunta sin su rótulo y manda el filtro que sí mide gasto), «supermarket» nombra al concepto vivo «Súper», y la meta cede la firma de dejar de gastar. El súper medido: $240 al mes, $2,880 al año."
+  }
+ },
+ {
+  "id": "CFF-04",
+  "familia": "contrafactual",
+  "clase": "construccion",
+  "es": "cuánto me entró del negocio en septiembre",
+  "en": "how much came in from the business in September",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "historia",
+   "cifras": [
+    "$600"
+   ],
+   "sustancia": "OLA 709 (la vecina de S-contrafactual-10): «business» es el rótulo de la calle del concepto vivo «Negocio»: la historia sirve solo lo de esa fuente en septiembre ($600), no el mes entero ($2,400)."
+  }
+ },
+ {
+  "id": "CFF-05",
+  "familia": "contrafactual",
+  "clase": "construccion",
+  "es": "¿cuánto tengo que ahorrar al mes para un viaje en diciembre?",
+  "en": "how much do I need to save a month for a trip in December?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "meta",
+   "cifras": [
+    "$600"
+   ],
+   "sustancia": "OLA 709, el control de la cesión: la meta con su cosa y su plazo (sin firma de dejar) sigue siendo de la meta: pide el monto y nombra lo guardado ($600)."
+  }
+ },
+ {
+  "id": "CFF-06",
+  "familia": "contrafactual",
+  "clase": "construccion",
+  "es": "si dejo de gastar en comida, ¿cuánto junto al mes?",
+  "en": "if I stopped spending on groceries, how much would I keep a month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "contrafactual",
+   "cifras": [
+    "$300"
+   ],
+   "sustancia": "OLA 709, el control del alcance: sin concepto nombrado, «comida»/«groceries» sigue leyendo la categoría entera de la comida ($300 medidos al mes, con la comida rápida dentro)."
+  }
  }
 ]
