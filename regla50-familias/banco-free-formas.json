@@ -1,0 +1,110 @@
+[
+ {
+  "clase": "construccion",
+  "en": "and why does it come out like that?",
+  "es": "¿y eso por qué te da así?",
+  "esperada": {
+   "cifras": [
+    "$800",
+    "$49.99"
+   ],
+   "familia": "porque",
+   "sustancia": "OLA 707 (la forma de S-free-07): tras la respuesta de libre, la pregunta anafórica «¿por qué te da así?» entra por la puerta del porqué y despliega las piezas de la resta viva: saldo $800 − apartado $200 − vence en 14 días $49.99 − colchón $0. El total ($550.01) es la cifra de la previa y el despliegue no lo repite: se fijan las piezas que sí dice.",
+   "tipo": "responde"
+  },
+  "familia": "free",
+  "id": "FF-01",
+  "previa": {
+   "en": "how much do I have free?",
+   "es": "¿cuánto tengo libre?"
+  }
+ },
+ {
+  "clase": "construccion",
+  "en": "why does it come out like that?",
+  "es": "¿por qué sale así?",
+  "esperada": {
+   "cifras": [
+    "$49.99"
+   ],
+   "familia": "porque",
+   "sustancia": "OLA 707: la misma puerta sin el demostrativo de cabeza; despliega las piezas de la resta de libre, con el Internet de $49.99 que vence en 14 días.",
+   "tipo": "responde"
+  },
+  "familia": "free",
+  "id": "FF-02",
+  "previa": {
+   "en": "How much do I have free?",
+   "es": "¿Cuánto tengo libre?"
+  }
+ },
+ {
+  "clase": "construccion",
+  "en": "and why does that come out that way?",
+  "es": "¿por qué queda así la cuenta?",
+  "esperada": {
+   "cifras": [
+    "$49.99"
+   ],
+   "familia": "porque",
+   "sustancia": "OLA 707: la rama «queda asi» de la puerta; la previa es otra forma de libre y el despliegue es el de su resta.",
+   "tipo": "responde"
+  },
+  "familia": "free",
+  "id": "FF-03",
+  "previa": {
+   "en": "how much can I use without touching what's set aside?",
+   "es": "¿cuánto puedo usar sin tocar lo apartado?"
+  }
+ },
+ {
+  "clase": "construccion",
+  "en": "and why does it come out like that?",
+  "es": "¿y eso por qué te da así?",
+  "esperada": {
+   "cifras": [
+    "$250"
+   ],
+   "familia": "porque",
+   "sustancia": "OLA 707, el control de la madre: la misma forma tras OTRA respuesta despliega las piezas de ESA respuesta (el gasto de Súper, $250), no las de libre: la puerta sirve el marco vivo, no una familia fija.",
+   "tipo": "responde"
+  },
+  "familia": "free",
+  "id": "FF-04",
+  "previa": {
+   "en": "how much did I spend on groceries this month?",
+   "es": "¿cuánto gasté en súper este mes?"
+  }
+ },
+ {
+  "clase": "construccion",
+  "en": "why does it come out like that?",
+  "es": "¿por qué te da así?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "no figure to explain yet"
+    ],
+    "es": [
+     "Todavía no hay una cifra que explicar"
+    ]
+   },
+   "familia": "porque",
+   "sustancia": "OLA 707, el control sin conversación: la forma entra y el porqué dice en llano que aún no hay cifra que explicar; no despliega nada inventado.",
+   "tipo": "responde"
+  },
+  "familia": "free",
+  "id": "FF-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "why is the dollar so expensive?",
+  "es": "¿por qué está tan caro el dólar?",
+  "esperada": {
+   "sustancia": "OLA 707, la frontera de la 645: el porqué del mundo no despliega ninguna cuenta del libro; calla como fijan los PX del banco de porque.",
+   "tipo": "abstencion"
+  },
+  "familia": "free",
+  "id": "FF-06"
+ }
+]

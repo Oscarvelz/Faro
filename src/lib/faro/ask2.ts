@@ -23649,9 +23649,16 @@ function answerBankQuestionInner(
      * de «¿por qué es…?» casaba DENTRO de «está», y el porqué
      * del precio del mundo («¿por qué está tan caro el
      * dólar?») entraba a desplegar una cuenta que no existe:
-     * el porqué del mundo calla, como fijan los PX del banco. */
+     * el porqué del mundo calla, como fijan los PX del banco.
+     * OLA 707 (examen sellado, cifras de free): la forma anafórica
+     * «¿y eso por qué te da así?» (y su gemela «why does it come
+     * out like that?») no casaba con ninguna rama de la puerta y
+     * el despliegue moría en silencio tras la respuesta de libre,
+     * cuyas piezas sí viven en el marco: la puerta gana la rama
+     * «por que (te da|te sale|da|sale|queda) asi» y la inglesa
+     * «why does (it|that) come out». */
     if (!chargeShape68 && !capProbe && !moneySource && (/^(y )?(por que|porque|why|and why)$/.test(bare)
-      || /(por que (dices|dijiste|dice|sale|es|seria)\b|de donde (sale|salio|viene|sacaste|salen|lo sacas|la sacas)\b|como (calculaste|lo calculaste|hiciste esa cuenta|se calcula|lo sabes|sabes eso)|why (do you say|did you say|is (it|that))|where does (that|the|this) (number|figure|total|amount|\d[\d.,]*)[^?]{0,30}come from|where does that come from|where did that come from|where'?d (that|the|this) (number|figure|total|amount|\d[\d.,]*)[^?]{0,30}come from|where'?s (that|it|this) from|where did you get (that|it)|how do you know( that| it)?|how'?d you (figure|get|calculate|work out)|how did you (get|calculate|calculaste|figure|work out))/.test(rawGate)
+      || /(por que (dices|dijiste|dice|sale|es|seria)\b|por que (te da|te sale|da|sale|queda) asi\b|de donde (sale|salio|viene|sacaste|salen|lo sacas|la sacas)\b|como (calculaste|lo calculaste|hiciste esa cuenta|se calcula|lo sabes|sabes eso)|why (do you say|did you say|is (it|that))|why does (it|that) come out|where does (that|the|this) (number|figure|total|amount|\d[\d.,]*)[^?]{0,30}come from|where does that come from|where did that come from|where'?d (that|the|this) (number|figure|total|amount|\d[\d.,]*)[^?]{0,30}come from|where'?s (that|it|this) from|where did you get (that|it)|how do you know( that| it)?|how'?d you (figure|get|calculate|work out)|how did you (get|calculate|calculaste|figure|work out))/.test(rawGate)
       /* OLA 686 (examen sellado, cifras de porque): la afirmación
        * citada con su «¿por qué?» al final («me pusiste que me
        * quedan 290.01, ¿por qué?», «you said I have 290.01 left,

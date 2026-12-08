@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.707", date: "2026-12-08", level: "menor",
+    title: { es: "El «¿por qué te da así?» también despliega", en: "The 'why does it come out like that?' unfolds too" },
+    points: {
+      es: ["Tras una respuesta, preguntar «¿y eso por qué te da así?» despliega las piezas de esa cuenta, pieza por pieza, como ya hacía el «¿por qué?» directo."],
+      en: ["After an answer, asking 'and why does it come out like that?' now unfolds that figure's pieces, one by one, just like the plain 'why?' already did."],
+    },
+  },
+  {
     version: "1.3.706", date: "2026-12-08", level: "grande",
     title: { es: "Las cantidades enteras, sin ceros", en: "Whole amounts, no trailing zeros" },
     points: {
