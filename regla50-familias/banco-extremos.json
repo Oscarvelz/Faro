@@ -5,7 +5,7 @@
   "es": "¿Cuál ha sido mi gasto más grande?",
   "esperada": {
    "cifras": [
-    "$750.00"
+    "$750"
    ],
    "familia": "extremos",
    "sustancia": "El mayor del historial: el Boleto de avión. El apartado de $900.00 no entra: apartar no es gastar.",
@@ -20,7 +20,7 @@
   "es": "¿Cuál ha sido mi gasto más pequeño?",
   "esperada": {
    "cifras": [
-    "$2.00"
+    "$2"
    ],
    "familia": "extremos",
    "sustancia": "El menor del historial: el Chicle de septiembre.",
@@ -35,7 +35,7 @@
   "es": "¿Cuál fue mi compra más cara?",
   "esperada": {
    "cifras": [
-    "$750.00"
+    "$750"
    ],
    "familia": "extremos",
    "sustancia": "La compra mayor: el Boleto, de la clase purchase.",
@@ -50,7 +50,7 @@
   "es": "¿Cuál ha sido mi ingreso más grande?",
   "esperada": {
    "cifras": [
-    "$1,500.00"
+    "$1,500"
    ],
    "familia": "extremos",
    "sustancia": "El ingreso mayor: el Salario.",
@@ -65,7 +65,7 @@
   "es": "¿Cuál fue mi gasto más chico este mes?",
   "esperada": {
    "cifras": [
-    "$6.00"
+    "$6"
    ],
    "familia": "extremos",
    "sustancia": "El menor del mes: el Café. El «más chico» es la forma hablada del menor.",
@@ -80,7 +80,7 @@
   "es": "¿Cuál fue mi gasto más grande este mes?",
   "esperada": {
    "cifras": [
-    "$750.00"
+    "$750"
    ],
    "familia": "extremos",
    "sustancia": "El mayor del mes: el Boleto.",
@@ -95,7 +95,7 @@
   "es": "¿Cuál fue mi compra más barata?",
   "esperada": {
    "cifras": [
-    "$20.00"
+    "$20"
    ],
    "familia": "extremos",
    "sustancia": "La compra menor: el Libro.",
@@ -110,7 +110,7 @@
   "es": "¿Cuál fue mi ingreso más pequeño?",
   "esperada": {
    "cifras": [
-    "$200.00"
+    "$200"
    ],
    "familia": "extremos",
    "sustancia": "El ingreso menor: el Bono.",
@@ -155,7 +155,7 @@
   "es": "¿Cuál ha sido mi remesa más grande?",
   "esperada": {
    "cifras": [
-    "$170.00"
+    "$170"
    ],
    "familia": "extremos",
    "sustancia": "El envío de remesa mayor: $170.00.",
@@ -170,8 +170,8 @@
   "es": "¿Cuál fue mi gasto más grande y el más pequeño?",
   "esperada": {
    "cifras": [
-    "$750.00",
-    "$2.00"
+    "$750",
+    "$2"
    ],
    "familia": "extremos",
    "sustancia": "Los dos polos pedidos juntos: el Boleto y el Chicle, con su diferencia.",
@@ -186,7 +186,7 @@
   "es": "¿Cuál fue mi compra más cara este mes?",
   "esperada": {
    "cifras": [
-    "$750.00"
+    "$750"
    ],
    "familia": "extremos",
    "sustancia": "La compra mayor del mes: el Boleto.",
@@ -201,7 +201,7 @@
   "es": "¿Cuál es el gasto más fuerte?",
   "esperada": {
    "cifras": [
-    "$750.00"
+    "$750"
    ],
    "familia": "extremos",
    "sustancia": "El «más fuerte» es la forma hablada del mayor: el Boleto.",
@@ -216,7 +216,7 @@
   "es": "¿Cuál fue mi ingreso más alto?",
   "esperada": {
    "cifras": [
-    "$1,500.00"
+    "$1,500"
    ],
    "familia": "extremos",
    "sustancia": "El ingreso más alto: el Salario.",
@@ -231,7 +231,7 @@
   "es": "¿Cuál fue mi gasto más grande el mes pasado?",
   "esperada": {
    "cifras": [
-    "$250.00"
+    "$250"
    ],
    "familia": "extremos",
    "sustancia": "El mayor del mes pasado: el Súper de septiembre. El alcance relativo ya no cae al historial.",
@@ -246,7 +246,7 @@
   "es": "¿Cuál fue mi gasto más grande en el súper?",
   "esperada": {
    "cifras": [
-    "$250.00"
+    "$250"
    ],
    "familia": "extremos",
    "sustancia": "El extremo con filtro nombrado: dentro del súper manda el de septiembre, no el boleto del historial.",
@@ -261,7 +261,7 @@
   "es": "¿Cuál fue mi compra más pequeña este mes?",
   "esperada": {
    "cifras": [
-    "$20.00"
+    "$20"
    ],
    "familia": "extremos",
    "sustancia": "La compra menor del mes: el Libro.",
@@ -276,7 +276,7 @@
   "es": "¿Cuál fue mi ingreso más grande este mes?",
   "esperada": {
    "cifras": [
-    "$1,500.00"
+    "$1,500"
    ],
    "familia": "extremos",
    "sustancia": "El ingreso mayor del mes: el Salario.",
@@ -291,7 +291,7 @@
   "es": "¿Cuál ha sido mi remesa más pequeña?",
   "esperada": {
    "cifras": [
-    "$170.00"
+    "$170"
    ],
    "familia": "extremos",
    "sustancia": "El envío menor: el mismo monto, el de septiembre.",
@@ -321,7 +321,7 @@
   "es": "¿Cuál fue mi gasto más grande en septiembre?",
   "esperada": {
    "cifras": [
-    "$250.00"
+    "$250"
    ],
    "familia": "extremos",
    "sustancia": "El mes nombrado por su nombre manda: en septiembre el mayor es el Súper, con su etiqueta.",
@@ -351,7 +351,7 @@
   "es": "¿Cuánto tengo ahorrado?",
   "esperada": {
    "cifras": [
-    "$900.00"
+    "$900"
    ],
    "familia": "ahorros",
    "sustancia": "El guardado es de ahorros.",
@@ -367,10 +367,10 @@
   "esperada": {
    "cifras": {
     "en": [
-     "$96.00"
+     "$96"
     ],
     "es": [
-     "$90.00"
+     "$90"
     ]
    },
    "familia": "historia",
@@ -401,7 +401,7 @@
   "es": "¿Cuál fue mi última compra?",
   "esperada": {
    "cifras": [
-    "$750.00"
+    "$750"
    ],
    "familia": "recencia",
    "sustancia": "Lo último es de recencia: el Boleto.",

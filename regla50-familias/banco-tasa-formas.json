@@ -1,1 +1,40 @@
-[{"en":"what was my savings rate last year?","es":"¿cuál era mi tasa de ahorro el año pasado?","esperada":{"familia":"tasa","sustancia":"OLA 653: el año relativo no trae cifra y el veto del año nombrado no lo oía: la tasa de hoy se servía como si fuera la de ese año, y en inglés la pista de respaldo contestaba por la tasa. La familia declara la falta con el inicio real del libro.","tipo":"abstencion"},"familia":"tasa","id":"TAF-01","razon":"falta-dato","tipo":"abstencion"},{"en":"what's the average savings rate in Nicaragua?","es":"¿cuál es la tasa de ahorro promedio en Nicaragua?","esperada":{"familia":"tasa","sustancia":"OLA 653: la tasa de un país es del mundo y se servía con la mía; al ceder, el conversor y la identidad esperaban detrás. La familia declara la falta: la que mide es la del libro.","tipo":"abstencion"},"familia":"tasa","id":"TAF-02","razon":"nadie","tipo":"abstencion"},{"en":"what is my savings rate?","es":"¿cuál es mi tasa de ahorro?","esperada":{"familia":"tasa","sustancia":"Control: la tasa propia del mes se sigue sirviendo.","tipo":"responde"},"familia":"tasa","id":"TAF-03","tipo":"responde"}]
+[
+ {
+  "en": "what was my savings rate last year?",
+  "es": "¿cuál era mi tasa de ahorro el año pasado?",
+  "esperada": {
+   "familia": "tasa",
+   "sustancia": "OLA 653: el año relativo no trae cifra y el veto del año nombrado no lo oía: la tasa de hoy se servía como si fuera la de ese año, y en inglés la pista de respaldo contestaba por la tasa. La familia declara la falta con el inicio real del libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "tasa",
+  "id": "TAF-01",
+  "razon": "falta-dato",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "what's the average savings rate in Nicaragua?",
+  "es": "¿cuál es la tasa de ahorro promedio en Nicaragua?",
+  "esperada": {
+   "familia": "tasa",
+   "sustancia": "OLA 653: la tasa de un país es del mundo y se servía con la mía; al ceder, el conversor y la identidad esperaban detrás. La familia declara la falta: la que mide es la del libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "tasa",
+  "id": "TAF-02",
+  "razon": "nadie",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "what is my savings rate?",
+  "es": "¿cuál es mi tasa de ahorro?",
+  "esperada": {
+   "familia": "tasa",
+   "sustancia": "Control: la tasa propia del mes se sigue sirviendo.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TAF-03",
+  "tipo": "responde"
+ }
+]

@@ -80,7 +80,7 @@
   "es": "gaste 100 + 50 en el super",
   "esperada": {
    "cifras": [
-    "$800.00"
+    "$800"
    ],
    "familia": "factibilidad",
    "sustancia": "OLA 658 (control de robo): la expresión con palabra de contenido del libro NO es de la calculadora — «gaste» es verbo del libro y «super» su concepto; «rent» nombra su ciudadano. La tolerancia de envoltura se detiene ante el contenido y la familia del libro sirve su lectura ($800.00 de queda), medida en sonda antes de la cura.",
@@ -95,7 +95,7 @@
   "es": "cuanto es 100 + 50 de la renta",
   "esperada": {
    "cifras": [
-    "$450.00"
+    "$450"
    ],
    "familia": "historia",
    "sustancia": "OLA 658 (control de robo): la expresión con el concepto pegado tras el «de» es pregunta del libro, no aritmética suelta — el núcleo no se cierra (la palabra de contenido va en medio, no en el borde) y historia sirve lo gastado en Renta ($450.00), medido en sonda antes de la cura.",
@@ -241,7 +241,7 @@
   "es": "¿cuánto me queda?",
   "esperada": {
    "cifras": [
-    "$800.00"
+    "$800"
    ],
    "familia": "total",
    "sustancia": "OLA 670 · CONTROL: la queda del libro no la roba la puerta ensanchada de la calculadora.",

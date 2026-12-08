@@ -47,9 +47,9 @@
    "tipo": "responde",
    "familia": "acciones",
    "cifras": [
-    "$80.00",
-    "$50.00",
-    "$30.00"
+    "$80",
+    "$50",
+    "$30"
    ],
    "sustancia": "OLA 696: dos pares monto→persona se proponen como dos remesas nombradas, cada una con su monto y su persona, y el total al final."
   }
@@ -65,9 +65,9 @@
    "tipo": "responde",
    "familia": "acciones",
    "cifras": [
-    "$120.00",
-    "$70.00",
-    "$50.00"
+    "$120",
+    "$70",
+    "$50"
    ],
    "sustancia": "OLA 696: el primer monto es el total y los demás lo desglosan — el veredicto nombra el total, su persona y cada parte con su destino dicho; el gerundio inglés «sending» al inicio también es intención."
   }

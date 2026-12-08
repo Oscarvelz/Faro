@@ -294,7 +294,7 @@
    "tipo": "vecina",
    "familia": "ahorros",
    "cifras": [
-    "$300.00"
+    "$300"
    ],
    "sustancia": "La silencio escrita de la familia: la queda EN ahorros pesa más que la queda a secas — es el stock, $300.00."
   }
@@ -369,7 +369,7 @@
    "tipo": "vecina",
    "familia": "promedio",
    "cifras": [
-    "$53.00"
+    "$53"
    ],
    "sustancia": "El gasto de hoy es la vara del ritmo: $530.01 entre 10 días."
   }
@@ -399,7 +399,7 @@
    "tipo": "vecina",
    "familia": "historia",
    "cifras": [
-    "$450.00"
+    "$450"
    ],
    "sustancia": "La queda PARA un concepto nombrado se lee como ese concepto en el mes: la renta de este mes, $450.00."
   }

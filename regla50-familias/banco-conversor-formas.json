@@ -1,1 +1,45 @@
-[{"en":"what's the dollar going to be at in December","es":"a cuánto va a estar el dólar en diciembre","esperada":{"familia":"conversor","sustancia":"OLA 654: la tasa futura no vive en la Mesa — la forma inglesa servía la tasa de hoy como si fuera la de diciembre, desde la puerta de la tasa a secas. La Mesa convierte con la tasa que tiene.","tipo":"abstencion"},"familia":"conversor","id":"CVF-01","razon":"nadie","tipo":"abstencion"},{"en":"How much is 50 euros in cordobas?","es":"¿Cuánto es 50 euros en córdobas?","esperada":{"cifras":["C$1,990.53"],"familia":"conversor","sustancia":"Control de CV-07: la invitada con tasa en la Mesa convierte como siempre.","tipo":"responde"},"familia":"conversor","id":"CVF-02","tipo":"responde"},{"en":"what's the dollar at?","es":"¿a cuánto está el dólar?","esperada":{"cifras":["36.62"],"familia":"conversor","sustancia":"Control: la tasa a secas de hoy se sigue sirviendo.","tipo":"responde"},"familia":"conversor","id":"CVF-03","tipo":"responde"}]
+[
+ {
+  "en": "what's the dollar going to be at in December",
+  "es": "a cuánto va a estar el dólar en diciembre",
+  "esperada": {
+   "familia": "conversor",
+   "sustancia": "OLA 654: la tasa futura no vive en la Mesa — la forma inglesa servía la tasa de hoy como si fuera la de diciembre, desde la puerta de la tasa a secas. La Mesa convierte con la tasa que tiene.",
+   "tipo": "abstencion"
+  },
+  "familia": "conversor",
+  "id": "CVF-01",
+  "razon": "nadie",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "How much is 50 euros in cordobas?",
+  "es": "¿Cuánto es 50 euros en córdobas?",
+  "esperada": {
+   "cifras": [
+    "C$1,990.53"
+   ],
+   "familia": "conversor",
+   "sustancia": "Control de CV-07: la invitada con tasa en la Mesa convierte como siempre.",
+   "tipo": "responde"
+  },
+  "familia": "conversor",
+  "id": "CVF-02",
+  "tipo": "responde"
+ },
+ {
+  "en": "what's the dollar at?",
+  "es": "¿a cuánto está el dólar?",
+  "esperada": {
+   "cifras": [
+    "36.62"
+   ],
+   "familia": "conversor",
+   "sustancia": "Control: la tasa a secas de hoy se sigue sirviendo.",
+   "tipo": "responde"
+  },
+  "familia": "conversor",
+  "id": "CVF-03",
+  "tipo": "responde"
+ }
+]

@@ -1,1 +1,174 @@
-[{"clase":"construccion","en":"out of 240: 90 for my mom, 60 for Alvin and the rest for me","es":"de 240: 90 pa mi mama, 60 pa Alvin y lo demas pa mi","esperada":{"cifras":["$90.00","$60.00","$90.00"],"familia":"reparto","sustancia":"la lista sin verbo con «pa» y la sobra nombrada: la sobra entra como la parte del dueño, no como «sin repartir»","tipo":"responde"},"familia":"reparto","id":"RT-01"},{"clase":"construccion","en":"out of 260: 100 for mom, 90 for Alvin and what's left for me","es":"de 260: 100 para mama, 90 para Alvin y lo que queda para mi","esperada":{"cifras":["$100.00","$90.00","$70.00"],"familia":"reparto","sustancia":"la sobra en su boca inglesa («what's left for me») es del reparto y no la brecha de una meta del total","tipo":"responde"},"familia":"reparto","id":"RT-02"},{"clase":"construccion","en":"it's 500, I'm giving 200 to my mom and 200 to Carlos","es":"son 500, le doy 200 a mi mama y 200 a Carlos","esperada":{"cifras":["$200.00","$200.00","$100.00"],"familia":"reparto","sustancia":"el dar declarativo sin verbo de partir: las partes nombradas con su total y la sobra dicha sin dueño","tipo":"responde"},"familia":"reparto","id":"RT-03"},{"clase":"construccion","en":"of the 360: 120 to mom and 120 to Carlos","es":"de los 360, 120 a mi mama y 120 a Carlos","esperada":{"cifras":["$120.00","$120.00","$120.00"],"familia":"reparto","sustancia":"la lista tras el total con la preposición corta («a»/«to») nombra sus partes igual","tipo":"responde"},"familia":"reparto","id":"RT-04"},{"clase":"construccion","en":"Split 210: 90 to Carlos, 80 to mom and 60 for me","es":"Reparte 210: 90 a Carlos, 80 a mama y 60 para mi","esperada":{"cifras":["$230.00","$210.00","$20.00"],"familia":"reparto","sustancia":"las partes que se pasan del total se dicen pasadas, con la suma, el total y la pasada, en vez de repartir mal","tipo":"responde"},"familia":"reparto","id":"RT-05"},{"clase":"construccion","en":"split 75 between Alvin and me","es":"parte 75 entre Alvin y yo","esperada":{"cifras":["$37.50"],"familia":"reparto","sustancia":"el «parte» del presente de partir abre el reparto igual que «reparte»","tipo":"responde"},"familia":"reparto","id":"RT-06"},{"clase":"construccion","en":"split 20 between mom, Carlos and me","es":"parte 20 entre mi mama, Carlos y yo","esperada":{"cifras":["$6.67","$6.66"],"familia":"reparto","sustancia":"el reparto igual de tres con el centavo declarado: dos de 6.67 y uno de 6.66","tipo":"responde"},"familia":"reparto","id":"RT-07"},{"clase":"construccion","en":"divide 150 by 6","es":"dividí 150 entre 6","esperada":{"cifras":["25.00"],"familia":"calculadora","sustancia":"sin personas es la calculadora: el divisor inglés viene tras «by»","tipo":"vecina"},"familia":"reparto","id":"RT-08"},{"clase":"construccion","en":"what's my share of the groceries we paid for together?","es":"¿cuánto me toca a mí del súper que pagamos juntos?","esperada":{"cifras":[],"familia":"falta","sustancia":"sin ninguna línea marcada como compartida, la parte se declara falta nombrando la marca; la compañía de grupo también se dice «pagamos juntos»","tipo":"vecina"},"familia":"reparto","id":"RT-09"},{"clase":"construccion","en":"send the 60 to my mom right now","es":"mándale ya los 60 a mi mamá","esperada":{"cifras":["$60.00"],"familia":"acciones","sustancia":"la intención de envío sin reparto: acciones propone la remesa con su puerta; el imperativo español trae su pronombre pegado y la reparación lo vuelve «mandar»","tipo":"vecina"},"familia":"reparto","id":"RT-10"},{"clase":"construccion","en":"out of 100: 50 for Rosa and 50 for me","es":"de 100: 50 pa Rosa y 50 pa mi","esperada":{"cifras":[],"familia":"reparto","sustancia":"las partes nombradas con monto piden gente del libro: Rosa no está en él y partir sobre un nombre adivinado sería inventar una persona","tipo":"abstencion"},"familia":"reparto","id":"RT-11"}]
+[
+ {
+  "clase": "construccion",
+  "en": "out of 240: 90 for my mom, 60 for Alvin and the rest for me",
+  "es": "de 240: 90 pa mi mama, 60 pa Alvin y lo demas pa mi",
+  "esperada": {
+   "cifras": [
+    "$90",
+    "$60",
+    "$90"
+   ],
+   "familia": "reparto",
+   "sustancia": "la lista sin verbo con «pa» y la sobra nombrada: la sobra entra como la parte del dueño, no como «sin repartir»",
+   "tipo": "responde"
+  },
+  "familia": "reparto",
+  "id": "RT-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "out of 260: 100 for mom, 90 for Alvin and what's left for me",
+  "es": "de 260: 100 para mama, 90 para Alvin y lo que queda para mi",
+  "esperada": {
+   "cifras": [
+    "$100",
+    "$90",
+    "$70"
+   ],
+   "familia": "reparto",
+   "sustancia": "la sobra en su boca inglesa («what's left for me») es del reparto y no la brecha de una meta del total",
+   "tipo": "responde"
+  },
+  "familia": "reparto",
+  "id": "RT-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "it's 500, I'm giving 200 to my mom and 200 to Carlos",
+  "es": "son 500, le doy 200 a mi mama y 200 a Carlos",
+  "esperada": {
+   "cifras": [
+    "$200",
+    "$200",
+    "$100"
+   ],
+   "familia": "reparto",
+   "sustancia": "el dar declarativo sin verbo de partir: las partes nombradas con su total y la sobra dicha sin dueño",
+   "tipo": "responde"
+  },
+  "familia": "reparto",
+  "id": "RT-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "of the 360: 120 to mom and 120 to Carlos",
+  "es": "de los 360, 120 a mi mama y 120 a Carlos",
+  "esperada": {
+   "cifras": [
+    "$120",
+    "$120",
+    "$120"
+   ],
+   "familia": "reparto",
+   "sustancia": "la lista tras el total con la preposición corta («a»/«to») nombra sus partes igual",
+   "tipo": "responde"
+  },
+  "familia": "reparto",
+  "id": "RT-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "Split 210: 90 to Carlos, 80 to mom and 60 for me",
+  "es": "Reparte 210: 90 a Carlos, 80 a mama y 60 para mi",
+  "esperada": {
+   "cifras": [
+    "$230",
+    "$210",
+    "$20"
+   ],
+   "familia": "reparto",
+   "sustancia": "las partes que se pasan del total se dicen pasadas, con la suma, el total y la pasada, en vez de repartir mal",
+   "tipo": "responde"
+  },
+  "familia": "reparto",
+  "id": "RT-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "split 75 between Alvin and me",
+  "es": "parte 75 entre Alvin y yo",
+  "esperada": {
+   "cifras": [
+    "$37.50"
+   ],
+   "familia": "reparto",
+   "sustancia": "el «parte» del presente de partir abre el reparto igual que «reparte»",
+   "tipo": "responde"
+  },
+  "familia": "reparto",
+  "id": "RT-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "split 20 between mom, Carlos and me",
+  "es": "parte 20 entre mi mama, Carlos y yo",
+  "esperada": {
+   "cifras": [
+    "$6.67",
+    "$6.66"
+   ],
+   "familia": "reparto",
+   "sustancia": "el reparto igual de tres con el centavo declarado: dos de 6.67 y uno de 6.66",
+   "tipo": "responde"
+  },
+  "familia": "reparto",
+  "id": "RT-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "divide 150 by 6",
+  "es": "dividí 150 entre 6",
+  "esperada": {
+   "cifras": [
+    "25"
+   ],
+   "familia": "calculadora",
+   "sustancia": "sin personas es la calculadora: el divisor inglés viene tras «by»",
+   "tipo": "vecina"
+  },
+  "familia": "reparto",
+  "id": "RT-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "what's my share of the groceries we paid for together?",
+  "es": "¿cuánto me toca a mí del súper que pagamos juntos?",
+  "esperada": {
+   "cifras": [],
+   "familia": "falta",
+   "sustancia": "sin ninguna línea marcada como compartida, la parte se declara falta nombrando la marca; la compañía de grupo también se dice «pagamos juntos»",
+   "tipo": "vecina"
+  },
+  "familia": "reparto",
+  "id": "RT-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "send the 60 to my mom right now",
+  "es": "mándale ya los 60 a mi mamá",
+  "esperada": {
+   "cifras": [
+    "$60"
+   ],
+   "familia": "acciones",
+   "sustancia": "la intención de envío sin reparto: acciones propone la remesa con su puerta; el imperativo español trae su pronombre pegado y la reparación lo vuelve «mandar»",
+   "tipo": "vecina"
+  },
+  "familia": "reparto",
+  "id": "RT-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "out of 100: 50 for Rosa and 50 for me",
+  "es": "de 100: 50 pa Rosa y 50 pa mi",
+  "esperada": {
+   "cifras": [],
+   "familia": "reparto",
+   "sustancia": "las partes nombradas con monto piden gente del libro: Rosa no está en él y partir sobre un nombre adivinado sería inventar una persona",
+   "tipo": "abstencion"
+  },
+  "familia": "reparto",
+  "id": "RT-11"
+ }
+]

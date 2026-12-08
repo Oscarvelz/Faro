@@ -1,0 +1,610 @@
+[
+ {
+  "clase": "construccion",
+  "en": "How many days until my Internet is due?",
+  "es": "¿En cuántos días vence mi Internet?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "6",
+     "28 de octubre"
+    ],
+    "en": [
+     "6",
+     "October 28"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "La distancia a la cuota nombrada contra hoy: el Internet vence el 28, en 6 días.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CA-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "When is my Internet due?",
+  "es": "¿Cuándo vence mi Internet?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "28 de octubre"
+    ],
+    "en": [
+     "October 28"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "La fecha de la misma cuota, con su distancia dicha.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CA-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "When is the Visa due?",
+  "es": "¿Cuándo vence la Visa?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "15 de octubre"
+    ],
+    "en": [
+     "October 15"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "La tarjeta sin pago del ciclo trae su fecha pasada: cayó el 15, hace 7 días — lo vencido se dice vencido.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CA-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days until the bank loan is due?",
+  "es": "¿En cuántos días vence el préstamo del banco?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "14",
+     "5 de noviembre"
+    ],
+    "en": [
+     "14",
+     "November 5"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "El préstamo por su clase: con el pago del 6 anotado, su ocurrencia rueda al 5 de noviembre, en 14 días. El inglés no nombra «Banco»: la clase presta el nombre.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CA-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day of the month does the remittance go out?",
+  "es": "¿Qué día del mes sale la remesa?",
+  "esperada": {
+   "cifras": [
+    "12"
+   ],
+   "familia": "calendario",
+   "sustancia": "El día del mes del movimiento nombrado, leído de sus líneas: la remesa sale el día 12.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CA-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day of the month does the internet fall on?",
+  "es": "¿Qué día del mes cae el internet?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "day 1"
+    ],
+    "es": [
+     "día 1"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "El mismo día-del-mes sobre otro ciudadano: el Internet cae el día 1.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CA-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day is the 28th?",
+  "es": "¿Qué día cae el 28?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Wednesday",
+     "October 28"
+    ],
+    "es": [
+     "miércoles",
+     "28 de octubre"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "El día de la semana del día a secas: el 28 cae miércoles, en 6 días.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CA-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day is the 15th?",
+  "es": "¿Qué día es el 15?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Sunday",
+     "November 15"
+    ],
+    "es": [
+     "domingo",
+     "15 de noviembre"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "El 15 ya pasó: su próxima ocurrencia es el domingo 15 de noviembre.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CA-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days are left until the 15th?",
+  "es": "¿Cuántos días faltan para el día 15?",
+  "esperada": {
+   "cifras": [
+    "24",
+    "15"
+   ],
+   "familia": "calendario",
+   "sustancia": "La distancia al día N del mes, con la misma ocurrencia que viene.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CA-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day will it be in two weeks?",
+  "es": "¿Qué día será en dos semanas?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "5 de noviembre"
+    ],
+    "en": [
+     "November 5"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "La fecha desplazada: en dos semanas será el 5 de noviembre.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CA-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day is today?",
+  "es": "¿Qué día es hoy?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Thursday",
+     "October 22"
+    ],
+    "es": [
+     "jueves",
+     "22 de octubre"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "El ancla misma, dicha entera: hoy es jueves 22 de octubre de 2026.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CA-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days does October have?",
+  "es": "¿Cuántos días tiene octubre?",
+  "esperada": {
+   "cifras": [
+    "31"
+   ],
+   "familia": "calendario",
+   "sustancia": "El largo del mes nombrado: octubre tiene 31 días.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CA-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "When is Carlos's loan due?",
+  "es": "¿Cuándo vence el préstamo de Carlos?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "10 de noviembre"
+    ],
+    "en": [
+     "November 10"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "Lo prestado por mí trae su fecha en la ventana, y el veredicto la dice en su dirección: Carlos me lo devuelve el 10 de noviembre, no «cae» una obligación mía.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CA-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days are left until the end of the month?",
+  "es": "¿Cuántos días faltan para fin de mes?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "9",
+     "31 de octubre"
+    ],
+    "en": [
+     "9",
+     "October 31"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "El fin del mes en curso como ancla: faltan 9 días, el 31 de octubre.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CA-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day is November 30th?",
+  "es": "¿Qué día cae el 30 de noviembre?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Monday",
+     "November 30"
+    ],
+    "es": [
+     "lunes",
+     "30 de noviembre"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "El mes nombrado manda: el 30 de noviembre cae lunes — no el 30 de este mes.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CA-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days are there between today and November 15th?",
+  "es": "¿Cuántos días hay entre hoy y el 15 de noviembre?",
+  "esperada": {
+   "cifras": [
+    "24"
+   ],
+   "familia": "calendario",
+   "sustancia": "La diferencia entre hoy y la fecha nombrada: 24 días.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CA-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "When do I have to pay the internet?",
+  "es": "¿Cuándo me toca pagar el internet?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "28 de octubre"
+    ],
+    "en": [
+     "October 28"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "La misma fecha por la forma del «me toca»: el 28 de octubre.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CA-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days did February 2024 have?",
+  "es": "¿Cuántos días tiene febrero de 2024?",
+  "esperada": {
+   "cifras": [
+    "29"
+   ],
+   "familia": "calendario",
+   "sustancia": "El año nombrado manda en el largo del mes: febrero de 2024 tuvo 29 días.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CA-36"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days until Carlos pays me back?",
+  "es": "¿Cuántos días faltan para que Carlos me pague?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "19",
+     "10 de noviembre"
+    ],
+    "en": [
+     "19",
+     "November 10"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "La distancia a lo prestado, en su dirección: a Carlos le faltan 19 días para devolverme.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CA-37"
+ },
+ {
+  "clase": "construccion",
+  "en": "When was the last time I paid the internet?",
+  "es": "¿Cuándo fue la última vez que pagué el internet?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "1 de octubre"
+    ],
+    "en": [
+     "October 1"
+    ]
+   },
+   "familia": "recencia",
+   "sustancia": "El pasado no es calendario: la última vez es de recencia.",
+   "tipo": "vecina"
+  },
+  "familia": "calendario",
+  "id": "CA-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "When is my next payment?",
+  "es": "¿Cuándo es mi próximo pago?",
+  "esperada": {
+   "cifras": [
+    "Gimnasio"
+   ],
+   "familia": "agenda",
+   "sustancia": "El próximo pago sin nombre es la lista que viene: la agenda la sirve con su vencida primero.",
+   "tipo": "vecina"
+  },
+  "familia": "calendario",
+  "id": "CA-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "How often is the internet charged?",
+  "es": "¿Cada cuánto se cobra el internet?",
+  "esperada": {
+   "cifras": [],
+   "familia": "frecuencia",
+   "sustancia": "La cadencia del cobro es de frecuencia, que declara su única fecha sin inventar un ritmo.",
+   "tipo": "vecina"
+  },
+  "familia": "calendario",
+  "id": "CA-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day of the week do I spend the most?",
+  "es": "¿Qué día de la semana gasto más?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Monday"
+    ],
+    "es": [
+     "lunes"
+    ]
+   },
+   "familia": "frecuencia",
+   "sustancia": "El día fuerte del gasto es una medida de frecuencia, no una fecha del calendario.",
+   "tipo": "vecina"
+  },
+  "familia": "calendario",
+  "id": "CA-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day is my mom's birthday?",
+  "es": "¿Qué día cae el cumpleaños de mi mamá?",
+  "esperada": {
+   "cifras": [],
+   "familia": "meta",
+   "sustancia": "El cumpleaños vive en el registro de la persona: sin nadie guardado como su mamá, la respuesta lo declara y pide el dato.",
+   "tipo": "vecina"
+  },
+  "familia": "calendario",
+  "id": "CA-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "When will I save $500 if I set aside $100 a month?",
+  "es": "¿Cuándo junto $500 si aparto $100 al mes?",
+  "esperada": {
+   "cifras": [
+    "$500"
+   ],
+   "familia": "meta",
+   "sustancia": "La llegada a una meta con ritmo traído es de la meta, no del calendario.",
+   "tipo": "vecina"
+  },
+  "familia": "calendario",
+  "id": "CA-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days until Netflix is due?",
+  "es": "¿En cuántos días vence Netflix?",
+  "esperada": {
+   "cifras": [],
+   "familia": "calendario",
+   "razon": "falta-dato",
+   "sustancia": "Una cuota que el libro no trae no tiene fecha que contar.",
+   "tipo": "abstencion"
+  },
+  "familia": "calendario",
+  "id": "CA-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day does Christmas fall on?",
+  "es": "¿Qué día cae Navidad?",
+  "esperada": {
+   "cifras": [],
+   "familia": "calendario",
+   "razon": "nadie",
+   "sustancia": "Una fiesta sin ancla en el libro ni en la pregunta no se adivina: el motor no trae tabla de fiestas.",
+   "tipo": "abstencion"
+  },
+  "familia": "calendario",
+  "id": "CA-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "In how many days is my birthday?",
+  "es": "¿En cuántos días es mi cumpleaños?",
+  "esperada": {
+   "cifras": [],
+   "familia": "calendario",
+   "razon": "falta-dato",
+   "sustancia": "Sin fecha de nacimiento guardada en este libro, la cuenta no tiene ancla.",
+   "tipo": "abstencion"
+  },
+  "familia": "calendario",
+  "id": "CA-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days are left until the 32nd?",
+  "es": "¿Cuántos días faltan para el día 32?",
+  "esperada": {
+   "cifras": [],
+   "familia": "calendario",
+   "razon": "nadie",
+   "sustancia": "El día 32 no existe: no se contesta con NaN ni con una fecha inventada, y el número no se viste de precio.",
+   "tipo": "abstencion"
+  },
+  "familia": "calendario",
+  "id": "CA-35"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day will it be in three years?",
+  "es": "¿Qué día será en tres años?",
+  "esperada": {
+   "cifras": [],
+   "familia": "calendario",
+   "razon": "nadie",
+   "sustancia": "El desplazamiento oye días, semanas y meses; los años quedan fuera de su vocabulario.",
+   "tipo": "abstencion"
+  },
+  "familia": "calendario",
+  "id": "CA-38"
+ },
+ {
+  "clase": "construccion",
+  "en": "When is it due?",
+  "es": "¿Cuándo vence?",
+  "esperada": {
+   "cifras": [],
+   "familia": "calendario",
+   "razon": "falta-dato",
+   "sustancia": "Sin nombre ni clase no hay cuota que fechar.",
+   "tipo": "abstencion"
+  },
+  "familia": "calendario",
+  "id": "CA-39"
+ },
+ {
+  "clase": "construccion",
+  "en": "In how many days is Easter?",
+  "es": "¿En cuántos días es Semana Santa?",
+  "esperada": {
+   "cifras": [],
+   "familia": "calendario",
+   "razon": "nadie",
+   "sustancia": "Una fiesta móvil sin tabla en el motor: no se adivina.",
+   "tipo": "abstencion"
+  },
+  "familia": "calendario",
+  "id": "CA-40"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day does the payment fall on?",
+  "es": "¿Qué día cae el pago?",
+  "esperada": {
+   "cifras": [],
+   "familia": "calendario",
+   "razon": "falta-dato",
+   "sustancia": "«El pago» a secas no nombra ninguna cuota del libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "calendario",
+  "id": "CA-41"
+ },
+ {
+  "clase": "construccion",
+  "en": "When is the next holiday?",
+  "es": "¿Cuándo cae el próximo feriado?",
+  "esperada": {
+   "cifras": [],
+   "familia": "calendario",
+   "razon": "nadie",
+   "sustancia": "Los feriados no viven en el libro ni en una tabla del motor.",
+   "tipo": "abstencion"
+  },
+  "familia": "calendario",
+  "id": "CA-42"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day is the solstice?",
+  "es": "¿Qué día es el solsticio?",
+  "esperada": {
+   "cifras": [],
+   "familia": "calendario",
+   "razon": "nadie",
+   "sustancia": "Un evento astronómico no es una fecha del libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "calendario",
+  "id": "CA-43"
+ }
+]

@@ -48,8 +48,8 @@
    "tipo": "responde",
    "familia": "remesas",
    "cifras": [
-    "$450.00",
-    "$300.00"
+    "$450",
+    "$300"
    ],
    "sustancia": "OLA 697: quién + cada cuánto pide la lista entera de destinatarios — cada persona con su total, su cuenta de envíos y su ritmo; la remesa mayor sola no basta."
   }
@@ -66,7 +66,7 @@
    "familia": "recencia",
    "cifras": [
     "2026-10-18",
-    "$200.00"
+    "$200"
    ],
    "sustancia": "OLA 697 (vecina de remesas): la última remesa dice su fecha en las dos formas, palabras e ISO entre paréntesis, para cotejarla contra el comprobante."
   }

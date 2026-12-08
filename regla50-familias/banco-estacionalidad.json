@@ -5,7 +5,7 @@
   "es": "¿En qué mes gasto más?",
   "esperada": {
    "cifras": [
-    "$600.00",
+    "$600",
     "$337.50",
     "$262.50"
    ],
@@ -23,7 +23,7 @@
   "es": "¿En qué mes gasto más en el súper?",
   "esperada": {
    "cifras": [
-    "$500.00",
+    "$500",
     "$312.50"
    ],
    "familia": "estacionalidad",
@@ -39,7 +39,7 @@
   "es": "¿Qué mes es el que más gasto?",
   "esperada": {
    "cifras": [
-    "$600.00"
+    "$600"
    ],
    "familia": "estacionalidad",
    "sustancia": "la forma de la calle, sin el «en», llega a la misma forma del año",
@@ -54,7 +54,7 @@
   "es": "¿En qué mes se me va más dinero?",
   "esperada": {
    "cifras": [
-    "$600.00"
+    "$600"
    ],
    "familia": "estacionalidad",
    "sustancia": "el dinero que «se va» es el gasto: septiembre manda en los dos idiomas",
@@ -69,7 +69,7 @@
   "es": "¿En qué mes gasto menos?",
   "esperada": {
    "cifras": [
-    "$200.00",
+    "$200",
     "$137.50"
    ],
    "familia": "estacionalidad",
@@ -85,7 +85,7 @@
   "es": "¿En qué mes se me va menos dinero?",
   "esperada": {
    "cifras": [
-    "$200.00"
+    "$200"
    ],
    "familia": "estacionalidad",
    "sustancia": "el menor con la forma del «se me va»: julio, $200.00",
@@ -113,7 +113,7 @@
   "es": "¿Cuál es mi mes más caro?",
   "esperada": {
    "cifras": [
-    "$600.00"
+    "$600"
    ],
    "familia": "estacionalidad",
    "sustancia": "el mes «más caro» es el mes más fuerte: septiembre, $600.00",
@@ -128,7 +128,7 @@
   "es": "¿En qué mes gasto más en gasolina?",
   "esperada": {
    "cifras": [
-    "$100.00"
+    "$100"
    ],
    "familia": "estacionalidad",
    "sustancia": "la gasolina solo existe en septiembre: su mes fuerte es septiembre con $100.00 y corre en su propia media",
@@ -143,7 +143,7 @@
   "es": "¿Cuál es mi temporada de más gasto?",
   "esperada": {
    "cifras": [
-    "$600.00"
+    "$600"
    ],
    "familia": "estacionalidad",
    "sustancia": "la temporada de más gasto se lee en los meses anotados: septiembre manda",
@@ -158,7 +158,7 @@
   "es": "¿Qué mes gasto más en el súper?",
   "esperada": {
    "cifras": [
-    "$500.00"
+    "$500"
    ],
    "familia": "estacionalidad",
    "sustancia": "el filtro con la otra forma de la pregunta: septiembre, $500.00 en el súper",
@@ -186,7 +186,7 @@
   "es": "¿En qué mes gasto más en comida?",
   "esperada": {
    "cifras": [
-    "$500.00"
+    "$500"
    ],
    "familia": "estacionalidad",
    "sustancia": "la comida es la categoría del súper en este libro: su mes fuerte es septiembre con $500.00",
@@ -231,7 +231,7 @@
   "es": "¿Cuánto gasté en septiembre?",
   "esperada": {
    "cifras": [
-    "$600.00"
+    "$600"
    ],
    "familia": "historia",
    "sustancia": "la suma de un mes nombrado es de historia: $600.00",
@@ -246,8 +246,8 @@
   "es": "¿Gasté más en agosto o en septiembre?",
   "esperada": {
    "cifras": [
-    "$300.00",
-    "$600.00"
+    "$300",
+    "$600"
    ],
    "familia": "comparar",
    "sustancia": "dos meses cara a cara son de comparar: agosto $300.00 contra septiembre $600.00",
@@ -262,7 +262,7 @@
   "es": "¿Cuánto gasté en el súper en septiembre?",
   "esperada": {
    "cifras": [
-    "$500.00"
+    "$500"
    ],
    "familia": "historia",
    "sustancia": "la suma con filtro en un mes nombrado es de historia: $500.00",
@@ -277,7 +277,7 @@
   "es": "¿Cuál fue mi gasto más grande?",
   "esperada": {
    "cifras": [
-    "$500.00"
+    "$500"
    ],
    "familia": "extremos",
    "sustancia": "la línea más grande es de extremos: el súper de septiembre, $500.00",

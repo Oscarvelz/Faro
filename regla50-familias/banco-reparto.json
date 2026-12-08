@@ -5,10 +5,10 @@
   "es": "Reparte los 120 dólares: 40 para mamá, 30 para Carlos y 50 para mí",
   "esperada": {
    "cifras": [
-    "$120.00",
-    "$40.00",
-    "$30.00",
-    "$50.00"
+    "$120",
+    "$40",
+    "$30",
+    "$50"
    ],
    "familia": "reparto",
    "puerta": "remesas.personas",
@@ -24,7 +24,7 @@
   "es": "40 para mamá, 30 para Carlos y 50 para mí, ¿cuánto es el total?",
   "esperada": {
    "cifras": [
-    "$120.00"
+    "$120"
    ],
    "familia": "reparto",
    "sustancia": "los repartos nombrados sin total traído se suman y se nombran: el total es $120.00",
@@ -39,9 +39,9 @@
   "es": "Reparte los 100 dólares: 40 para mamá, 30 para Carlos y 50 para mí",
   "esperada": {
    "cifras": [
-    "$120.00",
-    "$100.00",
-    "$20.00"
+    "$120",
+    "$100",
+    "$20"
    ],
    "familia": "reparto",
    "sustancia": "la contradicción se dice, no se reparte mal en silencio: las partes suman $120.00 contra un total de $100.00, pasadas por $20.00",
@@ -56,8 +56,8 @@
   "es": "Reparte de los 150 dólares: 40 para mamá y 30 para Carlos",
   "esperada": {
    "cifras": [
-    "$150.00",
-    "$80.00"
+    "$150",
+    "$80"
    ],
    "familia": "reparto",
    "sustancia": "la sobra se nombra: de los $150.00 quedan $80.00 sin repartir",
@@ -72,8 +72,8 @@
   "es": "La cuenta fue de 90 dólares, reparte entre mamá, Carlos y yo",
   "esperada": {
    "cifras": [
-    "$90.00",
-    "$30.00"
+    "$90",
+    "$30"
    ],
    "familia": "reparto",
    "puerta": "remesas.personas",
@@ -105,10 +105,10 @@
   "es": "Mamá dio 40, Carlos puso 30 y yo 50, ¿cuánto es el total?",
   "esperada": {
    "cifras": [
-    "$120.00",
-    "$40.00",
-    "$30.00",
-    "$50.00"
+    "$120",
+    "$40",
+    "$30",
+    "$50"
    ],
    "familia": "reparto",
    "sustancia": "los aportes con nombre se suman como reparto: el verbo de la calle es el singular («dio», «puso», «gave») y la suma lleva los nombres",
@@ -123,7 +123,7 @@
   "es": "Mamá, Carlos y yo: 40, 30 y 50, ¿cuánto es el total?",
   "esperada": {
    "cifras": [
-    "$120.00"
+    "$120"
    ],
    "familia": "reparto",
    "sustancia": "la forma de dos puntos — nombres a un lado, cifras al otro — suma los aportes con sus nombres",
@@ -138,7 +138,7 @@
   "es": "Reparte 90 dólares entre Pedro, Juan y yo",
   "esperada": {
    "cifras": [
-    "$30.00"
+    "$30"
    ],
    "familia": "reparto",
    "sustancia": "el reparto igual toma los nombres como la pregunta los trae — nadie nace en el libro por esto — y la nota lo dice",
@@ -153,9 +153,9 @@
   "es": "Reparte los 60 dólares: 20 para mamá y 40 para mí",
   "esperada": {
    "cifras": [
-    "$60.00",
-    "$20.00",
-    "$40.00"
+    "$60",
+    "$20",
+    "$40"
    ],
    "familia": "reparto",
    "sustancia": "el reparto nombrado de dos partes contra su total exacto",
@@ -170,7 +170,7 @@
   "es": "La cuenta fue de 50 dólares, reparte entre Carlos y yo",
   "esperada": {
    "cifras": [
-    "$25.00"
+    "$25"
    ],
    "familia": "reparto",
    "sustancia": "el reparto igual entre dos: $25.00 por cabeza",
@@ -185,7 +185,7 @@
   "es": "Reparte 100 dólares entre mamá, Carlos, Alvin y yo",
   "esperada": {
    "cifras": [
-    "$25.00"
+    "$25"
    ],
    "familia": "reparto",
    "sustancia": "el reparto igual entre cuatro personas del libro: $25.00 por cabeza",
@@ -200,7 +200,7 @@
   "es": "Mamá puso 40, Carlos dio 30 y yo 50, ¿cuánto es el total?",
   "esperada": {
    "cifras": [
-    "$120.00"
+    "$120"
    ],
    "familia": "reparto",
    "sustancia": "los aportes con el verbo en la forma de la calle: la suma lleva los nombres y el total (la forma con «¿cuánto se juntó?» calló en español — la compuesta la partió y su mitad de pregunta no alcanzó la lista: su caída queda en el acta)",
@@ -230,7 +230,7 @@
   "es": "¿Cuánto me deben?",
   "esperada": {
    "cifras": [
-    "$250.00"
+    "$250"
    ],
    "familia": "deudas",
    "sustancia": "lo que me deben es de deudas: $250.00 entre dos personas",
@@ -271,7 +271,7 @@
   "es": "¿Cuánto me queda?",
   "esperada": {
    "cifras": [
-    "$1,500.00"
+    "$1,500"
    ],
    "familia": "total",
    "sustancia": "la queda del mes es de total: $1,500.00",
@@ -299,7 +299,7 @@
   "es": "¿Cuánto entró este mes?",
   "esperada": {
    "cifras": [
-    "$1,500.00"
+    "$1,500"
    ],
    "familia": "historia",
    "sustancia": "lo que entró en el mes es una suma de historia: $1,500.00",

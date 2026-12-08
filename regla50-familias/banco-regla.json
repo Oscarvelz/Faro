@@ -5,9 +5,9 @@
   "es": "¿Estoy dentro de la regla 50 30 20?",
   "esperada": {
    "cifras": [
-    "$700.00",
-    "$200.00",
-    "$200.00"
+    "$700",
+    "$200",
+    "$200"
    ],
    "familia": "regla",
    "puerta": "estudio.regla",
@@ -23,8 +23,8 @@
   "es": "¿Cómo voy con la regla?",
   "esperada": {
    "cifras": [
-    "$700.00",
-    "$200.00"
+    "$700",
+    "$200"
    ],
    "familia": "regla",
    "sustancia": "la medición del mes en curso con sus juicios por cubo",
@@ -39,8 +39,8 @@
   "es": "¿Cómo fue mi regla el mes pasado?",
   "esperada": {
    "cifras": [
-    "$750.00",
-    "$300.00"
+    "$750",
+    "$300"
    ],
    "familia": "regla",
    "sustancia": "el mes pasado se MIDE con su etiqueta: necesidades $750.00 (el 50%), gustos $0.00, apartado $300.00 (el 20%) — no se sirve el mes en curso disfrazado",
@@ -55,8 +55,8 @@
   "es": "¿Cómo fue mi regla en septiembre?",
   "esperada": {
    "cifras": [
-    "$750.00",
-    "$300.00"
+    "$750",
+    "$300"
    ],
    "familia": "regla",
    "sustancia": "el mes nombrado se mide igual que el pasado: es el mismo septiembre",
@@ -71,7 +71,7 @@
   "es": "¿Cuánto debería gastar en necesidades?",
   "esperada": {
    "cifras": [
-    "$700.00"
+    "$700"
    ],
    "familia": "regla",
    "sustancia": "la pregunta canónica del debería se contesta con la medición entera de los cubos",
@@ -86,7 +86,7 @@
   "es": "¿Cuánto gasto en necesidades?",
   "esperada": {
    "cifras": [
-    "$700.00"
+    "$700"
    ],
    "familia": "regla",
    "sustancia": "el cubo de necesidades abre la medición: $700.00",
@@ -101,8 +101,8 @@
   "es": "¿Estoy dentro de la regla 50-30-20?",
   "esperada": {
    "cifras": [
-    "$700.00",
-    "$200.00"
+    "$700",
+    "$200"
    ],
    "familia": "regla",
    "sustancia": "la grafía con guiones del numeral entra a la misma medición",
@@ -117,7 +117,7 @@
   "es": "¿Mi apartado está dentro de la regla?",
   "esperada": {
    "cifras": [
-    "$200.00"
+    "$200"
    ],
    "familia": "regla",
    "sustancia": "el cubo del apartado se lee en la medición entera: $200.00, el 13% contra el 20%",
@@ -132,7 +132,7 @@
   "es": "¿Qué porcentaje de mi ingreso va a necesidades?",
   "esperada": {
    "cifras": [
-    "$700.00"
+    "$700"
    ],
    "familia": "regla",
    "sustancia": "el porcentaje pedido vive en la medición: necesidades $700.00, el 47%",
@@ -147,8 +147,8 @@
   "es": "¿Estoy cumpliendo la regla?",
   "esperada": {
    "cifras": [
-    "$700.00",
-    "$200.00"
+    "$700",
+    "$200"
    ],
    "familia": "regla",
    "sustancia": "cumplir la regla se juzga con los tres cubos medidos, no con un sí suelto",
@@ -163,8 +163,8 @@
   "es": "¿Cómo va mi regla este mes?",
   "esperada": {
    "cifras": [
-    "$700.00",
-    "$200.00"
+    "$700",
+    "$200"
    ],
    "familia": "regla",
    "sustancia": "el mes en curso nombrado se mide como el mes en curso",
@@ -179,9 +179,9 @@
   "es": "¿Estoy dentro de la regla?",
   "esperada": {
    "cifras": [
-    "$700.00",
-    "$200.00",
-    "$200.00"
+    "$700",
+    "$200",
+    "$200"
    ],
    "familia": "regla",
    "sustancia": "la forma sin numeral también es la medición de los tres cubos",
@@ -196,7 +196,7 @@
   "es": "¿Cuánto debería ahorrar según la regla?",
   "esperada": {
    "cifras": [
-    "$500.00"
+    "$500"
    ],
    "familia": "ahorros",
    "sustancia": "el debería de ahorrar lo mide ahorros con su vara del colchón: $500.00 guardados contra su meta",
@@ -224,7 +224,7 @@
   "es": "¿Cuál es mi porcentaje de ahorro?",
   "esperada": {
    "cifras": [
-    "$200.00"
+    "$200"
    ],
    "familia": "tasa",
    "sustancia": "el porcentaje de ahorro es una tasa: el 13.3% de este mes",
@@ -239,8 +239,8 @@
   "es": "¿Cómo va mi mes?",
   "esperada": {
    "cifras": [
-    "$900.00",
-    "$750.00"
+    "$900",
+    "$750"
    ],
    "familia": "sintesis",
    "sustancia": "el ritmo comparado es de síntesis",
@@ -255,7 +255,7 @@
   "es": "¿Cuánto me queda?",
   "esperada": {
    "cifras": [
-    "$400.00"
+    "$400"
    ],
    "familia": "total",
    "sustancia": "lo que queda del mes es de total: $400.00",
@@ -270,7 +270,7 @@
   "es": "¿Cuánto gasté en septiembre?",
   "esperada": {
    "cifras": [
-    "$750.00"
+    "$750"
    ],
    "familia": "historia",
    "sustancia": "la suma de un mes es de historia: $750.00",
@@ -285,7 +285,7 @@
   "es": "¿Cuánto es el 30% de 1500?",
   "esperada": {
    "cifras": [
-    "$450.00"
+    "$450"
    ],
    "familia": "calculadora",
    "sustancia": "el porcentaje de un número traído, sin cubos, es una cuenta de calculadora: $450.00 (el porcentaje de un dato del libro sería de hipotético, y esa forma calló en los dos idiomas: su deuda queda en el acta)",
@@ -481,10 +481,17 @@
   "en": "What day is today?",
   "es": "¿Qué día es hoy?",
   "esperada": {
-   "familia": "regla",
-   "razon": "nadie",
-   "sustancia": "la fecha del calendario no la mide la regla del dinero (la definición de «presupuesto» la contestó la familia presupuesto con su estado: su superficie, nombrada en el acta)",
-   "tipo": "abstencion"
+   "tipo": "vecina",
+   "familia": "calendario",
+   "cifras": {
+    "es": [
+     "jueves, 22 de octubre de 2026"
+    ],
+    "en": [
+     "Thursday, October 22, 2026"
+    ]
+   },
+   "sustancia": "ENMIENDA DE CALENDARIO (2026-12-03): la abstención guardaba que la REGLA no la contesta — y sigue sin contestarla; desde esta pasada el hoy a secas lo sirve calendario, que es su familia, y la entrada queda como vecina con su fecha."
   },
   "familia": "regla",
   "id": "RG-34"

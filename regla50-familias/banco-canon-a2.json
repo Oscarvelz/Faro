@@ -87,8 +87,8 @@
    "tipo": "responde",
    "familia": "acciones",
    "cifras": [
-    "$2,500.00",
-    "$2,250.00"
+    "$2,500",
+    "$2,250"
    ],
    "sustancia": "El colchón está cubierto ($2,500.00 contra la meta de $2,250.00): sacar no recibe una cifra inventada — la respuesta pregunta el para qué."
   }
@@ -103,8 +103,8 @@
    "tipo": "responde",
    "familia": "acciones",
    "cifras": [
-    "$2,500.00",
-    "$2,250.00"
+    "$2,500",
+    "$2,250"
    ],
    "sustancia": "El colchón está cubierto ($2,500.00 contra la meta de $2,250.00): sacar no recibe una cifra inventada — la respuesta pregunta el para qué."
   }
@@ -119,8 +119,8 @@
    "tipo": "responde",
    "familia": "acciones",
    "cifras": [
-    "$2,500.00",
-    "$2,250.00"
+    "$2,500",
+    "$2,250"
    ],
    "sustancia": "El colchón está cubierto ($2,500.00 contra la meta de $2,250.00): sacar no recibe una cifra inventada — la respuesta pregunta el para qué."
   }
@@ -135,7 +135,7 @@
    "tipo": "vecina",
    "familia": "ahorros",
    "cifras": [
-    "$2,500.00"
+    "$2,500"
    ],
    "sustancia": "El stock se sigue sirviendo: la falta es solo de la recomendación."
   }
@@ -150,7 +150,7 @@
    "tipo": "vecina",
    "familia": "ahorros",
    "cifras": [
-    "$2,500.00"
+    "$2,500"
    ],
    "sustancia": "El flujo de entrada se mide sin ingreso: metió $2,500.00 este mes."
   }
@@ -178,7 +178,7 @@
    "tipo": "vecina",
    "familia": "historia",
    "cifras": [
-    "$0.00"
+    "$0"
    ],
    "sustancia": "Sin ingresos, historia declara el cero del mes: la falta de la recomendación no contamina a las demás."
   }
@@ -256,10 +256,10 @@
    "familia": "ahorros",
    "cifras": {
     "es": [
-     "$2,250.00"
+     "$2,250"
     ],
     "en": [
-     "$2,500.00"
+     "$2,500"
     ]
    },
    "sustancia": "La meta del colchón se sirve de su rama en español ($2,250.00, de los meses de Ajustes); en inglés la misma rama lee la declaración de piso y, al no traerla este libro, declara que no hay meta contra la cual medir y da el colchón de hoy ($2,500.00). La asimetría queda asentada en el acta como frontera."
@@ -353,8 +353,8 @@
    "tipo": "responde",
    "familia": "acciones",
    "cifras": [
-    "$2,500.00",
-    "$2,250.00"
+    "$2,500",
+    "$2,250"
    ],
    "sustancia": "El colchón está cubierto ($2,500.00 contra la meta de $2,250.00): sacar no recibe una cifra inventada — la respuesta pregunta el para qué."
   }
@@ -369,7 +369,7 @@
    "tipo": "vecina",
    "familia": "historia",
    "cifras": [
-    "$750.00"
+    "$750"
    ],
    "sustancia": "El gasto del mes se sirve sin ingreso: historia no depende de la recomendación."
   }
@@ -440,7 +440,7 @@
    "tipo": "vecina",
    "familia": "calculadora",
    "cifras": [
-    "$50.00"
+    "$50"
    ],
    "sustancia": "La calculadora no depende del ingreso del libro."
   }
@@ -455,7 +455,7 @@
    "tipo": "vecina",
    "familia": "ahorros",
    "cifras": [
-    "$2,500.00"
+    "$2,500"
    ],
    "sustancia": "Lo apartado acumulado es el stock: se sirve."
   }

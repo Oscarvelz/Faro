@@ -231,10 +231,10 @@
    "sustancia": "Saludo con pregunta de suma: $700.00 con el saludo devuelto.",
    "cifras": {
     "es": [
-     "$700.00"
+     "$700"
     ],
     "en": [
-     "$700.00"
+     "$700"
     ]
    }
   }

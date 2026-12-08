@@ -1,1 +1,152 @@
-[{"en": "What did I pay the rent with?", "es": "¿Por qué medio pagué la renta?", "esperada": {"familia": "falta", "sustancia": "OLA 645: la pregunta por el medio pide un dato que ninguna línea anota; la familia lo nombra como falta con su puerta, en vez de confirmar el pago.", "tipo": "responde"}, "familia": "ya-pague", "id": "YPF-01", "tipo": "vecina"}, {"en": "did I pay?", "es": "¿ya pagué?", "esperada": {"familia": "falta", "sustancia": "OLA 645: la pregunta sin objeto no tiene pago que buscar; la respuesta pide el objeto como falta, nombrando ejemplos del libro.", "tipo": "responde"}, "familia": "ya-pague", "id": "YPF-02", "tipo": "vecina"}, {"en": "did I pay this month?", "es": "¿ya se pagó este mes?", "esperada": {"familia": "falta", "sustancia": "OLA 645: el marco de tiempo no es un objeto — sin nombre, la misma falta que pide el objeto.", "tipo": "responde"}, "familia": "ya-pague", "id": "YPF-03", "tipo": "vecina"}, {"en": "did I pay the cable yet?", "es": "¿ya pagué el cable?", "esperada": {"familia": "ya-pague", "sustancia": "Control de la doctrina madre (YP-06/07/17/19/20): con objeto nombrado que el libro no trae, el hueco se dice con el veredicto de la familia — no se rellena ni se calla.", "tipo": "responde"}, "familia": "ya-pague", "id": "YPF-04", "tipo": "responde"}, {"en": "did I pay the electric bill?", "es": "¿ya pagué la luz?", "esperada": {"cifras": ["$45.00"], "familia": "ya-pague", "sustancia": "Control: el objeto que sí está pagado se confirma con su línea, como siempre.", "tipo": "responde"}, "familia": "ya-pague", "id": "YPF-05", "tipo": "responde"}, {"id": "YPF-06", "familia": "ya-pague", "tipo": "responde", "es": "ya pagué el internet, ¿verdad?", "en": "I already paid the internet, right?", "esperada": {"tipo": "responde", "familia": "ya-pague", "cifras": ["$49.99"], "sustancia": "OLA 661: la afirmación inglesa con su coletilla («right?») se juzga como su gemela española: la premisa es falsa y se corrige con la cuota viva y su fecha en palabras."}}, {"id": "YPF-07", "familia": "ya-pague", "tipo": "responde", "es": "ya pagué la renta, ¿verdad?", "en": "I paid the rent, right?", "esperada": {"tipo": "responde", "familia": "ya-pague", "cifras": ["$600.00"], "sustancia": "OLA 661: la afirmación verdadera se confirma con su línea — la misma puerta juzga la premisa en los dos sentidos."}}, {"id": "YPF-08", "familia": "ya-pague", "tipo": "responde", "es": "el internet ya está pagado, ¿verdad?", "en": "the internet is paid, right?", "esperada": {"tipo": "responde", "familia": "ya-pague", "cifras": ["$49.99"], "sustancia": "OLA 661: la afirmación pasiva con coletilla también es una premisa de estado y se juzga igual."}}, {"id": "YPF-09", "familia": "ya-pague", "tipo": "responde", "es": "ya pagué el internet", "en": "I already paid the internet", "esperada": {"tipo": "responde", "familia": "ya-pague", "cifras": ["$49.99"], "sustancia": "OLA 661: la afirmación desnuda al abrir la frase entra por la misma boca — paridad con el «ya pagué» español sin «¿verdad?»."}}, {"id": "YPF-10", "familia": "ya-pague", "tipo": "vecina", "es": "¿cuándo fue la última vez que pagué el agua?", "en": "when was the last time I paid the water?", "esperada": {"tipo": "responde", "familia": "recencia", "cifras": ["$30.00"], "sustancia": "Control OLA 661: el marco de la última vez sigue siendo de recencia — la boca de la afirmación no lo roba aunque traiga «I paid» dentro."}}, {"id": "YPF-11", "familia": "ya-pague", "tipo": "vecina", "es": "¿qué día cae la tarjeta?", "en": "when's my card due?", "esperada": {"tipo": "responde", "familia": "calendario", "sustancia": "OLA 661: la contracción «when's» entra por la puerta de la fecha de la cuota, igual que su forma sin contraer; la fecha se sirve en palabras."}}]
+[
+ {
+  "en": "What did I pay the rent with?",
+  "es": "¿Por qué medio pagué la renta?",
+  "esperada": {
+   "familia": "falta",
+   "sustancia": "OLA 645: la pregunta por el medio pide un dato que ninguna línea anota; la familia lo nombra como falta con su puerta, en vez de confirmar el pago.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YPF-01",
+  "tipo": "vecina"
+ },
+ {
+  "en": "did I pay?",
+  "es": "¿ya pagué?",
+  "esperada": {
+   "familia": "falta",
+   "sustancia": "OLA 645: la pregunta sin objeto no tiene pago que buscar; la respuesta pide el objeto como falta, nombrando ejemplos del libro.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YPF-02",
+  "tipo": "vecina"
+ },
+ {
+  "en": "did I pay this month?",
+  "es": "¿ya se pagó este mes?",
+  "esperada": {
+   "familia": "falta",
+   "sustancia": "OLA 645: el marco de tiempo no es un objeto — sin nombre, la misma falta que pide el objeto.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YPF-03",
+  "tipo": "vecina"
+ },
+ {
+  "en": "did I pay the cable yet?",
+  "es": "¿ya pagué el cable?",
+  "esperada": {
+   "familia": "ya-pague",
+   "sustancia": "Control de la doctrina madre (YP-06/07/17/19/20): con objeto nombrado que el libro no trae, el hueco se dice con el veredicto de la familia — no se rellena ni se calla.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YPF-04",
+  "tipo": "responde"
+ },
+ {
+  "en": "did I pay the electric bill?",
+  "es": "¿ya pagué la luz?",
+  "esperada": {
+   "cifras": [
+    "$45"
+   ],
+   "familia": "ya-pague",
+   "sustancia": "Control: el objeto que sí está pagado se confirma con su línea, como siempre.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YPF-05",
+  "tipo": "responde"
+ },
+ {
+  "id": "YPF-06",
+  "familia": "ya-pague",
+  "tipo": "responde",
+  "es": "ya pagué el internet, ¿verdad?",
+  "en": "I already paid the internet, right?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ya-pague",
+   "cifras": [
+    "$49.99"
+   ],
+   "sustancia": "OLA 661: la afirmación inglesa con su coletilla («right?») se juzga como su gemela española: la premisa es falsa y se corrige con la cuota viva y su fecha en palabras."
+  }
+ },
+ {
+  "id": "YPF-07",
+  "familia": "ya-pague",
+  "tipo": "responde",
+  "es": "ya pagué la renta, ¿verdad?",
+  "en": "I paid the rent, right?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ya-pague",
+   "cifras": [
+    "$600"
+   ],
+   "sustancia": "OLA 661: la afirmación verdadera se confirma con su línea — la misma puerta juzga la premisa en los dos sentidos."
+  }
+ },
+ {
+  "id": "YPF-08",
+  "familia": "ya-pague",
+  "tipo": "responde",
+  "es": "el internet ya está pagado, ¿verdad?",
+  "en": "the internet is paid, right?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ya-pague",
+   "cifras": [
+    "$49.99"
+   ],
+   "sustancia": "OLA 661: la afirmación pasiva con coletilla también es una premisa de estado y se juzga igual."
+  }
+ },
+ {
+  "id": "YPF-09",
+  "familia": "ya-pague",
+  "tipo": "responde",
+  "es": "ya pagué el internet",
+  "en": "I already paid the internet",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ya-pague",
+   "cifras": [
+    "$49.99"
+   ],
+   "sustancia": "OLA 661: la afirmación desnuda al abrir la frase entra por la misma boca — paridad con el «ya pagué» español sin «¿verdad?»."
+  }
+ },
+ {
+  "id": "YPF-10",
+  "familia": "ya-pague",
+  "tipo": "vecina",
+  "es": "¿cuándo fue la última vez que pagué el agua?",
+  "en": "when was the last time I paid the water?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "recencia",
+   "cifras": [
+    "$30"
+   ],
+   "sustancia": "Control OLA 661: el marco de la última vez sigue siendo de recencia — la boca de la afirmación no lo roba aunque traiga «I paid» dentro."
+  }
+ },
+ {
+  "id": "YPF-11",
+  "familia": "ya-pague",
+  "tipo": "vecina",
+  "es": "¿qué día cae la tarjeta?",
+  "en": "when's my card due?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "calendario",
+   "sustancia": "OLA 661: la contracción «when's» entra por la puerta de la fecha de la cuota, igual que su forma sin contraer; la fecha se sirve en palabras."
+  }
+ }
+]

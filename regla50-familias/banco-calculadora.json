@@ -1,1 +1,540 @@
-[{"clase":"construccion","en":"If I got 300 for my birthday, 200 as a raise and 150 from Mom, how much would that be?","es":"Si me regalaron 300 dólares de cumpleaños, 200 de aumento y mamá me dio 150, ¿cuánto sería?","esperada":{"cifras":["$650.00"],"familia":"calculadora","sustancia":"la suma de los tres montos traídos: 300 + 200 + 150","tipo":"responde"},"familia":"calculadora","id":"CA-01"},{"clase":"construccion","en":"If I split 1500 dollars into three parts, how much is each?","es":"Si divido 1500 dólares en tres partes, ¿cómo me quedaría?","esperada":{"cifras":["$500.00"],"familia":"calculadora","sustancia":"1500 entre 3, exacto","tipo":"responde"},"familia":"calculadora","id":"CA-02"},{"clase":"construccion","en":"I split 100 dollars among 3 people, how much does each get?","es":"Divido 100 dólares en 3 partes, ¿cuánto le toca a cada una?","esperada":{"cifras":["$33.33","$0.01"],"familia":"calculadora","sustancia":"100 entre 3: 33.33 cada una y sobra un centavo, dicho","tipo":"responde"},"familia":"calculadora","id":"CA-03"},{"clase":"construccion","en":"What's the 10 percent of $355?","es":"¿Cuánto es el 20% de 1500?","esperada":{"cifras":{"en":["$35.50"],"es":["$300.00"]},"familia":"calculadora","sustancia":"el porcentaje sobre la base traída","tipo":"responde"},"familia":"calculadora","id":"CA-04"},{"clase":"construccion","en":"What is the ten percent of three hundred dollars?","es":"¿Cuál es el quince por ciento de mil quinientos dólares?","esperada":{"cifras":{"en":["$30.00"],"es":["$225.00"]},"familia":"calculadora","sustancia":"el porcentaje y la base dichos en palabras","tipo":"responde"},"familia":"calculadora","id":"CA-05"},{"clase":"construccion","en":"What is half of 90 dollars?","es":"¿Cuánto es la mitad de 90 dólares?","esperada":{"cifras":["$45.00"],"familia":"calculadora","sustancia":"la mitad de la base traída","tipo":"responde"},"familia":"calculadora","id":"CA-06"},{"clase":"construccion","en":"How much is three quarters of 100 dollars?","es":"¿Cuánto son tres cuartos de 100 dólares?","esperada":{"cifras":["$75.00"],"familia":"calculadora","sustancia":"tres cuartos de la base traída","tipo":"responde"},"familia":"calculadora","id":"CA-07"},{"clase":"construccion","en":"What is double 45 dollars?","es":"¿Cuánto es el doble de 45 dólares?","esperada":{"cifras":["$90.00"],"familia":"calculadora","sustancia":"el doble de la base traída","tipo":"responde"},"familia":"calculadora","id":"CA-08"},{"clase":"construccion","en":"If I pay $100 and then earn $200, what's the difference?","es":"Si pago $100 de luz y luego gano $200, ¿cuál es la diferencia?","esperada":{"cifras":["$100.00"],"familia":"calculadora","sustancia":"la diferencia firmada por el verbo de cada monto: entran 200, salen 100, a favor 100","tipo":"responde"},"familia":"calculadora","id":"CA-09"},{"clase":"construccion","en":"How much is 50 dollars a week per month?","es":"¿Cuánto es 50 dólares a la semana al mes?","esperada":{"cifras":["$216.67"],"familia":"calculadora","sustancia":"el ritmo semanal al mes: 50 por 52 entre 12","tipo":"responde"},"familia":"calculadora","id":"CA-10"},{"clase":"construccion","en":"How much is 200 dollars a month per year?","es":"¿Cuánto es 200 dólares al mes al año?","esperada":{"cifras":["$2,400.00"],"familia":"calculadora","sustancia":"el ritmo mensual al año: 200 por 12","tipo":"responde"},"familia":"calculadora","id":"CA-11"},{"clase":"construccion","en":"What is 5 times 15?","es":"¿Cuánto es 5 por 15?","esperada":{"cifras":["75"],"familia":"calculadora","sustancia":"la multiplicación desnuda, como número llano","tipo":"responde"},"familia":"calculadora","id":"CA-12"},{"clase":"construccion","en":"What is 100 divided by 4?","es":"¿Cuánto es 100 entre 4?","esperada":{"cifras":["25"],"familia":"calculadora","sustancia":"la división desnuda, como número llano","tipo":"responde"},"familia":"calculadora","id":"CA-13"},{"clase":"construccion","en":"What is 10 plus 5 times 3?","es":"¿Cuánto es 10 más 5 por 3?","esperada":{"cifras":["25"],"familia":"calculadora","sustancia":"la expresión con precedencia: primero 5 por 3, luego más 10","tipo":"responde"},"familia":"calculadora","id":"CA-14"},{"clase":"construccion","en":"What is (10 plus 5) times 3?","es":"¿Cuánto es (10 más 5) por 3?","esperada":{"cifras":["45"],"familia":"calculadora","sustancia":"el paréntesis manda: 15 por 3","tipo":"responde"},"familia":"calculadora","id":"CA-15"},{"clase":"construccion","en":"What is 15% more than 200 dollars?","es":"¿Cuánto sería 15% más de 200 dólares?","esperada":{"cifras":["$230.00"],"familia":"calculadora","sustancia":"la base con su porcentaje sumado, no la base más el número del porcentaje","tipo":"responde"},"familia":"calculadora","id":"CA-16"},{"clase":"construccion","en":"What is 200 minus 10 percent?","es":"¿Cuánto es 200 menos el 10%?","esperada":{"cifras":["$180.00"],"familia":"calculadora","sustancia":"la base con su porcentaje restado","tipo":"responde"},"familia":"calculadora","id":"CA-17"},{"clase":"construccion","en":"What is the square of 12?","es":"¿Cuál es el cuadrado de 12?","esperada":{"cifras":["144"],"familia":"calculadora","sustancia":"la potencia en palabras","tipo":"responde"},"familia":"calculadora","id":"CA-18"},{"clase":"construccion","en":"What is the square root of 144?","es":"¿Cuál es la raíz cuadrada de 144?","esperada":{"cifras":["12"],"familia":"calculadora","sustancia":"la raíz en palabras","tipo":"responde"},"familia":"calculadora","id":"CA-19"},{"clase":"construccion","en":"What is the average of 10, 20, and 30?","es":"¿Cuál es el promedio de 10, 20 y 30?","esperada":{"cifras":["20"],"familia":"calculadora","sustancia":"el promedio de los números dados en la pregunta, no el del libro","tipo":"responde"},"familia":"calculadora","id":"CA-20"},{"clase":"construccion","en":"The bill was 86 dollars, how much do I tip if I want to leave 15 percent?","es":"La cuenta fue 86 dólares, ¿cuánto dejo de propina si quiero dejar el 15 por ciento?","esperada":{"cifras":["$12.90","$98.90"],"familia":"calculadora","sustancia":"la propina sobre la cuenta traída y el cierre con ella","tipo":"responde"},"familia":"calculadora","id":"CA-21"},{"clase":"construccion","en":"What is 10 divided by 0?","es":"¿Cuánto es 10 entre 0?","esperada":{"cifras":{"en":["divide by zero"],"es":["Entre cero no se puede"]},"familia":"calculadora","sustancia":"dividir entre cero se dice imposible en llano, no se fabrica un número","tipo":"responde"},"familia":"calculadora","id":"CA-22"},{"clase":"construccion","en":"If I spend $200 on shoes, how much would I have left?","es":"Si gasto $200 en zapatos, ¿cuánto me queda?","esperada":{"cifras":["$600.00"],"familia":"hipotetico","sustancia":"necesita la queda del libro (800 menos 200): por la prueba de canon es hipotético, no calculadora","tipo":"vecina"},"familia":"calculadora","id":"CA-23"},{"clase":"construccion","en":"Can I spend $100 on shoes?","es":"¿Puedo gastar $100 en zapatos?","esperada":{"cifras":[],"familia":"factibilidad","sustancia":"una pregunta sobre lo anotado no es calculadora aunque traiga un número: es el chequeo","tipo":"vecina"},"familia":"calculadora","id":"CA-24"},{"clase":"construccion","en":"How much did I spend this month not counting rent?","es":"¿Cuánto gasté este mes sin contar la renta?","esperada":{"cifras":["$250.00"],"familia":"historia","sustancia":"tras el «sin contar» va una cosa del libro, no un número: es la exclusión de historia","tipo":"vecina"},"familia":"calculadora","id":"CA-25"},{"clase":"construccion","en":"What is my average spending at the supermarket?","es":"¿Cuál es mi gasto promedio en el súper?","esperada":{"cifras":["$250.00"],"familia":"promedio","sustancia":"el promedio del libro (un mes de súper), no el de una lista traída","tipo":"vecina"},"familia":"calculadora","id":"CA-26"},{"clase":"construccion","en":"How much is 100 dollars in cordobas?","es":"¿Cuánto es 100 dólares en córdobas?","esperada":{"cifras":["3,662.43"],"familia":"conversor","sustancia":"el cambio de moneda con la tasa del libro es del conversor, no aritmética suelta","tipo":"vecina"},"familia":"calculadora","id":"CA-27"},{"clase":"construccion","en":"What is 2 plus?","es":"¿Cuánto es 2 más?","esperada":{"cifras":[],"familia":"calculadora","razon":"nadie","sustancia":"la operación incompleta no se finge","tipo":"abstencion"},"familia":"calculadora","id":"CA-28"},{"clase":"construccion","en":"What is 20 percent?","es":"¿Cuánto es el 20%?","esperada":{"cifras":[],"familia":"calculadora","razon":"nadie","sustancia":"un porcentaje sin base no es una cuenta","tipo":"abstencion"},"familia":"calculadora","id":"CA-29"},{"clase":"construccion","en":"How do I split 900 dollars?","es":"¿Cómo reparto 900 dólares?","esperada":{"cifras":[],"familia":"calculadora","razon":"aclaracion","sustancia":"un reparto sin partes ni personas no tiene cuenta que hacer","tipo":"abstencion"},"familia":"calculadora","id":"CA-30"},{"clase":"construccion","en":"What is x plus 5?","es":"¿Cuánto es x más 5?","esperada":{"cifras":[],"familia":"calculadora","razon":"nadie","sustancia":"una letra desconocida no es un número traído","tipo":"abstencion"},"familia":"calculadora","id":"CA-31"},{"clase":"construccion","en":"What is the interest on 1000 dollars?","es":"¿Cuánto es el interés de 1000 dólares?","esperada":{"cifras":[],"familia":"calculadora","razon":"falta-dato","sustancia":"sin tasa traída no hay interés que calcular, y la del libro no se inventa sobre un monto suelto","tipo":"abstencion"},"familia":"calculadora","id":"CA-32"},{"clase":"construccion","en":"What is the square root of -9?","es":"¿Cuál es la raíz cuadrada de -9?","esperada":{"cifras":{"en":["no real number"],"es":["no da un número real"]},"familia":"calculadora","sustancia":"la raíz de un negativo se dice imposible en llano, como la división entre cero: no se fabrica un número ni se contesta la raíz del positivo","tipo":"responde"},"familia":"calculadora","id":"CA-33"},{"clase":"construccion","en":"How much would 500 dollars be?","es":"¿Cuánto sería 500 dólares?","esperada":{"cifras":[],"familia":"calculadora","razon":"nadie","sustancia":"un solo monto sin operación no es una cuenta","tipo":"abstencion"},"familia":"calculadora","id":"CA-34"},{"clase":"construccion","en":"What is half of my salary?","es":"¿Cuánto es la mitad de mi salario?","esperada":{"cifras":[],"familia":"calculadora","razon":"otra-familia","sustancia":"la fracción pide un dato del libro y no trae número: por la prueba de canon no es calculadora","tipo":"abstencion"},"familia":"calculadora","id":"CA-35"}]
+[
+ {
+  "clase": "construccion",
+  "en": "If I got 300 for my birthday, 200 as a raise and 150 from Mom, how much would that be?",
+  "es": "Si me regalaron 300 dólares de cumpleaños, 200 de aumento y mamá me dio 150, ¿cuánto sería?",
+  "esperada": {
+   "cifras": [
+    "$650"
+   ],
+   "familia": "calculadora",
+   "sustancia": "la suma de los tres montos traídos: 300 + 200 + 150",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I split 1500 dollars into three parts, how much is each?",
+  "es": "Si divido 1500 dólares en tres partes, ¿cómo me quedaría?",
+  "esperada": {
+   "cifras": [
+    "$500"
+   ],
+   "familia": "calculadora",
+   "sustancia": "1500 entre 3, exacto",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "I split 100 dollars among 3 people, how much does each get?",
+  "es": "Divido 100 dólares en 3 partes, ¿cuánto le toca a cada una?",
+  "esperada": {
+   "cifras": [
+    "$33.33",
+    "$0.01"
+   ],
+   "familia": "calculadora",
+   "sustancia": "100 entre 3: 33.33 cada una y sobra un centavo, dicho",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "What's the 10 percent of $355?",
+  "es": "¿Cuánto es el 20% de 1500?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "$35.50"
+    ],
+    "es": [
+     "$300"
+    ]
+   },
+   "familia": "calculadora",
+   "sustancia": "el porcentaje sobre la base traída",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the ten percent of three hundred dollars?",
+  "es": "¿Cuál es el quince por ciento de mil quinientos dólares?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "$30"
+    ],
+    "es": [
+     "$225"
+    ]
+   },
+   "familia": "calculadora",
+   "sustancia": "el porcentaje y la base dichos en palabras",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is half of 90 dollars?",
+  "es": "¿Cuánto es la mitad de 90 dólares?",
+  "esperada": {
+   "cifras": [
+    "$45"
+   ],
+   "familia": "calculadora",
+   "sustancia": "la mitad de la base traída",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is three quarters of 100 dollars?",
+  "es": "¿Cuánto son tres cuartos de 100 dólares?",
+  "esperada": {
+   "cifras": [
+    "$75"
+   ],
+   "familia": "calculadora",
+   "sustancia": "tres cuartos de la base traída",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is double 45 dollars?",
+  "es": "¿Cuánto es el doble de 45 dólares?",
+  "esperada": {
+   "cifras": [
+    "$90"
+   ],
+   "familia": "calculadora",
+   "sustancia": "el doble de la base traída",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I pay $100 and then earn $200, what's the difference?",
+  "es": "Si pago $100 de luz y luego gano $200, ¿cuál es la diferencia?",
+  "esperada": {
+   "cifras": [
+    "$100"
+   ],
+   "familia": "calculadora",
+   "sustancia": "la diferencia firmada por el verbo de cada monto: entran 200, salen 100, a favor 100",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is 50 dollars a week per month?",
+  "es": "¿Cuánto es 50 dólares a la semana al mes?",
+  "esperada": {
+   "cifras": [
+    "$216.67"
+   ],
+   "familia": "calculadora",
+   "sustancia": "el ritmo semanal al mes: 50 por 52 entre 12",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is 200 dollars a month per year?",
+  "es": "¿Cuánto es 200 dólares al mes al año?",
+  "esperada": {
+   "cifras": [
+    "$2,400"
+   ],
+   "familia": "calculadora",
+   "sustancia": "el ritmo mensual al año: 200 por 12",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is 5 times 15?",
+  "es": "¿Cuánto es 5 por 15?",
+  "esperada": {
+   "cifras": [
+    "75"
+   ],
+   "familia": "calculadora",
+   "sustancia": "la multiplicación desnuda, como número llano",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is 100 divided by 4?",
+  "es": "¿Cuánto es 100 entre 4?",
+  "esperada": {
+   "cifras": [
+    "25"
+   ],
+   "familia": "calculadora",
+   "sustancia": "la división desnuda, como número llano",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is 10 plus 5 times 3?",
+  "es": "¿Cuánto es 10 más 5 por 3?",
+  "esperada": {
+   "cifras": [
+    "25"
+   ],
+   "familia": "calculadora",
+   "sustancia": "la expresión con precedencia: primero 5 por 3, luego más 10",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is (10 plus 5) times 3?",
+  "es": "¿Cuánto es (10 más 5) por 3?",
+  "esperada": {
+   "cifras": [
+    "45"
+   ],
+   "familia": "calculadora",
+   "sustancia": "el paréntesis manda: 15 por 3",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is 15% more than 200 dollars?",
+  "es": "¿Cuánto sería 15% más de 200 dólares?",
+  "esperada": {
+   "cifras": [
+    "$230"
+   ],
+   "familia": "calculadora",
+   "sustancia": "la base con su porcentaje sumado, no la base más el número del porcentaje",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is 200 minus 10 percent?",
+  "es": "¿Cuánto es 200 menos el 10%?",
+  "esperada": {
+   "cifras": [
+    "$180"
+   ],
+   "familia": "calculadora",
+   "sustancia": "la base con su porcentaje restado",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the square of 12?",
+  "es": "¿Cuál es el cuadrado de 12?",
+  "esperada": {
+   "cifras": [
+    "144"
+   ],
+   "familia": "calculadora",
+   "sustancia": "la potencia en palabras",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the square root of 144?",
+  "es": "¿Cuál es la raíz cuadrada de 144?",
+  "esperada": {
+   "cifras": [
+    "12"
+   ],
+   "familia": "calculadora",
+   "sustancia": "la raíz en palabras",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the average of 10, 20, and 30?",
+  "es": "¿Cuál es el promedio de 10, 20 y 30?",
+  "esperada": {
+   "cifras": [
+    "20"
+   ],
+   "familia": "calculadora",
+   "sustancia": "el promedio de los números dados en la pregunta, no el del libro",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "The bill was 86 dollars, how much do I tip if I want to leave 15 percent?",
+  "es": "La cuenta fue 86 dólares, ¿cuánto dejo de propina si quiero dejar el 15 por ciento?",
+  "esperada": {
+   "cifras": [
+    "$12.90",
+    "$98.90"
+   ],
+   "familia": "calculadora",
+   "sustancia": "la propina sobre la cuenta traída y el cierre con ella",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is 10 divided by 0?",
+  "es": "¿Cuánto es 10 entre 0?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "divide by zero"
+    ],
+    "es": [
+     "Entre cero no se puede"
+    ]
+   },
+   "familia": "calculadora",
+   "sustancia": "dividir entre cero se dice imposible en llano, no se fabrica un número",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I spend $200 on shoes, how much would I have left?",
+  "es": "Si gasto $200 en zapatos, ¿cuánto me queda?",
+  "esperada": {
+   "cifras": [
+    "$600"
+   ],
+   "familia": "hipotetico",
+   "sustancia": "necesita la queda del libro (800 menos 200): por la prueba de canon es hipotético, no calculadora",
+   "tipo": "vecina"
+  },
+  "familia": "calculadora",
+  "id": "CA-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I spend $100 on shoes?",
+  "es": "¿Puedo gastar $100 en zapatos?",
+  "esperada": {
+   "cifras": [],
+   "familia": "factibilidad",
+   "sustancia": "una pregunta sobre lo anotado no es calculadora aunque traiga un número: es el chequeo",
+   "tipo": "vecina"
+  },
+  "familia": "calculadora",
+  "id": "CA-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend this month not counting rent?",
+  "es": "¿Cuánto gasté este mes sin contar la renta?",
+  "esperada": {
+   "cifras": [
+    "$250"
+   ],
+   "familia": "historia",
+   "sustancia": "tras el «sin contar» va una cosa del libro, no un número: es la exclusión de historia",
+   "tipo": "vecina"
+  },
+  "familia": "calculadora",
+  "id": "CA-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my average spending at the supermarket?",
+  "es": "¿Cuál es mi gasto promedio en el súper?",
+  "esperada": {
+   "cifras": [
+    "$250"
+   ],
+   "familia": "promedio",
+   "sustancia": "el promedio del libro (un mes de súper), no el de una lista traída",
+   "tipo": "vecina"
+  },
+  "familia": "calculadora",
+  "id": "CA-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is 100 dollars in cordobas?",
+  "es": "¿Cuánto es 100 dólares en córdobas?",
+  "esperada": {
+   "cifras": [
+    "3,662.43"
+   ],
+   "familia": "conversor",
+   "sustancia": "el cambio de moneda con la tasa del libro es del conversor, no aritmética suelta",
+   "tipo": "vecina"
+  },
+  "familia": "calculadora",
+  "id": "CA-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is 2 plus?",
+  "es": "¿Cuánto es 2 más?",
+  "esperada": {
+   "cifras": [],
+   "familia": "calculadora",
+   "razon": "nadie",
+   "sustancia": "la operación incompleta no se finge",
+   "tipo": "abstencion"
+  },
+  "familia": "calculadora",
+  "id": "CA-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is 20 percent?",
+  "es": "¿Cuánto es el 20%?",
+  "esperada": {
+   "cifras": [],
+   "familia": "calculadora",
+   "razon": "nadie",
+   "sustancia": "un porcentaje sin base no es una cuenta",
+   "tipo": "abstencion"
+  },
+  "familia": "calculadora",
+  "id": "CA-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "How do I split 900 dollars?",
+  "es": "¿Cómo reparto 900 dólares?",
+  "esperada": {
+   "cifras": [],
+   "familia": "calculadora",
+   "razon": "aclaracion",
+   "sustancia": "un reparto sin partes ni personas no tiene cuenta que hacer",
+   "tipo": "abstencion"
+  },
+  "familia": "calculadora",
+  "id": "CA-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is x plus 5?",
+  "es": "¿Cuánto es x más 5?",
+  "esperada": {
+   "cifras": [],
+   "familia": "calculadora",
+   "razon": "nadie",
+   "sustancia": "una letra desconocida no es un número traído",
+   "tipo": "abstencion"
+  },
+  "familia": "calculadora",
+  "id": "CA-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the interest on 1000 dollars?",
+  "es": "¿Cuánto es el interés de 1000 dólares?",
+  "esperada": {
+   "cifras": [],
+   "familia": "calculadora",
+   "razon": "falta-dato",
+   "sustancia": "sin tasa traída no hay interés que calcular, y la del libro no se inventa sobre un monto suelto",
+   "tipo": "abstencion"
+  },
+  "familia": "calculadora",
+  "id": "CA-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the square root of -9?",
+  "es": "¿Cuál es la raíz cuadrada de -9?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "no real number"
+    ],
+    "es": [
+     "no da un número real"
+    ]
+   },
+   "familia": "calculadora",
+   "sustancia": "la raíz de un negativo se dice imposible en llano, como la división entre cero: no se fabrica un número ni se contesta la raíz del positivo",
+   "tipo": "responde"
+  },
+  "familia": "calculadora",
+  "id": "CA-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much would 500 dollars be?",
+  "es": "¿Cuánto sería 500 dólares?",
+  "esperada": {
+   "cifras": [],
+   "familia": "calculadora",
+   "razon": "nadie",
+   "sustancia": "un solo monto sin operación no es una cuenta",
+   "tipo": "abstencion"
+  },
+  "familia": "calculadora",
+  "id": "CA-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is half of my salary?",
+  "es": "¿Cuánto es la mitad de mi salario?",
+  "esperada": {
+   "cifras": [],
+   "familia": "calculadora",
+   "razon": "otra-familia",
+   "sustancia": "la fracción pide un dato del libro y no trae número: por la prueba de canon no es calculadora",
+   "tipo": "abstencion"
+  },
+  "familia": "calculadora",
+  "id": "CA-35"
+ }
+]

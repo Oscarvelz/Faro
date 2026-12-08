@@ -184,7 +184,7 @@
   "es": "¿Cuánto gasté en la luz?",
   "esperada": {
    "cifras": [
-    "$60.00"
+    "$60"
    ],
    "familia": "historia",
    "sustancia": "la palabra aprendida resuelve en la pregunta de dinero: la suma de Servicios, $60.00, por la familia de la suma",
@@ -199,7 +199,7 @@
   "es": "¿Cuánto le mandé a mami?",
   "esperada": {
    "cifras": [
-    "$170.00"
+    "$170"
    ],
    "familia": "remesas",
    "sustancia": "el alias de persona manda en la remesa: $170.00 a Mamá por la familia de las remesas",
@@ -214,7 +214,7 @@
   "es": "¿Cuánto gasté en servicios?",
   "esperada": {
    "cifras": [
-    "$60.00"
+    "$60"
    ],
    "familia": "historia",
    "sustancia": "el ciudadano por su nombre propio da la misma suma: el alias no cambia la cifra",
@@ -229,7 +229,7 @@
   "es": "¿Cuánto le mandé a Mamá?",
   "esperada": {
    "cifras": [
-    "$170.00"
+    "$170"
    ],
    "familia": "remesas",
    "sustancia": "la persona por su nombre da la misma remesa: $170.00",
@@ -244,7 +244,7 @@
   "es": "¿Cuánto me queda?",
   "esperada": {
    "cifras": [
-    "$1,270.00"
+    "$1,270"
    ],
    "familia": "total",
    "sustancia": "la queda del mes es de total: $1,270.00",
@@ -259,7 +259,7 @@
   "es": "¿Cuánto gasté este mes?",
   "esperada": {
    "cifras": [
-    "$230.00"
+    "$230"
    ],
    "familia": "historia",
    "sustancia": "la suma del mes es de historia: $230.00",

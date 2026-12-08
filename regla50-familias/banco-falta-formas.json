@@ -1,1 +1,116 @@
-[{"clase":"construccion","en":"what am I worth in money, counting all I have and all I owe?","es":"¿cuánto valgo en dinero, contando todo lo que tengo y lo que debo?","esperada":{"cifras":["$1,000.00","$700.00","$300.00"],"familia":"falta","sustancia":"OLA 684: la suma con marco de patrimonio no es el total de las tres bolsas: la sirve falta contando ahorros contra deudas (la forma canónica FA-01) y nombrando el valor de los bienes como dato que falta. El total cede la puerta con el marco (patrimonio, valgo, worth), como sus vecinas TV-04 y TV-09 ya asentaban.","tipo":"responde"},"familia":"falta","id":"FAF-01","tipo":"responde"},{"clase":"construccion","en":"How much does Carlos keep in his bank account?","es":"¿Cuánto guarda Carlos en su cuenta del banco?","esperada":{"cifras":["$300.00"],"familia":"falta","sustancia":"OLA 684: el saldo dentro de la cuenta de Carlos no vive en el libro y se declara, y la familia cuenta la parte que sí se puede: lo que el libro sabe de Carlos es que te debe $300.00. Sin deuda abierta de la persona nombrada, el veredicto es la declaración a secas (FA-08).","tipo":"responde"},"familia":"falta","id":"FAF-02","tipo":"responde"},{"clase":"construccion","en":"what's the dollar's street rate today?","es":"¿a cómo venden el dólar en la calle?","esperada":{"cifras":["36.6243"],"familia":"falta","sustancia":"OLA 684: la tasa de la calle es un precio del mundo que el libro no guarda (la vecina CV-23 del banco de conversor): se declara, y la parte contable es la tasa anotada en la Mesa, dicha con su precisión entera (36.6243), no el redondeo de la conversión.","tipo":"responde"},"familia":"falta","id":"FAF-03","tipo":"responde"},{"clase":"construccion","en":"How much interest is the bank charging me for the loan?","es":"¿Cuánto interés me cobra el banco por el préstamo?","esperada":{"cifras":["$500.00"],"familia":"falta","sustancia":"OLA 684: el préstamo del Banco se anotó sin tasa, así que el interés que cobra no vive en el libro: la familia lo declara y cuenta el préstamo que sí vive (quedan $500.00, tomado el 5 de septiembre de 2026). Si el préstamo trajera tasa, el interés sería cuenta de deudas.","tipo":"responde"},"familia":"falta","id":"FAF-04","tipo":"responde"},{"clase":"construccion","en":"how much have I got tucked in the Banco pocket?","es":"¿cuánto tengo guardado en el Banco?","esperada":{"cifras":["$1,000.00"],"familia":"ahorros","sustancia":"OLA 684: la boca inglesa del guardado en el bolsillo nombrado («have I got», «stashed/tucked in») no entraba ni al asiento de ahorros ni a su puerta de la cuenta nombrada, y la forma callaba; la gemela española servía la cifra. El nombre del bolsillo sigue mandando en el escaneo.","tipo":"responde"},"familia":"ahorros","id":"FAF-05","tipo":"responde"},{"clase":"construccion","en":"What is the dollar at?","es":"¿A cuánto está el dólar?","esperada":{"cifras":["36.62"],"familia":"conversor","sustancia":"CONTROL OLA 684: la tasa a secas, sin la marca de la calle, sigue siendo del conversor (CV-10): la cesión de la tasa solo corre con la marca de la calle.","tipo":"vecina"},"familia":"falta","id":"FAF-06","tipo":"vecina"},{"clase":"construccion","en":"How much is 100 dollars in cordobas at the street rate?","es":"¿Cuánto es 100 dólares en córdobas con la tasa de la calle?","esperada":{"cifras":["C$3,662.43"],"familia":"conversor","sustancia":"CONTROL OLA 684: la conversión con monto, aunque nombre la calle, sigue siendo del conversor (CV-12): la boca de la tasa de la calle de falta pide la forma de tasa y ningún monto.","tipo":"vecina"},"familia":"falta","id":"FAF-07","tipo":"vecina"}]
+[
+ {
+  "clase": "construccion",
+  "en": "what am I worth in money, counting all I have and all I owe?",
+  "es": "¿cuánto valgo en dinero, contando todo lo que tengo y lo que debo?",
+  "esperada": {
+   "cifras": [
+    "$1,000",
+    "$700",
+    "$300"
+   ],
+   "familia": "falta",
+   "sustancia": "OLA 684: la suma con marco de patrimonio no es el total de las tres bolsas: la sirve falta contando ahorros contra deudas (la forma canónica FA-01) y nombrando el valor de los bienes como dato que falta. El total cede la puerta con el marco (patrimonio, valgo, worth), como sus vecinas TV-04 y TV-09 ya asentaban.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FAF-01",
+  "tipo": "responde"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does Carlos keep in his bank account?",
+  "es": "¿Cuánto guarda Carlos en su cuenta del banco?",
+  "esperada": {
+   "cifras": [
+    "$300"
+   ],
+   "familia": "falta",
+   "sustancia": "OLA 684: el saldo dentro de la cuenta de Carlos no vive en el libro y se declara, y la familia cuenta la parte que sí se puede: lo que el libro sabe de Carlos es que te debe $300.00. Sin deuda abierta de la persona nombrada, el veredicto es la declaración a secas (FA-08).",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FAF-02",
+  "tipo": "responde"
+ },
+ {
+  "clase": "construccion",
+  "en": "what's the dollar's street rate today?",
+  "es": "¿a cómo venden el dólar en la calle?",
+  "esperada": {
+   "cifras": [
+    "36.6243"
+   ],
+   "familia": "falta",
+   "sustancia": "OLA 684: la tasa de la calle es un precio del mundo que el libro no guarda (la vecina CV-23 del banco de conversor): se declara, y la parte contable es la tasa anotada en la Mesa, dicha con su precisión entera (36.6243), no el redondeo de la conversión.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FAF-03",
+  "tipo": "responde"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much interest is the bank charging me for the loan?",
+  "es": "¿Cuánto interés me cobra el banco por el préstamo?",
+  "esperada": {
+   "cifras": [
+    "$500"
+   ],
+   "familia": "falta",
+   "sustancia": "OLA 684: el préstamo del Banco se anotó sin tasa, así que el interés que cobra no vive en el libro: la familia lo declara y cuenta el préstamo que sí vive (quedan $500.00, tomado el 5 de septiembre de 2026). Si el préstamo trajera tasa, el interés sería cuenta de deudas.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FAF-04",
+  "tipo": "responde"
+ },
+ {
+  "clase": "construccion",
+  "en": "how much have I got tucked in the Banco pocket?",
+  "es": "¿cuánto tengo guardado en el Banco?",
+  "esperada": {
+   "cifras": [
+    "$1,000"
+   ],
+   "familia": "ahorros",
+   "sustancia": "OLA 684: la boca inglesa del guardado en el bolsillo nombrado («have I got», «stashed/tucked in») no entraba ni al asiento de ahorros ni a su puerta de la cuenta nombrada, y la forma callaba; la gemela española servía la cifra. El nombre del bolsillo sigue mandando en el escaneo.",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "FAF-05",
+  "tipo": "responde"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the dollar at?",
+  "es": "¿A cuánto está el dólar?",
+  "esperada": {
+   "cifras": [
+    "36.62"
+   ],
+   "familia": "conversor",
+   "sustancia": "CONTROL OLA 684: la tasa a secas, sin la marca de la calle, sigue siendo del conversor (CV-10): la cesión de la tasa solo corre con la marca de la calle.",
+   "tipo": "vecina"
+  },
+  "familia": "falta",
+  "id": "FAF-06",
+  "tipo": "vecina"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is 100 dollars in cordobas at the street rate?",
+  "es": "¿Cuánto es 100 dólares en córdobas con la tasa de la calle?",
+  "esperada": {
+   "cifras": [
+    "C$3,662.43"
+   ],
+   "familia": "conversor",
+   "sustancia": "CONTROL OLA 684: la conversión con monto, aunque nombre la calle, sigue siendo del conversor (CV-12): la boca de la tasa de la calle de falta pide la forma de tasa y ningún monto.",
+   "tipo": "vecina"
+  },
+  "familia": "falta",
+  "id": "FAF-07",
+  "tipo": "vecina"
+ }
+]

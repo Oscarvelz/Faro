@@ -5,9 +5,9 @@
   "es": "¿Estoy gastando más rápido que el mes pasado a estas alturas?",
   "esperada": {
    "cifras": [
-    "$710.00",
-    "$750.00",
-    "$40.00"
+    "$710",
+    "$750",
+    "$40"
    ],
    "familia": "sintesis",
    "sustancia": "la canónica del ritmo: a igual tramo (día 22) vas por debajo — $710.00 contra $750.00, diferencia $40.00",
@@ -22,8 +22,8 @@
   "es": "¿Voy gastando más o menos que el mes pasado a estas alturas?",
   "esperada": {
    "cifras": [
-    "$710.00",
-    "$750.00"
+    "$710",
+    "$750"
    ],
    "familia": "sintesis",
    "sustancia": "la pregunta por la dirección se contesta con el tramo comparado: por debajo, con las dos cifras",
@@ -38,8 +38,8 @@
   "es": "¿Cómo va mi ritmo comparado con el mes pasado?",
   "esperada": {
    "cifras": [
-    "$710.00",
-    "$750.00"
+    "$710",
+    "$750"
    ],
    "familia": "sintesis",
    "sustancia": "el ritmo nombrado con su comparación entra por la misma puerta del tramo",
@@ -54,8 +54,8 @@
   "es": "¿Cuánto llevo gastado hasta hoy comparado con el mes pasado?",
   "esperada": {
    "cifras": [
-    "$710.00",
-    "$750.00"
+    "$710",
+    "$750"
    ],
    "familia": "sintesis",
    "sustancia": "el hasta hoy con su vara: el tramo de este mes contra el mismo tramo del pasado",
@@ -70,8 +70,8 @@
   "es": "A estas alturas del mes pasado, ¿llevaba más o menos que hoy?",
   "esperada": {
    "cifras": [
-    "$710.00",
-    "$750.00"
+    "$710",
+    "$750"
    ],
    "familia": "sintesis",
    "sustancia": "la pregunta dada vuelta (el tramo pasado como sujeto) se contesta con el mismo cruce",
@@ -87,7 +87,7 @@
   "esperada": {
    "cifras": [
     "$1,000.45",
-    "$900.00"
+    "$900"
    ],
    "familia": "sintesis",
    "sustancia": "el cierre comparado: al ritmo medido cerrarías en $1,000.45, por encima del cierre real pasado de $900.00 — el supuesto va dicho",
@@ -103,7 +103,7 @@
   "esperada": {
    "cifras": [
     "$1,000.45",
-    "$900.00"
+    "$900"
    ],
    "familia": "sintesis",
    "sustancia": "la canónica del cierre: la proyección con su supuesto contra el cierre real",
@@ -119,7 +119,7 @@
   "esperada": {
    "cifras": [
     "$1,000.45",
-    "$900.00"
+    "$900"
    ],
    "familia": "sintesis",
    "sustancia": "el cierre nombrado como proyectado se juzga contra el real: sí, lo pasa",
@@ -135,7 +135,7 @@
   "esperada": {
    "cifras": [
     "$1,000.45",
-    "$900.00"
+    "$900"
    ],
    "familia": "sintesis",
    "sustancia": "la dirección del cierre se dice con sus dos cifras: por encima",
@@ -151,7 +151,7 @@
   "esperada": {
    "cifras": [
     "$1,000.45",
-    "$900.00"
+    "$900"
    ],
    "familia": "sintesis",
    "sustancia": "el fin de mes con su comparación es el cierre comparado, no la queda",
@@ -167,8 +167,8 @@
   "esperada": {
    "cifras": [
     "$1,000.45",
-    "$710.00",
-    "$900.00"
+    "$710",
+    "$900"
    ],
    "familia": "sintesis",
    "sustancia": "el gasto futuro a secas se proyecta del ritmo medido: $710.00 en 22 días estirado da $1,000.45, con el mes pasado entero como vara",
@@ -213,8 +213,8 @@
   "es": "¿Voy bien este mes?",
   "esperada": {
    "cifras": [
-    "$710.00",
-    "$750.00"
+    "$710",
+    "$750"
    ],
    "familia": "sintesis",
    "sustancia": "el voy bien a secas se mide contra el mismo tramo del mes pasado: vas por debajo, $710.00 contra $750.00",
@@ -229,8 +229,8 @@
   "es": "¿Cómo va mi mes?",
   "esperada": {
    "cifras": [
-    "$710.00",
-    "$750.00"
+    "$710",
+    "$750"
    ],
    "familia": "sintesis",
    "sustancia": "la lectura del mes sin marca escrita se contesta con el tramo comparado",
@@ -245,8 +245,8 @@
   "es": "¿Voy mal este mes?",
   "esperada": {
    "cifras": [
-    "$710.00",
-    "$750.00"
+    "$710",
+    "$750"
    ],
    "familia": "sintesis",
    "sustancia": "el voy mal se contesta con el hecho del tramo, no con la polaridad de la pregunta: vas por debajo del mes pasado",
@@ -261,8 +261,8 @@
   "es": "¿Mi ritmo de gasto va mejor o peor que el mes pasado?",
   "esperada": {
    "cifras": [
-    "$710.00",
-    "$750.00"
+    "$710",
+    "$750"
    ],
    "familia": "sintesis",
    "sustancia": "el ritmo con su dirección pedida: peor en cifra, mejor en gasto — el tramo dice $710.00 contra $750.00",
@@ -293,7 +293,7 @@
   "esperada": {
    "cifras": [
     "$1,000.45",
-    "$900.00"
+    "$900"
    ],
    "familia": "sintesis",
    "sustancia": "el cierre de este mes contra el del pasado: la proyección lo supera",
@@ -308,7 +308,7 @@
   "es": "¿Cuánto gasté el mes pasado?",
   "esperada": {
    "cifras": [
-    "$900.00"
+    "$900"
    ],
    "familia": "historia",
    "sustancia": "el mes cerrado a secas es historia llana: $900.00",
@@ -323,7 +323,7 @@
   "es": "¿Cuánto gasté este mes?",
   "esperada": {
    "cifras": [
-    "$710.00"
+    "$710"
    ],
    "familia": "historia",
    "sustancia": "el mes abierto sin comparación ni futuro es historia: $710.00 hasta hoy",
@@ -338,7 +338,7 @@
   "es": "Si aparto $200 al mes, ¿cuánto junto en 6 meses?",
   "esperada": {
    "cifras": [
-    "$1,600.00"
+    "$1,600"
    ],
    "familia": "proyeccion",
    "sustancia": "el aporte con su horizonte es proyección: $400.00 de hoy y seis aportes de $200.00",
@@ -353,7 +353,7 @@
   "es": "¿Cuánto me falta para juntar $1,000?",
   "esperada": {
    "cifras": [
-    "$600.00"
+    "$600"
    ],
    "familia": "meta",
    "sustancia": "con $400.00 guardados, para juntar $1,000 faltan $600.00: es meta",
@@ -370,7 +370,7 @@
    "tipo": "vecina",
    "familia": "frecuencia",
    "cifras": [
-    "$180.00"
+    "$180"
    ],
    "sustancia": "el conteo de veces de un ciudadano es frecuencia: 1 vez este mes, $180.00 — la comparación entre meses con el mes abierto quedó fuera de este banco dos veces: comparar la lee a igual tramo por fallo de Oscar (2026-11-26), que es el cruce de síntesis con la etiqueta de comparar, y su forma entre ciudadanos no oye el período nombrado ni el inglés (su pasada lo juzga)"
   },
@@ -383,7 +383,7 @@
   "es": "¿Cuánto me queda este mes?",
   "esperada": {
    "cifras": [
-    "$590.00"
+    "$590"
    ],
    "familia": "total",
    "sustancia": "la queda del mes con su resta es de total: $590.00",

@@ -1,1 +1,129 @@
-[{"id": "TOF-01", "familia": "total", "tipo": "responde", "es": "sumame toda mi plata", "en": "add up all my money for me", "esperada": {"tipo": "responde", "familia": "total", "cifras": ["$1,590.01", "$290.01", "$1,000.00", "$300.00"], "sustancia": "OLA 663: el nombre de la calle del dinero (plata) abre la puerta del total como su gemela con «dinero»: las tres bolsas con su suma."}}, {"id": "TOF-02", "familia": "total", "tipo": "responde", "es": "toda mi plata junta, ¿a cuánto llega?", "en": "All my money put together, what does it come to?", "esperada": {"tipo": "responde", "familia": "total", "cifras": ["$1,590.01", "$290.01", "$1,000.00", "$300.00"], "sustancia": "OLA 663: la totalidad dicha con «toda mi plata» y el verbo llegar sirve el mismo total con sus piezas."}}, {"id": "TOF-03", "familia": "total", "tipo": "responde", "es": "mi plata toda cuanto es", "en": "what does all my money come to", "esperada": {"tipo": "responde", "familia": "total", "cifras": ["$1,590.01"], "sustancia": "OLA 663: el orden invertido («mi plata toda») también es la pregunta del total."}}, {"id": "TOF-04", "familia": "total", "tipo": "responde", "es": "¿cuánta plata tengo?", "en": "how much money have I got altogether?", "esperada": {"tipo": "responde", "familia": "total", "cifras": ["$1,590.01"], "sustancia": "OLA 663: «¿cuánta plata tengo?», en su género femenino, es la forma desnuda de la familia."}}, {"id": "TOF-05", "familia": "total", "tipo": "vecina", "es": "¿cuánta plata tengo en ahorros?", "en": "what's the savings come to", "esperada": {"tipo": "responde", "familia": "ahorros", "cifras": ["$1,000.00"], "sustancia": "OLA 663: la clase nombrada manda sobre el nombre del dinero en los dos idiomas — la bolsa de ahorros se sirve, no el total; el marco inglés «come to» entra por la puerta de ahorros y ya no lo roba identidad."}}, {"id": "TOF-06", "familia": "total", "tipo": "responde", "es": "¿tengo plata?", "en": "do I have any money?", "esperada": {"tipo": "responde", "familia": "total", "cifras": ["$1,590.01"], "sustancia": "OLA 663: el nombre desnudo con «plata» pide la cifra con su sí por delante, como con «billete»."}}, {"id": "TOF-07", "familia": "total", "tipo": "responde", "es": "¿cuánto es toda mi plata en córdobas?", "en": "how much is all my money in córdobas?", "esperada": {"tipo": "responde", "familia": "total", "cifras": ["C$58,233.00", "$1,590.01"], "sustancia": "OLA 663: el total con la moneda nombrada se dice en esa moneda, con la tasa del libro — la forma de un solo turno de la conversión; la forma dependiente («¿y eso en córdobas?» tras otra respuesta) es espécimen de la clase de cadenas."}}, {"id": "TOF-08", "familia": "total", "tipo": "responde", "es": "hola, ¿cuánta plata tengo?", "en": "hi, how much money do I have?", "esperada": {"tipo": "responde", "familia": "total", "cifras": ["$1,590.01"], "sustancia": "OLA 663: el saludo no se traga la pregunta — con «plata» como con «dinero», el total se sirve y el saludo se honra delante («Hola. En total tienes…»). Así se adjudicó el sellado S-social-14: su etiqueta de falta-dato nace de creer que el examen no trae libro, y el libro de social sí trae líneas (su total verdadero es $1,050.00)."}}]
+[
+ {
+  "id": "TOF-01",
+  "familia": "total",
+  "tipo": "responde",
+  "es": "sumame toda mi plata",
+  "en": "add up all my money for me",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$1,590.01",
+    "$290.01",
+    "$1,000",
+    "$300"
+   ],
+   "sustancia": "OLA 663: el nombre de la calle del dinero (plata) abre la puerta del total como su gemela con «dinero»: las tres bolsas con su suma."
+  }
+ },
+ {
+  "id": "TOF-02",
+  "familia": "total",
+  "tipo": "responde",
+  "es": "toda mi plata junta, ¿a cuánto llega?",
+  "en": "All my money put together, what does it come to?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$1,590.01",
+    "$290.01",
+    "$1,000",
+    "$300"
+   ],
+   "sustancia": "OLA 663: la totalidad dicha con «toda mi plata» y el verbo llegar sirve el mismo total con sus piezas."
+  }
+ },
+ {
+  "id": "TOF-03",
+  "familia": "total",
+  "tipo": "responde",
+  "es": "mi plata toda cuanto es",
+  "en": "what does all my money come to",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$1,590.01"
+   ],
+   "sustancia": "OLA 663: el orden invertido («mi plata toda») también es la pregunta del total."
+  }
+ },
+ {
+  "id": "TOF-04",
+  "familia": "total",
+  "tipo": "responde",
+  "es": "¿cuánta plata tengo?",
+  "en": "how much money have I got altogether?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$1,590.01"
+   ],
+   "sustancia": "OLA 663: «¿cuánta plata tengo?», en su género femenino, es la forma desnuda de la familia."
+  }
+ },
+ {
+  "id": "TOF-05",
+  "familia": "total",
+  "tipo": "vecina",
+  "es": "¿cuánta plata tengo en ahorros?",
+  "en": "what's the savings come to",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [
+    "$1,000"
+   ],
+   "sustancia": "OLA 663: la clase nombrada manda sobre el nombre del dinero en los dos idiomas — la bolsa de ahorros se sirve, no el total; el marco inglés «come to» entra por la puerta de ahorros y ya no lo roba identidad."
+  }
+ },
+ {
+  "id": "TOF-06",
+  "familia": "total",
+  "tipo": "responde",
+  "es": "¿tengo plata?",
+  "en": "do I have any money?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$1,590.01"
+   ],
+   "sustancia": "OLA 663: el nombre desnudo con «plata» pide la cifra con su sí por delante, como con «billete»."
+  }
+ },
+ {
+  "id": "TOF-07",
+  "familia": "total",
+  "tipo": "responde",
+  "es": "¿cuánto es toda mi plata en córdobas?",
+  "en": "how much is all my money in córdobas?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "C$58,233",
+    "$1,590.01"
+   ],
+   "sustancia": "OLA 663: el total con la moneda nombrada se dice en esa moneda, con la tasa del libro — la forma de un solo turno de la conversión; la forma dependiente («¿y eso en córdobas?» tras otra respuesta) es espécimen de la clase de cadenas."
+  }
+ },
+ {
+  "id": "TOF-08",
+  "familia": "total",
+  "tipo": "responde",
+  "es": "hola, ¿cuánta plata tengo?",
+  "en": "hi, how much money do I have?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$1,590.01"
+   ],
+   "sustancia": "OLA 663: el saludo no se traga la pregunta — con «plata» como con «dinero», el total se sirve y el saludo se honra delante («Hola. En total tienes…»). Así se adjudicó el sellado S-social-14: su etiqueta de falta-dato nace de creer que el examen no trae libro, y el libro de social sí trae líneas (su total verdadero es $1,050.00)."
+  }
+ }
+]

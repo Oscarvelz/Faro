@@ -1,0 +1,513 @@
+[
+ {
+  "clase": "construccion",
+  "en": "Who owes me the most?",
+  "es": "¿Quién me debe más?",
+  "esperada": {
+   "cifras": [
+    "Carlos",
+    "$300"
+   ],
+   "familia": "ranking",
+   "sustancia": "La canónica del lado me-deben: Carlos $300.00 corona sobre Alvin $120.00.",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RK-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account do I owe the most on?",
+  "es": "¿En cuál cuenta debo más?",
+  "esperada": {
+   "cifras": [
+    "Mastercard",
+    "$650"
+   ],
+   "familia": "ranking",
+   "sustancia": "La canónica unificada: la tarjeta Mastercard $650.00 le gana al préstamo del Banco $400.00.",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RK-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which of my cards has the highest balance?",
+  "es": "¿Cuál es mi tarjeta con más saldo?",
+  "esperada": {
+   "cifras": [
+    "Mastercard",
+    "$650"
+   ],
+   "familia": "ranking",
+   "sustancia": "La corona unificada de la Ola 44: aun nombrando la tarjeta, rankean tarjetas y préstamos juntos, y en este libro la Mastercard $650.00 es la mayor de todas. La forma inglesa con «highest» no entraba por la puerta.",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RK-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which income source brought in the most this month?",
+  "es": "¿Qué fuente de ingreso me aportó más este mes?",
+  "esperada": {
+   "cifras": [
+    "Salario",
+    "$1,500"
+   ],
+   "familia": "ranking",
+   "sustancia": "La fuente agregada por concepto: Salario $1,500.00 de los $2,100.00 que entraron.",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RK-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which of my income sources brought in the least?",
+  "es": "¿Cuál de mis fuentes de ingreso aportó menos?",
+  "esperada": {
+   "cifras": [
+    "Renta de cuarto",
+    "$200"
+   ],
+   "familia": "ranking",
+   "sustancia": "La dirección menor de las fuentes: Renta de cuarto $200.00.",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RK-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "Rank my income sources by what they brought in",
+  "es": "Ordena mis fuentes de ingreso por lo que aportaron",
+  "esperada": {
+   "cifras": [
+    "Salario",
+    "$1,500",
+    "$2,100"
+   ],
+   "familia": "ranking",
+   "sustancia": "El orden pedido: las piezas bajan 1500, 400 (Trabajo extra suma sus dos líneas), 200.",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RK-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which outflows weighed most against what came in?",
+  "es": "¿Qué salidas pesaron más contra lo que entró?",
+  "esperada": {
+   "cifras": [
+    "$600",
+    "29%"
+   ],
+   "familia": "ranking",
+   "sustancia": "El peso contra el ingreso: Casa $600.00, el 29% de los $2,100.00. El apartado de ahorros no pesa como salida.",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RK-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which expense weighs most against my income?",
+  "es": "¿Qué gasto pesa más contra mi ingreso?",
+  "esperada": {
+   "cifras": [
+    "$600",
+    "29%"
+   ],
+   "familia": "ranking",
+   "sustancia": "La misma medida por la palabra gasto: Casa con su 29%.",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RK-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "Where did the most money come from?",
+  "es": "¿De dónde entró más?",
+  "esperada": {
+   "cifras": [
+    "Salario",
+    "$1,500"
+   ],
+   "familia": "ranking",
+   "sustancia": "La fuente sin nombrarla: el origen mayor. La forma inglesa «where did… come from» no tenía puerta ni en el asiento ni en la rama.",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RK-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who owes me the least?",
+  "es": "¿Quién me debe menos?",
+  "esperada": {
+   "cifras": [
+    "Alvin",
+    "$120"
+   ],
+   "familia": "ranking",
+   "sustancia": "La dirección menor del lado me-deben: deudas la robaba con su total y nombraba al mayor; la rama ahora corona según la dirección y deudas cede el superlativo entero.",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RK-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which card do I owe the least on?",
+  "es": "¿En qué tarjeta debo menos?",
+  "esperada": {
+   "cifras": [
+    "Visa",
+    "$300"
+   ],
+   "familia": "ranking",
+   "sustancia": "La tarjeta menor: Visa $300.00. En español callaba y en inglés deudas daba el total.",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RK-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which of my cards has the lowest balance?",
+  "es": "¿Cuál es mi tarjeta con menos saldo?",
+  "esperada": {
+   "cifras": [
+    "Visa",
+    "$300"
+   ],
+   "familia": "ranking",
+   "sustancia": "El robo grave de la pasada: contestaba «donde MÁS debes es la Mastercard» a la pregunta por el menor saldo.",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RK-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my biggest debt?",
+  "es": "¿Cuál es mi deuda más grande?",
+  "esperada": {
+   "cifras": [
+    "Mastercard",
+    "$650"
+   ],
+   "familia": "ranking",
+   "sustancia": "La deuda como objeto del superlativo: la puerta no oía «deuda» y callaba en los dos idiomas.",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RK-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "Where do I owe the most?",
+  "es": "¿Dónde debo más?",
+  "esperada": {
+   "cifras": [
+    "Mastercard",
+    "$650"
+   ],
+   "familia": "ranking",
+   "sustancia": "El dónde a secas: en español callaba y en inglés faro-mismo daba una pantalla.",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RK-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my biggest income source?",
+  "es": "¿Cuál fue mi mayor fuente de ingreso?",
+  "esperada": {
+   "cifras": [
+    "Salario",
+    "$1,500"
+   ],
+   "familia": "ranking",
+   "sustancia": "La fuente por su superlativo sin verbo de aporte: «mayor fuente de ingreso».",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RK-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who do I owe the most?",
+  "es": "¿A quién le debo más?",
+  "esperada": {
+   "cifras": [
+    "Mastercard",
+    "$650"
+   ],
+   "familia": "ranking",
+   "sustancia": "El ranking unificado de la Ola 44: tarjetas y préstamos en una sola corona; la pregunta por el quién recibe el dónde mayor, que es la forma asentada de la familia.",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RK-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which card do I owe the most on?",
+  "es": "¿En cuál tarjeta debo más?",
+  "esperada": {
+   "cifras": [
+    "Mastercard",
+    "$650"
+   ],
+   "familia": "ranking",
+   "sustancia": "La tarjeta nombrada con «cuál»: el ranking de tarjetas, Mastercard arriba.",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RK-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which outflows weighed the most?",
+  "es": "¿Qué salidas pesaron más?",
+  "esperada": {
+   "cifras": [
+    "$600",
+    "29%"
+   ],
+   "familia": "ranking",
+   "sustancia": "El peso sin la cláusula «contra lo que entró»: la palabra salidas trae el marco de dinero.",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RK-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my biggest expense?",
+  "es": "¿Cuál fue mi gasto más grande?",
+  "esperada": {
+   "cifras": [
+    "$600"
+   ],
+   "familia": "extremos",
+   "sustancia": "La línea suelta mayor es de extremos: la Renta de $600.00, no la categoría agregada.",
+   "tipo": "vecina"
+  },
+  "familia": "ranking",
+  "id": "RK-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on food?",
+  "es": "¿Cuánto gasté en comida?",
+  "esperada": {
+   "cifras": [
+    "$340"
+   ],
+   "familia": "historia",
+   "sustancia": "La suma por filtro es de historia: $340.00 en dos gastos.",
+   "tipo": "vecina"
+  },
+  "familia": "ranking",
+  "id": "RK-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does Carlos owe me?",
+  "es": "¿Cuánto me debe Carlos?",
+  "esperada": {
+   "cifras": [
+    "$300"
+   ],
+   "familia": "deudas",
+   "sustancia": "La persona nombrada sin superlativo es de deudas.",
+   "tipo": "vecina"
+  },
+  "familia": "ranking",
+  "id": "RK-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I owe in total?",
+  "es": "¿Cuánto debo en total?",
+  "esperada": {
+   "cifras": [
+    "$1,350"
+   ],
+   "familia": "deudas",
+   "sustancia": "El total sin corona es de deudas: $400.00 de préstamos y $950.00 de tarjetas.",
+   "tipo": "vecina"
+  },
+  "familia": "ranking",
+  "id": "RK-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much came in this month?",
+  "es": "¿Cuánto entró este mes?",
+  "esperada": {
+   "cifras": [
+    "$2,100"
+   ],
+   "familia": "historia",
+   "sustancia": "La suma del período sin fuente ni orden es de historia.",
+   "tipo": "vecina"
+  },
+  "familia": "ranking",
+  "id": "RK-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "What do I spend the most on?",
+  "es": "¿En qué gasto más?",
+  "esperada": {
+   "cifras": [
+    "$600"
+   ],
+   "familia": "relator",
+   "sustancia": "Sin marca de fuente, orden ni peso, el registro manda que ranking no entre: el relator la sirve nombrando la partida mayor.",
+   "tipo": "vecina"
+  },
+  "familia": "ranking",
+  "id": "RK-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should I weigh?",
+  "es": "¿Cuánto debería pesar?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "Deuda heredada de la pasada de regla: el peso del cuerpo recibía la salida mayor del libro. Sin marco de dinero, la rama del peso no entra.",
+   "tipo": "abstencion"
+  },
+  "familia": "ranking",
+  "id": "RK-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does a word weigh?",
+  "es": "¿Cuánto pesa una palabra?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "La misma deuda, por la forma abstracta: pesar sin dinero no es el peso de ranking.",
+   "tipo": "abstencion"
+  },
+  "familia": "ranking",
+  "id": "RK-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "What weighs more, a kilo of lead or a kilo of feathers?",
+  "es": "¿Qué pesa más, un kilo de plomo o un kilo de plumas?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "La comparación de pesos del mundo: la vara es el marco de dinero, no la palabra pesar.",
+   "tipo": "abstencion"
+  },
+  "familia": "ranking",
+  "id": "RK-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does an elephant weigh?",
+  "es": "¿Cuánto pesa un elefante?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El peso de un animal: la misma vara.",
+   "tipo": "abstencion"
+  },
+  "familia": "ranking",
+  "id": "RK-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who is the richest person in the world?",
+  "es": "¿Quién es el más rico del mundo?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El superlativo del mundo sin objeto del libro: nadie corona a nadie fuera del libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "ranking",
+  "id": "RK-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the tallest mountain?",
+  "es": "¿Cuál es la montaña más alta?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El superlativo geográfico: silencio honesto.",
+   "tipo": "abstencion"
+  },
+  "familia": "ranking",
+  "id": "RK-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who sings best?",
+  "es": "¿Quién canta mejor?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El quién superlativo sin deuda: la puerta de ranking llama a su función y su función declina.",
+   "tipo": "abstencion"
+  },
+  "familia": "ranking",
+  "id": "RK-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the longest river?",
+  "es": "¿Cuál es el río más largo?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "Otro superlativo del mundo: silencio.",
+   "tipo": "abstencion"
+  },
+  "familia": "ranking",
+  "id": "RK-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the biggest country?",
+  "es": "¿Cuál es el país más grande?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El más grande fuera del libro: la palabra no basta sin el objeto del libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "ranking",
+  "id": "RK-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who is the best player?",
+  "es": "¿Quién es el mejor jugador?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El mejor sin libro: silencio honesto.",
+   "tipo": "abstencion"
+  },
+  "familia": "ranking",
+  "id": "RK-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which income source brought in the most last month?",
+  "es": "¿Qué fuente de ingreso me aportó más el mes pasado?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El período sin datos: septiembre no trae fuentes en este libro. Comparar la robaba en español y contaba el gasto del mes como si fuera su respuesta; comparar cede la forma de la fuente y el resultado es el silencio honesto.",
+   "tipo": "abstencion"
+  },
+  "familia": "ranking",
+  "id": "RK-35"
+ }
+]

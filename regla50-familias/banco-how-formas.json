@@ -1,1 +1,40 @@
-[{"en":"how am I doing in last night's game?","es":"¿cómo voy en el juego de anoche?","esperada":{"razon":"nadie","sustancia":"OLA 648: el «¿cómo voy?» del delegado sirve la lectura de salud del mes; con un referente del mundo (el juego de anoche) esa lectura sería una respuesta falsa con cifras verdaderas — la frase cede, como ya cede el clima en el banco madre (HW-29).","tipo":"abstencion"},"familia":"how","id":"HWF-01","razon":"nadie","tipo":"abstencion"},{"en":"How am I going to be doing in November?","es":"¿Cómo voy a ir en noviembre?","esperada":{"razon":"falta-dato","sustancia":"OLA 648: el mes nombrado sin una sola línea no se narra con la lectura del mes en curso — la vara de la familia es el mes que corre, y el mes sin cubeta no se lee, como el relator manda en su casa.","tipo":"abstencion"},"familia":"how","id":"HWF-02","razon":"falta-dato","tipo":"abstencion"},{"en":"How am I doing?","es":"¿Cómo voy?","esperada":{"familia":"sintesis","sustancia":"OLA 648 (control): la forma madre del delegado sigue entera — la lectura de salud del mes en curso.","tipo":"responde"},"familia":"how","id":"HWF-03","tipo":"responde"}]
+[
+ {
+  "en": "how am I doing in last night's game?",
+  "es": "¿cómo voy en el juego de anoche?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "OLA 648: el «¿cómo voy?» del delegado sirve la lectura de salud del mes; con un referente del mundo (el juego de anoche) esa lectura sería una respuesta falsa con cifras verdaderas — la frase cede, como ya cede el clima en el banco madre (HW-29).",
+   "tipo": "abstencion"
+  },
+  "familia": "how",
+  "id": "HWF-01",
+  "razon": "nadie",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "How am I going to be doing in November?",
+  "es": "¿Cómo voy a ir en noviembre?",
+  "esperada": {
+   "razon": "falta-dato",
+   "sustancia": "OLA 648: el mes nombrado sin una sola línea no se narra con la lectura del mes en curso — la vara de la familia es el mes que corre, y el mes sin cubeta no se lee, como el relator manda en su casa.",
+   "tipo": "abstencion"
+  },
+  "familia": "how",
+  "id": "HWF-02",
+  "razon": "falta-dato",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "How am I doing?",
+  "es": "¿Cómo voy?",
+  "esperada": {
+   "familia": "sintesis",
+   "sustancia": "OLA 648 (control): la forma madre del delegado sigue entera — la lectura de salud del mes en curso.",
+   "tipo": "responde"
+  },
+  "familia": "how",
+  "id": "HWF-03",
+  "tipo": "responde"
+ }
+]

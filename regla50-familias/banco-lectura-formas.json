@@ -1,1 +1,243 @@
-[{"clase":"construccion","en":"What should I know about my income?","es":"¿Qué debo saber sobre mis ganancias?","esperada":{"cifras":["$1,500.00"],"familia":"relator","sustancia":"LA CANÓNICA DEL SABER (ola 676): el marco «qué debo saber sobre mi tema» enruta al relato DEL TEMA — en octubre entraron $1,500.00 (Salario). Antes de la puerta: silencio en español y la deriva contestando el marco sin el tema en inglés.","tipo":"responde"},"familia":"lectura-formas","id":"LA-01"},{"clase":"construccion","en":"What should I know about my expenses?","es":"¿Qué debo saber sobre mis gastos?","esperada":{"cifras":["$1,209.99","$499.99"],"familia":"relator","sustancia":"El relato del gasto: en octubre salieron $1,209.99 y la mayor partida fue Casa con $499.99. La deriva daba la misma respuesta para gastos que para ingresos; la puerta oye el tema.","tipo":"responde"},"familia":"lectura-formas","id":"LA-02"},{"clase":"construccion","en":"What should I know about my debts?","es":"¿Qué debo saber sobre mis deudas?","esperada":{"cifras":["$700.00","$500.00"],"familia":"relator","sustancia":"El relato de la deuda: $700.00 entre 2 deudas, la mayor el préstamo del Banco con $500.00.","tipo":"responde"},"familia":"lectura-formas","id":"LA-03"},{"clase":"construccion","en":"What should I know about my savings?","es":"¿Qué debo saber sobre mis ahorros?","esperada":{"cifras":["$1,000.00"],"familia":"ahorros","sustancia":"El tema ahorros delega en su propia casa, que ya oía la forma: $1,000.00 guardados. La puerta no firma dos veces la misma lectura.","tipo":"responde"},"familia":"lectura-formas","id":"LA-04"},{"clase":"construccion","en":"Tell me about my expenses","es":"¿Qué hay de mis gastos?","esperada":{"cifras":["$1,209.99","$499.99"],"familia":"relator","sustancia":"El «qué hay de» y el «tell me about my»: el mismo relato del gasto de LA-02 por la boca corta.","tipo":"responde"},"familia":"lectura-formas","id":"LA-05"},{"clase":"construccion","en":"Tell me about my income","es":"Cuéntame de mis ingresos","esperada":{"cifras":["$1,500.00"],"familia":"relator","sustancia":"El «cuéntame de» imperativo: el relato del ingreso, $1,500.00 en octubre.","tipo":"responde"},"familia":"lectura-formas","id":"LA-06"},{"clase":"construccion","en":"What do you know about my debts?","es":"¿Qué me dices de mis deudas?","esperada":{"cifras":["$700.00","$500.00"],"familia":"relator","sustancia":"EL ESPÉCIMEN DEL TELÉFONO (cacería 2026-12-07, clase 6): «Que me dices de mis deudas» callaba en los tres libros. El «qué me dices de» y el «what do you know about my» son la misma boca del saber.","tipo":"responde"},"familia":"lectura-formas","id":"LA-07"},{"clase":"construccion","en":"Tell me something you don't know about my income","es":"Dime algo que no sepas sobre mis ingresos","esperada":{"cifras":["$1,500.00"],"familia":"falta","sustancia":"LA CANÓNICA DE LA FALTA DEL TEMA (ola 676): la falta declara primero lo que el libro sí guarda del tema (entraron $1,500.00) y nombra el dato que nunca entra: el ingreso que no se anota.","tipo":"responde"},"familia":"lectura-formas","id":"LA-08"},{"clase":"construccion","en":"What don't you know about my expenses?","es":"¿Qué no sabes de mis gastos?","esperada":{"cifras":["$1,209.99"],"familia":"falta","sustancia":"La falta del gasto: salieron $1,209.99 anotados; lo que no se sabe es el gasto sin papel.","tipo":"responde"},"familia":"lectura-formas","id":"LA-09"},{"clase":"construccion","en":"What don't you know about my debts?","es":"¿Qué te falta saber de mis deudas?","esperada":{"cifras":["$700.00"],"familia":"falta","sustancia":"El «qué te falta saber» y el «what don't you know»: la falta de la deuda nombra la deuda no anotada (el préstamo de palabra, la cuenta de la tienda).","tipo":"responde"},"familia":"lectura-formas","id":"LA-10"},{"clase":"construccion","en":"What don't you know about my savings?","es":"¿Qué no sabes de mis ahorros?","esperada":{"cifras":["$1,000.00"],"familia":"falta","sustancia":"La falta del ahorro: el libro guarda $1,000.00; lo que no sabe es el dinero guardado fuera del libro.","tipo":"responde"},"familia":"lectura-formas","id":"LA-11"},{"clase":"construccion","en":"Will I be broke by the end of the year?","es":"¿Será que me quedo pobre a fin de año?","esperada":{"cifras":["$2,280.02"],"familia":"proyeccion","sustancia":"LA CANÓNICA DEL HORIZONTE (ola 676): el estado a una fecha lo lee el CAMINO. El camino llega al 30 de noviembre con $2,280.02 libres y lo declara; hasta fin de año no camina y ninguna cifra se inventa pasado su horizonte. En inglés la figurada servía el mes en curso ignorando la fecha.","tipo":"responde"},"familia":"lectura-formas","id":"LA-12"},{"clase":"construccion","en":"Will I end up broke by the end of the year?","es":"¿Será que me quedo sin dinero a fin de año?","esperada":{"cifras":["$2,280.02"],"familia":"proyeccion","sustancia":"El «sin dinero» y el «end up broke»: la misma lectura del camino de LA-12.","tipo":"responde"},"familia":"lectura-formas","id":"LA-13"},{"clase":"construccion","en":"Will I be okay by the end of the year?","es":"¿Voy a estar bien a fin de año?","esperada":{"cifras":["$2,280.02"],"familia":"proyeccion","sustancia":"El estado en positivo («estar bien», «be okay») con su fecha: también es pregunta del camino, no de la figura del mes.","tipo":"responde"},"familia":"lectura-formas","id":"LA-14"},{"clase":"construccion","en":"What's missing this month?","es":"¿Qué me falta este mes?","esperada":{"familia":"ausencia","sustancia":"LA VECINA DE LA FALTA: el «qué me falta» sin «saber» y sin tema es la ausencia del libro, no la falta del tema — la puerta de la lectura no la toma.","tipo":"vecina"},"familia":"lectura-formas","id":"LA-15"},{"clase":"construccion","en":"Am I broke?","es":"¿Estoy palmado?","esperada":{"cifras":["$290.01"],"familia":"figurada","sustancia":"LA VECINA DE LA FIGURA: el estado SIN fecha nombrada sigue siendo de la figurada, que lo lee contra los pagos del mes ($290.01 quedan). El brazo del horizonte exige su fecha.","tipo":"vecina"},"familia":"lectura-formas","id":"LA-16"}]
+[
+ {
+  "clase": "construccion",
+  "en": "What should I know about my income?",
+  "es": "¿Qué debo saber sobre mis ganancias?",
+  "esperada": {
+   "cifras": [
+    "$1,500"
+   ],
+   "familia": "relator",
+   "sustancia": "LA CANÓNICA DEL SABER (ola 676): el marco «qué debo saber sobre mi tema» enruta al relato DEL TEMA — en octubre entraron $1,500.00 (Salario). Antes de la puerta: silencio en español y la deriva contestando el marco sin el tema en inglés.",
+   "tipo": "responde"
+  },
+  "familia": "lectura-formas",
+  "id": "LA-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "What should I know about my expenses?",
+  "es": "¿Qué debo saber sobre mis gastos?",
+  "esperada": {
+   "cifras": [
+    "$1,209.99",
+    "$499.99"
+   ],
+   "familia": "relator",
+   "sustancia": "El relato del gasto: en octubre salieron $1,209.99 y la mayor partida fue Casa con $499.99. La deriva daba la misma respuesta para gastos que para ingresos; la puerta oye el tema.",
+   "tipo": "responde"
+  },
+  "familia": "lectura-formas",
+  "id": "LA-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "What should I know about my debts?",
+  "es": "¿Qué debo saber sobre mis deudas?",
+  "esperada": {
+   "cifras": [
+    "$700",
+    "$500"
+   ],
+   "familia": "relator",
+   "sustancia": "El relato de la deuda: $700.00 entre 2 deudas, la mayor el préstamo del Banco con $500.00.",
+   "tipo": "responde"
+  },
+  "familia": "lectura-formas",
+  "id": "LA-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "What should I know about my savings?",
+  "es": "¿Qué debo saber sobre mis ahorros?",
+  "esperada": {
+   "cifras": [
+    "$1,000"
+   ],
+   "familia": "ahorros",
+   "sustancia": "El tema ahorros delega en su propia casa, que ya oía la forma: $1,000.00 guardados. La puerta no firma dos veces la misma lectura.",
+   "tipo": "responde"
+  },
+  "familia": "lectura-formas",
+  "id": "LA-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "Tell me about my expenses",
+  "es": "¿Qué hay de mis gastos?",
+  "esperada": {
+   "cifras": [
+    "$1,209.99",
+    "$499.99"
+   ],
+   "familia": "relator",
+   "sustancia": "El «qué hay de» y el «tell me about my»: el mismo relato del gasto de LA-02 por la boca corta.",
+   "tipo": "responde"
+  },
+  "familia": "lectura-formas",
+  "id": "LA-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "Tell me about my income",
+  "es": "Cuéntame de mis ingresos",
+  "esperada": {
+   "cifras": [
+    "$1,500"
+   ],
+   "familia": "relator",
+   "sustancia": "El «cuéntame de» imperativo: el relato del ingreso, $1,500.00 en octubre.",
+   "tipo": "responde"
+  },
+  "familia": "lectura-formas",
+  "id": "LA-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "What do you know about my debts?",
+  "es": "¿Qué me dices de mis deudas?",
+  "esperada": {
+   "cifras": [
+    "$700",
+    "$500"
+   ],
+   "familia": "relator",
+   "sustancia": "EL ESPÉCIMEN DEL TELÉFONO (cacería 2026-12-07, clase 6): «Que me dices de mis deudas» callaba en los tres libros. El «qué me dices de» y el «what do you know about my» son la misma boca del saber.",
+   "tipo": "responde"
+  },
+  "familia": "lectura-formas",
+  "id": "LA-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Tell me something you don't know about my income",
+  "es": "Dime algo que no sepas sobre mis ingresos",
+  "esperada": {
+   "cifras": [
+    "$1,500"
+   ],
+   "familia": "falta",
+   "sustancia": "LA CANÓNICA DE LA FALTA DEL TEMA (ola 676): la falta declara primero lo que el libro sí guarda del tema (entraron $1,500.00) y nombra el dato que nunca entra: el ingreso que no se anota.",
+   "tipo": "responde"
+  },
+  "familia": "lectura-formas",
+  "id": "LA-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "What don't you know about my expenses?",
+  "es": "¿Qué no sabes de mis gastos?",
+  "esperada": {
+   "cifras": [
+    "$1,209.99"
+   ],
+   "familia": "falta",
+   "sustancia": "La falta del gasto: salieron $1,209.99 anotados; lo que no se sabe es el gasto sin papel.",
+   "tipo": "responde"
+  },
+  "familia": "lectura-formas",
+  "id": "LA-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "What don't you know about my debts?",
+  "es": "¿Qué te falta saber de mis deudas?",
+  "esperada": {
+   "cifras": [
+    "$700"
+   ],
+   "familia": "falta",
+   "sustancia": "El «qué te falta saber» y el «what don't you know»: la falta de la deuda nombra la deuda no anotada (el préstamo de palabra, la cuenta de la tienda).",
+   "tipo": "responde"
+  },
+  "familia": "lectura-formas",
+  "id": "LA-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "What don't you know about my savings?",
+  "es": "¿Qué no sabes de mis ahorros?",
+  "esperada": {
+   "cifras": [
+    "$1,000"
+   ],
+   "familia": "falta",
+   "sustancia": "La falta del ahorro: el libro guarda $1,000.00; lo que no sabe es el dinero guardado fuera del libro.",
+   "tipo": "responde"
+  },
+  "familia": "lectura-formas",
+  "id": "LA-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will I be broke by the end of the year?",
+  "es": "¿Será que me quedo pobre a fin de año?",
+  "esperada": {
+   "cifras": [
+    "$2,280.02"
+   ],
+   "familia": "proyeccion",
+   "sustancia": "LA CANÓNICA DEL HORIZONTE (ola 676): el estado a una fecha lo lee el CAMINO. El camino llega al 30 de noviembre con $2,280.02 libres y lo declara; hasta fin de año no camina y ninguna cifra se inventa pasado su horizonte. En inglés la figurada servía el mes en curso ignorando la fecha.",
+   "tipo": "responde"
+  },
+  "familia": "lectura-formas",
+  "id": "LA-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will I end up broke by the end of the year?",
+  "es": "¿Será que me quedo sin dinero a fin de año?",
+  "esperada": {
+   "cifras": [
+    "$2,280.02"
+   ],
+   "familia": "proyeccion",
+   "sustancia": "El «sin dinero» y el «end up broke»: la misma lectura del camino de LA-12.",
+   "tipo": "responde"
+  },
+  "familia": "lectura-formas",
+  "id": "LA-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will I be okay by the end of the year?",
+  "es": "¿Voy a estar bien a fin de año?",
+  "esperada": {
+   "cifras": [
+    "$2,280.02"
+   ],
+   "familia": "proyeccion",
+   "sustancia": "El estado en positivo («estar bien», «be okay») con su fecha: también es pregunta del camino, no de la figura del mes.",
+   "tipo": "responde"
+  },
+  "familia": "lectura-formas",
+  "id": "LA-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "What's missing this month?",
+  "es": "¿Qué me falta este mes?",
+  "esperada": {
+   "familia": "ausencia",
+   "sustancia": "LA VECINA DE LA FALTA: el «qué me falta» sin «saber» y sin tema es la ausencia del libro, no la falta del tema — la puerta de la lectura no la toma.",
+   "tipo": "vecina"
+  },
+  "familia": "lectura-formas",
+  "id": "LA-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "Am I broke?",
+  "es": "¿Estoy palmado?",
+  "esperada": {
+   "cifras": [
+    "$290.01"
+   ],
+   "familia": "figurada",
+   "sustancia": "LA VECINA DE LA FIGURA: el estado SIN fecha nombrada sigue siendo de la figurada, que lo lee contra los pagos del mes ($290.01 quedan). El brazo del horizonte exige su fecha.",
+   "tipo": "vecina"
+  },
+  "familia": "lectura-formas",
+  "id": "LA-16"
+ }
+]

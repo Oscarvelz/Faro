@@ -5,7 +5,7 @@
   "es": "Mis ahorros son $600, ¿verdad?",
   "esperada": {
    "cifras": [
-    "$600.00"
+    "$600"
    ],
    "familia": "confirmacion",
    "sustancia": "la afirmación sobre el guardado se juzga contra el stock: sí, exacto, $600.00",
@@ -20,9 +20,9 @@
   "es": "Tengo $500 guardados, ¿cierto?",
   "esperada": {
    "cifras": [
-    "$600.00",
-    "$500.00",
-    "$100.00"
+    "$600",
+    "$500",
+    "$100"
    ],
    "familia": "confirmacion",
    "sustancia": "no: lo guardado es $600.00, no $500.00 — la diferencia, $100.00, va dicha",
@@ -37,9 +37,9 @@
   "es": "¿Es cierto que tengo $700 en el colchón?",
   "esperada": {
    "cifras": [
-    "$600.00",
-    "$700.00",
-    "$100.00"
+    "$600",
+    "$700",
+    "$100"
    ],
    "familia": "confirmacion",
    "sustancia": "el colchón y el set aside son el mismo stock: no, son $600.00, no $700.00",
@@ -54,7 +54,7 @@
   "es": "¿Gasté $80 en zapatos?",
   "esperada": {
    "cifras": [
-    "$80.00"
+    "$80"
    ],
    "familia": "confirmacion",
    "sustancia": "la afirmación de un gasto con su filtro: sí, exacto, $80.00 en zapatos este mes",
@@ -69,8 +69,8 @@
   "es": "¿Gasté $100 en zapatos?",
   "esperada": {
    "cifras": [
-    "$80.00",
-    "$100.00"
+    "$80",
+    "$100"
    ],
    "familia": "confirmacion",
    "sustancia": "no: en zapatos fueron $80.00, no los $100.00 afirmados",
@@ -85,8 +85,8 @@
   "es": "Este mes gasté $1,000, ¿verdad?",
   "esperada": {
    "cifras": [
-    "$1,040.00",
-    "$1,000.00"
+    "$1,040",
+    "$1,000"
    ],
    "familia": "confirmacion",
    "sustancia": "el gasto del mes sin filtro: no, fueron $1,040.00, no $1,000.00",
@@ -101,7 +101,7 @@
   "es": "¿Gasté $1,040 este mes?",
   "esperada": {
    "cifras": [
-    "$1,040.00"
+    "$1,040"
    ],
    "familia": "confirmacion",
    "sustancia": "sí, exacto: el mes suma $1,040.00 de gasto",
@@ -116,8 +116,8 @@
   "es": "¿Carlos me debe más que Alvin?",
   "esperada": {
    "cifras": [
-    "$200.00",
-    "$50.00"
+    "$200",
+    "$50"
    ],
    "familia": "confirmacion",
    "sustancia": "la comparación afirmada entre dos que me deben: sí, Carlos $200.00 contra Alvin $50.00",
@@ -132,8 +132,8 @@
   "es": "¿Alvin me debe más que Carlos?",
   "esperada": {
    "cifras": [
-    "$50.00",
-    "$200.00"
+    "$50",
+    "$200"
    ],
    "familia": "confirmacion",
    "sustancia": "no: Alvin te debe $50.00 y Carlos $200.00 — no es Alvin quien más te debe de los dos",
@@ -161,7 +161,7 @@
   "es": "Este mes no gasté nada, ¿verdad?",
   "esperada": {
    "cifras": [
-    "$1,040.00"
+    "$1,040"
    ],
    "familia": "confirmacion",
    "sustancia": "el cero del mes es falso: sí gastaste, $1,040.00 en 6 salidas, nombradas",
@@ -176,7 +176,7 @@
   "es": "Pagué la tarjeta dos veces este mes, ¿verdad?",
   "esperada": {
    "cifras": [
-    "$100.00"
+    "$100"
    ],
    "familia": "confirmacion",
    "sustancia": "el hecho contable sin monto afirmado se juzga contando: sí, dos pagos de $100.00 en el mes",
@@ -191,7 +191,7 @@
   "es": "¿Pagué $200 de la tarjeta este mes?",
   "esperada": {
    "cifras": [
-    "$200.00"
+    "$200"
    ],
    "familia": "confirmacion",
    "sustancia": "el monto pagado con su filtro se juzga contra la suma del período: sí, exacto, $200.00",
@@ -206,7 +206,7 @@
   "es": "¿Gasté $680 el mes pasado?",
   "esperada": {
    "cifras": [
-    "$680.00"
+    "$680"
    ],
    "familia": "confirmacion",
    "sustancia": "el período nombrado manda: el mes pasado fueron $680.00, exacto",
@@ -221,7 +221,7 @@
   "es": "¿Gasté $250 en el súper este mes?",
   "esperada": {
    "cifras": [
-    "$250.00"
+    "$250"
    ],
    "familia": "confirmacion",
    "sustancia": "el ciudadano nombrado por su nombre del libro: sí, exacto, $250.00 en el súper",
@@ -236,8 +236,8 @@
   "es": "¿Pagué $150 de la tarjeta este mes?",
   "esperada": {
    "cifras": [
-    "$200.00",
-    "$150.00"
+    "$200",
+    "$150"
    ],
    "familia": "confirmacion",
    "sustancia": "no: de la tarjeta fueron $200.00 en el mes, no $150.00",
@@ -252,7 +252,7 @@
   "es": "Pagué la renta dos veces este mes, ¿verdad?",
   "esperada": {
    "cifras": [
-    "$450.00"
+    "$450"
    ],
    "familia": "confirmacion",
    "sustancia": "el dos veces falso se juzga contando: no, consta un solo pago de renta, $450.00",
@@ -267,7 +267,7 @@
   "es": "Carlos me debe $200, ¿verdad?",
   "esperada": {
    "cifras": [
-    "$200.00"
+    "$200"
    ],
    "familia": "deudas",
    "sustancia": "la afirmación sobre una deuda la contesta su familia con la cifra: Carlos te debe $200.00",
@@ -282,7 +282,7 @@
   "es": "Alvin me debe $80, ¿cierto?",
   "esperada": {
    "cifras": [
-    "$50.00"
+    "$50"
    ],
    "familia": "deudas",
    "sustancia": "la cifra afirmada no es la del libro y deudas la corrige con la suya: Alvin te debe $50.00",
@@ -299,7 +299,7 @@
    "tipo": "vecina",
    "familia": "deudas",
    "cifras": [
-    "$200.00"
+    "$200"
    ],
    "sustancia": "la afirmación cae en el lado contrario y deudas lo dice: al revés, es Carlos quien te debe $200.00"
   },
@@ -312,7 +312,7 @@
   "es": "¿Ya pagué la renta de octubre?",
   "esperada": {
    "cifras": [
-    "$450.00"
+    "$450"
    ],
    "familia": "ya-pague",
    "sustancia": "confirmar un pago concreto es ya-pagué, no esta familia: sí, $450.00 el 1 de octubre",
@@ -327,7 +327,7 @@
   "es": "¿Cuánto gasté en el súper este mes?",
   "esperada": {
    "cifras": [
-    "$250.00"
+    "$250"
    ],
    "familia": "historia",
    "sustancia": "la pregunta sin afirmación es historia llana: $250.00 en el súper este mes",
@@ -342,7 +342,7 @@
   "es": "¿Cuánto me falta para juntar $1,000?",
   "esperada": {
    "cifras": [
-    "$400.00"
+    "$400"
    ],
    "familia": "meta",
    "sustancia": "con $600.00 guardados, para juntar $1,000 faltan $400.00: es meta, no un juicio",
@@ -357,7 +357,7 @@
   "es": "Si aparto $200 al mes, ¿cuánto junto en 6 meses?",
   "esperada": {
    "cifras": [
-    "$1,800.00"
+    "$1,800"
    ],
    "familia": "proyeccion",
    "sustancia": "el ritmo con su horizonte es proyección: $600.00 de hoy y seis aportes de $200.00",

@@ -5,7 +5,7 @@
   "es": "me llegó un cobro de 1500, ¿qué es?",
   "esperada": {
    "cifras": [
-    "$1,500.00"
+    "$1,500"
    ],
    "familia": "identidad",
    "sustancia": "El monto 1500 es el Salario: un ingreso anotado.",
@@ -20,7 +20,7 @@
   "es": "¿y el de 1500 qué es?",
   "esperada": {
    "cifras": [
-    "$1,500.00"
+    "$1,500"
    ],
    "familia": "identidad",
    "sustancia": "El deíctico por monto resuelve al Salario.",
@@ -35,7 +35,7 @@
   "es": "ese cobro de 25 qué es",
   "esperada": {
    "cifras": [
-    "$25.00"
+    "$25"
    ],
    "familia": "identidad",
    "sustancia": "El cobro de 25 es la Librería.",
@@ -50,7 +50,7 @@
   "es": "oye, ¿lo de 450?",
   "esperada": {
    "cifras": [
-    "$450.00"
+    "$450"
    ],
    "familia": "identidad",
    "sustancia": "Lo de 450 es la Renta.",
@@ -65,7 +65,7 @@
   "es": "¿qué es el cargo de 1500?",
   "esperada": {
    "cifras": [
-    "$1,500.00"
+    "$1,500"
    ],
    "familia": "identidad",
    "sustancia": "El cargo de 1500 es el Salario.",
@@ -80,7 +80,7 @@
   "es": "¿qué es esto de 30?",
   "esperada": {
    "cifras": [
-    "$30.00"
+    "$30"
    ],
    "familia": "identidad",
    "sustancia": "Lo de 30 es el Gimnasio, dos veces anotado.",
@@ -108,7 +108,7 @@
   "es": "¿qué es lo del súper?",
   "esperada": {
    "cifras": [
-    "$250.00"
+    "$250"
    ],
    "familia": "identidad",
    "sustancia": "Lo del súper es el gasto Súper de 250.",
@@ -138,7 +138,7 @@
   "es": "¿De qué es el cargo de $50?",
   "esperada": {
    "cifras": [
-    "$50.00"
+    "$50"
    ],
    "familia": "cargo",
    "sustancia": "El «¿de qué es?» es de cargo, no de identidad (IV-05).",
@@ -207,7 +207,7 @@
   "es": "me salió lo de 80 otra vez, ¿qué es?",
   "esperada": {
    "cifras": [
-    "$80.00",
+    "$80",
     "Tintorería",
     "Farmacia"
    ],
@@ -224,7 +224,7 @@
   "es": "¿y eso de 250 qué es?",
   "esperada": {
    "cifras": [
-    "$250.00"
+    "$250"
    ],
    "familia": "identidad",
    "sustancia": "Eso de 250 es el Súper.",
@@ -239,7 +239,7 @@
   "es": "oye y el de 80?",
   "esperada": {
    "cifras": [
-    "$80.00",
+    "$80",
     "Tintorería",
     "Farmacia"
    ],
@@ -256,7 +256,7 @@
   "es": "¿qué es eso de internet?",
   "esperada": {
    "cifras": [
-    "$50.00"
+    "$50"
    ],
    "familia": "identidad",
    "sustancia": "Eso de internet es la suscripción Internet de 50.",
@@ -306,7 +306,7 @@
   "es": "¿qué es la renta?",
   "esperada": {
    "cifras": [
-    "$450.00"
+    "$450"
    ],
    "familia": "identidad",
    "sustancia": "OLA 652 (control): el ciudadano con líneas se identifica entero en los dos idiomas.",

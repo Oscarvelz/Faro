@@ -1,1 +1,538 @@
-[{"clase":"construccion","en":"What is my savings rate?","es":"¿Cuál es mi tasa de ahorro?","esperada":{"cifras":["$450.00","$1,500.00","30%","20%"],"familia":"tasa","sustancia":"La canónica: la tasa es lo apartado entre lo que entró, con su derivación — $450 de $1,500 = 30% — juzgada contra las dos varas en orden: primero la propia (el promedio medido, 20%: va por encima) y después la publicada (50·30·20, el ahorro en el 20%: está en la marca). La tendencia se dice: subió desde el 20% del mes anterior.","tipo":"responde"},"familia":"tasa","id":"TA-01"},{"clase":"construccion","en":"What percentage of my income do I save?","es":"¿Qué porcentaje de mi ingreso ahorro?","esperada":{"cifras":["30%"],"familia":"tasa","sustancia":"La razón preguntada por su porcentaje con la palabra ingreso al lado: la misma medida completa.","tipo":"responde"},"familia":"tasa","id":"TA-02"},{"clase":"construccion","en":"Am I saving enough?","es":"¿Estoy ahorrando lo suficiente?","esperada":{"cifras":["30%"],"familia":"tasa","sustancia":"El «suficiente» se contesta con la medida contra las varas, no con un sí suelto: la tasa y sus dos referencias son el juicio.","tipo":"responde"},"familia":"tasa","id":"TA-03"},{"clase":"construccion","en":"Am I saving more than last month?","es":"¿Ahorro más que el mes pasado?","esperada":{"cifras":["30%","20%"],"familia":"tasa","sustancia":"La comparación contra el mes anterior la trae la tendencia del veredicto: subió desde el 20%.","tipo":"responde"},"familia":"tasa","id":"TA-04"},{"clase":"construccion","en":"What part of my income do I end up saving?","es":"¿Qué parte de mi ingreso termino guardando?","esperada":{"cifras":["30%"],"familia":"tasa","sustancia":"LA PARTE BILINGÜE (cura de esta pasada): la voz de la parte solo traía «parte» en español — «part» callaba en inglés. La parte de la tasa siempre nombra su fuente (el ingreso), nunca el montón.","tipo":"responde"},"familia":"tasa","id":"TA-05"},{"clase":"construccion","en":"Did I save a lot or a little for what I earned?","es":"¿Ahorré mucho o poco para lo que gané?","esperada":{"cifras":["30%"],"familia":"tasa","sustancia":"EL JUICIO BILINGÜE (cura de esta pasada): la voz del juicio traía los verbos solo en español; «did I save a lot or a little for what I earned?» callaba. El juicio de lo apartado contra lo que entró se contesta con la medida.","tipo":"responde"},"familia":"tasa","id":"TA-06"},{"clase":"construccion","en":"Am I saving a bigger share than usual?","es":"¿Estoy ahorrando más proporción que de costumbre?","esperada":{"cifras":["30%"],"familia":"tasa","sustancia":"LA COMPARACIÓN CONTRA LA COSTUMBRE (cura de esta pasada): la voz de la referencia no oía «bigger… than usual» y el inglés recibía el saldo guardado de ahorros. Contra la costumbre se juzga con el promedio propio, que el veredicto trae.","tipo":"responde"},"familia":"tasa","id":"TA-07"},{"clase":"construccion","en":"What percentage of what came in did I manage to save this year?","es":"¿Qué porcentaje de lo que entró logré ahorrar este año?","esperada":{"cifras":["30%"],"familia":"tasa","sustancia":"La forma larga de la cuenta de cobertura que la Novedad de su ola anunció: el porcentaje de lo que entró, con «este año» en la frase — el veredicto declara su mes («Este mes») sin disfrazar el alcance.","tipo":"responde"},"familia":"tasa","id":"TA-08"},{"clase":"construccion","en":"What portion of my salary do I save?","es":"¿Qué porción de mi sueldo guardo?","esperada":{"cifras":["30%"],"familia":"tasa","sustancia":"«Portion» tampoco estaba en la voz de la parte (solo «porcion»): curado con la misma cura de TA-05.","tipo":"responde"},"familia":"tasa","id":"TA-09"},{"clase":"construccion","en":"Do I save a good part of what I earn?","es":"¿Ahorro una buena parte de lo que gano?","esperada":{"cifras":["30%"],"familia":"tasa","sustancia":"La parte con juicio («una buena parte») se mide igual: la respuesta da la tasa y las varas, y la persona juzga si es buena.","tipo":"responde"},"familia":"tasa","id":"TA-10"},{"clase":"construccion","en":"Did I put away little this month for what came in?","es":"¿Guardé poco este mes para lo que entró?","esperada":{"cifras":["30%"],"familia":"tasa","sustancia":"El verbo «put away» no era verbo de apartar para la puerta (cura de esta pasada): el juicio con «poco» y su fuente («para lo que entró») es la voz del juicio completa.","tipo":"responde"},"familia":"tasa","id":"TA-11"},{"clase":"construccion","en":"What's my savings rate so far?","es":"¿Qué tasa de ahorro llevo?","esperada":{"cifras":["30%"],"familia":"tasa","sustancia":"La forma que la propia respuesta de capacidades sugiere («pregúntame qué tasa de ahorro llevo»): llega a la misma medida.","tipo":"responde"},"familia":"tasa","id":"TA-12"},{"clase":"construccion","en":"What savings rate do you recommend?","es":"¿Qué tasa de ahorro recomiendas?","esperada":{"cifras":["30%","20%"],"familia":"tasa","sustancia":"La doctrina de la familia: la recomendación se contesta con la medida contra las referencias — la publicada nombrada como referencia y nunca como sentencia, y la vara que manda es la propia. No hay una tasa recetada suelta.","tipo":"responde"},"familia":"tasa","id":"TA-13"},{"clase":"construccion","en":"Is my savings rate good?","es":"¿Mi tasa de ahorro es buena?","esperada":{"cifras":["30%"],"familia":"tasa","sustancia":"El juicio de bondad es el juicio de la familia: la tasa contra su promedio y contra la guía, en ese orden.","tipo":"responde"},"familia":"tasa","id":"TA-14"},{"clase":"construccion","en":"What is the savings rate?","es":"¿Qué es la tasa de ahorro?","esperada":{"cifras":["30%"],"familia":"tasa","sustancia":"La definición atada a la cifra: se contesta con la medida del propio libro y su nota (el apartado anotado, no el residuo), que es como esta casa define sus lecturas.","tipo":"responde"},"familia":"tasa","id":"TA-15"},{"clase":"construccion","en":"Does the savings rate count what the month leaves over?","es":"¿La tasa de ahorro cuenta lo que sobra del mes?","esperada":{"cifras":["30%"],"familia":"tasa","nota":{"en":"not on what the month left over","es":"no sobre lo que el mes dejó libre"},"sustancia":"EL SILENCIO DEL REGISTRO DICHO EN VOZ ALTA: la tasa es del apartado anotado, no del residuo — la nota del veredicto lo declara palabra por palabra, y esta entrada la clava.","tipo":"responde"},"familia":"tasa","id":"TA-16"},{"clase":"construccion","en":"Do I save 30% of my income?","es":"¿Ahorro el 30% de mi ingreso?","esperada":{"cifras":["30%"],"familia":"tasa","sustancia":"La confirmación con cifra traída: la medida la confirma con su derivación, no con un sí.","tipo":"responde"},"familia":"tasa","id":"TA-17"},{"clase":"construccion","en":"What is my average monthly savings rate?","es":"¿Cuál es mi tasa de ahorro mensual promedio?","esperada":{"cifras":["30%","20%"],"familia":"tasa","sustancia":"La forma con «promedio» dentro sigue siendo la tasa (su nombre manda): el veredicto trae la del mes y el promedio medido como su primera vara.","tipo":"responde"},"familia":"tasa","id":"TA-18"},{"clase":"construccion","en":"How much should I save?","es":"¿Cuánto debería ahorrar?","esperada":{"cifras":{"en":["Settings target"],"es":["meta de Ajustes"]},"familia":"ahorros","sustancia":"El fallo del registro: «¿cuánto debería ahorrar?» es de ahorros — su vara es la meta de colchón de Ajustes, no la tasa.","tipo":"vecina"},"familia":"tasa","id":"TV-01"},{"clase":"construccion","en":"How much do I have saved?","es":"¿Cuánto tengo ahorrado?","esperada":{"cifras":["$900.00"],"familia":"ahorros","sustancia":"El guardado desnudo es el saldo de ahorros: ninguna voz de la razón lo trae y sigue en su casa.","tipo":"vecina"},"familia":"tasa","id":"TV-02"},{"clase":"construccion","en":"Not the percentage, the amount: how much did I set aside?","es":"No el porcentaje, la cantidad: ¿cuánto aparté?","esperada":{"cifras":["$900.00"],"familia":"ahorros","sustancia":"EL RECHAZO DEL PORCENTAJE, BILINGÜE (cura de esta pasada): quien rechaza el porcentaje en voz alta jamás pide la tasa — el inglés firmaba la tasa contra la orden expresa; la guarda ahora oye «not the percentage» y cede a ahorros como su gemelo.","tipo":"vecina"},"familia":"tasa","id":"TV-03"},{"clase":"construccion","en":"How much should I save to reach $1,000 at 12% interest?","es":"¿Cuánto debo ahorrar para juntar $1,000 con un interés del 12%?","esperada":{"cifras":["$900.00"],"familia":"ahorros","sustancia":"El interés nombrado cierra la puerta de la tasa sin su nombre explícito: el % de la frase es del interés de la meta, no el porcentaje apartado.","tipo":"vecina"},"familia":"tasa","id":"TV-04"},{"clase":"construccion","en":"Do you help with the savings rate or only with expenses?","es":"¿Me ayudas con la tasa de ahorro o solo con gastos?","esperada":{"cifras":{"en":["one of my readings"],"es":["una de mis lecturas"]},"familia":"capacidades","sustancia":"La sonda sobre el poder mismo es de capacidades, BILINGÜE (cura de esta pasada): la guarda de ayuda solo oía el español y el inglés recibía la tasa entera.","tipo":"vecina"},"familia":"tasa","id":"TV-05"},{"clase":"construccion","en":"What is the interest rate on my card?","es":"¿Cuál es la tasa de interés de mi tarjeta?","esperada":{"cifras":{"en":["price of owing money"],"es":["precio de deber dinero"]},"familia":"frontera","sustancia":"La otra «tasa» — la de interés — es definición de la frontera: el precio de deber dinero, y el libro no trae ninguna tarjeta con su tasa.","tipo":"vecina"},"familia":"tasa","id":"TV-06"},{"clase":"construccion","en":"How much is $100 in cordobas?","es":"¿Cuánto son $100 en córdobas?","esperada":{"cifras":["C$3,662.43"],"familia":"conversor","sustancia":"La tasa de cambio con monto es del conversor, a la tasa de la Mesa del libro.","tipo":"vecina"},"familia":"tasa","id":"TV-07"},{"clase":"construccion","en":"What is the euro exchange rate?","es":"¿Cuál es la tasa de cambio del euro?","esperada":{"cifras":{"en":["Exchange desk"],"es":["Mesa de cambio"]},"familia":"conversor","sustancia":"La tasa de cambio sin monto también es del conversor: en español nombra la de la Mesa y en inglés declara la invitada que falta — las dos son su voz.","tipo":"vecina"},"familia":"tasa","id":"TV-08"},{"clase":"construccion","en":"What is the interest rate in Japan?","es":"¿Cuál es la tasa de interés en Japón?","esperada":{"cifras":{"en":["price of owing money"],"es":["precio de deber dinero"]},"familia":"frontera","sustancia":"La tasa de interés de un país es la misma definición de la frontera: el libro no guarda tasas de países y la definición no finge una cifra.","tipo":"vecina"},"familia":"tasa","id":"TV-09"},{"clase":"construccion","en":"What is my spending rate?","es":"¿Cuál es mi tasa de gasto?","esperada":{"razon":"nadie","sustancia":"La «tasa de gasto» no es una lectura del libro: no hay razón de gasto contra ingreso construida, y la frase calla en los dos idiomas en vez de disfrazar el gasto de tasa.","tipo":"abstencion"},"familia":"tasa","id":"TX-01"},{"clase":"construccion","en":"At what rate does my debt grow?","es":"¿A qué tasa crece mi deuda?","esperada":{"razon":"otra-familia","sustancia":"El crecimiento de la deuda por su interés vive en las tasas anotadas de cada deuda, no en una razón suelta: en esta forma calla.","tipo":"abstencion"},"familia":"tasa","id":"TX-02"},{"clase":"construccion","en":"How much is the rate?","es":"¿Cuánto es la tasa?","esperada":{"razon":"aclaracion","sustancia":"«La tasa» a secas no dice cuál: ni la de ahorro, ni la de interés, ni la de cambio traen su marca, y ninguna puerta la adivina.","tipo":"abstencion"},"familia":"tasa","id":"TX-03"},{"clase":"construccion","en":"What was my savings rate in 2020?","es":"¿Cuál fue mi tasa de ahorro en 2020?","esperada":{"razon":"falta-dato","sustancia":"LA CURA DE ESTA PASADA, EN SU SITIO EXACTO: la tasa pedida como dato de un año distinto («¿cuál fue mi tasa en 2020?») recibía la de este mes firmada — cede, porque esta puerta no lee ese año. El juicio sobre un año («¿lo que ahorré en 2025 fue mucho para lo que gané?») no pide el dato: pide el juicio, y sigue firmando la tasa contra sus referencias, como clava la batería asentada del hueco 4.","tipo":"abstencion"},"familia":"tasa","id":"TX-04"},{"clase":"construccion","en":"What rate does the bank charge for a loan?","es":"¿Qué tasa cobra el banco por un préstamo?","esperada":{"razon":"nadie","sustancia":"La tasa que un banco cobra es dato del banco, no del libro: calla en los dos idiomas.","tipo":"abstencion"},"familia":"tasa","id":"TX-05"},{"clase":"construccion","en":"What interest rate does the bank pay for saving?","es":"¿Qué tasa de interés paga el banco por ahorrar?","esperada":{"razon":"falta-dato","sustancia":"Lo que el banco paga por ahorrar no lo guarda el libro: el español lo declara la familia de lo que falta y el inglés calla — las dos son la abstención honesta.","tipo":"abstencion"},"familia":"tasa","id":"TX-06"},{"clase":"construccion","en":"How much interest do I earn on my savings?","es":"¿Cuánto interés gano con mi ahorro?","esperada":{"razon":"falta-dato","sustancia":"El interés ganado no lo anotan las líneas de ahorro (anotan lo que la persona apartó): la familia de lo que falta lo declara en los dos idiomas.","tipo":"abstencion"},"familia":"tasa","id":"TX-07"},{"clase":"construccion","en":"How much is the interest on $100 at 10%?","es":"¿Cuánto es el interés de $100 al 10%?","esperada":{"razon":"otra-familia","sustancia":"El interés de un monto suelto con su tasa traída no lo calcula ninguna puerta (la calculadora no hace interés sobre principal): calla en los dos idiomas.","tipo":"abstencion"},"familia":"tasa","id":"TX-08"}]
+[
+ {
+  "clase": "construccion",
+  "en": "What is my savings rate?",
+  "es": "¿Cuál es mi tasa de ahorro?",
+  "esperada": {
+   "cifras": [
+    "$450",
+    "$1,500",
+    "30%",
+    "20%"
+   ],
+   "familia": "tasa",
+   "sustancia": "La canónica: la tasa es lo apartado entre lo que entró, con su derivación — $450 de $1,500 = 30% — juzgada contra las dos varas en orden: primero la propia (el promedio medido, 20%: va por encima) y después la publicada (50·30·20, el ahorro en el 20%: está en la marca). La tendencia se dice: subió desde el 20% del mes anterior.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TA-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "What percentage of my income do I save?",
+  "es": "¿Qué porcentaje de mi ingreso ahorro?",
+  "esperada": {
+   "cifras": [
+    "30%"
+   ],
+   "familia": "tasa",
+   "sustancia": "La razón preguntada por su porcentaje con la palabra ingreso al lado: la misma medida completa.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TA-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "Am I saving enough?",
+  "es": "¿Estoy ahorrando lo suficiente?",
+  "esperada": {
+   "cifras": [
+    "30%"
+   ],
+   "familia": "tasa",
+   "sustancia": "El «suficiente» se contesta con la medida contra las varas, no con un sí suelto: la tasa y sus dos referencias son el juicio.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TA-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "Am I saving more than last month?",
+  "es": "¿Ahorro más que el mes pasado?",
+  "esperada": {
+   "cifras": [
+    "30%",
+    "20%"
+   ],
+   "familia": "tasa",
+   "sustancia": "La comparación contra el mes anterior la trae la tendencia del veredicto: subió desde el 20%.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TA-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "What part of my income do I end up saving?",
+  "es": "¿Qué parte de mi ingreso termino guardando?",
+  "esperada": {
+   "cifras": [
+    "30%"
+   ],
+   "familia": "tasa",
+   "sustancia": "LA PARTE BILINGÜE (cura de esta pasada): la voz de la parte solo traía «parte» en español — «part» callaba en inglés. La parte de la tasa siempre nombra su fuente (el ingreso), nunca el montón.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TA-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I save a lot or a little for what I earned?",
+  "es": "¿Ahorré mucho o poco para lo que gané?",
+  "esperada": {
+   "cifras": [
+    "30%"
+   ],
+   "familia": "tasa",
+   "sustancia": "EL JUICIO BILINGÜE (cura de esta pasada): la voz del juicio traía los verbos solo en español; «did I save a lot or a little for what I earned?» callaba. El juicio de lo apartado contra lo que entró se contesta con la medida.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TA-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "Am I saving a bigger share than usual?",
+  "es": "¿Estoy ahorrando más proporción que de costumbre?",
+  "esperada": {
+   "cifras": [
+    "30%"
+   ],
+   "familia": "tasa",
+   "sustancia": "LA COMPARACIÓN CONTRA LA COSTUMBRE (cura de esta pasada): la voz de la referencia no oía «bigger… than usual» y el inglés recibía el saldo guardado de ahorros. Contra la costumbre se juzga con el promedio propio, que el veredicto trae.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TA-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "What percentage of what came in did I manage to save this year?",
+  "es": "¿Qué porcentaje de lo que entró logré ahorrar este año?",
+  "esperada": {
+   "cifras": [
+    "30%"
+   ],
+   "familia": "tasa",
+   "sustancia": "La forma larga de la cuenta de cobertura que la Novedad de su ola anunció: el porcentaje de lo que entró, con «este año» en la frase — el veredicto declara su mes («Este mes») sin disfrazar el alcance.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TA-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "What portion of my salary do I save?",
+  "es": "¿Qué porción de mi sueldo guardo?",
+  "esperada": {
+   "cifras": [
+    "30%"
+   ],
+   "familia": "tasa",
+   "sustancia": "«Portion» tampoco estaba en la voz de la parte (solo «porcion»): curado con la misma cura de TA-05.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TA-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I save a good part of what I earn?",
+  "es": "¿Ahorro una buena parte de lo que gano?",
+  "esperada": {
+   "cifras": [
+    "30%"
+   ],
+   "familia": "tasa",
+   "sustancia": "La parte con juicio («una buena parte») se mide igual: la respuesta da la tasa y las varas, y la persona juzga si es buena.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TA-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I put away little this month for what came in?",
+  "es": "¿Guardé poco este mes para lo que entró?",
+  "esperada": {
+   "cifras": [
+    "30%"
+   ],
+   "familia": "tasa",
+   "sustancia": "El verbo «put away» no era verbo de apartar para la puerta (cura de esta pasada): el juicio con «poco» y su fuente («para lo que entró») es la voz del juicio completa.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TA-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "What's my savings rate so far?",
+  "es": "¿Qué tasa de ahorro llevo?",
+  "esperada": {
+   "cifras": [
+    "30%"
+   ],
+   "familia": "tasa",
+   "sustancia": "La forma que la propia respuesta de capacidades sugiere («pregúntame qué tasa de ahorro llevo»): llega a la misma medida.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TA-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "What savings rate do you recommend?",
+  "es": "¿Qué tasa de ahorro recomiendas?",
+  "esperada": {
+   "cifras": [
+    "30%",
+    "20%"
+   ],
+   "familia": "tasa",
+   "sustancia": "La doctrina de la familia: la recomendación se contesta con la medida contra las referencias — la publicada nombrada como referencia y nunca como sentencia, y la vara que manda es la propia. No hay una tasa recetada suelta.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TA-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is my savings rate good?",
+  "es": "¿Mi tasa de ahorro es buena?",
+  "esperada": {
+   "cifras": [
+    "30%"
+   ],
+   "familia": "tasa",
+   "sustancia": "El juicio de bondad es el juicio de la familia: la tasa contra su promedio y contra la guía, en ese orden.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TA-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the savings rate?",
+  "es": "¿Qué es la tasa de ahorro?",
+  "esperada": {
+   "cifras": [
+    "30%"
+   ],
+   "familia": "tasa",
+   "sustancia": "La definición atada a la cifra: se contesta con la medida del propio libro y su nota (el apartado anotado, no el residuo), que es como esta casa define sus lecturas.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TA-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "Does the savings rate count what the month leaves over?",
+  "es": "¿La tasa de ahorro cuenta lo que sobra del mes?",
+  "esperada": {
+   "cifras": [
+    "30%"
+   ],
+   "familia": "tasa",
+   "nota": {
+    "en": "not on what the month left over",
+    "es": "no sobre lo que el mes dejó libre"
+   },
+   "sustancia": "EL SILENCIO DEL REGISTRO DICHO EN VOZ ALTA: la tasa es del apartado anotado, no del residuo — la nota del veredicto lo declara palabra por palabra, y esta entrada la clava.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TA-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I save 30% of my income?",
+  "es": "¿Ahorro el 30% de mi ingreso?",
+  "esperada": {
+   "cifras": [
+    "30%"
+   ],
+   "familia": "tasa",
+   "sustancia": "La confirmación con cifra traída: la medida la confirma con su derivación, no con un sí.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TA-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my average monthly savings rate?",
+  "es": "¿Cuál es mi tasa de ahorro mensual promedio?",
+  "esperada": {
+   "cifras": [
+    "30%",
+    "20%"
+   ],
+   "familia": "tasa",
+   "sustancia": "La forma con «promedio» dentro sigue siendo la tasa (su nombre manda): el veredicto trae la del mes y el promedio medido como su primera vara.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TA-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should I save?",
+  "es": "¿Cuánto debería ahorrar?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Settings target"
+    ],
+    "es": [
+     "meta de Ajustes"
+    ]
+   },
+   "familia": "ahorros",
+   "sustancia": "El fallo del registro: «¿cuánto debería ahorrar?» es de ahorros — su vara es la meta de colchón de Ajustes, no la tasa.",
+   "tipo": "vecina"
+  },
+  "familia": "tasa",
+  "id": "TV-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have saved?",
+  "es": "¿Cuánto tengo ahorrado?",
+  "esperada": {
+   "cifras": [
+    "$900"
+   ],
+   "familia": "ahorros",
+   "sustancia": "El guardado desnudo es el saldo de ahorros: ninguna voz de la razón lo trae y sigue en su casa.",
+   "tipo": "vecina"
+  },
+  "familia": "tasa",
+  "id": "TV-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "Not the percentage, the amount: how much did I set aside?",
+  "es": "No el porcentaje, la cantidad: ¿cuánto aparté?",
+  "esperada": {
+   "cifras": [
+    "$900"
+   ],
+   "familia": "ahorros",
+   "sustancia": "EL RECHAZO DEL PORCENTAJE, BILINGÜE (cura de esta pasada): quien rechaza el porcentaje en voz alta jamás pide la tasa — el inglés firmaba la tasa contra la orden expresa; la guarda ahora oye «not the percentage» y cede a ahorros como su gemelo.",
+   "tipo": "vecina"
+  },
+  "familia": "tasa",
+  "id": "TV-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should I save to reach $1,000 at 12% interest?",
+  "es": "¿Cuánto debo ahorrar para juntar $1,000 con un interés del 12%?",
+  "esperada": {
+   "cifras": [
+    "$900"
+   ],
+   "familia": "ahorros",
+   "sustancia": "El interés nombrado cierra la puerta de la tasa sin su nombre explícito: el % de la frase es del interés de la meta, no el porcentaje apartado.",
+   "tipo": "vecina"
+  },
+  "familia": "tasa",
+  "id": "TV-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do you help with the savings rate or only with expenses?",
+  "es": "¿Me ayudas con la tasa de ahorro o solo con gastos?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "one of my readings"
+    ],
+    "es": [
+     "una de mis lecturas"
+    ]
+   },
+   "familia": "capacidades",
+   "sustancia": "La sonda sobre el poder mismo es de capacidades, BILINGÜE (cura de esta pasada): la guarda de ayuda solo oía el español y el inglés recibía la tasa entera.",
+   "tipo": "vecina"
+  },
+  "familia": "tasa",
+  "id": "TV-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the interest rate on my card?",
+  "es": "¿Cuál es la tasa de interés de mi tarjeta?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "price of owing money"
+    ],
+    "es": [
+     "precio de deber dinero"
+    ]
+   },
+   "familia": "frontera",
+   "sustancia": "La otra «tasa» — la de interés — es definición de la frontera: el precio de deber dinero, y el libro no trae ninguna tarjeta con su tasa.",
+   "tipo": "vecina"
+  },
+  "familia": "tasa",
+  "id": "TV-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is $100 in cordobas?",
+  "es": "¿Cuánto son $100 en córdobas?",
+  "esperada": {
+   "cifras": [
+    "C$3,662.43"
+   ],
+   "familia": "conversor",
+   "sustancia": "La tasa de cambio con monto es del conversor, a la tasa de la Mesa del libro.",
+   "tipo": "vecina"
+  },
+  "familia": "tasa",
+  "id": "TV-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the euro exchange rate?",
+  "es": "¿Cuál es la tasa de cambio del euro?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Exchange desk"
+    ],
+    "es": [
+     "Mesa de cambio"
+    ]
+   },
+   "familia": "conversor",
+   "sustancia": "La tasa de cambio sin monto también es del conversor: en español nombra la de la Mesa y en inglés declara la invitada que falta — las dos son su voz.",
+   "tipo": "vecina"
+  },
+  "familia": "tasa",
+  "id": "TV-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the interest rate in Japan?",
+  "es": "¿Cuál es la tasa de interés en Japón?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "price of owing money"
+    ],
+    "es": [
+     "precio de deber dinero"
+    ]
+   },
+   "familia": "frontera",
+   "sustancia": "La tasa de interés de un país es la misma definición de la frontera: el libro no guarda tasas de países y la definición no finge una cifra.",
+   "tipo": "vecina"
+  },
+  "familia": "tasa",
+  "id": "TV-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my spending rate?",
+  "es": "¿Cuál es mi tasa de gasto?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "La «tasa de gasto» no es una lectura del libro: no hay razón de gasto contra ingreso construida, y la frase calla en los dos idiomas en vez de disfrazar el gasto de tasa.",
+   "tipo": "abstencion"
+  },
+  "familia": "tasa",
+  "id": "TX-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "At what rate does my debt grow?",
+  "es": "¿A qué tasa crece mi deuda?",
+  "esperada": {
+   "razon": "otra-familia",
+   "sustancia": "El crecimiento de la deuda por su interés vive en las tasas anotadas de cada deuda, no en una razón suelta: en esta forma calla.",
+   "tipo": "abstencion"
+  },
+  "familia": "tasa",
+  "id": "TX-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is the rate?",
+  "es": "¿Cuánto es la tasa?",
+  "esperada": {
+   "razon": "aclaracion",
+   "sustancia": "«La tasa» a secas no dice cuál: ni la de ahorro, ni la de interés, ni la de cambio traen su marca, y ninguna puerta la adivina.",
+   "tipo": "abstencion"
+  },
+  "familia": "tasa",
+  "id": "TX-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my savings rate in 2020?",
+  "es": "¿Cuál fue mi tasa de ahorro en 2020?",
+  "esperada": {
+   "razon": "falta-dato",
+   "sustancia": "LA CURA DE ESTA PASADA, EN SU SITIO EXACTO: la tasa pedida como dato de un año distinto («¿cuál fue mi tasa en 2020?») recibía la de este mes firmada — cede, porque esta puerta no lee ese año. El juicio sobre un año («¿lo que ahorré en 2025 fue mucho para lo que gané?») no pide el dato: pide el juicio, y sigue firmando la tasa contra sus referencias, como clava la batería asentada del hueco 4.",
+   "tipo": "abstencion"
+  },
+  "familia": "tasa",
+  "id": "TX-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "What rate does the bank charge for a loan?",
+  "es": "¿Qué tasa cobra el banco por un préstamo?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "La tasa que un banco cobra es dato del banco, no del libro: calla en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "tasa",
+  "id": "TX-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "What interest rate does the bank pay for saving?",
+  "es": "¿Qué tasa de interés paga el banco por ahorrar?",
+  "esperada": {
+   "razon": "falta-dato",
+   "sustancia": "Lo que el banco paga por ahorrar no lo guarda el libro: el español lo declara la familia de lo que falta y el inglés calla — las dos son la abstención honesta.",
+   "tipo": "abstencion"
+  },
+  "familia": "tasa",
+  "id": "TX-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much interest do I earn on my savings?",
+  "es": "¿Cuánto interés gano con mi ahorro?",
+  "esperada": {
+   "razon": "falta-dato",
+   "sustancia": "El interés ganado no lo anotan las líneas de ahorro (anotan lo que la persona apartó): la familia de lo que falta lo declara en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "tasa",
+  "id": "TX-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is the interest on $100 at 10%?",
+  "es": "¿Cuánto es el interés de $100 al 10%?",
+  "esperada": {
+   "razon": "otra-familia",
+   "sustancia": "El interés de un monto suelto con su tasa traída no lo calcula ninguna puerta (la calculadora no hace interés sobre principal): calla en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "tasa",
+  "id": "TX-08"
+ }
+]

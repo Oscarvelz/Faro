@@ -1,1 +1,759 @@
-[{"clase":"construccion","en":"What day is it today?","es":"¿Qué día es hoy?","esperada":{"cifras":{"en":["Thursday, December 3, 2026"],"es":["jueves, 3 de diciembre de 2026"]},"familia":"calendario","sustancia":"El centro probado del espécimen: hoy es jueves 3 de diciembre de 2026.","tipo":"responde"},"familia":"canon-fecha","id":"CF-01"},{"clase":"construccion","en":"What day was yesterday?","es":"¿Qué día fue ayer?","esperada":{"cifras":{"en":["Wednesday, December 2, 2026"],"es":["miércoles, 2 de diciembre de 2026"]},"familia":"calendario","sustancia":"Deíctico −1 en forma completa, con su tiempo verbal: fue.","tipo":"responde"},"familia":"canon-fecha","id":"CF-02"},{"clase":"construccion","en":"What day was the day before yesterday?","es":"¿Qué día fue antier?","esperada":{"cifras":{"en":["Tuesday, December 1, 2026"],"es":["martes, 1 de diciembre de 2026"]},"familia":"calendario","sustancia":"Deíctico −2 en forma completa.","tipo":"responde"},"familia":"canon-fecha","id":"CF-03"},{"clase":"construccion","en":"What day will tomorrow be?","es":"¿Qué día será mañana?","esperada":{"cifras":{"en":["Friday, December 4, 2026"],"es":["viernes, 4 de diciembre de 2026"]},"familia":"calendario","sustancia":"Deíctico +1 en forma completa, con su tiempo verbal: será.","tipo":"responde"},"familia":"canon-fecha","id":"CF-04"},{"clase":"construccion","en":"What day will the day after tomorrow be?","es":"¿Qué día será pasado mañana?","esperada":{"cifras":{"en":["Saturday, December 5, 2026"],"es":["sábado, 5 de diciembre de 2026"]},"familia":"calendario","sustancia":"Deíctico +2 en forma completa.","tipo":"responde"},"familia":"canon-fecha","id":"CF-05"},{"clase":"construccion","en":"What day is Thursday?","es":"¿Qué día es el jueves?","esperada":{"cifras":{"en":["Thursday, December 3, 2026"],"es":["jueves, 3 de diciembre de 2026"]},"familia":"calendario","sustancia":"Regla (a) del canon: sin marca y el día nombrado es hoy mismo — es hoy.","tipo":"responde"},"familia":"canon-fecha","id":"CF-06"},{"clase":"construccion","en":"What day was last Thursday?","es":"¿Qué día fue el jueves pasado?","esperada":{"cifras":{"en":["November 26, 2026"],"es":["26 de noviembre de 2026"]},"familia":"calendario","sustancia":"El jueves pasado desde un jueves: −7, no hoy.","tipo":"responde"},"familia":"canon-fecha","id":"CF-07"},{"clase":"construccion","en":"What day will next Thursday be?","es":"¿Qué día será el jueves que viene?","esperada":{"cifras":{"en":["December 10, 2026"],"es":["10 de diciembre de 2026"]},"familia":"calendario","sustancia":"El jueves que viene desde un jueves: +7, no hoy.","tipo":"responde"},"familia":"canon-fecha","id":"CF-08"},{"clase":"construccion","en":"What day is this coming Sunday?","es":"¿Qué día es el domingo que viene?","esperada":{"cifras":{"en":["Sunday, December 6, 2026"],"es":["domingo, 6 de diciembre de 2026"]},"familia":"calendario","sustancia":"Regla (b) del canon: el domingo que viene es el primer domingo después de hoy, con la fecha entera escrita.","tipo":"responde"},"familia":"canon-fecha","id":"CF-09"},{"clase":"construccion","en":"What day was last Sunday?","es":"¿Qué día fue el domingo pasado?","esperada":{"cifras":{"en":["November 29, 2026"],"es":["29 de noviembre de 2026"]},"familia":"calendario","sustancia":"Día nombrado en dirección pasado, cruzando de mes.","tipo":"responde"},"familia":"canon-fecha","id":"CF-10"},{"clase":"construccion","en":"What day is Monday?","es":"¿Qué día es el lunes?","esperada":{"cifras":{"en":["December 7, 2026"],"es":["7 de diciembre de 2026"]},"familia":"calendario","sustancia":"Sin marca y el día nombrado no es hoy: la adjudicación del grupo lo resuelve hacia adelante, el primero después de hoy.","tipo":"responde"},"familia":"canon-fecha","id":"CF-11"},{"clase":"construccion","en":"What day was last Monday?","es":"¿Qué día fue el lunes pasado?","esperada":{"cifras":{"en":["November 30, 2026"],"es":["30 de noviembre de 2026"]},"familia":"calendario","sustancia":"Día nombrado en dirección pasado.","tipo":"responde"},"familia":"canon-fecha","id":"CF-12"},{"clase":"construccion","en":"What day will next Wednesday be?","es":"¿Qué día será el miércoles que viene?","esperada":{"cifras":{"en":["December 9, 2026"],"es":["9 de diciembre de 2026"]},"familia":"calendario","sustancia":"Día nombrado en dirección que viene.","tipo":"responde"},"familia":"canon-fecha","id":"CF-13"},{"clase":"construccion","en":"What day is Friday?","es":"¿Qué día es el viernes?","esperada":{"cifras":{"en":["December 4, 2026"],"es":["4 de diciembre de 2026"]},"familia":"calendario","sustancia":"Sin marca hacia adelante: el viernes es mañana.","tipo":"responde"},"familia":"canon-fecha","id":"CF-14"},{"clase":"construccion","en":"What day of the week is it today?","es":"¿Qué día de la semana es hoy?","esperada":{"cifras":{"en":["Thursday, December 3, 2026"],"es":["jueves, 3 de diciembre de 2026"]},"familia":"calendario","sustancia":"La forma con «de la semana» da el mismo hoy: invarianza de forma.","tipo":"responde"},"familia":"canon-fecha","id":"CF-15"},{"clase":"construccion","en":"And yesterday?","es":"¿Y ayer?","esperada":{"cifras":{"en":["Wednesday, December 2, 2026"],"es":["miércoles, 2 de diciembre de 2026"]},"familia":"calendario","sustancia":"EL ESPÉCIMEN: la forma elíptica da la misma fecha que la completa (invarianza 100%).","tipo":"responde"},"familia":"canon-fecha","id":"CF-16","previa":{"en":"What day is it today?","es":"¿Qué día es hoy?"}},{"clase":"construccion","en":"And tomorrow?","es":"¿Y mañana?","esperada":{"cifras":{"en":["Friday, December 4, 2026"],"es":["viernes, 4 de diciembre de 2026"]},"familia":"calendario","sustancia":"EL ESPÉCIMEN: el segundo vecino no hereda ningún intento del primero.","tipo":"responde"},"familia":"canon-fecha","id":"CF-17","previa":{"en":"What day is it today?","es":"¿Qué día es hoy?"}},{"clase":"construccion","en":"And the day before yesterday?","es":"¿Y antier?","esperada":{"cifras":{"en":["Tuesday, December 1, 2026"],"es":["martes, 1 de diciembre de 2026"]},"familia":"calendario","sustancia":"La elíptica del −2.","tipo":"responde"},"familia":"canon-fecha","id":"CF-18","previa":{"en":"What day is it today?","es":"¿Qué día es hoy?"}},{"clase":"construccion","en":"And Thursday?","es":"¿Y el jueves?","esperada":{"cifras":{"en":["Thursday, December 3, 2026"],"es":["jueves, 3 de diciembre de 2026"]},"familia":"calendario","sustancia":"La elíptica del día nombrado sin marca que es hoy: es hoy.","tipo":"responde"},"familia":"canon-fecha","id":"CF-19","previa":{"en":"What day is it today?","es":"¿Qué día es hoy?"}},{"clase":"construccion","en":"And this coming Sunday?","es":"¿Y el domingo que viene?","esperada":{"cifras":{"en":["Sunday, December 6, 2026"],"es":["domingo, 6 de diciembre de 2026"]},"familia":"calendario","sustancia":"La elíptica del día nombrado que viene.","tipo":"responde"},"familia":"canon-fecha","id":"CF-20","previa":{"en":"What day is it today?","es":"¿Qué día es hoy?"}},{"clase":"construccion","en":"And next Thursday?","es":"¿Y el jueves que viene?","esperada":{"cifras":{"en":["December 10, 2026"],"es":["10 de diciembre de 2026"]},"familia":"calendario","sustancia":"La elíptica del mismo día de semana que viene: +7.","tipo":"responde"},"familia":"canon-fecha","id":"CF-21","previa":{"en":"What day is it today?","es":"¿Qué día es hoy?"}},{"clase":"construccion","en":"And the day before yesterday?","es":"¿Y antier?","esperada":{"cifras":{"en":["Tuesday, December 1, 2026"],"es":["martes, 1 de diciembre de 2026"]},"familia":"calendario","sustancia":"EL ANCLA NO SE MUEVE: antier tras ayer se calcula desde hoy (1 de diciembre); desde ayer sería 30 de noviembre.","tipo":"responde"},"familia":"canon-fecha","id":"CF-22","intermedia":{"en":"And yesterday?","es":"¿Y ayer?"},"previa":{"en":"What day is it today?","es":"¿Qué día es hoy?"}},{"clase":"construccion","en":"And yesterday?","es":"¿Y ayer?","esperada":{"cifras":{"en":["Wednesday, December 2, 2026"],"es":["miércoles, 2 de diciembre de 2026"]},"familia":"calendario","sustancia":"EL ANCLA NO SE MUEVE: ayer tras mañana se calcula desde hoy (2 de diciembre); desde mañana sería 3.","tipo":"responde"},"familia":"canon-fecha","id":"CF-23","intermedia":{"en":"And tomorrow?","es":"¿Y mañana?"},"previa":{"en":"What day is it today?","es":"¿Qué día es hoy?"}},{"clase":"construccion","en":"And the next day?","es":"¿Y al día siguiente?","esperada":{"cifras":{"en":["Friday, December 4, 2026"],"es":["viernes, 4 de diciembre de 2026"]},"familia":"calendario","sustancia":"El cuarto tipo: el secuencial se mueve desde el último punto (hoy), no es un deíctico.","tipo":"responde"},"familia":"canon-fecha","id":"CF-24","previa":{"en":"What day is it today?","es":"¿Qué día es hoy?"}},{"clase":"construccion","en":"And the next day?","es":"¿Y al día siguiente?","esperada":{"cifras":{"en":["Saturday, December 5, 2026"],"es":["sábado, 5 de diciembre de 2026"]},"familia":"calendario","sustancia":"El secuencial encadenado avanza desde el último punto: dos pasos desde hoy dan el 5, no dos veces el 4.","tipo":"responde"},"familia":"canon-fecha","id":"CF-25","intermedia":{"en":"And the next day?","es":"¿Y al día siguiente?"},"previa":{"en":"What day is it today?","es":"¿Qué día es hoy?"}},{"clase":"construccion","en":"And the next day?","es":"¿Y al día siguiente?","esperada":{"cifras":{"en":["Saturday, December 5, 2026"],"es":["sábado, 5 de diciembre de 2026"]},"familia":"calendario","sustancia":"El secuencial tras un deíctico se mueve desde el punto del deíctico (mañana, 4), no desde hoy.","tipo":"responde"},"familia":"canon-fecha","id":"CF-26","previa":{"en":"What day will tomorrow be?","es":"¿Qué día será mañana?"}},{"clase":"construccion","en":"And the day before?","es":"¿Y al día anterior?","esperada":{"cifras":{"en":["Wednesday, December 2, 2026"],"es":["miércoles, 2 de diciembre de 2026"]},"familia":"calendario","sustancia":"El secuencial hacia atrás, espejo del siguiente.","tipo":"responde"},"familia":"canon-fecha","id":"CF-27","previa":{"en":"What day is it today?","es":"¿Qué día es hoy?"}},{"clase":"construccion","en":"And payday?","es":"¿Y el día de pago?","esperada":{"cifras":{"en":["I can't place that day as it came"],"es":["Ese día no lo logro ubicar así"]},"familia":"porque","puerta":"ninguna","sustancia":"Un día sin blanco resoluble cae en la reparación DE FECHA: corta, sin catálogo de cifras y sin puerta.","tipo":"vecina"},"familia":"canon-fecha","id":"CF-28","previa":{"en":"What day is it today?","es":"¿Qué día es hoy?"}},{"clase":"construccion","en":"And the due day?","es":"¿Y el día de cobro?","esperada":{"cifras":{"en":["I can't place that day as it came"],"es":["Ese día no lo logro ubicar así"]},"familia":"porque","puerta":"ninguna","sustancia":"REGLA B: un blanco nuevo (otro día) abre su propio conteo — la segunda reparación es la PRIMERA de su blanco, no la agotada.","tipo":"vecina"},"familia":"canon-fecha","id":"CF-29","intermedia":{"en":"And payday?","es":"¿Y el día de pago?"},"previa":{"en":"What day is it today?","es":"¿Qué día es hoy?"}},{"clase":"construccion","en":"And the due day?","es":"¿Y el día de cobro?","esperada":{"cifras":{"en":["The date I do know is today's: Thursday, December 3, 2026"],"es":["La fecha que sí sé es la de hoy: jueves, 3 de diciembre de 2026"]},"familia":"porque","puerta":"ninguna","sustancia":"REGLA C: el mismo blanco dos veces agota SU conteo y la salida dice la fecha que sí se sabe — jamás la puerta de la cifra (puerta: ninguna).","tipo":"vecina"},"familia":"canon-fecha","id":"CF-30","intermedia":{"en":"And the due day?","es":"¿Y el día de cobro?"},"previa":{"en":"What day is it today?","es":"¿Qué día es hoy?"}},{"clase":"construccion","en":"How many days does February 2024 have?","es":"¿Cuántos días tiene febrero de 2024?","esperada":{"cifras":["29"],"familia":"calendario","sustancia":"Control: el largo del mes nombrado (rama de la pasada 584) sigue intacto y no lo roba la rama nueva.","tipo":"vecina"},"familia":"canon-fecha","id":"CF-31"},{"clase":"construccion","en":"What day does the rent fall on?","es":"¿Qué día cae la renta?","esperada":{"cifras":{"en":["day 3"],"es":["el día 3"]},"familia":"calendario","sustancia":"Control: la cuota nombrada sin blanco de fecha sigue a su rama de vencimientos — la rama nueva no la roba.","tipo":"vecina"},"familia":"canon-fecha","id":"CF-32"},{"clase":"construccion","en":"And payday?","es":"¿Y el día de pago?","esperada":{"familia":"calendario","razon":"aclaracion","sustancia":"Sin marco no hay seguimiento: la elíptica suelta no inventa una madre.","tipo":"abstencion"},"familia":"canon-fecha","id":"CF-33"},{"clase":"construccion","en":"What day will the final exam be?","es":"¿Qué día será el examen final?","esperada":{"familia":"calendario","razon":"falta-dato","sustancia":"Un evento del mundo sin blanco de fecha ni dato en el libro: no se inventa su día.","tipo":"abstencion"},"familia":"canon-fecha","id":"CF-34"},{"clase":"construccion","en":"What day is the next holiday?","es":"¿Qué día es el próximo feriado?","esperada":{"familia":"calendario","razon":"falta-dato","sustancia":"«Próximo» sin día nombrado no es un blanco del espacio: el feriado no vive en el libro.","tipo":"abstencion"},"familia":"canon-fecha","id":"CF-35"}]
+[
+ {
+  "clase": "construccion",
+  "en": "What day is it today?",
+  "es": "¿Qué día es hoy?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Thursday, December 3, 2026"
+    ],
+    "es": [
+     "jueves, 3 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "El centro probado del espécimen: hoy es jueves 3 de diciembre de 2026.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day was yesterday?",
+  "es": "¿Qué día fue ayer?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Wednesday, December 2, 2026"
+    ],
+    "es": [
+     "miércoles, 2 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "Deíctico −1 en forma completa, con su tiempo verbal: fue.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day was the day before yesterday?",
+  "es": "¿Qué día fue antier?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Tuesday, December 1, 2026"
+    ],
+    "es": [
+     "martes, 1 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "Deíctico −2 en forma completa.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day will tomorrow be?",
+  "es": "¿Qué día será mañana?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Friday, December 4, 2026"
+    ],
+    "es": [
+     "viernes, 4 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "Deíctico +1 en forma completa, con su tiempo verbal: será.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day will the day after tomorrow be?",
+  "es": "¿Qué día será pasado mañana?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Saturday, December 5, 2026"
+    ],
+    "es": [
+     "sábado, 5 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "Deíctico +2 en forma completa.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day is Thursday?",
+  "es": "¿Qué día es el jueves?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Thursday, December 3, 2026"
+    ],
+    "es": [
+     "jueves, 3 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "Regla (a) del canon: sin marca y el día nombrado es hoy mismo — es hoy.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day was last Thursday?",
+  "es": "¿Qué día fue el jueves pasado?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "November 26, 2026"
+    ],
+    "es": [
+     "26 de noviembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "El jueves pasado desde un jueves: −7, no hoy.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day will next Thursday be?",
+  "es": "¿Qué día será el jueves que viene?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "December 10, 2026"
+    ],
+    "es": [
+     "10 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "El jueves que viene desde un jueves: +7, no hoy.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day is this coming Sunday?",
+  "es": "¿Qué día es el domingo que viene?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Sunday, December 6, 2026"
+    ],
+    "es": [
+     "domingo, 6 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "Regla (b) del canon: el domingo que viene es el primer domingo después de hoy, con la fecha entera escrita.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day was last Sunday?",
+  "es": "¿Qué día fue el domingo pasado?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "November 29, 2026"
+    ],
+    "es": [
+     "29 de noviembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "Día nombrado en dirección pasado, cruzando de mes.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day is Monday?",
+  "es": "¿Qué día es el lunes?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "December 7, 2026"
+    ],
+    "es": [
+     "7 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "Sin marca y el día nombrado no es hoy: la adjudicación del grupo lo resuelve hacia adelante, el primero después de hoy.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day was last Monday?",
+  "es": "¿Qué día fue el lunes pasado?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "November 30, 2026"
+    ],
+    "es": [
+     "30 de noviembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "Día nombrado en dirección pasado.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day will next Wednesday be?",
+  "es": "¿Qué día será el miércoles que viene?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "December 9, 2026"
+    ],
+    "es": [
+     "9 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "Día nombrado en dirección que viene.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day is Friday?",
+  "es": "¿Qué día es el viernes?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "December 4, 2026"
+    ],
+    "es": [
+     "4 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "Sin marca hacia adelante: el viernes es mañana.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day of the week is it today?",
+  "es": "¿Qué día de la semana es hoy?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Thursday, December 3, 2026"
+    ],
+    "es": [
+     "jueves, 3 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "La forma con «de la semana» da el mismo hoy: invarianza de forma.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "And yesterday?",
+  "es": "¿Y ayer?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Wednesday, December 2, 2026"
+    ],
+    "es": [
+     "miércoles, 2 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "EL ESPÉCIMEN: la forma elíptica da la misma fecha que la completa (invarianza 100%).",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-16",
+  "previa": {
+   "en": "What day is it today?",
+   "es": "¿Qué día es hoy?"
+  }
+ },
+ {
+  "clase": "construccion",
+  "en": "And tomorrow?",
+  "es": "¿Y mañana?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Friday, December 4, 2026"
+    ],
+    "es": [
+     "viernes, 4 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "EL ESPÉCIMEN: el segundo vecino no hereda ningún intento del primero.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-17",
+  "previa": {
+   "en": "What day is it today?",
+   "es": "¿Qué día es hoy?"
+  }
+ },
+ {
+  "clase": "construccion",
+  "en": "And the day before yesterday?",
+  "es": "¿Y antier?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Tuesday, December 1, 2026"
+    ],
+    "es": [
+     "martes, 1 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "La elíptica del −2.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-18",
+  "previa": {
+   "en": "What day is it today?",
+   "es": "¿Qué día es hoy?"
+  }
+ },
+ {
+  "clase": "construccion",
+  "en": "And Thursday?",
+  "es": "¿Y el jueves?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Thursday, December 3, 2026"
+    ],
+    "es": [
+     "jueves, 3 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "La elíptica del día nombrado sin marca que es hoy: es hoy.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-19",
+  "previa": {
+   "en": "What day is it today?",
+   "es": "¿Qué día es hoy?"
+  }
+ },
+ {
+  "clase": "construccion",
+  "en": "And this coming Sunday?",
+  "es": "¿Y el domingo que viene?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Sunday, December 6, 2026"
+    ],
+    "es": [
+     "domingo, 6 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "La elíptica del día nombrado que viene.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-20",
+  "previa": {
+   "en": "What day is it today?",
+   "es": "¿Qué día es hoy?"
+  }
+ },
+ {
+  "clase": "construccion",
+  "en": "And next Thursday?",
+  "es": "¿Y el jueves que viene?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "December 10, 2026"
+    ],
+    "es": [
+     "10 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "La elíptica del mismo día de semana que viene: +7.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-21",
+  "previa": {
+   "en": "What day is it today?",
+   "es": "¿Qué día es hoy?"
+  }
+ },
+ {
+  "clase": "construccion",
+  "en": "And the day before yesterday?",
+  "es": "¿Y antier?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Tuesday, December 1, 2026"
+    ],
+    "es": [
+     "martes, 1 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "EL ANCLA NO SE MUEVE: antier tras ayer se calcula desde hoy (1 de diciembre); desde ayer sería 30 de noviembre.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-22",
+  "intermedia": {
+   "en": "And yesterday?",
+   "es": "¿Y ayer?"
+  },
+  "previa": {
+   "en": "What day is it today?",
+   "es": "¿Qué día es hoy?"
+  }
+ },
+ {
+  "clase": "construccion",
+  "en": "And yesterday?",
+  "es": "¿Y ayer?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Wednesday, December 2, 2026"
+    ],
+    "es": [
+     "miércoles, 2 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "EL ANCLA NO SE MUEVE: ayer tras mañana se calcula desde hoy (2 de diciembre); desde mañana sería 3.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-23",
+  "intermedia": {
+   "en": "And tomorrow?",
+   "es": "¿Y mañana?"
+  },
+  "previa": {
+   "en": "What day is it today?",
+   "es": "¿Qué día es hoy?"
+  }
+ },
+ {
+  "clase": "construccion",
+  "en": "And the next day?",
+  "es": "¿Y al día siguiente?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Friday, December 4, 2026"
+    ],
+    "es": [
+     "viernes, 4 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "El cuarto tipo: el secuencial se mueve desde el último punto (hoy), no es un deíctico.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-24",
+  "previa": {
+   "en": "What day is it today?",
+   "es": "¿Qué día es hoy?"
+  }
+ },
+ {
+  "clase": "construccion",
+  "en": "And the next day?",
+  "es": "¿Y al día siguiente?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Saturday, December 5, 2026"
+    ],
+    "es": [
+     "sábado, 5 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "El secuencial encadenado avanza desde el último punto: dos pasos desde hoy dan el 5, no dos veces el 4.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-25",
+  "intermedia": {
+   "en": "And the next day?",
+   "es": "¿Y al día siguiente?"
+  },
+  "previa": {
+   "en": "What day is it today?",
+   "es": "¿Qué día es hoy?"
+  }
+ },
+ {
+  "clase": "construccion",
+  "en": "And the next day?",
+  "es": "¿Y al día siguiente?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Saturday, December 5, 2026"
+    ],
+    "es": [
+     "sábado, 5 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "El secuencial tras un deíctico se mueve desde el punto del deíctico (mañana, 4), no desde hoy.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-26",
+  "previa": {
+   "en": "What day will tomorrow be?",
+   "es": "¿Qué día será mañana?"
+  }
+ },
+ {
+  "clase": "construccion",
+  "en": "And the day before?",
+  "es": "¿Y al día anterior?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Wednesday, December 2, 2026"
+    ],
+    "es": [
+     "miércoles, 2 de diciembre de 2026"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "El secuencial hacia atrás, espejo del siguiente.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-27",
+  "previa": {
+   "en": "What day is it today?",
+   "es": "¿Qué día es hoy?"
+  }
+ },
+ {
+  "clase": "construccion",
+  "en": "And payday?",
+  "es": "¿Y el día de pago?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "I can't place that day as it came"
+    ],
+    "es": [
+     "Ese día no lo logro ubicar así"
+    ]
+   },
+   "familia": "porque",
+   "puerta": "ninguna",
+   "sustancia": "Un día sin blanco resoluble cae en la reparación DE FECHA: corta, sin catálogo de cifras y sin puerta.",
+   "tipo": "vecina"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-28",
+  "previa": {
+   "en": "What day is it today?",
+   "es": "¿Qué día es hoy?"
+  }
+ },
+ {
+  "clase": "construccion",
+  "en": "And the due day?",
+  "es": "¿Y el día de cobro?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "I can't place that day as it came"
+    ],
+    "es": [
+     "Ese día no lo logro ubicar así"
+    ]
+   },
+   "familia": "porque",
+   "puerta": "ninguna",
+   "sustancia": "REGLA B: un blanco nuevo (otro día) abre su propio conteo — la segunda reparación es la PRIMERA de su blanco, no la agotada.",
+   "tipo": "vecina"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-29",
+  "intermedia": {
+   "en": "And payday?",
+   "es": "¿Y el día de pago?"
+  },
+  "previa": {
+   "en": "What day is it today?",
+   "es": "¿Qué día es hoy?"
+  }
+ },
+ {
+  "clase": "construccion",
+  "en": "And the due day?",
+  "es": "¿Y el día de cobro?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "The date I do know is today's: Thursday, December 3, 2026"
+    ],
+    "es": [
+     "La fecha que sí sé es la de hoy: jueves, 3 de diciembre de 2026"
+    ]
+   },
+   "familia": "porque",
+   "puerta": "ninguna",
+   "sustancia": "REGLA C: el mismo blanco dos veces agota SU conteo y la salida dice la fecha que sí se sabe — jamás la puerta de la cifra (puerta: ninguna).",
+   "tipo": "vecina"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-30",
+  "intermedia": {
+   "en": "And the due day?",
+   "es": "¿Y el día de cobro?"
+  },
+  "previa": {
+   "en": "What day is it today?",
+   "es": "¿Qué día es hoy?"
+  }
+ },
+ {
+  "clase": "construccion",
+  "en": "How many days does February 2024 have?",
+  "es": "¿Cuántos días tiene febrero de 2024?",
+  "esperada": {
+   "cifras": [
+    "29"
+   ],
+   "familia": "calendario",
+   "sustancia": "Control: el largo del mes nombrado (rama de la pasada 584) sigue intacto y no lo roba la rama nueva.",
+   "tipo": "vecina"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day does the rent fall on?",
+  "es": "¿Qué día cae la renta?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "day 3"
+    ],
+    "es": [
+     "el día 3"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "Control: la cuota nombrada sin blanco de fecha sigue a su rama de vencimientos — la rama nueva no la roba.",
+   "tipo": "vecina"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "And payday?",
+  "es": "¿Y el día de pago?",
+  "esperada": {
+   "familia": "calendario",
+   "razon": "aclaracion",
+   "sustancia": "Sin marco no hay seguimiento: la elíptica suelta no inventa una madre.",
+   "tipo": "abstencion"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day will the final exam be?",
+  "es": "¿Qué día será el examen final?",
+  "esperada": {
+   "familia": "calendario",
+   "razon": "falta-dato",
+   "sustancia": "Un evento del mundo sin blanco de fecha ni dato en el libro: no se inventa su día.",
+   "tipo": "abstencion"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day is the next holiday?",
+  "es": "¿Qué día es el próximo feriado?",
+  "esperada": {
+   "familia": "calendario",
+   "razon": "falta-dato",
+   "sustancia": "«Próximo» sin día nombrado no es un blanco del espacio: el feriado no vive en el libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "canon-fecha",
+  "id": "CF-35"
+ }
+]

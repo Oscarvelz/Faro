@@ -1,1 +1,80 @@
-[{"clase":"construccion","en":"how many days until the internet is due?","es":"¿en cuántos días vence el internet?","esperada":{"cifras":["6","2026-10-28"],"familia":"calendario","sustancia":"OLA 688: el veredicto de vencimiento nombra la fecha en palabras y en su forma ISO entre paréntesis.","tipo":"responde"},"familia":"calendario","id":"CAF-01"},{"clase":"construccion","en":"what's the date 10 days from now?","es":"¿qué fecha es dentro de 10 días?","esperada":{"cifras":["2026-11-01"],"familia":"calendario","sustancia":"OLA 688: la distancia inglesa detrás («10 days from now») y la contracción «what's the date» abren la aritmética de fechas; la fecha sale en sus dos formas.","tipo":"responde"},"familia":"calendario","id":"CAF-02"},{"clase":"construccion","en":"what day of the week is November 15th","es":"el 15 de noviembre qué día cae","esperada":{"cifras":["2026-11-15"],"familia":"calendario","sustancia":"OLA 688: el día de la semana de la fecha nombrada trae su ISO entre paréntesis.","tipo":"responde"},"familia":"calendario","id":"CAF-03"},{"clase":"construccion","en":"in how many days does Carlos have to pay me back?","es":"¿en cuántos días me tiene que pagar Carlos?","esperada":{"cifras":["19","2026-11-10"],"familia":"calendario","sustancia":"OLA 688: la puerta de los días oye «in how many days does» y la devolución de lo prestado se sirve con su cuenta y su fecha en dos formas.","tipo":"responde"},"familia":"calendario","id":"CAF-04"},{"clase":"construccion","en":"the bank loan, how many days till it's due?","es":"el préstamo del banco, ¿en cuántos días me toca?","esperada":{"cifras":["14","2026-11-05"],"familia":"calendario","sustancia":"OLA 688: «how many days till» entra por la puerta de los días y el préstamo se sirve por su clase, con su fecha en dos formas.","tipo":"responde"},"familia":"calendario","id":"CAF-05"}]
+[
+ {
+  "clase": "construccion",
+  "en": "how many days until the internet is due?",
+  "es": "¿en cuántos días vence el internet?",
+  "esperada": {
+   "cifras": [
+    "6",
+    "2026-10-28"
+   ],
+   "familia": "calendario",
+   "sustancia": "OLA 688: el veredicto de vencimiento nombra la fecha en palabras y en su forma ISO entre paréntesis.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CAF-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "what's the date 10 days from now?",
+  "es": "¿qué fecha es dentro de 10 días?",
+  "esperada": {
+   "cifras": [
+    "2026-11-01"
+   ],
+   "familia": "calendario",
+   "sustancia": "OLA 688: la distancia inglesa detrás («10 days from now») y la contracción «what's the date» abren la aritmética de fechas; la fecha sale en sus dos formas.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CAF-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "what day of the week is November 15th",
+  "es": "el 15 de noviembre qué día cae",
+  "esperada": {
+   "cifras": [
+    "2026-11-15"
+   ],
+   "familia": "calendario",
+   "sustancia": "OLA 688: el día de la semana de la fecha nombrada trae su ISO entre paréntesis.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CAF-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "in how many days does Carlos have to pay me back?",
+  "es": "¿en cuántos días me tiene que pagar Carlos?",
+  "esperada": {
+   "cifras": [
+    "19",
+    "2026-11-10"
+   ],
+   "familia": "calendario",
+   "sustancia": "OLA 688: la puerta de los días oye «in how many days does» y la devolución de lo prestado se sirve con su cuenta y su fecha en dos formas.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CAF-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "the bank loan, how many days till it's due?",
+  "es": "el préstamo del banco, ¿en cuántos días me toca?",
+  "esperada": {
+   "cifras": [
+    "14",
+    "2026-11-05"
+   ],
+   "familia": "calendario",
+   "sustancia": "OLA 688: «how many days till» entra por la puerta de los días y el préstamo se sirve por su clase, con su fecha en dos formas.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CAF-05"
+ }
+]

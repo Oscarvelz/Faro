@@ -1,1 +1,26 @@
-[{"en":"am I doing better than in August at this point?","es":"¿voy mejor que en agosto a estas alturas?","esperada":{"familia":"comparar","sustancia":"OLA 654: el mes nombrado manda en el tramo — agosto en este libro es un cubo vacío y la familia servía el tramo de septiembre como si fuera el suyo. La pata ausente se declara en la voz de la familia, como en su borde de Hark.","tipo":"responde"},"familia":"comparar","id":"CMF-01","tipo":"responde"},{"en":"Am I doing better than last month?","es":"¿Voy mejor que el mes pasado?","esperada":{"familia":"comparar","sustancia":"Control de CM-22: el tramo contra el mes pasado, sin mes nombrado, se sigue sirviendo.","tipo":"responde"},"familia":"comparar","id":"CMF-02","tipo":"responde"}]
+[
+ {
+  "en": "am I doing better than in August at this point?",
+  "es": "¿voy mejor que en agosto a estas alturas?",
+  "esperada": {
+   "familia": "comparar",
+   "sustancia": "OLA 654: el mes nombrado manda en el tramo — agosto en este libro es un cubo vacío y la familia servía el tramo de septiembre como si fuera el suyo. La pata ausente se declara en la voz de la familia, como en su borde de Hark.",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CMF-01",
+  "tipo": "responde"
+ },
+ {
+  "en": "Am I doing better than last month?",
+  "es": "¿Voy mejor que el mes pasado?",
+  "esperada": {
+   "familia": "comparar",
+   "sustancia": "Control de CM-22: el tramo contra el mes pasado, sin mes nombrado, se sigue sirviendo.",
+   "tipo": "responde"
+  },
+  "familia": "comparar",
+  "id": "CMF-02",
+  "tipo": "responde"
+ }
+]

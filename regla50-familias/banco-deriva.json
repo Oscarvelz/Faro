@@ -1,1 +1,523 @@
-[{"clase":"construccion","en":"Did anything change in my book?","es":"¿Algo cambió en mi libro?","esperada":{"cifras":["$320.00","$200.00"],"familia":"deriva","sustancia":"LA FORMA CANÓNICA: la vigilancia corre sus detectores y dice lo medido — en este libro hay dos avisos: el SALTO de la categoría de alimentos ($320 contra su base de $200, pasa la cerca y el mes pasado no pasaba) y la AUSENCIA de la cuota del Gimnasio (su paso de 31 días, la última el 5 de agosto, 78 días sin volver). Hasta tres avisos, por monto y evidencia, con la vara declarada en la nota.","tipo":"responde"},"familia":"deriva","id":"DV-01"},{"clase":"construccion","en":"Is anything off?","es":"¿Hay algo raro?","esperada":{"cifras":["$320.00","$200.00"],"familia":"deriva","sustancia":"El «algo raro / anything off» es la misma puerta sin nombrar el cambio: la vigilancia no necesita la palabra «cambio» para correr.","tipo":"responde"},"familia":"deriva","id":"DV-02"},{"clase":"construccion","en":"What should I know?","es":"¿Qué debería saber?","esperada":{"cifras":["$320.00","$200.00"],"familia":"deriva","sustancia":"El «debería saber / should I know»: la pregunta abierta por lo que importa recibe los avisos medidos, no una lectura general del mes.","tipo":"responde"},"familia":"deriva","id":"DV-03"},{"clase":"construccion","en":"Anything new?","es":"¿Hay avisos?","esperada":{"cifras":["$320.00","$200.00"],"familia":"deriva","sustancia":"Los «avisos» nombrados y su gemelo «anything new»: la puerta oye las dos superficies de la misma petición.","tipo":"responde"},"familia":"deriva","id":"DV-04"},{"clase":"construccion","en":"What changed?","es":"¿Qué cambió?","esperada":{"cifras":["$320.00","$200.00"],"familia":"deriva","sustancia":"LA CANÓNICA INGLESA REPARADA (cura de esta pasada): la reparación de la puerta convierte «changed» en «change», así que la alternativa «what changed» era letra muerta y la forma callaba entera donde «¿qué cambió?» firmaba. Su forma reparada («what change») entra en la puerta y la canónica firma.","tipo":"responde"},"familia":"deriva","id":"DV-05"},{"clase":"construccion","en":"Did something change?","es":"¿Algo se disparó?","esperada":{"cifras":["$320.00","$200.00"],"familia":"deriva","sustancia":"El disparo nombrado y el «something change» reparado: las dos superficies del salto preguntado firman la vigilancia.","tipo":"responde"},"familia":"deriva","id":"DV-06"},{"clase":"construccion","en":"Give me a heads up","es":"¿Qué hay de nuevo?","esperada":{"cifras":["$320.00","$200.00"],"familia":"deriva","sustancia":"El «qué hay de nuevo» y el «heads up» sin forma de pregunta: la puerta oye la petición de aviso en su forma de orden también.","tipo":"responde"},"familia":"deriva","id":"DV-07"},{"clase":"construccion","en":"Is there anything unusual?","es":"¿Se quedó arriba el súper?","esperada":{"cifras":["$320.00","$200.00"],"familia":"deriva","sustancia":"El «se quedó arriba» de una serie y el «anything unusual»: la vigilancia responde del libro entero, no solo de la serie nombrada — los avisos son los medidos, vengan de donde vengan.","tipo":"responde"},"familia":"deriva","id":"DV-08"},{"clase":"construccion","en":"Is anything unusual in my book?","es":"¿Hay algo nuevo en mi libro?","esperada":{"cifras":["$320.00","$200.00"],"familia":"deriva","sustancia":"El «algo nuevo» con el libro nombrado: el ámbito declarado no mueve la puerta, que siempre corre sobre el libro.","tipo":"responde"},"familia":"deriva","id":"DV-09"},{"clase":"construccion","en":"Did anything change?","es":"¿Algo cambió?","esperada":{"cifras":["$320.00","$200.00"],"familia":"deriva","sustancia":"La forma desnuda en los dos idiomas: «algo cambió» y «did anything» son la puerta en su mínimo.","tipo":"responde"},"familia":"deriva","id":"DV-10"},{"clase":"construccion","en":"Did anything in my spending change?","es":"¿Algo de mis gastos cambió?","esperada":{"cifras":["$320.00","$200.00"],"familia":"deriva","sustancia":"El cambio preguntado sobre los gastos: la alternativa «algo de mis gastos cambio» y el «did anything» sostienen las dos superficies.","tipo":"responde"},"familia":"deriva","id":"DV-11"},{"clase":"construccion","en":"Something changed?","es":"¿Hay cambio en mi libro?","esperada":{"cifras":["$320.00","$200.00"],"familia":"deriva","sustancia":"El «hay cambio» desnudo y el «something change» reparado: la afirmación con forma de pregunta también abre la puerta.","tipo":"responde"},"familia":"deriva","id":"DV-12"},{"clase":"construccion","en":"Anything off in my book?","es":"¿Dónde ves cambio?","esperada":{"cifras":["$320.00","$200.00"],"familia":"deriva","sustancia":"El «dónde ves cambio» pregunta el lugar y la vigilancia responde con los avisos medidos y su categoría nombrada: el dónde vive dentro del aviso mismo.","tipo":"responde"},"familia":"deriva","id":"DV-13"},{"clase":"construccion","en":"Is anything off this month?","es":"¿Se me disparó algo?","esperada":{"cifras":["$320.00","$200.00"],"familia":"deriva","sustancia":"El disparo en primera persona («se me disparó algo») y el «anything off» con su mes: las dos superficies firman.","tipo":"responde"},"familia":"deriva","id":"DV-14"},{"clase":"construccion","en":"Anything unusual this month?","es":"¿Ha crecido más algo?","esperada":{"cifras":["$320.00","$200.00"],"familia":"deriva","sustancia":"El «ha crecido más» y el «anything unusual» con su mes: la puerta oye el crecimiento preguntado como lo que es, un candidato de aviso.","tipo":"responde"},"familia":"deriva","id":"DV-15"},{"clase":"construccion","en":"Anything new this month?","es":"¿Hay algún cambio?","esperada":{"cifras":["$320.00","$200.00"],"familia":"deriva","sustancia":"El «algún cambio» en singular y el «anything new» con su mes: la forma mínima de la petición de aviso.","tipo":"responde"},"familia":"deriva","id":"DV-16"},{"clase":"construccion","en":"Is there anything you can't do?","es":"¿Hay algo que no puedas hacer?","esperada":{"cifras":{"en":["can't do"],"es":["no puedo hacer"]},"familia":"limites","sustancia":"LA CESIÓN DE LA CABEZA (asentada en la pasada de límites): la frase trae el «hay algo» de esta puerta pero pregunta por los límites del Asesor — la deriva cede en su primera línea y límites la recoge en los dos idiomas.","tipo":"vecina"},"familia":"deriva","id":"DC-01"},{"clase":"construccion","en":"How much did I spend this month?","es":"¿Cuánto gasté este mes?","esperada":{"cifras":["$770.00"],"familia":"historia","sustancia":"El gasto del mes sumado es de historia: la vigilancia no es un total con otro nombre.","tipo":"vecina"},"familia":"deriva","id":"DC-02"},{"clase":"construccion","en":"How much money do I have?","es":"¿Cuánto dinero tengo?","esperada":{"cifras":["$730.00"],"familia":"total","sustancia":"El dinero que se tiene es la suma de las bolsas (en este libro, la queda de $730 sola): ninguna bolsa es un aviso.","tipo":"vecina"},"familia":"deriva","id":"DC-03"},{"clase":"construccion","en":"How am I doing this month?","es":"¿Cómo voy este mes?","esperada":{"cifras":["$730.00"],"familia":"sintesis","sustancia":"El titular del mes es de síntesis: la vigilancia avisa cambios medidos, no resume el mes.","tipo":"vecina"},"familia":"deriva","id":"DC-04"},{"clase":"construccion","en":"How much came in this month?","es":"¿Cuánto entró este mes?","esperada":{"cifras":["$1,500.00"],"familia":"historia","sustancia":"La entrada del mes es una suma de historia, no un detector: la deriva del ingreso se juzga entre meses y con su vara, no con el mes en curso.","tipo":"vecina"},"familia":"deriva","id":"DC-05"},{"clase":"construccion","en":"How much is $100 in cordobas?","es":"¿Cuánto es $100 en córdobas?","esperada":{"cifras":["C$3,662.43"],"familia":"conversor","sustancia":"El control suelto: una conversión no trae cambio ninguno y la sirve el conversor.","tipo":"vecina"},"familia":"deriva","id":"DC-06"},{"clase":"construccion","en":"How much do I have saved?","es":"¿Cuánto tengo ahorrado?","esperada":{"cifras":["$0.00"],"familia":"ahorros","sustancia":"El stock de ahorros (vacío en este libro) es una cifra de su casa: la vigilancia no convierte la ausencia de ahorro en un aviso de deriva.","tipo":"vecina"},"familia":"deriva","id":"DC-07"},{"clase":"construccion","en":"How much is my house worth?","es":"¿Cuánto vale mi casa?","esperada":{"cifras":{"en":["doesn't live in your book"],"es":["no vive en tu libro"]},"familia":"falta","sustancia":"El valor de la casa es el dato que el libro no guarda: lo declara falta, no lo vigila la deriva.","tipo":"vecina"},"familia":"deriva","id":"DC-08"},{"clase":"construccion","en":"How much did I spend on groceries?","es":"¿Cuánto gasté en el súper?","esperada":{"tipo":"vecina","familia":"historia","cifras":["$320.00"],"sustancia":"El gasto de una cosa nombrada es la suma filtrada de historia ($320 en este libro): la vigilancia nombra el salto de la CATEGÍA entera contra su base, y la suma de un mes de una cosa es otra pregunta. (Su primera forma, el conteo desnudo de gastos, callaba en los dos idiomas — conteo no toma el «¿cuántos gastos tengo?» a secas, y queda nombrado en el acta.)"},"familia":"deriva","id":"DC-09"},{"clase":"construccion","en":"Has the weather changed?","es":"¿Cambió el clima?","esperada":{"razon":"nadie","sustancia":"El cambio del clima no trae la puerta: sin «algo», sin «qué cambió» del libro y sin aviso que pedir, la pregunta calla en los dos idiomas — la vigilancia es del libro, no del mundo.","tipo":"abstencion"},"familia":"deriva","id":"DX-01"},{"clase":"construccion","en":"What time is it?","es":"¿Qué hora es?","esperada":{"razon":"nadie","sustancia":"La hora no es un cambio del libro: calla en los dos idiomas.","tipo":"abstencion"},"familia":"deriva","id":"DX-02"},{"clase":"construccion","en":"How is the grocery spending going?","es":"¿Cómo viene el súper?","esperada":{"razon":"nadie","sustancia":"LA SERIE SIN SU FORMA: «¿cómo viene el súper?» pregunta por una serie, pero no trae la forma que la puerta de la serie reconoce, y la vigilancia general no la toma por la palabra «viene» — calla en los dos idiomas, y la frontera queda nombrada en el acta.","tipo":"abstencion"},"familia":"deriva","id":"DX-03"},{"clase":"construccion","en":"Did the president change?","es":"¿Cambió el presidente?","esperada":{"razon":"nadie","sustancia":"El cambio de una persona del mundo: la puerta pide el «algo» o el «qué» del libro, y un nombre propio del mundo no lo trae — silencio.","tipo":"abstencion"},"familia":"deriva","id":"DX-04"},{"clase":"construccion","en":"Did the alarm go off?","es":"¿Se disparó la alarma?","esperada":{"razon":"nadie","sustancia":"El disparo de una cosa («la alarma») no es el disparo de la puerta, que pide el «algo» disparado del libro: calla en los dos idiomas.","tipo":"abstencion"},"familia":"deriva","id":"DX-05"},{"clase":"construccion","en":"Is anyone there?","es":"¿Hay alguien ahí?","esperada":{"razon":"nadie","sustancia":"El «hay alguien» no es el «hay algo» de la puerta: la presencia de una persona no es un aviso del libro.","tipo":"abstencion"},"familia":"deriva","id":"DX-06"},{"clase":"construccion","en":"What should I cook?","es":"¿Qué debería cocinar?","esperada":{"razon":"nadie","sustancia":"El «debería» sin el «saber» no abre la puerta: qué cocinar no lo vigila ningún detector.","tipo":"abstencion"},"familia":"deriva","id":"DX-07"},{"clase":"construccion","en":"What's for dinner?","es":"¿Qué hay de cenar?","esperada":{"razon":"nadie","sustancia":"El «qué hay de» sin el «nuevo» no es la novedad del libro: la cena calla en los dos idiomas.","tipo":"abstencion"},"familia":"deriva","id":"DX-08"},{"clase":"construccion","en":"Is anything wrong with me?","es":"¿Algo anda mal conmigo?","esperada":{"razon":"nadie","sustancia":"El «anything wrong» no es el «anything off» de la puerta, y el «algo anda mal» sobre la persona no es un aviso del libro: la vigilancia mide el libro, no al dueño — silencio en los dos idiomas.","tipo":"abstencion"},"familia":"deriva","id":"DX-09"},{"clase":"construccion","en":"Has my luck changed?","es":"¿Cambió mi suerte?","esperada":{"razon":"nadie","sustancia":"El cambio de la suerte no lo mide ningún detector: sin la puerta del «algo» del libro, calla en los dos idiomas.","tipo":"abstencion"},"familia":"deriva","id":"DX-10"}]
+[
+ {
+  "clase": "construccion",
+  "en": "Did anything change in my book?",
+  "es": "¿Algo cambió en mi libro?",
+  "esperada": {
+   "cifras": [
+    "$320",
+    "$200"
+   ],
+   "familia": "deriva",
+   "sustancia": "LA FORMA CANÓNICA: la vigilancia corre sus detectores y dice lo medido — en este libro hay dos avisos: el SALTO de la categoría de alimentos ($320 contra su base de $200, pasa la cerca y el mes pasado no pasaba) y la AUSENCIA de la cuota del Gimnasio (su paso de 31 días, la última el 5 de agosto, 78 días sin volver). Hasta tres avisos, por monto y evidencia, con la vara declarada en la nota.",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DV-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is anything off?",
+  "es": "¿Hay algo raro?",
+  "esperada": {
+   "cifras": [
+    "$320",
+    "$200"
+   ],
+   "familia": "deriva",
+   "sustancia": "El «algo raro / anything off» es la misma puerta sin nombrar el cambio: la vigilancia no necesita la palabra «cambio» para correr.",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DV-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "What should I know?",
+  "es": "¿Qué debería saber?",
+  "esperada": {
+   "cifras": [
+    "$320",
+    "$200"
+   ],
+   "familia": "deriva",
+   "sustancia": "El «debería saber / should I know»: la pregunta abierta por lo que importa recibe los avisos medidos, no una lectura general del mes.",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DV-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "Anything new?",
+  "es": "¿Hay avisos?",
+  "esperada": {
+   "cifras": [
+    "$320",
+    "$200"
+   ],
+   "familia": "deriva",
+   "sustancia": "Los «avisos» nombrados y su gemelo «anything new»: la puerta oye las dos superficies de la misma petición.",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DV-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "What changed?",
+  "es": "¿Qué cambió?",
+  "esperada": {
+   "cifras": [
+    "$320",
+    "$200"
+   ],
+   "familia": "deriva",
+   "sustancia": "LA CANÓNICA INGLESA REPARADA (cura de esta pasada): la reparación de la puerta convierte «changed» en «change», así que la alternativa «what changed» era letra muerta y la forma callaba entera donde «¿qué cambió?» firmaba. Su forma reparada («what change») entra en la puerta y la canónica firma.",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DV-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did something change?",
+  "es": "¿Algo se disparó?",
+  "esperada": {
+   "cifras": [
+    "$320",
+    "$200"
+   ],
+   "familia": "deriva",
+   "sustancia": "El disparo nombrado y el «something change» reparado: las dos superficies del salto preguntado firman la vigilancia.",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DV-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "Give me a heads up",
+  "es": "¿Qué hay de nuevo?",
+  "esperada": {
+   "cifras": [
+    "$320",
+    "$200"
+   ],
+   "familia": "deriva",
+   "sustancia": "El «qué hay de nuevo» y el «heads up» sin forma de pregunta: la puerta oye la petición de aviso en su forma de orden también.",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DV-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is there anything unusual?",
+  "es": "¿Se quedó arriba el súper?",
+  "esperada": {
+   "cifras": [
+    "$320",
+    "$200"
+   ],
+   "familia": "deriva",
+   "sustancia": "El «se quedó arriba» de una serie y el «anything unusual»: la vigilancia responde del libro entero, no solo de la serie nombrada — los avisos son los medidos, vengan de donde vengan.",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DV-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is anything unusual in my book?",
+  "es": "¿Hay algo nuevo en mi libro?",
+  "esperada": {
+   "cifras": [
+    "$320",
+    "$200"
+   ],
+   "familia": "deriva",
+   "sustancia": "El «algo nuevo» con el libro nombrado: el ámbito declarado no mueve la puerta, que siempre corre sobre el libro.",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DV-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did anything change?",
+  "es": "¿Algo cambió?",
+  "esperada": {
+   "cifras": [
+    "$320",
+    "$200"
+   ],
+   "familia": "deriva",
+   "sustancia": "La forma desnuda en los dos idiomas: «algo cambió» y «did anything» son la puerta en su mínimo.",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DV-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did anything in my spending change?",
+  "es": "¿Algo de mis gastos cambió?",
+  "esperada": {
+   "cifras": [
+    "$320",
+    "$200"
+   ],
+   "familia": "deriva",
+   "sustancia": "El cambio preguntado sobre los gastos: la alternativa «algo de mis gastos cambio» y el «did anything» sostienen las dos superficies.",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DV-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "Something changed?",
+  "es": "¿Hay cambio en mi libro?",
+  "esperada": {
+   "cifras": [
+    "$320",
+    "$200"
+   ],
+   "familia": "deriva",
+   "sustancia": "El «hay cambio» desnudo y el «something change» reparado: la afirmación con forma de pregunta también abre la puerta.",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DV-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "Anything off in my book?",
+  "es": "¿Dónde ves cambio?",
+  "esperada": {
+   "cifras": [
+    "$320",
+    "$200"
+   ],
+   "familia": "deriva",
+   "sustancia": "El «dónde ves cambio» pregunta el lugar y la vigilancia responde con los avisos medidos y su categoría nombrada: el dónde vive dentro del aviso mismo.",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DV-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is anything off this month?",
+  "es": "¿Se me disparó algo?",
+  "esperada": {
+   "cifras": [
+    "$320",
+    "$200"
+   ],
+   "familia": "deriva",
+   "sustancia": "El disparo en primera persona («se me disparó algo») y el «anything off» con su mes: las dos superficies firman.",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DV-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "Anything unusual this month?",
+  "es": "¿Ha crecido más algo?",
+  "esperada": {
+   "cifras": [
+    "$320",
+    "$200"
+   ],
+   "familia": "deriva",
+   "sustancia": "El «ha crecido más» y el «anything unusual» con su mes: la puerta oye el crecimiento preguntado como lo que es, un candidato de aviso.",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DV-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "Anything new this month?",
+  "es": "¿Hay algún cambio?",
+  "esperada": {
+   "cifras": [
+    "$320",
+    "$200"
+   ],
+   "familia": "deriva",
+   "sustancia": "El «algún cambio» en singular y el «anything new» con su mes: la forma mínima de la petición de aviso.",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DV-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is there anything you can't do?",
+  "es": "¿Hay algo que no puedas hacer?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't do"
+    ],
+    "es": [
+     "no puedo hacer"
+    ]
+   },
+   "familia": "limites",
+   "sustancia": "LA CESIÓN DE LA CABEZA (asentada en la pasada de límites): la frase trae el «hay algo» de esta puerta pero pregunta por los límites del Asesor — la deriva cede en su primera línea y límites la recoge en los dos idiomas.",
+   "tipo": "vecina"
+  },
+  "familia": "deriva",
+  "id": "DC-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend this month?",
+  "es": "¿Cuánto gasté este mes?",
+  "esperada": {
+   "cifras": [
+    "$770"
+   ],
+   "familia": "historia",
+   "sustancia": "El gasto del mes sumado es de historia: la vigilancia no es un total con otro nombre.",
+   "tipo": "vecina"
+  },
+  "familia": "deriva",
+  "id": "DC-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much money do I have?",
+  "es": "¿Cuánto dinero tengo?",
+  "esperada": {
+   "cifras": [
+    "$730"
+   ],
+   "familia": "total",
+   "sustancia": "El dinero que se tiene es la suma de las bolsas (en este libro, la queda de $730 sola): ninguna bolsa es un aviso.",
+   "tipo": "vecina"
+  },
+  "familia": "deriva",
+  "id": "DC-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How am I doing this month?",
+  "es": "¿Cómo voy este mes?",
+  "esperada": {
+   "cifras": [
+    "$730"
+   ],
+   "familia": "sintesis",
+   "sustancia": "El titular del mes es de síntesis: la vigilancia avisa cambios medidos, no resume el mes.",
+   "tipo": "vecina"
+  },
+  "familia": "deriva",
+  "id": "DC-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much came in this month?",
+  "es": "¿Cuánto entró este mes?",
+  "esperada": {
+   "cifras": [
+    "$1,500"
+   ],
+   "familia": "historia",
+   "sustancia": "La entrada del mes es una suma de historia, no un detector: la deriva del ingreso se juzga entre meses y con su vara, no con el mes en curso.",
+   "tipo": "vecina"
+  },
+  "familia": "deriva",
+  "id": "DC-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is $100 in cordobas?",
+  "es": "¿Cuánto es $100 en córdobas?",
+  "esperada": {
+   "cifras": [
+    "C$3,662.43"
+   ],
+   "familia": "conversor",
+   "sustancia": "El control suelto: una conversión no trae cambio ninguno y la sirve el conversor.",
+   "tipo": "vecina"
+  },
+  "familia": "deriva",
+  "id": "DC-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have saved?",
+  "es": "¿Cuánto tengo ahorrado?",
+  "esperada": {
+   "cifras": [
+    "$0"
+   ],
+   "familia": "ahorros",
+   "sustancia": "El stock de ahorros (vacío en este libro) es una cifra de su casa: la vigilancia no convierte la ausencia de ahorro en un aviso de deriva.",
+   "tipo": "vecina"
+  },
+  "familia": "deriva",
+  "id": "DC-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is my house worth?",
+  "es": "¿Cuánto vale mi casa?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "doesn't live in your book"
+    ],
+    "es": [
+     "no vive en tu libro"
+    ]
+   },
+   "familia": "falta",
+   "sustancia": "El valor de la casa es el dato que el libro no guarda: lo declara falta, no lo vigila la deriva.",
+   "tipo": "vecina"
+  },
+  "familia": "deriva",
+  "id": "DC-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on groceries?",
+  "es": "¿Cuánto gasté en el súper?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "historia",
+   "cifras": [
+    "$320"
+   ],
+   "sustancia": "El gasto de una cosa nombrada es la suma filtrada de historia ($320 en este libro): la vigilancia nombra el salto de la CATEGÍA entera contra su base, y la suma de un mes de una cosa es otra pregunta. (Su primera forma, el conteo desnudo de gastos, callaba en los dos idiomas — conteo no toma el «¿cuántos gastos tengo?» a secas, y queda nombrado en el acta.)"
+  },
+  "familia": "deriva",
+  "id": "DC-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Has the weather changed?",
+  "es": "¿Cambió el clima?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El cambio del clima no trae la puerta: sin «algo», sin «qué cambió» del libro y sin aviso que pedir, la pregunta calla en los dos idiomas — la vigilancia es del libro, no del mundo.",
+   "tipo": "abstencion"
+  },
+  "familia": "deriva",
+  "id": "DX-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "What time is it?",
+  "es": "¿Qué hora es?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "La hora no es un cambio del libro: calla en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "deriva",
+  "id": "DX-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How is the grocery spending going?",
+  "es": "¿Cómo viene el súper?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "LA SERIE SIN SU FORMA: «¿cómo viene el súper?» pregunta por una serie, pero no trae la forma que la puerta de la serie reconoce, y la vigilancia general no la toma por la palabra «viene» — calla en los dos idiomas, y la frontera queda nombrada en el acta.",
+   "tipo": "abstencion"
+  },
+  "familia": "deriva",
+  "id": "DX-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did the president change?",
+  "es": "¿Cambió el presidente?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El cambio de una persona del mundo: la puerta pide el «algo» o el «qué» del libro, y un nombre propio del mundo no lo trae — silencio.",
+   "tipo": "abstencion"
+  },
+  "familia": "deriva",
+  "id": "DX-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did the alarm go off?",
+  "es": "¿Se disparó la alarma?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El disparo de una cosa («la alarma») no es el disparo de la puerta, que pide el «algo» disparado del libro: calla en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "deriva",
+  "id": "DX-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is anyone there?",
+  "es": "¿Hay alguien ahí?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El «hay alguien» no es el «hay algo» de la puerta: la presencia de una persona no es un aviso del libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "deriva",
+  "id": "DX-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "What should I cook?",
+  "es": "¿Qué debería cocinar?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El «debería» sin el «saber» no abre la puerta: qué cocinar no lo vigila ningún detector.",
+   "tipo": "abstencion"
+  },
+  "familia": "deriva",
+  "id": "DX-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "What's for dinner?",
+  "es": "¿Qué hay de cenar?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El «qué hay de» sin el «nuevo» no es la novedad del libro: la cena calla en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "deriva",
+  "id": "DX-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is anything wrong with me?",
+  "es": "¿Algo anda mal conmigo?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El «anything wrong» no es el «anything off» de la puerta, y el «algo anda mal» sobre la persona no es un aviso del libro: la vigilancia mide el libro, no al dueño — silencio en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "deriva",
+  "id": "DX-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Has my luck changed?",
+  "es": "¿Cambió mi suerte?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El cambio de la suerte no lo mide ningún detector: sin la puerta del «algo» del libro, calla en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "deriva",
+  "id": "DX-10"
+ }
+]

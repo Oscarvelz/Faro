@@ -309,7 +309,7 @@
    "tipo": "vecina",
    "familia": "ahorros",
    "cifras": [
-    "$1,000.00"
+    "$1,000"
    ],
    "sustancia": "La silencio escrita de la familia: la queda EN ahorros es de ahorros — $1,000.00 guardados, no la resta."
   }
@@ -324,8 +324,8 @@
    "tipo": "vecina",
    "familia": "ahorros",
    "cifras": [
-    "$0.00",
-    "$1,000.00"
+    "$0",
+    "$1,000"
    ],
    "sustancia": "El bolsillo de retiro nombrado es de ahorros: en este libro trae $0.00, con el total al lado."
   }
@@ -340,7 +340,7 @@
    "tipo": "vecina",
    "familia": "gustos",
    "cifras": [
-    "$450.00"
+    "$450"
    ],
    "sustancia": "Lo libre PARA gustos es de gustos: el cruce de lo libre ($550.01) con la guía deja $450.00."
   }
@@ -370,7 +370,7 @@
    "tipo": "vecina",
    "familia": "cuenta-origen",
    "cifras": [
-    "$600.00"
+    "$600"
    ],
    "sustancia": "El «si saco» con su cuenta: la cuenta-origen dice de dónde sale — de la Cuenta del banco, donde hay $600.00 libres (su saldo menos su apartado)."
   }
@@ -400,7 +400,7 @@
    "tipo": "vecina",
    "familia": "promedio",
    "cifras": [
-    "$53.00"
+    "$53"
    ],
    "sustancia": "El gasto de HOY sin el marco es la vara del ritmo: $530.01 entre los 10 días que quedan = $53.00."
   }

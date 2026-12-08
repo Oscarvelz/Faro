@@ -29,7 +29,7 @@
   "es": "¿cuál fue mi gasto más grande?",
   "esperada": {
    "cifras": [
-    "$750.00"
+    "$750"
    ],
    "familia": "extremos",
    "sustancia": "Control: el extremo del historial se sigue sirviendo.",
@@ -48,7 +48,7 @@
    "tipo": "responde",
    "familia": "extremos",
    "cifras": [
-    "$750.00"
+    "$750"
    ],
    "sustancia": "OLA 656: el superlativo ordinario «mayor» sirve — la tabla de meses leía «mayo» dentro de «mayor» y cercaba la piscina al mes de mayo, vacío: silencio. Con el borde de palabra, el extremo del historial se sirve."
   }
@@ -62,8 +62,8 @@
    "tipo": "responde",
    "familia": "extremos",
    "cifras": [
-    "$900.00",
-    "$750.00"
+    "$900",
+    "$750"
    ],
    "sustancia": "OLA 656: la afirmación falsa del superlativo se corrige con las dos cifras — lo nombrado es ahorro ($900.00), no gasto; el gasto mayor es el Boleto ($750.00). La confirmación ya no confirma la mitad verdadera («tienes $900 guardado») dejando pasar la mentira entera."
   }
@@ -77,7 +77,7 @@
    "tipo": "responde",
    "familia": "extremos",
    "cifras": [
-    "$750.00"
+    "$750"
    ],
    "sustancia": "OLA 656 (control): «mayor» con mes nombrado de verdad sirve el extremo DE ese mes — el borde de palabra no rompió el alcance nombrado."
   }

@@ -100,7 +100,7 @@
    "tipo": "vecina",
    "familia": "ahorros",
    "cifras": [
-    "$300.00"
+    "$300"
    ],
    "sustancia": "el chequeo del gasto contra la queda"
   }
@@ -141,7 +141,7 @@
    "tipo": "vecina",
    "familia": "historia",
    "cifras": [
-    "$120.00"
+    "$120"
    ],
    "sustancia": "el chequeo del gasto contra la queda"
   }

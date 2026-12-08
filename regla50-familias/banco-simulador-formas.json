@@ -47,8 +47,8 @@
    "tipo": "responde",
    "familia": "simulador",
    "cifras": [
-    "$100.00",
-    "$600.00"
+    "$100",
+    "$600"
    ],
    "sustancia": "OLA 689: el ensayo corre el plan entero (doctrina SM-08), pero el veredicto nombra la deuda nombrada con su saldo."
   }
@@ -63,8 +63,8 @@
    "tipo": "responde",
    "familia": "simulador",
    "cifras": [
-    "$150.00",
-    "$400.00"
+    "$150",
+    "$400"
    ],
    "sustancia": "OLA 689: el préstamo nombrado se nombra con sus $400.00 en el veredicto del plan entero."
   }
@@ -79,9 +79,9 @@
    "tipo": "vecina",
    "familia": "deudas",
    "cifras": [
-    "$600.00",
-    "$400.00",
-    "$1,000.00"
+    "$600",
+    "$400",
+    "$1,000"
    ],
    "sustancia": "OLA 689, control vecina: el par nombrado (tarjeta y préstamo) se sirve con las dos partes y su suma; «the bank» nombra al préstamo del Banco."
   }

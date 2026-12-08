@@ -5,7 +5,7 @@
   "es": "¿Cuándo fue la última vez que me pagaron?",
   "esperada": {
    "cifras": [
-    "$1,500.00"
+    "$1,500"
    ],
    "familia": "recencia",
    "sustancia": "La última paga: el Salario del 5 de octubre.",
@@ -20,7 +20,7 @@
   "es": "¿Cuál fue el último monto que envié a mamá?",
   "esperada": {
    "cifras": [
-    "$170.00"
+    "$170"
    ],
    "familia": "recencia",
    "sustancia": "La última remesa a Mamá: el 3 de octubre.",
@@ -35,7 +35,7 @@
   "es": "¿Qué fue lo último que compré?",
   "esperada": {
    "cifras": [
-    "$6.00"
+    "$6"
    ],
    "familia": "recencia",
    "sustancia": "La última compra: el Café del 21 de octubre.",
@@ -65,7 +65,7 @@
   "es": "¿Cuándo fue el último registro que hice?",
   "esperada": {
    "cifras": [
-    "$6.00"
+    "$6"
    ],
    "familia": "recencia",
    "sustancia": "El último registro del libro: el Café del 21. El inglés ya no cae en la remesa: la reparación volvía «made» en «mande» y la rama de remesas lo oía como enviar.",
@@ -80,7 +80,7 @@
   "es": "¿Cuándo fue la última vez que compré en el súper?",
   "esperada": {
    "cifras": [
-    "$90.00"
+    "$90"
    ],
    "familia": "recencia",
    "sustancia": "La última vez del súper: el 14 de octubre. El concepto nombrado manda sobre la categoría: la palabra del concepto vive como prefijo de supermarket.",
@@ -95,7 +95,7 @@
   "es": "¿Ya cayó el salario?",
   "esperada": {
    "cifras": [
-    "$1,500.00"
+    "$1,500"
    ],
    "familia": "recencia",
    "sustancia": "La llegada se confirma con su fecha: cayó el lunes 5 de octubre.",
@@ -110,7 +110,7 @@
   "es": "¿Cuál fue mi última compra?",
   "esperada": {
    "cifras": [
-    "$6.00"
+    "$6"
    ],
    "familia": "recencia",
    "sustancia": "La última compra: el Café del 21.",
@@ -125,7 +125,7 @@
   "es": "¿Cuál fue mi último gasto?",
   "esperada": {
    "cifras": [
-    "$6.00"
+    "$6"
    ],
    "familia": "recencia",
    "sustancia": "El último gasto: el Café del 21 — la rama del gasto respeta su dirección, salidas.",
@@ -140,7 +140,7 @@
   "es": "¿Cuándo fue la última vez que pagué la renta?",
   "esperada": {
    "cifras": [
-    "$450.00"
+    "$450"
    ],
    "familia": "recencia",
    "sustancia": "La última vez de la renta: el 1 de octubre, por la rama ancha con el concepto.",
@@ -155,7 +155,7 @@
   "es": "¿Cuándo fue la última vez que pagué gasolina?",
   "esperada": {
    "cifras": [
-    "$120.00"
+    "$120"
    ],
    "familia": "recencia",
    "sustancia": "La última vez de la gasolina: el 15 de octubre.",
@@ -190,7 +190,7 @@
   "es": "¿Cuándo fue la última vez que le mandé dinero a mamá?",
   "esperada": {
    "cifras": [
-    "$170.00"
+    "$170"
    ],
    "familia": "recencia",
    "sustancia": "La última remesa a Mamá, en la forma larga: el 3 de octubre.",
@@ -205,7 +205,7 @@
   "es": "¿Cuál fue la última remesa?",
   "esperada": {
    "cifras": [
-    "$170.00"
+    "$170"
    ],
    "familia": "recencia",
    "sustancia": "La última remesa sin persona nombrada: la de Mamá, el 3 de octubre.",
@@ -220,7 +220,7 @@
   "es": "¿Cuál fue mi último ingreso?",
   "esperada": {
    "cifras": [
-    "$1,500.00"
+    "$1,500"
    ],
    "familia": "recencia",
    "sustancia": "El último ingreso: el Salario del 5. El inglés entra por income, que ni la puerta ni la rama oían.",
@@ -235,7 +235,7 @@
   "es": "¿Qué fue lo último que pagué?",
   "esperada": {
    "cifras": [
-    "$6.00"
+    "$6"
    ],
    "familia": "recencia",
    "sustancia": "El último pago: el Café del 21 — la caída de la pregunta de pago cae a los pagos, nunca a un ingreso.",
@@ -250,7 +250,7 @@
   "es": "¿Cuándo fue la última vez que compré gasolina?",
   "esperada": {
    "cifras": [
-    "$120.00"
+    "$120"
    ],
    "familia": "recencia",
    "sustancia": "La última vez de la gasolina por la forma de compra: el 15 de octubre.",
@@ -265,7 +265,7 @@
   "es": "¿Cuándo fue la última vez que fui al súper?",
   "esperada": {
    "cifras": [
-    "$90.00"
+    "$90"
    ],
    "familia": "recencia",
    "sustancia": "La última vez del súper con el verbo ir: el 14 de octubre — el lugar nombrado SÍ vive en el libro y la rama ancha lo sirve.",
@@ -334,7 +334,7 @@
   "es": "¿Cuánto tengo ahorrado?",
   "esperada": {
    "cifras": [
-    "$300.00"
+    "$300"
    ],
    "familia": "ahorros",
    "sustancia": "El guardado es de ahorros.",
@@ -349,7 +349,7 @@
   "es": "¿Cuánto envié a mamá este mes?",
   "esperada": {
    "cifras": [
-    "$170.00"
+    "$170"
    ],
    "familia": "remesas",
    "sustancia": "La suma del mes a una persona es de remesas; recencia da la última, no la suma.",
@@ -380,10 +380,10 @@
   "esperada": {
    "cifras": {
     "en": [
-     "$346.00"
+     "$346"
     ],
     "es": [
-     "$340.00"
+     "$340"
     ]
    },
    "familia": "historia",

@@ -1,1 +1,30 @@
-[{"en":"if I die how much does my family get paid","es":"si me muero cuanto le pagan a mi familia","esperada":{"familia":"seguro","sustancia":"OLA 653: la suma de historia leía «familia» como un filtro de gasto y sumaba su cero; la pregunta es por la cobertura del seguro y su casa juzga el hueco. La cesión del marco de muerte vive en las dos bocas de historia.","tipo":"abstencion"},"familia":"seguro","id":"SGF-01","razon":"falta-dato","tipo":"abstencion"},{"en":"the life insurance, when did I take it out?","es":"¿desde cuándo tengo mi seguro de vida?","esperada":{"cifras":["2023"],"familia":"seguro","sustancia":"Control de doctrina (SG-05): la fecha de inicio escrita en el plan se lee, no se adivina — la familia la sirve. La etiqueta de falta del examen sellado para su gemela queda declarada en el acta de la 653.","tipo":"responde"},"familia":"seguro","id":"SGF-02","tipo":"responde"}]
+[
+ {
+  "en": "if I die how much does my family get paid",
+  "es": "si me muero cuanto le pagan a mi familia",
+  "esperada": {
+   "familia": "seguro",
+   "sustancia": "OLA 653: la suma de historia leía «familia» como un filtro de gasto y sumaba su cero; la pregunta es por la cobertura del seguro y su casa juzga el hueco. La cesión del marco de muerte vive en las dos bocas de historia.",
+   "tipo": "abstencion"
+  },
+  "familia": "seguro",
+  "id": "SGF-01",
+  "razon": "falta-dato",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "the life insurance, when did I take it out?",
+  "es": "¿desde cuándo tengo mi seguro de vida?",
+  "esperada": {
+   "cifras": [
+    "2023"
+   ],
+   "familia": "seguro",
+   "sustancia": "Control de doctrina (SG-05): la fecha de inicio escrita en el plan se lee, no se adivina — la familia la sirve. La etiqueta de falta del examen sellado para su gemela queda declarada en el acta de la 653.",
+   "tipo": "responde"
+  },
+  "familia": "seguro",
+  "id": "SGF-02",
+  "tipo": "responde"
+ }
+]

@@ -18,7 +18,7 @@
   "es": "¿De qué cuenta saco los $200 de la renta?",
   "esperada": {
    "cifras": [
-    "$600.00"
+    "$600"
    ],
    "familia": "cuenta-origen",
    "sustancia": "Solo el banco cubre $200 con lo libre: lo nombra con sus $600.00.",
@@ -33,7 +33,7 @@
   "es": "¿De qué cuenta saco los $500 del arreglo?",
   "esperada": {
    "cifras": [
-    "$600.00"
+    "$600"
    ],
    "familia": "cuenta-origen",
    "sustancia": "La boca inglesa «what account»: solo el banco, con su libre.",
@@ -87,7 +87,7 @@
   "es": "Si sacara $200, ¿qué impacto tendría en mis ahorros?",
   "esperada": {
    "cifras": [
-    "$600.00"
+    "$600"
    ],
    "familia": "cuenta-origen",
    "sustancia": "El escenario del paso 0: el impacto se calcula por cuenta aunque la frase nombre los ahorros, y con una sola que cubre se nombra.",
@@ -103,10 +103,10 @@
   "esperada": {
    "cifras": {
     "en": [
-     "$700.00"
+     "$700"
     ],
     "es": [
-     "$1,000.00"
+     "$1,000"
     ]
    },
    "familia": "cuenta-origen",
@@ -122,7 +122,7 @@
   "es": "¿Con qué cuenta pago la renta de $450?",
   "esperada": {
    "cifras": [
-    "$600.00"
+    "$600"
    ],
    "familia": "cuenta-origen",
    "sustancia": "La cabeza de origen manda sobre el chequeo de capacidad: pregunta CUÁL cuenta y recibe la cuenta, no el «sí, puedes» del mes.",
@@ -138,12 +138,12 @@
   "esperada": {
    "cifras": {
     "en": [
-     "$150.00",
-     "$200.00"
+     "$150",
+     "$200"
     ],
     "es": [
-     "$150.00",
-     "$200.00"
+     "$150",
+     "$200"
     ]
    },
    "familia": "cuenta-origen",
@@ -159,9 +159,9 @@
   "es": "¿Puedo pagar $100 de la vaquita?",
   "esperada": {
    "cifras": [
-    "$100.00",
-    "$150.00",
-    "$50.00"
+    "$100",
+    "$150",
+    "$50"
    ],
    "familia": "cuenta-origen",
    "sustancia": "La fuente nombrada que sí cubre: salen de su libre y quedan $50.00 libres, con lo apartado intacto.",
@@ -177,12 +177,12 @@
   "esperada": {
    "cifras": {
     "en": [
-     "$600.00",
-     "$0.00"
+     "$600",
+     "$0"
     ],
     "es": [
-     "$600.00",
-     "$0.00"
+     "$600",
+     "$0"
     ]
    },
    "familia": "cuenta-origen",
@@ -290,7 +290,7 @@
   "es": "¿De qué cuenta de ahorro saco $300?",
   "esperada": {
    "cifras": [
-    "$600.00"
+    "$600"
    ],
    "familia": "cuenta-origen",
    "sustancia": "La clase «de ahorro» en la cabeza no la manda al stock: es origen, y solo el banco cubre $300.",
@@ -305,7 +305,7 @@
   "es": "¿De dónde deberían salir los $300?",
   "esperada": {
    "cifras": [
-    "$600.00"
+    "$600"
    ],
    "familia": "cuenta-origen",
    "sustancia": "La boca «where should» con monto: solo el banco cubre y se nombra.",
@@ -333,7 +333,7 @@
   "es": "¿En qué cuenta está guardado mi fondo de emergencia?",
   "esperada": {
    "cifras": [
-    "$200.00"
+    "$200"
    ],
    "familia": "ahorros",
    "sustancia": "El dinero en reposo es de ahorros por el fallo de la frontera: la cuenta preguntada con el dinero quieto en ella no es origen.",
@@ -348,7 +348,7 @@
   "es": "¿Cuánto tengo en la cuenta del banco?",
   "esperada": {
    "cifras": [
-    "$800.00"
+    "$800"
    ],
    "familia": "ahorros",
    "sustancia": "El saldo de una cuenta nombrada es el stock de ahorros, no la elección de origen. (La gemela inglesa nombra la cuenta por su nombre del libro: el puente de nombres bilingüe de las cuentas queda como deuda escrita en el acta.)",
@@ -363,8 +363,8 @@
   "es": "Si sacara $200 de mi fondo de emergencia, ¿qué pasa?",
   "esperada": {
    "cifras": [
-    "$200.00",
-    "$0.00"
+    "$200",
+    "$0"
    ],
    "familia": "ahorros",
    "sustancia": "El escenario con fuente de CLASE (el fondo) cede en el paso 0 a la rama de movimientos de ahorros: camina contra la cifra de esa clase.",
@@ -455,7 +455,7 @@
    "tipo": "vecina",
    "familia": "ahorros",
    "cifras": [
-    "$800.00"
+    "$800"
    ],
    "sustancia": "El superlativo sobre cuentas SÍ tiene casa: la rama del más grande de ahorros (Ola 62) nombra la cuenta mayor con su saldo. Cuenta-origen cede con «más/most» y la vecina contesta en los dos idiomas."
   },

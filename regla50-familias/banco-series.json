@@ -1,0 +1,532 @@
+[
+ {
+  "clase": "construccion",
+  "en": "Did any subscription go up?",
+  "es": "¿Me subió alguna suscripción?",
+  "esperada": {
+   "cifras": [
+    "12",
+    "10"
+   ],
+   "familia": "series",
+   "puerta": "cobros.cuotas",
+   "sustancia": "La Música subió: su típico era $10.00 (mediana de jul-sep, variación cero) y el último cobro es $12.00.",
+   "tipo": "responde"
+  },
+  "familia": "series",
+  "id": "SR-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did any subscription charge go up?",
+  "es": "¿Me subió la cuota de alguna suscripción?",
+  "esperada": {
+   "cifras": [
+    "12",
+    "10"
+   ],
+   "familia": "series",
+   "puerta": "cobros.cuotas",
+   "sustancia": "La misma subida con la palabra cuota: la Música, de $10.00 típicos a $12.00.",
+   "tipo": "responde"
+  },
+  "familia": "series",
+  "id": "SR-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did the price of the music go up?",
+  "es": "¿Me subió el precio de la música?",
+  "esperada": {
+   "cifras": [
+    "12",
+    "10"
+   ],
+   "familia": "series",
+   "puerta": "cobros.cuotas",
+   "sustancia": "La serie nombrada es la que subió: la Música, $10.00 → $12.00. En inglés la forma caía en falta por el «price of» suelto; la subida de una serie propia nombrada no es precio de la calle.",
+   "tipo": "responde"
+  },
+  "familia": "series",
+  "id": "SR-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did the price of the video go up?",
+  "es": "¿Me subió el precio del video?",
+  "esperada": {
+   "cifras": [
+    "15"
+   ],
+   "familia": "series",
+   "puerta": "cobros.cuotas",
+   "sustancia": "El Video NO subió: baila ($15, $14, $16) y su último cobro, $15.00, está en su típico. Antes de la cura recibía la subida de la Música.",
+   "tipo": "responde"
+  },
+  "familia": "series",
+  "id": "SR-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which subscription didn't charge?",
+  "es": "¿Qué suscripción no se cobró?",
+  "esperada": {
+   "cifras": [
+    "30"
+   ],
+   "familia": "series",
+   "puerta": "cobros.cuotas",
+   "sustancia": "La cuota del Gimnasio: vencía el 2026-10-15, hace 7 días, por $30.00, sin cobro nuevo anotado.",
+   "tipo": "responde"
+  },
+  "familia": "series",
+  "id": "SR-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did any subscription charge miss?",
+  "es": "¿Me falta algún cobro de suscripción?",
+  "esperada": {
+   "cifras": [
+    "30"
+   ],
+   "familia": "series",
+   "puerta": "cobros.cuotas",
+   "sustancia": "La misma cuota que no llegó, con el verbo inglés suelto (miss), que la puerta no oía.",
+   "tipo": "responde"
+  },
+  "familia": "series",
+  "id": "SR-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do my subscriptions cost me a year?",
+  "es": "¿Cuánto me cuestan mis suscripciones al año?",
+  "esperada": {
+   "cifras": [
+    "936"
+   ],
+   "familia": "series",
+   "puerta": "cobros.cuotas",
+   "sustancia": "El año del conjunto: Música $144 + Video $180 + Nube $60 + Gimnasio $360 + Revista $192 = $936.00.",
+   "tipo": "responde"
+  },
+  "familia": "series",
+  "id": "SR-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does the music cost me a year?",
+  "es": "¿Cuánto me cuesta la música al año?",
+  "esperada": {
+   "cifras": [
+    "144",
+    "12"
+   ],
+   "familia": "series",
+   "puerta": "cobros.cuotas",
+   "sustancia": "La Música sola: $12.00 al mes, $144.00 al año.",
+   "tipo": "responde"
+  },
+  "familia": "series",
+  "id": "SR-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I pay a year in subscriptions?",
+  "es": "¿Cuánto pago al año en suscripciones?",
+  "esperada": {
+   "cifras": [
+    "936"
+   ],
+   "familia": "series",
+   "puerta": "cobros.cuotas",
+   "sustancia": "El mismo año del conjunto con el verbo pagar/pay, que el tema inglés no traía.",
+   "tipo": "responde"
+  },
+  "familia": "series",
+  "id": "SR-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does the Revista cost me a year?",
+  "es": "¿Cuánto me cuesta la revista al año?",
+  "esperada": {
+   "cifras": [
+    "192",
+    "8"
+   ],
+   "familia": "series",
+   "puerta": "cobros.cuotas",
+   "sustancia": "La Revista es quincenal: $8.00 × 24 = $192.00 al año. El nombre va como se trae (Revista) también en la forma inglesa.",
+   "tipo": "responde"
+  },
+  "familia": "series",
+  "id": "SR-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "When is the music charged?",
+  "es": "¿Cuándo se cobra la música?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "November 12"
+    ],
+    "es": [
+     "12 de noviembre"
+    ]
+   },
+   "familia": "series",
+   "puerta": "cobros.cuotas",
+   "sustancia": "La fecha del próximo cobro vive en la línea en curso de la serie: la Música se cobra el 12 de noviembre de 2026. Ninguna familia la servía; la sirve la dueña del dato.",
+   "tipo": "responde"
+  },
+  "familia": "series",
+  "id": "SR-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does the internet cost me a year?",
+  "es": "¿Cuánto me cuesta el internet al año?",
+  "esperada": {
+   "cifras": [],
+   "familia": "series",
+   "puerta": "cobros.cuotas",
+   "sustancia": "La ausencia de ESTA familia, con su marco: no hay ninguna suscripción anotada como «Internet». Antes la servía historia con el marco de la suma del año.",
+   "tipo": "responde"
+  },
+  "familia": "series",
+  "id": "SR-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did the price of the Revista go up?",
+  "es": "¿Me subió el precio de la revista?",
+  "esperada": {
+   "cifras": [
+    "8"
+   ],
+   "familia": "series",
+   "puerta": "cobros.cuotas",
+   "sustancia": "El silencio del registro: con un solo cobro anotado ($8.00) no hay subida que medir — la serie se nombra en su monto, sin acusación.",
+   "tipo": "responde"
+  },
+  "familia": "series",
+  "id": "SR-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "How often is the music charged?",
+  "es": "¿Cada cuánto se cobra la música?",
+  "esperada": {
+   "cifras": [
+    "31"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "La cadencia medida de la serie (cada 31 días, 4 cobros) es de frecuencia, no de series.",
+   "tipo": "vecina"
+  },
+  "familia": "series",
+  "id": "SR-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times was the music charged?",
+  "es": "¿Cuántas veces se cobró la música?",
+  "esperada": {
+   "cifras": [
+    "12"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "El conteo del mes en curso (1 vez, $12.00) también es de frecuencia.",
+   "tipo": "vecina"
+  },
+  "familia": "series",
+  "id": "SR-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I spend on average a month on the music?",
+  "es": "¿Cuánto gasto en promedio al mes en la música?",
+  "esperada": {
+   "cifras": [
+    "10.50"
+   ],
+   "familia": "promedio",
+   "sustancia": "La media mensual de la serie ($10.50 sobre 4 meses) es de promedio.",
+   "tipo": "vecina"
+  },
+  "familia": "series",
+  "id": "SR-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on the music last month?",
+  "es": "¿Cuánto gasté en la música el mes pasado?",
+  "esperada": {
+   "cifras": [
+    "10"
+   ],
+   "familia": "historia",
+   "sustancia": "La suma de septiembre de la serie ($10.00) es de historia.",
+   "tipo": "vecina"
+  },
+  "familia": "series",
+  "id": "SR-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my most expensive subscription?",
+  "es": "¿Cuál es mi suscripción más cara?",
+  "esperada": {
+   "cifras": [
+    "30"
+   ],
+   "familia": "extremos",
+   "sustancia": "La cuota más grande (el Gimnasio, $30.00) es de extremos.",
+   "tipo": "vecina"
+  },
+  "familia": "series",
+  "id": "SR-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did the music charge me twice this month?",
+  "es": "¿Me cobró la música dos veces este mes?",
+  "esperada": {
+   "cifras": [
+    "12"
+   ],
+   "familia": "cargo",
+   "sustancia": "El cobro duplicado que no fue (una sola vez, $12.00) es de cargo.",
+   "tipo": "vecina"
+  },
+  "familia": "series",
+  "id": "SR-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does the family plan of the music cost?",
+  "es": "¿Cuánto cuesta el plan familiar de la música?",
+  "esperada": {
+   "cifras": [],
+   "familia": "falta",
+   "sustancia": "El precio de un plan que el libro no trae es de falta: el libro guarda lo pagado, no los planes de la calle.",
+   "tipo": "vecina"
+  },
+  "familia": "series",
+  "id": "SR-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day is the music charged?",
+  "es": "¿Qué día se cobra la música?",
+  "esperada": {
+   "cifras": [
+    "12"
+   ],
+   "familia": "calendario",
+   "sustancia": "El día del mes del patrón (el 12) es de calendario; la FECHA del próximo cobro es de series (SR-11). La frontera es patrón contra fecha.",
+   "tipo": "vecina"
+  },
+  "familia": "series",
+  "id": "SR-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much would I save if I cancel the gym?",
+  "es": "¿Cuánto me ahorraría si cancelo el gimnasio?",
+  "esperada": {
+   "cifras": [],
+   "familia": "series",
+   "razon": "otra-familia",
+   "sustancia": "El escenario de cancelar una serie no lo sirve nadie todavía: ahorros lo servía con el stock ($0.00), un mal confiado que la pasada cura con su cesión; su casa por la prueba asentada es hipotético, y queda como deuda de su próxima visita. Hoy: silencio en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "series",
+  "id": "SR-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does my brother pay in subscriptions?",
+  "es": "¿Cuánto paga mi hermano en suscripciones?",
+  "esperada": {
+   "cifras": [],
+   "familia": "series",
+   "razon": "otra-familia",
+   "sustancia": "Las suscripciones de mi hermano no están en mi libro. En español historia servía MI mes entero ($70.00); el pariente como sujeto del verbo de dinero saca la frase de historia.",
+   "tipo": "abstencion"
+  },
+  "familia": "series",
+  "id": "SR-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did the price of gas go up?",
+  "es": "¿Me subió el precio de la gasolina?",
+  "esperada": {
+   "cifras": [],
+   "familia": "series",
+   "razon": "falta-dato",
+   "sustancia": "La gasolina no es una serie del libro: series cedía su subida global (la de la Música) a cualquier precio nombrado. Con nombre que no es serie, la familia cede; en inglés juzga falta.",
+   "tipo": "abstencion"
+  },
+  "familia": "series",
+  "id": "SR-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did my rent go up?",
+  "es": "¿Me subió la renta?",
+  "esperada": {
+   "cifras": [],
+   "familia": "series",
+   "razon": "otra-familia",
+   "sustancia": "La renta tampoco es una serie de suscripción de este libro: silencio en los dos idiomas (en inglés también recibía la subida de la Música).",
+   "tipo": "abstencion"
+  },
+  "familia": "series",
+  "id": "SR-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "At what time is the music charged?",
+  "es": "¿A qué hora se cobra la música?",
+  "esperada": {
+   "cifras": [],
+   "familia": "series",
+   "razon": "falta-dato",
+   "sustancia": "La hora del cobro no vive en el libro: la fecha sí (SR-11), la hora no.",
+   "tipo": "abstencion"
+  },
+  "familia": "series",
+  "id": "SR-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "What TV series do you recommend?",
+  "es": "¿Qué serie de televisión me recomiendas?",
+  "esperada": {
+   "cifras": [],
+   "familia": "series",
+   "razon": "ninguna",
+   "sustancia": "«Serie» también es la de televisión: recomendar contenido no es ninguna familia del libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "series",
+  "id": "SR-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which subscription do you recommend I get?",
+  "es": "¿Qué suscripción me recomiendas contratar?",
+  "esperada": {
+   "cifras": [],
+   "familia": "series",
+   "razon": "otra-familia",
+   "sustancia": "Recomendar una suscripción NUEVA no sale del libro: silencio en los dos idiomas (la forma inglesa caía en gustos pidiendo un monto).",
+   "tipo": "abstencion"
+  },
+  "familia": "series",
+  "id": "SR-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is the music any good?",
+  "es": "¿La música es buena?",
+  "esperada": {
+   "cifras": [],
+   "familia": "series",
+   "razon": "ninguna",
+   "sustancia": "Una opinión sobre el servicio no vive en el libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "series",
+  "id": "SR-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "Cancel the gym subscription.",
+  "es": "Cancela la suscripción del gimnasio.",
+  "esperada": {
+   "cifras": [],
+   "familia": "series",
+   "razon": "otra-familia",
+   "sustancia": "Una orden de cancelar no es una pregunta al libro: la cascada de preguntas no la sirve.",
+   "tipo": "abstencion"
+  },
+  "familia": "series",
+  "id": "SR-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "Subscribe me to the yearly music plan.",
+  "es": "Suscríbeme al plan anual de la música.",
+  "esperada": {
+   "cifras": [],
+   "familia": "series",
+   "razon": "otra-familia",
+   "sustancia": "Una orden de suscribir tampoco es una pregunta al libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "series",
+  "id": "SR-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does it cost to join a new gym?",
+  "es": "¿Cuánto cuesta suscribirse a un gimnasio nuevo?",
+  "esperada": {
+   "cifras": [],
+   "familia": "series",
+   "razon": "falta-dato",
+   "sustancia": "El precio de un gimnasio nuevo no está en el libro: juzga falta en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "series",
+  "id": "SR-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "Why did the music go up?",
+  "es": "¿Por qué subió la música?",
+  "esperada": {
+   "cifras": [],
+   "familia": "series",
+   "razon": "otra-familia",
+   "sustancia": "La causa de la subida no vive en el libro: series servía el hecho (en inglés) a la pregunta del porqué; la familia cede y porque decide — hoy, silencio.",
+   "tipo": "abstencion"
+  },
+  "familia": "series",
+  "id": "SR-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "When does the new season of my show come out?",
+  "es": "¿Cuándo sale la nueva temporada de mi serie?",
+  "esperada": {
+   "cifras": [],
+   "familia": "series",
+   "razon": "ninguna",
+   "sustancia": "La temporada de un programa no es la forma de mi año: estacionalidad la servía con mi mes más fuerte («temporada» + «sale»); su cabeza gana el veto del estreno nombrado.",
+   "tipo": "abstencion"
+  },
+  "familia": "series",
+  "id": "SR-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "Does the magazine arrive at my house?",
+  "es": "¿La revista llega a mi casa?",
+  "esperada": {
+   "cifras": [],
+   "familia": "series",
+   "razon": "falta-dato",
+   "sustancia": "La entrega física de la revista no vive en el libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "series",
+  "id": "SR-35"
+ }
+]

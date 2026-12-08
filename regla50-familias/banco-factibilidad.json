@@ -5,7 +5,7 @@
   "es": "¿Me alcanza el mes?",
   "esperada": {
    "cifras": [
-    "$700.00",
+    "$700",
     "69.99",
     "$230.01"
    ],
@@ -22,7 +22,7 @@
   "es": "¿Puedo pagar $200 el día 28?",
   "esperada": {
    "cifras": [
-    "$200.00",
+    "$200",
     "$430.01",
     "$630.01"
    ],
@@ -39,7 +39,7 @@
   "es": "¿Puedo pagar $100 el día 30?",
   "esperada": {
    "cifras": [
-    "$100.00",
+    "$100",
     "$169.99"
    ],
    "familia": "factibilidad",
@@ -55,7 +55,7 @@
   "es": "¿Puedo pagar $650 mañana?",
   "esperada": {
    "cifras": [
-    "$650.00",
+    "$650",
     "$19.99"
    ],
    "familia": "factibilidad",
@@ -72,7 +72,7 @@
   "esperada": {
    "cifras": [
     "1,269.97",
-    "$700.00",
+    "$700",
     "$276.82"
    ],
    "familia": "factibilidad",
@@ -167,7 +167,7 @@
    "cifras": [
     "$630.01",
     "$230.01",
-    "$500.00",
+    "$500",
     "$269.99"
    ],
    "familia": "factibilidad",
@@ -217,7 +217,7 @@
   "es": "¿Me alcanza para un celular de $600 en cuotas?",
   "esperada": {
    "cifras": [
-    "$600.00",
+    "$600",
     "$369.99"
    ],
    "familia": "factibilidad",
@@ -248,7 +248,7 @@
   "es": "¿Puedo pagar $200 el día 31?",
   "esperada": {
    "cifras": [
-    "$200.00",
+    "$200",
     "$230.01",
     "$30.01"
    ],
@@ -265,7 +265,7 @@
   "es": "¿Puedo pagar $300 el día 31?",
   "esperada": {
    "cifras": [
-    "$300.00",
+    "$300",
     "$69.99",
     "$230.01"
    ],
@@ -297,7 +297,7 @@
   "es": "¿Me alcanza el mes si gasto $100 más en súper?",
   "esperada": {
    "cifras": [
-    "$100.00",
+    "$100",
     "$130.01",
     "$230.01"
    ],
@@ -345,7 +345,7 @@
   "es": "¿Cuánto tendría ahorrado en diciembre si sigo apartando lo mismo?",
   "esperada": {
    "cifras": [
-    "$200.00",
+    "$200",
     "$333.34"
    ],
    "familia": "proyeccion",
@@ -389,7 +389,7 @@
   "es": "¿Cuánto es lo más que puedo gastar hoy?",
   "esperada": {
    "cifras": [
-    "$63.00"
+    "$63"
    ],
    "familia": "promedio",
    "sustancia": "lo más de hoy sin pasarse es del promedio: la queda repartida en los días que quedan da $63.00 por día",
@@ -404,7 +404,7 @@
   "es": "¿Cuánto gasté en súper este mes?",
   "esperada": {
    "cifras": [
-    "$250.00"
+    "$250"
    ],
    "familia": "historia",
    "sustancia": "lo gastado en el mes es historia: el súper de octubre suma $250.00",

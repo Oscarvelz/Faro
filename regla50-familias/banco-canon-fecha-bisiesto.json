@@ -1,1 +1,170 @@
-[{"clase":"construccion","en":"What day was yesterday?","es":"¿Qué día fue ayer?","esperada":{"cifras":{"en":["Thursday, February 29, 2024"],"es":["jueves, 29 de febrero de 2024"]},"familia":"calendario","sustancia":"BORDE BISIESTO: ayer desde el 1 de marzo de 2024 es 29 de febrero — el año bisiesto manda.","tipo":"responde"},"familia":"canon-fecha-bisiesto","id":"CL-01"},{"clase":"construccion","en":"What day was the day before yesterday?","es":"¿Qué día fue antier?","esperada":{"cifras":{"en":["February 28, 2024"],"es":["28 de febrero de 2024"]},"familia":"calendario","sustancia":"El −2 en el febrero bisiesto.","tipo":"responde"},"familia":"canon-fecha-bisiesto","id":"CL-02"},{"clase":"construccion","en":"What day will tomorrow be?","es":"¿Qué día será mañana?","esperada":{"cifras":{"en":["Saturday, March 2, 2024"],"es":["sábado, 2 de marzo de 2024"]},"familia":"calendario","sustancia":"El +1 salta el borde de mes.","tipo":"responde"},"familia":"canon-fecha-bisiesto","id":"CL-03"},{"clase":"construccion","en":"What day is Friday?","es":"¿Qué día es el viernes?","esperada":{"cifras":{"en":["Friday, March 1, 2024"],"es":["viernes, 1 de marzo de 2024"]},"familia":"calendario","sustancia":"Sin marca y el día nombrado es hoy: es hoy.","tipo":"responde"},"familia":"canon-fecha-bisiesto","id":"CL-04"},{"clase":"construccion","en":"What day was last Friday?","es":"¿Qué día fue el viernes pasado?","esperada":{"cifras":{"en":["February 23, 2024"],"es":["23 de febrero de 2024"]},"familia":"calendario","sustancia":"El viernes pasado desde un viernes: −7, dentro del febrero bisiesto.","tipo":"responde"},"familia":"canon-fecha-bisiesto","id":"CL-05"},{"clase":"construccion","en":"What day was last Thursday?","es":"¿Qué día fue el jueves pasado?","esperada":{"cifras":{"en":["Thursday, February 29, 2024"],"es":["jueves, 29 de febrero de 2024"]},"familia":"calendario","sustancia":"El jueves pasado ES el 29 bisiesto: el día que solo existe en año bisiesto, alcanzado por nombre.","tipo":"responde"},"familia":"canon-fecha-bisiesto","id":"CL-06"},{"clase":"construccion","en":"And yesterday?","es":"¿Y ayer?","esperada":{"cifras":{"en":["Thursday, February 29, 2024"],"es":["jueves, 29 de febrero de 2024"]},"familia":"calendario","sustancia":"La elíptica alcanza el 29 igual que la completa: invarianza en el borde bisiesto.","tipo":"responde"},"familia":"canon-fecha-bisiesto","id":"CL-07","previa":{"en":"What day is it today?","es":"¿Qué día es hoy?"}},{"clase":"construccion","en":"And the next day?","es":"¿Y al día siguiente?","esperada":{"cifras":{"en":["Friday, March 1, 2024"],"es":["viernes, 1 de marzo de 2024"]},"familia":"calendario","sustancia":"El secuencial desde el 29 bisiesto llega al 1 de marzo: el último punto manda.","tipo":"responde"},"familia":"canon-fecha-bisiesto","id":"CL-08","previa":{"en":"What day was yesterday?","es":"¿Qué día fue ayer?"}}]
+[
+ {
+  "clase": "construccion",
+  "en": "What day was yesterday?",
+  "es": "¿Qué día fue ayer?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Thursday, February 29, 2024"
+    ],
+    "es": [
+     "jueves, 29 de febrero de 2024"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "BORDE BISIESTO: ayer desde el 1 de marzo de 2024 es 29 de febrero — el año bisiesto manda.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha-bisiesto",
+  "id": "CL-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day was the day before yesterday?",
+  "es": "¿Qué día fue antier?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "February 28, 2024"
+    ],
+    "es": [
+     "28 de febrero de 2024"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "El −2 en el febrero bisiesto.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha-bisiesto",
+  "id": "CL-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day will tomorrow be?",
+  "es": "¿Qué día será mañana?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Saturday, March 2, 2024"
+    ],
+    "es": [
+     "sábado, 2 de marzo de 2024"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "El +1 salta el borde de mes.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha-bisiesto",
+  "id": "CL-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day is Friday?",
+  "es": "¿Qué día es el viernes?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Friday, March 1, 2024"
+    ],
+    "es": [
+     "viernes, 1 de marzo de 2024"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "Sin marca y el día nombrado es hoy: es hoy.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha-bisiesto",
+  "id": "CL-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day was last Friday?",
+  "es": "¿Qué día fue el viernes pasado?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "February 23, 2024"
+    ],
+    "es": [
+     "23 de febrero de 2024"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "El viernes pasado desde un viernes: −7, dentro del febrero bisiesto.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha-bisiesto",
+  "id": "CL-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "What day was last Thursday?",
+  "es": "¿Qué día fue el jueves pasado?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Thursday, February 29, 2024"
+    ],
+    "es": [
+     "jueves, 29 de febrero de 2024"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "El jueves pasado ES el 29 bisiesto: el día que solo existe en año bisiesto, alcanzado por nombre.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha-bisiesto",
+  "id": "CL-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "And yesterday?",
+  "es": "¿Y ayer?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Thursday, February 29, 2024"
+    ],
+    "es": [
+     "jueves, 29 de febrero de 2024"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "La elíptica alcanza el 29 igual que la completa: invarianza en el borde bisiesto.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha-bisiesto",
+  "id": "CL-07",
+  "previa": {
+   "en": "What day is it today?",
+   "es": "¿Qué día es hoy?"
+  }
+ },
+ {
+  "clase": "construccion",
+  "en": "And the next day?",
+  "es": "¿Y al día siguiente?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Friday, March 1, 2024"
+    ],
+    "es": [
+     "viernes, 1 de marzo de 2024"
+    ]
+   },
+   "familia": "calendario",
+   "sustancia": "El secuencial desde el 29 bisiesto llega al 1 de marzo: el último punto manda.",
+   "tipo": "responde"
+  },
+  "familia": "canon-fecha-bisiesto",
+  "id": "CL-08",
+  "previa": {
+   "en": "What day was yesterday?",
+   "es": "¿Qué día fue ayer?"
+  }
+ }
+]

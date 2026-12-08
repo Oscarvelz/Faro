@@ -1,1 +1,550 @@
-[{"clase":"construccion","en":"How much do I have in savings?","es":"¿Cuánto me queda en ahorros?","esperada":{"cifras":["$570.00"],"familia":"ahorros","sustancia":"el stock total: emergencia $300 + retiro $150 + meta $120 = $570.00","tipo":"responde"},"familia":"ahorros","id":"AH-01"},{"clase":"construccion","en":"How much do I have in my emergency fund?","es":"¿Cuánto tengo en mi fondo de emergencia?","esperada":{"cifras":["$300.00","$2,460.00","$420.00","$2,040.00"],"familia":"ahorros","sustancia":"el bolsillo de emergencia abre ($300.00) y el colchón se mide contra la meta: esencial $820 × 3 meses = $2,460.00; el colchón es $420.00 y faltan $2,040.00","tipo":"responde"},"familia":"ahorros","id":"AH-02"},{"clase":"construccion","en":"How much do I have in my goal?","es":"¿Cuánto llevo en mi meta?","esperada":{"cifras":["$120.00","$570.00"],"familia":"ahorros","sustancia":"la meta manda su cifra: $40 de septiembre + $80 de octubre = $120.00, con el total $570.00 al lado","tipo":"responde"},"familia":"ahorros","id":"AH-03"},{"clase":"construccion","en":"How big is my cushion?","es":"¿De cuánto es mi colchón?","esperada":{"cifras":["$420.00"],"familia":"ahorros","sustancia":"el colchón por su nombre: sin declaraciones es el total menos el retiro: 570 − 150 = $420.00, y el libro no declara piso de emergencia","tipo":"responde"},"familia":"ahorros","id":"AH-04"},{"clase":"construccion","en":"How's my cushion?","es":"¿Cómo va mi colchón?","esperada":{"cifras":["$420.00"],"familia":"ahorros","sustancia":"la forma canónica del registro («¿cómo va mi colchón?») es la misma cifra del colchón: $420.00 — antes caía al total, que no es el colchón","tipo":"responde"},"familia":"ahorros","id":"AH-05"},{"clase":"construccion","en":"How much do I save per month?","es":"¿Cuánto ahorro al mes?","esperada":{"cifras":["$190.00","$230.00"],"familia":"ahorros","sustancia":"el ritmo medido: (150 + 190 + 230) / 3 = $190.00 al mes en promedio; este mes $230.00","tipo":"responde"},"familia":"ahorros","id":"AH-06"},{"clase":"construccion","en":"How much did I set aside for emergencies this month?","es":"¿Cuánto aparté para emergencias este mes?","esperada":{"cifras":["$100.00","$300.00"],"familia":"ahorros","sustancia":"el flujo de la clase en el mes: $100.00 a emergencia en octubre; su total es $300.00","tipo":"responde"},"familia":"ahorros","id":"AH-07"},{"clase":"construccion","en":"How much should I be saving?","es":"¿Cuánto debería estar ahorrando?","esperada":{"cifras":["$2,460.00","$420.00","$2,040.00","$190.00"],"familia":"ahorros","sustancia":"el debería se mide con la vara propia: meta $2,460.00, colchón $420.00, faltan $2,040.00, ritmo $190.00 — ninguna regla de afuera","tipo":"responde"},"familia":"ahorros","id":"AH-08"},{"clase":"construccion","en":"How much do I need to have one month of expenses saved?","es":"¿Cuánto me falta para tener un mes de gastos guardado?","esperada":{"cifras":["$820.00","$570.00","$250.00","$2,040.00"],"familia":"ahorros","sustancia":"un mes de gastos es el mes típico de gasto, $820.00; guardado $570.00: faltan $250.00 para ese mes, y $2,040.00 para la meta completa del colchón","tipo":"responde"},"familia":"ahorros","id":"AH-09"},{"clase":"construccion","en":"Can I take $200 out of my savings?","es":"¿Puedo sacar $200 de mis ahorros?","esperada":{"cifras":["$200.00","$370.00"],"familia":"ahorros","sustancia":"el retiro cabe: 570 − 200 = $370.00 guardados, y el colchón pasa de 0.5 a 0.3 meses de lo esencial","tipo":"responde"},"familia":"ahorros","id":"AH-10"},{"clase":"construccion","en":"Can I take $700 out of my savings?","es":"¿Puedo sacar $700 de mis ahorros?","esperada":{"cifras":["$570.00","$700.00"],"familia":"ahorros","sustancia":"el retiro no cabe: hay $570.00 en total y sacar $700.00 es más de lo que hay — la cifra no sale de otro lado","tipo":"responde"},"familia":"ahorros","id":"AH-11"},{"clase":"construccion","en":"Can I take $100 out of my emergency fund?","es":"¿Puedo sacar $100 de mi fondo de emergencia?","esperada":{"cifras":["$100.00","$200.00","$300.00","$470.00"],"familia":"ahorros","sustancia":"el movimiento nombrado camina contra SU blanco: emergencia $300 − $100 = $200.00, y el total pasa de $570.00 a $470.00","tipo":"responde"},"familia":"ahorros","id":"AH-12"},{"clase":"construccion","en":"If I add $50 to my goal, how much would I have?","es":"Si agrego $50 a mi meta, ¿cuánto tendría?","esperada":{"cifras":["$50.00","$120.00","$170.00"],"familia":"ahorros","sustancia":"meter con nombre: la meta pasaría de $120.00 a $170.00 con $50.00 más, sin anotar nada","tipo":"responde"},"familia":"ahorros","id":"AH-13"},{"clase":"construccion","en":"Do I have more in emergency or in retirement?","es":"¿Tengo más en emergencia o en retiro?","esperada":{"cifras":["$300.00","$150.00"],"familia":"ahorros","sustancia":"la comparación de clases: emergencia $300.00 contra retiro $150.00, la diferencia $150.00","tipo":"responde"},"familia":"ahorros","id":"AH-14"},{"clase":"construccion","en":"Which of my savings is the biggest?","es":"¿Cuál de mis ahorros es el más grande?","esperada":{"cifras":["$300.00","$150.00","$570.00"],"familia":"ahorros","sustancia":"el bolsillo más grande es Emergencia con $300.00; le sigue Retiro con $150.00; el total es $570.00","tipo":"responde"},"familia":"ahorros","id":"AH-15"},{"clase":"construccion","en":"How much do I have set aside?","es":"¿Cuánto tengo apartado?","esperada":{"cifras":["$570.00"],"familia":"ahorros","sustancia":"apartado en la boca del usuario es todo lo que no está en una cuenta: $570.00 (en cuentas hay $0.00) — y su pieza dice la misma cifra que el veredicto","tipo":"responde"},"familia":"ahorros","id":"AH-16"},{"clase":"construccion","en":"Should I put more into savings or pay debts?","es":"¿Me conviene meter más a ahorros o pagar deudas?","esperada":{"cifras":["$12.00","$420.00","$2,460.00"],"familia":"ahorros","sustancia":"los dos lados con sus números y sin escoger: la Visa cuesta $12.00 al mes en intereses (600 × 24% / 12) y el colchón va en $420.00 de $2,460.00","tipo":"responde"},"familia":"ahorros","id":"AH-17"},{"clase":"construccion","en":"How much did I set aside in September?","es":"¿Cuánto aparté en septiembre?","esperada":{"cifras":["$190.00","$570.00"],"familia":"ahorros","sustancia":"el flujo del mes nombrado: septiembre apartó 100 + 50 + 40 = $190.00; el total guardado es $570.00 — antes el stock contestaba esta pregunta de período","tipo":"responde"},"familia":"ahorros","id":"AH-18"},{"clase":"construccion","en":"How much do I need for my goal?","es":"¿Cuánto me falta para mi meta?","esperada":{"cifras":["$120.00","$2,460.00","$420.00","$2,040.00"],"familia":"ahorros","sustancia":"el bolsillo Meta no guarda cifra de destino: la respuesta da lo que el bolsillo tiene ($120.00) y la meta que sí se puede medir, la del colchón ($2,460.00, vas en $420.00, faltan $2,040.00)","tipo":"responde"},"familia":"ahorros","id":"AH-19"},{"clase":"construccion","en":"What percentage of my income do I save?","es":"¿Qué porcentaje de mi ingreso ahorro?","esperada":{"cifras":["$230.00","$1,500.00","15.3%"],"familia":"tasa","sustancia":"la tasa es de la familia tasa: $230.00 apartados de $1,500.00 que entraron = 15.3%","tipo":"vecina"},"familia":"ahorros","id":"AH-20"},{"clase":"construccion","en":"How much will I have saved in 6 months if I keep this up?","es":"¿Cuánto tendré ahorrado en 6 meses si sigo así?","esperada":{"cifras":["$570.00","$190.00","$1,140.00","$1,710.00"],"familia":"proyeccion","sustancia":"el futuro a ritmo medido es proyección: hoy $570.00 + $190.00 × 6 = $1,710.00 (el plazo suma $1,140.00)","tipo":"vecina"},"familia":"ahorros","id":"AH-21"},{"clase":"construccion","en":"How long would my savings last if I stopped earning?","es":"¿Cuánto me dura lo ahorrado si dejo de ganar?","esperada":{"cifras":["$570.00","$820.00"],"familia":"respaldo","sustancia":"lo guardado medido en tiempo es respaldo: $570.00 contra un gasto de $820.00 al mes","tipo":"vecina"},"familia":"ahorros","id":"AH-22"},{"clase":"construccion","en":"If I set aside $100 every month, how much will I have by December?","es":"Si aparto $100 cada mes, ¿cuánto tendré en diciembre?","esperada":{"cifras":["$100.00","$770.00","$570.00","$200.00"],"familia":"proyeccion","sustancia":"el aporte traído con horizonte es proyección: $570.00 + 2 aportes de $100.00 = $770.00 en diciembre","tipo":"vecina"},"familia":"ahorros","id":"AH-23"},{"clase":"construccion","en":"Can I spend $100 without touching my savings?","es":"¿Puedo gastar $100 sin tocar mis ahorros?","esperada":{"cifras":["-$20.00"],"familia":"total","sustancia":"gastar sin tocar los ahorros es la familia total (lo libre): la resta da -$20.00 — el mínimo de la Visa que vence pronto ($20.00) es la pieza que la deja en negativo","tipo":"vecina"},"familia":"ahorros","id":"AH-24"},{"clase":"construccion","en":"My savings are $800, right?","es":"Mis ahorros son $800, ¿verdad?","esperada":{"cifras":["$570.00","$800.00","$230.00"],"familia":"confirmacion","sustancia":"la afirmación se corrige con el stock: son $570.00, no $800.00 — la diferencia es $230.00","tipo":"vecina"},"familia":"ahorros","id":"AH-25"},{"clase":"construccion","en":"How much do I have in my life insurance?","es":"¿Cuánto tengo en mi seguro de vida?","esperada":{"cifras":["$570.00"],"familia":"seguro","sustancia":"el seguro de vida no es ahorro: la póliza no guarda saldo y no suma en los ahorros ($570.00) — la familia seguro lo declara","tipo":"vecina"},"familia":"ahorros","id":"AH-26"},{"clase":"construccion","en":"How much interest would my savings earn in a year?","es":"¿Cuánto interés me darían mis ahorros en un año?","esperada":{"familia":"ahorros","razon":"falta-dato","sustancia":"el rendimiento no vive en el libro: las líneas anotan lo que yo aparté ($570.00), no lo que el banco pague encima — falta nombra el dato; el inglés caía al stock antes de esta pasada","tipo":"abstencion"},"familia":"ahorros","id":"AH-27"},{"clase":"construccion","en":"How much does my brother save per month?","es":"¿Cuánto ahorra mi hermano al mes?","esperada":{"familia":"ahorros","razon":"falta-dato","sustancia":"el ritmo de ahorro de otra persona no está en este libro: falta lo declara en vez de servir mi ritmo como si fuera el suyo","tipo":"abstencion"},"familia":"ahorros","id":"AH-28"},{"clase":"construccion","en":"How much do I have in my Wells Fargo account?","es":"¿Cuánto tengo en mi cuenta de Wells Fargo?","esperada":{"familia":"ahorros","razon":"nadie","sustancia":"el libro no trae esa cuenta ni ninguna cuenta: servir el total guardado como si viviera ahí sería disfrazarlo — la pregunta calla","tipo":"abstencion"},"familia":"ahorros","id":"AH-29"},{"clase":"construccion","en":"How much will I have saved someday?","es":"¿Cuánto tendré ahorrado algún día?","esperada":{"familia":"ahorros","razon":"nadie","sustancia":"un futuro sin horizonte no se proyecta ni se contesta con el stock de hoy disfrazado: calla","tipo":"abstencion"},"familia":"ahorros","id":"AH-30"},{"clase":"construccion","en":"How much should my brother save?","es":"¿Cuánto debería ahorrar mi hermano?","esperada":{"familia":"ahorros","razon":"falta-dato","sustancia":"el debería de otra persona se mide con datos que este libro no guarda: falta lo declara; el inglés servía mi stock antes de esta pasada","tipo":"abstencion"},"familia":"ahorros","id":"AH-31"},{"clase":"construccion","en":"How much does life insurance cost?","es":"¿Cuánto cuesta un seguro de vida?","esperada":{"familia":"ahorros","razon":"falta-dato","sustancia":"el precio de la calle no está en el libro: falta lo declara en vez de sumar una prima","tipo":"abstencion"},"familia":"ahorros","id":"AH-32"},{"clase":"construccion","en":"How much do I have in my account?","es":"¿Cuánto tengo en mi cuenta?","esperada":{"cifras":["$570.00"],"familia":"ahorros","sustancia":"la cuenta genérica del usuario es su guardado: el dinero en reposo con su cuenta nombrada es de esta familia (fallo de Oscar, 2026-11-30) y el stock lo sirve — $570.00; otra cosa es la cuenta con nombre de un banco de fuera, que calla (AH-29)","tipo":"responde"},"familia":"ahorros","id":"AH-33"},{"clase":"construccion","en":"What rate are my savings at?","es":"¿A qué tasa están mis ahorros?","esperada":{"familia":"ahorros","razon":"falta-dato","sustancia":"el libro no anota tasa para el guardado: falta nombra el dato ausente (el rendimiento) en vez de servir el stock; no es la tasa de ahorro de la familia tasa","tipo":"abstencion"},"familia":"ahorros","id":"AH-34"},{"clase":"construccion","en":"How much does Carlos have in his savings account?","es":"¿Cuánto tiene Carlos en su cuenta de ahorros?","esperada":{"familia":"ahorros","razon":"falta-dato","sustancia":"Carlos es una persona del libro (se le prestaron $300.00) pero SU cuenta es suya: falta declara el dinero ajeno en vez de servir mi total como si fuera el suyo","tipo":"abstencion"},"familia":"ahorros","id":"AH-35"}]
+[
+ {
+  "clase": "construccion",
+  "en": "How much do I have in savings?",
+  "es": "¿Cuánto me queda en ahorros?",
+  "esperada": {
+   "cifras": [
+    "$570"
+   ],
+   "familia": "ahorros",
+   "sustancia": "el stock total: emergencia $300 + retiro $150 + meta $120 = $570.00",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AH-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have in my emergency fund?",
+  "es": "¿Cuánto tengo en mi fondo de emergencia?",
+  "esperada": {
+   "cifras": [
+    "$300",
+    "$2,460",
+    "$420",
+    "$2,040"
+   ],
+   "familia": "ahorros",
+   "sustancia": "el bolsillo de emergencia abre ($300.00) y el colchón se mide contra la meta: esencial $820 × 3 meses = $2,460.00; el colchón es $420.00 y faltan $2,040.00",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AH-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have in my goal?",
+  "es": "¿Cuánto llevo en mi meta?",
+  "esperada": {
+   "cifras": [
+    "$120",
+    "$570"
+   ],
+   "familia": "ahorros",
+   "sustancia": "la meta manda su cifra: $40 de septiembre + $80 de octubre = $120.00, con el total $570.00 al lado",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AH-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How big is my cushion?",
+  "es": "¿De cuánto es mi colchón?",
+  "esperada": {
+   "cifras": [
+    "$420"
+   ],
+   "familia": "ahorros",
+   "sustancia": "el colchón por su nombre: sin declaraciones es el total menos el retiro: 570 − 150 = $420.00, y el libro no declara piso de emergencia",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AH-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How's my cushion?",
+  "es": "¿Cómo va mi colchón?",
+  "esperada": {
+   "cifras": [
+    "$420"
+   ],
+   "familia": "ahorros",
+   "sustancia": "la forma canónica del registro («¿cómo va mi colchón?») es la misma cifra del colchón: $420.00 — antes caía al total, que no es el colchón",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AH-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I save per month?",
+  "es": "¿Cuánto ahorro al mes?",
+  "esperada": {
+   "cifras": [
+    "$190",
+    "$230"
+   ],
+   "familia": "ahorros",
+   "sustancia": "el ritmo medido: (150 + 190 + 230) / 3 = $190.00 al mes en promedio; este mes $230.00",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AH-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I set aside for emergencies this month?",
+  "es": "¿Cuánto aparté para emergencias este mes?",
+  "esperada": {
+   "cifras": [
+    "$100",
+    "$300"
+   ],
+   "familia": "ahorros",
+   "sustancia": "el flujo de la clase en el mes: $100.00 a emergencia en octubre; su total es $300.00",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AH-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should I be saving?",
+  "es": "¿Cuánto debería estar ahorrando?",
+  "esperada": {
+   "cifras": [
+    "$2,460",
+    "$420",
+    "$2,040",
+    "$190"
+   ],
+   "familia": "ahorros",
+   "sustancia": "el debería se mide con la vara propia: meta $2,460.00, colchón $420.00, faltan $2,040.00, ritmo $190.00 — ninguna regla de afuera",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AH-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I need to have one month of expenses saved?",
+  "es": "¿Cuánto me falta para tener un mes de gastos guardado?",
+  "esperada": {
+   "cifras": [
+    "$820",
+    "$570",
+    "$250",
+    "$2,040"
+   ],
+   "familia": "ahorros",
+   "sustancia": "un mes de gastos es el mes típico de gasto, $820.00; guardado $570.00: faltan $250.00 para ese mes, y $2,040.00 para la meta completa del colchón",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AH-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I take $200 out of my savings?",
+  "es": "¿Puedo sacar $200 de mis ahorros?",
+  "esperada": {
+   "cifras": [
+    "$200",
+    "$370"
+   ],
+   "familia": "ahorros",
+   "sustancia": "el retiro cabe: 570 − 200 = $370.00 guardados, y el colchón pasa de 0.5 a 0.3 meses de lo esencial",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AH-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I take $700 out of my savings?",
+  "es": "¿Puedo sacar $700 de mis ahorros?",
+  "esperada": {
+   "cifras": [
+    "$570",
+    "$700"
+   ],
+   "familia": "ahorros",
+   "sustancia": "el retiro no cabe: hay $570.00 en total y sacar $700.00 es más de lo que hay — la cifra no sale de otro lado",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AH-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I take $100 out of my emergency fund?",
+  "es": "¿Puedo sacar $100 de mi fondo de emergencia?",
+  "esperada": {
+   "cifras": [
+    "$100",
+    "$200",
+    "$300",
+    "$470"
+   ],
+   "familia": "ahorros",
+   "sustancia": "el movimiento nombrado camina contra SU blanco: emergencia $300 − $100 = $200.00, y el total pasa de $570.00 a $470.00",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AH-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I add $50 to my goal, how much would I have?",
+  "es": "Si agrego $50 a mi meta, ¿cuánto tendría?",
+  "esperada": {
+   "cifras": [
+    "$50",
+    "$120",
+    "$170"
+   ],
+   "familia": "ahorros",
+   "sustancia": "meter con nombre: la meta pasaría de $120.00 a $170.00 con $50.00 más, sin anotar nada",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AH-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I have more in emergency or in retirement?",
+  "es": "¿Tengo más en emergencia o en retiro?",
+  "esperada": {
+   "cifras": [
+    "$300",
+    "$150"
+   ],
+   "familia": "ahorros",
+   "sustancia": "la comparación de clases: emergencia $300.00 contra retiro $150.00, la diferencia $150.00",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AH-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which of my savings is the biggest?",
+  "es": "¿Cuál de mis ahorros es el más grande?",
+  "esperada": {
+   "cifras": [
+    "$300",
+    "$150",
+    "$570"
+   ],
+   "familia": "ahorros",
+   "sustancia": "el bolsillo más grande es Emergencia con $300.00; le sigue Retiro con $150.00; el total es $570.00",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AH-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have set aside?",
+  "es": "¿Cuánto tengo apartado?",
+  "esperada": {
+   "cifras": [
+    "$570"
+   ],
+   "familia": "ahorros",
+   "sustancia": "apartado en la boca del usuario es todo lo que no está en una cuenta: $570.00 (en cuentas hay $0.00) — y su pieza dice la misma cifra que el veredicto",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AH-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "Should I put more into savings or pay debts?",
+  "es": "¿Me conviene meter más a ahorros o pagar deudas?",
+  "esperada": {
+   "cifras": [
+    "$12",
+    "$420",
+    "$2,460"
+   ],
+   "familia": "ahorros",
+   "sustancia": "los dos lados con sus números y sin escoger: la Visa cuesta $12.00 al mes en intereses (600 × 24% / 12) y el colchón va en $420.00 de $2,460.00",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AH-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I set aside in September?",
+  "es": "¿Cuánto aparté en septiembre?",
+  "esperada": {
+   "cifras": [
+    "$190",
+    "$570"
+   ],
+   "familia": "ahorros",
+   "sustancia": "el flujo del mes nombrado: septiembre apartó 100 + 50 + 40 = $190.00; el total guardado es $570.00 — antes el stock contestaba esta pregunta de período",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AH-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I need for my goal?",
+  "es": "¿Cuánto me falta para mi meta?",
+  "esperada": {
+   "cifras": [
+    "$120",
+    "$2,460",
+    "$420",
+    "$2,040"
+   ],
+   "familia": "ahorros",
+   "sustancia": "el bolsillo Meta no guarda cifra de destino: la respuesta da lo que el bolsillo tiene ($120.00) y la meta que sí se puede medir, la del colchón ($2,460.00, vas en $420.00, faltan $2,040.00)",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AH-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "What percentage of my income do I save?",
+  "es": "¿Qué porcentaje de mi ingreso ahorro?",
+  "esperada": {
+   "cifras": [
+    "$230",
+    "$1,500",
+    "15.3%"
+   ],
+   "familia": "tasa",
+   "sustancia": "la tasa es de la familia tasa: $230.00 apartados de $1,500.00 que entraron = 15.3%",
+   "tipo": "vecina"
+  },
+  "familia": "ahorros",
+  "id": "AH-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will I have saved in 6 months if I keep this up?",
+  "es": "¿Cuánto tendré ahorrado en 6 meses si sigo así?",
+  "esperada": {
+   "cifras": [
+    "$570",
+    "$190",
+    "$1,140",
+    "$1,710"
+   ],
+   "familia": "proyeccion",
+   "sustancia": "el futuro a ritmo medido es proyección: hoy $570.00 + $190.00 × 6 = $1,710.00 (el plazo suma $1,140.00)",
+   "tipo": "vecina"
+  },
+  "familia": "ahorros",
+  "id": "AH-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long would my savings last if I stopped earning?",
+  "es": "¿Cuánto me dura lo ahorrado si dejo de ganar?",
+  "esperada": {
+   "cifras": [
+    "$570",
+    "$820"
+   ],
+   "familia": "respaldo",
+   "sustancia": "lo guardado medido en tiempo es respaldo: $570.00 contra un gasto de $820.00 al mes",
+   "tipo": "vecina"
+  },
+  "familia": "ahorros",
+  "id": "AH-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I set aside $100 every month, how much will I have by December?",
+  "es": "Si aparto $100 cada mes, ¿cuánto tendré en diciembre?",
+  "esperada": {
+   "cifras": [
+    "$100",
+    "$770",
+    "$570",
+    "$200"
+   ],
+   "familia": "proyeccion",
+   "sustancia": "el aporte traído con horizonte es proyección: $570.00 + 2 aportes de $100.00 = $770.00 en diciembre",
+   "tipo": "vecina"
+  },
+  "familia": "ahorros",
+  "id": "AH-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I spend $100 without touching my savings?",
+  "es": "¿Puedo gastar $100 sin tocar mis ahorros?",
+  "esperada": {
+   "cifras": [
+    "-$20"
+   ],
+   "familia": "total",
+   "sustancia": "gastar sin tocar los ahorros es la familia total (lo libre): la resta da -$20.00 — el mínimo de la Visa que vence pronto ($20.00) es la pieza que la deja en negativo",
+   "tipo": "vecina"
+  },
+  "familia": "ahorros",
+  "id": "AH-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "My savings are $800, right?",
+  "es": "Mis ahorros son $800, ¿verdad?",
+  "esperada": {
+   "cifras": [
+    "$570",
+    "$800",
+    "$230"
+   ],
+   "familia": "confirmacion",
+   "sustancia": "la afirmación se corrige con el stock: son $570.00, no $800.00 — la diferencia es $230.00",
+   "tipo": "vecina"
+  },
+  "familia": "ahorros",
+  "id": "AH-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have in my life insurance?",
+  "es": "¿Cuánto tengo en mi seguro de vida?",
+  "esperada": {
+   "cifras": [
+    "$570"
+   ],
+   "familia": "seguro",
+   "sustancia": "el seguro de vida no es ahorro: la póliza no guarda saldo y no suma en los ahorros ($570.00) — la familia seguro lo declara",
+   "tipo": "vecina"
+  },
+  "familia": "ahorros",
+  "id": "AH-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much interest would my savings earn in a year?",
+  "es": "¿Cuánto interés me darían mis ahorros en un año?",
+  "esperada": {
+   "familia": "ahorros",
+   "razon": "falta-dato",
+   "sustancia": "el rendimiento no vive en el libro: las líneas anotan lo que yo aparté ($570.00), no lo que el banco pague encima — falta nombra el dato; el inglés caía al stock antes de esta pasada",
+   "tipo": "abstencion"
+  },
+  "familia": "ahorros",
+  "id": "AH-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does my brother save per month?",
+  "es": "¿Cuánto ahorra mi hermano al mes?",
+  "esperada": {
+   "familia": "ahorros",
+   "razon": "falta-dato",
+   "sustancia": "el ritmo de ahorro de otra persona no está en este libro: falta lo declara en vez de servir mi ritmo como si fuera el suyo",
+   "tipo": "abstencion"
+  },
+  "familia": "ahorros",
+  "id": "AH-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have in my Wells Fargo account?",
+  "es": "¿Cuánto tengo en mi cuenta de Wells Fargo?",
+  "esperada": {
+   "familia": "ahorros",
+   "razon": "nadie",
+   "sustancia": "el libro no trae esa cuenta ni ninguna cuenta: servir el total guardado como si viviera ahí sería disfrazarlo — la pregunta calla",
+   "tipo": "abstencion"
+  },
+  "familia": "ahorros",
+  "id": "AH-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will I have saved someday?",
+  "es": "¿Cuánto tendré ahorrado algún día?",
+  "esperada": {
+   "familia": "ahorros",
+   "razon": "nadie",
+   "sustancia": "un futuro sin horizonte no se proyecta ni se contesta con el stock de hoy disfrazado: calla",
+   "tipo": "abstencion"
+  },
+  "familia": "ahorros",
+  "id": "AH-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should my brother save?",
+  "es": "¿Cuánto debería ahorrar mi hermano?",
+  "esperada": {
+   "familia": "ahorros",
+   "razon": "falta-dato",
+   "sustancia": "el debería de otra persona se mide con datos que este libro no guarda: falta lo declara; el inglés servía mi stock antes de esta pasada",
+   "tipo": "abstencion"
+  },
+  "familia": "ahorros",
+  "id": "AH-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does life insurance cost?",
+  "es": "¿Cuánto cuesta un seguro de vida?",
+  "esperada": {
+   "familia": "ahorros",
+   "razon": "falta-dato",
+   "sustancia": "el precio de la calle no está en el libro: falta lo declara en vez de sumar una prima",
+   "tipo": "abstencion"
+  },
+  "familia": "ahorros",
+  "id": "AH-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have in my account?",
+  "es": "¿Cuánto tengo en mi cuenta?",
+  "esperada": {
+   "cifras": [
+    "$570"
+   ],
+   "familia": "ahorros",
+   "sustancia": "la cuenta genérica del usuario es su guardado: el dinero en reposo con su cuenta nombrada es de esta familia (fallo de Oscar, 2026-11-30) y el stock lo sirve — $570.00; otra cosa es la cuenta con nombre de un banco de fuera, que calla (AH-29)",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AH-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "What rate are my savings at?",
+  "es": "¿A qué tasa están mis ahorros?",
+  "esperada": {
+   "familia": "ahorros",
+   "razon": "falta-dato",
+   "sustancia": "el libro no anota tasa para el guardado: falta nombra el dato ausente (el rendimiento) en vez de servir el stock; no es la tasa de ahorro de la familia tasa",
+   "tipo": "abstencion"
+  },
+  "familia": "ahorros",
+  "id": "AH-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does Carlos have in his savings account?",
+  "es": "¿Cuánto tiene Carlos en su cuenta de ahorros?",
+  "esperada": {
+   "familia": "ahorros",
+   "razon": "falta-dato",
+   "sustancia": "Carlos es una persona del libro (se le prestaron $300.00) pero SU cuenta es suya: falta declara el dinero ajeno en vez de servir mi total como si fuera el suyo",
+   "tipo": "abstencion"
+  },
+  "familia": "ahorros",
+  "id": "AH-35"
+ }
+]

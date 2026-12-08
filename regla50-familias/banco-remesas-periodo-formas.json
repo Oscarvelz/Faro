@@ -35,7 +35,7 @@
    "tipo": "responde",
    "familia": "remesas-periodo",
    "cifras": [
-    "$300.00",
+    "$300",
     "2"
    ],
    "sustancia": "OLA 691: la quincena de un mes nombrado cae sobre ESE mes: periodOf parte octubre y la familia sirve sus dos envíos, $300.00."
@@ -51,7 +51,7 @@
    "tipo": "responde",
    "familia": "remesas-periodo",
    "cifras": [
-    "$750.00",
+    "$750",
     "5"
    ],
    "sustancia": "OLA 691: el tramo entre dos meses es el período entero: periodOf lo resuelve como rango y la caminata de personas no lo lee como nombre — 5 envíos, $750.00."
@@ -79,7 +79,7 @@
    "tipo": "vecina",
    "familia": "remesas",
    "cifras": [
-    "$450.00",
+    "$450",
     "3"
    ],
    "sustancia": "OLA 691, control vecina: con persona nombrada manda la suma por persona, y su período es el tramo entero: $450.00 en 3 envíos."

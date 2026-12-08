@@ -290,7 +290,7 @@
   "es": "¿Cuánta plata me debe Carlos?",
   "esperada": {
    "cifras": [
-    "$300.00"
+    "$300"
    ],
    "familia": "deudas",
    "sustancia": "El monto de una persona nombrada es de deudas, afinado: la puerta del conteo cede cuando la frase trae la palabra del dinero o el nombre.",
@@ -305,7 +305,7 @@
   "es": "¿Cuánto me deben en total?",
   "esperada": {
    "cifras": [
-    "$350.00"
+    "$350"
    ],
    "familia": "deudas",
    "sustancia": "La suma de lo que me deben ($300.00 + $50.00) es de deudas.",
@@ -335,7 +335,7 @@
   "es": "¿Cuántas veces fui al súper?",
   "esperada": {
    "cifras": [
-    "$250.00"
+    "$250"
    ],
    "familia": "frecuencia",
    "sustancia": "Las veces del súper en el mes son de frecuencia.",
@@ -350,7 +350,7 @@
   "es": "¿Cuánto tengo ahorrado?",
   "esperada": {
    "cifras": [
-    "$800.00"
+    "$800"
    ],
    "familia": "ahorros",
    "sustancia": "El guardado es de ahorros: el saldo de la cuenta.",
@@ -365,7 +365,7 @@
   "es": "¿Cuánto gasté en el súper este mes?",
   "esperada": {
    "cifras": [
-    "$250.00"
+    "$250"
    ],
    "familia": "historia",
    "sustancia": "La suma del mes es de historia.",

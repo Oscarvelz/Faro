@@ -1,171 +1,171 @@
 [
-  {
-    "clase": "construccion",
-    "en": "How did my October go?",
-    "es": "¿Qué tal estuvo mi octubre?",
-    "esperada": {
-      "cifras": [
-        "$1,500.00",
-        "$710.00",
-        "$450.00"
-      ],
-      "familia": "relator",
-      "tipo": "responde"
-    },
-    "familia": "relator",
-    "id": "RL-01"
+ {
+  "clase": "construccion",
+  "en": "How did my October go?",
+  "es": "¿Qué tal estuvo mi octubre?",
+  "esperada": {
+   "cifras": [
+    "$1,500",
+    "$710",
+    "$450"
+   ],
+   "familia": "relator",
+   "tipo": "responde"
   },
-  {
-    "clase": "construccion",
-    "en": "How did September go for me?",
-    "es": "¿Qué tal se portó septiembre?",
-    "esperada": {
-      "cifras": [
-        "$1,500.00",
-        "$890.00"
-      ],
-      "familia": "relator",
-      "tipo": "responde"
-    },
-    "familia": "relator",
-    "id": "RL-02"
+  "familia": "relator",
+  "id": "RL-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How did September go for me?",
+  "es": "¿Qué tal se portó septiembre?",
+  "esperada": {
+   "cifras": [
+    "$1,500",
+    "$890"
+   ],
+   "familia": "relator",
+   "tipo": "responde"
   },
-  {
-    "clase": "construccion",
-    "en": "How's September going?",
-    "es": "¿Cómo va septiembre?",
-    "esperada": {
-      "cifras": [
-        "$1,500.00",
-        "$890.00",
-        "$450.00"
-      ],
-      "familia": "relator",
-      "tipo": "responde"
-    },
-    "familia": "relator",
-    "id": "RL-03"
+  "familia": "relator",
+  "id": "RL-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How's September going?",
+  "es": "¿Cómo va septiembre?",
+  "esperada": {
+   "cifras": [
+    "$1,500",
+    "$890",
+    "$450"
+   ],
+   "familia": "relator",
+   "tipo": "responde"
   },
-  {
-    "clase": "construccion",
-    "en": "How is October looking so far?",
-    "es": "¿Cómo viene octubre?",
-    "esperada": {
-      "cifras": [
-        "$710.00",
-        "$450.00"
-      ],
-      "familia": "relator",
-      "tipo": "responde"
-    },
-    "familia": "relator",
-    "id": "RL-04"
+  "familia": "relator",
+  "id": "RL-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How is October looking so far?",
+  "es": "¿Cómo viene octubre?",
+  "esperada": {
+   "cifras": [
+    "$710",
+    "$450"
+   ],
+   "familia": "relator",
+   "tipo": "responde"
   },
-  {
-    "clase": "construccion",
-    "en": "Tell me how last month went",
-    "es": "Contame el mes pasado, ¿cómo me fue?",
-    "esperada": {
-      "cifras": [
-        "$1,500.00",
-        "$890.00"
-      ],
-      "familia": "relator",
-      "tipo": "responde"
-    },
-    "familia": "relator",
-    "id": "RL-05"
+  "familia": "relator",
+  "id": "RL-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "Tell me how last month went",
+  "es": "Contame el mes pasado, ¿cómo me fue?",
+  "esperada": {
+   "cifras": [
+    "$1,500",
+    "$890"
+   ],
+   "familia": "relator",
+   "tipo": "responde"
   },
-  {
-    "clase": "construccion",
-    "en": "Give me October in a nutshell",
-    "es": "Resumime octubre en dos palabras",
-    "esperada": {
-      "cifras": [
-        "$1,500.00",
-        "$710.00"
-      ],
-      "familia": "relator",
-      "tipo": "responde"
-    },
-    "familia": "relator",
-    "id": "RL-06"
+  "familia": "relator",
+  "id": "RL-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "Give me October in a nutshell",
+  "es": "Resumime octubre en dos palabras",
+  "esperada": {
+   "cifras": [
+    "$1,500",
+    "$710"
+   ],
+   "familia": "relator",
+   "tipo": "responde"
   },
-  {
-    "clase": "construccion",
-    "en": "Where does my cash go?",
-    "es": "¿En qué se me va la plata?",
-    "esperada": {
-      "cifras": [
-        "$710.00",
-        "$450.00"
-      ],
-      "familia": "relator",
-      "tipo": "responde"
-    },
-    "familia": "relator",
-    "id": "RL-07"
+  "familia": "relator",
+  "id": "RL-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "Where does my cash go?",
+  "es": "¿En qué se me va la plata?",
+  "esperada": {
+   "cifras": [
+    "$710",
+    "$450"
+   ],
+   "familia": "relator",
+   "tipo": "responde"
   },
-  {
-    "clase": "construccion",
-    "en": "Where's my cash going?",
-    "es": "¿En qué se me escapa la plata?",
-    "esperada": {
-      "cifras": [
-        "$450.00"
-      ],
-      "familia": "relator",
-      "tipo": "responde"
-    },
-    "familia": "relator",
-    "id": "RL-08"
+  "familia": "relator",
+  "id": "RL-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Where's my cash going?",
+  "es": "¿En qué se me escapa la plata?",
+  "esperada": {
+   "cifras": [
+    "$450"
+   ],
+   "familia": "relator",
+   "tipo": "responde"
   },
-  {
-    "clase": "construccion",
-    "en": "How was my partner's month?",
-    "es": "¿Cómo fue el mes de mi pareja?",
-    "esperada": {
-      "cifras": [],
-      "familia": "nadie",
-      "tipo": "abstencion"
-    },
-    "familia": "relator",
-    "id": "RL-09"
+  "familia": "relator",
+  "id": "RL-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "How was my partner's month?",
+  "es": "¿Cómo fue el mes de mi pareja?",
+  "esperada": {
+   "cifras": [],
+   "familia": "nadie",
+   "tipo": "abstencion"
   },
-  {
-    "clase": "construccion",
-    "en": "How did my girlfriend's month go?",
-    "es": "¿Qué tal estuvo el mes de mi novia?",
-    "esperada": {
-      "cifras": [],
-      "familia": "nadie",
-      "tipo": "abstencion"
-    },
-    "familia": "relator",
-    "id": "RL-10"
+  "familia": "relator",
+  "id": "RL-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "How did my girlfriend's month go?",
+  "es": "¿Qué tal estuvo el mes de mi novia?",
+  "esperada": {
+   "cifras": [],
+   "familia": "nadie",
+   "tipo": "abstencion"
   },
-  {
-    "clase": "construccion",
-    "en": "How did the party go?",
-    "es": "¿Qué tal estuvo la fiesta?",
-    "esperada": {
-      "cifras": [],
-      "familia": "nadie",
-      "tipo": "abstencion"
-    },
-    "familia": "relator",
-    "id": "RL-11"
+  "familia": "relator",
+  "id": "RL-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "How did the party go?",
+  "es": "¿Qué tal estuvo la fiesta?",
+  "esperada": {
+   "cifras": [],
+   "familia": "nadie",
+   "tipo": "abstencion"
   },
-  {
-    "clase": "construccion",
-    "en": "Where does my time go?",
-    "es": "¿En qué se me va el tiempo?",
-    "esperada": {
-      "cifras": [],
-      "familia": "nadie",
-      "tipo": "abstencion"
-    },
-    "familia": "relator",
-    "id": "RL-12"
-  }
+  "familia": "relator",
+  "id": "RL-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "Where does my time go?",
+  "es": "¿En qué se me va el tiempo?",
+  "esperada": {
+   "cifras": [],
+   "familia": "nadie",
+   "tipo": "abstencion"
+  },
+  "familia": "relator",
+  "id": "RL-12"
+ }
 ]

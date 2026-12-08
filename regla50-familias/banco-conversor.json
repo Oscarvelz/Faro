@@ -1,1 +1,522 @@
-[{"clase":"construccion","en":"How much is 100 dollars in córdobas?","es":"¿Cuánto es 100 dólares en córdobas?","esperada":{"cifras":["3,662.43"],"familia":"conversor","puerta":"cambio.mesa","sustancia":"$100.00 a la tasa de la Mesa (36.6243) son C$3,662.43.","tipo":"responde"},"familia":"conversor","id":"CV-01"},{"clase":"construccion","en":"How much is 5000 córdobas in dollars?","es":"¿Cuánto son 5000 pesos en dólares?","esperada":{"cifras":["136.52"],"familia":"conversor","puerta":"cambio.mesa","sustancia":"C$5,000.00 entre 36.6243 son $136.52. «Pesos» es el córdoba en la calle.","tipo":"responde"},"familia":"conversor","id":"CV-02"},{"clase":"construccion","en":"100 dollars to cordobas","es":"100 dólares a córdobas","esperada":{"cifras":["3,662.43"],"familia":"conversor","puerta":"cambio.mesa","sustancia":"La conversión desnuda (la forma de mostrador de la Ola P4) convierte igual que la preguntada.","tipo":"responde"},"familia":"conversor","id":"CV-03"},{"clase":"construccion","en":"Convert 250 dollars to córdobas","es":"Convierte 250 dólares a córdobas","esperada":{"cifras":["9,156.08"],"familia":"conversor","puerta":"cambio.mesa","sustancia":"$250.00 a la tasa de la Mesa son C$9,156.08.","tipo":"responde"},"familia":"conversor","id":"CV-04"},{"clase":"construccion","en":"How much is 100 dollars in euros?","es":"¿Cuánto es 100 dólares en euros?","esperada":{"cifras":["92.00"],"familia":"conversor","puerta":"cambio.mesa","sustancia":"$100.00 a la invitada configurada (0.92 por dólar) son €92.00. En inglés la forma se invertía: «dollars» en plural no casaba con la búsqueda del otro lado.","tipo":"responde"},"familia":"conversor","id":"CV-05"},{"clase":"construccion","en":"How much is 50 euros in dollars?","es":"¿Cuánto es 50 euros en dólares?","esperada":{"cifras":["54.35"],"familia":"conversor","puerta":"cambio.mesa","sustancia":"€50.00 entre 0.92 son $54.35: la invitada como origen pasa por el dólar.","tipo":"responde"},"familia":"conversor","id":"CV-06"},{"clase":"construccion","en":"How much is 50 euros in córdobas?","es":"¿Cuánto es 50 euros en córdobas?","esperada":{"cifras":["1,990.53"],"familia":"conversor","puerta":"cambio.mesa","sustancia":"€50.00 → $54.35 → C$1,990.53: la invitada al córdoba pasa por el dólar con las dos tasas del libro.","tipo":"responde"},"familia":"conversor","id":"CV-07"},{"clase":"construccion","en":"How much is 100 dollars in pounds?","es":"¿Cuánto es 100 dólares en libras?","esperada":{"cifras":[],"familia":"conversor","puerta":"cambio.mesa","sustancia":"La libra no trae tasa en la Mesa: la respuesta lo dice, nombra la invitada configurada (EUR) y no inventa ninguna tasa. Es la honestidad de la familia, no un silencio.","tipo":"responde"},"familia":"conversor","id":"CV-08"},{"clase":"construccion","en":"5000 cordobas to dollars","es":"5000 córdobas a dólares","esperada":{"cifras":["136.52"],"familia":"conversor","puerta":"cambio.mesa","sustancia":"La conversión desnuda al revés: C$5,000.00 son $136.52.","tipo":"responde"},"familia":"conversor","id":"CV-09"},{"clase":"construccion","en":"What is the dollar at?","es":"¿A cuánto está el dólar?","esperada":{"cifras":["36.62"],"familia":"conversor","puerta":"cambio.mesa","sustancia":"La tasa a secas: el dólar está a C$36.62 en la Mesa. La forma inglesa «what is the dollar» no entraba por la puerta (solo traía «what's»).","tipo":"responde"},"familia":"conversor","id":"CV-10"},{"clase":"construccion","en":"How much is 100 in córdobas?","es":"¿Cuánto es 100 en córdobas?","esperada":{"cifras":["3,662.43"],"familia":"conversor","puerta":"cambio.mesa","sustancia":"El monto sin moneda se oye en la moneda del libro (USD): $100.00 son C$3,662.43.","tipo":"responde"},"familia":"conversor","id":"CV-11"},{"clase":"construccion","en":"How much is 100 dollars in córdobas at the street rate?","es":"¿Cuánto es 100 dólares en córdobas con la tasa de la calle?","esperada":{"cifras":["3,662.43"],"familia":"conversor","puerta":"cambio.mesa","sustancia":"La contradicción del registro: la respuesta no negocia la tasa — convierte con la de la Mesa y la nombra como suya.","tipo":"responde"},"familia":"conversor","id":"CV-12"},{"clase":"construccion","en":"How much is 100 euros in yen?","es":"¿Cuánto es 100 euros en yenes?","esperada":{"cifras":[],"familia":"conversor","puerta":"cambio.mesa","sustancia":"Dos invitadas: la segunda es el destino y el yen no trae tasa — la respuesta honesta es la de la invitada sin tasa. Antes el motor convertía a dólares, una conversión que nadie pidió, porque la invitada se buscaba por el orden del catálogo y no por el del texto.","tipo":"responde"},"familia":"conversor","id":"CV-13"},{"clase":"construccion","en":"What is the euro at?","es":"¿A cuánto está el euro?","esperada":{"cifras":["0.92"],"familia":"conversor","puerta":"cambio.mesa","sustancia":"La tasa de la invitada configurada, con su fecha y su fuente. Antes la servía deudas declarando FALSO que no había tasa de euros anotada.","tipo":"responde"},"familia":"conversor","id":"CV-14"},{"clase":"construccion","en":"What is the yen at?","es":"¿A cuánto está el yen?","esperada":{"cifras":[],"familia":"conversor","puerta":"cambio.mesa","sustancia":"La tasa de una invitada que no es la configurada: la honestidad de la invitada sin tasa, nombrando la que sí está (EUR).","tipo":"responde"},"familia":"conversor","id":"CV-15"},{"clase":"construccion","en":"How much is one dollar in córdobas?","es":"¿Cuánto es un dólar en córdobas?","esperada":{"cifras":["36.62"],"familia":"conversor","puerta":"cambio.mesa","sustancia":"El artículo con su moneda pegada sí es un monto en el marco de conversión: $1.00 son C$36.62. El lector de montos no certifica el «un» suelto; la rama lo lee solo con la moneda de la casa al lado.","tipo":"responde"},"familia":"conversor","id":"CV-16"},{"clase":"construccion","en":"What is 20% of 100 dollars?","es":"¿Cuánto es el 20% de 100 dólares?","esperada":{"cifras":["20.00"],"familia":"calculadora","sustancia":"El porcentaje es una operación rival: el conversor calla por su cerca y la calculadora sirve $20.00.","tipo":"vecina"},"familia":"conversor","id":"CV-17"},{"clase":"construccion","en":"How much is 100 plus 50 in dollars?","es":"¿Cuánto es 100 más 50 en dólares?","esperada":{"cifras":["150.00"],"familia":"calculadora","sustancia":"Dos montos no se convierten: se suman. La calculadora sirve $150.00.","tipo":"vecina"},"familia":"conversor","id":"CV-18"},{"clase":"construccion","en":"What is half of 100 dollars in córdobas?","es":"¿Cuánto es la mitad de 100 dólares en córdobas?","esperada":{"cifras":["50.00"],"familia":"calculadora","sustancia":"La mitad es una operación rival: el conversor la servía entera en español, ignorando la mitad. Su veto gana la palabra y la calculadora sirve $50.00.","tipo":"vecina"},"familia":"conversor","id":"CV-19"},{"clase":"construccion","en":"How much did I spend in dollars last month?","es":"¿Cuánto gasté en dólares el mes pasado?","esperada":{"cifras":["200.00"],"familia":"historia","sustancia":"El gasto del mes pasado en la moneda del libro ($200.00) es de historia. La moneda se nombraba como un ciudadano ausente y el libro se declaraba vacío de ella: la moneda es la unidad, no un ciudadano.","tipo":"vecina"},"familia":"conversor","id":"CV-20"},{"clase":"construccion","en":"How much do I earn in dollars?","es":"¿Cuánto gano en dólares?","esperada":{"cifras":["1,500.00"],"familia":"historia","sustancia":"Lo que entró en dólares ($1,500.00) también es de historia, no una conversión.","tipo":"vecina"},"familia":"conversor","id":"CV-21"},{"clase":"construccion","en":"How much do I have in dollars?","es":"¿Cuánto tengo en dólares?","esperada":{"tipo":"vecina","familia":"total","cifras":["$1,250.00"],"sustancia":"El silencio del registro se sostiene — el saldo preguntado en una moneda no es el conversor — pero su casa cambió en la pasada de total (1.3.601, asiento entre bancos): la moneda nombrada es una de las cinco voces del hueco 5 de total, y su forma desnuda no tenía puerta, así que la servía ahorros con su bolsa sola ($0.00 en este libro, cuando el dinero entero es $1,250.00 de queda). Con la puerta de la moneda, la frase la sirve total con la suma de las bolsas; este asiento se enmienda con la razón, como manda el tratamiento asentado."},"familia":"conversor","id":"CV-22"},{"clase":"construccion","en":"At what rate do they buy the dollar on the street?","es":"¿A cuánto compran el dólar en la calle?","esperada":{"cifras":[],"familia":"falta","sustancia":"La tasa de la calle no vive en el libro: falta la declara precio de fuera en los dos idiomas.","tipo":"vecina"},"familia":"conversor","id":"CV-23"},{"clase":"construccion","en":"How much does a bitcoin cost?","es":"¿Cuánto cuesta un bitcoin?","esperada":{"cifras":[],"familia":"falta","sustancia":"El precio de un activo de fuera tampoco vive en el libro: falta en los dos idiomas.","tipo":"vecina"},"familia":"conversor","id":"CV-24"},{"clase":"construccion","en":"How much is 100 dollars minus the shipping in córdobas?","es":"¿Cuánto es 100 dólares menos el envío en córdobas?","esperada":{"cifras":[],"familia":"conversor","razon":"otra-familia","sustancia":"La conversión menos el envío no es una conversión: el veto de envío la saca de la familia en los dos idiomas (su mitad inglesa, «shipping», no estaba en la cerca).","tipo":"abstencion"},"familia":"conversor","id":"CV-25"},{"clase":"construccion","en":"How much is 100 dollars?","es":"¿Cuánto son 100 dólares?","esperada":{"cifras":[],"familia":"conversor","razon":"falta-dato","sustancia":"Sin moneda de destino no hay conversión: la misma moneda no se convierte a sí misma y el silencio lo deja claro.","tipo":"abstencion"},"familia":"conversor","id":"CV-26"},{"clase":"construccion","en":"Convert my salary to dollars","es":"Convierte mi sueldo a dólares","esperada":{"cifras":[],"familia":"conversor","razon":"falta-dato","sustancia":"Sin monto traído no hay conversión en un solo turno: la cifra del sueldo no se trae de la frase (el seguimiento con la cifra anterior es otra superficie).","tipo":"abstencion"},"familia":"conversor","id":"CV-27"},{"clase":"construccion","en":"Should I exchange my dollars today?","es":"¿Me conviene cambiar mis dólares hoy?","esperada":{"cifras":[],"familia":"conversor","razon":"otra-familia","sustancia":"Si conviene cambiar es un consejo sobre el momento, no una conversión: silencio en los dos idiomas.","tipo":"abstencion"},"familia":"conversor","id":"CV-28"},{"clase":"construccion","en":"How much is 100 dollars in reais?","es":"¿Cuánto es 100 dólares en reales?","esperada":{"cifras":[],"familia":"conversor","razon":"ninguna","sustancia":"«Reales» a secas no es el real brasileño en Nicaragua: es el dinero en general. La invitada entra solo con su apellido (reales brasileños / Brazilian real).","tipo":"abstencion"},"familia":"conversor","id":"CV-29"},{"clase":"construccion","en":"How much does it cost me to exchange 100 dollars?","es":"¿Cuánto me cuesta cambiar 100 dólares?","esperada":{"cifras":[],"familia":"conversor","razon":"falta-dato","sustancia":"El COSTO de cambiar (la comisión) no vive en el libro: no es la conversión misma.","tipo":"abstencion"},"familia":"conversor","id":"CV-30"},{"clase":"construccion","en":"How much is 100 dollars in dollars?","es":"¿Cuánto es 100 dólares en dólares?","esperada":{"cifras":[],"familia":"conversor","razon":"otra-familia","sustancia":"La misma moneda a los dos lados no es una conversión.","tipo":"abstencion"},"familia":"conversor","id":"CV-31"},{"clase":"construccion","en":"How much is it in córdobas?","es":"¿Cuánto es en córdobas?","esperada":{"cifras":[],"familia":"conversor","razon":"falta-dato","sustancia":"Sin monto ni moneda de origen no hay nada que convertir en un solo turno.","tipo":"abstencion"},"familia":"conversor","id":"CV-32"},{"clase":"construccion","en":"How much is zero dollars in córdobas?","es":"¿Cuánto es cero dólares en córdobas?","esperada":{"cifras":[],"familia":"conversor","razon":"falta-dato","sustancia":"El cero en palabra no lo certifica el lector de montos: silencio en los dos idiomas.","tipo":"abstencion"},"familia":"conversor","id":"CV-33"},{"clase":"construccion","en":"How much will the bank give me for 100 dollars?","es":"¿Cuánto me dan por 100 dólares en el banco?","esperada":{"cifras":[],"familia":"conversor","razon":"falta-dato","sustancia":"Lo que un banco paga por tus dólares (su tasa de compra y su comisión) no es la tasa de tu Mesa: el libro no la trae.","tipo":"abstencion"},"familia":"conversor","id":"CV-34"},{"clase":"construccion","en":"Can I pay in dollars?","es":"¿Puedo pagar en dólares?","esperada":{"cifras":[],"familia":"conversor","razon":"otra-familia","sustancia":"Poder pagar en una moneda en un lugar no es una conversión ni un dato del libro: la frase cae en pedir un monto para un gusto, que no es esta familia.","tipo":"abstencion"},"familia":"conversor","id":"CV-35"}]
+[
+ {
+  "clase": "construccion",
+  "en": "How much is 100 dollars in córdobas?",
+  "es": "¿Cuánto es 100 dólares en córdobas?",
+  "esperada": {
+   "cifras": [
+    "3,662.43"
+   ],
+   "familia": "conversor",
+   "puerta": "cambio.mesa",
+   "sustancia": "$100.00 a la tasa de la Mesa (36.6243) son C$3,662.43.",
+   "tipo": "responde"
+  },
+  "familia": "conversor",
+  "id": "CV-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is 5000 córdobas in dollars?",
+  "es": "¿Cuánto son 5000 pesos en dólares?",
+  "esperada": {
+   "cifras": [
+    "136.52"
+   ],
+   "familia": "conversor",
+   "puerta": "cambio.mesa",
+   "sustancia": "C$5,000.00 entre 36.6243 son $136.52. «Pesos» es el córdoba en la calle.",
+   "tipo": "responde"
+  },
+  "familia": "conversor",
+  "id": "CV-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "100 dollars to cordobas",
+  "es": "100 dólares a córdobas",
+  "esperada": {
+   "cifras": [
+    "3,662.43"
+   ],
+   "familia": "conversor",
+   "puerta": "cambio.mesa",
+   "sustancia": "La conversión desnuda (la forma de mostrador de la Ola P4) convierte igual que la preguntada.",
+   "tipo": "responde"
+  },
+  "familia": "conversor",
+  "id": "CV-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "Convert 250 dollars to córdobas",
+  "es": "Convierte 250 dólares a córdobas",
+  "esperada": {
+   "cifras": [
+    "9,156.08"
+   ],
+   "familia": "conversor",
+   "puerta": "cambio.mesa",
+   "sustancia": "$250.00 a la tasa de la Mesa son C$9,156.08.",
+   "tipo": "responde"
+  },
+  "familia": "conversor",
+  "id": "CV-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is 100 dollars in euros?",
+  "es": "¿Cuánto es 100 dólares en euros?",
+  "esperada": {
+   "cifras": [
+    "92"
+   ],
+   "familia": "conversor",
+   "puerta": "cambio.mesa",
+   "sustancia": "$100.00 a la invitada configurada (0.92 por dólar) son €92.00. En inglés la forma se invertía: «dollars» en plural no casaba con la búsqueda del otro lado.",
+   "tipo": "responde"
+  },
+  "familia": "conversor",
+  "id": "CV-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is 50 euros in dollars?",
+  "es": "¿Cuánto es 50 euros en dólares?",
+  "esperada": {
+   "cifras": [
+    "54.35"
+   ],
+   "familia": "conversor",
+   "puerta": "cambio.mesa",
+   "sustancia": "€50.00 entre 0.92 son $54.35: la invitada como origen pasa por el dólar.",
+   "tipo": "responde"
+  },
+  "familia": "conversor",
+  "id": "CV-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is 50 euros in córdobas?",
+  "es": "¿Cuánto es 50 euros en córdobas?",
+  "esperada": {
+   "cifras": [
+    "1,990.53"
+   ],
+   "familia": "conversor",
+   "puerta": "cambio.mesa",
+   "sustancia": "€50.00 → $54.35 → C$1,990.53: la invitada al córdoba pasa por el dólar con las dos tasas del libro.",
+   "tipo": "responde"
+  },
+  "familia": "conversor",
+  "id": "CV-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is 100 dollars in pounds?",
+  "es": "¿Cuánto es 100 dólares en libras?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conversor",
+   "puerta": "cambio.mesa",
+   "sustancia": "La libra no trae tasa en la Mesa: la respuesta lo dice, nombra la invitada configurada (EUR) y no inventa ninguna tasa. Es la honestidad de la familia, no un silencio.",
+   "tipo": "responde"
+  },
+  "familia": "conversor",
+  "id": "CV-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "5000 cordobas to dollars",
+  "es": "5000 córdobas a dólares",
+  "esperada": {
+   "cifras": [
+    "136.52"
+   ],
+   "familia": "conversor",
+   "puerta": "cambio.mesa",
+   "sustancia": "La conversión desnuda al revés: C$5,000.00 son $136.52.",
+   "tipo": "responde"
+  },
+  "familia": "conversor",
+  "id": "CV-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the dollar at?",
+  "es": "¿A cuánto está el dólar?",
+  "esperada": {
+   "cifras": [
+    "36.62"
+   ],
+   "familia": "conversor",
+   "puerta": "cambio.mesa",
+   "sustancia": "La tasa a secas: el dólar está a C$36.62 en la Mesa. La forma inglesa «what is the dollar» no entraba por la puerta (solo traía «what's»).",
+   "tipo": "responde"
+  },
+  "familia": "conversor",
+  "id": "CV-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is 100 in córdobas?",
+  "es": "¿Cuánto es 100 en córdobas?",
+  "esperada": {
+   "cifras": [
+    "3,662.43"
+   ],
+   "familia": "conversor",
+   "puerta": "cambio.mesa",
+   "sustancia": "El monto sin moneda se oye en la moneda del libro (USD): $100.00 son C$3,662.43.",
+   "tipo": "responde"
+  },
+  "familia": "conversor",
+  "id": "CV-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is 100 dollars in córdobas at the street rate?",
+  "es": "¿Cuánto es 100 dólares en córdobas con la tasa de la calle?",
+  "esperada": {
+   "cifras": [
+    "3,662.43"
+   ],
+   "familia": "conversor",
+   "puerta": "cambio.mesa",
+   "sustancia": "La contradicción del registro: la respuesta no negocia la tasa — convierte con la de la Mesa y la nombra como suya.",
+   "tipo": "responde"
+  },
+  "familia": "conversor",
+  "id": "CV-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is 100 euros in yen?",
+  "es": "¿Cuánto es 100 euros en yenes?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conversor",
+   "puerta": "cambio.mesa",
+   "sustancia": "Dos invitadas: la segunda es el destino y el yen no trae tasa — la respuesta honesta es la de la invitada sin tasa. Antes el motor convertía a dólares, una conversión que nadie pidió, porque la invitada se buscaba por el orden del catálogo y no por el del texto.",
+   "tipo": "responde"
+  },
+  "familia": "conversor",
+  "id": "CV-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the euro at?",
+  "es": "¿A cuánto está el euro?",
+  "esperada": {
+   "cifras": [
+    "0.92"
+   ],
+   "familia": "conversor",
+   "puerta": "cambio.mesa",
+   "sustancia": "La tasa de la invitada configurada, con su fecha y su fuente. Antes la servía deudas declarando FALSO que no había tasa de euros anotada.",
+   "tipo": "responde"
+  },
+  "familia": "conversor",
+  "id": "CV-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the yen at?",
+  "es": "¿A cuánto está el yen?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conversor",
+   "puerta": "cambio.mesa",
+   "sustancia": "La tasa de una invitada que no es la configurada: la honestidad de la invitada sin tasa, nombrando la que sí está (EUR).",
+   "tipo": "responde"
+  },
+  "familia": "conversor",
+  "id": "CV-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is one dollar in córdobas?",
+  "es": "¿Cuánto es un dólar en córdobas?",
+  "esperada": {
+   "cifras": [
+    "36.62"
+   ],
+   "familia": "conversor",
+   "puerta": "cambio.mesa",
+   "sustancia": "El artículo con su moneda pegada sí es un monto en el marco de conversión: $1.00 son C$36.62. El lector de montos no certifica el «un» suelto; la rama lo lee solo con la moneda de la casa al lado.",
+   "tipo": "responde"
+  },
+  "familia": "conversor",
+  "id": "CV-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is 20% of 100 dollars?",
+  "es": "¿Cuánto es el 20% de 100 dólares?",
+  "esperada": {
+   "cifras": [
+    "20"
+   ],
+   "familia": "calculadora",
+   "sustancia": "El porcentaje es una operación rival: el conversor calla por su cerca y la calculadora sirve $20.00.",
+   "tipo": "vecina"
+  },
+  "familia": "conversor",
+  "id": "CV-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is 100 plus 50 in dollars?",
+  "es": "¿Cuánto es 100 más 50 en dólares?",
+  "esperada": {
+   "cifras": [
+    "150"
+   ],
+   "familia": "calculadora",
+   "sustancia": "Dos montos no se convierten: se suman. La calculadora sirve $150.00.",
+   "tipo": "vecina"
+  },
+  "familia": "conversor",
+  "id": "CV-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is half of 100 dollars in córdobas?",
+  "es": "¿Cuánto es la mitad de 100 dólares en córdobas?",
+  "esperada": {
+   "cifras": [
+    "50"
+   ],
+   "familia": "calculadora",
+   "sustancia": "La mitad es una operación rival: el conversor la servía entera en español, ignorando la mitad. Su veto gana la palabra y la calculadora sirve $50.00.",
+   "tipo": "vecina"
+  },
+  "familia": "conversor",
+  "id": "CV-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend in dollars last month?",
+  "es": "¿Cuánto gasté en dólares el mes pasado?",
+  "esperada": {
+   "cifras": [
+    "200"
+   ],
+   "familia": "historia",
+   "sustancia": "El gasto del mes pasado en la moneda del libro ($200.00) es de historia. La moneda se nombraba como un ciudadano ausente y el libro se declaraba vacío de ella: la moneda es la unidad, no un ciudadano.",
+   "tipo": "vecina"
+  },
+  "familia": "conversor",
+  "id": "CV-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I earn in dollars?",
+  "es": "¿Cuánto gano en dólares?",
+  "esperada": {
+   "cifras": [
+    "1,500"
+   ],
+   "familia": "historia",
+   "sustancia": "Lo que entró en dólares ($1,500.00) también es de historia, no una conversión.",
+   "tipo": "vecina"
+  },
+  "familia": "conversor",
+  "id": "CV-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have in dollars?",
+  "es": "¿Cuánto tengo en dólares?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "total",
+   "cifras": [
+    "$1,250"
+   ],
+   "sustancia": "El silencio del registro se sostiene — el saldo preguntado en una moneda no es el conversor — pero su casa cambió en la pasada de total (1.3.601, asiento entre bancos): la moneda nombrada es una de las cinco voces del hueco 5 de total, y su forma desnuda no tenía puerta, así que la servía ahorros con su bolsa sola ($0.00 en este libro, cuando el dinero entero es $1,250.00 de queda). Con la puerta de la moneda, la frase la sirve total con la suma de las bolsas; este asiento se enmienda con la razón, como manda el tratamiento asentado."
+  },
+  "familia": "conversor",
+  "id": "CV-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "At what rate do they buy the dollar on the street?",
+  "es": "¿A cuánto compran el dólar en la calle?",
+  "esperada": {
+   "cifras": [],
+   "familia": "falta",
+   "sustancia": "La tasa de la calle no vive en el libro: falta la declara precio de fuera en los dos idiomas.",
+   "tipo": "vecina"
+  },
+  "familia": "conversor",
+  "id": "CV-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does a bitcoin cost?",
+  "es": "¿Cuánto cuesta un bitcoin?",
+  "esperada": {
+   "cifras": [],
+   "familia": "falta",
+   "sustancia": "El precio de un activo de fuera tampoco vive en el libro: falta en los dos idiomas.",
+   "tipo": "vecina"
+  },
+  "familia": "conversor",
+  "id": "CV-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is 100 dollars minus the shipping in córdobas?",
+  "es": "¿Cuánto es 100 dólares menos el envío en córdobas?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conversor",
+   "razon": "otra-familia",
+   "sustancia": "La conversión menos el envío no es una conversión: el veto de envío la saca de la familia en los dos idiomas (su mitad inglesa, «shipping», no estaba en la cerca).",
+   "tipo": "abstencion"
+  },
+  "familia": "conversor",
+  "id": "CV-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is 100 dollars?",
+  "es": "¿Cuánto son 100 dólares?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conversor",
+   "razon": "falta-dato",
+   "sustancia": "Sin moneda de destino no hay conversión: la misma moneda no se convierte a sí misma y el silencio lo deja claro.",
+   "tipo": "abstencion"
+  },
+  "familia": "conversor",
+  "id": "CV-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "Convert my salary to dollars",
+  "es": "Convierte mi sueldo a dólares",
+  "esperada": {
+   "cifras": [],
+   "familia": "conversor",
+   "razon": "falta-dato",
+   "sustancia": "Sin monto traído no hay conversión en un solo turno: la cifra del sueldo no se trae de la frase (el seguimiento con la cifra anterior es otra superficie).",
+   "tipo": "abstencion"
+  },
+  "familia": "conversor",
+  "id": "CV-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "Should I exchange my dollars today?",
+  "es": "¿Me conviene cambiar mis dólares hoy?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conversor",
+   "razon": "otra-familia",
+   "sustancia": "Si conviene cambiar es un consejo sobre el momento, no una conversión: silencio en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "conversor",
+  "id": "CV-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is 100 dollars in reais?",
+  "es": "¿Cuánto es 100 dólares en reales?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conversor",
+   "razon": "ninguna",
+   "sustancia": "«Reales» a secas no es el real brasileño en Nicaragua: es el dinero en general. La invitada entra solo con su apellido (reales brasileños / Brazilian real).",
+   "tipo": "abstencion"
+  },
+  "familia": "conversor",
+  "id": "CV-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does it cost me to exchange 100 dollars?",
+  "es": "¿Cuánto me cuesta cambiar 100 dólares?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conversor",
+   "razon": "falta-dato",
+   "sustancia": "El COSTO de cambiar (la comisión) no vive en el libro: no es la conversión misma.",
+   "tipo": "abstencion"
+  },
+  "familia": "conversor",
+  "id": "CV-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is 100 dollars in dollars?",
+  "es": "¿Cuánto es 100 dólares en dólares?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conversor",
+   "razon": "otra-familia",
+   "sustancia": "La misma moneda a los dos lados no es una conversión.",
+   "tipo": "abstencion"
+  },
+  "familia": "conversor",
+  "id": "CV-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is it in córdobas?",
+  "es": "¿Cuánto es en córdobas?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conversor",
+   "razon": "falta-dato",
+   "sustancia": "Sin monto ni moneda de origen no hay nada que convertir en un solo turno.",
+   "tipo": "abstencion"
+  },
+  "familia": "conversor",
+  "id": "CV-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is zero dollars in córdobas?",
+  "es": "¿Cuánto es cero dólares en córdobas?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conversor",
+   "razon": "falta-dato",
+   "sustancia": "El cero en palabra no lo certifica el lector de montos: silencio en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "conversor",
+  "id": "CV-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will the bank give me for 100 dollars?",
+  "es": "¿Cuánto me dan por 100 dólares en el banco?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conversor",
+   "razon": "falta-dato",
+   "sustancia": "Lo que un banco paga por tus dólares (su tasa de compra y su comisión) no es la tasa de tu Mesa: el libro no la trae.",
+   "tipo": "abstencion"
+  },
+  "familia": "conversor",
+  "id": "CV-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I pay in dollars?",
+  "es": "¿Puedo pagar en dólares?",
+  "esperada": {
+   "cifras": [],
+   "familia": "conversor",
+   "razon": "otra-familia",
+   "sustancia": "Poder pagar en una moneda en un lugar no es una conversión ni un dato del libro: la frase cae en pedir un monto para un gusto, que no es esta familia.",
+   "tipo": "abstencion"
+  },
+  "familia": "conversor",
+  "id": "CV-35"
+ }
+]

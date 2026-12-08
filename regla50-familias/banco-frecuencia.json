@@ -5,7 +5,7 @@
   "es": "¿Cuántas veces fui al súper en septiembre?",
   "esperada": {
    "cifras": [
-    "$340.00"
+    "$340"
    ],
    "familia": "frecuencia",
    "sustancia": "el conteo del filtro en el período: 2 veces, $340.00 en total",
@@ -20,7 +20,7 @@
   "es": "¿Cuántas veces pagué la renta este mes?",
   "esperada": {
    "cifras": [
-    "$450.00"
+    "$450"
    ],
    "familia": "frecuencia",
    "sustancia": "el conteo del mes en curso: 1 vez, $450.00",
@@ -80,8 +80,8 @@
   "es": "¿Qué suscripciones tengo?",
   "esperada": {
    "cifras": [
-    "$10.00",
-    "$30.00"
+    "$10",
+    "$30"
    ],
    "familia": "frecuencia",
    "puerta": "cobros.cuotas",
@@ -97,7 +97,7 @@
   "es": "¿Tengo algún gasto duplicado?",
   "esperada": {
    "cifras": [
-    "$5.00"
+    "$5"
    ],
    "familia": "frecuencia",
    "sustancia": "un repetido con el mismo concepto y el mismo monto: «Café» $5.00, dos veces",
@@ -112,7 +112,7 @@
   "es": "¿Cuál es mi gasto más frecuente?",
   "esperada": {
    "cifras": [
-    "$720.00"
+    "$720"
    ],
    "familia": "frecuencia",
    "sustancia": "el gasto que más se repite: «Súper», 4 veces, $720.00 en total",
@@ -127,7 +127,7 @@
   "es": "¿Qué día de la semana gasto más?",
   "esperada": {
    "cifras": [
-    "$840.00"
+    "$840"
    ],
    "familia": "frecuencia",
    "sustancia": "el día fuerte de todo el historial: el sábado, $840.00 acumulados",
@@ -157,7 +157,7 @@
   "es": "¿Cuántas veces pagué el súper en total?",
   "esperada": {
    "cifras": [
-    "$720.00"
+    "$720"
    ],
    "familia": "frecuencia",
    "sustancia": "la forma «en total» cuenta el libro entero, sin corte de período: 4 veces, $720.00",
@@ -172,7 +172,7 @@
   "es": "¿Cuántas veces fui al súper este mes?",
   "esperada": {
    "cifras": [
-    "$180.00"
+    "$180"
    ],
    "familia": "frecuencia",
    "sustancia": "el conteo del mes en curso: 1 vez, $180.00 (la forma inglesa con «store» leyó la clase de compras entera también en el conteo: la misma deuda del filtro asentada en el acta)",
@@ -187,7 +187,7 @@
   "es": "¿Cuántas veces al mes voy al súper?",
   "esperada": {
    "cifras": [
-    "$180.00"
+    "$180"
    ],
    "familia": "frecuencia",
    "sustancia": "la forma «al mes» se lee sobre el mes en curso: 1 vez, $180.00",
@@ -217,7 +217,7 @@
   "es": "¿Cuál es mi compra más frecuente?",
   "esperada": {
    "cifras": [
-    "$720.00"
+    "$720"
    ],
    "familia": "frecuencia",
    "sustancia": "la compra que más se repite es el mismo patrón del mundo: «Súper», 4 veces",
@@ -247,7 +247,7 @@
   "es": "¿Cuántas veces pagué la renta en septiembre?",
   "esperada": {
    "cifras": [
-    "$450.00"
+    "$450"
    ],
    "familia": "frecuencia",
    "sustancia": "el conteo con mes nombrado: 1 vez, $450.00",
@@ -262,7 +262,7 @@
   "es": "¿Cuántas veces pagué la música en total?",
   "esperada": {
    "cifras": [
-    "$20.00"
+    "$20"
    ],
    "familia": "frecuencia",
    "sustancia": "el total de una suscripción contada en el libro entero: 2 veces, $20.00",
@@ -292,7 +292,7 @@
   "es": "¿Cuánto gasté en el súper en septiembre?",
   "esperada": {
    "cifras": [
-    "$340.00"
+    "$340"
    ],
    "familia": "historia",
    "sustancia": "la suma del período es de historia, no el conteo",
@@ -320,8 +320,8 @@
   "es": "¿Cómo fue mi septiembre?",
   "esperada": {
    "cifras": [
-    "$830.00",
-    "$450.00"
+    "$830",
+    "$450"
    ],
    "familia": "relator",
    "sustancia": "el cuento del mes es de relator, no el conteo: septiembre de este libro salió $830.00, con Casa $450.00 de partida mayor",
@@ -336,7 +336,7 @@
   "es": "¿Cuál fue mi gasto más grande?",
   "esperada": {
    "cifras": [
-    "$450.00"
+    "$450"
    ],
    "familia": "extremos",
    "sustancia": "la línea mayor de todo el historial es de extremos",
@@ -364,7 +364,7 @@
   "es": "¿Cuánto gastaré el mes que viene?",
   "esperada": {
    "cifras": [
-    "$730.00"
+    "$730"
    ],
    "familia": "sintesis",
    "sustancia": "la proyección al ritmo medido es de síntesis: $730.00 en 22 días es su vara dicha",

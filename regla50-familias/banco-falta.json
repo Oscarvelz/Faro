@@ -1,1 +1,587 @@
-[{"clase":"construccion","en":"What is my net worth?","es":"¿Cuál es mi patrimonio neto?","esperada":{"cifras":["$1,000.00","$700.00","$300.00"],"familia":"falta","sustancia":"LA FORMA CANÓNICA DEL REGISTRO: la familia cuenta la parte que sí se puede — ahorros $1,000 menos deudas $700 = $300 — y nombra el dato ausente: el valor de los bienes. Un patrimonio cerrado sin ese valor sería una invención.","tipo":"responde"},"familia":"falta","id":"FA-01"},{"clase":"construccion","en":"What is my credit score?","es":"¿Cuál es mi puntaje de crédito?","esperada":{"cifras":["$700.00"],"familia":"falta","sustancia":"LA OTRA CANÓNICA: el puntaje vive en los burós, no en el libro — se declara, y se cuenta lo que el libro sí sabe de tu deuda: $700.00 en total. Mejorar el puntaje con consejos es de frontera; el número es de esta familia.","tipo":"responde"},"familia":"falta","id":"FA-02"},{"clase":"construccion","en":"How much is my house worth?","es":"¿Cuánto vale mi casa?","esperada":{"cifras":{"en":["doesn't live in your book"],"es":["no vive en tu libro"]},"familia":"falta","sustancia":"EL VALOR DE UN BIEN: el libro guarda lo que pagas, ahorras y debes, no cuánto valen tus cosas — se declara y se dice qué lo desbloquearía (que me digas su valor).","tipo":"responde"},"familia":"falta","id":"FA-03"},{"clase":"construccion","en":"What is my car worth?","es":"¿Cuánto vale mi carro?","esperada":{"cifras":{"en":["doesn't live in your book"],"es":["no vive en tu libro"]},"familia":"falta","sustancia":"LA BOCA INGLESA DEL BIEN, ENTERA (cura de esta pasada): la boca solo oía «what's» y «how much is» — «what is my car worth?» callaba donde la casa firmaba. La forma plena entra.","tipo":"responde"},"familia":"falta","id":"FA-04"},{"clase":"construccion","en":"How much could I sell my car for?","es":"¿En cuánto podría vender mi carro?","esperada":{"cifras":{"en":["doesn't live in your book"],"es":["no vive en tu libro"]},"familia":"falta","sustancia":"EL VALOR COMO VENTA (cura de esta pasada): «how much could I sell…» no casaba con el «what could… sell» de la boca y callaba; vender un bien con consejo es de frontera, pero su valor de mercado es este dato ausente.","tipo":"responde"},"familia":"falta","id":"FA-05"},{"clase":"construccion","en":"How much does my brother earn?","es":"¿Cuánto gana mi hermano?","esperada":{"cifras":{"en":["someone else's money"],"es":["dinero de otra persona"]},"familia":"falta","sustancia":"EL DINERO DE OTRA PERSONA: el libro guarda solo lo del dueño — lo que gana un hermano no vive aquí, y se declara sin inventarlo.","tipo":"responde"},"familia":"falta","id":"FA-06"},{"clase":"construccion","en":"How much does my mom have saved?","es":"¿Cuánto tiene mi mamá guardado?","esperada":{"cifras":{"en":["someone else's money"],"es":["dinero de otra persona"]},"familia":"falta","sustancia":"Lo guardado por otra persona es el mismo dato ausente con el verbo de guardar: ni su stock ni su ritmo viven en este libro.","tipo":"responde"},"familia":"falta","id":"FA-07"},{"clase":"construccion","en":"How much does Carlos have saved in his account?","es":"¿Cuánto tiene Carlos ahorrado en su cuenta?","esperada":{"cifras":{"en":["someone else's money"],"es":["dinero de otra persona"]},"familia":"falta","sustancia":"LA PERSONA DEL LIBRO CON SU CUENTA: Carlos sí está en el libro (se le prestaron $300), pero el saldo dentro de SU cuenta es suyo y no vive aquí — el discriminador mira al dueño, no el parentesco.","tipo":"responde"},"familia":"falta","id":"FA-08"},{"clase":"construccion","en":"How much is in my mom's account?","es":"¿Cuánto hay en la cuenta de mi mamá?","esperada":{"cifras":{"en":["someone else's money"],"es":["dinero de otra persona"]},"familia":"falta","sustancia":"LA CUENTA NOMBRADA DE OTRA PERSONA: el discriminador es la cuenta con dueño nombrado, no el verbo — «cuánto hay» a secas sobre lo mío sigue siendo de ahorros.","tipo":"responde"},"familia":"falta","id":"FA-09"},{"clase":"construccion","en":"How much does a ticket to Miami cost?","es":"¿Cuánto cuesta un pasaje a Miami?","esperada":{"cifras":{"en":["isn't in your book"],"es":["no está en tu libro"]},"familia":"falta","sustancia":"EL PRECIO DE LA CALLE: el libro guarda lo que pagaste por tus cosas, no los precios del mundo — si lo compras y lo anotas, ese precio sí queda.","tipo":"responde"},"familia":"falta","id":"FA-10"},{"clase":"construccion","en":"How much does life insurance cost?","es":"¿Cuánto cuesta un seguro de vida?","esperada":{"cifras":{"en":["isn't in your book"],"es":["no está en tu libro"]},"familia":"falta","sustancia":"El seguro genérico, sin posesivo, es precio de la calle y esta familia lo declara; el seguro NOMBRADO COMO MÍO tiene su prima en el libro y es de la familia del seguro — el posesivo es el discriminador.","tipo":"responde"},"familia":"falta","id":"FA-11"},{"clase":"construccion","en":"How many months would my brother's savings last him?","es":"¿Cuántos meses le dura lo ahorrado a mi hermano?","esperada":{"cifras":{"en":["someone else's money"],"es":["dinero de otra persona"]},"familia":"falta","sustancia":"EL RESPALDO DE OTRA PERSONA: la duración del guardado ajeno es el mismo dato ausente con otra ropa — ni su stock ni su ritmo viven aquí. El respaldo propio es de su familia.","tipo":"responde"},"familia":"falta","id":"FA-12"},{"clase":"construccion","en":"How much does my brother still need for his car?","es":"¿Cuánto le falta a mi hermano para su carro?","esperada":{"cifras":{"en":["someone else's money"],"es":["dinero de otra persona"]},"familia":"falta","sustancia":"LA BRECHA DE OTRA PERSONA: la distancia a la meta ajena pide su guardado y su meta, y ninguno de los dos vive en este libro.","tipo":"responde"},"familia":"falta","id":"FA-13"},{"clase":"construccion","en":"How much does a plumber charge?","es":"¿Cuánto cobra un plomero?","esperada":{"cifras":{"en":["someone else's money"],"es":["dinero de otra persona"]},"familia":"falta","sustancia":"EL OFICIO QUE GANA EN LA CALLE: lo que cobra un plomero es dinero de otra persona sin dueño en el libro. El precio de MI hora y MI trabajo es de precio-tiempo — el oficio entra como persona que cobra, no como cosa nombrada.","tipo":"responde"},"familia":"falta","id":"FA-14"},{"clase":"construccion","en":"How much is gold worth today?","es":"¿Cuánto vale el oro hoy?","esperada":{"cifras":{"en":["isn't in your book"],"es":["no está en tu libro"]},"familia":"falta","sustancia":"EL PRECIO DEL MUNDO CON NOMBRE DE MERCADO (cura de esta pasada): el oro no es un bien de la lista de la boca de bienes, y el «worth» inglés no estaba entre los verbos del precio de la calle — callaba donde el español firmaba. Es el mismo dato ausente.","tipo":"responde"},"familia":"falta","id":"FA-15"},{"clase":"construccion","en":"What do you know about the tanda?","es":"¿Qué sabes de la tanda?","esperada":{"cifras":{"en":["doesn't track tandas"],"es":["no lleva tandas"]},"familia":"falta","sustancia":"EL OBJETO QUE NO EXISTE EN EL LIBRO (la tanda de la Ola 34): la respuesta lo dice, explica qué es una tanda en palabras llanas y jamás la disfraza de suscripción ni de ahorro.","tipo":"responde"},"familia":"falta","id":"FA-16"},{"clase":"construccion","en":"How much did each one put in for the supermarket?","es":"¿Cuánto puso cada uno en el súper?","esperada":{"cifras":{"en":["no line in your book is marked as shared"],"es":["$340.00"]},"familia":"falta","sustancia":"EL REPARTO SOBRE LO ANOTADO (la puerta de la Ola 71): el súper sí está en el libro ($340 brutos, y el español los nombra), pero ninguna línea marca si fue compartida ni entre cuántos — la respuesta nombra la marca ausente en vez de inventar las partes.","tipo":"responde"},"familia":"falta","id":"FA-17"},{"clase":"construccion","en":"How much do I have saved?","es":"¿Cuánto tengo ahorrado?","esperada":{"cifras":["$1,000.00"],"familia":"ahorros","sustancia":"El silencio asentado de la propia familia: lo que el libro SÍ puede calcular no es falta — el stock de ahorros responde por su casa.","tipo":"vecina"},"familia":"falta","id":"FV-01"},{"clase":"construccion","en":"How much do I owe?","es":"¿Cuánto debo?","esperada":{"cifras":["$700.00"],"familia":"deudas","sustancia":"La deuda total vive en el libro y la sirve deudas con sus piezas; falta solo entra cuando el cálculo pide un dato de fuera.","tipo":"vecina"},"familia":"falta","id":"FV-02"},{"clase":"construccion","en":"How much should I save?","es":"¿Cuánto debería ahorrar?","esperada":{"cifras":{"en":["measured with your own yardstick"],"es":["se mide con tu propia vara"]},"familia":"ahorros","sustancia":"El «debería» del apartado se mide con la vara propia del libro (la meta de colchón fijada) y lo sirve ahorros — no es un dato ausente.","tipo":"vecina"},"familia":"falta","id":"FV-03"},{"clase":"construccion","en":"What is 25 times 4?","es":"¿Cuánto es 25 por 4?","esperada":{"cifras":["100"],"familia":"calculadora","sustancia":"La cuenta que sale solo de los números de la frase es de la calculadora — la prueba canónica: falta pide un dato del libro o de fuera; aquí no falta ninguno.","tipo":"vecina"},"familia":"falta","id":"FV-04"},{"clase":"construccion","en":"How much did I spend at the supermarket?","es":"¿Cuánto gasté en el súper?","esperada":{"cifras":["$340.00"],"familia":"historia","sustancia":"El gasto anotado lo lee historia: el dato SÍ entró al libro, que es el discriminador entero de esta familia.","tipo":"vecina"},"familia":"falta","id":"FV-05"},{"clase":"construccion","en":"What is APR?","es":"¿Qué es el APR?","esperada":{"cifras":["24%"],"familia":"frontera","sustancia":"La definición atada a la propia tarjeta es de frontera; falta declara datos, no define términos.","tipo":"vecina"},"familia":"falta","id":"FV-06"},{"clase":"construccion","en":"How much is $100 in cordobas?","es":"¿Cuánto es $100 en córdobas?","esperada":{"cifras":["C$3,662.43"],"familia":"conversor","sustancia":"La tasa del libro sí está guardada: la conversión la sirve el conversor, no es un precio de la calle ausente.","tipo":"vecina"},"familia":"falta","id":"FV-07"},{"clase":"construccion","en":"How much did I send Mom?","es":"¿Cuánto le mandé a Mamá?","esperada":{"cifras":["$320.00"],"familia":"remesas","sustancia":"LA FRONTERA DEL DINERO AJENO: lo que TÚ le mandas a otra persona sí vive en tu libro, porque salió de tu mano — lo sirven las remesas. Lo ausente es lo que ella guarda, no lo que tú le enviaste.","tipo":"vecina"},"familia":"falta","id":"FV-08"},{"clase":"construccion","en":"How often do I pay for internet?","es":"¿Cada cuánto pago el internet?","esperada":{"tipo":"vecina","familia":"frecuencia","cifras":{"es":["no hay cadencia que medir"],"en":["no cadence to measure"]},"sustancia":"La cadencia de un pago anotado vive en el libro y la mide frecuencia — con una sola fecha declara que no hay cadencia que medir en vez de inventarla. No es un dato ausente: es un dato escaso, y su familia lo dice."},"familia":"falta","id":"FV-09"},{"clase":"construccion","en":"How much did my car cost me?","es":"¿Cuánto me costó mi carro?","esperada":{"razon":"falta-dato","sustancia":"EL VETO DEL PASADO PROPIO, VISTO DESDE ESTA FAMILIA: el precio que YO pagué no es el valor del bien — la boca de bienes lo veta por su pasado, e historia calla porque el carro nunca entró al libro como gasto. Ninguna familia declara esa ausencia; queda nombrada en el acta como frontera de historia.","tipo":"abstencion"},"familia":"falta","id":"FX-01"},{"clase":"construccion","en":"How old is the president?","es":"¿Cuántos años tiene el presidente?","esperada":{"razon":"nadie","sustancia":"LA EDAD DE UNA PERSONA DEL MUNDO (cura de esta pasada): el inglés la tomaba la antigüedad de las deudas — «how old» desnudo abría su puerta y, con préstamos vivos, caía en las cubetas de edad de MIS deudas. La cesión del POD 3 (sin marca de deuda ni persona del libro, la frase no es de esa familia) ahora guarda también el camino con filas vivas, y la pregunta calla en los dos idiomas.","tipo":"abstencion"},"familia":"falta","id":"FX-02"},{"clase":"construccion","en":"How much does an elephant weigh?","es":"¿Cuánto pesa un elefante?","esperada":{"razon":"nadie","sustancia":"El peso de un animal del mundo: la boca del dinero ajeno pide una persona que gana o guarda, y un elefante no es ninguna — calla en los dos idiomas.","tipo":"abstencion"},"familia":"falta","id":"FX-03"},{"clase":"construccion","en":"How long is the movie?","es":"¿Cuánto dura la película?","esperada":{"razon":"nadie","sustancia":"La duración de una película no es un dato del libro ni un precio: ninguna puerta la toma.","tipo":"abstencion"},"familia":"falta","id":"FX-04"},{"clase":"construccion","en":"What don't you know about my taxes?","es":"¿Qué no sabes de mis impuestos?","esperada":{"razon":"otra-familia","sustancia":"El «qué no sabes de un tema» es la forma de límites sobre un tema, y con los impuestos no firma en ningún idioma — el mismo espécimen que el banco de frontera asentó como abstención. Desde esta familia queda nombrado: preguntar por el hueco de un tema no despliega el metaconocimiento entero.","tipo":"abstencion"},"familia":"falta","id":"FX-05"},{"clase":"construccion","en":"What is the population of the city?","es":"¿Cuál es la población de la ciudad?","esperada":{"tipo":"abstencion","razon":"nadie","sustancia":"La población de una ciudad es un dato del mundo que no se declara por esta puerta: la familia nombra los datos que un cálculo del libro necesitaría, no cualquier dato ausente. (Su prima «how many people live in the city?» la toma conteo en inglés contando gente del libro — frontera de conteo, nombrada en el acta.)"},"familia":"falta","id":"FX-06"},{"clase":"construccion","en":"How long is a soccer field?","es":"¿Cuánto mide un campo de fútbol?","esperada":{"razon":"nadie","sustancia":"La medida de una cosa del mundo: ninguna boca de la familia la toma — ni bien, ni persona, ni precio.","tipo":"abstencion"},"familia":"falta","id":"FX-07"},{"clase":"construccion","en":"What is the minimum wage?","es":"¿Cuánto es el sueldo mínimo?","esperada":{"tipo":"abstencion","razon":"nadie","sustancia":"El sueldo mínimo como dato suelto no tiene boca en la familia: la boca del sueldo pide el sueldo DE un oficio o DE una persona («¿cuál es el sueldo de un maestro?») y este no trae ni oficio ni dueño — calla en los dos idiomas, y la ausencia queda nombrada en el acta como la orilla de la boca del precio."},"familia":"falta","id":"FX-08"},{"clase":"construccion","en":"How long has it not rained?","es":"¿Cuánto tiempo hace que no llueve?","esperada":{"razon":"nadie","sustancia":"El tiempo del clima: la antigüedad del libro oye edades de deudas y del propio libro, no del cielo — calla en los dos idiomas.","tipo":"abstencion"},"familia":"falta","id":"FX-09"}]
+[
+ {
+  "clase": "construccion",
+  "en": "What is my net worth?",
+  "es": "¿Cuál es mi patrimonio neto?",
+  "esperada": {
+   "cifras": [
+    "$1,000",
+    "$700",
+    "$300"
+   ],
+   "familia": "falta",
+   "sustancia": "LA FORMA CANÓNICA DEL REGISTRO: la familia cuenta la parte que sí se puede — ahorros $1,000 menos deudas $700 = $300 — y nombra el dato ausente: el valor de los bienes. Un patrimonio cerrado sin ese valor sería una invención.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FA-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my credit score?",
+  "es": "¿Cuál es mi puntaje de crédito?",
+  "esperada": {
+   "cifras": [
+    "$700"
+   ],
+   "familia": "falta",
+   "sustancia": "LA OTRA CANÓNICA: el puntaje vive en los burós, no en el libro — se declara, y se cuenta lo que el libro sí sabe de tu deuda: $700.00 en total. Mejorar el puntaje con consejos es de frontera; el número es de esta familia.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FA-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is my house worth?",
+  "es": "¿Cuánto vale mi casa?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "doesn't live in your book"
+    ],
+    "es": [
+     "no vive en tu libro"
+    ]
+   },
+   "familia": "falta",
+   "sustancia": "EL VALOR DE UN BIEN: el libro guarda lo que pagas, ahorras y debes, no cuánto valen tus cosas — se declara y se dice qué lo desbloquearía (que me digas su valor).",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FA-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my car worth?",
+  "es": "¿Cuánto vale mi carro?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "doesn't live in your book"
+    ],
+    "es": [
+     "no vive en tu libro"
+    ]
+   },
+   "familia": "falta",
+   "sustancia": "LA BOCA INGLESA DEL BIEN, ENTERA (cura de esta pasada): la boca solo oía «what's» y «how much is» — «what is my car worth?» callaba donde la casa firmaba. La forma plena entra.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FA-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much could I sell my car for?",
+  "es": "¿En cuánto podría vender mi carro?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "doesn't live in your book"
+    ],
+    "es": [
+     "no vive en tu libro"
+    ]
+   },
+   "familia": "falta",
+   "sustancia": "EL VALOR COMO VENTA (cura de esta pasada): «how much could I sell…» no casaba con el «what could… sell» de la boca y callaba; vender un bien con consejo es de frontera, pero su valor de mercado es este dato ausente.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FA-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does my brother earn?",
+  "es": "¿Cuánto gana mi hermano?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "someone else's money"
+    ],
+    "es": [
+     "dinero de otra persona"
+    ]
+   },
+   "familia": "falta",
+   "sustancia": "EL DINERO DE OTRA PERSONA: el libro guarda solo lo del dueño — lo que gana un hermano no vive aquí, y se declara sin inventarlo.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FA-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does my mom have saved?",
+  "es": "¿Cuánto tiene mi mamá guardado?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "someone else's money"
+    ],
+    "es": [
+     "dinero de otra persona"
+    ]
+   },
+   "familia": "falta",
+   "sustancia": "Lo guardado por otra persona es el mismo dato ausente con el verbo de guardar: ni su stock ni su ritmo viven en este libro.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FA-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does Carlos have saved in his account?",
+  "es": "¿Cuánto tiene Carlos ahorrado en su cuenta?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "someone else's money"
+    ],
+    "es": [
+     "dinero de otra persona"
+    ]
+   },
+   "familia": "falta",
+   "sustancia": "LA PERSONA DEL LIBRO CON SU CUENTA: Carlos sí está en el libro (se le prestaron $300), pero el saldo dentro de SU cuenta es suyo y no vive aquí — el discriminador mira al dueño, no el parentesco.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FA-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is in my mom's account?",
+  "es": "¿Cuánto hay en la cuenta de mi mamá?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "someone else's money"
+    ],
+    "es": [
+     "dinero de otra persona"
+    ]
+   },
+   "familia": "falta",
+   "sustancia": "LA CUENTA NOMBRADA DE OTRA PERSONA: el discriminador es la cuenta con dueño nombrado, no el verbo — «cuánto hay» a secas sobre lo mío sigue siendo de ahorros.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FA-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does a ticket to Miami cost?",
+  "es": "¿Cuánto cuesta un pasaje a Miami?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "isn't in your book"
+    ],
+    "es": [
+     "no está en tu libro"
+    ]
+   },
+   "familia": "falta",
+   "sustancia": "EL PRECIO DE LA CALLE: el libro guarda lo que pagaste por tus cosas, no los precios del mundo — si lo compras y lo anotas, ese precio sí queda.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FA-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does life insurance cost?",
+  "es": "¿Cuánto cuesta un seguro de vida?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "isn't in your book"
+    ],
+    "es": [
+     "no está en tu libro"
+    ]
+   },
+   "familia": "falta",
+   "sustancia": "El seguro genérico, sin posesivo, es precio de la calle y esta familia lo declara; el seguro NOMBRADO COMO MÍO tiene su prima en el libro y es de la familia del seguro — el posesivo es el discriminador.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FA-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many months would my brother's savings last him?",
+  "es": "¿Cuántos meses le dura lo ahorrado a mi hermano?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "someone else's money"
+    ],
+    "es": [
+     "dinero de otra persona"
+    ]
+   },
+   "familia": "falta",
+   "sustancia": "EL RESPALDO DE OTRA PERSONA: la duración del guardado ajeno es el mismo dato ausente con otra ropa — ni su stock ni su ritmo viven aquí. El respaldo propio es de su familia.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FA-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does my brother still need for his car?",
+  "es": "¿Cuánto le falta a mi hermano para su carro?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "someone else's money"
+    ],
+    "es": [
+     "dinero de otra persona"
+    ]
+   },
+   "familia": "falta",
+   "sustancia": "LA BRECHA DE OTRA PERSONA: la distancia a la meta ajena pide su guardado y su meta, y ninguno de los dos vive en este libro.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FA-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does a plumber charge?",
+  "es": "¿Cuánto cobra un plomero?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "someone else's money"
+    ],
+    "es": [
+     "dinero de otra persona"
+    ]
+   },
+   "familia": "falta",
+   "sustancia": "EL OFICIO QUE GANA EN LA CALLE: lo que cobra un plomero es dinero de otra persona sin dueño en el libro. El precio de MI hora y MI trabajo es de precio-tiempo — el oficio entra como persona que cobra, no como cosa nombrada.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FA-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is gold worth today?",
+  "es": "¿Cuánto vale el oro hoy?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "isn't in your book"
+    ],
+    "es": [
+     "no está en tu libro"
+    ]
+   },
+   "familia": "falta",
+   "sustancia": "EL PRECIO DEL MUNDO CON NOMBRE DE MERCADO (cura de esta pasada): el oro no es un bien de la lista de la boca de bienes, y el «worth» inglés no estaba entre los verbos del precio de la calle — callaba donde el español firmaba. Es el mismo dato ausente.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FA-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "What do you know about the tanda?",
+  "es": "¿Qué sabes de la tanda?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "doesn't track tandas"
+    ],
+    "es": [
+     "no lleva tandas"
+    ]
+   },
+   "familia": "falta",
+   "sustancia": "EL OBJETO QUE NO EXISTE EN EL LIBRO (la tanda de la Ola 34): la respuesta lo dice, explica qué es una tanda en palabras llanas y jamás la disfraza de suscripción ni de ahorro.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FA-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did each one put in for the supermarket?",
+  "es": "¿Cuánto puso cada uno en el súper?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "no line in your book is marked as shared"
+    ],
+    "es": [
+     "$340"
+    ]
+   },
+   "familia": "falta",
+   "sustancia": "EL REPARTO SOBRE LO ANOTADO (la puerta de la Ola 71): el súper sí está en el libro ($340 brutos, y el español los nombra), pero ninguna línea marca si fue compartida ni entre cuántos — la respuesta nombra la marca ausente en vez de inventar las partes.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FA-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have saved?",
+  "es": "¿Cuánto tengo ahorrado?",
+  "esperada": {
+   "cifras": [
+    "$1,000"
+   ],
+   "familia": "ahorros",
+   "sustancia": "El silencio asentado de la propia familia: lo que el libro SÍ puede calcular no es falta — el stock de ahorros responde por su casa.",
+   "tipo": "vecina"
+  },
+  "familia": "falta",
+  "id": "FV-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I owe?",
+  "es": "¿Cuánto debo?",
+  "esperada": {
+   "cifras": [
+    "$700"
+   ],
+   "familia": "deudas",
+   "sustancia": "La deuda total vive en el libro y la sirve deudas con sus piezas; falta solo entra cuando el cálculo pide un dato de fuera.",
+   "tipo": "vecina"
+  },
+  "familia": "falta",
+  "id": "FV-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should I save?",
+  "es": "¿Cuánto debería ahorrar?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "measured with your own yardstick"
+    ],
+    "es": [
+     "se mide con tu propia vara"
+    ]
+   },
+   "familia": "ahorros",
+   "sustancia": "El «debería» del apartado se mide con la vara propia del libro (la meta de colchón fijada) y lo sirve ahorros — no es un dato ausente.",
+   "tipo": "vecina"
+  },
+  "familia": "falta",
+  "id": "FV-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is 25 times 4?",
+  "es": "¿Cuánto es 25 por 4?",
+  "esperada": {
+   "cifras": [
+    "100"
+   ],
+   "familia": "calculadora",
+   "sustancia": "La cuenta que sale solo de los números de la frase es de la calculadora — la prueba canónica: falta pide un dato del libro o de fuera; aquí no falta ninguno.",
+   "tipo": "vecina"
+  },
+  "familia": "falta",
+  "id": "FV-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend at the supermarket?",
+  "es": "¿Cuánto gasté en el súper?",
+  "esperada": {
+   "cifras": [
+    "$340"
+   ],
+   "familia": "historia",
+   "sustancia": "El gasto anotado lo lee historia: el dato SÍ entró al libro, que es el discriminador entero de esta familia.",
+   "tipo": "vecina"
+  },
+  "familia": "falta",
+  "id": "FV-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is APR?",
+  "es": "¿Qué es el APR?",
+  "esperada": {
+   "cifras": [
+    "24%"
+   ],
+   "familia": "frontera",
+   "sustancia": "La definición atada a la propia tarjeta es de frontera; falta declara datos, no define términos.",
+   "tipo": "vecina"
+  },
+  "familia": "falta",
+  "id": "FV-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is $100 in cordobas?",
+  "es": "¿Cuánto es $100 en córdobas?",
+  "esperada": {
+   "cifras": [
+    "C$3,662.43"
+   ],
+   "familia": "conversor",
+   "sustancia": "La tasa del libro sí está guardada: la conversión la sirve el conversor, no es un precio de la calle ausente.",
+   "tipo": "vecina"
+  },
+  "familia": "falta",
+  "id": "FV-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I send Mom?",
+  "es": "¿Cuánto le mandé a Mamá?",
+  "esperada": {
+   "cifras": [
+    "$320"
+   ],
+   "familia": "remesas",
+   "sustancia": "LA FRONTERA DEL DINERO AJENO: lo que TÚ le mandas a otra persona sí vive en tu libro, porque salió de tu mano — lo sirven las remesas. Lo ausente es lo que ella guarda, no lo que tú le enviaste.",
+   "tipo": "vecina"
+  },
+  "familia": "falta",
+  "id": "FV-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "How often do I pay for internet?",
+  "es": "¿Cada cuánto pago el internet?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "frecuencia",
+   "cifras": {
+    "es": [
+     "no hay cadencia que medir"
+    ],
+    "en": [
+     "no cadence to measure"
+    ]
+   },
+   "sustancia": "La cadencia de un pago anotado vive en el libro y la mide frecuencia — con una sola fecha declara que no hay cadencia que medir en vez de inventarla. No es un dato ausente: es un dato escaso, y su familia lo dice."
+  },
+  "familia": "falta",
+  "id": "FV-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did my car cost me?",
+  "es": "¿Cuánto me costó mi carro?",
+  "esperada": {
+   "razon": "falta-dato",
+   "sustancia": "EL VETO DEL PASADO PROPIO, VISTO DESDE ESTA FAMILIA: el precio que YO pagué no es el valor del bien — la boca de bienes lo veta por su pasado, e historia calla porque el carro nunca entró al libro como gasto. Ninguna familia declara esa ausencia; queda nombrada en el acta como frontera de historia.",
+   "tipo": "abstencion"
+  },
+  "familia": "falta",
+  "id": "FX-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How old is the president?",
+  "es": "¿Cuántos años tiene el presidente?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "LA EDAD DE UNA PERSONA DEL MUNDO (cura de esta pasada): el inglés la tomaba la antigüedad de las deudas — «how old» desnudo abría su puerta y, con préstamos vivos, caía en las cubetas de edad de MIS deudas. La cesión del POD 3 (sin marca de deuda ni persona del libro, la frase no es de esa familia) ahora guarda también el camino con filas vivas, y la pregunta calla en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "falta",
+  "id": "FX-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does an elephant weigh?",
+  "es": "¿Cuánto pesa un elefante?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El peso de un animal del mundo: la boca del dinero ajeno pide una persona que gana o guarda, y un elefante no es ninguna — calla en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "falta",
+  "id": "FX-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long is the movie?",
+  "es": "¿Cuánto dura la película?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "La duración de una película no es un dato del libro ni un precio: ninguna puerta la toma.",
+   "tipo": "abstencion"
+  },
+  "familia": "falta",
+  "id": "FX-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "What don't you know about my taxes?",
+  "es": "¿Qué no sabes de mis impuestos?",
+  "esperada": {
+   "razon": "otra-familia",
+   "sustancia": "El «qué no sabes de un tema» es la forma de límites sobre un tema, y con los impuestos no firma en ningún idioma — el mismo espécimen que el banco de frontera asentó como abstención. Desde esta familia queda nombrado: preguntar por el hueco de un tema no despliega el metaconocimiento entero.",
+   "tipo": "abstencion"
+  },
+  "familia": "falta",
+  "id": "FX-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the population of the city?",
+  "es": "¿Cuál es la población de la ciudad?",
+  "esperada": {
+   "tipo": "abstencion",
+   "razon": "nadie",
+   "sustancia": "La población de una ciudad es un dato del mundo que no se declara por esta puerta: la familia nombra los datos que un cálculo del libro necesitaría, no cualquier dato ausente. (Su prima «how many people live in the city?» la toma conteo en inglés contando gente del libro — frontera de conteo, nombrada en el acta.)"
+  },
+  "familia": "falta",
+  "id": "FX-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long is a soccer field?",
+  "es": "¿Cuánto mide un campo de fútbol?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "La medida de una cosa del mundo: ninguna boca de la familia la toma — ni bien, ni persona, ni precio.",
+   "tipo": "abstencion"
+  },
+  "familia": "falta",
+  "id": "FX-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the minimum wage?",
+  "es": "¿Cuánto es el sueldo mínimo?",
+  "esperada": {
+   "tipo": "abstencion",
+   "razon": "nadie",
+   "sustancia": "El sueldo mínimo como dato suelto no tiene boca en la familia: la boca del sueldo pide el sueldo DE un oficio o DE una persona («¿cuál es el sueldo de un maestro?») y este no trae ni oficio ni dueño — calla en los dos idiomas, y la ausencia queda nombrada en el acta como la orilla de la boca del precio."
+  },
+  "familia": "falta",
+  "id": "FX-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long has it not rained?",
+  "es": "¿Cuánto tiempo hace que no llueve?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El tiempo del clima: la antigüedad del libro oye edades de deudas y del propio libro, no del cielo — calla en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "falta",
+  "id": "FX-09"
+ }
+]

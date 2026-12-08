@@ -1,1 +1,528 @@
-[{"clase":"construccion","en":"I want to send money to Mom","es":"Quiero enviarle dinero a mamá","esperada":{"cifras":["Mamá"],"familia":"acciones","puerta":"remesas.personas","sustancia":"la intención sin monto propone la acción con su puerta, sin inventar cifra","tipo":"responde"},"familia":"acciones","id":"AC-01"},{"clase":"construccion","en":"I'm sending 50 to Mom, 30 for the kids, 40 to sort things out and 10 for food","es":"Envío 50 a mamá, 30 para los niños, 40 para resolver y 10 para la comida","esperada":{"cifras":["$130.00"],"familia":"acciones","puerta":"remesas.personas","sustancia":"la cuenta de los montos traídos con su pieza por destino y la propuesta debajo","tipo":"responde"},"familia":"acciones","id":"AC-02"},{"clase":"construccion","en":"I want to send 200 dollars to Mom","es":"Quiero enviar 200 dólares a mamá","esperada":{"cifras":["$200.00"],"familia":"acciones","puerta":"remesas.personas","sustancia":"un monto traído con su persona registrada","tipo":"responde"},"familia":"acciones","id":"AC-03"},{"clase":"construccion","en":"I want to send 80 dollars to my aunt Rosa","es":"Quiero enviar 80 dólares a mi tía Rosa","esperada":{"cifras":["$80.00"],"familia":"acciones","puerta":"remesas.personas","sustancia":"la persona no registrada no recibe la remesa de otra: la propuesta es genérica y la puerta lo dirá","tipo":"responde"},"familia":"acciones","id":"AC-04"},{"clase":"construccion","en":"I'm sending 50 to Mom","es":"Mando 50 a mamá","esperada":{"cifras":["$50.00"],"familia":"acciones","sustancia":"el imperativo en primera persona al inicio es intención","tipo":"responde"},"familia":"acciones","id":"AC-05"},{"clase":"construccion","en":"I'm going to send 120 dollars to Carlos","es":"Voy a mandar 120 dólares a Carlos","esperada":{"cifras":["$120.00","Carlos"],"familia":"acciones","sustancia":"la intención futura con la segunda persona registrada","tipo":"responde"},"familia":"acciones","id":"AC-06"},{"clase":"construccion","en":"I need to send 75 dollars to Mom","es":"Necesito enviar 75 dólares a mamá","esperada":{"cifras":["$75.00"],"familia":"acciones","sustancia":"la necesidad también es intención de hacer","tipo":"responde"},"familia":"acciones","id":"AC-07"},{"clase":"construccion","en":"I'd like to send money to Carlos","es":"Quisiera enviarle dinero a Carlos","esperada":{"cifras":["Carlos"],"familia":"acciones","puerta":"remesas.personas","sustancia":"el deseo sin monto propone la acción y pide el monto","tipo":"responde"},"familia":"acciones","id":"AC-08"},{"clase":"construccion","en":"I want to send 1000 cordobas to Mom","es":"Quiero enviar 1000 córdobas a mamá","esperada":{"cifras":["$27.30"],"familia":"acciones","sustancia":"el monto traído en córdobas se lee en la moneda de la pantalla con la tasa del libro","tipo":"responde"},"familia":"acciones","id":"AC-09"},{"clase":"construccion","en":"I'm sending 60 to Mom and 40 to Carlos","es":"Envío 60 a mamá y 40 a Carlos","esperada":{"cifras":["$100.00"],"familia":"acciones","sustancia":"dos destinos traídos suman en una sola cuenta","tipo":"responde"},"familia":"acciones","id":"AC-10"},{"clase":"construccion","en":"I want to send 300 dollars to Mom","es":"Quiero mandar 300 dólares a mamá","esperada":{"cifras":["$300.00"],"familia":"acciones","puerta":"cambio.mesa","sustancia":"la propuesta lleva también la puerta de la Mesa de cambio","tipo":"responde"},"familia":"acciones","id":"AC-11"},{"clase":"construccion","en":"I need to send 45 to Mom","es":"Necesito enviar 45 a mamá","esperada":{"cifras":["$45.00"],"familia":"acciones","puerta":"captura.bandeja","sustancia":"la propuesta lleva también la puerta de la bandeja","tipo":"responde"},"familia":"acciones","id":"AC-12"},{"clase":"construccion","en":"I have to send 90 dollars to Mom","es":"Tengo que enviar 90 dólares a mamá","esperada":{"cifras":["$90.00"],"familia":"acciones","sustancia":"la obligación dicha en inglés también es intención","tipo":"responde"},"familia":"acciones","id":"AC-13"},{"clase":"construccion","en":"I want to make a remittance of 150 dollars to Mom","es":"Quiero hacer una remesa de 150 dólares a mamá","esperada":{"cifras":["$150.00"],"familia":"acciones","sustancia":"la remesa nombrada con intención y monto","tipo":"responde"},"familia":"acciones","id":"AC-14"},{"clase":"construccion","en":"I want to send 500 dollars","es":"Quiero enviar 500 dólares","esperada":{"cifras":["$500.00"],"familia":"acciones","puerta":"remesas.personas","sustancia":"sin persona nombrada la propuesta es genérica, sin asignar la remesa de nadie","tipo":"responde"},"familia":"acciones","id":"AC-15"},{"clase":"construccion","en":"I'm sending 25.50 to Mom and 10.25 for food","es":"Envío 25.50 a mamá y 10.25 para la comida","esperada":{"cifras":["$35.75"],"familia":"acciones","sustancia":"los centavos traídos se suman enteros","tipo":"responde"},"familia":"acciones","id":"AC-16"},{"clase":"construccion","en":"I'm going to send Mom 200 next week","es":"Voy a enviarle 200 a mamá la próxima semana","esperada":{"cifras":["$200.00"],"familia":"acciones","sustancia":"la intención con su semana nombrada sigue siendo propuesta de hoy","tipo":"responde"},"familia":"acciones","id":"AC-17"},{"clase":"construccion","en":"Send 30 dollars to Carlos","es":"Manda 30 dólares a Carlos","esperada":{"cifras":["$30.00","Carlos"],"familia":"acciones","sustancia":"el imperativo desnudo abre la propuesta","tipo":"responde"},"familia":"acciones","id":"AC-18"},{"clase":"construccion","en":"I want to send 65 to my mom","es":"Quiero mandarle 65 a mi mamá","esperada":{"cifras":["$65.00"],"familia":"acciones","sustancia":"el monto manda aunque el nombre llegue en su forma hablada","tipo":"responde"},"familia":"acciones","id":"AC-19"},{"clase":"construccion","en":"I want to send one hundred dollars to Mom","es":"Quiero enviar cien dólares a mamá","esperada":{"cifras":["$100.00"],"familia":"acciones","sustancia":"el monto dicho en palabras también es monto traído","tipo":"responde"},"familia":"acciones","id":"AC-20"},{"clase":"construccion","en":"I'm thinking of sending 40 dollars to Mom","es":"Pienso enviar 40 dólares a mamá","esperada":{"cifras":["$40.00"],"familia":"acciones","sustancia":"el plan dicho en inglés también es intención","tipo":"responde"},"familia":"acciones","id":"AC-21"},{"clase":"construccion","en":"I want to send money","es":"Quiero enviar dinero","esperada":{"cifras":[],"familia":"acciones","puerta":"remesas.personas","sustancia":"la intención pelada propone la acción y pide el monto, sin asignar persona","tipo":"responde"},"familia":"acciones","id":"AC-22"},{"clase":"construccion","en":"How much do I send in remittances per month?","es":"¿Cuánto envío en remesas al mes?","esperada":{"cifras":["$170.00"],"familia":"remesas","sustancia":"preguntar POR las remesas es el patrón de remesas, no una acción: el promedio se mide sobre los meses con envíos","tipo":"vecina"},"familia":"acciones","id":"AC-23"},{"clase":"construccion","en":"How much is 100 dollars in cordobas?","es":"¿Cuánto es 100 dólares en córdobas?","esperada":{"cifras":["3,662.43"],"familia":"conversor","sustancia":"el cambio de moneda es del conversor, no una acción propuesta","tipo":"vecina"},"familia":"acciones","id":"AC-24"},{"clase":"construccion","en":"If I send $100 to Mom, how much would I have left?","es":"Si envío $100 a mamá, ¿cuánto me queda?","esperada":{"cifras":["$530.00"],"familia":"hipotetico","sustancia":"la condición camina sobre la queda del libro (630 menos 100): es hipotético, no propuesta","tipo":"vecina"},"familia":"acciones","id":"AC-25"},{"clase":"construccion","en":"I want to know how much 50 plus 50 is","es":"Quiero saber cuánto es 50 más 50","esperada":{"cifras":["$100.00"],"familia":"calculadora","sustancia":"el «quiero» sin verbo de envío no dispara acciones: es la suma traída","tipo":"vecina"},"familia":"acciones","id":"AC-26"},{"clase":"construccion","en":"What's the dollar at today?","es":"¿A cuánto está el dólar hoy?","esperada":{"cifras":["36.62"],"familia":"conversor","sustancia":"la tasa a secas la sirve el conversor con su propio sello: es la tasa del libro, no una acción ni la tasa de ahorro","tipo":"vecina"},"familia":"acciones","id":"AC-27"},{"clase":"construccion","en":"Send the report by email","es":"Envía el informe por correo","esperada":{"cifras":[],"familia":"acciones","razon":"nadie","sustancia":"enviar una cosa que no es dinero no propone remesas","tipo":"abstencion"},"familia":"acciones","id":"AC-28"},{"clase":"construccion","en":"I want to send a package to Nicaragua","es":"Quiero enviar un paquete a Nicaragua","esperada":{"cifras":[],"familia":"acciones","razon":"nadie","sustancia":"un paquete no es una remesa: la intención de enviar una cosa no dispara la propuesta de dinero","tipo":"abstencion"},"familia":"acciones","id":"AC-29"},{"clase":"construccion","en":"I want to send Mom a message","es":"Quiero mandar un mensaje a mamá","esperada":{"cifras":[],"familia":"acciones","razon":"nadie","sustancia":"un mensaje a una persona registrada tampoco es dinero: el objeto nombrado manda","tipo":"abstencion"},"familia":"acciones","id":"AC-30"},{"clase":"construccion","en":"I want to receive 100 dollars from Mom","es":"Quiero recibir 100 dólares de mamá","esperada":{"cifras":[],"familia":"acciones","razon":"otra-familia","sustancia":"recibir no es enviar: la intención al revés no propone el envío","tipo":"abstencion"},"familia":"acciones","id":"AC-31"},{"clase":"construccion","en":"I sent 100 dollars to Mom yesterday","es":"Envié 100 dólares a mamá ayer","esperada":{"cifras":[],"familia":"acciones","razon":"nadie","sustancia":"el envío ya hecho es un hecho, no una intención: no se propone lo que ya pasó","tipo":"abstencion"},"familia":"acciones","id":"AC-32"},{"clase":"construccion","en":"I want to save 100 dollars","es":"Quiero ahorrar 100 dólares","esperada":{"cifras":[],"familia":"acciones","razon":"otra-familia","sustancia":"la intención de ahorrar no trae verbo de envío","tipo":"abstencion"},"familia":"acciones","id":"AC-33"},{"clase":"construccion","en":"My brother wants to send 100 dollars to Mom","es":"Mi hermano quiere enviar 100 dólares a mamá","esperada":{"cifras":[],"familia":"acciones","razon":"nadie","sustancia":"la intención de otra persona no dispara mis acciones","tipo":"abstencion"},"familia":"acciones","id":"AC-34"},{"clase":"construccion","en":"The rent has to be paid","es":"Hay que pagar la renta","esperada":{"cifras":[],"familia":"acciones","razon":"nadie","sustancia":"una obligación sin verbo de envío no es una propuesta de remesa","tipo":"abstencion"},"familia":"acciones","id":"AC-35"}]
+[
+ {
+  "clase": "construccion",
+  "en": "I want to send money to Mom",
+  "es": "Quiero enviarle dinero a mamá",
+  "esperada": {
+   "cifras": [
+    "Mamá"
+   ],
+   "familia": "acciones",
+   "puerta": "remesas.personas",
+   "sustancia": "la intención sin monto propone la acción con su puerta, sin inventar cifra",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "I'm sending 50 to Mom, 30 for the kids, 40 to sort things out and 10 for food",
+  "es": "Envío 50 a mamá, 30 para los niños, 40 para resolver y 10 para la comida",
+  "esperada": {
+   "cifras": [
+    "$130"
+   ],
+   "familia": "acciones",
+   "puerta": "remesas.personas",
+   "sustancia": "la cuenta de los montos traídos con su pieza por destino y la propuesta debajo",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "I want to send 200 dollars to Mom",
+  "es": "Quiero enviar 200 dólares a mamá",
+  "esperada": {
+   "cifras": [
+    "$200"
+   ],
+   "familia": "acciones",
+   "puerta": "remesas.personas",
+   "sustancia": "un monto traído con su persona registrada",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "I want to send 80 dollars to my aunt Rosa",
+  "es": "Quiero enviar 80 dólares a mi tía Rosa",
+  "esperada": {
+   "cifras": [
+    "$80"
+   ],
+   "familia": "acciones",
+   "puerta": "remesas.personas",
+   "sustancia": "la persona no registrada no recibe la remesa de otra: la propuesta es genérica y la puerta lo dirá",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "I'm sending 50 to Mom",
+  "es": "Mando 50 a mamá",
+  "esperada": {
+   "cifras": [
+    "$50"
+   ],
+   "familia": "acciones",
+   "sustancia": "el imperativo en primera persona al inicio es intención",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "I'm going to send 120 dollars to Carlos",
+  "es": "Voy a mandar 120 dólares a Carlos",
+  "esperada": {
+   "cifras": [
+    "$120",
+    "Carlos"
+   ],
+   "familia": "acciones",
+   "sustancia": "la intención futura con la segunda persona registrada",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "I need to send 75 dollars to Mom",
+  "es": "Necesito enviar 75 dólares a mamá",
+  "esperada": {
+   "cifras": [
+    "$75"
+   ],
+   "familia": "acciones",
+   "sustancia": "la necesidad también es intención de hacer",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "I'd like to send money to Carlos",
+  "es": "Quisiera enviarle dinero a Carlos",
+  "esperada": {
+   "cifras": [
+    "Carlos"
+   ],
+   "familia": "acciones",
+   "puerta": "remesas.personas",
+   "sustancia": "el deseo sin monto propone la acción y pide el monto",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "I want to send 1000 cordobas to Mom",
+  "es": "Quiero enviar 1000 córdobas a mamá",
+  "esperada": {
+   "cifras": [
+    "$27.30"
+   ],
+   "familia": "acciones",
+   "sustancia": "el monto traído en córdobas se lee en la moneda de la pantalla con la tasa del libro",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "I'm sending 60 to Mom and 40 to Carlos",
+  "es": "Envío 60 a mamá y 40 a Carlos",
+  "esperada": {
+   "cifras": [
+    "$100"
+   ],
+   "familia": "acciones",
+   "sustancia": "dos destinos traídos suman en una sola cuenta",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "I want to send 300 dollars to Mom",
+  "es": "Quiero mandar 300 dólares a mamá",
+  "esperada": {
+   "cifras": [
+    "$300"
+   ],
+   "familia": "acciones",
+   "puerta": "cambio.mesa",
+   "sustancia": "la propuesta lleva también la puerta de la Mesa de cambio",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "I need to send 45 to Mom",
+  "es": "Necesito enviar 45 a mamá",
+  "esperada": {
+   "cifras": [
+    "$45"
+   ],
+   "familia": "acciones",
+   "puerta": "captura.bandeja",
+   "sustancia": "la propuesta lleva también la puerta de la bandeja",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "I have to send 90 dollars to Mom",
+  "es": "Tengo que enviar 90 dólares a mamá",
+  "esperada": {
+   "cifras": [
+    "$90"
+   ],
+   "familia": "acciones",
+   "sustancia": "la obligación dicha en inglés también es intención",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "I want to make a remittance of 150 dollars to Mom",
+  "es": "Quiero hacer una remesa de 150 dólares a mamá",
+  "esperada": {
+   "cifras": [
+    "$150"
+   ],
+   "familia": "acciones",
+   "sustancia": "la remesa nombrada con intención y monto",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "I want to send 500 dollars",
+  "es": "Quiero enviar 500 dólares",
+  "esperada": {
+   "cifras": [
+    "$500"
+   ],
+   "familia": "acciones",
+   "puerta": "remesas.personas",
+   "sustancia": "sin persona nombrada la propuesta es genérica, sin asignar la remesa de nadie",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "I'm sending 25.50 to Mom and 10.25 for food",
+  "es": "Envío 25.50 a mamá y 10.25 para la comida",
+  "esperada": {
+   "cifras": [
+    "$35.75"
+   ],
+   "familia": "acciones",
+   "sustancia": "los centavos traídos se suman enteros",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "I'm going to send Mom 200 next week",
+  "es": "Voy a enviarle 200 a mamá la próxima semana",
+  "esperada": {
+   "cifras": [
+    "$200"
+   ],
+   "familia": "acciones",
+   "sustancia": "la intención con su semana nombrada sigue siendo propuesta de hoy",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "Send 30 dollars to Carlos",
+  "es": "Manda 30 dólares a Carlos",
+  "esperada": {
+   "cifras": [
+    "$30",
+    "Carlos"
+   ],
+   "familia": "acciones",
+   "sustancia": "el imperativo desnudo abre la propuesta",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "I want to send 65 to my mom",
+  "es": "Quiero mandarle 65 a mi mamá",
+  "esperada": {
+   "cifras": [
+    "$65"
+   ],
+   "familia": "acciones",
+   "sustancia": "el monto manda aunque el nombre llegue en su forma hablada",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "I want to send one hundred dollars to Mom",
+  "es": "Quiero enviar cien dólares a mamá",
+  "esperada": {
+   "cifras": [
+    "$100"
+   ],
+   "familia": "acciones",
+   "sustancia": "el monto dicho en palabras también es monto traído",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "I'm thinking of sending 40 dollars to Mom",
+  "es": "Pienso enviar 40 dólares a mamá",
+  "esperada": {
+   "cifras": [
+    "$40"
+   ],
+   "familia": "acciones",
+   "sustancia": "el plan dicho en inglés también es intención",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "I want to send money",
+  "es": "Quiero enviar dinero",
+  "esperada": {
+   "cifras": [],
+   "familia": "acciones",
+   "puerta": "remesas.personas",
+   "sustancia": "la intención pelada propone la acción y pide el monto, sin asignar persona",
+   "tipo": "responde"
+  },
+  "familia": "acciones",
+  "id": "AC-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I send in remittances per month?",
+  "es": "¿Cuánto envío en remesas al mes?",
+  "esperada": {
+   "cifras": [
+    "$170"
+   ],
+   "familia": "remesas",
+   "sustancia": "preguntar POR las remesas es el patrón de remesas, no una acción: el promedio se mide sobre los meses con envíos",
+   "tipo": "vecina"
+  },
+  "familia": "acciones",
+  "id": "AC-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is 100 dollars in cordobas?",
+  "es": "¿Cuánto es 100 dólares en córdobas?",
+  "esperada": {
+   "cifras": [
+    "3,662.43"
+   ],
+   "familia": "conversor",
+   "sustancia": "el cambio de moneda es del conversor, no una acción propuesta",
+   "tipo": "vecina"
+  },
+  "familia": "acciones",
+  "id": "AC-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I send $100 to Mom, how much would I have left?",
+  "es": "Si envío $100 a mamá, ¿cuánto me queda?",
+  "esperada": {
+   "cifras": [
+    "$530"
+   ],
+   "familia": "hipotetico",
+   "sustancia": "la condición camina sobre la queda del libro (630 menos 100): es hipotético, no propuesta",
+   "tipo": "vecina"
+  },
+  "familia": "acciones",
+  "id": "AC-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "I want to know how much 50 plus 50 is",
+  "es": "Quiero saber cuánto es 50 más 50",
+  "esperada": {
+   "cifras": [
+    "$100"
+   ],
+   "familia": "calculadora",
+   "sustancia": "el «quiero» sin verbo de envío no dispara acciones: es la suma traída",
+   "tipo": "vecina"
+  },
+  "familia": "acciones",
+  "id": "AC-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "What's the dollar at today?",
+  "es": "¿A cuánto está el dólar hoy?",
+  "esperada": {
+   "cifras": [
+    "36.62"
+   ],
+   "familia": "conversor",
+   "sustancia": "la tasa a secas la sirve el conversor con su propio sello: es la tasa del libro, no una acción ni la tasa de ahorro",
+   "tipo": "vecina"
+  },
+  "familia": "acciones",
+  "id": "AC-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "Send the report by email",
+  "es": "Envía el informe por correo",
+  "esperada": {
+   "cifras": [],
+   "familia": "acciones",
+   "razon": "nadie",
+   "sustancia": "enviar una cosa que no es dinero no propone remesas",
+   "tipo": "abstencion"
+  },
+  "familia": "acciones",
+  "id": "AC-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "I want to send a package to Nicaragua",
+  "es": "Quiero enviar un paquete a Nicaragua",
+  "esperada": {
+   "cifras": [],
+   "familia": "acciones",
+   "razon": "nadie",
+   "sustancia": "un paquete no es una remesa: la intención de enviar una cosa no dispara la propuesta de dinero",
+   "tipo": "abstencion"
+  },
+  "familia": "acciones",
+  "id": "AC-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "I want to send Mom a message",
+  "es": "Quiero mandar un mensaje a mamá",
+  "esperada": {
+   "cifras": [],
+   "familia": "acciones",
+   "razon": "nadie",
+   "sustancia": "un mensaje a una persona registrada tampoco es dinero: el objeto nombrado manda",
+   "tipo": "abstencion"
+  },
+  "familia": "acciones",
+  "id": "AC-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "I want to receive 100 dollars from Mom",
+  "es": "Quiero recibir 100 dólares de mamá",
+  "esperada": {
+   "cifras": [],
+   "familia": "acciones",
+   "razon": "otra-familia",
+   "sustancia": "recibir no es enviar: la intención al revés no propone el envío",
+   "tipo": "abstencion"
+  },
+  "familia": "acciones",
+  "id": "AC-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "I sent 100 dollars to Mom yesterday",
+  "es": "Envié 100 dólares a mamá ayer",
+  "esperada": {
+   "cifras": [],
+   "familia": "acciones",
+   "razon": "nadie",
+   "sustancia": "el envío ya hecho es un hecho, no una intención: no se propone lo que ya pasó",
+   "tipo": "abstencion"
+  },
+  "familia": "acciones",
+  "id": "AC-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "I want to save 100 dollars",
+  "es": "Quiero ahorrar 100 dólares",
+  "esperada": {
+   "cifras": [],
+   "familia": "acciones",
+   "razon": "otra-familia",
+   "sustancia": "la intención de ahorrar no trae verbo de envío",
+   "tipo": "abstencion"
+  },
+  "familia": "acciones",
+  "id": "AC-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "My brother wants to send 100 dollars to Mom",
+  "es": "Mi hermano quiere enviar 100 dólares a mamá",
+  "esperada": {
+   "cifras": [],
+   "familia": "acciones",
+   "razon": "nadie",
+   "sustancia": "la intención de otra persona no dispara mis acciones",
+   "tipo": "abstencion"
+  },
+  "familia": "acciones",
+  "id": "AC-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "The rent has to be paid",
+  "es": "Hay que pagar la renta",
+  "esperada": {
+   "cifras": [],
+   "familia": "acciones",
+   "razon": "nadie",
+   "sustancia": "una obligación sin verbo de envío no es una propuesta de remesa",
+   "tipo": "abstencion"
+  },
+  "familia": "acciones",
+  "id": "AC-35"
+ }
+]

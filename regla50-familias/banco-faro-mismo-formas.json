@@ -1,1 +1,40 @@
-[{"en":"how do I file a dispute with the bank?","es":"¿cómo hago la disputa con el banco?","esperada":{"familia":"faro-mismo","sustancia":"OLA 654: la disputa con el banco no es una tarea de Faro — el puntaje del mapa la disfrazaba de la pantalla de Importar por la palabra «banco». Un desvío es peor que el silencio.","tipo":"abstencion"},"familia":"faro-mismo","id":"FMF-01","razon":"nadie","tipo":"abstencion"},{"en":"How do I get a loan approved?","es":"¿Cómo hago para que me aprueben un préstamo?","esperada":{"familia":"faro-mismo","sustancia":"OLA 654: la aprobación de un préstamo la decide el banco, no Faro — la frase recibía la pantalla de los préstamos como si fuera su puerta.","tipo":"abstencion"},"familia":"faro-mismo","id":"FMF-02","razon":"nadie","tipo":"abstencion"},{"en":"Where do I see my rewards?","es":"¿Dónde veo mis recompensas?","esperada":{"familia":"faro-mismo","sustancia":"Control de FM-01: el dónde-se-ve de una función de la casa sigue recibiendo su pantalla.","tipo":"responde"},"familia":"faro-mismo","id":"FMF-03","tipo":"responde"}]
+[
+ {
+  "en": "how do I file a dispute with the bank?",
+  "es": "¿cómo hago la disputa con el banco?",
+  "esperada": {
+   "familia": "faro-mismo",
+   "sustancia": "OLA 654: la disputa con el banco no es una tarea de Faro — el puntaje del mapa la disfrazaba de la pantalla de Importar por la palabra «banco». Un desvío es peor que el silencio.",
+   "tipo": "abstencion"
+  },
+  "familia": "faro-mismo",
+  "id": "FMF-01",
+  "razon": "nadie",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "How do I get a loan approved?",
+  "es": "¿Cómo hago para que me aprueben un préstamo?",
+  "esperada": {
+   "familia": "faro-mismo",
+   "sustancia": "OLA 654: la aprobación de un préstamo la decide el banco, no Faro — la frase recibía la pantalla de los préstamos como si fuera su puerta.",
+   "tipo": "abstencion"
+  },
+  "familia": "faro-mismo",
+  "id": "FMF-02",
+  "razon": "nadie",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "Where do I see my rewards?",
+  "es": "¿Dónde veo mis recompensas?",
+  "esperada": {
+   "familia": "faro-mismo",
+   "sustancia": "Control de FM-01: el dónde-se-ve de una función de la casa sigue recibiendo su pantalla.",
+   "tipo": "responde"
+  },
+  "familia": "faro-mismo",
+  "id": "FMF-03",
+  "tipo": "responde"
+ }
+]

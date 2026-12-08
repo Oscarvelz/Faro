@@ -36,10 +36,10 @@
    "tipo": "responde",
    "familia": "proyeccion",
    "cifras": [
-    "$800.00",
-    "$300.00",
+    "$800",
+    "$300",
     "10",
-    "$50.00"
+    "$50"
    ],
    "sustancia": "OLA 692: la llegada con el aporte y su cadencia no es la caminata del saldo ni la meta — la costura del Camino cede con la palabra del guardado en su verbo («guardo»), y la meta no lee el monto del ritmo como su blanco: la proyección suma el stock de hoy más 10 aportes semanales."
   }
@@ -55,9 +55,9 @@
    "tipo": "responde",
    "familia": "proyeccion",
    "cifras": [
-    "$425.00",
+    "$425",
     "5",
-    "$300.00"
+    "$300"
    ],
    "sustancia": "OLA 692: el mes con su día es el horizonte en ese día, no el cierre del mes — caben 5 semanas completas al 1 de diciembre, no 10 al 31; y el día fechado no es un operando de la calculadora (25 + 1 no es la cuenta)."
   }
@@ -73,9 +73,9 @@
    "tipo": "responde",
    "familia": "proyeccion",
    "cifras": [
-    "$5,500.00",
+    "$5,500",
     "52",
-    "$300.00"
+    "$300"
    ],
    "sustancia": "OLA 692: la suma del guardado con su ritmo y su horizonte no es el resto de un gasto — la cola sin signo del hipotético cede a la entrada, y la proyección suma el stock más 52 aportes semanales."
   }

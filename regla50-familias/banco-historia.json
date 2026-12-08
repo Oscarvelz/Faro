@@ -1,1 +1,518 @@
-[{"clase":"construccion","en":"How much did I spend this month?","es":"¿Cuánto gasté este mes?","esperada":{"cifras":["$1,111.00"],"familia":"historia","sustancia":"el mes en curso suma $1,111.00 en 9 gastos (450+250+90+120+30+80+40+45+6)","tipo":"responde"},"familia":"historia","id":"HI-01"},{"clase":"construccion","en":"How much did I spend on food this month?","es":"¿Cuánto gasté en alimentos este mes?","esperada":{"cifras":["$471.00"],"familia":"historia","sustancia":"alimentos de octubre: 250+90+80+45+6 = $471.00 en 5 líneas","tipo":"responde"},"familia":"historia","id":"HI-02"},{"clase":"construccion","en":"How much did I spend yesterday?","es":"¿Cuánto gasté ayer?","esperada":{"cifras":["$45.00"],"familia":"historia","sustancia":"ayer (21 de octubre) solo trae el Súper de $45.00","tipo":"responde"},"familia":"historia","id":"HI-03"},{"clase":"construccion","en":"How much did I spend last Friday?","es":"¿Cuánto gasté el viernes pasado?","esperada":{"cifras":["$30.00"],"familia":"historia","sustancia":"el viernes pasado (16 de octubre) solo trae la Gasolina de $30.00","tipo":"responde"},"familia":"historia","id":"HI-04"},{"clase":"construccion","en":"How much did I spend last weekend?","es":"¿Cuánto gasté el fin de semana?","esperada":{"cifras":["$120.00"],"familia":"historia","sustancia":"el fin de semana vivido (17 y 18 de octubre): Mercado $80.00 + Gasolina $40.00 = $120.00","tipo":"responde"},"familia":"historia","id":"HI-05"},{"clase":"construccion","en":"How much did I spend this year?","es":"¿Cuánto gasté este año?","esperada":{"cifras":["$2,731.00"],"familia":"historia","sustancia":"el año suma $2,731.00 (650 de agosto + 970 de septiembre + 1,111 de octubre)","tipo":"responde"},"familia":"historia","id":"HI-06"},{"clase":"construccion","en":"How much have I spent on gas this year?","es":"¿Cuánto llevo en gasolina este año?","esperada":{"cifras":["$290.00"],"familia":"historia","sustancia":"gasolina del año: 100+120+30+40 = $290.00; en inglés «gas» es la gasolina por el puente con condición de vida (el sub «Gas» de la casa no lleva líneas)","tipo":"responde"},"familia":"historia","id":"HI-07"},{"clase":"construccion","en":"How much came in this month?","es":"¿Cuánto entró este mes?","esperada":{"cifras":["$1,500.00"],"familia":"historia","sustancia":"este mes entró el Salario: $1,500.00, un ingreso","tipo":"responde"},"familia":"historia","id":"HI-08"},{"clase":"construccion","en":"How much did I receive this month?","es":"¿Cuánto recibí este mes?","esperada":{"cifras":["$1,500.00"],"familia":"historia","sustancia":"el pretérito de recibir también es ingreso: el Salario de $1,500.00; la puerta y la familia oyen receive/get paid/earn como oían recibí/cobré","tipo":"responde"},"familia":"historia","id":"HI-09"},{"clase":"construccion","en":"How much did I spend this month without food?","es":"¿Cuánto gasté este mes sin contar alimentos?","esperada":{"cifras":["$640.00","$471.00"],"familia":"historia","sustancia":"sin alimentos: 1,111 − 471 = $640.00, y la resta se nombra con su cifra","tipo":"responde"},"familia":"historia","id":"HI-10"},{"clase":"construccion","en":"How much did I spend on food and transport this month?","es":"¿Cuánto gasté en alimentos y transporte este mes?","esperada":{"cifras":["$661.00","$471.00","$190.00"],"familia":"historia","sustancia":"la unión de dos ciudadanos suma como conjuntos y nombra cada parte: 471 + 190 = $661.00","tipo":"responde"},"familia":"historia","id":"HI-11"},{"clase":"construccion","en":"How much did I spend on purchases over $100 this month?","es":"¿Cuánto gasté en compras de más de $100 este mes?","esperada":{"cifras":["$820.00"],"familia":"historia","sustancia":"los gastos de más de $100 son 3 (450, 250, 120): $820.00; la vara es un umbral de la historia, no una afirmación de confirmación","tipo":"responde"},"familia":"historia","id":"HI-12"},{"clase":"construccion","en":"How much did I spend on pets this month?","es":"¿Cuánto gasté en mascotas este mes?","esperada":{"cifras":[],"familia":"historia","sustancia":"mascotas existe en la estructura pero no tiene ni una línea en el libro: el cero se nombra («no tienes movimientos en…»), no se disfraza de medición","tipo":"responde"},"familia":"historia","id":"HI-13"},{"clase":"construccion","en":"How much did I spend?","es":"¿Cuánto gasté?","esperada":{"cifras":["$1,111.00"],"familia":"historia","sustancia":"sin período ni filtro, la familia sirve el mes en curso y lo NOMBRA en el veredicto («En este mes gastaste…»): $1,111.00 — tensión con el silencio del registro escrita en el acta","tipo":"responde"},"familia":"historia","id":"HI-14"},{"clase":"construccion","en":"How much did I spend in 2019?","es":"¿Cuánto gasté en 2019?","esperada":{"cifras":[],"familia":"historia","sustancia":"2019 queda antes de que el libro empiece (agosto de 2026): el veredicto declara el alcance en vez de servir este mes o un cero disfrazado","tipo":"responde"},"familia":"historia","id":"HI-15"},{"clase":"construccion","en":"How much did I spend this month excluding food, except the market?","es":"¿Cuánto gasté este mes sin la comida, salvo el mercado?","esperada":{"cifras":{"en":["$640.00","$471.00"],"es":["$720.00","$391.00","$80.00"]},"familia":"historia","sustancia":"la excepción dentro de lo excluido re-incluye: 1,111 − 471 + 80 del Mercado = $720.00, con la resta nombrada en $391.00 (alimentos sin el mercado); en inglés la excepción no re-incluye (el concepto libre «Mercado» no tiene nombre en inglés en el libro) y manda la exclusión llana de $640.00 — la deuda queda en el acta","tipo":"responde"},"familia":"historia","id":"HI-16"},{"clase":"construccion","en":"How much did I spend on things under $50 this month?","es":"¿Cuánto gasté en cosas de menos de $50 este mes?","esperada":{"cifras":["$121.00"],"familia":"historia","sustancia":"los gastos de menos de $50 son 4 (30, 40, 45, 6): $121.00; el lado de abajo del umbral, gemelo del de arriba","tipo":"responde"},"familia":"historia","id":"HI-17"},{"clase":"construccion","en":"How much did I spend this month excluding food, except transport?","es":"¿Cuánto gasté este mes sin alimentos, salvo el transporte?","esperada":{"cifras":["$640.00","$471.00"],"familia":"historia","sustancia":"la excepción fuera de lo excluido es vacua y no se anuncia: el transporte nunca salió del total ($640.00 = 1,111 − 471); la excepción se lee como excepción en los dos idiomas, no como una segunda exclusión","tipo":"responde"},"familia":"historia","id":"HI-18"},{"clase":"construccion","en":"How much did I spend on food the month before last?","es":"¿Cuánto gasté en comida el mes antepasado?","esperada":{"cifras":["$200.00"],"familia":"historia","sustancia":"el mes antepasado es agosto: su comida es el Súper de $200.00; antes la forma caía al mes en curso","tipo":"responde"},"familia":"historia","id":"HI-19"},{"clase":"construccion","en":"When was the last time I paid rent?","es":"¿Cuándo fue la última vez que pagué la renta?","esperada":{"cifras":["$450.00"],"familia":"recencia","sustancia":"la última renta es la línea del 1 de octubre: $450.00 — es recencia, no suma","tipo":"vecina"},"familia":"historia","id":"HI-20"},{"clase":"construccion","en":"How many times did I buy gas this month?","es":"¿Cuántas veces compré gasolina este mes?","esperada":{"cifras":["$190.00"],"familia":"frecuencia","sustancia":"compré gasolina 3 veces este mes por $190.00 — la cuenta es de frecuencia; en inglés «gas» resuelve por el mismo puente con vida","tipo":"vecina"},"familia":"historia","id":"HI-21"},{"clase":"construccion","en":"How much have I sent to Mom this year?","es":"¿Cuánto he enviado a mamá este año?","esperada":{"cifras":["$170.00"],"familia":"remesas","sustancia":"a mamá se le ha mandado $170.00 este año (el envío del 10 de septiembre) — la persona manda sobre la suma","tipo":"vecina"},"familia":"historia","id":"HI-22"},{"clase":"construccion","en":"What was my biggest expense this month?","es":"¿Cuál fue mi gasto más grande de este mes?","esperada":{"cifras":["$450.00"],"familia":"extremos","sustancia":"el gasto más grande del mes es la Renta: $450.00 — el extremo es de extremos","tipo":"vecina"},"familia":"historia","id":"HI-23"},{"clase":"construccion","en":"How much does a coffee cost out there?","es":"¿Cuánto cuesta un café en la calle?","esperada":{"cifras":[],"familia":"falta","sustancia":"el precio de la calle no está en el libro: falta lo declara en vez de sumar el café anotado","tipo":"vecina"},"familia":"historia","id":"HI-24"},{"clase":"construccion","en":"How much will I spend next month?","es":"¿Cuánto voy a gastar el mes que viene?","esperada":{"cifras":["$1,565.50","$1,111.00"],"familia":"sintesis","sustancia":"el ritmo medido de este mes ($1,111.00 en 22 días) extendido al mes que viene da unos $1,565.50 — la proyección del ritmo es de sintesis, no una suma","tipo":"vecina"},"familia":"historia","id":"HI-25"},{"clase":"construccion","en":"Did I spend more on food this month than last month?","es":"¿Gasté más en alimentos este mes que el pasado?","esperada":{"cifras":["$471.00","$250.00","$221.00"],"familia":"comparar","sustancia":"un filtro contra su propio pasado: alimentos $471.00 contra $250.00, $221.00 más este mes — comparar; la forma con «o» y la de «¿cuánto más…?» llegan a la misma rama","tipo":"vecina"},"familia":"historia","id":"HI-26"},{"clase":"construccion","en":"How much did I win in the lottery this month?","es":"¿Cuánto gané en la lotería este mes?","esperada":{"cifras":[],"familia":"frontera","sustancia":"un premio que todavía no cayó no es una cifra del libro: frontera lo declara en vez de sumar el ingreso del mes","tipo":"vecina"},"familia":"historia","id":"HI-27"},{"clase":"construccion","en":"How much did my brother spend this month?","es":"¿Cuánto gastó mi hermano este mes?","esperada":{"familia":"historia","razon":"nadie","sustancia":"el gasto de otra persona no vive en este libro: la suma es del dueño y la familia calla en vez de servir mi mes (el inglés ya callaba)","tipo":"abstencion"},"familia":"historia","id":"HI-28"},{"clase":"construccion","en":"How much will I spend next month on food?","es":"¿Cuánto gastaré el próximo mes en comida?","esperada":{"familia":"historia","razon":"nadie","sustancia":"el futuro del gasto con filtro no es una suma del libro: nadie lo camina y la familia calla en vez de servir la comida de este mes","tipo":"abstencion"},"familia":"historia","id":"HI-29"},{"clase":"construccion","en":"How much did the company spend this month?","es":"¿Cuánto gastó la empresa este mes?","esperada":{"familia":"historia","razon":"nadie","sustancia":"la empresa es otra persona: su gasto no está en este libro y la suma calla","tipo":"abstencion"},"familia":"historia","id":"HI-30"},{"clase":"construccion","en":"How much should I spend on food?","es":"¿Cuánto debería gastar en comida?","esperada":{"familia":"historia","razon":"nadie","sustancia":"«debería» pide una norma, no una suma: la familia calla en vez de servir el gasto ya hecho como si fuera la norma","tipo":"abstencion"},"familia":"historia","id":"HI-31"},{"clase":"construccion","en":"How much did I spend on food when I lived in Managua?","es":"¿Cuánto gasté en comida cuando vivía en Managua?","esperada":{"familia":"historia","razon":"nadie","sustancia":"«cuando vivía en…» nombra un tiempo que el libro no puede fechar: la cláusula no se cae en silencio sirviendo este mes","tipo":"abstencion"},"familia":"historia","id":"HI-32"},{"clase":"construccion","en":"How much will come in next month?","es":"¿Cuánto va a entrar el próximo mes?","esperada":{"familia":"historia","razon":"nadie","sustancia":"lo que entrará el próximo mes no está anotado ni se puede sumar: el futuro del ingreso calla","tipo":"abstencion"},"familia":"historia","id":"HI-33"},{"clase":"construccion","en":"How much will the car cost me next year?","es":"¿Cuánto me costará el carro el próximo año?","esperada":{"familia":"historia","razon":"nadie","sustancia":"el precio futuro del carro no es una cifra del libro: nadie lo suma ni lo declara precio de hoy","tipo":"abstencion"},"familia":"historia","id":"HI-34"},{"clase":"construccion","en":"How much should I have spent on food?","es":"¿Cuánto debería haber gastado en comida?","esperada":{"familia":"historia","razon":"nadie","sustancia":"el deber en pasado («debería haber gastado») tampoco es una suma: calla como su presente","tipo":"abstencion"},"familia":"historia","id":"HI-35"}]
+[
+ {
+  "clase": "construccion",
+  "en": "How much did I spend this month?",
+  "es": "¿Cuánto gasté este mes?",
+  "esperada": {
+   "cifras": [
+    "$1,111"
+   ],
+   "familia": "historia",
+   "sustancia": "el mes en curso suma $1,111.00 en 9 gastos (450+250+90+120+30+80+40+45+6)",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HI-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on food this month?",
+  "es": "¿Cuánto gasté en alimentos este mes?",
+  "esperada": {
+   "cifras": [
+    "$471"
+   ],
+   "familia": "historia",
+   "sustancia": "alimentos de octubre: 250+90+80+45+6 = $471.00 en 5 líneas",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HI-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend yesterday?",
+  "es": "¿Cuánto gasté ayer?",
+  "esperada": {
+   "cifras": [
+    "$45"
+   ],
+   "familia": "historia",
+   "sustancia": "ayer (21 de octubre) solo trae el Súper de $45.00",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HI-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend last Friday?",
+  "es": "¿Cuánto gasté el viernes pasado?",
+  "esperada": {
+   "cifras": [
+    "$30"
+   ],
+   "familia": "historia",
+   "sustancia": "el viernes pasado (16 de octubre) solo trae la Gasolina de $30.00",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HI-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend last weekend?",
+  "es": "¿Cuánto gasté el fin de semana?",
+  "esperada": {
+   "cifras": [
+    "$120"
+   ],
+   "familia": "historia",
+   "sustancia": "el fin de semana vivido (17 y 18 de octubre): Mercado $80.00 + Gasolina $40.00 = $120.00",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HI-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend this year?",
+  "es": "¿Cuánto gasté este año?",
+  "esperada": {
+   "cifras": [
+    "$2,731"
+   ],
+   "familia": "historia",
+   "sustancia": "el año suma $2,731.00 (650 de agosto + 970 de septiembre + 1,111 de octubre)",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HI-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much have I spent on gas this year?",
+  "es": "¿Cuánto llevo en gasolina este año?",
+  "esperada": {
+   "cifras": [
+    "$290"
+   ],
+   "familia": "historia",
+   "sustancia": "gasolina del año: 100+120+30+40 = $290.00; en inglés «gas» es la gasolina por el puente con condición de vida (el sub «Gas» de la casa no lleva líneas)",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HI-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much came in this month?",
+  "es": "¿Cuánto entró este mes?",
+  "esperada": {
+   "cifras": [
+    "$1,500"
+   ],
+   "familia": "historia",
+   "sustancia": "este mes entró el Salario: $1,500.00, un ingreso",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HI-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I receive this month?",
+  "es": "¿Cuánto recibí este mes?",
+  "esperada": {
+   "cifras": [
+    "$1,500"
+   ],
+   "familia": "historia",
+   "sustancia": "el pretérito de recibir también es ingreso: el Salario de $1,500.00; la puerta y la familia oyen receive/get paid/earn como oían recibí/cobré",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HI-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend this month without food?",
+  "es": "¿Cuánto gasté este mes sin contar alimentos?",
+  "esperada": {
+   "cifras": [
+    "$640",
+    "$471"
+   ],
+   "familia": "historia",
+   "sustancia": "sin alimentos: 1,111 − 471 = $640.00, y la resta se nombra con su cifra",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HI-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on food and transport this month?",
+  "es": "¿Cuánto gasté en alimentos y transporte este mes?",
+  "esperada": {
+   "cifras": [
+    "$661",
+    "$471",
+    "$190"
+   ],
+   "familia": "historia",
+   "sustancia": "la unión de dos ciudadanos suma como conjuntos y nombra cada parte: 471 + 190 = $661.00",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HI-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on purchases over $100 this month?",
+  "es": "¿Cuánto gasté en compras de más de $100 este mes?",
+  "esperada": {
+   "cifras": [
+    "$820"
+   ],
+   "familia": "historia",
+   "sustancia": "los gastos de más de $100 son 3 (450, 250, 120): $820.00; la vara es un umbral de la historia, no una afirmación de confirmación",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HI-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on pets this month?",
+  "es": "¿Cuánto gasté en mascotas este mes?",
+  "esperada": {
+   "cifras": [],
+   "familia": "historia",
+   "sustancia": "mascotas existe en la estructura pero no tiene ni una línea en el libro: el cero se nombra («no tienes movimientos en…»), no se disfraza de medición",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HI-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend?",
+  "es": "¿Cuánto gasté?",
+  "esperada": {
+   "cifras": [
+    "$1,111"
+   ],
+   "familia": "historia",
+   "sustancia": "sin período ni filtro, la familia sirve el mes en curso y lo NOMBRA en el veredicto («En este mes gastaste…»): $1,111.00 — tensión con el silencio del registro escrita en el acta",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HI-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend in 2019?",
+  "es": "¿Cuánto gasté en 2019?",
+  "esperada": {
+   "cifras": [],
+   "familia": "historia",
+   "sustancia": "2019 queda antes de que el libro empiece (agosto de 2026): el veredicto declara el alcance en vez de servir este mes o un cero disfrazado",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HI-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend this month excluding food, except the market?",
+  "es": "¿Cuánto gasté este mes sin la comida, salvo el mercado?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "$640",
+     "$471"
+    ],
+    "es": [
+     "$720",
+     "$391",
+     "$80"
+    ]
+   },
+   "familia": "historia",
+   "sustancia": "la excepción dentro de lo excluido re-incluye: 1,111 − 471 + 80 del Mercado = $720.00, con la resta nombrada en $391.00 (alimentos sin el mercado); en inglés la excepción no re-incluye (el concepto libre «Mercado» no tiene nombre en inglés en el libro) y manda la exclusión llana de $640.00 — la deuda queda en el acta",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HI-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on things under $50 this month?",
+  "es": "¿Cuánto gasté en cosas de menos de $50 este mes?",
+  "esperada": {
+   "cifras": [
+    "$121"
+   ],
+   "familia": "historia",
+   "sustancia": "los gastos de menos de $50 son 4 (30, 40, 45, 6): $121.00; el lado de abajo del umbral, gemelo del de arriba",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HI-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend this month excluding food, except transport?",
+  "es": "¿Cuánto gasté este mes sin alimentos, salvo el transporte?",
+  "esperada": {
+   "cifras": [
+    "$640",
+    "$471"
+   ],
+   "familia": "historia",
+   "sustancia": "la excepción fuera de lo excluido es vacua y no se anuncia: el transporte nunca salió del total ($640.00 = 1,111 − 471); la excepción se lee como excepción en los dos idiomas, no como una segunda exclusión",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HI-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on food the month before last?",
+  "es": "¿Cuánto gasté en comida el mes antepasado?",
+  "esperada": {
+   "cifras": [
+    "$200"
+   ],
+   "familia": "historia",
+   "sustancia": "el mes antepasado es agosto: su comida es el Súper de $200.00; antes la forma caía al mes en curso",
+   "tipo": "responde"
+  },
+  "familia": "historia",
+  "id": "HI-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "When was the last time I paid rent?",
+  "es": "¿Cuándo fue la última vez que pagué la renta?",
+  "esperada": {
+   "cifras": [
+    "$450"
+   ],
+   "familia": "recencia",
+   "sustancia": "la última renta es la línea del 1 de octubre: $450.00 — es recencia, no suma",
+   "tipo": "vecina"
+  },
+  "familia": "historia",
+  "id": "HI-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times did I buy gas this month?",
+  "es": "¿Cuántas veces compré gasolina este mes?",
+  "esperada": {
+   "cifras": [
+    "$190"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "compré gasolina 3 veces este mes por $190.00 — la cuenta es de frecuencia; en inglés «gas» resuelve por el mismo puente con vida",
+   "tipo": "vecina"
+  },
+  "familia": "historia",
+  "id": "HI-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much have I sent to Mom this year?",
+  "es": "¿Cuánto he enviado a mamá este año?",
+  "esperada": {
+   "cifras": [
+    "$170"
+   ],
+   "familia": "remesas",
+   "sustancia": "a mamá se le ha mandado $170.00 este año (el envío del 10 de septiembre) — la persona manda sobre la suma",
+   "tipo": "vecina"
+  },
+  "familia": "historia",
+  "id": "HI-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was my biggest expense this month?",
+  "es": "¿Cuál fue mi gasto más grande de este mes?",
+  "esperada": {
+   "cifras": [
+    "$450"
+   ],
+   "familia": "extremos",
+   "sustancia": "el gasto más grande del mes es la Renta: $450.00 — el extremo es de extremos",
+   "tipo": "vecina"
+  },
+  "familia": "historia",
+  "id": "HI-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does a coffee cost out there?",
+  "es": "¿Cuánto cuesta un café en la calle?",
+  "esperada": {
+   "cifras": [],
+   "familia": "falta",
+   "sustancia": "el precio de la calle no está en el libro: falta lo declara en vez de sumar el café anotado",
+   "tipo": "vecina"
+  },
+  "familia": "historia",
+  "id": "HI-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will I spend next month?",
+  "es": "¿Cuánto voy a gastar el mes que viene?",
+  "esperada": {
+   "cifras": [
+    "$1,565.50",
+    "$1,111"
+   ],
+   "familia": "sintesis",
+   "sustancia": "el ritmo medido de este mes ($1,111.00 en 22 días) extendido al mes que viene da unos $1,565.50 — la proyección del ritmo es de sintesis, no una suma",
+   "tipo": "vecina"
+  },
+  "familia": "historia",
+  "id": "HI-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I spend more on food this month than last month?",
+  "es": "¿Gasté más en alimentos este mes que el pasado?",
+  "esperada": {
+   "cifras": [
+    "$471",
+    "$250",
+    "$221"
+   ],
+   "familia": "comparar",
+   "sustancia": "un filtro contra su propio pasado: alimentos $471.00 contra $250.00, $221.00 más este mes — comparar; la forma con «o» y la de «¿cuánto más…?» llegan a la misma rama",
+   "tipo": "vecina"
+  },
+  "familia": "historia",
+  "id": "HI-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I win in the lottery this month?",
+  "es": "¿Cuánto gané en la lotería este mes?",
+  "esperada": {
+   "cifras": [],
+   "familia": "frontera",
+   "sustancia": "un premio que todavía no cayó no es una cifra del libro: frontera lo declara en vez de sumar el ingreso del mes",
+   "tipo": "vecina"
+  },
+  "familia": "historia",
+  "id": "HI-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did my brother spend this month?",
+  "es": "¿Cuánto gastó mi hermano este mes?",
+  "esperada": {
+   "familia": "historia",
+   "razon": "nadie",
+   "sustancia": "el gasto de otra persona no vive en este libro: la suma es del dueño y la familia calla en vez de servir mi mes (el inglés ya callaba)",
+   "tipo": "abstencion"
+  },
+  "familia": "historia",
+  "id": "HI-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will I spend next month on food?",
+  "es": "¿Cuánto gastaré el próximo mes en comida?",
+  "esperada": {
+   "familia": "historia",
+   "razon": "nadie",
+   "sustancia": "el futuro del gasto con filtro no es una suma del libro: nadie lo camina y la familia calla en vez de servir la comida de este mes",
+   "tipo": "abstencion"
+  },
+  "familia": "historia",
+  "id": "HI-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did the company spend this month?",
+  "es": "¿Cuánto gastó la empresa este mes?",
+  "esperada": {
+   "familia": "historia",
+   "razon": "nadie",
+   "sustancia": "la empresa es otra persona: su gasto no está en este libro y la suma calla",
+   "tipo": "abstencion"
+  },
+  "familia": "historia",
+  "id": "HI-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should I spend on food?",
+  "es": "¿Cuánto debería gastar en comida?",
+  "esperada": {
+   "familia": "historia",
+   "razon": "nadie",
+   "sustancia": "«debería» pide una norma, no una suma: la familia calla en vez de servir el gasto ya hecho como si fuera la norma",
+   "tipo": "abstencion"
+  },
+  "familia": "historia",
+  "id": "HI-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on food when I lived in Managua?",
+  "es": "¿Cuánto gasté en comida cuando vivía en Managua?",
+  "esperada": {
+   "familia": "historia",
+   "razon": "nadie",
+   "sustancia": "«cuando vivía en…» nombra un tiempo que el libro no puede fechar: la cláusula no se cae en silencio sirviendo este mes",
+   "tipo": "abstencion"
+  },
+  "familia": "historia",
+  "id": "HI-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will come in next month?",
+  "es": "¿Cuánto va a entrar el próximo mes?",
+  "esperada": {
+   "familia": "historia",
+   "razon": "nadie",
+   "sustancia": "lo que entrará el próximo mes no está anotado ni se puede sumar: el futuro del ingreso calla",
+   "tipo": "abstencion"
+  },
+  "familia": "historia",
+  "id": "HI-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will the car cost me next year?",
+  "es": "¿Cuánto me costará el carro el próximo año?",
+  "esperada": {
+   "familia": "historia",
+   "razon": "nadie",
+   "sustancia": "el precio futuro del carro no es una cifra del libro: nadie lo suma ni lo declara precio de hoy",
+   "tipo": "abstencion"
+  },
+  "familia": "historia",
+  "id": "HI-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should I have spent on food?",
+  "es": "¿Cuánto debería haber gastado en comida?",
+  "esperada": {
+   "familia": "historia",
+   "razon": "nadie",
+   "sustancia": "el deber en pasado («debería haber gastado») tampoco es una suma: calla como su presente",
+   "tipo": "abstencion"
+  },
+  "familia": "historia",
+  "id": "HI-35"
+ }
+]

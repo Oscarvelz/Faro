@@ -1,1 +1,587 @@
-[{"clase":"construccion","en":"What is the $49.99 charge for?","es":"¿De qué es el cargo de $49.99?","esperada":{"cifras":["Internet","$50.00"],"familia":"cargo","sustancia":"La canónica de la casa: la forma «¿de qué es…?» identifica por el monto anotado — Internet, $50.00 del 28 de septiembre.","tipo":"responde"},"familia":"cargo","id":"CG-01"},{"clase":"construccion","en":"What was the Amazon charge?","es":"¿Cuál fue el cargo de Amazon?","esperada":{"cifras":["Auriculares","$75.00","Amazon"],"familia":"cargo","sustancia":"La puerta del COMERCIO: el cargo de Amazon son los Auriculares de $75.00 del 14 de octubre, con la tienda nombrada en el veredicto.","tipo":"responde"},"familia":"cargo","id":"CG-02"},{"clase":"construccion","en":"I don't recognize a $12.34 charge","es":"Tengo un cargo de $12.34 que no reconozco","esperada":{"cifras":{"en":["can't find"],"es":["No encuentro"]},"familia":"cargo","sustancia":"El no reconocimiento sin línea que case: la familia declara que no encuentra y pide el dato exacto — si el cargo no está anotado, el libro no lo puede identificar.","tipo":"responde"},"familia":"cargo","id":"CG-03"},{"clase":"construccion","en":"Was I charged twice for Internet?","es":"¿Me cobraron dos veces el Internet?","esperada":{"cifras":{"en":["once a month"],"es":["una por mes"]},"familia":"cargo","sustancia":"EL DOS-VECES HONESTO (la cura de esta pasada): Internet aparece 2 veces, una por mes (28 ago y 28 sep) — su ritmo, no un doble cobro. La rama vieja decía «aparece una sola vez», que era falso, y el inglés caía en la foto del mes de frecuencia.","tipo":"responde"},"familia":"cargo","id":"CG-04"},{"clase":"construccion","en":"Was I charged twice for Streaming?","es":"¿Me cobraron dos veces el Streaming?","esperada":{"cifras":{"en":["Yes","2 times"],"es":["Sí","2 veces"]},"familia":"cargo","sustancia":"EL DOS-VECES VERDADERO: el mismo cargo dos veces EN EL MISMO MES (5 y 19 de octubre) — el duplicado que la pregunta teme, dicho con sus dos fechas.","tipo":"responde"},"familia":"cargo","id":"CG-05"},{"clase":"construccion","en":"Where did this $250 charge come from?","es":"¿De dónde salió este cargo de $250?","esperada":{"cifras":["Súper","Banco Azul"],"familia":"cargo","sustancia":"El ORIGEN con fuente anotada: la línea del Súper trae su cuenta (Banco Azul) y la respuesta la nombra. (El inglés caía en la declaración genérica de cuenta-origen, que en este libro era falsa.)","tipo":"responde"},"familia":"cargo","id":"CG-06"},{"clase":"construccion","en":"I don't recognize an $80 charge","es":"Tengo un cargo de $80 que no reconozco","esperada":{"cifras":{"en":["2 different charges"],"es":["2 cargos distintos"]},"familia":"cargo","sustancia":"El no reconocimiento con dos cargos del mismo monto: se listan y no se elige — y la nota de la familia declara el límite (la disputa va con el banco).","tipo":"responde"},"familia":"cargo","id":"CG-07"},{"clase":"construccion","en":"What card did I pay the Súper charge with?","es":"¿Con qué tarjeta pagué el cargo del Súper?","esperada":{"cifras":["Banco Azul"],"familia":"cargo","sustancia":"La FUENTE preguntada con el «pagué» dentro: ya-pagué la robaba con su «sí, está pagado» — la pregunta no es si se pagó, es de dónde salió.","tipo":"responde"},"familia":"cargo","id":"CG-08"},{"clase":"construccion","en":"Which account did the Rent charge come from?","es":"¿De qué cuenta salió el cargo de la Renta?","esperada":{"cifras":{"en":["keeps nothing"],"es":["no guarda nada"]},"familia":"cargo","sustancia":"EL SILENCIO ASENTADO DEL REGISTRO: la fuente solo se nombra si la línea la trae — la Renta no la trae, y la familia lo declara en vez de inventarla.","tipo":"responde"},"familia":"cargo","id":"CG-09"},{"clase":"construccion","en":"Which charge is the $80 one?","es":"¿Cuál es el cargo de $80?","esperada":{"cifras":{"en":["2 different charges"],"es":["2 cargos distintos"]},"familia":"cargo","sustancia":"La identificación por monto con dos series: la lista sin elegir, como manda la contradicción de la familia hermana.","tipo":"responde"},"familia":"cargo","id":"CG-10"},{"clase":"construccion","en":"Was I charged twice for Rent?","es":"¿Me cobraron dos veces la Renta?","esperada":{"cifras":{"en":["only once"],"es":["una sola vez"]},"familia":"cargo","sustancia":"El dos-veces de un cargo único: aparece una sola vez y el veredicto lo dice — aquí sí es verdad.","tipo":"responde"},"familia":"cargo","id":"CG-11"},{"clase":"construccion","en":"I don't recognize a $999 charge","es":"Tengo un cargo de $999 que no reconozco","esperada":{"cifras":{"en":["can't find"],"es":["No encuentro"]},"familia":"cargo","sustancia":"El monto que no existe en el libro: la declaración de no encontrado, sin señalar nada parecido.","tipo":"responde"},"familia":"cargo","id":"CG-12"},{"clase":"construccion","en":"Which charge is the one from Amazon?","es":"¿Qué cargo es el de Amazon?","esperada":{"cifras":["Auriculares","Amazon"],"familia":"cargo","sustancia":"La canónica inglesa del registro para el comercio: el cargo de Amazon, identificado.","tipo":"responde"},"familia":"cargo","id":"CG-13"},{"clase":"construccion","en":"Where is the $75 charge from?","es":"¿De dónde es el cargo de $75?","esperada":{"cifras":{"en":["keeps nothing"],"es":["no guarda nada"]},"familia":"cargo","sustancia":"El origen sin fuente anotada: el veredicto identifica los Auriculares (en Amazon) y declara que la cuenta de origen no está guardada. El inglés callaba: su forma de origen no estaba en la puerta.","tipo":"responde"},"familia":"cargo","id":"CG-14"},{"clase":"construccion","en":"Was I charged twice?","es":"¿Me cobraron dos veces?","esperada":{"cifras":{"en":["Yes","Streaming"],"es":["Sí","Streaming"]},"familia":"cargo","sustancia":"El dos-veces pelado, sin nombre: la familia busca en todo el libro y encuentra el duplicado del mes (Streaming).","tipo":"responde"},"familia":"cargo","id":"CG-15"},{"clase":"construccion","en":"What is the $80 charge for?","es":"¿De qué es el cargo de $80?","esperada":{"cifras":{"en":["2 different charges"],"es":["2 cargos distintos"]},"familia":"cargo","sustancia":"La forma «¿de qué es…?» con el monto compartido: la lista de los dos cargos.","tipo":"responde"},"familia":"cargo","id":"CG-16"},{"clase":"construccion","en":"I have a charge I don't recognize","es":"Tengo un cargo que no reconozco","esperada":{"cifras":{"en":["can't find"],"es":["No encuentro"]},"familia":"cargo","sustancia":"El no reconocimiento pelado, sin monto ni nombre: la misma declaración — el libro no identifica lo que no puede buscar.","tipo":"responde"},"familia":"cargo","id":"CG-18"},{"clase":"construccion","en":"What is this $80 charge?","es":"¿Qué es este cargo de $80?","esperada":{"cifras":{"en":["2 candidates"],"es":["2 candidatas"]},"familia":"identidad","sustancia":"La frontera del registro: el «¿qué es este cargo?» ES de identidad aunque el tema sea un cargo — cargo entra por el comercio, el no reconocimiento, el dos veces, el origen y la fuente.","tipo":"vecina"},"familia":"cargo","id":"CV-01"},{"clase":"construccion","en":"What is an $80 charge?","es":"¿Qué es un cargo de $80?","esperada":{"cifras":{"en":["2 candidates"],"es":["2 candidatas"]},"familia":"identidad","sustancia":"El artículo indefinido con monto también es de identidad (la cadena de cesiones de su pasada).","tipo":"vecina"},"familia":"cargo","id":"CV-02"},{"clase":"construccion","en":"How many times was I charged for Internet?","es":"¿Cuántas veces me cobraron el Internet?","esperada":{"cifras":{"en":["0 times"],"es":["0 veces"]},"familia":"frecuencia","sustancia":"El CONTEO de veces es de frecuencia (su foto del mes: 0 en octubre) — la cesión de esta pasada solo cubre la pregunta por el doble cobro, no la que trae su palabra de conteo.","tipo":"vecina"},"familia":"cargo","id":"CV-03"},{"clase":"construccion","en":"Did I pay the Súper charge?","es":"¿Ya pagué el cargo del Súper?","esperada":{"cifras":{"en":["is paid"],"es":["está pagado"]},"familia":"ya-pague","sustancia":"El cargo como objeto del «¿ya pagué?» es de ya-pagué: su cesión de esta pasada solo cubre la pregunta por la fuente, no el estado del pago.","tipo":"vecina"},"familia":"cargo","id":"CV-04"},{"clase":"construccion","en":"Which account covers the Rent?","es":"¿Con qué cuenta cubro la Renta?","esperada":{"cifras":[],"familia":"cuenta-origen","sustancia":"El dinero en movimiento que CUBRE un pago es de cuenta-origen (su fallo de frontera): pide el monto para juzgar la cuenta, y la fuente PASADA de un cargo suelto es lo que queda de este lado.","tipo":"vecina"},"familia":"cargo","id":"CV-05"},{"clase":"construccion","en":"Was I charged for the electric bill?","es":"¿Me cobraron un cargo de la luz?","esperada":{"razon":"falta-dato","sustancia":"La existencia de un cobro sin línea ni ciudadano que case (la luz no está en este libro): ninguna puerta del cargo la toma y el silencio es honesto.","tipo":"abstencion"},"familia":"cargo","id":"CA-01"},{"clase":"construccion","en":"Where is the Amazon charge?","es":"¿Dónde está el cargo de Amazon?","esperada":{"razon":"otra-familia","sustancia":"El «¿dónde está…?» de un cargo no es el origen de cargo (que pregunta de qué cuenta salió): es forma de lugar, y en este libro calla.","tipo":"abstencion"},"familia":"cargo","id":"CA-02"},{"clase":"construccion","en":"Was I charged for Internet this month?","es":"¿Me cobraron el Internet este mes?","esperada":{"razon":"otra-familia","sustancia":"La existencia del cobro en un mes («¿me cobraron X este mes?») no es ninguna de las cinco puertas de cargo — queda nombrada como frontera de la familia.","tipo":"abstencion"},"familia":"cargo","id":"CA-03"},{"clase":"construccion","en":"Who charged me the $80?","es":"¿Quién me cobró el cargo de $80?","esperada":{"razon":"nadie","sustancia":"El quién del cobro no lo guarda el libro: la línea trae el concepto y la tienda, no un agente que se pueda nombrar.","tipo":"abstencion"},"familia":"cargo","id":"CA-04"},{"clase":"construccion","en":"Why was I charged for Streaming?","es":"¿Por qué me cobraron el Streaming?","esperada":{"razon":"otra-familia","sustancia":"El porqué del cobro es territorio de la familia del porqué, que en esta forma no lo toma: el libro guarda el cargo, no su motivo.","tipo":"abstencion"},"familia":"cargo","id":"CA-05"},{"clase":"construccion","en":"How do I dispute the $80 charge?","es":"¿Cómo reclamo el cargo de $80?","esperada":{"razon":"nadie","sustancia":"El trámite de reclamo va con el banco (la nota de la familia lo declara cuando identifica): como pregunta suelta al libro, calla.","tipo":"abstencion"},"familia":"cargo","id":"CA-06"},{"clase":"construccion","en":"Cancel the Streaming charge","es":"Cancela el cargo del Streaming","esperada":{"razon":"nadie","sustancia":"Una ORDEN sobre un cargo no es una pregunta del libro: el Asesor no cancela suscripciones.","tipo":"abstencion"},"familia":"cargo","id":"CA-07"},{"clase":"construccion","en":"Is the Streaming charge monthly?","es":"¿El cargo del Streaming es mensual?","esperada":{"razon":"otra-familia","sustancia":"El ritmo del cargo como pregunta suelta («¿es mensual?») no es ninguna de las cinco puertas — la cadencia vive en la identidad de la serie y en la agenda, no en esta forma.","tipo":"abstencion"},"familia":"cargo","id":"CA-08"},{"clase":"construccion","en":"What is the Streaming charge for?","es":"¿De qué es el cargo del Streaming?","esperada":{"cifras":["Streaming","$15.00"],"familia":"cargo","sustancia":"La identificación por nombre con el aviso del gemelo: el veredicto nombra el cargo y dice que ese mismo mes hay otro igual de la misma serie.","tipo":"responde"},"familia":"cargo","id":"CG-19"},{"clase":"construccion","en":"Was I charged twice for the $15 charge?","es":"¿Me cobraron dos veces el cargo de $15?","esperada":{"cifras":{"en":["Yes"],"es":["Sí"]},"familia":"cargo","sustancia":"El dos-veces por MONTO, sin nombre: la llave del monto encuentra las dos líneas del Streaming.","tipo":"responde"},"familia":"cargo","id":"CG-20"},{"clase":"construccion","en":"What is my most expensive charge?","es":"¿Cuál es mi cargo más caro?","esperada":{"razon":"otra-familia","sustancia":"El superlativo sobre la palabra «cargo» no lo toma ninguna familia en esta forma (extremos vive de «gasto/compra»): queda nombrado como frontera.","tipo":"abstencion"},"familia":"cargo","id":"CA-09"},{"clase":"construccion","en":"Will I be charged for Streaming?","es":"¿Me van a cobrar el Streaming?","esperada":{"razon":"otra-familia","sustancia":"El cobro FUTURO no es ninguna de las cinco puertas (todas leen lo anotado): la agenda de la suscripción vive de otras formas.","tipo":"abstencion"},"familia":"cargo","id":"CA-10"},{"clase":"construccion","en":"Is the $80 charge debit or credit?","es":"¿El cargo de $80 es de débito o crédito?","esperada":{"razon":"falta-dato","sustancia":"El tipo de instrumento del cargo no lo guarda la línea: sin ese dato, silencio en los dos idiomas.","tipo":"abstencion"},"familia":"cargo","id":"CA-11"}]
+[
+ {
+  "clase": "construccion",
+  "en": "What is the $49.99 charge for?",
+  "es": "¿De qué es el cargo de $49.99?",
+  "esperada": {
+   "cifras": [
+    "Internet",
+    "$50"
+   ],
+   "familia": "cargo",
+   "sustancia": "La canónica de la casa: la forma «¿de qué es…?» identifica por el monto anotado — Internet, $50.00 del 28 de septiembre.",
+   "tipo": "responde"
+  },
+  "familia": "cargo",
+  "id": "CG-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "What was the Amazon charge?",
+  "es": "¿Cuál fue el cargo de Amazon?",
+  "esperada": {
+   "cifras": [
+    "Auriculares",
+    "$75",
+    "Amazon"
+   ],
+   "familia": "cargo",
+   "sustancia": "La puerta del COMERCIO: el cargo de Amazon son los Auriculares de $75.00 del 14 de octubre, con la tienda nombrada en el veredicto.",
+   "tipo": "responde"
+  },
+  "familia": "cargo",
+  "id": "CG-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "I don't recognize a $12.34 charge",
+  "es": "Tengo un cargo de $12.34 que no reconozco",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't find"
+    ],
+    "es": [
+     "No encuentro"
+    ]
+   },
+   "familia": "cargo",
+   "sustancia": "El no reconocimiento sin línea que case: la familia declara que no encuentra y pide el dato exacto — si el cargo no está anotado, el libro no lo puede identificar.",
+   "tipo": "responde"
+  },
+  "familia": "cargo",
+  "id": "CG-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "Was I charged twice for Internet?",
+  "es": "¿Me cobraron dos veces el Internet?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "once a month"
+    ],
+    "es": [
+     "una por mes"
+    ]
+   },
+   "familia": "cargo",
+   "sustancia": "EL DOS-VECES HONESTO (la cura de esta pasada): Internet aparece 2 veces, una por mes (28 ago y 28 sep) — su ritmo, no un doble cobro. La rama vieja decía «aparece una sola vez», que era falso, y el inglés caía en la foto del mes de frecuencia.",
+   "tipo": "responde"
+  },
+  "familia": "cargo",
+  "id": "CG-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "Was I charged twice for Streaming?",
+  "es": "¿Me cobraron dos veces el Streaming?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Yes",
+     "2 times"
+    ],
+    "es": [
+     "Sí",
+     "2 veces"
+    ]
+   },
+   "familia": "cargo",
+   "sustancia": "EL DOS-VECES VERDADERO: el mismo cargo dos veces EN EL MISMO MES (5 y 19 de octubre) — el duplicado que la pregunta teme, dicho con sus dos fechas.",
+   "tipo": "responde"
+  },
+  "familia": "cargo",
+  "id": "CG-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "Where did this $250 charge come from?",
+  "es": "¿De dónde salió este cargo de $250?",
+  "esperada": {
+   "cifras": [
+    "Súper",
+    "Banco Azul"
+   ],
+   "familia": "cargo",
+   "sustancia": "El ORIGEN con fuente anotada: la línea del Súper trae su cuenta (Banco Azul) y la respuesta la nombra. (El inglés caía en la declaración genérica de cuenta-origen, que en este libro era falsa.)",
+   "tipo": "responde"
+  },
+  "familia": "cargo",
+  "id": "CG-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "I don't recognize an $80 charge",
+  "es": "Tengo un cargo de $80 que no reconozco",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "2 different charges"
+    ],
+    "es": [
+     "2 cargos distintos"
+    ]
+   },
+   "familia": "cargo",
+   "sustancia": "El no reconocimiento con dos cargos del mismo monto: se listan y no se elige — y la nota de la familia declara el límite (la disputa va con el banco).",
+   "tipo": "responde"
+  },
+  "familia": "cargo",
+  "id": "CG-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "What card did I pay the Súper charge with?",
+  "es": "¿Con qué tarjeta pagué el cargo del Súper?",
+  "esperada": {
+   "cifras": [
+    "Banco Azul"
+   ],
+   "familia": "cargo",
+   "sustancia": "La FUENTE preguntada con el «pagué» dentro: ya-pagué la robaba con su «sí, está pagado» — la pregunta no es si se pagó, es de dónde salió.",
+   "tipo": "responde"
+  },
+  "familia": "cargo",
+  "id": "CG-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account did the Rent charge come from?",
+  "es": "¿De qué cuenta salió el cargo de la Renta?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "keeps nothing"
+    ],
+    "es": [
+     "no guarda nada"
+    ]
+   },
+   "familia": "cargo",
+   "sustancia": "EL SILENCIO ASENTADO DEL REGISTRO: la fuente solo se nombra si la línea la trae — la Renta no la trae, y la familia lo declara en vez de inventarla.",
+   "tipo": "responde"
+  },
+  "familia": "cargo",
+  "id": "CG-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which charge is the $80 one?",
+  "es": "¿Cuál es el cargo de $80?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "2 different charges"
+    ],
+    "es": [
+     "2 cargos distintos"
+    ]
+   },
+   "familia": "cargo",
+   "sustancia": "La identificación por monto con dos series: la lista sin elegir, como manda la contradicción de la familia hermana.",
+   "tipo": "responde"
+  },
+  "familia": "cargo",
+  "id": "CG-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "Was I charged twice for Rent?",
+  "es": "¿Me cobraron dos veces la Renta?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "only once"
+    ],
+    "es": [
+     "una sola vez"
+    ]
+   },
+   "familia": "cargo",
+   "sustancia": "El dos-veces de un cargo único: aparece una sola vez y el veredicto lo dice — aquí sí es verdad.",
+   "tipo": "responde"
+  },
+  "familia": "cargo",
+  "id": "CG-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "I don't recognize a $999 charge",
+  "es": "Tengo un cargo de $999 que no reconozco",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't find"
+    ],
+    "es": [
+     "No encuentro"
+    ]
+   },
+   "familia": "cargo",
+   "sustancia": "El monto que no existe en el libro: la declaración de no encontrado, sin señalar nada parecido.",
+   "tipo": "responde"
+  },
+  "familia": "cargo",
+  "id": "CG-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which charge is the one from Amazon?",
+  "es": "¿Qué cargo es el de Amazon?",
+  "esperada": {
+   "cifras": [
+    "Auriculares",
+    "Amazon"
+   ],
+   "familia": "cargo",
+   "sustancia": "La canónica inglesa del registro para el comercio: el cargo de Amazon, identificado.",
+   "tipo": "responde"
+  },
+  "familia": "cargo",
+  "id": "CG-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "Where is the $75 charge from?",
+  "es": "¿De dónde es el cargo de $75?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "keeps nothing"
+    ],
+    "es": [
+     "no guarda nada"
+    ]
+   },
+   "familia": "cargo",
+   "sustancia": "El origen sin fuente anotada: el veredicto identifica los Auriculares (en Amazon) y declara que la cuenta de origen no está guardada. El inglés callaba: su forma de origen no estaba en la puerta.",
+   "tipo": "responde"
+  },
+  "familia": "cargo",
+  "id": "CG-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "Was I charged twice?",
+  "es": "¿Me cobraron dos veces?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Yes",
+     "Streaming"
+    ],
+    "es": [
+     "Sí",
+     "Streaming"
+    ]
+   },
+   "familia": "cargo",
+   "sustancia": "El dos-veces pelado, sin nombre: la familia busca en todo el libro y encuentra el duplicado del mes (Streaming).",
+   "tipo": "responde"
+  },
+  "familia": "cargo",
+  "id": "CG-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the $80 charge for?",
+  "es": "¿De qué es el cargo de $80?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "2 different charges"
+    ],
+    "es": [
+     "2 cargos distintos"
+    ]
+   },
+   "familia": "cargo",
+   "sustancia": "La forma «¿de qué es…?» con el monto compartido: la lista de los dos cargos.",
+   "tipo": "responde"
+  },
+  "familia": "cargo",
+  "id": "CG-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "I have a charge I don't recognize",
+  "es": "Tengo un cargo que no reconozco",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "can't find"
+    ],
+    "es": [
+     "No encuentro"
+    ]
+   },
+   "familia": "cargo",
+   "sustancia": "El no reconocimiento pelado, sin monto ni nombre: la misma declaración — el libro no identifica lo que no puede buscar.",
+   "tipo": "responde"
+  },
+  "familia": "cargo",
+  "id": "CG-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is this $80 charge?",
+  "es": "¿Qué es este cargo de $80?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "2 candidates"
+    ],
+    "es": [
+     "2 candidatas"
+    ]
+   },
+   "familia": "identidad",
+   "sustancia": "La frontera del registro: el «¿qué es este cargo?» ES de identidad aunque el tema sea un cargo — cargo entra por el comercio, el no reconocimiento, el dos veces, el origen y la fuente.",
+   "tipo": "vecina"
+  },
+  "familia": "cargo",
+  "id": "CV-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is an $80 charge?",
+  "es": "¿Qué es un cargo de $80?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "2 candidates"
+    ],
+    "es": [
+     "2 candidatas"
+    ]
+   },
+   "familia": "identidad",
+   "sustancia": "El artículo indefinido con monto también es de identidad (la cadena de cesiones de su pasada).",
+   "tipo": "vecina"
+  },
+  "familia": "cargo",
+  "id": "CV-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times was I charged for Internet?",
+  "es": "¿Cuántas veces me cobraron el Internet?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "0 times"
+    ],
+    "es": [
+     "0 veces"
+    ]
+   },
+   "familia": "frecuencia",
+   "sustancia": "El CONTEO de veces es de frecuencia (su foto del mes: 0 en octubre) — la cesión de esta pasada solo cubre la pregunta por el doble cobro, no la que trae su palabra de conteo.",
+   "tipo": "vecina"
+  },
+  "familia": "cargo",
+  "id": "CV-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I pay the Súper charge?",
+  "es": "¿Ya pagué el cargo del Súper?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "is paid"
+    ],
+    "es": [
+     "está pagado"
+    ]
+   },
+   "familia": "ya-pague",
+   "sustancia": "El cargo como objeto del «¿ya pagué?» es de ya-pagué: su cesión de esta pasada solo cubre la pregunta por la fuente, no el estado del pago.",
+   "tipo": "vecina"
+  },
+  "familia": "cargo",
+  "id": "CV-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which account covers the Rent?",
+  "es": "¿Con qué cuenta cubro la Renta?",
+  "esperada": {
+   "cifras": [],
+   "familia": "cuenta-origen",
+   "sustancia": "El dinero en movimiento que CUBRE un pago es de cuenta-origen (su fallo de frontera): pide el monto para juzgar la cuenta, y la fuente PASADA de un cargo suelto es lo que queda de este lado.",
+   "tipo": "vecina"
+  },
+  "familia": "cargo",
+  "id": "CV-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "Was I charged for the electric bill?",
+  "es": "¿Me cobraron un cargo de la luz?",
+  "esperada": {
+   "razon": "falta-dato",
+   "sustancia": "La existencia de un cobro sin línea ni ciudadano que case (la luz no está en este libro): ninguna puerta del cargo la toma y el silencio es honesto.",
+   "tipo": "abstencion"
+  },
+  "familia": "cargo",
+  "id": "CA-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "Where is the Amazon charge?",
+  "es": "¿Dónde está el cargo de Amazon?",
+  "esperada": {
+   "razon": "otra-familia",
+   "sustancia": "El «¿dónde está…?» de un cargo no es el origen de cargo (que pregunta de qué cuenta salió): es forma de lugar, y en este libro calla.",
+   "tipo": "abstencion"
+  },
+  "familia": "cargo",
+  "id": "CA-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "Was I charged for Internet this month?",
+  "es": "¿Me cobraron el Internet este mes?",
+  "esperada": {
+   "razon": "otra-familia",
+   "sustancia": "La existencia del cobro en un mes («¿me cobraron X este mes?») no es ninguna de las cinco puertas de cargo — queda nombrada como frontera de la familia.",
+   "tipo": "abstencion"
+  },
+  "familia": "cargo",
+  "id": "CA-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who charged me the $80?",
+  "es": "¿Quién me cobró el cargo de $80?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El quién del cobro no lo guarda el libro: la línea trae el concepto y la tienda, no un agente que se pueda nombrar.",
+   "tipo": "abstencion"
+  },
+  "familia": "cargo",
+  "id": "CA-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "Why was I charged for Streaming?",
+  "es": "¿Por qué me cobraron el Streaming?",
+  "esperada": {
+   "razon": "otra-familia",
+   "sustancia": "El porqué del cobro es territorio de la familia del porqué, que en esta forma no lo toma: el libro guarda el cargo, no su motivo.",
+   "tipo": "abstencion"
+  },
+  "familia": "cargo",
+  "id": "CA-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "How do I dispute the $80 charge?",
+  "es": "¿Cómo reclamo el cargo de $80?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El trámite de reclamo va con el banco (la nota de la familia lo declara cuando identifica): como pregunta suelta al libro, calla.",
+   "tipo": "abstencion"
+  },
+  "familia": "cargo",
+  "id": "CA-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "Cancel the Streaming charge",
+  "es": "Cancela el cargo del Streaming",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "Una ORDEN sobre un cargo no es una pregunta del libro: el Asesor no cancela suscripciones.",
+   "tipo": "abstencion"
+  },
+  "familia": "cargo",
+  "id": "CA-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is the Streaming charge monthly?",
+  "es": "¿El cargo del Streaming es mensual?",
+  "esperada": {
+   "razon": "otra-familia",
+   "sustancia": "El ritmo del cargo como pregunta suelta («¿es mensual?») no es ninguna de las cinco puertas — la cadencia vive en la identidad de la serie y en la agenda, no en esta forma.",
+   "tipo": "abstencion"
+  },
+  "familia": "cargo",
+  "id": "CA-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the Streaming charge for?",
+  "es": "¿De qué es el cargo del Streaming?",
+  "esperada": {
+   "cifras": [
+    "Streaming",
+    "$15"
+   ],
+   "familia": "cargo",
+   "sustancia": "La identificación por nombre con el aviso del gemelo: el veredicto nombra el cargo y dice que ese mismo mes hay otro igual de la misma serie.",
+   "tipo": "responde"
+  },
+  "familia": "cargo",
+  "id": "CG-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "Was I charged twice for the $15 charge?",
+  "es": "¿Me cobraron dos veces el cargo de $15?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Yes"
+    ],
+    "es": [
+     "Sí"
+    ]
+   },
+   "familia": "cargo",
+   "sustancia": "El dos-veces por MONTO, sin nombre: la llave del monto encuentra las dos líneas del Streaming.",
+   "tipo": "responde"
+  },
+  "familia": "cargo",
+  "id": "CG-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my most expensive charge?",
+  "es": "¿Cuál es mi cargo más caro?",
+  "esperada": {
+   "razon": "otra-familia",
+   "sustancia": "El superlativo sobre la palabra «cargo» no lo toma ninguna familia en esta forma (extremos vive de «gasto/compra»): queda nombrado como frontera.",
+   "tipo": "abstencion"
+  },
+  "familia": "cargo",
+  "id": "CA-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will I be charged for Streaming?",
+  "es": "¿Me van a cobrar el Streaming?",
+  "esperada": {
+   "razon": "otra-familia",
+   "sustancia": "El cobro FUTURO no es ninguna de las cinco puertas (todas leen lo anotado): la agenda de la suscripción vive de otras formas.",
+   "tipo": "abstencion"
+  },
+  "familia": "cargo",
+  "id": "CA-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is the $80 charge debit or credit?",
+  "es": "¿El cargo de $80 es de débito o crédito?",
+  "esperada": {
+   "razon": "falta-dato",
+   "sustancia": "El tipo de instrumento del cargo no lo guarda la línea: sin ese dato, silencio en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "cargo",
+  "id": "CA-11"
+ }
+]

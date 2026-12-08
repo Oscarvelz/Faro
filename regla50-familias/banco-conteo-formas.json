@@ -1,1 +1,27 @@
-[{"en":"how many cards am I going to get approved for","es":"cuántas tarjetas me van a aprobar","esperada":{"familia":"conteo","sustancia":"OLA 654: la aprobación futura no se cuenta — la familia servía el conteo de las tarjetas anotadas como si fuera el de las que aprobarán.","tipo":"abstencion"},"familia":"conteo","id":"CTF-01","razon":"nadie","tipo":"abstencion"},{"en":"How many bank accounts do I have?","es":"¿Cuántas cuentas de banco tengo?","esperada":{"familia":"conteo","sustancia":"Control de CT-14: el conteo de cuentas con saldo anotado se sigue sirviendo.","tipo":"responde"},"familia":"conteo","id":"CTF-02","tipo":"responde"}]
+[
+ {
+  "en": "how many cards am I going to get approved for",
+  "es": "cuántas tarjetas me van a aprobar",
+  "esperada": {
+   "familia": "conteo",
+   "sustancia": "OLA 654: la aprobación futura no se cuenta — la familia servía el conteo de las tarjetas anotadas como si fuera el de las que aprobarán.",
+   "tipo": "abstencion"
+  },
+  "familia": "conteo",
+  "id": "CTF-01",
+  "razon": "nadie",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "How many bank accounts do I have?",
+  "es": "¿Cuántas cuentas de banco tengo?",
+  "esperada": {
+   "familia": "conteo",
+   "sustancia": "Control de CT-14: el conteo de cuentas con saldo anotado se sigue sirviendo.",
+   "tipo": "responde"
+  },
+  "familia": "conteo",
+  "id": "CTF-02",
+  "tipo": "responde"
+ }
+]

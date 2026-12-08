@@ -146,7 +146,7 @@
    "cifras": {
     "es": [
      "$530.01",
-     "$600.00"
+     "$600"
     ],
     "en": [
      "$69.99"
@@ -350,7 +350,7 @@
    "tipo": "vecina",
    "familia": "ahorros",
    "cifras": [
-    "$300.00"
+    "$300"
    ],
    "sustancia": "Las palabras de ahorro pesan más: la queda EN ahorros es de ahorros ($300.00 guardados)."
   }

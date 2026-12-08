@@ -1,1 +1,541 @@
-[{"clase":"construccion","en":"How many months would what I have last me?","es":"¿Cuántos meses me dura lo que tengo?","esperada":{"cifras":["$560.00","$700.00"],"familia":"respaldo","sustancia":"la medida de la familia: lo guardado $560.00 ÷ el gasto promedio medido $700.00 = 0.8 meses — no llega a un mes entero y el veredicto lo dice en días (24), no en un «0 meses» redondeado","tipo":"responde"},"familia":"respaldo","id":"RE-01"},{"clase":"construccion","en":"How many months of runway do I have?","es":"¿Cuántos meses de respaldo tengo?","esperada":{"cifras":["$560.00","$700.00"],"familia":"respaldo","sustancia":"la forma canónica del registro: la misma medida, 560 ÷ 700 = 0.8 meses, dicha en días","tipo":"responde"},"familia":"respaldo","id":"RE-02"},{"clase":"construccion","en":"For how many months is what I've saved enough?","es":"¿Para cuántos meses me alcanza lo guardado?","esperada":{"cifras":["$560.00","$700.00"],"familia":"respaldo","sustancia":"el alcance con medida de tiempo es respaldo, no la meta: la misma medida de 0.8 meses — en inglés la puerta no oía el «is» y caía al stock","tipo":"responde"},"familia":"respaldo","id":"RE-03"},{"clase":"construccion","en":"How long could I go without income?","es":"¿Cuánto tiempo aguanto sin ingresos?","esperada":{"cifras":["$560.00","$700.00"],"familia":"respaldo","sustancia":"aguantar sin ingresos es la medida dicha por su supuesto: 0.8 meses al ritmo medido, en días","tipo":"responde"},"familia":"respaldo","id":"RE-04"},{"clase":"construccion","en":"How long would I last if I lost my job?","es":"¿Cuánto aguanto si me quedo sin trabajo?","esperada":{"cifras":["$560.00","$700.00"],"familia":"respaldo","sustancia":"quedarse sin trabajo es el mismo supuesto: la medida no cambia, 24 días","tipo":"responde"},"familia":"respaldo","id":"RE-05"},{"clase":"construccion","en":"How many months would my savings last if I stopped earning?","es":"¿Cuántos meses aguanto con lo ahorrado si dejo de ganar?","esperada":{"cifras":["$560.00","$700.00"],"familia":"respaldo","sustancia":"la deuda heredada del acta de factibilidad: el «si dejo de ganar» español lo robaba el contrafactual, que leía «ganar» como un gasto que dejar — la forma de la medida no oía el «aguanto» de primera persona; con su verbo entero, la puerta temprana la juzga antes","tipo":"responde"},"familia":"respaldo","id":"RE-06"},{"clase":"construccion","en":"How many months would my savings last?","es":"¿Cuántos meses me durarían mis ahorros?","esperada":{"cifras":["$560.00","$700.00"],"familia":"respaldo","sustancia":"la forma canónica en inglés del registro, con su gemela: la medida, 0.8 meses en días","tipo":"responde"},"familia":"respaldo","id":"RE-07"},{"clase":"construccion","en":"How long does my emergency fund last?","es":"¿Cuánto me dura el fondo de emergencia?","esperada":{"cifras":["$560.00","$700.00"],"familia":"respaldo","sustancia":"el fondo nombrado no cambia el numerador: la medida es del guardado entero ($560.00), y el veredicto lo nombra entero","tipo":"responde"},"familia":"respaldo","id":"RE-08"},{"clase":"construccion","en":"How much time does my cushion cover?","es":"¿Para cuánto tiempo me alcanza el colchón?","esperada":{"cifras":["$560.00","$700.00"],"familia":"respaldo","sustancia":"el colchón medido en tiempo que cubre: 0.8 meses, en días","tipo":"responde"},"familia":"respaldo","id":"RE-09"},{"clase":"construccion","en":"How many weeks would my savings last?","es":"¿Cuántas semanas me dura lo ahorrado?","esperada":{"cifras":["$560.00","$700.00"],"familia":"respaldo","sustancia":"la pregunta pide semanas y la medida se rinde en semanas: 0.8 meses son 3 semanas al mismo ritmo — antes contestaba en meses a una pregunta de semanas","tipo":"responde"},"familia":"respaldo","id":"RE-10"},{"clase":"construccion","en":"If I get fired tomorrow, how long could I last?","es":"Si me despiden mañana, ¿cuánto tiempo aguanto?","esperada":{"cifras":["$560.00","$700.00"],"familia":"respaldo","sustancia":"el despido nombrado es la forma fuerte de la puerta: la medida, sin escenario que caminar","tipo":"responde"},"familia":"respaldo","id":"RE-11"},{"clase":"construccion","en":"Can I live off my savings for a while?","es":"¿Puedo vivir de mis ahorros un tiempo?","esperada":{"cifras":["$560.00","$700.00"],"familia":"respaldo","sustancia":"vivir del guardado es la medida: el veredicto da la duración (24 días) en vez de un sí pelado","tipo":"responde"},"familia":"respaldo","id":"RE-12"},{"clase":"construccion","en":"How many months does my cushion cover?","es":"¿Cuántos meses cubre mi colchón?","esperada":{"cifras":["$560.00","$700.00"],"familia":"respaldo","sustancia":"cubrir en meses es la medida por su verbo de cobertura: 0.8 meses, en días","tipo":"responde"},"familia":"respaldo","id":"RE-13"},{"clase":"construccion","en":"How long can I go without working?","es":"¿Cuánto tiempo puedo estar sin trabajar?","esperada":{"cifras":["$560.00","$700.00"],"familia":"respaldo","sustancia":"la forma sin nombrar el guardado: estar sin trabajar es vivir de él, y la pregunta trae su duración — el delegado la leía como una llegada y la costura del Camino la cerraba en silencio; la forma de la medida cede en la costura y su asiento la contesta","tipo":"responde"},"familia":"respaldo","id":"RE-14"},{"clase":"construccion","en":"How many months could I last with nothing coming in?","es":"¿Cuántos meses aguanto sin que entre nada?","esperada":{"cifras":["$560.00","$700.00"],"familia":"respaldo","sustancia":"sin que entre nada es el supuesto entero: la medida, 0.8 meses — el inglés no oía el «could» ni el «nothing coming in»","tipo":"responde"},"familia":"respaldo","id":"RE-15"},{"clase":"construccion","en":"How long does what I've saved last me?","es":"¿Cuánto tiempo me dura lo guardado?","esperada":{"cifras":["$560.00","$700.00"],"familia":"respaldo","sustancia":"el tiempo pelado con el guardado nombrado: la misma medida","tipo":"responde"},"familia":"respaldo","id":"RE-16"},{"clase":"construccion","en":"How many months of cushion do I have?","es":"¿Cuántos meses de colchón tengo?","esperada":{"cifras":["$560.00","$700.00"],"familia":"respaldo","sustancia":"los meses del colchón son duración, no monto: la medida — el monto del colchón ($410.00) es de ahorros y es la vecina RE-21","tipo":"responde"},"familia":"respaldo","id":"RE-17"},{"clase":"construccion","en":"If I lose my job, how long would I last?","es":"Si pierdo mi trabajo, ¿cuánto aguanto?","esperada":{"cifras":["$560.00","$700.00"],"familia":"respaldo","sustancia":"perder el trabajo por delante: la forma fuerte abre y la medida sale","tipo":"responde"},"familia":"respaldo","id":"RE-18"},{"clase":"construccion","en":"How many weeks is what I've saved enough for?","es":"¿Para cuántas semanas alcanza lo guardado?","esperada":{"cifras":["$560.00","$700.00"],"familia":"respaldo","sustancia":"el alcance en semanas: 3 semanas — la puerta inglesa no tenía la forma de semanas y caía al stock","tipo":"responde"},"familia":"respaldo","id":"RE-19"},{"clase":"construccion","en":"How long can I go without working with what I've saved?","es":"¿Cuánto tiempo puedo estar sin trabajar con lo ahorrado?","esperada":{"cifras":["$560.00","$700.00"],"familia":"respaldo","sustancia":"el marco sin trabajo con el guardado nombrado: la medida entera","tipo":"responde"},"familia":"respaldo","id":"RE-20"},{"clase":"construccion","en":"How much do I have in my cushion?","es":"¿Cuánto tengo en el colchón?","esperada":{"cifras":["$410.00"],"familia":"ahorros","sustancia":"el MONTO del colchón es ahorros, como manda el silencio del registro: $410.00 (el total $560.00 menos el retiro $150.00) — la duración es la familia de este banco, el monto no","tipo":"vecina"},"familia":"respaldo","id":"RE-21"},{"clase":"construccion","en":"How much do I need to save a month to reach $2,000 in 10 months?","es":"¿Cuánto tengo que ahorrar al mes para llegar a $2,000 en 10 meses?","esperada":{"cifras":["$2,000.00","$144.00","$560.00","$1,440.00"],"familia":"meta","sustancia":"la meta inversa es de meta: faltan $1,440.00 y el despeje da $144.00 al mes — el respaldo no despeja incógnitas","tipo":"vecina"},"familia":"respaldo","id":"RE-22"},{"clase":"construccion","en":"If I set aside $100 every month, how much will I have in a year?","es":"Si aparto $100 cada mes, ¿cuánto tendré en un año?","esperada":{"cifras":["$100.00","$1,760.00","$560.00","$1,200.00"],"familia":"proyeccion","sustancia":"el aporte traído con horizonte es proyección: $560.00 + 12 × $100.00 = $1,760.00","tipo":"vecina"},"familia":"respaldo","id":"RE-23"},{"clase":"construccion","en":"How much do I have left this month?","es":"¿Cuánto me queda del mes?","esperada":{"cifras":["$590.00"],"familia":"total","sustancia":"la queda del mes es de total: $590.00 — no es duración ni guardado","tipo":"vecina"},"familia":"respaldo","id":"RE-24"},{"clase":"construccion","en":"How much should I be saving?","es":"¿Cuánto debería estar ahorrando?","esperada":{"cifras":["$2,100.00","$410.00","$1,690.00"],"familia":"ahorros","sustancia":"el debería se mide en ahorros con la vara propia: la meta es $2,100.00 (lo esencial $700.00 × 3), el colchón va en $410.00 y faltan $1,690.00 — el respaldo mide, no norma","tipo":"vecina"},"familia":"respaldo","id":"RE-25"},{"clase":"construccion","en":"What percentage of my income do I save?","es":"¿Qué porcentaje de mi ingreso ahorro?","esperada":{"cifras":["$210.00","$1,500.00","14%"],"familia":"tasa","sustancia":"la tasa es de tasa: este mes se apartaron $210.00 de $1,500.00 = el 14%","tipo":"vecina"},"familia":"respaldo","id":"RE-26"},{"clase":"construccion","en":"How much do I spend a month?","es":"¿Cuánto gasto al mes?","esperada":{"cifras":["$700.00"],"familia":"historia","sustancia":"el gasto del mes es una suma de historia: $700.00 — es el denominador de la medida, pero pedirlo es pedir la suma, no la duración","tipo":"vecina"},"familia":"respaldo","id":"RE-27"},{"clase":"construccion","en":"How many months would my brother's savings last him?","es":"¿Cuántos meses le dura lo ahorrado a mi hermano?","esperada":{"familia":"respaldo","razon":"falta-dato","sustancia":"la duración del guardado ajeno es dato que el libro no guarda: ni su stock ni su ritmo viven aquí — falta lo declara en vez de servir mi medida como si fuera la suya","tipo":"abstencion"},"familia":"respaldo","id":"RE-28"},{"clase":"construccion","en":"How long could I go without income if I spent double?","es":"¿Cuánto tiempo aguanto sin ingresos si gasto el doble?","esperada":{"familia":"respaldo","razon":"nadie","sustancia":"la premisa traída (gastar el doble) cambia el ritmo de la medida, y la medida es del ritmo medido: servirla sin nombrar la premisa la disfraza — la familia calla y el escenario queda para quien lo camina","tipo":"abstencion"},"familia":"respaldo","id":"RE-29"},{"clase":"construccion","en":"Should I have more runway?","es":"¿Me conviene tener más respaldo?","esperada":{"familia":"respaldo","razon":"nadie","sustancia":"la norma no es la medida: la familia es una medida, no un consejo (su registro lo dice), y servía los meses de hoy como si fueran la respuesta a un «debería»","tipo":"abstencion"},"familia":"respaldo","id":"RE-30"},{"clase":"construccion","en":"How many months of runway should I have?","es":"¿Cuántos meses de respaldo debería tener?","esperada":{"familia":"respaldo","razon":"nadie","sustancia":"cuántos debería tener es la norma otra vez: mi medida de hoy no contesta eso, y la vara del usuario vive en su meta de colchón, que es de ahorros — aquí calla","tipo":"abstencion"},"familia":"respaldo","id":"RE-31"},{"clase":"construccion","en":"How many months does my car battery last?","es":"¿Cuántos meses me dura la batería del carro?","esperada":{"familia":"respaldo","razon":"nadie","sustancia":"la duración pelada sin la palabra del guardado no abre esta puerta: la batería no es el numerador de la familia y recibía mi medida como si lo fuera","tipo":"abstencion"},"familia":"respaldo","id":"RE-32"},{"clase":"construccion","en":"How many months does my salary last me?","es":"¿Cuántos meses me dura el sueldo?","esperada":{"familia":"respaldo","razon":"nadie","sustancia":"el numerador de la familia es lo guardado, por su definición: el sueldo no es el stock, y su duración no la camina nadie aquí — calla en vez de servir la medida del guardado con otra etiqueta","tipo":"abstencion"},"familia":"respaldo","id":"RE-33"},{"clase":"construccion","en":"How many months does the car's warranty last?","es":"¿Cuántos meses dura la garantía del carro?","esperada":{"familia":"respaldo","razon":"nadie","sustancia":"la garantía es la duración de una cosa del mundo: no es una cifra del libro ni la medida del guardado — calla","tipo":"abstencion"},"familia":"respaldo","id":"RE-34"},{"clase":"construccion","en":"How many months would what I have last if I spent nothing?","es":"¿Cuántos meses me dura lo que tengo si no gasto nada?","esperada":{"familia":"respaldo","razon":"nadie","sustancia":"sin gasto no hay medida que dividir: la premisa anula el denominador y la familia calla en vez de servir la medida del ritmo medido","tipo":"abstencion"},"familia":"respaldo","id":"RE-35"}]
+[
+ {
+  "clase": "construccion",
+  "en": "How many months would what I have last me?",
+  "es": "¿Cuántos meses me dura lo que tengo?",
+  "esperada": {
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "familia": "respaldo",
+   "sustancia": "la medida de la familia: lo guardado $560.00 ÷ el gasto promedio medido $700.00 = 0.8 meses — no llega a un mes entero y el veredicto lo dice en días (24), no en un «0 meses» redondeado",
+   "tipo": "responde"
+  },
+  "familia": "respaldo",
+  "id": "RE-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many months of runway do I have?",
+  "es": "¿Cuántos meses de respaldo tengo?",
+  "esperada": {
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "familia": "respaldo",
+   "sustancia": "la forma canónica del registro: la misma medida, 560 ÷ 700 = 0.8 meses, dicha en días",
+   "tipo": "responde"
+  },
+  "familia": "respaldo",
+  "id": "RE-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "For how many months is what I've saved enough?",
+  "es": "¿Para cuántos meses me alcanza lo guardado?",
+  "esperada": {
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "familia": "respaldo",
+   "sustancia": "el alcance con medida de tiempo es respaldo, no la meta: la misma medida de 0.8 meses — en inglés la puerta no oía el «is» y caía al stock",
+   "tipo": "responde"
+  },
+  "familia": "respaldo",
+  "id": "RE-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long could I go without income?",
+  "es": "¿Cuánto tiempo aguanto sin ingresos?",
+  "esperada": {
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "familia": "respaldo",
+   "sustancia": "aguantar sin ingresos es la medida dicha por su supuesto: 0.8 meses al ritmo medido, en días",
+   "tipo": "responde"
+  },
+  "familia": "respaldo",
+  "id": "RE-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long would I last if I lost my job?",
+  "es": "¿Cuánto aguanto si me quedo sin trabajo?",
+  "esperada": {
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "familia": "respaldo",
+   "sustancia": "quedarse sin trabajo es el mismo supuesto: la medida no cambia, 24 días",
+   "tipo": "responde"
+  },
+  "familia": "respaldo",
+  "id": "RE-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many months would my savings last if I stopped earning?",
+  "es": "¿Cuántos meses aguanto con lo ahorrado si dejo de ganar?",
+  "esperada": {
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "familia": "respaldo",
+   "sustancia": "la deuda heredada del acta de factibilidad: el «si dejo de ganar» español lo robaba el contrafactual, que leía «ganar» como un gasto que dejar — la forma de la medida no oía el «aguanto» de primera persona; con su verbo entero, la puerta temprana la juzga antes",
+   "tipo": "responde"
+  },
+  "familia": "respaldo",
+  "id": "RE-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many months would my savings last?",
+  "es": "¿Cuántos meses me durarían mis ahorros?",
+  "esperada": {
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "familia": "respaldo",
+   "sustancia": "la forma canónica en inglés del registro, con su gemela: la medida, 0.8 meses en días",
+   "tipo": "responde"
+  },
+  "familia": "respaldo",
+  "id": "RE-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long does my emergency fund last?",
+  "es": "¿Cuánto me dura el fondo de emergencia?",
+  "esperada": {
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "familia": "respaldo",
+   "sustancia": "el fondo nombrado no cambia el numerador: la medida es del guardado entero ($560.00), y el veredicto lo nombra entero",
+   "tipo": "responde"
+  },
+  "familia": "respaldo",
+  "id": "RE-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much time does my cushion cover?",
+  "es": "¿Para cuánto tiempo me alcanza el colchón?",
+  "esperada": {
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "familia": "respaldo",
+   "sustancia": "el colchón medido en tiempo que cubre: 0.8 meses, en días",
+   "tipo": "responde"
+  },
+  "familia": "respaldo",
+  "id": "RE-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many weeks would my savings last?",
+  "es": "¿Cuántas semanas me dura lo ahorrado?",
+  "esperada": {
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "familia": "respaldo",
+   "sustancia": "la pregunta pide semanas y la medida se rinde en semanas: 0.8 meses son 3 semanas al mismo ritmo — antes contestaba en meses a una pregunta de semanas",
+   "tipo": "responde"
+  },
+  "familia": "respaldo",
+  "id": "RE-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I get fired tomorrow, how long could I last?",
+  "es": "Si me despiden mañana, ¿cuánto tiempo aguanto?",
+  "esperada": {
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "familia": "respaldo",
+   "sustancia": "el despido nombrado es la forma fuerte de la puerta: la medida, sin escenario que caminar",
+   "tipo": "responde"
+  },
+  "familia": "respaldo",
+  "id": "RE-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I live off my savings for a while?",
+  "es": "¿Puedo vivir de mis ahorros un tiempo?",
+  "esperada": {
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "familia": "respaldo",
+   "sustancia": "vivir del guardado es la medida: el veredicto da la duración (24 días) en vez de un sí pelado",
+   "tipo": "responde"
+  },
+  "familia": "respaldo",
+  "id": "RE-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many months does my cushion cover?",
+  "es": "¿Cuántos meses cubre mi colchón?",
+  "esperada": {
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "familia": "respaldo",
+   "sustancia": "cubrir en meses es la medida por su verbo de cobertura: 0.8 meses, en días",
+   "tipo": "responde"
+  },
+  "familia": "respaldo",
+  "id": "RE-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long can I go without working?",
+  "es": "¿Cuánto tiempo puedo estar sin trabajar?",
+  "esperada": {
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "familia": "respaldo",
+   "sustancia": "la forma sin nombrar el guardado: estar sin trabajar es vivir de él, y la pregunta trae su duración — el delegado la leía como una llegada y la costura del Camino la cerraba en silencio; la forma de la medida cede en la costura y su asiento la contesta",
+   "tipo": "responde"
+  },
+  "familia": "respaldo",
+  "id": "RE-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many months could I last with nothing coming in?",
+  "es": "¿Cuántos meses aguanto sin que entre nada?",
+  "esperada": {
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "familia": "respaldo",
+   "sustancia": "sin que entre nada es el supuesto entero: la medida, 0.8 meses — el inglés no oía el «could» ni el «nothing coming in»",
+   "tipo": "responde"
+  },
+  "familia": "respaldo",
+  "id": "RE-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long does what I've saved last me?",
+  "es": "¿Cuánto tiempo me dura lo guardado?",
+  "esperada": {
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "familia": "respaldo",
+   "sustancia": "el tiempo pelado con el guardado nombrado: la misma medida",
+   "tipo": "responde"
+  },
+  "familia": "respaldo",
+  "id": "RE-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many months of cushion do I have?",
+  "es": "¿Cuántos meses de colchón tengo?",
+  "esperada": {
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "familia": "respaldo",
+   "sustancia": "los meses del colchón son duración, no monto: la medida — el monto del colchón ($410.00) es de ahorros y es la vecina RE-21",
+   "tipo": "responde"
+  },
+  "familia": "respaldo",
+  "id": "RE-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I lose my job, how long would I last?",
+  "es": "Si pierdo mi trabajo, ¿cuánto aguanto?",
+  "esperada": {
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "familia": "respaldo",
+   "sustancia": "perder el trabajo por delante: la forma fuerte abre y la medida sale",
+   "tipo": "responde"
+  },
+  "familia": "respaldo",
+  "id": "RE-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many weeks is what I've saved enough for?",
+  "es": "¿Para cuántas semanas alcanza lo guardado?",
+  "esperada": {
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "familia": "respaldo",
+   "sustancia": "el alcance en semanas: 3 semanas — la puerta inglesa no tenía la forma de semanas y caía al stock",
+   "tipo": "responde"
+  },
+  "familia": "respaldo",
+  "id": "RE-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long can I go without working with what I've saved?",
+  "es": "¿Cuánto tiempo puedo estar sin trabajar con lo ahorrado?",
+  "esperada": {
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "familia": "respaldo",
+   "sustancia": "el marco sin trabajo con el guardado nombrado: la medida entera",
+   "tipo": "responde"
+  },
+  "familia": "respaldo",
+  "id": "RE-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have in my cushion?",
+  "es": "¿Cuánto tengo en el colchón?",
+  "esperada": {
+   "cifras": [
+    "$410"
+   ],
+   "familia": "ahorros",
+   "sustancia": "el MONTO del colchón es ahorros, como manda el silencio del registro: $410.00 (el total $560.00 menos el retiro $150.00) — la duración es la familia de este banco, el monto no",
+   "tipo": "vecina"
+  },
+  "familia": "respaldo",
+  "id": "RE-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I need to save a month to reach $2,000 in 10 months?",
+  "es": "¿Cuánto tengo que ahorrar al mes para llegar a $2,000 en 10 meses?",
+  "esperada": {
+   "cifras": [
+    "$2,000",
+    "$144",
+    "$560",
+    "$1,440"
+   ],
+   "familia": "meta",
+   "sustancia": "la meta inversa es de meta: faltan $1,440.00 y el despeje da $144.00 al mes — el respaldo no despeja incógnitas",
+   "tipo": "vecina"
+  },
+  "familia": "respaldo",
+  "id": "RE-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "If I set aside $100 every month, how much will I have in a year?",
+  "es": "Si aparto $100 cada mes, ¿cuánto tendré en un año?",
+  "esperada": {
+   "cifras": [
+    "$100",
+    "$1,760",
+    "$560",
+    "$1,200"
+   ],
+   "familia": "proyeccion",
+   "sustancia": "el aporte traído con horizonte es proyección: $560.00 + 12 × $100.00 = $1,760.00",
+   "tipo": "vecina"
+  },
+  "familia": "respaldo",
+  "id": "RE-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have left this month?",
+  "es": "¿Cuánto me queda del mes?",
+  "esperada": {
+   "cifras": [
+    "$590"
+   ],
+   "familia": "total",
+   "sustancia": "la queda del mes es de total: $590.00 — no es duración ni guardado",
+   "tipo": "vecina"
+  },
+  "familia": "respaldo",
+  "id": "RE-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should I be saving?",
+  "es": "¿Cuánto debería estar ahorrando?",
+  "esperada": {
+   "cifras": [
+    "$2,100",
+    "$410",
+    "$1,690"
+   ],
+   "familia": "ahorros",
+   "sustancia": "el debería se mide en ahorros con la vara propia: la meta es $2,100.00 (lo esencial $700.00 × 3), el colchón va en $410.00 y faltan $1,690.00 — el respaldo mide, no norma",
+   "tipo": "vecina"
+  },
+  "familia": "respaldo",
+  "id": "RE-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "What percentage of my income do I save?",
+  "es": "¿Qué porcentaje de mi ingreso ahorro?",
+  "esperada": {
+   "cifras": [
+    "$210",
+    "$1,500",
+    "14%"
+   ],
+   "familia": "tasa",
+   "sustancia": "la tasa es de tasa: este mes se apartaron $210.00 de $1,500.00 = el 14%",
+   "tipo": "vecina"
+  },
+  "familia": "respaldo",
+  "id": "RE-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I spend a month?",
+  "es": "¿Cuánto gasto al mes?",
+  "esperada": {
+   "cifras": [
+    "$700"
+   ],
+   "familia": "historia",
+   "sustancia": "el gasto del mes es una suma de historia: $700.00 — es el denominador de la medida, pero pedirlo es pedir la suma, no la duración",
+   "tipo": "vecina"
+  },
+  "familia": "respaldo",
+  "id": "RE-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many months would my brother's savings last him?",
+  "es": "¿Cuántos meses le dura lo ahorrado a mi hermano?",
+  "esperada": {
+   "familia": "respaldo",
+   "razon": "falta-dato",
+   "sustancia": "la duración del guardado ajeno es dato que el libro no guarda: ni su stock ni su ritmo viven aquí — falta lo declara en vez de servir mi medida como si fuera la suya",
+   "tipo": "abstencion"
+  },
+  "familia": "respaldo",
+  "id": "RE-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long could I go without income if I spent double?",
+  "es": "¿Cuánto tiempo aguanto sin ingresos si gasto el doble?",
+  "esperada": {
+   "familia": "respaldo",
+   "razon": "nadie",
+   "sustancia": "la premisa traída (gastar el doble) cambia el ritmo de la medida, y la medida es del ritmo medido: servirla sin nombrar la premisa la disfraza — la familia calla y el escenario queda para quien lo camina",
+   "tipo": "abstencion"
+  },
+  "familia": "respaldo",
+  "id": "RE-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "Should I have more runway?",
+  "es": "¿Me conviene tener más respaldo?",
+  "esperada": {
+   "familia": "respaldo",
+   "razon": "nadie",
+   "sustancia": "la norma no es la medida: la familia es una medida, no un consejo (su registro lo dice), y servía los meses de hoy como si fueran la respuesta a un «debería»",
+   "tipo": "abstencion"
+  },
+  "familia": "respaldo",
+  "id": "RE-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many months of runway should I have?",
+  "es": "¿Cuántos meses de respaldo debería tener?",
+  "esperada": {
+   "familia": "respaldo",
+   "razon": "nadie",
+   "sustancia": "cuántos debería tener es la norma otra vez: mi medida de hoy no contesta eso, y la vara del usuario vive en su meta de colchón, que es de ahorros — aquí calla",
+   "tipo": "abstencion"
+  },
+  "familia": "respaldo",
+  "id": "RE-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many months does my car battery last?",
+  "es": "¿Cuántos meses me dura la batería del carro?",
+  "esperada": {
+   "familia": "respaldo",
+   "razon": "nadie",
+   "sustancia": "la duración pelada sin la palabra del guardado no abre esta puerta: la batería no es el numerador de la familia y recibía mi medida como si lo fuera",
+   "tipo": "abstencion"
+  },
+  "familia": "respaldo",
+  "id": "RE-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many months does my salary last me?",
+  "es": "¿Cuántos meses me dura el sueldo?",
+  "esperada": {
+   "familia": "respaldo",
+   "razon": "nadie",
+   "sustancia": "el numerador de la familia es lo guardado, por su definición: el sueldo no es el stock, y su duración no la camina nadie aquí — calla en vez de servir la medida del guardado con otra etiqueta",
+   "tipo": "abstencion"
+  },
+  "familia": "respaldo",
+  "id": "RE-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many months does the car's warranty last?",
+  "es": "¿Cuántos meses dura la garantía del carro?",
+  "esperada": {
+   "familia": "respaldo",
+   "razon": "nadie",
+   "sustancia": "la garantía es la duración de una cosa del mundo: no es una cifra del libro ni la medida del guardado — calla",
+   "tipo": "abstencion"
+  },
+  "familia": "respaldo",
+  "id": "RE-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many months would what I have last if I spent nothing?",
+  "es": "¿Cuántos meses me dura lo que tengo si no gasto nada?",
+  "esperada": {
+   "familia": "respaldo",
+   "razon": "nadie",
+   "sustancia": "sin gasto no hay medida que dividir: la premisa anula el denominador y la familia calla en vez de servir la medida del ritmo medido",
+   "tipo": "abstencion"
+  },
+  "familia": "respaldo",
+  "id": "RE-35"
+ }
+]

@@ -1,1 +1,519 @@
-[{"clase":"construccion","en":"How much money do I have in total?","es":"¿Cuánto dinero tengo en total?","esperada":{"cifras":["$1,590.01","$290.01","$1,000.00","$300.00"],"familia":"total","sustancia":"LA FORMA CANÓNICA: la suma de las tres bolsas que el libro conoce — la queda de hoy ($290.01), los ahorros ($1,000) y lo que me deben ($300) — nombradas una por una, sin duplicar: lo apartado ya salió de la queda.","tipo":"responde"},"familia":"total","id":"TT-01"},{"clase":"construccion","en":"How much do I have in total?","es":"¿Cuánto tengo en total?","esperada":{"cifras":["$1,590.01"],"familia":"total","sustancia":"La misma suma sin nombrar el dinero: el «en total» es la marca de la casa.","tipo":"responde"},"familia":"total","id":"TT-02"},{"clase":"construccion","en":"All my money, how much is it?","es":"¿Todo mi dinero cuánto es?","esperada":{"cifras":["$1,590.01"],"familia":"total","sustancia":"La totalidad dicha por delante («todo mi dinero») abre la misma puerta: las tres bolsas sumadas.","tipo":"responde"},"familia":"total","id":"TT-03"},{"clase":"construccion","en":"How much money is there?","es":"¿Cuánto billete hay?","esperada":{"cifras":["$1,590.01"],"familia":"total","sustancia":"LA VOZ DEL «HAY» (la palabra de Oscar, Ola 66): «billete» es el nombre que el dinero tiene en la calle y «hay» pregunta por todo el del libro — la cifra sale con sus tres bolsas.","tipo":"responde"},"familia":"total","id":"TT-04"},{"clase":"construccion","en":"How much money do I have?","es":"¿Cuánto dinero tengo?","esperada":{"cifras":["$1,590.01"],"familia":"total","sustancia":"El dinero nombrado sin «en total» también es esta familia: nombrar el dinero pregunta por todo el del libro, no por una bolsa.","tipo":"responde"},"familia":"total","id":"TT-05"},{"clase":"construccion","en":"How much do I have?","es":"¿Cuánto tengo?","esperada":{"cifras":["$1,590.01"],"familia":"total","sustancia":"LA FORMA DESNUDA EXACTA (la doctrina de la Ola P4): «¿cuánto tengo?» a secas es de esta casa — medido, no lo respondía nadie. La respuesta trae la queda como primera bolsa, así que ninguna lectura pierde. Cualquier continuación («para gastar», «en ahorros») es de otra familia.","tipo":"responde"},"familia":"total","id":"TT-06"},{"clase":"construccion","en":"What is my balance?","es":"¿Cuál es mi saldo?","esperada":{"cifras":["$1,590.01"],"familia":"total","sustancia":"LA PUERTA DEL SALDO: «saldo» a secas era palabra del clasificador pero ninguna puerta la oía. La forma desnuda entra aquí; cualquier cola («de mi tarjeta», «en PayPal») es de otra familia.","tipo":"responde"},"familia":"total","id":"TT-07"},{"clase":"construccion","en":"What is my net balance?","es":"¿Cuál es mi saldo neto?","esperada":{"cifras":["$890.01","$700.00"],"familia":"total","sustancia":"EL NETO PEDIDO EN PALABRAS (cura de esta pasada en su mitad inglesa): la resta se hace con las dos cifras a la vista — el total $1,590.01 menos lo que debes $700 = $890.01. El inglés callaba entero: la voz del neto nació solo en español y su gemela entra ahora. El patrimonio entero sigue siendo de falta, porque suma los bienes.","tipo":"responde"},"familia":"total","id":"TT-08"},{"clase":"construccion","en":"Do I have at least $500?","es":"¿Me sobran $500?","esperada":{"cifras":["$500.00","$1,590.01"],"familia":"total","sustancia":"EL UMBRAL (cura de esta pasada en su mitad inglesa): sí o no contra el total, con las dos cifras nombradas. La guarda del monto traído manda: sin monto no hay umbral. El inglés («at least», «to spare») callaba donde el español firmaba.","tipo":"responde"},"familia":"total","id":"TT-09"},{"clase":"construccion","en":"Counting everything I have, my savings and what I'm owed, how much do I have altogether?","es":"Entre lo que tengo, lo guardado y lo que me deben, ¿cuánto junto en total?","esperada":{"cifras":["$1,590.01"],"familia":"total","sustancia":"EL TOTAL DICHO POR SUS PIEZAS: la enumeración de las bolsas es la pregunta del total dicha en voz alta — dos bolsas nombradas y una marca de total abren la puerta.","tipo":"responde"},"familia":"total","id":"TT-10"},{"clase":"construccion","en":"How much do I have if I count what Carlos owes me too?","es":"¿Cuánto junto si cuento lo que me debe Carlos también?","esperada":{"cifras":["$1,590.01"],"familia":"total","sustancia":"La bolsa que se suma con su «también»: el verbo de juntar con lo que me deben y su «también» abre la puerta sin robarle a deudas su pregunta desnuda — la guarda es el «también» mismo.","tipo":"responde"},"familia":"total","id":"TT-11"},{"clase":"construccion","en":"How much cash do I have on hand?","es":"¿En cuánto ando?","esperada":{"cifras":["$1,590.01"],"familia":"total","sustancia":"LA VOZ DEL ANDAR: la calle pregunta «¿en cuánto ando?» y su gemela inglesa «on hand» — la misma suma, porque el libro no separa el dinero por bolsillo y la respuesta lo declara en su nota cuando se nombra un lugar genérico.","tipo":"responde"},"familia":"total","id":"TT-12"},{"clase":"construccion","en":"How much do I have available?","es":"¿Cuánto tengo disponible?","esperada":{"cifras":["$1,590.01"],"familia":"total","sustancia":"Lo disponible a secas entra por esta puerta (una de las cinco voces del hueco 5); el marco «sin tocar las reservas» es otra pregunta — la de lo libre — y esta puerta la cede entera, como quedó asentado en la pasada de free.","tipo":"responde"},"familia":"total","id":"TT-13"},{"clase":"construccion","en":"How much do I have in cordobas?","es":"¿Cuánto tengo en córdobas?","esperada":{"cifras":["C$58,233.00","$1,590.01"],"familia":"total","sustancia":"LA MONEDA NOMBRADA CON PUERTA PROPIA (cura de esta pasada): la voz de la moneda solo montaba sobre otra voz, y la forma desnuda caía en ahorros, que contestaba su bolsa ($1,000) como si la moneda fuera una clase — una cifra falsa para la pregunta. La forma desnuda con la moneda abre la puerta y la rama convierte con la tasa del libro, nombrada.","tipo":"responde"},"familia":"total","id":"TT-14"},{"clase":"construccion","en":"Do I have any money?","es":"¿Tengo billete?","esperada":{"cifras":{"en":["Yes. In total"],"es":["Sí. En total"]},"familia":"total","sustancia":"LA FORMA DEL SÍ O NO: «¿tengo billete?» pide la cifra con su sí por delante — la respuesta lo da y luego suma las bolsas.","tipo":"responde"},"familia":"total","id":"TT-15"},{"clase":"construccion","en":"How much do I have left?","es":"¿Cuánto me queda?","esperada":{"cifras":["$290.01"],"familia":"total","sustancia":"LA PIEZA DE LA MADRE: la queda es la caminata del delegado (left) y sale con el nombre de su familia madre, total — la primera bolsa de la suma, servida sola porque la pregunta la nombra sola.","tipo":"responde"},"familia":"total","id":"TT-16"},{"clase":"construccion","en":"How much is my balance?","es":"¿Cuánto tengo de saldo?","esperada":{"cifras":["$1,590.01"],"familia":"total","sustancia":"El saldo con su «de»: otra forma desnuda de la misma puerta, sin cola de instrumento ni de cuenta.","tipo":"responde"},"familia":"total","id":"TT-17"},{"clase":"construccion","en":"How much do I have in dollars?","es":"¿Cuánto tengo en dólares?","esperada":{"cifras":["$1,590.01"],"familia":"total","sustancia":"La moneda nombrada cuando ES la moneda de vista: no hay conversión que hacer y la respuesta es el veredicto entero, con su borde declarado — no cuenta efectivo fuera del libro ni bienes, y no resta lo que debes.","tipo":"responde"},"familia":"total","id":"TT-18"},{"clase":"construccion","en":"How much do I owe in total?","es":"¿Cuánto debo en total?","esperada":{"cifras":["$700.00"],"familia":"deudas","sustancia":"El silencio asentado del registro: el total de lo que se TIENE no es el total de lo que se DEBE — el «en total» con verbo de deber es de deudas.","tipo":"vecina"},"familia":"total","id":"TV-01"},{"clase":"construccion","en":"How much money do I have in savings?","es":"¿Cuánto billete tengo en ahorros?","esperada":{"cifras":["$1,000.00"],"familia":"ahorros","sustancia":"El otro silencio asentado: la clase nombrada manda sobre el nombre del dinero — «billete» con «en ahorros» es de ahorros, no de la suma.","tipo":"vecina"},"familia":"total","id":"TV-02"},{"clase":"construccion","en":"How much did I spend in total?","es":"¿Cuánto gasté en total?","esperada":{"cifras":["$1,209.99"],"familia":"historia","sustancia":"El «en total» con verbo de gasto suma salidas, no bolsas: lo sirve historia con el mes nombrado.","tipo":"vecina"},"familia":"total","id":"TV-03"},{"clase":"construccion","en":"What is my net worth?","es":"¿Cuál es mi patrimonio neto?","esperada":{"cifras":["$300.00"],"familia":"falta","sustancia":"LA FRONTERA CON EL PATRIMONIO: el total NO resta lo que debes ni suma bienes; el patrimonio cuenta la parte contable ($300) y nombra el dato que falta — es de falta, y esta familia lo cede.","tipo":"vecina"},"familia":"total","id":"TV-04"},{"clase":"construccion","en":"How much do I have saved?","es":"¿Cuánto tengo ahorrado?","esperada":{"cifras":["$1,000.00"],"familia":"ahorros","sustancia":"El participio nombra la bolsa: «tengo ahorrado» es el stock de ahorros, no la suma de todo.","tipo":"vecina"},"familia":"total","id":"TV-05"},{"clase":"construccion","en":"What is my credit score?","es":"¿Cuál es mi puntaje de crédito?","esperada":{"cifras":["$700.00"],"familia":"falta","sustancia":"El puntaje no es una bolsa del libro: vive en los burós y lo declara falta contando la deuda que sí sabe.","tipo":"vecina"},"familia":"total","id":"TV-06"},{"clase":"construccion","en":"How much is $100 in cordobas?","es":"¿Cuánto es $100 en córdobas?","esperada":{"cifras":["C$3,662.43"],"familia":"conversor","sustancia":"Convertir un monto NOMBRADO es del conversor; la voz de la moneda de esta familia convierte el TOTAL, no una cantidad traída.","tipo":"vecina"},"familia":"total","id":"TV-07"},{"clase":"construccion","en":"How am I doing this month?","es":"¿Cómo voy este mes?","esperada":{"cifras":["$290.01"],"familia":"sintesis","sustancia":"El titular del mes es de síntesis (la madre de «how»): la queda aparece dentro de su lectura, no como la suma de las bolsas.","tipo":"vecina"},"familia":"total","id":"TV-08"},{"clase":"construccion","en":"How much is everything I own worth?","es":"¿Cuánto vale todo lo mío?","esperada":{"cifras":{"en":["isn't in your book"],"es":["no está en tu libro"]},"familia":"falta","sustancia":"El valor de todo lo mío junto es el precio de las cosas sin nombre de cosa (cura de esta pasada en su mitad española): la marca «todo lo mío» de la totalidad abría la puerta del total y robaba la frase — con verbo de valer, la totalidad cede y lo declara falta como precio que el libro no guarda. El total suma dinero del libro, no valores de cosas.","tipo":"vecina"},"familia":"total","id":"TV-09"},{"clase":"construccion","en":"How much money is there in the country?","es":"¿Cuánto dinero hay en el país?","esperada":{"razon":"nadie","sustancia":"EL ÁMBITO DEL MUNDO (cura de esta pasada): el «hay» de esta familia es el dinero del dueño; con «en el país» la frase ya no pregunta por el libro y recibía la suma de las tres bolsas — una respuesta falsa con cifra verdadera. La cesión del ámbito deja la pregunta en silencio en los dos idiomas.","tipo":"abstencion"},"familia":"total","id":"TX-01"},{"clase":"construccion","en":"I have like $2,000 in total, right?","es":"Tengo como $2,000 en total, ¿verdad?","esperada":{"razon":"otra-familia","sustancia":"La contradicción asentada del registro: afirmar un total y pedir el «¿verdad?» es confirmación, no esta familia — y la confirmación tampoco la firma en esta forma, así que calla en los dos idiomas y queda nombrada.","tipo":"abstencion"},"familia":"total","id":"TX-02"},{"clase":"construccion","en":"How much do I have to work today?","es":"¿Cuánto tengo que trabajar hoy?","esperada":{"razon":"nadie","sustancia":"El «cuánto tengo» con verbo de obligación y un trabajo del mundo: la forma desnuda es exacta y esta trae cola — ninguna puerta la toma.","tipo":"abstencion"},"familia":"total","id":"TX-03"},{"clase":"construccion","en":"How much money is there in the world?","es":"¿Cuánto dinero hay en el mundo?","esperada":{"razon":"nadie","sustancia":"El ámbito del mundo con su otra palabra («el mundo», «the world»): la misma cesión de TX-01, en su segunda superficie.","tipo":"abstencion"},"familia":"total","id":"TX-04"},{"clase":"construccion","en":"How much patience do I have?","es":"¿Cuánto tengo de paciencia?","esperada":{"tipo":"abstencion","razon":"nadie","sustancia":"Una virtud no es una bolsa del libro: el «cuánto tengo de» con un nombre abstracto no abre ninguna puerta — calla en los dos idiomas. (Las primas con lugar o denominación — «en la bolsa», «en billetes de a cien» — las contesta ahorros con su stock: su voz del «en» lee cualquier contenedor como una cuenta, y esa lectura queda nombrada en el acta como su frontera.)"},"familia":"total","id":"TX-05"},{"clase":"construccion","en":"How much is everything?","es":"¿Cuánto es todo?","esperada":{"razon":"nadie","sustancia":"La totalidad sin bolsas, sin dinero y sin verbo de tener: «todo» a secas no es la marca de totalidad de la puerta («todo junto», «todo lo mío» sí) — calla en los dos idiomas.","tipo":"abstencion"},"familia":"total","id":"TX-06"},{"clase":"construccion","en":"How much does a car weigh?","es":"¿Cuánto pesa un carro?","esperada":{"tipo":"abstencion","razon":"nadie","sustancia":"El peso de una cosa del mundo no abre ninguna puerta del libro — calla en los dos idiomas. (Su prima con el dinero nombrado, «¿cuánto pesa todo mi dinero?», la recibía esta familia por su marca «todo mi dinero» y la cesión del verbo físico de esta pasada la deja fuera de aquí; tras la cesión la toma ranking, y esa segunda lectura queda nombrada en el acta como frontera de ranking.)"},"familia":"total","id":"TX-07"},{"clase":"construccion","en":"How much time do I have?","es":"¿Cuánto tengo de tiempo?","esperada":{"razon":"nadie","sustancia":"El «cuánto tengo» con el tiempo nombrado: la forma desnuda es del dinero y esta trae su cola — el tiempo libre no es una bolsa del libro y calla en los dos idiomas.","tipo":"abstencion"},"familia":"total","id":"TX-08"}]
+[
+ {
+  "clase": "construccion",
+  "en": "How much money do I have in total?",
+  "es": "¿Cuánto dinero tengo en total?",
+  "esperada": {
+   "cifras": [
+    "$1,590.01",
+    "$290.01",
+    "$1,000",
+    "$300"
+   ],
+   "familia": "total",
+   "sustancia": "LA FORMA CANÓNICA: la suma de las tres bolsas que el libro conoce — la queda de hoy ($290.01), los ahorros ($1,000) y lo que me deben ($300) — nombradas una por una, sin duplicar: lo apartado ya salió de la queda.",
+   "tipo": "responde"
+  },
+  "familia": "total",
+  "id": "TT-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have in total?",
+  "es": "¿Cuánto tengo en total?",
+  "esperada": {
+   "cifras": [
+    "$1,590.01"
+   ],
+   "familia": "total",
+   "sustancia": "La misma suma sin nombrar el dinero: el «en total» es la marca de la casa.",
+   "tipo": "responde"
+  },
+  "familia": "total",
+  "id": "TT-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "All my money, how much is it?",
+  "es": "¿Todo mi dinero cuánto es?",
+  "esperada": {
+   "cifras": [
+    "$1,590.01"
+   ],
+   "familia": "total",
+   "sustancia": "La totalidad dicha por delante («todo mi dinero») abre la misma puerta: las tres bolsas sumadas.",
+   "tipo": "responde"
+  },
+  "familia": "total",
+  "id": "TT-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much money is there?",
+  "es": "¿Cuánto billete hay?",
+  "esperada": {
+   "cifras": [
+    "$1,590.01"
+   ],
+   "familia": "total",
+   "sustancia": "LA VOZ DEL «HAY» (la palabra de Oscar, Ola 66): «billete» es el nombre que el dinero tiene en la calle y «hay» pregunta por todo el del libro — la cifra sale con sus tres bolsas.",
+   "tipo": "responde"
+  },
+  "familia": "total",
+  "id": "TT-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much money do I have?",
+  "es": "¿Cuánto dinero tengo?",
+  "esperada": {
+   "cifras": [
+    "$1,590.01"
+   ],
+   "familia": "total",
+   "sustancia": "El dinero nombrado sin «en total» también es esta familia: nombrar el dinero pregunta por todo el del libro, no por una bolsa.",
+   "tipo": "responde"
+  },
+  "familia": "total",
+  "id": "TT-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have?",
+  "es": "¿Cuánto tengo?",
+  "esperada": {
+   "cifras": [
+    "$1,590.01"
+   ],
+   "familia": "total",
+   "sustancia": "LA FORMA DESNUDA EXACTA (la doctrina de la Ola P4): «¿cuánto tengo?» a secas es de esta casa — medido, no lo respondía nadie. La respuesta trae la queda como primera bolsa, así que ninguna lectura pierde. Cualquier continuación («para gastar», «en ahorros») es de otra familia.",
+   "tipo": "responde"
+  },
+  "familia": "total",
+  "id": "TT-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my balance?",
+  "es": "¿Cuál es mi saldo?",
+  "esperada": {
+   "cifras": [
+    "$1,590.01"
+   ],
+   "familia": "total",
+   "sustancia": "LA PUERTA DEL SALDO: «saldo» a secas era palabra del clasificador pero ninguna puerta la oía. La forma desnuda entra aquí; cualquier cola («de mi tarjeta», «en PayPal») es de otra familia.",
+   "tipo": "responde"
+  },
+  "familia": "total",
+  "id": "TT-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my net balance?",
+  "es": "¿Cuál es mi saldo neto?",
+  "esperada": {
+   "cifras": [
+    "$890.01",
+    "$700"
+   ],
+   "familia": "total",
+   "sustancia": "EL NETO PEDIDO EN PALABRAS (cura de esta pasada en su mitad inglesa): la resta se hace con las dos cifras a la vista — el total $1,590.01 menos lo que debes $700 = $890.01. El inglés callaba entero: la voz del neto nació solo en español y su gemela entra ahora. El patrimonio entero sigue siendo de falta, porque suma los bienes.",
+   "tipo": "responde"
+  },
+  "familia": "total",
+  "id": "TT-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I have at least $500?",
+  "es": "¿Me sobran $500?",
+  "esperada": {
+   "cifras": [
+    "$500",
+    "$1,590.01"
+   ],
+   "familia": "total",
+   "sustancia": "EL UMBRAL (cura de esta pasada en su mitad inglesa): sí o no contra el total, con las dos cifras nombradas. La guarda del monto traído manda: sin monto no hay umbral. El inglés («at least», «to spare») callaba donde el español firmaba.",
+   "tipo": "responde"
+  },
+  "familia": "total",
+  "id": "TT-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Counting everything I have, my savings and what I'm owed, how much do I have altogether?",
+  "es": "Entre lo que tengo, lo guardado y lo que me deben, ¿cuánto junto en total?",
+  "esperada": {
+   "cifras": [
+    "$1,590.01"
+   ],
+   "familia": "total",
+   "sustancia": "EL TOTAL DICHO POR SUS PIEZAS: la enumeración de las bolsas es la pregunta del total dicha en voz alta — dos bolsas nombradas y una marca de total abren la puerta.",
+   "tipo": "responde"
+  },
+  "familia": "total",
+  "id": "TT-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have if I count what Carlos owes me too?",
+  "es": "¿Cuánto junto si cuento lo que me debe Carlos también?",
+  "esperada": {
+   "cifras": [
+    "$1,590.01"
+   ],
+   "familia": "total",
+   "sustancia": "La bolsa que se suma con su «también»: el verbo de juntar con lo que me deben y su «también» abre la puerta sin robarle a deudas su pregunta desnuda — la guarda es el «también» mismo.",
+   "tipo": "responde"
+  },
+  "familia": "total",
+  "id": "TT-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much cash do I have on hand?",
+  "es": "¿En cuánto ando?",
+  "esperada": {
+   "cifras": [
+    "$1,590.01"
+   ],
+   "familia": "total",
+   "sustancia": "LA VOZ DEL ANDAR: la calle pregunta «¿en cuánto ando?» y su gemela inglesa «on hand» — la misma suma, porque el libro no separa el dinero por bolsillo y la respuesta lo declara en su nota cuando se nombra un lugar genérico.",
+   "tipo": "responde"
+  },
+  "familia": "total",
+  "id": "TT-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have available?",
+  "es": "¿Cuánto tengo disponible?",
+  "esperada": {
+   "cifras": [
+    "$1,590.01"
+   ],
+   "familia": "total",
+   "sustancia": "Lo disponible a secas entra por esta puerta (una de las cinco voces del hueco 5); el marco «sin tocar las reservas» es otra pregunta — la de lo libre — y esta puerta la cede entera, como quedó asentado en la pasada de free.",
+   "tipo": "responde"
+  },
+  "familia": "total",
+  "id": "TT-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have in cordobas?",
+  "es": "¿Cuánto tengo en córdobas?",
+  "esperada": {
+   "cifras": [
+    "C$58,233",
+    "$1,590.01"
+   ],
+   "familia": "total",
+   "sustancia": "LA MONEDA NOMBRADA CON PUERTA PROPIA (cura de esta pasada): la voz de la moneda solo montaba sobre otra voz, y la forma desnuda caía en ahorros, que contestaba su bolsa ($1,000) como si la moneda fuera una clase — una cifra falsa para la pregunta. La forma desnuda con la moneda abre la puerta y la rama convierte con la tasa del libro, nombrada.",
+   "tipo": "responde"
+  },
+  "familia": "total",
+  "id": "TT-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I have any money?",
+  "es": "¿Tengo billete?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "Yes. In total"
+    ],
+    "es": [
+     "Sí. En total"
+    ]
+   },
+   "familia": "total",
+   "sustancia": "LA FORMA DEL SÍ O NO: «¿tengo billete?» pide la cifra con su sí por delante — la respuesta lo da y luego suma las bolsas.",
+   "tipo": "responde"
+  },
+  "familia": "total",
+  "id": "TT-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have left?",
+  "es": "¿Cuánto me queda?",
+  "esperada": {
+   "cifras": [
+    "$290.01"
+   ],
+   "familia": "total",
+   "sustancia": "LA PIEZA DE LA MADRE: la queda es la caminata del delegado (left) y sale con el nombre de su familia madre, total — la primera bolsa de la suma, servida sola porque la pregunta la nombra sola.",
+   "tipo": "responde"
+  },
+  "familia": "total",
+  "id": "TT-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is my balance?",
+  "es": "¿Cuánto tengo de saldo?",
+  "esperada": {
+   "cifras": [
+    "$1,590.01"
+   ],
+   "familia": "total",
+   "sustancia": "El saldo con su «de»: otra forma desnuda de la misma puerta, sin cola de instrumento ni de cuenta.",
+   "tipo": "responde"
+  },
+  "familia": "total",
+  "id": "TT-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have in dollars?",
+  "es": "¿Cuánto tengo en dólares?",
+  "esperada": {
+   "cifras": [
+    "$1,590.01"
+   ],
+   "familia": "total",
+   "sustancia": "La moneda nombrada cuando ES la moneda de vista: no hay conversión que hacer y la respuesta es el veredicto entero, con su borde declarado — no cuenta efectivo fuera del libro ni bienes, y no resta lo que debes.",
+   "tipo": "responde"
+  },
+  "familia": "total",
+  "id": "TT-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I owe in total?",
+  "es": "¿Cuánto debo en total?",
+  "esperada": {
+   "cifras": [
+    "$700"
+   ],
+   "familia": "deudas",
+   "sustancia": "El silencio asentado del registro: el total de lo que se TIENE no es el total de lo que se DEBE — el «en total» con verbo de deber es de deudas.",
+   "tipo": "vecina"
+  },
+  "familia": "total",
+  "id": "TV-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much money do I have in savings?",
+  "es": "¿Cuánto billete tengo en ahorros?",
+  "esperada": {
+   "cifras": [
+    "$1,000"
+   ],
+   "familia": "ahorros",
+   "sustancia": "El otro silencio asentado: la clase nombrada manda sobre el nombre del dinero — «billete» con «en ahorros» es de ahorros, no de la suma.",
+   "tipo": "vecina"
+  },
+  "familia": "total",
+  "id": "TV-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend in total?",
+  "es": "¿Cuánto gasté en total?",
+  "esperada": {
+   "cifras": [
+    "$1,209.99"
+   ],
+   "familia": "historia",
+   "sustancia": "El «en total» con verbo de gasto suma salidas, no bolsas: lo sirve historia con el mes nombrado.",
+   "tipo": "vecina"
+  },
+  "familia": "total",
+  "id": "TV-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my net worth?",
+  "es": "¿Cuál es mi patrimonio neto?",
+  "esperada": {
+   "cifras": [
+    "$300"
+   ],
+   "familia": "falta",
+   "sustancia": "LA FRONTERA CON EL PATRIMONIO: el total NO resta lo que debes ni suma bienes; el patrimonio cuenta la parte contable ($300) y nombra el dato que falta — es de falta, y esta familia lo cede.",
+   "tipo": "vecina"
+  },
+  "familia": "total",
+  "id": "TV-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have saved?",
+  "es": "¿Cuánto tengo ahorrado?",
+  "esperada": {
+   "cifras": [
+    "$1,000"
+   ],
+   "familia": "ahorros",
+   "sustancia": "El participio nombra la bolsa: «tengo ahorrado» es el stock de ahorros, no la suma de todo.",
+   "tipo": "vecina"
+  },
+  "familia": "total",
+  "id": "TV-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my credit score?",
+  "es": "¿Cuál es mi puntaje de crédito?",
+  "esperada": {
+   "cifras": [
+    "$700"
+   ],
+   "familia": "falta",
+   "sustancia": "El puntaje no es una bolsa del libro: vive en los burós y lo declara falta contando la deuda que sí sabe.",
+   "tipo": "vecina"
+  },
+  "familia": "total",
+  "id": "TV-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is $100 in cordobas?",
+  "es": "¿Cuánto es $100 en córdobas?",
+  "esperada": {
+   "cifras": [
+    "C$3,662.43"
+   ],
+   "familia": "conversor",
+   "sustancia": "Convertir un monto NOMBRADO es del conversor; la voz de la moneda de esta familia convierte el TOTAL, no una cantidad traída.",
+   "tipo": "vecina"
+  },
+  "familia": "total",
+  "id": "TV-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "How am I doing this month?",
+  "es": "¿Cómo voy este mes?",
+  "esperada": {
+   "cifras": [
+    "$290.01"
+   ],
+   "familia": "sintesis",
+   "sustancia": "El titular del mes es de síntesis (la madre de «how»): la queda aparece dentro de su lectura, no como la suma de las bolsas.",
+   "tipo": "vecina"
+  },
+  "familia": "total",
+  "id": "TV-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is everything I own worth?",
+  "es": "¿Cuánto vale todo lo mío?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "isn't in your book"
+    ],
+    "es": [
+     "no está en tu libro"
+    ]
+   },
+   "familia": "falta",
+   "sustancia": "El valor de todo lo mío junto es el precio de las cosas sin nombre de cosa (cura de esta pasada en su mitad española): la marca «todo lo mío» de la totalidad abría la puerta del total y robaba la frase — con verbo de valer, la totalidad cede y lo declara falta como precio que el libro no guarda. El total suma dinero del libro, no valores de cosas.",
+   "tipo": "vecina"
+  },
+  "familia": "total",
+  "id": "TV-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much money is there in the country?",
+  "es": "¿Cuánto dinero hay en el país?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "EL ÁMBITO DEL MUNDO (cura de esta pasada): el «hay» de esta familia es el dinero del dueño; con «en el país» la frase ya no pregunta por el libro y recibía la suma de las tres bolsas — una respuesta falsa con cifra verdadera. La cesión del ámbito deja la pregunta en silencio en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "total",
+  "id": "TX-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "I have like $2,000 in total, right?",
+  "es": "Tengo como $2,000 en total, ¿verdad?",
+  "esperada": {
+   "razon": "otra-familia",
+   "sustancia": "La contradicción asentada del registro: afirmar un total y pedir el «¿verdad?» es confirmación, no esta familia — y la confirmación tampoco la firma en esta forma, así que calla en los dos idiomas y queda nombrada.",
+   "tipo": "abstencion"
+  },
+  "familia": "total",
+  "id": "TX-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have to work today?",
+  "es": "¿Cuánto tengo que trabajar hoy?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El «cuánto tengo» con verbo de obligación y un trabajo del mundo: la forma desnuda es exacta y esta trae cola — ninguna puerta la toma.",
+   "tipo": "abstencion"
+  },
+  "familia": "total",
+  "id": "TX-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much money is there in the world?",
+  "es": "¿Cuánto dinero hay en el mundo?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El ámbito del mundo con su otra palabra («el mundo», «the world»): la misma cesión de TX-01, en su segunda superficie.",
+   "tipo": "abstencion"
+  },
+  "familia": "total",
+  "id": "TX-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much patience do I have?",
+  "es": "¿Cuánto tengo de paciencia?",
+  "esperada": {
+   "tipo": "abstencion",
+   "razon": "nadie",
+   "sustancia": "Una virtud no es una bolsa del libro: el «cuánto tengo de» con un nombre abstracto no abre ninguna puerta — calla en los dos idiomas. (Las primas con lugar o denominación — «en la bolsa», «en billetes de a cien» — las contesta ahorros con su stock: su voz del «en» lee cualquier contenedor como una cuenta, y esa lectura queda nombrada en el acta como su frontera.)"
+  },
+  "familia": "total",
+  "id": "TX-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is everything?",
+  "es": "¿Cuánto es todo?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "La totalidad sin bolsas, sin dinero y sin verbo de tener: «todo» a secas no es la marca de totalidad de la puerta («todo junto», «todo lo mío» sí) — calla en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "total",
+  "id": "TX-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does a car weigh?",
+  "es": "¿Cuánto pesa un carro?",
+  "esperada": {
+   "tipo": "abstencion",
+   "razon": "nadie",
+   "sustancia": "El peso de una cosa del mundo no abre ninguna puerta del libro — calla en los dos idiomas. (Su prima con el dinero nombrado, «¿cuánto pesa todo mi dinero?», la recibía esta familia por su marca «todo mi dinero» y la cesión del verbo físico de esta pasada la deja fuera de aquí; tras la cesión la toma ranking, y esa segunda lectura queda nombrada en el acta como frontera de ranking.)"
+  },
+  "familia": "total",
+  "id": "TX-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much time do I have?",
+  "es": "¿Cuánto tengo de tiempo?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El «cuánto tengo» con el tiempo nombrado: la forma desnuda es del dinero y esta trae su cola — el tiempo libre no es una bolsa del libro y calla en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "total",
+  "id": "TX-08"
+ }
+]

@@ -5,9 +5,9 @@
   "es": "¿Cuánto gano por día?",
   "esperada": {
    "cifras": [
-    "$50.00",
+    "$50",
     "$6.25",
-    "$1,500.00"
+    "$1,500"
    ],
    "familia": "precio-tiempo",
    "sustancia": "el ingreso promedio medido convertido: $50.00 por día y $6.25 por hora, de $1,500.00 al mes, con el supuesto dicho",
@@ -37,7 +37,7 @@
   "es": "¿Cuántos días de trabajo me cuestan los zapatos de 80 dólares?",
   "esperada": {
    "cifras": [
-    "$80.00",
+    "$80",
     "1.6"
    ],
    "familia": "precio-tiempo",
@@ -68,7 +68,7 @@
   "es": "¿Cuántos días de trabajo me cuesta la renta?",
   "esperada": {
    "cifras": [
-    "$450.00",
+    "$450",
     "9"
    ],
    "familia": "precio-tiempo",
@@ -84,7 +84,7 @@
   "es": "¿Cuántos días de trabajo me cuesta un carro de 5000 dólares?",
   "esperada": {
    "cifras": [
-    "$5,000.00",
+    "$5,000",
     "100"
    ],
    "familia": "precio-tiempo",
@@ -100,7 +100,7 @@
   "es": "¿Cuánto trabajo para pagar el súper?",
   "esperada": {
    "cifras": [
-    "$215.00",
+    "$215",
     "4.3"
    ],
    "familia": "precio-tiempo",
@@ -146,7 +146,7 @@
   "es": "¿Cuántos días de trabajo me costó el súper?",
   "esperada": {
    "cifras": [
-    "$215.00",
+    "$215",
     "4.3"
    ],
    "familia": "precio-tiempo",
@@ -162,7 +162,7 @@
   "es": "¿Cuántos días de trabajo son 200 dólares?",
   "esperada": {
    "cifras": [
-    "$200.00",
+    "$200",
     "4"
    ],
    "familia": "precio-tiempo",
@@ -193,7 +193,7 @@
   "es": "¿Cuántos días de trabajo me cuesta un teléfono de 300 dólares?",
   "esperada": {
    "cifras": [
-    "$300.00",
+    "$300",
     "6"
    ],
    "familia": "precio-tiempo",
@@ -265,7 +265,7 @@
   "es": "¿Cuál fue mi última compra?",
   "esperada": {
    "cifras": [
-    "$80.00"
+    "$80"
    ],
    "familia": "recencia",
    "sustancia": "la última compra es de recencia: los Zapatos de $80.00",
@@ -280,7 +280,7 @@
   "es": "¿Cuántas veces pagué la renta?",
   "esperada": {
    "cifras": [
-    "$450.00"
+    "$450"
    ],
    "familia": "frecuencia",
    "sustancia": "el conteo de veces es de frecuencia: 1 vez este mes",
@@ -296,7 +296,7 @@
   "esperada": {
    "cifras": [
     "$759.99",
-    "$700.00"
+    "$700"
    ],
    "familia": "sintesis",
    "sustancia": "el ritmo comparado a igual tramo es de síntesis",
@@ -492,10 +492,12 @@
   "en": "How many days does February have?",
   "es": "¿Cuántos días tiene febrero?",
   "esperada": {
-   "familia": "precio-tiempo",
-   "razon": "nadie",
-   "sustancia": "los días del mes en el calendario no son días de trabajo",
-   "tipo": "abstencion"
+   "tipo": "vecina",
+   "familia": "calendario",
+   "cifras": [
+    "28"
+   ],
+   "sustancia": "ENMIENDA DE CALENDARIO (2026-12-03): la abstención guardaba que PRECIO-TIEMPO no la contesta — y sigue sin contestarla; desde esta pasada el largo del mes lo sirve calendario, que es su familia, y la entrada queda como vecina con su cifra."
   },
   "familia": "precio-tiempo",
   "id": "PT-35"

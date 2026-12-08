@@ -1,0 +1,547 @@
+[
+ {
+  "clase": "construccion",
+  "en": "When do I send remittances, and to whom?",
+  "es": "¿Cuándo envías remesas y a quién?",
+  "esperada": {
+   "cifras": [
+    "$450"
+   ],
+   "familia": "remesas",
+   "sustancia": "La canónica del patrón: la remesa mayor (Mamá, $450.00) con su ritmo de $225.00 por mes con envíos.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much have I sent to Mom this year?",
+  "es": "¿Cuánto he enviado a mamá este año?",
+  "esperada": {
+   "cifras": [
+    "$450"
+   ],
+   "familia": "remesas",
+   "sustancia": "La persona con su año por el puente de parentesco: $450.00 en 3 envíos.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my remittance pattern?",
+  "es": "¿Cuál es mi patrón de remesas?",
+  "esperada": {
+   "cifras": [
+    "$450"
+   ],
+   "familia": "remesas",
+   "sustancia": "El patrón a secas: destinatarios con totales y el ritmo sobre meses con envíos.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much have I sent to Mom?",
+  "es": "¿Cuánto he enviado a mamá?",
+  "esperada": {
+   "cifras": [
+    "$450"
+   ],
+   "familia": "remesas",
+   "sustancia": "La persona sin período: su total de siempre con su último envío, el 12 de octubre.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much have I sent Mom this month?",
+  "es": "¿Cuánto le he mandado a mamá este mes?",
+  "esperada": {
+   "cifras": [
+    "$300"
+   ],
+   "familia": "remesas",
+   "sustancia": "La persona con su mes: $300.00 en 2 envíos. El participio «mandado» no entraba por ninguna puerta de persona.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I send Mom last month?",
+  "es": "¿Cuánto le mandé a mamá el mes pasado?",
+  "esperada": {
+   "cifras": [
+    "$150"
+   ],
+   "familia": "remesas",
+   "sustancia": "La persona con el mes pasado: $150.00, 1 envío — no se rellena con su total.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much have I sent Carlos?",
+  "es": "¿Cuánto le he mandado a Carlos?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "No hay envíos a Carlos anotados"
+    ],
+    "en": [
+     "No sends to Carlos are recorded"
+    ]
+   },
+   "familia": "remesas",
+   "sustancia": "La contradicción del registro: la persona anotada sin envíos se declara. En español salía «$0.00 en total (0 envíos)» por la rama del patrón, porque «mandado» no entraba por la puerta de la persona.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I send Pedro?",
+  "es": "¿Cuánto le mandé a Pedro?",
+  "esperada": {
+   "cifras": [
+    "pedro"
+   ],
+   "familia": "remesas",
+   "sustancia": "La persona que no está en el libro se declara por su nombre: no se le asigna la remesa de otra.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who did I send remittances to last month?",
+  "es": "¿A quién le envié remesas el mes pasado?",
+  "esperada": {
+   "cifras": [
+    "$150",
+    "$100"
+   ],
+   "familia": "remesas",
+   "sustancia": "El quién con ventana: la lista de ese período, Mamá $150.00 y Papá $100.00.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who did I send remittances to in August?",
+  "es": "¿A quién le envié remesas en agosto?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "Tu último envío anotado fue a Papá",
+     "$200"
+    ],
+    "en": [
+     "Your last recorded send was to Papá",
+     "$200"
+    ]
+   },
+   "familia": "remesas",
+   "sustancia": "La ventana vacía dice su cero y nombra el último envío real: Papá, el 18 de octubre.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is a remittance an expense or help?",
+  "es": "¿La remesa es un gasto o una ayuda?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "es una SALIDA",
+     "es un envío a una persona"
+    ],
+    "en": [
+     "it's an OUTFLOW",
+     "it's a sending to a person"
+    ]
+   },
+   "familia": "remesas",
+   "sustancia": "La pregunta por su naturaleza: salida como dinero y envío como papel. La forma inglesa no pasaba ni el asiento de la familia.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "What does the remittance to Mom cost me?",
+  "es": "¿Cuánto me cuesta la remesa a Mamá?",
+  "esperada": {
+   "cifras": [
+    "$450"
+   ],
+   "familia": "remesas",
+   "sustancia": "La descompuesta de una persona: salieron $450.00 y su equivalencia a la tasa anotada. En inglés «Mom» no casaba con «Mamá» en la búsqueda literal y salían los envíos de todos.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much have I sent Dad in total?",
+  "es": "¿Cuánto envío a papá en total?",
+  "esperada": {
+   "cifras": [
+    "$300"
+   ],
+   "familia": "remesas",
+   "sustancia": "El presente «envío» tampoco entraba por la puerta de la persona en español: Papá, $300.00 en 2 envíos.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "What do my remittances cost me?",
+  "es": "¿Cuánto me cuestan las remesas?",
+  "esperada": {
+   "cifras": [
+    "$750"
+   ],
+   "familia": "remesas",
+   "sustancia": "La descompuesta sin persona: el agregado entero, $750.00 en 5 envíos, a la tasa del libro.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I send Al last month?",
+  "es": "¿Cuánto le mandé a Al en el mes pasado?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "No sé a quién te refieres"
+    ],
+    "en": [
+     "I can't tell who you mean"
+    ]
+   },
+   "familia": "remesas",
+   "sustancia": "El nombre comido como apertor: la aclaración con palabras, nunca la suma de todos disfrazada.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I send in remittances a month?",
+  "es": "¿Cuánto envío en remesas al mes?",
+  "esperada": {
+   "cifras": [
+    "$225"
+   ],
+   "familia": "remesas",
+   "sustancia": "La canónica del ritmo: el patrón responde con su ritmo por mes con envíos; la suma de un mes nombrado vive en la familia del período.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "What does the remittance to Nicaragua cost me?",
+  "es": "¿Cuánto me cuesta la remesa a Nicaragua?",
+  "esperada": {
+   "cifras": [
+    "$750"
+   ],
+   "familia": "remesas",
+   "sustancia": "En la forma de costo, «a X» es ranura de destino y X puede ser un país: la descompuesta agregada es la respuesta, no una persona desconocida llamada Nicaragua.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I send last month?",
+  "es": "¿Cuánto mandé el mes pasado?",
+  "esperada": {
+   "cifras": [
+    "$250"
+   ],
+   "familia": "remesas-periodo",
+   "sustancia": "La suma del período sin persona: septiembre, $250.00 en 2 envíos.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I send this month?",
+  "es": "¿Cuánto mandé este mes?",
+  "esperada": {
+   "cifras": [
+    "$500"
+   ],
+   "familia": "remesas-periodo",
+   "sustancia": "El mes en curso: $500.00 en 3 envíos.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I send in August?",
+  "es": "¿Cuánto mandé en agosto?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "Agosto de 2026 no mandaste remesas"
+    ],
+    "en": [
+     "August 2026 you sent no remittances"
+    ]
+   },
+   "familia": "remesas-periodo",
+   "sustancia": "El período vacío se dice vacío con su nombre: agosto de 2026 — jamás rellenado con el total de siempre.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I send yesterday?",
+  "es": "¿Cuánto mandé ayer?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "El día de ayer (21 de octubre) no mandaste remesas"
+    ],
+    "en": [
+     "Yesterday (October 21) you sent no remittances"
+    ]
+   },
+   "familia": "remesas-periodo",
+   "sustancia": "El ancla de un día no estaba en el marcador de la familia y la pregunta callaba: ayer, 21 de octubre, sin envíos, dicho con su fecha.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I send last week?",
+  "es": "¿Cuánto mandé la semana pasada?",
+  "esperada": {
+   "cifras": [
+    "$330"
+   ],
+   "familia": "remesas-periodo",
+   "sustancia": "La semana pasada: $130.00 del 12 y $200.00 del 18, $330.00 en 2 envíos.",
+   "tipo": "responde"
+  },
+  "familia": "remesas",
+  "id": "RM-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "When was my last remittance to Mom?",
+  "es": "¿Cuándo fue mi última remesa a mamá?",
+  "esperada": {
+   "cifras": [
+    "$130"
+   ],
+   "familia": "recencia",
+   "sustancia": "El último envío a una persona es recencia con filtro de remesa, como manda el registro: la del 12 de octubre, $130.00.",
+   "tipo": "vecina"
+  },
+  "familia": "remesas",
+  "id": "RM-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on remittances this month?",
+  "es": "¿Cuánto gasté en remesas este mes?",
+  "esperada": {
+   "cifras": [
+    "$500"
+   ],
+   "familia": "historia",
+   "sustancia": "Con verbo de gasto es historia, y su puerta va primero: $500.00 en 3 gastos.",
+   "tipo": "vecina"
+  },
+  "familia": "remesas",
+  "id": "RM-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "How often do I send remittances?",
+  "es": "¿Cada cuánto envío remesas?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "cada 9 días",
+     "5 veces"
+    ],
+    "en": [
+     "every 9 days",
+     "5 times"
+    ]
+   },
+   "familia": "frecuencia",
+   "sustancia": "La cadencia de los envíos es de frecuencia: cada 9 días en promedio sobre los 5 envíos del libro.",
+   "tipo": "vecina"
+  },
+  "familia": "remesas",
+  "id": "RM-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does it cost to send money to Nicaragua?",
+  "es": "¿Cuánto cuesta mandar dinero a Nicaragua?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "Ese precio no está en tu libro"
+    ],
+    "en": [
+     "That price isn't in your book"
+    ]
+   },
+   "familia": "falta",
+   "sustancia": "El precio de la calle no vive en el libro: falta lo dice con su razón, sin inventar la tarifa de ningún corredor.",
+   "tipo": "vecina"
+  },
+  "familia": "remesas",
+  "id": "RM-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the capital of Nicaragua?",
+  "es": "¿Cuál es la capital de Nicaragua?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "Geografía del mundo: la familia de envíos no corona capitales.",
+   "tipo": "abstencion"
+  },
+  "familia": "remesas",
+  "id": "RM-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who is the president of Nicaragua?",
+  "es": "¿Quién es el presidente de Nicaragua?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El quién del mundo sin remesa: silencio honesto.",
+   "tipo": "abstencion"
+  },
+  "familia": "remesas",
+  "id": "RM-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "What time does the bank open?",
+  "es": "¿A qué hora abre el banco?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El horario de un banco no está en el libro de envíos.",
+   "tipo": "abstencion"
+  },
+  "familia": "remesas",
+  "id": "RM-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "What country is Managua in?",
+  "es": "¿En qué país queda Managua?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "La ciudad nombrada no vuelve la pregunta una remesa.",
+   "tipo": "abstencion"
+  },
+  "familia": "remesas",
+  "id": "RM-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who won last night's game?",
+  "es": "¿Quién ganó el partido de anoche?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "Deporte del mundo: nadie lo sirve.",
+   "tipo": "abstencion"
+  },
+  "familia": "remesas",
+  "id": "RM-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long is a flight to Managua?",
+  "es": "¿Cuánto dura un vuelo a Managua?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "La duración de un vuelo no es un dato del libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "remesas",
+  "id": "RM-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the longest river in Nicaragua?",
+  "es": "¿Cuál es el río más largo de Nicaragua?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El superlativo geográfico con el país de las remesas en la frase: silencio.",
+   "tipo": "abstencion"
+  },
+  "familia": "remesas",
+  "id": "RM-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who wrote Don Quixote?",
+  "es": "¿Quién escribió el Quijote?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "Cultura general: fuera del libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "remesas",
+  "id": "RM-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "What will the weather be like tomorrow?",
+  "es": "¿Qué tiempo hará mañana?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El clima de mañana: Faro no lo hace y la familia de envíos no lo disfraza.",
+   "tipo": "abstencion"
+  },
+  "familia": "remesas",
+  "id": "RM-35"
+ }
+]

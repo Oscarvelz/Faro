@@ -36,7 +36,7 @@
    "familia": "promedio",
    "cifras": [
     "$26.67",
-    "$800.00"
+    "$800"
    ],
    "sustancia": "OLA 698: el ritmo diario con mes nombrado se mide sobre ESE mes (su gasto entre los días de su mes), no sobre el mes en curso con la etiqueta cambiada."
   }
@@ -52,7 +52,7 @@
    "tipo": "responde",
    "familia": "promedio",
    "cifras": [
-    "$50.00"
+    "$50"
    ],
    "sustancia": "OLA 698: la media de un ciudadano se mide sobre sus meses con líneas (la farmacia vive en un solo mes: $50.00), no repartida entre los meses del libro en que no estuvo; «pharmacy» resuelve el concepto Farmacia y el marco «each month» es de esta puerta, no de la suma."
   }

@@ -4,8 +4,8 @@
   "es": "gasté como 900 en cosas este mes, ¿verdad?",
   "esperada": {
    "cifras": [
-    "$1,040.00",
-    "$900.00"
+    "$1,040",
+    "$900"
    ],
    "familia": "confirmacion",
    "tipo": "responde"
@@ -19,8 +19,8 @@
   "es": "en comida se me fueron 200, ¿no?",
   "esperada": {
    "cifras": [
-    "$310.00",
-    "$200.00"
+    "$310",
+    "$200"
    ],
    "familia": "confirmacion",
    "tipo": "responde"
@@ -34,8 +34,8 @@
   "es": "en el súper se me fueron 200, ¿no?",
   "esperada": {
    "cifras": [
-    "$250.00",
-    "$200.00"
+    "$250",
+    "$200"
    ],
    "familia": "confirmacion",
    "tipo": "responde"
@@ -51,7 +51,7 @@
    "tipo": "responde",
    "familia": "deudas",
    "cifras": [
-    "$50.00"
+    "$50"
    ]
   },
   "familia": "deudas",
@@ -63,7 +63,7 @@
   "es": "me deben 250 entre los dos, ¿cierto?",
   "esperada": {
    "cifras": [
-    "$250.00"
+    "$250"
    ],
    "familia": "confirmacion",
    "tipo": "responde"
@@ -77,8 +77,8 @@
   "es": "o sea que ya me pagó la mitad, ¿verdad?",
   "esperada": {
    "cifras": [
-    "$100.00",
-    "$200.00"
+    "$100",
+    "$200"
    ],
    "familia": "confirmacion",
    "tipo": "responde"
@@ -92,8 +92,8 @@
   "es": "¿Carlos ya pagó todo, verdad?",
   "esperada": {
    "cifras": [
-    "$100.00",
-    "$200.00"
+    "$100",
+    "$200"
    ],
    "familia": "confirmacion",
    "tipo": "responde"
@@ -107,8 +107,8 @@
   "es": "gasté más en comida que el mes pasado, ¿no?",
   "esperada": {
    "cifras": [
-    "$310.00",
-    "$230.00"
+    "$310",
+    "$230"
    ],
    "familia": "confirmacion",
    "tipo": "responde"
@@ -136,7 +136,7 @@
   "es": "llevo 500 guardados, ¿cierto?",
   "esperada": {
    "cifras": [
-    "$600.00"
+    "$600"
    ],
    "familia": "confirmacion",
    "tipo": "responde"
@@ -150,7 +150,7 @@
   "es": "¿ya pagué la renta?",
   "esperada": {
    "cifras": [
-    "$450.00"
+    "$450"
    ],
    "familia": "ya-pague",
    "tipo": "responde"

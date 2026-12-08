@@ -5,7 +5,7 @@
   "es": "¿Cuánto tengo ahorrado?",
   "esperada": {
    "cifras": [
-    "$1,000.00"
+    "$1,000"
    ],
    "familia": "ahorros",
    "puerta": "ahorros.stock",
@@ -21,7 +21,7 @@
   "es": "¿Cuánto tengo en mi cuenta de ahorros?",
   "esperada": {
    "cifras": [
-    "$1,000.00"
+    "$1,000"
    ],
    "familia": "ahorros",
    "puerta": "ahorros.stock",
@@ -37,7 +37,7 @@
   "es": "¿De cuánto es mi colchón?",
   "esperada": {
    "cifras": [
-    "$1,000.00"
+    "$1,000"
    ],
    "familia": "ahorros",
    "puerta": "ahorros.colchon",
@@ -53,7 +53,7 @@
   "es": "¿Cuánto gasté en el súper este mes?",
   "esperada": {
    "cifras": [
-    "$340.00"
+    "$340"
    ],
    "familia": "historia",
    "puerta": "estudio.flujo",
@@ -69,7 +69,7 @@
   "es": "¿Cuánto gasté el mes pasado?",
   "esperada": {
    "cifras": [
-    "$150.00"
+    "$150"
    ],
    "familia": "historia",
    "puerta": "estudio.flujo",
@@ -99,7 +99,7 @@
   "es": "¿Cuánto le he mandado a mamá?",
   "esperada": {
    "cifras": [
-    "$320.00"
+    "$320"
    ],
    "familia": "remesas",
    "puerta": "remesas.personas",
@@ -157,7 +157,7 @@
   "es": "¿Cuánto debo en la Visa?",
   "esperada": {
    "cifras": [
-    "$200.00"
+    "$200"
    ],
    "familia": "deudas",
    "puerta": "cobros.tarjetas",
@@ -313,7 +313,7 @@
   "es": "¿Cuánto es 250 más 175?",
   "esperada": {
    "cifras": [
-    "$425.00"
+    "$425"
    ],
    "familia": "calculadora",
    "puerta": "ninguna",
@@ -329,7 +329,7 @@
   "es": "¿Cuánto es el 15% de 200?",
   "esperada": {
    "cifras": [
-    "$30.00"
+    "$30"
    ],
    "familia": "calculadora",
    "puerta": "ninguna",

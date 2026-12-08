@@ -5,7 +5,7 @@
   "es": "¿Cuánto tengo para gustos?",
   "esperada": {
    "cifras": [
-    "$385.00",
+    "$385",
     "$950.01"
    ],
    "familia": "gustos",
@@ -21,7 +21,7 @@
   "es": "¿Cuánto puedo gastar en gustos?",
   "esperada": {
    "cifras": [
-    "$385.00"
+    "$385"
    ],
    "familia": "gustos",
    "sustancia": "la misma capacidad de GU-01",
@@ -36,7 +36,7 @@
   "es": "¿Hay dinero para antojos?",
   "esperada": {
    "cifras": [
-    "$385.00"
+    "$385"
    ],
    "familia": "gustos",
    "sustancia": "sí hay: la capacidad es $385.00",
@@ -51,7 +51,7 @@
   "es": "Dime cuánto tengo para gustos",
   "esperada": {
    "cifras": [
-    "$385.00"
+    "$385"
    ],
    "familia": "gustos",
    "sustancia": "abre con verbo: la capacidad es $385.00",
@@ -66,7 +66,7 @@
   "es": "¿Me puedo dar un gusto?",
   "esperada": {
    "cifras": [
-    "$385.00"
+    "$385"
    ],
    "familia": "gustos",
    "sustancia": "sin monto, la respuesta es la capacidad: $385.00",
@@ -81,7 +81,7 @@
   "es": "¿Cuánto hay para gustos sin tocar mis ahorros?",
   "esperada": {
    "cifras": [
-    "$385.00"
+    "$385"
    ],
    "familia": "gustos",
    "sustancia": "la negación no cambia la cifra: el apartado y el colchón ya están fuera de la resta; capacidad $385.00",
@@ -96,7 +96,7 @@
   "es": "¿Cuánto tengo para gustos este mes?",
   "esperada": {
    "cifras": [
-    "$385.00"
+    "$385"
    ],
    "familia": "gustos",
    "sustancia": "la capacidad del mes: $385.00",
@@ -111,8 +111,8 @@
   "es": "¿Todavía me queda para antojos?",
   "esperada": {
    "cifras": [
-    "$385.00",
-    "$65.00"
+    "$385",
+    "$65"
    ],
    "familia": "gustos",
    "sustancia": "sí, tras los $65.00 ya gastados en gustos quedan $385.00 de la guía",
@@ -128,7 +128,7 @@
   "esperada": {
    "cifras": [
     "$100",
-    "$385.00"
+    "$385"
    ],
    "familia": "gustos",
    "sustancia": "sí: el gusto es $100 y la capacidad $385.00",
@@ -159,7 +159,7 @@
   "esperada": {
    "cifras": [
     "$950.01",
-    "$385.00"
+    "$385"
    ],
    "familia": "gustos",
    "sustancia": "no, y la corrección va primero: libres hay $950.01, pero la regla solo deja $385.00 para gustos",
@@ -204,7 +204,7 @@
   "es": "¿Me alcanza para un antojo de $400?",
   "esperada": {
    "cifras": [
-    "$385.00"
+    "$385"
    ],
    "familia": "gustos",
    "sustancia": "no: la regla deja $385.00 y el antojo es $400",
@@ -234,7 +234,7 @@
   "es": "¿Cuánto llevo en gustos este mes?",
   "esperada": {
    "cifras": [
-    "$65.00"
+    "$65"
    ],
    "familia": "gustos",
    "sustancia": "lo ya gastado en gustos: $65.00 (cine $25 y antojo $40; el internet de $49.99 es de Casa y desde la ola 624 clasifica como necesidad, no como gusto: la foto vieja lo contaba por la tabla condenada en la cacería)",
@@ -249,7 +249,7 @@
   "es": "¿Cuánto he gastado en antojos?",
   "esperada": {
    "cifras": [
-    "$65.00"
+    "$65"
    ],
    "familia": "gustos",
    "sustancia": "lo ya gastado en gustos: $65.00 (cine $25 y antojo $40; el internet de $49.99 es de Casa y desde la ola 624 clasifica como necesidad, no como gusto: la foto vieja lo contaba por la tabla condenada en la cacería)",
@@ -309,7 +309,7 @@
   "es": "¿Cuánto gasté en entretenimiento este mes?",
   "esperada": {
    "cifras": [
-    "$65.00"
+    "$65"
    ],
    "familia": "historia",
    "sustancia": "lo gastado en la categoría entretenimiento es historia: $65.00 (cine y antojo). La forma «salidas» salió del banco por ambigua — paseo o salidas de dinero — y queda nombrada en el acta para el Espacio Lógico",
@@ -326,8 +326,8 @@
    "tipo": "responde",
    "familia": "gustos",
    "cifras": [
-    "$385.00",
-    "$450.00"
+    "$385",
+    "$450"
    ],
    "sustancia": "re-fallada en construcción: la frontera ya estaba asentada por la propia cesión de reglaAnswer (los gustos con regla son de gustos), y el veredicto cruzado de gustos nombra lo que la guía deja ($385.00 tras lo gastado, de los $450.00 de referencia): la sustancia que la pregunta pide vive en esa respuesta"
   },
@@ -340,7 +340,7 @@
   "es": "Si me doy un gusto de $200, ¿cuánto me queda para gustos?",
   "esperada": {
    "cifras": [
-    "$185.00"
+    "$185"
    ],
    "familia": "hipotetico",
    "sustancia": "el condicional camina el supuesto: 385.00 − 200 = $185.00 de capacidad restante",
@@ -451,7 +451,7 @@
   "es": "¿Cuánto es lo más que puedo gastar en un gusto?",
   "esperada": {
    "cifras": [
-    "$385.00"
+    "$385"
    ],
    "familia": "gustos",
    "sustancia": "el techo de un gusto es la capacidad: $385.00",
@@ -481,7 +481,7 @@
   "es": "¿Hay para un antojo hoy?",
   "esperada": {
    "cifras": [
-    "$385.00"
+    "$385"
    ],
    "familia": "gustos",
    "sustancia": "sí: hoy la capacidad es $385.00",
@@ -496,7 +496,7 @@
   "es": "¿Cuánto puedo gastar en gustos sin romper el mes?",
   "esperada": {
    "cifras": [
-    "$385.00"
+    "$385"
    ],
    "familia": "gustos",
    "sustancia": "la forma misma del cap de la familia: $385.00 sin romper el mes",

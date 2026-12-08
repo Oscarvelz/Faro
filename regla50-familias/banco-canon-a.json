@@ -9,8 +9,8 @@
    "tipo": "responde",
    "familia": "regla",
    "cifras": [
-    "$150.00",
-    "$300.00"
+    "$150",
+    "$300"
    ],
    "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
   }
@@ -25,8 +25,8 @@
    "tipo": "responde",
    "familia": "regla",
    "cifras": [
-    "$150.00",
-    "$300.00"
+    "$150",
+    "$300"
    ],
    "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
   }
@@ -41,8 +41,8 @@
    "tipo": "responde",
    "familia": "regla",
    "cifras": [
-    "$150.00",
-    "$300.00"
+    "$150",
+    "$300"
    ],
    "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
   }
@@ -57,8 +57,8 @@
    "tipo": "responde",
    "familia": "regla",
    "cifras": [
-    "$150.00",
-    "$300.00"
+    "$150",
+    "$300"
    ],
    "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
   }
@@ -73,8 +73,8 @@
    "tipo": "responde",
    "familia": "regla",
    "cifras": [
-    "$150.00",
-    "$300.00"
+    "$150",
+    "$300"
    ],
    "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
   }
@@ -89,8 +89,8 @@
    "tipo": "responde",
    "familia": "regla",
    "cifras": [
-    "$150.00",
-    "$300.00"
+    "$150",
+    "$300"
    ],
    "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
   }
@@ -105,8 +105,8 @@
    "tipo": "responde",
    "familia": "regla",
    "cifras": [
-    "$150.00",
-    "$300.00"
+    "$150",
+    "$300"
    ],
    "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
   }
@@ -121,8 +121,8 @@
    "tipo": "responde",
    "familia": "acciones",
    "cifras": [
-    "$300.00",
-    "$2,700.00"
+    "$300",
+    "$2,700"
    ],
    "sustancia": "Sacar es dirección contraria: el colchón suma $300.00 contra su meta de $2,700.00 — faltan $2,400.00 — y la respuesta advierte sin inventar una cifra de salida."
   }
@@ -137,8 +137,8 @@
    "tipo": "responde",
    "familia": "acciones",
    "cifras": [
-    "$300.00",
-    "$2,700.00"
+    "$300",
+    "$2,700"
    ],
    "sustancia": "Sacar es dirección contraria: el colchón suma $300.00 contra su meta de $2,700.00 — faltan $2,400.00 — y la respuesta advierte sin inventar una cifra de salida."
   }
@@ -153,8 +153,8 @@
    "tipo": "responde",
    "familia": "regla",
    "cifras": [
-    "$150.00",
-    "$300.00"
+    "$150",
+    "$300"
    ],
    "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
   },
@@ -173,8 +173,8 @@
    "tipo": "responde",
    "familia": "acciones",
    "cifras": [
-    "$300.00",
-    "$2,700.00"
+    "$300",
+    "$2,700"
    ],
    "sustancia": "Sacar es dirección contraria: el colchón suma $300.00 contra su meta de $2,700.00 — faltan $2,400.00 — y la respuesta advierte sin inventar una cifra de salida."
   },
@@ -193,7 +193,7 @@
    "tipo": "vecina",
    "familia": "ahorros",
    "cifras": [
-    "$300.00"
+    "$300"
    ],
    "sustancia": "El stock sigue siendo del stock: la puerta de la recomendación no lo toca."
   }
@@ -208,7 +208,7 @@
    "tipo": "vecina",
    "familia": "deudas",
    "cifras": [
-    "$700.00"
+    "$700"
    ],
    "sustancia": "La suma de deudas sigue en su familia."
   }
@@ -223,7 +223,7 @@
    "tipo": "vecina",
    "familia": "hipotetico",
    "cifras": [
-    "$150.00"
+    "$150"
    ],
    "sustancia": "El hipotético con porcentaje no trae «recomiendas»: sigue en su casa."
   }
@@ -238,7 +238,7 @@
    "tipo": "vecina",
    "familia": "ahorros",
    "cifras": [
-    "$150.00"
+    "$150"
    ],
    "sustancia": "El flujo medido del mes sigue en ahorros."
   }
@@ -266,7 +266,7 @@
    "tipo": "vecina",
    "familia": "ahorros",
    "cifras": [
-    "$150.00"
+    "$150"
    ],
    "sustancia": "El flujo del mes nombrado sigue en ahorros."
   }
@@ -323,8 +323,8 @@
    "tipo": "responde",
    "familia": "regla",
    "cifras": [
-    "$150.00",
-    "$300.00"
+    "$150",
+    "$300"
    ],
    "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
   }
@@ -339,8 +339,8 @@
    "tipo": "responde",
    "familia": "regla",
    "cifras": [
-    "$150.00",
-    "$300.00"
+    "$150",
+    "$300"
    ],
    "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
   }
@@ -355,8 +355,8 @@
    "tipo": "responde",
    "familia": "regla",
    "cifras": [
-    "$150.00",
-    "$300.00"
+    "$150",
+    "$300"
    ],
    "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
   }
@@ -371,8 +371,8 @@
    "tipo": "responde",
    "familia": "regla",
    "cifras": [
-    "$150.00",
-    "$300.00"
+    "$150",
+    "$300"
    ],
    "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
   }
@@ -387,8 +387,8 @@
    "tipo": "responde",
    "familia": "regla",
    "cifras": [
-    "$150.00",
-    "$300.00"
+    "$150",
+    "$300"
    ],
    "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
   }
@@ -403,8 +403,8 @@
    "tipo": "responde",
    "familia": "acciones",
    "cifras": [
-    "$300.00",
-    "$2,700.00"
+    "$300",
+    "$2,700"
    ],
    "sustancia": "Sacar es dirección contraria: el colchón suma $300.00 contra su meta de $2,700.00 — faltan $2,400.00 — y la respuesta advierte sin inventar una cifra de salida."
   }
@@ -419,8 +419,8 @@
    "tipo": "responde",
    "familia": "regla",
    "cifras": [
-    "$150.00",
-    "$300.00"
+    "$150",
+    "$300"
    ],
    "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
   },
@@ -439,8 +439,8 @@
    "tipo": "responde",
    "familia": "regla",
    "cifras": [
-    "$150.00",
-    "$300.00"
+    "$150",
+    "$300"
    ],
    "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
   },
@@ -459,8 +459,8 @@
    "tipo": "responde",
    "familia": "regla",
    "cifras": [
-    "$150.00",
-    "$300.00"
+    "$150",
+    "$300"
    ],
    "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
   }
@@ -475,8 +475,8 @@
    "tipo": "responde",
    "familia": "regla",
    "cifras": [
-    "$150.00",
-    "$300.00"
+    "$150",
+    "$300"
    ],
    "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
   }
@@ -491,8 +491,8 @@
    "tipo": "responde",
    "familia": "acciones",
    "cifras": [
-    "$300.00",
-    "$2,700.00"
+    "$300",
+    "$2,700"
    ],
    "sustancia": "Sacar es dirección contraria: el colchón suma $300.00 contra su meta de $2,700.00 — faltan $2,400.00 — y la respuesta advierte sin inventar una cifra de salida."
   }
@@ -507,8 +507,8 @@
    "tipo": "responde",
    "familia": "regla",
    "cifras": [
-    "$150.00",
-    "$300.00"
+    "$150",
+    "$300"
    ],
    "sustancia": "La recomendación con la fuente nombrada (el sueldo) sale de la misma regla: el ingreso habitual es el del sueldo."
   }
@@ -523,8 +523,8 @@
    "tipo": "responde",
    "familia": "regla",
    "cifras": [
-    "$150.00",
-    "$300.00"
+    "$150",
+    "$300"
    ],
    "sustancia": "La recomendación de entrada sale de la regla: el 20% del ingreso habitual ($1,500.00) son $300.00, menos los $150.00 netos ya apartados este mes: faltan $150.00. Nunca el stock."
   },
@@ -543,7 +543,7 @@
    "tipo": "vecina",
    "familia": "calculadora",
    "cifras": [
-    "$50.00"
+    "$50"
    ],
    "sustancia": "El porcentaje pelado sobre un número dado es cuenta de calculadora, no recomendación. (El porcentaje sobre el salario propio — «el 20% de mi salario» — queda asentado como frontera en el acta: hoy se reparte entre historia y silencio.)"
   }
@@ -558,7 +558,7 @@
    "tipo": "vecina",
    "familia": "ahorros",
    "cifras": [
-    "$300.00"
+    "$300"
    ],
    "sustancia": "Lo apartado acumulado es stock de ahorros, no recomendación."
   }

@@ -1,1 +1,98 @@
-[{"en":"by 50 30 20, how much am I supposed to spend on the basics","es":"para lo básico cuánto me toca gastar según el 50 30 20","esperada":{"cifras":["$750.00"],"familia":"regla","tipo":"responde"},"familia":"regla","id":"RGF-01","nota":"OLA 665: «lo básico / the basics» es el cubo de necesidades por su nombre de la calle y la voz del reparto («me toca», «supposed to spend») abre con la cifra que la guía deja: el 50% de $1,500.00. La firma con espacios ya no se lee como un gasto de $50 en la capacidad."},{"en":"according to the rule, how much do I get for fun stuff?","es":"según la regla, ¿cuánto me toca para gustos?","esperada":{"cifras":["$450.00"],"familia":"gustos","tipo":"vecina"},"familia":"regla","id":"RGF-02","nota":"OLA 665: la voz del reparto también abre el brazo de la guía en gustos («cuánto me toca», «how much do I get»), y «fun stuff» es rótulo de gustos en la puerta de la cascada y en la cesión de regla: el 30% de $1,500.00."},{"en":"How much of my pay do my needs take up?","es":"¿Mis necesidades cuánto son del sueldo?","esperada":{"cifras":["$700.00"],"familia":"regla","tipo":"responde"},"familia":"regla","id":"RGF-03","nota":"OLA 665: la forma inglesa de la parte del sueldo sin la palabra «percentage» entra por su forma entera en la puerta de regla (la pregunta de RG-09 dicha de otra manera)."},{"en":"how much did I spend going out this month","es":"cuanto gaste en salidas este mes","esperada":{"cifras":["$120.00"],"familia":"historia","tipo":"vecina"},"familia":"regla","id":"RGF-04","nota":"OLA 665: «going out» es el rótulo de la calle del concepto vivo «Salida», como «shoes» de los zapatos: entra como candidato del concepto en el escaneo de filtros y la suma mide la salida, no el mes entero."},{"en":"the salary that came in for October","es":"lo que entró de sueldo en octubre","esperada":{"cifras":["$1,500.00"],"familia":"historia","tipo":"vecina"},"familia":"regla","id":"RGF-05","nota":"OLA 665: la forma relativa inglesa del ingreso («the salary that came in») abre la puerta de la lista como su gemela española («lo que entró»): la lista de entradas del mes nombrado."},{"en":"how much did I spend on basics this month?","es":"¿cuánto gasté en lo básico este mes?","esperada":{"familia":"historia","tipo":"vecina"},"familia":"regla","id":"RGF-06","nota":"OLA 665 · CONTROL: «lo básico» sin el marco de la regla (ni firma, ni nombre, ni voz del reparto) NO entra en regla: la suma del mes es de historia, como antes de la ola."},{"en":"How much should I spend on needs?","es":"¿cuánto debería gastar en necesidades?","esperada":{"cifras":["$750.00","$700.00"],"familia":"regla","tipo":"responde"},"familia":"regla","id":"RGF-07","nota":"Control de la forma asentada de RG-05: el «debería» de necesidades abre con la cifra de la guía y la lectura entera detrás; la ola no la movió."}]
+[
+ {
+  "en": "by 50 30 20, how much am I supposed to spend on the basics",
+  "es": "para lo básico cuánto me toca gastar según el 50 30 20",
+  "esperada": {
+   "cifras": [
+    "$750"
+   ],
+   "familia": "regla",
+   "tipo": "responde"
+  },
+  "familia": "regla",
+  "id": "RGF-01",
+  "nota": "OLA 665: «lo básico / the basics» es el cubo de necesidades por su nombre de la calle y la voz del reparto («me toca», «supposed to spend») abre con la cifra que la guía deja: el 50% de $1,500.00. La firma con espacios ya no se lee como un gasto de $50 en la capacidad."
+ },
+ {
+  "en": "according to the rule, how much do I get for fun stuff?",
+  "es": "según la regla, ¿cuánto me toca para gustos?",
+  "esperada": {
+   "cifras": [
+    "$450"
+   ],
+   "familia": "gustos",
+   "tipo": "vecina"
+  },
+  "familia": "regla",
+  "id": "RGF-02",
+  "nota": "OLA 665: la voz del reparto también abre el brazo de la guía en gustos («cuánto me toca», «how much do I get»), y «fun stuff» es rótulo de gustos en la puerta de la cascada y en la cesión de regla: el 30% de $1,500.00."
+ },
+ {
+  "en": "How much of my pay do my needs take up?",
+  "es": "¿Mis necesidades cuánto son del sueldo?",
+  "esperada": {
+   "cifras": [
+    "$700"
+   ],
+   "familia": "regla",
+   "tipo": "responde"
+  },
+  "familia": "regla",
+  "id": "RGF-03",
+  "nota": "OLA 665: la forma inglesa de la parte del sueldo sin la palabra «percentage» entra por su forma entera en la puerta de regla (la pregunta de RG-09 dicha de otra manera)."
+ },
+ {
+  "en": "how much did I spend going out this month",
+  "es": "cuanto gaste en salidas este mes",
+  "esperada": {
+   "cifras": [
+    "$120"
+   ],
+   "familia": "historia",
+   "tipo": "vecina"
+  },
+  "familia": "regla",
+  "id": "RGF-04",
+  "nota": "OLA 665: «going out» es el rótulo de la calle del concepto vivo «Salida», como «shoes» de los zapatos: entra como candidato del concepto en el escaneo de filtros y la suma mide la salida, no el mes entero."
+ },
+ {
+  "en": "the salary that came in for October",
+  "es": "lo que entró de sueldo en octubre",
+  "esperada": {
+   "cifras": [
+    "$1,500"
+   ],
+   "familia": "historia",
+   "tipo": "vecina"
+  },
+  "familia": "regla",
+  "id": "RGF-05",
+  "nota": "OLA 665: la forma relativa inglesa del ingreso («the salary that came in») abre la puerta de la lista como su gemela española («lo que entró»): la lista de entradas del mes nombrado."
+ },
+ {
+  "en": "how much did I spend on basics this month?",
+  "es": "¿cuánto gasté en lo básico este mes?",
+  "esperada": {
+   "familia": "historia",
+   "tipo": "vecina"
+  },
+  "familia": "regla",
+  "id": "RGF-06",
+  "nota": "OLA 665 · CONTROL: «lo básico» sin el marco de la regla (ni firma, ni nombre, ni voz del reparto) NO entra en regla: la suma del mes es de historia, como antes de la ola."
+ },
+ {
+  "en": "How much should I spend on needs?",
+  "es": "¿cuánto debería gastar en necesidades?",
+  "esperada": {
+   "cifras": [
+    "$750",
+    "$700"
+   ],
+   "familia": "regla",
+   "tipo": "responde"
+  },
+  "familia": "regla",
+  "id": "RGF-07",
+  "nota": "Control de la forma asentada de RG-05: el «debería» de necesidades abre con la cifra de la guía y la lectura entera detrás; la ola no la movió."
+ }
+]

@@ -47,7 +47,7 @@
    "familia": "frecuencia",
    "cifras": [
     "2",
-    "$10.00"
+    "$10"
    ],
    "sustancia": "OLA 656: el perfecto acumulativo sin período cuenta el libro entero (2 veces), no el mes en curso (1) — y con cobros iguales el veredicto dice el monto de cada uno ($10.00 en este libro), como el total por persona de la 655."
   }
@@ -111,8 +111,8 @@
    "tipo": "responde",
    "familia": "frecuencia",
    "cifras": [
-    "$10.00",
-    "$30.00"
+    "$10",
+    "$30"
    ],
    "sustancia": "OLA 680: la lista de suscripciones también se pide en primera persona («tengo suscrito», «am i subscribed to»): la lista del libro entero, Música $10.00 y Gimnasio $30.00 con sus vencimientos."
   }
@@ -129,7 +129,7 @@
    "familia": "frecuencia",
    "cifras": [
     "31",
-    "$450.00"
+    "$450"
    ],
    "sustancia": "OLA 680: la cadencia dice el monto cuando todos los cobros valen lo mismo: la Renta va cada 31 días, de $450.00 cada una."
   }
@@ -145,7 +145,7 @@
    "tipo": "responde",
    "familia": "recencia",
    "cifras": [
-    "$180.00"
+    "$180"
    ],
    "sustancia": "OLA 680 (vecina): «grocery shopping» es el viaje al súper, no la clase compras: la última vez es el Súper de $180.00 del 10 de octubre, no la última compra cualquiera."
   }

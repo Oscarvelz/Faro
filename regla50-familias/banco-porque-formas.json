@@ -72,9 +72,9 @@
    "tipo": "responde",
    "familia": "porque",
    "cifras": [
-    "$340.00",
-    "$250.00",
-    "$90.00"
+    "$340",
+    "$250",
+    "$90"
    ],
    "sustancia": "OLA 686: sin conversación, la cifra nombrada con su concepto se despliega del libro: el súper del mes suma $340.00 de sus dos líneas."
   }
@@ -104,7 +104,7 @@
    "tipo": "responde",
    "familia": "porque",
    "cifras": [
-    "$170.00"
+    "$170"
    ],
    "sustancia": "OLA 686: la remesa nombrada se despliega de su línea del mes."
   }
@@ -119,7 +119,7 @@
    "tipo": "responde",
    "familia": "porque",
    "cifras": [
-    "$1,000.00"
+    "$1,000"
    ],
    "sustancia": "OLA 686: la cifra que es el saldo de una cuenta se despliega nombrando la cuenta."
   }
@@ -134,7 +134,7 @@
    "tipo": "responde",
    "familia": "porque",
    "cifras": [
-    "$120.00"
+    "$120"
    ],
    "sustancia": "OLA 686: la gasolina nombrada se despliega de su línea del mes."
   }

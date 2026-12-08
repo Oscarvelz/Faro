@@ -48,8 +48,8 @@
    "tipo": "responde",
    "familia": "factibilidad",
    "cifras": [
-    "$200.00",
-    "$700.00"
+    "$200",
+    "$700"
    ],
    "sustancia": "OLA 695: el pago cabe en su día y el veredicto también camina el resto del mes — la Cuota del carro de $700.00 del día 30 rompe el mes y se nombra, con el saldo en que quedaría."
   }
@@ -65,8 +65,8 @@
    "tipo": "responde",
    "familia": "factibilidad",
    "cifras": [
-    "$30.00",
-    "$700.00"
+    "$30",
+    "$700"
    ],
    "sustancia": "OLA 695: aun pegado al fin del mes, lo que viene al día siguiente entra en el veredicto — el día ajusta y el mes no cierra, y las dos cosas se dicen."
   }

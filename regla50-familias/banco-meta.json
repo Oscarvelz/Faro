@@ -1,1 +1,553 @@
-[{"clase":"construccion","en":"How much do I need to save a month to reach $2,000 in 10 months?","es":"¿Cuánto tengo que ahorrar al mes para llegar a $2,000 en 10 meses?","esperada":{"cifras":["$152.00","$2,000.00","$480.00","$1,520.00"],"familia":"meta","sustancia":"La cuenta recta: (2,000 − 480) ÷ 10 = $152.00 al mes, con el piso del ingreso al lado.","tipo":"responde"},"familia":"meta","id":"ME-01"},{"clase":"construccion","en":"How much should I save to have $5,000 in a year?","es":"¿Cuánto debo ahorrar para tener $5,000 en un año?","esperada":{"cifras":["$376.67","$5,000.00","$4,520.00"],"familia":"meta","sustancia":"El año son 12 meses: (5,000 − 480) ÷ 12 = $376.67 al mes.","tipo":"responde"},"familia":"meta","id":"ME-02"},{"clase":"construccion","en":"How much should I save to have $5,000 by December?","es":"¿Cuánto debo ahorrar para tener $5,000 en diciembre?","esperada":{"cifras":["$2,260.00","$5,000.00"],"familia":"meta","sustancia":"El mes nombrado es el plazo: de octubre a diciembre hay 2 meses; (5,000 − 480) ÷ 2 = $2,260.00.","tipo":"responde"},"familia":"meta","id":"ME-03"},{"clase":"construccion","en":"How much am I missing to reach $1,000?","es":"¿Cuánto me falta para llegar a $1,000?","esperada":{"cifras":["$520.00","$1,000.00","$480.00"],"familia":"meta","sustancia":"La brecha sin plazo: 1,000 − 480 = $520.00. Su gemela inglesa era el hueco de la llegada: la necesidad con su llegada y su cifra no traía contexto de guardado y moría en silencio.","tipo":"responde"},"familia":"meta","id":"ME-04"},{"clase":"construccion","en":"How much am I missing to reach $400?","es":"¿Cuánto me falta para llegar a $400?","esperada":{"cifras":["$400.00","$480.00"],"familia":"meta","sustancia":"Ya llegaste: el guardado ($480) pasa la meta ($400) y la familia lo dice sin mandar a ahorrar de más.","tipo":"responde"},"familia":"meta","id":"ME-05"},{"clase":"construccion","en":"How much am I missing to have 3 months of cushion?","es":"¿Cuánto me falta para tener 3 meses de colchón?","esperada":{"cifras":["$2,070.00","$2,400.00","$800.00","$330.00"],"familia":"meta","sustancia":"El 3 es de MESES, no un monto de $3.00: la meta es 3 × el mes esencial medido ($800) = $2,400, contra el colchón de hoy ($330): faltan $2,070. Antes la familia leía el 3 como la cifra-meta y declaraba la meta cumplida.","tipo":"responde"},"familia":"meta","id":"ME-06"},{"clase":"construccion","en":"Will I reach $1,000 by the end of the year setting aside $100 a month?","es":"¿Llego a $1,000 para fin de año apartando $100 al mes?","esperada":{"cifras":["$680.00","$320.00","$260.00","$1,000.00"],"familia":"meta","sustancia":"La caminata del aporte traído (la deuda de proyección): 480 + 100 × 2 meses = $680 < $1,000 — no llega, faltan $320 a la fecha y harían falta $260 al mes. Antes la familia contestaba la brecha a secas, ignorando el aporte y la fecha.","tipo":"responde"},"familia":"meta","id":"ME-07"},{"clase":"construccion","en":"Will I reach $600 by the end of the year setting aside $100 a month?","es":"¿Llego a $600 para fin de año apartando $100 al mes?","esperada":{"cifras":["$680.00","$600.00","$80.00"],"familia":"meta","sustancia":"La misma caminata, llegando: 480 + 200 = $680, pasa la meta de $600 por $80.","tipo":"responde"},"familia":"meta","id":"ME-08"},{"clase":"construccion","en":"Will I reach $1,000 by the end of the year setting aside $25 a week?","es":"¿Llego a $1,000 para fin de año apartando $25 a la semana?","esperada":{"cifras":["$730.00","$270.00","$1,000.00"],"familia":"meta","sustancia":"La caminata semanal: del 22 de octubre al 31 de diciembre caben 10 semanas; 480 + 25 × 10 = $730, faltan $270.","tipo":"responde"},"familia":"meta","id":"ME-09"},{"clase":"construccion","en":"How long would it take me to save up $1,000?","es":"¿Cuánto tardaría en juntar $1,000?","esperada":{"cifras":["$160.00","$520.00","$1,000.00"],"familia":"meta","sustancia":"El cuándo sale del ritmo medido: faltan $520 y el ritmo es $160 al mes — 3.25, o sea unos 4 meses.","tipo":"responde"},"familia":"meta","id":"ME-10"},{"clase":"construccion","en":"In how many months do I save up $2,000 setting aside the usual?","es":"¿En cuántos meses junto $2,000 apartando lo de siempre?","esperada":{"cifras":["$160.00","$1,520.00","$2,000.00"],"familia":"meta","sustancia":"«Lo de siempre» es el ritmo medido ($160): faltan $1,520 — 9.5, o sea unos 10 meses. La forma «¿en cuántos meses junto…?» no se oía y su gemela inglesa caía en el stock de ahorros.","tipo":"responde"},"familia":"meta","id":"ME-11"},{"clase":"construccion","en":"How much am I missing to complete the emergency fund?","es":"¿Cuánto me falta para completar el fondo de emergencia?","esperada":{"cifras":["$480.00"],"familia":"meta","sustancia":"La meta nombrada sin monto: el libro no guarda montos-meta por fondo, y la familia declara el dato que falta con el guardado en la mano ($480) en vez de callar o inventar.","tipo":"responde"},"familia":"meta","id":"ME-12"},{"clase":"construccion","en":"How much do I need to set aside a month for the December trip?","es":"¿Cuánto tengo que guardar al mes para el viaje de diciembre?","esperada":{"cifras":["$480.00"],"familia":"meta","sustancia":"Con el plazo legible (diciembre, 2 meses) y sin monto, la respuesta pide el único dato que falta y ya cuenta los meses — no calla.","tipo":"responde"},"familia":"meta","id":"ME-13"},{"clase":"construccion","en":"How much do I need to save a month to reach $2,000 in 10 months at 12%?","es":"¿Cuánto tengo que ahorrar al mes para llegar a $2,000 en 10 meses al 12%?","esperada":{"cifras":["$140.49","$530.22","$2,000.00"],"familia":"meta","sustancia":"Con la tasa traída, el fondo de amortización: lo guardado crece a $530.22 y el apartado es $140.49. Su forma española la robaba la tasa de ahorro antes de esta pasada.","tipo":"responde"},"familia":"meta","id":"ME-14"},{"clase":"construccion","en":"How much am I missing for the five hundred I want to save?","es":"¿Cuánto me falta para los quinientos que quiero guardar?","esperada":{"cifras":["$20.00","$500.00"],"familia":"meta","sustancia":"La meta dicha en letras es la cifra-meta: 500 − 480 = $20. Antes caía en la declaración de monto ausente, porque el lector de cifras no lee letras.","tipo":"responde"},"familia":"meta","id":"ME-15"},{"clase":"construccion","en":"Is what I've saved enough for the trip?","es":"¿Me alcanza lo ahorrado para el viaje?","esperada":{"cifras":["$480.00"],"familia":"meta","sustancia":"El alcance con el stock nombrado y la cosa sin precio: la familia declara que el monto de esa meta no vive en el libro, con el guardado ($480) en la mano. La suficiencia con propósito es de esta familia (ahorros la cede desde su pase).","tipo":"responde"},"familia":"meta","id":"ME-16"},{"clase":"construccion","en":"Will I reach the goal for the car?","es":"¿Voy a llegar a la meta del carro?","esperada":{"cifras":["$480.00"],"familia":"meta","sustancia":"El alcance con su cosa y sin monto: la declaración de la meta. Su forma española moría porque la reparación de erratas vuelve «llegar» en «llega» y la puerta oía el infinitivo que ya no estaba.","tipo":"responde"},"familia":"meta","id":"ME-17"},{"clase":"construccion","en":"Will I have the $900 for the trip in December?","es":"¿Tendré los $900 para el viaje en diciembre?","esperada":{"cifras":["$210.00","$900.00","$420.00"],"familia":"meta","sustancia":"El «tendré» con su monto y su mes: (900 − 480) ÷ 2 = $210 al mes. Su gemela inglesa («will I have the $900») no era una forma de alcance oída.","tipo":"responde"},"familia":"meta","id":"ME-18"},{"clase":"construccion","en":"How much am I missing to reach exactly $480?","es":"¿Cuánto me falta para llegar a $480?","esperada":{"cifras":["$480.00"],"familia":"meta","sustancia":"La meta igual al stock: la brecha es cero y la familia dice «ya lo tienes», sin apartado inventado.","tipo":"responde"},"familia":"meta","id":"ME-19"},{"clase":"construccion","en":"In which month do I put together the $1,000?","es":"¿En qué mes junto los $1,000?","esperada":{"cifras":["$160.00","$520.00","$1,000.00"],"familia":"meta","sustancia":"El cuándo con su cifra: al ritmo medido ($160) los $520 que faltan toman unos 4 meses. Su gemela inglesa («in which month do I put together») no era una forma del cuándo oída.","tipo":"responde"},"familia":"meta","id":"ME-20"},{"clase":"construccion","en":"How many months does what I've saved last me?","es":"¿Cuántos meses me dura lo ahorrado?","esperada":{"cifras":["$480.00","$800.00","18"],"familia":"respaldo","sustancia":"La duración del guardado es de respaldo: 480 ÷ 800 = 0.6 meses — no llega al mes entero y se dice en días (18).","tipo":"vecina"},"familia":"meta","id":"ME-21"},{"clase":"construccion","en":"How much does my brother have saved?","es":"¿Cuánto tiene ahorrado mi hermano?","esperada":{"cifras":[],"familia":"falta","sustancia":"El guardado ajeno es falta: el libro guarda solo lo del dueño y la declaración lo nombra.","tipo":"vecina"},"familia":"meta","id":"ME-22"},{"clase":"construccion","en":"How much do I spend a month on average?","es":"¿Cuánto gasto al mes en promedio?","esperada":{"cifras":["$800.00"],"familia":"promedio","sustancia":"El promedio medido del gasto ($800) es de promedio, no una meta.","tipo":"vecina"},"familia":"meta","id":"ME-23"},{"clase":"construccion","en":"My savings are $500, right?","es":"Mis ahorros son $500, ¿verdad?","esperada":{"cifras":["$480.00","$500.00","$20.00"],"familia":"confirmacion","sustancia":"La afirmación se juzga: no son $500, son $480 — la diferencia es $20.","tipo":"vecina"},"familia":"meta","id":"ME-24"},{"clase":"construccion","en":"Can I pay $200 on the 28th?","es":"¿Puedo pagar $200 el día 28?","esperada":{"cifras":["$520.00","$200.00","$320.00"],"familia":"factibilidad","sustancia":"El pago en su día se camina con la queda ($520): pagando $200 quedan $320. Es la prueba del mes, no una meta.","tipo":"vecina"},"familia":"meta","id":"ME-25"},{"clase":"construccion","en":"How much should I be saving?","es":"¿Cuánto debería estar ahorrando?","esperada":{"cifras":["$2,400.00","$330.00","$2,070.00"],"familia":"ahorros","sustancia":"El «debería» a secas se mide con la vara propia en ahorros: la meta de colchón ($2,400) contra el colchón de hoy ($330).","tipo":"vecina"},"familia":"meta","id":"ME-26"},{"clase":"construccion","en":"How much am I missing to have a month of expenses saved?","es":"¿Cuánto me falta para tener un mes de gastos guardado?","esperada":{"cifras":{"en":["$480.00"],"es":["$320.00","$800.00"]},"familia":"ahorros","sustancia":"La vara a secas («un mes de gastos») es la medida de ahorros, no una meta traída: en español da la brecha entera ($320 para el mes de $800); en inglés sirve el stock — gemelas divergentes asentadas, la familia es la misma.","tipo":"vecina"},"familia":"meta","id":"ME-27"},{"clase":"construccion","en":"How much am I missing to retire?","es":"¿Cuánto me falta para jubilarme?","esperada":{"familia":"meta","razon":"nadie","sustancia":"Sin cifra-meta ni cosa con precio, no hay brecha que despejar: «jubilarme» no es una cosa nombrada y la declaración de la meta ya no se sirve a un «para» cualquiera.","tipo":"abstencion"},"familia":"meta","id":"ME-28"},{"clase":"construccion","en":"How much does a car cost?","es":"¿Cuánto cuesta un carro?","esperada":{"familia":"meta","razon":"falta-dato","sustancia":"El precio de la calle no vive en el libro: falta lo declara.","tipo":"abstencion"},"familia":"meta","id":"ME-29"},{"clase":"construccion","en":"How much does my neighbor earn?","es":"¿Cuánto gana mi vecino?","esperada":{"familia":"meta","razon":"falta-dato","sustancia":"El ingreso ajeno no vive en el libro: falta lo declara.","tipo":"abstencion"},"familia":"meta","id":"ME-30"},{"clase":"construccion","en":"How much am I missing to be rich?","es":"¿Cuánto me falta para ser rico?","esperada":{"familia":"meta","razon":"nadie","sustancia":"«Ser rico» no es una meta con cifra ni una cosa: no hay distancia que medir y nadie la inventa.","tipo":"abstencion"},"familia":"meta","id":"ME-31"},{"clase":"construccion","en":"How much does my brother still need for his car?","es":"¿Cuánto le falta a mi hermano para su carro?","esperada":{"familia":"meta","razon":"falta-dato","sustancia":"La brecha ajena es falta: ni su guardado ni su meta viven en este libro. Su forma española callaba antes de esta pasada; la inglesa ya declaraba.","tipo":"abstencion"},"familia":"meta","id":"ME-32"},{"clase":"construccion","en":"How much will the trip cost next year?","es":"¿Cuánto costará el viaje el año que viene?","esperada":{"familia":"meta","razon":"nadie","sustancia":"El precio futuro de una cosa no está en el libro ni se estima: silencio honesto.","tipo":"abstencion"},"familia":"meta","id":"ME-33"},{"clase":"construccion","en":"How much am I missing to pay the card?","es":"¿Cuánto me falta para pagar la tarjeta?","esperada":{"familia":"meta","razon":"nadie","sustancia":"Pagar una deuda no es una meta de guardado: la cosa vetada (pagar, la tarjeta) deja la frase fuera de esta familia y nadie la sirve como brecha.","tipo":"abstencion"},"familia":"meta","id":"ME-34"},{"clase":"construccion","en":"How much should my brother save?","es":"¿Cuánto debería ahorrar mi hermano?","esperada":{"familia":"meta","razon":"falta-dato","sustancia":"El «debería» ajeno es falta: su ingreso y su guardado no viven en este libro.","tipo":"abstencion"},"familia":"meta","id":"ME-35"}]
+[
+ {
+  "clase": "construccion",
+  "en": "How much do I need to save a month to reach $2,000 in 10 months?",
+  "es": "¿Cuánto tengo que ahorrar al mes para llegar a $2,000 en 10 meses?",
+  "esperada": {
+   "cifras": [
+    "$152",
+    "$2,000",
+    "$480",
+    "$1,520"
+   ],
+   "familia": "meta",
+   "sustancia": "La cuenta recta: (2,000 − 480) ÷ 10 = $152.00 al mes, con el piso del ingreso al lado.",
+   "tipo": "responde"
+  },
+  "familia": "meta",
+  "id": "ME-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should I save to have $5,000 in a year?",
+  "es": "¿Cuánto debo ahorrar para tener $5,000 en un año?",
+  "esperada": {
+   "cifras": [
+    "$376.67",
+    "$5,000",
+    "$4,520"
+   ],
+   "familia": "meta",
+   "sustancia": "El año son 12 meses: (5,000 − 480) ÷ 12 = $376.67 al mes.",
+   "tipo": "responde"
+  },
+  "familia": "meta",
+  "id": "ME-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should I save to have $5,000 by December?",
+  "es": "¿Cuánto debo ahorrar para tener $5,000 en diciembre?",
+  "esperada": {
+   "cifras": [
+    "$2,260",
+    "$5,000"
+   ],
+   "familia": "meta",
+   "sustancia": "El mes nombrado es el plazo: de octubre a diciembre hay 2 meses; (5,000 − 480) ÷ 2 = $2,260.00.",
+   "tipo": "responde"
+  },
+  "familia": "meta",
+  "id": "ME-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much am I missing to reach $1,000?",
+  "es": "¿Cuánto me falta para llegar a $1,000?",
+  "esperada": {
+   "cifras": [
+    "$520",
+    "$1,000",
+    "$480"
+   ],
+   "familia": "meta",
+   "sustancia": "La brecha sin plazo: 1,000 − 480 = $520.00. Su gemela inglesa era el hueco de la llegada: la necesidad con su llegada y su cifra no traía contexto de guardado y moría en silencio.",
+   "tipo": "responde"
+  },
+  "familia": "meta",
+  "id": "ME-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much am I missing to reach $400?",
+  "es": "¿Cuánto me falta para llegar a $400?",
+  "esperada": {
+   "cifras": [
+    "$400",
+    "$480"
+   ],
+   "familia": "meta",
+   "sustancia": "Ya llegaste: el guardado ($480) pasa la meta ($400) y la familia lo dice sin mandar a ahorrar de más.",
+   "tipo": "responde"
+  },
+  "familia": "meta",
+  "id": "ME-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much am I missing to have 3 months of cushion?",
+  "es": "¿Cuánto me falta para tener 3 meses de colchón?",
+  "esperada": {
+   "cifras": [
+    "$2,070",
+    "$2,400",
+    "$800",
+    "$330"
+   ],
+   "familia": "meta",
+   "sustancia": "El 3 es de MESES, no un monto de $3.00: la meta es 3 × el mes esencial medido ($800) = $2,400, contra el colchón de hoy ($330): faltan $2,070. Antes la familia leía el 3 como la cifra-meta y declaraba la meta cumplida.",
+   "tipo": "responde"
+  },
+  "familia": "meta",
+  "id": "ME-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will I reach $1,000 by the end of the year setting aside $100 a month?",
+  "es": "¿Llego a $1,000 para fin de año apartando $100 al mes?",
+  "esperada": {
+   "cifras": [
+    "$680",
+    "$320",
+    "$260",
+    "$1,000"
+   ],
+   "familia": "meta",
+   "sustancia": "La caminata del aporte traído (la deuda de proyección): 480 + 100 × 2 meses = $680 < $1,000 — no llega, faltan $320 a la fecha y harían falta $260 al mes. Antes la familia contestaba la brecha a secas, ignorando el aporte y la fecha.",
+   "tipo": "responde"
+  },
+  "familia": "meta",
+  "id": "ME-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will I reach $600 by the end of the year setting aside $100 a month?",
+  "es": "¿Llego a $600 para fin de año apartando $100 al mes?",
+  "esperada": {
+   "cifras": [
+    "$680",
+    "$600",
+    "$80"
+   ],
+   "familia": "meta",
+   "sustancia": "La misma caminata, llegando: 480 + 200 = $680, pasa la meta de $600 por $80.",
+   "tipo": "responde"
+  },
+  "familia": "meta",
+  "id": "ME-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will I reach $1,000 by the end of the year setting aside $25 a week?",
+  "es": "¿Llego a $1,000 para fin de año apartando $25 a la semana?",
+  "esperada": {
+   "cifras": [
+    "$730",
+    "$270",
+    "$1,000"
+   ],
+   "familia": "meta",
+   "sustancia": "La caminata semanal: del 22 de octubre al 31 de diciembre caben 10 semanas; 480 + 25 × 10 = $730, faltan $270.",
+   "tipo": "responde"
+  },
+  "familia": "meta",
+  "id": "ME-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "How long would it take me to save up $1,000?",
+  "es": "¿Cuánto tardaría en juntar $1,000?",
+  "esperada": {
+   "cifras": [
+    "$160",
+    "$520",
+    "$1,000"
+   ],
+   "familia": "meta",
+   "sustancia": "El cuándo sale del ritmo medido: faltan $520 y el ritmo es $160 al mes — 3.25, o sea unos 4 meses.",
+   "tipo": "responde"
+  },
+  "familia": "meta",
+  "id": "ME-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "In how many months do I save up $2,000 setting aside the usual?",
+  "es": "¿En cuántos meses junto $2,000 apartando lo de siempre?",
+  "esperada": {
+   "cifras": [
+    "$160",
+    "$1,520",
+    "$2,000"
+   ],
+   "familia": "meta",
+   "sustancia": "«Lo de siempre» es el ritmo medido ($160): faltan $1,520 — 9.5, o sea unos 10 meses. La forma «¿en cuántos meses junto…?» no se oía y su gemela inglesa caía en el stock de ahorros.",
+   "tipo": "responde"
+  },
+  "familia": "meta",
+  "id": "ME-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much am I missing to complete the emergency fund?",
+  "es": "¿Cuánto me falta para completar el fondo de emergencia?",
+  "esperada": {
+   "cifras": [
+    "$480"
+   ],
+   "familia": "meta",
+   "sustancia": "La meta nombrada sin monto: el libro no guarda montos-meta por fondo, y la familia declara el dato que falta con el guardado en la mano ($480) en vez de callar o inventar.",
+   "tipo": "responde"
+  },
+  "familia": "meta",
+  "id": "ME-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I need to set aside a month for the December trip?",
+  "es": "¿Cuánto tengo que guardar al mes para el viaje de diciembre?",
+  "esperada": {
+   "cifras": [
+    "$480"
+   ],
+   "familia": "meta",
+   "sustancia": "Con el plazo legible (diciembre, 2 meses) y sin monto, la respuesta pide el único dato que falta y ya cuenta los meses — no calla.",
+   "tipo": "responde"
+  },
+  "familia": "meta",
+  "id": "ME-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I need to save a month to reach $2,000 in 10 months at 12%?",
+  "es": "¿Cuánto tengo que ahorrar al mes para llegar a $2,000 en 10 meses al 12%?",
+  "esperada": {
+   "cifras": [
+    "$140.49",
+    "$530.22",
+    "$2,000"
+   ],
+   "familia": "meta",
+   "sustancia": "Con la tasa traída, el fondo de amortización: lo guardado crece a $530.22 y el apartado es $140.49. Su forma española la robaba la tasa de ahorro antes de esta pasada.",
+   "tipo": "responde"
+  },
+  "familia": "meta",
+  "id": "ME-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much am I missing for the five hundred I want to save?",
+  "es": "¿Cuánto me falta para los quinientos que quiero guardar?",
+  "esperada": {
+   "cifras": [
+    "$20",
+    "$500"
+   ],
+   "familia": "meta",
+   "sustancia": "La meta dicha en letras es la cifra-meta: 500 − 480 = $20. Antes caía en la declaración de monto ausente, porque el lector de cifras no lee letras.",
+   "tipo": "responde"
+  },
+  "familia": "meta",
+  "id": "ME-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is what I've saved enough for the trip?",
+  "es": "¿Me alcanza lo ahorrado para el viaje?",
+  "esperada": {
+   "cifras": [
+    "$480"
+   ],
+   "familia": "meta",
+   "sustancia": "El alcance con el stock nombrado y la cosa sin precio: la familia declara que el monto de esa meta no vive en el libro, con el guardado ($480) en la mano. La suficiencia con propósito es de esta familia (ahorros la cede desde su pase).",
+   "tipo": "responde"
+  },
+  "familia": "meta",
+  "id": "ME-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will I reach the goal for the car?",
+  "es": "¿Voy a llegar a la meta del carro?",
+  "esperada": {
+   "cifras": [
+    "$480"
+   ],
+   "familia": "meta",
+   "sustancia": "El alcance con su cosa y sin monto: la declaración de la meta. Su forma española moría porque la reparación de erratas vuelve «llegar» en «llega» y la puerta oía el infinitivo que ya no estaba.",
+   "tipo": "responde"
+  },
+  "familia": "meta",
+  "id": "ME-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "Will I have the $900 for the trip in December?",
+  "es": "¿Tendré los $900 para el viaje en diciembre?",
+  "esperada": {
+   "cifras": [
+    "$210",
+    "$900",
+    "$420"
+   ],
+   "familia": "meta",
+   "sustancia": "El «tendré» con su monto y su mes: (900 − 480) ÷ 2 = $210 al mes. Su gemela inglesa («will I have the $900») no era una forma de alcance oída.",
+   "tipo": "responde"
+  },
+  "familia": "meta",
+  "id": "ME-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much am I missing to reach exactly $480?",
+  "es": "¿Cuánto me falta para llegar a $480?",
+  "esperada": {
+   "cifras": [
+    "$480"
+   ],
+   "familia": "meta",
+   "sustancia": "La meta igual al stock: la brecha es cero y la familia dice «ya lo tienes», sin apartado inventado.",
+   "tipo": "responde"
+  },
+  "familia": "meta",
+  "id": "ME-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "In which month do I put together the $1,000?",
+  "es": "¿En qué mes junto los $1,000?",
+  "esperada": {
+   "cifras": [
+    "$160",
+    "$520",
+    "$1,000"
+   ],
+   "familia": "meta",
+   "sustancia": "El cuándo con su cifra: al ritmo medido ($160) los $520 que faltan toman unos 4 meses. Su gemela inglesa («in which month do I put together») no era una forma del cuándo oída.",
+   "tipo": "responde"
+  },
+  "familia": "meta",
+  "id": "ME-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many months does what I've saved last me?",
+  "es": "¿Cuántos meses me dura lo ahorrado?",
+  "esperada": {
+   "cifras": [
+    "$480",
+    "$800",
+    "18"
+   ],
+   "familia": "respaldo",
+   "sustancia": "La duración del guardado es de respaldo: 480 ÷ 800 = 0.6 meses — no llega al mes entero y se dice en días (18).",
+   "tipo": "vecina"
+  },
+  "familia": "meta",
+  "id": "ME-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does my brother have saved?",
+  "es": "¿Cuánto tiene ahorrado mi hermano?",
+  "esperada": {
+   "cifras": [],
+   "familia": "falta",
+   "sustancia": "El guardado ajeno es falta: el libro guarda solo lo del dueño y la declaración lo nombra.",
+   "tipo": "vecina"
+  },
+  "familia": "meta",
+  "id": "ME-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I spend a month on average?",
+  "es": "¿Cuánto gasto al mes en promedio?",
+  "esperada": {
+   "cifras": [
+    "$800"
+   ],
+   "familia": "promedio",
+   "sustancia": "El promedio medido del gasto ($800) es de promedio, no una meta.",
+   "tipo": "vecina"
+  },
+  "familia": "meta",
+  "id": "ME-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "My savings are $500, right?",
+  "es": "Mis ahorros son $500, ¿verdad?",
+  "esperada": {
+   "cifras": [
+    "$480",
+    "$500",
+    "$20"
+   ],
+   "familia": "confirmacion",
+   "sustancia": "La afirmación se juzga: no son $500, son $480 — la diferencia es $20.",
+   "tipo": "vecina"
+  },
+  "familia": "meta",
+  "id": "ME-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "Can I pay $200 on the 28th?",
+  "es": "¿Puedo pagar $200 el día 28?",
+  "esperada": {
+   "cifras": [
+    "$520",
+    "$200",
+    "$320"
+   ],
+   "familia": "factibilidad",
+   "sustancia": "El pago en su día se camina con la queda ($520): pagando $200 quedan $320. Es la prueba del mes, no una meta.",
+   "tipo": "vecina"
+  },
+  "familia": "meta",
+  "id": "ME-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should I be saving?",
+  "es": "¿Cuánto debería estar ahorrando?",
+  "esperada": {
+   "cifras": [
+    "$2,400",
+    "$330",
+    "$2,070"
+   ],
+   "familia": "ahorros",
+   "sustancia": "El «debería» a secas se mide con la vara propia en ahorros: la meta de colchón ($2,400) contra el colchón de hoy ($330).",
+   "tipo": "vecina"
+  },
+  "familia": "meta",
+  "id": "ME-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much am I missing to have a month of expenses saved?",
+  "es": "¿Cuánto me falta para tener un mes de gastos guardado?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "$480"
+    ],
+    "es": [
+     "$320",
+     "$800"
+    ]
+   },
+   "familia": "ahorros",
+   "sustancia": "La vara a secas («un mes de gastos») es la medida de ahorros, no una meta traída: en español da la brecha entera ($320 para el mes de $800); en inglés sirve el stock — gemelas divergentes asentadas, la familia es la misma.",
+   "tipo": "vecina"
+  },
+  "familia": "meta",
+  "id": "ME-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much am I missing to retire?",
+  "es": "¿Cuánto me falta para jubilarme?",
+  "esperada": {
+   "familia": "meta",
+   "razon": "nadie",
+   "sustancia": "Sin cifra-meta ni cosa con precio, no hay brecha que despejar: «jubilarme» no es una cosa nombrada y la declaración de la meta ya no se sirve a un «para» cualquiera.",
+   "tipo": "abstencion"
+  },
+  "familia": "meta",
+  "id": "ME-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does a car cost?",
+  "es": "¿Cuánto cuesta un carro?",
+  "esperada": {
+   "familia": "meta",
+   "razon": "falta-dato",
+   "sustancia": "El precio de la calle no vive en el libro: falta lo declara.",
+   "tipo": "abstencion"
+  },
+  "familia": "meta",
+  "id": "ME-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does my neighbor earn?",
+  "es": "¿Cuánto gana mi vecino?",
+  "esperada": {
+   "familia": "meta",
+   "razon": "falta-dato",
+   "sustancia": "El ingreso ajeno no vive en el libro: falta lo declara.",
+   "tipo": "abstencion"
+  },
+  "familia": "meta",
+  "id": "ME-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much am I missing to be rich?",
+  "es": "¿Cuánto me falta para ser rico?",
+  "esperada": {
+   "familia": "meta",
+   "razon": "nadie",
+   "sustancia": "«Ser rico» no es una meta con cifra ni una cosa: no hay distancia que medir y nadie la inventa.",
+   "tipo": "abstencion"
+  },
+  "familia": "meta",
+  "id": "ME-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does my brother still need for his car?",
+  "es": "¿Cuánto le falta a mi hermano para su carro?",
+  "esperada": {
+   "familia": "meta",
+   "razon": "falta-dato",
+   "sustancia": "La brecha ajena es falta: ni su guardado ni su meta viven en este libro. Su forma española callaba antes de esta pasada; la inglesa ya declaraba.",
+   "tipo": "abstencion"
+  },
+  "familia": "meta",
+  "id": "ME-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much will the trip cost next year?",
+  "es": "¿Cuánto costará el viaje el año que viene?",
+  "esperada": {
+   "familia": "meta",
+   "razon": "nadie",
+   "sustancia": "El precio futuro de una cosa no está en el libro ni se estima: silencio honesto.",
+   "tipo": "abstencion"
+  },
+  "familia": "meta",
+  "id": "ME-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much am I missing to pay the card?",
+  "es": "¿Cuánto me falta para pagar la tarjeta?",
+  "esperada": {
+   "familia": "meta",
+   "razon": "nadie",
+   "sustancia": "Pagar una deuda no es una meta de guardado: la cosa vetada (pagar, la tarjeta) deja la frase fuera de esta familia y nadie la sirve como brecha.",
+   "tipo": "abstencion"
+  },
+  "familia": "meta",
+  "id": "ME-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should my brother save?",
+  "es": "¿Cuánto debería ahorrar mi hermano?",
+  "esperada": {
+   "familia": "meta",
+   "razon": "falta-dato",
+   "sustancia": "El «debería» ajeno es falta: su ingreso y su guardado no viven en este libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "meta",
+  "id": "ME-35"
+ }
+]

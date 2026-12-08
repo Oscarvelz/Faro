@@ -1,1 +1,523 @@
-[{"clase":"construccion","en":"Am I over budget this month?","es":"¿Ya me pasé de mi presupuesto?","esperada":{"cifras":["$40.00","$340.00","$300.00"],"familia":"presupuesto","sustancia":"LA FORMA CANÓNICA: el gasto del mes contra el tope que el usuario fijó. En este libro hay dos topes (Alimentos $300, Casa $600) y la pregunta por las pasadas recibe la lista: Alimentos, pasado por $40, con sus dos cifras.","tipo":"responde"},"familia":"presupuesto","id":"PR-01"},{"clase":"construccion","en":"Which categories am I over budget in?","es":"¿En qué categorías me pasé del presupuesto?","esperada":{"cifras":["$40.00"],"familia":"presupuesto","sustancia":"La lista de pasadas pedida por su nombre: una categoría en este libro, con su monto de pase.","tipo":"responde"},"familia":"presupuesto","id":"PR-02"},{"clase":"construccion","en":"How much of my food budget do I have left?","es":"¿Cuánto me queda de mi presupuesto de alimentos?","esperada":{"cifras":["$340.00","$300.00","$40.00"],"familia":"presupuesto","sustancia":"LA CUENTA COMPLETA DE LA NOMBRADA: la categoría con tope recibe su cuenta entera — llevado, tope y el pase con su monto — y no un «te quedan cero» seco: pasado por $40 se dice como pasado.","tipo":"responde"},"familia":"presupuesto","id":"PR-03"},{"clase":"construccion","en":"What is my food budget?","es":"¿Cuál es mi presupuesto de alimentos?","esperada":{"cifras":["$340.00","$300.00"],"familia":"presupuesto","sustancia":"El presupuesto preguntado como dato: con tope fijado, la respuesta es la cuenta del mes contra ese tope, no el número del tope solo.","tipo":"responde"},"familia":"presupuesto","id":"PR-04"},{"clase":"construccion","en":"How is my home budget doing?","es":"¿Cómo va mi presupuesto de casa?","esperada":{"cifras":["$100.01","$499.99","$600.00"],"familia":"presupuesto","sustancia":"La nombrada bajo el tope: quedan $100.01 de $600, con lo llevado a la vista — la misma cuenta, en su lado bueno.","tipo":"responde"},"familia":"presupuesto","id":"PR-05"},{"clase":"construccion","en":"How much of my budget have I used?","es":"¿Cuánto llevo de mi presupuesto?","esperada":{"cifras":["$40.00","$100.01"],"familia":"presupuesto","sustancia":"Sin nombre y con topes: el resumen de los topes, peor primero — la pasada de Alimentos abre y el margen de Casa sigue.","tipo":"responde"},"familia":"presupuesto","id":"PR-06"},{"clase":"construccion","en":"What is my cap on food?","es":"¿Cuál es mi tope en alimentos?","esperada":{"cifras":["$340.00","$300.00"],"familia":"presupuesto","sustancia":"LA PALABRA INGLESA DEL TOPE (cura de esta pasada): la puerta oía «presupuesto», «budget» y «tope», pero no «cap» — la forma inglesa caía en identidad, que ofrecía candidatos. La palabra entra con su borde y la cuenta es la misma.","tipo":"responde"},"familia":"presupuesto","id":"PR-07"},{"clase":"construccion","en":"Did I go over my home cap?","es":"¿Me pasé del tope de casa?","esperada":{"cifras":["$100.01","$499.99"],"familia":"presupuesto","sustancia":"La pasada preguntada sobre la nombrada bajo el tope, con «cap» (cura de esta pasada en su mitad inglesa): la respuesta es la cuenta — no te pasaste, te quedan $100.01 — y no un sí seco.","tipo":"responde"},"familia":"presupuesto","id":"PR-08"},{"clase":"construccion","en":"How much is my budget?","es":"¿Cuánto es mi presupuesto?","esperada":{"cifras":["$40.00","$100.01"],"familia":"presupuesto","sustancia":"El presupuesto a secas, sin categoría: el resumen de los fijados, porque no hay un solo número que sea «el» presupuesto del libro.","tipo":"responde"},"familia":"presupuesto","id":"PR-09"},{"clase":"construccion","en":"Do I have a cap for clothing?","es":"¿Tengo un tope para la ropa?","esperada":{"cifras":["$40.00","$100.01"],"familia":"presupuesto","sustancia":"La cosa nombrada sin golpe de ciudadano en la estructura: la familia no inventa una cerca para ella y responde con el resumen de los topes que sí existen — la cuenta honesta disponible en esta forma.","tipo":"responde"},"familia":"presupuesto","id":"PR-10"},{"clase":"construccion","en":"What is my cap for this month?","es":"¿Cuál es mi tope de este mes?","esperada":{"cifras":["$40.00","$100.01"],"familia":"presupuesto","sustancia":"El tope del mes entero no vive aparte en este libro (va después y por categoría): la pregunta recibe el resumen de los topes fijados, que es la cuenta que el libro sí guarda.","tipo":"responde"},"familia":"presupuesto","id":"PR-11"},{"clase":"construccion","en":"How much do I have left of my food cap?","es":"¿Cuánto me queda del tope de alimentos?","esperada":{"cifras":["$340.00","$300.00","$40.00"],"familia":"presupuesto","sustancia":"Lo que queda del tope nombrado, con «cap» tras la cura: la cuenta dice el pase en vez de un cero — queda menos que nada, pasado por $40.","tipo":"responde"},"familia":"presupuesto","id":"PR-12"},{"clase":"construccion","en":"Do I have a budget for groceries?","es":"¿Tengo presupuesto para el súper?","esperada":{"cifras":["$40.00"],"familia":"presupuesto","sustancia":"La cosa con su categoría madre: el súper vive en Alimentos, que trae tope — el inglés resuelve la madre y da su cuenta; el español responde el resumen. Las dos superficies son de esta familia y la cifra del pase vive en ambas.","tipo":"responde"},"familia":"presupuesto","id":"PR-13"},{"clase":"construccion","en":"How are my budgets doing?","es":"¿Cómo van mis presupuestos?","esperada":{"cifras":["$40.00","$100.01"],"familia":"presupuesto","sustancia":"El plural desnudo: el resumen de los topes, peor primero, es la respuesta de la familia a su forma más abierta.","tipo":"responde"},"familia":"presupuesto","id":"PR-14"},{"clase":"construccion","en":"How much is my home budget?","es":"¿De cuánto es mi presupuesto de casa?","esperada":{"cifras":["$499.99","$600.00"],"familia":"presupuesto","sustancia":"La nombrada preguntada por su monto: la cuenta corre igual — lo llevado contra el tope — porque el tope solo, sin el mes, no dice cómo vas.","tipo":"responde"},"familia":"presupuesto","id":"PR-15"},{"clase":"construccion","en":"What is my personal budget?","es":"¿Cuál es mi presupuesto de personales?","esperada":{"cifras":["$0.00"],"familia":"presupuesto","sustancia":"LA VOZ DE LA CERCA, INTACTA: la nombrada sin tope recibe la ausencia dicha con la mitad contada — no tienes presupuesto fijado para Personales, y lo que consta es $0.00 llevado en ella este mes. Jamás un tope inventado ni la queda del mes disfrazada.","tipo":"responde"},"familia":"presupuesto","id":"PR-16"},{"clase":"construccion","en":"How much have I spent on food?","es":"¿Cuánto llevo en alimentos?","esperada":{"cifras":["$340.00"],"familia":"historia","sustancia":"EL SILENCIO ASENTADO DEL REGISTRO: sin la palabra presupuesto o tope, el «cuánto llevo en…» es de historia aunque la cifra coincida — la palabra manda, y las 38 formas del corpus que viven en historia no cambian de familia.","tipo":"vecina"},"familia":"presupuesto","id":"PV-01"},{"clase":"construccion","en":"How much did I spend this month?","es":"¿Cuánto gasté este mes?","esperada":{"cifras":["$1,209.99"],"familia":"historia","sustancia":"El gasto del mes sin tope nombrado es la suma de historia: el presupuesto no es un total con otro nombre.","tipo":"vecina"},"familia":"presupuesto","id":"PV-02"},{"clase":"construccion","en":"How much money do I have?","es":"¿Cuánto dinero tengo?","esperada":{"cifras":["$1,590.01"],"familia":"total","sustancia":"El dinero que se tiene es la suma de las bolsas: ningún tope entra en esa cuenta.","tipo":"vecina"},"familia":"presupuesto","id":"PV-03"},{"clase":"construccion","en":"How am I doing this month?","es":"¿Cómo voy este mes?","esperada":{"cifras":["$290.01"],"familia":"sintesis","sustancia":"El titular del mes es de síntesis: los topes aparecen en su lectura solo si la superficie los trae, no como la cuenta de esta familia.","tipo":"vecina"},"familia":"presupuesto","id":"PV-04"},{"clase":"construccion","en":"How much do I have saved?","es":"¿Cuánto tengo ahorrado?","esperada":{"cifras":["$1,000.00"],"familia":"ahorros","sustancia":"El stock de ahorros no es un tope: es una bolsa con su cifra, y la sirve su casa.","tipo":"vecina"},"familia":"presupuesto","id":"PV-05"},{"clase":"construccion","en":"How much do I owe?","es":"¿Cuánto debo?","esperada":{"cifras":["$700.00"],"familia":"deudas","sustancia":"La deuda entera es de su casa: pasarse de un tope no es deber, y deber no es pasarse.","tipo":"vecina"},"familia":"presupuesto","id":"PV-06"},{"clase":"construccion","en":"How much is my house worth?","es":"¿Cuánto vale mi casa?","esperada":{"cifras":{"en":["doesn't live in your book"],"es":["no vive en tu libro"]},"familia":"falta","sustancia":"El valor de la casa es el dato que el libro no guarda: lo declara falta, no lo presupuesta nadie.","tipo":"vecina"},"familia":"presupuesto","id":"PV-07"},{"clase":"construccion","en":"How much is $100 in cordobas?","es":"¿Cuánto es $100 en córdobas?","esperada":{"cifras":["C$3,662.43"],"familia":"conversor","sustancia":"El control suelto: una conversión no trae tope ninguno y la sirve el conversor.","tipo":"vecina"},"familia":"presupuesto","id":"PV-08"},{"clase":"construccion","en":"How much do I normally earn?","es":"¿Cuánto gano normalmente?","esperada":{"cifras":["$1,500.00"],"familia":"ingreso","sustancia":"El ingreso habitual es de su familia: un tope calculado del historial («sueles gastar unos 300») NO es un presupuesto, y el ingreso típico tampoco — cada cosa en su casa.","tipo":"vecina"},"familia":"presupuesto","id":"PV-09"},{"clase":"construccion","en":"Is tidy spending better?","es":"¿Gastar con orden es mejor?","esperada":{"tipo":"abstencion","razon":"nadie","sustancia":"Una opinión sobre el orden del gasto no es una cuenta contra un tope: calla en los dos idiomas. (Su primera forma, la definición «¿qué es un presupuesto?», se parte tras la cesión de esta pasada: identidad la toma en español — su casa natural para las definiciones — y el inglés calla; la partida queda nombrada en el acta como la frontera inglesa de identidad.)"},"familia":"presupuesto","id":"PX-01"},{"clase":"construccion","en":"How much should I spend on food?","es":"¿Cuánto debería gastar en alimentos?","esperada":{"razon":"nadie","sustancia":"La normativa del gasto (el fallo SP-31, asentado): cuánto DEBERÍA gastar no lo fija el libro ni con tope fijado — el tope dice cuánto te queda, no cuánto deberías. Silencio en los dos idiomas.","tipo":"abstencion"},"familia":"presupuesto","id":"PX-02"},{"clase":"construccion","en":"What is the perfect amount to spend?","es":"¿Cuál es el gasto perfecto?","esperada":{"tipo":"abstencion","razon":"nadie","sustancia":"El gasto «perfecto» es una norma sin vara en el libro: calla en los dos idiomas. (Su prima del máximo normativo la tomaba factibilidad en español — nombrada en el acta.)"},"familia":"presupuesto","id":"PX-03"},{"clase":"construccion","en":"What is a budget?","es":"¿Qué es un presupuesto?","esperada":{"tipo":"vecina","familia":"presupuesto","cifras":["$40.00","$100.01"],"sustancia":"LA DEFINICIÓN ASENTADA EN LA PASADA DE IDENTIDAD (su espécimen IV-03): el «¿qué es un presupuesto?» no entra a la identidad — esta familia declara el estado de los presupuestos del libro, y en un libro con topes esa declaración es el resumen. Una cesión de definición que esta pasada probó se revirtió el mismo día por respeto a ese asiento: dos lecturas asentadas no se pisan, manda la primera fallada con la forma a la vista."},"familia":"presupuesto","id":"PV-10"},{"clase":"construccion","en":"How much is a lot?","es":"¿Cuánto es mucho?","esperada":{"tipo":"abstencion","razon":"nadie","sustancia":"«Mucho» a secas, sin vara ni tope ni figura del tener: ninguna familia lo mide — calla en los dos idiomas. (Sus primas con la palabra «dineral» las tomaba figurada en los dos idiomas por su brazo de «dineral» con signos, asentado en su pasada — nombrado en el acta.)"},"familia":"presupuesto","id":"PX-05"},{"clase":"construccion","en":"Who created money?","es":"¿Quién creó el dinero?","esperada":{"tipo":"abstencion","razon":"nadie","sustancia":"El creador del dinero es un dato del mundo: silencio en los dos idiomas. (Su prima «¿desde cuándo existe el dinero?» la leía la antigüedad en español con las cubetas de las deudas — la misma lectura que la 600 curó para la edad del mundo en su forma inglesa; esta forma queda nombrada en el acta.)"},"familia":"presupuesto","id":"PX-06"},{"clase":"construccion","en":"How much do I want to spend?","es":"¿Cuánto quiero gastar?","esperada":{"razon":"nadie","sustancia":"El deseo de gasto no es un tope ni una cuenta: querer gastar no se mide contra ningún presupuesto fijado.","tipo":"abstencion"},"familia":"presupuesto","id":"PX-07"},{"clase":"construccion","en":"Is being rich good?","es":"¿Ser rico es bueno?","esperada":{"tipo":"abstencion","razon":"nadie","sustancia":"Una opinión sobre la riqueza no es una cuenta: calla en los dos idiomas. (Su prima del gasto imaginado la tomaba síntesis en español — nombrada en el acta.)"},"familia":"presupuesto","id":"PX-08"},{"clase":"construccion","en":"Is money enough for everything?","es":"¿El dinero alcanza para todo?","esperada":{"razon":"nadie","sustancia":"La pregunta general sobre el dinero no nombra tope, categoría ni mes: ninguna cuenta la responde.","tipo":"abstencion"},"familia":"presupuesto","id":"PX-09"},{"clase":"construccion","en":"How much is a lot of money?","es":"¿Cuánto es mucho dinero?","esperada":{"razon":"nadie","sustancia":"«Mucho dinero» a secas, sin la figura del tener ni una vara: la familia del presupuesto mide contra el tope fijado, y esta pregunta no trae ninguno — silencio.","tipo":"abstencion"},"familia":"presupuesto","id":"PX-10"}]
+[
+ {
+  "clase": "construccion",
+  "en": "Am I over budget this month?",
+  "es": "¿Ya me pasé de mi presupuesto?",
+  "esperada": {
+   "cifras": [
+    "$40",
+    "$340",
+    "$300"
+   ],
+   "familia": "presupuesto",
+   "sustancia": "LA FORMA CANÓNICA: el gasto del mes contra el tope que el usuario fijó. En este libro hay dos topes (Alimentos $300, Casa $600) y la pregunta por las pasadas recibe la lista: Alimentos, pasado por $40, con sus dos cifras.",
+   "tipo": "responde"
+  },
+  "familia": "presupuesto",
+  "id": "PR-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "Which categories am I over budget in?",
+  "es": "¿En qué categorías me pasé del presupuesto?",
+  "esperada": {
+   "cifras": [
+    "$40"
+   ],
+   "familia": "presupuesto",
+   "sustancia": "La lista de pasadas pedida por su nombre: una categoría en este libro, con su monto de pase.",
+   "tipo": "responde"
+  },
+  "familia": "presupuesto",
+  "id": "PR-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much of my food budget do I have left?",
+  "es": "¿Cuánto me queda de mi presupuesto de alimentos?",
+  "esperada": {
+   "cifras": [
+    "$340",
+    "$300",
+    "$40"
+   ],
+   "familia": "presupuesto",
+   "sustancia": "LA CUENTA COMPLETA DE LA NOMBRADA: la categoría con tope recibe su cuenta entera — llevado, tope y el pase con su monto — y no un «te quedan cero» seco: pasado por $40 se dice como pasado.",
+   "tipo": "responde"
+  },
+  "familia": "presupuesto",
+  "id": "PR-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my food budget?",
+  "es": "¿Cuál es mi presupuesto de alimentos?",
+  "esperada": {
+   "cifras": [
+    "$340",
+    "$300"
+   ],
+   "familia": "presupuesto",
+   "sustancia": "El presupuesto preguntado como dato: con tope fijado, la respuesta es la cuenta del mes contra ese tope, no el número del tope solo.",
+   "tipo": "responde"
+  },
+  "familia": "presupuesto",
+  "id": "PR-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How is my home budget doing?",
+  "es": "¿Cómo va mi presupuesto de casa?",
+  "esperada": {
+   "cifras": [
+    "$100.01",
+    "$499.99",
+    "$600"
+   ],
+   "familia": "presupuesto",
+   "sustancia": "La nombrada bajo el tope: quedan $100.01 de $600, con lo llevado a la vista — la misma cuenta, en su lado bueno.",
+   "tipo": "responde"
+  },
+  "familia": "presupuesto",
+  "id": "PR-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much of my budget have I used?",
+  "es": "¿Cuánto llevo de mi presupuesto?",
+  "esperada": {
+   "cifras": [
+    "$40",
+    "$100.01"
+   ],
+   "familia": "presupuesto",
+   "sustancia": "Sin nombre y con topes: el resumen de los topes, peor primero — la pasada de Alimentos abre y el margen de Casa sigue.",
+   "tipo": "responde"
+  },
+  "familia": "presupuesto",
+  "id": "PR-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my cap on food?",
+  "es": "¿Cuál es mi tope en alimentos?",
+  "esperada": {
+   "cifras": [
+    "$340",
+    "$300"
+   ],
+   "familia": "presupuesto",
+   "sustancia": "LA PALABRA INGLESA DEL TOPE (cura de esta pasada): la puerta oía «presupuesto», «budget» y «tope», pero no «cap» — la forma inglesa caía en identidad, que ofrecía candidatos. La palabra entra con su borde y la cuenta es la misma.",
+   "tipo": "responde"
+  },
+  "familia": "presupuesto",
+  "id": "PR-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I go over my home cap?",
+  "es": "¿Me pasé del tope de casa?",
+  "esperada": {
+   "cifras": [
+    "$100.01",
+    "$499.99"
+   ],
+   "familia": "presupuesto",
+   "sustancia": "La pasada preguntada sobre la nombrada bajo el tope, con «cap» (cura de esta pasada en su mitad inglesa): la respuesta es la cuenta — no te pasaste, te quedan $100.01 — y no un sí seco.",
+   "tipo": "responde"
+  },
+  "familia": "presupuesto",
+  "id": "PR-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is my budget?",
+  "es": "¿Cuánto es mi presupuesto?",
+  "esperada": {
+   "cifras": [
+    "$40",
+    "$100.01"
+   ],
+   "familia": "presupuesto",
+   "sustancia": "El presupuesto a secas, sin categoría: el resumen de los fijados, porque no hay un solo número que sea «el» presupuesto del libro.",
+   "tipo": "responde"
+  },
+  "familia": "presupuesto",
+  "id": "PR-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I have a cap for clothing?",
+  "es": "¿Tengo un tope para la ropa?",
+  "esperada": {
+   "cifras": [
+    "$40",
+    "$100.01"
+   ],
+   "familia": "presupuesto",
+   "sustancia": "La cosa nombrada sin golpe de ciudadano en la estructura: la familia no inventa una cerca para ella y responde con el resumen de los topes que sí existen — la cuenta honesta disponible en esta forma.",
+   "tipo": "responde"
+  },
+  "familia": "presupuesto",
+  "id": "PR-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my cap for this month?",
+  "es": "¿Cuál es mi tope de este mes?",
+  "esperada": {
+   "cifras": [
+    "$40",
+    "$100.01"
+   ],
+   "familia": "presupuesto",
+   "sustancia": "El tope del mes entero no vive aparte en este libro (va después y por categoría): la pregunta recibe el resumen de los topes fijados, que es la cuenta que el libro sí guarda.",
+   "tipo": "responde"
+  },
+  "familia": "presupuesto",
+  "id": "PR-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have left of my food cap?",
+  "es": "¿Cuánto me queda del tope de alimentos?",
+  "esperada": {
+   "cifras": [
+    "$340",
+    "$300",
+    "$40"
+   ],
+   "familia": "presupuesto",
+   "sustancia": "Lo que queda del tope nombrado, con «cap» tras la cura: la cuenta dice el pase en vez de un cero — queda menos que nada, pasado por $40.",
+   "tipo": "responde"
+  },
+  "familia": "presupuesto",
+  "id": "PR-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "Do I have a budget for groceries?",
+  "es": "¿Tengo presupuesto para el súper?",
+  "esperada": {
+   "cifras": [
+    "$40"
+   ],
+   "familia": "presupuesto",
+   "sustancia": "La cosa con su categoría madre: el súper vive en Alimentos, que trae tope — el inglés resuelve la madre y da su cuenta; el español responde el resumen. Las dos superficies son de esta familia y la cifra del pase vive en ambas.",
+   "tipo": "responde"
+  },
+  "familia": "presupuesto",
+  "id": "PR-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "How are my budgets doing?",
+  "es": "¿Cómo van mis presupuestos?",
+  "esperada": {
+   "cifras": [
+    "$40",
+    "$100.01"
+   ],
+   "familia": "presupuesto",
+   "sustancia": "El plural desnudo: el resumen de los topes, peor primero, es la respuesta de la familia a su forma más abierta.",
+   "tipo": "responde"
+  },
+  "familia": "presupuesto",
+  "id": "PR-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is my home budget?",
+  "es": "¿De cuánto es mi presupuesto de casa?",
+  "esperada": {
+   "cifras": [
+    "$499.99",
+    "$600"
+   ],
+   "familia": "presupuesto",
+   "sustancia": "La nombrada preguntada por su monto: la cuenta corre igual — lo llevado contra el tope — porque el tope solo, sin el mes, no dice cómo vas.",
+   "tipo": "responde"
+  },
+  "familia": "presupuesto",
+  "id": "PR-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is my personal budget?",
+  "es": "¿Cuál es mi presupuesto de personales?",
+  "esperada": {
+   "cifras": [
+    "$0"
+   ],
+   "familia": "presupuesto",
+   "sustancia": "LA VOZ DE LA CERCA, INTACTA: la nombrada sin tope recibe la ausencia dicha con la mitad contada — no tienes presupuesto fijado para Personales, y lo que consta es $0.00 llevado en ella este mes. Jamás un tope inventado ni la queda del mes disfrazada.",
+   "tipo": "responde"
+  },
+  "familia": "presupuesto",
+  "id": "PR-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much have I spent on food?",
+  "es": "¿Cuánto llevo en alimentos?",
+  "esperada": {
+   "cifras": [
+    "$340"
+   ],
+   "familia": "historia",
+   "sustancia": "EL SILENCIO ASENTADO DEL REGISTRO: sin la palabra presupuesto o tope, el «cuánto llevo en…» es de historia aunque la cifra coincida — la palabra manda, y las 38 formas del corpus que viven en historia no cambian de familia.",
+   "tipo": "vecina"
+  },
+  "familia": "presupuesto",
+  "id": "PV-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend this month?",
+  "es": "¿Cuánto gasté este mes?",
+  "esperada": {
+   "cifras": [
+    "$1,209.99"
+   ],
+   "familia": "historia",
+   "sustancia": "El gasto del mes sin tope nombrado es la suma de historia: el presupuesto no es un total con otro nombre.",
+   "tipo": "vecina"
+  },
+  "familia": "presupuesto",
+  "id": "PV-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much money do I have?",
+  "es": "¿Cuánto dinero tengo?",
+  "esperada": {
+   "cifras": [
+    "$1,590.01"
+   ],
+   "familia": "total",
+   "sustancia": "El dinero que se tiene es la suma de las bolsas: ningún tope entra en esa cuenta.",
+   "tipo": "vecina"
+  },
+  "familia": "presupuesto",
+  "id": "PV-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How am I doing this month?",
+  "es": "¿Cómo voy este mes?",
+  "esperada": {
+   "cifras": [
+    "$290.01"
+   ],
+   "familia": "sintesis",
+   "sustancia": "El titular del mes es de síntesis: los topes aparecen en su lectura solo si la superficie los trae, no como la cuenta de esta familia.",
+   "tipo": "vecina"
+  },
+  "familia": "presupuesto",
+  "id": "PV-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I have saved?",
+  "es": "¿Cuánto tengo ahorrado?",
+  "esperada": {
+   "cifras": [
+    "$1,000"
+   ],
+   "familia": "ahorros",
+   "sustancia": "El stock de ahorros no es un tope: es una bolsa con su cifra, y la sirve su casa.",
+   "tipo": "vecina"
+  },
+  "familia": "presupuesto",
+  "id": "PV-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I owe?",
+  "es": "¿Cuánto debo?",
+  "esperada": {
+   "cifras": [
+    "$700"
+   ],
+   "familia": "deudas",
+   "sustancia": "La deuda entera es de su casa: pasarse de un tope no es deber, y deber no es pasarse.",
+   "tipo": "vecina"
+  },
+  "familia": "presupuesto",
+  "id": "PV-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is my house worth?",
+  "es": "¿Cuánto vale mi casa?",
+  "esperada": {
+   "cifras": {
+    "en": [
+     "doesn't live in your book"
+    ],
+    "es": [
+     "no vive en tu libro"
+    ]
+   },
+   "familia": "falta",
+   "sustancia": "El valor de la casa es el dato que el libro no guarda: lo declara falta, no lo presupuesta nadie.",
+   "tipo": "vecina"
+  },
+  "familia": "presupuesto",
+  "id": "PV-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is $100 in cordobas?",
+  "es": "¿Cuánto es $100 en córdobas?",
+  "esperada": {
+   "cifras": [
+    "C$3,662.43"
+   ],
+   "familia": "conversor",
+   "sustancia": "El control suelto: una conversión no trae tope ninguno y la sirve el conversor.",
+   "tipo": "vecina"
+  },
+  "familia": "presupuesto",
+  "id": "PV-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I normally earn?",
+  "es": "¿Cuánto gano normalmente?",
+  "esperada": {
+   "cifras": [
+    "$1,500"
+   ],
+   "familia": "ingreso",
+   "sustancia": "El ingreso habitual es de su familia: un tope calculado del historial («sueles gastar unos 300») NO es un presupuesto, y el ingreso típico tampoco — cada cosa en su casa.",
+   "tipo": "vecina"
+  },
+  "familia": "presupuesto",
+  "id": "PV-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is tidy spending better?",
+  "es": "¿Gastar con orden es mejor?",
+  "esperada": {
+   "tipo": "abstencion",
+   "razon": "nadie",
+   "sustancia": "Una opinión sobre el orden del gasto no es una cuenta contra un tope: calla en los dos idiomas. (Su primera forma, la definición «¿qué es un presupuesto?», se parte tras la cesión de esta pasada: identidad la toma en español — su casa natural para las definiciones — y el inglés calla; la partida queda nombrada en el acta como la frontera inglesa de identidad.)"
+  },
+  "familia": "presupuesto",
+  "id": "PX-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much should I spend on food?",
+  "es": "¿Cuánto debería gastar en alimentos?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "La normativa del gasto (el fallo SP-31, asentado): cuánto DEBERÍA gastar no lo fija el libro ni con tope fijado — el tope dice cuánto te queda, no cuánto deberías. Silencio en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "presupuesto",
+  "id": "PX-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is the perfect amount to spend?",
+  "es": "¿Cuál es el gasto perfecto?",
+  "esperada": {
+   "tipo": "abstencion",
+   "razon": "nadie",
+   "sustancia": "El gasto «perfecto» es una norma sin vara en el libro: calla en los dos idiomas. (Su prima del máximo normativo la tomaba factibilidad en español — nombrada en el acta.)"
+  },
+  "familia": "presupuesto",
+  "id": "PX-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "What is a budget?",
+  "es": "¿Qué es un presupuesto?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "presupuesto",
+   "cifras": [
+    "$40",
+    "$100.01"
+   ],
+   "sustancia": "LA DEFINICIÓN ASENTADA EN LA PASADA DE IDENTIDAD (su espécimen IV-03): el «¿qué es un presupuesto?» no entra a la identidad — esta familia declara el estado de los presupuestos del libro, y en un libro con topes esa declaración es el resumen. Una cesión de definición que esta pasada probó se revirtió el mismo día por respeto a ese asiento: dos lecturas asentadas no se pisan, manda la primera fallada con la forma a la vista."
+  },
+  "familia": "presupuesto",
+  "id": "PV-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is a lot?",
+  "es": "¿Cuánto es mucho?",
+  "esperada": {
+   "tipo": "abstencion",
+   "razon": "nadie",
+   "sustancia": "«Mucho» a secas, sin vara ni tope ni figura del tener: ninguna familia lo mide — calla en los dos idiomas. (Sus primas con la palabra «dineral» las tomaba figurada en los dos idiomas por su brazo de «dineral» con signos, asentado en su pasada — nombrado en el acta.)"
+  },
+  "familia": "presupuesto",
+  "id": "PX-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "Who created money?",
+  "es": "¿Quién creó el dinero?",
+  "esperada": {
+   "tipo": "abstencion",
+   "razon": "nadie",
+   "sustancia": "El creador del dinero es un dato del mundo: silencio en los dos idiomas. (Su prima «¿desde cuándo existe el dinero?» la leía la antigüedad en español con las cubetas de las deudas — la misma lectura que la 600 curó para la edad del mundo en su forma inglesa; esta forma queda nombrada en el acta.)"
+  },
+  "familia": "presupuesto",
+  "id": "PX-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much do I want to spend?",
+  "es": "¿Cuánto quiero gastar?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El deseo de gasto no es un tope ni una cuenta: querer gastar no se mide contra ningún presupuesto fijado.",
+   "tipo": "abstencion"
+  },
+  "familia": "presupuesto",
+  "id": "PX-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is being rich good?",
+  "es": "¿Ser rico es bueno?",
+  "esperada": {
+   "tipo": "abstencion",
+   "razon": "nadie",
+   "sustancia": "Una opinión sobre la riqueza no es una cuenta: calla en los dos idiomas. (Su prima del gasto imaginado la tomaba síntesis en español — nombrada en el acta.)"
+  },
+  "familia": "presupuesto",
+  "id": "PX-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is money enough for everything?",
+  "es": "¿El dinero alcanza para todo?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "La pregunta general sobre el dinero no nombra tope, categoría ni mes: ninguna cuenta la responde.",
+   "tipo": "abstencion"
+  },
+  "familia": "presupuesto",
+  "id": "PX-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much is a lot of money?",
+  "es": "¿Cuánto es mucho dinero?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "«Mucho dinero» a secas, sin la figura del tener ni una vara: la familia del presupuesto mide contra el tope fijado, y esta pregunta no trae ninguno — silencio.",
+   "tipo": "abstencion"
+  },
+  "familia": "presupuesto",
+  "id": "PX-10"
+ }
+]

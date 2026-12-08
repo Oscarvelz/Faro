@@ -1,1 +1,113 @@
-[{"clase":"construccion","en":"How are my finances this week?","es":"¿Cómo van mis finanzas de esta semana?","esperada":{"cifras":["$200.00","$150.00","$50.00"],"familia":"sintesis","sustancia":"LA CANÓNICA DE LA SEMANA (ola 678): la misma pregunta con la ventana de la semana lee LA SEMANA: entraron $200.00, salieron $150.00, deja $50.00. Antes: en español silencio entero y en inglés el titular del mes, idéntico para toda ventana.","tipo":"responde"},"familia":"tiempo-formas","id":"TI-01"},{"clase":"construccion","en":"How are my finances this year?","es":"¿Cómo van mis finanzas de este año?","esperada":{"cifras":["$3,200.00","$1,470.00","$1,730.00"],"familia":"sintesis","sustancia":"LA CANÓNICA DEL AÑO: entraron $3,200.00 y salieron $1,470.00 en lo que va del año; la ventana deja $1,730.00. La lectura declara que es del año, no la del mes disfrazada.","tipo":"responde"},"familia":"tiempo-formas","id":"TI-02"},{"clase":"construccion","en":"How am I doing this week?","es":"¿Cómo voy esta semana?","esperada":{"cifras":["$200.00","$150.00","$50.00"],"familia":"sintesis","sustancia":"El «cómo voy» con la semana nombrada: la misma lectura de la ventana de TI-01 por la boca corta.","tipo":"responde"},"familia":"tiempo-formas","id":"TI-03"},{"clase":"construccion","en":"How many purchases did I make this week?","es":"¿Cuántas compras hice esta semana?","esperada":{"familia":"conteo","sustancia":"EL CONTEO CON SU VENTANA (ola 678): «compras» es el nombre de la calle de la cuenta de salidas — 2 esta semana (Súper y Gasolina). Antes el sustantivo no estaba en la puerta y la forma callaba en todo idioma y toda ventana.","tipo":"responde"},"familia":"tiempo-formas","id":"TI-04"},{"clase":"construccion","en":"How many purchases did I make this month?","es":"¿Cuántas compras hice este mes?","esperada":{"familia":"conteo","sustancia":"El conteo del mes con el sustantivo de la calle: 5 compras anotadas en octubre. La cuenta es la asentada del brazo de gastos (líneas de salida sin rol ahorro); solo cambia el nombre con que se dice.","tipo":"responde"},"familia":"tiempo-formas","id":"TI-05"},{"clase":"construccion","en":"How many purchases did I make this year?","es":"¿Cuántas compras realicé en todo el año?","esperada":{"familia":"conteo","sustancia":"El conteo del año: 6 compras anotadas entre septiembre y octubre. La ventana del año se cuenta por sus meses, no por el mes en curso.","tipo":"responde"},"familia":"tiempo-formas","id":"TI-06"},{"clase":"construccion","en":"How many expenses did I record this month?","es":"¿Cuántos gastos tengo este mes?","esperada":{"familia":"conteo","sustancia":"LA VECINA DEL CONTEO: el sustantivo viejo sigue en su casa con su cuenta de siempre (5 en octubre). El nombre nuevo no le mueve ni una línea.","tipo":"vecina"},"familia":"tiempo-formas","id":"TI-07"},{"clase":"construccion","en":"How am I doing?","es":"¿Cómo voy?","esperada":{"familia":"sintesis","sustancia":"LA VECINA DE LA SÍNTESIS: sin ventana nombrada, la lectura es la de siempre (el titular del mes del delegado). La ventana solo manda cuando se nombra.","tipo":"vecina"},"familia":"tiempo-formas","id":"TI-08"}]
+[
+ {
+  "clase": "construccion",
+  "en": "How are my finances this week?",
+  "es": "¿Cómo van mis finanzas de esta semana?",
+  "esperada": {
+   "cifras": [
+    "$200",
+    "$150",
+    "$50"
+   ],
+   "familia": "sintesis",
+   "sustancia": "LA CANÓNICA DE LA SEMANA (ola 678): la misma pregunta con la ventana de la semana lee LA SEMANA: entraron $200.00, salieron $150.00, deja $50.00. Antes: en español silencio entero y en inglés el titular del mes, idéntico para toda ventana.",
+   "tipo": "responde"
+  },
+  "familia": "tiempo-formas",
+  "id": "TI-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How are my finances this year?",
+  "es": "¿Cómo van mis finanzas de este año?",
+  "esperada": {
+   "cifras": [
+    "$3,200",
+    "$1,470",
+    "$1,730"
+   ],
+   "familia": "sintesis",
+   "sustancia": "LA CANÓNICA DEL AÑO: entraron $3,200.00 y salieron $1,470.00 en lo que va del año; la ventana deja $1,730.00. La lectura declara que es del año, no la del mes disfrazada.",
+   "tipo": "responde"
+  },
+  "familia": "tiempo-formas",
+  "id": "TI-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How am I doing this week?",
+  "es": "¿Cómo voy esta semana?",
+  "esperada": {
+   "cifras": [
+    "$200",
+    "$150",
+    "$50"
+   ],
+   "familia": "sintesis",
+   "sustancia": "El «cómo voy» con la semana nombrada: la misma lectura de la ventana de TI-01 por la boca corta.",
+   "tipo": "responde"
+  },
+  "familia": "tiempo-formas",
+  "id": "TI-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many purchases did I make this week?",
+  "es": "¿Cuántas compras hice esta semana?",
+  "esperada": {
+   "familia": "conteo",
+   "sustancia": "EL CONTEO CON SU VENTANA (ola 678): «compras» es el nombre de la calle de la cuenta de salidas — 2 esta semana (Súper y Gasolina). Antes el sustantivo no estaba en la puerta y la forma callaba en todo idioma y toda ventana.",
+   "tipo": "responde"
+  },
+  "familia": "tiempo-formas",
+  "id": "TI-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many purchases did I make this month?",
+  "es": "¿Cuántas compras hice este mes?",
+  "esperada": {
+   "familia": "conteo",
+   "sustancia": "El conteo del mes con el sustantivo de la calle: 5 compras anotadas en octubre. La cuenta es la asentada del brazo de gastos (líneas de salida sin rol ahorro); solo cambia el nombre con que se dice.",
+   "tipo": "responde"
+  },
+  "familia": "tiempo-formas",
+  "id": "TI-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many purchases did I make this year?",
+  "es": "¿Cuántas compras realicé en todo el año?",
+  "esperada": {
+   "familia": "conteo",
+   "sustancia": "El conteo del año: 6 compras anotadas entre septiembre y octubre. La ventana del año se cuenta por sus meses, no por el mes en curso.",
+   "tipo": "responde"
+  },
+  "familia": "tiempo-formas",
+  "id": "TI-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many expenses did I record this month?",
+  "es": "¿Cuántos gastos tengo este mes?",
+  "esperada": {
+   "familia": "conteo",
+   "sustancia": "LA VECINA DEL CONTEO: el sustantivo viejo sigue en su casa con su cuenta de siempre (5 en octubre). El nombre nuevo no le mueve ni una línea.",
+   "tipo": "vecina"
+  },
+  "familia": "tiempo-formas",
+  "id": "TI-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "How am I doing?",
+  "es": "¿Cómo voy?",
+  "esperada": {
+   "familia": "sintesis",
+   "sustancia": "LA VECINA DE LA SÍNTESIS: sin ventana nombrada, la lectura es la de siempre (el titular del mes del delegado). La ventana solo manda cuando se nombra.",
+   "tipo": "vecina"
+  },
+  "familia": "tiempo-formas",
+  "id": "TI-08"
+ }
+]

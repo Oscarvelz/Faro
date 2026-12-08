@@ -5,9 +5,9 @@
   "es": "Si aparto 100 dólares cada mes, ¿cuánto tendría a fin de año?",
   "esperada": {
    "cifras": [
-    "$500.00",
-    "$300.00",
-    "$200.00"
+    "$500",
+    "$300",
+    "$200"
    ],
    "familia": "proyeccion",
    "sustancia": {
@@ -25,8 +25,8 @@
   "es": "Si aparto 50 dólares cada semana, ¿cuánto tendría a fin de año?",
   "esperada": {
    "cifras": [
-    "$800.00",
-    "$500.00"
+    "$800",
+    "$500"
    ],
    "familia": "proyeccion",
    "sustancia": {
@@ -44,8 +44,8 @@
   "es": "Si aparto 100 dólares cada quincena, ¿cuánto tendría a fin de año?",
   "esperada": {
    "cifras": [
-    "$800.00",
-    "$500.00"
+    "$800",
+    "$500"
    ],
    "familia": "proyeccion",
    "sustancia": {
@@ -63,8 +63,8 @@
   "es": "Si sigo ahorrando como hasta ahora, ¿cuánto tendría a fin de año?",
   "esperada": {
    "cifras": [
-    "$500.00",
-    "$100.00"
+    "$500",
+    "$100"
    ],
    "familia": "proyeccion",
    "sustancia": {
@@ -82,8 +82,8 @@
   "es": "Proyecta mis ahorros doce meses",
   "esperada": {
    "cifras": [
-    "$1,500.00",
-    "$1,200.00"
+    "$1,500",
+    "$1,200"
    ],
    "familia": "proyeccion",
    "sustancia": {
@@ -101,8 +101,8 @@
   "es": "¿Cuánto tendría en mi fondo de emergencia en 6 meses si sigo así?",
   "esperada": {
    "cifras": [
-    "$900.00",
-    "$600.00"
+    "$900",
+    "$600"
    ],
    "familia": "proyeccion",
    "sustancia": {
@@ -120,8 +120,8 @@
   "es": "¿Cuánto habría en la meta de carro para marzo?",
   "esperada": {
    "cifras": [
-    "$500.00",
-    "$0.00"
+    "$500",
+    "$0"
    ],
    "familia": "proyeccion",
    "sustancia": {
@@ -139,8 +139,8 @@
   "es": "Si aparto 100 dólares cada mes, ¿llego a 500 dólares a fin de año?",
   "esperada": {
    "cifras": [
-    "$500.00",
-    "$300.00"
+    "$500",
+    "$300"
    ],
    "familia": "meta",
    "sustancia": {
@@ -158,9 +158,9 @@
   "es": "Si aparto 100 dólares cada mes, ¿llego a 900 dólares a fin de año?",
   "esperada": {
    "cifras": [
-    "$500.00",
-    "$400.00",
-    "$900.00"
+    "$500",
+    "$400",
+    "$900"
    ],
    "familia": "meta",
    "sustancia": {
@@ -178,8 +178,8 @@
   "es": "¿Llego a 500 dólares si sigo poniendo 100 cada mes?",
   "esperada": {
    "cifras": [
-    "$500.00",
-    "$200.00"
+    "$500",
+    "$200"
    ],
    "familia": "proyeccion",
    "sustancia": {
@@ -197,8 +197,8 @@
   "es": "Si sigo así, ¿cuándo llego a 1,000 dólares?",
   "esperada": {
    "cifras": [
-    "$1,000.00",
-    "$700.00"
+    "$1,000",
+    "$700"
    ],
    "familia": "proyeccion",
    "sustancia": {
@@ -216,8 +216,8 @@
   "es": "¿Llego a 200 dólares si sigo poniendo 100 cada mes?",
   "esperada": {
    "cifras": [
-    "$300.00",
-    "$200.00"
+    "$300",
+    "$200"
    ],
    "familia": "proyeccion",
    "sustancia": {
@@ -235,7 +235,7 @@
   "es": "Si aparto 100 dólares cada mes, ¿me da para el viaje a fin de año?",
   "esperada": {
    "cifras": [
-    "$500.00"
+    "$500"
    ],
    "familia": "proyeccion",
    "sustancia": {
@@ -253,8 +253,8 @@
   "es": "Con 100 dólares al mes, ¿cuánto tendré en 2 años?",
   "esperada": {
    "cifras": [
-    "$2,700.00",
-    "$2,400.00"
+    "$2,700",
+    "$2,400"
    ],
    "familia": "proyeccion",
    "sustancia": {
@@ -272,8 +272,8 @@
   "es": "Si aparto 10 dólares a diario, ¿cuánto junto para Navidad?",
   "esperada": {
    "cifras": [
-    "$940.00",
-    "$640.00"
+    "$940",
+    "$640"
    ],
    "familia": "proyeccion",
    "sustancia": {
@@ -291,7 +291,7 @@
   "es": "Si aparto 1,200 dólares cada año, ¿cuánto tendría en 2 años?",
   "esperada": {
    "cifras": [
-    "$2,700.00"
+    "$2,700"
    ],
    "familia": "proyeccion",
    "sustancia": {
@@ -309,7 +309,7 @@
   "es": "Si comenzara a ahorrar 500 dólares mensuales, ¿cuánto tendría a fin de mes?",
   "esperada": {
    "cifras": [
-    "$300.00"
+    "$300"
    ],
    "familia": "proyeccion",
    "sustancia": {
@@ -327,7 +327,7 @@
   "es": "Si sigo metiendo 200 dólares al mes, ¿cuánto junto en un año?",
   "esperada": {
    "cifras": [
-    "$2,700.00"
+    "$2,700"
    ],
    "familia": "proyeccion",
    "sustancia": {
@@ -345,8 +345,8 @@
   "es": "Si aparto 25 dólares cada semana, ¿cuánto junto para Navidad?",
   "esperada": {
    "cifras": [
-    "$525.00",
-    "$225.00"
+    "$525",
+    "$225"
    ],
    "familia": "proyeccion",
    "sustancia": {
@@ -364,7 +364,7 @@
   "es": "Estira mi fondo de emergencia seis meses",
   "esperada": {
    "cifras": [
-    "$900.00"
+    "$900"
    ],
    "familia": "proyeccion",
    "sustancia": {
@@ -382,8 +382,8 @@
   "es": "¿Cuánto tendré en 2 años si meto 50 x mes?",
   "esperada": {
    "cifras": [
-    "$1,500.00",
-    "$1,200.00"
+    "$1,500",
+    "$1,200"
    ],
    "familia": "proyeccion",
    "sustancia": {
@@ -401,7 +401,7 @@
   "es": "¿Cuánto interés he ganado con mis ahorros?",
   "esperada": {
    "cifras": [
-    "$300.00"
+    "$300"
    ],
    "familia": "falta",
    "sustancia": {
@@ -419,7 +419,7 @@
   "es": "¿Cuánto tengo ahorrado?",
   "esperada": {
    "cifras": [
-    "$300.00"
+    "$300"
    ],
    "familia": "ahorros",
    "sustancia": {
@@ -437,8 +437,8 @@
   "es": "¿Cuánto debo ahorrar cada mes para llegar a 1,000 dólares en diciembre?",
   "esperada": {
    "cifras": [
-    "$350.00",
-    "$1,000.00"
+    "$350",
+    "$1,000"
    ],
    "familia": "meta",
    "sustancia": {
@@ -456,8 +456,8 @@
   "es": "¿Cuánto debo ahorrar?",
   "esperada": {
    "cifras": [
-    "$1,350.00",
-    "$300.00"
+    "$1,350",
+    "$300"
    ],
    "familia": "ahorros",
    "sustancia": {
@@ -475,7 +475,7 @@
   "es": "¿Cuánto gasté en el súper este mes?",
   "esperada": {
    "cifras": [
-    "$250.00"
+    "$250"
    ],
    "familia": "historia",
    "sustancia": {
@@ -493,7 +493,7 @@
   "es": "¿Voy gastando más que el mes pasado a este ritmo?",
   "esperada": {
    "cifras": [
-    "$700.00",
+    "$700",
     "$31.82"
    ],
    "familia": "promedio",

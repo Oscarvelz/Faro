@@ -1,1 +1,108 @@
-[{"en":"if i pay 100 for power and 60 for water how much is left","es":"si pago 100 de luz y 60 de agua cuanto me queda","esperada":{"cifras":["$100.00","$60.00","$590.01"],"familia":"hipotetico","tipo":"responde"},"familia":"hipotetico","id":"HIF-01","nota":"OLA 668: con dos o más gastos traídos, el veredicto ya no los funde en la suma sola: cada monto se nombra entre paréntesis, en su orden, tras la suma de siempre."},{"en":"And what if they cut my salary by 10%?","es":"¿Y si me bajan el sueldo un 10%?","esperada":{"cifras":["$150.00","$600.01"],"familia":"hipotetico","tipo":"responde"},"familia":"hipotetico","id":"HIF-02","nota":"OLA 668: la baja del sueldo con el mes anotado nombra su tamaño ($150.00) en la primera frase, no solo los dos extremos; la rama del mes típico ya lo nombraba."},{"en":"and if internet goes up to 65?","es":"y si el internet sube a 65?","esperada":{"cifras":["$15.01","$735.00"],"familia":"hipotetico","tipo":"responde"},"familia":"hipotetico","id":"HIF-03","nota":"OLA 668: la sensibilidad de una línea nombra también la queda nueva del mes ($735.00), no solo el gasto nuevo y el delta."},{"en":"If I've got 200 and spend 75 of it, how much is left?","es":"Si tengo 200 y me los gasto en 75, ¿cuánto me queda?","esperada":{"cifras":["$125.00"],"familia":"hipotetico","tipo":"responde"},"familia":"hipotetico","id":"HIF-04","nota":"OLA 668: el hipotético cerrado oye el tener contraído «i've got» (el «got» con «ve» o «have» delante es la premisa); el «got» a secas no es tener y no entra."},{"en":"What if my pay drops to $1,200?","es":"¿Y si me bajan el sueldo a 1,200?","esperada":{"cifras":["$1,200.00","$450.01"],"familia":"hipotetico","tipo":"responde"},"familia":"hipotetico","id":"HIF-05","nota":"OLA 668: el sustantivo inglés «pay» a secas abre la puerta de la sensibilidad, con borde de palabra («payment» no es el sueldo)."},{"en":"If I pay 200 for a flight, 300 for the stay and 500 for food, how much would I have left?","es":"Si pago 200 por un vuelo, 300 de estadía y 500 de comida, ¿cuánto me quedaría?","esperada":{"cifras":["$200.00","$300.00","$500.00","-$249.99"],"familia":"hipotetico","tipo":"responde"},"familia":"hipotetico","id":"HIF-06","nota":"OLA 668 · la enumeración con tres gastos: la suma y cada monto en su orden, con comas y la «y» final (HI-02 medido de nuevo con la forma nueva)."},{"en":"What if my pay is cut to $1,200?","es":"¿Si me bajan el sueldo a $1,200, cómo quedo?","esperada":{"cifras":["$450.01"],"familia":"hipotetico","tipo":"responde"},"familia":"hipotetico","id":"HIF-07","nota":"OLA 668 · CONTROL: la forma «is cut to» con «pay» camina la misma sensibilidad; HI-09 sigue verde con «salary»."}]
+[
+ {
+  "en": "if i pay 100 for power and 60 for water how much is left",
+  "es": "si pago 100 de luz y 60 de agua cuanto me queda",
+  "esperada": {
+   "cifras": [
+    "$100",
+    "$60",
+    "$590.01"
+   ],
+   "familia": "hipotetico",
+   "tipo": "responde"
+  },
+  "familia": "hipotetico",
+  "id": "HIF-01",
+  "nota": "OLA 668: con dos o más gastos traídos, el veredicto ya no los funde en la suma sola: cada monto se nombra entre paréntesis, en su orden, tras la suma de siempre."
+ },
+ {
+  "en": "And what if they cut my salary by 10%?",
+  "es": "¿Y si me bajan el sueldo un 10%?",
+  "esperada": {
+   "cifras": [
+    "$150",
+    "$600.01"
+   ],
+   "familia": "hipotetico",
+   "tipo": "responde"
+  },
+  "familia": "hipotetico",
+  "id": "HIF-02",
+  "nota": "OLA 668: la baja del sueldo con el mes anotado nombra su tamaño ($150.00) en la primera frase, no solo los dos extremos; la rama del mes típico ya lo nombraba."
+ },
+ {
+  "en": "and if internet goes up to 65?",
+  "es": "y si el internet sube a 65?",
+  "esperada": {
+   "cifras": [
+    "$15.01",
+    "$735"
+   ],
+   "familia": "hipotetico",
+   "tipo": "responde"
+  },
+  "familia": "hipotetico",
+  "id": "HIF-03",
+  "nota": "OLA 668: la sensibilidad de una línea nombra también la queda nueva del mes ($735.00), no solo el gasto nuevo y el delta."
+ },
+ {
+  "en": "If I've got 200 and spend 75 of it, how much is left?",
+  "es": "Si tengo 200 y me los gasto en 75, ¿cuánto me queda?",
+  "esperada": {
+   "cifras": [
+    "$125"
+   ],
+   "familia": "hipotetico",
+   "tipo": "responde"
+  },
+  "familia": "hipotetico",
+  "id": "HIF-04",
+  "nota": "OLA 668: el hipotético cerrado oye el tener contraído «i've got» (el «got» con «ve» o «have» delante es la premisa); el «got» a secas no es tener y no entra."
+ },
+ {
+  "en": "What if my pay drops to $1,200?",
+  "es": "¿Y si me bajan el sueldo a 1,200?",
+  "esperada": {
+   "cifras": [
+    "$1,200",
+    "$450.01"
+   ],
+   "familia": "hipotetico",
+   "tipo": "responde"
+  },
+  "familia": "hipotetico",
+  "id": "HIF-05",
+  "nota": "OLA 668: el sustantivo inglés «pay» a secas abre la puerta de la sensibilidad, con borde de palabra («payment» no es el sueldo)."
+ },
+ {
+  "en": "If I pay 200 for a flight, 300 for the stay and 500 for food, how much would I have left?",
+  "es": "Si pago 200 por un vuelo, 300 de estadía y 500 de comida, ¿cuánto me quedaría?",
+  "esperada": {
+   "cifras": [
+    "$200",
+    "$300",
+    "$500",
+    "-$249.99"
+   ],
+   "familia": "hipotetico",
+   "tipo": "responde"
+  },
+  "familia": "hipotetico",
+  "id": "HIF-06",
+  "nota": "OLA 668 · la enumeración con tres gastos: la suma y cada monto en su orden, con comas y la «y» final (HI-02 medido de nuevo con la forma nueva)."
+ },
+ {
+  "en": "What if my pay is cut to $1,200?",
+  "es": "¿Si me bajan el sueldo a $1,200, cómo quedo?",
+  "esperada": {
+   "cifras": [
+    "$450.01"
+   ],
+   "familia": "hipotetico",
+   "tipo": "responde"
+  },
+  "familia": "hipotetico",
+  "id": "HIF-07",
+  "nota": "OLA 668 · CONTROL: la forma «is cut to» con «pay» camina la misma sensibilidad; HI-09 sigue verde con «salary»."
+ }
+]

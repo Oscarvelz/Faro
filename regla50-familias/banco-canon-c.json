@@ -9,7 +9,7 @@
    "tipo": "responde",
    "familia": "ahorros",
    "cifras": [
-    "$200.00"
+    "$200"
    ],
    "sustancia": "El objeto implícito es el ahorro y la respuesta lo declara: este mes metió $200.00 (y sacó $50.00, que la nota trae)."
   }
@@ -24,7 +24,7 @@
    "tipo": "responde",
    "familia": "ahorros",
    "cifras": [
-    "$200.00"
+    "$200"
    ],
    "sustancia": "El objeto implícito es el ahorro y la respuesta lo declara: este mes metió $200.00 (y sacó $50.00, que la nota trae)."
   }
@@ -39,7 +39,7 @@
    "tipo": "responde",
    "familia": "ahorros",
    "cifras": [
-    "$150.00"
+    "$150"
    ],
    "sustancia": "El mes pasado metió $150.00 a ahorros: el período nombrado se obedece sobre el flujo, no sobre el stock."
   }
@@ -54,7 +54,7 @@
    "tipo": "responde",
    "familia": "ahorros",
    "cifras": [
-    "$200.00"
+    "$200"
    ],
    "sustancia": "El objeto implícito es el ahorro y la respuesta lo declara: este mes metió $200.00 (y sacó $50.00, que la nota trae)."
   }
@@ -69,7 +69,7 @@
    "tipo": "responde",
    "familia": "ahorros",
    "cifras": [
-    "$150.00"
+    "$150"
    ],
    "sustancia": "El mes pasado metió $150.00 a ahorros: el período nombrado se obedece sobre el flujo, no sobre el stock."
   }
@@ -84,7 +84,7 @@
    "tipo": "responde",
    "familia": "ahorros",
    "cifras": [
-    "$50.00"
+    "$50"
    ],
    "sustancia": "Este mes sacó $50.00 de ahorros: la dirección de salida se mide aparte de la de entrada."
   }
@@ -99,7 +99,7 @@
    "tipo": "responde",
    "familia": "ahorros",
    "cifras": [
-    "$50.00"
+    "$50"
    ],
    "sustancia": "Este mes sacó $50.00 de ahorros: la dirección de salida se mide aparte de la de entrada."
   }
@@ -127,7 +127,7 @@
    "tipo": "responde",
    "familia": "ahorros",
    "cifras": [
-    "$50.00"
+    "$50"
    ],
    "sustancia": "Este mes sacó $50.00 de ahorros: la dirección de salida se mide aparte de la de entrada."
   }
@@ -142,7 +142,7 @@
    "tipo": "responde",
    "familia": "ahorros",
    "cifras": [
-    "$200.00"
+    "$200"
    ],
    "sustancia": "El objeto implícito es el ahorro y la respuesta lo declara: este mes metió $200.00 (y sacó $50.00, que la nota trae)."
   }
@@ -157,7 +157,7 @@
    "tipo": "responde",
    "familia": "ahorros",
    "cifras": [
-    "$150.00"
+    "$150"
    ],
    "sustancia": "El mes pasado metió $150.00 a ahorros: el período nombrado se obedece sobre el flujo, no sobre el stock. Tras una pregunta sin relación (las deudas), la cláusula completa no es un ajuste: el ajustador no la secuestra."
   },
@@ -193,7 +193,7 @@
    "tipo": "responde",
    "familia": "ahorros",
    "cifras": [
-    "$150.00"
+    "$150"
    ],
    "sustancia": "El fragmento anafórico SÍ es ajuste verdadero: sobre la pregunta de flujo, el eje del período lo mueve a septiembre."
   },
@@ -212,7 +212,7 @@
    "tipo": "responde",
    "familia": "ahorros",
    "cifras": [
-    "$50.00"
+    "$50"
    ],
    "sustancia": "La cláusula completa con su verbo manda aunque abra con «y»: no es fragmento."
   },
@@ -231,7 +231,7 @@
    "tipo": "responde",
    "familia": "ahorros",
    "cifras": [
-    "$200.00"
+    "$200"
    ],
    "sustancia": "El objeto implícito es el ahorro y la respuesta lo declara: este mes metió $200.00 (y sacó $50.00, que la nota trae). Tras su propia familia (el apartado del mes), sigue siendo pregunta nueva."
   },
@@ -250,7 +250,7 @@
    "tipo": "vecina",
    "familia": "historia",
    "cifras": [
-    "$820.00"
+    "$820"
    ],
    "sustancia": "El gasto pasado es de historia: el verbo de movimiento de ahorros no lo roba (gasté no es meter ni sacar de ahorros)."
   }
@@ -265,7 +265,7 @@
    "tipo": "vecina",
    "familia": "ahorros",
    "cifras": [
-    "$150.00"
+    "$150"
    ],
    "sustancia": "El flujo del mes nombrado con «aparté» sigue en su rama de siempre."
   }
@@ -280,7 +280,7 @@
    "tipo": "vecina",
    "familia": "ahorros",
    "cifras": [
-    "$300.00"
+    "$300"
    ],
    "sustancia": "El stock no se confunde con el flujo: tener no es meter."
   }
@@ -323,7 +323,7 @@
    "tipo": "vecina",
    "familia": "ahorros",
    "cifras": [
-    "$150.00"
+    "$150"
    ],
    "sustancia": "Con la clase nombrada y sin período, la rama de clase sirve el flujo neto de ESTE mes de esa clase ($150.00: entraron $200.00 y salieron $50.00 del mismo bolsillo), declarado. La cura amplió la rama de la ola 61 a la forma desnuda y la puerta ancha del asiento a los plurales (emergencies), que en inglés ni siquiera abrían la puerta."
   }
@@ -338,7 +338,7 @@
    "tipo": "responde",
    "familia": "ahorros",
    "cifras": [
-    "$50.00"
+    "$50"
    ],
    "sustancia": "Este mes sacó $50.00 de ahorros: la dirección de salida se mide aparte de la de entrada."
   }
@@ -353,7 +353,7 @@
    "tipo": "responde",
    "familia": "ahorros",
    "cifras": [
-    "$200.00"
+    "$200"
    ],
    "sustancia": "El objeto implícito es el ahorro y la respuesta lo declara: este mes metió $200.00 (y sacó $50.00, que la nota trae)."
   }
@@ -368,7 +368,7 @@
    "tipo": "responde",
    "familia": "ahorros",
    "cifras": [
-    "$200.00"
+    "$200"
    ],
    "sustancia": "El objeto implícito es el ahorro y la respuesta lo declara: este mes metió $200.00 (y sacó $50.00, que la nota trae). Tras la recomendación, la pregunta de flujo se juzga sola."
   },
@@ -387,7 +387,7 @@
    "tipo": "responde",
    "familia": "ahorros",
    "cifras": [
-    "$50.00"
+    "$50"
    ],
    "sustancia": "Este mes sacó $50.00 de ahorros: la dirección de salida se mide aparte de la de entrada. Tras la recomendación de sacar, el flujo pasado es otra pregunta."
   },
@@ -406,7 +406,7 @@
    "tipo": "responde",
    "familia": "ahorros",
    "cifras": [
-    "$150.00"
+    "$150"
    ],
    "sustancia": "El mes pasado metió $150.00 a ahorros: el período nombrado se obedece sobre el flujo, no sobre el stock."
   },
@@ -430,10 +430,10 @@
    "familia": "ahorros",
    "cifras": {
     "es": [
-     "$300.00"
+     "$300"
     ],
     "en": [
-     "$150.00"
+     "$150"
     ]
    },
    "sustancia": "«Entró» no es verbo de la clase del canon y las dos lenguas se reparten: en español la forma cae al stock ($300.00); en inglés la sirve la rama del ritmo del mes («This month you set aside $150.00»). La asimetría queda asentada en el acta."
@@ -462,7 +462,7 @@
    "tipo": "vecina",
    "familia": "ahorros",
    "cifras": [
-    "$150.00"
+    "$150"
    ],
    "sustancia": "El mes nombrado con verbo de meter: la rama del mes nombrado lo sirve con su flujo."
   }
@@ -477,7 +477,7 @@
    "tipo": "vecina",
    "familia": "deudas",
    "cifras": [
-    "$700.00"
+    "$700"
    ],
    "sustancia": "La suma de deudas no es flujo de ahorros."
   }
@@ -536,10 +536,10 @@
    "familia": "ahorros",
    "cifras": {
     "es": [
-     "$300.00"
+     "$300"
     ],
     "en": [
-     "$200.00"
+     "$200"
     ]
    },
    "sustancia": "«Puse» en español cae al stock (las ramas de flujo de ahorros lo oyen solo con su marca de período); «put into savings» en inglés SÍ es la forma del canon y la puerta sirve su flujo ($200.00). Frontera registrada para el español."
@@ -556,10 +556,10 @@
    "familia": "ahorros",
    "cifras": {
     "es": [
-     "$150.00"
+     "$150"
     ],
     "en": [
-     "$300.00"
+     "$300"
     ]
    },
    "sustancia": "«Ahorré / save» es de las ramas de ritmo de ahorros, no de la puerta del canon: en español sirve el neto del mes ($150.00); en inglés la misma forma cae al stock ($300.00) — la asimetría queda asentada en el acta."

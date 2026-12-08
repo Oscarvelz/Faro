@@ -66,7 +66,7 @@
   "es": "¿cuánto gasté en comida este mes?",
   "esperada": {
    "cifras": [
-    "$471.00"
+    "$471"
    ],
    "familia": "historia",
    "sustancia": "OLA 647 (control): la suma madre sigue entera — comida este mes, $471.00 en los dos idiomas.",
@@ -139,10 +139,10 @@
    "familia": "historia",
    "cifras": {
     "es": [
-     "$385.00"
+     "$385"
     ],
     "en": [
-     "$471.00"
+     "$471"
     ]
    },
    "sustancia": "Control: la suma del concepto y la de la categoría, con su divergencia asentada de la 647."
@@ -163,7 +163,7 @@
    "tipo": "responde",
    "familia": "historia",
    "cifras": [
-    "$190.00",
+    "$190",
     "3"
    ],
    "sustancia": "OLA 694: el estrechamiento arbitra por vida también en la puerta del marco — «gas» no estrecha al sub muerto del servicio de la casa ($0.00) sino a la gasolina viva, y su veredicto trae la cuenta de líneas."
@@ -180,7 +180,7 @@
    "tipo": "responde",
    "familia": "historia",
    "cifras": [
-    "$391.00",
+    "$391",
     "4"
    ],
    "sustancia": "OLA 694: «market» es el gemelo inglés del concepto «Mercado» en la exclusión de primer orden — la comida sin el mercado se cuenta en las dos lenguas; la excepción dentro de lo excluido conserva su doctrina (HI-16)."
@@ -197,9 +197,9 @@
    "tipo": "responde",
    "familia": "historia",
    "cifras": [
-    "$661.00",
-    "$471.00",
-    "$190.00"
+    "$661",
+    "$471",
+    "$190"
    ],
    "sustancia": "OLA 694: la unión oye «comida» por la categoría de los alimentos — la pregunta de dos ciudadanos sirve la unión con su total y sus dos partes, también en español."
   }

@@ -1,0 +1,529 @@
+[
+ {
+  "clase": "construccion",
+  "en": "Did I already pay the electric bill?",
+  "es": "¿Ya pagué la luz?",
+  "esperada": {
+   "cifras": [
+    "$45"
+   ],
+   "familia": "ya-pague",
+   "sustancia": "La canónica con su prueba: la línea del 8 de octubre. En inglés «electric bill» no encontraba la línea «Luz»: la clase del objeto no tenía nombre en el otro idioma.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I pay my card yet?",
+  "es": "¿Ya pagué mi tarjeta?",
+  "esperada": {
+   "cifras": [
+    "$200"
+   ],
+   "familia": "ya-pague",
+   "sustancia": "El pago de la tarjeta, $200.00 del 15. En inglés «card» a secas tampoco casaba con «tarjeta» en el pajar de la línea.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I already pay this month's rent?",
+  "es": "¿Ya pagué la renta de este mes?",
+  "esperada": {
+   "cifras": [
+    "$600"
+   ],
+   "familia": "ya-pague",
+   "sustancia": "La renta del mes, pagada el 1: la costura bilingüe de la Ola P5 la sostiene en los dos idiomas.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I already pay the internet?",
+  "es": "¿Ya pagué el internet?",
+  "esperada": {
+   "cifras": [
+    "$49.99"
+   ],
+   "familia": "ya-pague",
+   "sustancia": "Sin línea del mes pero con la obligación viva en la ventana: todavía no, vence el 28 de octubre.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I already pay the insurance?",
+  "es": "¿Ya pagué el seguro?",
+  "esperada": {
+   "cifras": [
+    "$85"
+   ],
+   "familia": "ya-pague",
+   "sustancia": "La línea anotada hacia adelante no es un pago hecho: está para el 30 de octubre y esa fecha no llega. En inglés «insurance» no encontraba «Seguro» y el hueco se decía sin la línea.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I already pay the water bill?",
+  "es": "¿Ya pagué el agua?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "No lo encuentro pagado este mes"
+    ],
+    "en": [
+     "I don't find it paid this month"
+    ]
+   },
+   "familia": "ya-pague",
+   "sustancia": "Pagada en septiembre y sin deuda viva: el hueco se dice con su alcance — este mes no consta.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I already pay the gym?",
+  "es": "¿Ya pagué el gimnasio?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "No lo encuentro pagado este mes"
+    ],
+    "en": [
+     "I don't find it paid this month"
+    ]
+   },
+   "familia": "ya-pague",
+   "sustancia": "En ningún sitio del libro: el hueco se dice, no se rellena.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I already pay the loan installment?",
+  "es": "¿Ya pagué la cuota del préstamo?",
+  "esperada": {
+   "cifras": [
+    "$100"
+   ],
+   "familia": "ya-pague",
+   "sustancia": "La cuota del préstamo Banco, $100.00 del 5. En inglés «installment» no casaba con «cuota» en el pajar.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "Has the remittance to Mom been sent?",
+  "es": "¿Ya se envió la remesa a mamá?",
+  "esperada": {
+   "cifras": [
+    "$170"
+   ],
+   "familia": "ya-pague",
+   "sustancia": "El envío también es un pago que se confirma con su línea: el 12 de octubre. En inglés «remittance» no casaba con «remesa».",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I pay the light bill?",
+  "es": "¿Pagué la luz?",
+  "esperada": {
+   "cifras": [
+    "$45"
+   ],
+   "familia": "ya-pague",
+   "sustancia": "El pretérito desnudo sin «ya»: su gemelo inglés ya vivía en la puerta y el español callaba entero.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-10"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is the rent already paid?",
+  "es": "¿Ya está pagada la renta?",
+  "esperada": {
+   "cifras": [
+    "$600"
+   ],
+   "familia": "ya-pague",
+   "sustancia": "La forma de estado, la pasiva: la puerta solo oía la voz activa del «ya pagué».",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-11"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is the electric bill paid off?",
+  "es": "¿Ya quedó pagada la luz?",
+  "esperada": {
+   "cifras": [
+    "$45"
+   ],
+   "familia": "ya-pague",
+   "sustancia": "El «quedó pagada» y el «paid off»: la misma boca de estado en los dos idiomas.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-12"
+ },
+ {
+  "clase": "construccion",
+  "en": "Was the internet paid?",
+  "es": "¿Se pagó el internet?",
+  "esperada": {
+   "cifras": [
+    "$49.99"
+   ],
+   "familia": "ya-pague",
+   "sustancia": "La pasiva con la obligación viva. Al abrir esta boca, el verbo de la pregunta casaba con la palabra «Pago» de otra línea y se confirmaba la tarjeta por el internet: el verbo no es evidencia de nombre.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-13"
+ },
+ {
+  "clase": "construccion",
+  "en": "Have I already paid the rent?",
+  "es": "¿Ya pagué la renta?",
+  "esperada": {
+   "cifras": [
+    "$600"
+   ],
+   "familia": "ya-pague",
+   "sustancia": "El «already» interpuesto rompía la forma inglesa: la puerta pedía «have I paid» pegado.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-14"
+ },
+ {
+  "clase": "construccion",
+  "en": "Has the card been paid?",
+  "es": "¿Ya se pagó la tarjeta?",
+  "esperada": {
+   "cifras": [
+    "$200"
+   ],
+   "familia": "ya-pague",
+   "sustancia": "La pasiva perfecta en los dos idiomas, con la línea de la tarjeta por prueba.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-15"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I pay the rent this month?",
+  "es": "¿Pagué la renta este mes?",
+  "esperada": {
+   "cifras": [
+    "$600"
+   ],
+   "familia": "ya-pague",
+   "sustancia": "El pretérito desnudo con su mes: el estado del pago, no la suma — la suma con período es de historia y esta no trae «cuánto».",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-16"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I already pay my taxes?",
+  "es": "¿Ya pagué mis impuestos?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "No lo encuentro pagado este mes"
+    ],
+    "en": [
+     "I don't find it paid this month"
+    ]
+   },
+   "familia": "ya-pague",
+   "sustancia": "Un objeto sin línea ni deuda: el hueco asentado de la familia.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-17"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I pay the Visa card yet?",
+  "es": "¿Ya pagué la tarjeta Visa?",
+  "esperada": {
+   "cifras": [
+    "$200"
+   ],
+   "familia": "ya-pague",
+   "sustancia": "La tarjeta por su nombre en los dos idiomas.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-18"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I already pay the mortgage?",
+  "es": "¿Ya pagué la hipoteca?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "No lo encuentro pagado este mes"
+    ],
+    "en": [
+     "I don't find it paid this month"
+    ]
+   },
+   "familia": "ya-pague",
+   "sustancia": "La hipoteca no vive en este libro: el hueco se dice igual que con cualquier objeto ausente.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-19"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I already pay the cell phone bill?",
+  "es": "¿Ya pagué el celular?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "No lo encuentro pagado este mes"
+    ],
+    "en": [
+     "I don't find it paid this month"
+    ]
+   },
+   "familia": "ya-pague",
+   "sustancia": "El celular tampoco consta: hueco dicho, no rellenado.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-20"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did I already pay the neighbor's electric bill?",
+  "es": "¿Ya pagué la luz del vecino?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "No lo encuentro pagado este mes"
+    ],
+    "en": [
+     "I don't find it paid this month"
+    ]
+   },
+   "familia": "ya-pague",
+   "sustancia": "El objeto de un tercero no casa con mi línea aunque comparta la palabra de clase: la luz del vecino recibía la confirmación de la mía.",
+   "tipo": "responde"
+  },
+  "familia": "ya-pague",
+  "id": "YP-21"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I pay in rent this month?",
+  "es": "¿Cuánto pagué de renta este mes?",
+  "esperada": {
+   "cifras": [
+    "$600"
+   ],
+   "familia": "historia",
+   "sustancia": "La suma con período es de historia: la puerta de estado cede por su marco, como asentó la pasada de seguro.",
+   "tipo": "vecina"
+  },
+  "familia": "ya-pague",
+  "id": "YP-22"
+ },
+ {
+  "clase": "construccion",
+  "en": "How many times did I pay the rent?",
+  "es": "¿Cuántas veces pagué la renta?",
+  "esperada": {
+   "cifras": [
+    "$600"
+   ],
+   "familia": "frecuencia",
+   "sustancia": "El conteo de pagos es de frecuencia: 1 vez, $600.00.",
+   "tipo": "vecina"
+  },
+  "familia": "ya-pague",
+  "id": "YP-23"
+ },
+ {
+  "clase": "construccion",
+  "en": "Has the package arrived?",
+  "es": "¿Ya llegó el paquete?",
+  "esperada": {
+   "cifras": {
+    "es": [
+     "ninguna entrada con ese nombre"
+    ],
+    "en": [
+     "any entry with that name"
+    ]
+   },
+   "familia": "recencia",
+   "sustancia": "La llegada de una cosa no es un pago: recencia la lee y declara que no está anotada.",
+   "tipo": "vecina"
+  },
+  "familia": "ya-pague",
+  "id": "YP-24"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did Carlos pay his rent?",
+  "es": "¿Ya pagó Carlos su renta?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El pago de un tercero en tercera persona: la puerta es de primera persona y calla.",
+   "tipo": "abstencion"
+  },
+  "familia": "ya-pague",
+  "id": "YP-25"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is the game over yet?",
+  "es": "¿Ya terminó el partido?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El «ya» del mundo sin pago: silencio honesto.",
+   "tipo": "abstencion"
+  },
+  "familia": "ya-pague",
+  "id": "YP-26"
+ },
+ {
+  "clase": "construccion",
+  "en": "Has the bank opened yet?",
+  "es": "¿Ya abrió el banco?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El horario del mundo no es un estado de pago del libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "ya-pague",
+  "id": "YP-27"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did you pay the rent?",
+  "es": "¿Ya pagaste tú la renta?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "La segunda persona: la familia juzga los pagos del dueño del libro, no los del interlocutor.",
+   "tipo": "abstencion"
+  },
+  "familia": "ya-pague",
+  "id": "YP-28"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did the others pay?",
+  "es": "¿Ya pagaron los demás?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El pago de los demás, en plural y tercera persona: fuera de la puerta.",
+   "tipo": "abstencion"
+  },
+  "familia": "ya-pague",
+  "id": "YP-29"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did the government pay yet?",
+  "es": "¿Ya pagó el gobierno?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "Un actor del mundo como pagador: la familia no lo lee.",
+   "tipo": "abstencion"
+  },
+  "familia": "ya-pague",
+  "id": "YP-30"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is the movie over yet?",
+  "es": "¿Ya terminó la película?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El «ya» de un espectáculo: silencio.",
+   "tipo": "abstencion"
+  },
+  "familia": "ya-pague",
+  "id": "YP-31"
+ },
+ {
+  "clase": "construccion",
+  "en": "Has the store closed yet?",
+  "es": "¿Ya cerró la tienda?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El cierre de una tienda no es un pago del libro.",
+   "tipo": "abstencion"
+  },
+  "familia": "ya-pague",
+  "id": "YP-32"
+ },
+ {
+  "clase": "construccion",
+  "en": "Is it dawn yet?",
+  "es": "¿Ya amaneció?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "El amanecer: el «ya» sin objeto de pago calla.",
+   "tipo": "abstencion"
+  },
+  "familia": "ya-pague",
+  "id": "YP-33"
+ },
+ {
+  "clase": "construccion",
+  "en": "Has Carlos left yet?",
+  "es": "¿Ya se fue Carlos?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "La ida de una persona no es el envío de una remesa: la puerta del «ya se fue» no existe y no se disfraza.",
+   "tipo": "abstencion"
+  },
+  "familia": "ya-pague",
+  "id": "YP-34"
+ },
+ {
+  "clase": "construccion",
+  "en": "Did she pay the rent?",
+  "es": "¿Ya pagó ella la renta?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "Ella como pagadora: tercera persona, fuera de la familia.",
+   "tipo": "abstencion"
+  },
+  "familia": "ya-pague",
+  "id": "YP-35"
+ }
+]

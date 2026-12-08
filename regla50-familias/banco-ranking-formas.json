@@ -1,1 +1,100 @@
-[{"en":"out of the people who owe me, who owes the biggest chunk","es":"de los que me deben, quien es el que mas","esperada":{"cifras":["$300.00"],"familia":"ranking","tipo":"responde"},"familia":"ranking","id":"RKF-01","nota":"OLA 666: la puerta de la gente que debe oye el «owe me» del sujeto plural («the people who owe me» no trae «owes me») y la corona sale: Carlos, el que más debe. El segundo del orden viaja en las piezas, como fija RK-01."},{"en":"Which card is carrying the biggest balance?","es":"¿Cuál tarjeta tiene más saldo?","esperada":{"cifras":["$650.00"],"familia":"ranking","tipo":"responde"},"familia":"ranking","id":"RKF-02","nota":"OLA 666: la pregunta por la tarjeta sin el «es mi» entra por el asiento de ranking («¿cuál tarjeta tiene más saldo?», «¿cuál tarjeta debo más?»); la corona de tarjetas y préstamos sigue unificada (Mastercard, $650.00)."},{"en":"where did most of my money come from this month?","es":"¿de dónde me entró más plata este mes?","esperada":{"cifras":["$1,500.00"],"familia":"ranking","tipo":"responde"},"familia":"ranking","id":"RKF-03","nota":"OLA 666: el clítico ya no rompe la forma del «de dónde» («de dónde me entró más») ni en el asiento ni en la condición de la fuente: la fuente que más aportó, con su total detrás."},{"en":"rank my income from biggest to smallest","es":"ordename mis ingresos de mayor a menor","esperada":{"cifras":["$1,500.00"],"familia":"ranking","tipo":"responde"},"familia":"ranking","id":"RKF-04","nota":"OLA 666: el asiento de fuentes oye el «rank» inglés del orden: ordenar las FUENTES agregadas por concepto es de ranking (RK-06); la línea suelta mayor y menor sigue siendo de extremos."},{"en":"how much did I spend at the grocery store this month","es":"cuanto gaste en super este mes","esperada":{"cifras":["$340.00"],"familia":"historia","tipo":"vecina"},"familia":"ranking","id":"RKF-05","nota":"OLA 666: «grocery store» es el súper de la calle, no la clase tiendas: el brazo de tiendas la excluye en las dos puertas del filtro y la frase entra como sinónimo de la categoría de la comida, con la vara de siempre (palabra entera, arbitraje por vivo)."},{"en":"rank my expenses from biggest to smallest","es":"ordename mis gastos de mayor a menor","esperada":{"cifras":["$600.00"],"familia":"extremos","tipo":"vecina"},"familia":"ranking","id":"RKF-06","nota":"OLA 666 · CONTROL: ordenar GASTOS no entra en la fuente (sin palabra de fuente ni de peso, la función devuelve null y el asiento cae limpio): la línea mayor y la menor son de extremos, como antes de la ola."},{"en":"how much did I spend at stores this month","es":"¿cuánto gasté en tiendas este mes?","esperada":{"cifras":["$0.00"],"familia":"historia","tipo":"vecina"},"familia":"ranking","id":"RKF-07","nota":"OLA 666 · CONTROL: la clase tiendas a secas no se movió: sobre este libro no hay compras y el cero se afirma como cero, con su rótulo de tiendas."}]
+[
+ {
+  "en": "out of the people who owe me, who owes the biggest chunk",
+  "es": "de los que me deben, quien es el que mas",
+  "esperada": {
+   "cifras": [
+    "$300"
+   ],
+   "familia": "ranking",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RKF-01",
+  "nota": "OLA 666: la puerta de la gente que debe oye el «owe me» del sujeto plural («the people who owe me» no trae «owes me») y la corona sale: Carlos, el que más debe. El segundo del orden viaja en las piezas, como fija RK-01."
+ },
+ {
+  "en": "Which card is carrying the biggest balance?",
+  "es": "¿Cuál tarjeta tiene más saldo?",
+  "esperada": {
+   "cifras": [
+    "$650"
+   ],
+   "familia": "ranking",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RKF-02",
+  "nota": "OLA 666: la pregunta por la tarjeta sin el «es mi» entra por el asiento de ranking («¿cuál tarjeta tiene más saldo?», «¿cuál tarjeta debo más?»); la corona de tarjetas y préstamos sigue unificada (Mastercard, $650.00)."
+ },
+ {
+  "en": "where did most of my money come from this month?",
+  "es": "¿de dónde me entró más plata este mes?",
+  "esperada": {
+   "cifras": [
+    "$1,500"
+   ],
+   "familia": "ranking",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RKF-03",
+  "nota": "OLA 666: el clítico ya no rompe la forma del «de dónde» («de dónde me entró más») ni en el asiento ni en la condición de la fuente: la fuente que más aportó, con su total detrás."
+ },
+ {
+  "en": "rank my income from biggest to smallest",
+  "es": "ordename mis ingresos de mayor a menor",
+  "esperada": {
+   "cifras": [
+    "$1,500"
+   ],
+   "familia": "ranking",
+   "tipo": "responde"
+  },
+  "familia": "ranking",
+  "id": "RKF-04",
+  "nota": "OLA 666: el asiento de fuentes oye el «rank» inglés del orden: ordenar las FUENTES agregadas por concepto es de ranking (RK-06); la línea suelta mayor y menor sigue siendo de extremos."
+ },
+ {
+  "en": "how much did I spend at the grocery store this month",
+  "es": "cuanto gaste en super este mes",
+  "esperada": {
+   "cifras": [
+    "$340"
+   ],
+   "familia": "historia",
+   "tipo": "vecina"
+  },
+  "familia": "ranking",
+  "id": "RKF-05",
+  "nota": "OLA 666: «grocery store» es el súper de la calle, no la clase tiendas: el brazo de tiendas la excluye en las dos puertas del filtro y la frase entra como sinónimo de la categoría de la comida, con la vara de siempre (palabra entera, arbitraje por vivo)."
+ },
+ {
+  "en": "rank my expenses from biggest to smallest",
+  "es": "ordename mis gastos de mayor a menor",
+  "esperada": {
+   "cifras": [
+    "$600"
+   ],
+   "familia": "extremos",
+   "tipo": "vecina"
+  },
+  "familia": "ranking",
+  "id": "RKF-06",
+  "nota": "OLA 666 · CONTROL: ordenar GASTOS no entra en la fuente (sin palabra de fuente ni de peso, la función devuelve null y el asiento cae limpio): la línea mayor y la menor son de extremos, como antes de la ola."
+ },
+ {
+  "en": "how much did I spend at stores this month",
+  "es": "¿cuánto gasté en tiendas este mes?",
+  "esperada": {
+   "cifras": [
+    "$0"
+   ],
+   "familia": "historia",
+   "tipo": "vecina"
+  },
+  "familia": "ranking",
+  "id": "RKF-07",
+  "nota": "OLA 666 · CONTROL: la clase tiendas a secas no se movió: sobre este libro no hay compras y el cero se afirma como cero, con su rótulo de tiendas."
+ }
+]

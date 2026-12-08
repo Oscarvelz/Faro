@@ -35,9 +35,9 @@
    "tipo": "responde",
    "familia": "meta",
    "cifras": [
-    "$3,000.00",
-    "$480.00",
-    "$210.00"
+    "$3,000",
+    "$480",
+    "$210"
    ],
    "sustancia": "OLA 699: «stash» es verbo de guardado en la prescripción inglesa, como «save» y «put away»: la cuenta es la recta, ($3,000.00 − $480.00) ÷ 12 = $210.00 al mes."
   }
@@ -53,9 +53,9 @@
    "tipo": "responde",
    "familia": "meta",
    "cifras": [
-    "$1,500.00",
-    "$2,280.00",
-    "$480.00"
+    "$1,500",
+    "$2,280",
+    "$480"
    ],
    "sustancia": "OLA 699: la llegada con ritmo primero y cifra-meta pelada tras el verbo («llego a 1,500», «do I hit 1,500») se juzga contra su blanco en la meta, no se camina como escenario sin blanco; «put away» entra en la maquinaria del ritmo en las dos lenguas."
   }
@@ -71,8 +71,8 @@
    "tipo": "responde",
    "familia": "proyeccion",
    "cifras": [
-    "$980.00",
-    "$480.00"
+    "$980",
+    "$480"
    ],
    "sustancia": "OLA 699 (control): sin cifra-meta tras el verbo de llegada, el único monto es el del ritmo y la pregunta por el stock futuro sigue siendo de la proyección: la guarda de la 692 no se movió."
   }

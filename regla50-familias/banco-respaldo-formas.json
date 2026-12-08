@@ -1,1 +1,28 @@
-[{"en":"how long can my mom hold out on what she has?","es":"¿cuánto aguanta mi mamá con lo que tiene?","esperada":{"familia":"respaldo","sustancia":"OLA 653: la pista de un tercero no vive en este libro (RE-28) y la capacidad servía su «me falta el monto» con mi queda. La cesión del parentesco como sujeto — en los dos órdenes del verbo, con la forma en -s que la normalización produce — vive en la cabeza compartida de capacidad y factibilidad.","tipo":"abstencion"},"familia":"respaldo","id":"REF-01","razon":"nadie","tipo":"abstencion"},{"en":"how much does my retirement money earn a year?","es":"¿cuánto me rinde lo del retiro al año?","esperada":{"familia":"respaldo","sustancia":"OLA 653: ahorros servía el stock del retiro ($150) como si el rendimiento fuera el monto: el rendimiento no es el stock, la clase de la 649 en esta casa.","tipo":"abstencion"},"familia":"respaldo","id":"REF-02","razon":"otra-familia","tipo":"abstencion"}]
+[
+ {
+  "en": "how long can my mom hold out on what she has?",
+  "es": "¿cuánto aguanta mi mamá con lo que tiene?",
+  "esperada": {
+   "familia": "respaldo",
+   "sustancia": "OLA 653: la pista de un tercero no vive en este libro (RE-28) y la capacidad servía su «me falta el monto» con mi queda. La cesión del parentesco como sujeto — en los dos órdenes del verbo, con la forma en -s que la normalización produce — vive en la cabeza compartida de capacidad y factibilidad.",
+   "tipo": "abstencion"
+  },
+  "familia": "respaldo",
+  "id": "REF-01",
+  "razon": "nadie",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "how much does my retirement money earn a year?",
+  "es": "¿cuánto me rinde lo del retiro al año?",
+  "esperada": {
+   "familia": "respaldo",
+   "sustancia": "OLA 653: ahorros servía el stock del retiro ($150) como si el rendimiento fuera el monto: el rendimiento no es el stock, la clase de la 649 en esta casa.",
+   "tipo": "abstencion"
+  },
+  "familia": "respaldo",
+  "id": "REF-02",
+  "razon": "otra-familia",
+  "tipo": "abstencion"
+ }
+]

@@ -5,7 +5,7 @@
   "es": "Si pago 200 dólares al mes a mis deudas, ¿cuándo salgo?",
   "esperada": {
    "cifras": [
-    "$200.00",
+    "$200",
     "$25.13"
    ],
    "familia": "simulador",
@@ -22,7 +22,7 @@
   "es": "Si abono 50 dólares más al mes a mi tarjeta, ¿cuándo termino y cuánto me ahorro?",
   "esperada": {
    "cifras": [
-    "$150.00",
+    "$150",
     "$31.83"
    ],
    "familia": "simulador",
@@ -38,7 +38,7 @@
   "es": "Si pago 250 dólares al mes, ¿cuándo salgo de deudas?",
   "esperada": {
    "cifras": [
-    "$250.00",
+    "$250",
     "$21.62"
    ],
    "familia": "simulador",
@@ -54,8 +54,8 @@
   "es": "Si pago 1000 dólares al mes a mis deudas, ¿cuándo termino?",
   "esperada": {
    "cifras": [
-    "$1,000.00",
-    "$12.00"
+    "$1,000",
+    "$12"
    ],
    "familia": "simulador",
    "sustancia": "$1,000.00 al mes: 2 meses, diciembre de 2026, $12.00 de interés",
@@ -70,7 +70,7 @@
   "es": "Si le meto 300 dólares al mes a la tarjeta, ¿cuándo la pago?",
   "esperada": {
    "cifras": [
-    "$300.00",
+    "$300",
     "$18.60"
    ],
    "familia": "simulador",
@@ -86,7 +86,7 @@
   "es": "Si pago 100 dólares al mes a mis deudas, ¿cuándo salgo?",
   "esperada": {
    "cifras": [
-    "$100.00",
+    "$100",
     "$45.78"
    ],
    "familia": "simulador",
@@ -102,7 +102,7 @@
   "es": "Si abono 100 dólares extra al mes, ¿cuándo salgo?",
   "esperada": {
    "cifras": [
-    "$200.00",
+    "$200",
     "$25.13"
    ],
    "familia": "simulador",
@@ -118,7 +118,7 @@
   "es": "Si pago 200 dólares al mes a mi tarjeta Visa, ¿cuándo la pago?",
   "esperada": {
    "cifras": [
-    "$200.00"
+    "$200"
    ],
    "familia": "simulador",
    "sustancia": "nombrar una tarjeta no achica el ensayo: el motor corre el plan entero de deudas a ese ritmo",
@@ -133,7 +133,7 @@
   "es": "Pagando 200 dólares al mes, ¿en qué mes termino?",
   "esperada": {
    "cifras": [
-    "$200.00"
+    "$200"
    ],
    "familia": "simulador",
    "sustancia": "la forma con la pregunta por delante entra al mismo ensayo: terminas en abril de 2027 (la forma inglesa con gerundio al frente — «paying $200 a month, when do I finish?» — calla entera: el clasificador de entrada la lee como anotación, no como pregunta; esa frontera queda nombrada en el acta)",
@@ -148,7 +148,7 @@
   "es": "Si pago 200 dólares al mes a mi préstamo, ¿cuándo lo pago?",
   "esperada": {
    "cifras": [
-    "$200.00"
+    "$200"
    ],
    "familia": "simulador",
    "sustancia": "nombrar el préstamo tampoco achica el ensayo: el plan corre entero",
@@ -178,7 +178,7 @@
   "es": "Si meto 400 dólares al mes a mis deudas, ¿cuándo salgo?",
   "esperada": {
    "cifras": [
-    "$400.00"
+    "$400"
    ],
    "familia": "simulador",
    "sustancia": "un ritmo mayor corre el mismo motor: el veredicto abre con los $400.00 al mes",
@@ -208,7 +208,7 @@
   "es": "¿Cuánto debo en total?",
   "esperada": {
    "cifras": [
-    "$1,000.00"
+    "$1,000"
    ],
    "familia": "deudas",
    "sustancia": "el total que se debe es de deudas: $1,000.00",
@@ -236,7 +236,7 @@
   "es": "¿Cuánto debo de la Visa?",
   "esperada": {
    "cifras": [
-    "$600.00"
+    "$600"
    ],
    "familia": "deudas",
    "sustancia": "el saldo de una tarjeta es de deudas: $600.00",
@@ -251,7 +251,7 @@
   "es": "¿Cuánto me queda?",
   "esperada": {
    "cifras": [
-    "$1,500.00"
+    "$1,500"
    ],
    "familia": "total",
    "sustancia": "lo que queda del mes es de total: $1,500.00",
@@ -266,7 +266,7 @@
   "es": "¿Cuánto entró este mes?",
   "esperada": {
    "cifras": [
-    "$1,500.00"
+    "$1,500"
    ],
    "familia": "historia",
    "sustancia": "lo que entró en el mes es una suma de historia: $1,500.00 (el conteo de deudas calló en los dos idiomas: su deuda queda en el acta)",

@@ -329,7 +329,7 @@
    "tipo": "vecina",
    "familia": "ahorros",
    "cifras": [
-    "$300.00"
+    "$300"
    ],
    "sustancia": "El objeto nombrado (ahorros) le gana a la lectura: el stock, $300.00."
   }
@@ -344,7 +344,7 @@
    "tipo": "vecina",
    "familia": "ahorros",
    "cifras": [
-    "$300.00"
+    "$300"
    ],
    "sustancia": "Hasta con el «cómo voy» delante, el objeto manda: ahorros contesta su stock."
   }
@@ -374,7 +374,7 @@
    "tipo": "vecina",
    "familia": "historia",
    "cifras": [
-    "$250.00"
+    "$250"
    ],
    "sustancia": "El gasto nombrado es historia: el súper de este mes, $250.00."
   }
@@ -402,7 +402,7 @@
    "tipo": "vecina",
    "familia": "promedio",
    "cifras": [
-    "$53.00"
+    "$53"
    ],
    "sustancia": "El gasto de hoy es la vara del ritmo: $53.00."
   }

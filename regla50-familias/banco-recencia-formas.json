@@ -1,1 +1,48 @@
-[{"id": "RCF-01", "familia": "recencia", "tipo": "responde", "es": "¿cuándo me cayó el último pago?", "en": "when did my last paycheck land?", "esperada": {"tipo": "responde", "familia": "recencia", "cifras": ["$1,500.00"], "sustancia": "OLA 655: el pago que me cayó es el ingreso — la familia servía el Café, la última salida, como si fuera la paga."}}, {"id": "RCF-02", "familia": "recencia", "tipo": "vecina", "es": "¿Cuánto le he mandado a mi mamá en total?", "en": "How much have I sent my mom in total?", "esperada": {"tipo": "responde", "familia": "remesas", "cifras": ["$170.00", "$340.00"], "sustancia": "OLA 655: el total por persona dice también el monto de cada envío cuando todos valen lo mismo."}}, {"id": "RCF-03", "familia": "recencia", "tipo": "responde", "es": "lo ultimo q le mande a mi mama cuanto fue", "en": "what was the last transfer to my mom", "esperada": {"tipo": "responde", "familia": "recencia", "cifras": ["$170.00"], "sustancia": "Control: la última remesa a la persona, con su línea (la forma inglesa con «transfer» entra a la rama desde la 655)."}}]
+[
+ {
+  "id": "RCF-01",
+  "familia": "recencia",
+  "tipo": "responde",
+  "es": "¿cuándo me cayó el último pago?",
+  "en": "when did my last paycheck land?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "recencia",
+   "cifras": [
+    "$1,500"
+   ],
+   "sustancia": "OLA 655: el pago que me cayó es el ingreso — la familia servía el Café, la última salida, como si fuera la paga."
+  }
+ },
+ {
+  "id": "RCF-02",
+  "familia": "recencia",
+  "tipo": "vecina",
+  "es": "¿Cuánto le he mandado a mi mamá en total?",
+  "en": "How much have I sent my mom in total?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "remesas",
+   "cifras": [
+    "$170",
+    "$340"
+   ],
+   "sustancia": "OLA 655: el total por persona dice también el monto de cada envío cuando todos valen lo mismo."
+  }
+ },
+ {
+  "id": "RCF-03",
+  "familia": "recencia",
+  "tipo": "responde",
+  "es": "lo ultimo q le mande a mi mama cuanto fue",
+  "en": "what was the last transfer to my mom",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "recencia",
+   "cifras": [
+    "$170"
+   ],
+   "sustancia": "Control: la última remesa a la persona, con su línea (la forma inglesa con «transfer» entra a la rama desde la 655)."
+  }
+ }
+]

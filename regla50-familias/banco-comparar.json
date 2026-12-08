@@ -7,7 +7,7 @@
    "cifras": [
     "$1,109.99",
     "$929.99",
-    "$180.00"
+    "$180"
    ],
    "familia": "comparar",
    "sustancia": "Este mes gana por $180.00 a igual tramo, que en este libro es el mes entero.",
@@ -22,9 +22,9 @@
   "es": "¿En qué se fue más, en comida o en transporte?",
   "esperada": {
    "cifras": [
-    "$350.00",
-    "$60.00",
-    "$290.00"
+    "$350",
+    "$60",
+    "$290"
    ],
    "familia": "comparar",
    "sustancia": "Comida $350.00 contra transporte $60.00 este mes: gana la comida por $290.00.",
@@ -40,14 +40,14 @@
   "esperada": {
    "cifras": {
     "en": [
-     "$350.00",
-     "$200.00",
-     "$150.00"
+     "$350",
+     "$200",
+     "$150"
     ],
     "es": [
-     "$410.00",
-     "$280.00",
-     "$130.00"
+     "$410",
+     "$280",
+     "$130"
     ]
    },
    "familia": "comparar",
@@ -80,7 +80,7 @@
   "es": "¿Cuánto más gasté este mes que el pasado?",
   "esperada": {
    "cifras": [
-    "$180.00",
+    "$180",
     "$1,109.99",
     "$929.99"
    ],
@@ -97,7 +97,7 @@
   "es": "¿Gano más de lo que gasto?",
   "esperada": {
    "cifras": [
-    "$1,500.00",
+    "$1,500",
     "$1,109.99",
     "$390.01"
    ],
@@ -116,13 +116,13 @@
    "cifras": {
     "en": [
      "August",
-     "$950.00",
+     "$950",
      "$929.99",
      "$20.01"
     ],
     "es": [
      "agosto",
-     "$950.00",
+     "$950",
      "$929.99",
      "$20.01"
     ]
@@ -142,15 +142,15 @@
    "cifras": {
     "en": [
      "Last month",
-     "$200.00",
-     "$80.00",
-     "$120.00"
+     "$200",
+     "$80",
+     "$120"
     ],
     "es": [
      "El mes pasado",
-     "$200.00",
-     "$80.00",
-     "$120.00"
+     "$200",
+     "$80",
+     "$120"
     ]
    },
    "familia": "comparar",
@@ -190,9 +190,9 @@
   "es": "¿Gasté más en comida este mes o el pasado?",
   "esperada": {
    "cifras": [
-    "$350.00",
-    "$200.00",
-    "$150.00"
+    "$350",
+    "$200",
+    "$150"
    ],
    "familia": "comparar",
    "sustancia": "Un filtro contra su propio pasado: la comida subió $150.00.",
@@ -209,7 +209,7 @@
    "cifras": [
     "$1,109.99",
     "$929.99",
-    "$180.00"
+    "$180"
    ],
    "familia": "comparar",
    "sustancia": "La pregunta dice menos y el libro dice más: se contesta la verdad del libro, no la dirección de la pregunta.",
@@ -226,7 +226,7 @@
    "cifras": [
     "$459.99",
     "$329.99",
-    "$130.00"
+    "$130"
    ],
    "familia": "comparar",
    "sustancia": "El cruce comparación × exclusión: la exclusión se aplica en los dos meses.",
@@ -265,7 +265,7 @@
    "cifras": [
     "$1,109.99",
     "$929.99",
-    "$180.00"
+    "$180"
    ],
    "familia": "comparar",
    "sustancia": "La comparación desnuda contra el pasado, sin filtro y sin período en la frase inglesa: entra por el «last month» pelado.",
@@ -350,9 +350,9 @@
   "es": "¿Gasté más en gasolina este mes o el pasado?",
   "esperada": {
    "cifras": [
-    "$60.00",
-    "$80.00",
-    "$20.00"
+    "$60",
+    "$80",
+    "$20"
    ],
    "familia": "comparar",
    "sustancia": "Un filtro contra su pasado, hacia abajo: la gasolina bajó $20.00.",
@@ -367,9 +367,9 @@
   "es": "¿En qué se fue más, en la renta o en el súper?",
   "esperada": {
    "cifras": [
-    "$650.00",
-    "$350.00",
-    "$300.00"
+    "$650",
+    "$350",
+    "$300"
    ],
    "familia": "comparar",
    "sustancia": "Dos ciudadanos con el verbo «se fue»: la renta gana por $300.00.",
@@ -384,7 +384,7 @@
   "es": "¿Cuánto menos gasté el mes pasado que este mes?",
   "esperada": {
    "cifras": [
-    "$180.00"
+    "$180"
    ],
    "familia": "comparar",
    "sustancia": "La diferencia con las patas cruzadas en la frase: la respuesta da la dirección verdadera ($180.00 más este mes).",
@@ -400,7 +400,7 @@
   "esperada": {
    "cifras": [
     "$49.99",
-    "$60.00",
+    "$60",
     "$10.01"
    ],
    "familia": "comparar",
@@ -469,7 +469,7 @@
   "es": "¿A quién le debo más?",
   "esperada": {
    "cifras": [
-    "$800.00"
+    "$800"
    ],
    "familia": "ranking",
    "sustancia": "El «más» sobre personas es la corona de ranking, no una comparación de períodos.",
@@ -607,8 +607,8 @@
    "tipo": "responde",
    "familia": "comparar",
    "cifras": [
-    "$90.00",
-    "$60.00"
+    "$90",
+    "$60"
    ],
    "sustancia": "La comparación de semanas a igual tramo: esta semana $90.00 contra $60.00 de la pasada al mismo día."
   },

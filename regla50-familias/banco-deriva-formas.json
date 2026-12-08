@@ -1,1 +1,88 @@
-[{"en":"are groceries going to keep going up?","es":"¿va a seguir subiendo el súper?","esperada":{"razon":"nadie","sustancia":"OLA 645: la predicción no es una deriva — la puerta contestaba el futuro con el nivel presente, que suena a promesa; la familia cede y la forma calla.","tipo":"abstencion"},"familia":"deriva","id":"DVF-01","razon":"nadie","tipo":"abstencion"},{"en":"will the supermarket keep going up?","es":"¿seguirá subiendo el súper?","esperada":{"razon":"nadie","sustancia":"OLA 645: la misma predicción con el futuro simple: calla en los dos idiomas.","tipo":"abstencion"},"familia":"deriva","id":"DVF-02","razon":"nadie","tipo":"abstencion"},{"en":"is anything off with the electric bill?","es":"¿hay algo raro con la luz?","esperada":{"familia":"falta","sustancia":"OLA 645 (vecina falta): la pregunta trae nombre y el nombre no vive en el libro; el hueco se nombra como falta en vez de servir los avisos de otras series. La gemela inglesa entra por el «anything off» que la puerta oye.","tipo":"responde"},"familia":"deriva","id":"DVF-03","tipo":"vecina"},{"en":"what changed on my card?","es":"¿qué cambió en mi tarjeta?","esperada":{"familia":"falta","sustancia":"OLA 645 (vecina falta): sin tarjeta en el libro no hay cambios que vigilar de ella: falta con su nombre.","tipo":"responde"},"familia":"deriva","id":"DVF-04","tipo":"vecina"},{"en":"what changed in the economy this year","es":"qué cambió en la economía este año","esperada":{"familia":"falta","sustancia":"OLA 645 (vecina falta): la economía no es una serie del libro; el hueco se nombra en vez de servir los avisos del libro como si fueran de ella.","tipo":"responde"},"familia":"deriva","id":"DVF-05","tipo":"vecina"},{"en":"is anything off with the groceries?","es":"¿hay algo raro con el súper?","esperada":{"familia":"deriva","sustancia":"Control OLA 645: el nombre que sí vive en el libro sigue a la puerta general de avisos, como siempre.","tipo":"responde"},"familia":"deriva","id":"DVF-06","tipo":"responde"},{"en":"Did anything in my spending change?","es":"¿viene subiendo el súper?","esperada":{"familia":"deriva","sustancia":"Control OLA 645: la deriva medida del presente (viene subiendo) no trae la marca del futuro y la lee la puerta de la serie, como siempre; la gemela inglesa va por la puerta general, como en el banco madre (DV-08/DV-11).","tipo":"responde"},"familia":"deriva","id":"DVF-07","tipo":"responde"}]
+[
+ {
+  "en": "are groceries going to keep going up?",
+  "es": "¿va a seguir subiendo el súper?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "OLA 645: la predicción no es una deriva — la puerta contestaba el futuro con el nivel presente, que suena a promesa; la familia cede y la forma calla.",
+   "tipo": "abstencion"
+  },
+  "familia": "deriva",
+  "id": "DVF-01",
+  "razon": "nadie",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "will the supermarket keep going up?",
+  "es": "¿seguirá subiendo el súper?",
+  "esperada": {
+   "razon": "nadie",
+   "sustancia": "OLA 645: la misma predicción con el futuro simple: calla en los dos idiomas.",
+   "tipo": "abstencion"
+  },
+  "familia": "deriva",
+  "id": "DVF-02",
+  "razon": "nadie",
+  "tipo": "abstencion"
+ },
+ {
+  "en": "is anything off with the electric bill?",
+  "es": "¿hay algo raro con la luz?",
+  "esperada": {
+   "familia": "falta",
+   "sustancia": "OLA 645 (vecina falta): la pregunta trae nombre y el nombre no vive en el libro; el hueco se nombra como falta en vez de servir los avisos de otras series. La gemela inglesa entra por el «anything off» que la puerta oye.",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DVF-03",
+  "tipo": "vecina"
+ },
+ {
+  "en": "what changed on my card?",
+  "es": "¿qué cambió en mi tarjeta?",
+  "esperada": {
+   "familia": "falta",
+   "sustancia": "OLA 645 (vecina falta): sin tarjeta en el libro no hay cambios que vigilar de ella: falta con su nombre.",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DVF-04",
+  "tipo": "vecina"
+ },
+ {
+  "en": "what changed in the economy this year",
+  "es": "qué cambió en la economía este año",
+  "esperada": {
+   "familia": "falta",
+   "sustancia": "OLA 645 (vecina falta): la economía no es una serie del libro; el hueco se nombra en vez de servir los avisos del libro como si fueran de ella.",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DVF-05",
+  "tipo": "vecina"
+ },
+ {
+  "en": "is anything off with the groceries?",
+  "es": "¿hay algo raro con el súper?",
+  "esperada": {
+   "familia": "deriva",
+   "sustancia": "Control OLA 645: el nombre que sí vive en el libro sigue a la puerta general de avisos, como siempre.",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DVF-06",
+  "tipo": "responde"
+ },
+ {
+  "en": "Did anything in my spending change?",
+  "es": "¿viene subiendo el súper?",
+  "esperada": {
+   "familia": "deriva",
+   "sustancia": "Control OLA 645: la deriva medida del presente (viene subiendo) no trae la marca del futuro y la lee la puerta de la serie, como siempre; la gemela inglesa va por la puerta general, como en el banco madre (DV-08/DV-11).",
+   "tipo": "responde"
+  },
+  "familia": "deriva",
+  "id": "DVF-07",
+  "tipo": "responde"
+ }
+]
