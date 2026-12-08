@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.722", date: "2026-12-08", level: "menor",
+    title: { es: "La deriva ya mira el mes en curso, y oye la pregunta en inglés", en: "Drift now looks at the current month, and hears the question in English" },
+    points: {
+      es: ["Si este mes saltó, el Asesor lo dice como lo que es: un salto de un mes, distinto de una subida de a poco, con la cifra del mes y su base. Y la pregunta por la tendencia ya se oye también en inglés."],
+      en: ["If this month jumped, the Advisor says so as what it is: a one-month jump, distinct from a slow creep, with the month's figure and its base. And the trend question is now heard in English too."],
+    },
+  },
+  {
     version: "1.3.721", date: "2026-12-08", level: "menor",
     title: { es: "«¿De dónde sacas eso?» ya se contesta tras la foto de tu mes", en: "“Where are you getting that from?” now gets an answer after the month's snapshot" },
     points: {

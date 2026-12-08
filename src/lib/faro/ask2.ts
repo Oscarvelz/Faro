@@ -13592,6 +13592,17 @@ function derivaSerieAnswer(c: Ctx, folded: string): BankResult | null {
      * ahorro dicha sin la palabra tendencia: el crece del ahorro
      * y el junto-lo-mismo son sus dos marcas. */
     || /\b(ahorro|apartado|guardado|ahorros)\b[^.]{0,25}\b(crece|creciendo|sube|baja|junto lo mismo)\b/.test(folded)
+    /* OLA 722 (examen sellado, cifras de deriva): LA MARCA DE
+     * CAMBIO EN INGLÉS — la cadena entera era española y la
+     * pregunta inglesa de la deriva («have they been creeping
+     * up?») callaba en su propia casa. Entran las formas del
+     * aspecto continuo y perfecto, que son las de la deriva:
+     * «been creeping/going/climbing/rising up» y «creeping
+     * up». El presente desnudo («is the bill going up in
+     * December?») NO entra: es la pregunta del precio futuro,
+     * cuya abstención fija HIF-07. */
+    || /\bbeen (creeping|going|climbing|rising|drifting) up\b/.test(folded)
+    || /\b(creeping|crept) up\b/.test(folded)
     || /\bjunto lo mismo\b|\bsolo junto\b|\bsiempre lo mismo\b/.test(folded);
   if (!trend) return null;
   const fn = filterOf(c, folded);
@@ -13689,6 +13700,32 @@ function derivaSerieAnswer(c: Ctx, folded: string): BankResult | null {
       verdict: L(c.lang, `Sí: «${name}» viene bajando de a poco. Los últimos dos meses promedian ${c.money(Math.round(recent))} contra su base de ${c.money(Math.round(base))} al mes (${pct}%), sobre ${n} meses de libro${partial && bookKeys.length >= 4 ? `, hasta ${mn(useKeys[n - 1])}` : ""}. No es un mes barato suelto: el nivel reciente entero está bajo la base.`, `Yes: "${name}" has been drifting down. The last two months average ${c.money(Math.round(recent))} against its base of ${c.money(Math.round(base))} a month (${pct}%), over ${n} months of book${partial && bookKeys.length >= 4 ? `, through ${mn(useKeys[n - 1])}` : ""}. It isn't one loose cheap month: the whole recent level sits below base.`),
       pieces, note, source: src, lines: lineCount,
     };
+  }
+  /* OLA 722 (examen sellado, cifras de deriva): EL MES EN
+   * CURSO TAMBIÉN SE LEE — la regla del mes parcial corría la
+   * lectura hasta el último mes completo y el mes en curso,
+   * que es justamente el del que se pregunta («este mes está
+   * carísimo, ¿viene subiendo?»), quedaba fuera: el veredicto
+   * declaraba «ruido» (-1%) sin ver el salto de octubre
+   * ($320 contra la base de $201.25). Cuando el mes apartado
+   * pasa la misma vara del salto (30% sobre la base, con el
+   * último mes completo en su nivel), el veredicto lo nombra
+   * como lo que es — un salto de un mes, no una deriva — y
+   * distingue las dos cosas, que es la pregunta que se hizo. */
+  if (partial && bookKeys.length >= 4 && base > 0) {
+    const dropKey = bookKeys[bookKeys.length - 1];
+    const dropVal = vals[vals.length - 1];
+    if (dropVal > base * 1.3 && last <= base * 1.15) {
+      return {
+        kind: "answer", family: "deriva",
+        verdict: L(c.lang, `Este mes «${name}» sí saltó: ${mn(dropKey)} va en ${c.money(dropVal)} contra su base de ${c.money(Math.round(base))} al mes. Pero no es que venga subiendo: los meses completos se mantuvieron en su nivel (los últimos dos promedian ${c.money(Math.round(recent))}, ${pct >= 0 ? "+" : ""}${pct}%). Un mes solo arriba es un salto, no una deriva: si el que viene se queda arriba, ese será su nivel nuevo; si baja, fue un mes raro.`, `This month "${name}" did jump: ${mn(dropKey)} is at ${c.money(dropVal)} against its base of ${c.money(Math.round(base))} a month. But it hasn't been creeping up: the complete months held their level (the last two average ${c.money(Math.round(recent))}, ${pct >= 0 ? "+" : ""}${pct}%). One month up alone is a jump, not a drift: if next month stays up, that will be its new level; if it comes down, it was an odd month.`),
+        pieces: [
+          { label: L(c.lang, `${name} · ${mn(dropKey)}`, `${name} · ${mn(dropKey)}`), minor: dropVal },
+          { label: L(c.lang, "Base", "Base"), minor: Math.round(base) },
+        ],
+        note, source: src, lines: lineCount,
+      };
+    }
   }
   return {
     kind: "answer", family: "deriva",

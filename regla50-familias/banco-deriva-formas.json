@@ -84,5 +84,35 @@
   "familia": "deriva",
   "id": "DVF-07",
   "tipo": "responde"
+ },
+ {
+  "clase": "construccion",
+  "id": "DVF-08",
+  "familia": "deriva",
+  "es": "el súper este mes está carísimo, ¿es que viene subiendo?",
+  "en": "groceries are crazy expensive this month, have they been creeping up?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "deriva",
+   "cifras": [
+    "$320"
+   ],
+   "sustancia": "La forma sellada de S-deriva-02 (ola 722): el veredicto distingue — octubre saltó a $320 contra la base de $201.25, pero los meses completos se mantuvieron en su nivel (-1%): un salto de un mes, no una deriva. Antes el mes en curso quedaba fuera de la lectura y el veredicto declaraba «ruido» sin verlo; en inglés la pregunta callaba entera."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "DVF-09",
+  "familia": "deriva",
+  "es": "¿ha ido subiendo el súper?",
+  "en": "have groceries been going up?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "deriva",
+   "cifras": [
+    "$320"
+   ],
+   "sustancia": "La marca inglesa del aspecto perfecto (ola 722): «been going up» abre la misma puerta que «ha ido subiendo», y el veredicto nombra el salto del mes en curso con su cifra."
+  }
  }
 ]
