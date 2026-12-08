@@ -12286,11 +12286,19 @@ function metaStrongShape(c: Ctx, folded: string, raw: string): boolean {
     || (/\bmissing\b/.test(folded) && (amounts.length > 0 || /how much/.test(folded)) && /(para|for) /.test(folded));
   if (gapForm && (ctx || bareThing)) return true;
   const reachForm = /(llego|llegare|llegaria|voy a lleg\w+|alcanz|will i (hit|reach)|going to reach|reach my|do i (reach|get to|hit)|can i raise|am i far from|how far am i|on track|where am i on|tendre (los |la |el |ese |esa |mis )?(c\$|\$|\d)|raise (c\$|\$|\d))/.test(folded);
-  const foldedNoPace = folded.replace(/(apartando|aparto|set aside|setting aside|saving|save|ahorrando|ahorro|guardando|guardo) (de )?(c\$|\$)?\s?[\d][\d.,]*\s?(dolares|dollars|cordobas)?/g, " ");
+  const foldedNoPace = folded.replace(/(apartando|aparto|set aside|setting aside|putting away|put away|saving|save|ahorrando|ahorro|guardando|guardo) (de )?(c\$|\$)?\s?[\d][\d.,]*\s?(dolares|dollars|cordobas)?/g, " ");
   const pace = /(cada (semana|mes|quincena|viernes|dia)|every (week|month|friday|day)|por (semana|mes|quincena)|a la semana|al mes|a month|a week|weekly|monthly|per (week|month))/.test(folded)
-    && /(apart|set aside|setting aside|saving|save|guardando|ahorrando)/.test(folded)
+    && /(apart|set aside|setting aside|putting away|put away|saving|save|guardando|ahorrando)/.test(folded)
     && !/(cuanto tendre|cuanto voy a tener|cuanto juntare|cuanto voy a juntar|how much will i have)/.test(folded)
-    && (/(c\$|\$)\s?[\d]/.test(foldedNoPace) || /(viaje|trip|carro|car|casa|house|fondo|fund|emergencia|emergency)/.test(foldedNoPace))
+    && (/(c\$|\$)\s?[\d]/.test(foldedNoPace) || /(viaje|trip|carro|car|casa|house|fondo|fund|emergencia|emergency)/.test(foldedNoPace)
+      /* OLA 699 (examen sellado, cifras de meta): la cifra-meta
+       * pelada tras el verbo de llegada («llego a 1,500», «do
+       * I hit 1,500») también es la meta a la vista, aunque no
+       * traiga el signo ni la palabra de la moneda — el lector
+       * de montos sí la lee, y sin ella esta puerta no
+       * adelantaba la forma y el hipotético la caminaba como
+       * un escenario sin blanco. */
+      || /(llego|llegar|alcanzo|alcanz\w*|do i (hit|reach|get to)|will i (hit|reach)|hit|reach|get to)\s+(a\s+|to\s+)?(c\$|\$)?\s?\d[\d.,]*/.test(foldedNoPace))
     && (gapForm || reachForm);
   if (pace) return true;
   const purpose = /(para|for) (un |una |a |an |the )?[a-z]|meta|goal|fondo|fund|cushion|colchon|backup/.test(folded);
@@ -12309,7 +12317,7 @@ function metaStrongShape(c: Ctx, folded: string, raw: string): boolean {
    * carro?») no trae monto y moría en la costura del Camino. La
    * puerta solo adelanta la llamada: si la familia no responde,
    * la cascada sigue intacta. */
-  if (/(cuanto (tengo|debo|necesito|hay) que (ahorrar|guardar|apartar)|cuanto (debo|deberia|necesito) (ahorrar|apartar)|how much (do i|should i|would i) (need to )?(save|set aside|put away))/.test(folded)
+  if (/(cuanto (tengo|debo|necesito|hay) que (ahorrar|guardar|apartar)|cuanto (debo|deberia|necesito) (ahorrar|apartar)|how much (do i|should i|would i) (need to )?(save|set aside|put away|stash))/.test(folded)
     && (amounts.length > 0 || /(en|in) (\d+|un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce) (meses|months)|en un ano|in a year/.test(folded))) return true;
   if (reachForm && ctx && /(viaje|trip|carro|car|casa|house|fondo|fund|emergencia|emergency|colchon|cushion|meta|goal)/.test(folded)) return true;
   return false;
@@ -12343,7 +12351,7 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
    * significado: una cifra-meta contra la que se mide lo guardado.
    * Por eso cada boca exige su contexto de guardado o de meta, y el
    * stock a secas («¿cuánto llevo ahorrado?») sigue sin entrar aquí. */
-  const ctxMeta = /(ahorr|guard|junt|apart|save|saved|saving|set aside|setting aside|put together|meta|goal|fondo|fund|enganche|down payment|complet|colchon|cushion|backup|emergency|emergencia)/.test(folded);
+  const ctxMeta = /(ahorr|guard|junt|apart|save|saved|saving|stash|set aside|setting aside|put together|meta|goal|fondo|fund|enganche|down payment|complet|colchon|cushion|backup|emergency|emergencia)/.test(folded);
   /* ENCARGO 4 (2026-12-01) · EL CONTEXTO DE LA META TAMBIÉN LO TRAE
    * LA COSA CON SU MONTO: el banco de diseño de la otra mano (941
    * pares, filtrado por Hark) mostró la puerta muriendo en su
@@ -12441,9 +12449,17 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
    * prueba es la de la boca del ritmo, espejada: quitado el
    * monto que sigue al verbo de guardar, si no queda ni otra
    * cifra ni la cosa, el alcance no tiene blanco y cede. */
-  const foldedNoPace692 = folded.replace(/(apartando|aparto|set aside|setting aside|saving|save|ahorrando|ahorro|guardando|guardo) (de )?(c\$|\$)?\s?[\d][\d.,]*\s?(dolares|dollars|cordobas)?/g, " ");
+  const foldedNoPace692 = folded.replace(/(apartando|aparto|set aside|setting aside|putting away|put away|saving|save|ahorrando|ahorro|guardando|guardo) (de )?(c\$|\$)?\s?[\d][\d.,]*\s?(dolares|dollars|cordobas)?/g, " ");
+  /* OLA 699 (examen sellado, cifras de meta): la guarda de
+   * la 692 no veía la cifra-meta pelada tras el verbo de
+   * llegada («llego a 1,500» sin signo ni palabra de moneda)
+   * y cerraba el alcance como si el único monto fuera el
+   * del ritmo: con blanco nombrado tras el «llego», el
+   * alcance tiene contra qué juzgar y no cede. */
+  const arrivalTarget699 = /(llego|llegar|alcanzo|alcanz\w*|do i (hit|reach|get to)|will i (hit|reach)|hit|reach|get to)\s+(a\s+|to\s+)?(c\$|\$)?\s?\d[\d.,]*/.test(foldedNoPace692);
   const paceOnly692 = amountsUp.length > 0
     && !/((c\$|\$)\s?[\d]|[\d][\d.,]*\s?(dolares|dollars|cordobas))/.test(foldedNoPace692)
+    && !arrivalTarget699
     && !goalThing;
   const reach = reachForm && (ctxGoal || bareThing) && (goalish || bareThing) && !cfFrame && !paceOnly692
     && (reachOther || (stockNamed && !spendFrame));
@@ -12462,11 +12478,13 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
    * eso la boca se cierra ante la pregunta por el stock futuro
    * («¿cuánto tendré…?», «how much will I have…?») y exige que,
    * quitado el monto del ritmo, quede una cifra-meta o la cosa. */
-  const foldedNoPace = folded.replace(/(apartando|aparto|set aside|setting aside|saving|save|ahorrando|ahorro|guardando|guardo) (de )?(c\$|\$)?\s?[\d][\d.,]*\s?(dolares|dollars|cordobas)?/g, " ");
+  const foldedNoPace = folded.replace(/(apartando|aparto|set aside|setting aside|putting away|put away|saving|save|ahorrando|ahorro|guardando|guardo) (de )?(c\$|\$)?\s?[\d][\d.,]*\s?(dolares|dollars|cordobas)?/g, " ");
   const paceGoal = /(cada (semana|mes|quincena|viernes|dia)|every (week|month|friday|day)|por (semana|mes|quincena)|a la semana|al mes|a month|a week|weekly|monthly|per (week|month))/.test(folded)
-    && /(apart|set aside|setting aside|saving|save|guardando|ahorrando)/.test(folded)
+    && /(apart|set aside|setting aside|putting away|put away|saving|save|guardando|ahorrando)/.test(folded)
     && !/(cuanto tendre|cuanto voy a tener|cuanto juntare|cuanto voy a juntar|how much will i have)/.test(folded)
-    && (/((c\$|\$)\s?[\d]|[\d][\d.,]*\s?(dolares|dollars|cordobas))/.test(foldedNoPace) || goalThing) && (gapForm || reachForm) && !cfFrame;
+    && (/((c\$|\$)\s?[\d]|[\d][\d.,]*\s?(dolares|dollars|cordobas))/.test(foldedNoPace) || goalThing
+      /* OLA 699: la misma cifra-meta pelada de la guarda. */
+      || /(llego|llegar|alcanzo|alcanz\w*|do i (hit|reach|get to)|will i (hit|reach)|hit|reach|get to)\s+(a\s+|to\s+)?(c\$|\$)?\s?\d[\d.,]*/.test(foldedNoPace)) && (gapForm || reachForm) && !cfFrame;
   const whenForm = /(en que mes|para cuando|cuando (junto|lleg|tengo)|when will i|when do i (reach|have)|in which month|which month (will|do) i)/.test(folded) && ctxMeta && !cfFrame;
   /* REGLA DE 50 DE META (2026-12-03) · LOS MESES COMO META
    * NOMBRADA: «quiero acumular tres meses de gastos como
@@ -12528,7 +12546,7 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
    * despeja nada en esta familia: calla aquí y la medida
    * contesta en su asiento. */
   if (!amountsUp.length && !goalThing && /(for how many months|how many months (is|will|does|can|would)|para cuantos meses|cuantos meses (me )?(alcanza|dura|aguanta|rinde))/.test(folded)) return null;
-  if (!tardaria && !gap && !reach && !whenForm && !paceGoal && !/(cuanto (tengo|debo|necesito|hay) que (ahorrar|guardar|apartar)|cuanto (debo|deberia|necesito) (ahorrar|apartar)|cuanto ahorrar|cuanto apartar|how much (do i|should i|would i) (need to )?(save(?! up)|set aside|put away)|how much to save)/.test(folded)) return null;
+  if (!tardaria && !gap && !reach && !whenForm && !paceGoal && !/(cuanto (tengo|debo|necesito|hay) que (ahorrar|guardar|apartar)|cuanto (debo|deberia|necesito) (ahorrar|apartar)|cuanto ahorrar|cuanto apartar|how much (do i|should i|would i) (need to )?(save(?! up)|set aside|put away|stash)|how much to save)/.test(folded)) return null;
   /* PROYECCIÓN (Regla de 50, 2026-12-03): «save up» (juntar) no
    * es «save» (cuánto ahorrar): la puerta de arriba ya no lo oye
    * como prescripción — «how much do I save up in a year?»
@@ -12635,7 +12653,7 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
    * meta; si no llega, la brecha a la fecha y el apartado que
    * haría falta. */
   if (paceGoal && months > 0 && amounts.length) {
-    const paceM = folded.match(/(?:apartando|aparto|set aside|setting aside|saving|save|ahorrando|ahorro|guardando|guardo)(?: de)? (?:c\$|\$)?\s?(\d[\d.,]*)/);
+    const paceM = folded.match(/(?:apartando|aparto|set aside|setting aside|putting away|put away|saving|save|ahorrando|ahorro|guardando|guardo)(?: de)? (?:c\$|\$)?\s?(\d[\d.,]*)/);
     if (paceM) {
       const paceMinor = Math.round(Number.parseFloat(paceM[1].replace(/,/g, "")) * 100);
       const conv = amounts.map((a) => convertMinor(a.minor, a.currency, c.display, c.rateE4));

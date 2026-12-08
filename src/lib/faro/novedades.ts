@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.699", date: "2026-12-07", level: "menor",
+    title: { es: "La llegada se juzga contra su meta", en: "The arrival is judged against its goal" },
+    points: {
+      es: ["La llegada con ritmo y meta nombrada se juzga contra esa meta, aunque la cifra venga sin signo, y guardar también se oye como «stash» y «put away»."],
+      en: ["An arrival with a pace and a named goal is judged against that goal, even when the figure comes without a sign, and saving is also heard as stash and put away."],
+    },
+  },
+  {
     version: "1.3.698", date: "2026-12-07", level: "menor",
     title: { es: "Cada medida se mide en su mes", en: "Each measure is measured in its own month" },
     points: {
