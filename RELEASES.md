@@ -6067,3 +6067,9 @@ La Bitácora de Inspiration entra entera en Canon, fundida a mano desde la copia
 Las dos puertas de descarga, que el diseño dejó sin motor a propósito, quedan conectadas: el motor nuevo (lib/faro/logcard-export.ts) compone la tarjeta visible como imagen PNG desde sus propios datos — título, cifra, renglones y pie, sobre el mar de la casa con su faro — y la baja con el nombre de su mes o de su año y su número. Nada sale del aparato. El Manual de la Bitácora lo cuenta en su «cómo» en los dos idiomas.
 
 El censo de caras de la ola 12 gana la cara nueva de las filas (MonthBrief:m.expense, movimiento: la cara formatea la foto congelada, no calcula). El banco lo verifica por ojo: el brief de noviembre en su bandeja con la ruta estirada y el barco sobre «nov», y la descarga produciendo un PNG real de 200.065 bytes con su nombre (faro-bitacora-2026-11.png). Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados (el chunk 03 se recorrió entero tras el asiento del censo), tsc 3 (la base), regresión 2.331·0·0, formas 449·0·0, quemado 315·529·86, idéntico a la 717. Novedades grande 718.
+
+## 1.3.719 — 2026-12-08 — La cabecera de Presupuestos dice «Ninguno»
+
+Micro-corrección de Oscar, llegada por el chat de Q&A con su captura: la cabecera de la tarjeta de Presupuestos, en su estado vacío, decía «Sin presupuestos» y repetía el nombre de la sección que la misma cabecera ya nombra. Su palabra fallada: «Ninguno» (en inglés, «None»). El cambio es esa sola palabra en el resumen de la cabecera (budgets-card.tsx); el resto de la tarjeta no se tocó.
+
+El banco lo verifica por ojo: la Central con el libro de prueba muestra la cabecera «Presupuestos — Ninguno» con su flecha, en su sitio bajo Ahorros. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 449·0·0, quemado 315·529·86, idéntico a la 718. Novedades menor 719.
