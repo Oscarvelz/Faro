@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.713", date: "2026-12-08", level: "grande",
+    title: { es: "La ciudad de siempre, visible", en: "The usual city, visible" },
+    points: {
+      es: ["La ciudad gana cielo: un resplandor cálido tras las torres y una banda más alta, para que el horizonte se lea tras las tarjetas en toda pantalla.", "Las torres y sus ventanas suben de luz sin cambiar de dibujo: la misma ciudad que Faro siempre tuvo, ahora sí a la vista."],
+      en: ["The city gains a sky: a warm glow behind the towers and a taller band, so the skyline reads behind the cards on every screen.", "The towers and their windows gain light without changing the drawing: the same city Faro always had, now truly in sight."],
+    },
+  },
+  {
     version: "1.3.712", date: "2026-12-08", level: "menor",
     title: { es: "Tres familias, medidas y cerradas", en: "Three families, measured and closed" },
     points: {
