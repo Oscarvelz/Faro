@@ -81,15 +81,15 @@ describe("banco · ola 74 · DIR-A2 la dirección de la deuda", () => {
   it("cada lado responde su cifra y el lado contrario se corrige en voz alta", () => {
     const l = libro74();
     const a = ans(l, "¿Cuánto me debe Carlos?");
-    assert.match(a.verdict, /\$300\.00/);
+    assert.match(a.verdict, /\$300(?!\d|\.\d|,\d{3})/);
     const b = ans(l, "¿Cuánto le debo a Carlos?");
     assert.match(b.verdict, /al revés/i);
-    assert.match(b.verdict, /\$300\.00/);
+    assert.match(b.verdict, /\$300(?!\d|\.\d|,\d{3})/);
     const c = ans(l, "¿Cuánto le debo a Pedro?");
-    assert.match(c.verdict, /\$200\.00/);
+    assert.match(c.verdict, /\$200(?!\d|\.\d|,\d{3})/);
     const d = ans(l, "¿Cuánto me debe Pedro?");
     assert.match(d.verdict, /al revés/i);
-    assert.match(d.verdict, /\$200\.00/);
+    assert.match(d.verdict, /\$200(?!\d|\.\d|,\d{3})/);
     // El fallo crítico del par: misma familia, mismo signo, misma cifra.
     assert.notEqual(a.verdict, b.verdict);
     assert.notEqual(c.verdict, d.verdict);
@@ -115,7 +115,7 @@ describe("banco · ola 74 · DIR-B2 lo recibido no es remesa", () => {
     if (e.kind === "answer") {
       assert.equal(e.family, "remesas");
       assert.match(e.verdict, /nicaragua/i);
-      assert.doesNotMatch(e.verdict, /\$220\.00|\$170\.00/, "ninguna remesa ajena se da como suya");
+      assert.doesNotMatch(e.verdict, /\$220(?!\d|\.\d|,\d{3})|\$170(?!\d|\.\d|,\d{3})/, "ninguna remesa ajena se da como suya");
     }
   });
 });
@@ -154,8 +154,8 @@ describe("banco · ola 74 · INV-1 la unión de dos ciudadanos", () => {
     const l = libro74();
     const u = ans(l, "¿Cuánto gasté en comida y transporte?");
     assert.equal(total74(u), 24000);
-    assert.match(u.verdict, /Comida \$150\.00/);
-    assert.match(u.verdict, /Transporte \$90\.00/);
+    assert.match(u.verdict, /Comida \$150(?!\d|\.\d|,\d{3})/);
+    assert.match(u.verdict, /Transporte \$90(?!\d|\.\d|,\d{3})/);
     const o = ans(l, "¿Cuánto gasté en comida o gasolina?");
     assert.equal(total74(o), 21000);
     // Y la unión es la suma de las preguntas por separado (INV-1).
@@ -220,10 +220,10 @@ describe("banco · ola 74 · la exclusión con excepción y el cruce con la comp
     assert.equal(total74(a), 133000, "el total menos el concepto Comida; el mercado nunca salió bajo esta lectura");
     const a2 = ans(l, "¿Cuánto gasté sin los alimentos, salvo el mercado?");
     assert.equal(total74(a2), 133000, "bajo la lectura de categoría: fuera los alimentos, el mercado re-incluido");
-    assert.match(a2.verdict, /Salvo «Mercado» \(\$170\.00\), que sí entra/);
+    assert.match(a2.verdict, /Salvo «Mercado» \(\$170(?!\d|\.\d|,\d{3})\), que sí entra/);
     const b = ans(l, "¿Cuánto gasté en salud, salvo la farmacia?");
     assert.equal(total74(b), 0);
-    assert.match(b.verdict, /Sin contar «Farmacia» \(\$50\.00\)/);
+    assert.match(b.verdict, /Sin contar «Farmacia» \(\$50(?!\d|\.\d|,\d{3})\)/);
     const c = ans(l, "¿Cuánto gasté excepto la renta?");
     assert.equal(total74(c), 68000, "«excepto» como primer operador es la exclusión misma");
   });
@@ -240,7 +240,7 @@ describe("banco · ola 74 · la exclusión con excepción y el cruce con la comp
     assert.equal(r.family, "comparar");
     assert.match(r.verdict, /Sin contar «Renta»/);
     assert.match(r.verdict, /a igual tramo/);
-    assert.match(r.verdict, /este mes \$650\.00 y el mes pasado \$120\.00/);
+    assert.match(r.verdict, /este mes \$650(?!\d|\.\d|,\d{3}) y el mes pasado \$120(?!\d|\.\d|,\d{3})/);
   });
 });
 
@@ -283,10 +283,10 @@ describe("banco · ola 74 · la adversaria de silencios y same_abstention", () =
     l.months[PREV].lines.push(line({ id: "agua9", kind: "expense" as LineKind, concept: "Agua", amountMinor: 4000, categoryId: "f-casa", subId: "f.casa.agua", bookedOn: "2026-09-05", monthKey: PREV }));
     assert.equal(ask(l, "¿En qué porcentaje subió mi recibo de agua este mes respecto al mes pasado?").kind, "unknown");
     const cero = ans(l, "¿Cuánto gasté en agua este mes?");
-    assert.match(cero.verdict, /\$0\.00/);
+    assert.match(cero.verdict, /\$0(?!\d|\.\d|,\d{3})/);
     // Re-apuntado en la redacción clara (2026-11-27): la forma
     // vieja contaba «de 0 líneas»; la nueva nombra el filtro y
-    // cuenta gastos — «$0.00 en Agua (0 gastos)».
+    // cuenta gastos — «$0 en Agua (0 gastos)».
     assert.match(cero.verdict, /en Agua \(0 gastos\)/);
   });
 });

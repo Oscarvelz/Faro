@@ -14,7 +14,7 @@
  * el cero de siempre, que es la respuesta del libro.
  *
  * Antes: «¿cuánto le debo a Kenia?» caía en silencio (el hueco
- * de la P3) y «¿cuánto gasté en mascotas?» daba un «$0.00 en
+ * de la P3) y «¿cuánto gasté en mascotas?» daba un «$0 en
  * eso» que insinuaba una categoría viva medida en cero, cuando
  * Mascotas no tiene ni una línea en el libro.
  */
@@ -123,7 +123,7 @@ describe("el nombre vacío (historia)", () => {
     assert.equal(r.family, "historia");
     assert.match(r.verdict, /No tienes movimientos en «Mascotas»/);
     assert.match(r.verdict, /en todo tu libro/);
-    assert.doesNotMatch(r.verdict, /gastaste \$0\.00 en eso/);
+    assert.doesNotMatch(r.verdict, /gastaste \$0(?!\d|\.\d|,\d{3}) en eso/);
   });
   it("el sub vacío también: «¿cuánto gasté en juguetes este mes?»", () => {
     const r = ask(ledger, "¿Cuánto gasté en juguetes este mes?");
@@ -144,13 +144,13 @@ describe("el nombre vacío (historia)", () => {
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.doesNotMatch(r.verdict, /No tienes movimientos en/);
-    assert.match(r.verdict, /\$0\.00/);
+    assert.match(r.verdict, /\$0(?!\d|\.\d|,\d{3})/);
   });
   it("guarda: el nombre con líneas en el período responde su cifra — «¿cuánto gasté en ropa el mes pasado?»", () => {
     const r = ask(ledger, "¿Cuánto gasté en ropa el mes pasado?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
-    assert.match(r.verdict, /\$50\.00/);
+    assert.match(r.verdict, /\$50(?!\d|\.\d|,\d{3})/);
   });
   it("guarda (el primer estado): el nombre que no vive en ninguna parte conserva su respuesta — «¿cuánto gasté en criptomonedas este mes?»", () => {
     const r = ask(ledger, "¿Cuánto gasté en criptomonedas este mes?");

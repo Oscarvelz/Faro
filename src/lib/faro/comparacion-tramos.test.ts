@@ -70,9 +70,9 @@ describe("el fallo de los meses · la comparación a igual tramo", () => {
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "comparar");
-    assert.ok(r.verdict.includes("A igual tramo (del 1 al 22 contra del 1 al 22) van parejos: $160.00 contra $160.00"), r.verdict);
+    assert.ok(r.verdict.includes("A igual tramo (del 1 al 22 contra del 1 al 22) van parejos: $160 contra $160"), r.verdict);
     assert.deepEqual(r.pieces.map((x) => x.minor), [16000, 16000]);
-    assert.ok((r.note ?? "").includes("el mes pasado completo sumó $230.00"), r.note ?? "");
+    assert.ok((r.note ?? "").includes("el mes pasado completo sumó $230"), r.note ?? "");
   });
 
   it("T2: el espejo inglés dice el tramo y la nota trae el completo", () => {
@@ -81,8 +81,8 @@ describe("el fallo de los meses · la comparación a igual tramo", () => {
     if (r.kind !== "answer") return;
     assert.equal(r.family, "comparar");
     assert.ok(r.verdict.includes("Over the same stretch"), r.verdict);
-    assert.ok(r.verdict.includes("they're tied: $160.00 vs $160.00"), r.verdict);
-    assert.ok((r.note ?? "").includes("last month in full added up to $230.00"), r.note ?? "");
+    assert.ok(r.verdict.includes("they're tied: $160 vs $160"), r.verdict);
+    assert.ok((r.note ?? "").includes("last month in full added up to $230"), r.note ?? "");
   });
 
   it("T3: «¿gasté menos este mes que el pasado?» ya no cae en silencio", () => {
@@ -107,7 +107,7 @@ describe("el fallo de los meses · la comparación a igual tramo", () => {
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "historia");
-    assert.ok(r.verdict.includes("$230.00"), r.verdict);
+    assert.ok(r.verdict.includes("$230"), r.verdict);
   });
 
   it("T6: con filtro (Ola 67) el tramo manda igual y la nota nombra el filtro", () => {
@@ -117,7 +117,7 @@ describe("el fallo de los meses · la comparación a igual tramo", () => {
     assert.equal(r.family, "comparar");
     assert.ok(r.verdict.includes("a igual tramo"), r.verdict);
     assert.deepEqual(r.pieces.map((x) => x.minor), [16000, 16000]);
-    assert.ok((r.note ?? "").includes("el mes pasado completo sumó $230.00"), r.note ?? "");
+    assert.ok((r.note ?? "").includes("el mes pasado completo sumó $230"), r.note ?? "");
   });
 
   it("T7: «¿he gastado mucho?» mide la pata del pasado a igual tramo (Ola 18)", () => {
@@ -125,8 +125,8 @@ describe("el fallo de los meses · la comparación a igual tramo", () => {
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "comparar");
-    assert.ok(r.verdict.includes("En el mismo tramo del mes pasado (del 1 al 22) gastaste $160.00"), r.verdict);
-    assert.ok((r.note ?? "").includes("el mes pasado completo sumó $230.00"), r.note ?? "");
+    assert.ok(r.verdict.includes("En el mismo tramo del mes pasado (del 1 al 22) gastaste $160"), r.verdict);
+    assert.ok((r.note ?? "").includes("el mes pasado completo sumó $230"), r.note ?? "");
   });
 
   it("T8: la exclusión también compara a igual tramo (Ola 67/74)", () => {
@@ -136,7 +136,7 @@ describe("el fallo de los meses · la comparación a igual tramo", () => {
     assert.equal(r.family, "comparar");
     assert.ok(r.verdict.includes("a igual tramo"), r.verdict);
     assert.deepEqual(r.pieces.map((x) => x.minor), [4000, 3000]);
-    assert.ok((r.note ?? "").includes("completo sumó $120.00"), r.note ?? "");
+    assert.ok((r.note ?? "").includes("completo sumó $120"), r.note ?? "");
   });
 
   it("T9: una línea de este mes fechada después de hoy no entra en «lo que va del mes»", () => {
@@ -170,7 +170,7 @@ describe("el fallo de los meses · la comparación a igual tramo", () => {
     if (r.kind !== "answer") return;
     assert.equal(r.family, "comparar");
     assert.ok(r.verdict.includes("del 1 al 30 contra del 1 al 28, su último día"), r.verdict);
-    assert.ok(r.verdict.includes("$100.00 contra $150.00"), r.verdict);
+    assert.ok(r.verdict.includes("$100 contra $150"), r.verdict);
     assert.deepEqual(r.pieces.map((x) => x.minor), [10000, 15000]);
     assert.equal(r.pieces[1].label, "Mes pasado, al día 28");
     assert.equal(r.note, null);
@@ -187,7 +187,7 @@ describe("el fallo de los meses · la comparación a igual tramo", () => {
     if (r.kind !== "answer") return;
     assert.equal(r.family, "comparar");
     assert.ok(r.verdict.includes("Es el primer mes de tu libro"), r.verdict);
-    assert.ok(r.verdict.includes("$160.00"), r.verdict);
+    assert.ok(r.verdict.includes("$160"), r.verdict);
     assert.deepEqual(r.pieces.map((x) => x.minor), [16000]);
     const d = ask(ledger, "¿Cuánto más gasté este mes que el pasado?");
     assert.equal(d.kind, "answer", JSON.stringify(d).slice(0, 200));
@@ -230,7 +230,7 @@ describe("el fallo de los meses · la comparación a igual tramo", () => {
     if (r.kind !== "answer") return;
     assert.equal(r.family, "comparar");
     assert.ok(r.verdict.includes("van parejos"), r.verdict);
-    assert.ok((r.note ?? "").includes("el mes pasado completo sumó $230.00"), r.note ?? "");
+    assert.ok((r.note ?? "").includes("el mes pasado completo sumó $230"), r.note ?? "");
     assert.ok((r.note ?? "").includes("Tu libro empieza el día 15 del mes pasado"), r.note ?? "");
     assert.ok((r.note ?? "").includes("su tramo no está completo"), r.note ?? "");
   });
@@ -250,7 +250,7 @@ describe("el fallo de los meses · la comparación a igual tramo", () => {
     const r = ask(ledger, "¿Gasté más este mes o el pasado?", "es", "2026-10-31");
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
-    assert.ok(r.verdict.includes("Gastaste más el mes pasado: $160.00 contra $230.00"), r.verdict);
+    assert.ok(r.verdict.includes("Gastaste más el mes pasado: $160 contra $230"), r.verdict);
     assert.ok((r.note ?? "").includes("Tu libro empieza el día 15 del mes pasado"), r.note ?? "");
     assert.ok(!(r.note ?? "").includes("completo sumó"), r.note ?? "");
   });
@@ -281,7 +281,7 @@ describe("el fallo de los meses · la comparación a igual tramo", () => {
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "comparar");
-    assert.ok(r.verdict.includes("Gastaste más el mes pasado: $160.00 contra $230.00 (diferencia de $70.00)"), r.verdict);
+    assert.ok(r.verdict.includes("Gastaste más el mes pasado: $160 contra $230 (diferencia de $70)"), r.verdict);
     assert.equal(r.note, null);
   });
 });

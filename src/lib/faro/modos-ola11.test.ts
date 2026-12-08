@@ -64,7 +64,7 @@ const apartado = (key: string, minor: number) =>
 /* ═══════════ §A · BR11-2: EL RESUMEN Y EL INSIGHT CUENTAN GASTO ════════
  * El espécimen de la caza (ases11b): gasto idéntico en ambos meses
  * (C$27,000) y el apartado crece de 0 a C$9,000. La base acusa: «Gastaste
- * C$9,000.00 más que el mes pasado» en tono warn — y al revés felicita.
+ * C$9,000 más que el mes pasado» en tono warn — y al revés felicita.
  * La cura: summarize gana `spend` (las clases de gasto sin el rol ahorro,
  * la definición del coach por rol) y spentPct hereda esa verdad; `expense`
  * NO se mueve (es la salida por clases de la que vive opportunity, lo
@@ -122,7 +122,7 @@ describe("§A · BR11-2 — «Contra el mes anterior» compara gasto con gasto",
     });
     const m = mom(b, "2026-11");
     assert.equal(m.tone, "warn");
-    assert.match(m.detail, /^Gastaste C\$3,000\.00 más que el mes pasado/);
+    assert.match(m.detail, /^Gastaste C\$3,000(?!\d|\.\d|,\d{3}) más que el mes pasado/);
   });
 });
 

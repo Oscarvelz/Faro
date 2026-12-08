@@ -77,7 +77,7 @@ describe("la luz de naturaleza (ventanas, 2026-11-16)", () => {
 
   it("la tarjeta es un vistazo: cifra corta con K y la cajita del porcentaje en miniatura", () => {
     // La cifra exacta bajo mil; la corta de mil en adelante (su idea, 2026-11-16).
-    assert.equal(formatMoneyShort(0, "NIO", "es"), "C$0.00");
+    assert.equal(formatMoneyShort(0, "NIO", "es"), "C$0");
     assert.equal(formatMoneyShort(85050, "NIO", "es"), "C$850.50");
     assert.equal(formatMoneyShort(99999, "NIO", "es"), "C$999.99");
     assert.equal(formatMoneyShort(100000, "NIO", "es"), "C$1K");

@@ -157,7 +157,7 @@ export function CaptureListSheet({ onClose, onReview }: { onClose: () => void; o
                 <div key={d.id} className="tray-row" data-anchor="capture-plan-row">
                   <span className="tray-main"><strong>{d.concept}</strong></span>
                   {d.estMinor != null
-                    ? <span className="tray-amt num">{`~${(d.estMinor / 100).toLocaleString("en-US", { minimumFractionDigits: 2 })}`}</span>
+                    ? <span className="tray-amt num">{`~${(d.estMinor / 100).toLocaleString("en-US", { minimumFractionDigits: Math.round(d.estMinor) % 100 === 0 ? 0 : 2, maximumFractionDigits: 2 })}`}</span>
                     : <span className="tray-amt is-none">{L(lang, "Sin precio", "No price")}</span>}
                 </div>
               ))}

@@ -119,7 +119,7 @@ describe("escudriñio · frentes C y F: el espacio social, con repertorio medido
     const r = ask("es", "Buenas noches, ¿cuánto me queda?");
     assert.equal(r.family, "total");
     assert.ok((r.verdict ?? "").startsWith("Buenas noches. "));
-    assert.match(r.verdict ?? "", /\$1,300\.00/);
+    assert.match(r.verdict ?? "", /\$1,300(?!\d|\.\d|,\d{3})/);
   });
   it("control: «¿Cómo estás?» conserva su respuesta asentada del espejo — no entra al espacio nuevo", () => {
     assert.equal(ask("es", "¿Cómo estás?").family, "meta");

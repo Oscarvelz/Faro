@@ -52,25 +52,25 @@ function fixture(capMinor = 30000): LedgerState {
 }
 
 describe("presupuesto · la cuenta contra el tope", () => {
-  it("con tope, la nombrada responde la cuenta completa: quedan $60.00 de $300.00", () => {
+  it("con tope, la nombrada responde la cuenta completa: quedan $60 de $300", () => {
     const r = ask(fixture(), "¿Cuánto me queda de mi presupuesto de alimentos?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "presupuesto");
     assert.ok(r.verdict.includes("te quedan"), r.verdict);
-    assert.ok(r.verdict.includes("$60.00"), r.verdict);
-    assert.ok(r.verdict.includes("$240.00"), r.verdict);
-    assert.ok(r.verdict.includes("$300.00"), r.verdict);
+    assert.ok(r.verdict.includes("$60"), r.verdict);
+    assert.ok(r.verdict.includes("$240"), r.verdict);
+    assert.ok(r.verdict.includes("$300"), r.verdict);
     assert.equal(r.pieces[0]?.minor, 24000);
   });
 
-  it("el pase se dice con su monto: pasado por $40.00", () => {
+  it("el pase se dice con su monto: pasado por $40", () => {
     const ledger = fixture(20000);
     const r = ask(ledger, "¿Ya me pasé de mi presupuesto de alimentos?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "presupuesto");
-    assert.ok(r.verdict.includes("pasado por $40.00"), r.verdict);
+    assert.ok(r.verdict.includes("pasado por $40"), r.verdict);
   });
 
   it("la lista de pasadas nombra solo las pasadas", () => {
@@ -124,7 +124,7 @@ describe("presupuesto · la cuenta contra el tope", () => {
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.ok((r.note ?? "").includes("No conté"), r.note ?? "");
-    assert.ok(r.verdict.includes("$60.00"), r.verdict);
+    assert.ok(r.verdict.includes("$60"), r.verdict);
   });
 
   it("la palabra es la puerta: sin ella, «¿cuánto llevo…?» sigue en historia aun con tope", () => {
@@ -157,7 +157,7 @@ describe("presupuesto · la cuenta contra el tope", () => {
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "presupuesto");
-    assert.ok(r.verdict.includes("$60.00"), r.verdict);
+    assert.ok(r.verdict.includes("$60"), r.verdict);
   });
 
   it("la tarjeta quitada de Central sobrevive a guardar y recargar", () => {

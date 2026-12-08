@@ -186,13 +186,13 @@ describe("ola2 · el Asesor sin disfraces ni cifras inventadas (BR2-3…BR2-7)",
     assert.ok(/se acaba el día|patrón|aprendiendo/.test(completo.paceNote), "en Completo la proyección (lineal o del Patrón) sigue siendo legal");
   });
 
-  it("BR2-5: el préstamo sin importe modelado no nace como C$0.00 en ninguna superficie", () => {
+  it("BR2-5: el préstamo sin importe modelado no nace como C$0 en ninguna superficie", () => {
     const b = baseBook("esencial");
     b.loans = [mkLoan("ln1", "Banco", 9_000_000, dayOf(5))];
     const names = makeNamer(b.structure, "es");
     const due = adviceRules(b, KEY, "es", names, { today: todayDate }).find((x) => x.id === "due");
     assert.ok(due, "la regla due nace");
-    assert.ok(due!.num !== "C$0.00" && !due!.kicker.includes("C$0.00"), `ni el titular ni el kicker imprimen el cero inventado: num=«${due!.num}» kicker=«${due!.kicker}»`);
+    assert.ok(due!.num !== "C$0" && !due!.kicker.includes("C$0"), `ni el titular ni el kicker imprimen el cero inventado: num=«${due!.num}» kicker=«${due!.kicker}»`);
     assert.ok(due!.say.includes("no se conoce el importe"), `la frase declara el importe desconocido: «${due!.say}»`);
     const coach = coachOf(b);
     const loanDue = coach.dues.find((d) => d.id === "ln1");
@@ -202,7 +202,7 @@ describe("ola2 · el Asesor sin disfraces ni cifras inventadas (BR2-3…BR2-7)",
     b2.cards = [mkCard("c1", "Visa Banco", 800_000, 25_000, 3)];
     b2.loans = [mkLoan("ln1", "Banco", 9_000_000, dayOf(5))];
     const due2 = adviceRules(b2, KEY, "es", makeNamer(b2.structure, "es"), { today: todayDate }).find((x) => x.id === "due");
-    assert.equal(due2!.num, "C$250.00", "el titular es la suma de lo que tiene cifra");
+    assert.equal(due2!.num, "C$250", "el titular es la suma de lo que tiene cifra");
     assert.ok(due2!.say.includes("De uno no se conoce el importe"), `y la frase lo declara: «${due2!.say}»`);
     const r2 = readAdvisor(b2, KEY, "es", makeNamer(b2.structure, "es"), { today: todayDate });
     assert.ok(r2.calendarNote.includes("sin importe conocido"), `el calendarNote tampoco presenta la suma parcial como total: «${r2.calendarNote}»`);
@@ -616,6 +616,6 @@ describe("ola2 · el Asesor sin disfraces (BR2-7)", () => {
     ];
     const r = readAdvisor(b, KEY, "es", makeNamer(b.structure, "es"), { today: todayDate });
     assert.ok(r.overdueNote!.includes("y 2 más"), `el recorte se declara: «${r.overdueNote}»`);
-    assert.ok(r.overdueNote!.includes("En total C$15,000.00"), "y el total es el de los cinco nombrados y callados");
+    assert.ok(r.overdueNote!.includes("En total C$15,000"), "y el total es el de los cinco nombrados y callados");
   });
 });

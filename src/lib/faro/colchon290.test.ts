@@ -207,7 +207,7 @@ describe("colchon290: la frase del piso y el libre que baja (§4.3)", () => {
     assert.equal(floor.v.shortfall, 15000);
     assert.equal(floor.v.floor, 60000);
     assert.match(floor.say, /Tu piso de emergencia no está cubierto: faltan/);
-    assert.match(floor.say, /\$150\.00/);
+    assert.match(floor.say, /\$150(?!\d|\.\d|,\d{3})/);
   });
 
   it("silencio cuando el piso está cubierto, y cuando no hay emergencia del saldo", () => {

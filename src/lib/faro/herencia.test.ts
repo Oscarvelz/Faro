@@ -36,13 +36,13 @@ describe("herencia · el turno corto sobre el marco", () => {
     b.ask("¿Cuánto gasté en gasolina este mes?");
     const r = b.ask("¿Y el doble de eso cuánto es?");
     assert.equal(family(r), "calculadora");
-    assert.match(verdict(r), /El doble de «este mes» — \$110\.00 — son \$220\.00/);
+    assert.match(verdict(r), /El doble de «este mes» — \$110(?!\d|\.\d|,\d{3}) — son \$220(?!\d|\.\d|,\d{3})/);
   });
   test("el eco de comparación conserva el asunto del hilo", () => {
     const b = new Box(libroPrueba());
     b.ask("¿Cuánto pagué de luz este mes?");
     const r = b.ask("¿Y el mes pasado fue más?");
-    assert.match(verdict(r), /El mes pasado fue más: \$53\.00 contra \$45\.00 de este mes/);
+    assert.match(verdict(r), /El mes pasado fue más: \$53(?!\d|\.\d|,\d{3}) contra \$45(?!\d|\.\d|,\d{3}) de este mes/);
   });
   test("el veto: el total anafórico no sirve el gasto del mes", () => {
     const b = new Box(libroPrueba());

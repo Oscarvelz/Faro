@@ -140,7 +140,7 @@ describe("modos298: «Puedes gastar hoy» (E-1)", () => {
     assert.ok(fig.perDayMinor < 0);
     const es = todayText(book, TODAY, "es");
     assert.ok(es.note.includes("sin maquillar"), "la nota del día negativo lo dice sin maquillar (ES)");
-    assert.ok(es.formula.includes("-C$2,000.00"), "la fórmula enseña la cifra negativa tal cual");
+    assert.ok(es.formula.includes("-C$2,000"), "la fórmula enseña la cifra negativa tal cual");
     const en = todayText(book, TODAY, "en");
     assert.ok(en.note.includes("unvarnished"), "la nota del día negativo lo dice sin maquillar (EN)");
   });
@@ -158,8 +158,8 @@ describe("modos298: «Puedes gastar hoy» (E-1)", () => {
     const book = handBook();
     for (const lang of ["es", "en"] as const) {
       const txt = todayText(book, TODAY, lang);
-      assert.ok(txt.formula.includes("C$22,500.00"), `la fórmula nombra lo libre (${lang})`);
-      assert.ok(txt.formula.includes("C$1,300.00"), `la fórmula nombra los compromisos (${lang})`);
+      assert.ok(txt.formula.includes("C$22,500"), `la fórmula nombra lo libre (${lang})`);
+      assert.ok(txt.formula.includes("C$1,300"), `la fórmula nombra los compromisos (${lang})`);
       assert.ok(txt.formula.includes("(2)"), `la fórmula cuenta los compromisos (${lang})`);
       assert.ok(txt.formula.includes(lang === "es" ? "15 días" : "15 days"), `la fórmula nombra los días (${lang})`);
       for (const part of [txt.what, txt.formula, txt.note]) assert.ok(!part.includes("%"), `ningún % en la explicación (${lang})`);

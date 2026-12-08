@@ -80,13 +80,13 @@ describe("sonda · el control monolingüe sostiene", () => {
     const l = libroSonda();
     const es = ask(l, "¿Cuánto gasté este mes?");
     assert.equal(es.kind, "answer");
-    if (es.kind === "answer") assert.ok(es.verdict.includes("$1,230.00"), es.verdict);
+    if (es.kind === "answer") assert.ok(es.verdict.includes("$1,230"), es.verdict);
     const en = ask(l, "How much did I spend this month?", "en");
     assert.equal(en.kind, "answer");
-    if (en.kind === "answer") assert.ok(en.verdict.includes("$1,230.00"), en.verdict);
+    if (en.kind === "answer") assert.ok(en.verdict.includes("$1,230"), en.verdict);
     const sin = ask(l, "¿Cuánto gasté en octubre sin la renta?");
     assert.equal(sin.kind, "answer");
-    if (sin.kind === "answer") assert.ok(sin.verdict.includes("$430.00"), sin.verdict);
+    if (sin.kind === "answer") assert.ok(sin.verdict.includes("$430"), sin.verdict);
   });
 });
 
@@ -94,12 +94,12 @@ describe("sonda · la exclusión cruzada ya no invierte la cifra", () => {
   it("without, except, minus y excluding restan lo excluido, no lo devuelven", () => {
     const l = libroSonda();
     const cases: Array<[string, "es" | "en", string]> = [
-      ["¿Cuánto gasté en octubre without contar la renta?", "es", "$430.00"],
-      ["How much did I spend in October without rent?", "en", "$430.00"],
-      ["How much did I spend excluding rent?", "en", "$430.00"],
-      ["¿Cuánto gasté en octubre except la comida?", "es", "$1,080.00"],
-      ["¿Cuánto gasté minus las remesas?", "es", "$1,010.00"],
-      ["¿Cuánto gasté en octubre sin contar la renta?", "es", "$430.00"],
+      ["¿Cuánto gasté en octubre without contar la renta?", "es", "$430"],
+      ["How much did I spend in October without rent?", "en", "$430"],
+      ["How much did I spend excluding rent?", "en", "$430"],
+      ["¿Cuánto gasté en octubre except la comida?", "es", "$1,080"],
+      ["¿Cuánto gasté minus las remesas?", "es", "$1,010"],
+      ["¿Cuánto gasté en octubre sin contar la renta?", "es", "$430"],
     ];
     for (const [q, lang, fig] of cases) {
       const r = ask(l, q, lang);
@@ -112,10 +112,10 @@ describe("sonda · la exclusión cruzada ya no invierte la cifra", () => {
     const l = libroSonda(true);
     const en = ask(l, "How much did I spend in October without rent?", "en");
     assert.equal(en.kind, "answer");
-    if (en.kind === "answer") assert.ok(en.verdict.includes("$430.00"), en.verdict);
+    if (en.kind === "answer") assert.ok(en.verdict.includes("$430"), en.verdict);
     const es = ask(l, "¿Cuánto gasté en octubre sin la renta?");
     assert.equal(es.kind, "answer");
-    if (es.kind === "answer") assert.ok(es.verdict.includes("$430.00"), es.verdict);
+    if (es.kind === "answer") assert.ok(es.verdict.includes("$430"), es.verdict);
   });
 });
 
@@ -145,7 +145,7 @@ describe("sonda · sin corrupción por reparación", () => {
     assert.equal(biles.kind, "answer");
     if (biles.kind === "answer") {
       assert.ok(biles.verdict.includes("biles"), biles.verdict);
-      assert.ok(!biles.verdict.includes("$150.00") && !biles.verdict.includes("$800.00"), biles.verdict);
+      assert.ok(!biles.verdict.includes("$150") && !biles.verdict.includes("$800"), biles.verdict);
     }
     const luz = ask(l, "¿Cuánto pagué del bill de la luz?");
     assert.equal(luz.kind, "answer");
@@ -159,6 +159,6 @@ describe("sonda · sin corrupción por reparación", () => {
     const l = libroSonda();
     const r = ask(l, "¿Cuánto gasté en agua este mes?");
     assert.equal(r.kind, "answer");
-    if (r.kind === "answer") assert.ok(r.verdict.includes("$0.00"), r.verdict);
+    if (r.kind === "answer") assert.ok(r.verdict.includes("$0"), r.verdict);
   });
 });

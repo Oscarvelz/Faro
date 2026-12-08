@@ -75,7 +75,7 @@ describe("me deben: el pago de vuelta abona el préstamo vivo", () => {
     assert.equal(r.kind, "ask");
     if (r.kind !== "ask") return;
     assert.equal(r.missing, "exceso");
-    assert.match(r.question, /te debe \$50\.00/);
+    assert.match(r.question, /te debe \$50(?!\d|\.\d|,\d{3})/);
   });
   it("dos préstamos vivos con Alvin: se pregunta a cuál va", () => {
     let s = conLent();
@@ -116,7 +116,7 @@ describe("debo: el espejo, pagarle a quien le debo amortiza la deuda", () => {
     assert.equal(r.kind, "ask");
     if (r.kind !== "ask") return;
     assert.equal(r.missing, "exceso");
-    assert.match(r.question, /Le debes \$50\.00 a Alvin/);
+    assert.match(r.question, /Le debes \$50(?!\d|\.\d|,\d{3}) a Alvin/);
   });
 });
 

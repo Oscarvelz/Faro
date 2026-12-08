@@ -210,7 +210,7 @@ describe("asesor para gente común (auditoría de octubre 2026)", () => {
     const r = read(ledger);
     assert.equal(r.headline.includes("Salario"), true);
     assert.equal(r.toneLabel.includes("compras de una vez"), false);
-    assert.equal(r.plan.includes("($0.00)"), false);
+    assert.equal(r.plan.includes("($0)"), false);
   });
 
   it("names a heavy subscription stack instead of listing every line", () => {
@@ -251,7 +251,7 @@ describe("asesor para gente común (auditoría de octubre 2026)", () => {
   });
 
   it("writes negative money with the sign before the symbol", () => {
-    assert.equal(formatMoney(-33500, "USD", "es"), "-$335.00");
-    assert.equal(formatMoney(-0, "USD", "es"), "$0.00");
+    assert.equal(formatMoney(-33500, "USD", "es"), "-$335");
+    assert.equal(formatMoney(-0, "USD", "es"), "$0");
   });
 });

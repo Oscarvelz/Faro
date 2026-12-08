@@ -72,7 +72,7 @@ describe("hueco 3 de cobertura · el reparto entre nombrados y los aportes", () 
     assert.equal(r.family, "reparto");
     assert.equal(r.pieces.length, 4);
     assert.equal(r.pieces.reduce((s, p) => s + p.minor, 0), 14000);
-    assert.ok(r.verdict.includes("$140.00"), r.verdict);
+    assert.ok(r.verdict.includes("$140"), r.verdict);
   });
 
   it("R6: los aportes con dos puntos — «Toño, Lalo y Memo: 30, 20 y 25» se emparejan por orden", () => {

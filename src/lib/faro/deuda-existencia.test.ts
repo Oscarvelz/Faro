@@ -47,7 +47,7 @@ describe("deuda-existencia · la pregunta desnuda se responde", () => {
       if (r.kind !== "answer") continue;
       assert.equal(r.family, "deudas", q);
       assert.ok(r.verdict.startsWith("Sí:"), `${q} → ${r.verdict}`);
-      assert.ok(r.verdict.includes("$500.00"), `${q} → ${r.verdict}`);
+      assert.ok(r.verdict.includes("$500"), `${q} → ${r.verdict}`);
       assert.equal(r.pieces.length, 1, q);
       assert.equal(r.pieces[0].minor, 50000, q);
     }
@@ -83,7 +83,7 @@ describe("deuda-existencia · la pregunta desnuda se responde", () => {
     if (r.kind !== "answer") return;
     assert.equal(r.family, "deudas");
     assert.ok(r.verdict.includes("Carlos"), r.verdict);
-    assert.ok(r.verdict.includes("$300.00"), r.verdict);
+    assert.ok(r.verdict.includes("$300"), r.verdict);
     assert.ok(!r.verdict.startsWith("Sí:"), r.verdict);
   });
 });

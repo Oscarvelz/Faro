@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.706", date: "2026-12-08", level: "grande",
+    title: { es: "Las cantidades enteras, sin ceros", en: "Whole amounts, no trailing zeros" },
+    points: {
+      es: ["Una cantidad entera ahora se lee entera en toda la app: «C$5,000», ya no «C$5,000.00». Los ceros que no dicen nada se van.",
+        "Cuando hay centavos, la cifra los lleva siempre, como antes: «$86.30» sigue siendo «$86.30»."],
+      en: ["A whole amount now reads whole across the app: “C$5,000”, no longer “C$5,000.00”. The zeros that say nothing are gone.",
+        "When there are cents, the figure always carries them, as before: “$86.30” is still “$86.30”."],
+    },
+  },
+  {
     version: "1.3.705", date: "2026-12-08", level: "grande",
     title: { es: "El presupuesto nace en su chip", en: "The budget is born on its chip" },
     points: {

@@ -44,7 +44,7 @@
  *  F11 · LA EXCLUSIÓN CUYO CIUDADANO MURIÓ CALLA (G35-2): si el
  *       ciudadano de la ranura ya no resuelve a ninguna línea del
  *       libro (renombre, borrado, cáscara vacía), el seguimiento
- *       sirve el bruto nombrado como bruto: sin cola a $0.00, sin
+ *       sirve el bruto nombrado como bruto: sin cola a $0, sin
  *       pieza fantasma, sin herencia — y el total del marco se
  *       recompone para que la partición cierre.
  *  F12 · LA EXCLUSIÓN INGLESA FRESCA SE OYE (Q35-1-Cara):
@@ -214,23 +214,23 @@ const family = (r: BankResult): string => (r.kind === "answer" ? r.family : r.ki
 describe("ola35 · F1 — la segunda exclusión también manda (Q35-1)", () => {
   it("«sin el carro y sin la renta» sirve el neto de AMBAS ($200) y nombra cada resta", () => {
     const r = loose(fixtureC(), "es", "¿Cuánto gasté sin el carro y sin la renta?");
-    assert.match(verdict(r), /\$200\.00/);
-    assert.match(verdict(r), /Sin contar «Carro» \(\$60\.00\)/);
-    assert.match(verdict(r), /Sin contar «Renta» \(\$200\.00\)/);
+    assert.match(verdict(r), /\$200(?!\d|\.\d|,\d{3})/);
+    assert.match(verdict(r), /Sin contar «Carro» \(\$60(?!\d|\.\d|,\d{3})\)/);
+    assert.match(verdict(r), /Sin contar «Renta» \(\$200(?!\d|\.\d|,\d{3})\)/);
     assert.doesNotMatch(verdict(r), /en eso|only in/i);
-    assert.doesNotMatch(verdict(r), /\$0\.00\)/);
+    assert.doesNotMatch(verdict(r), /\$0(?!\d|\.\d|,\d{3})\)/);
   });
   it("«sin transporte y sin alimentos» sirve $200 con ambas restas nombradas, sin inversión", () => {
     const r = loose(fixtureC(), "es", "¿Cuánto gasté sin transporte y sin alimentos?");
-    assert.match(verdict(r), /\$200\.00/);
-    assert.match(verdict(r), /Sin contar «Transporte» \(\$180\.00\)/);
-    assert.match(verdict(r), /Sin contar «Alimentos» \(\$80\.00\)/);
+    assert.match(verdict(r), /\$200(?!\d|\.\d|,\d{3})/);
+    assert.match(verdict(r), /Sin contar «Transporte» \(\$180(?!\d|\.\d|,\d{3})\)/);
+    assert.match(verdict(r), /Sin contar «Alimentos» \(\$80(?!\d|\.\d|,\d{3})\)/);
     assert.doesNotMatch(verdict(r), /en eso/);
   });
   it("control: la exclusión única sigue sirviendo su neto ($280 sin Transporte)", () => {
     const r = loose(fixtureC(), "es", "¿Cuánto gasté sin transporte?");
-    assert.match(verdict(r), /\$280\.00/);
-    assert.match(verdict(r), /Sin contar «Transporte» \(\$180\.00\)/);
+    assert.match(verdict(r), /\$280(?!\d|\.\d|,\d{3})/);
+    assert.match(verdict(r), /Sin contar «Transporte» \(\$180(?!\d|\.\d|,\d{3})\)/);
   });
 });
 
@@ -238,10 +238,10 @@ describe("ola35 · F2 — la persona dentro del nombre de la cuenta (Q35-2)", ()
   it("«¿Y Ana?» sobre «el Fondo Rosa de Rosa» sirve el Fondo Rosa ($700), no el stock entero ($1,000)", () => {
     const c = new Convo(fixtureFondoRosaDe());
     const t1 = c.ask("¿Cuánto tengo en el Fondo Rosa de Rosa?");
-    assert.match(verdict(t1), /\$700\.00/);
+    assert.match(verdict(t1), /\$700(?!\d|\.\d|,\d{3})/);
     const t2 = c.ask("¿Y Ana?");
-    assert.match(verdict(t2), /\$700\.00/);
-    assert.doesNotMatch(verdict(t2), /\$1,000\.00/);
+    assert.match(verdict(t2), /\$700(?!\d|\.\d|,\d{3})/);
+    assert.doesNotMatch(verdict(t2), /\$1,000(?!\d|\.\d|,\d{3})/);
   });
   it("el porqué cita la costura verdadera («fondo rosa de ana»), jamás «fondo ana de rosa»", () => {
     const c = new Convo(fixtureFondoRosaDe());
@@ -257,34 +257,34 @@ describe("ola35 · F3 — el salto de escala no se disfraza (Q35-3)", () => {
   it("«¿Y el año pasado?» sobre el marco de septiembre sirve el AÑO 2025 ($500), no el mes con eco de año", () => {
     const c = new Convo(fixtureAnos());
     const t1 = c.ask("¿Cuánto gasté el mes pasado?");
-    assert.match(verdict(t1), /\$340\.00/);
+    assert.match(verdict(t1), /\$340(?!\d|\.\d|,\d{3})/);
     const t2 = c.ask("¿Y el año pasado?");
-    assert.match(verdict(t2), /\$500\.00/);
-    assert.doesNotMatch(verdict(t2), /\$340\.00/);
+    assert.match(verdict(t2), /\$500(?!\d|\.\d|,\d{3})/);
+    assert.doesNotMatch(verdict(t2), /\$340(?!\d|\.\d|,\d{3})/);
   });
 });
 
 describe("ola35 · F4 — el artículo y el número en letras son tiempo (Q35-4)", () => {
   it("«hace un mes» sirve septiembre ($190 en 2026-09), no el mes en curso", () => {
     const r = loose(fixtureH(), "es", "¿Cuánto gasté hace un mes?");
-    assert.match(verdict(r), /\$190\.00/);
+    assert.match(verdict(r), /\$190(?!\d|\.\d|,\d{3})/);
     assert.match(verdict(r), /2026-09/);
-    assert.doesNotMatch(verdict(r), /\$960\.00/);
+    assert.doesNotMatch(verdict(r), /\$960(?!\d|\.\d|,\d{3})/);
   });
   it("«hace un año» sirve 2025 ($500)", () => {
     const r = loose(fixtureAnos(), "es", "¿Cuánto gasté hace un año?");
-    assert.match(verdict(r), /\$500\.00/);
+    assert.match(verdict(r), /\$500(?!\d|\.\d|,\d{3})/);
   });
   it("la remesa de persona oye «hace un mes»: Rosa $280 en septiembre, sin acusar «un»", () => {
     const r = loose(fixtureMeses(), "es", "¿Cuánto le mandé a Rosa hace un mes?");
-    assert.match(verdict(r), /\$280\.00/);
+    assert.match(verdict(r), /\$280(?!\d|\.\d|,\d{3})/);
     assert.doesNotMatch(verdict(r), /«un»/);
   });
   it("«two months ago» en historia sirve agosto ($80)", () => {
     const led = fixtureH();
     led.months["2026-08"] = { lines: [gasto("h-ago", "2026-08", 8000, "Comida", "10")] };
     const r = loose(led, "en", "How much did I spend two months ago?");
-    assert.match(verdict(r), /\$80\.00/);
+    assert.match(verdict(r), /\$80(?!\d|\.\d|,\d{3})/);
   });
 });
 
@@ -293,14 +293,14 @@ describe("ola35 · F5 — la comparación de años tras una muerte (Q35-5)", () 
     for (const q of ["¿Gasté más este año que el año pasado?", "¿Gasté más este año o el año pasado?", "¿Gasté menos este año que el año pasado?"]) {
       const r = loose(fixtureAnos(), "es", q);
       assert.equal(family(r), "historia", q);
-      assert.match(verdict(r), /\$1,140\.00/, q);
-      assert.match(verdict(r), /\$500\.00/, q);
+      assert.match(verdict(r), /\$1,140(?!\d|\.\d|,\d{3})/, q);
+      assert.match(verdict(r), /\$500(?!\d|\.\d|,\d{3})/, q);
       assert.doesNotMatch(verdict(r), /no está claro/i, q);
     }
   });
   it("la comparativa de remesas sirve el lado por periodOf: «comparado con este año» → 2025, $500", () => {
     const r = loose(fixtureAnosRemit(), "es", "¿Cuánto mandé el año pasado comparado con este año?");
-    assert.match(verdict(r), /\$500\.00/);
+    assert.match(verdict(r), /\$500(?!\d|\.\d|,\d{3})/);
     assert.doesNotMatch(verdict(r), /no está claro qué quieres comparar/i);
   });
 });
@@ -309,13 +309,13 @@ describe("ola35 · F6 — el marco de la comparación se estrecha (Q35-6)", () =
   it("«¿Y el año pasado?» sirve SOLO 2025 ($500); «¿Y este año?» sirve SOLO 2026 ($1,140)", () => {
     const c = new Convo(fixtureAnos());
     const t1 = c.ask("¿Gasté más este año que el año pasado?");
-    assert.match(verdict(t1), /\$1,140\.00/);
+    assert.match(verdict(t1), /\$1,140(?!\d|\.\d|,\d{3})/);
     const t2 = c.ask("¿Y el año pasado?");
-    assert.match(verdict(t2), /\$500\.00/);
-    assert.doesNotMatch(verdict(t2), /\$1,140\.00/);
+    assert.match(verdict(t2), /\$500(?!\d|\.\d|,\d{3})/);
+    assert.doesNotMatch(verdict(t2), /\$1,140(?!\d|\.\d|,\d{3})/);
     const t3 = c.ask("¿Y este año?");
-    assert.match(verdict(t3), /\$1,140\.00/);
-    assert.doesNotMatch(verdict(t3), /\$500\.00/);
+    assert.match(verdict(t3), /\$1,140(?!\d|\.\d|,\d{3})/);
+    assert.doesNotMatch(verdict(t3), /\$500(?!\d|\.\d|,\d{3})/);
   });
 });
 
@@ -324,7 +324,7 @@ describe("ola35 · F7 — el porqué cita la exclusión viva (Q35-7)", () => {
     const c = new Convo(fixtureH());
     c.ask("¿Cuánto gasté sin la casa?");
     const t2 = c.ask("¿Y el mes pasado sin el carro?");
-    assert.match(verdict(t2), /\$130\.00/);
+    assert.match(verdict(t2), /\$130(?!\d|\.\d|,\d{3})/);
     const t3 = c.ask("¿Por qué?");
     assert.match(verdict(t3), /sin carro/);
     assert.doesNotMatch(verdict(t3), /sin la casa/);
@@ -334,7 +334,7 @@ describe("ola35 · F7 — el porqué cita la exclusión viva (Q35-7)", () => {
 describe("ola35 · F8 — «ago» no es una persona (Q35-8)", () => {
   it("«How much did I send a month ago?» sirve septiembre ($280) sin acusar a «ago»", () => {
     const r = loose(fixtureMeses(), "en", "How much did I send a month ago?");
-    assert.match(verdict(r), /\$280\.00/);
+    assert.match(verdict(r), /\$280(?!\d|\.\d|,\d{3})/);
     assert.doesNotMatch(verdict(r), /"ago"|«ago»/);
   });
 });
@@ -343,9 +343,9 @@ describe("ola35 · F9 — el marco «total» no ecoa un período (Q35-9)", () =>
   it("«¿Y el mes pasado?» sobre el saldo no re-sirve $2,800 con eco de período", () => {
     const c = new Convo(fixtureTotal());
     const t1 = c.ask("¿Cuánto dinero tengo en total?");
-    assert.match(verdict(t1), /\$2,800\.00/);
+    assert.match(verdict(t1), /\$2,800(?!\d|\.\d|,\d{3})/);
     const t2 = c.ask("¿Y el mes pasado?");
-    assert.doesNotMatch(verdict(t2), /\$2,800\.00/);
+    assert.doesNotMatch(verdict(t2), /\$2,800(?!\d|\.\d|,\d{3})/);
     assert.doesNotMatch(note(t2), /cambié solo el período/);
   });
 });
@@ -365,7 +365,7 @@ describe("ola35 · F11 — la exclusión cuyo ciudadano murió calla (G35-2)", (
     c.ask("¿Cuánto gasté sin la casa?");
     for (const mk of Object.keys(c.ledger.months)) for (const l of c.ledger.months[mk].lines) if (l.concept === "Casa") l.concept = "Hogar";
     const t2 = c.ask("¿Y el mes pasado?");
-    assert.match(verdict(t2), /\$190\.00/);
+    assert.match(verdict(t2), /\$190(?!\d|\.\d|,\d{3})/);
     assert.doesNotMatch(verdict(t2), /Sin contar/);
     assert.equal((t2.kind === "answer" ? t2.pieces.some((p) => p.label.includes("Fuera de la cuenta")) : true), false);
     assert.equal((c.frame as Extract<AskFrame, { kind: "period1" }> | null)?.exclusion ?? null, null);
@@ -384,31 +384,31 @@ describe("ola35 · F11 — la exclusión cuyo ciudadano murió calla (G35-2)", (
 describe("ola35 · F12 — la exclusión inglesa fresca se oye (Q35-1-Cara)", () => {
   it("«without the home» (el nombre inglés del libro) sirve el neto ($60) nombrando la resta", () => {
     const r = loose(fixtureEN(), "en", "How much did I spend this month without the home?");
-    assert.match(verdict(r), /\$60\.00/);
-    assert.match(verdict(r), /Not counting "Home" \(\$200\.00\)/);
-    assert.doesNotMatch(verdict(r), /\$260\.00/);
+    assert.match(verdict(r), /\$60(?!\d|\.\d|,\d{3})/);
+    assert.match(verdict(r), /Not counting "Home" \(\$200(?!\d|\.\d|,\d{3})\)/);
+    assert.doesNotMatch(verdict(r), /\$260(?!\d|\.\d|,\d{3})/);
   });
   it("«without the house» no se traga en silencio: o sirve el neto o muere nombrando lo no oído — jamás el total entero disfrazado", () => {
     const r = loose(fixtureEN(), "en", "How much did I spend this month without the house?");
-    const servedNet = /\$60\.00/.test(verdict(r));
+    const servedNet = /\$60(?!\d|\.\d|,\d{3})/.test(verdict(r));
     const diedNamed = /without "house"/.test(verdict(r));
     assert.ok(servedNet || diedNamed, verdict(r));
-    assert.doesNotMatch(verdict(r), /spent \$260\.00|gastaste \$260/);
-    if (!servedNet) assert.doesNotMatch(verdict(r), /\$260\.00/);
+    assert.doesNotMatch(verdict(r), /spent \$260(?!\d|\.\d|,\d{3})|gastaste \$260/);
+    if (!servedNet) assert.doesNotMatch(verdict(r), /\$260(?!\d|\.\d|,\d{3})/);
   });
   it("«without the car» irresoluble muere nombrada en inglés", () => {
     const r = loose(fixtureEN(), "en", "How much did I spend this month without the car?");
     assert.match(verdict(r), /total without "car"/);
-    assert.doesNotMatch(verdict(r), /\$260\.00/);
+    assert.doesNotMatch(verdict(r), /\$260(?!\d|\.\d|,\d{3})/);
   });
 });
 
 describe("ola35 · F13 — el desempate del ciudadano consulta el período (C35-1)", () => {
   it("«sin la casa» se ata a la categoría que excluye en octubre: neto $60, resta $200 nombrada", () => {
     const r = loose(fixtureSombra(), "es", "¿Cuánto gasté sin la casa?");
-    assert.match(verdict(r), /\$60\.00/);
-    assert.match(verdict(r), /Sin contar «Casa» \(\$200\.00\)/);
-    assert.doesNotMatch(verdict(r), /\$0\.00\)/);
-    assert.doesNotMatch(verdict(r), /\$260\.00/);
+    assert.match(verdict(r), /\$60(?!\d|\.\d|,\d{3})/);
+    assert.match(verdict(r), /Sin contar «Casa» \(\$200(?!\d|\.\d|,\d{3})\)/);
+    assert.doesNotMatch(verdict(r), /\$0(?!\d|\.\d|,\d{3})\)/);
+    assert.doesNotMatch(verdict(r), /\$260(?!\d|\.\d|,\d{3})/);
   });
 });

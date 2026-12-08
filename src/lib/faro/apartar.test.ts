@@ -2,9 +2,9 @@
  * FARO — OBS-A7-1: APARTAR NO ES SALIR (adjudicación de Oscar, 2026-11-18).
  *
  * La observación nació en la ola 7 del frente Asesor (espécimen T1d: un
- * mes de SOLO apartado leía «Ya salió C$5,000.00 este mes») y la ola 10
+ * mes de SOLO apartado leía «Ya salió C$5,000 este mes») y la ola 10
  * asentó su segundo espécimen (U2: gasto cero + apartado C$6,000 → la
- * nota simple de Esencial leía «C$200.00 al día»). Absuelta dos veces
+ * nota simple de Esencial leía «C$200 al día»). Absuelta dos veces
  * bajo la partición de verbos de BR5-2, Oscar la adjudicó el 2026-11-18:
  * en ninguna frase descriptiva lo apartado cuenta como «salió» ni como
  * gasto por día, porque ese dinero sigue siendo de la persona; la suma
@@ -58,33 +58,33 @@ describe("apartar · espécimen 1 (T1d): un mes de SOLO apartado no «salió»",
   it("presente: la nota nombra el apartado, no una salida", () => {
     const b = book("esencial", { [KEY]: [apartado(KEY, 500_000)] });
     assert.equal(coachAt(b, KEY).paceNote,
-      "Apartaste C$5,000.00 este mes; anota el ingreso para ver tu ritmo.");
+      "Apartaste C$5,000 este mes; anota el ingreso para ver tu ritmo.");
   });
   it("pasado: la misma verdad en pasado", () => {
     const b = book("esencial", { "2026-10": [apartado("2026-10", 500_000)] });
     assert.equal(coachAt(b, "2026-10").paceNote,
-      "Apartaste C$5,000.00 en este mes, pero no hay ingreso anotado: no hay ritmo que ver.");
+      "Apartaste C$5,000 en este mes, pero no hay ingreso anotado: no hay ritmo que ver.");
   });
   it("EN: «set aside», jamás «has gone out»", () => {
     const b = book("esencial", { [KEY]: [apartado(KEY, 500_000)] }, "en");
     const note = coachAt(b, KEY, "en").paceNote;
-    assert.equal(note, "You set aside C$5,000.00 this month; record the income to see your pace.");
+    assert.equal(note, "You set aside C$5,000 this month; record the income to see your pace.");
     assert.ok(!note.includes("gone out"));
   });
   it("mixto sin ingreso: la salida se parte — salió el gasto, se apartó el apartado", () => {
     const b = book("esencial", { [KEY]: [gasto(KEY, 1_000_000), apartado(KEY, 500_000)] });
     assert.equal(coachAt(b, KEY).paceNote,
-      "Ya salió C$10,000.00 y apartaste C$5,000.00 este mes; anota el ingreso para ver tu ritmo.");
+      "Ya salió C$10,000 y apartaste C$5,000 este mes; anota el ingreso para ver tu ritmo.");
   });
   it("gasto puro sin ingreso: la frase histórica queda byte a byte", () => {
     const b = book("esencial", { [KEY]: [gasto(KEY, 1_500_000)] });
     assert.equal(coachAt(b, KEY).paceNote,
-      "Ya salió C$15,000.00 este mes; anota el ingreso para ver tu ritmo.");
+      "Ya salió C$15,000 este mes; anota el ingreso para ver tu ritmo.");
   });
   it("futuro con solo apartado: el verbo de registro sobre el total no se toca", () => {
     const b = book("esencial", { "2026-12": [apartado("2026-12", 1_500_000)] });
     assert.equal(coachAt(b, "2026-12").paceNote,
-      "Ya anotaste C$15,000.00 para este mes; anota el ingreso para ver su ritmo.");
+      "Ya anotaste C$15,000 para este mes; anota el ingreso para ver su ritmo.");
   });
 });
 
@@ -93,7 +93,7 @@ describe("apartar · espécimen 2 (U2): gasto cero no imprime cifra de gasto por
     const b = book("esencial", { [KEY]: [income(KEY), apartado(KEY, 600_000)] });
     const c = coachAt(b, KEY);
     assert.equal(c.paceNote,
-      "No gastaste: apartaste C$6,000.00. Contando lo que apartas, lo que entra te alcanza para 150 días: el mes completo y 120 más.");
+      "No gastaste: apartaste C$6,000. Contando lo que apartas, lo que entra te alcanza para 150 días: el mes completo y 120 más.");
     assert.ok(!c.paceNote.includes("al día"), "ninguna cifra de gasto por día con gasto cero");
     assert.equal(c.perDay, 20000, "la maquinaria del motor NO se toca: perDay sigue sumando (disponibilidad)");
   });
@@ -101,13 +101,13 @@ describe("apartar · espécimen 2 (U2): gasto cero no imprime cifra de gasto por
     const b = book("esencial", { [KEY]: [income(KEY), gasto(KEY, 900_000), apartado(KEY, 600_000)] });
     const c = coachAt(b, KEY);
     assert.equal(c.paceNote,
-      "Gastas en promedio C$300.00 al día. Contando lo que apartas, lo que entra te alcanza para 60 días: el mes completo y 30 más.");
+      "Gastas en promedio C$300 al día. Contando lo que apartas, lo que entra te alcanza para 60 días: el mes completo y 30 más.");
     assert.equal(c.perDay, 50000, "perDay (motor) intacto: (9,000 + 6,000) / 30");
   });
   it("gasto puro con cobertura: la frase histórica queda byte a byte", () => {
     const b = book("esencial", { [KEY]: [income(KEY), gasto(KEY, 900_000)] });
     assert.equal(coachAt(b, KEY).paceNote,
-      "Gastas en promedio C$300.00 al día. A ese ritmo, lo que entra te alcanza para 100 días: el mes completo y 70 más.");
+      "Gastas en promedio C$300 al día. A ese ritmo, lo que entra te alcanza para 100 días: el mes completo y 70 más.");
   });
 });
 
@@ -115,13 +115,13 @@ describe("apartar · la rama de sobregasto de Ritmo parte la salida", () => {
   it("apartado solo por encima del ingreso: ni «gastas», ni «salió», ni cifra por día", () => {
     const b = book("ritmo", { [KEY]: [income(KEY, 500_000), apartado(KEY, 600_000)] });
     const note = coachAt(b, KEY).paceNote;
-    assert.equal(note, "Apartaste C$6,000.00 en 16 días y faltan C$1,000.00 para cerrar el mes.");
+    assert.equal(note, "Apartaste C$6,000 en 16 días y faltan C$1,000 para cerrar el mes.");
     assert.ok(!note.includes("Ya salió") && !note.includes("al día"));
   });
   it("gasto puro en sobregasto: la frase histórica queda byte a byte", () => {
     const b = book("ritmo", { [KEY]: [income(KEY, 500_000), gasto(KEY, 600_000)] });
     assert.equal(coachAt(b, KEY).paceNote,
-      "Gastas en promedio C$375.00 al día. Ya salió C$6,000.00 y faltan C$1,000.00 para cerrar el mes.");
+      "Gastas en promedio C$375 al día. Ya salió C$6,000 y faltan C$1,000 para cerrar el mes.");
   });
 });
 

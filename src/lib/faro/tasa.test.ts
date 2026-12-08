@@ -99,7 +99,7 @@ describe("hueco 4 de cobertura · la tasa oída por sus voces de razón", () => 
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.ok(r.verdict.includes("20%"), r.verdict);
-    assert.ok(r.verdict.includes("$200.00") && r.verdict.includes("$1,000.00"), r.verdict);
+    assert.ok(r.verdict.includes("$200") && r.verdict.includes("$1,000"), r.verdict);
   });
 
   it("C1: el stock desnudo sigue en ahorros", () => {

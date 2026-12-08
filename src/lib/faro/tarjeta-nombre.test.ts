@@ -25,21 +25,21 @@ const verdict = (r: BankResult): string => (r.kind === "answer" ? r.verdict : ""
 
 describe("tarjeta por nombre · su saldo, no el total", () => {
   test("la Visa por su nombre, en sus tres formas", () => {
-    assert.match(verdict(ask("¿Cuánto debo en la Visa?", "es")), /En «Visa» debes \$645\.00/);
-    assert.match(verdict(ask("¿Cuál es el saldo de la Visa?", "es")), /En «Visa» debes \$645\.00/);
-    assert.match(verdict(ask("¿Cuál es el saldo de mi tarjeta Visa?", "es")), /En «Visa» debes \$645\.00/);
+    assert.match(verdict(ask("¿Cuánto debo en la Visa?", "es")), /En «Visa» debes \$645(?!\d|\.\d|,\d{3})/);
+    assert.match(verdict(ask("¿Cuál es el saldo de la Visa?", "es")), /En «Visa» debes \$645(?!\d|\.\d|,\d{3})/);
+    assert.match(verdict(ask("¿Cuál es el saldo de mi tarjeta Visa?", "es")), /En «Visa» debes \$645(?!\d|\.\d|,\d{3})/);
   });
   test("Mastercard ya no se declara ausente", () => {
-    assert.match(verdict(ask("¿Cuánto le debo a Mastercard?", "es")), /En «Mastercard» debes \$237\.00/);
-    assert.match(verdict(ask("¿Cuánto debo en la Mastercard?", "es")), /En «Mastercard» debes \$237\.00/);
+    assert.match(verdict(ask("¿Cuánto le debo a Mastercard?", "es")), /En «Mastercard» debes \$237(?!\d|\.\d|,\d{3})/);
+    assert.match(verdict(ask("¿Cuánto debo en la Mastercard?", "es")), /En «Mastercard» debes \$237(?!\d|\.\d|,\d{3})/);
   });
   test("en inglés, las dos formas", () => {
-    assert.match(verdict(ask("How much do I owe on the Visa?", "en")), /On "Visa" you owe \$645\.00/);
-    assert.match(verdict(ask("What is the balance on my Mastercard?", "en")), /On "Mastercard" you owe \$237\.00/);
+    assert.match(verdict(ask("How much do I owe on the Visa?", "en")), /On "Visa" you owe \$645(?!\d|\.\d|,\d{3})/);
+    assert.match(verdict(ask("What is the balance on my Mastercard?", "en")), /On "Mastercard" you owe \$237(?!\d|\.\d|,\d{3})/);
   });
   test("sin nombre, el total y el conteo no se mueven", () => {
-    assert.match(verdict(ask("¿Cuánto debo?", "es")), /En total debes \$7,197\.00/);
-    assert.match(verdict(ask("¿Cuánto debo en total en tarjetas?", "es")), /En total debes \$7,197\.00/);
+    assert.match(verdict(ask("¿Cuánto debo?", "es")), /En total debes \$7,197(?!\d|\.\d|,\d{3})/);
+    assert.match(verdict(ask("¿Cuánto debo en total en tarjetas?", "es")), /En total debes \$7,197(?!\d|\.\d|,\d{3})/);
     const n = ask("¿Cuántas tarjetas de crédito tengo?", "es");
     assert.equal(n.kind, "answer");
     assert.match(verdict(n), /Tienes 2 tarjetas anotadas/);

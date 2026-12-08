@@ -19,7 +19,7 @@ import type { Draft, LineKind } from "@/lib/faro/types";
 
 const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
 const sym = (c: string) => (c === "USD" ? "$" : "C$");
-const fmtAmt = (minor: number, c: string) => `${sym(c)}${(minor / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const fmtAmt = (minor: number, c: string) => `${sym(c)}${(minor / 100).toLocaleString("en-US", { minimumFractionDigits: Math.round(minor) % 100 === 0 ? 0 : 2, maximumFractionDigits: 2 })}`;
 
 type FixKey = "sign" | "currency" | "book";
 interface Fix { key: FixKey; label: string }

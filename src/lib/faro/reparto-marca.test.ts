@@ -57,7 +57,7 @@ describe("reparto-marca · la puerta responde con partes cuando la marca existe"
     const r = ask(fixture(), "¿Cuánto puso cada uno en la cena?");
     if (r.kind !== "answer") assert.fail("debió responder");
     assert.equal(r.family, "reparto");
-    assert.ok(r.verdict.includes("tu parte es $30.00"), r.verdict);
+    assert.ok(r.verdict.includes("tu parte es $30"), r.verdict);
     assert.ok(r.verdict.includes("entre 3 personas"), r.verdict);
     assert.deepEqual(r.pieces, [
       { label: "Lo que salió de tu mano", minor: 9000 },
@@ -71,7 +71,7 @@ describe("reparto-marca · la puerta responde con partes cuando la marca existe"
     const r = ask(fixture(), "¿Cuánto puso cada uno en el súper?");
     if (r.kind !== "answer") assert.fail("debió responder");
     assert.equal(r.family, "reparto");
-    assert.ok(r.verdict.includes("tu parte es $60.00"), r.verdict);
+    assert.ok(r.verdict.includes("tu parte es $60"), r.verdict);
     assert.deepEqual(r.pieces, [
       { label: "Lo que salió de tu mano", minor: 12000 },
       { label: "Tu parte", minor: 6000 },
@@ -84,7 +84,7 @@ describe("reparto-marca · la puerta responde con partes cuando la marca existe"
     if (r.kind !== "answer") assert.fail("debió responder");
     assert.equal(r.family, "reparto");
     // Cena 9000/3 = 3000 + Súper 12000/2 = 6000 → tu parte 9000 de 21000.
-    assert.ok(r.verdict.includes("tu parte es $90.00"), r.verdict);
+    assert.ok(r.verdict.includes("tu parte es $90"), r.verdict);
     const mine = r.pieces.find((p) => p.label === "Tu parte");
     assert.equal(mine?.minor, 9000);
     const alvin = r.pieces.find((p) => p.label === "Alvin");
@@ -100,17 +100,17 @@ describe("reparto-marca · la puerta responde con partes cuando la marca existe"
     const r = ask(fixture(), "How much did each of us put in for dinner?", "en");
     if (r.kind !== "answer") assert.fail("debió responder");
     assert.equal(r.family, "reparto");
-    assert.ok(r.verdict.includes("your share is $90.00"), r.verdict);
+    assert.ok(r.verdict.includes("your share is $90"), r.verdict);
     const en = ask(fixture(), "How much did each of us put in for the cena?", "en");
     if (en.kind !== "answer") assert.fail("debió responder");
-    assert.ok(en.verdict.includes("your share is $30.00"), en.verdict);
+    assert.ok(en.verdict.includes("your share is $30"), en.verdict);
   });
 
   it("lo no marcado sigue en falta honesta, con la puerta verdadera en la nota", () => {
     const r = ask(fixture(), "¿Cuánto puso cada uno en el taxi?");
     if (r.kind !== "answer") assert.fail("debió responder");
     assert.equal(r.family, "falta");
-    assert.ok(r.verdict.includes("$20.00"), r.verdict);
+    assert.ok(r.verdict.includes("$20"), r.verdict);
     assert.ok((r.note ?? "").includes("La marca vive en la línea misma"), r.note ?? "");
     assert.ok((r.note ?? "").includes("editor"), r.note ?? "");
   });
@@ -119,7 +119,7 @@ describe("reparto-marca · la puerta responde con partes cuando la marca existe"
     const r = ask(fixture(), "¿Cuánto gasté en la cena?");
     if (r.kind !== "answer") assert.fail("debió responder");
     assert.equal(r.family, "historia");
-    assert.ok(r.verdict.includes("$90.00"), r.verdict);
+    assert.ok(r.verdict.includes("$90"), r.verdict);
   });
 
   it("la casa: el cómo de la marca es la respuesta, no la negativa", () => {

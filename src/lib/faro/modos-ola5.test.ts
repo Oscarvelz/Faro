@@ -73,7 +73,7 @@ describe("ola5 · BR5-1: el mes futuro cuenta 0 días vividos", () => {
     const n = coachOf(mk(), FUT, "es").paceNote;
     assert.ok(!n.includes("31 días"), `ningún día corrido se afirma: ${n}`);
     assert.ok(!n.includes("en promedio"), `sin promedio en un mes sin días: ${n}`);
-    assert.ok(n.includes("Ya anotaste C$15,000.00") && n.includes("te queda C$15,000.00"), `la verdad del mes futuro: ${n}`);
+    assert.ok(n.includes("Ya anotaste C$15,000") && n.includes("te queda C$15,000"), `la verdad del mes futuro: ${n}`);
   });
 
   it("la nota EN dice lo mismo: recorded, no promedio, ningún día vivido", () => {
@@ -86,7 +86,7 @@ describe("ola5 · BR5-1: el mes futuro cuenta 0 días vividos", () => {
     const PAST = "2026-10";
     const b = book("ritmo", PAST, [income(PAST), gasto(PAST, 1_550_000)]);
     const c = coachOf(b, PAST, "es");
-    assert.equal(c.perDayLived, 50000, "octubre entero: C$15,500.00 entre 31 días vividos");
+    assert.equal(c.perDayLived, 50000, "octubre entero: C$15,500 entre 31 días vividos");
     assert.ok(c.paceNote.includes("en 31 días"), `el pasado equiparado aguantó: ${c.paceNote}`);
   });
 
@@ -107,21 +107,21 @@ describe("ola5 · BR5-2: el promedio «de gasto» de Ritmo no suma lo apartado",
     assert.equal(coachOf(sereno(), KEY, "es").saved, 500_000);
   });
 
-  it("perDayLived divide el GASTO entre los días vividos: C$625.00, no C$937.50", () => {
+  it("perDayLived divide el GASTO entre los días vividos: C$625, no C$937.50", () => {
     const c = coachOf(sereno(), KEY, "es");
     assert.equal(c.perDayLived, 62500, "C$10,000 de gasto en 16 días; los C$5,000 apartados siguen siendo de la persona");
-    assert.ok(c.paceNote.includes("Gastas en promedio C$625.00 al día"), c.paceNote);
-    assert.ok(c.paceNote.includes("Llevas C$10,000.00 en 16 días"), `lo llevado es el gasto: ${c.paceNote}`);
-    assert.ok(!c.paceNote.includes("Llevas C$15,000.00"), "la suma mezclada ya no se titula con el verbo de gasto");
+    assert.ok(c.paceNote.includes("Gastas en promedio C$625 al día"), c.paceNote);
+    assert.ok(c.paceNote.includes("Llevas C$10,000 en 16 días"), `lo llevado es el gasto: ${c.paceNote}`);
+    assert.ok(!c.paceNote.includes("Llevas C$15,000"), "la suma mezclada ya no se titula con el verbo de gasto");
   });
 
-  it("la nota EN cuenta el mismo gasto: «You have spent C$10,000.00 over 16 days»", () => {
+  it("la nota EN cuenta el mismo gasto: «You have spent C$10,000 over 16 days»", () => {
     const n = coachOf(sereno(), KEY, "en").paceNote;
-    assert.ok(n.includes("You spend about C$625.00 a day"), n);
-    assert.ok(n.includes("You have spent C$10,000.00 over 16 days"), n);
+    assert.ok(n.includes("You spend about C$625 a day"), n);
+    assert.ok(n.includes("You have spent C$10,000 over 16 days"), n);
   });
 
-  it("la rama de sobregasto: apartado C$25,000 — el promedio sigue siendo el del gasto (C$625.00)", () => {
+  it("la rama de sobregasto: apartado C$25,000 — el promedio sigue siendo el del gasto (C$625)", () => {
     const b = book("ritmo", KEY, [income(KEY), gasto(KEY, 1_000_000), apartado(KEY, 2_500_000)]);
     const c = coachOf(b, KEY, "es");
     assert.equal(c.perDayLived, 62500);
@@ -130,10 +130,10 @@ describe("ola5 · BR5-2: el promedio «de gasto» de Ritmo no suma lo apartado",
     // de BR5-2 («salió nombra la salida total, que es verdad») quedó
     // SUPERADA por la adjudicación de Oscar de OBS-A7-1 — apartar no es
     // salir: la rama de sobregasto parte la salida en su verdad y la
-    // suma C$35,000.00 ya no se titula «salió» en ninguna frase.
-    assert.ok(!c.paceNote.includes("Ya salió C$35,000.00"),
+    // suma C$35,000 ya no se titula «salió» en ninguna frase.
+    assert.ok(!c.paceNote.includes("Ya salió C$35,000"),
       `la suma ya no se titula «salió» (OBS-A7-1): ${c.paceNote}`);
-    assert.ok(c.paceNote.includes("Ya salió C$10,000.00 y apartaste C$25,000.00"),
+    assert.ok(c.paceNote.includes("Ya salió C$10,000 y apartaste C$25,000"),
       `la salida partida en su verdad: ${c.paceNote}`);
   });
 

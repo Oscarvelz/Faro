@@ -138,62 +138,62 @@ describe("ola31 · F1 — el vocabulario de período es uno", () => {
   it("«esta quincena» llega a remesas-periodo, jamás acusa a «quincena» de persona", () => {
     const r = new Convo(libro()).ask("¿Cuánto mandé esta quincena?");
     assert.equal(family(r), "remesas-periodo");
-    assert.match(verdict(r), /\$320\.00/);
+    assert.match(verdict(r), /\$320(?!\d|\.\d|,\d{3})/);
     assert.doesNotMatch(verdict(r), /No sé quién es/);
   });
   it("«en agosto» sirve el mes nombrado, no acusa a «agosto»", () => {
     const r = new Convo(libro()).ask("¿Cuánto mandé en agosto?");
     assert.equal(family(r), "remesas-periodo");
-    assert.match(verdict(r), /\$100\.00/);
+    assert.match(verdict(r), /\$100(?!\d|\.\d|,\d{3})/);
     assert.doesNotMatch(verdict(r), /No sé quién es/);
   });
   it("EN: \"this pay period\" y \"in August\" sirven el período, no acusan a nadie", () => {
     const c = new Convo(libro());
     const a = c.ask("How much did I send this pay period?", "completo", "en");
     assert.equal(family(a), "remesas-periodo");
-    assert.match(verdict(a), /\$320\.00/);
+    assert.match(verdict(a), /\$320(?!\d|\.\d|,\d{3})/);
     const b = c.ask("How much did I send in August?", "completo", "en");
     assert.equal(family(b), "remesas-periodo");
-    assert.match(verdict(b), /\$100\.00/);
+    assert.match(verdict(b), /\$100(?!\d|\.\d|,\d{3})/);
     assert.doesNotMatch(verdict(b), /don't know who/);
   });
   it("la persona nombrada manda sobre el período: sin Al en el libro, el 7c no sirve la suma global", () => {
     const r = new Convo(libro(false)).ask("¿Cuánto le mandé a Al en el mes pasado?");
     assert.match(verdict(r), /No sé a quién te refieres/);
-    assert.doesNotMatch(verdict(r), /\$180\.00/);
+    assert.doesNotMatch(verdict(r), /\$180(?!\d|\.\d|,\d{3})/);
     assert.notEqual(family(r), "remesas-periodo");
   });
   it("control: «esta semana» y «al mes pasado» sin persona siguen sirviendo el período", () => {
     const c = new Convo(libro());
-    assert.match(verdict(c.ask("¿Cuánto mandé esta semana?")), /\$320\.00/);
-    assert.match(verdict(c.ask("¿Cuánto mandé al mes pasado?")), /\$180\.00/);
+    assert.match(verdict(c.ask("¿Cuánto mandé esta semana?")), /\$320(?!\d|\.\d|,\d{3})/);
+    assert.match(verdict(c.ask("¿Cuánto mandé al mes pasado?")), /\$180(?!\d|\.\d|,\d{3})/);
   });
 });
 
 describe("ola31 · F2 — «Al» con continuación", () => {
   it("«a Al en octubre» sirve lo de Al en octubre; «octubre» jamás es acusado", () => {
     const r = new Convo(libro()).ask("¿Cuánto le mandé a Al en octubre?");
-    assert.match(verdict(r), /A Al le has mandado \$90\.00 en octubre/);
+    assert.match(verdict(r), /A Al le has mandado \$90(?!\d|\.\d|,\d{3}) en octubre/);
     assert.doesNotMatch(verdict(r), /No sé quién es/);
   });
   it("«a Al ayer» sirve el total de Al, no el silencio", () => {
     const r = new Convo(libro()).ask("¿Cuánto le mandé a Al ayer?");
-    assert.match(verdict(r), /A Al le has mandado \$90\.00 en total/);
+    assert.match(verdict(r), /A Al le has mandado \$90(?!\d|\.\d|,\d{3}) en total/);
   });
   it("«a Al en el mes pasado» y «a Al esta semana» acotan la ausencia a Al; la global no se sirve", () => {
     const c = new Convo(libro());
     const a = c.ask("¿Cuánto le mandé a Al en el mes pasado?");
     assert.match(verdict(a), /No hay envíos a Al anotados en el mes pasado/);
-    assert.doesNotMatch(verdict(a), /\$180\.00/);
+    assert.doesNotMatch(verdict(a), /\$180(?!\d|\.\d|,\d{3})/);
     const b = c.ask("¿Cuánto le mandé a Al esta semana?");
     assert.match(verdict(b), /No hay envíos a Al anotados en esta semana/);
-    assert.doesNotMatch(verdict(b), /\$320\.00/);
+    assert.doesNotMatch(verdict(b), /\$320(?!\d|\.\d|,\d{3})/);
   });
   it("la recencia «a Al ayer» entrega la última remesa DE AL, con su nombre", () => {
     const r = new Convo(libro()).ask("¿Cuándo fue la última remesa a Al ayer?");
     assert.equal(family(r), "recencia");
     assert.match(verdict(r), /última remesa a Al/);
-    assert.match(verdict(r), /\$90\.00/);
+    assert.match(verdict(r), /\$90(?!\d|\.\d|,\d{3})/);
     // ENMIENDA (integración de la Ola 26·U6 del banco): la recencia
     // dice las fechas EN PALABRAS (fmtFecha) — «el 6 de octubre de
     // 2026», no la ISO. El hecho fijado es el mismo.
@@ -202,7 +202,7 @@ describe("ola31 · F2 — «Al» con continuación", () => {
   it("controles: «al banco» sigue acusado con su nombre y «al pastor Rosa» sirve a Rosa limpia", () => {
     const c = new Convo(libro());
     assert.match(verdict(c.ask("¿Cuánto le mandé al banco?")), /No sé quién es «banco»/);
-    assert.match(verdict(c.ask("¿Cuánto le mandé al pastor Rosa?")), /A Rosa le has mandado \$100\.00 en total/);
+    assert.match(verdict(c.ask("¿Cuánto le mandé al pastor Rosa?")), /A Rosa le has mandado \$100(?!\d|\.\d|,\d{3}) en total/);
   });
 });
 
@@ -214,7 +214,7 @@ describe("ola31 · F3 — el «¿por qué?» re-juzga el piso", () => {
     assert.equal(family(r), "porque");
     assert.match(verdict(r), /vive en Completo/);
     assert.doesNotMatch(verdict(r), /contando estas piezas/);
-    assert.doesNotMatch(verdict(r), /\$200\.00/);
+    assert.doesNotMatch(verdict(r), /\$200(?!\d|\.\d|,\d{3})/);
   });
   it("el marco se conserva tras el veredicto de piso: al volver a Completo, el despliegue revive", () => {
     const c = new Convo(libro());
@@ -222,7 +222,7 @@ describe("ola31 · F3 — el «¿por qué?» re-juzga el piso", () => {
     c.ask("¿Por qué?", "esencial");
     const r = c.ask("¿Por qué?", "completo");
     assert.match(verdict(r), /contando estas piezas/);
-    assert.match(verdict(r), /Primo \$200\.00/);
+    assert.match(verdict(r), /Primo \$200(?!\d|\.\d|,\d{3})/);
   });
   it("control: en Completo el porqué del patrón se despliega como siempre", () => {
     const c = new Convo(libro());
@@ -235,7 +235,7 @@ describe("ola31 · F3 — el «¿por qué?» re-juzga el piso", () => {
     c.ask("¿Cuánto le mandé a Mamá?", "completo");
     const r = c.ask("¿Por qué?", "esencial");
     assert.match(verdict(r), /contando estas piezas/);
-    assert.match(verdict(r), /Mamá \$150\.00/);
+    assert.match(verdict(r), /Mamá \$150(?!\d|\.\d|,\d{3})/);
     assert.doesNotMatch(verdict(r), /vive en Completo/);
   });
   it("la proyección servida en Completo: su porqué, tras bajar, nombra el piso sin la cifra del ritmo", () => {
@@ -245,7 +245,7 @@ describe("ola31 · F3 — el «¿por qué?» re-juzga el piso", () => {
     const r = c.ask("¿Por qué?", "esencial");
     assert.equal(family(r), "porque");
     assert.match(verdict(r), /vive en Completo/);
-    assert.doesNotMatch(verdict(r), /\$710\.00/);
+    assert.doesNotMatch(verdict(r), /\$710(?!\d|\.\d|,\d{3})/);
   });
 });
 
@@ -258,7 +258,7 @@ describe("ola31 · F5 — la proyección servida deja su marco", () => {
     assert.notEqual(c.frame, null);
     const p2 = c.ask("¿Y el mes que viene?", "completo");
     assert.equal(family(p2), "futuro");
-    assert.match(verdict(p2), /gastarías \$710\.00/);
+    assert.match(verdict(p2), /gastarías \$710(?!\d|\.\d|,\d{3})/);
   });
 });
 
@@ -273,7 +273,7 @@ describe("ola31 · F4 — el marco casa por palabra entera", () => {
     c.ask("¿Cuánto mandé esta semana?", "completo");
     const r = c.ask("¿Y Ana?", "completo");
     assert.doesNotMatch(note(r), /cambié solo la persona/);
-    assert.doesNotMatch(verdict(r), /Esta semana mandaste \$320\.00/);
+    assert.doesNotMatch(verdict(r), /Esta semana mandaste \$320(?!\d|\.\d|,\d{3})/);
   });
   it("«¿Y Rosa?» no fabrica «semrosa» ni acusa a la palabra que la reescritura inventó", () => {
     const c = new Convo(libro());
@@ -287,7 +287,7 @@ describe("ola31 · F4 — el marco casa por palabra entera", () => {
     c.ask("¿Cuánto le mandé a Rosa esta semana?", "completo");
     assert.equal(c.convo?.personName ?? null, "rosa");
     const r = c.ask("¿Y Ana?", "completo");
-    assert.match(verdict(r), /A Ana le has mandado \$150\.00 en esta semana/);
+    assert.match(verdict(r), /A Ana le has mandado \$150(?!\d|\.\d|,\d{3}) en esta semana/);
     assert.match(note(r), /cambié solo la persona, a «ana»/);
   });
 });

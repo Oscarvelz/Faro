@@ -47,18 +47,18 @@ describe("escudriñio · frente B: el crédito disponible es límite menos usado
   it("«¿Cuál es el total de mi crédito disponible?»: NO es la suma del dinero — es el disponible de la tarjeta", () => {
     const r = ask("es", "¿Cuál es el total de mi crédito disponible?");
     assert.equal(r.family, "deudas");
-    assert.match(r.verdict, /\$800\.00/);
-    assert.match(r.verdict, /\$1,000\.00/);
-    assert.match(r.verdict, /\$200\.00/);
+    assert.match(r.verdict, /\$800(?!\d|\.\d|,\d{3})/);
+    assert.match(r.verdict, /\$1,000(?!\d|\.\d|,\d{3})/);
+    assert.match(r.verdict, /\$200(?!\d|\.\d|,\d{3})/);
   });
   it("EN: «What is my total available credit?» — the same figure, not the money total", () => {
     const r = ask("en", "What is my total available credit?");
     assert.equal(r.family, "deudas");
-    assert.match(r.verdict, /\$800\.00/);
+    assert.match(r.verdict, /\$800(?!\d|\.\d|,\d{3})/);
   });
   it("«¿Cuánto me queda de crédito?» / «How much credit do I have left?»: la misma puerta sin la palabra total", () => {
-    assert.match(ask("es", "¿Cuánto me queda de crédito?").verdict, /\$800\.00/);
-    assert.match(ask("en", "How much credit do I have left?").verdict, /\$800\.00/);
+    assert.match(ask("es", "¿Cuánto me queda de crédito?").verdict, /\$800(?!\d|\.\d|,\d{3})/);
+    assert.match(ask("en", "How much credit do I have left?").verdict, /\$800(?!\d|\.\d|,\d{3})/);
   });
   it("control: «¿Cuánto dinero tengo en total?» sigue siendo la suma de las bolsas", () => {
     const r = ask("es", "¿Cuánto dinero tengo en total?");
@@ -70,13 +70,13 @@ describe("escudriñio · frente B: el porcentaje bajo condición es una cuenta, 
   it("«Si ahorro el 10% de mi salario, ¿cuánto sería eso?»: la cuenta — el 10% del ingreso típico", () => {
     const r = ask("es", "Si ahorro el 10% de mi salario, ¿cuánto sería eso?");
     assert.equal(r.family, "hipotetico");
-    assert.match(r.verdict, /\$150\.00/);
-    assert.match(r.verdict, /\$1,500\.00/);
+    assert.match(r.verdict, /\$150(?!\d|\.\d|,\d{3})/);
+    assert.match(r.verdict, /\$1,500(?!\d|\.\d|,\d{3})/);
   });
   it("EN: «If I save 10% of my salary, how much would that be?» — the same math", () => {
     const r = ask("en", "If I save 10% of my salary, how much would that be?");
     assert.equal(r.family, "hipotetico");
-    assert.match(r.verdict, /\$150\.00/);
+    assert.match(r.verdict, /\$150(?!\d|\.\d|,\d{3})/);
   });
   it("control: «¿Cuál es mi tasa de ahorro?» sigue en la tasa — la pregunta que nombra la tasa no se mueve", () => {
     const r = ask("es", "¿Cuál es mi tasa de ahorro?");
@@ -85,6 +85,6 @@ describe("escudriñio · frente B: el porcentaje bajo condición es una cuenta, 
   it("control: el porcentaje suelto sin condición ni dato del libro sigue siendo de la calculadora", () => {
     const r = ask("es", "¿Cuánto es el 10% de 500?");
     assert.equal(r.family, "calculadora");
-    assert.match(r.verdict, /\$50\.00/);
+    assert.match(r.verdict, /\$50(?!\d|\.\d|,\d{3})/);
   });
 });

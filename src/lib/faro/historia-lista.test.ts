@@ -130,7 +130,7 @@ describe("hueco 1 de cobertura · la lista de movimientos y la suma coloquial", 
     if (r.kind !== "answer") return;
     assert.equal(r.family, "historia");
     assert.equal(r.lines, 1);
-    assert.ok(r.verdict.includes("$60.00"), r.verdict);
+    assert.ok(r.verdict.includes("$60"), r.verdict);
   });
 
   it("L4: «movimientos mayores a 100 dólares de este mes» — la lista con umbral", () => {

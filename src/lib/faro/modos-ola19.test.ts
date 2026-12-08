@@ -428,7 +428,12 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // la devuelve componen budgetsCardHidden en los ajustes del libro;
   // ajustes ordinarios, sin negativa posible, como los de la
   // vigilancia.
-  "components/faro/budgets-card.tsx|commit|inline|—": ["aterrizaje", 2],
+  // 1.3.705: la chip de la misma tarjeta gana el tercer aterrizaje en
+  // línea — saveBudget escribe capMinor y capCurrency de la categoría
+  // en un solo commit (el paquete F); la cuenta pasa de 2 a 3. (La
+  // 705 publicó con esta cuenta sin mover; la suite de la 706 lo cazó
+  // y aquí queda asentado.)
+  "components/faro/budgets-card.tsx|commit|inline|—": ["aterrizaje", 3],
   // 1.3.501: la misma tarjeta gana el aterrizaje que escribe de
   // verdad — «Programarlo» delega en settleProgramaDrafts (la
   // costura de la casa, la misma del Asesor) y suprime el

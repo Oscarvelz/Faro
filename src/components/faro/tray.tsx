@@ -35,7 +35,7 @@ const humanDay = (iso: string, lang: string) => {
   return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es", { day: "numeric", month: "short" }).format(new Date(`${iso}T12:00:00`));
 };
 const sym = (c: string) => (c === "USD" ? "$" : "C$");
-const fmtAmt = (minor: number, c: string) => `${sym(c)}${(minor / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const fmtAmt = (minor: number, c: string) => `${sym(c)}${(minor / 100).toLocaleString("en-US", { minimumFractionDigits: Math.round(minor) % 100 === 0 ? 0 : 2, maximumFractionDigits: 2 })}`;
 
 const SOURCE_WORD: Record<DraftSource, [string, string]> = {
   panel: ["Panel", "Panel"],

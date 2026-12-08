@@ -148,19 +148,19 @@ describe("ola4 · el promedio de Ritmo divide entre los días vividos (BR4-1)", 
   const coachOf = (b: LedgerState, day: number) =>
     readCoach(b, KEY, "es", makeNamer(b.structure, "es"), new Date(2026, 10, day, 12));
 
-  it("día 16, C$15,000 fuera: la nota de Ritmo dice C$937.50 al día en 16 días, no C$500.00", () => {
+  it("día 16, C$15,000 fuera: la nota de Ritmo dice C$937.50 al día en 16 días, no C$500", () => {
     const c = coachOf(book("ritmo", 1_500_000), 16);
     assert.equal(c.perDayLived, 93750, "el promedio vivido es lo salido entre los días corridos");
     assert.equal(c.perDay, 50000, "perDay (el motor de Completo) no se toca: sigue siendo el del mes entero");
     assert.ok(c.paceNote.includes("C$937.50") && c.paceNote.includes("en 16 días"),
       `la nota cuadra cifra y días: ${c.paceNote}`);
-    assert.ok(!c.paceNote.includes("C$500.00"), "la cifra del mes entero ya no se presenta como el promedio vivido");
+    assert.ok(!c.paceNote.includes("C$500"), "la cifra del mes entero ya no se presenta como el promedio vivido");
   });
 
-  it("día 2, C$3,000 fuera: el promedio vivido es C$1,500.00", () => {
+  it("día 2, C$3,000 fuera: el promedio vivido es C$1,500", () => {
     const c = coachOf(book("ritmo", 300_000), 2);
     assert.equal(c.perDayLived, 150000);
-    assert.ok(c.paceNote.includes("C$1,500.00") && c.paceNote.includes("en 2 días"), c.paceNote);
+    assert.ok(c.paceNote.includes("C$1,500") && c.paceNote.includes("en 2 días"), c.paceNote);
   });
 
   it("la PaceCard pinta perDayLived fuera de Completo y perDay en Completo", () => {
@@ -176,7 +176,7 @@ describe("ola4 · DueSide cuenta la ventana entera y la Agenda habla de tres ram
   // Réplica de las fórmulas de las superficies (el método de la casa para
   // componentes: pines de fuente abajo + la fórmula corrida sobre los
   // especímenes reales de la ola; el banco CDP verifica la cara viva).
-  const fmt = (n: number) => `C$${(n / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const fmt = (n: number) => `C$${(n / 100).toLocaleString("en-US", { minimumFractionDigits: Math.round(n) % 100 === 0 ? 0 : 2, maximumFractionDigits: 2 })}`;
   type Row = { days: number; amt: number | null };
   const dueHeadline = (rows: Row[]): string => {
     const late = rows.filter((r) => r.days < 0);
@@ -198,15 +198,15 @@ describe("ola4 · DueSide cuenta la ventana entera y la Agenda habla de tres ram
         : `+${hidden.length} más · sin importe conocido`;
   };
 
-  it("los especímenes de DueSide: ningún C$0.00 inventado, ningún vencido mudo", () => {
+  it("los especímenes de DueSide: ningún C$0 inventado, ningún vencido mudo", () => {
     assert.equal(dueHeadline([{ days: -6, amt: null }]), "— · 1 vencida · 1 sin importe conocido", "S-A: solo un préstamo vencido");
-    assert.equal(dueHeadline([{ days: -6, amt: 25000 }]), "C$250.00 · 1 vencida", "S-B: solo una tarjeta vencida con mínimo");
-    assert.equal(dueHeadline([{ days: -6, amt: null }, { days: 5, amt: 25000 }]), "C$250.00 · 1 vencida · 1 sin importe conocido", "S-C: vencido sin cifra + próximo cifrado");
+    assert.equal(dueHeadline([{ days: -6, amt: 25000 }]), "C$250 · 1 vencida", "S-B: solo una tarjeta vencida con mínimo");
+    assert.equal(dueHeadline([{ days: -6, amt: null }, { days: 5, amt: 25000 }]), "C$250 · 1 vencida · 1 sin importe conocido", "S-C: vencido sin cifra + próximo cifrado");
     // S-D cambia con la lectura de la cura (ver CURA-OLA4.md): su «—» de la
     // ola 4 escondía un mínimo vencido conocido de C$250 pintado en su fila.
-    assert.equal(dueHeadline([{ days: -6, amt: 25000 }, { days: 5, amt: null }]), "C$250.00 · 1 vencida · 1 sin importe conocido", "S-D: vencido cifrado + próximo sin cifra");
+    assert.equal(dueHeadline([{ days: -6, amt: 25000 }, { days: 5, amt: null }]), "C$250 · 1 vencida · 1 sin importe conocido", "S-D: vencido cifrado + próximo sin cifra");
     assert.equal(dueHeadline([{ days: 5, amt: null }]), "— · 1 sin importe conocido", "S-E: préstamo por vencer solo (como hoy)");
-    assert.equal(dueHeadline([{ days: 5, amt: null }, { days: 9, amt: 25000 }]), "C$250.00 · 1 sin importe conocido", "S-F: préstamo + tarjeta por vencer (como hoy)");
+    assert.equal(dueHeadline([{ days: 5, amt: null }, { days: 9, amt: 25000 }]), "C$250 · 1 sin importe conocido", "S-F: préstamo + tarjeta por vencer (como hoy)");
   });
 
   it("DueSide suma y declara sobre `list` (vencidos y próximos), no sobre la mitad por-vencer", () => {
@@ -219,10 +219,10 @@ describe("ola4 · DueSide cuenta la ventana entera y la Agenda habla de tres ram
   });
 
   it("los especímenes de la Agenda: la fila «+N más» sin suma inventada ni «algunos» falso", () => {
-    assert.equal(agendaMore([null]), "+1 más · sin importe conocido", "A1: el oculto sin cifra no pinta C$0.00");
+    assert.equal(agendaMore([null]), "+1 más · sin importe conocido", "A1: el oculto sin cifra no pinta C$0");
     assert.equal(agendaMore([null, null]), "+2 más · sin importe conocido");
-    assert.equal(agendaMore([25000, null]), "+2 más · C$250.00 · algunos sin importe conocido", "mezcla: suma de lo cifrado y declaración");
-    assert.equal(agendaMore([25000, 10000]), "+2 más · C$350.00", "todos con cifra: la suma sola");
+    assert.equal(agendaMore([25000, null]), "+2 más · C$250 · algunos sin importe conocido", "mezcla: suma de lo cifrado y declaración");
+    assert.equal(agendaMore([25000, 10000]), "+2 más · C$350", "todos con cifra: la suma sola");
   });
 
   it("la Agenda computa su fila «+N más» con las tres ramas en su propia superficie", () => {

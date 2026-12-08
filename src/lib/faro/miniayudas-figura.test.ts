@@ -70,7 +70,7 @@ describe("494 · las reglas FORMA nacen con su hoja de cálculo", () => {
     const r = pick(run(l), "cushion")!;
     assert.ok(r?.explain, "la regla del colchón trae su hoja");
     assert.match(r.explain!.formula, /2[.,]5/, "los meses vivos van en la fórmula (389000 ÷ 150000 de esencial)");
-    assert.match(r.explain!.implication, /\$610\.00/, "la brecha a la meta va nombrada (450000 − 389000)");
+    assert.match(r.explain!.implication, /\$610(?!\d|\.\d|,\d{3})/, "la brecha a la meta va nombrada (450000 − 389000)");
     const en = pick(run(l, "en"), "cushion")!;
     assert.ok(en.explain && en.explain.formula !== r.explain!.formula, "la hoja también nace en inglés");
   });

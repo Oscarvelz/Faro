@@ -88,7 +88,7 @@ describe("orden E4 · corregir", () => {
     assert.equal(r.order.lineId, "luz");
     assert.equal(r.order.fromMinor, 4500);
     assert.equal(r.order.toMinor, 5000);
-    assert.ok(r.echo.includes("$45.00 → $50.00"), r.echo);
+    assert.ok(r.echo.includes("$45 → $50"), r.echo);
   });
 
   it("la fecha: «mueve la luz al día 15»", () => {
@@ -106,7 +106,7 @@ describe("orden E4 · buscar (¿dónde está…?)", () => {
     assert.equal(r.kind, "found", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "found") return;
     assert.equal(r.hits[0].where, "linea");
-    assert.ok(r.text.includes("$45.00"), r.text);
+    assert.ok(r.text.includes("$45"), r.text);
   });
 
   it("un borrador: dice que vive en la Bandeja, sin asentar", () => {

@@ -40,7 +40,7 @@ import "./scan.css";
 const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
 const money = (minor: number | null) => (minor == null ? "" : (minor / 100).toFixed(2));
 const sym = (c: string) => (c === "USD" ? "$" : "C$");
-const fmtAmt = (minor: number, c: string) => `${sym(c)}${(minor / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const fmtAmt = (minor: number, c: string) => `${sym(c)}${(minor / 100).toLocaleString("en-US", { minimumFractionDigits: Math.round(minor) % 100 === 0 ? 0 : 2, maximumFractionDigits: 2 })}`;
 
 const MISSING_PHRASE: Record<string, [string, string]> = {
   concept: ["No encontré el concepto", "I couldn't find what it is"],

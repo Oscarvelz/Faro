@@ -90,7 +90,7 @@ describe("ranking ampliado · las fuentes de ingreso", () => {
     if (r.kind !== "answer") return;
     assert.equal(r.family, "ranking");
     assert.ok(r.verdict.includes("Ventas"), r.verdict);
-    assert.ok(r.verdict.includes("$120.00"), r.verdict);
+    assert.ok(r.verdict.includes("$120"), r.verdict);
   });
   it("el orden entero sale en piezas cuando se pide ordenar", () => {
     const r = ask(libro, "Ordena mis fuentes de ingreso por lo que aportaron");
@@ -124,7 +124,7 @@ describe("ranking ampliado · el peso de las salidas", () => {
     assert.equal(r.family, "ranking");
     assert.equal(r.pieces[0].minor, 80000);
     assert.ok(r.verdict.includes("56%"), r.verdict);
-    assert.ok(r.verdict.includes("$1,420.00"), r.verdict);
+    assert.ok(r.verdict.includes("$1,420"), r.verdict);
   });
   it("la forma corta: qué gasto pesa más contra mi ingreso", () => {
     const r = ask(libro, "¿Qué gasto pesa más contra mi ingreso?");

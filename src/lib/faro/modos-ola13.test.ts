@@ -118,8 +118,8 @@ describe("§A · BR13-A2 — el margen, el sobre y los recortes leen gasto, y el
   it("flex vale el gasto variable verdadero (4,000) y su detalle NOMBRA el apartado variable", () => {
     const b = mentira();
     const flex = buildInsights(b, "2026-10", "es", names(b)).find((i) => i.id === "flex")!;
-    assert.equal(flex.value, "C$4,000.00");
-    assert.match(flex.detail, /13\.3% de tu ingreso, en gastos variables y compras, sin contar C\$10,000\.00 de ahorro\./);
+    assert.equal(flex.value, "C$4,000");
+    assert.match(flex.detail, /13\.3% de tu ingreso, en gastos variables y compras, sin contar C\$10,000(?!\d|\.\d|,\d{3}) de ahorro\./);
   });
   it("el sobre «Día a día» cobra el apartado UNA sola vez: su actual es el gasto (4,000)", () => {
     const b = mentira();

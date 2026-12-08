@@ -33,14 +33,14 @@ describe("guarda de persona · el cambio de persona en seguimiento", () => {
     const b = new Box(libroPrueba());
     b.ask("¿Cuánto le mandé a Mamá este año?");
     const r = b.ask("¿Y a Tía Rosa cuánto le mandé?");
-    assert.match(verdict(r), /A Tía Rosa le has mandado \$480\.00 este año/);
+    assert.match(verdict(r), /A Tía Rosa le has mandado \$480(?!\d|\.\d|,\d{3}) este año/);
   });
   test("el nombre dicho a medias resuelve a su persona", () => {
     const b = new Box(libroPrueba());
     b.ask("¿Cuánto le mandé a Mamá este año?");
     b.ask("¿Y a Tía Rosa cuánto le mandé?");
     const r = b.ask("¿Y a Diego?");
-    assert.match(verdict(r), /A Primo Diego le has mandado \$2,000\.00 este año/);
+    assert.match(verdict(r), /A Primo Diego le has mandado \$2,000(?!\d|\.\d|,\d{3}) este año/);
   });
   test("las guardas: la dirección contraria y la persona desconocida", () => {
     const b = new Box(libroPrueba());

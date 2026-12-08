@@ -62,22 +62,22 @@ const insight = (b: LedgerState, key: string, id: string, lang: "es" | "en" = "e
 
 /* ═══════════ §A · BR12-1: «SPENT» COHERENTE ═══════════════════════════
  * El espécimen de la caza: ingreso 30,000 · gasto 27,000 · apartado 9,000.
- * La base pintaba value 90.0% (sobre spend) y detail «C$36,000.00 de
- * C$30,000.00» (sobre expense): la misma tarjeta, dos verdades. La cura:
+ * La base pintaba value 90.0% (sobre spend) y detail «C$36,000 de
+ * C$30,000» (sobre expense): la misma tarjeta, dos verdades. La cura:
  * detalle y meaning leen spend; el apartado se nombra como lo que es. */
 describe("§A · BR12-1 — «spent»: el detalle lee la misma cifra que el valor", () => {
   const b = () => book({ "2026-11": [ingreso("2026-11"), gasto("2026-11", 2_700_000), apartado("2026-11", 900_000)] });
   it("value 90% y detalle C$27,000 de C$30,000 — una sola verdad", () => {
     const sp = insight(b(), "2026-11", "spent")!;
     assert.equal(sp.value, "90.0%");
-    assert.equal(sp.detail, "C$27,000.00 de C$30,000.00");
+    assert.equal(sp.detail, "C$27,000 de C$30,000");
   });
   it("el meaning dice gasto y nombra el apartado como dinero que sigue siendo tuyo", () => {
     const sp = insight(b(), "2026-11", "spent")!;
     assert.match(sp.meaning, /apartas no cuenta como gasto/);
     const spEn = insight(b(), "2026-11", "spent", "en")!;
     assert.match(spEn.meaning, /set aside does not count as spending/);
-    assert.equal(spEn.detail, "C$27,000.00 of C$30,000.00");
+    assert.equal(spEn.detail, "C$27,000 of C$30,000");
   });
 });
 
@@ -90,7 +90,7 @@ describe("§A · BR12-2 — «largest»: el apartado no compite como gasto", () 
   it("la línea que manda es Mercado C$4,000, no el apartado", () => {
     const lg = insight(b(), "2026-11", "largest")!;
     assert.equal(lg.detail, "Mercado");
-    assert.equal(lg.value, "C$4,000.00");
+    assert.equal(lg.value, "C$4,000");
   });
   it("su parte se mide contra el gasto (4,000 de 4,500 = 88.9%), no contra la suma", () => {
     const lg = insight(b(), "2026-11", "largest")!;
@@ -116,7 +116,7 @@ describe("§A · BR12-3 — «break»: el día es del gasto; el apartado se nomb
     const brk = insight(b, "2026-11", "break")!;
     assert.equal(brk.value, "Cierra");
     assert.equal(brk.tone, "good");
-    assert.match(brk.detail, /apartaste: C\$15,000\.00/);
+    assert.match(brk.detail, /apartaste: C\$15,000(?!\d|\.\d|,\d{3})/);
     assert.match(brk.detail, /guardar, no gastar/);
     assert.match(brk.implication, /No hay que bajar gasto/);
   });
@@ -141,7 +141,7 @@ describe("§A · BR12-3 — «break»: el día es del gasto; el apartado se nomb
 });
 
 /* ═══════════ §A · BR12-4: «PARETO» ES DEL GASTO ═══════════════════════
- * La base: «Ahorro C$9,000.00» alcanzaba sola el 80% del «gasto». La cura:
+ * La base: «Ahorro C$9,000» alcanzaba sola el 80% del «gasto». La cura:
  * numerador y denominador son gasto; la rebanada de rol ahorro sale de la
  * pila y del dibujo. */
 describe("§A · BR12-4 — «pareto»: ni numerador ni denominador llevan apartado", () => {
@@ -150,7 +150,7 @@ describe("§A · BR12-4 — «pareto»: ni numerador ni denominador llevan apart
     const par = insight(b, "2026-11", "pareto")!;
     assert.equal(par.value, "2");
     assert.doesNotMatch(par.detail, /Ahorro/);
-    assert.match(par.detail, /Mercado C\$500\.00 · Netflix C\$300\.00/);
+    assert.match(par.detail, /Mercado C\$500(?!\d|\.\d|,\d{3}) · Netflix C\$300(?!\d|\.\d|,\d{3})/);
     if (par.viz?.kind === "parts") {
       const total = par.viz.parts.reduce((a, p) => a + p.share, 0);
       assert.ok(Math.abs(total - 1) < 0.001, `las partes del dibujo suman ${total}, no 1: el denominador es el gasto`);

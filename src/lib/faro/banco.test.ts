@@ -1488,7 +1488,7 @@ describe("banco · ola 25: la respuesta que se entiende y la verificación (espe
   // Un libro con queda positiva y sin inundación de ahorro: el
   // fixture grande vierte $1,299 a PayPal y su queda nace negativa,
   // así que las tres ramas de la verificación se miden aquí.
-  // Queda $750.01; días que quedan, 10; ritmo seguro, $75.00.
+  // Queda $750.01; días que quedan, 10; ritmo seguro, $75.
   const libroVerificacion = (() => {
     const l = createInitial("es", "oscuro");
     l.months[KEY] = {
@@ -1507,7 +1507,7 @@ describe("banco · ola 25: la respuesta que se entiende y la verificación (espe
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "hipotetico");
-    assert.ok(r.verdict.includes("C$300.00"), r.verdict);
+    assert.ok(r.verdict.includes("C$300"), r.verdict);
     assert.ok(r.verdict.includes("Mesa de cambio"), r.verdict);
     // OLA 26 (U1): la base del fixture es negativa — se traduce, no se
     // imprime entre paréntesis.
@@ -1560,7 +1560,7 @@ describe("banco · ola 25: la respuesta que se entiende y la verificación (espe
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "promedio");
-    assert.ok((r.note ?? "").includes("C$300.00"), r.note ?? "");
+    assert.ok((r.note ?? "").includes("C$300"), r.note ?? "");
     assert.ok((r.note ?? "").includes("Mesa de cambio"), r.note ?? "");
   });
 
@@ -1589,7 +1589,7 @@ describe("banco · ola 25: la respuesta que se entiende y la verificación (espe
       assert.equal(r.kind, "answer", q);
       if (r.kind !== "answer") continue;
       assert.equal(r.family, "promedio", q);
-      assert.ok(r.verdict.includes("$75.00"), `${q} → ${r.verdict}`);
+      assert.ok(r.verdict.includes("$75"), `${q} → ${r.verdict}`);
     }
     const gustos = ask(libroVerificacion, "¿Cuánto puedo gastar en gustos?");
     assert.ok(!(gustos.kind === "answer" && gustos.family === "promedio"), "los gustos no son del promedio desnudo");
@@ -1679,7 +1679,7 @@ describe("banco · ola 26: la respuesta útil (la caza de utilidad, clase por cl
     if (one.kind !== "answer") return;
     assert.equal(one.family, "comparar");
     assert.ok(one.verdict.includes("en «transporte» no tienes nada anotado ($0)"), one.verdict);
-    assert.ok(one.verdict.includes("gana «zapatos» por $80.00"), one.verdict);
+    assert.ok(one.verdict.includes("gana «zapatos» por $80"), one.verdict);
   });
 
   it("U8 · remesas persona × período: el año, el total y el período vacío con su cero", () => {
@@ -1688,7 +1688,7 @@ describe("banco · ola 26: la respuesta útil (la caza de utilidad, clase por cl
     if (year.kind === "answer") {
       assert.equal(year.family, "remesas");
       assert.ok(year.verdict.includes("este año"), year.verdict);
-      assert.ok(year.verdict.includes("$170.00"), year.verdict);
+      assert.ok(year.verdict.includes("$170"), year.verdict);
       assert.ok(year.verdict.includes("1 envío"), year.verdict);
     }
     const total = ask(ledger, "¿Cuánto he enviado a mamá?");
@@ -1696,7 +1696,7 @@ describe("banco · ola 26: la respuesta útil (la caza de utilidad, clase por cl
     if (total.kind === "answer") {
       assert.equal(total.family, "remesas");
       assert.ok(total.verdict.includes("en total"), total.verdict);
-      assert.ok(total.verdict.includes("$170.00"), total.verdict);
+      assert.ok(total.verdict.includes("$170"), total.verdict);
     }
     const empty = ask(ledger, "¿Cuánto he enviado a mamá en septiembre?");
     assert.equal(empty.kind, "answer");
@@ -1705,7 +1705,7 @@ describe("banco · ola 26: la respuesta útil (la caza de utilidad, clase por cl
       // En el canon la sirve remesaPersonaAnswer (Q27-3/Q30-2): el
       // cero del período se dice CON el total al lado — el contrato U8.
       assert.ok(empty.verdict.includes("No hay envíos a Mamá"), empty.verdict);
-      assert.ok(empty.verdict.includes("En total le van $170.00"), empty.verdict);
+      assert.ok(empty.verdict.includes("En total le van $170"), empty.verdict);
     }
     // El presente con monto sigue siendo intención (acciones), no patrón:
     const intent = ask(ledger, "Envío 50 a mamá, 30 para los niños, 40 para resolver y 10 para la comida");
@@ -2001,7 +2001,7 @@ describe("banco · ola 29: la factibilidad (la prueba sobre lo anotado, el pago 
     assert.ok(r.verdict.includes("No, con lo anotado no cabe todo"), r.verdict);
     assert.ok(r.verdict.includes("Cuota carro"), r.verdict);
     assert.ok(r.verdict.includes("25 de octubre"), r.verdict);
-    assert.ok(r.verdict.includes("te faltan $100.00") || r.verdict.includes("faltan $100.00"), r.verdict);
+    assert.ok(r.verdict.includes("te faltan $100") || r.verdict.includes("faltan $100"), r.verdict);
     assert.ok(r.verdict.includes("no el mes"), r.verdict);
     assert.ok(r.verdict.includes("$450.01"), r.verdict);
   });
@@ -2079,10 +2079,10 @@ describe("banco · ola 30: la meta contra el piso (el fondo de amortización y e
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "ingreso");
-    assert.ok(r.verdict.includes("$800.00"), r.verdict);
-    assert.ok(r.verdict.includes("$950.00"), r.verdict);
+    assert.ok(r.verdict.includes("$800"), r.verdict);
+    assert.ok(r.verdict.includes("$950"), r.verdict);
     assert.ok(r.verdict.includes("percentil 25"), r.verdict);
-    assert.ok(r.verdict.includes("$300.00"), r.verdict);
+    assert.ok(r.verdict.includes("$300"), r.verdict);
     assert.equal(classifyBankQuestion("¿Cuál es mi ingreso piso?").family, "ingreso");
   });
 
@@ -2227,8 +2227,8 @@ describe("banco · ola 32: el menú de vueltas (para cada no, el cambio mínimo;
     if (r.kind !== "answer") return;
     assert.ok(r.verdict.includes("El menú de vueltas"), r.verdict);
     assert.ok(r.verdict.includes("31 de octubre"), r.verdict);
-    assert.ok(r.verdict.includes("que entren $100.00 más antes del 25 de octubre"), r.verdict);
-    assert.ok(r.verdict.includes("que «Cuota carro» baje $100.00"), r.verdict);
+    assert.ok(r.verdict.includes("que entren $100 más antes del 25 de octubre"), r.verdict);
+    assert.ok(r.verdict.includes("que «Cuota carro» baje $100"), r.verdict);
     assert.ok(r.verdict.indexOf("31 de octubre") < r.verdict.indexOf("que entren"), r.verdict);
   });
 
@@ -2285,7 +2285,7 @@ describe("banco · ola 33: la deriva que avisa (CUSUM, la cerca de Tukey, la aus
     assert.equal(r.family, "deriva");
     assert.ok(r.verdict.includes("viene subiendo de a poco"), r.verdict);
     assert.ok(r.verdict.includes("+30%"), r.verdict);
-    assert.ok(r.verdict.includes("$260.00"), r.verdict);
+    assert.ok(r.verdict.includes("$260"), r.verdict);
     assert.equal(classifyBankQuestion("¿Algo cambió en mi libro?").family, "deriva");
     const alerts = driftCandidates(l, KEY, "es", makeNamer(l.structure, "es"), "2026-10-22");
     assert.equal(alerts.length, 1);
@@ -2362,7 +2362,7 @@ describe("banco · ola 34: los objetos que faltaban (la tanda nombrada, la antig
     if (r.kind !== "answer") return;
     assert.equal(r.family, "deudas");
     assert.ok(r.verdict.includes("fecha de inicio anotada"), r.verdict);
-    assert.ok(r.verdict.includes("$500.00"), r.verdict);
+    assert.ok(r.verdict.includes("$500"), r.verdict);
   });
 
   it("Allen: dos ciudadanos, sus intervalos y la relación — antes, con su hueco en días", () => {
@@ -2388,7 +2388,7 @@ describe("banco · ola 34: los objetos que faltaban (la tanda nombrada, la antig
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "remesas");
-    assert.ok(r.verdict.includes("salieron $170.00"), r.verdict);
+    assert.ok(r.verdict.includes("salieron $170"), r.verdict);
     assert.ok(r.verdict.includes("A TU tasa anotada"), r.verdict);
     assert.ok(r.verdict.includes("NO está en tu libro"), r.verdict);
     assert.ok(r.verdict.includes("promedios de corredor"), r.verdict);
@@ -2423,7 +2423,7 @@ describe("banco · ola 35: la cola larga con censo (la ausencia en el libro, la 
     if (r.kind !== "answer") return;
     assert.equal(r.family, "identidad");
     assert.ok(r.verdict.includes("Zapatos"), r.verdict);
-    assert.ok(r.verdict.includes("$80.00"), r.verdict);
+    assert.ok(r.verdict.includes("$80"), r.verdict);
     assert.equal(classifyBankQuestion("¿Qué es este cargo de $80?").family, "identidad");
   });
 
@@ -2441,8 +2441,8 @@ describe("banco · ola 35: la cola larga con censo (la ausencia en el libro, la 
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "ya-pague");
-    assert.ok(r.verdict.includes("prestaste $300.00"), r.verdict);
-    assert.ok(r.verdict.includes("quedan $300.00"), r.verdict);
+    assert.ok(r.verdict.includes("prestaste $300"), r.verdict);
+    assert.ok(r.verdict.includes("quedan $300"), r.verdict);
     assert.ok(r.verdict.includes("Sin pagos anotados"), r.verdict);
     assert.equal(classifyBankQuestion("¿Cómo va el préstamo de Carlos?").family, "ya-pague");
   });
@@ -2474,7 +2474,7 @@ describe("banco · ola 37: la capacidad y sus voces (la caza de Oscar, 2026-11-2
     net.monthKey = PREV; net.recurring = true; net.cadence = "monthly";
     l.months[PREV] = { lines: [{ ...net }] };
     l.months[KEY].lines = l.months[KEY].lines.filter((x) => x.id !== "net");
-    return l; // queda $800.00; el Internet CAMINA el 28 (−$49.99)
+    return l; // queda $800; el Internet CAMINA el 28 (−$49.99)
   }
   function libroRitmo(): LedgerState {
     const l = createInitial("es", "oscuro");
@@ -2485,7 +2485,7 @@ describe("banco · ola 37: la capacidad y sus voces (la caza de Oscar, 2026-11-2
       ] };
     }
     l.settings.display = "USD";
-    return l; // mes típico: +$2,000 libres; queda de octubre $2,000.00
+    return l; // mes típico: +$2,000 libres; queda de octubre $2,000
   }
   function libroDesnivel(): LedgerState {
     const l = createInitial("es", "oscuro");
@@ -2521,9 +2521,9 @@ describe("banco · ola 37: la capacidad y sus voces (la caza de Oscar, 2026-11-2
     if (r.kind !== "answer") return;
     assert.equal(r.family, "factibilidad");
     assert.ok(r.verdict.startsWith("Sí"), r.verdict);
-    assert.ok(r.verdict.includes("$300.00"), r.verdict);
+    assert.ok(r.verdict.includes("$300"), r.verdict);
     assert.ok(r.verdict.includes("mes a mes también cabe"), r.verdict);
-    assert.ok(r.verdict.includes("$2,000.00"), r.verdict);
+    assert.ok(r.verdict.includes("$2,000"), r.verdict);
   });
 
   it("la renta que el mes aguanta pero el ritmo no: el NO es de los meses que vienen", () => {
@@ -2531,7 +2531,7 @@ describe("banco · ola 37: la capacidad y sus voces (la caza de Oscar, 2026-11-2
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.ok(r.verdict.includes("mes a mes no cabe"), r.verdict);
-    assert.ok(r.verdict.includes("te faltarían $200.00 cada mes"), r.verdict);
+    assert.ok(r.verdict.includes("te faltarían $200 cada mes"), r.verdict);
   });
 
   it("el sí mentiroso del delegado queda pre-emptado: dos montos se SUMAN", () => {
@@ -2554,7 +2554,7 @@ describe("banco · ola 37: la capacidad y sus voces (la caza de Oscar, 2026-11-2
     if (q3.kind === "answer") { assert.equal(q3.family, "factibilidad"); assert.ok(q3.verdict.includes("$750.01"), q3.verdict); }
     const q4 = ask(libroCap(), "¿Cuánto gastaría en total si compro el boleto de $500 y rento la casa por $1200?");
     assert.equal(q4.kind, "answer");
-    if (q4.kind === "answer") { assert.ok(q4.verdict.includes("En total son $1,700.00"), q4.verdict); assert.ok(q4.verdict.includes("se repiten cada mes"), q4.verdict); }
+    if (q4.kind === "answer") { assert.ok(q4.verdict.includes("En total son $1,700"), q4.verdict); assert.ok(q4.verdict.includes("se repiten cada mes"), q4.verdict); }
     const q5 = ask(libroCap(), "¿Podría asumir el gasto?");
     assert.equal(q5.kind, "answer");
     if (q5.kind === "answer") { assert.equal(q5.family, "factibilidad"); assert.ok(q5.verdict.includes("me falta el monto"), q5.verdict); }
@@ -2647,15 +2647,15 @@ describe("banco · ola 38: la caza del centro — la capacidad social y las cura
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "hipotetico");
-    assert.ok(r.verdict.includes("$550.00"), r.verdict);
-    assert.ok(r.verdict.includes("$100.00 más"), r.verdict);
-    assert.ok(!r.verdict.includes("$1,000.00"), r.verdict);
+    assert.ok(r.verdict.includes("$550"), r.verdict);
+    assert.ok(r.verdict.includes("$100 más"), r.verdict);
+    assert.ok(!/\$1,000(?![\d.,])/.test(r.verdict), r.verdict);
     const net = ask(libroSensible(), "¿Si el internet sube a $60, cómo quedo?");
     assert.equal(net.kind, "answer");
     if (net.kind === "answer") { assert.equal(net.family, "hipotetico"); assert.ok(net.verdict.includes("$10.01 más"), net.verdict); }
     const baja = ask(libroSensible(), "¿Si la renta baja a $400, cómo quedo?");
     assert.equal(baja.kind, "answer");
-    if (baja.kind === "answer") { assert.equal(baja.family, "hipotetico"); assert.ok(baja.verdict.includes("$50.00 menos"), baja.verdict); }
+    if (baja.kind === "answer") { assert.equal(baja.family, "hipotetico"); assert.ok(baja.verdict.includes("$50 menos"), baja.verdict); }
   });
 
   it("la capacidad social camina el mes: prestar, ayudar, invitar, el gusto, cambiar", () => {
@@ -2742,7 +2742,7 @@ describe("banco · ola 39: el día del cero y el cierre (la caza del centro)", (
       line({ id: "net", kind: "subscription" as LineKind, concept: "Internet", amountMinor: 4999, recurring: true, cadence: "monthly", nextDue: "2026-10-28", bookedOn: "2026-09-28", monthKey: "2026-09" }),
     ] };
     l.settings.display = "USD";
-    return l; // queda $450.00; el 25 la tarjeta deja −$30.00; el mes cierra en −$79.99
+    return l; // queda $450; el 25 la tarjeta deja −$30; el mes cierra en −$79.99
   }
   function libroSano39(): LedgerState {
     const l = createInitial("es", "oscuro");
@@ -2824,7 +2824,7 @@ describe("banco · ola 40: las prioridades y el interés (la caza del centro)", 
     ] };
     l = addLoan(l, { id: "ln1", lender: "Banco", who: "entity", kind: "interest", amountMinor: 600000, currency: "USD", aprBps: 1200, takenOn: "2026-08-15", book: "fixed", note: "" });
     l.settings.display = "USD";
-    return l; // tarjeta $1,200 al 24% ($24.00/mes); préstamo $6,000 al 12% ($60.00/mes); queda $785.01
+    return l; // tarjeta $1,200 al 24% ($24/mes); préstamo $6,000 al 12% ($60/mes); queda $785.01
   }
 
   it("el interés del mes se calcula de los saldos y las tasas — no se busca como línea", () => {
@@ -2832,14 +2832,14 @@ describe("banco · ola 40: las prioridades y el interés (la caza del centro)", 
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "deudas");
-    assert.ok(r.verdict.includes("$84.00"), r.verdict);
+    assert.ok(r.verdict.includes("$84"), r.verdict);
     assert.ok(r.verdict.includes("Tarjeta Visa"), r.verdict);
-    assert.ok(r.verdict.includes("$24.00"), r.verdict);
+    assert.ok(r.verdict.includes("$24"), r.verdict);
     assert.ok(r.verdict.includes("Banco"), r.verdict);
     assert.ok(r.graph && validateGraph(r.graph).length === 0, "el grafo del interés valida");
     const en = ask(libroDeudas40(), "How much interest do I pay a month?", "en");
     assert.equal(en.kind, "answer");
-    if (en.kind === "answer") { assert.equal(en.family, "deudas"); assert.ok(en.verdict.includes("$84.00"), en.verdict); }
+    if (en.kind === "answer") { assert.equal(en.family, "deudas"); assert.ok(en.verdict.includes("$84"), en.verdict); }
   });
 
   it("la deuda más cara se dice en sus dos lecturas cuando no coinciden", () => {
@@ -2848,7 +2848,7 @@ describe("banco · ola 40: las prioridades y el interés (la caza del centro)", 
     if (r.kind !== "answer") return;
     assert.equal(r.family, "deudas");
     assert.ok(r.verdict.includes("en dinero"), r.verdict);
-    assert.ok(r.verdict.includes("Banco"), r.verdict); // en dinero: $60.00 del préstamo
+    assert.ok(r.verdict.includes("Banco"), r.verdict); // en dinero: $60 del préstamo
     assert.ok(r.verdict.includes("En tasa"), r.verdict);
     assert.ok(r.verdict.includes("Tarjeta Visa"), r.verdict); // en tasa: 24%
   });
@@ -2858,7 +2858,7 @@ describe("banco · ola 40: las prioridades y el interés (la caza del centro)", 
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "deudas");
-    assert.ok(r.verdict.includes("$1,200.00"), r.verdict);
+    assert.ok(r.verdict.includes("$1,200"), r.verdict);
     assert.ok(r.verdict.includes("sin recomendarte ninguno"), r.verdict);
     assert.ok(r.verdict.includes("La diferencia entre los dos caminos"), r.verdict);
   });
@@ -2868,7 +2868,7 @@ describe("banco · ola 40: las prioridades y el interés (la caza del centro)", 
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "deudas");
-    assert.ok(r.verdict.includes("$1,224.00"), r.verdict);
+    assert.ok(r.verdict.includes("$1,224"), r.verdict);
     assert.ok(r.verdict.includes("multa por atraso"), r.verdict);
     assert.ok(r.verdict.includes("no lo invento"), r.verdict);
   });
@@ -2881,7 +2881,7 @@ describe("banco · ola 40: las prioridades y el interés (la caza del centro)", 
     const iTar = r.verdict.indexOf("Tarjeta Visa");
     const iNet = r.verdict.indexOf("Internet");
     assert.ok(iTar >= 0 && iNet > iTar, r.verdict); // el 25 antes que el 28
-    assert.ok(r.verdict.includes("$785.00"), r.verdict);
+    assert.ok(r.verdict.includes("$785"), r.verdict);
   });
 
   it("esto o aquello: caben las dos, y se dice con las fechas y las cifras", () => {
@@ -2922,7 +2922,7 @@ describe("banco · ola 41: el ahorro con su vara (la caza del centro)", () => {
     if (r.kind !== "answer") return;
     assert.equal(r.family, "ahorros");
     assert.ok(r.verdict.includes("tu propia vara"), r.verdict);
-    assert.ok(r.verdict.includes("$100.00"), r.verdict); // su ritmo medido de apartado
+    assert.ok(r.verdict.includes("$100"), r.verdict); // su ritmo medido de apartado
   });
 
   it("«¿estoy ahorrando bien?» responde con los meses cubiertos contra su meta — sin sermón", () => {
@@ -2931,7 +2931,7 @@ describe("banco · ola 41: el ahorro con su vara (la caza del centro)", () => {
     if (r.kind !== "answer") return;
     assert.equal(r.family, "ahorros");
     assert.ok(r.verdict.includes("3 meses de meta"), r.verdict);
-    assert.ok(r.verdict.includes("$300.00"), r.verdict);
+    assert.ok(r.verdict.includes("$300"), r.verdict);
   });
 
   it("«¿cuánto me falta para un mes de gastos?» usa el mes típico entero como peldaño", () => {
@@ -2939,8 +2939,8 @@ describe("banco · ola 41: el ahorro con su vara (la caza del centro)", () => {
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "ahorros");
-    assert.ok(r.verdict.includes("$650.00"), r.verdict); // el mes típico de gasto
-    assert.ok(r.verdict.includes("$350.00"), r.verdict); // 650 − 300 guardados
+    assert.ok(r.verdict.includes("$650"), r.verdict); // el mes típico de gasto
+    assert.ok(r.verdict.includes("$350"), r.verdict); // 650 − 300 guardados
   });
 
   it("sacar de los ahorros se camina contra el stock y el colchón; pasar del stock, se dice", () => {
@@ -2949,12 +2949,12 @@ describe("banco · ola 41: el ahorro con su vara (la caza del centro)", () => {
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "ahorros");
-    assert.ok(r.verdict.includes("$100.00"), r.verdict); // 300 − 200
+    assert.ok(r.verdict.includes("$100"), r.verdict); // 300 − 200
     const over = ask(book, "¿Puedo sacar $500 de mis ahorros?");
     assert.equal(over.kind, "answer", JSON.stringify(over).slice(0, 200));
     if (over.kind !== "answer") return;
     assert.ok(over.verdict.includes("más de lo que hay"), over.verdict);
-    assert.ok(over.verdict.includes("$300.00"), over.verdict);
+    assert.ok(over.verdict.includes("$300"), over.verdict);
   });
 
   it("«¿ahorros o deudas?» presenta los dos lados con sus números y no escoge", () => {
@@ -2962,7 +2962,7 @@ describe("banco · ola 41: el ahorro con su vara (la caza del centro)", () => {
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "ahorros");
-    assert.ok(r.verdict.includes("$24.00"), r.verdict); // el interés mensual de la tarjeta
+    assert.ok(r.verdict.includes("$24"), r.verdict); // el interés mensual de la tarjeta
     assert.ok(r.verdict.includes("la decisión es tuya"), r.verdict);
   });
 
@@ -2973,7 +2973,7 @@ describe("banco · ola 41: el ahorro con su vara (la caza del centro)", () => {
     assert.equal(r.family, "meta");
     assert.ok(r.verdict.includes("2 meses de apartado"), r.verdict);
     assert.ok(r.verdict.includes("¿cuánto cuesta"), r.verdict);
-    assert.ok(r.verdict.includes("$300.00"), r.verdict); // lo ya guardado
+    assert.ok(r.verdict.includes("$300"), r.verdict); // lo ya guardado
   });
 });
 
@@ -3005,11 +3005,11 @@ describe("banco · ola 42: el costo de vida y las proporciones (la caza del cent
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "promedio");
-    assert.ok(r.verdict.includes("$850.00"), r.verdict);
+    assert.ok(r.verdict.includes("$850"), r.verdict);
     assert.ok(r.verdict.includes("mes típico"), r.verdict);
     const en = ask(libroCentro42(), "How much do I need to live on per month?", "en");
     assert.equal(en.kind, "answer", JSON.stringify(en).slice(0, 200));
-    if (en.kind === "answer") assert.ok(en.verdict.includes("$850.00"), en.verdict);
+    if (en.kind === "answer") assert.ok(en.verdict.includes("$850"), en.verdict);
   });
 
   it("la parte de la renta se dice en porcentaje y en frecuencia natural", () => {
@@ -3019,7 +3019,7 @@ describe("banco · ola 42: el costo de vida y las proporciones (la caza del cent
     assert.equal(r.family, "promedio");
     assert.ok(r.verdict.includes("30%"), r.verdict);
     assert.ok(r.verdict.includes("de cada $100"), r.verdict);
-    assert.ok(r.verdict.includes("$450.00"), r.verdict);
+    assert.ok(r.verdict.includes("$450"), r.verdict);
   });
 
   it("«comida» oye a la categoría Alimentos, y el rótulo nombra lo que la cifra suma", () => {
@@ -3053,7 +3053,7 @@ describe("banco · ola 42: el costo de vida y las proporciones (la caza del cent
     if (r.kind !== "answer") return;
     assert.equal(r.family, "promedio");
     assert.ok(r.verdict.includes("Sí, con lo que ganas alcanza"), r.verdict);
-    assert.ok(r.verdict.includes("$650.00"), r.verdict); // 1,500 − 850
+    assert.ok(r.verdict.includes("$650"), r.verdict); // 1,500 − 850
   });
 });
 
@@ -3087,7 +3087,7 @@ describe("banco · ola 43: el ingreso que se mueve y el juicio propio (la caza d
       assert.equal(r.kind, "answer", `«${q}» → ${JSON.stringify(r).slice(0, 160)}`);
       if (r.kind !== "answer") continue;
       assert.equal(r.family, "respaldo", q);
-      assert.ok(r.verdict.includes("$900.00"), r.verdict);
+      assert.ok(r.verdict.includes("$900"), r.verdict);
     }
   });
 
@@ -3097,15 +3097,15 @@ describe("banco · ola 43: el ingreso que se mueve y el juicio propio (la caza d
     assert.equal(pct.kind, "answer", JSON.stringify(pct).slice(0, 200));
     if (pct.kind === "answer") {
       assert.equal(pct.family, "hipotetico");
-      assert.ok(pct.verdict.includes("$1,200.00"), pct.verdict);
-      assert.ok(pct.verdict.includes("$600.00"), pct.verdict); // el mes cierra 900 − 300
+      assert.ok(pct.verdict.includes("$1,200"), pct.verdict);
+      assert.ok(pct.verdict.includes("$600"), pct.verdict); // el mes cierra 900 − 300
     }
     const abs = ask(book, "¿Si me bajan el sueldo a $1,200, cómo quedo?");
     assert.equal(abs.kind, "answer", JSON.stringify(abs).slice(0, 200));
-    if (abs.kind === "answer") assert.ok(abs.verdict.includes("$600.00"), abs.verdict);
+    if (abs.kind === "answer") assert.ok(abs.verdict.includes("$600"), abs.verdict);
     const en = ask(book, "What if my salary drops by 20%?", "en");
     assert.equal(en.kind, "answer", JSON.stringify(en).slice(0, 200));
-    if (en.kind === "answer") assert.ok(en.verdict.includes("$600.00"), en.verdict);
+    if (en.kind === "answer") assert.ok(en.verdict.includes("$600"), en.verdict);
   });
 
   it("el contrafactual del ingreso: si no entra el negocio, el mes se recalcula sin él", () => {
@@ -3115,8 +3115,8 @@ describe("banco · ola 43: el ingreso que se mueve y el juicio propio (la caza d
     if (r.kind !== "answer") return;
     assert.equal(r.family, "contrafactual");
     assert.ok(r.verdict.includes("Negocio"), r.verdict);
-    assert.ok(r.verdict.includes("$600.00"), r.verdict); // su mes típico
-    assert.ok(r.verdict.includes("$500.00"), r.verdict); // el mes sin los $400 que ya entraron
+    assert.ok(r.verdict.includes("$600"), r.verdict); // su mes típico
+    assert.ok(r.verdict.includes("$500"), r.verdict); // el mes sin los $400 que ya entraron
     const vender = ask(book, "¿Y si este mes no vendo nada?");
     assert.equal(vender.kind, "answer", JSON.stringify(vender).slice(0, 200));
     if (vender.kind === "answer") {
@@ -3137,7 +3137,7 @@ describe("banco · ola 43: el ingreso que se mueve y el juicio propio (la caza d
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "comparar");
-    assert.ok(r.verdict.includes("tu mes típico de gasto es $700.00"), r.verdict);
+    assert.ok(r.verdict.includes("tu mes típico de gasto es $700"), r.verdict);
     assert.ok(r.verdict.includes("no te vendo un adjetivo"), r.verdict);
     const en = ask(libroMovil43(), "Have I spent a lot this month?", "en");
     assert.equal(en.kind, "answer", JSON.stringify(en).slice(0, 200));
@@ -3169,7 +3169,7 @@ describe("banco · ola 44 — la deuda se cuenta de una sola fuente (D1, la Caza
     assert.equal(total.kind, "answer", JSON.stringify(total).slice(0, 200));
     if (total.kind !== "answer") return;
     assert.equal(total.family, "deudas");
-    assert.ok(total.verdict.includes("$1,200.00"), total.verdict);
+    assert.ok(total.verdict.includes("$1,200"), total.verdict);
     assert.ok(total.verdict.includes("saldos anotados en líneas de deuda"), total.verdict);
     assert.ok(total.verdict.includes("en préstamos"), total.verdict);
     assert.ok(!total.verdict.includes("No debes nada"), total.verdict);
@@ -3177,8 +3177,8 @@ describe("banco · ola 44 — la deuda se cuenta de una sola fuente (D1, la Caza
     const interes = ask(book, "¿Cuánto pago de intereses al mes?");
     assert.equal(interes.kind, "answer");
     if (interes.kind !== "answer") return;
-    assert.ok(interes.verdict.includes("$24.00"), interes.verdict);
-    assert.ok(interes.verdict.includes("$1,200.00"), interes.verdict);
+    assert.ok(interes.verdict.includes("$24"), interes.verdict);
+    assert.ok(interes.verdict.includes("$1,200"), interes.verdict);
   });
 
   it("el patrimonio resta la deuda única, no la suma ciega", () => {
@@ -3187,8 +3187,8 @@ describe("banco · ola 44 — la deuda se cuenta de una sola fuente (D1, la Caza
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "falta");
-    assert.ok(r.verdict.includes("$1,200.00") || r.verdict.includes("$7,3"), r.verdict);
-    assert.ok(!r.verdict.includes("debes $0.00"), r.verdict);
+    assert.ok(r.verdict.includes("$1,200") || r.verdict.includes("$7,3"), r.verdict);
+    assert.ok(!r.verdict.includes("debes $0"), r.verdict);
   });
 
   it("el ranking y el «a quién le debo» ven la tarjeta-línea", () => {
@@ -3201,7 +3201,7 @@ describe("banco · ola 44 — la deuda se cuenta de una sola fuente (D1, la Caza
     const quien = ask(book, "¿A quién le debo?");
     assert.equal(quien.kind, "answer", JSON.stringify(quien).slice(0, 200));
     if (quien.kind !== "answer") return;
-    assert.ok(quien.verdict.includes("$1,200.00") || quien.pieces.some((p) => p.minor === 120000), quien.verdict);
+    assert.ok(quien.verdict.includes("$1,200") || quien.pieces.some((p) => p.minor === 120000), quien.verdict);
     // Y con la tarjeta-línea como única deuda, el ranking la nombra a ella.
     const solo = createInitial("es", "oscuro");
     solo.months[KEY] = { lines: [
@@ -3213,7 +3213,7 @@ describe("banco · ola 44 — la deuda se cuenta de una sola fuente (D1, la Caza
     assert.equal(rank2.kind, "answer", JSON.stringify(rank2).slice(0, 200));
     if (rank2.kind !== "answer") return;
     assert.ok(rank2.verdict.includes("Tarjeta Visa"), rank2.verdict);
-    assert.ok(rank2.verdict.includes("$1,200.00"), rank2.verdict);
+    assert.ok(rank2.verdict.includes("$1,200"), rank2.verdict);
   });
 
   it("el cero honesto sigue: sin deudas de ninguna clase, el total dice cero", () => {
@@ -3231,7 +3231,7 @@ describe("banco · ola 44 — la deuda se cuenta de una sola fuente (D1, la Caza
 describe("banco · ola 45 — el oído que dobla (D2, la Caza II)", () => {
   /* El libro de los nombres hermanos: el seguro vive como
    * «Seguro del carro» y los regalos como «Regalo» — las preguntas
-   * en plural recibían un cero falso («$0.00 en eso, de 0 líneas»)
+   * en plural recibían un cero falso («$0 en eso, de 0 líneas»)
    * con el dinero presente. */
   function libroNombres(): LedgerState {
     const l = createInitial("es", "oscuro");
@@ -3251,16 +3251,16 @@ describe("banco · ola 45 — el oído que dobla (D2, la Caza II)", () => {
     const r = ask(libroNombres(), "¿Cuánto pago en seguros al mes?");
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
-    assert.ok(r.verdict.includes("$150.00"), r.verdict);
+    assert.ok(r.verdict.includes("$150"), r.verdict);
     assert.ok(!r.verdict.includes("de 0 líneas"), r.verdict);
-    assert.ok(!r.verdict.includes("$0.00 en eso"), r.verdict);
+    assert.ok(!r.verdict.includes("$0 en eso"), r.verdict);
   });
 
   it("«regalos» encuentra a «Regalo» por la flexión de número", () => {
     const r = ask(libroNombres(), "¿Cuánto llevo gastado en regalos?");
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
-    assert.ok(r.verdict.includes("$60.00") || r.verdict.includes("$180.00"), r.verdict);
+    assert.ok(r.verdict.includes("$60") || r.verdict.includes("$180"), r.verdict);
     assert.ok(!r.verdict.includes("de 0 líneas"), r.verdict);
   });
 
@@ -3268,11 +3268,11 @@ describe("banco · ola 45 — el oído que dobla (D2, la Caza II)", () => {
     const book = libroNombres();
     const z = ask(book, "¿Cuánto gasté en zapatos este mes?");
     assert.equal(z.kind, "answer", JSON.stringify(z).slice(0, 200));
-    if (z.kind === "answer") assert.ok(z.verdict.includes("$50.00"), z.verdict);
+    if (z.kind === "answer") assert.ok(z.verdict.includes("$50"), z.verdict);
     // Guardián: sin ciudadano «gas», la pregunta no inventa filtro — la ausencia se nombra o cae, pero nunca suma otra cosa.
     const g = ask(book, "¿Cuánto gasté en gas este mes?");
     if (g.kind === "answer") {
-      assert.ok(!g.verdict.includes("$50.00") && !g.verdict.includes("$150.00"), g.verdict);
+      assert.ok(!g.verdict.includes("$50") && !g.verdict.includes("$150"), g.verdict);
     }
   });
 
@@ -3280,7 +3280,7 @@ describe("banco · ola 45 — el oído que dobla (D2, la Caza II)", () => {
     const r = ask(libroNombres(), "¿Cuánto gasté en el seguro del carro este mes?");
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
-    assert.ok(r.verdict.includes("$150.00"), r.verdict);
+    assert.ok(r.verdict.includes("$150"), r.verdict);
   });
 });
 
@@ -3308,9 +3308,9 @@ describe("banco · ola 46 — el total de todo y lo que me deben en total (F1 + 
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "total");
-    assert.ok(r.verdict.includes("$1,500.00"), r.verdict);
-    assert.ok(r.verdict.includes("$600.00"), r.verdict);
-    assert.ok(r.verdict.includes("$300.00"), r.verdict);
+    assert.ok(r.verdict.includes("$1,500"), r.verdict);
+    assert.ok(r.verdict.includes("$600"), r.verdict);
+    assert.ok(r.verdict.includes("$300"), r.verdict);
     assert.ok(r.verdict.includes("no resta lo que debes"), r.verdict);
     const en = ask(libroTotal46(), "How much money do I have in total?", "en");
     assert.equal(en.kind, "answer", JSON.stringify(en).slice(0, 200));
@@ -3322,7 +3322,7 @@ describe("banco · ola 46 — el total de todo y lo que me deben en total (F1 + 
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "deudas");
-    assert.ok(r.verdict.includes("$300.00"), r.verdict);
+    assert.ok(r.verdict.includes("$300"), r.verdict);
     assert.ok(r.verdict.includes("préstamos dados"), r.verdict);
     const en = ask(libroTotal46(), "How much am I owed in total?", "en");
     assert.equal(en.kind, "answer", JSON.stringify(en).slice(0, 200));
@@ -3384,9 +3384,9 @@ describe("banco · ola 47 — el año contra el año (F5, la Caza II)", () => {
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "historia");
-    assert.ok(r.verdict.includes("$7,000.00"), r.verdict);
-    assert.ok(r.verdict.includes("$7,500.00"), r.verdict);
-    assert.ok(r.verdict.includes("$500.00 menos"), r.verdict);
+    assert.ok(r.verdict.includes("$7,000"), r.verdict);
+    assert.ok(r.verdict.includes("$7,500"), r.verdict);
+    assert.ok(r.verdict.includes("$500 menos"), r.verdict);
     assert.ok(r.verdict.includes("de enero a octubre"), r.verdict);
   });
 
@@ -3394,12 +3394,12 @@ describe("banco · ola 47 — el año contra el año (F5, la Caza II)", () => {
     const r = ask(libroDosAnos(false), "¿Cuánto gané este año contra el año pasado?");
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
-    assert.ok(r.verdict.includes("$15,000.00"), r.verdict);
-    assert.ok(r.verdict.includes("$14,000.00"), r.verdict);
-    assert.ok(r.verdict.includes("$1,000.00 más"), r.verdict);
+    assert.ok(r.verdict.includes("$15,000"), r.verdict);
+    assert.ok(r.verdict.includes("$14,000"), r.verdict);
+    assert.ok(r.verdict.includes("$1,000 más"), r.verdict);
     const en = ask(libroDosAnos(false), "How much did I spend this year compared to last year?", "en");
     assert.equal(en.kind, "answer", JSON.stringify(en).slice(0, 200));
-    if (en.kind === "answer") assert.ok(en.verdict.includes("$500.00 less") || en.verdict.includes("less than last year"), en.verdict);
+    if (en.kind === "answer") assert.ok(en.verdict.includes("$500 less") || en.verdict.includes("less than last year"), en.verdict);
   });
 
   it("sin segundo lado, la ausencia se nombra y la cifra de este año se da", () => {
@@ -3407,7 +3407,7 @@ describe("banco · ola 47 — el año contra el año (F5, la Caza II)", () => {
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.ok(r.verdict.includes("no tienes nada anotado"), r.verdict);
-    assert.ok(r.verdict.includes("$7,000.00"), r.verdict);
+    assert.ok(r.verdict.includes("$7,000"), r.verdict);
   });
 
   it("guardián: el año a secas sigue siendo la historia plana, sin comparación inventada", () => {
@@ -3488,7 +3488,7 @@ describe("banco · ola 48 — la cadencia del ingreso y el gasto por umbral (F2 
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "historia");
-    assert.ok(r.verdict.includes("$35.00"), r.verdict);
+    assert.ok(r.verdict.includes("$35"), r.verdict);
     assert.ok(r.verdict.includes("son 7"), r.verdict);
     assert.ok(r.verdict.includes("5%"), r.verdict);
   });
@@ -3498,7 +3498,7 @@ describe("banco · ola 48 — la cadencia del ingreso y el gasto por umbral (F2 
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.ok(r.verdict.includes("Cuento como hormiga"), r.verdict);
-    assert.ok(r.verdict.includes("$35.00"), r.verdict);
+    assert.ok(r.verdict.includes("$35"), r.verdict);
     const plain = ask(libroUmbral(), "¿Cuánto gasté este mes?");
     assert.equal(plain.kind, "answer", JSON.stringify(plain).slice(0, 200));
     if (plain.kind === "answer") assert.ok(!plain.verdict.includes("gastos de menos de"), plain.verdict);
@@ -3522,7 +3522,7 @@ describe("banco · ola 56 — la suma con signos y el «cuánto sería» desnudo
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "calculadora", r.verdict);
-    assert.ok(r.verdict.includes("$169.00"), r.verdict);
+    assert.ok(r.verdict.includes("$169"), r.verdict);
   });
 
   it("la expresión desnuda en palabras: «diez más veinticinco más ciento cuatro más treinta»", () => {
@@ -3530,7 +3530,7 @@ describe("banco · ola 56 — la suma con signos y el «cuánto sería» desnudo
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "calculadora", r.verdict);
-    assert.ok(r.verdict.includes("$169.00"), r.verdict);
+    assert.ok(r.verdict.includes("$169"), r.verdict);
   });
 
   it("la captura: «si envio 30 + 104 + 25 + 60, ¿cuánto sería?» pide la suma, no el juicio", () => {
@@ -3538,7 +3538,7 @@ describe("banco · ola 56 — la suma con signos y el «cuánto sería» desnudo
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "calculadora", r.verdict);
-    assert.ok(r.verdict.includes("$219.00"), r.verdict);
+    assert.ok(r.verdict.includes("$219"), r.verdict);
   });
 
   it("el guardián: el «cuánto sería» nombrado del libro sigue en factibilidad", () => {
@@ -3546,7 +3546,7 @@ describe("banco · ola 56 — la suma con signos y el «cuánto sería» desnudo
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "factibilidad", r.verdict);
-    assert.ok(r.verdict.includes("$1,700.00"), r.verdict);
+    assert.ok(r.verdict.includes("$1,700"), r.verdict);
   });
 });
 
@@ -3922,8 +3922,8 @@ describe("espécimen 2026-11-23 · la cena en córdobas (la premisa de costo) �
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "factibilidad", r.verdict);
-    assert.ok(r.verdict.includes("$100.00"), r.verdict);
-    assert.ok(r.verdict.includes("$730.00"), r.verdict);
+    assert.ok(r.verdict.includes("$100"), r.verdict);
+    assert.ok(r.verdict.includes("$730"), r.verdict);
   });
 
   it("y sin signos: «puedo gastar cien en zapatos»", () => {
@@ -4102,17 +4102,17 @@ describe("banco · ola 55 — los números en palabras (la captura de Oscar, 202
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "calculadora", r.verdict);
-    assert.ok(r.verdict.includes("$159.00"), r.verdict);
+    assert.ok(r.verdict.includes("$159"), r.verdict);
     assert.deepEqual(r.pieces.map((p) => p.minor), [2500, 10400, 3000]);
   });
 
   it("las formas compuestas: «treinta y cinco», «dos mil», «quinientos»", () => {
     const a = ask(libro55(), "¿Cuánto son treinta y cinco más quince?");
     assert.equal(a.kind, "answer", JSON.stringify(a).slice(0, 200));
-    if (a.kind === "answer") assert.ok(a.verdict.includes("$50.00"), a.verdict);
+    if (a.kind === "answer") assert.ok(a.verdict.includes("$50"), a.verdict);
     const b = ask(libro55(), "¿Cuánto es dos mil más quinientos?");
     assert.equal(b.kind, "answer", JSON.stringify(b).slice(0, 200));
-    if (b.kind === "answer") assert.ok(b.verdict.includes("$2,500.00"), b.verdict);
+    if (b.kind === "answer") assert.ok(b.verdict.includes("$2,500"), b.verdict);
   });
 
   it("el inglés también dicta: «two hundred fifty plus fifty»", () => {
@@ -4120,7 +4120,7 @@ describe("banco · ola 55 — los números en palabras (la captura de Oscar, 202
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "calculadora", r.verdict);
-    assert.ok(r.verdict.includes("$300.00"), r.verdict);
+    assert.ok(r.verdict.includes("$300"), r.verdict);
   });
 
   it("la suma en dígitos con su voz natural: «¿cuánto son 25 más 30?»", () => {
@@ -4128,15 +4128,15 @@ describe("banco · ola 55 — los números en palabras (la captura de Oscar, 202
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "calculadora", r.verdict);
-    assert.ok(r.verdict.includes("$55.00"), r.verdict);
+    assert.ok(r.verdict.includes("$55"), r.verdict);
   });
 
   it("la escala tras dígitos no se lee dos veces: «5 mil más 500» son $5,500", () => {
     const r = ask(libro55(), "¿Cuánto son 5 mil más 500?");
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
-    assert.ok(r.verdict.includes("$5,500.00"), r.verdict);
-    assert.ok(!r.verdict.includes("$6,500.00"), r.verdict);
+    assert.ok(r.verdict.includes("$5,500"), r.verdict);
+    assert.ok(!r.verdict.includes("$6,500"), r.verdict);
   });
 
   it("el hipotético oye el monto en palabras: «si gasto doscientos» resta de verdad", () => {
@@ -4144,7 +4144,7 @@ describe("banco · ola 55 — los números en palabras (la captura de Oscar, 202
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "hipotetico", r.verdict);
-    assert.ok(r.verdict.includes("$630.00"), r.verdict);
+    assert.ok(r.verdict.includes("$630"), r.verdict);
   });
 
   it("los falsos amigos callan: «una» no es monto y el total sigue siendo del total", () => {
@@ -4243,7 +4243,7 @@ describe("banco · ola 52 — el extremo por abajo oye «más chico» (la Caza I
     assert.equal(a.kind, "answer");
     assert.equal(b.kind, "answer");
     if (a.kind !== "answer" || b.kind !== "answer") return;
-    assert.ok(a.verdict.includes("$170.00"), a.verdict);
+    assert.ok(a.verdict.includes("$170"), a.verdict);
     assert.notEqual(a.verdict, b.verdict);
   });
 
@@ -4253,7 +4253,7 @@ describe("banco · ola 52 — el extremo por abajo oye «más chico» (la Caza I
     if (r.kind !== "answer") return;
     assert.equal(r.family, "extremos");
     assert.ok(r.verdict.includes("«Camisa»"), r.verdict);
-    assert.ok(r.verdict.includes("$50.00"), r.verdict);
+    assert.ok(r.verdict.includes("$50"), r.verdict);
     assert.ok(r.verdict.includes("compra más pequeña"), r.verdict);
   });
 });
@@ -4271,12 +4271,12 @@ describe("banco · ola 51 — la costura bilingüe (la Caza III, agenda b)", () 
     return l;
   }
 
-  it("el promedio en inglés encuentra la renta anotada en español: $450.00, no un cero", () => {
+  it("el promedio en inglés encuentra la renta anotada en español: $450, no un cero", () => {
     const r = ask(libroCostura51("Renta"), "How much do I spend on rent per month?", "en");
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "promedio");
-    assert.ok(r.verdict.includes("$450.00"), r.verdict);
+    assert.ok(r.verdict.includes("$450"), r.verdict);
   });
 
   it("la historia en inglés ya no imprime el cero falso sobre la misma costura", () => {
@@ -4284,8 +4284,8 @@ describe("banco · ola 51 — la costura bilingüe (la Caza III, agenda b)", () 
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "historia");
-    assert.ok(r.verdict.includes("$450.00"), r.verdict);
-    assert.ok(!r.verdict.includes("$0.00"), r.verdict);
+    assert.ok(r.verdict.includes("$450"), r.verdict);
+    assert.ok(!r.verdict.includes("$0"), r.verdict);
   });
 
   it("el conteo en inglés cobra su cifra sobre la costura (la frontera que la Ola 50 declaró)", () => {
@@ -4294,7 +4294,7 @@ describe("banco · ola 51 — la costura bilingüe (la Caza III, agenda b)", () 
     if (r.kind !== "answer") return;
     assert.equal(r.family, "frecuencia");
     assert.ok(r.verdict.includes("1 time"), r.verdict);
-    assert.ok(r.verdict.includes("$450.00"), r.verdict);
+    assert.ok(r.verdict.includes("$450"), r.verdict);
   });
 
   it("la costura cose en los dos sentidos: concepto en inglés, pregunta en español", () => {
@@ -4302,7 +4302,7 @@ describe("banco · ola 51 — la costura bilingüe (la Caza III, agenda b)", () 
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "promedio");
-    assert.ok(r.verdict.includes("$450.00"), r.verdict);
+    assert.ok(r.verdict.includes("$450"), r.verdict);
   });
 });
 
@@ -4342,7 +4342,7 @@ describe("banco · ola 50 — el conteo de eventos en su casa (la Caza III, agen
     if (r.kind !== "answer") return;
     assert.equal(r.family, "frecuencia");
     assert.ok(r.verdict.includes("fue 1 vez"), r.verdict);
-    assert.ok(r.verdict.includes("$450.00"), r.verdict);
+    assert.ok(r.verdict.includes("$450"), r.verdict);
     assert.equal(r.pieces.length, 1);
     assert.equal(r.pieces[0].minor, 45000);
   });
@@ -4385,7 +4385,7 @@ describe("banco · ola 49 — las ausencias con nombre (F6 + F7, la Caza II)", (
     assert.equal(r.family, "falta");
     assert.ok(r.verdict.includes("no lo guarda"), r.verdict);
     assert.ok(r.verdict.includes("el rendimiento"), r.verdict);
-    assert.ok(r.verdict.includes("$600.00"), r.verdict);
+    assert.ok(r.verdict.includes("$600"), r.verdict);
   });
 
   it("el rendimiento anotado como ingreso se suma y se responde de verdad", () => {
@@ -4393,7 +4393,7 @@ describe("banco · ola 49 — las ausencias con nombre (F6 + F7, la Caza II)", (
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "falta");
-    assert.ok(r.verdict.includes("$15.00"), r.verdict);
+    assert.ok(r.verdict.includes("$15"), r.verdict);
     assert.ok(r.verdict.includes("tienes anotados"), r.verdict);
   });
 
@@ -4413,7 +4413,7 @@ describe("banco · ola 49 — las ausencias con nombre (F6 + F7, la Caza II)", (
     assert.equal(r.kind, "answer", JSON.stringify(r).slice(0, 200));
     if (r.kind !== "answer") return;
     assert.equal(r.family, "historia");
-    assert.ok(r.verdict.includes("$360.00"), r.verdict);
+    assert.ok(r.verdict.includes("$360"), r.verdict);
   });
 
   it("«pagué de X» sin la línea: la ausencia se nombra, no se disfraza", () => {
@@ -4431,7 +4431,7 @@ describe("ola 57 · el porcentaje de una cifra, en dígitos y en palabras — pu
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "calculadora");
-    assert.ok(r.verdict.includes("$225.00"), r.verdict);
+    assert.ok(r.verdict.includes("$225"), r.verdict);
     assert.deepEqual(r.pieces.map((x) => x.minor), [150000, 22500]);
   });
   it("CAP02: «What's the 10 percent of $355?» — la puerta oye «percent»", () => {
@@ -4445,19 +4445,19 @@ describe("ola 57 · el porcentaje de una cifra, en dígitos y en palabras — pu
     const r = ask(ledger, "¿Cuánto es el 20% de mil quinientos?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
-    assert.ok(r.verdict.includes("$300.00"), r.verdict);
+    assert.ok(r.verdict.includes("$300"), r.verdict);
   });
   it("primo EN en palabras enteras: «ten percent of three hundred dollars»", () => {
     const r = ask(ledger, "What's the ten percent of three hundred dollars?", "en");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
-    assert.ok(r.verdict.includes("$30.00"), r.verdict);
+    assert.ok(r.verdict.includes("$30"), r.verdict);
   });
   it("primo: «el cincuenta por ciento de doscientos» y la base en córdobas convierte", () => {
     const r = ask(ledger, "¿Cuál es el cincuenta por ciento de doscientos?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
-    assert.ok(r.verdict.includes("$100.00"), r.verdict);
+    assert.ok(r.verdict.includes("$100"), r.verdict);
     const nio = ask(ledger, "¿Cuál es el diez por ciento de mil córdobas?");
     assert.equal(nio.kind, "answer");
     if (nio.kind !== "answer") return;
@@ -4475,13 +4475,13 @@ describe("ola 58 · el hipotético con signo: cada monto obedece a su verbo — 
     if (r.kind !== "answer") return;
     assert.equal(r.family, "hipotetico");
     // CORRECCIÓN DE LA CAMPAÑA (Ola 67): la expectativa vieja
-    // ($3,099.00) consagraba un defecto — el lector no oía la
+    // ($3,099) consagraba un defecto — el lector no oía la
     // moneda nombrada porque el texto llegaba con acento y la
     // detección de «córdobas» fallaba, así que los 1800 se leían
     // como dólares. La doctrina de la moneda (la cena en
     // córdobas, 2026-11-23) manda oír la moneda nombrada:
     // C$1,800 a la tasa del libro son $49.15, y la cuenta final
-    // es $1,299.00 + $49.15 = $1,348.15.
+    // es $1,299 + $49.15 = $1,348.15.
     assert.ok(r.verdict.includes("$1,348.15"), r.verdict);
     assert.ok(r.verdict.includes("$49.15"), r.verdict);
     assert.ok(r.verdict.includes("entrarían"), r.verdict);
@@ -4491,15 +4491,15 @@ describe("ola 58 · el hipotético con signo: cada monto obedece a su verbo — 
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "hipotetico");
-    assert.ok(r.verdict.includes("$1,399.00"), r.verdict);
+    assert.ok(r.verdict.includes("$1,399"), r.verdict);
   });
   it("CAP08: «si ingreso 1200 y muevo 300 a mis ahorros» — la diana son los ahorros y el ingreso va a cuentas", () => {
     const r = ask(ledger, "Si ingreso 1200 dólares y muevo 300 a mis ahorros, cuánto tengo en mis ahorros?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "hipotetico");
-    assert.ok(r.verdict.includes("$1,599.00"), r.verdict);
-    assert.ok(r.verdict.includes("$1,200.00"), r.verdict);
+    assert.ok(r.verdict.includes("$1,599"), r.verdict);
+    assert.ok(r.verdict.includes("$1,200"), r.verdict);
     assert.ok(!/factibilidad|no puedes/i.test(r.verdict), r.verdict);
   });
   it("CAP05: «if I pay $100 and then earn $200, what's the difference?» — la resta firmada", () => {
@@ -4507,7 +4507,7 @@ describe("ola 58 · el hipotético con signo: cada monto obedece a su verbo — 
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "calculadora");
-    assert.ok(r.verdict.includes("$100.00"), r.verdict);
+    assert.ok(r.verdict.includes("$100"), r.verdict);
     assert.ok(r.verdict.includes("in your favor"), r.verdict);
   });
   it("primo: la diferencia en español — «si gasto 100 y gano 250»", () => {
@@ -4515,7 +4515,7 @@ describe("ola 58 · el hipotético con signo: cada monto obedece a su verbo — 
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "calculadora");
-    assert.ok(r.verdict.includes("$150.00"), r.verdict);
+    assert.ok(r.verdict.includes("$150"), r.verdict);
     assert.ok(r.verdict.includes("a tu favor"), r.verdict);
   });
   it("primo EN: «if I earn $300 more, how much would I have left?» — la entrada camina sobre la queda", () => {
@@ -4534,28 +4534,28 @@ describe("ola 59 · la proyección de ahorro: el aporte repetido contra el horiz
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "proyeccion");
-    assert.ok(r.verdict.includes("$2,299.00"), r.verdict);
+    assert.ok(r.verdict.includes("$2,299"), r.verdict);
   });
   it("CAP04: «if I save $500 each month… end of the year» — 2 meses completos", () => {
     const r = ask(ledger, "If I save $500 each month, how much would I have by the end of the year?", "en");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "proyeccion");
-    assert.ok(r.verdict.includes("$2,299.00"), r.verdict);
+    assert.ok(r.verdict.includes("$2,299"), r.verdict);
   });
   it("CAP10: «ahorro doscientos mensuales, ¿cuánto para diciembre?»", () => {
     const r = ask(ledger, "Si ahorro doscientos dólares mensuales, ¿cuánto tendría para diciembre?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "proyeccion");
-    assert.ok(r.verdict.includes("$1,699.00"), r.verdict);
+    assert.ok(r.verdict.includes("$1,699"), r.verdict);
   });
   it("CAP12: «comenzara a ahorrar quinientos semanales… a fin de mes» — cabe 1 aporte", () => {
     const r = ask(ledger, "Si comenzara a ahorrar quinientos dólares semanales, ¿cuánto tendría a fin de mes?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "proyeccion");
-    assert.ok(r.verdict.includes("$1,799.00"), r.verdict);
+    assert.ok(r.verdict.includes("$1,799"), r.verdict);
   });
   it("CAP09: sin cadencia, pregunta de vuelta — y con el pin «cad:monthly» proyecta 60 meses", () => {
     const q = "Si ahorro mil doscientos, ¿cuánto tendría en cinco años?";
@@ -4568,7 +4568,7 @@ describe("ola 59 · la proyección de ahorro: el aporte repetido contra el horiz
     assert.equal(back.kind, "answer");
     if (back.kind !== "answer") return;
     assert.equal(back.family, "proyeccion");
-    assert.ok(back.verdict.includes("$73,299.00"), back.verdict);
+    assert.ok(back.verdict.includes("$73,299"), back.verdict);
   });
   it("CAP11: sin cadencia, pregunta de vuelta — y con «cad:once» es un solo apartado", () => {
     const q = "Si ahorro doscientos, ¿cuánto tendría a fin de año?";
@@ -4579,14 +4579,14 @@ describe("ola 59 · la proyección de ahorro: el aporte repetido contra el horiz
     assert.equal(back.kind, "answer");
     if (back.kind !== "answer") return;
     assert.equal(back.family, "proyeccion");
-    assert.ok(back.verdict.includes("$1,499.00"), back.verdict);
+    assert.ok(back.verdict.includes("$1,499"), back.verdict);
   });
   it("primo: quincenal — «ahorro $50 cada quincena… a fin de año» caben 5", () => {
     const r = ask(ledger, "Si ahorro $50 cada quincena, ¿cuánto tendría a fin de año?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "proyeccion");
-    assert.ok(r.verdict.includes("$1,549.00"), r.verdict);
+    assert.ok(r.verdict.includes("$1,549"), r.verdict);
   });
   it("primo: sin período completo que quepa, se dice — «cada año… en 6 meses»", () => {
     const r = ask(ledger, "Si ahorro 1000 cada año, ¿cuánto tendría en 6 meses?");
@@ -4641,7 +4641,7 @@ describe("ola 60 · las preguntas de dos hechos — puerto de la línea Q&A", ()
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "extremos");
-    assert.ok(r.verdict.includes("$170.00"), r.verdict);
+    assert.ok(r.verdict.includes("$170"), r.verdict);
     assert.ok(r.verdict.includes("$24.57"), r.verdict);
     assert.ok(r.verdict.includes("$145.43"), r.verdict);
   });
@@ -4650,7 +4650,7 @@ describe("ola 60 · las preguntas de dos hechos — puerto de la línea Q&A", ()
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "ahorros");
-    assert.ok(r.verdict.includes("$500.00"), r.verdict);
+    assert.ok(r.verdict.includes("$500"), r.verdict);
     assert.ok(r.verdict.includes("$324.56"), r.verdict);
     assert.ok(r.verdict.includes("33.5%"), r.verdict);
   });
@@ -4711,46 +4711,46 @@ describe("ola 61 · la clase nombrada manda (el área de ahorros, pedida por Osc
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "ahorros");
-    assert.ok(r.verdict.includes("En tu retiro tienes $800.00"), r.verdict);
+    assert.ok(r.verdict.includes("En tu retiro tienes $800"), r.verdict);
   });
   it("la meta manda su cifra: el bolsillo Meta existe para el Asesor", () => {
     const r = ask(ledger, "¿Cuánto tengo en mi meta?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
-    assert.ok(r.verdict.includes("En tu meta tienes $300.00"), r.verdict);
+    assert.ok(r.verdict.includes("En tu meta tienes $300"), r.verdict);
   });
   it("el fondo de emergencia abre con su bolsillo y sigue con el colchón: dos cifras, ninguna escondida", () => {
     const r = ask(ledger, "¿Cuánto tengo en mi fondo de emergencia?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
-    assert.ok(r.verdict.includes("bolsillo de emergencia tienes $900.00"), r.verdict);
+    assert.ok(r.verdict.includes("bolsillo de emergencia tienes $900"), r.verdict);
     assert.ok(r.verdict.includes("colchón"), r.verdict);
   });
   it("el bolsillo por su nombre: «¿cuánto tengo guardado para el viaje?»", () => {
     const r = ask(ledger, "¿Cuánto tengo guardado para el viaje?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
-    assert.ok(r.verdict.includes("Viaje") && r.verdict.includes("$150.00"), r.verdict);
+    assert.ok(r.verdict.includes("Viaje") && r.verdict.includes("$150"), r.verdict);
   });
   it("todas mis cuentas: la cifra es la de las cuentas, no la del ahorro entero", () => {
     const r = ask(ledger, "¿Cuánto tengo en todas mis cuentas?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
-    assert.ok(r.verdict.includes("En tus cuentas tienes $3,299.00"), r.verdict);
+    assert.ok(r.verdict.includes("En tus cuentas tienes $3,299"), r.verdict);
   });
   it("el flujo por clase: «¿cuánto aparté para emergencias este mes?» se mide sobre su bolsillo", () => {
     const r = ask(ledger, "¿Cuánto aparté para emergencias este mes?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
-    assert.ok(r.verdict.includes("apartaste $500.00"), r.verdict);
-    assert.ok(r.verdict.includes("$900.00"), r.verdict);
+    assert.ok(r.verdict.includes("apartaste $500"), r.verdict);
+    assert.ok(r.verdict.includes("$900"), r.verdict);
   });
   it("la falta para la meta: el bolsillo responde y la ausencia de destino se dice, no se inventa", () => {
     const r = ask(ledger, "¿Cuánto me falta para mi meta?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "ahorros");
-    assert.ok(r.verdict.includes("$300.00"), r.verdict);
+    assert.ok(r.verdict.includes("$300"), r.verdict);
     assert.ok(r.verdict.includes("no guarda una cifra de destino"), r.verdict);
   });
   it("la guarda espejo: «¿cuánto gasté en emergencias?» no es del stock", () => {
@@ -4760,10 +4760,10 @@ describe("ola 61 · la clase nombrada manda (el área de ahorros, pedida por Osc
   it("espejo EN: retirement, goal y accounts mandan sus cifras", () => {
     const a = ask(ledger, "How much do I have in my retirement savings?", "en");
     assert.equal(a.kind, "answer");
-    if (a.kind === "answer") assert.ok(a.verdict.includes("In your retirement you have $800.00"), a.verdict);
+    if (a.kind === "answer") assert.ok(a.verdict.includes("In your retirement you have $800"), a.verdict);
     const b = ask(ledger, "How much do I have in all my accounts?", "en");
     assert.equal(b.kind, "answer");
-    if (b.kind === "answer") assert.ok(b.verdict.includes("In your accounts you have $3,299.00"), b.verdict);
+    if (b.kind === "answer") assert.ok(b.verdict.includes("In your accounts you have $3,299"), b.verdict);
   });
 });
 
@@ -4800,50 +4800,50 @@ describe("ola 63 · sacar y meter con nombre (el área de ahorros, 2026-11-24) �
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "ahorros");
-    assert.ok(r.verdict.includes("de tu fondo de emergencia lo deja en $700.00"), r.verdict);
-    assert.ok(r.verdict.includes("$5,099.00"), r.verdict);
+    assert.ok(r.verdict.includes("de tu fondo de emergencia lo deja en $700"), r.verdict);
+    assert.ok(r.verdict.includes("$5,099"), r.verdict);
   });
   it("sacar de una cuenta nombrada: PayPal responde por su saldo", () => {
     const r = ask(ledger, "¿Puedo sacar $100 de PayPal?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
-    assert.ok(r.verdict.includes("de PayPal lo deja en $1,199.00"), r.verdict);
+    assert.ok(r.verdict.includes("de PayPal lo deja en $1,199"), r.verdict);
   });
   it("apartar más a una clase: la emergencia pasaría de $900 a $1,000", () => {
     const r = ask(ledger, "Si aparto $100 más a mi emergencia, ¿cuánto tendría en emergencias?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "ahorros");
-    assert.ok(r.verdict.includes("pasaría de $900.00 a $1,000.00"), r.verdict);
+    assert.ok(r.verdict.includes("pasaría de $900 a $1,000"), r.verdict);
   });
   it("«si saco de mi retiro» ya no pide la cuenta de vuelta: la clase es la fuente", () => {
     const r = ask(ledger, "Si saco $300 de mi retiro, ¿cuánto me quedaría en el retiro?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "ahorros");
-    assert.ok(r.verdict.includes("de tu retiro lo deja en $500.00"), r.verdict);
+    assert.ok(r.verdict.includes("de tu retiro lo deja en $500"), r.verdict);
   });
   it("el exceso contra la clase se dice contra la clase: sacar $2,000 de un retiro de $800, no", () => {
     const r = ask(ledger, "¿Puedo sacar $2000 de mi retiro?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.ok(r.verdict.includes("No, de tu retiro"), r.verdict);
-    assert.ok(r.verdict.includes("$800.00"), r.verdict);
+    assert.ok(r.verdict.includes("$800"), r.verdict);
   });
   it("el guardián: «sacar de mis ahorros» sin nombre sigue por la rama del total", () => {
     const r = ask(ledger, "¿Puedo sacar $200 de mis ahorros?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "ahorros");
-    assert.ok(r.verdict.includes("te deja $5,099.00 guardados"), r.verdict);
+    assert.ok(r.verdict.includes("te deja $5,099 guardados"), r.verdict);
   });
   it("espejo EN: take out of the emergency fund y add to it caminan contra el fondo", () => {
     const a = ask(ledger, "Can I take $200 out of my emergency fund?", "en");
     assert.equal(a.kind, "answer");
-    if (a.kind === "answer") assert.ok(a.verdict.includes("leaves it at $700.00"), a.verdict);
+    if (a.kind === "answer") assert.ok(a.verdict.includes("leaves it at $700"), a.verdict);
     const b = ask(ledger, "If I add $100 more to my emergency fund, how much would I have in emergencies?", "en");
     assert.equal(b.kind, "answer");
-    if (b.kind === "answer") assert.ok(b.verdict.includes("would go from $900.00 to $1,000.00"), b.verdict);
+    if (b.kind === "answer") assert.ok(b.verdict.includes("would go from $900 to $1,000"), b.verdict);
   });
 });
 
@@ -4879,20 +4879,20 @@ describe("ola 62 · las comparaciones y el más grande del ahorro (2026-11-24) �
     if (r.kind !== "answer") return;
     assert.equal(r.family, "ahorros");
     assert.ok(r.verdict.includes("Tienes más en tu fondo de emergencia"), r.verdict);
-    assert.ok(r.verdict.includes("$900.00") && r.verdict.includes("$800.00") && r.verdict.includes("$100.00"), r.verdict);
+    assert.ok(r.verdict.includes("$900") && r.verdict.includes("$800") && r.verdict.includes("$100"), r.verdict);
   });
   it("la comparación entre cuentas por nombre: Banco contra PayPal", () => {
     const r = ask(ledger, "¿Tengo más en el Banco o en PayPal?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.ok(r.verdict.includes("Tienes más en Banco"), r.verdict);
-    assert.ok(r.verdict.includes("$2,000.00") && r.verdict.includes("$1,299.00"), r.verdict);
+    assert.ok(r.verdict.includes("$2,000") && r.verdict.includes("$1,299"), r.verdict);
   });
   it("el más grande entre todo el guardado, con su escolta", () => {
     const r = ask(ledger, "¿Cuál de mis ahorros es el más grande?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
-    assert.ok(r.verdict.includes("Banco") && r.verdict.includes("$2,000.00"), r.verdict);
+    assert.ok(r.verdict.includes("Banco") && r.verdict.includes("$2,000"), r.verdict);
     assert.ok(r.verdict.includes("PayPal"), r.verdict);
   });
   it("la cuenta con más dinero: solo compiten las cuentas", () => {
@@ -4900,13 +4900,13 @@ describe("ola 62 · las comparaciones y el más grande del ahorro (2026-11-24) �
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "ahorros");
-    assert.ok(r.verdict.includes("Banco") && r.verdict.includes("$2,000.00"), r.verdict);
+    assert.ok(r.verdict.includes("Banco") && r.verdict.includes("$2,000"), r.verdict);
   });
   it("espejo EN: which account holds the most money", () => {
     const r = ask(ledger, "Which account holds the most money?", "en");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
-    assert.ok(r.verdict.includes("Banco") && r.verdict.includes("$2,000.00"), r.verdict);
+    assert.ok(r.verdict.includes("Banco") && r.verdict.includes("$2,000"), r.verdict);
   });
   it("el guardián: «ahorros o deudas» sigue en su rama de siempre, no en la comparación", () => {
     const r = ask(ledger, "¿Me conviene ahorrar o pagar deudas?");
@@ -4941,7 +4941,7 @@ describe("ola 64 · el seguro de vida es ciudadano, no ahorro (2026-11-24) — p
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "seguro");
-    assert.ok(r.verdict.includes("$85.00"), r.verdict);
+    assert.ok(r.verdict.includes("$85"), r.verdict);
     assert.ok(r.verdict.includes("día 15"), r.verdict);
     assert.ok(r.verdict.includes("Banco"), r.verdict);
   });
@@ -4992,7 +4992,7 @@ describe("ola 64 · el seguro de vida es ciudadano, no ahorro (2026-11-24) — p
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "historia");
-    assert.ok(r.verdict.includes("$85.00"), r.verdict);
+    assert.ok(r.verdict.includes("$85"), r.verdict);
   });
   it("sin plan configurado, la respuesta dice qué dato falta en vez de inventarlo", () => {
     const bare = createInitial("es", "oscuro");
@@ -5008,7 +5008,7 @@ describe("ola 64 · el seguro de vida es ciudadano, no ahorro (2026-11-24) — p
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "seguro");
-    assert.ok(r.verdict.includes("$85.00") && r.verdict.includes("day 15"), r.verdict);
+    assert.ok(r.verdict.includes("$85") && r.verdict.includes("day 15"), r.verdict);
   });
 });
 
@@ -5019,7 +5019,7 @@ describe("olas 65-67 · la campaña de mutaciones (la onda hostil y la onda amig
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "ahorros");
-    assert.ok(r.verdict.includes("$1,299.00"), r.verdict);
+    assert.ok(r.verdict.includes("$1,299"), r.verdict);
   });
   it("OLA 65 · «¿Qué saes hacer?» llega a capacidades: la errata se repara a la palabra entera", () => {
     const r = ask(ledger, "¿Qué saes hacer?");
@@ -5042,10 +5042,10 @@ describe("olas 65-67 · la campaña de mutaciones (la onda hostil y la onda amig
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "deudas");
-    assert.ok(r.verdict.includes("$300.00"), r.verdict);
+    assert.ok(r.verdict.includes("$300"), r.verdict);
     const a = ask(ledger, "¿Cuánto me debe Ana?");
     assert.equal(a.kind, "answer");
-    if (a.kind === "answer") assert.ok(a.verdict.includes("$100.00"), a.verdict);
+    if (a.kind === "answer") assert.ok(a.verdict.includes("$100"), a.verdict);
   });
   it("OLA 65 · «set aside» jamás se repara a «sent aside»: la frase inglesa queda intacta", () => {
     const r = ask(ledger, "How much do I have set aside?", "en");
@@ -5135,7 +5135,7 @@ describe("banco · ola 68: el cargo suelto (el comercio, el no reconocido, el do
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "cargo");
-    assert.ok(r.verdict.includes("Televisor") && r.verdict.includes("$350.00"), r.verdict);
+    assert.ok(r.verdict.includes("Televisor") && r.verdict.includes("$350"), r.verdict);
   });
 
   it("el cargo no reconocido: se identifica y la nota declara el límite (la disputa va con el banco)", () => {
@@ -5161,7 +5161,7 @@ describe("banco · ola 68: el cargo suelto (el comercio, el no reconocido, el do
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "cargo");
-    assert.ok(r.verdict.includes("Súper") && r.verdict.includes("$250.00"), r.verdict);
+    assert.ok(r.verdict.includes("Súper") && r.verdict.includes("$250"), r.verdict);
   });
 
   it("la fuente con cuenta anotada: «¿El cargo del súper fue con tarjeta o de mi cuenta?» nombra el Banco", () => {
@@ -5234,7 +5234,7 @@ describe("banco · ola 69: la tasa de ahorro contra la referencia (la propia y l
     if (r.kind !== "answer") return;
     assert.equal(r.family, "tasa");
     assert.ok(r.verdict.includes("20%"), r.verdict);
-    assert.ok(r.verdict.includes("$200.00") && r.verdict.includes("$1,000.00"), r.verdict);
+    assert.ok(r.verdict.includes("$200") && r.verdict.includes("$1,000"), r.verdict);
   });
 
   it("las dos referencias, en su orden: el promedio propio (15%) primero y la regla publicada nombrada después", () => {
@@ -5395,7 +5395,7 @@ describe("banco · ola 71: el reparto sobre lo anotado (la marca que falta)", ()
     const r = ask(libroRep71(), "¿Cuánto puso cada uno en la cena?");
     if (r.kind !== "answer") assert.fail("debió responder");
     assert.equal(r.family, "falta");
-    assert.ok(r.verdict.includes("$90.00"), r.verdict);
+    assert.ok(r.verdict.includes("$90"), r.verdict);
     assert.ok(r.verdict.includes("no marca esa línea como compartida"), r.verdict);
     // RE-APUNTE 1.3.489 (con acta): la nota de la falta ya no dice
     // que la marca «quedó especificada» — la marca existe y la nota
@@ -5408,7 +5408,7 @@ describe("banco · ola 71: el reparto sobre lo anotado (la marca que falta)", ()
     const r = ask(libroRep71(), "¿Cuánto me toca de la cena si éramos tres?");
     if (r.kind !== "answer") assert.fail("debió responder");
     assert.equal(r.family, "falta");
-    assert.ok(!r.verdict.includes("$30.00"), r.verdict);
+    assert.ok(!r.verdict.includes("$30"), r.verdict);
   });
 
   it("la forma general: sin nombre, la falta dice que ninguna línea lleva la marca", () => {
@@ -5516,24 +5516,24 @@ describe("banco · ola 72B: el hipotético cerrado (la caza del teléfono de Osc
     const r = ask(fixture(), "¿Si tengo 200 pesos y los gasto, cuánto me queda?");
     if (r.kind !== "answer") assert.fail("debió responder");
     assert.equal(r.family, "hipotetico");
-    assert.equal(r.verdict, "Te quedan C$0.00: tienes C$200.00 y gastas C$200.00.");
+    assert.equal(r.verdict, "Te quedan C$0: tienes C$200 y gastas C$200.");
     assert.ok((r.note ?? "").includes("tu libro no entra en este cálculo"), r.note ?? "");
   });
 
   it("las dos mitades y el sobregasto: la aritmética de la pregunta, no la del libro", () => {
     const a = ask(fixture(), "Si tengo 500 y gasto 200, ¿cuánto me queda?");
     if (a.kind !== "answer") assert.fail("debió responder");
-    assert.equal(a.verdict, "Te quedan $300.00: tienes $500.00 y gastas $200.00.");
+    assert.equal(a.verdict, "Te quedan $300: tienes $500 y gastas $200.");
     const b = ask(fixture(), "Si tuviera 1000 y gastara 250, ¿cuánto me quedaría?");
     if (b.kind !== "answer") assert.fail("debió responder");
-    assert.equal(b.verdict, "Te quedan $750.00: tienes $1,000.00 y gastas $250.00.");
+    assert.equal(b.verdict, "Te quedan $750: tienes $1,000 y gastas $250.");
     const c = ask(fixture(), "Si tengo 200 y gasto 250, ¿cuánto me queda?");
     if (c.kind !== "answer") assert.fail("debió responder");
-    assert.ok(c.verdict.includes("-$50.00"), c.verdict);
-    assert.ok(c.verdict.includes("más de los $200.00 que tienes"), c.verdict);
+    assert.ok(c.verdict.includes("-$50"), c.verdict);
+    assert.ok(c.verdict.includes("más de los $200 que tienes"), c.verdict);
     const d = ask(fixture(), "Si tengo doscientos pesos y los gasto, ¿cuánto me queda?");
     if (d.kind !== "answer") assert.fail("debió responder");
-    assert.equal(d.verdict, "Te quedan C$0.00: tienes C$200.00 y gastas C$200.00.");
+    assert.equal(d.verdict, "Te quedan C$0: tienes C$200 y gastas C$200.");
   });
 
   it("los guardianes: sin «tengo» manda el libro, y la cuenta nombrada no se cierra", () => {
@@ -5552,23 +5552,23 @@ describe("banco · ola 72C: la premisa con «tengo» (el frente ambiguo, clase 1
     const r = ask(fixture(), "Si tengo 300 en mi cuenta y gasto 100, ¿cuánto me queda?");
     if (r.kind !== "answer") assert.fail("debió responder");
     assert.equal(r.family, "hipotetico");
-    assert.equal(r.verdict, "Partiendo de los $300.00 que dices tener en tu cuenta: si gastas $100.00, te quedan $200.00.");
+    assert.equal(r.verdict, "Partiendo de los $300 que dices tener en tu cuenta: si gastas $100, te quedan $200.");
     // el libro trae otra cifra en su única cuenta y la nota la confronta
-    assert.ok((r.note ?? "").includes("$1,299.00"), r.note ?? "");
-    assert.ok((r.note ?? "").includes("$1,199.00"), r.note ?? "");
+    assert.ok((r.note ?? "").includes("$1,299"), r.note ?? "");
+    assert.ok((r.note ?? "").includes("$1,199"), r.note ?? "");
     const b = ask(fixture(), "Si tengo 200 dólares en mi cuenta y me gasto 50, ¿cuánto me queda?");
     if (b.kind !== "answer") assert.fail("debió responder");
-    assert.equal(b.verdict, "Partiendo de los $200.00 que dices tener en tu cuenta: si gastas $50.00, te quedan $150.00.");
+    assert.equal(b.verdict, "Partiendo de los $200 que dices tener en tu cuenta: si gastas $50, te quedan $150.");
   });
 
   it("la premisa que nombra PayPal corre con la cifra del usuario y confronta la del libro", () => {
     const r = ask(fixture(), "Si tengo 300 en PayPal y gasto 100, ¿cuánto me queda?");
     if (r.kind !== "answer") assert.fail("debió responder");
-    assert.equal(r.verdict, "Partiendo de los $300.00 que dices tener en PayPal: si gastas $100.00, te quedan $200.00.");
-    assert.ok((r.note ?? "").includes("tu libro trae $1,299.00 en PayPal"), r.note ?? "");
+    assert.equal(r.verdict, "Partiendo de los $300 que dices tener en PayPal: si gastas $100, te quedan $200.");
+    assert.ok((r.note ?? "").includes("tu libro trae $1,299 en PayPal"), r.note ?? "");
     const ok = ask(fixture(), "Tengo 1299 en PayPal y gasto 300, ¿cuánto me queda?");
     if (ok.kind !== "answer") assert.fail("debió responder");
-    assert.equal(ok.verdict, "Partiendo de los $1,299.00 que dices tener en PayPal: si gastas $300.00, te quedan $999.00.");
+    assert.equal(ok.verdict, "Partiendo de los $1,299 que dices tener en PayPal: si gastas $300, te quedan $999.");
     assert.ok((ok.note ?? "").includes("van de acuerdo"), ok.note ?? "");
   });
 
@@ -5576,25 +5576,25 @@ describe("banco · ola 72C: la premisa con «tengo» (el frente ambiguo, clase 1
     const r = ask(fixture(), "Tengo 200 y gasto 50, ¿cuánto me queda?");
     if (r.kind !== "answer") assert.fail("debió responder");
     assert.equal(r.family, "hipotetico");
-    assert.equal(r.verdict, "Te quedan $150.00: tienes $200.00 y gastas $50.00.");
+    assert.equal(r.verdict, "Te quedan $150: tienes $200 y gastas $50.");
     const b = ask(fixture(), "Tengo 200 en el banco y los gasto todos, ¿cuánto me queda?");
     if (b.kind !== "answer") assert.fail("debió responder");
-    assert.equal(b.verdict, "Partiendo de los $200.00 que dices tener en el banco: si gastas $200.00, te quedan $0.00.");
+    assert.equal(b.verdict, "Partiendo de los $200 que dices tener en el banco: si gastas $200, te quedan $0.");
     assert.ok((b.note ?? "").includes("declarada como premisa"), b.note ?? "");
   });
 
   it("lo cerrado cede cuando la frase trae otro signo: la entrada también camina", () => {
     const r = ask(fixture(), "Si tengo 500 y me entran 200 y gasto 100, ¿cuánto me queda?");
     if (r.kind !== "answer") assert.fail("debió responder");
-    assert.ok(r.verdict.includes("$600.00"), r.verdict);
-    assert.ok(r.verdict.includes("los $500.00 que dices tener"), r.verdict);
-    assert.ok(r.verdict.includes("los $200.00 que entrarían"), r.verdict);
+    assert.ok(r.verdict.includes("$600"), r.verdict);
+    assert.ok(r.verdict.includes("los $500 que dices tener"), r.verdict);
+    assert.ok(r.verdict.includes("los $200 que entrarían"), r.verdict);
   });
 
   it("el «sí» con tilde se lee como confirmación y se declara, sin cambiar la cuenta", () => {
     const r = ask(fixture(), "Sí, tengo 200 pesos y los gasto, ¿cuánto me queda?");
     if (r.kind !== "answer") assert.fail("debió responder");
-    assert.equal(r.verdict, "Te quedan C$0.00: tienes C$200.00 y gastas C$200.00.");
+    assert.equal(r.verdict, "Te quedan C$0: tienes C$200 y gastas C$200.");
     assert.ok((r.note ?? "").includes("tu confirmación"), r.note ?? "");
   });
 
@@ -5647,7 +5647,7 @@ describe("banco · ola 73: la frontera, dicha en voz alta", () => {
     if (r.kind !== "answer") assert.fail("debió responder");
     assert.equal(r.family, "frontera");
     assert.ok(r.verdict.includes("consejo de inversión"), r.verdict);
-    assert.ok(r.verdict.includes("$1,299.00 apartado"), r.verdict);
+    assert.ok(r.verdict.includes("$1,299 apartado"), r.verdict);
     assert.ok(!r.verdict.startsWith("En ahorros tienes"), r.verdict);
     const b = ask(fixture(), "¿En qué me conviene invertir mi dinero?");
     if (b.kind !== "answer") assert.fail("debió responder");
@@ -5664,7 +5664,7 @@ describe("banco · ola 73: la frontera, dicha en voz alta", () => {
     if (r.kind !== "answer") assert.fail("debió responder");
     assert.equal(r.family, "frontera");
     assert.ok(r.verdict.includes("no es mi oficio"), r.verdict);
-    assert.ok(r.verdict.includes("$450.00 pagados en impuestos"), r.verdict);
+    assert.ok(r.verdict.includes("$450 pagados en impuestos"), r.verdict);
     const d = ask(l, "¿Puedo deducir la renta de mis impuestos?");
     if (d.kind !== "answer") assert.fail("debió responder");
     assert.equal(d.family, "frontera");
@@ -5679,7 +5679,7 @@ describe("banco · ola 73: la frontera, dicha en voz alta", () => {
     if (r.kind !== "answer") assert.fail("debió responder");
     assert.equal(r.family, "frontera");
     assert.ok(r.verdict.includes("yo no soy abogado"), r.verdict);
-    assert.ok(r.verdict.includes("en tarjetas debes $1,200.00"), r.verdict);
+    assert.ok(r.verdict.includes("en tarjetas debes $1,200"), r.verdict);
     const p = ask(libroFrontera73(), "¿Cómo subo mi puntaje de crédito?");
     if (p.kind !== "answer") assert.fail("debió responder");
     assert.equal(p.family, "frontera");
@@ -5694,8 +5694,8 @@ describe("banco · ola 73: la frontera, dicha en voz alta", () => {
     if (r.kind !== "answer") assert.fail("debió responder");
     assert.equal(r.family, "frontera");
     assert.ok(r.verdict.includes("no lo fallo yo"), r.verdict);
-    assert.ok(r.verdict.includes("$800.00 este mes"), r.verdict);
-    assert.ok(r.verdict.includes("$1,299.00 apartado"), r.verdict);
+    assert.ok(r.verdict.includes("$800 este mes"), r.verdict);
+    assert.ok(r.verdict.includes("$1,299 apartado"), r.verdict);
   });
 
   it("los guardianes: la tasa de ahorro no es frontera, y clasificar nombra la familia", () => {
@@ -5743,10 +5743,10 @@ describe("banco · caza del teléfono 2026-11-25: la calculadora desnuda y el qu
     const pct = ask(fixture(), "¿Cuánto es el 15 por ciento de 200?");
     if (pct.kind !== "answer") assert.fail("debió responder");
     assert.equal(pct.family, "calculadora");
-    assert.ok(pct.verdict.includes("$30.00"), pct.verdict);
+    assert.ok(pct.verdict.includes("$30"), pct.verdict);
     const suma = ask(fixture(), "¿Cuánto es 5 más 3?");
     if (suma.kind !== "answer") assert.fail("debió responder");
-    assert.ok(suma.verdict.includes("$8.00"), suma.verdict);
+    assert.ok(suma.verdict.includes("$8"), suma.verdict);
   });
 
   it("el quién con ventana: la lista es del período traído, no el patrón de siempre", () => {
@@ -5759,13 +5759,13 @@ describe("banco · caza del teléfono 2026-11-25: la calculadora desnuda y el qu
     const r = ask(l, "¿A quién le envié remesas el mes pasado?");
     if (r.kind !== "answer") assert.fail("debió responder");
     assert.equal(r.family, "remesas");
-    assert.ok(r.verdict.includes("Mamá $170.00 (1 envío)"), r.verdict);
-    assert.ok(r.verdict.includes("Papá $50.00 (1 envío)"), r.verdict);
+    assert.ok(r.verdict.includes("Mamá $170 (1 envío)"), r.verdict);
+    assert.ok(r.verdict.includes("Papá $50 (1 envío)"), r.verdict);
     assert.ok(!r.verdict.includes("remesa mayor"), r.verdict);
-    assert.ok(!r.verdict.includes("$300.00"), r.verdict);
+    assert.ok(!r.verdict.includes("$300"), r.verdict);
     const now = ask(l, "¿A quién le envié remesas este mes?");
     if (now.kind !== "answer") assert.fail("debió responder");
-    assert.ok(now.verdict.includes("Mamá $170.00 (1 envío)"), now.verdict);
+    assert.ok(now.verdict.includes("Mamá $170 (1 envío)"), now.verdict);
     assert.ok(!now.verdict.includes("Papá"), now.verdict);
     const vacia = ask(l, "¿A quién le envié remesas en agosto?");
     if (vacia.kind !== "answer") assert.fail("debió responder");
@@ -5773,7 +5773,7 @@ describe("banco · caza del teléfono 2026-11-25: la calculadora desnuda y el qu
     assert.ok(vacia.verdict.includes("último envío anotado fue a Mamá"), vacia.verdict);
     const en = ask(l, "Who did I send remittances to last month?", "en");
     if (en.kind !== "answer") assert.fail("debió responder");
-    assert.ok(en.verdict.includes("Papá $50.00 (1 send)"), en.verdict);
+    assert.ok(en.verdict.includes("Papá $50 (1 send)"), en.verdict);
   });
 });
 
@@ -5854,14 +5854,14 @@ describe("banco · ola P2 (prejuicio) — el stock no es el flujo", () => {
     const r = ask(l, "¿Cuánto ahorro tengo?");
     if (r.kind !== "answer") assert.fail("debió responder");
     assert.equal(r.family, "ahorros");
-    assert.ok(r.verdict.includes("$1,299.00"), r.verdict);
+    assert.ok(r.verdict.includes("$1,299"), r.verdict);
     assert.ok(!/promedio|average/i.test(r.verdict), r.verdict);
     const bare = ask(l, "¿Cuánto ahorro?");
     if (bare.kind !== "answer") assert.fail("debió responder");
-    assert.ok(bare.verdict.includes("$1,299.00"), bare.verdict);
+    assert.ok(bare.verdict.includes("$1,299"), bare.verdict);
     const have = ask(l, "How much have I saved?", "en");
     if (have.kind !== "answer") assert.fail("debió responder");
-    assert.ok(have.verdict.includes("$1,299.00"), have.verdict);
+    assert.ok(have.verdict.includes("$1,299"), have.verdict);
   });
   it("el flujo conserva su casa: con su período, el promedio manda", () => {
     const l = fixture();
@@ -5914,7 +5914,7 @@ describe("banco · ola P4 (prejuicio) — los tres frentes declarados", () => {
     const r = ask(l, "¿Cuánto gasté en zapatos o en efectivo?");
     if (r.kind !== "answer") assert.fail("debió responder");
     assert.equal(r.family, "historia");
-    assert.ok(r.verdict.includes("$80.00"), r.verdict);
+    assert.ok(r.verdict.includes("$80"), r.verdict);
     assert.ok(r.verdict.includes("no lo sumé"), r.verdict);
     assert.ok(r.verdict.includes("no anota el medio"), r.verdict);
   });
@@ -5939,18 +5939,18 @@ describe("banco · ola P5 (prejuicio) — la puerta inglesa", () => {
     const mom = ask(l, "How much did I send Mom?", "en");
     if (mom.kind !== "answer") assert.fail("debió responder");
     assert.equal(mom.family, "remesas");
-    assert.ok(mom.verdict.includes("$170.00"), mom.verdict);
+    assert.ok(mom.verdict.includes("$170"), mom.verdict);
     const bill = ask(l, "How much did I send Bill?", "en");
     if (bill.kind !== "answer") assert.fail("debió responder");
     assert.equal(bill.family, "remesas");
-    assert.ok(bill.verdict.includes("$50.00"), bill.verdict);
+    assert.ok(bill.verdict.includes("$50"), bill.verdict);
   });
   it("«pay in rent» encuentra la renta pagada: la costura bilingüe en ya-pague", () => {
     const l = libroEN();
     const r = ask(l, "How much did I pay in rent?", "en");
     if (r.kind !== "answer") assert.fail("debió responder");
     assert.equal(r.family, "ya-pague");
-    assert.ok(r.verdict.includes("$800.00"), r.verdict);
+    assert.ok(r.verdict.includes("$800"), r.verdict);
     assert.ok(!/don.t find it paid/i.test(r.verdict), r.verdict);
   });
   it("el cero con filtro nombra su ciudadano en la nota", () => {

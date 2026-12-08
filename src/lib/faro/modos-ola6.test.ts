@@ -349,27 +349,27 @@ describe("ola6 · BR6-1: sin cobertura, la nota dice qué hay anotado y en qué 
     const b = book("esencial", { "2026-10": [gasto("2026-10", 1_500_000)] });
     const note = coachAt(b, "2026-10").paceNote;
     assert.notEqual(note, LEGACY);
-    assert.equal(note, "Salió C$15,000.00 en este mes, pero no hay ingreso anotado: no hay ritmo que ver.");
+    assert.equal(note, "Salió C$15,000 en este mes, pero no hay ingreso anotado: no hay ritmo que ver.");
   });
   it("T1i · el mes en curso con gasto y sin ingreso: pide solo el ingreso", () => {
     const b = book("esencial", { [KEY]: [gasto(KEY, 1_500_000)] });
-    assert.equal(coachAt(b, KEY).paceNote, "Ya salió C$15,000.00 este mes; anota el ingreso para ver tu ritmo.");
+    assert.equal(coachAt(b, KEY).paceNote, "Ya salió C$15,000 este mes; anota el ingreso para ver tu ritmo.");
   });
   it("T1g · futuro con solo gasto: lo anotado se nombra, en futuro", () => {
     const b = book("esencial", { "2026-12": [gasto("2026-12", 1_500_000)] });
-    assert.equal(coachAt(b, "2026-12").paceNote, "Ya anotaste C$15,000.00 para este mes; anota el ingreso para ver su ritmo.");
+    assert.equal(coachAt(b, "2026-12").paceNote, "Ya anotaste C$15,000 para este mes; anota el ingreso para ver su ritmo.");
   });
   it("T1h · futuro con solo lo apartado: lo apartado también es salida anotada", () => {
     const b = book("esencial", { "2026-12": [apartado("2026-12", 1_500_000)] });
-    assert.equal(coachAt(b, "2026-12").paceNote, "Ya anotaste C$15,000.00 para este mes; anota el ingreso para ver su ritmo.");
+    assert.equal(coachAt(b, "2026-12").paceNote, "Ya anotaste C$15,000 para este mes; anota el ingreso para ver su ritmo.");
   });
   it("la misma verdad corre en Ritmo (ritmoNote delega en la misma rama)", () => {
     const b = book("ritmo", { [KEY]: [gasto(KEY, 1_500_000)] });
-    assert.equal(coachAt(b, KEY).paceNote, "Ya salió C$15,000.00 este mes; anota el ingreso para ver tu ritmo.");
+    assert.equal(coachAt(b, KEY).paceNote, "Ya salió C$15,000 este mes; anota el ingreso para ver tu ritmo.");
   });
   it("EN · el mes en curso con gasto y sin ingreso, en inglés", () => {
     const b = book("esencial", { [KEY]: [gasto(KEY, 1_500_000)] }, "en");
-    assert.equal(coachAt(b, KEY, "en").paceNote, "C$15,000.00 has gone out this month; record the income to see your pace.");
+    assert.equal(coachAt(b, KEY, "en").paceNote, "C$15,000 has gone out this month; record the income to see your pace.");
   });
 });
 

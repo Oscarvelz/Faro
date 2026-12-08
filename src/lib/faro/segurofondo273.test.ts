@@ -43,7 +43,7 @@ function piece(id: string, name: string, plan: InsPlan, bens?: string[]): Catalo
 function book(pieces: CatalogItem[]): LedgerState {
   const s = createInitial("es");
   s.settings.display = "USD";
-  s.settings.rateE4 = 360000; // C$36.00 por US$1, para una conversión comprobable a mano.
+  s.settings.rateE4 = 360000; // C$36 por US$1, para una conversión comprobable a mano.
   return { ...s, structure: { ...s.structure, catalog: [...s.structure.catalog, ...pieces] } };
 }
 
@@ -62,8 +62,8 @@ function filedBook(aNov = 10001): LedgerState {
 describe("1.3.273 — la estadística del fondo", () => {
   it("suma las primas anotadas del mes y de toda la historia, por líneas reales", () => {
     // La superficie convierte línea a línea, como sus vecinas: cada C$100 → US$2.78.
-    // A: US$2.78 × 3 = US$8.34. B: US$20.00 × 2 = US$40.00. Total US$48.34.
-    // Noviembre: US$2.78 + US$20.00 = US$22.78.
+    // A: US$2.78 × 3 = US$8.34. B: US$20 × 2 = US$40. Total US$48.34.
+    // Noviembre: US$2.78 + US$20 = US$22.78.
     const totals = insTotals(filedBook(), "2026-11", TODAY);
     assert.deepEqual(totals, { monthMinor: 2278, totalMinor: 4834, count: 5 });
   });
@@ -108,7 +108,7 @@ describe("1.3.273 — el Asesor solo habla si la prima cambió", () => {
     assert.equal(rule.v.was, 10000);
     assert.equal(rule.v.now, 10001);
     assert.match(rule.say, /subió/);
-    assert.match(rule.say, /C\$100\.00/);
+    assert.match(rule.say, /C\$100(?!\d|\.\d|,\d{3})/);
     assert.match(rule.say, /C\$100\.01/);
     assert.equal(rule.go.kind, "line");
     if (rule.go.kind === "line") assert.equal(rule.go.section, "fixed");

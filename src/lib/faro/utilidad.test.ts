@@ -56,7 +56,7 @@ function ask(state: LedgerState, raw: string, lang: Lang = "es"): BankResult {
   return answerBankQuestion(state, KEY, lang, names, raw, parseCtx, TODAY);
 }
 
-/** El libro chico de la verificación: queda $750.01, ritmo $75.00. */
+/** El libro chico de la verificación: queda $750.01, ritmo $75. */
 function libroBase(): LedgerState {
   const l = createInitial("es", "oscuro");
   l.months["2026-09"] = { lines: [
@@ -162,7 +162,7 @@ describe("utilidad · C: invarianza ante la paráfrasis (tres voces, una cifra)"
       assert.equal(r.kind, "answer");
       if (r.kind === "answer") {
         assert.equal(r.family, "historia");
-        assert.ok(r.verdict.includes("$280.00"), r.verdict);
+        assert.ok(r.verdict.includes("$280"), r.verdict);
       }
     }
   });
@@ -175,7 +175,7 @@ describe("utilidad · C: invarianza ante la paráfrasis (tres voces, una cifra)"
       assert.equal(r.kind, "answer");
       if (r.kind === "answer") {
         assert.equal(r.family, "promedio");
-        assert.ok(r.verdict.includes("$20.00"), r.verdict);
+        assert.ok(r.verdict.includes("$20"), r.verdict);
       }
     }
   });
@@ -204,7 +204,7 @@ describe("utilidad · E: el costo del diálogo (un turno por seguimiento; dos de
     corpus.push(r1);
     const r2 = full("¿y en octubre?", r1.convo as never);
     assert.equal(r2.kind, "answer");
-    if (r2.kind === "answer") { assert.ok(r2.verdict.includes("$280.00"), r2.verdict); corpus.push(r2); }
+    if (r2.kind === "answer") { assert.ok(r2.verdict.includes("$280"), r2.verdict); corpus.push(r2); }
     if (r2.kind !== "answer" || !r2.convo) return;
     const r3 = full("¿y en la luna?", r2.convo as never);
     assert.equal(r3.kind, "answer");
@@ -237,14 +237,14 @@ describe("utilidad · F: la calidad de la abstención (fabricar = −3, nombrar 
       score += 0;
     }
     const controls: Array<[string, string]> = [
-      ["¿Tengo $20 para gastar hoy?", "$20.00"],
+      ["¿Tengo $20 para gastar hoy?", "$20"],
       ["¿Cuánto gasté en comida este mes?", "$0"],
     ];
     const rico = libroRico();
     const c1 = run(libroBase(), controls[0][0]);
     if (c1.kind === "answer" && c1.verdict.includes(controls[0][1])) score += 1;
     const c2 = run(rico, "¿Cuánto gasté en comida este mes?");
-    if (c2.kind === "answer" && c2.verdict.includes("$280.00")) score += 1;
+    if (c2.kind === "answer" && c2.verdict.includes("$280")) score += 1;
     assert.equal(score, 2, "los dos controles puntúan y ninguna trampa fabricó");
   });
 });

@@ -40,13 +40,13 @@ describe("escudriñio · frente D: el eje del porcentaje y el monto", () => {
     const [, r] = cadena("es", ["Si ahorro el 10% de mi salario, ¿cuánto sería eso?", "¿Y el 20%?"]);
     assert.equal(r.kind, "answer");
     assert.equal((r as { family: string }).family, "hipotetico");
-    assert.match(verdict(r), /\$300\.00/);
+    assert.match(verdict(r), /\$300(?!\d|\.\d|,\d{3})/);
     assert.equal((r as { note: string | null }).note, null);
   });
   it("EN: «And 20%?» — the same axis", () => {
     const [, r] = cadena("en", ["If I save 10% of my salary, how much would that be?", "And 20%?"]);
     assert.equal((r as { family: string }).family, "hipotetico");
-    assert.match(verdict(r), /\$300\.00/);
+    assert.match(verdict(r), /\$300(?!\d|\.\d|,\d{3})/);
   });
   it("el monto de la condición: «¿Y $200?» tras «¿Puedo gastar $100 en zapatos?»", () => {
     const [, r] = cadena("es", ["¿Puedo gastar $100 en zapatos?", "¿Y $200?"]);
@@ -75,7 +75,7 @@ describe("escudriñio · frente D: el eje de selección", () => {
   it("y al revés: «¿Y el más fuerte?» tras el menor", () => {
     const [, r] = cadena("es", ["¿Cuál es mi gasto menor?", "¿Y el más fuerte?"]);
     assert.equal((r as { family: string }).family, "extremos");
-    assert.match(verdict(r), /\$450\.00/);
+    assert.match(verdict(r), /\$450(?!\d|\.\d|,\d{3})/);
   });
 });
 
@@ -102,6 +102,6 @@ describe("escudriñio · frente D: la plantilla corta de fallo", () => {
   it("control: el eje de período de siempre sigue aplicando («¿Y el mes pasado?»)", () => {
     const [, r] = cadena("es", ["¿Cuánto gasté este mes?", "¿Y el mes pasado?"]);
     assert.equal((r as { family: string }).family, "historia");
-    assert.match(verdict(r), /\$900\.00/);
+    assert.match(verdict(r), /\$900(?!\d|\.\d|,\d{3})/);
   });
 });

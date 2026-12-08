@@ -161,25 +161,25 @@ describe("ola32 · F1 — el vocabulario de período, tercer anillo", () => {
   it("«la primera quincena» sirve SU quincena (90), jamás acusa a «primera»", () => {
     const r = new Convo(libro()).ask("¿Cuánto mandé la primera quincena?");
     assert.equal(family(r), "remesas-periodo");
-    assert.match(verdict(r), /\$90\.00/);
+    assert.match(verdict(r), /\$90(?!\d|\.\d|,\d{3})/);
     assert.doesNotMatch(verdict(r), /No sé quién es/);
   });
   it("«la segunda quincena» sirve la suya (320), jamás acusa a «segunda»", () => {
     const r = new Convo(libro()).ask("¿Cuánto mandé la segunda quincena?");
     assert.equal(family(r), "remesas-periodo");
-    assert.match(verdict(r), /\$320\.00/);
+    assert.match(verdict(r), /\$320(?!\d|\.\d|,\d{3})/);
     assert.doesNotMatch(verdict(r), /No sé quién es/);
   });
   it("EN: \"the first half\" (90), \"the second half\" (320) y \"this half month\" (320) sirven su quincena", () => {
     const c = new Convo(libro());
     const a = c.ask("How much did I send the first half?", "completo", "en");
     assert.equal(family(a), "remesas-periodo");
-    assert.match(verdict(a), /\$90\.00/);
+    assert.match(verdict(a), /\$90(?!\d|\.\d|,\d{3})/);
     const b = c.ask("How much did I send the second half?", "completo", "en");
-    assert.match(verdict(b), /\$320\.00/);
+    assert.match(verdict(b), /\$320(?!\d|\.\d|,\d{3})/);
     const d = c.ask("How much did I send this half month?", "completo", "en");
     assert.equal(family(d), "remesas-periodo");
-    assert.match(verdict(d), /\$320\.00/);
+    assert.match(verdict(d), /\$320(?!\d|\.\d|,\d{3})/);
     assert.doesNotMatch(verdict(d), /don't know who/);
   });
   it("los períodos sin puerta («trimestre», «semestre», \"quarter\", \"fortnight\") no acusan a nadie ni se sirven como período", () => {
@@ -200,8 +200,8 @@ describe("ola32 · F1 — el vocabulario de período, tercer anillo", () => {
     const c = new Convo(libro());
     const r = c.ask("¿Cuánto mandé esta quincena?");
     assert.equal(family(r), "remesas-periodo");
-    assert.match(verdict(r), /\$320\.00/);
-    assert.match(verdict(c.ask("¿Cuánto le mandé a Rosa?")), /\$100\.00/);
+    assert.match(verdict(r), /\$320(?!\d|\.\d|,\d{3})/);
+    assert.match(verdict(c.ask("¿Cuánto le mandé a Rosa?")), /\$100(?!\d|\.\d|,\d{3})/);
   });
 });
 
@@ -209,10 +209,10 @@ describe("ola32 · F2 — la costura cose por palabra entera", () => {
   it("«¿Y Ana?» tras el rosario de Rosa sirve lo de Ana (40), no lo de Rosa con el nombre cambiado", () => {
     const c = new Convo(libroRosario());
     const first = c.ask("¿Cuánto mandé por el rosario a Rosa?");
-    assert.match(verdict(first), /\$150\.00/);
+    assert.match(verdict(first), /\$150(?!\d|\.\d|,\d{3})/);
     const r = c.ask("¿Y Ana?");
-    assert.match(verdict(r), /\$40\.00/);
-    assert.doesNotMatch(verdict(r), /\$150\.00/);
+    assert.match(verdict(r), /\$40(?!\d|\.\d|,\d{3})/);
+    assert.doesNotMatch(verdict(r), /\$150(?!\d|\.\d|,\d{3})/);
     assert.match(note(r), /cambié solo la persona, a «ana»/);
   });
   it("el «¿Por qué?» cita la pregunta real cosida — «rosario a ana», jamás «anario»", () => {
@@ -230,14 +230,14 @@ describe("ola32 · F3 — el eco solo cuando cambió", () => {
     const c = new Convo(libro());
     c.ask("¿Cuánto le mandé a Rosa?");
     const r = c.ask("¿Y Rosa?");
-    assert.match(verdict(r), /\$100\.00/);
+    assert.match(verdict(r), /\$100(?!\d|\.\d|,\d{3})/);
     assert.doesNotMatch(note(r), /cambié/);
   });
   it("eje período: «¿Y en octubre?» tras preguntar por octubre sirve su suma SIN nota de cambio", () => {
     const c = new Convo(libro());
     c.ask("¿Cuánto mandé en octubre?");
     const r = c.ask("¿Y en octubre?");
-    assert.match(verdict(r), /\$410\.00/);
+    assert.match(verdict(r), /\$410(?!\d|\.\d|,\d{3})/);
     assert.doesNotMatch(note(r), /cambié/);
   });
   it("control: el cambio verdadero conserva su eco («¿Y Ana?» tras Rosa, con su nota)", () => {
@@ -254,14 +254,14 @@ describe("ola32 · F4 — el porqué no corta el hilo §20", () => {
     for (const l of ledger.months[KEY].lines) if (l.id === "g-1" || l.id === "g-2") l.categoryId = "f-alimentos";
     const c = new Convo(ledger);
     const first = c.ask("¿Cuánto gasté este mes?");
-    assert.match(verdict(first), /\$710\.00/);
+    assert.match(verdict(first), /\$710(?!\d|\.\d|,\d{3})/);
     assert.notEqual(c.frame, null);
     const why = c.ask("¿Por qué?");
     assert.equal(family(why), "porque");
     assert.notEqual(c.frame, null, "el porqué devolvió el marco: el hilo no se cortó");
     const r = c.ask("¿Y en alimentos?");
     assert.notEqual(family(r), "unknown");
-    assert.match(verdict(r), /\$300\.00/);
+    assert.match(verdict(r), /\$300(?!\d|\.\d|,\d{3})/);
   });
   it("control: sin pregunta previa, el porqué dice que no hay cifra — y no fabrica marco", () => {
     const c = new Convo(libro());

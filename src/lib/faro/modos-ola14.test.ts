@@ -90,7 +90,7 @@ describe("ola14 · §A: el apartado no se suma como dado ni sobra dos veces (A1/
     });
     const plan = buildBudget(b, K, "es", makeNamer(b.structure, "es"));
     assert.equal(plan.room, 700_000, "el cuarto excluye lo apartado y lo que aún se debe a la meta");
-    assert.match(plan.note, /Sobran C\$2,700\.00/, "la nota del plan imprime lo que de verdad sobra");
+    assert.match(plan.note, /Sobran C\$2,700(?!\d|\.\d|,\d{3})/, "la nota del plan imprime lo que de verdad sobra");
     const board = studyBoard(b, K, "es", makeNamer(b.structure, "es"));
     const env = board.envelopes.find((e) => e.name === "Día a día");
     assert.equal(env?.budget, 700_000, "el Estudio lee el mismo cuarto: una sola cifra del plan en las dos casas");

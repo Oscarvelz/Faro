@@ -19,7 +19,7 @@ const NAMES: Record<StmtKey, [string, string]> = {
   withdraw: ["Retiros", "Withdrawals"],
   fees: ["Cargos", "Fees"],
 };
-const show = (minor: number | null) => (minor == null ? "" : `${minor < 0 ? "-" : ""}${(Math.abs(minor) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
+const show = (minor: number | null) => (minor == null ? "" : `${minor < 0 ? "-" : ""}${(Math.abs(minor) / 100).toLocaleString("en-US", { minimumFractionDigits: Math.round(minor) % 100 === 0 ? 0 : 2, maximumFractionDigits: 2 })}`);
 const parse = (v: string) => { const s = v.trim(); if (!s) return null; return amountMinor(/[.,]\d{2}$/.test(s) ? s : `${s}.00`); };
 
 export type StmtSave = StmtRead;

@@ -13,8 +13,8 @@ import type { LedgerState, Line, LineKind } from "./types.ts";
  * apartado a PayPal 20.000 (el ahorro cuenta como salida de la
  * queda, así que la queda es 80.000 y el stock 20.000); Carlos
  * debe 30.000; el préstamo del Banco es 50.000.
- * TOTAL = 80.000 + 20.000 + 30.000 = 130.000 ($1,300.00).
- * NETO = 130.000 − 50.000 = 80.000 ($800.00). */
+ * TOTAL = 80.000 + 20.000 + 30.000 = 130.000 ($1,300).
+ * NETO = 130.000 − 50.000 = 80.000 ($800). */
 const KEY = "2026-10";
 const TODAY = "2026-10-22";
 function ctx(ledger: LedgerState): ParseCtx {
@@ -51,7 +51,7 @@ describe("hueco 5: el saldo con otros nombres (la cura del silencio)", () => {
   it("P1 el andar: «en cuanto ando ahorita de plata» → total, con la cifra de mano", () => {
     const r = ask(libroSaldo(), "en cuanto ando ahorita de plata");
     assert.equal(fam(r), "total");
-    assert.ok(r.kind === "answer" && /\$1,300\.00/.test(r.verdict));
+    assert.ok(r.kind === "answer" && /\$1,300(?!\d|\.\d|,\d{3})/.test(r.verdict));
   });
   it("P2 la moneda nombrada: «saldo total en córdobas» → total dicho en córdobas, con la tasa del libro", () => {
     const r = ask(libroSaldo(), "saldo total en córdobas");
@@ -61,22 +61,22 @@ describe("hueco 5: el saldo con otros nombres (la cura del silencio)", () => {
   it("P3 ambas monedas: «fondos libres en ambas monedas» → total con las dos cifras", () => {
     const r = ask(libroSaldo(), "fondos libres en ambas monedas");
     assert.equal(fam(r), "total");
-    assert.ok(r.kind === "answer" && /\$1,300\.00/.test(r.verdict) && /C\$/.test(r.verdict));
+    assert.ok(r.kind === "answer" && /\$1,300(?!\d|\.\d|,\d{3})/.test(r.verdict) && /C\$/.test(r.verdict));
   });
   it("P4 el neto: «dime el saldo neto quitando deudas» → total con la resta hecha y las dos cifras", () => {
     const r = ask(libroSaldo(), "dime el saldo neto quitando deudas");
     assert.equal(fam(r), "total");
-    assert.ok(r.kind === "answer" && /neto es \$800\.00/.test(r.verdict) && /\$500\.00/.test(r.verdict));
+    assert.ok(r.kind === "answer" && /neto es \$800(?!\d|\.\d|,\d{3})/.test(r.verdict) && /\$500(?!\d|\.\d|,\d{3})/.test(r.verdict));
   });
   it("P5 el neto por la otra voz: «dime el cash disponible sin contar lo q debo» → la misma resta", () => {
     const r = ask(libroSaldo(), "dime el cash disponible sin contar lo q debo");
     assert.equal(fam(r), "total");
-    assert.ok(r.kind === "answer" && /neto es \$800\.00/.test(r.verdict));
+    assert.ok(r.kind === "answer" && /neto es \$800(?!\d|\.\d|,\d{3})/.test(r.verdict));
   });
   it("P6 lo disponible con declaración: «cuanto tengo disponible en checking sin los pendings» → total y la nota que declara lo no separado", () => {
     const r = ask(libroSaldo(), "cuanto tengo disponible en checking sin los pendings");
     assert.equal(fam(r), "total");
-    assert.ok(r.kind === "answer" && /\$1,300\.00/.test(r.verdict) && /no guarda el dinero separado/.test(r.note ?? ""));
+    assert.ok(r.kind === "answer" && /\$1,300(?!\d|\.\d|,\d{3})/.test(r.verdict) && /no guarda el dinero separado/.test(r.note ?? ""));
   });
   it("P7 el umbral con sí: «¿Me quedan siquiera 50 bolas para el fin de semana?» → total que abre con su sí", () => {
     const r = ask(libroSaldo(), "¿Me quedan siquiera 50 bolas para el fin de semana?");
@@ -91,12 +91,12 @@ describe("hueco 5: el saldo con otros nombres (la cura del silencio)", () => {
   it("P9 el umbral en pesos: «¿Me sobran siquiera 40 pesos pa echarle gas al carro?» → sí, con el monto oído en córdobas", () => {
     const r = ask(libroSaldo(), "¿Me sobran siquiera 40 pesos pa echarle gas al carro?");
     assert.equal(fam(r), "total");
-    assert.ok(r.kind === "answer" && /^Sí\./.test(r.verdict) && /C\$40\.00/.test(r.verdict));
+    assert.ok(r.kind === "answer" && /^Sí\./.test(r.verdict) && /C\$40(?!\d|\.\d|,\d{3})/.test(r.verdict));
   });
   it("P10 el banco genérico no veta: «¿Qué tanto billete me queda en el banco?» → total", () => {
     const r = ask(libroSaldo(), "¿Qué tanto billete me queda en el banco?");
     assert.equal(fam(r), "total");
-    assert.ok(r.kind === "answer" && /\$1,300\.00/.test(r.verdict));
+    assert.ok(r.kind === "answer" && /\$1,300(?!\d|\.\d|,\d{3})/.test(r.verdict));
   });
   it("P11 la cuenta principal se declara: «chequeame si me queda plata en la cuenta principal» → total con la nota", () => {
     const r = ask(libroSaldo(), "chequeame si me queda plata en la cuenta principal");

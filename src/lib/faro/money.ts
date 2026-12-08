@@ -249,8 +249,15 @@ export function formatMoney(minor: number, currency: Currency, lang: Lang): stri
   if (minor < 0 && Math.round(minor) !== 0) return `-${formatMoney(-minor, currency, lang)}`;
   minor = Math.abs(minor);
   const value = minor / 100;
+  // Sin ceros colgando (pregunta de Oscar, 2026-12-07): la cantidad
+  // entera se dice entera — «C$5,000», no «C$5,000.00» — porque los
+  // «.00» no dicen nada cuando no hay centavos; la cantidad con
+  // centavos los lleva siempre («$86.30»). Es la misma regla que la
+  // cifra corta ya traía («sin ceros colgando», 2026-11-16), ahora
+  // en la voz principal del dinero.
+  const whole = Math.round(minor) % 100 === 0;
   const formatted = numFmt(lang === "en" ? "en-US" : "es-NI", {
-    minimumFractionDigits: 2,
+    minimumFractionDigits: whole ? 0 : 2,
     maximumFractionDigits: 2,
   }).format(value);
   return currency === "NIO" ? `C$${formatted}` : `$${formatted}`;

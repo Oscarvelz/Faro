@@ -77,7 +77,7 @@ describe("presupuesto-cerca · la ausencia dicha, nunca la queda disfrazada", ()
     if (r.kind !== "answer") return;
     assert.equal(r.pieces.length, 1);
     assert.equal(r.pieces[0].minor, 24000);
-    assert.ok(r.verdict.includes("$240.00"), r.verdict);
+    assert.ok(r.verdict.includes("$240"), r.verdict);
   });
 
   it("la meta de la predicción: «¿cuánto llevo…?» sin la palabra no cambia de familia", () => {
