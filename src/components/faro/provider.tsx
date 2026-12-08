@@ -459,6 +459,16 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
       base.year = place.year;
       base.month = place.month;
       base.vault = place.vault;
+      // 1.3.701 (Oscar, 2026-12-07: «el calendario se mueva con el calendario
+      // del teléfono»): un lugar guardado en un mes que ya pasó no retiene la
+      // vista — el mes amanece en el mes real del aparato, en cero, listo para
+      // anotar. El lugar manda entero cuando su mes es el mes en curso o un
+      // mes futuro elegido a propósito; la página y la pestaña de Bóveda se
+      // restauran siempre.
+      if (place.year * 12 + place.month < d.getFullYear() * 12 + (d.getMonth() + 1)) {
+        base.year = d.getFullYear();
+        base.month = d.getMonth() + 1;
+      }
     }
     return base;
   });
@@ -843,13 +853,17 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
       modeBirthRef.current = !saved && !corruptAside && !sealedOn();
       setSession(blankSession(ledger, dirty));
       if (corruptAside) setUi({ notice: translate(lang, "pack.corrupt") });
-      const now = new Date();
-      const currentKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-      const currentEmpty = (ledger.months[currentKey]?.lines.length ?? 0) === 0;
       // 1.3.540: el aterrizaje se lee de la ventana del propio libro (su tercer
       // mes), no de un agosto fijo: el arco v5 se corre con el calendario.
-      const landing = sampleLanding(ledger);
-      if (landing && (seeded.sample || currentEmpty)) setUi({ year: landing.year, month: landing.month, section: "desk" });
+      // 1.3.701 (Oscar, 2026-12-07: «el calendario se mueva con el calendario del
+      // teléfono»): ese aterrizaje es SOLO de la muestra recién sembrada. El brazo
+      // que también aterrizaba cuando el mes real en curso estaba vacío clavaba a
+      // todo libro con filas del arco en el mes del arco al abrir cada mes nuevo —
+      // y pisaba hasta un lugar guardado en el mes en curso — porque el mes en
+      // curso vacío es el estado normal del día 1, el estado desde el que el dueño
+      // empieza a anotar, no una señal de volver a la muestra.
+      const landing = seeded.sample ? sampleLanding(ledger) : null;
+      if (landing) setUi({ year: landing.year, month: landing.month, section: "desk" });
       setHasConflict(Boolean(localStorage.getItem(conflictKey(userId)) || localStorage.getItem(tabConflictKey(userId))));
     } catch {
       // 1.3.166: el pack existía pero el arranque falló — se aparta SIEMPRE (force), aunque

@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.701", date: "2026-12-07", level: "grande",
+    title: { es: "El calendario se mueve con tu teléfono", en: "The calendar moves with your phone" },
+    points: {
+      es: ["Al abrir, Faro amanece en el mes en curso de tu teléfono: el mes nuevo se abre en cero, listo para anotar, sin quedarse clavado en el mes pasado.",
+        "El mes que eliges a mano se respeta al reabrir: la casa de ejemplo ya no devuelve la vista a su propio mes."],
+      en: ["Faro now opens on your phone's current month: the new month starts at zero, ready for your first entry, instead of staying stuck on the month before.",
+        "A month you pick by hand is respected when the app reopens: the sample house no longer pulls the view back to its own month."],
+    },
+  },
+  {
     version: "1.3.700", date: "2026-12-07", level: "grande",
     title: { es: "La ventana entra entera y la mente dice su fallo", en: "The window arrives whole and the mind names its failure" },
     points: {
