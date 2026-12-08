@@ -32,7 +32,7 @@
   "es": "¿a cuánto está el dólar?",
   "esperada": {
    "cifras": [
-    "36.62"
+    "36.6243"
    ],
    "familia": "conversor",
    "sustancia": "Control: la tasa a secas de hoy se sigue sirviendo.",
@@ -41,5 +41,65 @@
   "familia": "conversor",
   "id": "CVF-03",
   "tipo": "responde"
+ },
+ {
+  "id": "CVF-04",
+  "familia": "conversor",
+  "clase": "construccion",
+  "es": "cuánto es 10 mil córdobas en dólares",
+  "en": "how much is 10 thousand córdobas in dollars",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conversor",
+   "cifras": [
+    "$273.04"
+   ],
+   "sustancia": "OLA 708 (la forma de S-conversor-05): el monto con su escala en palabra («10 mil», «10 thousand») conserva la moneda que va tras la escala: son C$10,000 convertidos a dólares, $273.04; antes la escala se aplicaba y la moneda se perdía, y la conversión salía al revés."
+  }
+ },
+ {
+  "id": "CVF-05",
+  "familia": "conversor",
+  "clase": "construccion",
+  "es": "cuánto es 5 mil dólares en córdobas",
+  "en": "how much is 5 thousand dollars in córdobas",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conversor",
+   "cifras": [
+    "C$183,121.50"
+   ],
+   "sustancia": "OLA 708, el control en el otro sentido: «5 mil dólares» se lee $5,000 y se convierte a córdobas con la tasa del libro."
+  }
+ },
+ {
+  "id": "CVF-06",
+  "familia": "conversor",
+  "clase": "construccion",
+  "es": "la tasa a cuánto está?",
+  "en": "what's the exchange rate at?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conversor",
+   "cifras": [
+    "36.6243"
+   ],
+   "sustancia": "OLA 708 (la forma de S-conversor-06): la tasa a secas con el nombre primero entra por la puerta, y la tasa se dice entera, con la precisión del libro (36.6243), no redondeada a dinero (36.62)."
+  }
+ },
+ {
+  "id": "CVF-07",
+  "familia": "conversor",
+  "clase": "construccion",
+  "es": "cuánto es 10000 córdobas en dólares",
+  "en": "how much is 10000 córdobas in dollars",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conversor",
+   "cifras": [
+    "$273.04"
+   ],
+   "sustancia": "OLA 708, el control del camino viejo: el monto en dígitos con su moneda pegada se sigue leyendo igual."
+  }
  }
 ]

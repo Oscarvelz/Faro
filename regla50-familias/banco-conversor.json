@@ -147,7 +147,7 @@
   "es": "¿A cuánto está el dólar?",
   "esperada": {
    "cifras": [
-    "36.62"
+    "36.6243"
    ],
    "familia": "conversor",
    "puerta": "cambio.mesa",

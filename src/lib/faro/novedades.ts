@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.708", date: "2026-12-08", level: "menor",
+    title: { es: "La escala no se traga la moneda, y la tasa se dice entera", en: "The scale no longer swallows the currency, and the rate is stated in full" },
+    points: {
+      es: ["«10 mil córdobas en dólares» ya se convierte en su sentido: la palabra de escala no esconde la moneda que la sigue, en español y en inglés.",
+        "La tasa a secas se dice con la precisión de tu libro (36.6243), no redondeada como si fuera dinero, y «la tasa a cuánto está» también se oye."],
+      en: ["'10 thousand córdobas in dollars' now converts in its own direction: the scale word no longer hides the currency that follows it, in English and Spanish.",
+        "The rate on its own is stated at your book's full precision (36.6243), not rounded like money, and 'what's the exchange rate at' is heard too."],
+    },
+  },
+  {
     version: "1.3.707", date: "2026-12-08", level: "menor",
     title: { es: "El «¿por qué te da así?» también despliega", en: "The 'why does it come out like that?' unfolds too" },
     points: {

@@ -7484,7 +7484,7 @@ export function amountsIn(raw: string, def: Currency = "USD"): FoundAmount[] {
   // billion ×1e9); «billón» ES es ambiguo (10¹² contra el billion EN)
   // y ese monto NO se lee: la familia cae en su silencio honesto antes
   // que responder con una cifra a medias.
-  const re = /(-|−|menos\s+)?(\$|c\$|us\$)?\s*(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d{1,2})?)\s*(dolares|dólares|pesos|cordobas|córdoba|córdobas|usd|nio|bucks)?\s*(millones|millon|millón|million|millions|billion|billions|billones|billon|billón|mil)?/gi;
+  const re = /(-|−|menos\s+)?(\$|c\$|us\$)?\s*(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d{1,2})?)\s*(dolares|dólares|pesos|cordobas|córdoba|córdobas|usd|nio|bucks)?\s*(millones|millon|millón|million|millions|billion|billions|billones|billon|billón|mil|thousand)?\s*(dolares|dólares|pesos|cordobas|córdoba|córdobas|usd|nio|bucks)?/gi;
   let m: RegExpExecArray | null;
   while ((m = re.exec(raw)) !== null) {
     // La escritura real trae acentos o no los trae, según el teléfono y
@@ -7496,10 +7496,18 @@ export function amountsIn(raw: string, def: Currency = "USD"): FoundAmount[] {
     if (scaleWord === "billon" || scaleWord === "billones") continue;
     let value = parseNumberToken(m[3]);
     if (!Number.isFinite(value) || value === 0) continue;
-    if (scaleWord === "mil") value *= 1_000;
+    if (scaleWord === "mil" || scaleWord === "thousand") value *= 1_000;
     else if (scaleWord) value *= scaleWord.startsWith("b") ? 1_000_000_000 : 1_000_000;
     if (m[1]) value = -Math.abs(value);
-    const word = foldQ((m[4] ?? "").toLowerCase());
+    /* OLA 708 (examen sellado, cifras de conversor): la moneda
+     * que va TRAS la escala («10 mil córdobas») manda igual que
+     * la que va antes del número: sin este segundo puesto, el
+     * lector aplicaba la escala y perdía la moneda, y el monto
+     * caía en la moneda de vista («10 mil córdobas en dólares»
+     * se convertía al revés, como si fueran dólares). Y la
+     * escala inglesa «thousand» entra al lector: sin ella,
+     * «10 thousand» se leía 10. */
+    const word = foldQ(((m[4] ?? "") || (m[6] ?? "")).toLowerCase());
     // LA MONEDA SE OYE (puerto de la Rama Agente, 2026-11-24): el
     // monto que no nombra su moneda es de la moneda DEL LIBRO (def),
     // no del dólar por defecto — un libro en córdobas oye «500» como
@@ -18085,11 +18093,19 @@ function tasaAnswer(c: Ctx, folded: string): BankResult | null {
     }
     return guestNoRateResult(c.state, c.lang, gmT.code);
   }
-  if (!/(a (como|cuanto) esta (el cambio|el dolar|la tasa)|tipo de cambio|cual es la tasa|exchange rate|what.?s the (exchange )?rate|how much is the (dollar|dolar)|what.?s the (dollar|dolar)|what is the (dollar|dolar) at)/.test(folded)) return null;
+  /* OLA 708 (examen sellado, cifras de conversor): la puerta
+   * oye también el orden con el nombre primero — «la tasa a
+   * cuánto está?» callaba donde «¿a cuánto está la tasa?»
+   * contestaba. Y la tasa se dice ENTERA, con la precisión
+   * del libro (36.6243, el formato de la 638): decirla como
+   * dinero a dos decimales (36.62) nombraba otra tasa que la
+   * que la app usa para convertir. */
+  if (!/(a (como|cuanto) esta (el cambio|el dolar|la tasa)|la tasa a (cuanto|como) esta|tipo de cambio|cual es la tasa|exchange rate|what.?s the (exchange )?rate|how much is the (dollar|dolar)|what.?s the (dollar|dolar)|what is the (dollar|dolar) at)/.test(folded)) return null;
   const perUsd = c.rateE4 / 10000;
+  const perTxt = perUsd.toFixed(4).replace(/\.?0+$/, "");
   return {
     kind: "answer", family: "conversor",
-    verdict: L(c.lang, `En tu libro, el dólar está a C$ ${perUsd.toFixed(2)} — la tasa de tu Mesa de cambio, la misma que usa toda la app (si fijaste una manual, esa es la que manda).`, `In your book, the dollar is at C$ ${perUsd.toFixed(2)} — your Exchange desk's rate, the same one the whole app uses (if you set a manual one, that's the one in charge).`),
+    verdict: L(c.lang, `En tu libro, el dólar está a C$ ${perTxt} — la tasa de tu Mesa de cambio, la misma que usa toda la app (si fijaste una manual, esa es la que manda).`, `In your book, the dollar is at C$ ${perTxt} — your Exchange desk's rate, the same one the whole app uses (if you set a manual one, that's the one in charge).`),
     pieces: [], note: null, source: ["cambio.mesa"], lines: 0,
     actions: reportDoor(c, "cambio.mesa", "Ir a la Mesa de cambio", "Go to the Exchange desk"),
   };
