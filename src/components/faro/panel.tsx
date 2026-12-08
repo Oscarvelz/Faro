@@ -8,7 +8,6 @@ import { duesWindow } from "@/lib/faro/dues";
 import { todayIso } from "@/lib/faro/loans";
 import { formatMoney, uid } from "@/lib/faro/money";
 import type { Draft, Lang, LedgerState } from "@/lib/faro/types";
-import { inAndroidApp, native } from "@/spa/native";
 import "./panel.css";
 
 const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
@@ -147,8 +146,6 @@ export function FaroPanel() {
   const visible = avisos.filter((a) => !trashed.includes(a.id));
   const pins = pinnedIds();
   const inTrash = avisos.filter((a) => trashed.includes(a.id));
-  const bridge = native();
-  const earOn = inAndroidApp() && bridge?.noticesState ? (() => { try { return bridge.noticesState() === "granted"; } catch { return false; } })() : null;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closePanelRef.current(); };
@@ -406,14 +403,6 @@ export function FaroPanel() {
               <button type="button" className="panel-x" aria-label={L(lang, "Cerrar", "Close")} onClick={closePanel}><X aria-hidden /></button>
             </div>
            <div className="panel-scroll">
-            {earOn !== null ? (
-              <p className="panel-ear">
-                <span className="panel-ear-dot" data-on={earOn} aria-hidden />
-                <span>{earOn
-                  ? L(lang, "El oído de notificaciones está escuchando: los borradores caen en la bandeja.", "The notification ear is listening: drafts land in the tray.")
-                  : L(lang, "El oído de notificaciones está apagado: el silencio aquí es el esperado.", "The notification ear is off: the silence here is the expected one.")}</span>
-              </p>
-            ) : null}
             <div className="panel-list">
               {visible.length === 0 ? (
                 <p className="panel-empty">{avisosPausedUntil() && (avisosPausedUntil() as string) >= todayIso()

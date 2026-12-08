@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.716", date: "2026-12-08", level: "menor",
+    title: { es: "El panel de Avisos, directo a su lista", en: "The Notices panel, straight to its list" },
+    points: {
+      es: ["La línea de estado del oído de notificaciones salió del panel: su función es muda y no tenías que lidiar con ella. El panel abre directo a tus avisos."],
+      en: ["The notification ear's status line left the panel: its work is silent and you never had to deal with it. The panel opens straight to your notices."],
+    },
+  },
+  {
     version: "1.3.715", date: "2026-12-08", level: "grande",
     title: { es: "La ciudad, en tu app y con torres nuevas", en: "The city, in your app with new towers" },
     points: {
