@@ -305,7 +305,7 @@ export function BudgetsChip() {
     </div>
   );
   const summary = rows.length === 0
-    ? L(lang, "Sin presupuestos", "No budgets yet")
+    ? L(lang, "Ninguno", "None")
     : rows.length === 1
       ? `${L(lang, "te quedan", "left")} ${formatMoney(Math.max(0, rows[0].leftMinor), rows[0].capCurrency, lang)}`
       : `${rows.length} ${L(lang, "este mes", "this month")}`;

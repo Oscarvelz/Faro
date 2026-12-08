@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.719", date: "2026-12-08", level: "menor",
+    title: { es: "La cabecera de Presupuestos ya no se repite", en: "The Budgets header no longer repeats itself" },
+    points: {
+      es: ["Cuando no tienes ningún presupuesto, la cabecera de la tarjeta lo dice con una sola palabra: «Ninguno», sin repetir el nombre de la sección."],
+      en: ["When you have no budgets, the card's header says it in a single word: “None”, without repeating the section's name."],
+    },
+  },
+  {
     version: "1.3.718", date: "2026-12-08", level: "grande",
     title: { es: "La Bitácora, en su bandeja, y sus tarjetas se descargan", en: "The Logbook, in its tray, and its cards download" },
     points: {
