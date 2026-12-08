@@ -6001,3 +6001,17 @@ Nota asentada, no curada en esta ola: el rótulo del mes en la falta del año de
 Suite 4.521 · 0 fallos · 2 saltadas; tsc en 3; regresión 2.331·0·0; formas 440·0·0. Quemado 315·529·86, sin movimiento de cuenta: verificado entrada por entrada, la caída de S-tasa-04 se estrechó a la sola pina «$150.00» del examinador (el «10%» ya casa): la sustancia quedó servida entera y el resto es el formato anterior a la 706, la misma especie declarada en la 699 y la 709. Reales por curar de la clase 3: 33 → 32 en sustancia.
 
 Datos de publicación: fuente b9bff6454b01b1f07dff4d818670fddf23d55127, cola main 86d6a6553519f440e44e280864f60b36aa4d5ac8; treediff DIFFER [] y EXTRA 0 contra la cabeza nueva de main; vivo verificado por mi mano: sw faro-1.3.711 y precache vivo 28/28 con md5 iguales al dist (el despliegue tardó unos seis minutos; la primera barrida corrió contra el estado viejo y se repitió).
+
+## 1.3.712 — Tres familias, medidas y cerradas (2026-12-08)
+
+Clase 3 del examen sellado, familias spend, sintesis y respaldo (grupo de 3). Ola de medición y declaración: ningún cambio de motor; cada familia se midió contra su libro sellado y contra el banco de construcción antes de cerrarla.
+
+Spend: su acta de adjudicación lee «sin caídas de cifras» — la familia no tiene ninguna caída de esta clase; sus caídas del quemado pertenecen a otras clases (robos de factibilidad y total, vecinas de formato). Cerrada tal cual.
+
+Sintesis: su único real, S-sintesis-10 («cuanto gaste en farmacia en septiembre»), ya lo sirve el motor de hoy entero en las dos lenguas — «En septiembre de 2026 gastaste $70 en Farmacia (1 gasto)» — curado en sustancia por olas anteriores (el puente de farmacia y la lectura de meses de historia). Su caída de hoy es solo la pina «$70.00» del examinador: residuo de formato, la misma especie declarada en la 699, la 709 y la 711. Nace el banco sintesis-formas (SSF-01, la forma sellada con la cifra de hoy «$70»; SSF-02, el control del súper de septiembre).
+
+Respaldo: su único real, S-respaldo-08 («¿Cuánto tengo en el colchón?»), es un choque de doctrina, no una cura pendiente. El examinador leyó «colchón» como el total guardado ($560); el banco de construcción manda la definición de la casa — AH-04 y AH-05 de banco-ahorros: el colchón es el total menos el retiro (en el libro sellado, 560 − 150 = $410, exactamente lo que el motor sirve). El banco de construcción manda sobre la etiqueta del examinador; el choque queda declarado y espera el fallo de Oscar si quiere revertirlo, la misma especie que S-agenda-07 en la 710. El banco respaldo-formas crece con REF-03, que clava la definición de la casa.
+
+Suite 4.521 · 0 fallos · 2 saltadas; tsc en 3; regresión 2.331·0·0; formas 443·0·0. Quemado 315·529·86, sin movimiento alguno: verificado entrada por entrada contra la 711, ninguna entrada dejó de caer, ninguna cayó de nuevo, ninguna cambió de texto. Reales por curar de la clase 3: 32 → 31 en sustancia.
+
+Datos de publicación: fuente a3c3b59030a15ee91890e05d27f33b6c971d4004, cola main f6d345d09d47ad00b64ae2290cfe39b3be1170f6; treediff DIFFER [] y EXTRA 0 contra la cabeza nueva de main; vivo verificado por mi mano: sw faro-1.3.712 y precache vivo 28/28 con md5 iguales al dist (la primera barrida corrió contra un despliegue a mitad — 25/28 con tres ficheros aún en 404 — y se repitió hasta el 28/28).
