@@ -18,12 +18,14 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { BookOpen, ChevronLeft, ChevronRight, Pause, Play, Sparkles, X } from "lucide-react";
+import { ArrowLeftRight, BookOpen, CalendarRange, ChevronLeft, ChevronRight, Download, Pause, Play, Sparkles, TrendingUp, Wallet, X } from "lucide-react";
 import { logbookOf, markEditionSeen, markMonthSeen, monthName, pendingEdition, pendingMonthBrief } from "@/lib/faro/bitacora";
+import { downloadLogCard } from "@/lib/faro/logcard-export";
 import { todayIso } from "@/lib/faro/loans";
 import { formatMoney } from "@/lib/faro/money";
 import type { LogCard, LogEdition, LogMonth } from "@/lib/faro/types";
 import { useLayer } from "@/lib/manual/back";
+import { Mark } from "./icons";
 import { Explain } from "./ui";
 import { Note } from "./finish";
 import { useFaro } from "./provider";
@@ -51,7 +53,171 @@ function TrendChart({ card, big = false }: { card: LogCard; big?: boolean }) {
   );
 }
 
-function CardBody({ card, lang, wide }: { card: LogCard; lang: Lg; wide: boolean }) {
+const MONTH_SHORT: Record<Lg, string[]> = {
+  es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+};
+
+/** La fecha del conteo en voz humana con año (superficie de registro):
+ * el dato congelado es ISO; la cara lo formatea, no lo cambia. */
+function countedLabel(iso: string, lang: Lg): string {
+  const p = iso.split("-");
+  if (p.length !== 3) return iso;
+  const d = Number(p[2]);
+  const mo = Number(p[1]) - 1;
+  if (!Number.isInteger(d) || mo < 0 || mo > 11) return iso;
+  return lang === "en" ? `${MONTH_SHORT.en[mo]} ${d}, ${p[0]}` : `${d} ${MONTH_SHORT.es[mo]} ${p[0]}`;
+}
+
+/** La ruta del año, con el lenguaje del viaje del Estudio: una franja
+ * de mar con la ruta punteada, un puerto por mes, el barco en el mes
+ * abierto y el faro al final del año. La gráfica como viaje, no como
+ * tabla. */
+function CoverSceneGrand() {
+  // El faro reinventado (fallo de Oscar, 2026-12-08: el dibujo anterior no
+  // convencía): torre con volumen y galería, luz con resplandor y haz
+  // suave, su reflejo temblando en el agua, luna en creciente y el barco
+  // con su farol. Composición vertical 320×270, como la portada escena.
+  return (
+    <div className="lg-scene is-tall" aria-hidden>
+      <svg viewBox="0 0 320 270" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="lg-g-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#0a1526" /><stop offset="1" stopColor="#16334e" />
+          </linearGradient>
+          <linearGradient id="lg-g-sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#2c5069" /><stop offset="1" stopColor="#0d1c2b" />
+          </linearGradient>
+          <linearGradient id="lg-g-beam" x1="1" y1="0" x2="0" y2="0">
+            <stop offset="0" stopColor="#ffdf9e" stopOpacity=".8" /><stop offset="1" stopColor="#ffdf9e" stopOpacity="0" />
+          </linearGradient>
+          <radialGradient id="lg-g-glow">
+            <stop offset="0" stopColor="#ffe6a8" stopOpacity=".55" /><stop offset="1" stopColor="#ffe6a8" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="lg-g-tower" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#f4ecd9" /><stop offset=".62" stopColor="#ddd2b6" /><stop offset="1" stopColor="#b3a888" />
+          </linearGradient>
+          <linearGradient id="lg-g-band" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#c65a45" /><stop offset="1" stopColor="#9c3d2a" />
+          </linearGradient>
+          <filter id="lg-g-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" /></filter>
+          <filter id="lg-g-soft6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4.5" /></filter>
+        </defs>
+        <rect width="320" height="270" fill="url(#lg-g-sky)" />
+        <circle cx="52" cy="44" r="21" fill="url(#lg-g-glow)" opacity=".5" />
+        <path d="M52 31 a13 13 0 1 0 10 22 a10.5 10.5 0 1 1 -10 -22 Z" fill="#f2ead6" opacity=".92" />
+        <g fill="#e8eef4">
+          <circle cx="104" cy="30" r="1.3" opacity=".7" /><circle cx="150" cy="58" r="1" opacity=".5" />
+          <circle cx="196" cy="24" r="1.4" opacity=".75" /><circle cx="238" cy="46" r="1" opacity=".5" />
+          <circle cx="128" cy="96" r="1.1" opacity=".45" /><circle cx="84" cy="128" r="1" opacity=".4" />
+          <circle cx="288" cy="70" r="1.2" opacity=".55" /><circle cx="300" cy="130" r="1" opacity=".4" />
+          <circle cx="176" cy="120" r=".9" opacity=".35" /><circle cx="30" cy="86" r="1" opacity=".45" />
+        </g>
+        <g filter="url(#lg-g-soft)">
+          <polygon points="243,80 26,48 26,114" fill="url(#lg-g-beam)" />
+          <polygon points="243,80 58,63 58,99" fill="#ffe9b0" opacity=".3" />
+        </g>
+        <rect y="182" width="320" height="88" fill="url(#lg-g-sea)" />
+        <path d="M0 190 Q 40 184 80 190 T 160 190 T 240 190 T 320 190 V 270 H 0 Z" fill="#3a688a" opacity=".45" />
+        <g filter="url(#lg-g-soft6)" fill="#ffd98a">
+          <rect x="236" y="192" width="28" height="3" rx="1.5" opacity=".20" />
+          <rect x="240" y="202" width="20" height="3" rx="1.5" opacity=".16" />
+          <rect x="235" y="212" width="30" height="3" rx="1.5" opacity=".12" />
+          <rect x="242" y="222" width="16" height="3" rx="1.5" opacity=".10" />
+          <rect x="238" y="232" width="24" height="3" rx="1.5" opacity=".07" />
+        </g>
+        <path d="M212 228 Q 250 208 290 226 L 294 236 Q 250 244 208 236 Z" fill="#0a1018" />
+        <path d="M222 226 Q 250 214 280 225" fill="none" stroke="#3a688a" strokeWidth="1.6" opacity=".5" />
+        <g transform="translate(250 64)">
+          <path d="M-7 2 A7 7 0 0 1 7 2 Z" fill="#b84a38" />
+          <circle cx="0" cy="-6.5" r="1.7" fill="#b84a38" />
+          <rect x="-6" y="2" width="12" height="11" rx="2" fill="#ffd98a" />
+          <rect x="-2.5" y="4" width="5" height="7" rx="1" fill="#fff3cf" />
+          <rect x="-13" y="13" width="26" height="3.6" rx="1.8" fill="#22364c" />
+          <path d="M-13 148 L-7 17 L7 17 L13 148 Z" fill="url(#lg-g-tower)" />
+          <path d="M-9.4 52 L9.4 52 L10.1 66 L-10.1 66 Z" fill="url(#lg-g-band)" />
+          <path d="M-11 96 L11 96 L11.7 110 L-11.7 110 Z" fill="url(#lg-g-band)" />
+          <rect x="-2.4" y="76" width="4.8" height="7" rx="2.2" fill="#ffd98a" opacity=".92" />
+          <rect x="-3" y="128" width="6" height="12" rx="3" fill="#22364c" />
+        </g>
+        <circle cx="250" cy="80" r="30" fill="url(#lg-g-glow)" />
+        <g transform="translate(64 196)">
+          <path d="M-26 12 L26 12 L17 24 L-18 24 Z" fill="#10161f" />
+          <rect x="-26" y="10" width="52" height="2.6" rx="1.3" fill="#6e4525" />
+          <rect x="-1" y="-32" width="2" height="44" fill="#10161f" />
+          <path d="M2 -30 L2 8 L-19 8 Z" fill="#ece2c8" />
+          <path d="M5 -24 L5 8 L21 8 Z" fill="#d9cdae" />
+          <circle cx="0" cy="-35" r="1.9" fill="#ffd98a" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+function VoyageStrip({ months, current, lang }: { months: LogMonth[]; current: string; lang: Lg }) {
+  // La franja llena el ancho de la tarjeta y los puertos se reparten
+  // por ella (fallo de Oscar, 2026-12-08: la compacta quedó «demasiado
+  // estrecha comparada al ancho de la tarjeta»); cada nombre sigue
+  // sentado en la x exacta de su puerto y el faro cierra el viaje.
+  const x0 = 26, x1 = 246;
+  const px = (i: number) => x0 + (i * (x1 - x0)) / Math.max(months.length - 1, 1);
+  const here = months.findIndex((x) => x.month === current);
+  const bx = here >= 0 ? px(here) : x0;
+  return (
+    <div className="lg-rio-wrap">
+      <p className="lg-rio-title">{W(lang, "Tu año, puerto a puerto", "Your year, port to port")}</p>
+      <svg className="lg-ruta" viewBox="0 0 320 84" aria-hidden>
+        <defs>
+          <linearGradient id="lg-sea-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2a4b63" /><stop offset="1" stopColor="#0f1d2a" /></linearGradient>
+          <linearGradient id="lg-beam-r" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stopColor="#ffd98a" stopOpacity=".5" /><stop offset="1" stopColor="#ffd98a" stopOpacity="0" /></linearGradient>
+          <linearGradient id="lg-v-tower" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#f4ecd9" /><stop offset="1" stopColor="#b3a888" /></linearGradient>
+          <linearGradient id="lg-v-band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#c65a45" /><stop offset="1" stopColor="#9c3d2a" /></linearGradient>
+          <radialGradient id="lg-v-glow"><stop offset="0" stopColor="#ffe6a8" stopOpacity=".55" /><stop offset="1" stopColor="#ffe6a8" stopOpacity="0" /></radialGradient>
+          <filter id="lg-v-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4" /></filter>
+        </defs>
+        <rect x="0" y="4" width="320" height="56" rx="14" fill="url(#lg-sea-r)" />
+        {[[40, 15], [102, 11], [164, 19], [224, 12], [278, 21]].map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r={i % 2 ? 0.8 : 1.2} fill="#e8eef2" opacity=".55" />
+        ))}
+        <polygon points="296,10 226,15 226,34" fill="url(#lg-beam-r)" filter="url(#lg-v-soft)" />
+        <line x1={x0} y1="40" x2="278" y2="40" stroke="#e8eef2" strokeWidth="1.4" strokeDasharray="1 5" strokeLinecap="round" opacity=".45" />
+        <line x1={x0} y1="40" x2={bx} y2="40" stroke="#ffd98a" strokeWidth="1.8" opacity=".9" />
+        {months.map((x, i) => (
+          <circle key={x.month} cx={px(i)} cy="40" r={i === here ? 3.4 : 2.2} fill={i === here ? "#ffd98a" : "#e8eef2"} opacity={i === here ? 1 : 0.75} />
+        ))}
+        <g transform={`translate(${bx} -16) scale(0.5)`}>
+          <path d="M-15 108 L15 108 L9 117 L-10 117 Z" fill="#6e4525" />
+          <path d="M1.5 106 L1.5 84 L13 104 Z" fill="#f4efe4" />
+          <path d="M-1.5 106 L-1.5 88 L-11 104 Z" fill="#d9cdae" />
+          <circle cx="0" cy="81" r="2.1" fill="#ffd98a" />
+        </g>
+        <g transform="translate(292 6) scale(0.62)">
+          <circle cx="0" cy="5" r="13" fill="url(#lg-v-glow)" />
+          <path d="M-5 0 A5 5 0 0 1 5 0 Z" fill="#b84a38" />
+          <rect x="-4.4" y="0" width="8.8" height="7.5" rx="1.4" fill="#ffd98a" />
+          <rect x="-9" y="7.5" width="18" height="2.6" rx="1.3" fill="#22364c" />
+          <path d="M-8.5 50 L-4.8 10 L4.8 10 L8.5 50 Z" fill="url(#lg-v-tower)" />
+          <path d="M-6.4 24 L6.4 24 L7 31 L-7 31 Z" fill="url(#lg-v-band)" />
+          <path d="M-7.4 38 L7.4 38 L8 45 L-8 45 Z" fill="url(#lg-v-band)" />
+          <rect x="-8" y="49" width="16" height="3.4" rx="1.7" fill="#22364c" />
+        </g>
+      </svg>
+      <div className="lg-rio-labels is-placed" aria-hidden>
+        {months.map((x, i) => (
+          <span key={x.month} className={x.month === current ? "is-here" : ""} style={{ left: `${(px(i) / 320) * 100}%` }}>{MONTH_SHORT[lang][Number(x.month.slice(5, 7)) - 1]}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* La ley de envoltorio en la Bitácora (fallo de Oscar, 2026-12-07, con
+ * su foto: la tarjeta del mes se veía pobre, texto suelto sobre el
+ * fondo): cada tarjeta de reporte vive en su bandeja hundida, con el
+ * icono de su clase junto al título en la misma línea, la ayuda pegada
+ * a esa línea, los datos en renglones y el pie del conteo dentro de la
+ * bandeja. El contenido no cambia: son los mismos datos congelados. */
+function CardBody({ card, lang, wide, foot }: { card: LogCard; lang: Lg; wide: boolean; foot?: string }) {
   const t = (x: { es: string; en: string }) => x[lang];
   const explain = (
     <Explain
@@ -62,59 +228,48 @@ function CardBody({ card, lang, wide }: { card: LogCard; lang: Lg; wide: boolean
       label={W(lang, "Qué significa esta cifra", "What this figure means")}
     />
   );
+  const footEl = foot ? <p className="lg-report-foot">{foot}</p> : null;
   if (card.kind === "cover") {
+    // La portada asentada (dirección «luz», fallos de Oscar 2026-12-07/08):
+    // la escena del faro reinventado llena la tarjeta, el título vive
+    // sobre el mar y la ayuda viste el cristal de la escena.
     return (
-      <div className="lg-cover">
-        <span className="lg-cover-star" aria-hidden><Sparkles /></span>
-        <p className="lg-cover-kicker">{t(card.title)}</p>
-        <p className="lg-card-context">{t(card.context)}</p>
-        <div className="lg-explain-row">{explain}</div>
+      <div className="lg-report is-escena is-luz">
+        <div className="lg-escena-wrap">
+          <CoverSceneGrand />
+          <span className="lg-escena-help">{explain}</span>
+          <p className="lg-escena-title">{t(card.title)}</p>
+        </div>
+        <div className="lg-escena-body">
+          <p className="lg-card-context">{t(card.context)}</p>
+          {footEl}
+        </div>
       </div>
     );
   }
-  if (card.kind === "close") {
-    return (
-      <div className="lg-close">
-        <p className="lg-card-title">{t(card.title)}</p>
-        <p className="lg-close-prose">{t(card.context)}</p>
-        <div className="lg-explain-row">{explain}</div>
+  const Icon = card.kind === "trend" ? TrendingUp : card.kind === "compare" ? ArrowLeftRight : card.kind === "close" ? BookOpen : Wallet;
+  return (
+    <div className="lg-report">
+      <div className="lg-report-head">
+        <span className="lg-report-seal" aria-hidden><Icon /></span>
+        <p className="lg-report-title">{t(card.title)}</p>
+        <span className="lg-report-help">{explain}</span>
       </div>
-    );
-  }
-  if (card.kind === "trend") {
-    return (
-      <div className="lg-card">
-        <p className="lg-card-title">{t(card.title)}</p>
-        {wide ? null : <TrendChart card={card} />}
-        {card.figure ? <p className="lg-figure">{formatMoney(card.figure.minor, card.figure.currency, lang)}</p> : null}
-        {card.figureLabel ? <p className="lg-figure-label">{t(card.figureLabel)}</p> : null}
-        <p className="lg-card-context">{t(card.context)}</p>
-        <div className="lg-explain-row">{explain}</div>
-      </div>
-    );
-  }
-  if (card.kind === "compare") {
-    return (
-      <div className="lg-card">
-        <p className="lg-card-title">{t(card.title)}</p>
+      {card.kind === "trend" && !wide ? <TrendChart card={card} /> : null}
+      {card.kind === "compare" ? (
         <div className="lg-compare">
           {card.before ? <span className="lg-compare-from">{formatMoney(card.before.minor, card.before.currency, lang)}</span> : null}
           <span className="lg-compare-arrow" aria-hidden>→</span>
           {card.figure ? <span className="lg-compare-to">{formatMoney(card.figure.minor, card.figure.currency, lang)}</span> : null}
         </div>
-        {card.figureLabel ? <p className="lg-figure-label">{t(card.figureLabel)}</p> : null}
-        <p className="lg-card-context">{t(card.context)}</p>
-        <div className="lg-explain-row">{explain}</div>
-      </div>
-    );
-  }
-  return (
-    <div className="lg-card">
-      <p className="lg-card-title">{t(card.title)}</p>
-      {card.figure ? <p className="lg-figure">{formatMoney(card.figure.minor, card.figure.currency, lang)}</p> : null}
+      ) : card.figure ? (
+        <p className="lg-figure">{formatMoney(card.figure.minor, card.figure.currency, lang)}</p>
+      ) : null}
       {card.figureLabel ? <p className="lg-figure-label">{t(card.figureLabel)}</p> : null}
-      <p className="lg-card-context">{t(card.context)}</p>
-      <div className="lg-explain-row">{explain}</div>
+      {card.kind === "close"
+        ? <p className="lg-close-prose">{t(card.context)}</p>
+        : <p className="lg-card-context">{t(card.context)}</p>}
+      {footEl}
     </div>
   );
 }
@@ -176,6 +331,23 @@ export function YearSeries({ edition, onClose }: { edition: LogEdition; onClose:
             <span className="lg-count">{idx + 1} / {cards.length}</span>
             <span className="lg-year">{edition.year}</span>
             <span className="lg-head-actions">
+              <button type="button" className="icon-btn" aria-label={W(lg, "Descargar esta tarjeta", "Download this card")} onClick={() => downloadLogCard({
+                title: card.title[lg],
+                figure: card.kind !== "compare" && card.figure ? formatMoney(card.figure.minor, card.figure.currency, lg) : undefined,
+                compare: card.kind === "compare" ? {
+                  from: card.before ? formatMoney(card.before.minor, card.before.currency, lg) : undefined,
+                  to: card.figure ? formatMoney(card.figure.minor, card.figure.currency, lg) : undefined,
+                } : undefined,
+                figureLabel: card.figureLabel ? card.figureLabel[lg] : undefined,
+                context: card.context[lg],
+                foot: card.kind === "close"
+                  ? W(lg, `Contado el ${countedLabel(edition.countedOn, lg)} con los datos de ese día.`,
+                      `Counted on ${countedLabel(edition.countedOn, lg)} with that day's data.`)
+                  : undefined,
+                fileName: `faro-bitacora-${edition.year}-${idx + 1}.png`,
+              })}>
+                <Download className="size-4" aria-hidden />
+              </button>
               <button type="button" className="icon-btn" aria-label={auto ? W(lg, "Pausar", "Pause") : W(lg, "Automático", "Automatic")} onClick={() => setAuto((a) => !a)}>
                 {auto ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
               </button>
@@ -188,20 +360,20 @@ export function YearSeries({ edition, onClose }: { edition: LogEdition; onClose:
 
         <div className={`lg-stage${wide ? " is-wide" : ""}`}>
           <div className="lg-main">
-            <CardBody card={card} lang={lg} wide={wide} />
-            {card.kind === "close" ? (
-              <p className="lg-foot">
-                {W(lg, `Contado el ${edition.countedOn} con los datos de ese día. Ya está en tu Bitácora.`,
-                  `Counted on ${edition.countedOn} with that day's data. It is already in your Logbook.`)}
-              </p>
-            ) : null}
+            <CardBody
+              card={card}
+              lang={lg}
+              wide={wide}
+              foot={card.kind === "close"
+                ? W(lg, `Contado el ${countedLabel(edition.countedOn, lg)} con los datos de ese día.`,
+                    `Counted on ${countedLabel(edition.countedOn, lg)} with that day's data.`)
+                : undefined}
+            />
             <div className="lg-nav">
               <button type="button" className="lg-nav-btn" disabled={idx === 0} onClick={() => setIdx((i) => Math.max(0, i - 1))} aria-label={W(lg, "Anterior", "Previous")}>
                 <ChevronLeft className="size-4" aria-hidden />
               </button>
-              {idx === 0 ? (
-                <span className="lg-resume-hint">{W(lg, "Desliza o usa las flechas: cada tarjeta espera a su lector.", "Swipe or use the arrows: each card waits for its reader.")}</span>
-              ) : <span />}
+              <span />
               {last ? (
                 <button type="button" className="lg-nav-done" onClick={close}>{W(lg, "Verla otro día", "See it another day")}</button>
               ) : (
@@ -283,7 +455,7 @@ function monthBriefCard(m: LogMonth, lang: Lg): LogCard {
 
 /** El brief de un mes: una sola tarjeta, la foto entera. Al cerrarla,
  * el mes queda visto y el anuncio de Central se retira. */
-export function MonthBrief({ m, onClose }: { m: LogMonth; onClose: () => void }) {
+export function MonthBrief({ m, onClose, siblings }: { m: LogMonth; onClose: () => void; siblings?: LogMonth[] }) {
   const { session, lang, commit } = useFaro();
   const lg: Lg = lang === "en" ? "en" : "es";
   const seenRef = useRef(false);
@@ -296,13 +468,16 @@ export function MonthBrief({ m, onClose }: { m: LogMonth; onClose: () => void })
     onClose();
   };
   useLayer(true, close);
+  const money = (minor: number) => formatMoney(minor, m.currency, lg);
+  // La ruta del año (dirección asentada): con tres o más meses hermanos,
+  // la tarjeta del mes trae su año puerto a puerto.
+  const rutaMonths = siblings && siblings.length >= 3 ? [...siblings].sort((a, b) => (a.month < b.month ? -1 : 1)) : null;
   return createPortal(
     <div className="lg-scrim" data-anchor="log-month-brief" role="dialog" aria-modal="true" aria-label={card.title[lg]}>
       <div className="lg-frame">
         <header className="lg-head">
           <div className="lg-head-row">
             <span className="lg-count">1 / 1</span>
-            <span className="lg-year">{card.title[lg]}</span>
             <span className="lg-head-actions">
               <button type="button" className="icon-btn" aria-label={W(lg, "Salir", "Exit")} onClick={close}>
                 <X className="size-4" aria-hidden />
@@ -312,13 +487,84 @@ export function MonthBrief({ m, onClose }: { m: LogMonth; onClose: () => void })
         </header>
         <div className="lg-stage">
           <div className="lg-main">
-            <CardBody card={card} lang={lg} wide={false} />
-            <p className="lg-foot">
-              {W(lg, `Contado el ${m.countedOn} con los datos de ese día. Ya está en tu Bitácora.`,
-                `Counted on ${m.countedOn} with that day's data. It is already in your Logbook.`)}
-            </p>
+            {/* La tarjeta del mes en su bandeja (ley de envoltorio,
+             * 2026-12-07): el título vive una sola vez, junto a su
+             * icono; los hechos del mes van en renglones, no en una
+             * frase; el pie del conteo cierra la bandeja. Los datos
+             * son los de la foto congelada: la cara formatea. */}
+            <div className="lg-report">
+              <div className="lg-report-head">
+                <span className="lg-report-seal" aria-hidden><CalendarRange /></span>
+                <p className="lg-report-title">{card.title[lg]}</p>
+                <span className="lg-report-help">
+                  <Explain
+                    title={card.title[lg]}
+                    meaning={card.explain.what[lg]}
+                    formula={card.explain.how[lg]}
+                    implication={card.explain.so[lg]}
+                    label={W(lg, "Qué significa esta cifra", "What this figure means")}
+                  />
+                </span>
+              </div>
+              {card.figure ? <p className="lg-figure">{money(card.figure.minor)}</p> : null}
+              {card.figureLabel ? <p className="lg-figure-label">{card.figureLabel[lg]}</p> : null}
+              <div className="lg-rows">
+                <div className="lg-row">
+                  <span className="lg-row-k">{W(lg, "Entraron", "Came in")}</span>
+                  <span className="lg-row-v">{money(m.income)}</span>
+                </div>
+                <div className="lg-row">
+                  <span className="lg-row-k">{W(lg, "Salieron", "Went out")}</span>
+                  <span className="lg-row-v">{money(m.expense)}</span>
+                </div>
+                {m.savedFlow > 0 ? (
+                  <div className="lg-row">
+                    <span className="lg-row-k">{W(lg, "Apartaste", "You set aside")}</span>
+                    <span className="lg-row-v">{money(m.savedFlow)}</span>
+                  </div>
+                ) : m.savedFlow < 0 ? (
+                  <div className="lg-row">
+                    <span className="lg-row-k">{W(lg, "Sacaste de tus ahorros", "You took out of savings")}</span>
+                    <span className="lg-row-v">{money(-m.savedFlow)}</span>
+                  </div>
+                ) : null}
+                {m.topName ? (
+                  <div className="lg-row">
+                    <span className="lg-row-k">{W(lg, "Donde más se fue", "Where most of it went")}</span>
+                    <span className="lg-row-v is-stack">
+                      <span className="lg-row-name">{m.topName[lg]}</span>
+                      <span>{money(m.topMinor)}</span>
+                    </span>
+                  </div>
+                ) : null}
+              </div>
+              {rutaMonths ? <VoyageStrip months={rutaMonths} current={m.month} lang={lg} /> : null}
+              <p className="lg-report-foot">
+                {W(lg, `Contado el ${countedLabel(m.countedOn, lg)} con los datos de ese día.`,
+                  `Counted on ${countedLabel(m.countedOn, lg)} with that day's data.`)}
+              </p>
+            </div>
             <div className="lg-nav">
-              <span />
+              <button type="button" className="lg-nav-dl" onClick={() => downloadLogCard({
+                title: card.title[lg],
+                figure: card.figure ? money(card.figure.minor) : undefined,
+                figureLabel: card.figureLabel ? card.figureLabel[lg] : undefined,
+                rows: [
+                  { k: W(lg, "Entraron", "Came in"), v: money(m.income) },
+                  { k: W(lg, "Salieron", "Went out"), v: money(m.expense) },
+                  ...(m.savedFlow > 0
+                    ? [{ k: W(lg, "Apartaste", "You set aside"), v: money(m.savedFlow) }]
+                    : m.savedFlow < 0
+                      ? [{ k: W(lg, "Sacaste de tus ahorros", "You took out of savings"), v: money(-m.savedFlow) }]
+                      : []),
+                  ...(m.topName ? [{ k: W(lg, "Donde más se fue", "Where most of it went"), name: m.topName[lg], v: money(m.topMinor) }] : []),
+                ],
+                foot: W(lg, `Contado el ${countedLabel(m.countedOn, lg)} con los datos de ese día.`,
+                  `Counted on ${countedLabel(m.countedOn, lg)} with that day's data.`),
+                fileName: `faro-bitacora-${m.month}.png`,
+              })}>
+                <Download className="size-4" aria-hidden /> {W(lg, "Descargar", "Download")}
+              </button>
               <button type="button" className="lg-nav-done" onClick={close}>{W(lg, "Verla otro día", "See it another day")}</button>
             </div>
           </div>
@@ -465,7 +711,7 @@ export function BitacoraScreen() {
               <button type="button" className="lg-edition" data-anchor="log-edition" onClick={() => setOpenYear(ed.year)}>
                 <span className="lg-edition-year">{ed.year}</span>
                 <span className="lg-edition-meta">
-                  {W(lg, `Contado el ${ed.countedOn} · ${ed.cards.length} tarjetas`, `Counted on ${ed.countedOn} · ${ed.cards.length} cards`)}
+                  {W(lg, `Contado el ${countedLabel(ed.countedOn, lg)} · ${ed.cards.length} tarjetas`, `Counted on ${countedLabel(ed.countedOn, lg)} · ${ed.cards.length} cards`)}
                   {ed.partial ? W(lg, " · año parcial", " · partial year") : ""}
                 </span>
                 <ChevronRight className="size-4" aria-hidden />
@@ -486,7 +732,13 @@ export function BitacoraScreen() {
       })}
 
       {openEdition ? <YearSeries edition={openEdition} onClose={() => setOpenYear(null)} /> : null}
-      {openBrief ? <MonthBrief m={openBrief} onClose={() => setOpenMonth(null)} /> : null}
+      {openBrief ? (
+        <MonthBrief
+          m={openBrief}
+          siblings={months.filter((x) => x.month.slice(0, 4) === openBrief.month.slice(0, 4))}
+          onClose={() => setOpenMonth(null)}
+        />
+      ) : null}
     </div>
   );
 }

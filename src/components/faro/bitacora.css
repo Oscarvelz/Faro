@@ -116,3 +116,101 @@
 @media (prefers-reduced-motion: reduce) {
   .lg-seg, .lg-index-row { transition: none; }
 }
+
+/* ---------- la bandeja del reporte (ley de envoltorio, 2026-12-07) ----
+   Oscar, con su foto de la bitácora de noviembre: «qué pobre se ve…
+   parece pensado en la mañana». La tarjeta deja de ser texto suelto
+   sobre el fondo: vive en su bandeja hundida, con su icono junto al
+   título, los datos en renglones y el pie dentro. Ancho medido y la
+   navegación pegada a la bandeja, como una sola pieza. */
+.lg-report {
+  width: min(560px, 100%); margin-inline: auto;
+  display: grid; gap: 10px;
+  padding: 20px 20px 16px; border-radius: 20px;
+  border: 1px solid var(--line, rgba(127, 127, 127, 0.25));
+  background: color-mix(in oklab, var(--fg, #fff) 3%, var(--surface, transparent));
+  box-shadow: inset 0 2px 10px rgb(0 0 0 / 0.14), inset 0 -1px 0 rgb(255 255 255 / 0.04);
+}
+.lg-report-head { display: flex; align-items: center; gap: 10px; }
+.lg-report-seal {
+  flex: none; width: 34px; height: 34px; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 13%, transparent);
+  border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
+}
+.lg-report-seal svg { width: 18px; height: 18px; }
+.lg-report-title { flex: 1; min-width: 0; font-size: 17px; font-weight: 650; line-height: 1.2; }
+.lg-report-help { flex: none; display: inline-flex; }
+.lg-rows { display: grid; margin-top: 4px; border-top: 1px solid var(--line, rgba(127, 127, 127, 0.18)); }
+.lg-row {
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--line, rgba(127, 127, 127, 0.18));
+}
+.lg-row:last-child { border-bottom: none; }
+.lg-row-k { flex: 1; min-width: 0; font-size: 14.5px; opacity: 0.8; }
+.lg-row-v { flex: none; font-size: 15.5px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.lg-report-foot {
+  border-top: 1px solid var(--line, rgba(127, 127, 127, 0.18));
+  padding-top: 10px; font-size: 12.5px; opacity: 0.7; line-height: 1.45;
+}
+.lg-nav { width: min(560px, 100%); margin-inline: auto; }
+.lg-nav > :last-child { margin-left: auto; }
+
+/* LA RUTA DEL AÑO: la cifra manda y debajo corre su año como viaje,
+   puerto a puerto. Solo la tarjeta del mes lo lleva. */
+.lg-rio-wrap { margin-top: 6px; border-top: 1px solid var(--line, rgba(127, 127, 127, 0.18)); padding-top: 10px; }
+.lg-rio-title { font-size: 12px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.65; margin-bottom: 8px; }
+.lg-rio-labels { display: flex; gap: 4px; margin-top: 5px; }
+.lg-rio-labels span { flex: 1; text-align: center; font-size: 10.5px; opacity: 0.55; }
+.lg-rio-labels span.is-here { opacity: 1; font-weight: 700; color: var(--accent); }
+
+/* LA ESCENA DE LA PORTADA (dirección asentada «luz»): la imagen
+   manda; la portada de la edición es la escena entera del faro. */
+.lg-scene { margin: -20px -20px 8px; border-radius: 20px 20px 0 0; overflow: hidden; line-height: 0; }
+.lg-scene svg { width: 100%; height: auto; display: block; }
+.lg-scene.is-tall { margin: 0; border-radius: 0; height: min(384px, 45dvh); }
+.lg-scene.is-tall svg { height: 100%; }
+.lg-report.is-escena { padding: 0; overflow: hidden; gap: 0; }
+.lg-escena-wrap { position: relative; line-height: 0; }
+.lg-escena-title {
+  position: absolute; left: 18px; right: 18px; bottom: 16px;
+  font-family: var(--font-serif); font-weight: 560; letter-spacing: -0.02em;
+  font-size: clamp(27px, 7.4vw, 40px); line-height: 1.08; color: #f4efe4;
+  text-shadow: 0 1px 14px rgb(4 10 16 / 0.55);
+}
+.lg-escena-help { position: absolute; top: 12px; right: 12px; line-height: normal; }
+.lg-escena-body { display: grid; gap: 10px; padding: 16px 20px 18px; }
+.lg-ruta { width: 100%; height: auto; display: block; }
+
+/* Altura pareja (fallo de Oscar, 2026-12-08): todas las tarjetas de
+   reporte miden lo mismo y más alto, para que la serie no salte de
+   tamaño al avanzar; el pie se sienta al fondo de la bandeja. */
+.lg-main .lg-report { min-height: min(600px, 64dvh); }
+.lg-report-foot { margin-top: auto; }
+.lg-report.is-escena { grid-template-rows: auto 1fr; }
+.lg-nav-dl {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line, rgba(127, 127, 127, 0.35)); background: transparent;
+  color: inherit; font-weight: 600; font-size: 14px;
+}
+
+/* Luz: la ayuda sobre la escena viste la escena (cristal oscuro y letra
+   crema), no un círculo blanco pegado sobre la noche. */
+.lg-report.is-luz .lg-escena-help button {
+  background: rgba(10, 22, 36, 0.55); color: #f4efe4;
+  border: 1px solid rgba(244, 239, 228, 0.35); backdrop-filter: blur(3px);
+}
+
+/* Ruta: cada nombre de mes se sienta exactamente sobre su puerto (la
+   misma x del punto y del barco), no repartido a ojo por la fila. */
+.lg-rio-labels.is-placed { position: relative; display: block; height: 18px; }
+.lg-rio-labels.is-placed span { position: absolute; top: 0; transform: translateX(-50%); }
+
+/* El nombre que acompaña a una cifra va ENCIMA de la cifra, en su
+   columna, nunca pegado a la etiqueta como una cola larga (fallo de
+   Oscar, 2026-12-08, general para toda fila con nombre y cifra). */
+.lg-row-v.is-stack { display: grid; justify-items: end; gap: 1px; }
+.lg-row-name { font-size: 12.5px; font-weight: 600; letter-spacing: .02em; opacity: .72; }

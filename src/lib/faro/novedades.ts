@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.718", date: "2026-12-08", level: "grande",
+    title: { es: "La Bitácora, en su bandeja, y sus tarjetas se descargan", en: "The Logbook, in its tray, and its cards download" },
+    points: {
+      es: ["Cada tarjeta de la Bitácora vive ahora en su bandeja, con el icono de su clase junto al título, y la portada del año es la escena del faro: su torre, su haz y su barco sobre el mar.", "La tarjeta del mes trae tu año puerto a puerto, con el barco sobre el mes abierto y el faro al final, y su altura ya no salta entre tarjetas.", "El botón de descarga baja la tarjeta visible como imagen, con sus cifras tal como se contaron: la del mes, desde su fila; la de la serie, desde su cabecera."],
+      en: ["Each Logbook card now lives in its tray, with its class icon beside the title, and the year's cover is the lighthouse scene: its tower, its beam and its boat over the sea.", "The month's card carries your year port to port, with the boat over the open month and the lighthouse at the end, and its height no longer jumps between cards.", "The download button saves the visible card as an image, with its figures exactly as counted: the month's, from its row; the series', from its header."],
+    },
+  },
+  {
     version: "1.3.717", date: "2026-12-08", level: "grande",
     title: { es: "Adiós a los menús grises de Android", en: "Goodbye to Android's grey menus" },
     points: {

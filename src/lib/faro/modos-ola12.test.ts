@@ -350,6 +350,7 @@ const CARAS: Record<string, [Clase, string]> = {
   "components/faro/study2.tsx:TimeCard:top.expense": ["gasto", "el punto mayor del tramo: solo-gasto"],
   "lib/faro/bitacora.ts:logbookOf:v.expense": ["interna", "el lector defensivo de la Bitácora (1.3.367) valida la forma de la foto mensual congelada; no presenta ni suma — la cifra ya vive contada en la foto"],
   "components/faro/bitacora.tsx:monthBriefCard:m.expense": ["movimiento", "el brief del mes de la Bitácora (1.3.618) presenta la salida congelada de la foto como «salieron», junto a «entraron» y el neto como «te quedó» — la cara formatea la foto, no calcula"],
+  "components/faro/bitacora.tsx:MonthBrief:m.expense": ["movimiento", "las filas del brief del mes (Paquete H, 1.3.718) presentan la salida congelada de la foto como «Salieron», junto a «Entraron» y el neto — la cara formatea la foto, no calcula"],
   "lib/faro/bitacora.ts:monthSnap:s.expense": ["movimiento", "la foto del mes de la Bitácora (1.3.367) congela el «sale» del resumen — la salida del mes con su nombre de movimiento — y la edición lo presenta como salidas, nunca como gasto a secas"],
   "lib/faro/bitacora.ts:monthSnap:s.opportunity": ["movimiento", "la foto del mes de la Bitácora (1.3.367) congela lo que quedó del mes — la caja, ingreso menos salida — y su fila lo presenta como la cifra del mes, jamás como gasto"],
   "lib/faro/bitacora.ts:monthSnap:s.savingsFlow": ["movimiento", "la foto del mes de la Bitácora (1.3.367) congela el apartado del mes nombrado como apartado; la edición lo suma en su tarjeta «Lo que apartaste»"],
