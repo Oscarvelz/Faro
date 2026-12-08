@@ -6027,3 +6027,13 @@ Esta ola cierra además la orden de Oscar del 2026-12-08 («termina toda la regr
 Novedades GRANDE 713: «La ciudad de siempre, visible».
 
 Datos de publicación: fuente a30c4a16cbd327507d2c3235d29d11e104ce9712, cola main 617c7e3b0be3dd8dd0e9ce4b146cbffb879bd145; treediff DIFFER [] y EXTRA 0 contra la cabeza nueva de main; vivo verificado por mi mano: sw faro-1.3.713 y precache vivo 28/28 con md5 iguales al dist.
+
+## 1.3.714 — 2026-12-08
+
+Cierre de la clase 3 por medición y declaración para cuatro familias, sin tocar el motor: reach, puente, identidad y cargo. Cada una quedó medida de mi mano sobre el motor de la 713 (diagnóstico en faro-shots/red713/DIAGNOSTICO-CLASE3-RESTO.md) y ninguna tiene caída viva de cifras: las caídas de reach, identidad y cargo en el examen sellado son de formato pre-706 o de sustancia ya servida por olas anteriores, y puente entra al mapa con sus dos formas medidas. Las clavijas nuevas que lo dejan escrito en el banco de construcción: reach-formas crece de 13 a 15 (la vecina de agenda «¿cuándo se me cobra el internet?» con sus $50 y la vecina de ahorros «¿cuánto tengo en la cuenta del banco?» con sus $1,000), identidad-formas crece de 22 a 24 (la forma de identidad «me salió un cobro de 80 dólares, ¿qué es?» con sus $80 y la vecina de historia «¿cuánto gasté en farmacia?» con sus $80) y nace puente-formas con 2 (la vecina de recencia de la remesa a Mamá con sus $170 y la vecina de calculadora «¿cuánto es el 15% de 340?» con sus $51). Cargo se cierra por su acta de adjudicación, que lee «sin caídas de cifras»: no necesita banco nuevo.
+
+Red completa de la ola, corrida entera en una pasada (red714): suite 4.521 · 0 fallos · 2 saltadas; tsc en 3; regresión 2.331·0·0; formas 449·0·0; quemado 315·529·86, idéntico entrada por entrada a la 713 (ya no caen [], caen de nuevo [], cambiaron []). Reales por curar de la clase 3: quedan 31 en sustancia; las diez curas vivas ya diagnosticadas (frontera-09 EN, figurada-10, deriva-02, faro-mismo-09, deudas-01 EN, conteo-11, compuesta-09 EN, comparar-01 ES, calculadora-09 ES, ahorros-01) siguen en su orden tras las olas del teléfono.
+
+Novedades MENOR 714: «Cuatro familias, medidas y cerradas».
+
+Datos de publicación: fuente a1064e259793e5b9645594340bc3f7c0e9f020e6, cola main 79f87c62271319a893f9b0c154820c17e342cfc6; treediff DIFFER [] y EXTRA 0 contra la cabeza nueva de main; vivo verificado por mi mano: sw faro-1.3.714 y precache vivo 28/28 con md5 iguales al dist.
