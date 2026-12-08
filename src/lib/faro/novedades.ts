@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.712", date: "2026-12-08", level: "menor",
+    title: { es: "Tres familias, medidas y cerradas", en: "Three families, measured and closed" },
+    points: {
+      es: ["El gasto, la síntesis y el respaldo pasaron su examen de cifras: lo que ya se servía bien queda pinado en el banco, y el colchón conserva su definición de la casa (lo guardado menos el retiro)."],
+      en: ["Spending, synthesis and runway passed their figures exam: what was already served well is now pinned in the bank, and the cushion keeps the house definition (savings minus retirement)."],
+    },
+  },
+  {
     version: "1.3.711", date: "2026-12-08", level: "menor",
     title: { es: "La tasa oye su mes", en: "The rate hears its month" },
     points: {

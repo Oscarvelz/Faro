@@ -24,5 +24,20 @@
   "id": "REF-02",
   "razon": "otra-familia",
   "tipo": "abstencion"
+ },
+ {
+  "clase": "construccion",
+  "familia": "respaldo",
+  "id": "REF-03",
+  "es": "¿Cuánto tengo en el colchón?",
+  "en": "how much do I have in my cushion?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ahorros",
+   "cifras": [
+    "$410"
+   ],
+   "sustancia": "La forma sellada de S-respaldo-08 (ola 712), pinada con la definición de la casa: el colchón es el total guardado menos el retiro (AH-04 y AH-05 de ahorros: 570 − 150 = $420 en su libro); en este libro, 560 − 150 = $410. El examinador leyó «colchón» como el total ($560) y su etiqueta choca con el banco de construcción, que manda."
+  }
  }
 ]

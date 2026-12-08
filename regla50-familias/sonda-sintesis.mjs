@@ -1,0 +1,11 @@
+import { fixture, KEY, TODAY } from "./libro-sintesis.mjs";
+import { answerBankQuestion } from "../src/lib/faro/ask2.ts";
+import { makeNamer } from "../src/lib/faro/defaults.ts";
+const ledger = fixture();
+const ask = (lang, raw) => answerBankQuestion(ledger, KEY, lang, makeNamer(ledger.structure, lang), raw, { ledger, lang, today: TODAY, display: "USD", makeId: () => "q1", now: TODAY + "T12:00:00.000Z" }, TODAY, undefined, undefined, undefined);
+const show = (tag, r) => console.log(tag, `[${r.kind}/${r.family ?? "—"}]`, (r.verdict ?? r.question ?? "").slice(0, 220));
+show("10 es ", ask("es", "cuanto gaste en farmacia en septiembre"));
+show("10 en ", ask("en", "how much did I spend at the pharmacy in September"));
+show("ctl es", ask("es", "cuanto gaste en farmacia en octubre"));
+show("ctl en", ask("en", "how much did I spend at the pharmacy in October"));
+show("ct2 en", ask("en", "how much did I spend on pharmacy in September"));

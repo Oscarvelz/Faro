@@ -1,0 +1,12 @@
+import { fixture, KEY, TODAY } from "./libro-respaldo.mjs";
+import { answerBankQuestion } from "../src/lib/faro/ask2.ts";
+import { makeNamer } from "../src/lib/faro/defaults.ts";
+const ledger = fixture();
+const ask = (lang, raw) => answerBankQuestion(ledger, KEY, lang, makeNamer(ledger.structure, lang), raw, { ledger, lang, today: TODAY, display: "USD", makeId: () => "q1", now: TODAY + "T12:00:00.000Z" }, TODAY, undefined, undefined, undefined);
+const show = (tag, r) => console.log(tag, `[${r.kind}/${r.family ?? "—"}]`, (r.verdict ?? r.question ?? "").slice(0, 260), "| piezas:", JSON.stringify(r.pieces ?? []));
+show("08 es ", ask("es", "¿Cuánto tengo en el colchón?"));
+show("08 en ", ask("en", "how much do I have in my cushion?"));
+show("09 es ", ask("es", "cuanto llevo en lo del retiro"));
+show("09 en ", ask("en", "how much do I have in the retirement one?"));
+show("02 es ", ask("es", "si me quedo sin chamba cuanto aguanto"));
+show("07 es ", ask("es", "cuanto tiempo aguanto con lo ahorrado"));
