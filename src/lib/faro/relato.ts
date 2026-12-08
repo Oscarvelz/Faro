@@ -140,7 +140,13 @@ const ALL_VERBS = new Set([...GASTO, ...INGRESO, ...MOVER]);
 const FRAME = new Set(["anade", "anadelos", "anadelo", "anadela", "agrega", "agregalos", "agregalo", "apunta", "apuntalos", "apuntalo", "anota", "anotalos", "anotalo", "suma", "sumalos", "ponlos", "ponlo", "add", "adds"]);
 /** La cola genérica del destino: «a mi cuenta», «to my account» —
  *  nombra el libro entero, no una cuenta del libro. */
-const FRAME_TAIL = new Set(["cuenta", "cuentas", "libro", "account", "book"]);
+const FRAME_TAIL = new Set(["cuenta", "cuentas", "libro", "account", "book",
+  /* OLA 702 (campo, Oscar 2026-12-07): «agrégalo a mis ingresos»
+   * es el mismo marco que «añádelos a mi cuenta» — nombra el lado
+   * entero del libro al que el dinero va, no una cuenta ni una
+   * cosa: sin estas palabras la cláusula sobrevivía como cosa
+   * pendiente y pedía el monto de «ingresos». */
+  "ingresos", "ingreso", "gastos", "gasto", "income", "expenses"]);
 const STOP = new Set(["de", "del", "la", "el", "los", "las", "un", "una", "unos", "unas", "en", "por", "para", "a", "al", "me", "mi", "mis", "the", "an", "of", "my", "con", "sin", "i", "for", "on", "at",
   /* Enmienda de canon al puerto 1.3.459, cazada en el banco vivo:
    * con el corte por oraciones, una cláusula puede NACER con la
@@ -878,6 +884,7 @@ function simpleClause(
   toks: string[], clause: string, verb: Verb, date: string, dayTok: ReadonlySet<number>,
   places: RelatoPlace[], idx: Map<string, Filing>, lang: Lang,
   pending: Filing | null, foodCat: string, def: Currency = "USD",
+  forcedBox?: RelatoForced | null,
 ): ClauseOut {
   /* POD 3 · OLEADA DE ENTRADA (2026-11-29): el ingreso de un
    * TERCERO («a mi hijo le pagaron 150 de su trabajo») se asentaba
@@ -892,7 +899,15 @@ function simpleClause(
     const thirdVerb = toks.some((t) => ["pagaron", "depositaron", "dieron", "paid", "gave", "deposited"].includes(t));
     if (thirdVerb && toks.some((t) => KIN3.has(t))) return { drafts: [] };
   }
-  const spans = amountSpans(toks, dayTok, def);
+  let spans = amountSpans(toks, dayTok, def);
+  /* OLA 702: el monto forzado por la respuesta («¿De cuánto fue?»
+   * → «setecientos») entra como un tramo al final de la cláusula:
+   * la ventana del concepto lee las palabras de antes, que son
+   * las de la cosa, y la cláusula se asienta entera. */
+  if (!spans.length && forcedBox?.amountMinor != null) {
+    spans = [{ minor: forcedBox.amountMinor, currency: forcedBox.currency ?? def, start: toks.length, end: toks.length, explicit: false }];
+    delete forcedBox.amountMinor;
+  }
   if (!spans.length) {
     // Sin monto, pero con la cosa nombrada y ubicada, la pregunta la
     // nombra: «¿de cuánto fue lo de la luz?» clarifica más que un
@@ -978,6 +993,15 @@ function simpleClause(
     // su contenido; preguntar «¿de qué fue?» no clarifica nada
     // (ola del punto y el temporizador, puerto 1.3.459).
     if (!filed && verb === "ingreso" && place) filed = { concept: place.label, categoryId: "", subId: "" };
+    /* OLA 702: el concepto forzado por la respuesta («¿De qué
+     * fue?» → «mi pago mensual») se archiva como se archiva el
+     * oído en la cláusula: filingFor lo ubica si el libro lo
+     * conoce y lo deja con su nombre si es nuevo. Solo la primera
+     * casilla vacía lo consume. */
+    if (!filed && forcedBox?.concept) {
+      filed = filingFor(forcedBox.concept, clause, idx, foodCat);
+      delete forcedBox.concept;
+    }
     // LA CASILLA QUE FALTA SE NOMBRA BIEN (caza del imperativo,
     // puerto 1.3.460): «deposita 300 en mi cuenta» con DOS cuentas
     // en el libro no carece de concepto: carece de destino. La
@@ -1147,8 +1171,44 @@ function settleDrafts(state: LedgerState, drafts: RelatoDraft[], lang: Lang, tod
  *  puede llenar sin adivinar, devuelve la pregunta (kind "ask") y ningún
  *  borrador — el relato se asienta entero o se pregunta, nunca a medias
  *  con una adivinanza adentro. */
+/* OLA 702 (campo, Oscar 2026-12-07): LA RESPUESTA A LA PREGUNTA
+ * DEL RELATO. La pregunta («¿De qué fue?», «¿De cuánto fue?») no
+ * guardaba NADA de la orden: la respuesta del usuario entraba
+ * como turno fresco, la orden se perdía entera y la respuesta
+ * podía caer en otra puerta (el programa contestaba «¿Qué es lo
+ * que programo?» a quien solo daba el concepto que se le pidió).
+ * La caja guarda el texto original y la casilla que falta, y la
+ * respuesta entra por esta puerta: se vuelve a leer la orden con
+ * la casilla FORZADA a lo que la persona contestó. Solo dos
+ * casillas tienen respuesta aquí — el concepto y el monto, las
+ * del dinero contado; las de lugar (origen, destino, tarjeta)
+ * siguen sin continuación, declarado. */
+export type RelatoForced = { concept?: string; amountMinor?: number; currency?: Currency };
+
+export function parseRelatoRespuesta(
+  state: LedgerState, key: string, lang: Lang, names: Namer,
+  rawOriginal: string, missing: "monto" | "concepto", respuesta: string, today: string,
+): RelatoResult {
+  const resp = (respuesta ?? "").trim();
+  if (!resp) return { kind: "unknown", figures: [] };
+  if (missing === "concepto") {
+    const concept = resp.replace(/^(es|fue|era|de|del)\s+/i, "").replace(/[.!?…]+$/, "").trim();
+    if (!concept || /\d/.test(concept)) return { kind: "unknown", figures: [] };
+    return parseRelato(state, key, lang, names, rawOriginal, today, { concept });
+  }
+  const toks = tokenize(agentFold(state, lang, names, resp));
+  const spans = amountSpans(toks, new Set<number>(), state.settings.display);
+  if (spans.length) return parseRelato(state, key, lang, names, rawOriginal, today, { amountMinor: spans[0].minor, currency: spans[0].currency });
+  for (let i = 0; i < toks.length; i++) {
+    const p = parseWordNumber(toks, i);
+    if (p && p.value > 0) return parseRelato(state, key, lang, names, rawOriginal, today, { amountMinor: Math.round(p.value * 100), currency: state.settings.display });
+  }
+  return { kind: "unknown", figures: [] };
+}
+
 export function parseRelato(
   state: LedgerState, key: string, lang: Lang, names: Namer, raw: string, today: string,
+  forced?: RelatoForced,
 ): RelatoResult {
   const folded = agentFold(state, lang, names, raw);
   if (!folded.trim()) return { kind: "unknown", figures: [] };
@@ -1169,6 +1229,10 @@ export function parseRelato(
   const drafts: RelatoDraft[] = [];
   const figures: FiguraKind[] = [];
   let pending: Filing | null = null;
+  // OLA 702: la casilla forzada por la respuesta del usuario (ver
+  // parseRelatoRespuesta): una caja mutable que la primera
+  // cláusula que la necesita consume y vacía.
+  const forcedBox: RelatoForced | null = forced ? { ...forced } : null;
   // LA MONEDA DE LA FRASE entre cláusulas (caza 1, puerto
   // 1.3.460): la primera moneda nombrada del relato manda sobre
   // los montos sin nombre que siguen, sean de esta cláusula o de
@@ -1250,7 +1314,7 @@ export function parseRelato(
       ? moverClause(toks, clauseText, date, timeToks, places, lang, defCur)
       : cardOut !== undefined
         ? cardOut
-        : simpleClause(toks, clauseText, verb, date, timeToks, places, idx, lang, pending, foodCat, defCur);
+        : simpleClause(toks, clauseText, verb, date, timeToks, places, idx, lang, pending, foodCat, defCur, forcedBox);
     if (!out) continue;
     if ("ask" in out) return out.ask;
     drafts.push(...out.drafts);

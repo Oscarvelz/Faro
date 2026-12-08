@@ -71,7 +71,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Compass, CreditCard, Send, Settings, Sparkles, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import { answerBankQuestion, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
-import { parsePrograma, parseRelato, programaCadenceText, type ProgramaResult, type RelatoDraft, type RelatoResult } from "@/lib/faro/relato";
+import { parsePrograma, parseRelato, parseRelatoRespuesta, programaCadenceText, type ProgramaResult, type RelatoDraft, type RelatoResult } from "@/lib/faro/relato";
 import { parseOrden, type OrdenResult } from "@/lib/faro/orden";
 import { applyOrdenDraft } from "@/lib/faro/orden-settle";
 import { crearDesdeRelato, crearInicio, crearRespuesta, type CrearPropuesta, type CrearStep } from "@/lib/faro/crear";
@@ -389,6 +389,27 @@ export function AskBox() {
       setCrear({ step, propuesta: step.kind === "pregunta" ? step.propuesta : null, pending: crear.pending });
       setText("");
       return;
+    }
+    // OLA 702 · EL TURNO DE LA RESPUESTA DEL RELATO: si el Asesor
+    // acaba de preguntar «¿De qué fue?» o «¿De cuánto fue?», lo
+    // escrito ES esa respuesta y vuelve a la orden que la pidió
+    // (parseRelatoRespuesta la lee contra el texto guardado),
+    // como el diálogo de crear guarda su pregunta. Una pregunta
+    // nueva, una orden completa con su verbo y su monto, o un
+    // «olvídalo» sueltan el turno y corren por su camino de
+    // siempre. Las casillas de lugar (origen, destino, tarjeta)
+    // aún no tienen continuación: declarado en la ola.
+    if (!pin && relato?.kind === "ask" && (relato.missing === "concepto" || relato.missing === "monto") && has("advisor.relato")) {
+      const esPregunta = classifyBankQuestion(clean).isQuestion;
+      const solo = parseRelato(session.ledger, key, lang, names, clean, todayLocal());
+      if (!esPregunta && solo.kind === "unknown" && !/^(olv[ií]dalo|cancel|cancela|d[eé]jalo|forget it|cancel it|stop)$/i.test(clean)) {
+        const rr = parseRelatoRespuesta(session.ledger, key, lang, names, relatoRaw, relato.missing, clean, todayLocal());
+        if (rr.kind !== "unknown") {
+          setRelato(rr);
+          setText("");
+          return;
+        }
+      }
     }
     // 1.3.537 · EL TURNO DEL NOMBRE: si el Asesor acaba de preguntar
     // «¿Cómo quieres llamarme?», lo escrito ES el nombre propuesto y

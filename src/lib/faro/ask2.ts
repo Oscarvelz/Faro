@@ -17082,6 +17082,17 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
      * ENTERO y la cifra salía con el alcance cambiado. Con filtro
      * resuelto, el ritmo es el del ciudadano, nombrado. */
     const fnPace = filterOf(c, folded);
+    /* OLA 702 (campo, Oscar 2026-12-07): el ciudadano resuelto
+     * que no lleva NI UNA línea en el libro entero no se mide
+     * en cero: «is it healthy to keep up this pace…» resolvía el
+     * sub «Health» (el reparador acerca «healthy» al nombre del
+     * libro) y el brazo servía «$0.00 al día» como ritmo medido
+     * de un libro que gasta $55.00 al día — la cifra disfrazada
+     * que la casa veda. Sin líneas en ningún mes, el brazo cede:
+     * la ausencia la nombra quien la nombra, o calla. El
+     * ciudadano con líneas en otros meses y ninguna este mes sí
+     * se mide: su cero de este mes es verdad. */
+    if (fnPace && filterMetaOf(fnPace)?.hasLines === false) return null;
     if (fnPace) {
       const linesP = (c.state.months[c.key]?.lines ?? []).filter((l) => l.active && fnPace(l) && isSpendLine(c.state.structure, l));
       const totP = linesP.reduce((s, l) => s + view(c, l), 0);
@@ -23834,7 +23845,17 @@ function roboGenerico(state: LedgerState, key: string, names: Namer, frame: Conv
   if (String(single.family) === frame.family) return false;
   const f = foldQ(raw).replace(/[¿?¡!.,;]+/g, " ").replace(/\s+/g, " ").trim();
   if (!f || f.split(/\s+/).length > 8) return false;
-  if (!/^(y|and)\b/.test(f) && !/\b(eso|ese|esa|esto|that|it)\b/.test(f) && !/\ben total\b|\bin total\b/.test(f)) return false;
+  /* OLA 702 (campo, Oscar 2026-12-07): el demostrativo solo es
+   * anáfora cuando ABRE el turno (tras la «y» y el artículo, si
+   * vienen: «¿y eso cuánto es?»). En mitad de una pregunta entera
+   * («¿Es sano continuar con ese ritmo de gastos?») el «ese»
+   * nombra el asunto de la pregunta misma, no apunta al marco:
+   * el veto lo leía como fragmento y la consulta caía en la
+   * reparación — la salida de una orden sobre una pregunta. La
+   * «y» inicial y el «en total» conservan su doctrina entera
+   * (su espécimen asentado los trae los dos). */
+  const demoHead702 = /^(?:(?:y|and)\s+)?(?:(?:el|la|los|las|the)\s+)?(?:eso|ese|esa|esto|that|it)\b/.test(f);
+  if (!/^(y|and)\b/.test(f) && !demoHead702 && !/\ben total\b|\bin total\b/.test(f)) return false;
   if (periodPhraseIn(f)) return false;
   if (ROBO_VERBS.test(f)) return false;
   if (frameCitizenIn(state, names, f, lang)) return false;
@@ -24132,25 +24153,41 @@ function answerSingle(
     // (2) EL RENOMBRE: el candidato se lee del texto tal como se
     // escribió (rawR conserva mayúsculas y acentos: «Lumí» llega
     // «Lumí»); la intención sin nombre pide el nombre de vuelta.
+    // OLA 702 (campo, Oscar 2026-12-07): EL NOMBRE NO SE CORRIGE.
+    // «quiero llamarte Luca» salía «lucia»: rawR pasa por el
+    // reparador, y el reparador ajusta la palabra desconocida a
+    // su vecina del diccionario — un nombre propio elegido es la
+    // palabra que el reparador jamás debe tocar. El candidato se
+    // lee PRIMERO del texto crudo (raw), tal como la persona lo
+    // escribió; el texto reparado queda de reserva para el marco
+    // con errata («quero llamarte…»), como siempre. Y la familia
+    // gana su segunda forma: «quiero que respondas al nombre de
+    // X» no abría ninguna puerta y caía en el silencio.
     const candPatterns: RegExp[] = [
       /(?:quiero|puedo|te quiero|te puedo|quisiera) llamar(?:te)?\s+(.+)$/i,
       /(?:desde ahora|a partir de ahora) te llamas\s+(.+)$/i,
       /te vas a llamar\s+(.+)$/i,
       /cambiar(?:te)? (?:el |tu )?nombre a\s+(.+)$/i,
       /tu nombre nuevo es\s+(.+)$/i,
+      /(?:respondas|contestes|atiendas) al nombre de\s+(.+)$/i,
       /(?:i want to|i wanna|can i|may i|let me|i will|i'll) call you\s+(.+)$/i,
       /change your name to\s+(.+)$/i,
       /your new name is\s+(.+)$/i,
       /from now on (?:you're|you are|your name is)\s+(.+)$/i,
+      /(?:answer|respond) to the name (?:of\s+)?(.+)$/i,
+      /go by the name (?:of\s+)?(.+)$/i,
     ];
-    let candidate: string | null = null;
-    for (const re of candPatterns) {
-      const m = rawR.match(re);
-      if (m) {
-        const cleaned = cleanAdvisorName(m[1]);
-        if (cleaned && !/^(cuanto|cuando|que|como|donde|what|when|how|if|porque|why)\b/i.test(cleaned)) { candidate = cleaned; break; }
+    const candFrom = (text: string): string | null => {
+      for (const re of candPatterns) {
+        const m = text.match(re);
+        if (m) {
+          const cleaned = cleanAdvisorName(m[1]);
+          if (cleaned && !/^(cuanto|cuando|que|como|donde|what|when|how|if|porque|why)\b/i.test(cleaned)) return cleaned;
+        }
       }
-    }
+      return null;
+    };
+    const candidate: string | null = candFrom(raw) ?? candFrom(rawR);
     if (candidate) {
       return selfAnswer(renameQuestion(c.lang, candidate), { rename: { name: candidate } });
     }

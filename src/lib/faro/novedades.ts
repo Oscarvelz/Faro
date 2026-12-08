@@ -50,6 +50,18 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.702", date: "2026-12-07", level: "grande",
+    title: { es: "Tu palabra manda: el nombre y la respuesta", en: "Your word rules: the name and the answer" },
+    points: {
+      es: ["El nombre que le pongas a tu Asesor se guarda como lo digas, sin corregirlo: «Luca» ya no sale «lucia». Y también oye la otra forma: «quiero que respondas al nombre de…».",
+        "Cuando el Asesor te pregunta «¿De qué fue?» o «¿De cuánto fue?», tu respuesta completa esa misma orden: un pago que te hicieron se asienta como ingreso, con su concepto y su monto.",
+        "«¿Cómo me va?» ya se contesta: la pregunta del centro sirve la lectura de tu mes, también dictada con sus deformaciones."],
+      en: ["The name you give your Advisor is kept just as you say it, never corrected: “Luca” no longer comes out as “lucia”. And it hears the other form too: “I want you to answer to the name…”",
+        "When the Advisor asks you “What was it for?” or “How much was it?”, your answer completes that same order: a payment you received is posted as income, with its concept and its amount.",
+        "“How am I doing?” is answered now: the center question serves your month's reading, even dictated with its deformations."],
+    },
+  },
+  {
     version: "1.3.701", date: "2026-12-07", level: "grande",
     title: { es: "El calendario se mueve con tu teléfono", en: "The calendar moves with your phone" },
     points: {

@@ -263,6 +263,11 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
     intent: "how",
     patterns: [
       /como voy/,
+      // OLA 702 (campo, Oscar 2026-12-07): «¿Cómo me va?» — la
+      // pregunta del centro en su forma personal — callaba entera:
+      // el oído solo traía «como voy» y «como va <el mes>». La
+      // forma con «me» es la misma pregunta y entra a su lado.
+      /como me va\b/,
       // ANEXO · EL PLURAL INCLUSIVO (Oscar, 2026-12-03; construido
       // en el Frente C del Escudriñio): «¿cómo estamos con las
       // finanzas?» se analiza como su forma singular — la
@@ -277,7 +282,12 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
       // OLA 678: «¿cómo van mis finanzas?» — el verbo «van» con el
       // mismo sujeto no estaba: la forma española callaba entera
       // mientras su gemela inglesa («how are my finances») entraba.
-      /como van mis finanzas/,
+      // OLA 702: el dictado de Alvin escribió «mid» por «mis»
+      // («Como van mid finanzas») y la forma volvía a callar: la
+      // deformación del dictado entra SOLO en esta puerta, que es
+      // la que la necesita — «mid» suelto sigue siendo palabra
+      // inglesa y el reparador general no lo toca.
+      /como van (mis|mid) finanzas/,
       /como estoy/,
       /como ando\b/,
       /como anda (el|mi) mes/,
