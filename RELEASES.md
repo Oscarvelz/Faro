@@ -6051,3 +6051,11 @@ Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base
 Fuera la línea de estado del oído de notificaciones del panel de Avisos, por orden de Oscar: su función es muda, el silencio ahí es el esperado y el usuario no tiene que lidiar con su estado. Salen los dos textos (escuchando y apagado), el punto de estado, su CSS y la plomería que lo alimentaba; el panel abre directo a la lista de avisos. El banco lo verifica por ojo: la hoja abre con el conteo y las tarjetas, sin línea alguna encima.
 
 Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 449·0·0, quemado 315·529·86, idéntico a la 715. Novedades menor 716.
+
+## 1.3.717 — 2026-12-08 — Adiós a los menús grises de Android
+
+Por orden de Oscar («Cúralos todos, no los quiero. Dales ventanas apropiadas. Que hagan que Faro se reluzca»), ningún selector nativo queda en la app. Los once sitios — la categoría del presupuesto, los cinco filtros del Historial (categoría, subcategoría, tienda o servicio, cuenta y tanda de importación), la tarjeta destino en las dos filas de escaneo, la moneda de la lista de espera en sus dos formas y el parentesco de Personas — abren ahora la hoja de la casa: el botón de campo y la ventana de siempre, con su tema, sus marcas y su color, y lo elegido marcado antes de cerrar.
+
+La pieza compartida es ListPick en fit-pick.tsx, sobre PickButton y PickSheet; las tarjetas destino llevan su propia CardTargetPick con la misma hoja, y su regla CSS del selector transparente salió de cards.css. Los bancos lo verifican por ojo: la hoja de Categoría del presupuesto con sus secciones Fijos y Variables (foto f1b en out717), el panel de filtros del Historial con los campos nuevos y su hoja con «Todo» marcado en el tinte del acento (fotos h1 y h2 en out717h), y el flujo entero del presupuesto escribiendo su tope por la ventana nueva, con supervivencia a la recarga.
+
+Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 449·0·0, quemado 315·529·86, idéntico a la 716. Novedades grande 717.
