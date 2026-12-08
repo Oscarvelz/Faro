@@ -339,11 +339,16 @@ export function AskBox() {
     }).catch((e: unknown) => {
       setOidoBaja(null);
       const causa = e instanceof OidoError ? e.causa : "red";
-      const text =
+      const base =
         causa === "sesion" ? L("No pude bajar la mente: tu sesión se cerró. Entra de nuevo y vuelve a intentarlo.", "I couldn't download the mind: you're signed out. Sign in again and retry.")
         : causa === "espacio" ? L("No pude bajar la mente: el teléfono no tiene 236 MB libres para Faro.", "I couldn't download the mind: the phone doesn't have 236 MB free for Faro.")
         : causa === "servidor" ? L("No pude bajar la mente: el servidor no respondió. Vuelve a intentarlo en un rato.", "I couldn't download the mind: the server didn't answer. Try again in a while.")
         : L("No pude bajar la mente: se cortó la conexión. Vuelve a intentarlo; sigue donde quedó.", "I couldn't download the mind: the connection dropped. Try again; it picks up where it left off.");
+      // 1.3.700: el aviso lleva la respuesta verdadera del servidor, en
+      // letra seguida tras la frase. Hasta aquí el detalle se tiraba y
+      // todo fallo decía lo mismo; ahora el fallo se nombra a sí mismo.
+      const detalle = e instanceof OidoError ? e.message.trim() : "";
+      const text = detalle && !base.includes(detalle) ? `${base} (${detalle.slice(0, 140)})` : base;
       console.warn("oido", e);
       importToast({ text });
     });

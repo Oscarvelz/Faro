@@ -48,6 +48,22 @@ async function firmarUna(f: string) {
   try { return await supabase.storage.from(BUCKET).createSignedUrl(f, 3600); }
   catch (e) { throw new OidoError("red", String(e)); }
 }
+/** La negativa de firmar, leída con cuidado: el error de Supabase trae su
+ *  estado y su mensaje en campos que varían; se lee lo que haya. */
+function detalleFirma(error: unknown): string {
+  const e = error as { statusCode?: unknown; status?: unknown; message?: unknown } | null;
+  const st = e?.statusCode ?? e?.status;
+  const msg = typeof e?.message === "string" ? e.message : String(error ?? "");
+  return (st != null ? `estado ${st}: ` : "") + (msg || "sin mensaje");
+}
+/** ¿La negativa suena a pase rechazado (la sesión) y no a servidor caído? */
+function esRechazoDePase(error: unknown): boolean {
+  const e = error as { statusCode?: unknown; status?: unknown; message?: unknown } | null;
+  const st = Number(e?.statusCode ?? e?.status ?? 0);
+  if (st === 401 || st === 403) return true;
+  const msg = typeof e?.message === "string" ? e.message : "";
+  return /jwt|token|auth|permission|unauthor|forbidden|not authorized|invalid.*(key|token|claim)|row-level|rls/i.test(msg);
+}
 async function firmado(f: string): Promise<string> {
   let { data, error } = await firmarUna(f);
   if (error || !data?.signedUrl) {
@@ -56,7 +72,18 @@ async function firmado(f: string): Promise<string> {
     const { data: nueva, error: sinRenovar } = await supabase.auth.refreshSession().catch((e) => ({ data: { session: null }, error: e }));
     if (sinRenovar || !nueva?.session) throw new OidoError("sesion", String(sinRenovar?.message ?? error?.message ?? "sin sesión"));
     ({ data, error } = await firmarUna(f));
-    if (error || !data?.signedUrl) throw new OidoError("servidor", error?.message ?? "sin enlace");
+    if (error || !data?.signedUrl) {
+      // 1.3.700 (Oscar, 2026-12-07): su teléfono seguía sin bajar la mente y el aviso solo
+      // decía «el servidor no respondió», sin la respuesta verdadera del servidor. Antes de
+      // rendirse, la sesión se RELEE del almacén y se firma una vez más (la renovación puede
+      // haber dejado el cliente con el pase anterior en la mano); y la negativa final se
+      // nombra por lo que es: si el servidor rechazó el pase, la causa es la sesión — su
+      // aviso ya manda entrar de nuevo, que es la cura de un pase podrido — y el detalle
+      // viaja entero en el error para que el aviso lo enseñe.
+      await supabase.auth.getSession().catch(() => null);
+      ({ data, error } = await firmarUna(f));
+      if (error || !data?.signedUrl) throw new OidoError(esRechazoDePase(error) ? "sesion" : "servidor", detalleFirma(error ?? "sin enlace"));
+    }
   }
   return data.signedUrl;
 }

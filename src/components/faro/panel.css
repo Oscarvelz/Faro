@@ -67,12 +67,22 @@
   inset: 0;
   z-index: 70;
   background: rgb(0 0 0 / .45);
-  animation: panel-veil-in .3s ease both;
+  /* Ola 700: el fundido del velo anima SOLO su color de fondo, nunca
+     su opacidad. La queja de Oscar (2026-12-07): al abrir y al cerrar,
+     las piezas de la ventana se veían sobre la página, sin pulir.
+     Medido en banco hasta la raíz: la opacidad de un padre es un
+     fundido de GRUPO — mientras el velo subía de 0 a 1 en .3s, la hoja
+     entera, su hija, se transparentaba con él y Central se colaba por
+     sus huecos y a través de sus tarjetas. Animar el color del fondo
+     oscurece la página sin tocar la hoja: la hoja entra opaca desde
+     el primer fotograma y sale opaca hasta el último. */
+  animation: panel-dim-in .3s ease both;
   touch-action: none;
 }
-.panel-veil.is-closing { animation: panel-veil-out .27s ease both; }
+.panel-veil.is-closing { animation: panel-dim-out .27s ease both; }
+@keyframes panel-dim-in { from { background-color: rgb(0 0 0 / 0); } }
+@keyframes panel-dim-out { to { background-color: rgb(0 0 0 / 0); } }
 @keyframes panel-veil-in { from { opacity: 0; } }
-@keyframes panel-veil-out { to { opacity: 0; } }
 .panel-sheet {
   position: absolute;
   left: 0;
@@ -87,6 +97,11 @@
   flex-direction: column;
   gap: .7rem;
   box-shadow: 2px 0 18px rgb(0 0 0 / .22);
+  /* Ola 700: la hoja conserva su fondo, su borde y su sombra, como
+     quedó asentada en la 682; la cura del fundido vive en el velo.
+     El will-change queda como ayuda llana para una capa que se
+     mueve seguido (la entrada, la salida y el jalón del dedo). */
+  will-change: transform;
   /* Ola 682: la entrada llena solo HACIA ATRÁS (backwards). Con «both»
      la animación retenía su transform para siempre y el jalón del dedo
      no podía mandar sobre la hoja; con backwards, al terminar la

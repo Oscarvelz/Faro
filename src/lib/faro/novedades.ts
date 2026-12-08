@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.700", date: "2026-12-07", level: "grande",
+    title: { es: "La ventana entra entera y la mente dice su fallo", en: "The window arrives whole and the mind names its failure" },
+    points: {
+      es: ["La ventana de avisos entra y sale como una sola hoja: sus piezas ya no se pintan sueltas sobre la página mientras se mueve.",
+        "Si la mente del Asesor no puede bajar, el aviso dice la causa verdadera: cuando el servidor rechaza tu pase, avisa que es la sesión, y todo fallo trae la respuesta del servidor."],
+      en: ["The notices window slides in and out as one single sheet: its pieces no longer paint loose over the page while it moves.",
+        "If the Advisor's mind can't download, the notice says the true cause: when the server refuses your pass, it says it's the session, and every failure carries the server's answer."],
+    },
+  },
+  {
     version: "1.3.699", date: "2026-12-07", level: "menor",
     title: { es: "La llegada se juzga contra su meta", en: "The arrival is judged against its goal" },
     points: {
