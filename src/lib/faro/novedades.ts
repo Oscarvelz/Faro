@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.721", date: "2026-12-08", level: "menor",
+    title: { es: "«¿De dónde sacas eso?» ya se contesta tras la foto de tu mes", en: "“Where are you getting that from?” now gets an answer after the month's snapshot" },
+    points: {
+      es: ["Después de preguntar si estás palmado, pedir la fuente ya despliega la cuenta entera: lo que entró, lo que salió y lo que queda, pieza por pieza, en español y en inglés."],
+      en: ["After asking if you're broke, asking for the source now lays out the whole count: what came in, what went out and what's left, piece by piece, in Spanish and in English."],
+    },
+  },
+  {
     version: "1.3.720", date: "2026-12-08", level: "menor",
     title: { es: "El Asesor ya entiende «taxes» en inglés", en: "The Advisor now understands “taxes” in English" },
     points: {

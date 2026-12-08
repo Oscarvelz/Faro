@@ -39,5 +39,47 @@
   "familia": "figurada",
   "id": "FGF-03",
   "tipo": "responde"
+ },
+ {
+  "clase": "construccion",
+  "id": "FGF-04",
+  "familia": "figurada",
+  "previa": {
+   "es": "¿estoy palmado?",
+   "en": "am I broke?"
+  },
+  "es": "¿y de dónde sacas eso?",
+  "en": "and where are you getting that from?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "porque",
+   "cifras": [
+    "$1,500",
+    "$1,209.99",
+    "$290.01"
+   ],
+   "sustancia": "La forma sellada de S-figurada-10 (ola 721): tras la foto figurada, la pregunta de la fuente despliega las piezas enteras del juicio — entró $1,500, salió $1,209.99, queda $290.01 — porque la foto ahora las deja en el marco y la puerta oye «sacas» y «where are you getting that from». Antes: silencio en español y robo de cambio en inglés."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "FGF-05",
+  "familia": "figurada",
+  "previa": {
+   "es": "¿estoy palmado?",
+   "en": "am I broke?"
+  },
+  "es": "¿de dónde sacaste eso?",
+  "en": "where did you get that?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "porque",
+   "cifras": [
+    "$1,500",
+    "$1,209.99",
+    "$290.01"
+   ],
+   "sustancia": "La misma cadena con la forma en pasado (ola 721): el despliegue de la foto figurada sirve entró, salió y queda en los dos idiomas."
+  }
  }
 ]

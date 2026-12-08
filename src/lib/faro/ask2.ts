@@ -14985,6 +14985,17 @@ function figuradaAnswer(c: Ctx, folded: string): BankResult | null {
     kind: "answer", family: "figurada",
     verdict,
     pieces: [
+      /* OLA 721 (examen sellado, cifras de figurada): LA FOTO
+       * DEJA SUS PIEZAS ENTERAS — el veredicto dice «te quedan»
+       * y «lo que viene», pero el juicio nace de entró y salió,
+       * y el marco solo guardaba queda y lo que viene: el
+       * «¿y de dónde sacas eso?» que seguía no tenía la cuenta
+       * que desplegar y moría (en español, en silencio; en
+       * inglés, robado por un texto de cambio). Las cuatro
+       * piezas del juicio viajan en el marco, en su orden:
+       * entró, salió, queda, lo que viene. */
+      { label: L(c.lang, "Lo que entró este mes", "What came in this month"), minor: reading.income },
+      { label: L(c.lang, "Lo que salió este mes", "What went out this month"), minor: reading.outTotal },
       { label: L(c.lang, "Lo que queda del mes", "What's left this month"), minor: left },
       { label: L(c.lang, "Los pagos que vienen", "The payments still coming"), minor: dueRest },
     ],
@@ -23844,9 +23855,18 @@ function answerBankQuestionInner(
      * el despliegue moría en silencio tras la respuesta de libre,
      * cuyas piezas sí viven en el marco: la puerta gana la rama
      * «por que (te da|te sale|da|sale|queda) asi» y la inglesa
-     * «why does (it|that) come out». */
+     * «why does (it|that) come out».
+     * OLA 721 (examen sellado, cifras de figurada): la gemela de
+     * la calle de «sacaste» es «sacas» («¿y de dónde sacas eso?»
+     * tras la foto de «¿estoy palmado?») y no casaba — la lista
+     * traía «sacaste», «lo sacas» y «la sacas», no el presente
+     * desnudo — y su gemela inglesa «and where are you getting
+     * that from?» tampoco: en español el turno moría en silencio
+     * y en inglés lo robaba un texto de cambio. La puerta gana
+     * «sacas» y «where (are|were) you getting (that|this|it)»,
+     * con los mismos tres vetos de siempre. */
     if (!chargeShape68 && !capProbe && !moneySource && (/^(y )?(por que|porque|why|and why)$/.test(bare)
-      || /(por que (dices|dijiste|dice|sale|es|seria)\b|por que (te da|te sale|da|sale|queda) asi\b|de donde (sale|salio|viene|sacaste|salen|lo sacas|la sacas)\b|como (calculaste|lo calculaste|hiciste esa cuenta|se calcula|lo sabes|sabes eso)|why (do you say|did you say|is (it|that))|why does (it|that) come out|where does (that|the|this) (number|figure|total|amount|\d[\d.,]*)[^?]{0,30}come from|where does that come from|where did that come from|where'?d (that|the|this) (number|figure|total|amount|\d[\d.,]*)[^?]{0,30}come from|where'?s (that|it|this) from|where did you get (that|it)|how do you know( that| it)?|how'?d you (figure|get|calculate|work out)|how did you (get|calculate|calculaste|figure|work out))/.test(rawGate)
+      || /(por que (dices|dijiste|dice|sale|es|seria)\b|por que (te da|te sale|da|sale|queda) asi\b|de donde (sale|salio|viene|sacaste|sacas|salen|lo sacas|la sacas)\b|como (calculaste|lo calculaste|hiciste esa cuenta|se calcula|lo sabes|sabes eso)|why (do you say|did you say|is (it|that))|why does (it|that) come out|where does (that|the|this) (number|figure|total|amount|\d[\d.,]*)[^?]{0,30}come from|where does that come from|where did that come from|where'?d (that|the|this) (number|figure|total|amount|\d[\d.,]*)[^?]{0,30}come from|where'?s (that|it|this) from|where did you get (that|it)|where (are|were) you getting (that|this|it)|how do you know( that| it)?|how'?d you (figure|get|calculate|work out)|how did you (get|calculate|calculaste|figure|work out))/.test(rawGate)
       /* OLA 686 (examen sellado, cifras de porque): la afirmación
        * citada con su «¿por qué?» al final («me pusiste que me
        * quedan 290.01, ¿por qué?», «you said I have 290.01 left,
