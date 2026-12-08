@@ -3908,6 +3908,54 @@ function agendaAnswer(c: Ctx, folded = ""): BankResult {
     days = shiftDays(0, n);
     winEs = `${n} año${n === 1 ? "" : "s"}`; winEn = `${n} year${n === 1 ? "" : "s"}`;
   } else if (prox) { days = numOf(grpOf(prox)); winEs = `los próximos ${days} días`; winEn = `the next ${days} days`; }
+  /* OLA 710 (examen sellado, cifras de agenda): EL DÍA CON
+   * NOMBRE DE SEMANA NO ES UNA VENTANA — «¿qué me toca pagar
+   * el sábado?» pide ESE día, y la familia servía la ventana
+   * de 31 días con la vencida al frente, sin nombrar lo que
+   * cae el sábado ($49.99 del Internet). El día nombrado se
+   * resuelve a su próxima ocurrencia, hoy incluido, y la
+   * respuesta es lo que vence esa fecha, por su lado como
+   * manda la 623; si ese día no vence nada de ese lado, se
+   * dice el día vacío y se nombra el próximo vencimiento. */
+  const DOW_AG: Record<string, number> = { domingo: 0, lunes: 1, martes: 2, miercoles: 3, jueves: 4, viernes: 5, sabado: 6, sunday: 0, monday: 1, tuesday: 2, wednesday: 3, thursday: 4, friday: 5, saturday: 6 };
+  const dowHitAg = Object.keys(DOW_AG).filter((d) => new RegExp(`\\b${d}\\b`).test(folded))[0];
+  if (dowHitAg) {
+    const sideDow = /(tengo que cobra|toca cobrar?|que cobrar?|cobros?|collect|owed to me|me tienen que pagar|has to pay me|have to pay me)/.test(folded) ? "cobrar"
+      : /(pagar|pagos?|pay|payments?|vence|vencen|cuotas?|dues?)/.test(folded) ? "pagar" : "ambos";
+    const t0Dow = new Date(`${c.today}T12:00:00`);
+    const deltaDow = (DOW_AG[dowHitAg] - t0Dow.getDay() + 7) % 7;
+    const tDow = new Date(t0Dow); tDow.setDate(tDow.getDate() + deltaDow);
+    const isoDow = `${tDow.getFullYear()}-${String(tDow.getMonth() + 1).padStart(2, "0")}-${String(tDow.getDate()).padStart(2, "0")}`;
+    const wdDow = c.lang === "en" ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][tDow.getDay()] : ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"][tDow.getDay()];
+    const dayDow = c.lang === "en" ? `${wdDow}, ${fmtFecha(c, isoDow)}` : `${wdDow} ${fmtFecha(c, isoDow)}`;
+    const wideDow = duesWindow(c.state, 92, c.today).slice().sort((a, b) => a.on.localeCompare(b.on));
+    const sideOkDow = (d: (typeof wideDow)[number]) => sideDow === "ambos" ? true : sideDow === "cobrar" ? d.kind === "lent" : d.kind !== "lent";
+    const thatDay = wideDow.filter((d) => d.on === isoDow && sideOkDow(d));
+    const amtDow = (d: (typeof wideDow)[number]) => d.amt === null
+      ? L(c.lang, "el libro guarda su día, no el monto de su cuota", "your book holds its day, not its installment amount")
+      : L(c.lang, `por ${c.money(d.amt ?? 0)}`, `for ${c.money(d.amt ?? 0)}`);
+    if (thatDay.length) {
+      const listDow = thatDay.map((d) => `«${d.name}», ${amtDow(d)}`).join("; ");
+      return {
+        kind: "answer", family: "agenda",
+        verdict: sideDow === "cobrar"
+          ? L(c.lang, `El ${dayDow} te toca cobrar: ${listDow}.`, `On ${dayDow} you collect: ${listDow}.`)
+          : L(c.lang, `El ${dayDow} te toca pagar: ${listDow}.`, `On ${dayDow} you have to pay: ${listDow}.`),
+        pieces: thatDay.map((d) => ({ label: `${d.name} · ${fmtFecha(c, d.on)}${d.amt === null ? L(c.lang, " · sin cuota anotada", " · no installment recorded") : ""}`, minor: d.amt ?? 0 })),
+        note: null, source: ["cobros.cuotas", "central.gastare"], lines: 0,
+        actions: reportDoor(c, "central.pagos", "Ver los pagos que se acercan", "See the payments coming up"),
+      };
+    }
+    const nextDow = wideDow.filter((d) => d.on > isoDow && sideOkDow(d))[0];
+    return {
+      kind: "answer", family: "agenda",
+      verdict: nextDow
+        ? L(c.lang, `El ${dayDow} no te toca ${sideDow === "cobrar" ? "cobrar" : "pagar"} nada. El próximo vencimiento es «${nextDow.name}», el ${fmtFecha(c, nextDow.on)}, ${amtDow(nextDow)}.`, `On ${dayDow} you have nothing ${sideDow === "cobrar" ? "to collect" : "to pay"}. The next due is "${nextDow.name}", on ${fmtFecha(c, nextDow.on)}, ${amtDow(nextDow)}.`)
+        : L(c.lang, `El ${dayDow} no te toca ${sideDow === "cobrar" ? "cobrar" : "pagar"} nada, y después de ese día tu libro no guarda otro vencimiento.`, `On ${dayDow} you have nothing ${sideDow === "cobrar" ? "to collect" : "to pay"}, and after that day your book holds no other due.`),
+      pieces: [], note: null, source: ["cobros.cuotas", "central.gastare"], lines: 0,
+      actions: reportDoor(c, "central.pagos", "Ver los pagos que se acercan", "See the payments coming up"),
+    };
+  }
   /* OLA 623 · LA CONFUSIÓN DE LADOS EN LA AGENDA (clase 3 del
    * registro de la cacería, C47): la ventana única trae los dos
    * lados — lo que pagas y lo que te deben (kind "lent") — y
@@ -3921,7 +3969,7 @@ function agendaAnswer(c: Ctx, folded = ""): BankResult {
    * forma neutra nombra el lado de cada entrada. Y la deuda sin
    * cuota modelada (amt null) ya no se sirve «por $0.00»: el
    * libro guarda su día, no su monto, y eso se dice. */
-  const sideAg = /(tengo que cobra|que cobrar?|cobros?|proximo cobro|siguiente cobro|collect|owed to me|me tienen que pagar|has to pay me|have to pay me)/.test(folded)
+  const sideAg = /(tengo que cobra|toca cobrar?|que cobrar?|cobros?|proximo cobro|siguiente cobro|collect|owed to me|me tienen que pagar|has to pay me|have to pay me)/.test(folded)
     ? "cobrar"
     : /(pagar|pagos?|pay|payments?|vence|vencen|cuotas?|dues?)/.test(folded) ? "pagar" : "ambos";
   const duesAll = duesWindow(c.state, days, c.today).slice().sort((a, b) => a.on.localeCompare(b.on));
@@ -25695,7 +25743,7 @@ function answerSingle(
   // próximos 3 días», «what comes in the next 3 days», «come due in
   // two weeks»): la palabra de vencimiento manda y el horizonte la
   // acompaña a 30 caracteres.
-  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|payments? are coming|cuales son mis cuotas|proximo pago|next payment|next due|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|algo por pagar|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|anything (i )?(gotta|have to) pay|something due|overdue|what'?s next|que pago tengo|que me toca pagar|que tengo que cobra|que hay que cobra|que cobro|proximo cobro|cuando se cobra|cuando se me cobra|cuando es el cobro|cuando cae el cobro|cuando\b[^?]{0,32}se (me )?cobra|when\b[^?]{0,36}(get charged|gets charged|is charged|be charged)|next charge|next collection|what do i have to collect|cobros? vien|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded) && !/(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|mas pequen[oa]|menor|mas barat[oa]|mas baj[oa]|mas chic[oa]|biggest|largest|most expensive|highest|strongest|smallest|cheapest|lowest|weakest)/.test(folded)) return agendaAnswer(c, folded); // REGLA DE 50 DE EXTREMOS (2026-12-03): un superlativo en la frase es un ranking, no lo que viene — «what is my most expensive due?» es el extremo de la cuota, y esta puerta (what.*due) lo robaba a la agenda en inglés.
+  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|payments? are coming|cuales son mis cuotas|proximo pago|next payment|next due|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|algo por pagar|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|anything (i )?(gotta|have to) pay|something due|overdue|what'?s next|que pago tengo|que me toca pagar|que me toca cobrar|que me toca cobra|que tengo que cobra|que hay que cobra|que cobro|proximo cobro|cuando se cobra|cuando se me cobra|cuando es el cobro|cuando cae el cobro|cuando\b[^?]{0,32}se (me )?cobra|when\b[^?]{0,36}(get charged|gets charged|is charged|be charged)|next charge|next collection|what do i have to collect|cobros? vien|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded) && !/(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|mas pequen[oa]|menor|mas barat[oa]|mas baj[oa]|mas chic[oa]|biggest|largest|most expensive|highest|strongest|smallest|cheapest|lowest|weakest)/.test(folded)) return agendaAnswer(c, folded); // REGLA DE 50 DE EXTREMOS (2026-12-03): un superlativo en la frase es un ranking, no lo que viene — «what is my most expensive due?» es el extremo de la cuota, y esta puerta (what.*due) lo robaba a la agenda en inglés.
   // 6a · RANKING DE FUENTES Y PESO (la ampliación): entra solo con
   // la marca de la fuente, del orden o del peso. Va antes del
   // relator y de extremos porque esas marcas no son suyas: la

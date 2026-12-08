@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.710", date: "2026-12-08", level: "menor",
+    title: { es: "El día con nombre dice lo suyo", en: "A named weekday says its own dues" },
+    points: {
+      es: ["«¿Qué me toca pagar el sábado?» ya contesta ese día: el Internet, por $49.99. Y «¿qué me toca cobrar el viernes?» también oye su lado."],
+      en: ["'What do I have to pay on Saturday?' now answers for that day: the Internet, for $49.99. And 'what do I have to collect on Friday?' hears its side too."],
+    },
+  },
+  {
     version: "1.3.709", date: "2026-12-08", level: "menor",
     title: { es: "Dejar el súper se mide contra el súper", en: "Stopping the supermarket is measured against the supermarket" },
     points: {

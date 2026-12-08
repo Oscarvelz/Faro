@@ -1,0 +1,12 @@
+import { fixture, KEY, TODAY } from "./libro-agenda.mjs";
+import { answerBankQuestion } from "../src/lib/faro/ask2.ts";
+import { makeNamer } from "../src/lib/faro/defaults.ts";
+const ledger = fixture();
+const ctx = { ledger, lang: "es", today: TODAY, display: "USD", makeId: () => "q1", now: TODAY + "T12:00:00.000Z" };
+const ask = (raw) => answerBankQuestion(ledger, KEY, "es", makeNamer(ledger.structure, "es"), raw, { ...ctx, lang: "es" }, TODAY, undefined, undefined, undefined);
+const show = (tag, r) => console.log(tag, `[${r.kind}/${r.family ?? "—"}]`, (r.verdict ?? r.question ?? "").slice(0, 160));
+show("toca-cobrar   ", ask("¿qué me toca cobrar?"));
+show("toca-cobrar-v ", ask("¿qué me toca cobrar el viernes?"));
+show("tengo-cobrar-v", ask("¿qué tengo que cobrar el viernes?"));
+show("cobro-viernes ", ask("¿qué cobro el viernes?"));
+show("toca-pagar-v  ", ask("¿qué me toca pagar el viernes?"));
