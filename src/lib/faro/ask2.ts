@@ -4949,6 +4949,26 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
       if (l.concept && foldQ(l.concept).trim() === "farmacia") { consider("pharmacy", { fn: (x) => x.concept === l.concept, desc: null }); break; }
     }
   }
+  /* OLA 720 (examen sellado, cifras de frontera): «taxes»
+   * ES el rótulo de la calle del concepto «Impuestos» — el
+   * mismo hueco que «pharmacy» por la farmacia: «how much
+   * did I pay in taxes this year?» no resolvía filtro y la
+   * historia se abstenía en inglés («nothing recorded as
+   * "taxes this"», con la palabra suelta mal cortada),
+   * donde su gemela española nombraba los $350 del año.
+   * Entra como candidato del concepto VIVO, y no existe en
+   * libros sin ese concepto. La flexión del motor lee
+   * también «tax», y por eso el puente trae su veto: donde
+   * el turno habla de la devolución o de la oficina
+   * («tax office», «refund»), «tax» nombra la institución o
+   * el trámite, no el gasto — la pregunta de la devolución
+   * (S-frontera-13) se queda en su abstención, que es la
+   * respuesta honesta a lo que el libro no anota. */
+  if (c.lang === "en" && !/\b(refund|tax office)\b/.test(folded)) {
+    for (const l of allLines(c)) {
+      if (l.concept && foldQ(l.concept).trim() === "impuestos") { consider("taxes", { fn: (x) => x.concept === l.concept, desc: null }); break; }
+    }
+  }
   /* OLA 709 (examen sellado, cifras de contrafactual):
    * «supermarket» ES el rótulo de la calle del concepto
    * «Súper» — el mismo hueco que «pharmacy» por la farmacia:

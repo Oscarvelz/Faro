@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.720", date: "2026-12-08", level: "menor",
+    title: { es: "El Asesor ya entiende «taxes» en inglés", en: "The Advisor now understands “taxes” in English" },
+    points: {
+      es: ["Preguntar en inglés cuánto pagaste en impuestos este año ya no se queda sin respuesta: el Asesor lo enlaza con tus Impuestos y te da la cifra del año, como ya hacía en español."],
+      en: ["Asking in English how much you paid in taxes this year no longer goes unanswered: the Advisor links it to your Impuestos and gives you the year's figure, as it already did in Spanish."],
+    },
+  },
+  {
     version: "1.3.719", date: "2026-12-08", level: "menor",
     title: { es: "La cabecera de Presupuestos ya no se repite", en: "The Budgets header no longer repeats itself" },
     points: {
