@@ -36,5 +36,54 @@
   "familia": "tasa",
   "id": "TAF-03",
   "tipo": "responde"
+ },
+ {
+  "clase": "construccion",
+  "familia": "tasa",
+  "id": "TAF-04",
+  "es": "¿y en agosto?",
+  "en": "and in August?",
+  "previa": {
+   "es": "¿Qué porcentaje guardo de lo que gano?",
+   "en": "What percent of my income am I saving?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "tasa",
+   "cifras": [
+    "10%",
+    "$150"
+   ],
+   "sustancia": "La forma sellada de S-tasa-04 (ola 711): el mes nombrado manda — sobre la conversación de la tasa, «¿y en agosto?» mide agosto ($150 de $1,500, el 10%), no re-sirve el mes en curso con su 30%."
+  }
+ },
+ {
+  "clase": "construccion",
+  "familia": "tasa",
+  "id": "TAF-05",
+  "es": "¿cuál fue mi tasa de ahorro en septiembre?",
+  "en": "what was my savings rate in September?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "tasa",
+   "cifras": [
+    "20%",
+    "$300"
+   ],
+   "sustancia": "La pregunta fresca con su mes: septiembre se mide él ($300 de $1,500, el 20%, subiendo desde el 10% de agosto), no el mes de la cabeza."
+  }
+ },
+ {
+  "clase": "construccion",
+  "familia": "tasa",
+  "id": "TAF-06",
+  "es": "¿cuál fue mi tasa de ahorro en marzo?",
+  "en": "what was my savings rate in March?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "El mes nombrado sin ingreso anotado se declara falta, como el año de la 653: sin denominador no hay porcentaje que servir, y no se sirve otro mes con el nombre cambiado."
+  }
  }
 ]

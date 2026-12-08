@@ -16890,7 +16890,31 @@ function tasaAhorroAnswer(c: Ctx, folded: string): BankResult | null {
       pieces: [], note: null, source: src, lines: 0,
     };
   }
-  const headKey = incKeys.includes(c.key) ? c.key : incKeys[incKeys.length - 1];
+  /* OLA 711 (examen sellado, cifras de tasa): EL MES NOMBRADO
+   * MANDA — «¿y en agosto?» sobre la conversación de la tasa
+   * re-servía el mes de la cabeza (octubre, el 30%) sin
+   * nombrar agosto: la lectura medía siempre el mes en
+   * curso, con o sin mes en la frase. El mes nombrado se
+   * resuelve a su ocurrencia más reciente y se mide ÉL; si
+   * ese mes no trae ingreso anotado, se declara como la
+   * falta del año de la 653 — jamás se sirve otro mes con
+   * el nombre cambiado. */
+  const MES_TASA: Record<string, number> = { enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5, junio: 6, julio: 7, agosto: 8, septiembre: 9, setiembre: 9, octubre: 10, noviembre: 11, diciembre: 12, january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+  const mesNomTasa = Object.keys(MES_TASA).filter((m) => new RegExp(`\\b${m}\\b`).test(folded)).map((m) => MES_TASA[m])[0] ?? 0;
+  let namedKey: string | null = null;
+  if (mesNomTasa) {
+    const yNom = Number(c.key.slice(0, 4)) - (mesNomTasa > Number(c.key.slice(5, 7)) ? 1 : 0);
+    namedKey = `${yNom}-${String(mesNomTasa).padStart(2, "0")}`;
+    if (!incKeys.includes(namedKey)) {
+      const lblNom = `${MONTH_LABELS[String(mesNomTasa)][c.lang === "en" ? 1 : 0]} ${yNom}`;
+      return {
+        kind: "answer", family: "falta",
+        verdict: L(c.lang, `La tasa de ${lblNom} no está en tu libro: ese mes no trae ingreso anotado, y la tasa se mide sobre lo anotado — sin denominador no hay porcentaje que servir.`, `The rate for ${lblNom} isn't in your book: that month holds no recorded income, and the rate is measured over what's recorded — with no denominator there's no percentage to serve.`),
+        pieces: [], note: null, source: ["asesor.lectura"], lines: 0,
+      };
+    }
+  }
+  const headKey = namedKey ?? (incKeys.includes(c.key) ? c.key : incKeys[incKeys.length - 1]);
   const headSav = savInMonth(headKey);
   const headInc = incInMonth(headKey);
   const headRate = pctOf(headSav, headInc);
@@ -16901,12 +16925,14 @@ function tasaAhorroAnswer(c: Ctx, folded: string): BankResult | null {
   const prevRate = prevKey ? pctOf(savInMonth(prevKey), incInMonth(prevKey)) : null;
   const headWhen = headKey === c.key
     ? L(c.lang, "Este mes", "This month")
-    : L(c.lang, `En ${headKey}, tu último mes con ingreso anotado`, `In ${headKey}, your last month with recorded income`);
+    : namedKey
+      ? L(c.lang, `En ${MONTH_LABELS[String(mesNomTasa)][0]} de ${headKey.slice(0, 4)}`, `In ${MONTH_LABELS[String(mesNomTasa)][1]} ${headKey.slice(0, 4)}`)
+      : L(c.lang, `En ${headKey}, tu último mes con ingreso anotado`, `In ${headKey}, your last month with recorded income`);
   const trend = prevRate === null ? ""
     : prevRate === headRate ? L(c.lang, ` Es la misma tasa que el mes anterior (${fmtPct(prevRate)}).`, ` It's the same rate as the month before (${fmtPct(prevRate)}).`)
       : headRate > prevRate ? L(c.lang, ` Subió desde el ${fmtPct(prevRate)} del mes anterior.`, ` It's up from ${fmtPct(prevRate)} the month before.`)
         : L(c.lang, ` Bajó desde el ${fmtPct(prevRate)} del mes anterior.`, ` It's down from ${fmtPct(prevRate)} the month before.`);
-  const ownRef = L(c.lang, `Contra tu propia referencia, tu promedio medido de ${incKeys.length} mes${incKeys.length === 1 ? "" : "es"} con ingreso, que es el ${fmtPct(avgRate)}: ${headRate > avgRate ? "este mes vas por encima de tu promedio" : headRate < avgRate ? "este mes vas por debajo de tu promedio" : "este mes vas justo en tu promedio"}.`, `Against your own reference, your measured average over ${incKeys.length} month${incKeys.length === 1 ? "" : "s"} with income, which is ${fmtPct(avgRate)}: ${headRate > avgRate ? "this month you're above your average" : headRate < avgRate ? "this month you're below your average" : "this month you're right at your average"}.`);
+  const ownRef = L(c.lang, `Contra tu propia referencia, tu promedio medido de ${incKeys.length} mes${incKeys.length === 1 ? "" : "es"} con ingreso, que es el ${fmtPct(avgRate)}: ${headRate > avgRate ? `${namedKey && namedKey !== c.key ? "ese" : "este"} mes vas por encima de tu promedio` : headRate < avgRate ? `${namedKey && namedKey !== c.key ? "ese" : "este"} mes vas por debajo de tu promedio` : `${namedKey && namedKey !== c.key ? "ese" : "este"} mes vas justo en tu promedio`}.`, `Against your own reference, your measured average over ${incKeys.length} month${incKeys.length === 1 ? "" : "s"} with income, which is ${fmtPct(avgRate)}: ${headRate > avgRate ? `${namedKey && namedKey !== c.key ? "that" : "this"} month you're above your average` : headRate < avgRate ? `${namedKey && namedKey !== c.key ? "that" : "this"} month you're below your average` : `${namedKey && namedKey !== c.key ? "that" : "this"} month you're right at your average`}.`);
   const guide = guideOf(c.state.settings);
   const pubRef = guide.custom
     ? L(c.lang, `Contra tu guía ${guide.needs}·${guide.wants}·${guide.save}, la que fijaste en tu libro, que pone el ahorro en el ${guide.save}% del ingreso: ${headRate >= guide.save ? "estás en esa marca o por encima" : "estás por debajo de esa marca"}. Es tu vara puesta en números: la que manda es la tuya.`, `Against your ${guide.needs}·${guide.wants}·${guide.save} guide, the one you set in your book, which puts saving at ${guide.save}% of income: ${headRate >= guide.save ? "you're at that mark or above it" : "you're below that mark"}. It's your yardstick in numbers: the one that rules is your own.`)

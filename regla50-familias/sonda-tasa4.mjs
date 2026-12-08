@@ -1,0 +1,14 @@
+import { fixture, KEY, TODAY } from "./libro-tasa.mjs";
+import { answerBankQuestion, answerFollowUp } from "../src/lib/faro/ask2.ts";
+import { makeNamer } from "../src/lib/faro/defaults.ts";
+const ledger = fixture();
+const names = makeNamer(ledger.structure, "es");
+const c = { ledger, lang: "es", today: TODAY, display: "USD", makeId: () => "q1", now: TODAY + "T12:00:00.000Z" };
+const previa = answerBankQuestion(ledger, KEY, "es", names, "¿Qué porcentaje guardo de lo que gano?", c, TODAY, undefined, "completo", undefined, null, null);
+console.log("previa frame:", JSON.stringify(previa.frame ?? null), "| convo fam:", previa.convo?.family ?? previa.convo?.kind ?? JSON.stringify(Object.keys(previa.convo ?? {})));
+const fu = answerFollowUp(ledger, KEY, "es", names, "¿y en agosto?", c, TODAY, previa.frame ?? null, "completo");
+console.log("followUp solo:", fu ? `[${fu.kind}/${fu.family}] ` + (fu.verdict ?? "").slice(0, 90) : "null");
+const fresh = answerBankQuestion(ledger, KEY, "es", names, "¿y en agosto?", c, TODAY, undefined, "completo", undefined, previa.convo ?? null, previa.frame ?? null);
+console.log("fresca c/convo:", `[${fresh.kind}/${fresh.family ?? "—"}]`, (fresh.verdict ?? fresh.question ?? "").slice(0, 90));
+const freshSolo = answerBankQuestion(ledger, KEY, "es", names, "¿y en agosto?", c, TODAY, undefined, "completo", undefined, null, null);
+console.log("fresca sola:", `[${freshSolo.kind}/${freshSolo.family ?? "—"}]`, (freshSolo.verdict ?? freshSolo.question ?? "").slice(0, 90));

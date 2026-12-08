@@ -1,0 +1,10 @@
+import { fixture, KEY, TODAY } from "./libro-tasa.mjs";
+import { answerBankQuestion } from "../src/lib/faro/ask2.ts";
+import { makeNamer } from "../src/lib/faro/defaults.ts";
+const ledger = fixture();
+const ask = (lang, raw) => answerBankQuestion(ledger, KEY, lang, makeNamer(ledger.structure, lang), raw, { ledger, lang, today: TODAY, display: "USD", makeId: () => "q1", now: TODAY + "T12:00:00.000Z" }, TODAY, undefined, undefined, undefined);
+const show = (tag, r) => console.log(tag, `[${r.kind}/${r.family ?? "—"}]`, (r.verdict ?? r.question ?? "").slice(0, 170));
+show("fresca-sep ", ask("es", "¿cuál fue mi tasa de ahorro en septiembre?"));
+show("fresca-mar ", ask("es", "¿cuál fue mi tasa de ahorro en marzo?"));
+show("fresca-oct ", ask("es", "¿cuál es mi tasa de ahorro?"));
+show("fresh-sep  ", ask("en", "what was my savings rate in September?"));

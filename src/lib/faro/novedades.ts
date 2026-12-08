@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.711", date: "2026-12-08", level: "menor",
+    title: { es: "La tasa oye su mes", en: "The rate hears its month" },
+    points: {
+      es: ["«¿Y en agosto?» sobre tu tasa ya mide agosto (el 10%), no repite el mes en curso; y un mes sin ingreso anotado se declara, no se disfraza."],
+      en: ["'And in August?' about your rate now measures August (10%) instead of repeating the current month; and a month with no recorded income is declared, not disguised."],
+    },
+  },
+  {
     version: "1.3.710", date: "2026-12-08", level: "menor",
     title: { es: "El día con nombre dice lo suyo", en: "A named weekday says its own dues" },
     points: {
