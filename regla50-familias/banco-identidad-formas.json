@@ -315,5 +315,35 @@
   "familia": "identidad",
   "id": "IF-22",
   "tipo": "responde"
+ },
+ {
+  "clase": "construccion",
+  "familia": "identidad-formas",
+  "id": "IF-23",
+  "es": "me salió un cobro de 80 dólares, ¿qué es?",
+  "en": "I got a charge for 80 dollars, what is it?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "identidad",
+   "cifras": [
+    "$80"
+   ],
+   "sustancia": "La forma sellada de S-identidad-01 (ola 714): con dos candidatas del mismo monto el Asesor no elige y nombra a las dos con su monto típico ($80) en el formato vivo; la clavija sellada era de formato («$80.00»)."
+  }
+ },
+ {
+  "clase": "construccion",
+  "familia": "identidad-formas",
+  "id": "IF-24",
+  "es": "¿cuánto gasté en farmacia?",
+  "en": "how much did I spend on pharmacy?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "historia",
+   "cifras": [
+    "$80"
+   ],
+   "sustancia": "La forma sellada de S-identidad-11 (ola 714): la vecina de historia sirve el gasto de Farmacia ($80) en los dos idiomas y en el formato vivo; la caída sellada en inglés ya se sirve, medida por sonda."
+  }
  }
 ]

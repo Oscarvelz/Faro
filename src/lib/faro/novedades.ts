@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.714", date: "2026-12-08", level: "menor",
+    title: { es: "Cuatro familias, medidas y cerradas", en: "Four families, measured and closed" },
+    points: {
+      es: ["El alcance, el puente, la identidad y el cargo pasaron su examen de cifras: lo que el Asesor ya servía bien queda pinado en el banco, en los dos idiomas."],
+      en: ["Reach, bridge, identity and charge passed their figures exam: what the Advisor already served well is now pinned in the bank, in both languages."],
+    },
+  },
+  {
     version: "1.3.713", date: "2026-12-08", level: "grande",
     title: { es: "La ciudad de siempre, visible", en: "The usual city, visible" },
     points: {

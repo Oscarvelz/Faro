@@ -170,5 +170,35 @@
   },
   "familia": "reach",
   "id": "RF-13"
+ },
+ {
+  "clase": "construccion",
+  "familia": "reach",
+  "id": "RF-14",
+  "es": "¿cuándo se me cobra el internet?",
+  "en": "When does the internet get charged?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "agenda",
+   "cifras": [
+    "$50"
+   ],
+   "sustancia": "La forma sellada de S-reach-09 (ola 714): la vecina de agenda sirve el día y el monto del cargo nombrado (28 de octubre, $50) en el formato vivo; la clavija sellada era de formato («2026-10-28», «$50.00»)."
+  }
+ },
+ {
+  "clase": "construccion",
+  "familia": "reach",
+  "id": "RF-15",
+  "es": "¿cuánto tengo en la cuenta del banco?",
+  "en": "how much do I have in the bank account?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "ahorros",
+   "cifras": [
+    "$1,000"
+   ],
+   "sustancia": "La forma sellada de S-reach-08 (ola 714): la vecina de ahorros sirve el saldo de la cuenta ($1,000) en el formato vivo; la clavija sellada era de formato («$1000.00»)."
+  }
  }
 ]

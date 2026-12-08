@@ -1,0 +1,32 @@
+[
+ {
+  "clase": "construccion",
+  "familia": "puente",
+  "id": "PF-01",
+  "es": "¿cuándo le mandé por última vez a mi mamá?",
+  "en": "when did I last send money to my mom?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "recencia",
+   "cifras": [
+    "$170"
+   ],
+   "sustancia": "La forma sellada de S-puente-10 (ola 714): la vecina de recencia sirve la última remesa a Mamá con su fecha y su monto (12 de octubre de 2026, $170) en el formato vivo; la clavija sellada era de formato («$170.00»)."
+  }
+ },
+ {
+  "clase": "construccion",
+  "familia": "puente",
+  "id": "PF-02",
+  "es": "¿cuánto es el 15% de 340?",
+  "en": "what's 15% of 340?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "calculadora",
+   "cifras": [
+    "$51"
+   ],
+   "sustancia": "La forma sellada de S-puente-09 (ola 714): la vecina de calculadora sirve el cálculo puro ($51) en el formato vivo; la clavija sellada era de formato («$51.00»)."
+  }
+ }
+]
