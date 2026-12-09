@@ -3913,6 +3913,30 @@ function agendaAnswer(c: Ctx, folded = ""): BankResult {
       };
     }
   }
+  /* OLA 730 (clase 4 del examen sellado): LA PRÓXIMA CUOTA a
+   * secas («¿cuándo me toca la próxima cuota?», «when's my
+   * next installment due?») no pide la ventana — pide LA
+   * siguiente, con su nombre, su día y su monto; la familia
+   * callaba la forma entera. La siguiente se lee de la
+   * ventana ancha: la primera cuota por venir (lo prestado
+   * por mí no es cuota mía y queda fuera); si ninguna viene,
+   * la ventana de siempre sigue su curso. */
+  if (/(proxima cuota|next installment)/.test(folded)) {
+    const next730 = duesWindow(c.state, 366, c.today)
+      .filter((d) => d.kind !== "lent" && d.on >= c.today)
+      .sort((a, b) => a.on.localeCompare(b.on))[0];
+    if (next730) {
+      return {
+        kind: "answer", family: "agenda",
+        verdict: next730.amt != null
+          ? L(c.lang, `La próxima cuota es «${next730.name}»: vence el ${fmtFecha(c, next730.on)}, por ${c.money(next730.amt)}.`, `Your next installment is "${next730.name}": due ${fmtFecha(c, next730.on)}, for ${c.money(next730.amt)}.`)
+          : L(c.lang, `La próxima cuota es «${next730.name}»: vence el ${fmtFecha(c, next730.on)}.`, `Your next installment is "${next730.name}": due ${fmtFecha(c, next730.on)}.`),
+        pieces: [{ label: `${next730.name} · ${fmtFecha(c, next730.on)}`, minor: next730.amt ?? 0 }],
+        note: null, source: ["cobros.cuotas"], lines: 0,
+        actions: reportDoor(c, "central.pagos", "Ver los pagos que se acercan", "See the payments coming up"),
+      };
+    }
+  }
   let days = 31;
   let winEs = "los próximos 31 días";
   let winEn = "the next 31 days";
@@ -10263,7 +10287,17 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
   // ¿QUÉ DÍA CAE / CUÁNDO VENCE X? — la fecha de la cuota nombrada
   // (OLA 9, CAZA-DIARIA C7: el calendario no tenía rama para la FECHA
   // de una cuota, solo para la distancia en días).
-  if (/(cuando vence|que dia cae|cuando cae|cuando es el (pago|cobro)|cuando me toca|cuando se paga|cuando hay que pagar|fecha de|when is .* due|when'?s .* due|when does .* fall|what day does|when do i pay|when do i have to pay|when must i pay)/.test(folded)) {
+  /* OLA 730 (clase 4 del examen sellado): la forma reflexiva
+   * («¿cuándo se vence el internet?», «¿cuándo se me vence la
+   * tarjeta?») no entraba por esta puerta — su gemela inglesa
+   * servía y la española callaba o caía en la ventana de la
+   * agenda. La fecha de la cuota NOMBRADA es de esta familia
+   * por la doctrina de la casa (CA-02, CA-03, CA-29 y AG-19,
+   * re-fallada en construcción); el examen sellado etiqueta
+   * estas formas como agenda — la colisión queda declarada en
+   * el acta, a la espera del fallo de Oscar, con agenda-07 y
+   * respaldo-08. */
+  if (/(cuando vence|cuando se (me )?vence|que dia cae|cuando cae|cuando es el (pago|cobro)|cuando me toca|cuando se paga|cuando hay que pagar|fecha de|when is .* due|when'?s .* due|when does .* fall|what day does|when do i pay|when do i have to pay|when must i pay)/.test(folded)) {
     const winDues = duesWindow(c.state, 92, c.today);
     // BANCO DE AGENDA (Regla de 50, 2026-12-02): si el nombre no
     // casa — la pregunta dice «the bank loan» y la cuota se llama
@@ -10272,7 +10306,15 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
     // tarjeta la de clase tarjeta, y la primera de su clase en la
     // ventana es la fecha pedida. El nombre manda cuando casa;
     // la clase solo entra donde el nombre no llegó.
-    const due = winDues.find((d) => foldQ(d.name).split(/\s+/).some((w) => w.length >= 4 && folded.includes(w)))
+    /* OLA 730 (clase 4): la palabra genérica no nombra la
+     * cuota — una cuota llamada «Cuota préstamo» casaba con
+     * cualquier pregunta que dijera «cuota», y «¿cuándo me
+     * toca la próxima cuota?» salía con su fecha desde esta
+     * familia en vez de nombrarla la agenda como la siguiente.
+     * El nombre manda por su palabra DISTINTIVA (la de «carro»
+     * en «Cuota del carro» sigue mandando); la clase sigue
+     * entrando por su puerta, la del fallback de abajo. */
+    const due = winDues.find((d) => foldQ(d.name).split(/\s+/).some((w) => w.length >= 4 && !/^(cuota|cuotas|pago|pagos|cobro|cobros)$/.test(w) && folded.includes(w)))
       ?? winDues.find((d) => (/(prestamo|prestamos|loan|loans)/.test(folded) && d.kind === "loan") || (/(tarjeta|tarjetas|card|cards)/.test(folded) && d.kind === "card"));
     if (due) {
       const days = daysBetween(c.today, due.on);
@@ -26018,7 +26060,11 @@ function answerSingle(
   // «when's» entra por este gatillo y por las dos ramas de la
   // familia, igual que su forma sin contraer — «when's my card
   // due?» callaba con la fecha codificada en su familia.
-  if (/(cuando vence|en cuantos dias|cuantos dias faltan|que dia cae|que dia es el|que dia|cuando me toca|cuando se paga|cuando hay que pagar|when is .* due|when'?s .* due|when do i pay|what day|how many days (until|left|till))/.test(folded)) {
+  // OLA 730 (clase 4): el gatillo aprende la forma reflexiva
+  // («cuándo se vence», «cuándo se me vence») que la rama de
+  // la familia ya oye desde esta misma ola — sin ella la
+  // forma española no llegaba nunca a la familia.
+  if (/(cuando vence|cuando se (me )?vence|en cuantos dias|cuantos dias faltan|que dia cae|que dia es el|que dia|cuando me toca|cuando se paga|cuando hay que pagar|when is .* due|when'?s .* due|when do i pay|what day|how many days (until|left|till))/.test(folded)) {
     const r = calendarioAnswer(c, folded);
     if (r) return r;
   }
@@ -26061,7 +26107,7 @@ function answerSingle(
   // próximos 3 días», «what comes in the next 3 days», «come due in
   // two weeks»): la palabra de vencimiento manda y el horizonte la
   // acompaña a 30 caracteres.
-  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|payments? are coming|cuales son mis cuotas|proximo pago|next payment|next due|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|algo por pagar|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|anything (i )?(gotta|have to) pay|something due|overdue|what'?s next|que pago tengo|que me toca pagar|que me toca cobrar|que me toca cobra|que tengo que cobra|que hay que cobra|que cobro|proximo cobro|cuando se cobra|cuando se me cobra|cuando es el cobro|cuando cae el cobro|cuando\b[^?]{0,32}se (me )?cobra|when\b[^?]{0,36}(get charged|gets charged|is charged|be charged)|next charge|next collection|what do i have to collect|cobros? vien|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded) && !/(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|mas pequen[oa]|menor|mas barat[oa]|mas baj[oa]|mas chic[oa]|biggest|largest|most expensive|highest|strongest|smallest|cheapest|lowest|weakest)/.test(folded)) return agendaAnswer(c, folded); // REGLA DE 50 DE EXTREMOS (2026-12-03): un superlativo en la frase es un ranking, no lo que viene — «what is my most expensive due?» es el extremo de la cuota, y esta puerta (what.*due) lo robaba a la agenda en inglés.
+  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|payments? are coming|cuales son mis cuotas|proximo pago|next payment|next due|proxima cuota|next installment|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|algo por pagar|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|anything (i )?(gotta|have to) pay|something due|overdue|what'?s next|que pago tengo|que me toca pagar|que me toca cobrar|que me toca cobra|que tengo que cobra|que hay que cobra|que cobro|proximo cobro|cuando se cobra|cuando se me cobra|cuando es el cobro|cuando cae el cobro|cuando\b[^?]{0,32}se (me )?cobra|when\b[^?]{0,36}(get charged|gets charged|is charged|be charged)|next charge|next collection|what do i have to collect|cobros? vien|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded) && !/(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|mas pequen[oa]|menor|mas barat[oa]|mas baj[oa]|mas chic[oa]|biggest|largest|most expensive|highest|strongest|smallest|cheapest|lowest|weakest)/.test(folded)) return agendaAnswer(c, folded); // REGLA DE 50 DE EXTREMOS (2026-12-03): un superlativo en la frase es un ranking, no lo que viene — «what is my most expensive due?» es el extremo de la cuota, y esta puerta (what.*due) lo robaba a la agenda en inglés.
   // 6a · RANKING DE FUENTES Y PESO (la ampliación): entra solo con
   // la marca de la fuente, del orden o del peso. Va antes del
   // relator y de extremos porque esas marcas no son suyas: la

@@ -76,5 +76,35 @@
   },
   "familia": "calendario",
   "id": "CAF-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "when is the internet due?",
+  "es": "¿cuándo se vence el internet?",
+  "esperada": {
+   "cifras": [
+    "2026-10-28"
+   ],
+   "familia": "calendario",
+   "sustancia": "OLA 730 (clase 4): la forma reflexiva «se vence» entra por el gatillo y por la rama de la familia; la fecha de la cuota nombrada es de calendario por la doctrina de la casa (CA-02/CA-03/AG-19).",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CAF-06"
+ },
+ {
+  "clase": "construccion",
+  "en": "when's my card due?",
+  "es": "¿cuándo se me vence la tarjeta?",
+  "esperada": {
+   "cifras": [
+    "2026-10-15"
+   ],
+   "familia": "calendario",
+   "sustancia": "OLA 730 (clase 4): la reflexiva con «me» y la tarjeta por su clase; la Visa cayó el 15 y el veredicto lo dice con su fecha en las dos formas.",
+   "tipo": "responde"
+  },
+  "familia": "calendario",
+  "id": "CAF-07"
  }
 ]

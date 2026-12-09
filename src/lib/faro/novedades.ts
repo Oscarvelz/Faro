@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.730", date: "2026-12-09", level: "menor",
+    title: { es: "«¿Cuándo se vence?» y «la próxima cuota» ya se oyen", en: "\"When is it due?\" and \"my next installment\" are now heard" },
+    points: {
+      es: ["Preguntar «¿cuándo se vence el internet?» o «¿cuándo se me vence la tarjeta?» ya da la fecha, igual que en inglés; y «¿cuándo me toca la próxima cuota?» nombra la siguiente cuota con su día y su monto, en vez de callar."],
+      en: ["Asking \"when is the internet due?\" or \"when's my card due?\" gives the date in both languages; and \"when's my next installment due?\" names the next installment with its day and its amount, instead of going unanswered."],
+    },
+  },
+  {
     version: "1.3.729", date: "2026-12-08", level: "menor",
     title: { es: "«¿Cuánta plata tengo ahorrada en total?» ya da el desglose", en: "\"How much money do I have saved in total?\" now gives the breakdown" },
     points: {
