@@ -50,6 +50,19 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.742",
+    date: "2026-12-09",
+    level: "menor",
+    title: {
+      es: "El Asesor ya dice cuánto es el cobro que viene",
+      en: "The Advisor now says how much the coming charge is",
+    },
+    points: {
+      es: ["Si preguntas «cuánto es el internet que viene» o «cuánto se cobra», el Asesor responde con el monto del próximo cobro de ese nombre y su fecha, leídos de tu ventana de pagos, en vez de sumar el mes en curso."],
+      en: ["If you ask \"how much is the internet bill coming up\" or how much gets charged, the Advisor answers with the amount of that name's next charge and its date, read from your payments window, instead of summing the current month."],
+    },
+  },
+  {
     version: "1.3.741", date: "2026-12-09", level: "menor",
     title: { es: "El Asesor ya oye «normalmente»: promedios medidos, no el mes en curso", en: "The Advisor now hears \"usually\": measured averages, not the current month" },
     points: {

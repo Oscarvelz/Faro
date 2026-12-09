@@ -3864,6 +3864,66 @@ function extremosAnswer(c: Ctx, folded: string): BankResult | null {
   };
 }
 
+/* OLA 742 (examen sellado, clase 4, el par historia→agenda):
+ * EL MONTO DEL COBRO NOMBRADO QUE VIENE — «cuánto es el
+ * internet que viene», «¿cuánto se cobra de internet?»,
+ * «how much is the internet bill coming up» pedían el monto
+ * del próximo cobro de un nombre y recibían la suma del mes
+ * en curso de historia (o su lectura de ingreso en cero, o el
+ * precio de la calle en inglés): la rama 642 de la agenda
+ * sirve ese cobro con su día cuando la pregunta es «cuándo»,
+ * pero la forma del monto no tenía puerta. La resolución es
+ * la de la 642 — la ventana ancha de cuotas y los cobros
+ * fechados por venir — con el veredicto mandado por el
+ * monto. Cercas: el pago mínimo nombrado es de su rama
+ * (733) y de deudas; el pasado («se cobró», «último») es de
+ * historia; y sin nombre resuelto ni concepto nombrado, la
+ * función calla y la cascada sigue. */
+function cobroQueVieneAnswer(c: Ctx, folded: string): BankResult | null {
+  if (!/(cuanto|how much)/.test(folded)) return null;
+  if (/(pago minimo|minimum payment)/.test(folded)) return null;
+  if (/(fue|ultimo|ultima|pasad|last|was|did|cobraron)\b/.test(folded)) return null;
+  if (!/(que viene|proximo|proxima|siguiente|next|coming|upcoming|se cobra|se cobrara|gets? charged|will be charged)/.test(folded)) return null;
+  const esc742 = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const whole742 = (name: string) => new RegExp(`(^|[^a-z0-9])${esc742(name)}([^a-z0-9]|$)`).test(folded);
+  const wide742 = duesWindow(c.state, 366, c.today).slice().sort((a, b) => a.on.localeCompare(b.on));
+  const future742 = allLines(c)
+    .filter((l) => l.active && !l.rest && !l.xfer && !l.kind.startsWith("income") && roleOf(c.state, l.categoryId) !== "savings"
+      && (l.bookedOn || "").slice(0, 10) >= c.today && (l.concept || "").trim().length >= 3)
+    .map((l) => ({ on: (l.bookedOn || "").slice(0, 10), name: (l.concept || "").trim(), amt: convertMinor(l.amountMinor, l.currency, c.display, c.rateE4) as number | null }));
+  const named742 = [...wide742, ...future742]
+    .filter((d) => { const f = foldQ(d.name).trim(); return f.length >= 3 && whole742(f); })
+    .sort((a, b) => a.on.localeCompare(b.on));
+  if (named742.length) {
+    const d = named742[0];
+    return {
+      kind: "answer", family: "agenda",
+      verdict: d.amt === null
+        ? L(c.lang, `Del cobro de «${d.name}» que viene — vence el ${fmtFecha(c, d.on)} — tu libro no guarda el monto de su cuota: guarda el día, no la cifra.`, `For the coming "${d.name}" charge — due on ${fmtFecha(c, d.on)} — your book doesn't hold its installment amount: it holds the day, not the figure.`)
+        : L(c.lang, `El cobro de «${d.name}» que viene es ${c.money(d.amt)}: vence el ${fmtFecha(c, d.on)}.`, `The coming "${d.name}" charge is ${c.money(d.amt)}: it's due on ${fmtFecha(c, d.on)}.`),
+      pieces: [{ label: `${d.name} · ${fmtFecha(c, d.on)}`, minor: d.amt ?? 0 }],
+      note: named742.length > 1
+        ? L(c.lang, `Y vuelve a caer el ${fmtFecha(c, named742[1].on)}.`, `And it falls again on ${fmtFecha(c, named742[1].on)}.`)
+        : null,
+      source: ["cobros.cuotas"], lines: 0,
+      actions: reportDoor(c, "central.pagos", "Ver los pagos que se acercan", "See the payments coming up"),
+    };
+  }
+  const concept742 = [...new Set(allLines(c).map((l) => (l.concept || "").trim()).filter(Boolean))]
+    .map((n) => ({ name: n, f: foldQ(n).trim() }))
+    .filter((x) => x.f.length >= 3 && whole742(x.f))
+    .sort((a, b) => b.f.length - a.f.length)[0];
+  if (concept742) {
+    return {
+      kind: "answer", family: "agenda",
+      verdict: L(c.lang, `De «${concept742.name}» no hay un próximo cobro anotado con fecha en tu libro: consta el concepto, pero ningún cobro suyo trae día por venir.`, `For "${concept742.name}" there's no next charge recorded with a date in your book: the concept is there, but no charge of it carries a day ahead.`),
+      pieces: [], note: null, source: ["cobros.cuotas"], lines: 0,
+      actions: reportDoor(c, "central.pagos", "Ver los pagos que se acercan", "See the payments coming up"),
+    };
+  }
+  return null;
+}
+
 /* ------------------------------------------------------------------ */
 /* AGENDA — lo que viene, desde la misma ventana de Cobros.           */
 /* ------------------------------------------------------------------ */
@@ -23990,7 +24050,13 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
      * pegado a «insurance» («my LIFE insurance»). El genérico
      * sin posesivo («¿cuánto cuesta un seguro de vida?»)
      * sigue siendo de la calle y esta familia lo declara. */
-    && !/(mi|mis|my)\b[^?]{0,20}(seguro de vida|life insurance)/.test(folded)) {
+    && !/(mi|mis|my)\b[^?]{0,20}(seguro de vida|life insurance)/.test(folded)
+    /* OLA 742: el cobro QUE VIENE de un ciudadano del libro no
+     * es precio de la calle — «how much is my next internet
+     * charge?» nombra el próximo cobro de un nombre que el
+     * libro sí trae, y su monto vive en la ventana de cuotas:
+     * la forma cede a la rama del cobro que viene (agenda). */
+    && !(() => /(\bnext\b|coming|upcoming|proximo|proxima|que viene)/.test(folded) && /(charge|cobro)/.test(folded) && !!filterOf(c, folded))()) {
     return {
       kind: "answer", family: "falta",
       verdict: L(c.lang, "Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni de las tiendas. Si lo compras y lo anotas, ese precio sí queda guardado.", "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."),
@@ -26435,6 +26501,18 @@ function answerSingle(
   if (/(comparado con|comparar con|frente a|versus|compared (to|with))/.test(folded) && /(mes pasado|mes anterior|last month|previous month)/.test(folded) && /(gast|spend|compr|went|se fue)/.test(folded)) {
     const r = compararAnswer(c, folded);
     if (r) return r;
+  }
+  // OLA 742 · EL MONTO DEL COBRO NOMBRADO QUE VIENE se juzga
+  // antes de la historia plana: «cuánto es el internet que
+  // viene» trae un filtro que resuelve y la puerta de historia
+  // lo sumaba como gasto del mes, cuando la pregunta pide el
+  // próximo cobro de ese nombre — su día y su monto viven en
+  // la ventana de cuotas (la rama 642 sirve la misma
+  // resolución cuando la pregunta es «cuándo»). Si el nombre
+  // no resuelve, la función calla y la historia sigue.
+  {
+    const cv = cobroQueVieneAnswer(c, folded);
+    if (cv) return cv;
   }
   // 5 · HISTORIA con período manda sobre recencia: «¿cuánto gasté el
   // ÚLTIMO mes…?» trae «último» pero pregunta una suma, no una línea.

@@ -88,5 +88,35 @@
   },
   "familia": "agenda",
   "id": "AGF-06"
+ },
+ {
+  "clase": "formas",
+  "familia": "agenda",
+  "id": "AGF-07",
+  "es": "cuánto es el internet que viene",
+  "en": "how much is the internet bill coming up",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "agenda",
+   "cifras": [
+    "$49.99"
+   ],
+   "sustancia": "El monto del cobro nombrado que viene (S-agenda-06 del examen sellado): el Internet que viene es $49.99 y vence el 24 de octubre de 2026; la suma del mes de historia no es esta respuesta."
+  }
+ },
+ {
+  "clase": "formas",
+  "familia": "agenda",
+  "id": "AGF-08",
+  "es": "¿cuánto se cobra de internet?",
+  "en": "how much is my next internet charge",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "agenda",
+   "cifras": [
+    "$49.99"
+   ],
+   "sustancia": "La misma forma por el verbo del cobro y por «next … charge»: el próximo cobro de Internet es $49.99, vence el 24 de octubre de 2026; en inglés la forma cede primero en la boca de precios de falta, que no la toma por precio de la calle."
+  }
  }
 ]
