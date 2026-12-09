@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.735", date: "2026-12-09", level: "menor",
+    title: { es: "El límite y el mínimo de una tarjeta ya se pueden preguntar", en: "A card's limit and minimum can now be asked" },
+    points: {
+      es: ["Preguntar cuál es el límite de una tarjeta ya trae su cifra, con lo que debes y lo que te queda disponible en ella. Y el pago mínimo a secas, sin preguntar cuándo vence, también trae el suyo con su día. Antes las dos preguntas recibían el saldo como respuesta, que no era lo preguntado."],
+      en: ["Asking what a card's limit is now brings its figure, with what you owe and what's still available on it. And the minimum payment on its own, without asking when it's due, also brings its figure with its day. Before, both questions were answered with the balance, which wasn't what was asked."],
+    },
+  },
+  {
     version: "1.3.734", date: "2026-12-09", level: "menor",
     title: { es: "La tasa de ahorro se puede preguntar sin nombrarla", en: "The savings rate can be asked without naming it" },
     points: {

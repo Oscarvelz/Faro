@@ -91,5 +91,21 @@
    ],
    "sustancia": "La totalidad contada (ola 724): con el verbo de deber en la frase, la marca de totalidad es de la deuda y el total de posiciones cede; la captura de persona veta las frases de conteo («counting everything» no es alguien). El total servido es el de deudas, $5,357."
   }
+ },
+ {
+  "clase": "construccion",
+  "en": "what's the limit on the visa",
+  "es": "cuál es el límite de la visa",
+  "esperada": {
+   "cifras": [
+    "$2,000",
+    "$620"
+   ],
+   "familia": "deudas",
+   "sustancia": "OLA 735 (clase 4, la forma sellada de S-compuesta-08): el límite de una tarjeta no tenía puerta y callaba — se sirve de las cifras de la tarjeta, con su saldo y su disponible. Sin tarjeta resoluble la frase sigue su cascada: los límites del Asesor son de otra familia.",
+   "tipo": "responde"
+  },
+  "familia": "deudas",
+  "id": "DUF-08"
  }
 ]

@@ -45,5 +45,36 @@
   },
   "familia": "compuesta",
   "id": "CPF-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "what's the limit on the visa and how much is the minimum?",
+  "es": "cuál es el límite de la visa y cuánto es el mínimo?",
+  "esperada": {
+   "cifras": [
+    "$1,000",
+    "$25"
+   ],
+   "familia": "deudas",
+   "sustancia": "OLA 735 (la forma sellada de S-compuesta-08): la compuesta de las dos cifras de la tarjeta recibía el saldo como si contestara las dos — ahora cada pata trae su cifra y el veredicto las junta, sellado por su primera pata como manda la maquinaria (CPF-01 y CPF-02 fijan la misma regla).",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CPF-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "how much is the minimum?",
+  "es": "cuánto es el mínimo?",
+  "esperada": {
+   "cifras": [
+    "$25"
+   ],
+   "familia": "deudas",
+   "sustancia": "OLA 735: el mínimo a secas, sin su cuándo — en este libro una sola tarjeta trae corte anotado, así que «el mínimo» tiene un solo referente y se sirve con su día. Con dos tarjetas con corte la pregunta queda ambigua y no se inventa referente (en el libro de deudas, con Visa y Mastercard con corte, la forma no se fija aquí).",
+   "tipo": "responde"
+  },
+  "familia": "compuesta",
+  "id": "CPF-05"
  }
 ]

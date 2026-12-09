@@ -18896,6 +18896,79 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
       return { kind: "answer", family: "deudas", verdict: L(c.lang, `En préstamos te quedan ${c.money(totalLeft)} por pagar en total.`, `On loans you have ${c.money(totalLeft)} left to pay in total.`), pieces: loans.slice(0, 5).map((l) => ({ label: nameOf(l), minor: vw(loanState(c.state, l, c.today).left, l.currency) })), note: null, source: ["cobros.debo"], lines: 0 };
     }
   }
+  /* OLA 735 (clase 4 del examen sellado): LAS CIFRAS DE LA
+   * TARJETA QUE NO SON EL SALDO — el límite y el mínimo a
+   * secas no tenían puerta: «¿cuál es el límite de la visa?»
+   * callaba y «¿cuánto es el mínimo?» también, y su compuesta
+   * («…y cuánto es el mínimo») recibía el saldo como si
+   * contestara las dos. La tarjeta se resuelve como en la
+   * rama del nombre: la nombrada, o la única con corte
+   * anotado cuando la frase trae la clase sin nombre. Sin
+   * tarjeta resoluble, la frase sigue su cascada (los límites
+   * del Asesor son de otra familia). El mínimo con su cuándo
+   * sigue cedido a la agenda desde la 733: esta puerta es
+   * para el mínimo a secas. */
+  if (/(limite|limit|pago minimo|minimum payment|minimo|minimum)/.test(folded) && !/(cuando|when)\b/.test(folded)) {
+    /* El límite y el mínimo DEL MUNDO (la edad para votar, el
+     * salario mínimo, el límite de velocidad) no son de esta
+     * tarjeta: con su sustantivo del mundo, la puerta no
+     * dispara y la frase sigue a su casa. */
+    if (/(edad|age|salario|wage|velocidad|speed|votar|vote|voting|peso|weight|altura|height|temperatura|temperature)/.test(folded)) return null;
+    /* El mínimo como SUPUESTO («si solo pago el mínimo, ¿salgo
+     * algún día?») no pide la cifra: pide el ensayo, y es del
+     * simulador — esta puerta le cede la frase entera. */
+    if (/(\bsi\b.{0,40}(pago|pagara|pagase|pay)|if i (only )?pay|salgo algun dia|ever get out|termino de pagar|pay (it|this|that) off)/.test(folded)) return null;
+    const cards735 = storedCards(c.state).filter((x) => !x.archived);
+    const named735 = cards735.filter((card) => {
+      const f = foldQ(card.name);
+      if (f.length >= 3 && folded.includes(f)) return true;
+      return f.split(/\s+/).some((w) => (w.length >= 4 && folded.includes(w)) || (w.length === 3 && new RegExp(`\\b${w}\\b`).test(folded)));
+    });
+    const known735 = cards735.filter((card) => cardFigures(c.state, card, c.today).known);
+    const pick735 = named735.length === 1 ? named735[0] : named735.length === 0 && known735.length === 1 ? known735[0] : null;
+    /* La tarjeta ÚNICA como referente solo vale cuando la
+     * frase no trae otro asunto: «los límites de la ciudad»
+     * o «el límite de edad» traen su propio sustantivo y no
+     * nombran tarjeta alguna — sin nombre y con asunto ajeno,
+     * la puerta cede. La forma desnuda («¿cuál es el límite?»,
+     * «¿cuánto es el mínimo?») no trae más que la pregunta. */
+    if (pick735 && named735.length === 0) {
+      const stop735 = new Set(["cual", "cuales", "es", "el", "la", "los", "las", "de", "del", "cuanto", "cuanta", "pago", "limite", "limites", "limit", "limits", "minimo", "minimum", "payment", "what", "whats", "is", "the", "of", "on", "how", "much", "que", "mi", "my", "en", "un", "una", "a", "an"]);
+      const extra735 = folded.replace(/[¿?¡!.,;]+/g, " ").split(/\s+/).filter((w) => w && !stop735.has(w));
+      if (extra735.length && !/(tarjeta|card|credito|credit)/.test(folded)) return null;
+    }
+    if (pick735) {
+      const f = cardFigures(c.state, pick735, c.today);
+      if (/(limite|limit)/.test(folded) && !/(minimo|minimum)/.test(folded)) {
+        if (!f.known || f.limit == null) return { kind: "answer", family: "deudas", verdict: L(c.lang, `De «${pick735.name}» no consta un límite anotado todavía.`, `No limit is recorded yet for "${pick735.name}".`), pieces: [], note: null, source: ["cobros.tarjetas"], lines: 0 };
+        return {
+          kind: "answer", family: "deudas",
+          verdict: L(c.lang, `El límite de «${pick735.name}» es ${c.money(f.limit)}: debes ${c.money(f.balance)} y te quedan ${c.money(f.avail ?? Math.max(0, f.limit - f.balance))} disponibles.`, `Your "${pick735.name}" limit is ${c.money(f.limit)}: you owe ${c.money(f.balance)} and ${c.money(f.avail ?? Math.max(0, f.limit - f.balance))} is available.`),
+          pieces: [
+            { label: L(c.lang, "Límite", "Limit"), minor: f.limit },
+            { label: L(c.lang, "Debes", "You owe"), minor: f.balance },
+          ],
+          note: null, source: ["cobros.tarjetas"], lines: 0,
+        };
+      }
+      if (/(minimo|minimum)/.test(folded)) {
+        if (!f.known) return { kind: "answer", family: "deudas", verdict: L(c.lang, `De «${pick735.name}» no consta ningún corte todavía: no hay mínimo anotado.`, `No statement is recorded yet for "${pick735.name}": there is no minimum on record.`), pieces: [], note: null, source: ["cobros.tarjetas"], lines: 0 };
+        const min735 = f.min != null ? Math.min(f.min, f.balance) : f.balance;
+        const past735 = f.dueOn != null && f.dueOn < c.today;
+        return {
+          kind: "answer", family: "deudas",
+          verdict: f.dueOn == null
+            ? L(c.lang, `El pago mínimo de «${pick735.name}» es ${c.money(min735)}.`, `Your "${pick735.name}" minimum payment is ${c.money(min735)}.`)
+            : past735
+              ? L(c.lang, `El pago mínimo de «${pick735.name}» es ${c.money(min735)} — venció el ${fmtFecha(c, f.dueOn)} y ese ciclo sigue sin pagarse.`, `Your "${pick735.name}" minimum payment is ${c.money(min735)} — it fell due on ${fmtFecha(c, f.dueOn)} and that cycle is still unpaid.`)
+              : L(c.lang, `El pago mínimo de «${pick735.name}» es ${c.money(min735)} y vence el ${fmtFecha(c, f.dueOn)}.`, `Your "${pick735.name}" minimum payment is ${c.money(min735)} and it's due on ${fmtFecha(c, f.dueOn)}.`),
+          pieces: [{ label: `${pick735.name} · ${f.dueOn ?? ""}`, minor: min735 }],
+          note: null, source: ["cobros.tarjetas"], lines: 0,
+          actions: reportDoor(c, "central.pagos", "Verlo en Central · Pagos", "See it in Central · Payments"),
+        };
+      }
+    }
+  }
   /* LA TARJETA POR SU NOMBRE (hueco vecino del examen de
    * conversaciones, registrado en la 1.3.525 y construido en
    * canon, 2026-11-28): el saldo de una tarjeta preguntado por
