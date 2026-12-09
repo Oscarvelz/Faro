@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.729", date: "2026-12-08", level: "menor",
+    title: { es: "«¿Cuánta plata tengo ahorrada en total?» ya da el desglose", en: "\"How much money do I have saved in total?\" now gives the breakdown" },
+    points: {
+      es: ["Preguntar cuánta plata hay ahorrada en total ya no devuelve la suma de todo el dinero del libro: el Asesor da lo guardado con su desglose por bolsillo (emergencia, retiro y meta, cada uno con su cifra)."],
+      en: ["Asking how much money you have saved in total no longer returns the sum of all the money in the book: the Advisor gives what's saved with its breakdown by pocket (emergency, retirement and goal, each with its figure)."],
+    },
+  },
+  {
     version: "1.3.728", date: "2026-12-08", level: "menor",
     title: { es: "«¿Cuánto gasté este mes menos la renta?» ya resta de verdad", en: "\"How much did I spend this month minus the rent?\" now truly subtracts" },
     points: {

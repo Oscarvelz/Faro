@@ -1725,13 +1725,35 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
       }
     }
   }
+  /* OLA 729 (examen sellado, cifras de ahorros): EL TOTAL
+   * SIN SU DESGLOSE NO CONTESTA «¿CUÁNTA PLATA TENGO
+   * AHORRADA EN TOTAL?» — la sustancia de la pregunta es el
+   * total CON sus bolsillos ($570: $300 de emergencia, $150
+   * de retiro, $120 de meta), y el veredicto del stock daba
+   * la cifra sola. Cuando los bolsillos con nombre suman el
+   * total entero (el desglose ES todo lo que hay), el
+   * veredicto los nombra con su cifra tras el total; si una
+   * parte del total vive fuera de los bolsillos nombrados,
+   * la frase no se disfraza de desglose completo y el
+   * veredicto queda como estaba. */
+  const pockets729 = [
+    { es: "de emergencia", en: "in your emergency fund", minor: stock.emergency },
+    { es: "de retiro", en: "in your retirement", minor: stock.retirement },
+    { es: "de meta", en: "in your goal", minor: metaPocket61 },
+  ].filter((p) => p.minor > 0);
+  const breakdown729 = !tgt61 && pockets729.length >= 2
+    && pockets729.reduce((a, p) => a + p.minor, 0) === stock.total
+    ? L(c.lang,
+      `: ${pockets729.map((p) => `${c.money(p.minor)} ${p.es}`).join(", ").replace(/, ([^,]*)$/, " y $1")}`,
+      `: ${pockets729.map((p) => `${c.money(p.minor)} ${p.en}`).join(", ").replace(/, ([^,]*)$/, " and $1")}`)
+    : "";
   const verdict = cls(/mes|month/) && cls(/apart|set aside|fue a ahorros|went into|into savings/)
     ? L(c.lang, `Este mes apartaste ${c.money(sum.savingsFlow)}.`, `This month you set aside ${c.money(sum.savingsFlow)}.`) + flowFloor
     : tgt61
       ? (tgt61.label.startsWith("lo apartado") || tgt61.label.startsWith("what's set aside")
         ? L(c.lang, `Apartado tienes ${c.money(tgt61.minor)}. En ahorros en total tienes ${c.money(stock.total)}.`, `Set aside you have ${c.money(tgt61.minor)}. In savings in total you have ${c.money(stock.total)}.`)
         : L(c.lang, `En ${tgt61.label} tienes ${c.money(tgt61.minor)}. En ahorros en total tienes ${c.money(stock.total)}.`, `In ${tgt61.label} you have ${c.money(tgt61.minor)}. In savings in total you have ${c.money(stock.total)}.`))
-      : L(c.lang, `En ahorros tienes ${c.money(stock.total)}.${bookVoid ? " Tu libro no guarda nada anotado todavía: ese cero es el vacío, no un saldo medido." : ""}`, `You have ${c.money(stock.total)} in savings.${bookVoid ? " Your book holds nothing recorded yet: that zero is the void, not a measured balance." : ""}`);
+      : L(c.lang, `En ahorros tienes ${c.money(stock.total)}${breakdown729}.${bookVoid ? " Tu libro no guarda nada anotado todavía: ese cero es el vacío, no un saldo medido." : ""}`, `You have ${c.money(stock.total)} in savings${breakdown729}.${bookVoid ? " Your book holds nothing recorded yet: that zero is the void, not a measured balance." : ""}`);
   return {
     kind: "answer", family: "ahorros", verdict,
     pieces: tgt61
@@ -16527,6 +16549,23 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
     && /(guardad|ahorr|apartad|savings|saved|set aside)/.test(folded)
     && /(sin contar|sin lo que|sin incluir|no cuentes|excluding|not counting|without counting)/.test(folded);
   if (exclusionVeto) return null;
+  /* OLA 729 (examen sellado, cifras de ahorros): EL DINERO
+   * DICHO AHORRADO NO ES EL DINERO A SECAS — «¿cuánta plata
+   * tengo ahorrada en total?», «how much money do I have
+   * saved in total?» entraban por moneyHow (el nombre del
+   * dinero con «tengo») y recibían la suma de las tres
+   * bolsas ($1,320 con la queda y lo que me deben) cuando la
+   * pregunta pide SOLO lo guardado: el participio cuelga del
+   * dinero mismo, no nombra una bolsa entre varias. La clase
+   * nombrada ya mandaba sobre el nombre del dinero en esta
+   * puerta (OLA 66); el dinero calificado de ahorrado manda
+   * igual y la puerta cede a ahorros. La enumeración de
+   * bolsas (dos o más nombradas) no se toca: esa sí pide el
+   * total por sus piezas. */
+  const savedMoney729 = /(dinero|billete|efectivo|plata|lana) tengo ahorrad[oa]s?\b/.test(folded)
+    || /how much (money|cash) do i have saved\b/.test(folded)
+    || /how much do i have saved\b/.test(folded);
+  if (savedMoney729 && bagsNamed < 2) return null;
   /* OLA 621 · LA EXCLUSIÓN INVERTIDA, EN EL TOTAL (C47): «¿cuánto
    * tengo sin contar mis ahorros?» servía la bolsa excluida sola
    * ($200 de ahorros), porque nombrar la bolsa cedía la pregunta

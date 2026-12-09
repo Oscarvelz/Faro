@@ -26,5 +26,41 @@
   "familia": "ahorros",
   "id": "AHF-02",
   "tipo": "responde"
+ },
+ {
+  "en": "how much money do I have saved in total?",
+  "es": "¿cuánta plata tengo ahorrada en total?",
+  "esperada": {
+   "cifras": [
+    "$570",
+    "$300",
+    "$150",
+    "$120"
+   ],
+   "familia": "ahorros",
+   "sustancia": "OLA 729: la forma sellada S-ahorros-01 — el dinero dicho ahorrado es de ahorros, no la suma de las tres bolsas de total, y el total del stock se sirve con su desglose por bolsillo.",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AHF-03",
+  "tipo": "responde"
+ },
+ {
+  "en": "how much do I have saved in total?",
+  "es": "¿cuánto tengo ahorrado en total?",
+  "esperada": {
+   "cifras": [
+    "$570",
+    "$300",
+    "$150",
+    "$120"
+   ],
+   "familia": "ahorros",
+   "sustancia": "OLA 729: la gemela sin el nombre del dinero — el participio solo también nombra lo guardado y el «en total» no la lleva a la suma de bolsas.",
+   "tipo": "responde"
+  },
+  "familia": "ahorros",
+  "id": "AHF-04",
+  "tipo": "responde"
  }
 ]
