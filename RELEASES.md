@@ -6205,3 +6205,11 @@ El grupo de las preguntas compuestas del examen dejó ver un defecto entero: «�
 Desde hoy el límite de una tarjeta se pregunta y se contesta con su cifra, su saldo y su disponible, y el pago mínimo sin su cuándo trae el suyo con su día — por la tarjeta nombrada o por la única con corte anotado cuando la frase no trae otro asunto. Los límites del mundo (la edad para votar, los de la ciudad) no disparan la puerta, y el mínimo como supuesto («si solo pago el mínimo, ¿salgo algún día?») se le cede al simulador, que es su casa.
 
 Bancos: deudas-formas 7 → 8, compuesta-formas 3 → 5. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 489·0·0, quemado 320·525·85. La cesión del supuesto entró tras la corrida, verificada por sonda y por los bancos de deudas, simulador e hipotético en verde. Novedades menor 735.
+
+## 1.3.736 — 2026-12-09 — Clase 4: el seguro no es un ahorro, dicho también en las formas nuevas
+
+Tres preguntas del examen proponían contar la póliza como ahorro o tener un saldo en ella, y la casa contestaba con el total del ahorro sin decir una palabra sobre la premisa; una de las tres caía hasta la capacidad, que la leía como un gasto por chequear y pedía un monto. La ley ya existía en la familia desde la ola 64 — la póliza no es una cuenta ni un ahorro, no guarda saldo, y lo que sale es la prima — pero su puerta oía solo unas formas: con el seguro genérico ni se entraba a la familia, y el verbo contar solo entraba en una de sus formas.
+
+Desde hoy la premisa entra entera a esa ley: contarlo, contándolo, tener en el seguro, en español y en inglés, con el seguro de vida o con el seguro a secas, y la capacidad le cede la frase en su cabeza. La respuesta es la ley asentada, con la prima, su día de cobro y la cifra del ahorro dicha como lo que es: sin el seguro dentro.
+
+Bancos: seguro-formas 2 → 5. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 492·0·0, quemado 322·522·86 — dos entradas del seguro ya no caen y la tercera cae solo por el literal sellado. Novedades menor 736.
