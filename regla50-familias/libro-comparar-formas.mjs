@@ -1,1 +1,1 @@
-export * from "./libro-sintesis.mjs";
+export * from "./libro-comparar.mjs";

@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.727", date: "2026-12-08", level: "menor",
+    title: { es: "«Este mes se me fue más que el pasado» ya se compara", en: "\"More slipped away this month than last\" now compares" },
+    points: {
+      es: ["Preguntar si este mes se fue más que el pasado, con el verbo en medio («este mes se me fue más que el pasado»), ya no queda en silencio: el Asesor compara los dos meses y da las dos cifras con su diferencia."],
+      en: ["Asking whether more slipped away this month than last, with the verb in between, no longer meets silence: the Advisor compares the two months and gives both figures with their difference."],
+    },
+  },
+  {
     version: "1.3.726", date: "2026-12-08", level: "menor",
     title: { es: "«¿Cuánto gasté en súper y gasolina?» ya suma las dos partes en inglés", en: "\"How much did I spend on groceries and gas?\" now adds both parts in English" },
     points: {

@@ -22,5 +22,39 @@
   "familia": "comparar",
   "id": "CMF-02",
   "tipo": "responde"
+ },
+ {
+  "id": "CMF-03",
+  "familia": "comparar",
+  "tipo": "vecina",
+  "es": "este mes se me fue más que el pasado?",
+  "en": "did more go out this month than last?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "comparar",
+   "cifras": [
+    "$1,109.99",
+    "$929.99",
+    "$180"
+   ],
+   "sustancia": "OLA 727 (S-comparar-01): la forma sellada separa los dos meses con el verbo de irse y la puerta de la comparación total pedía los dos meses pegados; la alternación nueva oye el verbo entre los meses. Las tres cifras salen en los dos idiomas."
+  }
+ },
+ {
+  "id": "CMF-04",
+  "familia": "comparar",
+  "tipo": "vecina",
+  "es": "este mes se fue más que el pasado?",
+  "en": "did I spend more this month than last month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "comparar",
+   "cifras": [
+    "$1,109.99",
+    "$929.99",
+    "$180"
+   ],
+   "sustancia": "OLA 727: la gemela sin «me» de la forma sellada, con la forma inglesa corriente; la misma puerta y las mismas tres cifras."
+  }
  }
 ]

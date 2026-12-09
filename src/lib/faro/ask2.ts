@@ -7261,7 +7261,14 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
       actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
     };
   }
-  if (/este mes o el pasado|este mes que el (pasado|anterior)|mes pasado|this month or last|this month than last|last month/.test(folded) && !filterOf(c, folded)) {
+  /* OLA 727 (S-comparar-01): la forma sellada separa los dos
+   * meses con el verbo de irse — «este mes se me fue más que
+   * el pasado?» — y la puerta pedía «este mes que el pasado»
+   * pegado o «mes pasado» entero: la comparación moría. La
+   * alternación nueva oye el verbo entre los dos meses (irse,
+   * gastar, salir, ser, comprar, pagar: las formas en que el
+   * dinero se va en esta casa), con su «más» opcional. */
+  if (/este mes o el pasado|este mes que el (pasado|anterior)|este mes (se me fue|se fue|gast\w*|sal\w*|fue|compr\w*|pag\w*) (mas |mucho mas )?que el (pasado|anterior)|mes pasado|this month or last|this month than last|last month/.test(folded) && !filterOf(c, folded)) {
     const a = summarize(c.state, c.key, c.lang);
     const b = summarize(c.state, prevKey(c.key), c.lang);
     if (!c.state.months[prevKey(c.key)]) {
