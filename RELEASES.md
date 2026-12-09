@@ -6213,3 +6213,13 @@ Tres preguntas del examen proponían contar la póliza como ahorro o tener un sa
 Desde hoy la premisa entra entera a esa ley: contarlo, contándolo, tener en el seguro, en español y en inglés, con el seguro de vida o con el seguro a secas, y la capacidad le cede la frase en su cabeza. La respuesta es la ley asentada, con la prima, su día de cobro y la cifra del ahorro dicha como lo que es: sin el seguro dentro.
 
 Bancos: seguro-formas 2 → 5. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 492·0·0, quemado 322·522·86 — dos entradas del seguro ya no caen y la tercera cae solo por el literal sellado. Novedades menor 736.
+
+## 1.3.737 — 2026-12-09 — Clase 4: el cierre del mes por su nombre, y la confirmación en dos piezas
+
+Tres preguntas del examen caían en la síntesis. Dos eran huecos verdaderos: «si sigo así, ¿octubre termina peor que septiembre?» no encontraba la rama del cierre comparado, porque su puerta pedía la palabra «mes» o un verbo en futuro y la frase trae el mes por su nombre y el verbo en presente; y «pero voy mejor que el mes pasado, ¿verdad?» recibía solo el tramo, cuando la sustancia pide las dos piezas juntas: el tramo va mejor y el cierre proyectado va peor. La tercera era el sello: el inglés la sirve por comparar y el examen la nombra síntesis.
+
+Desde hoy la rama del cierre oye los verbos en presente y los meses por su nombre, y la rama del ritmo, cuando la pregunta trae su confirmación («pero…», «¿verdad?», «right?»), contesta con las dos piezas a la vista: el tramo comparado y el cierre proyectado contra el cierre real del mes pasado, con su supuesto declarado. La forma desnuda sin confirmación sigue siendo de comparar, como manda su banco.
+
+En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la casa sirve la proyección del fondo con las cifras exactas y el supuesto entero, firmada proyección; el examen la nombra futuro. Es la misma pregunta de taxonomía que espera un solo fallo de Oscar.
+
+Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
