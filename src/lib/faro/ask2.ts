@@ -5479,6 +5479,34 @@ function citizensUnion74(c: Ctx, foldedClean: string): { parts: Array<{ display:
     const foldsU = new Set([foldQ(c.names.cat(cat.id)), foldQ(namesOther.cat(cat.id))]);
     if (foldsU.has("alimentos") || foldsU.has("food")) cands.push({ display: c.names.cat(cat.id), folded: "comida", fn: (x) => x.categoryId === cat.id });
   }
+  /* OLA 726 (examen sellado, cifras de compuesta): la unión
+   * también oye las palabras de la calle de esa categoría en
+   * inglés — «groceries» y «supermarket», que el filtro único
+   * oye como sinónimos de la categoría. Sin este puente,
+   * «how much did I spend on groceries and gas?» encontraba
+   * en su lugar a la subcategoría Despensa, cuyo nombre
+   * inglés es «Groceries» y que no lleva líneas, y servía la
+   * unión con esa parte en $0 y el total por la mitad. El
+   * puente entra con la condición de vida del puente de
+   * «gas»: solo si ningún ciudadano con ese nombre lleva
+   * líneas — si las lleva, su nombre es el dueño de la
+   * palabra — y antes que los candidatos de la estructura,
+   * para que a igual posición el ciudadano muerto no le
+   * gane al vivo. */
+  if (c.lang === "en") {
+    const linesU2 = allLines(c);
+    for (const cat of c.state.structure.categories) {
+      const foldsC = new Set([foldQ(c.names.cat(cat.id)), foldQ(namesOther.cat(cat.id))]);
+      if (!foldsC.has("alimentos") && !foldsC.has("food")) continue;
+      for (const street of ["groceries", "supermarket"]) {
+        const ownerAlive = c.state.structure.categories.some((cat2) => cat2.subs.some((s2) => {
+          const f2 = new Set([foldQ(c.names.sub(s2.id)), foldQ(namesOther.sub(s2.id))]);
+          return f2.has(street) && linesU2.some((l) => l.active && (l.subId === s2.id || (!!l.concept && f2.has(foldQ(l.concept)))));
+        }));
+        if (!ownerAlive) cands.push({ display: c.names.cat(cat.id), folded: street, fn: (x) => x.categoryId === cat.id });
+      }
+    }
+  }
   for (const cat of c.state.structure.categories) {
     for (const s of cat.subs) {
       const folds = new Set([foldQ(c.names.sub(s.id)), foldQ(namesOther.sub(s.id))]);

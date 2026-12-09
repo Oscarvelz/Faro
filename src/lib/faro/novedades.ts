@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.726", date: "2026-12-08", level: "menor",
+    title: { es: "«¿Cuánto gasté en súper y gasolina?» ya suma las dos partes en inglés", en: "\"How much did I spend on groceries and gas?\" now adds both parts in English" },
+    points: {
+      es: ["Preguntar por dos gastos unidos en inglés («how much did I spend on groceries and gas?») ya no deja una de las partes en cero ni pierde la otra: el Asesor suma las dos y nombra cada una con su parte, como en español."],
+      en: ["Asking about two expenses joined in English (\"how much did I spend on groceries and gas?\") no longer leaves one part at zero or drops the other: the Advisor adds both and names each with its share, just as in Spanish."],
+    },
+  },
+  {
     version: "1.3.725", date: "2026-12-08", level: "menor",
     title: { es: "«¿Cuántas veces me han cobrado…?» ya da el total en inglés", en: "\"How many times have they charged me…?\" now gives the total in English" },
     points: {
