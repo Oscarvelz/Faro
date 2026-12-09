@@ -1,1 +1,62 @@
-[{"clase":"construccion","en":"how much did I spend at the pharmacy in September","es":"cuanto gaste en farmacia en septiembre","esperada":{"cifras":["$70"],"familia":"historia","sustancia":"La forma sellada de S-sintesis-10 (ola 712): la vecina de historia sirve su cifra en las dos lenguas — Farmacia en septiembre, $70 — con el puente de la calle («pharmacy») y el mes nombrado; su caída en el quemado es solo la pina «$70.00» del examinador, anterior al formato sin ceros.","tipo":"responde"},"familia":"sintesis","id":"SSF-01"},{"clase":"construccion","en":"how much did I spend at the supermarket in September","es":"cuanto gaste en el súper en septiembre","esperada":{"cifras":["$230"],"familia":"historia","sustancia":"Control del mismo mes y la misma puerta: el Súper de septiembre, $230 — la lectura del mes nombrado no depende del concepto.","tipo":"responde"},"familia":"sintesis","id":"SSF-02"}]
+[
+ {
+  "clase": "construccion",
+  "en": "how much did I spend at the pharmacy in September",
+  "es": "cuanto gaste en farmacia en septiembre",
+  "esperada": {
+   "cifras": [
+    "$70"
+   ],
+   "familia": "historia",
+   "sustancia": "La forma sellada de S-sintesis-10 (ola 712): la vecina de historia sirve su cifra en las dos lenguas — Farmacia en septiembre, $70 — con el puente de la calle («pharmacy») y el mes nombrado; su caída en el quemado es solo la pina «$70.00» del examinador, anterior al formato sin ceros.",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SSF-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "how much did I spend at the supermarket in September",
+  "es": "cuanto gaste en el súper en septiembre",
+  "esperada": {
+   "cifras": [
+    "$230"
+   ],
+   "familia": "historia",
+   "sustancia": "Control del mismo mes y la misma puerta: el Súper de septiembre, $230 — la lectura del mes nombrado no depende del concepto.",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SSF-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "how'm i doing",
+  "es": "como voy",
+  "esperada": {
+   "cifras": [
+    "$590"
+   ],
+   "familia": "sintesis",
+   "sustancia": "OLA 734 (clase 4, la forma sellada de S-how-02): la contraída inglesa del «¿cómo voy?» callaba — la lectura del estado (la salud del mes con la queda nombrada) es la misma de su forma entera.",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SSF-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "am I doing good or bad this month?",
+  "es": "¿voy bien o voy mal este mes?",
+  "esperada": {
+   "cifras": [
+    "$590"
+   ],
+   "familia": "sintesis",
+   "sustancia": "OLA 734 (la forma sellada de S-how-07): la alternativa dicha entera pide el estado, no el ritmo — la rama del ritmo la desviaba nombrando la queda sin decirla. La lectura de salud la nombra; el «voy bien» a secas sigue con su ritmo.",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SSF-04"
+ }
+]

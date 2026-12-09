@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.734", date: "2026-12-09", level: "menor",
+    title: { es: "La tasa de ahorro se puede preguntar sin nombrarla", en: "The savings rate can be asked without naming it" },
+    points: {
+      es: ["Preguntar de cada 100 que entran cuánto se está guardando, qué tanto de lo que se gana se aparta, si este mes se guardó más que el anterior, si se ahorra lo que se debe o se queda corto, o si lo que se ahorra va subiendo o bajando, ya trae la tasa con su cuenta: lo apartado, lo que entró y el porcentaje. Y el «cómo voy» en inglés ya contesta también en su forma contraída y cuando se pregunta si se va bien o mal: con la lectura del mes y lo que queda, dicho entero."],
+      en: ["Asking out of every 100 that comes in how much is being kept, how much of what you earn you're putting away, whether you put away more this month than the month before, whether you're saving what you should or falling short, or whether what you save is trending up or down, now brings the rate with its working: what was set aside, what came in and the percentage. And \"how am I doing\" in English now answers in its contracted form too, and when you ask whether you're doing good or bad: with the month's read and what's left, said in full."],
+    },
+  },
+  {
     version: "1.3.733", date: "2026-12-09", level: "menor",
     title: { es: "El pago mínimo con su día, y el orden de pago sin consejos", en: "The minimum payment with its day, and the payment order without advice" },
     points: {

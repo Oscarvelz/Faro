@@ -300,6 +300,22 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
       /como anda (el|mi) mes/,
       /que tal (voy|el mes|mi mes)/,
       /how am i( doing)?/,
+      /* OLA 734 (clase 4 del examen sellado): las formas
+       * inglesas del «¿cómo voy?» que callaban — la contraída
+       * («how'm i doing»), la de primera persona pegada
+       * («how I'm doing», en «give me a quick read on how I'm
+       * doing») y la alternativa dicha entera («am I doing
+       * good or bad this month?», con su gemela española
+       * «¿voy bien o voy mal?»): la pregunta es la del estado,
+       * y su lectura es la de la salud del mes con la queda
+       * nombrada — no el ritmo a secas, que la nombra sin
+       * decirla. */
+      /how'?m i( doing| going)?/,
+      /how i'?m (doing|going)/,
+      /(am i|are we) doing (good|well|ok|okay) or (bad|poor|worse)/,
+      /(am i|are we) doing (bad|poorly) or (good|well)/,
+      /voy (bien|mal) o (voy )?(bien|mal)/,
+      /voy (bien|mal) o (bien|mal)/,
       // ANEXO · PLURAL INCLUSIVO: «how are we doing with my
       // finances?» reads as its singular form, like the Spanish.
       /how are we doing (with|on)/,

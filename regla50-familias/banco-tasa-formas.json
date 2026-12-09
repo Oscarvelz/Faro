@@ -85,5 +85,39 @@
    "cifras": [],
    "sustancia": "El mes nombrado sin ingreso anotado se declara falta, como el año de la 653: sin denominador no hay porcentaje que servir, y no se sirve otro mes con el nombre cambiado."
   }
+ },
+ {
+  "clase": "construccion",
+  "en": "out of every 100 that comes in, how much am I keeping",
+  "es": "de cada 100 que me entran cuánto estoy guardando",
+  "esperada": {
+   "cifras": [
+    "30%",
+    "$450",
+    "$1,500",
+    "20%"
+   ],
+   "familia": "tasa",
+   "sustancia": "OLA 734 (clase 4, la forma sellada de S-tasa-01): la tasa se pregunta por el marco de cada cien, sin nombrar la palabra tasa — la razón se sirve entera (lo apartado, lo que entró y el porcentaje). Antes el stock de ahorros contestaba con lo guardado y la razón nunca salía.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TAF-07"
+ },
+ {
+  "clase": "construccion",
+  "en": "did I put away more this month than in september?",
+  "es": "este mes guardé más que en septiembre?",
+  "esperada": {
+   "cifras": [
+    "30%",
+    "20%"
+   ],
+   "familia": "tasa",
+   "sustancia": "OLA 734 (la forma sellada de S-tasa-03): la comparación de lo apartado entre meses es de la tasa — el mes nombrado es el lado de la comparación, no la cabeza: la cabeza queda en el mes en curso y la tendencia trae la tasa del nombrado. Antes el stock contestaba la comparación con el total guardado.",
+   "tipo": "responde"
+  },
+  "familia": "tasa",
+  "id": "TAF-08"
  }
 ]

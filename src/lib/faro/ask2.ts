@@ -17285,7 +17285,33 @@ function tasaAhorroAnswer(c: Ctx, folded: string): BankResult | null {
       pieces: [], note: null, source: ["asesor.lectura"], lines: 0,
     };
   }
-  if (!rateVoice && !pctVoice && !partVoice && !refVoice && !enoughVoice && !judgeVoice) return null;
+  /* OLA 734 (clase 4 del examen sellado): LAS VOCES DE LA
+   * RAZÓN QUE FALTABAN — la tasa se preguntaba de cinco
+   * maneras que esta puerta no oía y el stock de ahorros
+   * contestaba con lo guardado, sin la razón: el marco de
+   * cada cien («de cada 100 que me entran, ¿cuánto estoy
+   * guardando?», «out of every 100 that comes in, how much
+   * am I keeping?»), la parte del ingreso sin la palabra
+   * parte («qué tanto de lo que gano estoy guardando»,
+   * «how much of what I earn am I putting away?»), la
+   * comparación entre meses con el verbo en pasado
+   * («este mes guardé más que en septiembre», «did I put
+   * away more this month than in September?»), la
+   * suficiencia dicha como deuda («¿estoy ahorrando lo que
+   * debo o me quedo corto?», «am I saving what I should or
+   * am I falling short?») y la dirección («¿voy subiendo o
+   * bajando en lo que ahorro?», «am I trending up or down
+   * on what I save?»). Cada voz exige su marco de razón: el
+   * verbo de apartar y su fuente o su comparación — el
+   * stock desnudo sigue en ahorros. */
+  const per100Voice = /(de cada (100|cien)|por cada (100|cien)|out of every (100|hundred)|per (100|hundred))/.test(folded) && /(guard|ahorr|apart|keep|saving|save|set aside|put away)/.test(folded);
+  const shareInVoice = (/(que tanto|cuanto|cantidad) de lo que (gano|gane|entro|entra|ganas)/.test(folded) && savVerb)
+    || (/how much of (what i (earn|make|made)|my (income|earnings|pay))/.test(folded) && /(putting away|saving|keeping|set aside|put away|save)/.test(folded));
+  const cmpVoice734 = /(guarde|aparte|ahorre|ahorrado|apartado|guardado|put away|set aside|saved)/.test(folded) && /(mas|menos|more|less)/.test(folded)
+    && /(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december|mes pasado|last month|este mes|this month)/.test(folded);
+  const shortVoice = /(ahorr|guard|apart|saving|save)/.test(folded) && /(lo que debo|lo que deberia|quedo corto|me quedo corto|falling short|fall short|what i should|supposed to)/.test(folded);
+  const trendVoice = /(subiendo|bajando|trending|going up|going down|up or down)/.test(folded) && /(ahorr|guard|apart|save|saving)/.test(folded);
+  if (!rateVoice && !pctVoice && !partVoice && !refVoice && !enoughVoice && !judgeVoice && !per100Voice && !shareInVoice && !cmpVoice734 && !shortVoice && !trendVoice) return null;
   const monthKeys = Object.keys(c.state.months).filter((k) => k <= c.key).sort();
   const savInMonth = (key: string) => (c.state.months[key]?.lines ?? []).filter((l) => l.active && roleOf(c.state, l.categoryId) === "savings").reduce((a, l) => a + view(c, l), 0);
   const incInMonth = (key: string) => summarize(c.state, key, c.lang).income;
@@ -17312,8 +17338,17 @@ function tasaAhorroAnswer(c: Ctx, folded: string): BankResult | null {
    * el nombre cambiado. */
   const MES_TASA: Record<string, number> = { enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5, junio: 6, julio: 7, agosto: 8, septiembre: 9, setiembre: 9, octubre: 10, noviembre: 11, diciembre: 12, january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
   const mesNomTasa = Object.keys(MES_TASA).filter((m) => new RegExp(`\\b${m}\\b`).test(folded)).map((m) => MES_TASA[m])[0] ?? 0;
+  /* OLA 734: en la COMPARACIÓN entre meses («este mes guardé
+   * más que en septiembre») el mes nombrado es el lado contra
+   * el que se compara, no la cabeza: la cabeza queda en el
+   * mes en curso y la línea de tendencia del veredicto trae
+   * la tasa del mes anterior, que es el nombrado — las dos
+   * tasas quedan dichas y la comparación contestada. La
+   * regla de la 711 (el mes nombrado manda) sigue para la
+   * tasa PEDIDA de un mes («¿y en agosto?»). */
+  const comparando734 = /(guarde|aparte|ahorre|put away|set aside|saved).{0,30}(mas|menos|more|less)/.test(folded);
   let namedKey: string | null = null;
-  if (mesNomTasa) {
+  if (mesNomTasa && !comparando734) {
     const yNom = Number(c.key.slice(0, 4)) - (mesNomTasa > Number(c.key.slice(5, 7)) ? 1 : 0);
     namedKey = `${yNom}-${String(mesNomTasa).padStart(2, "0")}`;
     if (!incKeys.includes(namedKey)) {
@@ -19822,6 +19857,14 @@ function sintesisAnswer(c: Ctx, folded: string): BankResult | null {
      * rama es el del libro, y el del trabajo, la escuela o
      * la oficina no se contesta con cifras de gasto. */
     if (/\b(trabajo|escuela|jefe|empleo|oficina|job|work|school|boss|office)\b/.test(folded)) return null;
+    /* OLA 734 (clase 4 del examen sellado): la ALTERNATIVA
+     * dicha entera («¿voy bien o voy mal?», «am I doing good
+     * or bad?») no pide el ritmo: pide el estado, y el ritmo
+     * la desviaba nombrando la queda sin decirla («te lo dice
+     * tu queda de hoy»). La forma alternativa cede al delegado,
+     * cuya lectura de salud nombra la queda; el «voy bien» y
+     * el «voy mal» a secas siguen con su ritmo de siempre. */
+    if (/voy (bien|mal) o (voy )?(bien|mal)/.test(folded) || /doing (good|well|ok|okay) or (bad|poor|worse)/.test(folded) || /doing (bad|poorly) or (good|well)/.test(folded)) return null;
     const nowB = spendTo(c.key, day);
     const thenB = spendTo(prevKey(c.key), day);
     const moreB = nowB >= thenB;
