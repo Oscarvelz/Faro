@@ -84,5 +84,18 @@
    ],
    "sustancia": "OLA 691, control vecina: con persona nombrada manda la suma por persona, y su período es el tramo entero: $450.00 en 3 envíos."
   }
+ },
+ {
+  "clase": "construccion",
+  "en": "how much did I send my aunt this month?",
+  "es": "¿cuánto le mandé a mi tía este mes?",
+  "esperada": {
+   "cifras": [],
+   "familia": "remesas-periodo",
+   "sustancia": "OLA 732 (clase 4): la pariente nombrada que el libro no resuelve manda sobre el período en los dos idiomas — el dativo inglés sin «to» («send my aunt») escapaba del veto y la suma global de todos se servía como si nadie hubiera sido nombrado; la abstención honesta es la respuesta.",
+   "tipo": "abstencion"
+  },
+  "familia": "remesas-periodo",
+  "id": "RPF-07"
  }
 ]

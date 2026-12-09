@@ -6491,8 +6491,18 @@ function remesaPeriodoAnswer(c: Ctx, folded: string): BankResult | null {
    * nombrado. Si el parentesco SÍ resuelve, el paso 7b ya
    * sirvió arriba; si no resuelve, esta familia calla y la
    * frase sigue su camino (falta la juzga en su frontera). */
+  /* OLA 732 (clase 4): EL DATIVO INGLÉS SIN «TO» — «how much
+   * did I send my aunt this month?» no trae preposición ante
+   * la pariente, y el veto de arriba, que pide «to/for», la
+   * dejaba pasar: la suma global del período ($500, todos los
+   * envíos) se servía como si nadie hubiera sido nombrado,
+   * mientras su gemela española («a mi tía») callaba honesta.
+   * El dativo pelado tras el verbo de mandar manda igual: si
+   * la pariente resolviera, el paso 7b ya sirvió arriba; si
+   * no resuelve, esta familia calla. */
   if (/(a|para) (mi|su|tu) (hermano|hermana|madre|padre|mama|papa|hijo|hija|esposo|esposa|tio|tia|abuelo|abuela|primo|prima|sobrino|sobrina)\b/.test(folded)
-    || /(to|for) (my|his|her|their) (brother|sister|mother|father|mom|dad|son|daughter|husband|wife|uncle|aunt|cousin|nephew|niece)\b/.test(folded)) return null;
+    || /(to|for) (my|his|her|their) (brother|sister|mother|father|mom|dad|son|daughter|husband|wife|uncle|aunt|cousin|nephew|niece)\b/.test(folded)
+    || /(send|sent|sending) (my|his|her|their) (brother|sister|mother|father|mom|dad|son|daughter|husband|wife|uncle|aunt|cousin|nephew|niece)\b/.test(folded)) return null;
   const aim = remitPersonAimOf(folded);
   /* OLA 691 (examen sellado, cifras de remesas-periodo): EL
    * TRAMO ENTRE DOS MESES es vocabulario de período, no una

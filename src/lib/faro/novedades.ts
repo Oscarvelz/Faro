@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.732", date: "2026-12-09", level: "menor",
+    title: { es: "Lo mandado a una persona ya no se mezcla con lo de todos", en: "What you sent one person is no longer mixed with everyone's" },
+    points: {
+      es: ["Preguntar en inglés cuánto le mandaste a una persona este mes ya no devuelve la suma de todos los envíos del mes como si nadie hubiera sido nombrado: si esa persona no está en tu libro, el Asesor lo dice con su silencio honesto en los dos idiomas, igual que en español."],
+      en: ["Asking in English how much you sent one person this month no longer returns the sum of everyone's sends as if nobody had been named: if that person isn't in your book, the Advisor says so with its honest silence in both languages, just as in Spanish."],
+    },
+  },
+  {
     version: "1.3.731", date: "2026-12-09", level: "menor",
     title: { es: "El bolsillo del banco, lo mandado y la sobra del mes ya se oyen", en: "The bank pocket, what you sent and the month's left-over are now heard" },
     points: {
