@@ -5277,7 +5277,15 @@ function exclusionIn(state: LedgerState, names: Namer, folded: string, pool?: Li
    * y declaraba su ausencia. Sin/contra un verbo de gasto en
    * gerundio no hay exclusión: hay un mundo que se apaga. */
   if (/(sin|without)\s+(gastando|comprando|pagando|gastar|comprar|pagar|spending|buying|paying|spend|buy|pay)\b/.test(folded)) return null;
-  const m = /\b(?:sin|without|excepto|except|excluding|minus|not counting) (?:(?:contar|contando|counting) )?(?:for )?(?:el |la |los |las |the )?([a-z0-9][a-z0-9 ]{2,})/.exec(folded)
+  /* OLA 728 (S-calculadora-09): el operador traía «minus» en
+   * inglés y no su gemelo español — «¿cuánto gasté este mes
+   * menos la renta?» no oía la exclusión y servía la renta
+   * misma ($450) en vez del mes sin ella ($250): la inversión
+   * que esta misma función documenta desde 2026-11-25, viva
+   * en español. «menos» entra a la lista; el ciudadano tras
+   * el operador se sigue resolviendo contra el libro, así
+   * que un «menos» sin ciudadano detrás no excluye nada. */
+  const m = /\b(?:sin|without|excepto|except|excluding|minus|menos|not counting) (?:(?:contar|contando|counting) )?(?:for )?(?:el |la |los |las |the )?([a-z0-9][a-z0-9 ]{2,})/.exec(folded)
     /* OLA 621 · LA EXCLUSIÓN INVERTIDA (la clase 1 de la cacería,
      * su forma peor en C47): el marco condicional «si no cuento
      * la casa» no lo oía ningún operador, y la palabra excluida

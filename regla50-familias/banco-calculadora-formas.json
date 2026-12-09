@@ -249,5 +249,35 @@
   },
   "familia": "calculadora",
   "id": "CAF-17"
+ },
+ {
+  "id": "CAF-18",
+  "familia": "calculadora",
+  "tipo": "vecina",
+  "es": "¿cuánto gasté este mes menos la renta?",
+  "en": "how much did I spend this month not counting rent?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "historia",
+   "cifras": [
+    "$250"
+   ],
+   "sustancia": "OLA 728 (S-calculadora-09): el operador de exclusión de la casa traía «minus» en inglés y no su gemelo español «menos» — la forma sellada no oía la exclusión y servía la renta misma ($450) en vez del mes sin ella ($250), la inversión que exclusionIn documenta desde 2026-11-25. «menos» entra a la lista del operador; el ciudadano tras él se sigue resolviendo contra el libro."
+  }
+ },
+ {
+  "id": "CAF-19",
+  "familia": "calculadora",
+  "tipo": "vecina",
+  "es": "¿cuánto gasté este mes menos el súper?",
+  "en": "how much did I spend this month minus the supermarket?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "historia",
+   "cifras": [
+    "$450"
+   ],
+   "sustancia": "OLA 728: la gemela con el otro ciudadano del libro — el mes menos el súper da la renta ($450) y nombra lo excluido; medida en sonda en los dos idiomas antes de clavarla."
+  }
  }
 ]

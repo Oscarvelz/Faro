@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.728", date: "2026-12-08", level: "menor",
+    title: { es: "«¿Cuánto gasté este mes menos la renta?» ya resta de verdad", en: "\"How much did I spend this month minus the rent?\" now truly subtracts" },
+    points: {
+      es: ["Preguntar el gasto del mes con «menos» («¿cuánto gasté este mes menos la renta?») ya no devuelve la renta misma: el Asesor da el mes sin eso y nombra lo que dejó fuera, como ya hacía con «sin contar»."],
+      en: ["Asking the month's spending with \"minus\" no longer returns the excluded item itself: the Advisor gives the month without it and names what was left out, as it already did with \"not counting\"."],
+    },
+  },
+  {
     version: "1.3.727", date: "2026-12-08", level: "menor",
     title: { es: "«Este mes se me fue más que el pasado» ya se compara", en: "\"More slipped away this month than last\" now compares" },
     points: {
