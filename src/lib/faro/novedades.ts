@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.733", date: "2026-12-09", level: "menor",
+    title: { es: "El pago mínimo con su día, y el orden de pago sin consejos", en: "The minimum payment with its day, and the payment order without advice" },
+    points: {
+      es: ["Preguntar cuánto es el pago mínimo de una tarjeta y cuándo vence ya se contesta junto: el mínimo anotado y su día, y si el ciclo ya venció se dice vencido. Y preguntar si conviene pagar primero una deuda u otra ya no inventa ausencias: el Asesor enseña el orden en que vencen, con las cifras, y dice que el orden no es una recomendación."],
+      en: ["Asking how much a card's minimum payment is and when it's due is now answered together: the recorded minimum and its day, and if the cycle is already past it's said to be past. And asking whether to pay one debt or another first no longer invents absences: the Advisor shows the order they fall due, with the figures, and says the order isn't a recommendation."],
+    },
+  },
+  {
     version: "1.3.732", date: "2026-12-09", level: "menor",
     title: { es: "Lo mandado a una persona ya no se mezcla con lo de todos", en: "What you sent one person is no longer mixed with everyone's" },
     points: {

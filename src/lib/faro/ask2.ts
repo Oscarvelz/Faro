@@ -3866,6 +3866,42 @@ function agendaAnswer(c: Ctx, folded = ""): BankResult {
   if (mesNombradoAg >= 0 && mesNombradoAg !== mesActualAg) {
     return faltaDe("La agenda lee las fechas que el libro trae guardadas — el nextDue de cada cuota y las ocurrencias de este ciclo — y lo que vencerá en otro mes no se puede proyectar desde ahí: ese dato todavía no vive en tu libro.", "The agenda reads the dates your book actually holds — each due's stored date and this cycle's occurrences — and what will fall in another month can't be projected from those: that datum doesn't live in your book yet.");
   }
+  /* OLA 733 (clase 4 del examen sellado): EL PAGO MÍNIMO DE LA
+   * TARJETA NOMBRADA, CON SU DÍA — «¿cuánto es el pago mínimo
+   * de la visa y cuándo vence?» es una pregunta compuesta que
+   * se partía en dos silencios a medias: deudas daba el saldo
+   * (que no es el mínimo) y calendario daba el día pasado (que
+   * no es el próximo). Las dos cifras viven en la tarjeta
+   * misma: su mínimo anotado y su próximo vencimiento, y esta
+   * familia, que sirve los cobros nombrados con su día, las
+   * sirve juntas. Sin mínimo anotado, la respuesta lo dice y
+   * nombra el saldo que vence ese día, sin disfrazarlo de
+   * mínimo; con el ciclo ya vencido, el día se nombra como
+   * vencido, no como próximo. */
+  if (/(pago minimo|minimum payment)/.test(folded) && /(cuando|when)\b/.test(folded)
+    && !/(fue|ultimo|ultima|pasad|last|was|did)\b/.test(folded)) {
+    const whole733 = (name: string) => { const f = foldQ(name).trim(); return f.length >= 3 && new RegExp(`(^|[^a-z0-9])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(folded); };
+    const cards733 = cardsOf(c.state)
+      .map((card) => ({ card, f: cardFigures(c.state, card, c.today) }))
+      .filter((x) => x.f.known && x.f.balance > 0 && x.f.dueOn);
+    const pick733 = cards733.filter((x) => whole733(x.card.name))[0] ?? (cards733.length === 1 ? cards733[0] : null);
+    if (pick733) {
+      const { card, f } = pick733;
+      const overdue733 = f.dueOn! < c.today;
+      const min733 = f.min != null && f.min > 0 ? Math.min(f.min, f.balance) : null;
+      return {
+        kind: "answer", family: "agenda",
+        verdict: min733 !== null
+          ? (overdue733
+            ? L(c.lang, `El pago mínimo de «${card.name}» es ${c.money(min733)} y venció el ${fmtFecha(c, f.dueOn!)} — ese ciclo sigue sin pagarse.`, `"${card.name}"'s minimum payment is ${c.money(min733)} and it fell due on ${fmtFecha(c, f.dueOn!)} — that cycle is still unpaid.`)
+            : L(c.lang, `El pago mínimo de «${card.name}» es ${c.money(min733)} y vence el ${fmtFecha(c, f.dueOn!)}.`, `"${card.name}"'s minimum payment is ${c.money(min733)} and it's due on ${fmtFecha(c, f.dueOn!)}.`))
+          : L(c.lang, `De «${card.name}» no traes el pago mínimo anotado: lo que vence el ${fmtFecha(c, f.dueOn!)} es su saldo entero, ${c.money(f.balance)}. Si el banco te pasa un mínimo, anótalo y esta respuesta lo nombra.`, `For "${card.name}" you don't carry a recorded minimum payment: what falls due on ${fmtFecha(c, f.dueOn!)} is its whole balance, ${c.money(f.balance)}. If the bank gives you a minimum, record it and this answer will name it.`),
+        pieces: [{ label: `${card.name} · ${fmtFecha(c, f.dueOn!)}`, minor: min733 ?? f.balance }],
+        note: null, source: ["cobros.cuotas"], lines: 0,
+        actions: reportDoor(c, "central.pagos", "Ver los pagos que se acercan", "See the payments coming up"),
+      };
+    }
+  }
   /* OLA 642 · EL COBRO CON NOMBRE Y SU DÍA (examen sellado,
    * vecina de reach): «¿cuándo se me cobra el internet?» no
    * pide la ventana — pide el día de UN cobro nombrado, y la
@@ -10315,7 +10351,12 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
    * estas formas como agenda — la colisión queda declarada en
    * el acta, a la espera del fallo de Oscar, con agenda-07 y
    * respaldo-08. */
-  if (/(cuando vence|cuando se (me )?vence|que dia cae|cuando cae|cuando es el (pago|cobro)|cuando me toca|cuando se paga|cuando hay que pagar|fecha de|when is .* due|when'?s .* due|when does .* fall|what day does|when do i pay|when do i have to pay|when must i pay)/.test(folded)) {
+  /* OLA 733 (clase 4): con el PAGO MÍNIMO en la frase, el día
+   * no viene solo — la pregunta es compuesta (el mínimo de la
+   * tarjeta nombrada y su vencimiento) y su casa es la agenda,
+   * que sirve las dos cifras juntas; esta rama cede. */
+  if (/(cuando vence|cuando se (me )?vence|que dia cae|cuando cae|cuando es el (pago|cobro)|cuando me toca|cuando se paga|cuando hay que pagar|fecha de|when is .* due|when'?s .* due|when does .* fall|what day does|when do i pay|when do i have to pay|when must i pay)/.test(folded)
+    && !/(pago minimo|minimum payment)/.test(folded)) {
     const winDues = duesWindow(c.state, 92, c.today);
     // BANCO DE AGENDA (Regla de 50, 2026-12-02): si el nombre no
     // casa — la pregunta dice «the bank loan» y la cuota se llama
@@ -10446,7 +10487,10 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
     }
   }
   // ¿EN CUÁNTOS DÍAS VENCE X? — contra la ventana de cuotas.
-  if (/(en cuantos dias|cuantos dias (faltan|quedan|hay)|cuando vence|how many days (until|left|are left|before|are there|till|is|does|do)|in how many days|when is .* due|when'?s .* due)/.test(folded)) {
+  /* OLA 733: la misma cesión de la rama del día — con el pago
+   * mínimo en la frase, la compuesta es de la agenda. */
+  if (/(en cuantos dias|cuantos dias (faltan|quedan|hay)|cuando vence|how many days (until|left|are left|before|are there|till|is|does|do)|in how many days|when is .* due|when'?s .* due)/.test(folded)
+    && !/(pago minimo|minimum payment)/.test(folded)) {
     /* REGLA DE 50 DE CALENDARIO (2026-12-03): esta rama no
      * traía el recurso de CLASE que la rama de la fecha sí
      * tiene desde el banco de agenda — «the bank loan» no
@@ -10806,7 +10850,17 @@ function prioridadesAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
   // «pay» suelto se disparaba dentro de «PayPal» y la comparación
   // entre dos cuentas del ahorro («¿tengo más en el Banco o en
   // PayPal?») se leía como dos obligaciones compitiendo por el mes.
-  if (eitherM && /(pago|pagar|guardo|guardar|ahorro|ahorrar|\bpay\b|\bsave\b)/.test(folded) && !/(avalancha|bola de nieve|avalanche|snowball)/.test(folded)) {
+  /* OLA 733 (clase 4 del examen sellado): LA FORMA DEL CONSEJO
+   * DE ORDEN CEDE — «¿me conviene pagar primero el préstamo o
+   * la tarjeta?», «should I pay off the loan or the card
+   * first?» no preguntan si las dos caben: piden un orden, y
+   * esta comparación las resolvía por nombre contra la ventana
+   * y declaraba ausentes una tarjeta y una «renta» que nadie
+   * nombró, con la tarjeta viva en el libro. La forma cede al
+   * «¿qué pago primero?» de abajo, que enseña el orden de
+   * vencimiento como hechos y dice que no es recomendación. */
+  if (eitherM && /(pago|pagar|guardo|guardar|ahorro|ahorrar|\bpay\b|\bsave\b)/.test(folded) && !/(avalancha|bola de nieve|avalanche|snowball)/.test(folded)
+    && !/((me conviene|conviene|should i|do i pay).{0,40}(primero|first)|pay (off )?.{0,30}\bfirst\b)/.test(folded)) {
     const nameHit = (seg: string, name: string): boolean => {
       const f = foldQ(name).trim();
       if (f.length < 3) return false;
@@ -10849,13 +10903,23 @@ function prioridadesAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
     }
     /* CIERRE DEL CENTRO: NINGÚN lado se resuelve con esos nombres
      * (ni la tarjeta ni «la renta» — su vivienda se anota «Casa»):
-     * la ausencia doble se nombra y se enseña lo que sí vence. */
+     * la ausencia doble se nombra y se enseña lo que sí vence.
+     * OLA 733: el texto viejo afirmaba dos ausencias fijas (la
+     * tarjeta y «la renta») viniera la pregunta de donde
+     * viniera — con una tarjeta viva en el libro, la primera
+     * era falsa. Ahora cada lado se describe por la clase que
+     * su propio segmento nombra, y lo que se afirma es solo lo
+     * cierto: con esos nombres, ningún lado se resuelve. */
     if (!obA && !obB && /(tarjeta|card|deuda|debt|prestamo|loan|renta|rent)/.test(folded)) {
       const upcoming = duesWindow(c.state, 40, c.today).filter((d) => d.amt !== null && d.amt > 0 && d.kind !== "lent").slice(0, 2);
       const upTxt = upcoming.length ? L(c.lang, ` Lo que sí tienes anotado que vence: ${upcoming.map((d) => `«${d.name}» ${money(d.amt!)} el ${fmtFecha(c, d.on)}`).join(" y ")}. Con los nombres de tu libro, la comparación se camina en el acto.`, ` What you do have recorded coming due: ${upcoming.map((d) => `"${d.name}" ${money(d.amt!)} on ${fmtFecha(c, d.on)}`).join(" and ")}. With your book's own names, the comparison gets walked on the spot.`) : "";
+      const desc733 = (seg: string) => /(tarjeta|card)/.test(seg) ? L(c.lang, "una tarjeta", "a card")
+        : /(renta|rent)/.test(seg) ? L(c.lang, "una línea llamada «renta»", "a line called \"rent\"")
+        : /(prestamo|loan)/.test(seg) ? L(c.lang, "un préstamo", "a loan")
+        : L(c.lang, "esa deuda", "that debt");
       return {
         kind: "answer", family: "deudas",
-        verdict: L(c.lang, `Ninguno de los dos lados está en tu libro con ese nombre: no tienes una tarjeta anotada, ni una línea llamada «renta» — con esos nombres la comparación no se puede caminar.${upTxt}`, `Neither side is in your book under that name: you have no recorded card, and no line called "rent" — under those names the comparison can't be walked.${upTxt}`),
+        verdict: L(c.lang, `Ninguno de los dos lados se resuelve en tu libro con esos nombres: no encuentro ${desc733(eitherM[1])} ni ${desc733(eitherM[2])} con ese nombre — con esos nombres la comparación no se puede caminar.${upTxt}`, `Neither side resolves in your book under those names: I can't find ${desc733(eitherM[1])} or ${desc733(eitherM[2])} under that name — under those names the comparison can't be walked.${upTxt}`),
         pieces: upcoming.map((d) => ({ label: d.name, minor: d.amt! })),
         note: null, source: ["libros.lineas", "cobros.cuotas"], lines: 0,
       };
@@ -10881,7 +10945,20 @@ function prioridadesAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
   /* ¿QUÉ PAGO PRIMERO?: el orden de vencimiento, con la queda
    * caminando detrás de cada pago — el único orden que el libro
    * conoce, enseñado como hechos. */
-  const primeroVoice = /((que|qué|cual) (pago|debo pagar|pagar|sale) primero|what (should|do) i pay first|which (bill|payment|debt) (first|do i pay first))/.test(folded);
+  /* OLA 733: la voz oye también la forma del consejo con sus
+   * dos lados nombrados («¿me conviene pagar primero el
+   * préstamo o la tarjeta?», «should I pay off the loan or
+   * the card first?»), que la comparación de arriba cede: el
+   * orden que esta boca enseña es el de los vencimientos, con
+   * su nota de que no es recomendación — los hechos, no el
+   * consejo, como manda la frontera de la familia (DE-31). */
+  /* OLA 733 (segunda vuelta): la rama nueva exige la COSTURA
+   * de los dos lados (« o » / « or ») — la pregunta de
+   * estrategia abierta («¿qué deuda me conviene pagar
+   * primero?», DE-31) no trae costura y su abstención sigue
+   * en pie: la estrategia no es la deuda plana. */
+  const primeroVoice = /((que|qué|cual) (pago|debo pagar|pagar|sale) primero|what (should|do) i pay first|which (bill|payment|debt) (first|do i pay first))/.test(folded)
+    || (/(me conviene|conviene|should i)/.test(folded) && /(pagar|pay)/.test(folded) && /(primero|first)/.test(folded) && /\s(o|or)\s/.test(folded));
   if (primeroVoice) {
     const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
     const start = reading.left;
@@ -18706,6 +18783,15 @@ function noDebtWith(c: Ctx, cand: string, side: "owe" | "owed"): BankResult {
 }
 
 function deudasAnswer(c: Ctx, folded: string): BankResult | null {
+  /* OLA 733 (clase 4 del examen sellado): la compuesta del
+   * PAGO MÍNIMO con su día («¿cuánto es el pago mínimo de la
+   * visa y cuándo vence?») no es una deuda plana: esta familia
+   * servía el saldo ($600) como si contestara el mínimo, y la
+   * fecha quedaba a otra casa. Con el mínimo y el cuándo
+   * juntos, la familia cede — la agenda sirve las dos cifras
+   * de la tarjeta en una respuesta. El mínimo a secas, sin
+   * cuándo, sigue su camino por la casa. */
+  if (/(pago minimo|minimum payment)/.test(folded) && /(cuando|when)\b/.test(folded)) return null;
   // OLA 28 (Familia 2, E28-2): «¿en cuál / which … más / most?» no
   // es una deuda plana: es el RANKING de las deudas, y esta familia
   // cedía su total («debes $X en total») a una pregunta que pedía
@@ -23589,6 +23675,29 @@ function splitCompound(raw: string): [string, string] | null {
     const qSc = (fSc.match(/\b(cuanto|cuanta|cuantos|cuantas|cual|cuales|cuando|como|donde|quien|quienes|how much|how many|what|which|when|where|who)\b/g) ?? []).length;
     if (qSc <= 1 && /^\s*(si|if)\b/.test(fSc) && /(dejo|dejara|dejase|dejar|stop|quit|stopped|hubiera|hubiese|would)/.test(fSc)) return null;
   }
+  /* OLA 733 (clase 4 del examen sellado): LA SEGUNDA PATA
+   * ELÍPTICA NO SE PARTE — «¿cuánto es el pago mínimo de la
+   * visa y cuándo vence?» trae una sola pregunta con su
+   * segunda mitad elíptica: el «¿cuándo vence?» no nombra a
+   * nadie, su sujeto vive en la primera mitad. Partirla
+   * servía el saldo como si fuera el mínimo y dejaba la fecha
+   * a otra familia con otro nombre («Banco») o perdida. Si la
+   * pata derecha, quitadas las palabras de la propia pregunta
+   * de cuándo, no le queda ninguna palabra de contenido, la
+   * frase no se parte: la pregunta entera va a la cascada,
+   * donde la familia de la fecha y el monto la sirve junta.
+   * La compuesta de verdad («…y cuándo vence la tarjeta»)
+   * trae su nombre en la segunda pata y sigue partiéndose. */
+  {
+    const seams733 = [...raw.matchAll(/\s+(y|and)\s+/gi)];
+    const last733 = seams733[seams733.length - 1];
+    if (last733 && last733.index !== undefined && last733.index >= 8) {
+      const right733 = foldQ(raw.slice(last733.index + last733[0].length)).replace(/[¿?¡!.,;]+/g, " ").trim();
+      const stop733 = new Set(["cuando", "when", "vence", "venza", "es", "el", "la", "los", "las", "de", "del", "que", "is", "it", "due", "the", "on", "at", "do", "does", "falls", "fall", "cae", "toca", "paga", "cobro", "cobra", "se", "me"]);
+      const words733 = right733.split(/\s+/).filter(Boolean);
+      if (words733.length > 0 && words733.length <= 5 && words733.every((w) => stop733.has(w))) return null;
+    }
+  }
   const legOk = (side: string): boolean => {
     const fSide = foldQ(side);
     /* BANCO COMPUESTA (2026-12-02): el fragmento sin forma de
@@ -26167,7 +26276,7 @@ function answerSingle(
   // próximos 3 días», «what comes in the next 3 days», «come due in
   // two weeks»): la palabra de vencimiento manda y el horizonte la
   // acompaña a 30 caracteres.
-  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|payments? are coming|cuales son mis cuotas|proximo pago|next payment|next due|proxima cuota|next installment|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|algo por pagar|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|anything (i )?(gotta|have to) pay|something due|overdue|what'?s next|que pago tengo|que me toca pagar|que me toca cobrar|que me toca cobra|que tengo que cobra|que hay que cobra|que cobro|proximo cobro|cuando se cobra|cuando se me cobra|cuando es el cobro|cuando cae el cobro|cuando\b[^?]{0,32}se (me )?cobra|when\b[^?]{0,36}(get charged|gets charged|is charged|be charged)|next charge|next collection|what do i have to collect|cobros? vien|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded) && !/(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|mas pequen[oa]|menor|mas barat[oa]|mas baj[oa]|mas chic[oa]|biggest|largest|most expensive|highest|strongest|smallest|cheapest|lowest|weakest)/.test(folded)) return agendaAnswer(c, folded); // REGLA DE 50 DE EXTREMOS (2026-12-03): un superlativo en la frase es un ranking, no lo que viene — «what is my most expensive due?» es el extremo de la cuota, y esta puerta (what.*due) lo robaba a la agenda en inglés.
+  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|payments? are coming|cuales son mis cuotas|proximo pago|next payment|next due|proxima cuota|next installment|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|algo por pagar|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|anything (i )?(gotta|have to) pay|something due|overdue|what'?s next|que pago tengo|que me toca pagar|que me toca cobrar|que me toca cobra|que tengo que cobra|que hay que cobra|que cobro|proximo cobro|pago minimo|minimum payment|cuando se cobra|cuando se me cobra|cuando es el cobro|cuando cae el cobro|cuando\b[^?]{0,32}se (me )?cobra|when\b[^?]{0,36}(get charged|gets charged|is charged|be charged)|next charge|next collection|what do i have to collect|cobros? vien|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded) && !/(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|mas pequen[oa]|menor|mas barat[oa]|mas baj[oa]|mas chic[oa]|biggest|largest|most expensive|highest|strongest|smallest|cheapest|lowest|weakest)/.test(folded)) return agendaAnswer(c, folded); // REGLA DE 50 DE EXTREMOS (2026-12-03): un superlativo en la frase es un ranking, no lo que viene — «what is my most expensive due?» es el extremo de la cuota, y esta puerta (what.*due) lo robaba a la agenda en inglés.
   // 6a · RANKING DE FUENTES Y PESO (la ampliación): entra solo con
   // la marca de la fuente, del orden o del peso. Va antes del
   // relator y de extremos porque esas marcas no son suyas: la

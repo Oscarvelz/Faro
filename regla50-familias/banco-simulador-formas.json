@@ -85,5 +85,21 @@
    ],
    "sustancia": "OLA 689, control vecina: el par nombrado (tarjeta y préstamo) se sirve con las dos partes y su suma; «the bank» nombra al préstamo del Banco."
   }
+ },
+ {
+  "clase": "construccion",
+  "en": "should I pay off the loan or the card first?",
+  "es": "¿me conviene pagar primero el préstamo o la tarjeta?",
+  "esperada": {
+   "cifras": [
+    "$1,500",
+    "$25"
+   ],
+   "familia": "deudas",
+   "sustancia": "OLA 733 (clase 4, la forma sellada de S-simulador-15): la forma del consejo con dos lados nombrados no es la comparación de si caben — la casa enseña el orden de vencimiento como hechos, con su nota de que no es recomendación (la doctrina de DE-31). Antes caía en la comparación por nombre y declaraba ausentes una tarjeta viva y una «renta» que nadie nombró.",
+   "tipo": "responde"
+  },
+  "familia": "simulador",
+  "id": "SMF-06"
  }
 ]

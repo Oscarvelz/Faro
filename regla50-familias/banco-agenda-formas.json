@@ -73,5 +73,20 @@
   },
   "familia": "agenda",
   "id": "AGF-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "what's the visa minimum payment and when is it due?",
+  "es": "¿cuánto es el pago mínimo de la visa y cuándo vence?",
+  "esperada": {
+   "cifras": [
+    "$25"
+   ],
+   "familia": "agenda",
+   "sustancia": "OLA 733 (clase 4, la forma sellada de S-simulador-10): la compuesta del pago mínimo con su día se sirve junta — el mínimo anotado de la tarjeta ($25) y su vencimiento tal como el libro lo guarda (el ciclo vencido y sin pagar se nombra vencido, no próximo). La partición compuesta no la parte: su segunda pata es elíptica y su sujeto vive en la primera.",
+   "tipo": "responde"
+  },
+  "familia": "agenda",
+  "id": "AGF-06"
  }
 ]
