@@ -1801,7 +1801,25 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
 /* falsa más cara del área.                                          */
 /* ------------------------------------------------------------------ */
 function seguroAnswer(c: Ctx, folded: string): BankResult | null {
-  if (!/(seguro de vida|life insurance)/.test(folded)) return null;
+  /* OLA 736 (clase 4 del examen sellado): LA PREMISA DE
+   * CONTARLO — «¿lo del seguro lo puedo contar como plata
+   * ahorrada?», «¿cuánto tengo en el seguro?», «¿cuánto llevo
+   * ahorrado contando el seguro de vida?» recibían el total
+   * del ahorro sin una palabra sobre la premisa, y la primera
+   * caía hasta factibilidad como si pidiera un monto. La
+   * póliza no es un bolsillo: no guarda saldo del dueño, y lo
+   * que el libro guarda del seguro es la prima, que es un
+   * gasto. La premisa entra con el seguro genérico también,
+   * no solo con el de vida. */
+  const premise736 = /(seguro|insurance)/.test(folded) && (
+    (/(conta|cuenta como|can i count|counting|counts? as|count (the|my|it)\b|if i count)/.test(folded) && /(ahorrad|saved|saving|savings|plata|money)/.test(folded))
+    || /(cuanto tengo en (el |mi )?seguro|cuanto hay en (el |mi )?seguro|how much do i have in (my )?insurance|how much is in (my )?insurance)/.test(folded)
+    || /(contando (el |la )?seguro|conta (el |la )?seguro|counting (the |my )?insurance|count (the |my )?insurance)/.test(folded));
+  if (!/(seguro de vida|life insurance)/.test(folded) && !premise736) return null;
+  /* La premisa NO trae veredicto propio: su casa es LA LEY de
+   * más abajo («no es una cuenta ni un ahorro»), la asentada
+   * de la ola 64 — la premisa solo abre la puerta de entrada
+   * con el seguro genérico y deja que la ley responda. */
   // Lo PAGADO en un período se suma sobre las líneas: es de
   // historia, no del plan. Esta familia lee el plan y dice la ley;
   // la suma de un período cede entera.
@@ -1865,8 +1883,13 @@ function seguroAnswer(c: Ctx, folded: string): BankResult | null {
       pieces: [], note: null, source: ["libros.lineas"], lines: premLines.length,
     };
   }
-  /* LA LEY: no es cuenta ni ahorro, y no guarda saldo. */
-  if (/(cuenta como|cuenta en|es (un )?ahorro|counts? as|is (it |this )?(a )?saving|cuanto tengo en|cuanto hay en|how much do i have in|how much is in|cuanto vale mi seguro|saldo de mi seguro|what is (my|the|this)[^?]{0,24}worth|what'?s my (life insurance|policy) worth|dentro de mis ahorros|parte de mis ahorros|incluido en mis ahorros|part of my savings|in my savings|inside my savings|llevo[^?]{0,16}en la poliza|en la poliza|in the policy|into my (life insurance|policy)|valor en efectivo|cash (value|vale)|valor de rescate|surrender (value|vale))/.test(folded)) {
+  /* LA LEY: no es cuenta ni ahorro, y no guarda saldo.
+   * OLA 736: la puerta de la ley oye también la premisa
+   * dicha con el verbo contar en su forma entera («puedo
+   * contar», «contando el seguro», «if I count the life
+   * insurance») — antes esas formas pasaban la entrada solo
+   * con «cuenta como» y las demás caían fuera de la ley. */
+  if (/(cuenta como|cuenta en|es (un )?ahorro|counts? as|is (it |this )?(a )?saving|cuanto tengo en|cuanto hay en|how much do i have in|how much is in|cuanto vale mi seguro|saldo de mi seguro|what is (my|the|this)[^?]{0,24}worth|what'?s my (life insurance|policy) worth|dentro de mis ahorros|parte de mis ahorros|incluido en mis ahorros|part of my savings|in my savings|inside my savings|llevo[^?]{0,16}en la poliza|en la poliza|in the policy|into my (life insurance|policy)|valor en efectivo|cash (value|vale)|valor de rescate|surrender (value|vale)|contar como|conta como|puedo contar|contando (el |la |mi )?(seguro|insurance)|conta (el |la )?seguro|can i count|counting (the |my )?insurance|count (the |my )?(life )?insurance|if i count)/.test(folded)) {
     return {
       kind: "answer", family: "seguro",
       verdict: L(c.lang, `Tu seguro de vida no es una cuenta ni un ahorro: la póliza no guarda saldo — es protección, no dinero apartado. Lo que tu libro sí trae es la prima${premTxt ? ` de ${premTxt} al mes` : ""}${cobroTxt ? `, cobrada ${cobroTxt}` : ""}${srcName ? ` de tu cuenta ${srcName}` : ""}. Por eso el seguro no suma en tus ahorros (${c.money(stock.total)}) ni en ningún total: lo que sale es la prima, y lo que la póliza vale es su cobertura, que vive en la nota de la pieza, no en una cifra de tu libro.`, `Your life insurance is not an account or savings: the policy holds no balance — it's protection, not money set aside. What your book does carry is the premium${premTxt ? ` of ${premTxt} a month` : ""}${cobroTxt ? `, charged ${cobroTxt}` : ""}${srcName ? ` from your ${srcName} account` : ""}. That's why the insurance doesn't add into your savings (${c.money(stock.total)}) or into any total: what goes out is the premium, and what the policy is worth is its coverage, which lives in the piece's note, not in a figure in your book.`),
@@ -15379,6 +15402,13 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * motor del Plan; la capacidad conserva su pregunta
    * propia (¿puedo?, ¿me alcanza?). */
   if (/(abono|abonar|pay extra|extra a month)/.test(folded) && ((/(cuanto interes|how much interest)/.test(folded)) || (/(extra|mas\b|more\b)/.test(folded) && /(cuando (salgo|termino)|when am i done|when do i finish)/.test(folded)))) return null;
+  /* OLA 736: CONTAR EL SEGURO COMO AHORRO NO ES UNA
+   * CAPACIDAD — «¿lo del seguro lo puedo contar como plata
+   * ahorrada?» se leía como un «¿puedo con ese gasto?» y
+   * pedía un monto. La premisa de contar la póliza como
+   * ahorro es del seguro, que la contesta con su ley: esta
+   * cabeza le cede la frase. */
+  if (/(seguro|insurance)/.test(folded) && /(conta|cuenta como|can i count|counting|counts? as|count (the|my|it)\b)/.test(folded)) return null;
   /* OLA 654 (examen sellado): DOS FORMAS QUE NO SON UN
    * CHEQUEO — la ORDEN DE EDICIÓN («cámbiame la renta a 500
    * en el libro» servía el chequeo de los $500 como si

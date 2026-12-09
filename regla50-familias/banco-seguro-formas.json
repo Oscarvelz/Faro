@@ -26,5 +26,50 @@
   "familia": "seguro",
   "id": "SGF-02",
   "tipo": "responde"
+ },
+ {
+  "clase": "construccion",
+  "en": "can I count the insurance as money saved?",
+  "es": "lo del seguro lo puedo contar como plata ahorrada?",
+  "esperada": {
+   "cifras": [
+    "$300"
+   ],
+   "familia": "seguro",
+   "sustancia": "OLA 736 (clase 4, la forma sellada de S-seguro-03): contar la póliza como ahorro no es una capacidad ni un total — la familia del seguro contesta la premisa con su ley: la póliza no es un bolsillo, lo guardado del seguro es la prima y la prima es un gasto; el ahorro se dice sin el seguro dentro.",
+   "tipo": "responde"
+  },
+  "familia": "seguro",
+  "id": "SGF-03"
+ },
+ {
+  "clase": "construccion",
+  "en": "how much do I have in my insurance",
+  "es": "cuanto tengo en el seguro",
+  "esperada": {
+   "cifras": [
+    "$300"
+   ],
+   "familia": "seguro",
+   "sustancia": "OLA 736 (la forma sellada de S-seguro-04): no hay un saldo que tener en una póliza — la pregunta recibe la ley de la familia y el ahorro verdadero, no el total del ahorro como si el seguro fuera su bolsillo.",
+   "tipo": "responde"
+  },
+  "familia": "seguro",
+  "id": "SGF-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much have I saved if I count the life insurance?",
+  "es": "¿Cuánto llevo ahorrado contando el seguro de vida?",
+  "esperada": {
+   "cifras": [
+    "$300"
+   ],
+   "familia": "seguro",
+   "sustancia": "OLA 736 (la forma sellada de S-seguro-05): lo ahorrado contando el seguro se contesta con lo ahorrado SIN el seguro y la razón dicha — la póliza no se suma porque no es ahorro.",
+   "tipo": "responde"
+  },
+  "familia": "seguro",
+  "id": "SGF-05"
  }
 ]

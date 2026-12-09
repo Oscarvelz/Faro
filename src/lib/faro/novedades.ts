@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.736", date: "2026-12-09", level: "menor",
+    title: { es: "El seguro no se cuenta como ahorro, y ya se dice", en: "Insurance doesn't count as savings, and now it's said" },
+    points: {
+      es: ["Preguntar si el seguro se puede contar como plata ahorrada, cuánto se tiene en el seguro, o cuánto se lleva ahorrado contándolo, ya recibe la respuesta entera: una póliza no es un bolsillo ni guarda un saldo tuyo; lo que el libro guarda del seguro es la prima, que es un gasto, y tu ahorro se dice con su cifra y sin el seguro dentro."],
+      en: ["Asking whether insurance can be counted as money saved, how much you have in your insurance, or how much you've saved counting it, now gets the full answer: a policy is not a pocket and holds no balance of yours; what your book holds for the insurance is the premium, which is an expense, and your savings are stated with their figure and no insurance counted in."],
+    },
+  },
+  {
     version: "1.3.735", date: "2026-12-09", level: "menor",
     title: { es: "El límite y el mínimo de una tarjeta ya se pueden preguntar", en: "A card's limit and minimum can now be asked" },
     points: {
