@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.725", date: "2026-12-08", level: "menor",
+    title: { es: "«¿Cuántas veces me han cobrado…?» ya da el total en inglés", en: "\"How many times have they charged me…?\" now gives the total in English" },
+    points: {
+      es: ["Preguntar cuántas veces te han cobrado algo en inglés («how many times have they charged me for music?») ya no recibe solo los cobros de este mes: recibe el total de veces, con su monto, como en español."],
+      en: ["Asking how many times you have been charged for something in English (\"how many times have they charged me for music?\") no longer returns just this month's charges: it returns the total count, with its amount, just as in Spanish."],
+    },
+  },
+  {
     version: "1.3.724", date: "2026-12-08", level: "menor",
     title: { es: "«¿Cuánto debo en total?» ya se oye entero en inglés", en: "\"How much do I owe altogether?\" is now heard in full in English" },
     points: {

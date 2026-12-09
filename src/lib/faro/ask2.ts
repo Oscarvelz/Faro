@@ -17832,10 +17832,17 @@ function frecuenciaAnswer(c: Ctx, folded: string): BankResult | null {
       // perfecto acumulativo sin período («¿cuántas veces me han
       // cobrado la música?», «how many times have I been charged»)
       // también cuenta el libro entero — la familia servía el mes
+      // OLA 725 (examen sellado, cifras de conteo): la lista del
+      // perfecto inglés era de primera persona y el perfecto del
+      // cobro con sujeto tercero («how many times have they
+      // charged me for music?») caía al mes — su gemela española
+      // («me han cobrado») ES esa forma: quien cobra es tercero
+      // en las dos lenguas. Entran «have they/you charged» y
+      // «has … charged» bajo la misma guarda de período.
       // en curso con su etiqueta («este mes fue 1 vez») ante una
       // pregunta que no nombra mes alguno, y el conteo quedaba
       // corto contra el historial que la persona sí tiene.
-      || (/(me han|han cobrado|he sido|he (pagado|cobrado|comprado|ido|gastado|hecho)|have been|have i been|has been|have i (paid|gone|bought|spent|made|received)|i have (paid|gone|bought|spent)|has [^.]{0,24}(been paid|come in|comes in|landed))/.test(folded)
+      || (/(me han|han cobrado|he sido|he (pagado|cobrado|comprado|ido|gastado|hecho)|have been|have i been|has been|have i (paid|gone|bought|spent|made|received)|i have (paid|gone|bought|spent)|has [^.]{0,24}(been paid|come in|comes in|landed)|have (they|you) charged|has [^.]{0,24}charged)/.test(folded)
         && !/(este mes|esta semana|este ano|en (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)|this month|this week|this year)/.test(folded));
     const p = periodOf(c, folded);
     const pool = allLines(c).filter((l) => (totalForm || inPeriod(c, l, p)) && (isOut(l) || l.kind.startsWith("income")) && roleOf(c.state, l.categoryId) !== "savings" && filter(l));

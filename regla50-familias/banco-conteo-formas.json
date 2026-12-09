@@ -23,5 +23,37 @@
   "familia": "conteo",
   "id": "CTF-02",
   "tipo": "responde"
+ },
+ {
+  "id": "CTF-03",
+  "familia": "conteo",
+  "clase": "construccion",
+  "tipo": "vecina",
+  "es": "¿cuántas veces me han cobrado la música?",
+  "en": "how many times have they charged me for music?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "frecuencia",
+   "cifras": [
+    "2"
+   ],
+   "sustancia": "OLA 725 (S-conteo-11): el perfecto de tercera persona («me han cobrado» / «have they charged») es forma de total, no del mes: la Música se cobró 2 veces en total (12 de septiembre y 12 de octubre, $9.99). Antes la forma inglesa servía el mes (1 vez)."
+  }
+ },
+ {
+  "id": "CTF-04",
+  "familia": "conteo",
+  "clase": "construccion",
+  "tipo": "vecina",
+  "es": "¿cuántas veces me han cobrado el gimnasio?",
+  "en": "how many times have they charged me for the gym?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "frecuencia",
+   "cifras": [
+    "2"
+   ],
+   "sustancia": "Gemela de CTF-03 (ola 725): la misma forma de total con otro concepto; el Gimnasio se cobró 2 veces en total (3 de septiembre y 3 de octubre, $25.00)."
+  }
  }
 ]
