@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.738", date: "2026-12-09", level: "menor",
+    title: { es: "El dinero ya es un tema del que se puede hablar entero", en: "Money is now a topic you can ask about as a whole" },
+    points: {
+      es: ["Preguntar qué debes saber de tu dinero, o qué se te puede decir de él, ya trae su lectura como los demás temas: cuánto entró, cuánto salió y la diferencia del período. Y preguntar qué no se sabe de tu dinero trae la otra mitad honesta: lo anotado, con sus cifras, y el nombre de lo que nunca se anotó y por eso el libro no ve."],
+      en: ["Asking what you should know about your money, or what can be told about it, now brings its reading like the other topics: how much came in, how much went out, and the period's difference. And asking what isn't known about your money brings the honest other half: what was recorded, with its figures, and the name of what never got recorded and so the book can't see."],
+    },
+  },
+  {
     version: "1.3.737", date: "2026-12-09", level: "menor",
     title: { es: "El cierre del mes se puede preguntar con los meses por su nombre", en: "The month's close can be asked with the months named" },
     points: {

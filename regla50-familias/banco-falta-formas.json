@@ -138,5 +138,20 @@
   },
   "familia": "falta",
   "id": "FAF-09"
+ },
+ {
+  "clase": "construccion",
+  "es": "¿Qué no sabes de mi dinero?",
+  "en": "What don't you know about my money?",
+  "esperada": {
+   "cifras": [
+    "$1,500",
+    "$1,209.99"
+   ],
+   "familia": "falta",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FAF-10"
  }
 ]

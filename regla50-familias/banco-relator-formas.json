@@ -167,5 +167,37 @@
   },
   "familia": "relator",
   "id": "RL-12"
+ },
+ {
+  "clase": "construccion",
+  "es": "¿Qué debo saber sobre mi dinero?",
+  "en": "What should I know about my money?",
+  "esperada": {
+   "cifras": [
+    "$1,500",
+    "$710",
+    "$790"
+   ],
+   "familia": "relator",
+   "tipo": "responde"
+  },
+  "familia": "relator",
+  "id": "RL-13"
+ },
+ {
+  "clase": "construccion",
+  "es": "¿Qué me dices de mi dinero?",
+  "en": "What can you tell me about my money?",
+  "esperada": {
+   "cifras": [
+    "$1,500",
+    "$710",
+    "$790"
+   ],
+   "familia": "relator",
+   "tipo": "responde"
+  },
+  "familia": "relator",
+  "id": "RL-14"
  }
 ]

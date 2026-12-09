@@ -15146,6 +15146,7 @@ function lecturaAbierta676(c: Ctx, folded: string, raw: string): BankResult | nu
     [/\b(gastos|salidas|compras|expenses|spending)\b/, "gastos"],
     [/\b(deudas|prestamos|tarjetas|debts|loans|credit cards)\b/, "deudas"],
     [/\b(ahorros|guardado|apartado|savings)\b/, "ahorros"],
+    [/\b(dinero|plata|money)\b/, "dinero"],
   ];
   let tema: string | null = null;
   let temaAt = Infinity;
@@ -15225,6 +15226,18 @@ function lecturaAbierta676(c: Ctx, folded: string, raw: string): BankResult | nu
         verdict: L(c.lang, `De tus deudas sé las que tu libro trae: ${c.money(total)} en total. Lo que no sé tiene nombre: una deuda que no anotes (un préstamo de palabra, una cuenta abierta en una tienda) no vive aquí — si existe, no la veo.`, `Of your debts I know the ones your book holds: ${c.money(total)} in total. What I don't know has a name: a debt you never record (a loan on a word, an open tab at a store) doesn't live here — if it exists, I can't see it.`),
         pieces: [{ label: L(c.lang, "Lo que debes", "What you owe"), minor: total }], note: null, source: ["cobros.debo"], lines: 0 };
     }
+    /* OLA 738 (Integración 1, la cura probada del pod,
+     * acta 728-B eje 15): el tema «dinero» en la lectura
+     * abierta — el brazo de la falta cuenta lo que entró
+     * y lo que salió del período, y nombra lo que el
+     * libro no ve, como sus temas hermanos. */
+    if (tema === "dinero") {
+      const inT = pool.filter((l) => l.kind.startsWith("income")).reduce((a, l) => a + view(c, l), 0);
+      const outT = pool.filter((l) => isOut(l) && roleOf(c.state, l.categoryId) !== "savings").reduce((a, l) => a + view(c, l), 0);
+      return { kind: "answer", family: "falta",
+        verdict: L(c.lang, `De tu dinero sé lo que quedó anotado: en ${p.label} entraron ${c.money(inT)} y salieron ${c.money(outT)}. Lo que no sé tiene nombre: el movimiento que no se anota (un pago en efectivo, una ayuda en mano) no existe para tu libro.`, `Of your money I know what got recorded: in ${p.label}, ${c.money(inT)} came in and ${c.money(outT)} went out. What I don't know has a name: a movement that never gets recorded (a cash payment, help handed to you) doesn't exist for your book.`),
+        pieces: [{ label: L(c.lang, "Entró", "Came in"), minor: inT }, { label: L(c.lang, "Salió", "Went out"), minor: outT }], note: null, source: ["libros.lineas"], lines: 0 };
+    }
     const stock = savingsStock(c.state, c.key);
     return { kind: "answer", family: "falta",
       verdict: L(c.lang, `De tus ahorros sé lo que tu libro guarda: ${c.money(stock.total)}. Lo que no sé tiene nombre: el dinero guardado fuera de este libro (efectivo en casa, otra cuenta que no registres) no vive aquí.`, `Of your savings I know what your book holds: ${c.money(stock.total)}. What I don't know has a name: money kept outside this book (cash at home, another account you don't record) doesn't live here.`),
@@ -15280,6 +15293,21 @@ function lecturaAbierta676(c: Ctx, folded: string, raw: string): BankResult | nu
         : L(c.lang, `De tus gastos: en ${p.label} salieron ${c.money(total)}.${topCat ? ` Tu mayor partida fue ${topName} con ${c.money(topCat[1])}${total > 0 ? ` (el ${Math.round((topCat[1] / total) * 100)}% de lo que salió)` : ""}.` : ""}${biggest ? ` La línea más grande: «${biggest.concept}», ${c.money(view(c, biggest))}.` : ""}`, `Of your expenses: in ${p.label}, ${c.money(total)} went out.${topCat ? ` Your biggest bucket was ${topName} at ${c.money(topCat[1])}${total > 0 ? ` (${Math.round((topCat[1] / total) * 100)}% of what went out)` : ""}.` : ""}${biggest ? ` The single biggest line: "${biggest.concept}", ${c.money(view(c, biggest))}.` : ""}`),
       pieces: [{ label: L(c.lang, "Salió", "Went out"), minor: total }, ...(topCat ? [{ label: topName, minor: topCat[1] }] : [])],
       note: null, source: ["libros.lineas", "estudio.flujo"], lines: outs.length,
+      actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow") };
+  }
+  /* OLA 738: el brazo del saber del tema «dinero» — el
+   * relato del período entero (entró, salió, la
+   * diferencia), con la puerta al flujo del Estudio
+   * como sus temas hermanos. */
+  if (tema === "dinero") {
+    const ins = pool.filter((l) => l.kind.startsWith("income"));
+    const outs = pool.filter((l) => isOut(l) && roleOf(c.state, l.categoryId) !== "savings");
+    const inT = ins.reduce((a, l) => a + view(c, l), 0);
+    const outT = outs.reduce((a, l) => a + view(c, l), 0);
+    return { kind: "answer", family: "relator",
+      verdict: L(c.lang, `De tu dinero: en ${p.label} entraron ${c.money(inT)} y salieron ${c.money(outT)}; la diferencia del período es ${c.money(inT - outT)}.`, `Of your money: in ${p.label}, ${c.money(inT)} came in and ${c.money(outT)} went out; the period's difference is ${c.money(inT - outT)}.`),
+      pieces: [{ label: L(c.lang, "Entró", "Came in"), minor: inT }, { label: L(c.lang, "Salió", "Went out"), minor: outT }],
+      note: null, source: ["libros.lineas", "estudio.flujo"], lines: ins.length + outs.length,
       actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow") };
   }
   const debts = planDebts(c.state, c.today).filter((d) => d.left > 0);
