@@ -50,6 +50,19 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.744",
+    date: "2026-12-09",
+    level: "menor",
+    title: {
+      es: "El Asesor oye la regla dicha en palabras y el colchón en meses",
+      en: "The Advisor hears the rule said in words and the cushion in months",
+    },
+    points: {
+      es: ["«Cómo voy con el cincuenta treinta veinte» ya se mide contra la regla, también con el mes nombrado, y «lo ahorrado me da pa cuántos meses» o «cuánto colchón tengo en meses» contestan la medida de tu respaldo en tiempo."],
+      en: ["\"How am I doing with the fifty thirty twenty\" is now measured against the rule, named month included, and \"how many months does my stash cover\" or \"how much cushion do I have, in months?\" answer your cushion measured in time."],
+    },
+  },
+  {
     version: "1.3.743",
     date: "2026-12-09",
     level: "menor",

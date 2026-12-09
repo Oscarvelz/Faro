@@ -94,5 +94,38 @@
   "familia": "regla",
   "id": "RGF-07",
   "nota": "Control de la forma asentada de RG-05: el «debería» de necesidades abre con la cifra de la guía y la lectura entera detrás; la ola no la movió."
+ },
+ {
+  "clase": "formas",
+  "familia": "regla",
+  "id": "RGF-99",
+  "es": "cómo voy con el cincuenta treinta veinte",
+  "en": "how am I doing with the fifty thirty twenty",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$700",
+    "$200"
+   ],
+   "sustancia": "La firma de la regla dicha en palabras (S-regla-01 del examen sellado): la misma medida que la grafía numérica, necesidades $700, gustos $200 y apartado $200; el veredicto de la casa nombra los tres cubos con su porcentaje y no la cifra del ingreso."
+  }
+ },
+ {
+  "clase": "formas",
+  "familia": "regla",
+  "id": "RGF-98",
+  "es": "como ando con lo del cincuenta treinta veinte en agosto",
+  "en": "how did I do on the fifty thirty twenty in august",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$450",
+    "$280",
+    "$0"
+   ],
+   "sustancia": "La firma en palabras con el mes nombrado (S-regla-05 del examen sellado): la regla se mide en agosto, no en el mes en curso; en este libro agosto lee necesidades $450, gustos $280 y apartado $0."
+  }
  }
 ]

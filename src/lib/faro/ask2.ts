@@ -12515,6 +12515,14 @@ function respaldoAnswer(c: Ctx, folded: string): BankResult | null {
    * a mi hermano?»): servía MI stock como si fuera el suyo —
    * su duración es dato que el libro no guarda (falta). */
   if (/(deberia|deberias|should|ought|conviene|recomiend|recommend)/.test(folded)) return null;
+  /* OLA 744 (pares, encargo 4): LA BRECHA NO ES LA MEDIDA —
+   * «¿cuánto falta para tres meses de colchón?», «what is
+   * the gap?» piden la diferencia contra una meta, y la
+   * puerta ancha de esta ola (el colchón junto a los meses)
+   * las dejaba entrar a servir la duración de lo que hay:
+   * la brecha la despeja la familia de la meta, y esta
+   * medida solo dice cuánto dura el guardado de hoy. */
+  if (/(cuanto (me )?falta|cuanto falta|que falta|faltan\b|me falta|falta (para|por)|what is the gap|the gap\b|how much am i short|am i short)/.test(folded)) return null;
   if (/(la gente|las personas|los demas|en general|people|everyone|anyone else|los ricos|millonario)/.test(folded)) return null;
   if (/(without (eating|food|sleeping|sleep)|sin (comer|dormir|comida))/.test(folded)) return null;
   if (/(si (gasto|gastara|gastase|gastando)|si no gasto|si dejara de gastar|if i (spend|spent|stop spending))/.test(folded)) return null;
@@ -12530,9 +12538,19 @@ function respaldoAnswer(c: Ctx, folded: string): BankResult | null {
    * sueldo fueran el numerador, y el numerador de la familia
    * es el stock, por su definición. La forma de la medida
    * (respaldoTimeShape) sigue abriendo como siempre. */
-  const stockW = /(ahorr|guardad|apartad|colchon|fondo|emergencia|savings|saved|cushion|emergency fund|backup|lo que tengo|what i have|respaldo|runway)/.test(folded);
+  const stockW = /(ahorr|guardad|apartad|colchon|fondo|emergencia|savings|saved|cushion|stash|emergency fund|backup|lo que tengo|what i have|respaldo|runway)/.test(folded);
   const gateStrong = /(meses de (respaldo|colchon|emergencia)|cuantos meses de (respaldo|colchon)|runway|emergency fund lasts|sin trabaj|sin ingresos|me despiden|quedo sin|puedo vivir|vivir sin|no tuviera ingresos|pierdo mi trabajo|without (a job|income|work)|lost my job|lose my job|losing my job|how long (could|can|would) i (go|last|survive)|aguanto sin (trabaj|ingres|que entre|ganar|cobrar|sueldo)|sin (ningun )?ingreso|no income at all|nothing coming in|no income coming)/.test(folded);
-  const gateBare = /(cuantos meses (me dura|aguanta|aguanto|me alcanza)|para cuantos meses me (alcanza|dura)|cuanto tiempo (me dura|aguanta)|cuanto tiempo aguanto|how many months (would|could|of|can|is|do|does)|how many weeks (would|could|of|can|is|do|does))/.test(folded);
+  /* OLA 744 (examen sellado, clase 4): TRES FORMAS DE LA
+   * MEDIDA QUE LA PUERTA NO OÍA — la duración dicha al
+   * revés («lo ahorrado me da pa cuántos meses», con el
+   * «pa» de la calle por «para»), el colchón pedido EN
+   * MESES («¿cuánto colchón tengo en meses?», «how much
+   * cushion do I have, in months?» — sin la unidad pedida,
+   * ahorros contesta la cifra del colchón, que es otra
+   * pregunta) y el «stash» inglés del guardado. Las tres
+   * abren solo con la palabra del guardado al lado, como
+   * manda la doctrina de la puerta desnuda. */
+  const gateBare = /(cuantos meses (me dura|aguanta|aguanto|me alcanza|me da\b)|me da pa(ra)? cuantos meses|para cuantos meses me (alcanza|dura)|cuanto tiempo (me dura|aguanta)|cuanto tiempo aguanto|how many months (would|could|of|can|is|do|does)|how many weeks (would|could|of|can|is|do|does)|(colchon|cushion).{0,30}(en meses|in months|meses|months)|(meses|months).{0,30}(colchon|cushion))/.test(folded);
   if (!gateStrong && !(gateBare && stockW) && !respaldoTimeShape(folded)) return null;
   const stock = savingsStock(c.state, c.key);
   const m = monthlyAvgSpend(c, null);
@@ -18871,6 +18889,13 @@ function reglaAnswer(c: Ctx, folded: string): BankResult | null {
   // rule?" la servía la familia de otra pregunta sin nombrar la
   // regla. El numeral oye cualquier separador (o ninguno, o
   // espacios) y el nombre oye los dos idiomas.
+  // OLA 744 (examen sellado, clase 4): LA FIRMA DICHA EN
+  // PALABRAS — «el cincuenta treinta veinte», «the fifty
+  // thirty twenty» es el mismo nombre de la regla dicho sin
+  // dígitos, y la puerta solo oía la grafía numérica: la
+  // forma dicha caía en la síntesis del mes, que jamás nombra
+  // la regla. La firma en palabras entra en la puerta con la
+  // misma vara que las grafías de las olas 33 y 34.
   // OLA 34 (Familia 8, Q34-8): LA COMA TAMBIÉN ES SEPARADOR —
   // «50,30,20» y «50, 30, 20» (como se escribe una lista de tres
   // números) quedaban fuera de la clase y, sin la palabra «regla»,
@@ -18886,7 +18911,7 @@ function reglaAnswer(c: Ctx, folded: string): BankResult | null {
    * («how much of my pay do my needs take up?») es la pregunta
    * de RG-09 sin la palabra «percentage»: la puerta la oye por
    * su forma entera. */
-  if (!/(regla|rule|50 ?[/\-·.,]? ?30 ?[/\-·.,]? ?20|necesidades|should go to needs|on needs|goes to needs|percentage[^?]{0,24}needs|how much of my (pay|income|salary)[^?]{0,40}needs)/.test(folded)
+  if (!/(regla|rule|50 ?[/\-·.,]? ?30 ?[/\-·.,]? ?20|cincuenta treinta veinte|fifty thirty twenty|necesidades|should go to needs|on needs|goes to needs|percentage[^?]{0,24}needs|how much of my (pay|income|salary)[^?]{0,40}needs)/.test(folded)
     && !(/(lo basico|the basics)/.test(folded) && /(regla|rule|\b50\b|me toca|deberia|supposed|should)/.test(folded))) return null;
   /* REGLA DE 50 DE REGLA (2026-12-03): el mes nombrado se
    * MIDE, no se disfraza — «¿cómo fue mi regla el mes

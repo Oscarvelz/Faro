@@ -39,5 +39,37 @@
    ],
    "sustancia": "La forma sellada de S-respaldo-08 (ola 712), pinada con la definición de la casa: el colchón es el total guardado menos el retiro (AH-04 y AH-05 de ahorros: 570 − 150 = $420 en su libro); en este libro, 560 − 150 = $410. El examinador leyó «colchón» como el total ($560) y su etiqueta choca con el banco de construcción, que manda."
   }
+ },
+ {
+  "clase": "formas",
+  "familia": "respaldo",
+  "id": "RSF-99",
+  "es": "lo ahorrado me da pa cuántos meses",
+  "en": "how many months does my stash cover",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "respaldo",
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "sustancia": "La medida del guardado en tiempo dicha al revés y con el «stash» inglés (S-respaldo-01 del examen sellado): $560 guardados contra $700 al mes no llegan a un mes entero."
+  }
+ },
+ {
+  "clase": "formas",
+  "familia": "respaldo",
+  "id": "RSF-98",
+  "es": "¿cuánto colchón tengo en meses?",
+  "en": "how much cushion do I have, in months?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "respaldo",
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "sustancia": "El colchón pedido en meses (S-respaldo-03 del examen sellado): la unidad pedida manda y la medida es la del respaldo; sin «en meses», la cifra del colchón sigue siendo de ahorros."
+  }
  }
 ]
