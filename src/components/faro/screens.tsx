@@ -3,7 +3,6 @@ import { FoldEndArrow } from "./fold-end";
 import { useTabletOne as useTabletOneAA } from "./book-side";
 import { DueAlertsCard } from "./due-alerts";
 import { BirthdayCards } from "./birthday-card";
-import { DriftCard } from "./drift-card";
 import { BudgetsChip, BudgetRows, BudgetsShowCentralPill, FlexCard } from "./budgets-card";
 import { QuedaDetail } from "./queda-card";
 import { PinnedNotices } from "./panel";
@@ -4817,13 +4816,11 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
             persona está parada; pintarlo también aquí lo duplicaría. */}
       </section>
       )}
-      {/* 1.3.496 (Ola 33): la vigilancia se presenta sola — las
-          candidatas medidas del libro, sin que nadie pregunte.
-          1.3.526 (fallo de Oscar): vive AL FINAL de Central, debajo
-          de la lista y de su primer ingreso, para que no ocupe el
-          espacio de arriba; su ficha se pliega y queda como la
-          persona la deje. */}
-      <DriftCard />
+      {/* OLA 740 (Paquete J, fallo de Oscar 2026-12-09): «En
+          guardia» ya no vive en Central — su casa es la ventana de
+          Avisos, donde sus tarjetas quedan bien y nadie tiene que
+          bajar hasta el fondo de Central. DriftCard queda en su
+          archivo por si se quieren las dos vitrinas. */}
     </div>
   );
 }

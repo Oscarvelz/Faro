@@ -50,6 +50,18 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.740", date: "2026-12-09", level: "grande",
+    title: { es: "«En guardia»: tus avisos, reescritos y en su ventana", en: "\"On guard\": your notices, rewritten and in their window" },
+    points: {
+      es: ["La tarjeta de avisos se llama ahora «En guardia» y vive en la ventana de Avisos, no al fondo de Central: aparece solo cuando hay algo que avisar, se pliega dejando ver el aviso más importante entero, y su tira despliega los demás.",
+        "Los escritos de los avisos ya no traen la jerga del detector: cada uno dice el hecho y sus cifras en llano, en tramos cortos, y cada bandeja lleva la placa de su pieza, su icono en su color, junto al nombre.",
+        "La guardia también vigila la casa: si el oído de notificaciones está apagado, si los avisos están en pausa (con su puerta para reanudarlos en la misma bandeja) o si falta un permiso, lo avisa ahí mismo y desaparece solo cuando se arregla."],
+      en: ["The notices card is now called \"On guard\" and lives in the Notices window, not at the bottom of Desk: it appears only when there is something to flag, folds leaving the most important notice whole, and its strip unfolds the rest.",
+        "The notices' wording no longer carries the detector's jargon: each one states the fact and its figures plainly, in short segments, and every tray carries its piece's plate, its icon in its color, beside the name.",
+        "The guard also watches the house: if the notification ear is off, if notices are paused (with their door to resume them on the same tray) or if a permission is missing, it flags it right there and disappears on its own when fixed."],
+    },
+  },
+  {
     version: "1.3.739", date: "2026-12-09", level: "menor",
     title: { es: "Las deudas se oyen también por el prestamista y por el verbo de devolver", en: "Debts are also heard by the lender's name and by the pay-back verb" },
     points: {

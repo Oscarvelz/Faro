@@ -57,6 +57,8 @@ import { aliasIn, describeLearned, frequentAliases, type LearnedAlias } from "./
 import { answerQuestion, askReaches, askReachesFloor, modeWord, pieceFloor, type AskResult } from "./ask.ts";
 import { functionOfQuestion, FARO_FUNCTION_MAP } from "./askmap.ts";
 import { cardFigures, cardsOf, storedCards } from "./cards.ts";
+import { categoryColor, colorForLine } from "./colors.ts";
+import { namedIconFor, subIconFor } from "./faces.ts";
 import { payoffPlan, monthAhead, peopleOf, lentOf, lentState, simulatePlan, planDebts, netBalance, totalDebt, lineDebtLines, type PlanRun } from "./debts.ts";
 import { loanPays, loansOf, loanState } from "./loans.ts";
 import { duesWindow, nextDueDayOn } from "./dues.ts";
@@ -13664,6 +13666,11 @@ export type AskAlert = {
   id: string;
   kind: "deriva" | "salto" | "ausencia" | "duplicado" | "primero" | "descubierto";
   concept: string;
+  /* OLA 740 (Paquete J): la cara de la pieza, como en las
+   * candidatas de relato.ts — la bandeja la presenta con su
+   * placa. Sin cara, la tarjeta usa la placa tenue de la casa. */
+  icon?: string;
+  color?: string;
   detail: string;
   /* 1.3.543 (Oscar, con foto): el descubierto trae además sus cifras
    * como renglones con nombre — la tarjeta de Central los presenta
@@ -13692,7 +13699,7 @@ export function driftCandidates(state: LedgerState, key: string, lang: Lang, nam
   const out: AskAlert[] = [];
   const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
   const sd = (xs: number[]) => { const m = mean(xs); return Math.sqrt(mean(xs.map((x) => (x - m) * (x - m)))); };
-  const detect = (concept: string, series: number[], down: boolean): void => {
+  const detect = (concept: string, series: number[], down: boolean, face?: { icon: string; color: string }): void => {
     const n = series.length;
     if (n < 5) return;
     const base = series.slice(0, n - 2);
@@ -13713,8 +13720,8 @@ export function driftCandidates(state: LedgerState, key: string, lang: Lang, nam
     if (isSalto) {
       const impact = last - mu;
       out.push({
-        id: `salto|${foldQ(concept)}|${key}`, kind: "salto", concept,
-        detail: L(lang, `«${concept}» saltó este mes: ${money(last)} contra su base de ${money(Math.round(mu))} al mes — pasa la cerca de lo típico y el mes pasado no pasaba.`, `"${concept}" jumped this month: ${money(last)} against its base of ${money(Math.round(mu))} a month — it clears the fence of the typical and last month it didn't.`),
+        id: `salto|${foldQ(concept)}|${key}`, kind: "salto", concept, icon: face?.icon, color: face?.color,
+        detail: L(lang, `«${concept}» saltó este mes: ${money(last)} en el mes.\nLo normal era ${money(Math.round(mu))} al mes.`, `"${concept}" jumped this month: ${money(last)} in the month.\nThe usual was ${money(Math.round(mu))} a month.`),
         amountMinor: impact, evidence: n, score: Math.abs(impact) * n,
       });
       return;
@@ -13722,10 +13729,15 @@ export function driftCandidates(state: LedgerState, key: string, lang: Lang, nam
     if (cusum > 4 * sigma && sgn * (recent - mu) > mu * 0.15) {
       const impact = Math.round(recent - mu);
       out.push({
-        id: `deriva|${foldQ(concept)}|${key}`, kind: "deriva", concept,
+        id: `deriva|${foldQ(concept)}|${key}`, kind: "deriva", concept, icon: face?.icon, color: face?.color,
+        /* OLA 740 (Paquete J, fallo de Oscar): fuera la jerga del
+         * detector (CUSUM, la vara) de la cara del aviso — la vara
+         * dicha vive en la nota del Asesor, no en el escrito de la
+         * tarjeta. El aviso dice el hecho y sus dos cifras, en
+         * llano. */
         detail: down
-          ? L(lang, `Tu ingreso viene bajando de a poco: los últimos dos meses promedian ${money(Math.round(recent))} contra tu base de ${money(Math.round(mu))} al mes (−${pct}%). La suma paciente de las bajas (CUSUM) ya pasó la vara: no es un solo mes malo.`, `Your income has been drifting down: the last two months average ${money(Math.round(recent))} against your base of ${money(Math.round(mu))} a month (−${pct}%). The patient sum of the drops (CUSUM) has cleared the bar: it isn't a single bad month.`)
-          : L(lang, `«${concept}» viene subiendo de a poco: los últimos dos meses promedian ${money(Math.round(recent))} contra su base de ${money(Math.round(mu))} al mes (+${pct}%). La suma paciente de los excesos (CUSUM) ya pasó la vara: no es un solo mes caro.`, `"${concept}" has been drifting up: the last two months average ${money(Math.round(recent))} against its base of ${money(Math.round(mu))} a month (+${pct}%). The patient sum of the excesses (CUSUM) has cleared the bar: it isn't a single expensive month.`),
+          ? L(lang, `Tu ingreso viene bajando de a poco.\nLos últimos dos meses promedian ${money(Math.round(recent))} al mes, contra tu base de ${money(Math.round(mu))} (−${pct}%).`, `Your income has been drifting down.\nThe last two months average ${money(Math.round(recent))} a month, against your base of ${money(Math.round(mu))} (−${pct}%).`)
+          : L(lang, `«${concept}» viene subiendo de a poco.\nLos últimos dos meses promedian ${money(Math.round(recent))} al mes, contra tu base de ${money(Math.round(mu))} (+${pct}%).`, `"${concept}" has been drifting up.\nThe last two months average ${money(Math.round(recent))} a month, against your base of ${money(Math.round(mu))} (+${pct}%).`),
         amountMinor: impact, evidence: n, score: Math.abs(impact) * n,
       });
     }
@@ -13736,7 +13748,8 @@ export function driftCandidates(state: LedgerState, key: string, lang: Lang, nam
   for (const catId of catIds) {
     const series = keys.map((k) => (state.months[k]?.lines ?? []).filter((l) => l.active && isOut(l) && l.categoryId === catId).reduce((a, l) => a + viewLine(l), 0));
     if (series.filter((x) => x > 0).length < 4) continue;
-    detect(names.cat(catId), series, false);
+    const cat = state.structure.categories.find((c) => c.id === catId);
+    detect(names.cat(catId), series, false, cat ? { icon: namedIconFor(cat), color: categoryColor(catId, cat.color) } : undefined);
   }
   // El ingreso total, a la baja.
   const incomeSeries = keys.map((k) => (state.months[k]?.lines ?? []).filter((l) => l.active && l.kind.startsWith("income")).reduce((a, l) => a + viewLine(l), 0));
@@ -13759,9 +13772,11 @@ export function driftCandidates(state: LedgerState, key: string, lang: Lang, nam
     const amounts = dated.map((x) => viewLine(x.l)).sort((a, b) => a - b);
     const median = amounts[Math.floor(amounts.length / 2)];
     const name = dated[dated.length - 1].l.concept || names.cat(dated[dated.length - 1].l.categoryId);
+    const lastLine = dated[dated.length - 1].l;
     out.push({
       id: `ausencia|${foldQ(name)}|${key}`, kind: "ausencia", concept: name,
-      detail: L(lang, `La cuota de «${name}» no llegó: solía caer cada ~${gap} días y la última fue el ${fechaDe(dated[dated.length - 1].on)} — lleva ${since} días contra su propio ritmo. Su monto típico es ${money(median)}.`, `The "${name}" payment didn't arrive: it used to land every ~${gap} days and the last one was ${fechaDe(dated[dated.length - 1].on)} — it's ${since} days against its own rhythm. Its typical amount is ${money(median)}.`),
+      icon: subIconFor(state.structure, lastLine.categoryId, lastLine.subId), color: colorForLine(state.structure, lastLine.categoryId, lastLine.subId),
+      detail: L(lang, `«${name}» no llegó: la última vez fue el ${fechaDe(dated[dated.length - 1].on)} (${money(median)}).\nSolía caer cada ${gap} días y ya pasaron ${since} días.`, `"${name}" didn't come in: the last time was ${fechaDe(dated[dated.length - 1].on)} (${money(median)}).\nIt used to land every ${gap} days, and ${since} days have gone by.`),
       amountMinor: median, evidence: dated.length, score: median * dated.length,
     });
   }
@@ -13800,7 +13815,8 @@ export function driftCandidates(state: LedgerState, key: string, lang: Lang, nam
         const amt = Math.abs(viewLine(l));
         out.push({
           id: `primero|${foldQ(name)}|${key}`, kind: "primero", concept: name,
-          detail: L(lang, `Primer cobro de «${name}»: ${money(amt)} el ${fechaDe(dated[0].on)}. Es la primera vez que esta serie aparece en tu libro: un compromiso nuevo que desde hoy corre en tu mes.`, `First charge from "${name}": ${money(amt)} on ${fechaDe(dated[0].on)}. It's the first time this series appears in your book: a new commitment that runs in your month from today.`),
+          icon: subIconFor(state.structure, l.categoryId, l.subId), color: colorForLine(state.structure, l.categoryId, l.subId),
+          detail: L(lang, `Primer cobro de «${name}»: ${money(amt)} el ${fechaDe(dated[0].on)}.\nEs un compromiso nuevo en tu libro.`, `First charge from "${name}": ${money(amt)} on ${fechaDe(dated[0].on)}.\nIt's a new commitment in your book.`),
           amountMinor: amt, evidence: 1, score: amt * 2,
         });
       }
@@ -13821,7 +13837,8 @@ export function driftCandidates(state: LedgerState, key: string, lang: Lang, nam
           if (dated.length > 2 && medGap < 20) continue;
           out.push({
             id: `duplicado|${foldQ(name)}|${key}`, kind: "duplicado", concept: name,
-            detail: L(lang, `«${name}» cobró ${money(Math.abs(a))} dos veces este mes: el ${fechaDe(thisMonth[i].on)} y el ${fechaDe(thisMonth[j].on)}${dated.length > 2 ? `, cuando su ritmo es de ~${medGap} días entre cobros` : ", y la serie nació este mes"}. Repetido no es automáticamente un error: puede ser un cobro partido o un ajuste, pero es la forma exacta de un doble cobro, y por eso se avisa.`, `"${name}" charged ${money(Math.abs(a))} twice this month: on ${fechaDe(thisMonth[i].on)} and ${fechaDe(thisMonth[j].on)}${dated.length > 2 ? `, when its rhythm is ~${medGap} days between charges` : ", and the series was born this month"}. Repeated isn't automatically an error: it can be a split charge or an adjustment, but it's the exact shape of a double charge, and that's why it's flagged.`),
+            icon: subIconFor(state.structure, thisMonth[i].l.categoryId, thisMonth[i].l.subId), color: colorForLine(state.structure, thisMonth[i].l.categoryId, thisMonth[i].l.subId),
+            detail: L(lang, `«${name}» cobró ${money(Math.abs(a))} dos veces este mes: el ${fechaDe(thisMonth[i].on)} y el ${fechaDe(thisMonth[j].on)}${dated.length > 2 ? `, y su ritmo normal es un cobro cada ~${medGap} días` : ", y la serie nació este mes"}.\nY no es automáticamente un error: puede ser un cobro partido, pero tiene la forma de un doble cobro.`, `"${name}" charged ${money(Math.abs(a))} twice this month: on ${fechaDe(thisMonth[i].on)} and ${fechaDe(thisMonth[j].on)}${dated.length > 2 ? `, and its normal rhythm is one charge every ~${medGap} days` : ", and the series was born this month"}.\nAnd it isn't automatically an error: it can be a split charge, but it has the shape of a double charge.`),
             amountMinor: Math.abs(a), evidence: dated.length, score: Math.abs(a) * dated.length,
           });
           done = true;
@@ -13837,7 +13854,9 @@ export function driftCandidates(state: LedgerState, key: string, lang: Lang, nam
       const gapAmt = dueSum - reading.left;
       out.push({
         id: `descubierto|${key}`, kind: "descubierto", concept: biggest.name,
-        detail: L(lang, `Entre lo vencido y lo que vence en los próximos 14 días hay ${money(dueSum)} por cubrir (lo mayor: «${biggest.name}», ${money(biggest.amt as number)}, el ${fechaDe(biggest.on)}) y lo que hoy te queda del mes es ${money(reading.left)}: faltan ${money(gapAmt)} si nada más entra. Las cuotas de este mes ya están contadas en tu queda: esto es solo lo que hay que cubrir y todavía no está cubierto.`, `Between what's overdue and what comes due in the next 14 days there is ${money(dueSum)} to cover (the largest: "${biggest.name}", ${money(biggest.amt as number)}, on ${fechaDe(biggest.on)}) and what's left of your month today is ${money(reading.left)}: ${money(gapAmt)} short if nothing else comes in. This month's installments are already counted in what's left: this is only what needs covering and isn't covered yet.`),
+        icon: biggest.line ? subIconFor(state.structure, biggest.line.categoryId, biggest.line.subId) : undefined,
+        color: biggest.line ? colorForLine(state.structure, biggest.line.categoryId, biggest.line.subId) : undefined,
+        detail: L(lang, `En los próximos 14 días hay ${money(dueSum)} por cubrir y hoy te quedan ${money(reading.left)} del mes: faltan ${money(gapAmt)} si nada más entra.\nLo mayor es «${biggest.name}», ${money(biggest.amt as number)}, el ${fechaDe(biggest.on)}.`, `In the next 14 days there is ${money(dueSum)} to cover and today you have ${money(reading.left)} left of the month: ${money(gapAmt)} short if nothing else comes in.\nThe largest is "${biggest.name}", ${money(biggest.amt as number)}, on ${fechaDe(biggest.on)}.`),
         facts: [
           [L(lang, "Por cubrir en 14 días", "To cover in 14 days"), money(dueSum)],
           [L(lang, "Lo mayor", "The largest"), L(lang, `«${biggest.name}», ${money(biggest.amt as number)}, el ${fechaDe(biggest.on)}`, `"${biggest.name}", ${money(biggest.amt as number)}, on ${fechaDe(biggest.on)}`)],
@@ -14132,7 +14151,7 @@ function derivaAnswer(c: Ctx, folded: string): BankResult | null {
   }
   return {
     kind: "answer", family: "deriva",
-    verdict: L(c.lang, `Hay ${alerts.length === 1 ? "una cosa" : `${alerts.length} cosas`} que avisar de tu libro, en orden de peso: ${alerts.map((a) => a.detail).join(" ")}`, `There ${alerts.length === 1 ? "is one thing" : `are ${alerts.length} things`} to flag in your book, in order of weight: ${alerts.map((a) => a.detail).join(" ")}`),
+    verdict: L(c.lang, `Hay ${alerts.length === 1 ? "una cosa" : `${alerts.length} cosas`} que avisar de tu libro, en orden de peso: ${alerts.map((a) => a.detail.replace(/\n/g, " ")).join(" ")}`, `There ${alerts.length === 1 ? "is one thing" : `are ${alerts.length} things`} to flag in your book, in order of weight: ${alerts.map((a) => a.detail.replace(/\n/g, " ")).join(" ")}`),
     pieces: alerts.map((a) => ({ label: a.concept, minor: a.amountMinor })),
     note: L(c.lang, "Son candidatas medidas de tu libro, no predicciones. La vara, dicha: la deriva se nombra cuando la suma paciente de los excesos (CUSUM, k = ½σ) pasa 4σ con el nivel reciente 15% sobre la base; el salto, cuando un mes pasa la cerca de Tukey y el anterior no pasaba; la ausencia, cuando una serie regular lleva más de paso y medio sin volver; el duplicado, cuando una serie cobra el mismo monto dos veces en el mes a 10 días o menos contra su ritmo de 20 días o más; el primero, cuando un compromiso cobra por primera vez en el libro; el descubierto, cuando lo que vence en 14 días supera lo que hoy queda del mes. El presupuesto: hasta tres avisos, por monto × evidencia.", "These are measured candidates from your book, not predictions. The bar, stated: drift is named when the patient sum of excesses (CUSUM, k = ½σ) passes 4σ with the recent level 15% above base; a jump, when one month clears the Tukey fence and the previous one didn't; an absence, when a regular series is more than a step and a half overdue; a duplicate, when a series charges the same amount twice in the month within 10 days against its rhythm of 20 days or more; a first, when a commitment charges for the first time in the book; an uncovered due, when what comes due in 14 days exceeds what's left of the month today. The budget: at most three flags, by amount × evidence."),
     source: src, lines: 0,

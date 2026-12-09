@@ -1,13 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Bell, BellOff, CalendarClock, Inbox, ListPlus, PenLine, Pin, PinOff, ScrollText, Trash2, Undo2, X } from "lucide-react";
+import { Bell, BellOff, BellRing, CalendarClock, ChevronDown, ChevronUp, Ear, Inbox, ListPlus, PenLine, Pin, PinOff, ScrollText, ShieldCheck, Trash2, Undo2, X } from "lucide-react";
 import { Mark } from "./icons";
 import { useFaro } from "./provider";
+import { GuardRows, guardCandidates } from "./drift-card";
+import { Hint } from "./hint";
 import { addCustomAviso, avisosPausedUntil, buildAvisos, customAvisos, customDueAt, pinAviso, pinnedIds, removeCustomAviso, restoreAviso, setAvisosPause, trashAviso, trashedIds, unpinAviso, type Aviso, type CustomMoment } from "@/lib/faro/avisos";
 import { addDrafts } from "@/lib/faro/drafts";
 import { duesWindow } from "@/lib/faro/dues";
 import { todayIso } from "@/lib/faro/loans";
 import { formatMoney, uid } from "@/lib/faro/money";
 import type { Draft, Lang, LedgerState } from "@/lib/faro/types";
+import { inAndroidApp, native } from "@/spa/native";
+
 import "./panel.css";
 
 const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
@@ -63,32 +67,57 @@ function humanTitle(title: string, lang: string, withYear: boolean): string {
 function PanelHero({ ledger, lang, onDrafts }: { ledger: LedgerState; lang: Lang; onDrafts: () => void }) {
   const dues = duesWindow(ledger, 7);
   const drafts = (ledger.drafts ?? []).filter((d) => d.kind === "line");
+  /* 2026-12-09 (fallo de Oscar): Lo próximo se pliega. Plegada
+   * ahorra el espacio de abajo y sigue diciendo lo valioso en una
+   * sola línea — qué es, cuánto es y cuándo — sin puntos
+   * suspensivos: el nombre va entero y la línea se compone de
+   * piezas cortas. Nace plegada y queda como la persona la deje. */
+  const [open, setOpen] = useState(() => {
+    try { return localStorage.getItem("faro-hero-open") === "1"; } catch { return false; }
+  });
   if (!dues.length && !drafts.length) return null;
   const next = dues[0];
   const disp = ledger.settings.display;
   const weekTotal = dues.reduce((s, d) => s + (d.amt ?? 0), 0);
   const when = (iso: string) => whenWord(iso, lang);
+  const overdue = next ? when(next.on) === L(lang, "ya venció", "overdue") : false;
+  const whenLine = next ? (overdue ? L(lang, "Ya venció", "Overdue") : `${L(lang, "Vence", "Due")} ${when(next.on)}`) : "";
+  const whenShort = next ? (overdue ? L(lang, "ya venció", "overdue") : `${L(lang, "vence", "due")} ${when(next.on)}`) : "";
+  const toggle = () => {
+    setOpen((v) => {
+      try { localStorage.setItem("faro-hero-open", v ? "0" : "1"); } catch { /* ignore */ }
+      return !v;
+    });
+  };
   return (
-    <section className="panel-hero">
+    <section className={`panel-hero${next && !open ? " is-folded" : ""}`}>
       {next ? (
-        <>
-          <span className="panel-hero-top">
+        open ? (
+          <>
+            <button type="button" className="panel-hero-top panel-hero-topbtn" data-anchor="hero-fold" onClick={toggle} aria-label={L(lang, "Plegar lo próximo", "Fold next up")}>
+              <span className="panel-hero-seal"><Mark bold /></span>
+              <span className="panel-hero-lab">{L(lang, "Lo próximo", "Next up")}</span>
+              <ChevronUp aria-hidden className="panel-hero-chev" />
+            </button>
+            <div className="panel-hero-row">
+              <strong className="panel-hero-name">{next.name}</strong>
+              {next.amt !== null ? <strong className="panel-hero-amt num">{formatMoney(next.amt, disp, lang)}</strong> : null}
+            </div>
+            <p className="panel-hero-when">{whenLine}</p>
+            {dues.length > 1 ? (
+              <p className="panel-hero-when">{L(lang, `Esta semana salen ${dues.length} pagos`, `${dues.length} payments this week`)}: <span className="num">{formatMoney(weekTotal, disp, lang)}</span></p>
+            ) : null}
+          </>
+        ) : (
+          <button type="button" className="panel-hero-fold" data-anchor="hero-fold" onClick={toggle} aria-label={L(lang, "Desplegar lo próximo", "Unfold next up")}>
             <span className="panel-hero-seal"><Mark bold /></span>
-            <span className="panel-hero-lab">{L(lang, "Lo próximo", "Next up")}</span>
-          </span>
-          <div className="panel-hero-row">
-            <strong className="panel-hero-name">{next.name}</strong>
-            {next.amt !== null ? <strong className="panel-hero-amt num">{formatMoney(next.amt, disp, lang)}</strong> : null}
-          </div>
-          {/* INTEGRACIÓN DE CANON (2026-12-06): con el vencimiento
-              ya pasado, la palabra de whenWord es «ya venció» y la
-              línea no puede decir «Vence ya venció» — el vencido se
-              nombra solo, sin el «Vence» delante. */}
-          <p className="panel-hero-when">{next.on < todayIso() ? L(lang, "Ya venció", "Overdue") : `${L(lang, "Vence", "Due")} ${when(next.on)}`}</p>
-          {dues.length > 1 ? (
-            <p className="panel-hero-when">{L(lang, `Esta semana salen ${dues.length} pagos`, `${dues.length} payments this week`)}: <span className="num">{formatMoney(weekTotal, disp, lang)}</span></p>
-          ) : null}
-        </>
+            <span className="panel-hero-fold-name">{next.name}</span>
+            {next.amt !== null ? <span className="panel-hero-fold-amt num">{formatMoney(next.amt, disp, lang)}</span> : null}
+            <span className="panel-hero-dot" aria-hidden>·</span>
+            <span className="panel-hero-fold-when">{whenShort}</span>
+            <ChevronDown aria-hidden className="panel-hero-chev" />
+          </button>
+        )
       ) : null}
       {drafts.length ? (
         <button type="button" className="panel-hero-door" onClick={onDrafts}>
@@ -99,8 +128,80 @@ function PanelHero({ ledger, lang, onDrafts }: { ledger: LedgerState; lang: Lang
   );
 }
 
+/* LA GUARDIA TAMBIÉN VIGILA LA CASA (fallo de Oscar, 2026-12-09):
+ * lo que no funciona como debería, o lo que una regla del propio
+ * usuario dejó en silencio, se reporta en En guardia — como
+ * episodio, nunca como aviso permanente ni pasivo: aparece
+ * mientras la condición vive, trae su puerta en la misma bandeja
+ * cuando la puerta existe (la pausa se quita ahí mismo, o el
+ * usuario quedaría perdido después de pausar), su equis lo calla
+ * por este mes y desaparece solo cuando la condición se arregla. */
+type HouseFinding = {
+  id: "oido" | "pausa" | "permiso";
+  title: string;
+  text: string;
+  door?: { label: string; run: () => void };
+};
+
+function houseMuted(): Record<string, string> {
+  try { return JSON.parse(localStorage.getItem("faro-house-muted") || "{}") as Record<string, string>; } catch { return {}; }
+}
+
+function houseFindings(lang: Lang, refresh: () => void): HouseFinding[] {
+  const out: HouseFinding[] = [];
+  const month = todayIso().slice(0, 7);
+  const muted = houseMuted();
+  const live = (id: string) => muted[id] !== month;
+  /* El oído (solo la carcasa de Android): si no oye, los
+   * borradores de las notificaciones no caen en la bandeja y el
+   * silencio parece normal. Sin puerta en el puente: la bandeja
+   * dice dónde se enciende. */
+  const bridge = native();
+  if (inAndroidApp() && bridge?.noticesState && live("oido")) {
+    let granted = true;
+    try { granted = bridge.noticesState() === "granted"; } catch { granted = true; }
+    if (!granted) {
+      out.push({
+        id: "oido",
+        title: L(lang, "El oído de notificaciones", "The notification ear"),
+        text: L(lang,
+          "Está apagado: los borradores de tus notificaciones no caen en la bandeja.\nSe enciende en los ajustes del teléfono, en el acceso a notificaciones de Faro.",
+          "It is off: drafts from your notifications do not land in the tray.\nIt is turned on in the phone settings, in Faro's notification access."),
+      });
+    }
+  }
+  /* La pausa: la regla del usuario que deja la ventana en
+   * silencio. Su puerta vive en la misma bandeja: «Reanudar los
+   * avisos» ahí mismo, o no habría cómo volver. */
+  const paused = avisosPausedUntil();
+  if (paused && paused >= todayIso() && live("pausa")) {
+    const fecha = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short", year: "numeric" }).format(new Date(`${paused}T12:00:00`));
+    out.push({
+      id: "pausa",
+      title: L(lang, "Avisos en pausa", "Notices paused"),
+      text: L(lang,
+        `Tus avisos están en pausa hasta el ${fecha}.\nMientras dure la pausa, esta ventana no anuncia nada nuevo.`,
+        `Your notices are paused until ${fecha}.\nWhile the pause lasts, this window announces nothing new.`),
+      door: { label: L(lang, "Reanudar los avisos", "Resume notices"), run: () => { setAvisosPause(null); refresh(); } },
+    });
+  }
+  /* El permiso (la web): sin él, los avisos propios con hora no
+   * suenan. Solo se reporta si la persona usa avisos con hora. */
+  if (!inAndroidApp() && typeof Notification !== "undefined" && Notification.permission === "default" && customAvisos().length > 0 && live("permiso")) {
+    out.push({
+      id: "permiso",
+      title: L(lang, "Avisos sin permiso", "Notices without permission"),
+      text: L(lang,
+        "El navegador no tiene permiso para avisarte: tus avisos con hora no van a sonar.\nEl permiso se pide una vez y queda dado.",
+        "The browser has no permission to notify you: your timed notices will not sound.\nPermission is asked once and stays granted."),
+      door: { label: L(lang, "Dar el permiso", "Grant permission"), run: () => { try { void Notification.requestPermission().then(() => refresh()); } catch { /* el navegador decide */ } } },
+    });
+  }
+  return out;
+}
+
 export function FaroPanel() {
-  const { session, lang, commit, setUi } = useFaro();
+  const { session, lang, names, commit, setUi } = useFaro();
   // La hoja vive en dos tiempos (petición de Oscar, 2026-12-06):
   // `render` la mantiene montada mientras dura la salida y `closing`
   // le pone la clase que la anima hacia fuera; abrir y cerrar son
@@ -142,11 +243,56 @@ export function FaroPanel() {
   };
   const refresh = () => setTick((n) => n + 1);
   const avisos = useMemo(() => (session ? buildAvisos(session.ledger, lang) : []), [session, lang, render, tick]);
+  /* 2026-12-09 (fallo de Oscar): En guardia vive en esta ventana.
+   * Sus tarjetas son de esta casa: aparecen cuando hay información
+   * y la campana las cuenta, para que nadie tenga que ir hasta el
+   * fondo de Central a buscarlas. */
+  const guard = useMemo(() => (session ? guardCandidates(session.ledger, lang, names) : { drift: [], vigilAll: [] }), [session, lang, names, render, tick]);
+  const guardCount = guard.drift.length + guard.vigilAll.length;
+  /* 2026-12-09 (fallo de Oscar): la guardia tiene su propia tarjeta
+   * desplegable — para no terminar con una chorrera de información,
+   * plegada deja ver por encima lo más valioso (el primer aviso del
+   * orden, entero y sin cortar) y su tira anuncia los demás. Nace
+   * plegada y queda como la persona la deje. */
+  const [guardOpen, setGuardOpen] = useState(() => {
+    try { return localStorage.getItem("faro-guard-open") === "1"; } catch { return false; }
+  });
+  const toggleGuard = () => {
+    setGuardOpen((v) => {
+      try { localStorage.setItem("faro-guard-open", v ? "0" : "1"); } catch { /* ignore */ }
+      return !v;
+    });
+  };
+  /* Los hallazgos de la casa van primero en la guardia: si la
+   * casa falla, las lecturas del dinero pueden mentir por
+   * silencio. Su cuenta entra en el total de la tarjeta y en el
+   * número de la campana. */
+  const house = houseFindings(lang, refresh);
+  const guardTotal = house.length + guardCount;
+  const muteHouse = (id: string) => {
+    try {
+      const raw = houseMuted();
+      raw[id] = todayIso().slice(0, 7);
+      localStorage.setItem("faro-house-muted", JSON.stringify(raw));
+    } catch { /* ignore */ }
+    refresh();
+  };
+  const houseRow = (f: HouseFinding) => (
+    <div key={f.id} className="drift-row" data-anchor="house-row">
+      <span className="drift-top"><span className="drift-bullet" aria-hidden>•</span><span className="house-plate">{f.id === "oido" ? <Ear aria-hidden /> : f.id === "pausa" ? <BellOff aria-hidden /> : <BellRing aria-hidden />}</span><span className="drift-concept">{f.title}</span><button type="button" className="drift-x" data-anchor="house-dismiss" aria-label={L(lang, "No avisar de esto este mes", "Do not flag this again this month")} onClick={() => muteHouse(f.id)}>
+        <X aria-hidden />
+      </button></span>
+      <span className="drift-detail">{f.text.split("\n").filter(Boolean).map((s, i) => (
+        <span key={i} className="drift-seg"><span className="drift-dot" aria-hidden>•</span><span>{s}</span></span>
+      ))}</span>
+      {f.door ? <button type="button" className="drift-act" data-anchor="house-door" onClick={f.door.run}>{f.door.label}</button> : null}
+    </div>
+  );
   const trashed = trashedIds();
   const visible = avisos.filter((a) => !trashed.includes(a.id));
+  const totalCount = visible.length + guardTotal;
   const pins = pinnedIds();
   const inTrash = avisos.filter((a) => trashed.includes(a.id));
-
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closePanelRef.current(); };
     window.addEventListener("keydown", onKey);
@@ -170,189 +316,6 @@ export function FaroPanel() {
     };
     window.addEventListener("faro-back", onBack);
     return () => window.removeEventListener("faro-back", onBack);
-  }, []);
-
-  /* EL ASIENTO DE LA PERILLA, ANCLADO (integración de Canon de la
-   * entrega de la Ventana, 2026-12-06): la perilla se sienta
-   * centrada sobre la línea divisoria del chrome superior — la
-   * línea pasa por el centro de la burbuja. En el banco la línea
-   * medía 109px y el CSS trae ese 91px de nacimiento, pero en el
-   * aparato la altura del encabezado varía con el área segura:
-   * el asiento se MIDE del divisor vivo (el borde inferior de
-   * .top-chrome menos la mitad del punto, 18px).
-   * OLA 667 (orden de Oscar, 2026-12-06, con capturas: la perilla
-   * «no sabe cómo comportarse y termina moviéndose erráticamente»):
-   * la medición corría una vez por segundo mientras el chrome se
-   * desliza cuadro a cuadro con su propio lazo — la perilla quedaba
-   * atrás y luego brincaba a la nueva posición, y cuando el chrome
-   * se escondía entero la guardia bottom > 0 la dejaba varada a
-   * mitad de pantalla. La cura: el asiento sigue al divisor vivo
-   * paso a paso y se escribe solo cuando el número entero cambia;
-   * la perilla sube con la divisora al bajar y baja con ella al
-   * subir, sin saltos, y se va con ella cuando el chrome se
-   * esconde. Sin chrome a la vista, manda el número del CSS.
-   * La primera versión de esta cura medía en un lazo de cuadros
-   * propio y el banco la cazó un cuadro atrás del deslizamiento
-   * (46px en el pico): el asiento se engancha ahora al estilo mismo
-   * del chrome con un observador — el chrome se mueve escribiendo
-   * su transform, y la perilla se remide en el mismo instante, antes
-   * de que el cuadro se pinte. El reloj de un segundo queda solo
-   * como red: reengancha el observador si el chrome se remonta y
-   * cubre lo que no pasa por su estilo. */
-  const handleRef = useRef<HTMLButtonElement | null>(null);
-  useEffect(() => {
-    let last = Number.NaN;
-    let observed: Element | null = null;
-    let mo: MutationObserver | null = null;
-    const place = () => {
-      const el = handleRef.current;
-      const chrome = document.querySelector(".top-chrome");
-      if (!el || !chrome) return;
-      const top = Math.round(chrome.getBoundingClientRect().bottom - 18);
-      if (top !== last) { last = top; el.style.top = `${top}px`; }
-    };
-    const watch = () => {
-      const chrome = document.querySelector(".top-chrome");
-      if (chrome !== observed) {
-        mo?.disconnect();
-        mo = null;
-        observed = chrome;
-        if (chrome && typeof MutationObserver !== "undefined") {
-          mo = new MutationObserver(place);
-          mo.observe(chrome, { attributes: true, attributeFilter: ["style"] });
-        }
-      }
-      place();
-    };
-    watch();
-    const t = setInterval(watch, 1000);
-    window.addEventListener("resize", watch);
-    return () => { clearInterval(t); window.removeEventListener("resize", watch); mo?.disconnect(); };
-  }, []);
-
-  /* LAS PUERTAS DEL GESTO (ola 667, propuesta de Oscar, 2026-12-06):
-   * la perilla deja de ser la única puerta de la ventana. Un
-   * deslizamiento que nace en el borde izquierdo de la pantalla y
-   * corre a la derecha abre la ventana desde cualquier página — el
-   * panel vive montado en la carcasa, no subordinado a Central — y
-   * un jalón a la izquierda sobre la hoja la cierra siguiendo el
-   * dedo. La ✕ y el atrás de la 662 se quedan.
-   *
-   * ENMIENDA DE LA FRANJA (ola 669, orden de Oscar, 2026-12-06):
-   * la franja de nacimiento de 24px era inalcanzable en su
-   * teléfono — esa franja es del sistema (el gesto de atrás de
-   * Samsung) y de las asas de One Hand Operation+, que tuvo que
-   * apagar; el desliz abría una vez y no se podía repetir. La
-   * franja se ensancha a los primeros 84px: ahí dentro ni el
-   * sistema ni las asas reclaman nada y el gesto es entero de la
-   * app. A cambio el viaje sube a 64px con dominio horizontal
-   * más estricto, y un dedo que nace sobre una fila con
-   * desplazamiento lateral propio (la de bolsillos de Ahorros)
-   * es de esa fila: la ventana no se abre. */
-  useEffect(() => {
-    let start: { x: number; y: number } | null = null;
-    const inHScroller = (el: EventTarget | null): boolean => {
-      let n = el instanceof Element ? el : null;
-      while (n && n !== document.body) {
-        const s = getComputedStyle(n);
-        if ((s.overflowX === "auto" || s.overflowX === "scroll") && n.scrollWidth > n.clientWidth + 1) return true;
-        n = n.parentElement;
-      }
-      return false;
-    };
-    const onStart = (e: TouchEvent) => {
-      if (renderRef.current || e.touches.length !== 1) { start = null; return; }
-      const t = e.touches[0];
-      start = t.clientX <= 84 && !inHScroller(e.target) ? { x: t.clientX, y: t.clientY } : null;
-    };
-    const onMove = (e: TouchEvent) => {
-      if (!start) return;
-      const t = e.touches[0];
-      const dx = t.clientX - start.x;
-      const dy = t.clientY - start.y;
-      if (dx >= 64 && dx > Math.abs(dy) * 1.8) { start = null; openPanel(); }
-      else if (Math.abs(dy) > 28 || dx < -8) start = null;
-    };
-    const onEnd = () => { start = null; };
-    window.addEventListener("touchstart", onStart, { passive: true });
-    window.addEventListener("touchmove", onMove, { passive: true });
-    window.addEventListener("touchend", onEnd);
-    window.addEventListener("touchcancel", onEnd);
-    return () => {
-      window.removeEventListener("touchstart", onStart);
-      window.removeEventListener("touchmove", onMove);
-      window.removeEventListener("touchend", onEnd);
-      window.removeEventListener("touchcancel", onEnd);
-    };
-  }, [openPanel ]);
-
-  /* El jalón de cierre corre sobre LA HOJA ENTERA (.panel-sheet):
-   * su fondo, su borde y su sombra viajan con el contenido, como una
-   * ventana. Hasta la 681 corría sobre la envoltura interior y Oscar
-   * lo falló desde su teléfono (2026-12-07): «se desliza el contenido,
-   * no la ventana completa, como debería». Para que el transform del
-   * dedo mande tras la entrada, la animación de entrada llena solo
-   * hacia atrás (backwards, en panel.css): al terminar no retiene
-   * ningún transform y el estilo en línea es el que vale. Si el jalón
-   * pasa de 72px, el cierre de la casa toma la salida: su animación
-   * nace del punto exacto donde el dedo soltó (su «from» implícito es
-   * el transform vigente) y desmonta a su tiempo; si no llega, la hoja
-   * regresa a su sitio. La ventana de confirmación del descarte queda
-   * fuera del gesto: su toque es el suyo. */
-  const sheetRef = useRef<HTMLElement | null>(null);
-  const sheetDrag = useRef<{ x: number; y: number; dx: number; live: boolean } | null>(null);
-  const onSheetTouchStart = (e: React.TouchEvent) => {
-    if (e.touches.length !== 1) { sheetDrag.current = null; return; }
-    if ((e.target as HTMLElement).closest(".panel-confirm-scrim")) { sheetDrag.current = null; return; }
-    const t = e.touches[0];
-    sheetDrag.current = { x: t.clientX, y: t.clientY, dx: 0, live: false };
-  };
-  const onSheetTouchMove = (e: React.TouchEvent) => {
-    const d = sheetDrag.current;
-    const el = sheetRef.current;
-    if (!d || !el) return;
-    const t = e.touches[0];
-    const dx = t.clientX - d.x;
-    const dy = t.clientY - d.y;
-    if (!d.live) {
-      if (dx < -10 && Math.abs(dx) > Math.abs(dy)) { d.live = true; el.style.transition = "none"; }
-      else if (Math.abs(dy) > 10 || dx > 10) { sheetDrag.current = null; return; }
-      else return;
-    }
-    d.dx = Math.max(-el.offsetWidth, Math.min(0, dx));
-    el.style.transform = `translateX(${d.dx}px)`;
-  };
-  const onSheetTouchEnd = () => {
-    const d = sheetDrag.current;
-    const el = sheetRef.current;
-    sheetDrag.current = null;
-    if (!d || !el || !d.live) return;
-    if (d.dx <= -72) {
-      // La salida es de la casa: su animación nace donde el dedo soltó
-      // y el transform en línea queda bajo ella hasta el desmonte.
-      el.style.transition = "";
-      closePanelRef.current();
-    } else {
-      el.style.transition = "transform .25s ease";
-      el.style.transform = "";
-      window.setTimeout(() => { if (sheetRef.current) sheetRef.current.style.transition = ""; }, 280);
-    }
-  };
-
-  /* LA TARJETA DEL FIJAR (ola 667, orden de Oscar, 2026-12-06): al
-   * fijar un aviso, una tarjeta centrada dice a dónde fue — queda
-   * arriba de todo en Central — y se queda unos 3-4 segundos antes
-   * de irse sola. Tarjeta de la casa, no cintillo: su icono en el
-   * cuadro de tinte, junto al título, y cada dato una sola vez. */
-  const [pinCard, setPinCard] = useState<null | "in" | "out">(null);
-  const pinTimer = useRef(0);
-  const showPinCard = useCallback(() => {
-    window.clearTimeout(pinTimer.current);
-    setPinCard("in");
-    pinTimer.current = window.setTimeout(() => {
-      setPinCard("out");
-      pinTimer.current = window.setTimeout(() => setPinCard(null), 320);
-    }, 3400);
   }, []);
 
   // El aviso mío a su momento: con el permiso dado, suena como
@@ -383,40 +346,70 @@ export function FaroPanel() {
     <>
       <button
         type="button"
-        ref={handleRef}
-        className={`panel-handle${visible.length ? " has-count" : ""}`}
+        className={`panel-handle${totalCount ? " has-count" : ""}`}
         data-anchor="panel-handle"
-        aria-label={L(lang, `Abrir el panel de avisos (${visible.length})`, `Open the notices panel (${visible.length})`)}
+        aria-label={L(lang, `Abrir el panel de avisos (${totalCount})`, `Open the notices panel (${totalCount})`)}
         onClick={openPanel}
       >
         <Bell aria-hidden className="size-4" />
-        {visible.length ? <span className="panel-count num">{visible.length}</span> : null}
+        {totalCount ? <span className="panel-count num">{totalCount}</span> : null}
       </button>
       {render ? (
         <div className={`panel-veil${closing ? " is-closing" : ""}`} role="presentation" onClick={closePanel}>
-          <aside className="panel-sheet" ref={sheetRef} role="dialog" aria-modal="true" aria-label={L(lang, "Panel de avisos", "Notices panel")} onClick={(e) => e.stopPropagation()}
-            onTouchStart={onSheetTouchStart} onTouchMove={onSheetTouchMove} onTouchEnd={onSheetTouchEnd} onTouchCancel={onSheetTouchEnd}>
-           <div className="panel-sheet-in">
+          <aside className="panel-sheet" role="dialog" aria-modal="true" aria-label={L(lang, "Panel de avisos", "Notices panel")} onClick={(e) => e.stopPropagation()}>
             <div className="panel-head">
               <h2 className="serif">{L(lang, "Avisos", "Notices")}</h2>
-              {visible.length ? <span className="panel-count-chip num">{visible.length}</span> : null}
+              {totalCount ? <span className="panel-count-chip num">{totalCount}</span> : null}
               <button type="button" className="panel-x" aria-label={L(lang, "Cerrar", "Close")} onClick={closePanel}><X aria-hidden /></button>
             </div>
            <div className="panel-scroll">
+            {/* El oído de notificaciones ya no se anuncia aquí con
+                una línea permanente y pasiva (fallo de Oscar,
+                2026-12-09: la quitó por permanente y por pasiva).
+                Su estado vive como hallazgo de En guardia: aparece
+                cuando está apagado, con su equis de episodio, y
+                desaparece solo cuando vuelve a oír. */}
             <div className="panel-list">
-              {visible.length === 0 ? (
+              {visible.length === 0 && guardTotal === 0 ? (
                 <p className="panel-empty">{avisosPausedUntil() && (avisosPausedUntil() as string) >= todayIso()
                   ? L(lang, `Los avisos están en pausa hasta el ${avisosPausedUntil()}.`, `Notices are paused until ${avisosPausedUntil()}.`)
                   : L(lang, "Nada pendiente. Cuando algo necesite tus ojos, caerá aquí.", "Nothing pending. When something needs your eyes, it will land here.")}</p>
               ) : (
                 <>
-                  <p className="panel-swipe-hint">{L(lang, "Desliza un aviso a la derecha para descartarlo.", "Swipe a notice right to dismiss it.")}</p>
+                  {visible.length ? <p className="panel-swipe-hint">{L(lang, "Desliza un aviso a la derecha para descartarlo.", "Swipe a notice right to dismiss it.")}</p> : null}
                   {visible.map((a) => (
-                    <AvisoRow key={a.id} a={a} lang={lang} pinned={pins.includes(a.id)} onChange={refresh} onSwipe={() => setConfirmAviso(a)} onPinned={showPinCard} />
+                    <AvisoRow key={a.id} a={a} lang={lang} pinned={pins.includes(a.id)} onChange={refresh} onSwipe={() => setConfirmAviso(a)} />
                   ))}
                 </>
               )}
             </div>
+            {guardTotal ? (
+              <section className="panel-guard" data-anchor="panel-guard">
+                <div className="panel-guard-head">
+                  <ShieldCheck aria-hidden />
+                  <h3>{L(lang, "En guardia", "On guard")}</h3>
+                  <Hint topic="vigilancia" />
+                  <button type="button" className="panel-guard-fold" data-anchor="guard-fold" aria-label={L(lang, guardOpen ? "Plegar la guardia" : "Desplegar la guardia", guardOpen ? "Fold the guard" : "Unfold the guard")} onClick={toggleGuard}>
+                    {guardOpen ? <ChevronUp aria-hidden /> : <ChevronDown aria-hidden />}
+                  </button>
+                </div>
+                {guardOpen ? (
+                  <>
+                    {house.length ? <div className="drift-rows">{house.map(houseRow)}</div> : null}
+                    <GuardRows drift={guard.drift} vigilAll={guard.vigilAll} expanded />
+                  </>
+                ) : house.length ? (
+                  <div className="drift-rows">{houseRow(house[0])}</div>
+                ) : (
+                  <GuardRows drift={guard.drift} vigilAll={guard.vigilAll} expanded={false} />
+                )}
+                {guardTotal > 1 ? (
+                  <button type="button" className="drift-more" data-anchor="guard-more" onClick={toggleGuard}>
+                    {guardOpen ? <>{L(lang, "Ver menos", "See less")}<ChevronUp aria-hidden /></> : <>{L(lang, `${guardTotal - 1} avisos más`, `${guardTotal - 1} more notices`)}<ChevronDown aria-hidden /></>}
+                  </button>
+                ) : null}
+              </section>
+            ) : null}
             {inTrash.length ? (
               <div className="panel-trash">
                 <h3>{L(lang, "Área de descarte", "Discard area")}</h3>
@@ -466,24 +459,14 @@ export function FaroPanel() {
                 </div>
               </div>
             ) : null}
-           </div>
           </aside>
-        </div>
-      ) : null}
-      {pinCard ? (
-        <div className={`panel-pin-card${pinCard === "out" ? " is-out" : ""}`} role="status">
-          <span className="panel-pin-card-ic"><Pin aria-hidden /></span>
-          <span className="panel-pin-card-main">
-            <b>{L(lang, "Aviso fijado", "Notice pinned")}</b>
-            <span>{L(lang, "Queda arriba de todo en Central.", "It sits at the very top of Desk now.")}</span>
-          </span>
         </div>
       ) : null}
     </>
   );
 }
 
-function AvisoRow({ a, lang, pinned, onChange, onSwipe, onPinned }: { a: Aviso; lang: string; pinned: boolean; onChange: () => void; onSwipe: () => void; onPinned: () => void }) {
+function AvisoRow({ a, lang, pinned, onChange, onSwipe }: { a: Aviso; lang: string; pinned: boolean; onChange: () => void; onSwipe: () => void }) {
   const [full, setFull] = useState(false);
   // EL DESCARTE ES UN GESTO (fallo de Oscar, 2026-12-06): se desliza
   // la fila a la derecha y la ventana de confirmación pregunta antes
@@ -531,7 +514,7 @@ function AvisoRow({ a, lang, pinned, onChange, onSwipe, onPinned }: { a: Aviso; 
         <PinOff aria-hidden />
       </button>
     ) : (
-      <button type="button" className="panel-act is-icon" aria-label={L(lang, "Fijar en Central", "Pin on Desk")} onClick={() => { if (pinAviso(a.id)) { onChange(); onPinned(); } else setFull(true); }}>
+      <button type="button" className="panel-act is-icon" aria-label={L(lang, "Fijar en Central", "Pin on Desk")} onClick={() => { if (pinAviso(a.id)) onChange(); else setFull(true); }}>
         <Pin aria-hidden />
       </button>
     )

@@ -40,6 +40,8 @@ import type { makeNamer } from "./defaults.ts";
 import { foldQ } from "./lexicon.ts";
 import { convertMinor, formatMoney } from "./money.ts";
 import type { CreditCard, Currency, Lang, LedgerState, Line } from "./types.ts";
+import { colorForLine } from "./colors.ts";
+import { subIconFor } from "./faces.ts";
 
 type Namer = ReturnType<typeof makeNamer>;
 
@@ -1639,6 +1641,15 @@ export type VigilCandidate = {
   currency: Currency;
   date: string;
   text: string;
+  /* OLA 740 (Paquete J, fallo de Oscar 2026-12-09): la cara de la
+   * pieza — su icono y su color, los de su categoría o
+   * subcategoría — para que la bandeja del aviso la presente con
+   * su placa, como toda pieza de la casa. Y el texto puede traer
+   * «\n»: cada tramo es un bloque separado por una línea en la
+   * tarjeta (la composición del Manual); quien lo dice en voz
+   * (el Asesor) lo junta con espacios. */
+  icon?: string;
+  color?: string;
   /* LA VIGILANCIA PROPONE Y CUMPLE (1.3.501): la candidata trae
    * lo que su botón necesita para escribir sin inventar — el
    * no-llego, la línea del mes pasado que lo esperaba (srcId);
@@ -1675,7 +1686,8 @@ export function vigilancia(state: LedgerState, key: string, lang: Lang, today: s
     const expected = isoOf(Number(key.split("-")[0]), Number(key.split("-")[1]), usualDay);
     out.push({
       kind: "no-llego", concept: l.concept, amountMinor: l.amountMinor, currency: l.currency, date: expected, srcId: l.id,
-      text: L(lang, `«${l.concept}» solía entrar el día ${usualDay} y este mes no se ha anotado (se esperaban ${money(l.amountMinor, l.currency)}).`, `"${l.concept}" usually comes in on day ${usualDay} and hasn't been recorded this month (${money(l.amountMinor, l.currency)} were expected).`),
+      icon: subIconFor(state.structure, l.categoryId, l.subId), color: colorForLine(state.structure, l.categoryId, l.subId),
+      text: L(lang, `«${l.concept}» solía entrar el día ${usualDay} y este mes no se ha anotado.\nSe esperaban ${money(l.amountMinor, l.currency)}.`, `"${l.concept}" usually comes in on day ${usualDay} and hasn't been recorded this month.\n${money(l.amountMinor, l.currency)} were expected.`),
     });
   }
   // Lo que se repite sin estar programado: el mismo concepto de gasto
@@ -1712,7 +1724,16 @@ export function vigilancia(state: LedgerState, key: string, lang: Lang, today: s
     const nextDate = usualDay > todayDay ? isoOf(ty, tm, usualDay) : isoOf(tm === 12 ? ty + 1 : ty, tm === 12 ? 1 : tm + 1, usualDay);
     out.push({
       kind: "sin-programar", concept: e.concept, amountMinor: median, currency: e.currency, date: nextDate, catId: e.catId, subId: e.subId,
-      text: L(lang, `«${e.concept}» se ha pagado en ${e.months.size} de los últimos meses (mediana ${money(median, e.currency)}) y no está programado.`, `"${e.concept}" has been paid in ${e.months.size} of the last few months (median ${money(median, e.currency)}) and isn't scheduled.`),
+      icon: subIconFor(state.structure, e.catId, e.subId), color: colorForLine(state.structure, e.catId, e.subId),
+      /* OLA 740 (Paquete J, fallo de Oscar, con la foto del
+       * aviso): el escrito viejo era confuso y no ayudaba —
+       * jerga («mediana», que además podía salir $0), ventana vaga
+       * («los últimos meses») y ningún dato accionable. El nuevo
+       * dice solo lo útil: cuántas veces se pagó en la ventana
+       * real (3 meses), qué día suele caer, y que no está
+       * programado. La cifra del encabezado ya trae el monto; el
+       * texto no lo repite. */
+      text: L(lang, `Pagaste «${e.concept}» en ${e.months.size} de los últimos 3 meses, casi siempre el día ${usualDay}.\nNo está en tus pagos programados.`, `You paid "${e.concept}" in ${e.months.size} of the last 3 months, usually on day ${usualDay}.\nIt isn't in your scheduled payments.`),
     });
   }
   return out;

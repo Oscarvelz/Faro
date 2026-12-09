@@ -1,30 +1,37 @@
 import { useState } from "react";
-import { ChevronDown, ChevronRight, Eye, X } from "lucide-react";
+import { CalendarPlus, ChevronDown, ChevronRight, ShieldCheck, X } from "lucide-react";
 import { useFaro } from "./provider";
+import { PiecePlate } from "./fit-pick";
 import { Hint } from "./hint";
 import { driftCandidates, type AskAlert } from "@/lib/faro/ask2";
 import { vigilancia, type VigilCandidate } from "@/lib/faro/relato";
 import { settleProgramaDrafts } from "@/lib/faro/programa-settle";
 import { todayIso } from "@/lib/faro/loans";
 import { formatMoney, uid } from "@/lib/faro/money";
-import type { Line } from "@/lib/faro/types";
+import type { Lang, Line } from "@/lib/faro/types";
 import "./drift-card.css";
 
 const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
 
-const KIND_WORD: Record<AskAlert["kind"], [string, string]> = {
-  deriva: ["Deriva", "Drift"],
-  salto: ["Salto", "Jump"],
-  ausencia: ["Ausencia", "Absence"],
-  duplicado: ["Duplicado", "Duplicate"],
-  primero: ["Primero", "First time"],
-  descubierto: ["Descubierto", "Uncovered"],
-};
 
 /** La llave de supresión de una candidata de vigilancia(): su clase,
  * su concepto y su mes — el episodio del mes próximo vuelve solo. */
 export function vigilKey(c: VigilCandidate): string {
   return `${c.kind}|${c.concept}|${c.date.slice(0, 7)}`;
+}
+
+/** Las candidatas de En guardia, contadas una sola vez por los dos
+ * motores con las supresiones del libro aplicadas: la tarjeta de
+ * Central y la sección de la ventana de Avisos leen de aquí, y el
+ * contador de la campana cuenta lo mismo que la ventana muestra. */
+export function guardCandidates(ledger: Parameters<typeof driftCandidates>[0], lang: Lang, names: Parameters<typeof driftCandidates>[3]): { drift: AskAlert[]; vigilAll: VigilCandidate[] } {
+  const today = todayIso();
+  const key = today.slice(0, 7);
+  const driftMuted = new Set(ledger.settings.driftMuted ?? []);
+  const vigilMuted = new Set(ledger.settings.vigilMuted ?? []);
+  const drift = driftCandidates(ledger, key, lang, names, today, driftMuted);
+  const vigilAll = vigilancia(ledger, key, lang, today).filter((c) => c.kind !== "llega" && !vigilMuted.has(vigilKey(c)));
+  return { drift, vigilAll };
 }
 
 /**
@@ -46,24 +53,13 @@ export function vigilKey(c: VigilCandidate): string {
  * no se suprime nunca: la supresión manda sobre la tarjeta, no sobre
  * la respuesta.
  */
-export function DriftCard() {
-  const { session, lang, names, has, commit } = useFaro();
-  /* 1.3.526 (fallo de Oscar): la tarjeta vive al final de Central y
-   * se puede plegar; nace desplegada y queda como la persona la
-   * deje — el pliegue se guarda en el aparato, no en el libro. */
-  const [open, setOpen] = useState(() => {
-    try { return localStorage.getItem("faro-drift-open") !== "0"; } catch { return true; }
-  });
-  if (!session || !has("central.drift")) return null;
+export function GuardRows({ drift, vigilAll, expanded }: { drift: AskAlert[]; vigilAll: VigilCandidate[]; expanded: boolean }) {
+  const { session, lang, commit } = useFaro();
+  if (!session) return null;
   const ledger = session.ledger;
   const today = todayIso();
   const key = today.slice(0, 7);
-  const driftMuted = new Set(ledger.settings.driftMuted ?? []);
-  const vigilMuted = new Set(ledger.settings.vigilMuted ?? []);
-  const drift = driftCandidates(ledger, key, lang, names, today, driftMuted);
-  const vigilAll = vigilancia(ledger, key, lang, today).filter((c) => c.kind !== "llega" && !vigilMuted.has(vigilKey(c)));
-  const vigil = vigilAll.slice(0, 3);
-  const vigilMore = vigilAll.length - vigil.length;
+  const vigil = vigilAll;
   if (!drift.length && !vigil.length) return null;
 
   const muteDrift = (id: string) => commit(
@@ -109,13 +105,6 @@ export function DriftCard() {
     },
     L(lang, "Ingreso anotado", "Income recorded"));
 
-  const toggle = () => {
-    setOpen((v) => {
-      try { localStorage.setItem("faro-drift-open", v ? "0" : "1"); } catch { /* ignore */ }
-      return !v;
-    });
-  };
-
   /* 1.3.543 (Oscar, con foto): LA TARJETA TIENE UN ORDEN. Antes los
    * dos bloques se pegaban en el orden en que cada motor los traía
    * y la vista no sabía qué iba primero ni por qué. Ahora la lista
@@ -128,9 +117,21 @@ export function DriftCard() {
   const driftDesc = drift.filter((a) => a.kind === "descubierto");
   const driftRest = drift.filter((a) => a.kind !== "descubierto");
   const vigilOrdered = [...vigil.filter((c) => c.kind === "no-llego"), ...vigil.filter((c) => c.kind !== "no-llego")];
+  /* 2026-12-09 (fallo de Oscar): cada bandeja lleva la placa de su
+   * pieza (su icono en su color, la forma de la casa) y los textos
+   * largos se separan en latidos por una línea, como el Manual:
+   * el dato trae los tramos con «\n» y aquí se presentan. */
+  const plate = (icon?: string, color?: string) => (
+    <PiecePlate small color={color ?? "var(--faint)"} icon={icon ?? "Package"} />
+  );
+  const detailSegs = (text: string) => (
+    <span className="drift-detail">{text.split("\n").filter(Boolean).map((s, i) => (
+      <span key={i} className="drift-seg"><span className="drift-dot" aria-hidden>•</span><span>{s}</span></span>
+    ))}</span>
+  );
   const driftRow = (a: AskAlert) => (
     <div key={a.id} className="drift-row" data-anchor="drift-row">
-      <span className="drift-top"><span className="drift-bullet" aria-hidden>•</span><span className="drift-concept">{a.concept}</span><span className="drift-kind">{L(lang, ...KIND_WORD[a.kind])}</span>{a.amountMinor ? <b className="num">{formatMoney(a.amountMinor, ledger.settings.display, lang)}</b> : null}<button type="button" className="drift-x" data-anchor="drift-dismiss" aria-label={L(lang, "No avisar de este episodio", "Do not flag this episode")} onClick={() => muteDrift(a.id)}>
+      <span className="drift-top"><span className="drift-bullet" aria-hidden>•</span>{plate(a.icon, a.color)}<span className="drift-concept">{a.concept}</span>{a.amountMinor ? <b className="num">{formatMoney(a.amountMinor, ledger.settings.display, lang)}</b> : null}<button type="button" className="drift-x" data-anchor="drift-dismiss" aria-label={L(lang, "No avisar de este episodio", "Do not flag this episode")} onClick={() => muteDrift(a.id)}>
         <X aria-hidden />
       </button></span>
       {a.facts ? (
@@ -138,39 +139,76 @@ export function DriftCard() {
           <span key={k} className="drift-fact"><em>{k}</em><b className="num">{v}</b></span>
         ))}</span>
       ) : (
-        <span className="drift-detail">{a.detail}</span>
+        detailSegs(a.detail)
       )}
     </div>
   );
   const vigilRow = (c: VigilCandidate) => (
     <div key={vigilKey(c)} className="drift-row" data-anchor="drift-row">
-      <span className="drift-top"><span className="drift-bullet" aria-hidden>•</span><span className="drift-concept">{c.concept}</span><span className="drift-kind">{c.kind === "no-llego" ? L(lang, "No llegó", "Did not arrive") : L(lang, "Sin programar", "Not scheduled")}</span>{c.amountMinor ? <b className="num">{formatMoney(c.amountMinor, c.currency, lang)}</b> : null}<button type="button" className="drift-x" data-anchor="drift-dismiss" aria-label={L(lang, "No avisar de este episodio", "Do not flag this episode")} onClick={() => muteVigil(c)}>
+      <span className="drift-top"><span className="drift-bullet" aria-hidden>•</span>{plate(c.icon, c.color)}<span className="drift-concept">{c.concept}</span>{c.amountMinor ? <b className="num">{formatMoney(c.amountMinor, c.currency, lang)}</b> : null}<button type="button" className="drift-x" data-anchor="drift-dismiss" aria-label={L(lang, "No avisar de este episodio", "Do not flag this episode")} onClick={() => muteVigil(c)}>
         <X aria-hidden />
       </button></span>
-      <span className="drift-detail">{c.text}</span>
-      {c.kind === "sin-programar" ? <button type="button" className="drift-act" data-anchor="drift-schedule" onClick={() => programVigil(c)}>{L(lang, "Programarlo", "Schedule it")}</button> : null}
+      {detailSegs(c.text)}
+      {c.kind === "sin-programar" ? <button type="button" className="drift-act" data-anchor="drift-schedule" onClick={() => programVigil(c)}><CalendarPlus aria-hidden />{L(lang, "Programarlo", "Schedule it")}</button> : null}
       {c.kind === "no-llego" ? <button type="button" className="drift-act" data-anchor="drift-book" onClick={() => bookVigil(c)}>{L(lang, "Anotarlo hoy", "Book it today")}</button> : null}
     </div>
   );
 
+  /* 2026-12-09 (fallo de Oscar): la píldora de clase no existe.
+   * Primero salió de la cabecera porque le quitaba el paso al
+   * nombre («Remes…»); después cayó entera: el texto ya dice lo
+   * que la píldora decía — «cobró dos veces», «no llegó», «viene
+   * subiendo» — y decirlo dos veces es espacio perdido, la misma
+   * razón por la que el sin-programar perdió la suya. La cabecera
+   * queda para la pieza, su nombre entero, su cifra y la equis, y
+   * las puertas (Programarlo, Anotarlo hoy) se quedan: una puerta
+   * no dice, hace. */
+  /* 2026-12-09 (fallo de Oscar): la guardia tiene su propia
+   * tarjeta desplegable — plegada deja ver por encima lo más
+   * valioso (el primer aviso del orden fijo, entero, sin cortar)
+   * y la tira de la tarjeta anuncia los demás; desplegada los
+   * muestra todos. El pliegue vive en la casa que la monta. */
+  const ordered = [...driftDesc.map(driftRow), ...vigilOrdered.map(vigilRow), ...driftRest.map(driftRow)];
+  return (
+    <div className="drift-rows">
+      {expanded ? ordered : ordered.slice(0, 1)}
+    </div>
+  );
+}
+
+/** La tarjeta de Central: el cascarón con su pliegue. Desde el
+ * fallo de Oscar del 2026-12-09 la casa de En guardia es la
+ * ventana de Avisos (la sección vive en panel.tsx); esta tarjeta
+ * queda en el archivo por si la casa vuelve a querer las dos
+ * vitrinas, y Central ya no la monta. */
+export function DriftCard() {
+  const { session, lang, names, has } = useFaro();
+  /* 1.3.526 (fallo de Oscar): la tarjeta vive al final de Central y
+   * se puede plegar; nace desplegada y queda como la persona la
+   * deje — el pliegue se guarda en el aparato, no en el libro. */
+  const [open, setOpen] = useState(() => {
+    try { return localStorage.getItem("faro-drift-open") !== "0"; } catch { return true; }
+  });
+  if (!session || !has("central.drift")) return null;
+  const { drift, vigilAll } = guardCandidates(session.ledger, lang, names);
+  if (!drift.length && !vigilAll.length) return null;
+  const toggle = () => {
+    setOpen((v) => {
+      try { localStorage.setItem("faro-drift-open", v ? "0" : "1"); } catch { /* ignore */ }
+      return !v;
+    });
+  };
   return (
     <section className="card drift-card" data-anchor="drift-card">
       <div className="drift-head">
-        <Eye aria-hidden />
-        <h2 className="serif">{L(lang, "La vigilancia", "The watch")}</h2>
+        <ShieldCheck aria-hidden />
+        <h2 className="serif">{L(lang, "En guardia", "On guard")}</h2>
         <Hint topic="vigilancia" />
         <button type="button" className="drift-pill" data-anchor="drift-fold" aria-label={L(lang, open ? "Plegar" : "Desplegar", open ? "Fold" : "Unfold")} onClick={toggle}>
           {open ? <ChevronDown aria-hidden /> : <ChevronRight aria-hidden />}
         </button>
       </div>
-      {open ? (
-      <div className="drift-rows">
-        {driftDesc.map(driftRow)}
-        {vigilOrdered.map(vigilRow)}
-        {driftRest.map(driftRow)}
-      </div>
-      ) : null}
-      {open && vigilMore > 0 ? <p className="drift-more">{L(lang, `y ${vigilMore} más en la vigilancia de tus programas`, `and ${vigilMore} more in the watch over your schedules`)}</p> : null}
+      {open ? <GuardRows drift={drift} vigilAll={vigilAll} expanded /> : null}
     </section>
   );
 }

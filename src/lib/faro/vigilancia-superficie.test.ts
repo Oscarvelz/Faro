@@ -80,9 +80,12 @@ describe("vigilancia-superficie · la tarjeta y las supresiones", () => {
     assert.ok(card.includes("date.slice(0, 7)"), "la llave lleva clase, concepto y mes");
   });
 
-  it("la tarjeta nace tras los cumpleaños en Central, con su asiento y su tema", () => {
+  it("la guardia vive en la ventana de Avisos, con su asiento y su tema (ola 740)", () => {
     const screens = read("../../components/faro/screens.tsx");
-    assert.ok(screens.includes("<DriftCard />"), "Central monta la tarjeta");
+    assert.ok(!screens.includes("<DriftCard />"), "Central ya no monta la tarjeta: su casa es la ventana de Avisos");
+    const panel = read("../../components/faro/panel.tsx");
+    assert.ok(panel.includes('data-anchor="panel-guard"'), "la ventana de Avisos monta la sección de la guardia");
+    assert.ok(panel.includes("guardCandidates"), "la ventana cuenta las candidatas una sola vez para la sección y el contador");
     assert.ok(card.includes('has("central.drift")'), "la tarjeta pide su asiento");
     assert.ok(card.includes('topic="vigilancia"'), "la tarjeta lleva su mini-ayuda");
     const types = read("./types.ts");
@@ -143,7 +146,9 @@ describe("vigilancia-superficie · la vigilancia propone y cumple (501)", () => 
     assert.ok(card.includes("settleProgramaDrafts"), "programarlo entra por la costura de la casa");
     assert.ok(card.includes('data-anchor="drift-schedule"'), "el botón de programar existe");
     assert.ok(card.includes('data-anchor="drift-book"'), "el botón de anotar existe");
-    assert.ok(card.includes("drift-bullet"), "el renglón abre con su viñeta");
-    assert.ok(card.indexOf("drift-concept") < card.indexOf("drift-kind"), "el concepto va primero y el problema después");
+    assert.ok(card.includes("drift-seg") && card.includes("drift-dot"), "el texto largo va en tramos con su viñeta, sin línea divisora");
+    assert.ok(!card.includes("drift-kind"), "la clase no existe como píldora: el texto ya lo dice (fallo de Oscar, ola 740)");
+    assert.ok(card.includes("PiecePlate"), "cada bandeja lleva la placa de su pieza");
+    assert.ok(card.indexOf("PiecePlate") < card.indexOf("drift-concept"), "la placa va junto al nombre, en su misma línea");
   });
 });

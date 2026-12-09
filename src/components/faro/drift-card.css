@@ -39,22 +39,41 @@
  * concepto primero y el problema después del guion, en su caso
  * normal — «• Salario - No llegó». */
 .drift-bullet { display: none; }
-.drift-kind {
-  font-size: 11.5px; font-weight: 650; white-space: nowrap; flex: none;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-  border-radius: 999px; padding: 1px 8px 2px;
-}
+/* 2026-12-09 (fallo de Oscar): el par «sin programar /
+ * programarlo» se representa SIN píldora — el estado lo dice el
+ * segundo punto del texto y la acción es un solo botón con su
+ * icono de calendario. La píldora-puerta quedó descartada por su
+ * palabra: la puerta se reconoce como botón sin pensarlo. */
 .drift-act {
   align-self: flex-start; margin-top: 7px; padding: 6px 13px;
   font-size: 12.5px; font-weight: 600; cursor: pointer;
   color: var(--accent); background: none;
   border: 1px solid var(--accent); border-radius: 8px;
+  display: inline-flex; align-items: center; gap: 6px;
 }
+.drift-act svg { width: 14px; height: 14px; }
 .drift-act:hover, .drift-act:active { background: var(--accent); color: var(--accent-fg, var(--bg)); }
 .drift-concept { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .drift-detail { font-size: 13px; line-height: 1.45; opacity: 0.85; }
+/* 2026-12-09 (fallo de Oscar): los textos largos de la bandeja se
+ * separan en latidos — la composición del Manual — para que la
+ * lectura sea real: cada tramo su bloque con su viñeta, separado
+ * del anterior por espacio, sin raya visible. La placa de la
+ * pieza vive en la línea de arriba, junto a su nombre, como en
+ * toda fila de la casa. */
+/* 2026-12-09 (fallo de Oscar, con su foto): el texto quedaba pegado
+ * a la cabecera y no se leía bien — el detalle respira con su aire
+ * propio bajo la línea de arriba (también los renglones del
+ * descubierto), y cada tramo abre con su punto de viñeta. */
+.drift-row .drift-detail, .drift-row .drift-facts { margin-top: 5px; }
+.drift-seg { display: flex; gap: 8px; align-items: baseline; }
+.drift-dot { flex: none; opacity: 0.55; font-size: 11px; transform: translateY(-1px); }
+/* 2026-12-09 (fallo de Oscar): sin línea divisora visible entre
+ * los tramos — basta el espacio y la viñeta de cada punto. La
+ * raya fina queda solo en los renglones de cifras del
+ * descubierto, que son datos, no texto. */
+.drift-seg + .drift-seg { margin-top: 9px; }
+.drift-top .piece-plate { flex: none; }
 /* 1.3.543: las cifras del descubierto en renglones con nombre —
  * cada cifra en su sitio, la etiqueta a la izquierda y el número
  * a la derecha, en vez del párrafo suelto. */
@@ -70,11 +89,31 @@
  * propia columna, alineado a la derecha. */
 .drift-fact em { font-style: normal; opacity: 0.75; white-space: nowrap; flex: none; }
 .drift-fact b.num { text-align: right; min-width: 0; }
-.drift-top b.num { white-space: nowrap; margin-left: auto; }
-.drift-more { margin: 6px 0 0; font-size: 12.5px; opacity: 0.7; }
+.drift-top b.num { white-space: nowrap; }
+/* 2026-12-09 (fallo de Oscar): la nota que anuncia los avisos que
+ * no caben ya no es texto suelto al pie: lleva su envoltorio — una
+ * tira hundida, centrada, con su flecha — y es puerta de verdad:
+ * despliega los que faltan y los vuelve a plegar. */
+.drift-more {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; margin: 10px 0 0; padding: 8px 10px; cursor: pointer;
+  font: inherit; font-size: 12.5px; font-weight: 600; color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border-radius: 10px;
+}
+.drift-more svg { width: 14px; height: 14px; }
+.drift-more:active { transform: scale(0.99); }
+/* 2026-12-09 (fallo de Oscar, con su foto): la ✕ de cerrar vive en
+ * la esquina superior derecha de la bandeja, siempre. Antes solo
+ * llegaba allí cuando el renglón traía cifra (la cifra empujaba
+ * con su margin-left:auto); sin cifra — su «Primerica», con monto
+ * 0 — la ✕ quedaba flotando a media línea. Ahora la ✕ es la que
+ * empuja (margin-left auto en su propia regla) y la cifra se
+ * agrupa con el concepto y la clase. */
 .drift-x {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 26px; height: 26px; padding: 0; margin: -3px -4px -3px 0; flex: none;
+  width: 26px; height: 26px; padding: 0; margin: -3px -4px -3px auto; flex: none;
   background: none; border: none; border-radius: 8px; cursor: pointer;
   color: inherit; opacity: 0.55;
 }

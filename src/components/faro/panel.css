@@ -10,11 +10,9 @@
    como rótulo y la cuenta en una insignia en su esquina. Su asiento:
    centrada sobre la línea divisora del chrome superior (la línea
    pasa por el centro de la burbuja; medido en el banco: la línea va
-   a 109px y el punto mide 36, de ahí top: 91px). INTEGRADA por
-   Canon (2026-12-06): el 91px es solo el nacimiento — el asiento
-   vivo se mide del divisor de .top-chrome en panel.tsx, porque en
-   el aparato la altura del encabezado varía con el área segura.
-   Sin cuenta duerme a media presencia; con cuenta, entera. */
+   a 109px y el punto mide 36, de ahí top: 91px — al integrar, se
+   ancla a la divisora, no al número). Sin cuenta duerme a media
+   presencia; con cuenta, entera. */
 .panel-handle {
   position: fixed;
   left: .55rem;
@@ -52,37 +50,16 @@
   align-items: center;
   justify-content: center;
 }
-/* LA FRONTERA DEL TOQUE (ola 664, orden de Oscar 2026-12-06 con
-   captura: «un toque sobre el panel mueve y actúa sobre la pantalla
-   de atrás»): el velo y la hoja no aceptan gestos — todo arrastre
-   que nace en la franja atenuada, en el encabezado, en la zona del
-   pie o en los huecos entre tarjetas muere aquí y nunca llega a la
-   pantalla de atrás. La lista de avisos conserva su desplazamiento
-   porque su cadena de gestos se detiene en su propio contenedor, y
-   su overscroll-behavior cierra el encadenamiento en sus extremos.
-   Medido en el banco de arrastres antes de la cura: el scroll de la
-   app se movía 335→620→395→620→693 con el panel abierto. */
 .panel-veil {
   position: fixed;
   inset: 0;
   z-index: 70;
   background: rgb(0 0 0 / .45);
-  /* Ola 700: el fundido del velo anima SOLO su color de fondo, nunca
-     su opacidad. La queja de Oscar (2026-12-07): al abrir y al cerrar,
-     las piezas de la ventana se veían sobre la página, sin pulir.
-     Medido en banco hasta la raíz: la opacidad de un padre es un
-     fundido de GRUPO — mientras el velo subía de 0 a 1 en .3s, la hoja
-     entera, su hija, se transparentaba con él y Central se colaba por
-     sus huecos y a través de sus tarjetas. Animar el color del fondo
-     oscurece la página sin tocar la hoja: la hoja entra opaca desde
-     el primer fotograma y sale opaca hasta el último. */
-  animation: panel-dim-in .3s ease both;
-  touch-action: none;
+  animation: panel-veil-in .3s ease both;
 }
-.panel-veil.is-closing { animation: panel-dim-out .27s ease both; }
-@keyframes panel-dim-in { from { background-color: rgb(0 0 0 / 0); } }
-@keyframes panel-dim-out { to { background-color: rgb(0 0 0 / 0); } }
+.panel-veil.is-closing { animation: panel-veil-out .27s ease both; }
 @keyframes panel-veil-in { from { opacity: 0; } }
+@keyframes panel-veil-out { to { opacity: 0; } }
 .panel-sheet {
   position: absolute;
   left: 0;
@@ -97,74 +74,11 @@
   flex-direction: column;
   gap: .7rem;
   box-shadow: 2px 0 18px rgb(0 0 0 / .22);
-  /* Ola 700: la hoja conserva su fondo, su borde y su sombra, como
-     quedó asentada en la 682; la cura del fundido vive en el velo.
-     El will-change queda como ayuda llana para una capa que se
-     mueve seguido (la entrada, la salida y el jalón del dedo). */
-  will-change: transform;
-  /* Ola 682: la entrada llena solo HACIA ATRÁS (backwards). Con «both»
-     la animación retenía su transform para siempre y el jalón del dedo
-     no podía mandar sobre la hoja; con backwards, al terminar la
-     entrada el transform de la hoja es el suyo (el del dedo, cuando
-     arrastra). La salida conserva su «both»: retiene el -104% hasta
-     que el cierre desmonta. */
-  animation: panel-sheet-in .38s cubic-bezier(.22, 1, .36, 1) backwards;
-  touch-action: none;
+  animation: panel-sheet-in .38s cubic-bezier(.22, 1, .36, 1) both;
 }
 .panel-veil.is-closing .panel-sheet { animation: panel-sheet-out .27s cubic-bezier(.55, 0, .55, 1) both; }
 @keyframes panel-sheet-in { from { transform: translateX(-104%); } }
 @keyframes panel-sheet-out { to { transform: translateX(-104%); } }
-/* LA COLUMNA DE LA HOJA: el contenido entero de la hoja vive en esta
-   envoltura, que es solo la columna que la hoja era: mismo orden,
-   mismo hueco entre piezas. Hasta la 681 recibía el transform del
-   jalón de cierre; desde la 682 el jalón mueve la hoja entera y esta
-   envoltura ya no se transforma nunca. */
-.panel-sheet-in {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: .7rem;
-}
-/* LA TARJETA DEL FIJAR (ola 667, orden de Oscar): tarjeta centrada
-   de la casa — superficie entera, su icono en el cuadro de tinte
-   junto al título, cada dato una sola vez — que dice a dónde fue el
-   aviso fijado y se va sola a los 3-4 segundos. Nunca un cintillo. */
-.panel-pin-card {
-  position: fixed;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 80;
-  display: flex;
-  align-items: center;
-  gap: .7rem;
-  max-width: min(320px, 86vw);
-  padding: .85rem 1rem;
-  background: var(--surface, #fff);
-  border: 1px solid var(--line, var(--border, #e7e5e4));
-  border-radius: 18px;
-  box-shadow: 0 12px 32px rgb(0 0 0 / .3);
-  animation: panel-pin-in .28s cubic-bezier(.22, 1, .36, 1) both;
-}
-.panel-pin-card.is-out { animation: panel-pin-out .3s ease both; }
-@keyframes panel-pin-in { from { opacity: 0; transform: translate(-50%, -46%) scale(.96); } }
-@keyframes panel-pin-out { to { opacity: 0; transform: translate(-50%, -46%) scale(.96); } }
-.panel-pin-card-ic {
-  width: 34px; height: 34px; flex: none;
-  border-radius: 11px;
-  display: grid; place-items: center;
-  color: var(--accent, #b45309);
-  background: color-mix(in oklab, var(--accent, #b45309) 13%, transparent);
-  border: 1px solid color-mix(in oklab, var(--accent, #b45309) 30%, transparent);
-}
-.panel-pin-card-ic svg { width: 17px; height: 17px; }
-.panel-pin-card-main { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
-.panel-pin-card-main b { font-family: var(--font-serif); font-weight: 560; font-size: 1.02rem; }
-.panel-pin-card-main span { color: var(--muted, #57534e); font-size: .88rem; }
-@media (prefers-reduced-motion: reduce) {
-  .panel-pin-card, .panel-pin-card.is-out { animation: none; }
-}
 @media (prefers-reduced-motion: reduce) {
   .panel-veil, .panel-veil.is-closing, .panel-sheet, .panel-veil.is-closing .panel-sheet { animation: none; }
 }
@@ -172,10 +86,6 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  overscroll-behavior: contain;
-  /* Ola 667: la lista cede los gestos horizontales a la hoja (el
-     jalón de cierre) y se queda solo con el desplazamiento vertical. */
-  touch-action: pan-y;
   display: flex;
   flex-direction: column;
   gap: .7rem;
@@ -198,10 +108,8 @@
 }
 .panel-footzone .panel-foot { border-top: 0; padding-top: .05rem; }
 .panel-swipe-hint { margin: 0; color: var(--muted, #57534e); font-size: .78rem; }
-/* Ola 667 (orden de Oscar): el pin baja un paso — estaba
-   desproporcionado al lado de su fila; un paso, no dos. */
-.panel-act.is-icon { padding: .32rem .4rem; }
-.panel-act.is-icon svg { width: 14px; height: 14px; }
+.panel-act.is-icon { padding: .42rem .5rem; }
+.panel-act.is-icon svg { width: 16px; height: 16px; }
 .panel-row { touch-action: pan-y; }
 .panel-row.is-swiping { box-shadow: 0 6px 18px rgb(0 0 0 / .25); }
 .panel-confirm-scrim {
@@ -255,7 +163,7 @@
   display: grid;
   gap: 5px;
 }
-.panel-hero-lab { color: var(--muted, #57534e); font-size: .7rem; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
+.panel-hero-lab { color: var(--muted, #57534e); font-size: .7rem; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; white-space: nowrap; }
 /* EL DISTINTIVO DE LA TARJETA (Oscar, 2026-12-06: «Dale a esta
    tarjeta su distintivo. Luce sin importancia»): el faro de la casa
    en su sello de tinte — la marca que solo Faro tiene, en la línea
@@ -297,32 +205,6 @@
   display: flex;
   flex-direction: column;
   gap: .55rem;
-  position: relative;
-}
-/* LAS VENTANAS DE LA BANDEJA SE SOBREPONEN (ola 669, orden de
-   Oscar, 2026-12-06: «la ventana de aviso mío es una ventana que
-   se sobrepone a lo próximo; queda abajo, no se mueve hacia
-   arriba»): el formulario de la bandeja ya no crece en el flujo
-   empujando al héroe fuera de su asiento — nace como hoja
-   sobrepuesta anclada sobre el pie, cubre a «Lo próximo» entero
-   y se extiende hacia arriba sobre la lista, que tampoco se
-   mueve. El héroe queda debajo, oculto y en su sitio; los
-   botones de la bandeja quedan visibles al pie de la hoja. */
-.panel-foot .panel-form {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(100% + .55rem);
-  z-index: 5;
-  background: var(--surface);
-  box-shadow: 0 22px 38px -14px rgb(0 0 0 / .55), 0 4px 14px rgb(0 0 0 / .28);
-  max-height: min(58vh, 480px);
-  overflow-y: auto;
-  animation: panel-form-in .18s ease-out;
-}
-@keyframes panel-form-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 .panel-foot-row { display: flex; gap: .45rem; }
 .panel-foot-btn {
@@ -414,6 +296,24 @@
   padding: 0;
 }
 .panel-x svg { width: 15px; height: 15px; }
+/* La fila del oído: una bandeja hundida y callada, con su punto de
+ * estado — el acento cuando escucha, apagado cuando no. */
+.panel-ear {
+  margin: 0;
+  display: flex; gap: .5rem; align-items: flex-start;
+  font-size: .88rem; line-height: 1.4;
+  color: var(--muted, #57534e);
+  background: color-mix(in oklab, var(--fg, #1c1917) 3%, transparent);
+  border: 1px solid color-mix(in oklab, var(--line, #e7e5e4) 80%, transparent);
+  border-radius: 14px;
+  box-shadow: inset 0 2px 8px rgb(0 0 0 / .14);
+  padding: .6rem .75rem;
+}
+.panel-ear-dot {
+  flex: none; width: 8px; height: 8px; border-radius: 999px; margin-top: .32rem;
+  background: var(--muted, #57534e); opacity: .55;
+}
+.panel-ear-dot[data-on="true"] { background: var(--accent, #b45309); opacity: 1; }
 .panel-list { display: flex; flex-direction: column; gap: .65rem; }
 .panel-empty { color: var(--muted, #57534e); font-size: .95rem; padding: .4rem .2rem; }
 /* Cada aviso, su bandeja hundida: nombre y cifra en la línea de
@@ -505,3 +405,68 @@
 .pinned-row .panel-x svg { width: 13px; height: 13px; }
 
 
+
+/* 2026-12-09 (fallo de Oscar): En guardia es una tarjeta
+ * desplegable de la ventana, con su envoltorio entero — para no
+ * terminar con una chorrera de información. Plegada deja ver el
+ * primer aviso, entero; su tira anuncia los demás y es la puerta
+ * que despliega, y su cabecera lleva la flecha del pliegue. */
+.panel-guard {
+  /* El punto medio del hueco (fallo de Oscar, 2026-12-09): entre
+   * la cabecera y la tarjeta se sumaban el relleno de la cabecera,
+   * el del área, su hueco entre hijos y este margen — 35px de
+   * vacío cuando la lista viene vacía. La tarjeta ya no trae
+   * margen propio: manda el hueco del área, y el ojo lee cercanía
+   * sin pegarse. */
+  margin-top: 2px;
+  background: var(--surface);
+  border: 1px solid var(--line, var(--border, #e7e5e4));
+  border-radius: 16px;
+  padding: 12px;
+}
+.panel-guard-head { display: flex; align-items: center; gap: 7px; }
+.panel-guard-head > svg { width: 16px; height: 16px; color: var(--accent); }
+.panel-guard-head h3 { margin: 0; font-size: .98rem; }
+.panel-guard-fold {
+  margin-left: auto; display: grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 999px; cursor: pointer;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  color: var(--accent);
+}
+.panel-guard-fold svg { width: 15px; height: 15px; }
+.panel-guard .drift-rows { margin-top: 8px; }
+.panel-guard .drift-more { margin-top: 10px; }
+
+/* 2026-12-09 (fallo de Oscar): Lo próximo plegado — una línea con
+ * lo valioso (qué, cuánto, cuándo), sin puntos suspensivos: cada
+ * pieza va entera y en su tamaño. La línea entera es la puerta que
+ * despliega; desplegada, su cabecera es la puerta que pliega. */
+.panel-hero.is-folded { padding: 8px 11px; }
+.panel-hero-fold {
+  display: flex; align-items: center; gap: 5px; width: 100%;
+  background: none; border: 0; padding: 0; font: inherit;
+  cursor: pointer; text-align: left; color: inherit;
+}
+.panel-hero-fold .panel-hero-seal { width: 22px; height: 22px; }
+.panel-hero-fold .panel-hero-seal svg { width: 13px; height: 13px; }
+.panel-hero-fold-name { font-family: var(--font-serif); font-size: .9rem; font-weight: 560; white-space: nowrap; }
+.panel-hero-fold-amt { font-size: .84rem; font-weight: 650; white-space: nowrap; }
+.panel-hero-fold-when { color: var(--muted, #57534e); font-size: .78rem; white-space: nowrap; }
+.panel-hero-dot { color: var(--muted, #57534e); font-size: .8rem; }
+.panel-hero-chev { margin-left: auto; width: 15px; height: 15px; flex: none; color: var(--muted, #57534e); }
+.panel-hero-topbtn {
+  background: none; border: 0; padding: 0; font: inherit;
+  cursor: pointer; text-align: left; color: inherit; width: 100%;
+}
+
+/* La placa de los hallazgos de la casa: el mismo cuadro de tinte
+ * de las piezas, en ámbar — la casa se distingue del dinero sin
+ * gritar, y el rojo no es voz de nada permanente. */
+.house-plate {
+  width: 28px; height: 28px; flex: none; border-radius: 8px;
+  display: grid; place-items: center;
+  background: color-mix(in srgb, #d97706 16%, transparent);
+  color: #b45309;
+}
+.house-plate svg { width: 15px; height: 15px; }
