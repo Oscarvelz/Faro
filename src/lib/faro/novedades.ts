@@ -50,6 +50,19 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.745",
+    date: "2026-12-09",
+    level: "menor",
+    title: {
+      es: "El Asesor suma lo que juntas y revisa tu suma",
+      en: "The Advisor adds up what you put together and checks your sum",
+    },
+    points: {
+      es: ["«Si junto 120 de la quincena, 80 de un trabajito y 35 que me devolvieron, ¿cuánto hago?» ya se suma como cuenta, y si traes tu propio resultado («sumo 250, 300 y 200, me da 700, ¿no?») el Asesor lo revisa y lo corrige si no da."],
+      en: ["\"If I put together 120 from my paycheck, 80 from a side job and 35 someone paid me back, how much is that?\" is now added up as math, and if you bring your own result (\"I add 250, 300 and 200, I get 700, right?\") the Advisor checks it and corrects it if it doesn't add up."],
+    },
+  },
+  {
     version: "1.3.744",
     date: "2026-12-09",
     level: "menor",

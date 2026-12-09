@@ -279,5 +279,35 @@
    ],
    "sustancia": "OLA 728: la gemela con el otro ciudadano del libro — el mes menos el súper da la renta ($450) y nombra lo excluido; medida en sonda en los dos idiomas antes de clavarla."
   }
+ },
+ {
+  "clase": "formas",
+  "familia": "calculadora",
+  "id": "CLF-99",
+  "es": "si junto 120 de la quincena, 80 de un trabajito y 35 que me devolvieron, cuánto hago?",
+  "en": "if I put together 120 from my paycheck, 80 from a side job and 35 someone paid me back, how much is that?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "calculadora",
+   "cifras": [
+    "$235"
+   ],
+   "sustancia": "La suma traída con su procedencia (S-calculadora-02 del examen sellado): los montos se suman y el libro no se toca; la capacidad no la camina como un gasto. El veredicto de la casa nombra el total y cada monto va en su pieza con su procedencia."
+  }
+ },
+ {
+  "clase": "formas",
+  "familia": "calculadora",
+  "id": "CLF-98",
+  "es": "si sumo 250, 300 y 200 me da 700, ¿no?",
+  "en": "if I add 250, 300 and 200 I get 700, right?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "calculadora",
+   "cifras": [
+    "$750"
+   ],
+   "sustancia": "La suma afirmada (S-calculadora-08 del examen sellado): la calculadora suma los sumandos y corrige el resultado traído, 750 y no 700."
+  }
  }
 ]

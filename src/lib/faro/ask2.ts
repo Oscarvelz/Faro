@@ -8937,6 +8937,35 @@ function calculadoraAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
       }
     }
   }
+  /* OLA 745 (examen sellado, clase 4): LA SUMA AFIRMADA —
+   * «si sumo 250, 300 y 200 me da 700, ¿no?» trae su propio
+   * resultado para que se lo revisen: la calculadora suma
+   * los sumandos y confirma o corrige. Sumar también el
+   * resultado afirmado (1.450) o callar deja la afirmación
+   * falsa en pie con cara de revisada. El reclamo es el
+   * monto tras la marca («me da», «i get») y cierra la
+   * lista: es el último monto del turno, y los demás son
+   * los sumandos. */
+  const claimM745 = folded.match(/(me da|da un total de|i get|gives me|that makes|hace un total de)\s+\$?\s*(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)/);
+  if (claimM745 && /(sumo|sumar|suma|junto|juntar|add|plus|mas)\b/.test(folded) && amounts.length >= 3) {
+    const claimV745 = Math.round(parseNumberToken(claimM745[2]) * 100);
+    const dispAll745 = amounts.map((a) => disp(a));
+    const idx745 = dispAll745.lastIndexOf(claimV745);
+    if (idx745 === amounts.length - 1 && idx745 >= 2 && amounts.slice(0, idx745).every((a) => a.currency === amounts[idx745].currency)) {
+      const addends745 = amounts.slice(0, idx745);
+      const total745 = addends745.reduce((a, x) => a + disp(x), 0);
+      const list745 = addends745.map((a) => c.money(disp(a))).join(" + ");
+      return {
+        kind: "answer", family: "calculadora",
+        verdict: total745 === claimV745
+          ? L(c.lang, `Sí: ${list745} suman ${c.money(total745)}.`, `Yes: ${list745} add up to ${c.money(total745)}.`)
+          : L(c.lang, `No: ${list745} suman ${c.money(total745)}, no ${c.money(claimV745)}.`, `No: ${list745} add up to ${c.money(total745)}, not ${c.money(claimV745)}.`),
+        pieces: [...addends745.map((a, i) => ({ label: a.label || L(c.lang, `Monto ${i + 1}`, `Amount ${i + 1}`), minor: disp(a) })), { label: L(c.lang, "La suma", "The sum"), minor: total745 }],
+        note: L(c.lang, "Es aritmética de tu pregunta: no toqué tu libro.", "That's arithmetic from your question: I didn't touch your book."),
+        source: ["asesor.lectura"], lines: 0,
+      };
+    }
+  }
   // SUMA PURA: «si me regalaron 300…, 200… y 150, ¿cuánto sería?»
   // OLA 55: la suma pura oye su voz natural entera — «¿cuánto
   // son…?», «¿cuánto serían…?», «¿cuánto es A más B?», «how much
@@ -8973,7 +9002,24 @@ function calculadoraAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
   const dayDate692 = folded.match(/\b(?:january|february|march|april|may|june|july|august|september|october|november|december) (\d{1,2})(?:st|nd|rd|th)?\b/)
     ?? folded.match(/\b(\d{1,2}) de (?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\b/);
   const sumAmounts692 = dayDate692 ? amounts.filter((a) => disp(a) !== Number(dayDate692[1]) * 100) : amounts;
-  if (sumAmounts692.length >= 2 && (sumVoice55 || pureExpression) && !/[×÷]|\d\s*[-/]\s*\d/.test(folded)
+  /* OLA 745 (examen sellado, clase 4): LA VOZ DE JUNTAR —
+   * «si junto 120 de la quincena, 80 de un trabajito y 35
+   * que me devolvieron, ¿cuánto hago?», «if I put together
+   * 120…, how much is that?» traen los montos con su
+   * procedencia y el verbo de juntar: la suma pura no los
+   * oía porque su voz pedía «en total» o el «más» suelto.
+   * La voz de juntar entra cercada: con una cadencia a la
+   * vista («ahorro 50 al mes») la pregunta es de ritmo o
+   * de proyección, no de esta suma. */
+  const gatherVoice745 = /(junto|juntar|sumo|sumar|put together|add up|if i add)\b/.test(folded)
+    && !/(al mes|por mes|a la semana|por semana|a la quincena|al ano|por ano|cada|each|per month|per week|monthly|weekly|a month|a week)/.test(folded)
+    /* y con un porcentaje a la vista tampoco: «¿cuánto
+     * debo ahorrar para juntar $1,000 con un interés del
+     * 12%?» junta HACIA UNA META, y el 12% leído como
+     * monto le daba a la suma un segundo operando falso
+     * (TV-04, banco de tasa): la suma pura nunca trae %. */
+    && !/(\d\s*%|por ciento|porcentaje|percent)/.test(folded);
+  if (sumAmounts692.length >= 2 && (sumVoice55 || gatherVoice745 || pureExpression) && !/[×÷]|\d\s*[-/]\s*\d/.test(folded)
     && !/(\d|mil|millones|millon|thousand|millions|million|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(por|entre|menos|minus|times|divided)\b/.test(folded)) {
     const total = sumAmounts692.reduce((a, x) => a + disp(x), 0);
     return {
@@ -15672,6 +15718,17 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * cuya puerta corre después: esta cabeza cede. La misma
    * cesión vive en la cabeza de la factibilidad. */
   if (/\b50 ?[\/\-·.,]? ?30 ?[\/\-·.,]? ?20\b/.test(folded)) return null;
+  /* OLA 745 (examen sellado, clase 4): LA SUMA TRAÍDA NO
+   * ES UN GASTO — «si junto 120 de la quincena, 80 de un
+   * trabajito y 35 que me devolvieron, ¿cuánto hago?» y
+   * «si sumo 250, 300 y 200 me da 700, ¿no?» traen montos
+   * para SUMARLOS, no una compra que juzgar: esta cabeza
+   * sumaba las piezas (y hasta el resultado afirmado) y
+   * servía su veredicto de margen sobre una cuenta que
+   * nadie propuso gastar. Con el verbo de juntar o sumar
+   * a la vista y sin verbo de gasto ni objeto de compra,
+   * la cuenta es de la calculadora. */
+  if (amountsIn(raw, c.display).length >= 2 && /(junto|juntar|sumo|sumar|put together|add up|if i add)\b/.test(folded) && !/(comprar|comprarme|comprarlo|comprarla|gastar|gasto en|pagar por|pagar (el|la|los|las)\b|cuesta|cost|buy|spend|pay for|quiero|want|necesito|need)/.test(folded)) return null;
   /* OLA 654 (examen sellado): DOS FORMAS QUE NO SON UN
    * CHEQUEO — la ORDEN DE EDICIÓN («cámbiame la renta a 500
    * en el libro» servía el chequeo de los $500 como si
