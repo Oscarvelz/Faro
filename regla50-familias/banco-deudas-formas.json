@@ -107,5 +107,55 @@
   },
   "familia": "deudas",
   "id": "DUF-08"
+ },
+ {
+  "clase": "construccion",
+  "id": "DUF-09",
+  "familia": "deudas",
+  "es": "lo del banco cuánto me falta",
+  "en": "how much do I have left to pay on the bank loan?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "deudas",
+   "cifras": {
+    "es": [
+     "$4,000"
+    ],
+    "en": [
+     "$4,500"
+    ]
+   },
+   "sustancia": "OLA 739 (clase 4, la forma sellada de S-deudas-03): el préstamo nombrado SOLO por su prestamista no traía la palabra «préstamo» y la frase callaba en español, y en inglés el delegado servía la queda del mes ($100) como si fuera lo que falta del préstamo. La puerta del préstamo oye el nombre del prestamista; el veto del delegado calla su queda con referente de deuda. En español se sirve el préstamo nombrado ($4,000 de Banco); la gemela inglesa por su clase sirve el total de préstamos ($4,500). La forma inglesa sellada («the bank thing…») queda en silencio honesto: su robo está curado y su cifra espera el nombre del prestamista entre idiomas, declarado en el acta."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "DUF-10",
+  "familia": "deudas",
+  "es": "¿cuánto me tienen que devolver entre todos?",
+  "en": "how much do they have to pay me back altogether?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "deudas",
+   "cifras": [
+    "$250"
+   ],
+   "sustancia": "OLA 739 (clase 4, la forma sellada de S-deudas-06): el verbo de devolver dicho en total recibía la suma de las tres bolsas ($350) de la familia total cuando la pregunta pide solo lo que otros deben devolver. El total cede con el verbo de devolución y deudas sirve su bolsa por su rama nueva: el total de lo prestado vivo, $250."
+  }
+ },
+ {
+  "clase": "construccion",
+  "id": "DUF-11",
+  "familia": "deudas",
+  "es": "y de deudas cuánto ando debiendo entre todo",
+  "en": "and how much am I owing across everything",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "deudas",
+   "cifras": [
+    "$5,357"
+   ],
+   "sustancia": "OLA 739 (clase 4, la forma sellada de S-total-09): el gerundio del deber («ando debiendo», «am I owing») no lo oía la cesión de la 724 ni la puerta de deudas, y la totalidad servía la cifra de posiciones en español y el silencio en inglés. La cesión y la puerta oyen el gerundio en los dos idiomas, y la rama del total oye «everything»: deudas sirve su total de su fuente única, $5,357."
+  }
  }
 ]

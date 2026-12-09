@@ -14512,7 +14512,7 @@ function ausenciaAnswer(c: Ctx, folded: string): BankResult | null {
    * pregunta es el saldo que queda, y su casa es deudas. La
    * forma desnuda sin deuda nombrada (AU-03) sigue entera
    * aquí: lo que cede es la forma CON referente de deuda. */
-  if (/(falta por pagar|falta para pagar|faltan por pagar)/.test(folded) && /(prestamo|deuda|tarjeta|credito|loan|debt|card|credit)/.test(folded)) return null;
+  if (/(falta por pagar|falta para pagar|faltan por pagar)/.test(folded) && /(prestamo|deuda|tarjeta|credito|loan|debt|card|credit|banco|bank)/.test(folded)) return null;
   // ENMIENDA DE CANON (integración de la Ola 35): la canónica inglesa
   // «What hasn't shown up?» no entraba por la puerta («what haven»
   // no oye «hasn») — el barrido F2 de canon lo cazó; la copia no
@@ -16735,7 +16735,15 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
      * casa cede: deudas sirve su total de su fuente única. Lo
      * que me deben («owed», «me deben») no trae «i owe» ni
      * «cuanto debo» y sigue siendo bolsa de esta casa. */
-    && !/(cuanto (le )?debo|\bi owe\b)/.test(folded);
+    && !/(cuanto (le )?debo|\bi owe\b)/.test(folded)
+    /* OLA 739 (clase 4, el par total→deudas): el gerundio del
+     * deber dice lo mismo que su forma desnuda — «y de deudas
+     * cuánto ando debiendo entre todo» traía la marca de
+     * totalidad y esta casa servía su cifra de posiciones
+     * cuando la pregunta nombra SOLO la deuda. La cesión de
+     * la 724 se extiende al gerundio en los dos idiomas
+     * («ando/estoy debiendo», «am I owing / I'm owing»). */
+    && !/(ando|estoy|sigo|voy) debiendo|am i owing|i'?m owing|i am owing/.test(folded);
   /* PARES · RONDA 2 (2026-11-30) · LA EXCLUSIÓN MANDA: «solo lo
    * guardado, sin lo que me deben» no es el total — la palabra
    * que excluye deja una bolsa fuera y la pregunta es por la que
@@ -16779,6 +16787,19 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * la enumeración de bolsas no se toca. */
   const sentTotal731 = /(cuanto (le|les) he (mandado|enviado)|how much have i sent|how much did i send)/.test(folded);
   if (sentTotal731 && bagsNamed < 2) return null;
+  /* OLA 739 (clase 4, el par total→deudas): LA DEVOLUCIÓN
+   * DICHA EN TOTAL NO ES EL PATRIMONIO — «¿cuánto me tienen
+   * que devolver entre todos?», "how much do they have to
+   * pay me back altogether?" traen la marca de totalidad y
+   * esta casa servía la suma de las tres bolsas ($350) cuando
+   * la pregunta pide SOLO lo que otros deben devolver ($250):
+   * la bolsa de lo que me deben, dicha por su verbo, es de
+   * deudas, cuya rama de lo prestado sirve su total de su
+   * fuente. La enumeración de bolsas (dos o más) no se toca:
+   * esa sí pide el total por sus piezas. */
+  const paybackTotal739 = /(me tienen que devolver|tienen que devolverme|me deben devolver|have to pay me back|pay me back|owe me back)/.test(folded)
+    && /(entre tod|altogether|in total|en total|all together)/.test(folded);
+  if (paybackTotal739 && bagsNamed < 2) return null;
   /* OLA 621 · LA EXCLUSIÓN INVERTIDA, EN EL TOTAL (C47): «¿cuánto
    * tengo sin contar mis ahorros?» servía la bolsa excluida sola
    * ($200 de ahorros), porque nombrar la bolsa cedía la pregunta
@@ -18910,8 +18931,23 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
    * loanState y loanPays, la fuente de siempre de esta familia.
    * Con varios préstamos y ninguno nombrado, responde el total
    * con la pieza de cada uno: jamás elige uno en silencio. */
-  if (/(prestamo|loan)/.test(folded) && /(\bcuotas?\b|\bpagos?\b|\bqueda\b|\bresta\b|\bfalta\b|\bsaldo\b|\bdebo\b|he pagado|\bpague\b|\binstallments?\b|\bpayments?\b|still owe|\bleft\b|\bbalance\b|\bowe\b)/.test(folded)) {
-    const loans = loansOf(c.state).filter((x) => !x.archived);
+  /* OLA 739 (clase 4, el par total→deudas): la puerta oye
+   * también el préstamo nombrado SOLO por su prestamista —
+   * «lo del banco cuánto me falta» no trae la palabra
+   * «préstamo» y callaba entera, o su gemela con «por pagar»
+   * recibía el veredicto de las series que no llegaron. El
+   * nombre del prestamista (o una palabra de su nota) en la
+   * frase abre la misma puerta, con la misma guarda de
+   * siempre: hace falta además una palabra de cifra. */
+  const loans739 = loansOf(c.state).filter((x) => !x.archived);
+  const named739 = loans739.some((l) => foldQ(`${l.lender} ${l.note ?? ""}`).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !/^(prestamo|loan|del|de|el|la|mi|the|my|para|con)$/.test(w) && folded.includes(w)).length > 0);
+  /* La pregunta de si la cuota YA ESTÁ pagada no pide las
+   * cifras del préstamo: es de ya-pagué, y la puerta no abre
+   * para ella («la cuota del banco ya esta?» entraba por el
+   * nombre del prestamista con «cuota» y recibía el saldo). */
+  const yaPague739 = /(ya esta|ya quedo|ya pague|ya se pago|taken care of|already paid)/.test(folded);
+  if (!yaPague739 && (/(prestamo|loan)/.test(folded) || named739) && /(\bcuotas?\b|\bpagos?\b|\bqueda\b|\bresta\b|\bfalta\b|\bsaldo\b|\bdebo\b|he pagado|\bpague\b|\binstallments?\b|\bpayments?\b|still owe|\bleft\b|\bbalance\b|\bowe\b)/.test(folded)) {
+    const loans = loans739;
     if (loans.length) {
       const vw = (minor: number, cur: (typeof loans)[number]["currency"]) => convertMinor(minor, cur, c.display, c.rateE4);
       const nameOf = (l: (typeof loans)[number]) => l.lender;
@@ -19145,6 +19181,37 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
     if (!owed.length) return { kind: "answer", family: "deudas", verdict: L(c.lang, "Nadie te debe nada anotado: no hay préstamos dados vivos.", "Nobody owes you anything recorded: there are no live loans given."), pieces: [], note: null, source: ["cobros.mideben"], lines: 0 };
     return { kind: "answer", family: "deudas", verdict: L(c.lang, `Te deben ${owed.length} persona${owed.length === 1 ? "" : "s"}: en total ${c.money(owed.reduce((a, p) => a + p.left, 0))}. El mayor: ${owed[0].name}, ${c.money(owed[0].left)}.`, `${owed.length} ${owed.length === 1 ? "person owes" : "people owe"} you: ${c.money(owed.reduce((a, p) => a + p.left, 0))} in total. The biggest: ${owed[0].name}, ${c.money(owed[0].left)}.`), pieces: owed.slice(0, 4).map((p) => ({ label: p.name, minor: p.left })), note: null, source: ["cobros.mideben"], lines: owed.reduce((a, p) => a + p.active, 0) };
   }
+  /* OLA 739 (clase 4, el par total→deudas): EL VERBO DE
+   * DEVOLVER no tenía puerta — «¿cuánto me tienen que
+   * devolver entre todos?», "how much do they have to pay
+   * me back altogether?" nombran la misma bolsa que «¿cuánto
+   * me deben?» por su otro verbo, y callaban enteras (la
+   * totalidad las sacaba de total, y aquí ninguna rama oía
+   * el verbo). La rama sirve lo de la rama del total: la
+   * persona nombrada manda con su cifra o su revés, y sin
+   * nombre va el total de lo prestado vivo. */
+  if (/(me tienen que devolver|me tiene que devolver|tienen que devolverme|me deben devolver|have to pay me back|has to pay me back|pay me back|owe me back)/.test(folded)) {
+    const findIn739 = (rows: typeof owed) => rows.find((p) => {
+      const f = foldQ(p.name);
+      return f.length >= 3 && (folded.includes(f) || f.split(/\s+/).some((w) => w.length >= 4 && folded.includes(w)));
+    });
+    /* Con DOS personas nombradas («entre Alvin y Carlos
+     * cuánto me tienen que devolver») la pregunta es por la
+     * suma de las dos, no por la primera que se encuentre:
+     * la cifra sola de una sería una respuesta falsa con
+     * cara de exacta. Nombradas dos o más del lado de lo
+     * prestado, manda el total de abajo. */
+    const named739 = owed.filter((p) => {
+      const f = foldQ(p.name);
+      return f.length >= 3 && (folded.includes(f) || f.split(/\s+/).some((w) => w.length >= 4 && folded.includes(w)));
+    });
+    const p739 = named739.length === 1 ? named739[0] : null;
+    if (p739) return { kind: "answer", family: "deudas", verdict: L(c.lang, `${p739.name} te debe ${c.money(p739.left)}.`, `${p739.name} owes you ${c.money(p739.left)}.`), pieces: [{ label: p739.name, minor: p739.left }], note: null, source: ["cobros.mideben"], lines: p739.active };
+    const q739 = findIn739(owe);
+    if (q739) return { kind: "answer", family: "deudas", verdict: L(c.lang, `Al revés: ${q739.name} no te debe a ti — eres tú quien le debe ${c.money(q739.left)}.`, `The other way around: ${q739.name} doesn't owe you — you're the one who owes them ${c.money(q739.left)}.`), pieces: [{ label: q739.name, minor: q739.left }], note: null, source: ["cobros.mideben", "cobros.debo"], lines: q739.active };
+    if (!owed.length) return { kind: "answer", family: "deudas", verdict: L(c.lang, "Nadie te debe nada anotado: no hay préstamos dados vivos.", "Nobody owes you anything recorded: there are no live loans given."), pieces: [], note: null, source: ["cobros.mideben"], lines: 0 };
+    return { kind: "answer", family: "deudas", verdict: L(c.lang, `Te deben ${owed.length} persona${owed.length === 1 ? "" : "s"}: en total ${c.money(owed.reduce((a, p) => a + p.left, 0))}. El mayor: ${owed[0].name}, ${c.money(owed[0].left)}.`, `${owed.length} ${owed.length === 1 ? "person owes" : "people owe"} you: ${c.money(owed.reduce((a, p) => a + p.left, 0))} in total. The biggest: ${owed[0].name}, ${c.money(owed[0].left)}.`), pieces: owed.slice(0, 4).map((p) => ({ label: p.name, minor: p.left })), note: null, source: ["cobros.mideben"], lines: owed.reduce((a, p) => a + p.active, 0) };
+  }
   const findIn = (rows: typeof owed) => rows.find((p) => {
     const f = foldQ(p.name);
     return f.length >= 3 && (folded.includes(f) || f.split(/\s+/).some((w) => w.length >= 4 && folded.includes(w)));
@@ -19257,7 +19324,7 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
    * la rama (Carlos está en el lado contrario) quedaba sin
    * servir en inglés, con el español servido. La negación
    * entra en la puerta; el cuerpo de la rama no cambia. */
-  if (/(le debo|debo a|cuanto debo|i owe\b|don'?t owe|don t owe|do not owe)/.test(folded)) {
+  if (/(le debo|debo a|cuanto debo|i owe\b|don'?t owe|don t owe|do not owe|cuanto (ando|estoy|sigo|voy) debiendo|am i owing|i'?m owing|i am owing)/.test(folded)) {
     const p = findIn(owe);
     if (p) return { kind: "answer", family: "deudas", verdict: L(c.lang, `A ${p.name} le debes ${c.money(p.left)}.`, `You owe ${p.name} ${c.money(p.left)}.`), pieces: [{ label: p.name, minor: p.left }], note: null, source: ["cobros.debo"], lines: p.active };
     const q = findIn(owed);
@@ -19320,7 +19387,7 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
     // las palabras — «mi TARJETA cuanto debo» leía su «a » final como
     // la preposición y la rama del total moría en silencio. La
     // preposición se busca como palabra entera.
-    if (/(en total|total|todo|altogether)/.test(folded) || inclCards724 || !/\s(a|al|hacia)\s/.test(folded)) {
+    if (/(en total|total|todo|altogether|everything)/.test(folded) || inclCards724 || !/\s(a|al|hacia)\s/.test(folded)) {
       /* OLA 44 (D1) · LA DEUDA SE CUENTA DE UNA SOLA FUENTE: la
        * rama vieja sumaba personas + tarjetas del registro y no
        * veía ni los préstamos de entidades ni los saldos anotados

@@ -392,6 +392,14 @@ export function parseQuestion(raw: string, ctx: ParseCtx): ParsedQuestion | null
   // falta pagar, no la queda del mes: recibía los $530.01).
   if (intent === "left" && /(quedaba|quedaron|el mes pasado|last month|did i have left|was left)/.test(folded)) return null;
   if (intent === "left" && /(queda por (pagar|cobrar)|quedan por (pagar|cobrar)|left to pay)/.test(folded)) return null;
+  // OLA 739 (clase 4, el par total→deudas): la queda MEDIDA
+  // SOBRE UNA DEUDA no es la queda del mes — "the bank thing,
+  // how much do I have left on it" casaba con la queda y el
+  // delegado servía los $100 del mes como si fueran lo que
+  // falta del préstamo. Con el referente de deuda nombrado
+  // (el banco, el préstamo), el intento left calla: la cifra
+  // vive en deudas, por el nombre del prestamista.
+  if (intent === "left" && /(banco|bank|prestamo|loan)/.test(folded)) return null;
   // REGLA DE 50 DE LEFT (2026-12-03): el año NOMBRADO que no es
   // el corriente — «¿cuánto me queda para el año 2027?» recibía
   // la proyección del año en curso como si fuera la de 2027.

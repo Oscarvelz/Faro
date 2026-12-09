@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.739", date: "2026-12-09", level: "menor",
+    title: { es: "Las deudas se oyen también por el prestamista y por el verbo de devolver", en: "Debts are also heard by the lender's name and by the pay-back verb" },
+    points: {
+      es: ["Preguntar cuánto te falta de un préstamo nombrando solo al que te lo prestó ya trae lo que queda por pagar, con lo que fue y lo que ya pagaste. Y preguntar cuánto te tienen que devolver entre todos trae solo lo que otros te deben, sin mezclarlo con lo demás que hay."],
+      en: ["Asking how much you have left on a loan naming only the one who lent it now brings what's left to pay, with what it was and what you've already paid. And asking how much they have to pay you back altogether brings only what others owe you, without mixing it with everything else there is."],
+    },
+  },
+  {
     version: "1.3.738", date: "2026-12-09", level: "menor",
     title: { es: "El dinero ya es un tema del que se puede hablar entero", en: "Money is now a topic you can ask about as a whole" },
     points: {
