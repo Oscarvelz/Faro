@@ -58,5 +58,38 @@
   },
   "familia": "sintesis",
   "id": "SSF-04"
+ },
+ {
+  "clase": "construccion",
+  "en": "if I keep this up, does October end worse than September?",
+  "es": "si sigo así, ¿octubre termina peor que septiembre?",
+  "esperada": {
+   "cifras": [
+    "$1,000.45",
+    "$900"
+   ],
+   "familia": "sintesis",
+   "sustancia": "OLA 737 (clase 4, la forma sellada de S-sintesis-04): el cierre comparado se preguntaba en presente y con los meses nombrados, y la puerta del cierre no oía ni el verbo ni los nombres — en español contestaba el tramo y en inglés callaba. El cierre proyectado contra el cierre real, con su supuesto, es la respuesta.",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SSF-05"
+ },
+ {
+  "clase": "construccion",
+  "en": "but I'm doing better than last month, right?",
+  "es": "pero voy mejor que el mes pasado, ¿verdad?",
+  "esperada": {
+   "cifras": [
+    "$710",
+    "$750",
+    "$40"
+   ],
+   "familia": "sintesis",
+   "sustancia": "OLA 737 (la forma sellada de S-sintesis-07): la confirmación del tramo merece las dos piezas — en el tramo sí se va mejor, y el cierre proyectado al ritmo de hoy queda por encima del cierre real: la síntesis las enseña juntas en vez de confirmar la mitad.",
+   "tipo": "responde"
+  },
+  "familia": "sintesis",
+  "id": "SSF-06"
  }
 ]

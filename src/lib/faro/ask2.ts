@@ -19953,7 +19953,15 @@ function sintesisAnswer(c: Ctx, folded: string): BankResult | null {
    * REGLA DE 50 DE RELATOR (2026-12-03): el espejo inglés de
    * «voy bien» («am I doing well this month?») no estaba en
    * la puerta y callaba: entra con su forma. */
-  if (/(voy bien|voy mal|como va (el|mi) mes|how'?s (the|my) month (going|looking)|is my month (ok|going well)|am i doing well)/.test(folded)) {
+  if (/(voy bien|voy mal|como va (el|mi) mes|how'?s (the|my) month (going|looking)|is my month (ok|going well)|am i doing well)/.test(folded)
+    /* OLA 737 (clase 4 del examen sellado): la CONFIRMACIÓN
+     * del tramo («pero voy mejor que el mes pasado,
+     * ¿verdad?», «but I'm doing better than last month,
+     * right?») es de esta síntesis y caía a la comparación,
+     * que servía el tramo solo: la síntesis la contesta con
+     * las dos piezas a la vista — el tramo y el cierre
+     * proyectado contra el cierre real. */
+    || (/(voy (mejor|peor)|doing (better|worse)|going (better|worse))/.test(folded) && /(mes pasado|last month|anterior|previous)/.test(folded) && /(^(pero|but)\b|verdad|es cierto|\bright\b)/.test(folded))) {
     /* REGLA DE 50 DE SÍNTESIS (2026-12-03): el dominio manda
      * sobre la forma — «¿voy bien este mes en el trabajo?»
      * recibía la lectura del dinero: el voy bien de esta
@@ -19971,6 +19979,29 @@ function sintesisAnswer(c: Ctx, folded: string): BankResult | null {
     const nowB = spendTo(c.key, day);
     const thenB = spendTo(prevKey(c.key), day);
     const moreB = nowB >= thenB;
+    /* OLA 737: la forma de confirmación (voy mejor/peor)
+     * lleva la SEGUNDA pieza — el cierre proyectado contra
+     * el cierre real del mes pasado — porque el tramo y el
+     * cierre pueden decir cosas distintas, y la pregunta
+     * merece las dos a la vista. */
+    if (/(voy (mejor|peor)|doing (better|worse)|going (better|worse))/.test(folded) && /(^(pero|but)\b|verdad|es cierto|\bright\b)/.test(folded)) {
+      const daysIn737 = new Date(Number(c.key.slice(0, 4)), Number(c.key.slice(5, 7)), 0).getDate();
+      const proj737 = day > 0 ? Math.round((nowB / day) * daysIn737) : nowB;
+      const lastFull737 = spendTo(prevKey(c.key), null);
+      const projWorse737 = proj737 > lastFull737;
+      return {
+        kind: "answer", family: "sintesis",
+        verdict: L(c.lang, `En el tramo, ${moreB ? "no: vas por encima" : "sí: vas por debajo"} del mes pasado — llevas ${c.money(nowB)} contra ${c.money(thenB)} al día ${day} del mes pasado, ${c.money(Math.abs(nowB - thenB))} ${moreB ? "más" : "menos"}. Pero el cierre es otra pieza: a este ritmo el mes cierra en unos ${c.money(proj737)}, ${projWorse737 ? "por encima" : "por debajo"} del cierre real del mes pasado (${c.money(lastFull737)}). Las dos piezas a la vista: el tramo dice una cosa y el ritmo, estirado, ${projWorse737 === !moreB ? "dice otra" : "dice la misma"}.`, `On the stretch, ${moreB ? "no: you're running above" : "yes: you're running below"} last month — you stand at ${c.money(nowB)} vs ${c.money(thenB)} by day ${day} last month, ${c.money(Math.abs(nowB - thenB))} ${moreB ? "more" : "less"}. But the close is another piece: at this pace the month closes at about ${c.money(proj737)}, ${projWorse737 ? "above" : "below"} last month's actual close (${c.money(lastFull737)}). Both pieces in sight: the stretch says one thing and the pace, stretched out, ${projWorse737 === !moreB ? "says another" : "says the same"}.`),
+        pieces: [
+          { label: L(c.lang, `Este mes al día ${day}`, `This month by day ${day}`), minor: nowB },
+          { label: L(c.lang, `El mes pasado al día ${day}`, `Last month by day ${day}`), minor: thenB },
+          { label: L(c.lang, "El cierre proyectado", "The projected close"), minor: proj737 },
+          { label: L(c.lang, "El cierre del mes pasado", "Last month's close"), minor: lastFull737 },
+        ],
+        note: L(c.lang, "El supuesto, dicho: la proyección estira tu ritmo medido de estos días hasta fin de mes — si el ritmo cambia, el cierre cambia.", "The assumption, stated: the projection stretches your measured pace of these days to month's end — if the pace changes, the close changes."),
+        source: ["historial.stream", "estudio.flujo"], lines: 0,
+      };
+    }
     return {
       kind: "answer", family: "sintesis",
       verdict: L(c.lang, `${moreB ? "Vas gastando más que el mes pasado a estas alturas" : "Vas por debajo del mes pasado a estas alturas"}: llevas ${c.money(nowB)} contra ${c.money(thenB)} al día ${day} del mes pasado — diferencia de ${c.money(Math.abs(nowB - thenB))}. Ir bien o mal en lo demás (si la queda alcanza) te lo dice tu queda de hoy, no solo el ritmo.`, `${moreB ? "You're spending more than last month at this point" : "You're running below last month at this point"}: you stand at ${c.money(nowB)} vs ${c.money(thenB)} by day ${day} last month — a difference of ${c.money(Math.abs(nowB - thenB))}. Doing well or badly in the rest (whether your left holds) is told by today's left, not by pace alone.`),
@@ -20029,7 +20060,15 @@ function sintesisAnswer(c: Ctx, folded: string): BankResult | null {
    * («my projected close») — y el clima queda fuera: «¿qué
    * tiempo hará a fin de mes?» trae la marca de tiempo sin
    * sujeto de dinero y recibía el cierre proyectado. */
-  if (/(terminare|termino|acabare|acabo|cierre|cerrar|a fin de mes|fin de mes|como termin|will i end|finish (the|this) month|end of (the|this) month|end up|close (the|this) month|projected close|cierre proyectado)/.test(folded) && /(mes|month)/.test(folded) && !/(pagar|deuda|deudas|tarjeta|prestamo|loan|debt|pay off)/.test(folded)
+  /* OLA 737: el cierre también se pregunta en presente y con
+   * los meses NOMBRADOS («si sigo así, ¿octubre termina peor
+   * que septiembre?», «does October end worse than
+   * September?») — el verbo «termina» y el «end» desnudo no
+   * estaban, y la evidencia del mes pedía la palabra «mes»
+   * aun cuando los dos meses venían por su nombre. La
+   * evidencia por nombre solo vale con el mes en curso entre
+   * los nombrados: la rama compara contra el mes pasado. */
+  if (/(terminare|termino|termina|terminara|acabare|acabo|cierre|cerrar|a fin de mes|fin de mes|como termin|will i end|finish (the|this) month|end of (the|this) month|end up|close (the|this) month|projected close|cierre proyectado|does [a-z]+ end|end (worse|better|higher|lower))/.test(folded) && (/(mes|month)/.test(folded) || folded.includes(MONTH_WORDS_ES[Number(c.key.slice(5, 7)) - 1]) || folded.includes(MONTH_WORDS_EN[Number(c.key.slice(5, 7)) - 1].toLowerCase())) && !/(pagar|deuda|deudas|tarjeta|prestamo|loan|debt|pay off)/.test(folded)
     && !/(que tiempo|el clima|lluvia|llueve|weather|rain|sunny|cloudy)/.test(folded)
     // REGLA DE 50 DE LEFT (2026-12-03): «¿cuánto me queda para
     // fin de mes?» trae «fin de mes» pero pregunta por la QUEDA,

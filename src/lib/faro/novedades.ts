@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.737", date: "2026-12-09", level: "menor",
+    title: { es: "El cierre del mes se puede preguntar con los meses por su nombre", en: "The month's close can be asked with the months named" },
+    points: {
+      es: ["Preguntar si sigo así si el mes termina peor que el anterior, nombrando los dos meses, ya trae el cierre proyectado contra el cierre real, con el supuesto dicho. Y cuando se pide confirmar que se va mejor que el mes pasado, la respuesta enseña las dos piezas: el tramo hasta hoy y el cierre que el ritmo de hoy proyecta, que no siempre dicen lo mismo."],
+      en: ["Asking, if you keep this up, whether the month ends worse than the one before, naming both months, now brings the projected close against the actual close, with the assumption stated. And when you ask to confirm you're doing better than last month, the answer shows both pieces: the stretch so far and the close today's pace projects, which don't always say the same thing."],
+    },
+  },
+  {
     version: "1.3.736", date: "2026-12-09", level: "menor",
     title: { es: "El seguro no se cuenta como ahorro, y ya se dice", en: "Insurance doesn't count as savings, and now it's said" },
     points: {
