@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.741", date: "2026-12-09", level: "menor",
+    title: { es: "El Asesor ya oye «normalmente»: promedios medidos, no el mes en curso", en: "The Advisor now hears \"usually\": measured averages, not the current month" },
+    points: {
+      es: ["Preguntar cuánto gastas normalmente en algo, o cuánto se te va en un mes normalmente, ya trae tu promedio medido sobre tus meses anotados, con el mes en curso al lado, en vez de la suma de este mes. Y «cuánto se lo come el alquiler de mi sueldo» y «cuánto me sale la casa al mes» traen su parte y su costo medidos."],
+      en: ["Asking how much you usually spend on something, or how much normally goes out in a month, now brings your measured average over your recorded months, with the current month beside it, instead of this month's sum. And \"how much of my paycheck does rent eat up\" and \"how much does the house run me a month\" bring their measured share and cost."],
+    },
+  },
+  {
     version: "1.3.740", date: "2026-12-09", level: "grande",
     title: { es: "«En guardia»: tus avisos, reescritos y en su ventana", en: "\"On guard\": your notices, rewritten and in their window" },
     points: {

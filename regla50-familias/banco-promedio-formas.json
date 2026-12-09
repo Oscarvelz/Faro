@@ -71,5 +71,67 @@
    "cifras": [],
    "sustancia": "OLA 698 (control): el mes nombrado sin una línea no tiene ritmo que medir: la rama cede y la falta de dato lo dice; el ritmo del mes en curso no se sirve con su etiqueta."
   }
+ },
+ {
+  "id": "PRF-06",
+  "familia": "promedio",
+  "clase": "formas",
+  "es": "¿cuánto gasto al mes en el súper normalmente?",
+  "en": "how much do I usually spend a month on groceries?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "promedio",
+   "cifras": [
+    "$210"
+   ],
+   "sustancia": "OLA 741: «normalmente» es palabra de promedio — la media medida del súper ($210 sobre 3 meses), no el mes en curso de historia. En su libro sellado la gemela cae como vecina de presupuesto con la misma lectura."
+  }
+ },
+ {
+  "id": "PRF-07",
+  "familia": "promedio",
+  "clase": "formas",
+  "es": "de mi sueldo, ¿cuánto se lo come el alquiler?",
+  "en": "of my paycheck, how much does rent eat up?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "promedio",
+   "cifras": [
+    "30%",
+    "$30",
+    "$1,500"
+   ],
+   "sustancia": "OLA 741: la parte que se come un ciudadano del sueldo es la voz de las proporciones: la Renta ($450) es el 30% del ingreso típico ($1,500); el puente «alquiler» resuelve el concepto Renta."
+  }
+ },
+ {
+  "id": "PRF-08",
+  "familia": "promedio",
+  "clase": "formas",
+  "es": "la casa cuanto me sale al mes",
+  "en": "how much does the house run me a month",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "promedio",
+   "cifras": [
+    "$450"
+   ],
+   "sustancia": "OLA 741: «cuánto me sale» y «run me» son la voz del costo: la casa (su Renta) cuesta $450 al mes en promedio; el puente «house» resuelve la categoría Casa."
+  }
+ },
+ {
+  "id": "PRF-09",
+  "familia": "promedio",
+  "clase": "formas",
+  "es": "normalmente cuánto se me va en un mes",
+  "en": "how much normally goes out in a month",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "promedio",
+   "cifras": [
+    "$736.67"
+   ],
+   "sustancia": "OLA 741: sin ciudadano, la voz de lo normal mide la media del gasto entero: $736.67 en este libro (en el libro sellado de respaldo la misma forma mide $700, igual en sus tres meses)."
+  }
  }
 ]

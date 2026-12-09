@@ -5009,6 +5009,21 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
       considerSyn("grocery stores", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
       considerSyn("grocery shopping", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
     }
+    /* OLA 741 (examen sellado, cifras de promedio): «house» ES
+     * el rótulo de la calle de la categoría «Casa» — el mismo
+     * hueco que «groceries» por los alimentos: «how much does
+     * the house run me a month?» no resolvía filtro y la
+     * pregunta caía en el precio de la calle, donde su gemela
+     * española nombraba la casa del libro. Entra como sinónimo
+     * de la categoría VIVA, y no existe en libros sin ella.
+     * Trae el veto de su gemelo «alquiler»: donde el turno es
+     * de factibilidad («se puede…»), de apartado («separated»)
+     * o de precio del mundo («notary fee… deed»), «house» es
+     * una palabra incidental y el puente no se ofrece — el
+     * banco de pares cazó los tres robos el mismo día. */
+    if (c.lang === "en" && catFoldsH.includes("casa") && !/(se puede|puedo (hacer|comprar|pagar)|can i (afford|buy|pay)|afford|separado|separada|separated|apartado|apartada|set aside|notary|notario|deed|escritura)/.test(folded)) {
+      considerSyn("house", { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
+    }
     for (const s of cat.subs) {
       const fHere = foldQ(c.names.sub(s.id)).trim();
       const fOther = foldQ(otherNames.sub(s.id)).trim();
@@ -5149,6 +5164,22 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
   if (c.lang === "en") {
     for (const l of allLines(c)) {
       if (l.concept && foldQ(l.concept).trim() === "super") { consider("supermarket", { fn: (x) => x.concept === l.concept, desc: null }); break; }
+    }
+  }
+  /* OLA 741 (examen sellado, cifras de promedio): «alquiler»
+   * ES el nombre de la calle del concepto «Renta» — el mismo
+   * hueco que «supermarket» por el súper, en la otra lengua:
+   * «¿cuánto se lo come el alquiler?» no resolvía filtro y la
+   * parte del sueldo caía en el veredicto del nombre ausente,
+   * donde el inglés («rent») sí medía. Entra como candidato
+   * del concepto VIVO, y solo cuando el libro no trae su
+   * propio concepto «Alquiler» — ese nombre exacto manda.
+   * Con el mismo veto de su gemelo «house»: en la pregunta
+   * de factibilidad el alquiler nombrado es una condición,
+   * no el gasto que se suma. */
+  if (c.lang === "es" && !/(se puede|puedo (hacer|comprar|pagar)|can i (afford|buy|pay)|afford|separado|separada|separated|apartado|apartada|set aside|notary|notario|deed|escritura)/.test(folded) && !allLines(c).some((l) => l.concept && foldQ(l.concept).trim() === "alquiler")) {
+    for (const l of allLines(c)) {
+      if (l.concept && foldQ(l.concept).trim() === "renta") { consider("alquiler", { fn: (x) => x.concept === l.concept, desc: null }); break; }
     }
   }
   /* OLA 709 (examen sellado, cifras de contrafactual, su
@@ -17554,7 +17585,7 @@ function costoVidaAnswer(c: Ctx, folded: string): BankResult | null {
 
   /* LAS PROPORCIONES: «¿qué parte de lo que gano se va en X?» — la
    * parte se dice en su porcentaje Y en frecuencia natural. */
-  const parteVoice = /(que (porcentaje|parte|fraccion)|cuanto por ciento|que porciento|what (percentage|share|fraction)|how much of (my|mi))/.test(folded)
+  const parteVoice = /(que (porcentaje|parte|fraccion)|cuanto por ciento|que porciento|what (percentage|share|fraction)|how much of (my|mi)|cuanto se (lo|la) come|how much does .{1,24} eat up)/.test(folded)
     && /(gano|sueldo|salario|ingreso|income|salary|paycheck|earn)/.test(folded);
   if (parteVoice) {
     const filter = filterOf(c, folded) ?? synonymFilter();
@@ -17587,10 +17618,54 @@ function costoVidaAnswer(c: Ctx, folded: string): BankResult | null {
     };
   }
 
+  /* OLA 741 (examen sellado, clase 4, el par historia→promedio):
+   * LA VOZ DE LO NORMAL: «normalmente» ES una palabra de
+   * promedio — «¿cuánto gasto al mes en el súper normalmente?»,
+   * «normalmente cuánto se me va en un mes» pedían la media
+   * medida y recibían el mes en curso de historia, su silencio
+   * o el precio de la calle. La voz mide lo mismo que la del
+   * costo: con ciudadano, su promedio sobre sus meses con
+   * líneas y el mes en curso al lado; sin ciudadano, la media
+   * del gasto entero. Cercas: el ingreso con «normalmente» es
+   * de ingreso y no trae verbo de gasto, así que no entra; el
+   * mes nombrado y el futuro ceden, como en la puerta del
+   * promedio; y la forma desnuda sin «normalmente» («¿cuánto
+   * gasto al mes?») sigue siendo de historia, como fijó su
+   * banco (RE-27). */
+  const normalVoice741 = /(normalmente|normally|usually|por lo general|generally)/.test(folded)
+    && /(gast|spend|se me va|se va|goes out|going out)/.test(folded)
+    && !/(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december|mes pasado|last month|mes que viene|next month|sera|will be|gastare|gastaria|voy a gastar)/.test(folded);
+  if (normalVoice741) {
+    const filter = filterOf(c, folded) ?? synonymFilter();
+    if (filter) {
+      const m = monthlyAvgSpend(c, filter);
+      const name = labelFor(filter);
+      if (m.lines === 0) {
+        return { kind: "answer", family: "promedio", verdict: L(c.lang, `En ${name} no tienes líneas anotadas: no hay promedio que medir — no es que sea cero, es que el libro no guarda nada de eso.`, `You have no recorded lines in ${name}: there's no average to measure — it's not that it's zero, it's that the book holds none of it.`), pieces: [], note: null, source: ["historial.stream", "estudio.flujo"], lines: 0, actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow") };
+      }
+      const pool741 = allLines(c).filter((l) => isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && filter(l));
+      const pres741 = new Set(pool741.map((l) => l.monthKey)).size;
+      const thisMonth741 = (c.state.months[c.key]?.lines ?? []).filter((l) => l.active && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && filter(l)).reduce((a, l) => a + view(c, l), 0);
+      if (pres741 >= 1 && pres741 < m.months && !pool741.some((l) => l.kind === "subscription")) {
+        const avg741 = Math.round(pool741.reduce((a, l) => a + view(c, l), 0) / pres741);
+        return { kind: "answer", family: "promedio", verdict: L(c.lang, `En ${name} gastas normalmente ${c.money(avg741)} al mes, medido sobre ${pres741} mes${pres741 === 1 ? "" : "es"} con líneas suyas, no sobre los ${m.months} del libro. Este mes van ${c.money(thisMonth741)}.`, `On ${name} you normally spend ${c.money(avg741)} a month, measured over ${pres741} month${pres741 === 1 ? "" : "s"} with lines of its own, not over the book's ${m.months} months. This month it's at ${c.money(thisMonth741)}.`), pieces: [{ label: L(c.lang, `${name}, al mes`, `${name}, a month`), minor: avg741 }, { label: L(c.lang, "Este mes", "This month"), minor: thisMonth741 }], note: null, source: ["historial.stream"], lines: m.lines, actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow") };
+      }
+      return { kind: "answer", family: "promedio", verdict: L(c.lang, `En ${name} gastas normalmente ${c.money(m.avg)} al mes, medido sobre ${m.months} mes${m.months === 1 ? "" : "es"} anotados. Este mes van ${c.money(thisMonth741)}.`, `On ${name} you normally spend ${c.money(m.avg)} a month, measured over ${m.months} recorded month${m.months === 1 ? "" : "s"}. This month it's at ${c.money(thisMonth741)}.`), pieces: [{ label: L(c.lang, `${name}, al mes`, `${name}, a month`), minor: m.avg }, { label: L(c.lang, "Este mes", "This month"), minor: thisMonth741 }], note: null, source: ["historial.stream"], lines: m.lines, actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow") };
+    }
+    const mAll741 = monthlyAvgSpend(c, null);
+    if (mAll741.lines === 0) {
+      return { kind: "answer", family: "promedio", verdict: L(c.lang, "No tienes gastos anotados: no hay promedio que medir — no es que gastes $0.00, es que el libro no guarda gastos todavía.", "You have no recorded spending: there's no average to measure — it's not that you spend $0.00, it's that the book holds no spending yet."), pieces: [], note: null, source: ["historial.stream", "estudio.flujo"], lines: 0, actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow") };
+    }
+    return { kind: "answer", family: "promedio", verdict: L(c.lang, `Normalmente se te va ${c.money(mAll741.avg)} al mes, medido sobre ${mAll741.months} mes${mAll741.months === 1 ? "" : "es"} anotados — no es el mes en curso disfrazado: es tu media real.`, `Normally ${c.money(mAll741.avg)} goes out a month, measured over ${mAll741.months} recorded month${mAll741.months === 1 ? "" : "s"} — not the current month in disguise: your real mean.`), pieces: [{ label: L(c.lang, "Promedio al mes", "Monthly average"), minor: mAll741.avg }], note: null, source: ["historial.stream", "estudio.flujo"], lines: mAll741.lines, actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow") };
+  }
+
   /* ¿CUÁNTO ME CUESTA X / CUÁNTO GASTAMOS EN X AL MES?: el promedio
    * mensual de ese ciudadano, medido — la puerta del promedio no oía
-   * «cuesta» ni «gastamos». */
-  const cuestaVoice = /(cuanto (me |nos |se )?(cuesta|cuestan)|cuanto gastamos en|cuanto gasto en|cuanto se (me |nos )?va en|how much does .{1,30} cost|how much do (we|i) spend on|how much goes (on|to))/.test(folded)
+   * «cuesta» ni «gastamos». OLA 741: la voz gana «cuánto me sale»
+   * y el «run me» del inglés («la casa cuanto me sale al mes»,
+   * «how much does the house run me a month» caían en historia
+   * y en el precio de la calle). */
+  const cuestaVoice = /(cuanto (me |nos |se )?(cuesta|cuestan|sale|salen)|cuanto gastamos en|cuanto gasto en|cuanto se (me |nos )?va en|how much does .{1,30} cost|how much does .{1,30} run me|how much do (we|i) spend on|how much goes (on|to))/.test(folded)
     && /(al mes|por mes|mensual|per month|monthly|a month|each month|every month)/.test(folded);
   if (cuestaVoice) {
     const filter = filterOf(c, folded) ?? synonymFilter();

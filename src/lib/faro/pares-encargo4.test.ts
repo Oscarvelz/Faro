@@ -231,6 +231,23 @@ import type { LedgerState, Line } from "./types.ts";
  * deuda en el acta de contrafactual. Ninguna frase cae
  * nueva; el bien no se mueve.
  *
+ * LA ENMIENDA DE LA OLA 741 (examen sellado, clase 4, el par
+ * historia→promedio, 2026-12-09): la foto se movió a bien
+ * 1.112 · mal 187 · sin 583, y la vecina historia a 94 · 28 ·
+ * 73. Se movieron CUATRO frases, las cuatro de silencio a
+ * bien, probadas por diferencia frase a frase contra el clon
+ * del motor sin las piezas de la ola: las sumas de un período
+ * sobre «my house» (05-en-0033, 05-en-0054, 05-en-0086) y
+ * sobre «el alquiler de mi cuarto» (05-es-0009), que los
+ * puentes nuevos («house» por la categoría Casa, «alquiler»
+ * por el concepto Renta) por fin resuelven. La misma
+ * diferencia cazó tres robos de los puentes sin su veto
+ * (una de ahorros con «separated», una de factibilidad con
+ * «se puede… para el alquiler del local» y un precio del
+ * mundo con «notary fee… house deed»): los puentes nacieron
+ * con ese veto y las tres frases quedaron donde estaban.
+ * Ningún bien se perdió en ningún grupo.
+ *
  * LO QUE ESTA CERCA ES: material de diseño, como los bancos 1
  * y 2 — vigila regresiones; la generalización la mide el examen
  * de decisión ciego, una sola corrida. */
@@ -319,8 +336,8 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
   it("el banco llega entero: 941 pares, 1.882 frases", () => {
     assert.equal(total.bien + total.mal + total.sin, 1882);
   });
-  it("el total queda donde la adjudicación lo dejó: bien 1.108 · mal 187 · sin 587 (1.3.692, clase 3 de cifras de proyección: la llegada con «guardo» cede de la caminata a la proyección, la meta ya no lee el monto del ritmo como su blanco, la cola sin signo del hipotético cede la suma del guardado con ritmo y horizonte, y el mes con su día es el horizonte en ese día — diez frases vecinas de la proyección que callaban o caían mal pasan a bien; ningún bien se perdió en ningún grupo)", () => {
-    assert.deepEqual(total, { bien: 1108, mal: 187, sin: 587 });
+  it("el total queda donde la adjudicación lo dejó: bien 1.112 · mal 187 · sin 583 (1.3.741, examen sellado clase 4: los puentes «house» y «alquiler» resuelven cuatro sumas de un período que callaban — tres inglesas de la casa y una del alquiler — y pasan a bien; ningún bien se perdió en ningún grupo)", () => {
+    assert.deepEqual(total, { bien: 1112, mal: 187, sin: 583 });
   });
   it("meta verdadera: bien 450 · mal 61 · sin 235 de 746 (1.3.679: dos llegadas con «reach» e «in <month>» que la proyección servía mal quedan en silencio honesto por la cesión de la llegada; el bien no se movió)", () => {
     assert.deepEqual(suma(["meta"], "verdadera"), { bien: 450, mal: 61, sin: 235 });
@@ -333,6 +350,6 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
     assert.deepEqual(porLado.get("factibilidad · vecina"), { bien: 70, mal: 22, sin: 106 });
     assert.deepEqual(porLado.get("proyeccion · vecina"), { bien: 130, mal: 19, sin: 29 });
     assert.deepEqual(porLado.get("respaldo · vecina"), { bien: 83, mal: 30, sin: 63 });
-    assert.deepEqual(porLado.get("historia · vecina"), { bien: 90, mal: 28, sin: 77 });
+    assert.deepEqual(porLado.get("historia · vecina"), { bien: 94, mal: 28, sin: 73 });
   });
 });
