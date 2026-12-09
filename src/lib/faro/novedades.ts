@@ -50,6 +50,14 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.731", date: "2026-12-09", level: "menor",
+    title: { es: "El bolsillo del banco, lo mandado y la sobra del mes ya se oyen", en: "The bank pocket, what you sent and the month's left-over are now heard" },
+    points: {
+      es: ["Preguntar cuánto queda en el bolsillo del banco ya da ese bolsillo, y no la queda del mes; preguntar cuánto le has mandado a alguien en total cuenta los envíos también en inglés; y «¿qué me sobra de octubre?» da la queda de octubre, no otra resta. El dinero de otra persona se declara como ajeno en los dos idiomas."],
+      en: ["Asking how much is left in the bank pocket now gives that pocket, not the month's left; asking how much you've sent someone in total counts the sends in English too; and \"what's left over from October?\" gives October's left, not a different subtraction. Someone else's money is declared as theirs in both languages."],
+    },
+  },
+  {
     version: "1.3.730", date: "2026-12-09", level: "menor",
     title: { es: "«¿Cuándo se vence?» y «la próxima cuota» ya se oyen", en: "\"When is it due?\" and \"my next installment\" are now heard" },
     points: {

@@ -51,5 +51,20 @@
   "familia": "left",
   "id": "LFF-04",
   "tipo": "responde"
+ },
+ {
+  "clase": "construccion",
+  "en": "what's left over from October?",
+  "es": "¿cuánto me sobra de octubre?",
+  "esperada": {
+   "cifras": [
+    "$530.01"
+   ],
+   "familia": "total",
+   "sustancia": "OLA 731 (clase 4, las formas selladas de S-promedio-10 y S-sintesis-09): la sobra con el mes nombrado es la queda de ese mes ($530.01 en este libro), no la resta de lo libre; la sobra a secas sigue en free (FR-05).",
+   "tipo": "responde"
+  },
+  "familia": "left",
+  "id": "LFF-05"
  }
 ]

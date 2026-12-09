@@ -218,6 +218,13 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
       // gemela de free).
       /how much (?:(?!road|way).){0,24}\bleft\b/,
       /\bque me queda/,
+      // OLA 731 (clase 4): la sobra con su «qué» («¿qué me
+      // sobra de octubre?») y la inglesa con el mes detrás
+      // («what's still left of October?») no casaban con
+      // ninguna lista y callaban; son la queda del mes que
+      // nombran, y la regla del mes de abajo las juzga.
+      /\bque me sobra/,
+      /what'?s (still )?left (of|from)/,
       /what do i have left/,
       /what'?s left\b/,
       /\bmi queda\b/,
@@ -413,6 +420,23 @@ export function parseQuestion(raw: string, ctx: ParseCtx): ParsedQuestion | null
     domingo: 0, lunes: 1, martes: 2, miercoles: 3, jueves: 4, viernes: 5, sabado: 6,
     sunday: 0, monday: 1, tuesday: 2, wednesday: 3, thursday: 4, friday: 5, saturday: 6,
   };
+  /* OLA 731 (clase 4, el grupo del total): LA SOBRA CON MES
+   * NOMBRADO ES LA QUEDA DE ESE MES — «¿cuánto me sobra de
+   * octubre?» y «what's left over from October?» caían en la
+   * resta de lo libre, que es otra cifra con otra casa, y sus
+   * hermanas («¿qué me sobra…?», «what's still left of…?»)
+   * callaban. Si el mes nombrado es el que corre, la forma es
+   * de la queda; si es otro mes, el delegado no disfraza la
+   * queda de este con el nombre de otro: no se clasifica. La
+   * sobra a secas («¿cuánto me sobra?») sigue en free, su casa
+   * asentada (FR-05). */
+  if ((intent === "free" || intent === "left") && /(me sobra|sobra de|sobraria|left over|still left)/.test(folded)) {
+    const m731 = folded.match(/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/);
+    if (m731) {
+      if (MONTH_NUM_R[m731[1]] === Number(ctx.today.slice(5, 7))) intent = "left";
+      else return null;
+    }
+  }
   let day: number | null = dayMatch ? Math.min(31, Math.max(1, Number(dayMatch[1]))) : null;
   let month: number | null = null;
   let weekday: number | null = null;

@@ -871,6 +871,14 @@ function flujoCanonAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
 }
 
 function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
+  /* OLA 731 (clase 4, el grupo del total): LA QUEDA DEL MES EN
+   * INGLÉS NO ES EL STOCK — «how much have I got left this
+   * month?» recibía el total de ahorros porque la boca del
+   * «have I got» la traía a este asiento, mientras su gemela
+   * española («¿cuánto me queda este mes?») va a la queda. La
+   * queda con su mes nombrado cede entera; lo guardado
+   * nombrado («have I got in savings») no se toca. */
+  if (c.lang === "en" && /\bleft\b/.test(folded) && /(this month|for the month|of the month)/.test(folded) && !/(savings|saved|set aside)/.test(folded)) return { kind: "unknown" };
   /* OLA 653 (examen sellado): TRES FORMAS QUE EL STOCK
    * ROBABA. (1) EL RENDIMIENTO DEL RETIRO — «¿cuánto me
    * rinde lo del retiro al año?» recibía el stock del
@@ -16451,7 +16459,15 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * puerta cede entera. */
   if (/(en dias|cuantos dias|how many days|in days|vacaciones|vacation|dias libres|days off)/.test(folded)) return null;
   const bare = folded.replace(/[¿?¡!.,;]/g, "").replace(/\s+/g, " ").trim();
-  const classNamed = /(en (mis? |el |la )?(ahorr|retiro|emergencia|meta|cuentas?|banco)|de (mis? )?ahorros|in (my )?(savings|retirement|accounts?))/.test(folded);
+  /* OLA 731 (clase 4): EL BOLSILLO DEL BANCO ES LA CLASE DE
+   * LAS CUENTAS — «¿y cuánto me queda en el bolsillo del
+   * banco?», «how much is left in the bank pocket?» nombraban
+   * el bolsillo de las cuentas sin que la clase casara («en el
+   * bolsillo del» rompe la adyacencia de «en el banco»), y la
+   * queda del mes se servía por el bolsillo. El bolsillo a
+   * secas sigue siendo el dinero de todos los días (LF-06):
+   * solo el bolsillo CON banco o cuenta nombra la clase. */
+  const classNamed = /(en (mis? |el |la )?(ahorr|retiro|emergencia|meta|cuentas?|banco)|de (mis? )?ahorros|in (my )?(savings|retirement|accounts?)|bolsillo (del|de la) (banco|cuenta)|bank pocket|pocket (at|in) the bank)/.test(folded);
   /* OLA 663 (examen sellado, cifras de total): LA PLATA NO EXISTÍA
    * PARA ESTA PUERTA. «sumame toda mi plata», «toda mi plata
    * junta, ¿a cuánto llega?», «mi plata toda cuanto es» y «¿cuánta
@@ -16608,6 +16624,16 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
     || /how much (money|cash) do i have saved\b/.test(folded)
     || /how much do i have saved\b/.test(folded);
   if (savedMoney729 && bagsNamed < 2) return null;
+  /* OLA 731 (clase 4, el grupo del total): LO MANDADO NO ES EL
+   * PATRIMONIO — «how much have I sent my mom altogether?»
+   * entraba por la totalidad («altogether», la palabra que la
+   * 724 trajo para las deudas) y recibía la suma de las tres
+   * bolsas cuando la pregunta pide lo ENVIADO a una persona:
+   * eso es de remesas, cuya puerta española ya servía su
+   * gemela. El verbo de mandar con su totalidad cede entero;
+   * la enumeración de bolsas no se toca. */
+  const sentTotal731 = /(cuanto (le|les) he (mandado|enviado)|how much have i sent|how much did i send)/.test(folded);
+  if (sentTotal731 && bagsNamed < 2) return null;
   /* OLA 621 · LA EXCLUSIÓN INVERTIDA, EN EL TOTAL (C47): «¿cuánto
    * tengo sin contar mis ahorros?» servía la bolsa excluida sola
    * ($200 de ahorros), porque nombrar la bolsa cedía la pregunta
@@ -23325,8 +23351,20 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
    * la declaración no inventa el dato — lo nombra ausente, que es
    * el oficio de esta familia. La cerca de la ola 74 se enmienda
    * con esta razón. */
-  if ((/(cuanto (dinero )?(tiene|guarda|ahorra|gana|cobra|debe)|cuanto le pagan|cuanto gana|cuanto cobra|cuanto debe|cuanto deberia|how much should|how much (money )?does |what does .{0,28}(make|earn)|what is .{0,28}(debt|salary)|deuda de|sueldo de|salario de|el ahorro de|el saldo de|pension)/.test(folded)
-    && /(mi (mama|papa|hermano|hermana|esposa|esposo|hijo|hija|madre|padre|tio|tia|primo|prima|abuelo|abuela|suegro|suegra|sobrino|sobrina|vecino|vecina|socio|socia|novio|novia|jefe|competencia)|my (mom|dad|mother|father|brother|sister|wife|husband|son|daughter|uncle|aunt|cousin|grandpa|grandma|partner|neighbor|boss|nephew|niece|competitor)|don |dona |mr\.|mrs\.|senor |senora |el vigilante|el guardia|the (security )?guard|the cashiers|los cajeros|la duena|el dueno|el equipo|el club|la empresa|the team|the company)/.test(folded)
+  /* OLA 731 (clase 4, el grupo del total): TRES BOCAS QUE LA
+   * DECLARACIÓN NO OÍA. (1) «how much FREE money does my mom
+   * have?» — el «free» entre el cuánto y el «does» rompía la
+   * boca inglesa y la resta de lo libre DEL DUEÑO se servía
+   * como si fuera la de la madre. (2) «¿cuánto le queda a mi
+   * novia este mes?» — el verbo de la queda no estaba entre
+   * los de esta boca: la española callaba y la inglesa servía
+   * MI queda como suya; la queda de un pariente nombrado es
+   * el mismo dato ausente (los bancos de la casa la fijan como
+   * abstención, y esta declaración ES la abstención con su
+   * razón). (3) La novia y el novio ingleses («girlfriend»,
+   * «boyfriend») no estaban en la lista de parientes. */
+  if ((/(cuanto (dinero )?(tiene|guarda|ahorra|gana|cobra|debe)|cuanto le pagan|cuanto gana|cuanto cobra|cuanto debe|cuanto deberia|cuanto (le|les) queda a|how much should|how much (free money |money )?does |what does .{0,28}(make|earn)|what is .{0,28}(debt|salary)|deuda de|sueldo de|salario de|el ahorro de|el saldo de|pension)/.test(folded)
+    && /(mi (mama|papa|hermano|hermana|esposa|esposo|hijo|hija|madre|padre|tio|tia|primo|prima|abuelo|abuela|suegro|suegra|sobrino|sobrina|vecino|vecina|socio|socia|novio|novia|jefe|competencia)|my (mom|dad|mother|father|brother|sister|wife|husband|son|daughter|uncle|aunt|cousin|grandpa|grandma|partner|neighbor|boss|nephew|niece|competitor|girlfriend|boyfriend)|don |dona |mr\.|mrs\.|senor |senora |el vigilante|el guardia|the (security )?guard|the cashiers|los cajeros|la duena|el dueno|el equipo|el club|la empresa|the team|the company)/.test(folded)
     /* La persona manda sobre SU dinero, no aparece de pasada en
      * el propósito de lo mío: «how much do I have saved… for my
      * niece's course?» pregunta por mi stock (ahorros), con la
@@ -23370,7 +23408,7 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
      * servía como si fuera la del hermano. El dinero nombrado en
      * posesivo de un pariente es dinero de otra persona, con o
      * sin verbo de ganar. */
-    || (/(my (mom|dad|mother|father|brother|sister|wife|husband|son|daughter|uncle|aunt|cousin|grandpa|grandma|partner|neighbor|boss|nephew|niece)'s (free money|money|savings|balance|cash|salary|debt))/.test(folded)
+    || (/(my (mom|dad|mother|father|brother|sister|wife|husband|son|daughter|uncle|aunt|cousin|grandpa|grandma|partner|neighbor|boss|nephew|niece|girlfriend|boyfriend)'s (free money|money|savings|balance|cash|salary|debt))/.test(folded)
       && !pastOwn)
     /* La persona del libro con su cuenta en posesivo (la cura de
      * arriba): el nombre no necesita parentesco, necesita dueño. */
@@ -25455,7 +25493,19 @@ function answerSingle(
    * («¿cuántas veces aparté dinero?» es su abstención asentada,
    * FR-27 — la primera red de la ola lo cazó y la boca se
    * estrechó a esta forma). */
-  if (!isFreeTrap && !esGuardarPregunta && !cargoOrigenVeto && !origenVoice67 && !sinGastoMundo && !deudaRank67 && !insistenciaVedada641(folded) && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set[ -]aside|cushion|emergency fund|emergencia|emergencias|emergency|emergencies|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|cuanta (plata|lana|dinero|billete|efectivo)|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me|add up|adds up|come to)/.test(folded)) || /(cuant[oa] (suma|suman|tengo|hay|queda) en|how much (do i have|is) in|how much have i got|how much[^?]{0,30}stashed in)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
+  /* OLA 731 (clase 4): dos guardas de esta puerta. (1) LA QUEDA
+   * DEL MES EN INGLÉS no entra a este asiento: «how much have
+   * I got left this month?» casaba con el «how much have i
+   * got» de la tercera alternación y el asiento devolvía su
+   * silencio o su stock, matando el turno antes de que el
+   * delegado sirviera la queda — su gemela española nunca
+   * entra aquí y llega a la queda, como debe. (2) EL BOLSILLO
+   * DEL BANCO sí entra: «¿cuánto me queda en el bolsillo del
+   * banco?», «how much is left in the bank pocket?» nombran
+   * el bolsillo de las cuentas y su casa es este asiento, no
+   * la queda del mes. */
+  const enLeftMonth731 = c.lang === "en" && /\bleft\b/.test(folded) && /(this month|for the month|of the month)/.test(folded) && !/(savings|saved|set aside)/.test(folded);
+  if (!enLeftMonth731 && !isFreeTrap && !esGuardarPregunta && !cargoOrigenVeto && !origenVoice67 && !sinGastoMundo && !deudaRank67 && !insistenciaVedada641(folded) && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set[ -]aside|cushion|emergency fund|emergencia|emergencias|emergency|emergencies|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|cuanta (plata|lana|dinero|billete|efectivo)|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me|add up|adds up|come to)/.test(folded)) || /(cuant[oa] (suma|suman|tengo|hay|queda) en|how much (do i have|is) in|how much have i got|how much[^?]{0,30}stashed in|cuant[oa] (me |te )?queda en (el|la) bolsillo (del|de la) (banco|cuenta)|how much (do i have|is)( left)? in the (bank )?pocket)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
     // OLA 49 (F6): el rendimiento se juzga antes que el stock —
     // «¿cuánto interés he ganado en mis ahorros?» no es una
     // pregunta por el stock, y recibirlo era contestar otra cosa.

@@ -112,5 +112,31 @@
   "familia": "falta",
   "id": "FAF-07",
   "tipo": "vecina"
+ },
+ {
+  "clase": "construccion",
+  "en": "how much free money does my mom have?",
+  "es": "¿cuánto tiene libre mi mamá?",
+  "esperada": {
+   "cifras": [],
+   "familia": "falta",
+   "sustancia": "OLA 731 (clase 4, la forma sellada de S-free-11): lo libre de mi mamá no vive en mi libro y se declara en los dos idiomas; el «free» inglés entre el cuánto y el «does» rompía la boca y mi resta se servía como suya.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FAF-08"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much does my girlfriend have left this month?",
+  "es": "¿cuánto le queda a mi novia este mes?",
+  "esperada": {
+   "cifras": [],
+   "familia": "falta",
+   "sustancia": "OLA 731 (clase 4, la forma sellada de S-left-15): la queda de la novia no vive en este libro y se declara en los dos idiomas; el verbo de la queda y la novia inglesa («girlfriend») no estaban en las bocas de la familia.",
+   "tipo": "responde"
+  },
+  "familia": "falta",
+  "id": "FAF-09"
  }
 ]

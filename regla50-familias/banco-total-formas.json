@@ -125,5 +125,35 @@
    ],
    "sustancia": "OLA 663: el saludo no se traga la pregunta — con «plata» como con «dinero», el total se sirve y el saludo se honra delante («Hola. En total tienes…»). Así se adjudicó el sellado S-social-14: su etiqueta de falta-dato nace de creer que el examen no trae libro, y el libro de social sí trae líneas (su total verdadero es $1,050.00)."
   }
+ },
+ {
+  "clase": "construccion",
+  "en": "how much have I got left this month?",
+  "es": "¿cuánto me queda este mes?",
+  "esperada": {
+   "cifras": [
+    "$290.01"
+   ],
+   "familia": "total",
+   "sustancia": "OLA 731 (clase 4, la forma sellada de S-calculadora-11): la queda del mes en inglés con el «have I got» entraba al asiento de ahorros y recibía su stock o su silencio; la guarda de la puerta lo deja pasar y el delegado sirve la queda, como su gemela española.",
+   "tipo": "responde"
+  },
+  "familia": "total",
+  "id": "TOF-09"
+ },
+ {
+  "clase": "construccion",
+  "en": "how much have I sent my mom altogether?",
+  "es": "¿cuánto le he mandado a mi mamá en total?",
+  "esperada": {
+   "cifras": [
+    "$320"
+   ],
+   "familia": "remesas",
+   "sustancia": "OLA 731 (clase 4, la forma sellada de S-extremos-09): lo mandado a una persona no es el patrimonio aunque traiga su totalidad («altogether», «en total»): el total cede y remesas cuenta los envíos, $320 a Mamá en este libro.",
+   "tipo": "responde"
+  },
+  "familia": "total",
+  "id": "TOF-10"
  }
 ]
