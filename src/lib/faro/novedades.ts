@@ -50,6 +50,19 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.743",
+    date: "2026-12-09",
+    level: "menor",
+    title: {
+      es: "El Asesor confirma meses y aclara a quién le debes",
+      en: "The Advisor confirms months and clears up who you owe",
+    },
+    points: {
+      es: ["Si preguntas «¿agosto fue mi peor mes?», el Asesor contesta sí o no con las dos cifras, y «¿cuánto le tengo que pagar a Alvin?» se responde desde tus deudas, con el revés cuando es él quien te debe a ti."],
+      en: ["If you ask \"was August my worst month?\", the Advisor answers yes or no with both figures, and \"how much do I have to pay Alvin?\" is answered from your debts, the other way around when he's the one who owes you."],
+    },
+  },
+  {
     version: "1.3.742",
     date: "2026-12-09",
     level: "menor",

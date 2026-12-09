@@ -7303,6 +7303,27 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
      * corona la robaba. La cesión devuelve la frase a su
      * foto: historia la suma o la calla, nunca la corona. */
     if (/(en que mes|mejor mes|peor mes|best month|worst month)/.test(folded) && !/(cuanto entro|que entro|what came in|how much came in)/.test(folded)) {
+      /* OLA 743 (examen sellado, clase 4): DOS CESIONES DE LA
+       * CORONA. La forma «¿en qué mes se me fue más en…?» es el
+       * año del gasto de un ciudadano (estacionalidad, ET-02),
+       * no el mes neto: la corona la coronaba con la diferencia
+       * de entradas y salidas porque su cesión vieja solo oía
+       * los verbos de gastar. Y la CONFIRMACIÓN de un mes
+       * nombrado («¿agosto fue mi peor mes?») no pide la
+       * corona: nombra un mes y pide el sí o el no contra el
+       * año del gasto — la misma familia la contesta con las
+       * dos cifras. La corona desnuda («¿cuál fue mi peor
+       * mes?», CM-15/16) no trae mes nombrado ni «se me fue»
+       * y se queda aquí. */
+      if (/(en que mes|which month)/.test(folded) && /(se me fue|se fue)/.test(folded)) return null;
+      {
+        let named743 = false;
+        for (let i = 1; i <= 12; i++) {
+          const [esN, enN] = MONTH_LABELS[String(i)];
+          if (new RegExp(`(^|[^a-z])${esN}([^a-z]|$)`).test(folded) || new RegExp(`(^|[^a-z])${enN.toLowerCase()}([^a-z]|$)`).test(folded)) named743 = true;
+        }
+        if (named743 && /(fue|was)\b/.test(folded)) return null;
+      }
       const keys = Object.keys(c.state.months).filter((k) => k <= c.key).sort();
       if (keys.length >= 2) {
         const bySpend = /(gaste mas|gaste menos|spent (the )?most|spent (the )?least)/.test(folded);
@@ -11689,13 +11710,73 @@ function estacionalidadAnswer(c: Ctx, folded: string): BankResult | null {
    * tema oye «sale». La temporada con su estreno nombrado
    * saca la frase de la familia entera. */
   if (/(nueva temporada|new season)/.test(folded)) return null;
+  /* OLA 743 (examen sellado, clase 4): LA CONFIRMACIÓN DEL
+   * MES NOMBRADO — «¿agosto fue mi peor mes?», «was August
+   * my worst month?» no preguntan cuál fue el mes extremo:
+   * nombran uno y piden el sí o el no contra el año del
+   * gasto, con las dos cifras (la del extremo y la del mes
+   * nombrado). La corona de comparar cede la forma en su
+   * rama; aquí se contesta con la medida de esta familia
+   * (el gasto, no la diferencia). «Peor» es el mes de más
+   * gasto y «mejor» el de menos, en la voz de la familia
+   * (el más fuerte y el más suave). El mes nombrado se lee
+   * en su año más reciente anotado; sin ese mes en el
+   * libro, la ausencia se nombra. */
+  if (/(peor|mejor|worst|best|mas fuerte|mas suave|strongest|softest|biggest|smallest)/.test(folded)
+    && /(fue|es|was|is)\b/.test(folded) && /(mes|month)\b/.test(folded)
+    && !/(va a ser|sera|going to be|will be)/.test(folded)) {
+    let namedIdx743 = -1;
+    for (let i = 1; i <= 12; i++) {
+      const [esM, enM] = MONTH_LABELS[String(i)];
+      if (new RegExp(`(^|[^a-z])${esM}([^a-z]|$)`).test(folded) || new RegExp(`(^|[^a-z])${enM.toLowerCase()}([^a-z]|$)`).test(folded)) namedIdx743 = i;
+    }
+    if (namedIdx743 > 0) {
+      const filter743 = filterOf(c, folded);
+      const byMonth743 = new Map<string, number>();
+      for (const mk of Object.keys(c.state.months)) {
+        let sum = 0;
+        for (const l of c.state.months[mk].lines) {
+          if (!isOut(l) || roleOf(c.state, l.categoryId) === "savings") continue;
+          if (filter743 && !filter743(l)) continue;
+          sum += view(c, l);
+        }
+        if (sum > 0) byMonth743.set(mk, sum);
+      }
+      if (byMonth743.size) {
+        const label743 = (mk: string) => { const [y, m] = mk.split("-").map(Number); return `${MONTH_LABELS[m][c.lang === "en" ? 1 : 0]} ${y}`; };
+        const namedKeys743 = [...byMonth743.keys()].filter((k) => Number(k.slice(5, 7)) === namedIdx743).sort();
+        if (!namedKeys743.length) {
+          return {
+            kind: "answer", family: "estacionalidad",
+            verdict: L(c.lang, `De ${MONTH_LABELS[namedIdx743][0]} no tienes ningún mes anotado con gasto: sin ese mes en tu libro no hay confirmación que dar.`, `You have no recorded month of ${MONTH_LABELS[namedIdx743][1]} with spending: with no such month in your book there's no confirmation to give.`),
+            pieces: [], note: null, source: ["historial.stream"], lines: 0,
+          };
+        }
+        const nk743 = namedKeys743[namedKeys743.length - 1];
+        const nv743 = byMonth743.get(nk743)!;
+        const rows743 = [...byMonth743.entries()].sort((a, b) => b[1] - a[1]);
+        const down743 = /(peor|worst|mas fuerte|strongest|biggest)/.test(folded);
+        const extreme743 = down743 ? rows743[0] : rows743[rows743.length - 1];
+        const word743 = down743 ? L(c.lang, "más fuerte", "strongest") : L(c.lang, "más suave", "softest");
+        return {
+          kind: "answer", family: "estacionalidad",
+          verdict: extreme743[0] === nk743
+            ? L(c.lang, `Sí: ${label743(nk743)} fue tu mes ${word743}, con ${c.money(nv743)} de gasto.`, `Yes: ${label743(nk743)} was your ${word743} month, with ${c.money(nv743)} of spending.`)
+            : L(c.lang, `No: tu mes ${word743} fue ${label743(extreme743[0])}, con ${c.money(extreme743[1])} de gasto; ${label743(nk743)} sumó ${c.money(nv743)}.`, `No: your ${word743} month was ${label743(extreme743[0])}, with ${c.money(extreme743[1])} of spending; ${label743(nk743)} added up to ${c.money(nv743)}.`),
+          pieces: rows743.slice(0, 3).map((r) => ({ label: label743(r[0]), minor: r[1] })),
+          note: null, source: ["historial.stream"], lines: rows743.length,
+          actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
+        };
+      }
+    }
+  }
   // OLA 18 (batería II): la puerta era de diccionario y el habla real
   // («que mes es el que mas gasto», «en que mes se me va mas dinero»,
   // «which month do i spend the most») moría fuera — y comparar
   // disfrazaba la segunda con su «mejor mes». La puerta ahora pide la
   // forma (un mes) y el tema (el gasto), en las palabras de la calle.
   if (!/(en que mes|que mes|cual mes|which month|expensive month|mes (mas caro|de mas gasto|mas fuerte)|gasto por mes|estacional|temporada|season)/.test(folded)) return null;
-  if (!/(gasto|gasta|gaste|gastar|compro|compra|se me va|se va|spend|spent|dinero|money|sale|salio|caro|expensive)/.test(folded)) return null;
+  if (!/(gasto|gasta|gaste|gastar|compro|compra|se me va|se va|se me fue|se fue|spend|spent|dinero|money|sale|salio|caro|expensive)/.test(folded)) return null;
   /* REGLA DE 50 DE ESTACIONALIDAD (2026-12-03): dos cesiones
    * en la cabeza. La pregunta por la MEDIA a secas es de
    * promedio — «¿cuál es mi media de gasto por mes?» se
@@ -13504,8 +13585,14 @@ function verificacionAnswer(c: Ctx, folded: string, raw: string): BankResult | n
   // delegado respondía need-amount, pidiéndole al usuario la cifra
   // que su propio libro sabe. Si la pregunta nombra una cuota viva
   // con cifra, esa es la vara.
+  // OLA 743 (examen sellado, clase 4): lo PRESTADO POR MÍ no
+  // es una cuota que yo pague — «¿cuánto le tengo que pagar
+  // a Alvin?» resolvía el vencimiento de lo que Alvin me
+  // debe a MÍ y lo caminaba como una cuenta por pagar. Las
+  // cuotas de lo prestado quedan fuera de la forma nombrada:
+  // ese nombre es de las deudas, que contestan con su revés.
   if (amounts.length === 0 && /(pagar|pay|para (el|la|los|las)\b)/.test(folded)) {
-    const named = duesWindow(c.state, 92, c.today).find((d) => d.amt !== null && foldQ(d.name).split(/\s+/).some((w) => w.length >= 4 && folded.includes(w)));
+    const named = duesWindow(c.state, 92, c.today).find((d) => d.kind !== "lent" && d.amt !== null && foldQ(d.name).split(/\s+/).some((w) => w.length >= 4 && folded.includes(w)));
     if (!named || named.amt === null) return null;
     const readingN = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
     const leftN = Math.max(0, readingN.left);
@@ -19344,10 +19431,17 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
    * el verbo). La rama sirve lo de la rama del total: la
    * persona nombrada manda con su cifra o su revés, y sin
    * nombre va el total de lo prestado vivo. */
+  /* OLA 743: EL NOMBRE SE BUSCA COMO PALABRA ENTERA — el
+   * buscador de personas de esta familia casaba por trozo
+   * («ana» dentro de «mañana») y la forma nueva «tengo que
+   * pagar mañana» despertó el defecto: devolvía el revés de
+   * Ana para una pregunta de agenda. Nombre entero o palabra
+   * del nombre de 4+ letras, siempre con sus bordes. */
+  const whole743 = (f: string) => new RegExp(`(^|[^a-z0-9])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`);
   if (/(me tienen que devolver|me tiene que devolver|tienen que devolverme|me deben devolver|have to pay me back|has to pay me back|pay me back|owe me back)/.test(folded)) {
     const findIn739 = (rows: typeof owed) => rows.find((p) => {
       const f = foldQ(p.name);
-      return f.length >= 3 && (folded.includes(f) || f.split(/\s+/).some((w) => w.length >= 4 && folded.includes(w)));
+      return f.length >= 3 && (whole743(f).test(folded) || f.split(/\s+/).some((w) => w.length >= 4 && whole743(w).test(folded)));
     });
     /* Con DOS personas nombradas («entre Alvin y Carlos
      * cuánto me tienen que devolver») la pregunta es por la
@@ -19357,7 +19451,7 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
      * prestado, manda el total de abajo. */
     const named739 = owed.filter((p) => {
       const f = foldQ(p.name);
-      return f.length >= 3 && (folded.includes(f) || f.split(/\s+/).some((w) => w.length >= 4 && folded.includes(w)));
+      return f.length >= 3 && (whole743(f).test(folded) || f.split(/\s+/).some((w) => w.length >= 4 && whole743(w).test(folded)));
     });
     const p739 = named739.length === 1 ? named739[0] : null;
     if (p739) return { kind: "answer", family: "deudas", verdict: L(c.lang, `${p739.name} te debe ${c.money(p739.left)}.`, `${p739.name} owes you ${c.money(p739.left)}.`), pieces: [{ label: p739.name, minor: p739.left }], note: null, source: ["cobros.mideben"], lines: p739.active };
@@ -19368,7 +19462,7 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
   }
   const findIn = (rows: typeof owed) => rows.find((p) => {
     const f = foldQ(p.name);
-    return f.length >= 3 && (folded.includes(f) || f.split(/\s+/).some((w) => w.length >= 4 && folded.includes(w)));
+    return f.length >= 3 && (whole743(f).test(folded) || f.split(/\s+/).some((w) => w.length >= 4 && whole743(w).test(folded)));
   });
   // «¿Cuánto me debe X?» / «¿cuánto le debo a X?» — con la contradicción
   // de dirección: si el nombre vive en el lado contrario, se dice.
@@ -19478,11 +19572,21 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
    * la rama (Carlos está en el lado contrario) quedaba sin
    * servir en inglés, con el español servido. La negación
    * entra en la puerta; el cuerpo de la rama no cambia. */
-  if (/(le debo|debo a|cuanto debo|i owe\b|don'?t owe|don t owe|do not owe|cuanto (ando|estoy|sigo|voy) debiendo|am i owing|i'?m owing|i am owing)/.test(folded)) {
+  if (/(le debo|debo a|cuanto debo|i owe\b|don'?t owe|don t owe|do not owe|cuanto (ando|estoy|sigo|voy) debiendo|am i owing|i'?m owing|i am owing|tengo que pagar|have to pay)/.test(folded)) {
     const p = findIn(owe);
     if (p) return { kind: "answer", family: "deudas", verdict: L(c.lang, `A ${p.name} le debes ${c.money(p.left)}.`, `You owe ${p.name} ${c.money(p.left)}.`), pieces: [{ label: p.name, minor: p.left }], note: null, source: ["cobros.debo"], lines: p.active };
     const q = findIn(owed);
     if (q) return { kind: "answer", family: "deudas", verdict: L(c.lang, `Al revés: a ${q.name} no le debes — es ${q.name} quien te debe a ti ${c.money(q.left)}.`, `The other way around: you don't owe ${q.name} — it's ${q.name} who owes you ${c.money(q.left)}.`), pieces: [{ label: q.name, minor: q.left }], note: null, source: ["cobros.mideben", "cobros.debo"], lines: q.active };
+    /* OLA 743: la forma «tengo que pagar» entró a esta rama
+     * por la persona nombrada de arriba; sin persona, sin
+     * tarjeta y sin prestamista nombrados, no es el total —
+     * «¿cuánto tengo que pagar mañana?» es de la agenda, que
+     * lee el día, y esta rama no lo disfraza de deuda total. */
+    if (/(tengo que pagar|have to pay)/.test(folded) && !/(le debo|debo a|cuanto debo|i owe\b|don'?t owe|don t owe|do not owe|debiendo|owing)/.test(folded)) {
+      const namedThing743 = [...cardsOf(c.state).map((x) => x.name), ...loansOf(c.state).map((x) => x.lender)]
+        .some((n) => { const f = foldQ(n).trim(); return f.length >= 3 && new RegExp(`(^|[^a-z0-9])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(folded); });
+      if (!namedThing743) return null;
+    }
     /* REGLA DE 50 DE DEUDAS (2026-12-03): el total no se sirve
      * disfrazado — ni al superlativo («¿a quién le debo más?»,
      * que es de ranking), ni a la comparación («do I owe more

@@ -157,5 +157,20 @@
    ],
    "sustancia": "OLA 739 (clase 4, la forma sellada de S-total-09): el gerundio del deber («ando debiendo», «am I owing») no lo oía la cesión de la 724 ni la puerta de deudas, y la totalidad servía la cifra de posiciones en español y el silencio en inglés. La cesión y la puerta oyen el gerundio en los dos idiomas, y la rama del total oye «everything»: deudas sirve su total de su fuente única, $5,357."
   }
+ },
+ {
+  "clase": "formas",
+  "familia": "deudas",
+  "id": "DUF-12",
+  "es": "¿cuánto le tengo que pagar a Alvin?",
+  "en": "how much do I have to pay Alvin?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "deudas",
+   "cifras": [
+    "$50"
+   ],
+   "sustancia": "El deber con nombre por la forma «tengo que pagar» (S-deudas-04 del examen sellado): al revés, a Alvin no le debes; es Alvin quien te debe $50. El vencimiento de lo prestado no es una cuenta por pagar y la verificación no lo camina como alcance."
+  }
  }
 ]

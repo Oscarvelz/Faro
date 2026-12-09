@@ -114,5 +114,21 @@
    ],
    "sustancia": "La marca inglesa del aspecto perfecto (ola 722): «been going up» abre la misma puerta que «ha ido subiendo», y el veredicto nombra el salto del mes en curso con su cifra."
   }
+ },
+ {
+  "clase": "formas",
+  "familia": "deriva",
+  "id": "DVF-99",
+  "es": "contando este mes, ¿en qué mes se me fue más en el súper?",
+  "en": "counting this month, which month did I spend the most at the supermarket?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "estacionalidad",
+   "cifras": [
+    "$320",
+    "$217.86"
+   ],
+   "sustancia": "El año del gasto del súper (S-deriva-08 del examen sellado): octubre de 2026 con $320, contra una media de $217.86 por mes anotado; la forma española con «se me fue» es de estacionalidad como su gemela inglesa, no la corona neta de comparar."
+  }
  }
 ]

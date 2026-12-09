@@ -50,5 +50,21 @@
   "familia": "estacionalidad",
   "id": "ETF-04",
   "tipo": "responde"
+ },
+ {
+  "clase": "formas",
+  "familia": "estacionalidad",
+  "id": "ETF-05",
+  "es": "¿agosto fue mi peor mes?",
+  "en": "was August my worst month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "estacionalidad",
+   "cifras": [
+    "$600",
+    "$300"
+   ],
+   "sustancia": "La confirmación del mes nombrado contra el año del gasto (S-estacionalidad-07 del examen sellado): no; el mes más fuerte fue septiembre con $600 de gasto y agosto sumó $300. La corona neta de comparar no contesta esta forma."
+  }
  }
 ]
