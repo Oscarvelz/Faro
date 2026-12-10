@@ -26054,9 +26054,9 @@ function registroAnswer(c: Ctx, folded: string, rawR: string, bareSelf: string, 
   // — la marca whoami viaja y la caja compone con el nombre de la
   // cuenta; el veredicto de aquí es el de SIN nombre elegido: su
   // razón y su invitación.
-  if (/^(quien soy( yo)?|como me llamo|como me llamo yo|sabes quien soy|quien es que soy|sabes mi nombre|conoces mi nombre|sabes como me llamo|sabes como me llamo yo)$/.test(bareSelf)
+  if (/^(quien soy( yo)?|como me llamo|como me llamo yo|(tu )?(sabes|conoces) quien soy( yo)?|quien es que soy|(tu )?(sabes|conoces) mi nombre|sabes como me llamo|sabes como me llamo yo|(tu )?me conoces)$/.test(bareSelf)
     || /^(sabes|conoces) mi nombre como me llamo( yo)?$/.test(bareSelf)
-    || /^(who am i|what'?s my name|what is my name|do you know who i am|what do you call me|do you know my name)$/.test(bareSelf)
+    || /^(who am i|what'?s my name|what is my name|do you know who i am|what do you call me|do you know my name|do you know me)$/.test(bareSelf)
     || /^do you know my name what'?s my name$/.test(bareSelf)) {
     return mk(L(lang,
       "Todavía no me has dicho tu nombre: en tu cuenta no hay un nombre elegido, así que no sé cómo te llamas. Puedes ponerlo en Ajustes, junto a mi nombre, y desde ahí te reconozco por él.",
@@ -27497,6 +27497,25 @@ function answerSingle(
         pieces: [], note: null, source: [], lines: 0,
       };
     }
+    /* OLA 832 (Integración 2, acta 728-B eje 14): LA AYUDA A
+     * SOLAS. «Ayuda» caía en silencio, la peor respuesta posible a
+     * esa palabra. La ayuda breve no vuelca el menú entero: dice
+     * cómo preguntar, con ejemplos de verdad, y deja el menú a un
+     * «¿qué puedes hacer?» de distancia. Cerrada y desnuda: «ayuda
+     * con la tarjeta» sigue siendo del libro. */
+    if (/^(ayuda|ayudar|necesito ayuda|necesito ayudar|ayudame|help|i need help|help me)$/.test(bareSelf)) {
+      return {
+        kind: "answer", family: "capacidades",
+        verdict: L(c.lang,
+          "Claro. Pregúntame en tus palabras, como se lo dirías a una persona: «¿cuánto me queda este mes?», «¿en qué se me fue el dinero?», «¿cuándo vence la tarjeta?». También puedes contarme un gasto o un pago y te lo dejo listo para asentar.",
+          "Of course. Ask me in your own words, the way you'd say it to a person: “how much do I have left this month?”, “where did my money go?”, “when is the card due?”. You can also tell me an expense or a payment and I'll get it ready to record."),
+        pieces: [],
+        note: L(c.lang,
+          "Si quieres la lista entera de lo que sé hacer, pregúntame «¿qué puedes hacer?».",
+          "If you want the whole list of what I can do, ask me “what can you do?”."),
+        source: ["asesor.lectura"], lines: 0,
+      };
+    }
     // (2) EL RENOMBRE: el candidato se lee del texto tal como se
     // escribió (rawR conserva mayúsculas y acentos: «Lumí» llega
     // «Lumí»); la intención sin nombre pide el nombre de vuelta.
@@ -27538,11 +27557,15 @@ function answerSingle(
     if (candidate) {
       return selfAnswer(renameQuestion(c.lang, candidate), { rename: { name: candidate } });
     }
-    if (
+    if ((
       /(quiero (ponerte|darte) (un |otro )?nombre|quiero cambiar(te)? (el|tu) nombre|me aburri de tu nombre|ya no me gusta tu nombre|cambiemos tu nombre)/.test(folded)
       || /(quiero|puedo|te quiero|te puedo) llamar(te)?[.!?]*$/.test(folded)
       || /(i want to (give you a name|change your name|rename you|call you)|can i call you|i am tired of your name|im tired of your name|i got bored (of|with) your name)/.test(folded)
-    ) {
+    )
+      /* OLA 832: «what can I call you?» y «¿cómo te puedo decir?»
+       * preguntan el nombre que ya tengo, no piden cambiarlo: la
+       * puerta del nombre los recoge abajo. */
+      && !/(what can i call you|como te (puedo|debo) (decir|llamar))/.test(folded)) {
       return selfAnswer(renameAskBack(c.lang), { rename: { name: null } });
     }
     // (3) LAS PREGUNTAS SOBRE SÍ MISMO: honestas y cálidas, en primera
@@ -27554,7 +27577,7 @@ function answerSingle(
     // misma honestidad sin arrastrar nombres que nadie mencionó.
     // Y «¿qué IA eres?» entra al espacio: caía en silencio.
     const mine = c.advisorName ?? defaultAdvisorName(c.lang);
-    if (/(como te llamas|que nombre tienes|cual es tu nombre|what'?s your name|what is your name)/.test(folded)) {
+    if (/(como te llamas|que nombre tienes|cual es tu nombre|(tienes|tenes) nombre|como te (puedo|debo) (decir|llamar)|como te digo|what'?s your name|what is your name|do you have a name|what can i call you|what should i call you)/.test(folded)) {
       /* ESCUDRIÑIO · FRENTE F (2026-12-04): el nombre no cambia, su
        * presentación gana una segunda forma por caso, turnada por
        * el índice de la sesión — las dos abren con «Me llamo …»,
@@ -27627,6 +27650,16 @@ function answerSingle(
     // seguimiento posterior acierta sobre el marco intacto. La
     // calidez vive en las preguntas sobre sí mismo, no en robar el
     // turno vacío.
+    /* OLA 832 (eje 14): LA APP MISMA. «¿Qué es Faro?» no era la
+     * forma asentada de la identidad y caía en silencio. Se
+     * contesta desde lo que la app es, sin folleto: el libro, los
+     * pagos con fecha, el mes de un vistazo, y este Asesor dentro.
+     * «¿Qué es la queda?» no entra: el nombre de la app manda. */
+    if (/(que es (esta app|faro|esto de faro)|para que es faro|que hace faro|what is (faro|this app)|what does faro do|what is faro for)/.test(folded)) {
+      return selfAnswer(L(c.lang,
+        "Faro es tu libro de dinero en el teléfono: lo que entra, lo que sale, tus ahorros, tus deudas y tus pagos con fecha, con el mes de un vistazo. Yo soy su Asesor: leo ese libro entero y te respondo con tus propios números, aquí mismo, sin enviar tus preguntas a ninguna parte.",
+        "Faro is your money book on your phone: what comes in, what goes out, your savings, your debts and your dated payments, with the month at a glance. I'm its Advisor: I read that whole book and answer with your own numbers, right here, without sending your questions anywhere."));
+    }
     if (/(quien eres|que eres|who are you|what are you(?![a-z])|presentate|hablame de ti|tell me about yourself)/.test(folded)
       /* OLA 641 (clase límites): «what are you unable to help me
        * with?» abre con la forma de la identidad pero pregunta por

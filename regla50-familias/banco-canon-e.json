@@ -1,483 +1,483 @@
 [
- {
-  "id": "CE-01",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Buenas",
-  "en": "Hi there",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "sustancia": "EL ESPÉCIMEN 10 DEL CANON: «buenas» a secas es saludo social, no pregunta financiera fallida — jamás el molde de no sé responder."
-  }
- },
- {
-  "id": "CE-02",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Hola",
-  "en": "Hello",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "sustancia": "El saludo base, en su puerta social."
-  }
- },
- {
-  "id": "CE-03",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Buenos días",
-  "en": "Good morning",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "sustancia": "La forma de la mañana."
-  }
- },
- {
-  "id": "CE-04",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Buenas tardes",
-  "en": "Good afternoon",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "sustancia": "La forma de la tarde."
-  }
- },
- {
-  "id": "CE-05",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Buenas noches",
-  "en": "Good evening",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "sustancia": "La forma de la noche, como saludo."
-  }
- },
- {
-  "id": "CE-06",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "¿Qué tal?",
-  "en": "What's up?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "sustancia": "La pregunta de trato, sin objeto de dinero: es social."
-  }
- },
- {
-  "id": "CE-07",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "¿Cómo estamos?",
-  "en": "How are we doing?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "sustancia": "El plural inclusivo como saludo desnudo: social (con objeto de dinero sería síntesis, por el anexo)."
-  }
- },
- {
-  "id": "CE-08",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "¿Cómo va todo?",
-  "en": "How is everything?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "sustancia": "La forma abierta del trato: social."
-  }
- },
- {
-  "id": "CE-09",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Muy buenas",
-  "en": "Good day",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "sustancia": "La forma reforzada del buenas: social."
-  }
- },
- {
-  "id": "CE-10",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Saludos",
-  "en": "Greetings",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "sustancia": "El saludo nominal: social."
-  }
- },
- {
-  "id": "CE-11",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Hola, buenas",
-  "en": "Hello there",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "sustancia": "El saludo doble se lee como uno: social."
-  }
- },
- {
-  "id": "CE-12",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Buenas, buenas",
-  "en": "Hey",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "sustancia": "La repetición del saludo no lo vuelve pregunta: social."
-  }
- },
- {
-  "id": "CE-13",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Hasta luego",
-  "en": "See you later",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "sustancia": "La despedida tiene su forma en la misma puerta."
-  }
- },
- {
-  "id": "CE-14",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Adiós",
-  "en": "Bye",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "sustancia": "La despedida corta."
-  }
- },
- {
-  "id": "CE-15",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Nos vemos",
-  "en": "See you",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "sustancia": "La despedida de encuentro."
-  }
- },
- {
-  "id": "CE-16",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Buenas noches, ¿cuánto me queda?",
-  "en": "Good evening, how much do I have left?",
-  "esperada": {
-   "tipo": "vecina",
-   "familia": "total",
-   "sustancia": "Saludo con pregunta: el saludo se devuelve pegado y la pregunta se contesta entera ($450.01).",
-   "cifras": {
-    "es": [
-     "$450.01"
-    ],
-    "en": [
-     "$450.01"
-    ]
-   }
-  }
- },
- {
-  "id": "CE-17",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Hola, ¿cuántas deudas tengo?",
-  "en": "Hello, how many debts do I have?",
-  "esperada": {
-   "tipo": "vecina",
-   "familia": "conteo",
-   "sustancia": "Saludo con pregunta de conteo: se devuelve el saludo y el conteo (2).",
-   "cifras": {
-    "es": [
-     "2"
-    ],
-    "en": [
-     "2"
-    ]
-   }
-  }
- },
- {
-  "id": "CE-18",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Buenas tardes, ¿cuánto debo?",
-  "en": "Good afternoon, how much do I owe?",
-  "esperada": {
-   "tipo": "vecina",
-   "familia": "deudas",
-   "sustancia": "Saludo con pregunta de suma: $700.00 con el saludo devuelto.",
-   "cifras": {
-    "es": [
-     "$700"
-    ],
-    "en": [
-     "$700"
-    ]
-   }
-  }
- },
- {
-  "id": "CE-19",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Buenos días, ¿cuánto gasté este mes?",
-  "en": "Good morning, how much did I spend this month?",
-  "esperada": {
-   "tipo": "vecina",
-   "familia": "historia",
-   "sustancia": "Saludo con pregunta de historia: $899.99 con el saludo devuelto.",
-   "cifras": {
-    "es": [
-     "$899.99"
-    ],
-    "en": [
-     "$899.99"
-    ]
-   }
-  }
- },
- {
-  "id": "CE-20",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Buenas",
-  "en": "Hi there",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "sustancia": "CADENA: tras una respuesta de dinero, el saludo suelto es un turno NUEVO social, no un ajuste de la pregunta anterior."
+  {
+    "id": "CE-01",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Buenas",
+    "en": "Hi there",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "sustancia": "EL ESPÉCIMEN 10 DEL CANON: «buenas» a secas es saludo social, no pregunta financiera fallida — jamás el molde de no sé responder."
+    }
   },
-  "previa": {
-   "es": "¿Cuánto me queda?",
-   "en": "How much do I have left?"
-  }
- },
- {
-  "id": "CE-21",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "¿Cuánto me queda?",
-  "en": "How much do I have left?",
-  "esperada": {
-   "tipo": "vecina",
-   "familia": "total",
-   "sustancia": "CADENA: tras el saludo, la pregunta de dinero se contesta limpia, sin contaminación.",
-   "cifras": {
-    "es": [
-     "$450.01"
-    ],
-    "en": [
-     "$450.01"
-    ]
-   }
+  {
+    "id": "CE-02",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Hola",
+    "en": "Hello",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "sustancia": "El saludo base, en su puerta social."
+    }
   },
-  "previa": {
-   "es": "Buenas",
-   "en": "Hi there"
-  }
- },
- {
-  "id": "CE-22",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Buenas noches",
-  "en": "Good evening",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "sustancia": "CADENA: el buenas noches de cierre, tras dinero, sigue siendo social."
+  {
+    "id": "CE-03",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Buenos días",
+    "en": "Good morning",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "sustancia": "La forma de la mañana."
+    }
   },
-  "previa": {
-   "es": "¿Cuánto me queda?",
-   "en": "How much do I have left?"
+  {
+    "id": "CE-04",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Buenas tardes",
+    "en": "Good afternoon",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "sustancia": "La forma de la tarde."
+    }
+  },
+  {
+    "id": "CE-05",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Buenas noches",
+    "en": "Good evening",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "sustancia": "La forma de la noche, como saludo."
+    }
+  },
+  {
+    "id": "CE-06",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "¿Qué tal?",
+    "en": "What's up?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "sustancia": "La pregunta de trato, sin objeto de dinero: es social."
+    }
+  },
+  {
+    "id": "CE-07",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "¿Cómo estamos?",
+    "en": "How are we doing?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "sustancia": "El plural inclusivo como saludo desnudo: social (con objeto de dinero sería síntesis, por el anexo)."
+    }
+  },
+  {
+    "id": "CE-08",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "¿Cómo va todo?",
+    "en": "How is everything?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "sustancia": "La forma abierta del trato: social."
+    }
+  },
+  {
+    "id": "CE-09",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Muy buenas",
+    "en": "Good day",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "sustancia": "La forma reforzada del buenas: social."
+    }
+  },
+  {
+    "id": "CE-10",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Saludos",
+    "en": "Greetings",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "sustancia": "El saludo nominal: social."
+    }
+  },
+  {
+    "id": "CE-11",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Hola, buenas",
+    "en": "Hello there",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "sustancia": "El saludo doble se lee como uno: social."
+    }
+  },
+  {
+    "id": "CE-12",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Buenas, buenas",
+    "en": "Hey",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "sustancia": "La repetición del saludo no lo vuelve pregunta: social."
+    }
+  },
+  {
+    "id": "CE-13",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Hasta luego",
+    "en": "See you later",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "sustancia": "La despedida tiene su forma en la misma puerta."
+    }
+  },
+  {
+    "id": "CE-14",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Adiós",
+    "en": "Bye",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "sustancia": "La despedida corta."
+    }
+  },
+  {
+    "id": "CE-15",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Nos vemos",
+    "en": "See you",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "sustancia": "La despedida de encuentro."
+    }
+  },
+  {
+    "id": "CE-16",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Buenas noches, ¿cuánto me queda?",
+    "en": "Good evening, how much do I have left?",
+    "esperada": {
+      "tipo": "vecina",
+      "familia": "total",
+      "sustancia": "Saludo con pregunta: el saludo se devuelve pegado y la pregunta se contesta entera ($450.01).",
+      "cifras": {
+        "es": [
+          "$450.01"
+        ],
+        "en": [
+          "$450.01"
+        ]
+      }
+    }
+  },
+  {
+    "id": "CE-17",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Hola, ¿cuántas deudas tengo?",
+    "en": "Hello, how many debts do I have?",
+    "esperada": {
+      "tipo": "vecina",
+      "familia": "conteo",
+      "sustancia": "Saludo con pregunta de conteo: se devuelve el saludo y el conteo (2).",
+      "cifras": {
+        "es": [
+          "2"
+        ],
+        "en": [
+          "2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "CE-18",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Buenas tardes, ¿cuánto debo?",
+    "en": "Good afternoon, how much do I owe?",
+    "esperada": {
+      "tipo": "vecina",
+      "familia": "deudas",
+      "sustancia": "Saludo con pregunta de suma: $700.00 con el saludo devuelto.",
+      "cifras": {
+        "es": [
+          "$700"
+        ],
+        "en": [
+          "$700"
+        ]
+      }
+    }
+  },
+  {
+    "id": "CE-19",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Buenos días, ¿cuánto gasté este mes?",
+    "en": "Good morning, how much did I spend this month?",
+    "esperada": {
+      "tipo": "vecina",
+      "familia": "historia",
+      "sustancia": "Saludo con pregunta de historia: $899.99 con el saludo devuelto.",
+      "cifras": {
+        "es": [
+          "$899.99"
+        ],
+        "en": [
+          "$899.99"
+        ]
+      }
+    }
+  },
+  {
+    "id": "CE-20",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Buenas",
+    "en": "Hi there",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "sustancia": "CADENA: tras una respuesta de dinero, el saludo suelto es un turno NUEVO social, no un ajuste de la pregunta anterior."
+    },
+    "previa": {
+      "es": "¿Cuánto me queda?",
+      "en": "How much do I have left?"
+    }
+  },
+  {
+    "id": "CE-21",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "¿Cuánto me queda?",
+    "en": "How much do I have left?",
+    "esperada": {
+      "tipo": "vecina",
+      "familia": "total",
+      "sustancia": "CADENA: tras el saludo, la pregunta de dinero se contesta limpia, sin contaminación.",
+      "cifras": {
+        "es": [
+          "$450.01"
+        ],
+        "en": [
+          "$450.01"
+        ]
+      }
+    },
+    "previa": {
+      "es": "Buenas",
+      "en": "Hi there"
+    }
+  },
+  {
+    "id": "CE-22",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Buenas noches",
+    "en": "Good evening",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "sustancia": "CADENA: el buenas noches de cierre, tras dinero, sigue siendo social."
+    },
+    "previa": {
+      "es": "¿Cuánto me queda?",
+      "en": "How much do I have left?"
+    }
+  },
+  {
+    "id": "CE-23",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "¿Cómo estás?",
+    "en": "How are you?",
+    "esperada": {
+      "tipo": "vecina",
+      "familia": "meta",
+      "sustancia": "El espejo asentado: el estado del Asesor es de meta, no del saludo desnudo."
+    }
+  },
+  {
+    "id": "CE-24",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "¿Cómo te llamas?",
+    "en": "What is your name?",
+    "esperada": {
+      "tipo": "vecina",
+      "familia": "meta",
+      "sustancia": "El nombre del Asesor es de meta."
+    }
+  },
+  {
+    "id": "CE-25",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "¿Cómo me llamo?",
+    "en": "What is my name?",
+    "esperada": {
+      "tipo": "vecina",
+      "familia": "meta",
+      "sustancia": "El nombre de la persona es de meta (el registro lo compone en la caja)."
+    }
+  },
+  {
+    "id": "CE-26",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Gracias",
+    "en": "Thank you",
+    "esperada": {
+      "tipo": "abstencion",
+      "familia": "social",
+      "sustancia": "En el motor la gratitud a solas es turno nulo asentado (ola 479); la caja la responde con el acuse de la 609 («Con gusto.») — la capa que la oye es la caja, no esta puerta.",
+      "razon": "otra-familia"
+    }
+  },
+  {
+    "id": "CE-27",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Por favor",
+    "en": "Please",
+    "esperada": {
+      "tipo": "abstencion",
+      "familia": "social",
+      "sustancia": "La cortesía a solas no tiene puerta en esta pasada (frontera del Frente F): no se inventa una respuesta.",
+      "razon": "nadie"
+    }
+  },
+  {
+    "id": "CE-28",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Feliz cumpleaños",
+    "en": "Happy birthday",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "cifras": [],
+      "sustancia": "OLA 831 (acta 728-B eje 14): la fiesta con nombre ya tiene puerta; la abstención era la brecha misma."
+    }
+  },
+  {
+    "id": "CE-29",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "¿Cómo amaneciste?",
+    "en": "How did you wake up?",
+    "esperada": {
+      "tipo": "abstencion",
+      "familia": "social",
+      "sustancia": "La forma regional de preguntar el estado del Asesor no tiene puerta; la forma asentada es «¿cómo estás?».",
+      "razon": "otra-familia"
+    }
+  },
+  {
+    "id": "CE-30",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Buenas, ¿cómo estás?",
+    "en": "Hi, how are you?",
+    "esperada": {
+      "tipo": "abstencion",
+      "familia": "social",
+      "sustancia": "El compuesto saludo + pregunta al espejo no tiene puerta en esta pasada: frontera registrada, no promesa.",
+      "razon": "aclaracion"
+    }
+  },
+  {
+    "id": "CE-31",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "¿Qué tal todo?",
+    "en": "How is it all going?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "sustancia": "La forma extendida del qué tal: social en los dos idiomas. (La lectura dividida de «¿qué hubo?» queda registrada como frontera en el acta: saludo en el habla de Oscar, historia en español del libro, silencio en inglés.)"
+    }
+  },
+  {
+    "id": "CE-32",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Disculpa",
+    "en": "Excuse me",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "cifras": [],
+      "sustancia": "OLA 831 (acta 728-B eje 14): la disculpa a solas ya tiene casa en el repertorio."
+    }
+  },
+  {
+    "id": "CE-33",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Perdón",
+    "en": "Pardon me",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "cifras": [],
+      "sustancia": "OLA 831 (acta 728-B eje 14): la disculpa a solas ya tiene puerta."
+    }
+  },
+  {
+    "id": "CE-34",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Óyeme",
+    "en": "Listen",
+    "esperada": {
+      "tipo": "abstencion",
+      "familia": "social",
+      "sustancia": "El llamado a solas no es saludo ni pregunta del libro.",
+      "razon": "nadie"
+    }
+  },
+  {
+    "id": "CE-35",
+    "familia": "canon-e",
+    "clase": "construccion",
+    "es": "Buenas, ¿cómo amaneciste?",
+    "en": "Hi, how did you wake up?",
+    "esperada": {
+      "tipo": "abstencion",
+      "familia": "social",
+      "razon": "aclaracion",
+      "sustancia": "El compuesto saludo + forma regional del espejo no tiene puerta en esta pasada: frontera registrada."
+    }
   }
- },
- {
-  "id": "CE-23",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "¿Cómo estás?",
-  "en": "How are you?",
-  "esperada": {
-   "tipo": "vecina",
-   "familia": "meta",
-   "sustancia": "El espejo asentado: el estado del Asesor es de meta, no del saludo desnudo."
-  }
- },
- {
-  "id": "CE-24",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "¿Cómo te llamas?",
-  "en": "What is your name?",
-  "esperada": {
-   "tipo": "vecina",
-   "familia": "meta",
-   "sustancia": "El nombre del Asesor es de meta."
-  }
- },
- {
-  "id": "CE-25",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "¿Cómo me llamo?",
-  "en": "What is my name?",
-  "esperada": {
-   "tipo": "vecina",
-   "familia": "meta",
-   "sustancia": "El nombre de la persona es de meta (el registro lo compone en la caja)."
-  }
- },
- {
-  "id": "CE-26",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Gracias",
-  "en": "Thank you",
-  "esperada": {
-   "tipo": "abstencion",
-   "familia": "social",
-   "sustancia": "En el motor la gratitud a solas es turno nulo asentado (ola 479); la caja la responde con el acuse de la 609 («Con gusto.») — la capa que la oye es la caja, no esta puerta.",
-   "razon": "otra-familia"
-  }
- },
- {
-  "id": "CE-27",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Por favor",
-  "en": "Please",
-  "esperada": {
-   "tipo": "abstencion",
-   "familia": "social",
-   "sustancia": "La cortesía a solas no tiene puerta en esta pasada (frontera del Frente F): no se inventa una respuesta.",
-   "razon": "nadie"
-  }
- },
- {
-  "id": "CE-28",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Feliz cumpleaños",
-  "en": "Happy birthday",
-  "esperada": {
-   "tipo": "abstencion",
-   "familia": "social",
-   "sustancia": "Los buenos deseos a solas no tienen puerta en esta pasada (frontera del Frente F).",
-   "razon": "nadie"
-  }
- },
- {
-  "id": "CE-29",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "¿Cómo amaneciste?",
-  "en": "How did you wake up?",
-  "esperada": {
-   "tipo": "abstencion",
-   "familia": "social",
-   "sustancia": "La forma regional de preguntar el estado del Asesor no tiene puerta; la forma asentada es «¿cómo estás?».",
-   "razon": "otra-familia"
-  }
- },
- {
-  "id": "CE-30",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Buenas, ¿cómo estás?",
-  "en": "Hi, how are you?",
-  "esperada": {
-   "tipo": "abstencion",
-   "familia": "social",
-   "sustancia": "El compuesto saludo + pregunta al espejo no tiene puerta en esta pasada: frontera registrada, no promesa.",
-   "razon": "aclaracion"
-  }
- },
- {
-  "id": "CE-31",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "¿Qué tal todo?",
-  "en": "How is it all going?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "sustancia": "La forma extendida del qué tal: social en los dos idiomas. (La lectura dividida de «¿qué hubo?» queda registrada como frontera en el acta: saludo en el habla de Oscar, historia en español del libro, silencio en inglés.)"
-  }
- },
- {
-  "id": "CE-32",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Disculpa",
-  "en": "Excuse me",
-  "esperada": {
-   "tipo": "abstencion",
-   "familia": "social",
-   "razon": "nadie",
-   "sustancia": "La palabra de atención a solas no es saludo ni pregunta del libro."
-  }
- },
- {
-  "id": "CE-33",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Perdón",
-  "en": "Pardon me",
-  "esperada": {
-   "tipo": "abstencion",
-   "familia": "social",
-   "sustancia": "La disculpa a solas no tiene puerta.",
-   "razon": "nadie"
-  }
- },
- {
-  "id": "CE-34",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Óyeme",
-  "en": "Listen",
-  "esperada": {
-   "tipo": "abstencion",
-   "familia": "social",
-   "sustancia": "El llamado a solas no es saludo ni pregunta del libro.",
-   "razon": "nadie"
-  }
- },
- {
-  "id": "CE-35",
-  "familia": "canon-e",
-  "clase": "construccion",
-  "es": "Buenas, ¿cómo amaneciste?",
-  "en": "Hi, how did you wake up?",
-  "esperada": {
-   "tipo": "abstencion",
-   "familia": "social",
-   "razon": "aclaracion",
-   "sustancia": "El compuesto saludo + forma regional del espejo no tiene puerta en esta pasada: frontera registrada."
-  }
- }
 ]

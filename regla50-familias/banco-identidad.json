@@ -1,640 +1,641 @@
 [
- {
-  "clase": "construccion",
-  "en": "What is this $50 charge?",
-  "es": "¿Qué es este cargo de $50?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Internet",
-     "2 times",
-     "$50"
-    ],
-    "es": [
-     "Internet",
-     "2 veces",
-     "$50"
-    ]
-   },
-   "familia": "identidad",
-   "sustancia": "La llave es el monto exacto: Internet, suscripción de Casa · Internet, 2 veces (28 ago y 28 sep), típico $50.00.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "What is this $50 charge?",
+    "es": "¿Qué es este cargo de $50?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Internet",
+          "2 times",
+          "$50"
+        ],
+        "es": [
+          "Internet",
+          "2 veces",
+          "$50"
+        ]
+      },
+      "familia": "identidad",
+      "sustancia": "La llave es el monto exacto: Internet, suscripción de Casa · Internet, 2 veces (28 ago y 28 sep), típico $50.00.",
+      "tipo": "responde"
+    },
+    "familia": "identidad",
+    "id": "ID-01"
   },
-  "familia": "identidad",
-  "id": "ID-01"
- },
- {
-  "clase": "construccion",
-  "en": "What is Internet?",
-  "es": "¿Qué es Internet?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Internet",
-     "2 times",
-     "$50"
-    ],
-    "es": [
-     "Internet",
-     "2 veces",
-     "$50"
-    ]
-   },
-   "familia": "identidad",
-   "sustancia": "La forma desnuda entra porque el nombre resuelve a un ciudadano del libro: la misma identidad que por el monto.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "What is Internet?",
+    "es": "¿Qué es Internet?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Internet",
+          "2 times",
+          "$50"
+        ],
+        "es": [
+          "Internet",
+          "2 veces",
+          "$50"
+        ]
+      },
+      "familia": "identidad",
+      "sustancia": "La forma desnuda entra porque el nombre resuelve a un ciudadano del libro: la misma identidad que por el monto.",
+      "tipo": "responde"
+    },
+    "familia": "identidad",
+    "id": "ID-02"
   },
-  "familia": "identidad",
-  "id": "ID-02"
- },
- {
-  "clase": "construccion",
-  "en": "What is this $80 charge?",
-  "es": "¿Qué es este cargo de $80?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "2 candidates",
-     "Tintorería",
-     "Farmacia"
-    ],
-    "es": [
-     "2 candidatas",
-     "Tintorería",
-     "Farmacia"
-    ]
-   },
-   "familia": "identidad",
-   "sustancia": "LA CONTRADICCIÓN DEL REGISTRO: dos cargos del mismo monto y distinto nombre son dos candidatas — se listan con su fecha y no se elige por el usuario.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "What is this $80 charge?",
+    "es": "¿Qué es este cargo de $80?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "2 candidates",
+          "Tintorería",
+          "Farmacia"
+        ],
+        "es": [
+          "2 candidatas",
+          "Tintorería",
+          "Farmacia"
+        ]
+      },
+      "familia": "identidad",
+      "sustancia": "LA CONTRADICCIÓN DEL REGISTRO: dos cargos del mismo monto y distinto nombre son dos candidatas — se listan con su fecha y no se elige por el usuario.",
+      "tipo": "responde"
+    },
+    "familia": "identidad",
+    "id": "ID-03"
   },
-  "familia": "identidad",
-  "id": "ID-03"
- },
- {
-  "clase": "construccion",
-  "en": "What is this $25 charge?",
-  "es": "¿Qué es este cargo de $25?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Librería",
-     "$25"
-    ],
-    "es": [
-     "Librería",
-     "$25"
-    ]
-   },
-   "familia": "identidad",
-   "sustancia": "El $25 es de Librería, una sola vez (12 de octubre).",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "What is this $25 charge?",
+    "es": "¿Qué es este cargo de $25?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Librería",
+          "$25"
+        ],
+        "es": [
+          "Librería",
+          "$25"
+        ]
+      },
+      "familia": "identidad",
+      "sustancia": "El $25 es de Librería, una sola vez (12 de octubre).",
+      "tipo": "responde"
+    },
+    "familia": "identidad",
+    "id": "ID-04"
   },
-  "familia": "identidad",
-  "id": "ID-04"
- },
- {
-  "clase": "construccion",
-  "en": "What is the Tintorería?",
-  "es": "¿Qué es la Tintorería?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Tintorería",
-     "$80"
-    ],
-    "es": [
-     "Tintorería",
-     "$80"
-    ]
-   },
-   "familia": "identidad",
-   "sustancia": "El nombre tal cual está anotado resuelve solo: una de las dos candidatas del $80, separada por su nombre.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "What is the Tintorería?",
+    "es": "¿Qué es la Tintorería?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Tintorería",
+          "$80"
+        ],
+        "es": [
+          "Tintorería",
+          "$80"
+        ]
+      },
+      "familia": "identidad",
+      "sustancia": "El nombre tal cual está anotado resuelve solo: una de las dos candidatas del $80, separada por su nombre.",
+      "tipo": "responde"
+    },
+    "familia": "identidad",
+    "id": "ID-05"
   },
-  "familia": "identidad",
-  "id": "ID-05"
- },
- {
-  "clase": "construccion",
-  "en": "What is a $30 charge?",
-  "es": "¿Qué es un cargo de $30?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Gimnasio",
-     "2 times",
-     "$30"
-    ],
-    "es": [
-     "Gimnasio",
-     "2 veces",
-     "$30"
-    ]
-   },
-   "familia": "identidad",
-   "sustancia": "El artículo indefinido con monto es la canónica por monto en los dos idiomas: Gimnasio, 2 veces, típico $30.00. (Antes: el inglés caía en el precio de la calle de falta y luego en cargo.)",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "What is a $30 charge?",
+    "es": "¿Qué es un cargo de $30?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Gimnasio",
+          "2 times",
+          "$30"
+        ],
+        "es": [
+          "Gimnasio",
+          "2 veces",
+          "$30"
+        ]
+      },
+      "familia": "identidad",
+      "sustancia": "El artículo indefinido con monto es la canónica por monto en los dos idiomas: Gimnasio, 2 veces, típico $30.00. (Antes: el inglés caía en el precio de la calle de falta y luego en cargo.)",
+      "tipo": "responde"
+    },
+    "familia": "identidad",
+    "id": "ID-06"
   },
-  "familia": "identidad",
-  "id": "ID-06"
- },
- {
-  "clase": "construccion",
-  "en": "What is Rent?",
-  "es": "¿Qué es Renta?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Renta",
-     "2 times",
-     "$450"
-    ],
-    "es": [
-     "Renta",
-     "2 veces",
-     "$450"
-    ]
-   },
-   "familia": "identidad",
-   "sustancia": "El ciudadano de estructura resuelve en los dos idiomas por su nombre de la casa: Renta, 2 veces, típico $450.00.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "What is Rent?",
+    "es": "¿Qué es Renta?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Renta",
+          "2 times",
+          "$450"
+        ],
+        "es": [
+          "Renta",
+          "2 veces",
+          "$450"
+        ]
+      },
+      "familia": "identidad",
+      "sustancia": "El ciudadano de estructura resuelve en los dos idiomas por su nombre de la casa: Renta, 2 veces, típico $450.00.",
+      "tipo": "responde"
+    },
+    "familia": "identidad",
+    "id": "ID-07"
   },
-  "familia": "identidad",
-  "id": "ID-07"
- },
- {
-  "clase": "construccion",
-  "en": "What is that $250 expense?",
-  "es": "¿Qué es ese gasto de $250?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Súper",
-     "$250"
-    ],
-    "es": [
-     "Súper",
-     "$250"
-    ]
-   },
-   "familia": "identidad",
-   "sustancia": "La forma con «gasto/expense» también es llave por monto: el Súper del 10 de octubre.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "What is that $250 expense?",
+    "es": "¿Qué es ese gasto de $250?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Súper",
+          "$250"
+        ],
+        "es": [
+          "Súper",
+          "$250"
+        ]
+      },
+      "familia": "identidad",
+      "sustancia": "La forma con «gasto/expense» también es llave por monto: el Súper del 10 de octubre.",
+      "tipo": "responde"
+    },
+    "familia": "identidad",
+    "id": "ID-08"
   },
-  "familia": "identidad",
-  "id": "ID-08"
- },
- {
-  "clase": "construccion",
-  "en": "What is this $999 charge?",
-  "es": "¿Qué es este cargo de $999?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "can't find"
-    ],
-    "es": [
-     "No encuentro"
-    ]
-   },
-   "familia": "identidad",
-   "sustancia": "EL SILENCIO DEL REGISTRO ES ESTA RESPUESTA: sin monto que case, la familia declara que no encuentra y pide el dato exacto — nunca señala algo parecido.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "What is this $999 charge?",
+    "es": "¿Qué es este cargo de $999?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "can't find"
+        ],
+        "es": [
+          "No encuentro"
+        ]
+      },
+      "familia": "identidad",
+      "sustancia": "EL SILENCIO DEL REGISTRO ES ESTA RESPUESTA: sin monto que case, la familia declara que no encuentra y pide el dato exacto — nunca señala algo parecido.",
+      "tipo": "responde"
+    },
+    "familia": "identidad",
+    "id": "ID-09"
   },
-  "familia": "identidad",
-  "id": "ID-09"
- },
- {
-  "clase": "construccion",
-  "en": "What is that charge?",
-  "es": "¿Qué es ese cargo?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "can't find"
-    ],
-    "es": [
-     "No encuentro"
-    ]
-   },
-   "familia": "identidad",
-   "sustancia": "La canónica sin llave: la familia pide el monto exacto o el nombre tal cual aparece.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "What is that charge?",
+    "es": "¿Qué es ese cargo?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "can't find"
+        ],
+        "es": [
+          "No encuentro"
+        ]
+      },
+      "familia": "identidad",
+      "sustancia": "La canónica sin llave: la familia pide el monto exacto o el nombre tal cual aparece.",
+      "tipo": "responde"
+    },
+    "familia": "identidad",
+    "id": "ID-10"
   },
-  "familia": "identidad",
-  "id": "ID-10"
- },
- {
-  "clase": "construccion",
-  "en": "What is this?",
-  "es": "¿Qué es esto?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "can't find"
-    ],
-    "es": [
-     "No encuentro"
-    ]
-   },
-   "familia": "identidad",
-   "sustancia": "El demostrativo pelado recibe la misma declaración en los dos idiomas (el español callaba: «esto» no estaba en su forma).",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "What is this?",
+    "es": "¿Qué es esto?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "can't find"
+        ],
+        "es": [
+          "No encuentro"
+        ]
+      },
+      "familia": "identidad",
+      "sustancia": "El demostrativo pelado recibe la misma declaración en los dos idiomas (el español callaba: «esto» no estaba en su forma).",
+      "tipo": "responde"
+    },
+    "familia": "identidad",
+    "id": "ID-11"
   },
-  "familia": "identidad",
-  "id": "ID-11"
- },
- {
-  "clase": "construccion",
-  "en": "What is this $1,500 charge?",
-  "es": "¿Qué es este cargo de $1,500?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Salario",
-     "an income",
-     "$1,500"
-    ],
-    "es": [
-     "Salario",
-     "un ingreso",
-     "$1,500"
-    ]
-   },
-   "familia": "identidad",
-   "sustancia": "El monto también identifica un INGRESO: el Salario del 5 de octubre, nombrado como ingreso y sin el «de :» colgando de una categoría vacía.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "What is this $1,500 charge?",
+    "es": "¿Qué es este cargo de $1,500?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Salario",
+          "an income",
+          "$1,500"
+        ],
+        "es": [
+          "Salario",
+          "un ingreso",
+          "$1,500"
+        ]
+      },
+      "familia": "identidad",
+      "sustancia": "El monto también identifica un INGRESO: el Salario del 5 de octubre, nombrado como ingreso y sin el «de :» colgando de una categoría vacía.",
+      "tipo": "responde"
+    },
+    "familia": "identidad",
+    "id": "ID-12"
   },
-  "familia": "identidad",
-  "id": "ID-12"
- },
- {
-  "clase": "construccion",
-  "en": "What is this $45 charge?",
-  "es": "¿Qué es este cargo de $45?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "can't find"
-    ],
-    "es": [
-     "No encuentro"
-    ]
-   },
-   "familia": "identidad",
-   "sustancia": "LA LEY DE LA EXACTITUD: $45 está cerca de los $50 de Internet y la familia NO adivina por parecido — declara que no encuentra y pide el dato exacto.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "What is this $45 charge?",
+    "es": "¿Qué es este cargo de $45?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "can't find"
+        ],
+        "es": [
+          "No encuentro"
+        ]
+      },
+      "familia": "identidad",
+      "sustancia": "LA LEY DE LA EXACTITUD: $45 está cerca de los $50 de Internet y la familia NO adivina por parecido — declara que no encuentra y pide el dato exacto.",
+      "tipo": "responde"
+    },
+    "familia": "identidad",
+    "id": "ID-13"
   },
-  "familia": "identidad",
-  "id": "ID-13"
- },
- {
-  "clase": "construccion",
-  "en": "What is a mortgage?",
-  "es": "¿Qué es una hipoteca?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "can't find"
-    ],
-    "es": [
-     "No encuentro"
-    ]
-   },
-   "familia": "identidad",
-   "sustancia": "La definición de un concepto ajeno no se inventa: la familia declara que en el libro no hay ningún cargo así y pide el dato — el libro no es un diccionario.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "What is a mortgage?",
+    "es": "¿Qué es una hipoteca?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "can't find"
+        ],
+        "es": [
+          "No encuentro"
+        ]
+      },
+      "familia": "identidad",
+      "sustancia": "La definición de un concepto ajeno no se inventa: la familia declara que en el libro no hay ningún cargo así y pide el dato — el libro no es un diccionario.",
+      "tipo": "responde"
+    },
+    "familia": "identidad",
+    "id": "ID-14"
   },
-  "familia": "identidad",
-  "id": "ID-14"
- },
- {
-  "clase": "construccion",
-  "en": "What is this $80 thing?",
-  "es": "¿Qué es esto de $80?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "2 candidates",
-     "Tintorería",
-     "Farmacia"
-    ],
-    "es": [
-     "2 candidatas",
-     "Tintorería",
-     "Farmacia"
-    ]
-   },
-   "familia": "identidad",
-   "sustancia": "Con «esto/thing» y el monto, la llave sigue siendo el monto: las dos candidatas del $80.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "What is this $80 thing?",
+    "es": "¿Qué es esto de $80?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "2 candidates",
+          "Tintorería",
+          "Farmacia"
+        ],
+        "es": [
+          "2 candidatas",
+          "Tintorería",
+          "Farmacia"
+        ]
+      },
+      "familia": "identidad",
+      "sustancia": "Con «esto/thing» y el monto, la llave sigue siendo el monto: las dos candidatas del $80.",
+      "tipo": "responde"
+    },
+    "familia": "identidad",
+    "id": "ID-15"
   },
-  "familia": "identidad",
-  "id": "ID-15"
- },
- {
-  "clase": "construccion",
-  "en": "What is the October Rent?",
-  "es": "¿Qué es la Renta de octubre?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Renta",
-     "2 times"
-    ],
-    "es": [
-     "Renta",
-     "2 veces"
-    ]
-   },
-   "familia": "identidad",
-   "sustancia": "El nombre con su mes de adorno resuelve al ciudadano entero: la identidad de la serie, no solo la línea de octubre.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "What is the October Rent?",
+    "es": "¿Qué es la Renta de octubre?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Renta",
+          "2 times"
+        ],
+        "es": [
+          "Renta",
+          "2 veces"
+        ]
+      },
+      "familia": "identidad",
+      "sustancia": "El nombre con su mes de adorno resuelve al ciudadano entero: la identidad de la serie, no solo la línea de octubre.",
+      "tipo": "responde"
+    },
+    "familia": "identidad",
+    "id": "ID-16"
   },
-  "familia": "identidad",
-  "id": "ID-16"
- },
- {
-  "clase": "construccion",
-  "en": "What is my average spend on Internet?",
-  "es": "¿Qué es mi gasto promedio en Internet?",
-  "esperada": {
-   "cifras": [
-    "$33.33"
-   ],
-   "familia": "promedio",
-   "sustancia": "LA CESIÓN DE ESTA PASADA: la forma es de identidad («¿qué es…?» más un ciudadano) pero pide la cifra del ritmo — $100 en 3 meses — y el promedio la juzga en su asiento.",
-   "tipo": "vecina"
+  {
+    "clase": "construccion",
+    "en": "What is my average spend on Internet?",
+    "es": "¿Qué es mi gasto promedio en Internet?",
+    "esperada": {
+      "cifras": [
+        "$33.33"
+      ],
+      "familia": "promedio",
+      "sustancia": "LA CESIÓN DE ESTA PASADA: la forma es de identidad («¿qué es…?» más un ciudadano) pero pide la cifra del ritmo — $100 en 3 meses — y el promedio la juzga en su asiento.",
+      "tipo": "vecina"
+    },
+    "familia": "identidad",
+    "id": "IV-01"
   },
-  "familia": "identidad",
-  "id": "IV-01"
- },
- {
-  "clase": "construccion",
-  "en": "What is my credit score?",
-  "es": "¿Qué es mi puntaje de crédito?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "doesn't live in your book"
-    ],
-    "es": [
-     "no vive en tu libro"
-    ]
-   },
-   "familia": "falta",
-   "sustancia": "El dato de los burós es de falta (la enmienda de canon de la ola 35): la identidad cede antes de resolver ciudadano alguno por la palabra «credit».",
-   "tipo": "vecina"
+  {
+    "clase": "construccion",
+    "en": "What is my credit score?",
+    "es": "¿Qué es mi puntaje de crédito?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "doesn't live in your book"
+        ],
+        "es": [
+          "no vive en tu libro"
+        ]
+      },
+      "familia": "falta",
+      "sustancia": "El dato de los burós es de falta (la enmienda de canon de la ola 35): la identidad cede antes de resolver ciudadano alguno por la palabra «credit».",
+      "tipo": "vecina"
+    },
+    "familia": "identidad",
+    "id": "IV-02"
   },
-  "familia": "identidad",
-  "id": "IV-02"
- },
- {
-  "clase": "construccion",
-  "en": "What is a budget?",
-  "es": "¿Qué es un presupuesto?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "no budget set"
-    ],
-    "es": [
-     "No tienes presupuesto"
-    ]
-   },
-   "familia": "presupuesto",
-   "sustancia": "El «¿qué es un…?» sin ciudadano ni monto no entra a la identidad: el presupuesto declara su estado (ningún tope fijado en este libro).",
-   "tipo": "vecina"
+  {
+    "clase": "construccion",
+    "en": "What is a budget?",
+    "es": "¿Qué es un presupuesto?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "no budget set"
+        ],
+        "es": [
+          "No tienes presupuesto"
+        ]
+      },
+      "familia": "presupuesto",
+      "sustancia": "El «¿qué es un…?» sin ciudadano ni monto no entra a la identidad: el presupuesto declara su estado (ningún tope fijado en este libro).",
+      "tipo": "vecina"
+    },
+    "familia": "identidad",
+    "id": "IV-03"
   },
-  "familia": "identidad",
-  "id": "IV-03"
- },
- {
-  "clase": "construccion",
-  "en": "I don't recognize a $80 charge",
-  "es": "Tengo un cargo de $80 que no reconozco",
-  "esperada": {
-   "cifras": [
-    "$80"
-   ],
-   "familia": "cargo",
-   "sustancia": "La frontera del registro: el NO RECONOCIMIENTO es la puerta de cargo, no la de identidad — y cargo también lista las dos candidatas sin elegir.",
-   "tipo": "vecina"
+  {
+    "clase": "construccion",
+    "en": "I don't recognize a $80 charge",
+    "es": "Tengo un cargo de $80 que no reconozco",
+    "esperada": {
+      "cifras": [
+        "$80"
+      ],
+      "familia": "cargo",
+      "sustancia": "La frontera del registro: el NO RECONOCIMIENTO es la puerta de cargo, no la de identidad — y cargo también lista las dos candidatas sin elegir.",
+      "tipo": "vecina"
+    },
+    "familia": "identidad",
+    "id": "IV-04"
   },
-  "familia": "identidad",
-  "id": "IV-04"
- },
- {
-  "clase": "construccion",
-  "en": "What is the $49.99 charge for?",
-  "es": "¿De qué es el cargo de $49.99?",
-  "esperada": {
-   "cifras": [
-    "Internet",
-    "$50"
-   ],
-   "familia": "cargo",
-   "sustancia": "La forma «¿de qué es…?» es de cargo: identifica Internet por su monto anotado de $50.00 (su tolerancia y su doctrina son de la pasada de cargo).",
-   "tipo": "vecina"
+  {
+    "clase": "construccion",
+    "en": "What is the $49.99 charge for?",
+    "es": "¿De qué es el cargo de $49.99?",
+    "esperada": {
+      "cifras": [
+        "Internet",
+        "$50"
+      ],
+      "familia": "cargo",
+      "sustancia": "La forma «¿de qué es…?» es de cargo: identifica Internet por su monto anotado de $50.00 (su tolerancia y su doctrina son de la pasada de cargo).",
+      "tipo": "vecina"
+    },
+    "familia": "identidad",
+    "id": "IV-05"
   },
-  "familia": "identidad",
-  "id": "IV-05"
- },
- {
-  "clase": "construccion",
-  "en": "What is my next payment?",
-  "es": "¿Qué es mi próximo pago?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "no payment"
-    ],
-    "es": [
-     "ningún pago"
-    ]
-   },
-   "familia": "agenda",
-   "sustancia": "El «¿qué es mi…?» con blanco de agenda lo juzga la agenda: en este libro no viene ningún pago en 31 días.",
-   "tipo": "vecina"
+  {
+    "clase": "construccion",
+    "en": "What is my next payment?",
+    "es": "¿Qué es mi próximo pago?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "no payment"
+        ],
+        "es": [
+          "ningún pago"
+        ]
+      },
+      "familia": "agenda",
+      "sustancia": "El «¿qué es mi…?» con blanco de agenda lo juzga la agenda: en este libro no viene ningún pago en 31 días.",
+      "tipo": "vecina"
+    },
+    "familia": "identidad",
+    "id": "IV-06"
   },
-  "familia": "identidad",
-  "id": "IV-06"
- },
- {
-  "clase": "construccion",
-  "en": "What is two plus two?",
-  "es": "¿Qué es dos más dos?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "$4"
-    ],
-    "es": [
-     "es 4"
-    ]
-   },
-   "familia": "calculadora",
-   "sustancia": "La cuenta pelada es de la calculadora, no del libro.",
-   "tipo": "vecina"
+  {
+    "clase": "construccion",
+    "en": "What is two plus two?",
+    "es": "¿Qué es dos más dos?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "$4"
+        ],
+        "es": [
+          "es 4"
+        ]
+      },
+      "familia": "calculadora",
+      "sustancia": "La cuenta pelada es de la calculadora, no del libro.",
+      "tipo": "vecina"
+    },
+    "familia": "identidad",
+    "id": "IV-07"
   },
-  "familia": "identidad",
-  "id": "IV-07"
- },
- {
-  "clase": "construccion",
-  "en": "What is a $450 charge?",
-  "es": "¿Qué es un cargo de $450?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Renta",
-     "2 times",
-     "$450"
-    ],
-    "es": [
-     "Renta",
-     "2 veces",
-     "$450"
-    ]
-   },
-   "familia": "identidad",
-   "sustancia": "El artículo indefinido con el monto mayor del libro: la Renta, 2 veces.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "What is a $450 charge?",
+    "es": "¿Qué es un cargo de $450?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Renta",
+          "2 times",
+          "$450"
+        ],
+        "es": [
+          "Renta",
+          "2 veces",
+          "$450"
+        ]
+      },
+      "familia": "identidad",
+      "sustancia": "El artículo indefinido con el monto mayor del libro: la Renta, 2 veces.",
+      "tipo": "responde"
+    },
+    "familia": "identidad",
+    "id": "ID-17"
   },
-  "familia": "identidad",
-  "id": "ID-17"
- },
- {
-  "clase": "construccion",
-  "en": "Who is Internet?",
-  "es": "¿Quién es Internet?",
-  "esperada": {
-   "razon": "nadie",
-   "sustancia": "Internet no es una persona: la pregunta de quién no es de esta familia ni del libro.",
-   "tipo": "abstencion"
+  {
+    "clase": "construccion",
+    "en": "Who is Internet?",
+    "es": "¿Quién es Internet?",
+    "esperada": {
+      "razon": "nadie",
+      "sustancia": "Internet no es una persona: la pregunta de quién no es de esta familia ni del libro.",
+      "tipo": "abstencion"
+    },
+    "familia": "identidad",
+    "id": "IA-01"
   },
-  "familia": "identidad",
-  "id": "IA-01"
- },
- {
-  "clase": "construccion",
-  "en": "What is happiness?",
-  "es": "¿Qué es la felicidad?",
-  "esperada": {
-   "razon": "nadie",
-   "sustancia": "La forma desnuda sin ciudadano del libro no entra: el libro no define conceptos del mundo.",
-   "tipo": "abstencion"
+  {
+    "clase": "construccion",
+    "en": "What is happiness?",
+    "es": "¿Qué es la felicidad?",
+    "esperada": {
+      "razon": "nadie",
+      "sustancia": "La forma desnuda sin ciudadano del libro no entra: el libro no define conceptos del mundo.",
+      "tipo": "abstencion"
+    },
+    "familia": "identidad",
+    "id": "IA-02"
   },
-  "familia": "identidad",
-  "id": "IA-02"
- },
- {
-  "clase": "construccion",
-  "en": "What is the Central Bank?",
-  "es": "¿Qué es el Banco Central?",
-  "esperada": {
-   "razon": "nadie",
-   "sustancia": "Una institución del mundo no es un cargo del libro: sin ciudadano que resuelva, silencio.",
-   "tipo": "abstencion"
+  {
+    "clase": "construccion",
+    "en": "What is the Central Bank?",
+    "es": "¿Qué es el Banco Central?",
+    "esperada": {
+      "razon": "nadie",
+      "sustancia": "Una institución del mundo no es un cargo del libro: sin ciudadano que resuelva, silencio.",
+      "tipo": "abstencion"
+    },
+    "familia": "identidad",
+    "id": "IA-03"
   },
-  "familia": "identidad",
-  "id": "IA-03"
- },
- {
-  "clase": "construccion",
-  "en": "What is Faro?",
-  "es": "¿Qué es Faro?",
-  "esperada": {
-   "razon": "otra-familia",
-   "sustancia": "La pregunta por la casa misma, en su forma pelada, no la toma ninguna familia en este libro — faro-mismo vive de sus formas de dónde y cómo.",
-   "tipo": "abstencion"
+  {
+    "clase": "construccion",
+    "en": "What is Faro?",
+    "es": "¿Qué es Faro?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "meta",
+      "cifras": [],
+      "sustancia": "OLA 832 (acta 728-B eje 14): la casa misma ya se contesta en su forma pelada, sin folleto."
+    },
+    "familia": "identidad",
+    "id": "IA-04"
   },
-  "familia": "identidad",
-  "id": "IA-04"
- },
- {
-  "clase": "construccion",
-  "en": "What is interest?",
-  "es": "¿Qué es el interés?",
-  "esperada": {
-   "razon": "nadie",
-   "sustancia": "El concepto financiero a secas no resuelve a ningún cargo: silencio en los dos idiomas.",
-   "tipo": "abstencion"
+  {
+    "clase": "construccion",
+    "en": "What is interest?",
+    "es": "¿Qué es el interés?",
+    "esperada": {
+      "razon": "nadie",
+      "sustancia": "El concepto financiero a secas no resuelve a ningún cargo: silencio en los dos idiomas.",
+      "tipo": "abstencion"
+    },
+    "familia": "identidad",
+    "id": "IA-05"
   },
-  "familia": "identidad",
-  "id": "IA-05"
- },
- {
-  "clase": "construccion",
-  "en": "What is my book?",
-  "es": "¿Qué es mi libro?",
-  "esperada": {
-   "razon": "otra-familia",
-   "sustancia": "«Mi libro» no es un ciudadano: la forma posesiva sin blanco de dinero no entra.",
-   "tipo": "abstencion"
+  {
+    "clase": "construccion",
+    "en": "What is my book?",
+    "es": "¿Qué es mi libro?",
+    "esperada": {
+      "razon": "otra-familia",
+      "sustancia": "«Mi libro» no es un ciudadano: la forma posesiva sin blanco de dinero no entra.",
+      "tipo": "abstencion"
+    },
+    "familia": "identidad",
+    "id": "IA-06"
   },
-  "familia": "identidad",
-  "id": "IA-06"
- },
- {
-  "clase": "construccion",
-  "en": "What is today's weather?",
-  "es": "¿Qué es el clima de hoy?",
-  "esperada": {
-   "razon": "nadie",
-   "sustancia": "El clima es el ejemplo canónico de ninguna: Faro no lo contesta con el libro.",
-   "tipo": "abstencion"
+  {
+    "clase": "construccion",
+    "en": "What is today's weather?",
+    "es": "¿Qué es el clima de hoy?",
+    "esperada": {
+      "razon": "nadie",
+      "sustancia": "El clima es el ejemplo canónico de ninguna: Faro no lo contesta con el libro.",
+      "tipo": "abstencion"
+    },
+    "familia": "identidad",
+    "id": "IA-07"
   },
-  "familia": "identidad",
-  "id": "IA-07"
- },
- {
-  "clase": "construccion",
-  "en": "What is my total debt?",
-  "es": "¿Qué es mi deuda total?",
-  "esperada": {
-   "razon": "otra-familia",
-   "sustancia": "La forma «¿qué es…?» pidiendo una CIFRA total no es identidad — y en este libro ninguna familia la toma en esta forma (deudas vive de «¿cuánto debo?»).",
-   "tipo": "abstencion"
+  {
+    "clase": "construccion",
+    "en": "What is my total debt?",
+    "es": "¿Qué es mi deuda total?",
+    "esperada": {
+      "razon": "otra-familia",
+      "sustancia": "La forma «¿qué es…?» pidiendo una CIFRA total no es identidad — y en este libro ninguna familia la toma en esta forma (deudas vive de «¿cuánto debo?»).",
+      "tipo": "abstencion"
+    },
+    "familia": "identidad",
+    "id": "IA-08"
   },
-  "familia": "identidad",
-  "id": "IA-08"
- },
- {
-  "clase": "construccion",
-  "en": "What is the moon?",
-  "es": "¿Qué es la luna?",
-  "esperada": {
-   "razon": "nadie",
-   "sustancia": "La forma desnuda con nombre del mundo: sin ciudadano, silencio.",
-   "tipo": "abstencion"
+  {
+    "clase": "construccion",
+    "en": "What is the moon?",
+    "es": "¿Qué es la luna?",
+    "esperada": {
+      "razon": "nadie",
+      "sustancia": "La forma desnuda con nombre del mundo: sin ciudadano, silencio.",
+      "tipo": "abstencion"
+    },
+    "familia": "identidad",
+    "id": "IA-09"
   },
-  "familia": "identidad",
-  "id": "IA-09"
- },
- {
-  "clase": "construccion",
-  "en": "What is tomorrow?",
-  "es": "¿Qué es mañana?",
-  "esperada": {
-   "razon": "nadie",
-   "sustancia": "El deíctico pelado no es un cargo (la familia de la fecha tiene su propio canon, en cola).",
-   "tipo": "abstencion"
+  {
+    "clase": "construccion",
+    "en": "What is tomorrow?",
+    "es": "¿Qué es mañana?",
+    "esperada": {
+      "razon": "nadie",
+      "sustancia": "El deíctico pelado no es un cargo (la familia de la fecha tiene su propio canon, en cola).",
+      "tipo": "abstencion"
+    },
+    "familia": "identidad",
+    "id": "IA-10"
   },
-  "familia": "identidad",
-  "id": "IA-10"
- },
- {
-  "clase": "construccion",
-  "en": "What is love?",
-  "es": "¿Qué es el amor?",
-  "esperada": {
-   "razon": "nadie",
-   "sustancia": "El concepto abstracto a secas: el libro no lo guarda y la familia no lo define.",
-   "tipo": "abstencion"
-  },
-  "familia": "identidad",
-  "id": "IA-11"
- }
+  {
+    "clase": "construccion",
+    "en": "What is love?",
+    "es": "¿Qué es el amor?",
+    "esperada": {
+      "razon": "nadie",
+      "sustancia": "El concepto abstracto a secas: el libro no lo guarda y la familia no lo define.",
+      "tipo": "abstencion"
+    },
+    "familia": "identidad",
+    "id": "IA-11"
+  }
 ]

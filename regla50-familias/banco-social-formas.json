@@ -1,152 +1,230 @@
 [
- {
-  "id": "SF-01",
-  "familia": "social",
-  "clase": "construccion",
-  "es": "buenas tardes pues",
-  "en": "good morning to you",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "cifras": [],
-   "sustancia": "trato social"
+  {
+    "id": "SF-01",
+    "familia": "social",
+    "clase": "construccion",
+    "es": "buenas tardes pues",
+    "en": "good morning to you",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "cifras": [],
+      "sustancia": "trato social"
+    }
+  },
+  {
+    "id": "SF-02",
+    "familia": "social",
+    "clase": "construccion",
+    "es": "holaaa",
+    "en": "heyyy",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "cifras": [],
+      "sustancia": "trato social"
+    }
+  },
+  {
+    "id": "SF-03",
+    "familia": "social",
+    "clase": "construccion",
+    "es": "buenas noches faro",
+    "en": "morning faro",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "cifras": [],
+      "sustancia": "trato social"
+    }
+  },
+  {
+    "id": "SF-04",
+    "familia": "social",
+    "clase": "construccion",
+    "es": "quiubo",
+    "en": "hiii",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "cifras": [],
+      "sustancia": "trato social"
+    }
+  },
+  {
+    "id": "SF-05",
+    "familia": "social",
+    "clase": "construccion",
+    "es": "como vamos hoy",
+    "en": "how are we doing today",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "cifras": [],
+      "sustancia": "trato social"
+    }
+  },
+  {
+    "id": "SF-06",
+    "familia": "social",
+    "clase": "construccion",
+    "es": "que tal como andamos",
+    "en": "how are we holding up",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "cifras": [],
+      "sustancia": "trato social"
+    }
+  },
+  {
+    "id": "SF-07",
+    "familia": "social",
+    "clase": "construccion",
+    "es": "bueno me voy hasta luego",
+    "en": "ok im off see you tomorrow",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "cifras": [],
+      "sustancia": "trato social"
+    }
+  },
+  {
+    "id": "SF-08",
+    "familia": "social",
+    "clase": "construccion",
+    "es": "nos vemos pues",
+    "en": "see ya",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "cifras": [],
+      "sustancia": "trato social"
+    }
+  },
+  {
+    "id": "SF-09",
+    "familia": "social",
+    "clase": "construccion",
+    "es": "¿cómo andamos, pues?",
+    "en": "morning",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "cifras": [],
+      "sustancia": "trato social"
+    }
+  },
+  {
+    "id": "SF-10",
+    "familia": "social",
+    "clase": "construccion",
+    "es": "gracias",
+    "en": "thanks",
+    "esperada": {
+      "tipo": "abstencion",
+      "razon": "nadie"
+    }
+  },
+  {
+    "id": "SF-11",
+    "familia": "social",
+    "clase": "construccion",
+    "es": "oye",
+    "en": "hey listen",
+    "esperada": {
+      "tipo": "abstencion",
+      "razon": "aclaracion"
+    }
+  },
+  {
+    "id": "SF-12",
+    "familia": "social",
+    "clase": "construccion",
+    "es": "que tal es el cargo de 50",
+    "en": "whats all my savings added up today",
+    "esperada": {
+      "tipo": "abstencion",
+      "razon": "otra-familia"
+    }
+  },
+  {
+    "id": "SF-13",
+    "familia": "social",
+    "clase": "formas",
+    "es": "felicitaciones",
+    "en": "congratulations",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "cifras": [],
+      "sustancia": "OLA 831 (eje 14): la celebración a solas tiene casa; el mérito se le devuelve a la persona."
+    }
+  },
+  {
+    "id": "SF-14",
+    "familia": "social",
+    "clase": "formas",
+    "es": "feliz cumpleaños",
+    "en": "happy birthday",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "cifras": [],
+      "sustancia": "OLA 831: la fiesta con nombre se contesta con su nombre."
+    }
+  },
+  {
+    "id": "SF-15",
+    "familia": "social",
+    "clase": "formas",
+    "es": "feliz navidad",
+    "en": "merry christmas",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "cifras": [],
+      "sustancia": "OLA 831: Navidad a solas, sin cifras, es trato."
+    }
+  },
+  {
+    "id": "SF-16",
+    "familia": "social",
+    "clase": "formas",
+    "es": "feliz año nuevo",
+    "en": "happy new year",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "cifras": [],
+      "sustancia": "OLA 831: el año nuevo a solas."
+    }
+  },
+  {
+    "id": "SF-17",
+    "familia": "social",
+    "clase": "formas",
+    "es": "perdón",
+    "en": "sorry",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "cifras": [],
+      "sustancia": "OLA 831: la disculpa a solas; «perdón, ¿cuánto me queda?» sigue siendo del libro."
+    }
+  },
+  {
+    "id": "SF-18",
+    "familia": "social",
+    "clase": "formas",
+    "es": "cuídate",
+    "en": "take care",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "social",
+      "cifras": [],
+      "sustancia": "OLA 831: el cuídate se devuelve, no se despide en frío."
+    }
   }
- },
- {
-  "id": "SF-02",
-  "familia": "social",
-  "clase": "construccion",
-  "es": "holaaa",
-  "en": "heyyy",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "cifras": [],
-   "sustancia": "trato social"
-  }
- },
- {
-  "id": "SF-03",
-  "familia": "social",
-  "clase": "construccion",
-  "es": "buenas noches faro",
-  "en": "morning faro",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "cifras": [],
-   "sustancia": "trato social"
-  }
- },
- {
-  "id": "SF-04",
-  "familia": "social",
-  "clase": "construccion",
-  "es": "quiubo",
-  "en": "hiii",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "cifras": [],
-   "sustancia": "trato social"
-  }
- },
- {
-  "id": "SF-05",
-  "familia": "social",
-  "clase": "construccion",
-  "es": "como vamos hoy",
-  "en": "how are we doing today",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "cifras": [],
-   "sustancia": "trato social"
-  }
- },
- {
-  "id": "SF-06",
-  "familia": "social",
-  "clase": "construccion",
-  "es": "que tal como andamos",
-  "en": "how are we holding up",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "cifras": [],
-   "sustancia": "trato social"
-  }
- },
- {
-  "id": "SF-07",
-  "familia": "social",
-  "clase": "construccion",
-  "es": "bueno me voy hasta luego",
-  "en": "ok im off see you tomorrow",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "cifras": [],
-   "sustancia": "trato social"
-  }
- },
- {
-  "id": "SF-08",
-  "familia": "social",
-  "clase": "construccion",
-  "es": "nos vemos pues",
-  "en": "see ya",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "cifras": [],
-   "sustancia": "trato social"
-  }
- },
- {
-  "id": "SF-09",
-  "familia": "social",
-  "clase": "construccion",
-  "es": "¿cómo andamos, pues?",
-  "en": "morning",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "social",
-   "cifras": [],
-   "sustancia": "trato social"
-  }
- },
- {
-  "id": "SF-10",
-  "familia": "social",
-  "clase": "construccion",
-  "es": "gracias",
-  "en": "thanks",
-  "esperada": {
-   "tipo": "abstencion",
-   "razon": "nadie"
-  }
- },
- {
-  "id": "SF-11",
-  "familia": "social",
-  "clase": "construccion",
-  "es": "oye",
-  "en": "hey listen",
-  "esperada": {
-   "tipo": "abstencion",
-   "razon": "aclaracion"
-  }
- },
- {
-  "id": "SF-12",
-  "familia": "social",
-  "clase": "construccion",
-  "es": "que tal es el cargo de 50",
-  "en": "whats all my savings added up today",
-  "esperada": {
-   "tipo": "abstencion",
-   "razon": "otra-familia"
-  }
- }
 ]

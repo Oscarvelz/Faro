@@ -1,0 +1,54 @@
+[
+  {
+    "id": "ESF-01",
+    "familia": "espejo",
+    "clase": "formas",
+    "es": "¿qué es Faro?",
+    "en": "what is Faro?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "meta",
+      "cifras": [],
+      "sustancia": "OLA 832 (eje 14): la app misma, sin folleto."
+    }
+  },
+  {
+    "id": "ESF-02",
+    "familia": "espejo",
+    "clase": "formas",
+    "es": "¿cómo te puedo decir?",
+    "en": "what can I call you?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "meta",
+      "cifras": [],
+      "sustancia": "OLA 832: pregunta el nombre que ya tengo, no pide cambiarlo."
+    }
+  },
+  {
+    "id": "ESF-03",
+    "familia": "espejo",
+    "clase": "formas",
+    "es": "¿tienes nombre?",
+    "en": "do you have a name?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "meta",
+      "cifras": [],
+      "sustancia": "OLA 832: la forma del nombre que el acta acusó (llega «tenes»)."
+    }
+  },
+  {
+    "id": "ESF-04",
+    "familia": "espejo",
+    "clase": "formas",
+    "es": "¿tú sabes quién soy?",
+    "en": "do you know who I am?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "meta",
+      "cifras": [],
+      "sustancia": "OLA 832: la cara del que pregunta, con el tú delante."
+    }
+  }
+]

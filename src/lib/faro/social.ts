@@ -21,7 +21,14 @@
 import { foldQ } from "./lexicon.ts";
 
 export type SocialKind =
-  | "hola" | "dias" | "tardes" | "noches" | "buenas" | "quetal" | "estamos" | "despedida";
+  | "hola" | "dias" | "tardes" | "noches" | "buenas" | "quetal" | "estamos" | "despedida"
+  /* OLA 831 (Integración 2, acta 728-B eje 14): las brechas
+   * verdaderas del repertorio. La celebración, las fiestas con
+   * nombre, la disculpa a solas y el «cuídate» caían en silencio:
+   * trato entero sin casa. Las gracias siguen fuera por doctrina
+   * (ola 479). Todo a solas y cerrado: una fiesta con cifras o un
+   * «perdón, eran 300» no es trato, es el libro o la corrección. */
+  | "celebracion" | "cumple" | "navidad" | "anonuevo" | "disculpa" | "cuidate";
 
 /** Las palabras del libro que la onda de un edit nunca reclama
  * (ola 619): ver la nota en socialKindOf. */
@@ -136,6 +143,13 @@ const SOCIAL_FORMS: Record<"es" | "en", [string, SocialKind][]> = {
     ["como estamos", "estamos"], ["como andamos", "estamos"], ["que tal estamos", "estamos"], ["como vamos", "estamos"],
     ["adios", "despedida"], ["hasta luego", "despedida"], ["nos vemos", "despedida"], ["chao", "despedida"],
     ["chau", "despedida"], ["hasta manana", "despedida"], ["hasta pronto", "despedida"], ["me voy", "despedida"],
+    ["felicitaciones", "celebracion"], ["felicidades", "celebracion"], ["enhorabuena", "celebracion"],
+    ["feliz cumpleanos", "cumple"], ["feliz cumple", "cumple"],
+    ["feliz navidad", "navidad"], ["felices fiestas", "navidad"],
+    ["feliz ano nuevo", "anonuevo"], ["feliz ano", "anonuevo"],
+    ["perdon", "disculpa"], ["disculpa", "disculpa"], ["disculpame", "disculpa"],
+    ["lo siento", "disculpa"], ["perdoname", "disculpa"], ["con permiso", "disculpa"],
+    ["cuidate", "cuidate"], ["cuidate mucho", "cuidate"], ["que estes bien", "cuidate"],
   ],
   en: [
     ["hello", "hola"], ["hi", "hola"], ["hey", "hola"], ["hello there", "hola"], ["hi there", "hola"], ["hey there", "hola"],
@@ -145,7 +159,14 @@ const SOCIAL_FORMS: Record<"es" | "en", [string, SocialKind][]> = {
     ["bye", "despedida"], ["goodbye", "despedida"], ["good bye", "despedida"], ["see you", "despedida"],
     ["see you later", "despedida"], ["see you soon", "despedida"], ["good night", "despedida"],
     ["see ya", "despedida"], ["see you tomorrow", "despedida"], ["im off", "despedida"],
-    ["take care", "despedida"], ["got to go", "despedida"], ["i have to go", "despedida"],
+    ["got to go", "despedida"], ["i have to go", "despedida"],
+    ["congratulations", "celebracion"], ["congrats", "celebracion"], ["well done", "celebracion"],
+    ["happy birthday", "cumple"],
+    ["merry christmas", "navidad"], ["happy holidays", "navidad"],
+    ["happy new year", "anonuevo"],
+    ["sorry", "disculpa"], ["excuse me", "disculpa"], ["my bad", "disculpa"],
+    ["im sorry", "disculpa"], ["pardon me", "disculpa"],
+    ["take care", "cuidate"], ["take care of yourself", "cuidate"], ["stay safe", "cuidate"],
   ],
 };
 
@@ -197,7 +218,7 @@ function socialKindExact(b: string, lang: "es" | "en"): SocialKind | null {
   if (b === "how are we" || b === "how are we doing" || b === "how is it going with us" || b === "how are we holding up") return "estamos";
   if (b === "hows everything" || b === "how is everything" || b === "whats up" || b === "how is it all going") return "quetal";
   if (b === "bye" || b === "goodbye" || b === "good bye" || b === "see you" || b === "see you later"
-    || b === "see you soon" || b === "good night" || b === "take care" || b === "got to go" || b === "i have to go"
+    || b === "see you soon" || b === "good night" || b === "got to go" || b === "i have to go"
     || b === "see ya" || b === "see you tomorrow" || b === "im off") return "despedida";
   return null;
 }
@@ -234,6 +255,30 @@ const FORMS: Record<SocialKind, { es: string[]; en: string[] }> = {
   despedida: {
     es: ["Hasta luego. Aquí sigo cuando vuelvas.", "Nos vemos. Tu libro queda tal como está, guardado.", "Adiós. Vuelve cuando quieras: aquí estoy.", "Hasta luego, cuídate."],
     en: ["See you later. I'll be here when you're back.", "Bye. Your book stays just as it is.", "Goodbye. Come back any time: I'm here.", "See you. Take care."],
+  },
+  celebracion: {
+    es: ["Gracias. El mérito es de tu libro, que lo llevas tú. ¿En qué te ayudo?", "Gracias, de verdad. Aquí sigo, con tu libro abierto.", "Se agradece. Lo bueno de estos números lo pusiste tú."],
+    en: ["Thank you. The credit belongs to your book, and you keep it. How can I help?", "Thank you, truly. I'm right here, with your book open.", "Much appreciated. The good in these numbers is yours."],
+  },
+  cumple: {
+    es: ["¡Feliz cumpleaños! Que sea un buen día. Tu libro puede esperar, o lo miramos juntos si quieres.", "¡Feliz cumpleaños! Aquí estoy para lo que necesites, hoy y siempre."],
+    en: ["Happy birthday! Have a good one. Your book can wait, or we can look at it together if you like.", "Happy birthday! I'm here for whatever you need, today and always."],
+  },
+  navidad: {
+    es: ["¡Feliz Navidad! Que pases unas buenas fiestas. Aquí sigo cuando me necesites.", "¡Feliz Navidad! Tu libro queda guardado y yo, listo."],
+    en: ["Merry Christmas! Have a good holiday. I'll be here when you need me.", "Merry Christmas! Your book is safe and I'm ready."],
+  },
+  anonuevo: {
+    es: ["¡Feliz año nuevo! Un año más de libro, y lo contamos juntos.", "¡Feliz año nuevo! Que el que viene te trate bien; yo llevo la cuenta contigo."],
+    en: ["Happy New Year! One more year of book, and we'll count it together.", "Happy New Year! May the new one treat you well; I'll keep the count with you."],
+  },
+  disculpa: {
+    es: ["No hay nada que disculpar. Dime, te escucho.", "Tranquilo, aquí no se rompe nada. ¿Qué necesitas?", "Sin problema. Seguimos donde íbamos."],
+    en: ["Nothing to apologize for. Tell me, I'm listening.", "No worries, nothing breaks here. What do you need?", "All good. Let's pick up where we were."],
+  },
+  cuidate: {
+    es: ["Tú también. Aquí sigo cuando vuelvas.", "Igualmente. Tu libro queda guardado.", "Tú también, de verdad. Nos vemos."],
+    en: ["You too. I'll be here when you're back.", "Likewise. Your book stays safe.", "You too, truly. See you soon."],
   },
 };
 

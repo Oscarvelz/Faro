@@ -50,6 +50,32 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.832",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Ayuda, a solas",
+      en: "Help, On Its Own",
+    },
+    points: {
+      es: ["Escribir «ayuda» ya abre una ayuda breve con ejemplos de cómo preguntar. Y el Asesor contesta también «¿qué es Faro?», «¿tienes nombre?» y «¿tú sabes quién soy?»."],
+      en: ["Typing “help” now opens a short help with examples of how to ask. The Advisor also answers “what is Faro?”, “do you have a name?” and “do you know who I am?”."],
+    },
+  },
+  {
+    version: "1.3.831",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "El trato, entero",
+      en: "The Whole Greeting",
+    },
+    points: {
+      es: ["El Asesor ya oye las celebraciones y las fiestas con nombre, la disculpa a solas y el «cuídate», y contesta cada una en su forma."],
+      en: ["The Advisor now hears celebrations and named holidays, a bare apology and “take care”, and answers each one in its own form."],
+    },
+  },
+  {
     version: "1.3.830",
     date: "2026-12-10",
     level: "menor",
