@@ -135,7 +135,7 @@ import { payoffPlan } from "@/lib/faro/debts";
 import { loanTotals, todayIso } from "@/lib/faro/loans";
 import { lentOf, lentState } from "@/lib/faro/debts";
 import { OwedSide, SeeAll, takeCobrosReturn, DebtsReadOnly } from "./debts";
-import { ringFresh, ringLit, ringShow, ringShowExact } from "@/lib/faro/ring";
+import { ringFresh, ringLandExact, ringLit, ringShowExact } from "@/lib/faro/ring";
 import { asideSplit, declareSeries, guardFor, hostAccounts, isMetaSubId, keptTotal as keptTotalOf, libreOf, natureMode, segmentAgg, seriesName, stampFor, undeclaredFunds, type FundNature, type PendingFund, type SegmentAgg } from "@/lib/faro/funds";
 import { savingsStock } from "@/lib/faro/savings";
 import { FundLight, NaturePick } from "./fund-light";
@@ -2500,7 +2500,21 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
       if (order.includes(next as never)) {
         setOpenSave(null);
         setLens(next as (typeof order)[number]);
-        window.setTimeout(() => { ringLit(document.querySelector(`.lens.is-${next}`)); ringShow(document.querySelector<HTMLElement>('[data-anchor="desk-list"]')); }, 60);
+        // OLA 753 (Oscar, 2026-12-09, con dos fotos): el anillo aterrizaba
+        // con DOS reglas — el bolsillo exacto (683) y la lente mínima
+        // (solo si estaba fuera de pantalla), y él sentía la inconsistencia:
+        // el desliz hacia los bolsillos lo subía a la banda, pero al seguir
+        // y volver a las tres lentes de arriba la vista NO lo llevaba a la
+        // lista. Una sola regla para todo el anillo: cada paso aterriza el
+        // principio de lo que abrió, exacto bajo la barra — la lista
+        // también. Y el aterrizaje de la lente se SOSTIENE hasta que
+        // asienta (ringLandExact): la lista se remonta con la lente (key)
+        // y la página sigue creciendo un momento, así que un solo scroll
+        // se topa con la altura de ese instante y muere corto (medido en
+        // la traza del banco de la ola: pedía 760, la página de ese
+        // momento paró en 614 y la lista quedó a 267 del asiento 121).
+        window.setTimeout(() => { ringLit(document.querySelector(`.lens.is-${next}`)); }, 60);
+        ringLandExact(() => document.querySelector<HTMLElement>('[data-anchor="desk-list"]'));
       } else {
         const id = pocketOf(next)!;
         setLens("all");

@@ -52,3 +52,34 @@ export function ringShowExact(el: HTMLElement | null | undefined) {
   const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({ top: Math.max(0, window.scrollY + r.top - chrome - 12), behavior: smooth ? "smooth" : "auto" });
 }
+
+/**
+ * Land exactly, and KEEP landing until the seat holds (1.3.753). A single
+ * ringShowExact is not enough when the target remounts or the page is still
+ * growing: the scroll clamps at the height the page has THAT instant and
+ * ends, and the growth that arrives after leaves the row short of the seat
+ * (measured in wave 753's trace: the call asked for 760, the page of that
+ * moment stopped at 614, and the list sat at 267 instead of 121). This loop
+ * re-reads the element fresh each beat (a remount replaces the node) and
+ * re-issues the landing while the top is off the seat, bounded, and it
+ * yields the moment a finger touches the page.
+ */
+export function ringLandExact(read: () => HTMLElement | null | undefined) {
+  let tries = 0;
+  let stopped = false;
+  const stop = () => { stopped = true; };
+  window.addEventListener("pointerdown", stop, { once: true });
+  const beat = () => {
+    if (stopped) return;
+    const el = read();
+    if (el) {
+      const seat = chromeSeat() + 12;
+      const top = el.getBoundingClientRect().top;
+      if (Math.abs(top - seat) > 2) ringShowExact(el);
+      else { stop(); return; }
+    }
+    if (++tries < 12) window.setTimeout(beat, 140);
+    else stop();
+  };
+  window.setTimeout(beat, 60);
+}

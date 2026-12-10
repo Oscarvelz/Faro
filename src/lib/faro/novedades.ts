@@ -50,6 +50,19 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.753",
+    date: "2026-12-09",
+    level: "menor",
+    title: {
+      es: "El anillo de Central aterriza parejo",
+      en: "Central's ring lands evenly",
+    },
+    points: {
+      es: ["Al deslizar entre Tengo, Gastaré, Pagos y tus bolsillos, cada paso aterriza ahora en el principio de lo que abrió: antes los bolsillos te llevaban a su banda y las lentes no te llevaban a su lista."],
+      en: ["Swiping between Have, Will spend, Payments and your pockets, each step now lands at the start of what it opened: before, the pockets took you to their band and the lenses did not take you to their list."],
+    },
+  },
+  {
     version: "1.3.752",
     date: "2026-12-09",
     level: "grande",
