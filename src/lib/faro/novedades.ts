@@ -50,6 +50,19 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.748",
+    date: "2026-12-09",
+    level: "grande",
+    title: {
+      es: "La ciudad, más callada",
+      en: "The city, quieter",
+    },
+    points: {
+      es: ["La ciudad de Cyberpunk baja su luz al nivel que pediste: se sigue viendo tras tus tarjetas, sin encenderse entera ni tapar tu dinero.", "La lluvia se queda, como dijiste: solo cambió el nivel de la ciudad, en todas las ventanas."],
+      en: ["The Cyberpunk city lowers its light to the level you asked for: it still shows behind your cards, without lighting up whole or covering your money.", "The rain stays, as you said: only the city's level changed, in every window."],
+    },
+  },
+  {
     version: "1.3.747",
     date: "2026-12-09",
     level: "menor",
