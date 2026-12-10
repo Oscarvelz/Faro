@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.847",
+    date: "2026-12-10",
+    level: "menor",
+    title: { es: "La composición y la deriva", en: "Composition and Drift" },
+    points: {
+      es: ["El Asesor ya contesta qué parte de tu gasto es la casa o el súper, suma dos cosas, dice si una es el doble de otra y cuánto de lo tuyo tiene alguien, cada porcentaje con su base. Y la deriva: si entra más de lo que sale, si tu deuda subió, si vas arriba de tu promedio y qué bajó de precio, con el mes en curso declarado."],
+      en: ["The Advisor now answers what share of your spending the house or groceries are, adds two things, says whether one is double the other and how much of yours someone holds, every percentage with its base. And the drift: whether more comes in than goes out, whether your debt rose, whether you are above your average and what got cheaper, with the running month declared."],
+    },
+  },
+  {
     version: "1.3.846",
     date: "2026-12-10",
     level: "grande",
