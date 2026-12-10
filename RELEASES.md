@@ -6224,6 +6224,9 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.842 — 2026-12-10
+Corrección de Oscar sobre su foto: el título del expediente no repite «todo lo anotado y vigente» cuando el sello lo dice debajo (con todo el libro es «Expediente» a secas; un mes o un año sí se nombran), y el título va alineado con su icono, en la tarjeta y en la ventana. Fotografiada en el banco antes de publicar. Red842: suite 4,608 · 4,606 · 0 · 2; TSC 3; regresión 2,342·0·0; formas 618·0·0; quemado 336·524·70. Fuente d5f0a08, dist f472016.
+
 ## 1.3.841 — 2026-12-10
 EL ACTA 728-B RE-MEDIDA CONTRA LA VIVA, y su primer eje curado. El instrumento entero (690 tiros, libro canon-a) se re-disparó contra la 840: el tema dinero y el espejo ya viven (ejes 15 y 14), y lo mudo quedó contado eje por eje. Eje 1, las deudas finas: a quiénes presté y a quiénes debo con su lista y total, la deuda más pequeña, la tasa de cada préstamo, y el interés honesto (devengado y pagado entero, el pago no se parte). El re-disparo movió solo el eje; los bancos cazaron tres capturas (el interés futuro de FU-07, la tasa del banco de TX-05, la previa superlativa de RKF-09) y las tres se cedieron a su casa. Red841: suite 4,608 · 4,606 · 0 · 2 (tramo caído repetido entero); TSC 3; regresión y formas verdes tras las cesiones (futuro, tasa, ranking-formas y deudas repetidos); quemado 336·524·70. Fuente dd7a969, dist 45287c8.
 
