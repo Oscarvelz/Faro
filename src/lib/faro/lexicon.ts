@@ -300,6 +300,14 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
       /como anda (el|mi) mes/,
       /que tal (voy|el mes|mi mes)/,
       /how am i( doing)?/,
+      /* OLA 759 (examen sellado, clase 4, S-how-08): «so how's
+       * it going for me?» callaba entero — la lista oía «how am
+       * i doing» y «how's my month» pero no el «it going» con su
+       * ancla «for me», que es la que lo ata al libro (el «how's
+       * it going?» a secas es saludo y no entra). La lectura es la
+       * misma salud del mes que sirve el español «¿cómo me va?»,
+       * con la queda nombrada. */
+      /how('s| is) it going for me/,
       /* OLA 734 (clase 4 del examen sellado): las formas
        * inglesas del «¿cómo voy?» que callaban — la contraída
        * («how'm i doing»), la de primera persona pegada

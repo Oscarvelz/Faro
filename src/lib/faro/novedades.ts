@@ -50,6 +50,19 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.759",
+    date: "2026-12-09",
+    level: "menor",
+    title: {
+      es: "«¿Cómo me va?» también en inglés",
+      en: "\"How's it going for me?\" too",
+    },
+    points: {
+      es: ["Preguntar en inglés «how's it going for me?» ya recibe la lectura del mes con tu queda: antes no contestaba nada."],
+      en: ["Asking \"how's it going for me?\" now gets the month's reading with your left: before, it answered nothing."],
+    },
+  },
+  {
     version: "1.3.758",
     date: "2026-12-09",
     level: "menor",

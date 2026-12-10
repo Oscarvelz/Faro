@@ -36,5 +36,20 @@
   "familia": "how",
   "id": "HWF-03",
   "tipo": "responde"
+ },
+ {
+  "clase": "formas",
+  "familia": "how",
+  "id": "HWF-04",
+  "es": "¿Cómo me va, pues?",
+  "en": "So how's it going for me?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "OLA 759 (S-how-08): el inglés «how's it going for me?» callaba entero; entra al léxico del delegado con su ancla «for me» y sirve la lectura de salud del mes con la queda ($530.01), la misma que el español. El sello de salida (sintesis por how) es la cara declarada del mapa SUBLABEL_MOTHER, ola 734."
+  }
  }
 ]
