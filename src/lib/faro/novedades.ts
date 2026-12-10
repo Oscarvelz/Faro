@@ -50,6 +50,19 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.746",
+    date: "2026-12-09",
+    level: "menor",
+    title: {
+      es: "El Asesor cuenta lo que juntarías si dejaras un gasto",
+      en: "The Advisor counts what you'd keep if you dropped an expense",
+    },
+    points: {
+      es: ["Si preguntas cuánto juntarías si cortas o dejas un gasto, aunque no digas «dejar de gastar», el Asesor lo mide con tu promedio o con el monto que traigas y lo cuenta en el plazo que nombres: un año, dos años, seis meses."],
+      en: ["If you ask how much you'd keep by quitting or dropping an expense, even without saying \"stop spending\", the Advisor measures it with your average or the amount you bring and counts it over the span you name: a year, two years, six months."],
+    },
+  },
+  {
     version: "1.3.745",
     date: "2026-12-09",
     level: "menor",

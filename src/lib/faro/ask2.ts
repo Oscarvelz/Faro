@@ -12379,7 +12379,22 @@ function contrafactualAnswer(c: Ctx, folded: string, raw: string): BankResult | 
       note: null, source: ["ahorros.stock"], lines: 0,
     };
   }
-  if (!/(si (dejo|dejara|dejase) de (gastar|comprar|pagar|ir|fumar|tomar|beber|jugar)|si (quito|elimino|no gast)|dejando de gastar|sin gastar en|dejar de gastar|without (spending|buying|paying)|if i (stop|quit|stopped|cut)\b[^?]{0,34}\b(spending|buying|paying|going|spend|buy|pay)|stop spending)/.test(folded)) return null;
+  /* OLA 746 (examen sellado, clase 4): EL VERBO DE APAGAR
+   * A SECAS — la puerta solo oía el marco entero «dejo de
+   * gastar», y la calle también apaga sin nombrarlo: «si
+   * corto los cigarros, que son 35 al mes, ¿cuánto hago en
+   * un año?», «si dejo el súper, en dos años cuánto junto?»,
+   * "if I drop the supermarket, how much do I save in two
+   * years?". El verbo de apagar con su pregunta de cuánto
+   * y su marca de junto o de horizonte entra también; la
+   * guarda de abajo manda: sin filtro que resuelva y sin
+   * monto traído, la forma desnuda no sirve ni el cero. */
+  const canonQuit746 = /(si (dejo|dejara|dejase) de (gastar|comprar|pagar|ir|fumar|tomar|beber|jugar)|si (quito|elimino|no gast)|dejando de gastar|sin gastar en|dejar de gastar|without (spending|buying|paying)|if i (stop|quit|stopped|cut)\b[^?]{0,34}\b(spending|buying|paying|going|spend|buy|pay)|stop spending)/.test(folded);
+  const bareQuit746 = !canonQuit746
+    && /(^\s*¿?\s*si (corto|quito|dejo|dejara|dejase)\b|\bif i (quit|drop|cut|stop)\b)/.test(folded)
+    && /(cuanto|how much)\b/.test(folded)
+    && /(junto|juntar|ahorro|ahorrar|hago|me ahorro|save|keep|saving|en (un|dos|tres|\d+) anos?\b|in (a|one|two|three|\d+) years?\b|al ano|a year|al mes|a month|por ano|per year)/.test(folded);
+  if (!bareQuit746 && !canonQuit746) return null;
   /* REGLA DE 50 DE CONTRAFACTUAL (2026-12-03): DOS filtros en
    * una frase no se miden con la cifra de uno — «dejo de
    * gastar en comida rápida y en el súper» recibía solo la
@@ -12461,6 +12476,11 @@ function contrafactualAnswer(c: Ctx, folded: string, raw: string): BankResult | 
     // resuelve, se nombra; si resuelve pero no hay gasto medido, el
     // cero se dice. Con monto traído la forma es otra y no se toca.
     if (!amountsIn(raw, c.display).length) {
+      /* OLA 746: la forma desnuda de apagar sin ciudadano
+       * que resuelva no nombra una ausencia que no midió:
+       * cede el turno en vez de servir el cero o el nombre
+       * suelto, que son de las formas con su marco entero. */
+      if (bareQuit746 && !filter) return null;
       if (!filter) {
         const stray = strayFilterWord(c, folded, new Set(["gastar", "gasto", "gastos", "dejar", "dejo", "dejara", "comprar", "compra", "pagar", "pago", "spend", "spending", "stop"]));
         if (stray) {
@@ -12481,14 +12501,35 @@ function contrafactualAnswer(c: Ctx, folded: string, raw: string): BankResult | 
     return null;
   }
   const year = monthly * 12;
+  /* OLA 746 (examen sellado, clase 4): EL HORIZONTE
+   * NOMBRADO MANDA — el veredicto solo sabía decir el
+   * año, y «en dos años cuánto junto?» recibía la cifra
+   * de un año contra su pregunta de dos. El horizonte se
+   * lee con «en/in» y su número (la cadencia del monto
+   * traído se dice con «al/a» y no se confunde); sin
+   * horizonte nombrado, o con el año mismo, la forma de
+   * siempre queda intacta. */
+  const NUMW746: Record<string, number> = { un: 1, una: 1, one: 1, a: 1, an: 1, dos: 2, two: 2, tres: 3, three: 3, cuatro: 4, four: 4, cinco: 5, five: 5, seis: 6, six: 6, doce: 12, twelve: 12 };
+  const horYM746 = folded.match(/\b(?:en|in)\s+(un|una|one|a|an|dos|two|tres|three|cuatro|four|cinco|five|seis|six|doce|twelve|\d+)\s+(anos|years)\b/);
+  const horMM746 = !horYM746 ? folded.match(/\b(?:en|in)\s+(dos|two|tres|three|cuatro|four|cinco|five|seis|six|doce|twelve|\d+)\s+(meses|months)\b/) : null;
+  const horN746 = horYM746 ? (NUMW746[horYM746[1]] ?? parseInt(horYM746[1], 10)) : horMM746 ? (NUMW746[horMM746[1]] ?? parseInt(horMM746[1], 10)) : null;
+  const horMonths746 = horYM746 && horN746 ? horN746 * 12 : horMM746 && horN746 ? horN746 : null;
+  const horTotal746 = horMonths746 && horMonths746 !== 12 ? monthly * horMonths746 : null;
+  const horTxt746 = horYM746 && horN746
+    ? L(c.lang, horN746 === 1 ? "un año" : `${horN746} años`, horN746 === 1 ? "one year" : `${horN746} years`)
+    : horMM746 && horN746 ? L(c.lang, `${horN746} meses`, `${horN746} months`) : "";
   return {
     kind: "answer", family: "contrafactual",
     verdict: once
       ? L(c.lang, `Si fueras una vez menos al mes, juntarías ${c.money(monthly)} al mes — ${c.money(year)} en un año: es tu ticket promedio, medido de tus ${lines} veces.`, `Going once less a month would keep ${c.money(monthly)} a month — ${c.money(year)} in a year: it's your average ticket, measured from your ${lines} times.`)
-      : L(c.lang, `Si dejaras de gastar en eso, juntarías ${c.money(monthly)} al mes — ${c.money(year)} en un año.`, `If you stopped spending on that, you'd keep ${c.money(monthly)} a month — ${c.money(year)} in a year.`),
+      : horTotal746
+        ? L(c.lang, `Si dejaras de gastar en eso, juntarías ${c.money(monthly)} al mes — ${c.money(horTotal746)} en ${horTxt746}.`, `If you stopped spending on that, you'd keep ${c.money(monthly)} a month — ${c.money(horTotal746)} in ${horTxt746}.`)
+        : L(c.lang, `Si dejaras de gastar en eso, juntarías ${c.money(monthly)} al mes — ${c.money(year)} en un año.`, `If you stopped spending on that, you'd keep ${c.money(monthly)} a month — ${c.money(year)} in a year.`),
     pieces: [
       { label: L(c.lang, "Lo que se queda, al mes", "What stays, per month"), minor: monthly },
-      { label: L(c.lang, "En un año", "In a year"), minor: year },
+      horTotal746
+        ? { label: L(c.lang, `En ${horTxt746}`, `In ${horTxt746}`), minor: horTotal746 }
+        : { label: L(c.lang, "En un año", "In a year"), minor: year },
     ],
     note: measured
       ? L(c.lang, "El supuesto, dicho: es tu promedio mensual MEDIDO de tu historial, como si el ritmo siguiera igual. Nada se anota ni se cambia.", "The assumption, stated: it's your MEASURED monthly average from your history, as if the pace stayed the same. Nothing is recorded or changed.")
@@ -15729,6 +15770,16 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * a la vista y sin verbo de gasto ni objeto de compra,
    * la cuenta es de la calculadora. */
   if (amountsIn(raw, c.display).length >= 2 && /(junto|juntar|sumo|sumar|put together|add up|if i add)\b/.test(folded) && !/(comprar|comprarme|comprarlo|comprarla|gastar|gasto en|pagar por|pagar (el|la|los|las)\b|cuesta|cost|buy|spend|pay for|quiero|want|necesito|need)/.test(folded)) return null;
+  /* OLA 746 (examen sellado, clase 4): EL GASTO QUE SE
+   * APAGA NO ES UN GASTO QUE SE PROPONE — «si corto los
+   * cigarros, que son 35 al mes, ¿cuánto hago en un año?»
+   * leía su monto como un gasto repetido que juzgar y
+   * servía el margen del mes, cuando la frase trae su
+   * escenario (el «si» con su verbo de apagar) y pide lo
+   * que se junta en un horizonte: es del contrafactual,
+   * cuya puerta corre después. Con objeto de compra a la
+   * vista la capacidad no cede: su pregunta sigue suya. */
+  if (/(^\s*¿?\s*si (dejo|dejara|dejase|corto|quito)\b|\bif i (quit|stop|stopped|drop|cut)\b)/.test(folded) && /(cuanto|how much)\b/.test(folded) && /(junto|juntar|ahorro|ahorrar|hago|save|keep|saving|en (un|dos|tres|\d+) anos?\b|in (a|one|two|three|\d+) years?\b|al ano|a year|al mes|a month)/.test(folded) && !/(comprar|comprarme|comprarlo|comprarla|\bbuy\b|pagar por|pay for|cuesta|cost)\b/.test(folded)) return null;
   /* OLA 654 (examen sellado): DOS FORMAS QUE NO SON UN
    * CHEQUEO — la ORDEN DE EDICIÓN («cámbiame la renta a 500
    * en el libro» servía el chequeo de los $500 como si

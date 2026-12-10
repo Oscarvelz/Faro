@@ -84,5 +84,37 @@
    ],
    "sustancia": "OLA 709, el control del alcance: sin concepto nombrado, «comida»/«groceries» sigue leyendo la categoría entera de la comida ($300 medidos al mes, con la comida rápida dentro)."
   }
+ },
+ {
+  "id": "CFF-07",
+  "familia": "contrafactual",
+  "clase": "construccion",
+  "es": "si corto los cigarros, que son 35 al mes, ¿cuánto hago en un año?",
+  "en": "if I quit cigarettes, which run me 35 a month, how much do I keep in a year?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "contrafactual",
+   "cifras": [
+    "$35",
+    "$420"
+   ],
+   "sustancia": "OLA 746 (la forma de S-contrafactual-02): el verbo de apagar a secas («si corto», «if I quit») con el monto traído y su cadencia pegada: la capacidad cede el escenario en su cabeza y el contrafactual cuenta el monto repetido cada mes: $35 al mes, $420 en un año, con el supuesto dicho."
+  }
+ },
+ {
+  "id": "CFF-08",
+  "familia": "contrafactual",
+  "clase": "construccion",
+  "es": "si dejo el súper, en dos años cuánto junto?",
+  "en": "if I drop the supermarket, how much do I save in two years?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "contrafactual",
+   "cifras": [
+    "$240",
+    "$5,760"
+   ],
+   "sustancia": "OLA 746 (la forma de S-contrafactual-07): el verbo de apagar sin el marco entero («si dejo el súper», «if I drop») resuelve el ciudadano y lo mide ($240 al mes en este libro), y el horizonte nombrado manda en el veredicto: dos años son $5,760, no la cifra de un año."
+  }
  }
 ]
