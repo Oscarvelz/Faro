@@ -6224,6 +6224,12 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.757 — 2026-12-09
+Dos curas del examen sellado (clase 4), publicadas juntas (la 756 viajó dentro de esta versión):
+- **Ola 756 · ahorros→frontera (S-frontera-01, S-frontera-08), cura real:** el consejo de inversión sin la palabra «invertir» caía fuera de la frontera: «¿le meto mis ahorros a bitcoin o qué?» servía el stock de ahorros y «¿en qué me conviene meter la plata del fondo?» caía a ahorros/cuenta-origen. La rama de inversión de frontera oye ahora el verbo de meter + el dinero, con un activo nombrado o con el marco de decisión (conviene, should, en qué, dónde); el pasado («¿dónde puse…?») queda fuera, es un hecho del libro. Banco frontera-formas 3→5 (FRF-04, FRF-05).
+- **Ola 757 · falta→gustos (S-gustos-07), cura real:** «¿en septiembre cuánto gasté en gustos?» iba a falta con la explicación de la capacidad, porque el veto de gustos trataba todo mes nombrado como capacidad de ese mes; la pregunta pide la SUMA gastada, que sí se puede dar. Con verbo de gasto pasado y la palabra de gustos, sin marco de capacidad, se contesta la suma de la cubeta de gustos del mes nombrado; la capacidad de otro mes sigue en falta. Banco gustos-formas 8→9 (GUF-09, septiembre $365 en el libro de construcción).
+- Corrida completa en el pod, dos veces (red756 y red757): suite 4,521 · 4,519 · 0 · 2; regresión 2,331 · 0 · 0; formas 523 · 0 · 0; quemado 326 · 520 · 84 sin cambios. (El resumen impreso de la corrida trae un «fail 3» fantasma al computarse sobre logs a medio escribir; los conteos completos por grupo, verificados con el awk del propio guion sobre los logs finales, son los de arriba.)
+
 ## 1.3.755 — 2026-12-09
 
 - Tu mes fuerte, preguntado a secas (clase 4 del examen, S-estacionalidad-03): «¿cuál es mi mes fuerte?» y "which is my heaviest month?" callaban enteras, y preguntadas junto con la media por mes, la media se servía sola y el mes fuerte se perdía. El superlativo del mes entra ahora como forma propia de la familia: contesta el mes y su cifra, y la pregunta compuesta trae las dos cifras con el sello de su primera mitad.
