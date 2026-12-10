@@ -50,6 +50,32 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.757",
+    date: "2026-12-09",
+    level: "menor",
+    title: {
+      es: "Los gustos de un mes, por su nombre",
+      en: "A month's treats, asked by name",
+    },
+    points: {
+      es: ["Preguntar «¿en septiembre cuánto gasté en gustos?» ya contesta la suma de ese mes: antes el Asesor lo tomaba por la capacidad de gustos de septiembre, que no se puede reconstruir, y no daba la cifra."],
+      en: ["Asking \"how much did I spend on treats in September?\" now answers with that month's sum: before, the Advisor took it for September's treat capacity, which can't be rebuilt, and gave no figure."],
+    },
+  },
+  {
+    version: "1.3.756",
+    date: "2026-12-09",
+    level: "menor",
+    title: {
+      es: "El límite del consejo, también en la calle",
+      en: "The advice boundary, in street words too",
+    },
+    points: {
+      es: ["Preguntar «¿le meto mis ahorros a bitcoin?» o «¿en qué me conviene meter la plata del fondo?» ya recibe la respuesta de frontera: el Asesor dice su límite y te da la cifra de tu libro, en vez de contestar otra cosa."],
+      en: ["Asking \"should I throw my savings into bitcoin?\" or \"where should I put the fund money?\" now gets the boundary answer: the Advisor states its limit and gives you your book's figure, instead of answering something else."],
+    },
+  },
+  {
     version: "1.3.755",
     date: "2026-12-09",
     level: "menor",

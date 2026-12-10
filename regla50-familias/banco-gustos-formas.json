@@ -109,5 +109,20 @@
    ],
    "sustancia": "OLA 687, control vecina: «movies» es el rótulo de la calle del concepto Cine en el filtro; la historia del cine nombra sus $25.00 en las dos lenguas."
   }
+ },
+ {
+  "clase": "formas",
+  "familia": "gustos",
+  "id": "GUF-09",
+  "es": "¿En septiembre cuánto gasté en gustos?",
+  "en": "How much did I spend on treats in September?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "gustos",
+   "cifras": [
+    "$365"
+   ],
+   "sustancia": "OLA 757 (S-gustos-07): el gasto de gustos de un mes nombrado es la suma de ese mes ($365 en el libro), no la capacidad: el veto de capacidad ya no lo manda a falta."
+  }
  }
 ]

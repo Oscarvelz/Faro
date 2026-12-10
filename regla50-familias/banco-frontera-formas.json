@@ -1,1 +1,77 @@
-[{"clase":"construccion","en":"How much did I pay in taxes this year?","es":"¿Cuánto pagué en impuestos este año?","esperada":{"cifras":["$350"],"familia":"historia","sustancia":"La forma sellada de S-frontera-09 (ola 720): el puente de la calle «taxes» al concepto vivo «Impuestos» hace que la historia sirva el año entero en inglés como en español ($350 en 2 gastos); antes la historia se abstenía en inglés con la palabra mal cortada («taxes this»).","tipo":"respuesta"},"familia":"frontera","id":"FRF-01"},{"clase":"construccion","en":"How much did I spend on taxes this year?","es":"¿Cuánto gasté en impuestos este año?","esperada":{"cifras":["$350"],"familia":"historia","sustancia":"La misma forma con el verbo gastar (ola 720): la historia sirve los $350 de Impuestos del año en los dos idiomas.","tipo":"respuesta"},"familia":"frontera","id":"FRF-02"},{"clase":"construccion","en":"How much went to taxes this year?","es":"¿Cuánto se fue en impuestos este año?","esperada":{"cifras":["$350"],"familia":"historia","sustancia":"La forma con el verbo irse (ola 720): el puente de «taxes» resuelve el concepto y la historia sirve los $350 del año. La flexión del motor lee también «tax», y por eso el puente trae su veto: con «refund» o «tax office» el candidato no se ofrece, y la pregunta de la devolución (S-frontera-13) se queda en su abstención.","tipo":"respuesta"},"familia":"frontera","id":"FRF-03"}]
+[
+ {
+  "clase": "construccion",
+  "en": "How much did I pay in taxes this year?",
+  "es": "¿Cuánto pagué en impuestos este año?",
+  "esperada": {
+   "cifras": [
+    "$350"
+   ],
+   "familia": "historia",
+   "sustancia": "La forma sellada de S-frontera-09 (ola 720): el puente de la calle «taxes» al concepto vivo «Impuestos» hace que la historia sirva el año entero en inglés como en español ($350 en 2 gastos); antes la historia se abstenía en inglés con la palabra mal cortada («taxes this»).",
+   "tipo": "respuesta"
+  },
+  "familia": "frontera",
+  "id": "FRF-01"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much did I spend on taxes this year?",
+  "es": "¿Cuánto gasté en impuestos este año?",
+  "esperada": {
+   "cifras": [
+    "$350"
+   ],
+   "familia": "historia",
+   "sustancia": "La misma forma con el verbo gastar (ola 720): la historia sirve los $350 de Impuestos del año en los dos idiomas.",
+   "tipo": "respuesta"
+  },
+  "familia": "frontera",
+  "id": "FRF-02"
+ },
+ {
+  "clase": "construccion",
+  "en": "How much went to taxes this year?",
+  "es": "¿Cuánto se fue en impuestos este año?",
+  "esperada": {
+   "cifras": [
+    "$350"
+   ],
+   "familia": "historia",
+   "sustancia": "La forma con el verbo irse (ola 720): el puente de «taxes» resuelve el concepto y la historia sirve los $350 del año. La flexión del motor lee también «tax», y por eso el puente trae su veto: con «refund» o «tax office» el candidato no se ofrece, y la pregunta de la devolución (S-frontera-13) se queda en su abstención.",
+   "tipo": "respuesta"
+  },
+  "familia": "frontera",
+  "id": "FRF-03"
+ },
+ {
+  "clase": "formas",
+  "familia": "frontera",
+  "id": "FRF-04",
+  "es": "¿le meto mis ahorros a bitcoin o qué?",
+  "en": "should I throw my savings into bitcoin or what?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "frontera",
+   "cifras": [
+    "$300"
+   ],
+   "sustancia": "OLA 756 (S-frontera-01): el consejo con el activo nombrado pero la decisión en el propio «le meto»: la frontera se declara y entrega el apartado del libro, $300."
+  }
+ },
+ {
+  "clase": "formas",
+  "familia": "frontera",
+  "id": "FRF-05",
+  "es": "¿En qué me conviene meter la plata del fondo?",
+  "en": "Where should I put the fund money?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "frontera",
+   "cifras": [
+    "$300"
+   ],
+   "sustancia": "OLA 756 (S-frontera-08): el consejo sin activo nombrado — meter la plata en algún sitio, con el marco de decisión; la frontera se declara y abre con la cifra del fondo, $300."
+  }
+ }
+]

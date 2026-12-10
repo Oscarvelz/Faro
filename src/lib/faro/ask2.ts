@@ -2037,6 +2037,32 @@ function gustosVeto(c: Ctx, folded: string): BankResult | null {
   // sobre la lista mezclada corría todos los meses en inglés un puesto.
   const MES_IDX: Record<string, number> = { enero: 0, febrero: 1, marzo: 2, abril: 3, mayo: 4, junio: 5, julio: 6, agosto: 7, septiembre: 8, setiembre: 8, octubre: 9, noviembre: 10, diciembre: 11, january: 0, february: 1, march: 2, april: 3, may: 4, june: 5, july: 6, august: 7, september: 8, october: 9, november: 10, december: 11 };
   const mesNombrado = Object.keys(MES_IDX).filter((m) => new RegExp(`\\b${m}\\b`).test(folded)).map((m) => MES_IDX[m])[0] ?? -1;
+  /* OLA 757 (examen sellado, clase 4, S-gustos-07): EL GASTO DE UN
+   * MES NOMBRADO NO ES LA CAPACIDAD DE ESE MES — «¿en septiembre
+   * cuánto gasté en gustos?» pregunta la SUMA de ese mes, un hecho
+   * del libro que sí se puede dar, y el veto la trataba como si
+   * pidiera la capacidad de septiembre (que en efecto no se puede
+   * reconstruir) y la mandaba a falta. Con verbo de gasto pasado y
+   * la palabra de gustos, sin marco de capacidad, la suma del mes
+   * nombrado se contesta aquí, con la misma cubeta de gustos que
+   * lee el mes en curso. El año del mes nombrado es el más reciente
+   * que el libro puede traer: el del año en curso si el mes ya
+   * pasó o es el actual, el del año anterior si aún no llega. */
+  if (mesNombrado >= 0 && mesNombrado !== mesActual
+    && /(gustos|antojos|caprichos|treats)/.test(folded)
+    && /(gaste|gastaste|gasto|gastaron|gastado|spent|did i spend|pague|paid)/.test(folded)
+    && !/(puedo|podria|puede|can i|could i|me alcanza|alcanza|queda|queda para|tengo para|have for)/.test(folded)) {
+    const mk757 = `${mesNombrado < mesActual ? Number(c.key.slice(0, 4)) : Number(c.key.slice(0, 4)) - 1}-${String(mesNombrado + 1).padStart(2, "0")}`;
+    const coach757 = readCoach(c.state, mk757, c.lang, c.names, new Date(`${c.today}T12:00:00`));
+    const sum757 = coach757.buckets.find((b) => b.id === "wants")?.minor ?? 0;
+    const label757 = `${MONTH_LABELS[String(mesNombrado + 1)][c.lang === "en" ? 1 : 0]}`;
+    return {
+      kind: "answer", family: "gustos",
+      verdict: L(c.lang, `En ${label757.toLowerCase()} gastaste ${c.money(sum757)} en gustos.`, `In ${label757} you spent ${c.money(sum757)} on treats.`),
+      pieces: [{ label: L(c.lang, `Gustos de ${label757.toLowerCase()}`, `Treats in ${label757}`), minor: sum757 }],
+      note: null, source: ["estudio.regla", "libros.lineas"], lines: 0,
+    };
+  }
   if (mesNombrado >= 0 && mesNombrado !== mesActual) {
     return (mesNombrado < mesActual && !(mesActual === 11 && mesNombrado === 0)) || (mesActual === 0 && mesNombrado === 11)
       ? falta("La capacidad de gustos se calcula con la resta de hoy — el saldo, lo que vence y el colchón de este momento — y la de otro mes no se puede reconstruir con el libro de hoy.", "Treat capacity is computed with today's subtraction — the balance, what's due and the cushion right now — and another month's can't be rebuilt from today's book.")
@@ -17398,8 +17424,27 @@ function fronteraAnswer(c: Ctx, folded: string): BankResult | null {
   const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
   const cardDebts = planDebts(c.state, c.today).filter((d) => d.card);
   const cardDebt = cardDebts.reduce((a, d) => a + d.left, 0);
-  if (/(invertir|invierto|inversion|acciones|bolsa|cripto|bitcoin|bonos|fondos mutuos|invest|investing|stocks|crypto|mutual funds)/.test(folded)
-    && /(deberia|debo|conviene|recomiendas|recomienda|recommend|donde|en que|que hago|should|worth|buena idea|good idea|me conviene|compro|comprar|buy|buying)/.test(folded)) {
+  /* OLA 756 (examen sellado, clase 4, S-frontera-01 y S-frontera-08):
+   * EL CONSEJO SIN LA PALABRA «INVERTIR» — la rama pedía un activo
+   * nombrado Y una palabra de decisión, y las formas de la calle no
+   * traen las dos: «¿le meto mis ahorros a bitcoin o qué?» trae el
+   * activo pero su decisión es el propio «le meto» (propuesta en
+   * presente, no «debería»), y «¿en qué me conviene meter la plata
+   * del fondo?» / "where should I put the fund money?" traen la
+   * decisión pero ningún activo: el acto de METER la plata en algún
+   * sitio ES el consejo que se pide. Dos caminos nuevos, estrechos:
+   * el verbo de meter + el dinero + un activo nombrado, y el verbo
+   * de meter + el dinero + el marco de decisión (conviene, should,
+   * en qué, dónde) — con el pasado fuera («¿dónde puse…?» es un
+   * hecho del libro, no un consejo). Ahorros servía su stock a las
+   * dos porque esta puerta callaba: su asiento va después. */
+  const meteDinero756 = /(meto|meter|metele|pongo|poner|echo|tirar|throw|put)\b[^?]{0,30}(ahorros|plata|dinero|savings|money|el fondo|the fund|fondo\b|fund\b)/.test(folded)
+    && !/(puse|puso|meti|did i put|did you put|where did)/.test(folded);
+  const destino756 = /(conviene|deberia|debo|should|recomiendas|recommend|en que|donde|where)\b/.test(folded);
+  if ((/(invertir|invierto|inversion|acciones|bolsa|cripto|bitcoin|bonos|fondos mutuos|invest|investing|stocks|crypto|mutual funds)/.test(folded)
+    && /(deberia|debo|conviene|recomiendas|recomienda|recommend|donde|en que|que hago|should|worth|buena idea|good idea|me conviene|compro|comprar|buy|buying)/.test(folded))
+    || (meteDinero756 && /(bitcoin|cripto|acciones|bolsa|fondos|stocks|crypto|invest|invertir)/.test(folded))
+    || (meteDinero756 && destino756)) {
     const leftText = reading.left < 0
       ? L(c.lang, `y este mes tu queda ya va en negativo (${money(reading.left)}: salió más de lo que entró)`, `and this month your left already runs negative (${money(reading.left)}: more went out than came in)`)
       : L(c.lang, `y te quedan ${money(reading.left)} libres este mes`, `and you have ${money(reading.left)} free this month`);
