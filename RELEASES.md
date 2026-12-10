@@ -6224,6 +6224,14 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.747 — 2026-12-09
+
+**El Asesor nombra el cargo cuando preguntas de qué cuenta salió.** (Clase 4 del examen sellado, par cuenta-origen→cargo: S-cuenta-origen-11.)
+
+- «¿De qué cuenta salió el súper?» lo servía cuenta-origen con su verdad global («tu libro no guarda de qué cuenta salió cada pago») sin nombrar nunca el cargo preguntado. La doctrina de construcción lo fija al revés: el cargo suelto con su fuente es de cargo (CG-09: «¿De qué cuenta salió el cargo de la Renta?» nombra el cargo y dice que de su origen no se guarda nada; CG-06 nombra la cuenta cuando la línea la trae). Ahora cargo abre su puerta a la pregunta por el origen cuando el turno nombra un cargo que el libro resuelve, y contesta con la forma de CG-09: nombra el cargo con su cifra y su fecha, y dice que de su origen el libro no guarda nada. Las dos mitades del examen quedaron servidas en sustancia (la familia es cargo en los dos idiomas; solo falta el literal «$250.00» del formato viejo).
+- Las cesiones quedaron afinadas por dos especímenes que cayeron en la corrida: el marco «el pago de» no es el marco del cargo (CO-13: «¿de qué cuenta salió el pago de la renta?» sigue en cuenta-origen) y el origen de un ingreso no es un cargo (CO-14: «¿de qué cuenta salió el sueldo?» sigue en cuenta-origen). Y la puerta de cargo, abierta al origen, no deja pasar ni el conteo del medio («¿cuántas veces pagué con tarjeta?» sigue siendo abstención de frecuencia) ni la fuente mayor («where did the most money come from?» sigue en ranking): sin la palabra cargo, la puerta solo se abre si el turno nombra un cargo que el libro resuelve.
+- Banco nuevo: COF-07 en cuenta-origen-formas (el par sellado sobre el libro de construcción). Corrida completa verde: suite 4,521 · 4,519 · 0 · 2; TSC 3 (la base); regresión 2,331 · 0 · 0; formas 518 · 0 · 0; quemado 326 · 520 · 84 (S-cuenta-origen-11 en sustancia; S-identidad-10 mejoró en su mitad inglesa por el mismo camino).
+
 ## 1.3.746 — 2026-12-09
 
 MENOR. Clase 4 del examen sellado, par proyeccion→contrafactual: las dos mitades caídas servían en sustancia.
