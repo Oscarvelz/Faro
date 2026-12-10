@@ -1,8 +1,8 @@
 /* EL EXPEDIENTE (1.3.839): la forma de FORMA-EXPEDIENTE con los
  * tokens de la casa. La tarjeta hereda ask-card y sus filas; aquí
  * viven su título, el aviso de salida y la ventana propia. */
-.exp-titulo { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 1rem; font-weight: 600; color: var(--fg); }
-.exp-titulo svg { color: var(--accent); flex: none; margin-top: 3px; }
+.exp-titulo { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1rem; line-height: 1.25; font-weight: 600; color: var(--fg); }
+.exp-titulo svg { color: var(--accent); flex: none; display: block; }
 .exp-salidas { flex-wrap: wrap; }
 .exp-aviso { border: 1px solid color-mix(in oklab, var(--accent) 40%, var(--line)); background: color-mix(in oklab, var(--accent) 8%, transparent); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; }
 .exp-aviso p { margin: 0; font-size: .9rem; line-height: 1.45; color: var(--fg); }

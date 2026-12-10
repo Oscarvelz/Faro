@@ -40,7 +40,10 @@ export function ExpedienteCard({ plan, today }: { plan: PlanExpediente; today: s
     : plan.scope === "year"
       ? L(`El año ${plan.key.slice(0, 4)}`, `The year ${plan.key.slice(0, 4)}`)
       : `${monthName(lang, Number(plan.key.slice(5, 7)))} ${plan.key.slice(0, 4)}`;
-  const titulo = `${L("Expediente", "Dossier")} · ${corte}`;
+  /* OLA 842 (Oscar, 2026-12-10): el título no repite lo que el
+   * sello dice debajo. Con todo el libro es «Expediente» a secas;
+   * un mes o un año sí se nombran, porque el sello no los trae. */
+  const titulo = plan.scope === "all" ? L("Expediente", "Dossier") : `${L("Expediente", "Dossier")} · ${corte}`;
 
   const encargo = () => {
     const lineas = vivo.secciones.map((s) => `${nombre[s.territorio]}: ${dinero(s.total)}`).join("\n");
@@ -93,7 +96,7 @@ export function ExpedienteCard({ plan, today }: { plan: PlanExpediente; today: s
 
   return (
     <div className="ask-card" data-anchor="ask-expediente">
-      <p className="exp-titulo"><Compass size={16} aria-hidden /> {titulo}</p>
+      <p className="exp-titulo"><Compass size={16} aria-hidden /> <span>{titulo}</span></p>
       <div className="ask-pieces">
         {vivo.secciones.map((s) => (
           <div className="ask-piece" key={s.territorio}>
@@ -115,7 +118,7 @@ export function ExpedienteCard({ plan, today }: { plan: PlanExpediente; today: s
       {ventana ? (
         <div className="exp-ventana" data-anchor="exp-ventana" role="dialog" aria-label={titulo}>
           <header className="exp-cabecera">
-            <p className="exp-titulo"><Compass size={16} aria-hidden /> {titulo}</p>
+            <p className="exp-titulo"><Compass size={16} aria-hidden /> <span>{titulo}</span></p>
             <button type="button" className="ask-q-close" data-anchor="exp-cerrar" onClick={() => setVentana(false)} aria-label={L("Cerrar el expediente", "Close the dossier")}><X size={14} /></button>
             <div className="ask-pieces exp-totales">
               {vivo.secciones.map((s) => (

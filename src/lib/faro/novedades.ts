@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.842",
+    date: "2026-12-10",
+    level: "menor",
+    title: { es: "El expediente, en su línea", en: "The Dossier, on Its Line" },
+    points: {
+      es: ["La tarjeta del expediente ya no repite en el título lo que su sello dice debajo, y el título va alineado con su icono."],
+      en: ["The dossier card no longer repeats in its title what its seal says below, and the title sits aligned with its icon."],
+    },
+  },
+  {
     version: "1.3.841",
     date: "2026-12-10",
     level: "menor",
