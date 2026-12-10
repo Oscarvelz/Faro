@@ -69,7 +69,7 @@
  * emitido resuelva a un tema con ruta.
  */
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Compass, CreditCard, Send, Settings, Sparkles, ThumbsDown, ThumbsUp, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Compass, CreditCard, Send, Settings, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import { answerBankQuestion, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
 import { parsePrograma, parseRelato, parseRelatoRespuesta, programaCadenceText, type ProgramaResult, type RelatoDraft, type RelatoResult } from "@/lib/faro/relato";
 import { parseOrden, type OrdenResult } from "@/lib/faro/orden";
@@ -215,22 +215,25 @@ export function AskBox() {
   // mano?») se descarta con «Ahora no» — y la caja lo recuerda solo
   // para ESTA respuesta: la próxima propuesta vuelve a ofrecerse.
   const [proposalOff, setProposalOff] = useState(false);
+  // OLA 833: el borrador que una respuesta trae también se puede
+  // rechazar en cerrado; descartado, no vuelve en esta respuesta.
+  const [draftOff, setDraftOff] = useState(false);
   // 1.3.445 (puerto de la Rama Agente, E1+E2): EL RELATO — cuando lo
   // escrito no es pregunta sino el cuento de un movimiento ya hecho
   // («pagué la luz 45»), la caja lo oye como relato: parseRelato
   // devuelve borradores con su eco, o la pregunta por el dato que
-  // falta. La tarjeta propone y el toque dispone: «Asentarlo así»
+  // falta. La tarjeta propone y el toque dispone: «Asentarlo»
   // asienta por relato-settle; «Ahora no» no toca el libro.
   const [relato, setRelato] = useState<RelatoResult | null>(null);
   // 1.3.446 · E3: el mismo oído, mirando adelante — si lo escrito no
   // es pregunta ni relato de lo ya hecho, puede ser la orden de
   // programar lo que viene («programa la luz 45 cada mes»): parsePrograma
   // devuelve borradores con su eco, o la pregunta por el dato que
-  // falta. «Dejarlo programado» programa por programa-settle.
+  // falta. «Programarlo» programa por programa-settle.
   const [programa, setPrograma] = useState<ProgramaResult | null>(null);
   // 1.3.447 · E4: los verbos de orden — archivar, corregir, buscar,
   // cambiar un ajuste. parseOrden devuelve la orden como borrador
-  // con su eco (o lo encontrado, que no toca nada); «Hacerlo así»
+  // con su eco (o lo encontrado, que no toca nada); «Hacerlo»
   // ejecuta por orden-settle — y el ajuste de modo, por la mano del
   // proveedor (chooseMode), porque el modo tiene cerca de escritores.
   const [orden, setOrden] = useState<OrdenResult | null>(null);
@@ -240,7 +243,7 @@ export function AskBox() {
   // sin estado en el motor (crear.ts): la propuesta viaja aquí, en
   // la caja, y mientras una pregunta del diálogo espera, el turno
   // siguiente ES su respuesta. La creación nace por crear-settle al
-  // «Crearla así»; el movimiento que la abrió queda ubicado.
+  // «Crearla»; el movimiento que la abrió queda ubicado.
   const [crear, setCrear] = useState<{ step: CrearStep; propuesta: CrearPropuesta | null; pending: RelatoDraft | null } | null>(null);
   // El texto crudo del relato vigente: de él sale el nombre nuevo
   // tal como el usuario lo escribió (rawNameFor), con su acento.
@@ -367,6 +370,7 @@ export function AskBox() {
       setCaps(false);
       setAsked(clean);
       setProposalOff(false);
+      setDraftOff(false);
       if (/^(olv[ií]dalo|cancel|cancela|d[eé]jalo|forget it|cancel it|stop)$/i.test(clean)) {
         setCrear(null);
         setText("");
@@ -444,6 +448,7 @@ export function AskBox() {
     if (!crear?.propuesta) setCrear(null);
     setAsked(clean);
     setProposalOff(false);
+    setDraftOff(false);
     // 1.3.445 · LA COSTURA DEL RELATO: lo que no es pregunta puede ser
     // un relato — el cuento de lo ya hecho en el banco real (la idea
     // de Alvin). La puerta es la del propio clasificador de la casa:
@@ -808,6 +813,19 @@ export function AskBox() {
     });
   }
 
+  // OLA 833 · LOS BOTONES CERRADOS (orden de Oscar, 2026-12-09/10):
+  // ninguna propuesta se escribe con un sí de texto libre. En la app
+  // viva ya escribían solo los botones, pero faltaba la tercera
+  // salida con nombre: Cambiar. Cambiar cierra la propuesta sin
+  // tocar el libro y devuelve las palabras de la persona a la caja,
+  // con el cursor puesto; al enviarlas, el motor las oye de nuevo y
+  // propone otra vez con sus datos en claro. Así una propuesta mal
+  // oída tiene salida sin aceptar nada y sin reescribirlo todo.
+  function cambiarPropuesta(cerrar: () => void) {
+    cerrar();
+    editAsked();
+  }
+
   // 1.3.373 (Oscar, 2026-11-21 19:42): cerrar la respuesta — la tarjeta
   // se va, la respuesta se va, y las preguntas sugeridas del banco
   // reaparecen (viven solo sin respuesta). 1.3.536 (fallo de Oscar):
@@ -1019,7 +1037,8 @@ export function AskBox() {
           <div className="ask-chips">
             {relato.drafts.some((d) => !d.duplicate) ? (
               <>
-                <button type="button" className="ask-chip is-fixed" data-anchor="ask-relato-yes" onClick={confirmRelato}>{L("Asentarlo así", "Post it like this")}</button>
+                <button type="button" className="ask-chip is-fixed" data-anchor="ask-relato-yes" onClick={confirmRelato}>{L("Asentarlo", "Post it")}</button>
+                <button type="button" className="ask-chip" data-anchor="ask-relato-change" onClick={() => cambiarPropuesta(() => setRelato(null))}>{L("Cambiar", "Change")}</button>
                 <button type="button" className="ask-chip" data-anchor="ask-relato-no" onClick={() => setRelato(null)}>{L("Ahora no", "Not now")}</button>
               </>
             ) : (
@@ -1057,7 +1076,8 @@ export function AskBox() {
           <div className="ask-chips">
             {programa.drafts.some((d) => !d.duplicate) ? (
               <>
-                <button type="button" className="ask-chip is-fixed" data-anchor="ask-programa-yes" onClick={confirmPrograma}>{L("Dejarlo programado", "Schedule it")}</button>
+                <button type="button" className="ask-chip is-fixed" data-anchor="ask-programa-yes" onClick={confirmPrograma}>{L("Programarlo", "Schedule it")}</button>
+                <button type="button" className="ask-chip" data-anchor="ask-programa-change" onClick={() => cambiarPropuesta(() => setPrograma(null))}>{L("Cambiar", "Change")}</button>
                 <button type="button" className="ask-chip" data-anchor="ask-programa-no" onClick={() => setPrograma(null)}>{L("Ahora no", "Not now")}</button>
               </>
             ) : (
@@ -1079,7 +1099,8 @@ export function AskBox() {
               <button type="button" className="ask-chip is-fixed" data-anchor="ask-orden-ok" onClick={() => setOrden(null)}>{L("Entendido", "Got it")}</button>
             ) : (
               <>
-                <button type="button" className="ask-chip is-fixed" data-anchor="ask-orden-yes" onClick={confirmOrden}>{L("Hacerlo así", "Do it like this")}</button>
+                <button type="button" className="ask-chip is-fixed" data-anchor="ask-orden-yes" onClick={confirmOrden}>{L("Hacerlo", "Do it")}</button>
+                <button type="button" className="ask-chip" data-anchor="ask-orden-change" onClick={() => cambiarPropuesta(() => setOrden(null))}>{L("Cambiar", "Change")}</button>
                 <button type="button" className="ask-chip" data-anchor="ask-orden-no" onClick={() => setOrden(null)}>{L("Ahora no", "Not now")}</button>
               </>
             )}
@@ -1113,7 +1134,8 @@ export function AskBox() {
         <div className="ask-card" data-anchor="ask-crear">
           <p className="ask-verdict">{crear.step.echo}</p>
           <div className="ask-chips">
-            <button type="button" className="ask-chip is-fixed" data-anchor="ask-crear-yes" onClick={confirmCrear}>{L("Crearla así", "Create it like this")}</button>
+            <button type="button" className="ask-chip is-fixed" data-anchor="ask-crear-yes" onClick={confirmCrear}>{L("Crearla", "Create it")}</button>
+            <button type="button" className="ask-chip" data-anchor="ask-crear-change" onClick={() => cambiarPropuesta(() => setCrear(null))}>{L("Cambiar", "Change")}</button>
             <button type="button" className="ask-chip" data-anchor="ask-crear-no" onClick={() => setCrear(null)}>{L("Ahora no", "Not now")}</button>
           </div>
         </div>
@@ -1251,7 +1273,8 @@ export function AskBox() {
           {pendingRename ? (
             <div className="ask-proposal" data-anchor="ask-rename">
               <div className="ask-chips">
-                <button type="button" className="ask-chip is-fixed" data-anchor="ask-rename-yes" onClick={() => void confirmRename()}>{L("Sí, desde ahora", "Yes, from now on")}</button>
+                <button type="button" className="ask-chip is-fixed" data-anchor="ask-rename-yes" onClick={() => void confirmRename()}>{L("Sí", "Yes")}</button>
+                <button type="button" className="ask-chip" data-anchor="ask-rename-change" onClick={() => cambiarPropuesta(() => { setPendingRename(null); setResult(null); })}>{L("Cambiar", "Change")}</button>
                 <button type="button" className="ask-chip" data-anchor="ask-rename-no" onClick={() => { setPendingRename(null); closeAnswer(); }}>{L("Ahora no", "Not now")}</button>
               </div>
             </div>
@@ -1262,7 +1285,8 @@ export function AskBox() {
           {pendingPersonSave ? (
             <div className="ask-proposal" data-anchor="ask-person">
               <div className="ask-chips">
-                <button type="button" className="ask-chip is-fixed" data-anchor="ask-person-yes" onClick={() => confirmPersonSave()}>{L("Sí, guárdalo", "Yes, save it")}</button>
+                <button type="button" className="ask-chip is-fixed" data-anchor="ask-person-yes" onClick={() => confirmPersonSave()}>{L("Guardarlo", "Save it")}</button>
+                <button type="button" className="ask-chip" data-anchor="ask-person-change" onClick={() => cambiarPropuesta(() => { setPendingPersonSave(null); setResult(null); })}>{L("Cambiar", "Change")}</button>
                 <button type="button" className="ask-chip" data-anchor="ask-person-no" onClick={() => { setPendingPersonSave(null); closeAnswer(); }}>{L("Ahora no", "Not now")}</button>
               </div>
             </div>
@@ -1275,10 +1299,12 @@ export function AskBox() {
               <span className="ask-door-where">{doorTopic.go!.where[lang === "en" ? 1 : 0]}</span>
             </div>
           ) : null}
-          {result.draft ? (
-            <button type="button" className="ask-reg" data-anchor="ask-register" onClick={register}>
-              <Sparkles size={14} /> {L("Registrarlo", "Record it")}
-            </button>
+          {result.draft && !draftOff ? (
+            <div className="ask-chips">
+              <button type="button" className="ask-chip is-fixed" data-anchor="ask-register" onClick={register}>{L("Registrarlo", "Record it")}</button>
+              <button type="button" className="ask-chip" data-anchor="ask-register-change" onClick={() => cambiarPropuesta(() => setDraftOff(true))}>{L("Cambiar", "Change")}</button>
+              <button type="button" className="ask-chip" data-anchor="ask-register-no" onClick={() => setDraftOff(true)}>{L("Ahora no", "Not now")}</button>
+            </div>
           ) : null}
           {/* DE DÓNDE SALE ESTA CIFRA (cosecha del chat de Inspiración,
               en su forma verdadera): la respuesta declara su procedencia

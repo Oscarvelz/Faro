@@ -513,7 +513,10 @@ button.a2-sum-row:active, button.a2-sum-row.is-open { background: rgba(255,255,2
    de envoltorio aplicada a los botones. Vale para toda fila de
    opciones dentro de una tarjeta (la pareja sí/no, las opciones de
    la pregunta de vuelta, la propuesta). */
-.ask-card .ask-chips > .ask-chip { flex: 1 1 0; text-align: center; }
+/* OLA 833: el trío cerrado (sí, Cambiar, Ahora no) en una sola
+   línea a ancho de teléfono: rótulos cortos y el aire lateral
+   justo, como manda la ley de envoltorio. */
+.ask-card .ask-chips > .ask-chip { flex: 1 1 0; text-align: center; padding-left: 8px; padding-right: 8px; }
 /* OLA 470: la pregunta fija de la casa («¿Qué puede hacer el
    asesor?») NO comparte el color de la confirmación — se confundía
    con el «Asentarlo así» de arriba, el mismo amarillo lleno. Lleva

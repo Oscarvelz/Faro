@@ -25,7 +25,7 @@ const read = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
 
 test("470 · la pareja de la confirmación se reparte la fila de su tarjeta", () => {
   const css = read("../../components/faro/advisor2.css");
-  assert.match(css, /\.ask-card \.ask-chips > \.ask-chip \{ flex: 1 1 0; text-align: center; \}/, "cada botón de la fila toma su parte igual, sin hueco muerto");
+  assert.match(css, /\.ask-card \.ask-chips > \.ask-chip \{ flex: 1 1 0; text-align: center;[^}]*\}/, "cada botón de la fila toma su parte igual, sin hueco muerto (desde la 833 el trío cerrado, con su aire lateral justo)");
 });
 
 test("470 · la pregunta fija de la casa lleva su color propio, no el de la confirmación", () => {

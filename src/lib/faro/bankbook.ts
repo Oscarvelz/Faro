@@ -142,7 +142,14 @@ export function withBook(state: LedgerState, fn: (b: ImportBook) => ImportBook):
 export const ISSUERS: { value: string; label: string }[] = [
   { value: "chase", label: "Chase" }, { value: "wellsfargo", label: "Wells Fargo" }, { value: "paypal", label: "PayPal" },
   { value: "citi", label: "Citi" }, { value: "capitalone", label: "Capital One" }, { value: "amex", label: "Amex" },
-  { value: "discover", label: "Discover" }, { value: "bofa", label: "Bank of America" }, { value: "apple", label: "Apple Card" }, { value: "other", label: "" },
+  { value: "discover", label: "Discover" }, { value: "bofa", label: "Bank of America" }, { value: "apple", label: "Apple Card" },
+  /* OLA 834 (Oscar, 2026-12-10): los quince. Los seis que faltaban
+   * del grupo grande de EE. UU., cada uno con su clave cerrada: una
+   * cuenta que nace con su banco verdadero guarda un campo exacto,
+   * no un «otro» anclado solo a su nombre. El Otro sigue al final. */
+  { value: "usbank", label: "U.S. Bank" }, { value: "pnc", label: "PNC" }, { value: "truist", label: "Truist" },
+  { value: "td", label: "TD Bank" }, { value: "goldmansachs", label: "Goldman Sachs" }, { value: "citizens", label: "Citizens" },
+  { value: "other", label: "" },
 ];
 export const KIND_ICON: Record<AcctKind, string> = { card: "CreditCard", checking: "Landmark", savings: "PiggyBank", paypal: "Wallet" };
 
@@ -194,7 +201,7 @@ export function restoreAccount(state: LedgerState, id: string): LedgerState {
 /* ------------------------------------------------------------------ banks as groups (1.3.151) */
 
 /** Each issuer's own colour (the mark's plate); a card of the user's own may pick another (`color`). */
-export const BANK_COLOR: Record<string, string> = { chase: "#117aca", wellsfargo: "#d71e28", paypal: "#003087", citi: "#056dae", capitalone: "#004977", amex: "#2e77bc", discover: "#ff6000", bofa: "#012169", statefarm: "#e1261c", apple: "#3a3a3c" };
+export const BANK_COLOR: Record<string, string> = { chase: "#117aca", wellsfargo: "#d71e28", paypal: "#003087", citi: "#056dae", capitalone: "#004977", amex: "#2e77bc", discover: "#ff6000", bofa: "#012169", statefarm: "#e1261c", apple: "#3a3a3c", usbank: "#0c2074", pnc: "#f58025", truist: "#2e1a47", td: "#00a651", goldmansachs: "#7399c6", citizens: "#00945e" };
 const okHex = (c: string | undefined) => typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c);
 /** The colour of an account's mark: the user's pick, else its bank's, else a calm slate. */
 export const acctColor = (a: { color?: string; bank: string }) => (okHex(a.color) ? a.color! : BANK_COLOR[a.bank] ?? "#5b6b7f");

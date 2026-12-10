@@ -42,7 +42,16 @@ export const ISSUERS: { mark: string; name: string; color: string; ink: string; 
   { mark: "amex", name: "American Express", color: "#2e77bc", ink: "#ffffff", mono: "AX", words: /american express|\bamex\b|blue cash/i },
   { mark: "citi", name: "Citi", color: "#056dae", ink: "#ffffff", mono: "citi", words: /\bciti(bank)?\b|double cash|custom cash/i },
   { mark: "bofa", name: "Bank of America", color: "#e31837", ink: "#ffffff", mono: "BA", words: /bank of america|\bbofa\b/i },
-  { mark: "apple", name: "Apple Card", color: "#1d1d1f", ink: "#ffffff", mono: "A", words: /apple card|goldman/i },
+  { mark: "apple", name: "Apple Card", color: "#1d1d1f", ink: "#ffffff", mono: "A", words: /apple card/i },
+  /* OLA 834: los quince también en las marcas, con la misma clave
+   * cerrada del selector de cuentas. Goldman deja de caer en Apple:
+   * es su propio banco. */
+  { mark: "usbank", name: "U.S. Bank", color: "#0c2074", ink: "#ffffff", mono: "US", words: /u\.?s\.?\s*bank|altitude (go|connect)|cash\+|smartly/i },
+  { mark: "pnc", name: "PNC", color: "#f58025", ink: "#ffffff", mono: "PNC", words: /\bpnc\b|cash unlimited/i },
+  { mark: "truist", name: "Truist", color: "#2e1a47", ink: "#ffffff", mono: "T", words: /\btruist\b|enjoy (cash|beyond|travel)/i },
+  { mark: "td", name: "TD Bank", color: "#00a651", ink: "#ffffff", mono: "TD", words: /\btd( bank)?\b|double up/i },
+  { mark: "goldmansachs", name: "Goldman Sachs", color: "#7399c6", ink: "#ffffff", mono: "GS", words: /goldman( sachs)?/i },
+  { mark: "citizens", name: "Citizens", color: "#00945e", ink: "#ffffff", mono: "C", words: /\bcitizens\b|summit( reserve)?/i },
 ];
 
 export const issuerOf = (mark: string) => ISSUERS.find((i) => i.mark === mark);

@@ -50,6 +50,32 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.834",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Quince bancos con nombre",
+      en: "Fifteen Banks By Name",
+    },
+    points: {
+      es: ["El selector de banco suma U.S. Bank, PNC, Truist, TD Bank, Goldman Sachs y Citizens: quince con nombre, con su color y su marca, y el Otro de siempre al final."],
+      en: ["The bank picker gains U.S. Bank, PNC, Truist, TD Bank, Goldman Sachs and Citizens: fifteen by name, with their colour and mark, and the usual Other at the end."],
+    },
+  },
+  {
+    version: "1.3.833",
+    date: "2026-12-10",
+    level: "grande",
+    title: {
+      es: "Sí, Cambiar o Ahora no",
+      en: "Yes, Change, Or Not Now",
+    },
+    points: {
+      es: ["Toda propuesta del Asesor que tocaría tu libro se decide ahora con tres botones: asentarla así, Cambiar o Ahora no. Nada se guarda con un sí escrito en la caja.", "Cambiar cierra la propuesta sin tocar tu libro y te devuelve tus palabras tal como las escribiste, con el cursor puesto, para corregir el monto, el nombre o la cuenta y enviarlas otra vez.", "Vale para los movimientos contados, lo programado, las órdenes, lo que se crea en tu estructura, el nombre del Asesor, lo que le cuentas de tu gente y el gasto que una respuesta deja listo."],
+      en: ["Every Advisor proposal that would touch your book is now decided with three buttons: post it like this, Change, or Not now. Nothing is saved by typing yes in the box.", "Change closes the proposal without touching your book and puts your words back exactly as you wrote them, cursor ready, so you can fix the amount, the name or the account and send them again.", "It holds for movements you recount, scheduled things, orders, what gets created in your structure, the Advisor's name, what you tell it about your people, and the spend an answer leaves ready."],
+    },
+  },
+  {
     version: "1.3.832",
     date: "2026-12-10",
     level: "menor",
