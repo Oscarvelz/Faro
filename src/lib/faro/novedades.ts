@@ -50,6 +50,19 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.754",
+    date: "2026-12-09",
+    level: "menor",
+    title: {
+      es: "Las notas, en la voz de Faro",
+      en: "The notes, in Faro's voice",
+    },
+    points: {
+      es: ["La nota que anunció la ciudad sin lluvia estaba escrita como una carta personal; quedó reescrita en la voz de la app: cuenta lo que cambió, para quien use Faro."],
+      en: ["The note that announced the rainless city was written like a personal letter; it now reads in the app's voice: it tells what changed, for whoever uses Faro."],
+    },
+  },
+  {
     version: "1.3.753",
     date: "2026-12-09",
     level: "menor",
@@ -84,8 +97,8 @@ export const NEWS: NewsEntry[] = [
       en: "The city, rainless and even",
     },
     points: {
-      es: ["La lluvia sale de la ciudad de Cyberpunk, por tu palabra: el fondo queda en las torres, sus ventanas y las luces que cruzan.", "La ciudad baja un paso más su luz y ahora se ve igual en todas partes: el Archivo ya no la atenúa por su cuenta."],
-      en: ["The rain leaves the Cyberpunk city, by your word: the backdrop is the towers, their windows and the passing lights now.", "The city drops its light one more step and now looks the same everywhere: the Archive no longer dims it on its own."],
+      es: ["La lluvia sale de la ciudad de Cyberpunk: el fondo queda en las torres, sus ventanas y las luces que cruzan.", "La ciudad baja un paso más su luz y ahora se ve igual en todas partes: el Archivo ya no la atenúa por su cuenta."],
+      en: ["The rain leaves the Cyberpunk city: the backdrop is the towers, their windows and the passing lights now.", "The city drops its light one more step and now looks the same everywhere: the Archive no longer dims it on its own."],
     },
   },
   {
