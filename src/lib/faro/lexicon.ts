@@ -61,7 +61,24 @@ export type ParsedQuestion = {
   /** Solo para reach (Regla de 50): true cuando pregunta por su
    * día más holgado, el espejo del más apretado. */
   loosest?: boolean;
+  /** Solo para spend (OLA 789): true cuando el chequeo viene
+   * preguntado en negativo («¿qué no puedo hacer con 50?»):
+   * la 641 enrutó la forma a spend, y esta marca manda que el
+   * veredicto responda a la pregunta negada, no a su espejo
+   * positivo. */
+  negada?: boolean;
 };
+
+/** OLA 789: las formas del chequeo en negativo de la 641,
+ * nombradas una vez: viven en la lista de patrones de spend
+ * y en la marca `negada` del análisis. */
+export const SPEND_NEGADA: RegExp[] = [
+  /que no puedo (hacer|comprar|pagar|gastar) con (c\$|\$|\d)/,
+  /what can i not (buy|do|spend|pay for|get)\b.{0,20}(c\$|\$|\d)/,
+  /can i not (buy|spend|pay|get)\b.{0,20}(c\$|\$|\d)/,
+  /what can'?t i (do|buy|spend|pay)\b.{0,24}(bucks|dollars|c\$|\$|\d)/,
+  /can'?t i (do|buy|spend|pay)\b.{0,24}(bucks|dollars|c\$|\$|\d)/,
+];
 
 const FOLD_MAP: Record<string, string> = {
   á: "a", é: "e", í: "i", ó: "o", ú: "u", ü: "u", ñ: "n",
@@ -259,11 +276,7 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
       // con su monto: la negación enmarca la pregunta, no la
       // cambia de familia. La cola de dinero es obligada: sin
       // monto no hay chequeo que juzgar.
-      /que no puedo (hacer|comprar|pagar|gastar) con (c\$|\$|\d)/,
-      /what can i not (buy|do|spend|pay for|get)\b.{0,20}(c\$|\$|\d)/,
-      /can i not (buy|spend|pay|get)\b.{0,20}(c\$|\$|\d)/,
-      /what can'?t i (do|buy|spend|pay)\b.{0,24}(bucks|dollars|c\$|\$|\d)/,
-      /can'?t i (do|buy|spend|pay)\b.{0,24}(bucks|dollars|c\$|\$|\d)/,
+      ...SPEND_NEGADA,
     ],
   },
   {
@@ -558,6 +571,7 @@ export function parseQuestion(raw: string, ctx: ParseCtx): ParsedQuestion | null
     weekday,
     goalMinor,
     loosest,
+    negada: intent === "spend" && SPEND_NEGADA.some((re) => re.test(folded)),
     tightest: intent === "reach" && (/apretado|aprieta|tightest|peor dia|worst day|hardest day/.test(folded) || tightFrame),
   };
 }

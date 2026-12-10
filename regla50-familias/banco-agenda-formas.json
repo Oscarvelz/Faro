@@ -118,5 +118,21 @@
    ],
    "sustancia": "La misma forma por el verbo del cobro y por «next … charge»: el próximo cobro de Internet es $49.99, vence el 24 de octubre de 2026; en inglés la forma cede primero en la boca de precios de falta, que no la toma por precio de la calle."
   }
+ },
+ {
+  "id": "AGF-09",
+  "familia": "agenda",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿tengo que pagar algo mañana?",
+  "en": "do I have to pay anything tomorrow?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "agenda",
+   "cifras": [
+    "$38.50"
+   ],
+   "sustancia": "OLA 791: la puerta de la agenda aprende el marco de mañana pegado al verbo de pago; el horizonte nombrado manda y la ventana de mañana se sirve con lo vencido primero."
+  }
  }
 ]

@@ -419,5 +419,22 @@
    "sustancia": "La vecina con el can't y el signo: el chequeo contesta con su resto.",
    "tipo": "responde"
   }
+ },
+ {
+  "id": "LMF-23",
+  "familia": "limites",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿qué no puedo hacer con 50 dólares?",
+  "en": "what can't I do with 50 bucks?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$50",
+    "$1,200"
+   ],
+   "sustancia": "OLA 789: el chequeo en negativo responde a la pregunta negada (la marca negada del análisis), no a su espejo positivo; y «bucks» lee su monto como dólar en los lectores de textparse."
+  }
  }
 ]

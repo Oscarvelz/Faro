@@ -101,5 +101,23 @@
   },
   "familia": "simulador",
   "id": "SMF-06"
+ },
+ {
+  "id": "SMF-08",
+  "familia": "simulador",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "si solo pago el mínimo de 25 en la visa, ¿salgo algún día?",
+  "en": "if I only pay the 25 minimum on the visa, do I ever get out?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "simulador",
+   "cifras": [
+    "$25",
+    "50",
+    "$225.54"
+   ],
+   "sustancia": "OLA 788: la marca de la tarjeta es contexto de deuda en la puerta del simulador; el ensayo corre el plan entero (689) y nombra el saldo de la deuda preguntada."
+  }
  }
 ]

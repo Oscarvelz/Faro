@@ -50,6 +50,71 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.792",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "El carro, el cobro y el precio de fuera",
+      en: "The Car, the Collection and the Outside Price",
+    },
+    points: {
+      es: ["“When's my car payment due?” ya encuentra la Cuota del carro y su fecha; «¿cuánto se cobró este mes?» ya suma lo entrado; y el precio de un servicio en otra ciudad se declara fuera del libro, también en inglés."],
+      en: ["“When's my car payment due?” now finds the car payment and its date; “how much was collected this month?” now adds up what came in; and a service's price in another city is declared outside the book, in English too."],
+    },
+  },
+  {
+    version: "1.3.791",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "El mes que se deja fuera, fuera",
+      en: "The Month Left Out Stays Out",
+    },
+    points: {
+      es: ["«Sin octubre, ¿cuál es mi mes pico y la media?» ahora mide sin ese mes y lo dice. Y «¿tengo que pagar algo mañana?» ya abre la agenda de mañana."],
+      en: ["“Leaving October out, what's my peak month and the average?” now measures without that month and says so. And “do I have to pay anything tomorrow?” now opens tomorrow's agenda."],
+    },
+  },
+  {
+    version: "1.3.790",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Tres preguntas que callaban",
+      en: "Three Questions That Went Unanswered",
+    },
+    points: {
+      es: ["«Suma 120, 80 y 35» ya da su cuenta; «sin contar el súper» también se oye en inglés («not counting the supermarket»); y «¿este mes fue más caro que el pasado?» ya compara los dos meses."],
+      en: ["“Add 120, 80 and 35” now gives its sum; “not counting the supermarket” is heard as an exclusion too; and “was this month more expensive than last?” now compares the two months."],
+    },
+  },
+  {
+    version: "1.3.789",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "La pregunta en negativo, bien oída",
+      en: "The Negative Question, Heard Right",
+    },
+    points: {
+      es: ["«¿Qué no puedo hacer con 50 dólares?» ahora se contesta como se preguntó: qué queda fuera según el chequeo, no un «sí» a la pregunta contraria. Y «50 bucks» ya lee su monto."],
+      en: ["“What can't I do with 50 bucks?” is now answered as asked: what the check leaves out, not a “yes” to the opposite question. And “50 bucks” now reads its amount."],
+    },
+  },
+  {
+    version: "1.3.788",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Pagar solo el mínimo, ensayado",
+      en: "Paying Only the Minimum, Tried Out",
+    },
+    points: {
+      es: ["«Si solo pago el mínimo de 25 en la Visa, ¿salgo algún día?» ahora corre el ensayo y responde con los meses y el interés del camino."],
+      en: ["“If I only pay the 25 minimum on the Visa, do I ever get out?” now runs the trial and answers with the path's months and interest."],
+    },
+  },
+  {
     version: "1.3.787",
     date: "2026-12-10",
     level: "menor",

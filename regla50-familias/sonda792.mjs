@@ -1,0 +1,17 @@
+// Sonda 792: tres defectos nombrados (738 efectivo/deriva, 742 se cobró y Miami, 730 factibilidad-09).
+import { makeNamer } from "../src/lib/faro/defaults.ts";
+import { answerBankQuestion } from "../src/lib/faro/ask2.ts";
+
+async function turno(libroPath, lang, raw) {
+  const libro = await import(libroPath);
+  const ledger = libro.fixture();
+  const ctx = { ledger, lang, today: libro.TODAY, display: "USD", makeId: () => "q1", now: libro.TODAY + "T12:00:00.000Z" };
+  const r = answerBankQuestion(ledger, libro.KEY, lang, makeNamer(ledger.structure, lang), raw, ctx, libro.TODAY, undefined, undefined, undefined);
+  console.log(lang.toUpperCase(), JSON.stringify(raw), "->", r ? r.family : "SILENCIO", "»", r ? String(r.verdict).slice(0, 200) : "");
+}
+
+await turno("./libro-deriva.mjs", "en", "what should I know about my cash?");
+await turno("./libro-historia.mjs", "es", "¿cuánto se cobró este mes?");
+await turno("./libro-historia.mjs", "en", "how much was collected this month?");
+await turno("./libro-ahorros.mjs", "en", "how much is internet service in Miami?");
+await turno("./libro-ahorros.mjs", "es", "¿cuánto cuesta el internet en Miami?");

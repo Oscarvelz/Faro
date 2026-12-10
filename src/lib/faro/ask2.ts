@@ -6016,7 +6016,7 @@ function historiaListaAnswer(c: Ctx, folded: string): BankResult {
   // «entretenimiento» la trae dentro y «¿cuánto gasté en
   // entretenimiento?» se leía como un ingreso; «entre» (la
   // preposición) tampoco es evidencia.
-  const income = /entr(o|ó|aron|ando|adas?|ados?|é|aste)|entreg(ó|aron|adas?|ados?|ando)|ingres|recibi|gana|gano|gane|cobr|depositaron|me pagaron|cuanto recibo|salario|sueldo|earned|came in|salary|wage|receiv|get paid|got paid|\bearn|aporto|aportaron|trajo|trajeron|brought/.test(folded);
+  const income = /entr(o|ó|aron|ando|adas?|ados?|é|aste)|entreg(ó|aron|adas?|ados?|ando)|ingres|recibi|gana|gano|gane|cobr|depositaron|me pagaron|cuanto recibo|salario|sueldo|earned|came in|collect|salary|wage|receiv|get paid|got paid|\bearn|aporto|aportaron|trajo|trajeron|brought/.test(folded);
   let pool = allLines(c).filter((l) => inPeriod(c, l, p) && (income ? l.kind.startsWith("income") : isOut(l) && roleOf(c.state, l.categoryId) !== "savings") && (!filter || filter(l)) && (!excl || !excl.fn(l)));
   const thr = folded.match(/mayores? (a|de) ([\d][\d.,]*)/);
   if (thr) {
@@ -6060,9 +6060,30 @@ function historiaListaAnswer(c: Ctx, folded: string): BankResult {
  * puente, la exclusión es esa categoría, con la condición de vida
  * del puente (la categoría lleva líneas en el libro). */
 function synonymExclusion(c: Ctx, folded: string): { display: string; folded: string; fn: (l: Line) => boolean; strip: string } | null {
-  const m = /\b(sin|without|except|excluding|minus) (?:contar |contando |counting )?(?:el |la |los |las |the )?([a-z0-9][a-z0-9 ]{2,})/.exec(folded);
+  /* OLA 790 (defecto nombrado de la clase 4): el abridor
+   * «not counting» faltaba en esta lista — "not counting the
+   * supermarket" no resolvía la exclusión por el nombre de
+   * la calle y la suma servía el gasto del supermercado solo,
+   * lo contrario de lo preguntado. exclusionIn ya lo oía
+   * para el ciudadano por su nombre; el puente de sinónimos
+   * lo aprende también. */
+  const m = /\b(sin|without|except|excluding|minus|not counting) (?:contar |contando |counting )?(?:el |la |los |las |the )?([a-z0-9][a-z0-9 ]{2,})/.exec(folded);
   if (!m) return null;
   if (!/^(comida|supermercado|super|supermarket|groceries|food)\b/.test(m[2])) return null;
+  /* OLA 790: «supermarket» es el rótulo de la calle del
+   * CONCEPTO «Súper» cuando el libro lo trae (el mismo puente
+   * del filtro, en filterHitOf): la exclusión nombra ese
+   * concepto, como su gemela española por nombre, y solo sin
+   * ese concepto cae a la categoría del sinónimo. */
+  if (/^(supermercado|supermarket)\b/.test(m[2])) {
+    for (const l of allLines(c)) {
+      if (l.concept && foldQ(l.concept).trim() === "super") {
+        const w = m[2].split(/\s+/)[0];
+        const at = m[0].indexOf(w);
+        return { display: l.concept, folded: w, fn: (x: Line) => x.concept === l.concept, strip: at >= 0 ? m[0].slice(0, at + w.length) : m[0] };
+      }
+    }
+  }
   const hit = spokenSynonymHit(c, m[2]);
   if (!hit) return null;
   const w = m[2].split(/\s+/)[0];
@@ -6281,7 +6302,7 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
   // «entretenimiento» la trae dentro y «¿cuánto gasté en
   // entretenimiento?» se leía como un ingreso; «entre» (la
   // preposición) tampoco es evidencia.
-  const income = /entr(o|ó|aron|ando|adas?|ados?|é|aste)|entreg(ó|aron|adas?|ados?|ando)|ingres|recibi|gana|gano|gane|cobr|depositaron|me pagaron|cuanto recibo|salario|sueldo|earned|came in|salary|wage|receiv|get paid|got paid|\bearn|aporto|aportaron|trajo|trajeron|brought/.test(folded);
+  const income = /entr(o|ó|aron|ando|adas?|ados?|é|aste)|entreg(ó|aron|adas?|ados?|ando)|ingres|recibi|gana|gano|gane|cobr|depositaron|me pagaron|cuanto recibo|salario|sueldo|earned|came in|collect|salary|wage|receiv|get paid|got paid|\bearn|aporto|aportaron|trajo|trajeron|brought/.test(folded);
   // OLA 35 (C35-1): la alberca del período y la dirección, sin
   // filtro — el desempate del ciudadano (citizenByName) la consulta
   // para no atar a un homónimo que en este período no excluye nada.
@@ -7317,7 +7338,14 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
   // (En canon esta rama no había entrado con la Ola 67 — el puerto
   // de la 454 trajo solo el puente de parentesco — y entra ahora
   // con la mitad del banco de la Ola 74, que vive dentro de ella.)
-  if (/(este mes|this month)/.test(folded) && /(que el pasado|que el mes pasado|que el anterior|than last|than the previous|comparado con el mes pasado|comparar con el mes pasado|frente al mes pasado|versus last month|compared (to|with) last month|o el pasado|o el mes pasado|or last month|or last one|or last(?![a-z]))/.test(folded) && /(gast|spend|compr|went|se fue)/.test(folded)) {
+  /* OLA 790 (defecto nombrado de la clase 4): la comparación
+   * de meses también se pregunta por el PRECIO, sin verbo de
+   * gasto — «¿este mes fue más caro que el pasado?», "was
+   * this month more expensive than last?" callaban porque la
+   * tercera condición de la puerta solo oía el verbo. Con el
+   * marco de dos meses ya oído, el adjetivo de precio es la
+   * misma pregunta. */
+  if (/(este mes|this month)/.test(folded) && /(que el pasado|que el mes pasado|que el anterior|than last|than the previous|comparado con el mes pasado|comparar con el mes pasado|frente al mes pasado|versus last month|compared (to|with) last month|o el pasado|o el mes pasado|or last month|or last one|or last(?![a-z]))/.test(folded) && /(gast|spend|compr|went|se fue|caro|expensive|costoso|costlier|pricier)/.test(folded)) {
     /* OLA 74 · LA COMPARACIÓN TAMBIÉN LLEVA LA EXCLUSIÓN: «¿cuánto
      * gasté este mes sin la renta, comparado con el mes pasado?»
      * moría en la historia, que contestaba UN solo período (el
@@ -7374,6 +7402,44 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
         pieces: [{ label: L(c.lang, "Este mes", "This month"), minor: now67 }, { label: L(c.lang, "Mes pasado", "Last month"), minor: before67 }],
         note: withPartial(null), source: ["libros.lineas", "estudio.flujo"], lines: 0,
         actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
+      };
+    }
+    /* OLA 790 (defecto nombrado de la clase 4): LA FORMA
+     * PELADA DEL PRECIO — sin filtro y sin exclusión, la rama
+     * terminaba sin devolver nada y la comparación de los dos
+     * meses por el precio callaba («¿este mes fue más caro
+     * que el pasado?», "was this month more expensive than
+     * last?"). La forma pelada con verbo de gasto NO entra
+     * aquí: es de la rama canónica de abajo, con su marco de
+     * seguimiento (§20, captura380). La medida es la de la
+     * casa: a igual tramo, con el mes pasado completo en la
+     * nota cuando el tramo muerde, y el mismo marco. */
+    if (!f67 && !excl67 && /(caro|expensive|costoso|costlier|pricier)/.test(folded)) {
+      const nowP = spanOut(c.key);
+      const beforeP = spanOut(prevKey(c.key));
+      const fullBP = summarize(c.state, prevKey(c.key), c.lang).spend;
+      const fullNowP = summarize(c.state, c.key, c.lang).spend;
+      const biteP = beforeP !== fullBP || nowP !== fullNowP;
+      if (biteP) {
+        return {
+          kind: "answer", family: "comparar",
+          verdict: L(c.lang, `A igual tramo (${tramoTxt}): este mes ${c.money(nowP)} y el mes pasado ${c.money(beforeP)} — ${nowP === beforeP ? "van parejos" : nowP > beforeP ? `${c.money(nowP - beforeP)} más este mes` : `${c.money(beforeP - nowP)} menos este mes`}.`, `Over the same stretch (${tramoTxt}): this month ${c.money(nowP)} and last month ${c.money(beforeP)} — ${nowP === beforeP ? "they're tied" : nowP > beforeP ? `${c.money(nowP - beforeP)} more this month` : `${c.money(beforeP - nowP)} less this month`}.`),
+          pieces: [{ label: L(c.lang, `Este mes, al día ${dayNow}`, `This month, by day ${dayNow}`), minor: nowP }, { label: pastLbl, minor: beforeP }],
+          note: withPartial(fullNote(fullBP, beforeP)), source: ["libros.lineas", "estudio.flujo"], lines: 0,
+          actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
+          // §20: la forma pelada deja el mismo marco que la
+          // canónica — sin él, el seguimiento («¿en qué gasté
+          // más?») pierde su comparación (captura380).
+          frame: { kind: "compare2", monthA: c.key, monthB: prevKey(c.key), labelA: L(c.lang, "este mes", "this month"), labelB: L(c.lang, "el mes pasado", "last month"), totalA: fullNowP, totalB: fullBP, filter: null },
+        };
+      }
+      return {
+        kind: "answer", family: "comparar",
+        verdict: L(c.lang, `Este mes ${c.money(nowP)} y el mes pasado ${c.money(beforeP)} — ${nowP === beforeP ? "van parejos" : nowP > beforeP ? `${c.money(nowP - beforeP)} más este mes` : `${c.money(beforeP - nowP)} menos este mes`}.`, `This month ${c.money(nowP)} and last month ${c.money(beforeP)} — ${nowP === beforeP ? "they're tied" : nowP > beforeP ? `${c.money(nowP - beforeP)} more this month` : `${c.money(beforeP - nowP)} less this month`}.`),
+        pieces: [{ label: L(c.lang, "Este mes", "This month"), minor: nowP }, { label: L(c.lang, "Mes pasado", "Last month"), minor: beforeP }],
+        note: withPartial(null), source: ["libros.lineas", "estudio.flujo"], lines: 0,
+        actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
+        frame: { kind: "compare2", monthA: c.key, monthB: prevKey(c.key), labelA: L(c.lang, "este mes", "this month"), labelB: L(c.lang, "el mes pasado", "last month"), totalA: fullNowP, totalB: fullBP, filter: null },
       };
     }
   }
@@ -8678,6 +8744,35 @@ function calculadoraAnswer(c: Ctx, folded: string, raw: string): BankResult | nu
   // ritmo exige su verbo de equivalencia (cuánto es/equivale/sería) —
   // una cadencia mencionada dentro de otra pregunta no es una
   // conversión pedida.
+  /* OLA 790 (defecto nombrado de la clase 4): LA SUMA DESNUDA
+   * EN IMPERATIVO — «suma 120, 80 y 35», "add 120, 80 and 35"
+   * callaban: el evaluador de expresiones pide operadores
+   * entre los números y la lista pelada no los trae. Con el
+   * imperativo de sumar a la vista, dos o más montos y nada
+   * más en la frase (ni otro operador ni palabras de sobra),
+   * la cuenta es la suma de la lista, dicha con sus piezas. */
+  {
+    const imp790 = folded.match(/^(?:suma|sumame|add up|add|sum)\b/);
+    if (imp790 && amounts.length >= 2 && !/(menos|minus|resta|subtract|divid|split|multiplic|por ciento|percent|%|entre|into|por\b)/.test(folded)) {
+      const rest790 = folded
+        .replace(/^(?:suma|sumame|add up|add|sum)\b/, " ")
+        .replace(/us\$|c\$|\$|\b(dolares|dollars|bucks|cordobas|pesos|euros)\b/g, " ")
+        .replace(/\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?/g, " ")
+        .replace(/\b(y|and|con|of|de)\b/g, " ")
+        .replace(/[^a-z]/g, " ").trim();
+      if (!rest790) {
+        const parts790 = amounts.map((a) => disp(a));
+        const total790 = parts790.reduce((x, y) => x + y, 0);
+        return {
+          kind: "answer", family: "calculadora",
+          verdict: L(c.lang, `La suma es ${c.money(total790)}: ${parts790.map((p) => c.money(p)).join(" + ")}.`, `The sum is ${c.money(total790)}: ${parts790.map((p) => c.money(p)).join(" + ")}.`),
+          pieces: [...parts790.map((p, i) => ({ label: L(c.lang, `Monto ${i + 1}`, `Amount ${i + 1}`), minor: p })), { label: L(c.lang, "La suma", "The sum"), minor: total790 }],
+          note: L(c.lang, "Es aritmética de tu pregunta: no toqué tu libro.", "That's arithmetic from your question: I didn't touch your book."),
+          source: ["asesor.lectura"], lines: 0,
+        };
+      }
+    }
+  }
   if (amounts.length >= 1 && /(cuanto (es|seria)|equivale|how much is|what is)/.test(folded) && /(a la semana|por semana|semanal|al mes|por mes|mensual|a la quincena|quincenal|al ano|por ano|weekly|monthly|yearly|per week|per month|a week|a month|a year)/.test(folded)) {
     const a = disp(amounts[0]);
     const fromWeek = /(a la semana|por semana|semanal|weekly|per week|a week)/.test(folded);
@@ -10955,7 +11050,15 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
      * El nombre manda por su palabra DISTINTIVA (la de «carro»
      * en «Cuota del carro» sigue mandando); la clase sigue
      * entrando por su puerta, la del fallback de abajo. */
-    const due = winDues.find((d) => foldQ(d.name).split(/\s+/).some((w) => w.length >= 4 && !/^(cuota|cuotas|pago|pagos|cobro|cobros)$/.test(w) && folded.includes(w)))
+    /* OLA 792 (defecto nombrado de la clase 4, S-factibilidad-09):
+     * la palabra distintiva del nombre también se oye en su
+     * traducción de la calle — "when's my car payment due?"
+     * callaba porque la cuota se llama «Cuota del carro» y el
+     * nombre casa en un solo idioma. La equivalencia es de la
+     * palabra distintiva (carro/auto/coche = car), con borde
+     * de palabra para no casar «card». */
+    const EQ_DUE792: Record<string, string[]> = { carro: ["car"], auto: ["car"], coche: ["car"] };
+    const due = winDues.find((d) => foldQ(d.name).split(/\s+/).some((w) => w.length >= 4 && !/^(cuota|cuotas|pago|pagos|cobro|cobros)$/.test(w) && (folded.includes(w) || (EQ_DUE792[w] ?? []).some((e) => new RegExp(`\\b${e}\\b`).test(folded)))))
       ?? winDues.find((d) => (/(prestamo|prestamos|loan|loans)/.test(folded) && d.kind === "loan") || (/(tarjeta|tarjetas|card|cards)/.test(folded) && d.kind === "card"));
     if (due) {
       const days = daysBetween(c.today, due.on);
@@ -11724,7 +11827,16 @@ function simuladorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * con el verbo de pago ya oído en la puerta. Y el extra
    * en inglés («pay $100 extra a month») vale como el
    * abono en español. */
-  if (!/(deuda|tarjeta|prestamo|credito|deudas|debt|card|loan|todo lo que debo)/.test(folded) && !/(abono|abonar|pago extra|pay extra|extra a month)/.test(folded) && !(/((al mes|a month|monthly|per month))/.test(folded) && /(termino|termine|salgo|finish|done|debt[- ]free)/.test(folded)) && !/(cuanto interes|how much interest)/.test(folded)) return null;
+  /* OLA 788 (examen sellado, clase 4, S-simulador-07): la
+   * marca de la tarjeta también es contexto de deuda —
+   * «si solo pago el mínimo de 25 en la visa, ¿salgo algún
+   * día?» y "if I only pay the 25 minimum on the visa"
+   * callaban porque la puerta solo oía la palabra genérica
+   * (tarjeta, card) y el ensayo trae la marca. Con el verbo
+   * de pago ya oído en la puerta, nombrar la marca es
+   * nombrar la deuda. El ensayo no cambia: corre el plan
+   * entero, como manda la 689. */
+  if (!/(deuda|tarjeta|prestamo|credito|deudas|debt|card|loan|visa|mastercard|todo lo que debo)/.test(folded) && !/(abono|abonar|pago extra|pay extra|extra a month)/.test(folded) && !(/((al mes|a month|monthly|per month))/.test(folded) && /(termino|termine|salgo|finish|done|debt[- ]free)/.test(folded)) && !/(cuanto interes|how much interest)/.test(folded)) return null;
   const amounts = amountsIn(raw, c.display);
   if (!amounts.length) return null;
   const plan = payoffPlan(c.state, c.today);
@@ -12250,7 +12362,7 @@ function estacionalidadAnswer(c: Ctx, folded: string): BankResult | null {
    * media por mes?») perdía su primera mitad en ese silencio y la
    * servía promedio sola; con la pierna viva, la compuesta sirve
    * las dos cifras con el sello de la primera pierna. */
-  const bare755 = /(mes (mas )?(fuerte|suave)\b|heaviest month|strongest month|biggest month|softest month|lightest month)/.test(folded);
+  const bare755 = /(mes (mas )?(fuerte|suave)\b|mes pico|peak month|heaviest month|strongest month|biggest month|softest month|lightest month)/.test(folded);
   if (!bare755 && !/(en que mes|que mes|cual mes|which month|expensive month|mes (mas caro|de mas gasto|mas fuerte)|gasto por mes|estacional|temporada|season)/.test(folded)) return null;
   if (!bare755 && !/(gasto|gasta|gaste|gastar|compro|compra|se me va|se va|se me fue|se fue|spend|spent|dinero|money|sale|salio|caro|expensive)/.test(folded)) return null;
   /* REGLA DE 50 DE ESTACIONALIDAD (2026-12-03): dos cesiones
@@ -12262,7 +12374,7 @@ function estacionalidadAnswer(c: Ctx, folded: string): BankResult | null {
    * Y la pregunta por el mes en que ENTRA más dinero no es
    * esta familia, que mide el gasto: «¿en qué mes entra
    * más dinero?» recibía el mes de más gasto. */
-  if (/(media|promedio|average)/.test(folded) && !/(mas gasto|mas fuerte|mas caro|gasto mas|most|strongest|biggest|menos|least|lowest)/.test(folded)) return null;
+  if (/(media|promedio|average)/.test(folded) && !/(mas gasto|mas fuerte|mas caro|gasto mas|most|strongest|biggest|menos|least|lowest|pico|peak)/.test(folded)) return null;
   if (/(entra|ingres|recib|gano|gane|cobr|come in|comes in|came in|earned|income)/.test(folded) && !/(gasto|gasta|gaste|spend|spent|sale|salio|se me va|se va)/.test(folded)) return null;
   /* Y la forma es de MI año: la pregunta por el gasto del
    * propio Asesor («¿en qué mes gastarás tú?») o por el de
@@ -12323,6 +12435,27 @@ function estacionalidadAnswer(c: Ctx, folded: string): BankResult | null {
     if (namedMonths.size >= 2 && /( o | or )/.test(folded)) return null;
   }
   const filter = filterOf(c, folded);
+  /* OLA 791 (examen sellado, clase 4, S-estacionalidad-04):
+   * EL MES EXCLUIDO — «sin octubre, ¿cuál es mi mes pico y
+   * la media?», "leaving October out, what's my peak month
+   * and the average?" callaban: «mes pico» no era forma de
+   * la familia y ningún brazo retiraba el mes nombrado de
+   * la alberca. Con un marcador de exclusión y un mes
+   * nombrado que vive en el libro, ese mes sale de la
+   * alberca y el veredicto lo dice; el pico y la media se
+   * miden sobre los meses que quedan. */
+  let exclKey791: string | null = null;
+  let exclLbl791 = "";
+  if (/(sin|without|leaving|except|excluding|fuera de)/.test(folded)) {
+    for (let i = 1; i <= 12; i++) {
+      const [esM, enM] = MONTH_LABELS[String(i)];
+      if (new RegExp(`(^|[^a-z])${esM}([^a-z]|$)`).test(folded) || new RegExp(`(^|[^a-z])${enM.toLowerCase()}([^a-z]|$)`).test(folded)) {
+        const cands791 = Object.keys(c.state.months).filter((mk) => Number(mk.slice(5, 7)) === i && mk <= c.key).sort();
+        if (cands791.length) { exclKey791 = cands791[cands791.length - 1]; exclLbl791 = `${MONTH_LABELS[i][c.lang === "en" ? 1 : 0]} ${exclKey791.slice(0, 4)}`; }
+      }
+    }
+  }
+  const exclTxt791 = exclKey791 ? L(c.lang, `Sin contar ${exclLbl791}, `, `Leaving ${exclLbl791} out, `) : "";
   // OLA 26 (U5, el disfraz): el filtro que no resuelve NO se ignora —
   // la versión anterior respondía el mes TOTAL a «¿en qué mes gasto
   // más en el súper?», una cifra real para otra pregunta. Sin filtro y
@@ -12340,6 +12473,7 @@ function estacionalidadAnswer(c: Ctx, folded: string): BankResult | null {
   }
   const byMonth = new Map<string, number>();
   for (const mk of Object.keys(c.state.months)) {
+    if (mk === exclKey791) continue;
     let sum = 0;
     for (const l of c.state.months[mk].lines) {
       if (!isOut(l) || roleOf(c.state, l.categoryId) === "savings") continue;
@@ -12371,7 +12505,7 @@ function estacionalidadAnswer(c: Ctx, folded: string): BankResult | null {
     const low = rows[rows.length - 1];
     return {
       kind: "answer", family: "estacionalidad",
-      verdict: L(c.lang, `Tu mes más suave es ${label(low[0])}: ${c.money(low[1])}. Tu media por mes anotado es ${c.money(avg)} — ese mes gastaste ${avg - low[1] > 0 ? `${c.money(avg - low[1])} por debajo` : "en la media"}.`, `Your softest month is ${label(low[0])}: ${c.money(low[1])}. Your average per recorded month is ${c.money(avg)} — that month ran ${avg - low[1] > 0 ? `${c.money(avg - low[1])} below` : "at the average"}.`),
+      verdict: L(c.lang, `${exclTxt791}${exclTxt791 ? "tu" : "Tu"} mes más suave es ${label(low[0])}: ${c.money(low[1])}. Tu media por mes anotado es ${c.money(avg)} — ese mes gastaste ${avg - low[1] > 0 ? `${c.money(avg - low[1])} por debajo` : "en la media"}.`, `${exclTxt791}${exclTxt791 ? "your" : "Your"} softest month is ${label(low[0])}: ${c.money(low[1])}. Your average per recorded month is ${c.money(avg)} — that month ran ${avg - low[1] > 0 ? `${c.money(avg - low[1])} below` : "at the average"}.`),
       pieces: [...rows].reverse().slice(0, 3).map((r) => ({ label: label(r[0]), minor: r[1] })),
       note: null, source: ["historial.stream"], lines: rows.length,
       actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
@@ -12385,7 +12519,7 @@ function estacionalidadAnswer(c: Ctx, folded: string): BankResult | null {
   }
   return {
     kind: "answer", family: "estacionalidad",
-    verdict: L(c.lang, `Tu mes más fuerte es ${label(rows[0][0])}: ${c.money(rows[0][1])}. Tu media por mes anotado es ${c.money(avg)} — ese mes gastaste ${rows[0][1] - avg > 0 ? `${c.money(rows[0][1] - avg)} por encima` : "en la media"}.`, `Your strongest month is ${label(rows[0][0])}: ${c.money(rows[0][1])}. Your average per recorded month is ${c.money(avg)} — that month ran ${rows[0][1] - avg > 0 ? `${c.money(rows[0][1] - avg)} above` : "at the average"}.`),
+    verdict: L(c.lang, `${exclTxt791}${exclTxt791 ? "tu" : "Tu"} mes más fuerte es ${label(rows[0][0])}: ${c.money(rows[0][1])}. Tu media por mes anotado es ${c.money(avg)} — ese mes gastaste ${rows[0][1] - avg > 0 ? `${c.money(rows[0][1] - avg)} por encima` : "en la media"}.`, `${exclTxt791}${exclTxt791 ? "your" : "Your"} strongest month is ${label(rows[0][0])}: ${c.money(rows[0][1])}. Your average per recorded month is ${c.money(avg)} — that month ran ${rows[0][1] - avg > 0 ? `${c.money(rows[0][1] - avg)} above` : "at the average"}.`),
     pieces: rows.slice(0, 3).map((r) => ({ label: label(r[0]), minor: r[1] })),
     note: null, source: ["historial.stream"], lines: rows.length,
     actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
@@ -25161,6 +25295,17 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
    * «what did I pay») es historia; «mi hora» es precio-tiempo; el
    * dólar a secas es la tasa del libro (frontera) — el de la
    * calle trae su marca (casas de cambio, trading, la calle). */
+  /* OLA 792 (defecto nombrado de la clase 4): el precio del
+   * mundo también se pregunta «how much is X in <lugar>» sin
+   * verbo de costo — "how much is internet service in
+   * Miami?" caía a ahorros con el guardado, donde su gemela
+   * española («¿cuánto cuesta…?») declara la falta. El lugar
+   * es un vocabulario abierto y no se enumera: la forma pide
+   * «how much is … in <palabra>» y veta los contenedores del
+   * libro (la moneda, las cuentas, el total), que son un
+   * conjunto cerrado. */
+  const seg792 = folded.match(/how much is .{0,44}/)?.[0] ?? "";
+  const placeForm792 = [...seg792.matchAll(/\bin ([a-z]{3,})/g)].some((m) => !/^(the|my|your|his|her|our|their|this|that|there|here|dollars|dolares|cordobas|pesos|euros|cash|savings|checking|total|debt|arrears|storage|transit|january|february|march|april|may|june|july|august|september|october|november|december|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)$/.test(m[1]));
   const marketForm = /(cuanto (cuesta|vale|cobra|cobran|pide|piden) |que precio (tiene|hay)|en cuanto (esta|estan|vende|venden|se vende|anda)|cual es el (precio|sueldo|salario|interes) de|que salario le ofrecen|cuanto deberia costar|deberia costar|how much should .* cost|what (does|do|is|are) .{0,44}(cost|charge|selling for|going for|sell for|asking|fetching|trading at)|how much (is|does|do|are) .{0,44}(cost|charge|sell|selling|going for|run|runs|fetching|asking|worth)|.{0,36}(costs what|cuesta cuanto)|what is the (price|fare) of|price (of|per)|precio por|por libra|per pound)/.test(folded)
     || (/(a como (esta|anda))/.test(folded) && !/(dolar|dollar)/.test(folded))
     || (/(el precio (de|del)|precio de|the price of)/.test(folded) && /(cuanto|cual|how much|what)/.test(folded))
@@ -25174,7 +25319,7 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
    * mercado, cuando la subida vive en el libro (series). */
   const seriesRise = /(went up|go up|gone up|going up|subio|aumento|increase|raised?)/.test(folded)
     && (() => { const f = filterOf(c, folded); return f ? seriesOf(c).some((s) => s.current && f(s.current)) : false; })();
-  if (marketForm && !seriesRise && !pastOwn && !/(mi hora|my time|mi tiempo|mi trabajo|faro)/.test(folded)
+  if ((marketForm || placeForm792) && !seriesRise && !pastOwn && !/(mi hora|my time|mi tiempo|mi trabajo|faro)/.test(folded)
     /* El saldo dentro de una cuenta no es un precio de la calle:
      * «how much is in the account the internet charges?» pregunta
      * el dinero en reposo en su cuenta (ahorros, por el fallo de
@@ -26947,7 +27092,7 @@ function answerSingle(
   // mama…», «son 300, le doy 100 a…»), cuya firma no es una
   // palabra sino dos montos con su etiqueta leída. Las dos
   // entran; el juicio sigue siendo de cada familia de dentro.
-  if (/(?:^|[¿¡]\s*)(?:parte|parto|partan|parta)\b|\bsi\b|what if|if i|divid|repart|parti|parten|partes|la parte de|recibe|reciben|cada quien|a cuanto salimos|a cuanto quedamos|cuanto salimos|cuanto quedamos|cuanto pone cada|cuanto x cabeza|cuanto por cabeza|sumame|sumamelo|suma lo que|pusimos|dieron|pusieron|por ciento|porcentaje|percent|%|cuanto es|cuanto son|cuanto seria|convert|conviert|how much is|how many months|runway|what day|what date|split|need to save|cuantos dias|en cuantos|que dia|que fecha|a la semana|al mes|dejo|dejara|colchon|respaldo|cuantos meses|cuanto.*ahorrar|tardaria|juntar|a como esta|a cuanto esta|tipo de cambio|cual es la tasa|when is|when do|when does|what day|how many days|me entraron|me depositaron|eramos|la cuenta fue|cuanto.{0,12}toca|aguanto|sin ingresos|sin trabajo|pierdo mi|me despiden|how long|without income|lose my job|no me entra|no entra|me bajan|bajan el sueldo|salary (is )?(drops|drop|cut|reduced|lowered)|pay cut|doesn|come in|no vendo|vendo|how much|how many|\bplus\b|\+|\bmas\b|\btengo\b[^?]{0,50}\b(gasto|gastaria|gastara|gastare|compr|pago|pague|spend|spent)\b|\btuviera\b|\btuviese\b|\b\d+\s+(por|x|entre|menos|times|minus)\s+\d+\b|\b(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(por|entre|times|minus)\s+(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|what is|what's|what s\b|\b(half|double|triple|third|quarter|quarters)\s+of\b|divided by|square root|raiz cuadrada|cuadrado|squared|promedio de|average of|\d\s*[-×÷*/]\s*\d|\d+(?:[.,]\d+)?x\d+(?:[.,]\d+)?|hubiera|hubiese|habria|would|without|hadn|sin (el|la|los|las|mi) |sin gastar|dejar de gastar|dejando de gastar/.test(folded) || amountsIn(raw, c.display).filter((a) => a.label).length >= 2) {
+  if (/(?:^|[¿¡]\s*)(?:parte|parto|partan|parta)\b|\bsi\b|what if|if i|divid|repart|parti|parten|partes|la parte de|recibe|reciben|cada quien|a cuanto salimos|a cuanto quedamos|cuanto salimos|cuanto quedamos|cuanto pone cada|cuanto x cabeza|cuanto por cabeza|sumame|sumamelo|suma lo que|^(?:suma|add|sum)\s+.*\d|pusimos|dieron|pusieron|por ciento|porcentaje|percent|%|cuanto es|cuanto son|cuanto seria|convert|conviert|how much is|how many months|runway|what day|what date|split|need to save|cuantos dias|en cuantos|que dia|que fecha|a la semana|al mes|dejo|dejara|colchon|respaldo|cuantos meses|cuanto.*ahorrar|tardaria|juntar|a como esta|a cuanto esta|tipo de cambio|cual es la tasa|when is|when do|when does|what day|how many days|me entraron|me depositaron|eramos|la cuenta fue|cuanto.{0,12}toca|aguanto|sin ingresos|sin trabajo|pierdo mi|me despiden|how long|without income|lose my job|no me entra|no entra|me bajan|bajan el sueldo|salary (is )?(drops|drop|cut|reduced|lowered)|pay cut|doesn|come in|no vendo|vendo|how much|how many|\bplus\b|\+|\bmas\b|\btengo\b[^?]{0,50}\b(gasto|gastaria|gastara|gastare|compr|pago|pague|spend|spent)\b|\btuviera\b|\btuviese\b|\b\d+\s+(por|x|entre|menos|times|minus)\s+\d+\b|\b(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(por|entre|times|minus)\s+(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|what is|what's|what s\b|\b(half|double|triple|third|quarter|quarters)\s+of\b|divided by|square root|raiz cuadrada|cuadrado|squared|promedio de|average of|\d\s*[-×÷*/]\s*\d|\d+(?:[.,]\d+)?x\d+(?:[.,]\d+)?|hubiera|hubiese|habria|would|without|hadn|sin (el|la|los|las|mi) |sin gastar|dejar de gastar|dejando de gastar/.test(folded) || amountsIn(raw, c.display).filter((a) => a.label).length >= 2) {
     const h = hipoteticoAnswer(c, folded, rawR, pin?.accountId);
     if (h) return h;
     // OLA 43: la sensibilidad del INGRESO — el hipotético solo
@@ -27772,7 +27917,7 @@ function answerSingle(
    * entre meses) y la suma de ese mes es de historia; sin
    * esta forma, la pregunta caía en silencio con el dato
    * en el libro. */
-  const sumGate5 = /(cuanto (gaste|gasto|gano|gane|entro|ingrese|ingreso|llevo|pago|pague|he pagado|recibi|recibimos|cobre)|cuanto dinero (gaste|gasto|gano|gane|recibi|cobre|pague|compre|entro|ingrese|ingreso)|cuanto recibo|cuanto me (entro|entra|pagaron|depositaron|ingresaron|dieron)|cuanto se (recibio|deposito)|cuanto (pago|cuesta|cuestan|costaron|costo) |cuanto (fue|es|ha sido) lo que (gaste|gano|pague|compre|entro|recibi)|how much (did|do) i (spend|earn|pay)|cuanto he (gastado|ganado|recibido)|cuanto (ha entrado|dinero ha entrado|dinero entro)|cuanto es mi (ingreso|sueldo|salario)|mi ingreso mensual|gasto hormiga|gastos (chicos|pequenos|menores)|how much (did i earn|do i earn|have i earned|has come in|came in)|how much money did i (spend|earn|pay|receive)|how much did i (receive|get paid)|how much have i received|how much (tax|did i pay in tax)|cuanto va (de|del|en) |cuanto (va|vamos) de )|cual fue mi gasto promedio|what was my average ([a-z]+ )?(spend|spending)|what'?s my ([a-z]+ )?spending (for|in|on) |what is my ([a-z]+ )?spending (for|in|on) /;
+  const sumGate5 = /(cuanto (gaste|gasto|gano|gane|entro|ingrese|ingreso|llevo|pago|pague|he pagado|recibi|recibimos|cobre)|cuanto dinero (gaste|gasto|gano|gane|recibi|cobre|pague|compre|entro|ingrese|ingreso)|cuanto recibo|cuanto me (entro|entra|pagaron|depositaron|ingresaron|dieron)|cuanto se (recibio|deposito|cobro|gano|ingreso)|cuanto (pago|cuesta|cuestan|costaron|costo) |cuanto (fue|es|ha sido) lo que (gaste|gano|pague|compre|entro|recibi)|how much (did|do) i (spend|earn|pay|collect)|how much (was|were) collected|how much have i collected|cuanto he (gastado|ganado|recibido)|cuanto (ha entrado|dinero ha entrado|dinero entro)|cuanto es mi (ingreso|sueldo|salario)|mi ingreso mensual|gasto hormiga|gastos (chicos|pequenos|menores)|how much (did i earn|do i earn|have i earned|has come in|came in)|how much money did i (spend|earn|pay|receive)|how much did i (receive|get paid)|how much have i received|how much (tax|did i pay in tax)|cuanto va (de|del|en) |cuanto (va|vamos) de )|cual fue mi gasto promedio|what was my average ([a-z]+ )?(spend|spending)|what'?s my ([a-z]+ )?spending (for|in|on) |what is my ([a-z]+ )?spending (for|in|on) /;
   /* EL HUECO 2 DE COBERTURA: la marca de comparación con su
    * segundo período manda sobre la lista y la suma coloquial —
    * «¿en qué gasté más esta semana comparado con la pasada?» es
@@ -27980,7 +28125,7 @@ function answerSingle(
   // próximos 3 días», «what comes in the next 3 days», «come due in
   // two weeks»): la palabra de vencimiento manda y el horizonte la
   // acompaña a 30 caracteres.
-  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|payments? are coming|cuales son mis cuotas|proximo pago|next payment|next due|proxima cuota|next installment|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|algo por pagar|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|anything (i )?(gotta|have to) pay|something due|overdue|what'?s next|que pago tengo|que me toca pagar|que me toca cobrar|que me toca cobra|que tengo que cobra|que hay que cobra|que cobro|proximo cobro|pago minimo|minimum payment|cuando se cobra|cuando se me cobra|cuando es el cobro|cuando cae el cobro|cuando\b[^?]{0,32}se (me )?cobra|when\b[^?]{0,36}(get charged|gets charged|is charged|be charged)|next charge|next collection|what do i have to collect|cobros? vien|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded) && !/(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|mas pequen[oa]|menor|mas barat[oa]|mas baj[oa]|mas chic[oa]|biggest|largest|most expensive|highest|strongest|smallest|cheapest|lowest|weakest)/.test(folded)) return agendaAnswer(c, folded); // REGLA DE 50 DE EXTREMOS (2026-12-03): un superlativo en la frase es un ranking, no lo que viene — «what is my most expensive due?» es el extremo de la cuota, y esta puerta (what.*due) lo robaba a la agenda en inglés.
+  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|payments? are coming|cuales son mis cuotas|proximo pago|next payment|next due|proxima cuota|next installment|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|algo por pagar|pagar (algo )?manana|pay (anything )?tomorrow|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|anything (i )?(gotta|have to) pay|something due|overdue|what'?s next|que pago tengo|que me toca pagar|que me toca cobrar|que me toca cobra|que tengo que cobra|que hay que cobra|que cobro|proximo cobro|pago minimo|minimum payment|cuando se cobra|cuando se me cobra|cuando es el cobro|cuando cae el cobro|cuando\b[^?]{0,32}se (me )?cobra|when\b[^?]{0,36}(get charged|gets charged|is charged|be charged)|next charge|next collection|what do i have to collect|cobros? vien|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded) && !/(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|mas pequen[oa]|menor|mas barat[oa]|mas baj[oa]|mas chic[oa]|biggest|largest|most expensive|highest|strongest|smallest|cheapest|lowest|weakest)/.test(folded)) return agendaAnswer(c, folded); // REGLA DE 50 DE EXTREMOS (2026-12-03): un superlativo en la frase es un ranking, no lo que viene — «what is my most expensive due?» es el extremo de la cuota, y esta puerta (what.*due) lo robaba a la agenda en inglés.
   // 6a · RANKING DE FUENTES Y PESO (la ampliación): entra solo con
   // la marca de la fuente, del orden o del peso. Va antes del
   // relator y de extremos porque esas marcas no son suyas: la

@@ -203,5 +203,56 @@
    ],
    "sustancia": "OLA 694: la unión oye «comida» por la categoría de los alimentos — la pregunta de dos ciudadanos sirve la unión con su total y sus dos partes, también en español."
   }
+ },
+ {
+  "id": "HIF-15",
+  "familia": "historia",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "el mes pasado, ¿cuánto gasté en cosas de más de 100?",
+  "en": "last month, how much did I spend on stuff over 100?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "historia",
+   "cifras": [
+    "$870",
+    "3",
+    "$970"
+   ],
+   "sustancia": "OLA 781: el período delante no convierte la pregunta de cuánto en afirmación — el umbral filtra las líneas de septiembre (más de $100, vara estricta: $870 en 3 líneas; la de $100 exactos no entra) y la confirmación cede."
+  }
+ },
+ {
+  "id": "HIF-16",
+  "familia": "historia",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿cuánto gasté este mes, sin contar el súper?",
+  "en": "how much did I spend this month, not counting the supermarket?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "historia",
+   "cifras": [
+    "$726",
+    "$385"
+   ],
+   "sustancia": "OLA 790: «not counting» abre la exclusión también en el puente de sinónimos, y «supermarket» excluye el concepto «Súper», como su gemela española por nombre."
+  }
+ },
+ {
+  "id": "HIF-17",
+  "familia": "historia",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿cuánto se cobró este mes?",
+  "en": "how much was collected this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "historia",
+   "cifras": [
+    "$1,500"
+   ],
+   "sustancia": "OLA 792: el cobro impersonal («se cobró», \"was collected\") es el ingreso del mes; la puerta de la suma y la marca de ingreso lo aprenden en los dos idiomas."
+  }
  }
 ]

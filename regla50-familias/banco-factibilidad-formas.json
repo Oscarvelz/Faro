@@ -87,5 +87,21 @@
    ],
    "sustancia": "OLA 775 (S-factibilidad-03): el «¿voy a poder cubrir todo lo programado?» no trae un gasto: trae el mes que viene y pide su juicio. La historia lo sumaba como gasto del mes (ES) y en inglés callaba. La factibilidad lo camina desde la queda de hoy y nombra el tropiezo con su cadena: tras el Internet de $49.99 del 28 (ya contado en la queda), Cuota del carro de $700 del 30 deja el saldo en -$69.99; el mes cierra en $230.01 — el problema es el día, no el mes. La voz inglesa se oye con su forma reparada («able» llega como «vale»)."
   }
+ },
+ {
+  "id": "FCF-07",
+  "familia": "calendario",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿Cuándo me toca la cuota del carro?",
+  "en": "When's my car payment due?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "calendario",
+   "cifras": [
+    "2026-10-30"
+   ],
+   "sustancia": "OLA 792: la palabra distintiva del nombre de la cuota se oye también en su traducción de la calle (carro = car), con borde de palabra."
+  }
  }
 ]

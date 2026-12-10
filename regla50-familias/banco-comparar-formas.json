@@ -73,5 +73,23 @@
    ],
    "sustancia": "OLA 764 (S-comparar-02): la mitad española caía a historia por su «qué gasté» y la lista servía un solo lado (Gasolina, $60); la comparación de dos ciudadanos con su comparativo cede entera en las tres puertas de historia (lista, suma desnuda y suma de la puerta 5). La mitad inglesa ya se servía. Control en el mismo banco de formas: sin comparativo, «¿cuánto gasté en comida o en gasolina?» sigue siendo la suma unida de historia con sus dos partes."
   }
+ },
+ {
+  "id": "CPF-06",
+  "familia": "comparar",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿este mes fue más caro que el pasado?",
+  "en": "was this month more expensive than last?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "comparar",
+   "cifras": [
+    "$1,109.99",
+    "$929.99",
+    "$180"
+   ],
+   "sustancia": "OLA 790: la comparación de meses por el precio (sin verbo de gasto) entra a la rama de mes contra mes, y su forma pelada (sin filtro ni exclusión) devuelve la medida a igual tramo."
+  }
  }
 ]

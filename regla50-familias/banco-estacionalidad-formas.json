@@ -98,5 +98,22 @@
    ],
    "sustancia": "OLA 755 (S-estacionalidad-03): la compuesta sirve las dos mitades con el sello de la primera pierna: el mes fuerte ($600) y la media ($337.50); antes la primera pierna callaba y promedio servía sola la media."
   }
+ },
+ {
+  "id": "ESF-08",
+  "familia": "estacionalidad",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "sin octubre, ¿cuál es mi mes pico y la media?",
+  "en": "leaving October out, what's my peak month and the average?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "estacionalidad",
+   "cifras": [
+    "$600",
+    "$366.67"
+   ],
+   "sustancia": "OLA 791: «mes pico» es forma de la familia y el mes nombrado tras un marcador de exclusión sale de la alberca; el pico y la media se miden sobre los meses que quedan y el veredicto lo dice."
+  }
  }
 ]

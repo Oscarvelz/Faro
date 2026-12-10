@@ -309,5 +309,21 @@
    ],
    "sustancia": "La suma afirmada (S-calculadora-08 del examen sellado): la calculadora suma los sumandos y corrige el resultado traído, 750 y no 700."
   }
+ },
+ {
+  "id": "CLF-22",
+  "familia": "calculadora",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "suma 120, 80 y 35",
+  "en": "add 120, 80 and 35",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "calculadora",
+   "cifras": [
+    "$235"
+   ],
+   "sustancia": "OLA 790: la suma desnuda en imperativo (lista de montos sin operadores) se sirve con su cuenta; la puerta 0b aprende el imperativo con dígito."
+  }
  }
 ]

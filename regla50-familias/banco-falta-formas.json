@@ -153,5 +153,19 @@
   },
   "familia": "falta",
   "id": "FAF-10"
+ },
+ {
+  "id": "FAF-11",
+  "familia": "falta",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿cuánto cuesta el internet en Miami?",
+  "en": "how much is internet service in Miami?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "falta",
+   "cifras": [],
+   "sustancia": "OLA 792: el precio del mundo preguntado como «how much is X in <lugar>», sin verbo de costo, declara la misma falta que su gemela española, vetando los contenedores del libro."
+  }
  }
 ]

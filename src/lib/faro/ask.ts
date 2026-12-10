@@ -157,6 +157,31 @@ function spendAnswer(
   }
   const leftAfter = reading.left - amt;
   const yes = leftAfter >= 0;
+  /* OLA 789 (examen sellado, S-limites-10): la pregunta viene
+   * en negativo («¿qué no puedo hacer con 50 dólares?») y el
+   * veredicto positivo le contestaba «Sí» a su espejo: la
+   * marca `negada` del análisis manda responder a la pregunta
+   * hecha — qué queda fuera según este chequeo, con la misma
+   * cuenta de siempre. */
+  if (q.negada) {
+    const verdict789 = yes
+      ? L(lang, `Nada, según este chequeo: un gasto de ${money(amt)} cabe, y después de hacerlo te quedan ${money(leftAfter)} del mes.`, `Nothing, by this check: a ${money(amt)} spend fits, and after it ${money(leftAfter)} is left for the month.`)
+      : L(lang, `Esto: un gasto de ${money(amt)} no cabe — deja el mes en negativo (${money(leftAfter)}: saldría más de lo que entró).`, `This: a ${money(amt)} spend doesn't fit — it leaves the month in negative (${money(leftAfter)}: more would go out than came in).`);
+    const duesSoon789 = duesWindow(state, 7, today).reduce((a, d) => a + (d.amt ?? 0), 0);
+    return {
+      kind: "answer", intent: "spend", register: q.register, verdict: verdict789,
+      pieces: [
+        { label: L(lang, "Queda del mes hoy", "Left this month today"), minor: reading.left },
+        { label: L(lang, "Con ese gasto", "With that spend"), minor: leftAfter },
+      ],
+      note: !yes
+        ? L(lang, "Si lo haces igual, el mes cierra en negativo: algo de lo anotado tendría que esperar.", "If you do it anyway, the month closes negative: something recorded would have to wait.")
+        : duesSoon789 > 0
+          ? L(lang, `Esta semana vencen ${money(duesSoon789)} — ya están contados en la queda.`, `${money(duesSoon789)} comes due this week — already counted in what's left.`)
+          : null,
+      draft: { amountMinor: q.amountMinor, currency: q.currency ?? display, concept: q.concept || L(lang, "Compra", "Purchase") },
+    };
+  }
   const verdict = lang === "en"
     ? q.register === "coloquial"
       ? yes ? `Yes, you've got it — ${money(leftAfter)} to spare for the month.` : `It comes up short: you'd be ${money(-leftAfter)} under to close the month.`
