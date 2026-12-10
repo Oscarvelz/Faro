@@ -1297,3 +1297,14 @@ html[data-theme="tron"] .save-band.sav-scope .save-more :is(.save-ledger-head .f
 [data-theme="tron"] .cobros.is-due .freq-edit-unit button[aria-pressed="true"] { color: #fff; border-color: rgba(240, 185, 85, .75); background: rgba(240, 185, 85, .1); }
 [data-theme="tron"] .cobros.is-due .freq-edit-name.is-swap { border-color: rgba(240, 185, 85, .8) !important; }
 [data-theme="tron"] .cobros.is-due .cobro-form.is-owe .due-sites button { border-radius: 4px; }
+
+/* La Note con cristal propio (Oscar, 2026-12-10, su foto de la
+   Bitácora): el horizonte de Tron está fijo a la pantalla y cruzaba
+   el texto de la caja transparente. Mover la línea solo cambia a
+   quién le cae encima al desplazar; la caja se viste de cristal
+   oscuro, como las tarjetas del tema, y el texto se lee siempre. */
+[data-theme="tron"] .fx-note {
+  background: linear-gradient(180deg, rgba(6, 18, 24, .96), rgba(4, 12, 17, .96));
+  border-color: rgba(120, 225, 250, .35);
+  box-shadow: inset 0 1px 0 rgba(120, 225, 250, .12), 0 10px 24px -14px rgba(0, 0, 0, .8);
+}

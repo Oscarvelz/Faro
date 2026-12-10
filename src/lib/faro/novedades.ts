@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.843",
+    date: "2026-12-10",
+    level: "menor",
+    title: { es: "Tu promedio, completo", en: "Your Average, in Full" },
+    points: {
+      es: ["En «Su lugar en el año» la línea dice TU PROMEDIO con la palabra completa, porque ahí cabe; el símbolo se queda en las gráficas. Y en Tron, la caja de nota lleva su propio cristal oscuro: el horizonte ya no le cruza el texto."],
+      en: ["In “Its Place in the Year” the line says YOUR AVERAGE in full, because it fits there; the symbol stays in the charts. And in Tron, the note box carries its own dark glass: the horizon no longer crosses its text."],
+    },
+  },
+  {
     version: "1.3.842",
     date: "2026-12-10",
     level: "menor",

@@ -353,9 +353,9 @@ function Visual({ card, money, lang }: { card: LogV2Card; money: Money; lang: Lg
     case "rank": {
       const avg = num(card,"average");
       return <div className="lg2-rank">{points.map((p,i)=><div key={p.at}>
-        {i>0 && points[i-1].minor>=avg && p.minor<avg ? <div className="lg2-avg"><span/><b>{lang==="en"?"YOUR":"TU"} x̄ · {money(avg)}</b><span/></div> : null}
+        {i>0 && points[i-1].minor>=avg && p.minor<avg ? <div className="lg2-avg"><span/><b>{lang==="en"?"YOUR AVERAGE":"TU PROMEDIO"} · {money(avg)}</b><span/></div> : null}
         <div className={`lg2-rank-row${p.at===str(card,"month")?" is-me":""}`}><span>{i+1}.º</span><span>{LONG[lang][monthNo(p.at)].replace(/^./,(ch)=>ch.toUpperCase())}</span><b>{money(p.minor)}</b></div>
-      </div>)}{points.every((p)=>p.minor>=avg) ? <div className="lg2-avg"><span/><b>{lang==="en"?"YOUR":"TU"} x̄ · {money(avg)}</b><span/></div> : null}</div>;
+      </div>)}{points.every((p)=>p.minor>=avg) ? <div className="lg2-avg"><span/><b>{lang==="en"?"YOUR AVERAGE":"TU PROMEDIO"} · {money(avg)}</b><span/></div> : null}</div>;
     }
     case "month-compare": {
       const old = num(card,"previousNet"), now = num(card,"currentNet"), max = Math.max(Math.abs(old), Math.abs(now), 1);
@@ -441,7 +441,7 @@ export function LogV2CardView({ card, currency, countedOn, lang }: { card: LogV2
   const money: Money = (minor) => formatMoney(minor, currency, lang);
   const Icon = ICONS[card.kind];
   const help = <span className="lg2-help" data-log-download-hide><Explain
-    title={card.title[lang]} meaning={card.help[lang]}
+    title={card.title[lang]} meaning={card.kind==="rank" ? card.help[lang].replace(/\s*x̄ (es el promedio|is the average)[^.]*\./,"") : card.help[lang]}
     formula={lang === "en" ? "Counted once from your book on the day this logbook was received." : "Contado una sola vez desde tu libro el día en que se recibió esta Bitácora."}
     implication={lang === "en" ? "If you correct the book later, this card does not rewrite itself." : "Si corriges el libro después, esta tarjeta no se reescribe."}
     label={lang === "en" ? "What this card means" : "Qué significa esta tarjeta"}
