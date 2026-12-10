@@ -20290,6 +20290,72 @@ function noDebtWith(c: Ctx, cand: string, side: "owe" | "owed"): BankResult {
 }
 
 function deudasAnswer(c: Ctx, folded: string): BankResult | null {
+  /* OLA 841 (acta 728-B re-medida contra la 840, eje 1): LAS
+   * DEUDAS FINAS. El instrumento disparó de nuevo y el eje
+   * seguía mudo en cuatro preguntas que el libro sí sabe: a
+   * quiénes presté, a quiénes debo, la deuda más pequeña, la
+   * tasa del préstamo y el interés. La lista sale de peopleOf
+   * y planDebts, las fuentes de Cobros; el interés se dice
+   * como el libro lo sabe: el devengado por la regla simple y
+   * lo pagado entero, porque el pago no se separa en interés
+   * y capital y partirlo sería inventar. */
+  {
+    const roster841 = (side: "owed" | "owe") => {
+      const gente = peopleOf(c.state, side, c.today).filter((p) => p.left > 0);
+      const src841 = side === "owed" ? "cobros.mideben" : "cobros.debo";
+      if (!gente.length) return { kind: "answer" as const, family: "deudas" as const,
+        verdict: side === "owed"
+          ? L(c.lang, "Ahora mismo no tienes dinero prestado a nadie: ningún préstamo tuyo trae saldo.", "Right now you have no money lent to anyone: none of your loans carries a balance.")
+          : L(c.lang, "En préstamos no le debes a nadie ahora mismo: ninguno trae saldo. Las tarjetas viven en su propia cuenta.", "On loans you owe no one right now: none carries a balance. Cards live in their own count."),
+        pieces: [], note: null, source: [src841], lines: 0 };
+      const total841 = gente.reduce((a, p) => a + p.left, 0);
+      const lista = gente.map((p) => `${p.name} ${c.money(p.left)}`).join(", ");
+      return { kind: "answer" as const, family: "deudas" as const,
+        verdict: side === "owed"
+          ? L(c.lang, `Tienes dinero prestado a ${gente.length} ${gente.length === 1 ? "persona" : "personas"}: ${lista}. En total te deben ${c.money(total841)}.`, `You have money lent to ${gente.length} ${gente.length === 1 ? "person" : "people"}: ${lista}. In total you're owed ${c.money(total841)}.`)
+          : L(c.lang, `En préstamos le debes a ${gente.length} ${gente.length === 1 ? "nombre" : "nombres"}: ${lista}. En total ${c.money(total841)}, sin contar tarjetas.`, `On loans you owe ${gente.length} ${gente.length === 1 ? "name" : "names"}: ${lista}. ${c.money(total841)} in total, cards aside.`),
+        pieces: gente.slice(0, 5).map((p) => ({ label: p.name, minor: p.left })), note: null, source: [src841], lines: gente.length };
+    };
+    if (/(a quienes|a quien todo|a quien le|who (have i|did i))/.test(folded) && /(prest|lent|lend)/.test(folded) && !/(me prest|me ha prest|me han prest|lent me|loaned me|\bmas\b|\bmenos\b|\bmost\b|\bleast\b)/.test(folded)) return roster841("owed");
+    if (/(a quienes (les )?debo|who do i owe money to)/.test(folded.trim()) && !/(mas|menos|most|least)/.test(folded)) return roster841("owe");
+    if (/(deuda (mas )?(pequena|menor|chica)|smallest debt|lowest debt|debt is (the )?smallest)/.test(folded)) {
+      const deudas = planDebts(c.state, c.today).filter((d) => d.left > 0).sort((a, b) => a.left - b.left);
+      if (!deudas.length) return { kind: "answer", family: "deudas", verdict: L(c.lang, "No tienes ninguna deuda con saldo ahora mismo, así que no hay una más pequeña.", "You have no debt with a balance right now, so there's no smallest one."), pieces: [], note: null, source: ["cobros.debo"], lines: 0 };
+      const d = deudas[0];
+      return { kind: "answer", family: "deudas",
+        verdict: L(c.lang, `Tu deuda más pequeña es la de ${d.name}: ${c.money(d.left)}${deudas.length > 1 ? `, de ${deudas.length} deudas con saldo` : ", la única con saldo"}.`, `Your smallest debt is ${d.name}: ${c.money(d.left)}${deudas.length > 1 ? `, out of ${deudas.length} debts with a balance` : ", the only one with a balance"}.`),
+        pieces: deudas.slice(0, 5).map((x) => ({ label: x.name, minor: x.left })), note: null, source: ["cobros.debo"], lines: deudas.length };
+    }
+    if (/(tasa|interes|rate|interest)/.test(folded) && /(prestamo|loan)/.test(folded) && /(tasa tiene|tasa de mi|a que tasa (esta|tengo)|rate (is|does) my|my loan.*rate|cuanto interes (he|llevo)|interes (he|llevo)|how much interest have i)/.test(folded)) {
+      const loans = loansOf(c.state).filter((x) => !x.archived);
+      if (!loans.length) return { kind: "answer", family: "deudas", verdict: L(c.lang, "No tienes ningún préstamo anotado ahora mismo.", "You have no loan recorded right now."), pieces: [], note: null, source: ["cobros.debo"], lines: 0 };
+      const vw841 = (minor: number, cur: (typeof loans)[number]["currency"]) => convertMinor(minor, cur, c.display, c.rateE4);
+      if (/(cuanto interes|interes (he|llevo)|how much interest)/.test(folded)) {
+        const dev = loans.reduce((a, l) => a + vw841(loanState(c.state, l, c.today).interest, l.currency), 0);
+        const pag = loans.reduce((a, l) => a + vw841(loanState(c.state, l, c.today).paid, l.currency), 0);
+        return { kind: "answer", family: "deudas",
+          verdict: dev > 0
+            ? L(c.lang, `Tus préstamos llevan ${c.money(dev)} de interés devengado, y has pagado ${c.money(pag)} en total. El libro no separa cada pago en interés y capital, así que esa es la cuenta honesta: lo devengado y lo pagado entero.`, `Your loans have accrued ${c.money(dev)} in interest, and you've paid ${c.money(pag)} in total. The book doesn't split each payment into interest and principal, so that's the honest count: what's accrued and what's paid whole.`)
+            : L(c.lang, `Tus préstamos no llevan interés: ninguno trae tasa. Has pagado ${c.money(pag)} en total.`, `Your loans carry no interest: none has a rate. You've paid ${c.money(pag)} in total.`),
+          pieces: [{ label: L(c.lang, "Interés devengado", "Interest accrued"), minor: dev }, { label: L(c.lang, "Pagado", "Paid"), minor: pag }], note: null, source: ["cobros.debo"], lines: loans.length };
+      }
+      const pct841 = (bps: number) => `${(bps / 100).toFixed(bps % 100 ? 2 : 0)}%`;
+      const conTasa = loans.filter((l) => l.kind === "interest" && l.aprBps > 0);
+      if (!conTasa.length) return { kind: "answer", family: "deudas", verdict: L(c.lang, "Ningún préstamo tuyo trae tasa anotada: en el libro van sin interés.", "None of your loans has a rate recorded: in the book they carry no interest."), pieces: loans.slice(0, 5).map((l) => ({ label: l.lender, minor: vw841(loanState(c.state, l, c.today).left, l.currency) })), note: null, source: ["cobros.debo"], lines: loans.length };
+      return { kind: "answer", family: "deudas",
+        verdict: L(c.lang, `La tasa de cada préstamo, anual y simple: ${loans.map((l) => l.kind === "interest" && l.aprBps > 0 ? `${l.lender} ${pct841(l.aprBps)}` : `${l.lender} sin interés`).join(", ")}.`, `Each loan's rate, yearly and simple: ${loans.map((l) => l.kind === "interest" && l.aprBps > 0 ? `${l.lender} ${pct841(l.aprBps)}` : `${l.lender} with no interest`).join(", ")}.`),
+        pieces: loans.slice(0, 5).map((l) => ({ label: l.lender, minor: vw841(loanState(c.state, l, c.today).left, l.currency) })), note: null, source: ["cobros.debo"], lines: loans.length };
+    }
+    if (/(cuanto interes he pagado en total|how much interest have i paid)/.test(folded)) {
+      const loans = loansOf(c.state).filter((x) => !x.archived);
+      const vw841b = (minor: number, cur: (typeof loans)[number]["currency"]) => convertMinor(minor, cur, c.display, c.rateE4);
+      const dev = loans.reduce((a, l) => a + vw841b(loanState(c.state, l, c.today).interest, l.currency), 0);
+      const pag = loans.reduce((a, l) => a + vw841b(loanState(c.state, l, c.today).paid, l.currency), 0);
+      return { kind: "answer", family: "deudas",
+        verdict: L(c.lang, `En préstamos llevas ${c.money(dev)} de interés devengado y ${c.money(pag)} pagados en total; el libro no separa cada pago en interés y capital. El interés de las tarjetas no vive en el libro: el banco lo mete en el saldo.`, `On loans you've accrued ${c.money(dev)} in interest and paid ${c.money(pag)} in total; the book doesn't split each payment into interest and principal. Card interest doesn't live in the book: the bank folds it into the balance.`),
+        pieces: [{ label: L(c.lang, "Interés devengado", "Interest accrued"), minor: dev }, { label: L(c.lang, "Pagado", "Paid"), minor: pag }], note: null, source: ["cobros.debo"], lines: loans.length };
+    }
+  }
   /* OLA 733 (clase 4 del examen sellado): la compuesta del
    * PAGO MÍNIMO con su día («¿cuánto es el pago mínimo de la
    * visa y cuándo vence?») no es una deuda plana: esta familia

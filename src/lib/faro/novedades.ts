@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.841",
+    date: "2026-12-10",
+    level: "menor",
+    title: { es: "Las deudas finas", en: "The Fine Debts" },
+    points: {
+      es: ["El Asesor ya contesta a quiénes les prestaste, a quiénes les debes, cuál es tu deuda más pequeña, qué tasa tiene cada préstamo y cuánto interés llevas devengado, sin partir cada pago en interés y capital."],
+      en: ["The Advisor now answers who you've lent to, who you owe, which debt is your smallest, what rate each loan carries, and how much interest has accrued, without splitting each payment into interest and principal."],
+    },
+  },
+  {
     version: "1.3.840",
     date: "2026-12-10",
     level: "menor",
