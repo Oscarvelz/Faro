@@ -492,7 +492,7 @@ describe("ola2 · cerca estructural: todo componente de cara nombra al sistema d
   // escritura es la descarga de la tarjeta visible.
   const EXEMPT = [
     "bank-figure.tsx", "bank-guides.tsx", "bank-import.tsx", "bank-mark.tsx", "bank-pick.tsx",
-    "bank-settings.tsx", "battery-row.tsx", "book-side.tsx", "card-art.tsx", "category-gate.tsx",
+    "bank-settings.tsx", "battery-row.tsx", "book-side.tsx", "card-art.tsx", "card-catalog-pick.tsx", "category-gate.tsx",
     "color-pick.tsx", "draft-row.tsx", "earnings.tsx", "finish.tsx", "focus-host.tsx", "fold-end.tsx", "folios-chips.tsx",
     "icons.tsx", "manual-figure.tsx", "manual-text.tsx", "rewards-real.tsx",
     "sample-mode.tsx", "selection.tsx", "shared-view.tsx", "signature.tsx", "slip-apply.tsx", "stmt-scan.tsx", "sub-presets.tsx",

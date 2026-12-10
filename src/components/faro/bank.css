@@ -632,3 +632,33 @@ html:is([data-theme="ion"], [data-theme="ion-noche"]) .bk-pct .field:focus { box
 [data-theme="tron"] .bk-acct-edit { border-color: rgba(63, 214, 245, .16); }
 .bk-acct.is-off .bk-acct-name { flex-wrap: wrap; row-gap: 0; column-gap: 8px; }
 @container (max-width: 16rem) { .bk-h { letter-spacing: .01em; } .bk-h-tools { gap: 0; } }
+
+/* EL SELECTOR VERIFICADO (1.3.846) */
+.bk-catalog { display: grid; gap: 10px; }
+.bk-catalog-search { display: grid; grid-template-columns: 20px minmax(0, 1fr) 36px; gap: 8px; align-items: center; }
+.bk-catalog-search > svg { width: 18px; height: 18px; color: var(--muted); }
+.bk-catalog-tabs { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 4px; padding: 4px; border-radius: 14px; background: color-mix(in oklab, var(--fg) 6%, transparent); }
+.bk-catalog-tabs button { min-height: 38px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font: inherit; font-size: .86rem; font-weight: 680; white-space: nowrap; }
+.bk-catalog-tabs button.is-on { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); color: var(--fg); }
+.bk-catalog-list { list-style: none; margin: 0; padding: 0; max-height: 46vh; overflow: auto; display: grid; gap: 4px; }
+.bk-catalog-list button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 6px 10px; border: 1px solid color-mix(in oklab, var(--fg) 8%, transparent); border-radius: 14px; background: color-mix(in oklab, var(--surface-2) 40%, var(--surface)); color: var(--fg); font: inherit; text-align: left; }
+.bk-catalog-list button > span { display: grid; gap: 1px; min-width: 0; }
+.bk-catalog-list b { font-weight: 700; font-size: .94rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bk-catalog-list small { color: var(--muted); font-size: .76rem; font-weight: 600; line-height: 1.35; }
+.bk-catalog-none, .bk-catalog-note { color: var(--muted); font-size: .82rem; line-height: 1.45; margin: 0; }
+.bk-prod { display: grid; gap: 8px; padding: 12px; border: 1px solid color-mix(in oklab, var(--accent) 26%, transparent); border-radius: 16px; background: color-mix(in oklab, var(--accent) 6%, var(--surface)); }
+.bk-prod-head { display: flex; align-items: center; gap: 10px; }
+.bk-prod-name { display: grid; gap: 1px; flex: 1 1 auto; min-width: 0; }
+.bk-prod-name b { font-weight: 730; }
+.bk-prod-name small { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: .72rem; font-weight: 650; white-space: nowrap; }
+.bk-prod-name small svg { width: 14px; height: 14px; color: var(--accent); }
+.bk-prod-fee { margin: 0; font-weight: 700; }
+.bk-prod-rates { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.bk-prod-rates li { display: flex; justify-content: space-between; gap: 12px; font-size: .88rem; }
+.bk-prod-rates span { color: var(--muted); }
+.bk-prod-cond { margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.5; }
+.bk-prod-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 700; font-size: .86rem; text-decoration: none; min-height: 32px; }
+.bk-prod-link svg { width: 15px; height: 15px; }
+.bk-prod-ask { display: grid; gap: 8px; font-size: .88rem; line-height: 1.45; }
+.bk-prod-ask p { margin: 0; }
+[data-theme="tron"] :is(.bk-prod, .bk-catalog-list button) { border-radius: 4px; border-color: rgba(63, 214, 245, .35); background: transparent; }

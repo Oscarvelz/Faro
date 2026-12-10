@@ -16,10 +16,13 @@ test("833 · toda puerta que escribe trae su Cambiar", () => {
 });
 
 test("834 · quince bancos con clave cerrada y el Otro al final", () => {
-  assert.equal(BANKS.length, 16);
-  assert.equal(BANKS[15].value, "other");
+  // 1.3.846: los quince de EE. UU. siguen primero y enteros; detrás
+  // van los bancos del catálogo verificado, cada uno con su clave
+  // cerrada, y el Otro sigue al final.
+  assert.equal(BANKS.length, 43);
+  assert.equal(BANKS[BANKS.length - 1].value, "other");
   const keys = BANKS.slice(0, 15).map((b) => b.value);
-  assert.equal(new Set(keys).size, 15);
+  assert.equal(new Set(BANKS.map((b) => b.value)).size, 43);
   for (const k of ["usbank", "pnc", "truist", "td", "goldmansachs", "citizens"]) {
     assert.ok(keys.includes(k), k);
     assert.ok(BANK_COLOR[k], `color ${k}`);

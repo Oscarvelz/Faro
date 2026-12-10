@@ -323,8 +323,9 @@ describe("tres modos, etapa 5 — el metadato del Manual (T-2)", () => {
     assert.equal(count("esencial"), 141);
     // ENMIENDA EXPEDIENTE (1.3.839): «asesor-expediente» en Ritmo — acumulados 141 · 255 · 386.
     assert.equal(count("ritmo"), 255);
-    assert.equal(count("completo"), 386);
-    assert.equal(MANUAL_TOPICS.length, 386);
+    // ENMIENDA SELECTOR (1.3.846): «imp-tarjeta-verificada» en Completo — acumulados 141 · 255 · 387.
+    assert.equal(count("completo"), 387);
+    assert.equal(MANUAL_TOPICS.length, 387);
   });
 
   it("las excepciones de §6.2 llevan su valor exacto", () => {

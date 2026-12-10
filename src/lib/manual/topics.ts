@@ -3590,6 +3590,17 @@ export const MANUAL_CHAPTERS: Chapter[] = [
         go: { screen: "settings", fold: "banks bk-cards", anchor: "aj-cards", where: ["Ajustes → Bancos y recompensas", "Settings → Banks and rewards"] },
       },
       {
+        id: "imp-tarjeta-verificada",
+        depth: "manual",
+        title: ["Tarjeta verificada", "Verified card"],
+        sum: ["Tu tarjeta exacta, releída en su banco.", "Your exact card, re-read at its bank."],
+        what: ["Al añadir o editar una tarjeta puedes elegir la tuya de un catálogo releído en la página oficial de cada banco: su cuota tal como es, sus tasas y su fecha de verificación.", "When you add or edit a card you can choose yours from a catalog re-read on each bank's official page: its fee as it is, its rates and its verification date."],
+        bubble: ["Elige tu tarjeta de un catálogo releído en la página oficial de cada banco, con su cuota tal como es y su fecha de verificación.", "Choose your card from a catalog re-read on each bank's official page, with its fee as it is and its verification date."],
+        how: ["Las tasas editables se llenan solo con lo incondicional. El rotativo con tope, la categoría a elegir, el portal y los horarios se muestran junto a la tarjeta y no se calculan. Elegir nunca pisa tus tasas sin preguntar.", "The editable rates fill only with the unconditional part. The capped rotating rate, the chosen category, the portal and the hours are shown beside the card, not calculated. Choosing never overwrites your rates without asking."],
+        tip: ["Si tu tarjeta no está verificada, añádela con su nombre y tus tasas, como siempre. El enlace de cada tarjeta abre la página oficial de su banco.", "If your card isn't verified, add it with its name and your rates, as always. Each card's link opens its bank's official page."],
+        go: { screen: "settings", fold: "banks bk-cards", anchor: "aj-cards", where: ["Ajustes → Bancos y recompensas", "Settings → Banks and rewards"] },
+      },
+      {
         id: "imp-guardadas",
         depth: "tip",
         title: ["Tarjetas quitadas", "Removed cards"],

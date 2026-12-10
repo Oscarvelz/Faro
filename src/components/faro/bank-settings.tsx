@@ -15,6 +15,8 @@ import { TargetPicker, chipLabel } from "./bank-pick";
 import { ColorPick } from "./color-pick";
 import { RewardRealSettings } from "./rewards-real";
 import { BankMark } from "./bank-mark";
+import { CardCatalogPick, ProductCard } from "./card-catalog-pick";
+import { productOf, type CardProduct } from "@/lib/faro/card-catalog";
 
 const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
 const own = (rc: string) => rc.slice(0, 2) === "b-";
@@ -249,6 +251,17 @@ export function AddCard({ lang, list, bonus, kindName, initialName, onCancel, on
   const [base, setBase] = useState("1");
   const [rows, setRows] = useState<RateRow[]>([]);
   const [picking, setPicking] = useState(false);
+  // 1.3.846: la tarjeta verificada elegida; llena nombre, banco y
+  // SOLO lo incondicional de las tasas, editables como siempre.
+  const [prod, setProd] = useState<CardProduct | null>(null);
+  const [catalog, setCatalog] = useState(false);
+  const takeProd = (x: CardProduct) => {
+    setProd(x); setCatalog(false); setKind("card"); setBank(x.bank);
+    setName(`${x.bankName} · ${x.name}`);
+    setBase(String((x.rates.other ?? 0) / 100).replace(".", ","));
+    setRows(Object.entries(x.rates).filter(([rc, v]) => rc !== "other" && (v ?? 0) > 0)
+      .map(([rc, v]) => ({ rc, pct: String((v ?? 0) / 100).replace(".", ",") })));
+  };
   const card = kind === "card";
   const set = (i: number, p: Partial<RateRow>) => setRows(rows.map((r, j) => (j === i ? { ...r, ...p } : r)));
   // A picked category: a kind the table already has (comida fuera, farmacia…) sets that row; any other category gets its own bonus row.
@@ -270,11 +283,14 @@ export function AddCard({ lang, list, bonus, kindName, initialName, onCancel, on
       if (r.isNew) { if (!r.name?.trim()) continue; const b = newBonus(r.name, r.target); add.push(b); rates[b.id] = v; }
       else rates[r.rc] = v;
     }
-    onSave({ name: name.trim(), kind, bank, rates, bonus: add, ...(color ? { color } : {}) });
+    onSave({ name: name.trim(), kind, bank, rates, bonus: add, ...(color ? { color } : {}), ...(prod && card ? { product: prod.key } : {}) });
   };
   const rowName = (r: RateRow) => r.isNew ? "" : rcLabel(r.rc, lang, bonus).replace(/^./, (c) => c.toUpperCase());
   return (
     <div className="ah-form sc-form bk-form" data-anchor="aj-card-form">
+      {catalog ? <CardCatalogPick lang={lang} onPick={takeProd} onClose={() => setCatalog(false)} />
+        : prod ? <ProductCard lang={lang} p={prod} onClear={() => setProd(null)} />
+        : <button type="button" className="btn secondary" data-test="bk-catalog-open" onClick={() => setCatalog(true)}>{L(lang, "Elegir tarjeta verificada", "Choose a verified card")}</button>}
       <div className="ah-grid">
         <label className="label is-wide">
           <span className="lab-head">{L(lang, "Nombre", "Name")}<FieldTip topic="imp-tarjeta-nombre" /></span>
@@ -337,12 +353,22 @@ function ColorPoint({ lang, value, onPick }: { lang: string; value: string; onPi
   );
 }
 
-/** Pencil state of one account: its name, its mark's colour and, for an account of the user's own, its bank. Rates live in the table. */
-function EditAcct({ lang, a, onCancel, onSave }: { lang: string; a: Acct; onCancel: () => void; onSave: (p: { name?: string; color?: string | null; bank?: string }) => void }) {
+/** Pencil state of one account: its name, its mark's colour and, for an account of the user's own, its bank. Rates live in the table.
+ * 1.3.846: también su tarjeta verificada. Elegir una NUNCA pisa tasas
+ * editadas a mano sin preguntar: la pregunta es cerrada y las dos
+ * salidas guardan la tarjeta. Una clave desconocida no muestra nada
+ * y no rompe nada. */
+function EditAcct({ lang, a, onCancel, onSave }: { lang: string; a: Acct; onCancel: () => void; onSave: (p: { name?: string; color?: string | null; bank?: string; product?: string | null; rates?: Record<string, number> }) => void }) {
   const [name, setName] = useState(a.name);
   const [color, setColor] = useState(acctColor(a));
   const [bank, setBank] = useState(a.bank);
-  const save = () => onSave({ ...(name.trim() && name.trim() !== a.name ? { name: name.trim() } : {}), ...(color !== acctColor(a) ? { color } : {}), ...(a.mine && bank !== a.bank ? { bank } : {}) });
+  const [prod, setProd] = useState<CardProduct | null>(productOf(a.product));
+  const [catalog, setCatalog] = useState(false);
+  const [askRates, setAskRates] = useState<CardProduct | null>(null);
+  const [rates, setRates] = useState<Record<string, number> | null>(null);
+  const takeProd = (x: CardProduct) => { setCatalog(false); setProd(x); if (a.mine) setBank(x.bank); setAskRates(x); };
+  const save = () => onSave({ ...(name.trim() && name.trim() !== a.name ? { name: name.trim() } : {}), ...(color !== acctColor(a) ? { color } : {}), ...(a.mine && bank !== a.bank ? { bank } : {}),
+    ...((prod?.key ?? null) !== (productOf(a.product)?.key ?? null) ? { product: prod ? prod.key : null } : {}), ...(rates ? { rates } : {}) });
   return (
     <div className="bk-edit" data-test="bk-edit-form">
       <label className="label">
@@ -356,6 +382,20 @@ function EditAcct({ lang, a, onCancel, onSave }: { lang: string; a: Acct; onCanc
           <ThemeSelect value={bank} onChange={setBank} options={ISSUERS.map((x) => ({ value: x.value, label: x.label || L(lang, "Otro", "Other") }))} />
         </div>
       ) : null}
+      {a.kind === "card" ? (catalog ? <CardCatalogPick lang={lang} onPick={takeProd} onClose={() => setCatalog(false)} /> : (
+        <>
+          {prod ? <ProductCard lang={lang} p={prod} onClear={() => { setProd(null); setAskRates(null); setRates(null); }} /> : null}
+          {askRates ? (
+            <div className="bk-prod-ask" data-test="bk-product-ask">
+              <p>{L(lang, "Tus tasas de la tabla se quedan como están si quieres. ¿Las cambio por lo incondicional del catálogo?", "Your table rates can stay as they are. Shall I change them to the catalog's unconditional rates?")}</p>
+              <div className="ah-actions">
+                <button type="button" className="btn secondary" data-test="bk-rates-keep" onClick={() => { setRates(null); setAskRates(null); }}>{L(lang, "Quedarme con las mías", "Keep mine")}</button>
+                <button type="button" className="btn" data-test="bk-rates-take" onClick={() => { setRates({ other: 0, ...Object.fromEntries(Object.entries(askRates.rates).filter(([, v]) => typeof v === "number")) } as Record<string, number>); setAskRates(null); }}>{L(lang, "Usar las del catálogo", "Use the catalog's")}</button>
+              </div>
+            </div>
+          ) : <button type="button" className="btn secondary" data-test="bk-catalog-open" onClick={() => setCatalog(true)}>{prod ? L(lang, "Cambiar tarjeta verificada", "Change verified card") : L(lang, "Elegir tarjeta verificada", "Choose a verified card")}</button>}
+        </>
+      )) : null}
       <div className="ah-actions bk-edit-acts">
         <button type="button" className="btn secondary" onClick={onCancel}>{L(lang, "Cancelar", "Cancel")}</button>
         <button type="button" className="btn" data-test="bk-edit-save" onClick={save}>{L(lang, "Guardar", "Save")}</button>

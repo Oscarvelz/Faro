@@ -247,10 +247,11 @@ describe("ola6 · los temas re-asentados viven en el modo de su función", () =>
     // la 667 y la cazó la suite de la 668.)
     const count = (m: Mode) => MANUAL_TOPICS.filter((t) => topicMode(t) === m).length;
     // ENMIENDA EXPEDIENTE (1.3.839): nace «asesor-expediente» en Ritmo, el modo de export.panel. 141 · 114 · 131 sobre 386.
-    assert.equal(MANUAL_TOPICS.length, 386);
+    // ENMIENDA SELECTOR (1.3.846): nace «imp-tarjeta-verificada» en Completo, con settings.bank-sources como su ficha. 141 · 114 · 132 sobre 387.
+    assert.equal(MANUAL_TOPICS.length, 387);
     assert.equal(count("esencial"), 141);
     assert.equal(count("ritmo"), 114);
-    assert.equal(count("completo"), 131);
+    assert.equal(count("completo"), 132);
   });
 });
 

@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.846",
+    date: "2026-12-10",
+    level: "grande",
+    topic: "imp-tarjeta-verificada",
+    title: { es: "Tu tarjeta exacta", en: "Your Exact Card" },
+    points: {
+      es: [
+        "Al añadir o editar una tarjeta ya puedes elegir la tuya de un catálogo de 95 tarjetas de EE. UU., Europa y Latinoamérica, cada una releída en la página oficial de su banco: su cuota tal como es, anual, mensual o en UF, el enlace oficial y su fecha de verificación.",
+        "Las tasas editables se llenan solo con lo incondicional. El 5% rotativo con su tope, la categoría a elegir, el portal y los horarios quedan a la vista junto a la tarjeta, y no se calculan: contar un tope mal es peor que no contarlo. Elegir nunca pisa tasas que editaste a mano sin preguntarte.",
+      ],
+      en: [
+        "When you add or edit a card you can now choose yours from a catalog of 95 cards from the U.S., Europe and Latin America, each re-read on its bank's official page: its fee as it is, annual, monthly or in UF, the official link and its verification date.",
+        "The editable rates fill only with the unconditional part. The capped rotating 5%, the chosen category, the portal and the hours stay in view beside the card, not calculated: counting a cap wrong is worse than not counting it. Choosing never overwrites rates you edited by hand without asking.",
+      ],
+    },
+  },
+  {
     version: "1.3.845",
     date: "2026-12-10",
     level: "menor",

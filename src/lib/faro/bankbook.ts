@@ -104,7 +104,7 @@ export function accounts(state: LedgerState | null | undefined, all = false): Ac
     if (out.some((a) => a.id === item.id) || item.hidden) continue;
     const src = book.sources.find((s) => s.id === item.id);
     if (src?.off && !all) continue;
-    out.push({ id: item.id, bank: src?.bank ?? "other", kind: src?.kind ?? "card", rates: src?.rates ?? { other: 0 }, elig: src?.elig, pocketId: src?.pocketId, apyBps: src?.apyBps, off: src?.off, mine: src?.mine, color: src?.color, name: item.customName || item.nameKey, icon: item.icon, saved: !!src });
+    out.push({ id: item.id, bank: src?.bank ?? "other", kind: src?.kind ?? "card", rates: src?.rates ?? { other: 0 }, elig: src?.elig, pocketId: src?.pocketId, apyBps: src?.apyBps, off: src?.off, mine: src?.mine, color: src?.color, product: src?.product, name: item.customName || item.nameKey, icon: item.icon, saved: !!src });
   }
   return out;
 }
@@ -149,6 +149,17 @@ export const ISSUERS: { value: string; label: string }[] = [
    * no un «otro» anclado solo a su nombre. El Otro sigue al final. */
   { value: "usbank", label: "U.S. Bank" }, { value: "pnc", label: "PNC" }, { value: "truist", label: "Truist" },
   { value: "td", label: "TD Bank" }, { value: "goldmansachs", label: "Goldman Sachs" }, { value: "citizens", label: "Citizens" },
+  /* OLA 846: los bancos del catálogo verificado, cada uno con su
+   * clave cerrada. El Otro sigue al final. */
+  { value: "barclays", label: "Barclaycard" }, { value: "hsbc", label: "HSBC" }, { value: "lloyds", label: "Lloyds" },
+  { value: "natwest", label: "NatWest" }, { value: "santander", label: "Santander" }, { value: "caixabank", label: "CaixaBank" },
+  { value: "bbva", label: "BBVA" }, { value: "bnp", label: "BNP Paribas" }, { value: "deutsche", label: "Deutsche Bank" },
+  { value: "ing", label: "ING" }, { value: "unicredit", label: "UniCredit" }, { value: "bpm", label: "Banco BPM" },
+  { value: "millennium", label: "Millennium BCP" }, { value: "bpi", label: "BPI" }, { value: "lafise", label: "Lafise" },
+  { value: "banpro", label: "Banpro" }, { value: "bdf", label: "Banco de Finanzas" }, { value: "bcr", label: "BCR" },
+  { value: "banrural", label: "Banrural" }, { value: "bac", label: "BAC" }, { value: "banamex", label: "Banamex" },
+  { value: "banorte", label: "Banorte" }, { value: "bogota", label: "Banco de Bogotá" }, { value: "bancodechile", label: "Banco de Chile" },
+  { value: "bci", label: "Bci" }, { value: "bcp", label: "BCP" }, { value: "interbank", label: "Interbank" },
   { value: "other", label: "" },
 ];
 export const KIND_ICON: Record<AcctKind, string> = { card: "CreditCard", checking: "Landmark", savings: "PiggyBank", paypal: "Wallet" };
@@ -177,7 +188,7 @@ export function payAcctLabel(a: { name: string; kind: AcctKind }, lang: string):
 const localDay = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const rid = () => (globalThis.crypto?.randomUUID?.() ?? `${Date.now()}${Math.random()}`).replace(/-/g, "").slice(0, 10);
 
-export type NewAcct = { name: string; kind: AcctKind; bank: string; rates: Record<string, number>; bonus?: BonusRow[]; color?: string };
+export type NewAcct = { name: string; kind: AcctKind; bank: string; rates: Record<string, number>; bonus?: BonusRow[]; color?: string; product?: string };
 /** Adds an account of the user's own: a catalog item (name, icon) + its import settings, and any new bonus rows. Returns the new id too. */
 export function addAccount(state: LedgerState, a: NewAcct): { state: LedgerState; id: string } {
   const base = ensureAccounts(state);
@@ -189,7 +200,7 @@ export function addAccount(state: LedgerState, a: NewAcct): { state: LedgerState
   const rates: Record<string, number> = {};
   for (const [k, v] of Object.entries(a.rates)) if (Number.isFinite(v) && v >= 0) rates[k] = Math.round(v);
   if (typeof rates.other !== "number") rates.other = 0;
-  return { id, state: { ...base, structure: { ...base.structure, catalog: [...base.structure.catalog, item] }, imports: { ...book, bonus, sources: [...book.sources, { id, bank: a.bank || "other", kind: a.kind, rates, mine: true, ...(okHex(a.color) ? { color: a.color!.toLowerCase() } : {}) }] } } };
+  return { id, state: { ...base, structure: { ...base.structure, catalog: [...base.structure.catalog, item] }, imports: { ...book, bonus, sources: [...book.sources, { id, bank: a.bank || "other", kind: a.kind, rates, mine: true, ...(okHex(a.color) ? { color: a.color!.toLowerCase() } : {}), ...(a.product ? { product: a.product } : {}) }] } } };
 }
 /** Archives (never deletes): lines, merchant rules and past rewards keep pointing at it. */
 export function archiveAccount(state: LedgerState, id: string, day = localDay()): LedgerState {
@@ -234,7 +245,7 @@ export function restoreBank(state: LedgerState, key: string): LedgerState {
   return withBook(state, (b) => ({ ...b, sources: b.sources.map((x) => { if (!ids.has(x.id)) return x; const n = { ...x }; delete n.off; return n; }) }));
 }
 /** Renames or recolours an account (any, factory ones too); an own account may also change its bank. Empty name = unchanged. */
-export function editAccount(state: LedgerState, id: string, p: { name?: string; color?: string | null; bank?: string }): LedgerState {
+export function editAccount(state: LedgerState, id: string, p: { name?: string; color?: string | null; bank?: string; product?: string | null; rates?: Record<string, number> }): LedgerState {
   const base = ensureAccounts(state);
   const name = p.name?.trim();
   const catalog = name ? base.structure.catalog.map((c) => (c.kind === "acct" && c.id === id ? { ...c, customName: name.slice(0, 40) } : c)) : base.structure.catalog;
@@ -244,6 +255,8 @@ export function editAccount(state: LedgerState, id: string, p: { name?: string; 
     const n = { ...x };
     if (p.color === null) delete n.color; else if (okHex(p.color ?? undefined)) n.color = p.color!.toLowerCase();
     if (p.bank && x.mine) n.bank = p.bank;
+    if (p.product === null) delete n.product; else if (p.product) n.product = p.product;
+    if (p.rates) n.rates = { ...p.rates };
     return n;
   });
   return { ...base, structure: { ...base.structure, catalog }, imports: { ...book, sources } };

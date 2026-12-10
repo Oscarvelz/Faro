@@ -459,7 +459,12 @@ export type AcctKind = "checking" | "card" | "paypal" | "savings";
  * (rewards table, import picker, Estudio/Asesor advice) but its lines, rules and past rewards stay. `mine` = added by the user.
  * `color` (1.3.151, optional hex) = the mark colour the user picked; missing = the bank's own colour.
  */
-export type BankSource = { id: string; bank: string; kind: AcctKind; rates: Partial<Record<string, number>>; elig?: number; pocketId?: string; apyBps?: number; off?: string; mine?: boolean; color?: string };
+export type BankSource = { id: string; bank: string; kind: AcctKind; rates: Partial<Record<string, number>>; elig?: number; pocketId?: string; apyBps?: number; off?: string; mine?: boolean; color?: string;
+  /** 1.3.846 · EL PRODUCTO VERIFICADO (aprobación de Oscar, 2026-12-10, cuatro
+   * condiciones): la clave cerrada de card-catalog.ts. EL MOTOR NO LO VE — lo que
+   * se le pase al Asesor sigue siendo id, banco, tipo y nombre. Una clave que una
+   * versión no conoce no rompe nada; sin el campo, la cuenta es la de siempre. */
+  product?: string };
 /** A named reward row of the user's own ("Hogar", "Viajes Chase"); `target` links it to one of their categories (a "<kind>|<cat>|<sub>" value, sub may be empty = the whole category). */
 export type BonusRow = { id: string; name: string; target?: string };
 /** Learned filing: merchant key → "<kind>|<categoryId>|<subId>". */
