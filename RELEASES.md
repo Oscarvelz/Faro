@@ -6224,6 +6224,9 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.851 — 2026-12-10
+RENDIMIENTO, curas c y d de la medición 709: el panel se recalcula cuando el libro cambia (revisión), no por tecla; su vigilancia despierta por eventos con respaldo de 15 s. Entra también lo que la línea de diseño dejó en el árbol esta tarde (la carpeta del año de la Bitácora, historial y banco), con sus tipos curados: el TSC había subido a 14 y volvió a 3. Suite 4,624 · 0 fallos. Fuente 3e37043.
+
 ## 1.3.850 — 2026-12-10
 LOS RANGOS Y LAS LISTAS (PENDIENTES-ASESOR re-verificado contra la 849): de su lista casi todo había caído con los ejes; sobrevivían la lista de préstamos y acreedores, las fechas de vencimiento en orden, la ventana con rango dicho (servía el mes entero), la diferencia y las veces entre dos cosas, lo que falta para saldar contra lo guardado, si aparta menos, una partida entre dos meses, los lugares del dinero y la suma de tres. Cesiones de la red: las gracias a solas callan, «a quiénes les debo» tenía casa, «salir de deudas» es de futuro, «oye» se aclara, la remesa con persona manda sobre los dos meses y el 50/30/20 no es un día. Red850: suite 4,624 · 4,622 · 0 · 2; TSC 3; regresión y formas verdes tras las cesiones; quemado en su línea. Fuente 8886942, dist 9a00e44.
 
