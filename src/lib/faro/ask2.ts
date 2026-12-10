@@ -881,6 +881,16 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
    * queda con su mes nombrado cede entera; lo guardado
    * nombrado («have I got in savings») no se toca. */
   if (c.lang === "en" && /\bleft\b/.test(folded) && /(this month|for the month|of the month)/.test(folded) && !/(savings|saved|set aside)/.test(folded)) return { kind: "unknown" };
+  /* OLA 787 (examen sellado, clase 4, S-recencia-08): EL
+   * ÚLTIMO APARTADO PREGUNTADO POR SU FECHA NO ES EL STOCK —
+   * «lo último que aparté pal ahorro, ¿cuándo fue?» recibía
+   * el total guardado, y la pregunta es de la recencia: el
+   * último movimiento al guardado, con su día. La figura
+   * (lo último + el verbo del apartado + el cuándo) cede
+   * entera en esta cabeza, en el respaldo y en la puerta de
+   * la recencia, que la sirve con su fecha ISO como la
+   * remesa de la 697. */
+  if (/(ultim|last)/.test(folded) && /(aparte|apart|guarde|guard|meti|stash|set aside|put aside|put away)/.test(folded) && /(cuando|when)/.test(folded)) return { kind: "unknown" };
   /* OLA 763 (examen sellado, clase 4, S-regla-03): EL «DEBERÍA»
    * CON LA REGLA NOMBRADA NO ES LA VARA PROPIA — la boca del
    * debería de esta casa mide contra la meta del usuario y su
@@ -3350,6 +3360,16 @@ function recenciaAnswer(c: Ctx, folded: string): BankResult | null {
       };
     }
     what = person ? L(c.lang, `la última remesa a ${person.name}`, `the last remittance to ${person.name}`) : L(c.lang, "la última remesa", "the last remittance");
+  } else if (/(ultim|last)/.test(folded) && /(aparte|apart|guarde|guard|meti|stash|set aside|put aside|put away)/.test(folded)) {
+    /* OLA 787 (examen sellado, clase 4, S-recencia-08): EL
+     * ÚLTIMO APARTADO — «lo último que aparté pal ahorro,
+     * ¿cuándo fue?» no tenía rama: el español caía al stock
+     * de ahorros y el inglés a la medida del respaldo. La
+     * piscina es la del rol de ahorros, la misma dirección
+     * que el gasto en su rama: el último movimiento al
+     * guardado, con su fecha. */
+    pool = lines.filter((l) => roleOf(c.state, l.categoryId) === "savings");
+    what = L(c.lang, "el último apartado", "the last set-aside");
   } else if (/(me (cayo|callo|llego|entro)|cayo (el|mi|un) (pago|sueldo|salario)|paycheck|last pay (land|come|came)|did my .* (pay|paycheck) (land|come))/.test(folded)) {
     // OLA 655 (clase cifras del examen sellado, S-recencia-01): el
     // pago que ME CAYÓ es un ingreso — «¿cuándo me cayó el último
@@ -3468,7 +3488,10 @@ function recenciaAnswer(c: Ctx, folded: string): BankResult | null {
    * como la familia de las fechas la asentó en la 688.
    * Solo la línea de remesa la gana; las demás ramas de
    * recencia quedan como estaban. */
-  const isoTag697 = exactDay && roleOf(c.state, last.categoryId) === "remittance" ? ` (${lineDate(last)})` : "";
+  /* OLA 787: la etiqueta ISO acompaña también al apartado —
+   * el guardado se coteja contra su registro como la remesa
+   * de la 697, y su fecha en palabras sola no alcanzaba. */
+  const isoTag697 = exactDay && (roleOf(c.state, last.categoryId) === "remittance" || roleOf(c.state, last.categoryId) === "savings") ? ` (${lineDate(last)})` : "";
   const verdict = store && /tienda|store/.test(folded)
     ? L(c.lang, `Tu última tienda fue ${store}: «${last.concept}», ${c.money(view(c, last))}, ${when}.`, `Your last store was ${store}: "${last.concept}", ${c.money(view(c, last))}, ${when}.`)
     : L(c.lang, `Esto fue ${what}: «${last.concept}», ${c.money(view(c, last))}, ${when}${isoTag697}.`, `This was ${what}: "${last.concept}", ${c.money(view(c, last))}, ${when}${isoTag697}.`);
@@ -4518,6 +4541,43 @@ function rankingFuentesAnswer(c: Ctx, folded: string): BankResult | null {
     return {
       kind: "answer", family: "ranking",
       verdict: L(c.lang, `En ${per}, la salida que más pesó fue ${top.name}: ${c.money(top.sum)}, el ${pct}% de los ${c.money(income)} que entraron.`, `In ${per}, the outflow that weighed most was ${top.name}: ${c.money(top.sum)}, ${pct}% of the ${c.money(income)} that came in.`),
+      pieces: ranked.slice(0, 3).map((r) => ({ label: r.name, minor: r.sum })),
+      note: null, source: ["libros.lineas", "estudio.flujo"], lines: n,
+    };
+  }
+  /* OLA 786 (examen sellado, clase 4, S-ranking-07): LA
+   * CATEGORÍA QUE MÁS SE LLEVA — «¿en qué categoría se me va
+   * más?» / "which category swallows the most of my money"
+   * no traen la palabra del peso ni la de la fuente: traen la
+   * categoría con su superlativo sobre la salida, y morían —
+   * el español en la abstención de la deriva (una serie que
+   * no existe) y el inglés en el silencio. La alberca es la
+   * del peso: la salida por categoría, sin el apartado. El
+   * veredicto nombra la primera y la que le sigue, que es lo
+   * que la pregunta compara. */
+  if (/(categoria|category|categories)/.test(folded) && /(mas|most|mayor|biggest|largest)/.test(folded)
+    && /(se (me )?va|se (me )?fue|se lleva|gasto|gast|salida|spend|spent|swallow|goes|go |outflow|expense)/.test(folded)) {
+    const byCat = new Map<string, number>();
+    let n = 0;
+    for (const l of allLines(c)) {
+      if (!inPeriod(c, l, p)) continue;
+      const v = view(c, l);
+      if (v <= 0) continue;
+      if (l.kind.startsWith("income")) continue;
+      if (roleOf(c.state, l.categoryId) === "savings") continue;
+      const name = catLabel(c, l.categoryId);
+      byCat.set(name, (byCat.get(name) ?? 0) + v);
+      n++;
+    }
+    if (!byCat.size) return null;
+    const ranked = [...byCat.entries()].map(([name, sum]) => ({ name, sum })).sort((a, b) => b.sum - a.sum);
+    const top = ranked[0];
+    const second = ranked[1];
+    return {
+      kind: "answer", family: "ranking",
+      verdict: L(c.lang,
+        `En ${per}, la categoría que más se lleva es ${top.name}: ${c.money(top.sum)}.${second ? ` Le sigue ${second.name} con ${c.money(second.sum)}.` : ""}`,
+        `In ${per}, the category that takes the most is ${top.name}: ${c.money(top.sum)}.${second ? ` Next is ${second.name} with ${c.money(second.sum)}.` : ""}`),
       pieces: ranked.slice(0, 3).map((r) => ({ label: r.name, minor: r.sum })),
       note: null, source: ["libros.lineas", "estudio.flujo"], lines: n,
     };
@@ -10032,7 +10092,15 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
           };
         }
       }
-      const asksLeft = /(cuanto[^?]{0,24}(quedaria|queda|quedaba|tendria)|how much would i (have|be) left|how much would be left|how much would i have\b)/.test(folded);
+      /* OLA 784 (examen sellado, clase 4, S-proyeccion-10):
+       * el resto también se pregunta «¿cómo quedo?» y "where
+       * does that leave me" — la premisa del guardado sin
+       * horizonte es de esta casa (la cesión de la 692 lo
+       * asienta con este mismo ejemplo) y moría porque ni
+       * este «asksLeft» ni el «wantsLeft» de la cola oían
+       * esas dos bocas: el español caía al bolsillo de
+       * ahorros y el inglés callaba. */
+      const asksLeft = /(cuanto[^?]{0,24}(quedaria|queda|quedaba|tendria)|como (quedo|quedaria|quedaba)\b|how much would i (have|be) left|how much would be left|how much would i have\b|what would i have left\b|where (does|would) (that|it) leave me\b)/.test(folded);
       if (asksLeft) {
         const onAccount58 = /cuenta|account/.test(folded);
         const hosts58 = hostAccounts(c.state, c.key, stock58).filter((h) => h.minor > 0);
@@ -10243,7 +10311,17 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
       };
     }
   }
+  /* OLA 784, el estrechamiento: las dos bocas nuevas no
+   * oyen la baja del sueldo — «¿si me bajan el sueldo a
+   * $1,200, cómo quedo?» es el espejo del ingreso (su
+   * familia corre tras esta en el bloque y cierra el mes
+   * en $450.01), y con el «cómo quedo» a secas la cola sin
+   * signo leía los $1,200 del sueldo nuevo como un gasto.
+   * La baja nombrada veta solo las bocas nuevas; las de
+   * siempre no se tocan. */
   const wantsLeft = /(cuanto[^?]{0,24}(quedaria|queda|quedaba|tendria)|how much would i (have|be) left|how much would be left|how much will i have left)/.test(folded)
+    || (/(como (quedo|quedaria|quedaba)\b|what would i have left\b|where (does|would) (that|it) leave me\b)/.test(folded)
+      && !/((bajan|baja|recort\w*|cut|drops?|reduced|lowered)\b[^?]{0,28}(sueldo|salario|salary|pay|income|ingreso)|(sueldo|salario|salary|pay|ingreso)\b[^?]{0,28}(bajan|baja|recort\w*|cut|drops?|reduced|lowered))/.test(folded))
     || (/\bif\b/.test(folded) && /how much (?:[a-z]+ ){0,3}(do i have|is) left|what'?s (left|remaining)/.test(folded))
     // REGLA DE 50 DE HIPOTÉTICO (2026-12-03): el «how much
     // would I have» a secas entra SOLO con un monto traído
@@ -12948,6 +13026,12 @@ function respaldoAnswer(c: Ctx, folded: string): BankResult | null {
    * cobertura: trae su verbo de movimiento y su «cuánto», y
    * su casa es el flujo — esta familia cede. */
   if (/(meti|saque|ingrese|deposite|deposit|put in|put into|took out|take out|withdrew|withdraw)/.test(folded) && /(cuanto|how much)/.test(folded)) return null;
+  /* OLA 787 (examen sellado, clase 4, S-recencia-08): el
+   * último apartado preguntado por su fecha no es la medida
+   * de cobertura — "the last bit I stashed in savings, when
+   * was that" recibía cuánto dura el guardado, y la pregunta
+   * es de la recencia. La figura cede entera. */
+  if (/(ultim|last)/.test(folded) && /(aparte|apart|guarde|guard|meti|stash|set aside|put aside|put away)/.test(folded) && /(cuando|when)/.test(folded)) return null;
   /* RESPALDO (Regla de 50, 2026-12-03): LOS TRES VETOS DE LA
    * MEDIDA — la familia mide el guardado en tiempo, y tres
    * formas llegaban a su veredicto sin ser su medida:
@@ -13660,7 +13744,21 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
    * despeja nada en esta familia: calla aquí y la medida
    * contesta en su asiento. */
   if (!amountsUp.length && !goalThing && /(for how many months|how many months (is|will|does|can|would)|para cuantos meses|cuantos meses (me )?(alcanza|dura|aguanta|rinde))/.test(folded)) return null;
-  if (!tardaria && !gap && !reach && !whenForm && !paceGoal && !/(cuanto (tengo|debo|necesito|hay) que (ahorrar|guardar|apartar)|cuanto (debo|deberia|necesito) (ahorrar|apartar)|cuanto ahorrar|cuanto apartar|how much (do i|should i|would i) (need to )?(save(?! up)|set aside|put away|stash)|how much to save)/.test(folded)) return null;
+  /* OLA 782 (examen sellado, clase 4, S-meta-03): LA PREGUNTA
+   * DEL APARTADO EN CONJUGADO — «Quiero juntar 400 en 3 meses,
+   * ¿cuánto aparto al mes?» moría en esta puerta porque la
+   * prescripción solo oía el infinitivo («cuánto apartar»), y
+   * la proyección la robaba leyendo el 400 de la meta como el
+   * aporte de cada mes. La figura entera manda: la pregunta
+   * del apartado conjugada, con su cifra-meta y su plazo
+   * dichos — sin las dos piezas no hay cuenta que despejar y
+   * la puerta sigue cerrada. La cola ya sabe el resto: si lo
+   * guardado cubre la meta, dice «ya lo tienes» y no manda a
+   * ahorrar de más. */
+  const shareQ782 = /(cuanto aparto|cuanto aparte)\b/.test(folded)
+    && amountsUp.length > 0
+    && /(?:en|in) (\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|two|three|four|five|six|seven|eight|nine|ten|twelve) (meses|months)/.test(folded);
+  if (!tardaria && !gap && !reach && !whenForm && !paceGoal && !shareQ782 && !/(cuanto (tengo|debo|necesito|hay) que (ahorrar|guardar|apartar)|cuanto (debo|deberia|necesito) (ahorrar|apartar)|cuanto ahorrar|cuanto apartar|how much (do i|should i|would i) (need to )?(save(?! up)|set aside|put away|stash)|how much to save)/.test(folded)) return null;
   /* PROYECCIÓN (Regla de 50, 2026-12-03): «save up» (juntar) no
    * es «save» (cuánto ahorrar): la puerta de arriba ya no lo oye
    * como prescripción — «how much do I save up in a year?»
@@ -14739,6 +14837,24 @@ function derivaAnswer(c: Ctx, folded: string): BankResult | null {
    * inglesa ya callaba. La deriva medida (viene subiendo, se
    * quedó arriba) no trae la marca del futuro y sigue entera. */
   if (/(va a seguir|seguira|va a continuar|seguira (subiendo|bajando|creciendo|igual)|will (it|the|they) (keep|continue)|going to (keep|continue)|is it going to)/.test(folded)) return null;
+  /* OLA 783 (examen sellado, clase 4, S-promedio-01): EL DÍA
+   * QUE SALE NO ES UNA SERIE — «¿a cómo me está saliendo el
+   * día?» pregunta el ritmo diario del mes, y la maquinaria
+   * de la serie oía el «saliendo» como una tendencia y
+   * contestaba con su abstención de serie sin nombre. La
+   * figura del costo del día es del promedio, que la mide
+   * entera (el gasto del mes entre los días corridos): esta
+   * familia cede la figura en su cabeza, antes de la serie. */
+  if (/(a como\b[^?]*\bdia\b|\bsaliendo el dia\b|\beach day costing\b|\bcosting\b[^?]*\beach day\b)/.test(folded)) return null;
+  /* OLA 786 (examen sellado, clase 4, S-ranking-07): LA
+   * CATEGORÍA QUE MÁS SE LLEVA NO ES UNA SERIE — «¿en qué
+   * categoría se me va más?» trae la categoría con su
+   * superlativo, y la maquinaria de la serie contestaba con
+   * su abstención de serie sin nombre. La figura es del
+   * ranking por categoría, que la sirve en su asiento: esta
+   * familia cede la figura en su cabeza, antes de la serie. */
+  if (/(categoria|category|categories)/.test(folded) && /(mas|most|mayor|biggest|largest)/.test(folded)
+    && /(se (me )?va|se (me )?fue|se lleva|gasto|gast|salida|spend|spent|swallow|goes|go |outflow|expense)/.test(folded)) return null;
   const ds = derivaSerieAnswer(c, folded);
   if (ds) return ds;
   /* OLA 773 (examen sellado, clase 4, S-deriva-06): EL COBRO
@@ -18699,7 +18815,13 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
       source: ["asesor.lectura"], lines: 0,
     };
   }
-  if (/(al dia|por dia|a day|per day|diario|daily|ritmo|pace)/.test(folded) && /(gast|spend)/.test(folded)) {
+  /* OLA 783: la figura del costo del día («¿a cómo me está
+   * saliendo el día?», "what's each day costing me?") entra
+   * a esta misma puerta: no trae la palabra del gasto ni la
+   * del ritmo, trae el día que sale — y su medida es la de
+   * abajo, el gasto del mes entre los días corridos. */
+  if ((/(al dia|por dia|a day|per day|diario|daily|ritmo|pace)/.test(folded) && /(gast|spend)/.test(folded))
+    || /(a como\b[^?]*\bdia\b|\bsaliendo el dia\b|\beach day costing\b|\bcosting\b[^?]*\beach day\b)/.test(folded)) {
     /* REGLA DE 50 DE SÍNTESIS (2026-12-03): el ritmo de esta
      * familia es la tasa MEDIDA de hoy — dos formas con su
      * palabra no la piden: la que pregunta el TOTAL futuro
@@ -19946,6 +20068,37 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
    * para ella («la cuota del banco ya esta?» entraba por el
    * nombre del prestamista con «cuota» y recibía el saldo). */
   const yaPague739 = /(ya esta|ya quedo|ya pague|ya se pago|taken care of|already paid)/.test(folded);
+  /* OLA 785 (examen sellado, clase 4, S-puente-06): LO DE LA
+   * COSA, CON SU PUERTA PEDIDA — «lo del préstamo del banco,
+   * mándame a donde está» no trae palabra de cifra: trae la
+   * cosa nombrada y el pedido de puerta, y la casa contesta
+   * cifra primero y puerta después (la doctrina del puente,
+   * adjudicación de S-puente-01/07). El español recibía la
+   * puerta sola desde faro-mismo, sin la cifra, y el inglés
+   * callaba. Con el préstamo resuelto (nombrado por su
+   * prestamista o el único del libro), esta familia sirve
+   * su estado con la puerta de Cobros · Debo como acción;
+   * sin préstamo resuelto, la frase sigue su camino. */
+  if (!yaPague739 && (/(prestamo|loan)/.test(folded) || named739)
+    && /(mandame|llevame|abreme|muestrame|donde (esta|queda|vive|lo veo|la veo)|send me|take me|show me|open (it|that)|where (is|does) (it|that))/.test(folded)) {
+    const loans = loans739;
+    const scoreOf785 = (l: (typeof loans)[number]) => foldQ(`${l.lender} ${l.note ?? ""}`).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !/^(prestamo|loan|del|de|el|la|mi|the|my|para|con)$/.test(w) && folded.includes(w)).length;
+    const scored785 = loans.map((l) => ({ l, s: scoreOf785(l) })).sort((a, b) => b.s - a.s);
+    const one785 = loans.length === 1 ? loans[0] : (scored785[0] && scored785[0].s > 0 && scored785[0].s > (scored785[1]?.s ?? 0) ? scored785[0].l : null);
+    if (one785) {
+      const f785 = loanState(c.state, one785, c.today);
+      const vw785 = (minor: number) => convertMinor(minor, one785.currency, c.display, c.rateE4);
+      return {
+        kind: "answer", family: "deudas",
+        verdict: L(c.lang,
+          `El préstamo de ${one785.lender}: fueron ${c.money(vw785(one785.amountMinor))}, te quedan ${c.money(vw785(f785.left))} por pagar${one785.dueDay ? ` y su cuota cae los días ${one785.dueDay} de cada mes` : ""}. Vive en Cobros · Debo, y la puerta va con esta respuesta.`,
+          `The ${one785.lender} loan: it was ${c.money(vw785(one785.amountMinor))}, you have ${c.money(vw785(f785.left))} left to pay${one785.dueDay ? `, and its payment falls on day ${one785.dueDay} of each month` : ""}. It lives in Payments · I Owe, and the door comes with this answer.`),
+        pieces: [{ label: one785.lender, minor: vw785(f785.left) }, { label: L(c.lang, "Pagado", "Paid"), minor: vw785(f785.paid) }],
+        note: null, source: ["cobros.debo"], lines: loanPays(c.state, one785.id).length,
+        actions: reportDoor(c, "cobros.debo", "Verlo en Cobros · Debo", "See it in Payments · I Owe"),
+      };
+    }
+  }
   if (!yaPague739 && (/(prestamo|loan)/.test(folded) || named739) && /(\bcuotas?\b|\bpagos?\b|\bqueda\b|\bresta\b|\bfalta\b|\bsaldo\b|\bdebo\b|he pagado|\bpague\b|\binstallments?\b|\bpayments?\b|still owe|\bleft\b|\bbalance\b|\bowe\b)/.test(folded)) {
     const loans = loans739;
     if (loans.length) {
@@ -20615,7 +20768,14 @@ function confirmacionAnswer(c: Ctx, folded: string, raw: string): BankResult | n
    * umbral mide otra cosa (la cerca de arriba sigue mandando
    * para ellas). */
   const kinVeto626 = /(\b(mi|su)\s+(hermano|hermana|esposo|esposa|hijo|hija|padre|madre|socio)\b|\b(my|his|her|their)\s+(brother|sister|husband|wife|son|daughter|partner|father|mother)\b)/.test(folded);
-  const howMuchOpener = /^\s*¿?\s*(cuanto|cuanta|cuantos|cuantas|how much|how many)\b/.test(folded);
+  /* OLA 781 (examen sellado, clase 4, S-historia-09): el veto
+   * del «cuánto» miraba solo el arranque de la frase, y la
+   * forma sellada trae el período delante («el mes pasado,
+   * ¿cuánto gasté en cosas de más de 100?») — la desigualdad
+   * la confirmaba («Sí: fueron $970») cuando la pregunta es
+   * de historia y su umbral filtra líneas, no afirma un
+   * total. El «cuánto» manda donde viva en la frase. */
+  const howMuchOpener = /\b(cuanto|cuanta|cuantos|cuantas)\b/.test(folded) || /\bhow (much|many)\b/.test(folded);
   const thrM626 = folded.match(/\b(mas de|menos de|more than|less than)\s+\$?\s*(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d{1,2})?|mil|thousand)\s*(mil|thousand)?/);
   let thr626: { gt: boolean; minor: number } | null = null;
   if (thrM626) {
@@ -26914,6 +27074,13 @@ function answerSingle(
    * otras entradas. */
   const reglaDeberia763 = /(deberia estar (ahorrando|guardando|apartando)|how much should i be (saving|setting aside))/.test(folded)
     && /(segun la regla|according to the rule|la regla 50|the 50 ?[/\-·.,]? ?30|fifty thirty)/.test(folded);
+  /* OLA 787 (examen sellado, clase 4, S-recencia-08): el
+   * último apartado preguntado por su fecha no entra a esta
+   * puerta: su casa es la recencia (asiento 6), y esta puerta
+   * lo cerraba en silencio o con el stock. La misma cesión
+   * vive en la cabeza de ahorrosAnswer para las otras
+   * entradas y en la del respaldo. */
+  const recenciaApartado787 = /(ultim|last)/.test(folded) && /(aparte|apart|guarde|guard|meti|stash|set aside|put aside|put away)/.test(folded) && /(cuando|when)/.test(folded);
   // OLA 27 (Familia 7, Q27-C2 de Cara): LA GUARDA DE OBJETO DE
   // AHORROS. En inglés «save» también guarda PREGUNTAS: «How do I save
   // a question?» y «Where do I see my saved questions?» casaban con el
@@ -27093,7 +27260,7 @@ function answerSingle(
    * el bolsillo de las cuentas y su casa es este asiento, no
    * la queda del mes. */
   const enLeftMonth731 = c.lang === "en" && /\bleft\b/.test(folded) && /(this month|for the month|of the month)/.test(folded) && !/(savings|saved|set aside)/.test(folded);
-  if (!enLeftMonth731 && !isFreeTrap && !esGuardarPregunta && !cargoOrigenVeto && !origenVoice67 && !sinGastoMundo && !deudaRank67 && !reglaDeberia763 && !insistenciaVedada641(folded) && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set[ -]aside|cushion|emergency fund|emergencia|emergencias|emergency|emergencies|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|cuanta (plata|lana|dinero|billete|efectivo)|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me|add up|adds up|come to)/.test(folded)) || /(cuant[oa] (suma|suman|tengo|hay|queda) en|how much (do i have|is) in|how much have i got|how much[^?]{0,30}stashed in|cuant[oa] (me |te )?queda en (el|la) bolsillo (del|de la) (banco|cuenta)|how much (do i have|is)( left)? in the (bank )?pocket)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
+  if (!enLeftMonth731 && !isFreeTrap && !esGuardarPregunta && !cargoOrigenVeto && !origenVoice67 && !sinGastoMundo && !deudaRank67 && !reglaDeberia763 && !recenciaApartado787 && !insistenciaVedada641(folded) && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set[ -]aside|cushion|emergency fund|emergencia|emergencias|emergency|emergencies|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|cuanta (plata|lana|dinero|billete|efectivo)|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me|add up|adds up|come to)/.test(folded)) || /(cuant[oa] (suma|suman|tengo|hay|queda) en|how much (do i have|is) in|how much have i got|how much[^?]{0,30}stashed in|cuant[oa] (me |te )?queda en (el|la) bolsillo (del|de la) (banco|cuenta)|how much (do i have|is)( left)? in the (bank )?pocket)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
     // OLA 49 (F6): el rendimiento se juzga antes que el stock —
     // «¿cuánto interés he ganado en mis ahorros?» no es una
     // pregunta por el stock, y recibirlo era contestar otra cosa.
@@ -27752,7 +27919,8 @@ function answerSingle(
   // compra más reciente», «most recently» — la puerta solo oía
   // «ultim» y las formas inglesas con «the last», y la mitad del
   // espacio moría antes de llegar a la familia.
-  if (/(ultim|last time|last thing|last (remittance|remesa|amount|send|sent|payment|pago|purchase|expense|buy|entry|record|installment|income|ingreso|transfer|paycheck)|my last (installment|entry|record|paycheck)|last (get|got) paid|buy last|bought last|(compra|gasto|pago|ingreso|remesa) mas reciente|lo mas reciente|most recent|cuando fue|pagar de nuevo|van a pagar|cuando (me pagan|cobro)|proximo (pago|sueldo|salario|ingreso)|proxima paga|next pay|get paid again|when (will|do) i get paid|when did i last|when did my last|what was the last|the last (amount|payment|paycheck|remittance|income)|ya (cayo|callo|entro|llego|aparecio)|todavia no (cayo|entro|llego|aparece)|(revisa|checa|fijate|confirmame|revisame|verifica) si ya|has it arrived|come in yet|has (my|the|it) .* (landed|arrived)|llego mi (salario|sueldo|pago|cheque)|ha llegado mi)/.test(folded)) {
+  if (/(ultim|last time|last thing|last (remittance|remesa|amount|send|sent|payment|pago|purchase|expense|buy|entry|record|installment|income|ingreso|transfer|paycheck)|my last (installment|entry|record|paycheck)|last (get|got) paid|buy last|bought last|(compra|gasto|pago|ingreso|remesa) mas reciente|lo mas reciente|most recent|cuando fue|pagar de nuevo|van a pagar|cuando (me pagan|cobro)|proximo (pago|sueldo|salario|ingreso)|proxima paga|next pay|get paid again|when (will|do) i get paid|when did i last|when did my last|what was the last|the last (amount|payment|paycheck|remittance|income)|ya (cayo|callo|entro|llego|aparecio)|todavia no (cayo|entro|llego|aparece)|(revisa|checa|fijate|confirmame|revisame|verifica) si ya|has it arrived|come in yet|has (my|the|it) .* (landed|arrived)|llego mi (salario|sueldo|pago|cheque)|ha llegado mi)/.test(folded)
+    || (/(ultim|last)/.test(folded) && /(aparte|apart|guarde|guard|meti|stash|set aside|put aside|put away)/.test(folded) && /(cuando|when)/.test(folded))) {
     const r = recenciaAnswer(c, folded);
     if (r) return r;
   }
@@ -27818,7 +27986,7 @@ function answerSingle(
   // relator y de extremos porque esas marcas no son suyas: la
   // línea suelta sigue en extremos y la suma por filtro ya quedó
   // en historia, que corre antes.
-  if (/fuente|source|pesa|pesan|pesaron|weigh|outflow/.test(folded) || (/(ordena|ordenar|ordenad|rank)/.test(folded) && /(ingreso|fuente|salida|gasto|income)/.test(folded)) || /(de donde|de que) (me |te |se )?(entro|vino|llego) (mas|menos)/.test(folded) || /(se (fue|llevo)|fueron) mas de lo que entr/.test(folded) || (/(ingreso|income)/.test(folded) && /(aporto|aportaron|trajo|trajeron|brought)/.test(folded) && /(mas|menos|mayor|menor|most|least)/.test(folded)) || (/(where did|where does)\b.{0,34}(came from|come from)/.test(folded) && /(mas|menos|most|least)/.test(folded))) {
+  if (/fuente|source|pesa|pesan|pesaron|weigh|outflow/.test(folded) || (/(ordena|ordenar|ordenad|rank)/.test(folded) && /(ingreso|fuente|salida|gasto|income)/.test(folded)) || /(de donde|de que) (me |te |se )?(entro|vino|llego) (mas|menos)/.test(folded) || /(se (fue|llevo)|fueron) mas de lo que entr/.test(folded) || (/(ingreso|income)/.test(folded) && /(aporto|aportaron|trajo|trajeron|brought)/.test(folded) && /(mas|menos|mayor|menor|most|least)/.test(folded)) || (/(where did|where does)\b.{0,34}(came from|come from)/.test(folded) && /(mas|menos|most|least)/.test(folded)) || (/(categoria|category|categories)/.test(folded) && /(mas|most|mayor|biggest|largest)/.test(folded) && /(se (me )?va|se (me )?fue|se lleva|gasto|gast|salida|spend|spent|swallow|goes|go |outflow|expense)/.test(folded))) {
     const r = rankingFuentesAnswer(c, folded);
     if (r) return r;
   }

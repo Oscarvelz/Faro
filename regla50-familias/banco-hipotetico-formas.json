@@ -138,5 +138,22 @@
    ],
    "sustancia": "OLA 779 (S-hipotetico-08): el pago que cae sin pregunta de resto: base $750.01 mas los $300 que entrarian = $1,050.01, como supuesto. El simulador lo leia como un pago extra A la deuda y en ingles callaba; su gemela con la pregunta ya la servia la caminata del ingreso."
   }
+ },
+ {
+  "id": "HIF-10",
+  "familia": "hipotetico",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "si ahorro 200, como quedo este mes",
+  "en": "if I save 200, where does that leave me this month",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "hipotetico",
+   "cifras": [
+    "$750.01",
+    "$550.01"
+   ],
+   "sustancia": "OLA 784: la premisa del guardado sin horizonte ni cadencia es del hipotético (la cesión de la 692 lo asienta): el resto se pregunta también «¿cómo quedo?» y \"where does that leave me\" — sobre este libro, la queda de hoy ($750.01) menos lo apartado ($200) = $550.01, y apartar no es gastar."
+  }
  }
 ]

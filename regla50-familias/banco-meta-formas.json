@@ -76,5 +76,22 @@
    ],
    "sustancia": "OLA 699 (control): sin cifra-meta tras el verbo de llegada, el único monto es el del ritmo y la pregunta por el stock futuro sigue siendo de la proyección: la guarda de la 692 no se movió."
   }
+ },
+ {
+  "id": "MTF-06",
+  "familia": "meta",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "Quiero juntar 400 en 3 meses, ¿cuánto aparto al mes?",
+  "en": "I want to save up 400 in 3 months, how much do I set aside a month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "meta",
+   "cifras": [
+    "00",
+    "80"
+   ],
+   "sustancia": "OLA 782: la pregunta del apartado en conjugado, con su cifra-meta y su plazo, entra a la meta; como lo guardado (80) ya cubre la meta (00), el veredicto es «ya lo tienes» y no manda a ahorrar de más. La proyección leía el 400 como aporte mensual."
+  }
  }
 ]

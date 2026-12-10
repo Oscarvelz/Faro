@@ -96,5 +96,22 @@
   "familia": "ranking",
   "id": "RKF-07",
   "nota": "OLA 666 · CONTROL: la clase tiendas a secas no se movió: sobre este libro no hay compras y el cero se afirma como cero, con su rótulo de tiendas."
+ },
+ {
+  "id": "RKF-08",
+  "familia": "ranking",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "en qué categoría se me va más",
+  "en": "which category swallows the most of my money",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ranking",
+   "cifras": [
+    "$600",
+    "$340"
+   ],
+   "sustancia": "OLA 786: la categoría con su superlativo sobre la salida es del ranking por categoría (la alberca del peso, sin el apartado): la primera y la que le sigue, nombradas las dos."
+  }
  }
 ]

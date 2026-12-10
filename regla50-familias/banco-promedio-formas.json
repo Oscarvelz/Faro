@@ -133,5 +133,23 @@
    ],
    "sustancia": "OLA 741: sin ciudadano, la voz de lo normal mide la media del gasto entero: $736.67 en este libro (en el libro sellado de respaldo la misma forma mide $700, igual en sus tres meses)."
   }
+ },
+ {
+  "id": "PMF-10",
+  "familia": "promedio",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿a cómo me está saliendo el día?",
+  "en": "what's each day costing me so far?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "promedio",
+   "cifras": [
+    "$32.27",
+    "$710",
+    "22"
+   ],
+   "sustancia": "OLA 783: la figura del costo del día entra al promedio por su puerta del ritmo y la deriva cede el «saliendo» en su cabeza: el gasto del mes ($710) entre los 22 días corridos = $32.27 al día."
+  }
  }
 ]

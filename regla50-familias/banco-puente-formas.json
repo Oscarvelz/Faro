@@ -28,5 +28,22 @@
    ],
    "sustancia": "La forma sellada de S-puente-09 (ola 714): la vecina de calculadora sirve el cálculo puro ($51) en el formato vivo; la clavija sellada era de formato («$51.00»)."
   }
+ },
+ {
+  "id": "PUF-03",
+  "familia": "puente",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "lo del préstamo del banco, mándame a donde está",
+  "en": "the bank loan thing, send me to where it is",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "deudas",
+   "cifras": [
+    "$500",
+    "20"
+   ],
+   "sustancia": "OLA 785: la cosa nombrada con su puerta pedida se sirve cifra primero y puerta después, bajo el sello de la familia de la cifra (deudas): el préstamo de Banco, $500, su cuota los días 20, con la acción a Cobros · Debo."
+  }
  }
 ]

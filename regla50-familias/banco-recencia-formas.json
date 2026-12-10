@@ -44,5 +44,22 @@
    ],
    "sustancia": "Control: la última remesa a la persona, con su línea (la forma inglesa con «transfer» entra a la rama desde la 655)."
   }
+ },
+ {
+  "id": "RCF-04",
+  "familia": "recencia",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "lo último que aparté pal ahorro, cuándo fue",
+  "en": "the last bit I stashed in savings, when was that",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "recencia",
+   "cifras": [
+    "$100",
+    "2026-10-10"
+   ],
+   "sustancia": "OLA 787: el último apartado preguntado por su fecha es de la recencia (la piscina del rol de ahorros), con su fecha ISO como la remesa de la 697; el asiento de ahorros cede la figura en su puerta y el respaldo en su cabeza."
+  }
  }
 ]

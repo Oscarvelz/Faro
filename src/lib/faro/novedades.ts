@@ -50,6 +50,97 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.787",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Lo último que apartaste, con su fecha",
+      en: "Your Last Set-Aside, With Its Date",
+    },
+    points: {
+      es: ["«Lo último que aparté pal ahorro, ¿cuándo fue?» ahora se contesta con ese apartado y su día exacto, no con el total guardado."],
+      en: ["“The last bit I stashed in savings, when was that?” is now answered with that set-aside and its exact day, not with the saved total."],
+    },
+  },
+  {
+    version: "1.3.786",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "La categoría que más se lleva, nombrada",
+      en: "The Category That Takes the Most, Named",
+    },
+    points: {
+      es: ["«¿En qué categoría se me va más?» ahora se contesta con el orden de tus categorías: la que más se lleva y la que le sigue, con sus cifras."],
+      en: ["“Which category swallows the most of my money?” is now answered with your categories in order: the one that takes the most and the runner-up, with their figures."],
+    },
+  },
+  {
+    version: "1.3.785",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "La cifra primero, la puerta después",
+      en: "The Figure First, the Door After",
+    },
+    points: {
+      es: ["«Lo del préstamo del banco, mándame a donde está» ahora se contesta con la cifra de ese préstamo y su puerta a Cobros en la misma respuesta, no con la puerta sola."],
+      en: ["“The bank loan thing, send me to where it is” is now answered with that loan's figure and its door to Payments in the same answer, not with the door alone."],
+    },
+  },
+  {
+    version: "1.3.784",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "«¿Cómo quedo si ahorro?» ya se camina",
+      en: "“How Do I End Up If I Save?” Now Walks",
+    },
+    points: {
+      es: ["«Si ahorro 200, ¿cómo quedo este mes?» ahora se contesta como el supuesto que es: tu queda de hoy menos lo que apartarías, con el recordatorio de que apartar no es gastar."],
+      en: ["“If I save 200, where does that leave me this month?” is now answered as the what-if it is: your left today minus what you'd set aside, with the reminder that setting aside isn't spending."],
+    },
+  },
+  {
+    version: "1.3.783",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "¿A cómo te está saliendo el día?",
+      en: "What Is Each Day Costing You?",
+    },
+    points: {
+      es: ["Preguntado así, tal cual, el Asesor ahora contesta con tu ritmo diario: el gasto del mes repartido entre los días que van. Antes lo tomaba por otra pregunta."],
+      en: ["Asked just like that, the Advisor now answers with your daily pace: the month's spending spread over the days so far. Before, it took it for a different question."],
+    },
+  },
+  {
+    version: "1.3.782",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Si ya llegaste a tu meta, se dice",
+      en: "If You've Already Reached Your Goal, It Says So",
+    },
+    points: {
+      es: ["«Quiero juntar 400 en 3 meses, ¿cuánto aparto al mes?» ahora se contesta desde tu meta: si lo guardado ya la cubre, el Asesor lo dice y no te manda a ahorrar de más."],
+      en: ["“I want to save up 400 in 3 months, how much do I set aside a month?” is now answered from your goal: if what you've saved already covers it, the Advisor says so instead of sending you to save more."],
+    },
+  },
+  {
+    version: "1.3.781",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "El umbral pregunta, no afirma",
+      en: "A Threshold Asks, It Doesn't Claim",
+    },
+    points: {
+      es: ["«El mes pasado, ¿cuánto gasté en cosas de más de 100?» ahora se contesta con la suma de esas cosas y cuántas fueron. Antes recibía un sí, como si afirmaras un total."],
+      en: ["“Last month, how much did I spend on stuff over 100?” is now answered with the sum of those things and how many there were. Before, it got a yes, as if you were claiming a total."],
+    },
+  },
+  {
     version: "1.3.780",
     date: "2026-12-10",
     level: "menor",
