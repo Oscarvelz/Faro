@@ -5372,6 +5372,15 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
   return null;
 }
 
+/* OLA 747: el ciudadano del origen pasado es un CARGO solo
+ * si la línea que resuelve es de salida — el origen de un
+ * ingreso («¿de qué cuenta salió el sueldo?», CO-14) es la
+ * declaración de cuenta-origen, no un cargo suelto. */
+function originChargeResolves747(c: Ctx, folded: string): boolean {
+  const f = filterOf(c, folded);
+  if (!f) return false;
+  return allLines(c).some((l) => f(l) && !l.kind.startsWith("income"));
+}
 function filterOf(c: Ctx, folded: string): ((l: Line) => boolean) | null {
   return filterHitOf(c, folded)?.fn ?? null;
 }
@@ -14993,11 +15002,23 @@ function ausenciaAnswer(c: Ctx, folded: string): BankResult | null {
  * del nombre — otherNamer — llega con la sonda del
  * code-switching, que es el paquete que sube esa costura.) */
 function cargoAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
-  if (!/(carg|cobr|charge|charged)/.test(folded)) return null;
   const unrec = /(no (lo |la )?reconozco|no reconozco|no se que es|no se de que es|no recuerdo (este|ese|haber)|don't recogn|do not recogn|don't remember|unrecogn)/.test(folded);
   const twice = /(dos veces|twice|double[- ]?charg|cobraron dos|cobrado dos|charged twice)/.test(folded);
   const sourceAsk = /(con tarjeta|con que (pague|tarjeta|cuenta)|de mi cuenta salio|de que cuenta (salio|fue)|from which account|which (card|account) (was|did)|what card|fue con (tarjeta|efectivo))/.test(folded);
   const originAsk = /(de donde (salio|es|vino)|where did (this|that|the) charge come from|where (is|did) [^?]{0,30}charge (come )?from|where did [^?]{0,30} come from)/.test(folded);
+  /* OLA 747 (examen sellado, clase 4): la puerta pedía la
+   * palabra «cargo» y la pregunta por el origen nombra al
+   * cargo por su concepto («¿de qué cuenta salió el
+   * súper?») — la forma del ORIGEN entra por su figura,
+   * aunque la palabra cargo no venga. Solo el origen: la
+   * figura ancha de la fuente («con tarjeta») dejaba pasar
+   * el conteo del medio («¿cuántas veces pagué con
+   * tarjeta?»), que es una abstención de frecuencia. */
+  const originGate747 = /(de que cuenta (salio|fue)|de donde (salio|vino)|from which account|which (card|account) (was|did)|where did [^?]{0,30} come from)/.test(folded);
+  /* Y el turno tiene que nombrar un cargo que el libro
+   * resuelve: «where did the most money come from?» es la
+   * fuente mayor de ranking, no el origen de un cargo. */
+  if (!/(carg|cobr|charge|charged)/.test(folded) && !(originGate747 && originChargeResolves747(c, folded))) return null;
   /* La forma inglesa «what is this/that charge» es de identidad
    * (su detForm): esta puerta solo toma el pasado («what was the
    * Amazon charge») y el artículo sin demostrativo — la onda
@@ -15031,6 +15052,14 @@ function cargoAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
     hits = all.filter((h) => targets.some((t) => Math.abs(view(c, h.l) - t) <= 1));
   }
   if (!hits.length && citizen) hits = all.filter((h) => citizen!.fn(h.l));
+  /* OLA 747: en la pregunta por el origen, el nombre
+   * callejero del cargo («groceries» por el Súper) lo
+   * resuelve el filtro de la casa cuando el ciudadano por
+   * nombre no lo oye: los aciertos salen de sus líneas. */
+  if (!hits.length && (sourceAsk || originAsk)) {
+    const f747 = filterOf(c, folded);
+    if (f747) hits = all.filter((h) => f747(h.l));
+  }
   const src = ["libros.lineas"];
   /* La llave de serie de esta familia: el concepto con su
    * subcategoría. El seriesId crudo no sirve como llave única:
@@ -25905,7 +25934,18 @@ function answerSingle(
   // misma verdad que el total declara de su cifra.
   {
     const srcShape = /(de que cuenta|con que cuenta|cual cuenta|que cuenta|desde (la|mi) cuenta|de donde (salio|va a salir|van a salir|deberia salir|deberian salir|sale\b|saco|sacar)|which (of (my|the) )?(savings )?accounts?|what account|where should|where (will|would) .{0,24}come from|where did .* come from|where (do|should|can) i take|where .* coming out of|(pagar|pague|pay|cubrir|cover) .{0,44}(desde|out of|from|de) (la |mi |the |my )?(cuenta|savings |bank )?account|(pagar|pague|pay|cubrir|cover) .{0,44}(desde|out of|from|de) (la |mi |the |my )?\S+ (o|or) (la |mi |the |my )?(cuenta|savings |bank )?account|(pagar|pague|cubrir) .{0,30}\bde\b.{0,20}\bcuenta\b)/.test(folded);
-    const cargoVeto = /(cargo|charge)/.test(folded) && /(salio|fue|vino|came from|come from|was charged|was this|was that|es este|is this)/.test(folded);
+    const cargoVeto = (/(cargo|charge)/.test(folded) && /(salio|fue|vino|came from|come from|was charged|was this|was that|es este|is this)/.test(folded))
+      /* OLA 747 (examen sellado, clase 4): el cargo con su
+       * fuente es del cargo (OLA 68) también cuando el cargo
+       * se nombra por su concepto y no con la palabra
+       * «cargo»: el origen pasado con un ciudadano que
+       * resuelve (o un monto traído) cede el turno al cargo,
+       * que nombra la línea y declara su origen no guardado.
+       * Sin ciudadano ni monto, la verdad global de esta
+       * familia se queda («¿de qué cuenta salió el dinero?»). */
+      || (/(de que cuenta|which account|what account)/.test(folded)
+        && /(salio|fue|vino|came|come out|come from)/.test(folded)
+        && !/(el pago|pago de|the payment|payment of)/.test(folded) && (originChargeResolves747(c, folded) || amountsIn(raw, c.display).length > 0));
     /* El ciudadano nombrado guarda su familia: «¿de qué cuenta
      * sale mi seguro de vida?» la responde el seguro desde su
      * pieza, que trae la cuenta escrita (OLA 64) — la pregunta por
@@ -26155,7 +26195,15 @@ function answerSingle(
    * (4b9) nunca la juzgaba. La veta vive en la puerta:
    * con cargo y su cuenta preguntada, el asiento no se
    * abre y la cascada sigue hasta el cargo. */
-  const cargoOrigenVeto = /(cargo|charge)/.test(folded) && /(de que cuenta|which account|what account|salio|fue|vino|was|from)/.test(folded);
+  const cargoOrigenVeto = (/(cargo|charge)/.test(folded) && /(de que cuenta|which account|what account|salio|fue|vino|was|from)/.test(folded))
+    /* OLA 747: la veta sin la palabra «cargo» — el cargo
+     * nombrado por su concepto («which account did the
+     * groceries come out of?») es la misma fuente de un
+     * cargo: con su origen pasado y un ciudadano que
+     * resuelve, este asiento tampoco se abre. */
+    || (/(de que cuenta|which account|what account)/.test(folded)
+      && /(salio|fue|vino|came|come out|come from)/.test(folded)
+      && !/(el pago|pago de|the payment|payment of)/.test(folded) && (originChargeResolves747(c, folded) || amountsIn(raw, c.display).length > 0));
   // OLA 28 (Familia 2, E28-2): el pretérito entra por su forma
   // exacta — «aparté»/«guardé» (plegados: aparte/guarde) morían en
   // la puerta de su propia casa, que solo oía «apartad»/«guardad».
@@ -26487,7 +26535,11 @@ function answerSingle(
      * que el «¿y de cuál?» suelto es continuación y no pregunta. */
     || (/(de cual|from which one)/.test(folded) && /(saca\w*|take out|taking out|withdraw\w*)/.test(folded) && /\d/.test(folded))) && !/(mas|most)/.test(folded)
     && !/(hermano|hermana|esposo|esposa|hijo|hija|padre|madre|primo|prima|tio|tia|amigo|amiga|jefe|vecino|brother|sister|husband|wife|son|daughter|father|mother|cousin|uncle|aunt|friend|boss|neighbor)/.test(folded)
-    && !((/(cargo|charge)/.test(folded) && /(salio|fue|vino|came from|come from|was charged|was this|was that)/.test(folded)))) return cuentaOrigenAnswer(c, raw, parseCtx, pin?.accountId);
+    && !((/(cargo|charge)/.test(folded) && /(salio|fue|vino|came from|come from|was charged|was this|was that)/.test(folded)))
+    /* OLA 747: la misma cesión sin la palabra «cargo»: el
+     * origen pasado de un cargo nombrado por su concepto es
+     * del cargo suelto (4b9), no un consejo de dónde sacar. */
+    && !((/(de que cuenta|which account)/.test(folded) && /(salio|fue|vino|came|come out|come from)/.test(folded) && !/(el pago|pago de|the payment|payment of)/.test(folded) && (originChargeResolves747(c, folded) || amountsIn(raw, c.display).length > 0)))) return cuentaOrigenAnswer(c, raw, parseCtx, pin?.accountId);
   // 4b · CONTEO (ola 2): «¿cuántas X…?» cuenta un ciudadano del mapa;
   // su patrón (cuántas/cuántos + nombre) no pisa a ninguna otra familia.
   {

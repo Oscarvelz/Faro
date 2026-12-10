@@ -50,6 +50,19 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.747",
+    date: "2026-12-09",
+    level: "menor",
+    title: {
+      es: "El Asesor nombra el cargo cuando preguntas de qué cuenta salió",
+      en: "The Advisor names the charge when you ask which account it came out of",
+    },
+    points: {
+      es: ["Si preguntas de qué cuenta salió un gasto nombrándolo por su nombre, como «¿de qué cuenta salió el súper?», el Asesor te nombra ese cargo con su monto y su fecha, y te dice con claridad si su cuenta de origen quedó anotada o no."],
+      en: ["If you ask which account an expense came out of by naming it, like \"which account did the groceries come out of?\", the Advisor names that charge with its amount and date, and tells you plainly whether its source account was recorded or not."],
+    },
+  },
+  {
     version: "1.3.746",
     date: "2026-12-09",
     level: "menor",

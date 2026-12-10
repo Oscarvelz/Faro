@@ -89,5 +89,20 @@
   },
   "familia": "cuenta-origen",
   "id": "COF-06"
+ },
+ {
+  "id": "COF-07",
+  "familia": "cuenta-origen",
+  "clase": "construccion",
+  "es": "¿de qué cuenta salió el súper?",
+  "en": "which account did the groceries come out of?",
+  "esperada": {
+   "tipo": "vecina",
+   "familia": "cargo",
+   "cifras": [
+    "$250"
+   ],
+   "sustancia": "OLA 747 (la forma de S-cuenta-origen-11): el cargo con su fuente es del cargo (OLA 68) también cuando el cargo se nombra por su concepto y no con la palabra «cargo». Los tres asientos que lo oían como otra cosa ceden (el consejo de cuenta-origen, su verdad global y la puerta de ahorros), la puerta del cargo entra por la figura del origen y resuelve el nombre callejero con el filtro, y el cargo nombra su línea y declara su origen no guardado: el Súper de $250 del 10 de octubre no trae la cuenta anotada."
+  }
  }
 ]
