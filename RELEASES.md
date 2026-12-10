@@ -6224,6 +6224,12 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.759 — 2026-12-09
+Dos curas del examen sellado (clase 4), publicadas juntas (la 758 viajó dentro de esta versión):
+- **Ola 758 · promedio→factibilidad (S-presupuesto-10), cura real:** «¿cuánto puedo gastar en ropa?» recibía el ritmo de hoy de promedio, que es otra pregunta. La rama del ritmo cede cuando el concepto se resuelve en el libro, y la puerta de capacidad gana la voz «cuánto puedo gastar en <concepto>» en su grupo sin monto: contesta su brazo asentado (la queda de hoy y el pedido del monto). La forma desnuda y la de «hoy» siguen en el ritmo. Banco presupuesto-formas 7→8 (PUF-08). El quemado subió a 327·519·84 con esta ola: S-presupuesto-10 pasa entera (su entrada no pide cifras).
+- **Ola 759 · S-how-08, cura real (la mitad inglesa):** «so how's it going for me?» callaba entero; el léxico del delegado gana la forma con su ancla «for me» (el saludo a secas no entra) y sirve la lectura de salud del mes con la queda, la misma del español. El sello de salida (sintesis por how) es la cara declarada del mapa SUBLABEL_MOTHER (ola 734). Banco how-formas 3→4 (HWF-04).
+- Corridas completas en el pod (red758 y red759): suite 4,521 · 4,519 · 0 · 2; regresión 2,331 · 0 · 0; formas 525 · 0 · 0; quemado 327 · 519 · 84.
+
 ## 1.3.757 — 2026-12-09
 Dos curas del examen sellado (clase 4), publicadas juntas (la 756 viajó dentro de esta versión):
 - **Ola 756 · ahorros→frontera (S-frontera-01, S-frontera-08), cura real:** el consejo de inversión sin la palabra «invertir» caía fuera de la frontera: «¿le meto mis ahorros a bitcoin o qué?» servía el stock de ahorros y «¿en qué me conviene meter la plata del fondo?» caía a ahorros/cuenta-origen. La rama de inversión de frontera oye ahora el verbo de meter + el dinero, con un activo nombrado o con el marco de decisión (conviene, should, en qué, dónde); el pasado («¿dónde puse…?») queda fuera, es un hecho del libro. Banco frontera-formas 3→5 (FRF-04, FRF-05).
