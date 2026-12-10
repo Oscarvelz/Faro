@@ -48,7 +48,7 @@ html[data-theme="cyberpunk"] .cp-skyline {
   left: 0; right: 0; bottom: 0; height: clamp(210px, 38vh, 430px);
   /* The towers and their steady windows are ONE still layer (a single
      element, two images); only the twinkling windows, the beacons and the
-     tired signs move — fewer layers in the band the rain redraws.
+     tired signs move — fewer layers in the towers' band.
      1.3.713 (fallo de Oscar, 2026-12-08: «la de siempre, la que hoy
      debería tener»): la ciudad no cambiaba de sitio ni de dibujo; lo que
      le faltaba era cielo. La banda crece (38vh) para que las torres
@@ -61,12 +61,15 @@ html[data-theme="cyberpunk"] .cp-skyline {
     url("../../assets/cyberpunk/lights-a.svg") left bottom / auto 100% repeat-x,
     url("../../assets/cyberpunk/city.svg") left bottom / auto 100% repeat-x,
     linear-gradient(180deg, rgb(43 30 15 / 0) 0%, rgb(43 30 15 / .38) 52%, rgb(64 44 19 / .66) 82%, rgb(74 51 21 / .8) 100%);
-  /* 1.3.748 (orden de Oscar, pasada por el chat de diseño y nunca
-     integrada hasta hoy): la ciudad entera vive a .75 en toda ventana.
-     A .50 casi desaparecía; a 1 quedaba encendida entera. La lluvia se
-     queda (su palabra del mismo día). El Archivo conserva su atenuación
-     de lugar sobre este nivel, como desde la 1.3.532. */
-  opacity: .75;
+  /* 1.3.748: la ciudad entera a .75 en toda ventana. 1.3.751 (Oscar,
+     2026-12-09, con fotos de su teléfono donde la luminiscencia
+     cambiaba de una pantalla a otra): un 15 % más de oscuridad sobre
+     ese nivel (.75 × .85 = .64) y HOMOGÉNEA — la atenuación propia
+     del Archivo (.38, desde la 1.3.532) sale de hist-temas.css: la
+     ciudad se reduce de la misma forma en todas partes, sin que
+     cambie. La lluvia también sale entera por su palabra de esta
+     noche, que revierte el «deja la lluvia» de horas antes. */
+  opacity: .64;
 }
 html[data-theme="cyberpunk"] .cp-skyline::before {
   content: ""; position: absolute; left: 0; right: 0; bottom: 30%; height: 90%;
@@ -76,24 +79,9 @@ html[data-theme="cyberpunk"] .cp-skyline > b { inset: 0; background: left bottom
 html[data-theme="cyberpunk"] .cp-lit { background-image: url("../../assets/cyberpunk/lights-b.svg"); opacity: .8; }
 html[data-theme="cyberpunk"] .cp-beacon { background-image: url("../../assets/cyberpunk/beacons.svg"); opacity: .85; }
 html[data-theme="cyberpunk"] .cp-sign { background-image: url("../../assets/cyberpunk/signs.svg"); opacity: .7; }
-/* Rain: near-vertical warm streaks on a 240px tile, falling in the towers'
-   band only — where the city lights would catch it. The sheet is one tile
-   taller than its box and slides exactly one tile: a seamless loop on the
-   compositor. Sized by measurement (4x CPU throttle, 1970x1200, software
-   compositing): two full-screen sheets cost the tablet ~30 fps, a masked
-   half-screen sheet ~24 fps (the mask adds a render surface), one unmasked
-   sheet in this band keeps the base build's 60 fps. */
-html[data-theme="cyberpunk"] .cp-rainbox { left: 0; right: 0; bottom: 0; height: clamp(210px, 40vh, 450px); overflow: hidden; }
-/* The rain's top edge fades into the night with a still veil in the ground's own colour (cheaper than a mask). */
-html[data-theme="cyberpunk"] .cp-rainbox::after {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 72px; z-index: 1;
-  background: linear-gradient(180deg, #0a0907, rgb(10 9 7 / 0));
-}
-html[data-theme="cyberpunk"] .cp-rain {
-  position: absolute; display: block; left: 0; right: 0; top: -240px; bottom: 0;
-  background: url("../../assets/cyberpunk/rain.svg") 0 0 / 240px 240px repeat;
-  opacity: .22; will-change: transform; backface-visibility: hidden;
-}
+/* The rain lived here until 1.3.751 (Oscar, 2026-12-09: «elimina la
+   lluvia») — its box, its sheet and its keyframes are gone whole, and
+   cp-city.ts no longer mounts the layer. */
 /* Spinners: two far lights crossing the sky now and then — the city's own
    meteors. A warm headlight with an orange trail; one each way. */
 html[data-theme="cyberpunk"] .cp-spin {
@@ -129,7 +117,6 @@ html[data-theme="cyberpunk"] .bar-fill::after {
   transform: translateX(-110%);
 }
 
-@keyframes cp-rain-near { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 240px, 0); } }
 @keyframes cp-spin-a {
   0% { opacity: 0; transform: translate3d(-80px, 0, 0); }
   1% { opacity: .85; }
@@ -192,7 +179,6 @@ html[data-theme="cyberpunk"] .bar-fill::after {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html[data-theme="cyberpunk"] .cp-rain { animation: cp-rain-near .72s linear infinite; }
   html[data-theme="cyberpunk"] .cp-spin.is-a { animation: cp-spin-a 27s linear 3s infinite; }
   html[data-theme="cyberpunk"] .cp-spin.is-b { animation: cp-spin-b 38s linear 14s infinite; }
   html[data-theme="cyberpunk"] .cp-lit { animation: cp-lit 31s steps(1) 4s infinite; }
@@ -216,8 +202,8 @@ html[data-theme="cyberpunk"] .bar-fill::after {
 
 /* ---------- Pauses: hidden tab, float drag, battery/data saver ---------- */
 html[data-theme="cyberpunk"]:is([data-hidden], [data-cp-still], [data-cp-calm], [data-cp-ask]) :is(.cp-city i, .cp-city b, .cp-kata) { animation-play-state: paused !important; }
-/* While a screen changes, the rain and the spinners hold their frame (~0.5s). */
-html[data-theme="cyberpunk"][data-cp-hush] :is(.cp-rain, .cp-spin) { animation-play-state: paused !important; }
+/* While a screen changes, the spinners hold their frame (~0.5s). */
+html[data-theme="cyberpunk"][data-cp-hush] .cp-spin { animation-play-state: paused !important; }
 /* The tick chases park under the same four states (a frozen frame still shows every tick).
    The targets are written as plain selectors, never inside :is() — the bundler's minifier
    empties an :is() that carries pseudo-elements (measured on the 1.3.232 first build: the
@@ -229,13 +215,13 @@ html[data-theme="cyberpunk"]:is([data-hidden], [data-cp-calm]) .top-chrome::befo
 html[data-theme="cyberpunk"]:is([data-hidden], [data-cp-calm]) .brand-word::before,
 html[data-theme="cyberpunk"]:is([data-hidden], [data-cp-calm]) .brand-word::after { animation-play-state: paused !important; }
 /* Calm: the moving layers leave entirely (no layers, no work); the skyline stays as still paint. */
-html[data-theme="cyberpunk"][data-cp-calm] .cp-city > i:is(.cp-rainbox, .cp-spin) { display: none; }
+html[data-theme="cyberpunk"][data-cp-calm] .cp-city > i.cp-spin { display: none; }
 html[data-theme="cyberpunk"][data-cp-calm] .cp-skyline > b { animation: none !important; }
 
 /* ---------- Stillness: reduced motion = the city as a photograph ---------- */
 @media (prefers-reduced-motion: reduce) {
   html[data-theme="cyberpunk"] .card { transition: none; }
-  html[data-theme="cyberpunk"] .cp-city > i:is(.cp-rainbox, .cp-spin) { display: none; }
+  html[data-theme="cyberpunk"] .cp-city > i.cp-spin { display: none; }
   html[data-theme="cyberpunk"] .cp-scan { display: none; }
   html[data-theme="cyberpunk"] .cp-city { animation: none !important; }
   html[data-theme="cyberpunk"] :is(.cp-skyline > b, .cp-kata, .brand-word) { animation: none; }

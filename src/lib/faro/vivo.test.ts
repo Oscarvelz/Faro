@@ -34,16 +34,16 @@ test("vivo: no money figure is ever animated or painted (Faro's figure law)", ()
 });
 
 test("vivo: ambient keyframes move only transform/opacity; ambient lives behind the motion guard", () => {
-  for (const name of ["cp-rain-near", "cp-spin-a", "cp-spin-b", "cp-lit", "cp-beacon", "cp-sign", "cp-kata-buzz"]) {
+  for (const name of ["cp-spin-a", "cp-spin-b", "cp-lit", "cp-beacon", "cp-sign", "cp-kata-buzz"]) {
     const m = strip.match(new RegExp(`@keyframes ${name} \\{([\\s\\S]*?)\\}\\s*(?=@keyframes|/\\*|@media|$)`));
     assert.ok(m, `missing keyframes ${name}`);
     const props = [...m[1].matchAll(/([a-z-]+)\s*:/g)].map((x) => x[1]);
     for (const p of props) assert.ok(p === "transform" || p === "opacity", `${name} animates ${p}`);
   }
   const guard = strip.slice(strip.indexOf("@media (prefers-reduced-motion: no-preference)"), strip.indexOf("@media (prefers-reduced-motion: reduce)"));
-  assert.ok(guard.includes("cp-rain-near") && guard.includes("cp-spin-a"), "ambient applications sit behind the no-preference guard");
+  assert.ok(guard.includes("cp-spin-a") && guard.includes("cp-lit"), "ambient applications sit behind the no-preference guard");
   const rm = strip.slice(strip.indexOf("@media (prefers-reduced-motion: reduce)"));
-  assert.match(rm, /\.cp-city > i:is\(\.cp-rainbox, \.cp-spin\) \{ display: none; \}/);
+  assert.match(rm, /\.cp-city > i\.cp-spin \{ display: none; \}/);
   assert.match(rm, /\.cp-scan \{ display: none; \}/);
 });
 
@@ -52,8 +52,8 @@ test("vivo: the city pauses when hidden, during a float drag, while a screen cha
   // mientras la caja de preguntar está montada, y la ciudad entera se queda quieta ante la pregunta.
   assert.match(strip, /:is\(\[data-hidden\], \[data-cp-still\], \[data-cp-calm\], \[data-cp-ask\]\) :is\(\.cp-city i, \.cp-city b, \.cp-kata\) \{ animation-play-state: paused !important; \}/);
   assert.match(ts, /data-anchor="ask-input"/);
-  assert.match(strip, /\[data-cp-hush\] :is\(\.cp-rain, \.cp-spin\) \{ animation-play-state: paused !important; \}/);
-  assert.match(strip, /\[data-cp-calm\] \.cp-city > i:is\(\.cp-rainbox, \.cp-spin\) \{ display: none; \}/);
+  assert.match(strip, /\[data-cp-hush\] \.cp-spin \{ animation-play-state: paused !important; \}/);
+  assert.match(strip, /\[data-cp-calm\] \.cp-city > i\.cp-spin \{ display: none; \}/);
   assert.match(ts, /attributeFilter: \["data-moving"\]/);
   assert.match(ts, /b\.level <= 0\.2/);
   assert.match(ts, /saveData/);
@@ -100,7 +100,7 @@ test("vivo 1.3.202: the sweep reads only aria-current, no longer the entrance an
   assert.match(ts, /new MutationObserver\(\(recs\) => \{ if \(isScreenSwitch\(recs\)\) fire\(\); \}\)/);
   assert.match(ts, /attributeFilter: \["aria-current"\]/);
   const anim = ts.slice(ts.indexOf('addEventListener("animationstart"'), ts.indexOf("const fire"));
-  assert.ok(!/scan\.animate|fire\(/.test(anim), "entrance animations only hush the rain, never sweep");
+  assert.ok(!/scan\.animate|fire\(/.test(anim), "entrance animations only hush the city, never sweep");
 });
 
 // 1.3.203 — Cyberpunk HUD (savings chips, split debt meter, Estudio cards): skin fences only.

@@ -405,10 +405,12 @@
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 55%, transparent), inset 0 -2px 0 color-mix(in oklab, var(--accent) 62%, #f2eee3);
 }
 
-/* El Archivo es el sótano de la ciudad: por LUGAR, no por batería, la ciudad
-   ambiente cae a su estado más calmado sobre lo que descansa — atenuada y con
-   sus capas en pausa, como manda la disciplina de .cp-city en vivo. */
-html[data-theme="cyberpunk"][data-cp-arch] .cp-city { opacity: .38; }
+/* El Archivo es el sótano de la ciudad: por LUGAR, no por batería, sus
+   capas quedan en pausa sobre lo que descansa, como manda la disciplina
+   de .cp-city en vivo. Su atenuación propia (.38, desde la 1.3.532) SALE
+   en la 1.3.751 por orden de Oscar (2026-12-09, con fotos de su
+   teléfono): la ciudad se ve con el mismo nivel en todas partes,
+   homogénea, sin que cambie de una pantalla a otra. */
 html[data-theme="cyberpunk"][data-cp-arch] :is(.cp-city i, .cp-city b, .cp-kata) {
   animation-play-state: paused !important;
 }

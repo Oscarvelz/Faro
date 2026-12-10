@@ -7,9 +7,11 @@
 //  - float-window drag: the shell marks the moving window with [data-moving]; while it is there html[data-cp-still]
 //    pauses the city (so the drag owns the frame budget).
 //  - battery: the web cannot read Android's Battery Saver switch, so the city calms itself the way the phone's saver
-//    would — on battery at 20% or less, or when the browser asks to save data — via html[data-cp-calm] (rain and
+//    would — on battery at 20% or less, or when the browser asks to save data — via html[data-cp-calm] (the
 //    spinners leave, every ambient loop parks). Ajustes' battery card (1.3.150) is untouched.
-//  - screen change: the rain and spinners hold still for ~0.5s (html[data-cp-hush]) so the slide owns the frame.
+//  - screen change: the spinners hold still for ~0.5s (html[data-cp-hush]) so the slide owns the frame.
+//  - 1.3.751 (Oscar, 2026-12-09, with his phone screenshots): the rain is GONE — the layer is not mounted
+//    at all any more; his word of the same evening reversed the keep he had ordered hours earlier.
 //  - screen change: one signal sweep (WAAPI, transform/opacity on its own layer) ONLY when the main screen changes —
 //    Central ↔ Libros ↔ Estudio (a dock button's aria-current moves, by tap or swipe) or Estudio ↔ Asesor (the study
 //    pair's aria-current moves). 1.3.202 (Oscar): never on Tengo/Gastaré/Pagos, Debo tabs, lenses or the books inside
@@ -43,7 +45,7 @@ export function mountCpCity() {
     if (document.querySelector(".cp-city")) return;
     const city = document.createElement("div");
     city.className = "cp-city"; city.setAttribute("aria-hidden", "true");
-    city.innerHTML = '<i class="cp-skyline"><b class="cp-lit"></b><b class="cp-beacon"></b><b class="cp-sign"></b></i><i class="cp-rainbox"><b class="cp-rain"></b></i><i class="cp-spin is-a"></i><i class="cp-spin is-b"></i>';
+    city.innerHTML = '<i class="cp-skyline"><b class="cp-lit"></b><b class="cp-beacon"></b><b class="cp-sign"></b></i><i class="cp-spin is-a"></i><i class="cp-spin is-b"></i>';
     const sweep = document.createElement("div");
     sweep.className = "cp-scan"; sweep.setAttribute("aria-hidden", "true");
     sweep.appendChild(document.createElement("i"));
@@ -92,7 +94,7 @@ export function mountCpCity() {
   } catch { /* no battery API: the city simply stays awake */ }
   calm();
 
-  // The rain holds still while a pane slides in (html[data-cp-hush], ~0.5s), so the slide owns the frame.
+  // The spinners hold still while a pane slides in (html[data-cp-hush], ~0.5s), so the slide owns the frame.
   const reduce = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null;
   let last = 0;
   let hushT: ReturnType<typeof setTimeout> | undefined;

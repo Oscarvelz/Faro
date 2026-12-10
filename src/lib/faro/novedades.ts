@@ -50,6 +50,19 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.751",
+    date: "2026-12-09",
+    level: "grande",
+    title: {
+      es: "La ciudad, sin lluvia y pareja",
+      en: "The city, rainless and even",
+    },
+    points: {
+      es: ["La lluvia sale de la ciudad de Cyberpunk, por tu palabra: el fondo queda en las torres, sus ventanas y las luces que cruzan.", "La ciudad baja un paso más su luz y ahora se ve igual en todas partes: el Archivo ya no la atenúa por su cuenta."],
+      en: ["The rain leaves the Cyberpunk city, by your word: the backdrop is the towers, their windows and the passing lights now.", "The city drops its light one more step and now looks the same everywhere: the Archive no longer dims it on its own."],
+    },
+  },
+  {
     version: "1.3.750",
     date: "2026-12-09",
     level: "grande",
