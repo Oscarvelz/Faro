@@ -18,6 +18,14 @@
  * temprana y cobra la deuda del «si dejo de ganar» que el
  * contrafactual robaba. El pin se mueve a la forma nueva con
  * la misma intención.
+ *
+ * ENMIENDA (Ola 780, el desliz del dedo, 2026-12-10): el pin
+ * del hilo rawR se mueve a su forma nueva: cuando la frase
+ * entera calza con una canónica de la casa salvo un desliz
+ * por palabra, rawR es la canónica misma — el delegado
+ * reconoce la pregunta por su patrón sobre rawR y con el
+ * desliz dentro volvía a callar. Fuera de ese calce entero,
+ * rawR es byte a byte el de siempre.
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -46,7 +54,7 @@ describe("captura454 · el paquete 65–67 vive en canon", () => {
 
   it("el hilo del texto reparado (67): la cascada, el delegado y el Camino leen rawR", () => {
     assert.ok(ask2.includes("let folded = normalizeEs(repairGateTypos(foldQ(raw), protect67, lang))"), "la cascada juzga el texto reparado con los nombres del libro protegidos");
-    assert.ok(ask2.includes("const rawR = corregirEnFrase630(repairRawText(raw));"), "rawR conserva la voz del usuario — y desde la ola 630, su corrección dentro de la frase: «digo» / «no, …» manda sobre la primera mitad");
+    assert.ok(ask2.includes("const rawR = canonHit780 !== null ? canonHit780 : corregirEnFrase630(repairRawText(raw));"), "rawR conserva la voz del usuario — y desde la ola 630, su corrección dentro de la frase: «digo» / «no, …» manda sobre la primera mitad; desde la ola 780, cuando la frase entera calza con una canónica salvo el desliz del dedo, rawR es la canónica (enmienda asentada en la cabecera)");
     assert.ok(ask2.includes("answerQuestion(state, key, lang, names, rawR, parseCtx, today, c.mode)"), "el delegado y la costura del Camino leen el texto reparado");
     assert.ok(ask2.includes("hipoteticoAnswer(c, folded, rawR, pin?.accountId)"), "el hipotético lee las premisas reparadas");
     assert.ok(ask2.includes("quiero saber|quisiera saber"), "la forma de la pregunta se retira una sola vez antes de la cascada");

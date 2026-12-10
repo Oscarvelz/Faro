@@ -10188,6 +10188,61 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
       };
     }
   }
+  /* OLA 779 (examen sellado, clase 4, S-hipotetico-08): EL
+   * PAGO QUE CAE, SIN PREGUNTA DE RESTO — «si me cae un pago
+   * extra de 300?» trae el escenario del ingreso y ninguna
+   * pregunta de resto: la cola de abajo la mataba por la
+   * misma puerta que la lista de la 778, el simulador la
+   * leía como un pago extra A la deuda y en inglés callaba.
+   * El dinero que CAE es del hipotético, como su gemela con
+   * la pregunta («si recibo 300 más, ¿cuánto tendría?») ya
+   * se sirve entera por la caminata. La figura: el
+   * condicional, un verbo de caída o entrada (cae, entra,
+   * recibo, depositan, lands, comes in, get) y UN monto,
+   * sin verbo de gasto que lo gobierne y sin la negación de
+   * la caída (esa es del contrafactual del ingreso). El
+   * veredicto es el de la caminata del ingreso: la queda de
+   * hoy más lo que entraría. */
+  const landing779 = (() => {
+    const m = /(cae|caen|caiga|recib\w*|deposit\w*|entra|entran|ingres\w*|lands|landed|comes in|come in)/.exec(folded);
+    if (m) {
+      /* El nombre no es el verbo: «el recibo del teléfono» trae
+       * el tallo «recib» como papel, no como caída — si un
+       * artículo cierra el texto que va delante, es nombre y
+       * esta figura no nació (la diferencia frase a frase de
+       * los pares cazó ese robo: un bien de factibilidad). */
+      const before = folded.slice(0, m.index).trimEnd();
+      return !/\b(el|la|un|una|del|los|las|the|an?)$/.test(before);
+    }
+    /* El «get» inglés solo es caída con el monto pegado
+     * («get an extra $300»): «get close» y «get fired» son
+     * frase hecha, no ingreso (los pares, dos caídas). */
+    return /\b(get|got)\s+(an?\s+)?(extra\s+)?\$?\d/.test(folded);
+  })();
+  if ((/\b(si|if)\b/.test(folded) || /\bwhat if\b/.test(folded))
+    && landing779
+    && !/(gast|compr|spend|spent|buy|bought)/.test(folded)
+    && !/\b(no|not)\b[^.]{0,16}(cae|entra|recib|deposit|lands|landed|come)/.test(folded)) {
+    const in779 = amountsIn(raw, c.display).filter((a) => a.minor > 0);
+    if (in779.length === 1) {
+      const base779 = leftToday628();
+      const result779 = base779 + in779[0].minor;
+      return {
+        kind: "answer", family: "hipotetico",
+        verdict: L(c.lang,
+          `Si eso pasara, te quedarían ${c.money(result779)}: lo que te queda hoy (${c.money(base779)}) más los ${c.money(in779[0].minor)} que entrarían.`,
+          `If that happened, you'd have ${c.money(result779)}: what you have left today (${c.money(base779)}) plus the ${c.money(in779[0].minor)} coming in.`),
+        pieces: [
+          { label: L(c.lang, "Tu queda de hoy", "Your left today"), minor: base779 },
+          { label: L(c.lang, "Lo que entraría", "Coming in"), minor: in779[0].minor },
+          { label: L(c.lang, "Quedaría", "You'd have left"), minor: result779 },
+        ],
+        note: L(c.lang, "El supuesto, dicho: es un «si» — nada de esto está anotado ni se guarda; tu libro queda como está.", "The assumption, stated: it's a hypothetical — none of this is recorded or saved; your book stays as it is."),
+        source: ["central.queda", "asesor.lectura"], lines: 0,
+        actions: reportDoor(c, "central.queda", "Ver mi Queda en Central", "See my Left in Central"),
+      };
+    }
+  }
   const wantsLeft = /(cuanto[^?]{0,24}(quedaria|queda|quedaba|tendria)|how much would i (have|be) left|how much would be left|how much will i have left)/.test(folded)
     || (/\bif\b/.test(folded) && /how much (?:[a-z]+ ){0,3}(do i have|is) left|what'?s (left|remaining)/.test(folded))
     // REGLA DE 50 DE HIPOTÉTICO (2026-12-03): el «how much
@@ -20930,7 +20985,15 @@ function sintesisAnswer(c: Ctx, folded: string): BankResult | null {
    * saldo, y la ventana dicha en el veredicto. El mes nombrado no
    * entra aquí: su lectura ES la de siempre. El dominio del
    * trabajo y la escuela cede como en la rama del «voy bien». */
-  if (/(como voy|como van mis finanzas|como estan mis finanzas|como va mi (dinero|plata)|como estoy|como ando|how am i|how are (my|the) finances|how do i stand|how('s| is) my money)/.test(folded)
+  /* OLA 780: la misma puerta oye la frase con el desliz del
+   * dedo («como estan mid finanzas», campo de Oscar) por la
+   * comparación de frase entera: la tolerancia vive aquí, en
+   * su punto de uso, nunca en el reparador general. */
+  const deslizFinanzas780 = fraseDesliz780(folded, ["como", "estan", "mis", "finanzas"])
+    || fraseDesliz780(folded, ["como", "van", "mis", "finanzas"])
+    || fraseDesliz780(folded, ["how", "are", "my", "finances"])
+    || fraseDesliz780(folded, ["how", "are", "the", "finances"]);
+  if ((deslizFinanzas780 || /(como voy|como van mis finanzas|como estan mis finanzas|como va mi (dinero|plata)|como estoy|como ando|how am i|how are (my|the) finances|how do i stand|how('s| is) my money)/.test(folded))
     && !/\b(trabajo|escuela|jefe|empleo|oficina|job|work|school|boss|office)\b/.test(folded)) {
     const esSemana678 = /(esta semana|this week)/.test(folded);
     const esAno678 = !esSemana678 && /(este ano|this year)/.test(folded);
@@ -23931,6 +23994,80 @@ export function oneSwapAway(a: string, b: string): boolean {
   for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) d.push(i);
   return d.length === 2 && d[1] === d[0] + 1 && a[d[0]] === b[d[1]] && a[d[1]] === b[d[0]];
 }
+/* OLA 780 (campo, Oscar 2026-12-10): EL DESLIZ DEL DEDO — la
+ * cuarta deformación. Las tres fuerzas viejas oyen el sonido,
+ * el cambio de sitio y la letra caída, pero ninguna oye la
+ * SUSTITUCIÓN por la tecla vecina: «mis» escrito «mid» (la d
+ * vive pegada a la s), «estan» escrito «estam», «finanzas»
+ * escrito «finanzaa», «my» escrito «mt» — y cada una callaba
+ * su frase entera, porque las palabras comunes también tienen
+ * su desliz. Dos letras son vecinas si viven en la misma fila
+ * del teclado a un paso, o en filas pegadas a un paso en
+ * diagonal: el mapa es el de las filas qwerty, con la ñ en su
+ * fila. La sustitución se juzga sobre las letras crudas, no
+ * sobre el pliegue fonético: el dedo no suena, toca. */
+const KEY_ROWS = ["qwertyuiop", "asdfghjklñ", "zxcvbnm"];
+function keyAdjacent(a: string, b: string): boolean {
+  let pa: [number, number] | null = null;
+  let pb: [number, number] | null = null;
+  for (let r = 0; r < KEY_ROWS.length; r++) {
+    const ia = KEY_ROWS[r].indexOf(a);
+    if (ia >= 0) pa = [r, ia];
+    const ib = KEY_ROWS[r].indexOf(b);
+    if (ib >= 0) pb = [r, ib];
+  }
+  if (!pa || !pb) return false;
+  return Math.abs(pa[0] - pb[0]) <= 1 && Math.abs(pa[1] - pb[1]) <= 1 && !(pa[0] === pb[0] && pa[1] === pb[1]);
+}
+export function oneSlipAway(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let d = -1;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) {
+      if (d >= 0) return false;
+      d = i;
+    }
+  }
+  return d >= 0 && keyAdjacent(a[d], b[d]);
+}
+/* OLA 780 · LA DOCTRINA QUE LA COSECHA FIJÓ: el desliz NO
+ * vive en el reparador general. Su primera forma fue una
+ * pasada sobre todo token sin reclamo, contra un vocabulario
+ * común escrito a mano, y la cosecha sobre los bancos enteros
+ * la condenó con números: «de» se volvía «we» 2,032 veces,
+ * «have» se volvía «hace» 1,300, «un» se volvía «in», «se» se
+ * volvía «we», «he» se volvía «me» — el vocabulario de todos
+ * los días de dos idiomas no cabe en una lista escrita a mano,
+ * y cada palabra que falta en ella es una víctima viva. Las
+ * corridas red780 y red781 cayeron en masa por eso (142 y 143
+ * de suite). La forma que queda es la de la ola 702 llevada a
+ * su sitio: la tolerancia al desliz vive EN EL PUNTO DE USO,
+ * dentro de la puerta que reconoce la frase entera — ahí la
+ * frase o calza con la forma canónica o no calza, y ninguna
+ * palabra suelta se toca jamás. fraseDesliz780 compara la
+ * frase plegada, token a token, contra la secuencia canónica:
+ * mismo número de tokens, cada uno igual o a un desliz de su
+ * canónico, y al menos un desliz de verdad. */
+export function fraseDesliz780(folded: string, canon: string[]): boolean {
+  const toks = folded.split(/[^a-záéíóúñ]+/i).filter(Boolean);
+  if (toks.length !== canon.length) return false;
+  let slips = 0;
+  for (let i = 0; i < canon.length; i++) {
+    if (toks[i] === canon[i]) continue;
+    if (oneSlipAway(toks[i], canon[i])) { slips++; continue; }
+    return false;
+  }
+  return slips >= 1;
+}
+/* OLA 780 · LAS CANÓNICAS QUE EL DESLIZ NO CALLA: las
+ * preguntas de estado de las finanzas, en sus dos idiomas —
+ * la familia del reporte de campo de Oscar. */
+const CANON_DESLIZ780: string[][] = [
+  ["como", "estan", "mis", "finanzas"],
+  ["como", "van", "mis", "finanzas"],
+  ["how", "are", "my", "finances"],
+  ["how", "are", "the", "finances"],
+];
 /* OLA 67 · LAS PALABRAS QUE NUNCA SON ERRATA: la reparación es
  * ciega al contexto, y hay palabras reales a una deformación de
  * una palabra de puerta que NO son erratas — «saber» se volvía
@@ -26013,6 +26150,17 @@ function answerSingle(
   /* OLA 630: la corrección dentro de la frase manda sobre el
    * texto que lee la cascada (ver corregirEnFrase630). */
   folded = corregirEnFrase630(folded);
+  /* OLA 780 · LA FRASE CANÓNICA CONTRA EL DESLIZ: si la frase
+   * ENTERA es una forma canónica de la casa con un desliz del
+   * dedo por palabra como mucho, la cascada lee la canónica.
+   * Es la tolerancia en su punto de uso y a escala de frase:
+   * ninguna palabra suelta se toca, y la frase que no calza
+   * con ninguna canónica sigue su camino intacta. La lista es
+   * la de las preguntas de estado que el campo reportó. */
+  let canonHit780: string | null = null;
+  for (const canon780 of CANON_DESLIZ780) {
+    if (fraseDesliz780(folded, canon780)) { canonHit780 = canon780.join(" "); folded = canonHit780; break; }
+  }
   /* OLA 67 · EL TEXTO REPARADO CONSERVA LA VOZ DEL USUARIO: los
    * lectores de premisas leen rawR, y su primera versión era el
    * texto PLEGADO — los rótulos salían sin acentos ni mayúsculas
@@ -26029,7 +26177,13 @@ function answerSingle(
     const r = repairGateTypos(f, protect67, lang);
     return r === f ? tok : r;
   });
-  const rawR = corregirEnFrase630(repairRawText(raw));
+  /* OLA 780: cuando la frase entera calzó con una canónica,
+   * el texto crudo reparado que leen las premisas y el
+   * delegado es la canónica misma: el delegado reconoce la
+   * pregunta por su propio patrón sobre este texto, y con el
+   * desliz dentro volvía a callar aunque la cascada ya la
+   * hubiera oído. */
+  const rawR = canonHit780 !== null ? canonHit780 : corregirEnFrase630(repairRawText(raw));
   const { display, rateE4 } = state.settings;
   const reading = readAdvisor(state, key, lang, names, { today: new Date(`${today}T12:00:00`) });
   const c: Ctx = {

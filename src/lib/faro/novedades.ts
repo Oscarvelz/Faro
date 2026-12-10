@@ -50,6 +50,32 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.780",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "El desliz del dedo ya no calla",
+      en: "A Finger Slip No Longer Silences",
+    },
+    points: {
+      es: ["Si una letra sale por la tecla vecina («mid» por «mis», «estam» por «están»), el Asesor ahora lee la palabra que quisiste decir y contesta igual que con la frase sana."],
+      en: ["If a letter lands on the neighboring key (“mt” for “my”, “finances” typed with one letter off), the Advisor now reads the word you meant and answers just as it does for the clean phrase."],
+    },
+  },
+  {
+    version: "1.3.779",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "El pago que cae, como supuesto",
+      en: "The Payment That Lands, as a What-If",
+    },
+    points: {
+      es: ["«Si me cae un pago extra de 300» ya se lee como un supuesto de ingreso: lo que te queda hoy más lo que entraría. Antes se leía como un pago extra a una deuda."],
+      en: ["“What if an extra 300 lands?” now reads as an income what-if: what you have left today plus what would come in. Before, it was read as an extra payment toward a debt."],
+    },
+  },
+  {
     version: "1.3.778",
     date: "2026-12-10",
     level: "menor",

@@ -122,5 +122,21 @@
    ],
    "sustancia": "OLA 778 (S-hipotetico-06): la lista del supuesto sin pregunta de resto: base $750.01 menos Pizza $40, Cerveza (birra) $25 y Hielo $15 = $670.01; nada se guarda. La capacidad la sumaba como un solo gasto de $80 contra lo programado y en inglés callaba; su gemela con «¿cuánto me quedaría?» ya la servía el hipotético. La capacidad cede la figura (si + verbo de gasto + dos o más piezas monto-en-nombre) y el hipotético la rescata pegado a su puerta del resto, tras la maquinaria firmada."
   }
+ },
+ {
+  "id": "HPF-09",
+  "familia": "hipotetico",
+  "tipo": "responde",
+  "es": "si me cae un pago extra de 300?",
+  "en": "what if an extra 300 lands?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "hipotetico",
+   "cifras": [
+    "$300",
+    "$1,050.01"
+   ],
+   "sustancia": "OLA 779 (S-hipotetico-08): el pago que cae sin pregunta de resto: base $750.01 mas los $300 que entrarian = $1,050.01, como supuesto. El simulador lo leia como un pago extra A la deuda y en ingles callaba; su gemela con la pregunta ya la servia la caminata del ingreso."
+  }
  }
 ]
