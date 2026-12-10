@@ -486,6 +486,10 @@ describe("ola2 · cerca estructural: todo componente de cara nombra al sistema d
   // la tarjeta de Queda explica la cifra de Central dentro de Desk
   // (screens nombra el sistema); el pliegue de la Papelera vive en
   // Ajustes junto a los demás pliegues y solo restaura o purga.
+  // ENMIENDA 1.3.838 (La Bitácora M1): bitacora-v2.tsx entra por la
+  // familia (1) — pinta la foto congelada que bitacora.tsx (que sí
+  // nombra el sistema) le entrega; no decide nada de modo y su única
+  // escritura es la descarga de la tarjeta visible.
   const EXEMPT = [
     "bank-figure.tsx", "bank-guides.tsx", "bank-import.tsx", "bank-mark.tsx", "bank-pick.tsx",
     "bank-settings.tsx", "battery-row.tsx", "book-side.tsx", "card-art.tsx", "category-gate.tsx",
@@ -493,7 +497,7 @@ describe("ola2 · cerca estructural: todo componente de cara nombra al sistema d
     "icons.tsx", "manual-figure.tsx", "manual-text.tsx", "rewards-real.tsx",
     "sample-mode.tsx", "selection.tsx", "shared-view.tsx", "signature.tsx", "slip-apply.tsx", "stmt-scan.tsx", "sub-presets.tsx",
     "passive-folios.tsx", "to-top.tsx", "ui.tsx",
-    "panel.tsx", "papelera-fold.tsx", "queda-card.tsx",
+    "panel.tsx", "papelera-fold.tsx", "queda-card.tsx", "bitacora-v2.tsx",
   ];
   const NAMES_SYSTEM = /has\("|hasFeature|modeOf|modeReaches|featureForGo|topicMode|bookMode|modeRank|modeImpact|unlockedGroups|settings\.mode|lib\/faro\/mode/;
 

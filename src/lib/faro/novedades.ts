@@ -50,6 +50,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.838",
+    date: "2026-12-10",
+    level: "grande",
+    topic: "bitacora",
+    title: {
+      es: "La Bitácora, contada como un libro",
+      en: "The Logbook, Told Like a Book",
+    },
+    points: {
+      es: [
+        "Cada mes cerrado guarda ahora hasta ocho tarjetas y cada año hasta quince: la portada, el precio que subió con cada escalón nombrado, lo apartado, lo que debes y lo que te deben, el colchón como regla, el dinero que no gastaste en pilas de oro y el mes que se salió, con todos sus meses nombrados.",
+        "La tarjeta que no tiene dato no nace: sin préstamos, sin retiro o sin lista de espera no hay relleno. Ninguna tarjeta retrata lo que tu libro no sabe.",
+        "Tus meses de este año se estrenan con la cara nueva, contados con su fecha original. Y descargar una tarjeta baja la tarjeta misma, tal como la ves.",
+      ],
+      en: [
+        "Each closed month now keeps up to eight cards and each year up to fifteen: the cover, the price that rose with every step named, what you set aside, what you owe and what you are owed, the cushion as a ruler, the money you did not spend in piles of gold, and the month that broke away, with every month named.",
+        "A card with no data is not born: with no loans, no retirement or no waiting list there is no filler. No card portrays what your book does not know.",
+        "Your months from this year open with the new face, counted on their original date. And downloading a card brings down the card itself, exactly as you see it.",
+      ],
+    },
+  },
+  {
     version: "1.3.837",
     date: "2026-12-10",
     level: "menor",

@@ -1,0 +1,145 @@
+/* Bitácora M1 · Mar de la casa. Una sola cara homogeneizada,
+ * independiente del tema: la tarjeta lleva su mar, su oro y su firma.
+ * El ? vive fuera de la descarga; todo lo demás que se ve, se baja. */
+@font-face{font-family:"Cormorant Garamond";src:url("../../assets/fonts/cormorant-garamond-italic.woff2") format("woff2");font-style:italic;font-weight:500;font-display:swap}
+.lg2-card{position:relative;width:min(340px,100%);min-height:524px;margin:0 auto;border-radius:26px;padding:26px 24px 30px;display:flex;flex-direction:column;background:linear-gradient(168deg,#2c5474 0%,#17304a 52%,#0a1826 100%);color:#f2ecdc;box-shadow:0 18px 44px rgb(0 0 0/.55),inset 0 1px 0 rgb(255 255 255/.14);overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif}
+.lg2-frame{position:absolute!important;inset:9px;border:1px solid rgb(143 208 242/.38);border-radius:19px;pointer-events:none;z-index:3!important}
+.lg2-card>*{position:relative;z-index:2}
+.lg2-stars{position:absolute!important;inset:0 0 auto;width:100%;height:180px;z-index:1!important;pointer-events:none}
+.lg2-head{display:flex;align-items:center;gap:10px}
+.lg2-seal{width:38px;height:38px;border-radius:11px;background:rgb(255 217 138/.16);border:1px solid rgb(255 217 138/.35);display:flex;align-items:center;justify-content:center;color:#ffd98a;flex:none}
+.lg2-seal svg{width:19px;height:19px}
+.lg2-head h3{font-size:19px;line-height:1.15;font-weight:700;flex:1;min-width:0;margin:0}
+.lg2-help{flex:none}
+.lg2-figure{font-size:44px;line-height:1.05;font-weight:800;color:#ffd98a;letter-spacing:-.01em;margin:26px 0 0;overflow-wrap:anywhere}
+.lg2-figure.is-long{font-size:36px}.lg2-figure.is-huge{font-size:29px}
+.lg2-label{font-size:15.5px;font-weight:600;color:#f2ecdc;margin:4px 0 0;line-height:1.35}
+.lg2-quiet{font-size:14px;color:#b9c6cf;line-height:1.5;margin:8px 0 0}
+.lg2-rows{margin-top:14px}
+.lg2-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-top:1px solid rgb(242 236 220/.14);font-size:15px;color:#d7dee2}
+.lg2-row span{min-width:0;overflow-wrap:anywhere}.lg2-row small{display:block;color:#8fa5b3;font-size:11.5px;margin-top:2px}
+.lg2-row b{color:#fff;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lg2-row b.gold{color:#ffd98a}.lg2-row b.green{color:#7fc97f}.lg2-row b.salmon{color:#ff9d7a}.lg2-row b.celeste{color:#8fd0f2}.lg2-row b.gray{color:#d3dbe0}.lg2-row b.ghost{color:#6d8698}
+.lg2-chart{margin-top:auto;padding-top:22px}
+.lg2-cap{font-size:10.5px;letter-spacing:.18em;color:#8fa5b3;font-weight:700;margin:0 0 8px;text-transform:uppercase}
+.lg2-chart svg{display:block;width:100%;height:auto}
+.lg2-foot{margin-top:12px;padding-top:10px;border-top:1px solid rgb(242 236 220/.12)}
+.lg2-sign{display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.26em;font-weight:700;color:#c9b47c}
+.lg2-sign em{letter-spacing:0;font-weight:400;font-size:11.5px;color:#93a7b4}
+.lg2-delivered{font-size:10.5px;color:#7e939f;margin:3px 0 0}
+.lg2-eyebrow{font-size:15px;letter-spacing:.26em;color:#ffd98a;font-weight:700;margin:14px 0 0;text-transform:uppercase}
+.lg2-story{margin-top:20px;display:flex;gap:14px}
+.lg2-story i{width:2px;border-radius:2px;background:linear-gradient(180deg,#8fd0f2,rgb(143 208 242/.04));flex:none}
+.lg2-story p{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:20px;line-height:1.42;color:#e7eef2;margin:0}
+.lg2-year-cover{padding:0}
+.lg2-year-scene{display:block;width:100%}
+.lg2-year-body{padding:2px 24px 30px;display:flex;flex-direction:column;flex:1}
+.lg2-year-body h3{font-family:Georgia,"Times New Roman",serif;font-size:31px;line-height:1.15;margin:0}
+.lg2-year-no{color:#8fd0f2;font-size:17px;font-weight:700;letter-spacing:.26em;margin:6px 0 0}
+.lg2-colophon{margin:10px 0 0;font-size:12px;color:#7e939f}
+.lg2-bars{margin-top:auto;padding-top:22px;display:grid;gap:11px}
+.lg2-bar-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;font-size:14px;color:#d7dee2}
+.lg2-bar-row b{color:#fff;font-variant-numeric:tabular-nums}.lg2-bar-row small{color:#8fa5b3}
+.lg2-track{grid-column:1/-1;height:10px;border-radius:5px;background:rgb(242 236 220/.12);overflow:hidden}
+.lg2-track i{display:block;height:100%;border-radius:5px;background:#8fd0f2}
+.lg2-track i.gold{background:#ffd98a}.lg2-track i.gray{background:#8fa5b3}.lg2-track i.green{background:#7fc97f}
+.lg2-loans{margin-top:14px;display:grid;gap:12px}
+.lg2-loan{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;font-size:14px}
+.lg2-loan small{grid-column:1/-1;color:#8fa5b3}
+.lg2-pairs{margin-top:14px;background:rgb(255 255 255/.045);border:1px solid rgb(242 236 220/.10);border-radius:16px;padding:12px 16px 8px}
+.lg2-pair{display:grid;grid-template-columns:1fr 78px 78px;align-items:baseline;padding:9px 0;border-bottom:1px solid rgb(242 236 220/.07);font-size:13.5px}
+.lg2-pair:last-child{border-bottom:none}.lg2-pair b{font-variant-numeric:tabular-nums}
+.lg2-pair .old{color:#c3ced6}.lg2-pair .now{color:#e9eff3}
+/* La caja de las pilas, medida del mockup z7e: luz arriba, sombra
+ * abajo, aire de verdad entre el texto y la ventana. */
+.lg2-stacks{margin-top:19px;border:1px solid rgb(216 189 130/.34);border-radius:18px;background:radial-gradient(120% 90% at 50% 0%,#294862 0%,#152a40 46%,#0b1a2a 100%);box-shadow:inset 0 1px 0 rgb(255 255 255/.10),inset 0 -24px 34px rgb(0 0 0/.30),0 16px 26px rgb(0 0 0/.22);padding:17px 13px 15px}
+.lg2-stacks-head{display:flex;align-items:center;gap:10px;padding:0 4px}
+.lg2-stacks-head span{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgb(201 164 92/.65))}
+.lg2-stacks-head span:last-child{background:linear-gradient(90deg,rgb(201 164 92/.65),transparent)}
+.lg2-stacks-head i{width:6px;height:6px;transform:rotate(45deg);background:#c9a45c;flex:none}
+.lg2-stacks-head p{font-size:9px;font-weight:800;letter-spacing:.17em;color:#d8bd82;white-space:nowrap;margin:0}
+.lg2-stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px;align-items:start}
+.lg2-stack-grid.count-1{grid-template-columns:minmax(0,150px);justify-content:center}
+.lg2-stack-grid.count-2{grid-template-columns:repeat(2,1fr)}
+.lg2-stack{text-align:center;min-width:0}
+.lg2-stack>b{display:block;font-size:13px;color:#ffd98a;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgb(255 217 138/.22)}
+.lg2-coins{height:156px;display:flex;align-items:flex-end;justify-content:center}
+.lg2-gold-stack{display:block;width:92px;height:154px;max-width:100%;margin:0 auto}
+.lg2-stack p{display:flex;align-items:flex-start;justify-content:center;min-height:44px;margin:10px 0 0;font-size:12px;font-weight:700;line-height:1.22;color:#f2e7cf;overflow-wrap:anywhere}
+.lg2-stack small{display:block;margin-top:2px;color:#8fa5b3;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase}
+.lg2-stacks-rule{height:1px;margin:13px 2px 0;background:linear-gradient(90deg,transparent,rgb(216 189 130/.45),transparent)}
+.lg2-rest{margin-top:12px;display:flex;align-items:center;gap:12px;padding:0 4px;font-size:9px;font-weight:800;letter-spacing:.13em;color:#d8bd82}
+.lg2-rest-coins{display:flex;gap:2px}.lg2-rest-coins i{width:13px;height:6px;border-radius:50%;background:linear-gradient(135deg,#ffe9b0,#b98a3e);border:1px solid #7d5c24;box-shadow:0 2px 3px rgb(0 0 0/.35)}
+.lg2-rest b{margin-left:auto;color:#ffd98a;font-size:13.5px;font-variant-numeric:tabular-nums}
+.lg2-stacks-close{margin:13px 0 0;text-align:center;font-size:12px;line-height:1.45;color:#8fa5b3}
+.lg2-accounts{margin-top:auto;padding-top:22px}
+.lg2-stackbar{display:flex;height:28px;border-radius:9px;overflow:hidden;background:rgb(242 236 220/.12)}
+.lg2-stackbar i{display:flex;align-items:center;justify-content:center;min-width:0;font-size:10px;font-style:normal;font-weight:800;color:#0a1826}
+.lg2-stackbar .green{background:#7fc97f}.lg2-stackbar .celeste{background:#8fd0f2}.lg2-stackbar .gray{background:#d3dbe0}.lg2-stackbar .gold{background:#ffd98a}
+.lg2-ruler{margin-top:auto;padding-top:22px}
+.lg2-ruler-bar{position:relative;height:30px;border-radius:9px;background:rgb(242 236 220/.13);overflow:hidden}
+.lg2-ruler-bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#e8bd62,#ffd98a)}
+.lg2-ruler-ticks{display:grid;grid-template-columns:repeat(6,1fr);margin-top:7px;color:#8fa5b3;font-size:11px;text-align:right}
+.lg2-ruler-ticks b{color:#ffd98a}
+.lg2-rank{margin-top:auto;padding-top:18px}
+.lg2-rank-row{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid rgb(242 236 220/.12);color:#b9c6cf}
+.lg2-rank-row.is-me{color:#ffd98a;font-weight:800}
+.lg2-avg{border-top:1px dashed #8fd0f2;color:#8fd0f2;font-size:11px;padding:5px 0;text-align:right}
+@media(max-width:380px){.lg2-card{padding:24px 20px 28px}.lg2-year-cover{padding:0}.lg2-year-body{padding:2px 20px 28px}.lg2-figure{font-size:40px}}
+.lg2-head h3.is-long{font-size:15px;white-space:nowrap}
+.lg2-head h3.is-huge{font-size:13.5px;white-space:nowrap}
+/* Una tarjeta alta no se encoge dentro de la serie: la escena corre. */
+[data-anchor="log-series-v2"] .lg-main{overflow-y:auto;justify-content:safe center;scrollbar-width:none}
+[data-anchor="log-series-v2"] .lg-main::-webkit-scrollbar{display:none}
+.lg2-card{flex:none}
+
+/* Acabado premium contra los mockups (Oscar, 2026-12-10): la pieza
+ * bien pensada se trasplanta, no se reinventa. */
+.lg2-help .icon-btn{width:28px;height:28px;min-width:28px;border:1px solid rgb(185 198 207/.5);background:transparent;color:#c7d5de;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:none}
+.lg2-help .icon-btn svg{width:15px;height:15px}
+.lg2-head h3{font-size:18px}
+.lg2-head h3.is-long{font-size:16.5px}
+.lg2-head h3.is-huge{font-size:14.5px}
+.lg2-chart,.lg2-bars,.lg2-accounts,.lg2-ruler,.lg2-rank{margin-top:22px;padding-top:0}
+.lg2-foot{margin-top:auto}
+.lg2-card>.lg2-chart,.lg2-card>.lg2-ruler,.lg2-card>.lg2-rank,.lg2-card>.lg2-accounts,.lg2-card>.lg2-inline-bars,.lg2-card>.lg2-members,.lg2-card>.lg2-stacks-close{margin-bottom:18px}
+.lg2-cap{color:#93a7b4}
+.lg2-stair-foot{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:2px;font-size:11px;color:#a9bcc7}
+.lg2-stair-foot small{display:block;margin-top:3px;color:#7e939f;font-size:11px}
+.lg2-stair-foot b{color:#ff9d7a;font-size:11.5px;white-space:nowrap}
+.lg2-close-line{margin:12px 0 0;font-size:12.5px;line-height:1.45;color:#a9bcc7}
+.lg2-avg{display:flex;align-items:center;gap:10px;border-top:none;padding:12px 0 2px;color:#d8bd82}
+.lg2-avg span{flex:1;border-top:1.5px dashed rgb(216 189 130/.65)}
+.lg2-avg b{font-size:11px;letter-spacing:.08em;white-space:nowrap}
+.lg2-inline-bars{margin-top:24px;display:grid;gap:17px}
+.lg2-inline-bar{display:grid;grid-template-columns:86px minmax(0,1fr) auto;align-items:center;gap:12px;font-size:13.5px;color:#d7dee2}
+.lg2-inline-bar>span:first-child{overflow-wrap:anywhere;line-height:1.25}
+.lg2-inline-bar b{color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lg2-track{height:8px}
+.lg2-track i{background:#8fd0f2}.lg2-track i.celeste{background:#8fd0f2}.lg2-track i.gray{background:#6f8fa8}.lg2-track i.green{background:#7fc97f}.lg2-track i.gold{background:#ffd98a}
+.lg2-members{margin-top:24px}
+.lg2-cap-gap{margin-top:24px}
+.lg2-member{margin-top:12px}
+.lg2-member>div{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;color:#d7dee2}
+.lg2-member b{color:#fff;font-variant-numeric:tabular-nums}
+.lg2-thin{display:block;height:5px;margin-top:8px;border-radius:3px;background:transparent}
+.lg2-thin i{display:block;height:100%;border-radius:3px;background:#8fd0f2}
+.lg2-thin i.gold{background:#ffd98a}.lg2-thin i.celeste{background:#8fd0f2}
+.lg2-loans{margin-top:20px;gap:18px}
+.lg2-loan b.green{color:#7fc97f}
+.lg2-loan small{font-size:12px;color:#93a7b4}
+.lg2-ruler-bar{height:18px;border-radius:6px}
+.lg2-ruler-bar span{position:absolute;top:0;bottom:0;width:1.5px;background:rgb(10 24 38/.55)}
+.lg2-ruler-ticks{font-size:10.5px}
+.lg2-accounts .lg2-rows{margin-top:6px}
+.lg2-growth{border-top:1px solid rgb(242 236 220/.14)}
+.lg2-share-labels{position:relative;height:16px}
+.lg2-share-labels span{position:absolute;transform:translateX(-100%);font-size:10.5px;font-weight:800;padding-right:3px}
+.lg2-share-labels .green{color:#7fc97f}.lg2-share-labels .celeste{color:#8fd0f2}.lg2-share-labels .gray{color:#c3ced6}.lg2-share-labels .gold{color:#ffd98a}
+.lg2-stackbar{height:13px;border-radius:6px;gap:2px;background:transparent}
+.lg2-stackbar i{border-radius:3px}
+.lg2-close-scene{display:block;width:100%;height:auto;border-radius:14px}
+.lg2-colophon{margin:14px 0 18px}
+.lg2-row b{font-size:15px}
+
+.lg2-inline-bar .lg2-track{grid-column:auto}

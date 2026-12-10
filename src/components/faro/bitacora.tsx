@@ -29,6 +29,7 @@ import { Mark } from "./icons";
 import { Explain } from "./ui";
 import { Note } from "./finish";
 import { useFaro } from "./provider";
+import { LogV2Series } from "./bitacora-v2";
 import "./bitacora.css";
 
 type Lg = "es" | "en";
@@ -277,6 +278,22 @@ function CardBody({ card, lang, wide, foot }: { card: LogCard; lang: Lg; wide: b
 export function YearSeries({ edition, onClose }: { edition: LogEdition; onClose: () => void }) {
   const { session, lang, commit } = useFaro();
   const lg: Lg = lang === "en" ? "en" : "es";
+  const seenRef = useRef(false);
+  const close = () => {
+    if (!seenRef.current && !edition.seenAt && session?.ledger) {
+      seenRef.current = true;
+      commit((s) => markEditionSeen(s, edition.year, todayIso()), W(lg, "Bitácora vista", "Logbook seen"));
+    }
+    onClose();
+  };
+  useLayer(!!edition.v2, close);
+  if (edition.v2) return <LogV2Series book={edition.v2} lang={lg} label={String(edition.year)} fileStem={`faro-bitacora-${edition.year}`} onClose={close} />;
+  return <YearSeriesLegacy edition={edition} onClose={onClose} />;
+}
+
+function YearSeriesLegacy({ edition, onClose }: { edition: LogEdition; onClose: () => void }) {
+  const { session, lang, commit } = useFaro();
+  const lg: Lg = lang === "en" ? "en" : "es";
   const cards = edition.cards;
   const posKey = `faro-log-pos-${edition.year}`;
   const [idx, setIdx] = useState<number>(() => {
@@ -456,6 +473,22 @@ function monthBriefCard(m: LogMonth, lang: Lg): LogCard {
 /** El brief de un mes: una sola tarjeta, la foto entera. Al cerrarla,
  * el mes queda visto y el anuncio de Central se retira. */
 export function MonthBrief({ m, onClose, siblings }: { m: LogMonth; onClose: () => void; siblings?: LogMonth[] }) {
+  const { session, lang, commit } = useFaro();
+  const lg: Lg = lang === "en" ? "en" : "es";
+  const seenRef = useRef(false);
+  const close = () => {
+    if (!seenRef.current && !m.seenAt && session?.ledger) {
+      seenRef.current = true;
+      commit((s) => markMonthSeen(s, m.month, todayIso()), W(lg, "Bitácora vista", "Logbook seen"));
+    }
+    onClose();
+  };
+  useLayer(!!m.v2, close);
+  if (m.v2) return <LogV2Series book={m.v2} lang={lg} label={m.month} fileStem={`faro-bitacora-${m.month}`} onClose={close} />;
+  return <MonthBriefLegacy m={m} onClose={onClose} siblings={siblings} />;
+}
+
+function MonthBriefLegacy({ m, onClose, siblings }: { m: LogMonth; onClose: () => void; siblings?: LogMonth[] }) {
   const { session, lang, commit } = useFaro();
   const lg: Lg = lang === "en" ? "en" : "es";
   const seenRef = useRef(false);
@@ -711,7 +744,7 @@ export function BitacoraScreen() {
               <button type="button" className="lg-edition" data-anchor="log-edition" onClick={() => setOpenYear(ed.year)}>
                 <span className="lg-edition-year">{ed.year}</span>
                 <span className="lg-edition-meta">
-                  {W(lg, `Contado el ${countedLabel(ed.countedOn, lg)} · ${ed.cards.length} tarjetas`, `Counted on ${countedLabel(ed.countedOn, lg)} · ${ed.cards.length} cards`)}
+                  {W(lg, `Contado el ${countedLabel(ed.countedOn, lg)} · ${(ed.v2?.cards ?? ed.cards).length} tarjetas`, `Counted on ${countedLabel(ed.countedOn, lg)} · ${(ed.v2?.cards ?? ed.cards).length} cards`)}
                   {ed.partial ? W(lg, " · año parcial", " · partial year") : ""}
                 </span>
                 <ChevronRight className="size-4" aria-hidden />

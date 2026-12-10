@@ -772,6 +772,75 @@ export type LogCard = {
   mark?: number;
 };
 
+/** Bitácora M1 (Oscar, 2026-12-10): la foto completa de las tarjetas
+ * aprobadas. La cara vieja queda intacta para ediciones ya congeladas;
+ * una edición o un mes con `v2` se pinta solo desde esta foto. Ninguna
+ * representación retrata lo que el dato no sabe: cada tarjeta guarda
+ * nombre, cifra, fecha y la serie exacta que su dibujo necesita. */
+export type LogV2Kind =
+  | "month-cover" | "price" | "saved-month" | "owes" | "owed" | "rank"
+  | "month-compare" | "month-summary" | "year-cover" | "loans"
+  | "saved-year" | "top-spend" | "memberships" | "unspent" | "cushion"
+  | "outlier" | "accounts" | "retirement" | "year-compare"
+  | "year-figure" | "farewell";
+
+export type LogV2Row = {
+  label: LogText;
+  minor?: number;
+  text?: LogText;
+  tone?: "plain" | "gold" | "green" | "salmon" | "celeste" | "ghost" | "gray";
+  /** Proporción ya contada para barras; la cara no recalcula historia. */
+  share?: number;
+};
+
+export type LogV2Point = {
+  /** Mes ISO o día ISO, según la tarjeta. */
+  at: string;
+  minor: number;
+  /** Segunda serie congelada (año pasado, pago o saldo). */
+  other?: number;
+  label?: LogText;
+};
+
+export type LogV2Item = {
+  name: LogText;
+  minor: number;
+  at?: string;
+  paid?: number;
+  left?: number;
+  original?: number;
+  closed?: boolean;
+};
+
+export type LogV2Card = {
+  id: string;
+  kind: LogV2Kind;
+  title: LogText;
+  /** Cifra protagonista en la moneda de la foto; ausente en portadas. */
+  figure?: number;
+  /** Figura no monetaria ya escrita (3.4 meses, por ejemplo). */
+  figureText?: LogText;
+  label?: LogText;
+  quiet?: LogText;
+  help: LogText;
+  rows?: LogV2Row[];
+  points?: LogV2Point[];
+  items?: LogV2Item[];
+  /** Hechos pequeños y exactos de la tarjeta (promedio, conteos,
+   * saldos de apertura, meses marcados). Solo números o textos ya
+   * congelados; jamás una consulta viva disfrazada. */
+  facts?: Record<string, number | string>;
+  /** Relato personal compuesto solo de hechos al contar la foto. */
+  story?: LogText;
+};
+
+export type LogV2 = {
+  version: 1;
+  countedOn: string;
+  currency: Currency;
+  cards: LogV2Card[];
+};
+
 /** La edición anual encuadernada: el documento «Tu año en Faro». */
 export type LogEdition = {
   year: number;
@@ -784,6 +853,8 @@ export type LogEdition = {
   /** La moneda de lectura del día en que se contó. */
   currency: Currency;
   cards: LogCard[];
+  /** La edición M1 completa, cuando se contó con la cara nueva. */
+  v2?: LogV2;
   /** "" hasta que la serie se cierra por primera vez (retira el anuncio). */
   seenAt: string;
 };
@@ -803,6 +874,8 @@ export type LogMonth = {
   savedFlow: number;
   topName: LogText | null;
   topMinor: number;
+  /** El mes M1 completo, cuando se contó con la cara nueva. */
+  v2?: LogV2;
   /** El día en que su brief se vio en Central ("" o ausente = sin ver;
    * los libros anteriores a la 1.3.618 no lo traen y la puerta lo lee
    * como sin ver). */

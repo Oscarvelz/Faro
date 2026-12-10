@@ -19,6 +19,7 @@
  * la tarjeta de deudas porque su saldo a 31 de diciembre no se puede
  * reconstruir con exactitud desde las líneas; los préstamos sí.
  */
+import { composeMonthV2, composeYearV2 } from "./bitacora-v2";
 import { makeNamer } from "./defaults";
 import { categorySlices, summarize } from "./engine";
 import { loanPays, loanState, loanTotals, loansOf } from "./loans";
@@ -67,6 +68,32 @@ function cardOk(c: unknown): c is LogCard {
   return true;
 }
 
+const V2_KINDS = new Set(["month-cover","price","saved-month","owes","owed","rank","month-compare","month-summary","year-cover","loans","saved-year","top-spend","memberships","unspent","cushion","outlier","accounts","retirement","year-compare","year-figure","farewell"]);
+
+/** La foto M1 se juzga en la puerta, pieza por pieza que la cara lee.
+ * Malformada, la entrada no se reconoce y Familia 9 la conserva cruda. */
+function v2Ok(v: unknown): boolean {
+  if (!isObj(v) || v.version !== 1 || typeof v.countedOn !== "string") return false;
+  if (v.currency !== "NIO" && v.currency !== "USD") return false;
+  if (!Array.isArray(v.cards) || v.cards.length === 0) return false;
+  const rowsOk = (x: unknown) => x === undefined || (Array.isArray(x) && x.every((r) => isObj(r) && isText(r.label)
+    && (r.minor === undefined || isFin(r.minor)) && (r.share === undefined || isFin(r.share))
+    && (r.text === undefined || isText(r.text))));
+  const pointsOk = (x: unknown) => x === undefined || (Array.isArray(x) && x.every((p) => isObj(p)
+    && typeof p.at === "string" && isFin(p.minor) && (p.other === undefined || isFin(p.other))));
+  const itemsOk = (x: unknown) => x === undefined || (Array.isArray(x) && x.every((p) => isObj(p)
+    && isText(p.name) && isFin(p.minor)));
+  return v.cards.every((c) => isObj(c) && typeof c.id === "string" && typeof c.kind === "string"
+    && V2_KINDS.has(c.kind) && isText(c.title) && isText(c.help)
+    && (c.figure === undefined || isFin(c.figure))
+    && (c.figureText === undefined || isText(c.figureText))
+    && (c.label === undefined || isText(c.label))
+    && (c.quiet === undefined || isText(c.quiet))
+    && (c.story === undefined || isText(c.story))
+    && (c.facts === undefined || (isObj(c.facts) && Object.values(c.facts).every((x) => isFin(x) || typeof x === "string")))
+    && rowsOk(c.rows) && pointsOk(c.points) && itemsOk(c.items));
+}
+
 /** El libro de bitácora tal como se lee: lo que no se reconoce, no entra. */
 export function logbookOf(state: LedgerState): Logbook {
   const raw = state.logbook;
@@ -84,6 +111,7 @@ export function logbookOf(state: LedgerState): Logbook {
         // que la cara lee se juzga en la puerta). Ausente vale sin ver;
         // presente y no texto, el folio no se reconoce.
         if (v.seenAt !== undefined && typeof v.seenAt !== "string") continue;
+        if (v.v2 !== undefined && !v2Ok(v.v2)) continue;
         months[k] = v as unknown as LogMonth;
       }
     }
@@ -92,6 +120,7 @@ export function logbookOf(state: LedgerState): Logbook {
         if (!isObj(v) || !isFin(v.year) || String(v.year) !== k) continue;
         if (typeof v.countedOn !== "string" || typeof v.seenAt !== "string" || typeof v.currency !== "string") continue;
         if (!Array.isArray(v.cards) || !v.cards.every(cardOk)) continue;
+        if (v.v2 !== undefined && !v2Ok(v.v2)) continue;
         editions[k] = v as unknown as LogEdition;
       }
     }
@@ -144,6 +173,7 @@ export function monthSnap(state: LedgerState, monthKey: string, today: string): 
     savedFlow: s.savingsFlow,
     topName: topEs ? tx(topEs.name, topEn?.name ?? topEs.name) : null,
     topMinor: topEs?.minor ?? 0,
+    v2: composeMonthV2(state, monthKey, today),
   };
 }
 
@@ -486,7 +516,7 @@ export function composeYearEdition(state: LedgerState, year: number, today: stri
     }
     if (trimmed.length <= 9) break;
   }
-  return { year, countedOn: today, partial, since, currency: display, cards: trimmed, seenAt: "" };
+  return { year, countedOn: today, partial, since, currency: display, cards: trimmed, v2: composeYearV2(state, year, today, partial), seenAt: "" };
 }
 
 /* ---------- la conservación de lo no reconocido (Familia 9) ---------- */
@@ -585,6 +615,23 @@ export function settleLogbook(state: LedgerState, today: string): { state: Ledge
     const ed = composeYearEdition(state, y, today, boundCount);
     if (!ed) continue;
     editions[String(y)] = ed;
+    changed = true;
+  }
+  // EL ESTRENO (Oscar, 2026-12-10: «estas tarjetas sustituyan a las
+  // de este ano. Para ya estrenarlas»): los meses del ano en curso ya
+  // congelados sin foto M1 ganan la suya, compuesta de sus lineas y
+  // con su fecha original de conteo; la foto vieja queda debajo, sin
+  // borrarse. Los anos pasados no se tocan. Una sola vez: con v2
+  // presente, este paso no vuelve a obrar.
+  for (const mk of Object.keys(months)) {
+    if (!mk.startsWith(`${curYear}-`) || months[mk].v2) continue;
+    if ((state.months[mk]?.lines.length ?? 0) === 0) continue;
+    months[mk] = { ...months[mk], v2: composeMonthV2(state, mk, months[mk].countedOn) };
+    changed = true;
+  }
+  const curEd = editions[curYear];
+  if (curEd && !curEd.v2) {
+    editions[curYear] = { ...curEd, v2: composeYearV2(state, Number(curYear), curEd.countedOn, curEd.partial) };
     changed = true;
   }
   if (!changed) return { state, changed: false };
