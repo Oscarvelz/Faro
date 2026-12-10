@@ -81,5 +81,20 @@
    ],
    "sustancia": "La misma cadena con la forma en pasado (ola 721): el despliegue de la foto figurada sirve entró, salió y queda en los dos idiomas."
   }
+ },
+ {
+  "id": "FGF-06",
+  "familia": "figurada",
+  "tipo": "responde",
+  "es": "¿Estoy limpio o todavía hay?",
+  "en": "Am I cleaned out or is there still some?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "figurada",
+   "cifras": [
+    "$290.01"
+   ],
+   "sustancia": "OLA 776 (S-figurada-13): «limpio» es la figura de estar sin nada y la alternativa («o todavía hay», 'or is there still some') es su marco: la pregunta de estado es de figurada, que la juzga contra lo que viene (te quedan $290.01 y los pagos que vienen suman $74.99; después de ellos restan $215.02). El total la robaba por su voz callejera «estoy limpio» y servía la suma de las tres bolsas; la forma desnuda sin alternativa sigue en el total, como falló el Hueco 5."
+  }
  }
 ]

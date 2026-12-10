@@ -50,6 +50,45 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.778",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "El supuesto, pieza por pieza",
+      en: "The What-If, Piece by Piece",
+    },
+    points: {
+      es: ["«Si gasto 40 en pizza, 25 en cerveza y 15 en hielo» ya se camina como escenario, pieza por pieza contra lo que te queda hoy. Antes se leía como un solo gasto por chequear."],
+      en: ["“If I spend 40 on pizza, 25 on beer and 15 on ice” now walks as a scenario, piece by piece against what you have left today. Before, it was read as a single expense to check."],
+    },
+  },
+  {
+    version: "1.3.777",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Lo que queda para gustos, por su cubo",
+      en: "What's Left for Treats, by Its Bucket",
+    },
+    points: {
+      es: ["«¿Cuánto me queda pa gustos según la regla?» ya contesta la capacidad de gustos cruzada con la regla. Antes contestaba la suma de todo tu dinero."],
+      en: ["“How much is left for treats by the rule?” now answers with the treat capacity crossed with the rule. Before, it answered with the sum of all your money."],
+    },
+  },
+  {
+    version: "1.3.776",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "«¿Estoy limpio o todavía hay?»",
+      en: "“Am I Cleaned Out or Is There Still Some?”",
+    },
+    points: {
+      es: ["Esa pregunta ya se juzga contra los pagos que vienen: cuánto te queda y si alcanza a cubrirlos. Antes contestaba la suma de todo tu dinero, o nada en inglés."],
+      en: ["That question is now judged against the payments still coming: how much you have left and whether it covers them. Before, it answered with the sum of all your money, or nothing in English."],
+    },
+  },
+  {
     version: "1.3.775",
     date: "2026-12-10",
     level: "menor",

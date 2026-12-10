@@ -104,5 +104,23 @@
   "familia": "hipotetico",
   "id": "HIF-07",
   "nota": "OLA 668 · CONTROL: la forma «is cut to» con «pay» camina la misma sensibilidad; HI-09 sigue verde con «salary»."
+ },
+ {
+  "id": "HPF-08",
+  "familia": "hipotetico",
+  "tipo": "responde",
+  "es": "si gasto 40 en pizza 25 en birra y 15 en hielo",
+  "en": "if I spend 40 on pizza, 25 on beer and 15 on ice",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "hipotetico",
+   "cifras": [
+    "$40",
+    "$25",
+    "$15",
+    "$670.01"
+   ],
+   "sustancia": "OLA 778 (S-hipotetico-06): la lista del supuesto sin pregunta de resto: base $750.01 menos Pizza $40, Cerveza (birra) $25 y Hielo $15 = $670.01; nada se guarda. La capacidad la sumaba como un solo gasto de $80 contra lo programado y en inglés callaba; su gemela con «¿cuánto me quedaría?» ya la servía el hipotético. La capacidad cede la figura (si + verbo de gasto + dos o más piezas monto-en-nombre) y el hipotético la rescata pegado a su puerta del resto, tras la maquinaria firmada."
+  }
  }
 ]

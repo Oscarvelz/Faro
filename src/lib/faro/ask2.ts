@@ -10144,6 +10144,50 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
     && (cadenceOf(folded) !== null || /\b\d[\d.,]*\s+(a|per)\s+(week|month|year)\b/.test(folded))
     && horizonOf(folded, c.today) !== null
     && /(how much would i have|cuanto (tendre|habre|junto|tendria)|have saved|habria (ahorrado|guardado|apartado))/.test(folded)) return null;
+  /* OLA 778 (examen sellado, clase 4, S-hipotetico-06): LA
+   * LISTA DEL SUPUESTO SIN PREGUNTA — «si gasto 40 en pizza
+   * 25 en birra y 15 en hielo» trae el escenario entero y
+   * ninguna pregunta de resto: la cola de abajo exige su
+   * «¿cuánto me quedaría?» y sin ella la frase moría aquí,
+   * aunque su gemela con la pregunta se sirve entera. La
+   * lista misma ES la pregunta: dos o más piezas (monto +
+   * «en»/"on" + nombre) bajo el «si» y el verbo de gasto se
+   * caminan contra la queda de hoy con el veredicto de la
+   * caminata general — la suma y cada cifra entre
+   * paréntesis, en su orden. El rescate vive pegado a la
+   * puerta del resto, tras la maquinaria firmada, que ya
+   * declinó: ninguna forma que hoy sirve se toca, y la
+   * capacidad cede la figura en su cabeza. */
+  if (/\b(si|if)\b/.test(folded) && /(gast|spend|spent|compr|buy|bought)/.test(folded)) {
+    const pairs778: Array<{ minor: number; label: string }> = [];
+    for (const m of folded.matchAll(/(\d+(?:[.,]\d+)?)\s+(?:en|on)\s+([a-záéíóúñ]+)/g)) {
+      const v = Number(m[1].replace(",", "."));
+      if (Number.isFinite(v) && v > 0) pairs778.push({ minor: Math.round(v * 100), label: m[2] });
+    }
+    if (pairs778.length >= 2) {
+      const base778 = leftToday628();
+      const sum778 = pairs778.reduce((a, p) => a + p.minor, 0);
+      const result778 = base778 - sum778;
+      const enum778 = pairs778.map((p) => c.money(p.minor));
+      const enumTxt778 = enum778.length > 2
+        ? `${enum778.slice(0, -1).join(", ")} ${L(c.lang, "y", "and")} ${enum778[enum778.length - 1]}`
+        : enum778.join(` ${L(c.lang, "y", "and")} `);
+      return {
+        kind: "answer", family: "hipotetico",
+        verdict: L(c.lang,
+          `Si gastaras eso, te quedarían ${c.money(result778)}: lo que te queda hoy (${c.money(base778)}) menos los ${c.money(sum778)} que gastarías (${enumTxt778}).`,
+          `If you spent that, you'd have ${c.money(result778)} left: what you have left today (${c.money(base778)}) minus the ${c.money(sum778)} you'd spend (${enumTxt778}).`),
+        pieces: [
+          { label: L(c.lang, "Tu queda de hoy", "Your left today"), minor: base778 },
+          ...pairs778.map((p) => ({ label: p.label.charAt(0).toUpperCase() + p.label.slice(1), minor: -p.minor })),
+          { label: L(c.lang, "Quedaría", "You'd have left"), minor: result778 },
+        ],
+        note: L(c.lang, "El supuesto, dicho: es un «si» — nada de esto está anotado ni se guarda; tu libro queda como está.", "The assumption, stated: it's a hypothetical — none of this is recorded or saved; your book stays as it is."),
+        source: ["central.queda", "asesor.lectura"], lines: 0,
+        actions: reportDoor(c, "central.queda", "Ver mi Queda en Central", "See my Left in Central"),
+      };
+    }
+  }
   const wantsLeft = /(cuanto[^?]{0,24}(quedaria|queda|quedaba|tendria)|how much would i (have|be) left|how much would be left|how much will i have left)/.test(folded)
     || (/\bif\b/.test(folded) && /how much (?:[a-z]+ ){0,3}(do i have|is) left|what'?s (left|remaining)/.test(folded))
     // REGLA DE 50 DE HIPOTÉTICO (2026-12-03): el «how much
@@ -15980,7 +16024,19 @@ function lecturaAbierta676(c: Ctx, folded: string, raw: string): BankResult | nu
 function figuradaAnswer(c: Ctx, folded: string): BankResult | null {
   const lowFig = /\b(palmado|palmada|pelado|pelada|quebrado|quebrada|sin un real|broke|penniless|strapped)\b/.test(folded);
   const highFig = /\b(dineral|millonada|fortuna|fortune|flush|loaded)\b/.test(folded);
-  if (!lowFig && !highFig) return null;
+  /* OLA 776 (examen sellado, clase 4, S-figurada-13): LA FIGURA
+   * DEL LIMPIO CON SU ALTERNATIVA — «¿estoy limpio o todavía
+   * hay?» / "am I cleaned out or is there still some?" es la
+   * pregunta de estado de esta familia dicha sin su palabra de
+   * siempre: «limpio» es la figura y la alternativa («o todavía
+   * hay», "or is there still") es su marco. La forma desnuda
+   * («¿estoy limpio?») sigue en el total, cuyo reparto con su
+   * voz callejera quedó fallado en el Hueco 5: lo que mueve a
+   * esta casa es la alternativa, que pregunta si queda algo
+   * contra lo que viene, no cuánto suma el libro entero. */
+  const limpioFig = (/(estoy|ando|quede) limpio/.test(folded) && /(o todavia|o hay|o queda|o sigue)/.test(folded))
+    || (/clean\w* out/.test(folded) && /(or is there|or there|still)/.test(folded));
+  if (!lowFig && !highFig && !limpioFig) return null;
   const q = folded.includes("?");
   /* REGLA DE 50 DE FIGURADA (2026-12-04): los marcos de la puerta
    * nacieron partidos por idioma — el bajo oía «dime si» y el alto
@@ -15988,7 +16044,7 @@ function figuradaAnswer(c: Ctx, folded: string): BankResult | null {
    * I'm broke» callaban enteros donde sus gemelas firmaban. Los
    * dos marcos quedan bilingües: la figura manda, el marco solo
    * confirma que es pregunta de estado. */
-  const isLow = lowFig && (q || /\b(dime si|tell me if|estoy|ando|am i)\b/.test(folded));
+  const isLow = (lowFig && (q || /\b(dime si|tell me if|estoy|ando|am i)\b/.test(folded))) || limpioFig;
   const isHigh = !isLow && highFig && (/\b(dime si|tell me if|tengo|do i have|am i)\b/.test(folded) || (/\bdineral\b/.test(folded) && q));
   if (!isLow && !isHigh) return null;
   /* OLA 654 (examen sellado): LA FIGURA SOLO LEE EL MES EN
@@ -16108,6 +16164,29 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
     && /(voy a|quiero|pienso|necesito|quisiera|gonna|i want|i need|i'?m going|im going)/.test(folded)
     && /(mand|envi|send|remit)/.test(folded)
     && (folded.match(/\b(pa|para|for)\s+(la\s+|el\s+|los\s+|las\s+|mi\s+|my\s+|the\s+)?[a-záéíóúñ]+/g) ?? []).length >= 2) return null;
+  /* OLA 778 (examen sellado, clase 4, S-hipotetico-06): LA
+   * LISTA DEL SUPUESTO NO ES UN CHEQUEO — «si gasto 40 en
+   * pizza 25 en birra y 15 en hielo» trae el gasto partido
+   * en piezas con su nombre, y esta casa lo sumaba como UN
+   * gasto de $80 y lo caminaba contra lo programado. La
+   * lista bajo el «si» es del hipotético, que la camina
+   * pieza por pieza contra la queda de hoy: con los montos
+   * en $ ya la servía entera, y los desnudos no llegaban
+   * porque esta puerta los leía primero. La cesión pide la
+   * figura entera: el «si»/"if", el verbo de gasto y dos o
+   * más piezas (monto + «en»/"on" + nombre). El chequeo de
+   * un solo gasto sigue siendo de esta casa. Y la lista CON
+   * pregunta de capacidad («si gasto $500 en un boleto y
+   * $1200 en una casa, ¿me alcanza?») TAMPOCO cede: esa
+   * pregunta es el chequeo asentado de esta casa, que suma
+   * las piezas contra el mes (banco, ola 37; la corrida
+   * red777 cazó la cesión ancha en esa forma y en sus
+   * mutaciones). La cesión es solo del supuesto desnudo,
+   * el que no pregunta nada. */
+  if (/\b(si|if)\b/.test(folded)
+    && /(gast|spend|spent|compr|buy|bought)/.test(folded)
+    && !/(alcanza|alcanzo|puedo|podria|podre|cabe|me da\b|da para|afford|could i|can i|enough|cubre|cubrir|cover)/.test(folded)
+    && (folded.match(/\d+(?:[.,]\d+)?\s+(en|on)\s+[a-záéíóúñ]+/g) ?? []).length >= 2) return null;
   /* OLA 654 (examen sellado): DOS FORMAS QUE NO SON UN
    * CHEQUEO — la ORDEN DE EDICIÓN («cámbiame la renta a 500
    * en el libro» servía el chequeo de los $500 como si
@@ -17338,6 +17417,16 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   // total cede toda frase con ese marco, como la clase nombrada
   // ya manda sobre el nombre del dinero en esta misma puerta.
   if (/(sin (tocar|afectar|mover|usar)|without touching)/.test(folded)) return null;
+  /* OLA 777 (examen sellado, clase 4, S-gustos-06): el cubo
+   * nombrado tras la voz de la queda — «¿cuánto me queda pa
+   * gustos según la regla?» entraba por el «cuanto me queda
+   * pa» de esta puerta y recibía la suma de las tres bolsas,
+   * pero la frase nombra su cubo: lo que queda pa gustos es
+   * la capacidad de gustos cruzada con su regla, y su gemela
+   * inglesa ya la servía por gustos. El cubo nombrado manda
+   * sobre la voz de la queda, como la clase nombrada manda
+   * sobre el nombre del dinero en esta misma puerta. */
+  if (/(me queda|queda|quedan)\s+(pa|para)\s+(gustos|antojos|caprichos)\b/.test(folded)) return null;
   /* REGLA DE 50 DE TOTAL (2026-12-04): el «hay» de esta puerta es
    * el dinero del dueño («¿cuánto billete hay?» es su forma
    * asentada); con el ámbito del mundo nombrado («¿cuánto dinero

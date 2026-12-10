@@ -124,5 +124,22 @@
    ],
    "sustancia": "OLA 757 (S-gustos-07): el gasto de gustos de un mes nombrado es la suma de ese mes ($365 en el libro), no la capacidad: el veto de capacidad ya no lo manda a falta."
   }
+ },
+ {
+  "id": "GUF-10",
+  "familia": "gustos",
+  "tipo": "responde",
+  "es": "¿Cuánto me queda pa gustos según la regla?",
+  "en": "How much is left for treats by the rule?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "gustos",
+   "cifras": [
+    "$450",
+    "$65",
+    "$385"
+   ],
+   "sustancia": "OLA 777 (S-gustos-06): por la regla: 30% de $1,500 = $450, menos $65 ya gastados = $385, cruzado con el libre ($950.01) y manda la menor. El total la robaba en español por su voz «cuanto me queda pa» y servía la suma de las tres bolsas; el cubo nombrado tras la queda cede la puerta del total entera y gustos sirve su capacidad con la regla a la vista. La gemela inglesa ya servía."
+  }
  }
 ]
