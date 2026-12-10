@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.845",
+    date: "2026-12-10",
+    level: "menor",
+    title: { es: "Los estados pasados", en: "Past States" },
+    points: {
+      es: ["El Asesor ya contesta cuánto debías ayer o el 1 de diciembre, cuánto te quedaba ese día, con cuánto cerraste un mes, cuándo te pagaron el salario o entró un dinero, y qué día te pagan. La deuda pasada se lee de tus préstamos y dice en claro que el saldo viejo de una tarjeta no vive en el libro."],
+      en: ["The Advisor now answers how much you owed yesterday or on December 1, how much you had left that day, how you closed a month, when your salary was paid or money came in, and what day you get paid. Past debt reads from your loans and says plainly that a card's old balance doesn't live in the book."],
+    },
+  },
+  {
     version: "1.3.844",
     date: "2026-12-10",
     level: "menor",

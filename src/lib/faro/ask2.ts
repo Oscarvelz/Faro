@@ -20345,6 +20345,108 @@ function noDebtWith(c: Ctx, cand: string, side: "owe" | "owed"): BankResult {
   };
 }
 
+/* OLA 845 (acta 728-B re-medida, eje 4): LAS FECHAS Y LOS
+ * ESTADOS PASADOS. «¿Cuánto debía ayer?», «¿con cuánto cerré
+ * noviembre?», «¿cuándo me pagaron el salario?», «¿qué día me
+ * pagan?» callaban enteros. La honestidad manda en cada uno:
+ * la deuda pasada se lee de los préstamos, que guardan su
+ * fecha y sus pagos, y se declara que el saldo pasado de una
+ * tarjeta no vive en el libro; lo que quedaba un día se cuenta
+ * con las líneas fechadas hasta ese día y las sin fecha se
+ * nombran; el mes nombrado en pasado es su ocurrencia más
+ * reciente. */
+function estadosPasados845(c: Ctx, folded: string): BankResult | null {
+  const compact = folded.replace(/[^a-z0-9]/g, "");
+  const MES845: Record<string, number> = { enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5, junio: 6, julio: 7, agosto: 8, septiembre: 9, setiembre: 9, octubre: 10, noviembre: 11, diciembre: 12, january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+  const mesNombre845 = Object.keys(MES845).find((m) => new RegExp(`\\b${m}\\b`).test(folded) || compact.includes(m));
+  const mes845 = mesNombre845 ? MES845[mesNombre845] : 0;
+  const [hoyY, hoyM] = c.today.split("-").map(Number);
+  const claveMes845 = (m: number) => `${m > hoyM ? hoyY - 1 : hoyY}-${String(m).padStart(2, "0")}`;
+  const finDe845 = (key: string) => { const [y, m] = key.split("-").map(Number); return `${key}-${String(new Date(y, m, 0).getDate()).padStart(2, "0")}`; };
+  const ayer845 = (() => { const d = new Date(`${c.today}T12:00:00`); d.setDate(d.getDate() - 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
+  const diaNombrado845 = (() => {
+    const m = folded.match(/\b(?:el|the|dia|day)?\s*(\d{1,2})\s+(?:de\s+|of\s+)?([a-z]+)/);
+    if (m && MES845[m[2]]) { const key = claveMes845(MES845[m[2]]); const iso = `${key}-${String(Math.min(Number(m[1]), Number(finDe845(key).slice(8)))).padStart(2, "0")}`; return iso > c.today ? `${Number(key.slice(0, 4)) - 1}${iso.slice(4)}` : iso; }
+    return "";
+  })();
+  const debia845 = /(cuanto (debia|debias)|how much did i owe)/.test(folded) || /cuantodebia/.test(compact);
+  const quedaba845 = /(cuanto me quedaba|how much did i have left)/.test(folded) || /cuantomequedaba/.test(compact);
+  if (debia845 || quedaba845) {
+    const fecha845 = /\bayer\b|yesterday/.test(folded) || /ayer$/.test(compact) ? ayer845
+      : diaNombrado845 || (mes845 ? (claveMes845(mes845) === c.key ? c.today : finDe845(claveMes845(mes845))) : "");
+    if (!fecha845) return null;
+    if (debia845) {
+      const loans845 = loansOf(c.state).filter((l) => (l.takenOn || "") <= fecha845)
+        .map((l) => ({ l, left: convertMinor(loanState(c.state, l, fecha845).left, l.currency, c.display, c.rateE4) }))
+        .filter((x) => x.left > 0);
+      const total845 = loans845.reduce((a, x) => a + x.left, 0);
+      return { kind: "answer", family: "deudas",
+        verdict: loans845.length
+          ? L(c.lang, `El ${fmtFecha(c, fecha845)} debías ${c.money(total845)} en préstamos: ${loans845.map((x) => `${x.l.lender} ${c.money(x.left)}`).join(", ")}. El saldo que una tarjeta traía ese día no vive en el libro: la tarjeta guarda su saldo de hoy, no su historia.`, `On ${fmtFecha(c, fecha845)} you owed ${c.money(total845)} on loans: ${loans845.map((x) => `${x.l.lender} ${c.money(x.left)}`).join(", ")}. What a card's balance was that day doesn't live in the book: a card holds today's balance, not its history.`)
+          : L(c.lang, `El ${fmtFecha(c, fecha845)} no debías nada en préstamos. El saldo que una tarjeta traía ese día no vive en el libro: la tarjeta guarda su saldo de hoy, no su historia.`, `On ${fmtFecha(c, fecha845)} you owed nothing on loans. What a card's balance was that day doesn't live in the book: a card holds today's balance, not its history.`),
+        pieces: loans845.slice(0, 5).map((x) => ({ label: x.l.lender, minor: x.left })), note: null, source: ["cobros.debo"], lines: loans845.length };
+    }
+    const key845 = fecha845.slice(0, 7);
+    if (!c.state.months[key845]) return { kind: "answer", family: "total",
+      verdict: L(c.lang, `Ese mes no está en tu libro: no hay nada anotado en ${key845}, así que lo que te quedaba el ${fmtFecha(c, fecha845)} no se puede contar.`, `That month isn't in your book: nothing is recorded in ${key845}, so what you had left on ${fmtFecha(c, fecha845)} can't be counted.`),
+      pieces: [], note: null, source: ["historial.stream"], lines: 0 };
+    const lineas845 = monthLines(c.state, key845).filter((l) => l.active && !l.rest && !l.xfer);
+    const fechadas845 = lineas845.filter((l) => l.bookedOn && l.bookedOn.startsWith(key845) && l.bookedOn.slice(0, 10) <= fecha845);
+    const sinFecha845 = lineas845.filter((l) => !l.bookedOn || !l.bookedOn.startsWith(key845)).length;
+    const suma845 = (fn: (l: Line) => boolean) => fechadas845.filter(fn).reduce((a, l) => a + convertMinor(l.amountMinor, l.currency, c.display, c.rateE4), 0);
+    const entro845 = suma845((l) => l.kind.startsWith("income"));
+    const salio845 = suma845((l) => !l.kind.startsWith("income"));
+    return { kind: "answer", family: "total",
+      verdict: L(c.lang, `El ${fmtFecha(c, fecha845)} te quedaban ${c.money(entro845 - salio845)} de ese mes: hasta ese día habían entrado ${c.money(entro845)} y salido ${c.money(salio845)}${sinFecha845 ? `. El mes trae ${sinFecha845 === 1 ? "una línea" : `${sinFecha845} líneas`} sin fecha propia, y esas no se pueden poner en un día` : ""}.`, `On ${fmtFecha(c, fecha845)} you had ${c.money(entro845 - salio845)} left of that month: by that day ${c.money(entro845)} had come in and ${c.money(salio845)} had gone out${sinFecha845 ? `. The month carries ${sinFecha845 === 1 ? "one line" : `${sinFecha845} lines`} with no date of their own, and those can't be placed on a day` : ""}.`),
+      pieces: [{ label: L(c.lang, "Entró", "Came in"), minor: entro845 }, { label: L(c.lang, "Salió", "Went out"), minor: salio845 }],
+      note: null, source: ["historial.stream"], lines: fechadas845.length };
+  }
+  if ((/(con cuanto (cerre|cerraste|cerro)|cuanto me quedo en|como cerre|how much did i (close|end)|what did i have left in)/.test(folded) || /concuantocerre|cuantomequedoen/.test(compact)) && mes845) {
+    const key845 = claveMes845(mes845);
+    if (!c.state.months[key845]) return { kind: "answer", family: "total",
+      verdict: L(c.lang, `Ese mes no está en tu libro: no hay nada anotado en ${key845}.`, `That month isn't in your book: nothing is recorded in ${key845}.`),
+      pieces: [], note: null, source: ["historial.stream"], lines: 0 };
+    const s845 = summarize(c.state, key845, c.lang);
+    const enCurso845 = key845 === c.key;
+    return { kind: "answer", family: "total",
+      verdict: enCurso845
+        ? L(c.lang, `Ese mes es el que corre y todavía no cierra: hasta hoy van ${c.money(s845.income)} que entraron, ${c.money(s845.expense)} que salieron, y te quedan ${c.money(s845.opportunity)}.`, `That month is the current one and hasn't closed yet: so far ${c.money(s845.income)} came in, ${c.money(s845.expense)} went out, and you have ${c.money(s845.opportunity)} left.`)
+        : L(c.lang, `Cerraste ${key845} con ${c.money(s845.opportunity)}: entraron ${c.money(s845.income)} y salieron ${c.money(s845.expense)}.`, `You closed ${key845} with ${c.money(s845.opportunity)}: ${c.money(s845.income)} came in and ${c.money(s845.expense)} went out.`),
+      pieces: [{ label: L(c.lang, "Entró", "Came in"), minor: s845.income }, { label: L(c.lang, "Salió", "Went out"), minor: s845.expense }],
+      note: null, source: ["historial.stream"], lines: monthLines(c.state, key845).length };
+  }
+  if (/(que dia me pagan|cuando es mi dia de pago|what day do i get paid|when is my payday)/.test(folded) || /quediamepagan/.test(compact)) {
+    const salarios845 = allLines(c).filter((l) => l.kind.startsWith("income") && l.bookedOn && /(salario|sueldo|salary|nomina|payroll|wages|paga)/.test(foldQ(l.concept || "")));
+    if (!salarios845.length) return { kind: "answer", family: "ingreso",
+      verdict: L(c.lang, "Tu libro no trae ningún salario fechado, así que tu día de pago no se puede leer de ahí. Con el primero que anotes con su fecha, esta respuesta lo sabe.", "Your book holds no dated salary, so your payday can't be read from it. With the first one you record with its date, this answer will know it."),
+      pieces: [], note: null, source: ["historial.stream"], lines: 0 };
+    const dias845 = [...new Set(salarios845.map((l) => Number((l.bookedOn || "").slice(8, 10))))].sort((a, b) => a - b);
+    const ultimo845 = salarios845.slice().sort((a, b) => lineDate(b).localeCompare(lineDate(a)))[0];
+    return { kind: "answer", family: "ingreso",
+      verdict: L(c.lang, `Por lo anotado, te pagan ${dias845.length === 1 ? `el día ${dias845[0]}` : `los días ${dias845.join(" y ")}`} de cada mes. La última vez cayó el ${fmtFecha(c, lineDate(ultimo845))}, ${c.money(convertMinor(ultimo845.amountMinor, ultimo845.currency, c.display, c.rateE4))}.`, `By what's recorded, you get paid on ${dias845.length === 1 ? `day ${dias845[0]}` : `days ${dias845.join(" and ")}`} of each month. Last time it landed on ${fmtFecha(c, lineDate(ultimo845))}, ${c.money(convertMinor(ultimo845.amountMinor, ultimo845.currency, c.display, c.rateE4))}.`),
+      pieces: salarios845.slice(-3).map((l) => ({ label: `${l.concept} · ${fmtFecha(c, lineDate(l))}`, minor: convertMinor(l.amountMinor, l.currency, c.display, c.rateE4) })),
+      note: null, source: ["historial.stream"], lines: salarios845.length };
+  }
+  const cuando845 = /(cuando (me pagaron|entro|cayo|llego|aparte|guarde|separe)|when did (i get paid|the .* (come in|land)|i set aside))/.test(folded) || /cuandoentroel|cuandomepagaron|cuandoaparte/.test(compact);
+  if (cuando845) {
+    const aparte845 = /(aparte|guarde|separe|set aside)/.test(folded) || /cuandoaparte/.test(compact);
+    const pool845 = allLines(c).filter((l) => aparte845 ? !l.kind.startsWith("income") : l.kind.startsWith("income"));
+    const conNombre845 = pool845.filter((l) => foldQ(l.concept || "").split(/[^a-z0-9]+/).filter((w) => w.length >= 4)
+      .some((w) => new RegExp(`(^|[^a-z0-9])${w}([^a-z0-9]|$)`).test(folded) || compact.includes(w)));
+    const uso845 = conNombre845.length ? conNombre845
+      : /(salario|sueldo|salary|nomina|payroll|pagaron)/.test(folded) ? pool845.filter((l) => /(salario|sueldo|salary|nomina|payroll|wages)/.test(foldQ(l.concept || ""))) : [];
+    if (!uso845.length) return { kind: "answer", family: "recencia",
+      verdict: L(c.lang, "No veo en tu libro ningún movimiento con ese nombre, así que su fecha no está anotada.", "I don't see any movement with that name in your book, so its date isn't recorded."),
+      pieces: [], note: null, source: ["historial.stream"], lines: 0 };
+    const ultimo845 = uso845.slice().sort((a, b) => lineDate(b).localeCompare(lineDate(a)) || b.id.localeCompare(a.id))[0];
+    return { kind: "answer", family: "recencia",
+      verdict: L(c.lang, `La última vez fue el ${fmtFecha(c, lineDate(ultimo845))}: «${ultimo845.concept}», ${c.money(convertMinor(ultimo845.amountMinor, ultimo845.currency, c.display, c.rateE4))}.${uso845.length > 1 ? ` En el libro hay ${uso845.length} movimientos con ese nombre.` : ""}`, `The last time was on ${fmtFecha(c, lineDate(ultimo845))}: "${ultimo845.concept}", ${c.money(convertMinor(ultimo845.amountMinor, ultimo845.currency, c.display, c.rateE4))}.${uso845.length > 1 ? ` The book holds ${uso845.length} movements with that name.` : ""}`),
+      pieces: uso845.slice().sort((a, b) => lineDate(b).localeCompare(lineDate(a))).slice(0, 3).map((l) => ({ label: `${l.concept} · ${fmtFecha(c, lineDate(l))}`, minor: convertMinor(l.amountMinor, l.currency, c.display, c.rateE4) })),
+      note: null, source: ["historial.stream"], lines: uso845.length };
+  }
+  return null;
+}
+
 function deudasAnswer(c: Ctx, folded: string): BankResult | null {
   /* OLA 841 (acta 728-B re-medida contra la 840, eje 1): LAS
    * DEUDAS FINAS. El instrumento disparó de nuevo y el eje
@@ -28858,6 +28960,10 @@ function answerSingle(
     if (cmp) return cmp;
   }
   {
+    // OLA 845: los estados pasados se juzgan antes que las deudas
+    // planas — «¿cuánto debía ayer?» no es la deuda de hoy.
+    const ep = estadosPasados845(c, folded);
+    if (ep) return ep;
     const r = deudasAnswer(c, folded);
     if (r) return r;
   }
