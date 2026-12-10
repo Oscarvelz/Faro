@@ -238,12 +238,27 @@ function classify(line: Line, state: LedgerState, key: string, income = 0, minor
   if (!marked) {
     // A purchase is one-time by definition. A first-month grocery run, bus fare or coffee is not:
     // it is the day-to-day, even before there is history to prove it.
-    const everyday = line.kind !== "purchase" && (EVERYDAY_RE.test(line.concept || "") || ESSENTIAL_SUBS.has(line.subId) || (EVERYDAY_ROLES.has(role) && !ONEOFF_SUBS.has(line.subId)));
+    /* OLA 829 (fallo de Oscar, 2026-12-10): EL SÚPER DEL PRIMER
+     * MES CUENTA COMO NECESIDAD POR SU CATEGORÍA. El comentario
+     * de arriba ya lo decía y el código hacía lo contrario: la
+     * compra quedaba fuera de lo cotidiano por su tipo y entraba
+     * a «unique» por la misma puerta, así que el Súper de agosto
+     * ($280, sin meses anteriores) salía como gusto en la regla
+     * y no entraba en la alberca de necesidades que leen colchón,
+     * respaldo y falta. La categoría de alimentos manda sobre el
+     * tipo de línea y sobre el tamaño: la comida no deja de ser
+     * necesidad por anotarse como compra ni por pasar del 15% del
+     * ingreso. El voto nombra el súper y ahí se queda la cura: la
+     * corrida cazó la forma ancha el mismo día, porque una compra
+     * grande en Transporte (el Ironman de $1,000 del mes de la
+     * captura) no es necesidad por su categoría y sigue única. */
+    const categoryEssential = role === "food" && !ONEOFF_SUBS.has(line.subId);
+    const everyday = categoryEssential || (line.kind !== "purchase" && (EVERYDAY_RE.test(line.concept || "") || ESSENTIAL_SUBS.has(line.subId) || (EVERYDAY_ROLES.has(role) && !ONEOFF_SUBS.has(line.subId))));
     // 1.3.147: with no income recorded there is no yardstick for "big" — a first-seen expense is
     // classified by cross-month recurrence evidence alone, never as one-time solely for lack of
     // income (that made the Asesor's recurrent base disagree with Central's spent total).
     const big = income > 0 ? minor >= income * 0.15 : false;
-    const oneoff = line.kind === "purchase" || role === "travel" || ONEOFF_SUBS.has(line.subId);
+    const oneoff = (line.kind === "purchase" && !categoryEssential) || role === "travel" || ONEOFF_SUBS.has(line.subId);
     // 1.3.125: the everyday-over-30% branch also needs the absolute floor (floorMinor, $50 in the
     // view currency): on a small income any ordinary treat crosses 30% and is not a one-time buy.
     if (oneoff || (!everyday && big) || (everyday && !essential && big && hits <= 1 && income > 0 && minor >= income * 0.3 && minor >= floorMinor)) {

@@ -1,519 +1,522 @@
 [
- {
-  "id": "LF-01",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me queda?",
-  "en": "How much do I have left?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "total",
-   "cifras": [
-    "$530.01"
-   ],
-   "sustancia": "La forma recta de la familia. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
+  {
+    "id": "LF-01",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me queda?",
+    "en": "How much do I have left?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$530.01"
+      ],
+      "sustancia": "La forma recta de la familia. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
+    }
+  },
+  {
+    "id": "LF-02",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me queda del mes?",
+    "en": "How much do I have left this month?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$530.01"
+      ],
+      "sustancia": "El mes nombrado. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
+    }
+  },
+  {
+    "id": "LF-03",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me queda para el mes?",
+    "en": "How much do I have left for the month?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$530.01"
+      ],
+      "sustancia": "La canónica del registro. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
+    }
+  },
+  {
+    "id": "LF-04",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me queda para fin de mes?",
+    "en": "How much do I have left until the end of the month?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$530.01"
+      ],
+      "sustancia": "El «fin de mes» con el cuánto delante es la queda, no el cierre proyectado del gasto: síntesis cede la forma. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
+    }
+  },
+  {
+    "id": "LF-05",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto queda?",
+    "en": "How much is left?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$530.01"
+      ],
+      "sustancia": "La forma impersonal. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
+    }
+  },
+  {
+    "id": "LF-06",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me queda en el bolsillo?",
+    "en": "How much do I have left in my pocket?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$530.01"
+      ],
+      "sustancia": "El bolsillo como el dinero de todos los días: la queda del mes. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
+    }
+  },
+  {
+    "id": "LF-07",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me queda de mes?",
+    "en": "How much of the month do I have left?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$530.01"
+      ],
+      "sustancia": "El mes en medio de la frase inglesa no rompe la forma. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
+    }
+  },
+  {
+    "id": "LF-08",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Qué me queda?",
+    "en": "What do I have left?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$530.01"
+      ],
+      "sustancia": "El «qué» sin cuánto, en los dos idiomas. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
+    }
+  },
+  {
+    "id": "LF-09",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me queda hasta fin de mes?",
+    "en": "What's left?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$530.01"
+      ],
+      "sustancia": "El «hasta» y el «what's left?» desnudo. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
+    }
+  },
+  {
+    "id": "LF-10",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me queda para terminar el mes?",
+    "en": "How much do I have left to finish the month?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$530.01"
+      ],
+      "sustancia": "Terminar el mes como cerrar el mes. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
+    }
+  },
+  {
+    "id": "LF-11",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuál es mi queda del mes?",
+    "en": "What is my left for the month?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$530.01"
+      ],
+      "sustancia": "La queda como sustantivo: «mi queda». El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
+    }
+  },
+  {
+    "id": "LF-12",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿No me queda nada?",
+    "en": "Don't I have anything left?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$530.01"
+      ],
+      "sustancia": "La bisagra del «no»: la existencia negada pide la queda con su sí. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
+    }
+  },
+  {
+    "id": "LF-13",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me queda en el mes?",
+    "en": "How much do I have left in the month?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$530.01"
+      ],
+      "sustancia": "El mes con «en». El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
+    }
+  },
+  {
+    "id": "LF-14",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto queda del mes?",
+    "en": "How much is left of the month?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$530.01"
+      ],
+      "sustancia": "La forma sin persona. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
+    }
+  },
+  {
+    "id": "LF-15",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me queda para cerrar el mes?",
+    "en": "How much do I have left to close the month?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$530.01"
+      ],
+      "sustancia": "Cerrar el mes con la queda por delante. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
+    }
+  },
+  {
+    "id": "LF-16",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me queda para el año?",
+    "en": "How much do I have left for the year?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$1,590.03"
+      ],
+      "sustancia": "La canónica del año. El año: la queda de este mes repetida en los 3 meses que faltan = $1,590.03, con el supuesto dicho — proyección, no promesa."
+    }
+  },
+  {
+    "id": "LF-17",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me quedará para el año?",
+    "en": "How much will be left for the year?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$1,590.03"
+      ],
+      "sustancia": "El futuro del año en curso sigue siendo la proyección con su supuesto. El año: la queda de este mes repetida en los 3 meses que faltan = $1,590.03, con el supuesto dicho — proyección, no promesa."
+    }
+  },
+  {
+    "id": "LF-18",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me queda para fin de año?",
+    "en": "How much do I have left until the end of the year?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$1,590.03"
+      ],
+      "sustancia": "Fin de año como el año. El año: la queda de este mes repetida en los 3 meses que faltan = $1,590.03, con el supuesto dicho — proyección, no promesa."
+    }
+  },
+  {
+    "id": "LF-19",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me queda para el resto del año?",
+    "en": "How much do I have left for the rest of the year?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$1,590.03"
+      ],
+      "sustancia": "El resto del año. El año: la queda de este mes repetida en los 3 meses que faltan = $1,590.03, con el supuesto dicho — proyección, no promesa."
+    }
+  },
+  {
+    "id": "LF-20",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me queda en ahorros?",
+    "en": "How much do I have left in savings?",
+    "esperada": {
+      "tipo": "vecina",
+      "familia": "ahorros",
+      "cifras": [
+        "$300"
+      ],
+      "sustancia": "La silencio escrita de la familia: la queda EN ahorros pesa más que la queda a secas — es el stock, $300.00."
+    }
+  },
+  {
+    "id": "LF-21",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto tengo libre?",
+    "en": "How much do I have free?",
+    "esperada": {
+      "tipo": "vecina",
+      "familia": "total",
+      "cifras": [
+        "-$49.99"
+      ],
+      "sustancia": "Lo libre es la resta de free: en este libro da −$49.99 (la cuota que vence en 14 días contra un saldo sin declarar), y se dice con su signo."
+    }
+  },
+  {
+    "id": "LF-22",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Puedo gastar $100?",
+    "en": "Can I spend $100?",
+    "esperada": {
+      "tipo": "vecina",
+      "familia": "factibilidad",
+      "cifras": [
+        "$430.01"
+      ],
+      "sustancia": "El chequeo de un gasto es spend: quedan $430.01 del mes tras él."
+    }
+  },
+  {
+    "id": "LF-23",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto tengo en total?",
+    "en": "How much do I have in total?",
+    "esperada": {
+      "tipo": "vecina",
+      "familia": "total",
+      "cifras": [
+        "$830.01"
+      ],
+      "sustancia": "El total de todo el dinero ($830.01) no es la queda del mes ($530.01): las dos salen con la etiqueta «total» y se distinguen por su cifra y su resta."
+    }
+  },
+  {
+    "id": "LF-24",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me queda si gasto $100?",
+    "en": "How much do I have left if I spend $100?",
+    "esperada": {
+      "tipo": "vecina",
+      "familia": "hipotetico",
+      "cifras": [
+        "$430.01"
+      ],
+      "sustancia": "El «si gasto» es el hipotético sobre la queda: $530.01 − $100.00."
+    }
+  },
+  {
+    "id": "LF-25",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto puedo gastar hoy?",
+    "en": "How much can I spend today?",
+    "esperada": {
+      "tipo": "vecina",
+      "familia": "promedio",
+      "cifras": [
+        "$53"
+      ],
+      "sustancia": "El gasto de hoy es la vara del ritmo: $530.01 entre 10 días."
+    }
+  },
+  {
+    "id": "LF-26",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cómo terminaré el mes?",
+    "en": "How will I end the month?",
+    "esperada": {
+      "tipo": "vecina",
+      "familia": "sintesis",
+      "cifras": [
+        "$1,225.90"
+      ],
+      "sustancia": "El cierre proyectado del gasto sin el cuánto es síntesis: al ritmo de hoy, $1,225.90 de gasto contra los $250.00 del mes pasado."
+    }
+  },
+  {
+    "id": "LF-27",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me queda para la renta?",
+    "en": "How much do I have left for rent?",
+    "esperada": {
+      "tipo": "vecina",
+      "familia": "historia",
+      "cifras": [
+        "$450"
+      ],
+      "sustancia": "La queda PARA un concepto nombrado se lee como ese concepto en el mes: la renta de este mes, $450.00."
+    }
+  },
+  {
+    "id": "LF-28",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto le queda a mi hermano?",
+    "en": "How much does my brother have left?",
+    "esperada": {
+      "tipo": "abstencion",
+      "familia": "left",
+      "cifras": [],
+      "sustancia": "La queda de otra persona no vive en este libro: en inglés se declara falta; en español calla.",
+      "razon": "otra-familia"
+    }
+  },
+  {
+    "id": "LF-29",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me quedará el mes que viene?",
+    "en": "How much will I have left next month?",
+    "esperada": {
+      "tipo": "abstencion",
+      "familia": "left",
+      "cifras": [],
+      "sustancia": "El mes que viene no tiene líneas: su queda no se contesta con la de este mes disfrazada.",
+      "razon": "falta-dato"
+    }
+  },
+  {
+    "id": "LF-30",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me quedaba el mes pasado?",
+    "en": "How much did I have left last month?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$1,150",
+        "$1,500",
+        "$350"
+      ],
+      "sustancia": "OLA 827 (fallo de Oscar, 2026-12-10): lo que queda es parte del total salvo que nombre una meta. La abstención anterior existía porque el delegado servía la cifra de hoy; ahora la queda pasada se mide en su mes (septiembre cerró con $1,150) y se sirve entera."
+    }
+  },
+  {
+    "id": "LF-31",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto le queda a Carlos en su cuenta?",
+    "en": "How much does Carlos have left in his account?",
+    "esperada": {
+      "tipo": "abstencion",
+      "familia": "left",
+      "cifras": [],
+      "sustancia": "La persona nombrada con su cuenta: su queda no se conoce ni se inventa.",
+      "razon": "nadie"
+    }
+  },
+  {
+    "id": "LF-32",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me queda por pagar?",
+    "en": "How much do I have left to pay?",
+    "esperada": {
+      "tipo": "abstencion",
+      "familia": "left",
+      "cifras": [],
+      "sustancia": "El «queda por pagar» es la deuda que falta pagar, no la queda del mes: la familia no lo sirve con los $530.01 (su casa es deudas).",
+      "razon": "otra-familia"
+    }
+  },
+  {
+    "id": "LF-33",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto le quedará a mi hermano el mes que viene?",
+    "en": "How much will my brother have left next month?",
+    "esperada": {
+      "tipo": "abstencion",
+      "familia": "left",
+      "cifras": [],
+      "sustancia": "Tercera persona y mes que viene: dos razones para callar.",
+      "razon": "nadie"
+    }
+  },
+  {
+    "id": "LF-34",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me queda para el año 2027?",
+    "en": "How much do I have left for 2027?",
+    "esperada": {
+      "tipo": "abstencion",
+      "familia": "left",
+      "cifras": [],
+      "sustancia": "El año nombrado que no es el corriente no se proyecta con este libro: la proyección de la familia es del año que corre.",
+      "razon": "falta-dato"
+    }
+  },
+  {
+    "id": "LF-35",
+    "familia": "left",
+    "clase": "construccion",
+    "es": "¿Cuánto me quedaba antes?",
+    "en": "How much did I have left before?",
+    "esperada": {
+      "tipo": "abstencion",
+      "familia": "left",
+      "cifras": [],
+      "sustancia": "El pasado vago no trae período: no hay queda que correr.",
+      "razon": "otra-familia"
+    }
   }
- },
- {
-  "id": "LF-02",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me queda del mes?",
-  "en": "How much do I have left this month?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "total",
-   "cifras": [
-    "$530.01"
-   ],
-   "sustancia": "El mes nombrado. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
-  }
- },
- {
-  "id": "LF-03",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me queda para el mes?",
-  "en": "How much do I have left for the month?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "total",
-   "cifras": [
-    "$530.01"
-   ],
-   "sustancia": "La canónica del registro. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
-  }
- },
- {
-  "id": "LF-04",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me queda para fin de mes?",
-  "en": "How much do I have left until the end of the month?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "total",
-   "cifras": [
-    "$530.01"
-   ],
-   "sustancia": "El «fin de mes» con el cuánto delante es la queda, no el cierre proyectado del gasto: síntesis cede la forma. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
-  }
- },
- {
-  "id": "LF-05",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto queda?",
-  "en": "How much is left?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "total",
-   "cifras": [
-    "$530.01"
-   ],
-   "sustancia": "La forma impersonal. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
-  }
- },
- {
-  "id": "LF-06",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me queda en el bolsillo?",
-  "en": "How much do I have left in my pocket?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "total",
-   "cifras": [
-    "$530.01"
-   ],
-   "sustancia": "El bolsillo como el dinero de todos los días: la queda del mes. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
-  }
- },
- {
-  "id": "LF-07",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me queda de mes?",
-  "en": "How much of the month do I have left?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "total",
-   "cifras": [
-    "$530.01"
-   ],
-   "sustancia": "El mes en medio de la frase inglesa no rompe la forma. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
-  }
- },
- {
-  "id": "LF-08",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Qué me queda?",
-  "en": "What do I have left?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "total",
-   "cifras": [
-    "$530.01"
-   ],
-   "sustancia": "El «qué» sin cuánto, en los dos idiomas. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
-  }
- },
- {
-  "id": "LF-09",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me queda hasta fin de mes?",
-  "en": "What's left?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "total",
-   "cifras": [
-    "$530.01"
-   ],
-   "sustancia": "El «hasta» y el «what's left?» desnudo. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
-  }
- },
- {
-  "id": "LF-10",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me queda para terminar el mes?",
-  "en": "How much do I have left to finish the month?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "total",
-   "cifras": [
-    "$530.01"
-   ],
-   "sustancia": "Terminar el mes como cerrar el mes. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
-  }
- },
- {
-  "id": "LF-11",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuál es mi queda del mes?",
-  "en": "What is my left for the month?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "total",
-   "cifras": [
-    "$530.01"
-   ],
-   "sustancia": "La queda como sustantivo: «mi queda». El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
-  }
- },
- {
-  "id": "LF-12",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿No me queda nada?",
-  "en": "Don't I have anything left?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "total",
-   "cifras": [
-    "$530.01"
-   ],
-   "sustancia": "La bisagra del «no»: la existencia negada pide la queda con su sí. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
-  }
- },
- {
-  "id": "LF-13",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me queda en el mes?",
-  "en": "How much do I have left in the month?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "total",
-   "cifras": [
-    "$530.01"
-   ],
-   "sustancia": "El mes con «en». El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
-  }
- },
- {
-  "id": "LF-14",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto queda del mes?",
-  "en": "How much is left of the month?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "total",
-   "cifras": [
-    "$530.01"
-   ],
-   "sustancia": "La forma sin persona. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
-  }
- },
- {
-  "id": "LF-15",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me queda para cerrar el mes?",
-  "en": "How much do I have left to close the month?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "total",
-   "cifras": [
-    "$530.01"
-   ],
-   "sustancia": "Cerrar el mes con la queda por delante. El mes: entró $1,500.00, salió $969.99, quedan $530.01 para cerrar."
-  }
- },
- {
-  "id": "LF-16",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me queda para el año?",
-  "en": "How much do I have left for the year?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "total",
-   "cifras": [
-    "$1,590.03"
-   ],
-   "sustancia": "La canónica del año. El año: la queda de este mes repetida en los 3 meses que faltan = $1,590.03, con el supuesto dicho — proyección, no promesa."
-  }
- },
- {
-  "id": "LF-17",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me quedará para el año?",
-  "en": "How much will be left for the year?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "total",
-   "cifras": [
-    "$1,590.03"
-   ],
-   "sustancia": "El futuro del año en curso sigue siendo la proyección con su supuesto. El año: la queda de este mes repetida en los 3 meses que faltan = $1,590.03, con el supuesto dicho — proyección, no promesa."
-  }
- },
- {
-  "id": "LF-18",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me queda para fin de año?",
-  "en": "How much do I have left until the end of the year?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "total",
-   "cifras": [
-    "$1,590.03"
-   ],
-   "sustancia": "Fin de año como el año. El año: la queda de este mes repetida en los 3 meses que faltan = $1,590.03, con el supuesto dicho — proyección, no promesa."
-  }
- },
- {
-  "id": "LF-19",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me queda para el resto del año?",
-  "en": "How much do I have left for the rest of the year?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "total",
-   "cifras": [
-    "$1,590.03"
-   ],
-   "sustancia": "El resto del año. El año: la queda de este mes repetida en los 3 meses que faltan = $1,590.03, con el supuesto dicho — proyección, no promesa."
-  }
- },
- {
-  "id": "LF-20",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me queda en ahorros?",
-  "en": "How much do I have left in savings?",
-  "esperada": {
-   "tipo": "vecina",
-   "familia": "ahorros",
-   "cifras": [
-    "$300"
-   ],
-   "sustancia": "La silencio escrita de la familia: la queda EN ahorros pesa más que la queda a secas — es el stock, $300.00."
-  }
- },
- {
-  "id": "LF-21",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto tengo libre?",
-  "en": "How much do I have free?",
-  "esperada": {
-   "tipo": "vecina",
-   "familia": "total",
-   "cifras": [
-    "-$49.99"
-   ],
-   "sustancia": "Lo libre es la resta de free: en este libro da −$49.99 (la cuota que vence en 14 días contra un saldo sin declarar), y se dice con su signo."
-  }
- },
- {
-  "id": "LF-22",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Puedo gastar $100?",
-  "en": "Can I spend $100?",
-  "esperada": {
-   "tipo": "vecina",
-   "familia": "factibilidad",
-   "cifras": [
-    "$430.01"
-   ],
-   "sustancia": "El chequeo de un gasto es spend: quedan $430.01 del mes tras él."
-  }
- },
- {
-  "id": "LF-23",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto tengo en total?",
-  "en": "How much do I have in total?",
-  "esperada": {
-   "tipo": "vecina",
-   "familia": "total",
-   "cifras": [
-    "$830.01"
-   ],
-   "sustancia": "El total de todo el dinero ($830.01) no es la queda del mes ($530.01): las dos salen con la etiqueta «total» y se distinguen por su cifra y su resta."
-  }
- },
- {
-  "id": "LF-24",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me queda si gasto $100?",
-  "en": "How much do I have left if I spend $100?",
-  "esperada": {
-   "tipo": "vecina",
-   "familia": "hipotetico",
-   "cifras": [
-    "$430.01"
-   ],
-   "sustancia": "El «si gasto» es el hipotético sobre la queda: $530.01 − $100.00."
-  }
- },
- {
-  "id": "LF-25",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto puedo gastar hoy?",
-  "en": "How much can I spend today?",
-  "esperada": {
-   "tipo": "vecina",
-   "familia": "promedio",
-   "cifras": [
-    "$53"
-   ],
-   "sustancia": "El gasto de hoy es la vara del ritmo: $530.01 entre 10 días."
-  }
- },
- {
-  "id": "LF-26",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cómo terminaré el mes?",
-  "en": "How will I end the month?",
-  "esperada": {
-   "tipo": "vecina",
-   "familia": "sintesis",
-   "cifras": [
-    "$1,225.90"
-   ],
-   "sustancia": "El cierre proyectado del gasto sin el cuánto es síntesis: al ritmo de hoy, $1,225.90 de gasto contra los $250.00 del mes pasado."
-  }
- },
- {
-  "id": "LF-27",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me queda para la renta?",
-  "en": "How much do I have left for rent?",
-  "esperada": {
-   "tipo": "vecina",
-   "familia": "historia",
-   "cifras": [
-    "$450"
-   ],
-   "sustancia": "La queda PARA un concepto nombrado se lee como ese concepto en el mes: la renta de este mes, $450.00."
-  }
- },
- {
-  "id": "LF-28",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto le queda a mi hermano?",
-  "en": "How much does my brother have left?",
-  "esperada": {
-   "tipo": "abstencion",
-   "familia": "left",
-   "cifras": [],
-   "sustancia": "La queda de otra persona no vive en este libro: en inglés se declara falta; en español calla.",
-   "razon": "otra-familia"
-  }
- },
- {
-  "id": "LF-29",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me quedará el mes que viene?",
-  "en": "How much will I have left next month?",
-  "esperada": {
-   "tipo": "abstencion",
-   "familia": "left",
-   "cifras": [],
-   "sustancia": "El mes que viene no tiene líneas: su queda no se contesta con la de este mes disfrazada.",
-   "razon": "falta-dato"
-  }
- },
- {
-  "id": "LF-30",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me quedaba el mes pasado?",
-  "en": "How much did I have left last month?",
-  "esperada": {
-   "tipo": "abstencion",
-   "familia": "left",
-   "cifras": [],
-   "sustancia": "La queda pasada no es la lectura de hoy: el delegado no la sirve con la cifra de este mes.",
-   "razon": "otra-familia"
-  }
- },
- {
-  "id": "LF-31",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto le queda a Carlos en su cuenta?",
-  "en": "How much does Carlos have left in his account?",
-  "esperada": {
-   "tipo": "abstencion",
-   "familia": "left",
-   "cifras": [],
-   "sustancia": "La persona nombrada con su cuenta: su queda no se conoce ni se inventa.",
-   "razon": "nadie"
-  }
- },
- {
-  "id": "LF-32",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me queda por pagar?",
-  "en": "How much do I have left to pay?",
-  "esperada": {
-   "tipo": "abstencion",
-   "familia": "left",
-   "cifras": [],
-   "sustancia": "El «queda por pagar» es la deuda que falta pagar, no la queda del mes: la familia no lo sirve con los $530.01 (su casa es deudas).",
-   "razon": "otra-familia"
-  }
- },
- {
-  "id": "LF-33",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto le quedará a mi hermano el mes que viene?",
-  "en": "How much will my brother have left next month?",
-  "esperada": {
-   "tipo": "abstencion",
-   "familia": "left",
-   "cifras": [],
-   "sustancia": "Tercera persona y mes que viene: dos razones para callar.",
-   "razon": "nadie"
-  }
- },
- {
-  "id": "LF-34",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me queda para el año 2027?",
-  "en": "How much do I have left for 2027?",
-  "esperada": {
-   "tipo": "abstencion",
-   "familia": "left",
-   "cifras": [],
-   "sustancia": "El año nombrado que no es el corriente no se proyecta con este libro: la proyección de la familia es del año que corre.",
-   "razon": "falta-dato"
-  }
- },
- {
-  "id": "LF-35",
-  "familia": "left",
-  "clase": "construccion",
-  "es": "¿Cuánto me quedaba antes?",
-  "en": "How much did I have left before?",
-  "esperada": {
-   "tipo": "abstencion",
-   "familia": "left",
-   "cifras": [],
-   "sustancia": "El pasado vago no trae período: no hay queda que correr.",
-   "razon": "otra-familia"
-  }
- }
 ]

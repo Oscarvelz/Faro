@@ -13945,7 +13945,24 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
   const shareQ782 = /(cuanto aparto|cuanto aparte)\b/.test(folded)
     && amountsUp.length > 0
     && /(?:en|in) (\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|two|three|four|five|six|seven|eight|nine|ten|twelve) (meses|months)/.test(folded);
-  if (!tardaria && !gap && !reach && !whenForm && !paceGoal && !shareQ782 && !/(cuanto (tengo|debo|necesito|hay) que (ahorrar|guardar|apartar)|cuanto (debo|deberia|necesito) (ahorrar|apartar)|cuanto ahorrar|cuanto apartar|how much (do i|should i|would i) (need to )?(save(?! up)|set aside|put away|stash)|how much to save)/.test(folded)) return null;
+  /* OLA 828 (fallo de Oscar, 2026-12-10): LA TASA QUE DA LA
+   * PERSONA SE USA Y SE DICE. La cuenta ya lo hacía desde la
+   * ola 30 (ME-14), pero esta figura no llegaba a ella:
+   * «con un 12% de interés, ¿cuánto al mes pa tener 1,000 en
+   * 4 meses?» se la robaba la calculadora en español (el 12%
+   * de la cifra, como si fuera aritmética suelta) y callaba
+   * en inglés. La prescripción mensual con su cifra-meta y
+   * su plazo dichos es de la meta traiga tasa o no; si la
+   * trae, la cola la usa en el fondo y la nombra en el
+   * veredicto y en la nota, sin inventar ninguna cuando no
+   * viene. Sin cifra o sin plazo no hay cuenta que despejar
+   * y la puerta sigue cerrada. */
+  const shareQ828 = (/(cuanto (al mes|por mes|cada mes) (pa|para) (tener|juntar|llegar|completar)|cuanto (pongo|guardo|junto) (al mes|por mes|cada mes))/.test(folded)
+      || /how much (a month|per month|monthly|each month) to (have|reach|get to|hit|save up)/.test(folded)
+      || /how much (do i|should i) (put|save) (a month|per month|each month)/.test(folded))
+    && amountsUp.length > 0
+    && /(?:en|in) (\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|two|three|four|five|six|seven|eight|nine|ten|twelve) (meses|months)/.test(folded);
+  if (!tardaria && !gap && !reach && !whenForm && !paceGoal && !shareQ782 && !shareQ828 && !/(cuanto (tengo|debo|necesito|hay) que (ahorrar|guardar|apartar)|cuanto (debo|deberia|necesito) (ahorrar|apartar)|cuanto ahorrar|cuanto apartar|how much (do i|should i|would i) (need to )?(save(?! up)|set aside|put away|stash)|how much to save)/.test(folded)) return null;
   /* PROYECCIÓN (Regla de 50, 2026-12-03): «save up» (juntar) no
    * es «save» (cuánto ahorrar): la puerta de arriba ya no lo oye
    * como prescripción — «how much do I save up in a year?»
@@ -17817,6 +17834,63 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * secas sigue siendo el dinero de todos los días (LF-06):
    * solo el bolsillo CON banco o cuenta nombra la clase. */
   const classNamed = /(en (mis? |el |la )?(ahorr|retiro|emergencia|meta|cuentas?|banco)|de (mis? )?ahorros|in (my )?(savings|retirement|accounts?)|bolsillo (del|de la) (banco|cuenta)|bank pocket|pocket (at|in) the bank)/.test(folded);
+  /* OLA 827 (fallo de Oscar, 2026-12-10): «LO QUE QUEDA» ES
+   * PARTE DEL TOTAL, SALVO QUE NOMBRE UNA META. La queda del
+   * mes no es una familia suelta ni el bolsillo del ahorro:
+   * es una de las bolsas de esta casa, y se sirve con su
+   * caminata (lo que entró, lo que salió) y el total del que
+   * forma parte. La forma inglesa caía en ahorros con solo
+   * el bolsillo y la del mes pasado callaba en español o se
+   * desviaba al ritmo proyectado en inglés. Con una meta
+   * nombrada la pregunta ya mide una distancia y esta casa
+   * cede entera; el bolsillo o la clase nombrados mandan,
+   * como siempre en esta puerta. */
+  {
+    const goalNamed827 = /\b(meta|goal)\b/.test(folded) || /(para|pa) (juntar|llegar a)\b/.test(folded) || /\bto reach\b/.test(folded);
+    const pastLeft827 = /(mes pasado|last month)/.test(folded)
+      && /(cuanto me quedo|cuanto (me )?quedo|cuanto me quedaba|con cuanto (cerre|termine|quede|acabe)|cuanto sobro|how much did i end up with|how much was left|what did i end (up )?with|how much did i have left)/.test(folded);
+    const nowLeft827 = !pastLeft827 && (
+      /cuanto me queda (pa|para) (termina\w*|cerra\w*|acaba\w*|llega\w* a fin de|que acabe) (el|este)? ?mes/.test(folded)
+      || /cuanto me queda (este mes|a fin de mes|para fin de mes|pa fin de mes)/.test(folded)
+      || /how much (have i got|do i have|is) left (to (finish|end|close|get through) (the|this) month|this month|for (the|this) month|until (the )?end of (the|this) month)/.test(folded)
+      || /how much left (to (finish|end|close) (the|this) month|this month)/.test(folded));
+    if ((pastLeft827 || nowLeft827) && !goalNamed827 && !classNamed) {
+      const k827 = pastLeft827 ? prevKey(c.key) : c.key;
+      const r827 = readAdvisor(c.state, k827, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
+      const mes827 = MONTH_LABELS[String(Number(k827.slice(5, 7)))][c.lang === "en" ? 1 : 0];
+      if (pastLeft827) {
+        return {
+          kind: "answer", family: "total",
+          verdict: L(c.lang,
+            `El mes pasado te quedaron ${c.money(r827.left)} al final: en ${mes827} entraron ${c.money(r827.income)} y salieron ${c.money(r827.outTotal)}. Esa queda es parte de tu total, no una bolsa aparte.`,
+            `Last month you ended up with ${c.money(r827.left)}: in ${mes827}, ${c.money(r827.income)} came in and ${c.money(r827.outTotal)} went out. That left is part of your total, not a separate bag.`),
+          pieces: [
+            { label: L(c.lang, "Entró", "Came in"), minor: r827.income },
+            { label: L(c.lang, "Salió", "Went out"), minor: -r827.outTotal },
+            { label: L(c.lang, "Te quedó", "Left"), minor: r827.left },
+          ],
+          note: null, source: ["libros.lineas"], lines: 0,
+        };
+      }
+      const stock827 = savingsStock(c.state, c.key);
+      const nb827 = netBalance(c.state, c.today);
+      const total827 = r827.left + stock827.total + nb827.owed;
+      return {
+        kind: "answer", family: "total",
+        verdict: L(c.lang,
+          `Te quedan ${c.money(r827.left)} para terminar el mes: entraron ${c.money(r827.income)} y salieron ${c.money(r827.outTotal)}. Esa queda es parte de tu total de ${c.money(total827)}, con ${c.money(stock827.total)} en ahorros y ${c.money(nb827.owed)} que te deben.`,
+          `You have ${c.money(r827.left)} left to finish the month: ${c.money(r827.income)} came in and ${c.money(r827.outTotal)} went out. That left is part of your ${c.money(total827)} total, with ${c.money(stock827.total)} in savings and ${c.money(nb827.owed)} owed to you.`),
+        pieces: [
+          { label: L(c.lang, "Entró", "Came in"), minor: r827.income },
+          { label: L(c.lang, "Salió", "Went out"), minor: -r827.outTotal },
+          { label: L(c.lang, "Tu queda de hoy", "Your left today"), minor: r827.left },
+          { label: L(c.lang, "En total", "In total"), minor: total827 },
+        ],
+        note: null, source: ["central.queda", "libros.lineas", "ahorros.stock", "cobros.mideben"], lines: 0,
+        actions: reportDoor(c, "central.queda", "Ver mi Queda en Central", "See my Left in Central"),
+      };
+    }
+  }
   /* OLA 663 (examen sellado, cifras de total): LA PLATA NO EXISTÍA
    * PARA ESTA PUERTA. «sumame toda mi plata», «toda mi plata
    * junta, ¿a cuánto llega?», «mi plata toda cuanto es» y «¿cuánta

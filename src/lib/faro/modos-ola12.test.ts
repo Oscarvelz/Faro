@@ -366,6 +366,7 @@ const CARAS: Record<string, [Clase, string]> = {
   "lib/faro/ask.ts:leftAnswer:reading.outTotal": ["movimiento", "«Salió»: el total del río nombrado como salida junto a «Entró», nunca como gasto a secas"],
   "lib/faro/ask.ts:spendAnswer:reading.outTotal": ["interna", "la guarda del mes vacío (1.3.622) lee la salida total del mes solo para declarar el vacío antes de juzgar el gasto; la cifra no se presenta"],
   "lib/faro/ask2.ts:figuradaAnswer:reading.outTotal": ["movimiento", "la pieza «Lo que salió este mes» de la foto figurada (Ola 721) nombra el total del río como salida junto a «Lo que entró», para que el porqué despliegue el juicio entero; nunca como gasto a secas"],
+  "lib/faro/ask2.ts:totalTodoAnswer:r827.outTotal": ["movimiento", "la caminata de la queda (Ola 827, fallo de Oscar): «salieron» junto a «entraron» en el veredicto y la pieza «Salió», el total del río como movimiento; nunca como gasto a secas"],
   "lib/faro/ask2.ts:ahorrosAnswer:sum.savingsFlow": ["movimiento", "la nota de ahorros del banco nombra el flujo como «flujo hacia el ahorro»: el apartado nombrado en la respuesta"],
   "lib/faro/ask2.ts:ahorrosAnswer:sum.spend": ["gasto", "el juicio de las dos cosas (Ola 60, puerto 1.3.452) mide el gasto del mes contra lo que entró: monthTotals.spend, solo-gasto por construcción, nombrado como «el gasto» en la respuesta"],
   "lib/faro/ask2.ts:compararAnswer:a.spend": ["gasto", "la comparación de gastos del banco lee el spend de cada lado: solo-gasto en ambos lados"],

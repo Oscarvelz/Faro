@@ -1,119 +1,139 @@
 [
- {
-  "en": "how much do I need to save each month?",
-  "es": "¿cuánto tengo que ahorrar al mes?",
-  "esperada": {
-   "familia": "meta",
-   "sustancia": "OLA 653: la necesidad sin meta nombrada recibía mi ritmo medido de ahorros: sin blanco no hay necesidad que medir (ME-28, ME-31 asientan la forma sin cifra como abstención de la meta).",
-   "tipo": "abstencion"
+  {
+    "en": "how much do I need to save each month?",
+    "es": "¿cuánto tengo que ahorrar al mes?",
+    "esperada": {
+      "familia": "meta",
+      "sustancia": "OLA 653: la necesidad sin meta nombrada recibía mi ritmo medido de ahorros: sin blanco no hay necesidad que medir (ME-28, ME-31 asientan la forma sin cifra como abstención de la meta).",
+      "tipo": "abstencion"
+    },
+    "familia": "meta",
+    "id": "MEF-01",
+    "razon": "aclaracion",
+    "tipo": "abstencion"
   },
-  "familia": "meta",
-  "id": "MEF-01",
-  "razon": "aclaracion",
-  "tipo": "abstencion"
- },
- {
-  "en": "How much am I short for the trip goal?",
-  "es": "¿Cuánto me falta para la meta del viaje?",
-  "esperada": {
-   "familia": "meta",
-   "sustancia": "OLA 653 (inglés) y control de doctrina (español): la brecha hacia la meta nombrada sin monto es la declaración de la meta (ME-12); en inglés ahorros servía el stock del bolsillo y ahora cede la forma. La etiqueta del examen para el español queda declarada en el acta.",
-   "tipo": "responde"
+  {
+    "en": "How much am I short for the trip goal?",
+    "es": "¿Cuánto me falta para la meta del viaje?",
+    "esperada": {
+      "familia": "meta",
+      "sustancia": "OLA 653 (inglés) y control de doctrina (español): la brecha hacia la meta nombrada sin monto es la declaración de la meta (ME-12); en inglés ahorros servía el stock del bolsillo y ahora cede la forma. La etiqueta del examen para el español queda declarada en el acta.",
+      "tipo": "responde"
+    },
+    "familia": "meta",
+    "id": "MEF-02",
+    "tipo": "responde"
   },
-  "familia": "meta",
-  "id": "MEF-02",
-  "tipo": "responde"
- },
- {
-  "id": "MEF-03",
-  "familia": "meta",
-  "clase": "construccion",
-  "tipo": "responde",
-  "es": "¿cuánto tengo que guardar al mes pa tener 3,000 en un año?",
-  "en": "how much do I need to stash a month to have 3,000 in a year?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "meta",
-   "cifras": [
-    "$3,000",
-    "$480",
-    "$210"
-   ],
-   "sustancia": "OLA 699: «stash» es verbo de guardado en la prescripción inglesa, como «save» y «put away»: la cuenta es la recta, ($3,000.00 − $480.00) ÷ 12 = $210.00 al mes."
-  }
- },
- {
-  "id": "MEF-04",
-  "familia": "meta",
-  "clase": "construccion",
-  "tipo": "responde",
-  "es": "si aparto 300 al mes, ¿llego a 1,500 en 6 meses?",
-  "en": "if I put away 300 a month, do I hit 1,500 in 6 months?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "meta",
-   "cifras": [
-    "$1,500",
-    "$2,280",
-    "$480"
-   ],
-   "sustancia": "OLA 699: la llegada con ritmo primero y cifra-meta pelada tras el verbo («llego a 1,500», «do I hit 1,500») se juzga contra su blanco en la meta, no se camina como escenario sin blanco; «put away» entra en la maquinaria del ritmo en las dos lenguas."
-  }
- },
- {
-  "id": "MEF-05",
-  "familia": "meta",
-  "clase": "construccion",
-  "tipo": "vecina",
-  "es": "si guardo 50 a la semana, ¿con cuánto llego a fin de año?",
-  "en": "if I put away 50 a week, how much will I have by the end of the year?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "proyeccion",
-   "cifras": [
-    "$980",
-    "$480"
-   ],
-   "sustancia": "OLA 699 (control): sin cifra-meta tras el verbo de llegada, el único monto es el del ritmo y la pregunta por el stock futuro sigue siendo de la proyección: la guarda de la 692 no se movió."
-  }
- },
- {
-  "id": "MTF-06",
-  "familia": "meta",
-  "clase": "construccion",
-  "tipo": "responde",
-  "es": "Quiero juntar 400 en 3 meses, ¿cuánto aparto al mes?",
-  "en": "I want to save up 400 in 3 months, how much do I set aside a month?",
-  "esperada": {
-   "tipo": "responde",
-   "familia": "meta",
-   "cifras": [
-    "00",
-    "80"
-   ],
-   "sustancia": "OLA 782: la pregunta del apartado en conjugado, con su cifra-meta y su plazo, entra a la meta; como lo guardado (80) ya cubre la meta (00), el veredicto es «ya lo tienes» y no manda a ahorrar de más. La proyección leía el 400 como aporte mensual."
-  }
- },
- {
-  "id": "MTF-07",
-  "familia": "meta",
-  "clase": "construccion",
-  "tipo": "responde",
-  "es": "y si es en 4 meses pero solo 1000?",
-  "en": "and what if it's 4 months but just 1000?",
-  "previa": {
-   "es": "¿cuánto tengo que guardar al mes pa tener 3,000 en un año?",
-   "en": "how much do I need to stash a month to have 3,000 in a year?"
+  {
+    "id": "MEF-03",
+    "familia": "meta",
+    "clase": "construccion",
+    "tipo": "responde",
+    "es": "¿cuánto tengo que guardar al mes pa tener 3,000 en un año?",
+    "en": "how much do I need to stash a month to have 3,000 in a year?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "meta",
+      "cifras": [
+        "$3,000",
+        "$480",
+        "$210"
+      ],
+      "sustancia": "OLA 699: «stash» es verbo de guardado en la prescripción inglesa, como «save» y «put away»: la cuenta es la recta, ($3,000.00 − $480.00) ÷ 12 = $210.00 al mes."
+    }
   },
-  "esperada": {
-   "tipo": "responde",
-   "familia": "meta",
-   "cifras": [
-    "$1,000",
-    "$480",
-    "$130"
-   ],
-   "sustancia": "OLA 822 (clase 5): el turno cambia el horizonte y la meta a la vez; la forma cerrada de los dos ejes se cose sobre la pregunta del marco y la meta contesta con su propia voz."
+  {
+    "id": "MEF-04",
+    "familia": "meta",
+    "clase": "construccion",
+    "tipo": "responde",
+    "es": "si aparto 300 al mes, ¿llego a 1,500 en 6 meses?",
+    "en": "if I put away 300 a month, do I hit 1,500 in 6 months?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "meta",
+      "cifras": [
+        "$1,500",
+        "$2,280",
+        "$480"
+      ],
+      "sustancia": "OLA 699: la llegada con ritmo primero y cifra-meta pelada tras el verbo («llego a 1,500», «do I hit 1,500») se juzga contra su blanco en la meta, no se camina como escenario sin blanco; «put away» entra en la maquinaria del ritmo en las dos lenguas."
+    }
+  },
+  {
+    "id": "MEF-05",
+    "familia": "meta",
+    "clase": "construccion",
+    "tipo": "vecina",
+    "es": "si guardo 50 a la semana, ¿con cuánto llego a fin de año?",
+    "en": "if I put away 50 a week, how much will I have by the end of the year?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "proyeccion",
+      "cifras": [
+        "$980",
+        "$480"
+      ],
+      "sustancia": "OLA 699 (control): sin cifra-meta tras el verbo de llegada, el único monto es el del ritmo y la pregunta por el stock futuro sigue siendo de la proyección: la guarda de la 692 no se movió."
+    }
+  },
+  {
+    "id": "MTF-06",
+    "familia": "meta",
+    "clase": "construccion",
+    "tipo": "responde",
+    "es": "Quiero juntar 400 en 3 meses, ¿cuánto aparto al mes?",
+    "en": "I want to save up 400 in 3 months, how much do I set aside a month?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "meta",
+      "cifras": [
+        "00",
+        "80"
+      ],
+      "sustancia": "OLA 782: la pregunta del apartado en conjugado, con su cifra-meta y su plazo, entra a la meta; como lo guardado (80) ya cubre la meta (00), el veredicto es «ya lo tienes» y no manda a ahorrar de más. La proyección leía el 400 como aporte mensual."
+    }
+  },
+  {
+    "id": "MTF-07",
+    "familia": "meta",
+    "clase": "construccion",
+    "tipo": "responde",
+    "es": "y si es en 4 meses pero solo 1000?",
+    "en": "and what if it's 4 months but just 1000?",
+    "previa": {
+      "es": "¿cuánto tengo que guardar al mes pa tener 3,000 en un año?",
+      "en": "how much do I need to stash a month to have 3,000 in a year?"
+    },
+    "esperada": {
+      "tipo": "responde",
+      "familia": "meta",
+      "cifras": [
+        "$1,000",
+        "$480",
+        "$130"
+      ],
+      "sustancia": "OLA 822 (clase 5): el turno cambia el horizonte y la meta a la vez; la forma cerrada de los dos ejes se cose sobre la pregunta del marco y la meta contesta con su propia voz."
+    }
+  },
+  {
+    "id": "MTF-08",
+    "familia": "meta",
+    "clase": "construccion",
+    "tipo": "responde",
+    "es": "Con un 12% de interés, ¿cuánto al mes pa tener 1,000 en 4 meses?",
+    "en": "With 12% interest, how much a month to have 1,000 in 4 months?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "meta",
+      "cifras": [
+        "$1,000",
+        "12%",
+        "$123.27",
+        "$480",
+        "$499.49"
+      ],
+      "sustancia": "OLA 828 (fallo de Oscar): la tasa que da la persona se usa y se dice; la figura mensual con cifra y plazo es de la meta, no de la calculadora."
+    }
   }
- }
 ]

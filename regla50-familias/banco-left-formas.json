@@ -1,90 +1,127 @@
 [
- {
-  "en": "How many days do I have left until the year ends?",
-  "es": "¿Cuánto me queda pa que acabe el año, en días?",
-  "esperada": {
-   "razon": "nadie",
-   "sustancia": "OLA 648: la queda pedida en días no es una suma de dinero — recibía el total (en español) y la proyección del año (en inglés) con la etiqueta de los días; el denominador manda y las dos casas del total y del delegado ceden.",
-   "tipo": "abstencion"
+  {
+    "en": "How many days do I have left until the year ends?",
+    "es": "¿Cuánto me queda pa que acabe el año, en días?",
+    "esperada": {
+      "razon": "nadie",
+      "sustancia": "OLA 648: la queda pedida en días no es una suma de dinero — recibía el total (en español) y la proyección del año (en inglés) con la etiqueta de los días; el denominador manda y las dos casas del total y del delegado ceden.",
+      "tipo": "abstencion"
+    },
+    "familia": "left",
+    "id": "LFF-01",
+    "razon": "nadie",
+    "tipo": "abstencion"
   },
-  "familia": "left",
-  "id": "LFF-01",
-  "razon": "nadie",
-  "tipo": "abstencion"
- },
- {
-  "en": "How much do I have left on the card?",
-  "es": "¿Cuánto me queda en la tarjeta?",
-  "esperada": {
-   "familia": "deudas",
-   "sustancia": "OLA 648 (vecina deudas): la cola de tarjeta es de la puerta del crédito disponible (doctrina TT-07) — sin tarjeta anotada nombra el hueco con su veredicto, y con tarjeta sirve su disponible; antes servía la queda del mes como si fuera la de la tarjeta.",
-   "tipo": "responde"
+  {
+    "en": "How much do I have left on the card?",
+    "es": "¿Cuánto me queda en la tarjeta?",
+    "esperada": {
+      "familia": "deudas",
+      "sustancia": "OLA 648 (vecina deudas): la cola de tarjeta es de la puerta del crédito disponible (doctrina TT-07) — sin tarjeta anotada nombra el hueco con su veredicto, y con tarjeta sirve su disponible; antes servía la queda del mes como si fuera la de la tarjeta.",
+      "tipo": "responde"
+    },
+    "familia": "left",
+    "id": "LFF-02",
+    "tipo": "vecina"
   },
-  "familia": "left",
-  "id": "LFF-02",
-  "tipo": "vecina"
- },
- {
-  "en": "How much vacation do I have left?",
-  "es": "¿Cuánto me queda de vacaciones?",
-  "esperada": {
-   "razon": "nadie",
-   "sustancia": "OLA 648: las vacaciones son un haber que no es dinero y no vive en el libro; la queda del mes se servía con su etiqueta, y ahora la frase cede en las dos casas.",
-   "tipo": "abstencion"
+  {
+    "en": "How much vacation do I have left?",
+    "es": "¿Cuánto me queda de vacaciones?",
+    "esperada": {
+      "razon": "nadie",
+      "sustancia": "OLA 648: las vacaciones son un haber que no es dinero y no vive en el libro; la queda del mes se servía con su etiqueta, y ahora la frase cede en las dos casas.",
+      "tipo": "abstencion"
+    },
+    "familia": "left",
+    "id": "LFF-03",
+    "razon": "nadie",
+    "tipo": "abstencion"
   },
-  "familia": "left",
-  "id": "LFF-03",
-  "razon": "nadie",
-  "tipo": "abstencion"
- },
- {
-  "en": "How much do I have left?",
-  "es": "¿Cuánto me queda?",
-  "esperada": {
-   "cifras": [
-    "$530.01"
-   ],
-   "familia": "total",
-   "sustancia": "OLA 648 (control): la queda desnuda sigue entera — $530.01 para cerrar el mes.",
-   "tipo": "responde"
+  {
+    "en": "How much do I have left?",
+    "es": "¿Cuánto me queda?",
+    "esperada": {
+      "cifras": [
+        "$530.01"
+      ],
+      "familia": "total",
+      "sustancia": "OLA 648 (control): la queda desnuda sigue entera — $530.01 para cerrar el mes.",
+      "tipo": "responde"
+    },
+    "familia": "left",
+    "id": "LFF-04",
+    "tipo": "responde"
   },
-  "familia": "left",
-  "id": "LFF-04",
-  "tipo": "responde"
- },
- {
-  "clase": "construccion",
-  "en": "what's left over from October?",
-  "es": "¿cuánto me sobra de octubre?",
-  "esperada": {
-   "cifras": [
-    "$530.01"
-   ],
-   "familia": "total",
-   "sustancia": "OLA 731 (clase 4, las formas selladas de S-promedio-10 y S-sintesis-09): la sobra con el mes nombrado es la queda de ese mes ($530.01 en este libro), no la resta de lo libre; la sobra a secas sigue en free (FR-05).",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "what's left over from October?",
+    "es": "¿cuánto me sobra de octubre?",
+    "esperada": {
+      "cifras": [
+        "$530.01"
+      ],
+      "familia": "total",
+      "sustancia": "OLA 731 (clase 4, las formas selladas de S-promedio-10 y S-sintesis-09): la sobra con el mes nombrado es la queda de ese mes ($530.01 en este libro), no la resta de lo libre; la sobra a secas sigue en free (FR-05).",
+      "tipo": "responde"
+    },
+    "familia": "left",
+    "id": "LFF-05"
   },
-  "familia": "left",
-  "id": "LFF-05"
- },
- {
-  "id": "LFF-06",
-  "familia": "left",
-  "clase": "construccion",
-  "tipo": "responde",
-  "es": "y pal año?",
-  "en": "and for the year?",
-  "previa": {
-   "es": "¿cuánto me queda pa terminar el mes?",
-   "en": "how much have I got left to finish the month?"
+  {
+    "id": "LFF-06",
+    "familia": "left",
+    "clase": "construccion",
+    "tipo": "responde",
+    "es": "y pal año?",
+    "en": "and for the year?",
+    "previa": {
+      "es": "¿cuánto me queda pa terminar el mes?",
+      "en": "how much have I got left to finish the month?"
+    },
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$530.01"
+      ],
+      "sustancia": "OLA 825 (clase 5): el turno estira la queda del mes al año; se sirve la proyección etiquetada con su supuesto dicho, no una promesa."
+    }
   },
-  "esperada": {
-   "tipo": "responde",
-   "familia": "total",
-   "cifras": [
-    "$530.01"
-   ],
-   "sustancia": "OLA 825 (clase 5): el turno estira la queda del mes al año; se sirve la proyección etiquetada con su supuesto dicho, no una promesa."
+  {
+    "id": "LFF-07",
+    "familia": "left",
+    "clase": "construccion",
+    "tipo": "responde",
+    "es": "¿cuánto me queda pa terminar el mes?",
+    "en": "how much have I got left to finish the month?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$530.01",
+        "$1,500",
+        "$969.99",
+        "$830.01"
+      ],
+      "sustancia": "OLA 827 (fallo de Oscar): lo que queda es parte del total salvo que nombre una meta; se sirve con su caminata y el total del que forma parte, en los dos idiomas."
+    }
+  },
+  {
+    "id": "LFF-08",
+    "familia": "left",
+    "clase": "construccion",
+    "tipo": "responde",
+    "es": "¿Y el mes pasado cuánto me quedó al final?",
+    "en": "And last month how much did I end up with?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "total",
+      "cifras": [
+        "$1,150",
+        "$1,500",
+        "$350"
+      ],
+      "sustancia": "OLA 827: la queda con que cerró el mes pasado, con su caminata; antes callaba en español y se desviaba al ritmo en inglés."
+    }
   }
- }
 ]

@@ -50,6 +50,58 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.830",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "La campana, en su línea",
+      en: "The Bell, On Its Line",
+    },
+    points: {
+      es: ["La campana de avisos es un poco más chica y va un poco más arriba: la línea de arriba le pasa ahora por el centro, como debía sentarse."],
+      en: ["The notices bell is a little smaller and sits a little higher: the line above now runs through its center, the way it was meant to seat."],
+    },
+  },
+  {
+    version: "1.3.829",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "El súper del primer mes es necesidad",
+      en: "First-Month Groceries Are a Need",
+    },
+    points: {
+      es: ["La comida de tu primer mes en el libro ya cuenta como necesidad por su categoría, aunque todavía no tenga historia: la regla 50·30·20 y tu colchón la leen donde va."],
+      en: ["Groceries in your first month in the book now count as a need by their category, even with no history yet: the 50·30·20 rule and your cushion read them where they belong."],
+    },
+  },
+  {
+    version: "1.3.828",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Tu tasa se usa y se dice",
+      en: "Your Rate Is Used and Said",
+    },
+    points: {
+      es: ["«Con un 12% de interés, ¿cuánto al mes para tener 1,000 en 4 meses?» ya hace la cuenta de la meta con la tasa que trajiste, nombrada en la respuesta. Sin tasa, no inventa ninguna."],
+      en: ["“With 12% interest, how much a month to have 1,000 in 4 months?” now runs the goal math with the rate you brought, named in the answer. With no rate, it invents none."],
+    },
+  },
+  {
+    version: "1.3.827",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Lo que queda, con su caminata",
+      en: "What's Left, With Its Walk",
+    },
+    points: {
+      es: ["«¿Cuánto me queda para terminar el mes?» contesta la queda con lo que entró y lo que salió, como parte de tu total. Y la del mes pasado se mide en su mes: con cuánto cerró, no con la cifra de hoy."],
+      en: ["“How much have I got left to finish the month?” answers with what came in and what went out, as part of your total. Last month's is measured in its own month: what it closed with, not today's figure."],
+    },
+  },
+  {
     version: "1.3.826",
     date: "2026-12-10",
     level: "menor",

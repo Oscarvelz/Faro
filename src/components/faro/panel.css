@@ -12,14 +12,22 @@
    pasa por el centro de la burbuja; medido en el banco: la línea va
    a 109px y el punto mide 36, de ahí top: 91px — al integrar, se
    ancla a la divisora, no al número). Sin cuenta duerme a media
-   presencia; con cuenta, entera. */
+   presencia; con cuenta, entera.
+   OLA 830 (Oscar, 2026-12-10, con su captura del tema cyberpunk:
+   «a little bit smaller and move it a little bit higher, to seat
+   the icon in the middle of the line better»): en su teléfono el
+   centro de la burbuja iba unos 5px por debajo del centro de la
+   línea de peligro, medido sobre la captura. La burbuja baja de
+   36 a 32 y su centro sube esos 5px (top 88), para que la línea
+   le pase por el medio; la campana y la insignia bajan con ella
+   en la misma proporción. */
 .panel-handle {
   position: fixed;
   left: .55rem;
-  top: 91px;
+  top: 88px;
   z-index: 60;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   display: flex;
   align-items: center;
@@ -32,19 +40,19 @@
   cursor: pointer;
   box-shadow: 0 4px 14px rgb(0 0 0 / .28);
 }
-.panel-handle svg { width: 17px; height: 17px; color: var(--accent, #b45309); }
+.panel-handle svg { width: 15px; height: 15px; color: var(--accent, #b45309); }
 .panel-handle.has-count { opacity: 1; }
 .panel-count {
   position: absolute;
-  top: -5px;
-  right: -5px;
-  min-width: 18px;
-  height: 18px;
+  top: -4px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
   padding: 0 .2rem;
   border-radius: 999px;
   background: var(--accent, #b45309);
   color: var(--accent-fg, #fff);
-  font-size: .66rem;
+  font-size: .62rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
