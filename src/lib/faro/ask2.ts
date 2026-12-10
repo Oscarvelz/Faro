@@ -19436,6 +19436,7 @@ function relatorAnswer(c: Ctx, folded: string): BankResult | null {
  * suscripciones tengo?»: el conteo y la cadencia de un filtro, desde
  * las fechas reales de sus líneas. */
 function frecuenciaAnswer(c: Ctx, folded: string): BankResult | null {
+  if (/cuantas veces es/.test(folded)) return null; // 850: la razón entre dos cosas no es su frecuencia
   /* REGLA DE 50 DE CARGO: la pregunta por el DOBLE COBRO de
    * un cargo («was I charged twice for Internet?», «¿me
    * cobraron dos veces el Streaming?») no es un conteo de
@@ -20508,11 +20509,11 @@ function composicionDeriva847(c: Ctx, folded: string): BankResult | null {
       note: null, source: ["cobros.mideben"], lines: gente.length };
   }
   if (/^(suma|sumale|add)\b/.test(folded.replace(/^[¿¡\s]+/, "")) || /\b(suma|sumale)\b.*\b(y|a)\b/.test(folded)) {
-    const xs = conceptos847().slice(0, 2);
+    const xs = conceptos847().slice(0, 3);
     if (xs.length < 2) return null;
     const total = xs.reduce((a, x) => a + x.total, 0);
     return { kind: "answer", family: "calculadora",
-      verdict: L(c.lang, `Este mes, «${xs[0].name}» ${c.money(xs[0].total)} y «${xs[1].name}» ${c.money(xs[1].total)} suman ${c.money(total)}.`, `This month, "${xs[0].name}" ${c.money(xs[0].total)} and "${xs[1].name}" ${c.money(xs[1].total)} add up to ${c.money(total)}.`),
+      verdict: L(c.lang, `Este mes, ${xs.map((x) => `«${x.name}» ${c.money(x.total)}`).join(", ")} suman ${c.money(total)}.`, `This month, ${xs.map((x) => `"${x.name}" ${c.money(x.total)}`).join(", ")} add up to ${c.money(total)}.`),
       pieces: xs.map((x) => ({ label: x.name, minor: x.total })), note: null, source: ["historial.stream"], lines: xs.reduce((a, x) => a + x.n, 0) };
   }
   if (/(es el doble|is (it )?double|twice)/.test(folded)) {
@@ -20937,6 +20938,139 @@ function dictado849(c: Ctx, folded: string): BankResult | null {
       ? L(c.lang, `Si es tu gasto, por esto: ${xs.map(([n, x]) => `«${n}» ${c.money(x)}`).join(", ")}. El mes va en ${c.money(s849.spend)}. Si me hablabas de otra cifra, dime cuál y te la abro.`, `If it's your spending, because of this: ${xs.map(([n, x]) => `"${n}" ${c.money(x)}`).join(", ")}. The month is at ${c.money(s849.spend)}. If you meant another figure, name it and I'll open it.`)
       : L(c.lang, "¿Tanto de qué? Dime la cifra y te la abro.", "So much of what? Name the figure and I'll open it."),
       xs.map(([n, x]) => ({ label: n, minor: x })), "historial.stream", gasto.length);
+  }
+  return null;
+}
+
+/* OLA 850 (PENDIENTES-ASESOR re-verificado contra la 849): lo
+ * que sobrevivió a los ejes. La lista de préstamos y acreedores,
+ * las fechas de vencimiento, la ventana con rango dicho (que
+ * servía el mes entero), la diferencia y las veces entre dos
+ * cosas, lo que falta para saldar, si aparto menos, una partida
+ * entre dos meses, los lugares del dinero, la suma de tres y las
+ * gracias. */
+function pendientes850(c: Ctx, folded: string): BankResult | null {
+  const desnuda = folded.replace(/^[¿¡\s]+/, "").replace(/[?!\s]+$/, "");
+  const valor = (l: Line) => convertMinor(l.amountMinor, l.currency, c.display, c.rateE4);
+  const r = (family: BankFamilyId, verdict: string, pieces: { label: string; minor: number }[] = [], source = "historial.stream", lines = 0): BankResult =>
+    ({ kind: "answer", family, verdict, pieces, note: null, source: [source], lines });
+  const mes = monthLines(c.state, c.key).filter((l) => l.active && !l.rest && !l.xfer);
+  const gasto = mes.filter((l) => isSpendLine(c.state.structure, l));
+  const cosas = (en: Line[]) => {
+    const por = new Map<string, { name: string; total: number; n: number }>();
+    for (const l of en) {
+      const k = foldQ(l.concept || "");
+      const x = por.get(k) ?? { name: l.concept, total: 0, n: 0 };
+      x.total += valor(l); x.n += 1; por.set(k, x);
+      const nombre = c.names.cat(l.categoryId), kk = foldQ(nombre);
+      if (kk && !por.has(kk)) {
+        const ls = en.filter((y) => y.categoryId === l.categoryId);
+        por.set(kk, { name: nombre, total: ls.reduce((a, y) => a + valor(y), 0), n: ls.length });
+      }
+    }
+    return [...por.entries()].map(([k, x]) => ({ ...x, at: Math.min(...k.split(/[^a-z0-9]+/).filter((w) => w.length >= 4)
+      .map((w) => { const i = folded.search(new RegExp(`(^|[^a-z0-9])${w.slice(0, Math.max(4, w.length - 3))}`)); return i < 0 ? 999 : i; }), 999) }))
+      .filter((x) => x.at < 999).sort((a, b) => a.at - b.at);
+  };
+  const MESES850 = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+  // Las gracias a solas callan (el turno nulo del hilo, advisorname): no se contestan aquí.
+  if (/^(ey|hey)$/.test(desnuda)) {
+    return r("social", L(c.lang, "Dime. ¿Qué miramos de tu dinero?", "Tell me. What shall we look at in your money?"), [], "asesor.lectura");
+  }
+  if (/(cuales son mis prestamos|mis prestamos$|quienes son mis acreedores|what are my loans|who are my creditors)/.test(folded)) {
+    const deudas = planDebts(c.state, c.today).slice().sort((a, b) => b.left - a.left);
+    return r("deudas", deudas.length
+      ? L(c.lang, `Tus deudas vivas: ${deudas.map((d) => `${d.name} ${c.money(d.left)}${d.card ? " (tarjeta)" : ""}`).join(", ")}. En total ${c.money(deudas.reduce((a, d) => a + d.left, 0))}.`, `Your live debts: ${deudas.map((d) => `${d.name} ${c.money(d.left)}${d.card ? " (card)" : ""}`).join(", ")}. In all ${c.money(deudas.reduce((a, d) => a + d.left, 0))}.`)
+      : L(c.lang, "No tienes préstamos ni deudas vivas en el libro.", "You have no live loans or debts in the book."),
+      deudas.slice(0, 5).map((d) => ({ label: d.name, minor: d.left })), "cobros.debo", deudas.length);
+  }
+  if (/(fechas de vencimiento|cuando vence cada|due dates)/.test(folded)) {
+    const vs = duesWindow(c.state, 366, c.today).slice(0, 6);
+    return r("agenda", vs.length
+      ? L(c.lang, `Tus vencimientos, en orden: ${vs.map((v) => `${v.name} el ${fmtFecha(c, v.on)}${v.amt !== null ? `, ${c.money(v.amt)}` : ", sin monto de cuota anotado"}`).join("; ")}.`, `Your due dates, in order: ${vs.map((v) => `${v.name} on ${fmtFecha(c, v.on)}${v.amt !== null ? `, ${c.money(v.amt)}` : ", no installment amount recorded"}`).join("; ")}.`)
+      : L(c.lang, "No tienes vencimientos anotados en el libro.", "You have no due dates recorded in the book."),
+      vs.filter((v) => v.amt !== null).map((v) => ({ label: v.name, minor: v.amt as number })), "cobros.cuotas", vs.length);
+  }
+  const rango = folded.match(/(?:desde el|del|entre el|from) (\d{1,2})(?:\s*(?:y el|al|hasta el|a el|to|and)\s*(\d{1,2}))?(?: de ([a-z]+))?/)
+    || folded.match(/hasta el (\d{1,2})(?: de ([a-z]+))?/);
+  if (rango && /(gaste|gasto|spent|spending|entro|ingreso)/.test(folded) && /(desde|entre|hasta|del \d)/.test(folded)) {
+    const hastaSolo = /^.*hasta el/.test(folded) && !/(desde|entre|del \d)/.test(folded);
+    const mesNombre = (rango[3] || rango[2] || "") as string;
+    const mi = MESES850.indexOf(mesNombre);
+    const ks = Object.keys(c.state.months).sort();
+    const k = mi >= 0 ? ks.filter((x) => Number(x.slice(5, 7)) === mi + 1).pop() ?? c.key : c.key;
+    if (Number(rango[1]) < 1 || Number(rango[1]) > 31) return null;
+    const d1 = hastaSolo ? 1 : Number(rango[1]);
+    const d2 = hastaSolo ? Number(rango[1]) : Number(rango[2]) || 31;
+    const ingresos = /(entro|ingreso|gane)/.test(folded);
+    const ls = monthLines(c.state, k).filter((l) => l.active && !l.rest && !l.xfer
+      && (ingresos ? l.kind.startsWith("income") : isSpendLine(c.state.structure, l))
+      && Number(lineDate(l).slice(8, 10)) >= d1 && Number(lineDate(l).slice(8, 10)) <= d2);
+    const total = ls.reduce((a, l) => a + valor(l), 0);
+    return r("historia", L(c.lang,
+      `Del ${d1} al ${Math.min(d2, 31)} de ${k} ${ingresos ? "te entraron" : "gastaste"} ${c.money(total)}, en ${ls.length} ${ls.length === 1 ? "anotación" : "anotaciones"} con fecha en esa ventana.`,
+      `From the ${d1} to the ${Math.min(d2, 31)} of ${k}, ${ingresos ? "you took in" : "you spent"} ${c.money(total)}, in ${ls.length} dated ${ls.length === 1 ? "entry" : "entries"} in that window.`),
+      [{ label: `${k} ${d1}-${Math.min(d2, 31)}`, minor: total }], "historial.stream", ls.length);
+  }
+  if (/(diferencia entre|cuantas veces es|difference between|how many times is)/.test(folded)) {
+    const xs = cosas(gasto).slice(0, 2);
+    if (xs.length < 2) return null;
+    const veces = /(veces|times)/.test(folded);
+    const razon = xs[1].total > 0 ? Math.round((xs[0].total / xs[1].total) * 10) / 10 : 0;
+    return r("comparar", veces
+      ? L(c.lang, `Este mes «${xs[0].name}» (${c.money(xs[0].total)}) es ${String(razon).replace(".", ",")} veces «${xs[1].name}» (${c.money(xs[1].total)}).`, `This month "${xs[0].name}" (${c.money(xs[0].total)}) is ${razon} times "${xs[1].name}" (${c.money(xs[1].total)}).`)
+      : L(c.lang, `Este mes «${xs[0].name}» va en ${c.money(xs[0].total)} y «${xs[1].name}» en ${c.money(xs[1].total)}: ${c.money(Math.abs(xs[0].total - xs[1].total))} de diferencia.`, `This month "${xs[0].name}" is at ${c.money(xs[0].total)} and "${xs[1].name}" at ${c.money(xs[1].total)}: ${c.money(Math.abs(xs[0].total - xs[1].total))} apart.`),
+      xs.map((x) => ({ label: x.name, minor: x.total })), "historial.stream", gasto.length);
+  }
+  if (/(me falta para (saldar|pagar todo|pagarla)|to pay (it|everything) off)/.test(folded)) {
+    const deudas = planDebts(c.state, c.today);
+    const tarjeta = /tarjeta|card/.test(folded) ? deudas.filter((d) => d.card) : deudas;
+    const total = tarjeta.reduce((a, d) => a + d.left, 0);
+    const guardado = savingsStock(c.state, c.key).total;
+    return r("deudas", total
+      ? L(c.lang, `Para saldar${/tarjeta/.test(folded) ? " tus tarjetas" : " todo"} hoy faltan ${c.money(total)}. Guardado tienes ${c.money(guardado)}: ${guardado >= total ? "alcanza, si decides usarlo así" : `te faltarían ${c.money(total - guardado)} más`}.`, `To pay off${/card/.test(folded) ? " your cards" : " everything"} today takes ${c.money(total)}. You have ${c.money(guardado)} saved: ${guardado >= total ? "enough, if you choose to use it so" : `${c.money(total - guardado)} more would be needed`}.`)
+      : L(c.lang, "No falta nada: eso ya está saldado en tu libro.", "Nothing is missing: that is already paid off in your book."),
+      tarjeta.slice(0, 4).map((d) => ({ label: d.name, minor: d.left })), "cobros.debo", tarjeta.length);
+  }
+  if (/(apartando (menos|mas)|saving (less|more))/.test(folded)) {
+    const flujo = (k: string) => monthLines(c.state, k)
+      .filter((l) => l.active && !l.rest && !l.xfer && roleOf(c.state, l.categoryId) === "savings")
+      .reduce((a, l) => a + valor(l), 0);
+    const ks = Object.keys(c.state.months).filter((k) => k < c.key).sort();
+    const prev = ks[ks.length - 1];
+    if (!prev) return r("ahorros", L(c.lang, "Todavía no hay un mes anterior contra qué medir tu apartado.", "No earlier month yet to measure your saving against."), [], "ahorros.stock");
+    return r("ahorros", L(c.lang,
+      `Este mes llevas ${c.money(flujo(c.key))} apartados, y ${prev} apartaste ${c.money(flujo(prev))}. Este mes sigue en curso.`,
+      `This month you have set aside ${c.money(flujo(c.key))}, and in ${prev} you set aside ${c.money(flujo(prev))}. This month is still running.`),
+      [{ label: c.key, minor: flujo(c.key) }, { label: prev, minor: flujo(prev) }], "ahorros.stock", mes.length);
+  }
+  const dosMeses = MESES850.filter((n) => new RegExp(`(^|[^a-z])${n}([^a-z]|$)`).test(folded));
+  if (dosMeses.length >= 2 && /(cuanto|fue|gaste)/.test(folded) && !/(mande|envie|remesa|mama|hermano|primo|le di)/.test(folded)) {
+    const ks = Object.keys(c.state.months).sort();
+    const lecturas = dosMeses.slice(0, 2).map((n) => {
+      const k = ks.filter((x) => Number(x.slice(5, 7)) === MESES850.indexOf(n) + 1).pop();
+      if (!k) return null;
+      const ls = monthLines(c.state, k).filter((l) => l.active && !l.rest && !l.xfer && isSpendLine(c.state.structure, l));
+      const x = cosas(ls)[0];
+      return x ? { k, name: x.name, total: x.total } : null;
+    }).filter(Boolean) as { k: string; name: string; total: number }[];
+    if (lecturas.length === 2) return r("comparar", L(c.lang,
+      `«${lecturas[0].name}»: en ${lecturas[0].k} fue ${c.money(lecturas[0].total)} y en ${lecturas[1].k} ${c.money(lecturas[1].total)}, ${c.money(Math.abs(lecturas[1].total - lecturas[0].total))} de diferencia.`,
+      `"${lecturas[0].name}": in ${lecturas[0].k} it was ${c.money(lecturas[0].total)} and in ${lecturas[1].k} ${c.money(lecturas[1].total)}, ${c.money(Math.abs(lecturas[1].total - lecturas[0].total))} apart.`),
+      lecturas.map((x) => ({ label: x.k, minor: x.total })), "historial.stream", 2);
+  }
+  if (/(cuantos lugares|en cuantos lugares|how many places)/.test(folded)) {
+    const s850 = summarize(c.state, c.key, c.lang);
+    const lugares = [
+      { n: L(c.lang, "guardado", "saved"), x: savingsStock(c.state, c.key).total },
+      { n: L(c.lang, "la queda del mes", "the month's leftover"), x: s850.opportunity },
+      { n: L(c.lang, "prestado por cobrar", "lent out"), x: peopleOf(c.state, "owed", c.today).filter((p) => p.left > 0).reduce((a, p) => a + p.left, 0) },
+    ].filter((x) => x.x !== 0);
+    return r("reparto", L(c.lang,
+      `Tu dinero vive en ${lugares.length} ${lugares.length === 1 ? "lugar" : "lugares"}: ${lugares.map((x) => `${x.n}, ${c.money(x.x)}`).join("; ")}.`,
+      `Your money lives in ${lugares.length} ${lugares.length === 1 ? "place" : "places"}: ${lugares.map((x) => `${x.n}, ${c.money(x.x)}`).join("; ")}.`),
+      lugares.map((x) => ({ label: x.n, minor: x.x })), "ahorros.stock", mes.length);
   }
   return null;
 }
@@ -29462,6 +29596,8 @@ function answerSingle(
     if (cd847) return cd847;
     const lp848 = libroPersona848(c, folded);
     if (lp848) return lp848;
+    const p850 = pendientes850(c, folded);
+    if (p850) return p850;
     const d849 = dictado849(c, folded);
     if (d849) return d849;
     const r = deudasAnswer(c, folded);

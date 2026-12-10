@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.850",
+    date: "2026-12-10",
+    level: "menor",
+    title: { es: "Los rangos y las listas", en: "Ranges and Lists" },
+    points: {
+      es: ["El Asesor ya lista tus préstamos y tus vencimientos en orden, mide la ventana que digas, desde el 5 o entre dos días, en vez del mes entero, dice la diferencia y las veces entre dos cosas, cuánto falta para saldar, si estás apartando menos y en cuántos lugares vive tu dinero."],
+      en: ["The Advisor now lists your loans and due dates in order, measures the window you name, from the 5th or between two days, instead of the whole month, says the difference and the times between two things, what paying off takes, whether you are saving less and in how many places your money lives."],
+    },
+  },
+  {
     version: "1.3.849",
     date: "2026-12-10",
     level: "menor",

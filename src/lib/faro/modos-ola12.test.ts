@@ -393,6 +393,7 @@ const CARAS: Record<string, [Clase, string]> = {
   "lib/faro/ask2.ts:queda:s849.opportunity": ["movimiento", "la queda del dictado roto (1.3.849)"],
   "lib/faro/ask2.ts:queda:s849.expense": ["movimiento", "«salieron» en la queda del dictado (1.3.849)"],
   "lib/faro/ask2.ts:dictado849:s.spend": ["gasto", "el gasto del mes pegado en el dictado (1.3.849)"],
+  "lib/faro/ask2.ts:pendientes850:s850.opportunity": ["movimiento", "la queda como lugar del dinero (1.3.850)"],
   "lib/faro/expediente/canon.ts:construirVivo:s.expense": ["movimiento", "la salida del corte del expediente (1.3.839): la tarjeta la nombra «salió» en el encargo y la queda se lee contra ella, nunca gasto a secas"],
   "lib/faro/expediente/canon.ts:construirVivo:s.spend": ["gasto", "el solo-gasto del corte del expediente (1.3.839): la sección Gastos con su nombre, el mismo total que contesta el Asesor"],
   "lib/faro/expediente/canon.ts:construirVivo:s.savingsFlow": ["movimiento", "el apartado del corte del expediente (1.3.839): su sección propia lo nombra apartado, fuera del gasto"],
@@ -461,6 +462,7 @@ const CARAS: Record<string, [Clase, string]> = {
  * no suma partidas: enseña resúmenes de solo lectura y los borradores
  * caen en la bandeja; la suma vive en la mesa (draftTotals, librería). */
 const AGREGADORES: Record<string, [Clase, string]> = {
+  "lib/faro/ask2.ts:flujo": ["movimiento", "el apartado del mes (1.3.850): suma las líneas de rol ahorro de un mes para decir si aparta menos que el anterior; movimiento, no gasto"],
   "lib/faro/ask2.ts:historiaAnswer": ["interna", "la guarda del hueco interior (1.3.622) recorre las líneas del mes o del año nombrado solo para probar si existe una activa y declarar el tiempo faltante; no suma — las sumas de la familia salen de sus productores"],
   "lib/faro/ask2.ts:porqueResult": ["movimiento", "el despliegue del porqué (Ola 686) suma las líneas del concepto de la pregunta anterior solo para probar que componen la pieza agregada y nombrarlas una a una en el veredicto: lee movimientos del concepto; la cifra madre viene de la respuesta anterior, no de esta suma"],
   "lib/faro/ask2.ts:calculadoraAnswer": ["interna", "la guardia de vocabulario de la ola 659 recorre los conceptos anotados solo para saber qué nombra una palabra del borde de la expresión; no presenta ni suma cifra alguna — la cuenta sale de los números traídos en la pregunta"],
