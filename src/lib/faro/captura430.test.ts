@@ -55,8 +55,8 @@ test("430 · la palanca de Estudio también lleva su candado", () => {
 });
 
 test("430 · la nota y el Manual lo dicen en corto, en los dos idiomas", () => {
-  assert.ok(i18n.includes('"lever.locked.note": "La palanca está bloqueada: toca el candado para moverla."'), "la nota en español");
-  assert.ok(i18n.includes('"lever.locked.note": "The lever is locked: tap the lock to move it."'), "y en inglés");
+  assert.ok(i18n.includes('"lever.locked.note": "Toca el candado para desbloquear la palanca."'), "la nota en español");
+  assert.ok(i18n.includes('"lever.locked.note": "Tap the lock to unlock the lever."'), "y en inglés");
   assert.ok(topics.includes("El candadito bajo la palanca la bloquea"), "el tema si-apartas lo cuenta");
   assert.ok(topics.includes("El candadito bajo la palanca la bloquea para que no se mueva"), "y el consejo de ¿Y si apartara…?");
 });

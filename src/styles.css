@@ -1471,7 +1471,10 @@ html .save-band.is-records .span-cut { margin-top: 0; }
 .lever-lock { width: 20px; height: 20px; flex: none; display: grid; place-items: center; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; padding: 0; }
 .lever-lock svg { width: 10px; height: 10px; }
 .lever-lock.is-on { color: var(--seg, var(--accent)); border-color: color-mix(in oklab, var(--seg, var(--accent)) 55%, var(--line)); }
-.lever-note { grid-column: 1 / -1; margin: 0; font-size: .82rem; opacity: .85; }
+/* 1.3.837 (captura de Oscar): el aviso del candado en una sola
+   línea, con la letra que baja lo justo en el teléfono estrecho
+   en vez de partirse, y dicho en corto. */
+.lever-note { grid-column: 1 / -1; margin: 0; font-size: min(.82rem, 3.6vw); opacity: .85; white-space: nowrap; }
 .vault-lever-rail { position: relative; height: 117px; touch-action: none; cursor: ns-resize; }
 .vault-lever-rail i { position: absolute; left: 50%; top: 8px; bottom: 8px; width: 6px; transform: translateX(-50%); border-radius: 999px; background: color-mix(in oklab, var(--seg, #d5e2ea) 24%, var(--line)); }
 .vault-lever-rail i::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--p); border-radius: inherit; background: linear-gradient(180deg, color-mix(in oklab, white 34%, var(--seg, #d5e2ea)), var(--seg, #d5e2ea)); }
@@ -3373,7 +3376,7 @@ html:is([data-theme="oscuro"], [data-theme="oled"], [data-theme="naturaleza"], [
 /* Libros > Ahorros: the projection's year label reads as text on the light lever. */
 html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"], [data-theme="ion"]) .sav-scope .vault-lever :is(.vault-year-btn, .vault-mark.is-on em) { color: var(--sav-deep); }
 /* Fold chevrons of the Savings blocks take the purple too. */
-.save-band.sav-scope :is(.span-cut, .vault-lever, .save-more) .fold-chev,
+.save-band.sav-scope :is(.span-cut, .save-more) .fold-chev,
 .save-band.sav-scope .save-more .save-ledger-head :is(.ledger-fold, .fold-pin:not([aria-pressed="true"])),
 .save-band.sav-scope .save-more > .vault-corner-pin:not([aria-pressed="true"]) { color: var(--sav-deep); border-color: color-mix(in oklab, var(--sav) 34%, var(--line)); }
 /* Night themes: the purple labels on the Savings blocks (Month, years, the chosen horizon) use the light purple ink, so
@@ -3755,3 +3758,30 @@ html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-t
    corta el texto). El tamaño vive en el span del selector (la regla
    de fit-form lo fija en .95rem), así que ahí se aplica. */
 .income-book.is-menu .line-edit .theme-select-btn > span:first-child { font-size: .8rem; }
+
+/* 1.3.836 (capturas de Oscar, 2026-12-10: «esta selección de
+   recuadro blanco que no sé de dónde viene porque no forma parte
+   del diseño»): era el anillo de foco que el navegador pone de
+   fábrica, blanco y rectangular, que quedaba pegado a la ficha o
+   a la campana cuando el dedo las tocaba de pasada. Ningún diseño
+   de la casa lo pidió. El toque ya no deja anillo; el teclado sí
+   lo conserva, pero en el acento del tema, como el resto de la
+   casa. Los campos de texto no entran: su foco ya tiene forma
+   propia en cada tema. */
+html body :is(button, [role="tab"], a, [tabindex]):focus:not(:focus-visible) { outline: none; }
+html body :is(button, [role="tab"], a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 1.3.837 (captura de Oscar: «estos 3 botones deberían tener el
+   color al que pertenece cada una de las fichas de ahorros, no el
+   color de diseño de ahorros en general»): la flechita de cada
+   palanca toma el tono de su ficha, el mismo del riel, el candado
+   y los años, en todos los temas. El morado general se queda en
+   los bloques que son de Ahorros entero. */
+html body .vault-lever > .fold-chev { color: var(--seg, var(--accent)); border-color: color-mix(in oklab, var(--seg, var(--accent)) 45%, transparent); }
+/* En el teléfono el anillo no vuelve ni en el color del tema: el
+   navegador de Oscar lo pegaba tras el toque mismo, y un recuadro
+   rectangular sobre una ficha recortada es ajeno en cualquier
+   color. El teclado con puntero fino conserva el suyo. */
+@media (pointer: coarse) {
+  html body :is(button, [role="tab"], a, [tabindex]):focus { outline: none; }
+}

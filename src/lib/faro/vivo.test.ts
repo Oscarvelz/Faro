@@ -146,7 +146,7 @@ test("vivo 1.3.205: the city and the sweep live only behind the drawn screens (n
 // the follow strip's pill and the savings glide must be placed when the screen appears, not only on a tap.
 test("1.3.206: the follow pill and the savings glide re-place when the books become ready", () => {
   const sh = fs.readFileSync(new URL("../../components/faro/shell.tsx", import.meta.url), "utf8");
-  assert.match(sh, /\}, \[ui\.section, hub, ready, !!session\]\);/);
+  assert.match(sh, /\}, \[ui\.section, vault, hub, ready, !!session\]\);/);
   assert.match(sh, /\}, \[vault, hub, ready, !!session\]\);/);
 });
 

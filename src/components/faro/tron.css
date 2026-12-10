@@ -1179,7 +1179,7 @@ html[data-hidden] .line-edit::before, html[data-hidden] .line-edit::after { anim
 [data-theme="tron"] .sav-scope .bank-tap[aria-expanded="true"] .bank-mark :is(path, circle) { fill: #fdfaff !important; }
 /* Accounts card and its forms. */
 html[data-theme="tron"] .save-band.sav-scope .save-more { border-color: color-mix(in oklab, var(--sav) 42%, transparent); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--sav) 35%, transparent), 0 0 14px -8px var(--sav); background: linear-gradient(180deg, color-mix(in oklab, var(--sav) 7%, rgba(9, 16, 20, .9)), rgba(5, 10, 13, .9) 84px); }
-html[data-theme="tron"] .save-band.sav-scope :is(.span-cut, .vault-lever) .fold-chev,
+html[data-theme="tron"] .save-band.sav-scope .span-cut .fold-chev,
 html[data-theme="tron"] .save-band.sav-scope .save-more .save-ledger-head :is(.ledger-fold, .fold-pin),
 html[data-theme="tron"] .save-band.sav-scope .save-more > .vault-corner-pin:not([aria-pressed="true"]) { color: var(--sav); border-color: color-mix(in oklab, var(--sav) 45%, transparent); }
 [data-theme="tron"] .sav-scope .save-accounts > .save-account { border-color: color-mix(in oklab, var(--sav) 24%, transparent); }

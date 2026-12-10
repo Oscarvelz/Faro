@@ -131,7 +131,7 @@ strong.s2-out { color: var(--c); }
    candado en una sola línea; la nota baja sola cuando hace falta. */
 .s2-whatif-sliderow { display: flex; align-items: center; gap: 10px; }
 .s2-whatif-sliderow input[type="range"] { flex: 1 1 auto; min-width: 0; }
-.s2-whatif .lever-note { margin: 0; font-size: .82rem; opacity: .85; }
+.s2-whatif .lever-note { margin: 0; font-size: min(.82rem, 3.6vw); opacity: .85; white-space: nowrap; }
 .s2-whatif-q { margin: 0; font-size: .9rem; color: var(--muted); }
 .s2-whatif-amt { font-size: 1.9rem; line-height: 1; }
 .s2-whatif input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 99px; background: linear-gradient(90deg, #ffd98a var(--p), color-mix(in oklab, var(--fg) 12%, transparent) var(--p)); outline: none; margin: 8px 0; }

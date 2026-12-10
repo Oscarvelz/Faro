@@ -112,5 +112,23 @@
    ],
    "sustancia": "OLA 797 (clase 5): la vara nombrada entra solo si nombra al mes pasado (SN-28 guarda la abstención de los demás meses) y el turno del cierre sirve la segunda pieza: el cierre proyectado contra el cierre real de la vara."
   }
+ },
+ {
+  "id": "SSF-08",
+  "familia": "sintesis",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "Respect al ano pasado, Como voy",
+  "en": "how am I doing compared to last year?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": [
+    "$3,000",
+    "$1,610",
+    "$1,390"
+   ],
+   "sustancia": "OLA 835 (captura de Oscar): el año comparado se mide a igual tramo; este libro no guarda nada a esta fecha del año pasado, así que se dice claro y se sirve la lectura de este año, sin inventar la comparación ni caer al mes. La forma sin ñ es la del campo."
+  }
  }
 ]

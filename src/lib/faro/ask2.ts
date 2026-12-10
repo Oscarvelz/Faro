@@ -21429,6 +21429,70 @@ function sintesisAnswer(c: Ctx, folded: string): BankResult | null {
    * dedo («como estan mid finanzas», campo de Oscar) por la
    * comparación de frase entera: la tolerancia vive aquí, en
    * su punto de uso, nunca en el reparador general. */
+  /* OLA 835 · EL AÑO CONTRA EL AÑO PASADO (captura de Oscar,
+   * 2026-12-10: «Respect al ano pasado, Como voy» recibió la
+   * lectura del mes, y él preguntó por la familia de la ñ).
+   * La ñ ya vivía plegada a n en foldQ, y la sonda lo probó:
+   * «año» y «ano», «mañana» y «manana», «cumpleaños» y
+   * «cumpleanos» contestan palabra por palabra lo mismo. La
+   * brecha verdadera era otra: la síntesis oía «este año»
+   * (ola 678) pero no el año comparado, así que «¿cómo voy
+   * respecto al año pasado?» caía al mes y «¿voy mejor que
+   * el año pasado?» se contestaba contra el MES pasado, con
+   * el período cambiado en silencio. Desde hoy el año se
+   * mide a igual tramo: del 1 de enero a hoy contra del 1 de
+   * enero a esta misma fecha del año pasado, con lo que
+   * entró, lo que salió y lo que deja cada tramo. Si el
+   * tramo pasado no guarda nada, se dice claro y se sirve la
+   * lectura de este año: no se inventa una comparación. */
+  if (/(ano pasado|ano anterior|last year|previous year)/.test(folded)
+    && /(como voy|como estoy|como ando|voy (mejor|peor|bien|mal)|iba (mejor|peor)|estaba (mejor|peor)|como van mis finanzas|como estan mis finanzas|how am i|doing (better|worse|well)|how are (my|the) finances)/.test(folded)
+    && !/\b(trabajo|escuela|jefe|empleo|oficina|job|work|school|boss|office)\b/.test(folded)
+    && !filterOf(c, folded)) {
+    const ano835 = Number(c.today.slice(0, 4));
+    const md835 = c.today.slice(5, 10) === "02-29" ? "02-28" : c.today.slice(5, 10);
+    const tramo835 = (desde: string, hasta: string) => {
+      const ls = allLines(c).filter((l) => { const d = lineDate(l); return d >= desde && d <= hasta; });
+      const entro = ls.filter((l) => !isOut(l)).reduce((a, l) => a + view(c, l), 0);
+      const salio = ls.filter((l) => isOut(l) && roleOf(c.state, l.categoryId) !== "savings").reduce((a, l) => a + view(c, l), 0);
+      return { ls, entro, salio, deja: entro - salio };
+    };
+    const hoy835 = tramo835(`${ano835}-01-01`, c.today);
+    const antes835 = tramo835(`${ano835 - 1}-01-01`, `${ano835 - 1}-${md835}`);
+    if (!antes835.ls.length) {
+      return {
+        kind: "answer", family: "sintesis",
+        verdict: L(c.lang,
+          `Contra el año pasado no te puedo medir todavía: tu libro no guarda nada anotado a esta misma fecha de ${ano835 - 1}, y no te invento la comparación. Lo de este año sí: en lo que va de ${ano835} entraron ${c.money(hoy835.entro)} y salieron ${c.money(hoy835.salio)}, y el año ${hoy835.deja >= 0 ? `deja ${c.money(hoy835.deja)}` : `va ${c.money(-hoy835.deja)} por debajo`}.`,
+          `I can't measure you against last year yet: your book holds nothing recorded by this same date in ${ano835 - 1}, and I won't invent the comparison. This year, yes: so far in ${ano835}, ${c.money(hoy835.entro)} came in and ${c.money(hoy835.salio)} went out, and the year ${hoy835.deja >= 0 ? `leaves ${c.money(hoy835.deja)}` : `runs ${c.money(-hoy835.deja)} under`}.`),
+        pieces: [
+          { label: L(c.lang, "Entró en el año", "Came in this year"), minor: hoy835.entro },
+          { label: L(c.lang, "Salió en el año", "Went out this year"), minor: hoy835.salio },
+          { label: L(c.lang, "Deja el año", "The year leaves"), minor: hoy835.deja },
+        ],
+        note: L(c.lang, "La comparación corre a igual tramo, del 1 de enero a esta misma fecha en los dos años, solo con lo anotado.", "The comparison runs over the same stretch, from January 1 to this same date in both years, only with what's recorded."),
+        source: ["historial.stream", "estudio.flujo"], lines: hoy835.ls.length,
+        actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
+      };
+    }
+    const dif835 = hoy835.deja - antes835.deja;
+    const juicioEs835 = dif835 > 0 ? "vas mejor que el año pasado" : dif835 < 0 ? "vas por debajo del año pasado" : "vas igual que el año pasado";
+    const juicioEn835 = dif835 > 0 ? "you're doing better than last year" : dif835 < 0 ? "you're running under last year" : "you're even with last year";
+    return {
+      kind: "answer", family: "sintesis",
+      verdict: L(c.lang,
+        `A igual tramo, ${juicioEs835}: en lo que va de ${ano835} entraron ${c.money(hoy835.entro)} y salieron ${c.money(hoy835.salio)}, y el año ${hoy835.deja >= 0 ? `deja ${c.money(hoy835.deja)}` : `va ${c.money(-hoy835.deja)} por debajo`}; a esta misma fecha de ${ano835 - 1} habían entrado ${c.money(antes835.entro)} y salido ${c.money(antes835.salio)}, y dejaba ${c.money(antes835.deja)}. La diferencia del saldo es ${c.money(Math.abs(dif835))}${dif835 === 0 ? "" : dif835 > 0 ? " a tu favor" : " en contra"}.`,
+        `Over the same stretch, ${juicioEn835}: so far in ${ano835}, ${c.money(hoy835.entro)} came in and ${c.money(hoy835.salio)} went out, and the year ${hoy835.deja >= 0 ? `leaves ${c.money(hoy835.deja)}` : `runs ${c.money(-hoy835.deja)} under`}; by this same date in ${ano835 - 1}, ${c.money(antes835.entro)} had come in and ${c.money(antes835.salio)} had gone out, leaving ${c.money(antes835.deja)}. The balance difference is ${c.money(Math.abs(dif835))}${dif835 === 0 ? "" : dif835 > 0 ? " in your favor" : " against you"}.`),
+      pieces: [
+        { label: L(c.lang, "Deja en lo que va del año", "Leaves so far this year"), minor: hoy835.deja },
+        { label: L(c.lang, "Dejaba a esta fecha el año pasado", "Left by this date last year"), minor: antes835.deja },
+        { label: L(c.lang, "Diferencia del saldo", "Balance difference"), minor: dif835 },
+      ],
+      note: L(c.lang, "La comparación corre a igual tramo, del 1 de enero a esta misma fecha en los dos años, solo con lo anotado hasta hoy.", "The comparison runs over the same stretch, from January 1 to this same date in both years, only with what's recorded up to today."),
+      source: ["historial.stream", "estudio.flujo"], lines: hoy835.ls.length + antes835.ls.length,
+      actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
+    };
+  }
   const deslizFinanzas780 = fraseDesliz780(folded, ["como", "estan", "mis", "finanzas"])
     || fraseDesliz780(folded, ["como", "van", "mis", "finanzas"])
     || fraseDesliz780(folded, ["how", "are", "my", "finances"])

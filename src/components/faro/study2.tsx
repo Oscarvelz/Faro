@@ -289,7 +289,7 @@ export function CushionCard({ coach, pockets, goal, have, pledged }: { coach: Co
               {perLocked ? <Lock /> : <LockOpen />}
             </button>
           </div>
-          {perLockNote ? <p className="lever-note" role="note">{L(lang, "La palanca está bloqueada: toca el candado para moverla.", "The lever is locked: tap the lock to move it.")}</p> : null}
+          {perLockNote ? <p className="lever-note" role="note">{L(lang, "Toca el candado para desbloquear la palanca.", "Tap the lock to unlock the lever.")}</p> : null}
           <div className="s2-whatif-dots" aria-hidden>
             {Array.from({ length: Math.min(runs, 36) }, (_, i) => <i key={i} style={{ animationDelay: `${i * 18}ms` }} />)}
             {runs > 36 ? <b className="num">+{runs - 36}</b> : null}

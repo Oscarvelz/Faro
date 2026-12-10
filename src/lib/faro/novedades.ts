@@ -50,6 +50,45 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.837",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Cada palanca, en su color",
+      en: "Each Lever, In Its Colour",
+    },
+    points: {
+      es: ["La flechita que despliega cada palanca de ahorros lleva ahora el color de su ficha, el mismo del riel y del candado. Y el aviso del candado cabe en una sola línea, dicho en corto: toca el candado para desbloquear la palanca."],
+      en: ["The little arrow that unfolds each savings lever now carries its card's colour, the same as the rail and the lock. And the lock notice fits on one line, said short: tap the lock to unlock the lever."],
+    },
+  },
+  {
+    version: "1.3.836",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "La ficha elegida, siempre encendida",
+      en: "The Chosen Tab, Always Lit",
+    },
+    points: {
+      es: ["Volver a un libro desde los ahorros o las deudas podía dejar su ficha apagada aunque estuviera elegida. Ya no: la selección se recoloca sola. Y el dedo deja de pegar el recuadro blanco del navegador a las fichas y a la campana."],
+      en: ["Coming back to a book from savings or debts could leave its tab dark even though it was chosen. No longer: the selection places itself again. And your finger stops sticking the browser's white box to the tabs and the bell."],
+    },
+  },
+  {
+    version: "1.3.835",
+    date: "2026-12-10",
+    level: "grande",
+    title: {
+      es: "Tu año contra el año pasado",
+      en: "Your Year Against Last Year",
+    },
+    points: {
+      es: ["Pregunta «¿cómo voy respecto al año pasado?» y el Asesor te mide a igual tramo: del 1 de enero a hoy contra del 1 de enero a esta misma fecha del año pasado, con lo que entró, lo que salió y lo que deja cada año.", "Si tu libro no guarda nada de ese tramo, lo dice claro y te sirve la lectura de este año: no inventa la comparación ni te contesta con el mes.", "Y la ñ no hace falta: «ano pasado», «manana» y «cumpleanos» se oyen igual que con su letra, para los teclados donde la ñ no está a mano."],
+      en: ["Ask “how am I doing compared to last year?” and the Advisor measures you over the same stretch: from January 1 to today against January 1 to this same date last year, with what came in, what went out and what each year leaves.", "If your book holds nothing from that stretch, it says so plainly and serves this year's reading: it doesn't invent the comparison or answer with the month.", "And the Spanish ñ is never required: “ano pasado”, “manana” and “cumpleanos” are heard just the same, for keyboards where the ñ isn't at hand."],
+    },
+  },
+  {
     version: "1.3.834",
     date: "2026-12-10",
     level: "menor",

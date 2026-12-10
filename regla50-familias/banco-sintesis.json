@@ -436,10 +436,14 @@
   "en": "At this point last year, was I doing better?",
   "es": "¿A estas alturas del año pasado iba mejor?",
   "esperada": {
+   "tipo": "responde",
    "familia": "sintesis",
-   "razon": "falta-dato",
-   "sustancia": "el año pasado no es el mes pasado: la rama del tramo no puede contestar con septiembre disfrazado de año",
-   "tipo": "abstencion"
+   "cifras": [
+    "$3,000",
+    "$1,610",
+    "$1,390"
+   ],
+   "sustancia": "OLA 835 (captura de Oscar): la abstención era la brecha misma. El año comparado ya se mide a igual tramo; este libro no guarda nada a esta fecha del año pasado, así que se dice claro y se sirve la lectura de este año. Nunca septiembre disfrazado de año."
   },
   "familia": "sintesis",
   "id": "SN-29"

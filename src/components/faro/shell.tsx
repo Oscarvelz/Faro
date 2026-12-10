@@ -1019,11 +1019,24 @@ export function Shell() {
       pill.classList.add("is-gliding");
     };
     place();
+    // 1.3.836 (captura de Oscar: la ficha de Ingresos «apagada»
+    // estando seleccionada, vista dos veces y nunca reproducible
+    // a voluntad): el colocador no oía la bóveda. Llegar a Libros
+    // con una bóveda o una deuda puesta lo dejaba sin ficha actual
+    // y la pastilla a 0 px; tocar después la ficha de la sección
+    // que ya era la guardada no cambiaba ninguna dependencia, así
+    // que nadie volvía a colocarla y la selección se veía apagada
+    // hasta tocar otra ficha. La bóveda entra en las dependencias
+    // y la barra se vigila por tamaño: si la fila cambia de ancho
+    // (giro, letra, modo), la pastilla se recoloca sola.
+    const ro836 = new ResizeObserver(() => { if (pill.isConnected && current.isConnected && current.getAttribute("aria-current") === "page") place(); });
+    ro836.observe(root);
     // 1.3.206: the strip is only drawn once the books are ready (the loading frame renders first), so a Shell
     // mounted straight onto Libros or Estudio — every unlock, resume behind the lock, reload — used to leave
     // the pill at 0 px until a tap. Placing again when the screen appears (and once the fonts settle) fixes it.
     void document.fonts?.ready.then(() => { if (pill.isConnected && current.isConnected && current.getAttribute("aria-current") === "page") { pill.style.width = `${current.offsetWidth}px`; pill.style.height = `${current.offsetHeight}px`; pill.style.transform = `translate3d(${current.offsetLeft}px, ${current.offsetTop}px, 0)`; } });
-  }, [ui.section, hub, ready, !!session]);
+    return () => ro836.disconnect();
+  }, [ui.section, vault, hub, ready, !!session]);
 
   // Savings tabs: when the four tabs don't fit on one bar (narrow phone, large text, long English labels), they drop their small icons
   // (data-squeeze 1), then tighten their letters (2), so no tab ever spills past the bar. The (?) floats over the bar and takes no room.
