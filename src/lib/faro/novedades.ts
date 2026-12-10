@@ -50,6 +50,58 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.763",
+    date: "2026-12-09",
+    level: "menor",
+    title: {
+      es: "El «debería» según la regla, a la regla",
+      en: "The rule's \"should,\" to the rule",
+    },
+    points: {
+      es: ["Preguntar «¿cuánto debería estar ahorrando según la regla?» ya contesta la regla 50·30·20 con su cifra (el 20% de tu ingreso y lo que vas apartando): antes contestaba tu meta propia de colchón, que es otra vara."],
+      en: ["Asking \"how much should I be saving according to the rule?\" now answers with the 50·30·20 rule's own figure (20% of your income and what you've set aside): before, it answered with your own cushion target, which is a different yardstick."],
+    },
+  },
+  {
+    version: "1.3.762",
+    date: "2026-12-09",
+    level: "menor",
+    title: {
+      es: "El seguro de vida, por su nombre corto",
+      en: "Life insurance, by its short name",
+    },
+    points: {
+      es: ["Preguntar «la prima del de vida de cuánto es» o «el seguro de vida qué día me lo cobran» ya contesta el seguro con su prima y su día de cobro: antes lo tomaban la suma del mes y el calendario."],
+      en: ["Asking \"how much is the premium on the life one\" or \"what day does the life insurance get charged\" now answers from the insurance with its premium and charge day: before, the month's sum and the calendar took them."],
+    },
+  },
+  {
+    version: "1.3.761",
+    date: "2026-12-09",
+    level: "menor",
+    title: {
+      es: "Guardar por un plazo, proyectado",
+      en: "Saving for a span, projected",
+    },
+    points: {
+      es: ["Preguntar «¿cuánto tendría si guardo 40 a la semana por cuatro semanas?» ya da la proyección: lo que tienes hoy más los aportes del plazo. Antes caía en un escenario de gasto que no venía al caso."],
+      en: ["Asking \"how much would I have if I save 40 a week for four weeks?\" now gives the projection: what you have today plus the span's set-asides. Before, it fell into a spending scenario that didn't fit."],
+    },
+  },
+  {
+    version: "1.3.760",
+    date: "2026-12-09",
+    level: "menor",
+    title: {
+      es: "La puerta, cuando la pides con la cifra",
+      en: "The door, when you ask for it with the figure",
+    },
+    points: {
+      es: ["Preguntar «¿cuánto tengo en el Banco? Ábreme eso» ya trae la puerta a Ahorros junto a la cifra: antes daba la cifra sola."],
+      en: ["Asking \"how much is in the Banco pocket? open that up\" now brings the door to Savings along with the figure: before, it gave the figure alone."],
+    },
+  },
+  {
     version: "1.3.759",
     date: "2026-12-09",
     level: "menor",

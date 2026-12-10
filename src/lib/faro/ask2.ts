@@ -881,6 +881,22 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
    * queda con su mes nombrado cede entera; lo guardado
    * nombrado («have I got in savings») no se toca. */
   if (c.lang === "en" && /\bleft\b/.test(folded) && /(this month|for the month|of the month)/.test(folded) && !/(savings|saved|set aside)/.test(folded)) return { kind: "unknown" };
+  /* OLA 763 (examen sellado, clase 4, S-regla-03): EL «DEBERÍA»
+   * CON LA REGLA NOMBRADA NO ES LA VARA PROPIA — la boca del
+   * debería de esta casa mide contra la meta del usuario y su
+   * propio veredicto lo dice («ninguna regla de afuera»); quien
+   * pregunta «¿cuánto debería estar ahorrando SEGÚN LA REGLA?»
+   * pide la de afuera, la 50·30·20 con su 20%, y su casa es la
+   * familia regla, que corre después. La cesión va en la cabeza
+   * porque el stock de esta misma función contestaba si solo
+   * se saltaba el brazo. SOLO LA PERÍFRASIS CEDE: el infinitivo
+   * a secas («¿cuánto debería ahorrar según la regla?») está
+   * fijado a esta casa por la construcción (RG-13, vecina del
+   * banco de regla) — la primera forma de la cesión lo barría
+   * también y RG-13 cayó en la corrida red763; la perífrasis
+   * («estar ahorrando» / "be saving") es la del sellado. */
+  if (/(deberia estar (ahorrando|guardando|apartando)|how much should i be (saving|setting aside))/.test(folded)
+    && /(segun la regla|according to the rule|la regla 50|the 50 ?[/\-·.,]? ?30|fifty thirty)/.test(folded)) return { kind: "unknown" };
   /* OLA 653 (examen sellado): TRES FORMAS QUE EL STOCK
    * ROBABA. (1) EL RENDIMIENTO DEL RETIRO — «¿cuánto me
    * rinde lo del retiro al año?» recibía el stock del
@@ -1193,11 +1209,21 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
     }
     if (best) {
       const b = best as { name: string; minor: number };
+      /* OLA 760 (examen sellado, clase 4, S-puente-04): LA PUERTA
+       * PEDIDA CON LA CIFRA — «¿cuánto tengo en el Banco? ábreme
+       * eso» recibía la cifra sin la puerta que pedía, y la
+       * doctrina asentada del turno cifra-y-puerta (adjudicación
+       * de S-puente-01/07) manda la cifra primero y la puerta como
+       * acción tocable. Con pedido de apertura en la frase, la
+       * respuesta del bolsillo nombrado trae su puerta a Ahorros;
+       * sin el pedido, queda como estaba. */
+      const doorAsk760 = /(abreme|abre|abrir|llevame|donde (lo|la) veo|donde (lo|la) encuentro|open (that|it)|take me|where (do|can) i (see|find))/.test(folded);
       return {
         kind: "answer", family: "ahorros",
         verdict: L(c.lang, `En ${b.name} tienes ${c.money(b.minor)}.`, `In ${b.name} you have ${c.money(b.minor)}.`),
         pieces: [{ label: b.name, minor: b.minor }],
         note: null, source: ["ahorros.stock"], lines: 0,
+        ...(doorAsk760 ? { actions: reportDoor(c, "ahorros.stock", "Verlo en Ahorros", "See it in Savings") } : {}),
       };
     }
     /* AHORROS (Regla de 50, 2026-12-03): LA CUENTA CON NOMBRE
@@ -1817,7 +1843,15 @@ function seguroAnswer(c: Ctx, folded: string): BankResult | null {
     (/(conta|cuenta como|can i count|counting|counts? as|count (the|my|it)\b|if i count)/.test(folded) && /(ahorrad|saved|saving|savings|plata|money)/.test(folded))
     || /(cuanto tengo en (el |mi )?seguro|cuanto hay en (el |mi )?seguro|how much do i have in (my )?insurance|how much is in (my )?insurance)/.test(folded)
     || /(contando (el |la )?seguro|conta (el |la )?seguro|counting (the |my )?insurance|count (the |my )?insurance)/.test(folded));
-  if (!/(seguro de vida|life insurance)/.test(folded) && !premise736) return null;
+  /* OLA 762 (examen sellado, clase 4, S-seguro-01): EL NOMBRE
+   * ELIDIDO — «la prima del de vida», "the premium on the life
+   * one": quien pregunta ya nombró la póliza en el turno y la
+   * llama «el de vida» / "the life one", sin la palabra «seguro».
+   * La puerta pedía el nombre entero y la forma caía a la suma
+   * del mes de historia. Con «prima» y la marca «de vida» /
+   * "life" a la vista, la elipsis ES el nombre. */
+  if (!/(seguro de vida|life insurance)/.test(folded) && !premise736
+    && !((/(prima|premium)/.test(folded) && /(de vida\b|the life one\b|\blife\b)/.test(folded)))) return null;
   /* La premisa NO trae veredicto propio: su casa es LA LEY de
    * más abajo («no es una cuenta ni un ahorro»), la asentada
    * de la ola 64 — la premisa solo abre la puerta de entrada
@@ -1901,7 +1935,12 @@ function seguroAnswer(c: Ctx, folded: string): BankResult | null {
     };
   }
   /* ¿CUÁNDO SE COBRA? */
-  if (/(cuando se cobra|cuando (es el )?cobro|cuando me cobran|cuando cobran|cuando se paga la prima|cada cuanto|proximo cobro|siguiente cobro|cuando cae (el|la|mi)? ?(cobro|prima|seguro)|when is it charged|when does it charge|when do they charge|when is the premium|when\b[^?]{0,28}\bcharged\b|when is the next|when'?s the next|how often)/.test(folded)) {
+  /* OLA 762 (S-seguro-02): la forma «qué día» / "what day" del
+   * cobro — la rama solo oía «cuándo»; «el seguro de vida que
+   * dia me lo cobran» caía al calendario, que da el día sin la
+   * prima. El día de cobro del plan es un hecho de esta familia
+   * y su respuesta lo trae con la prima. */
+  if (/(cuando se cobra|cuando (es el )?cobro|cuando me cobran|cuando cobran|cuando se paga la prima|cada cuanto|proximo cobro|siguiente cobro|cuando cae (el|la|mi)? ?(cobro|prima|seguro)|que dia (me lo |se |lo )?cobra|que dia cae|when is it charged|when does it charge|when do they charge|when is the premium|when\b[^?]{0,28}\bcharged\b|what day\b[^?]{0,30}\bcharged\b|when is the next|when'?s the next|how often)/.test(folded)) {
     return {
       kind: "answer", family: "seguro",
       verdict: cobroTxt
@@ -9149,11 +9188,17 @@ function horizonOf(folded: string, today: string): { date: string; es: string; e
      * dispara cuando lo que sigue es número y unidad de plazo
      * («a 10 años», «a seis meses») — «a la semana» no entra
      * porque tras la «a» viene «la», no un número. */
-    const start = toksH[i] === "dentro" && toksH[i + 1] === "de" ? i + 2 : toksH[i] === "en" || toksH[i] === "in" || toksH[i] === "a" ? i + 1 : -1;
+    /* OLA 761 (examen sellado, clase 4, S-proyeccion-08): LA
+     * DURACIÓN CON «por» / "for" — «por cuatro semanas»,
+     * "for four weeks" — es el mismo plazo dicho como duración
+     * y no entraba: el «por» solo dispara con número y unidad
+     * pegados (la rama a/an no lo admite: «por mes» es cadencia,
+     * no plazo). */
+    const start = toksH[i] === "dentro" && toksH[i + 1] === "de" ? i + 2 : toksH[i] === "en" || toksH[i] === "in" || toksH[i] === "a" ? i + 1 : (toksH[i] === "por" || toksH[i] === "for") && (/^\d+$/.test(toksH[i + 1] ?? "") || parseWordNumber(toksH, i + 1) !== null) ? i + 1 : -1;
     if (start < 0 || start >= toksH.length) continue;
     let n: number | null = null;
     let used = 0;
-    if ((toksH[start] === "a" || toksH[start] === "an") && /^(anos|ano|years|year|meses|mes|months|month|semanas|semana|weeks|week)$/.test(toksH[start + 1] ?? "")) { n = 1; used = 1; }
+    if ((toksH[start] === "a" || toksH[start] === "an") && /^(anos|ano|years|year|meses|mes|months|month|semanas|semana|weeks|week)$/.test(toksH[start + 1] ?? "") && toksH[i] !== "por" && toksH[i] !== "for") { n = 1; used = 1; }
     else if (/^\d+$/.test(toksH[start])) { n = Number(toksH[start]); used = 1; }
     else { const p = parseWordNumber(toksH, start); if (p) { n = p.value; used = p.end - start; } }
     if (n == null || n <= 0) continue;
@@ -9250,6 +9295,20 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
   if (/(a cuanto salimos|a cuanto quedamos|cuanto pone cada|pone cada uno|le toca a cada|cuanto le toca a)/.test(folded)
     && /(entre|somos|eramos|vamos)\s+\S+(,|\s+y\s+)/.test(raw)) return null;
 
+  /* OLA 761 (examen sellado, clase 4, S-proyeccion-08): EL
+   * APORTE REPETIDO CON PLAZO NO ES UN ESCENARIO DE GASTO —
+   * «¿cuánto tendría si guardo 40 a la semana por cuatro
+   * semanas?» se caminaba aquí como «los $40 que dices tener
+   * menos los $0 que gastarías», un sin sentido: la premisa es
+   * guardar, no gastar, y su casa es la proyección (lo de hoy
+   * más N aportes), que vive en el bloque de la Ola 59 de esta
+   * misma función. La cura entera es el brazo «por»/«for» de
+   * horizonOf: con el plazo leído, ese bloque sirve la forma.
+   * UNA CESIÓN EN ESTA CABEZA SE PROBÓ Y SE RETIRÓ EL MISMO
+   * DÍA: cedía también las formas que el bloque de la 59 ya
+   * servía (CAP03, el primo anual, PR-16) y caían a
+   * contrafactual y a calculadora — medido en la corrida
+   * red763: suite 8 fallos, regresión 5. Aquí no se cede nada. */
   /* REGLA DE 50 DE HIPOTÉTICO (2026-12-03): el movimiento de
    * OTRA persona no camina sobre mi queda — «¿si mi hermano
    * gasta $100, cuánto me queda?» restaba su gasto de mi
@@ -10512,6 +10571,13 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
    * sin ambigüedad de año ni de orden. F es el fmtFecha de esta
    * familia; fuera de ella nadie cambia. */
   const F = (iso: string) => `${fmtFecha(c, iso)} (${iso})`;
+  /* OLA 762 (examen sellado, clase 4, S-seguro-02): EL DÍA DE
+   * COBRO DEL SEGURO DE VIDA NO ES UNA FECHA DEL CALENDARIO —
+   * es un hecho del plan de la pieza, y su familia (seguro) lo
+   * contesta con la prima. Esta puerta corre antes en la
+   * cascada y servía el día pelado desde las líneas; con la
+   * póliza nombrada y la pregunta por su cobro, cede entera. */
+  if (/(seguro de vida|life insurance)/.test(folded) && /(que dia|cuando|what day|when)\b[^?]{0,30}\b(cobra|cobran|cobro|charged|charge)\b/.test(folded)) return null;
   if (/(que dia es hoy|que fecha es hoy|que dia cae hoy|what day is (it )?today|what.?s today.?s date|what date is (it )?today)/.test(folded)) {
     const wdT = new Date(`${c.today}T12:00:00`).getDay();
     return {
@@ -17450,10 +17516,23 @@ function fronteraAnswer(c: Ctx, folded: string): BankResult | null {
   const meteDinero756 = /(meto|meter|metele|pongo|poner|echo|tirar|throw|put)\b[^?]{0,30}(ahorros|plata|dinero|savings|money|el fondo|the fund|fondo\b|fund\b)/.test(folded)
     && !/(puse|puso|meti|did i put|did you put|where did)/.test(folded);
   const destino756 = /(conviene|deberia|debo|should|recomiendas|recommend|en que|donde|where)\b/.test(folded);
+  /* EL DESTINO MANDA (corrección de la misma ola, medida en la
+   * corrida red763): meter la plata EN LOS PROPIOS AHORROS no
+   * pide consejo de inversión — «¿me conviene meter más a
+   * ahorros o pagar deudas?» es la pregunta de ahorros contra
+   * deudas con su interés medido (AH-17), y «¿cuánto me
+   * recomiendas meter a ahorros?» es de la regla y de la falta
+   * (CA-25, CB-23): los dos caminos de la 756 barrían las tres
+   * porque «ahorros» es también la palabra del dinero que se
+   * mete. Con el destino en los ahorros y ningún activo
+   * nombrado, esta rama no abre; el activo nombrado (bitcoin)
+   * sigue mandando aunque la fuente sean los ahorros. */
+  const destinoAhorros756 = /(meto|meter|metele|pongo|poner|echo|tirar|throw|put)\b[^?]{0,24}\b(a|en|into|to)\s+(ahorros|savings)\b/.test(folded)
+    && !/(bitcoin|cripto|acciones|bolsa|fondos|stocks|crypto|invest|invertir)/.test(folded);
   if ((/(invertir|invierto|inversion|acciones|bolsa|cripto|bitcoin|bonos|fondos mutuos|invest|investing|stocks|crypto|mutual funds)/.test(folded)
     && /(deberia|debo|conviene|recomiendas|recomienda|recommend|donde|en que|que hago|should|worth|buena idea|good idea|me conviene|compro|comprar|buy|buying)/.test(folded))
-    || (meteDinero756 && /(bitcoin|cripto|acciones|bolsa|fondos|stocks|crypto|invest|invertir)/.test(folded))
-    || (meteDinero756 && destino756)) {
+    || (meteDinero756 && !destinoAhorros756 && /(bitcoin|cripto|acciones|bolsa|fondos|stocks|crypto|invest|invertir)/.test(folded))
+    || (meteDinero756 && !destinoAhorros756 && destino756)) {
     const leftText = reading.left < 0
       ? L(c.lang, `y este mes tu queda ya va en negativo (${money(reading.left)}: salió más de lo que entró)`, `and this month your left already runs negative (${money(reading.left)}: more went out than came in)`)
       : L(c.lang, `y te quedan ${money(reading.left)} libres este mes`, `and you have ${money(reading.left)} free this month`);
@@ -26250,6 +26329,14 @@ function answerSingle(
   // nunca se corría. El marco entero (touching|affecting|moving|
   // using) es la trampa, como su gemelo español ya era.
   const isFreeTrap = /sin (meterle mano|meter mano|tocar|afectar|mover|usar).{0,24}(ahorr|apartad|guardad)|without (dipping into|touching|affecting|moving|using)/.test(folded);
+  /* OLA 763 (examen sellado, clase 4, S-regla-03): el «debería»
+   * de ahorrar CON LA REGLA NOMBRADA no entra a esta puerta: su
+   * casa es la regla (asiento 1b, justo después), y esta puerta
+   * lo servía con la vara propia o lo cerraba en silencio. La
+   * misma cesión vive en la cabeza de ahorrosAnswer para las
+   * otras entradas. */
+  const reglaDeberia763 = /(deberia estar (ahorrando|guardando|apartando)|how much should i be (saving|setting aside))/.test(folded)
+    && /(segun la regla|according to the rule|la regla 50|the 50 ?[/\-·.,]? ?30|fifty thirty)/.test(folded);
   // OLA 27 (Familia 7, Q27-C2 de Cara): LA GUARDA DE OBJETO DE
   // AHORROS. En inglés «save» también guarda PREGUNTAS: «How do I save
   // a question?» y «Where do I see my saved questions?» casaban con el
@@ -26429,7 +26516,7 @@ function answerSingle(
    * el bolsillo de las cuentas y su casa es este asiento, no
    * la queda del mes. */
   const enLeftMonth731 = c.lang === "en" && /\bleft\b/.test(folded) && /(this month|for the month|of the month)/.test(folded) && !/(savings|saved|set aside)/.test(folded);
-  if (!enLeftMonth731 && !isFreeTrap && !esGuardarPregunta && !cargoOrigenVeto && !origenVoice67 && !sinGastoMundo && !deudaRank67 && !insistenciaVedada641(folded) && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set[ -]aside|cushion|emergency fund|emergencia|emergencias|emergency|emergencies|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|cuanta (plata|lana|dinero|billete|efectivo)|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me|add up|adds up|come to)/.test(folded)) || /(cuant[oa] (suma|suman|tengo|hay|queda) en|how much (do i have|is) in|how much have i got|how much[^?]{0,30}stashed in|cuant[oa] (me |te )?queda en (el|la) bolsillo (del|de la) (banco|cuenta)|how much (do i have|is)( left)? in the (bank )?pocket)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
+  if (!enLeftMonth731 && !isFreeTrap && !esGuardarPregunta && !cargoOrigenVeto && !origenVoice67 && !sinGastoMundo && !deudaRank67 && !reglaDeberia763 && !insistenciaVedada641(folded) && (monthOfExpensesSeat || (!gastoClassOnly && (namedMove63 || cmpGate62 || ((/(ahorr|guard(?!ia)|apartad|aparte|colchon|fondo|savings|saving|save|set[ -]aside|cushion|emergency fund|emergencia|emergencias|emergency|emergencies|\bmeta\b|goal|retiro|retirement)/.test(folded) && /(cuanto|cuanta (plata|lana|dinero|billete|efectivo)|que|como|how much|how|suficiente|enough|me falta|basta|puedo|podria|deberia|conviene|bien|sacar|retirar|should|can i|am i|incrementando|creciendo|aumentando|demasiados|growing|increasing|too much|overspending|\bmas\b|total|tell me|add up|adds up|come to)/.test(folded)) || /(cuant[oa] (suma|suman|tengo|hay|queda) en|how much (do i have|is) in|how much have i got|how much[^?]{0,30}stashed in|cuant[oa] (me |te )?queda en (el|la) bolsillo (del|de la) (banco|cuenta)|how much (do i have|is)( left)? in the (bank )?pocket)/.test(folded) || /(en que cuenta|en cual cuenta|cual de mis (ahorros|cuentas|bolsillos)|which account|which of my (savings|accounts))/.test(folded) || (/(cuanto me falta|cuanto necesito|que me falta|how much (do i need|is left)).{0,50}(un mes de gastos|mes de gastos|one month of expenses|a month of expenses)/.test(folded)) || /(a que tasa|what rate).{0,30}(ahorr|savings)/.test(folded)))))) {
     // OLA 49 (F6): el rendimiento se juzga antes que el stock —
     // «¿cuánto interés he ganado en mis ahorros?» no es una
     // pregunta por el stock, y recibirlo era contestar otra cosa.

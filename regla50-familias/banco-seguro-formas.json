@@ -71,5 +71,35 @@
   },
   "familia": "seguro",
   "id": "SGF-05"
+ },
+ {
+  "clase": "formas",
+  "familia": "seguro",
+  "id": "SGF-06",
+  "es": "la prima del de vida de cuánto es",
+  "en": "how much is the premium on the life one",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "seguro",
+   "cifras": [
+    "$45"
+   ],
+   "sustancia": "OLA 762 (S-seguro-01): el nombre elidido («el de vida», \"the life one\") abre la puerta del seguro con prima a la vista; la prima del plan es $45 al mes."
+  }
+ },
+ {
+  "clase": "formas",
+  "familia": "seguro",
+  "id": "SGF-07",
+  "es": "el seguro de vida que dia me lo cobran",
+  "en": "what day does the life insurance get charged",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "seguro",
+   "cifras": [
+    "$45"
+   ],
+   "sustancia": "OLA 762 (S-seguro-02): el día de cobro del plan es hecho del seguro y se contesta con la prima ($45, día 15); el calendario cede con la póliza nombrada."
+  }
  }
 ]

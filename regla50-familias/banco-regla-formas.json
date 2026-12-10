@@ -127,5 +127,21 @@
    ],
    "sustancia": "La firma en palabras con el mes nombrado (S-regla-05 del examen sellado): la regla se mide en agosto, no en el mes en curso; en este libro agosto lee necesidades $450, gustos $280 y apartado $0."
   }
+ },
+ {
+  "clase": "formas",
+  "familia": "regla",
+  "id": "RGF-97",
+  "es": "¿Y cuánto debería estar ahorrando según la regla?",
+  "en": "And how much should I be saving according to the rule?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "regla",
+   "cifras": [
+    "$300",
+    "$200"
+   ],
+   "sustancia": "OLA 763 (S-regla-03): el debería con la regla nombrada es de la regla (el 20% de $1,500 = $300; van $200 apartados); la puerta de ahorros cede la forma entera y su cabeza también. El debería a secas sigue con la vara propia de ahorros."
+  }
  }
 ]

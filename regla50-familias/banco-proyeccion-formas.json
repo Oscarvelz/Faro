@@ -91,5 +91,21 @@
    "tipo": "abstencion",
    "sustancia": "Control OLA 692: el interés que el banco pagaría no lo promete el libro — sin tasa de rendimiento anotada no se calcula, y la proyección del ritmo no lo disfraza."
   }
+ },
+ {
+  "clase": "formas",
+  "familia": "proyeccion",
+  "id": "PRF-07",
+  "es": "¿Cuánto tendría si guardo 40 a la semana por cuatro semanas?",
+  "en": "How much would I have if I save 40 a week for four weeks?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "proyeccion",
+   "cifras": [
+    "$300",
+    "$460"
+   ],
+   "sustancia": "OLA 761 (S-proyeccion-08): el aporte repetido con duración («por cuatro semanas») es proyección: lo de hoy ($300) más 4 aportes de $40 = $460. El hipotético cede el marco de guardado con cadencia y horizonte, y horizonOf oye el plazo con «por»/\"for\"."
+  }
  }
 ]
