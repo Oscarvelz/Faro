@@ -4,7 +4,7 @@
  */
 import { useEffect, useState, type ReactNode } from "react";
 import { Note } from "./finish";
-import { Archive, Check, ChevronDown, Pencil, Plus, RotateCcw, Trash2, X } from "lucide-react";
+import { Archive, BadgeCheck, Check, ChevronDown, Pencil, Plus, RotateCcw, Trash2, X } from "lucide-react";
 import { DEFAULT_SOURCES, ISSUERS, acctColor, acctKindWord, archiveBank, bankGroups, editAccount, isDefaultAcct, restoreBank, type Acct, type BankGroup, restoreDefaultAccounts, REWARD_CLASSES, accounts, addAccount, archiveAccount, classOfLabel, importBook, newBonus, rcLabel, restoreAccount, rowApplies, targets, withBook, type Target } from "@/lib/faro/bankbook";
 import type { AcctKind, BankSource, BonusRow } from "@/lib/faro/types";
 import { FieldTip } from "./ui";
@@ -259,7 +259,7 @@ export function AddCard({ lang, list, bonus, kindName, initialName, onCancel, on
     setProd(x); setCatalog(false); setKind("card"); setBank(x.bank);
     setName(`${x.bankName} · ${x.name}`);
     setBase(String((x.rates.other ?? 0) / 100).replace(".", ","));
-    setRows(Object.entries(x.rates).filter(([rc, v]) => rc !== "other" && (v ?? 0) > 0)
+    setRows(Object.entries(x.rates).filter(([rc, v]) => rc !== "other" && (v ?? 0) > 0).sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0))
       .map(([rc, v]) => ({ rc, pct: String((v ?? 0) / 100).replace(".", ",") })));
   };
   const card = kind === "card";
@@ -289,8 +289,8 @@ export function AddCard({ lang, list, bonus, kindName, initialName, onCancel, on
   return (
     <div className="ah-form sc-form bk-form" data-anchor="aj-card-form">
       {catalog ? <CardCatalogPick lang={lang} onPick={takeProd} onClose={() => setCatalog(false)} />
-        : prod ? <ProductCard lang={lang} p={prod} onClear={() => setProd(null)} />
-        : <button type="button" className="btn secondary" data-test="bk-catalog-open" onClick={() => setCatalog(true)}>{L(lang, "Elegir tarjeta verificada", "Choose a verified card")}</button>}
+        : prod ? <ProductCard compact lang={lang} p={prod} onClear={() => setProd(null)} />
+        : <button type="button" className="btn secondary" data-test="bk-catalog-open" onClick={() => setCatalog(true)}><BadgeCheck aria-hidden />{L(lang, "Elegir tarjeta verificada", "Choose a verified card")}</button>}
       <div className="ah-grid">
         <label className="label is-wide">
           <span className="lab-head">{L(lang, "Nombre", "Name")}<FieldTip topic="imp-tarjeta-nombre" /></span>
@@ -298,7 +298,7 @@ export function AddCard({ lang, list, bonus, kindName, initialName, onCancel, on
         </label>
         <div className="label is-wide">
           <span className="lab-head">{L(lang, "Tipo", "Kind")}<FieldTip topic="imp-tarjeta-tipo" /></span>
-          <ThemeSelect value={kind} onChange={(v) => setKind(v as AcctKind)} options={(["card", "checking", "savings"] as AcctKind[]).map((k) => ({ value: k, label: kindName(k) }))} />
+          <ThemeSelect value={kind} onChange={(v) => { setKind(v as AcctKind); if (v !== "card") setProd(null); }} options={(["card", "checking", "savings"] as AcctKind[]).map((k) => ({ value: k, label: kindName(k) }))} />
         </div>
         <div className="label is-wide">
           <span className="lab-head">{L(lang, "Banco", "Bank")}<FieldTip topic="imp-tarjeta-banco" /></span>
@@ -307,20 +307,25 @@ export function AddCard({ lang, list, bonus, kindName, initialName, onCancel, on
         <div className="is-wide"><ColorPoint lang={lang} value={color ?? acctColor({ bank })} onPick={setColor} /></div>
         {card ? (
           <>
-            <label className="label is-wide bk-form-base">
-              <span className="lab-head">{L(lang, "Todo lo demás", "Everything else")}<FieldTip topic="imp-tarjeta-base" /></span>
-              <span className="bk-pct"><input className="field num" inputMode="decimal" value={base} onChange={(e) => setBase(e.target.value)} /><i aria-hidden>%</i></span>
-            </label>
-            {rows.map((r, i) => (
-              <div key={r.rc} className="label is-wide bk-form-row">
-                <span className="lab-head">{r.isNew ? L(lang, "Fila propia", "Own row") : rowName(r)}<FieldTip topic={r.isNew ? "imp-fila-propia" : "imp-tarjeta-cat"} /></span>
-                <div className="bk-form-line">
-                  {r.isNew ? <input className="field" value={r.name ?? ""} aria-label={L(lang, "Nombre de la fila", "Row name")} placeholder={L(lang, "Viajes Chase", "Chase Travel")} onChange={(e) => set(i, { name: e.target.value })} /> : <span className="bk-form-fill" aria-hidden />}
+            {/* LAS TASAS EN SU BANDEJA (ley de envoltorio, Oscar
+                2026-12-10): una fila por tasa, el nombre y su cifra
+                en la misma linea, un solo ? para la seccion, lo
+                demas al final como la base que es, y la x callada. */}
+            <div className="bk-rates-tray is-wide">
+              <span className="lab-head">{L(lang, "Tasas que se calculan", "Rates that count")}<FieldTip topic="imp-tarjeta-base" /></span>
+              {rows.map((r, i) => (
+                <div key={r.rc} className="bk-rate-line">
+                  {r.isNew ? <input className="field" value={r.name ?? ""} aria-label={L(lang, "Nombre de la fila", "Row name")} placeholder={L(lang, "Viajes Chase", "Chase Travel")} onChange={(e) => set(i, { name: e.target.value })} /> : <span className="bk-rate-name">{rowName(r)}</span>}
                   <span className="bk-pct"><input className="field num" inputMode="decimal" value={r.pct} placeholder={base} aria-label={`${r.name || rowName(r)} %`} onChange={(e) => set(i, { pct: e.target.value })} /><i aria-hidden>%</i></span>
-                  <button type="button" className="pp-x bk-x" aria-label={L(lang, "Quitar fila", "Remove row")} onClick={() => setRows(rows.filter((_, j) => j !== i))}><X className="size-4" /></button>
+                  <button type="button" className="bk-rate-x" aria-label={L(lang, "Quitar fila", "Remove row")} onClick={() => setRows(rows.filter((_, j) => j !== i))}><X className="size-4" /></button>
                 </div>
+              ))}
+              <div className="bk-rate-line is-base">
+                <span className="bk-rate-name">{L(lang, "Todo lo demás", "Everything else")}</span>
+                <span className="bk-pct"><input className="field num" inputMode="decimal" value={base} aria-label={L(lang, "Todo lo demás %", "Everything else %")} onChange={(e) => setBase(e.target.value)} /><i aria-hidden>%</i></span>
+                <span aria-hidden />
               </div>
-            ))}
+            </div>
             <div className="bk-more is-wide">
               <button type="button" className="pp-more" onClick={() => setPicking(true)}><Plus className="size-4" />{L(lang, "Categoría", "Category")}</button>
               <button type="button" className="pp-more" onClick={() => setRows([...rows, { rc: `new:${Date.now()}`, pct: "", name: "", isNew: true }])}><Plus className="size-4" />{L(lang, "Fila propia", "Own row")}</button>
@@ -377,7 +382,7 @@ function EditAcct({ lang, a, onCancel, onSave }: { lang: string; a: Acct; onCanc
       </label>
       <ColorPoint lang={lang} value={color} onPick={setColor} />
       {a.mine ? (
-        <div className="label">
+        <div className="label is-wide">
           <span className="lab-head">{L(lang, "Banco", "Bank")}<FieldTip topic="imp-tarjeta-banco" /></span>
           <ThemeSelect value={bank} onChange={setBank} options={ISSUERS.map((x) => ({ value: x.value, label: x.label || L(lang, "Otro", "Other") }))} />
         </div>
@@ -393,7 +398,7 @@ function EditAcct({ lang, a, onCancel, onSave }: { lang: string; a: Acct; onCanc
                 <button type="button" className="btn" data-test="bk-rates-take" onClick={() => { setRates({ other: 0, ...Object.fromEntries(Object.entries(askRates.rates).filter(([, v]) => typeof v === "number")) } as Record<string, number>); setAskRates(null); }}>{L(lang, "Usar las del catálogo", "Use the catalog's")}</button>
               </div>
             </div>
-          ) : <button type="button" className="btn secondary" data-test="bk-catalog-open" onClick={() => setCatalog(true)}>{prod ? L(lang, "Cambiar tarjeta verificada", "Change verified card") : L(lang, "Elegir tarjeta verificada", "Choose a verified card")}</button>}
+          ) : <button type="button" className="btn secondary" data-test="bk-catalog-open" onClick={() => setCatalog(true)}><BadgeCheck aria-hidden />{prod ? L(lang, "Cambiar tarjeta verificada", "Change verified card") : L(lang, "Elegir tarjeta verificada", "Choose a verified card")}</button>}
         </>
       )) : null}
       <div className="ah-actions bk-edit-acts">

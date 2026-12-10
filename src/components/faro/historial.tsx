@@ -103,7 +103,6 @@ export function StreamRow({ m, state, sel, anchor, onWhisper, hold }: { m: Movem
         ? <PiecePlate small color={categoryColor(purchase.id, purchase.color)} icon={namedIconFor(purchase)} />
         : <PiecePlate small color="var(--faint)" icon="Package" />;
   const meta = [
-    bookLabel(lang, m.monthKey),
     names.cat(m.categoryId) || names.purchase(m.categoryId),
     m.subId ? names.sub(m.subId) : "",
     m.merchantId ? names.catalog(m.merchantId) : "",
@@ -121,7 +120,7 @@ export function StreamRow({ m, state, sel, anchor, onWhisper, hold }: { m: Movem
       {plate}
       <div className="hist-row-main">
         <strong className="hist-row-concept">{m.concept}</strong>
-        <span className="hist-row-meta"><span className="hist-row-date">{shortDay(lang, m.date)}</span> · {meta}</span>
+        {meta ? <span className="hist-row-meta">{meta}</span> : null}
         {m.saveKind ? (
           <SaveNote
             kind={m.saveKind}

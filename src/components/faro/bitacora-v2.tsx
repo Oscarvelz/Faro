@@ -480,6 +480,26 @@ export function LogV2Series({ book, lang, label, fileStem, onClose }: {
   book: LogV2; lang: Lg2; label: string; fileStem: string; onClose: () => void;
 }) {
   const [idx, setIdx] = useState(0);
+  /* EL GESTO (Oscar, 2026-12-10): la tarjeta se desliza con el dedo,
+     sigue la mano con una leve inclinacion, y al soltar vuela o
+     vuelve con resorte. Los botones se quedan: el gesto suma. */
+  const [drag, setDrag] = useState<{ x: number; live: boolean }>({ x: 0, live: false });
+  const [enter, setEnter] = useState(0);
+  const from = useRef<{ x: number; y: number; t: number } | null>(null);
+  const go = (d: number) => setIdx((i) => { const n = Math.max(0, Math.min(book.cards.length - 1, i + d)); if (n !== i) setEnter(d); return n; });
+  const swipe = {
+    onPointerDown: (e: React.PointerEvent) => { if ((e.target as HTMLElement).closest("button, a")) return; from.current = { x: e.clientX, y: e.clientY, t: Date.now() }; },
+    onPointerMove: (e: React.PointerEvent) => { const f = from.current; if (!f) return; const dx = e.clientX - f.x;
+      if (!drag.live && Math.abs(dx) < 8) return;
+      if (Math.abs(e.clientY - f.y) > Math.abs(dx) * 1.4 && !drag.live) { from.current = null; return; }
+      const edge = (idx === 0 && dx > 0) || (idx >= book.cards.length - 1 && dx < 0);
+      setDrag({ x: edge ? dx * 0.32 : dx, live: true }); },
+    onPointerUp: () => { const f = from.current; from.current = null; if (!f || !drag.live) { setDrag({ x: 0, live: false }); return; }
+      const v = drag.x / Math.max(1, Date.now() - f.t);
+      if (drag.x < -64 || v < -0.45) go(1); else if (drag.x > 64 || v > 0.45) go(-1);
+      setDrag({ x: 0, live: false }); },
+    onPointerCancel: () => { from.current = null; setDrag({ x: 0, live: false }); },
+  };
   const stageRef = useRef<HTMLDivElement>(null);
   const card = book.cards[Math.min(idx, book.cards.length - 1)];
   if (!card) return null;
@@ -512,16 +532,19 @@ export function LogV2Series({ book, lang, label, fileStem, onClose }: {
           </div>
         </header>
         <div className="lg-stage">
-          <div className="lg-main" ref={stageRef}>
-            <LogV2CardView card={card} currency={book.currency} countedOn={book.countedOn} lang={lang} />
+          <div className="lg-main" ref={stageRef} {...swipe} style={{ touchAction: "pan-y" }}>
+            <div key={card.id} className={`lg-swipe${enter > 0 ? " from-right" : enter < 0 ? " from-left" : ""}${drag.live ? " is-drag" : ""}`}
+              style={{ transform: drag.x ? `translateX(${drag.x}px) rotate(${drag.x / 46}deg)` : undefined }}>
+              <LogV2CardView card={card} currency={book.currency} countedOn={book.countedOn} lang={lang} />
+            </div>
             <div className="lg-nav">
-              <button type="button" className="lg-nav-btn" disabled={idx === 0} onClick={() => setIdx((i) => Math.max(0, i - 1))} aria-label={lang === "en" ? "Previous" : "Anterior"}>
+              <button type="button" className="lg-nav-btn" disabled={idx === 0} onClick={() => go(-1)} aria-label={lang === "en" ? "Previous" : "Anterior"}>
                 <ChevronLeft className="size-4" aria-hidden />
               </button>
               <span />
               {last
                 ? <button type="button" className="lg-nav-done" onClick={onClose}>{lang === "en" ? "See it another day" : "Verla otro día"}</button>
-                : <button type="button" className="lg-nav-btn" onClick={() => setIdx((i) => Math.min(book.cards.length - 1, i + 1))} aria-label={lang === "en" ? "Next" : "Siguiente"}>
+                : <button type="button" className="lg-nav-btn" onClick={() => go(1)} aria-label={lang === "en" ? "Next" : "Siguiente"}>
                     <ChevronRight className="size-4" aria-hidden />
                   </button>}
             </div>

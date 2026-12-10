@@ -662,3 +662,48 @@ html:is([data-theme="ion"], [data-theme="ion-noche"]) .bk-pct .field:focus { box
 .bk-prod-ask { display: grid; gap: 8px; font-size: .88rem; line-height: 1.45; }
 .bk-prod-ask p { margin: 0; }
 [data-theme="tron"] :is(.bk-prod, .bk-catalog-list button) { border-radius: 4px; border-color: rgba(63, 214, 245, .35); background: transparent; }
+
+/* LA LEY DE ENVOLTORIO EN LA TARJETA (Oscar, 2026-12-10) */
+.bk-prod { gap: 10px; padding: 14px; }
+.bk-prod-name b { font-size: 1.02rem; letter-spacing: -.01em; }
+.bk-prod-name small { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; white-space: normal; margin-top: 2px; }
+.bk-prod-name small i { font-style: normal; opacity: .6; }
+.bk-prod-fee { color: var(--fg); font-weight: 730; }
+.bk-prod-rates { gap: 7px; padding: 10px 12px; border-radius: 12px; background: color-mix(in oklab, var(--fg) 4%, transparent); }
+.bk-prod-rates li { display: grid; grid-template-columns: minmax(0, 1fr) 76px 44px; gap: 10px; align-items: center; }
+.bk-prod-rates li > span:first-child { color: var(--fg); font-weight: 600; }
+.bk-prod-rates b { text-align: right; font-size: .95rem; }
+.bk-prod-bar { height: 6px; border-radius: 99px; background: color-mix(in oklab, var(--fg) 10%, transparent); overflow: hidden; }
+.bk-prod-bar i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+.bk-prod-cond { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; border: 1px dashed color-mix(in oklab, var(--fg) 16%, transparent); font-size: .83rem; }
+.bk-prod-cond svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--muted); }
+.bk-prod-link { justify-self: start; padding: 0 12px; border-radius: 99px; background: color-mix(in oklab, var(--accent) 12%, transparent); }
+.bk-rates-tray { display: grid; gap: 2px; padding: 12px; border: 1px solid color-mix(in oklab, var(--fg) 9%, transparent); border-radius: 16px; background: color-mix(in oklab, var(--surface-2) 35%, var(--surface)); }
+.bk-rates-tray .lab-head { margin-bottom: 6px; }
+.bk-rate-line { display: grid; grid-template-columns: minmax(0, 1fr) 84px 36px; gap: 8px; align-items: center; min-height: 46px; }
+.bk-rate-line + .bk-rate-line { border-top: 1px solid color-mix(in oklab, var(--fg) 7%, transparent); }
+.bk-rate-name { font-weight: 620; font-size: .92rem; }
+.bk-rate-line.is-base .bk-rate-name { color: var(--muted); }
+.bk-rate-x { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); }
+.bk-rate-x:hover { background: color-mix(in oklab, var(--fg) 7%, transparent); color: var(--fg); }
+[data-theme="tron"] :is(.bk-rates-tray, .bk-prod-rates, .bk-prod-cond) { border-radius: 4px; }
+.bk-prod-name small.bk-prod-fee { font-size: .86rem; }
+.bk-prod-name small.bk-prod-ver { margin-top: 1px; }
+.bk-prod-head { align-items: flex-start; }
+.bk-prod-name small { flex-wrap: nowrap; }
+.bk-prod-name small svg { flex: none; }
+.bk-prod-name small.bk-prod-ver { white-space: nowrap; font-size: .7rem; }
+.bk-catalog-list button > span:nth-child(2) { flex: 1 1 auto; }
+.bk-catalog-top { flex: none; padding: 4px 10px; border-radius: 99px; font-weight: 760; font-size: .86rem; color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, transparent); }
+.bk-catalog-note { padding: 10px 12px; border-radius: 12px; border: 1px dashed color-mix(in oklab, var(--fg) 16%, transparent); }
+/* Sin puntos suspensivos: el nombre largo parte, no se come. */
+.bk-catalog-list b { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+.bk-prod-name b { line-height: 1.25; }
+.bk-prod-cond b { display: block; color: var(--fg); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 3px; }
+.bk-form .btn svg, .bk-acct-edit .btn svg { width: 17px; height: 17px; }
+/* Nada se monta sobre su caja (Oscar, 2026-12-10, su circulo): la
+   bandeja condicional desbordaba la tarjeta por la derecha. */
+.bk-prod > * { min-width: 0; }
+.bk-prod-cond { box-sizing: border-box; max-width: 100%; }
+.bk-prod-cond > span { min-width: 0; overflow-wrap: break-word; }
+.bk-rates-tray, .bk-prod-rates, .bk-catalog-note { box-sizing: border-box; max-width: 100%; }

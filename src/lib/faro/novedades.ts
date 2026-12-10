@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.851",
+    date: "2026-12-10",
+    level: "menor",
+    title: { es: "Más ligera al escribir", en: "Lighter While You Type" },
+    points: {
+      es: ["El panel de avisos ya no se reconstruye con cada tecla: se recalcula cuando tu libro cambia, y su vigilancia despierta por eventos en vez de pulsar cada segundo."],
+      en: ["The notices panel no longer rebuilds with every keystroke: it recalculates when your book changes, and its watch wakes on events instead of pulsing every second."],
+    },
+  },
+  {
     version: "1.3.850",
     date: "2026-12-10",
     level: "menor",

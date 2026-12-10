@@ -291,3 +291,19 @@
 /* La pareja repartida (Oscar, 2026-11-13): con DOS verbos, la tarjeta se parte
    a medias — ninguno amontonado a la izquierda; el verbo solo guarda su ancho. */
 .arch-acts:has(> :nth-child(2)) .btn { flex: 1 1 0; }
+
+/* FOLIOS CON LA LEY (Oscar, 2026-12-10, su foto): la fecha una sola
+   vez, en la cabecera del dia; la placa y la cifra en la linea del
+   concepto, no flotando al centro; la nota en su bandeja. */
+.hist-day { padding: 12px 14px 8px; }
+.hist-day-head { margin: 0 0 6px; }
+.hist-row { align-items: flex-start; padding: 10px 0; gap: 12px; }
+.hist-row-main { gap: 2px; padding-top: 1px; }
+.hist-row-concept { font-size: 1rem; font-weight: 720; letter-spacing: -.01em; }
+.hist-row-meta { white-space: normal; font-weight: 600; }
+.hist-row-amt { padding-top: 2px; font-weight: 760; font-variant-numeric: tabular-nums; }
+.hist-row-note { display: flex; margin-top: 7px; padding: 8px 10px; border-radius: 11px;
+  border: 1px dashed color-mix(in oklab, var(--fg) 16%, transparent);
+  background: color-mix(in oklab, var(--fg) 3.5%, transparent); }
+[data-theme="tron"] .hist-row:is(.is-in, .is-out) { box-shadow: none; padding-left: 0; }
+[data-theme="tron"] .hist-day { background: linear-gradient(180deg, rgba(6,18,24,.96), rgba(4,12,17,.96)); }

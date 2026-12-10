@@ -281,12 +281,19 @@ export function FaroPanel() {
     refresh();
   };
   const refresh = () => setTick((n) => n + 1);
-  const avisos = useMemo(() => (session ? buildAvisos(session.ledger, lang) : []), [session, lang, render, tick]);
+  /* RENDIMIENTO (1.3.851, cura c de la medición 709): el panel
+   * se recalcula cuando el LIBRO cambia, no cuando la sesión
+   * cambia de identidad — teclear en el Asesor ya no reconstruye
+   * avisos, guardia ni hallazgos por tecla. */
+  const rev = session?.ledger.revision ?? 0;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const avisos = useMemo(() => (session ? buildAvisos(session.ledger, lang) : []), [rev, lang, render, tick]);
   /* 2026-12-09 (fallo de Oscar): En guardia vive en esta ventana.
    * Sus tarjetas son de esta casa: aparecen cuando hay información
    * y la campana las cuenta, para que nadie tenga que ir hasta el
    * fondo de Central a buscarlas. */
-  const guard = useMemo(() => (session ? guardCandidates(session.ledger, lang, names) : { drift: [], vigilAll: [] }), [session, lang, names, render, tick]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const guard = useMemo(() => (session ? guardCandidates(session.ledger, lang, names) : { drift: [], vigilAll: [] }), [rev, lang, names, render, tick]);
   const guardCount = guard.drift.length + guard.vigilAll.length;
   /* 2026-12-09 (fallo de Oscar): la guardia tiene su propia tarjeta
    * desplegable — para no terminar con una chorrera de información,
@@ -306,7 +313,8 @@ export function FaroPanel() {
    * casa falla, las lecturas del dinero pueden mentir por
    * silencio. Su cuenta entra en el total de la tarjeta y en el
    * número de la campana. */
-  const house = houseFindings(lang, refresh);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const house = useMemo(() => houseFindings(lang, refresh), [lang, render, tick, rev]);
   const guardTotal = house.length + guardCount;
   const muteHouse = (id: string) => {
     try {
@@ -322,10 +330,10 @@ export function FaroPanel() {
    * hace al confirmar. */
   const [confirmHouse, setConfirmHouse] = useState<HouseFinding | null>(null);
   const houseRow = (f: HouseFinding) => <HouseRow key={f.id} f={f} lang={lang} onMute={() => setConfirmHouse(f)} />;
-  const trashed = trashedIds();
+  const trashed = useMemo(() => trashedIds(), [tick, render]);
   const visible = avisos.filter((a) => !trashed.includes(a.id));
   const totalCount = visible.length + guardTotal;
-  const pins = pinnedIds();
+  const pins = useMemo(() => pinnedIds(), [tick, render]);
   const inTrash = avisos.filter((a) => trashed.includes(a.id));
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closePanelRef.current(); };
@@ -390,9 +398,17 @@ export function FaroPanel() {
       place();
     };
     watch();
-    const iv = window.setInterval(watch, 1000);
+    /* RENDIMIENTO (1.3.851, cura d): la vigilancia despierta por
+     * eventos — resize, orientación, scroll de la cabecera y el
+     * MutationObserver de su estilo — y el intervalo queda como
+     * respaldo dormido de 15 s, no un pulso por segundo. */
+    const iv = window.setInterval(watch, 15000);
     window.addEventListener("resize", watch);
-    return () => { window.clearInterval(iv); window.removeEventListener("resize", watch); observer?.disconnect(); };
+    window.addEventListener("orientationchange", watch);
+    let queued = 0;
+    const onScroll = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; place(); }); };
+    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    return () => { window.clearInterval(iv); window.removeEventListener("resize", watch); window.removeEventListener("orientationchange", watch); document.removeEventListener("scroll", onScroll, { capture: true }); observer?.disconnect(); };
   }, []);
 
   // El desliz que abre: franja de 84px a la izquierda (los

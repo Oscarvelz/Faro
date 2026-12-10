@@ -93,7 +93,7 @@ function CoverSceneGrand() {
             <stop offset="0" stopColor="#ffdf9e" stopOpacity=".8" /><stop offset="1" stopColor="#ffdf9e" stopOpacity="0" />
           </linearGradient>
           <radialGradient id="lg-g-glow">
-            <stop offset="0" stopColor="#ffe6a8" stopOpacity=".55" /><stop offset="1" stopColor="#ffe6a8" stopOpacity="0" />
+            <stop offset="0" stopColor="#ffe6a8" stopOpacity=".85" /><stop offset="1" stopColor="#ffe6a8" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="lg-g-tower" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor="#f4ecd9" /><stop offset=".62" stopColor="#ddd2b6" /><stop offset="1" stopColor="#b3a888" />
@@ -173,7 +173,7 @@ function VoyageStrip({ months, current, lang }: { months: LogMonth[]; current: s
           <linearGradient id="lg-beam-r" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stopColor="#ffd98a" stopOpacity=".5" /><stop offset="1" stopColor="#ffd98a" stopOpacity="0" /></linearGradient>
           <linearGradient id="lg-v-tower" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#f4ecd9" /><stop offset="1" stopColor="#b3a888" /></linearGradient>
           <linearGradient id="lg-v-band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#c65a45" /><stop offset="1" stopColor="#9c3d2a" /></linearGradient>
-          <radialGradient id="lg-v-glow"><stop offset="0" stopColor="#ffe6a8" stopOpacity=".55" /><stop offset="1" stopColor="#ffe6a8" stopOpacity="0" /></radialGradient>
+          <radialGradient id="lg-v-glow"><stop offset="0" stopColor="#ffe6a8" stopOpacity=".85" /><stop offset="1" stopColor="#ffe6a8" stopOpacity="0" /></radialGradient>
           <filter id="lg-v-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4" /></filter>
         </defs>
         <rect x="0" y="4" width="320" height="56" rx="14" fill="url(#lg-sea-r)" />
@@ -656,12 +656,23 @@ export function LogbookAnnouncementCard() {
 /* ============================================================ la sección */
 
 function MonthRow({ m, lang, onOpen }: { m: LogMonth; lang: Lg; onOpen: () => void }) {
+  /* LA VITRINA DEL MES (Oscar, 2026-12-10: «they lack their
+     Exhibition box»): cada mes es una placa del mar M1, con su
+     puerto, su cifra en oro y lo que lo cuenta. La fila plana
+     transparente sobre la cuadricula de Tron murio. */
+  const n = Number(m.month.slice(5, 7));
+  const cards = m.v2?.cards.length;
   return (
     <li>
       <button type="button" className="lg-month" data-anchor="log-month" onClick={onOpen}>
-        <span className="lg-month-name">{monthName(m.month, lang)}</span>
+        <span className="lg-month-sea" aria-hidden>
+          <svg viewBox="0 0 64 64"><circle cx="50" cy="12" r="1.3" fill="#cfe6f5" opacity=".8"/><circle cx="14" cy="8" r="1" fill="#cfe6f5" opacity=".6"/><circle cx="32" cy="16" r="1" fill="#cfe6f5" opacity=".5"/><path d="M6 44 Q32 36 58 44" fill="none" stroke="#8fd0f2" strokeWidth="1.4" opacity=".55"/><path d="M6 52 Q32 44 58 52" fill="none" stroke="#8fd0f2" strokeWidth="1.4" opacity=".3"/><g transform={`translate(${8 + (n - 1) * 4.3} 30)`}><path d="M0 12 L3 2 L3 12 Z" fill="#ffd98a"/><path d="M-4 13 H8 L5 17 H-1 Z" fill="#f4ead2"/></g></svg>
+        </span>
+        <span className="lg-month-body">
+          <span className="lg-month-name">{monthName(m.month, lang)}<small>{W(lang, `Puerto ${n}`, `Port ${n}`)}{cards ? ` · ${cards} ${W(lang, cards === 1 ? "tarjeta" : "tarjetas", cards === 1 ? "card" : "cards")}` : ""}</small></span>
+          {m.topName ? <span className="lg-month-top">{m.topName[lang]} · {formatMoney(m.topMinor, m.currency, lang)}</span> : null}
+        </span>
         <span className="lg-month-net">{formatMoney(m.net, m.currency, lang)}</span>
-        {m.topName ? <span className="lg-month-top">{m.topName[lang]} · {formatMoney(m.topMinor, m.currency, lang)}</span> : null}
         <ChevronRight className="size-4" aria-hidden />
       </button>
     </li>
@@ -680,6 +691,7 @@ export function BitacoraScreen() {
       return Number.isInteger(y) && y > 0 ? y : null;
     } catch { return null; }
   });
+  const [folders, setFolders] = useState<Record<string, boolean>>({});
   const [openMonth, setOpenMonth] = useState<string | null>(() => {
     try {
       const k = sessionStorage.getItem(OPEN_MONTH_KEY);
@@ -741,20 +753,61 @@ export function BitacoraScreen() {
         return (
           <section key={y} className="lg-year-folder">
             {ed ? (
-              <button type="button" className="lg-edition" data-anchor="log-edition" onClick={() => setOpenYear(ed.year)}>
-                <span className="lg-edition-year">{ed.year}</span>
-                <span className="lg-edition-meta">
-                  {W(lg, `Contado el ${countedLabel(ed.countedOn, lg)} · ${(ed.v2?.cards ?? ed.cards).length} tarjetas`, `Counted on ${countedLabel(ed.countedOn, lg)} · ${(ed.v2?.cards ?? ed.cards).length} cards`)}
-                  {ed.partial ? W(lg, " · año parcial", " · partial year") : ""}
+              /* LA CARPETA DEL ANO (Oscar, 2026-12-10): el ano presente
+                 vive abierto, mes a mes; el ano cerrado se guarda en
+                 su carpeta, unica frente a los meses, y dentro manda
+                 el orden: primero las tarjetas del ano, despues sus
+                 meses como capitulos. */
+              <button type="button" className="lg-edition" data-anchor="log-edition" aria-expanded={!!folders[y]}
+                onClick={() => setFolders((f) => ({ ...f, [y]: !f[y] }))}>
+                <span className="lg-edition-scene" aria-hidden>
+                  <svg viewBox="0 0 320 92" preserveAspectRatio="xMidYMid slice">
+                    {[[24,14],[70,8],[120,18],[180,10],[230,16],[292,8],[150,26],[46,28]].map(([x,z],i)=><circle key={i} cx={x} cy={z} r={i%2?1:1.5} fill="#cfe6f5" opacity=".75"/>)}
+                    <path d="M0 74 Q80 66 160 74 T320 74 V92 H0 Z" fill="#10283c"/>
+                    <path d="M0 74 Q80 66 160 74 T320 74" fill="none" stroke="#8fd0f2" strokeWidth="1.4" opacity=".5"/>
+                    <path d="M0 84 Q80 77 160 84 T320 84" fill="none" stroke="#8fd0f2" strokeWidth="1.2" opacity=".28"/>
+                    <path d="M252 76 Q278 58 320 70 V92 H252 Z" fill="#0a1a29"/>
+                    <defs><linearGradient id="lg-beam" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffe3a3" stopOpacity=".85"/><stop offset=".55" stopColor="#ffd98a" stopOpacity=".38"/><stop offset="1" stopColor="#ffd98a" stopOpacity="0"/></linearGradient><radialGradient id="lg-halo"><stop offset="0" stopColor="#ffe3a3" stopOpacity=".9"/><stop offset="1" stopColor="#ffd98a" stopOpacity="0"/></radialGradient></defs>
+                    <polygon points="287,25 188,48 200,70" fill="url(#lg-beam)"/>
+                    <ellipse cx="198" cy="70" rx="22" ry="3.4" fill="#ffd98a" opacity=".22"/>
+                    <g transform="translate(276 14)"><path d="M2 52 L5 12 H17 L20 52 Z" fill="#f4ead2"/><path d="M4.2 22 H17.8 L18.4 30 H3.6 Z" fill="#c94f38"/><path d="M3 38 H19 L19.6 46 H2.4 Z" fill="#c94f38"/><rect x="2" y="8" width="18" height="4" rx="2" fill="#22384c"/><path d="M5 8 L11 0 L17 8 Z" fill="#22384c"/><circle cx="11" cy="11" r="13" fill="url(#lg-halo)"/><circle cx="11" cy="11" r="3.4" fill="#ffe3a3"/></g>
+                    <g transform="translate(192 54)"><path d="M7 14 V1" stroke="#d8c9a3" strokeWidth="1.4"/><path d="M8 2 Q17 7 8 13 Z" fill="#ffd98a"/><path d="M6 4 Q0 8 6 13 Z" fill="#f4ead2"/><path d="M-3 15 H19 L14 21 H2 Z" fill="#e8dcc0"/><path d="M-3 15 H19 L17.5 17.4 H-1.5 Z" fill="#c94f38"/></g>
+                  </svg>
                 </span>
-                <ChevronRight className="size-4" aria-hidden />
+                <span className="lg-edition-body">
+                  <span className="lg-edition-kicker">{W(lg, "Tu año en Faro", "Your year in Faro")}</span>
+                  <span className="lg-edition-year">{ed.year}</span>
+                  <span className="lg-edition-meta">
+                    {W(lg, `Contado el ${countedLabel(ed.countedOn, lg)} · ${(ed.v2?.cards ?? ed.cards).length} tarjetas · ${ms.length} meses`, `Counted on ${countedLabel(ed.countedOn, lg)} · ${(ed.v2?.cards ?? ed.cards).length} cards · ${ms.length} months`)}
+                    {ed.partial ? W(lg, " · año parcial", " · partial year") : ""}
+                  </span>
+                </span>
+                <ChevronRight className={`size-4 lg-edition-chev${folders[y] ? " is-open" : ""}`} aria-hidden />
               </button>
             ) : (
-              <h3 className="lg-h">{W(lg, `Los meses de ${y}`, `The months of ${y}`)}</h3>
+              <h3 className="lg-h">{W(lg, `Los meses de ${y}`, `The months of ${y}`)}<Explain
+                    title={W(lg, "Las cifras de cada mes", "Each month's figures")}
+                    meaning={W(lg, "La cifra en oro es lo que te quedó ese mes: lo que entró menos lo que salió, con lo apartado ya dentro de la cuenta. Debajo del mes, la categoría que más se llevó y cuánto. El puerto es el lugar del mes en el año, y las tarjetas son las que ese mes guardó para ti.", "The gold figure is what was left that month: money in minus money out, with set-asides already counted. Under the month, the category that took the most and how much. The port is the month's place in the year, and the cards are the ones that month kept for you.")}
+                    formula={W(lg, "Entró menos salió, mes a mes.", "In minus out, month by month.")}
+                    implication={W(lg, "Un mes en oro dejó algo; uno apretado se lee contra su categoría mayor.", "A gold month left something; a tight one reads against its biggest category.")}
+                    label={W(lg, "Qué significan estas cifras", "What these figures mean")} /></h3>
             )}
-            {ms.length > 0 ? (
+            {ed && folders[y] ? (
+              <button type="button" className="lg-year-door" data-anchor="log-year-cards" onClick={() => setOpenYear(ed.year)}>
+                <span className="lg-year-door-stack" aria-hidden><i /><i /><i><svg viewBox="0 0 24 24"><path d="M9 21 L10 8 H14 L15 21 Z" fill="#f4ead2"/><path d="M9.7 12 H14.3 L14.6 15 H9.4 Z" fill="#c94f38"/><circle cx="12" cy="6" r="2.4" fill="#ffd98a"/></svg></i></span>
+                <span><b>{W(lg, `Las tarjetas de ${y}`, `The cards of ${y}`)}</b><small>{W(lg, "El año entero, contado una sola vez", "The whole year, counted once")}</small></span>
+                <span className="lg-year-door-n">{(ed.v2?.cards ?? ed.cards).length}</span>
+                <ChevronRight className="size-4" aria-hidden />
+              </button>
+            ) : null}
+            {ms.length > 0 && (!ed || folders[y]) ? (
               <>
-                {ed ? <h3 className="lg-h">{W(lg, `Los meses de ${y}`, `The months of ${y}`)}</h3> : null}
+                {ed ? <h3 className="lg-h">{W(lg, `Los meses de ${y}`, `The months of ${y}`)}<Explain
+                    title={W(lg, "Las cifras de cada mes", "Each month's figures")}
+                    meaning={W(lg, "La cifra en oro es lo que te quedó ese mes: lo que entró menos lo que salió, con lo apartado ya dentro de la cuenta. Debajo del mes, la categoría que más se llevó y cuánto. El puerto es el lugar del mes en el año, y las tarjetas son las que ese mes guardó para ti.", "The gold figure is what was left that month: money in minus money out, with set-asides already counted. Under the month, the category that took the most and how much. The port is the month's place in the year, and the cards are the ones that month kept for you.")}
+                    formula={W(lg, "Entró menos salió, mes a mes.", "In minus out, month by month.")}
+                    implication={W(lg, "Un mes en oro dejó algo; uno apretado se lee contra su categoría mayor.", "A gold month left something; a tight one reads against its biggest category.")}
+                    label={W(lg, "Qué significan estas cifras", "What these figures mean")} /></h3> : null}
                 <ul className="lg-month-list">
                   {ms.map((m) => <MonthRow key={m.month} m={m} lang={lg} onOpen={() => setOpenMonth(m.month)} />)}
                 </ul>
