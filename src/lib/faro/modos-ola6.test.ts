@@ -246,9 +246,10 @@ describe("ola6 · los temas re-asentados viven en el modo de su función", () =>
     // 141 · 113 · 131 sobre 385. (La valla quedó sin actualizar en
     // la 667 y la cazó la suite de la 668.)
     const count = (m: Mode) => MANUAL_TOPICS.filter((t) => topicMode(t) === m).length;
-    assert.equal(MANUAL_TOPICS.length, 385);
+    // ENMIENDA EXPEDIENTE (1.3.839): nace «asesor-expediente» en Ritmo, el modo de export.panel. 141 · 114 · 131 sobre 386.
+    assert.equal(MANUAL_TOPICS.length, 386);
     assert.equal(count("esencial"), 141);
-    assert.equal(count("ritmo"), 113);
+    assert.equal(count("ritmo"), 114);
     assert.equal(count("completo"), 131);
   });
 });

@@ -34,7 +34,7 @@ test("373-1 · cada capacidad viva vive en exactamente un grupo, en los dos idio
       for (const it of g.items) assert.ok(!it.includes(";"), `ninguna línea es una cadena de punto y coma (${lang})`);
     }
     const flat = t.groups.flatMap((g) => g.items);
-    assert.equal(flat.length, live.length, `una línea por capacidad: ni una escondida ni una repetida (${lang})`);
+    assert.equal(flat.length, live.length + 1, `una línea por capacidad y la del expediente (1.3.839): ni una escondida ni una repetida (${lang})`);
     for (const f of live) {
       const hits = flat.filter((it) => it.toLowerCase().includes(f.cap[lang].toLowerCase())).length;
       assert.equal(hits, 1, `${f.id} aparece exactamente una vez (${lang})`);

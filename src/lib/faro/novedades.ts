@@ -50,6 +50,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.839",
+    date: "2026-12-10",
+    level: "grande",
+    topic: "asesor-expediente",
+    title: {
+      es: "El Asesor también entrega",
+      en: "The Advisor Also Delivers",
+    },
+    points: {
+      es: [
+        "Pídele «exporta mis gastos del mes pasado a Excel» o «pásame todo mi libro» y te prepara el expediente en la misma conversación: cada territorio con su total, al centavo, y el sello de lo que lleva.",
+        "Ver abre el expediente entero, territorio por territorio. Excel y PDF bajan el archivo con lo que pediste, y Copiar el encargo deja el texto para una IA aparte, con los totales de control y sin ningún nombre.",
+        "El corte que el archivo no hace no se promete: se pregunta con botones. Y la primera vez que algo va a salir de tu teléfono, un aviso en claro te dice qué lleva.",
+      ],
+      en: [
+        "Ask it “export my expenses from last month to Excel” or “give me my whole book” and it prepares the dossier in the same conversation: each territory with its total, to the cent, and the seal of what it carries.",
+        "See opens the whole dossier, territory by territory. Excel and PDF download the file with what you asked, and Copy the brief leaves the text for a separate AI, with the control totals and no names at all.",
+        "A cut the file does not make is never promised: it is asked with buttons. And the first time something is about to leave your phone, a plain notice tells you what it carries.",
+      ],
+    },
+  },
+  {
     version: "1.3.838",
     date: "2026-12-10",
     level: "grande",

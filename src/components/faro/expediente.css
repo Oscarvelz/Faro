@@ -1,0 +1,20 @@
+/* EL EXPEDIENTE (1.3.839): la forma de FORMA-EXPEDIENTE con los
+ * tokens de la casa. La tarjeta hereda ask-card y sus filas; aquí
+ * viven su título, el aviso de salida y la ventana propia. */
+.exp-titulo { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 1rem; font-weight: 600; color: var(--fg); }
+.exp-titulo svg { color: var(--accent); flex: none; margin-top: 3px; }
+.exp-salidas { flex-wrap: wrap; }
+.exp-aviso { border: 1px solid color-mix(in oklab, var(--accent) 40%, var(--line)); background: color-mix(in oklab, var(--accent) 8%, transparent); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; }
+.exp-aviso p { margin: 0; font-size: .9rem; line-height: 1.45; color: var(--fg); }
+.exp-ventana { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); }
+.exp-cabecera { flex: none; padding: calc(14px + env(safe-area-inset-top)) 16px 10px; border-bottom: 1px solid var(--line); background: color-mix(in oklab, var(--accent) 6%, var(--bg)); display: flex; flex-direction: column; gap: 8px; position: relative; }
+.exp-cabecera .ask-q-close { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 14px; }
+.exp-cuerpo { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.exp-grupo { flex: none; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in oklab, var(--fg) 3%, transparent); overflow: hidden; }
+.exp-grupo-cab { width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: none; border: 0; color: var(--fg); font-size: .94rem; font-weight: 600; cursor: pointer; text-align: left; }
+.exp-grupo-cab > span { flex: 1; }
+.exp-grupo-cab strong { font-weight: 560; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.exp-grupo-cab svg { color: var(--muted); flex: none; }
+.exp-filas { padding: 2px 14px 10px; }
+.exp-vacio { margin: 0; padding: 0 14px 12px; font-size: .86rem; color: var(--muted); }
+.exp-pie { flex: none; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--bg); }

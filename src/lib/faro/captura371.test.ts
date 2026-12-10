@@ -50,7 +50,7 @@ test("371-2 · la descripción se genera del banco: lo que sí, lo que no, los l
     const has = (xs: string[], cap: string) => xs.some((it) => it.toLowerCase().includes(cap.toLowerCase()));
     const live = QUESTION_BANK.filter((f) => f.status === "viva" || f.status === "heredada");
     const pending = QUESTION_BANK.filter((f) => f.status === "declarada");
-    assert.equal(items.length, live.length, `una línea por capacidad viva, ni una más (${lang})`);
+    assert.equal(items.length, live.length + 1, `una línea por capacidad viva y la del expediente (1.3.839: entregar no es familia del banco), ni una más (${lang})`);
     for (const f of live) assert.ok(has(items, f.cap[lang]), `${f.id} está en lo que sí (${lang})`);
     for (const f of pending) {
       assert.ok(!has(items, f.cap[lang]), `${f.id} no se promete (${lang})`);

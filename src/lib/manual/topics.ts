@@ -2318,6 +2318,18 @@ export const MANUAL_CHAPTERS: Chapter[] = [
         go: { screen: "advice", anchor: "advisor-ask", where: ["Asesor → Pregúntale a tu Asesor", "Advisor → Ask your Advisor"] },
       },
       {
+        id: "asesor-expediente",
+        mode: "ritmo",
+        depth: "manual",
+        title: ["El expediente del Asesor", "The Advisor's Dossier"],
+        sum: ["Pídele al Asesor que te prepare tus números y te deja la tarjeta lista: verla, bajarla en Excel o PDF, o copiar el encargo para otra IA.", "Ask the Advisor to prepare your numbers and it leaves the card ready: see it, download it as Excel or PDF, or copy the brief for another AI."],
+        what: ["En la caja de [[Preguntar al Asesor]] también se pide la entrega: «exporta mis gastos del mes pasado a Excel», «pásame todo mi libro», «prepárame mis deudas para otra IA».\nLa tarjeta trae cada territorio con su total y sus registros, y el sello de lo que lleva: todo lo anotado y vigente en el corte, sin lo borrado.\nEl período corta los movimientos; las deudas son saldos y van como están hoy.\nLos totales son los mismos que el [[Asesor]] te contesta, al centavo.", "In the [[Ask the Advisor]] box you can also ask for the delivery: “export my expenses from last month to Excel”, “give me my whole book”, “prepare my debts for another AI”.\nThe card carries each territory with its total and its records, and the seal of what it holds: everything recorded and current in the scope, without what was deleted.\nThe period cuts the movements; debts are balances and go as they stand today.\nThe totals are the same ones the [[Advisor]] answers you, to the cent."],
+        bubble: ["Pídele al [[Asesor]] «exporta mis gastos a Excel» y te prepara el expediente con sus totales y su encargo.", "Ask the [[Advisor]] “export my expenses to Excel” and it prepares the dossier with its totals and its brief."],
+        how: ["Escribe la orden como hablas, con el territorio y el corte que quieras: este mes, el mes pasado, un mes con su nombre, el año o todo lo anotado.\nSi pides un corte que el archivo no hace, como la semana o los últimos veinte, Faro no lo promete: te pregunta el corte con botones.\nVer abre el expediente entero, territorio por territorio. Excel y PDF bajan la exportación de siempre, con lo que pediste.\nCopiar el encargo deja en tu portapapeles el texto para una IA aparte, con los totales de control y sin ningún nombre.\nLa primera vez que algo va a salir de tu teléfono, un aviso en claro te dice qué lleva el archivo. Faro no envía nada a ningún sitio: lo bajas tú.", "Write the order the way you talk, with the territory and the scope you want: this month, last month, a month by name, the year, or everything recorded.\nIf you ask for a cut the file does not make, like the week or the last twenty, Faro does not promise it: it asks the scope with buttons.\nSee opens the whole dossier, territory by territory. Excel and PDF download the usual export, with what you asked.\nCopy the brief leaves on your clipboard the text for a separate AI, with the control totals and no names at all.\nThe first time something is about to leave your phone, a plain notice tells you what the file carries. Faro sends nothing anywhere: you download it."],
+        go: { screen: "advice", anchor: "advisor-ask", where: ["Asesor \u2192 Pregúntale a tu Asesor", "Advisor \u2192 Ask your Advisor"] },
+        keys: ["export.panel"],
+      },
+      {
         id: "asesor-relato",
         mode: "esencial",
         depth: "manual",

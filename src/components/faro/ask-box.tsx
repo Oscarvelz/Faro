@@ -80,6 +80,10 @@ import { settleProgramaDrafts } from "@/lib/faro/programa-settle";
 import { settleRelatoDrafts } from "@/lib/faro/relato-settle";
 import { formatMoney } from "@/lib/faro/money";
 import { BankFigureView } from "./bank-figure";
+import { analizarEntrega, type AnalisisEntrega } from "@/lib/faro/expediente/mapa-entrega";
+import { planExpediente, type PlanExpediente } from "@/lib/faro/expediente/canon";
+import type { ExportScope } from "@/lib/faro/export-docs";
+import { ExpedienteCard } from "./expediente-card";
 import { aliasIn, askPatternsOf, forgetAlias, learnAlias, touchAlias } from "@/lib/faro/asklearn";
 import { foldQ } from "@/lib/faro/lexicon";
 import { askPresetsOf, addAskPreset, capabilitiesText, FIXED_PRESET_Q, nextAskEntry, suggestionTrio } from "@/lib/faro/askpresets";
@@ -218,6 +222,10 @@ export function AskBox() {
   // OLA 833: el borrador que una respuesta trae también se puede
   // rechazar en cerrado; descartado, no vuelve en esta respuesta.
   const [draftOff, setDraftOff] = useState(false);
+  // 1.3.839 · EL EXPEDIENTE: la cuarta salida del Asesor, entregar.
+  // La tarjeta viva, o el análisis que espera su corte con botones.
+  const [expediente, setExpediente] = useState<PlanExpediente | null>(null);
+  const [expCorte, setExpCorte] = useState<AnalisisEntrega | null>(null);
   // 1.3.445 (puerto de la Rama Agente, E1+E2): EL RELATO — cuando lo
   // escrito no es pregunta sino el cuento de un movimiento ya hecho
   // («pagué la luz 45»), la caja lo oye como relato: parseRelato
@@ -449,6 +457,31 @@ export function AskBox() {
     setAsked(clean);
     setProposalOff(false);
     setDraftOff(false);
+    setExpediente(null);
+    setExpCorte(null);
+    // 1.3.839 · LA COSTURA DEL EXPEDIENTE (acta 2026-12-04): la orden
+    // de entregar se oye antes que el relato, medida contra los 5,920
+    // especímenes de los bancos sin secuestrar una pregunta viva. La
+    // prohibición bloquea con efecto cero y se dice. El corte que el
+    // motor de exportación no corta se pregunta con botones cerrados,
+    // jamás se promete. Sin la puerta de exportar del modo, la frase
+    // sigue su camino y el Asesor nombra el modo como siempre.
+    if (!pin && has("export.panel")) {
+      const ent = analizarEntrega(clean);
+      if (ent.salida === "bloqueado") {
+        setResult({ kind: "answer", family: "meta", verdict: L("Entendido: no exporto nada. Tu libro se queda en tu teléfono.", "Understood: I export nothing. Your book stays on your phone."), pieces: [], note: null, source: [], lines: 0 });
+        setFrame(null); setConvo(null); setText("");
+        return;
+      }
+      if (ent.salida === "tarjeta") {
+        const plan = planExpediente(ent, todayLocal());
+        setResult(null); setFrame(null); setConvo(null); setText("");
+        if (plan.ok) setExpediente(plan.plan);
+        else if (plan.falta === "corte") setExpCorte(ent);
+        else setResult({ kind: "answer", family: "meta", verdict: L("Eso no lo lleva la hoja de exportación como territorio propio. Puedo preparar tus ingresos, tus gastos, lo apartado y tus deudas: dime cuál y te lo dejo listo.", "The export sheet does not carry that as its own territory. I can prepare your income, your spending, what you set aside and your debts: name one and I will have it ready."), pieces: [], note: null, source: [], lines: 0 });
+        return;
+      }
+    }
     // 1.3.445 · LA COSTURA DEL RELATO: lo que no es pregunta puede ser
     // un relato — el cuento de lo ya hecho en el banco real (la idea
     // de Alvin). La puerta es la del propio clasificador de la casa:
@@ -845,6 +878,8 @@ export function AskBox() {
     setPendingRename(null);
     setPendingNameAsk(false);
     setPendingPersonSave(null);
+    setExpediente(null);
+    setExpCorte(null);
   }
 
   // 1.3.537 · EL SÍ DEL RENOMBRE: guardar es escribir en la cuenta
@@ -914,7 +949,7 @@ export function AskBox() {
           <Send size={15} />
         </button>
       </div>
-      {(result || caps || relato || programa || orden || crear) && asked ? (
+      {(result || caps || relato || programa || orden || crear || expediente || expCorte) && asked ? (
         <div className="ask-q-wrap">
           <button type="button" className="ask-q" data-anchor="ask-q" onClick={editAsked} aria-label={L("Reeditar tu pregunta", "Re-edit your question")}>
             <span className="ask-q-label">{L("Tu pregunta", "Your question")}</span>
@@ -923,6 +958,18 @@ export function AskBox() {
           <button type="button" className="ask-q-close" data-anchor="ask-q-close" onClick={closeAnswer} aria-label={L("Cerrar la respuesta", "Close the answer")}>
             <X size={13} />
           </button>
+        </div>
+      ) : null}
+      {expediente ? <ExpedienteCard plan={expediente} today={todayLocal()} /> : null}
+      {expCorte ? (
+        <div className="ask-card" data-anchor="ask-expediente-corte">
+          <p className="ask-verdict">{L("Ese corte no lo hace el archivo: la exportación corta por mes, por año o todo lo anotado. ¿Cuál te preparo?", "The file does not make that cut: the export cuts by month, by year, or everything recorded. Which one shall I prepare?")}</p>
+          <div className="ask-chips">
+            {([["month", L("Este mes", "This month")], ["year", L("Este año", "This year")], ["all", L("Todo lo anotado", "Everything recorded")]] as [ExportScope, string][]).map(([scope, label]) => (
+              <button key={scope} type="button" className="ask-chip" data-anchor={`exp-corte-${scope}`} onClick={() => { const r = planExpediente(expCorte, todayLocal(), scope); setExpCorte(null); if (r.ok) setExpediente(r.plan); }}>{label}</button>
+            ))}
+            <button type="button" className="ask-chip" data-anchor="exp-corte-no" onClick={() => setExpCorte(null)}>{L("Ahora no", "Not now")}</button>
+          </div>
         </div>
       ) : null}
       {caps ? (

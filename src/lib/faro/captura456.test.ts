@@ -83,8 +83,8 @@ describe("captura456 · la caja obedece", () => {
 
   it("lo dicho queda arriba también en las órdenes: la tarjeta nombra los cuatro flujos", () => {
     assert.ok(
-      box.includes("(result || caps || relato || programa || orden || crear) && asked"),
-      "la condición de la tarjeta cubre relato, programa, orden y crear",
+      box.includes("(result || caps || relato || programa || orden || crear || expediente || expCorte) && asked"),
+      "la condición de la tarjeta cubre relato, programa, orden, crear y el expediente con su corte (1.3.839)",
     );
   });
 

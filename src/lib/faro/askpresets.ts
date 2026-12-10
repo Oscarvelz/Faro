@@ -160,6 +160,15 @@ export function capabilitiesText(lang: Lang): {
     title: g.title[lang],
     items: g.families.map(capOf).filter((x): x is string => !!x).map(sentence),
   })).filter((g) => g.items.length > 0);
+  // 1.3.839 · EL EXPEDIENTE: entregar no es una familia del banco de
+  // preguntas, es la cuarta salida; la descripción la nombra el día
+  // que nace, como manda el acta.
+  groups.push({
+    title: lang === "en" ? "Delivering your numbers" : "Entregar tus números",
+    items: [lang === "en"
+      ? "Prepare your dossier when you ask for it — “export my expenses from last month to Excel”, “give me my whole book” — with its totals to the cent, the Excel or PDF file, and the written brief for another AI, without any names."
+      : "Preparar tu expediente cuando lo pides — «exporta mis gastos del mes pasado a Excel», «pásame todo mi libro» — con sus totales al centavo, el archivo en Excel o PDF y el encargo escrito para otra IA, sin ningún nombre."],
+  });
   const notYet = QUESTION_BANK.filter((f) => f.status === "declarada").map((f) => sentence(f.cap[lang]));
   return lang === "en"
     ? {

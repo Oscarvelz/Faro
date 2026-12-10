@@ -321,9 +321,10 @@ describe("tres modos, etapa 5 — el metadato del Manual (T-2)", () => {
     // esencial +1 y el total +1, y por alcance ritmo +1
     // — acumulados 141 · 254 · 385.
     assert.equal(count("esencial"), 141);
-    assert.equal(count("ritmo"), 254);
-    assert.equal(count("completo"), 385);
-    assert.equal(MANUAL_TOPICS.length, 385);
+    // ENMIENDA EXPEDIENTE (1.3.839): «asesor-expediente» en Ritmo — acumulados 141 · 255 · 386.
+    assert.equal(count("ritmo"), 255);
+    assert.equal(count("completo"), 386);
+    assert.equal(MANUAL_TOPICS.length, 386);
   });
 
   it("las excepciones de §6.2 llevan su valor exacto", () => {
