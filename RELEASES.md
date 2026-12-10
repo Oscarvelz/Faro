@@ -6224,6 +6224,10 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.748 — 2026-12-09
+
+**La ciudad, más callada (orden de Oscar, por fin integrada).** La corrección de la ciudad se trabajó en el chat de diseño el 2026-12-08/09 y nunca pasó a la app viva; Oscar la reclamó el 2026-12-09 («no veo nada hecho para corregir la ciudad») y esta ola la integra en canon: el horizonte de Cyberpunk vive ahora a 0.75 en toda ventana (a 0.50 casi desaparecía; a 1.0 quedaba encendido entero). LA LLUVIA SE QUEDA, por su palabra del mismo día («Deja la lluvia»), que revocó la mitad de la corrección de diseño que la quitaba: su capa, su velo y su animación quedan intactos. El Archivo conserva su atenuación de lugar sobre el nuevo nivel, como desde la 1.3.532. Novedades grande («La ciudad, más callada») con sus dos pines repinados (captura385, novedades346). Fotografiada en banco antes de publicar: la ciudad se ve tras las tarjetas, callada, con su lluvia. Corrida red748 completa corrida EN EL POD (orden de Oscar: todo el trabajo pesado allá; RTX 4090, 32 núcleos): suite 4,521 · pass 4,519 · fail 0 · skipped 2; TSC 3 (la base); regresión 2,331 · 0 · 0; formas 518 · 0 · 0; quemado 326 · 520 · 84, sin cambios (la ola toca solo la presentación).
+
 ## 1.3.747 — 2026-12-09
 
 **El Asesor nombra el cargo cuando preguntas de qué cuenta salió.** (Clase 4 del examen sellado, par cuenta-origen→cargo: S-cuenta-origen-11.)
