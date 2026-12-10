@@ -184,9 +184,11 @@
    one-line strip the words can fall out of. The wrap never traps the app:
    only the card takes taps, and a tap dismisses it. */
 .mode-sign { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; pointer-events: none; }
-.mode-sign-card { pointer-events: auto; width: min(88vw, 330px); padding: 20px 22px 18px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); box-shadow: 0 18px 44px rgb(0 0 0 / 30%); text-align: center; cursor: pointer; font: inherit; animation: mode-sign-in .18s cubic-bezier(.22, 1, .36, 1) both; }
+.mode-sign-card { pointer-events: auto; width: min(88vw, 330px); padding: 18px 20px 16px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); box-shadow: 0 18px 44px rgb(0 0 0 / 30%); text-align: left; cursor: pointer; font: inherit; animation: mode-sign-in .18s cubic-bezier(.22, 1, .36, 1) both; }
+.mode-sign-top { display: flex; align-items: center; gap: 12px; }
+.mode-sign-seal { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-fg); box-shadow: 0 4px 14px rgb(0 0 0 / 30%); }
 .mode-sign-head { margin: 0; font-size: 1.12rem; font-weight: 700; line-height: 1.25; }
-.mode-sign-line { margin: 6px 0 0; color: var(--muted); font-size: .98rem; font-weight: 560; line-height: 1.35; }
+.mode-sign-line { margin: 8px 0 0; color: var(--muted); font-size: .98rem; font-weight: 560; line-height: 1.35; }
 @keyframes mode-sign-in { from { opacity: 0; transform: scale(.96) translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .mode-sign-card { animation: none; } }
 

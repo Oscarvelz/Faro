@@ -6535,7 +6535,7 @@ export function Settings() {
   useEffect(() => {
     const onOpen = (e: Event) => {
       const id = (e as CustomEvent<string>).detail;
-      if (["lang", "theme", "modo", "guest", "structure", "rate", "keys", "gestures", "backup", "banks", "account", "widget", "askpresets"].includes(id)) setOpenFold(id);
+      if (["lang", "theme", "modo", "guest", "structure", "rate", "keys", "gestures", "backup", "banks", "account", "widget", "askpresets", "novedades"].includes(id)) setOpenFold(id);
     };
     window.addEventListener("faro-open", onOpen);
     return () => window.removeEventListener("faro-open", onOpen);

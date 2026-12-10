@@ -5,7 +5,7 @@
  */
 import "./bank.css";
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, CreditCard, FileUp, Sparkles, X } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, CreditCard, FileUp, Sparkles, X } from "lucide-react";
 import { formatMoney } from "@/lib/faro/money";
 import { importBook, rcLabel, rewardsMonth } from "@/lib/faro/bankbook";
 import type { LedgerState } from "@/lib/faro/types";
@@ -168,8 +168,17 @@ export function BankDock() {
       ) : null}
       {newsNote ? (
         <div className="mode-sign">
-          <div className="mode-sign-card" role="status" data-anchor="news-note" onClick={() => setNewsNote(false)}>
-            <p className="mode-sign-head">{L(lang, "Novedades", "What's new")}</p>
+          {/* La ley de envoltorio sobre el aviso (Oscar, 2026-12-08, con
+              su foto en oscuro: la tarjeta plana y sin icono se perdía
+              sobre la pantalla): el aviso lleva la anatomía de su
+              familia, la tarjeta de novedades — su marca en el sello
+              junto al título — y su texto nombra un lugar, así que el
+              toque ES la puerta a ese lugar, no solo el descarte. */}
+          <div className="mode-sign-card" role="status" data-anchor="news-note" onClick={() => { setNewsNote(false); setUi({ section: "settings" }); window.setTimeout(() => window.dispatchEvent(new CustomEvent("faro-open", { detail: "novedades" })), 60); }}>
+            <div className="mode-sign-top">
+              <span className="mode-sign-seal" aria-hidden><Sparkles size={19} /></span>
+              <p className="mode-sign-head">{L(lang, "Novedades", "What's new")}</p>
+            </div>
             <p className="mode-sign-line">{L(lang, "Quedan en Ajustes → Novedades, para cuando quieras.", "They wait in Settings → What's new, for whenever you like.")}</p>
           </div>
         </div>
@@ -177,7 +186,10 @@ export function BankDock() {
       {sign ? (
         <div className="mode-sign">
           <div className="mode-sign-card" role="status" data-anchor="mode-sign" onClick={() => setSign(null)}>
-            <p className="mode-sign-head">{t(sign.dir === "up" ? "mode.sign.up" : "mode.sign.down").replace("{name}", t(`mode.${sign.mode}`))}</p>
+            <div className="mode-sign-top">
+              <span className="mode-sign-seal" aria-hidden>{sign.dir === "up" ? <ArrowUp size={19} /> : <ArrowDown size={19} />}</span>
+              <p className="mode-sign-head">{t(sign.dir === "up" ? "mode.sign.up" : "mode.sign.down").replace("{name}", t(`mode.${sign.mode}`))}</p>
+            </div>
             <p className="mode-sign-line">{t(`mode.${sign.mode}.line`)}.</p>
           </div>
         </div>

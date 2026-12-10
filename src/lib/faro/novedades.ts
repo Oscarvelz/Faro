@@ -50,6 +50,19 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.750",
+    date: "2026-12-09",
+    level: "grande",
+    title: {
+      es: "El aviso de novedades, con su puerta",
+      en: "The what's-new note, with its door",
+    },
+    points: {
+      es: ["El aviso breve que anuncia novedades ya lleva su marca junto al título, como su tarjeta grande, y se lee entero sobre cualquier pantalla.", "Y su toque ahora sí lleva a su lugar: abre Ajustes con el pliegue de Novedades desplegado, en vez de solo descartarse."],
+      en: ["The brief note that announces what's new now carries its mark beside its title, like its big card, and reads whole on any screen.", "And tapping it now takes you to its place: it opens Settings with the What's new fold unfolded, instead of only dismissing itself."],
+    },
+  },
+  {
     version: "1.3.749",
     date: "2026-12-09",
     level: "grande",
