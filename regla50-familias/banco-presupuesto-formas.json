@@ -98,5 +98,18 @@
    ],
    "sustancia": "OLA 693: las remesas se nombran por su papel, no por una categoría — su cerca dice la ausencia del tope y cuenta lo enviado del mes, en las dos lenguas."
   }
+ },
+ {
+  "clase": "formas",
+  "familia": "factibilidad",
+  "id": "PUF-08",
+  "es": "¿Cuánto puedo gastar en ropa?",
+  "en": "How much can I spend on clothes?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [],
+   "sustancia": "OLA 758 (S-presupuesto-10): «¿cuánto puedo gastar en…?» atado a un concepto resuelto y sin tope nombrado es factibilidad (su brazo del gasto sin monto, con la queda de hoy); el ritmo de promedio cede solo con el concepto resuelto."
+  }
  }
 ]

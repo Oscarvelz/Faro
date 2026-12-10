@@ -16269,7 +16269,16 @@ function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * que corre después. Sin verbo de gasto, la suma de lo
    * apartado o de lo ahorrado cede entera. */
   if (/(apartad|set aside|set-aside)/.test(folded) && /(suma|suman|add up|adds up)/.test(folded) && !/(gastar|comprar|spend|buy|pagar|pay)/.test(folded)) return null;
-  const fire = llegaVoice || totalVoice || quedaMine || maxVoice || paydayVoice || (hasAmt && (asumirVerb || socialVerb || buyMine || costMine || calleVoice || (multiOrRecur && premiseVerb && !plainQuedaAsk) || (alcanzaFire && proteccion) || declFirst || mesSiGasto)) || (!hasAmt && (asumirVerb || cuantoAlcanza || (alcanzaFire && (proteccion || filterOf(c, folded) !== null || cosaNombrada))));
+  /* OLA 758 (examen sellado, clase 4, S-presupuesto-10): «¿cuánto
+   * puedo gastar en ropa?» — sin monto y atada a un concepto que el
+   * libro resuelve — es esta familia preguntando su cifra, y
+   * ninguna voz de la puerta la oía: el ritmo de promedio la tomaba
+   * con su lectura de «hoy». La voz nueva entra solo en el grupo
+   * sin monto y con el concepto resuelto por filterOf; la respuesta
+   * es el brazo asentado de esta puerta para el gasto sin monto
+   * (la queda de hoy y el pedido del monto). */
+  const cuantoEnConcepto758 = /(cuanto puedo gastar (en|para)|how much can i spend on)/.test(folded) && filterOf(c, folded) !== null;
+  const fire = llegaVoice || totalVoice || quedaMine || maxVoice || paydayVoice || (hasAmt && (asumirVerb || socialVerb || buyMine || costMine || calleVoice || (multiOrRecur && premiseVerb && !plainQuedaAsk) || (alcanzaFire && proteccion) || declFirst || mesSiGasto)) || (!hasAmt && (asumirVerb || cuantoAlcanza || cuantoEnConcepto758 || (alcanzaFire && (proteccion || filterOf(c, folded) !== null || cosaNombrada))));
   if (!fire) return null;
 
   const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
@@ -18141,6 +18150,15 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
   // natural); con período nombrado que no es hoy, esta rama calla.
   // Los gustos quedan fuera: su familia los atiende.
   if (/(lo mas que puedo gastar|cuanto puedo gastar|puedo gastar hoy|how much can i spend today|how much can i spend|what'?s the most i can spend|most i can spend|tengo dinero para hoy|dinero para hoy)/.test(folded)
+    /* OLA 758 (examen sellado, clase 4, S-presupuesto-10): LA FORMA
+     * ATADA A UN CONCEPTO NO PIDE EL RITMO — «¿cuánto puedo gastar
+     * en ropa?» pregunta por la capacidad sobre ESE gasto, y el
+     * ritmo de hoy ($29 al día) contesta otra pregunta. Con «gastar
+     * en <concepto>» / "spend on <concept>" esta rama cede: la
+     * forma desnuda y la de «hoy» siguen siendo el ritmo, asentado
+     * en la OLA 25. El medio («en efectivo», "by card") no es un
+     * concepto: queda fuera de la cesión. */
+    && !((/(gastar (en|para) (?!efectivo\b|tarjeta\b|cuotas?\b)[a-zñ]+|spend on (?!cash\b|card\b)[a-z]+)/.test(folded)) && filterOf(c, folded) !== null)
     && !/(gustos?|antojos?|caprichos?|treats)/.test(folded)
     // REGLA DE 50 DE FREE (2026-12-03): con el marco «sin tocar»,
     // el «¿cuánto puedo gastar?» no pide el ritmo de hoy: pide la

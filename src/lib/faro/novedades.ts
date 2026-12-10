@@ -50,6 +50,19 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.758",
+    date: "2026-12-09",
+    level: "menor",
+    title: {
+      es: "Gastar en algo, con su familia",
+      en: "Spending on something, with its family",
+    },
+    points: {
+      es: ["Preguntar «¿cuánto puedo gastar en ropa?» ya va a la prueba de capacidad, que te da tu queda de hoy y te pide el monto: antes contestaba el ritmo del día, que es otra pregunta."],
+      en: ["Asking \"how much can I spend on clothes?\" now goes to the capacity check, which gives you today's left and asks for the amount: before, it answered with the day's pace, which is a different question."],
+    },
+  },
+  {
     version: "1.3.757",
     date: "2026-12-09",
     level: "menor",
