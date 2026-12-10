@@ -6224,6 +6224,9 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.787 — 2026-12-10
+Siete olas de la cola de clase 4 del examen sellado, todas con cura real medida en su libro: 781 el umbral preguntado tras el período («el mes pasado, ¿cuánto gasté en cosas de más de 100?» sirve la historia: $870 en 3 líneas sobre $970); 782 la meta ya alcanzada («quiero juntar 400 en 3 meses» con $480 guardados dice «ya lo tienes»); 783 «¿a cómo me está saliendo el día?» sirve el promedio del día ($32.27: $710 en 22 días); 784 «si ahorro 200, ¿cómo quedo este mes?» camina el hipotético hasta $500; 785 la cifra primero y la puerta después (el préstamo del banco nombrado con su estado y su puerta a Cobros · Debo); 786 la categoría que más se lleva, nombrada (Casa $600, le sigue Alimentos $340); 787 el último apartado con su fecha («Apartado», $100, el 10 de octubre de 2026). Corrida: suite 4,522 · 4,520 · 0 · 2; TSC 3; regresión 2,331·0·0; quemado 330·518·82.
+
 ## 1.3.780 — 2026-12-10
 
 Dos olas del Asesor, una del examen sellado y una del campo.
