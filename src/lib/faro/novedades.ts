@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.849",
+    date: "2026-12-10",
+    level: "menor",
+    title: { es: "Como la gente pregunta", en: "How People Ask" },
+    points: {
+      es: ["El Asesor ya oye la palabra suelta y el dictado roto: «¿deudas?», «¿resumen?», «cuantomequeda», «¿cuánto me que da?», «how much gasté», «como boy», tu balance y tu neto, el ranking de tus gastos, tu ritmo por día y dónde se te fue la plata."],
+      en: ["The Advisor now hears the bare word and the broken dictation: debts, summary, run-together and split words, Spanglish, your balance and your net, the ranking of your spending, your daily pace and where the money went."],
+    },
+  },
+  {
     version: "1.3.848",
     date: "2026-12-10",
     level: "menor",

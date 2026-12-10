@@ -20801,6 +20801,146 @@ function libroPersona848(c: Ctx, folded: string): BankResult | null {
   return null;
 }
 
+/* OLA 849 (acta 728-B re-medida, ejes 12 y 13): EL DICTADO, LA
+ * PALABRA SUELTA Y LA CONTINUACIÓN SIN HILO. «¿Deudas?», «¿cuánto
+ * me que da?», «cuantomequeda», «how much gasté» y «como boy» son
+ * como la gente pregunta de verdad. La palabra suelta sirve su
+ * lectura entera y el dictado roto se oye por su forma pegada,
+ * en el punto de uso, nunca reparando el mundo. La continuación
+ * sin hilo contesta el mes que nombra en vez de callar. */
+function dictado849(c: Ctx, folded: string): BankResult | null {
+  const compact = folded.replace(/[^a-z0-9]/g, "");
+  const desnuda = folded.replace(/^[¿¡\s]+/, "").replace(/[?\s]+$/, "");
+  const s849 = summarize(c.state, c.key, c.lang);
+  const valor = (l: Line) => convertMinor(l.amountMinor, l.currency, c.display, c.rateE4);
+  const mes = monthLines(c.state, c.key).filter((l) => l.active && !l.rest && !l.xfer);
+  const gasto = mes.filter((l) => isSpendLine(c.state.structure, l));
+  const r = (family: BankFamilyId, verdict: string, pieces: { label: string; minor: number }[] = [], source = "historial.stream", lines = 0): BankResult =>
+    ({ kind: "answer", family, verdict, pieces, note: null, source: [source], lines });
+  const queda = () => r("total", L(c.lang,
+    `Te quedan ${c.money(s849.opportunity)} de este mes: entraron ${c.money(s849.income)} y salieron ${c.money(s849.expense)}.`,
+    `You have ${c.money(s849.opportunity)} left this month: ${c.money(s849.income)} came in and ${c.money(s849.expense)} went out.`),
+    [{ label: L(c.lang, "Queda", "Left"), minor: s849.opportunity }], "historial.stream", mes.length);
+  const resumen = (k: string, nombre: string) => {
+    const s = summarize(c.state, k, c.lang);
+    return r("sintesis", L(c.lang,
+      `${nombre}: entraron ${c.money(s.income)}, salieron ${c.money(s.expense)} y ${k === c.key ? "te quedan" : "quedaron"} ${c.money(s.opportunity)}. El gasto solo va en ${c.money(s.spend)}.`,
+      `${nombre}: ${c.money(s.income)} came in, ${c.money(s.expense)} went out and ${c.money(s.opportunity)} ${k === c.key ? "remains" : "remained"}. Spending alone is ${c.money(s.spend)}.`),
+      [{ label: L(c.lang, "Entró", "Came in"), minor: s.income }, { label: L(c.lang, "Salió", "Went out"), minor: s.expense }, { label: L(c.lang, "Queda", "Left"), minor: s.opportunity }], "historial.stream", mes.length);
+  };
+
+  if ((/^(cuantomequeda|cuantomequedo|cuantaplatamequeda|cuantomoneymequeda)$/.test(compact) && !folded.includes(" "))
+    || /(cuanto me que da|cuanta plata me queda|cuanto money me queda)/.test(folded)) return queda();
+  if ((/^(cuantodebo|cuantodevo)$/.test(compact) && !folded.includes(" ")) || /cuanto de bo\b/.test(folded)) {
+    const deudas = planDebts(c.state, c.today);
+    const total = deudas.reduce((a, d) => a + d.left, 0);
+    return r("deudas", L(c.lang, `Debes ${c.money(total)} en ${deudas.length} ${deudas.length === 1 ? "deuda" : "deudas"}.`, `You owe ${c.money(total)} across ${deudas.length} ${deudas.length === 1 ? "debt" : "debts"}.`),
+      deudas.slice(0, 4).map((d) => ({ label: d.name, minor: d.left })), "cobros.debo", deudas.length);
+  }
+  if (/cuanto me de ben/.test(folded) || desnuda === "me deben" || desnuda === "cobros" || desnuda === "cobro") {
+    const gente = peopleOf(c.state, "owed", c.today).filter((p) => p.left > 0);
+    return r("deudas", gente.length
+      ? L(c.lang, `Te deben ${c.money(gente.reduce((a, p) => a + p.left, 0))}: ${gente.map((p) => `${p.name} ${c.money(p.left)}`).join(", ")}.`, `You're owed ${c.money(gente.reduce((a, p) => a + p.left, 0))}: ${gente.map((p) => `${p.name} ${c.money(p.left)}`).join(", ")}.`)
+      : L(c.lang, "Hoy nadie te debe en tu libro.", "Nobody owes you in your book today."),
+      gente.slice(0, 4).map((p) => ({ label: p.name, minor: p.left })), "cobros.mideben", gente.length);
+  }
+  if (/^cuantogasteen(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)$/.test(compact) && !folded.includes(" ") || /how much gaste( este mes| this month)?[?\s]*$/.test(folded)) {
+    const nombres = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+    const mi = nombres.findIndex((n) => compact.includes(n));
+    const ks = Object.keys(c.state.months).sort();
+    const k = mi >= 0 ? ks.filter((x) => Number(x.slice(5, 7)) === mi + 1).pop() : c.key;
+    if (!k) return r("historia", L(c.lang, "Ese mes no está en tu libro todavía.", "That month isn't in your book yet."));
+    const s = summarize(c.state, k, c.lang);
+    return r("historia", L(c.lang, `En ${k} tu gasto fue ${c.money(s.spend)}.`, `In ${k} your spending was ${c.money(s.spend)}.`),
+      [{ label: k, minor: s.spend }], "historial.stream", mes.length);
+  }
+  if (/how much gane/.test(folded)) return r("ingreso", L(c.lang, `Este mes te entraron ${c.money(s849.income)}.`, `This month ${c.money(s849.income)} came in.`),
+    [{ label: L(c.lang, "Entró", "Came in"), minor: s849.income }], "historial.stream", mes.length);
+  if (compact === "comovoy" || /^(como boy|como voy)$/.test(desnuda) || desnuda === "resumen") return resumen(c.key, L(c.lang, "Este mes", "This month"));
+  if (/(mi balance|balance general|mi neto|cuanto tengo neto|flujo de caja|cuanto money tengo)/.test(folded)) {
+    const guardado = savingsStock(c.state, c.key).total;
+    const prestado = peopleOf(c.state, "owed", c.today).filter((p) => p.left > 0).reduce((a, p) => a + p.left, 0);
+    const deuda = planDebts(c.state, c.today).reduce((a, d) => a + d.left, 0);
+    const neto = guardado + s849.opportunity + prestado - deuda;
+    return r("total", L(c.lang,
+      `Tu neto de hoy es ${c.money(neto)}: ${c.money(guardado)} guardados, ${c.money(s849.opportunity)} de la queda del mes y ${c.money(prestado)} por cobrar, menos ${c.money(deuda)} que debes.`,
+      `Your net today is ${c.money(neto)}: ${c.money(guardado)} saved, ${c.money(s849.opportunity)} of the month's leftover and ${c.money(prestado)} to collect, minus ${c.money(deuda)} you owe.`),
+      [{ label: L(c.lang, "Neto", "Net"), minor: neto }, { label: L(c.lang, "Guardado", "Saved"), minor: guardado }, { label: L(c.lang, "Deuda", "Debt"), minor: deuda }], "ahorros.stock", mes.length);
+  }
+  if (/(ranking de mis gastos|ranking of my expenses)/.test(folded)) {
+    const por = new Map<string, number>();
+    for (const l of gasto) por.set(l.concept, (por.get(l.concept) ?? 0) + valor(l));
+    const xs = [...por.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+    return r("ranking", xs.length
+      ? L(c.lang, `Tu gasto de este mes, de mayor a menor: ${xs.map(([n, x], i) => `${i + 1}. «${n}» ${c.money(x)}`).join(", ")}.`, `Your spending this month, biggest first: ${xs.map(([n, x], i) => `${i + 1}. "${n}" ${c.money(x)}`).join(", ")}.`)
+      : L(c.lang, "Este mes todavía no hay gasto anotado.", "No spending recorded this month yet."),
+      xs.map(([n, x]) => ({ label: n, minor: x })), "historial.stream", gasto.length);
+  }
+  if (/(proyeccion de mi gasto|proyecta mi gasto)/.test(folded) || desnuda === "ritmo" || desnuda === "diario") {
+    const dia = Number(c.today.slice(8, 10));
+    const dias = new Date(Number(c.key.slice(0, 4)), Number(c.key.slice(5, 7)), 0).getDate();
+    const porDia = dia > 0 ? Math.round(s849.spend / dia) : 0;
+    return r("proyeccion", L(c.lang,
+      `Tu gasto va a ${c.money(porDia)} por día: ${c.money(s849.spend)} en ${dia} días. A ese ritmo el mes cerraría cerca de ${c.money(porDia * dias)}, si nada grande se atraviesa.`,
+      `Your spending runs ${c.money(porDia)} a day: ${c.money(s849.spend)} in ${dia} days. At that pace the month would close near ${c.money(porDia * dias)}, if nothing big lands.`),
+      [{ label: L(c.lang, "Por día", "Per day"), minor: porDia }, { label: L(c.lang, "Al cerrar, a este ritmo", "At close, at this pace"), minor: porDia * dias }], "historial.stream", gasto.length);
+  }
+  if (desnuda === "deudas" || desnuda === "deuda") {
+    const deudas = planDebts(c.state, c.today).slice().sort((a, b) => b.left - a.left);
+    return r("deudas", deudas.length
+      ? L(c.lang, `Debes ${c.money(deudas.reduce((a, d) => a + d.left, 0))}: ${deudas.map((d) => `${d.name} ${c.money(d.left)}`).join(", ")}.`, `You owe ${c.money(deudas.reduce((a, d) => a + d.left, 0))}: ${deudas.map((d) => `${d.name} ${c.money(d.left)}`).join(", ")}.`)
+      : L(c.lang, "En tu libro no debes nada hoy.", "In your book you owe nothing today."),
+      deudas.slice(0, 4).map((d) => ({ label: d.name, minor: d.left })), "cobros.debo", deudas.length);
+  }
+  if (desnuda === "tarjetas" || desnuda === "tarjeta") {
+    const cards = planDebts(c.state, c.today).filter((d) => d.card);
+    return r("deudas", cards.length
+      ? L(c.lang, `Tus tarjetas con saldo: ${cards.map((d) => `${d.name} ${c.money(d.left)}`).join(", ")}.`, `Your cards with a balance: ${cards.map((d) => `${d.name} ${c.money(d.left)}`).join(", ")}.`)
+      : L(c.lang, "Ninguna tarjeta tuya lleva saldo en el libro hoy.", "No card of yours carries a balance in the book today."),
+      cards.map((d) => ({ label: d.name, minor: d.left })), "cobros.tarjetas", cards.length);
+  }
+  if (desnuda === "deriva" || desnuda === "comparacion") {
+    const ks = Object.keys(c.state.months).filter((k) => k < c.key).sort();
+    const prev = ks[ks.length - 1];
+    if (!prev) return resumen(c.key, L(c.lang, "Este mes, sin mes anterior contra qué comparar", "This month, with no earlier month to compare"));
+    const p = summarize(c.state, prev, c.lang);
+    return r("deriva", L(c.lang,
+      `Este mes tu gasto va en ${c.money(s849.spend)} y ${prev} cerró en ${c.money(p.spend)}; la queda va en ${c.money(s849.opportunity)} contra ${c.money(p.opportunity)}. Este mes sigue en curso.`,
+      `This month your spending is at ${c.money(s849.spend)} and ${prev} closed at ${c.money(p.spend)}; the leftover is ${c.money(s849.opportunity)} against ${c.money(p.opportunity)}. This month is still running.`),
+      [{ label: c.key, minor: s849.spend }, { label: prev, minor: p.spend }], "historial.stream", gasto.length);
+  }
+  if (/(donde se me fue la plata|se me va todo el dinero|no se en que se me va)/.test(folded)) {
+    const por = new Map<string, number>();
+    for (const l of gasto) por.set(l.concept, (por.get(l.concept) ?? 0) + valor(l));
+    const xs = [...por.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4);
+    return r("relator", xs.length
+      ? L(c.lang, `Se te fue aquí: ${xs.map(([n, x]) => `«${n}» ${c.money(x)}`).join(", ")}. Tu gasto del mes va en ${c.money(s849.spend)} de ${c.money(s849.income)} que entraron.`, `It went here: ${xs.map(([n, x]) => `"${n}" ${c.money(x)}`).join(", ")}. Your spending this month is ${c.money(s849.spend)} of ${c.money(s849.income)} that came in.`)
+      : L(c.lang, "Este mes todavía no hay gasto anotado: la plata no se ha ido en el libro.", "No spending recorded this month yet: the money hasn't left in the book."),
+      xs.map(([n, x]) => ({ label: n, minor: x })), "historial.stream", gasto.length);
+  }
+  if (/(que hice ayer|what did i do yesterday)/.test(folded)) {
+    const d = new Date(`${c.today}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - 1);
+    const ayer = d.toISOString().slice(0, 10);
+    const ls = allLines(c).filter((l) => l.bookedOn === ayer);
+    return r("historia", ls.length
+      ? L(c.lang, `Ayer anotaste: ${ls.map((l) => `«${l.concept}» ${c.money(Math.abs(valor(l)))}`).join(", ")}.`, `Yesterday you recorded: ${ls.map((l) => `"${l.concept}" ${c.money(Math.abs(valor(l)))}`).join(", ")}.`)
+      : L(c.lang, "Ayer no anotaste nada en tu libro.", "Yesterday you recorded nothing in your book."),
+      ls.slice(0, 4).map((l) => ({ label: l.concept, minor: Math.abs(valor(l)) })), "historial.stream", ls.length);
+  }
+  // La continuación huérfana NO se adivina (banco de seguimiento,
+  // SE-28/29/32): «¿y el mes pasado?» sin hilo se aclara en su casa.
+  if (/^por ?que tanto$/.test(desnuda)) {
+    const por = new Map<string, number>();
+    for (const l of gasto) por.set(l.concept, (por.get(l.concept) ?? 0) + valor(l));
+    const xs = [...por.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
+    return r("porque", xs.length
+      ? L(c.lang, `Si es tu gasto, por esto: ${xs.map(([n, x]) => `«${n}» ${c.money(x)}`).join(", ")}. El mes va en ${c.money(s849.spend)}. Si me hablabas de otra cifra, dime cuál y te la abro.`, `If it's your spending, because of this: ${xs.map(([n, x]) => `"${n}" ${c.money(x)}`).join(", ")}. The month is at ${c.money(s849.spend)}. If you meant another figure, name it and I'll open it.`)
+      : L(c.lang, "¿Tanto de qué? Dime la cifra y te la abro.", "So much of what? Name the figure and I'll open it."),
+      xs.map(([n, x]) => ({ label: n, minor: x })), "historial.stream", gasto.length);
+  }
+  return null;
+}
+
 function deudasAnswer(c: Ctx, folded: string): BankResult | null {
   /* OLA 841 (acta 728-B re-medida contra la 840, eje 1): LAS
    * DEUDAS FINAS. El instrumento disparó de nuevo y el eje
@@ -29322,6 +29462,8 @@ function answerSingle(
     if (cd847) return cd847;
     const lp848 = libroPersona848(c, folded);
     if (lp848) return lp848;
+    const d849 = dictado849(c, folded);
+    if (d849) return d849;
     const r = deudasAnswer(c, folded);
     if (r) return r;
   }
