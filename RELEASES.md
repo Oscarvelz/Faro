@@ -6224,6 +6224,10 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.754 — 2026-12-09
+
+- Las notas, en la voz de Faro (fallo de Oscar, con su foto de la nota viva): la nota de la 1.3.751 decía «por tu palabra» / "by your word", escrita como una carta personal; las Novedades son texto del producto, para cualquier usuario. La nota quedó reescrita en los dos idiomas, sin dirigirse a nadie, y el array entero quedó auditado: era la única con esa falta.
+
 ## 1.3.753 — 2026-12-09
 
 - El anillo de Central aterriza parejo (fallo de Oscar, con dos fotos): el paso hacia los bolsillos aterrizaba exacto en la banda de Ahorros y el paso hacia las lentes solo se movía si la lista estaba fuera de pantalla; ahora todo el anillo aterriza exacto en el principio de lo que abrió, y el aterrizaje de la lente se sostiene hasta que la lista asienta en su asiento, cediendo al primer toque de un dedo.
