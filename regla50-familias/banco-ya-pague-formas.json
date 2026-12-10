@@ -148,5 +148,26 @@
    "familia": "calendario",
    "sustancia": "OLA 661: la contracción «when's» entra por la puerta de la fecha de la cuota, igual que su forma sin contraer; la fecha se sirve en palabras."
   }
+ },
+ {
+  "id": "YPF-12",
+  "familia": "ya-pague",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y lo de mi mamá?",
+  "en": "and what about my mom?",
+  "previa": {
+   "es": "¿Ya pagué la renta?",
+   "en": "Did I already pay rent?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ya-pague",
+   "cifras": [
+    "2026-10-12",
+    "$170"
+   ],
+   "sustancia": "OLA 804 (clase 5): el objeto del ya-pagué cambia a lo de la persona (la remesa de Mamá, nacida de su línea) y la familia la encuentra también por el posesivo inglés."
+  }
  }
 ]

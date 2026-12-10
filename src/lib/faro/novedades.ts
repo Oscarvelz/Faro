@@ -50,6 +50,448 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.826",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "La segunda mitad ya sabe de quién hablas",
+      en: "The Second Half Knows Who You Mean",
+    },
+    points: {
+      es: ["«¿Cuánto le presté y cuándo me lo devuelve?» ya contesta las dos cosas: la segunda mitad hereda a la persona de la primera, y la fecha de la devolución se dice en su dirección."],
+      en: ["“How much did I lend and when does he pay me back?” now answers both: the second half inherits the person from the first, and the payback date is said in its own direction."],
+    },
+  },
+  {
+    version: "1.3.825",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "¿Y pal año?",
+      en: "And for the Year?",
+    },
+    points: {
+      es: ["Tras lo que te queda del mes, «¿y pal año?» estira la misma queda a los meses que faltan, con el supuesto dicho: una proyección etiquetada, no una promesa."],
+      en: ["After what's left of the month, “and for the year?” stretches that same figure over the months remaining, with the assumption said out loud: a labeled projection, not a promise."],
+    },
+  },
+  {
+    version: "1.3.824",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "La cuenta de la prima",
+      en: "The Premium's Account",
+    },
+    points: {
+      es: ["Tras la prima del seguro de vida, «¿y ese sale de cuál cuenta?» ya contesta la cuenta que el plan de la pieza trae escrita."],
+      en: ["After the life insurance premium, “and which account does that come out of?” now answers with the account written in the piece's plan."],
+    },
+  },
+  {
+    version: "1.3.823",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "De dónde salió, también en inglés",
+      en: "Where It Came From, in English Too",
+    },
+    points: {
+      es: ["“And where did it come from?” tras un cargo identificado ya despliega su origen, como su gemela en español."],
+      en: ["“And where did it come from?” after an identified charge now unfolds its origin, just like its Spanish twin."],
+    },
+  },
+  {
+    version: "1.3.822",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "La meta cambia dos cosas a la vez",
+      en: "The Goal Changes Two Things at Once",
+    },
+    points: {
+      es: ["«¿Y si es en 4 meses pero solo 1000?» ya cambia el plazo y la meta en el mismo turno, sin repetir la pregunta entera."],
+      en: ["“And what if it's 4 months but just 1000?” now changes the horizon and the goal in the same turn, without repeating the whole question."],
+    },
+  },
+  {
+    version: "1.3.821",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "La comparación cambia de asunto",
+      en: "The Comparison Changes Subject",
+    },
+    points: {
+      es: ["Tras comparar la comida entre dos meses, «¿y en transporte?» sirve el mismo comparativo con el asunto nuevo."],
+      en: ["After comparing food across two months, “and on transport?” serves the same comparison with the new subject."],
+    },
+  },
+  {
+    version: "1.3.820",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "¿Y este?",
+      en: "And This One?",
+    },
+    points: {
+      es: ["Tras el relato del mes pasado, «¿y este?» ya cuenta el mes de ahora con la misma voz."],
+      en: ["After last month's story, “and this one?” now tells the current month in the same voice."],
+    },
+  },
+  {
+    version: "1.3.819",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "La serie cambia de asunto",
+      en: "The Series Changes Subject",
+    },
+    points: {
+      es: ["«¿La música me la subieron?» y después «¿y el video?»: la segunda pregunta ya se entiende entera, en los dos idiomas."],
+      en: ["“Did they bump up the music one?” and then “and the video one?”: the second question is now understood whole, in both languages."],
+    },
+  },
+  {
+    version: "1.3.818",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Eso, en septiembre",
+      en: "That, in September",
+    },
+    points: {
+      es: ["“And how much was it in September?” ya re-ejecuta tu pregunta anterior con el mes nombrado; el pronombre no rompe el hilo."],
+      en: ["“And how much was it in September?” now re-runs your previous question with the named month; the pronoun no longer breaks the thread."],
+    },
+  },
+  {
+    version: "1.3.817",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "¿Y eso dónde lo veo?",
+      en: "And Where Do I See That?",
+    },
+    points: {
+      es: ["Tras cualquier cifra, «¿y eso dónde lo veo en la app?» la nombra y te ofrece la puerta a su área: el gasto al Historial, el guardado a Ahorros."],
+      en: ["After any figure, “and where do I see that in the app?” names it and offers the door to its area: spending to History, savings to Savings."],
+    },
+  },
+  {
+    version: "1.3.816",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "¿Es grave?",
+      en: "Is It Serious?",
+    },
+    points: {
+      es: ["Tras las alertas de tu libro, «¿y lo del súper es grave?» ya lo caracteriza: un salto de un solo mes no es la suma paciente de una deriva."],
+      en: ["After your book's alerts, “and the grocery thing, is it serious?” now characterizes it: a one-month jump is not the patient sum of a slow drift."],
+    },
+  },
+  {
+    version: "1.3.815",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Solo el fondo de emergencia",
+      en: "Just the Emergency Fund",
+    },
+    points: {
+      es: ["Tras los meses que te alcanza lo ahorrado, «¿y contando solo el fondo de emergencia?» mide lo mismo con solo esa bolsa."],
+      en: ["After how many months your savings stretch, “and counting just the emergency fund?” measures the same thing with only that pocket."],
+    },
+  },
+  {
+    version: "1.3.814",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "El borde del total",
+      en: "The Total's Border",
+    },
+    points: {
+      es: ["«¿Eso todo es mío o ahí va lo que debo?» ya declara la verdad de la cifra: el total suma lo que hay sin restar deudas; lo neto es el patrimonio."],
+      en: ["“Is that all mine or does it include what I owe?” now declares the figure's truth: the total adds what there is without subtracting debts; the net is your net worth."],
+    },
+  },
+  {
+    version: "1.3.813",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "El abono ya descontado",
+      en: "The Payment Already Counted",
+    },
+    points: {
+      es: ["Tras lo que te deben, «¿eso ya con lo que me abonó?» confirma con el abono y su fecha, o dice que aún no ha pagado nada."],
+      en: ["After what's owed to you, “is that already with what he paid back?” confirms with the payment and its date, or says nothing has been paid yet."],
+    },
+  },
+  {
+    version: "1.3.812",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Mándale lo mismo",
+      en: "Send the Same Again",
+    },
+    points: {
+      es: ["Tras tu última remesa, «mándale lo mismo otra vez» propone la acción con el monto y la persona del hilo; nada se envía solo."],
+      en: ["After your last remittance, “send her the same again” proposes the action with the thread's amount and person; nothing sends itself."],
+    },
+  },
+  {
+    version: "1.3.811",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "¿Qué más?",
+      en: "What Else?",
+    },
+    points: {
+      es: ["«¿Qué más me puedes decir?» ya abre el repertorio entero del Asesor, venga fresca o tras otra respuesta."],
+      en: ["“What else can you tell me?” now opens the Advisor's whole repertoire, fresh or after another answer."],
+    },
+  },
+  {
+    version: "1.3.810",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Nada de nada",
+      en: "Nothing at All",
+    },
+    points: {
+      es: ["Tras lo aprendido, «¿nada de nada?» confirma con la misma lectura: el vacío confirmado o la lista repetida, sin inventar."],
+      en: ["After what's been learned, “nothing at all?” confirms with the same reading: the void confirmed or the list repeated, nothing invented."],
+    },
+  },
+  {
+    version: "1.3.809",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "¿Y después de eso?",
+      en: "And After That?",
+    },
+    points: {
+      es: ["Tras un vencimiento, «¿y después de eso?» ya nombra el que sigue en la misma ventana de pagos."],
+      en: ["After a due date, “and after that?” now names the next one in the same payments window."],
+    },
+  },
+  {
+    version: "1.3.808",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "¿Desde cuándo?",
+      en: "Since When?",
+    },
+    points: {
+      es: ["Tras una ausencia, «¿desde cuándo?» ya dice la última vez que se anotó y el mes desde el que falta."],
+      en: ["After an absence, “since when?” now says the last time it was recorded and the month it has been missing from."],
+    },
+  },
+  {
+    version: "1.3.807",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "El día de la semana",
+      en: "The Day of the Week",
+    },
+    points: {
+      es: ["Tras una fecha de pago, «¿qué día de la semana es?» ya lo contesta con la fecha entera y los días que faltan."],
+      en: ["After a payment date, “what day of the week is that?” now answers with the full date and the days remaining."],
+    },
+  },
+  {
+    version: "1.3.806",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "¿Cuáles son?",
+      en: "Which Ones Are They?",
+    },
+    points: {
+      es: ["Tras un conteo de cuotas, «¿cuáles son?» ya las enumera con su monto, de la mayor a la menor."],
+      en: ["After a count of subscriptions, “which ones are they?” now lists them with their amounts, biggest first."],
+    },
+  },
+  {
+    version: "1.3.805",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "¿Eso cuánto fue?",
+      en: "How Much Was That?",
+    },
+    points: {
+      es: ["Tras tu mes más fuerte, «¿eso cuánto fue?» ya dice la cifra de ese mes sin repetir la pregunta."],
+      en: ["After your strongest month, “how much was that?” now says that month's figure without repeating the question."],
+    },
+  },
+  {
+    version: "1.3.804",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Lo de mi mamá",
+      en: "My Mom's One",
+    },
+    points: {
+      es: ["Tras un pago confirmado, «¿y lo de mi mamá?» ya busca el suyo y dice si está pagado, con su fecha."],
+      en: ["After a confirmed payment, “and what about my mom's?” now finds hers and says whether it's paid, with its date."],
+    },
+  },
+  {
+    version: "1.3.803",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Uno más al reparto",
+      en: "One More in the Split",
+    },
+    points: {
+      es: ["Tras un reparto, «¿y si entra él también?» suma a la persona a la cuenta y reparte de nuevo entre todos."],
+      en: ["After a split, “and if he gets in too?” adds the person to the bill and splits it again among everyone."],
+    },
+  },
+  {
+    version: "1.3.802",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "El parentesco en la otra lengua",
+      en: "Kinship in the Other Language",
+    },
+    points: {
+      es: ["“And to my dad?” tras una remesa ya encuentra a Papá: el parentesco se oye en los dos idiomas dentro del hilo."],
+      en: ["“And to my dad?” after a remittance now finds Papá: kinship is heard in both languages inside the thread."],
+    },
+  },
+  {
+    version: "1.3.801",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "¿Y por hora?",
+      en: "And per Hour?",
+    },
+    points: {
+      es: ["Tras lo que ganas por día, «¿y por hora?» cambia solo la unidad de la misma medida, y al revés también."],
+      en: ["After what you earn a day, “and per hour?” changes only the unit of the same measure, and the other way too."],
+    },
+  },
+  {
+    version: "1.3.800",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "El monto desnudo en inglés",
+      en: "The Bare Amount in English",
+    },
+    points: {
+      es: ["“Can I spend 300 on a party?” ya lee su monto aunque no lleve signo, como ya lo hacía en español."],
+      en: ["“Can I spend 300 on a party?” now reads its amount even without a sign, just as it already did in Spanish."],
+    },
+  },
+  {
+    version: "1.3.799",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Lo que se te va al día",
+      en: "What Goes Out a Day",
+    },
+    points: {
+      es: ["«¿Cuánto se me va al día?» ya mide tu ritmo diario de gasto, y «¿y en agosto?» lo mide en ese mes."],
+      en: ["“How much goes out a day?” now measures your daily spending pace, and “and in August?” measures it in that month."],
+    },
+  },
+  {
+    version: "1.3.798",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "El plan sin verbo",
+      en: "The Plan Without a Verb",
+    },
+    points: {
+      es: ["«300 al mes a todo lo que debo, ¿en cuánto salgo?» ya abre el simulador aunque la frase no traiga el verbo de pagar."],
+      en: ["“300 a month at everything I owe, how long?” now opens the simulator even when the phrase carries no payment verb."],
+    },
+  },
+  {
+    version: "1.3.797",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Al cierre",
+      en: "By the Close",
+    },
+    points: {
+      es: ["Tras el ritmo del mes, «¿y al cierre?» proyecta tu cierre contra el cierre entero del mes comparado; y «¿eso en córdobas?» convierte el total, no una parte."],
+      en: ["After the month's pace, “and by the close?” projects your close against the compared month's full close; and “that in córdobas?” converts the total, not a part."],
+    },
+  },
+  {
+    version: "1.3.796",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Seis preguntas que callaban",
+      en: "Six Questions That Went Quiet",
+    },
+    points: {
+      es: ["A quién le prestaste más, tu hora de trabajo, la serie que subieron, lo raro del libro, lo que dura lo ahorrado y tu mes más pesado: seis formas de preguntar que ahora contestan en los dos idiomas."],
+      en: ["Who you lent the most, your working hour, the series they bumped up, the weird thing in your book, how long savings stretch and your heaviest month: six ways of asking that now answer in both languages."],
+    },
+  },
+  {
+    version: "1.3.795",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "La última vez, de otra cosa",
+      en: "The Last Time, of Something Else",
+    },
+    points: {
+      es: ["Tras la última vez de una cosa, nombrar otra ya cambia el asunto del hilo; y una corrección con «sorry» se oye como corrección."],
+      en: ["After the last time of one thing, naming another now changes the thread's subject; and a correction with “sorry” is heard as a correction."],
+    },
+  },
+  {
+    version: "1.3.794",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "¿Y en seis meses?",
+      en: "And in Six Months?",
+    },
+    points: {
+      es: ["El horizonte de tu pregunta se cambia con dos palabras: «¿y en seis meses?», o solo el número, heredando la unidad."],
+      en: ["Your question's horizon changes in two words: “and in six months?”, or just the number, inheriting the unit."],
+    },
+  },
+  {
+    version: "1.3.793",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "El número a secas",
+      en: "The Bare Number",
+    },
+    points: {
+      es: ["Tras una cuenta con un número, contestar solo otro número ya lo cambia: el porcentaje, el día o el monto, según lo que la pregunta traiga."],
+      en: ["After a calculation with a number, answering with just another number now changes it: the percent, the day or the amount, whichever your question carries."],
+    },
+  },
+  {
     version: "1.3.792",
     date: "2026-12-10",
     level: "menor",

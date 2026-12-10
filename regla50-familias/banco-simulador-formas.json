@@ -119,5 +119,26 @@
    ],
    "sustancia": "OLA 788: la marca de la tarjeta es contexto de deuda en la puerta del simulador; el ensayo corre el plan entero (689) y nombra el saldo de la deuda preguntada."
   }
+ },
+ {
+  "id": "SMF-09",
+  "familia": "simulador",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y si fueran 300?",
+  "en": "and what if it were 300?",
+  "previa": {
+   "es": "Con 200 al mes a todo lo que debo, ¿cuándo quedo libre?",
+   "en": "With 200 a month toward everything I owe, when am I free?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "simulador",
+   "cifras": [
+    "$300",
+    "4"
+   ],
+   "sustancia": "OLA 798 (clase 5): el ensayo sin verbo de pago (el ritmo mensual a la deuda entera es la voz del pago) y su seguimiento rehace el ensayo con el número desnudo nuevo."
+  }
  }
 ]

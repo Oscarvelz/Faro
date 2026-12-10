@@ -58,5 +58,25 @@
    ],
    "sustancia": "Vecina de la 765: el «cuánto» con la tienda nombrada pide la suma, no la identificación; historia la sigue sirviendo."
   }
+ },
+ {
+  "id": "CGF-05",
+  "familia": "cargo",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "y de dónde salió?",
+  "en": "and where did it come from?",
+  "previa": {
+   "es": "¿qué es el cargo de 75?",
+   "en": "what's the 75 charge?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "porque",
+   "cifras": [
+    "$75"
+   ],
+   "sustancia": "OLA 823 (clase 5): el pronombre de la procedencia inglesa también es it; la puerta del porqué despliega el origen del cargo identificado en los dos idiomas."
+  }
  }
 ]

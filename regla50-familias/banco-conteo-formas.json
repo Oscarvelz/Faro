@@ -73,5 +73,26 @@
    ],
    "sustancia": "OLA 770 (S-conteo-05): la cuenta afirmada de las cuotas no trae «cuántas»: trae un número dicho y su «¿no?». La confirmación leía el 5 como $5 y corregía contra el gasto del mes (EN); el conteo ni entraba sin su «cuántas» (ES). La confirmación cede la figura (pagar en presente + número + la palabra de la cuota) y el conteo la juzga con su lista: no son 5, son 3 — Internet $49.99, Música $9.99 y Gimnasio $25. Con la cuenta bien dicha, la misma rama confirma."
   }
+ },
+ {
+  "id": "CNF-06",
+  "familia": "conteo",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿cuáles son?",
+  "en": "which ones are they?",
+  "previa": {
+   "es": "¿cuántas suscripciones tengo?",
+   "en": "how many subscriptions do I have?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "cifras": [
+    "$49.99",
+    "$9.99"
+   ],
+   "sustancia": "OLA 806 (clase 5): el turno desnudo pide la lista de lo contado y la familia enumera sus series vivas con sus montos."
+  }
  }
 ]

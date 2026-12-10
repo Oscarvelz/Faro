@@ -81,5 +81,42 @@
    ],
    "sustancia": "OLA 690, control vecina: la clase inglesa «subscriptions» resuelve como su gemela «suscripciones» y la historia del mes sirve los $70.00 de la clase."
   }
+ },
+ {
+  "id": "SRF-07",
+  "familia": "series",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿La música me la subieron?",
+  "en": "Did they bump up the music one?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "series",
+   "cifras": [
+    "$10",
+    "$12"
+   ],
+   "sustancia": "OLA 796 (clase 5): «bump up» y «raise» con su precio o su serie entran en la puerta de la subida."
+  }
+ },
+ {
+  "id": "SRF-08",
+  "familia": "series",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿Y el video?",
+  "en": "And the video one?",
+  "previa": {
+   "es": "¿La música me la subieron?",
+   "en": "Did they bump up the music one?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "series",
+   "cifras": [
+    "$15"
+   ],
+   "sustancia": "OLA 819 (clase 5): la serie cambia de ciudadano como la historia y la recencia; el cognado cortado (music por Música) nombra al ciudadano viejo cuando es prefijo de un solo concepto vivo, y el pronombre one es envoltura."
+  }
  }
 ]

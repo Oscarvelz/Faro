@@ -155,5 +155,45 @@
   },
   "familia": "total",
   "id": "TOF-10"
+ },
+ {
+  "id": "TOF-11",
+  "familia": "total",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y eso en córdobas?",
+  "en": "and how much is that in córdobas?",
+  "previa": {
+   "es": "¿Cuánto dinero tengo?",
+   "en": "How much money do I have?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conversor",
+   "cifras": [
+    "C$58,233"
+   ],
+   "sustancia": "OLA 797 (clase 5): la cifra titular del total también es pieza y cierra su lista: el eco de moneda convierte el total, no la última bolsa."
+  }
+ },
+ {
+  "id": "TOF-12",
+  "familia": "total",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "y eso todo es mio o ahi va lo que debo?",
+  "en": "and is that all mine or does it include what I owe?",
+  "previa": {
+   "es": "¿Cuánto tengo en total?",
+   "en": "How much do I have in total?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$1,590.01"
+   ],
+   "sustancia": "OLA 814 (clase 5): el turno pregunta si el total trae las deudas dentro; el veredicto declara el borde: el total suma lo que hay sin restar lo que debes, y lo neto es el patrimonio, otra lectura."
+  }
  }
 ]

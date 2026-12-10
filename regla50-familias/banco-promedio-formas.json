@@ -151,5 +151,25 @@
    ],
    "sustancia": "OLA 783: la figura del costo del día entra al promedio por su puerta del ritmo y la deriva cede el «saliendo» en su cabeza: el gasto del mes ($710) entre los 22 días corridos = $32.27 al día."
   }
+ },
+ {
+  "id": "PMF-11",
+  "familia": "promedio",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿Y en agosto?",
+  "en": "And August?",
+  "previa": {
+   "es": "¿Cuánto se me va por día?",
+   "en": "How much goes out per day?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "promedio",
+   "cifras": [
+    "$22.58"
+   ],
+   "sustancia": "OLA 799 (clase 5): el ritmo diario oye la voz de salida («se me va», «goes out») y el precio-tiempo no la cobra como ingreso; el seguimiento cambia el mes sobre la misma medida."
+  }
  }
 ]

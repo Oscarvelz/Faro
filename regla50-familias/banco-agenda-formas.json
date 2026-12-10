@@ -134,5 +134,25 @@
    ],
    "sustancia": "OLA 791: la puerta de la agenda aprende el marco de mañana pegado al verbo de pago; el horizonte nombrado manda y la ventana de mañana se sirve con lo vencido primero."
   }
+ },
+ {
+  "id": "AGF-10",
+  "familia": "agenda",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y después de eso?",
+  "en": "and after that?",
+  "previa": {
+   "es": "¿qué vence el sábado?",
+   "en": "what's due on Saturday?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "agenda",
+   "cifras": [
+    "$25"
+   ],
+   "sustancia": "OLA 809 (clase 5): el turno desnudo pide el vencimiento que sigue al nombrado; la ventana única de vencimientos se relee y se sirve el primero tras la fecha del marco."
+  }
  }
 ]

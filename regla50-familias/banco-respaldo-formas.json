@@ -71,5 +71,43 @@
    ],
    "sustancia": "El colchón pedido en meses (S-respaldo-03 del examen sellado): la unidad pedida manda y la medida es la del respaldo; sin «en meses», la cifra del colchón sigue siendo de ahorros."
   }
+ },
+ {
+  "id": "RSF-06",
+  "familia": "respaldo",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿Para cuánto tiempo me alcanza lo ahorrado?",
+  "en": "How long would my savings stretch?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "respaldo",
+   "cifras": [
+    "$560",
+    "$700"
+   ],
+   "sustancia": "OLA 796 (clase 5): «how long would my savings stretch» entra en la puerta fuerte de la duración."
+  }
+ },
+ {
+  "id": "RSF-07",
+  "familia": "respaldo",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y contando solo el fondo de emergencia?",
+  "en": "and counting just the emergency fund?",
+  "previa": {
+   "es": "¿Para cuánto tiempo me alcanza lo ahorrado?",
+   "en": "How long would my savings stretch?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "respaldo",
+   "cifras": [
+    "$300",
+    "$700"
+   ],
+   "sustancia": "OLA 815 (clase 5): el turno restringe la bolsa a solo el fondo de emergencia y la misma medida de meses se sirve con la bolsa restringida contra el gasto mensual promedio."
+  }
  }
 ]

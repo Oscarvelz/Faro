@@ -105,5 +105,25 @@
    ],
    "sustancia": "OLA 769 (S-acciones-02): la declaración de envío repartido (tres montos, tres destinos) la sumaba la capacidad como UN gasto de $100 y juzgaba si alcanzaba (ES), y en inglés callaba porque la intención no oía «gonna». La capacidad cede la figura entera (intención + verbo de envío + dos o más montos y destinos), la intención oye «gonna», y acciones gana la forma del reparto junto a las de la 696: un envío partido, dicho parte por parte con su destino ($60 pa Mamá, $25 pa los cipotes, $15 pa la luz), el total al frente y la propuesta de la remesa a Mamá abajo. Nada se envía solo."
   }
+ },
+ {
+  "id": "ACF-08",
+  "familia": "acciones",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "dale, mándale lo mismo",
+  "en": "ok, send her the same again",
+  "previa": {
+   "es": "¿cuánto le mandé a mamá este mes?",
+   "en": "how much did I send mom this month?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "acciones",
+   "cifras": [
+    "$170"
+   ],
+   "sustancia": "OLA 812 (clase 5): la orden de repetir el envío resuelve «lo mismo» con la pieza del marco (persona y cifra del mes) y propone el borrador por la puerta de las acciones; nada se envía solo."
+  }
  }
 ]

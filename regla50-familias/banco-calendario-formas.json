@@ -106,5 +106,25 @@
   },
   "familia": "calendario",
   "id": "CAF-07"
+ },
+ {
+  "id": "CLF-08",
+  "familia": "calendario",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y eso qué día de la semana es?",
+  "en": "and what day of the week is that?",
+  "previa": {
+   "es": "¿en cuántos días vence el internet?",
+   "en": "how many days until the internet is due?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "calendario",
+   "cifras": [
+    "2026-10-28"
+   ],
+   "sustancia": "OLA 807 (clase 5): el turno desnudo pide el día de semana de la fecha del marco; la fecha se recompute del vencimiento anotado y el turno se re-pregunta en la forma canónica de la familia."
+  }
  }
 ]

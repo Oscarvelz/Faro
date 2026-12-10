@@ -1,0 +1,20 @@
+[
+ {
+  "id": "CPF2-01",
+  "familia": "capacidades",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "ok y qué otras cosas me podés decir?",
+  "en": "ok and what other stuff can you tell me?",
+  "previa": {
+   "es": "¿cuánto gasté en el súper?",
+   "en": "how much did I spend on groceries?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "capacidades",
+   "cifras": [],
+   "sustancia": "OLA 811 (clase 5): la forma del «¿qué más?» tras otra respuesta pasa a la lista generada de lo que el Asesor sabe hacer."
+  }
+ }
+]

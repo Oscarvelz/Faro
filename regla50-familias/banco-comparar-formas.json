@@ -91,5 +91,27 @@
    ],
    "sustancia": "OLA 790: la comparación de meses por el precio (sin verbo de gasto) entra a la rama de mes contra mes, y su forma pelada (sin filtro ni exclusión) devuelve la medida a igual tramo."
   }
+ },
+ {
+  "id": "CPF-07",
+  "familia": "comparar",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y en transporte?",
+  "en": "and on transport?",
+  "previa": {
+   "es": "¿gasté más en comida este mes o el pasado?",
+   "en": "did I spend more on food this month or last?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "comparar",
+   "cifras": [
+    "$60",
+    "$80",
+    "$20"
+   ],
+   "sustancia": "OLA 821 (clase 5): la comparación filtrada cambia de ciudadano como la historia, la recencia y la serie; el mismo comparativo se sirve con el ciudadano nuevo."
+  }
  }
 ]

@@ -130,5 +130,25 @@
    "cifras": [],
    "sustancia": "el gasto del mes es de historia"
   }
+ },
+ {
+  "id": "AUF-11",
+  "familia": "ausencia",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y desde cuándo?",
+  "en": "since when?",
+  "previa": {
+   "es": "¿qué me falta este mes?",
+   "en": "what's missing this month?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ausencia",
+   "cifras": [
+    "2026-08-05"
+   ],
+   "sustancia": "OLA 808 (clase 5): el turno desnudo pide desde cuándo falta lo primero nombrado; la serie se relee y su última aparición más su ritmo dan la fecha y el mes de la falta."
+  }
  }
 ]

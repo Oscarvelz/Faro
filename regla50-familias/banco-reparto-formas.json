@@ -170,5 +170,25 @@
   },
   "familia": "reparto",
   "id": "RT-11"
+ },
+ {
+  "id": "RPF-12",
+  "familia": "reparto",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y si entra Alvin también?",
+  "en": "what if Alvin gets in on it too?",
+  "previa": {
+   "es": "Reparte 120 entre mi mamá y Carlos",
+   "en": "Split 120 between my mom and Carlos"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "reparto",
+   "cifras": [
+    "$40"
+   ],
+   "sustancia": "OLA 803 (clase 5): la persona que ENTRA al reparto se suma a la lista sin cambiar a la gente que ya está, y el reparto se rehace entre todos."
+  }
  }
 ]

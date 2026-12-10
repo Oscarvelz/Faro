@@ -109,5 +109,79 @@
   },
   "familia": "tiempo-formas",
   "id": "TI-08"
+ },
+ {
+  "id": "TMF-09",
+  "familia": "precio-tiempo",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿cuánto gano por hora?",
+  "en": "how much do I make an hour?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "precio-tiempo",
+   "cifras": [
+    "$53.33",
+    "$6.67"
+   ],
+   "sustancia": "OLA 796 (clase 5): el inglés «make an hour» entra en la puerta del ritmo (a|an|per)."
+  }
+ },
+ {
+  "id": "TMF-10",
+  "familia": "precio-tiempo",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "Un celular de 300, ¿cuántos días tengo que trabajar?",
+  "en": "A 300 phone, how many days do I have to work?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "precio-tiempo",
+   "cifras": [
+    "$300",
+    "6"
+   ],
+   "sustancia": "OLA 796 (clase 5): «how many days do I have to work» entra en la rama de los días de trabajo."
+  }
+ },
+ {
+  "id": "TMF-11",
+  "familia": "precio-tiempo",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "y diario?",
+  "en": "and per day?",
+  "previa": {
+   "es": "¿cuánto gano por hora?",
+   "en": "how much do I make an hour?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "precio-tiempo",
+   "cifras": [
+    "$53.33"
+   ],
+   "sustancia": "OLA 801 (clase 5): el eje de la unidad cambia solo la unidad de la misma medida (hora a día) y sirve el ritmo entero."
+  }
+ },
+ {
+  "id": "TMF-12",
+  "familia": "precio-tiempo",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y en horas?",
+  "en": "and in hours?",
+  "previa": {
+   "es": "Un celular de 300, ¿cuántos días tengo que trabajar?",
+   "en": "A 300 phone, how many days do I have to work?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "precio-tiempo",
+   "cifras": [
+    "45"
+   ],
+   "sustancia": "OLA 801 (clase 5): el eje de la unidad cose el par con género («cuantos días» a «cuantas horas») y sirve las horas del mismo precio."
+  }
  }
 ]

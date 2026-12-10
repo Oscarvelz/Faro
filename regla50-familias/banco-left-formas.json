@@ -66,5 +66,25 @@
   },
   "familia": "left",
   "id": "LFF-05"
+ },
+ {
+  "id": "LFF-06",
+  "familia": "left",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "y pal año?",
+  "en": "and for the year?",
+  "previa": {
+   "es": "¿cuánto me queda pa terminar el mes?",
+   "en": "how much have I got left to finish the month?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "total",
+   "cifras": [
+    "$530.01"
+   ],
+   "sustancia": "OLA 825 (clase 5): el turno estira la queda del mes al año; se sirve la proyección etiquetada con su supuesto dicho, no una promesa."
+  }
  }
 ]

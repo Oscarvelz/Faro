@@ -615,5 +615,166 @@
   "familia": "seguimiento",
   "id": "SE-35",
   "sustancia": "La proyección del seguimiento nace de un marco; suelta, no hay ritmo que repetir."
+ },
+ {
+  "id": "SE-36",
+  "familia": "seguimiento",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y 40?",
+  "en": "and 40?",
+  "previa": {
+   "es": "¿cuánto es 100 dólares en córdobas?",
+   "en": "how much is 100 dollars in córdobas?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conversor",
+   "cifras": [
+    "C$1,464.97"
+   ],
+   "sustancia": "OLA 793 (clase 5): el eje del número desnudo — el turno trae solo el número nuevo y la pregunta guardada se re-sirve con él."
+  }
+ },
+ {
+  "id": "SE-37",
+  "familia": "seguimiento",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y el 8?",
+  "en": "and the 8?",
+  "previa": {
+   "es": "¿cuánto es el 12% de 250 dólares?",
+   "en": "what is 12% of 250 dollars?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "calculadora",
+   "cifras": [
+    "$20"
+   ],
+   "sustancia": "OLA 793 (clase 5): con porcentaje en la guardada, el número desnudo nombra al porcentaje primero."
+  }
+ },
+ {
+  "id": "SE-38",
+  "familia": "seguimiento",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "y al 30?",
+  "en": "and the 30th?",
+  "previa": {
+   "es": "¿Llego al 25?",
+   "en": "Do I make it to the 25th?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "proyeccion",
+   "cifras": [
+    "$750.01"
+   ],
+   "sustancia": "OLA 793 (clase 5): el día desnudo se sustituye en la pregunta de la llegada y la caminata se corre al día nuevo."
+  }
+ },
+ {
+  "id": "SE-39",
+  "familia": "seguimiento",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y en seis meses?",
+  "en": "and in six months?",
+  "previa": {
+   "es": "si dejo de gastar en el súper, ¿cuánto junto en un año?",
+   "en": "if I stop spending at the supermarket, how much do I save in a year?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "contrafactual",
+   "cifras": [
+    "$1,620"
+   ],
+   "sustancia": "OLA 794 (clase 5): el eje del horizonte — el tramo entero se sustituye en la pregunta guardada."
+  }
+ },
+ {
+  "id": "SE-40",
+  "familia": "seguimiento",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y en dos?",
+  "en": "and in two?",
+  "previa": {
+   "es": "Si ahorro 150 mensuales, ¿cuánto tengo en un año?",
+   "en": "If I save 150 a month, how much do I have in a year?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "proyeccion",
+   "cifras": [
+    "$4,600"
+   ],
+   "sustancia": "OLA 794 (clase 5): el horizonte elíptico — el turno trae solo el número y la unidad se hereda de la guardada."
+  }
+ },
+ {
+  "id": "SE-41",
+  "familia": "seguimiento",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y súper?",
+  "en": "and groceries?",
+  "previa": {
+   "es": "¿Cuándo fue la última vez que eché gasolina?",
+   "en": "When was the last time I got gas?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "recencia",
+   "cifras": [
+    "$90",
+    "2026-10-14"
+   ],
+   "sustancia": "OLA 795 (clase 5): el eje del ciudadano vive también en la recencia; el ciudadano pegado al verbo se encuentra por barrido y «groceries» cruza el puente al concepto «super»."
+  }
+ },
+ {
+  "id": "SE-42",
+  "familia": "seguimiento",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "perdón, quise decir septiembre",
+  "en": "sorry, I meant September",
+  "previa": {
+   "es": "¿Cuánto gasté en gasolina en octubre?",
+   "en": "How much did I spend on gas in October?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "historia",
+   "cifras": [
+    "$100"
+   ],
+   "sustancia": "OLA 795 (clase 5): «sorry» entra en los marcadores de corrección que la reescritura retira antes de juzgar el eje."
+  }
+ },
+ {
+  "id": "SE-43",
+  "familia": "seguimiento",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y eso cuánto fue en septiembre?",
+  "en": "and how much was it in September?",
+  "previa": {
+   "es": "¿Cuánto gasté en súper este mes?",
+   "en": "How much did I spend on groceries this month?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "historia",
+   "cifras": [
+    "$200"
+   ],
+   "sustancia": "OLA 818 (clase 5): el pronombre anafórico (it / eso) es envoltura pura del seguimiento; el eje de período re-ejecuta la pregunta heredada con el mes nombrado."
+  }
  }
 ]

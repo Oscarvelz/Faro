@@ -199,5 +199,26 @@
   },
   "familia": "relator",
   "id": "RL-14"
+ },
+ {
+  "id": "RLF-15",
+  "familia": "relator",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y este?",
+  "en": "and this one?",
+  "previa": {
+   "es": "¿Cómo fue mi mes pasado?",
+   "en": "How was last month?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "relator",
+   "cifras": [
+    "$1,500",
+    "$450"
+   ],
+   "sustancia": "OLA 820 (clase 5): el turno elíptico nombra el otro mes con dos palabras; la forma cerrada re-corre la pregunta canónica del relator para el mes nombrado."
+  }
  }
 ]

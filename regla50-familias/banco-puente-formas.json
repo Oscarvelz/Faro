@@ -45,5 +45,25 @@
    ],
    "sustancia": "OLA 785: la cosa nombrada con su puerta pedida se sirve cifra primero y puerta después, bajo el sello de la familia de la cifra (deudas): el préstamo de Banco, $500, su cuota los días 20, con la acción a Cobros · Debo."
   }
+ },
+ {
+  "id": "PUF-04",
+  "familia": "puente",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿Y eso dónde lo veo en la app?",
+  "en": "And where do I see that in the app?",
+  "previa": {
+   "es": "¿Cuánto gasté en gasolina este mes?",
+   "en": "How much did I spend on gas this month?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "historia",
+   "cifras": [
+    "$120"
+   ],
+   "sustancia": "OLA 817 (clase 5): el turno pide el lugar de la cifra que el veredicto anterior dijo; el puente la nombra con su ciudadano y ofrece la puerta a su área, que sale de la fuente del propio marco. El puente no firma: firma la familia del marco, con su puerta."
+  }
  }
 ]

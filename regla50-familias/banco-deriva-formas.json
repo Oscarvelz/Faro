@@ -145,5 +145,41 @@
    ],
    "sustancia": "OLA 773 (S-deriva-06): el cobro que dejó de llegar es la ausencia de la deriva — la serie regular que lleva más de paso y medio sin volver — y la agenda lo leía como cobros futuros (ES) y el cargo como una identificación (EN). El cargo cede la figura, la deriva la sirve con su aviso de ausencia («Gimnasio» no llegó: la última vez fue el 5 de agosto de 2026, $30; solía caer cada 31 días y ya pasaron 78), y sin ausencia medida lo dice. La figura se escribe con el tallo reparado: «llegar» llega a las puertas como «llega»."
   }
+ },
+ {
+  "id": "DRF-12",
+  "familia": "deriva",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿hay algo raro en mi libro?",
+  "en": "is anything weird in my book?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "deriva",
+   "cifras": [
+    "$320"
+   ],
+   "sustancia": "OLA 796 (clase 5): «anything weird» entra en la voz de cambio de la deriva."
+  }
+ },
+ {
+  "id": "DRF-13",
+  "familia": "deriva",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y lo del súper es grave?",
+  "en": "and the grocery thing, is it serious?",
+  "previa": {
+   "es": "¿hay algo raro en mi libro?",
+   "en": "is anything weird in my book?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "deriva",
+   "cifras": [
+    "$320"
+   ],
+   "sustancia": "OLA 816 (clase 5): el turno nombra una alerta del veredicto y pregunta su gravedad; la candidata de la vigilancia se caracteriza por su clase: el salto de un solo mes no es la suma paciente de una deriva."
+  }
  }
 ]

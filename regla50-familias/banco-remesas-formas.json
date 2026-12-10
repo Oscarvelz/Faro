@@ -117,5 +117,25 @@
    ],
    "sustancia": "Vecina de la 766: el «cuánto gasté» con el ciudadano de los envíos pide la suma del mes, no el patrón; historia la sigue sirviendo."
   }
+ },
+ {
+  "id": "RMF-09",
+  "familia": "remesas",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y a mi papá?",
+  "en": "and to my dad?",
+  "previa": {
+   "es": "¿Cuánto le he mandado a mi mamá?",
+   "en": "How much have I sent my mom?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "remesas",
+   "cifras": [
+    "$300"
+   ],
+   "sustancia": "OLA 802 (clase 5): el eje de persona oye el parentesco en la otra lengua por el puente de la casa («dad» encuentra a Papá) y la envoltura del seguimiento admite «to»."
+  }
  }
 ]

@@ -11,5 +11,23 @@
    "cifras": [],
    "sustancia": "OLA 771 (S-aprendizaje-05): preguntar CÓMO se enseña una palabra es de aprendizaje, no del recorrido del Estudio (ES) ni del silencio (EN). La respuesta es la doctrina de la familia: la palabra se usa en una pregunta, el Asesor pregunta de vuelta a quién o a qué se refiere, el usuario toca su tarjeta y con su confirmación la palabra queda aprendida; sin confirmación no nace ningún patrón, porque adivinar no es aprender. Si la palabra dicha ya está aprendida, se dice con su nombre."
   }
+ },
+ {
+  "id": "APF-02",
+  "familia": "aprendizaje",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿nada de nada?",
+  "en": "nothing at all?",
+  "previa": {
+   "es": "¿qué has aprendido de mí?",
+   "en": "what have you learned about me?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "aprendizaje",
+   "cifras": [],
+   "sustancia": "OLA 810 (clase 5): el turno desnudo duda de la lectura y la confirmación honesta es la misma lectura otra vez: el vacío se confirma o la lista se repite, sin inventar."
+  }
  }
 ]

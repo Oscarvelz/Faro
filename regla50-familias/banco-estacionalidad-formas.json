@@ -115,5 +115,41 @@
    ],
    "sustancia": "OLA 791: «mes pico» es forma de la familia y el mes nombrado tras un marcador de exclusión sale de la alberca; el pico y la media se miden sobre los meses que quedan y el veredicto lo dice."
   }
+ },
+ {
+  "id": "ESF-09",
+  "familia": "estacionalidad",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿cuál es mi mes más pesado?",
+  "en": "which is my heaviest month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "estacionalidad",
+   "cifras": [
+    "$600"
+   ],
+   "sustancia": "OLA 796 (clase 5): «mes más pesado» entra en la puerta del extremo desnudo, junto a fuerte y pico."
+  }
+ },
+ {
+  "id": "ESF-10",
+  "familia": "estacionalidad",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y eso cuánto fue?",
+  "en": "and how much was that?",
+  "previa": {
+   "es": "¿cuál es mi mes más pesado?",
+   "en": "which is my heaviest month?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "estacionalidad",
+   "cifras": [
+    "$600"
+   ],
+   "sustancia": "OLA 805 (clase 5): el turno desnudo pide la cifra de «eso» y se sirve de la primera pieza del marco, el mes que el veredicto ya nombró."
+  }
  }
 ]

@@ -172,5 +172,25 @@
    ],
    "sustancia": "El deber con nombre por la forma «tengo que pagar» (S-deudas-04 del examen sellado): al revés, a Alvin no le debes; es Alvin quien te debe $50. El vencimiento de lo prestado no es una cuenta por pagar y la verificación no lo camina como alcance."
   }
+ },
+ {
+  "id": "DUF-13",
+  "familia": "deudas",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿eso ya con lo que me abonó?",
+  "en": "is that already with what he paid back?",
+  "previa": {
+   "es": "¿cuánto me debe Carlos?",
+   "en": "how much does Carlos owe me?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "deudas",
+   "cifras": [
+    "$200"
+   ],
+   "sustancia": "OLA 813 (clase 5): el turno pregunta si la cifra ya trae el abono descontado; el estado del préstamo dado se relee y la confirmación nombra el abono y su fecha, o dice que no ha abonado nada."
+  }
  }
 ]

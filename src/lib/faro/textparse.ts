@@ -184,7 +184,13 @@ function moneyIn(seg: string, folded: string): MoneyHit[] {
       const before = folded.slice(Math.max(0, at - 6), at);
       const after = folded.slice(at + m[0].length, at + m[0].length + 16);
       if (/\bde\s*$/.test(after.slice(0, 4)) || /^\s+de\b/.test(after) || /\b(de|por)\s*$/.test(before)) return "strong";
-      if (/^\s+(en|a|al|del|por|para|con|hoy|ayer|manana)\b/.test(after) || /^\s*$/.test(after) || /^\s*[,.;)]/.test(after)) return "plain";
+      /* OLA 800 (clase 5): la ranura inglesa del entero
+       * desnudo — "spend 300 on a party" moría porque la
+       * lista de preposiciones que sostienen el monto era
+       * solo española («en»); el «on», el «for» y el «in»
+       * ingleses sostienen el monto igual ("paid 300 for…",
+       * "spent 300 in…"). */
+      if (/^\s+(en|a|al|del|por|para|con|hoy|ayer|manana|on|for|in)\b/.test(after) || /^\s*$/.test(after) || /^\s*[,.;)]/.test(after)) return "plain";
       if (/^\s+[a-z]/.test(after)) return "count";
       return "plain";
     };

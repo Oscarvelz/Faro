@@ -76,5 +76,22 @@
   },
   "familia": "compuesta",
   "id": "CPF-05"
+ },
+ {
+  "id": "CPF-06",
+  "familia": "compuesta",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿cuánto le presté a Carlos y cuándo me lo devuelve?",
+  "en": "how much did I lend Carlos and when does he pay me back?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "deudas",
+   "cifras": [
+    "$300",
+    "2026-12-01"
+   ],
+   "sustancia": "OLA 826 (clase 5): la pata anafórica de la devolución hereda a la persona de la primera pata; el cuándo de la devolución es del calendario y la fecha se sirve en su dirección."
+  }
  }
 ]

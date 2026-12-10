@@ -91,5 +91,26 @@
   },
   "familia": "sintesis",
   "id": "SSF-06"
+ },
+ {
+  "id": "SNF-07",
+  "familia": "sintesis",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y al cierre?",
+  "en": "and by month-end?",
+  "previa": {
+   "es": "¿Voy más rápido que en septiembre a estas alturas?",
+   "en": "Am I going faster than in September at this point?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "sintesis",
+   "cifras": [
+    "$1,000.45",
+    "$900"
+   ],
+   "sustancia": "OLA 797 (clase 5): la vara nombrada entra solo si nombra al mes pasado (SN-28 guarda la abstención de los demás meses) y el turno del cierre sirve la segunda pieza: el cierre proyectado contra el cierre real de la vara."
+  }
  }
 ]

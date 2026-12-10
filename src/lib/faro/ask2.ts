@@ -2369,7 +2369,31 @@ function yaPagueAnswer(c: Ctx, folded: string): BankResult {
     if (/\b(renta|alquiler|arriendo|rent)\b/.test(cf)) w.push("renta alquiler arriendo rent");
     return w.join(" ");
   };
-  const wordHit = lines.find((l) => nameHit(`${l.concept} ${c.names.cat(l.categoryId)} ${c.names.sub(l.subId)} ${namesOther.cat(l.categoryId)} ${namesOther.sub(l.subId)} ${classWordsOf(l)}`));
+  /* OLA 804 (clase 5): LA PERSONA DE LA LÍNEA TAMBIÉN TRAE
+   * SU PUENTE — "did I already pay my mom's?" no encontraba
+   * la «Remesa a Mamá»: el pajar traía «mama» y la pregunta
+   * decía «mom», y el puente de parentesco de la casa
+   * (KIN_BRIDGE) no corría en esta familia. El pajar de cada
+   * línea gana el nombre de su persona (la del registro por
+   * su destino, o la que el propio concepto nombra) con sus
+   * formas del puente, como la clase del objeto ganó las
+   * suyas en la Regla de 50 de esta familia. */
+  const personWordsOf = (l: Line): string => {
+    const w: string[] = [];
+    for (const tok of foldQ(l.concept).split(/[^a-z0-9]+/)) {
+      const alts = KIN_BRIDGE[tok];
+      if (alts) w.push(tok, ...alts);
+    }
+    const rp = (c.state.remitPeople ?? []).find((p) => p.id === l.to);
+    if (rp) {
+      const f = foldQ(rp.name);
+      w.push(f);
+      const alts = KIN_BRIDGE[f.split(/\s+/)[0]];
+      if (alts) w.push(...alts);
+    }
+    return w.join(" ");
+  };
+  const wordHit = lines.find((l) => nameHit(`${l.concept} ${c.names.cat(l.categoryId)} ${c.names.sub(l.subId)} ${namesOther.cat(l.categoryId)} ${namesOther.sub(l.subId)} ${classWordsOf(l)} ${personWordsOf(l)}`));
   // Y si la palabra no casó, el ciudadano resuelto manda: el sub
   // «Rent» abraza la línea «Renta» aunque la línea no lleve el sub
   // puesto (la misma costura, por el escaneo del hilo).
@@ -3406,7 +3430,17 @@ function recenciaAnswer(c: Ctx, folded: string): BankResult | null {
     // «supermercado»), así que la piscina del concepto se
     // calcula primero y con ese casamiento ancho; solo si el
     // concepto no nombra nada manda el filtro de la categoría.
-    const conceptPool = outs.filter((l) =>
+    /* OLA 795 (clase 5): EL PUENTE DE LA CALLE EN LA PISCINA
+     * DEL CONCEPTO — «groceries» no contiene la palabra del
+     * concepto («super») ni como prefijo, y la piscina caía a
+     * todas las salidas, sirviendo la última compra cualquiera
+     * (el Café) por la última vez del súper. Con la palabra de
+     * la calle y un concepto vivo que se dobla a «super», la
+     * piscina es la de ese concepto, como en el filtro. */
+    const superBridge795 = c.lang === "en" && /(supermarket|groceries)\b/.test(folded)
+      ? outs.filter((l) => foldQ(l.concept) === "super")
+      : [];
+    const conceptPool = superBridge795.length ? superBridge795 : outs.filter((l) =>
       foldQ(l.concept).split(/[^a-z0-9]+/).some((w) => w.length >= 5 && (new RegExp(`(^|[^a-z0-9])${w}([^a-z0-9]|$)`).test(folded) || folded.split(/[^a-z0-9]+/).some((pw) => pw.length > w.length && pw.startsWith(w)))));
     if (conceptPool.length) { pool = conceptPool; what = L(c.lang, "la última vez de eso", "the last time of that"); }
     else if (filter) pool = outs.filter((l) => filter(l));
@@ -3491,7 +3525,13 @@ function recenciaAnswer(c: Ctx, folded: string): BankResult | null {
   /* OLA 787: la etiqueta ISO acompaña también al apartado —
    * el guardado se coteja contra su registro como la remesa
    * de la 697, y su fecha en palabras sola no alcanzaba. */
-  const isoTag697 = exactDay && (roleOf(c.state, last.categoryId) === "remittance" || roleOf(c.state, last.categoryId) === "savings") ? ` (${lineDate(last)})` : "";
+  /* OLA 795 (clase 5): la etiqueta ISO deja de ser de dos
+   * roles — la fecha de la última vez se dice en sus dos
+   * formas (palabras + ISO) en toda rama con día exacto,
+   * como la familia de calendario asentó en su clase: el
+   * examen pide la fecha ISO también en la compra y el
+   * gasto, no solo en la remesa y el apartado. */
+  const isoTag697 = exactDay ? ` (${lineDate(last)})` : "";
   const verdict = store && /tienda|store/.test(folded)
     ? L(c.lang, `Tu última tienda fue ${store}: «${last.concept}», ${c.money(view(c, last))}, ${when}.`, `Your last store was ${store}: "${last.concept}", ${c.money(view(c, last))}, ${when}.`)
     : L(c.lang, `Esto fue ${what}: «${last.concept}», ${c.money(view(c, last))}, ${when}${isoTag697}.`, `This was ${what}: "${last.concept}", ${c.money(view(c, last))}, ${when}${isoTag697}.`);
@@ -4383,7 +4423,12 @@ function rankingAnswer(c: Ctx, folded: string): BankResult | null {
    * «out of the people who owe me, who owes the biggest chunk»
    * no trae ningún «owes me» y la rama callaba con la deuda
    * sentada en el libro. */
-  if (/me debe|owes me|owe me/.test(folded)) {
+  /* OLA 796 (clase 5): la misma gente se nombra desde el
+   * préstamo dado — «¿a quién le tengo más prestado?» y
+   * "who have I lent the most to?" preguntan por el mayor
+   * deudor sin decir «me debe»: la puerta oye las dos caras
+   * del mismo hecho (lo que me deben = lo que presté). */
+  if (/me debe|owes me|owe me|le (tengo|he) (mas |menos |mayor |menor )?prestado|le preste\b|a quien le preste|i (have |'ve )?lent|i loaned/.test(folded)) {
     const people = peopleOf(c.state, "owed", c.today).filter((p) => p.left > 0);
     if (!people.length) return null;
     /* REGLA DE 50 DE RANKING (2026-12-03): el superlativo tiene
@@ -11032,7 +11077,7 @@ function calendarioAnswer(c: Ctx, folded: string): BankResult | null {
    * no viene solo — la pregunta es compuesta (el mínimo de la
    * tarjeta nombrada y su vencimiento) y su casa es la agenda,
    * que sirve las dos cifras juntas; esta rama cede. */
-  if (/(cuando vence|cuando se (me )?vence|que dia cae|cuando cae|cuando es el (pago|cobro)|cuando me toca|cuando se paga|cuando hay que pagar|fecha de|when is .* due|when'?s .* due|when does .* fall|what day does|when do i pay|when do i have to pay|when must i pay)/.test(folded)
+  if (/(cuando vence|cuando se (me )?vence|que dia cae|cuando cae|cuando es el (pago|cobro)|cuando me toca|cuando se paga|cuando hay que pagar|cuando me (lo )?devuelve|cuando me (lo )?devuelven|cuando me paga\b|fecha de|when is .* due|when'?s .* due|when does .* fall|what day does|when do i pay|when do i have to pay|when must i pay|when does .* pay (me )?back|when will .* pay (me )?back)/.test(folded)
     && !/(pago minimo|minimum payment)/.test(folded)) {
     const winDues = duesWindow(c.state, 92, c.today);
     // BANCO DE AGENDA (Regla de 50, 2026-12-02): si el nombre no
@@ -11818,7 +11863,15 @@ function simuladorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   // OLA 18 (batería II): el habla real dice «le meto», «pagando»,
   // «if I pay» — la puerta aprende los verbos de la calle sin soltar
   // el contexto de deuda que la protege de robarle a spend.
-  if (!/(abono|abonar|pago extra|pagar|pago|pagando|abonando|meto|meter|salir de deudas|libre de deudas|debt free|pay off|pay|paying|put|throw)/.test(folded)) return null;
+  /* OLA 798 (clase 5): EL PAGO SIN VERBO — «con 200 al mes
+   * a todo lo que debo, ¿cuándo quedo libre?» y "with 200 a
+   * month toward everything I owe, when am I free?" no
+   * traen verbo de pago: el ritmo mensual dirigido a la
+   * deuda entera ES la voz del pago, dicha con la cadencia
+   * y el destino en vez del verbo. La puerta lo oye con
+   * esas dos piezas juntas. */
+  if (!/(abono|abonar|pago extra|pagar|pago|pagando|abonando|meto|meter|salir de deudas|libre de deudas|debt free|pay off|pay|paying|put|throw)/.test(folded)
+    && !(/((al mes|a month|monthly|per month))/.test(folded) && /(todo lo que debo|todas mis deudas|everything i owe|all (that )?i owe|all my debt)/.test(folded))) return null;
   /* REGLA DE 50 DE SIMULADOR (2026-12-03): el contexto de
    * deuda también lo trae el marco del ensayo — «pagando
    * $200 al mes, ¿en qué mes termino?» no nombra la deuda
@@ -11836,7 +11889,7 @@ function simuladorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * de pago ya oído en la puerta, nombrar la marca es
    * nombrar la deuda. El ensayo no cambia: corre el plan
    * entero, como manda la 689. */
-  if (!/(deuda|tarjeta|prestamo|credito|deudas|debt|card|loan|visa|mastercard|todo lo que debo)/.test(folded) && !/(abono|abonar|pago extra|pay extra|extra a month)/.test(folded) && !(/((al mes|a month|monthly|per month))/.test(folded) && /(termino|termine|salgo|finish|done|debt[- ]free)/.test(folded)) && !/(cuanto interes|how much interest)/.test(folded)) return null;
+  if (!/(deuda|tarjeta|prestamo|credito|deudas|debt|card|loan|visa|mastercard|todo lo que debo|everything i owe|all (that )?i owe|all my debt)/.test(folded) && !/(abono|abonar|pago extra|pay extra|extra a month)/.test(folded) && !(/((al mes|a month|monthly|per month))/.test(folded) && /(termino|termine|salgo|finish|done|debt[- ]free)/.test(folded)) && !/(cuanto interes|how much interest)/.test(folded)) return null;
   const amounts = amountsIn(raw, c.display);
   if (!amounts.length) return null;
   const plan = payoffPlan(c.state, c.today);
@@ -12362,8 +12415,8 @@ function estacionalidadAnswer(c: Ctx, folded: string): BankResult | null {
    * media por mes?») perdía su primera mitad en ese silencio y la
    * servía promedio sola; con la pierna viva, la compuesta sirve
    * las dos cifras con el sello de la primera pierna. */
-  const bare755 = /(mes (mas )?(fuerte|suave)\b|mes pico|peak month|heaviest month|strongest month|biggest month|softest month|lightest month)/.test(folded);
-  if (!bare755 && !/(en que mes|que mes|cual mes|which month|expensive month|mes (mas caro|de mas gasto|mas fuerte)|gasto por mes|estacional|temporada|season)/.test(folded)) return null;
+  const bare755 = /(mes (mas )?(fuerte|suave|pesado)\b|mes pico|peak month|heaviest month|strongest month|biggest month|softest month|lightest month)/.test(folded);
+  if (!bare755 && !/(en que mes|que mes|cual mes|which month|expensive month|mes (mas caro|de mas gasto|mas fuerte|mas pesado)|gasto por mes|estacional|temporada|season)/.test(folded)) return null;
   if (!bare755 && !/(gasto|gasta|gaste|gastar|compro|compra|se me va|se va|se me fue|se fue|spend|spent|dinero|money|sale|salio|caro|expensive)/.test(folded)) return null;
   /* REGLA DE 50 DE ESTACIONALIDAD (2026-12-03): dos cesiones
    * en la cabeza. La pregunta por la MEDIA a secas es de
@@ -13205,7 +13258,7 @@ function respaldoAnswer(c: Ctx, folded: string): BankResult | null {
    * es el stock, por su definición. La forma de la medida
    * (respaldoTimeShape) sigue abriendo como siempre. */
   const stockW = /(ahorr|guardad|apartad|colchon|fondo|emergencia|savings|saved|cushion|stash|emergency fund|backup|lo que tengo|what i have|respaldo|runway)/.test(folded);
-  const gateStrong = /(meses de (respaldo|colchon|emergencia)|cuantos meses de (respaldo|colchon)|runway|emergency fund lasts|sin trabaj|sin ingresos|me despiden|quedo sin|puedo vivir|vivir sin|no tuviera ingresos|pierdo mi trabajo|without (a job|income|work)|lost my job|lose my job|losing my job|how long (could|can|would) i (go|last|survive)|aguanto sin (trabaj|ingres|que entre|ganar|cobrar|sueldo)|sin (ningun )?ingreso|no income at all|nothing coming in|no income coming)/.test(folded);
+  const gateStrong = /(meses de (respaldo|colchon|emergencia)|cuantos meses de (respaldo|colchon)|runway|emergency fund lasts|sin trabaj|sin ingresos|me despiden|quedo sin|puedo vivir|vivir sin|no tuviera ingresos|pierdo mi trabajo|without (a job|income|work)|lost my job|lose my job|losing my job|how long (could|can|would) i (go|last|survive)|how long (would|will|can|could) my savings (stretch|last|go|hold)|aguanto sin (trabaj|ingres|que entre|ganar|cobrar|sueldo)|sin (ningun )?ingreso|no income at all|nothing coming in|no income coming)/.test(folded);
   /* OLA 744 (examen sellado, clase 4): TRES FORMAS DE LA
    * MEDIDA QUE LA PUERTA NO OÍA — la duración dicha al
    * revés («lo ahorrado me da pa cuántos meses», con el
@@ -15028,7 +15081,7 @@ function derivaAnswer(c: Ctx, folded: string): BankResult | null {
   {
     const named645 = /(?:con|en|sobre) (?:la|el|mi|tu|su|los|las) ([a-zñ]{3,})\b/.exec(folded)?.[1]
       ?? /(?:with|on|about|in) (?:the|my|your) ([a-z]{3,})\b/.exec(folded)?.[1];
-    const changeVoice645 = /(algo (cambio|raro|nuevo)|que cambio|que hay de nuevo|hay (avisos|algo)|avisos|what changed|what change|anything (new|off|unusual|change|changed)|something (off|change|changed)|did anything|que ha cambiado)/.test(folded);
+    const changeVoice645 = /(algo (cambio|raro|nuevo)|que cambio|que hay de nuevo|hay (avisos|algo)|avisos|what changed|what change|anything (new|off|unusual|change|changed|weird|strange|odd)|something (off|change|changed)|did anything|que ha cambiado)/.test(folded);
     if (named645 && changeVoice645 && !/^(libro|book|mes|month|ano|year|gastos|spending|cuenta|account|dinero|money|pagos|payments)$/.test(named645)) {
       const namesOther645 = otherNamer(c.state, c.lang);
       /* OLA 645: la resolución se mide sobre las LÍNEAS, no
@@ -15061,7 +15114,7 @@ function derivaAnswer(c: Ctx, folded: string): BankResult | null {
   // HUECO 6 (2026-11-27): la puerta gana las formas de la serie y
   // las formas en singular que normalizeEs deja («donde ves
   // cambio», «hay cambio», «cambio sostenidos»).
-  if (!/(algo (cambio|raro|nuevo)|que cambio|que hay de nuevo|deberia saber|hay (avisos|algo)|avisos|what changed|what change|anything (new|off|unusual|change|changed)|heads up|should i know|did anything|something (change|changed)|que ha cambiado|que categoria cambio|cambio sostenidos|cambio de nivel|algo se disparo|se disparo algo|donde ves cambio|hay cambio|cambiado (mas )?de nivel|cambiaron de nivel|que categoria ha cambiado|se quedo arriba|se quedo asi|se me disparo algo|se quedaron|mantenido (bajando|subiendo)|bajando varios meses|haya disparado|(algun|alguna) cambio|cambio raro|ha crecido mas|crecido mas rapido|algo de mis gastos cambio|haya ido (subiendo|creciendo|aumentando|encareciendo)|ha ido (encareciendo|subiendo|creciendo)|varios meses (subiendo|bajando)|subiendo seguido)/.test(folded)) return null;
+  if (!/(algo (cambio|raro|nuevo)|que cambio|que hay de nuevo|deberia saber|hay (avisos|algo)|avisos|what changed|what change|anything (new|off|unusual|change|changed|weird|strange|odd)|heads up|should i know|did anything|something (change|changed)|que ha cambiado|que categoria cambio|cambio sostenidos|cambio de nivel|algo se disparo|se disparo algo|donde ves cambio|hay cambio|cambiado (mas )?de nivel|cambiaron de nivel|que categoria ha cambiado|se quedo arriba|se quedo asi|se me disparo algo|se quedaron|mantenido (bajando|subiendo)|bajando varios meses|haya disparado|(algun|alguna) cambio|cambio raro|ha crecido mas|crecido mas rapido|algo de mis gastos cambio|haya ido (subiendo|creciendo|aumentando|encareciendo)|ha ido (encareciendo|subiendo|creciendo)|varios meses (subiendo|bajando)|subiendo seguido)/.test(folded)) return null;
   const alerts = driftCandidates(c.state, c.key, c.lang, c.names, c.today);
   const src = ["libros.lineas", "asesor.lectura"];
   if (!alerts.length) {
@@ -18080,7 +18133,7 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
       verdict: bothCur
         ? L(c.lang, `En total tienes ${c.money(total)}; dicho en ${otherName}, son ${formatMoney(conv, other, c.lang)}, con la tasa de tu libro (${rateTxt} córdobas por dólar). El desglose: ${bagsTxt}. Es todo el dinero que tu libro conoce, sin separar cuentas ni monedas en el libro mismo.`, `In total you have ${c.money(total)}; said in ${otherName}, that's ${formatMoney(conv, other, c.lang)}, at your book's rate (${rateTxt} cordobas per dollar). The breakdown: ${bagsTxt}. It's all the money your book knows, with no accounts or currencies separated in the book itself.`)
         : L(c.lang, `En total tienes ${formatMoney(conv, other, c.lang)} (${c.money(total)} en tu moneda de vista, con la tasa de tu libro: ${rateTxt} córdobas por dólar). El desglose: ${bagsTxt}. Es todo el dinero que tu libro conoce: no cuenta efectivo fuera del libro ni el valor de tus bienes.`, `In total you have ${formatMoney(conv, other, c.lang)} (${c.money(total)} in your display currency, at your book's rate: ${rateTxt} cordobas per dollar). The breakdown: ${bagsTxt}. It's all the money your book knows: it doesn't count cash outside the book or the value of your things.`),
-      pieces,
+      pieces: [...pieces, { label: L(c.lang, "En total", "In total"), minor: total }],
       note: note5, source: ["libros.lineas", "ahorros.stock", "cobros.mideben"], lines: 0,
       actions: reportDoor(c, "ahorros.stock", "Ver mis ahorros", "See my savings"),
     };
@@ -18088,7 +18141,12 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   return {
     kind: "answer", family: "total",
     verdict: (yesNoAsked ? (total > 0 ? L(c.lang, "Sí. ", "Yes. ") : L(c.lang, "No. ", "No. ")) : "") + L(c.lang, `En total tienes ${c.money(total)}: ${bagsTxt}. Es todo el dinero que tu libro conoce — no cuenta efectivo fuera del libro ni el valor de tus bienes, y no resta lo que debes: eso ya es tu patrimonio, otra pregunta.`, `In total you have ${c.money(total)}: ${bagsTxt}. It's all the money your book knows — it doesn't count cash outside the book or the value of your things, and it doesn't subtract what you owe: that's your net worth, a different question.`),
-    pieces,
+    /* OLA 797 (clase 5): LA CIFRA TITULAR TAMBIÉN ES PIEZA —
+     * el eco de moneda convierte la última pieza del marco y
+     * esta respuesta cerraba con «Que te deben»: «¿y eso en
+     * córdobas?» convertía los $300 en vez del total. La
+     * titular cierra la lista, como su veredicto la abre. */
+    pieces: [...pieces, { label: L(c.lang, "En total", "In total"), minor: total }],
     note: note5, source: ["libros.lineas", "ahorros.stock", "cobros.mideben"], lines: 0,
     actions: reportDoor(c, "ahorros.stock", "Ver mis ahorros", "See my savings"),
   };
@@ -18954,7 +19012,11 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
    * a esta misma puerta: no trae la palabra del gasto ni la
    * del ritmo, trae el día que sale — y su medida es la de
    * abajo, el gasto del mes entre los días corridos. */
-  if ((/(al dia|por dia|a day|per day|diario|daily|ritmo|pace)/.test(folded) && /(gast|spend)/.test(folded))
+  /* OLA 799 (clase 5): la voz de salida sin la palabra del
+   * gasto — «¿cuánto se me va por día?» y "how much goes out
+   * per day?" traen el ritmo y el salir, no «gastar» ni
+   * «spend»: la puerta oye el salir como voz del gasto. */
+  if ((/(al dia|por dia|a day|per day|diario|daily|ritmo|pace)/.test(folded) && /(gast|spend|se me va|goes out|go out)/.test(folded))
     || /(a como\b[^?]*\bdia\b|\bsaliendo el dia\b|\beach day costing\b|\bcosting\b[^?]*\beach day\b)/.test(folded)) {
     /* REGLA DE 50 DE SÍNTESIS (2026-12-03): el ritmo de esta
      * familia es la tasa MEDIDA de hoy — dos formas con su
@@ -19565,7 +19627,8 @@ function seriesAnswer(c: Ctx, folded: string): BankResult | null {
    * nombrada decide: si lo nombrado no es serie, la rama
    * cede como siempre (la gasolina y la renta del banco
    * quedan intactas). */
-  if (/(ha subido|subieron|han subido|price (increase|went up|raise)|prices went up|went up|go up|gone up|going up)/.test(folded)
+  if (/(ha subido|subieron|han subido|price (increase|went up|raise)|prices went up|went up|go up|gone up|going up|bump up|bumped up|bump)/.test(folded)
+    || (/(raise|raised)\b/.test(folded) && (/(price|precio|subscription|suscripcion)/.test(folded) || series.some((s) => folded.includes(foldQ(s.name)))))
     || (/(subio|aumento|encareci)/.test(folded) && (/(suscripcion|precio|cuota)/.test(folded) || !!filterOf(c, folded)))) {
     /* REGLA DE 50 DE SERIES (2026-12-03): la serie NOMBRADA
      * manda. «¿Me subió el precio del video?» recibía la
@@ -19587,7 +19650,7 @@ function seriesAnswer(c: Ctx, folded: string): BankResult | null {
      * («did that one go up?») no nombra a nadie. La palabra
      * tras el «did» se juzga contra las series del libro y
      * contra una lista cerrada de palabras que no nombran. */
-    const didM653 = /^did ([a-zñ]+) (one )?(go up|went up|increase)/.exec(folded);
+    const didM653 = /^did ([a-zñ]+) (one )?(go up|went up|increase|bump up|bump)/.exec(folded);
     if (didM653) {
       const w653 = didM653[1];
       if (w653 === "that" || w653 === "this") return null;
@@ -19797,7 +19860,7 @@ function precioTiempoAnswer(c: Ctx, folded: string, raw: string): BankResult | n
   if (inc.avg <= 0) return null;
   const daily = Math.round(inc.avg / 30);
   const hourly = Math.max(1, Math.round(daily / 8));
-  if (/(cuanto gano (por|al) (dia|hora)|gano por (dia|hora)|cuanto gano al dia|cuanto me cae (por|al) (dia|hora)|por (dia|hora) cuanto me (cae|entra)|per hour|per day|how much do i (make|earn) (a|per) (day|hour))/.test(folded) && !/(cuesta|cuestan|pagar|cost)/.test(folded)) {
+  if (/(cuanto gano (por|al) (dia|hora)|gano por (dia|hora)|cuanto gano al dia|cuanto me cae (por|al) (dia|hora)|por (dia|hora) cuanto me (cae|entra)|per hour|per day|how much do i (make|earn) (a|an|per) (day|hour))/.test(folded) && !/(cuesta|cuestan|pagar|cost|goes out|go out|spend|spent|se me va)/.test(folded)) {
     return {
       kind: "answer", family: "precio-tiempo",
       verdict: L(c.lang, `Ganas unos ${c.money(daily)} por día y ${c.money(hourly)} por hora, medido de tu ingreso promedio (${c.money(inc.avg)} al mes).`, `You make about ${c.money(daily)} a day and ${c.money(hourly)} an hour, measured from your average income (${c.money(inc.avg)} a month).`),
@@ -19806,7 +19869,7 @@ function precioTiempoAnswer(c: Ctx, folded: string, raw: string): BankResult | n
       source: ["libros.lineas", "asesor.lectura"], lines: 0,
     };
   }
-  if (/(cuantos dias|cuantas horas|dias de trabajo|horas de trabajo|days of work|hours of work|cuanto trabajo|how much work|how many (days|hours) of work)/.test(folded)) {
+  if (/(cuantos dias|cuantas horas|dias de trabajo|horas de trabajo|days of work|hours of work|cuanto trabajo|how much work|how many (days|hours) of work|how many (days|hours) (do|would|will) i (have to |need to )?work)/.test(folded)) {
     let amount: number | null = null;
     /* REGLA DE 50 DE PRECIO-TIEMPO (2026-12-03): el artículo
      * no es un precio — «¿cuántos días de trabajo me cuesta
@@ -20162,6 +20225,15 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
    * de la tarjeta en una respuesta. El mínimo a secas, sin
    * cuándo, sigue su camino por la casa. */
   if (/(pago minimo|minimum payment)/.test(folded) && /(cuando|when)\b/.test(folded)) return null;
+  /* OLA 826 (clase 5 del examen sellado): EL CUÁNDO DE LA
+   * DEVOLUCIÓN ES DEL CALENDARIO — «¿cuándo me devuelve
+   * Carlos?», "when does Carlos pay me back?" piden la fecha
+   * del préstamo, y esta familia servía el saldo sin la fecha
+   * (en español ni eso: callaba). La fecha de lo prestado vive
+   * en la ventana de vencimientos y el calendario ya la dice
+   * en su dirección: con el cuándo y el verbo de devolver, la
+   * familia cede. */
+  if (/(cuando|when)\b/.test(folded) && /(me (lo )?devuelve|me (lo )?devuelven|me paga\b|pay (me )?back|pays (me )?back)/.test(folded)) return null;
   // OLA 28 (Familia 2, E28-2): «¿en cuál / which … más / most?» no
   // es una deuda plana: es el RANKING de las deudas, y esta familia
   // cedía su total («debes $X en total») a una pregunta que pedía
@@ -21438,7 +21510,16 @@ function sintesisAnswer(c: Ctx, folded: string): BankResult | null {
   }
   // (a) EL RITMO «A ESTAS ALTURAS»: este mes hasta hoy contra el mismo
   // tramo del mes pasado — mismo día, misma vara.
-  if (/(a estas alturas|a esta altura|at this point|so far this month|hasta hoy|ritmo)/.test(folded) && /(mes pasado|pasado|antes|last month|comparad|que el|que la)/.test(folded)) {
+  /* OLA 797 (clase 5): la vara puede venir NOMBRADA — «¿voy
+   * más rápido que en septiembre a estas alturas?» nombra su
+   * mes y la segunda condición de la puerta solo oía «mes
+   * pasado». La vara de esta familia es el mes pasado (SN-28
+   * lo fija: otro mes nombrado es abstención, no comparación):
+   * el nombre entra SOLO cuando nombra a ese mismo mes, y el
+   * veredicto lo dice por su nombre. */
+  const namedMo797 = (() => { for (let i = 1; i <= 12; i++) { const [esM, enM] = MONTH_LABELS[String(i)]; if (new RegExp(`(^|[^a-z])${esM}([^a-z]|$)`).test(folded) || new RegExp(`(^|[^a-z])${enM.toLowerCase()}([^a-z]|$)`).test(folded)) return i; } return 0; })();
+  const namedIsPrev797 = namedMo797 > 0 && Number(prevKey(c.key).slice(5, 7)) === namedMo797;
+  if (/(a estas alturas|a esta altura|at this point|so far this month|hasta hoy|ritmo)/.test(folded) && (/(mes pasado|pasado|antes|last month|comparad|que el|que la)/.test(folded) || namedIsPrev797)) {
     /* REGLA DE 50 DE SÍNTESIS (2026-12-03): la vara de esta
      * rama es el MES pasado — «a estas alturas del año
      * pasado» casaba por el «pasado» suelto y se contestaba
@@ -21448,12 +21529,13 @@ function sintesisAnswer(c: Ctx, folded: string): BankResult | null {
     const now = spendTo(c.key, day);
     const then = spendTo(prevKey(c.key), day);
     const more = now >= then;
+    const cmpLbl797 = namedIsPrev797 ? L(c.lang, MONTH_WORDS_ES[namedMo797 - 1], MONTH_WORDS_EN[namedMo797 - 1]) : null;
     return {
       kind: "answer", family: "sintesis",
-      verdict: L(c.lang, `A estas alturas ${more ? "vas por encima" : "vas por debajo"} del mes pasado: llevas ${c.money(now)} contra ${c.money(then)} al día ${day} del mes pasado — diferencia de ${c.money(Math.abs(now - then))}.`, `At this point you're ${more ? "above" : "below"} last month: you stand at ${c.money(now)} vs ${c.money(then)} by day ${day} last month — a difference of ${c.money(Math.abs(now - then))}.`),
+      verdict: L(c.lang, `A estas alturas ${more ? "vas por encima" : "vas por debajo"} ${cmpLbl797 ? `de ${cmpLbl797}` : "del mes pasado"}: llevas ${c.money(now)} contra ${c.money(then)} al día ${day} ${cmpLbl797 ? `de ${cmpLbl797}` : "del mes pasado"} — diferencia de ${c.money(Math.abs(now - then))}.`, `At this point you're ${more ? "above" : "below"} ${cmpLbl797 ?? "last month"}: you stand at ${c.money(now)} vs ${c.money(then)} by day ${day} ${cmpLbl797 ? `of ${cmpLbl797}` : "last month"} — a difference of ${c.money(Math.abs(now - then))}.`),
       pieces: [
         { label: L(c.lang, `Este mes al día ${day}`, `This month by day ${day}`), minor: now },
-        { label: L(c.lang, `El mes pasado al día ${day}`, `Last month by day ${day}`), minor: then },
+        { label: cmpLbl797 ? L(c.lang, `${cmpLbl797} al día ${day}`, `${cmpLbl797} by day ${day}`) : L(c.lang, `El mes pasado al día ${day}`, `Last month by day ${day}`), minor: then },
       ],
       note: L(c.lang, "La comparación es a igual tramo: los mismos días de cada mes, con las mismas reglas.", "The comparison is at equal stretch: the same days of each month, under the same rules."),
       source: ["historial.stream", "estudio.flujo"], lines: 0,
@@ -23243,7 +23325,12 @@ const replaceOutsideAccount = (text: string, needle: string, replacement: string
  * su primera palabra. */
 type FramePersonHit = { form: string; full: string };
 function framePersonHit(state: LedgerState, folded: string, today = ""): FramePersonHit | null {
-  const people: Array<{ name: string }> = [...peopleOf(state, "owed", today || undefined), ...peopleOf(state, "owe", today || undefined), ...(state.remitPeople ?? [])];
+  /* OLA 804 (clase 5): la gente nacida de las líneas (la
+   * remesa escrita con su destinatario sin registro, la de
+   * la Ola 723) también es gente para el marco: sin ella,
+   * «¿y lo de mi mamá?» no encontraba a la persona en un
+   * libro que la trae solo en la etiqueta de su remesa. */
+  const people: Array<{ name: string }> = [...peopleOf(state, "owed", today || undefined), ...peopleOf(state, "owe", today || undefined), ...(state.remitPeople ?? []), ...remitLineBornPeople(state)];
   let best: { form: string; full: string; len: number; fullForm: boolean } | null = null;
   const consider = (form: string, full: string) => {
     const fullForm = form === full;
@@ -23266,6 +23353,20 @@ function framePersonHit(state: LedgerState, folded: string, today = ""): FramePe
     for (const tok of f.split(/\s+/)) {
       if (tok !== f && tok !== first && tok.length >= 4 && wholeWordIn(folded, tok)) consider(tok, f);
     }
+    /* OLA 802 (clase 5): EL PUENTE DE PARENTESCO TAMBIÉN
+     * RESUELVE EN EL MARCO — la persona del libro se llama
+     * «Papá» y el seguimiento en inglés dice "dad": las
+     * familias lo oían por el puente de la Ola 67
+     * (KIN_BRIDGE) pero el detector de personas del
+     * seguimiento no, y el turno moría en la reparación. El
+     * puente entra con la misma ley: solo resuelve cuando el
+     * nombre del libro ES la palabra del puente (entera o su
+     * primer token, «Tía Rosa»), y la forma que viaja es la
+     * dicha ("dad"), que las familias ya saben oír. */
+    for (const key of [f, first]) {
+      const alts = KIN_BRIDGE[key];
+      if (alts) for (const a of alts) if (wholeWordIn(folded, a)) consider(a, f);
+    }
   }
   return best ? { form: (best as { form: string }).form, full: (best as { full: string }).full } : null;
 }
@@ -23280,7 +23381,7 @@ function framePersonIn(state: LedgerState, folded: string, today = ""): string |
  * persona viva que la reclame, null — y el eco cae a la comparación
  * de cadenas de siempre. */
 function framePersonFull(state: LedgerState, form: string, today = ""): string | null {
-  const people: Array<{ name: string }> = [...peopleOf(state, "owed", today || undefined), ...peopleOf(state, "owe", today || undefined), ...(state.remitPeople ?? [])];
+  const people: Array<{ name: string }> = [...peopleOf(state, "owed", today || undefined), ...peopleOf(state, "owe", today || undefined), ...(state.remitPeople ?? []), ...remitLineBornPeople(state)];
   for (const p of people) if (foldQ(p.name) === form) return form;
   for (const p of people) {
     const f = foldQ(p.name);
@@ -23444,10 +23545,23 @@ export function convoAfterFollowUp(state: LedgerState, key: string, names: Namer
 }
 
 const FOLLOWUP_STOP = new Set(["y", "no", "en", "de", "a", "el", "la", "los", "las", "un", "una", "que", "tal", "comparado", "comparada", "con", "por", "favor", "oye", "oiga", "and", "what", "about", "the", "at", "in", "on", "sin", "without",
+  // OLA 802 (clase 5): «to» es la preposición inglesa de la
+  // persona ("and to my dad?") — la envoltura traía «at»,
+  // «in» y «on» y dejaba fuera la de la persona, y el eje de
+  // persona en inglés moría en la reducción del resto.
+  "to",
   // OLA 75: la reformulación del seguimiento trae su voz de pregunta
   // («¿y cuánto fue el mes pasado?») — son envoltura, no una pregunta
   // nueva escondida.
-  "cuanto", "fue", "how", "much", "was"]);
+  "cuanto", "fue", "how", "much", "was",
+  // OLA 818 (clase 5): el pronombre anafórico es envoltura pura
+  // ("and how much was IT in September?", «¿y ESO cuánto fue?»):
+  // nombra al marco entero, no trae contenido, y sin él en la
+  // envoltura el eje de período inglés moría en la reducción.
+  // OLA 819: su primo «one» ("and the video ONE?") — tras retirar
+  // los tramos de los ejes, un «one» suelto es el pronombre, no
+  // el número (el número viaja dentro de su tramo).
+  "it", "eso", "one"]);
 /* OLA 28 · LA PILA DE MARCOS — la sustitución crece de UN eje a N
  * (GUS, 1977: la sobre-respuesta se absorbe entera). El seguimiento
  * puede traer el período Y la exclusión en un solo turno («¿y el mes
@@ -23510,6 +23624,51 @@ function frameCitizenIn(state: LedgerState, names: Namer, sIn: string, lang: Lan
       return { folded: word, display: syn.desc.label, span: word, fn: syn.fn };
     }
   }
+  /* OLA 795 (clase 5): EL CIUDADANO PEGADO AL VERBO — en la
+   * pregunta de recencia el ciudadano va desnudo tras el verbo
+   * («eché gasolina», «I got gas») y ningún segmento tras
+   * preposición lo nombra: se escanea la frase palabra a
+   * palabra (y por pares, para los conceptos de dos palabras)
+   * contra el libro, como hace la lectura de marcas. Sin este
+   * barrido el intercambio se leía como añadido y la pregunta
+   * reescrita llevaba los dos ciudadanos, sirviendo al viejo. */
+  const words = s.split(/\s+/).filter(Boolean);
+  for (let i = 0; i < words.length; i++) {
+    for (const cand of i + 1 < words.length ? [words[i] + " " + words[i + 1], words[i]] : [words[i]]) {
+      const hit = citizenByName(state, names, cand, undefined, otherNamer(state, lang));
+      if (hit && wholeWordIn(s, hit.folded)) return { ...hit, span: hit.folded };
+      /* OLA 819 (clase 5): EL CIUDADANO CON SU NOMBRE DE LA OTRA
+       * LENGUA — "did they bump up the music one?" nombra a
+       * Música por su nombre inglés: citizenByName la resuelve
+       * (otherNamer), pero su plegado («musica») no vive en la
+       * frase y el barrido la dejaba fuera; el intercambio se
+       * leía como añadido y la pregunta reescrita servía al
+       * ciudadano viejo, la misma lección de la Ola 795 una
+       * lengua más allá. El tramo es la palabra como se dijo. */
+      if (hit && cand.length >= 3 && wholeWordIn(s, cand)) return { ...hit, span: cand };
+    }
+  }
+  /* OLA 819 (clase 5): EL COGNADO CORTADO — «music» nombra al
+   * concepto «Música» sin ser su nombre en ninguna lengua del
+   * libro (los conceptos no se traducen; la estructura sí):
+   * citizenByName exige el nombre entero y el ciudadano viejo
+   * de la pregunta guardada quedaba invisible, así que el
+   * intercambio se leía como añadido. Una palabra de cuatro
+   * letras o más que es prefijo estricto de UN solo concepto
+   * vivo (o lo lleva de prefijo) lo nombra; con dos candidatos
+   * no se adivina. */
+  const conceptos819 = new Map<string, string>();
+  for (const m of Object.values(state.months)) for (const l of m.lines) {
+    if (l.concept) conceptos819.set(foldQ(l.concept), l.concept);
+  }
+  for (const w of words) {
+    if (w.length < 4) continue;
+    const hits819 = [...conceptos819.keys()].filter((f) => f !== w && (f.startsWith(w) || (f.length >= 4 && w.startsWith(f))));
+    if (hits819.length === 1) {
+      const display819 = conceptos819.get(hits819[0])!;
+      return { folded: hits819[0], display: display819, span: w, fn: (l: Line) => l.concept === display819 };
+    }
+  }
   return null;
 }
 
@@ -23520,7 +23679,7 @@ function followUpRewrite(state: LedgerState, key: string, names: Namer, frame: C
    * corrección se retiran y el eje manda; el eco de la sustitución
    * declara el período nuevo, como en todo seguimiento. */
   const f = foldQ(raw).replace(/[¿?¡!.,;]+/g, " ").replace(/\s+/g, " ").trim()
-    .replace(/\b(en realidad|quise decir|mejor dicho|perdon|actually|i meant|meant)\b/g, " ").replace(/\s+/g, " ").trim();
+    .replace(/\b(en realidad|quise decir|mejor dicho|perdon|actually|i meant|meant|sorry)\b/g, " ").replace(/\s+/g, " ").trim();
   if (f.split(/\s+/).length > 8 && !/^no\b/.test(f)) return null;
   const p2 = periodPhraseIn(f);
   const exclM = /\b(?:sin|without|excepto|except|excluding|minus) (?:(?:contar|contando|counting) )?(?:for )?(?:el |la |los |las |the )?([a-z0-9][a-z0-9 ]{2,})/.exec(f);
@@ -23551,6 +23710,38 @@ function followUpRewrite(state: LedgerState, key: string, names: Namer, frame: C
     personHit = null;
   }
   if (person2 && frame.personName && frame.accountName && personInsideAccountOnly(frame.question, frame.personName, frame.accountName)) return null;
+  /* OLA 803 (clase 5): LA PERSONA QUE ENTRA AL REPARTO —
+   * «reparte 120 entre mi mamá y Carlos» + «¿y si entra
+   * Alvin también?» no CAMBIA la persona: SUMA una. El eje de
+   * persona de siempre la habría cambiado (fuera Mamá,
+   * dentro Alvin) y el reparto salía con la gente
+   * equivocada. La entrada trae su verbo (entra, se suma,
+   * gets in, joins) o su «también/too», nombra a alguien que
+   * la pregunta del marco no trae, y se cose al final de su
+   * lista: el reparto se rehace con la gente entera. */
+  const ADD_WORDS803 = ["si", "entra", "entrar", "tambien", "suma", "agrega", "incluye", "if", "gets", "get", "it", "too", "also", "joins", "join", "adds", "enters", "enter"];
+  const addAxis = person2 && personHit && !p2 && frame.family === "reparto"
+    && !wholeWordIn(frame.question, personHit.form)
+    && framePersonFull(state, frame.personName ?? "", today) !== personHit.full
+    && ADD_WORDS803.some((w) => wholeWordIn(f, w))
+    ? { name: personHit.form } : null;
+  /* OLA 804 (clase 5): EL OBJETO QUE CAMBIA A LA PERSONA EN
+   * EL YA-PAGUÉ — «¿ya pagué la renta?» + «¿y lo de mi
+   * mamá?» no cambia el período ni la persona del marco (el
+   * marco no trae persona): cambia el OBJETO por lo de la
+   * persona. El seguimiento trae solo el objeto nuevo
+   * («lo de mi mamá», "what about my mom?") y la pregunta se
+   * reconstruye sobre el esqueleto del propio marco: en
+   * español con su «lo de», en inglés con el posesivo, que
+   * es como la familia oye lo de alguien en esa lengua. */
+  const objM804es = /^(?:y )?(lo de|el de|la de) (.+)$/.exec(f);
+  const objM804en = /^(?:and )?what about (my |the )?(.+)$/.exec(f);
+  const objAxis804 = personHit && !p2 && frame.family === "ya-pague" && !frame.personName
+    && ((objM804es && wholeWordIn(objM804es[2], personHit.form)) || (objM804en && wholeWordIn(objM804en[2], personHit.form)))
+    ? objM804es
+      ? { span: objM804es[0], to: `ya pague ${objM804es[1]} ${objM804es[2]}`, label: `${objM804es[1]} ${objM804es[2]}` }
+      : { span: objM804en![0], to: `did i already pay ${objM804en![1] ?? ""}${objM804en![2]}'s`, label: `${objM804en![1] ?? ""}${objM804en![2]}` }
+    : null;
   /* OLA P3 · EL EJE DEL CIUDADANO: «¿y en gasolina?» tras una
    * pregunta de historia cambia el CONCEPTO y la reescritura no
    * tenía ese eje: el turno caía en la reparación, que respondía
@@ -23562,7 +23753,28 @@ function followUpRewrite(state: LedgerState, key: string, names: Namer, frame: C
    * natural de la pregunta, declarado en el eco — la horquilla
    * era un desvío sobre el asunto viejo, no sobre el nuevo. Con
    * período nombrado en el mismo turno, ese manda. */
-  const cit2 = frame.family === "historia" ? frameCitizenIn(state, names, f, lang) : null;
+  /* OLA 795 (clase 5): el eje del ciudadano también vive en
+   * la recencia — «¿y súper?» tras «¿cuándo fue la última vez
+   * que eché gasolina?» cambia el ciudadano de la misma
+   * pregunta, como en historia. */
+  /* OLA 819 (clase 5): la serie también cambia de ciudadano
+   * («¿La música me la subieron?» + «¿Y el video?»): el eje
+   * nació en historia, la Ola 795 lo abrió a la recencia, y la
+   * serie es la tercera familia cuya pregunta lleva un
+   * ciudadano intercambiable sin tocar nada más.
+   * OLA 821 (clase 5): la cuarta es la comparación filtrada
+   * («¿gasté más en comida este mes o el pasado?» + «¿y en
+   * transporte?»): el mismo comparativo con otro ciudadano;
+   * el período del marco es «este mes», así que la regla del
+   * rebote no toca la comparación. */
+  /* OLA 826 (la corrida lo cazó): EL CIUDADANO EXCLUIDO NO ES
+   * EL CIUDADANO DEL EJE — el barrido palabra a palabra de la
+   * Ola 795 encuentra a «zapatos» dentro de «¿y sin los
+   * zapatos?», y el turno cambiaba el asunto A los zapatos y
+   * los excluía a la vez: el total salía en cero. La exclusión
+   * nombra primero; el eje del ciudadano solo reclama a otro. */
+  const cit2raw826 = frame.family === "historia" || frame.family === "recencia" || frame.family === "series" || frame.family === "comparar" ? frameCitizenIn(state, names, f, lang) : null;
+  const cit2 = cit2raw826 && excl && cit2raw826.folded === excl.folded ? null : cit2raw826;
   const oldCit = cit2 ? frameCitizenIn(state, names, frame.question, lang) : null;
   const swap = cit2 && oldCit && cit2.folded !== oldCit.folded ? { cit2, oldCit } : null;
   // SEGUIMIENTO (Regla de 50, 2026-12-02): EL CIUDADANO QUE SE
@@ -23592,22 +23804,111 @@ function followUpRewrite(state: LedgerState, key: string, names: Namer, frame: C
   const amtInQ = [...frame.question.matchAll(/\$\s*(\d+(?:[.,]\d+)?)/g)];
   const amtInF = /\$\s*(\d+(?:[.,]\d+)?)/.exec(f);
   const amtAxis = !pctAxis && amtInQ.length === 1 && amtInF && amtInQ[0][1] !== amtInF[1] ? { from: amtInQ[0][0], to: amtInF[0], label: amtInF[0] } : null;
+  /* OLA 793 (clase 5 del examen sellado): EL EJE DEL NÚMERO
+   * DESNUDO — «¿y 40?» tras «¿cuánto es 100 dólares en
+   * córdobas?», «y al 30?» tras «¿llego al 25?», «¿y si son
+   * 1000?» tras «¿puedo gastar 300…?»: el turno trae SOLO un
+   * número y ese número es el parámetro de la pregunta
+   * guardada. Si la guardada trae un porcentaje, el número
+   * desnudo lo nombra a él primero («¿y el 8?» tras «¿cuánto
+   * es el 12% de 250?» pide el 8%: la base se nombra con su
+   * «de»); si no, nombra al único número desnudo de la
+   * guardada. La pregunta con varios números desnudos (la
+   * regla 50-30-20) no tiene un parámetro único y no entra;
+   * las fechas ISO se retiran antes de contar. */
+  const bareInF = /^(?:y |and )?(?:si son |si fueran |si fuera |if it were |what if it were |what if it was |what if it is |if it is |el |la |al |the |to )?(\d+(?:[.,]\d+)?)(?:th|st|nd|rd)?$/.exec(f);
+  const qSinFechas = frame.question.replace(/\d{4}-\d{2}-\d{2}/g, " ");
+  const numsInQ = [...qSinFechas.matchAll(/(?<![\d$%.,])(\d+(?:[.,]\d+)?)(?![\d%])/g)].filter((m) => !/^\d{4}$/.test(m[1]));
+  const bareAxis = !pctAxis && !amtAxis && bareInF
+    ? pctInQ && pctInQ[1] !== bareInF[1]
+      ? { from: pctInQ[0], to: bareInF[1] + pctInQ[0].slice(pctInQ[1].length), label: bareInF[1] }
+      : !pctInQ && numsInQ.length === 1 && numsInQ[0][1] !== bareInF[1]
+        ? { from: numsInQ[0][0], to: bareInF[1], label: bareInF[1] }
+        : null
+    : null;
+  /* OLA 794 (clase 5 del examen sellado): EL EJE DEL
+   * HORIZONTE — «¿y en seis meses?» tras «…¿cuánto junto en
+   * un año?», «¿y en dos?» tras «…¿cuánto tengo en un año?»:
+   * el horizonte de la guardada es un tramo «en <número>
+   * <unidad>» y el turno lo trae entero o trae solo su
+   * número, heredando la unidad. Los números van en cifra o
+   * en palabra (la lista cerrada de los doce primeros, en
+   * los dos idiomas); el turno debe ser SOLO el tramo, que
+   * es la cerca que separa el horizonte de una frase nueva. */
+  const NUMWORD794: Record<string, number> = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
+  const numVal794 = (w: string) => w === "a" || w === "an" ? 1 : NUMWORD794[w] ?? (/^\d+$/.test(w) ? Number(w) : NaN);
+  const durSpanQ = /\b(en|in) (un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+) (ano|anos|mes|meses|semana|semanas|years?|months?|weeks?)\b/.exec(frame.question);
+  const durFullF = /^(?:y |and )?(en|in) (un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+) (ano|anos|mes|meses|semana|semanas|years?|months?|weeks?)$/.exec(f);
+  const durBareF = /^(?:y |and )?(?:en|in) (un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+)$/.exec(f);
+  const SING794: Record<string, string> = { anos: "ano", meses: "mes", semanas: "semana", years: "year", months: "month", weeks: "week" };
+  const horAxis = !p2 && !pctAxis && !amtAxis && !bareAxis && durSpanQ && numVal794(durSpanQ[2]) !== (durFullF ? numVal794(durFullF[2]) : durBareF ? numVal794(durBareF[1]) : NaN)
+    ? durFullF
+      ? { from: durSpanQ[0], to: `${durFullF[1]} ${durFullF[2]} ${durFullF[3]}`, label: `${durFullF[1]} ${durFullF[2]} ${durFullF[3]}` }
+      : durBareF
+        ? { from: durSpanQ[0], to: `${durSpanQ[1]} ${durBareF[1]} ${numVal794(durBareF[1]) === 1 ? (SING794[durSpanQ[3]] ?? durSpanQ[3]) : (SING794[durSpanQ[3]] ? durSpanQ[3] : durSpanQ[3].endsWith("s") ? durSpanQ[3] : durSpanQ[3] + "s")}`, label: `${durSpanQ[1]} ${durBareF[1]}` }
+        : null
+    : null;
+  /* OLA 801 (clase 5): EL EJE DE LA UNIDAD DEL PRECIO DEL
+   * TIEMPO — «¿cuánto gano por hora?» + «y diario?» y "how
+   * many days do I have to work?" + "and in hours?" cambian
+   * solo la unidad (hora ↔ día) de la misma medida: el
+   * seguimiento trae SOLO la unidad nueva y la pregunta del
+   * marco trae la otra en un tramo cosible. Los tramos con
+   * género («cuantos días» ↔ «cuantas horas») se cosen como
+   * pares enteros; la unidad repetida no es cambio. */
+  const UNIT_SPANS801: { span: string; fam: "h" | "d"; to: (t: "h" | "d") => string }[] = [
+    { span: "cuantos dias", fam: "d", to: (t) => t === "h" ? "cuantas horas" : "cuantos dias" },
+    { span: "cuantas horas", fam: "h", to: (t) => t === "d" ? "cuantos dias" : "cuantas horas" },
+    { span: "how many days", fam: "d", to: (t) => t === "h" ? "how many hours" : "how many days" },
+    { span: "how many hours", fam: "h", to: (t) => t === "d" ? "how many days" : "how many hours" },
+    { span: "por hora", fam: "h", to: (t) => t === "d" ? "por dia" : "por hora" },
+    { span: "por dia", fam: "d", to: (t) => t === "h" ? "por hora" : "por dia" },
+    { span: "per hour", fam: "h", to: (t) => t === "d" ? "per day" : "per hour" },
+    { span: "per day", fam: "d", to: (t) => t === "h" ? "per hour" : "per day" },
+    { span: "an hour", fam: "h", to: (t) => t === "d" ? "a day" : "an hour" },
+    { span: "a day", fam: "d", to: (t) => t === "h" ? "an hour" : "a day" },
+    { span: "al dia", fam: "d", to: (t) => t === "h" ? "por hora" : "al dia" },
+    { span: "diario", fam: "d", to: (t) => t === "h" ? "por hora" : "diario" },
+    { span: "daily", fam: "d", to: (t) => t === "h" ? "hourly" : "daily" },
+    { span: "horas", fam: "h", to: (t) => t === "d" ? "dias" : "horas" },
+    { span: "hora", fam: "h", to: (t) => t === "d" ? "dia" : "hora" },
+    { span: "dias", fam: "d", to: (t) => t === "h" ? "horas" : "dias" },
+    { span: "dia", fam: "d", to: (t) => t === "h" ? "hora" : "dia" },
+    { span: "hours", fam: "h", to: (t) => t === "d" ? "days" : "hours" },
+    { span: "hour", fam: "h", to: (t) => t === "d" ? "day" : "hour" },
+    { span: "days", fam: "d", to: (t) => t === "h" ? "hours" : "days" },
+    { span: "day", fam: "d", to: (t) => t === "h" ? "hour" : "day" },
+  ];
+  const unitInF = /^(?:y |and )?(?:en |in |por |per |al |a )?(hora|horas|hour|hours|dia|dias|day|days|diario|daily)$/.exec(f);
+  const unitFamF: "h" | "d" | null = unitInF ? (/^(hora|horas|hour|hours)$/.test(unitInF[1]) ? "h" : "d") : null;
+  const unitInQ = unitFamF ? UNIT_SPANS801.find((u) => u.fam !== unitFamF && wholeWordIn(frame.question, u.span)) : undefined;
+  const unitAxis = !p2 && !pctAxis && !amtAxis && !bareAxis && !horAxis && unitInF && unitInQ && unitFamF
+    ? { from: unitInQ.span, to: unitInQ.to(unitFamF), label: unitInF[0].replace(/^(y |and )/, "") }
+    : null;
   const EXTREMES: { span: string; side: "max" | "min" }[] = [
     { span: "most expensive", side: "max" }, { span: "mas fuerte", side: "max" }, { span: "mas grande", side: "max" },
     { span: "mas caro", side: "max" }, { span: "mas alto", side: "max" }, { span: "el mayor", side: "max" },
     { span: "la mayor", side: "max" }, { span: "biggest", side: "max" }, { span: "largest", side: "max" },
     { span: "highest", side: "max" }, { span: "mayor", side: "max" },
+    /* OLA 796 (clase 5): el superlativo del préstamo dado —
+     * «¿a quién le tengo más prestado?» guarda su extremo
+     * como «mas prestado» y su gemela inglesa como «the
+     * most»; el turno contrario («¿y quién menos?», "and who
+     * the least?") trae «menos», que entra como tramo mínimo
+     * con la cerca de siempre: los dos extremos, de lados
+     * contrarios, y el resto pura envoltura. */
+    { span: "mas prestado", side: "max" }, { span: "the most", side: "max" },
     { span: "mas chico", side: "min" }, { span: "mas chica", side: "min" }, { span: "mas pequeno", side: "min" },
     { span: "mas pequena", side: "min" }, { span: "el menor", side: "min" }, { span: "la menor", side: "min" },
     { span: "smallest", side: "min" }, { span: "lowest", side: "min" }, { span: "cheapest", side: "min" },
-    { span: "least", side: "min" }, { span: "menor", side: "min" },
+    { span: "least", side: "min" }, { span: "menor", side: "min" }, { span: "menos", side: "min" },
   ];
   const extremeInQ = EXTREMES.find((e) => wholeWordIn(frame.question, e.span));
   const extremeInF = EXTREMES.find((e) => wholeWordIn(f, e.span));
   const selAxis = extremeInQ && extremeInF && extremeInQ.side !== extremeInF.side
     ? { from: extremeInQ.span, to: extremeInF.span, askSpan: extremeInF.span }
     : null;
-  if (!p2 && !excl && !person2 && !acct2 && !swap && !insert && !pctAxis && !amtAxis && !selAxis) return null;
+  if (!p2 && !excl && !person2 && !acct2 && !swap && !insert && !pctAxis && !amtAxis && !bareAxis && !horAxis && !unitAxis && !objAxis804 && !selAxis) return null;
   // OLA 35 (Q35-9): EL TOTAL ES STOCK DE HOY Y NO TIENE EJE DE
   // PERÍODO — la rama de período AÑADÍA la frase a su pregunta
   // («¿cuánto dinero tengo en total? el mes pasado») y la familia
@@ -23617,20 +23918,28 @@ function followUpRewrite(state: LedgerState, key: string, names: Namer, frame: C
   // muere en la reparación honesta, que nombra los ejes que sí
   // puede cambiar — jamás un eco falso sobre la cifra de hoy.
   if (p2 && !excl && !person2 && !acct2 && frame.family === "total") return null;
-  if (person2 && !frame.personName) return null;
+  if (person2 && !frame.personName && !objAxis804) return null;
   if (acct2 && !frame.accountName) return null;
   // La forma debe ser SOLO ejes: quitados los ejes y las muletillas,
   // no puede quedar una pregunta nueva escondida en el seguimiento.
   // OLA 32 (Familia 2): el eje se quita por palabra entera, como se cose.
   let rest = f;
+  /* OLA 804: el tramo del objeto se quita ANTES que la
+   * persona — el tramo la contiene («lo de mi mamá»), y si la
+   * persona se quita primero el tramo ya no casa entero. */
+  if (objAxis804) rest = rest.replace(objAxis804.span, " ");
   if (p2) rest = replaceWholeWord(rest, p2, " ");
   if (exclM) rest = rest.replace(exclM[0], " ");
   if (person2) rest = replaceWholeWord(rest, person2, " ");
+  if (addAxis) for (const w of ADD_WORDS803) rest = replaceWholeWord(rest, w, " ");
   if (acct2) rest = replaceWholeWord(rest, acct2, " ");
   if (swap) rest = replaceWholeWord(rest, swap.cit2.span, " ");
   if (insert) rest = replaceWholeWord(rest, insert.span, " ");
   if (pctAxis && pctInF) rest = rest.replace(pctInF[0], " ");
   if (amtAxis && amtInF) rest = rest.replace(amtInF[0], " ");
+  if (bareAxis && bareInF) rest = rest.replace(bareInF[0], " ");
+  if (horAxis) rest = rest.replace((durFullF ?? durBareF)![0], " ");
+  if (unitAxis && unitInF) rest = rest.replace(unitInF[0], " ");
   if (selAxis) rest = replaceWholeWord(rest, selAxis.askSpan, " ");
   if (reroutedWord) rest = replaceWholeWord(rest, reroutedWord, " ");
   /* GUARDA DE PERSONA (examen de conversaciones, 2026-11-28):
@@ -23739,12 +24048,26 @@ function followUpRewrite(state: LedgerState, key: string, names: Namer, frame: C
   // también.
   const frameFull34 = person2 && frame.personName ? framePersonFull(state, frame.personName, today) : null;
   const hitIsFramePerson = !!(personHit && frameFull34 && personHit.form === frameFull34.split(/\s+/)[0] && personHit.full !== personHit.form);
-  if (person2 && frame.personName !== person2 && !hitIsFramePerson && !(personHit && framePersonFull(state, frame.personName as string, today) === personHit.full)) {
+  if (!addAxis && !objAxis804 && person2 && frame.personName !== person2 && !hitIsFramePerson && !(personHit && framePersonFull(state, frame.personName as string, today) === personHit.full)) {
     const q2 = replaceOutsideAccount(q, frame.personName as string, person2, frame.accountName);
     if (q2 === q) return null;
     q = q2;
     parts.push({ solo: L(lang, `cambié solo la persona, a «${person2}»`, `I changed only the person, to "${person2}"`), plain: L(lang, `la persona a «${person2}»`, `the person to "${person2}"`) });
     forkParts.push(person2);
+  }
+  if (addAxis) {
+    /* OLA 803: la entrada se cose al final de la lista de la
+     * pregunta del marco, sin tocar a la gente que ya está. */
+    q = q.replace(/[?]+$/, "") + ` y ${addAxis.name}`;
+    parts.push({ solo: L(lang, `sumé a «${addAxis.name}» al reparto`, `I added "${addAxis.name}" to the split`), plain: L(lang, `«${addAxis.name}» entra al reparto`, `"${addAxis.name}" joins the split`) });
+    forkParts.push(addAxis.name);
+  }
+  if (objAxis804) {
+    /* OLA 804: la pregunta se reconstruye entera sobre el
+     * esqueleto de la familia con el objeto nuevo. */
+    q = objAxis804.to;
+    parts.push({ solo: L(lang, `cambié solo el objeto, a «${objAxis804.label}»`, `I changed only the object, to "${objAxis804.label}"`), plain: L(lang, `el objeto a «${objAxis804.label}»`, `the object to "${objAxis804.label}"`) });
+    forkParts.push(objAxis804.label);
   }
   if (acct2 && frame.accountName !== acct2) {
     const q2 = replaceWholeWord(q, frame.accountName as string, acct2);
@@ -23798,8 +24121,36 @@ function followUpRewrite(state: LedgerState, key: string, names: Namer, frame: C
     parts.push({ solo: L(lang, `cambié solo el monto, a «${amtAxis.label}»`, `I changed only the amount, to "${amtAxis.label}"`), plain: L(lang, `el monto a «${amtAxis.label}»`, `the amount to "${amtAxis.label}"`) });
     forkParts.push(amtAxis.label);
   }
+  if (bareAxis) {
+    q = q.replace(bareAxis.from, bareAxis.to);
+    parts.push({ solo: L(lang, `cambié solo el número, a «${bareAxis.label}»`, `I changed only the number, to "${bareAxis.label}"`), plain: L(lang, `el número a «${bareAxis.label}»`, `the number to "${bareAxis.label}"`) });
+    forkParts.push(bareAxis.label);
+  }
+  if (horAxis) {
+    q = q.replace(horAxis.from, horAxis.to);
+    parts.push({ solo: L(lang, `cambié solo el horizonte, a «${horAxis.label}»`, `I changed only the horizon, to "${horAxis.label}"`), plain: L(lang, `el horizonte a «${horAxis.label}»`, `the horizon to "${horAxis.label}"`) });
+    forkParts.push(horAxis.label);
+  }
+  if (unitAxis) {
+    q = replaceWholeWord(q, unitAxis.from, unitAxis.to);
+    parts.push({ solo: L(lang, `cambié solo la unidad, a «${unitAxis.label}»`, `I changed only the unit, to "${unitAxis.label}"`), plain: L(lang, `la unidad a «${unitAxis.label}»`, `the unit to "${unitAxis.label}"`) });
+    forkParts.push(unitAxis.label);
+  }
   if (selAxis) {
-    q = replaceWholeWord(q, selAxis.from, selAxis.to);
+    /* OLA 796 (clase 5): LA COLA QUE SOBREVIVE AL CAMBIO DE
+     * DIRECCIÓN — «mas prestado» nombra la cosa medida
+     * (prestado) tras la dirección (mas): al pasar a «menos»
+     * la cosa no se cae, porque la pregunta reescrita sin
+     * ella («le tengo menos») ya no nombra el préstamo y su
+     * familia no la oye. La cola se arrastra solo cuando el
+     * tramo viejo la trae y el nuevo no: los adjetivos de
+     * dirección (fuerte, caro) son la dirección misma y se
+     * sustituyen enteros, como siempre. */
+    const TAIL796 = new Set(["prestado", "prestada", "prestados", "prestadas"]);
+    const fromTail796 = selAxis.from.split(/\s+/).slice(1).filter((w) => TAIL796.has(w));
+    const toFull796 = fromTail796.length && !fromTail796.some((w) => selAxis.to.split(/\s+/).includes(w))
+      ? `${selAxis.to} ${fromTail796.join(" ")}` : selAxis.to;
+    q = replaceWholeWord(q, selAxis.from, toFull796);
     parts.push({ solo: L(lang, `cambié solo la selección, a «${selAxis.to}»`, `I changed only the selection, to "${selAxis.to}"`), plain: L(lang, `la selección a «${selAxis.to}»`, `the selection to "${selAxis.to}"`) });
     forkParts.push(selAxis.to);
   }
@@ -23816,7 +24167,7 @@ function followUpRewrite(state: LedgerState, key: string, names: Namer, frame: C
      * re-sirve, como siempre. La señal de la pregunta entera
      * es el resto: palabras fuera de las muletillas. */
     const fullReask = rest.split(/\s+/).filter((w) => w && !FOLLOWUP_STOP.has(w)).length > 0;
-    const oldCitAny = frame.family === "historia" ? frameCitizenIn(state, names, frame.question, lang) : null;
+    const oldCitAny = frame.family === "historia" || frame.family === "recencia" || frame.family === "series" || frame.family === "comparar" ? frameCitizenIn(state, names, frame.question, lang) : null;
     if (fullReask && oldCitAny && !cit2) return null;
     if (fullReask && frame.personName && !person2) return null;
     if (fullReask && frame.accountName && !acct2) return null;
@@ -26045,9 +26396,14 @@ function answerBankQuestionInner(
      * that from?» tampoco: en español el turno moría en silencio
      * y en inglés lo robaba un texto de cambio. La puerta gana
      * «sacas» y «where (are|were) you getting (that|this|it)»,
-     * con los mismos tres vetos de siempre. */
+     * con los mismos tres vetos de siempre.
+     * OLA 823 (clase 5): el pronombre de la procedencia inglesa
+     * también es «it» — la puerta oía "where did THAT come
+     * from" y "and where did IT come from?" tras el cargo
+     * identificado caía a la reparación, donde su gemela
+     * «¿y de dónde salió?» desplegaba. */
     if (!chargeShape68 && !capProbe && !moneySource && (/^(y )?(por que|porque|why|and why)$/.test(bare)
-      || /(por que (dices|dijiste|dice|sale|es|seria)\b|por que (te da|te sale|da|sale|queda) asi\b|de donde (sale|salio|viene|sacaste|sacas|salen|lo sacas|la sacas)\b|como (calculaste|lo calculaste|hiciste esa cuenta|se calcula|lo sabes|sabes eso)|why (do you say|did you say|is (it|that))|why does (it|that) come out|where does (that|the|this) (number|figure|total|amount|\d[\d.,]*)[^?]{0,30}come from|where does that come from|where did that come from|where'?d (that|the|this) (number|figure|total|amount|\d[\d.,]*)[^?]{0,30}come from|where'?s (that|it|this) from|where did you get (that|it)|where (are|were) you getting (that|this|it)|how do you know( that| it)?|how'?d you (figure|get|calculate|work out)|how did you (get|calculate|calculaste|figure|work out))/.test(rawGate)
+      || /(por que (dices|dijiste|dice|sale|es|seria)\b|por que (te da|te sale|da|sale|queda) asi\b|de donde (sale|salio|viene|sacaste|sacas|salen|lo sacas|la sacas)\b|como (calculaste|lo calculaste|hiciste esa cuenta|se calcula|lo sabes|sabes eso)|why (do you say|did you say|is (it|that))|why does (it|that) come out|where does (that|the|this) (number|figure|total|amount|\d[\d.,]*)[^?]{0,30}come from|where does (that|it) come from|where did (that|it) come from|where'?d (that|the|this) (number|figure|total|amount|\d[\d.,]*)[^?]{0,30}come from|where'?s (that|it|this) from|where did you get (that|it)|where (are|were) you getting (that|this|it)|how do you know( that| it)?|how'?d you (figure|get|calculate|work out)|how did you (get|calculate|calculaste|figure|work out))/.test(rawGate)
       /* OLA 686 (examen sellado, cifras de porque): la afirmación
        * citada con su «¿por qué?» al final («me pusiste que me
        * quedan 290.01, ¿por qué?», «you said I have 290.01 left,
@@ -26102,6 +26458,494 @@ function answerBankQuestionInner(
      * reparación, para que ningún vecino de fecha herede un fallo. */
     const fup = fechaFollowUpAnswer(convo, raw, lang, today);
     if (fup) return fup;
+    /* OLA 797 (clase 5 del examen sellado): «¿Y AL CIERRE?»
+     * SOBRE EL MARCO DEL RITMO — tras la comparación de tramo
+     * («a estas alturas vas por debajo de septiembre»), el
+     * turno desnudo del cierre pide la segunda pieza: el
+     * ritmo de hoy estirado al mes entero contra el cierre
+     * real del mes de la vara (el nombrado en la pregunta
+     * guardada o el mes pasado). El turno debe ser solo la
+     * forma del cierre y el marco, de síntesis, con sus dos
+     * piezas de tramo vivas: la primera es el gasto de este
+     * mes al día de hoy. */
+    if (convo.family === "sintesis" && /^(y |and )?(al cierre|at the close|by the close|a fin de mes|by month'?s end|by month-end|at month-end)\??$/.test(foldQ(raw).replace(/[¿¡]+/g, "").trim()) && (convo.pieces?.length ?? 0) >= 2) {
+      const reading797 = readAdvisor(state, key, lang, names, { today: new Date(`${today}T12:00:00`) });
+      const c797: Ctx = {
+        state, key, lang, names, today, display: state.settings.display, rateE4: state.settings.rateE4,
+        money: (n: number) => formatMoney(n, reading797.currency, lang),
+        mode: mode ?? bookMode(state), learned: learned ?? [], advisorName: null, greetPending: false, callIndex: 0,
+      };
+      const day797 = Number(today.slice(8, 10));
+      const now797 = convo.pieces[0].minor;
+      const namedQ797 = (() => { for (let i = 1; i <= 12; i++) { const [esM, enM] = MONTH_LABELS[String(i)]; if (new RegExp(`(^|[^a-z])${esM}([^a-z]|$)`).test(convo.question) || new RegExp(`(^|[^a-z])${enM.toLowerCase()}([^a-z]|$)`).test(convo.question)) return i; } return 0; })();
+      const cmpKey797 = namedQ797 ? (Object.keys(state.months).filter((mk) => Number(mk.slice(5, 7)) === namedQ797 && mk < key).sort().pop() ?? prevKey(key)) : prevKey(key);
+      const cmpFull797 = allLines(c797).filter((l) => l.monthKey === cmpKey797 && isOut(l) && roleOf(state, l.categoryId) !== "savings").reduce((a, l) => a + view(c797, l), 0);
+      const daysIn797 = new Date(Number(key.slice(0, 4)), Number(key.slice(5, 7)), 0).getDate();
+      const proj797 = day797 > 0 ? Math.round((now797 / day797) * daysIn797) : now797;
+      const cmpLbl797 = namedQ797 ? L(lang, MONTH_WORDS_ES[namedQ797 - 1], MONTH_WORDS_EN[namedQ797 - 1]) : L(lang, "el mes pasado", "last month");
+      const r797: Extract<BankResult, { kind: "answer" }> = {
+        kind: "answer", family: "sintesis",
+        verdict: L(lang, `Al cierre, a este ritmo, este mes cierra en unos ${c797.money(proj797)}: ${proj797 > cmpFull797 ? "por encima" : "por debajo"} del cierre de ${cmpLbl797} (${c797.money(cmpFull797)}). El tramo y el cierre son dos piezas: el tramo te compara al día ${day797} y el cierre estira ese ritmo al mes entero.`, `At the close, at this pace, this month closes at about ${c797.money(proj797)}: ${proj797 > cmpFull797 ? "above" : "below"} ${cmpLbl797}'s close (${c797.money(cmpFull797)}). The stretch and the close are two pieces: the stretch compares you by day ${day797} and the close stretches that pace to the full month.`),
+        pieces: [
+          { label: L(lang, "El cierre proyectado", "The projected close"), minor: proj797 },
+          { label: L(lang, `El cierre de ${cmpLbl797}`, `${cmpLbl797}'s close`), minor: cmpFull797 },
+        ],
+        note: L(lang, "El supuesto, dicho: la proyección estira tu ritmo medido de estos días hasta fin de mes — si el ritmo cambia, el cierre cambia.", "The assumption, stated: the projection stretches your measured pace of these days to month's end — if the pace changes, the close changes."),
+        source: ["historial.stream", "estudio.flujo"], lines: 0,
+      };
+      return { ...r797, convo: buildConvoFrame(state, key, names, raw, today, r797) };
+    }
+    /* OLA 805 (clase 5 del examen sellado): «¿Y ESO CUÁNTO
+     * FUE?» SOBRE EL MARCO DE LA ESTACIONALIDAD — tras «¿cuál
+     * es mi mes más pesado?», el turno desnudo pide la cifra
+     * de «eso»: el mes que el veredicto ya nombró primero. La
+     * primera pieza del marco ES ese mes con su cifra (la
+     * familia ordena sus piezas del mes mayor al menor): el
+     * turno se sirve de la pieza, sin recontar el libro. */
+    if (convo.family === "estacionalidad" && /^(y |and )?(eso )?(cuanto fue|cuanto sumo|how much was (that|it)|how much did (that|it) come to)\??$/.test(foldQ(raw).replace(/[¿¡]+/g, "").trim()) && (convo.pieces?.length ?? 0) >= 1 && convo.pieces[0].minor > 0) {
+      const reading805 = readAdvisor(state, key, lang, names, { today: new Date(`${today}T12:00:00`) });
+      const c805: Ctx = {
+        state, key, lang, names, today, display: state.settings.display, rateE4: state.settings.rateE4,
+        money: (n: number) => formatMoney(n, reading805.currency, lang),
+        mode: mode ?? bookMode(state), learned: learned ?? [], advisorName: null, greetPending: false, callIndex: 0,
+      };
+      const p0 = convo.pieces[0];
+      const lbl805 = p0.label.charAt(0).toUpperCase() + p0.label.slice(1);
+      const r805: Extract<BankResult, { kind: "answer" }> = {
+        kind: "answer", family: "estacionalidad",
+        verdict: L(lang, `${lbl805} sumó ${c805.money(p0.minor)}.`, `${lbl805} added up to ${c805.money(p0.minor)}.`),
+        pieces: [p0],
+        note: null, source: ["historial.stream"], lines: 0,
+      };
+      return { ...r805, convo: buildConvoFrame(state, key, names, raw, today, r805) };
+    }
+    /* OLA 806 (clase 5 del examen sellado): «¿CUÁLES SON?»
+     * SOBRE EL MARCO DEL CONTEO — tras «¿cuántas
+     * suscripciones tengo?», el turno desnudo pide la lista
+     * de lo contado. La enumeración se sirve con la vara de
+     * la propia familia (la última línea viva de cada serie
+     * de suscripción, de mayor a menor, como su rama de la
+     * cuenta afirmada ya enumera) y con su voz. */
+    if (convo.family === "conteo" && /^(y |and )?(cuales son|cuales|que son|which ones are they|which ones|what are they)\??$/.test(foldQ(raw).replace(/[¿¡]+/g, "").trim())) {
+      const reading806 = readAdvisor(state, key, lang, names, { today: new Date(`${today}T12:00:00`) });
+      const c806: Ctx = {
+        state, key, lang, names, today, display: state.settings.display, rateE4: state.settings.rateE4,
+        money: (n: number) => formatMoney(n, reading806.currency, lang),
+        mode: mode ?? bookMode(state), learned: learned ?? [], advisorName: null, greetPending: false, callIndex: 0,
+      };
+      const latest806 = new Map<string, Line>();
+      for (const l of allLines(c806)) {
+        if (l.kind !== "subscription") continue;
+        const k = l.seriesId || l.id;
+        const prev = latest806.get(k);
+        if (!prev || lineDate(l) >= lineDate(prev)) latest806.set(k, l);
+      }
+      const series806 = [...latest806.values()].sort((a, b) => view(c806, b) - view(c806, a));
+      if (series806.length) {
+        const parts806 = series806.map((l) => `${l.concept} ${c806.money(view(c806, l))}`);
+        const joined806 = parts806.length > 1 ? `${parts806.slice(0, -1).join(", ")}${L(lang, " y ", " and ")}${parts806[parts806.length - 1]}` : (parts806[0] ?? "");
+        const r806: Extract<BankResult, { kind: "answer" }> = {
+          kind: "answer", family: "conteo",
+          verdict: L(lang, `Son ${series806.length} cuotas: ${joined806}.`, `${series806.length} dues: ${joined806}.`),
+          pieces: series806.slice(0, 5).map((l) => ({ label: l.concept, minor: view(c806, l) })),
+          note: series806.length > 5 ? L(lang, `Y ${series806.length - 5} más, en Cobros → Cuotas.`, `And ${series806.length - 5} more, in Collections → Dues.`) : null,
+          source: ["cobros.cuotas", "libros.lineas"], lines: series806.length,
+        };
+        return { ...r806, convo: buildConvoFrame(state, key, names, raw, today, r806) };
+      }
+    }
+    /* OLA 807 (clase 5 del examen sellado): «¿Y ESO QUÉ DÍA
+     * DE LA SEMANA ES?» SOBRE EL MARCO DEL CALENDARIO — tras
+     * «¿en cuántos días vence el internet?», el turno desnudo
+     * pide el día de semana de ESA fecha. La fecha no vive en
+     * las piezas del marco: se recompute del libro, del
+     * vencimiento anotado de lo que la pregunta guardada
+     * nombra, y el turno se re-pregunta en la forma canónica
+     * que la propia familia ya sirve («¿qué día de la semana
+     * es el 28 de octubre?»). */
+    if (convo.family === "calendario" && /^(y |and )?(eso )?(que dia de la semana( es)?|what day of the week( is (that|it))?)\??$/.test(foldQ(raw).replace(/[¿¡]+/g, "").trim())) {
+      const cit807 = frameCitizenIn(state, names, convo.question, lang);
+      const due807 = cit807
+        ? allLines({ state } as Ctx).filter((l) => cit807.fn(l) && l.nextDue).sort((a, b) => (a.nextDue < b.nextDue ? -1 : 1)).find((l) => (l.nextDue as string) >= today) ?? allLines({ state } as Ctx).filter((l) => cit807.fn(l) && l.nextDue).sort((a, b) => (a.nextDue < b.nextDue ? -1 : 1)).pop()
+        : undefined;
+      if (due807?.nextDue) {
+        const iso807 = due807.nextDue;
+        const q807 = lang === "es"
+          ? `qué día de la semana es el ${Number(iso807.slice(8, 10))} de ${MONTH_WORDS_ES[Number(iso807.slice(5, 7)) - 1]}`
+          : `what day of the week is ${MONTH_WORDS_EN[Number(iso807.slice(5, 7)) - 1]} ${Number(iso807.slice(8, 10))}`;
+        const r807 = answerSingle(state, key, lang, names, q807, parseCtx, today, undefined, mode, learned);
+        if (r807.kind === "answer") return { ...r807, convo: buildConvoFrame(state, key, names, q807, today, r807) };
+      }
+    }
+    /* OLA 808 (clase 5 del examen sellado): «¿Y DESDE
+     * CUÁNDO?» SOBRE EL MARCO DE LA AUSENCIA — tras «¿qué me
+     * falta este mes?», el turno desnudo pide desde cuándo
+     * falta lo primero que el veredicto nombró. La serie se
+     * relee del libro: su última aparición y su ritmo dan la
+     * fecha y el mes desde el que falta (la última aparición
+     * más su hueco cae en el mes que no llegó). */
+    if (convo.family === "ausencia" && /^(y |and )?(desde cuando|since when)\??$/.test(foldQ(raw).replace(/[¿¡]+/g, "").trim()) && (convo.pieces?.length ?? 0) >= 1) {
+      const reading808 = readAdvisor(state, key, lang, names, { today: new Date(`${today}T12:00:00`) });
+      const c808: Ctx = {
+        state, key, lang, names, today, display: state.settings.display, rateE4: state.settings.rateE4,
+        money: (n: number) => formatMoney(n, reading808.currency, lang),
+        mode: mode ?? bookMode(state), learned: learned ?? [], advisorName: null, greetPending: false, callIndex: 0,
+      };
+      const name808 = convo.pieces[0].label;
+      const dated808 = allLines(c808)
+        .filter((l) => isOut(l) && foldQ(l.concept) === foldQ(name808))
+        .map((l) => ({ l, on: lineDate(l) })).filter((x) => x.on).sort((a, b) => (a.on < b.on ? -1 : 1));
+      if (dated808.length) {
+        const last808 = dated808[dated808.length - 1];
+        const gap808 = dated808.length >= 2 ? daysBetweenIso(dated808[dated808.length - 2].on, last808.on) : 30;
+        const exp808 = new Date(new Date(`${last808.on}T12:00:00Z`).getTime() + (gap808 > 0 ? gap808 : 30) * 86400000).toISOString().slice(0, 10);
+        const missLbl808 = L(lang, `${MONTH_WORDS_ES[Number(exp808.slice(5, 7)) - 1]} de ${exp808.slice(0, 4)}`, `${MONTH_WORDS_EN[Number(exp808.slice(5, 7)) - 1]} ${exp808.slice(0, 4)}`);
+        const r808: Extract<BankResult, { kind: "answer" }> = {
+          kind: "answer", family: "ausencia",
+          verdict: L(lang, `«${name808}» se anotó por última vez el ${fmtFecha(c808, last808.on)} (${last808.on}): falta desde ${missLbl808}.`, `"${name808}" was last recorded on ${fmtFecha(c808, last808.on)} (${last808.on}): it's been missing since ${missLbl808}.`),
+          pieces: [convo.pieces[0]],
+          note: null, source: ["historial.stream"], lines: dated808.length,
+        };
+        return { ...r808, convo: buildConvoFrame(state, key, names, raw, today, r808) };
+      }
+    }
+    /* OLA 809 (clase 5 del examen sellado): «¿Y DESPUÉS DE
+     * ESO?» SOBRE EL MARCO DE LA AGENDA — tras «¿qué vence el
+     * sábado?», el turno desnudo pide el vencimiento que
+     * sigue al nombrado. La ventana de vencimientos de la
+     * casa (duesWindow, la única) se relee: el del marco se
+     * encuentra por su nombre en la primera pieza y se sirve
+     * el primero que cae después de su fecha, con su cifra
+     * dicha en su clase (el mínimo de la tarjeta se nombra
+     * mínimo solo cuando el libro lo conoce). */
+    if (convo.family === "agenda" && /^(y |and )?(despues de eso|despues|y luego|after that|and then what|what'?s next|what next)\??$/.test(foldQ(raw).replace(/[¿¡]+/g, "").trim()) && (convo.pieces?.length ?? 0) >= 1) {
+      const reading809 = readAdvisor(state, key, lang, names, { today: new Date(`${today}T12:00:00`) });
+      const c809: Ctx = {
+        state, key, lang, names, today, display: state.settings.display, rateE4: state.settings.rateE4,
+        money: (n: number) => formatMoney(n, reading809.currency, lang),
+        mode: mode ?? bookMode(state), learned: learned ?? [], advisorName: null, greetPending: false, callIndex: 0,
+      };
+      const name809 = (convo.pieces[0].label.split(" · ")[0] ?? "").trim();
+      const dues809 = duesWindow(state, 92, today);
+      const frameDue809 = dues809.find((d) => foldQ(d.name) === foldQ(name809));
+      if (frameDue809) {
+        const next809 = dues809.filter((d) => d.on > frameDue809.on).sort((a, b) => (a.on < b.on ? -1 : a.on > b.on ? 1 : a.name < b.name ? -1 : 1))[0];
+        let amtTxt809 = "";
+        if (next809 && next809.amt != null) {
+          let minKnown809 = false;
+          if (next809.kind === "card") {
+            const card809 = cardsOf(state).find((cd) => foldQ(cd.name) === foldQ(next809.name));
+            if (card809) minKnown809 = cardFigures(state, card809, today).min != null;
+          }
+          amtTxt809 = minKnown809 ? L(lang, `, con mínimo de ${c809.money(next809.amt)}`, `, with a minimum of ${c809.money(next809.amt)}`) : L(lang, `, por ${c809.money(next809.amt)}`, `, for ${c809.money(next809.amt)}`);
+        }
+        const r809: Extract<BankResult, { kind: "answer" }> = {
+          kind: "answer", family: "agenda",
+          verdict: next809
+            ? L(lang, `Después de «${frameDue809.name}» del ${fmtFecha(c809, frameDue809.on)} viene «${next809.name}» el ${fmtFecha(c809, next809.on)}${amtTxt809}.`, `After "${frameDue809.name}" on ${fmtFecha(c809, frameDue809.on)} comes "${next809.name}" on ${fmtFecha(c809, next809.on)}${amtTxt809}.`)
+            : L(lang, `Después de «${frameDue809.name}» del ${fmtFecha(c809, frameDue809.on)} no viene nada más en la ventana de tres meses.`, `After "${frameDue809.name}" on ${fmtFecha(c809, frameDue809.on)} nothing else comes in the three-month window.`),
+          pieces: next809 ? [{ label: next809.name, minor: next809.amt ?? 0 }] : [convo.pieces[0]],
+          note: null, source: ["cobros.cuotas", "central.gastare"], lines: 0,
+        };
+        return { ...r809, convo: buildConvoFrame(state, key, names, raw, today, r809) };
+      }
+    }
+    /* OLA 810 (clase 5 del examen sellado): «¿NADA DE NADA?»
+     * SOBRE EL MARCO DEL APRENDIZAJE — tras «¿qué has
+     * aprendido de mí?», el turno desnudo duda del vacío (o
+     * de la lista) y pide confirmación. La confirmación
+     * honesta es la misma lectura otra vez: si no hay patrón
+     * confirmado, el vacío se confirma sin lista inventada;
+     * si lo hay, la lista se repite tal cual. El turno se
+     * sirve re-preguntando la pregunta del marco. */
+    if (convo.family === "aprendizaje" && /^(y |and )?(nada de nada|nada|nothing at all|nothing|really nothing|de verdad nada)\??$/.test(foldQ(raw).replace(/[¿¡]+/g, "").trim())) {
+      const r810 = answerSingle(state, key, lang, names, convo.question, parseCtx, today, undefined, mode, learned);
+      if (r810.kind === "answer") return { ...r810, convo: buildConvoFrame(state, key, names, convo.question, today, r810) };
+    }
+    /* OLA 812 (clase 5 del examen sellado): «DALE, MÁNDALE
+     * LO MISMO» SOBRE EL MARCO DE LA REMESA — tras «¿cuánto
+     * le mandé a mamá este mes?», el turno es una ORDEN de
+     * repetir el envío: «lo mismo» se resuelve con la pieza
+     * del marco (la persona y su cifra de este mes) y la
+     * orden construida pasa por la puerta de las acciones,
+     * que propone el borrador — nada se envía solo. */
+    if (convo.family === "remesas" && (convo.pieces?.length ?? 0) >= 1 && convo.pieces[0].minor > 0
+      && /^((dale|va|ok|bueno|dale,)? ?(mandale|manda|mandaselo) lo mismo( otra vez| de nuevo)?|lo mismo otra vez|otra vez lo mismo|(ok,? )?send (her |him |them |it )?(the )?same( again)?|(ok,? )?the same again)\??$/.test(foldQ(raw).replace(/[¿¡]+/g, "").trim())) {
+      const p812 = convo.pieces[0];
+      const amt812 = Number.isInteger(p812.minor / 100) ? String(p812.minor / 100) : (p812.minor / 100).toFixed(2);
+      const q812 = lang === "es" ? `manda ${amt812} a ${p812.label}` : `send ${amt812} to ${p812.label}`;
+      const r812 = answerSingle(state, key, lang, names, q812, parseCtx, today, undefined, mode, learned);
+      if (r812.kind === "answer") return { ...r812, convo: buildConvoFrame(state, key, names, q812, today, r812) };
+    }
+    /* OLA 813 (clase 5 del examen sellado): «¿ESO YA CON LO
+     * QUE ME ABONÓ?» SOBRE EL MARCO DE LA DEUDA — tras
+     * «¿cuánto me debe Carlos?», el turno pregunta si la
+     * cifra ya trae el abono descontado. El estado del
+     * préstamo dado se relee (lentState, la vara de la casa):
+     * lo que queda ya es neto del abono, y el veredicto lo
+     * confirma nombrando el abono y su fecha; sin abonos, la
+     * confirmación honesta es que no ha abonado nada. */
+    if (convo.family === "deudas" && convo.personName
+      && /^((eso |y eso )?(ya )?(con|despues de|contando) lo que (me )?abono|(eso )?ya (con|descuenta) lo que me abono|(is that|that'?s) (already )?(with|after|including) what (he|she|they) paid( back)?|does that include what (he|she|they) paid( back)?)\??$/.test(foldQ(raw).replace(/[¿¡]+/g, "").trim())) {
+      const reading813 = readAdvisor(state, key, lang, names, { today: new Date(`${today}T12:00:00`) });
+      const c813: Ctx = {
+        state, key, lang, names, today, display: state.settings.display, rateE4: state.settings.rateE4,
+        money: (n: number) => formatMoney(n, reading813.currency, lang),
+        mode: mode ?? bookMode(state), learned: learned ?? [], advisorName: null, greetPending: false, callIndex: 0,
+      };
+      const lent813 = lentOf(state).find((x) => !x.archived && foldQ(x.person) === foldQ(convo.personName ?? ""));
+      if (lent813) {
+        const st813 = lentState(state, lent813, today);
+        const left813 = convertMinor(st813.left, lent813.currency, c813.display, c813.rateE4);
+        const paid813 = convertMinor(st813.paid, lent813.currency, c813.display, c813.rateE4);
+        const pays813 = allLines(c813).filter((l) => l.lentId === lent813.id && l.active && !l.rest && lineDate(l) <= today).sort((a, b) => (lineDate(a) < lineDate(b) ? -1 : 1));
+        const lastPay813 = pays813[pays813.length - 1];
+        const r813: Extract<BankResult, { kind: "answer" }> = {
+          kind: "answer", family: "deudas",
+          verdict: paid813 > 0 && lastPay813
+            ? L(lang, `Sí: los ${c813.money(left813)} que te debe ${lent813.person} ya descuentan el abono de ${c813.money(paid813)} del ${fmtFecha(c813, lineDate(lastPay813))}.`, `Yes: the ${c813.money(left813)} ${lent813.person} owes you already nets out the ${c813.money(paid813)} paid back on ${fmtFecha(c813, lineDate(lastPay813))}.`)
+            : L(lang, `Esa cifra es entera: ${lent813.person} no te ha abonado nada todavía, así que los ${c813.money(left813)} son todo lo que te debe.`, `That figure is whole: ${lent813.person} hasn't paid you back anything yet, so the ${c813.money(left813)} is all of it.`),
+          pieces: [{ label: lent813.person, minor: left813 }],
+          note: null, source: ["cobros.debo"], lines: pays813.length,
+        };
+        return { ...r813, convo: buildConvoFrame(state, key, names, raw, today, r813) };
+      }
+    }
+    /* OLA 814 (clase 5 del examen sellado): «¿Y ESO TODO ES
+     * MÍO O AHÍ VA LO QUE DEBO?» SOBRE EL MARCO DEL TOTAL —
+     * el turno pregunta si el total trae las deudas dentro.
+     * No las trae: el total suma lo que hay (queda, ahorros
+     * y lo que te deben) sin restar lo que debes, y el
+     * veredicto lo declara con su borde — lo neto de deudas
+     * es el patrimonio, otra lectura de otra familia, y no
+     * se sirve aquí disfrazada. La cifra sale de la pieza
+     * titular del marco, la última desde la Ola 797. */
+    if (convo.family === "total" && (convo.pieces?.length ?? 0) >= 1
+      && /^((y )?eso (todo )?es mio o (ahi|alli) va lo que debo|eso es todo mio o (ahi va|incluye) lo que debo|todo eso es mio o ahi va lo que debo|and is that all mine or does it include what i owe|is that all mine or does it include what i owe|is all that mine or is what i owe in there)\??$/.test(foldQ(raw).replace(/[¿¡]+/g, "").trim())) {
+      const reading814 = readAdvisor(state, key, lang, names, { today: new Date(`${today}T12:00:00`) });
+      const c814: Ctx = {
+        state, key, lang, names, today, display: state.settings.display, rateE4: state.settings.rateE4,
+        money: (n: number) => formatMoney(n, reading814.currency, lang),
+        mode: mode ?? bookMode(state), learned: learned ?? [], advisorName: null, greetPending: false, callIndex: 0,
+      };
+      const tot814 = convo.pieces[convo.pieces.length - 1].minor;
+      const r814: Extract<BankResult, { kind: "answer" }> = {
+        kind: "answer", family: "total",
+        verdict: L(lang, `Los ${c814.money(tot814)} son todo lo que tienes sumado — lo que queda del mes, tus ahorros y lo que te deben — sin restar lo que debes: el total no descuenta deudas. Lo tuyo ya neto de deudas es el patrimonio, que es otra lectura.`, `The ${c814.money(tot814)} is everything you have added up — what's left of the month, your savings and what's owed to you — without subtracting what you owe: the total doesn't discount debts. What's yours net of debts is your net worth, which is a different reading.`),
+        pieces: convo.pieces,
+        note: null, source: ["asesor.lectura"], lines: 0,
+      };
+      return { ...r814, convo: buildConvoFrame(state, key, names, raw, today, r814) };
+    }
+    /* OLA 815 (clase 5 del examen sellado): «¿Y CONTANDO
+     * SOLO EL FONDO DE EMERGENCIA?» SOBRE EL MARCO DEL
+     * RESPALDO — el turno restringe la bolsa: la misma
+     * medida de meses, pero solo con lo guardado en el fondo
+     * de emergencia. La bolsa restringida se relee del libro
+     * (las líneas de ahorro cuya sub es la de emergencia) y
+     * el denominador es el de la familia, el gasto mensual
+     * promedio medido (monthlyAvgSpend). */
+    if (convo.family === "respaldo"
+      && /^((y )?contando solo el fondo de emergencia|solo el fondo de emergencia|y solo el fondo de emergencia|and counting just the emergency fund|counting just the emergency fund|just the emergency fund|only the emergency fund)\??$/.test(foldQ(raw).replace(/[¿¡]+/g, "").trim())) {
+      const reading815 = readAdvisor(state, key, lang, names, { today: new Date(`${today}T12:00:00`) });
+      const c815: Ctx = {
+        state, key, lang, names, today, display: state.settings.display, rateE4: state.settings.rateE4,
+        money: (n: number) => formatMoney(n, reading815.currency, lang),
+        mode: mode ?? bookMode(state), learned: learned ?? [], advisorName: null, greetPending: false, callIndex: 0,
+      };
+      const ef815 = allLines(c815)
+        .filter((l) => roleOf(state, l.categoryId) === "savings" && /(emergencia|emergency)/.test(foldQ(`${l.subId} ${names.sub(l.subId)}`)))
+        .reduce((a, l) => a + view(c815, l), 0);
+      const m815 = monthlyAvgSpend(c815, null).avg;
+      if (ef815 > 0 && m815 > 0) {
+        const months815 = ef815 / m815;
+        const span815 = months815 < 1
+          ? L(lang, "menos de un mes", "less than a month")
+          : L(lang, `${Math.round(months815 * 10) / 10} meses`, `${Math.round(months815 * 10) / 10} months`);
+        const r815: Extract<BankResult, { kind: "answer" }> = {
+          kind: "answer", family: "respaldo",
+          verdict: L(lang, `Contando solo el fondo de emergencia: tienes ${c815.money(ef815)} ahí, contra ${c815.money(m815)} de gasto al mes — te alcanza para ${span815}.`, `Counting just the emergency fund: you have ${c815.money(ef815)} there, against ${c815.money(m815)} of spending a month — it stretches to ${span815}.`),
+          pieces: [{ label: L(lang, "Fondo de emergencia", "Emergency fund"), minor: ef815 }],
+          note: null, source: ["asesor.lectura"], lines: 0,
+        };
+        return { ...r815, convo: buildConvoFrame(state, key, names, raw, today, r815) };
+      }
+    }
+    /* OLA 816 (clase 5 del examen sellado): «¿Y LO DEL SÚPER
+     * ES GRAVE?» SOBRE EL MARCO DE LA DERIVA — tras «¿hay
+     * algo raro en mi libro?», el turno nombra una alerta del
+     * veredicto y pregunta su gravedad. La candidata de la
+     * vigilancia (driftCandidates, la vara de la casa) se
+     * busca por lo nombrado — por su concepto o por la
+     * categoría de sus líneas — y el veredicto la caracteriza
+     * por su clase: el salto de un solo mes no es la suma
+     * paciente de una deriva, y decirlo es la respuesta. */
+    if (convo.family === "deriva" && /(grave|serio|seria|preocupante|serious|worrying)/.test(foldQ(raw))) {
+      /* El puente de la calle inglesa (el de la Ola 795):
+       * "the grocery thing" nombra al Súper sin decir su
+       * nombre — si el ciudadano no resuelve y la frase trae
+       * la etiqueta de la calle, el ciudadano es el concepto
+       * que se pliega a «super». */
+      const cit816 = frameCitizenIn(state, names, foldQ(raw), lang)
+        ?? (/(grocer|supermarket)/.test(foldQ(raw)) && allLines({ state } as Ctx).some((l) => foldQ(l.concept) === "super")
+          ? { display: allLines({ state } as Ctx).find((l) => foldQ(l.concept) === "super")!.concept, folded: "super", fn: (l: Line) => foldQ(l.concept) === "super" }
+          : null);
+      if (cit816) {
+        const cands816 = driftCandidates(state, key, lang, names, today);
+        const catName816 = (() => {
+          const l0 = allLines({ state } as Ctx).find((l) => cit816.fn(l));
+          return l0 ? names.cat(l0.categoryId) : "";
+        })();
+        const cand816 = cands816.find((cd) => foldQ(cd.concept) === foldQ(cit816.display) || (catName816 && foldQ(cd.concept) === foldQ(catName816)));
+        if (cand816) {
+          const lead816 = cand816.kind === "salto"
+            ? L(lang, "Es un salto de un solo mes, no la suma paciente de una deriva.", "It's a one-month jump, not the patient sum of a slow drift.")
+            : cand816.kind === "deriva"
+              ? L(lang, "Es una deriva lenta: viene sumando de a poco.", "It's a slow drift: it has been adding up little by little.")
+              : cand816.kind === "ausencia"
+                ? L(lang, "Es una ausencia: dejó de llegar.", "It's an absence: it stopped coming.")
+                : L(lang, `Lo de «${cit816.display}» es esto.`, `The "${cit816.display}" thing is this.`);
+          const r816: Extract<BankResult, { kind: "answer" }> = {
+            kind: "answer", family: "deriva",
+            verdict: `${lead816} ${cand816.detail}`,
+            pieces: [{ label: cand816.concept, minor: cand816.amountMinor ?? 0 }],
+            note: null, source: ["historial.stream"], lines: 0,
+          };
+          return { ...r816, convo: buildConvoFrame(state, key, names, raw, today, r816) };
+        }
+      }
+    }
+    /* OLA 817 (clase 5 del examen sellado): «¿Y ESO DÓNDE LO
+     * VEO EN LA APP?» SOBRE CUALQUIER MARCO CON CIFRA — el
+     * turno no pide otra cifra: pide el lugar de la que el
+     * veredicto anterior dijo. La familia del puente contesta
+     * con la cifra nombrada y la puerta a su área, y el área
+     * sale de la fuente que el propio marco declara (su
+     * source): el gasto vive en el Historial, el guardado en
+     * Ahorros, el plan en Cobros. */
+    if ((convo.pieces?.length ?? 0) >= 1 && convo.pieces[0].minor > 0
+      && /^((y |and )?(eso )?(donde (lo|la|se) veo( en la app)?|donde (lo|la) veo( en la app)?)|and where do i see (that|it)( in the app)?|where do i see (that|it)( in the app)?|where can i see (that|it)( in the app)?)\??$/.test(foldQ(raw).replace(/[¿¡]+/g, "").trim())) {
+      const reading817 = readAdvisor(state, key, lang, names, { today: new Date(`${today}T12:00:00`) });
+      const c817: Ctx = {
+        state, key, lang, names, today, display: state.settings.display, rateE4: state.settings.rateE4,
+        money: (n: number) => formatMoney(n, reading817.currency, lang),
+        mode: mode ?? bookMode(state), learned: learned ?? [], advisorName: null, greetPending: false, callIndex: 0,
+      };
+      const src817 = convo.source?.[0] ?? "";
+      const door817 = src817 === "ahorros.stock" || src817 === "ahorros.colchon"
+        ? reportDoor(c817, "ahorros.stock", "Verlo en Ahorros", "See it in Savings")
+        : src817 === "cobros.plan"
+          ? reportDoor(c817, "cobros.plan", "Ver el plan en Cobros · Plan de pago", "See the plan in Payments · Payoff plan")
+          : reportDoor(c817, "historial.stream", "Verlo en el Historial", "See it in History");
+      const p817 = convo.pieces[0];
+      /* La pieza de la historia se rotula con el período («este
+       * mes»); el nombre que la persona oye es el ciudadano de
+       * su pregunta («Gasolina») cuando el marco lo resuelve. */
+      const nombre817 = frameCitizenIn(state, names, foldQ(convo.question), lang)?.display ?? p817.label;
+      const area817 = src817 === "ahorros.stock" || src817 === "ahorros.colchon"
+        ? L(lang, "Ahorros", "Savings")
+        : src817 === "cobros.plan" ? L(lang, "Cobros", "Payments") : L(lang, "el Historial", "History");
+      /* El puente no firma en esta casa (la doctrina de la Ola
+       * 785: cifra primero y puerta después, firmada por la
+       * familia que sirvió la cifra): el marco firma. */
+      const r817: Extract<BankResult, { kind: "answer" }> = {
+        kind: "answer", family: convo.family as BankFamilyId,
+        verdict: L(lang, `Eso — «${nombre817}», ${c817.money(p817.minor)} — lo ves en ${area817}: ahí vive esa cifra con su detalle.`, `That — "${nombre817}", ${c817.money(p817.minor)} — you see in ${area817}: that figure lives there with its detail.`),
+        pieces: [p817],
+        note: null, source: ["asesor.lectura"], lines: 0,
+        actions: door817,
+      };
+      return { ...r817, convo: buildConvoFrame(state, key, names, raw, today, r817) };
+    }
+    /* OLA 820 (clase 5 del examen sellado): «¿Y ESTE?» SOBRE
+     * EL MARCO DEL RELATOR — tras «¿cómo fue mi mes pasado?»,
+     * el turno elíptico nombra el otro mes con dos palabras y
+     * ningún eje lo oía (el eje de período pide la frase de
+     * período entera). La forma cerrada se sirve re-corriendo
+     * la pregunta canónica del relator para el mes nombrado:
+     * la familia contesta con su propia voz, no una copia. */
+    if (convo.family === "relator") {
+      const f820 = foldQ(raw).replace(/[¿¡]+/g, "").trim();
+      const este820 = /^((y )?este( mes)?|(and )?this one|(and )?this month)\??$/.test(f820);
+      const pasado820 = /^((y )?el pasado|(y )?el anterior|(and )?last one|(and )?the one before)\??$/.test(f820);
+      if (este820 || pasado820) {
+        const q820 = este820
+          ? L(lang, "¿Cómo fue este mes?", "How was this month?")
+          : L(lang, "¿Cómo fue el mes pasado?", "How was last month?");
+        const r820 = answerSingle(state, key, lang, names, q820, parseCtx, today, undefined, mode, learned);
+        if (r820.kind === "answer") return { ...r820, convo: buildConvoFrame(state, key, names, q820, today, r820) };
+      }
+    }
+    /* OLA 822 (clase 5 del examen sellado): LOS DOS EJES DE LA
+     * META EN UN TURNO — «¿cuánto tengo que guardar al mes pa
+     * tener 3,000 en un año?» + «y si es en 4 meses pero solo
+     * 1000?»: el turno cambia el horizonte Y la meta a la vez,
+     * y cada eje del reescritor exige ser el turno entero, así
+     * que el par moría (en español lo robaba la factibilidad,
+     * en inglés callaba). La forma cerrada de los dos ejes se
+     * cose sobre la pregunta del marco — el tramo de horizonte
+     * y el único monto desnudo fuera de él — y la meta contesta
+     * con su propia voz. */
+    if (convo.family === "meta") {
+      const f822 = foldQ(raw).replace(/[¿¡]+/g, "").trim();
+      const m822es = /^(?:y )?(?:si es |si fuera |si son )?en (\d+|un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce) (ano|anos|mes|meses|semana|semanas) pero (?:solo |solamente )?(\d[\d,.]*)\??$/.exec(f822);
+      const m822en = /^(?:and )?(?:what if it'?s |if it'?s |what if it is |if it is )?(?:in )?(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve) (years?|months?|weeks?) but (?:just |only )?(\d[\d,.]*)\??$/.exec(f822);
+      const m822 = m822es ?? m822en;
+      const spanQ822 = /\b(en|in) (un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+) (ano|anos|mes|meses|semana|semanas|years?|months?|weeks?)\b/.exec(convo.question);
+      if (m822 && spanQ822) {
+        const sinTramo822 = convo.question.replace(spanQ822[0], " ").replace(/\d{4}-\d{2}-\d{2}/g, " ");
+        const montos822 = [...sinTramo822.matchAll(/(?<![\d$%.,])(\d+(?:[.,]\d+)?)(?![\d%])/g)].filter((m) => !/^\d{4}$/.test(m[1]));
+        if (montos822.length === 1) {
+          const q822 = convo.question
+            .replace(spanQ822[0], `${spanQ822[1]} ${m822[1]} ${m822[2]}`)
+            .replace(montos822[0][1], m822[3]);
+          const r822 = answerSingle(state, key, lang, names, q822, parseCtx, today, undefined, mode, learned);
+          if (r822.kind === "answer") return { ...r822, convo: buildConvoFrame(state, key, names, q822, today, r822) };
+        }
+      }
+    }
+    /* OLA 824 (clase 5 del examen sellado): «¿Y ESE SALE DE
+     * CUÁL CUENTA?» SOBRE EL MARCO DEL SEGURO — tras la prima
+     * del seguro de vida, el turno pide la cuenta sin nombrar
+     * el seguro, y la puerta de la cuenta de origen pedía un
+     * monto que nadie debía. La familia ya sabe contestar su
+     * cuenta (el plan de la pieza la trae escrita, o se dice
+     * ausente): la forma cerrada re-corre su pregunta canónica
+     * y el seguro contesta con su propia voz. */
+    if (convo.family === "seguro"
+      && /^((y )?(ese |eso |la prima )?(sale|se cobra|lo cobran) de (cual|que) cuenta|(y )?de (cual|que) cuenta (sale|se cobra)|(and )?which account does (that|it) come out of|(and )?what account is (that|it) charged to|(and )?which account is (that|it) charged to)\??$/.test(foldQ(raw).replace(/[¿¡]+/g, "").trim())) {
+      const q824 = L(lang, "¿De qué cuenta sale mi seguro de vida?", "Which account does my life insurance come out of?");
+      const r824 = answerSingle(state, key, lang, names, q824, parseCtx, today, undefined, mode, learned);
+      if (r824.kind === "answer") return { ...r824, convo: buildConvoFrame(state, key, names, q824, today, r824) };
+    }
+    /* OLA 825 (clase 5 del examen sellado): «¿Y PAL AÑO?»
+     * SOBRE LA QUEDA DEL MES — tras «¿cuánto me queda pa
+     * terminar el mes?», el turno estira la misma queda al
+     * año. La respuesta honesta es una proyección etiquetada,
+     * no una promesa: la queda de este mes repetida en los
+     * meses que faltan, con el supuesto dicho en el propio
+     * veredicto. El marco se reconoce por su pregunta (la
+     * queda se firma total en un idioma y la previa puede
+     * caer en ahorros en el otro), y la cifra sale de la
+     * lectura de la casa (reading.left), no de una pieza. */
+    if (/(me queda|queda pa|queda para|got left|have left|left to finish)/.test(convo.question)
+      && /^((y )?(pal|para el|al) ano|(and )?for the year|(and )?by the end of the year)\??$/.test(foldQ(raw).replace(/[¿¡]+/g, "").trim())) {
+      const reading825 = readAdvisor(state, key, lang, names, { today: new Date(`${today}T12:00:00`) });
+      const c825: Ctx = {
+        state, key, lang, names, today, display: state.settings.display, rateE4: state.settings.rateE4,
+        money: (n: number) => formatMoney(n, reading825.currency, lang),
+        mode: mode ?? bookMode(state), learned: learned ?? [], advisorName: null, greetPending: false, callIndex: 0,
+      };
+      const meses825 = 13 - Number(key.slice(5, 7));
+      const queda825 = reading825.left;
+      const r825: Extract<BankResult, { kind: "answer" }> = {
+        kind: "answer", family: "total",
+        verdict: L(lang, `Si en cada mes que falta te quedara lo mismo que en este (${c825.money(queda825)}), en los ${meses825} meses que quedan del año juntarías ${c825.money(queda825 * meses825)}. Es una proyección con ese supuesto — que cada mes cierre igual que este — no una promesa: un mes distinto la mueve entera.`, `If every month left in the year left you the same as this one (${c825.money(queda825)}), over the ${meses825} months remaining you'd put together ${c825.money(queda825 * meses825)}. That's a projection with that assumption — every month closing like this one — not a promise: one different month moves it whole.`),
+        pieces: [{ label: L(lang, "Tu queda de este mes", "What's left this month"), minor: queda825 }, { label: L(lang, "Al cerrar el año, si se repite", "By year's end, if it repeats"), minor: queda825 * meses825 }],
+        note: null, source: ["asesor.lectura"], lines: 0,
+      };
+      return { ...r825, convo: buildConvoFrame(state, key, names, raw, today, r825) };
+    }
     /* OLA 75: la revocación de la exclusión y la suma que añade se
      * juzgan ANTES de la sustitución de ejes — la primera no es un
      * eje nuevo y la segunda no es un reemplazo. Y el eco de todo
@@ -26160,7 +27004,23 @@ function answerBankQuestionInner(
     const legs = splitCompound(raw);
     if (legs) {
       const a = answerSingle(state, key, lang, names, legs[0], parseCtx, today, undefined, mode, learned);
-      const b = answerSingle(state, key, lang, names, legs[1], parseCtx, today, undefined, mode, learned);
+      /* OLA 826 (clase 5 del examen sellado): LA ANÁFORA ENTRE
+       * LAS PATAS — «¿cuánto le presté a Carlos y cuándo me lo
+       * devuelve?»: la segunda pata nombra a la persona con un
+       * pronombre y la primera la trae escrita; sin el puente,
+       * la fecha que el libro guarda se nombraba perdida en la
+       * nota. La pata anafórica de la devolución hereda a la
+       * persona de la primera pata y se sirve por la puerta de
+       * siempre; sin persona en la primera, nada se inventa y
+       * la mitad perdida se sigue nombrando. */
+      const ana826 = /(cuando me lo devuelve|cuando me devuelve|cuando me lo devuelven|when does (he|she|they) pay (me )?back|when will (he|she|they) pay (me )?back)/.test(foldQ(legs[1]))
+        && !framePersonHit(state, foldQ(legs[1]), today)
+        ? framePersonHit(state, foldQ(legs[0]), today)
+        : null;
+      const legB826 = ana826
+        ? L(lang, `¿cuándo me devuelve ${ana826.form}?`, `when does ${ana826.form} pay me back?`)
+        : legs[1];
+      const b = answerSingle(state, key, lang, names, legB826, parseCtx, today, undefined, mode, learned);
       if (a.kind === "answer" && b.kind === "answer") {
         const actions = [...(a.actions ?? []), ...(b.actions ?? [])].slice(0, 3);
         return withConvo({
@@ -27092,7 +27952,7 @@ function answerSingle(
   // mama…», «son 300, le doy 100 a…»), cuya firma no es una
   // palabra sino dos montos con su etiqueta leída. Las dos
   // entran; el juicio sigue siendo de cada familia de dentro.
-  if (/(?:^|[¿¡]\s*)(?:parte|parto|partan|parta)\b|\bsi\b|what if|if i|divid|repart|parti|parten|partes|la parte de|recibe|reciben|cada quien|a cuanto salimos|a cuanto quedamos|cuanto salimos|cuanto quedamos|cuanto pone cada|cuanto x cabeza|cuanto por cabeza|sumame|sumamelo|suma lo que|^(?:suma|add|sum)\s+.*\d|pusimos|dieron|pusieron|por ciento|porcentaje|percent|%|cuanto es|cuanto son|cuanto seria|convert|conviert|how much is|how many months|runway|what day|what date|split|need to save|cuantos dias|en cuantos|que dia|que fecha|a la semana|al mes|dejo|dejara|colchon|respaldo|cuantos meses|cuanto.*ahorrar|tardaria|juntar|a como esta|a cuanto esta|tipo de cambio|cual es la tasa|when is|when do|when does|what day|how many days|me entraron|me depositaron|eramos|la cuenta fue|cuanto.{0,12}toca|aguanto|sin ingresos|sin trabajo|pierdo mi|me despiden|how long|without income|lose my job|no me entra|no entra|me bajan|bajan el sueldo|salary (is )?(drops|drop|cut|reduced|lowered)|pay cut|doesn|come in|no vendo|vendo|how much|how many|\bplus\b|\+|\bmas\b|\btengo\b[^?]{0,50}\b(gasto|gastaria|gastara|gastare|compr|pago|pague|spend|spent)\b|\btuviera\b|\btuviese\b|\b\d+\s+(por|x|entre|menos|times|minus)\s+\d+\b|\b(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(por|entre|times|minus)\s+(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|what is|what's|what s\b|\b(half|double|triple|third|quarter|quarters)\s+of\b|divided by|square root|raiz cuadrada|cuadrado|squared|promedio de|average of|\d\s*[-×÷*/]\s*\d|\d+(?:[.,]\d+)?x\d+(?:[.,]\d+)?|hubiera|hubiese|habria|would|without|hadn|sin (el|la|los|las|mi) |sin gastar|dejar de gastar|dejando de gastar/.test(folded) || amountsIn(raw, c.display).filter((a) => a.label).length >= 2) {
+  if (/(?:^|[¿¡]\s*)(?:parte|parto|partan|parta)\b|\bsi\b|what if|if i|divid|repart|parti|parten|partes|la parte de|recibe|reciben|cada quien|a cuanto salimos|a cuanto quedamos|cuanto salimos|cuanto quedamos|cuanto pone cada|cuanto x cabeza|cuanto por cabeza|sumame|sumamelo|suma lo que|^(?:suma|add|sum)\s+.*\d|pusimos|dieron|pusieron|por ciento|porcentaje|percent|%|cuanto es|cuanto son|cuanto seria|convert|conviert|how much is|how many months|runway|what day|what date|split|need to save|cuantos dias|en cuantos|que dia|que fecha|a la semana|al mes|a month|per month|dejo|dejara|colchon|respaldo|cuantos meses|cuanto.*ahorrar|tardaria|juntar|a como esta|a cuanto esta|tipo de cambio|cual es la tasa|when is|when do|when does|what day|how many days|me entraron|me depositaron|eramos|la cuenta fue|cuanto.{0,12}toca|aguanto|sin ingresos|sin trabajo|pierdo mi|me despiden|how long|without income|lose my job|no me entra|no entra|me bajan|bajan el sueldo|salary (is )?(drops|drop|cut|reduced|lowered)|pay cut|doesn|come in|no vendo|vendo|how much|how many|\bplus\b|\+|\bmas\b|\btengo\b[^?]{0,50}\b(gasto|gastaria|gastara|gastare|compr|pago|pague|spend|spent)\b|\btuviera\b|\btuviese\b|\b\d+\s+(por|x|entre|menos|times|minus)\s+\d+\b|\b(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(por|entre|times|minus)\s+(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b|\b(a|to)\s+(cordobas|dolares|pesos|dollars)\b|what is|what's|what s\b|\b(half|double|triple|third|quarter|quarters)\s+of\b|divided by|square root|raiz cuadrada|cuadrado|squared|promedio de|average of|\d\s*[-×÷*/]\s*\d|\d+(?:[.,]\d+)?x\d+(?:[.,]\d+)?|hubiera|hubiese|habria|would|without|hadn|sin (el|la|los|las|mi) |sin gastar|dejar de gastar|dejando de gastar/.test(folded) || amountsIn(raw, c.display).filter((a) => a.label).length >= 2) {
     const h = hipoteticoAnswer(c, folded, rawR, pin?.accountId);
     if (h) return h;
     // OLA 43: la sensibilidad del INGRESO — el hipotético solo
@@ -28082,7 +28942,10 @@ function answerSingle(
   // («cuándo se vence», «cuándo se me vence») que la rama de
   // la familia ya oye desde esta misma ola — sin ella la
   // forma española no llegaba nunca a la familia.
-  if (/(cuando vence|cuando se (me )?vence|en cuantos dias|cuantos dias faltan|que dia cae|que dia es el|que dia|cuando me toca|cuando se paga|cuando hay que pagar|when is .* due|when'?s .* due|when do i pay|what day|how many days (until|left|till))/.test(folded)) {
+  // OLA 826 (clase 5): el cuándo de la devolución también —
+  // la rama de la familia lo oye desde esta ola y sin el
+  // gatillo la forma española moría antes de llegar.
+  if (/(cuando vence|cuando se (me )?vence|en cuantos dias|cuantos dias faltan|que dia cae|que dia es el|que dia|cuando me toca|cuando se paga|cuando hay que pagar|cuando me (lo )?devuelve|cuando me (lo )?devuelven|cuando me paga\b|when is .* due|when'?s .* due|when do i pay|when does .* pay (me )?back|when will .* pay (me )?back|what day|how many days (until|left|till))/.test(folded)) {
     const r = calendarioAnswer(c, folded);
     if (r) return r;
   }
@@ -28265,7 +29128,12 @@ function answerSingle(
   // OLA 28 (Familia 2, E28-2): «What do you know how to do?» entra —
   // la forma inglesa plena de la capacidad no casaba con ninguna
   // alternativa de la puerta y la canónica moría en silencio.
-  if (/(que puedes hacer|que si puedes hacer|que sabes hacer|para que sirves|que puede hacer|what can you do|what can the advisor do|what do you do|what do you know how to do|what are you for)/.test(folded)) return capacidadesAnswer(c);
+  /* OLA 811 (clase 5): la forma del «¿qué más?» también es
+   * esta puerta — «ok y qué otras cosas me podés decir?» y
+   * "what other stuff can you tell me?" piden el mismo menú
+   * tras otra respuesta y callaban: la puerta oye el «más»
+   * y las «otras cosas» con su verbo de decir/hacer. */
+  if (/(que puedes hacer|que si puedes hacer|que sabes hacer|para que sirves|que puede hacer|what can you do|what can the advisor do|what do you do|what do you know how to do|what are you for|que (mas|otras cosas) me (podes|puedes) decir|que otras cosas (sabes|podes|puedes)|que mas (sabes|podes|puedes)|what else can you (tell|say|do)|what other (things|stuff) can you)/.test(folded)) return capacidadesAnswer(c);
   // 12 · FARO MISMO (dónde veo / cómo hago).
   // OLA 25 (Q25-1) — la puerta, re-cosida en la integración (1.3.383):
   // «¿cómo comparto…?», «¿cómo me llama Faro?» y «¿dónde cambio el

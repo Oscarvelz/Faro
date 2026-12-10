@@ -113,5 +113,25 @@
    ],
    "sustancia": "OLA 786: la categoría con su superlativo sobre la salida es del ranking por categoría (la alberca del peso, sin el apartado): la primera y la que le sigue, nombradas las dos."
   }
+ },
+ {
+  "id": "RKF-09",
+  "familia": "ranking",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y quién menos?",
+  "en": "and who the least?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "ranking",
+   "cifras": [
+    "$120"
+   ],
+   "sustancia": "OLA 796 (clase 5): el extremo del préstamo dado se invierte en el seguimiento; la cola «prestado» sobrevive al cambio de dirección."
+  },
+  "previa": {
+   "es": "¿A quién le tengo más prestado?",
+   "en": "Who have I lent the most to?"
+  }
  }
 ]

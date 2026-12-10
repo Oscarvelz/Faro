@@ -101,5 +101,25 @@
    ],
    "sustancia": "OLA 762 (S-seguro-02): el día de cobro del plan es hecho del seguro y se contesta con la prima ($45, día 15); el calendario cede con la póliza nombrada."
   }
+ },
+ {
+  "id": "SGF-08",
+  "familia": "seguro",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "Y ese sale de cuál cuenta?",
+  "en": "And which account does that come out of?",
+  "previa": {
+   "es": "¿Cuánto pago de seguro de vida al mes?",
+   "en": "How much do I pay for life insurance a month?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "seguro",
+   "cifras": [
+    "$45"
+   ],
+   "sustancia": "OLA 824 (clase 5): el turno pide la cuenta de la prima sin nombrar el seguro; la forma cerrada re-corre la pregunta canónica de la familia y el seguro contesta con su propia voz."
+  }
  }
 ]

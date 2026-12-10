@@ -103,5 +103,25 @@
    ],
    "sustancia": "OLA 792: la palabra distintiva del nombre de la cuota se oye también en su traducción de la calle (carro = car), con borde de palabra."
   }
+ },
+ {
+  "id": "FAF-08",
+  "familia": "factibilidad",
+  "clase": "construccion",
+  "tipo": "responde",
+  "es": "¿y si son 1000?",
+  "en": "and what if it is 1000?",
+  "previa": {
+   "es": "¿Puedo gastar 300 en una fiesta?",
+   "en": "Can I spend 300 on a party?"
+  },
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "-$369.99"
+   ],
+   "sustancia": "OLA 800 (clase 5): el entero desnudo inglés tras «spend» lee su monto (la ranura oye «on/for/in») y el seguimiento cambia el monto por el número desnudo nuevo: no alcanza, el mes queda en negativo."
+  }
  }
 ]
