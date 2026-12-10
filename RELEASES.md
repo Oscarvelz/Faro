@@ -6224,6 +6224,10 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.755 — 2026-12-09
+
+- Tu mes fuerte, preguntado a secas (clase 4 del examen, S-estacionalidad-03): «¿cuál es mi mes fuerte?» y "which is my heaviest month?" callaban enteras, y preguntadas junto con la media por mes, la media se servía sola y el mes fuerte se perdía. El superlativo del mes entra ahora como forma propia de la familia: contesta el mes y su cifra, y la pregunta compuesta trae las dos cifras con el sello de su primera mitad.
+
 ## 1.3.754 — 2026-12-09
 
 - Las notas, en la voz de Faro (fallo de Oscar, con su foto de la nota viva): la nota de la 1.3.751 decía «por tu palabra» / "by your word", escrita como una carta personal; las Novedades son texto del producto, para cualquier usuario. La nota quedó reescrita en los dos idiomas, sin dirigirse a nadie, y el array entero quedó auditado: era la única con esa falta.
