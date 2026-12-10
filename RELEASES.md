@@ -6224,6 +6224,16 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.780 — 2026-12-10
+
+Dos olas del Asesor, una del examen sellado y una del campo.
+
+**779 · El pago que cae es supuesto, no deuda.** «Si me cae un pago extra de 300?» lo leía el simulador como un pago extra HACIA la deuda y en inglés callaba. El hipotético gana el brazo de la caída: un monto que entra bajo condición se suma a la queda de hoy como supuesto dicho ($750.01 + $300 = $1,050.01), con sus piezas. La primera forma del brazo era ancha y la corrida la cazó robando tres filas de los pares («el recibo» es nombre, no verbo de caída; «get close» y «get fired» no son caídas): quedó angostado con guarda de artículo y el «get» solo con el monto pegado, probado frase a frase.
+
+**780 · El desliz del dedo no calla la frase.** Campo de Oscar: escribió «Como estan mid finanzas» en su teléfono y el Asesor calló: la d vive pegada a la s y «mis» sale «mid». La primera forma de la cura, una pasada del desliz dentro del reparador general de erratas, cayó en masa en dos corridas: la cosecha sobre los bancos enteros mostró que comía palabras sanas por miles («de» se volvía «we», «have» se volvía «hace»), porque el vocabulario de todos los días de dos idiomas no cabe en una lista escrita a mano. La forma que queda es a escala de frase: si la frase entera es una pregunta canónica de la casa con un desliz por palabra como mucho, la cascada y el delegado leen la canónica; ninguna palabra suelta se toca jamás. La frase de Oscar y sus hermanas (estam, finanzaa, mt) sirven la síntesis con el mismo veredicto que las sanas.
+
+Validación: corrida red782 en el pod — regresión 2,331 · 0 · 0, formas 551 · 0 · 0, quemado 329 · 520 · 81; la suite quedó verde al mover dos pines con su razón asentada (el hilo rawR de captura454, por la enmienda de la 780, y el conteo de tipos vuelve a su base de 3). El pod de la cola se terminó por API con la flota vacía: $3.98 facturados de los $5 dados.
+
 ## 1.3.778 — 2026-12-10
 Tres olas publicadas juntas (776 a 778), la cola de la clase 4 del examen sellado tras la 1.3.775.
 
