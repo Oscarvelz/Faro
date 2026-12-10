@@ -382,6 +382,7 @@ const CARAS: Record<string, [Clase, string]> = {
   "lib/faro/ask2.ts:composicionDeriva847:s847.opportunity": ["movimiento", "la queda en la deriva (1.3.847): lo que sobra hasta hoy, no un gasto"],
   "lib/faro/ask2.ts:composicionDeriva847:x.s.spend": ["gasto", "el promedio de gasto de meses enteros (1.3.847)"],
   "lib/faro/ask2.ts:composicionDeriva847:prev.s.opportunity": ["movimiento", "la queda con que cerró el mes anterior (1.3.847)"],
+  "lib/faro/ask2.ts:libroPersona848:s848.opportunity": ["movimiento", "la queda del mes en el porqué y el reparto (1.3.848): entró menos salió, no un gasto"],
   "lib/faro/expediente/canon.ts:construirVivo:s.expense": ["movimiento", "la salida del corte del expediente (1.3.839): la tarjeta la nombra «salió» en el encargo y la queda se lee contra ella, nunca gasto a secas"],
   "lib/faro/expediente/canon.ts:construirVivo:s.spend": ["gasto", "el solo-gasto del corte del expediente (1.3.839): la sección Gastos con su nombre, el mismo total que contesta el Asesor"],
   "lib/faro/expediente/canon.ts:construirVivo:s.savingsFlow": ["movimiento", "el apartado del corte del expediente (1.3.839): su sección propia lo nombra apartado, fuera del gasto"],

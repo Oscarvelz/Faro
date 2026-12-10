@@ -20606,6 +20606,201 @@ function composicionDeriva847(c: Ctx, folded: string): BankResult | null {
   return null;
 }
 
+/* OLA 848 (acta 728-B re-medida, ejes 9, 10 y 11): EL PORQUÉ
+ * SIN ESTADO PREVIO, EL LIBRO SOBRE SÍ MISMO Y LA PERSONA. El
+ * porqué se contesta con la composición de hoy, no con una
+ * historia inventada. El libro se cuenta a sí mismo con sus
+ * fechas reales. Y lo que el libro no sabe de la persona, su
+ * casa o su trabajo, se declara: nunca se inventa. */
+function libroPersona848(c: Ctx, folded: string): BankResult | null {
+  const compact = folded.replace(/[^a-z0-9]/g, "");
+  const valor = (l: Line) => convertMinor(l.amountMinor, l.currency, c.display, c.rateE4);
+  const mes = monthLines(c.state, c.key).filter((l) => l.active && !l.rest && !l.xfer);
+  const gastoMes = mes.filter((l) => isSpendLine(c.state.structure, l));
+  const respuesta = (family: BankFamilyId, verdict: string, pieces: { label: string; minor: number }[] = [], source = "historial.stream", lines = 0): BankResult =>
+    ({ kind: "answer", family, verdict, pieces, note: null, source: [source], lines });
+  const meDeben = () => peopleOf(c.state, "owed", c.today).filter((p) => p.left > 0);
+
+  if (/(total incluye lo que me deben|incluye lo que me deben|does (that|the) total include what)/.test(folded)) {
+    const s848 = summarize(c.state, c.key, c.lang);
+    const prestado = meDeben().reduce((a, p) => a + p.left, 0);
+    return respuesta("total", L(c.lang,
+      `La queda de tu mes no lo incluye: es lo que entró menos lo que salió, ${c.money(s848.opportunity)} hasta hoy. Lo que te deben vive aparte, ${c.money(prestado)} por cobrar, y solo entra cuando te lo pagan.`,
+      `Your month's leftover doesn't include it: it's what came in minus what went out, ${c.money(s848.opportunity)} so far. What you're owed lives apart, ${c.money(prestado)} to collect, and it only enters when you're paid.`),
+      [{ label: L(c.lang, "Queda del mes", "Month's leftover"), minor: s848.opportunity }, { label: L(c.lang, "Por cobrar", "To collect"), minor: prestado }], "cobros.mideben", mes.length);
+  }
+  if (/(por ?que debo tanto|why do i owe so much)/.test(folded) || /porquedebotanto/.test(compact)) {
+    const deudas = planDebts(c.state, c.today).slice().sort((a, b) => b.left - a.left);
+    if (!deudas.length) return respuesta("deudas", L(c.lang, "En tu libro no debes nada hoy.", "In your book you owe nothing today."), [], "cobros.debo");
+    const total = deudas.reduce((a, d) => a + d.left, 0);
+    return respuesta("deudas", L(c.lang,
+      `Porque se suma así: ${deudas.slice(0, 4).map((d) => `${d.name} ${c.money(d.left)}`).join(", ")}${deudas.length > 4 ? ` y ${deudas.length - 4} más` : ""}. En total ${c.money(total)}, y la mayor sola es ${deudas[0].name}.`,
+      `Because it adds up like this: ${deudas.slice(0, 4).map((d) => `${d.name} ${c.money(d.left)}`).join(", ")}${deudas.length > 4 ? ` and ${deudas.length - 4} more` : ""}. In all ${c.money(total)}, and the biggest alone is ${deudas[0].name}.`),
+      deudas.slice(0, 4).map((d) => ({ label: d.name, minor: d.left })), "cobros.debo", deudas.length);
+  }
+  if (/(por ?que me deben|why am i owed)/.test(folded)) {
+    const gente = meDeben().slice().sort((a, b) => b.left - a.left);
+    if (!gente.length) return respuesta("deudas", L(c.lang, "Hoy nadie te debe en tu libro.", "Nobody owes you in your book today."), [], "cobros.mideben");
+    const total = gente.reduce((a, p) => a + p.left, 0);
+    return respuesta("deudas", L(c.lang,
+      `Porque prestaste y falta por volver: ${gente.slice(0, 4).map((p) => `${p.name} ${c.money(p.left)}`).join(", ")}. En total ${c.money(total)} por cobrar.`,
+      `Because you lent and it hasn't all come back: ${gente.slice(0, 4).map((p) => `${p.name} ${c.money(p.left)}`).join(", ")}. In all ${c.money(total)} to collect.`),
+      gente.slice(0, 4).map((p) => ({ label: p.name, minor: p.left })), "cobros.mideben", gente.length);
+  }
+  if (/(cuantas anotaciones|cuantas lineas tengo|how many entries)/.test(folded)) {
+    const n = allLines(c).length;
+    const meses = Object.keys(c.state.months).filter((k) => (c.state.months[k]?.lines ?? []).some((l) => l.active)).length;
+    return respuesta("conteo", L(c.lang, `Tienes ${n} anotaciones vigentes en ${meses} ${meses === 1 ? "mes" : "meses"} de libro.`, `You have ${n} live entries across ${meses} ${meses === 1 ? "month" : "months"} of book.`), [], "historial.stream", n);
+  }
+  if (/(cuantos meses de historia|meses de historia tengo|how many months of history)/.test(folded)) {
+    const ks = Object.keys(c.state.months).filter((k) => (c.state.months[k]?.lines ?? []).some((l) => l.active)).sort();
+    return respuesta("conteo", ks.length
+      ? L(c.lang, `Tienes ${ks.length} ${ks.length === 1 ? "mes" : "meses"} con anotaciones, de ${ks[0]} a ${ks[ks.length - 1]}.`, `You have ${ks.length} ${ks.length === 1 ? "month" : "months"} with entries, from ${ks[0]} to ${ks[ks.length - 1]}.`)
+      : L(c.lang, "Tu libro todavía no tiene meses con anotaciones.", "Your book has no months with entries yet."), [], "historial.stream", ks.length);
+  }
+  if (/(primer gasto|first expense)/.test(folded)) {
+    const nombres = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+    const mi = nombres.findIndex((n) => folded.includes(n));
+    const ks = Object.keys(c.state.months).sort();
+    const k = mi >= 0 ? ks.filter((x) => Number(x.slice(5, 7)) === mi + 1).pop() : ks[0];
+    const ls = k ? monthLines(c.state, k).filter((l) => l.active && !l.rest && !l.xfer && isSpendLine(c.state.structure, l))
+      .sort((a, b) => lineDate(a).localeCompare(lineDate(b))) : [];
+    if (!ls.length) return respuesta("historia", L(c.lang, "Ese mes no tiene gastos anotados en tu libro.", "That month has no spending recorded in your book."));
+    return respuesta("historia", L(c.lang,
+      `Tu primer gasto de ${k} fue «${ls[0].concept}», ${c.money(valor(ls[0]))}, el ${fmtFecha(c, lineDate(ls[0]))}.`,
+      `Your first expense of ${k} was "${ls[0].concept}", ${c.money(valor(ls[0]))}, on ${fmtFecha(c, lineDate(ls[0]))}.`),
+      [{ label: ls[0].concept, minor: valor(ls[0]) }], "historial.stream", ls.length);
+  }
+  if (/(que dia gaste (mas|menos)|dia mas caro|dia caro|dia de mas gasto|what day did i spend|most expensive day)/.test(folded)) {
+    const esteMes = /(este mes|this month)/.test(folded);
+    const menos = /(menos|least)/.test(folded);
+    const por = new Map<string, number>();
+    for (const l of (esteMes ? gastoMes : allLines(c).filter((x) => isSpendLine(c.state.structure, x))))
+      por.set(lineDate(l), (por.get(lineDate(l)) ?? 0) + valor(l));
+    const dias = [...por.entries()].sort((a, b) => menos ? a[1] - b[1] : b[1] - a[1]);
+    if (!dias.length) return respuesta("extremos", L(c.lang, "Todavía no hay gasto anotado que medir por día.", "There is no recorded spending yet to measure by day."));
+    return respuesta("extremos", L(c.lang,
+      `${menos ? "Tu día de menos gasto" : "Tu día más caro"}${esteMes ? " de este mes" : ""} fue el ${fmtFecha(c, dias[0][0])}, con ${c.money(dias[0][1])} anotados ese día.`,
+      `${menos ? "Your lightest day" : "Your most expensive day"}${esteMes ? " this month" : ""} was ${fmtFecha(c, dias[0][0])}, with ${c.money(dias[0][1])} recorded that day.`),
+      [{ label: dias[0][0], minor: dias[0][1] }], "historial.stream", dias.length);
+  }
+  if (/(semana mas cara|mejor semana|most expensive week|best week)/.test(folded)) {
+    const mejor = /(mejor|best)/.test(folded);
+    const por = new Map<string, number>();
+    for (const l of allLines(c).filter((x) => isSpendLine(c.state.structure, x))) {
+      const d = new Date(`${lineDate(l)}T12:00:00Z`);
+      d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+      const k = d.toISOString().slice(0, 10);
+      por.set(k, (por.get(k) ?? 0) + valor(l));
+    }
+    const sems = [...por.entries()].sort((a, b) => mejor ? a[1] - b[1] : b[1] - a[1]);
+    if (!sems.length) return respuesta("extremos", L(c.lang, "Todavía no hay gasto anotado que medir por semana.", "There is no recorded spending yet to measure by week."));
+    return respuesta("extremos", L(c.lang,
+      `${mejor ? "Tu semana más ligera, que es como mido la mejor," : "Tu semana más cara"} empezó el ${fmtFecha(c, sems[0][0])}, con ${c.money(sems[0][1])} de gasto.`,
+      `${mejor ? "Your lightest week, which is how I measure the best," : "Your most expensive week"} began ${fmtFecha(c, sems[0][0])}, with ${c.money(sems[0][1])} of spending.`),
+      [{ label: sems[0][0], minor: sems[0][1] }], "historial.stream", sems.length);
+  }
+  if (/(cuales son mis (gastos|ingresos)|what are my (expenses|income))/.test(folded)) {
+    const ingresos = /(ingresos|income)/.test(folded);
+    const ls = (ingresos ? mes.filter((l) => l.kind.startsWith("income")) : gastoMes)
+      .slice().sort((a, b) => valor(b) - valor(a));
+    if (!ls.length) return respuesta("historia", L(c.lang, "Este mes todavía no hay nada de eso anotado.", "This month there is nothing of that recorded yet."));
+    const total = ls.reduce((a, l) => a + valor(l), 0);
+    return respuesta("historia", L(c.lang,
+      `Este mes llevas ${ls.length} ${ingresos ? (ls.length === 1 ? "ingreso" : "ingresos") : (ls.length === 1 ? "gasto" : "gastos")} por ${c.money(total)}. Los mayores: ${ls.slice(0, 4).map((l) => `«${l.concept}» ${c.money(valor(l))}`).join(", ")}.`,
+      `This month you have ${ls.length} ${ingresos ? "income lines" : "expenses"} for ${c.money(total)}. The biggest: ${ls.slice(0, 4).map((l) => `"${l.concept}" ${c.money(valor(l))}`).join(", ")}.`),
+      ls.slice(0, 4).map((l) => ({ label: l.concept, minor: valor(l) })), "historial.stream", ls.length);
+  }
+  if (/(cuantos ingresos tengo|how many income)/.test(folded)) {
+    const ls = mes.filter((l) => l.kind.startsWith("income"));
+    return respuesta("conteo", L(c.lang, `Este mes tienes ${ls.length} ${ls.length === 1 ? "ingreso anotado" : "ingresos anotados"}, por ${c.money(ls.reduce((a, l) => a + valor(l), 0))}.`, `This month you have ${ls.length} income ${ls.length === 1 ? "line" : "lines"}, for ${c.money(ls.reduce((a, l) => a + valor(l), 0))}.`), [], "historial.stream", ls.length);
+  }
+  if (/(cuantos cobros? tengo|how many (collections|people owe))/.test(folded)) {
+    const gente = meDeben();
+    return respuesta("deudas", L(c.lang, `Tienes ${gente.length} ${gente.length === 1 ? "cobro vivo" : "cobros vivos"}, por ${c.money(gente.reduce((a, p) => a + p.left, 0))} en total.`, `You have ${gente.length} live ${gente.length === 1 ? "collection" : "collections"}, for ${c.money(gente.reduce((a, p) => a + p.left, 0))} in all.`),
+      gente.slice(0, 4).map((p) => ({ label: p.name, minor: p.left })), "cobros.mideben", gente.length);
+  }
+  if (/(donde (tengo mi dinero|esta mi plata|esta cada dolar|esta mi dinero)|como se reparte mi dinero|where is my money|how is my money spread)/.test(folded) && !/(going|a donde va|adonde va)/.test(folded)) { // RE-11: a dónde VA es el destino, casa del relator
+    const s848 = summarize(c.state, c.key, c.lang);
+    const guardado = savingsStock(c.state, c.key).total;
+    const prestado = meDeben().reduce((a, p) => a + p.left, 0);
+    const deuda = planDebts(c.state, c.today).reduce((a, d) => a + d.left, 0);
+    return respuesta("reparto", L(c.lang,
+      `Así está tu dinero: ${c.money(guardado)} guardados, ${c.money(s848.opportunity)} que te quedan de este mes y ${c.money(prestado)} prestados por cobrar. Aparte, debes ${c.money(deuda)}.`,
+      `Here is your money: ${c.money(guardado)} saved, ${c.money(s848.opportunity)} left of this month and ${c.money(prestado)} lent out to collect. Apart from that, you owe ${c.money(deuda)}.`),
+      [{ label: L(c.lang, "Guardado", "Saved"), minor: guardado }, { label: L(c.lang, "Queda del mes", "Month's leftover"), minor: s848.opportunity }, { label: L(c.lang, "Por cobrar", "To collect"), minor: prestado }],
+      "ahorros.stock", mes.length);
+  }
+  if (/(quien es el que me debe|who is it that owes me)/.test(folded)) {
+    const gente = meDeben();
+    return respuesta("deudas", gente.length
+      ? L(c.lang, `Te ${gente.length === 1 ? "debe" : "deben"}: ${gente.map((p) => `${p.name}, ${c.money(p.left)}`).join("; ")}.`, `Owing you: ${gente.map((p) => `${p.name}, ${c.money(p.left)}`).join("; ")}.`)
+      : L(c.lang, "Hoy nadie te debe en tu libro.", "Nobody owes you in your book today."),
+      gente.slice(0, 4).map((p) => ({ label: p.name, minor: p.left })), "cobros.mideben", gente.length);
+  }
+  if (/(quien me pago este mes|who paid me this month)/.test(folded)) {
+    const pagos = mes.filter((l) => l.lentId);
+    if (!pagos.length) return respuesta("deudas", L(c.lang, "Este mes nadie te ha pagado un préstamo, según tu libro.", "This month nobody has paid you a loan back, by your book."), [], "cobros.mideben");
+    return respuesta("deudas", L(c.lang,
+      `Este mes te pagaron: ${pagos.map((l) => `«${l.concept}» ${c.money(Math.abs(valor(l)))}`).join(", ")}.`,
+      `This month you were paid: ${pagos.map((l) => `"${l.concept}" ${c.money(Math.abs(valor(l)))}`).join(", ")}.`),
+      pagos.slice(0, 4).map((l) => ({ label: l.concept, minor: Math.abs(valor(l)) })), "cobros.mideben", pagos.length);
+  }
+  if (/(de quien es el dinero que me entro|whose is the money that came)/.test(folded)) {
+    const ls = mes.filter((l) => l.kind.startsWith("income")).slice().sort((a, b) => valor(b) - valor(a));
+    if (!ls.length) return respuesta("ingreso", L(c.lang, "Este mes todavía no ha entrado dinero anotado.", "No recorded money has come in this month yet."));
+    return respuesta("ingreso", L(c.lang,
+      `Lo que entró este mes vino de: ${ls.slice(0, 4).map((l) => `«${l.concept}» ${c.money(valor(l))}`).join(", ")}.`,
+      `What came in this month came from: ${ls.slice(0, 4).map((l) => `"${l.concept}" ${c.money(valor(l))}`).join(", ")}.`),
+      ls.slice(0, 4).map((l) => ({ label: l.concept, minor: valor(l) })), "historial.stream", ls.length);
+  }
+  const persona848 = () => {
+    const todos = [...peopleOf(c.state, "owed", c.today), ...peopleOf(c.state, "owe", c.today)];
+    return todos.find((x) => foldQ(x.name).split(/[^a-z0-9]+/).filter((w) => w.length >= 3)
+      .some((w) => new RegExp(`(^|[^a-z0-9])${w}([^a-z0-9]|$)`).test(folded) || compact.includes(w)));
+  };
+  if (/(cuanto me ha pagado|me ha pagado algo|how much has .* paid me|has .* paid me anything)/.test(folded)) {
+    const p = persona848();
+    if (!p) return respuesta("deudas", L(c.lang, "No tengo a esa persona en tus préstamos.", "I don't have that person in your loans."), [], "cobros.mideben");
+    const pagos = allLines(c).filter((l) => l.lentId && p.ids.includes(l.lentId));
+    const total = pagos.reduce((a, l) => a + Math.abs(valor(l)), 0);
+    return respuesta("deudas", pagos.length
+      ? L(c.lang, `${p.name} te ha pagado ${c.money(total)} en ${pagos.length} ${pagos.length === 1 ? "pago" : "pagos"}, y le quedan ${c.money(p.left)}.`, `${p.name} has paid you ${c.money(total)} in ${pagos.length} ${pagos.length === 1 ? "payment" : "payments"}, with ${c.money(p.left)} left.`)
+      : L(c.lang, `${p.name} todavía no te ha pagado nada: le quedan ${c.money(p.left)} enteros.`, `${p.name} hasn't paid you anything yet: the whole ${c.money(p.left)} remains.`),
+      [{ label: p.name, minor: p.left }], "cobros.mideben", pagos.length);
+  }
+  if (/(que sabes de|what do you know about)/.test(folded) || /^quesabes/.test(compact)) {
+    const p = persona848();
+    if (!p) return respuesta("deudas", L(c.lang, "De esa persona tu libro no guarda préstamos ni deudas, y no invento lo que no está.", "Your book holds no loans or debts for that person, and I don't invent what isn't there."), [], "cobros.mideben");
+    return respuesta("deudas", L(c.lang,
+      `De ${p.name} tu libro sabe esto: ${p.side === "owed" ? `te debe ${c.money(p.left)}` : `le debes ${c.money(p.left)}`}${p.lastPay ? `, con el último pago el ${fmtFecha(c, p.lastPay)}` : ", sin pagos anotados todavía"}. Nada más: lo demás de su vida no vive aquí.`,
+      `Of ${p.name} your book knows this: ${p.side === "owed" ? `they owe you ${c.money(p.left)}` : `you owe them ${c.money(p.left)}`}${p.lastPay ? `, last payment ${fmtFecha(c, p.lastPay)}` : ", no payments recorded yet"}. Nothing more: the rest of their life doesn't live here.`),
+      [{ label: p.name, minor: p.left }], "cobros.mideben", 1);
+  }
+  if (/(donde vivo|where do i live)/.test(folded) || compact === "dondevivo") {
+    return respuesta("identidad", L(c.lang, "Eso no lo sé: tu libro guarda tu dinero, no tu dirección. Si me lo cuentas en una nota de tu registro, lo guardo; mientras tanto no lo invento.", "I don't know that: your book holds your money, not your address. Tell me in a note and I'll keep it; until then I won't invent it."), [], "asesor.lectura");
+  }
+  if (/(cual es mi trabajo|what is my job|where do i work)/.test(folded) || /cualesmitrabajo/.test(compact)) {
+    const sal = allLines(c).filter((l) => l.kind.startsWith("income")).slice(-1)[0];
+    return respuesta("identidad", L(c.lang,
+      `Tu libro no guarda tu trabajo${sal ? `; lo que sí ve es tu entrada, «${sal.concept}»` : ""}. No invento un oficio que no me has contado.`,
+      `Your book doesn't hold your job${sal ? `; what it does see is your income, "${sal.concept}"` : ""}. I won't invent a trade you haven't told me.`), [], "asesor.lectura");
+  }
+  if (/(tengo familia anotada|family recorded)/.test(folded) || /tengofamiliaanotada/.test(compact)) {
+    const gente = (c.state.people ?? []).filter((p) => !p.archived);
+    return respuesta("identidad", gente.length
+      ? L(c.lang, `Tienes ${gente.length} ${gente.length === 1 ? "persona anotada" : "personas anotadas"} en tu registro, con sus fechas. Quién es familia lo dices tú en cada ficha.`, `You have ${gente.length} ${gente.length === 1 ? "person" : "people"} in your register, with their dates. Who is family is yours to say on each card.`)
+      : L(c.lang, "Todavía no tienes personas anotadas en tu registro.", "You have no people in your register yet."), [], "asesor.lectura", gente.length);
+  }
+  if (/(tu guardas algo de mi|guardas algo de mi|do you keep anything about me)/.test(folded)) {
+    const gente = (c.state.people ?? []).filter((p) => !p.archived).length;
+    return respuesta("identidad", L(c.lang,
+      `Guardo tu libro y nada más: ${allLines(c).length} anotaciones, ${gente} personas en tu registro y lo que tú mismo me has confirmado. Todo vive en tu libro, se ve, se edita y se borra desde la app.`,
+      `I keep your book and nothing else: ${allLines(c).length} entries, ${gente} people in your register and what you yourself confirmed. It all lives in your book, visible, editable and erasable from the app.`), [], "asesor.lectura");
+  }
+  return null;
+}
+
 function deudasAnswer(c: Ctx, folded: string): BankResult | null {
   /* OLA 841 (acta 728-B re-medida contra la 840, eje 1): LAS
    * DEUDAS FINAS. El instrumento disparó de nuevo y el eje
@@ -29125,6 +29320,8 @@ function answerSingle(
     if (ep) return ep;
     const cd847 = composicionDeriva847(c, folded);
     if (cd847) return cd847;
+    const lp848 = libroPersona848(c, folded);
+    if (lp848) return lp848;
     const r = deudasAnswer(c, folded);
     if (r) return r;
   }

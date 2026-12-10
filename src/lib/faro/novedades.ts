@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.848",
+    date: "2026-12-10",
+    level: "menor",
+    title: { es: "El libro sobre sí mismo", en: "The Book on Itself" },
+    points: {
+      es: ["El Asesor ya contesta por qué debes tanto, con la suma a la vista, si la queda incluye lo que te deben, cuántas anotaciones y meses tienes, tu día y tu semana más caros, dónde está cada dólar y qué sabe de una persona. Lo que tu libro no sabe, tu casa o tu trabajo, lo declara: nunca lo inventa."],
+      en: ["The Advisor now answers why you owe so much, with the sum in view, whether the leftover includes what you are owed, how many entries and months you have, your most expensive day and week, where every dollar is and what it knows of a person. What your book does not know, your home or your job, it declares: it never invents it."],
+    },
+  },
+  {
     version: "1.3.847",
     date: "2026-12-10",
     level: "menor",
