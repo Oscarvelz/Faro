@@ -68,7 +68,7 @@ export function buildAvisos(state: LedgerState, lang: Lang, today: string = toda
       pinnable: true,
     });
   }
-  // Los avisos de la persona (Aviso mío): con su día y su momento, en
+  // Los avisos de la persona (Mi aviso): con su día y su momento, en
   // orden de día, después de los pagos y antes que los borradores.
   for (const c of customAvisos()) {
     out.push({

@@ -640,11 +640,11 @@ export function FaroPanel() {
           </aside>
           {pinCard ? (
             <div className={`panel-pin-card${pinCard === "out" ? " is-out" : ""}`} role="status">
-              <span className="panel-pin-card-ic"><Pin aria-hidden /></span>
-              <span className="panel-pin-card-main">
+              <span className="panel-pin-card-head">
+                <span className="panel-pin-card-ic"><Pin aria-hidden /></span>
                 <b>{L(lang, "Aviso fijado", "Notice pinned")}</b>
-                <span>{L(lang, "Queda arriba de todo en Central.", "It sits at the very top of Desk now.")}</span>
               </span>
+              <span className="panel-pin-card-text">{L(lang, "Queda arriba de todo en Central.", "It sits at the very top of Desk now.")}</span>
             </div>
           ) : null}
         </div>
@@ -861,7 +861,7 @@ function PanelFoot({ lang, form, setForm, pausedUntil, currency, onChange, onDra
       {form === "pause" ? <PauseForm lang={lang} pausedUntil={pausedUntil} onDone={done} /> : null}
       <div className="panel-foot-row">
         <button type="button" className="panel-foot-btn" aria-pressed={form === "mine"} onClick={() => setForm(form === "mine" ? null : "mine")}>
-          <PenLine aria-hidden /> {L(lang, "Aviso mío", "My notice")}
+          <PenLine aria-hidden /> {L(lang, "Mi aviso", "My notice")}
         </button>
         <button type="button" className="panel-foot-btn" aria-pressed={form === "draft"} onClick={() => setForm(form === "draft" ? null : "draft")}>
           <ListPlus aria-hidden /> {L(lang, "Borrador", "Draft")}

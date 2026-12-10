@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.840",
+    date: "2026-12-10",
+    level: "menor",
+    title: { es: "Mi aviso, y el pin en su línea", en: "My Notice, and the Pin on Its Line" },
+    points: {
+      es: ["El aviso que escribes tú se llama ahora «Mi aviso», y la tarjeta de aviso fijado trae el pin redondo en la línea del título, con el texto a todo el ancho."],
+      en: ["The notice you write yourself is now called “My notice” in Spanish too, and the pinned-notice card carries the round pin on the title line, with the text at full width."],
+    },
+  },
+  {
     version: "1.3.839",
     date: "2026-12-10",
     level: "grande",
