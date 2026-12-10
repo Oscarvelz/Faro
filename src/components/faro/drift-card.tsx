@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { CalendarPlus, ChevronDown, ChevronRight, ShieldCheck, X } from "lucide-react";
 import { useFaro } from "./provider";
 import { PiecePlate } from "./fit-pick";
@@ -12,6 +12,94 @@ import type { Lang, Line } from "@/lib/faro/types";
 import "./drift-card.css";
 
 const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
+
+/* La placa de la pieza y los tramos del texto, la forma de la
+ * casa para toda bandeja de la guardia (fallo de Oscar,
+ * 2026-12-09). */
+const plateEl = (icon?: string, color?: string) => (
+  <PiecePlate small color={color ?? "var(--faint)"} icon={icon ?? "Package"} />
+);
+const detailSegsEl = (text: string) => (
+  <span className="drift-detail">{text.split("\n").filter(Boolean).map((s, i) => (
+    <span key={i} className="drift-seg">{s}</span>
+  ))}</span>
+);
+
+/* EL DESLIZAMIENTO TAMBIÉN DESCARTA AQUÍ (fallo de Oscar,
+ * 2026-12-09, sobre su teléfono vivo): la ventana promete arriba
+ * «Desliza un aviso a la derecha para descartarlo» y las bandejas
+ * de la guardia no cumplían — una promesa que la superficie no
+ * cumple es intolerable (clase 6). El gesto es el de las filas de
+ * la ventana (el mismo mecanismo de AvisoRow): deslizar a la
+ * derecha más allá del umbral hace lo que la ✕ de la bandeja
+ * hace, callar el episodio por este mes, sin paso extra — la
+ * consecuencia es la de su propia equis, no la del área de
+ * descarte, que es de los avisos de la ventana. */
+export function useSwipeDismiss(onDismiss: () => void) {
+  const drag = useRef<{ x: number; moved: boolean } | null>(null);
+  const dragEnd = useRef(0);
+  const dxNow = useRef(0);
+  const [dx, setDx] = useState(0);
+  const [snap, setSnap] = useState(false);
+  const handlers = {
+    onPointerDown: (e: React.PointerEvent) => { if (e.button !== 0) return; drag.current = { x: e.clientX, moved: false }; dxNow.current = 0; setSnap(false); },
+    onPointerMove: (e: React.PointerEvent) => {
+      if (!drag.current) return;
+      const d = e.clientX - drag.current.x;
+      if (d > 6) drag.current.moved = true;
+      dxNow.current = Math.max(0, Math.min(d, 150));
+      setDx(dxNow.current);
+    },
+    onPointerUp: () => {
+      if (!drag.current) return;
+      const wasDrag = drag.current.moved;
+      const wasDx = dxNow.current;
+      drag.current = null;
+      dxNow.current = 0;
+      setSnap(true);
+      if (wasDx > 88) onDismiss();
+      if (wasDrag) dragEnd.current = Date.now();
+      setDx(0);
+      window.setTimeout(() => setSnap(false), 280);
+    },
+    onPointerCancel: () => { drag.current = null; setSnap(true); setDx(0); },
+    onClickCapture: (e: React.MouseEvent) => { if (Date.now() - dragEnd.current < 350 && dragEnd.current > 0) { e.preventDefault(); e.stopPropagation(); dragEnd.current = 0; } },
+  };
+  const style = dx > 0 || snap ? { transform: dx ? `translateX(${dx}px)` : undefined, transition: snap ? "transform .25s ease" : undefined } : undefined;
+  return { handlers, style, swiping: dx > 0 };
+}
+
+function DriftRow({ a, lang, display, onMute }: { a: AskAlert; lang: Lang; display: Parameters<typeof formatMoney>[1]; onMute: (id: string) => void }) {
+  const { handlers, style, swiping } = useSwipeDismiss(() => onMute(a.id));
+  return (
+    <div className={`drift-row${swiping ? " is-swiping" : ""}`} data-anchor="drift-row" {...handlers} style={style}>
+      <span className="drift-top"><span className="drift-bullet" aria-hidden>•</span><span className="drift-head">{plateEl(a.icon, a.color)}<span className="drift-titles"><span className="drift-concept">{a.concept}</span>{a.parent ? <span className="drift-parent">• {a.parent}</span> : null}</span></span>{a.amountMinor ? <b className="num">{formatMoney(a.amountMinor, display, lang)}</b> : null}<button type="button" className="drift-x" data-anchor="drift-dismiss" aria-label={L(lang, "No avisar de este episodio", "Do not flag this episode")} onClick={() => onMute(a.id)}>
+        <X aria-hidden />
+      </button></span>
+      {a.facts ? (
+        <span className="drift-facts">{a.facts.map(([k, v]) => (
+          <span key={k} className="drift-fact"><em>{k}</em><b className="num">{v}</b></span>
+        ))}</span>
+      ) : (
+        detailSegsEl(a.detail)
+      )}
+    </div>
+  );
+}
+
+function VigilRow({ c, lang, onMute, onProgram, onBook }: { c: VigilCandidate; lang: Lang; onMute: (c: VigilCandidate) => void; onProgram: (c: VigilCandidate) => void; onBook: (c: VigilCandidate) => void }) {
+  const { handlers, style, swiping } = useSwipeDismiss(() => onMute(c));
+  return (
+    <div className={`drift-row${swiping ? " is-swiping" : ""}`} data-anchor="drift-row" {...handlers} style={style}>
+      <span className="drift-top"><span className="drift-bullet" aria-hidden>•</span><span className="drift-head">{plateEl(c.icon, c.color)}<span className="drift-titles"><span className="drift-concept">{c.concept}</span>{c.parent ? <span className="drift-parent">• {c.parent}</span> : null}</span></span>{c.amountMinor ? <b className="num">{formatMoney(c.amountMinor, c.currency, lang)}</b> : null}<button type="button" className="drift-x" data-anchor="drift-dismiss" aria-label={L(lang, "No avisar de este episodio", "Do not flag this episode")} onClick={() => onMute(c)}>
+        <X aria-hidden />
+      </button></span>
+      {detailSegsEl(c.text)}
+      {c.kind === "sin-programar" ? <button type="button" className="drift-act" data-anchor="drift-schedule" onClick={() => onProgram(c)}><CalendarPlus aria-hidden />{L(lang, "Programarlo", "Schedule it")}</button> : null}
+      {c.kind === "no-llego" ? <button type="button" className="drift-act" data-anchor="drift-book" onClick={() => onBook(c)}>{L(lang, "Anotarlo hoy", "Book it today")}</button> : null}
+    </div>
+  );
+}
 
 
 /** La llave de supresión de una candidata de vigilancia(): su clase,
@@ -120,39 +208,9 @@ export function GuardRows({ drift, vigilAll, expanded }: { drift: AskAlert[]; vi
   /* 2026-12-09 (fallo de Oscar): cada bandeja lleva la placa de su
    * pieza (su icono en su color, la forma de la casa) y los textos
    * largos se separan en latidos por una línea, como el Manual:
-   * el dato trae los tramos con «\n» y aquí se presentan. */
-  const plate = (icon?: string, color?: string) => (
-    <PiecePlate small color={color ?? "var(--faint)"} icon={icon ?? "Package"} />
-  );
-  const detailSegs = (text: string) => (
-    <span className="drift-detail">{text.split("\n").filter(Boolean).map((s, i) => (
-      <span key={i} className="drift-seg"><span className="drift-dot" aria-hidden>•</span><span>{s}</span></span>
-    ))}</span>
-  );
-  const driftRow = (a: AskAlert) => (
-    <div key={a.id} className="drift-row" data-anchor="drift-row">
-      <span className="drift-top"><span className="drift-bullet" aria-hidden>•</span>{plate(a.icon, a.color)}<span className="drift-concept">{a.concept}</span>{a.amountMinor ? <b className="num">{formatMoney(a.amountMinor, ledger.settings.display, lang)}</b> : null}<button type="button" className="drift-x" data-anchor="drift-dismiss" aria-label={L(lang, "No avisar de este episodio", "Do not flag this episode")} onClick={() => muteDrift(a.id)}>
-        <X aria-hidden />
-      </button></span>
-      {a.facts ? (
-        <span className="drift-facts">{a.facts.map(([k, v]) => (
-          <span key={k} className="drift-fact"><em>{k}</em><b className="num">{v}</b></span>
-        ))}</span>
-      ) : (
-        detailSegs(a.detail)
-      )}
-    </div>
-  );
-  const vigilRow = (c: VigilCandidate) => (
-    <div key={vigilKey(c)} className="drift-row" data-anchor="drift-row">
-      <span className="drift-top"><span className="drift-bullet" aria-hidden>•</span>{plate(c.icon, c.color)}<span className="drift-concept">{c.concept}</span>{c.amountMinor ? <b className="num">{formatMoney(c.amountMinor, c.currency, lang)}</b> : null}<button type="button" className="drift-x" data-anchor="drift-dismiss" aria-label={L(lang, "No avisar de este episodio", "Do not flag this episode")} onClick={() => muteVigil(c)}>
-        <X aria-hidden />
-      </button></span>
-      {detailSegs(c.text)}
-      {c.kind === "sin-programar" ? <button type="button" className="drift-act" data-anchor="drift-schedule" onClick={() => programVigil(c)}><CalendarPlus aria-hidden />{L(lang, "Programarlo", "Schedule it")}</button> : null}
-      {c.kind === "no-llego" ? <button type="button" className="drift-act" data-anchor="drift-book" onClick={() => bookVigil(c)}>{L(lang, "Anotarlo hoy", "Book it today")}</button> : null}
-    </div>
-  );
+   * el dato trae los tramos con «\n» y aquí se presentan. Las
+   * bandejas son componentes (DriftRow / VigilRow, arriba) porque
+   * cada una guarda su propio gesto de deslizamiento. */
 
   /* 2026-12-09 (fallo de Oscar): la píldora de clase no existe.
    * Primero salió de la cabecera porque le quitaba el paso al
@@ -168,7 +226,11 @@ export function GuardRows({ drift, vigilAll, expanded }: { drift: AskAlert[]; vi
    * valioso (el primer aviso del orden fijo, entero, sin cortar)
    * y la tira de la tarjeta anuncia los demás; desplegada los
    * muestra todos. El pliegue vive en la casa que la monta. */
-  const ordered = [...driftDesc.map(driftRow), ...vigilOrdered.map(vigilRow), ...driftRest.map(driftRow)];
+  const ordered = [
+    ...driftDesc.map((a) => <DriftRow key={a.id} a={a} lang={lang} display={ledger.settings.display} onMute={muteDrift} />),
+    ...vigilOrdered.map((c) => <VigilRow key={vigilKey(c)} c={c} lang={lang} onMute={muteVigil} onProgram={programVigil} onBook={bookVigil} />),
+    ...driftRest.map((a) => <DriftRow key={a.id} a={a} lang={lang} display={ledger.settings.display} onMute={muteDrift} />),
+  ];
   return (
     <div className="drift-rows">
       {expanded ? ordered : ordered.slice(0, 1)}

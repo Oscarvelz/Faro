@@ -13963,6 +13963,11 @@ export type AskAlert = {
    * placa. Sin cara, la tarjeta usa la placa tenue de la casa. */
   icon?: string;
   color?: string;
+  /* La categoría madre, cuando el concepto es una subcategoría:
+   * la bandeja la dice callada bajo el nombre (fallo de Oscar,
+   * 2026-12-09, con el mockup que trajo). Ningún nacimiento la
+   * sella hoy: la fila la guarda y queda lista. */
+  parent?: string;
   detail: string;
   /* 1.3.543 (Oscar, con foto): el descubierto trae además sus cifras
    * como renglones con nombre — la tarjeta de Central los presenta

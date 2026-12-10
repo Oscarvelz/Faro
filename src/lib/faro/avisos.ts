@@ -29,6 +29,15 @@ export type Aviso = {
   id: string;
   kind: "due" | "drafts" | "recap" | "mine";
   title: string;
+  /** La fecha quieta bajo el título, en otra letra y sin su
+   * peso (fallo de Oscar, 2026-12-09): el título queda en una
+   * línea y el mes baja a su línea, escrito entero y con su
+   * mayúscula. */
+  sub?: string;
+  /** Las cifras como filas limpias (entró, salió, apartado),
+   * cuando el aviso las trae: la cara las presenta con su icono
+   * y su cifra a la derecha, sin prosa. */
+  facts?: { icon: "in" | "out" | "save"; label: string; value: string }[];
   body: string;
   /** Fecha de vencimiento (solo pagos): manda en el orden. */
   dueOn?: string;
@@ -79,7 +88,7 @@ export function buildAvisos(state: LedgerState, lang: Lang, today: string = toda
       id: "drafts",
       kind: "drafts",
       title: L(lang, `${drafts.length} ${drafts.length === 1 ? "borrador" : "borradores"} por revisar`, `${drafts.length} ${drafts.length === 1 ? "draft" : "drafts"} to review`),
-      body: L(lang, `El más viejo cayó el ${oldest}. Nada entra a tu libro sin que lo revises.`, `The oldest arrived on ${oldest}. Nothing enters your book without your review.`),
+      body: L(lang, `El más viejo cayó el ${oldest}.\nNada entra a tu libro sin que lo revises.`, `The oldest arrived on ${oldest}.\nNothing enters your book without your review.`),
       pinnable: true,
     });
   }
@@ -93,10 +102,16 @@ export function buildAvisos(state: LedgerState, lang: Lang, today: string = toda
     out.push({
       id: `recap:${prevKey}`,
       kind: "recap",
-      title: L(lang, `El mes que cerró (${prevKey}), en corto`, `The month that closed (${prevKey}), in short`),
+      title: L(lang, "El mes que cerró, en corto", "The month that closed, in short"),
+      sub: (() => { const mn = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { month: "long" }).format(prev); return `${mn.charAt(0).toUpperCase()}${mn.slice(1)} ${prev.getFullYear()}`; })(),
+      facts: [
+        { icon: "in", label: L(lang, "Entró", "Came in"), value: money(s.income) },
+        { icon: "out", label: L(lang, "Salió", "Went out"), value: money(s.expense) },
+        { icon: "save", label: L(lang, "Apartado a ahorros", "Set aside to savings"), value: money(s.savingsFlow) },
+      ],
       body: L(lang,
-        `Entró ${money(s.income)} y salió ${money(s.expense)}. El apartado a ahorros fue ${money(s.savingsFlow)}.`,
-        `${money(s.income)} came in and ${money(s.expense)} went out. Set aside to savings: ${money(s.savingsFlow)}.`),
+        `Entró ${money(s.income)} y salió ${money(s.expense)}.\nEl apartado a ahorros fue ${money(s.savingsFlow)}.`,
+        `${money(s.income)} came in and ${money(s.expense)} went out.\nSet aside to savings: ${money(s.savingsFlow)}.`),
       pinnable: false,
     });
   }

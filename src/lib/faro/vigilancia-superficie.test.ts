@@ -146,7 +146,7 @@ describe("vigilancia-superficie · la vigilancia propone y cumple (501)", () => 
     assert.ok(card.includes("settleProgramaDrafts"), "programarlo entra por la costura de la casa");
     assert.ok(card.includes('data-anchor="drift-schedule"'), "el botón de programar existe");
     assert.ok(card.includes('data-anchor="drift-book"'), "el botón de anotar existe");
-    assert.ok(card.includes("drift-seg") && card.includes("drift-dot"), "el texto largo va en tramos con su viñeta, sin línea divisora");
+    assert.ok(card.includes("drift-seg") && !card.includes("drift-dot"), "el texto largo va en tramos SIN marca alguna (fallo final de Oscar, 2026-12-09: «ya no quiero los bullet points»; la jerarquía la pone el tono) — repin de la ola 752 sobre el pin de la 740");
     assert.ok(!card.includes("drift-kind"), "la clase no existe como píldora: el texto ya lo dice (fallo de Oscar, ola 740)");
     assert.ok(card.includes("PiecePlate"), "cada bandeja lleva la placa de su pieza");
     assert.ok(card.indexOf("PiecePlate") < card.indexOf("drift-concept"), "la placa va junto al nombre, en su misma línea");

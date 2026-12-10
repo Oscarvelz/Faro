@@ -36,7 +36,7 @@ import { lentOf, lentState, personKey } from "./debts.ts";
 import { loansOf, loanState } from "./loans.ts";
 import { duesWindow } from "./dues.ts";
 import { lineDate, normalizeEs, parseWordNumber, repairAgentText } from "./ask2.ts";
-import type { makeNamer } from "./defaults.ts";
+import { displayName, type makeNamer } from "./defaults.ts";
 import { foldQ } from "./lexicon.ts";
 import { convertMinor, formatMoney } from "./money.ts";
 import type { CreditCard, Currency, Lang, LedgerState, Line } from "./types.ts";
@@ -1650,6 +1650,11 @@ export type VigilCandidate = {
    * (el Asesor) lo junta con espacios. */
   icon?: string;
   color?: string;
+  /* La categoría madre, cuando el concepto es una subcategoría
+   * (fallo de Oscar, 2026-12-09, con el mockup que trajo): la
+   * bandeja la dice callada bajo el nombre — «Carro» y debajo
+   * «Transporte» — para que la tarjeta se lea de un vistazo. */
+  parent?: string;
   /* LA VIGILANCIA PROPONE Y CUMPLE (1.3.501): la candidata trae
    * lo que su botón necesita para escribir sin inventar — el
    * no-llego, la línea del mes pasado que lo esperaba (srcId);
@@ -1663,6 +1668,11 @@ export type VigilCandidate = {
 export function vigilancia(state: LedgerState, key: string, lang: Lang, today: string): VigilCandidate[] {
   const out: VigilCandidate[] = [];
   const money = (n: number, cur: Currency) => formatMoney(n, cur, lang);
+  const parentFor = (categoryId: string, subId?: string) => {
+    if (!subId) return undefined;
+    const c = state.structure.categories.find((x) => x.id === categoryId);
+    return c ? displayName(c, lang) : undefined;
+  };
   // Lo que llega: la ventana de vencimientos de la casa, 7 días.
   // 1.3.496: un monto 0 es un recordatorio, no un vencimiento con
   // cifra — «vence X: $0.00» era la verruga del recordatorio (446).
@@ -1686,7 +1696,7 @@ export function vigilancia(state: LedgerState, key: string, lang: Lang, today: s
     const expected = isoOf(Number(key.split("-")[0]), Number(key.split("-")[1]), usualDay);
     out.push({
       kind: "no-llego", concept: l.concept, amountMinor: l.amountMinor, currency: l.currency, date: expected, srcId: l.id,
-      icon: subIconFor(state.structure, l.categoryId, l.subId), color: colorForLine(state.structure, l.categoryId, l.subId),
+      icon: subIconFor(state.structure, l.categoryId, l.subId), color: colorForLine(state.structure, l.categoryId, l.subId), parent: parentFor(l.categoryId, l.subId),
       text: L(lang, `«${l.concept}» solía entrar el día ${usualDay} y este mes no se ha anotado.\nSe esperaban ${money(l.amountMinor, l.currency)}.`, `"${l.concept}" usually comes in on day ${usualDay} and hasn't been recorded this month.\n${money(l.amountMinor, l.currency)} were expected.`),
     });
   }
@@ -1724,7 +1734,7 @@ export function vigilancia(state: LedgerState, key: string, lang: Lang, today: s
     const nextDate = usualDay > todayDay ? isoOf(ty, tm, usualDay) : isoOf(tm === 12 ? ty + 1 : ty, tm === 12 ? 1 : tm + 1, usualDay);
     out.push({
       kind: "sin-programar", concept: e.concept, amountMinor: median, currency: e.currency, date: nextDate, catId: e.catId, subId: e.subId,
-      icon: subIconFor(state.structure, e.catId, e.subId), color: colorForLine(state.structure, e.catId, e.subId),
+      icon: subIconFor(state.structure, e.catId, e.subId), color: colorForLine(state.structure, e.catId, e.subId), parent: parentFor(e.catId, e.subId),
       /* OLA 740 (Paquete J, fallo de Oscar, con la foto del
        * aviso): el escrito viejo era confuso y no ayudaba —
        * jerga («mediana», que además podía salir $0), ventana vaga

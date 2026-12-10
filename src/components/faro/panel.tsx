@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Bell, BellOff, BellRing, CalendarClock, ChevronDown, ChevronUp, Ear, Inbox, ListPlus, PenLine, Pin, PinOff, ScrollText, ShieldCheck, Trash2, Undo2, X } from "lucide-react";
+import { Bell, BellOff, BellRing, CalendarClock, ChevronDown, ChevronUp, Ear, Inbox, ListPlus, LogIn, LogOut, PenLine, PiggyBank, Pin, PinOff, ScrollText, ShieldCheck, Trash2, Undo2, X } from "lucide-react";
 import { Mark } from "./icons";
 import { useFaro } from "./provider";
-import { GuardRows, guardCandidates } from "./drift-card";
+import { GuardRows, guardCandidates, useSwipeDismiss } from "./drift-card";
 import { Hint } from "./hint";
 import { addCustomAviso, avisosPausedUntil, buildAvisos, customAvisos, customDueAt, pinAviso, pinnedIds, removeCustomAviso, restoreAviso, setAvisosPause, trashAviso, trashedIds, unpinAviso, type Aviso, type CustomMoment } from "@/lib/faro/avisos";
 import { addDrafts } from "@/lib/faro/drafts";
@@ -154,8 +154,13 @@ function houseFindings(lang: Lang, refresh: () => void): HouseFinding[] {
   const live = (id: string) => muted[id] !== month;
   /* El oído (solo la carcasa de Android): si no oye, los
    * borradores de las notificaciones no caen en la bandeja y el
-   * silencio parece normal. Sin puerta en el puente: la bandeja
-   * dice dónde se enciende. */
+   * silencio parece normal. Su puerta SÍ existe en el puente:
+   * requestNotices abre la pantalla del sistema que lo concede
+   * (la misma puerta de Ajustes → Avisos, con sus mismas
+   * palabras). Fallo de Oscar, 2026-12-09: la nota sin atajo era
+   * media nota; la bandeja lleva la puerta en la misma bandeja.
+   * En cáscaras sin ese método no se promete nada: la bandeja
+   * dice dónde se enciende y no trae botón. */
   const bridge = native();
   if (inAndroidApp() && bridge?.noticesState && live("oido")) {
     let granted = true;
@@ -167,6 +172,10 @@ function houseFindings(lang: Lang, refresh: () => void): HouseFinding[] {
         text: L(lang,
           "Está apagado: los borradores de tus notificaciones no caen en la bandeja.\nSe enciende en los ajustes del teléfono, en el acceso a notificaciones de Faro.",
           "It is off: drafts from your notifications do not land in the tray.\nIt is turned on in the phone settings, in Faro's notification access."),
+        door: bridge?.requestNotices ? {
+          label: L(lang, "Abrir los ajustes del sistema", "Open the system settings"),
+          run: () => { try { bridge.requestNotices?.(); } catch { /* ignore */ } window.setTimeout(refresh, 900); },
+        } : undefined,
       });
     }
   }
@@ -198,6 +207,25 @@ function houseFindings(lang: Lang, refresh: () => void): HouseFinding[] {
     });
   }
   return out;
+}
+
+/* Una bandeja de la casa: la placa ámbar de su hallazgo, sus
+ * tramos, su puerta cuando la trae y su equis. También se
+ * descarta deslizando, como toda bandeja de la guardia (fallo de
+ * Oscar, 2026-12-09): el gesto hace lo que su equis. */
+function HouseRow({ f, lang, onMute }: { f: HouseFinding; lang: Lang; onMute: (id: string) => void }) {
+  const { handlers, style, swiping } = useSwipeDismiss(() => onMute(f.id));
+  return (
+    <div className={`drift-row${swiping ? " is-swiping" : ""}`} data-anchor="house-row" {...handlers} style={style}>
+      <span className="drift-top"><span className="drift-bullet" aria-hidden>•</span><span className="drift-head"><span className="house-plate">{f.id === "oido" ? <Ear aria-hidden /> : f.id === "pausa" ? <BellOff aria-hidden /> : <BellRing aria-hidden />}</span><span className="drift-titles"><span className="drift-concept">{f.title}</span></span></span><button type="button" className="drift-x" data-anchor="house-dismiss" aria-label={L(lang, "No avisar de esto este mes", "Do not flag this again this month")} onClick={() => onMute(f.id)}>
+        <X aria-hidden />
+      </button></span>
+      <span className="drift-detail">{f.text.split("\n").filter(Boolean).map((s, i) => (
+        <span key={i} className="drift-seg">{s}</span>
+      ))}</span>
+      {f.door ? <button type="button" className="drift-act" data-anchor="house-door" onClick={f.door.run}>{f.door.label}</button> : null}
+    </div>
+  );
 }
 
 export function FaroPanel() {
@@ -234,6 +262,17 @@ export function FaroPanel() {
   // antes de mover el aviso al área de descarte (fallo de Oscar,
   // 2026-12-06: deslizar a la derecha, tras ventana de confirmación).
   const [confirmAviso, setConfirmAviso] = useState<Aviso | null>(null);
+  /* LA TARJETA QUE DICE «FIJADO» (1.3.667): fijar un aviso lo
+   * anuncia con su tarjeta centrada, 3.4s y sale sola. Se perdió
+   * en la fusión del Paquete J (la 740 tomó el panel de la copia
+   * de diseño, cuya base era anterior) y vuelve en la 752 con el
+   * resto de precisiones. */
+  const [pinCard, setPinCard] = useState<"" | "in" | "out">("");
+  const showPinCard = () => {
+    setPinCard("in");
+    window.setTimeout(() => setPinCard("out"), 3100);
+    window.setTimeout(() => setPinCard(""), 3450);
+  };
   const doDiscard = () => {
     if (!confirmAviso) return;
     if (confirmAviso.kind === "mine") removeCustomAviso(confirmAviso.id.slice(5));
@@ -277,17 +316,7 @@ export function FaroPanel() {
     } catch { /* ignore */ }
     refresh();
   };
-  const houseRow = (f: HouseFinding) => (
-    <div key={f.id} className="drift-row" data-anchor="house-row">
-      <span className="drift-top"><span className="drift-bullet" aria-hidden>•</span><span className="house-plate">{f.id === "oido" ? <Ear aria-hidden /> : f.id === "pausa" ? <BellOff aria-hidden /> : <BellRing aria-hidden />}</span><span className="drift-concept">{f.title}</span><button type="button" className="drift-x" data-anchor="house-dismiss" aria-label={L(lang, "No avisar de esto este mes", "Do not flag this again this month")} onClick={() => muteHouse(f.id)}>
-        <X aria-hidden />
-      </button></span>
-      <span className="drift-detail">{f.text.split("\n").filter(Boolean).map((s, i) => (
-        <span key={i} className="drift-seg"><span className="drift-dot" aria-hidden>•</span><span>{s}</span></span>
-      ))}</span>
-      {f.door ? <button type="button" className="drift-act" data-anchor="house-door" onClick={f.door.run}>{f.door.label}</button> : null}
-    </div>
-  );
+  const houseRow = (f: HouseFinding) => <HouseRow key={f.id} f={f} lang={lang} onMute={muteHouse} />;
   const trashed = trashedIds();
   const visible = avisos.filter((a) => !trashed.includes(a.id));
   const totalCount = visible.length + guardTotal;
@@ -502,7 +531,7 @@ export function FaroPanel() {
                 <>
                   {visible.length ? <p className="panel-swipe-hint">{L(lang, "Desliza un aviso a la derecha para descartarlo.", "Swipe a notice right to dismiss it.")}</p> : null}
                   {visible.map((a) => (
-                    <AvisoRow key={a.id} a={a} lang={lang} pinned={pins.includes(a.id)} onChange={refresh} onSwipe={() => setConfirmAviso(a)} />
+                    <AvisoRow key={a.id} a={a} lang={lang} pinned={pins.includes(a.id)} onChange={refresh} onSwipe={() => setConfirmAviso(a)} onPinned={showPinCard} />
                   ))}
                 </>
               )}
@@ -585,13 +614,22 @@ export function FaroPanel() {
             ) : null}
            </div>
           </aside>
+          {pinCard ? (
+            <div className={`panel-pin-card${pinCard === "out" ? " is-out" : ""}`} role="status">
+              <span className="panel-pin-card-ic"><Pin aria-hidden /></span>
+              <span className="panel-pin-card-main">
+                <b>{L(lang, "Aviso fijado", "Notice pinned")}</b>
+                <span>{L(lang, "Queda arriba de todo en Central.", "It sits at the very top of Desk now.")}</span>
+              </span>
+            </div>
+          ) : null}
         </div>
       ) : null}
     </>
   );
 }
 
-function AvisoRow({ a, lang, pinned, onChange, onSwipe }: { a: Aviso; lang: string; pinned: boolean; onChange: () => void; onSwipe: () => void }) {
+function AvisoRow({ a, lang, pinned, onChange, onSwipe, onPinned }: { a: Aviso; lang: string; pinned: boolean; onChange: () => void; onSwipe: () => void; onPinned: () => void }) {
   const [full, setFull] = useState(false);
   // EL DESCARTE ES UN GESTO (fallo de Oscar, 2026-12-06): se desliza
   // la fila a la derecha y la ventana de confirmación pregunta antes
@@ -630,20 +668,84 @@ function AvisoRow({ a, lang, pinned, onChange, onSwipe }: { a: Aviso; lang: stri
   // el nombre y la cifra en la línea de arriba, la fecha callada
   // debajo. El título del aviso trae «Vence el …: Nombre» en una sola
   // frase; aquí se parte en su fecha y su nombre, sin tocar la cuenta.
-  const dueParts = a.kind === "due" && /^[$C]/.test(a.body) ? a.title.split(/: (.+)/) : null;
   const iso = a.kind === "due" ? (a.title.match(/\d{4}-\d{2}-\d{2}/) || [null])[0] : null;
+  /* Todo pago vence con la misma anatomía (fallo de Oscar,
+   * 2026-12-09): también el que no trae monto — antes caía a la
+   * frase cruda «Vence el 2026-12-15: Banco», con el año y sin
+   * que se viera qué vence. Ahora el nombre manda, la pastilla
+   * dice cuándo en voz humana y la nota del monto va callada. */
+  const dueParts = a.kind === "due" && iso ? a.title.split(/: (.+)/) : null;
+  const dueAmt = dueParts && /^[$C]/.test(a.body) ? a.body : null;
   const KindIcon = a.kind === "due" ? CalendarClock : a.kind === "drafts" ? Inbox : a.kind === "mine" ? PenLine : ScrollText;
+  /* EL MISMO IDIOMA DE TEXTO (fallo de Oscar, 2026-12-09, sobre
+   * la tarjeta del mes que cerró): el cuerpo que trae latidos
+   * (el dato los trae con «\n», como las bandejas de la guardia)
+   * se presenta en el formato de la casa — cada tramo con su
+   * viñeta, a todo el ancho bajo la cabecera, con la primera
+   * viñeta debajo del icono — en lugar del párrafo corrido que
+   * dejaba un hueco bajo el icono y hablaba otro idioma que la
+   * tarjeta de abajo. */
+  const segs = !dueParts && a.body.includes("\n") ? a.body.split("\n").filter(Boolean) : null;
   const pinBtn = a.pinnable ? (
     pinned ? (
-      <button type="button" className="panel-act is-icon" aria-label={L(lang, "Desfijar", "Unpin")} onClick={() => { unpinAviso(a.id); onChange(); }}>
+      <button type="button" className="panel-pin" aria-label={L(lang, "Desfijar", "Unpin")} onClick={() => { unpinAviso(a.id); onChange(); }}>
         <PinOff aria-hidden />
       </button>
     ) : (
-      <button type="button" className="panel-act is-icon" aria-label={L(lang, "Fijar en Central", "Pin on Desk")} onClick={() => { if (pinAviso(a.id)) onChange(); else setFull(true); }}>
+      <button type="button" className="panel-pin" aria-label={L(lang, "Fijar en Central", "Pin on Desk")} onClick={() => { if (pinAviso(a.id)) { onChange(); onPinned(); } else setFull(true); }}>
         <Pin aria-hidden />
       </button>
     )
   ) : null;
+  /* LAS CIFRAS DEL MES, EN SU FORMATO LIMPIO (fallo de Oscar,
+   * 2026-12-09, como el mockup que trajo): cuando el aviso trae
+   * sus cifras como filas (entró, salió, apartado), cada una va
+   * con su icono en su tinte, su nombre y su cifra a la derecha —
+   * se lee de un vistazo, sin prosa. */
+  if (a.facts) {
+    return (
+      <div className={`panel-row has-segs${dx > 0 ? " is-swiping" : ""}`} data-anchor={`aviso-${a.kind}`} {...swipeHandlers}
+        style={dx > 0 || snap ? { transform: dx ? `translateX(${dx}px)` : undefined, transition: snap ? "transform .25s ease" : undefined } : undefined}>
+        <span className="panel-row-head">
+          <span className="panel-row-ic"><KindIcon aria-hidden /></span>
+          <span className="panel-row-titles">
+            <span className="panel-row-name">{a.title}</span>
+            {a.sub ? <span className="panel-row-sub">{a.sub}</span> : null}
+          </span>
+          {pinBtn}
+        </span>
+        <span className="panel-facts">{a.facts.map((f) => {
+          const FIcon = f.icon === "in" ? LogIn : f.icon === "out" ? LogOut : PiggyBank;
+          return (
+            <span key={f.label} className={`panel-fact is-${f.icon}`}>
+              <span className="panel-fact-ic"><FIcon aria-hidden /></span>
+              <span className="panel-fact-label">{f.label}</span>
+              <b className="panel-fact-val num">{f.value}</b>
+            </span>
+          );
+        })}</span>
+      </div>
+    );
+  }
+  if (segs) {
+    return (
+      <div className={`panel-row has-segs${dx > 0 ? " is-swiping" : ""}`} data-anchor={`aviso-${a.kind}`} {...swipeHandlers}
+        style={dx > 0 || snap ? { transform: dx ? `translateX(${dx}px)` : undefined, transition: snap ? "transform .25s ease" : undefined } : undefined}>
+        <span className="panel-row-head">
+          <span className="panel-row-ic"><KindIcon aria-hidden /></span>
+          <span className="panel-row-titles">
+            <span className="panel-row-name">{a.title}</span>
+            {a.sub ? <span className="panel-row-sub">{a.sub}</span> : null}
+          </span>
+          {pinBtn}
+        </span>
+        <span className="panel-row-segs">{segs.map((s, i) => (
+          <span key={i} className="panel-seg"><span className="panel-seg-dot" aria-hidden>•</span><span>{s}</span></span>
+        ))}</span>
+        {full ? <span className="panel-row-note">{L(lang, "Ya hay tres avisos fijados en Central: desfija uno para fijar este.", "Three notices are already pinned on Desk: unpin one to pin this one.")}</span> : null}
+      </div>
+    );
+  }
   return (
     <div className={`panel-row${dx > 0 ? " is-swiping" : ""}`} data-anchor={`aviso-${a.kind}`} {...swipeHandlers}
       style={dx > 0 || snap ? { transform: dx ? `translateX(${dx}px)` : undefined, transition: snap ? "transform .25s ease" : undefined } : undefined}>
@@ -653,10 +755,11 @@ function AvisoRow({ a, lang, pinned, onChange, onSwipe }: { a: Aviso; lang: stri
           <>
             <span className="panel-row-top">
               <span className="panel-row-name">{dueParts[1]}</span>
-              <b className="panel-row-amt num">{a.body}</b>
+              {dueAmt ? <b className="panel-row-amt num">{dueAmt}</b> : null}
             </span>
             <span className="panel-row-bot">
-              <span className="panel-row-when">{iso ? `${L(lang, "Vence", "Due")} ${whenWord(iso, lang)}` : dueParts[0]}</span>
+              <span className="panel-when-chip">{iso ? `${L(lang, "Vence", "Due")} ${whenWord(iso, lang)}` : dueParts[0]}</span>
+              {dueAmt ? null : <span className="panel-row-body">{a.body}</span>}
               {pinBtn}
             </span>
           </>

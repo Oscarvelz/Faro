@@ -50,6 +50,19 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.752",
+    date: "2026-12-09",
+    level: "grande",
+    title: {
+      es: "La guardia, con todas sus puertas",
+      en: "On guard, with all its doors",
+    },
+    points: {
+      es: ["La bandeja del oído apagado trae su puerta: «Abrir los ajustes del sistema», ahí mismo, sin salir a buscarla.", "Toda bandeja de En guardia se descarta deslizando a la derecha, como su texto promete, y fijar un aviso vuelve a anunciar su tarjeta: «Aviso fijado».", "El resumen del mes se lee en filas limpias (entró, salió, apartado) con su mes escrito entero, y los avisos de cuerpo largo se presentan en tramos, como las bandejas."],
+      en: ["The tray for the ear being off carries its door: \"Open the system settings\", right there, no hunting for it.", "Every On guard tray dismisses with a swipe to the right, as its text promises, and pinning a notice shows its card again: \"Notice pinned\".", "The month's summary reads in clean rows (came in, went out, set aside) with its month written whole, and long notices present in segments, like the trays."],
+    },
+  },
+  {
     version: "1.3.751",
     date: "2026-12-09",
     level: "grande",

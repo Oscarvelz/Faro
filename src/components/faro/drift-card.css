@@ -24,17 +24,27 @@
 .drift-row {
   display: flex; flex-direction: column; gap: 3px; width: 100%;
   padding: 11px 12px 12px;
-  background: color-mix(in oklab, var(--fg, #1c1917) 3%, transparent);
+  /* Tarjetas, no hendiduras (fallo de Oscar, 2026-12-09): la
+   * bandeja gana su superficie y su sombra hacia fuera, como
+   * las tarjetas de la ventana donde vive. */
+  background: var(--surface, #fff);
   border: 1px solid color-mix(in oklab, var(--line, rgba(127, 127, 127, 0.35)) 80%, transparent);
   border-radius: 14px;
-  box-shadow: inset 0 2px 8px rgb(0 0 0 / .13);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 8px 18px rgb(0 0 0 / .06);
+  /* El deslizamiento de descarte (fallo de Oscar, 2026-12-09):
+   * el gesto horizontal es de la bandeja, el vertical sigue
+   * siendo del área que rueda — como en las filas de la ventana. */
+  touch-action: pan-y;
 }
+.drift-row.is-swiping { box-shadow: 0 6px 18px rgb(0 0 0 / .25); }
 /* La línea de arriba lleva la clase, el concepto, la cifra y la
  * ✕; el detalle corre a todo el ancho debajo. Antes la cifra y
  * la ✕ eran columnas hermanas y reservaban su banda a todo el
  * alto del renglón: el detalle se quebraba al 60% y dejaba una
  * banda muerta a la derecha (caza de belleza, 2026-11-27). */
 .drift-top { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; }
+.drift-top > b.num { align-self: flex-start; margin-top: 2px; }
+.drift-top > .drift-x { align-self: flex-start; }
 /* El orden del renglón (fallo de Oscar, 1.3.501): viñeta, el
  * concepto primero y el problema después del guion, en su caso
  * normal — «• Salario - No llegó». */
@@ -53,8 +63,8 @@
 }
 .drift-act svg { width: 14px; height: 14px; }
 .drift-act:hover, .drift-act:active { background: var(--accent); color: var(--accent-fg, var(--bg)); }
-.drift-concept { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.drift-detail { font-size: 13px; line-height: 1.45; opacity: 0.85; }
+.drift-concept { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.15; }
+.drift-detail { font-size: 13px; line-height: 1.45; }
 /* 2026-12-09 (fallo de Oscar): los textos largos de la bandeja se
  * separan en latidos — la composición del Manual — para que la
  * lectura sea real: cada tramo su bloque con su viñeta, separado
@@ -66,8 +76,30 @@
  * propio bajo la línea de arriba (también los renglones del
  * descubierto), y cada tramo abre con su punto de viñeta. */
 .drift-row .drift-detail, .drift-row .drift-facts { margin-top: 5px; }
-.drift-seg { display: flex; gap: 8px; align-items: baseline; }
-.drift-dot { flex: none; opacity: 0.55; font-size: 11px; transform: translateY(-1px); }
+/* El eje de la viñeta (fallo de Oscar, 2026-12-09, con su línea
+ * azul sobre la foto): la viñeta y su texto se mueven a la
+ * derecha hasta que la viñeta queda alineada con el CENTRO de
+ * la placa de arriba — la placa chica mide 24, su centro cae a
+ * 12 y la viñeta se asienta sobre ese eje. */
+/* SIN VIÑETAS (fallo de Oscar, 2026-12-09, con el mockup que
+ * trajo: «ya no quiero los bullet points»): los tramos de la
+ * guardia van sin marca alguna, a todo el ancho desde el borde,
+ * y la jerarquía la pone el tono — el primer tramo va en la
+ * tinta entera y los que siguen van callados, para que el
+ * segundo no choque en importancia con el de arriba. La
+ * cabecera gana su línea callada: la categoría madre junto al
+ * nombre tras un puntito, y la placa centrada contra la línea.
+ * LA MARCA DE BARRA, PROBADA Y RECHAZADA (fallo de Oscar,
+ * 2026-12-09: «No. That look bad.»): la barra corta en el
+ * color de la pieza, a ras del borde de la placa y con el
+ * texto alineado al nombre, se construyó y se fotografió la
+ * misma noche y no pasó su ojo; los tramos quedan sin marca,
+ * como estaban. */
+.drift-seg { display: block; color: var(--muted, #57534e); }
+.drift-seg:first-child { color: var(--fg, #1c1917); }
+.drift-head { display: flex; align-items: center; gap: .6rem; flex: 1; min-width: 0; }
+.drift-titles { display: flex; flex-direction: row; align-items: baseline; gap: 7px; min-width: 0; }
+.drift-parent { font-size: .8rem; color: var(--muted, #57534e); flex: none; }
 /* 2026-12-09 (fallo de Oscar): sin línea divisora visible entre
  * los tramos — basta el espacio y la viñeta de cada punto. La
  * raya fina queda solo en los renglones de cifras del
