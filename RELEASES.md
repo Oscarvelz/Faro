@@ -6224,6 +6224,17 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.746 — 2026-12-09
+
+MENOR. Clase 4 del examen sellado, par proyeccion→contrafactual: las dos mitades caídas servían en sustancia.
+
+- S-contrafactual-02 («si corto los cigarros, que son 35 al mes, ¿cuánto hago en un año?»): la capacidad sumaba los $35 como gasto suelto y la proyección lo leía como apartado. La capacidad ahora cede el escenario de apagar en su cabeza (verbo de apagar + cuánto + junto/ahorro/hago o el horizonte, sin verbo de comprar o pagar), y el contrafactual cuenta el monto traído con su cadencia: $35 al mes, $420 en un año, en los dos idiomas.
+- S-contrafactual-07 («si dejo el súper, en dos años cuánto junto?»): la puerta del contrafactual solo oía el marco entero «dejo de gastar». La forma desnuda (verbo de apagar + cuánto + junto/ahorro o el horizonte) ahora entra, resuelve el ciudadano y lo mide: el Súper de este libro, $240 al mes. Y el veredicto aprende el horizonte nombrado: «en dos años» son $5,760, no la cifra de un año; igual con meses («en 6 meses»). La cadencia del monto traído («120 dólares al año») no se confunde con el horizonte: pide «en/in» delante.
+- La guarda de la forma desnuda: sin ciudadano que resuelva y sin monto traído, el turno cede en vez de nombrar una ausencia que no midió; las formas con su marco entero conservan su cero dicho y su nombre suelto (U5 y CF-07 intactos: la puerta desnuda excluye los marcos canónicos).
+- Colateral medida: S-respaldo-11, que callaba en los dos idiomas, ahora la sirve el contrafactual con su cifra (solo falta el literal sellado «.00»).
+- Banco de construcción: banco-contrafactual-formas 6 → 8 (CFF-07 y CFF-08, las dos formas del examen en el libro de la familia), 8·0·0.
+- Corrida completa red746: suite 4.521 en sustancia (el único fallo del grupo 04 es mutaciones.test.ts cortado por el tiempo del archivo bajo carga; en aislamiento pasa 2/2), typecheck en su base de 3, regresión 2.331·0·0, formas 517·0·0, quemado 326·519·85 con las tres entradas cambiadas mejoradas en sustancia (las dos del par y S-respaldo-11).
+
 ## 1.3.745 — Clase 4: la suma traída y la suma afirmada son de la calculadora (2026-12-09)
 
 - El par factibilidad→calculadora del MAPA-CLASE4-733 (S-calculadora-02, S-calculadora-08): no era colisión de doctrina. Las dos formas traen montos para sumarlos, y la capacidad los caminaba como un gasto que juzgar (en la 08 sumaba hasta el resultado afirmado: $1,450).
