@@ -11830,8 +11830,20 @@ function estacionalidadAnswer(c: Ctx, folded: string): BankResult | null {
   // «which month do i spend the most») moría fuera — y comparar
   // disfrazaba la segunda con su «mejor mes». La puerta ahora pide la
   // forma (un mes) y el tema (el gasto), en las palabras de la calle.
-  if (!/(en que mes|que mes|cual mes|which month|expensive month|mes (mas caro|de mas gasto|mas fuerte)|gasto por mes|estacional|temporada|season)/.test(folded)) return null;
-  if (!/(gasto|gasta|gaste|gastar|compro|compra|se me va|se va|se me fue|se fue|spend|spent|dinero|money|sale|salio|caro|expensive)/.test(folded)) return null;
+  /* OLA 755 (examen sellado, clase 4, S-estacionalidad-03): LA FORMA
+   * DESNUDA DEL EXTREMO — «¿cuál es mi mes fuerte?», "which is my
+   * heaviest month?" callaban enteras: la puerta pedía el andamiaje
+   * («en qué mes», «gasto») y el superlativo desnudo no lo trae,
+   * aunque «mes fuerte» es la palabra PROPIA de esta familia (sus
+   * veredictos dicen «tu mes más fuerte»). El superlativo del mes
+   * ES el tema: la forma desnuda entra sin pedir la palabra del
+   * gasto. Y la compuesta del espécimen («…mes fuerte y cuál es mi
+   * media por mes?») perdía su primera mitad en ese silencio y la
+   * servía promedio sola; con la pierna viva, la compuesta sirve
+   * las dos cifras con el sello de la primera pierna. */
+  const bare755 = /(mes (mas )?(fuerte|suave)\b|heaviest month|strongest month|biggest month|softest month|lightest month)/.test(folded);
+  if (!bare755 && !/(en que mes|que mes|cual mes|which month|expensive month|mes (mas caro|de mas gasto|mas fuerte)|gasto por mes|estacional|temporada|season)/.test(folded)) return null;
+  if (!bare755 && !/(gasto|gasta|gaste|gastar|compro|compra|se me va|se va|se me fue|se fue|spend|spent|dinero|money|sale|salio|caro|expensive)/.test(folded)) return null;
   /* REGLA DE 50 DE ESTACIONALIDAD (2026-12-03): dos cesiones
    * en la cabeza. La pregunta por la MEDIA a secas es de
    * promedio — «¿cuál es mi media de gasto por mes?» se

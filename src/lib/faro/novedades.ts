@@ -50,6 +50,19 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.755",
+    date: "2026-12-09",
+    level: "menor",
+    title: {
+      es: "Tu mes fuerte, preguntado a secas",
+      en: "Your strongest month, asked plainly",
+    },
+    points: {
+      es: ["Preguntar «¿cuál es mi mes fuerte?» a secas ya no cae en silencio: el Asesor contesta con ese mes y su cifra, y si lo preguntas junto con tu media por mes, trae las dos cosas."],
+      en: ["Asking \"which is my heaviest month?\" plainly no longer meets silence: the Advisor answers with that month and its figure, and if you ask it together with your monthly average, it brings both."],
+    },
+  },
+  {
     version: "1.3.754",
     date: "2026-12-09",
     level: "menor",

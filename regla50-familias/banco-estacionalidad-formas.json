@@ -66,5 +66,37 @@
    ],
    "sustancia": "La confirmación del mes nombrado contra el año del gasto (S-estacionalidad-07 del examen sellado): no; el mes más fuerte fue septiembre con $600 de gasto y agosto sumó $300. La corona neta de comparar no contesta esta forma."
   }
+ },
+ {
+  "clase": "formas",
+  "familia": "estacionalidad",
+  "id": "ETF-06",
+  "es": "¿cuál es mi mes fuerte?",
+  "en": "which is my heaviest month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "estacionalidad",
+   "cifras": [
+    "$600",
+    "$337.50"
+   ],
+   "sustancia": "OLA 755 (S-estacionalidad-03): la forma desnuda del extremo — el superlativo del mes sin andamiaje de gasto; septiembre manda con $600 y la media por mes anotado es $337.50, las dos cifras en el veredicto de la familia."
+  }
+ },
+ {
+  "clase": "formas",
+  "familia": "estacionalidad",
+  "id": "ETF-07",
+  "es": "contando este mes, ¿cuál es mi mes fuerte y cuál es mi media por mes?",
+  "en": "counting this month, which is my heaviest month and what's my monthly average?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "estacionalidad",
+   "cifras": [
+    "$600",
+    "$337.50"
+   ],
+   "sustancia": "OLA 755 (S-estacionalidad-03): la compuesta sirve las dos mitades con el sello de la primera pierna: el mes fuerte ($600) y la media ($337.50); antes la primera pierna callaba y promedio servía sola la media."
+  }
  }
 ]
