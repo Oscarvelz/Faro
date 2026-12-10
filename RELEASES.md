@@ -6224,6 +6224,15 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.778 — 2026-12-10
+Tres olas publicadas juntas (776 a 778), la cola de la clase 4 del examen sellado tras la 1.3.775.
+
+- Ola 776 (historia→figurada, S-figurada-13): «¿Estoy limpio o todavía hay?» se juzga contra los pagos que vienen: la figura gana su brazo en la respuesta figurada, que corre antes que la suma total, y contesta cuánto queda y si alcanza a cubrir lo que viene ($290.01 libres, $74.99 por venir, $215.02 tras ellos). La forma desnuda «¿estoy limpio?» sigue con el total, por el fallo del Hueco 5. Banco figurada-formas suma FGF-06.
+- Ola 777 (total→gustos, S-gustos-06, mitad ES): «¿Cuánto me queda pa gustos según la regla?» la robaba la voz de «cuanto me queda pa» de la suma total; la suma cede en su cabeza cuando la frase pide lo que queda pa/para gustos, y contesta la familia de gustos con la regla cruzada ($385 de capacidad, $450 el número entero). Banco gustos-formas suma GUF-10.
+- Ola 778 (factibilidad→hipotetico, S-hipotetico-06): «si gasto 40 en pizza 25 en birra y 15 en hielo» lo sumaba la capacidad como un solo gasto de $80 contra lo programado, y en inglés callaba. La capacidad cede la figura entera (si/if + verbo de gasto + dos o más piezas monto-en-nombre) SOLO cuando la frase no trae pregunta de capacidad: la lista con «¿me alcanza?» o «could I afford it?» sigue siendo el chequeo asentado que suma las piezas (la corrida red777 cazó la cesión ancha en esa forma de banco y en 9 mutaciones suyas, y la cesión quedó angostada con su veto). El hipotético rescata la lista junto a su puerta del resto, tras la maquinaria firmada: base $750.01 menos los $80 por piezas ($40, $25 y $15) = $670.01, con la nota del supuesto. Banco hipotetico-formas suma HPF-08.
+
+Corrida red778 (en el pod, contra la base red777): suite 4.522 · 4.520 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 550·0·0, quemado 329·519·82 — figurada-13 ya no cae; gustos-06 e hipotetico-06 cambian de caída (su familia ya sirve; queda el literal de formato retirado). Novedades menor 776, 777 y 778.
+
 ## 1.3.775 — 2026-12-10
 Doce olas publicadas juntas (764 a 775): once curas de la clase 4 del examen sellado y la ola de la casa que mandó Oscar desde su teléfono.
 - **Ola 764 · historia→comparar (S-comparar-02), cura real:** la comparación de dos gastos con su «o» / "or" la sirve comparar cuando hay marca comparativa, verbo de gasto y las dos mitades se resuelven en el libro; sin marca comparativa no hay cesión. Banco comparar-formas 4→5.
