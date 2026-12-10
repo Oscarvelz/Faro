@@ -97,6 +97,37 @@ export function washForInk(hex?: string): string {
   return `#${h(r)}${h(g)}${h(b)}`;
 }
 
+/** LA PLACA DE NOCHE (fallo de Oscar, 2026-12-10, con su foto
+ * de la bandeja de la guardia): en los temas de noche el lavado
+ * de día es un cuadro casi blanco pegado sobre la oscuridad —
+ * brilla como una etiqueta y los colores pálidos se lavan
+ * dentro de él. La placa de noche conserva el dato (el matiz
+ * de la pieza) en su forma de noche: un tinte oscuro del color
+ * sobre el suelo de la noche, y el glifo en el color aclarado
+ * hasta que se lee sobre ese tinte (contraste ≥ 3). El suelo
+ * es el de la casa de noche (#0b0d10, entre el tron y el
+ * genérico); cada tema pone su marco alrededor, como ya hace
+ * con el lavado de día. */
+export function nightPlate(hex?: string): { bg: string; ink: string } {
+  const base = hex && /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : "#d7e6dc";
+  let r = parseInt(base.slice(1, 3), 16);
+  let g = parseInt(base.slice(3, 5), 16);
+  let b = parseInt(base.slice(5, 7), 16);
+  const GROUND: [number, number, number] = [11, 13, 16];
+  const mix = (v: number, i: number) => Math.round(v * 0.2 + GROUND[i] * 0.8);
+  const h = (n: number) => n.toString(16).padStart(2, "0");
+  const bg = `#${h(mix(r, 0))}${h(mix(g, 1))}${h(mix(b, 2))}`;
+  let ink = base;
+  for (let step = 0; step < 14; step += 1) {
+    if (contrast(ink, bg) >= 3) break;
+    r = Math.round(r + (255 - r) * 0.22);
+    g = Math.round(g + (255 - g) * 0.22);
+    b = Math.round(b + (255 - b) * 0.22);
+    ink = `#${h(r)}${h(g)}${h(b)}`;
+  }
+  return { bg, ink };
+}
+
 /** WCAG relative luminance. */
 export function luminance(color: string): number {
   const c = rgbOf(color);

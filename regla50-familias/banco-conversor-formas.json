@@ -101,5 +101,21 @@
    ],
    "sustancia": "OLA 708, el control del camino viejo: el monto en dígitos con su moneda pegada se sigue leyendo igual."
   }
+ },
+ {
+  "id": "CVF-08",
+  "familia": "conversor",
+  "tipo": "responde",
+  "es": "a 37 el dólar, ¿cuánto son 200 dólares?",
+  "en": "at 37 to the dollar, how much is 200 dollars?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conversor",
+   "cifras": [
+    "C$7,324.86",
+    "36.6243"
+   ],
+   "sustancia": "OLA 772 (S-conversor-08): la tasa dicha en la frase no se negocia ni es un monto. El conversor la aparta del conteo de montos (la calculadora los sumaba: $237), convierte con la tasa DEL LIBRO (36.6243 → C$7,324.86) y la nombra en el veredicto: la tasa se cambia en la Mesa, no en la pregunta. El destino no se nombra en la frase: «a 37 el dólar» ya dice el par de la casa."
+  }
  }
 ]

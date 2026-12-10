@@ -116,5 +116,20 @@
    ],
    "sustancia": "OLA 746 (la forma de S-contrafactual-07): el verbo de apagar sin el marco entero («si dejo el súper», «if I drop») resuelve el ciudadano y lo mide ($240 al mes en este libro), y el horizonte nombrado manda en el veredicto: dos años son $5,760, no la cifra de un año."
   }
+ },
+ {
+  "id": "CFF-09",
+  "familia": "contrafactual",
+  "tipo": "responde",
+  "es": "deja de contar 50 al mes de taxi, cuánto al año?",
+  "en": "say I cut 50 a month on taxis, how much a year?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "contrafactual",
+   "cifras": [
+    "$600"
+   ],
+   "sustancia": "OLA 768 (S-contrafactual-06): el imperativo español y el supuesto inglés («deja de contar…», \"say I cut…\") apagan con la misma figura del «si corto» de la 746 — monto traído con su cadencia ($50 al mes) y la pregunta del horizonte — pero la puerta pedía el «si» o el «if»: la española caía a la ausencia de historia («no tienes movimientos en Taxi») y la inglesa callaba. Con las dos voces en la figura desnuda, el brazo del monto traído sirve: $50 al mes son $600 en un año."
+  }
  }
 ]

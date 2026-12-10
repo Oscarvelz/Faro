@@ -1,0 +1,62 @@
+[
+ {
+  "id": "CGF-01",
+  "familia": "cargo",
+  "tipo": "responde",
+  "es": "me salió algo de amazon, ¿qué compré?",
+  "en": "something from amazon showed up, what did I buy?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "cargo",
+   "cifras": [
+    "$75"
+   ],
+   "sustancia": "OLA 765 (S-cargo-01): la pregunta por la compra nombra la tienda y pide el qué; la puerta de cargo pedía la palabra «cargo» y la forma caía a la suma de historia (ES) o al silencio (EN). Entra por su figura (marco de compra + tienda del libro nombrada) y la identificación dice la línea entera: Auriculares, $75, 2026-10-14, entretenimiento, Amazon."
+  }
+ },
+ {
+  "id": "CGF-02",
+  "familia": "cargo",
+  "tipo": "responde",
+  "es": "¿cuál fue mi compra en Amazon?",
+  "en": "what was my Amazon purchase?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "cargo",
+   "cifras": [
+    "$75"
+   ],
+   "sustancia": "OLA 765: la misma figura con el marco «cuál fue mi compra» / \"what was my purchase\" y la tienda nombrada: sirve la misma identificación."
+  }
+ },
+ {
+  "id": "CGF-03",
+  "familia": "cargo",
+  "tipo": "vecina",
+  "es": "¿qué compré?",
+  "en": "how much did I spend?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "historia",
+   "cifras": [
+    "$965"
+   ],
+   "sustancia": "Vecina de la 765: sin tienda nombrada no hay identificación que hacer; la suma de historia sigue mandando. La forma inglesa desnuda «what did I buy?» calla hoy (historia no la oye sin tienda): queda asentada como hueco vecino en el acta, no fijada aquí."
+  }
+ },
+ {
+  "id": "CGF-04",
+  "familia": "cargo",
+  "tipo": "vecina",
+  "es": "¿cuánto gasté en Amazon?",
+  "en": "how much did I spend on Amazon?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "historia",
+   "cifras": [
+    "$75"
+   ],
+   "sustancia": "Vecina de la 765: el «cuánto» con la tienda nombrada pide la suma, no la identificación; historia la sigue sirviendo."
+  }
+ }
+]

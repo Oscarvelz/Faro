@@ -15,7 +15,8 @@ import { displayName, markUserVis } from "@/lib/faro/defaults";
 import { categoryColor, subColorFor } from "@/lib/faro/colors";
 import { namedIconFor, subIconFor } from "@/lib/faro/faces";
 import { uid } from "@/lib/faro/money";
-import { inkOn, washForInk } from "@/lib/faro/palette";
+import { inkOn, nightPlate, washForInk } from "@/lib/faro/palette";
+import { NIGHT_THEMES } from "@/lib/faro/types";
 import { SUB_GROUPS, groupOf, libraryOf, libraryOff, normName, poolName, restoreLibrary } from "@/lib/faro/subs";
 import { FREQ_BOUNDS, cadenceLabel, customFreqsFor, customToken, dropFreq, intervalOf, rememberFreq, sameCadence, type FreqUnit } from "@/lib/faro/cadence";
 import { BrandMark, Glyph, LOOK_ICONS, SubMark } from "./icons";
@@ -73,6 +74,7 @@ const iconLabel = (name: string, lang: string) => (ICON_WORDS[name]?.[lang === "
 /** "Color e íconos": the colour (quick set, Personalizado, Mis colores, ● ACTUAL on its header line) and the Faro icons. */
 function LookView({ look, lang, q, onDone, onInk }: { look: Look; lang: string; q: string; onDone?: () => void; onInk: (hex: string | null) => void }) {
   const [draft, setDraft] = useState<string | null>(null);
+  const night = useNightPlate();
   const ink = draft ?? look.color;
   const needle = normName(q);
   const icons = needle ? LOOK_ICONS.filter((name) => normName(iconWords(name, lang)).includes(needle)) : LOOK_ICONS;
@@ -88,7 +90,7 @@ function LookView({ look, lang, q, onDone, onInk }: { look: Look; lang: string; 
         {icons.length ? (
           <div className="look-icons fit-look-icons">
             {icons.map((name) => (
-              <button key={name} type="button" data-icon={name} aria-pressed={look.glyph === name} aria-label={iconLabel(name, lang)} title={iconLabel(name, lang)} style={{ ["--ink" as string]: ink, background: washForInk(ink), color: inkOn(washForInk(ink)) }} onClick={() => { look.onGlyph(name); }}><Glyph name={name} /></button>
+              <button key={name} type="button" data-icon={name} aria-pressed={look.glyph === name} aria-label={iconLabel(name, lang)} title={iconLabel(name, lang)} style={{ ["--ink" as string]: ink, ...plateStyle(ink, night) }} onClick={() => { look.onGlyph(name); }}><Glyph name={name} /></button>
             ))}
           </div>
         ) : <p className="fit-empty">{L(lang, "Nada coincide", "No matches")}</p>}
@@ -103,9 +105,25 @@ function LookView({ look, lang, q, onDone, onInk }: { look: Look; lang: string; 
  * itself: Estructura's tree, the pickers, Compras. With onClick it becomes the door to the icon
  * picker — tapping the face to change the face, the gesture the category's colour ball set.
  */
-export function PiecePlate({ color, icon, small, onClick, label }: { color: string; icon: string; small?: boolean; onClick?: () => void; label?: string }) {
+/* LA PLACA SEGÚN EL CIELO (fallo de Oscar, 2026-12-10): de
+ * día la placa es el lavado claro de siempre; en los temas de
+ * noche es el tinte oscuro de su color (nightPlate), porque el
+ * lavado claro brilla como una etiqueta sobre la oscuridad y
+ * los colores pálidos se lavan dentro de él. El dato no
+ * cambia — el matiz de la pieza — solo su forma de noche. */
+export function plateStyle(color: string, night: boolean): { background: string; color: string } {
+  if (night) { const p = nightPlate(color); return { background: p.bg, color: p.ink }; }
   const wash = washForInk(color);
-  const style = { background: wash, color: inkOn(wash) };
+  return { background: wash, color: inkOn(wash) };
+}
+
+export function useNightPlate(): boolean {
+  const { session } = useFaro();
+  return !!session && NIGHT_THEMES.includes(session.ledger.settings.theme);
+}
+
+export function PiecePlate({ color, icon, small, onClick, label }: { color: string; icon: string; small?: boolean; onClick?: () => void; label?: string }) {
+  const style = plateStyle(color, useNightPlate());
   const glyph = <Glyph name={icon} className={small ? "size-3.5" : "size-4"} />;
   if (onClick) return <button type="button" className={"piece-plate" + (small ? " is-sm" : "")} style={style} aria-label={label} onClick={onClick}>{glyph}</button>;
   return <span className={"piece-plate" + (small ? " is-sm" : "")} style={style} aria-hidden>{glyph}</span>;
@@ -119,14 +137,14 @@ export function IconPick({ value, color, onPick }: { value: string; color: strin
   useIdleClear(q, () => setQ(""));
   const needle = normName(q);
   const icons = needle ? LOOK_ICONS.filter((name) => normName(iconWords(name, lang)).includes(needle)) : LOOK_ICONS;
-  const wash = washForInk(color);
+  const plate = plateStyle(color, useNightPlate());
   return (
     <div className="icon-pick">
       <input className="field" value={q} placeholder={L(lang, "Buscar ícono", "Search icons")} aria-label={L(lang, "Buscar ícono", "Search icons")} onFocus={selectAllOnFocus} onChange={(e) => setQ(e.target.value)} />
       {icons.length ? (
         <div className="look-icons icon-pick-grid">
           {icons.map((name) => (
-            <button key={name} type="button" data-icon={name} aria-pressed={value === name} aria-label={iconLabel(name, lang)} title={iconLabel(name, lang)} style={{ ["--ink" as string]: color, background: wash, color: inkOn(wash) }} onClick={() => onPick(name)}><Glyph name={name} /></button>
+            <button key={name} type="button" data-icon={name} aria-pressed={value === name} aria-label={iconLabel(name, lang)} title={iconLabel(name, lang)} style={{ ["--ink" as string]: color, background: plate.background, color: plate.color }} onClick={() => onPick(name)}><Glyph name={name} /></button>
           ))}
         </div>
       ) : <p className="fit-empty">{L(lang, "Nada coincide", "No matches")}</p>}

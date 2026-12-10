@@ -70,5 +70,52 @@
    ],
    "sustancia": "OLA 697 (vecina de remesas): la última remesa dice su fecha en las dos formas, palabras e ISO entre paréntesis, para cotejarla contra el comprobante."
   }
+ },
+ {
+  "id": "RMF-06",
+  "familia": "remesas",
+  "tipo": "responde",
+  "es": "dame el resumen de mis envíos",
+  "en": "give me the rundown on my transfers home",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "remesas",
+   "cifras": [
+    "$450",
+    "$300",
+    "$200"
+   ],
+   "sustancia": "OLA 766 (S-remesas-01): el resumen pedido por su nombre caía a la suma del mes de historia (ES) y al silencio (EN); el relato también lo tomaba por su boca del resumen. La suma y el relato ceden la figura y el patrón sirve el resumen entero: Mamá $450 (3 envíos), Papá $300 (2), por meses 2 en septiembre y 3 en octubre, el último a Papá el 18 de octubre de 2026 por $200, total $750."
+  }
+ },
+ {
+  "id": "RMF-07",
+  "familia": "remesas",
+  "tipo": "responde",
+  "es": "más o menos cuánto le mando a la familia cada mes",
+  "en": "roughly how much do I send the family each month",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "remesas",
+   "cifras": [
+    "$375"
+   ],
+   "sustancia": "OLA 766 (S-remesas-05): la familia como destino colectivo no es una persona — la suma por persona la declaraba desconocida (EN) y la suma de historia resolvía «familia» como un ciudadano ausente (ES). La figura (cuánto + mandar + familia + cada mes) entra al patrón y su promedio se mide solo sobre los meses con envíos: $750 entre 2 meses = $375, y se dice así."
+  }
+ },
+ {
+  "id": "RMF-08",
+  "familia": "remesas",
+  "tipo": "vecina",
+  "es": "¿cuánto gasté en envíos este mes?",
+  "en": "how much did I spend on remittances this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "historia",
+   "cifras": [
+    "$500"
+   ],
+   "sustancia": "Vecina de la 766: el «cuánto gasté» con el ciudadano de los envíos pide la suma del mes, no el patrón; historia la sigue sirviendo."
+  }
  }
 ]

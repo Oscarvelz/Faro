@@ -130,5 +130,20 @@
    ],
    "sustancia": "El año del gasto del súper (S-deriva-08 del examen sellado): octubre de 2026 con $320, contra una media de $217.86 por mes anotado; la forma española con «se me fue» es de estacionalidad como su gemela inglesa, no la corona neta de comparar."
   }
+ },
+ {
+  "id": "DRF-11",
+  "familia": "deriva",
+  "tipo": "responde",
+  "es": "¿qué cobro dejó de llegar?",
+  "en": "which charge stopped coming in?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "deriva",
+   "cifras": [
+    "$30"
+   ],
+   "sustancia": "OLA 773 (S-deriva-06): el cobro que dejó de llegar es la ausencia de la deriva — la serie regular que lleva más de paso y medio sin volver — y la agenda lo leía como cobros futuros (ES) y el cargo como una identificación (EN). El cargo cede la figura, la deriva la sirve con su aviso de ausencia («Gimnasio» no llegó: la última vez fue el 5 de agosto de 2026, $30; solía caer cada 31 días y ya pasaron 78), y sin ausencia medida lo dice. La figura se escribe con el tallo reparado: «llegar» llega a las puertas como «llega»."
+  }
  }
 ]

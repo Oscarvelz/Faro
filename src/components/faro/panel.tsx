@@ -316,7 +316,12 @@ export function FaroPanel() {
     } catch { /* ignore */ }
     refresh();
   };
-  const houseRow = (f: HouseFinding) => <HouseRow key={f.id} f={f} lang={lang} onMute={muteHouse} />;
+  /* Los hallazgos de la casa piden la misma confirmación que
+   * las bandejas de la guardia (fallo de Oscar, 2026-12-10):
+   * su ✕ y su deslizamiento abren la ventana, y el callar se
+   * hace al confirmar. */
+  const [confirmHouse, setConfirmHouse] = useState<HouseFinding | null>(null);
+  const houseRow = (f: HouseFinding) => <HouseRow key={f.id} f={f} lang={lang} onMute={() => setConfirmHouse(f)} />;
   const trashed = trashedIds();
   const visible = avisos.filter((a) => !trashed.includes(a.id));
   const totalCount = visible.length + guardTotal;
@@ -608,6 +613,25 @@ export function FaroPanel() {
                   <div className="panel-confirm-row">
                     <button type="button" className="panel-act is-quiet" onClick={() => setConfirmAviso(null)}>{L(lang, "Cancelar", "Cancel")}</button>
                     <button type="button" className="panel-act" onClick={doDiscard}>{confirmAviso.kind === "mine" ? L(lang, "Borrar", "Delete") : L(lang, "Descartar", "Dismiss")}</button>
+                  </div>
+                </div>
+              </div>
+            ) : null}
+            {confirmHouse ? (
+              <div className="panel-confirm-scrim" role="presentation" onClick={() => setConfirmHouse(null)}>
+                <div className="panel-confirm" role="alertdialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+                  {/* La campana callada junto a la pregunta: el
+                      hallazgo se calla, no se borra — la ventana
+                      lo dice, como la de los avisos dice dónde
+                      queda lo suyo. */}
+                  <div className="panel-confirm-head">
+                    <span className="panel-row-ic"><BellOff aria-hidden /></span>
+                    <p>{L(lang, "¿Descartar este aviso?", "Dismiss this notice?")}</p>
+                  </div>
+                  <p className="panel-confirm-where">{L(lang, "Se calla por este mes y vuelve solo el mes que viene, mientras su condición viva.", "It stays quiet for this month and comes back on its own next month, while its condition lives.")}</p>
+                  <div className="panel-confirm-row">
+                    <button type="button" className="panel-act is-quiet" onClick={() => setConfirmHouse(null)}>{L(lang, "Cancelar", "Cancel")}</button>
+                    <button type="button" className="panel-act" data-anchor="house-confirm-yes" onClick={() => { muteHouse(confirmHouse.id); setConfirmHouse(null); }}>{L(lang, "Descartar", "Dismiss")}</button>
                   </div>
                 </div>
               </div>

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { contrast, dedupe, deltaE, hexToHsv, hsvToHex, inkOn, minGap, parseHex, pushRecent, washForInk, INK_DARK, INK_LIGHT } from "./palette.ts";
+import { contrast, dedupe, deltaE, hexToHsv, hsvToHex, inkOn, luminance, minGap, nightPlate, parseHex, pushRecent, washForInk, INK_DARK, INK_LIGHT } from "./palette.ts";
 import { PALETTE, tronize } from "./colors.ts";
 
 // The quick set ColorPick shows (kept in sync with color-pick.tsx QUICK).
@@ -47,6 +47,19 @@ test("quick set: subset of the old palette, clearly apart in raw, day bubble and
   // and it is a real improvement over the 24
   assert.ok(minGap(PALETTE, washForInk) < 0.02);
   assert.deepEqual(dedupe(QUICK, 0.035, [(c) => c, washForInk, tronize]), QUICK);
+});
+
+test("night plate: the tint is dark, the glyph reads on it (≥ 3), and the hue survives — pale yellows included (Oscar, 2026-12-10)", () => {
+  for (const c of [...QUICK, "#f2d13c", "#e8e3b5", "#123a6d", "#000000", "#ffffff"]) {
+    const p = nightPlate(c);
+    assert.ok(luminance(p.bg) < 0.06, `${c}: el tinte es de noche (${p.bg})`);
+    assert.ok(contrast(p.ink, p.bg) >= 3, `${c}: el glifo se lee (${p.ink} sobre ${p.bg} = ${contrast(p.ink, p.bg)})`);
+    const [h0] = hexToHsv(c)!;
+    const [h1] = hexToHsv(p.ink)!;
+    assert.ok(Math.abs(h0 - h1) < 12 || Math.min(h0, h1) < 4, `${c}: el matiz manda en la tinta (${h0} → ${h1})`);
+  }
+  const fb = nightPlate("var(--faint)");
+  assert.ok(luminance(fb.bg) < 0.06 && contrast(fb.ink, fb.bg) >= 3, "sin color de pieza, la placa de noche cae a su neutro legible");
 });
 
 test("removed colours stay valid colours (old data keeps them)", () => {

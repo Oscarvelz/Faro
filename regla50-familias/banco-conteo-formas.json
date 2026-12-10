@@ -55,5 +55,23 @@
    ],
    "sustancia": "Gemela de CTF-03 (ola 725): la misma forma de total con otro concepto; el Gimnasio se cobró 2 veces en total (3 de septiembre y 3 de octubre, $25.00)."
   }
+ },
+ {
+  "id": "CNF-05",
+  "familia": "conteo",
+  "tipo": "responde",
+  "es": "pago como 5 cuotas, ¿no?",
+  "en": "I pay like 5 dues, right?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "conteo",
+   "cifras": [
+    "3",
+    "$49.99",
+    "$9.99",
+    "$25"
+   ],
+   "sustancia": "OLA 770 (S-conteo-05): la cuenta afirmada de las cuotas no trae «cuántas»: trae un número dicho y su «¿no?». La confirmación leía el 5 como $5 y corregía contra el gasto del mes (EN); el conteo ni entraba sin su «cuántas» (ES). La confirmación cede la figura (pagar en presente + número + la palabra de la cuota) y el conteo la juzga con su lista: no son 5, son 3 — Internet $49.99, Música $9.99 y Gimnasio $25. Con la cuenta bien dicha, la misma rama confirma."
+  }
  }
 ]

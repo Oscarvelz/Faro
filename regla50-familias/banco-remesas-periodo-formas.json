@@ -97,5 +97,52 @@
   },
   "familia": "remesas-periodo",
   "id": "RPF-07"
+ },
+ {
+  "id": "RPF-08",
+  "familia": "remesas-periodo",
+  "tipo": "responde",
+  "es": "¿cuánto llevo mandado en lo que va del año?",
+  "en": "what's my total sent home year to date?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "remesas-periodo",
+   "cifras": [
+    "$750",
+    "5"
+   ],
+   "sustancia": "OLA 767 (S-remesas-periodo-04): la española recibía el gasto entero del año de historia ($1,000) por su «cuánto llevo» de la puerta 5, y la inglesa caía a la identidad como un nombre no encontrado. La figura (verbo de envío + ventana + nadie nombrado) cede en las puertas de la suma y en la identidad, periodOf lee «year to date» como este año, y la suma del período sirve: $750 en 5 envíos."
+  }
+ },
+ {
+  "id": "RPF-09",
+  "familia": "remesas-periodo",
+  "tipo": "responde",
+  "es": "septiembre, ¿cuánto se fue en envíos?",
+  "en": "How much did I send in September?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "remesas-periodo",
+   "cifras": [
+    "$250",
+    "2"
+   ],
+   "sustancia": "OLA 767 (S-remesas-periodo-07): la mitad española caía a la suma coloquial de historia («cuánto se fue» + el ciudadano), que servía el agregado de Envíos con la palabra «gastos»; la inglesa ya se servía. Con la cesión de la misma figura, la suma del período sirve las dos: septiembre, $250 en 2 envíos."
+  }
+ },
+ {
+  "id": "RPF-10",
+  "familia": "remesas-periodo",
+  "tipo": "vecina",
+  "es": "¿cuánto le mandé a mamá en septiembre?",
+  "en": "how much did I send mom in September?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "remesas",
+   "cifras": [
+    "$150"
+   ],
+   "sustancia": "Vecina de la 767: con la persona resuelta, la suma por persona manda sobre el período (paso 7b) y las cesiones de la 767 no corren — su guarda pide que nadie resuelto venga en la frase."
+  }
  }
 ]

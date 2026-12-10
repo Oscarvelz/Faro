@@ -70,5 +70,22 @@
    ],
    "sustancia": "OLA 695: aun pegado al fin del mes, lo que viene al día siguiente entra en el veredicto — el día ajusta y el mes no cierra, y las dos cosas se dicen."
   }
+ },
+ {
+  "id": "FCF-06",
+  "familia": "factibilidad",
+  "tipo": "responde",
+  "es": "¿Voy a poder cubrir todo lo que tengo programado este mes?",
+  "en": "Will I be able to cover everything I've got scheduled this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "factibilidad",
+   "cifras": [
+    "$49.99",
+    "$700",
+    "-$69.99"
+   ],
+   "sustancia": "OLA 775 (S-factibilidad-03): el «¿voy a poder cubrir todo lo programado?» no trae un gasto: trae el mes que viene y pide su juicio. La historia lo sumaba como gasto del mes (ES) y en inglés callaba. La factibilidad lo camina desde la queda de hoy y nombra el tropiezo con su cadena: tras el Internet de $49.99 del 28 (ya contado en la queda), Cuota del carro de $700 del 30 deja el saldo en -$69.99; el mes cierra en $230.01 — el problema es el día, no el mes. La voz inglesa se oye con su forma reparada («able» llega como «vale»)."
+  }
  }
 ]

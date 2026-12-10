@@ -50,6 +50,162 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.775",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "¿Alcanza para todo lo programado?",
+      en: "Does It Cover Everything Scheduled?",
+    },
+    points: {
+      es: ["«¿Voy a poder cubrir todo lo que tengo programado este mes?» ya se camina entero: si algo deja el saldo en negativo, se nombra esa obligación y su día. Antes se leía como el gasto del mes."],
+      en: ["“Will I be able to cover everything I've got scheduled this month?” now walks the whole month: if something leaves the balance negative, that obligation and its day are named. Before, it was read as the month's spending."],
+    },
+  },
+  {
+    version: "1.3.774",
+    date: "2026-12-10",
+    level: "grande",
+    title: {
+      es: "La guardia, cuidada en la noche y al descartar",
+      en: "The Guard, Cared for at Night and on Dismissal",
+    },
+    points: {
+      es: ["En los temas de noche, las placas de las piezas ya no son un cuadro claro pegado sobre la oscuridad: son el tinte oscuro de su propio color, con su icono legible encima.", "Descartar un aviso de En guardia, con la ✕ o deslizándolo, ahora pide tu confirmación antes: la ventana dice que se calla por este mes y vuelve solo el que viene."],
+      en: ["In the night themes, piece plates are no longer a light square pasted onto the dark: they are the dark tint of their own colour, with their icon readable on top.", "Dismissing an On guard notice, with the ✕ or by swiping, now asks for your confirmation first: the window says it stays quiet for this month and comes back on its own next month."],
+    },
+  },
+  {
+    version: "1.3.773",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "El cobro que dejó de llegar, nombrado",
+      en: "The Charge That Stopped Coming In, Named",
+    },
+    points: {
+      es: ["«¿Qué cobro dejó de llegar?» ya se contesta con el aviso de ausencia: qué serie era, cuándo cayó la última vez, su monto y su paso. Antes se leía como los cobros que vienen."],
+      en: ["“Which charge stopped coming in?” now gets the absence flag: which series it was, when it last landed, its amount and its rhythm. Before, it was read as the charges coming up."],
+    },
+  },
+  {
+    version: "1.3.772",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "La tasa dicha no manda",
+      en: "A Stated Rate Doesn't Rule",
+    },
+    points: {
+      es: ["«A 37 el dólar, ¿cuánto son 200 dólares?» ya convierte con la tasa de tu Mesa (y la nombra), no con la traída ni sumando los dos números. La tasa se cambia en la Mesa, no en la pregunta."],
+      en: ["“At 37 to the dollar, how much is 200 dollars?” now converts at your desk's rate (and names it), not at the stated one or by adding the two numbers. The rate is changed at the desk, not in the question."],
+    },
+  },
+  {
+    version: "1.3.771",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Cómo enseñarme una palabra",
+      en: "How to Teach Me a Word",
+    },
+    points: {
+      es: ["«¿Cómo hago pa que me entiendas cuando digo “la vieja”?» ya se contesta con la explicación entera: usa la palabra en una pregunta, yo te pregunto de vuelta a qué se refiere, tocas su tarjeta y con tu confirmación queda aprendida."],
+      en: ["“How do I get you to understand me when I say ‘la vieja’?” now gets the full explanation: use the word in a question, I ask you back what it refers to, you tap its card and with your confirmation it's learned."],
+    },
+  },
+  {
+    version: "1.3.770",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "La cuenta de las cuotas, juzgada",
+      en: "The Dues Count, Judged",
+    },
+    points: {
+      es: ["«Pago como 5 cuotas, ¿no?» ya se juzga como cuenta: no son 5, son las que son, con su lista y sus montos. Antes el 5 se leía como dinero y se corregía contra el gasto del mes."],
+      en: ["“I pay like 5 dues, right?” is now judged as a count: it's not 5, it's however many there are, with their list and amounts. Before, the 5 was read as money and corrected against the month's spending."],
+    },
+  },
+  {
+    version: "1.3.769",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Un envío repartido, parte por parte",
+      en: "A Split Send, Part by Part",
+    },
+    points: {
+      es: ["«Voy a mandar 60 pa mamá, 25 pa los cipotes y 15 pa la luz» ya se lee como un envío partido: el total ($100) y cada parte con su destino, con la propuesta de la remesa abajo. Antes se juzgaba como un solo gasto."],
+      en: ["“I'm gonna send 60 for mom, 25 for the kids and 15 for the light bill” now reads as one split send: the total ($100) and each part with its destination, with the remittance proposal below. Before, it was judged as a single spend."],
+    },
+  },
+  {
+    version: "1.3.768",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Apagar un gasto, dicho en imperativo",
+      en: "Switching Off a Spend, Said as an Order",
+    },
+    points: {
+      es: ["«Deja de contar 50 al mes de taxi, ¿cuánto al año?» ya hace la cuenta del mundo sin ese gasto ($600 en un año): antes contestaba que no había taxis en el libro, o no contestaba."],
+      en: ["“Say I cut 50 a month on taxis, how much a year?” now works out the world without that spend ($600 in a year): before, it answered that there were no taxis in the book, or didn't answer."],
+    },
+  },
+  {
+    version: "1.3.767",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Los envíos, por su ventana",
+      en: "Sends, by Their Window",
+    },
+    points: {
+      es: ["«¿Cuánto llevo mandado en lo que va del año?» y «septiembre, ¿cuánto se fue en envíos?» ya suman solo los envíos de esa ventana: antes salía el gasto entero del período o el agregado del mes."],
+      en: ["“What's my total sent home year to date?” and “how much did I send in September?” now add up only that window's sends: before, the period's whole spending or the month's aggregate came out."],
+    },
+  },
+  {
+    version: "1.3.766",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Las remesas: su resumen y su promedio",
+      en: "Remittances: Their Summary and Their Average",
+    },
+    points: {
+      es: ["«Dame el resumen de mis envíos» ya cuenta el patrón entero (a quién, cuánto, los envíos por mes y el último), y «¿cuánto le mando a la familia cada mes?» contesta el promedio medido solo sobre los meses con envíos."],
+      en: ["“Give me the rundown on my transfers home” now tells the whole pattern (to whom, how much, the sends by month and the last one), and “how much do I send the family each month?” answers with the average measured only over the months with sends."],
+    },
+  },
+  {
+    version: "1.3.765",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "«¿Qué compré?», con la tienda nombrada",
+      en: "“What Did I Buy?”, With the Store Named",
+    },
+    points: {
+      es: ["Si nombras la tienda («me salió algo de Amazon, ¿qué compré?»), el Asesor identifica la compra con su nombre, su monto y su fecha: antes sumaba la tienda entera o no contestaba."],
+      en: ["If you name the store (“something from Amazon showed up, what did I buy?”), the Advisor identifies the purchase with its name, amount and date: before, it added up the whole store or didn't answer."],
+    },
+  },
+  {
+    version: "1.3.764",
+    date: "2026-12-10",
+    level: "menor",
+    title: {
+      es: "Comparar dos gastos, preguntado de frente",
+      en: "Comparing Two Expenses, Asked Straight",
+    },
+    points: {
+      es: ["«¿En qué gasté más, en comida o en gasolina?» ya compara los dos lados y dice cuál gana y por cuánto: antes sumaba un solo lado y la comparación quedaba a medias."],
+      en: ["“Food or gas, which did I spend more on?” now compares both sides and says which one wins and by how much: before, it added up just one side and the comparison was left half done."],
+    },
+  },
+  {
     version: "1.3.763",
     date: "2026-12-09",
     level: "menor",

@@ -31,10 +31,13 @@ const detailSegsEl = (text: string) => (
  * de la guardia no cumplían — una promesa que la superficie no
  * cumple es intolerable (clase 6). El gesto es el de las filas de
  * la ventana (el mismo mecanismo de AvisoRow): deslizar a la
- * derecha más allá del umbral hace lo que la ✕ de la bandeja
- * hace, callar el episodio por este mes, sin paso extra — la
- * consecuencia es la de su propia equis, no la del área de
- * descarte, que es de los avisos de la ventana. */
+ * derecha más allá del umbral pide lo que la ✕ de la bandeja
+ * pide — la confirmación de GuardRows, desde el fallo de Oscar
+ * del 2026-12-10: deslizó una bandeja y se fue sin ningún
+ * mensaje, y el descarte por error no tiene vuelta en el mes.
+ * La consecuencia sigue siendo la de su propia equis (callar el
+ * episodio por este mes), no la del área de descarte, que es de
+ * los avisos de la ventana. */
 export function useSwipeDismiss(onDismiss: () => void) {
   const drag = useRef<{ x: number; moved: boolean } | null>(null);
   const dragEnd = useRef(0);
@@ -69,11 +72,11 @@ export function useSwipeDismiss(onDismiss: () => void) {
   return { handlers, style, swiping: dx > 0 };
 }
 
-function DriftRow({ a, lang, display, onMute }: { a: AskAlert; lang: Lang; display: Parameters<typeof formatMoney>[1]; onMute: (id: string) => void }) {
-  const { handlers, style, swiping } = useSwipeDismiss(() => onMute(a.id));
+function DriftRow({ a, lang, display, onMute }: { a: AskAlert; lang: Lang; display: Parameters<typeof formatMoney>[1]; onMute: (a: AskAlert) => void }) {
+  const { handlers, style, swiping } = useSwipeDismiss(() => onMute(a));
   return (
     <div className={`drift-row${swiping ? " is-swiping" : ""}`} data-anchor="drift-row" {...handlers} style={style}>
-      <span className="drift-top"><span className="drift-bullet" aria-hidden>•</span><span className="drift-head">{plateEl(a.icon, a.color)}<span className="drift-titles"><span className="drift-concept">{a.concept}</span>{a.parent ? <span className="drift-parent">• {a.parent}</span> : null}</span></span>{a.amountMinor ? <b className="num">{formatMoney(a.amountMinor, display, lang)}</b> : null}<button type="button" className="drift-x" data-anchor="drift-dismiss" aria-label={L(lang, "No avisar de este episodio", "Do not flag this episode")} onClick={() => onMute(a.id)}>
+      <span className="drift-top"><span className="drift-bullet" aria-hidden>•</span><span className="drift-head">{plateEl(a.icon, a.color)}<span className="drift-titles"><span className="drift-concept">{a.concept}</span>{a.parent ? <span className="drift-parent">• {a.parent}</span> : null}</span></span>{a.amountMinor ? <b className="num">{formatMoney(a.amountMinor, display, lang)}</b> : null}<button type="button" className="drift-x" data-anchor="drift-dismiss" aria-label={L(lang, "No avisar de este episodio", "Do not flag this episode")} onClick={() => onMute(a)}>
         <X aria-hidden />
       </button></span>
       {a.facts ? (
@@ -143,6 +146,17 @@ export function guardCandidates(ledger: Parameters<typeof driftCandidates>[0], l
  */
 export function GuardRows({ drift, vigilAll, expanded }: { drift: AskAlert[]; vigilAll: VigilCandidate[]; expanded: boolean }) {
   const { session, lang, commit } = useFaro();
+  /* EL DESCARTE PIDE SU CONFIRMACIÓN (fallo de Oscar,
+   * 2026-12-10, con su foto de la bandeja):
+   * deslizó una tarjeta a la derecha y se descartó sin
+   * ningún mensaje confirmatorio, y un descarte por error
+   * no tiene vuelta en el mes. Los avisos de la ventana
+   * piden la suya desde el 2026-12-06; las bandejas de la
+   * guardia piden la misma, con su consecuencia dicha en
+   * la ventana: el episodio se calla por este mes y vuelve
+   * solo el que viene. La ✕ y el deslizamiento comparten
+   * la puerta, como comparten la consecuencia. */
+  const [pending, setPending] = useState<{ concept: string; run: () => void } | null>(null);
   if (!session) return null;
   const ledger = session.ledger;
   const today = todayIso();
@@ -159,6 +173,8 @@ export function GuardRows({ drift, vigilAll, expanded }: { drift: AskAlert[]; vi
       (s) => ({ ...s, settings: { ...s.settings, vigilMuted: [...(s.settings.vigilMuted ?? []).filter((x) => x !== k), k] } }),
       L(lang, "Aviso quitado por este mes", "Flag removed for this month"));
   };
+  const askDrift = (a: AskAlert) => setPending({ concept: a.concept, run: () => muteDrift(a.id) });
+  const askVigil = (c: VigilCandidate) => setPending({ concept: c.concept, run: () => muteVigil(c) });
   /* LA VIGILANCIA PROPONE Y CUMPLE (1.3.501, fallo de Oscar):
    * la tarjeta ya no promete — hace. El sin-programar gana su
    * botón «Programarlo»: el programa mensual nace por la costura
@@ -227,13 +243,31 @@ export function GuardRows({ drift, vigilAll, expanded }: { drift: AskAlert[]; vi
    * y la tira de la tarjeta anuncia los demás; desplegada los
    * muestra todos. El pliegue vive en la casa que la monta. */
   const ordered = [
-    ...driftDesc.map((a) => <DriftRow key={a.id} a={a} lang={lang} display={ledger.settings.display} onMute={muteDrift} />),
-    ...vigilOrdered.map((c) => <VigilRow key={vigilKey(c)} c={c} lang={lang} onMute={muteVigil} onProgram={programVigil} onBook={bookVigil} />),
-    ...driftRest.map((a) => <DriftRow key={a.id} a={a} lang={lang} display={ledger.settings.display} onMute={muteDrift} />),
+    ...driftDesc.map((a) => <DriftRow key={a.id} a={a} lang={lang} display={ledger.settings.display} onMute={askDrift} />),
+    ...vigilOrdered.map((c) => <VigilRow key={vigilKey(c)} c={c} lang={lang} onMute={askVigil} onProgram={programVigil} onBook={bookVigil} />),
+    ...driftRest.map((a) => <DriftRow key={a.id} a={a} lang={lang} display={ledger.settings.display} onMute={askDrift} />),
   ];
   return (
     <div className="drift-rows">
       {expanded ? ordered : ordered.slice(0, 1)}
+      {pending ? (
+        <div className="drift-confirm-scrim" role="presentation" onClick={() => setPending(null)}>
+          <div className="drift-confirm" role="alertdialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+            {/* El escudo de la guardia junto a la pregunta, en
+                su misma línea, como manda la ley de envoltorio
+                para toda ventana. */}
+            <div className="drift-confirm-head">
+              <span className="drift-confirm-ic"><ShieldCheck aria-hidden /></span>
+              <p>{L(lang, "¿Descartar este aviso?", "Dismiss this notice?")}</p>
+            </div>
+            <p className="drift-confirm-where">{L(lang, `«${pending.concept}» se calla por este mes y vuelve solo el mes que viene: no se borra nada de tu libro.`, `"${pending.concept}" stays quiet for this month and comes back on its own next month: nothing is deleted from your book.`)}</p>
+            <div className="drift-confirm-row">
+              <button type="button" className="panel-act is-quiet" onClick={() => setPending(null)}>{L(lang, "Cancelar", "Cancel")}</button>
+              <button type="button" className="panel-act" data-anchor="drift-confirm-yes" onClick={() => { pending.run(); setPending(null); }}>{L(lang, "Descartar", "Dismiss")}</button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -56,5 +56,22 @@
    ],
    "sustancia": "OLA 727: la gemela sin «me» de la forma sellada, con la forma inglesa corriente; la misma puerta y las mismas tres cifras."
   }
+ },
+ {
+  "id": "CMF-05",
+  "familia": "comparar",
+  "tipo": "responde",
+  "es": "comida o gasolina, ¿en qué gasté más este mes?",
+  "en": "food or gas, which did I spend more on this month?",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "comparar",
+   "cifras": [
+    "$350",
+    "$60",
+    "$290"
+   ],
+   "sustancia": "OLA 764 (S-comparar-02): la mitad española caía a historia por su «qué gasté» y la lista servía un solo lado (Gasolina, $60); la comparación de dos ciudadanos con su comparativo cede entera en las tres puertas de historia (lista, suma desnuda y suma de la puerta 5). La mitad inglesa ya se servía. Control en el mismo banco de formas: sin comparativo, «¿cuánto gasté en comida o en gasolina?» sigue siendo la suma unida de historia con sus dos partes."
+  }
  }
 ]

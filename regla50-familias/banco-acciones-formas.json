@@ -87,5 +87,23 @@
    ],
    "sustancia": "OLA 696 (vecina de acciones): el «what's» inglés con su par de monedas es la misma conversión que el «how much is» — la puerta del conversor lo oye y la identidad de la línea de $170 no lo roba."
   }
+ },
+ {
+  "id": "ACF-07",
+  "familia": "acciones",
+  "tipo": "responde",
+  "es": "voy a mandar 60 pa mamá, 25 pa los cipotes y 15 pa la luz",
+  "en": "I'm gonna send 60 for mom, 25 for the kids and 15 for the light bill",
+  "esperada": {
+   "tipo": "responde",
+   "familia": "acciones",
+   "cifras": [
+    "$100",
+    "$60",
+    "$25",
+    "$15"
+   ],
+   "sustancia": "OLA 769 (S-acciones-02): la declaración de envío repartido (tres montos, tres destinos) la sumaba la capacidad como UN gasto de $100 y juzgaba si alcanzaba (ES), y en inglés callaba porque la intención no oía «gonna». La capacidad cede la figura entera (intención + verbo de envío + dos o más montos y destinos), la intención oye «gonna», y acciones gana la forma del reparto junto a las de la 696: un envío partido, dicho parte por parte con su destino ($60 pa Mamá, $25 pa los cipotes, $15 pa la luz), el total al frente y la propuesta de la remesa a Mamá abajo. Nada se envía solo."
+  }
  }
 ]
