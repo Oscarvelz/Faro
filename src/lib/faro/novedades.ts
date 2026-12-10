@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.844",
+    date: "2026-12-10",
+    level: "menor",
+    title: { es: "Lo que falta y lo vencido", en: "What's Left and What's Overdue" },
+    points: {
+      es: ["El Asesor ya contesta qué te queda por pagar este mes, cuáles son tus pagos pendientes, si tienes cobros o pagos vencidos y cuánto te toca cobrar, cada cuenta con su total y lo vencido nombrado vencido. También quiénes te deben, si alguien ya te pagó o está atrasado, y si ya te pagaron el salario."],
+      en: ["The Advisor now answers what you have left to pay this month, what your pending payments are, whether you have overdue collections or payments, and how much you're due to collect, each count with its total and the overdue named overdue. Also who owes you, whether someone already paid you or is behind, and whether your salary already landed."],
+    },
+  },
+  {
     version: "1.3.843",
     date: "2026-12-10",
     level: "menor",

@@ -3180,7 +3180,7 @@ function recenciaAnswer(c: Ctx, folded: string): BankResult | null {
   // mes → sí, con su fecha y su día de la semana; es de un
   // mes anterior → «todavía no», con la fecha de la última;
   // el libro no trae nada con ese nombre → se declara.
-  const arrivalVerb = /(cayo|callo|entro|llego|aparecio|se reflejo|reflejo|depositaron|deposito el|has (it|the|my) .* (arrived|come in|landed)|did (it|the|my) .* (arrive|come in)|come in yet|arrived yet|been deposited)/.test(folded);
+  const arrivalVerb = /(me pagaron|pagaron el|cayo|callo|entro|llego|aparecio|se reflejo|reflejo|depositaron|deposito el|has (it|the|my) .* (arrived|come in|landed)|did (it|the|my) .* (arrive|come in)|come in yet|arrived yet|been deposited)/.test(folded);
   const arrivalShape = arrivalVerb
     && (/\bya\b/.test(folded)
       || /(revisa|checa|fijate|confirmame|revisame|verifica|ensename|muestrame) si/.test(folded)
@@ -4112,6 +4112,62 @@ function agendaAnswer(c: Ctx, folded = ""): BankResult {
   const mesNombradoAg = Object.keys(MES_IDX_AG).filter((m) => new RegExp(`\\b${m}\\b`).test(folded)).map((m) => MES_IDX_AG[m])[0] ?? -1;
   if (mesNombradoAg >= 0 && mesNombradoAg !== mesActualAg) {
     return faltaDe("La agenda lee las fechas que el libro trae guardadas — el nextDue de cada cuota y las ocurrencias de este ciclo — y lo que vencerá en otro mes no se puede proyectar desde ahí: ese dato todavía no vive en tu libro.", "The agenda reads the dates your book actually holds — each due's stored date and this cycle's occurrences — and what will fall in another month can't be projected from those: that datum doesn't live in your book yet.");
+  }
+  /* OLA 844 (acta 728-B re-medida, ejes 2 y 3): LO QUE FALTA Y
+   * LO VENCIDO, CON SU TOTAL. «¿Qué me queda por pagar este
+   * mes?», «¿cuáles son mis pagos pendientes?», «¿tengo cobros
+   * atrasados?», «¿cuánto tengo que cobrar este mes?» callaban:
+   * la ventana servía lo próximo, no la cuenta de lo que falta.
+   * La misma ventana única, por su lado como manda la 623: lo
+   * vencido se nombra vencido y entra en lo pendiente, porque
+   * pendiente es; la cuota sin monto modelado se nombra aparte,
+   * nunca sumada en cero. */
+  {
+    const f844 = folded.replace(/[^a-z0-9]/g, "");
+    const venc844 = /(cobros?|pagos?) (vencidos?|atrasados?)|(vencidos?|atrasados?) (de )?(cobro|pago)/.test(folded)
+      || /tengo(cobros|pagos)(vencidos|atrasados)/.test(f844)
+      || /(overdue (collections?|payments?)|(collections?|payments?) overdue)/.test(folded);
+    const cobrar844 = /(cuanto (tengo que|me toca) cobrar?|cuanto me tienen que pagar|me tienen que pagar este mes|how much (do i have to collect|am i owed this month|should i collect))/.test(folded);
+    const pend844 = /((que|what)[^?]{0,12}queda por pagar|queda por pagar este mes|pagos? me quedan?|pendientes? de pago|pagos? pendientes?|debo pagar todavia|todavia (debo|tengo que) pagar|que (me )?falta (por )?pagar|what('s| is) (left|still) to pay|payments? (still )?(pending|left)|pending payments?|still have to pay)/.test(folded)
+      && !/(prestamo|prestamos|loan|tarjeta|card)/.test(folded)
+      /* LF-32: «¿cuánto me queda por pagar?» sin mes es la deuda
+       * entera que falta, casa de deudas; con el mes nombrado o
+       * con el qué, es lo pendiente de la agenda. */
+      && !(/^(¿|\s)*(cuanto|how much)\b[^?]*(queda por pagar|left to pay)/.test(folded) && !/(este mes|this month)/.test(folded));
+    if (venc844 || cobrar844 || pend844) {
+      const side844 = cobrar844 || /(cobro|collection)/.test(folded) || /tengocobros/.test(f844) ? "cobrar" : "pagar";
+      const [y844, m844] = c.key.split("-").map(Number);
+      const finMes844 = `${c.key}-${String(new Date(y844, m844, 0).getDate()).padStart(2, "0")}`;
+      const wide844 = duesWindow(c.state, 366, c.today).slice().sort((a, b) => a.on.localeCompare(b.on))
+        .filter((d) => side844 === "cobrar" ? d.kind === "lent" : d.kind !== "lent");
+      const esteMes844 = /(este mes|this month)/.test(folded);
+      const rows844 = venc844 ? wide844.filter((d) => d.on < c.today)
+        : wide844.filter((d) => d.on <= (esteMes844 || cobrar844 ? finMes844 : finMes844));
+      const con844 = rows844.filter((d) => d.amt !== null);
+      const sin844 = rows844.filter((d) => d.amt === null);
+      const total844 = con844.reduce((a, d) => a + (d.amt ?? 0), 0);
+      const vencidas844 = rows844.filter((d) => d.on < c.today).length;
+      const lista844 = rows844.slice(0, 5).map((d) => `«${d.name}» ${d.amt === null ? L(c.lang, "sin cuota anotada", "with no installment recorded") : c.money(d.amt)} (${fmtFecha(c, d.on)}${d.on < c.today && !venc844 ? L(c.lang, ", vencido", ", overdue") : ""})`).join(", ");
+      const cola844 = rows844.length > 5 ? L(c.lang, ` Y ${rows844.length - 5} más.`, ` And ${rows844.length - 5} more.`) : "";
+      const sinTxt844 = sin844.length ? L(c.lang, ` Aparte, ${sin844.length === 1 ? "una deuda trae su día sin monto de cuota" : `${sin844.length} deudas traen su día sin monto de cuota`}: no entra${sin844.length === 1 ? "" : "n"} en la suma.`, ` Apart from that, ${sin844.length === 1 ? "one debt carries its day with no installment amount" : `${sin844.length} debts carry their day with no installment amount`}: not in the sum.`) : "";
+      if (!rows844.length) return { kind: "answer", family: "agenda",
+        verdict: venc844
+          ? (side844 === "cobrar" ? L(c.lang, "No tienes ningún cobro vencido: nadie te debe con la fecha ya pasada.", "You have no overdue collection: nobody owes you past their date.") : L(c.lang, "No tienes ningún pago vencido: nada de lo que pagas trae la fecha ya pasada.", "You have no overdue payment: nothing you pay is past its date."))
+          : (side844 === "cobrar" ? L(c.lang, "Este mes no te toca cobrar nada con fecha: ningún préstamo tuyo vence en el mes.", "This month you have nothing dated to collect: none of your loans falls due this month.") : L(c.lang, "No te queda ningún pago pendiente este mes: la ventana de Cobros está vacía hasta el fin del mes.", "You have no payment left pending this month: the Collections window is empty through the end of the month.")),
+        pieces: [], note: null, source: ["cobros.cuotas"], lines: 0,
+        actions: reportDoor(c, "central.pagos", "Ver los pagos que se acercan", "See the payments coming up") };
+      return { kind: "answer", family: "agenda",
+        verdict: venc844
+          ? (side844 === "cobrar"
+            ? L(c.lang, `Sí: ${rows844.length === 1 ? "un cobro vencido" : `${rows844.length} cobros vencidos`}${con844.length ? ` por ${c.money(total844)}` : ""}: ${lista844}.${cola844}${sinTxt844}`, `Yes: ${rows844.length === 1 ? "one overdue collection" : `${rows844.length} overdue collections`}${con844.length ? ` for ${c.money(total844)}` : ""}: ${lista844}.${cola844}${sinTxt844}`)
+            : L(c.lang, `Sí: ${rows844.length === 1 ? "un pago vencido" : `${rows844.length} pagos vencidos`}${con844.length ? ` por ${c.money(total844)}` : ""}: ${lista844}.${cola844}${sinTxt844}`, `Yes: ${rows844.length === 1 ? "one overdue payment" : `${rows844.length} overdue payments`}${con844.length ? ` for ${c.money(total844)}` : ""}: ${lista844}.${cola844}${sinTxt844}`))
+          : (side844 === "cobrar"
+            ? L(c.lang, `Este mes te toca cobrar ${c.money(total844)}${vencidas844 ? `, con ${vencidas844 === 1 ? "un cobro ya vencido" : `${vencidas844} cobros ya vencidos`} dentro` : ""}: ${lista844}.${cola844}${sinTxt844}`, `This month you're due to collect ${c.money(total844)}${vencidas844 ? `, with ${vencidas844 === 1 ? "one collection already overdue" : `${vencidas844} collections already overdue`} in it` : ""}: ${lista844}.${cola844}${sinTxt844}`)
+            : L(c.lang, `Te quedan ${c.money(total844)} por pagar hasta el fin del mes${vencidas844 ? `, con ${vencidas844 === 1 ? "una vencida" : `${vencidas844} vencidas`} dentro` : ""}: ${lista844}.${cola844}${sinTxt844}`, `You have ${c.money(total844)} left to pay through the end of the month${vencidas844 ? `, with ${vencidas844 === 1 ? "one overdue" : `${vencidas844} overdue`} in it` : ""}: ${lista844}.${cola844}${sinTxt844}`)),
+        pieces: con844.slice(0, 5).map((d) => ({ label: `${d.name} · ${fmtFecha(c, d.on)}`, minor: d.amt ?? 0 })),
+        note: null, source: ["cobros.cuotas", "central.gastare"], lines: rows844.length,
+        actions: reportDoor(c, "central.pagos", "Ver los pagos que se acercan", "See the payments coming up") };
+    }
   }
   /* OLA 733 (clase 4 del examen sellado): EL PAGO MÍNIMO DE LA
    * TARJETA NOMBRADA, CON SU DÍA — «¿cuánto es el pago mínimo
@@ -20318,6 +20374,46 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
     };
     if (/(a quienes|a quien todo|a quien le|who (have i|did i))/.test(folded) && /(prest|lent|lend)/.test(folded) && !/(me prest|me ha prest|me han prest|lent me|loaned me|\bmas\b|\bmenos\b|\bmost\b|\bleast\b)/.test(folded)) return roster841("owed");
     if (/(a quienes (les )?debo|who do i owe money to)/.test(folded.trim()) && !/(mas|menos|most|least)/.test(folded)) return roster841("owe");
+    /* OLA 844 (eje 2): QUIÉNES ME DEBEN Y LA PERSONA QUE PAGA.
+     * «¿Quiénes me deben?» es la lista de la 841 por su otra
+     * cara. «¿El Primo ya me pagó?» y «¿está atrasado?» se
+     * responden de sus eventos y de la ventana: lo pagado con
+     * su última fecha, lo que queda, y atrasado solo si su
+     * fecha ya pasó con saldo. Sin persona resuelta en el
+     * libro, la puerta no inventa a nadie. */
+    if (/(quienes me deben|quien todo me debe|who owes me money|who all owes me)/.test(folded) && !/(mas|menos|most|least)/.test(folded)) return roster841("owed");
+    if (/(ya me pago|me pago ya|ha pagado|esta atrasad[oa]|anda atrasad[oa]|has .* paid me|paid me (yet|back)|is .* (late|overdue|behind))/.test(folded) && !/(salario|sueldo|salary|nomina|payroll|pagaron)/.test(folded)) {
+      const gente844 = peopleOf(c.state, "owed", c.today);
+      const p844 = gente844.find((p) => foldQ(p.name).split(/[^a-z0-9]+/).filter((w) => w.length >= 3).some((w) => new RegExp(`(^|[^a-z0-9])${w}([^a-z0-9]|$)`).test(folded)));
+      if (!p844) {
+        const cand844 = (folded.match(/\b(?:el|la) ([a-z]{3,}) (?:ya me pago|esta atrasad|anda atrasad)/) || folded.match(/ya me pago (?:el|la) ([a-z]{3,})/) || [])[1];
+        if (cand844 && !/^(banco|trabajo|empleo|mes|ano|pago|salario|sueldo)$/.test(cand844)) return noSuchPerson(c, cand844, "owed");
+      }
+      if (p844) {
+        const pagos844 = p844.events.filter((e) => e.kind === "pay" && e.date <= c.today);
+        const pagado844 = pagos844.reduce((a, e) => a + e.view, 0);
+        const venc844p = duesWindow(c.state, 366, c.today).filter((d) => d.kind === "lent" && p844.ids.includes(d.id));
+        const atrasado844 = venc844p.filter((d) => d.on < c.today).sort((a, b) => a.on.localeCompare(b.on))[0];
+        const proximo844 = venc844p.filter((d) => d.on >= c.today).sort((a, b) => a.on.localeCompare(b.on))[0];
+        if (/(atrasad|late|overdue|behind)/.test(folded)) {
+          return { kind: "answer" as const, family: "deudas" as const,
+            verdict: p844.left <= 0
+              ? L(c.lang, `${p844.name} no está atrasado: no te debe nada ahora mismo.`, `${p844.name} isn't behind: they owe you nothing right now.`)
+              : atrasado844
+                ? L(c.lang, `Sí: ${p844.name} está atrasado. Te debe ${c.money(p844.left)} y su fecha era el ${fmtFecha(c, atrasado844.on)}, ya pasada.${p844.lastPay ? ` Su último pago fue el ${fmtFecha(c, p844.lastPay)}.` : " No trae ningún pago anotado."}`, `Yes: ${p844.name} is behind. They owe you ${c.money(p844.left)} and their date was ${fmtFecha(c, atrasado844.on)}, already past.${p844.lastPay ? ` Their last payment was on ${fmtFecha(c, p844.lastPay)}.` : " No payment of theirs is recorded."}`)
+                : L(c.lang, `No: ${p844.name} te debe ${c.money(p844.left)}${proximo844 ? ` y su fecha es el ${fmtFecha(c, proximo844.on)}, todavía por venir` : ", sin fecha de devolución anotada, así que atrasado no consta"}.`, `No: ${p844.name} owes you ${c.money(p844.left)}${proximo844 ? ` and their date is ${fmtFecha(c, proximo844.on)}, still ahead` : ", with no payback date recorded, so behind doesn't stand"}.`),
+            pieces: [{ label: p844.name, minor: p844.left }], note: null, source: ["cobros.mideben"], lines: 1 };
+        }
+        return { kind: "answer" as const, family: "deudas" as const,
+          verdict: !pagos844.length
+            ? L(c.lang, `Todavía no: ${p844.name} no trae ningún pago anotado${p844.left > 0 ? ` y te debe ${c.money(p844.left)}` : ""}.`, `Not yet: ${p844.name} has no payment recorded${p844.left > 0 ? ` and owes you ${c.money(p844.left)}` : ""}.`)
+            : p844.left <= 0
+              ? L(c.lang, `Sí, entero: ${p844.name} te pagó ${c.money(pagado844)} y no te debe nada. Su último pago fue el ${fmtFecha(c, p844.lastPay)}.`, `Yes, in full: ${p844.name} paid you ${c.money(pagado844)} and owes you nothing. Their last payment was on ${fmtFecha(c, p844.lastPay)}.`)
+              : L(c.lang, `En parte: ${p844.name} te ha pagado ${c.money(pagado844)}, lo último el ${fmtFecha(c, p844.lastPay)}, y todavía te debe ${c.money(p844.left)}${atrasado844 ? `, con su fecha del ${fmtFecha(c, atrasado844.on)} ya pasada` : ""}.`, `In part: ${p844.name} has paid you ${c.money(pagado844)}, last on ${fmtFecha(c, p844.lastPay)}, and still owes you ${c.money(p844.left)}${atrasado844 ? `, with their ${fmtFecha(c, atrasado844.on)} date already past` : ""}.`),
+          pieces: [{ label: L(c.lang, "Pagado", "Paid"), minor: pagado844 }, { label: L(c.lang, "Queda", "Left"), minor: p844.left }],
+          note: null, source: ["cobros.mideben"], lines: pagos844.length };
+      }
+    }
     if (/(deuda (mas )?(pequena|menor|chica)|smallest debt|lowest debt|debt is (the )?smallest)/.test(folded)) {
       const deudas = planDebts(c.state, c.today).filter((d) => d.left > 0).sort((a, b) => a.left - b.left);
       if (!deudas.length) return { kind: "answer", family: "deudas", verdict: L(c.lang, "No tienes ninguna deuda con saldo ahora mismo, así que no hay una más pequeña.", "You have no debt with a balance right now, so there's no smallest one."), pieces: [], note: null, source: ["cobros.debo"], lines: 0 };
@@ -29161,7 +29257,7 @@ function answerSingle(
   // compra más reciente», «most recently» — la puerta solo oía
   // «ultim» y las formas inglesas con «the last», y la mitad del
   // espacio moría antes de llegar a la familia.
-  if (/(ultim|last time|last thing|last (remittance|remesa|amount|send|sent|payment|pago|purchase|expense|buy|entry|record|installment|income|ingreso|transfer|paycheck)|my last (installment|entry|record|paycheck)|last (get|got) paid|buy last|bought last|(compra|gasto|pago|ingreso|remesa) mas reciente|lo mas reciente|most recent|cuando fue|pagar de nuevo|van a pagar|cuando (me pagan|cobro)|proximo (pago|sueldo|salario|ingreso)|proxima paga|next pay|get paid again|when (will|do) i get paid|when did i last|when did my last|what was the last|the last (amount|payment|paycheck|remittance|income)|ya (cayo|callo|entro|llego|aparecio)|todavia no (cayo|entro|llego|aparece)|(revisa|checa|fijate|confirmame|revisame|verifica) si ya|has it arrived|come in yet|has (my|the|it) .* (landed|arrived)|llego mi (salario|sueldo|pago|cheque)|ha llegado mi)/.test(folded)
+  if (/(ultim|last time|last thing|last (remittance|remesa|amount|send|sent|payment|pago|purchase|expense|buy|entry|record|installment|income|ingreso|transfer|paycheck)|my last (installment|entry|record|paycheck)|last (get|got) paid|buy last|bought last|(compra|gasto|pago|ingreso|remesa) mas reciente|lo mas reciente|most recent|cuando fue|pagar de nuevo|van a pagar|cuando (me pagan|cobro)|proximo (pago|sueldo|salario|ingreso)|proxima paga|next pay|get paid again|when (will|do) i get paid|when did i last|when did my last|what was the last|the last (amount|payment|paycheck|remittance|income)|ya (cayo|callo|entro|llego|aparecio|me pagaron)|me pagaron ya|have i been paid|did i get paid|todavia no (cayo|entro|llego|aparece)|(revisa|checa|fijate|confirmame|revisame|verifica) si ya|has it arrived|come in yet|has (my|the|it) .* (landed|arrived)|llego mi (salario|sueldo|pago|cheque)|ha llegado mi)/.test(folded)
     || (/(ultim|last)/.test(folded) && /(aparte|apart|guarde|guard|meti|stash|set aside|put aside|put away)/.test(folded) && /(cuando|when)/.test(folded))) {
     const r = recenciaAnswer(c, folded);
     if (r) return r;
@@ -29225,7 +29321,7 @@ function answerSingle(
   // próximos 3 días», «what comes in the next 3 days», «come due in
   // two weeks»): la palabra de vencimiento manda y el horizonte la
   // acompaña a 30 caracteres.
-  if (/(primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|payments? are coming|cuales son mis cuotas|proximo pago|next payment|next due|proxima cuota|next installment|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|algo por pagar|pagar (algo )?manana|pay (anything )?tomorrow|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|anything (i )?(gotta|have to) pay|something due|overdue|what'?s next|que pago tengo|que me toca pagar|que me toca cobrar|que me toca cobra|que tengo que cobra|que hay que cobra|que cobro|proximo cobro|pago minimo|minimum payment|cuando se cobra|cuando se me cobra|cuando es el cobro|cuando cae el cobro|cuando\b[^?]{0,32}se (me )?cobra|when\b[^?]{0,36}(get charged|gets charged|is charged|be charged)|next charge|next collection|what do i have to collect|cobros? vien|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded) && !/(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|mas pequen[oa]|menor|mas barat[oa]|mas baj[oa]|mas chic[oa]|biggest|largest|most expensive|highest|strongest|smallest|cheapest|lowest|weakest)/.test(folded)) return agendaAnswer(c, folded); // REGLA DE 50 DE EXTREMOS (2026-12-03): un superlativo en la frase es un ranking, no lo que viene — «what is my most expensive due?» es el extremo de la cuota, y esta puerta (what.*due) lo robaba a la agenda en inglés.
+  if (/((que|what)[^?]{0,12}queda por pagar|queda por pagar este mes|pagos? me quedan?|pendientes? de pago|pagos? pendientes?|debo pagar todavia|todavia (debo|tengo que) pagar|que (me )?falta (por )?pagar|(cobros?|pagos?) (vencidos?|atrasados?)|tengo(cobros|pagos)(vencidos|atrasados)|cuanto (tengo que|me toca) cobrar?|me tienen que pagar|pending payments?|still have to pay|how much (do i have to collect|should i collect)|primeras cuotas|fechas en las que pago|que vence|cuando pago mis|what.*due|when do i pay|when do my dues|dues (fall|are due)|pagos? vienen|cuotas? vienen|viene esta semana|proximos? pagos?|pagos? de esta semana|payments (coming|due)|payments? are coming|cuales son mis cuotas|proximo pago|next payment|next due|proxima cuota|next installment|que tengo que pagar|que hay que pagar|what do i have to pay|tengo algo que pagar|algo que pagar|algo por pagar|pagar (algo )?manana|pay (anything )?tomorrow|pagar pronto|se me vence|algo vencido|vencido sin pagar|cuota atrasada|anything (to pay|due)|anything (i )?(gotta|have to) pay|something due|overdue|what'?s next|que pago tengo|que me toca pagar|que me toca cobrar|que me toca cobra|que tengo que cobra|que hay que cobra|que cobro|proximo cobro|pago minimo|minimum payment|cuando se cobra|cuando se me cobra|cuando es el cobro|cuando cae el cobro|cuando\b[^?]{0,32}se (me )?cobra|when\b[^?]{0,36}(get charged|gets charged|is charged|be charged)|next charge|next collection|what do i have to collect|cobros? vien|(pagos?|vence|viene|hay que pagar|tengo que pagar).{0,30}(proximos \d+ dias|en dos semanas)|(payments?|due|paid|comes|coming).{0,30}(next \d+ days|in two weeks))/.test(folded) && !/(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|mas pequen[oa]|menor|mas barat[oa]|mas baj[oa]|mas chic[oa]|biggest|largest|most expensive|highest|strongest|smallest|cheapest|lowest|weakest)/.test(folded)) return agendaAnswer(c, folded); // REGLA DE 50 DE EXTREMOS (2026-12-03): un superlativo en la frase es un ranking, no lo que viene — «what is my most expensive due?» es el extremo de la cuota, y esta puerta (what.*due) lo robaba a la agenda en inglés.
   // 6a · RANKING DE FUENTES Y PESO (la ampliación): entra solo con
   // la marca de la fuente, del orden o del peso. Va antes del
   // relator y de extremos porque esas marcas no son suyas: la
@@ -29565,7 +29661,7 @@ export function classifyBankQuestion(raw: string): { isQuestion: boolean; family
     // gustos?» es de gustos, no de la verificación.
     [/(tengo|puedo|alcanza|me alcanza|have|can i).{0,24}(para gastar|gastar.{0,24}hoy|to spend|spend.{0,24}today)/, "promedio"],
     [/(cuantas|cuantos) (cuotas|tarjetas|cuentas|prestamos|deudas|suscripciones)/, "conteo"],
-    [/(ya (cayo|callo|entro|llego|aparecio)|todavia no (cayo|entro|llego|aparece)|(revisa|checa|confirmame) si ya|has it arrived|come in yet)/, "recencia"],
+    [/(ya (cayo|callo|entro|llego|aparecio|me pagaron)|me pagaron ya|have i been paid|did i get paid|todavia no (cayo|entro|llego|aparece)|(revisa|checa|confirmame) si ya|has it arrived|come in yet)/, "recencia"],
     [/(ultima vez|cuando fue la ultima|la ultima (cosa|compra|vez)|ultima remesa|last time|last (remittance|amount|send|sent)|last (get|got) paid)/, "recencia"],
     [/(ha subido|subio de precio|subieron los precios|(subio|subieron).{0,24}suscripcion|no se cobro|no me cobraron|al ano en suscripciones|cuanto.*al ano.*suscripcion|subscription.{0,24}(go up|went up|goes up)|which subscription|didnt charge|did not charge|subscriptions? cost)/, "series"],
     [/(cuantas veces|cada cuanto|cada cuantos|que suscripciones tengo|mas frecuente|duplicad|ha subido|subio de precio|que dia (gasto|compro) mas|how many times)/, "frecuencia"],
