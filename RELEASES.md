@@ -6224,6 +6224,9 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.843 — 2026-12-10
+Las dos curas del mediodía de Inspiration, integradas bloque a bloque contra Canon: (1) en «Su lugar en el año» la línea dice TU PROMEDIO / YOUR AVERAGE con la palabra completa porque ahí cabe, la ayuda nueva ya no explica el símbolo y los meses congelados tampoco (la cara limpia esa frase al pintar); la x̄ se queda solo en las gráficas. (2) En Tron la caja de nota lleva su propio cristal oscuro, como las tarjetas del tema: el horizonte fijo ya no le cruza el texto, en todas las cajas iguales. La flechita de la palanca que la copia de diseño traía vieja NO entró: la 837 ya la dejó en el color de su ficha y captura835 lo cazó. Red843: suite 4,608 · 4,606 · 0 · 2 (grupo 00 repetido entero tras la cesión); TSC 3; regresión 2,342·0·0; formas 618·0·0; quemado 336·524·70. Fuente 8bb8c2f, dist 6ae4bc6.
+
 ## 1.3.842 — 2026-12-10
 Corrección de Oscar sobre su foto: el título del expediente no repite «todo lo anotado y vigente» cuando el sello lo dice debajo (con todo el libro es «Expediente» a secas; un mes o un año sí se nombran), y el título va alineado con su icono, en la tarjeta y en la ventana. Fotografiada en el banco antes de publicar. Red842: suite 4,608 · 4,606 · 0 · 2; TSC 3; regresión 2,342·0·0; formas 618·0·0; quemado 336·524·70. Fuente d5f0a08, dist f472016.
 
