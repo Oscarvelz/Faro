@@ -50,6 +50,19 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.749",
+    date: "2026-12-09",
+    level: "grande",
+    title: {
+      es: "La ventana vuelve a obedecer al dedo",
+      en: "The panel obeys your finger again",
+    },
+    points: {
+      es: ["Desliza desde el lado izquierdo y la ventana de avisos se abre, como antes: el gesto se había perdido en una entrega anterior y ya volvió.", "Para cerrarla, jala la ventana hacia la izquierda con el dedo: la hoja te sigue y se cierra sola al pasar el punto."],
+      en: ["Swipe from the left side and the notices panel opens, as before: the gesture was lost in an earlier release and is back.", "To close it, pull the panel to the left with your finger: the sheet follows you and closes on its own past the point."],
+    },
+  },
+  {
     version: "1.3.748",
     date: "2026-12-09",
     level: "grande",

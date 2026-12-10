@@ -318,6 +318,128 @@ export function FaroPanel() {
     return () => window.removeEventListener("faro-back", onBack);
   }, []);
 
+  /* EL GESTO DE LA VENTANA (olas 1.3.667, 1.3.672, 1.3.682 y
+   * 1.3.700): la perilla sigue la divisora del chrome cuadro a
+   * cuadro; un desliz desde el lado izquierdo, sin pegarse al
+   * borde, abre la ventana en cualquier página; y el jalón a la
+   * izquierda la cierra con la hoja entera siguiendo al dedo.
+   * ESTE CÓDIGO SE PERDIÓ EN LA INTEGRACIÓN DEL PAQUETE J
+   * (1.3.740): la fusión a mano tomó el panel de la copia de
+   * diseño, cuya base era anterior a esas olas, y las tres piezas
+   * cayeron sin que nadie lo ordenara, mientras el Manual seguía
+   * prometiendo el gesto (clase 6). Restaurado en la 1.3.749 tal
+   * como vivía en la 1.3.739, leído de su bundle publicado y
+   * reconstruido y probado en la copia de diseño. */
+  const handleRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    let lastTop = NaN;
+    let chrome: Element | null = null;
+    let observer: MutationObserver | null = null;
+    const place = () => {
+      const el = handleRef.current;
+      const bar = document.querySelector(".top-chrome");
+      if (!el || !bar) return;
+      const top = Math.round(bar.getBoundingClientRect().bottom - 18);
+      if (top !== lastTop) { lastTop = top; el.style.top = `${top}px`; }
+    };
+    const watch = () => {
+      const bar = document.querySelector(".top-chrome");
+      if (bar !== chrome) {
+        observer?.disconnect();
+        observer = null;
+        chrome = bar;
+        if (bar && typeof MutationObserver !== "undefined") {
+          observer = new MutationObserver(place);
+          observer.observe(bar, { attributes: true, attributeFilter: ["style"] });
+        }
+      }
+      place();
+    };
+    watch();
+    const iv = window.setInterval(watch, 1000);
+    window.addEventListener("resize", watch);
+    return () => { window.clearInterval(iv); window.removeEventListener("resize", watch); observer?.disconnect(); };
+  }, []);
+
+  // El desliz que abre: franja de 84px a la izquierda (los
+  // primeros 24 son del sistema y de las asas de una mano), solo
+  // con la ventana cerrada, y nunca sobre una fila que se
+  // desplaza de lado: su desliz sigue siendo suyo.
+  useEffect(() => {
+    let start: { x: number; y: number } | null = null;
+    const inSideScroller = (target: EventTarget | null): boolean => {
+      let el = target instanceof Element ? target : null;
+      for (; el && el !== document.body; el = el.parentElement) {
+        const cs = getComputedStyle(el);
+        if ((cs.overflowX === "auto" || cs.overflowX === "scroll") && el.scrollWidth > el.clientWidth + 1) return true;
+      }
+      return false;
+    };
+    const onStart = (e: TouchEvent) => {
+      if (renderRef.current || e.touches.length !== 1) { start = null; return; }
+      const t = e.touches[0];
+      start = t.clientX <= 84 && !inSideScroller(e.target) ? { x: t.clientX, y: t.clientY } : null;
+    };
+    const onMove = (e: TouchEvent) => {
+      if (!start) return;
+      const t = e.touches[0];
+      const dx = t.clientX - start.x;
+      const dy = t.clientY - start.y;
+      if (dx >= 64 && dx > Math.abs(dy) * 1.8) { start = null; openPanel(); }
+      else if (Math.abs(dy) > 28 || dx < -8) start = null;
+    };
+    const onEnd = () => { start = null; };
+    window.addEventListener("touchstart", onStart, { passive: true });
+    window.addEventListener("touchmove", onMove, { passive: true });
+    window.addEventListener("touchend", onEnd);
+    window.addEventListener("touchcancel", onEnd);
+    return () => {
+      window.removeEventListener("touchstart", onStart);
+      window.removeEventListener("touchmove", onMove);
+      window.removeEventListener("touchend", onEnd);
+      window.removeEventListener("touchcancel", onEnd);
+    };
+  }, [openPanel ]);
+
+  // El jalón que cierra: la hoja entera sigue al dedo hacia la
+  // izquierda; pasado el umbral (−72) cierra, y si no llega,
+  // vuelve sola. Los toques que nacen en la ventana de
+  // confirmación no jalan la hoja.
+  const sheetRef = useRef<HTMLElement>(null);
+  const sheetDrag = useRef<{ x: number; y: number; dx: number; live: boolean } | null>(null);
+  const onSheetTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length !== 1 || (e.target as Element).closest(".panel-confirm-scrim")) { sheetDrag.current = null; return; }
+    const t = e.touches[0];
+    sheetDrag.current = { x: t.clientX, y: t.clientY, dx: 0, live: false };
+  };
+  const onSheetTouchMove = (e: React.TouchEvent) => {
+    const d = sheetDrag.current;
+    const sheet = sheetRef.current;
+    if (!d || !sheet) return;
+    const t = e.touches[0];
+    const dx = t.clientX - d.x;
+    const dy = t.clientY - d.y;
+    if (!d.live) {
+      if (dx < -10 && Math.abs(dx) > Math.abs(dy)) { d.live = true; sheet.style.transition = "none"; }
+      else if (Math.abs(dy) > 10 || dx > 10) { sheetDrag.current = null; return; }
+      else return;
+    }
+    d.dx = Math.max(-sheet.offsetWidth, Math.min(0, dx));
+    sheet.style.transform = `translateX(${d.dx}px)`;
+  };
+  const onSheetTouchEnd = () => {
+    const d = sheetDrag.current;
+    const sheet = sheetRef.current;
+    sheetDrag.current = null;
+    if (!d || !sheet || !d.live) return;
+    if (d.dx <= -72) { sheet.style.transition = ""; closePanelRef.current(); }
+    else {
+      sheet.style.transition = "transform .25s ease";
+      sheet.style.transform = "";
+      window.setTimeout(() => { if (sheetRef.current) sheetRef.current.style.transition = ""; }, 280);
+    }
+  };
+
   // El aviso mío a su momento: con el permiso dado, suena como
   // notificación mientras la app está abierta (la programada con la
   // app cerrada es trabajo de la carcasa, asentado en la entrega).
@@ -346,6 +468,7 @@ export function FaroPanel() {
     <>
       <button
         type="button"
+        ref={handleRef}
         className={`panel-handle${totalCount ? " has-count" : ""}`}
         data-anchor="panel-handle"
         aria-label={L(lang, `Abrir el panel de avisos (${totalCount})`, `Open the notices panel (${totalCount})`)}
@@ -356,7 +479,8 @@ export function FaroPanel() {
       </button>
       {render ? (
         <div className={`panel-veil${closing ? " is-closing" : ""}`} role="presentation" onClick={closePanel}>
-          <aside className="panel-sheet" role="dialog" aria-modal="true" aria-label={L(lang, "Panel de avisos", "Notices panel")} onClick={(e) => e.stopPropagation()}>
+          <aside className="panel-sheet" ref={sheetRef} role="dialog" aria-modal="true" aria-label={L(lang, "Panel de avisos", "Notices panel")} onClick={(e) => e.stopPropagation()} onTouchStart={onSheetTouchStart} onTouchMove={onSheetTouchMove} onTouchEnd={onSheetTouchEnd} onTouchCancel={onSheetTouchEnd}>
+           <div className="panel-sheet-in">
             <div className="panel-head">
               <h2 className="serif">{L(lang, "Avisos", "Notices")}</h2>
               {totalCount ? <span className="panel-count-chip num">{totalCount}</span> : null}
@@ -459,6 +583,7 @@ export function FaroPanel() {
                 </div>
               </div>
             ) : null}
+           </div>
           </aside>
         </div>
       ) : null}

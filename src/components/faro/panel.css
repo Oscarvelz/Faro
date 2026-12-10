@@ -56,6 +56,7 @@
   z-index: 70;
   background: rgb(0 0 0 / .45);
   animation: panel-veil-in .3s ease both;
+  touch-action: none;
 }
 .panel-veil.is-closing { animation: panel-veil-out .27s ease both; }
 @keyframes panel-veil-in { from { opacity: 0; } }
@@ -75,6 +76,18 @@
   gap: .7rem;
   box-shadow: 2px 0 18px rgb(0 0 0 / .22);
   animation: panel-sheet-in .38s cubic-bezier(.22, 1, .36, 1) both;
+  touch-action: none;
+  will-change: transform;
+}
+/* La losa interior de la hoja (1.3.700, restaurada con el gesto
+ * en la 1.3.749): la hoja viaja como una sola pieza cuando el
+ * dedo la jala; su contenido vive en esta capa. */
+.panel-sheet-in {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: .7rem;
 }
 .panel-veil.is-closing .panel-sheet { animation: panel-sheet-out .27s cubic-bezier(.55, 0, .55, 1) both; }
 @keyframes panel-sheet-in { from { transform: translateX(-104%); } }
