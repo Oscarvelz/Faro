@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.853",
+    date: "2026-12-10",
+    level: "menor",
+    title: { es: "La tarjeta te sigue", en: "The Card Follows You" },
+    points: {
+      es: ["Con un Expediente en pantalla, «mejor el mes pasado», «solo los gastos» y «sin las deudas» ajustan esa misma tarjeta. Una cifra sigue siendo del Asesor."],
+      en: ["With a Dossier on screen, better last month, only spending and without the debts adjust that same card. A figure still belongs to the Advisor."],
+    },
+  },
+  {
     version: "1.3.852",
     date: "2026-12-10",
     level: "menor",

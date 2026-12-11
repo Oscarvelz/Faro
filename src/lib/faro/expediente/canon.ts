@@ -173,3 +173,32 @@ export function construirVivo(ledger: LedgerState, plan: PlanExpediente, lang: L
     registros: secciones.reduce((n, s) => n + s.filas.length, 0),
   };
 }
+
+/* OLA 853 · EL SEGUIMIENTO DE LA TARJETA (grupo 5 del acta, que
+ * la 839 dejó copiado sin montar): con una tarjeta viva, «mejor
+ * el mes pasado», «solo los gastos» y «sin las deudas» ajustan
+ * ESA tarjeta; una cifra sigue siendo del Asesor y un fragmento
+ * sin eje no se adivina. Solo ajusta lo que el plan sabe llevar:
+ * el período que el motor corta, un territorio de los cuatro y
+ * la exclusión de uno de ellos. Lo demás devuelve null y la
+ * frase sigue su camino de siempre. */
+import { analizarSeguimiento } from "./seguimiento.ts";
+export function ajustarPlan(plan: PlanExpediente, frase: string, today: string): PlanExpediente | null {
+  const a = analizarSeguimiento(frase, { territorios: plan.territorios, periodo: null, forma: plan.formaPedida });
+  if (a.destino !== "expediente" || !a.ajuste) return null;
+  const T: Territorio[] = ["ingresos", "gastos", "ahorros", "deudas"];
+  if (a.ajuste.tipo === "solo" && T.includes(a.ajuste.detalle as Territorio)) {
+    return { ...plan, territorios: [a.ajuste.detalle as Territorio] };
+  }
+  if (a.ajuste.tipo === "exclusion" && T.includes(a.ajuste.detalle as Territorio)) {
+    const quedan = plan.territorios.filter((t) => t !== a.ajuste!.detalle);
+    return quedan.length ? { ...plan, territorios: quedan } : null;
+  }
+  if (a.ajuste.tipo === "periodo") {
+    const falso = { alcance: { periodo: a.ajuste.detalle, todo: false, solo: null, cantidad: null },
+      territorios: plan.territorios, negaciones: [], formaPedida: plan.formaPedida } as unknown as AnalisisEntrega;
+    const r = planExpediente(falso, today);
+    return r.ok ? { ...plan, scope: r.plan.scope, key: r.plan.key } : null;
+  }
+  return null;
+}

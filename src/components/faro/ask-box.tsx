@@ -81,7 +81,7 @@ import { settleRelatoDrafts } from "@/lib/faro/relato-settle";
 import { formatMoney } from "@/lib/faro/money";
 import { BankFigureView } from "./bank-figure";
 import { analizarEntrega, type AnalisisEntrega } from "@/lib/faro/expediente/mapa-entrega";
-import { planExpediente, type PlanExpediente } from "@/lib/faro/expediente/canon";
+import { ajustarPlan, planExpediente, type PlanExpediente } from "@/lib/faro/expediente/canon";
 import type { ExportScope } from "@/lib/faro/export-docs";
 import { ExpedienteCard } from "./expediente-card";
 import { aliasIn, askPatternsOf, forgetAlias, learnAlias, touchAlias } from "@/lib/faro/asklearn";
@@ -457,6 +457,13 @@ export function AskBox() {
     setAsked(clean);
     setProposalOff(false);
     setDraftOff(false);
+    /* OLA 853: con la tarjeta viva, el ajuste de alcance es
+     * suyo antes de que la pregunta nueva la apague; una cifra
+     * o un fragmento sin eje sigue su camino de siempre. */
+    if (!pin && expediente) {
+      const ajustado = ajustarPlan(expediente, clean, todayLocal());
+      if (ajustado) { setExpediente(ajustado); setResult(null); setText(""); return; }
+    }
     setExpediente(null);
     setExpCorte(null);
     // 1.3.839 · LA COSTURA DEL EXPEDIENTE (acta 2026-12-04): la orden

@@ -766,10 +766,10 @@ export function BitacoraScreen() {
                     <path d="M0 74 Q80 66 160 74 T320 74 V92 H0 Z" fill="#10283c"/>
                     <path d="M0 74 Q80 66 160 74 T320 74" fill="none" stroke="#8fd0f2" strokeWidth="1.4" opacity=".5"/>
                     <path d="M0 84 Q80 77 160 84 T320 84" fill="none" stroke="#8fd0f2" strokeWidth="1.2" opacity=".28"/>
-                    <path d="M252 76 Q278 58 320 70 V92 H252 Z" fill="#0a1a29"/>
-                    <defs><linearGradient id="lg-beam" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffe3a3" stopOpacity=".85"/><stop offset=".55" stopColor="#ffd98a" stopOpacity=".38"/><stop offset="1" stopColor="#ffd98a" stopOpacity="0"/></linearGradient><radialGradient id="lg-halo"><stop offset="0" stopColor="#ffe3a3" stopOpacity=".9"/><stop offset="1" stopColor="#ffd98a" stopOpacity="0"/></radialGradient></defs>
-                    <polygon points="287,25 188,48 200,70" fill="url(#lg-beam)"/>
-                    <ellipse cx="198" cy="70" rx="22" ry="3.4" fill="#ffd98a" opacity=".22"/>
+                    <path d="M238 92 Q244 70 268 64 Q296 58 320 66 V92 Z" fill="#0a1a29"/><path d="M244 78 Q252 68 270 64" fill="none" stroke="#3d6079" strokeWidth="1.6" opacity=".7"/>
+                    <defs><linearGradient id="lg-beam" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffe3a3" stopOpacity=".85"/><stop offset=".45" stopColor="#ffd98a" stopOpacity=".34"/><stop offset="1" stopColor="#ffd98a" stopOpacity="0"/></linearGradient><radialGradient id="lg-halo"><stop offset="0" stopColor="#ffe3a3" stopOpacity=".9"/><stop offset="1" stopColor="#ffd98a" stopOpacity="0"/></radialGradient><filter id="lg-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5.5"/></filter></defs>
+                    <polygon points="287,25 150,52 108,92" fill="url(#lg-beam)" filter="url(#lg-soft)"/>
+                    <ellipse cx="186" cy="78" rx="52" ry="4.5" fill="#ffd98a" opacity=".3" filter="url(#lg-soft)"/>
                     <g transform="translate(276 14)"><path d="M2 52 L5 12 H17 L20 52 Z" fill="#f4ead2"/><path d="M4.2 22 H17.8 L18.4 30 H3.6 Z" fill="#c94f38"/><path d="M3 38 H19 L19.6 46 H2.4 Z" fill="#c94f38"/><rect x="2" y="8" width="18" height="4" rx="2" fill="#22384c"/><path d="M5 8 L11 0 L17 8 Z" fill="#22384c"/><circle cx="11" cy="11" r="13" fill="url(#lg-halo)"/><circle cx="11" cy="11" r="3.4" fill="#ffe3a3"/></g>
                     <g transform="translate(192 54)"><path d="M7 14 V1" stroke="#d8c9a3" strokeWidth="1.4"/><path d="M8 2 Q17 7 8 13 Z" fill="#ffd98a"/><path d="M6 4 Q0 8 6 13 Z" fill="#f4ead2"/><path d="M-3 15 H19 L14 21 H2 Z" fill="#e8dcc0"/><path d="M-3 15 H19 L17.5 17.4 H-1.5 Z" fill="#c94f38"/></g>
                   </svg>
@@ -778,7 +778,7 @@ export function BitacoraScreen() {
                   <span className="lg-edition-kicker">{W(lg, "Tu año en Faro", "Your year in Faro")}</span>
                   <span className="lg-edition-year">{ed.year}</span>
                   <span className="lg-edition-meta">
-                    {W(lg, `Contado el ${countedLabel(ed.countedOn, lg)} · ${(ed.v2?.cards ?? ed.cards).length} tarjetas · ${ms.length} meses`, `Counted on ${countedLabel(ed.countedOn, lg)} · ${(ed.v2?.cards ?? ed.cards).length} cards · ${ms.length} months`)}
+                    {W(lg, `${(ed.v2?.cards ?? ed.cards).length} tarjetas · ${ms.length} meses · contado al cerrar el año`, `${(ed.v2?.cards ?? ed.cards).length} cards · ${ms.length} months · counted as the year closed`)}
                     {ed.partial ? W(lg, " · año parcial", " · partial year") : ""}
                   </span>
                 </span>
@@ -795,7 +795,7 @@ export function BitacoraScreen() {
             {ed && folders[y] ? (
               <button type="button" className="lg-year-door" data-anchor="log-year-cards" onClick={() => setOpenYear(ed.year)}>
                 <span className="lg-year-door-stack" aria-hidden><i /><i /><i><svg viewBox="0 0 24 24"><path d="M9 21 L10 8 H14 L15 21 Z" fill="#f4ead2"/><path d="M9.7 12 H14.3 L14.6 15 H9.4 Z" fill="#c94f38"/><circle cx="12" cy="6" r="2.4" fill="#ffd98a"/></svg></i></span>
-                <span><b>{W(lg, `Las tarjetas de ${y}`, `The cards of ${y}`)}</b><small>{W(lg, "El año entero, contado una sola vez", "The whole year, counted once")}</small></span>
+                <span><b>{W(lg, "Bitácora del capitán", "The Captain's Logbook")}</b><small>{W(lg, "El resumen del año, contado una sola vez", "The year in summary, counted once")}</small></span>
                 <span className="lg-year-door-n">{(ed.v2?.cards ?? ed.cards).length}</span>
                 <ChevronRight className="size-4" aria-hidden />
               </button>
