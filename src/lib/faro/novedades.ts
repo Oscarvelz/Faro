@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.872",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "La resta por su nombre", en: "The subtraction by its name" },
+    points: {
+      es: ["La lectura del Asesor ya no llama Queda a la resta del mes: una sola Queda, la de Central, y la resta con su nombre."],
+      en: ["The Advisor reading no longer calls the month subtraction the leftover: one leftover, Central's, and the subtraction by its name."],
+    },
+  },
+  {
     version: "1.3.871",
     date: "2026-12-11",
     level: "menor",

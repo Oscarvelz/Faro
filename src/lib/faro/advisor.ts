@@ -893,16 +893,16 @@ function readAdvisorFresh(state: LedgerState, key: string, lang: Lang, names: Na
     headline = transferMinor > 0
       ? L(
           lang,
-          `Tus gastos de cada mes caben. Ya apartaste ${money(transferMinor)} para ahorro${ritmoUp && saveRate !== null ? ` (${pct(saveRate)} de lo que entra)` : ""} y aún te quedan ${money(left)}.`,
+          `Tus gastos de cada mes caben. Ya apartaste ${money(transferMinor)} para ahorro${ritmoUp && saveRate !== null ? ` (${pct(saveRate)} de lo que entra)` : ""} y la resta del mes va en ${money(left)}.`,
           `Your monthly bills fit. You already set aside ${money(transferMinor)}${ritmoUp && saveRate !== null ? ` (${pct(saveRate)} of income)` : ""} and ${money(left)} is still left.`,
         )
       : uniqueMinor > 0
         ? L(
             lang,
-            `Tus gastos de cada mes caben y te sobran ${money(baseSurplus)}. Con las compras de una vez (${money(uniqueMinor)}), te quedan ${money(left)}.`,
+            `Tus gastos de cada mes caben y te sobran ${money(baseSurplus)}. Con las compras de una vez (${money(uniqueMinor)}), la resta va en ${money(left)}.`,
             `Your monthly bills fit with ${money(baseSurplus)} to spare. After one-time buys (${money(uniqueMinor)}), ${money(left)} is left.`,
           )
-        : L(lang, `Tus gastos de cada mes caben y te quedan ${money(left)}.`, `Your monthly bills fit and ${money(left)} is left.`);
+        : L(lang, `Tus gastos de cada mes caben y la resta va en ${money(left)}.`, `Your monthly bills fit and ${money(left)} is left.`);
     const cushionGap = Math.max(0, cushionMinor - cushionStock);
     if (trendNote && trendLine) {
       action = L(
