@@ -21,7 +21,7 @@ test("resumen · una sola menor: el título es el tema de la nota, no el tramo d
 test("resumen · tres menores: los títulos de la más vieja a la más nueva, en un solo punto", () => {
   const s = summaryFor("1.3.524", "1.3.527");
   assert.ok(s, "hay resumen");
-  assert.equal(s.point.es, "El Asesor responde lo que tu libro dice, y el Manual creció, La vigilancia vive al final de Central y se pliega y El saldo de una tarjeta, por su nombre.");
+  assert.equal(s.point.es, "El Asesor responde lo que tu libro dice, y el Manual creció, la vigilancia vive al final de Central y se pliega y el saldo de una tarjeta, por su nombre.");
   assert.equal(s.point.en, "The Advisor answers what your book says, and the Manual grew, The watch lives at the end of Central and folds and A card's balance, by its name.");
 });
 
@@ -45,4 +45,11 @@ test("resumen · el shell lo presenta cuando no hay grandes sin ver", () => {
   const shell = readFileSync(new URL("../../components/faro/shell.tsx", import.meta.url), "utf8");
   assert.match(shell, /summaryFor\(seen, FARO_VERSION\)/, "el shell consulta el resumen con la marca del aparato");
   assert.match(shell, /announcementsFor\(seen, FARO_VERSION\)/, "la serie de grandes sigue siendo la primera vía");
+});
+
+test("857 · la coma no lleva mayúscula", () => {
+  const s = summaryFor("1.3.849", "1.3.855");
+  if (s) {
+    assert.ok(!/, [A-ZÁÉÍÓÚÑ]/.test(s.point.es.replace(/, (Faro|Expediente|Tron|Ritmo|Completo|Central|Asesor|Bitácora|Manual|Novedades|Excel|PDF)/g, ", x")), s.point.es);
+  }
 });

@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.857",
+    date: "2026-12-10",
+    level: "menor",
+    title: { es: "La coma no lleva mayúscula", en: "The Comma Keeps Its Case" },
+    points: {
+      es: ["El resumen de cambios menores ya respeta la gramática: donde hay coma y no punto, lo que sigue va en minúscula, salvo los nombres propios."],
+      en: ["The smaller-changes summary now keeps its grammar: after a comma, what follows reads as one sentence."],
+    },
+  },
+  {
     version: "1.3.856",
     date: "2026-12-10",
     level: "menor",
@@ -8139,7 +8149,20 @@ export function summaryFor(seen: string, current: string): NewsSummary | null {
   const oldestFirst = [...fresh].reverse();
   const MAX = 5;
   const join = (list: string[], lang: "es" | "en"): string => {
-    const shown = list.slice(0, MAX);
+    /* 1.3.857 · LA GRAMÁTICA DE LA COMA (Oscar, 2026-12-10):
+     * donde no hay punto pero hay coma, no hay mayúscula. En
+     * español solo el primer título abre la oración; los demás
+     * entran en minúscula, salvo los nombres propios de la casa.
+     * Un título que termina en signo («¿qué?») pierde su cierre
+     * al entrar en la lista, porque la lista sigue. */
+    const PROPIOS = /^(Faro|Expediente|Tron|Ritmo|Completo|Central|Asesor|Bitácora|Manual|Novedades|Excel|PDF|Sapphire|Freedom|Tu tarjeta exacta)\b/;
+    const enLista = (t: string, i: number): string => {
+      if (lang !== "es") return t.replace(/[.?]+$/, "");
+      const limpio = t.replace(/[.?]+$/, "");
+      if (i === 0 || PROPIOS.test(limpio)) return limpio;
+      return limpio.charAt(0).toLowerCase() + limpio.slice(1);
+    };
+    const shown = list.slice(0, MAX).map(enLista);
     const and = lang === "es" ? " y " : " and ";
     let s = shown.length <= 2 ? shown.join(and) : `${shown.slice(0, -1).join(", ")}${and}${shown[shown.length - 1]}`;
     if (list.length > MAX) s += lang === "es" ? " y más cambios menores" : " and more smaller changes";

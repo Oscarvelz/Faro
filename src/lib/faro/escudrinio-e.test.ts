@@ -27,7 +27,7 @@ describe("escudriñio · frente E: el título nombra el tema", () => {
     assert.ok(s);
     assert.equal(s.title.es, "Cambios menores");
     assert.equal(s.title.en, "Smaller changes");
-    assert.match(s.point.es, /El saldo de una tarjeta, por su nombre\./);
+    assert.match(s.point.es, /el saldo de una tarjeta, por su nombre\./);
   });
 
   it("ningún tramo de menores, corto o largo, lleva un número de versión en el título", () => {

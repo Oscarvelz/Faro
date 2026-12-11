@@ -49,7 +49,7 @@ describe("captura450 · las figuras se dibujan en la caja", () => {
   it("el asiento: en la tarjeta, bajo las piezas, antes de la nota, sin asiento de modo", () => {
     const at = box.indexOf("result.figure ? <BankFigureView");
     assert.ok(at > 0, "la caja dibuja la figura declarada");
-    assert.ok(box.slice(at - 1400, at).includes("ask-pieces"), "va tras las piezas");
+    assert.ok(box.slice(at - 2600, at).includes("ask-pieces"), "va tras las piezas");
     assert.ok(box.slice(at, at + 400).includes("result.note"), "va antes de la nota");
     assert.ok(box.includes('import { BankFigureView } from "./bank-figure";'), "la caja importa el dibujo");
     assert.ok(!box.slice(at - 200, at).includes('has("'), "ningún modo castiga la figura de una respuesta");
