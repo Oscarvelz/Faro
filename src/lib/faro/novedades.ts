@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.874",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "La página exacta", en: "The exact page" },
+    points: {
+      es: ["Cada tarjeta curada enlaza a la página oficial exacta que se leyó, no a la portada. Y un resto en inglés de la cuota de Bogotá fuera."],
+      en: ["Every cured card links to the exact official page that was read, not the homepage. And an English leftover of the Bogotá fee out."],
+    },
+  },
+  {
     version: "1.3.873",
     date: "2026-12-11",
     level: "menor",
