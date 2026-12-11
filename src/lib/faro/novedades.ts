@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.854",
+    date: "2026-12-10",
+    level: "menor",
+    title: { es: "Exporta eso, ¿qué?", en: "Export That, What?" },
+    points: {
+      es: ["Si dices «exporta eso» o «descarga» a secas, el Asesor ya pregunta qué te prepara, con botones: todo lo anotado, tus gastos, tus ingresos o tus deudas."],
+      en: ["If you say export that or just download, the Advisor now asks what to prepare, with buttons: everything recorded, your spending, your income or your debts."],
+    },
+  },
+  {
     version: "1.3.853",
     date: "2026-12-10",
     level: "menor",

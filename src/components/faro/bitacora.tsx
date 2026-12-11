@@ -691,7 +691,7 @@ export function BitacoraScreen() {
       return Number.isInteger(y) && y > 0 ? y : null;
     } catch { return null; }
   });
-  const [folders, setFolders] = useState<Record<string, boolean>>({});
+  const [folders, setFolders] = useState<Record<number, boolean>>({});
   const [openMonth, setOpenMonth] = useState<string | null>(() => {
     try {
       const k = sessionStorage.getItem(OPEN_MONTH_KEY);
@@ -767,10 +767,27 @@ export function BitacoraScreen() {
                     <path d="M0 74 Q80 66 160 74 T320 74" fill="none" stroke="#8fd0f2" strokeWidth="1.4" opacity=".5"/>
                     <path d="M0 84 Q80 77 160 84 T320 84" fill="none" stroke="#8fd0f2" strokeWidth="1.2" opacity=".28"/>
                     <path d="M238 92 Q244 70 268 64 Q296 58 320 66 V92 Z" fill="#0a1a29"/><path d="M244 78 Q252 68 270 64" fill="none" stroke="#3d6079" strokeWidth="1.6" opacity=".7"/>
-                    <defs><linearGradient id="lg-beam" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffe3a3" stopOpacity=".85"/><stop offset=".45" stopColor="#ffd98a" stopOpacity=".34"/><stop offset="1" stopColor="#ffd98a" stopOpacity="0"/></linearGradient><radialGradient id="lg-halo"><stop offset="0" stopColor="#ffe3a3" stopOpacity=".9"/><stop offset="1" stopColor="#ffd98a" stopOpacity="0"/></radialGradient><filter id="lg-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5.5"/></filter></defs>
+                    <defs><linearGradient id="lg-beam" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffe3a3" stopOpacity=".85"/><stop offset=".45" stopColor="#ffd98a" stopOpacity=".34"/><stop offset="1" stopColor="#ffd98a" stopOpacity="0"/></linearGradient><radialGradient id="lg-halo"><stop offset="0" stopColor="#ffe3a3" stopOpacity=".9"/><stop offset="1" stopColor="#ffd98a" stopOpacity="0"/></radialGradient><filter id="lg-soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter><filter id="lg-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5.5"/></filter></defs>
                     <polygon points="287,25 150,52 108,92" fill="url(#lg-beam)" filter="url(#lg-soft)"/>
+                    <polygon points="287,25 196,52 188,68" fill="url(#lg-beam)" filter="url(#lg-soft2)" opacity=".95"/>
                     <ellipse cx="186" cy="78" rx="52" ry="4.5" fill="#ffd98a" opacity=".3" filter="url(#lg-soft)"/>
-                    <g transform="translate(276 14)"><path d="M2 52 L5 12 H17 L20 52 Z" fill="#f4ead2"/><path d="M4.2 22 H17.8 L18.4 30 H3.6 Z" fill="#c94f38"/><path d="M3 38 H19 L19.6 46 H2.4 Z" fill="#c94f38"/><rect x="2" y="8" width="18" height="4" rx="2" fill="#22384c"/><path d="M5 8 L11 0 L17 8 Z" fill="#22384c"/><circle cx="11" cy="11" r="13" fill="url(#lg-halo)"/><circle cx="11" cy="11" r="3.4" fill="#ffe3a3"/></g>
+                    <g transform="translate(274 12)">
+                      <circle cx="12" cy="8" r="17" fill="url(#lg-halo)"/>
+                      <path d="M1 56 L5 14 H19 L23 56 Z" fill="#f4ead2"/>
+                      <path d="M12 14 H19 L23 56 H12 Z" fill="#d9c9a8"/>
+                      <path d="M4 25 H20 L20.8 33 H3.2 Z" fill="#c94f38"/><path d="M12 25 H20 L20.8 33 H12 Z" fill="#a83e2b"/>
+                      <path d="M2.4 41 H21.6 L22.4 49 H1.6 Z" fill="#c94f38"/><path d="M12 41 H21.6 L22.4 49 H12 Z" fill="#a83e2b"/>
+                      <rect x="10.2" y="17" width="3.6" height="5" rx="1.8" fill="#22384c"/>
+                      <rect x="10.2" y="34.5" width="3.6" height="5" rx="1.8" fill="#22384c"/>
+                      <path d="M9.4 56 V50.5 Q12 48 14.6 50.5 V56 Z" fill="#16293a"/>
+                      <path d="M-2 14 H26" stroke="#16293a" strokeWidth="2.6" strokeLinecap="round"/>
+                      <path d="M0 10 V14 M5 10 V14 M19 10 V14 M24 10 V14" stroke="#16293a" strokeWidth="1.2"/>
+                      <path d="M6.5 11 V6 Q6.5 2 12 2 Q17.5 2 17.5 6 V11 Z" fill="#f7d894" opacity=".92"/>
+                      <ellipse cx="12" cy="6.6" rx="4.4" ry="3.6" fill="#ffe3a3"/>
+                      <ellipse cx="12" cy="6.6" rx="2" ry="1.7" fill="#fff3d0"/>
+                      <path d="M4 2.5 Q12 -4 20 2.5 Q12 .5 4 2.5 Z" fill="#c94f38"/>
+                      
+                    </g>
                     <g transform="translate(192 54)"><path d="M7 14 V1" stroke="#d8c9a3" strokeWidth="1.4"/><path d="M8 2 Q17 7 8 13 Z" fill="#ffd98a"/><path d="M6 4 Q0 8 6 13 Z" fill="#f4ead2"/><path d="M-3 15 H19 L14 21 H2 Z" fill="#e8dcc0"/><path d="M-3 15 H19 L17.5 17.4 H-1.5 Z" fill="#c94f38"/></g>
                   </svg>
                 </span>
@@ -788,8 +805,6 @@ export function BitacoraScreen() {
               <h3 className="lg-h">{W(lg, `Los meses de ${y}`, `The months of ${y}`)}<Explain
                     title={W(lg, "Las cifras de cada mes", "Each month's figures")}
                     meaning={W(lg, "La cifra en oro es lo que te quedó ese mes: lo que entró menos lo que salió, con lo apartado ya dentro de la cuenta. Debajo del mes, la categoría que más se llevó y cuánto. El puerto es el lugar del mes en el año, y las tarjetas son las que ese mes guardó para ti.", "The gold figure is what was left that month: money in minus money out, with set-asides already counted. Under the month, the category that took the most and how much. The port is the month's place in the year, and the cards are the ones that month kept for you.")}
-                    formula={W(lg, "Entró menos salió, mes a mes.", "In minus out, month by month.")}
-                    implication={W(lg, "Un mes en oro dejó algo; uno apretado se lee contra su categoría mayor.", "A gold month left something; a tight one reads against its biggest category.")}
                     label={W(lg, "Qué significan estas cifras", "What these figures mean")} /></h3>
             )}
             {ed && folders[y] ? (
@@ -805,8 +820,6 @@ export function BitacoraScreen() {
                 {ed ? <h3 className="lg-h">{W(lg, `Los meses de ${y}`, `The months of ${y}`)}<Explain
                     title={W(lg, "Las cifras de cada mes", "Each month's figures")}
                     meaning={W(lg, "La cifra en oro es lo que te quedó ese mes: lo que entró menos lo que salió, con lo apartado ya dentro de la cuenta. Debajo del mes, la categoría que más se llevó y cuánto. El puerto es el lugar del mes en el año, y las tarjetas son las que ese mes guardó para ti.", "The gold figure is what was left that month: money in minus money out, with set-asides already counted. Under the month, the category that took the most and how much. The port is the month's place in the year, and the cards are the ones that month kept for you.")}
-                    formula={W(lg, "Entró menos salió, mes a mes.", "In minus out, month by month.")}
-                    implication={W(lg, "Un mes en oro dejó algo; uno apretado se lee contra su categoría mayor.", "A gold month left something; a tight one reads against its biggest category.")}
                     label={W(lg, "Qué significan estas cifras", "What these figures mean")} /></h3> : null}
                 <ul className="lg-month-list">
                   {ms.map((m) => <MonthRow key={m.month} m={m} lang={lg} onOpen={() => setOpenMonth(m.month)} />)}

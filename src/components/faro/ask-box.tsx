@@ -226,6 +226,7 @@ export function AskBox() {
   // La tarjeta viva, o el análisis que espera su corte con botones.
   const [expediente, setExpediente] = useState<PlanExpediente | null>(null);
   const [expCorte, setExpCorte] = useState<AnalisisEntrega | null>(null);
+  const [expQue, setExpQue] = useState(false);
   // 1.3.445 (puerto de la Rama Agente, E1+E2): EL RELATO — cuando lo
   // escrito no es pregunta sino el cuento de un movimiento ya hecho
   // («pagué la luz 45»), la caja lo oye como relato: parseRelato
@@ -466,6 +467,8 @@ export function AskBox() {
     }
     setExpediente(null);
     setExpCorte(null);
+    setExpQue(false);
+    setExpQue(false);
     // 1.3.839 · LA COSTURA DEL EXPEDIENTE (acta 2026-12-04): la orden
     // de entregar se oye antes que el relato, medida contra los 5,920
     // especímenes de los bancos sin secuestrar una pregunta viva. La
@@ -486,6 +489,15 @@ export function AskBox() {
         if (plan.ok) setExpediente(plan.plan);
         else if (plan.falta === "corte") setExpCorte(ent);
         else setResult({ kind: "answer", family: "meta", verdict: L("Eso no lo lleva la hoja de exportación como territorio propio. Puedo preparar tus ingresos, tus gastos, lo apartado y tus deudas: dime cuál y te lo dejo listo.", "The export sheet does not carry that as its own territory. I can prepare your income, your spending, what you set aside and your debts: name one and I will have it ready."), pieces: [], note: null, source: [], lines: 0 });
+        return;
+      }
+      /* OLA 854 · LA SALIDA DE PREGUNTAR, solo su cara fuerte:
+       * «exporta eso», «descarga» a secas — el verbo de entrega
+       * sin objeto concreto pregunta qué, con botones cerrados.
+       * La cara débil (una pista y un territorio) sigue sin
+       * montar: secuestraría frases del Asesor. */
+      if (ent.salida === "preguntar" && ent.puntaje.entrega >= 4) {
+        setResult(null); setFrame(null); setConvo(null); setText(""); setExpQue(true);
         return;
       }
     }
@@ -956,7 +968,7 @@ export function AskBox() {
           <Send size={15} />
         </button>
       </div>
-      {(result || caps || relato || programa || orden || crear || expediente || expCorte) && asked ? (
+      {(result || caps || relato || programa || orden || crear || expediente || expCorte || expQue) && asked ? (
         <div className="ask-q-wrap">
           <button type="button" className="ask-q" data-anchor="ask-q" onClick={editAsked} aria-label={L("Reeditar tu pregunta", "Re-edit your question")}>
             <span className="ask-q-label">{L("Tu pregunta", "Your question")}</span>
@@ -968,6 +980,17 @@ export function AskBox() {
         </div>
       ) : null}
       {expediente ? <ExpedienteCard plan={expediente} today={todayLocal()} /> : null}
+      {expQue ? (
+        <div className="ask-card" data-anchor="ask-expediente-que">
+          <p className="ask-verdict">{L("¿Qué te preparo? Puedo dejarte listo todo lo anotado, o solo una parte.", "What shall I prepare? I can get everything recorded ready, or just one part.")}</p>
+          <div className="ask-chips">
+            {([[null, L("Todo lo anotado", "Everything recorded")], ["gastos", L("Mis gastos", "My spending")], ["ingresos", L("Mis ingresos", "My income")], ["deudas", L("Mis deudas", "My debts")]] as [string | null, string][]).map(([t, label]) => (
+              <button key={label} type="button" className="ask-chip" data-anchor={`exp-que-${t ?? "todo"}`} onClick={() => { setExpQue(false); setExpediente({ scope: "all", key: todayLocal().slice(0, 7), territorios: t ? [t as PlanExpediente["territorios"][number]] : ["ingresos", "gastos", "ahorros", "deudas"], fuera: [], formaPedida: null, sinNombres: false }); }}>{label}</button>
+            ))}
+            <button type="button" className="ask-chip" data-anchor="exp-que-no" onClick={() => setExpQue(false)}>{L("Ahora no", "Not now")}</button>
+          </div>
+        </div>
+      ) : null}
       {expCorte ? (
         <div className="ask-card" data-anchor="ask-expediente-corte">
           <p className="ask-verdict">{L("Ese corte no lo hace el archivo: la exportación corta por mes, por año o todo lo anotado. ¿Cuál te preparo?", "The file does not make that cut: the export cuts by month, by year, or everything recorded. Which one shall I prepare?")}</p>
