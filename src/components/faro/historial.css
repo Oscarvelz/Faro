@@ -307,3 +307,54 @@
   background: color-mix(in oklab, var(--fg) 3.5%, transparent); }
 [data-theme="tron"] .hist-row:is(.is-in, .is-out) { box-shadow: none; padding-left: 0; }
 [data-theme="tron"] .hist-day { background: linear-gradient(180deg, rgba(6,18,24,.96), rgba(4,12,17,.96)); }
+
+/* La proporcion (Oscar, 2026-12-10): la nota a todo el ancho, sin
+   el vacio a la derecha ni la caja encogida bajo el concepto. */
+.hist-row { flex-wrap: wrap; row-gap: 8px; }
+.hist-row-note { flex: 1 1 100%; margin: 0 0 2px 52px; box-sizing: border-box; }
+.hist-day { padding-bottom: 10px; }
+
+/* FOLIOS REINVENTADO (Oscar, 2026-12-10: «hay que reinventar
+   cuando eso pasa»): el dia es la hoja, cada movimiento su
+   bandeja, la cifra en su pildora y la nota como voz, no caja. */
+.hist-day { padding: 14px; display: grid; gap: 8px; }
+.hist-day-head { justify-self: start; margin: 0 0 2px; }
+.hist-row { padding: 12px; border-radius: 16px; gap: 12px; row-gap: 6px;
+  background: color-mix(in oklab, var(--fg) 4.5%, var(--surface));
+  border: 1px solid color-mix(in oklab, var(--fg) 8%, transparent); }
+.hist-row + .hist-row { border-top: 1px solid color-mix(in oklab, var(--fg) 8%, transparent); }
+.hist-row-amt { padding: 4px 12px; border-radius: 99px; font-size: .98rem;
+  background: color-mix(in oklab, var(--fg) 7%, transparent); }
+.hist-row-amt.is-in { background: color-mix(in oklab, var(--good) 14%, transparent); }
+.hist-row-note { margin: 0 0 0 52px; padding: 2px 0 2px 11px; border: 0; border-left: 2px solid color-mix(in oklab, var(--accent) 55%, transparent);
+  border-radius: 0; background: none; font-size: .82rem; }
+.hist-row-meta { letter-spacing: .01em; }
+
+/* La nota sin tension (Oscar, 2026-12-10): ni filo ni sangria; una
+   linea tranquila a todo el ancho, separada por el pelo de la casa. */
+.hist-row-note { margin: 2px 0 0; padding: 9px 2px 1px; border: 0;
+  border-top: 1px solid color-mix(in oklab, var(--fg) 8%, transparent);
+  font-size: .84rem; line-height: 1.45; }
+
+/* La bandeja con color de la casa (Oscar, 2026-12-10): no gris sobre
+   gris. Cristal con el acento en tinte, filo superior de luz, la
+   cifra con su direccion y la nota en voz baja de verdad. */
+.hist-row { background: linear-gradient(160deg, color-mix(in oklab, var(--accent) 7%, var(--surface)), var(--surface) 62%);
+  border: 1px solid color-mix(in oklab, var(--accent) 16%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--fg) 7%, transparent); }
+.hist-row-amt { background: color-mix(in oklab, #ff9d7a 13%, transparent); color: #ffb59c; }
+.hist-row-amt.is-in { background: color-mix(in oklab, var(--good) 15%, transparent); color: var(--good); }
+.hist-row-amt.is-xfer { background: color-mix(in oklab, var(--accent) 14%, transparent); color: var(--accent); }
+.hist-row-note { color: var(--muted); }
+.hist-row-meta { color: color-mix(in oklab, var(--accent) 55%, var(--muted)); font-weight: 640; }
+
+/* LA SELECCION SIN SALTO (Oscar, 2026-12-10): Tron anulaba el
+   relleno izquierdo de la fila vieja y el texto se pegaba al borde
+   de la bandeja nueva; y la marca de seleccion entraba en el flujo,
+   empujando la fila y moviendo la pantalla entera. La marca vive
+   ahora sobre la placa, como sello: seleccionar no mueve nada. */
+[data-theme="tron"] .hist-row:is(.is-in, .is-out) { padding-left: 12px; }
+.hist-row { position: relative; }
+.hist-row > .sel-mark { position: absolute; left: 5px; top: 5px; z-index: 2;
+  width: 20px; height: 20px; background: var(--surface); box-shadow: 0 2px 8px rgb(0 0 0 / .3); }
+.hist-row > .sel-mark.is-on { background: var(--selc, var(--accent)); }

@@ -53,3 +53,9 @@ test("857 · la coma no lleva mayúscula", () => {
     assert.ok(!/, [A-ZÁÉÍÓÚÑ]/.test(s.point.es.replace(/, (Faro|Expediente|Tron|Ritmo|Completo|Central|Asesor|Bitácora|Manual|Novedades|Excel|PDF)/g, ", x")), s.point.es);
   }
 });
+
+import { visibleNews } from "./novedades.ts";
+test("858 · nadie hereda la historia", () => {
+  assert.equal(visibleNews("1.3.857", "1.3.857").filter((n) => n.version <= "1.3.857").length, 0);
+  assert.ok(visibleNews(null).length >= 10);
+});

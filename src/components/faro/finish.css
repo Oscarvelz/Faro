@@ -72,3 +72,11 @@
   [data-theme="tron"] .desk-bar em { letter-spacing: 0.1em; }
   .desk-bar .bar-head { gap: 3px; }
 }
+
+/* LA NOTA VACIA CON LA LEY (Oscar, 2026-12-10): era una cajita
+   pegada a la izquierda con el vacio a la derecha y la brecha
+   desigual arriba. A todo el ancho de su casa, centrada, con su
+   aire medido. Clase entera de notas. */
+.fx-note { width: 100%; box-sizing: border-box; align-items: center; }
+.fx-note.is-empty { justify-content: center; text-align: center; padding: 13px 14px; margin-top: 12px; }
+.fx-note > svg { margin-top: 0; }

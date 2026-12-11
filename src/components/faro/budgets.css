@@ -176,3 +176,19 @@
 .qd-total-name { font-family: var(--serif, Georgia, serif); font-size: 1.08rem; font-weight: 600; }
 .qd-total-amt { font-family: var(--serif, Georgia, serif); font-size: 1.32rem; font-weight: 650; white-space: nowrap; }
 .qd-total-sub { margin: 5px 0 0; font-size: 0.84rem; font-weight: 400; color: var(--muted); line-height: 1.35; }
+
+/* QUEDA Y HOY, UNA SOLA VENTANA (Oscar, 2026-12-10): Hoy es Queda al
+   ritmo del dia, y vive en su desglose. La cifra de Queda se toca
+   facil: blanco grande y respuesta al dedo. */
+.queda-fig { padding: 4px 10px 4px 0; margin: -4px 0; min-height: 40px; display: inline-flex; align-items: center; border-radius: 10px; -webkit-tap-highlight-color: transparent; }
+.queda-fig:active { background: color-mix(in oklab, var(--accent) 14%, transparent); }
+.qd-hoy { display: flex; align-items: center; gap: 11px; margin-top: 12px; padding: 12px 13px; border-radius: 15px;
+  background: color-mix(in srgb, #ffb52e 8%, transparent); border: 1px solid color-mix(in srgb, #ffb52e 22%, transparent); }
+.qd-hoy-ic { width: 34px; height: 34px; flex: none; border-radius: 11px; display: grid; place-items: center; background: color-mix(in srgb, #ffb52e 15%, transparent); }
+.qd-hoy-ic svg { width: 27px; height: 27px; transform: translateY(-4px); }
+.qd-hoy-main { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.qd-hoy-main strong { display: inline-flex; align-items: center; gap: 5px; font-size: .94rem; }
+.qd-hoy-main .xp-frac { font-size: .9rem; margin: 0; color: var(--muted); gap: 9px; }
+.qd-hoy-amt { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 600; white-space: nowrap; }
+.qd-hoy-amt.bad { color: var(--bad); }
+.qd-hoy-days { color: var(--muted); font-size: .8rem; }

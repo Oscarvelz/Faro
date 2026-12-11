@@ -42,7 +42,7 @@ import { AskLearnedManager } from "@/components/faro/ask-learned";
 import { WaitlistSection, WishEntry, WishSheet } from "@/components/faro/waitlist";
 import { ProjectionSection } from "@/components/faro/projection";
 import { useMasonry, usePinchZoom } from "@/components/faro/pinch";
-import { RotateCcw, Languages, FolderTree, SlidersHorizontal, Keyboard, Hand, Hourglass, Lock, LockOpen, ShieldCheck, UserRound, ArrowDownLeft, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Check, ChevronDown, ChevronUp, CreditCard, Eraser, Eye, EyeOff, Filter, Gauge, GraduationCap, GripVertical, Image as ImageIcon, Info, Landmark, ListChecks, ClipboardList, Minus, Palette, Pencil, Pin, Plus, Repeat2, Search, Send, Settings as Gear, Smartphone, Sparkles, Trash2, Users, Wallet, X, FoldVertical, UnfoldVertical, Star, History } from "lucide-react";
+import { RotateCcw, Languages, FolderTree, SlidersHorizontal, Keyboard, Hand, Hourglass, Lock, LockOpen, ShieldCheck, UserRound, ArrowDownLeft, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Check, ChevronDown, ChevronUp, CreditCard, Eraser, Eye, EyeOff, Filter, Gauge, GraduationCap, GripVertical, Image as ImageIcon, Info, Landmark, ListChecks, ClipboardList, Minus, Palette, Pencil, Pin, Plus, Repeat2, Search, Send, Settings as Gear, Smartphone, Sparkles, Trash2, Users, Wallet, X, FoldVertical, UnfoldVertical, Star, History, Sunrise } from "lucide-react";
 import { APK_URL, androidBrowser, inAndroidApp, nativeCanPickContactName, nativePickContactName } from "@/spa/native";
 import { WidgetCard, WIDGET_REFRESH } from "./widget-host";
 import { AccountLocalNote, NameRow, UserButton } from "@/lib/auth/gates";
@@ -3728,22 +3728,6 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
         <RateHint />
       </div>
       <QuedaDetail />
-      {todayFig ? (
-        <div className="desk-today" data-anchor="desk-hoy">
-          <SourceNote
-            label={t("desk.savings.from")}
-            title={t("desk.today.title")}
-            meaning={todayFig.what}
-            formula={todayFig.formula}
-            implication={todayFig.note}
-          >
-            <span className="desk-today-in">
-              <em className="bar-head">{t("desk.today.title")}</em>
-              <strong className={`num${todayFig.fig.perDayMinor < 0 ? " bad" : ""}`}>{fmt(todayFig.fig.perDayMinor)}</strong>
-            </span>
-          </SourceNote>
-        </div>
-      ) : null}
       {/* Los avisos fijados desde el panel viven arriba de Central, en
           filas delgadas, como notas en el escritorio. */}
       <PinnedNotices />
@@ -6919,7 +6903,8 @@ export function Settings() {
       {has("settings.news") ? (
         <Fold id="novedades" icon={Sparkles} sub={lang === "en" ? "What each version brought" : "Lo que trajo cada versión"} topic="novedades" title={<>{lang === "en" ? "What's new" : "Novedades"}{newsUnseen ? <span className="news-dot" aria-hidden /> : null}</>} open={openFold === "novedades"} onToggle={() => toggle("novedades")}>
           <div className="news-list">
-            {visibleNews(newsSeen).map((n) => {
+            {visibleNews(newsSeen, (() => { try { return localStorage.getItem("faro-news-born"); } catch { return null; } })()).length === 0 ? <p className="news-empty">{lang === "en" ? "Nothing yet: what comes out while you use Faro will live here." : "Nada todavía: lo que salga mientras usas Faro vivirá aquí."}</p> : null}
+            {visibleNews(newsSeen, (() => { try { return localStorage.getItem("faro-news-born"); } catch { return null; } })()).map((n) => {
               /* La puerta de la nota (1.3.354): el tema que la nota
                * nombra, resuelto contra el Manual vivo. Sin tema o sin
                * lugar en el tema, la nota queda solo texto. El salto va

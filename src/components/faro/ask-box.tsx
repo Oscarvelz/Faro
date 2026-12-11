@@ -69,7 +69,7 @@
  * emitido resuelva a un tema con ruta.
  */
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Compass, CreditCard, Send, Settings, ThumbsDown, ThumbsUp, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Compass, CreditCard, LogIn, LogOut, PiggyBank, Scale, Send, Settings, ThumbsDown, ThumbsUp, Wallet, X } from "lucide-react";
 import { answerBankQuestion, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
 import { parsePrograma, parseRelato, parseRelatoRespuesta, programaCadenceText, type ProgramaResult, type RelatoDraft, type RelatoResult } from "@/lib/faro/relato";
 import { parseOrden, type OrdenResult } from "@/lib/faro/orden";
@@ -1295,12 +1295,26 @@ export function AskBox() {
         <div className="ask-card" data-anchor="ask-card">
           <p className="ask-verdict">{result.verdict}</p>
           <div className="ask-pieces">
-            {result.pieces.map((p, i) => (
-              <div key={i} className="ask-piece">
-                <span>{p.label}</span>
-                <strong className="num">{fmt(p.minor)}</strong>
+            {result.pieces.map((p, i) => {
+              /* LO QUE YA TENEMOS (Oscar, 2026-12-10): la pieza del
+                 Asesor se viste como el hecho del panel, misma placa,
+                 mismo color y mismo icono, un poco mas chico. La clase
+                 nace de la palabra que el motor ya escribio; lo que no
+                 se reconoce queda neutro, sin inventar direccion. */
+              const w = p.label.toLowerCase();
+              const kind = /^(entró|entra|ingreso|in\b|income|received)/.test(w) ? "in"
+                : /^(salió|sale|gasto|gast|out\b|spent|expense)/.test(w) ? "out"
+                : /(ahorr|apart|colchón|retiro|sav|cushion|retirement)/.test(w) ? "save"
+                : /(queda|quedó|libre|left|free|saldo|balance)/.test(w) ? "left" : "plain";
+              const PIcon = kind === "in" ? LogIn : kind === "out" ? LogOut : kind === "save" ? PiggyBank : kind === "left" ? Scale : Wallet;
+              return (
+              <div key={i} className={`ask-piece panel-fact is-${kind}`}>
+                <span className="panel-fact-ic"><PIcon aria-hidden /></span>
+                <span className="panel-fact-label">{p.label}</span>
+                <strong className="panel-fact-val num">{fmt(p.minor)}</strong>
               </div>
-            ))}
+              );
+            })}
           </div>
           {/* LA FIGURA DE LA RESPUESTA (censo de figuras, 1.3.450):
               cuando el banco declara la figura de esta respuesta

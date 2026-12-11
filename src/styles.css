@@ -3785,3 +3785,125 @@ html body .vault-lever > .fold-chev { color: var(--seg, var(--accent)); border-c
 @media (pointer: coarse) {
   html body :is(button, [role="tab"], a, [tabindex]):focus { outline: none; }
 }
+
+/* PUEDES GASTAR HOY CON LA LEY (Oscar, 2026-12-10): era una pildora
+   vacia con dos textos en las esquinas. Ahora el dia tiene su placa,
+   el mes se ve dia a dia (los pasados apagados, hoy encendido) y la
+   cifra manda a la derecha. El dato en forma, nada inventado. */
+.desk-today { padding: 12px 14px; border-radius: 18px;
+  background: linear-gradient(160deg, color-mix(in oklab, var(--accent) 8%, var(--surface)), var(--surface) 64%);
+  border: 1px solid color-mix(in oklab, var(--accent) 18%, transparent); }
+.desk-today-in { align-items: center; gap: 12px; }
+.desk-today-ic { width: 38px; height: 38px; flex: none; border-radius: 12px; display: grid; place-items: center;
+  background: color-mix(in srgb, #ffb52e 18%, transparent); color: #e79a12; }
+.desk-today-ic svg { width: 19px; height: 19px; }
+.desk-today-main { display: grid; gap: 4px; min-width: 0; flex: 1; text-align: left; }
+.desk-today-main small { color: var(--muted); font-size: .74rem; font-weight: 560; }
+.desk-today-days { display: flex; gap: 3px; align-items: center; }
+.desk-today-days i { width: 5px; height: 5px; border-radius: 99px; background: color-mix(in oklab, var(--accent) 45%, transparent); flex: none; }
+.desk-today-days i.is-gone { background: color-mix(in oklab, var(--fg) 14%, transparent); }
+.desk-today-days i.is-today { width: 8px; height: 8px; background: #ffb52e; box-shadow: 0 0 8px color-mix(in srgb, #ffb52e 70%, transparent); }
+.desk-today strong { font-size: 1.5rem; }
+
+/* LA EXPLICACION AL CENTRO Y OPACA (Oscar, 2026-12-10): nacia abajo
+   y en Tron el acero translucido dejaba leer la pantalla a traves.
+   Toda caja de explicacion vive al centro, con vitrina solida. */
+.explain-pop { top: 50%; bottom: auto; transform: translateY(-50%);
+  max-height: min(72dvh, 480px);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 12%, var(--surface)), var(--surface) 42%) !important; }
+
+/* HOY, SEGUNDA FORMA (Oscar, 2026-12-10: los puntos no gustaron y la
+   brecha de arriba era mayor, porque la pieza sumaba su margen al
+   hueco de la pila). Sin margen propio, y el mes como una sola
+   linea de luz: lo pasado encendido hasta el sol de hoy. */
+.desk-today { margin-top: 0; padding: 13px 16px 11px; }
+.desk-today-in { display: grid; gap: 9px; }
+.desk-today-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.desk-today-top em { display: inline-flex; align-items: center; gap: 7px; }
+.desk-today-top em svg { width: 15px; height: 15px; color: #e79a12; }
+.desk-today-track { position: relative; height: 4px; border-radius: 99px; background: color-mix(in oklab, var(--fg) 10%, transparent); }
+.desk-today-track > i { position: absolute; inset: 0 auto 0 0; border-radius: 99px;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--accent) 55%, transparent), #ffb52e); }
+.desk-today-track b { position: absolute; right: -5px; top: 50%; width: 11px; height: 11px; border-radius: 99px;
+  transform: translateY(-50%); background: #ffb52e; box-shadow: 0 0 0 3px color-mix(in srgb, #ffb52e 22%, transparent), 0 0 12px color-mix(in srgb, #ffb52e 75%, transparent); }
+.desk-today-foot { display: flex; justify-content: space-between; }
+.desk-today-foot small { color: var(--muted); font-size: .74rem; font-weight: 580; }
+.desk-today .save-from, .desk-today summary, .desk-today-in { display: grid; width: 100%; }
+.desk-today summary { display: block; }
+.desk-today-in { grid-template-columns: minmax(0, 1fr); }
+.desk-today .save-from { grid-template-columns: minmax(0, 1fr); }
+
+/* HOY PLEGABLE (Oscar, 2026-12-10): plegada es una linea y no empuja
+   la pantalla; desplegada, el mes es su calendario de verdad, con
+   hoy encendido, y la explicacion vive dentro, sin ventana. */
+.desk-today { padding: 0; }
+.desk-today > summary { display: flex; align-items: center; gap: 10px; padding: 10px 14px; cursor: pointer; list-style: none; }
+.desk-today > summary::-webkit-details-marker { display: none; }
+.desk-today-sun { width: 30px; height: 30px; flex: none; border-radius: 10px; display: grid; place-items: center;
+  background: color-mix(in srgb, #ffb52e 16%, transparent); color: var(--muted); }
+.desk-today-sun svg { width: 19px; height: 19px; }
+.desk-today > summary em { flex: 1; text-align: left; }
+.desk-today > summary strong { font-size: 1.22rem; }
+.desk-today-chev { width: 16px; height: 16px; color: var(--muted); transition: transform .25s ease; flex: none; }
+.desk-today[open] .desk-today-chev { transform: rotate(180deg); }
+.desk-today-body { padding: 4px 16px 14px; display: grid; gap: 9px; }
+.desk-today-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.desk-today-cal i { font-style: normal; text-align: center; font-size: .7rem; font-weight: 620; padding: 5px 0; border-radius: 8px;
+  color: var(--muted); background: color-mix(in oklab, var(--accent) 7%, transparent); font-variant-numeric: tabular-nums; }
+.desk-today-cal i.is-gone { color: color-mix(in oklab, var(--fg) 30%, transparent); background: color-mix(in oklab, var(--fg) 4%, transparent); }
+.desk-today-cal i.is-today { background: #ffb52e; color: #3a2400; font-weight: 800; box-shadow: 0 4px 12px color-mix(in srgb, #ffb52e 45%, transparent); }
+.desk-today-cap { margin: 0; color: var(--muted); font-size: .78rem; font-weight: 600; }
+.desk-today-body p { margin: 0; font-size: .86rem; line-height: 1.45; }
+.desk-today-formula { color: var(--muted); padding: 8px 11px; border-radius: 11px; background: color-mix(in oklab, var(--fg) 4.5%, transparent); }
+
+/* HOY COMPACTO (Oscar, 2026-12-10: ni calendario ni ayuda debajo).
+   Una linea, su «?» chico, y el mes contado en el filo inferior de
+   la tarjeta: la luz llega hasta hoy. */
+.desk-today { position: relative; display: flex; align-items: center; gap: 11px; padding: 10px 15px 12px; overflow: hidden; }
+.desk-today-who { display: grid; gap: 1px; flex: 1; min-width: 0; text-align: left; }
+.desk-today-who em { display: inline-flex; align-items: center; gap: 5px; }
+.desk-today-who small { color: var(--muted); font-size: .76rem; font-weight: 580; }
+.desk-today > strong { font-size: 1.34rem; }
+.desk-today-edge { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: color-mix(in oklab, var(--fg) 8%, transparent); }
+.desk-today-edge i { display: block; height: 100%; border-radius: 0 99px 99px 0;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--accent) 60%, transparent), #ffb52e);
+  box-shadow: 6px 0 12px color-mix(in srgb, #ffb52e 55%, transparent); }
+.desk-today-edge { height: 4px; }
+.desk-today-edge i { background: linear-gradient(90deg, var(--accent), #ffb52e); }
+
+/* HOY, LA DOSIS (Oscar, 2026-12-10): el despliegue se queda, sin
+   linea ni texto debajo del rotulo. Dentro, solo la cuenta que hace
+   la cifra, en tres piezas. La explicacion, en su «?». */
+.desk-today { display: block; padding: 0; overflow: visible; }
+.desk-today > summary em { display: inline-flex; align-items: center; gap: 5px; }
+.desk-today-sum { display: flex; align-items: stretch; gap: 7px; padding: 2px 14px 13px; }
+.desk-today-sum > span { flex: 1; display: grid; gap: 2px; justify-items: center; text-align: center; padding: 9px 4px;
+  border-radius: 13px; background: color-mix(in oklab, var(--accent) 6%, transparent);
+  border: 1px solid color-mix(in oklab, var(--accent) 12%, transparent); }
+.desk-today-sum small { color: var(--muted); font-size: .68rem; font-weight: 640; letter-spacing: .02em; line-height: 1.2; }
+.desk-today-sum b { font-size: .98rem; font-weight: 740; font-variant-numeric: tabular-nums; }
+.desk-today-sum > i { font-style: normal; align-self: center; color: var(--muted); font-weight: 700; }
+.desk-today-sun { width: 34px; height: 34px; border-radius: 11px; }
+.desk-today-sun svg { width: 25px; height: 25px; }
+.desk-today-sum small { white-space: nowrap; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
+.desk-today-sum > span { padding: 10px 4px; gap: 3px; }
+.desk-today-sum small { font-size: .6rem; letter-spacing: .04em; }
+.desk-today-sun svg { width: 28px; height: 28px; transform: translateY(-2px); }
+.desk-today > summary em { font-size: .76rem; }
+.desk-today-sun svg { transform: translateY(-5px); }
+.desk-today > summary em { font-size: .72rem; }
+
+/* EL «?» EN LA LINEA DEL TEXTO (Oscar, 2026-12-10, ley de envoltorio:
+   los iconos se alinean con el texto). La burbuja vivia en la linea
+   base y flotaba sobre las mayusculas; ahora se centra con la letra. */
+.hint:not(.is-corner) { display: inline-flex; vertical-align: middle; align-items: center; transform: translateY(-1px); }
+
+/* La fraccion de verdad en la ayuda (Oscar, 2026-12-10). */
+.xp-frac { display: flex; align-items: center; gap: 12px; font-family: var(--font-serif); font-size: 1.12rem; font-variant-numeric: tabular-nums; margin-top: 8px; }
+.xp-frac-stack { display: grid; justify-items: center; gap: 2px; }
+.xp-frac-stack i { display: block; width: 100%; height: 1.5px; background: currentColor; opacity: .75; border-radius: 2px; }
+/* En una fila flexible el «?» se centra por la fila, sin empujones. */
+:is(.bar-head, .desk-today > summary em, h2, h3, h4) > .hint:not(.is-corner) { transform: none; align-self: center; }
+.bar-head { display: inline-flex; align-items: center; gap: 5px; }
+/* Caza de centros (Oscar, 2026-12-10): los «?» de los lentes, 2px altos. */
+.lens-wrap .hint:not(.is-corner) { transform: translateY(2px); }

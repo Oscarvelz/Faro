@@ -24,3 +24,21 @@ html[data-theme="tron"] .tron-floor > i { animation: tron-floor-run 5s linear in
 @keyframes tron-floor-run { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 44px, 0); } }
 html[data-hidden] .tron-floor > i { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) { .tron-floor > i { animation: none !important; } }
+
+/* TRON RAPIDO SIN PERDER NADA (Oscar, 2026-12-10). El culpable no
+   eran las animaciones: era el cielo con background-attachment
+   fixed, que obliga a repintar cuatro degradados a pantalla
+   completa en cada fotograma de desplazamiento. El cielo vive
+   ahora en su capa fija, pintada una sola vez; y mientras se
+   desplaza, lo eterno se pausa y vuelve al parar. */
+.tron-sky { display: none; }
+html[data-theme="tron"] .tron-sky {
+  display: block; position: fixed; inset: 0; z-index: -2; pointer-events: none; contain: strict;
+  background-image:
+    radial-gradient(60% 22% at 30% 6%, rgba(70, 150, 170, .22), transparent 70%),
+    radial-gradient(50% 18% at 78% 12%, rgba(50, 120, 140, .2), transparent 70%),
+    radial-gradient(90% 30% at 50% 0%, rgba(20, 70, 86, .55), transparent 75%),
+    linear-gradient(180deg, #071419 0%, #040b0e 45%, #03080b 100%);
+}
+html[data-theme="tron"] body { background-image: none; background-attachment: scroll; }
+html[data-theme="tron"][data-scrolling] :is(.tron-floor > i, .top-chrome::before, .top-chrome::after, .brand-word::after) { animation-play-state: paused !important; }

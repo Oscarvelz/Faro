@@ -117,7 +117,7 @@ export function Explain({
                       <span className="xp-ico" aria-hidden>{Icon ? <Icon /> : null}</span>
                       <div>
                         <h4>{head}</h4>
-                        <p>{text}</p>
+                        {text.includes("\n‖") ? (() => { const [lead, frac] = text.split("\n‖"); const [num, den, res] = frac.split("‖"); return (<><p>{lead}</p><p className="xp-frac"><span className="xp-frac-stack"><span>{num}</span><i /><span>{den}</span></span><span>{res}</span></p></>); })() : <p>{text}</p>}
                       </div>
                     </section>
                   ))}

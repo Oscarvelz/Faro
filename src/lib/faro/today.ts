@@ -96,8 +96,10 @@ export function todayText(state: LedgerState, today: string, lang: Lang): TodayT
     ? "Es lo que hoy puedes gastar sin tocar lo que ya tiene compromiso: lo libre de tu mes, menos los compromisos que quedan, repartido entre los días que quedan."
     : "It is what you can spend today without touching money that is already committed: what is free in your month, minus the commitments still ahead, spread over the days left.";
   const formula = es
-    ? `Libre del mes ${money(fig.freeMinor)} − compromisos que quedan ${money(fig.dueMinor)} (${fig.dueCount}) = ${money(fig.freeMinor - fig.dueMinor)} ÷ ${fig.daysLeft} ${fig.daysLeft === 1 ? "día" : "días"}`
-    : `Free this month ${money(fig.freeMinor)} − commitments left ${money(fig.dueMinor)} (${fig.dueCount}) = ${money(fig.freeMinor - fig.dueMinor)} ÷ ${fig.daysLeft} ${fig.daysLeft === 1 ? "day" : "days"}`;
+    ? `LIBRE menos COMPROMISOS, entre los DÍAS que quedan.
+‖${money(fig.freeMinor)} − ${money(fig.dueMinor)} (${fig.dueCount})‖${fig.daysLeft} días‖= ${money(fig.perDayMinor)} al día`
+    : `FREE minus COMMITTED, over the DAYS left.
+‖${money(fig.freeMinor)} − ${money(fig.dueMinor)} (${fig.dueCount})‖${fig.daysLeft} days‖= ${money(fig.perDayMinor)} a day`;
   const note = fig.perDayMinor < 0
     ? (es
       ? "Lo anotado ya supera a lo libre: el número se lee tal cual, sin maquillar, para que decidas con la verdad."

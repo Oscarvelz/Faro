@@ -87,13 +87,23 @@ export function QuedaDetail() {
             <span className="qd-amt num">− {fmt(b.left)}</span>
           </div>
         ))}
-        <div className="qd-total">
-          <div className="qd-total-main">
-            <span className="qd-total-name">{L(lang, "Queda", "Left")}</span>
-            <span className="qd-total-amt num">{fmt(q.queda)}</span>
-          </div>
-          <p className="qd-total-sub">{L(lang, "Lo que puedes gastar en cualquier cosa, sin tocar lo comprometido.", "What you can spend on anything, without touching what is committed.")}</p>
-        </div>
+        {key === todayIso().slice(0, 7) ? (() => {
+          const last = new Date(Number(key.slice(0, 4)), Number(key.slice(5, 7)), 0).getDate();
+          const days = Math.max(1, last - Number(todayIso().slice(8, 10)) + 1);
+          const per = Math.round(q.queda / days);
+          return (
+            <div className="qd-hoy" data-anchor="desk-hoy">
+              <span className="qd-hoy-ic" aria-hidden>
+                <svg viewBox="0 0 28 28" fill="none" stroke="#d98f06" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 20.5a9.5 9.5 0 0 1 19 0" opacity=".45"/><path d="M4.5 20.5a9.5 9.5 0 0 1 6.4-8.9"/><path d="M14 20.5 18.2 13.4"/><circle cx="14" cy="20.5" r="1.7" fill="#f6c453" stroke="none"/><path d="M7 24.6h14" opacity=".45"/></svg>
+              </span>
+              <span className="qd-hoy-main">
+                <strong>{L(lang, "Puedes gastar hoy", "What you can spend today")}</strong>
+                <small className="qd-hoy-days">{L(lang, `a ${days} ${days === 1 ? "día" : "días"} de cerrar el mes`, `${days} ${days === 1 ? "day" : "days"} from closing the month`)}</small>
+              </span>
+              <span className={`qd-hoy-amt num${per < 0 ? " bad" : ""}`}>{fmt(per)}</span>
+            </div>
+          );
+        })() : null}
       </div>
     </section>
   );

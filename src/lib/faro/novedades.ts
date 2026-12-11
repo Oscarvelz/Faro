@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.858",
+    date: "2026-12-10",
+    level: "menor",
+    title: { es: "Nadie hereda la historia", en: "No One Inherits the History" },
+    points: {
+      es: ["Quien llega nuevo a Faro no recibe las novedades de antes de llegar: solo lo que salga mientras la usa."],
+      en: ["Whoever arrives new to Faro does not receive the news from before they arrived: only what comes out while they use it."],
+    },
+  },
+  {
     version: "1.3.857",
     date: "2026-12-10",
     level: "menor",
@@ -8192,8 +8202,14 @@ export const NEWS_KEEP = 10;
  * una nota no vista nunca desaparece sin verse; convive junto a las
  * diez hasta que se ve. Sin marca de visto (seen null: instalación o
  * sin almacenamiento), el pliegue muestra las diez recientes. */
-export function visibleNews(seen: string | null): NewsEntry[] {
-  return NEWS.filter((n, i) => i < NEWS_KEEP || (seen != null && cmpVersion(n.version, seen) > 0));
+export function visibleNews(seen: string | null, born?: string | null): NewsEntry[] {
+  /* 1.3.858 · NADIE HEREDA LA HISTORIA (Oscar, 2026-12-10): quien
+   * llega nuevo no recibe las novedades de antes de llegar, ni en
+   * tarjeta ni en el pliegue. Su versión de nacimiento en este
+   * teléfono es el suelo; solo lo que salga usándola es suyo. Sin
+   * marca de nacimiento (quien ya estaba), todo como siempre. */
+  const suyas = born ? NEWS.filter((n) => cmpVersion(n.version, born) > 0) : NEWS;
+  return suyas.filter((n, i) => i < NEWS_KEEP || (seen != null && cmpVersion(n.version, seen) > 0));
 }
 
 /** La fecha de una nota en voz humana CON año (envío de Inspiration,

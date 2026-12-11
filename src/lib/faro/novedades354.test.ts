@@ -54,7 +54,7 @@ test("354 · cada puerta nombra un tema real del Manual, con su lugar", () => {
 
 test("354 · el pliegue rinde las visibles y la puerta va por goTopic", () => {
   const screens = read("../../components/faro/screens.tsx");
-  assert.match(screens, /visibleNews\(newsSeen\)/, "el pliegue rinde visibleNews, no NEWS entero");
+  assert.match(screens, /visibleNews\(newsSeen,/, "el pliegue rinde visibleNews, no NEWS entero");
   assert.match(screens, /data-anchor="news-go"/, "la puerta de la nota está rendida");
   assert.match(screens, /goTopic\(tp\.id, go, "novedades"\)/, "el salto va por la vía del Manual, con vuelta a Novedades");
   const css = read("../../components/faro/clusters.css");

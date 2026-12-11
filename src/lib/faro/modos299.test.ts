@@ -386,7 +386,7 @@ describe("tres modos, etapa 5 — la unificación y las excepciones muertas", ()
     const gate = readFileSync(new URL("../../components/faro/mode-gate.tsx", import.meta.url), "utf8");
     const screens = readFileSync(new URL("../../components/faro/screens.tsx", import.meta.url), "utf8");
     assert.ok(gate.includes('data-anchor="modo-impacto"'), "la pantalla de impacto existe");
-    assert.ok(screens.includes('data-anchor="desk-hoy"'), "la banda de hoy existe");
+    assert.ok((screens + readFileSync(new URL("../../components/faro/queda-card.tsx", import.meta.url), "utf8")).includes('data-anchor="desk-hoy"'), "la banda de hoy existe");
     assert.ok(screens.includes('data-anchor="modo-mudos"'), "la fila muda existe");
     assert.ok(screens.includes('data-anchor="modo-lista"'), "la lista de dormidos existe");
   });

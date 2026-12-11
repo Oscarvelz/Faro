@@ -128,7 +128,7 @@ test("346 · los asientos y las superficies existen", () => {
   assert.match(screens, /<Fold id="acerca"/);
   // Hasta la 353 el pliegue rendía NEWS entero; la 354 (orden de Oscar:
   // retiro de diez + excepción de lo no visto) rinde visibleNews.
-  assert.match(screens, /visibleNews\(newsSeen\)\.map/);
+  assert.match(screens, /visibleNews\(newsSeen,/);
   const shell = read("../../components/faro/shell.tsx");
   assert.match(shell, /faro-news-seen/);
   // ENMIENDA 1.3.385: el shell anuncia con announcementsFor (la SERIE

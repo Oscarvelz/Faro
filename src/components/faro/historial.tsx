@@ -121,6 +121,12 @@ export function StreamRow({ m, state, sel, anchor, onWhisper, hold }: { m: Movem
       <div className="hist-row-main">
         <strong className="hist-row-concept">{m.concept}</strong>
         {meta ? <span className="hist-row-meta">{meta}</span> : null}
+      </div>
+      {m.origin !== "manual" ? <span className="hist-badge">{t(`hist.origin.${m.origin}`)}</span> : null}
+      {m.by ? <Signature by={m.by} byName={m.byName} lang={lang} /> : null}
+      <strong className={`hist-row-amt num ${m.kind === "in" ? "is-in" : m.kind === "xfer" ? "is-xfer" : ""}`}>
+        {m.kind === "in" ? "+" : m.kind === "out" ? "−" : ""}{formatMoney(m.amountMinor, m.currency, lang)}
+      </strong>
         {m.saveKind ? (
           <SaveNote
             kind={m.saveKind}
@@ -130,12 +136,7 @@ export function StreamRow({ m, state, sel, anchor, onWhisper, hold }: { m: Movem
             tone={tone}
           />
         ) : null}
-      </div>
-      {m.origin !== "manual" ? <span className="hist-badge">{t(`hist.origin.${m.origin}`)}</span> : null}
-      {m.by ? <Signature by={m.by} byName={m.byName} lang={lang} /> : null}
-      <strong className={`hist-row-amt num ${m.kind === "in" ? "is-in" : m.kind === "xfer" ? "is-xfer" : ""}`}>
-        {m.kind === "in" ? "+" : m.kind === "out" ? "−" : ""}{formatMoney(m.amountMinor, m.currency, lang)}
-      </strong>
+
     </div>
   );
 }
