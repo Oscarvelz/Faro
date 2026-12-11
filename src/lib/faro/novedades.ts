@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.866",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "Ningún silencio de la cacería", en: "No silence left from the hunt" },
+    points: {
+      es: ["Las últimas formas que la cacería dejó calladas ya contestan: el teléfono o la deuda, cuánto le puedes mandar a tu mamá, y la continuación suelta se aclara con tus cifras en la mano en vez de adivinarse."],
+      en: ["The last forms the hunt left silent now answer: the phone or the debt, how much you can send your mom, and a loose follow-up gets clarified with your figures in hand instead of guessed."],
+    },
+  },
+  {
     version: "1.3.865",
     date: "2026-12-11",
     level: "menor",
