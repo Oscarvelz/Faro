@@ -627,6 +627,12 @@ export function Shell() {
     },
   }), []);
   const hub = hubOf(ui.section);
+  // 1.3.862 (Oscar): la ciudad se pausa fuera de Central — el árbol cae y nadie está ahí para oírlo.
+  useEffect(() => {
+    const html = document.documentElement;
+    if (hub === "desk") html.removeAttribute("data-cp-away"); else html.setAttribute("data-cp-away", "");
+    return () => html.removeAttribute("data-cp-away");
+  }, [hub]);
 
   useEffect(() => {
     try { localStorage.setItem("faro-split", split ? "1" : "0"); } catch { /* ignore */ }
@@ -1144,7 +1150,27 @@ export function Shell() {
     let seen: string | null = null;
     try { seen = localStorage.getItem("faro-news-seen"); } catch { /* sin almacenamiento */ }
     if (seen == null) {
-      try { localStorage.setItem("faro-news-seen", FARO_VERSION); } catch { /* sin almacenamiento */ }
+      try { localStorage.setItem("faro-news-seen", FARO_VERSION); localStorage.setItem("faro-news-born", FARO_VERSION); } catch { /* sin almacenamiento */ }
+      /* 1.3.862 (Oscar): quien llega comienza en Ritmo, el intermedio,
+       * y eso no pasa sin aviso: los tres modos se le ofrecen para
+       * explorarlos y se le dice dónde cambiarlo. */
+      if (!session.ledger.settings.mode) {
+        faro.commit((s) => ({ ...s, settings: { ...s.settings, mode: "ritmo" as const } }), "Ritmo");
+        newsCard({
+          cards: [{
+            kicker: lang === "en" ? "Welcome to Faro" : "Bienvenido a Faro",
+            title: lang === "en" ? "You start in Rhythm" : "Comienzas en Ritmo",
+            points: lang === "en"
+              ? ["Faro has three modes: Essential, the simplest; Rhythm, the middle one, where you are now; and Complete, everything in sight. Nothing is deleted by changing: it is the same book, read with more or fewer pieces.", "Explore them whenever you like in Settings, under Mode."]
+              : ["Faro tiene tres modos: Esencial, el más sencillo; Ritmo, el intermedio, donde estás ahora; y Completo, todo a la vista. Cambiar no borra nada: es el mismo libro, leído con más o menos piezas.", "Explóralos cuando quieras en Ajustes, en Modo."],
+          }],
+          ok: lang === "en" ? "Got it" : "Entendido",
+          next: lang === "en" ? "Next" : "Siguiente",
+          back: lang === "en" ? "Back" : "Atrás",
+          of: lang === "en" ? "of" : "de",
+          current: FARO_VERSION,
+        });
+      }
       return;
     }
     const entries = announcementsFor(seen, FARO_VERSION);

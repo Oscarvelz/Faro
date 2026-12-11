@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.862",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "Central limpia, tu tarjeta exacta", en: "A Clean Center, Your Exact Card" },
+    points: {
+      es: ["La proyección de ahorros vive en Libros; la ciudad descansa fuera de Central; quien llega comienza en Ritmo, con aviso; Reflect, Spring y Amp entran al selector, y el Expediente puede salir sin nombres."],
+      en: ["The savings projection lives in Books; the city rests outside the Center; newcomers start in Rhythm, told so; Reflect, Spring and Amp join the selector, and the Dossier can leave with no names."],
+    },
+  },
+  {
     version: "1.3.861",
     date: "2026-12-11",
     level: "menor",

@@ -214,3 +214,43 @@ export function ajustarPlan(plan: PlanExpediente, frase: string, today: string):
   }
   return null;
 }
+
+/* OLA 863 (fallo de Oscar, 2026-12-11): el archivo sin nombres.
+ * Un clon del libro donde cada persona es Persona N, estable
+ * dentro del archivo, los conceptos y notas que traen un nombre
+ * lo pierden, y ninguna cifra se mueve. Poder de decisión para
+ * la persona: el mismo expediente, con su gente o sin ella. */
+export function libroSinNombres(state: LedgerState, lang: Lang): LedgerState {
+  const clon = JSON.parse(JSON.stringify(state)) as LedgerState;
+  const mapa = new Map<string, string>();
+  const seud = (nombre: string) => {
+    const limpio = (nombre ?? "").trim();
+    if (!limpio) return nombre;
+    if (!mapa.has(limpio.toLowerCase())) {
+      mapa.set(limpio.toLowerCase(), `${lang === "en" ? "Person" : "Persona"} ${mapa.size + 1}`);
+    }
+    return mapa.get(limpio.toLowerCase())!;
+  };
+  for (const p of clon.people ?? []) p.name = seud(p.name);
+  for (const x of clon.loans ?? []) { x.lender = seud(x.lender); x.note = ""; }
+  for (const x of clon.lent ?? []) x.person = seud(x.person);
+  const remit = (clon as { remitPeople?: { name: string }[] }).remitPeople;
+  for (const p of remit ?? []) p.name = seud(p.name);
+  const nombres = [...mapa.entries()].sort((a, b) => b[0].length - a[0].length);
+  const limpia = (texto: string) => {
+    let t = texto ?? "";
+    for (const [real, falso] of nombres) {
+      t = t.replace(new RegExp(real.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), falso);
+      const primera = real.split(/\s+/)[0];
+      if (primera && primera.length >= 3) t = t.replace(new RegExp(`\\b${primera.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "gi"), falso);
+    }
+    return t;
+  };
+  for (const mes of Object.values(clon.months)) {
+    for (const l of mes.lines) {
+      l.concept = limpia(l.concept);
+      if (l.note) l.note = limpia(l.note);
+    }
+  }
+  return clon;
+}

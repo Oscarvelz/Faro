@@ -8,7 +8,7 @@
  * claro, antes de que nada salga del teléfono. */
 import { useState } from "react";
 import { ChevronDown, Compass, X } from "lucide-react";
-import { construirVivo, pickDelPlan, type PlanExpediente, type Territorio } from "@/lib/faro/expediente/canon";
+import { construirVivo, libroSinNombres, pickDelPlan, type PlanExpediente, type Territorio } from "@/lib/faro/expediente/canon";
 import { exportPdf, exportWorkbook } from "@/lib/faro/export-docs";
 import { formatMoney } from "@/lib/faro/money";
 import { monthName } from "@/lib/faro/i18n";
@@ -25,6 +25,7 @@ export function ExpedienteCard({ plan, today }: { plan: PlanExpediente; today: s
   const [abierta, setAbierta] = useState<Territorio | null>(null);
   const [pendiente, setPendiente] = useState<Salida | null>(null);
   const [copiado, setCopiado] = useState(false);
+  const [sinNombres, setSinNombres] = useState(plan.sinNombres);
   useLayer(ventana, () => setVentana(false));
   if (!session || !has("export.panel")) return null;
   const ledger = session.ledger;
@@ -53,8 +54,9 @@ export function ExpedienteCard({ plan, today }: { plan: PlanExpediente; today: s
     );
   };
   const ejecutar = (s: Salida) => {
-    if (s === "excel") exportWorkbook(ledger, plan.key, lang, names, pickDelPlan(plan));
-    else if (s === "pdf") exportPdf(ledger, plan.key, lang, names, pickDelPlan(plan));
+    const libro = sinNombres ? libroSinNombres(ledger, lang) : ledger;
+    if (s === "excel") exportWorkbook(libro, plan.key, lang, names, pickDelPlan(plan));
+    else if (s === "pdf") exportPdf(libro, plan.key, lang, names, pickDelPlan(plan));
     else void navigator.clipboard?.writeText(encargo()).then(() => setCopiado(true));
   };
   const salir = (s: Salida) => {
@@ -74,6 +76,7 @@ export function ExpedienteCard({ plan, today }: { plan: PlanExpediente; today: s
     <div className="ask-chips exp-salidas">
       <button type="button" className="ask-chip" data-anchor="exp-excel" onClick={() => salir("excel")}>Excel →</button>
       <button type="button" className="ask-chip" data-anchor="exp-pdf" onClick={() => salir("pdf")}>PDF →</button>
+      <button type="button" className={`ask-chip${sinNombres ? " is-fixed" : ""}`} data-anchor="exp-sin-nombres" aria-pressed={sinNombres} onClick={() => setSinNombres((v) => !v)}>{sinNombres ? L("Sin nombres ✓", "No names ✓") : L("Sin nombres", "No names")}</button>
       <button type="button" className="ask-chip" data-anchor="exp-encargo" onClick={() => salir("encargo")}>{copiado ? L("Encargo copiado", "Brief copied") : L("Copiar el encargo", "Copy the brief")} →</button>
     </div>
   );

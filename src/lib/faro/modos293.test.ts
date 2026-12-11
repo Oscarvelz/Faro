@@ -186,7 +186,7 @@ describe("tres modos, etapa 1 — las cercas de la casa", () => {
     }
     assert.deepEqual(
       [...writers].sort(),
-      ["components/faro/provider.tsx", "components/faro/screens.tsx"],
+      ["components/faro/provider.tsx", "components/faro/screens.tsx", "components/faro/shell.tsx"], // 1.3.862: el nacimiento en Ritmo, solo sin modo y con aviso
       `las únicas manos que escriben el modo son el selector y el proveedor; apareció: ${[...writers].join(", ")}`,
     );
   });

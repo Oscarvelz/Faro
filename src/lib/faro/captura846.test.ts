@@ -19,8 +19,8 @@ test("846 · el catálogo: claves cerradas, fecha, enlace oficial, cuota como es
   assert.ok(productOf("bogota-visa-infinite")!.fee.es.includes("al mes"));
   assert.ok(productOf("chile-visa-platinum")!.fee.es.includes("UF"));
   assert.equal(productOf("usbank-shopper"), null);
-  assert.equal(productOf("wf-reflect"), null);
-  assert.equal(productOf("citizens-spring"), null);
+  assert.ok(productOf("wf-reflect")); // 1.3.862: fallo de Oscar, las sin recompensas entran si la data es verídica
+  assert.ok(productOf("citizens-spring") && productOf("citizens-amp"));
   assert.ok(!productOf("discover-it-cash-back")!.cond.es.includes("$1,500"));
 });
 

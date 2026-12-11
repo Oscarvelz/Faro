@@ -201,7 +201,7 @@ html[data-theme="cyberpunk"] .bar-fill::after {
 }
 
 /* ---------- Pauses: hidden tab, float drag, battery/data saver ---------- */
-html[data-theme="cyberpunk"]:is([data-hidden], [data-cp-still], [data-cp-calm], [data-cp-ask]) :is(.cp-city i, .cp-city b, .cp-kata) { animation-play-state: paused !important; }
+html[data-theme="cyberpunk"]:is([data-hidden], [data-cp-still], [data-cp-calm], [data-cp-ask], [data-cp-away]) :is(.cp-city i, .cp-city b, .cp-kata) { animation-play-state: paused !important; }
 /* While a screen changes, the spinners hold their frame (~0.5s). */
 html[data-theme="cyberpunk"][data-cp-hush] .cp-spin { animation-play-state: paused !important; }
 /* The tick chases park under the same four states (a frozen frame still shows every tick).

@@ -4261,7 +4261,8 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
             {spanNode}
           </div>
         ) : null}
-        {has("vault.lever") && leverNode ? (
+        {/* 1.3.862 (Oscar): la proyección de ahorros vive en Libros, su espacio natural; Central queda limpia. Solo esto sale de Central. */}
+        {focus && has("vault.lever") && leverNode ? (
           <div className={focus ? "vault-block" : "vault-pass"} style={focus ? { order: blockAt("lever") } : undefined}>
             {focus && vaultSort ? blockArrows("lever") : null}
             {leverNode}

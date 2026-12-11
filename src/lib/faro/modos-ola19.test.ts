@@ -679,7 +679,7 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   "components/faro/screens.tsx|commit|upsertLine|upsertLine+withoutTrashEntry": ["aterrizaje", 7],
   "components/faro/screens.tsx|commit|vaultGlyph|upsertLine+withoutTrashEntry": ["aterrizaje", 1],
   "components/faro/screens.tsx|commit|withDeskSeedFlag|upsertLine+withoutTrashEntry": ["aterrizaje", 1],
-  "components/faro/shell.tsx|commit|inline|—": ["aterrizaje", 2],
+  "components/faro/shell.tsx|commit|inline|—": ["aterrizaje", 3],
   "components/faro/slip-apply.tsx|commit|upsertLine|upsertLine+withoutTrashEntry": ["aterrizaje", 1],
   "components/faro/tray.tsx|commitGuarded|dropDraft|dropDraft": ["guardada", 1],
   // 1.3.360 (5c, la lista de espera): las recetas de la espera viajan por
