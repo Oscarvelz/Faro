@@ -389,9 +389,9 @@
   "en": "How much should I earn?",
   "es": "¿Cuánto debería ganar?",
   "esperada": {
-   "razon": "nadie",
-   "sustancia": "La forma normativa: cuánto DEBERÍA ganar no lo mide ningún libro — calla en los dos idiomas, como su prima del gasto en la pasada de spend.",
-   "tipo": "abstencion"
+   "familia": "ingreso",
+   "tipo": "responde",
+   "sustancia": "Enmendado 1.3.867 por el fallo de Oscar del 2026-12-11: el Asesor opina con los datos en la mano; cuánto debería ganar se contesta en la escala de su libro, con el aviso de error."
   },
   "familia": "ingreso",
   "id": "IX-01"

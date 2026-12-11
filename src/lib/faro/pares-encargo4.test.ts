@@ -337,10 +337,10 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
     assert.equal(total.bien + total.mal + total.sin, 1882);
   });
   it("el total queda donde la adjudicación lo dejó: bien 1.118 · mal 181 · sin 583 (1.3.744, examen sellado clase 4: la puerta del respaldo oye el colchón pedido en meses y seis formas que ahorros servía con la cifra pasan a la medida en tiempo; la cesión de la brecha guarda las filas de la meta y ningún bien se perdió en ningún grupo)", () => {
-    assert.deepEqual(total, { bien: 1118, mal: 181, sin: 583 });
+    assert.deepEqual(total, { bien: 1119, mal: 181, sin: 582 }); // 1.3.867: la inversa gana una meta sin perder ninguna
   });
   it("meta verdadera: bien 450 · mal 61 · sin 235 de 746 (1.3.679: dos llegadas con «reach» e «in <month>» que la proyección servía mal quedan en silencio honesto por la cesión de la llegada; el bien no se movió)", () => {
-    assert.deepEqual(suma(["meta"], "verdadera"), { bien: 450, mal: 61, sin: 235 });
+    assert.deepEqual(suma(["meta"], "verdadera"), { bien: 451, mal: 61, sin: 234 });
   });
   it("falta verdadera: bien 141 · mal 14 · sin 40 de 195 (1.3.600: la frase del equipo de salón, sin→bien)", () => {
     assert.deepEqual(porLado.get("falta · verdadera"), { bien: 141, mal: 14, sin: 40 });

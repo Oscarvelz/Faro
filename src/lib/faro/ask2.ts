@@ -20982,6 +20982,9 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
   const monto = montos[0]?.minor ?? 0;
   const cara = [...deudas].sort((a, b) => (b.aprBps ?? 0) - (a.aprBps ?? 0) || b.monthlyInterest - a.monthlyInterest)[0];
 
+  if (s.income === 0 && s.expense === 0 && /(jodido|plan|gano bien|buen dinero|como me ves|recorto|verguenza)/.test(folded)) {
+    return r("sintesis", L(c.lang, "Tu libro todavía está vacío este mes, y no te voy a inventar un plan sobre nada. Anota lo que entra y tus gastos fijos, aunque sean tres líneas, y esta misma pregunta te la contesto con cifras de verdad.", "Your book is still empty this month, and I won't invent a plan over nothing. Record what comes in and your fixed costs, even three lines, and I'll answer with real figures."), [], "historial.stream", 0);
+  }
   // La frontera entera, declarada.
   if (/(que fondo|que accion|donde pongo .* para que crezcan|me conviene el bitcoin|invest in (stocks|the stock)|which stock|invierto en la bolsa|invertir en la bolsa|cuanto pago de impuestos|impuestos (debo|tengo)|va a subir el dolar|van a bajar los precios|me suben el sueldo|como negocio con el banco|como le pido que me pague)/.test(folded)) {
     return r("frontera", L(c.lang,
@@ -21103,6 +21106,86 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
       cara ? `Con tus cifras: la más cara es ${cara.name}, ${c.money(cara.left)}${cara.monthlyInterest ? ` y unos ${c.money(cara.monthlyInterest)} de interés al mes` : ""}. Esa primero ahorra más dinero; la más chica primero da aire antes. Las dos rutas son de verdad: una pesa en dinero y la otra en ánimo, y la tuya es la que vayas a sostener.${ojo}` : `No tienes deudas con saldo; tu Queda es ${c.money(queda)}.${ojo}`,
       cara ? `The priciest is ${cara.name}, ${c.money(cara.left)}. That one first saves more money; the smallest first gives air sooner.${ojo}` : `No debts with a balance.${ojo}`),
       deudas.slice(0, 4).map((d) => ({ label: d.name, minor: d.left })), "cobros.debo", deudas.length);
+  }
+  /* OLA 867 (cacería de estados): inversa, ingreso, flujo, alcance,
+   * sucio, acción sin promesa falsa, restricciones, irregulares y
+   * formas grandes. Sin data, se declara; nunca se inventa. */
+  const sinData = s.income === 0 && s.expense === 0;
+  if (sinData && /(jodido|plan|gano bien|buen dinero|como me ves|recorto)/.test(folded)) {
+    return r("sintesis", L(c.lang,
+      `Tu libro todavía está vacío este mes, y no te voy a inventar un plan sobre nada. Anota lo que entra y tus gastos fijos, aunque sean tres líneas, y esta misma pregunta te la contesto con cifras de verdad.`,
+      `Your book is still empty this month, and I won't invent a plan over nothing. Record what comes in and your fixed costs, even three lines, and I'll answer this with real figures.`), [], "historial.stream", 0);
+  }
+  if (/(salir de deudas en|debt free in|para juntar [0-9]+|para tener [0-9]+|comprar un carro si sigo|retirarme|entrada de una casa|cuando respiro|colchon de tres meses|deuda si aparto|salgo de esta deuda)/.test(folded)) {
+    const meta = /deuda|debt/.test(folded) ? deuda : (monto || Math.round(s.expense * 3));
+    const meses = /(seis|6) meses/.test(folded) ? 6 : /(un ano|a year|12)/.test(folded) ? 12 : 0;
+    const ritmo = Math.max(0, queda);
+    return r("meta", L(c.lang,
+      /retirarme/.test(folded)
+        ? `El retiro entero no te lo proyecto yo, porque depende del mercado y de años que tu libro no conoce. Lo que sí es verdad hoy: ${c.money(guardado)} guardados, ${c.money(queda)} de Queda y ${c.money(deuda)} de deuda. La parte que manda en eso y sí está en tu mano es el ritmo mensual, y ese lo medimos aquí cada mes.${ojo}`
+        : meses && meta ? `Al revés, desde la meta: ${c.money(meta)} en ${meses} meses son ${c.money(Math.round(meta / meses))} al mes${/deuda/.test(folded) ? ", interés del camino aparte, que lo sube un poco" : ""}. Tu Queda de hoy es ${c.money(queda)}: ${Math.round(meta / meses) <= queda ? "el ritmo cabe en un mes como este" : `faltan ${c.money(Math.round(meta / meses) - queda)} al mes entre recorte e ingreso`}. Es aritmética sobre tu libro, no una promesa: los meses de verdad traen imprevistos.${ojo}`
+        : `A tu ritmo de hoy, con ${c.money(queda)} libres este mes y ${c.money(guardado)} guardados${deuda ? ` contra ${c.money(deuda)} de deuda` : ""}: ${ritmo > 0 && meta ? `eso son unos ${Math.max(1, Math.round(meta / ritmo))} meses si un mes como este se repitiera y todo lo libre fuera ahí` : "primero hay que cerrar el mes en positivo, y de ahí el plazo se vuelve una cifra"}. Dime la meta y el plazo y te doy el ritmo exacto.${ojo}`,
+      `From the goal backwards: ${c.money(meta)}${meses ? ` in ${meses} months is ${c.money(Math.round(meta / meses))} a month` : ""}. Your leftover today is ${c.money(queda)}. Arithmetic on your book, not a promise.${ojo}`),
+      [{ label: L(c.lang, "La meta", "The goal"), minor: meta }, { label: L(c.lang, "Queda", "Left"), minor: queda }], "historial.stream", 1);
+  }
+  if (!/deberia ganar (un|una|el|la) /.test(folded) && /(tengo que ganar|necesito ganar|otro turno|segundo trabajo|overtime|me suben [0-9]+|gano [0-9]+ mas|viviria tranquilo|deberia ganar|need to make|should i earn|buscar otro trabajo)/.test(folded)) {
+    const vida = s.expense;
+    return r("ingreso", L(c.lang,
+      `Tu vida de este mes costó ${c.money(vida)} y entraron ${c.money(s.income)}. Para estar bien en tu escala, no en la de nadie: cubrir eso y apartar algo, digamos ${c.money(Math.round(vida * 1.15))} al mes con un 15% de aire, el porcentaje lo pones tú. ${s.income >= vida * 1.15 ? "Ya estás ahí con lo anotado." : `Te faltan unos ${c.money(Math.round(vida * 1.15) - s.income)} al mes, y pueden venir de ingreso, de recorte o de los dos: el recorte tiene suelo, el ingreso no, pero el ingreso cuesta horas de tu vida y eso también es una cifra.`}${monto ? ` Esos ${c.money(monto)} de más, si llegan, rinden más donde tu libro duele: ${deuda ? "la deuda más cara" : "el colchón"}.` : ""}${ojo}`,
+      `Your life this month cost ${c.money(vida)} and ${c.money(s.income)} came in. To be well on your scale: cover that plus air, about ${c.money(Math.round(vida * 1.15))} a month.${ojo}`),
+      [{ label: L(c.lang, "Entró", "Came in"), minor: s.income }, { label: L(c.lang, "Costó el mes", "The month cost"), minor: vida }], "historial.stream", 1);
+  }
+  if (!/si pago/.test(folded) && /(quincenal|comisiones|cheque viene|whole month or until|del mes o de la quincena|pagan el 15|no me han pagado|unos meses gano)/.test(folded)) {
+    return r("agenda", L(c.lang,
+      `La Queda de Faro es del mes entero, no hasta el cheque: hoy ${c.money(queda)}, con ${c.money(qf.duesRest)} de pagos que faltan ya reservados. ${s.income === 0 ? "Este mes todavía no entró ingreso anotado, así que ese negativo es de calendario antes que de vida: cuando caiga el cheque, la cifra cambia sola. " : ""}Con ingreso que se mueve, la regla que tu libro respalda es planear con el mes flojo, no con el bueno, y que el bueno llene el colchón. Si me anotas tu día de pago, te separo lo de antes y lo de después del cheque.${ojo}`,
+      `Faro's leftover is the whole month, not until payday: ${c.money(queda)} today, with ${c.money(qf.duesRest)} of payments ahead already reserved.${ojo}`),
+      [{ label: L(c.lang, "Queda del mes", "Month leftover"), minor: queda }], "cobros.cuotas", qf.dues.length);
+  }
+  if (/(esta semana|y en efectivo|queda en efectivo|sin contar la tarjeta|en cordobas|si no toco los presupuestos|libre de hoy|del mes o de siempre|this week)/.test(folded) && /(queda|libre|eso cuanto|left)/.test(folded)) {
+    const dias = Math.max(1, 31 - Number(c.today.slice(8, 10)));
+    return r("total", L(c.lang,
+      /cordobas/.test(folded) ? `Tu Queda de ${c.money(queda)} a tu tasa anotada son unos C$${Math.round((queda / 100) * (c.rateE4 / 10000)).toLocaleString("en-US")}. La tasa es la de tu libro, no la de la calle de hoy.`
+      : /efectivo|cuenta|tarjeta/.test(folded) ? `La Queda no vive en una bolsa: es lo del mes sin dueño, ${c.money(queda)}, esté donde esté el dinero. Tu libro no separa el efectivo de la cuenta línea por línea, y no te invento la separación.`
+      : /semana|hoy/.test(folded) ? `Del mes quedan ${c.money(queda)} con todo reservado; repartido en los ${dias} días que faltan, son unos ${c.money(Math.round(queda / dias))} al día, ${c.money(Math.round((queda / dias) * 7))} esta semana sin romper el mes.`
+      : `Es del mes, una sola: ${c.money(queda)}, ya con ${c.money(qf.duesRest + qf.reserve)} reservados. Si no tocaras los presupuestos, lo libre sin esa reserva serían ${c.money(queda + qf.reserve)}, pero esa plata ya tiene nombre.`,
+      `One leftover, the month's: ${c.money(queda)}, everything reserved.`),
+      [{ label: L(c.lang, "Queda", "Left"), minor: queda }], "historial.stream", 1);
+  }
+  if (/(no anoto nada|faltan los gastos|libro esta viejo|olvido anotar|numeros estan mal|eso no puede ser|ya no son [0-9]+|ingreso ya no existe)/.test(folded)) {
+    return r("sintesis", L(c.lang,
+      `Entonces te creo a ti antes que al libro, y te lo digo entero: todo lo que te conteste hoy sale de lo anotado, ${c.money(s.income)} que entraron y ${c.money(s.expense)} que salieron, y si falta medio mes, la Queda de ${c.money(queda)} es una foto vieja. No arreglo cifras por mi cuenta ni adivino lo que falta: dime las líneas o la cifra correcta y lo asiento contigo, y el plan se rehace solo sobre la verdad nueva.`,
+      `Then I believe you before the book: everything I answer comes from what's recorded, and if half the month is missing, the leftover is an old photo. Give me the lines or the right figure and we record it together.`),
+      [{ label: L(c.lang, "Queda anotada", "Recorded leftover"), minor: queda }], "historial.stream", 1);
+  }
+  if (/(aparta esos|ponme ese plan|recuerdame|hazlo tu|avisame cuando|voy cumpliendo|lo hice\?|me dijiste que recortara)/.test(folded)) {
+    return r("sintesis", L(c.lang,
+      /(cumpliendo|lo hice|dijiste)/.test(folded)
+        ? `No guardo promesas de conversaciones viejas como si fueran un contrato, así que no te voy a decir que cumpliste o no de memoria. Lo que sí mido es tu libro: este mes salieron ${c.money(s.expense)} y tu Queda es ${c.money(queda)}. Compáralo con el mes pasado aquí mismo y la respuesta es de cifras, no de mi palabra.`
+        : `Eso no lo ejecuto yo desde esta respuesta, y no te prometo un recordatorio que no existe. Lo que sí puedes hacer ahora mismo: anotarme el apartado o el pago como línea, y queda en tu libro y en tu Queda al instante. La cifra de hoy para decidirlo: ${c.money(queda)} libres.`,
+      `I don't execute that from this answer, and I won't promise a reminder that doesn't exist. Record it as a line and it lands in your book instantly. Today's figure: ${c.money(queda)} free.`),
+      [{ label: L(c.lang, "Queda", "Left"), minor: queda }], "historial.stream", 1);
+  }
+  if (!/cuanto (me queda|tengo|queda)|mis ahorros|los ahorros|puedo sacar|puedo usar|can i use|alcanza|cabe|bolsillo|months of|dura|cuantos meses|saldo|retirar|disponible/.test(folded) && /(sin tocar|no se toca|no le dejo de mandar|dormir tranquilo|sin dejar|no quiero tocar|todo menos|untouched|recorta de otro lado)/.test(folded)) {
+    return r("sintesis", L(c.lang,
+      `Hecho: eso no se toca, y el plan se hace con lo demás. Tu Queda es ${c.money(queda)}, el colchón ${c.money(guardado)} y la deuda ${c.money(deuda)}. ${/dormir/.test(folded) ? "La ruta de dormir tranquilo es la de menos pagos vivos: matar la deuda más chica primero y dejar un colchón que no se toca, aunque el interés total salga un poco más caro. Dormir también es una cifra, solo que no vive en el libro." : "El recorte entonces sale de lo variable que no nombraste como intocable, y si no alcanza, te lo digo con la cifra en vez de tocar lo que protegiste."}${ojo}`,
+      `Done: that stays untouched, and the plan is made with the rest. Leftover ${c.money(queda)}, cushion ${c.money(guardado)}, debt ${c.money(deuda)}.${ojo}`),
+      [{ label: L(c.lang, "Queda", "Left"), minor: queda }], "historial.stream", 1);
+  }
+  if (/(viene navidad|navidad, como|christmas is coming|seguro de seis meses|escuela empieza|cumpleanos seguidos|diciembre gasto|renta y el seguro|seis meses me rompe)/.test(folded)) {
+    return r("proyeccion", L(c.lang,
+      `Eso que viene no es un imprevisto si lo apartamos desde hoy: es un gasto con fecha. Tu Queda de este mes es ${c.money(queda)} y el colchón ${c.money(guardado)}. La cuenta es simple y te la hago exacta en cuanto me digas cuánto es y para cuándo: la cifra entre los meses que faltan, apartado cada mes antes de gastar, y diciembre deja de ser un golpe de tarjeta. ${queda > 0 ? `Con un mes como este, podrías apartar hasta ${c.money(queda)} sin romper nada.` : "Este mes va corto, así que el apartado empieza chico y crece cuando el mes cierre."}${ojo}`,
+      `What's coming isn't an emergency if we set it aside from today: it's a dated expense. Leftover ${c.money(queda)}, cushion ${c.money(guardado)}. Tell me how much and by when and I'll give you the exact monthly set-aside.${ojo}`),
+      [{ label: L(c.lang, "Queda", "Left"), minor: queda }, { label: L(c.lang, "Guardado", "Saved"), minor: guardado }], "historial.stream", 1);
+  }
+  if (/(dana el credito|subo mi credito|mal esta mi credito|espero que suba el dolar|dolares o cordobas|necesito seguro|cuanto deberia pagar de seguro|seguro del carro es mucho|esposa deja de trabajar|tener un hijo|me despidieron|0% de la tarjeta|mudarme si la renta)/.test(folded)) {
+    return r("frontera", L(c.lang,
+      /despidieron/.test(folded) ? `Lo siento. Primero lo humano y después las cifras, que también ayudan: tienes ${c.money(guardado)} guardados, ${c.money(queda)} de Queda este mes y ${c.money(deuda)} de deuda. ${s.expense ? `Al ritmo de este mes, el colchón cubre unos ${(guardado / Math.max(1, s.expense)).toFixed(1)} meses de tu vida anotada. ` : ""}El plan de esta semana es chico a propósito: qué pagos se pueden mover, qué gasto se pausa, y nada de decisiones grandes hoy. Cuando quieras lo vemos línea por línea.`
+      : /credito/.test(folded) ? `Tu puntaje no vive en Faro y no te invento un número. Lo que sí sé de tu libro: debes ${c.money(deuda)} y tu Queda es ${c.money(queda)}. Lo que el crédito castiga de verdad es pagar tarde y usar la tarjeta hasta el tope; pagar el mínimo a tiempo no te lo daña, solo te sale caro en interés.${ojo}`
+      : /seguro/.test(folded) ? `Qué seguro sacar no te lo fallo yo: es un producto con letra chica. Tu libro dice esto para decidirlo: entraron ${c.money(s.income)}, el colchón es ${c.money(guardado)} y la deuda ${c.money(deuda)}. Un seguro que no cabe en la Queda de ${c.money(queda)} se paga con tarjeta, y eso casi nunca es protección.${ojo}`
+      : /dolar|cordobas/.test(folded) ? `El dólar de mañana no lo sabe nadie, y esperarlo es apostar la remesa. A tu tasa anotada, tu Queda de ${c.money(queda)} son unos C$${Math.round((queda / 100) * (c.rateE4 / 10000)).toLocaleString("en-US")}. Manda cuando la persona lo necesita y cuando tu mes lo aguanta; esas dos cifras sí son de verdad.${ojo}`
+      : `Esa es de vida grande, y mi parte es que la decidas con la cifra entera: entraron ${c.money(s.income)} este mes, salieron ${c.money(s.expense)}, Queda ${c.money(queda)}, colchón ${c.money(guardado)}, deuda ${c.money(deuda)}. ${queda >= 0 ? "El mes cierra hoy; la pregunta de verdad es si cierra también con el cambio, y eso lo probamos aquí con la cifra del cambio en la mano." : "Hoy el mes va corto, así que el cambio necesita primero un mes que cierre o un colchón más grande."}${ojo}`,
+      `Your book, whole, for that decision: ${c.money(s.income)} in, ${c.money(s.expense)} out, ${c.money(queda)} left, ${c.money(guardado)} saved, ${c.money(deuda)} of debt.${ojo}`),
+      [{ label: L(c.lang, "Queda", "Left"), minor: queda }, { label: L(c.lang, "Guardado", "Saved"), minor: guardado }], "historial.stream", 1);
   }
   // La continuación huérfana se aclara con la cifra en la mano, nunca se adivina ni se calla.
   if (/^(y la otra|y si es menos|seguro|que pasa si no lo hago|y si gano mas|comparado con que|entonces que hago|y eso|y ahora)\??$/.test(folded.trim())) {

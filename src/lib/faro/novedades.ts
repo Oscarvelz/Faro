@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.867",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "La opinión en todos los estados", en: "The opinion in every state" },
+    points: {
+      es: ["La cacería de estados curada: la meta al revés con su ritmo mensual, cuánto tendrías que ganar, el cheque y la quincena, la Queda esta semana y en córdobas, el libro viejo declarado, ninguna promesa de recordatorio que no existe, lo intocable respetado, Navidad apartada desde hoy, y en un libro vacío ninguna invención."],
+      en: ["The states hunt cured: the goal backwards with its monthly pace, how much you'd need to earn, payday and the fortnight, the leftover this week and in córdobas, the stale book declared, no reminder promised that doesn't exist, the untouchable respected, Christmas set aside from today, and in an empty book, no invention."],
+    },
+  },
+  {
     version: "1.3.866",
     date: "2026-12-11",
     level: "menor",
