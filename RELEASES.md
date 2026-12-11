@@ -6224,6 +6224,9 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.857 — 2026-12-10
+LA COMA NO LLEVA MAYÚSCULA (Oscar): el resumen de menores en gramática española, propios aparte, el signo de cierre fuera de la lista. Suite 4,627 · 0 fallos. Fuente f41763f.
+
 ## 1.3.856 — 2026-12-10
 EL SIGNO JUNTO A LOS MESES: la pieza de diseño publicada, tipos recurados. Suite 4,626 · 0 fallos. Fuente 53b972c.
 
