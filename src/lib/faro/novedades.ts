@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.868",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "El hilo de la opinión", en: "The opinion's thread" },
+    points: {
+      es: ["Por qué esa deuda y no la otra, hazlo con cien menos, qué hago primero: el hilo tras una opinión se contesta con tu libro y la regla dicha. Y el Manual ya dice que el Asesor opina, con su aviso."],
+      en: ["Why that debt and not the other, do it with a hundred less, what do I do first: the thread after an opinion is answered with your book and the rule said out loud. And the Manual now says the Advisor opines, with its warning."],
+    },
+  },
+  {
     version: "1.3.867",
     date: "2026-12-11",
     level: "menor",

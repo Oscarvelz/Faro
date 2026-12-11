@@ -2453,7 +2453,7 @@ export const MANUAL_CHAPTERS: Chapter[] = [
         sum: ["Lee tu mes y te dice qué haría ahora.", "Reads your month and tells you what it would do now."],
         what: ["El [[Asesor]] lee tu mes y te lo dice en claro: cómo vas, qué haría primero y qué pasa a 90 días y a 12 meses.", "The [[Advisor]] reads your month and says it plainly: how you are doing, what it would do first and what happens at 90 days and 12 months."],
         how: ["Ábrelo en [[Estudio]], pestaña Asesor. Toca una tarjeta para abrirla. Explorar nunca cambia tus libros.", "Open it in [[Study]], Advisor tab. Tap a card to open it. Exploring never changes your books."],
-        tip: ["Sin un ingreso anotado, el Asesor no puede decir cuánto te queda.", "Without income recorded, the Advisor cannot tell you what is left."],
+        tip: ["También opina si se lo pides, con tus cifras y su aviso: puede cometer errores, y la decisión es tuya. Sin data, no inventa.", "It also gives its opinion when asked, with your figures and its warning: it can be wrong, and the decision is yours. Without data, it invents nothing."],
         go: { screen: "advice", where: ["Estudio → Asesor", "Study → Advisor"] },
         terms: [["Consejos", "Advice"], ["Coach", "Coach"]],
       },
