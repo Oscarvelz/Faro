@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.876",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "El inglés también", en: "English too" },
+    points: {
+      es: ["Las cinco condiciones curadas en español, curadas también en inglés. Una sola verdad en los dos idiomas."],
+      en: ["The five conditions cured in Spanish, cured in English too. One truth in both languages."],
+    },
+  },
+  {
     version: "1.3.875",
     date: "2026-12-11",
     level: "menor",
