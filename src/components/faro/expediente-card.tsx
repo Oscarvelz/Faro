@@ -90,8 +90,8 @@ export function ExpedienteCard({ plan, today }: { plan: PlanExpediente; today: s
     </div>
   ) : null;
   const sello = L(
-    `Todo lo anotado y vigente en este corte, preparado el ${today}. Lo borrado no sale. El período corta los movimientos; las deudas son saldos y van como están hoy.${plan.fuera.length ? ` No lleva ${plan.fuera.join(" ni ")} como territorio propio: la hoja de exportación no los tiene.` : ""}`,
-    `Everything recorded and current in this scope, prepared on ${today}. What was deleted does not leave. The period cuts the movements; debts are balances and go as they stand today.${plan.fuera.length ? ` It does not carry ${plan.fuera.join(" or ")} as their own territory: the export sheet does not have them.` : ""}`,
+    `Todo lo anotado y vigente en este corte, preparado el ${today}. Lo borrado no sale. El período corta los movimientos; las deudas son saldos y van como están hoy${has("export.full-sheets") ? "" : ", en esta tarjeta: la hoja de deudas del archivo es del modo Completo"}.${plan.fuera.length ? ` No lleva ${plan.fuera.join(" ni ")} como territorio propio: la hoja de exportación no los tiene.` : ""}`,
+    `Everything recorded and current in this scope, prepared on ${today}. What was deleted does not leave. The period cuts the movements; debts are balances and go as they stand today${has("export.full-sheets") ? "" : ", on this card: the file's debt sheet belongs to Complete mode"}.${plan.fuera.length ? ` It does not carry ${plan.fuera.join(" or ")} as their own territory: the export sheet does not have them.` : ""}`,
   );
 
   return (

@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.852",
+    date: "2026-12-10",
+    level: "menor",
+    title: { es: "El sello dice lo que trae", en: "The Seal Says What It Carries" },
+    points: {
+      es: ["Fuera del modo Completo, el Expediente ya dice que la hoja de deudas del archivo es de ese modo: la tarjeta muestra el total y el archivo no promete una hoja que no lleva."],
+      en: ["Outside Complete mode, the Dossier now says the file's debt sheet belongs to that mode: the card shows the total and the file promises no sheet it does not carry."],
+    },
+  },
+  {
     version: "1.3.851",
     date: "2026-12-10",
     level: "menor",
