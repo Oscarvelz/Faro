@@ -28,6 +28,7 @@ export interface PlanExpediente {
   fuera: string[];
   formaPedida: string | null;
   sinNombres: boolean;
+  montoMin?: number;
 }
 
 export type PlanResultado =
@@ -65,7 +66,7 @@ function territoriosDe(a: AnalisisEntrega): { dentro: Territorio[]; fuera: strin
 export function planExpediente(a: AnalisisEntrega, today: string, corteElegido?: ExportScope): PlanResultado {
   const { dentro, fuera } = territoriosDe(a);
   const sinNombres = a.negaciones.some((n) => n.tipo === "exclusion" && /nombre/.test(n.detalle));
-  const base = { territorios: dentro, fuera, formaPedida: a.formaPedida, sinNombres };
+  const base = { territorios: dentro, fuera, formaPedida: a.formaPedida, sinNombres, ...(a.alcance.montoMin ? { montoMin: a.alcance.montoMin } : {}) };
   if (!dentro.length) return { ok: false, falta: "territorio", ...base };
   const y = Number(today.slice(0, 4));
   const m = Number(today.slice(5, 7));
@@ -123,6 +124,7 @@ export function pickDelPlan(plan: PlanExpediente): ExportPick {
     charts: false,
     advice: false,
     remit: false,
+    ...(plan.montoMin ? { minMinor: plan.montoMin } : {}),
   };
 }
 
@@ -156,7 +158,17 @@ export function construirVivo(ledger: LedgerState, plan: PlanExpediente, lang: L
     concepto: plan.sinNombres ? "" : l.concept,
     minor: inView(l, display, rateE4),
   });
-  const lineas = meses.flatMap((k) => monthLines(ledger, k)).filter(viva);
+  const todas = meses.flatMap((k) => monthLines(ledger, k)).filter(viva);
+  /* 1.3.855: con filtro de monto, la tarjeta y el archivo cortan
+   * lo mismo y los totales son los del corte, no los del mes. */
+  const lineas = plan.montoMin ? todas.filter((l) => Math.abs(inView(l, display, rateE4)) >= plan.montoMin!) : todas;
+  if (plan.montoMin) {
+    const suma = (f: (l: Line) => boolean) => lineas.filter(f).reduce((a, l) => a + inView(l, display, rateE4), 0);
+    ingresos = suma((l) => INGRESO.includes(l.kind));
+    gasto = suma((l) => isSpendLine(ledger.structure, l));
+    apartado = suma((l) => roleOf(ledger.structure, l.categoryId) === "savings" && !l.kind.startsWith("income"));
+    salio = gasto + apartado;
+  }
   const secciones: SeccionViva[] = [];
   const pon = (t: Territorio, total: number, filas: FilaExpediente[]) => {
     if (plan.territorios.includes(t)) secciones.push({ territorio: t, total, filas: filas.sort((a, b) => a.fecha.localeCompare(b.fecha)) });

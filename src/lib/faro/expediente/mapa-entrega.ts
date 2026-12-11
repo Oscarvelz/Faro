@@ -30,6 +30,7 @@ export interface Alcance {
   todo: boolean; // «todo» = todo lo anotado y vigente, nunca «todo» a secas
   solo: string | null; // territorio único cuando la frase dice «solo X»
   cantidad: number | null; // «últimos 20»: la capa lo lee y lo declara; callarlo sería prometer el libro entero
+  montoMin: number | null; // 1.3.855: «de más de 100», en unidades menores de la moneda que se ve
 }
 
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
@@ -67,7 +68,9 @@ export function detectarAlcance(f: string, territorios: string[]): Alcance {
   }
   const cantM = f.match(/\bultimos?\s+(\d+)\b(?!\s+meses)/);
   const cantidad = cantM ? parseInt(cantM[1], 10) : null;
-  return { periodo, todo, solo, cantidad };
+  const montoM = f.match(/\b(?:de\s+)?(?:mas de|mayores? (?:a|de)|over|above|more than)\s+\$?\s*(\d+(?:[.,]\d{1,2})?)\b/);
+  const montoMin = montoM ? Math.round(parseFloat(montoM[1].replace(",", ".")) * 100) : null;
+  return { periodo, todo, solo, cantidad, montoMin };
 }
 
 // Peso por concepto en cada nube. Un concepto suma una sola vez por frase.

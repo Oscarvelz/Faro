@@ -9,3 +9,12 @@ test("853 · la tarjeta se ajusta, la cifra no", () => {
   assert.equal(ajustarPlan(plan, "¿cuánto gasté este mes?", "2026-12-10"), null);
   assert.equal(ajustarPlan(plan, "¿y eso?", "2026-12-10"), null);
 });
+import { analizarEntrega } from "./mapa-entrega.ts";
+import { planExpediente, pickDelPlan } from "./canon.ts";
+test("855 · el filtro de monto llega al archivo", () => {
+  const a = analizarEntrega("exporta mis gastos de más de 100");
+  assert.equal(a.alcance.montoMin, 10000);
+  const r = planExpediente(a, "2026-12-10");
+  assert.ok(r.ok && r.plan.montoMin === 10000);
+  if (r.ok) assert.equal(pickDelPlan(r.plan).minMinor, 10000);
+});

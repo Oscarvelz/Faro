@@ -55,6 +55,8 @@ export type ExportPick = {
   advice: boolean;
   /** 1.3.148: the Remesas sheet has its own tick — it used to hide behind «charts». */
   remit: boolean;
+  /** 1.3.855: solo líneas de este monto en adelante, en la moneda que se ve. */
+  minMinor?: number;
 };
 
 type Names = ReturnType<typeof makeNamer>;
@@ -359,6 +361,7 @@ function pickedLines(ledger: LedgerState, key: string, pick: ExportPick): Line[]
       const byKind = wanted.has(line.kind);
       const bySave = pick.savings && role === "savings";
       const byDebt = pick.debt && role === "debt";
+      if (pick.minMinor && Math.abs(inView(line, ledger.settings.display, ledger.settings.rateE4)) < pick.minMinor) continue;
       if (byKind || bySave || byDebt) lines.push(line);
     }
   }
@@ -382,6 +385,7 @@ function monthLinesPicked(ledger: LedgerState, month: string, pick: ExportPick):
   return monthLines(ledger, month).filter((line) => {
     if (line.rest) return false; // la puerta, como en pickedLines
     if (pick.activeOnly && !line.active) return false;
+    if (pick.minMinor && Math.abs(inView(line, ledger.settings.display, ledger.settings.rateE4)) < pick.minMinor) return false;
     const role = roleOf(ledger.structure, line.categoryId);
     return wanted.has(line.kind) || (pick.savings && role === "savings") || (pick.debt && role === "debt");
   });

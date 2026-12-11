@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.855",
+    date: "2026-12-10",
+    level: "menor",
+    title: { es: "De más de cien", en: "Over a Hundred" },
+    points: {
+      es: ["«Exporta mis gastos de más de 100» ya corta de verdad: la tarjeta y el archivo llevan solo eso, y los totales son los del corte."],
+      en: ["Export my spending over 100 now truly cuts: the card and the file carry only that, and the totals are the cut's own."],
+    },
+  },
+  {
     version: "1.3.854",
     date: "2026-12-10",
     level: "menor",
