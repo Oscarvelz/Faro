@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.870",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "La Queda reparte el día", en: "The leftover spreads the day" },
+    points: {
+      es: ["Cuánto puedes gastar hoy reparte ahora tu Queda, no la resta; el total llama a la resta por su nombre; y queda, lo que queda y estoy bien este mes ya tienen respuesta."],
+      en: ["How much you can spend today now spreads your leftover, not the subtraction; the total calls the subtraction by its name; and the bare forms answer too."],
+    },
+  },
+  {
     version: "1.3.869",
     date: "2026-12-11",
     level: "menor",

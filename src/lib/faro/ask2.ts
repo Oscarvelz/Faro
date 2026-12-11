@@ -1732,7 +1732,7 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
         if (stock.total !== 0) bags629.push({ label: L(c.lang, "En ahorros", "In savings"), minor: stock.total });
         if (nb629.owed !== 0) bags629.push({ label: L(c.lang, "Que te deben", "Owed to you"), minor: nb629.owed });
         const bagsTxt629 = L(c.lang,
-          `${c.money(reading629.left)} de queda de hoy, ${c.money(stock.total)} en ahorros y ${c.money(nb629.owed)} que te deben`,
+          `${c.money(reading629.left)} de la resta del mes, ${c.money(stock.total)} en ahorros y ${c.money(nb629.owed)} que te deben`,
           `${c.money(reading629.left)} of today's left, ${c.money(stock.total)} in savings and ${c.money(nb629.owed)} owed to you`);
         return {
           kind: "answer", family: "ahorros",
@@ -18196,7 +18196,7 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   if (!pieces.length) {
     return { kind: "answer", family: "total", verdict: L(c.lang, "En total, tu libro no guarda dinero en ningún lado todavía: ni queda del mes, ni ahorros, ni préstamos dados por cobrar. Lo que se anote, se suma aquí.", "In total, your book doesn't hold money anywhere yet: no month's left, no savings, and no loans given to collect. Whatever gets recorded adds up here."), pieces: [], note: note5, source: ["libros.lineas", "ahorros.stock", "cobros.mideben"], lines: 0 };
   }
-  const bagsTxt = L(c.lang, `${c.money(left)} de queda de hoy, ${c.money(stock.total)} en ahorros y ${c.money(nb.owed)} que te deben`, `${c.money(left)} of today's left, ${c.money(stock.total)} in savings and ${c.money(nb.owed)} owed to you`);
+  const bagsTxt = L(c.lang, `${c.money(left)} de la resta del mes, ${c.money(stock.total)} en ahorros y ${c.money(nb.owed)} que te deben`, `${c.money(left)} of today's left, ${c.money(stock.total)} in savings and ${c.money(nb.owed)} owed to you`);
   /* OLA 621 · EL TOTAL SIN UNA BOLSA: la resta pedida sobre una
    * de las tres bolsas, con la bolsa excluida nombrada con su
    * cifra y el total completo a la vista — la misma forma que el
@@ -18207,9 +18207,9 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
     const bagLabel = exclBag === "savings" ? L(c.lang, "En ahorros", "In savings") : exclBag === "owed" ? L(c.lang, "Que te deben", "Owed to you") : L(c.lang, "Tu queda de hoy", "Your left today");
     const rest = total - bagMinor;
     const restTxt = exclBag === "savings"
-      ? L(c.lang, `${c.money(left)} de queda de hoy y ${c.money(nb.owed)} que te deben`, `${c.money(left)} of today's left and ${c.money(nb.owed)} owed to you`)
+      ? L(c.lang, `${c.money(left)} de la resta del mes y ${c.money(nb.owed)} que te deben`, `${c.money(left)} of today's left and ${c.money(nb.owed)} owed to you`)
       : exclBag === "owed"
-        ? L(c.lang, `${c.money(left)} de queda de hoy y ${c.money(stock.total)} en ahorros`, `${c.money(left)} of today's left and ${c.money(stock.total)} in savings`)
+        ? L(c.lang, `${c.money(left)} de la resta del mes y ${c.money(stock.total)} en ahorros`, `${c.money(left)} of today's left and ${c.money(stock.total)} in savings`)
         : L(c.lang, `${c.money(stock.total)} en ahorros y ${c.money(nb.owed)} que te deben`, `${c.money(stock.total)} in savings and ${c.money(nb.owed)} owed to you`);
     const exPieces = [...pieces.filter((p) => p.label !== bagLabel), { label: bagLabel, minor: -bagMinor }, { label: L(c.lang, "Tu total sin esa bolsa", "Your total without that bag"), minor: rest }];
     return {
@@ -19117,7 +19117,7 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
     && !(!/hoy|today/.test(folded) && /(al mes|este mes|al ano|esta semana|por semana|this month|this week|manana|tomorrow|semana que viene|proxima semana|semana siguiente|next week|mes que viene|mes siguiente|next month|pasado manana|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)/.test(folded))) {
     const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
     const leftDays = Math.max(1, daysIn - day + 1);
-    const per = reading.left > 0 ? Math.floor(reading.left / leftDays) : 0;
+    const q870 = quedaFigure(c.state, c.key, c.lang, c.today); const per = q870.queda > 0 ? Math.floor(q870.queda / leftDays) : 0; // 1.3.870: una sola Queda, fallo de Oscar 2026-12-11
     return {
       kind: "answer", family: "promedio",
       // OLA 26 (U1, en la misma expresión): con la queda en negativo,
@@ -19126,7 +19126,7 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
       // margen hoy.
       verdict: reading.left < 0
         ? L(c.lang, `Hoy no hay margen: este mes ya salió ${c.money(-reading.left)} más de lo que entró, así que tu ritmo seguro de hoy es $0 — no es un castigo, es la resta del mes tal como va.`, `Today there's no room: this month ${c.money(-reading.left)} more has gone out than came in, so your safe pace today is $0 — it's not a punishment, it's the month's subtraction as it stands.`)
-        : L(c.lang, `Hoy puedes gastar hasta ${c.money(per)} sin pasarte: es lo que te queda del mes (${c.money(Math.max(0, reading.left))}) repartido entre los ${leftDays} días que quedan, hoy incluido.`, `Today you can spend up to ${c.money(per)} without going over: it's what's left of your month (${c.money(Math.max(0, reading.left))}) spread over the ${leftDays} days remaining, today included.`),
+        : L(c.lang, `Hoy puedes gastar hasta ${c.money(per)} sin pasarte: es tu Queda del mes (${c.money(Math.max(0, q870.queda))}, con lo reservado ya fuera y la resta en ${c.money(reading.left)}) repartida entre los ${leftDays} días que quedan, hoy incluido.`, `Today you can spend up to ${c.money(per)} without going over: it's what's left of your month (${c.money(Math.max(0, reading.left))}) spread over the ${leftDays} days remaining, today included.`),
       pieces: [{ label: L(c.lang, "Queda del mes", "Left this month"), minor: Math.max(0, reading.left) }, { label: L(c.lang, "Por día, desde hoy", "Per day, from today"), minor: per }],
       note: L(c.lang, "El supuesto, dicho: lo que queda se reparte parejo; un día de gasto fuerte pide días más ligeros después.", "The assumption, stated: what's left is spread evenly; a heavy day asks for lighter days after."),
       graph: [{
@@ -21202,6 +21202,13 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
         : `Primero lo que vence y lo que cobra: ${qf.dues.length ? `tienes ${c.money(qf.duesRest)} de pagos que faltan este mes, ya reservados en tu Queda de ${c.money(queda)}` : `tu Queda es ${c.money(queda)} sin pagos por delante`}. ${cara2 ? `Después, ${cara2.name}, la deuda que más interés cobra. ` : ""}Y el colchón, hoy ${c.money(guardado)}, aunque sea chico. Un paso hoy vale más que el plan entero mañana.${ojo}`,
       `With today's book: leftover ${c.money(queda)}, saved ${c.money(guardado)}, debt ${c.money(deuda)}.${ojo}`),
       [{ label: L(c.lang, "Queda", "Left"), minor: queda }], "historial.stream", 1);
+  }
+  if (/^(queda|lo que queda|la queda|estoy bien este mes|estoy bien)\??$/.test(folded.trim())) {
+    return r("total", L(c.lang,
+      /estoy bien/.test(folded) ? `${queda >= 0 ? "Este mes sí, con tus cifras" : "Este mes va corto, y te lo digo con tus cifras"}: tu Queda es ${c.money(queda)} con ${c.money(qf.duesRest + qf.reserve)} reservados, el colchón ${c.money(guardado)} y la deuda ${c.money(deuda)}.${ojo}`
+      : `Tu Queda es ${c.money(queda)}: la resta del mes va en ${c.money(qf.base)} y ${c.money(qf.duesRest + qf.reserve)} ya están reservados para los pagos que faltan y tus presupuestos.`,
+      `Your leftover is ${c.money(queda)}, everything reserved.`),
+      [{ label: L(c.lang, "Queda", "Left"), minor: queda }], "central.queda", 1);
   }
   // La continuación huérfana se aclara con la cifra en la mano, nunca se adivina ni se calla.
   if (/^(y la otra|y si es menos|seguro|que pasa si no lo hago|y si gano mas|comparado con que|entonces que hago|y eso|y ahora)\??$/.test(folded.trim())) {
