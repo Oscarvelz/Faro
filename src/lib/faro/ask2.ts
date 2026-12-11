@@ -17929,14 +17929,15 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
           note: null, source: ["libros.lineas"], lines: 0,
         };
       }
+      const q869 = quedaFigure(c.state, c.key, c.lang, c.today);
       const stock827 = savingsStock(c.state, c.key);
       const nb827 = netBalance(c.state, c.today);
       const total827 = r827.left + stock827.total + nb827.owed;
       return {
         kind: "answer", family: "total",
         verdict: L(c.lang,
-          `Te quedan ${c.money(r827.left)} para terminar el mes: entraron ${c.money(r827.income)} y salieron ${c.money(r827.outTotal)}. Esa queda es parte de tu total de ${c.money(total827)}, con ${c.money(stock827.total)} en ahorros y ${c.money(nb827.owed)} que te deben.`,
-          `You have ${c.money(r827.left)} left to finish the month: ${c.money(r827.income)} came in and ${c.money(r827.outTotal)} went out. That left is part of your ${c.money(total827)} total, with ${c.money(stock827.total)} in savings and ${c.money(nb827.owed)} owed to you.`),
+          `Te quedan ${c.money(q869.queda)} para terminar el mes, ya con ${c.money(q869.duesRest + q869.reserve)} reservados y la resta del mes en ${c.money(r827.left)}: entraron ${c.money(r827.income)} y salieron ${c.money(r827.outTotal)}. Esa queda es parte de tu total de ${c.money(total827)}, con ${c.money(stock827.total)} en ahorros y ${c.money(nb827.owed)} que te deben.`,
+          `You have ${c.money(q869.queda)} left to finish the month, with ${c.money(q869.duesRest + q869.reserve)} reserved and the subtraction at ${c.money(r827.left)}: ${c.money(r827.income)} came in and ${c.money(r827.outTotal)} went out. That left is part of your ${c.money(total827)} total, with ${c.money(stock827.total)} in savings and ${c.money(nb827.owed)} owed to you.`),
         pieces: [
           { label: L(c.lang, "Entró", "Came in"), minor: r827.income },
           { label: L(c.lang, "Salió", "Went out"), minor: -r827.outTotal },

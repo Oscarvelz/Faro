@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.869",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "Una sola Queda, también aquí", en: "One leftover, here too" },
+    points: {
+      es: ["Cuánto me queda este mes contesta ahora la Queda de Central, con lo reservado y la resta del mes al lado, nunca otra cifra con el mismo nombre."],
+      en: ["How much is left this month now answers Central's leftover, with the reserved amount and the month's subtraction beside it, never another figure with the same name."],
+    },
+  },
+  {
     version: "1.3.868",
     date: "2026-12-11",
     level: "menor",
