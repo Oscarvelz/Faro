@@ -90,8 +90,7 @@ export function DueAlertsCard() {
     <section className="card due-alerts" data-anchor="due-alerts">
       <div className="due-alerts-head">
         <BellRing aria-hidden />
-        <h2 className="serif">{L(lang, "Pagos que se acercan", "Payments coming up")}</h2>
-        <Hint topic="avisos-pagos" />
+        <h2 className="serif">{L(lang, "Pagos que se acercan", "Payments coming up")}<Hint topic="avisos-pagos" /></h2>
         <button type="button" className="due-alerts-x" data-anchor="due-alerts-dismiss" aria-label={L(lang, "Quitar de Central por ahora", "Remove from Central for now")} onClick={dismiss}>
           <X aria-hidden />
         </button>

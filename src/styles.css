@@ -3917,3 +3917,10 @@ html body .vault-lever > .fold-chev { color: var(--seg, var(--accent)); border-c
   .lens-wrap .lens-kicker { anchor-name: --kick; text-box: trim-both cap alphabetic; }
   .lens-wrap > .hint.is-lens { position: absolute; position-anchor: --kick; top: anchor(center); right: 4px; translate: 0 -50%; transform: none; }
 }
+/* En flex, la caja vacia pierde su linea base; los rotulos vuelven
+   al texto corrido, donde 1cap manda. */
+.bar-head { display: block; }
+.qd-title { display: block; }
+.desk-bar .bar-head { display: block; }
+.qd-title .hint { transform: translateY(2px); }
+.hint:not(.is-field):not(.is-corner):not(.is-lens) { margin-left: 5px; }

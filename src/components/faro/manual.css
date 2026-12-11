@@ -2,7 +2,6 @@
    Built on FieldTip's look (.ftip / .ftip-pop in styles.css): solid surface, 1px accent-tinted border, arrow. */
 .hint .ftip-btn { position: relative; }
 .hint .ftip-btn::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; } /* 32px hit area, icon stays small */
-.hint:not(.is-field) { vertical-align: middle; }
 .hint-pop { pointer-events: auto; }
 .hint-scroll { display: block; overflow-y: auto; overscroll-behavior: contain; }
 .hint-text { display: block; }
@@ -344,7 +343,7 @@ html.manual-open { overflow: hidden; }
 .desk-rate-hint .ftip-btn { pointer-events: auto; }
 .hint.is-bar .ftip-btn { width: 14px; height: 14px; min-height: 14px; }
 .hint.is-bar .ftip-btn svg { width: 11px; height: 11px; }
-.hint.is-inline { margin-left: 4px; vertical-align: -2px; }
+.hint.is-inline { margin-left: 4px; }
 .save-name > .hint { align-self: center; }
 
 /* A (?) that would touch words steps aside (see Hint `avoid`). */
@@ -378,9 +377,9 @@ div.advice-head[role="button"] > div { flex: 1; min-width: 0; }
 h2.lab-head:has(> .hint) { display: block; white-space: normal; }
 h2.lab-head > .hint { margin-left: 5px; vertical-align: middle; }
 /* Kicker lines keep their height: the (?) button may be a bit taller than the small caps line, so it overhangs instead of growing it. */
-:is(.pano-kicker, .advice-kicker) .hint .ftip-btn { margin-block: -3px; }
+:is(.pano-kicker, .advice-kicker) .hint .ftip-btn { }
 /* A (?) beside a heading never makes its line taller than the text alone would be: it overhangs (pre-manual heights kept). */
-:is(.lab-head, h2, h3, .pano-kicker, .advice-kicker) > .hint:not(.is-field) { margin-block: -9px; }
+:is(.lab-head, h2, h3, .pano-kicker, .advice-kicker) > .hint:not(.is-field) { }
 /* Cobros "Me deben / Debo" kicker: block-level flex row, so no inline strut is added under it. */
 .cobro-top p.lab-head { display: flex; }
 /* Asesor hero kicker sits in a narrow column beside the gauge: it wraps exactly as before the (?) existed, (?) after the last word. */
@@ -401,7 +400,7 @@ h2.lab-head > .hint { margin-left: 5px; vertical-align: middle; }
 
 /* Ajustes rules: a long label flows as plain text (as before the (?) existed) and keeps its (?) right after the last word, never past the card edge. */
 label.label[data-anchor^="aj-"] > .lab-head:has(.hint) { display: block; white-space: normal; }
-label.label[data-anchor^="aj-"] > .lab-head .hint { margin-left: 4px; margin-block: -4px; vertical-align: middle; }
+label.label[data-anchor^="aj-"] > .lab-head .hint { margin-left: 4px; vertical-align: middle; }
 .hint-glue { white-space: nowrap; }
 /* Estudio "Acumulado": its (?) sits in the card's top-right corner, as the old explain button did (the label keeps its own line). */
 .pot-help > .hint { position: absolute; top: 6px; right: 6px; margin: 0; }
@@ -592,3 +591,7 @@ label.label[data-anchor^="aj-"] > .lab-head .hint { margin-left: 4px; margin-blo
    en una sola fila, enfrentadas, nunca una bajo la otra. */
 .hint-acts { flex-wrap: nowrap; justify-content: space-between; gap: 10px; }
 .hint-acts .hint-more, .hint-acts .hint-act { font-size: .74rem; min-height: 32px; }
+
+/* 1cap manda (Hark): los rotulos en texto corrido, no flex. */
+.desk-bar .bar-head { display: block; }
+.lab-head { display: inline; }

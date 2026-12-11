@@ -1144,7 +1144,7 @@ export function Shell() {
     let seen: string | null = null;
     try { seen = localStorage.getItem("faro-news-seen"); } catch { /* sin almacenamiento */ }
     if (seen == null) {
-      try { localStorage.setItem("faro-news-seen", FARO_VERSION); localStorage.setItem("faro-news-born", FARO_VERSION); } catch { /* sin almacenamiento */ }
+      try { localStorage.setItem("faro-news-seen", FARO_VERSION); } catch { /* sin almacenamiento */ }
       return;
     }
     const entries = announcementsFor(seen, FARO_VERSION);
@@ -1371,8 +1371,7 @@ export function Shell() {
           <div className="icon-desk" ref={deskRef}>
             <div className="hub-line">
               <span className="hub-mark" aria-hidden />
-              <span className="hub-name">{hub === "books" ? t("hub.books") : hub === "study" ? t("hub.study") : hub === "settings" ? t("nav.settings") : hub === "folios" ? t("nav.folios") : t("nav.desk")}</span>
-              <Hint topic={hub === "books" ? "libros" : hub === "study" ? (ui.section === "advice" ? "asesor" : "estudio") : hub === "settings" ? "ajustes" : hub === "folios" ? "folios" : "central"} className="hub-hint" avoid=".icon-desk .icon-desk-tools > *" />
+              <span className="hub-name">{hub === "books" ? t("hub.books") : hub === "study" ? t("hub.study") : hub === "settings" ? t("nav.settings") : hub === "folios" ? t("nav.folios") : t("nav.desk")}<Hint topic={hub === "books" ? "libros" : hub === "study" ? (ui.section === "advice" ? "asesor" : "estudio") : hub === "settings" ? "ajustes" : hub === "folios" ? "folios" : "central"} className="hub-hint" avoid=".icon-desk .icon-desk-tools > *" /></span>
             </div>
             <div className="icon-desk-tools">
               <button

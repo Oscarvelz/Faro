@@ -209,3 +209,6 @@
 .desk-bar .queda-fig { padding: 0; margin: 0; min-height: 0; position: relative; }
 .desk-bar .queda-fig::before { content: ""; position: absolute; inset: -8px -14px -8px -4px; }
 .desk-bar { align-items: start; }
+.qd-head h2.qd-title { white-space: nowrap; }
+[data-theme="tron"] .qd-head h2.qd-title { font-size: .92rem; letter-spacing: .02em; }
+.qd-head h2.qd-title { display: block; }

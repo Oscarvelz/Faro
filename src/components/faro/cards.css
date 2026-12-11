@@ -243,8 +243,8 @@ html:is([data-theme="ion-noche"], [data-theme="oscuro"], [data-theme="oled"], [d
 .rw-have .ftip svg { width: 13px; height: 13px; color: inherit; }
 .ea-rw-head .ftip-btn svg { width: 13px; height: 13px; color: inherit; }
 .ea-rw-head .lab-head { display: inline-flex; align-items: center; gap: 2px; }
-.plan-why .ftip { vertical-align: -4px; }
-.ca-facts em .ftip, .cd-facts em .ftip, .plan-facts em .ftip, .a2-cards-facts em .ftip { margin-block: -3px; }
+.plan-why .ftip { }
+.ca-facts em .ftip, .cd-facts em .ftip, .plan-facts em .ftip, .a2-cards-facts em .ftip { }
 .ca-facts { grid-template-columns: minmax(0, 1.45fr) minmax(0, .8fr) minmax(0, 1fr); }
 /* Label + (?) first; the values (old → new, change) stay on the same line when they fit, else move together to a second line. */
 .scn-sheet .cs-card, .cs-delta, .cs-grid, .cs-f { min-width: 0; }

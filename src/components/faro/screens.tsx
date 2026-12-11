@@ -1908,7 +1908,15 @@ function RateHint() {
       const rg = document.createRange(); rg.selectNodeContents(em); const tr = rg.getBoundingClientRect();
       const right = tr.width ? tr.right : r.right;
       me.style.left = `${Math.round(right - b.left + 3)}px`;
-      me.style.top = `${Math.round(r.top - b.top + r.height / 2)}px`;
+      // El centro de la TINTA, no de la caja (Hark/Oscar, 2026-12-11):
+      // la caja lleva aire que la mayuscula no tiene.
+      const cs = getComputedStyle(em); const cv = document.createElement("canvas").getContext("2d");
+      let ink = r.height / 2;
+      if (cv) { cv.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const m = cv.measureText(em.textContent || "H");
+        const asc = m.actualBoundingBoxAscent, desc = m.actualBoundingBoxDescent;
+        const base = (r.height - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
+        ink = base - (asc - desc) / 2; }
+      me.style.top = `${Math.round(r.top - b.top + ink)}px`;
       me.style.color = getComputedStyle(em).color; // same tint as the other bar (?)s, which sit inside their label
       me.style.visibility = "";
     };
@@ -3950,8 +3958,8 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
               >
                 {t("desk.savings")}
               </button>
+              <Hint topic="ahorros-banda" />
             </h2>
-            <Hint topic="ahorros-banda" />
           </div>
           <span className="save-tools">
             {has("vault.kept") ? (
@@ -6903,8 +6911,10 @@ export function Settings() {
       {has("settings.news") ? (
         <Fold id="novedades" icon={Sparkles} sub={lang === "en" ? "What each version brought" : "Lo que trajo cada versión"} topic="novedades" title={<>{lang === "en" ? "What's new" : "Novedades"}{newsUnseen ? <span className="news-dot" aria-hidden /> : null}</>} open={openFold === "novedades"} onToggle={() => toggle("novedades")}>
           <div className="news-list">
-            {visibleNews(newsSeen, (() => { try { return localStorage.getItem("faro-news-born"); } catch { return null; } })()).length === 0 ? <p className="news-empty">{lang === "en" ? "Nothing yet: what comes out while you use Faro will live here." : "Nada todavía: lo que salga mientras usas Faro vivirá aquí."}</p> : null}
-            {visibleNews(newsSeen, (() => { try { return localStorage.getItem("faro-news-born"); } catch { return null; } })()).map((n) => {
+            {visibleNews(newsSeen, typeof localStorage !== "undefined" ? localStorage.getItem("faro-news-born") : null).length === 0 ? (
+              <p className="news-empty">{lang === "en" ? "Nothing yet: what comes out while you use Faro will live here." : "Nada todavía: lo que salga mientras usas Faro vivirá aquí."}</p>
+            ) : null}
+            {visibleNews(newsSeen, typeof localStorage !== "undefined" ? localStorage.getItem("faro-news-born") : null).map((n) => {
               /* La puerta de la nota (1.3.354): el tema que la nota
                * nombra, resuelto contra el Manual vivo. Sin tema o sin
                * lugar en el tema, la nota queda solo texto. El salto va

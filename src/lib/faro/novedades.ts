@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.860",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "La forma final de la ventana", en: "The Window's Final Form" },
+    points: {
+      es: ["La tarjeta de «Puedes gastar hoy» en su forma cerrada, con sus tamaños y su ayuda en una fila."],
+      en: ["The what-you-can-spend-today card in its closed form, sizes and help in one row."],
+    },
+  },
+  {
     version: "1.3.859",
     date: "2026-12-10",
     level: "menor",
