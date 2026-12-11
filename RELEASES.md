@@ -6224,6 +6224,9 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.855 — 2026-12-10
+DE MÁS DE CIEN: el filtro de monto del Expediente en la lengua, la tarjeta y el motor de exportación; los totales son los del corte. Suite 4,626 · 0 fallos, TSC 3. Fuente 36b47e2.
+
 ## 1.3.854 — 2026-12-10
 EXPORTA ESO, ¿QUÉ?: la salida de preguntar en su cara fuerte, con botones cerrados. Suite 4,625 · 0 fallos, TSC 3. Fuente 6c3e96b.
 
