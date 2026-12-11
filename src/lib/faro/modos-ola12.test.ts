@@ -395,6 +395,7 @@ const CARAS: Record<string, [Clase, string]> = {
   "lib/faro/ask2.ts:dictado849:s.spend": ["gasto", "el gasto del mes pegado en el dictado (1.3.849)"],
   "lib/faro/ask2.ts:pendientes850:s850.opportunity": ["movimiento", "la queda como lugar del dinero (1.3.850)"],
   "lib/faro/ask2.ts:opina864:s864.expense": ["movimiento", "«salieron» en la opinión (1.3.864): el ingreso contra la vida, nunca gasto a secas"],
+  "lib/faro/ask2.ts:caceria865:s.expense": ["movimiento", "«salieron» en la cacería (1.3.865): la disputa y el juicio, nunca gasto a secas"],
   "lib/faro/ask2.ts:opina864:summarize(c.state, k, c.lang).spend": ["gasto", "el mes típico de gasto en «mucho» y el colchón (1.3.864): solo-gasto"],
   "lib/faro/expediente/canon.ts:construirVivo:s.expense": ["movimiento", "la salida del corte del expediente (1.3.839): la tarjeta la nombra «salió» en el encargo y la queda se lee contra ella, nunca gasto a secas"],
   "lib/faro/expediente/canon.ts:construirVivo:s.spend": ["gasto", "el solo-gasto del corte del expediente (1.3.839): la sección Gastos con su nombre, el mismo total que contesta el Asesor"],

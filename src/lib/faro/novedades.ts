@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.865",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "Como la gente pregunta de verdad", en: "How people really ask" },
+    points: {
+      es: ["El Asesor aprendió la calle: qué deuda atacas primero, pago la tarjeta o guardo, se rompió el carro de dónde lo saco, por qué no cuadra con el banco, si te cabe mandar o prestar, y también lo que se pregunta de madrugada, sin sermón y con tus cifras al lado."],
+      en: ["The Advisor learned the street: which debt to attack first, pay the card or save, the car broke where does it come from, why it doesn't match the bank, whether sending or lending fits, and the 2 a.m. questions too, no sermon, your figures beside it."],
+    },
+  },
+  {
     version: "1.3.864",
     date: "2026-12-11",
     level: "grande",

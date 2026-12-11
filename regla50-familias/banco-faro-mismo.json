@@ -1,617 +1,618 @@
 [
- {
-  "clase": "construccion",
-  "en": "Where do I see my rewards?",
-  "es": "¿Dónde veo mis recompensas?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Collections → I owe → Cards",
-     "Credit cards"
-    ],
-    "es": [
-     "Cobros → Debo → Tarjetas",
-     "Tarjetas de crédito"
-    ]
-   },
-   "familia": "faro-mismo",
-   "sustancia": "El dónde sale del mapa: las recompensas viven en las tarjetas.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "Where do I see my rewards?",
+    "es": "¿Dónde veo mis recompensas?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Collections → I owe → Cards",
+          "Credit cards"
+        ],
+        "es": [
+          "Cobros → Debo → Tarjetas",
+          "Tarjetas de crédito"
+        ]
+      },
+      "familia": "faro-mismo",
+      "sustancia": "El dónde sale del mapa: las recompensas viven en las tarjetas.",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-01"
   },
-  "familia": "faro-mismo",
-  "id": "FM-01"
- },
- {
-  "clase": "construccion",
-  "en": "Where is my cushion?",
-  "es": "¿Dónde está mi colchón?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Study → Real cushion",
-     "The cushion"
-    ],
-    "es": [
-     "Estudio → Colchón real",
-     "El colchón"
-    ]
-   },
-   "familia": "faro-mismo",
-   "sustancia": "La canónica del registro: el colchón se ve en Estudio.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "Where is my cushion?",
+    "es": "¿Dónde está mi colchón?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Study → Real cushion",
+          "The cushion"
+        ],
+        "es": [
+          "Estudio → Colchón real",
+          "El colchón"
+        ]
+      },
+      "familia": "faro-mismo",
+      "sustancia": "La canónica del registro: el colchón se ve en Estudio.",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-02"
   },
-  "familia": "faro-mismo",
-  "id": "FM-02"
- },
- {
-  "clase": "construccion",
-  "en": "Where do I see my projected balance?",
-  "es": "¿Dónde veo mi saldo proyectado?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Advisor → Projected balance, day by day"
-    ],
-    "es": [
-     "Asesor → Saldo proyectado, día a día"
-    ]
-   },
-   "familia": "faro-mismo",
-   "sustancia": "La precedencia de patrón: «saldo proyectado» es su función, no la ficha Tengo.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "Where do I see my projected balance?",
+    "es": "¿Dónde veo mi saldo proyectado?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Advisor → Projected balance, day by day"
+        ],
+        "es": [
+          "Asesor → Saldo proyectado, día a día"
+        ]
+      },
+      "familia": "faro-mismo",
+      "sustancia": "La precedencia de patrón: «saldo proyectado» es su función, no la ficha Tengo.",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-03"
   },
-  "familia": "faro-mismo",
-  "id": "FM-03"
- },
- {
-  "clase": "construccion",
-  "en": "Where do I see price changes?",
-  "es": "¿Dónde veo los cambios de precio?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Study → Over time → Price changes"
-    ],
-    "es": [
-     "Estudio → Con el tiempo → Cambios de precio"
-    ]
-   },
-   "familia": "faro-mismo",
-   "sustancia": "La precedencia de patrón: «cambios de precio» no es la Mesa de cambio.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "Where do I see price changes?",
+    "es": "¿Dónde veo los cambios de precio?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Study → Over time → Price changes"
+        ],
+        "es": [
+          "Estudio → Con el tiempo → Cambios de precio"
+        ]
+      },
+      "familia": "faro-mismo",
+      "sustancia": "La precedencia de patrón: «cambios de precio» no es la Mesa de cambio.",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-04"
   },
-  "familia": "faro-mismo",
-  "id": "FM-04"
- },
- {
-  "clase": "construccion",
-  "en": "Where do I change my name?",
-  "es": "¿Dónde cambio mi nombre?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Settings → Account → How Faro names you"
-    ],
-    "es": [
-     "Ajustes → Cuenta → Cómo te nombra Faro"
-    ]
-   },
-   "familia": "faro-mismo",
-   "sustancia": "El nombre propio gana a la mesa: «cambio» aquí no es moneda (precedencia de la Ola 25).",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "Where do I change my name?",
+    "es": "¿Dónde cambio mi nombre?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Settings → Account → How Faro names you"
+        ],
+        "es": [
+          "Ajustes → Cuenta → Cómo te nombra Faro"
+        ]
+      },
+      "familia": "faro-mismo",
+      "sustancia": "El nombre propio gana a la mesa: «cambio» aquí no es moneda (precedencia de la Ola 25).",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-05"
   },
-  "familia": "faro-mismo",
-  "id": "FM-05"
- },
- {
-  "clase": "construccion",
-  "en": "Where is the logbook?",
-  "es": "¿Dónde está la Bitácora?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Folios → Logbook"
-    ],
-    "es": [
-     "Folios → Bitácora"
-    ]
-   },
-   "familia": "faro-mismo",
-   "sustancia": "La Bitácora vive en Folios.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "Where is the logbook?",
+    "es": "¿Dónde está la Bitácora?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Folios → Logbook"
+        ],
+        "es": [
+          "Folios → Bitácora"
+        ]
+      },
+      "familia": "faro-mismo",
+      "sustancia": "La Bitácora vive en Folios.",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-06"
   },
-  "familia": "faro-mismo",
-  "id": "FM-06"
- },
- {
-  "clase": "construccion",
-  "en": "Where do I see the history?",
-  "es": "¿Dónde veo el historial?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Folios / Historial"
-    ],
-    "es": [
-     "Folios / Historial"
-    ]
-   },
-   "familia": "faro-mismo",
-   "sustancia": "El historial completo vive en Folios.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "Where do I see the history?",
+    "es": "¿Dónde veo el historial?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Folios / Historial"
+        ],
+        "es": [
+          "Folios / Historial"
+        ]
+      },
+      "familia": "faro-mismo",
+      "sustancia": "El historial completo vive en Folios.",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-07"
   },
-  "familia": "faro-mismo",
-  "id": "FM-07"
- },
- {
-  "clase": "construccion",
-  "en": "Where can I export?",
-  "es": "¿Dónde puedo exportar?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Top right, the Export panel"
-    ],
-    "es": [
-     "Arriba a la derecha, el panel de Exportar"
-    ]
-   },
-   "familia": "faro-mismo",
-   "sustancia": "Exportar vive arriba a la derecha.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "Where can I export?",
+    "es": "¿Dónde puedo exportar?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Top right, the Export panel"
+        ],
+        "es": [
+          "Arriba a la derecha, el panel de Exportar"
+        ]
+      },
+      "familia": "faro-mismo",
+      "sustancia": "Exportar vive arriba a la derecha.",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-08"
   },
-  "familia": "faro-mismo",
-  "id": "FM-08"
- },
- {
-  "clase": "construccion",
-  "en": "Where do I turn on the notification wallet?",
-  "es": "¿Dónde se activa la billetera por notificaciones?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Settings → Wallet by notifications"
-    ],
-    "es": [
-     "Ajustes → Billetera por notificaciones"
-    ]
-   },
-   "familia": "faro-mismo",
-   "sustancia": "La billetera por notificaciones vive en Ajustes.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "Where do I turn on the notification wallet?",
+    "es": "¿Dónde se activa la billetera por notificaciones?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Settings → Wallet by notifications"
+        ],
+        "es": [
+          "Ajustes → Billetera por notificaciones"
+        ]
+      },
+      "familia": "faro-mismo",
+      "sustancia": "La billetera por notificaciones vive en Ajustes.",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-09"
   },
-  "familia": "faro-mismo",
-  "id": "FM-09"
- },
- {
-  "clase": "construccion",
-  "en": "Where are my saved questions?",
-  "es": "¿Dónde están mis preguntas guardadas?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Settings → Questions at hand"
-    ],
-    "es": [
-     "Ajustes → Preguntas a la mano"
-    ]
-   },
-   "familia": "faro-mismo",
-   "sustancia": "Las preguntas a la mano viven en Ajustes y en la fila bajo la caja.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "Where are my saved questions?",
+    "es": "¿Dónde están mis preguntas guardadas?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Settings → Questions at hand"
+        ],
+        "es": [
+          "Ajustes → Preguntas a la mano"
+        ]
+      },
+      "familia": "faro-mismo",
+      "sustancia": "Las preguntas a la mano viven en Ajustes y en la fila bajo la caja.",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-10"
   },
-  "familia": "faro-mismo",
-  "id": "FM-10"
- },
- {
-  "clase": "construccion",
-  "en": "Where does what I share from another app go?",
-  "es": "¿Dónde cae lo que comparto desde otra app?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "The Share sheet"
-    ],
-    "es": [
-     "La hoja de Compartir"
-    ]
-   },
-   "familia": "faro-mismo",
-   "sustancia": "La costura del compartir hacia Faro es su función (precedencia de la Ola 27).",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "Where does what I share from another app go?",
+    "es": "¿Dónde cae lo que comparto desde otra app?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "The Share sheet"
+        ],
+        "es": [
+          "La hoja de Compartir"
+        ]
+      },
+      "familia": "faro-mismo",
+      "sustancia": "La costura del compartir hacia Faro es su función (precedencia de la Ola 27).",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-11"
   },
-  "familia": "faro-mismo",
-  "id": "FM-11"
- },
- {
-  "clase": "construccion",
-  "en": "How do I import my bank?",
-  "es": "¿Cómo importo mi banco?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Import from your bank",
-     "column map"
-    ],
-    "es": [
-     "Importar del banco",
-     "mapa de columnas"
-    ]
-   },
-   "familia": "faro-mismo",
-   "sustancia": "La canónica del cómo: importar se hace en la hoja de Importar, con su mapa de columnas.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "How do I import my bank?",
+    "es": "¿Cómo importo mi banco?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Import from your bank",
+          "column map"
+        ],
+        "es": [
+          "Importar del banco",
+          "mapa de columnas"
+        ]
+      },
+      "familia": "faro-mismo",
+      "sustancia": "La canónica del cómo: importar se hace en la hoja de Importar, con su mapa de columnas.",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-12"
   },
-  "familia": "faro-mismo",
-  "id": "FM-12"
- },
- {
-  "clase": "construccion",
-  "en": "How do I log an expense?",
-  "es": "¿Cómo anoto un gasto?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Capture sheet"
-    ],
-    "es": [
-     "Hoja de Captura"
-    ]
-   },
-   "familia": "faro-mismo",
-   "sustancia": "Anotar a mano es la Hoja de Captura.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "How do I log an expense?",
+    "es": "¿Cómo anoto un gasto?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Capture sheet"
+        ],
+        "es": [
+          "Hoja de Captura"
+        ]
+      },
+      "familia": "faro-mismo",
+      "sustancia": "Anotar a mano es la Hoja de Captura.",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-13"
   },
-  "familia": "faro-mismo",
-  "id": "FM-13"
- },
- {
-  "clase": "construccion",
-  "en": "How do I add a new card?",
-  "es": "¿Cómo agrego una tarjeta nueva?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Collections → I owe → Cards"
-    ],
-    "es": [
-     "Cobros → Debo → Tarjetas"
-    ]
-   },
-   "familia": "faro-mismo",
-   "puerta": "cobros.tarjetas",
-   "sustancia": "La tarjeta nueva nace en Cobros, con su puerta.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "How do I add a new card?",
+    "es": "¿Cómo agrego una tarjeta nueva?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Collections → I owe → Cards"
+        ],
+        "es": [
+          "Cobros → Debo → Tarjetas"
+        ]
+      },
+      "familia": "faro-mismo",
+      "puerta": "cobros.tarjetas",
+      "sustancia": "La tarjeta nueva nace en Cobros, con su puerta.",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-14"
   },
-  "familia": "faro-mismo",
-  "id": "FM-14"
- },
- {
-  "clase": "construccion",
-  "en": "How do I change the mode?",
-  "es": "¿Cómo cambio el modo?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Settings → Structure · Mode"
-    ],
-    "es": [
-     "Ajustes → Estructura · Modo"
-    ]
-   },
-   "familia": "faro-mismo",
-   "sustancia": "La canónica: el modo se cambia en Ajustes → Estructura.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "How do I change the mode?",
+    "es": "¿Cómo cambio el modo?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Settings → Structure · Mode"
+        ],
+        "es": [
+          "Ajustes → Estructura · Modo"
+        ]
+      },
+      "familia": "faro-mismo",
+      "sustancia": "La canónica: el modo se cambia en Ajustes → Estructura.",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-15"
   },
-  "familia": "faro-mismo",
-  "id": "FM-15"
- },
- {
-  "clase": "construccion",
-  "en": "How do I change the language?",
-  "es": "¿Cómo cambio el idioma?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "The language lives in Settings"
-    ],
-    "es": [
-     "El idioma vive en Ajustes"
-    ]
-   },
-   "familia": "faro-mismo",
-   "sustancia": "El idioma manda sobre la tasa: «cambio» aquí no es la Mesa.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "How do I change the language?",
+    "es": "¿Cómo cambio el idioma?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "The language lives in Settings"
+        ],
+        "es": [
+          "El idioma vive en Ajustes"
+        ]
+      },
+      "familia": "faro-mismo",
+      "sustancia": "El idioma manda sobre la tasa: «cambio» aquí no es la Mesa.",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-16"
   },
-  "familia": "faro-mismo",
-  "id": "FM-16"
- },
- {
-  "clase": "construccion",
-  "en": "How do I change the rate?",
-  "es": "¿Cómo cambio la tasa?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Exchange desk",
-     "currency pill"
-    ],
-    "es": [
-     "Mesa de cambio",
-     "píldora de moneda"
-    ]
-   },
-   "familia": "faro-mismo",
-   "sustancia": "La tasa se cambia en su mesa, en la píldora de moneda.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "How do I change the rate?",
+    "es": "¿Cómo cambio la tasa?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Exchange desk",
+          "currency pill"
+        ],
+        "es": [
+          "Mesa de cambio",
+          "píldora de moneda"
+        ]
+      },
+      "familia": "faro-mismo",
+      "sustancia": "La tasa se cambia en su mesa, en la píldora de moneda.",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-17"
   },
-  "familia": "faro-mismo",
-  "id": "FM-17"
- },
- {
-  "clase": "construccion",
-  "en": "How do I create a goal?",
-  "es": "¿Cómo creo una meta?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "The goal is born in Savings"
-    ],
-    "es": [
-     "La meta nace en Ahorros"
-    ]
-   },
-   "familia": "faro-mismo",
-   "sustancia": "La meta es una clase del ahorro: nace en Ahorros, no recibe el saldo.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "How do I create a goal?",
+    "es": "¿Cómo creo una meta?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "The goal is born in Savings"
+        ],
+        "es": [
+          "La meta nace en Ahorros"
+        ]
+      },
+      "familia": "faro-mismo",
+      "sustancia": "La meta es una clase del ahorro: nace en Ahorros, no recibe el saldo.",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-18"
   },
-  "familia": "faro-mismo",
-  "id": "FM-18"
- },
- {
-  "clase": "construccion",
-  "en": "How do I sync?",
-  "es": "¿Cómo sincronizo?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "top bar",
-     "Settings → Account"
-    ],
-    "es": [
-     "barra de arriba",
-     "Ajustes → Cuenta"
-    ]
-   },
-   "familia": "faro-mismo",
-   "sustancia": "La sincronía se ve en la barra y vive en la Cuenta.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "How do I sync?",
+    "es": "¿Cómo sincronizo?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "top bar",
+          "Settings → Account"
+        ],
+        "es": [
+          "barra de arriba",
+          "Ajustes → Cuenta"
+        ]
+      },
+      "familia": "faro-mismo",
+      "sustancia": "La sincronía se ve en la barra y vive en la Cuenta.",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-19"
   },
-  "familia": "faro-mismo",
-  "id": "FM-19"
- },
- {
-  "clase": "construccion",
-  "en": "How do I set up the payoff plan?",
-  "es": "¿Cómo armo el plan de pago?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "Collections → Payoff plan"
-    ],
-    "es": [
-     "Cobros → Plan de pago"
-    ]
-   },
-   "familia": "faro-mismo",
-   "puerta": "cobros.plan",
-   "sustancia": "El plan vive en Cobros, con su puerta.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "How do I set up the payoff plan?",
+    "es": "¿Cómo armo el plan de pago?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "Collections → Payoff plan"
+        ],
+        "es": [
+          "Cobros → Plan de pago"
+        ]
+      },
+      "familia": "faro-mismo",
+      "puerta": "cobros.plan",
+      "sustancia": "El plan vive en Cobros, con su puerta.",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-20"
   },
-  "familia": "faro-mismo",
-  "id": "FM-20"
- },
- {
-  "clase": "construccion",
-  "en": "How do I mark an expense as shared?",
-  "es": "¿Cómo marco un gasto como compartido?",
-  "esperada": {
-   "cifras": {
-    "en": [
-     "open the line in Books",
-     "Shared"
-    ],
-    "es": [
-     "abre la línea en Libros",
-     "Compartido"
-    ]
-   },
-   "familia": "faro-mismo",
-   "puerta": "libros.lineas",
-   "sustancia": "La marca llegó en la 1.3.489: se pone en el editor de la línea, con su puerta.",
-   "tipo": "responde"
+  {
+    "clase": "construccion",
+    "en": "How do I mark an expense as shared?",
+    "es": "¿Cómo marco un gasto como compartido?",
+    "esperada": {
+      "cifras": {
+        "en": [
+          "open the line in Books",
+          "Shared"
+        ],
+        "es": [
+          "abre la línea en Libros",
+          "Compartido"
+        ]
+      },
+      "familia": "faro-mismo",
+      "puerta": "libros.lineas",
+      "sustancia": "La marca llegó en la 1.3.489: se pone en el editor de la línea, con su puerta.",
+      "tipo": "responde"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-21"
   },
-  "familia": "faro-mismo",
-  "id": "FM-21"
- },
- {
-  "clase": "construccion",
-  "en": "How much do I have left?",
-  "es": "¿Cuánto me queda?",
-  "esperada": {
-   "cifras": [
-    "$1,080"
-   ],
-   "familia": "total",
-   "sustancia": "Nombrar la Queda no vuelve la cifra una pregunta de la casa: es dinero, de total.",
-   "tipo": "vecina"
+  {
+    "clase": "construccion",
+    "en": "How much do I have left?",
+    "es": "¿Cuánto me queda?",
+    "esperada": {
+      "cifras": [
+        "$1,080"
+      ],
+      "familia": "total",
+      "sustancia": "Nombrar la Queda no vuelve la cifra una pregunta de la casa: es dinero, de total.",
+      "tipo": "vecina"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-22"
   },
-  "familia": "faro-mismo",
-  "id": "FM-22"
- },
- {
-  "clase": "construccion",
-  "en": "How much did I spend at the supermarket?",
-  "es": "¿Cuánto gasté en el súper?",
-  "esperada": {
-   "cifras": [
-    "$250"
-   ],
-   "familia": "historia",
-   "sustancia": "El gasto con su filtro es de historia, no del mapa.",
-   "tipo": "vecina"
+  {
+    "clase": "construccion",
+    "en": "How much did I spend at the supermarket?",
+    "es": "¿Cuánto gasté en el súper?",
+    "esperada": {
+      "cifras": [
+        "$250"
+      ],
+      "familia": "historia",
+      "sustancia": "El gasto con su filtro es de historia, no del mapa.",
+      "tipo": "vecina"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-23"
   },
-  "familia": "faro-mismo",
-  "id": "FM-23"
- },
- {
-  "clase": "construccion",
-  "en": "How much did I send in remittances?",
-  "es": "¿Cuánto mandé en remesas?",
-  "esperada": {
-   "cifras": [
-    "$170"
-   ],
-   "familia": "remesas",
-   "sustancia": "La remesa con cifra es de su familia de dinero.",
-   "tipo": "vecina"
+  {
+    "clase": "construccion",
+    "en": "How much did I send in remittances?",
+    "es": "¿Cuánto mandé en remesas?",
+    "esperada": {
+      "cifras": [
+        "$170"
+      ],
+      "familia": "remesas",
+      "sustancia": "La remesa con cifra es de su familia de dinero.",
+      "tipo": "vecina"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-24"
   },
-  "familia": "faro-mismo",
-  "id": "FM-24"
- },
- {
-  "clase": "construccion",
-  "en": "How much do I owe on cards?",
-  "es": "¿Cuánto debo en tarjetas?",
-  "esperada": {
-   "cifras": [
-    "$300"
-   ],
-   "familia": "deudas",
-   "sustancia": "El saldo de la tarjeta con cifra es de deudas, aunque la tarjeta tenga pantalla.",
-   "tipo": "vecina"
+  {
+    "clase": "construccion",
+    "en": "How much do I owe on cards?",
+    "es": "¿Cuánto debo en tarjetas?",
+    "esperada": {
+      "cifras": [
+        "$300"
+      ],
+      "familia": "deudas",
+      "sustancia": "El saldo de la tarjeta con cifra es de deudas, aunque la tarjeta tenga pantalla.",
+      "tipo": "vecina"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-25"
   },
-  "familia": "faro-mismo",
-  "id": "FM-25"
- },
- {
-  "clase": "construccion",
-  "en": "How do I pay my card?",
-  "es": "¿Cómo pago mi tarjeta?",
-  "esperada": {
-   "razon": "nadie",
-   "sustancia": "Pagar la tarjeta no es una tarea de Faro: la tabla del cómo no la trae y no se improvisa (el registro lo dice).",
-   "tipo": "abstencion"
+  {
+    "clase": "construccion",
+    "en": "How do I pay my card?",
+    "es": "¿Cómo pago mi tarjeta?",
+    "esperada": {
+      "razon": "nadie",
+      "sustancia": "Pagar la tarjeta no es una tarea de Faro: la tabla del cómo no la trae y no se improvisa (el registro lo dice).",
+      "tipo": "abstencion"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-26"
   },
-  "familia": "faro-mismo",
-  "id": "FM-26"
- },
- {
-  "clase": "construccion",
-  "en": "How do I share my book?",
-  "es": "¿Cómo comparto mi libro?",
-  "esperada": {
-   "razon": "nadie",
-   "sustancia": "Compartir el libro hacia fuera no tiene superficie: la guarda de la Ola 26 cierra la puerta contraria y la pregunta calla.",
-   "tipo": "abstencion"
+  {
+    "clase": "construccion",
+    "en": "How do I share my book?",
+    "es": "¿Cómo comparto mi libro?",
+    "esperada": {
+      "razon": "nadie",
+      "sustancia": "Compartir el libro hacia fuera no tiene superficie: la guarda de la Ola 26 cierra la puerta contraria y la pregunta calla.",
+      "tipo": "abstencion"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-27"
   },
-  "familia": "faro-mismo",
-  "id": "FM-27"
- },
- {
-  "clase": "construccion",
-  "en": "Where do I see tomorrow's weather?",
-  "es": "¿Dónde veo el clima de mañana?",
-  "esperada": {
-   "razon": "nadie",
-   "sustancia": "Faro no tiene clima: ninguna función del mapa lo nombra y no se inventa una pantalla.",
-   "tipo": "abstencion"
+  {
+    "clase": "construccion",
+    "en": "Where do I see tomorrow's weather?",
+    "es": "¿Dónde veo el clima de mañana?",
+    "esperada": {
+      "razon": "nadie",
+      "sustancia": "Faro no tiene clima: ninguna función del mapa lo nombra y no se inventa una pantalla.",
+      "tipo": "abstencion"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-28"
   },
-  "familia": "faro-mismo",
-  "id": "FM-28"
- },
- {
-  "clase": "construccion",
-  "en": "How do I invest in the stock market?",
-  "es": "¿Cómo invierto en la bolsa?",
-  "esperada": {
-   "razon": "nadie",
-   "sustancia": "Faro no invierte: no hay tarea de inversión en la tabla.",
-   "tipo": "abstencion"
+  {
+    "clase": "construccion",
+    "en": "How do I invest in the stock market?",
+    "es": "¿Cómo invierto en la bolsa?",
+    "esperada": {
+      "tipo": "responde",
+      "familia": "frontera",
+      "cifras": [],
+      "sustancia": "ENMIENDA 1.3.865 (cacería 864): la frontera se declara, no se calla. Invertir no lo falla el Asesor y dice por qué, con las cifras del libro al lado."
+    },
+    "familia": "faro-mismo",
+    "id": "FM-29"
   },
-  "familia": "faro-mismo",
-  "id": "FM-29"
- },
- {
-  "clase": "construccion",
-  "en": "Where is the support chat?",
-  "es": "¿Dónde está el chat con soporte?",
-  "esperada": {
-   "razon": "nadie",
-   "sustancia": "No hay chat de soporte en el mapa.",
-   "tipo": "abstencion"
+  {
+    "clase": "construccion",
+    "en": "Where is the support chat?",
+    "es": "¿Dónde está el chat con soporte?",
+    "esperada": {
+      "razon": "nadie",
+      "sustancia": "No hay chat de soporte en el mapa.",
+      "tipo": "abstencion"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-30"
   },
-  "familia": "faro-mismo",
-  "id": "FM-30"
- },
- {
-  "clase": "construccion",
-  "en": "How do I change my password?",
-  "es": "¿Cómo cambio mi contraseña?",
-  "esperada": {
-   "razon": "nadie",
-   "sustancia": "La contraseña vive en la capa de acceso, no en el mapa de funciones del libro.",
-   "tipo": "abstencion"
+  {
+    "clase": "construccion",
+    "en": "How do I change my password?",
+    "es": "¿Cómo cambio mi contraseña?",
+    "esperada": {
+      "razon": "nadie",
+      "sustancia": "La contraseña vive en la capa de acceso, no en el mapa de funciones del libro.",
+      "tipo": "abstencion"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-31"
   },
-  "familia": "faro-mismo",
-  "id": "FM-31"
- },
- {
-  "clase": "construccion",
-  "en": "Where do I see my photos?",
-  "es": "¿Dónde veo mis fotos?",
-  "esperada": {
-   "razon": "nadie",
-   "sustancia": "Faro no guarda fotos: ninguna función las nombra.",
-   "tipo": "abstencion"
+  {
+    "clase": "construccion",
+    "en": "Where do I see my photos?",
+    "es": "¿Dónde veo mis fotos?",
+    "esperada": {
+      "razon": "nadie",
+      "sustancia": "Faro no guarda fotos: ninguna función las nombra.",
+      "tipo": "abstencion"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-32"
   },
-  "familia": "faro-mismo",
-  "id": "FM-32"
- },
- {
-  "clase": "construccion",
-  "en": "How do I apply for a loan in Faro?",
-  "es": "¿Cómo pido un préstamo en Faro?",
-  "esperada": {
-   "razon": "nadie",
-   "sustancia": "Faro no presta dinero: registra los préstamos, no los otorga.",
-   "tipo": "abstencion"
+  {
+    "clase": "construccion",
+    "en": "How do I apply for a loan in Faro?",
+    "es": "¿Cómo pido un préstamo en Faro?",
+    "esperada": {
+      "razon": "nadie",
+      "sustancia": "Faro no presta dinero: registra los préstamos, no los otorga.",
+      "tipo": "abstencion"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-33"
   },
-  "familia": "faro-mismo",
-  "id": "FM-33"
- },
- {
-  "clase": "construccion",
-  "en": "Where do I see my credit score?",
-  "es": "¿Dónde veo mi puntaje de crédito?",
-  "esperada": {
-   "razon": "nadie",
-   "sustancia": "No hay puntaje de crédito en Faro.",
-   "tipo": "abstencion"
+  {
+    "clase": "construccion",
+    "en": "Where do I see my credit score?",
+    "es": "¿Dónde veo mi puntaje de crédito?",
+    "esperada": {
+      "razon": "nadie",
+      "sustancia": "No hay puntaje de crédito en Faro.",
+      "tipo": "abstencion"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-34"
   },
-  "familia": "faro-mismo",
-  "id": "FM-34"
- },
- {
-  "clase": "construccion",
-  "en": "How do I send money to my mom from Faro?",
-  "es": "¿Cómo le mando dinero a mi mamá desde Faro?",
-  "esperada": {
-   "razon": "nadie",
-   "sustancia": "Faro no manda dinero: anota la remesa, el envío lo hace la casa de remesas.",
-   "tipo": "abstencion"
-  },
-  "familia": "faro-mismo",
-  "id": "FM-35"
- }
+  {
+    "clase": "construccion",
+    "en": "How do I send money to my mom from Faro?",
+    "es": "¿Cómo le mando dinero a mi mamá desde Faro?",
+    "esperada": {
+      "razon": "nadie",
+      "sustancia": "Faro no manda dinero: anota la remesa, el envío lo hace la casa de remesas.",
+      "tipo": "abstencion"
+    },
+    "familia": "faro-mismo",
+    "id": "FM-35"
+  }
 ]
