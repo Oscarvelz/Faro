@@ -192,3 +192,20 @@
 .qd-hoy-amt { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 600; white-space: nowrap; }
 .qd-hoy-amt.bad { color: var(--bad); }
 .qd-hoy-days { color: var(--muted); font-size: .8rem; }
+
+/* PUEDES GASTAR HOY MANDA LA TARJETA (Oscar, 2026-12-10): su titulo,
+   su «?», su medidor; la cuenta debajo como contexto, sin amarillo. */
+.qd-gauge svg { width: 27px; height: 27px; transform: translateY(-4px); }
+.qd-title { display: inline-flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+.qd-head .qd-hoy-amt { margin-left: auto; }
+.qd-detail { padding-left: 14px; opacity: .78; font-size: .92em; }
+.qd-sum { border-top: 1px solid var(--line); padding-top: 10px; font-weight: 650; }
+.qd-foot { text-align: center; color: var(--muted); font-size: .8rem; margin: 10px 0 0; }
+.qd-head h2.qd-title { font-size: 1.02rem; letter-spacing: .04em; }
+.qd-head h2.qd-title { font-size: 1.12rem; }
+
+/* La barra alineada (Oscar, 2026-12-10): el blanco tactil de Queda
+   lo bajaba de la linea de Usado y Tasa. El blanco crece invisible. */
+.desk-bar .queda-fig { padding: 0; margin: 0; min-height: 0; position: relative; }
+.desk-bar .queda-fig::before { content: ""; position: absolute; inset: -8px -14px -8px -4px; }
+.desk-bar { align-items: start; }

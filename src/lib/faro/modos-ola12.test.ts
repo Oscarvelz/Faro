@@ -443,7 +443,6 @@ const CARAS: Record<string, [Clase, string]> = {
   "lib/faro/export-docs.ts:buildSheets:point.saved": ["movimiento", "la columna «Apartado» de Flujo (BR12-7): el apartado nombrado en la hoja"],
   "lib/faro/export-docs.ts:buildSheets:summary.opportunity": ["movimiento", "«Queda» de la hoja Resumen: la caja, con su nombre"],
   "lib/faro/export-docs.ts:buildSheets:summary.savingsFlow": ["movimiento", "«Ahorro del mes» de la hoja Resumen: el apartado nombrado"],
-  "lib/faro/today.ts:todaySpend:summarize(state, key, state.settings.lang).opportunity": ["interna", "lo libre por día («disponible»): caja repartida, jamás nombrado gasto"],
   "lib/faro/widget.ts:buildWidgetSnapshot:m.expense": ["gasto", "monthTotals del widget: expense solo-gasto"],
   "lib/faro/widget.ts:buildWidgetSnapshot:s.expense": ["movimiento", "el widget pinta entra/sale como flujos nombrados; usedPct = spentPct (solo-gasto)"],
   "lib/faro/widget.ts:buildWidgetSnapshot:s.spend": ["gasto", "ola 14 (Asesor A3): el gasto verdadero viaja a la cáscara en la foto — FaroNotify decide y habla con él y la barra héroe se llena con él; spend (expense) sigue siendo la suma ancha que «Gastaré» nombra"],

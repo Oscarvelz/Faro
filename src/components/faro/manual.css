@@ -587,3 +587,8 @@ label.label[data-anchor^="aj-"] > .lab-head .hint { margin-left: 4px; margin-blo
 .app-frame:not(.is-split) .settings-board .aj-row h2, html[data-theme="tron"] .settings-board section .aj-row h2 { font-size: min(1rem, 5.1cqi); }
 .settings-board .manual-row-text > span { font-size: min(.84rem, 4.3cqi); }
 .settings-board .manual-row { min-height: min(4rem, 20cqi); }
+
+/* LAS DOS PUERTAS A LA PAR (Oscar, 2026-12-10): Manual y presentacion
+   en una sola fila, enfrentadas, nunca una bajo la otra. */
+.hint-acts { flex-wrap: nowrap; justify-content: space-between; gap: 10px; }
+.hint-acts .hint-more, .hint-acts .hint-act { font-size: .74rem; min-height: 32px; }

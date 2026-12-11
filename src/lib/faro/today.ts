@@ -24,7 +24,7 @@
  * El resultado puede ser negativo y se lee negativo, con su explicación: un
  * día malo dice su cifra verdadera, nunca un cero falso.
  */
-import { duesWindow } from "./dues";
+import { quedaFigure } from "./queda";
 import { summarize } from "./engine";
 import { todayIso } from "./loans";
 import { formatMoney, roundHalfAway } from "./money";
@@ -48,32 +48,20 @@ function roleOf(state: LedgerState, categoryId: string): string {
 }
 
 export function todaySpend(state: LedgerState, today: string = todayIso()): TodaySpend {
+  /* 1.3.859 · UNA SOLA VERDAD (fallo de Oscar, 2026-12-10): QUEDA
+   * ya reserva los pagos que faltan y lo que los presupuestos
+   * guardan, así que HOY es ese mismo QUEDA entre los días que
+   * quedan. La cuenta vieja partía de la base, restaba los
+   * compromisos por su lado y no miraba los presupuestos: dos
+   * verdades el mismo día. freeMinor es QUEDA; dueMinor y su
+   * conteo se declaran para la ayuda, ya dentro, nunca restados
+   * otra vez. */
   const key = today.slice(0, 7);
-  const freeMinor = summarize(state, key, state.settings.lang).opportunity;
+  const q = quedaFigure(state, key, state.settings.lang, today);
   const lastDay = new Date(Number(key.slice(0, 4)), Number(key.slice(5, 7)), 0).getDate();
   const daysLeft = Math.max(1, lastDay - Number(today.slice(8, 10)) + 1);
-  // Las series cuyo dinero ya vive dentro del mes en curso (la misma población
-  // que la ventana recorre para las cuotas): restarlas otra vez contaría dos
-  // veces el mismo compromiso.
-  const inMonth = new Set<string>();
-  for (const l of state.months[key]?.lines ?? []) {
-    if (!l.active || l.rest || l.xfer || l.kind.startsWith("income") || roleOf(state, l.categoryId) === "savings") continue;
-    if (l.loanId || l.cardId || l.lentId) continue;
-    inMonth.add(l.seriesId || l.id);
-  }
-  let dueMinor = 0;
-  let dueCount = 0;
-  for (const e of duesWindow(state, daysLeft - 1, today)) {
-    if (e.amt == null) continue; // préstamos: sin cifra modelada no se inventa ninguna
-    if (e.kind === "card") { dueMinor += e.amt; dueCount += 1; continue; }
-    if (e.kind !== "cuota") continue; // lent: dinero que entra, no compromiso
-    const sid = e.line ? (e.line.seriesId || e.line.id) : e.id;
-    if (inMonth.has(sid)) continue; // ya está dentro de lo libre
-    dueMinor += e.amt;
-    dueCount += 1;
-  }
-  const perDayMinor = roundHalfAway((freeMinor - dueMinor) / daysLeft);
-  return { freeMinor, dueMinor, dueCount, daysLeft, perDayMinor };
+  return { freeMinor: q.queda, dueMinor: q.duesRest + q.reserve, dueCount: q.dues.length, daysLeft,
+    perDayMinor: roundHalfAway(q.queda / daysLeft) };
 }
 
 export type TodayText = {
@@ -96,10 +84,10 @@ export function todayText(state: LedgerState, today: string, lang: Lang): TodayT
     ? "Es lo que hoy puedes gastar sin tocar lo que ya tiene compromiso: lo libre de tu mes, menos los compromisos que quedan, repartido entre los días que quedan."
     : "It is what you can spend today without touching money that is already committed: what is free in your month, minus the commitments still ahead, spread over the days left.";
   const formula = es
-    ? `LIBRE menos COMPROMISOS, entre los DÍAS que quedan.
-‖${money(fig.freeMinor)} − ${money(fig.dueMinor)} (${fig.dueCount})‖${fig.daysLeft} días‖= ${money(fig.perDayMinor)} al día`
-    : `FREE minus COMMITTED, over the DAYS left.
-‖${money(fig.freeMinor)} − ${money(fig.dueMinor)} (${fig.dueCount})‖${fig.daysLeft} days‖= ${money(fig.perDayMinor)} a day`;
+    ? `Tu QUEDA, entre los DÍAS que quedan.
+‖${money(fig.freeMinor)}‖${fig.daysLeft} días‖= ${money(fig.perDayMinor)} al día`
+    : `Your LEFT, over the DAYS left.
+‖${money(fig.freeMinor)}‖${fig.daysLeft} days‖= ${money(fig.perDayMinor)} a day`;
   const note = fig.perDayMinor < 0
     ? (es
       ? "Lo anotado ya supera a lo libre: el número se lee tal cual, sin maquillar, para que decidas con la verdad."

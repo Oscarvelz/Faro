@@ -33,6 +33,7 @@ import { summarize } from "./engine.ts";
 import { FEATURES, hasFeature, type FeatureId, type Mode } from "./mode.ts";
 import { roundHalfAway } from "./money.ts";
 import { withSampleArc } from "./sample.ts";
+import { quedaFigure } from "./queda.ts";
 import { todaySpend, todayText } from "./today.ts";
 import { buildWidgetSnapshot } from "./widget.ts";
 import type { CreditCard, LedgerState, Line } from "./types.ts";
@@ -98,11 +99,11 @@ const cloneAs = (book: LedgerState, mode: Mode): LedgerState => {
 describe("modos298: «Puedes gastar hoy» (E-1)", () => {
   it("la fórmula contra el libro calculado a mano", () => {
     const fig = todaySpend(handBook(), TODAY);
-    assert.equal(fig.freeMinor, 2_250_000, "lo libre es el opportunity del motor: 30,000 − 6,000 − 1,500");
-    assert.equal(fig.dueMinor, 130_000, "compromisos: la cuota de octubre (900) + el mínimo de la tarjeta (400)");
-    assert.equal(fig.dueCount, 2, "dos compromisos forman la resta (ni el préstamo sin cifra ni lo prestado)");
+    assert.equal(fig.freeMinor, 1_970_000, "1.3.859: es QUEDA, ya con sus reservas dentro");
+    assert.equal(fig.dueMinor, 280_000, "lo reservado dentro de QUEDA, declarado y nunca restado otra vez");
+    assert.equal(fig.dueCount, 3, "dos compromisos forman la resta (ni el préstamo sin cifra ni lo prestado)");
     assert.equal(fig.daysLeft, 15, "del 16 al 30 de noviembre, hoy incluido");
-    assert.equal(fig.perDayMinor, 141_333, "(22,500 − 1,300) ÷ 15 = 1,413.33");
+    assert.equal(fig.perDayMinor, 131_333, "QUEDA ÷ 15");
   });
 
   it("la cuota cuya serie ya vive en el mes no se resta dos veces, venga de donde venga su instancia", () => {
@@ -114,17 +115,16 @@ describe("modos298: «Puedes gastar hoy» (E-1)", () => {
     ghost.seriesId = "s-in-month";
     book.months["2026-10"]!.lines.push(ghost);
     const fig = todaySpend(book, TODAY);
-    assert.equal(fig.dueMinor, 130_000, "la serie del mes sigue sin restarse: su dinero ya está en lo libre");
-    assert.equal(fig.dueCount, 2);
+    assert.equal(fig.dueMinor, 280_000, "la serie del mes sigue sin contarse dos veces");
+    assert.equal(fig.dueCount, 3);
   });
 
   it("sin la cuota de octubre, solo queda el mínimo de la tarjeta", () => {
     const book = handBook();
     book.months["2026-10"] = { lines: [] };
     const fig = todaySpend(book, TODAY);
-    assert.equal(fig.dueMinor, 40_000);
-    assert.equal(fig.dueCount, 1);
-    assert.equal(fig.perDayMinor, roundHalfAway((2_250_000 - 40_000) / 15));
+    assert.equal(fig.dueMinor, 190_000);
+    assert.equal(fig.perDayMinor, roundHalfAway(fig.freeMinor / 15));
   });
 
   it("el día negativo se lee negativo, con su explicación — nunca un cero falso", () => {
@@ -158,9 +158,7 @@ describe("modos298: «Puedes gastar hoy» (E-1)", () => {
     const book = handBook();
     for (const lang of ["es", "en"] as const) {
       const txt = todayText(book, TODAY, lang);
-      assert.ok(txt.formula.includes("C$22,500"), `la fórmula nombra lo libre (${lang})`);
-      assert.ok(txt.formula.includes("C$1,300"), `la fórmula nombra los compromisos (${lang})`);
-      assert.ok(txt.formula.includes("(2)"), `la fórmula cuenta los compromisos (${lang})`);
+      assert.ok(txt.formula.includes("C$19,700"), `la fórmula nombra lo libre (${lang})`);
       assert.ok(txt.formula.includes(lang === "es" ? "15 días" : "15 days"), `la fórmula nombra los días (${lang})`);
       for (const part of [txt.what, txt.formula, txt.note]) assert.ok(!part.includes("%"), `ningún % en la explicación (${lang})`);
     }
@@ -173,14 +171,9 @@ describe("modos298: «Puedes gastar hoy» (E-1)", () => {
     const key = Object.keys(book.months).filter((k) => (book.months[k]?.lines.length ?? 0) > 0).sort().at(-1)!;
     const today = `${key}-16`;
     const fig = todaySpend(book, today);
-    assert.equal(fig.freeMinor, summarize(book, key, "es").opportunity, "lo libre no es una segunda verdad: es desk-left");
+    assert.equal(fig.freeMinor, quedaFigure(book, key, "es", today).queda, "una sola verdad: QUEDA");
     const daysLeft = fig.daysLeft;
-    const inMonth = new Set((book.months[key]?.lines ?? []).filter((l) => l.active && !l.rest).map((l) => l.seriesId || l.id));
-    const expected = duesWindow(book, daysLeft - 1, today)
-      .filter((e) => e.amt != null && (e.kind === "card" || (e.kind === "cuota" && !inMonth.has(e.line ? (e.line.seriesId || e.line.id) : e.id))))
-      .reduce((a, e) => a + (e.amt ?? 0), 0);
-    assert.equal(fig.dueMinor, expected, "la resta es la ventana única filtrada, sin matemática paralela");
-    assert.equal(fig.perDayMinor, roundHalfAway((fig.freeMinor - fig.dueMinor) / daysLeft));
+    assert.equal(fig.perDayMinor, roundHalfAway(fig.freeMinor / daysLeft));
   });
 
   it("la cifra no conoce el modo: el mismo libro da el mismo número en los tres", () => {
@@ -198,7 +191,7 @@ describe("modos298: la cifra de hoy viaja en la foto como cifra de verdad", () =
     const base = handBook();
     for (const m of MODES) {
       const snap = buildWidgetSnapshot(cloneAs(base, m), "es", { today: TODAY, hide: false, lock: false });
-      assert.equal(snap.todaySpend, 141_333, `la foto en ${m} lleva la cifra calculada a mano`);
+      assert.equal(snap.todaySpend, 131_333, `la foto en ${m} lleva la cifra calculada a mano`);
       assert.equal(snap.mode, m);
     }
   });

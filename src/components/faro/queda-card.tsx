@@ -57,53 +57,49 @@ export function QuedaDetail() {
   const q = quedaFigure(session.ledger, key, lang);
   const cur = session.ledger.settings.display;
   const fmt = (n: number) => formatMoney(n, cur, lang);
+  const cur2 = key === todayIso().slice(0, 7);
+  const last = new Date(Number(key.slice(0, 4)), Number(key.slice(5, 7)), 0).getDate();
+  const days = Math.max(1, last - Number(todayIso().slice(8, 10)) + 1);
+  const per = Math.round(q.queda / days);
   return (
     <section className="card qd-card" data-anchor="queda-detail">
-      <div className="qd-head">
-        <span className="qd-ic" aria-hidden><Wallet /></span>
-        <h2 className="serif">{L(lang, "Queda, con su cuenta", "Left, with its math")}</h2>
-        <Hint topic="queda" />
+      <div className="qd-head" data-anchor="desk-hoy">
+        <span className="qd-ic qd-gauge" aria-hidden>
+          <svg viewBox="0 0 28 28" fill="none" stroke="#d98f06" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 20.5a9.5 9.5 0 0 1 19 0" opacity=".45"/><path d="M4.5 20.5a9.5 9.5 0 0 1 6.4-8.9"/><path d="M14 20.5 18.2 13.4"/><circle cx="14" cy="20.5" r="1.7" fill="#f6c453" stroke="none"/><path d="M7 24.6h14" opacity=".45"/></svg>
+        </span>
+        <h2 className="serif qd-title">{cur2 ? L(lang, "Puedes gastar hoy", "What you can spend today") : L(lang, "Queda, con su cuenta", "Left, with its math")}<Hint topic={cur2 ? "puedes-gastar-hoy" : "queda"} /></h2>
+        {cur2 ? <span className={`qd-hoy-amt num${per < 0 ? " bad" : ""}`}>{fmt(per)}</span> : null}
       </div>
       <div className="qd-rows">
         <div className="qd-row">
           <span className="qd-name">{L(lang, "Lo que va del mes", "The month so far")} <span className="qd-sub">{L(lang, "(entró − salió)", "(in − out)")}</span></span>
           <span className="qd-amt num">{fmt(q.base)}</span>
         </div>
-        {q.dues.length ? (
-          <p className="qd-group">{L(lang, "Falta por salir", "Still to go out")}</p>
+        {true ? (
+          <div className="qd-row">
+            <span className="qd-name">{L(lang, "Compromisos agendados", "Scheduled commitments")} <span className="qd-sub">{L(lang, `(${q.dues.length} ${q.dues.length === 1 ? "pago que falta" : "pagos que faltan"})`, `(${q.dues.length} ${q.dues.length === 1 ? "payment" : "payments"} ahead)`)}</span></span>
+            <span className="qd-amt num">− {fmt(q.duesRest)}</span>
+          </div>
         ) : null}
         {q.dues.map((d) => (
-          <div className="qd-row" key={d.id}>
+          <div className="qd-row qd-detail" key={d.id}>
             <span className="qd-name">{d.name} <span className="qd-when">· {humanDay(d.on, lang)}</span></span>
-            <span className="qd-amt num">− {fmt(d.amt ?? 0)}</span>
+            <span className="qd-amt num">{fmt(d.amt ?? 0)}</span>
           </div>
         ))}
-        {q.budgets.length ? (
-          <p className="qd-group">{L(lang, "Sin gastar de tus presupuestos", "Unspent from your budgets")}</p>
+        {q.reserve ? (
+          <div className="qd-row">
+            <span className="qd-name">{L(lang, "Guardado en presupuestos", "Held in budgets")}</span>
+            <span className="qd-amt num">− {fmt(q.reserve)}</span>
+          </div>
         ) : null}
         {q.budgets.map((b) => (
-          <div className="qd-row" key={b.catId}>
+          <div className="qd-row qd-detail" key={b.catId}>
             <span className="qd-name">{names.cat(b.catId)}</span>
-            <span className="qd-amt num">− {fmt(b.left)}</span>
+            <span className="qd-amt num">{fmt(b.left)}</span>
           </div>
         ))}
-        {key === todayIso().slice(0, 7) ? (() => {
-          const last = new Date(Number(key.slice(0, 4)), Number(key.slice(5, 7)), 0).getDate();
-          const days = Math.max(1, last - Number(todayIso().slice(8, 10)) + 1);
-          const per = Math.round(q.queda / days);
-          return (
-            <div className="qd-hoy" data-anchor="desk-hoy">
-              <span className="qd-hoy-ic" aria-hidden>
-                <svg viewBox="0 0 28 28" fill="none" stroke="#d98f06" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 20.5a9.5 9.5 0 0 1 19 0" opacity=".45"/><path d="M4.5 20.5a9.5 9.5 0 0 1 6.4-8.9"/><path d="M14 20.5 18.2 13.4"/><circle cx="14" cy="20.5" r="1.7" fill="#f6c453" stroke="none"/><path d="M7 24.6h14" opacity=".45"/></svg>
-              </span>
-              <span className="qd-hoy-main">
-                <strong>{L(lang, "Puedes gastar hoy", "What you can spend today")}</strong>
-                <small className="qd-hoy-days">{L(lang, `a ${days} ${days === 1 ? "día" : "días"} de cerrar el mes`, `${days} ${days === 1 ? "day" : "days"} from closing the month`)}</small>
-              </span>
-              <span className={`qd-hoy-amt num${per < 0 ? " bad" : ""}`}>{fmt(per)}</span>
-            </div>
-          );
-        })() : null}
+        {cur2 ? <p className="qd-foot">{L(lang, `a ${days} ${days === 1 ? "día" : "días"} de cerrar el mes`, `${days} ${days === 1 ? "day" : "days"} from closing the month`)}</p> : null}
       </div>
     </section>
   );

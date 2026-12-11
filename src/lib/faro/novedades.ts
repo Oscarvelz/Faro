@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.859",
+    date: "2026-12-10",
+    level: "menor",
+    title: { es: "Una sola verdad", en: "One Single Truth" },
+    points: {
+      es: ["«Puedes gastar hoy» es tu QUEDA entre los días que quedan, en la tarjeta, en el Asesor y en la foto. Nada se resta dos veces."],
+      en: ["What you can spend today is your LEFT over the days remaining, on the card, in the Advisor and in the snapshot. Nothing is subtracted twice."],
+    },
+  },
+  {
     version: "1.3.858",
     date: "2026-12-10",
     level: "menor",
