@@ -461,6 +461,7 @@ const CARAS: Record<string, [Clase, string]> = {
  * no suma partidas: enseña resúmenes de solo lectura y los borradores
  * caen en la bandeja; la suma vive en la mesa (draftTotals, librería). */
 const AGREGADORES: Record<string, [Clase, string]> = {
+  "lib/faro/ask2.ts:torcidas861": ["movimiento", "las tres torcidas (1.3.861): suma fines de semana, apartado de dos meses y la cuenta del mes pasado para contestar la pregunta hecha; lee movimientos, no escribe"],
   "lib/faro/ask2.ts:flujo": ["movimiento", "el apartado del mes (1.3.850): suma las líneas de rol ahorro de un mes para decir si aparta menos que el anterior; movimiento, no gasto"],
   "lib/faro/ask2.ts:historiaAnswer": ["interna", "la guarda del hueco interior (1.3.622) recorre las líneas del mes o del año nombrado solo para probar si existe una activa y declarar el tiempo faltante; no suma — las sumas de la familia salen de sus productores"],
   "lib/faro/ask2.ts:porqueResult": ["movimiento", "el despliegue del porqué (Ola 686) suma las líneas del concepto de la pregunta anterior solo para probar que componen la pieza agregada y nombrarlas una a una en el veredicto: lee movimientos del concepto; la cifra madre viene de la respuesta anterior, no de esta suma"],

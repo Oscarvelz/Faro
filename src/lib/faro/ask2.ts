@@ -20949,6 +20949,107 @@ function dictado849(c: Ctx, folded: string): BankResult | null {
  * cosas, lo que falta para saldar, si aparto menos, una partida
  * entre dos meses, los lugares del dinero, la suma de tres y las
  * gracias. */
+/* OLA 861: las tres torcidas declaradas en la 850. El fin de
+ * semana que viene no es el mes que viene; la cuota de un
+ * préstamo no vive en el libro y no se disfraza de saldo; y
+ * «este mes contra el pasado» es esa comparación, no el
+ * promedio. */
+function torcidas861(c: Ctx, folded: string): BankResult | null {
+  const valor = (l: Line) => convertMinor(l.amountMinor, l.currency, c.display, c.rateE4);
+  const r = (family: BankFamilyId, verdict: string, pieces: { label: string; minor: number }[] = [], source = "historial.stream", lines = 0): BankResult =>
+    ({ kind: "answer", family, verdict, pieces, note: null, source: [source], lines });
+
+  if (/(fin de semana (que viene|proximo|siguiente|este)|next weekend|this weekend)/.test(folded)
+    && /(voy a gastar|gastare|gastaria|que viene|proximo|siguiente|next weekend|will i spend)/.test(folded)
+    && !/(pasado|anterior|last|gaste|spent)/.test(folded)) {
+    const hoy = new Date(`${c.today}T12:00:00`);
+    const sab = new Date(hoy);
+    sab.setDate(sab.getDate() + ((6 - hoy.getDay() + 7) % 7 || 7));
+    const dom = new Date(sab); dom.setDate(dom.getDate() + 1);
+    const iso = (d: Date) => d.toISOString().slice(0, 10);
+    const fines = new Map<string, number>();
+    for (const l of allLines(c).filter((x) => isSpendLine(c.state.structure, x))) {
+      const f = lineDate(l);
+      if (f >= c.today) continue;
+      const d = new Date(`${f}T12:00:00`);
+      if (d.getDay() !== 0 && d.getDay() !== 6) continue;
+      const s = new Date(d); s.setDate(s.getDate() - (d.getDay() === 0 ? 1 : 0));
+      fines.set(iso(s), (fines.get(iso(s)) ?? 0) + valor(l));
+    }
+    const xs = [...fines.values()];
+    const prom = xs.length ? Math.round(xs.reduce((a, x) => a + x, 0) / xs.length) : 0;
+    return r("proyeccion", xs.length
+      ? L(c.lang, `El fin de semana que viene es el ${fmtFecha(c, iso(sab))} y el ${fmtFecha(c, iso(dom))}. Todavía no pasó, así que no hay cifra suya: ${xs.length === 1 ? "tu único fin de semana anotado salió" : `tus ${xs.length} fines de semana anotados salieron`} en ${c.money(prom)} de promedio. Si este se parece a esos, por ahí va.`, `Next weekend is ${fmtFecha(c, iso(sab))} and ${fmtFecha(c, iso(dom))}. It hasn't happened, so it has no figure of its own: your ${xs.length} recorded weekends averaged ${c.money(prom)}. If this one resembles those, that's the neighborhood.`)
+      : L(c.lang, `El fin de semana que viene es el ${fmtFecha(c, iso(sab))} y el ${fmtFecha(c, iso(dom))}, y tu libro no trae ningún fin de semana anotado para medirlo. No te invento una cifra.`, `Next weekend is ${fmtFecha(c, iso(sab))} and ${fmtFecha(c, iso(dom))}, and your book holds no recorded weekend to measure it by. I won't invent a figure.`),
+      xs.length ? [{ label: L(c.lang, "Tus fines de semana, promedio", "Your weekends, average"), minor: prom }] : [], "historial.stream", xs.length);
+  }
+
+  if (/(cuota (mensual )?de (mi|el|la)? ?(prestamo|deuda)|loan (installment|monthly payment)|monthly payment on my loan)/.test(folded)
+    && !/tarjeta|card/.test(folded)) {
+    const prestamos = (c.state.loans ?? []).filter((x) => !x.archived);
+    if (!prestamos.length) return null;
+    const deudas = planDebts(c.state, c.today).filter((d) => !d.card);
+    const pagos = allLines(c).filter((l) => l.loanId).sort((a, b) => lineDate(a).localeCompare(lineDate(b)));
+    const ultimo = pagos[pagos.length - 1];
+    return r("deudas", L(c.lang,
+      `La cuota no vive en tu libro: de ${prestamos.map((x) => x.lender).join(", ")} Faro guarda lo que te prestaron${prestamos.some((x) => x.dueDay) ? ", el día de cobro" : ""} y lo que vas pagando, pero ningún monto de cuota pactada. Lo que sí sé: te quedan ${c.money(deudas.reduce((a, d) => a + d.left, 0))} por pagar${ultimo ? ` y tu último pago anotado fue de ${c.money(valor(ultimo))} el ${fmtFecha(c, lineDate(ultimo))}, que no es lo mismo que la cuota` : ""}.`,
+      `The installment doesn't live in your book: for ${prestamos.map((x) => x.lender).join(", ")} Faro keeps what you borrowed${prestamos.some((x) => x.dueDay) ? ", the due day" : ""} and what you pay, but no agreed installment amount. What I do know: ${c.money(deudas.reduce((a, d) => a + d.left, 0))} remains to pay${ultimo ? ` and your last recorded payment was ${c.money(valor(ultimo))} on ${fmtFecha(c, lineDate(ultimo))}, which is not the same as the installment` : ""}.`),
+      deudas.slice(0, 4).map((d) => ({ label: d.name, minor: d.left })), "cobros.debo", deudas.length);
+  }
+
+  if (/(aparte|apartado|ahorre|set aside|saved)/.test(folded)
+    && /(este mes contra|contra el (mes )?pasado|que el mes pasado|vs|versus|than last month|against last)/.test(folded)) {
+    const flujo = (k: string) => monthLines(c.state, k)
+      .filter((l) => l.active && !l.rest && !l.xfer && roleOf(c.state, l.categoryId) === "savings")
+      .reduce((a, l) => a + valor(l), 0);
+    const ks = Object.keys(c.state.months).filter((k) => k < c.key).sort();
+    const antes = ks[ks.length - 1];
+    if (!antes) return null;
+    const hoy = flujo(c.key), previo = flujo(antes), dif = hoy - previo;
+    return r("ahorros", L(c.lang,
+      `Este mes, que va corriendo, llevas ${c.money(hoy)} apartados. El mes pasado entero fueron ${c.money(previo)}: ${dif === 0 ? "exactamente lo mismo, y a este mes todavía le quedan días" : `${c.money(Math.abs(dif))} ${dif > 0 ? "más" : "menos"} por ahora`}.`,
+      `This month, still running, you have set aside ${c.money(hoy)}. Last month whole it was ${c.money(previo)}: ${dif === 0 ? "exactly the same, with days still left in this one" : `${c.money(Math.abs(dif))} ${dif > 0 ? "more" : "less"} so far`}.`),
+      [{ label: L(c.lang, "Este mes", "This month"), minor: hoy }, { label: L(c.lang, "El pasado entero", "Last month whole"), minor: previo }],
+      "ahorros.mes", 0);
+  }
+  /* Las cadenas que la sonda dejó en reparación (2026-12-11):
+   * la reescritura del hilo produce «cuánto me queda el mes
+   * pasado» en presente y el motor solo oía «quedó»; «cómo voy
+   * el mes pasado» servía el mes de hoy; y el segundo gasto
+   * servía el primero. */
+  const ks861 = Object.keys(c.state.months).filter((k) => k < c.key).sort();
+  const antes861 = ks861[ks861.length - 1];
+  if (antes861 && /(mes pasado|mes anterior|last month)/.test(folded)
+    && /(cuanto me queda|cuanto queda|como voy|como me va|how much is left|how am i doing)/.test(folded)) {
+    const ls = monthLines(c.state, antes861).filter((l) => l.active && !l.rest && !l.xfer);
+    const entro = ls.filter((l) => l.kind.startsWith("income")).reduce((a, l) => a + valor(l), 0);
+    const salio = ls.filter((l) => !l.kind.startsWith("income")).reduce((a, l) => a + valor(l), 0);
+    const gastoLs = ls.filter((l) => isSpendLine(c.state.structure, l));
+    const por = new Map<string, number>();
+    for (const l of gastoLs) por.set(l.concept, (por.get(l.concept) ?? 0) + valor(l));
+    const mayor = [...por.entries()].sort((a, b) => b[1] - a[1])[0];
+    const sintesis = /(como voy|como me va|how am i)/.test(folded);
+    return r(sintesis ? "sintesis" : "total", L(c.lang,
+      `El mes pasado entraron ${c.money(entro)} y salieron ${c.money(salio)}: te quedaron ${c.money(entro - salio)} al final.${sintesis && mayor ? ` Tu mayor partida fue «${mayor[0]}», ${c.money(mayor[1])}.` : " Esa queda es parte de tu total, no una bolsa aparte."}`,
+      `Last month ${c.money(entro)} came in and ${c.money(salio)} went out: ${c.money(entro - salio)} was left at the end.${sintesis && mayor ? ` Your biggest item was "${mayor[0]}", ${c.money(mayor[1])}.` : " That remainder is part of your total, not a separate pocket."}`),
+      [{ label: L(c.lang, "Entró", "In"), minor: entro }, { label: L(c.lang, "Salió", "Out"), minor: salio }, { label: L(c.lang, "Te quedó", "Left"), minor: entro - salio }],
+      "libros.lineas", ls.length);
+  }
+  if (/(segundo|tercero|second|third)/.test(folded) && /(gasto|gaste|partida|expense|spent)/.test(folded)) {
+    const n = /(tercero|third)/.test(folded) ? 3 : 2;
+    const ls = monthLines(c.state, c.key).filter((l) => l.active && !l.rest && !l.xfer && isSpendLine(c.state.structure, l));
+    const por = new Map<string, number>();
+    for (const l of ls) por.set(l.concept, (por.get(l.concept) ?? 0) + valor(l));
+    const xs = [...por.entries()].sort((a, b) => b[1] - a[1]);
+    const x = xs[n - 1];
+    return r("extremos", x
+      ? L(c.lang, `Tu ${n === 2 ? "segundo" : "tercer"} gasto de este mes es «${x[0]}», ${c.money(x[1])}. El primero es «${xs[0][0]}», ${c.money(xs[0][1])}.`, `Your ${n === 2 ? "second" : "third"} expense this month is "${x[0]}", ${c.money(x[1])}. The first is "${xs[0][0]}", ${c.money(xs[0][1])}.`)
+      : L(c.lang, `Este mes solo tienes ${xs.length} ${xs.length === 1 ? "partida de gasto" : "partidas de gasto"}${xs[0] ? `, «${xs[0][0]}» ${c.money(xs[0][1])}` : ""}: no hay un ${n === 2 ? "segundo" : "tercero"} que darte.`, `This month you have only ${xs.length} spending ${xs.length === 1 ? "item" : "items"}${xs[0] ? `, "${xs[0][0]}" ${c.money(xs[0][1])}` : ""}: there is no ${n === 2 ? "second" : "third"} to give you.`),
+      xs.slice(0, n).map(([name, minor]) => ({ label: name, minor })), "historial.stream", ls.length);
+  }
+  return null;
+}
+
 function pendientes850(c: Ctx, folded: string): BankResult | null {
   const desnuda = folded.replace(/^[¿¡\s]+/, "").replace(/[?!\s]+$/, "");
   const valor = (l: Line) => convertMinor(l.amountMinor, l.currency, c.display, c.rateE4);
@@ -27976,6 +28077,27 @@ function answerBankQuestionInner(
       };
       return { ...r825, convo: buildConvoFrame(state, key, names, raw, today, r825) };
     }
+    /* OLA 861: «¿y el segundo?» sobre un ranking — el ordinal
+     * es el eje, y la pregunta se rehace entera en su puerta. */
+    if (/^((y )?(el |la )?(segundo|tercero)|(and )?(the )?(second|third))\??$/.test(foldQ(raw).replace(/[¿¡]+/g, "").trim())
+      && /(gaste|gasto|mayor|mas grande|spent|biggest|largest)/.test(convo.question)) {
+      const n861 = /(tercero|third)/.test(foldQ(raw)) ? "tercero" : "segundo";
+      const q861 = L(lang, `¿Cuál fue mi ${n861} gasto más grande este mes?`, `What was my ${n861 === "tercero" ? "third" : "second"} biggest expense this month?`);
+      const r861 = answerSingle(state, key, lang, names, q861, parseCtx, today, undefined, mode, learned);
+      if (r861.kind === "answer") return { ...r861, convo: buildConvoFrame(state, key, names, q861, today, r861) };
+    }
+    /* OLA 861: «¿y el mes pasado?» sobre la queda o la síntesis
+     * — la reescritura de ejes no servía esas dos familias y el
+     * turno moría en reparación; la pregunta se rehace entera. */
+    if (/^((y )?(el )?(mes )?(pasado|anterior)|(and )?(last month))\??$/.test(foldQ(raw).replace(/[¿¡]+/g, "").trim())
+      && /(me queda|cuanto queda|como voy|como me va|how much is left|how am i doing)/.test(convo.question)) {
+      const sint861 = /(como voy|como me va|how am i)/.test(convo.question);
+      const q861 = sint861
+        ? L(lang, "¿Cómo voy el mes pasado?", "How am I doing last month?")
+        : L(lang, "¿Cuánto me queda el mes pasado?", "How much is left last month?");
+      const r861 = answerSingle(state, key, lang, names, q861, parseCtx, today, undefined, mode, learned);
+      if (r861.kind === "answer") return { ...r861, convo: buildConvoFrame(state, key, names, q861, today, r861) };
+    }
     /* OLA 75: la revocación de la exclusión y la suma que añade se
      * juzgan ANTES de la sustitución de ejes — la primera no es un
      * eje nuevo y la segunda no es un reemplazo. Y el eco de todo
@@ -29288,6 +29410,7 @@ function answerSingle(
       note: null, source: ["libros.lineas", "ahorros.stock", "cobros.mideben"], lines: 0,
     };
   }
+  { const t861 = torcidas861(c, folded); if (t861) return t861; }
   /* CANON 10 CASOS (2026-12-04): la recomendación de ahorro se
    * juzga antes que el stock — «¿cuánto me recomiendas
    * ahorrar?» no pregunta cuánto hay guardado. */

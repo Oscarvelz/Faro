@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.861",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "La pregunta que hiciste", en: "The Question You Asked" },
+    points: {
+      es: ["El fin de semana que viene se mide por tus fines de semana, la cuota que el libro no guarda se declara, y «¿y el mes pasado?» sigue tu pregunta."],
+      en: ["Next weekend is measured by your weekends, the installment the book doesn't hold is declared, and \"and last month?\" follows your question."],
+    },
+  },
+  {
     version: "1.3.860",
     date: "2026-12-11",
     level: "menor",
