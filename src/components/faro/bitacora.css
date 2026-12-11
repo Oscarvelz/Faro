@@ -276,3 +276,9 @@
 .lg-year-door-stack i { inset: 2px 8px; }
 .lg-year-door-stack { width: 68px; height: 58px; }
 .lg-year-door-stack i { inset: 4px 10px; border-radius: 9px; }
+.lg-edition .lg-edition-chev { position: absolute; left: 18px; right: auto; bottom: 14px; top: auto; color: #ffd98a; }
+.lg-star { animation: lg-twinkle 3.4s ease-in-out infinite; }
+@keyframes lg-twinkle { 0%,100% { opacity: .25; } 50% { opacity: .95; } }
+@media (prefers-reduced-motion: reduce) { .lg-star { animation: none; } }
+.lg-galaxy { position: absolute; inset: 0 0 auto 0; height: 46%; pointer-events: none; }
+.lg-galaxy svg { width: 100%; height: 100%; display: block; }

@@ -760,17 +760,28 @@ export function BitacoraScreen() {
                  meses como capitulos. */
               <button type="button" className="lg-edition" data-anchor="log-edition" aria-expanded={!!folders[y]}
                 onClick={() => setFolders((f) => ({ ...f, [y]: !f[y] }))}>
+                <span className="lg-galaxy" aria-hidden><svg viewBox="0 0 320 64" preserveAspectRatio="xMidYMin slice">
+                    <defs><filter id="lg-mw" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+                    <path d="M132 30 Q196 4 268 2 L322 8 Q258 24 198 34 Q156 41 132 30 Z" fill="#bcd9ee" opacity=".09" filter="url(#lg-mw)"/>
+                    <path d="M158 26 Q218 8 282 7 Q232 22 188 30 Q170 33 158 26 Z" fill="#eef6fd" opacity=".08" filter="url(#lg-mw)"/>
+                    {[[150,26],[172,20],[194,15],[216,12],[240,10],[264,9],[288,10],[182,26],[228,18],[272,16],[204,22],[252,14]].map(([x,z],i)=><circle key={i} cx={x} cy={z} r={i%3?0.5:0.8} fill="#eaf5fc" opacity={i%3?0.5:0.9}/>)}
+                  </svg></span>
                 <span className="lg-edition-scene" aria-hidden>
                   <svg viewBox="0 0 320 92" preserveAspectRatio="xMidYMid slice">
-                    {[[24,14],[70,8],[120,18],[180,10],[230,16],[292,8],[150,26],[46,28],[96,6],[205,24],[258,7],[18,34],[140,9],[310,22],[84,24],[196,5]].map(([x,z],i)=><circle key={i} cx={x} cy={z} r={i%3?0.7:1.2} fill="#cfe6f5" opacity={i%3?0.4:0.75}/>)}
+                    {[[24,14],[70,8],[120,18],[180,10],[230,16],[292,8],[150,26],[46,28],[96,6],[205,24],[258,7],[18,34],[140,9],[310,22],[84,24],[196,5]].map(([x,z],i)=><circle key={i} cx={x} cy={z} r={i%3?0.5:0.8} fill="#cfe6f5" opacity={i%3?0.4:0.75}/>)}
+                    {[[222,8],[240,16],[258,6],[232,24]].map(([x,z],i)=> i%2
+                      ? <path key={i} className="lg-star" style={{animationDelay:`${i*0.55}s`}} transform={`translate(${x} ${z})`} d="M0 -1.5 Q.25 -.25 1.5 0 Q.25 .25 0 1.5 Q-.25 .25 -1.5 0 Q-.25 -.25 0 -1.5 Z" fill="#eaf5fc"/>
+                      : <circle key={i} cx={x} cy={z} r=".55" fill="#dcecF8" opacity=".65"/>)}
                     <path d="M0 74 Q80 66 160 74 T320 74 V92 H0 Z" fill="#10283c"/>
                     <path d="M0 74 Q80 66 160 74 T320 74" fill="none" stroke="#8fd0f2" strokeWidth="1.4" opacity=".5"/>
                     <path d="M0 84 Q80 77 160 84 T320 84" fill="none" stroke="#8fd0f2" strokeWidth="1.2" opacity=".28"/>
                     <path d="M238 92 Q244 70 268 64 Q296 58 320 66 V92 Z" fill="#0a1a29"/><path d="M244 78 Q252 68 270 64" fill="none" stroke="#3d6079" strokeWidth="1.6" opacity=".7"/>
-                    <defs><linearGradient id="lg-beam" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffe3a3" stopOpacity=".95"/><stop offset=".45" stopColor="#ffd98a" stopOpacity=".34"/><stop offset="1" stopColor="#ffd98a" stopOpacity="0"/></linearGradient><linearGradient id="lg-body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#f8efdb"/><stop offset=".62" stopColor="#eadbbd"/><stop offset="1" stopColor="#cdbb98"/></linearGradient><linearGradient id="lg-red" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#d45c43"/><stop offset=".62" stopColor="#c94f38"/><stop offset="1" stopColor="#9e3a28"/></linearGradient><radialGradient id="lg-halo"><stop offset="0" stopColor="#ffe3a3" stopOpacity=".9"/><stop offset="1" stopColor="#ffd98a" stopOpacity="0"/></radialGradient><filter id="lg-soft2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.4"/></filter><filter id="lg-soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter></defs>
+                    <defs><linearGradient id="lg-beam" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffe3a3" stopOpacity=".95"/><stop offset=".45" stopColor="#ffd98a" stopOpacity=".34"/><stop offset="1" stopColor="#ffd98a" stopOpacity="0"/></linearGradient><linearGradient id="lg-body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#f8efdb"/><stop offset=".62" stopColor="#eadbbd"/><stop offset="1" stopColor="#cdbb98"/></linearGradient><linearGradient id="lg-red" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#d45c43"/><stop offset=".62" stopColor="#c94f38"/><stop offset="1" stopColor="#9e3a28"/></linearGradient><radialGradient id="lg-halo"><stop offset="0" stopColor="#ffe3a3" stopOpacity=".9"/><stop offset="1" stopColor="#ffd98a" stopOpacity="0"/></radialGradient><linearGradient id="lg-track" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffe9b8" stopOpacity=".62"/><stop offset=".45" stopColor="#ffd98a" stopOpacity=".16"/><stop offset="1" stopColor="#ffd98a" stopOpacity="0"/></linearGradient><filter id="lg-track-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.8"/></filter><filter id="lg-soft2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.4"/></filter><filter id="lg-soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter></defs>
                     <polygon points="283,18.6 138,40 96,92" fill="url(#lg-beam)" filter="url(#lg-soft)"/>
                     <polygon points="283,18.6 190,42 182,72" fill="url(#lg-beam)" filter="url(#lg-soft2)" opacity=".86"/>
-                    <ellipse cx="184" cy="80" rx="68" ry="7" fill="#ffd98a" opacity=".3" filter="url(#lg-soft)"/>
+                    <polygon points="284,15.8 284,21.4 168,66 196,34" fill="url(#lg-track)" filter="url(#lg-track-soft)"/>
+                    <ellipse cx="196" cy="50" rx="42" ry="15" fill="url(#lg-halo)" opacity=".5" filter="url(#lg-soft)"/>
+                    <ellipse cx="184" cy="80" rx="72" ry="9" fill="url(#lg-halo)" opacity=".55" filter="url(#lg-soft)"/>
                     <g transform="translate(274 10)">
                       <circle cx="12" cy="9" r="17" fill="url(#lg-halo)"/>
                       <path d="M0.7 61 L5 18 H19 L23.3 61 Z" fill="url(#lg-body)"/>
@@ -816,7 +827,9 @@ export function BitacoraScreen() {
                     title={W(lg, "Las cifras de cada mes", "Each month's figures")}
                     meaning={W(lg, "La cifra en oro es lo que te quedó ese mes: lo que entró menos lo que salió, con lo apartado ya dentro de la cuenta. Debajo del mes, la categoría que más se llevó y cuánto. El puerto es el lugar del mes en el año, y las tarjetas son las que ese mes guardó para ti.", "The gold figure is what was left that month: money in minus money out, with set-asides already counted. Under the month, the category that took the most and how much. The port is the month's place in the year, and the cards are the ones that month kept for you.")}
                     formula={W(lg, "Entró menos salió, mes a mes.", "In minus out, month by month.")}
+
                     implication={W(lg, "Un mes en oro dejó algo; uno apretado se lee contra su categoría mayor.", "A gold month left something; a tight one reads against its biggest category.")}
+
                     label={W(lg, "Qué significan estas cifras", "What these figures mean")} /></h3>
             )}
             {ed && folders[y] ? (
@@ -833,7 +846,9 @@ export function BitacoraScreen() {
                     title={W(lg, "Las cifras de cada mes", "Each month's figures")}
                     meaning={W(lg, "La cifra en oro es lo que te quedó ese mes: lo que entró menos lo que salió, con lo apartado ya dentro de la cuenta. Debajo del mes, la categoría que más se llevó y cuánto. El puerto es el lugar del mes en el año, y las tarjetas son las que ese mes guardó para ti.", "The gold figure is what was left that month: money in minus money out, with set-asides already counted. Under the month, the category that took the most and how much. The port is the month's place in the year, and the cards are the ones that month kept for you.")}
                     formula={W(lg, "Entró menos salió, mes a mes.", "In minus out, month by month.")}
+
                     implication={W(lg, "Un mes en oro dejó algo; uno apretado se lee contra su categoría mayor.", "A gold month left something; a tight one reads against its biggest category.")}
+
                     label={W(lg, "Qué significan estas cifras", "What these figures mean")} /></h3> : null}
                 <ul className="lg-month-list">
                   {ms.map((m) => <MonthRow key={m.month} m={m} lang={lg} onOpen={() => setOpenMonth(m.month)} />)}

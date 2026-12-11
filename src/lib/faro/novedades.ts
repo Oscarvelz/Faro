@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.856",
+    date: "2026-12-10",
+    level: "menor",
+    title: { es: "El signo junto a los meses", en: "The Mark Beside the Months" },
+    points: {
+      es: ["Junto a «Los meses del año» vive un signo chico que explica las cifras de la vitrina: el oro es lo que quedó, y debajo la categoría que más se llevó."],
+      en: ["Beside the months of the year lives a small mark that explains the display figures: the gold is what was left, and below it the category that took the most."],
+    },
+  },
+  {
     version: "1.3.855",
     date: "2026-12-10",
     level: "menor",
