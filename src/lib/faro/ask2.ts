@@ -21210,6 +21210,12 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
       `Your leftover is ${c.money(queda)}, everything reserved.`),
       [{ label: L(c.lang, "Queda", "Left"), minor: queda }], "central.queda", 1);
   }
+  if (/(donde veo|where do i see|donde estan|where are).*(deuda|debt)/.test(folded)) {
+    return r("deudas", L(c.lang,
+      `En Libros, en Deudas: ahí viven tus tarjetas y préstamos con su saldo. Hoy debes ${c.money(deuda)} en total.`,
+      `In Books, under Debts: your cards and loans live there with their balances. Today you owe ${c.money(deuda)} in all.`),
+      [{ label: L(c.lang, "Deuda", "Debt"), minor: deuda }], "cobros.debo", 1);
+  }
   // La continuación huérfana se aclara con la cifra en la mano, nunca se adivina ni se calla.
   if (/^(y la otra|y si es menos|seguro|que pasa si no lo hago|y si gano mas|comparado con que|entonces que hago|y eso|y ahora)\??$/.test(folded.trim())) {
     return r("sintesis", L(c.lang,
@@ -24539,6 +24545,15 @@ export function answerFollowUp(
     greetPending: false,
     callIndex: 0,
   };
+  /* 1.3.877: las cadenas viejas de la caceria. La continuacion
+   * desnuda se sirve como la pregunta entera que es, nunca silencio. */
+  {
+    const f877 = folded.replace(/[\u00bf?\u00a1!.,]/g, "").trim();
+    const whole877 = /^por que tanto$/.test(f877) ? "en que se me va el dinero este mes"
+      : (() => { const ms877 = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"]; const m877 = f877.match(/^y en ([a-z]+)$/)?.[1]; return m877 && ms877.indexOf(m877) + 1 > Number(key.slice(5, 7)) ? `cuanto gaste en ${m877}` : null; })();
+    if (whole877 && !frame) return answerSingle(state, key, lang, names, whole877, parseCtx, today);
+    (c as { whole877?: string | null }).whole877 = whole877;
+  }
   if (frame) {
     // OLA 35 (G35-2): LA EXCLUSIÓN MUERTA CALLA — la ranura del
     // marco se re-resuelve por nombre en cada turno, y si el
@@ -24655,6 +24670,8 @@ export function answerFollowUp(
       const learnedHit = aliasIn(c.learned, folded);
       if (learnedHit && (learnedHit.kind === "sub" || learnedHit.kind === "cat")) return estrecharAprendido(c, frame, learnedHit);
     }
+    const w877 = (c as { whole877?: string | null }).whole877;
+    if (w877 && !(frame.kind === "period1" && frame.filter)) return answerSingle(state, key, lang, names, w877, parseCtx, today);
     return null;
   }
   // Sin marco (L-S1): la lectura sola de descomponer, corta y elíptica.

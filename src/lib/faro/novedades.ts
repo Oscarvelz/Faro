@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.877",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "Las cadenas viejas", en: "The old chains" },
+    points: {
+      es: ["«¿Y el mes pasado?», «¿por qué tanto?» y «¿y en noviembre?» se sirven enteras. Y dónde ves tus deudas, con la cifra."],
+      en: ["And last month, why so much, and in November served whole. And where your debts live, with the figure."],
+    },
+  },
+  {
     version: "1.3.876",
     date: "2026-12-11",
     level: "menor",
