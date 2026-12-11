@@ -7,6 +7,7 @@ import { netBalance, addLent } from "./debts.ts";
 import { addLoan } from "./loans.ts";
 import { addReading, putCard, cardsOf } from "./cards.ts";
 import { buildWidgetSnapshot, savingsOf, shiftKey, widgetHide } from "./widget.ts";
+import { quedaFigure } from "./queda.ts";
 import type { Line, LedgerState } from "./types.ts";
 
 const TODAY = "2026-11-06";
@@ -52,8 +53,8 @@ describe("widget snapshot", () => {
   it("Central's numbers: Tengo, Gastaré, Queda, Usado, Pagos", () => {
     assert.equal(snap.have, sum.income);
     assert.equal(snap.spend, sum.expense);
-    assert.equal(snap.left, sum.opportunity);
-    assert.equal(snap.left, snap.have - snap.spend);
+    // 1.3.864: una sola Queda — la de Central, con reservas.
+    assert.equal(snap.left, quedaFigure(s, "2026-11", "es", TODAY).queda);
     assert.equal(snap.usedPct, Math.round(sum.spentPct!));
     assert.equal(snap.pay, sum.debt);
     assert.equal(snap.tone, sum.tone);

@@ -74,6 +74,7 @@ import { QUESTION_BANK } from "./questionbank.ts";
 import { remitByPerson, remitHistory, recipientName, remitPeopleOf, dateOf } from "./remit-people.ts";
 import { isRemitLine } from "./remesas.ts";
 import { savingsStock } from "./savings.ts";
+import { quedaFigure } from "./queda.ts";
 import { parsePhrase, type ParseCtx } from "./textparse.ts";
 import type { Category, Currency, Lang, LedgerState, Line } from "./types.ts";
 
@@ -20954,6 +20955,147 @@ function dictado849(c: Ctx, folded: string): BankResult | null {
  * préstamo no vive en el libro y no se disfraza de saldo; y
  * «este mes contra el pasado» es esa comparación, no el
  * promedio. */
+/* OLA 864 (fallo de Oscar, 2026-12-11): el Asesor OPINA. La
+ * frontera es filosófica y es suya: «puedes», con los datos en la
+ * mano, no es «debes»; ya no es solo lo que es, sino si el dinero
+ * actual podría ayudar a conseguir lo que debe ser. «Mucho» se
+ * responde desde las comparaciones del propio libro, nunca contra
+ * otra gente. Y como los grandes: deja saber que puede cometer
+ * errores. Mantiene su línea: opina con la regla dicha en voz alta,
+ * no inventa datos y la decisión queda de la persona. */
+function opina864(c: Ctx, folded: string, raw: string): BankResult | null {
+  const r = (family: BankFamilyId, verdict: string, pieces: { label: string; minor: number }[] = [], source = "historial.stream", lines = 0): BankResult =>
+    ({ kind: "answer", family, verdict, pieces, note: null, source: [source], lines });
+  const ojo = L(c.lang, " Puedo cometer errores: es una lectura de tus datos, no una orden.", " I can make mistakes: this is a reading of your data, not an order.");
+  const s864 = summarize(c.state, c.key, c.lang);
+  const queda = quedaFigure(c.state, c.key, c.lang, c.today).queda;
+  const deudas = planDebts(c.state, c.today);
+  const deuda = deudas.reduce((a, d) => a + d.left, 0);
+  const montos = amountsIn(raw, c.display).filter((a) => a.minor > 0);
+  const enPalabra = /(\b)(dos mil|tres mil|cinco mil|mil|quinientos|cuatrocientos|trescientos|doscientos|cien|two thousand|a thousand|five hundred)\b/.exec(folded);
+  const monto = montos[0]?.minor ?? (enPalabra ? ({ "dos mil": 200000, "tres mil": 300000, "cinco mil": 500000, mil: 100000, quinientos: 50000, cuatrocientos: 40000, trescientos: 30000, doscientos: 20000, cien: 10000, "two thousand": 200000, "a thousand": 100000, "five hundred": 50000 } as Record<string, number>)[enPalabra[2]!] ?? 0 : 0);
+  const guardado = savingsStock(c.state, c.key).total;
+
+  // Umbrales: aritmética, no opinión.
+  const umb = /(mas|menos|more|less|over|under) de|more than|less than/.test(folded) && monto > 0;
+  if (umb && /(quedan?|tengo|left|have)/.test(folded) && !/debo|owe/.test(folded)) {
+    const mas = /(mas|more|over)/.test(folded);
+    const si = mas ? queda > monto : queda < monto;
+    return r("total", L(c.lang,
+      `${si ? "Sí" : "No"}: tu Queda de hoy es ${c.money(queda)}, ${queda >= monto ? "por encima" : "por debajo"} de los ${c.money(monto)} que nombraste, por ${c.money(Math.abs(queda - monto))}.`,
+      `${si ? "Yes" : "No"}: your leftover today is ${c.money(queda)}, ${queda >= monto ? "above" : "below"} the ${c.money(monto)} you named, by ${c.money(Math.abs(queda - monto))}.`),
+      [{ label: L(c.lang, "Queda", "Left"), minor: queda }], "historial.stream", 1);
+  }
+  if (umb && /(debo|deuda|owe|debt)/.test(folded)) {
+    const mas = /(mas|more|over)/.test(folded);
+    const si = mas ? deuda > monto : deuda < monto;
+    return r("deudas", L(c.lang,
+      `${si ? "Sí" : "No"}: debes ${c.money(deuda)} en total, ${deuda >= monto ? "por encima" : "por debajo"} de los ${c.money(monto)} que nombraste.`,
+      `${si ? "Yes" : "No"}: you owe ${c.money(deuda)} in total, ${deuda >= monto ? "above" : "below"} the ${c.money(monto)} you named.`),
+      [{ label: L(c.lang, "Deuda total", "Total debt"), minor: deuda }], "cobros.debo", deudas.length);
+  }
+  if (umb && /(gane|entro|ingres|earn|came in|made)/.test(folded)) {
+    const mas = /(mas|more|over)/.test(folded);
+    const si = mas ? s864.income > monto : s864.income < monto;
+    return r("ingreso", L(c.lang,
+      `${si ? "Sí" : "No"}: este mes te han entrado ${c.money(s864.income)}, ${s864.income >= monto ? "por encima" : "por debajo"} de los ${c.money(monto)} que nombraste.`,
+      `${si ? "Yes" : "No"}: ${c.money(s864.income)} has come in this month, ${s864.income >= monto ? "above" : "below"} the ${c.money(monto)} you named.`),
+      [{ label: L(c.lang, "Entró", "Came in"), minor: s864.income }], "historial.stream", 1);
+  }
+
+  // Qué deuda primero: la regla dicha, la decisión de la persona.
+  if (/(que|cu[a]?l) deuda (pago|me conviene|deberia|debo)|pago primero|pagar primero|conviene pagar|which debt|pay (off )?first|solo tengo para una/.test(folded)) {
+    if (!deudas.length) return r("deudas", L(c.lang, "No tienes deudas con saldo en tu libro: no hay primera que elegir.", "You have no debts with a balance in your book: there is no first one to choose."), [], "cobros.debo", 0);
+    const cara = [...deudas].sort((a, b) => (b.aprBps ?? 0) - (a.aprBps ?? 0) || b.monthlyInterest - a.monthlyInterest)[0]!;
+    const chica = [...deudas].sort((a, b) => a.left - b.left)[0]!;
+    return r("deudas", L(c.lang,
+      `Con tus datos, la que más te cuesta es ${cara.name}: ${c.money(cara.left)}${cara.aprBps ? ` al ${(cara.aprBps / 100).toFixed(cara.aprBps % 100 ? 2 : 0)}%` : ""}${cara.monthlyInterest ? `, unos ${c.money(cara.monthlyInterest)} de interés al mes` : ""}. Atacarla primero es lo que menos interés paga en el camino; la más chica, ${chica.name} con ${c.money(chica.left)}, es la que más rápido desaparece. Puedes con cualquiera de las dos rutas; cuál debes tomar lo decides tú, porque una pesa en dinero y la otra en ánimo.${ojo}`,
+      `With your data, the one costing you most is ${cara.name}: ${c.money(cara.left)}${cara.aprBps ? ` at ${(cara.aprBps / 100).toFixed(cara.aprBps % 100 ? 2 : 0)}%` : ""}${cara.monthlyInterest ? `, about ${c.money(cara.monthlyInterest)} of interest a month` : ""}. Attacking it first pays the least interest on the way; the smallest, ${chica.name} at ${c.money(chica.left)}, is the one that disappears fastest. You can afford either route; which you should take is yours to decide, because one weighs in money and the other in spirit.${ojo}`),
+      deudas.slice(0, 4).map((d) => ({ label: d.name, minor: d.left })), "cobros.debo", deudas.length);
+  }
+  if (/(como salgo de (esta |la |mi )?deuda|how do i get out of (this |my )?debt)/.test(folded)) {
+    if (!deuda) return r("deudas", L(c.lang, "Tu libro no trae deudas con saldo: ya estás fuera.", "Your book holds no debts with a balance: you're already out."), [], "cobros.debo", 0);
+    const libre = Math.max(0, queda);
+    const meses = libre > 0 ? Math.ceil(deuda / libre) : 0;
+    return r("deudas", L(c.lang,
+      `Debes ${c.money(deuda)} en ${deudas.length} ${deudas.length === 1 ? "deuda" : "deudas"} y tu Queda de hoy es ${c.money(queda)}. ${meses ? `Si un mes como este se repitiera y todo lo libre fuera a la deuda, saldrías en unos ${meses} meses, sin contar el interés del camino.` : "Este mes no deja libre para atacarla: la salida empieza por liberar algo, recortando o entrando más."} El plan de pago de Cobros te ordena el camino deuda por deuda.${ojo}`,
+      `You owe ${c.money(deuda)} across ${deudas.length} ${deudas.length === 1 ? "debt" : "debts"} and your leftover today is ${c.money(queda)}. ${meses ? `If a month like this repeated and everything free went to the debt, you'd be out in about ${meses} months, not counting interest on the way.` : "This month leaves nothing free to attack it: the way out starts by freeing something, cutting or bringing in more."} The payoff plan in Payments orders the path debt by debt.${ojo}`),
+      [{ label: L(c.lang, "Deuda total", "Total debt"), minor: deuda }, { label: L(c.lang, "Queda", "Left"), minor: queda }], "cobros.debo", deudas.length);
+  }
+
+  // Debo comprar: puedes, con datos; debes es de la persona.
+  if (monto > 0 && /(deberia|debo|me conviene|should i)/.test(folded) && /(comprar|gastar|pagar|buy|spend|get)/.test(folded)) {
+    const cabe = monto <= queda;
+    const pct = s864.income > 0 ? Math.round((monto / s864.income) * 100) : 0;
+    return r("factibilidad", L(c.lang,
+      `${cabe ? "Puedes" : "Hoy no cabe"}: son ${c.money(monto)}${pct ? `, el ${pct}% de lo que te entró este mes` : ""}, y tu Queda, ya con los pagos que faltan y los presupuestos reservados, es ${c.money(queda)}. ${cabe ? `Si lo compras, te quedarían ${c.money(queda - monto)} libres para cerrar el mes.` : `Te faltarían ${c.money(monto - queda)}; con lo guardado, ${c.money(guardado)}, sí se cubre, pero eso ya es tocar el colchón.`} Si debes comprarlo no lo sé yo: eso depende de para qué es y de qué más viene. Lo que tus datos dicen es si tu dinero de hoy puede con eso, y ${cabe ? "puede" : "solo puede tocando lo guardado"}.${ojo}`,
+      `${cabe ? "You can" : "It doesn't fit today"}: it's ${c.money(monto)}${pct ? `, ${pct}% of what came in this month` : ""}, and your leftover, with the payments still ahead and budgets already reserved, is ${c.money(queda)}. ${cabe ? `If you buy it, you'd have ${c.money(queda - monto)} free to close the month.` : `You'd be ${c.money(monto - queda)} short; your savings, ${c.money(guardado)}, would cover it, but that is touching the cushion.`} Whether you should buy it, I don't know: that depends on what it's for and what else is coming. What your data says is whether today's money can carry it, and ${cabe ? "it can" : "it only can by touching savings"}.${ojo}`),
+      [{ label: L(c.lang, "Lo que cuesta", "What it costs"), minor: monto }, { label: L(c.lang, "Queda", "Left"), minor: queda }], "historial.stream", 1);
+  }
+
+  // Mucho, desde las comparaciones del propio libro.
+  if ((/(es mucho|es demasiado|mucho gastar|is .* a lot|too much)/.test(folded) || (monto > 0 && /\bmucho\b/.test(folded))) && !/(falta|llegar|reunir|juntar|meta|payment)/.test(folded)) {
+    if (monto > 0) {
+      const meses = Object.keys(c.state.months).filter((k) => k < c.key).sort();
+      const gastos = meses.map((k) => summarize(c.state, k, c.lang).spend).filter((x) => x > 0);
+      const prom = gastos.length ? Math.round(gastos.reduce((a, x) => a + x, 0) / gastos.length) : 0;
+      const pctI = s864.income > 0 ? Math.round((monto / s864.income) * 100) : 0;
+      const pctG = prom > 0 ? Math.round((monto / prom) * 100) : 0;
+      return r("comparar", L(c.lang,
+        `«Mucho» solo se mide contra tu propio libro, no contra otra gente: ${c.money(monto)} es${pctI ? ` el ${pctI}% de lo que te entró este mes` : ""}${pctG ? `${pctI ? " y" : ""} el ${pctG}% de lo que gastas en un mes típico (${c.money(prom)})` : ""}. ${pctI >= 30 ? "En tu escala eso sí es mucho: se lleva casi un tercio del mes." : pctI >= 10 ? "En tu escala es una parte seria del mes, sin ser el mes entero." : "En tu escala no es mucho."} Si vale eso para ti, eso ya es tuyo.${ojo}`,
+        `"A lot" only measures against your own book, not other people: ${c.money(monto)} is${pctI ? ` ${pctI}% of what came in this month` : ""}${pctG ? `${pctI ? " and" : ""} ${pctG}% of what you spend in a typical month (${c.money(prom)})` : ""}. ${pctI >= 30 ? "On your scale that is a lot: it takes almost a third of the month." : pctI >= 10 ? "On your scale it's a serious part of the month, without being the whole month." : "On your scale it isn't a lot."} Whether it's worth that to you is yours.${ojo}`),
+        [{ label: L(c.lang, "Lo nombrado", "What you named"), minor: monto }, ...(prom ? [{ label: L(c.lang, "Tu mes típico", "Your typical month"), minor: prom }] : [])], "historial.stream", gastos.length);
+    }
+    if (/(deuda|debo|debt|owe)/.test(folded) || true) {
+      const mesesI = s864.income > 0 ? deuda / s864.income : 0;
+      if (/(deuda|debo|debt|owe|casa|gasta)/.test(folded)) {
+        return r("deudas", L(c.lang,
+          deuda ? `Debes ${c.money(deuda)}${s864.income ? `, que en tu escala son ${mesesI < 1 ? "menos de un mes" : `unos ${mesesI.toFixed(1)} meses`} de lo que te entra` : ""}. ${mesesI >= 6 ? "Eso sí pesa: es medio año de ingreso o más." : mesesI >= 2 ? "Es una deuda seria, de las que se sienten cada mes." : "En tu escala no es una deuda que mande en tu vida."} Contra otra gente no te mido: tu libro es la vara.${ojo}` : "No debes nada con saldo en tu libro, así que no: no es mucho.",
+          deuda ? `You owe ${c.money(deuda)}${s864.income ? `, which on your scale is ${mesesI < 1 ? "less than a month" : `about ${mesesI.toFixed(1)} months`} of what comes in` : ""}. ${mesesI >= 6 ? "That does weigh: half a year of income or more." : mesesI >= 2 ? "It's a serious debt, the kind felt every month." : "On your scale it isn't a debt that runs your life."} I don't measure you against other people: your book is the yardstick.${ojo}` : "You owe nothing with a balance in your book, so no: it isn't a lot."),
+          [{ label: L(c.lang, "Deuda total", "Total debt"), minor: deuda }], "cobros.debo", deudas.length);
+      }
+    }
+  }
+  if (/(debo mucho|es mucha mi deuda|owe a lot|a lot of debt)/.test(folded)) return opina864(c, "es mucho mi deuda", raw);
+
+  if (/(gano bien|es poco lo que gano|gano poco|earn well|make enough|paid well)/.test(folded)) {
+    return r("ingreso", L(c.lang,
+      `Contra otra gente no te mido; contra tu vida, sí. Este mes te entraron ${c.money(s864.income)} y salieron ${c.money(s864.expense)}: ${s864.income > s864.expense ? `tu ingreso cubre tu mes y deja ${c.money(queda)} libres con todo reservado` : "tu ingreso no está cubriendo tu mes"}. ${guardado ? `Y llevas ${c.money(guardado)} guardados, que es la prueba de que en el camino ha alcanzado para apartar.` : "Todavía no hay guardado que lo respalde."} Si es «bien» para lo que quieres ser, eso lo pones tú; yo te digo si tu dinero de hoy te acerca.${ojo}`,
+      `I don't measure you against other people; against your life, yes. ${c.money(s864.income)} came in this month and ${c.money(s864.expense)} went out: ${s864.income > s864.expense ? `your income covers your month and leaves ${c.money(queda)} free with everything reserved` : "your income isn't covering your month"}. ${guardado ? `And you hold ${c.money(guardado)} saved, proof it has stretched to setting aside along the way.` : "There's no savings yet to back it."} Whether it's "well" for what you want to be is yours to set; I tell you whether today's money moves you closer.${ojo}`),
+      [{ label: L(c.lang, "Entró", "Came in"), minor: s864.income }, { label: L(c.lang, "Salió", "Went out"), minor: s864.expense }], "historial.stream", 1);
+  }
+  if (/(cuanto deberia gastar|cuanto es lo normal|should i spend|normal to spend)/.test(folded)) {
+    return r("regla", L(c.lang,
+      `Lo normal de otra gente no te sirve; tu número sale de tu mes. Te entraron ${c.money(s864.income)} y con los pagos que faltan y los presupuestos reservados tu Queda es ${c.money(queda)}. Gastar por debajo de lo que entra, dejando algo apartado, es la única regla que tu libro respalda: si apartaras el 10% de lo que entra, ${c.money(Math.round(s864.income / 10))}, tu techo de gasto del mes sería ${c.money(s864.income - Math.round(s864.income / 10))}. El porcentaje lo eliges tú.${ojo}`,
+      `Other people's normal doesn't serve you; your number comes from your month. ${c.money(s864.income)} came in and with payments ahead and budgets reserved your leftover is ${c.money(queda)}. Spending below what comes in, setting something aside, is the only rule your book backs: setting aside 10% of income, ${c.money(Math.round(s864.income / 10))}, your spending ceiling would be ${c.money(s864.income - Math.round(s864.income / 10))}. The percentage is yours to choose.${ojo}`),
+      [{ label: L(c.lang, "Entró", "Came in"), minor: s864.income }, { label: L(c.lang, "Queda", "Left"), minor: queda }], "historial.stream", 1);
+  }
+  if (/(en que (deberia )?recortar|como hago para gastar menos|como gasto menos|where (should i )?cut|how (do|can) i spend less|what should i cut)/.test(folded)) {
+    const porCat = new Map<string, number>();
+    for (const l of allLines(c).filter((x) => x.monthKey === c.key && isSpendLine(c.state.structure, x) && (x.kind === "expense-variable" || x.kind === "purchase"))) {
+      porCat.set(l.categoryId, (porCat.get(l.categoryId) ?? 0) + convertMinor(l.amountMinor, l.currency, c.display, c.rateE4));
+    }
+    const orden = [...porCat.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
+    if (!orden.length) return r("ranking", L(c.lang, "Este mes no trae gasto variable anotado donde recortar.", "This month holds no recorded variable spending to cut."), [], "historial.stream", 0);
+    const [cat, x] = orden[0]!;
+    return r("ranking", L(c.lang,
+      `Donde más se te va lo variable este mes es ${c.names.cat(cat)}: ${c.money(x)}${s864.income ? `, el ${Math.round((x / s864.income) * 100)}% de lo que te entró` : ""}. Ahí es donde un recorte se siente; en lo fijo casi nada se mueve sin cambiar de vida. Qué recortar dentro de eso lo sabes tú, porque yo no sé qué parte te hace falta y qué parte era costumbre.${ojo}`,
+      `Where your variable spending goes most this month is ${c.names.cat(cat)}: ${c.money(x)}${s864.income ? `, ${Math.round((x / s864.income) * 100)}% of what came in` : ""}. That's where a cut is felt; fixed costs barely move without changing your life. What to cut inside it, you know, because I don't know which part you need and which was habit.${ojo}`),
+      orden.map(([k, v]) => ({ label: c.names.cat(k), minor: v })), "historial.stream", orden.length);
+  }
+  if (/(estoy bien de dinero|estoy bien\?|tengo buen dinero|am i (ok|okay|fine) with money|good with money|doing well with money)/.test(folded)) {
+    const meses = Object.keys(c.state.months).filter((k) => k < c.key).sort();
+    const gastos = meses.map((k) => summarize(c.state, k, c.lang).spend).filter((x) => x > 0);
+    const prom = gastos.length ? gastos.reduce((a, x) => a + x, 0) / gastos.length : 0;
+    const colchon = prom > 0 ? guardado / prom : 0;
+    return r("sintesis", L(c.lang,
+      `Te lo digo con tus tres cifras: tu Queda de hoy es ${c.money(queda)} con todo reservado, llevas ${c.money(guardado)} guardados${prom ? ` (unos ${colchon.toFixed(1)} meses de tu gasto típico)` : ""} y debes ${c.money(deuda)}. ${queda >= 0 && colchon >= 1 ? "Eso es estar bien en tu escala: el mes cierra y hay colchón." : queda >= 0 ? "El mes cierra, pero el colchón todavía es fino: ahí es donde tu dinero de hoy más te ayudaría." : "Este mes no cierra solo: eso es lo primero que atender."}${ojo}`,
+      `In your three figures: your leftover today is ${c.money(queda)} with everything reserved, you hold ${c.money(guardado)} saved${prom ? ` (about ${colchon.toFixed(1)} months of your typical spending)` : ""} and you owe ${c.money(deuda)}. ${queda >= 0 && colchon >= 1 ? "That is doing well on your scale: the month closes and there's a cushion." : queda >= 0 ? "The month closes, but the cushion is still thin: that's where today's money would help you most." : "This month doesn't close on its own: that's the first thing to tend."}${ojo}`),
+      [{ label: L(c.lang, "Queda", "Left"), minor: queda }, { label: L(c.lang, "Guardado", "Saved"), minor: guardado }, { label: L(c.lang, "Deuda", "Debt"), minor: deuda }], "historial.stream", 1);
+  }
+  return null;
+}
+
 function torcidas861(c: Ctx, folded: string): BankResult | null {
   const valor = (l: Line) => convertMinor(l.amountMinor, l.currency, c.display, c.rateE4);
   const r = (family: BankFamilyId, verdict: string, pieces: { label: string; minor: number }[] = [], source = "historial.stream", lines = 0): BankResult =>
@@ -29723,6 +29865,10 @@ function answerSingle(
     if (p850) return p850;
     const d849 = dictado849(c, folded);
     if (d849) return d849;
+    // OLA 864: la opinión va DESPUÉS de las casas medidas (factibilidad,
+    // prioridades): solo habla donde antes había silencio.
+    const o864 = opina864(c, folded, raw);
+    if (o864) return o864;
     const r = deudasAnswer(c, folded);
     if (r) return r;
   }

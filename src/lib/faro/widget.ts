@@ -22,6 +22,7 @@ import { quickHomesRanked, quickPins, quickStorePins, type QuickHome } from "./q
 import { savingsStock } from "./savings";
 import { duesWindow } from "./dues";
 import { todaySpend } from "./today";
+import { quedaFigure } from "./queda";
 import { makeNamer } from "./defaults";
 import { monthKey } from "./money";
 import { netBalance } from "./debts";
@@ -360,7 +361,7 @@ export function buildWidgetSnapshot(state: LedgerState, lang: Lang, opts: Widget
     have: s.income,
     spend: s.expense,
     spent: s.spend,
-    left: s.opportunity,
+    left: quedaFigure(state, key, lang, today).queda, // 1.3.864: una sola Queda
     // Ola 3 (BR3-3, SOS2-1 condenado): usedPct es spentPct, la cifra semilla
     // de la proyección que la ola 2 expulsó de la torre en palabras — en la
     // foto su única cara consumidora es la torre de ritmo, Completo por la

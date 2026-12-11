@@ -5743,7 +5743,7 @@ export function Advisor() {
       </label>
       <p className="advice-basis" data-anchor="advice-basis">{basisText}</p>
       <section className="advice-hero-2" aria-label={reading.monthTag} data-anchor="advice-tower">
-        <MonthTower reading={reading} income={summary.income} left={summary.opportunity} openPart={openPart} onPart={(id) => setOpenPart((cur) => (cur === id ? null : id))} more={more} onMore={() => setMore((on) => !on)}>
+        <MonthTower reading={reading} income={summary.income} left={(session ? quedaFigure(session.ledger, key, lang).queda : summary.opportunity)} openPart={openPart} onPart={(id) => setOpenPart((cur) => (cur === id ? null : id))} more={more} onMore={() => setMore((on) => !on)}>
           <div className="a2-notes">
             {[
               { id: "month", tone: "calm", Icon: CalendarDays, text: addressHeadline(reading.headline, personName) },
@@ -5767,7 +5767,7 @@ export function Advisor() {
             <span><em>{t("advice.in")}</em><strong className="num">{fmt(summary.income)}</strong></span>
             <span><em>{t("advice.out")}</em><strong className="num">{fmt(summary.expense)}</strong></span>
             {reading.realSpend !== summary.expense ? <span><em>{t("advice.real")}</em><strong className="num">{fmt(reading.realSpend)}</strong></span> : null}
-            <span className={summary.opportunity < 0 ? "is-short" : "is-left"}><em>{summary.opportunity < 0 ? t("advice.short") : t("advice.left")}</em><strong className="num">{fmt(Math.abs(summary.opportunity))}</strong></span>
+            <span className={(session ? quedaFigure(session.ledger, key, lang).queda : summary.opportunity) < 0 ? "is-short" : "is-left"}><em>{(session ? quedaFigure(session.ledger, key, lang).queda : summary.opportunity) < 0 ? t("advice.short") : t("advice.left")}</em><strong className="num">{fmt(Math.abs((session ? quedaFigure(session.ledger, key, lang).queda : summary.opportunity)))}</strong></span>
           </div>
         </MonthTower>
       </section>

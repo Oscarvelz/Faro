@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.864",
+    date: "2026-12-11",
+    level: "grande",
+    title: { es: "El Asesor opina, una sola Queda", en: "The Advisor Has a View, One Leftover" },
+    points: {
+      es: ["Pregúntale qué deuda pagar primero, si cabe una compra o si algo es mucho: opina con tus datos, dice su regla y avisa que puede equivocarse. Y la Queda es la misma en toda la app.", "«Puedes» lo dicen tus datos; «debes» lo decides tú. «Mucho» se mide contra tu propio libro, nunca contra otra gente."],
+      en: ["Ask which debt to pay first, whether a purchase fits or whether something is a lot: it answers with your data, states its rule and warns it can make mistakes. And the leftover is the same across the app.", "\"You can\" comes from your data; \"you should\" is yours to decide. \"A lot\" measures against your own book, never other people."],
+    },
+  },
+  {
     version: "1.3.862",
     date: "2026-12-11",
     level: "menor",
