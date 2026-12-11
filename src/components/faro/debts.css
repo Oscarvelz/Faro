@@ -400,7 +400,11 @@ html:is([data-theme="ion"], [data-theme="ion-noche"], [data-theme="oscuro"], [da
   background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--fg) 14%, transparent), transparent);
 }
 .debt-book .debo-tabs.is-lux .debo-tab { align-items: flex-start; gap: 4px; }
-.debt-book .debo-tabs.is-lux .debo-tab > .hint { margin-top: 9px; }
+/* Linea roja (2026-12-11): la pestana tiene dos lineas (palabra y cifra),
+   asi que la caja 1cap no se centra en la fila entera: se ancla a la
+   primera linea, la de su palabra (relleno de arriba del boton mas el
+   aire de la linea de .dt-name, con la letra de .dt-name). */
+.debt-book .debo-tabs.is-lux .debo-tab > .hint { align-self: flex-start; font-size: .9rem; margin-top: calc(7px + (1.15em - 1cap) / 2 - .125em); }
 .debt-book .debo-tabs.is-lux button[role="tab"] {
   display: grid; justify-items: center; gap: 1px; min-height: 46px; padding: 7px 2px 9px; border-radius: 8px;
   transition: transform .15s ease;
@@ -737,7 +741,7 @@ html:is([data-theme="ion"], [data-theme="ion-noche"], [data-theme="oscuro"], [da
   .app-frame:not(.is-split) .swipe-pane .debt-book > .debo-tabs.is-lux .debo-tab {
     z-index: 1; justify-self: stretch; align-items: center; gap: 0; min-width: 0; padding-right: 10px; border-radius: 12px;
   }
-  .app-frame:not(.is-split) .swipe-pane .debt-book > .debo-tabs.is-lux .debo-tab > .hint { margin-top: 0; }
+  .app-frame:not(.is-split) .swipe-pane .debt-book > .debo-tabs.is-lux .debo-tab > .hint { margin-top: 0; align-self: center; font-size: 1rem; }
   .app-frame:not(.is-split) .swipe-pane .debt-book > .debo-tabs.is-lux button[role="tab"] {
     flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 9px;
     min-height: 50px; padding: 0 6px 0 14px; border-radius: 12px;

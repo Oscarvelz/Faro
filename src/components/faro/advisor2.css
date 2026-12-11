@@ -368,7 +368,11 @@ button.a2-sum-row:active, button.a2-sum-row.is-open { background: rgba(255,255,2
 @container (max-width: 400px) { .advice-stack.is-masonry .a2-line { padding-left: 12px; padding-right: 2px; } }
 
 /* Help sits with the label it explains. */
-.a2-more-row { display: flex; align-items: center; gap: 4px; justify-self: start; }
+/* Linea roja (2026-12-11): texto corrido, no flex. La pildora lleva aire
+   que su palabra no tiene, asi que centrar la caja 1cap en la fila la
+   dejaba 2,2px sobre la tinta; en texto corrido la caja se sienta en la
+   linea base de la palabra del boton, con la letra del boton. */
+.a2-more-row { display: block; justify-self: start; font-size: .82rem; }
 .a2-more-row > .hint.is-detail { position: static; }
 
 /* "¿Qué pasa si cambio?": three across on wide cards; a one-line radio list in narrow ones. */

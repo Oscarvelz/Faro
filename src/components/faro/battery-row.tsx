@@ -36,7 +36,7 @@ export function BatteryRow() {
   };
 
   const title = (
-    <div className="fold-title aj-title"><h2 className="serif">{L(lang, "Protegida de la batería", "Safe from battery saving")}</h2><Hint topic="bateria-app" /></div>
+    <div className="fold-title aj-title"><h2 className="serif">{L(lang, "Protegida de la batería", "Safe from battery saving")}<Hint topic="bateria-app" /></h2></div>
   );
 
   if (!inAndroidApp()) {

@@ -3905,11 +3905,19 @@ html body .vault-lever > .fold-chev { color: var(--seg, var(--accent)); border-c
    «?» mide 1cap y su linea base es su borde inferior, asi que va de
    la linea base a la altura de las mayusculas y su centro es el
    centro de la tinta, en cualquier fuente y tema. */
-.hint:not(.is-field):not(.is-corner):not(.is-lens):not([data-moved]) {
+/* Caceria de la linea roja (2026-12-11): la caja 1cap manda tambien en
+   los campos de formulario (is-field flotaba -4,5px en todos), y en una
+   fila flexible o de rejilla de una linea la caja se CENTRA en su fila,
+   nunca baseline: la caja vacia no tiene linea base que la fila respete,
+   y align-self:baseline la colgaba del techo de la fila (cifras de las
+   bolsas -6,3, pestanas de Cobros -10,2, Folios -16,3, Estudio y Asesor
+   entre -5 y -18). Centrada, su centro es el de la tinta de la fila.
+   En texto corrido manda vertical-align:baseline, como siempre. */
+.hint:not(.is-corner):not(.is-lens):not([data-moved]) {
   display: inline-block; position: relative; width: 18px; height: 1cap;
-  vertical-align: baseline; align-self: baseline; margin-block: 0; transform: none;
+  vertical-align: baseline; align-self: center; margin-block: 0; transform: none;
 }
-.hint:not(.is-field):not(.is-corner):not(.is-lens):not([data-moved]) .ftip-btn {
+.hint:not(.is-corner):not(.is-lens):not([data-moved]) .ftip-btn {
   position: absolute; left: 50%; top: 50%; translate: -50% -50%;
 }
 @supports (anchor-name: --a) and (text-box: trim-both cap alphabetic) {

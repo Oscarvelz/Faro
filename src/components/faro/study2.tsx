@@ -479,14 +479,13 @@ export function KeyNumbers({ items }: { items: Insight[] }) {
             <li key={i.id} data-anchor={n === 0 ? "kn-first" : `kn-${i.id}`} className={`kn-row tone-${i.tone}`} style={{ ["--n" as string]: String(n) }}>
               <Viz item={i} />
               <div className="kn-text">
-                <span className="kn-title">{i.title}</span>
+                <span className="kn-title">{i.title}<Explain topic={`kn-${i.id}`} title={i.title} meaning={i.meaning} formula={i.formula} implication={i.implication} label={i.title} /></span>
                 <strong className={`kn-value num ${i.tone === "neutral" ? "" : i.tone}`}>{i.value}</strong>
                 <small className="kn-detail">
                   {cap && pct !== null && i.viz?.kind === "share" ? `${Math.round(pct)}% ${L(lang, cap[0], cap[1])} · ` : ""}
                   {i.detail}
                 </small>
               </div>
-              <Explain topic={`kn-${i.id}`} title={i.title} meaning={i.meaning} formula={i.formula} implication={i.implication} label={i.title} />
             </li>
           );
         })}

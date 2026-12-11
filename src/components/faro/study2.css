@@ -170,7 +170,7 @@ strong.s2-out { color: var(--c); }
 .kn-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .s2-keys li.kn-row {
   --k: var(--accent);
-  display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 14px;
+  display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 14px;
   padding: 12px 10px 12px 12px; border: 1px solid var(--line); border-top: 1px solid var(--line); border-radius: 18px;
   background: linear-gradient(180deg, color-mix(in oklab, var(--k) 7%, var(--surface)), var(--surface));
   animation: kn-in .5s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--n) * 45ms);

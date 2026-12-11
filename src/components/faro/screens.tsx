@@ -775,7 +775,7 @@ function SpanCut({ kinds, subs, span, onSpan, tone, pinKey, saving }: { kinds: s
         <>
           <div className="span-facts">
             <div className="pot-help">
-              <Explain
+              <em className="lab-head">{t("pot.total")}<Explain
                 topic="acumulado"
                 title={t("pot.total")}
                 meaning={t(saving ? "pot.save.meaning" : income ? "pot.total.meaning.in" : "pot.total.meaning.out")}
@@ -783,8 +783,7 @@ function SpanCut({ kinds, subs, span, onSpan, tone, pinKey, saving }: { kinds: s
                 implication={t(saving ? "pot.save.implication" : income ? "pot.total.implication.in" : "pot.total.implication.out")}
                 label={t(saving ? "pot.save.help" : "pot.total.help")}
                 legend={average > 0 ? t("pot.avg.line").replace("{avg}", fmt(Math.round(average * 100))).replace("{n}", String(points.length)) : undefined}
-              />
-              <em>{t("pot.total")}</em>
+              /></em>
               <strong className="num">{money}</strong>
             </div>
             <div>
@@ -5988,7 +5987,7 @@ function Fold({ id, topic, title, sub, icon: Icon, open, onToggle, children }: {
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onToggle(); } }}>
         <Icon aria-hidden />
         <span className="manual-row-text">
-          <div className="fold-title aj-title"><h2 className="serif">{title}</h2><Hint topic={topic} /></div>
+          <div className="fold-title aj-title"><h2 className="serif">{title}<Hint topic={topic} fitParent /></h2></div>
           <span className="aj-sub">{sub}</span>
         </span>
         <ChevronDown className={open ? "fold-chev is-open" : "fold-chev"} />
@@ -6981,8 +6980,7 @@ export function Settings() {
         <div className="vault-more">
           <button type="button" className="btn secondary" onClick={exportJson}>{t("settings.export")}</button>
           <label className="btn secondary">{t("settings.import")}<input type="file" accept="application/json,application/gzip,.json,.gz" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) importFile(f); e.currentTarget.value = ""; }} /></label>
-          <button type="button" className="btn ghost" onClick={pickFolder}>{t("settings.folder")}</button>
-          <Hint topic="archivo-respaldo" />
+          <span className="vault-more-row"><button type="button" className="btn ghost" onClick={pickFolder}>{t("settings.folder")}</button><Hint topic="archivo-respaldo" /></span>
           {hasConflict ? <button type="button" className="btn" onClick={restoreConflict}>{t("settings.conflict")}</button> : null}
         </div>
         <h2 className="serif mt-4 text-xl lab-head" data-anchor="aj-activity">{t("settings.activity")}<Hint topic="actividad" /></h2>

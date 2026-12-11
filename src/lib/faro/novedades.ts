@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.873",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "La línea roja", en: "The red line" },
+    points: {
+      es: ["Cada ayuda y cada icono en el centro de la tinta de su texto, medido con la vara en todos los temas. Las bolsas de Ahorros con su relleno y su cabeza en un solo centro."],
+      en: ["Every help mark and icon on the center of its text ink, measured with the ruler in every theme. Savings pockets filled, heads on one center."],
+    },
+  },
+  {
     version: "1.3.872",
     date: "2026-12-11",
     level: "menor",

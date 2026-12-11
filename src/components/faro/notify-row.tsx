@@ -110,7 +110,7 @@ export function NotifyRow() {
           <div className="manual-row aj-row smp-row">
             <BellOff aria-hidden />
             <span className="manual-row-text">
-              <div className="fold-title aj-title"><h2 className="serif">{L(lang, "Notificaciones", "Notifications")}</h2><Hint topic="avisos-app" /></div>
+              <div className="fold-title aj-title"><h2 className="serif">{L(lang, "Notificaciones", "Notifications")}<Hint topic="avisos-app" /></h2></div>
               <span className="aj-sub">{L(lang, "Solo con la app de Android", "Only with the Android app")}</span>
             </span>
           </div>
@@ -159,7 +159,7 @@ export function NotifyRow() {
           onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); flip(); } }}>
           <Bell aria-hidden />
           <span className="manual-row-text">
-            <div className="fold-title aj-title"><h2 className="serif">{L(lang, "Notificaciones", "Notifications")}</h2><Hint topic="avisos-app" /></div>
+            <div className="fold-title aj-title"><h2 className="serif">{L(lang, "Notificaciones", "Notifications")}<Hint topic="avisos-app" /></h2></div>
             <span className="aj-sub">{sub}</span>
           </span>
           <button type="button" className="notify-chev" aria-expanded={open} data-anchor="aj-notify-unfold"

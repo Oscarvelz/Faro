@@ -40,7 +40,7 @@ export function DueAlertsRow() {
           onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } }}>
           <BellRing aria-hidden />
           <span className="manual-row-text">
-            <div className="fold-title aj-title"><h2 className="serif">{L(lang, "Avisos de pagos", "Payment notices")}</h2><Hint topic="avisos-pagos" /></div>
+            <div className="fold-title aj-title"><h2 className="serif">{L(lang, "Avisos de pagos", "Payment notices")}<Hint topic="avisos-pagos" /></h2></div>
             <span className="aj-sub">{on
               ? L(lang, "En Central, cuando un pago se acerca", "On Central, when a payment is near")
               : L(lang, "Apagados por ti", "Turned off by you")}</span>

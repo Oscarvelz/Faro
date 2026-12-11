@@ -509,7 +509,7 @@ export function WidgetCard({ open, onToggle }: { open: boolean; onToggle: () => 
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } }}>
                 <EyeOff aria-hidden />
                 <span className="manual-row-text">
-                  <div className="fold-title aj-title"><strong>{L("Ocultar montos", "Hide amounts")}</strong><Hint topic="widget-android" /></div>
+                  <div className="fold-title aj-title"><strong>{L("Ocultar montos", "Hide amounts")}<Hint topic="widget-android" /></strong></div>
                   <span className="aj-sub">{on ? L("Puntos en la pantalla de inicio", "Dots on the home screen") : L("Montos a la vista en el widget", "Amounts shown on the widget")}</span>
                 </span>
                 <i className="smp-switch" aria-hidden><b /></i>

@@ -62,7 +62,7 @@ export function SampleRow() {
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } }}>
         <FlaskConical aria-hidden />
         <span className="manual-row-text">
-          <div className="fold-title aj-title"><h2 className="serif">{L(lang, "Datos de ejemplo", "Sample data")}</h2><Hint topic="ejemplo" /></div>
+          <div className="fold-title aj-title"><h2 className="serif">{L(lang, "Datos de ejemplo", "Sample data")}<Hint topic="ejemplo" /></h2></div>
           <span className="aj-sub">{on ? L(lang, "Ejemplo activo; lo tuyo, intacto", "Sample on; your books untouched") : L(lang, "Probar Faro sin tocar lo tuyo", "Try Faro without touching yours")}</span>
         </span>
         <i className="smp-switch" aria-hidden><b /></i>

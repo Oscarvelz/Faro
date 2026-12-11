@@ -90,7 +90,7 @@ export function NoticesFold() {
         <div className="manual-row aj-row smp-row" onClick={() => setOpen((o) => !o)}>
           <Wallet aria-hidden />
           <span className="manual-row-text">
-            <div className="fold-title aj-title"><h2 className="serif">{L(lang, "Billetera por notificaciones", "Wallet by notifications")}</h2><Hint topic="billetera-notificaciones" /></div>
+            <div className="fold-title aj-title"><h2 className="serif">{L(lang, "Billetera por notificaciones", "Wallet by notifications")}<Hint topic="billetera-notificaciones" /></h2></div>
             <span className="aj-sub">{sub}</span>
           </span>
           <ChevronDown className={open ? "is-open" : ""} aria-hidden />

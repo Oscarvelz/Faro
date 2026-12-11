@@ -282,7 +282,7 @@ export function ImportRow() {
       <div role="button" tabIndex={0} className="manual-row fold-btn imp-row" onClick={() => openImport()} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openImport(); } }}>
         <FileUp aria-hidden />
         <span className="manual-row-text">
-          <div className="imp-row-title"><strong className="serif">{L(lang, "Importar movimientos", "Import transactions")}</strong><Hint topic="importar" /></div>
+          <div className="imp-row-title"><strong className="serif">{L(lang, "Importar movimientos", "Import transactions")}<Hint topic="importar" /></strong></div>
           <span>{L(lang, "Chase, PayPal o tu banco", "Chase, PayPal or your bank")}</span>
         </span>
         <ChevronRight aria-hidden />
