@@ -6224,6 +6224,9 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.853 — 2026-12-10
+LA TARJETA TE SIGUE: el seguimiento del Expediente montado (período, solo, sin), la cifra del Asesor, el fragmento sin eje no se adivina. Los tipos de la carpeta del año recurados tras la reaplicación byte a byte de diseño. Suite 4,625 · 0 fallos, TSC 3. Fuente 479f425.
+
 ## 1.3.852 — 2026-12-10
 EL SELLO DICE LO QUE TRAE: fuera de Completo, el Expediente declara que la hoja de deudas del archivo es de ese modo. Suite 4,624 · 0 fallos, TSC 3, bancos verdes. Fuente 2c6a4d4.
 
