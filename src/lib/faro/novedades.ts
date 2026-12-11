@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.878",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "Dime lo que tengo", en: "Tell me what I have" },
+    points: {
+      es: ["«Dime lo que tengo» se contesta con tus cifras: la Queda, lo guardado y la deuda. Y las preguntas sugeridas en filas de una línea, nunca en burbujas verticales."],
+      en: ["Tell me what I have is answered with your figures: the leftover, savings and debt. And suggested questions in one-line rows, never vertical bubbles."],
+    },
+  },
+  {
     version: "1.3.877",
     date: "2026-12-11",
     level: "menor",

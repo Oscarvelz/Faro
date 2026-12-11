@@ -21216,6 +21216,14 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
       `In Books, under Debts: your cards and loans live there with their balances. Today you owe ${c.money(deuda)} in all.`),
       [{ label: L(c.lang, "Deuda", "Debt"), minor: deuda }], "cobros.debo", 1);
   }
+  if (/^(dime |decime )?(lo que tengo|que tengo|cuanto tengo|todo lo que tengo|que es lo que tengo)\??$/.test(folded.trim()) || /^(dime|decime) lo que(\.\.\.|…)?$/.test(folded.trim())) {
+    const owed877 = 0;
+    void owed877;
+    return r("total", L(c.lang,
+      `Esto es lo que tienes, con tus cifras: tu Queda es ${c.money(queda)}, llevas ${c.money(guardado)} guardados y debes ${c.money(deuda)}. La resta del mes va en ${c.money(qf.base)} y ${c.money(qf.duesRest + qf.reserve)} ya están reservados.`,
+      `This is what you have, with your figures: your leftover is ${c.money(queda)}, ${c.money(guardado)} saved and ${c.money(deuda)} of debt. The month subtraction stands at ${c.money(qf.base)} and ${c.money(qf.duesRest + qf.reserve)} is already reserved.`),
+      [{ label: L(c.lang, "Queda", "Left"), minor: queda }, { label: L(c.lang, "Guardado", "Saved"), minor: guardado }, { label: L(c.lang, "Deuda", "Debt"), minor: -deuda }], "central.queda", 1);
+  }
   // La continuación huérfana se aclara con la cifra en la mano, nunca se adivina ni se calla.
   if (/^(y la otra|y si es menos|seguro|que pasa si no lo hago|y si gano mas|comparado con que|entonces que hago|y eso|y ahora)\??$/.test(folded.trim())) {
     return r("sintesis", L(c.lang,
