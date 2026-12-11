@@ -6224,6 +6224,9 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.852 — 2026-12-10
+EL SELLO DICE LO QUE TRAE: fuera de Completo, el Expediente declara que la hoja de deudas del archivo es de ese modo. Suite 4,624 · 0 fallos, TSC 3, bancos verdes. Fuente 2c6a4d4.
+
 ## 1.3.851 — 2026-12-10
 RENDIMIENTO, curas c y d de la medición 709: el panel se recalcula cuando el libro cambia (revisión), no por tecla; su vigilancia despierta por eventos con respaldo de 15 s. Entra también lo que la línea de diseño dejó en el árbol esta tarde (la carpeta del año de la Bitácora, historial y banco), con sus tipos curados: el TSC había subido a 14 y volvió a 3. Suite 4,624 · 0 fallos. Fuente 3e37043.
 
