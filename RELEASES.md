@@ -6224,6 +6224,45 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.874 — 2026-12-11
+LA PÁGINA EXACTA: 32 enlaces oficiales exactos de la relectura; el resto en inglés de Bogotá fuera. Fuente fdf30f5.
+
+## 1.3.873 — 2026-12-11
+LA LÍNEA ROJA: la caja de 1cap gobierna campos y filas en todos los temas; bolsas de Ahorros con relleno. Diseño con el «Done» de Oscar. Fuente ce3a1f6.
+
+## 1.3.872 — 2026-12-11
+LA RESTA POR SU NOMBRE: la síntesis ya no llama Queda a la resta. Fuente 0bf9b87.
+
+## 1.3.871 — 2026-12-11
+TARJETAS LEÍDAS EN VIVO: la regla de Claude aprobada por Oscar; 5 cifras corregidas, Truist Future entra, Banpro Clásica sale, Bogotá forma A sin cifra. 98 (49/23/26). Fuente 160b74d.
+
+## 1.3.870 — 2026-12-11
+El ritmo diario reparte la Queda; el total nombra la resta; las desnudas contestan. Fuente 2e73622.
+
+## 1.3.869 — 2026-12-11
+UNA SOLA QUEDA, TAMBIÉN AQUÍ: el mes en curso lidera con la Queda de Central. Fuente 07300bf.
+
+## 1.3.868 — 2026-12-11
+EL HILO DE LA OPINIÓN: la cacería cerrada entera; Manual y sellos de taxonomía registrados. Fuente 4e3aa63.
+
+## 1.3.867 — 2026-12-11
+LA OPINIÓN EN TODOS LOS ESTADOS: libro vacío sin invención, inverso, ingreso, flujo, alcance, restricciones. Fuente f36150d.
+
+## 1.3.866 — 2026-12-11
+NINGÚN SILENCIO DE LA CACERÍA: las formas reparadas oídas; la continuación huérfana se aclara. Fuente 82ee30c.
+
+## 1.3.865 — 2026-12-11
+COMO LA GENTE PREGUNTA DE VERDAD: la opinión en forma de calle, dilema, imprevisto, disputa de la Queda, frontera declarada. Fuente d3a0ce0.
+
+## 1.3.864 — 2026-12-11
+EL ASESOR OPINA Y UNA SOLA QUEDA (fallos de Oscar): opinión con su aviso y su frontera; la Queda de Central en el Asesor. Fuente 2e86089.
+
+## 1.3.862 — 2026-12-11
+CENTRAL LIMPIA: la proyección de ahorros solo en Libros; Ritmo al nacer con aviso; la ciudad descansa; Expediente sin nombres; Reflect, Spring y Amp. Fuente f450ddf.
+
+## 1.3.861 — 2026-12-11
+LA PREGUNTA QUE HICISTE: el fin de semana que viene, la cuota declarada, las cadenas de pendientes. Fuente 8b2ca95.
+
 ## 1.3.860 — 2026-12-11
 LA FORMA FINAL DE LA VENTANA: micro-arreglos de diseno; el suelo de nacimiento reaplicado tras la pisada. Suite verde. Fuente ba3be3b.
 
