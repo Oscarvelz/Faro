@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.871",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "Tarjetas leídas en vivo", en: "Cards read live" },
+    points: {
+      es: ["El catálogo bajo la regla nueva: cada cifra visible leída en la página oficial del banco con su fecha. Cinco cuotas corregidas, Truist Future entra, Banpro Clásica sale y Bogotá sin cifra hasta su tarifario."],
+      en: ["The catalog under the new rule: every visible figure read on the bank's official page with its date. Five fees corrected, Truist Future in, Banpro Clásica out, Bogotá without a figure until its tariff."],
+    },
+  },
+  {
     version: "1.3.870",
     date: "2026-12-11",
     level: "menor",

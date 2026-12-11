@@ -16,7 +16,8 @@ test("846 · el catálogo: claves cerradas, fecha, enlace oficial, cuota como es
     assert.ok(ISSUERS.some((x) => x.value === p.bank), `${p.key}: banco sin clave cerrada`);
     assert.ok(p.verified && p.url.startsWith("https://") && p.fee.es && p.fee.en && p.cond.es && p.cond.en, p.key);
   }
-  assert.ok(productOf("bogota-visa-infinite")!.fee.es.includes("al mes"));
+  assert.ok(productOf("bogota-visa-infinite")!.fee.es.includes("sin confirmar")); // 1.3.871 forma A de Oscar: sin periodo, sin cifra
+  assert.equal(CARD_CATALOG.length, 98); assert.ok(productOf("truist-future")); assert.equal(productOf("banpro-visa-clasica"), null);
   assert.ok(productOf("chile-visa-platinum")!.fee.es.includes("UF"));
   assert.equal(productOf("usbank-shopper"), null);
   assert.ok(productOf("wf-reflect")); // 1.3.862: fallo de Oscar, las sin recompensas entran si la data es verídica
