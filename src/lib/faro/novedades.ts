@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.875",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "Dónde vive tu ahorro", en: "Where your savings live" },
+    points: {
+      es: ["La pregunta del fondo en su forma corta, y el Manual del Asesor con sus territorios nuevos."],
+      en: ["The fund question in its short form, and the Advisor Manual with its new territories."],
+    },
+  },
+  {
     version: "1.3.874",
     date: "2026-12-11",
     level: "menor",
