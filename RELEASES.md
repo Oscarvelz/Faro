@@ -6224,6 +6224,9 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.880 — 2026-12-12
+UNA SOLA QUEDA, EL RESTO: la resta del mes ya no se llama Queda en ninguna pieza (once rótulos y ocho frases, con su repin en el banco); «lo libre» y «balance» desnudas contestan; el aviso de salida del Expediente sigue al filtro sin nombres; el Manual cuenta el filtro y el nacimiento en Ritmo en sus temas propios; captura880 cerca las olas 867 a 878. Fuente 11a37ee.
+
 ## 1.3.879 — 2026-12-11
 LA BITÁCORA VIVA: los meses cerrados y las ediciones se recomponen con el libro de hoy; la fecha de conteo se conserva, la tarjeta marca su actualización, el mes vaciado se retira y el botón Actualizar aparece solo cuando hay algo. Fuente b94658a.
 
