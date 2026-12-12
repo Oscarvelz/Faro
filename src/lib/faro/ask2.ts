@@ -21068,7 +21068,7 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
   }
 
   // Plan, recorte y cómo me ves, en calle.
-  if (/(en que recorto|(que|q) dejo de gastar|cuanto deberia apartar|dame un plan|por donde empiezo|que cambio primero|como me ves|que tan mal estoy|que nota|dinero esta sano|salir adelante|bleeding money)/.test(folded)) {
+  if (/(en que recorto|(que|q) dejo de gastar|cuanto deberia apartar|dame un plan|por donde empiezo|que cambio primero|como me ves|que tan mal estoy|que nota me|nota me pones|que nota tengo|dinero esta sano|salir adelante|bleeding money)/.test(folded)) {
     const porCat = new Map<string, number>();
     for (const l of allLines(c).filter((x) => x.monthKey === c.key && isSpendLine(c.state.structure, x) && (x.kind === "expense-variable" || x.kind === "purchase"))) {
       porCat.set(l.categoryId, (porCat.get(l.categoryId) ?? 0) + convertMinor(l.amountMinor, l.currency, c.display, c.rateE4));
@@ -21269,9 +21269,16 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
     const hallada = (citada ? conNota.find((l) => foldQ(nombrar(l)).includes(citada) || citada.includes(foldQ(nombrar(l)))) : undefined)
       ?? conNota.find((l) => foldQ(nombrar(l)).split(/\s+/).filter((w) => w.length >= 3).some((w) => folded.includes(w)));
     if (hallada) return r("historia", L(c.lang, `La nota de «${nombrar(hallada)}» dice: «${hallada.note}»${hallada.byName ? ` (la anotó ${hallada.byName})` : ""}.`, `The note on "${nombrar(hallada)}" says: "${hallada.note}"${hallada.byName ? ` (recorded by ${hallada.byName})` : ""}.`), [], "historial.stream", 1);
+    // Ola 885: la línea nombrada existe pero no trae nota: se declara su
+    // ausencia, no se sirve la lista entera como si fuera su nota.
+    const delMes = allLines(c).filter((l) => l.monthKey === c.key);
+    const nombrada = (citada ? delMes.find((l) => foldQ(nombrar(l)).includes(citada) || citada.includes(foldQ(nombrar(l)))) : undefined)
+      ?? (citada ? delMes.find((l) => foldQ(nombrar(l)).split(/\s+/).filter((w) => w.length >= 3).some((w) => citada.includes(w))) : undefined);
+    if (nombrada) return r("historia", L(c.lang, `La línea de «${nombrar(nombrada)}» de este mes no trae nota anotada.`, `This month's "${nombrar(nombrada)}" line carries no recorded note.`), [], "historial.stream", 0);
+    if (citada && !/(primera|ultima|esa|ese|esta|este|otra|otro)/.test(citada)) return r("historia", L(c.lang, `No tienes ninguna línea de «${citada}» este mes, así que no hay nota suya que leer.`, `You have no "${citada}" line this month, so there is no note of theirs to read.`), [], "historial.stream", 0);
     if (!conNota.length) return r("historia", L(c.lang, "Este mes no tienes ninguna nota anotada en tus movimientos. Cuando escribas una en una línea, te la leo de ahí.", "You have no notes recorded on this month's movements. Once you write one on a line, I'll read it from there."), [], "historial.stream", 0);
-    if (conNota.length === 1) return r("historia", L(c.lang, `Tienes una nota este mes, en «${nombrar(conNota[0]!)}»: «${conNota[0]!.note}».`, `You have one note this month, on "${nombrar(conNota[0]!)}": "${conNota[0]!.note}".`), [], "historial.stream", 1);
-    return r("historia", L(c.lang, `Tienes ${conNota.length} notas este mes: ${conNota.slice(0, 4).map((l) => `«${nombrar(l)}»: «${l.note}»`).join("; ")}.`, `You have ${conNota.length} notes this month: ${conNota.slice(0, 4).map((l) => `"${nombrar(l)}": "${l.note}"`).join("; ")}.`), [], "historial.stream", conNota.length);
+    if (conNota.length === 1) return r("historia", L(c.lang, `Tienes una nota este mes, en «${nombrar(conNota[0]!)}»: «${conNota[0]!.note}»${conNota[0]!.byName ? ` (la anotó ${conNota[0]!.byName})` : ""}.`, `You have one note this month, on "${nombrar(conNota[0]!)}": "${conNota[0]!.note}"${conNota[0]!.byName ? ` (recorded by ${conNota[0]!.byName})` : ""}.`), [], "historial.stream", 1);
+    return r("historia", L(c.lang, `Tienes ${conNota.length} notas este mes: ${conNota.slice(0, 4).map((l) => `«${nombrar(l)}»: «${l.note}»${l.byName ? ` (de ${l.byName})` : ""}`).join("; ")}.`, `You have ${conNota.length} notes this month: ${conNota.slice(0, 4).map((l) => `"${nombrar(l)}": "${l.note}"${l.byName ? ` (by ${l.byName})` : ""}`).join("; ")}.`), [], "historial.stream", conNota.length);
   }
   // Ola 882: la autoría se lee donde hay firma.
   if (/(quien anoto|quien lo anoto|eso lo anote yo|lo anote yo|quien puso (ese|este|el) |quien escribio (eso|esto|la nota|esa nota|el apunte))/.test(folded)) {
@@ -21283,7 +21290,7 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
       [], "historial.stream", firmadas.length);
   }
   // Ola 884: la lista por autora y la atribución de la línea nombrada.
-  if (/(que anoto|que pagos anoto|que apunto|que puso en mi libro)/.test(folded) && !/(quien anoto)/.test(folded)) {
+  if (/(que anoto|que pagos? anoto|que apunto|que puso en mi libro)/.test(folded) && !/(quien anoto)/.test(folded)) {
     const firmadas884 = allLines(c).filter((l) => (l.byName ?? "").trim().length > 0);
     if (!firmadas884.length) return r("identidad", L(c.lang, "En este libro ninguna línea trae firma de autoría, así que no hay lista por autora que leer.", "No line in this book carries an authorship signature, so there is no per-author list to read."), [], "historial.stream", 0);
     const porAutora = new Map<string, typeof firmadas884>();
@@ -21482,8 +21489,8 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
       `I won't answer that with other people's data, because your book only knows your money. Yours, though: you owe ${c.money(deuda)} and have ${c.money(queda)} free. Against your own last month is the only comparison that serves you.${ojo}`),
       [{ label: L(c.lang, "Deuda", "Debt"), minor: deuda }], "historial.stream", 1);
   }
-  if (/(es buena idea prestarle|buena idea prestarle|le presto a|puedo prestarle|prestale a|prestarle a)/.test(folded)) {
-    const mNom884 = /(?:prestarle a|presto a|prestale a) (?:mi |el |la )?([a-záéíóúñ]+)/.exec(folded)?.[1] ?? /(?:prestarle|presto) (?:a )?([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)/.exec(raw)?.[1]?.toLowerCase();
+  if (/(es buena idea prestar|buena idea prestar|le presto a|puedo prestar|prestale a|prestarle a|prestar a)/.test(folded)) {
+    const mNom884 = /(?:prestarle a|prestar a|presto a|prestale a) (?:mi |el |la )?([a-záéíóúñ]+)/.exec(folded)?.[1] ?? /(?:prestarle|presto) (?:a )?([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)/.exec(raw)?.[1]?.toLowerCase();
     const deudores884 = peopleOf(c.state, "owed", c.today);
     const el884 = mNom884 ? deudores884.find((p) => foldQ(p.name).split(" ")[0] === mNom884 || foldQ(p.name).includes(mNom884)) : undefined;
     return r("sintesis", L(c.lang,
@@ -21529,11 +21536,11 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
   }
   // Ola 881: la persona que no está en el libro se declara, no se calla.
   {
-    const mNom = /(?:^|[¿¡\s])(?:el|la|El|La) ([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?: [A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)/.exec(raw);
+    const mNom = /(?:^|[¿¡\s])(?:el|la|del|de la|El|La|Del|De la) ([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?: [A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)/.exec(raw);
     // La forma de un solo nombre con «ya me pagó / está atrasada» es de la
     // casa de la 844, que la sirve con su frase; esta puerta no la pisa.
     const forma844 = mNom && !mNom[1]!.includes(" ") && /(ya me pago|esta atrasad)/.test(folded);
-    if (mNom && !forma844 && /(cuanto debe|cuanto me debe|ya me pago|cuando me paga|cuanto me pago|sigue debiendo|tiene mas deudas|se atraso|se cerro lo de|en que fecha le paga|cuando le devuelve|quien me presto)/.test(folded)) {
+    if (mNom && !forma844 && /(cuanto debe|cuanto me debe|ya me pago|cuando me paga|cuanto me pago|sigue debiendo|tiene mas deudas|se atraso|se cerro lo de|en que fecha le paga|cuando le devuelve|quien me presto|sigue vivo|sigue activo|esta vivo|que pago viene|que pagos vienen|cual pago viene|su prestamo|su dinero)/.test(folded)) {
       const nom = mNom[1]!;
       const conocidos = new Set<string>();
       for (const p of c.state.people ?? []) conocidos.add(foldQ(p.name));
@@ -28936,7 +28943,8 @@ function answerBankQuestionInner(
     // Sin hilo no hay continuación: el silencio honesto de la ola 19.
     const f883 = foldQ(raw).replace(/[¿?¡!.,]/g, "").trim();
     const whole883 = /^(y )?(el|del) mes pasado$/.test(f883) ? "cuanto me quedo el mes pasado"
-      : /^(y )?cuanto falta en total$/.test(f883) ? "cuanto me queda por pagar este mes" : null;
+      : /^(y )?cuanto falta en total$/.test(f883) ? "cuanto me queda por pagar este mes"
+      : /^(y )?cuantos fueron en total$/.test(f883) ? "cuantos movimientos hice este mes" : null;
     if (whole883) {
       const r883 = answerSingle(state, key, lang, names, whole883, parseCtx, today, undefined, mode, learned);
       if (r883.kind === "answer") return withConvo(r883, raw);
@@ -29306,7 +29314,7 @@ function answerSingle(
     greetPending: self?.greetPending ?? false,
     callIndex: self?.callIndex ?? 0,
   };
-  if (/(en el banco tengo|no me cuadra|cuesta un monton|que fondo me recomiendas|pegue|laburo|nota deje|que dices la nota|que dice la nota|quien anoto el|quien anoto la|quien anoto ese|que tendria que cambiar)/.test(folded)) { const d865 = caceria865(c, folded, raw); if (d865) return d865; }
+  if (/(en el banco tengo|no me cuadra|cuesta un monton|que fondo me recomiendas|pegue|laburo|nota deje|que dices la nota|que dice la nota|quien anoto el|quien anoto la|quien anoto ese|que tendria que cambiar|que pago anoto|que pagos anoto|que anoto|sigue vivo el prestamo|que pago viene|que pagos vienen|buena idea prestarle|puedo prestarle|es buena idea prestar)/.test(folded)) { const d865 = caceria865(c, folded, raw); if (d865) return d865; }
 
   /* ═══ 1.3.537 · EL ASESOR SE OYE A SÍ MISMO — tres puertas antes que
    * todas: el llamado por su nombre, el renombre y las preguntas
@@ -30204,7 +30212,7 @@ function answerSingle(
   { const t861 = torcidas861(c, folded); if (t861) return t861; }
   // 865: la disputa y el montón sin cifra van antes de la factibilidad,
   // que los servía como un gasto con monto inventado.
-  if (/(en el banco tengo|no me cuadra|cuesta un monton|que fondo me recomiendas|pegue|laburo|nota deje|que dices la nota|que dice la nota|quien anoto el|quien anoto la|quien anoto ese|que tendria que cambiar)/.test(folded)) { const d865 = caceria865(c, folded, raw); if (d865) return d865; }
+  if (/(en el banco tengo|no me cuadra|cuesta un monton|que fondo me recomiendas|pegue|laburo|nota deje|que dices la nota|que dice la nota|quien anoto el|quien anoto la|quien anoto ese|que tendria que cambiar|que pago anoto|que pagos anoto|que anoto|sigue vivo el prestamo|que pago viene|que pagos vienen|buena idea prestarle|puedo prestarle|es buena idea prestar)/.test(folded)) { const d865 = caceria865(c, folded, raw); if (d865) return d865; }
   /* CANON 10 CASOS (2026-12-04): la recomendación de ahorro se
    * juzga antes que el stock — «¿cuánto me recomiendas
    * ahorrar?» no pregunta cuánto hay guardado. */

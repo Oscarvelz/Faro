@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.885",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "La persona ausente, entera", en: "The absent person, whole" },
+    points: {
+      es: ["Las formas que faltaban de la persona que no está en el libro se declaran: si su préstamo sigue vivo y qué pago viene sin contar el suyo."],
+      en: ["The missing forms about the person who isn't in the book are declared: whether their loan is still alive and what payment comes without counting theirs."],
+    },
+  },
+  {
     version: "1.3.884",
     date: "2026-12-11",
     level: "menor",
