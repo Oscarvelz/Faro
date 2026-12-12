@@ -348,6 +348,8 @@ const CARAS: Record<string, [Clase, string]> = {
   "components/faro/study2.tsx:TimeCard:p.expense": ["gasto", "los puntos de la TimeCard son solo-gasto: su «Salió» es gasto"],
   "components/faro/study2.tsx:TimeCard:sel.expense": ["gasto", "el punto seleccionado de la TimeCard: solo-gasto"],
   "components/faro/study2.tsx:TimeCard:top.expense": ["gasto", "el punto mayor del tramo: solo-gasto"],
+  "lib/faro/bitacora.ts:sameMonth:a.expense": ["interna", "la comparación de la Bitácora viva (1.3.879): la salida congelada de la foto vieja contra la recién compuesta, solo para saber si algo cambió; no presenta ni suma"],
+  "lib/faro/bitacora.ts:sameMonth:b.expense": ["interna", "la otra cara de la misma comparación (1.3.879): la salida de la foto recién compuesta contra la vieja; interna, no se presenta"],
   "lib/faro/bitacora.ts:logbookOf:v.expense": ["interna", "el lector defensivo de la Bitácora (1.3.367) valida la forma de la foto mensual congelada; no presenta ni suma — la cifra ya vive contada en la foto"],
   "components/faro/bitacora.tsx:monthBriefCard:m.expense": ["movimiento", "el brief del mes de la Bitácora (1.3.618) presenta la salida congelada de la foto como «salieron», junto a «entraron» y el neto como «te quedó» — la cara formatea la foto, no calcula"],
   "components/faro/bitacora.tsx:MonthBriefLegacy:m.expense": ["movimiento", "las filas del brief del mes (Paquete H, 1.3.718) presentan la salida congelada de la foto como «Salieron», junto a «Entraron» y el neto — la cara formatea la foto, no calcula"],
@@ -463,6 +465,7 @@ const CARAS: Record<string, [Clase, string]> = {
  * no suma partidas: enseña resúmenes de solo lectura y los borradores
  * caen en la bandeja; la suma vive en la mesa (draftTotals, librería). */
 const AGREGADORES: Record<string, [Clase, string]> = {
+  "lib/faro/bitacora.ts:refreshLogbook": ["interna", "la Bitácora viva (1.3.879): recompone meses y ediciones con los compositores M1 y compara contra la foto guardada para marcar lo que cambió; no suma por su cuenta, la cifra nace en los compositores"],
   "lib/faro/ask2.ts:torcidas861": ["movimiento", "las tres torcidas (1.3.861): suma fines de semana, apartado de dos meses y la cuenta del mes pasado para contestar la pregunta hecha; lee movimientos, no escribe"],
   "lib/faro/ask2.ts:flujo": ["movimiento", "el apartado del mes (1.3.850): suma las líneas de rol ahorro de un mes para decir si aparta menos que el anterior; movimiento, no gasto"],
   "lib/faro/ask2.ts:historiaAnswer": ["interna", "la guarda del hueco interior (1.3.622) recorre las líneas del mes o del año nombrado solo para probar si existe una activa y declarar el tiempo faltante; no suma — las sumas de la familia salen de sus productores"],

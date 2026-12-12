@@ -111,6 +111,7 @@ export function logbookOf(state: LedgerState): Logbook {
         // que la cara lee se juzga en la puerta). Ausente vale sin ver;
         // presente y no texto, el folio no se reconoce.
         if (v.seenAt !== undefined && typeof v.seenAt !== "string") continue;
+        if (v.updatedOn !== undefined && typeof v.updatedOn !== "string") continue;
         if (v.v2 !== undefined && !v2Ok(v.v2)) continue;
         months[k] = v as unknown as LogMonth;
       }
@@ -119,6 +120,7 @@ export function logbookOf(state: LedgerState): Logbook {
       for (const [k, v] of Object.entries(raw.editions)) {
         if (!isObj(v) || !isFin(v.year) || String(v.year) !== k) continue;
         if (typeof v.countedOn !== "string" || typeof v.seenAt !== "string" || typeof v.currency !== "string") continue;
+        if (v.updatedOn !== undefined && typeof v.updatedOn !== "string") continue;
         if (!Array.isArray(v.cards) || !v.cards.every(cardOk)) continue;
         if (v.v2 !== undefined && !v2Ok(v.v2)) continue;
         editions[k] = v as unknown as LogEdition;
@@ -219,8 +221,8 @@ const EXPLAIN_FOOT = (countedOn: string): LogCard["explain"] => ({
     "Cada cifra sale de los mismos motores que alimentan Estudio y el Asesor: la bitácora narra, no calcula por su lado.",
     "Every figure comes from the same engines that feed Study and the Advisor: the logbook tells the story, it does not keep its own books."),
   so: tx(
-    "Si corriges el libro después, esta edición no cambia: es la foto de tu año tal como se contó.",
-    "If you correct the book later, this edition does not change: it is the photo of your year as it was counted."),
+    "Si el libro cambia después, puedes actualizar la edición desde la Bitácora: se recompone con tus datos de hoy.",
+    "If the book changes later, you can refresh the edition from the Logbook: it is recomposed with today's data."),
 });
 
 /**
@@ -639,6 +641,59 @@ export function settleLogbook(state: LedgerState, today: string): { state: Ledge
   // (persistedLogbook) — el asentamiento obra sobre lo reconocido y
   // no evapora nada más.
   return { state: { ...state, logbook: persistedLogbook(state, book, months, editions) }, changed: true };
+}
+
+
+/**
+ * LA RECOMPOSICIÓN (Oscar, 2026-12-11: «las tarjetas no responden al
+ * libro vivo»): rehace cada foto de mes cerrado y cada edición desde
+ * las líneas de HOY, conservando la belleza asentada (la misma cara
+ * M1, los mismos compositores) y la fecha original de conteo. Marca
+ * updatedOn solo donde algo cambió de verdad; una tarjeta cuyo dato
+ * desapareció del libro se retira, nunca se queda mintiendo. La
+ * descarga sigue siendo la foto del momento: esto recompone la
+ * tarjeta DENTRO de la app, no la imagen que ya salió.
+ */
+export function refreshLogbook(state: LedgerState, today: string): { state: LedgerState; months: number; editions: number; removed: number } {
+  const book = logbookOf(state);
+  const curMonth = today.slice(0, 7);
+  const curYear = today.slice(0, 4);
+  const months: Record<string, LogMonth> = {};
+  const editions: Record<string, LogEdition> = {};
+  let nM = 0, nE = 0, removed = 0;
+  const sameMonth = (a: LogMonth, b: LogMonth) => a.income === b.income && a.expense === b.expense && a.net === b.net
+    && a.savedFlow === b.savedFlow && a.topMinor === b.topMinor && a.currency === b.currency
+    && JSON.stringify(a.topName) === JSON.stringify(b.topName) && JSON.stringify(a.v2?.cards) === JSON.stringify(b.v2?.cards);
+  for (const [mk, old] of Object.entries(book.months)) {
+    if (mk >= curMonth) { months[mk] = old; continue; }
+    if ((state.months[mk]?.lines.length ?? 0) === 0) { removed += 1; continue; }
+    const fresh = monthSnap(state, mk, old.countedOn);
+    if (sameMonth(old, fresh)) { months[mk] = old; continue; }
+    months[mk] = { ...fresh, seenAt: old.seenAt, updatedOn: today };
+    nM += 1;
+  }
+  const yearsWithMonths = new Set(Object.keys(months).map((k) => k.slice(0, 4)));
+  for (const [yk, old] of Object.entries(book.editions)) {
+    if (yk >= curYear || !yearsWithMonths.has(yk)) { if (yearsWithMonths.has(yk)) editions[yk] = old; else removed += 1; continue; }
+    const boundCount = Object.keys(months).filter((k) => k.startsWith(`${yk}-`)).length;
+    const fresh = composeYearEdition(state, Number(yk), old.countedOn, boundCount);
+    if (!fresh) { editions[yk] = old; continue; }
+    const same = JSON.stringify(old.cards) === JSON.stringify(fresh.cards) && JSON.stringify(old.v2?.cards) === JSON.stringify(fresh.v2?.cards);
+    if (same) { editions[yk] = old; continue; }
+    editions[yk] = { ...fresh, seenAt: old.seenAt, updatedOn: today };
+    nE += 1;
+  }
+  if (!nM && !nE && !removed) return { state, months: 0, editions: 0, removed: 0 };
+  return { state: { ...state, logbook: persistedLogbook(state, book, months, editions) }, months: nM, editions: nE, removed };
+}
+
+
+/** ¿Hay algo que actualizar? Compara sin escribir: la puerta del
+ * botón (Oscar, 2026-12-11: el botón solo aparece cuando hay algo
+ * para actualizar). */
+export function logbookStale(state: LedgerState, today: string): boolean {
+  const r = refreshLogbook(state, today);
+  return r.months > 0 || r.editions > 0 || r.removed > 0;
 }
 
 /** Marca la edición como vista (la serie se cerró por primera vez). */

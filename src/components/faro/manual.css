@@ -621,3 +621,6 @@ label.label[data-anchor^="aj-"] > .lab-head .hint { margin-left: 4px; }
    vive en su caja, del color de la pastilla. Tron ya la tenia; los demas
    temas dejaban los datos sueltos. */
 .save-ledger { border: 1px solid color-mix(in oklab, var(--seg, #c4a15a) 46%, var(--line)); border-radius: 20px; background: linear-gradient(170deg, color-mix(in oklab, var(--seg, #c4a15a) 14%, var(--surface)) 0%, color-mix(in oklab, var(--seg, #c4a15a) 5%, var(--surface)) 55%, var(--surface) 100%); box-shadow: inset 0 1px 0 color-mix(in oklab, white 30%, transparent); }
+
+/* LOS TÍTULOS DE VENTANA SE BALANCEAN (Oscar, 2026-12-11): el corte no cambia el significado; la línea se reparte pareja. */
+.ask-title { text-wrap: balance; }

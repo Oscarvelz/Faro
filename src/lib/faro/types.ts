@@ -860,6 +860,9 @@ export type LogEdition = {
   cards: LogCard[];
   /** La edición M1 completa, cuando se contó con la cara nueva. */
   v2?: LogV2;
+  /** El día de la última actualización desde el libro vivo
+   * (2026-12-11). Ausente = nunca actualizada. */
+  updatedOn?: string;
   /** "" hasta que la serie se cierra por primera vez (retira el anuncio). */
   seenAt: string;
 };
@@ -881,6 +884,10 @@ export type LogMonth = {
   topMinor: number;
   /** El mes M1 completo, cuando se contó con la cara nueva. */
   v2?: LogV2;
+  /** El día de la última actualización desde el libro vivo (la
+   * recomposición de Oscar, 2026-12-11). Ausente = nunca actualizada:
+   * la tarjeta es la foto original de su countedOn. */
+  updatedOn?: string;
   /** El día en que su brief se vio en Central ("" o ausente = sin ver;
    * los libros anteriores a la 1.3.618 no lo traen y la puerta lo lee
    * como sin ver). */

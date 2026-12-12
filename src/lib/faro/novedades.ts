@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.879",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "La Bitácora viva", en: "The living Logbook" },
+    points: {
+      es: ["La Bitácora se puede actualizar: los meses cerrados se recomponen con tu libro de hoy, y un botón aparece solo cuando hay algo nuevo que contar."],
+      en: ["The Logbook can refresh: closed months are recomposed with today's book, and a button appears only when there is something new to count."],
+    },
+  },
+  {
     version: "1.3.878",
     date: "2026-12-11",
     level: "menor",

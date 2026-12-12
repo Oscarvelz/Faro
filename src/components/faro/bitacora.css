@@ -2,7 +2,7 @@
    Todo sale de los tokens del tema: el acento marca el avance, el mes
    protagonista y la estrella; ningún color moral (la ley del tema). */
 
-.lg-screen { display: grid; gap: 14px; padding: 4px 2px 24px; }
+.lg-screen { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 4px 2px 24px; }
 .lg-screen-head { display: flex; gap: 12px; align-items: flex-start; }
 .lg-screen-ico { color: var(--accent); display: inline-flex; margin-top: 2px; }
 .lg-screen-ico svg { width: 22px; height: 22px; }
@@ -236,7 +236,7 @@
 @keyframes lg-in-r { from { transform: translateX(56px) rotate(1.6deg); opacity: .25; } }
 @keyframes lg-in-l { from { transform: translateX(-56px) rotate(-1.6deg); opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .lg-swipe, .lg-swipe.from-right, .lg-swipe.from-left { animation: none; transition: none; } }
-.lg-h { display: flex; align-items: center; gap: 7px; }
+.lg-h { display: flex; align-items: center; gap: 7px; } .lg-h > span:first-child { min-width: 0; }
 
 /* LA CARPETA DEL ANO (Oscar, 2026-12-10): unica frente a los meses */
 .lg-edition { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; overflow: hidden;
@@ -282,3 +282,45 @@
 @media (prefers-reduced-motion: reduce) { .lg-star { animation: none; } }
 .lg-galaxy { position: absolute; inset: 0 0 auto 0; height: 46%; pointer-events: none; }
 .lg-galaxy svg { width: 100%; height: 100%; display: block; }
+/* Luciernagas del visor (Oscar, 2026-12-11): en los temas de noche, puntos
+   pequenos y calidos derivan despacio en el negro de arriba y de abajo,
+   DETRAS de la tarjeta. Nada toca la cara: la descarga sigue siendo la
+   tarjeta sola. Sin movimiento, quedan quietas. */
+.lg-scrim { overflow: hidden; }
+[data-theme="oscuro"] .lg-scrim::before,
+[data-theme="oled"] .lg-scrim::before,
+[data-theme="tron"] .lg-scrim::before,
+[data-theme="cyberpunk"] .lg-scrim::before,
+[data-theme="oceano"] .lg-scrim::before,
+[data-theme="naturaleza"] .lg-scrim::before,
+[data-theme="sunset"] .lg-scrim::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 214, 130, .85) 0 1.3px, rgba(255, 214, 130, 0) 3.4px),
+    radial-gradient(circle, rgba(255, 226, 165, .65) 0 1px, rgba(255, 226, 165, 0) 3px),
+    radial-gradient(circle, rgba(214, 240, 190, .55) 0 1.1px, rgba(214, 240, 190, 0) 3.2px),
+    radial-gradient(circle, rgba(255, 214, 130, .5) 0 .9px, rgba(255, 214, 130, 0) 2.6px);
+  background-size: 340px 260px, 470px 330px, 560px 390px, 260px 210px;
+  background-position: 12px 8px, 150px 60px, 60px 130px, 210px 170px;
+  animation: lg-luciernagas 26s ease-in-out infinite alternate;
+}
+.lg-frame { position: relative; z-index: 1; }
+@keyframes lg-luciernagas {
+  from { background-position: 12px 8px, 150px 60px, 60px 130px, 210px 170px; opacity: .55; }
+  50% { opacity: .95; }
+  to { background-position: 34px -6px, 128px 44px, 84px 112px, 188px 156px; opacity: .6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="oscuro"] .lg-scrim::before, [data-theme="oled"] .lg-scrim::before,
+  [data-theme="tron"] .lg-scrim::before, [data-theme="cyberpunk"] .lg-scrim::before,
+  [data-theme="oceano"] .lg-scrim::before, [data-theme="naturaleza"] .lg-scrim::before,
+  [data-theme="sunset"] .lg-scrim::before { animation: none; }
+}
+/* El botón de actualización y su marca (Oscar, 2026-12-11). */
+.lg-h { min-width: 0; } .lg-h > .explain-pop, .lg-h .ftip { flex: none; }
+.lg-h .lg-refresh { flex: none; } .lg-refresh-btn { flex: none; white-space: nowrap; width: max-content; }
+.lg-h .lg-refresh-btn { text-transform: none; letter-spacing: 0; flex: none; white-space: nowrap; width: max-content; height: auto; min-height: 32px; padding: 0 12px; }
+.lg-refresh { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.lg-refresh-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: inherit; font: inherit; font-weight: 650; font-size: .86rem; cursor: pointer; }
+.lg-refresh-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.lg-month-upd { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #ffd98a; }

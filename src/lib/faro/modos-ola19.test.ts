@@ -349,6 +349,7 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // vista — el aterrizaje de la propia lectura; nada que confirmar.
   "components/faro/bitacora.tsx|commit|markEditionSeen|markEditionSeen": ["aterrizaje", 2],
   "components/faro/bitacora.tsx|commit|markMonthSeen|markMonthSeen": ["aterrizaje", 2],
+  "components/faro/bitacora.tsx|commit|inline|—": ["aterrizaje", 1], // 1.3.879 (la Bitácora viva): el botón Actualizar comete en línea el estado recompuesto por refreshLogbook, por la puerta ordinaria
   // 1.3.369 (las preguntas a la mano): la persona guarda SU lista —
   // añadir (del catálogo o escrita), reordenar y quitar aterrizan por
   // la puerta ordinaria, como los guardados de Ajustes de screens.

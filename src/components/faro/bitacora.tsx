@@ -18,8 +18,8 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeftRight, BookOpen, CalendarRange, ChevronLeft, ChevronRight, Download, Pause, Play, Sparkles, TrendingUp, Wallet, X } from "lucide-react";
-import { logbookOf, markEditionSeen, markMonthSeen, monthName, pendingEdition, pendingMonthBrief } from "@/lib/faro/bitacora";
+import { ArrowLeftRight, BookOpen, CalendarRange, ChevronLeft, ChevronRight, Download, Pause, Play, RefreshCw, Sparkles, TrendingUp, Wallet, X } from "lucide-react";
+import { logbookOf, logbookStale, markEditionSeen, markMonthSeen, monthName, pendingEdition, pendingMonthBrief, refreshLogbook } from "@/lib/faro/bitacora";
 import { downloadLogCard } from "@/lib/faro/logcard-export";
 import { todayIso } from "@/lib/faro/loans";
 import { formatMoney } from "@/lib/faro/money";
@@ -61,6 +61,14 @@ const MONTH_SHORT: Record<Lg, string[]> = {
 
 /** La fecha del conteo en voz humana con año (superficie de registro):
  * el dato congelado es ISO; la cara lo formatea, no lo cambia. */
+function footLabel(countedOn: string, updatedOn: string | undefined, lang: Lg): string {
+  return updatedOn
+    ? W(lang, `Contado el ${countedLabel(countedOn, lang)} · Actualizado el ${countedLabel(updatedOn, lang)} con tu libro de hoy.`,
+        `Counted on ${countedLabel(countedOn, lang)} · Refreshed on ${countedLabel(updatedOn, lang)} with today's book.`)
+    : W(lang, `Contado el ${countedLabel(countedOn, lang)} con los datos de ese día.`,
+        `Counted on ${countedLabel(countedOn, lang)} with that day's data.`);
+}
+
 function countedLabel(iso: string, lang: Lg): string {
   const p = iso.split("-");
   if (p.length !== 3) return iso;
@@ -358,8 +366,7 @@ function YearSeriesLegacy({ edition, onClose }: { edition: LogEdition; onClose: 
                 figureLabel: card.figureLabel ? card.figureLabel[lg] : undefined,
                 context: card.context[lg],
                 foot: card.kind === "close"
-                  ? W(lg, `Contado el ${countedLabel(edition.countedOn, lg)} con los datos de ese día.`,
-                      `Counted on ${countedLabel(edition.countedOn, lg)} with that day's data.`)
+                  ? footLabel(edition.countedOn, edition.updatedOn, lg)
                   : undefined,
                 fileName: `faro-bitacora-${edition.year}-${idx + 1}.png`,
               })}>
@@ -382,8 +389,7 @@ function YearSeriesLegacy({ edition, onClose }: { edition: LogEdition; onClose: 
               lang={lg}
               wide={wide}
               foot={card.kind === "close"
-                ? W(lg, `Contado el ${countedLabel(edition.countedOn, lg)} con los datos de ese día.`,
-                    `Counted on ${countedLabel(edition.countedOn, lg)} with that day's data.`)
+                ? footLabel(edition.countedOn, edition.updatedOn, lg)
                 : undefined}
             />
             <div className="lg-nav">
@@ -573,8 +579,7 @@ function MonthBriefLegacy({ m, onClose, siblings }: { m: LogMonth; onClose: () =
               </div>
               {rutaMonths ? <VoyageStrip months={rutaMonths} current={m.month} lang={lg} /> : null}
               <p className="lg-report-foot">
-                {W(lg, `Contado el ${countedLabel(m.countedOn, lg)} con los datos de ese día.`,
-                  `Counted on ${countedLabel(m.countedOn, lg)} with that day's data.`)}
+                {footLabel(m.countedOn, m.updatedOn, lg)}
               </p>
             </div>
             <div className="lg-nav">
@@ -592,8 +597,7 @@ function MonthBriefLegacy({ m, onClose, siblings }: { m: LogMonth; onClose: () =
                       : []),
                   ...(m.topName ? [{ k: W(lg, "Donde más se fue", "Where most of it went"), name: m.topName[lg], v: money(m.topMinor) }] : []),
                 ],
-                foot: W(lg, `Contado el ${countedLabel(m.countedOn, lg)} con los datos de ese día.`,
-                  `Counted on ${countedLabel(m.countedOn, lg)} with that day's data.`),
+                foot: footLabel(m.countedOn, m.updatedOn, lg),
                 fileName: `faro-bitacora-${m.month}.png`,
               })}>
                 <Download className="size-4" aria-hidden /> {W(lg, "Descargar", "Download")}
@@ -670,7 +674,8 @@ function MonthRow({ m, lang, onOpen }: { m: LogMonth; lang: Lg; onOpen: () => vo
         </span>
         <span className="lg-month-body">
           <span className="lg-month-name">{monthName(m.month, lang)}<small>{W(lang, `Puerto ${n}`, `Port ${n}`)}{cards ? ` · ${cards} ${W(lang, cards === 1 ? "tarjeta" : "tarjetas", cards === 1 ? "card" : "cards")}` : ""}</small></span>
-          {m.topName ? <span className="lg-month-top">{m.topName[lang]} · {formatMoney(m.topMinor, m.currency, lang)}</span> : null}
+          {/* La categoria mayor NO va en la vitrina (Oscar, 2026-12-11): le robaba el alto parejo a la tarjeta; vive dentro del mes. */}
+          {m.updatedOn ? <span className="lg-month-upd">{W(lang, "Actualizado", "Refreshed")}</span> : null}
         </span>
         <span className="lg-month-net">{formatMoney(m.net, m.currency, lang)}</span>
         <ChevronRight className="size-4" aria-hidden />
@@ -679,8 +684,47 @@ function MonthRow({ m, lang, onOpen }: { m: LogMonth; lang: Lg; onOpen: () => vo
   );
 }
 
+
+/* EL BOTÓN DE ACTUALIZACIÓN (Oscar, 2026-12-11): un toque recompone
+   las tarjetas desde el libro vivo. Su ayuda dice qué hace y qué no
+   toca; el resultado se lee en su propia línea, con su fecha. */
+function LogRefresh() {
+  const { session, lang, commit } = useFaro();
+  const lg: Lg = lang === "en" ? "en" : "es";
+  const [note, setNote] = useState("");
+  const run = () => {
+    if (!session) return;
+    const r = refreshLogbook(session.ledger, todayIso());
+    if (!r.months && !r.editions && !r.removed) {
+      setNote(W(lg, "Ya estaban al día con tu libro.", "They were already up to date with your book."));
+      return;
+    }
+    commit(() => r.state, W(lg, "Bitácora actualizada", "Logbook refreshed"));
+    const parts: string[] = [];
+    if (r.months) parts.push(W(lg, `${r.months} ${r.months === 1 ? "mes" : "meses"}`, `${r.months} ${r.months === 1 ? "month" : "months"}`));
+    if (r.editions) parts.push(W(lg, `${r.editions} ${r.editions === 1 ? "año" : "años"}`, `${r.editions} ${r.editions === 1 ? "year" : "years"}`));
+    if (r.removed) parts.push(W(lg, `${r.removed} retiradas`, `${r.removed} retired`));
+    setNote(W(lg, `Actualizado: ${parts.join(" · ")}.`, `Refreshed: ${parts.join(" · ")}.`));
+  };
+  return (
+    <span className="lg-refresh">
+      <button type="button" className="lg-refresh-btn" data-anchor="log-refresh" onClick={run}>
+        <RefreshCw className="size-4" aria-hidden /> {W(lg, "Actualizar", "Refresh")}
+      </button>
+      <Explain
+        title={W(lg, "Actualizar tus tarjetas", "Refresh your cards")}
+        meaning={W(lg, "Rehace las tarjetas de tus meses y años cerrados con los datos que tu libro tiene hoy. Si importaste movimientos o corregiste un mes pasado, sus tarjetas lo reflejan al tocar este botón.", "It rebuilds the cards of your closed months and years with the data your book holds today. If you imported movements or fixed a past month, its cards show it when you tap this button.")}
+        formula={W(lg, "Las mismas tarjetas, compuestas otra vez desde tu libro.", "The same cards, composed again from your book.")}
+        implication={W(lg, "La fecha de conteo original se conserva y la tarjeta marca cuándo se actualizó. Lo que ya descargaste no cambia: esa imagen es tuya.", "The original count date stays, and the card marks when it was refreshed. What you already downloaded does not change: that image is yours.")}
+        label={W(lg, "Qué hace Actualizar", "What Refresh does")}
+      />
+      {note ? <span className="lg-refresh-note" role="status">{note}</span> : null}
+    </span>
+  );
+}
+
 export function BitacoraScreen() {
-  const { session, lang, has } = useFaro();
+  const { session, lang, has, commit } = useFaro();
   const lg: Lg = lang === "en" ? "en" : "es";
   const state = session?.ledger ?? null;
   const book = useMemo(() => (state ? logbookOf(state) : { months: {}, editions: {} }), [state]);
@@ -823,14 +867,14 @@ export function BitacoraScreen() {
                 <ChevronRight className={`size-4 lg-edition-chev${folders[y] ? " is-open" : ""}`} aria-hidden />
               </button>
             ) : (
-              <h3 className="lg-h">{W(lg, `Los meses de ${y}`, `The months of ${y}`)}<Explain
+              <h3 className="lg-h"><span>{W(lg, `Los meses de ${y}`, `The months of ${y}`)}</span><Explain
                     title={W(lg, "Las cifras de cada mes", "Each month's figures")}
-                    meaning={W(lg, "La cifra en oro es lo que te quedó ese mes: lo que entró menos lo que salió, con lo apartado ya dentro de la cuenta. Debajo del mes, la categoría que más se llevó y cuánto. El puerto es el lugar del mes en el año, y las tarjetas son las que ese mes guardó para ti.", "The gold figure is what was left that month: money in minus money out, with set-asides already counted. Under the month, the category that took the most and how much. The port is the month's place in the year, and the cards are the ones that month kept for you.")}
+                    meaning={W(lg, "La cifra en oro es lo que te quedó ese mes: lo que entró menos lo que salió, con lo apartado ya dentro de la cuenta. El puerto es el lugar del mes en el año, y las tarjetas son las que ese mes guardó para ti.", "The gold figure is what was left that month: money in minus money out, with set-asides already counted. The port is the month's place in the year, and the cards are the ones that month kept for you.")}
                     formula={W(lg, "Entró menos salió, mes a mes.", "In minus out, month by month.")}
 
-                    implication={W(lg, "Un mes en oro dejó algo; uno apretado se lee contra su categoría mayor.", "A gold month left something; a tight one reads against its biggest category.")}
+                    implication={W(lg, "Un mes en oro dejó algo; uno apretado se lee en sus tarjetas.", "A gold month left something; a tight one reads in its cards.")}
 
-                    label={W(lg, "Qué significan estas cifras", "What these figures mean")} /></h3>
+                    label={W(lg, "Qué significan estas cifras", "What these figures mean")} />{logbookStale(session!.ledger, todayIso()) ? <LogRefresh /> : null}</h3>
             )}
             {ed && folders[y] ? (
               <button type="button" className="lg-year-door" data-anchor="log-year-cards" onClick={() => setOpenYear(ed.year)}>
@@ -844,12 +888,12 @@ export function BitacoraScreen() {
               <>
                 {ed ? <h3 className="lg-h">{W(lg, `Los meses de ${y}`, `The months of ${y}`)}<Explain
                     title={W(lg, "Las cifras de cada mes", "Each month's figures")}
-                    meaning={W(lg, "La cifra en oro es lo que te quedó ese mes: lo que entró menos lo que salió, con lo apartado ya dentro de la cuenta. Debajo del mes, la categoría que más se llevó y cuánto. El puerto es el lugar del mes en el año, y las tarjetas son las que ese mes guardó para ti.", "The gold figure is what was left that month: money in minus money out, with set-asides already counted. Under the month, the category that took the most and how much. The port is the month's place in the year, and the cards are the ones that month kept for you.")}
+                    meaning={W(lg, "La cifra en oro es lo que te quedó ese mes: lo que entró menos lo que salió, con lo apartado ya dentro de la cuenta. El puerto es el lugar del mes en el año, y las tarjetas son las que ese mes guardó para ti.", "The gold figure is what was left that month: money in minus money out, with set-asides already counted. The port is the month's place in the year, and the cards are the ones that month kept for you.")}
                     formula={W(lg, "Entró menos salió, mes a mes.", "In minus out, month by month.")}
 
-                    implication={W(lg, "Un mes en oro dejó algo; uno apretado se lee contra su categoría mayor.", "A gold month left something; a tight one reads against its biggest category.")}
+                    implication={W(lg, "Un mes en oro dejó algo; uno apretado se lee en sus tarjetas.", "A gold month left something; a tight one reads in its cards.")}
 
-                    label={W(lg, "Qué significan estas cifras", "What these figures mean")} /></h3> : null}
+                    label={W(lg, "Qué significan estas cifras", "What these figures mean")} />{logbookStale(session!.ledger, todayIso()) ? <LogRefresh /> : null}</h3> : null}
                 <ul className="lg-month-list">
                   {ms.map((m) => <MonthRow key={m.month} m={m} lang={lg} onOpen={() => setOpenMonth(m.month)} />)}
                 </ul>
