@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.881",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "Lo que el libro sí sabe", en: "What the book does know" },
+    points: {
+      es: ["La tasa estimada se dice estimada, y lo que salió, quién no está y de qué pegue entró más ya contestan"],
+      en: ["An estimated rate is called an estimate, and outflows, who is not in the book and the biggest job now answer"],
+    },
+  },
+  {
     version: "1.3.880",
     date: "2026-12-11",
     level: "menor",

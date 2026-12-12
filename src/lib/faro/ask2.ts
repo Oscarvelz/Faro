@@ -21044,7 +21044,7 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
   // Crédito nuevo.
   if (/(prestamo (pa|para) pagar|otra tarjeta|tarjeta me conviene sacar|con cual tarjeta pago|dejo de pagar una|nuevo prestamo)/.test(folded)) {
     return r("deudas", L(c.lang,
-      `Con tus datos, sin venderte nada: debes ${c.money(deuda)}${cara?.aprBps ? ` y tu tasa más cara es ${(cara.aprBps / 100).toFixed(cara.aprBps % 100 ? 2 : 0)}%` : ""}. Un préstamo o una tarjeta nueva solo te sirve si su tasa de verdad, con cargos dentro, queda por debajo de eso y si la deuda vieja muere el mismo día; si no, es la misma deuda con otro nombre y un pago más. Qué producto sacar no te lo fallo yo: eso es del banco y de tu crédito. Y dejar de pagar una es lo que más caro sale, en cargos y en crédito.${ojo}`,
+      `Con tus datos, sin venderte nada: debes ${c.money(deuda)}${cara?.aprBps ? ` y tu tasa más cara es ${(cara.aprBps / 100).toFixed(cara.aprBps % 100 ? 2 : 0)}%${cara.aprGuess ? " (la que la app estima, porque esa tarjeta no trae tasa anotada)" : ""}` : ""}. Un préstamo o una tarjeta nueva solo te sirve si su tasa de verdad, con cargos dentro, queda por debajo de eso y si la deuda vieja muere el mismo día; si no, es la misma deuda con otro nombre y un pago más. Qué producto sacar no te lo fallo yo: eso es del banco y de tu crédito. Y dejar de pagar una es lo que más caro sale, en cargos y en crédito.${ojo}`,
       `With your data, selling you nothing: you owe ${c.money(deuda)}${cara?.aprBps ? ` and your priciest rate is ${(cara.aprBps / 100).toFixed(0)}%` : ""}. A new loan or card only serves you if its true rate, fees inside, lands below that and the old debt dies the same day. Which product to take isn't mine to rule.${ojo}`),
       [{ label: L(c.lang, "Deuda", "Debt"), minor: deuda }], "cobros.debo", deudas.length);
   }
@@ -21092,7 +21092,7 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
   if (/(deuda ataco|extra,? a que deuda|deuda es la peor|me esta matando|abonar a la tarjeta|liquidar la tarjeta|que hago con estas deudas|empiezo con lo que debo|deuda mas cara)/.test(folded)) {
     if (!cara) return r("deudas", L(c.lang, "No tienes deudas con saldo en tu libro.", "You have no debts with a balance."), [], "cobros.debo", 0);
     return r("deudas", L(c.lang,
-      `La que te está costando de verdad es ${cara.name}: ${c.money(cara.left)}${cara.aprBps ? ` al ${(cara.aprBps / 100).toFixed(cara.aprBps % 100 ? 2 : 0)}%` : ""}${cara.monthlyInterest ? `, unos ${c.money(cara.monthlyInterest)} de interés cada mes que sigue viva` : ""}. ${monto ? `Esos ${c.money(monto)} extra ahí son los que más interés te ahorran. ` : ""}Atacarla primero es lo que tu libro respalda; si prefieres matar la más chica para respirar, también es una ruta de verdad y es tuya.${ojo}`,
+      `La que te está costando de verdad es ${cara.name}: ${c.money(cara.left)}${cara.aprBps ? ` al ${(cara.aprBps / 100).toFixed(cara.aprBps % 100 ? 2 : 0)}%${cara.aprGuess ? " (estimada por la app: esa tarjeta no trae tasa anotada)" : ""}` : ""}${cara.monthlyInterest ? `, unos ${c.money(cara.monthlyInterest)} de interés cada mes que sigue viva` : ""}. ${monto ? `Esos ${c.money(monto)} extra ahí son los que más interés te ahorran. ` : ""}Atacarla primero es lo que tu libro respalda; si prefieres matar la más chica para respirar, también es una ruta de verdad y es tuya.${ojo}`,
       `The one truly costing you is ${cara.name}: ${c.money(cara.left)}${cara.monthlyInterest ? `, about ${c.money(cara.monthlyInterest)} of interest every month it lives` : ""}.${ojo}`),
       deudas.slice(0, 4).map((d) => ({ label: d.name, minor: d.left })), "cobros.debo", deudas.length);
   }
@@ -21224,6 +21224,67 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
       `This is what you have, with your figures: your leftover is ${c.money(queda)}, ${c.money(guardado)} saved and ${c.money(deuda)} of debt. The month subtraction stands at ${c.money(qf.base)} and ${c.money(qf.duesRest + qf.reserve)} is already reserved.`),
       [{ label: L(c.lang, "Queda", "Left"), minor: queda }, { label: L(c.lang, "Guardado", "Saved"), minor: guardado }, { label: L(c.lang, "Deuda", "Debt"), minor: -deuda }], "central.queda", 1);
   }
+  // Ola 881 (cacería 2026-12-12): lo que salió, con su camino de ausencia.
+  if (/(cuanto salio|cuanto ha salido|cuanto se fue este mes|how much went out)/.test(folded)) {
+    return r("historia", L(c.lang,
+      s.expense > 0 ? `Este mes salieron ${c.money(s.expense)} entre gastos, apartados y deudas. Entraron ${c.money(s.income)}, así que la resta del mes va en ${c.money(s.income - s.expense)}.` : `Este mes no ha salido nada: no tienes ni un movimiento de salida anotado.`,
+      s.expense > 0 ? `${c.money(s.expense)} went out this month across spending, set-asides and debts. ${c.money(s.income)} came in, so the month subtraction stands at ${c.money(s.income - s.expense)}.` : `Nothing has gone out this month: you have no outgoing movement recorded.`),
+      [{ label: L(c.lang, "Salió", "Went out"), minor: -s.expense }, { label: L(c.lang, "Entró", "Came in"), minor: s.income }], "historial.stream", 1);
+  }
+  // Ola 881: el vencimiento de la tarjeta cuando no hay tarjeta.
+  if (/(cuando vence mi tarjeta|cuando vence la tarjeta|when does my card)/.test(folded) && !deudas.some((d) => d.card)) {
+    return r("calendario", L(c.lang,
+      "En tu libro no hay ninguna tarjeta anotada, así que no hay vencimiento que mirar. Cuando anotes una con su día de corte, esa fecha te la digo de tu libro.",
+      "Your book holds no recorded card, so there is no due date to look at. Once you record one with its cut-off day, I'll tell you that date from your book."),
+      [], "cobros.debo", 0);
+  }
+  // Ola 881: quién me prestó, leído del libro.
+  if (/(quien me presto|quien me ha prestado|who lent me)/.test(folded)) {
+    const prestaron = peopleOf(c.state, "owe", c.today);
+    return r("identidad", L(c.lang,
+      prestaron.length ? `En tu libro, te prestó ${prestaron.map((p) => `«${p.name}»`).join(", ")}: a ${prestaron.length === 1 ? "esa persona" : "esas personas"} les debes tú.` : "En tu libro nadie te ha prestado dinero: no tienes préstamos recibidos anotados. Lo que sí hay es gente que te debe a ti.",
+      prestaron.length ? `In your book, ${prestaron.map((p) => `"${p.name}"`).join(", ")} lent you money: you owe them.` : "Nobody has lent you money in your book: you have no received loans recorded. What there is, is people who owe you."),
+      [], "historial.stream", 0);
+  }
+  // Ola 881: la persona que no está en el libro se declara, no se calla.
+  {
+    const mNom = /(?:el|la) ([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?: [A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)/.exec(raw);
+    if (mNom && /(cuanto debe|cuanto me debe|ya me pago|cuando me paga|cuanto me pago|sigue debiendo|tiene mas deudas|se atraso|se cerro lo de|en que fecha le paga|cuando le devuelve|quien me presto)/.test(folded)) {
+      const nom = mNom[1]!;
+      const conocidos = new Set<string>();
+      for (const p of c.state.people ?? []) conocidos.add(foldQ(p.name));
+      for (const p of peopleOf(c.state, "owed", c.today)) conocidos.add(foldQ(p.name));
+      for (const p of peopleOf(c.state, "owe", c.today)) conocidos.add(foldQ(p.name));
+      for (const p of c.state.remitPeople ?? []) conocidos.add(foldQ(p.name));
+      if (!conocidos.has(foldQ(nom))) {
+        return r("identidad", L(c.lang,
+          `«${nom}» no está en tu libro: no tiene préstamos, deudas ni pagos anotados contigo. Si me lo anotas, lo que preguntes de esa persona te lo contesto con sus cifras.`,
+          `"${nom}" is not in your book: no loans, debts or payments recorded with you. Record them and I'll answer about that person with their figures.`),
+          [], "historial.stream", 0);
+      }
+    }
+  }
+  // Ola 881: el pegue del que más entró.
+  if (/(de cual pegue|que pegue me (entro|dejo) mas|which job (paid|brought) me? ?(the )?most)/.test(folded)) {
+    const inc = allLines(c).filter((l) => l.monthKey === c.key && (l.kind === "income-fixed" || l.kind === "income-variable"));
+    if (!inc.length) return r("ingreso", L(c.lang, "Este mes no tienes ningún ingreso anotado, así que no hay pegue del que haya entrado más.", "You have no income recorded this month, so there is no job that brought in the most."), [], "historial.stream", 0);
+    const porConcepto = new Map<string, number>();
+    for (const l of inc) { const k = l.concept || c.names.cat(l.categoryId); porConcepto.set(k, (porConcepto.get(k) ?? 0) + convertMinor(l.amountMinor, l.currency, c.display, c.rateE4)); }
+    const top = [...porConcepto.entries()].sort((a, b) => b[1] - a[1])[0]!;
+    return r("ingreso", L(c.lang,
+      `De «${top[0]}» fue de lo que más entró este mes: ${c.money(top[1])}${porConcepto.size > 1 ? `, de ${porConcepto.size} entradas distintas` : ""}. En total entraron ${c.money(s.income)}.`,
+      `"${top[0]}" brought in the most this month: ${c.money(top[1])}. In total, ${c.money(s.income)} came in.`),
+      [{ label: top[0], minor: top[1] }], "historial.stream", inc.length);
+  }
+  // Ola 881: el trato fuera del repertorio, con respuesta corta.
+  {
+    const f = folded.trim().replace(/^[¿¡]+/, "").replace(/[?¿!¡.]+$/, "");
+    if (/^(estas ahi|me escuchas|me oyes|sigues ahi|hay alguien ahi)$/.test(f)) return r("social", L(c.lang, "Aquí estoy. Dime qué miramos de tu dinero.", "I'm here. Tell me what to look at in your money."), [], "asesor.lectura", 0);
+    if (/^(me ayudas|puedes ayudarme|ayudame|necesito ayuda|help me)$/.test(f)) return r("social", L(c.lang, "Claro. Puedo mirar tu libro entero: cuánto te queda, qué debes, qué viene y en qué se fue. Dime por dónde empezamos.", "Of course. I can look across your whole book: what you have left, what you owe, what's coming and where it went. Tell me where to start."), [], "asesor.lectura", 0);
+    if (/^(feliz dia|que tengas buen dia|buen dia para ti|have a good day)$/.test(f)) return r("social", L(c.lang, "Igualmente, que tengas un buen día. Aquí sigo cuando quieras mirar tu libro.", "Same to you, have a good day. I'm here when you want to look at your book."), [], "asesor.lectura", 0);
+    if (/^(nos vemos( manana| luego| despues)?|buenas noches( descansa)?|descansa|hasta manana|see you|good night)$/.test(f)) return r("social", L(c.lang, "Nos vemos. Tu libro queda como lo dejaste, y aquí sigo cuando vuelvas.", "See you. Your book stays as you left it, and I'm here when you're back."), [], "asesor.lectura", 0);
+    if (/^(disculpa( la molestia)?|perdona( la molestia)?|perdon la molestia|sorry to bother you)$/.test(f)) return r("social", L(c.lang, "No es molestia ninguna. Dime, te escucho.", "No bother at all. Tell me, I'm listening."), [], "asesor.lectura", 0);
+  }
   // La continuación huérfana se aclara con la cifra en la mano, nunca se adivina ni se calla.
   if (/^(y la otra|y si es menos|seguro|que pasa si no lo hago|y si gano mas|comparado con que|entonces que hago|y eso|y ahora)\??$/.test(folded.trim())) {
     return r("sintesis", L(c.lang,
@@ -21280,7 +21341,7 @@ function opina864(c: Ctx, folded: string, raw: string): BankResult | null {
     const cara = [...deudas].sort((a, b) => (b.aprBps ?? 0) - (a.aprBps ?? 0) || b.monthlyInterest - a.monthlyInterest)[0]!;
     const chica = [...deudas].sort((a, b) => a.left - b.left)[0]!;
     return r("deudas", L(c.lang,
-      `Con tus datos, la que más te cuesta es ${cara.name}: ${c.money(cara.left)}${cara.aprBps ? ` al ${(cara.aprBps / 100).toFixed(cara.aprBps % 100 ? 2 : 0)}%` : ""}${cara.monthlyInterest ? `, unos ${c.money(cara.monthlyInterest)} de interés al mes` : ""}. Atacarla primero es lo que menos interés paga en el camino; la más chica, ${chica.name} con ${c.money(chica.left)}, es la que más rápido desaparece. Puedes con cualquiera de las dos rutas; cuál debes tomar lo decides tú, porque una pesa en dinero y la otra en ánimo.${ojo}`,
+      `Con tus datos, la que más te cuesta es ${cara.name}: ${c.money(cara.left)}${cara.aprBps ? ` al ${(cara.aprBps / 100).toFixed(cara.aprBps % 100 ? 2 : 0)}%${cara.aprGuess ? " (estimada por la app: esa tarjeta no trae tasa anotada)" : ""}` : ""}${cara.monthlyInterest ? `, unos ${c.money(cara.monthlyInterest)} de interés al mes` : ""}. Atacarla primero es lo que menos interés paga en el camino; la más chica, ${chica.name} con ${c.money(chica.left)}, es la que más rápido desaparece. Puedes con cualquiera de las dos rutas; cuál debes tomar lo decides tú, porque una pesa en dinero y la otra en ánimo.${ojo}`,
       `With your data, the one costing you most is ${cara.name}: ${c.money(cara.left)}${cara.aprBps ? ` at ${(cara.aprBps / 100).toFixed(cara.aprBps % 100 ? 2 : 0)}%` : ""}${cara.monthlyInterest ? `, about ${c.money(cara.monthlyInterest)} of interest a month` : ""}. Attacking it first pays the least interest on the way; the smallest, ${chica.name} at ${c.money(chica.left)}, is the one that disappears fastest. You can afford either route; which you should take is yours to decide, because one weighs in money and the other in spirit.${ojo}`),
       deudas.slice(0, 4).map((d) => ({ label: d.name, minor: d.left })), "cobros.debo", deudas.length);
   }
