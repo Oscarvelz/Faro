@@ -6224,6 +6224,10 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.885 — 2026-12-12
+
+La persona ausente, entera, y los cuatro restos de la verificación de la 884: la persona que no está en el libro se declara también tras «del» («¿sigue vivo el préstamo del Primo?», «sin contar el cobro del Primo, ¿qué pago viene?», «¿cuándo le devuelve el Primo su dinero?»); la continuación «¿y cuántos fueron en total?» se sirve como el conteo entero que es; la nota ata a su línea (la nombrada sin nota declara su ausencia, la que no existe se declara fuera del libro, la lista y la nota única nombran a su autora, y la puerta del plan cede su «qué nota» a la nota de verdad); la lista por autora oye «qué pago anoto» en su forma reparada; y prestarle oye «prestar», la forma que la reparación deja, en todos los estados del libro. Fuente 7bd52c6.
+
 ## 1.3.884 — 2026-12-12
 
 Los restos de la verificación de la cadena, curados: la frecuencia deíctica y la recurrencia genérica contestan, la nota se ata a la línea pedida y dice quién la anotó, la autoría se lista por autora y se atribuye por línea, el dictado pegado «Aquiéneslesdebo» se oye, la forma de usted recibe su respuesta honesta, el saldo del préstamo del mes pasado se lee de su fecha y el de dentro de un año se proyecta declarándolo, el límite oye su forma reparada, cambiar para ahorrar con cifra contesta y prestarle a quien no está en el libro se mide contra la Queda.
