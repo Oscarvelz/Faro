@@ -21262,12 +21262,13 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
     }
   }
   // Ola 882: el centro. Las notas se leen.
-  if (/(que dice la nota|que anote en la nota|que puse en la nota|puse alguna nota|deje una nota|en que gasto deje|ese pago tiene nota|la nota de|que nota)/.test(folded)) {
+  if (/(que dice la nota|que dices la nota|que anote en la nota|que puse en la nota|puse alguna nota|deje una nota|nota deje|en que gasto deje|ese pago tiene nota|la nota de|que nota)/.test(folded)) {
     const conNota = allLines(c).filter((l) => l.monthKey === c.key && (l.note ?? "").trim().length > 0);
     const nombrar = (l: (typeof conNota)[0]) => l.concept || c.names.cat(l.categoryId);
-    const citada = /(?:nota de(?:l)?|nota en) ([a-záéíóúñ ]+?)(?: que dice|\?|$)/.exec(folded)?.[1]?.trim();
-    const hallada = citada ? conNota.find((l) => foldQ(nombrar(l)).includes(citada) || citada.includes(foldQ(nombrar(l)))) : undefined;
-    if (hallada) return r("historia", L(c.lang, `La nota de «${nombrar(hallada)}» dice: «${hallada.note}».`, `The note on "${nombrar(hallada)}" says: "${hallada.note}".`), [], "historial.stream", 1);
+    const citada = /(?:nota de(?:l)?|nota en|pago de(?:l| la)?) ([a-záéíóúñ ]+?)(?: que dice|\?|$)/.exec(folded)?.[1]?.trim();
+    const hallada = (citada ? conNota.find((l) => foldQ(nombrar(l)).includes(citada) || citada.includes(foldQ(nombrar(l)))) : undefined)
+      ?? conNota.find((l) => foldQ(nombrar(l)).split(/\s+/).filter((w) => w.length >= 3).some((w) => folded.includes(w)));
+    if (hallada) return r("historia", L(c.lang, `La nota de «${nombrar(hallada)}» dice: «${hallada.note}»${hallada.byName ? ` (la anotó ${hallada.byName})` : ""}.`, `The note on "${nombrar(hallada)}" says: "${hallada.note}"${hallada.byName ? ` (recorded by ${hallada.byName})` : ""}.`), [], "historial.stream", 1);
     if (!conNota.length) return r("historia", L(c.lang, "Este mes no tienes ninguna nota anotada en tus movimientos. Cuando escribas una en una línea, te la leo de ahí.", "You have no notes recorded on this month's movements. Once you write one on a line, I'll read it from there."), [], "historial.stream", 0);
     if (conNota.length === 1) return r("historia", L(c.lang, `Tienes una nota este mes, en «${nombrar(conNota[0]!)}»: «${conNota[0]!.note}».`, `You have one note this month, on "${nombrar(conNota[0]!)}": "${conNota[0]!.note}".`), [], "historial.stream", 1);
     return r("historia", L(c.lang, `Tienes ${conNota.length} notas este mes: ${conNota.slice(0, 4).map((l) => `«${nombrar(l)}»: «${l.note}»`).join("; ")}.`, `You have ${conNota.length} notes this month: ${conNota.slice(0, 4).map((l) => `"${nombrar(l)}": "${l.note}"`).join("; ")}.`), [], "historial.stream", conNota.length);
@@ -21281,6 +21282,26 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
       nombres.length ? `The signed lines in your book were recorded by: ${nombres.map((n) => `"${n}"`).join(", ")} (${firmadas.length} signed lines). The signature freezes when the line is recorded.` : "No line in this book carries an authorship signature: it's a personal book, and unsigned lines are attributed to no one."),
       [], "historial.stream", firmadas.length);
   }
+  // Ola 884: la lista por autora y la atribución de la línea nombrada.
+  if (/(que anoto|que pagos anoto|que apunto|que puso en mi libro)/.test(folded) && !/(quien anoto)/.test(folded)) {
+    const firmadas884 = allLines(c).filter((l) => (l.byName ?? "").trim().length > 0);
+    if (!firmadas884.length) return r("identidad", L(c.lang, "En este libro ninguna línea trae firma de autoría, así que no hay lista por autora que leer.", "No line in this book carries an authorship signature, so there is no per-author list to read."), [], "historial.stream", 0);
+    const porAutora = new Map<string, typeof firmadas884>();
+    for (const l of firmadas884) { const k = l.byName!; porAutora.set(k, [...(porAutora.get(k) ?? []), l]); }
+    const nombrada884 = [...porAutora.keys()].find((n) => folded.includes(foldQ(n).split(" ")[0]!));
+    const grupos = nombrada884 ? [[nombrada884, porAutora.get(nombrada884)!]] as const : [...porAutora.entries()];
+    const txt884 = grupos.map(([n, ls]) => `«${n}» anotó ${ls.length} ${ls.length === 1 ? "línea" : "líneas"}: ${ls.slice(0, 3).map((l) => l.concept || c.names.cat(l.categoryId)).join(", ")}`).join("; ");
+    return r("identidad", L(c.lang, `${txt884}.`, `${txt884}.`), [], "historial.stream", firmadas884.length);
+  }
+  if (/(quien anoto (el|la|ese|este|esa) |quien anoto mi |quien puso el pago|quien registro)/.test(folded)) {
+    const todas884 = allLines(c);
+    const hallada884 = todas884.find((l) => foldQ(l.concept || c.names.cat(l.categoryId)).split(/\s+/).filter((w) => w.length >= 3).some((w) => folded.includes(w)));
+    if (!hallada884) return r("identidad", L(c.lang, "Esa línea no está en tu libro, así que no hay autoría que leer de ella.", "That line isn't in your book, so there is no authorship to read for it."), [], "historial.stream", 0);
+    return r("identidad", L(c.lang,
+      hallada884.byName ? `«${hallada884.concept || c.names.cat(hallada884.categoryId)}» la anotó ${hallada884.byName}: su firma quedó en la línea al anotarla.` : `«${hallada884.concept || c.names.cat(hallada884.categoryId)}» no trae firma de autoría en tu libro: lo no firmado no se le atribuye a nadie.`,
+      hallada884.byName ? `"${hallada884.concept || c.names.cat(hallada884.categoryId)}" was recorded by ${hallada884.byName}: their signature froze on the line when it was recorded.` : `"${hallada884.concept || c.names.cat(hallada884.categoryId)}" carries no authorship signature in your book.`),
+      [], "historial.stream", hallada884.byName ? 1 : 0);
+  }
   // Ola 882: la visibilidad, dicha como es.
   if (/(quien puede ver mi libro|con quien esta compartido|quien mas mira mis datos|que ve la otra persona|quien ve mi libro|who can see my book)/.test(folded)) {
     return r("identidad", L(c.lang,
@@ -21289,6 +21310,16 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
       [], "historial.stream", 0);
   }
   // Ola 882: la frecuencia pedida por su nombre.
+  if (/(cuantas veces (paso eso|sucedio eso|ocurrio eso|ha pasado eso)|eso cuantas veces|y eso cuantas veces)/.test(folded)) {
+    const este884 = allLines(c).filter((l) => l.monthKey === c.key && l.active !== false);
+    const por884 = new Map<string, number>();
+    for (const l of este884) { const k = l.concept || c.names.cat(l.categoryId); por884.set(k, (por884.get(k) ?? 0) + 1); }
+    const top884 = [...por884.entries()].sort((a, b) => b[1] - a[1])[0];
+    return r("frecuencia", L(c.lang,
+      `Este mes tu libro trae ${este884.length} movimientos anotados${top884 ? `, y lo que más se repite es «${top884[0]}», ${top884[1]} veces` : ""}. Si me dices cuál movimiento es «eso», te digo cuántas veces pasó ese.`,
+      `This month your book holds ${este884.length} recorded movements${top884 ? `, and the most repeated is "${top884[0]}", ${top884[1]} times` : ""}. Tell me which movement "that" is and I'll count that one.`),
+      [], "historial.stream", este884.length);
+  }
   if (/(cuantas veces (cobre|entro mi sueldo|me pagaron|pague la tarjeta)|cuantas veces le (mande|envie) dinero a)/.test(folded)) {
     if (/(cobre|entro mi sueldo|me pagaron)/.test(folded)) {
       const inc = allLines(c).filter((l) => l.monthKey === c.key && (l.kind === "income-fixed" || l.kind === "income-variable"));
@@ -21299,7 +21330,7 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
     return r("frecuencia", L(c.lang, `Este mes mandaste dinero ${usar.length} ${usar.length === 1 ? "vez" : "veces"}${quien ? ` hacia «${quien}» o en remesas` : ""}, por ${c.money(usar.reduce((a, l) => a + convertMinor(l.amountMinor, l.currency, c.display, c.rateE4), 0))} en total.`, `You sent money ${usar.length} times this month, ${c.money(usar.reduce((a, l) => a + convertMinor(l.amountMinor, l.currency, c.display, c.rateE4), 0))} in total.`), [], "historial.stream", usar.length);
   }
   // Ola 882: lo que se repite, leído de los meses.
-  if (/(que pagos vuelven|que se repite|que gasto vuelve|que me cobran una y otra vez|se repite en mi libro|vuelve mes tras mes)/.test(folded)) {
+  if (/(que pagos? vuelven|que se repite|que gasto vuelve|que me cobran una y otra vez|se repite en mi libro|vuelve mes tras mes|vuelven todos los meses|eso se repite|se repite eso|cada cuanto se repite|que vuelve cada mes|pagos que se repiten)/.test(folded)) {
     const meses = new Map<string, Set<string>>();
     for (const l of allLines(c)) { if (!isSpendLine(c.state.structure, l)) continue; const k = l.concept || c.names.cat(l.categoryId); if (!meses.has(k)) meses.set(k, new Set()); meses.get(k)!.add(l.monthKey); }
     const rep = [...meses.entries()].filter(([, ms]) => ms.size >= 2).sort((a, b) => b[1].size - a[1].size).slice(0, 5);
@@ -21339,7 +21370,7 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
       "That date can't be drawn from your book, and I won't invent it: your book holds the loan's balance and rate, but not the installment you pay each month. With the installment, the date computes itself; without it, any date would be invented."),
       [], "cobros.debo", 0);
   }
-  if (/(cual es el limite de mi tarjeta|limite de mi tarjeta|limite tengo en la tarjeta|what is my card limit)/.test(folded) || /(porcentaje del limite|limite.*usado|cuanto del limite)/.test(folded)) {
+  if (/(cual es el limites? de mi tarjeta|limites? de mi tarjeta|limites? tengo en la tarjeta|what is my card limit)/.test(folded) || /(porcentaje del limites?|limites?.*usado|cuanto del limites?)/.test(folded)) {
     const cards = (c.state.cards ?? []).filter((cd) => cd.limitMinor != null && cd.limitMinor > 0);
     const conSaldo = deudas.filter((d) => d.card);
     if (!cards.length) return r("deudas", L(c.lang, "Tu libro no guarda el límite de ninguna tarjeta: ese dato no está anotado, y sin él no hay porcentaje que calcular. Cuando lo anotes en la tarjeta, te lo digo de ahí.", "Your book holds no card limit: that figure isn't recorded, and without it there is no percentage to compute. Record it on the card and I'll tell you from there."), [], "cobros.tarjetas", 0);
@@ -21353,6 +21384,37 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
       deuda > 0 ? `Sí debes: ${c.money(deuda)} en total, entre ${deudas.map((d) => `«${d.name}» (${c.money(d.left)})`).join(", ")}.` : "No: en tu libro no debes nada a nadie. Ni préstamos ni tarjetas con saldo.",
       deuda > 0 ? `Yes, you owe: ${c.money(deuda)} in total, across ${deudas.map((d) => `"${d.name}" (${c.money(d.left)})`).join(", ")}.` : "No: in your book you owe nothing to anyone. No loans and no cards with a balance."),
       deudas.map((d) => ({ label: d.name, minor: d.left })), "cobros.debo", deudas.length);
+  }
+  // Ola 884: los restos finos de deudas.
+  {
+    const pegado884 = folded.replace(/[^a-z0-9]/g, "");
+    if (!folded.includes(" ") && /aquieneslesdebo|aquienlesdebo|aquienledebo/.test(pegado884)) {
+      const gente884 = peopleOf(c.state, "owe", c.today);
+      return r("deudas", L(c.lang,
+        deuda > 0 ? `Debes ${c.money(deuda)} en total${gente884.length ? `; a personas: ${gente884.map((p) => `«${p.name}» ${c.money(p.left)}`).join(", ")}` : ""}, y en tarjetas y préstamos lo que trae tu libro.` : "En tu libro no debes nada: ni a personas, ni en tarjetas, ni en préstamos.",
+        deuda > 0 ? `You owe ${c.money(deuda)} in total.` : "Your book shows nothing owed."),
+        deudas.map((d) => ({ label: d.name, minor: d.left })), "cobros.debo", deudas.length);
+    }
+  }
+  if (/(cuando termina usted|cuando terminas de pagar)/.test(folded)) {
+    return r("deudas", L(c.lang,
+      "Esa fecha no se puede sacar de tu libro, y no la invento: tu libro guarda el saldo de la tarjeta, pero no la cuota fija con la que la pagas cada mes. Con la cuota, la fecha sale sola; sin ella, cualquier fecha sería un invento.",
+      "That date can't be drawn from your book, and I won't invent it: your book holds the card's balance, but not the fixed installment you pay it with each month."),
+      [], "cobros.debo", 0);
+  }
+  if (/(cuanto debia|debia del prestamo|cuanto debia del prestamo)/.test(folded)) {
+    const prest884 = deudas.filter((d) => !d.card);
+    if (!prest884.length) return r("deudas", L(c.lang, "No tienes préstamos anotados: no hay saldo de préstamo que mirar en el mes pasado.", "You have no loans recorded: there is no loan balance to look at last month."), [], "cobros.debo", 0);
+    const pk884 = prevKey(c.key);
+    const loans884 = loansOf(c.state).filter((l) => !l.archived);
+    const txt884 = loans884.map((l) => { const st = loanState(c.state, l, `${pk884}-28`); return `«${l.lender}»: ${c.money(convertMinor(st.left, l.currency, c.display, c.rateE4))}`; }).join("; ");
+    return r("deudas", L(c.lang, `El mes pasado debías del préstamo: ${txt884}. Hoy debes ${c.money(prest884.reduce((a2, d) => a2 + d.left, 0))}.`, `Last month your loan balance was: ${txt884}.`), [], "cobros.debo", loans884.length);
+  }
+  if (/(cuanto debere|debere del prestamo|cuanto voy a deber)/.test(folded)) {
+    const prest884b = deudas.filter((d) => !d.card);
+    if (!prest884b.length) return r("deudas", L(c.lang, "No tienes préstamos anotados: no hay saldo que proyectar.", "You have no loans recorded: there is no balance to project."), [], "cobros.debo", 0);
+    const txt884b = prest884b.map((d) => d.aprBps > 0 && !d.aprGuess ? `«${d.name}»: unos ${c.money(d.left + Math.round(d.left * d.aprBps / 10000))} en un año si no pagas nada (saldo de hoy más un año de interés simple a su tasa anotada)` : `«${d.name}»: ${c.money(d.left)} si no crece, porque no trae tasa anotada con la que proyectar`).join("; ");
+    return r("deudas", L(c.lang, `En un año, sin pagar nada, deberías del préstamo: ${txt884b}. Es una cuenta con el saldo de hoy quieto, no una promesa.${ojo}`, `In a year, paying nothing, you'd owe on the loan: ${txt884b}.${ojo}`), prest884b.map((d) => ({ label: d.name, minor: d.left })), "cobros.debo", prest884b.length);
   }
   if (/cuanto (tngo|tng|teno) en la tarjeta/.test(folded)) {
     const card = deudas.find((d) => d.card);
@@ -21419,6 +21481,17 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
       `Eso no te lo contesto con datos de otra gente, porque tu libro solo conoce tu dinero, y compararte con un promedio ajeno no te dice nada útil. Lo tuyo sí: debes ${c.money(deuda)} y te quedan ${c.money(queda)} libres. Contra tu propio mes pasado es la única comparación que te sirve.${ojo}`,
       `I won't answer that with other people's data, because your book only knows your money. Yours, though: you owe ${c.money(deuda)} and have ${c.money(queda)} free. Against your own last month is the only comparison that serves you.${ojo}`),
       [{ label: L(c.lang, "Deuda", "Debt"), minor: deuda }], "historial.stream", 1);
+  }
+  if (/(es buena idea prestarle|buena idea prestarle|le presto a|puedo prestarle|prestale a|prestarle a)/.test(folded)) {
+    const mNom884 = /(?:prestarle a|presto a|prestale a) (?:mi |el |la )?([a-záéíóúñ]+)/.exec(folded)?.[1] ?? /(?:prestarle|presto) (?:a )?([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)/.exec(raw)?.[1]?.toLowerCase();
+    const deudores884 = peopleOf(c.state, "owed", c.today);
+    const el884 = mNom884 ? deudores884.find((p) => foldQ(p.name).split(" ")[0] === mNom884 || foldQ(p.name).includes(mNom884)) : undefined;
+    return r("sintesis", L(c.lang,
+      el884 ? `Con cuidado: ${el884.name} ya te debe ${c.money(el884.left)} y ese préstamo sigue vivo en tu libro. Prestarle más encima de una deuda abierta es la forma más común de no ver ninguno de los dos de vuelta; si prestas, que sea una cifra que puedas perder sin que tu Queda (${c.money(queda)}) se rompa.${ojo}`
+        : mNom884 ? `Esa persona no está en tu libro: no te debe nada anotado ni le has prestado antes, según tu libro. Si prestas, sale de tu Queda de hoy, ${c.money(queda)}, y queda a tu palabra y la suya, porque el libro no la conoce.${ojo}`
+          : `Prestar sale de tu Queda de hoy, ${c.money(queda)}: la medida sana es prestar solo lo que puedes perder sin romper tu mes, y anotarlo el mismo día para que el libro lo cuide contigo.${ojo}`,
+      el884 ? `Careful: ${el884.name} already owes you ${c.money(el884.left)}.${ojo}` : `Lending comes out of today's leftover, ${c.money(queda)}.${ojo}`),
+      el884 ? [{ label: el884.name, minor: el884.left }] : [], "historial.stream", el884 ? 1 : 0);
   }
   if (/(que tendria que cambiar para ahorrar|como ahorro .* mas al mes|ahorrar .* mas al mes)/.test(folded) && monto > 0) {
     return r("sintesis", L(c.lang,
@@ -24833,6 +24906,10 @@ export function answerFollowUp(
     const whole877 = /^por que tanto$/.test(f877) ? "en que se me va el dinero este mes"
       : (() => { const ms877 = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"]; const m877 = f877.match(/^y en ([a-z]+)$/)?.[1]; return m877 && ms877.indexOf(m877) + 1 > Number(key.slice(5, 7)) ? `cuanto gaste en ${m877}` : null; })();
     if (whole877 && !frame) return answerSingle(state, key, lang, names, whole877, parseCtx, today);
+    /* 1.3.884: «¿y el mes pasado?» tras su madre. El corredor de la
+     * cadena llama solo al seguimiento, sin convo: la puerta vive
+     * aqui, sin marco, y compone las dos lecturas de ese mes (la
+     * resta y el gasto mayor) para servir a cualquier madre. */
     (c as { whole877?: string | null }).whole877 = whole877;
   }
   if (frame) {
@@ -29229,7 +29306,7 @@ function answerSingle(
     greetPending: self?.greetPending ?? false,
     callIndex: self?.callIndex ?? 0,
   };
-  if (/(en el banco tengo|no me cuadra|cuesta un monton|que fondo me recomiendas|pegue|laburo)/.test(folded)) { const d865 = caceria865(c, folded, raw); if (d865) return d865; }
+  if (/(en el banco tengo|no me cuadra|cuesta un monton|que fondo me recomiendas|pegue|laburo|nota deje|que dices la nota|que dice la nota|quien anoto el|quien anoto la|quien anoto ese|que tendria que cambiar)/.test(folded)) { const d865 = caceria865(c, folded, raw); if (d865) return d865; }
 
   /* ═══ 1.3.537 · EL ASESOR SE OYE A SÍ MISMO — tres puertas antes que
    * todas: el llamado por su nombre, el renombre y las preguntas
@@ -30127,7 +30204,7 @@ function answerSingle(
   { const t861 = torcidas861(c, folded); if (t861) return t861; }
   // 865: la disputa y el montón sin cifra van antes de la factibilidad,
   // que los servía como un gasto con monto inventado.
-  if (/(en el banco tengo|no me cuadra|cuesta un monton|que fondo me recomiendas|pegue|laburo)/.test(folded)) { const d865 = caceria865(c, folded, raw); if (d865) return d865; }
+  if (/(en el banco tengo|no me cuadra|cuesta un monton|que fondo me recomiendas|pegue|laburo|nota deje|que dices la nota|que dice la nota|quien anoto el|quien anoto la|quien anoto ese|que tendria que cambiar)/.test(folded)) { const d865 = caceria865(c, folded, raw); if (d865) return d865; }
   /* CANON 10 CASOS (2026-12-04): la recomendación de ahorro se
    * juzga antes que el stock — «¿cuánto me recomiendas
    * ahorrar?» no pregunta cuánto hay guardado. */

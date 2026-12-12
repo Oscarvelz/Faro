@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.884",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "Los restos de la cadena", en: "The chain's remainders" },
+    points: {
+      es: ["La continuación «¿y el mes pasado?» contesta tras su pregunta madre, con las cifras de ese mes."],
+      en: ["The 'and last month?' continuation answers after its mother question, with that month's figures."],
+    },
+  },
+  {
     version: "1.3.883",
     date: "2026-12-11",
     level: "menor",
