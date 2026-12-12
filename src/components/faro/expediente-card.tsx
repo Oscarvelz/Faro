@@ -82,7 +82,10 @@ export function ExpedienteCard({ plan, today }: { plan: PlanExpediente; today: s
   );
   const aviso = pendiente ? (
     <div className="exp-aviso" data-anchor="exp-aviso">
-      <p>{L(
+      <p>{sinNombres ? L(
+        "Esto sale de tu teléfono: el archivo lleva tus cifras, y los nombres van cambiados por Persona 1, Persona 2, porque el filtro sin nombres está puesto. Faro no lo envía a ningún sitio; lo bajas tú y tú decides a quién se lo das. El encargo tampoco lleva ningún nombre: solo los totales de control y las reglas para la otra IA.",
+        "This leaves your phone: the file carries your figures, and the names are replaced by Person 1, Person 2, because the no-names filter is on. Faro sends it nowhere; you download it and you decide who gets it. The brief carries no names either: only the control totals and the rules for the other AI.",
+      ) : L(
         "Esto sale de tu teléfono: el archivo lleva tus cifras y los nombres tal como están en tu libro. Faro no lo envía a ningún sitio; lo bajas tú y tú decides a quién se lo das. El encargo, en cambio, no lleva ningún nombre: solo los totales de control y las reglas para la otra IA.",
         "This leaves your phone: the file carries your figures and the names exactly as they sit in your book. Faro sends it nowhere; you download it and you decide who gets it. The brief, by contrast, carries no names at all: only the control totals and the rules for the other AI.",
       )}</p>

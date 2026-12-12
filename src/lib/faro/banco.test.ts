@@ -1808,7 +1808,10 @@ describe("banco · ola 27: el grafo que explica (el DAG tipado, el porqué recur
     if (r.kind !== "answer") return;
     assert.equal(r.family, "porque");
     assert.ok(r.verdict.includes("proyección"), r.verdict);
-    assert.ok(r.verdict.includes("Tu queda de hoy"), r.verdict);
+    // Repin 1.3.880, con el fallo de Oscar del 2026-12-11 escrito al
+    // lado: una sola Queda; la base de ese hipotético es la resta del
+    // mes y se nombra así, nunca «queda de hoy».
+    assert.ok(r.verdict.includes("La resta del mes"), r.verdict);
   });
 
   it("el libro de supuestos: el «si» se lista con su origen, y la ablación lo quita con aritmética exacta", () => {

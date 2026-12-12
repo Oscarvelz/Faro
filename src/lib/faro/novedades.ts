@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.880",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "Una sola Queda, el resto", en: "One leftover, the rest" },
+    points: {
+      es: ["La resta del mes ya no se llama Queda en ninguna pieza: cada cifra lleva su nombre verdadero, y «lo libre» y «balance» también contestan."],
+      en: ["The month subtraction is no longer called leftover anywhere: every figure carries its true name, and bare free and balance answer too."],
+    },
+  },
+  {
     version: "1.3.879",
     date: "2026-12-11",
     level: "menor",

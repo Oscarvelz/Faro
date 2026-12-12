@@ -15,9 +15,11 @@
  * dentro de una categoría con presupuesto se cuenta UNA vez — sale de
  * la reserva de esa categoría, no se resta dos veces.
  *
- * `opportunity` no se toca: lo leen el lente, la torre del mes, el
- * Asesor y la foto de los widgets, y cada uno seguirá con su lectura
- * hasta que Canon decida unificar. Esta pieza es la cuenta de la cifra
+ * `opportunity` no se toca como identidad interna, pero su nombre en
+ * público quedó fallado por Oscar el 2026-12-11: una sola Queda en
+ * toda la app, y la resta (ingreso menos salida) se dice «la resta
+ * del mes», a su lado y nunca bajo el nombre de Queda. Las olas 869,
+ * 870, 872 y 880 fueron llevando esa ley casa por casa. Esta pieza es la cuenta de la cifra
  * mayor de Central y de su desglose; solo tiene sentido en el mes en
  * curso (en otro mes no «falta» nada: Queda es el opportunity de ese
  * mes, sin reservas).

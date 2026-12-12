@@ -1728,12 +1728,12 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
       const total629 = reading629.left + stock.total + nb629.owed;
       {
         const bags629: { label: string; minor: number }[] = [];
-        if (reading629.left !== 0) bags629.push({ label: L(c.lang, "Tu queda de hoy", "Your left today"), minor: reading629.left });
+        if (reading629.left !== 0) bags629.push({ label: L(c.lang, "La resta del mes", "The month subtraction"), minor: reading629.left });
         if (stock.total !== 0) bags629.push({ label: L(c.lang, "En ahorros", "In savings"), minor: stock.total });
         if (nb629.owed !== 0) bags629.push({ label: L(c.lang, "Que te deben", "Owed to you"), minor: nb629.owed });
         const bagsTxt629 = L(c.lang,
           `${c.money(reading629.left)} de la resta del mes, ${c.money(stock.total)} en ahorros y ${c.money(nb629.owed)} que te deben`,
-          `${c.money(reading629.left)} of today's left, ${c.money(stock.total)} in savings and ${c.money(nb629.owed)} owed to you`);
+          `${c.money(reading629.left)} of the month subtraction, ${c.money(stock.total)} in savings and ${c.money(nb629.owed)} owed to you`);
         return {
           kind: "answer", family: "ahorros",
           verdict: L(c.lang,
@@ -9737,13 +9737,13 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
         kind: "answer", family: "hipotetico",
         verdict: L(c.lang,
           pick.length === 1
-            ? `Si pagaras «${pick[0].card.name}» entera, te quedarían ${c.money(result)}: lo que te queda hoy (${c.money(base)}) menos los ${c.money(pay)} que debes en esa tarjeta.`
-            : `Si pagaras tus tarjetas enteras, te quedarían ${c.money(result)}: lo que te queda hoy (${c.money(base)}) menos los ${c.money(pay)} que debes en ellas.`,
+            ? `Si pagaras «${pick[0].card.name}» entera, te quedarían ${c.money(result)}: la resta del mes (${c.money(base)}) menos los ${c.money(pay)} que debes en esa tarjeta.`
+            : `Si pagaras tus tarjetas enteras, te quedarían ${c.money(result)}: la resta del mes (${c.money(base)}) menos los ${c.money(pay)} que debes en ellas.`,
           pick.length === 1
-            ? `If you paid "${pick[0].card.name}" in full, you'd have ${c.money(result)} left: what you have left today (${c.money(base)}) minus the ${c.money(pay)} you owe on that card.`
-            : `If you paid your cards in full, you'd have ${c.money(result)} left: what you have left today (${c.money(base)}) minus the ${c.money(pay)} you owe on them.`),
+            ? `If you paid "${pick[0].card.name}" in full, you'd have ${c.money(result)} left: the month subtraction (${c.money(base)}) minus the ${c.money(pay)} you owe on that card.`
+            : `If you paid your cards in full, you'd have ${c.money(result)} left: the month subtraction (${c.money(base)}) minus the ${c.money(pay)} you owe on them.`),
         pieces: [
-          { label: L(c.lang, "Tu queda de hoy", "Your left today"), minor: base },
+          { label: L(c.lang, "La resta del mes", "The month subtraction"), minor: base },
           { label: pick.length === 1 ? pick[0].card.name : L(c.lang, "Tus tarjetas", "Your cards"), minor: -pay },
           { label: L(c.lang, "Te quedarían", "You'd have left"), minor: result },
         ],
@@ -9773,13 +9773,13 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
         kind: "answer", family: "hipotetico",
         verdict: namedP.length
           ? L(c.lang,
-            `Si ${pick.map((p) => p.name).join(" y ")} te pagara, tendrías ${c.money(result)}: lo que te queda hoy (${c.money(base)}) más los ${c.money(gain)} que te ${pick.length === 1 ? "debe" : "deben"}.`,
-            `If ${pick.map((p) => p.name).join(" and ")} paid you, you'd have ${c.money(result)}: what you have left today (${c.money(base)}) plus the ${c.money(gain)} you're owed there.`)
+            `Si ${pick.map((p) => p.name).join(" y ")} te pagara, tendrías ${c.money(result)}: la resta del mes (${c.money(base)}) más los ${c.money(gain)} que te ${pick.length === 1 ? "debe" : "deben"}.`,
+            `If ${pick.map((p) => p.name).join(" and ")} paid you, you'd have ${c.money(result)}: the month subtraction (${c.money(base)}) plus the ${c.money(gain)} you're owed there.`)
           : L(c.lang,
-            `Si te pagaran lo que te deben, tendrías ${c.money(result)}: lo que te queda hoy (${c.money(base)}) más los ${c.money(gain)} que te deben.`,
-            `If you were paid what you're owed, you'd have ${c.money(result)}: what you have left today (${c.money(base)}) plus the ${c.money(gain)} you're owed.`),
+            `Si te pagaran lo que te deben, tendrías ${c.money(result)}: la resta del mes (${c.money(base)}) más los ${c.money(gain)} que te deben.`,
+            `If you were paid what you're owed, you'd have ${c.money(result)}: the month subtraction (${c.money(base)}) plus the ${c.money(gain)} you're owed.`),
         pieces: [
-          { label: L(c.lang, "Tu queda de hoy", "Your left today"), minor: base },
+          { label: L(c.lang, "La resta del mes", "The month subtraction"), minor: base },
           { label: L(c.lang, "Lo que te deben", "What you're owed"), minor: gain },
           { label: L(c.lang, "Tendrías", "You'd have"), minor: result },
         ],
@@ -10317,7 +10317,7 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
         if (base === null && !onAccount58) {
           const reading58 = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
           base = reading58.left;
-          baseLabel = L(c.lang, "Tu queda de hoy", "Your left-for-the-month today");
+          baseLabel = L(c.lang, "La resta del mes", "The month subtraction");
         }
         if (base !== null) {
           // OLA 72C: con premisa sin cuenta nombrada (la que nombra
@@ -10345,7 +10345,7 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
               ? L(c.lang, `lo que hoy tienes en ${baseLabel} (${c.money(base)})`, `what you hold in ${baseLabel} today (${c.money(base)})`)
               : onAccount58
                 ? L(c.lang, `lo que hoy tienes en tus cuentas (${c.money(base)})`, `what you hold in your accounts today (${c.money(base)})`)
-                : L(c.lang, `lo que te queda hoy (${c.money(base)})`, `what you have left today (${c.money(base)})`);
+                : L(c.lang, `la resta del mes (${c.money(base)})`, `the month subtraction (${c.money(base)})`);
           const clauses: string[] = [];
           if (inSum > 0) clauses.push(L(c.lang, `más los ${c.money(inSum)} que entrarían`, `plus the ${c.money(inSum)} coming in`));
           if (outSum > 0) clauses.push(L(c.lang, `menos los ${c.money(outSum)} que saldrían`, `minus the ${c.money(outSum)} going out`));
@@ -10440,10 +10440,10 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
       return {
         kind: "answer", family: "hipotetico",
         verdict: L(c.lang,
-          `Si gastaras eso, te quedarían ${c.money(result778)}: lo que te queda hoy (${c.money(base778)}) menos los ${c.money(sum778)} que gastarías (${enumTxt778}).`,
-          `If you spent that, you'd have ${c.money(result778)} left: what you have left today (${c.money(base778)}) minus the ${c.money(sum778)} you'd spend (${enumTxt778}).`),
+          `Si gastaras eso, te quedarían ${c.money(result778)}: la resta del mes (${c.money(base778)}) menos los ${c.money(sum778)} que gastarías (${enumTxt778}).`,
+          `If you spent that, you'd have ${c.money(result778)} left: the month subtraction (${c.money(base778)}) minus the ${c.money(sum778)} you'd spend (${enumTxt778}).`),
         pieces: [
-          { label: L(c.lang, "Tu queda de hoy", "Your left today"), minor: base778 },
+          { label: L(c.lang, "La resta del mes", "The month subtraction"), minor: base778 },
           ...pairs778.map((p) => ({ label: p.label.charAt(0).toUpperCase() + p.label.slice(1), minor: -p.minor })),
           { label: L(c.lang, "Quedaría", "You'd have left"), minor: result778 },
         ],
@@ -10495,10 +10495,10 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
       return {
         kind: "answer", family: "hipotetico",
         verdict: L(c.lang,
-          `Si eso pasara, te quedarían ${c.money(result779)}: lo que te queda hoy (${c.money(base779)}) más los ${c.money(in779[0].minor)} que entrarían.`,
-          `If that happened, you'd have ${c.money(result779)}: what you have left today (${c.money(base779)}) plus the ${c.money(in779[0].minor)} coming in.`),
+          `Si eso pasara, te quedarían ${c.money(result779)}: la resta del mes (${c.money(base779)}) más los ${c.money(in779[0].minor)} que entrarían.`,
+          `If that happened, you'd have ${c.money(result779)}: the month subtraction (${c.money(base779)}) plus the ${c.money(in779[0].minor)} coming in.`),
         pieces: [
-          { label: L(c.lang, "Tu queda de hoy", "Your left today"), minor: base779 },
+          { label: L(c.lang, "La resta del mes", "The month subtraction"), minor: base779 },
           { label: L(c.lang, "Lo que entraría", "Coming in"), minor: in779[0].minor },
           { label: L(c.lang, "Quedaría", "You'd have left"), minor: result779 },
         ],
@@ -10616,7 +10616,7 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
   const gustosResto = premiseBaseOld === null && !onAccount && !incomeSide
     && /(para gustos|de gustos|para antojos|de antojos|for treats|of treats|treat room)/.test(folded);
   const base = gustosResto ? gustosCapacity(c).capacidad : premiseBaseOld !== null ? premiseBaseOld : onAccount ? (stock.byClass.cuenta ?? 0) : reading.left;
-  const baseLabel = gustosResto ? L(c.lang, "Tu capacidad de gustos hoy", "Your treat capacity today") : premiseBaseOld !== null ? L(c.lang, "Lo que dices tener", "What you say you have") : onAccount ? L(c.lang, "Hoy en tus cuentas", "In your accounts today") : L(c.lang, "Tu queda de hoy", "Your left-for-the-month today");
+  const baseLabel = gustosResto ? L(c.lang, "Tu capacidad de gustos hoy", "Your treat capacity today") : premiseBaseOld !== null ? L(c.lang, "Lo que dices tener", "What you say you have") : onAccount ? L(c.lang, "Hoy en tus cuentas", "In your accounts today") : L(c.lang, "La resta del mes", "The month subtraction");
   const result = incomeSide ? base + sumMov : base - sumMov;
   // OLA 25 (espécimen de Oscar en su teléfono, 2026-11-22): el
   // veredicto viejo decía «tu base de hoy… menos los $8.19 del «si»»
@@ -10634,7 +10634,7 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
       ? L(c.lang, `lo que hoy tienes en tus cuentas (${c.money(base)})`, `what you hold in your accounts today (${c.money(base)})`)
       : gustosResto
         ? L(c.lang, `tu capacidad de gustos de hoy (${c.money(base)})`, `your treat capacity today (${c.money(base)})`)
-        : L(c.lang, `lo que te queda hoy (${c.money(base)})`, `what you have left today (${c.money(base)})`);
+        : L(c.lang, `la resta del mes (${c.money(base)})`, `the month subtraction (${c.money(base)})`);
   const foreignOne = amountsMov.length === 1 && amountsMov[0].currency !== c.display ? amountsMov[0] : null;
   /* OLA 668 (examen sellado, clase 3 · hipotético): con dos o
    * más gastos traídos, el veredicto los fundía en la suma
@@ -17941,7 +17941,7 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
         pieces: [
           { label: L(c.lang, "Entró", "Came in"), minor: r827.income },
           { label: L(c.lang, "Salió", "Went out"), minor: -r827.outTotal },
-          { label: L(c.lang, "Tu queda de hoy", "Your left today"), minor: r827.left },
+          { label: L(c.lang, "La resta del mes", "The month subtraction"), minor: r827.left },
           { label: L(c.lang, "En total", "In total"), minor: total827 },
         ],
         note: null, source: ["central.queda", "libros.lineas", "ahorros.stock", "cobros.mideben"], lines: 0,
@@ -18189,25 +18189,25 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   const left = reading.left;
   const total = left + stock.total + nb.owed;
   const pieces: BankPiece[] = [];
-  if (left !== 0) pieces.push({ label: L(c.lang, "Tu queda de hoy", "Your left today"), minor: left });
+  if (left !== 0) pieces.push({ label: L(c.lang, "La resta del mes", "The month subtraction"), minor: left });
   if (stock.total !== 0) pieces.push({ label: L(c.lang, "En ahorros", "In savings"), minor: stock.total });
   if (nb.owed !== 0) pieces.push({ label: L(c.lang, "Que te deben", "Owed to you"), minor: nb.owed });
   const note5 = noSeparate ? L(c.lang, "Ojo: tu libro no guarda el dinero separado por cuenta, tarjeta ni bolsillo, ni aparta lo pendiente de cobro: la cifra es todo tu dinero junto, tal como el libro lo conoce.", "Note: your book doesn't keep money separated by account, card or pocket, and it doesn't set pending items aside: the figure is all your money together, as the book knows it.") : null;
   if (!pieces.length) {
     return { kind: "answer", family: "total", verdict: L(c.lang, "En total, tu libro no guarda dinero en ningún lado todavía: ni queda del mes, ni ahorros, ni préstamos dados por cobrar. Lo que se anote, se suma aquí.", "In total, your book doesn't hold money anywhere yet: no month's left, no savings, and no loans given to collect. Whatever gets recorded adds up here."), pieces: [], note: note5, source: ["libros.lineas", "ahorros.stock", "cobros.mideben"], lines: 0 };
   }
-  const bagsTxt = L(c.lang, `${c.money(left)} de la resta del mes, ${c.money(stock.total)} en ahorros y ${c.money(nb.owed)} que te deben`, `${c.money(left)} of today's left, ${c.money(stock.total)} in savings and ${c.money(nb.owed)} owed to you`);
+  const bagsTxt = L(c.lang, `${c.money(left)} de la resta del mes, ${c.money(stock.total)} en ahorros y ${c.money(nb.owed)} que te deben`, `${c.money(left)} of the month subtraction, ${c.money(stock.total)} in savings and ${c.money(nb.owed)} owed to you`);
   /* OLA 621 · EL TOTAL SIN UNA BOLSA: la resta pedida sobre una
    * de las tres bolsas, con la bolsa excluida nombrada con su
    * cifra y el total completo a la vista — la misma forma que el
    * neto usa con las deudas. */
   if (exclTotal) {
     const bagMinor = exclBag === "savings" ? stock.total : exclBag === "owed" ? nb.owed : left;
-    const bagName = exclBag === "savings" ? L(c.lang, "tus ahorros", "your savings") : exclBag === "owed" ? L(c.lang, "lo que te deben", "what you're owed") : L(c.lang, "tu queda de hoy", "your left today");
-    const bagLabel = exclBag === "savings" ? L(c.lang, "En ahorros", "In savings") : exclBag === "owed" ? L(c.lang, "Que te deben", "Owed to you") : L(c.lang, "Tu queda de hoy", "Your left today");
+    const bagName = exclBag === "savings" ? L(c.lang, "tus ahorros", "your savings") : exclBag === "owed" ? L(c.lang, "lo que te deben", "what you're owed") : L(c.lang, "la resta del mes", "the month subtraction");
+    const bagLabel = exclBag === "savings" ? L(c.lang, "En ahorros", "In savings") : exclBag === "owed" ? L(c.lang, "Que te deben", "Owed to you") : L(c.lang, "La resta del mes", "The month subtraction");
     const rest = total - bagMinor;
     const restTxt = exclBag === "savings"
-      ? L(c.lang, `${c.money(left)} de la resta del mes y ${c.money(nb.owed)} que te deben`, `${c.money(left)} of today's left and ${c.money(nb.owed)} owed to you`)
+      ? L(c.lang, `${c.money(left)} de la resta del mes y ${c.money(nb.owed)} que te deben`, `${c.money(left)} of the month subtraction and ${c.money(nb.owed)} owed to you`)
       : exclBag === "owed"
         ? L(c.lang, `${c.money(left)} de la resta del mes y ${c.money(stock.total)} en ahorros`, `${c.money(left)} of today's left and ${c.money(stock.total)} in savings`)
         : L(c.lang, `${c.money(stock.total)} en ahorros y ${c.money(nb.owed)} que te deben`, `${c.money(stock.total)} in savings and ${c.money(nb.owed)} owed to you`);
@@ -21216,7 +21216,7 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
       `In Books, under Debts: your cards and loans live there with their balances. Today you owe ${c.money(deuda)} in all.`),
       [{ label: L(c.lang, "Deuda", "Debt"), minor: deuda }], "cobros.debo", 1);
   }
-  if (/^(dime |decime )?(lo que tengo|que tengo|cuanto tengo|todo lo que tengo|que es lo que tengo)\??$/.test(folded.trim()) || /^(dime|decime) lo que(\.\.\.|…)?$/.test(folded.trim())) {
+  if (/^(dime |decime )?(lo que tengo|que tengo|cuanto tengo|todo lo que tengo|que es lo que tengo|lo libre|balance|el balance|mi balance)\??\.?$/.test(folded.trim()) || /^(dime|decime)? ?lo que(\.\.\.|…)?\.?$/.test(folded.trim())) {
     const owed877 = 0;
     void owed877;
     return r("total", L(c.lang,
@@ -29828,9 +29828,9 @@ function answerSingle(
     const totalL = readingL.left + stockL.total + nbL.owed;
     return {
       kind: "answer", family: "total",
-      verdict: L(c.lang, `En vivo no lo sé: Faro no se conecta a tu banco, y lo que un banco diga en este momento no está en tu libro. Lo que tu LIBRO guarda hoy es ${c.money(totalL)}: ${c.money(readingL.left)} de queda del mes, ${c.money(stockL.total)} en ahorros y ${c.money(nbL.owed)} que te deben. Si tu banco dice otra cosa, el libro manda al anotarlo: lo que se anota, se suma aquí.`, `Live, I don't know it: Faro doesn't connect to your bank, and whatever a bank says right now isn't in your book. What your BOOK holds today is ${c.money(totalL)}: ${c.money(readingL.left)} of this month's left, ${c.money(stockL.total)} in savings and ${c.money(nbL.owed)} owed to you. If your bank says otherwise, the book rules once it's recorded: what's recorded adds up here.`),
+      verdict: L(c.lang, `En vivo no lo sé: Faro no se conecta a tu banco, y lo que un banco diga en este momento no está en tu libro. Lo que tu LIBRO guarda hoy es ${c.money(totalL)}: ${c.money(readingL.left)} de la resta del mes, ${c.money(stockL.total)} en ahorros y ${c.money(nbL.owed)} que te deben. Si tu banco dice otra cosa, el libro manda al anotarlo: lo que se anota, se suma aquí.`, `Live, I don't know it: Faro doesn't connect to your bank, and whatever a bank says right now isn't in your book. What your BOOK holds today is ${c.money(totalL)}: ${c.money(readingL.left)} of the month subtraction, ${c.money(stockL.total)} in savings and ${c.money(nbL.owed)} owed to you. If your bank says otherwise, the book rules once it's recorded: what's recorded adds up here.`),
       pieces: [
-        { label: L(c.lang, "Tu queda de hoy", "Your left today"), minor: readingL.left },
+        { label: L(c.lang, "La resta del mes", "The month subtraction"), minor: readingL.left },
         { label: L(c.lang, "En ahorros", "In savings"), minor: stockL.total },
         { label: L(c.lang, "Que te deben", "Owed to you"), minor: nbL.owed },
       ],
