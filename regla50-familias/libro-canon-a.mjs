@@ -29,6 +29,7 @@ import { addLoan } from "../src/lib/faro/loans.ts";
 export const KEY = "2026-10";
 export const TODAY = "2026-10-22";
 
+/** @param {any} partial */
 function line(partial) {
   return {
     seriesId: partial.id, monthKey: KEY, currency: "USD", active: true, note: "",

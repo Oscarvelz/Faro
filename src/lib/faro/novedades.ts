@@ -50,6 +50,16 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.883",
+    date: "2026-12-11",
+    level: "menor",
+    title: { es: "El centro se lee, entero", en: "The center gets read, whole" },
+    points: {
+      es: ["Las notas, la autoría y lo que se repite se leen de tu libro; las deudas finas y la opinión llegan a todos sus territorios."],
+      en: ["Notes, authorship and what repeats are read from your book; fine debts and opinion reach all their territories."],
+    },
+  },
+  {
     version: "1.3.881",
     date: "2026-12-11",
     level: "menor",
