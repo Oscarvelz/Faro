@@ -6224,6 +6224,21 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.879 — 2026-12-11
+LA BITÁCORA VIVA: los meses cerrados y las ediciones se recomponen con el libro de hoy; la fecha de conteo se conserva, la tarjeta marca su actualización, el mes vaciado se retira y el botón Actualizar aparece solo cuando hay algo. Fuente b94658a.
+
+## 1.3.878 — 2026-12-11
+DIME LO QUE TENGO: la frase y su forma cortada («Dime lo que...») se contestan con la Queda, lo guardado y la deuda; las sugeridas de la tarjeta van en filas de una línea, nunca en burbujas verticales. Fuente 2821552.
+
+## 1.3.877 — 2026-12-11
+LAS CADENAS VIEJAS: «¿dónde veo mis deudas?» contesta, y la continuación suelta se reescribe a su pregunta entera; el instrumento de la cacería 728 se redisparó entero y el eje de opinión cerró 70 de 70. Fuente en el registro de la ola.
+
+## 1.3.876 — 2026-12-11
+LAS CINCO CONDICIONES EN INGLÉS: BPI Now, Banamex Clásica y Oro y Banrural Sueña dicen en inglés lo que la cura dijo en español; verificado en el paquete vivo. Fuente en el registro de la ola.
+
+## 1.3.875 — 2026-12-11
+LA PREGUNTA DEL FONDO: «¿Dónde vive este dinero?» en su forma corta, y el consejo del Asesor del Manual nombra los dilemas, los imprevistos, las metas al revés y lo íntimo. Fuente en el registro de la ola.
+
 ## 1.3.874 — 2026-12-11
 LA PÁGINA EXACTA: 32 enlaces oficiales exactos de la relectura; el resto en inglés de Bogotá fuera. Fuente fdf30f5.
 
