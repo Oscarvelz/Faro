@@ -77,7 +77,11 @@ export function QuedaDetail() {
         </div>
         {true ? (
           <div className="qd-row">
-            <span className="qd-name">{L(lang, "Compromisos agendados", "Scheduled commitments")} <span className="qd-sub">{L(lang, `(${q.dues.length} ${q.dues.length === 1 ? "pago que falta" : "pagos que faltan"})`, `(${q.dues.length} ${q.dues.length === 1 ? "payment" : "payments"} ahead)`)}</span></span>
+            {/* 1.3.889 (fallo de Oscar): esta fila se llama Vencimientos
+                y no Compromisos: «Comprometido» es del lente Pagos (lo
+                que el mes ya trae anotado a créditos), y dos cifras con
+                nombres casi iguales se leían como una sola cuenta. */}
+            <span className="qd-name">{L(lang, "Vencimientos", "Coming due")} <span className="qd-sub">{L(lang, `(${q.dues.length} ${q.dues.length === 1 ? "pago que falta" : "pagos que faltan"})`, `(${q.dues.length} ${q.dues.length === 1 ? "payment" : "payments"} ahead)`)}</span></span>
             <span className="qd-amt num">− {fmt(q.duesRest)}</span>
           </div>
         ) : null}

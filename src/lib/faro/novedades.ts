@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.889",
+    date: "2026-12-13",
+    level: "menor",
+    topic: "queda",
+    title: { es: "Vencimientos, con su nombre", en: "Coming due, by its name" },
+    points: {
+      es: [
+        "El desglose de Queda llama ahora Vencimientos a los pagos que faltan por salir este mes. Lo Comprometido sigue siendo lo del lente de Pagos: dos cuentas distintas, dos nombres distintos.",
+      ],
+      en: [
+        "The Left breakdown now calls the payments still to go out this month Coming due. Committed stays with the Payments lens: two different accounts, two different names.",
+      ],
+    },
+  },
+  {
     version: "1.3.888",
     date: "2026-12-13",
     level: "menor",
