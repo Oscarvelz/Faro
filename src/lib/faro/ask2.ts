@@ -1597,10 +1597,22 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
     if (/((ahorr|guardar|apartar|save|saving).{0,45}(o|or).{0,35}(deuda|pagar|debt|pay))|((deuda|pagar|debt|pay).{0,45}(o|or).{0,35}(ahorr|guardar|apartar|save|saving))/.test(folded)) {
       const debts41 = planDebts(c.state, c.today);
       const interest = debts41.reduce((a, d) => a + d.monthlyInterest, 0);
+      /* PALANCA 1 · LÍNEA B (la tasa estimada, siempre dicha): la
+       * cláusula de la tasa sale de las marcas que planDebts ya trae
+       * (aprGuess): si alguna deuda que produce interés corre con la
+       * tasa que la app estima, la oración lo dice; «a las tasas
+       * anotadas» solo sale cuando todo interés nace de tasas
+       * anotadas. Ninguna cifra cambia. */
+      const contrib41 = debts41.filter((d) => d.monthlyInterest > 0);
+      const anyGuess41 = contrib41.some((d) => d.aprGuess);
+      const anyRec41 = contrib41.some((d) => !d.aprGuess && d.aprBps > 0);
+      const tasa41 = L(c.lang,
+        anyGuess41 ? (anyRec41 ? ", entre tasas anotadas y una estimada" : ", con la tasa estimada que la app supone") : ", a las tasas anotadas",
+        anyGuess41 ? (anyRec41 ? ", between recorded rates and one estimate" : ", at the app's estimated rate") : ", at the recorded rates");
       return {
         kind: "answer", family: "ahorros",
         verdict: debts41.length
-          ? L(c.lang, `Los dos lados, con sus números — la decisión es tuya: tus deudas te cuestan ${c.money(interest)} al mes en intereses, a las tasas anotadas — cada peso que las baja deja de producir ese interés. Tu colchón hoy cubre ${fmtM(covered)} de tus ${monthsGoal} meses de meta (${c.money(haveCushion)} de ${c.money(targetCushion)}) — cada peso que entra ahí acerca ese colchón. Y el dato que suele pesar: con el colchón vacío, un gasto sorpresa se paga con deuda nueva, y la deuda nueva nace a la tasa más cara que tengas.`, `Both sides, with their numbers — the decision is yours: your debts cost you ${c.money(interest)} a month in interest, at the recorded rates — every peso that lowers them stops producing that interest. Your cushion today covers ${fmtM(covered)} of your ${monthsGoal} target months (${c.money(haveCushion)} of ${c.money(targetCushion)}) — every peso that lands there brings that cushion closer. And the fact that usually weighs in: with an empty cushion, a surprise expense is paid with new debt, and new debt is born at the most expensive rate you carry.`)
+          ? L(c.lang, `Los dos lados, con sus números — la decisión es tuya: tus deudas te cuestan ${c.money(interest)} al mes en intereses${tasa41} — cada peso que las baja deja de producir ese interés. Tu colchón hoy cubre ${fmtM(covered)} de tus ${monthsGoal} meses de meta (${c.money(haveCushion)} de ${c.money(targetCushion)}) — cada peso que entra ahí acerca ese colchón. Y el dato que suele pesar: con el colchón vacío, un gasto sorpresa se paga con deuda nueva, y la deuda nueva nace a la tasa más cara que tengas.`, `Both sides, with their numbers — the decision is yours: your debts cost you ${c.money(interest)} a month in interest${tasa41} — every peso that lowers them stops producing that interest. Your cushion today covers ${fmtM(covered)} of your ${monthsGoal} target months (${c.money(haveCushion)} of ${c.money(targetCushion)}) — every peso that lands there brings that cushion closer. And the fact that usually weighs in: with an empty cushion, a surprise expense is paid with new debt, and new debt is born at the most expensive rate you carry.`)
           : L(c.lang, `Sin deudas anotadas no hay dos lados que pesar: tu colchón hoy cubre ${fmtM(covered)} de tus ${monthsGoal} meses de meta (${c.money(haveCushion)} de ${c.money(targetCushion)}), así que lo que apartes va entero a esa meta — no hay interés corriendo en contra.`, `With no recorded debts there aren't two sides to weigh: your cushion today covers ${fmtM(covered)} of your ${monthsGoal} target months (${c.money(haveCushion)} of ${c.money(targetCushion)}), so what you set aside goes whole to that target — there's no interest running against you.`),
         pieces: [{ label: L(c.lang, "Interés de tus deudas al mes", "Your debts' monthly interest"), minor: interest }, { label: L(c.lang, "Tu colchón hoy", "Your cushion today"), minor: haveCushion }, { label: L(c.lang, "Tu meta de colchón", "Your cushion target"), minor: targetCushion }],
         note: null, source: ["ahorros.colchon", "cobros.tarjetas"], lines: 0, actions: doorCushion,
@@ -1811,6 +1823,17 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
       : [
         { label: headLabel, minor: head },
         { label: L(c.lang, "En cuentas", "In accounts"), minor: stock.byClass.cuenta ?? 0 },
+        /* PALANCA 2 · LÍNEA B (las piezas que suman al total): la
+         * partición de savingsStock reparte el total entero en cinco
+         * clases, y este desglose enseñaba tres (cuenta, aparte+retiro
+         * en «Guardado aparte», saldo en «Apartado del saldo»): la
+         * clase sin-declarar — el dinero que no vive en una cuenta,
+         * como el fondo de Emergencia — quedaba fuera de todas las
+         * piezas y el desglose no sumaba el total. La pieza «Fuera de
+         * cuentas» la nombra con su monto. Las partes del total son:
+         * En cuentas + Fuera de cuentas + Guardado aparte + Apartado
+         * del saldo; «Colchón por cubrir» es una falta, no una parte. */
+        { label: L(c.lang, "Fuera de cuentas", "Outside accounts"), minor: stock.undeclared },
         { label: L(c.lang, "Guardado aparte", "Kept apart"), minor: stock.kept },
         { label: L(c.lang, "Apartado del saldo", "Set aside from balances") + pieceFloor(c.lang, c.mode, "nature.class-saldo"), minor: stock.pledged },
         { label: L(c.lang, "Colchón por cubrir", "Cushion still to cover") + pieceFloor(c.lang, c.mode, "nature.cushion"), minor: -cushion.floorShortfall },
@@ -8215,9 +8238,19 @@ function futuroAnswer(c: Ctx, folded: string): BankResult | null {
      * fecha ISO y los meses quedan: FU-01…FU-12): las cifras
      * entran SIN mover la forma asentada. */
     const left679 = plan.debts.reduce((a, d) => a + d.left, 0);
+    /* PALANCA 1 · LÍNEA B (la tasa estimada, siempre dicha): si el
+     * interés del plan corre con alguna tasa que la app estima
+     * (aprGuess, la marca que el plan ya trae), la oración del
+     * interés lo dice; si todas son anotadas, no se añade nada.
+     * Ninguna cifra cambia. */
+    const anyGuessF = plan.debts.some((d) => d.aprGuess && d.left > 0);
+    const anyRecF = plan.debts.some((d) => !d.aprGuess && d.aprBps > 0 && d.left > 0);
+    const tasaF = L(c.lang,
+      anyGuessF ? (anyRecF ? ", calculado entre tasas anotadas y una estimada" : ", calculado con la tasa estimada que la app supone") : "",
+      anyGuessF ? (anyRecF ? ", figured between recorded rates and one estimate" : ", figured at the app's estimated rate") : "");
     return {
       kind: "answer", family: "futuro",
-      verdict: L(c.lang, `Con tu plan actual, quedas libre de deudas en ${when} (${plan.chosen.months} meses): quedan ${c.money(left679)} por pagar a tu ritmo de ${c.money(plan.budget)} al mes, pagando ${c.money(plan.chosen.interest)} de interés en el camino.`, `On your current plan, you're debt-free in ${when} (${plan.chosen.months} months): ${c.money(left679)} still to pay at your pace of ${c.money(plan.budget)} a month, paying ${c.money(plan.chosen.interest)} of interest along the way.`),
+      verdict: L(c.lang, `Con tu plan actual, quedas libre de deudas en ${when} (${plan.chosen.months} meses): quedan ${c.money(left679)} por pagar a tu ritmo de ${c.money(plan.budget)} al mes, pagando ${c.money(plan.chosen.interest)} de interés en el camino${tasaF}.`, `On your current plan, you're debt-free in ${when} (${plan.chosen.months} months): ${c.money(left679)} still to pay at your pace of ${c.money(plan.budget)} a month, paying ${c.money(plan.chosen.interest)} of interest along the way${tasaF}.`),
       pieces: [{ label: L(c.lang, "Lo que queda por pagar", "Still to pay"), minor: left679 }, { label: L(c.lang, "Tu ritmo al mes", "Your monthly pace"), minor: plan.budget }, { label: L(c.lang, "Interés del plan", "Plan interest"), minor: plan.chosen.interest }],
       note: L(c.lang, `El supuesto, dicho: ${plan.fromUser ? "el monto que fijaste en tu plan" : "tu ritmo real de abonos de los últimos 90 días"}, sin deudas nuevas.`, `The assumption, stated: ${plan.fromUser ? "the amount you set in your plan" : "your real payment pace of the last 90 days"}, with no new debts.`),
       source: ["cobros.plan"], lines: 0,
@@ -11970,7 +12003,20 @@ function simuladorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   const newBudget = isExtra ? plan.budget + brought : brought;
   if (newBudget <= 0) return null;
   const run = simulatePlan(plan.debts, newBudget, plan.order);
-  if (!run) return { kind: "answer", family: "simulador", verdict: L(c.lang, `Con ${c.money(newBudget)} al mes no se sale: el interés de tus deudas le gana a ese ritmo y el saldo no baja. Los mínimos solos suman ${c.money(plan.minimums)}; el interés mensual, ${c.money(plan.minBudget)}.`, `At ${c.money(newBudget)} a month there's no way out: your debts' interest outruns that pace and the balance never falls. The minimums alone add to ${c.money(plan.minimums)}; the monthly interest, ${c.money(plan.minBudget)}.`), pieces: [], note: null, source: ["cobros.plan"], lines: plan.debts.length, actions: reportDoor(c, "cobros.plan", "Verlo en Cobros · Plan", "See it in Payments · Plan") };
+  /* PALANCA 1 · LÍNEA B (la tasa estimada, siempre dicha): las marcas
+   * que el plan ya trae (aprGuess) dicen qué cláusula lleva cada
+   * oración con cifra de interés de esta familia: la del camino, la
+   * de la comparación y la del interés mensual cuando no se sale.
+   * Ninguna cifra cambia. */
+  const anyGuessS = plan.debts.some((d) => d.aprGuess && d.left > 0);
+  const anyRecS = plan.debts.some((d) => !d.aprGuess && d.aprBps > 0 && d.left > 0);
+  const tasaS = L(c.lang,
+    anyGuessS ? (anyRecS ? ", calculado entre tasas anotadas y una estimada" : ", calculado con la tasa estimada que la app supone") : "",
+    anyGuessS ? (anyRecS ? ", figured between recorded rates and one estimate" : ", figured at the app's estimated rate") : "");
+  const tasaCmpS = L(c.lang,
+    anyGuessS ? (anyRecS ? "; ese interés de tu ritmo también sale entre tasas anotadas y una estimada" : "; ese interés de tu ritmo también sale con la tasa estimada que la app supone") : "",
+    anyGuessS ? (anyRecS ? "; that pace interest is also figured between recorded rates and one estimate" : "; that pace interest is also figured at the app's estimated rate") : "");
+  if (!run) return { kind: "answer", family: "simulador", verdict: L(c.lang, `Con ${c.money(newBudget)} al mes no se sale: el interés de tus deudas le gana a ese ritmo y el saldo no baja. Los mínimos solos suman ${c.money(plan.minimums)}; el interés mensual, ${c.money(plan.minBudget)}${tasaS}.`, `At ${c.money(newBudget)} a month there's no way out: your debts' interest outruns that pace and the balance never falls. The minimums alone add to ${c.money(plan.minimums)}; the monthly interest, ${c.money(plan.minBudget)}${tasaS}.`), pieces: [], note: null, source: ["cobros.plan"], lines: plan.debts.length, actions: reportDoor(c, "cobros.plan", "Verlo en Cobros · Plan", "See it in Payments · Plan") };
   const whenKey = monthAhead(run.months, c.today);
   const [wy, wm] = whenKey.split("-").map(Number);
   const whenLabel = `${MONTH_LABELS[wm][c.lang === "en" ? 1 : 0]} ${wy}`;
@@ -11990,8 +12036,8 @@ function simuladorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
         ? `costs you ${-dM} more months and ${c.money(-dI)} more interest`
         : dI > 0 ? `keeps the months and saves ${c.money(dI)} of interest` : `keeps the months and adds ${c.money(-dI)} of interest`;
     cmp = L(c.lang,
-      ` Contra tu ritmo actual (${c.money(plan.budget)} al mes, ${base.months} meses, ${c.money(base.interest)} de intereses), este camino ${es}.`,
-      ` Against your current pace (${c.money(plan.budget)} a month, ${base.months} months, ${c.money(base.interest)} of interest), this path ${en}.`);
+      ` Contra tu ritmo actual (${c.money(plan.budget)} al mes, ${base.months} meses, ${c.money(base.interest)} de intereses), este camino ${es}${tasaCmpS}.`,
+      ` Against your current pace (${c.money(plan.budget)} a month, ${base.months} months, ${c.money(base.interest)} of interest), this path ${en}${tasaCmpS}.`);
   }
   const guessed = plan.debts.some((d) => d.aprGuess);
   const leftSim679 = plan.debts.reduce((a, d) => a + d.left, 0);
@@ -12020,7 +12066,7 @@ function simuladorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
     : "";
   return {
     kind: "answer", family: "simulador",
-    verdict: L(c.lang, `Pagando ${c.money(newBudget)} al mes${isExtra ? ` (tu ritmo de ${c.money(plan.budget)} más los ${c.money(brought)} extra)` : ""} sobre los ${c.money(leftSim679)} que quedan, sales de deudas en ${run.months} mes${run.months === 1 ? "" : "es"} — terminas en ${whenLabel} — y el interés total del camino es ${c.money(run.interest)}.${cmp}${namedTxt689}`, `Paying ${c.money(newBudget)} a month${isExtra ? ` (your ${c.money(plan.budget)} pace plus the ${c.money(brought)} extra)` : ""} on the ${c.money(leftSim679)} still owed, you're debt-free in ${run.months} month${run.months === 1 ? "" : "s"} — done in ${whenLabel} — and the path's total interest is ${c.money(run.interest)}.${cmp}${namedTxt689}`),
+    verdict: L(c.lang, `Pagando ${c.money(newBudget)} al mes${isExtra ? ` (tu ritmo de ${c.money(plan.budget)} más los ${c.money(brought)} extra)` : ""} sobre los ${c.money(leftSim679)} que quedan, sales de deudas en ${run.months} mes${run.months === 1 ? "" : "es"} — terminas en ${whenLabel} — y el interés total del camino es ${c.money(run.interest)}${tasaS}.${cmp}${namedTxt689}`, `Paying ${c.money(newBudget)} a month${isExtra ? ` (your ${c.money(plan.budget)} pace plus the ${c.money(brought)} extra)` : ""} on the ${c.money(leftSim679)} still owed, you're debt-free in ${run.months} month${run.months === 1 ? "" : "s"} — done in ${whenLabel} — and the path's total interest is ${c.money(run.interest)}${tasaS}.${cmp}${namedTxt689}`),
     pieces: [{ label: L(c.lang, "El interés del camino", "The path's interest"), minor: run.interest }, ...(base && newBudget !== plan.budget ? [{ label: L(c.lang, "Interés contra tu ritmo", "Interest vs your pace"), minor: base.interest - run.interest }] : [])],
     note: L(c.lang, `El supuesto, dicho: el motor del propio Plan de la app, atacando ${plan.order === "avalanche" ? "la deuda más cara primero" : "la deuda más pequeña primero"}, tasas fijas y ningún cargo nuevo a las tarjetas.${guessed ? " Una de las tasas es estimada por la app: el resultado hereda esa estima." : ""}`, `The assumption, stated: the app's own Plan engine, attacking ${plan.order === "avalanche" ? "the most expensive debt first" : "the smallest debt first"}, fixed rates and no new card charges.${guessed ? " One rate is the app's estimate: the result inherits it." : ""}`),
     source: ["cobros.plan"], lines: plan.debts.length,
