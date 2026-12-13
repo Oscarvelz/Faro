@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.890",
+    date: "2026-12-13",
+    level: "menor",
+    topic: "captura-mesa",
+    title: { es: "La cabecera, a la altura de la tinta", en: "The header, at the ink's height" },
+    points: {
+      es: [
+        "En las hojas de anotar, la placa y la equis de la cabecera se alinean ahora con la tinta del título. Era un desnivel de un par de píxeles: ya no está.",
+      ],
+      en: [
+        "On the entry sheets, the header's badge and close button now line up with the title's ink. It was a two-pixel step: it is gone.",
+      ],
+    },
+  },
+  {
     version: "1.3.889",
     date: "2026-12-13",
     level: "menor",

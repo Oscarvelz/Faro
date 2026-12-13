@@ -87,6 +87,16 @@
 .scn-badge svg { width: 17px; height: 17px; }
 .scn-head h3 { margin: 0; font-family: var(--font-serif); font-size: min(1.18rem, 5.6cqi); font-weight: 600; letter-spacing: -.02em; white-space: nowrap; min-width: 0; }
 .scn-x { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+/* LA TINTA MANDA EN LA CABECERA (Oscar, 2026-12-13, sobre «Anotar un
+   deseo»): la rejilla centra la CAJA de linea del titulo (28,3px con
+   linea 1,5), pero la tinta de la serif vive mas arriba en esa caja.
+   Medido con la vara de la linea roja SOBRE LA HOJA REAL, abierta por
+   su camino y en oscuro: tinta 229,8, placa y X 231,4 (1,6 por debajo),
+   el «?» ya caia en la tinta (230,1). La placa y la X suben lo que la
+   tinta sube, en la medida de la letra del titulo para que escale con
+   ella: las ocho hojas de la casa comparten esta cabecera. Tras la
+   cura, en la misma hoja real: placa y X 229,7, «?» 230,1. */
+.scn-head .scn-badge, .scn-head .scn-x { translate: 0 calc(min(1.18rem, 5.6cqi) * -0.09); }
 .scn-x svg { width: 16px; height: 16px; }
 .scn-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 12px 12px; display: grid; gap: 10px; align-content: start; }
 
