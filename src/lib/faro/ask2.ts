@@ -5473,6 +5473,19 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
       if (l.concept && foldQ(l.concept).trim() === "farmacia") { consider("pharmacy", { fn: (x) => x.concept === l.concept, desc: null }); break; }
     }
   }
+  /* OLA 886 (continuación 2026-12-13, sello S-agenda-10):
+   * «electricity» ES el rótulo inglés del concepto «Luz» — el
+   * mismo hueco que «pharmacy» por la farmacia: «how much have
+   * I paid for electricity this month?» no resolvía filtro y
+   * callaba, donde su gemela española servía la luz del mes.
+   * «power» y «light» son sus otras dos palabras de la calle.
+   * Entran como candidatos del concepto VIVO, y no existen en
+   * libros sin ese concepto. */
+  if (c.lang === "en") {
+    for (const l of allLines(c)) {
+      if (l.concept && foldQ(l.concept).trim() === "luz") { consider("electricity", { fn: (x) => x.concept === l.concept, desc: null }); consider("power", { fn: (x) => x.concept === l.concept, desc: null }); consider("light", { fn: (x) => x.concept === l.concept, desc: null }); break; }
+    }
+  }
   /* OLA 720 (examen sellado, cifras de frontera): «taxes»
    * ES el rótulo de la calle del concepto «Impuestos» — el
    * mismo hueco que «pharmacy» por la farmacia: «how much
@@ -21212,7 +21225,7 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
       `I don't execute that from this answer, and I won't promise a reminder that doesn't exist. Record it as a line and it lands in your book instantly. Today's figure: ${c.money(queda)} free.`),
       [{ label: L(c.lang, "Queda", "Left"), minor: queda }], "historial.stream", 1);
   }
-  if (!/cuanto (me queda|tengo|queda)|mis ahorros|los ahorros|puedo sacar|puedo usar|can i use|alcanza|cabe|bolsillo|months of|dura|cuantos meses|saldo|retirar|disponible/.test(folded) && /(sin tocar|no se toca|no le dejo de mandar|dormir tranquilo|sin dejar|no quiero tocar|todo menos|untouched|recorta de otro lado)/.test(folded)) {
+  if (!/cuanto (me queda|tengo|queda)|mis ahorros|los ahorros|puedo sacar|puedo usar|can i use|alcanza|cabe|bolsillo|months of|dura|cuantos meses|saldo|retirar|disponible|suelt[oa]|loose (money|cash)/.test(folded) && /(sin tocar|no se toca|no le dejo de mandar|dormir tranquilo|sin dejar|no quiero tocar|todo menos|untouched|recorta de otro lado)/.test(folded)) {
     return r("sintesis", L(c.lang,
       `Hecho: eso no se toca, y el plan se hace con lo demás. Tu Queda es ${c.money(queda)}, el colchón ${c.money(guardado)} y la deuda ${c.money(deuda)}. ${/dormir/.test(folded) ? "La ruta de dormir tranquilo es la de menos pagos vivos: matar la deuda más chica primero y dejar un colchón que no se toca, aunque el interés total salga un poco más caro. Dormir también es una cifra, solo que no vive en el libro." : "El recorte entonces sale de lo variable que no nombraste como intocable, y si no alcanza, te lo digo con la cifra en vez de tocar lo que protegiste."}${ojo}`,
       `Done: that stays untouched, and the plan is made with the rest. Leftover ${c.money(queda)}, cushion ${c.money(guardado)}, debt ${c.money(deuda)}.${ojo}`),
@@ -21321,7 +21334,12 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
     const nombrada = (citada ? delMes.find((l) => foldQ(nombrar(l)).includes(citada) || citada.includes(foldQ(nombrar(l)))) : undefined)
       ?? (citada ? delMes.find((l) => foldQ(nombrar(l)).split(/\s+/).filter((w) => w.length >= 3).some((w) => citada.includes(w))) : undefined);
     if (nombrada) return r("historia", L(c.lang, `La línea de «${nombrar(nombrada)}» de este mes no trae nota anotada.`, `This month's "${nombrar(nombrada)}" line carries no recorded note.`), [], "historial.stream", 0);
-    if (citada && !/(primera|ultima|esa|ese|esta|este|otra|otro)/.test(citada)) return r("historia", L(c.lang, `No tienes ninguna línea de «${citada}» este mes, así que no hay nota suya que leer.`, `You have no "${citada}" line this month, so there is no note of theirs to read.`), [], "historial.stream", 0);
+    // Ola 888: la cerca de deícticos casa PALABRAS enteras, no subcadenas:
+    // «prestamo» lleva «esta» dentro (pr-esta-mo) y la prueba sin fronteras
+    // lo trataba como deíctico, saltaba esta declaración y servía la lista
+    // general en el libro con notas. Con \b, «esta» solo manda cuando es
+    // la palabra que el usuario dijo.
+    if (citada && !/\b(primera|ultima|esa|ese|esta|este|otra|otro)\b/.test(citada)) return r("historia", L(c.lang, `No tienes ninguna línea de «${citada}» este mes, así que no hay nota suya que leer.`, `You have no "${citada}" line this month, so there is no note of theirs to read.`), [], "historial.stream", 0);
     if (!conNota.length) return r("historia", L(c.lang, "Este mes no tienes ninguna nota anotada en tus movimientos. Cuando escribas una en una línea, te la leo de ahí.", "You have no notes recorded on this month's movements. Once you write one on a line, I'll read it from there."), [], "historial.stream", 0);
     if (conNota.length === 1) return r("historia", L(c.lang, `Tienes una nota este mes, en «${nombrar(conNota[0]!)}»: «${conNota[0]!.note}»${conNota[0]!.byName ? ` (la anotó ${conNota[0]!.byName})` : ""}.`, `You have one note this month, on "${nombrar(conNota[0]!)}": "${conNota[0]!.note}"${conNota[0]!.byName ? ` (recorded by ${conNota[0]!.byName})` : ""}.`), [], "historial.stream", 1);
     return r("historia", L(c.lang, `Tienes ${conNota.length} notas este mes: ${conNota.slice(0, 4).map((l) => `«${nombrar(l)}»: «${l.note}»${l.byName ? ` (de ${l.byName})` : ""}`).join("; ")}.`, `You have ${conNota.length} notes this month: ${conNota.slice(0, 4).map((l) => `"${nombrar(l)}": "${l.note}"${l.byName ? ` (by ${l.byName})` : ""}`).join("; ")}.`), [], "historial.stream", conNota.length);
@@ -30109,7 +30127,16 @@ function answerSingle(
   // pregunta de cuánto se puede sacar, y la resta de lo libre
   // nunca se corría. El marco entero (touching|affecting|moving|
   // using) es la trampa, como su gemelo español ya era.
-  const isFreeTrap = /sin (meterle mano|meter mano|tocar|afectar|mover|usar).{0,24}(ahorr|apartad|guardad)|without (dipping into|touching|affecting|moving|using)/.test(folded);
+  const isFreeTrap = /sin (meterle mano|meter mano|tocar|afectar|mover|usar).{0,24}(ahorr|apartad|guardad|reserva|fondo)|without (dipping into|touching|affecting|moving|using)/.test(folded)
+    /* OLA 886 (continuación 2026-12-13, sellos S-free-03/06): el
+     * veto aprende las otras palabras de la misma resta — la
+     * plata suelta, lo no apartado y el fondo sin tocar no son
+     * el stock: «¿qué plata tengo suelta sin tocar el fondo de
+     * emergencia?» entraba por «fondo» y recibía el bolsillo, y
+     * «de lo que no está apartado, ¿cuánto me queda para usar?»
+     * entraba por «apartado» y recibía el apartado mismo. */
+    || /(plata|dinero) suelt[oa]|loose (money|cash)|de lo (que )?no (esta |hay )?apartad|lo no apartad[oa]|without touching (my |the )?(emergency )?fund/.test(folded)
+    || (/(not set aside)/.test(folded) && /(how much|what|can i|do i have|left|use)/.test(folded));
   /* OLA 763 (examen sellado, clase 4, S-regla-03): el «debería»
    * de ahorrar CON LA REGLA NOMBRADA no entra a esta puerta: su
    * casa es la regla (asiento 1b, justo después), y esta puerta

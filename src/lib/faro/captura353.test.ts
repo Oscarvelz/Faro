@@ -93,7 +93,13 @@ describe("353 · una sola selección en Central", () => {
     assert.match(styles, /\.lens-wrap:has\(\.is-have\) \.lens-corner\[aria-pressed="true"\]/);
     assert.match(styles, /\.lens-wrap:has\(\.is-spend\) \.lens-corner\[aria-pressed="true"\]/);
     assert.match(styles, /\.lens-wrap:has\(\.is-debt\) \.lens-corner\[aria-pressed="true"\]/);
-    assert.match(tron, /\.lens-corner\[aria-pressed="true"\]/);
+    // Enmienda 1.3.888 (fallo de Oscar, 2026-12-13): en Tron el anillo
+    // ya no es blanco puro — es blanco mezclado con el color propio
+    // de cada botón, una regla por botón en vez de la regla única.
+    assert.match(tron, /\.lens-corner\.is-plus\[aria-pressed="true"\] \{ box-shadow: 0 0 0 2px color-mix\(in oklab, #ffffff 55%, #3fd6f5\)/);
+    assert.match(tron, /\.lens-corner\.is-minus\[aria-pressed="true"\] \{ box-shadow: 0 0 0 2px color-mix\(in oklab, #ffffff 55%, #ff9d2a\)/);
+    assert.match(tron, /\.lens-corner\.is-cobro\[aria-pressed="true"\] \{ box-shadow: 0 0 0 2px color-mix\(in oklab, #ffffff 55%, #ff2a2a\)/);
+    assert.ok(!tron.includes('.lens-corner[aria-pressed="true"] { box-shadow: 0 0 0 2px #ffffff'), "ningún resto del anillo blanco puro");
   });
 });
 

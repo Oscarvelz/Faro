@@ -50,6 +50,27 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.888",
+    date: "2026-12-13",
+    level: "menor",
+    topic: "lista-espera",
+    title: { es: "El deseo, sin tropiezos", en: "The wish, without stumbles" },
+    points: {
+      es: [
+        "Anotar un deseo ya no tropieza: la hoja se ve entera antes de que suba el teclado, y la moneda se elige en la misma hoja, sin salir del menú.",
+        "El anillo que marca el botón elegido de Central lleva ahora el color de ese botón mezclado con blanco.",
+        "Si preguntas por la nota de una línea que no tiene nota este mes, el Asesor lo declara en esa línea en vez de servirte la lista entera.",
+        "El dinero suelto sin tocar el fondo y lo pagado de luz, también preguntado en inglés, encuentran su respuesta.",
+      ],
+      en: [
+        "Noting a wish no longer stumbles: the sheet is fully visible before the keyboard comes up, and the currency is chosen on the same sheet, without leaving the menu.",
+        "The ring marking Central's chosen button now carries that button's own colour mixed with white.",
+        "If you ask for the note on a line that has no note this month, the Advisor says so on that line instead of serving the whole list.",
+        "Loose money without touching the emergency fund, and what you have paid for electricity, also asked in English, find their answer.",
+      ],
+    },
+  },
+  {
     version: "1.3.885",
     date: "2026-12-11",
     level: "menor",

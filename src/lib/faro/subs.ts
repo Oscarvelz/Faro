@@ -100,7 +100,7 @@ const ALIASES: Record<string, string[]> = {
   internet: ["internet", "wifi", "fibra", "cable"],
   phone: ["telefono", "celular", "movil", "phone", "metropcs", "metro pcs", "t mobile", "tmobile", "verizon", "att", "claro", "tigo"],
   gym: ["gimnasio", "gym", "planet fitness", "la fitness"],
-  "g-bolt": ["luz", "electricidad", "energia", "power", "electric"],
+  "g-bolt": ["luz", "electricidad", "energia", "power", "electric", "electricity"],
   "g-music": ["musica", "music"],
   "g-book": ["libros", "books", "revista", "periodico"],
 };

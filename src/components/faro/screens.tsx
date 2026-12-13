@@ -2412,7 +2412,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
       // 1.3.353: las hojas de captura viven en un portal SOBRE la ventana
       // (.scn-scrim): un toque dentro de ellas no es «fuera» — sin esta
       // exención, tocar Interpretar cerraba la ventana y la hoja con ella.
-      if (target instanceof Element && (quickRef.current?.contains(target) || target.closest(".lens-corner") || target.closest(".scn-scrim"))) return;
+      if (target instanceof Element && (quickRef.current?.contains(target) || target.closest(".lens-corner") || target.closest(".scn-scrim") || target.closest(".fit-scrim"))) return;
       if (quickRef.current?.querySelector("[data-reporting]")) return;
       // 1.3.106: a card tapped to leave the flow becomes the active card (no toggle off).
       if (target instanceof Element && target.closest(".lenses .lens")) quickClosedByLens.current = true;
@@ -2441,7 +2441,12 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
       const target = e.target;
       // 1.3.353: la misma exención del portal que en la ventana rápida —
       // las hojas hijas del selector (Escribir, Lista, la mesa) no son «fuera».
-      if (target instanceof Element && (chooseRef.current?.contains(target) || target.closest(".lens-corner") || target.closest(".scn-scrim"))) return;
+      // Y las hojas de lista (.fit-scrim) tampoco (fallo de Oscar,
+      // 2026-12-13): elegir la moneda dentro de la hoja del deseo
+      // cerraba el selector entero y con él la hoja — la exención
+      // nombraba solo .scn-scrim y el selector de lista vive en otro
+      // portal con otra clase.
+      if (target instanceof Element && (chooseRef.current?.contains(target) || target.closest(".lens-corner") || target.closest(".scn-scrim") || target.closest(".fit-scrim"))) return;
       setChoose(null);
     };
     const onBack = (e: Event) => {

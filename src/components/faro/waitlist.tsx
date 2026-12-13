@@ -9,8 +9,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Coins, ExternalLink, Hourglass, Trash2, X } from "lucide-react";
-import { ListPick } from "./fit-pick";
+import { ExternalLink, Hourglass, Trash2, X } from "lucide-react";
 import {
   addWish, buyWish, dropWish, isRipe, leaveWish, lookWish, markWishAsked, remainingFraction,
   remainingMs, renewWish, setWishPrice, waitingWishes, wishAskedFor, wishScenario, yearAccount,
@@ -28,6 +27,21 @@ import { chosenNameOf, waitQuestion } from "@/lib/faro/personname";
 import "./waitlist.css";
 
 const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
+
+/** La moneda del deseo, en línea (fallo de Oscar, 2026-12-13): dos
+ * monedas no abren una hoja sobre la hoja — la hoja de lista anidada
+ * dentro de la hoja del deseo lo sacaba del menú al elegir. El par
+ * vive en el formulario mismo, como un segmento de la casa. */
+function WishCurrency({ value, onChange, test, short }: { value: Currency; onChange: (c: Currency) => void; test: string; short?: boolean }) {
+  const opts: [Currency, string][] = short ? [["USD", "$"], ["NIO", "C$"]] : [["USD", "USD $"], ["NIO", "NIO C$"]];
+  return (
+    <div className={`wl-cur${short ? " is-short" : ""}`} role="group" data-test={test}>
+      {opts.map(([id, label]) => (
+        <button key={id} type="button" aria-pressed={value === id} onClick={() => onChange(id)}>{label}</button>
+      ))}
+    </div>
+  );
+}
 const sym = (c: string) => (c === "USD" ? "$" : "C$");
 const fmtAmt = (minor: number, c: string) => `${sym(c)}${(minor / 100).toLocaleString("en-US", { minimumFractionDigits: Math.round(minor) % 100 === 0 ? 0 : 2, maximumFractionDigits: 2 })}`;
 
@@ -94,7 +108,11 @@ export function WishSheet({ onClose, buyId, initial }: {
         <div className="scn-body">
           <label className="label">
             <span className="lab-head">{L(lang, "¿Qué es?", "What is it?")}</span>
-            <input className="field" data-anchor="wish-concept" autoFocus value={concept} onChange={(e) => setConcept(e.target.value)} placeholder={L(lang, "Ej.: audífonos", "E.g.: headphones")} />
+            {/* Sin autoFocus (fallo de Oscar, 2026-12-13): la hoja se
+                abre y el teclado subía antes de que la viera, y la
+                primera impresión era un teclado sin formulario. El
+                teclado lo pide su toque en el campo, no la apertura. */}
+            <input className="field" data-anchor="wish-concept" value={concept} onChange={(e) => setConcept(e.target.value)} placeholder={L(lang, "Ej.: audífonos", "E.g.: headphones")} />
           </label>
           <div className="wl-fields">
             <label className="label">
@@ -103,14 +121,7 @@ export function WishSheet({ onClose, buyId, initial }: {
             </label>
             <label className="label">
               <span className="lab-head">{L(lang, "Moneda", "Currency")}</span>
-              <ListPick
-                test="wish-currency"
-                title={L(lang, "Moneda", "Currency")}
-                value={currency}
-                mark={<Coins />}
-                onChange={(id) => setCurrency(id as Currency)}
-                options={[{ id: "USD", label: "USD $" }, { id: "NIO", label: "NIO C$" }]}
-              />
+              <WishCurrency test="wish-currency" value={currency} onChange={setCurrency} />
             </label>
           </div>
           <label className="label">
@@ -232,14 +243,7 @@ function WishCard({ w, now }: { w: Wish; now: Date }) {
               <p className="wl-noprice-note">{L(lang, "Sin precio todavía: sin precio no hay escenario ni cuenta.", "No price yet: with no price there is no scenario and no tally.")}</p>
               <div className="wl-price-form">
                 <input className="field num" inputMode="decimal" value={priceText} onChange={(e) => setPriceText(e.target.value)} placeholder="0.00" aria-label={L(lang, "Precio", "Price")} />
-                <ListPick
-                  test="wish-price-currency"
-                  title={L(lang, "Moneda", "Currency")}
-                  value={priceCur}
-                  mark={<Coins />}
-                  onChange={(id) => setPriceCur(id as Currency)}
-                  options={[{ id: "USD", label: "$" }, { id: "NIO", label: "C$" }]}
-                />
+                <WishCurrency short test="wish-price-currency" value={priceCur} onChange={setPriceCur} />
                 <button type="button" className="btn secondary" disabled={!priceText.trim()} onClick={savePrice}>{L(lang, "Poner precio", "Set price")}</button>
               </div>
             </div>

@@ -94,7 +94,7 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
   {
     intent: "free",
     patterns: [
-      /sin (tocar|afectar|mover|usar).{0,24}(ahorro|apartad|guardad|reserva)/,
+      /sin (tocar|afectar|mover|usar).{0,24}(ahorro|apartad|guardad|reserva|fondo)/,
       /sin (meterle mano|meter mano).{0,24}ahorr/,
       /cuanto puedo (usar|gastar|puse).{0,48}sin .{0,24}ahorr/,
       /sin (tocar|afectar|mover) (mi|mis|lo|el|los|la)/,
@@ -123,6 +123,18 @@ export const INTENT_FAMILIES: { intent: AskIntent; patterns: RegExp[] }[] = [
       /how much can i (use|puse|spend).{0,48}without/,
       /what('s| is) left over/,
       /spare cash/,
+      // OLA 886 (continuación 2026-12-13): la plata suelta y lo no
+      // apartado son la misma resta de free con otras palabras —
+      // «¿qué plata tengo suelta sin tocar el fondo?», «de lo que
+      // no está apartado, ¿cuánto me queda para usar?», «how much
+      // do I have loose without touching the emergency fund?».
+      /(plata|dinero) suelt[oa]/,
+      /loose (money|cash)/,
+      /how much can i use.{0,32}without/,
+      /without touching (my |the )?(emergency )?fund/,
+      /de lo (que )?no (esta |hay )?apartad/,
+      /lo no apartad[oa]/,
+      /(what|how much).{0,24}not set aside/,
     ],
   },
   {

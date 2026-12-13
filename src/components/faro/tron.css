@@ -195,7 +195,12 @@ html[data-theme="tron"] .lens-corner.is-plus { background: radial-gradient(circl
 html[data-theme="tron"] .lens-corner.is-minus { background: radial-gradient(circle at 35% 30%, #fff1d6, #ff9d2a 55%, #8a4300) !important; box-shadow: 0 0 0 1px #ffe2b0, 0 0 12px rgba(255, 140, 0, .7) !important; }
 html[data-theme="tron"] .lens-corner.is-cobro { background: radial-gradient(circle at 35% 30%, #ffd6d0, #ff2a2a 55%, #7a0505) !important; box-shadow: 0 0 0 1px #ffc0b8, 0 0 12px rgba(255, 42, 42, .7) !important; }
 html[data-theme="tron"] .lens-corner.is-cobro svg { color: #fff !important; stroke: #fff; }
-html[data-theme="tron"] .lens-corner[aria-pressed="true"] { box-shadow: 0 0 0 2px #ffffff, 0 0 18px rgba(255, 255, 255, .55) !important; }
+/* El anillo de selección no es blanco puro (fallo de Oscar, 2026-12-13):
+ * es blanco mezclado con el color propio de cada botón, para que la
+ * selección se lea en la familia del botón y no como un aro ajeno. */
+html[data-theme="tron"] .lens-corner.is-plus[aria-pressed="true"] { box-shadow: 0 0 0 2px color-mix(in oklab, #ffffff 55%, #3fd6f5), 0 0 18px rgba(63, 214, 245, .55) !important; }
+html[data-theme="tron"] .lens-corner.is-minus[aria-pressed="true"] { box-shadow: 0 0 0 2px color-mix(in oklab, #ffffff 55%, #ff9d2a), 0 0 18px rgba(255, 157, 42, .55) !important; }
+html[data-theme="tron"] .lens-corner.is-cobro[aria-pressed="true"] { box-shadow: 0 0 0 2px color-mix(in oklab, #ffffff 55%, #ff2a2a), 0 0 18px rgba(255, 42, 42, .55) !important; }
 
 /* ---------- Switches and the dock: only the gliding pill lights up ---------- */
 [data-theme="tron"] .seg:not(.is-follow) button { color: #9cc9d4; background: #071014; border-color: rgba(120, 225, 250, .25); }
