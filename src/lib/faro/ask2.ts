@@ -28953,7 +28953,14 @@ function answerBankQuestionInner(
         return {
           kind: "answer", family: r1.family,
           verdict: `${r1.verdict} ${r2.verdict}`,
-          pieces: [...r1.pieces, ...r2.pieces].slice(0, 5),
+          /* EL TRASLADO · LA UNIÓN NO RECORTA (2026-12-12): las
+           * piezas de cada respuesta ya traen su propio tope de su
+           * construcción; cortar la lista unida parte a la mitad
+           * una partición que suma un total (el desglose de
+           * ahorros: En cuentas + Fuera de cuentas + Guardado
+           * aparte + Apartado del saldo) y las piezas que quedan
+           * dejan de sumar. Una partición no se corta. */
+          pieces: [...r1.pieces, ...r2.pieces],
           note: [decl, r1.note, r2.note].filter(Boolean).join(" "),
           source: [...new Set([...r1.source, ...r2.source])],
           lines: r1.lines + r2.lines,
@@ -29022,7 +29029,9 @@ function answerBankQuestionInner(
         return withConvo({
           kind: "answer", family: a.family,
           verdict: `${a.verdict} ${b.verdict}`,
-          pieces: [...a.pieces, ...b.pieces].slice(0, 5),
+          /* LA UNIÓN NO RECORTA (2026-12-12): ver la nota en la
+           * suma de dos períodos — una partición no se corta. */
+          pieces: [...a.pieces, ...b.pieces],
           note: a.note ?? b.note,
           source: [...new Set([...a.source, ...b.source])],
           lines: a.lines + b.lines,
