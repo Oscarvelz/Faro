@@ -754,21 +754,40 @@ export function Shell() {
       let dockTravel = 0;
       let raf = 0;
       let lastTs = 0;
+      // 1.3.891: últimos valores escritos por el paso (ver el paso): si no
+      // cambian, el paso no escribe nada.
+      let lastChromeH = "", lastDockH = "", lastHeaderT = "", lastDockT = "", lastDrop = "", lastTravel = "";
+      let lastHeaderAway = false, lastDockAway = false;
+      let clamped = 0;
+      // 1.3.891 (fallo de Oscar, 2026-12-14: la app se frisa al entrar al
+      // Asesor): las medidas se cachean y solo se olvidan cuando el elemento
+      // cambia de tamaño de verdad (ResizeObserver) o gira la ventana. Antes
+      // cada paso del lazo re-medía con offsetHeight y getComputedStyle en
+      // cuanto el objetivo bajaba de 1, y durante un montaje grande eso es
+      // un layout forzado por cuadro contra un árbol a medio construir: el
+      // lazo y el montaje se peleaban el cuadro y la entrada se hacía hielo.
       const measureHeader = () => {
         if (!header) return 0;
-        if (headerTarget > 1 && headerH > 0) return headerH;
+        if (headerH > 0) return headerH;
         headerH = header.offsetHeight || 0;
         return headerH;
       };
       const measureDock = () => {
         if (!dock) return 0;
-        if (dockTarget > 1 && dockTravel > 0) return dockTravel;
+        if (dockTravel > 0) return dockTravel;
         const bottom = parseFloat(getComputedStyle(dock).bottom);
         const extra = Number.isFinite(bottom) ? Math.max(0, bottom) : 0;
         dockTravel = dock.offsetHeight + extra;
         return dockTravel;
       };
-      const phoneLand = () => window.matchMedia("(orientation: landscape) and (max-height: 520px) and (max-width: 1099px)").matches;
+      // 1.3.891: la consulta de medios se crea una vez por unidad: crearla en
+      // cada paso re-evaluaba la consulta contra el viewport en pleno montaje.
+      const landMql = window.matchMedia("(orientation: landscape) and (max-height: 520px) and (max-width: 1099px)");
+      const phoneLand = () => landMql.matches;
+      // 1.3.891: el paso lee la posición que el propio onScroll ya sigue, en
+      // vez de leer scrollY en cada cuadro (una lectura de geometría contra
+      // un árbol a medio montar fuerza el layout entero).
+      let yNow = read();
       // 1.3.336 (Oscar, 2026-11-20): ¿hay un teclado sobre la página? Un campo
       // de texto con el foco — la señal que vale también en el shell Android,
       // donde la ventana se encoge con el teclado y el viewport visual no se
@@ -784,7 +803,7 @@ export function Shell() {
       const step = (ts = 0) => {
         const dt = lastTs ? Math.min(34, ts - lastTs) : 16;
         lastTs = ts;
-        const y = read();
+        const y = yNow;
         if (y <= 0 || searchOpen || calOpen || exportOpen) headerTarget = 0;
         if (y <= 0) dockTarget = 0;
         const H = measureHeader();
@@ -806,7 +825,14 @@ export function Shell() {
         // escritorio existiera: el objetivo es el recorrido completo
         // mientras la capa vive, y la ley del scroll vuelve al cerrarla.
         if (manualOpen && dock && T > 0) dockTarget = T;
-        if (phoneLand()) {
+        // 1.3.891: si el cuadro ya va tarde dos veces seguidas (dt pegado al
+        // tope de 34 ms: un montaje pesado está peleando el hilo), el paso
+        // salta directo al objetivo en vez de deslizar. La barra termina
+        // exactamente donde la ley la pone; solo se pierde el desliz de
+        // 300 ms que el teléfono no podía pagar en ese momento. Con los
+        // cuadros sanos el desliz corre como siempre.
+        if (dt >= 34) clamped++; else clamped = 0;
+        if (phoneLand() || clamped >= 2) {
           headerVisual = headerTarget;
           dockVisual = dockTarget;
         } else {
@@ -816,15 +842,26 @@ export function Shell() {
           if (Math.abs(headerTarget - headerVisual) < 0.2) headerVisual = headerTarget;
           if (Math.abs(dockTarget - dockVisual) < 0.2) dockVisual = dockTarget;
         }
+        // 1.3.891: el paso solo escribe cuando el valor cambia de verdad.
+        // Antes escribía las variables de la raíz y los transform en CADA
+        // paso, también en reposo: cada escritura en <html> invalida el
+        // estilo del documento entero y el siguiente cuadro lo recalcula
+        // todo. En reposo el paso ahora no toca el DOM.
         if (header) {
-          if (host) host.style.setProperty("--chrome-h", `${H}px`);
-          header.style.transform = headerVisual > 0.2 ? `translate3d(0,${(-headerVisual).toFixed(2)}px,0)` : "";
-          header.classList.toggle("is-away", H > 0 && headerVisual >= H - 0.5);
+          const ch = `${H}px`;
+          if (host && lastChromeH !== ch) { lastChromeH = ch; host.style.setProperty("--chrome-h", ch); }
+          const ht = headerVisual > 0.2 ? `translate3d(0,${(-headerVisual).toFixed(2)}px,0)` : "";
+          if (lastHeaderT !== ht) { lastHeaderT = ht; header.style.transform = ht; }
+          const ha = H > 0 && headerVisual >= H - 0.5;
+          if (lastHeaderAway !== ha) { lastHeaderAway = ha; header.classList.toggle("is-away", ha); }
         }
         if (dock) {
-          if (host) host.style.setProperty("--dock-h", `${T}px`);
-          dock.style.transform = dockVisual > 0.2 ? `translate3d(0,${dockVisual.toFixed(2)}px,0)` : "";
-          dock.classList.toggle("is-away", T > 0 && dockVisual >= T - 0.5);
+          const dh = `${T}px`;
+          if (host && lastDockH !== dh) { lastDockH = dh; host.style.setProperty("--dock-h", dh); }
+          const dt2 = dockVisual > 0.2 ? `translate3d(0,${dockVisual.toFixed(2)}px,0)` : "";
+          if (lastDockT !== dt2) { lastDockT = dt2; dock.style.transform = dt2; }
+          const da = T > 0 && dockVisual >= T - 0.5;
+          if (lastDockAway !== da) { lastDockAway = da; dock.classList.toggle("is-away", da); }
           // 1.3.372: los flotantes (Subir y el botón de Vista) viajan con la
           // barra en UN solo reloj — este paso publica el descenso visual y
           // el recorrido total en la RAÍZ del documento, y ambos botones lo
@@ -833,19 +870,26 @@ export function Shell() {
           // raíz y no en el marco porque los dos botones viven FUERA del
           // marco: publicada en el marco, la variable nunca les llegaba y
           // el botón de Vista no se hundía (cazado en el banco de la 372).
-          document.documentElement.style.setProperty("--dock-drop", `${dockVisual.toFixed(2)}px`);
-          document.documentElement.style.setProperty("--dock-travel", `${dock.offsetHeight > 0 ? T : 0}px`);
+          const drop = `${dockVisual.toFixed(2)}px`;
+          if (lastDrop !== drop) {
+            lastDrop = drop;
+            document.documentElement.style.setProperty("--dock-drop", drop);
+            const trav = `${dock.offsetHeight > 0 ? T : 0}px`;
+            if (lastTravel !== trav) { lastTravel = trav; document.documentElement.style.setProperty("--dock-travel", trav); }
+          }
         }
         if (Math.abs(headerTarget - headerVisual) > 0.2 || Math.abs(dockTarget - dockVisual) > 0.2) raf = requestAnimationFrame(step);
-        else { raf = 0; lastTs = 0; }
+        else { raf = 0; lastTs = 0; clamped = 0; }
       };
       step();
       const onScroll = () => {
         if (draggingRef.current) {
           last = read();
+          yNow = last;
           return;
         }
         const y = read();
+        yNow = y;
         let dy = y - last;
         last = y;
         if (phoneLand()) {
@@ -868,7 +912,14 @@ export function Shell() {
       const forget = () => { headerH = 0; dockTravel = 0; };
       window.visualViewport?.addEventListener("resize", forget);
       window.addEventListener("orientationchange", forget);
+      // 1.3.891: con las medidas cacheadas, un cambio de tamaño real de la
+      // cabecera o de la barra es lo que olvida la medida (fuentes que
+      // cargan, cromo que cambia), no cada paso del lazo.
+      const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(forget) : null;
+      if (header) ro?.observe(header);
+      if (dock) ro?.observe(dock);
       return () => {
+        ro?.disconnect();
         scroller.removeEventListener("scroll", onScroll);
         document.removeEventListener("focusin", onFocus);
         document.removeEventListener("focusout", onFocus);

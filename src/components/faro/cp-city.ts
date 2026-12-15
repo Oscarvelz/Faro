@@ -40,6 +40,11 @@ export function mountCpCity() {
   const html = document.documentElement;
   const isCity = () => html.getAttribute("data-theme") === "cyberpunk";
   let scan: HTMLElement | null = null;
+  // 1.3.891: la puerta de tema de mount() y el observador del barrido (creado al
+  // final de esta función) comparten estado: cityOn dice si el tema es cyberpunk
+  // y sweepObs es ese observador, conectado solo mientras la puerta está abierta.
+  let sweepObs: MutationObserver | null = null;
+  let cityOn = false;
 
   const mount = () => {
     if (document.querySelector(".cp-city")) return;
@@ -56,7 +61,6 @@ export function mountCpCity() {
     // Float-window drag → still. 1.3.205: also re-read when nodes leave, so a window unmounted mid-drag can never leave
     // the city stuck still (and the sweep silenced) for the rest of the session.
     const still = () => { if (moving()) html.setAttribute("data-cp-still", ""); else html.removeAttribute("data-cp-still"); };
-    new MutationObserver(still).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-moving"] });
 
     // 1.3.532: the frames that hide the city (the cold-start splash, the sign-in gate, the boot frame) and the
     // Archive that dims it are watched from here and carried as attributes on <html> — data-cp-blocked and
@@ -67,16 +71,41 @@ export function mountCpCity() {
       if (document.querySelector(".sp, main.gate, main.splash")) html.setAttribute("data-cp-blocked", ""); else html.removeAttribute("data-cp-blocked");
       if (document.querySelector(".arch")) html.setAttribute("data-cp-arch", ""); else html.removeAttribute("data-cp-arch");
     };
-    frames();
-    new MutationObserver(frames).observe(document.body, { subtree: true, childList: true });
 
     // 1.3.704 (fallo de Oscar, 2026-12-08): mientras el Asesor está abierto, la ciudad se
     // queda quieta — su capa deja de pintar para que la pregunta tenga todo el cuadro. La
     // marca es la caja de preguntar montada ([data-anchor="ask-input"]); el CSS pausa las
     // animaciones de la ciudad bajo html[data-cp-ask], como ya hace con data-cp-still.
     const ask = () => { if (document.querySelector('[data-anchor="ask-input"]')) html.setAttribute("data-cp-ask", ""); else html.removeAttribute("data-cp-ask"); };
-    ask();
-    new MutationObserver(ask).observe(document.body, { subtree: true, childList: true });
+
+    // 1.3.891 (fallo de Oscar, 2026-12-14: al entrar al Asesor la app se frisa): los tres vigilantes
+    // de arriba corrían SIEMPRE, en todo tema, sobre cada mutación del cuerpo entero — cada lote
+    // de React pagaba tres pasadas de querySelector sobre el documento y escrituras en <html>
+    // que invalidan el estilo de todo. Pero cada atributo data-cp-* solo lo lee el CSS de la
+    // ciudad, y ese CSS vive tras [data-theme="cyberpunk"]: fuera de ese tema el trabajo era
+    // puro desperdicio. Ahora un solo observador hace las tres pasadas, y solo vigila mientras
+    // el tema ES cyberpunk; un vigilante del atributo data-theme (un atributo, un elemento)
+    // lo conecta y lo desconecta. En cyberpunk el comportamiento es el mismo de siempre.
+    const checkAll = () => { still(); frames(); ask(); };
+    const watchAll = new MutationObserver(checkAll);
+    let watching = false;
+    const syncWatchers = () => {
+      const on = isCity();
+      cityOn = on;
+      if (on === watching) return;
+      watching = on;
+      if (watching) {
+        checkAll();
+        watchAll.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-moving"] });
+        sweepObs?.observe(document, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ["aria-current"] });
+      } else {
+        watchAll.disconnect();
+        sweepObs?.disconnect();
+        for (const a of ["data-cp-still", "data-cp-blocked", "data-cp-arch", "data-cp-ask", "data-cp-hush"]) html.removeAttribute(a);
+      }
+    };
+    syncWatchers();
+    new MutationObserver(syncWatchers).observe(html, { attributes: true, attributeFilter: ["data-theme"] });
   };
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount, { once: true });
 
@@ -123,6 +152,9 @@ export function mountCpCity() {
       ], { duration: 520, easing: "cubic-bezier(.3, .55, .35, 1)" });
     } catch { /* no WAAPI: no sweep */ }
   };
-  new MutationObserver((recs) => { if (isScreenSwitch(recs)) fire(); })
-    .observe(document, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ["aria-current"] });
+  // 1.3.891: este observador también vive tras la puerta de tema de mount(): se crea
+  // aquí pero solo observa mientras el tema es cyberpunk (syncWatchers lo conecta y
+  // lo desconecta; si la puerta ya estaba abierta al montar, se conecta ahora).
+  sweepObs = new MutationObserver((recs) => { if (isScreenSwitch(recs)) fire(); });
+  if (cityOn) sweepObs.observe(document, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ["aria-current"] });
 }

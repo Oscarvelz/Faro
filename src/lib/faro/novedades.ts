@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.891",
+    date: "2026-12-14",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "La app corre más ligera", en: "The app runs lighter" },
+    points: {
+      es: [
+        "Entrar al Asesor y recibir sus respuestas ya no se congela: el deslizamiento de la barra y los vigilantes de la ciudad dejaron de pelear cada cuadro con la pantalla que se está armando. Las animaciones quedan como estaban.",
+      ],
+      en: [
+        "Entering the Advisor and getting its answers no longer freezes: the bar's glide and the city's watchers stopped fighting every frame against the screen being built. The animations stay as they were.",
+      ],
+    },
+  },
+  {
     version: "1.3.890",
     date: "2026-12-13",
     level: "menor",
