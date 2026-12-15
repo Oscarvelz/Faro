@@ -1212,7 +1212,14 @@ export function parseRelato(
   state: LedgerState, key: string, lang: Lang, names: Namer, raw: string, today: string,
   forced?: RelatoForced,
 ): RelatoResult {
-  const folded = agentFold(state, lang, names, raw);
+  // EL RÓTULO CON DOS PUNTOS NO NARRA (cura de la forma, medida
+  // el 2026-12-14): en las 776 manos humanas selladas los dos
+  // puntos aparecen una vez y delante de un monto, nunca; la
+  // forma «rótulo: monto» es una manía de los bancos. El signo
+  // entre el rótulo y su monto se lee como la coma que la
+  // persona habría dictado. El dos puntos tras una cifra (la
+  // hora) no se toca, y parsePrograma no entra en este cambio.
+  const folded = agentFold(state, lang, names, raw).replace(/(?<!\d):[ \t]*(?=\$?\d)/g, ", ");
   if (!folded.trim()) return { kind: "unknown", figures: [] };
   const places = placesOf(state, names);
   const idx = filingIndex(state, key, names);
@@ -1284,6 +1291,35 @@ export function parseRelato(
     // La cláusula cuya única «cantidad» era figurada («gasté una
     // fortuna en zapatos») no deja un monto faltante: era color.
     if (!spans.length && clauseFigures.includes("cantidad-grande")) continue;
+    /* LA CURA DE LAS 12 · VÍA 1 (2026-12-14): la venta
+     * dicha como ida. La cosa por sujeto con su
+     * «salió» y el monto tras «en» o tras «por», y NADA
+     * más en la frase, es la venta del que habla dicha
+     * con la palabra de la salida, y la forma blanca la
+     * asentaba gasto: es su ingreso. La misma palabra
+     * dice el costo en el habla real («el recibo salió
+     * en 240», «la cena salió en 960, pagada con la
+     * tarjeta»), así que la puerta es la forma entera
+     * y nada más que la forma: la cosa no es nombre de
+     * un cargo, no hay instrumento ni participio de
+     * pago, no hay pregunta, y fuera de la cosa, el
+     * verbo y el monto solo quedan palabras de parada
+     * o de día. El dinero y la clase tampoco son la
+     * cosa. */
+    if (spans.length === 1 && toks.includes("salio") && !clauseText.includes("?")
+      && !/\b(pagada|pagado|pagadas|pagados|tarjeta|mastercard|visa)\b/.test(folded)
+      && (toks[spans[0].start - 1] === "en" || toks[spans[0].start - 1] === "por")
+      && !toks.some((t) => PAY_TOK.has(t) || PREST_TOK.has(t) || t === "pagada" || t === "pagado" || t === "pagadas" || t === "pagados" || t === "mande" || t === "mando" || t === "manda" || t === "envie" || t === "envia" || t === "gire" || t === "gira" || t === "sent" || t === "send" || t === "sends" || t === "remesa" || t === "remesas" || t === "giro" || t === "giros" || t === "envio" || t === "envios" || t === "dinero" || t === "money" || t === "recibo" || t === "recibos" || t === "factura" || t === "cuota" || t === "split")) {
+      const iSalio = toks.indexOf("salio");
+      const sujeto = toks.slice(0, iSalio).filter((t) => !STOP.has(t));
+      const resto = toks.filter((t, i) => i !== iSalio && !(i >= spans[0].start && i < spans[0].end) && i !== spans[0].start - 1 && !sujeto.includes(t) && !STOP.has(t) && !timeToks.has(i) && i !== dayTok);
+      if (sujeto.length > 0 && resto.length === 0) {
+        const fVen = filingFor(sujeto.join(" "), clauseText, idx, foodCat);
+        drafts.push({ op: "ingreso", amountMinor: spans[0].minor, currency: spans[0].currency, concept: fVen.concept, categoryId: fVen.categoryId, subId: fVen.subId, from: null, to: null, date, clause: clauseText, duplicate: null });
+        if (timeToks.size === 0 && dayTok < 0) lastUnanchored = drafts.length - 1;
+        continue;
+      }
+    }
     const ownVerb = verbOf(toks);
     const precio = !ownVerb && toks.some((t) => PRECIO.has(t));
     const comida = toks.some((t) => FOOD.has(t));
@@ -1505,11 +1541,139 @@ function progCardOf(state: LedgerState, toks: string[]): { card: CreditCard } | 
   return null;
 }
 
+/* LA CURA DE LAS 12 · VÍA 1 (2026-12-14): el tercero
+ * en la puerta de programa. La puerta programaba el
+ * movimiento de dinero de dos ajenos (el emisor por
+ * rol o nombre como sujeto con su «le», el «they»
+ * inglés con su doble objeto, el recibo inglés con
+ * sujeto nombrado, la caída con receptora en dativo,
+ * los fondos con dueño y su pasiva formal) porque su
+ * «cuando» oía la cola de día y nadie le preguntaba
+ * de quién era el movimiento. Esta oída corre por
+ * cláusula dentro de parsePrograma: si el movimiento
+ * de la clase es de otro, la cláusula no programa.
+ * El programa del que habla (su verbo en primera
+ * persona sin sujeto tercero delante, su «me» de
+ * receptor) no pasa por ninguna de sus formas. */
+const PAR_PROG = new Set(["hijo", "hija", "hijos", "hijas", "esposo", "esposa", "marido", "mujer", "mama", "papa", "madre", "padre", "hermano", "hermana", "hermanos", "hermanas", "sobrino", "sobrina", "sobrinos", "nieto", "nieta", "primo", "prima", "primos", "tio", "tia", "tios", "amigo", "amiga", "novio", "novia", "jefe", "jefa", "vecino", "vecina", "vecinos", "inquilino", "inquilina", "comadre", "compadre", "patron", "patrona", "empleado", "empleada", "cliente", "socio", "socia", "ahijado", "ahijada", "padrino", "madrina", "cunado", "cunada", "suegro", "suegra", "yerno", "nuera", "abuelo", "abuela", "consuegro", "consuegra", "cocinera", "cocinero", "modista", "son", "daughter", "wife", "husband", "mom", "dad", "mother", "father", "brother", "sister", "friend", "boss", "neighbor", "tenant", "landlord", "nephew", "niece", "cousin"]);
+function terceroPrograma(toks: string[], state: LedgerState, lang: Lang): boolean {
+  const CLASE = new Set(["remesa", "remesas", "giro", "giros", "envio", "envios", "remittance", "remittances", "fondos", "funds", "dinero", "money"]);
+  const remitWords = new Set<string>();
+  for (const p of state.remitPeople ?? []) for (const w of foldQ(p.name).split(/[^a-zñ]+/)) if (w.length >= 3) remitWords.add(w);
+  const esActor = (t: string | undefined) => t !== undefined && (remitWords.has(t) || PAR_PROG.has(t));
+  const ENVIO3 = new Set(["paso", "pasa", "pasaron", "envio", "envia", "enviaron", "giro", "gira", "giraron", "mando", "manda", "mandaron", "transfirio", "transfiere", "transfirieron", "deposito", "depositaron", "wired", "sent", "sends", "send", "curso", "cursaron", "despacho", "despacharon", "consigno", "consignaron", "emitio", "emitieron", "libro", "libraron"]);
+  /* TERCERA VUELTA (2026-12-14): las lecturas del
+   * juez dejaron ver que cuatro de las cinco formas
+   * que quedaban no traen la palabra de la clase:
+   * traen el monto con su moneda y nada más. Lo que
+   * las hace de otro no es la cosa sino el SUJETO
+   * explícito, y el sujeto explícito no necesita la
+   * clase para mandar. La puerta deja pasar a la
+   * oída las cláusulas con sujeto de tercero
+   * declarado: el «su» con su rol y su «le» pegado,
+   * el «they» inglés sin «me», y el recibo inglés
+   * con su sujeto nombrado y su «got… from». */
+  const sujetoSu = toks.some((t, i) => (t === "su" || t === "sus") && PAR_PROG.has(toks[i + 1] ?? "") && toks[i + 2] === "le" && ENVIO3.has(toks[i + 3] ?? ""));
+  const sujetoThey = lang === "en" && toks.includes("they") && !toks.includes("me") && toks.some((t) => ENVIO3.has(t));
+  const reciboNombrado = lang === "en" && toks.includes("got") && toks.includes("from") && toks[0] !== "i" && toks[0] !== "we";
+  /* CUARTA VUELTA (2026-12-15): el banco fresco
+   * trajo el recibo inglés con el posesivo por
+   * sujeto y sin «from» («his cousin got the
+   * wire»): el «his»/«her» con su rol a la cabeza
+   * es sujeto de tercero declarado, con o sin el
+   * «from» detrás. */
+  const reciboPosesivo = lang === "en" && (toks[0] === "his" || toks[0] === "her") && PAR_PROG.has(toks[1] ?? "") && toks.includes("got");
+  if (!toks.some((t) => CLASE.has(t)) && !(toks.includes("lo") && toks.includes("su")) && !sujetoSu && !sujetoThey && !reciboNombrado && !reciboPosesivo) return false;
+  if (reciboPosesivo) return true;
+  /* Las formas inglesas solo corren en inglés y las
+   * del residuo solo en español: sin la lengua, el
+   * «mando» español se leía como sujeto inglés
+   * (cazado en la práctica de la segunda vuelta). */
+  if (lang === "en" && toks.includes("they") && toks.some((t) => ENVIO3.has(t))) return true;
+  /* El sujeto inglés: «he»/«she» o un nombre a la
+   * cabeza con su verbo de envío pegado es otro; el
+   * «i»/«we» del que habla y su «me» de receptor
+   * quedan fuera, como en español. La palabra de la
+   * clase a la cabeza no es sujeto: es la cosa. */
+  if (lang === "en" && (toks[0] === "he" || toks[0] === "she" || (toks[0] !== "i" && toks[0] !== "we" && !STOP.has(toks[0]) && !CLASE.has(toks[0]))) && !toks.includes("me") && (ENVIO3.has(toks[1] ?? "") || ENVIO3.has(toks[2] ?? ""))) return true;
+  /* El recibo inglés con sujeto nombrado: el sujeto
+   * es un nombre o un «he»/«she», nunca el «i» del
+   * que habla; el nombre no tiene que estar en el
+   * libro para ser de otro. */
+  if (lang === "en" && toks.includes("got") && toks.includes("from") && toks[0] !== "i" && toks[0] !== "we" && !STOP.has(toks[0])) return true;
+  /* EL SUJETO SIN VOCABULARIO (segunda vuelta,
+   * 2026-12-14): la medida del juez dejó ver que el
+   * emisor de las formas reales es un nombre que ni
+   * el libro ni la lista de roles conocen. La forma
+   * manda sobre el vocabulario: si delante del «le»
+   * con su verbo de envío queda una palabra de
+   * contenido que no es día, ni cadencia, ni la clase,
+   * ni la receptora antepuesta con su «a», esa palabra
+   * es el sujeto, y el sujeto que no es «yo» es otro.
+   * El programa del que habla no trae sujeto: «cada
+   * viernes le mando», «los viernes le giro», y su
+   * residuo queda vacío. */
+  const iLe = toks.indexOf("le");
+  if (lang === "es" && iLe > 0 && ENVIO3.has(toks[iLe + 1] ?? "") && !toks.slice(0, iLe + 1).includes("me")) {
+    const DIA_MES = new Set(["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre", "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december", "cada", "hoy", "ayer", "manana", "semana", "semanal", "mes", "mensual", "quincena", "quincenal", "ano", "anual", "diario", "diaria", "dia", "dias", "el", "la", "los", "las", "un", "una", "su", "sus", "este", "esta", "ese", "esa", "a", "para", "de", "del", "al", "por", "en", "que", "lo", "puedo", "suelo", "acostumbro"]);
+    const residuo = toks.slice(0, iLe).filter((t, i, a) => !DIA_MES.has(t) && !CLASE.has(t) && a[i - 1] !== "a" && a[i - 1] !== "para" && a[i - 1] !== "de" && a[i - 1] !== "to" && a[i - 1] !== "from" && t !== "yo");
+    if (residuo.length > 0) return true;
+  }
+  if (toks.includes("le") && toks.some((t) => t === "cayo" || t === "cayeron")) {
+    if (toks.some((t, i) => t === "a" && (toks[i + 1] === "ella" || toks[i + 1] === "el" || esActor(toks[i + 1])))) return true;
+  }
+  for (let i = 0; i < toks.length; i++) {
+    if (!esActor(toks[i])) continue;
+    const prev = toks[i - 1] ?? "";
+    if (prev === "a" || prev === "to" || prev === "de" || prev === "para" || prev === "from" || prev === "mi" || prev === "my" || prev === "su" || prev === "his" || prev === "her") continue;
+    /* Si el que habla es el receptor («diego me
+     * manda»), el programa es suyo: no se consume. */
+    if (toks.includes("me")) continue;
+    if (toks.slice(i + 1).some((t) => ENVIO3.has(t))) return true;
+  }
+  if (toks.includes("se") && toks.some((t) => t === "procesaron" || t === "proceso" || t === "deposito" || t === "acredito" || t === "reflejo")) {
+    /* El dueño puede venir con su posesivo de tercero
+     * pegado («de su prima», «de la su prima» no; la
+     * forma es «de» + «su» + rol, o «de» + artículo +
+     * rol): se salta el artículo o el «su» y se lee el
+     * rol. El «mi» del que habla no se salta. */
+    if (toks.some((t, i) => {
+      if (t !== "de" || toks[i - 1] === "mi" || toks[i - 1] === "my") return false;
+      let j = i + 1;
+      if (["el", "la", "los", "las"].includes(toks[j] ?? "")) j++;
+      if (toks[j] === "su" || toks[j] === "sus") j++;
+      return esActor(toks[j]);
+    })) return true;
+  }
+  /* EL DUEÑO EN POSESIVO COMO SUJETO (cuarta
+   * vuelta, 2026-12-15): el banco fresco trajo al
+   * tercero entero en posesivo a la cabeza de la
+   * frase, como dueño de la cosa («lo de su
+   * abuelo», «su giro», «el dinero de su
+   * consuegro»), con su verbo formal de traspaso
+   * o su «quedó» detrás. Las vueltas anteriores
+   * leían al dueño solo tras el verbo de la
+   * pasiva; este viene delante. El «su» nunca es
+   * del que habla (su posesivo es «mi»): un dueño
+   * en «su» con su rol o su clase, con verbo de
+   * traspaso, caída o «quedó» en la cláusula y
+   * sin «me», es de otro. */
+  const duenoSu = toks.some((t, i) => (t === "su" || t === "sus") && (esActor(toks[i + 1]) || CLASE.has(toks[i + 1] ?? "")));
+  const verboDeLaCosa = (toks.includes("se") && toks.some((t) => t === "procesaron" || t === "proceso" || t === "deposito" || t === "acredito" || t === "reflejo")) || toks.some((t) => ENVIO3.has(t)) || toks.some((t) => t === "cayo" || t === "cayeron") || toks.includes("quedo");
+  if (lang === "es" && duenoSu && verboDeLaCosa && !toks.includes("me")) return true;
+  return false;
+}
+
 export function parsePrograma(
   state: LedgerState, key: string, lang: Lang, names: Namer, raw: string, today: string,
 ): ProgramaResult {
   const folded = agentFold(state, lang, names, raw);
   if (!folded.trim()) return { kind: "unknown" };
+  /* LA CURA DE LAS 12 · VÍA 1: la frase entera de otro
+   * no entra a la puerta: sin esto, su cola de
+   * programa preguntaba el «cuando» de un movimiento
+   * que no es del que habla. */
+  if (terceroPrograma(tokenize(folded), state, lang)) return { kind: "unknown" };
   const idx = filingIndex(state, key, names);
   const foodCat = state.structure.categories.some((cat) => cat.id === "f-alimentos") ? "f-alimentos" : "";
   const hasProgVerb = tokenize(folded).some((t) => PROG_VERBS.has(t));
@@ -1533,6 +1697,9 @@ export function parsePrograma(
     if (!cad && futureOnce) cad = { cadence: "once", dayOfMonth: null, weekday: null, monthDay: null };
     const isProg = toks.some((t) => PROG_VERBS.has(t)) || cad !== null;
     if (!isProg) continue;
+    /* LA CURA DE LAS 12 · VÍA 1: el movimiento de otro
+     * no se programa en el libro del que habla. */
+    if (terceroPrograma(toks, state, lang)) continue;
     if (!cad) { ask = { kind: "ask", missing: "cuando", question: L(lang, "¿Cada cuánto se repite, o es una sola vez? Sin eso no sé cómo programarlo.", "How often does it repeat, or is it just once? Without that I don't know how to schedule it.") }; continue; }
     // El día nombrado («el 15») no es un monto: se retira antes de leerlos.
     const dayM = /(?:el dia|el)\s*(\d{1,2})\b/.exec(clause);

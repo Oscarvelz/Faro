@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.893",
+    date: "2026-12-15",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El oído distingue el dinero de otros", en: "The ear tells other people's money apart" },
+    points: {
+      es: [
+        "Lo que movió otra persona ya no se agenda como tuyo, y una venta dicha con «salió» se oye como lo que es: una venta.",
+      ],
+      en: [
+        "What someone else moved is no longer scheduled as yours, and a sale told with “it went out” is heard as what it is: a sale.",
+      ],
+    },
+  },
+  {
     version: "1.3.892",
     date: "2026-12-14",
     level: "menor",
