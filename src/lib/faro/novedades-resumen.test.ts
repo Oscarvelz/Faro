@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { summaryFor } from "./novedades.ts";
+import { NEWS, summaryFor } from "./novedades.ts";
 
 /* 1.3.533 · EL RESUMEN DEL TRAMO SIN GRANDES (fallo de Oscar): un tramo de
  * puras menores ya no calla — se presenta una vez, resumido en UN punto,
@@ -14,8 +14,27 @@ test("resumen · una sola menor: el título es el tema de la nota, no el tramo d
   assert.ok(s, "hay resumen");
   assert.equal(s.title.es, "El saldo de una tarjeta, por su nombre");
   assert.equal(s.title.en, "A card's balance, by its name");
-  assert.equal(s.point.es, "El saldo de una tarjeta, por su nombre.");
-  assert.equal(s.point.en, "A card's balance, by its name.");
+  /* ENMIENDA 1.3.892 (fallo de Oscar, 2026-12-14, ley de envoltorio:
+   * redundancia cero): esta cerca clavaba el punto igual al título
+   * («El saldo de una tarjeta, por su nombre.» bajo el mismo título),
+   * y en su teléfono la 891 se leyó «La app corre más ligera» arriba
+   * y abajo. El punto de un tramo de una sola menor es el primer
+   * punto verdadero de la nota. */
+  assert.equal(s.point.es, "Preguntar «¿Cuánto debo en la Visa?» ya no responde el total de todo: responde el saldo de esa tarjeta, el que su último corte dice.");
+  assert.equal(s.point.en, "Asking “How much do I owe on the Visa?” no longer answers the total of everything: it answers that card's balance, the one its latest statement gives.");
+});
+
+test("resumen · redundancia cero: ningún tramo de una sola menor repite su título como punto (1.3.892)", () => {
+  const norm = (x: string) => x.replace(/[.\s]+$/, "").toLowerCase();
+  for (let i = 0; i + 1 < NEWS.length; i++) {
+    const s = summaryFor(NEWS[i + 1].version, NEWS[i].version);
+    if (!s) continue;
+    assert.notEqual(norm(s.point.es), norm(s.title.es), `ES ${NEWS[i].version}: el punto repite el título`);
+    assert.notEqual(norm(s.point.en), norm(s.title.en), `EN ${NEWS[i].version}: el punto repite el título`);
+  }
+  const s891 = summaryFor("1.3.890", "1.3.891");
+  assert.ok(s891);
+  assert.match(s891.point.es, /^Entrar al Asesor/);
 });
 
 test("resumen · tres menores: los títulos de la más vieja a la más nueva, en un solo punto", () => {

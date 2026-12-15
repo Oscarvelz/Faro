@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.892",
+    date: "2026-12-14",
+    level: "menor",
+    topic: "novedades",
+    title: { es: "Novedades sin repetir", en: "What's new, without repeating" },
+    points: {
+      es: [
+        "La tarjeta de novedades ya no repite su título como punto: cuando hay un solo cambio menor, el punto dice el cambio de verdad.",
+      ],
+      en: [
+        "The what's-new card no longer repeats its title as its point: when there is a single smaller change, the point now says the actual change.",
+      ],
+    },
+  },
+  {
     version: "1.3.891",
     date: "2026-12-14",
     level: "menor",
@@ -8503,9 +8518,29 @@ export function summaryFor(seen: string, current: string): NewsSummary | null {
     }
     return lang === "es" ? "Cambios menores" : "Smaller changes";
   };
+  /* 1.3.892 (fallo de Oscar, 2026-12-14, ley de envoltorio: redundancia
+   * cero): con UNA sola menor en el tramo, el punto compuesto con los
+   * títulos era el propio título repetido («La app corre más ligera»
+   * arriba y abajo en su teléfono). El punto de un tramo de una es el
+   * primer punto verdadero de la nota; el título sigue siendo el suyo.
+   * Y en cualquier tramo, si el punto compuesto quedara igual al
+   * título, manda el primer punto verdadero de la nota más nueva:
+   * título y punto nunca dicen lo mismo. */
+  const mismoTexto = (a: string, b: string): boolean => a.replace(/[.\s]+$/, "").toLowerCase() === b.replace(/[.\s]+$/, "").toLowerCase();
+  const pointFor = (lang: "es" | "en", titleText: string): string => {
+    if (oldestFirst.length === 1) {
+      const pts = oldestFirst[0].points[lang];
+      return pts.find((p) => !mismoTexto(p, titleText)) ?? pts[0];
+    }
+    const joined = join(oldestFirst.map((n) => n.title[lang]), lang);
+    if (!mismoTexto(joined, titleText)) return joined;
+    const pts = oldestFirst[oldestFirst.length - 1].points[lang];
+    return pts.find((p) => !mismoTexto(p, titleText)) ?? joined;
+  };
+  const title = { es: theme("es"), en: theme("en") };
   return {
-    title: { es: theme("es"), en: theme("en") },
-    point: { es: join(oldestFirst.map((n) => n.title.es), "es"), en: join(oldestFirst.map((n) => n.title.en), "en") },
+    title,
+    point: { es: pointFor("es", title.es), en: pointFor("en", title.en) },
   };
 }
 
