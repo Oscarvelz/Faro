@@ -24269,7 +24269,7 @@ function limitesAnswer(c: Ctx): BankResult {
 /* como cifra. Lo que no está en la tabla no se improvisa.             */
 /* ------------------------------------------------------------------ */
 function casaHowTo72(c: Ctx, folded: string): BankResult | null {
-  const marker = /(como|how|quiero|necesito|donde|can i|se puede)/.test(folded)
+  const marker = /(como|how|quiero|necesito|donde|where|can i|se puede)/.test(folded)
     || /(anado|agreg\w*|creo|marco|anoto|apunto|registro|registr\w*|sincronizo|importo)\b/.test(folded);
   if (!marker) return null;
   /* ENCARGO 4 (2026-12-01): la llave suelta «backup» del mapa leía
@@ -24361,6 +24361,32 @@ function casaHowTo72(c: Ctx, folded: string): BankResult | null {
       L(c.lang, "El plan de pago vive en Cobros → Plan de pago: ahí eliges tu presupuesto mensual y el orden de ataque, avalancha o bola de nieve, y el plan simula mes a mes hasta dejarte libre.", "The payoff plan lives in Collections → Payoff plan: there you choose your monthly budget and the attack order, avalanche or snowball, and the plan simulates month by month until you're free."),
       L(c.lang, "Si no fijas presupuesto, el plan usa tu ritmo real de abonos de 90 días, y la respuesta te dice cuál de los dos usó.", "If you don't set a budget, the plan uses your real 90-day payment pace, and the answer tells you which of the two it used."),
       ["Verlo en Cobros · Plan", "See it in Collections · Plan"]);
+  }
+  // 11 · OLA 895 (captura de Oscar en su teléfono): EL LIBRO NO SE
+  // REINICIA — la verdad negativa de esta tabla, como la marca de
+  // compartido en su día. «¿Dónde reinicio mi libro?» no tenía
+  // puerta: la cascada callaba y el oído del teléfono contestaba
+  // la pregunta canónica de la familia, cambiándole la pregunta a
+  // la persona. No hay botón de reinicio y no se inventa: la
+  // puerta de empezar de cero es Eliminar cuenta, y el ejemplo sí
+  // se reinicia. La forma «empezar de cero» con tarjetas nombradas
+  // cede entera: ese cero es el de las tarjetas (su «Empezar de
+  // cero» quita las sugeridas), no el del libro.
+  if (/(reinici\w*|reset|restart).{0,24}(libro|book)/.test(folded)
+    || /(libro|book).{0,18}(reinici\w*|reset)/.test(folded)
+    || /(borr\w*|delete|erase|wipe).{0,22}(libro|book|todo|everything|all my data|mis datos|my data)/.test(folded)
+    || (/(empez\w*|empiez\w*|start|begin).{0,16}(de cero|from scratch|over|fresh)/.test(folded) && !/(tarjeta|card)/.test(folded))) {
+    return casa("cuenta.sync",
+      L(c.lang, "El libro no tiene botón de reinicio: Faro no vacía un libro desde dentro. Si quieres empezar de cero de verdad, la puerta es Ajustes → Cuenta → Eliminar cuenta, que lo borra todo; antes de confirmar, la app te ofrece descargar tu libro para guardarlo. Y el libro de ejemplo sí se reinicia: con «Reiniciar ejemplo», a la vista cuando estás en el ejemplo.", "The book has no reset button: Faro does not empty a book from inside. If you truly want to start from zero, the door is Settings → Account → Delete account, which erases everything; before you confirm, the app offers to download your book so you can keep it. The sample book does reset: with \"Reset sample\", in view while you are in the sample."),
+      L(c.lang, "Borrar líneas sueltas no es reiniciar: lo borrado descansa en la Papelera, en Ajustes, y vuelve si lo restauras.", "Deleting single lines is not a reset: what you delete rests in the Trash, in Settings, and comes back if you restore it."));
+  }
+  // 12 · OLA 895: LA PAPELERA TIENE CASA — «¿dónde está la
+  // papelera?» caía en el mismo silencio que el reinicio. Vive en
+  // Ajustes, en su pliegue (su entrada del mapa nace en esta ola).
+  if (/(papelera|trash)/.test(folded)) {
+    return casa("ajustes.papelera",
+      L(c.lang, "La Papelera vive en Ajustes, en su propio pliegue: ahí descansan las líneas que borras, y desde ahí las restauras a su mes o las purgas para siempre.", "The Trash lives in Settings, in its own fold: the lines you delete rest there, and from there you restore them to their month or purge them for good."),
+      L(c.lang, "Lo que está en la Papelera no cuenta en ninguna lectura: ni en Queda ni en los totales.", "What's in the Trash counts in no reading: not in Queda and not in the totals."));
   }
   return null;
 }

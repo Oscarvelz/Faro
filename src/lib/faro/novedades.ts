@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.895",
+    date: "2026-12-15",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Dónde no hay puerta, se dice", en: "Where there is no door, it says so" },
+    points: {
+      es: [
+        "Si preguntas dónde reiniciar tu libro, el Asesor ya no te cambia la pregunta: el libro no tiene botón de reinicio, y te nombra su puerta verdadera, Eliminar cuenta en Ajustes → Cuenta, con la descarga de tu libro antes de confirmar.",
+        "La Papelera también dice su casa: vive en Ajustes, en su propio pliegue, y desde ahí restauras o purgas lo borrado.",
+      ],
+      en: [
+        "If you ask where to reset your book, the Advisor no longer swaps your question: the book has no reset button, and it names its true door, Delete account in Settings → Account, with your book's download before you confirm.",
+        "The Trash also says where it lives: in Settings, in its own fold, and from there you restore or purge what you deleted.",
+      ],
+    },
+  },
+  {
     version: "1.3.893",
     date: "2026-12-15",
     level: "menor",

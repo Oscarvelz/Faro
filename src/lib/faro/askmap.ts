@@ -450,6 +450,22 @@ export const FARO_FUNCTION_MAP: FunctionEntry[] = [
     keys: ["exportar", "excel", "pdf", "imprimir", "export", "print", "descargar", "download", "sacar mis numeros", "calendario", "calendar", "vencimientos al calendario"],
   },
   {
+    // OLA 895 (captura de Oscar en su teléfono): la Papelera tenía
+    // superficie (aj-papelera, en Ajustes) y el mapa no la había
+    // aprendido — «¿dónde está la papelera?» caía en silencio y el
+    // oído del teléfono la cambiaba por la pregunta canónica de otra
+    // familia. La entrada existe desde esta cura, con su casa.
+    id: "ajustes.papelera",
+    area: { es: "Ajustes", en: "Settings" },
+    name: { es: "Papelera", en: "Trash" },
+    does: { es: "Las líneas que borras descansan aquí: desde aquí se restauran a su mes o se purgan para siempre.", en: "The lines you delete rest here: from here they are restored to their month or purged for good." },
+    screen: { es: "Ajustes → Papelera", en: "Settings → Trash" },
+    engine: "papelera-fold.tsx (restaurar / purgeTrash sobre las líneas borradas del libro)",
+    figures: ["líneas en la papelera"],
+    counts: "Lo que descansa en la papelera no cuenta en ninguna lectura: ni en Queda ni en los totales. Restaurar devuelve la línea a su mes; purgar la borra para siempre.",
+    keys: ["papelera", "trash", "lineas borradas", "deleted lines", "restaurar borradas"],
+  },
+  {
     id: "cuenta.sync",
     area: { es: "Cuenta", en: "Account" },
     name: { es: "Cuenta, sincronía y sin internet", en: "Account, sync and offline" },
