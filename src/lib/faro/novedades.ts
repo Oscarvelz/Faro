@@ -50,18 +50,32 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.898",
+    date: "2026-12-16",
+    level: "menor",
+    title: { es: "Estas notas, en palabras claras", en: "These notes, in plain words" },
+    points: {
+      es: [
+        "Las notas de Novedades se escriben en lenguaje llano, para quien usa Faro por primera vez: qué cambió y para qué te sirve, sin palabras internas de nuestro trabajo.",
+      ],
+      en: [
+        "What's New notes are written in plain language, for someone using Faro for the first time: what changed and what it does for you, with no insider words from our work.",
+      ],
+    },
+  },
+  {
     version: "1.3.897",
     date: "2026-12-16",
     level: "grande",
-    title: { es: "Ajustes, vestidos como la casa manda", en: "Settings, dressed as the house requires" },
+    title: { es: "Ajustes más claros, sin textos repetidos", en: "Clearer Settings, with nothing repeated" },
     points: {
       es: [
-        "La caza de envoltorio pasó por todo Ajustes: fuera los textos que repetían lo que el subtítulo ya decía, y cada vacío viste ahora la nota de la casa, como en el resto de la app.",
-        "Las fechas de Copias de seguridad se leen en un renglón, y una tarjeta sin copia dice «Sin copia». La Tasa manual gana su rótulo y su botón «Guardar» en el mismo renglón, CYBERPUNK cabe en su baldosa, y el subtítulo de Perfil promete solo lo que hay: sin cuenta, «Tu registro».",
+        "Varias tarjetas de Ajustes decían dos veces lo mismo, en el título y en el texto. Esos textos repetidos salieron: cada cosa se lee una sola vez, y las tarjetas sin nada que mostrar lo dicen con una nota breve en vez de un párrafo suelto.",
+        "Las fechas de Copias de seguridad se leen en un renglón, y una tarjeta sin copia dice «Sin copia». La Tasa manual tiene su nombre y su botón Guardar junto al campo, el tema CYBERPUNK se lee completo en su baldosa, y Perfil solo promete lo que muestra: sin cuenta, su subtítulo dice «Tu registro».",
       ],
       en: [
-        "The wrap hunt went through all of Settings: out go the texts that repeated what the subtitle already said, and every empty state now wears the house note, as in the rest of the app.",
-        "Backup dates read on one line, and a card with no copy says “No copy yet”. The Manual rate gains its label and its “Save” button on the same row, CYBERPUNK fits its tile, and Profile's subtitle promises only what is there: with no account, “Your record”.",
+        "Several Settings cards said the same thing twice, in the title and in the text. Those repeated texts are gone: everything reads once, and a card with nothing to show says so in a short note instead of a loose paragraph.",
+        "Backup dates read on one line, and a card with no copy says “No copy yet”. The Manual rate has its name and its Save button next to the field, the CYBERPUNK theme reads in full on its tile, and Profile only promises what it shows: with no account, its subtitle says “Your record”.",
       ],
     },
   },
