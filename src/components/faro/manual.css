@@ -371,6 +371,20 @@ div.advice-head[role="button"] > div { flex: 1; min-width: 0; }
 .acct-del-zone { display: grid; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid color-mix(in oklab, var(--bad) 35%, var(--line)); }
 .acct-del-zone > .btn { width: 100%; }
 
+/* Documentos legales en Cuenta (caza de envoltorio, 2026-12-16): los tres
+   enlaces eran texto suelto en una fila; ahora son filas de la casa, con
+   su icono en acento y la flecha de salida, una por documento. */
+.legal-links { display: grid; margin-top: 14px; border-top: 1px solid var(--line); padding-top: 6px; }
+/* UserButton también vive en el hueco de cuenta de la cabecera, donde solo
+   se muestra su círculo; las filas legales, como el resto de su cuerpo,
+   no se muestran ahí. */
+.account-slot .legal-links { display: none; }
+.legal-links a { display: grid; grid-template-columns: 22px minmax(0, 1fr) 18px; align-items: center; gap: 12px; min-height: 52px; color: var(--fg); text-decoration: none; }
+.legal-links a + a { border-top: 1px solid var(--line); }
+.legal-links a > svg:first-child { width: 20px; height: 20px; color: var(--accent); }
+.legal-links a > svg:last-child { width: 16px; height: 16px; color: var(--muted); }
+.legal-links a span { font-weight: 550; white-space: nowrap; }
+
 /* Ajustes manual rate: the (?) follows the Save button on its line (was alone on a line above the field). */
 .row > .hint.is-after { align-self: center; flex: none; }
 /* Caza de envoltorio en Ajustes (2026-12-16): la fila de la tasa — la

@@ -50,6 +50,22 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.899",
+    date: "2026-12-16",
+    level: "grande",
+    title: { es: "Tus documentos legales, en tu idioma", en: "Your legal documents, in your language" },
+    points: {
+      es: [
+        "La Política de privacidad, los Términos y la página de borrar tu cuenta se leen completos en el idioma de tu app: si usas Faro en español, todo sale en español; si lo usas en inglés, todo en inglés. Antes, cada página mezclaba los dos idiomas, uno tras otro.",
+        "Las tres páginas tienen la forma del resto de Faro: su título con la marca, sus datos en orden y, al pie, el paso a los otros documentos. En Ajustes, los enlaces de Cuenta son ahora tres filas con su icono, como las demás de la lista.",
+      ],
+      en: [
+        "The Privacy Policy, the Terms and the delete-your-account page now read in full in your app's language: if you use Faro in Spanish, everything is in Spanish; if you use it in English, everything is in English. Before, each page mixed the two languages, one after the other.",
+        "The three pages now have the shape of the rest of Faro: their title with the brand, their details in order and, at the foot, the way to the other documents. In Settings, the Account links are now three rows with their icon, like the rest of the list.",
+      ],
+    },
+  },
+  {
     version: "1.3.898",
     date: "2026-12-16",
     level: "menor",

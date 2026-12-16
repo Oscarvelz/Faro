@@ -4,10 +4,16 @@ import { LOCK_ASK_KEY } from "@/lib/faro/lockoffer";
 import { chosenNameOf, NAME_ASK_KEY } from "@/lib/faro/personname";
 import { advisorNameOf } from "@/lib/faro/advisorname";
 import { disableLock, enableLock, lockCredential, lockSupported } from "./lock";
-import { w } from "./words";
+import { currentLang, w } from "./words";
+import { ArrowUpRight, ScrollText, ShieldCheck, UserX } from "lucide-react";
 import { useFaro } from "@/components/faro/provider";
 import { Hint } from "@/components/faro/hint";
 import { wipeLocalBackups } from "./vault";
+
+/** La página legal en el idioma de la app: un archivo por idioma. */
+function legalHref(doc: "privacidad" | "terminos" | "borrar-cuenta"): string {
+  return currentLang() === "en" ? `legal/${doc}-en.html` : `legal/${doc}.html`;
+}
 
 export function useFaroUser(): FaroUser | null {
   const [u, setU] = useState<FaroUser | null>(() => lastUser());
@@ -156,12 +162,15 @@ export function UserButton() {
       </div>
       {/* Documentos legales (paquete de publicación): las páginas viven en
           public/legal y se sirven junto a la app. La tienda pide la política
-          enlazada desde dentro de la app y el borrado también desde la web. */}
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-        <a href="legal/privacidad.html" target="_blank" rel="noreferrer">{w("legal.privacy")}</a>
-        <a href="legal/terminos.html" target="_blank" rel="noreferrer">{w("legal.terms")}</a>
-        <a href="legal/borrar-cuenta.html" target="_blank" rel="noreferrer">{w("legal.delete")}</a>
-      </div>
+          enlazada desde dentro de la app y el borrado también desde la web.
+          Caza de envoltorio (2026-12-16): cada documento es su propia fila
+          con icono, y el enlace abre la página en el idioma de la app —
+          cada página vive en un solo idioma, nunca los dos apilados. */}
+      <nav className="legal-links">
+        <a href={legalHref("privacidad")} target="_blank" rel="noreferrer"><ShieldCheck /><span>{w("legal.privacy")}</span><ArrowUpRight /></a>
+        <a href={legalHref("terminos")} target="_blank" rel="noreferrer"><ScrollText /><span>{w("legal.terms")}</span><ArrowUpRight /></a>
+        <a href={legalHref("borrar-cuenta")} target="_blank" rel="noreferrer"><UserX /><span>{w("legal.delete")}</span><ArrowUpRight /></a>
+      </nav>
     </div>
   );
 }

@@ -176,9 +176,9 @@ export function Login({ note, recovery }: { note?: string; recovery?: boolean })
       </section>
       <p className="gate-foot">
         {t("legal.note")}{" "}
-        <a href="legal/terminos.html" target="_blank" rel="noreferrer">{t("legal.terms")}</a>
+        <a href={lang === "en" ? "legal/terminos-en.html" : "legal/terminos.html"} target="_blank" rel="noreferrer">{t("legal.terms")}</a>
         {" · "}
-        <a href="legal/privacidad.html" target="_blank" rel="noreferrer">{t("legal.privacy")}</a>
+        <a href={lang === "en" ? "legal/privacidad-en.html" : "legal/privacidad.html"} target="_blank" rel="noreferrer">{t("legal.privacy")}</a>
       </p>
       {mode !== "up" ? <p className="gate-foot">{t("login.lead")}</p> : null}
     </main>
