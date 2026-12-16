@@ -488,7 +488,7 @@ export const FARO_FUNCTION_MAP: FunctionEntry[] = [
     area: { es: "Cuenta", en: "Account" },
     name: { es: "Tu nombre en Faro", en: "Your name in Faro" },
     does: { es: "El nombre con el que Faro te nombra, y cambiarlo.", en: "The name Faro calls you, and changing it." },
-    screen: { es: "Ajustes → Cuenta → Cómo te nombra Faro", en: "Settings → Account → How Faro names you" },
+    screen: { es: "Ajustes → Tus datos → Perfil → Cómo te nombra Faro", en: "Settings → Your data → Profile → How Faro names you" },
     engine: "personname.ts · chosenNameOf (el lector único del nombre)",
     figures: ["el nombre con el que Faro te nombra"],
     counts: "El nombre vive en la CUENTA, nunca en un libro, y se gasta solo en dos umbrales de lista cerrada: la apertura de la Lectura del Asesor y la pregunta de la lista de espera cuando un deseo vence. Nunca aparece en una cifra, en un aviso ni en una respuesta de Preguntar. El correo jamás se lee como nombre.",

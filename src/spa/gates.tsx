@@ -179,7 +179,7 @@ export function AccountLocalNote() {
 }
 
 /**
- * Pieza 0 (1.3.363) — la fila «Cómo te nombra Faro» del pliegue Cuenta.
+ * Pieza 0 (1.3.363) — la fila «Cómo te nombra Faro» del pliegue Perfil, en Tus datos (ola 896).
  * Muestra el nombre elegido o «Sin nombre todavía» y abre la hoja mínima:
  * el campo, la explicación de una línea y guardar. El nombre vive en la
  * cuenta (saveChosenName), jamás en un libro; quitarlo vuelve a Faro a
@@ -248,7 +248,7 @@ export function NameRow() {
 }
 
 /**
- * 1.3.537 — la fila «Cómo se llama tu Asesor» del pliegue Cuenta, la
+ * 1.3.537 — la fila «Cómo se llama tu Asesor» del pliegue Perfil, en Tus datos (ola 896), la
  * gemela de NameRow: muestra el nombre del Asesor o «Asesor, como
  * nació» y abre la misma hoja mínima. El nombre vive en la cuenta
  * (saveAdvisorName), jamás en un libro; quitarlo lo devuelve a su

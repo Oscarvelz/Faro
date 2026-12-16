@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.896",
+    date: "2026-12-16",
+    level: "grande",
+    topic: "nombre",
+    title: { es: "Tus nombres tienen su tarjeta: Perfil", en: "Your names have their own card: Profile" },
+    points: {
+      es: [
+        "En Ajustes → Tus datos abre Perfil, la primera tarjeta: ahí cambias cómo te nombra Faro y cómo se llama tu Asesor, junto a tu registro. Ya no viven al fondo de Cuenta.",
+        "Tus datos quedó en orden nuevo: Perfil, Cuenta, El libro compartido y Copias de seguridad. Y Datos de ejemplo se mudó a la primera categoría, con la app: el ejemplo no es un dato tuyo.",
+      ],
+      en: [
+        "In Settings → Your data, Profile opens the section, the first card: there you change how Faro names you and what your Advisor is called, next to your record. They no longer live at the bottom of Account.",
+        "Your data has a new order: Profile, Account, The shared book and Backups. And Sample data moved to the first section, with the app: the sample is not your data.",
+      ],
+    },
+  },
+  {
     version: "1.3.895",
     date: "2026-12-15",
     level: "menor",

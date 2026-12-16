@@ -90,14 +90,14 @@
     "esperada": {
       "cifras": {
         "en": [
-          "Settings → Account → How Faro names you"
+          "Settings → Your data → Profile → How Faro names you"
         ],
         "es": [
-          "Ajustes → Cuenta → Cómo te nombra Faro"
+          "Ajustes → Tus datos → Perfil → Cómo te nombra Faro"
         ]
       },
       "familia": "faro-mismo",
-      "sustancia": "El nombre propio gana a la mesa: «cambio» aquí no es moneda (precedencia de la Ola 25).",
+      "sustancia": "El nombre propio gana a la mesa: «cambio» aquí no es moneda (precedencia de la Ola 25). La casa del nombre se mudó por orden de Oscar (2026-12-16, ola 896): los nombres viven en Perfil, en Tus datos, en su propia tarjeta; la cifra se enmendó con su fallo, no en silencio.",
       "tipo": "responde"
     },
     "familia": "faro-mismo",

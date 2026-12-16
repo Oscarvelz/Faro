@@ -6086,6 +6086,7 @@ const SETTING_NAMES: Record<string, { es: string; en: string }> = {
   backup: { es: "Copias de seguridad", en: "Backups" },
   account: { es: "Cuenta", en: "Account" },
   share: { es: "El libro compartido", en: "The shared book" },
+  perfil: { es: "Perfil", en: "Profile" },
 };
 
 const SETTING_CLUSTER: Record<string, string> = {
@@ -6093,7 +6094,7 @@ const SETTING_CLUSTER: Record<string, string> = {
   structure: "book", banks: "book", rate: "book",
   presentaciones: "learn", novedades: "learn",
   widget: "phone",
-  backup: "data", account: "data", share: "data",
+  backup: "data", account: "data", share: "data", perfil: "data",
 };
 
 function ClustersChip({ lang, onGoSetting, availableSettings }: { lang: string; onGoSetting: (id: string) => void; availableSettings: ReadonlySet<string> }) {
@@ -6599,7 +6600,7 @@ export function Settings() {
     if (openFold === "structure" && id !== "structure") { guardPanelExit(apply); return; }
     apply();
   };
-  const availableSettings = new Set(Object.keys(SETTING_NAMES).filter((id) => (id === "novedades" ? has("settings.news") : id === "share" ? has("books.share-admin") : true)));
+  const availableSettings = new Set(Object.keys(SETTING_NAMES).filter((id) => (id === "novedades" ? has("settings.news") : id === "share" ? has("books.share-admin") : id === "perfil" ? has("account.name") : true)));
   return (
     <>
     <div ref={boardRef} className="grid gap-3 settings-board">
@@ -6795,6 +6796,10 @@ export function Settings() {
           <p className="app-version">{t("app.version").replace("{v}", FARO_VERSION)}</p>
         </Fold>
       ) : null}
+      {/* OLA 896 (orden de Oscar, 2026-12-16): el ejemplo vive con la
+          app, no con los datos — «los datos de ejemplo no son mis
+          datos». SampleRow cierra la primera categoría. */}
+      <SampleRow />
       </Cluster>
       <Cluster id="book" title={lang === "en" ? "The book" : "El libro"} hint={lang === "en" ? "How your money is organized" : "Cómo se organiza tu dinero"}>
       <Fold id="structure" icon={FolderTree} sub={has("settings.structure-tree") ? (lang === "en" ? "Categories and stores" : "Categorías y tiendas") : t("settings.catalog")} topic="estructura" title={t("settings.structure")} open={openFold === "structure"} onToggle={() => toggle("structure")}>
@@ -6978,7 +6983,28 @@ export function Settings() {
       ) : null}
       </Cluster>
       <Cluster id="data" title={lang === "en" ? "Your data" : "Tus datos"} hint={lang === "en" ? "Yours, saved and safe" : "Lo tuyo, guardado y a salvo"}>
-      <SampleRow />
+      {/* OLA 896 (orden de Oscar, 2026-12-16): el orden de esta
+          categoría lo fija él: Perfil primera, Cuenta segunda, el
+          libro compartido tercero y Copias cuarta. Los nombres
+          salieron del fondo de Cuenta: viven en Perfil, aquí en Tus
+          datos, en su propia tarjeta, y abren la categoría. */}
+      {has("account.name") ? (
+      <Fold id="perfil" icon={UserRound} sub={lang === "en" ? "Your name, your Advisor's name and your record" : "Tu nombre, el de tu Asesor y tu registro"} topic="nombre" title={lang === "en" ? "Profile" : "Perfil"} open={openFold === "perfil"} onToggle={() => toggle("perfil")}>
+        <NameRow />
+        <AdvisorNameRow />
+        <RegistryEditor />
+      </Fold>
+      ) : null}
+      <Fold id="account" icon={UserRound} sub={lang === "en" ? "Login, sync, fingerprint" : "Sesión, nube y huella"} topic="cuenta" title={t("account")} open={openFold === "account"} onToggle={() => toggle("account")}>
+        <UserButton />
+        <AccountLocalNote />
+      </Fold>
+      {has("books.share-admin") ? (
+        <Fold id="share" icon={Users} sub={lang === "en" ? "Invite, with the preview through their eyes" : "Invita, con la vista previa por sus ojos"} topic="libro-compartido" title={lang === "en" ? "The shared book" : "El libro compartido"} open={openFold === "share"} onToggle={() => toggle("share")}>
+          <ShareMesa />
+          <SharedWithMe />
+        </Fold>
+      ) : null}
       <Fold id="backup" icon={ShieldCheck} sub={lang === "en" ? "On device and in cloud" : "En el equipo y la nube"} topic="copias" title={t("settings.backup")} open={openFold === "backup"} onToggle={() => toggle("backup")}>
         <BackupPanel backups={backups} onNow={backupNow} onRestore={restoreBackup} />
         <QuarantinePanel entries={quarantined} onRestore={restoreQuarantine} />
@@ -6991,19 +7017,6 @@ export function Settings() {
         <h2 className="serif mt-4 text-xl lab-head" data-anchor="aj-activity">{t("settings.activity")}<Hint topic="actividad" /></h2>
         <ActivityLog lang={lang} items={session.ledger.audit.slice(0, 8).map((a) => ({ id: a.id, at: a.at, label: auditLabel(lang, a.detail), by: a.by, byName: a.byName }))} />
       </Fold>
-      <Fold id="account" icon={UserRound} sub={lang === "en" ? "Login, sync, fingerprint" : "Sesión, nube y huella"} topic="cuenta" title={t("account")} open={openFold === "account"} onToggle={() => toggle("account")}>
-        <UserButton />
-        {has("account.name") ? <NameRow /> : null}
-        {has("account.name") ? <AdvisorNameRow /> : null}
-        {has("account.name") ? <RegistryEditor /> : null}
-        <AccountLocalNote />
-      </Fold>
-      {has("books.share-admin") ? (
-        <Fold id="share" icon={Users} sub={lang === "en" ? "Invite, with the preview through their eyes" : "Invita, con la vista previa por sus ojos"} topic="libro-compartido" title={lang === "en" ? "The shared book" : "El libro compartido"} open={openFold === "share"} onToggle={() => toggle("share")}>
-          <ShareMesa />
-          <SharedWithMe />
-        </Fold>
-      ) : null}
       </Cluster>
     </div>
     <p className="app-version" data-anchor="aj-version">{t("app.version").replace("{v}", FARO_VERSION)}</p>

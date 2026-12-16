@@ -149,7 +149,7 @@ export function AccountLocalNote() {
 
 /**
  * Pieza 0 (1.3.363) — twin of the SPA gates' NameRow (censo R3): la fila
- * «Cómo te nombra Faro» del pliegue Cuenta en el mundo de rutas. El nombre
+ * «Cómo te nombra Faro» del pliegue Perfil, en Tus datos, en el mundo de rutas (ola 896). El nombre
  * elegido es el `name` de la cuenta cuando no es el repuesto del correo
  * (la misma doctrina del lector, lib/faro/personname.ts); guardar lo
  * escribe en la cuenta con updateUser, nunca en un libro.
