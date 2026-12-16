@@ -42,7 +42,7 @@ import { AskLearnedManager } from "@/components/faro/ask-learned";
 import { WaitlistSection, WishEntry, WishSheet } from "@/components/faro/waitlist";
 import { ProjectionSection } from "@/components/faro/projection";
 import { useMasonry, usePinchZoom } from "@/components/faro/pinch";
-import { RotateCcw, Languages, FolderTree, SlidersHorizontal, Keyboard, Hand, Hourglass, Lock, LockOpen, ShieldCheck, UserRound, ArrowDownLeft, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Check, ChevronDown, ChevronUp, CreditCard, Eraser, Eye, EyeOff, Filter, Gauge, GraduationCap, GripVertical, Image as ImageIcon, Info, Landmark, ListChecks, ClipboardList, Minus, Palette, Pencil, Pin, Plus, Repeat2, Search, Send, Settings as Gear, Smartphone, Sparkles, Trash2, Users, Wallet, X, FoldVertical, UnfoldVertical, Star, History, Sunrise } from "lucide-react";
+import { RotateCcw, Languages, Fingerprint, FolderTree, SlidersHorizontal, Keyboard, Hand, Hourglass, Lock, LockOpen, ShieldCheck, UserRound, ArrowDownLeft, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Check, ChevronDown, ChevronUp, CreditCard, Eraser, Eye, EyeOff, Filter, Gauge, GraduationCap, GripVertical, Image as ImageIcon, Info, Landmark, ListChecks, ClipboardList, Minus, Palette, Pencil, Pin, Plus, Repeat2, Search, Send, Settings as Gear, Smartphone, Sparkles, Trash2, Users, Wallet, X, FoldVertical, UnfoldVertical, Star, History, Sunrise } from "lucide-react";
 import { APK_URL, androidBrowser, inAndroidApp, nativeCanPickContactName, nativePickContactName } from "@/spa/native";
 import { WidgetCard, WIDGET_REFRESH } from "./widget-host";
 import { AccountLocalNote, NameRow, UserButton } from "@/lib/auth/gates";
@@ -6238,6 +6238,12 @@ function clipWords(text: string, max: number): string {
 
 export function Settings() {
   const { t, lang, session, commit, commitGuarded, commitAnnounced, ui, setUi, exportJson, importFile, pickFolder, restoreConflict, hasConflict, saveRate, confirm, backups, backupNow, restoreBackup, openManual, quarantined, restoreQuarantine, has, refreshGuestRate, goTopic } = useFaro();
+  // Caza de envoltorio en Ajustes (2026-12-16, palabra de Oscar): si no
+  // hay cuenta, no hay nada que mostrar — las filas de nombre viven en
+  // la cuenta, y el subtítulo de Perfil nombra solo lo que el pliegue
+  // guarda en ese asiento. Regla general de la ley: la superficie
+  // promete solo lo que tiene.
+  const faroUser = useFaroUser();
   const [openFold, setOpenFold] = useState<string | null>(null);
   // 1.3.227 (pedido de Oscar): el catálogo gana su propio pliegue bajo
   // Estructura — nace plegado y su estado lo mandan sus toques, guardado
@@ -6561,10 +6567,14 @@ export function Settings() {
   // ningún asiento lo reinicia: esconder el pliegue no toca la tasa.
   const rateRow = (
     <>
+      {/* Caza de envoltorio en Ajustes (2026-12-16): la pieza gana el
+          rótulo de sus hermanas del pliegue — «Tasa manual» con su (?) —
+          y el botón se acorta a «Guardar»: con el nombre entero, campo y
+          botón no cabían en un renglón sin comerse el valor (clases 2 y 6). */}
+      <span className="text-sm font-medium lab-head">{t("rate.field")}<Hint topic="tasa-manual" /></span>
       <div className="row mt-3" data-anchor="aj-rate">
         <input className="field num" value={rateText} onChange={(e) => setRateText(e.target.value)} aria-label={t("rate.manual")} />
-        <button type="button" className="btn" onClick={() => saveRate(rateText)}>{t("rate.manual")}</button>
-        <Hint topic="tasa-manual" className="is-after" />
+        <button type="button" className="btn" onClick={() => saveRate(rateText)}>{t("rate.save")}</button>
       </div>
       {fxRateBroken(session.ledger) ? <Note kind="tip">{t("rate.broken")}</Note> : null}
     </>
@@ -6635,7 +6645,10 @@ export function Settings() {
       <Fold id="guest" icon={ArrowLeftRight} sub={settings.guestCur ? `${guestDef(settings.guestCur).sym} ${settings.guestCur} · ${lang === "en" ? "Read-only view" : "Vista de solo lectura"}` : lang === "en" ? "See your numbers in another currency" : "Mira tus números en otra moneda"} topic="moneda-invitada" title={lang === "en" ? "Guest currency" : "Moneda invitada"} open={openFold === "guest"} onToggle={() => toggle("guest")}>
         {!settings.guestCur ? (
           <>
-            <p className="aj-mode-note">{lang === "en" ? "One currency to LOOK at your numbers in — nothing is ever saved in it, and the book never changes. The euro comes first, as the most popular." : "Una moneda para MIRAR tus números — nada se guarda jamás en ella y el libro no cambia. El euro va primero, por popular."}</p>
+            {/* Caza de envoltorio en Ajustes (2026-12-16): el párrafo que
+                repetía el subtítulo del pliegue y lo que su (?) ya explica
+                (tema moneda-invitada: solo lectura, nada se guarda, el euro
+                primero) sale de la superficie — clases 7 y 15. */}
             <input className="field" value={guestQuery} onFocus={selectAllOnFocus} onChange={(e) => setGuestQuery(e.target.value)} placeholder={lang === "en" ? "Search currency…" : "Buscar moneda…"} aria-label={lang === "en" ? "Search currency" : "Buscar moneda"} />
             <div className="guest-list">
               {GUEST_CURRENCIES.filter((g) => { const q = guestQuery.trim().toLowerCase(); return !q || g.code.toLowerCase().includes(q) || (GUEST_NAMES[g.code]?.[0] ?? "").toLowerCase().includes(q) || (GUEST_NAMES[g.code]?.[1] ?? "").toLowerCase().includes(q); }).map((g) => (
@@ -6793,7 +6806,8 @@ export function Settings() {
             ? "Faro is your money lighthouse: a private book where every penny has its place — your accounts, your spending, what you owe and what you're owed, your savings and your pace — so you always know where you stand and what comes next. It works offline and keeps everything on your device; the cloud only syncs what's yours, encrypted, between your devices."
             : "Faro es tu faro del dinero: un libro privado donde cada centavo tiene su lugar — tus cuentas, tus gastos, lo que debes y lo que te deben, tu ahorro y tu ritmo — para que siempre sepas dónde estás parado y qué viene. Trabaja sin conexión y guarda todo en tu equipo; la nube solo sincroniza lo tuyo, cifrado, entre tus aparatos."}</p>
           <p className="about-tag serif">{lang === "en" ? "“Each penny in its place.”" : "«Cada centavo en su lugar.»"}</p>
-          <p className="app-version">{t("app.version").replace("{v}", FARO_VERSION)}</p>
+          {/* Caza de envoltorio en Ajustes (2026-12-16): la versión ya la
+              dice el pie de la pantalla — cada hecho una vez, clase 15. */}
         </Fold>
       ) : null}
       {/* OLA 896 (orden de Oscar, 2026-12-16): el ejemplo vive con la
@@ -6921,8 +6935,10 @@ export function Settings() {
       {has("settings.news") ? (
         <Fold id="novedades" icon={Sparkles} sub={lang === "en" ? "What each version brought" : "Lo que trajo cada versión"} topic="novedades" title={<>{lang === "en" ? "What's new" : "Novedades"}{newsUnseen ? <span className="news-dot" aria-hidden /> : null}</>} open={openFold === "novedades"} onToggle={() => toggle("novedades")}>
           <div className="news-list">
+            {/* Caza de envoltorio en Ajustes (2026-12-16): el vacío viste
+                la Note de la casa, como los demás vacíos — clase 4. */}
             {visibleNews(newsSeen, typeof localStorage !== "undefined" ? localStorage.getItem("faro-news-born") : null).length === 0 ? (
-              <p className="news-empty">{lang === "en" ? "Nothing yet: what comes out while you use Faro will live here." : "Nada todavía: lo que salga mientras usas Faro vivirá aquí."}</p>
+              <Note kind="empty">{lang === "en" ? "Nothing yet: what comes out while you use Faro will live here." : "Nada todavía: lo que salga mientras usas Faro vivirá aquí."}</Note>
             ) : null}
             {visibleNews(newsSeen, typeof localStorage !== "undefined" ? localStorage.getItem("faro-news-born") : null).map((n) => {
               /* La puerta de la nota (1.3.354): el tema que la nota
@@ -6989,13 +7005,13 @@ export function Settings() {
           salieron del fondo de Cuenta: viven en Perfil, aquí en Tus
           datos, en su propia tarjeta, y abren la categoría. */}
       {has("account.name") ? (
-      <Fold id="perfil" icon={UserRound} sub={lang === "en" ? "Your name, your Advisor's name and your record" : "Tu nombre, el de tu Asesor y tu registro"} topic="nombre" title={lang === "en" ? "Profile" : "Perfil"} open={openFold === "perfil"} onToggle={() => toggle("perfil")}>
+      <Fold id="perfil" icon={UserRound} sub={faroUser ? (lang === "en" ? "Your name, your Advisor's name and your record" : "Tu nombre, el de tu Asesor y tu registro") : (lang === "en" ? "Your record" : "Tu registro")} topic="nombre" title={lang === "en" ? "Profile" : "Perfil"} open={openFold === "perfil"} onToggle={() => toggle("perfil")}>
         <NameRow />
         <AdvisorNameRow />
         <RegistryEditor />
       </Fold>
       ) : null}
-      <Fold id="account" icon={UserRound} sub={lang === "en" ? "Login, sync, fingerprint" : "Sesión, nube y huella"} topic="cuenta" title={t("account")} open={openFold === "account"} onToggle={() => toggle("account")}>
+      <Fold id="account" icon={Fingerprint} sub={lang === "en" ? "Login, sync, fingerprint" : "Sesión, nube y huella"} topic="cuenta" title={t("account")} open={openFold === "account"} onToggle={() => toggle("account")}>
         <UserButton />
         <AccountLocalNote />
       </Fold>
@@ -7147,11 +7163,21 @@ function BackupPanel({ backups, onNow, onRestore }: { backups: BackupInfo[]; onN
     const h = parts.findIndex((x) => x.type === "hour");
     return parts.map((x, i) => (i > h && h >= 0 ? x.value.replace(/\s/g, "\u00a0") : x.value)).join("");
   };
-  const dayLabel = (day: string) => {
-    const safety = day.endsWith("·");
-    const d = new Date(`${day.slice(0, 10)}T12:00:00`);
-    const base = d.toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long" });
-    return safety ? `${base} · ${t("backup.safety")}` : base;
+  // Caza de envoltorio en Ajustes (2026-12-16): la fecha de la tarjeta y
+  // la de la lista se componen cortas y en un renglón — la forma larga se
+  // rompía a mitad de frase en ambas (clase 3). La tarjeta enseña día,
+  // mes y hora; la lista suma el día de semana corto, como el registro
+  // de actividad de la casa.
+  const whenCard = (iso: string) => {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    const parts = new Intl.DateTimeFormat(loc, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).formatToParts(d);
+    const h = parts.findIndex((x) => x.type === "hour");
+    return parts.map((x, i) => (i > h && h >= 0 ? x.value.replace(/\s/g, "\u00a0") : x.value)).join("");
+  };
+  const dayLabel = (b: BackupInfo) => {
+    const safety = b.day.endsWith("·");
+    return { text: when(b.at), safety };
   };
   const kb = (n: number) => (n < 1024 ? `${n}\u00a0B` : `${(n / 1024).toFixed(n < 10240 ? 1 : 0)}\u00a0KB`);
   const last = (where: "device" | "cloud") => backups.filter((b) => b.where === where).sort((a, b) => (a.at < b.at ? 1 : -1))[0];
@@ -7176,7 +7202,7 @@ function BackupPanel({ backups, onNow, onRestore }: { backups: BackupInfo[]; onN
                 : <svg viewBox="0 0 24 24"><path d="M7.2 18.5h10a4 4 0 0 0 .6-7.95A5.6 5.6 0 0 0 6.9 9.3a4.6 4.6 0 0 0 .3 9.2Z" /></svg>}
             </span>
             <span className="vault-where">{t(`backup.where.${where}`)}</span>
-            <span className="vault-when">{b ? when(b.at) : "—"}</span>
+            <span className="vault-when">{b ? whenCard(b.at) : t("backup.where.none")}</span>
             {b ? <span className="vault-size num">{kb(b.bytes)}</span> : null}
           </div>
         ))}
@@ -7189,7 +7215,7 @@ function BackupPanel({ backups, onNow, onRestore }: { backups: BackupInfo[]; onN
             {backups.slice(0, 10).map((b) => (
               <li key={`${b.where}-${b.day}`}>
                 <span className="vault-dot" data-where={b.where} aria-hidden />
-                <span className="vault-day">{dayLabel(b.day)}<small>{t(`backup.where.${b.where}`)} · <span className="num">{kb(b.bytes)}</span></small></span>
+                <span className="vault-day">{dayLabel(b).text}<small>{t(`backup.where.${b.where}`)}{dayLabel(b).safety ? ` · ${t("backup.safety")}` : ""} · <span className="num">{kb(b.bytes)}</span></small></span>
                 <button type="button" className="btn ghost vault-restore" onClick={() => onRestore(b)}>{t("backup.restore")}</button>
               </li>
             ))}

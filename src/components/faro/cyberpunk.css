@@ -115,6 +115,12 @@
   white-space: nowrap;
   color: #f2eee3; text-shadow: none;
 }
+/* Caza de envoltorio en Ajustes (2026-12-16): en el tablero de Ajustes la
+   baldosa mide ~83px por dentro, no 118 — CYBERPUNK se salía 9px de su
+   baldosa (clase 2). En ese tablero la palabra baja al tamaño de sus
+   vecinas (.72rem) y respira menos; fuera del tablero manda la regla
+   de arriba. */
+.settings-board .theme-swatch.swatch-cyberpunk strong { font-size: .72rem; letter-spacing: .05em; }
 .theme-swatch.swatch-cyberpunk[aria-pressed="true"] { outline: 2px solid #fcee0a; outline-offset: 3px; box-shadow: none; }
 
 /* ---------- The world: warm black, no under-light ---------- */

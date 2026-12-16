@@ -41,8 +41,11 @@ export function AskLearnedManager() {
           Manual, tras la ayuda «?» del pliegue. */}
       <Note kind="tip">
         {L(
-          "Aprende solo las palabras que tú confirmas. Nunca aprende cifras.",
-          "It learns only the words you confirm. It never learns figures.",
+          // Caza de envoltorio en Ajustes (2026-12-16): la primera frase
+          // repetía el subtítulo del pliegue — clase 15. La nota guarda
+          // solo el hecho que el subtítulo no dice.
+          "Nunca aprende cifras.",
+          "It never learns figures.",
         )}
       </Note>
       {list.length ? (

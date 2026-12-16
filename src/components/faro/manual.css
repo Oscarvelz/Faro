@@ -373,6 +373,14 @@ div.advice-head[role="button"] > div { flex: 1; min-width: 0; }
 
 /* Ajustes manual rate: the (?) follows the Save button on its line (was alone on a line above the field). */
 .row > .hint.is-after { align-self: center; flex: none; }
+/* Caza de envoltorio en Ajustes (2026-12-16): la fila de la tasa — la
+   manual y la de la invitada — es una sola pieza: campo, botón y (?) en
+   un renglón. Va en rejilla porque el campo de texto, en flex, se niega
+   a bajar de su ancho intrínseco y empujaba el pliegue fuera de la
+   pantalla; con minmax(0, 1fr) el campo cede y el botón queda entero
+   en su renglón (clases 2 y 6). */
+div.row[data-anchor="aj-rate"], div.row[data-anchor="aj-guest-rate"] { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; }
+div.row[data-anchor="aj-rate"] > .field, div.row[data-anchor="aj-guest-rate"] > .field { min-width: 0; width: auto; }
 /* Titles that end in a (?): plain text flow, so a long title that wraps keeps its (?) right after the last word (not floating at the far edge). */
 h2.lab-head:has(> .hint) { display: block; white-space: normal; }
 h2.lab-head > .hint { margin-left: 5px; }

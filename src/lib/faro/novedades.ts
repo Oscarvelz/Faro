@@ -50,6 +50,22 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.897",
+    date: "2026-12-16",
+    level: "grande",
+    title: { es: "Ajustes, vestidos como la casa manda", en: "Settings, dressed as the house requires" },
+    points: {
+      es: [
+        "La caza de envoltorio pasó por todo Ajustes: fuera los textos que repetían lo que el subtítulo ya decía, y cada vacío viste ahora la nota de la casa, como en el resto de la app.",
+        "Las fechas de Copias de seguridad se leen en un renglón, y una tarjeta sin copia dice «Sin copia». La Tasa manual gana su rótulo y su botón «Guardar» en el mismo renglón, CYBERPUNK cabe en su baldosa, y el subtítulo de Perfil promete solo lo que hay: sin cuenta, «Tu registro».",
+      ],
+      en: [
+        "The wrap hunt went through all of Settings: out go the texts that repeated what the subtitle already said, and every empty state now wears the house note, as in the rest of the app.",
+        "Backup dates read on one line, and a card with no copy says “No copy yet”. The Manual rate gains its label and its “Save” button on the same row, CYBERPUNK fits its tile, and Profile's subtitle promises only what is there: with no account, “Your record”.",
+      ],
+    },
+  },
+  {
     version: "1.3.896",
     date: "2026-12-16",
     level: "grande",

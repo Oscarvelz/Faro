@@ -117,8 +117,9 @@ export function ShareMesa() {
 
   return (
     <div className="sm-root">
-      <p className="sm-intro">{L(lang, "Invita a alguien a este libro. Antes de enviar nada, mirarás el libro por sus ojos.", "Invite someone to this book. Before anything is sent, you will look at the book through their eyes.")}<Hint topic="compartir-invitacion" /></p>
-
+      {/* Caza de envoltorio en Ajustes (2026-12-16): la intro repetía el
+          subtítulo del pliegue y la tarjeta del paso de la vista previa —
+          el mismo hecho tres veces en una superficie, clase 15. Sale. */}
       <div className="sm-steps">
         <div className="sm-step">
           <span className="sm-slab">{L(lang, "1 · Quién", "1 · Who")}</span>

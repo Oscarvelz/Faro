@@ -28,6 +28,7 @@ import { ChevronDown, EyeOff, LayoutGrid, Pin, Search, X } from "lucide-react";
 import { useFaro, useFaroRoot } from "./provider";
 import { FoldShell } from "./screens";
 import { FoldEndArrow } from "./fold-end";
+import { Note } from "./finish";
 import { Hint } from "./hint";
 import { preferOweTab } from "./debts";
 import { preferHistoryMonth } from "./panorama";
@@ -728,14 +729,14 @@ function WidgetPinsSection() {
             {results.inn.length ? <PinGroup title={t("widget.pin.signin")}>{results.inn.map(hitRow)}</PinGroup> : null}
             {results.out.length ? <PinGroup title={t("widget.pin.signout")}>{results.out.map(hitRow)}</PinGroup> : null}
           </>
-        ) : <span className="aj-sub wpin-empty">{t("settings.widgetpins.none")}</span>
+        ) : <Note kind="empty">{t("settings.widgetpins.none")}</Note>
       ) : null}
       {pins.length ? (
         <>
           {groups.inn.length ? <PinGroup title={t("widget.pin.signin")}>{groups.inn.map(pinRow)}</PinGroup> : null}
           {groups.out.length ? <PinGroup title={t("widget.pin.signout")}>{groups.out.map(pinRow)}</PinGroup> : null}
         </>
-      ) : <span className="aj-sub wpin-empty">{t("settings.widgetpins.empty")}</span>}
+      ) : <Note kind="empty">{t("settings.widgetpins.empty")}</Note>}
       {/* 1.3.269 (steer de Oscar, 2026-11-14 09:05 EST): que el hecho no quede en
           silencio — las suscripciones no se fijan en ninguna parte (ninguna línea
           del libro guarda su id: su fija no tendría archivo honesto) y la sección
