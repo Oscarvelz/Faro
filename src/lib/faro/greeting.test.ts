@@ -21,14 +21,18 @@ test("saludo · los tramos del día, en sus bordes exactos", () => {
 });
 
 test("saludo · la línea, en ambos idiomas, con nombre y sin él", () => {
-  assert.equal(greetingLine("es", "Oscar", "morning"), "Buenos días, Oscar.");
-  assert.equal(greetingLine("es", "Oscar", "afternoon"), "Buenas tardes, Oscar.");
-  assert.equal(greetingLine("es", "Oscar", "night"), "Buenas noches, Oscar.");
+  // OLA 902 (fallo de Oscar, 2026-12-17): con nombre, el saludo
+  // lleva la admiración — «¡Buenos días, Oscar!» — el énfasis que
+  // él vio en Gemini y mandó para este frente. Sin nombre, la
+  // línea queda como siempre.
+  assert.equal(greetingLine("es", "Oscar", "morning"), "¡Buenos días, Oscar!");
+  assert.equal(greetingLine("es", "Oscar", "afternoon"), "¡Buenas tardes, Oscar!");
+  assert.equal(greetingLine("es", "Oscar", "night"), "¡Buenas noches, Oscar!");
   assert.equal(greetingLine("es", null, "afternoon"), "Buenas tardes.");
-  assert.equal(greetingLine("en", "Oscar", "morning"), "Good morning, Oscar.");
-  assert.equal(greetingLine("en", "Oscar", "afternoon"), "Good afternoon, Oscar.");
+  assert.equal(greetingLine("en", "Oscar", "morning"), "Good morning, Oscar!");
+  assert.equal(greetingLine("en", "Oscar", "afternoon"), "Good afternoon, Oscar!");
   // En inglés la noche saluda «Good evening»: «good night» es despedida.
-  assert.equal(greetingLine("en", "Oscar", "night"), "Good evening, Oscar.");
+  assert.equal(greetingLine("en", "Oscar", "night"), "Good evening, Oscar!");
   assert.equal(greetingLine("en", null, "night"), "Good evening.");
 });
 

@@ -50,6 +50,57 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.902",
+    date: "2026-12-17",
+    level: "grande",
+    topic: "nombre",
+    title: { es: "El Asesor te saluda por tu nombre", en: "The Advisor greets you by name" },
+    points: {
+      es: [
+        "Si pusiste tu nombre en tu cuenta, el primer saludo de cada conversación con el Asesor te lo devuelve tejido en el saludo, con energía: «¡Buenos días, Ana! ¿En qué te ayudo?». La primera despedida también lleva tu nombre. Después, la conversación sigue sin repetirlo: tu nombre se usa donde una persona lo diría, no a cada respuesta.",
+        "El saludo al abrir Preguntar también lleva tu nombre con esa misma energía, y las formas de saludar, despedirse y responder del Asesor son más variadas, para que no suene repetido.",
+      ],
+      en: [
+        "If you put your name on your account, the first greeting of each conversation with the Advisor gives it back woven into the greeting, with energy: \"Good morning, Ana! How can I help?\". The first farewell carries your name too. After that, the conversation goes on without repeating it: your name is used where a person would say it, not in every answer.",
+        "The greeting when you open Ask also carries your name with that same energy, and the Advisor's ways of greeting, saying goodbye and replying are more varied, so it doesn't sound repetitive.",
+      ],
+    },
+  },
+  {
+    version: "1.3.901",
+    date: "2026-12-17",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor ya no anota tus preguntas como si fueran hechos", en: "The Advisor no longer writes your questions down as if they were facts" },
+    points: {
+      es: [
+        "Cuando le preguntas algo, el Asesor te contesta la pregunta en vez de anotarla: «¿cuánto gasté este mes?», «¿llego a juntar los 15,000 para diciembre?» o «si ahorro 500 a la semana, ¿cuándo llego a 40,000?» ya no se guardan como un gasto, un ingreso o un préstamo.",
+        "Lo que sí le dices como hecho se sigue anotando igual, aunque venga junto a una pregunta: «gasté 200 en el mercado, ¿cuánto llevo este mes?» anota los 200 y te contesta lo demás.",
+      ],
+      en: [
+        "When you ask it something, the Advisor answers the question instead of writing it down: \"how much did I spend this month?\", \"will I reach 15,000 by December?\" or \"if I save 500 a week, when do I get to 40,000?\" are no longer saved as an expense, an income or a loan.",
+        "What you do state as a fact is still written down as before, even next to a question: \"I spent 200 at the market, how much am I at this month?\" posts the 200 and answers the rest.",
+      ],
+    },
+  },
+  {
+    version: "1.3.900",
+    date: "2026-12-16",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor entiende más formas de anotar", en: "The Advisor understands more ways to write things down" },
+    points: {
+      es: [
+        "Ahora puedes pedirle que anote en más formas: «anote un gasto de 800», «registre un pago», «¿me anotas 52 de la óptica?» o «can you log 40 for gas». Si tu frase trae el monto y de qué fue, lo asienta; si falta un dato, te lo pregunta.",
+        "Poner plata en una tarjeta («ponelos en la Visa: los 156») cuenta como pago de esa tarjeta.",
+      ],
+      en: [
+        "You can now ask it to write something down in more ways: \"note an expense of 800\", \"record a payment\", \"¿me anotas 52 de la óptica?\" or \"can you log 40 for gas\". If your phrase carries the amount and what it was for, it posts it; if something is missing, it asks you.",
+        "Putting money on a card (\"ponelos en la Visa: los 156\") counts as a payment to that card.",
+      ],
+    },
+  },
+  {
     version: "1.3.899",
     date: "2026-12-16",
     level: "grande",

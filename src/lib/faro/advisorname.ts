@@ -116,13 +116,15 @@ export function summonLine(lang: "es" | "en", userName: string | null, variant: 
 /**
  * La respuesta al llamado cuando el saludo del tramo aún está
  * pendiente (la primera apertura): el saludo viaja dentro de la
- * respuesta, con la oferta de ayuda y el nombre de la persona en su
- * sitio natural — «Buenos días. ¿Cómo puedo ayudarte, María?».
+ * respuesta, con la oferta de ayuda. Con nombre, el nombre va
+ * tejido DENTRO del saludo y con su admiración (ola 902, fallo de
+ * Oscar del 2026-12-17) — «¡Buenos días, María! ¿Cómo puedo
+ * ayudarte?» — no colgando al final de la oferta.
  */
 export function greetCallLine(lang: "es" | "en", userName: string | null, part: DayPart): string {
-  const greet = greetingLine(lang, null, part);
-  if (lang === "en") return `${greet} How can I help you${userName ? `, ${userName}` : ""}?`;
-  return `${greet} ¿Cómo puedo ayudarte${userName ? `, ${userName}` : ""}?`;
+  const greet = greetingLine(lang, userName, part);
+  if (lang === "en") return `${greet} How can I help you?`;
+  return `${greet} ¿Cómo puedo ayudarte?`;
 }
 
 /** La firma de su presentación: «Soy Lumi. » — vacío sin nombre elegido. */

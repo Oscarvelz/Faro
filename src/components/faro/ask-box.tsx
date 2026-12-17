@@ -72,7 +72,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Compass, CreditCard, LogIn, LogOut, PiggyBank, Scale, Send, Settings, ThumbsDown, ThumbsUp, Wallet, X } from "lucide-react";
 import { answerBankQuestion, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
 import { parsePrograma, parseRelato, parseRelatoRespuesta, programaCadenceText, type ProgramaResult, type RelatoDraft, type RelatoResult } from "@/lib/faro/relato";
-import { parseOrden, type OrdenResult } from "@/lib/faro/orden";
+import { parseOrden, parseOrdenRespuesta, type OrdenResult } from "@/lib/faro/orden";
 import { applyOrdenDraft } from "@/lib/faro/orden-settle";
 import { crearDesdeRelato, crearInicio, crearRespuesta, type CrearPropuesta, type CrearStep } from "@/lib/faro/crear";
 import { applyCrearDraft, locatePendingLine, rawNameFor } from "@/lib/faro/crear-settle";
@@ -106,6 +106,7 @@ import { useFaroUser } from "@/spa/gates";
 import { addressHeadline, chosenNameOf, whoamiLine } from "@/lib/faro/personname";
 import { applyPersonSave, personSaveDone, type PersonSave } from "@/lib/faro/person-registry";
 import { dayPartOf, greetingLine, markGreeted, shouldGreet } from "@/lib/faro/greeting";
+import { weaveFarewellName, weaveGreetingName } from "@/lib/faro/social";
 import { advisorNameOf, askTitle, cleanAdvisorName, greetCallLine, houseQuestion, renameAskBack, renameQuestion, selfIntro, summonLine } from "@/lib/faro/advisorname";
 import { sampleQuestion, takeSampleIndex } from "@/lib/faro/samples";
 import { saveAdvisorName } from "@/spa/cloud";
@@ -174,6 +175,11 @@ export function AskBox() {
   // misma entrada no suene dos veces seguidas con la misma forma.
   const tratoCount = useRef(0);
   const greetSpentRef = useRef(false);
+  // OLA 902: el nombre tejido en el trato — el primer saludo de la
+  // conversación y la primera despedida lo llevan, una vez cada
+  // uno; la conversación que sigue no lo repite (no muletilla).
+  const namedGreetRef = useRef(false);
+  const namedFarewellRef = useRef(false);
   const [greet, setGreet] = useState<string | null>(() => {
     const now = new Date();
     const lg = lang === "en" ? "en" : "es";
@@ -257,6 +263,10 @@ export function AskBox() {
   // El texto crudo del relato vigente: de él sale el nombre nuevo
   // tal como el usuario lo escribió (rawNameFor), con su acento.
   const [relatoRaw, setRelatoRaw] = useState("");
+  // LA CONTINUACIÓN DEL OBJETIVO (tanda del traslado, 2026-12-13):
+  // el texto de la orden que preguntó «¿Cuál?», guardado como el
+  // del relato para que su respuesta vuelva contra él.
+  const [ordenRaw, setOrdenRaw] = useState("");
   // 1.3.376: cada montaje de la caja es una entrada al Asesor; el
   // número de entrada elige el trío de sugerencias del banco.
   const [entry] = useState(() => nextAskEntry());
@@ -412,13 +422,36 @@ export function AskBox() {
     // «olvídalo» sueltan el turno y corren por su camino de
     // siempre. Las casillas de lugar (origen, destino, tarjeta)
     // aún no tienen continuación: declarado en la ola.
-    if (!pin && relato?.kind === "ask" && (relato.missing === "concepto" || relato.missing === "monto") && has("advisor.relato")) {
+    // LA TANDA DEL TRASLADO (2026-12-13): el turno gana la
+    // pregunta de la acción y los lados del mover (origen,
+    // destino), que la puerta de parseRelatoRespuesta ya oye; la
+    // tarjeta queda fuera, por decisión asentada de la tanda.
+    if (!pin && relato?.kind === "ask" && (relato.missing === "concepto" || relato.missing === "monto" || relato.missing === "accion" || relato.missing === "origen" || relato.missing === "destino") && has("advisor.relato")) {
       const esPregunta = classifyBankQuestion(clean).isQuestion;
       const solo = parseRelato(session.ledger, key, lang, names, clean, todayLocal());
       if (!esPregunta && solo.kind === "unknown" && !/^(olv[ií]dalo|cancel|cancela|d[eé]jalo|forget it|cancel it|stop)$/i.test(clean)) {
         const rr = parseRelatoRespuesta(session.ledger, key, lang, names, relatoRaw, relato.missing, clean, todayLocal());
         if (rr.kind !== "unknown") {
           setRelato(rr);
+          setText("");
+          return;
+        }
+      }
+    }
+    // LA CONTINUACIÓN DEL OBJETIVO (tanda del traslado,
+    // 2026-12-13): si la orden acaba de preguntar «¿Cuál?», lo
+    // escrito ES el objetivo y vuelve a la orden que lo pidió
+    // (parseOrdenRespuesta la reconstruye con ese objetivo),
+    // con el mismo soltar del turno del relato: una pregunta
+    // nueva, una orden completa parseable o un «olvídalo»
+    // sueltan el turno y corren por su camino de siempre.
+    if (!pin && orden?.kind === "ask" && has("advisor.orden")) {
+      const esPregunta = classifyBankQuestion(clean).isQuestion;
+      const solo = parseOrden(session.ledger, key, lang, names, clean, todayLocal());
+      if (!esPregunta && solo.kind === "unknown" && !/^(olv[ií]dalo|cancel|cancela|d[eé]jalo|forget it|cancel it|stop)$/i.test(clean)) {
+        const or2 = parseOrdenRespuesta(session.ledger, key, lang, names, ordenRaw, clean, todayLocal());
+        if (or2.kind !== "unknown" && or2.kind !== "ask") {
+          setOrden(or2);
           setText("");
           return;
         }
@@ -508,24 +541,42 @@ export function AskBox() {
     // cascada de siempre, intacta; si no lo es, el relato se intenta
     // primero y solo un «unknown» cae a la cascada. Un relato jamás
     // roba una pregunta, y una pregunta jamás se asienta.
+    /* LA CURA V2 · LA PUERTA DESNUDA CEDE EL TURNO (2026-12-13):
+     * un resultado de relato cuyos borradores vienen solo de la
+     * puerta desnuda (bareOnly) no se presenta todavía: se guarda
+     * y la cascada responde primero; solo si la cascada no tiene
+     * respuesta, el borrador desnudo se presenta. La v1 tomaba el
+     * turno y las preguntas sin signo perdían su respuesta. */
+    let relatoDesnudo: RelatoResult | null = null;
+    /* LA CUARTA PIEZA (2026-12-13): la pregunta de la acción
+     * (ask:accion) cede el turno igual que el borrador desnudo: se
+     * guarda, la cascada responde primero, y solo se presenta si
+     * la cascada se abstiene. */
+    let relatoAccion: RelatoResult | null = null;
     if (!pin && (has("advisor.relato") || has("advisor.orden"))) {
       const cls = classifyBankQuestion(clean);
       if (!cls.isQuestion) {
         if (has("advisor.relato")) {
           const rr = parseRelato(session.ledger, key, lang, names, clean, todayLocal());
           if (rr.kind !== "unknown") {
-            setRelato(rr);
-            setRelatoRaw(clean);
-            setResult(null);
-            setFrame(null);
-            setConvo(null);
-            setText("");
-            return;
+            if (rr.kind === "drafts" && rr.bareOnly) {
+              relatoDesnudo = rr;
+            } else if (rr.kind === "ask" && rr.bareAsk) {
+              relatoAccion = rr;
+            } else {
+              setRelato(rr);
+              setRelatoRaw(clean);
+              setResult(null);
+              setFrame(null);
+              setConvo(null);
+              setText("");
+              return;
+            }
           }
           // 1.3.446 · E3: ni pregunta ni relato — ¿la orden de
           // programar? El mismo criterio: solo un «unknown» cae a la
           // cascada, y programar jamás roba una pregunta ni un relato.
-          const pr = parsePrograma(session.ledger, key, lang, names, clean, todayLocal());
+          const pr: ProgramaResult = (relatoDesnudo || relatoAccion) ? { kind: "unknown" } : parsePrograma(session.ledger, key, lang, names, clean, todayLocal());
           if (pr.kind !== "unknown") {
             setPrograma(pr);
             setResult(null);
@@ -539,10 +590,11 @@ export function AskBox() {
         // que ya existe (archivar, corregir, cambiar un ajuste)? El
         // verbo buscar tiene forma de pregunta y llega por la puerta
         // de reserva, tras la cascada (solo si el banco se abstiene).
-        if (has("advisor.orden")) {
+        if (has("advisor.orden") && !relatoDesnudo && !relatoAccion) {
           const orr = parseOrden(session.ledger, key, lang, names, clean, todayLocal());
           if (orr.kind !== "unknown") {
             setOrden(orr);
+            setOrdenRaw(clean);
             setResult(null);
             setFrame(null);
             setConvo(null);
@@ -554,7 +606,7 @@ export function AskBox() {
         // jardinería» — ni relato ni programa ni orden lo conocen;
         // el nombre que sigue al verbo abre el diálogo de crear
         // (que pregunta conflicto, tipo y dónde, en ese orden).
-        if (has("advisor.crear")) {
+        if (has("advisor.crear") && !relatoDesnudo && !relatoAccion) {
           const cm = clean.match(/^(?:crea|crear|create)\s+(?:una?\s+|la\s+|the\s+)?(?:categor[ií]a|subcategor[ií]a|category|subcategory)?\s*(?:llamada\s+|named\s+|called\s+)?["«"]?(.+?)["»"]?$/i);
           const nombre = cm?.[1]?.trim() ?? "";
           if (cm && nombre && !/\d/.test(nombre)) {
@@ -590,6 +642,28 @@ export function AskBox() {
     // (porqueResult lo conserva), en vez de cerrarlo con r.frame ?? null.
     let r = fu ?? answerBankQuestion(session.ledger, key, lang, names, clean, ctx(), todayLocal(), pin, mode, patterns, convo, frame, { advisorName, greetPending: greet != null && !greetSpentRef.current, callIndex: nameCallCount.current + tratoCount.current });
     if (!fu && r.kind === "answer" && r.family === "social") tratoCount.current += 1;
+    /* LA CURA V2: la cascada no tuvo respuesta; el borrador de la
+     * puerta desnuda, guardado arriba, se presenta ahora. */
+    if (relatoDesnudo && r.kind === "unknown") {
+      setRelato(relatoDesnudo);
+      setRelatoRaw(clean);
+      setResult(null);
+      setFrame(null);
+      setConvo(null);
+      setText("");
+      return;
+    }
+    /* LA CUARTA PIEZA: la cascada no tuvo respuesta; la pregunta
+     * de la acción, guardada arriba, se presenta ahora. */
+    if (relatoAccion && r.kind === "unknown") {
+      setRelato(relatoAccion);
+      setRelatoRaw(clean);
+      setResult(null);
+      setFrame(null);
+      setConvo(null);
+      setText("");
+      return;
+    }
     // 1.3.537 · EL LLAMADO Y EL RENOMBRE, al presentar: el motor oye
     // el nombre a solas y el renombre; la línea que la persona lee
     // la compone la caja — con SU nombre, por la lista cerrada — y
@@ -613,6 +687,24 @@ export function AskBox() {
       const composed = whoamiLine(lang, personName, nameCallCount.current + tratoCount.current);
       nameCallCount.current += 1;
       if (composed) r = { ...r, verdict: composed };
+    }
+    // OLA 902 · EL NOMBRE TEJIDO EN EL TRATO, al presentar: el
+    // primer saludo de la conversación (la respuesta social al
+    // saludo, o el saludo que abre la respuesta a una pregunta) y
+    // la primera despedida llevan el nombre de la persona dentro
+    // del saludo — «¡Buenos días, Oscar! ¿En qué te ayudo?» — por
+    // la lista cerrada de personname.ts. El motor no conoce el
+    // nombre: la caja teje su veredicto ya dado, y cada clase gasta
+    // su nombre una sola vez por conversación.
+    if (!fu && r.kind === "answer" && personName) {
+      if (!namedGreetRef.current) {
+        const woven = weaveGreetingName(r.verdict, personName, lang);
+        if (woven) { r = { ...r, verdict: woven }; namedGreetRef.current = true; }
+      }
+      if (r.family === "social" && !namedFarewellRef.current) {
+        const woven = weaveFarewellName(r.verdict, personName, lang);
+        if (woven) { r = { ...r, verdict: woven }; namedFarewellRef.current = true; }
+      }
     }
     if (r.kind === "answer") {
       greetSpentRef.current = true;
@@ -647,6 +739,7 @@ export function AskBox() {
       const orr = parseOrden(session.ledger, key, lang, names, clean, todayLocal());
       if (orr.kind !== "unknown") {
         setOrden(orr);
+        setOrdenRaw(clean);
         setResult(null);
         setText("");
         return;

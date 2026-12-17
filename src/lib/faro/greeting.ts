@@ -18,12 +18,17 @@ export function dayPartOf(d: Date): DayPart {
 }
 
 /** La línea del saludo. En inglés la noche saluda «Good evening»:
- * «good night» es despedida, no saludo. Sin nombre, el saludo solo. */
+ * «good night» es despedida, no saludo. Sin nombre, el saludo solo.
+ * Con nombre, el saludo lleva su admiración (ola 902, fallo de
+ * Oscar del 2026-12-17: el énfasis de los signos, como lo hace
+ * Gemini — «¡Buenos días, Oscar!»): el nombre se dice con energía,
+ * no en voz baja. */
 export function greetingLine(lang: "es" | "en", name: string | null, part: DayPart): string {
   const base = lang === "en"
     ? part === "morning" ? "Good morning" : part === "afternoon" ? "Good afternoon" : "Good evening"
     : part === "morning" ? "Buenos días" : part === "afternoon" ? "Buenas tardes" : "Buenas noches";
-  return name ? `${base}, ${name}.` : `${base}.`;
+  if (!name) return `${base}.`;
+  return lang === "es" ? `¡${base}, ${name}!` : `${base}, ${name}!`;
 }
 
 /** La marca de lo ya saludado: fecha local + idioma + tramo. El idioma

@@ -40,6 +40,23 @@
  * nombre. (El nombre DEL ASESOR es otro nombre, con su propio módulo:
  * advisorname.ts.)
  *
+ * AMPLIACIÓN 1.3.902 (fallo de Oscar del 2026-12-17): dos asientos
+ * más, y la forma se precisa. El PRIMER saludo de la conversación —
+ * la respuesta al saludo de la persona, o el saludo que abre la
+ * respuesta a su primera pregunta con saludo — lleva el nombre
+ * tejido DENTRO del saludo, con la admiración que le da energía:
+ * «¡Buenos días, Oscar! ¿En qué te ayudo?». Y la PRIMERA despedida
+ * de la conversación lo lleva tejido en voz baja: «Hasta luego,
+ * Oscar.». Una vez por conversación y por clase: el nombre se gasta
+ * donde una persona lo diría, jamás como muletilla — el segundo
+ * saludo de la misma conversación ya no lo lleva. El tejido lo hace
+ * la caja al presentar, con las funciones cerradas de social.ts
+ * (weaveGreetingName / weaveFarewellName), que reciben el nombre ya
+ * leído por chosenNameOf: el motor sigue sin conocer el nombre y
+ * ningún veredicto suyo cambia. La misma forma manda en el saludo
+ * de apertura (greeting.ts) y en el llamado con saludo pendiente
+ * (greetCallLine): nombre dentro del saludo, con admiración.
+ *
  * El nombre vive en la cuenta, nunca en el libro (cerca 5): este módulo
  * no lee ni escribe ningún LedgerState, y renombrar no reescribe nada
  * ya guardado (cerca 4) porque nada guardado lo contiene.

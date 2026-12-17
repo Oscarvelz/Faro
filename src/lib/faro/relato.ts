@@ -95,16 +95,23 @@ export type RelatoDraft = {
 };
 export type FiguraKind = "estado-bajo" | "cantidad-grande";
 export type RelatoResult =
-  | { kind: "drafts"; drafts: RelatoDraft[]; echo: string; figures: FiguraKind[]; projected: string | null }
-  | { kind: "ask"; question: string; missing: "monto" | "origen" | "destino" | "concepto" | "tarjeta" | "exceso" | "prestamo" }
+  | { kind: "drafts"; drafts: RelatoDraft[]; echo: string; figures: FiguraKind[]; projected: string | null; bareOnly?: boolean }
+  | { kind: "ask"; question: string; missing: "monto" | "origen" | "destino" | "concepto" | "tarjeta" | "exceso" | "prestamo" | "accion"; bareAsk?: boolean }
   | { kind: "unknown"; figures: FiguraKind[] };
 
 const L = (lang: Lang, es: string, en: string) => (lang === "es" ? es : en);
 
 /* ---------------- los verbos del relato (formas plegadas) ---------------- */
 
-const GASTO = new Set(["pague", "gaste", "compre", "abone", "cancele", "paid", "spent", "bought"]);
-const INGRESO = new Set(["entro", "recibi", "cobre", "pagaron", "llego", "ingreso", "received", "earned",
+const GASTO = new Set(["pague", "gaste", "compre", "abone", "cancele", "paid", "spent", "bought",
+  /* EL TRASLADO · LOS VERBOS QUE LA CLAVE MIDIÓ EN SILENCIO
+   * (2026-12-12): «le eché 45 de diésel» (echar es gastar en el
+   * tanque), «le giré 150 a mi tía» y «sent 80 to my brother»
+   * (girar y enviar son el gasto con persona de la remesa). Las
+   * formas son las plegadas: «eché» llega como «eche», «giré»
+   * como «gire». */
+  "eche", "gire", "sent"] );
+const INGRESO = new Set(["entro", "recibi", "cobre", "pagaron", "llego", "ingreso", "received", "earned", "obtuve", "obtuvo",
   /* AÑADIR ES DINERO QUE ENTRA (ola del punto y el temporizador,
    * puerto 1.3.459): «añadí 300 a mi banco» salía como GASTO con
    * concepto «Anadi»; añadir/agregar/depositar son ingreso con su
@@ -121,7 +128,19 @@ const INGRESO = new Set(["entro", "recibi", "cobre", "pagaron", "llego", "ingres
    * verbos viven DESPUÉS del plegado, así que la forma que se oye
    * es la plegada. Medido en la caza: «deposita 300 en mi cuenta»
    * era silencio con «deposita» a secas en el conjunto. */
-  "deposa"]);
+  "deposa",
+  /* EL TRASLADO · LOS VERBOS QUE LA CLAVE MIDIÓ EN SILENCIO
+   * (2026-12-12): «vendí mi bici» y «sold my old bike» (vender es
+   * dinero que entra), «cayó el salario» y «me cayeron 300» (caer
+   * es el ingreso que llega). Formas plegadas. */
+  "vendi", "vendio", "sold", "cayo", "cayeron",
+  /* LA QUINTA PIEZA (2026-12-13): «me dieron 200 por el carro»
+   * es dinero que entra dicho por quien recibe: «dieron» entra
+   * como verbo de ingreso. En la v4 la frase caía a la rama
+   * desnuda y salía como gasto. El «dio» a secas no entra: sin
+   * clítico su dirección es ambigua y el bigrama «me dio» ya lo
+   * oye verbOf. */
+  "dieron"]);
 const MOVER = new Set(["movi", "pase", "transferi", "traslade", "meti", "moved", "transferred",
   /* LA CAZA DEL IMPERATIVO (puerto 1.3.460): «mueve 200 pesos de
    * meta a emergencia» fallaba entero — ni relato ni orden lo
@@ -139,7 +158,15 @@ const ALL_VERBS = new Set([...GASTO, ...INGRESO, ...MOVER]);
  * fantasma («anadelos cuenta») que pedía su monto. Las formas
  * del marco no son verbos de dinero (no fijan gasto ni ingreso:
  * el contenido trae los suyos) y jamás entran en un concepto. */
-const FRAME = new Set(["anade", "anadelos", "anadelo", "anadela", "agrega", "agregalos", "agregalo", "apunta", "apuntalos", "apuntalo", "anota", "anotalos", "anotalo", "suma", "sumalos", "ponlos", "ponlo", "add", "adds"]);
+const FRAME = new Set(["anade", "anadelos", "anadelo", "anadela", "agrega", "agregalos", "agregalo", "apunta", "apuntalos", "apuntalo", "anota", "anotalos", "anotalo", "suma", "sumalos", "ponlos", "ponlo", "add", "adds",
+  /* FRENTE DE LAS REGLAS (2026-12-16): el paradigma entero
+   * del marco de anotación que la puerta de la anotación
+   * oye (todas las personas y registros de anotar, apuntar,
+   * registrar, agregar, poner, guardar, meter; log, jot,
+   * record, note, enter, save): una palabra del marco jamás
+   * es concepto, en ninguna persona — sin esto, «registra
+   * un pago de 145» asentaba el concepto «Registra». */
+  "anote", "anotas", "anotar", "apunte", "apuntame", "apuntas", "apuntar", "registra", "registre", "registrar", "registrame", "agregue", "agregar", "agregame", "pon", "pone", "ponga", "poner", "ponelo", "ponela", "ponelos", "ponelas", "guarda", "guarde", "guardar", "mete", "meter", "log", "logs", "jot", "record", "records", "note", "notes", "enter", "enters", "save", "saves"]);
 /** La cola genérica del destino: «a mi cuenta», «to my account» —
  *  nombra el libro entero, no una cuenta del libro. */
 const FRAME_TAIL = new Set(["cuenta", "cuentas", "libro", "account", "book",
@@ -162,13 +189,20 @@ const STOP = new Set(["de", "del", "la", "el", "los", "las", "un", "una", "unos"
    * «le pagué 50 a Juan» asentaba un gasto con concepto «Le», la
    * misma clase de basura que la caza del «añádelos» de Oscar. */
   "le", "les"]);
-const CUR_WORDS = new Set(["dolares", "dollars", "pesos", "cordobas", "usd", "nio", "dolar", "reales"]);
+const CUR_WORDS = new Set(["dolares", "dollars", "pesos", "cordobas", "usd", "nio", "dolar", "reales",
+  /* EL TRASLADO (2026-12-12): «bucks» es palabra de moneda, jamás
+   * concepto («18 bucks at the car wash» asentaba «Bucks…»). */
+  "bucks"]);
 /* POD 3 · OLEADA DE ENTRADA (2026-11-29): el aproximador («gasté
  * COMO 25 en el uber», «roughly ninety») nombra la vaguedad del
  * monto, jamás la cosa: sin esta cerca se asentaba un gasto con
  * concepto «Como». El aproximador sale del concepto como salen
  * las palabras de función. */
-const APPROX = new Set(["como", "casi", "about", "around", "roughly", "like", "aprox", "aproximadamente"]);
+const APPROX = new Set(["como", "casi", "about", "around", "roughly", "like", "aprox", "aproximadamente",
+  /* EL TRASLADO (2026-12-12): «netos», «brutos» y sus gemelos
+   * califican el monto, no nombran la cosa («1500 netos» dejaba
+   * un concepto «Netos»). */
+  "netos", "neto", "brutos", "bruto", "net", "gross"]);
 /** Los verbos de precio: la cláusula no dice «pagué» — dice lo que la
  *  cosa VALE («vale 150», «costó 40», «salió en 200»): es un gasto cuyo
  *  concepto suele venir de la cláusula anterior. */
@@ -550,6 +584,183 @@ function pendingFiling(toks: string[], clauseText: string, idx: Map<string, Fili
   return filed;
 }
 
+/* EL TRASLADO · LA FRASE DESNUDA (2026-12-12): la cláusula sin
+ * verbo que trae cosa y monto. La cosa se busca con los tokens del
+ * monto y de la moneda fuera; si no hay cosa, no hay borrador (la
+ * cláusula sigue su camino). El verbo se infiere: las marcas de
+ * ingreso («venta», «salario»…) mandan; sin marca, es gasto, que
+ * es lo que la frase desnuda de la calle asienta. El borrador lo
+ * construye simpleClause con su maquinaria de siempre. */
+const INGRESO_MARCA = new Set(["venta", "salario", "sueldo", "nomina", "paga", "reembolso", "sale", "salary", "paycheck", "refund", "bono", "bonus", "comision", "commission", "aguinaldo", "decimo", "propina", "propinas", "tip", "tips", "devolucion",
+  /* LA NOVENA PIEZA (2026-12-13): los nombres de ingreso por
+   * naturaleza que faltaban en la marca (pensión, jubilación,
+   * quincena, mesada, wages, payroll, income): sin la marca, la
+   * cláusula desnuda de ese ingreso se asentaba como gasto por
+   * la forma blanca cuando su palabra archivaba como gasto (la
+   * lectura falsa nueva del examen 8). Salario, sueldo, nómina,
+   * salary y paycheck ya vivían en la marca. */
+  "pension", "jubilacion", "quincena", "mesada", "wages", "payroll", "income",
+  /* LA DECIMOTERCERA PIEZA (2026-12-13): los mismos nombres
+   * también en plural: la marca solo traía el singular y la
+   * cláusula de «ventas» perdía el camino de ingreso y caía a
+   * la forma blanca como gasto. */
+  "ventas", "salarios", "sueldos", "pensiones", "nominas", "quincenas", "mesadas"]);
+/* LA CUARTA PIEZA (2026-12-13): las palabras de pregunta y las de
+ * tipo ambiguo (un tipo de dos lados: la «renta» puede ser pago o
+ * cobro; el «préstamo» puede ser dado o recibido). La forma blanca
+ * de la rama desnuda no las admite, y ante ellas la cura pregunta
+ * la acción en vez de suponer «gasto». */
+const PREGUNTA_PALABRA = new Set(["cuanto", "cuanta", "cuantos", "cuantas", "como", "donde", "cual", "cuales", "cuando", "quien", "quienes", "why", "how", "what", "where", "when", "which", "who"]);
+const TIPO_AMBIGUO = new Set(["renta", "alquiler", "rent", "prestamo", "prestamos", "loan", "loans", "deposito", "depositos",
+  /* LA QUINTA PIEZA (2026-12-13): «fiado» es un préstamo de la
+   * tienda dicho en una palabra (se lleva hoy y se paga después):
+   * su tipo es de dos lados y la forma blanca no lo admite. */
+  "fiado", "fiada"]);
+/* LA CERCA DE LA CORRECCIÓN: «lo del veterinario era 32» y «fix
+ * the bagel one, it was 6» son órdenes sobre un movimiento que ya
+ * existe (la casa de orden.ts), no movimientos nuevos: la frase
+ * desnuda jamás se construye sobre una marca de corrección. */
+const CORRECCION_MARCA = new Set(["era", "fue", "was", "corregi", "corregilo", "corregir", "corrige", "fix", "fixes"]);
+function bareClause(
+  toks: string[], clause: string, date: string, dayTok: ReadonlySet<number>,
+  places: RelatoPlace[], idx: Map<string, Filing>, lang: Lang, foodCat: string,
+  def: Currency, spans: Span[],
+): ClauseOut {
+  if (toks.some((t) => CORRECCION_MARCA.has(t))) return null;
+  const spanToks = new Set<number>();
+  spans.forEach((s) => { for (let i = s.start; i < s.end; i++) spanToks.add(i); });
+  const rest = toks.filter((t, i) => !spanToks.has(i) && !CUR_WORDS.has(t));
+  if (!rest.length) return null;
+  const filed = pendingFiling(rest, clause, idx, foodCat);
+  if (!filed || !filed.concept) return null;
+  /* LA TERCERA PIEZA (2026-12-13): el monto escrito con el signo
+   * «+» delante («+150 por el trabajo») es dinero que entra: la
+   * frase desnuda lo asienta como ingreso, no como gasto. */
+  const verb: Verb = toks.some((t) => INGRESO_MARCA.has(t)) || /\+ ?\d/.test(clause) ? "ingreso" : "gasto";
+  return simpleClause(toks, clause, verb, date, dayTok, places, idx, lang, null, foodCat, def);
+}
+
+/* EL TRASLADO · LA REMESA POR SU VERBO (2026-12-12): «le giré
+ * 150 a mi tía», «sent 80 to my brother» — el relato oía el verbo
+ * como gasto genérico y el borrador salía con el concepto que el
+ * archivo encontraba («Home», por «back home»): la persona se
+ * perdía. Con verbo de envío, monto y una persona tras «a»/«to»
+ * (una persona del registro de remesas o una palabra de parentesco),
+ * el borrador es la remesa del libro: categoría de remesas, la sub
+ * de envíos y el concepto es la persona tal como la frase la nombra.
+ * Sin monto no es esta puerta: manda la cláusula simple, que
+ * pregunta el monto como siempre. */
+const SEND_VERBS = new Set(["gire", "giro", "girar", "mande", "mando", "mandar", "envie", "envio", "enviar", "sent", "send", "sends"]);
+const KIN_WORDS = new Set(["tia", "tio", "mama", "papa", "madre", "padre", "hermano", "hermana", "primo", "prima", "hijo", "hija", "esposo", "esposa", "abuelo", "abuela", "brother", "sister", "mom", "dad", "mother", "father", "son", "daughter", "wife", "husband", "uncle", "aunt", "cousin"]);
+function remesaClause(
+  state: LedgerState, toks: string[], clause: string, date: string, dayTok: ReadonlySet<number>,
+  lang: Lang, def: Currency = "USD",
+): ClauseOut | undefined {
+  if (!toks.some((t) => SEND_VERBS.has(t))) return undefined;
+  const spans = amountSpans(toks, dayTok, def);
+  // La persona: tras «a» o «to», una palabra de parentesco o el
+  // nombre de una persona del registro de remesas.
+  let person: string | null = null;
+  for (let i = 1; i < toks.length; i++) {
+    const prev = toks[i - 1];
+    const prev2 = toks[i - 2] ?? "";
+    const trasA = prev === "a" || prev === "to"
+      || ((prev === "mi" || prev === "my" || prev === "su" || prev === "his" || prev === "her") && (prev2 === "a" || prev2 === "to"));
+    if (!trasA) continue;
+    const t = toks[i];
+    if (KIN_WORDS.has(t)) { person = t; break; }
+  }
+  if (!person) {
+    for (const p of state.remitPeople ?? []) {
+      const words = foldQ(p.name).split(/[^a-zñ]+/).filter((w) => w.length >= 3);
+      const hit = words.find((w) => toks.includes(w));
+      if (hit) { person = hit; break; }
+    }
+  }
+  /* LA CURA V2 (2026-12-13): con persona y sin monto, la puerta
+   * pregunta el monto en vez de ceder la cláusula a la cláusula
+   * simple (que la asentaba como gasto sin persona). Con monto y
+   * SIN persona, la puerta se abstiene y consume la cláusula: una
+   * remesa sin persona no se disfraza de gasto (la v1 cayó en esa
+   * lectura falsa dos veces en el examen). Sin persona y sin
+   * monto, no es esta puerta. */
+  if (!person) return spans.length ? null : undefined;
+  if (!spans.length) return { ask: askResult(lang, "monto") };
+  // La categoría y la sub de las remesas, como las usa el libro:
+  // las de una línea de remesa existente; si no hay, la categoría
+  // cuyo nombre las trae.
+  let categoryId = "";
+  let subId = "";
+  outer: for (const m of Object.values(state.months)) {
+    for (const l of m.lines) {
+      if ((l.categoryId ?? "").includes("remesa")) { categoryId = l.categoryId; subId = l.subId ?? ""; break outer; }
+    }
+  }
+  if (!categoryId) {
+    const cat = state.structure.categories.find((c) => c.id.includes("remesa"));
+    if (cat) {
+      categoryId = cat.id;
+      subId = cat.subs.find((s) => s.id.includes("envio"))?.id ?? cat.subs[0]?.id ?? "";
+    }
+  }
+  const s = spans[0];
+  return { drafts: [{
+    op: "gasto", amountMinor: s.minor, currency: s.currency,
+    concept: person.charAt(0).toUpperCase() + person.slice(1),
+    categoryId, subId, from: null, to: null, date, clause, duplicate: null,
+  }] };
+}
+
+/* LA QUINTA PIEZA · LA REMESA QUE LLEGA (2026-12-13): «llegaron
+ * los 200 de mi hermano», «vino el dinero de mi tía» — la remesa
+ * también se cuenta al revés, con el verbo de llegada y la
+ * persona que envía. En la v4 el «llegó» suelto la asentaba como
+ * ingreso sin archivo y la persona se perdía. Con verbo de
+ * llegada y persona (parentesco o registro de remesas), el
+ * borrador es la remesa recibida: ingreso archivado en la
+ * categoría de remesas, con la persona por concepto. Sin monto,
+ * pregunta el monto como la remesa de ida. Sin persona no es
+ * esta puerta: «llegó el salario» sigue su camino de ingreso. */
+const ARRIVAL_VERBS = new Set(["llego", "llegaron", "vino", "vinieron", "arrived"]);
+function remesaLlegadaClause(
+  state: LedgerState, toks: string[], clause: string, date: string, dayTok: ReadonlySet<number>,
+  lang: Lang, def: Currency = "USD",
+): ClauseOut | undefined {
+  if (!toks.some((t) => ARRIVAL_VERBS.has(t))) return undefined;
+  let person: string | null = null;
+  for (const t of toks) if (KIN_WORDS.has(t)) { person = t; break; }
+  if (!person) {
+    for (const p of state.remitPeople ?? []) {
+      const words = foldQ(p.name).split(/[^a-zñ]+/).filter((w) => w.length >= 3);
+      const hit = words.find((w) => toks.includes(w));
+      if (hit) { person = hit; break; }
+    }
+  }
+  if (!person) return undefined;
+  const spans = amountSpans(toks, dayTok, def);
+  if (!spans.length) return { ask: askResult(lang, "monto") };
+  let categoryId = "";
+  let subId = "";
+  outer: for (const m of Object.values(state.months)) {
+    for (const l of m.lines) {
+      if ((l.categoryId ?? "").includes("remesa")) { categoryId = l.categoryId; subId = l.subId ?? ""; break outer; }
+    }
+  }
+  if (!categoryId) {
+    const cat = state.structure.categories.find((c) => c.id.includes("remesa"));
+    if (cat) {
+      categoryId = cat.id;
+      subId = cat.subs.find((s) => s.id.includes("envio"))?.id ?? cat.subs[0]?.id ?? "";
+    }
+  }
+  const s = spans[0];
+  return { drafts: [{
+    op: "ingreso", amountMinor: s.minor, currency: s.currency,
+    concept: person.charAt(0).toUpperCase() + person.slice(1),
+    categoryId, subId, from: null, to: null, date, clause, duplicate: null,
+  }] };
+}
+
 function fileConcept(residual: string, idx: Map<string, Filing>): Filing {
   const f = foldQ(residual);
   const direct = idx.get(f);
@@ -657,9 +868,10 @@ function splitSentence(folded: string, today: string): string[] {
 
 type ClauseOut = { drafts: RelatoDraft[]; usedPending?: boolean } | { ask: RelatoResult } | null;
 
-function askResult(lang: Lang, missing: "monto" | "origen" | "destino" | "concepto" | "tarjeta"): RelatoResult {
+function askResult(lang: Lang, missing: "monto" | "origen" | "destino" | "concepto" | "tarjeta" | "accion"): RelatoResult {
   const question =
-    missing === "monto" ? L(lang, "¿De cuánto fue? Sin el monto no lo asiento.", "How much was it? Without the amount I won't post it.")
+    missing === "accion" ? L(lang, "Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.", "It has an amount but I can't tell what it was. Was it an expense, income, a move, or a loan? Without knowing, I won't post it.")
+    : missing === "monto" ? L(lang, "¿De cuánto fue? Sin el monto no lo asiento.", "How much was it? Without the amount I won't post it.")
     : missing === "origen" ? L(lang, "¿De dónde salió? No quiero adivinar la cuenta.", "Where did it come from? I don't want to guess the account.")
     : missing === "destino" ? L(lang, "¿A dónde fue? No quiero adivinar la cuenta.", "Where did it go? I don't want to guess the account.")
     : missing === "tarjeta" ? L(lang, "¿Cuál tarjeta? Sin saber cuál no lo asiento.", "Which card? Without knowing which, I won't post it.")
@@ -667,34 +879,67 @@ function askResult(lang: Lang, missing: "monto" | "origen" | "destino" | "concep
   return { kind: "ask", question, missing };
 }
 
-function moverClause(toks: string[], clause: string, date: string, dayTok: ReadonlySet<number>, places: RelatoPlace[], lang: Lang, def: Currency = "USD"): ClauseOut {
+function moverClause(toks: string[], clause: string, date: string, dayTok: ReadonlySet<number>, places: RelatoPlace[], lang: Lang, def: Currency = "USD", forcedBox?: RelatoForced | null): ClauseOut {
   const spans = amountSpans(toks, dayTok, def);
   if (!spans.length) return { ask: askResult(lang, "monto") };
   const text = toks.join(" ");
   const both = text.match(/(?:de|del|desde|from)\s+(.+?)\s+(?:a|al|hacia|para|to|into)\s+(.+)$/);
   const onlyTo = !both ? text.match(/(?:a|al|hacia|para|to|into)\s+(.+)$/) : null;
   const onlyFrom = !both && !onlyTo ? text.match(/(?:de|del|desde|from)\s+(.+)$/) : null;
+  /* LA CONTINUACIÓN DE LUGAR (tanda del traslado, 2026-12-13):
+   * el lado forzado es el que la respuesta nombró cuando esta
+   * puerta preguntó el otro. Se resuelve contra el libro con el
+   * mismo resolvePlace de las capturas, y solo en el punto
+   * donde la pregunta saldría: si no resuelve, la pregunta sale
+   * como siempre y ningún lugar se adivina. Sin forzado, esta
+   * puerta corre como siempre. */
+  const ladoForzado = (txt?: string): RelatoPlace | null => {
+    if (!txt) return null;
+    const r = resolvePlace(txt, places);
+    return r === "amb" || r === null ? null : r;
+  };
   let from: RelatoPlace | null = null;
   let to: RelatoPlace | null = null;
   if (both) {
     const f = resolvePlace(both[1], places);
-    if (f === "amb" || f === null) return { ask: askResult(lang, "origen") };
-    from = f;
+    if (f === "amb" || f === null) {
+      const ff = ladoForzado(forcedBox?.fromText);
+      if (!ff) return { ask: askResult(lang, "origen") };
+      from = ff;
+    } else from = f;
     const t = resolvePlace(both[2], places);
-    if (t === "amb" || t === null) return { ask: askResult(lang, "destino") };
-    to = t;
+    if (t === "amb" || t === null) {
+      const ft = ladoForzado(forcedBox?.toText);
+      if (!ft) return { ask: askResult(lang, "destino") };
+      to = ft;
+    } else to = t;
   } else if (onlyTo) {
     const t = resolvePlace(onlyTo[1], places);
-    if (t === "amb" || t === null) return { ask: askResult(lang, "destino") };
-    to = t;
-    return { ask: askResult(lang, "origen") };
+    if (t === "amb" || t === null) {
+      const ft = ladoForzado(forcedBox?.toText);
+      if (!ft) return { ask: askResult(lang, "destino") };
+      to = ft;
+    } else to = t;
+    const ff = ladoForzado(forcedBox?.fromText);
+    if (!ff) return { ask: askResult(lang, "origen") };
+    from = ff;
   } else if (onlyFrom) {
     const f = resolvePlace(onlyFrom[1], places);
-    if (f === "amb" || f === null) return { ask: askResult(lang, "origen") };
-    from = f;
-    return { ask: askResult(lang, "destino") };
+    if (f === "amb" || f === null) {
+      const ff = ladoForzado(forcedBox?.fromText);
+      if (!ff) return { ask: askResult(lang, "origen") };
+      from = ff;
+    } else from = f;
+    const ft = ladoForzado(forcedBox?.toText);
+    if (!ft) return { ask: askResult(lang, "destino") };
+    to = ft;
   } else {
-    return { ask: askResult(lang, "origen") };
+    const ff = ladoForzado(forcedBox?.fromText);
+    const ft = ladoForzado(forcedBox?.toText);
+    if (!ff) return { ask: askResult(lang, "origen") };
+    from = ff;
+    if (!ft) return { ask: askResult(lang, "destino") };
+    to = ft;
   }
   const s = spans[0];
   return { drafts: [{ op: "mover", amountMinor: s.minor, currency: s.currency, concept: "", categoryId: "", subId: "", from, to, date, clause, duplicate: null }] };
@@ -716,12 +961,25 @@ function moverClause(toks: string[], clause: string, date: string, dayTok: Reado
  * un gasto falso sería peor, y crear la tarjeta es otra puerta). */
 const PAY_TOK = new Set(["pague", "pago", "pagar", "abone", "abono", "abonar", "paid", "pay", "pays"]);
 const CARD_TOK = new Set(["tarjeta", "tarjetas", "card", "cards"]);
+/* LA SEXTA PIEZA (2026-12-13) · EL ABONO POR EL VERBO DE ENTRADA:
+ * los verbos de dinero que entra (depositar, ingresar, añadir,
+ * agregar) con una tarjeta por destino son un ABONO, no un
+ * ingreso: el dinero va a la tarjeta, no entra al libro. Hasta
+ * la quinta pieza esta puerta solo corría con verbo de pago y
+ * «deposité 200 a la tarjeta Visa» salía como ingreso suelto
+ * (la lectura falsa heredada que el examen 5 midió en los dos
+ * árboles). Estos verbos abren la puerta SOLO cuando la cláusula
+ * nombra una tarjeta (las guardas de abajo mandan: nombre, red,
+ * últimos 4 o la palabra tarjeta, y el «con la tarjeta» como
+ * medio sigue fuera). Sin tarjeta, el ingreso de canon sigue:
+ * «añadí 300 a mi banco» no pasa por aquí. */
+const ENTER_CARD_TOK = new Set(["deposite", "deposa", "deposito", "deposit", "deposits", "deposited", "depositar", "ingrese", "ingresa", "ingreso", "ingresar", "anadi", "agregue", "added"]);
 
 function cardClause(
   state: LedgerState, toks: string[], clause: string, date: string, dayTok: ReadonlySet<number>,
   places: RelatoPlace[], idx: Map<string, Filing>, lang: Lang, def: Currency = "USD",
 ): ClauseOut | undefined {
-  if (!toks.some((t) => PAY_TOK.has(t))) return undefined;
+  if (!toks.some((t) => PAY_TOK.has(t) || ENTER_CARD_TOK.has(t))) return undefined;
   const cards = cardsOf(state);
   const text = toks.join(" ");
   // La tarjeta nombrada por su nombre, su red o sus últimos 4.
@@ -834,22 +1092,48 @@ function cardClause(
  * que esta puerta no toca. Sin monto o sin persona se pregunta
  * nombrando el préstamo; nunca se asienta a medias. */
 const PREST_TOK = new Set(["preste", "presto", "prestar", "prestaron", "prestaste", "lent", "loaned", "borrowed"]);
+/* LA SÉPTIMA PIEZA (2026-12-13) · EL TIPO PRÉSTAMO RECLAMA SU
+ * CLÁUSULA: la puerta del préstamo oía solo sus verbos, y el
+ * préstamo nombrado por su nombre («recibí un préstamo de 200»,
+ * «un préstamo de 200 para mi hermano») caía a las puertas de
+ * dinero y se asentaba con el tipo cambiado: ingreso o gasto.
+ * El nombre del tipo abre la misma puerta, con la dirección por
+ * los marcadores de siempre, y la cláusula queda reclamada:
+ * ninguna otra puerta la asienta con otro tipo (en el bucle,
+ * si esta puerta se abstiene, la cláusula pasa en silencio). */
+const PREST_NOUN = new Set(["prestamo", "prestamos", "loan", "loans"]);
 const PERSON_DROP = new Set(["le", "les", "mi", "mis", "my", "from", "de", "del"]);
 
 function prestClause(
   toks: string[], clause: string, date: string, dayTok: ReadonlySet<number>,
   lang: Lang, def: Currency = "USD",
 ): ClauseOut | undefined {
-  const vi = toks.findIndex((t) => PREST_TOK.has(t));
-  if (vi < 0) return undefined;
+  const viV = toks.findIndex((t) => PREST_TOK.has(t));
+  const viN = toks.findIndex((t) => PREST_NOUN.has(t));
+  if (viV < 0 && viN < 0) return undefined;
+  /* LA SÉPTIMA PIEZA: la forma del nombre no reclama la cláusula
+   * con verbo de pago: «pagué el préstamo» es el gasto de canon
+   * que salda la deuda (su guarda asentada lo dice: el
+   * sustantivo no es el verbo), no un préstamo nuevo. */
+  if (viV < 0 && toks.some((t) => PAY_TOK.has(t))) return undefined;
+  const vi = viV >= 0 ? viV : viN;
   const vt = toks[vi];
-  const debo = (vi > 0 && toks[vi - 1] === "me") || vt === "borrowed" || ((vt === "lent" || vt === "loaned") && toks[vi + 1] === "me");
+  /* LA SÉPTIMA PIEZA: en la forma del nombre, la dirección la
+   * dicen el «me» antes del nombre o un verbo de ingreso de la
+   * cláusula (recibí, cobré): el préstamo es recibido y el lado
+   * es debo. Sin esos marcadores y con persona, es dado. */
+  const debo = (vi > 0 && toks[vi - 1] === "me") || vt === "borrowed" || ((vt === "lent" || vt === "loaned") && toks[vi + 1] === "me")
+    || (viV < 0 && (toks.slice(0, vi).includes("me") || toks.some((t) => INGRESO.has(t))));
   const spans = amountSpans(toks, dayTok, def);
   const used = new Set<number>();
   spans.forEach((s) => { for (let i = s.start; i < s.end; i++) used.add(i); });
   used.add(vi);
   if (toks[vi - 1] === "me") used.add(vi - 1);
   if ((vt === "lent" || vt === "loaned") && toks[vi + 1] === "me") used.add(vi + 1);
+  /* LA SÉPTIMA PIEZA: en la forma del nombre, el verbo de dinero
+   * de la cláusula (recibí, cobré) no es la persona: se marca
+   * usado para que no caiga en el residuo como nombre. */
+  if (viV < 0) toks.forEach((t, i) => { if (isVerbToken(toks, i)) used.add(i); });
   toks.forEach((t, i) => { if (FRAME.has(t) || CUR_WORDS.has(t) || dayTok.has(i)) used.add(i); });
   // La persona: en «yo presté» manda lo que sigue a «a/to»; en
   // «me prestaron» es el sujeto que queda en el residuo.
@@ -908,6 +1192,17 @@ function simpleClause(
    * las de la cosa, y la cláusula se asienta entera. */
   if (!spans.length && forcedBox?.amountMinor != null) {
     spans = [{ minor: forcedBox.amountMinor, currency: forcedBox.currency ?? def, start: toks.length, end: toks.length, explicit: false }];
+    delete forcedBox.amountMinor;
+  }
+  /* LA PUERTA DE LA ACCIÓN (tanda del traslado, 2026-12-13):
+   * cuando la respuesta nombró la acción Y otro monto («fue un
+   * gasto, eran 200»), el monto de la respuesta manda sobre el
+   * de la cláusula: la persona está corrigiendo las dos cosas
+   * en la misma respuesta. Solo corre con la acción forzada
+   * puesta, que solo una respuesta trae: las demás puertas de
+   * la OLA 702 no se tocan. */
+  if (forcedBox?.accion && forcedBox?.amountMinor != null && spans.length) {
+    spans = [{ ...spans[0], minor: forcedBox.amountMinor, currency: forcedBox.currency ?? spans[0].currency }];
     delete forcedBox.amountMinor;
   }
   if (!spans.length) {
@@ -1181,15 +1476,26 @@ function settleDrafts(state: LedgerState, drafts: RelatoDraft[], lang: Lang, tod
  * que programo?» a quien solo daba el concepto que se le pidió).
  * La caja guarda el texto original y la casilla que falta, y la
  * respuesta entra por esta puerta: se vuelve a leer la orden con
- * la casilla FORZADA a lo que la persona contestó. Solo dos
- * casillas tienen respuesta aquí — el concepto y el monto, las
- * del dinero contado; las de lugar (origen, destino, tarjeta)
- * siguen sin continuación, declarado. */
-export type RelatoForced = { concept?: string; amountMinor?: number; currency?: Currency };
+ * la casilla FORZADA a lo que la persona contestó. La ola oyó
+ * dos casillas — el concepto y el monto; la tanda del traslado
+ * (2026-12-13) añade la acción y los lados del mover (origen,
+ * destino). La tarjeta sigue sin continuación, por decisión
+ * asentada de la tanda. */
+export type RelatoForced = {
+  concept?: string; amountMinor?: number; currency?: Currency;
+  /* LA PUERTA DE LA ACCIÓN Y LA CONTINUACIÓN DE LUGAR (tanda
+   * del traslado, 2026-12-13): la acción forzada y los lados
+   * forzados como texto. Solo actúan cuando una respuesta los
+   * trae (parseRelatoRespuesta): parseRelato sin forzado queda
+   * idéntico, y cada puerta los consulta solo en el punto donde
+   * hoy devuelve su pregunta. */
+  accion?: "gasto" | "ingreso" | "mover" | "prestamo";
+  fromText?: string; toText?: string;
+};
 
 export function parseRelatoRespuesta(
   state: LedgerState, key: string, lang: Lang, names: Namer,
-  rawOriginal: string, missing: "monto" | "concepto", respuesta: string, today: string,
+  rawOriginal: string, missing: "monto" | "concepto" | "accion" | "origen" | "destino", respuesta: string, today: string,
 ): RelatoResult {
   const resp = (respuesta ?? "").trim();
   if (!resp) return { kind: "unknown", figures: [] };
@@ -1197,6 +1503,72 @@ export function parseRelatoRespuesta(
     const concept = resp.replace(/^(es|fue|era|de|del)\s+/i, "").replace(/[.!?…]+$/, "").trim();
     if (!concept || /\d/.test(concept)) return { kind: "unknown", figures: [] };
     return parseRelato(state, key, lang, names, rawOriginal, today, { concept });
+  }
+  if (missing === "origen" || missing === "destino") {
+    /* LA CONTINUACIÓN DE LUGAR: la respuesta nombra el lado que
+     * faltaba; se oye sin su preposición inicial, como las
+     * capturas de la cláusula, y la orden vuelve a correr con
+     * ese lado forzado. Si el lado no resuelve contra el libro,
+     * la puerta del mover devuelve su pregunta: ningún lugar se
+     * adivina. */
+    /* LA DECIMOQUINTA PIEZA (2026-12-13) · LA RESPUESTA DE
+     * LUGAR SE OYE COMO FRAGMENTO DE MOVER: la tanda oía solo
+     * el lado preguntado, y la respuesta que trae los dos
+     * lados («de emergencia a viaje») no resolvía en ninguno
+     * y la puerta volvía a preguntar el mismo lado (la forma
+     * decisiva del lugar en el examen 14). La respuesta se lee
+     * ahora con la gramática del propio mover, la misma de
+     * moverClause: si trae los dos lados, fuerza los dos; si
+     * trae uno, fuerza ese; si es un nombre solo, fuerza el
+     * lado preguntado, como en la tanda. */
+    const txt = agentFold(state, lang, names, resp)
+      .replace(/^(fue|era|es|fueron|it was|was)\s+/, "").trim();
+    if (!txt) return { kind: "unknown", figures: [] };
+    const fb: RelatoForced = {};
+    const both = txt.match(/(?:de|del|desde|from)\s+(.+?)\s+(?:a|al|hacia|para|to|into)\s+(.+)$/);
+    const onlyFrom = txt.match(/^(?:de|del|desde|from)\s+(.+)$/);
+    const onlyTo = txt.match(/^(?:a|al|hacia|para|to|into)\s+(.+)$/);
+    if (both) { fb.fromText = both[1]; fb.toText = both[2]; }
+    else if (onlyFrom) fb.fromText = onlyFrom[1];
+    else if (onlyTo) fb.toText = onlyTo[1];
+    else if (missing === "destino") fb.toText = txt;
+    else fb.fromText = txt;
+    return parseRelato(state, key, lang, names, rawOriginal, today, fb);
+  }
+  if (missing === "accion") {
+    /* LA PUERTA DE LA ACCIÓN: la respuesta nombra qué fue. Se
+     * vuelve a correr la orden con la acción forzada, y si la
+     * respuesta trae además otro monto, ese monto manda. La
+     * remesa es un gasto con persona en este motor y se oye
+     * como gasto; el abono se oye por su propia puerta,
+     * completando la frase con su nombre. Lo que no nombra
+     * acción ni trae monto no es respuesta de esta pregunta:
+     * la puerta no se traga nada y la caja oye la frase fresca. */
+    const toksA = tokenize(agentFold(state, lang, names, resp));
+    /* LA DECIMOQUINTA PIEZA (2026-12-13) · LA ACCIÓN CON SU
+     * VOCABULARIO Y SU NEGACIÓN: al contestar qué fue, la
+     * gente también dice cargo, pago, cobro y depósito
+     * (payment, charge, purchase, deposit), y la tanda no
+     * los oía (las caídas de la acción y del otro-monto del
+     * examen 14 traían la acción dicha sin que la puerta la
+     * oyera). Y una palabra de acción negada delante («no
+     * fue un préstamo, fue un gasto») no cuenta: la negación
+     * cercana la aparta antes de elegir. */
+    const negada = (i: number) => toksA.slice(Math.max(0, i - 3), i).some((t) => t === "no" || t === "not" || t === "nunca" || t === "never");
+    const tiene = (set: string[]) => toksA.some((t, i) => set.includes(t) && !negada(i));
+    let accion: RelatoForced["accion"];
+    if (tiene(["gasto", "gastos", "expense", "expenses", "spending", "remesa", "remittance", "cargo", "cargos", "pago", "pagos", "payment", "payments", "charge", "charges", "purchase", "purchases"])) accion = "gasto";
+    else if (tiene(["ingreso", "ingresos", "income", "cobro", "cobros", "deposito", "depositos", "deposit", "deposits"])) accion = "ingreso";
+    else if (tiene(["movimiento", "movimientos", "traspaso", "traspasos", "transferencia", "transferencias", "transfer", "transfers", "move", "moves"])) accion = "mover";
+    else if (tiene(["prestamo", "prestamos", "loan", "loans"])) accion = "prestamo";
+    if (!accion) {
+      if (tiene(["abono", "abonos"])) return parseRelato(state, key, lang, names, `${rawOriginal}, abono`, today);
+      return { kind: "unknown", figures: [] };
+    }
+    const fb: RelatoForced = { accion };
+    const spansA = amountSpans(toksA, new Set<number>(), state.settings.display);
+    if (spansA.length) { fb.amountMinor = spansA[0].minor; fb.currency = spansA[0].currency; }
+    return parseRelato(state, key, lang, names, rawOriginal, today, fb);
   }
   const toks = tokenize(agentFold(state, lang, names, resp));
   const spans = amountSpans(toks, new Set<number>(), state.settings.display);
@@ -1206,6 +1578,217 @@ export function parseRelatoRespuesta(
     if (p && p.value > 0) return parseRelato(state, key, lang, names, rawOriginal, today, { amountMinor: Math.round(p.value * 100), currency: state.settings.display });
   }
   return { kind: "unknown", figures: [] };
+}
+
+/* LA GUARDA DE LOS 13 (2026-12-15, propuesta de Hark y
+ * pedida por Claude; doctrina de etiquetas, desempate 3):
+ * el dinero en reposo no es una orden, y la charla de
+ * tarjeta sin pago no es un abono. En las reglas las dos
+ * familias ya callan; esta guarda es preventiva, para que
+ * el silencio se sostenga cuando las formas lleguen con
+ * otra ropa (su monto puesto, su cola de día, su segundo
+ * lugar). LA FORMA DEL REPOSO: monto, un verbo de estado
+ * (dejé, quedaron, guardados, sigue, está, hay; left,
+ * sitting, remains) y un ancla de reposo (un lugar del
+ * libro, lo guardado, la cuenta, los ahorros), SIN verbo
+ * de movimiento, de pago, de envío ni verbo propio de
+ * dinero: el dinero no se mueve en la frase, y lo que no
+ * se mueve no se escribe. LA FORMA DE LA CHARLA: una
+ * tarjeta nombrada sin verbo de pago y sin ningún verbo
+ * de dinero: se habla DE la tarjeta, no se hace nada con
+ * ella. Todo lo que trae su verbo (el gasto con tarjeta,
+ * el pago, el movimiento) queda fuera de la guarda. */
+const ESTADO_TOK = new Set(["deje", "dejado", "dejados", "dejada", "dejadas", "queda", "quedan", "quedo", "quedaron", "guardado", "guardados", "guardada", "guardadas", "sigue", "siguen", "esta", "estan", "left", "sitting", "sits", "remains", "remain", "staying", "kept"]);
+/* LA PREGUNTA SIN SIGNO (frente de reglas, 2026-12-17):
+ * la cláusula cuya forma es pregunta no asienta. Las
+ * cercas de «?» viven puerta por puerta y el dictado
+ * pierde el signo: la consulta de gasto pasado asentaba
+ * un gasto con un monto inventado, la pregunta de
+ * alcance asentaba la meta como ingreso, y la pregunta
+ * sobre una deuda asentaba un préstamo nuevo. La forma
+ * es la de la cláusula: la palabra interrogativa
+ * (cuánto y su familia, quién y cuál en su cabeza, el
+ * «how» inglés), los marcos de consulta («quiero
+ * saber», «dime», «me alcanza», «llego a») y el
+ * condicional que abre la cláusula («si guardo...»,
+ * «pero si ahorro...»): lo hipotético tampoco es un
+ * hecho. La cláusula hermana que sí dice un hecho
+ * sigue su camino: la cerca es por cláusula, no por
+ * frase. */
+const INTERROG_TOK = new Set(["cuanto", "cuanta", "cuantos", "cuantas"]);
+function esFormaPregunta(toks: string[], clauseText: string): boolean {
+  /* El signo NO entra en esta cerca: la medida en
+   * pareja la cazó matando los pedidos de cortesía
+   * («¿me guardás C$1,100 que me pagó mi primo?»,
+   * «can i have 14 added for parking?»), que son
+   * órdenes en forma de pregunta y la pieza publicada
+   * sí asienta por sus puertas. La pregunta CON signo
+   * que escribe por una puerta sin cerca es otra
+   * pieza, nombrada en el LEEME de la cura. */
+  void clauseText;
+  if (toks.some((t) => INTERROG_TOK.has(t))) return true;
+  const t0 = toks[0], t1 = toks[1];
+  if (t0 === "si" || (t0 === "pero" && t1 === "si") || (t0 === "y" && t1 === "si") || (t0 === "entonces" && t1 === "si")) return true;
+  if (t0 === "quien" || t0 === "quienes" || t0 === "cual" || t0 === "cuales") return true;
+  if (t0 === "how" || t0 === "what" || t0 === "when" || t0 === "where" || t0 === "who" || t0 === "which") return true;
+  for (let i = 0; i < toks.length; i++) {
+    const a = toks[i], b = toks[i + 1];
+    if (a === "quien" && (b === "me" || b === "te" || b === "le" || b === "nos")) return true;
+    if (a === "cual" && (b === "es" || b === "son" || b === "sera")) return true;
+    if (a === "how" && (b === "much" || b === "many")) return true;
+    if (a === "quiero" && b === "saber") return true;
+    if (a === "necesito" && b === "saber") return true;
+    if (a === "queria" && (b === "ver" || b === "saber")) return true;
+    if ((a === "me" || a === "te" || a === "le" || a === "nos") && (b === "alcanza" || b === "falta" || b === "faltan")) return true;
+    /* «llego» y «alcanza» desnudos no cercan: «la remesa
+     * que me llegó» es un hecho dicho, y la medida cazó
+     * esas dos órdenes cayendo. La cerca es el marco
+     * entero: «llego a», «me alcanza». */
+    if (a === "llego" && b === "a") return true;
+    if (a === "llegamos" && b === "a") return true;
+    if (a === "dime" || a === "decime") return true;
+  }
+  return false;
+}
+function esReposoOCharla(toks: string[], hayMonto: boolean, places: RelatoPlace[], state: LedgerState): boolean {
+  // Ni la pregunta ni la orden de anotar son la forma:
+  // la pregunta se contesta o se deriva, y el «anota»
+  // expreso manda su nota por su propio camino.
+  if (toks.some((t) => FRAME.has(t))) return false;
+  if (verbOf(toks) !== null) return false;
+  if (toks.some((t) => MOVER.has(t) || PAY_TOK.has(t) || PREST_TOK.has(t))) return false;
+  if (toks.some((t) => t === "mande" || t === "mando" || t === "manda" || t === "envie" || t === "envia" || t === "gire" || t === "gira" || t === "sent" || t === "send" || t === "sends" || t === "wired")) return false;
+  const nombresLugar = new Set<string>();
+  for (const p of places) for (const w of foldQ(p.label).split(/[^a-zñ0-9]+/)) if (w.length >= 3) nombresLugar.add(w);
+  const anclaLugar = toks.some((t) => nombresLugar.has(t) || t === "guardado" || t === "guardados" || t === "guardada" || t === "guardadas" || t === "cuenta" || t === "cuentas" || t === "account" || t === "accounts" || t === "ahorros" || t === "savings");
+  if (hayMonto && anclaLugar && toks.some((t) => ESTADO_TOK.has(t))) return true;
+  return false;
+}
+function esCharlaTarjeta(toks: string[], state: LedgerState): boolean {
+  // La charla de la familia: la tarjeta por tema con su
+  // deuda, su límite o su costumbre de no uso, sin hecho
+  // («salió», «cargo») y sin verbo de dinero. La pregunta
+  // por la fuente de un gasto ya hecho trae su «salió» y
+  // queda fuera: es historia, no charla.
+  if (verbOf(toks) !== null) return false;
+  if (toks.some((t) => MOVER.has(t) || PAY_TOK.has(t) || PREST_TOK.has(t))) return false;
+  if (toks.some((t) => t === "salio" || t === "salieron" || t === "cargo" || t === "cargos")) return false;
+  const nombresTarjeta = new Set<string>(["tarjeta", "tarjetas", "card", "cards", "visa", "mastercard"]);
+  for (const c of cardsOf(state)) for (const w of foldQ(c.name).split(/[^a-zñ0-9]+/)) if (w.length >= 3) nombresTarjeta.add(w);
+  if (!toks.some((t) => nombresTarjeta.has(t))) return false;
+  const deuda = toks.some((t) => t === "debo" || t === "debe" || t === "deuda" || t === "owe" || t === "owed" || t === "balance" || t === "saldo");
+  const limite = toks.some((t) => t === "limite" || t === "limit");
+  const noUso = (toks.includes("nunca") || toks.includes("never")) && toks.some((t) => t === "uso" || t === "usa" || t === "usar" || t === "use" || t === "used");
+  return deuda || limite || noUso;
+}
+
+/* LA PUERTA DE LA ANOTACIÓN (Movimiento 1 del frente de las
+ * reglas): los verbos de anotación en cualquier persona y
+ * registro, ya plegados. La puerta solo fija el LADO que la
+ * cláusula nombra; jamás lo inventa: sin sustantivo de lado,
+ * sin destino y sin pasar las cercas de la forma, devuelve
+ * null y la cláusula sigue su camino de siempre. */
+const ANOTA_HEAD = new Set(["anota", "anote", "anotame", "anotas", "anotar", "apunta", "apunte", "apuntame", "apuntas", "apuntar", "registra", "registre", "registrar", "registrame", "agrega", "agregue", "agregar", "agregame", "pon", "pone", "ponga", "poner", "ponelo", "mete", "meta", "meter", "guarda", "guarde", "guardar", "log", "logs", "add", "adds", "jot", "record", "records", "note", "notes", "enter", "enters", "save", "saves"]);
+/* LAS MARCAS DE LO QUE NO ES DICTADO: la rama desnuda de la
+ * puerta no dispara cuando la cláusula trae la forma del
+ * cálculo o de la hipótesis («add ... and split that too»,
+ * «give me each share», «if I save...»), la de la valuación
+ * («is worth») o un ingreso dicho con «got» (cuyo verbo no
+ * es de esta puerta). La cerca es la FORMA, no el idioma: el
+ * dictado real mezcla lenguas («Log: gasolina 2,300,
+ * ayer»), y la medida en pareja del 2026-12-16 cazó las dos
+ * falsas del cálculo y las ganancias de valuación en la
+ * misma pasada. */
+const ANOTA_NO_DICTADO = new Set(["split", "divide", "divided", "share", "shares", "together", "each", "total", "if", "when", "would", "could", "worth", "got"]);
+const ANOTA_GASTO = new Set(["gasto", "gastos", "expense", "expenses", "pago", "pagos", "payment", "payments", "compra", "compras", "purchase", "purchases", "egreso", "egresos"]);
+const ANOTA_INGRESO = new Set(["ingreso", "ingresos", "income", "sueldo", "salario", "salary", "venta", "ventas", "sale", "sales", "ganancia", "ganancias", "earnings"]);
+const ANOTA_AHORRO = new Set(["ahorro", "ahorros", "savings", "saving"]);
+const ANOTA_APERTURA = new Set(["oye", "bueno", "hey", "please"]);
+const ANOTA_PONER = new Set(["pon", "pone", "ponga", "poner", "ponelo", "ponela", "ponelos", "ponelas", "poneme", "ponle", "ponles"]);
+const ANOTA_INTERROGA = new Set(["cuanto", "cuanta", "cuantos", "que", "cual", "cuales", "como", "donde", "quien", "quienes", "si"]);
+
+function anotacionGate(toks: string[], clauseText: string, hasAmount: boolean, lang: Lang): Verb | "abono" | null {
+  if (!hasAmount || clauseText.includes("?")) return null;
+  /* LAS DOS CERCAS QUE LA MEDIDA EN PAREJA CAZÓ (2026-12-16):
+   * la forma que FIJA una meta («una meta de 30000 para
+   * junio», «meta de 500 para diciembre») es la puerta de
+   * las metas, no un movimiento: la «meta» seguida de «de»
+   * y monto es el tamaño del blanco, salvo que venga como
+   * destino del movimiento («a la meta», «pa meta»), que es
+   * el bolsillo y sigue su camino. Y la deuda DECLARADA
+   * («me quedó debiendo 25», «le debo 40») tiene su casa
+   * propia en la doctrina: vestida de anotación no se
+   * asienta como gasto por esta puerta. */
+  const iMeta = toks.indexOf("meta");
+  if (iMeta >= 0 && toks[iMeta + 1] === "de" && toks[iMeta - 1] !== "a" && toks[iMeta - 1] !== "pa" && toks[iMeta - 1] !== "para" && toks[iMeta - 2] !== "a" && toks[iMeta - 2] !== "pa" && toks[iMeta - 2] !== "para") return null;
+  if (toks.includes("debiendo") || toks.includes("owes") || toks.includes("owe")) return null;
+  if ((toks.includes("debe") || toks.includes("deben") || toks.includes("debo")) && (toks.includes("me") || toks.includes("le") || toks.includes("te"))) return null;
+  let i = 0;
+  if (toks[0] === "por" && toks[1] === "favor") i = 2;
+  else if (ANOTA_APERTURA.has(toks[0])) i = 1;
+  const head = toks[i];
+  if (!head || !ANOTA_HEAD.has(head)) return null;
+  /* LA PLATA PUESTA SOBRE LA TARJETA (doctrina asentada de
+   * la casa, medida del juez del 2026-12-16 sobre la fila
+   * A178): el imperativo de poner con la tarjeta nombrada
+   * como destino («ponelos en la Visa: los 156») es la
+   * puerta del ABONO, no un gasto con tarjeta: la cláusula
+   * de tarjeta lo resuelve cuando la puerta lo deja llegar
+   * como pago. La tarjeta como medio («con la visa») no es
+   * esta forma y sigue su camino de siempre. */
+  if (ANOTA_PONER.has(head)) {
+    const ci = toks.findIndex((t) => t === "tarjeta" || t === "tarjetas" || t === "card" || t === "cards" || t === "visa" || t === "mastercard" || t === "amex" || t === "discover");
+    if (ci > 0 && (toks[ci - 1] === "en" || toks[ci - 1] === "a" || toks[ci - 2] === "en" || toks[ci - 2] === "a")) return "abono";
+  }
+  for (const t of toks) {
+    if (ANOTA_INGRESO.has(t)) return "ingreso";
+    if (ANOTA_GASTO.has(t)) return "gasto";
+    if (ANOTA_AHORRO.has(t)) return "mover";
+  }
+  if (toks.some((t) => t === "tarjeta" || t === "tarjetas" || t === "card" || t === "cards")) return "gasto";
+  /* LA CERCA DEL MOVER DESNUDO (la batería de Canon la cazó
+   * en el puerto, 2026-12-16): el guardado sin destino
+   * («guardé 200») y los nombres del traspaso (traspaso,
+   * transferencia, transfer) son de la puerta del mover por
+   * la octava pieza de Canon: la forma blanca nunca los
+   * asienta como gasto. Sin lado y sin destino nombrados,
+   * esta puerta cede y la del mover pregunta el lado que
+   * falta; con destino de ahorro nombrado, la rama del
+   * destino ya corrió arriba. */
+  if (head === "guarda" || head === "guarde" || head === "guardar") return null;
+  if (toks.some((t) => t === "traspaso" || t === "traspasos" || t === "transferencia" || t === "transferencias" || t === "transfer" || t === "transfers")) return null;
+  if (!ANOTA_INTERROGA.has(toks[0]) && !toks.some((t) => ANOTA_NO_DICTADO.has(t))) return "gasto";
+  return null;
+}
+
+/* LA PETICIÓN CORTÉS DE ANOTACIÓN (Movimiento 2 del frente
+ * de las reglas, compañera del primero): la orden vestida de
+ * pregunta cortés, con el verbo de anotación dentro de la
+ * petición y el movimiento completo («¿me anotás 52 de la
+ * óptica?», «¿me permite anotar un gasto de...?», «can I
+ * get 10.50 logged for lunch»). Las formas son CERRADAS y
+ * ancladas al texto entero: si la frase entera es una de
+ * estas peticiones, se reescribe a la anotación que pide y
+ * todo el flujo de siempre la lee; cualquier otra frase
+ * queda intacta. Su riesgo medido en el campo antes de
+ * construir: cero filas de no-orden con estas formas. */
+const PETICION_FRAMES: Array<[RegExp, (m: RegExpMatchArray) => string]> = [
+  [/^(?:oye,? |bueno,? )?¿?me (?:anotas|apuntas|registras) (.+?)\??$/i, (m) => `anota ${m[1]}`],
+  [/^¿?(?:seria|sera|será) que me (?:anotas|apuntas) (.+?)\??$/i, (m) => `anota ${m[1]}`],
+  [/^¿?me permite (?:anotar|apuntar|registrar) (.+?)\??$/i, (m) => `anota ${m[1]}`],
+  [/^¿?(?:puedes|podes|puede) (?:anotar|apuntar|registrar) (.+?)\??$/i, (m) => `anota ${m[1]}`],
+  [/^can i get (.+?) logged(?: for (.+?))?\??$/i, (m) => (m[2] ? `log ${m[1]} for ${m[2]}` : `log ${m[1]}`)],
+  [/^(?:can|could) you (?:log|record|note) (.+?)\??$/i, (m) => `log ${m[1]}`],
+  [/^please (?:log|record|note) (.+?)\??$/i, (m) => `log ${m[1]}`],
+];
+
+function reescribirPeticion(folded: string): string {
+  const t = folded.trim();
+  for (const [re, build] of PETICION_FRAMES) {
+    const m = t.match(re);
+    if (m) return build(m);
+  }
+  return folded;
 }
 
 export function parseRelato(
@@ -1219,7 +1802,7 @@ export function parseRelato(
   // entre el rótulo y su monto se lee como la coma que la
   // persona habría dictado. El dos puntos tras una cifra (la
   // hora) no se toca, y parsePrograma no entra en este cambio.
-  const folded = agentFold(state, lang, names, raw).replace(/(?<!\d):[ \t]*(?=\$?\d)/g, ", ");
+  const folded = reescribirPeticion(agentFold(state, lang, names, raw).replace(/(?<!\d):[ \t]*(?=\$?\d)/g, ", "));
   if (!folded.trim()) return { kind: "unknown", figures: [] };
   const places = placesOf(state, names);
   const idx = filingIndex(state, key, names);
@@ -1236,8 +1819,35 @@ export function parseRelato(
   }
 
   const drafts: RelatoDraft[] = [];
+  /* LA CURA V2 · LA MARCA DE LA PUERTA DESNUDA (2026-12-13): el
+   * resultado cuyos borradores vienen SOLO de la puerta desnuda
+   * (la frase desnuda y sus dos completaciones) lleva la marca
+   * bareOnly: la caja lo cede a la cascada y solo lo asienta si
+   * la cascada no tiene respuesta. */
+  let bareDraftCount = 0;
+  let otherDraftCount = 0;
   const figures: FiguraKind[] = [];
   let pending: Filing | null = null;
+  /* LA CURA V2 (2026-12-13): la cosa pendiente guarda también su
+   * señal de ingreso: «venta de la bici, 120» se completa como
+   * ingreso, no como el gasto que la completación suponía. */
+  let pendingIngreso = false;
+  let pendingSenal = false;
+  /* LA DÉCIMA PIEZA (2026-12-13): la cosa pendiente guarda el
+   * armazón de su cláusula (si traía cópula o verbo): la
+   * pregunta de la acción por la vía del pendiente lo respeta,
+   * como la vía directa desde la novena. El determinante solo
+   * NO es armazón en esta vía: el nombre de un gasto abre con
+   * determinante en la orden de verdad («el arreglo del carro,
+   * 150», asentado desde la quinta pieza); la frase hecha se
+   * marca por su predicado, no por su artículo. */
+  let pendingArmazon = false;
+  /* EL TRASLADO · EL MONTO QUE VIENE DESPUÉS (2026-12-12): la
+   * pregunta por el monto de una cláusula («cayó el salario,») se
+   * guarda en vez de salir, por si una cláusula posterior de la
+   * misma frase trae el monto («1500 netos»); si la frase termina
+   * sin traerlo, la pregunta sale al final, como siempre. */
+  let montoAsk: { ask: RelatoResult; toks: string[]; clause: string; verb: Verb; date: string } | null = null;
   // OLA 702: la casilla forzada por la respuesta del usuario (ver
   // parseRelatoRespuesta): una caja mutable que la primera
   // cláusula que la necesita consume y vacía.
@@ -1252,7 +1862,213 @@ export function parseRelato(
   // que es solo tiempo («Hace 2 días.») cierra la narración y su
   // ancla cae sobre ese borrador, no sobre el aire.
   let lastUnanchored = -1;
-  for (const part of splitClauses(body, today)) {
+  /* EL TRASLADO · LAS CERCAS DE LA FRASE (2026-12-12; diseño v2
+   * de la adenda de las bandas del examen de Claude): la rama
+   * desnuda y la remesa por su verbo nacieron para la orden sin
+   * verbo, y la cerca completa midió que sin cercas se tragan
+   * 24 preguntas de los bancos (8 en canónicas y 16 en el B1) en
+   * cuatro formas que no son órdenes: la deliberación («me
+   * gustaría saber…», «I'm wondering whether…», «trying to
+   * figure out…»), la queja de un cargo («no reconozco este
+   * cobro», «a charge I cannot identify»), la conversión (dos
+   * monedas nombradas o la palabra de convertir) y la
+   * distribución (varios montos atados a personas o a una marca
+   * de reparto). Los hechos se calculan una vez sobre la frase
+   * entera y mandan sobre las dos puertas nuevas; el camino
+   * viejo de los verbos no se toca. La remesa además no corre
+   * si la frase trae más de un monto: repartir no es girar. */
+  const fraseToks = tokenize(folded);
+  const fraseSpans = amountSpans(fraseToks, dateOf(fraseToks, today).timeToks, state.settings.display);
+  const deliberacion = /\b(wondering|whether|figuring|gustaria|pregunto)\b/.test(folded) || folded.includes("figure out") || folded.includes("quisiera saber") || folded.includes("i wonder") || /(^|,\s*)si\s/.test(folded)
+    /* LA OCTAVA PIEZA (2026-12-13): la deliberación que abre con
+     * la duda dicha («no sé si…», «not sure if…», «pensando
+     * si…») no la veía el patrón del «si» (solo al inicio o tras
+     * coma): entra en la cerca, y con ella la forma del nombre
+     * del préstamo deja de preguntar el monto ante la duda. */
+    || /\b(no se si|not sure if|pensando si)\b/.test(folded)
+    /* LA DECIMOTERCERA PIEZA (2026-12-13): la deliberación se
+     * reconoce por la gramática de su clase, no por la salida
+     * que toque: la incertidumbre sobre la acción propia habla
+     * también con «capaz que», «quién sabe si», «igual y», «me
+     * parece que», «de pronto», «puede que», y en inglés con
+     * «maybe», «perhaps» y los modales en pasado. (El pliegue
+     * de la casa convierte «me parece» en «me aparece» al
+     * reparar el dictado: la cerca oye las dos formas.) Tres piezas
+     * cerraron salidas del ask:monto porque la deliberación sin
+     * marcador reconocido salía por la puerta ordinaria: con la
+     * clase reconocida, las salidas ya gobernadas la callan
+     * entera. */
+    || /\b(capaz que|quien sabe si|igual y|me parece que|me aparece que|aparece que|de pronto|puede que|maybe|perhaps|might have|may have|could have|unsure)\b/.test(folded);
+  const queja = /\b(reconozco|recognize|recognise|clue)\b/.test(folded) || folded.includes("no se que") || folded.includes("cannot identify") || folded.includes("cant identify")
+    /* LA TERCERA PIEZA (2026-12-13): la queja de que un total
+     * está mal («ese total está mal», «the total is wrong») es
+     * una queja, no una orden: entra en esta cerca. */
+    || (/\btotal\b/.test(folded) && /\b(mal|wrong|incorrecto|incorrect|cuadra)\b/.test(folded));
+  const ladoA = /\b(dolares|dollars|usd)\b/.test(folded);
+  const ladoB = /\b(cordobas|pesos|nio)\b/.test(folded);
+  /* LA UNDÉCIMA PIEZA (2026-12-13): la conversión se reconoce
+   * por su materia: la frase que nombra dos familias de moneda
+   * distintas es conversión, traiga o no las frases hechas de
+   * la lista ni el par dólar/córdoba de canon. Las familias son
+   * las que el propio relato usa al leer los montos, y las de
+   * la región de la casa. */
+  const MONEDA_FAMILIAS: [string, RegExp][] = [
+    ["USD", /\b(dolares|dollars|dolar|usd|bucks)\b/],
+    ["NIO", /\b(cordobas|pesos|nio)\b/],
+    ["EUR", /\b(euros|eur)\b/],
+    ["HNL", /\b(lempiras|hnl)\b/],
+    ["GTQ", /\b(quetzales|gtq)\b/],
+    ["PEN", /\b(soles|pen)\b/],
+    ["BRL", /\b(reales|brl)\b/],
+    ["GBP", /\b(libras|pounds|gbp)\b/],
+  ];
+  const familiasNombradas = MONEDA_FAMILIAS.filter(([, re]) => re.test(folded)).length;
+  const conversion = (ladoA && ladoB) || familiasNombradas >= 2 || /\b(convierte|convertir|convert|conversion|equivalente|equivalent)\b/.test(folded);
+  const personaFrase = fraseToks.some((t) => KIN_WORDS.has(t)) || (state.remitPeople ?? []).some((p) => fraseToks.includes(foldQ(p.name.split(" ")[0] ?? "")));
+  const distribucion = fraseSpans.length >= 2 && (/\b(reparte|reparto|repartir|divid|divide|split|tocan|gets|destinados|destinado)\b/.test(folded) || personaFrase);
+  /* LA CURA V2 (2026-12-13): la corrección manda sobre la frase
+   * entera. La v1 cercaba la corrección por cláusula y la forma
+   * «X fue N, no M» se partía en dos: la segunda cláusula, sin la
+   * marca, creaba un gasto nuevo con el monto viejo. Con la marca
+   * en cualquier parte de la frase, ni la rama desnuda ni la
+   * remesa corren en ninguna de sus cláusulas. */
+  const correccionFrase = fraseToks.some((t) => CORRECCION_MARCA.has(t))
+    /* LA TERCERA PIEZA (2026-12-13): la cerca de la corrección
+     * alcanza al inglés y a las formas de actualizar: «update …
+     * to», «change … to», «actualiza … a», y la forma de dos
+     * montos unidos por la negación («the new one, not the old»),
+     * que en la v2 produjo dos gastos, uno por monto. */
+    || /\b(update|updates|updated|actualiza|actualizar|actualizo)\b/.test(folded)
+    /* LA QUINTA PIEZA (2026-12-13): la cerca de la corrección va
+     * por PREFIJO, no por formas listadas: «actualizalo» (voseo
+     * con el clítico pegado) y «updating» escapaban a la lista de
+     * la v4 y la corrección salía como gasto nuevo. */
+    || fraseToks.some((t) => t.startsWith("actualiz") || t.startsWith("updat"))
+    || /\bchange[ds]?\b[^.]{0,40}\bto\b/.test(folded)
+    || (fraseSpans.length >= 2 && fraseToks.includes("not"));
+  /* LA SÉPTIMA PIEZA (2026-12-13) · LA CERCA DE INTENCIÓN: la
+   * perífrasis de intención (voy a, quiero, pienso + infinitivo;
+   * going to, will) dice un plan, no un hecho, y dateOf no la
+   * oye (solo oye fechas): por ahí entraron dos planes del
+   * examen 6, uno asentado como abono y uno como gasto. La cerca
+   * cierra solo las puertas de la cura (la desnuda entera, la
+   * remesa, la tarjeta de ingreso); el camino viejo de los
+   * verbos y la puerta de programa no se tocan: el plan es de
+   * programa o de nadie, no del relato. */
+  const intencion = /\b(voy|quiero|pienso|quisiera)\s+(a\s+)?[a-zñ]{2,}(ar|er|ir)\b/.test(folded)
+    || /\bgoing to\s+[a-z]+\b/.test(folded)
+    || /\bwill\s+[a-z]+\b/.test(folded);
+  const cercaDesnuda = deliberacion || queja || conversion || distribucion || correccionFrase || intencion;
+  const cercaRemesa = deliberacion || queja || correccionFrase || intencion || fraseSpans.length !== 1;
+  /* LA TERCERA PIEZA · EL PEDIDO DE VER (2026-12-13): «quiero ver
+   * lo enviado en marzo», «muéstrame lo que giré» — es una
+   * pregunta para la cascada y el historial, y en la v2 el relato
+   * la tomaba con ask:monto. Con las dos señales (la de ver y la
+   * de lo ya enviado o hecho), el relato entero se abstiene. */
+  const pedidoVer = /\b(ver|muestra|muestrame|mostrar|show)\b/.test(folded) && /\b(enviad|girad|mandad|pagad|gastad|sent)\w*\b/.test(folded);
+  if (pedidoVer) return { kind: "unknown", figures: [] };
+  /* LA CUARTA PIEZA · LA INVERSIÓN (2026-12-13): la frase parece
+   * pregunta si trae signos, una palabra de pregunta en cualquier
+   * parte, o un arranque de saber, de ver o de auxiliar. Ante esa
+   * forma la cura no pregunta la acción: se calla (la enmienda de
+   * Claude a las bandas de la cuarta pieza). */
+  const parecePregunta = raw.includes("?")
+    || fraseToks.some((t) => PREGUNTA_PALABRA.has(t))
+    || /^(quiero saber|quiero ver|dime|tell me|can|could|do|does|did|puedo|puedes)\b/.test(folded);
+  /* LA QUINTA PIEZA (2026-12-13): la pregunta de la acción solo
+   * sale en frases CORTAS. Las opiniones y los repartos dichos en
+   * forma plana corren largos y en la v4 recibían la pregunta,
+   * abriendo el diálogo ante lo que no era una orden; la frase
+   * larga que ninguna puerta construye ahora se abstiene en
+   * silencio. Las órdenes de la calle son cortas: cosa y monto. */
+  const fraseCorta = fraseToks.length <= 6;
+  /* LA SÉPTIMA PIEZA (2026-12-13) · LA PREGUNTA DE LA ACCIÓN
+   * ESTRECHADA: el tope de 6 tokens de la quinta no bastó: una
+   * consulta, una queja y una opinión cortas recibieron la
+   * pregunta en el examen 6. Ahora la pregunta sale solo cuando
+   * el residuo es la forma desnuda exacta: de 1 a 3 palabras de
+   * concepto y nada más (sin negación, sin clíticos, sin verbo
+   * de ningún conjunto, sin palabra de estado u opinión). Con
+   * cualquier otra cosa en el residuo, silencio: la orden
+   * desnuda verdadera que no archiva es exactamente esa forma,
+   * y el costo en pide quedó pronosticado en las bandas. */
+  const NEG_ACCION = new Set(["no", "not", "nunca", "never", "tampoco", "ni"]);
+  const CLIT_ACCION = new Set(["me", "se", "lo", "le", "les", "nos", "te"]);
+  const ESTADO_OPINION = new Set(["caro", "cara", "caros", "caras", "carisimo", "carisima", "alto", "alta", "altos", "altas", "bajo", "baja", "mucho", "mucha", "muchos", "muchas", "poco", "poca", "demasiado", "demasiada", "barato", "barata", "exagerado", "exagerada", "injusto", "injusta", "raro", "rara", "horrible", "terrible",
+    /* LA OCTAVA PIEZA (2026-12-13): las palabras de queja del
+     * residuo (la clase del «cargo duplicado» del examen 7: la
+     * queja de residuo limpio que recibía la pregunta). */
+    "duplicado", "duplicada", "duplicados", "equivocado", "equivocada", "incorrecto", "incorrecta", "erroneo", "erronea", "repetido", "repetida", "desconocido", "desconocida", "ajeno", "ajena",
+    /* LA DÉCIMA PIEZA (2026-12-13): el estado en inglés y los
+     * intensificadores (la opinión en inglés no tenía palabra
+     * vedada y su residuo pasaba limpio). */
+    "high", "expensive", "cheap", "pricey", "steep", "too", "very"]);
+  /* LA NOVENA PIEZA (2026-12-13) · LA PREGUNTA MIRA LA CLÁUSULA
+   * ENTERA: la estrechada de la séptima miraba el residuo, y el
+   * residuo se construye tirando la evidencia de que la frase
+   * era una frase hecha: el determinante que abre el sintagma y
+   * la cópula que lo cierra son palabras de parada y salían
+   * antes de mirar. Ahora la pregunta sale solo si la CLÁUSULA
+   * entera es la forma desnuda: no abre con determinante ni
+   * posesivo, no trae cópula ni verbo en ninguna parte, y el
+   * residuo cumple lo de la séptima y la octava. La orden de la
+   * calle no trae armazón de frase: es la cosa y el monto. */
+  const DET_INI = new Set(["el", "la", "los", "las", "un", "una", "ese", "esa", "este", "esta", "eso", "the", "a", "an", "mi", "mis", "su", "sus"]);
+  const COPULA = new Set(["es", "esta", "estan", "fue", "son", "era", "parece", "parecen", "is", "are", "was", "were", "seems"]);
+  /* LA DUODÉCIMA PIEZA (2026-12-13): la orden nombra la cosa,
+   * no la clase. La consulta de gasto por categoría trae la
+   * palabra de la clase misma a la cabeza de su residuo
+   * («gastos en comida…»): pregunta POR la clase, y la cascada
+   * no la responde, pero tampoco es una orden desnuda. La
+   * pregunta de la acción no sale con la clase a la cabeza;
+   * el borrador no se toca («gasto de luz 45» se sigue
+   * asentando por la forma blanca). */
+  const CLASE_RESIDUO = new Set(["gasto", "gastos", "ingreso", "ingresos", "spending", "expense", "expenses", "cost", "costs"]);
+  const askAccionPara = (residuo: string[], clausula: string[], armazon = false): RelatoResult | null => {
+    if (armazon) return null;
+    if (residuo.length < 1 || residuo.length > 3) return null;
+    if (CLASE_RESIDUO.has(residuo[0])) return null;
+    if (residuo.some((t, i) => NEG_ACCION.has(t) || CLIT_ACCION.has(t) || ESTADO_OPINION.has(t) || isVerbToken(residuo, i))) return null;
+    if (clausula.length && DET_INI.has(clausula[0])) return null;
+    if (clausula.some((t, i) => COPULA.has(t) || isVerbToken(clausula, i))) return null;
+    const a = askResult(lang, "accion");
+    return a.kind === "ask" ? { ...a, bareAsk: true } : a;
+  };
+  /* LA PUERTA DE LA ACCIÓN (tanda del traslado, 2026-12-13):
+   * cuando la respuesta a la pregunta de la acción ya nombró
+   * qué fue, la cláusula que preguntó se completa por la puerta
+   * de ese tipo, en los dos puntos donde la pregunta nace (la
+   * cosa pendiente que el monto completa y la cláusula desnuda
+   * misma): gasto e ingreso por la cláusula simple con su
+   * dirección forzada; el movimiento por su puerta, que
+   * pregunta el lado que falta si la cláusula no lo trae; el
+   * préstamo por la suya, y si la cláusula no trae su materia,
+   * su pregunta legítima es la persona. Sin acción forzada,
+   * esta puerta no existe y los dos puntos corren como siempre. */
+  const forcedAccionOut = (ctoks: string[], ctext: string, pend: Filing | null, cdate: string, ctoksDay: ReadonlySet<number>, cdef: Currency): ClauseOut | undefined => {
+    const acc = forcedBox?.accion;
+    if (!acc) return undefined;
+    if (acc === "gasto" || acc === "ingreso") {
+      return simpleClause(ctoks, ctext, acc, cdate, ctoksDay, places, idx, lang, pend, foodCat, cdef, forcedBox) ?? undefined;
+    }
+    if (acc === "mover") {
+      const mtoks = pend ? [...tokenize(pend.concept), ...ctoks] : ctoks;
+      const mtext = pend ? `${pend.concept} ${ctext}` : ctext;
+      return moverClause(mtoks, mtext, cdate, ctoksDay, places, lang, cdef, forcedBox);
+    }
+    const pc = prestClause(ctoks, ctext, cdate, ctoksDay, lang, cdef);
+    if (pc) return pc;
+    return { ask: { kind: "ask", missing: "concepto", question: L(lang, "¿A quién le prestaste? Sin el nombre no lo asiento.", "Who did you lend it to? Without the name I won't post it.") } };
+  };
+  /* LA DÉCIMA PIEZA (2026-12-13): el ask:monto bajo cerca no
+   * sale por ninguna salida del relato, tampoco por las
+   * inmediatas (la del préstamo con verbo, la de la remesa, la
+   * del despacho): con cerca de frase puesta, la cláusula que
+   * lo traía pasa en silencio. La diferida quedó cerrada en la
+   * novena; las de la rama desnuda ya viven bajo la cerca. */
+  const montoCercado = (a: { kind: string; missing?: string }): boolean => cercaDesnuda && a.kind === "ask" && a.missing === "monto";
+  const partesRelato = splitClauses(body, today);
+  for (const part of partesRelato) {
     if (part.fresh) inherited = null; // el punto cierra la oración: su verbo no cruza
     const clause = part.text;
     // E2 · lo figurado se retira de la cláusula antes de parsear: la
@@ -1280,6 +2096,10 @@ export function parseRelato(
     // el programa (parsePrograma la oye por su puerta); aquí se
     // deja pasar sin tocarla.
     if (future) continue;
+    // LA PREGUNTA SIN SIGNO: la cláusula cuya forma es
+    // pregunta o condicional no deja borrador en ninguna
+    // puerta de esta vuelta; su lectura es la consulta.
+    if (esFormaPregunta(toks, clauseText)) continue;
     // EL MARCO SOLO: una cláusula que es pura orden de asentar
     // («añádelos a mi cuenta») no nombra cosa ni trae monto: es el
     // marco del relato entero, y se deja pasar sin borrador y sin
@@ -1320,48 +2140,406 @@ export function parseRelato(
         continue;
       }
     }
+    // LA GUARDA DE LOS 13: la cláusula de reposo o de
+    // charla de tarjeta no deja borrador ni pregunta.
+    // La charla solo cerca la frase que es solo charla
+    // (una cláusula): en la frase compuesta la tarjeta
+    // nombrada puede ser el medio o el destino de la
+    // cláusula hermana, y cercarla rompe su asiento.
+    if (!clauseText.includes("?") && (esReposoOCharla(toks, spans.length > 0, places, state) || (partesRelato.length === 1 && esCharlaTarjeta(toks, state)))) continue;
     const ownVerb = verbOf(toks);
     const precio = !ownVerb && toks.some((t) => PRECIO.has(t));
     const comida = toks.some((t) => FOOD.has(t));
     if (precio || comida) sawPriceOrFood = true;
-    const verb: Verb | null = ownVerb ?? (precio || (comida && spans.length > 0) ? "gasto" : null) ?? inherited;
+    let verb: Verb | null = ownVerb ?? (precio || (comida && spans.length > 0) ? "gasto" : null) ?? inherited;
     // EL PRÉSTAMO corre antes que la salida sin verbo: sus formas
     // no viven en ningún conjunto de verbos del relato.
-    const prestOut = prestClause(toks, clauseText, date, timeToks, lang, defCur);
+    /* LA OCTAVA PIEZA (2026-12-13): la forma del NOMBRE del
+     * préstamo respeta la cerca de la frase: bajo deliberación,
+     * queja, corrección, conversión o intención, esa puerta no
+     * corre (en el examen 7 una deliberación que nombraba el
+     * préstamo recibió su ask:monto), y el reclamo de abajo deja
+     * la cláusula en silencio. La forma del verbo, la de canon,
+     * no se toca. */
+    const prestOut = cercaDesnuda && toks.some((t) => PREST_NOUN.has(t)) && !toks.some((t) => PREST_TOK.has(t))
+      ? undefined
+      : prestClause(toks, clauseText, date, timeToks, lang, defCur);
     if (prestOut !== undefined) {
       if (!prestOut) continue;
-      if ("ask" in prestOut) return prestOut.ask;
-      drafts.push(...prestOut.drafts);
+      if ("ask" in prestOut) { if (montoCercado(prestOut.ask)) continue; return prestOut.ask; }
+      drafts.push(...prestOut.drafts); otherDraftCount += prestOut.drafts.length;
       if (timeToks.size === 0 && dayTok < 0 && prestOut.drafts.length) lastUnanchored = drafts.length - 1;
       continue;
     }
+    /* LA SÉPTIMA PIEZA (2026-12-13): la cláusula que nombra el
+     * tipo préstamo y trae un monto quedó reclamada por su
+     * puerta: si la puerta se abstuvo (residuo sucio, sin
+     * persona ni dirección), la cláusula pasa en silencio y
+     * ninguna puerta de dinero ni la desnuda la asienta con
+     * otro tipo. */
+    if (spans.length === 1 && toks.some((t) => PREST_NOUN.has(t)) && !toks.some((t) => PREST_TOK.has(t)) && !toks.some((t) => PAY_TOK.has(t))) continue;
+    // LA REMESA corre con el préstamo, antes de la cláusula
+    // simple: su verbo también está en el conjunto del gasto y la
+    // cláusula simple perdería a la persona en el archivo.
+    let remOut = cercaRemesa ? undefined : remesaClause(state, toks, clauseText, date, timeToks, lang, defCur);
+    /* LA QUINTA PIEZA (2026-12-13): si la remesa de ida no oyó la
+     * cláusula, la oye la remesa que llega (persona + verbo de
+     * llegada), con las mismas cercas de la frase. */
+    if (remOut === undefined && !cercaRemesa) remOut = remesaLlegadaClause(state, toks, clauseText, date, timeToks, lang, defCur);
+    if (remOut !== undefined) {
+      if (!remOut) continue;
+      if ("ask" in remOut) { if (montoCercado(remOut.ask)) continue; return remOut.ask; }
+      drafts.push(...remOut.drafts); otherDraftCount += remOut.drafts.length;
+      if (timeToks.size === 0 && dayTok < 0 && remOut.drafts.length) lastUnanchored = drafts.length - 1;
+      continue;
+    }
+    /* FRENTE DE LAS REGLAS · MOVIMIENTO 1 (2026-12-16): LA
+     * ANOTACIÓN QUE NOMBRA SU LADO. El mapa de silencios del
+     * campo midió el hueco mayor de la puerta: la cláusula
+     * encabezada por un verbo de anotación en cualquier
+     * persona y registro («anote un gasto de 800», «registre
+     * un pago de 145», «log a 50 grocery expense», «anotame
+     * 450 de flete») callaba entera porque su único verbo es
+     * el de anotar, que no es verbo de dinero. La puerta no
+     * adivina el lado: lo lee de la cláusula misma — el
+     * sustantivo de lado que la cláusula nombra (gasto,
+     * ingreso), su destino de ahorro, la tarjeta nombrada —
+     * y la anotación desnuda se asienta como el gasto que la
+     * forma dicta, cercada por la forma contraria: sin signo
+     * de pregunta, sin apertura interrogativa, sin las
+     * marcas del cálculo, la hipótesis o la valuación, sin
+     * la forma que fija una meta y sin la deuda declarada
+     * (las cercas que la medida en pareja cazó el
+     * 2026-12-16). Con el lado fijado, el flujo de
+     * siempre (la cláusula de tarjeta, la cláusula simple)
+     * hace el resto; el verbo fijado hereda a las cláusulas
+     * hermanas como el de cabecera. */
     if (!verb) {
+      const gate = anotacionGate(toks, clauseText, spans.length > 0, lang);
+      if (gate === "abono") {
+        // La cláusula de tarjeta pide un verbo de pago en sus
+        // tokens; la forma de poner ya lo trae en su sentido,
+        // así que la puerta se lo presta para la llamada y la
+        // cláusula de la persona queda intacta en el borrador.
+        // Si la puerta del abono no resuelve (su residuo
+        // archiva a un concepto del libro), el flujo de
+        // siempre decide con el gasto fijado.
+        const out = cardClause(state, ["pague", ...toks], clauseText, date, timeToks, places, idx, lang, defCur);
+        if (out) {
+          if ("ask" in out) return out.ask;
+          drafts.push(...out.drafts); otherDraftCount += out.drafts.length;
+          if (timeToks.size === 0 && dayTok < 0 && out.drafts.length) lastUnanchored = drafts.length - 1;
+          continue;
+        }
+        verb = "gasto";
+        inherited = "gasto";
+      } else if (gate === "mover") {
+        const out = moverClause(toks, clauseText, date, timeToks, places, lang, defCur, forcedBox);
+        if (out) {
+          if ("ask" in out) return out.ask;
+          drafts.push(...out.drafts); otherDraftCount += out.drafts.length;
+          if (timeToks.size === 0 && dayTok < 0 && out.drafts.length) lastUnanchored = drafts.length - 1;
+          continue;
+        }
+      } else if (gate) {
+        verb = gate;
+        inherited = gate;
+      }
+    }
+    if (!verb) {
+      /* EL TRASLADO · LA FRASE DESNUDA (2026-12-12): «taxi 12»,
+       * «groceries 64», «23 en tamales para la vela» — la cláusula
+       * trae la cosa y el monto y ningún verbo, y moría en silencio
+       * porque el pendiente espera el precio en OTRA cláusula. Con
+       * cosa y monto en la misma cláusula, el borrador se construye
+       * con el verbo inferido (bareClause): gasto, salvo marca de
+       * ingreso. Sin cosa o sin monto, esta rama no corre y la
+       * cláusula sigue su camino de pendiente. */
+      if (spans.length && !clauseFigures.length && !cercaDesnuda) {
+        /* El abono en forma de nombre («abono de 200 a la tarjeta
+         * Visa») no trae verbo del conjunto, pero la puerta de la
+         * tarjeta se reconoce sola: corre primero, con sus cercas
+         * de siempre («con la tarjeta» sigue siendo gasto). */
+        const cardOut = cardClause(state, toks, clauseText, date, timeToks, places, idx, lang, defCur);
+        if (cardOut !== undefined) {
+          if (!cardOut) continue;
+          if ("ask" in cardOut) return cardOut.ask;
+          drafts.push(...cardOut.drafts); otherDraftCount += cardOut.drafts.length;
+          if (timeToks.size === 0 && dayTok < 0 && cardOut.drafts.length) lastUnanchored = drafts.length - 1;
+          continue;
+        }
+        /* LA TERCERA PIEZA · EL FONDO DE AHORRO (2026-12-13): la
+         * cláusula que nombra un fondo o el ahorro como destino
+         * es del mover, traiga o no su verbo: la oye la puerta del
+         * mover, que construye el traspaso o pregunta el lado que
+         * falta. En la v2 estas formas caían a la rama desnuda y
+         * salían como gasto. */
+        /* LA OCTAVA PIEZA (2026-12-13) · EL TIPO MOVER RECLAMA
+         * SU CLÁUSULA DESNUDA: los nombres del traspaso y del
+         * guardado (traspaso, transferencia, transfer, guardé)
+         * entran por esta misma puerta del mover, como el fondo
+         * y el ahorro de la tercera pieza: la puerta pregunta el
+         * lado que falta o construye el traspaso, y la forma
+         * blanca nunca los asienta como gasto cuando el libro
+         * del usuario archiva su palabra como gasto (la lectura
+         * falsa nueva del examen 7). */
+        /* LA DECIMOQUINTA PIEZA (2026-12-13) · SACAR Y RETIRAR
+         * CON LUGAR ENTRAN AL MOVER: «saqué 100 de emergencia»
+         * no entraba a la puerta del mover y la cláusula caía
+         * a la pregunta de la acción, así que la respuesta del
+         * lugar no tenía puerta (una fila de destino del
+         * examen 14, y la sonda propia). Con monto y un «de»
+         * cuyo lugar resuelve contra el libro, la cláusula es
+         * del mover y corre por su puerta, que construye el
+         * traspaso o pregunta el lado que falta; sin lugar que
+         * resuelva, la cláusula sigue su camino de siempre. */
+        if (toks.some((t) => ["saque", "saco", "sacar", "sacas", "retire", "retiro", "retirar", "retiras", "withdrew", "withdraw"].includes(t))) {
+          const joinedS = toks.join(" ");
+          const capS = joinedS.match(/(?:de|del|desde|from)\s+(.+?)(?:\s+(?:a|al|hacia|para|to|into)\s+.+)?$/);
+          const placeS = capS ? resolvePlace(capS[1], places) : null;
+          if (placeS && placeS !== "amb") {
+            const movOut = moverClause(toks, clauseText, date, timeToks, places, lang, defCur, forcedBox);
+            if (movOut) {
+              if ("ask" in movOut) return movOut.ask;
+              drafts.push(...movOut.drafts); otherDraftCount += movOut.drafts.length;
+              if (timeToks.size === 0 && dayTok < 0 && movOut.drafts.length) lastUnanchored = drafts.length - 1;
+              continue;
+            }
+          }
+        }
+        if (toks.some((t) => t === "fondo" || t === "fund" || t === "ahorro" || t === "ahorros" || t === "savings"
+          || t === "traspaso" || t === "traspasos" || t === "transferencia" || t === "transferencias" || t === "transfer" || t === "transfers"
+          || t === "guarde" || t === "guardado" || t === "ahorre")) {
+          const movOut = moverClause(toks, clauseText, date, timeToks, places, lang, defCur, forcedBox);
+          if (movOut) {
+            if ("ask" in movOut) return movOut.ask;
+            drafts.push(...movOut.drafts); otherDraftCount += movOut.drafts.length;
+            if (timeToks.size === 0 && dayTok < 0 && movOut.drafts.length) lastUnanchored = drafts.length - 1;
+            continue;
+          }
+        }
+        /* LA CURA V2 · LA SEÑAL AJENA (2026-12-13): si la cláusula
+         * trae señal de remesa (verbo de envío o persona) o de
+         * tarjeta y su puerta dedicada ya se abstuvo, la rama
+         * desnuda no completa ni construye: suponer «gasto» sobre
+         * una señal de otro tipo fue la lectura falsa de la v1.
+         * La cláusula sigue a su pendiente, sin borrador. */
+        const senalAjena = toks.some((t) => SEND_VERBS.has(t) || KIN_WORDS.has(t) || t === "tarjeta" || t === "visa" || t === "mastercard" || t === "amex" || t === "card"
+          /* LA OCTAVA PIEZA: la señal del mover también es ajena
+           * a la forma blanca, aunque su puerta se abstenga. */
+          || t === "traspaso" || t === "traspasos" || t === "transferencia" || t === "transferencias" || t === "transfer" || t === "transfers"
+          || t === "guarde" || t === "guardado" || t === "ahorre")
+          || (state.remitPeople ?? []).some((p) => foldQ(p.name).split(/[^a-zñ]+/).some((w) => w.length >= 3 && toks.includes(w)));
+        /* EL MONTO QUE COMPLETA: la cláusula que es solo el monto
+         * («1500 netos» tras «cayó el salario,») completa la
+         * pregunta guardada de la cláusula anterior, con la
+         * maquinaria del monto forzado. Si la cláusula nombra su
+         * propia cosa, no completa nada: es una frase desnuda. */
+        if (montoAsk && !senalAjena) {
+          const spanToks = new Set<number>();
+          spans.forEach((s) => { for (let i = s.start; i < s.end; i++) spanToks.add(i); });
+          const rest = toks.filter((t, i) => !spanToks.has(i) && !CUR_WORDS.has(t) && !APPROX.has(t) && !STOP.has(t));
+          if (!rest.length) {
+            const fb: RelatoForced = { amountMinor: spans[0].minor, currency: spans[0].currency };
+            const done = simpleClause(montoAsk.toks, montoAsk.clause, montoAsk.verb, montoAsk.date, new Set(), places, idx, lang, null, foodCat, defCur, fb);
+            if (done && !("ask" in done)) {
+              drafts.push(...done.drafts); bareDraftCount += done.drafts.length;
+              if (done.drafts.length) lastUnanchored = drafts.length - 1;
+              montoAsk = null;
+              continue;
+            }
+          }
+        }
+        /* LA COSA PENDIENTE QUE EL MONTO COMPLETA: «coffee and a
+         * bagel, 9 dollars» — la primera cláusula dejó la cosa
+         * pendiente y la segunda es solo el monto: el borrador se
+         * construye con la cosa pendiente y este monto, por la
+         * cláusula simple con su casilla de pendiente. */
+        if (pending && !senalAjena) {
+          const spanToks2 = new Set<number>();
+          spans.forEach((s) => { for (let i = s.start; i < s.end; i++) spanToks2.add(i); });
+          const rest2 = toks.filter((t, i) => !spanToks2.has(i) && !CUR_WORDS.has(t) && !APPROX.has(t) && !STOP.has(t));
+          if (!rest2.length) {
+            /* LA CUARTA PIEZA (2026-12-13): si la cosa pendiente
+             * traía señal de otro tipo (un préstamo, una persona,
+             * un tipo ambiguo) y ninguna puerta la construyó, el
+             * monto que llega no la completa como gasto: se
+             * pregunta la acción, o silencio si la frase parece
+             * pregunta. */
+            /* LA QUINTA PIEZA (2026-12-13): la misma regla manda
+             * cuando la cosa pendiente no archiva en ninguna
+             * categoría (su archivo sale vacío): el monto que
+             * llega no la completa como gasto supuesto. */
+            if ((pendingSenal || !pending.categoryId) && !pendingIngreso) {
+              const residuoPend = tokenize(pending.concept);
+              const armazonPend = pendingArmazon;
+              const pendF = pending;
+              pending = null; pendingSenal = false; pendingArmazon = false;
+              /* LA PUERTA DE LA ACCIÓN: si la respuesta ya nombró
+               * qué fue, la cosa pendiente se completa por la
+               * puerta de ese tipo en vez de preguntar. */
+              if (forcedBox?.accion) {
+                const fo = forcedAccionOut(toks, clauseText, pendF, date, timeToks, defCur);
+                if (fo) {
+                  if ("ask" in fo) return fo.ask;
+                  drafts.push(...fo.drafts); bareDraftCount += fo.drafts.length;
+                  if (fo.drafts.length) lastUnanchored = drafts.length - 1;
+                  continue;
+                }
+              }
+              if (!parecePregunta && fraseCorta) { const aa = askAccionPara(residuoPend, residuoPend, armazonPend); if (aa) return aa; }
+              continue;
+            }
+            const done = simpleClause(toks, clauseText, pendingIngreso || /\+ ?\d/.test(clauseText) ? "ingreso" : "gasto", date, timeToks, places, idx, lang, pending, foodCat, defCur, null);
+            if (done && !("ask" in done)) {
+              drafts.push(...done.drafts); bareDraftCount += done.drafts.length;
+              if (done.drafts.length) lastUnanchored = drafts.length - 1;
+              pending = null; pendingIngreso = false; pendingSenal = false; pendingArmazon = false;
+              continue;
+            }
+          }
+        }
+        /* LA CUARTA PIEZA · LA INVERSIÓN (2026-12-13): la rama
+         * desnuda ya no supone «gasto». Asienta solo por una
+         * puerta con señal (la marca de ingreso o el «+») o por
+         * la FORMA BLANCA entera: concepto y monto y nada más
+         * (un monto, una a tres palabras de concepto, sin palabra
+         * de tipo ambiguo, sin negación, sin «+», sin señal
+         * ajena). Todo lo demás que trae un número y ninguna
+         * puerta lo construyó entero: se pregunta la acción
+         * (ask:accion, que cede el turno a la cascada en la caja),
+         * y si la frase parece pregunta, silencio. Las cercas por
+         * lista negra no generalizaban; esta es la regla
+         * invertida que pidió el veredicto de la tercera pieza. */
+        /* LA PUERTA DE LA ACCIÓN (tanda del traslado, 2026-12-13):
+         * si la respuesta ya nombró qué fue, la cláusula desnuda
+         * se completa por la puerta de ese tipo antes de la forma
+         * blanca y de la pregunta: la acción dicha manda sobre la
+         * forma, que era justo lo que la pregunta no sabía. */
+        if (forcedBox?.accion && !senalAjena) {
+          const fo = forcedAccionOut(toks, clauseText, null, date, timeToks, defCur);
+          if (fo) {
+            if ("ask" in fo) return fo.ask;
+            drafts.push(...fo.drafts); bareDraftCount += fo.drafts.length;
+            if (timeToks.size === 0 && dayTok < 0 && fo.drafts.length) lastUnanchored = drafts.length - 1;
+            continue;
+          }
+        }
+        const marcaIngreso = toks.some((t) => INGRESO_MARCA.has(t)) || /\+ ?\d/.test(clauseText);
+        const spanToksW = new Set<number>();
+        spans.forEach((s) => { for (let i = s.start; i < s.end; i++) spanToksW.add(i); });
+        const restW = toks.filter((t, i) => !spanToksW.has(i) && !timeToks.has(i) && !CUR_WORDS.has(t) && !APPROX.has(t) && !STOP.has(t));
+        /* LA QUINTA PIEZA · LA LISTA BLANCA SEMÁNTICA (2026-12-13):
+         * la forma sola no sabe el significado del concepto:
+         * «horas extra», «top-up» y «fiado» tienen forma de gasto
+         * y no lo son. La rama desnuda asienta gasto solo si el
+         * concepto ARCHIVA en una categoría de gasto de la
+         * estructura del usuario (el índice de categorías y
+         * subcategorías, o un modismo de la casa): el archivo sin
+         * categoría sale con categoryId vacío y esa es la puerta.
+         * La categoría de ahorro no es gasto (es el mover) y no
+         * abre la puerta. El concepto que no archiva pregunta la
+         * acción o se abstiene, como manda la cuarta pieza. La
+         * puerta con señal (marca de ingreso o «+») no pasa por
+         * esta lista: trae su tipo dicho, no supuesto. */
+        const filedW = filingFor(restW.join(" "), clauseText, idx, foodCat);
+        const filedWC = (comida && !filedW.categoryId && foodCat) ? { ...filedW, categoryId: foodCat } : filedW;
+        const catW = filedWC.categoryId ? state.structure.categories.find((c) => c.id === filedWC.categoryId) : undefined;
+        const archivaGasto = !!filedWC.categoryId && (!catW || catW.role !== "savings");
+        const formaBlanca = !senalAjena && spans.length === 1 && restW.length >= 1 && restW.length <= 3
+          && archivaGasto
+          && !restW.some((t) => TIPO_AMBIGUO.has(t))
+          && !toks.some((t) => t === "no" || t === "not" || t === "nunca")
+          && !/\+/.test(clauseText);
+        /* LA UNDÉCIMA PIEZA (2026-12-13): la puerta del borrador
+         * desnudo mira la cláusula entera también para construir:
+         * con una palabra de estado u opinión en la cláusula, el
+         * borrador desnudo no se construye (la opinión cuyo
+         * concepto archiva como gasto se asentaba sin preguntar;
+         * las palabras de estado solo cerraban la pregunta). La
+         * cláusula cae a la pregunta de la acción, que esas
+         * mismas palabras ya callan, y queda el silencio. */
+        if (!senalAjena && (marcaIngreso || formaBlanca) && !parecePregunta && !toks.some((t) => ESTADO_OPINION.has(t))) {
+          const bare = bareClause(toks, clauseText, date, timeToks, places, idx, lang, foodCat, defCur, spans);
+          if (bare) {
+            if ("ask" in bare) return bare.ask;
+            drafts.push(...bare.drafts); bareDraftCount += bare.drafts.length;
+            if (timeToks.size === 0 && dayTok < 0 && bare.drafts.length) lastUnanchored = drafts.length - 1;
+            continue;
+          }
+        }
+        if (!parecePregunta && fraseCorta) { const aa = askAccionPara(restW, toks); if (aa) return aa; }
+        continue;
+      }
       // Sin verbo: la cláusula puede nombrar LA COSA que una cláusula
       // de precio completa después. Una cláusula que era solo figura
       // («quedé palmado») no nombra cosa alguna: no deja pendiente.
       if (!clauseFigures.length) {
         const f = pendingFiling(toks, clauseText, idx, foodCat);
-        if (f) pending = f;
+        if (f) { pending = f; pendingIngreso = toks.some((t) => INGRESO_MARCA.has(t)); pendingSenal = toks.some((t) => TIPO_AMBIGUO.has(t) || SEND_VERBS.has(t) || KIN_WORDS.has(t)); pendingArmazon = toks.some((t, i) => COPULA.has(t) || isVerbToken(toks, i)); }
       }
       continue;
     }
-    const cardOut = ownVerb !== "mover" && verb === "gasto"
+    /* LA SEXTA PIEZA (2026-12-13): la puerta de la tarjeta oye
+     * también la cláusula de INGRESO, por el abono con verbo de
+     * entrada. La puerta se autolimita (sin tarjeta nombrada
+     * devuelve undefined y manda la cláusula simple), así que el
+     * ingreso sin tarjeta no cambia en nada. LA SÉPTIMA PIEZA
+     * (2026-12-13): ese oído nuevo respeta las cercas de la
+     * frase (deliberación, queja, corrección, conversión,
+     * intención): con una cerca puesta, si la puerta de la
+     * tarjeta reclama la cláusula (nombra una tarjeta), la
+     * cláusula pasa en silencio en vez de caer a la cláusula
+     * simple como ingreso suelto; si no la reclama, el ingreso
+     * de canon sigue. El camino de gasto no se toca. */
+    const cardOut = ownVerb !== "mover" && (verb === "gasto" || verb === "ingreso")
       ? cardClause(state, toks, clauseText, date, timeToks, places, idx, lang, defCur)
       : undefined;
+    /* LA DECIMOQUINTA PIEZA (2026-12-13) · LA CERCA DE LA
+     * TARJETA ENTERA: la cerca callaba la puerta de la tarjeta
+     * solo con verbo de ingreso, y con verbo de gasto el
+     * borrador de abono y el ask:tarjeta salían bajo
+     * deliberación (las dos filas de la parte B del examen
+     * 14). La deliberación calla ahora la puerta entera, con
+     * los dos verbos; las demás cercas conservan su alcance
+     * de la séptima pieza (el ingreso), porque la batería de
+     * canon asienta el pago de tarjeta con sus dos montos
+     * dichos bajo la cerca de conversión, y eso no se toca. */
+    if (cardOut !== undefined && (deliberacion || (verb === "ingreso" && cercaDesnuda))) continue;
     const out = ownVerb === "mover"
-      ? moverClause(toks, clauseText, date, timeToks, places, lang, defCur)
+      ? moverClause(toks, clauseText, date, timeToks, places, lang, defCur, forcedBox)
       : cardOut !== undefined
         ? cardOut
         : simpleClause(toks, clauseText, verb, date, timeToks, places, idx, lang, pending, foodCat, defCur, forcedBox);
     if (!out) continue;
-    if ("ask" in out) return out.ask;
-    drafts.push(...out.drafts);
+    if ("ask" in out) {
+      if (cardOut === undefined && ownVerb !== "mover" && out.ask.kind === "ask" && out.ask.missing === "monto" && verb && !montoAsk) {
+        montoAsk = { ask: out.ask, toks, clause: clauseText, verb, date };
+        continue;
+      }
+      /* LA DÉCIMA PIEZA: la salida inmediata del despacho (el
+       * verbo de mover, la tarjeta que reclama la cláusula)
+       * tampoco devuelve ask:monto bajo cerca. */
+      if (montoCercado(out.ask)) continue;
+      return out.ask;
+    }
+    drafts.push(...out.drafts); otherDraftCount += out.drafts.length;
     if (timeToks.size === 0 && dayTok < 0 && out.drafts.length) lastUnanchored = drafts.length - 1;
-    if (out.usedPending) pending = null;
+    if (out.usedPending) { pending = null; pendingIngreso = false; pendingSenal = false; pendingArmazon = false; }
     if (ownVerb) inherited = ownVerb;
   }
+  /* LA NOVENA PIEZA (2026-12-13): la pregunta de monto diferida
+   * no se devuelve bajo cerca de frase (deliberación, queja,
+   * corrección, conversión, intención): ante la frase cercada
+   * el relato se calla entero, también al final. */
+  if (!drafts.length && montoAsk && !cercaDesnuda) return montoAsk.ask;
   if (!drafts.length) {
-    if (pending && sawPriceOrFood) {
+    /* LA UNDÉCIMA PIEZA (2026-12-13): la sexta salida del
+     * ask:monto, la del final de la frase por la cosa pendiente
+     * con señal de precio o comida, respeta la cerca como las
+     * demás: con cerca puesta, silencio. Con esta quedan
+     * gobernadas las seis salidas del ask:monto. */
+    if (pending && sawPriceOrFood && !cercaDesnuda) {
       return {
         kind: "ask", missing: "monto",
         question: L(lang, `Me falta el monto de ${pending.concept.toLowerCase()}. ¿De cuánto fue? Sin el monto no lo asiento.`, `I'm missing the amount for ${pending.concept.toLowerCase()}. How much was it? Without the amount I won't post it.`),
@@ -1390,7 +2568,7 @@ export function parseRelato(
       projectedLine = L(lang, `Con esto asentado, el mes te quedaría en ${formatMoney(projected, disp, lang)}.`, `With this posted, your month would be left at ${formatMoney(projected, disp, lang)}.`);
     }
   }
-  return { kind: "drafts", drafts, echo: buildEcho(lang, drafts), figures, projected: projectedLine };
+  return { kind: "drafts", drafts, echo: buildEcho(lang, drafts), figures, projected: projectedLine, bareOnly: drafts.length > 0 && otherDraftCount === 0 && bareDraftCount > 0 };
 }
 
 /* ================================================================== */
@@ -1674,6 +2852,9 @@ export function parsePrograma(
    * programa preguntaba el «cuando» de un movimiento
    * que no es del que habla. */
   if (terceroPrograma(tokenize(folded), state, lang)) return { kind: "unknown" };
+  /* LA GUARDA DE LOS 13: el reposo con su cola de día
+   * tampoco se programa. */
+  if (!folded.includes("?") && esReposoOCharla(tokenize(folded), /\d/.test(folded), placesOf(state, names), state)) return { kind: "unknown" };
   const idx = filingIndex(state, key, names);
   const foodCat = state.structure.categories.some((cat) => cat.id === "f-alimentos") ? "f-alimentos" : "";
   const hasProgVerb = tokenize(folded).some((t) => PROG_VERBS.has(t));

@@ -87,7 +87,10 @@ describe("el nombre del Asesor · la confirmación es en primera persona", () =>
     assert.equal(summonLine("en", "Mauricio", 0), "Yes, Mauricio?");
     assert.equal(summonLine("en", null, 3), "I'm here. What do you need?");
     assert.equal(summonLine("es", "María", 4), "¿Sí, María?", "la vuelta turna");
-    assert.equal(greetCallLine("es", "María", "morning"), "Buenos días. ¿Cómo puedo ayudarte, María?");
+    // OLA 902 (fallo de Oscar, 2026-12-17): el nombre va tejido
+    // DENTRO del saludo, con su admiración — no colgando al final
+    // de la oferta.
+    assert.equal(greetCallLine("es", "María", "morning"), "¡Buenos días, María! ¿Cómo puedo ayudarte?");
     assert.equal(greetCallLine("en", null, "night"), "Good evening. How can I help you?");
     assert.equal(greetCallLine("es", null, "afternoon"), "Buenas tardes. ¿Cómo puedo ayudarte?");
   });

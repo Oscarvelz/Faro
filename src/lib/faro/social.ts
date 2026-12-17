@@ -200,11 +200,11 @@ function oneEdit(a: string, b: string): boolean {
 
 function socialKindExact(b: string, lang: "es" | "en"): SocialKind | null {
   if (lang === "es") {
-    if (b === "hola" || b === "holaa" || b === "ola") return "hola";
+    if (b === "hola" || b === "holaa" || b === "ola" || b === "saludos") return "hola";
     if (b === "buenos dias" || b === "buen dia") return "dias";
     if (b === "buenas tardes") return "tardes";
     if (b === "buenas noches") return "noches";
-    if (b === "buenas" || b === "buena") return "buenas";
+    if (b === "buenas" || b === "buena" || b === "muy buenas") return "buenas";
     if (b === "que tal" || b === "que tal todo" || b === "como va todo" || b === "quiubo") return "quetal";
     if (b === "como estamos" || b === "como andamos" || b === "que tal estamos" || b === "como vamos") return "estamos";
     if (b === "adios" || b === "hasta luego" || b === "nos vemos" || b === "chao" || b === "chau"
@@ -212,7 +212,7 @@ function socialKindExact(b: string, lang: "es" | "en"): SocialKind | null {
     return null;
   }
   if (b === "hello" || b === "hi" || b === "hey" || b === "hello there" || b === "hi there" || b === "hey there") return "hola";
-  if (b === "good morning" || b === "morning") return "dias";
+  if (b === "good morning" || b === "morning" || b === "good day") return "dias";
   if (b === "good afternoon") return "tardes";
   if (b === "good evening") return "noches";
   if (b === "how are we" || b === "how are we doing" || b === "how is it going with us" || b === "how are we holding up") return "estamos";
@@ -225,60 +225,60 @@ function socialKindExact(b: string, lang: "es" | "en"): SocialKind | null {
 
 const FORMS: Record<SocialKind, { es: string[]; en: string[] }> = {
   hola: {
-    es: ["Hola. ¿En qué te ayudo?", "Hola, aquí estoy. ¿Qué necesitas?", "Hola. Dime, te escucho.", "Hola. Cuéntame, ¿qué necesitas?", "Hola, qué bueno que vienes. ¿En qué te ayudo?"],
-    en: ["Hello. How can I help?", "Hello, I'm here. What do you need?", "Hello. Tell me, I'm listening.", "Hi there. What can I do for you?", "Hello, good to see you. How can I help?"],
+    es: ["Hola. ¿En qué te ayudo?", "Hola, aquí estoy. ¿Qué necesitas?", "Hola. Dime, te escucho.", "Hola. Cuéntame, ¿qué necesitas?", "Hola, qué bueno que vienes. ¿En qué te ayudo?", "Hola. ¿Qué revisamos hoy?", "Hola. Aquí estoy para lo que necesites."],
+    en: ["Hello. How can I help?", "Hello, I'm here. What do you need?", "Hello. Tell me, I'm listening.", "Hi there. What can I do for you?", "Hello, good to see you. How can I help?", "Hello. What shall we look at today?", "Hello. I'm here for whatever you need."],
   },
   dias: {
-    es: ["Buenos días. ¿En qué te ayudo?", "Buenos días, aquí estoy. ¿Qué necesitas?", "Buenos días. Dime, te escucho."],
-    en: ["Good morning. How can I help?", "Good morning, I'm here. What do you need?", "Good morning. Tell me, I'm listening."],
+    es: ["Buenos días. ¿En qué te ayudo?", "Buenos días, aquí estoy. ¿Qué necesitas?", "Buenos días. Dime, te escucho.", "Buenos días. ¿Qué revisamos hoy?", "Buenos días, qué bueno verte. ¿En qué te ayudo?"],
+    en: ["Good morning. How can I help?", "Good morning, I'm here. What do you need?", "Good morning. Tell me, I'm listening.", "Good morning. What shall we look at today?", "Good morning, good to see you. How can I help?"],
   },
   tardes: {
-    es: ["Buenas tardes. ¿En qué te ayudo?", "Buenas tardes, aquí estoy. ¿Qué necesitas?", "Buenas tardes. Dime, te escucho."],
-    en: ["Good afternoon. How can I help?", "Good afternoon, I'm here. What do you need?", "Good afternoon. Tell me, I'm listening."],
+    es: ["Buenas tardes. ¿En qué te ayudo?", "Buenas tardes, aquí estoy. ¿Qué necesitas?", "Buenas tardes. Dime, te escucho.", "Buenas tardes. ¿Qué revisamos hoy?", "Buenas tardes, qué bueno verte. ¿En qué te ayudo?"],
+    en: ["Good afternoon. How can I help?", "Good afternoon, I'm here. What do you need?", "Good afternoon. Tell me, I'm listening.", "Good afternoon. What shall we look at today?", "Good afternoon, good to see you. How can I help?"],
   },
   noches: {
-    es: ["Buenas noches. ¿En qué te ayudo?", "Buenas noches, aquí estoy. ¿Qué necesitas?", "Buenas noches. Dime, te escucho."],
-    en: ["Good evening. How can I help?", "Good evening, I'm here. What do you need?", "Good evening. Tell me, I'm listening."],
+    es: ["Buenas noches. ¿En qué te ayudo?", "Buenas noches, aquí estoy. ¿Qué necesitas?", "Buenas noches. Dime, te escucho.", "Buenas noches. ¿Qué revisamos antes de cerrar el día?", "Buenas noches, qué bueno verte. ¿En qué te ayudo?"],
+    en: ["Good evening. How can I help?", "Good evening, I'm here. What do you need?", "Good evening. Tell me, I'm listening.", "Good evening. What shall we look at before the day ends?", "Good evening, good to see you. How can I help?"],
   },
   buenas: {
-    es: ["Buenas. ¿En qué te ayudo?", "Buenas, aquí estoy. ¿Qué necesitas?", "Buenas. Dime, te escucho."],
-    en: ["Hi. How can I help?", "Hi, I'm here. What do you need?", "Hi. Tell me, I'm listening."],
+    es: ["Buenas. ¿En qué te ayudo?", "Buenas, aquí estoy. ¿Qué necesitas?", "Buenas. Dime, te escucho.", "Buenas. ¿Qué revisamos hoy?", "Buenas, qué bueno verte. ¿En qué te ayudo?"],
+    en: ["Hi. How can I help?", "Hi, I'm here. What do you need?", "Hi. Tell me, I'm listening.", "Hi. What shall we look at today?", "Hi, good to see you. How can I help?"],
   },
   quetal: {
-    es: ["Bien, aquí estoy. ¿En qué te ayudo?", "Todo en orden por aquí. ¿Qué necesitas?", "Muy bien. ¿En qué te ayudo?", "Bien, gracias. ¿Qué quieres saber?"],
-    en: ["Doing well, I'm here. How can I help?", "All good on this end. What do you need?", "Very well. How can I help?", "Well, thanks. What would you like to know?"],
+    es: ["Bien, aquí estoy. ¿En qué te ayudo?", "Todo en orden por aquí. ¿Qué necesitas?", "Muy bien. ¿En qué te ayudo?", "Bien, gracias. ¿Qué quieres saber?", "Todo bien por aquí. ¿Qué quieres revisar?"],
+    en: ["Doing well, I'm here. How can I help?", "All good on this end. What do you need?", "Very well. How can I help?", "Well, thanks. What would you like to know?", "All good here. What would you like to look at?"],
   },
   estamos: {
-    es: ["Aquí andamos, con tu libro abierto. ¿Qué quieres saber?", "Vamos bien: tu libro al día y yo listo. ¿En qué te ayudo?", "Aquí estamos, en confianza. Dime qué necesitas.", "Andamos bien. ¿Qué revisamos primero?"],
-    en: ["We're doing fine — your book's open and I'm ready. What do you need?", "Here we are, nice and easy. What shall we look at?", "All good on this end. What's on your mind?", "We're in good shape. Where do we start?"],
+    es: ["Aquí andamos, con tu libro abierto. ¿Qué quieres saber?", "Vamos bien: tu libro al día y yo listo. ¿En qué te ayudo?", "Aquí estamos, en confianza. Dime qué necesitas.", "Andamos bien. ¿Qué revisamos primero?", "Vamos bien, con el libro al día. ¿Qué quieres saber?"],
+    en: ["We're doing fine — your book's open and I'm ready. What do you need?", "Here we are, nice and easy. What shall we look at?", "All good on this end. What's on your mind?", "We're in good shape. Where do we start?", "We're doing well, with the book up to date. What do you need?"],
   },
   despedida: {
-    es: ["Hasta luego. Aquí sigo cuando vuelvas.", "Nos vemos. Tu libro queda tal como está, guardado.", "Adiós. Vuelve cuando quieras: aquí estoy.", "Hasta luego, cuídate."],
-    en: ["See you later. I'll be here when you're back.", "Bye. Your book stays just as it is.", "Goodbye. Come back any time: I'm here.", "See you. Take care."],
+    es: ["Hasta luego. Aquí sigo cuando vuelvas.", "Nos vemos. Tu libro queda tal como está, guardado.", "Adiós. Vuelve cuando quieras: aquí estoy.", "Hasta luego, cuídate.", "Hasta pronto. Aquí sigo.", "Nos vemos pronto. Cuídate."],
+    en: ["See you later. I'll be here when you're back.", "Bye. Your book stays just as it is.", "Goodbye. Come back any time: I'm here.", "See you. Take care.", "See you soon. I'll be right here.", "Bye for now. Take care."],
   },
   celebracion: {
-    es: ["Gracias. El mérito es de tu libro, que lo llevas tú. ¿En qué te ayudo?", "Gracias, de verdad. Aquí sigo, con tu libro abierto.", "Se agradece. Lo bueno de estos números lo pusiste tú."],
-    en: ["Thank you. The credit belongs to your book, and you keep it. How can I help?", "Thank you, truly. I'm right here, with your book open.", "Much appreciated. The good in these numbers is yours."],
+    es: ["Gracias. El mérito es de tu libro, que lo llevas tú. ¿En qué te ayudo?", "Gracias, de verdad. Aquí sigo, con tu libro abierto.", "Se agradece. Lo bueno de estos números lo pusiste tú.", "Gracias. Lo hacemos juntos, con tu libro. ¿En qué te ayudo?"],
+    en: ["Thank you. The credit belongs to your book, and you keep it. How can I help?", "Thank you, truly. I'm right here, with your book open.", "Much appreciated. The good in these numbers is yours.", "Thank you. We do it together, with your book. How can I help?"],
   },
   cumple: {
-    es: ["¡Feliz cumpleaños! Que sea un buen día. Tu libro puede esperar, o lo miramos juntos si quieres.", "¡Feliz cumpleaños! Aquí estoy para lo que necesites, hoy y siempre."],
-    en: ["Happy birthday! Have a good one. Your book can wait, or we can look at it together if you like.", "Happy birthday! I'm here for whatever you need, today and always."],
+    es: ["¡Feliz cumpleaños! Que sea un buen día. Tu libro puede esperar, o lo miramos juntos si quieres.", "¡Feliz cumpleaños! Aquí estoy para lo que necesites, hoy y siempre.", "¡Feliz cumpleaños! Que lo pases muy bien. Aquí estoy para lo que necesites."],
+    en: ["Happy birthday! Have a good one. Your book can wait, or we can look at it together if you like.", "Happy birthday! I'm here for whatever you need, today and always.", "Happy birthday! Have a really good one. I'm here for whatever you need."],
   },
   navidad: {
-    es: ["¡Feliz Navidad! Que pases unas buenas fiestas. Aquí sigo cuando me necesites.", "¡Feliz Navidad! Tu libro queda guardado y yo, listo."],
-    en: ["Merry Christmas! Have a good holiday. I'll be here when you need me.", "Merry Christmas! Your book is safe and I'm ready."],
+    es: ["¡Feliz Navidad! Que pases unas buenas fiestas. Aquí sigo cuando me necesites.", "¡Feliz Navidad! Tu libro queda guardado y yo, listo.", "¡Feliz Navidad! Que la pases en calma, con los tuyos. Aquí sigo."],
+    en: ["Merry Christmas! Have a good holiday. I'll be here when you need me.", "Merry Christmas! Your book is safe and I'm ready.", "Merry Christmas! May it be a calm one, with your people. I'm here."],
   },
   anonuevo: {
-    es: ["¡Feliz año nuevo! Un año más de libro, y lo contamos juntos.", "¡Feliz año nuevo! Que el que viene te trate bien; yo llevo la cuenta contigo."],
-    en: ["Happy New Year! One more year of book, and we'll count it together.", "Happy New Year! May the new one treat you well; I'll keep the count with you."],
+    es: ["¡Feliz año nuevo! Un año más de libro, y lo contamos juntos.", "¡Feliz año nuevo! Que el que viene te trate bien; yo llevo la cuenta contigo.", "¡Feliz año nuevo! Empezamos el año con tu libro en orden."],
+    en: ["Happy New Year! One more year of book, and we'll count it together.", "Happy New Year! May the new one treat you well; I'll keep the count with you.", "Happy New Year! We start the year with your book in order."],
   },
   disculpa: {
-    es: ["No hay nada que disculpar. Dime, te escucho.", "Tranquilo, aquí no se rompe nada. ¿Qué necesitas?", "Sin problema. Seguimos donde íbamos."],
-    en: ["Nothing to apologize for. Tell me, I'm listening.", "No worries, nothing breaks here. What do you need?", "All good. Let's pick up where we were."],
+    es: ["No hay nada que disculpar. Dime, te escucho.", "Tranquilo, aquí no se rompe nada. ¿Qué necesitas?", "Sin problema. Seguimos donde íbamos.", "Para nada. Dime, te escucho."],
+    en: ["Nothing to apologize for. Tell me, I'm listening.", "No worries, nothing breaks here. What do you need?", "All good. Let's pick up where we were.", "Not at all. Tell me, I'm listening."],
   },
   cuidate: {
-    es: ["Tú también. Aquí sigo cuando vuelvas.", "Igualmente. Tu libro queda guardado.", "Tú también, de verdad. Nos vemos."],
-    en: ["You too. I'll be here when you're back.", "Likewise. Your book stays safe.", "You too, truly. See you soon."],
+    es: ["Tú también. Aquí sigo cuando vuelvas.", "Igualmente. Tu libro queda guardado.", "Tú también, de verdad. Nos vemos.", "Cuídate tú también. Aquí estoy."],
+    en: ["You too. I'll be here when you're back.", "Likewise. Your book stays safe.", "You too, truly. See you soon.", "You take care too. I'm here."],
   },
 };
 
@@ -291,6 +291,57 @@ export function socialLine(lang: "es" | "en", kind: SocialKind, variant: number)
   const list = FORMS[kind][lang];
   const i = ((variant % list.length) + list.length) % list.length;
   return list[i];
+}
+
+/* OLA 902 (fallo de Oscar, 2026-12-17): EL NOMBRE TEJIDO EN EL
+ * TRATO. El primer saludo de la conversación y la primera despedida
+ * llevan el nombre de la persona DENTRO del saludo, con la energía
+ * de la admiración en el saludo: «¡Buenos días, Oscar! ¿En qué te
+ * ayudo?», «Hasta luego, Oscar. Aquí sigo cuando vuelvas.». El
+ * tejido lo hace la caja AL PRESENTAR (la lista cerrada de
+ * personname.ts crece con estos dos asientos): el motor no conoce
+ * el nombre y sus veredictos no cambian. Estas funciones reciben el
+ * nombre ya leído y devuelven la línea tejida, o null si la línea
+ * no abre con una cabeza de la lista cerrada o no hay nombre.
+ * La cabeza manda en su forma: lo que sigue a la cabeza («, aquí
+ * estoy», «, qué bueno que vienes») pasa a ser su propia frase tras
+ * el nombre, con su mayúscula. */
+const GREET_HEADS: Record<"es" | "en", string[]> = {
+  es: ["Buenos días", "Buenas tardes", "Buenas noches", "Buenas", "Hola"],
+  en: ["Good morning", "Good afternoon", "Good evening", "Hello", "Hi there", "Hi"],
+};
+const FAREWELL_HEADS: Record<"es" | "en", string[]> = {
+  es: ["Hasta luego", "Hasta pronto", "Nos vemos pronto", "Nos vemos", "Adiós"],
+  en: ["See you later", "See you soon", "Goodbye", "Bye for now", "See you", "Bye"],
+};
+
+function weaveHead(line: string, name: string | null, lang: "es" | "en", heads: string[], exclaim: boolean): string | null {
+  if (!name) return null;
+  const cut = line.indexOf(". ");
+  const seg = cut < 0 ? line.replace(/\.$/, "") : line.slice(0, cut);
+  const rest = cut < 0 ? "" : line.slice(cut + 2);
+  for (const head of heads) {
+    if (seg !== head && !seg.startsWith(head + ", ")) continue;
+    const tail = seg === head ? "" : seg.slice(head.length + 2);
+    const tailSentence = tail ? tail.charAt(0).toUpperCase() + tail.slice(1) + "." : "";
+    const open = exclaim && lang === "es" ? "¡" : "";
+    const close = exclaim ? "!" : ".";
+    return open + head + ", " + name + close + (tailSentence ? " " + tailSentence : "") + (rest ? " " + rest : "");
+  }
+  return null;
+}
+
+/** El saludo con el nombre tejido y su admiración: sirve para la
+ * respuesta social al saludo y para el prefijo de saludo que abre
+ * la respuesta a una pregunta («Buenas noches.» + la respuesta). */
+export function weaveGreetingName(line: string, name: string | null, lang: "es" | "en"): string | null {
+  return weaveHead(line, name, lang, GREET_HEADS[lang], true);
+}
+
+/** La despedida con el nombre tejido, sin admiración: la despedida
+ * se dice en voz baja. */
+export function weaveFarewellName(line: string, name: string | null, lang: "es" | "en"): string | null {
+  return weaveHead(line, name, lang, FAREWELL_HEADS[lang], false);
 }
 
 /** El saludo que ABRE una pregunta («Buenas noches, ¿cuánto me
