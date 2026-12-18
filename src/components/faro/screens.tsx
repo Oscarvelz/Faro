@@ -2412,7 +2412,11 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
       // 1.3.353: las hojas de captura viven en un portal SOBRE la ventana
       // (.scn-scrim): un toque dentro de ellas no es «fuera» — sin esta
       // exención, tocar Interpretar cerraba la ventana y la hoja con ella.
-      if (target instanceof Element && (quickRef.current?.contains(target) || target.closest(".lens-corner") || target.closest(".scn-scrim") || target.closest(".fit-scrim"))) return;
+      // 1.3.908: la exención nombra también .scn-pop-scrim — el menú
+      // Cámara/Imágenes de Escanear vive en ese portal, y sin nombrarlo el
+      // guardián leía el toque como «fuera» y cerraba la ventana en el
+      // pointerdown, antes del click: ni la cámara ni la galería abrían.
+      if (target instanceof Element && (quickRef.current?.contains(target) || target.closest(".lens-corner") || target.closest(".scn-scrim") || target.closest(".scn-pop-scrim") || target.closest(".fit-scrim"))) return;
       if (quickRef.current?.querySelector("[data-reporting]")) return;
       // 1.3.106: a card tapped to leave the flow becomes the active card (no toggle off).
       if (target instanceof Element && target.closest(".lenses .lens")) quickClosedByLens.current = true;
@@ -2446,7 +2450,12 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
       // cerraba el selector entero y con él la hoja — la exención
       // nombraba solo .scn-scrim y el selector de lista vive en otro
       // portal con otra clase.
-      if (target instanceof Element && (chooseRef.current?.contains(target) || target.closest(".lens-corner") || target.closest(".scn-scrim") || target.closest(".fit-scrim"))) return;
+      // 1.3.908: la misma exención que en la ventana rápida — el menú
+      // Cámara/Imágenes (.scn-pop-scrim) tampoco es «fuera» aquí; sin
+      // nombrarlo, tocar Cámara o Imágenes cerraba el selector entero en
+      // el pointerdown y el selector de fotos nunca abría (fallo de Oscar,
+      // 2026-12-17: «ni la cámara ni la galería funcionan»).
+      if (target instanceof Element && (chooseRef.current?.contains(target) || target.closest(".lens-corner") || target.closest(".scn-scrim") || target.closest(".scn-pop-scrim") || target.closest(".fit-scrim"))) return;
       setChoose(null);
     };
     const onBack = (e: Event) => {

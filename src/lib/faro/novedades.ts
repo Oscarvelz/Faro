@@ -50,6 +50,102 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.908",
+    date: "2026-12-17",
+    level: "menor",
+    topic: "escanear",
+    title: { es: "Escanear vuelve a abrir la cámara y la galería", en: "Scan opens the camera and the gallery again" },
+    points: {
+      es: [
+        "Al tocar Cámara o Imágenes dentro de Escanear, el selector se cerraba sin abrir nada. Ya está corregido: la cámara y la galería abren como deben, y tu foto entra al escaneo.",
+      ],
+      en: [
+        "Tapping Camera or Images inside Scan closed the sheet without opening anything. That is fixed: the camera and the gallery now open as they should, and your photo goes into the scan.",
+      ],
+    },
+  },
+  {
+    version: "1.3.907",
+    date: "2026-12-17",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor sigue tu pregunta, también en corto", en: "The Advisor follows your question, even the short ones" },
+    points: {
+      es: [
+        "Si preguntas algo y luego sigues en corto («¿y en comida?», «¿cuántos fueron?», «¿y ayer?», «quitando la renta»), el Asesor ahora lee ese pedazo contra lo que acabas de preguntar y te contesta sobre lo mismo.",
+      ],
+      en: [
+        "If you ask something and then follow up short («and in food?», «how many were there?», «and yesterday?», «without the rent»), the Advisor now reads that piece against what you just asked and answers about the same thing.",
+      ],
+    },
+  },
+  {
+    version: "1.3.906",
+    date: "2026-12-17",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "La exportación, con su fecha firme", en: "The export, with its date held firm" },
+    points: {
+      es: [
+        "El total de deudas de la exportación ya no cambia con el calendario: se calcula con la fecha de tu libro, como en el resto de la app.",
+      ],
+      en: [
+        "The export's total debt no longer shifts with the calendar: it is figured with your book's date, like everywhere else in the app.",
+      ],
+    },
+  },
+  {
+    version: "1.3.905",
+    date: "2026-12-17",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Una palabra ya no detiene al Asesor", en: "One word no longer stops the Advisor" },
+    points: {
+      es: [
+        "Preguntar por un constructor o una ferretería podía dejar al Asesor sin responder; ya quedó corregido y esas preguntas se atienden como cualquier otra.",
+      ],
+      en: [
+        "Asking about a builder or a hardware store could leave the Advisor without an answer; that is fixed, and those questions are handled like any other.",
+      ],
+    },
+  },
+  {
+    version: "1.3.904",
+    date: "2026-12-17",
+    level: "grande",
+    topic: "asesor",
+    title: { es: "El Asesor entiende muchas más de tus preguntas", en: "The Advisor understands many more of your questions" },
+    points: {
+      es: [
+        "Ahora responde preguntas que antes dejaba sin respuesta: cuánto llevas en un trimestre o en lo que va del año, cuánto fue de algo un día concreto («¿cuánto gasté en el mercado el domingo?»), y los seguimientos de una respuesta («¿y en comida?», «¿cuáles son?») sin perder el hilo.",
+        "También te dice si ya pagaste algo, cuánto te falta para llegar a una cantidad y cómo va tu mes comparado con el anterior, siempre con las cifras de tu propio libro.",
+      ],
+      en: [
+        "It now answers questions it used to leave unanswered: how much you have in a quarter or so far this year, how much something was on a given day (\"how much did I spend at the market on Sunday?\"), and follow-ups to an answer (\"and on food?\", \"which ones?\") without losing the thread.",
+        "It can also tell you whether you already paid something, how much you still need to reach an amount, and how your month is doing compared with the previous one, always with the figures from your own book.",
+      ],
+    },
+  },
+  {
+    version: "1.3.903",
+    date: "2026-12-17",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor tampoco anota tus preguntas con signo, ni dos veces sus propias cifras", en: "The Advisor no longer writes down your punctuated questions either, nor its own figures twice" },
+    points: {
+      es: [
+        "La mejora de la 1.3.901 cubre ahora también las preguntas que traen su signo: «¿La señora me canceló ya los 2,100 que le presté?» o «¿cuánto gasté en total en transporte en julio?» se contestan como preguntas, sin guardar un préstamo ni un gasto nuevo.",
+        "Y cuando le citas al Asesor una cifra suya para pedirle la cuenta («dijiste que gasté 3,090 en combustible, ¿cuáles sumaste?»), esa cifra ya no se vuelve a anotar: estaba contada una vez y sigue contada una vez.",
+        "Pedirle que anote algo sigue funcionando igual, también en forma de pregunta amable: «¿me guardás los 1,100 que me pagó mi primo?» se anota como siempre.",
+      ],
+      en: [
+        "The 1.3.901 improvement now also covers questions that carry their question mark: \"Has the lady already paid me back the 2,100 I lent her?\" or \"how much did I spend in total on transport in July?\" are answered as questions, without saving a new loan or expense.",
+        "And when you quote one of the Advisor's own figures back to ask how it was added up (\"you said I spent 3,090 on fuel, which entries did you add?\"), that figure is no longer written down again: it was counted once and stays counted once.",
+        "Asking it to write something down still works as always, including in the polite question form: \"could you save the 1,100 my cousin paid me?\" is posted as before.",
+      ],
+    },
+  },
+  {
     version: "1.3.902",
     date: "2026-12-17",
     level: "grande",
