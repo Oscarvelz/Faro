@@ -50,6 +50,36 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.919",
+    date: "2026-12-18",
+    level: "menor",
+    topic: "manual",
+    title: { es: "La ayuda te lleva hasta el ajuste, sin rodeos", en: "Help takes you all the way to the setting" },
+    points: {
+      es: [
+        "Cuando la ayuda o un enlace te manda a un ajuste que está dentro de un grupo plegado de Ajustes, Faro ahora abre el grupo y el ajuste y te deja justo ahí. Antes podía decirte que eso no estaba visible en la pantalla en vez de abrirlo.",
+      ],
+      en: [
+        "When help or a link sends you to a setting inside a folded group in Settings, Faro now opens the group and the setting and lands you right there. Before, it could tell you that was not visible on the screen instead of opening it.",
+      ],
+    },
+  },
+  {
+    version: "1.3.918",
+    date: "2026-12-18",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor ya no confunde lo más viejo con lo más grande", en: "The Advisor no longer mixes up the oldest with the biggest" },
+    points: {
+      es: [
+        "Si el Asesor te comparó tus deudas y preguntas «¿cuál es la más vieja?», ya no te contesta con la más grande: esa pregunta queda sin respuesta antes que con la equivocada.",
+      ],
+      en: [
+        "If the Advisor compared your debts and you ask \"which one is the oldest?\", it no longer answers with the biggest one: that question now goes unanswered rather than answered wrong.",
+      ],
+    },
+  },
+  {
     version: "1.3.917",
     date: "2026-12-18",
     level: "grande",

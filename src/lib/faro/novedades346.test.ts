@@ -111,9 +111,24 @@ test("346 · el anuncio: una sola tarjeta, la grande más nueva sin ver", () => 
   // 1.3.678 («La misma pregunta, en su tiempo») y la
   // 1.3.681 («La mente del Asesor por fin baja») y la
   // 1.3.713 («La ciudad de siempre, visible») — la grande más nueva es la 713; antes la 706 («Las cantidades enteras, sin ceros»); antes la 705 («El presupuesto nace en su chip»); antes la 704 («La ciudad se ve, y se queda quieta»); antes la 703 («La meta dice su blanco»); antes la 702 («Tu palabra manda: el nombre y la respuesta»); antes la 701 («El calendario se mueve con tu teléfono»); antes la 700 («La ventana entra entera y la mente dice su fallo»); antes la 683 («El bolsillo aterriza exacto»); antes la 682 («La ventana entera se mueve, y los iconos dicen su nombre»); antes la 681; antes la 678; antes la 674 («Queda rehecha y las fechas en voz humana»); antes la 672 («La ventana se abre sin pelear con el teléfono»); antes la 667; antes la 662 («Lo nuevo te llega solo, y la ventana obedece»); antes la 660 («La ventana de avisos, acabada»); antes la 640; la 543 nació menor: la cura de un defecto señalado.
-  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.902");
+  // ENMIENDA 1.3.906: la cadena sigue — la 1.3.902 («El Asesor te saluda por tu
+  // nombre», grande) y la 1.3.904 («El Asesor entiende muchas más de tus
+  // preguntas», grande, la capa de lecturas); la 903, la 905 y la 906 nacieron
+  // menores. La expectativa de abajo nombra la grande más nueva: la 904. La
+  // enmienda llega tarde a propósito declarado: la ola 904 debió moverla y su
+  // batería la dejó pasar dentro del conjunto; esta ola la pone al día.
+  // ENMIENDA 1.3.919: la cadena sigue — la 1.3.917 («Un lector de recibos
+  // nuevo y mucho más capaz», grande, el motor nuevo del escáner); la 907
+  // a la 916 y la 918 nacieron menores. La expectativa de abajo nombra la
+  // grande más nueva: la 917. La enmienda llega con la 919 y declara su
+  // retraso: la corrida de la 917 corrió con el sello en 1.3.916, porque
+  // el número de la ola se movió bajo ella a mitad de vuelo (la 916 la
+  // tomó el traslado), y la expectativa vieja pasó por el tope, el mismo
+  // accidente de la 408 que este archivo ya narra; la batería entera del
+  // Constructor la cazó y la dejó nombrada a esta línea.
+  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.917");
   // Desde la 342 (menor): la grande más nueva del tramo es una sola, no una pila.
-  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.902");
+  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.917");
   // El tramo (seen, current] no incluye lo ya visto ni lo futuro.
   const tramo = newsBetween("1.3.340", "1.3.344").map((n) => n.version);
   assert.deepEqual(tramo, ["1.3.344", "1.3.343", "1.3.342"]);

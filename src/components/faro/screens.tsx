@@ -6254,6 +6254,11 @@ export function Settings() {
   // promete solo lo que tiene.
   const faroUser = useFaroUser();
   const [openFold, setOpenFold] = useState<string | null>(null);
+  // 1.3.918: la puerta de los saltos («Ir allí», [[enlaces]], el (?) que manda
+  // a un ajuste) es goToSetting, la misma que usa la casa por dentro — el
+  // oyente de faro-open la invoca por esta referencia, siempre fresca.
+  const goSettingRef = useRef<(id: string) => void>(() => {});
+  const lastDoorRef = useRef<{ id: string; at: number }>({ id: "", at: 0 });
   // 1.3.227 (pedido de Oscar): el catálogo gana su propio pliegue bajo
   // Estructura — nace plegado y su estado lo mandan sus toques, guardado
   // como el de los grupos del árbol.
@@ -6558,11 +6563,25 @@ export function Settings() {
       window.removeEventListener("resize", watch);
     };
   }, [openFold]);
-  // "Ir allí" / [[links]] open the right section.
+  // "Ir allí" / [[links]] open the right section. 1.3.918: el oyente viejo
+  // abría solo el pliegue, con una lista escrita a mano a la que le faltaban
+  // cinco asientos (asklearned, acerca, presentaciones, share, perfil), y
+  // nunca abría el GRUPO que lo contiene: con el grupo plegado el pliegue ni
+  // existe en la pantalla, el salto caía en la marca de la pestaña y Faro se
+  // disculpaba («Eso no está visible en esta pantalla ahora mismo») en vez de
+  // aterrizar donde decía (foto de Oscar, 2026-12-18). Desde hoy el salto usa
+  // la puerta entera de la casa, goToSetting: abre el grupo, abre el pliegue,
+  // cuenta la visita y desliza hasta él. FocusHost repite el aviso mientras
+  // la pantalla monta; la misma puerta dentro de la misma ventana se atiende
+  // una sola vez, para no apilar la guarda de salida de Estructura.
   useEffect(() => {
     const onOpen = (e: Event) => {
       const id = (e as CustomEvent<string>).detail;
-      if (["lang", "theme", "modo", "guest", "structure", "rate", "keys", "gestures", "backup", "banks", "account", "widget", "askpresets", "novedades"].includes(id)) setOpenFold(id);
+      if (!(id in SETTING_NAMES)) return;
+      const now = Date.now();
+      if (lastDoorRef.current.id === id && now - lastDoorRef.current.at < 2500) return;
+      lastDoorRef.current = { id, at: now };
+      goSettingRef.current(id);
     };
     window.addEventListener("faro-open", onOpen);
     return () => window.removeEventListener("faro-open", onOpen);
@@ -6619,6 +6638,9 @@ export function Settings() {
     if (openFold === "structure" && id !== "structure") { guardPanelExit(apply); return; }
     apply();
   };
+  // La referencia de la puerta se renueva en cada pintada: el oyente de
+  // faro-open, registrado una sola vez, siempre llama a la goToSetting viva.
+  useEffect(() => { goSettingRef.current = goToSetting; });
   const availableSettings = new Set(Object.keys(SETTING_NAMES).filter((id) => (id === "novedades" ? has("settings.news") : id === "share" ? has("books.share-admin") : id === "perfil" ? has("account.name") : true)));
   return (
     <>

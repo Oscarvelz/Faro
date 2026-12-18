@@ -79,7 +79,13 @@ test("tarjeta-widget: la tarjeta se pliega como sus vecinas — cabecera de plie
 test("tarjeta-widget: nace plegada en cada visita y el salto del Manual la abre — la ley de las vecinas", () => {
   assert.ok(screens.includes("const [openFold, setOpenFold] = useState<string | null>(null);"), "the shared accordion starts with every fold closed on each visit — Widget inherits it, no state of its own");
   assert.ok(host.includes("WidgetCard({ open, onToggle }") && !host.includes("faro.widget.open"), "the fold state arrives by props from the accordion — the card invents no persistence key of its own");
-  assert.ok(screens.includes('"account", "widget"'), "Settings answers faro-open for «widget», like the other folds");
+  // Re-pinned in 1.3.919: the old pin named the tail of the settings
+  // listener's handwritten fold list; 1.3.918 retired that list (it left
+  // five seats out and never opened the containing group). The guarantee
+  // now lives in the house door: the jump serves the seats of the
+  // SETTING_NAMES registry and goToSetting opens the group and the fold.
+  assert.ok(screens.includes('if (!(id in SETTING_NAMES)) return;') && screens.includes("goSettingRef.current(id);"), "Settings answers faro-open for «widget» through the house door, like the other folds");
+  assert.ok(screens.includes('widget: "phone"'), "the widget fold has its group in the door's map");
   assert.ok(topics.includes('fold: "widget", anchor: "aj-widget"'), "the widget-android topic opens the fold first, then lands on the anchor — the house jump for folded cards");
 });
 

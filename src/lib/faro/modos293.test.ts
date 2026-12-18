@@ -196,7 +196,15 @@ describe("tres modos, etapa 1 — las cercas de la casa", () => {
     assert.equal(createHash("md5").update(lock).digest("hex"), "40a3b9bf05cf0553dc1f9b2c9d86f85e");
     const screens = read("../../components/faro/screens.tsx");
     assert.ok(screens.includes('<Fold id="modo"'), "el selector vive en Ajustes con su pliegue");
-    assert.ok(screens.includes('"lang", "theme", "modo"'), "la búsqueda de Ajustes abre el pliegue del modo");
+    // Re-fije 1.3.919: el pin era la lista escrita a mano del oyente de
+    // faro-open («"lang", "theme", "modo", …»); la 918 jubiló esa lista
+    // porque dejaba cinco asientos fuera y nunca abría el grupo que
+    // contiene el pliegue. La garantía vive ahora en la puerta de la
+    // casa: el salto atiende los asientos del registro y goToSetting
+    // abre el grupo del modo y su pliegue.
+    assert.ok(screens.includes('if (!(id in SETTING_NAMES)) return;'), "el salto atiende los asientos del registro");
+    assert.ok(screens.includes("goSettingRef.current(id);"), "el salto abre por la puerta de la casa (goToSetting)");
+    assert.ok(screens.includes('modo: "app"'), "el modo tiene su grupo en el mapa de la puerta");
     const provider = read("../../components/faro/provider.tsx");
     assert.ok(provider.includes("<ModeGate"), "la pantalla inicial la pone el proveedor");
     assert.ok(provider.includes('localStorage.setItem("faro-mode"'), "el espejo del modo se escribe al guardar");
