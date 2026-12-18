@@ -10,7 +10,7 @@ import { OCR_TIMEOUT_MS, withOcrTimeout } from "./ocrrun";
 
 export type ScanStage = "load" | "read";
 export type ScanImage = { lines: OcrLine[]; text: string; w: number; h: number; dark: boolean; canvas: HTMLCanvasElement; ms: number };
-type Worker = { recognize: (img: Blob, o?: unknown, out?: unknown) => Promise<{ data: ScanData }>; terminate: () => Promise<unknown> };
+type Worker = { recognize: (img: Blob, o?: unknown, out?: unknown) => Promise<{ data: ScanData }>; setParameters: (p: Record<string, string>) => Promise<unknown>; terminate: () => Promise<unknown> };
 type Bbox = { x0: number; y0: number; x1: number; y1: number };
 type ScanData = { text: string; blocks?: { paragraphs: { lines: { text: string; bbox: Bbox; words: { text: string; bbox: Bbox }[] }[] }[] }[] | null };
 
@@ -120,12 +120,17 @@ export async function openScanner(): Promise<Scanner> {
         return { lines, text, w: canvas.width, h: canvas.height, dark: false, canvas, ms: 0 };
       }
       if (!worker) { onProgress("load", 0); await boot(); }
-      const readCanvas = async (c: HTMLCanvasElement) => {
+      const readCanvas = async (c: HTMLCanvasElement, psm: "6" | "3") => {
+        await withOcrTimeout(worker!.setParameters({ tessedit_pageseg_mode: psm }), OCR_TIMEOUT_MS, killWorker);
         const { blob, dark } = await forOcr(c);
         onProgress("read", 0);
         const { data } = await withOcrTimeout(worker!.recognize(blob, {}, { text: true, blocks: true }), OCR_TIMEOUT_MS, killWorker);
         if (stopped) throw new Error("stopped");
         return { lines: linesOf(data, c.width), text: data.text || "", dark };
+      };
+      const stronger = (a: { lines: OcrLine[] }, b: { lines: OcrLine[] }) => {
+        const sa = readStrength(a.lines), sb = readStrength(b.lines);
+        return sa.amounts > sb.amounts || (sa.amounts === sb.amounts && sa.letters > sb.letters);
       };
       // 1.3.337 (Oscar, 2026-11-20): the rotation retry. His UPS receipt lay
       // sideways in the photo — the reader found no amounts and gave up
@@ -138,13 +143,31 @@ export async function openScanner(): Promise<Scanner> {
       // retry only wakes when the first pass found no amount at all. The
       // winning canvas travels with its lines, so boxes, thumbnails and
       // icon crops stay in the turned picture's own coordinates.
-      let best = { ...(await readCanvas(canvas)), canvas };
+      // 1.3.913 (Oscar, 2026-12-18): the segmentation ladder. The reader ran
+      // with Tesseract's automatic page segmentation (PSM 3), which treats a
+      // receipt as a two-column page: it reads the item names as one block
+      // and the price column as a separate block, splitting amounts in half
+      // ("C$ 185." here, "50" there), so no line the parser sees holds a
+      // whole amount and the sheet gives up («No encontré montos») on
+      // receipts that are perfectly readable. Measured on five invented
+      // images (clean screenshot, clean print, easy photo, hard photo with
+      // small faded print and a shadow band, dark subscription screenshot):
+      // PSM 3 failed or garbled three of five; PSM 6 (one uniform block,
+      // each receipt line read whole) read all five and faster. So the
+      // first pass reads as a uniform block; only when it finds no amount
+      // does the automatic pass get its turn, the stronger read wins, and
+      // the rotation retry below turns the winner.
+      let psm: "6" | "3" = "6";
+      let best = { ...(await readCanvas(canvas, psm)), canvas };
+      if (!readStrength(best.lines).amounts) {
+        const alt = { ...(await readCanvas(canvas, "3")), canvas };
+        if (stronger(alt, best)) { best = alt; psm = "3"; }
+      }
       if (!readStrength(best.lines).amounts) {
         for (const deg of [90, 270, 180] as const) {
           const rc = rotate(canvas, deg);
-          const r = await readCanvas(rc);
-          const s = readStrength(r.lines), bs = readStrength(best.lines);
-          if (s.amounts > bs.amounts || (s.amounts === bs.amounts && s.letters > bs.letters)) best = { ...r, canvas: rc };
+          const r = await readCanvas(rc, psm);
+          if (stronger(r, best)) best = { ...r, canvas: rc };
           if (readStrength(best.lines).amounts) break;
         }
       }

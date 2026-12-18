@@ -50,6 +50,81 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.913",
+    date: "2026-12-18",
+    level: "menor",
+    topic: "escanear",
+    title: { es: "El escáner lee los recibos que antes no podía", en: "The scanner reads receipts it could not read before" },
+    points: {
+      es: [
+        "El escáner separaba el recibo en dos columnas y partía los montos por la mitad, así que muchos recibos terminaban en «No encontré montos». Ahora lee cada renglón completo: los montos y el total de tus fotos y capturas entran como debe ser.",
+      ],
+      en: [
+        "The scanner used to split a receipt into two columns and cut its amounts in half, so many receipts ended with \"No amounts found\". It now reads each line whole: the amounts and the total in your photos and screenshots come through as they should.",
+      ],
+    },
+  },
+  {
+    version: "1.3.912",
+    date: "2026-12-17",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor compara días y verifica un día", en: "The Advisor compares days and checks a day" },
+    points: {
+      es: [
+        "Ahora el Asesor responde preguntas de días: «¿gasté más hoy que ayer?» con un sí o un no y las dos cifras, y «¿ayer compré el súper?» confirmando o negando lo de ese día.",
+      ],
+      en: [
+        "The Advisor now answers day questions: \"did I spend more today than yesterday?\" with a yes or no and both figures, and \"did I buy groceries yesterday?\" confirming or denying that day.",
+      ],
+    },
+  },
+  {
+    version: "1.3.911",
+    date: "2026-12-17",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Comparaciones con el nombre correcto", en: "Comparisons with the right name" },
+    points: {
+      es: [
+        "Corregimos dos nombres en las comparaciones del Asesor: al comparar meses por su nombre, la respuesta decía el mes anterior al que correspondía la cifra, y «el domingo anterior» se comparaba con el día de antes. Ahora cada cifra va con su nombre y su fecha verdaderos.",
+      ],
+      en: [
+        "We fixed two names in the Advisor's comparisons: when comparing months by name, the answer named the month before the one the figure belonged to, and \"last Sunday\" was compared against the day before. Now every figure carries its true name and date.",
+      ],
+    },
+  },
+  {
+    version: "1.3.910",
+    date: "2026-12-17",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor compara dos momentos", en: "The Advisor compares two moments" },
+    points: {
+      es: [
+        "Ahora puedes pedirle al Asesor una comparación: «¿cuánto gasté en octubre contra septiembre?», «sábado contra domingo» o «ayer contra hoy en comida». Te contesta con las dos cifras y su diferencia.",
+      ],
+      en: [
+        "You can now ask the Advisor for a comparison: \"how much did I spend in October versus September?\", \"Saturday versus Sunday\" or \"yesterday versus today on food\". It answers with both figures and their difference.",
+      ],
+    },
+  },
+  {
+    version: "1.3.909",
+    date: "2026-12-17",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor contesta cuánto fue y cuánto tienes", en: "The Advisor answers how much it was and how much you have" },
+    points: {
+      es: [
+        "Ahora puedes preguntarle al Asesor cosas como «¿de cuánto fue el sueldo?» o «¿cuánto tengo ahorita?»: te contesta con la cifra de tu libro y su día, o con lo que tienes guardado y dónde está.",
+      ],
+      en: [
+        "You can now ask the Advisor things like \"how much was the paycheck?\" or \"how much do I have right now?\": it answers with the figure from your book and its day, or with what you have saved and where it sits.",
+      ],
+    },
+  },
+  {
     version: "1.3.908",
     date: "2026-12-17",
     level: "menor",

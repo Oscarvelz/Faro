@@ -57,7 +57,7 @@ export async function readImage(file: Blob, onProgress: Progress): Promise<{ tex
   const T = (await import(/* @vite-ignore */ `${base}tesseract.esm.min.js`)) as { default?: unknown; createWorker?: unknown };
   const createWorker = ((T.default as { createWorker?: unknown } | undefined)?.createWorker ?? T.createWorker) as (
     langs: string[], oem: number, opts: Record<string, unknown>,
-  ) => Promise<{ recognize: (img: Blob) => Promise<{ data: { text: string } }>; terminate: () => Promise<unknown> }>;
+  ) => Promise<{ recognize: (img: Blob) => Promise<{ data: { text: string } }>; setParameters: (p: Record<string, string>) => Promise<unknown>; terminate: () => Promise<unknown> }>;
   type W = Awaited<ReturnType<typeof createWorker>>;
   let worker: W | null = null;
   const kill = () => { const w = worker; worker = null; if (w) void w.terminate().catch(() => {}); };
@@ -74,6 +74,10 @@ export async function readImage(file: Blob, onProgress: Progress): Promise<{ tex
         onProgress(m.status === "recognizing text" ? "read" : "load", p);
       },
     }), OCR_TIMEOUT_MS, kill);
+    // 1.3.913: statements are column documents too — read them as one
+    // uniform block (PSM 6), never with automatic segmentation, which
+    // splits the amount column off its lines (see scanrun's ladder note).
+    await withOcrTimeout(worker.setParameters({ tessedit_pageseg_mode: "6" }), OCR_TIMEOUT_MS, kill);
     const { data } = await withOcrTimeout(worker.recognize(blob), OCR_TIMEOUT_MS, kill);
     return { text: data.text || "", thumb };
   } finally {
