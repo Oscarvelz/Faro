@@ -1,5 +1,5 @@
 // FARO service worker: the app opens with no internet. Bump VERSION on every release.
-const VERSION = "faro-1.3.919";
+const VERSION = "faro-1.3.920";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./favicon.svg", "./icon-192.png", "./icon-512.png", "./precache.json"];
 
 self.addEventListener("install", (event) => {
@@ -100,6 +100,22 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.includes("/ocr/")) {
     event.respondWith((async () => {
       const cache = await caches.open("ocr-1");
+      const hit = await cache.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+      const res = await fetch(req);
+      if (res.ok) cache.put(req, res.clone());
+      return res;
+    })());
+    return;
+  }
+  // The new receipt reader (./ocr2/: PP-OCRv6 bundle, runtime and models, ~32 MB) gets the same
+  // treatment since 1.3.920: its own cache that survives releases. Before, it fell through to the
+  // generation cache below, so every app update threw the reader away and the next scan silently
+  // paid the whole download again — or lost the race against the reading clock and fell back
+  // without a word (Oscar's receipts, 2026-12-18).
+  if (url.pathname.includes("/ocr2/")) {
+    event.respondWith((async () => {
+      const cache = await caches.open("ocr2-1");
       const hit = await cache.match(req, { ignoreSearch: true });
       if (hit) return hit;
       const res = await fetch(req);

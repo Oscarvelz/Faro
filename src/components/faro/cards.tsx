@@ -1068,7 +1068,7 @@ const ISS = (name: string) => issuerIn(name);
 
 /* ---------- screenshots → preview → save ---------- */
 
-type Item = { name: string; stage: "wait" | "load" | "read" | "done" | "fail"; p: number; found: number };
+type Item = { name: string; stage: "wait" | "load" | "read" | "done" | "fail" | "fetch"; p: number; found: number };
 type Pick = { key: string; src: number; on: boolean; read: CardRead; target: string; sure: boolean; options: string[]; thumb: string; bal: string; avail: string; limit: string; min: string; due: string; unsure: CardField[]; newName: string; rw: string; rwOn: boolean;
   /** 1.3.109: every number the reader found is a row: statement, APR, last payment, rewards earned (info), Otros datos. */
   stmt: string; apr: string; lastPay: string; lastPayOn: string; earned: string; extras: { label: string; text: string; on: boolean }[]; gone: string[] };
@@ -1224,8 +1224,8 @@ export function CardScan({ files, onClose, onAddFrom }: { files: File[]; onClose
           {items.map((x, i) => (
             <div key={i} className={`scn-pi is-${x.stage}`}>
               <span className="scn-pn">{L(`Imagen ${i + 1} de ${total}`, `Picture ${i + 1} of ${total}`)}</span>
-              <i aria-hidden><b style={{ width: `${Math.round((x.stage === "done" ? 1 : x.stage === "read" ? 0.15 + x.p * 0.85 : x.stage === "load" ? x.p * 0.15 : 0) * 100)}%` }} /></i>
-              <span className="scn-ps">{x.stage === "done" ? (x.found ? L(`${x.found} leídas`, `${x.found} found`) : L("Sin datos", "No data")) : x.stage === "fail" ? L("No se leyó", "Not read") : x.stage === "wait" ? L("En cola", "Queued") : x.stage === "load" ? L("Preparando", "Preparing") : L("Leyendo", "Reading")}</span>
+              <i aria-hidden><b style={{ width: `${Math.round((x.stage === "done" ? 1 : x.stage === "read" ? 0.15 + x.p * 0.85 : x.stage === "load" ? x.p * 0.15 : x.stage === "fetch" ? 0.1 : 0) * 100)}%` }} /></i>
+              <span className="scn-ps">{x.stage === "done" ? (x.found ? L(`${x.found} leídas`, `${x.found} found`) : L("Sin datos", "No data")) : x.stage === "fail" ? L("No se leyó", "Not read") : x.stage === "wait" ? L("En cola", "Queued") : x.stage === "fetch" ? L("Descargando el lector nuevo", "Downloading the new reader") : x.stage === "load" ? L("Preparando", "Preparing") : L("Leyendo", "Reading")}</span>
             </div>
           ))}
         </div>

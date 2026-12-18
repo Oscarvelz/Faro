@@ -63,7 +63,9 @@ test("916 · el motor nuevo lee primero y el viejo queda de respaldo entero", ()
   const paddleAt = scanrun.indexOf("paddleLines(canvas)");
   const bootAt = scanrun.indexOf("await boot()");
   assert.ok(paddleAt > 0 && bootAt > paddleAt, "PP-OCR se intenta antes de arrancar Tesseract");
-  assert.match(scanrun, /if \(paddle && stronger\(paddle, best\)\) best = \{ \.\.\.paddle, canvas \};/);
+  // ENMIENDA 1.3.920: el arbitraje es el mismo, pero su línea ahora
+  // también asienta qué lector ganó (reader), porque la hoja lo nombra.
+  assert.match(scanrun, /if \(paddle && stronger\(paddle, best\)\) \{ best = \{ \.\.\.paddle, canvas \}; reader = "new"; \}/);
   assert.match(scanrun, /for \(const deg of \[90, 270, 180\] as const\)/);
 });
 

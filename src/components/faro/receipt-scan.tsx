@@ -25,7 +25,7 @@ import { ScanRewardsRow, saveScanRewards, scanRewards, type ScanRw } from "./car
 
 const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
 const BOOKS: ScanBook[] = ["subscription", "purchase", "expense-variable"];
-type Item = { name: string; stage: "wait" | "load" | "read" | "done" | "fail"; p: number; found: number };
+type Item = { name: string; stage: "wait" | "load" | "read" | "done" | "fail" | "fetch"; p: number; found: number; reader?: "new" | "backup"; newFailed?: boolean };
 type Card = {
   id: string; src: number; on: boolean; dup: boolean; book: ScanBook | "expense-fixed";
   concept: string; amount: string; currency: Currency; date: string; cadence: string; note: string;
@@ -151,6 +151,7 @@ export function ScanSheet({ files, from, onClose, onReview }: { files: File[]; f
   const [rws, setRws] = useState<ScanRw[]>([]);
   const [done, setDone] = useState(false);
   const stopRef = useRef<() => void>(() => {});
+  const rereadRef = useRef<(srcs: number[]) => void>(() => {});
   const close = () => { stopRef.current(); onClose(); };
   useLayer(true, close);
   useEffect(() => {
@@ -164,15 +165,16 @@ export function ScanSheet({ files, from, onClose, onReview }: { files: File[]; f
     (async () => {
       let run: typeof import("@/lib/faro/scanrun");
       try { run = await import("@/lib/faro/scanrun"); } catch { setItems((l) => l.map((x) => ({ ...x, stage: "fail" }))); setDone(true); return; }
-      const scanner = await run.openScanner();
-      stopRef.current = () => { live = false; scanner.stop(); };
       const day = today();
       const all = (ledger?.months ? Object.values(ledger.months).flatMap((m) => m.lines ?? []) : []) as Line[];
-      for (let i = 0; i < files.length && live; i++) {
+      // One photo, read and turned into drafts. `replace` (the 1.3.920
+      // second chance, below) drops the photo's earlier drafts first and
+      // leaves its rewards rows from the first read alone.
+      const doPhoto = async (scanner: Awaited<ReturnType<typeof run.openScanner>>, i: number, replace: boolean) => {
         setItems((l) => l.map((x, j) => (j === i ? { ...x, stage: "load", p: 0 } : x)));
         try {
           const img = await scanner.read(files[i], (stage, p) => { if (live) setItems((l) => l.map((x, j) => (j === i ? { ...x, stage, p } : x))); });
-          const found = scanRewards(img.lines, day, ledger);
+          const found = replace ? [] : scanRewards(img.lines, day, ledger);
           const rwAmounts = new Set(found.flatMap((x) => [parseAmount(x.amount), parseAmount(x.earned)]).filter((v): v is number => v != null));
           // The rewards figure itself is not a purchase: drop a draft that is only that line.
           // The rewards figure (and the card screen around it) is not a purchase: drop drafts that are only those lines.
@@ -184,14 +186,35 @@ export function ScanSheet({ files, from, onClose, onReview }: { files: File[]; f
             next.push({ d, c: toCard(d, i, run.cropThumb(img.canvas, d.box), crop, from, all) });
           }
           if (!live) return;
-          setPairs((p) => [...p, ...next]);
-          setItems((l) => l.map((x, j) => (j === i ? { ...x, stage: "done", p: 1, found: drafts.length } : x)));
+          setPairs((p) => [...(replace ? p.filter((x) => x.c.src !== i) : p), ...next].sort((a, b) => a.c.src - b.c.src));
+          setItems((l) => l.map((x, j) => (j === i ? { ...x, stage: "done", p: 1, found: drafts.length, reader: img.reader, newFailed: img.newFailed } : x)));
         } catch {
           if (!live) return;
           setItems((l) => l.map((x, j) => (j === i ? { ...x, stage: "fail", p: 0 } : x)));
         }
-      }
+      };
+      const scanner = await run.openScanner();
+      stopRef.current = () => { live = false; scanner.stop(); };
+      for (let i = 0; i < files.length && live; i++) await doPhoto(scanner, i, false);
       scanner.stop();
+      // 1.3.920: the second chance the failure notice offers — the new
+      // reader could not be downloaded on the first pass, so those photos
+      // were read with the backup. The button retries the download (the
+      // fetch stage shows it) and reads those photos again with the new
+      // reader, replacing their drafts. If the download fails again, the
+      // items keep newFailed and the notice stays, worded the same.
+      rereadRef.current = (srcs: number[]) => {
+        if (!srcs.length) return;
+        void (async () => {
+          setDone(false);
+          const again = await run.openScanner();
+          stopRef.current = () => { live = false; again.stop(); };
+          for (const i of srcs) { if (!live) break; await doPhoto(again, i, true); }
+          again.stop();
+          stopRef.current = () => { live = false; };
+          if (live) setDone(true);
+        })();
+      };
       if (live) setDone(true);
     })();
     return () => { live = false; stopRef.current(); };
@@ -219,6 +242,16 @@ export function ScanSheet({ files, from, onClose, onReview }: { files: File[]; f
 
   const total = items.length;
   const doneN = items.filter((x) => x.stage === "done" || x.stage === "fail").length;
+  // 1.3.920: the sheet names its reader. Which photos the new reader read,
+  // which fell to the backup on merit, and which fell because the new
+  // reader could not be downloaded — three different facts, three lines,
+  // none of them silent (Oscar's first scans with the new engine, where
+  // the fallback hid everything).
+  const readDone = items.map((x, i) => ({ x, i })).filter(({ x }) => x.stage === "done");
+  const failedIdx = readDone.filter(({ x }) => x.newFailed).map(({ i }) => i);
+  const backupIdx = readDone.filter(({ x }) => !x.newFailed && x.reader === "backup").map(({ i }) => i);
+  const allNew = readDone.length > 0 && !failedIdx.length && !backupIdx.length;
+  const photoList = (idx: number[]) => idx.map((i) => i + 1).join(", ");
   const bookOpts = [
     { value: "subscription", label: t("tab.subs") },
     { value: "purchase", label: t("nav.shops") },
@@ -241,8 +274,8 @@ export function ScanSheet({ files, from, onClose, onReview }: { files: File[]; f
               {items.map((x, i) => (
                 <div key={i} className={`scn-pi is-${x.stage}`}>
                   <span className="scn-pn">{L(lang, `Imagen ${i + 1} de ${total}`, `Picture ${i + 1} of ${total}`)}</span>
-                  <i aria-hidden><b style={{ width: `${Math.round((x.stage === "done" ? 1 : x.stage === "read" ? 0.15 + x.p * 0.85 : x.stage === "load" ? x.p * 0.15 : 0) * 100)}%` }} /></i>
-                  <span className="scn-ps">{x.stage === "done" ? (x.found ? L(lang, `${x.found} leídos`, `${x.found} found`) : L(lang, "Sin datos", "No data")) : x.stage === "fail" ? L(lang, "No se leyó", "Not read") : x.stage === "wait" ? L(lang, "En cola", "Queued") : x.stage === "load" ? L(lang, "Preparando", "Preparing") : L(lang, "Leyendo", "Reading")}</span>
+                  <i aria-hidden><b style={{ width: `${Math.round((x.stage === "done" ? 1 : x.stage === "read" ? 0.15 + x.p * 0.85 : x.stage === "load" ? x.p * 0.15 : x.stage === "fetch" ? 0.1 : 0) * 100)}%` }} /></i>
+                  <span className="scn-ps">{x.stage === "done" ? (x.found ? L(lang, `${x.found} leídos`, `${x.found} found`) : L(lang, "Sin datos", "No data")) : x.stage === "fail" ? L(lang, "No se leyó", "Not read") : x.stage === "wait" ? L(lang, "En cola", "Queued") : x.stage === "fetch" ? L(lang, "Descargando el lector nuevo", "Downloading the new reader") : x.stage === "load" ? L(lang, "Preparando", "Preparing") : L(lang, "Leyendo", "Reading")}</span>
                 </div>
               ))}
             </div>
@@ -258,6 +291,14 @@ export function ScanSheet({ files, from, onClose, onReview }: { files: File[]; f
               {c.dup ? <span className="scn-dup">{L(lang, "Duplicado", "Duplicate")}</span> : null}
             </div>
           ))}
+          {done && failedIdx.length ? (
+            <div className="scn-note">
+              <p>{L(lang, "El lector nuevo no pudo descargarse esta vez; esas fotos se leyeron con el lector de respaldo.", "The new reader could not be downloaded this time; those photos were read with the backup reader.")}</p>
+              <button type="button" className="btn secondary mt-2" onClick={() => rereadRef.current(failedIdx)}>{L(lang, "Descargar el lector nuevo y leerlas otra vez", "Download the new reader and read them again")}</button>
+            </div>
+          ) : null}
+          {done && backupIdx.length ? <p className="scn-note">{backupIdx.length === 1 ? L(lang, `La foto ${backupIdx[0] + 1} se leyó con el lector de respaldo.`, `Photo ${backupIdx[0] + 1} was read with the backup reader.`) : L(lang, `Las fotos ${photoList(backupIdx)} se leyeron con el lector de respaldo.`, `Photos ${photoList(backupIdx)} were read with the backup reader.`)}</p> : null}
+          {done && allNew ? <p className="scn-note">{L(lang, "Leído con el lector nuevo.", "Read with the new reader.")}</p> : null}
           {done && !pairs.length && !rws.length ? <p className="scn-empty">{L(lang, "No encontré montos. Prueba otra foto.", "No amounts found. Try another photo.")}</p> : null}
           {done && pairs.length ? <p className="scn-note">{L(lang, "Caen en la bandeja para revisarlos en la mesa.", "They land in the tray, to review at the table.")}</p> : null}
           {done && (pairs.length || rws.length) ? <p className="scn-note">{L(lang, "Las fotos no se guardan ni salen del teléfono.", "Photos are never kept or sent anywhere.")}</p> : null}

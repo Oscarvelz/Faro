@@ -5,8 +5,11 @@
  * real receipts, and the outside measure agrees: on 190 real photographs,
  * Tesseract found 37.6 % of the words on receipt photos, PaddleOCR 94.8 %.
  * The assets live in ./ocr2/ (the reader bundle, the runtime and the two
- * models, 32 MB in all), load lazily on the first scan and are cached by the
- * service worker afterwards; no photo ever leaves the phone.
+ * models, 32 MB in all), load lazily on the first scan and are kept by the
+ * service worker in their own cache (ocr2-1), which survives app updates
+ * (1.3.920: before that they rode the generation cache, so every release
+ * threw the reader away and the next scan paid the download again, in
+ * silence); no photo ever leaves the phone.
  */
 import type { OcrBox, OcrLine } from "./receiptparse";
 
@@ -64,20 +67,37 @@ export function assembleLines(items: PaddleItem[]): OcrLine[] {
 type PaddleEngine = { predict: (img: unknown) => Promise<{ items?: PaddleItem[] }[]> };
 
 let engineP: Promise<PaddleEngine> | null = null;
+let readyFlag = false;
+
+/** True once the engine has opened in this session: the caller can then read at once, with no download in between. */
+export function paddleReady(): boolean {
+  return readyFlag;
+}
 
 /** Opens the engine once (bundle, runtime and models load here). A failed open is forgotten, so the next scan tries again. */
 export function openPaddle(): Promise<PaddleEngine> {
   if (!engineP) {
     engineP = (async () => {
       const base = new URL("./ocr2/", import.meta.url).href;
-      const mod = (await import(/* @vite-ignore */ `${base}paddle.mjs`)) as { __createPaddle: (o: unknown) => Promise<PaddleEngine> };
-      return mod.__createPaddle({
+      // The bundle exports nothing: the factory lives on the window
+      // global (window.__createPaddle), as the bench page used it. Until
+      // 1.3.920 this code read it off the module namespace instead, got
+      // undefined, and the engine NEVER opened in the app — every scan
+      // fell back to the old reader in silence, which is the failure
+      // Oscar met on his own receipts. Proven on the bench: the module's
+      // keys are [] and window.__createPaddle is the function.
+      await import(/* @vite-ignore */ `${base}paddle.mjs`);
+      const create = (window as unknown as { __createPaddle?: (o: unknown) => Promise<PaddleEngine> }).__createPaddle;
+      if (!create) throw new Error("paddle-bundle-sin-fabrica");
+      const eng = await create({
         textDetectionModelName: "PP-OCRv6_tiny_det",
         textDetectionModelAsset: { url: `${base}models/PP-OCRv6_tiny_det_onnx_infer.tar` },
         textRecognitionModelName: "PP-OCRv6_tiny_rec",
         textRecognitionModelAsset: { url: `${base}models/PP-OCRv6_tiny_rec_onnx_infer.tar` },
         ortOptions: { backend: "wasm", wasmPaths: `${base}ort/`, numThreads: 1 },
       });
+      readyFlag = true;
+      return eng;
     })();
     engineP.catch(() => { engineP = null; });
   }

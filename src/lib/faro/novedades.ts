@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.920",
+    date: "2026-12-18",
+    level: "menor",
+    topic: "escanear",
+    title: { es: "El lector de recibos se queda en tu teléfono", en: "The receipt reader now stays on your phone" },
+    points: {
+      es: [
+        "Antes, cada actualización de Faro borraba el lector nuevo de recibos y el siguiente escaneo tenía que descargarlo otra vez, a veces sin lograrlo y sin decirlo. Ahora se descarga una sola vez y se queda en tu teléfono. Mientras se descarga, la hoja de escaneo lo dice, y al terminar cada foto, la hoja dice qué lector la leyó.",
+      ],
+      en: [
+        "Before, every Faro update erased the new receipt reader and the next scan had to download it again, sometimes without making it and without saying so. Now it downloads once and stays on your phone. While it downloads, the scan sheet says so, and when each photo is read, the sheet says which reader read it.",
+      ],
+    },
+  },
+  {
     version: "1.3.919",
     date: "2026-12-18",
     level: "menor",

@@ -7,10 +7,18 @@
 import { readStrength, type OcrBox, type OcrLine } from "./receiptparse";
 import { shrinkIcon } from "./icon";
 import { OCR_TIMEOUT_MS, withOcrTimeout } from "./ocrrun";
-import { paddleLines } from "./ppocr";
+import { openPaddle, paddleLines, paddleReady } from "./ppocr";
 
-export type ScanStage = "load" | "read";
-export type ScanImage = { lines: OcrLine[]; text: string; w: number; h: number; dark: boolean; canvas: HTMLCanvasElement; ms: number };
+export type ScanStage = "load" | "read" | "fetch";
+export type ScanImage = { lines: OcrLine[]; text: string; w: number; h: number; dark: boolean; canvas: HTMLCanvasElement; ms: number; reader: "new" | "backup"; newFailed: boolean };
+
+/** The new reader's first download gets its own clock (1.3.920): 32 MB is
+ * not a reading, and losing it against the 90 s reading timeout — in
+ * silence — is how Oscar's first scans with the new engine fell back to
+ * the old reader without a word. Five minutes, with the sheet showing
+ * the download; a timeout here does not cancel the load underneath, so
+ * a later scan can still find the reader at home. */
+export const ENGINE_LOAD_MS = 300_000;
 type Worker = { recognize: (img: Blob, o?: unknown, out?: unknown) => Promise<{ data: ScanData }>; setParameters: (p: Record<string, string>) => Promise<unknown>; terminate: () => Promise<unknown> };
 type Bbox = { x0: number; y0: number; x1: number; y1: number };
 type ScanData = { text: string; blocks?: { paragraphs: { lines: { text: string; bbox: Bbox; words: { text: string; bbox: Bbox }[] }[] }[] }[] | null };
@@ -118,7 +126,7 @@ export async function openScanner(): Promise<Scanner> {
         onProgress("read", 1);
         const text = inject[i] ?? inject[inject.length - 1] ?? "";
         const lines = text.split(/\r?\n/).filter((x) => x.trim()).map((t) => ({ text: t.trim() }));
-        return { lines, text, w: canvas.width, h: canvas.height, dark: false, canvas, ms: 0 };
+        return { lines, text, w: canvas.width, h: canvas.height, dark: false, canvas, ms: 0, reader: "backup", newFailed: false };
       }
       // 1.3.916 (Oscar, 2026-12-18): the new engine reads first. PP-OCRv6
       // (ppocr.ts) is a generation above the Tesseract stack below: on real
@@ -129,16 +137,31 @@ export async function openScanner(): Promise<Scanner> {
       // the old stack never even boots. When it cannot run, or finds no
       // amount, the whole ladder below still runs as before — it remains the
       // only path that turns a sideways picture — and the stronger read wins.
-      onProgress("load", 0);
-      let paddle: { lines: OcrLine[]; text: string; dark: boolean } | null = null;
-      try {
-        const lines = await withOcrTimeout(paddleLines(canvas), OCR_TIMEOUT_MS, () => {});
+      // 1.3.920: the download is its own stage, on its own clock, and its
+      // failure is a fact the result carries (newFailed) instead of a
+      // silence: the sheet names which reader read each photo, and offers
+      // the new reader again when it could not open. The reading below
+      // keeps the 90 s clock; only the opening of the engine is separate.
+      let newFailed = false;
+      if (!paddleReady()) {
+        onProgress("fetch", 0);
+        try {
+          await withOcrTimeout(openPaddle(), ENGINE_LOAD_MS, () => {});
+        } catch { newFailed = true; }
         if (stopped) throw new Error("stopped");
-        paddle = { lines, text: lines.map((l) => l.text).join("\n"), dark: false };
-      } catch { paddle = null; }
+      }
+      let paddle: { lines: OcrLine[]; text: string; dark: boolean } | null = null;
+      if (!newFailed) {
+        onProgress("load", 0);
+        try {
+          const lines = await withOcrTimeout(paddleLines(canvas), OCR_TIMEOUT_MS, () => {});
+          if (stopped) throw new Error("stopped");
+          paddle = { lines, text: lines.map((l) => l.text).join("\n"), dark: false };
+        } catch { paddle = null; newFailed = true; }
+      }
       if (paddle && readStrength(paddle.lines).amounts) {
         onProgress("read", 1);
-        return { lines: paddle.lines, text: paddle.text, w: canvas.width, h: canvas.height, dark: false, canvas, ms: Math.round(performance.now() - t0) };
+        return { lines: paddle.lines, text: paddle.text, w: canvas.width, h: canvas.height, dark: false, canvas, ms: Math.round(performance.now() - t0), reader: "new", newFailed: false };
       }
       if (!worker) { onProgress("load", 0); await boot(); }
       const readCanvas = async (c: HTMLCanvasElement, psm: "6" | "3") => {
@@ -192,8 +215,9 @@ export async function openScanner(): Promise<Scanner> {
           if (readStrength(best.lines).amounts) break;
         }
       }
-      if (paddle && stronger(paddle, best)) best = { ...paddle, canvas };
-      return { lines: best.lines, text: best.text, w: best.canvas.width, h: best.canvas.height, dark: best.dark, canvas: best.canvas, ms: Math.round(performance.now() - t0) };
+      let reader: "new" | "backup" = "backup";
+      if (paddle && stronger(paddle, best)) { best = { ...paddle, canvas }; reader = "new"; }
+      return { lines: best.lines, text: best.text, w: best.canvas.width, h: best.canvas.height, dark: best.dark, canvas: best.canvas, ms: Math.round(performance.now() - t0), reader, newFailed };
     },
     stop() {
       stopped = true;
