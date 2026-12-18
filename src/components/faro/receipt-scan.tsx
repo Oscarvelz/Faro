@@ -25,7 +25,7 @@ import { ScanRewardsRow, saveScanRewards, scanRewards, type ScanRw } from "./car
 
 const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
 const BOOKS: ScanBook[] = ["subscription", "purchase", "expense-variable"];
-type Item = { name: string; stage: "wait" | "load" | "read" | "done" | "fail" | "fetch"; p: number; found: number; reader?: "new" | "backup"; newFailed?: boolean };
+type Item = { name: string; stage: "wait" | "load" | "read" | "done" | "fail" | "fetch"; p: number; found: number; reader?: "new" | "backup"; newFailed?: boolean; failWhy?: "open" | "reader" };
 type Card = {
   id: string; src: number; on: boolean; dup: boolean; book: ScanBook | "expense-fixed";
   concept: string; amount: string; currency: Currency; date: string; cadence: string; note: string;
@@ -174,6 +174,14 @@ export function ScanSheet({ files, from, onClose, onReview }: { files: File[]; f
         setItems((l) => l.map((x, j) => (j === i ? { ...x, stage: "load", p: 0 } : x)));
         try {
           const img = await scanner.read(files[i], (stage, p) => { if (live) setItems((l) => l.map((x, j) => (j === i ? { ...x, stage, p } : x))); });
+          // 1.3.921: the read itself now reports a total failure (fail)
+          // instead of throwing; the sheet marks the photo failed and
+          // keeps the reason, so the empty line below can say it plainly.
+          if (img.fail) {
+            if (!live) return;
+            setItems((l) => l.map((x, j) => (j === i ? { ...x, stage: "fail", p: 0, failWhy: img.fail } : x)));
+            return;
+          }
           const found = replace ? [] : scanRewards(img.lines, day, ledger);
           const rwAmounts = new Set(found.flatMap((x) => [parseAmount(x.amount), parseAmount(x.earned)]).filter((v): v is number => v != null));
           // The rewards figure itself is not a purchase: drop a draft that is only that line.
@@ -299,7 +307,7 @@ export function ScanSheet({ files, from, onClose, onReview }: { files: File[]; f
           ) : null}
           {done && backupIdx.length ? <p className="scn-note">{backupIdx.length === 1 ? L(lang, `La foto ${backupIdx[0] + 1} se leyó con el lector de respaldo.`, `Photo ${backupIdx[0] + 1} was read with the backup reader.`) : L(lang, `Las fotos ${photoList(backupIdx)} se leyeron con el lector de respaldo.`, `Photos ${photoList(backupIdx)} were read with the backup reader.`)}</p> : null}
           {done && allNew ? <p className="scn-note">{L(lang, "Leído con el lector nuevo.", "Read with the new reader.")}</p> : null}
-          {done && !pairs.length && !rws.length ? <p className="scn-empty">{L(lang, "No encontré montos. Prueba otra foto.", "No amounts found. Try another photo.")}</p> : null}
+          {done && !pairs.length && !rws.length ? <p className="scn-empty">{items.some((x) => x.failWhy === "open") ? L(lang, "Faro no pudo abrir esa foto. Prueba con otra foto del recibo.", "Faro could not open that photo. Try another photo of the receipt.") : items.some((x) => x.failWhy === "reader") ? L(lang, "Ningún lector pudo con esa foto. Prueba con otra, con más luz y el recibo plano.", "No reader could read that photo. Try another one, with more light and the receipt flat.") : L(lang, "No encontré montos. Prueba otra foto.", "No amounts found. Try another photo.")}</p> : null}
           {done && pairs.length ? <p className="scn-note">{L(lang, "Caen en la bandeja para revisarlos en la mesa.", "They land in the tray, to review at the table.")}</p> : null}
           {done && (pairs.length || rws.length) ? <p className="scn-note">{L(lang, "Las fotos no se guardan ni salen del teléfono.", "Photos are never kept or sent anywhere.")}</p> : null}
         </div>

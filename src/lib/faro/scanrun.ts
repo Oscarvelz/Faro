@@ -10,7 +10,7 @@ import { OCR_TIMEOUT_MS, withOcrTimeout } from "./ocrrun";
 import { openPaddle, paddleLines, paddleReady } from "./ppocr";
 
 export type ScanStage = "load" | "read" | "fetch";
-export type ScanImage = { lines: OcrLine[]; text: string; w: number; h: number; dark: boolean; canvas: HTMLCanvasElement; ms: number; reader: "new" | "backup"; newFailed: boolean };
+export type ScanImage = { lines: OcrLine[]; text: string; w: number; h: number; dark: boolean; canvas: HTMLCanvasElement; ms: number; reader: "new" | "backup"; newFailed: boolean; fail?: "open" | "reader" };
 
 /** The new reader's first download gets its own clock (1.3.920): 32 MB is
  * not a reading, and losing it against the 90 s reading timeout — in
@@ -23,17 +23,38 @@ type Worker = { recognize: (img: Blob, o?: unknown, out?: unknown) => Promise<{ 
 type Bbox = { x0: number; y0: number; x1: number; y1: number };
 type ScanData = { text: string; blocks?: { paragraphs: { lines: { text: string; bbox: Bbox; words: { text: string; bbox: Bbox }[] }[] }[] }[] | null };
 
-/** Colour copy of the picture, at most 1280 px wide / 2800 px tall (tall phone screenshots keep their text size). */
-async function draw(file: Blob): Promise<HTMLCanvasElement> {
-  const bmp = await createImageBitmap(file, { imageOrientation: "from-image" } as ImageBitmapOptions);
-  const k = Math.min(1, 1280 / bmp.width, 2800 / bmp.height);
+/** Colour copy of the picture, at most capW px wide / 2800 px tall (tall phone screenshots keep their text size).
+ * 1.3.921: three roads to the pixels. A phone's camera file can defeat the
+ * first decoder (a huge original, an orientation the bitmap path dislikes)
+ * while another road opens it fine; the read used to die with the first
+ * road and the sheet could only say «No se leyó». The bitmap with EXIF
+ * orientation goes first, the plain bitmap second, and an <img> over an
+ * object URL last; only when all three refuse is the photo unopenable,
+ * and that fact travels in the result (fail: "open") instead of a throw. */
+async function draw(file: Blob, capW = 1280): Promise<HTMLCanvasElement> {
+  let src: ImageBitmap | HTMLImageElement | null = null;
+  try { src = await createImageBitmap(file, { imageOrientation: "from-image" } as ImageBitmapOptions); } catch { src = null; }
+  if (!src) { try { src = await createImageBitmap(file); } catch { src = null; } }
+  if (!src) {
+    src = await new Promise<HTMLImageElement>((ok, no) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => { URL.revokeObjectURL(url); ok(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); no(new Error("foto-no-abre")); };
+      img.src = url;
+    });
+  }
+  const sw = src instanceof HTMLImageElement ? src.naturalWidth : src.width;
+  const sh = src instanceof HTMLImageElement ? src.naturalHeight : src.height;
+  if (!sw || !sh) throw new Error("foto-no-abre");
+  const k = Math.min(1, capW / sw, 2800 / sh);
   const c = document.createElement("canvas");
-  c.width = Math.max(1, Math.round(bmp.width * k));
-  c.height = Math.max(1, Math.round(bmp.height * k));
+  c.width = Math.max(1, Math.round(sw * k));
+  c.height = Math.max(1, Math.round(sh * k));
   const g = c.getContext("2d", { willReadFrequently: true })!;
   g.imageSmoothingQuality = "high";
-  g.drawImage(bmp, 0, 0, c.width, c.height);
-  bmp.close?.();
+  g.drawImage(src, 0, 0, c.width, c.height);
+  if (src instanceof ImageBitmap) src.close?.();
   return c;
 }
 
@@ -115,19 +136,7 @@ export async function openScanner(): Promise<Scanner> {
     }), OCR_TIMEOUT_MS, killWorker);
     if (stopped) { void worker.terminate().catch(() => {}); throw new Error("stopped"); }
   };
-  return {
-    async read(file, onProgress) {
-      if (stopped) throw new Error("stopped");
-      report = onProgress;
-      const t0 = performance.now();
-      const canvas = await draw(file);
-      const i = n++;
-      if (inject) {
-        onProgress("read", 1);
-        const text = inject[i] ?? inject[inject.length - 1] ?? "";
-        const lines = text.split(/\r?\n/).filter((x) => x.trim()).map((t) => ({ text: t.trim() }));
-        return { lines, text, w: canvas.width, h: canvas.height, dark: false, canvas, ms: 0, reader: "backup", newFailed: false };
-      }
+  const readDrawn = async (canvas: HTMLCanvasElement, t0: number, onProgress: (stage: ScanStage, p: number) => void): Promise<ScanImage> => {
       // 1.3.916 (Oscar, 2026-12-18): the new engine reads first. PP-OCRv6
       // (ppocr.ts) is a generation above the Tesseract stack below: on real
       // receipt photos it finds the words Tesseract misses, which is the
@@ -218,6 +227,34 @@ export async function openScanner(): Promise<Scanner> {
       let reader: "new" | "backup" = "backup";
       if (paddle && stronger(paddle, best)) { best = { ...paddle, canvas }; reader = "new"; }
       return { lines: best.lines, text: best.text, w: best.canvas.width, h: best.canvas.height, dark: best.dark, canvas: best.canvas, ms: Math.round(performance.now() - t0), reader, newFailed };
+  };
+  return {
+    async read(file, onProgress) {
+      if (stopped) throw new Error("stopped");
+      report = onProgress;
+      const t0 = performance.now();
+      const i = n++;
+      if (inject) {
+        const canvas = await draw(file).catch(() => document.createElement("canvas"));
+        onProgress("read", 1);
+        const text = inject[i] ?? inject[inject.length - 1] ?? "";
+        const lines = text.split(/\r?\n/).filter((x) => x.trim()).map((t) => ({ text: t.trim() }));
+        return { lines, text, w: canvas.width, h: canvas.height, dark: false, canvas, ms: 0, reader: "backup", newFailed: false };
+      }
+      // 1.3.921: a read that dies is tried once more on a smaller copy
+      // of the photo (960 px wide: about half the memory, still perfectly
+      // readable), and a read that dies twice says WHY in the result
+      // (fail) instead of throwing into the sheet's old silence: "open"
+      // when no road could open the photo at all, "reader" when the
+      // photo opened and both readers died on it.
+      let fail: "open" | "reader" = "reader";
+      for (const cap of [1280, 960]) {
+        let canvas: HTMLCanvasElement;
+        try { canvas = await draw(file, cap); } catch { fail = "open"; continue; }
+        try { return await readDrawn(canvas, t0, onProgress); } catch { if (stopped) throw new Error("stopped"); fail = "reader"; }
+      }
+      const blank = document.createElement("canvas");
+      return { lines: [], text: "", w: 0, h: 0, dark: false, canvas: blank, ms: Math.round(performance.now() - t0), reader: "backup", newFailed: true, fail };
     },
     stop() {
       stopped = true;

@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.921",
+    date: "2026-12-18",
+    level: "menor",
+    topic: "escanear",
+    title: { es: "Si una foto no se puede leer, Faro te dice por qué", en: "If a photo cannot be read, Faro now tells you why" },
+    points: {
+      es: [
+        "Faro abre las fotos grandes del teléfono por más caminos que antes, y si una lectura falla lo intenta otra vez con la foto en tamaño menor antes de rendirse. Y si aun así no se puede, la hoja lo dice en claro: que la foto no se pudo abrir, o que ningún lector pudo con ella, en vez de un «No se leyó» sin explicación.",
+      ],
+      en: [
+        "Faro now opens large phone photos through more paths than before, and if a read fails it tries once more with the photo at a smaller size before giving up. And if it still cannot be read, the sheet says so plainly: that the photo could not be opened, or that no reader could read it, instead of an unexplained «Not read».",
+      ],
+    },
+  },
+  {
     version: "1.3.920",
     date: "2026-12-18",
     level: "menor",
