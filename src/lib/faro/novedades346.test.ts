@@ -126,9 +126,13 @@ test("346 · el anuncio: una sola tarjeta, la grande más nueva sin ver", () => 
   // tomó el traslado), y la expectativa vieja pasó por el tope, el mismo
   // accidente de la 408 que este archivo ya narra; la batería entera del
   // Constructor la cazó y la dejó nombrada a esta línea.
-  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.917");
+  // ENMIENDA 1.3.923: la cadena sigue — la 1.3.923 («Tus preguntas: el
+  // Asesor ahora guarda sus respuestas», grande, orden de Oscar del
+  // 2026-12-18) es la grande más nueva; la 918 y la 920 a la 922
+  // nacieron menores. La expectativa de abajo nombra la 923.
+  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.923");
   // Desde la 342 (menor): la grande más nueva del tramo es una sola, no una pila.
-  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.917");
+  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.923");
   // El tramo (seen, current] no incluye lo ya visto ni lo futuro.
   const tramo = newsBetween("1.3.340", "1.3.344").map((n) => n.version);
   assert.deepEqual(tramo, ["1.3.344", "1.3.343", "1.3.342"]);

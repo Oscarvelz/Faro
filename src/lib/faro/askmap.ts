@@ -622,6 +622,7 @@ export const FUNCTION_TOPIC: Record<string, string> = {
   "asesor.trato": "asesor",
   "asesor.escenarios": "asesor",
   "asesor.aprender": "preguntar-asesor",
+  "registro": "tus-preguntas",
   "account.name": "nombre",
   "inbox.link": "compartir",
   "ajustes.exportar": "exportar",

@@ -50,6 +50,38 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.923",
+    date: "2026-12-18",
+    level: "grande",
+    topic: "asesor",
+    title: { es: "Tus preguntas: el Asesor ahora guarda sus respuestas", en: "Your questions: the Advisor now keeps its answers" },
+    points: {
+      es: [
+        "Cada respuesta del Asesor queda guardada en una página nueva, Tus preguntas, con tu pregunta, la respuesta tal como se dio y su fecha. La abres con el icono de historial en la cabecera del Asesor.",
+        "Puedes fijar las respuestas que quieras vigilar, buscar entre ellas, exportarlas y borrar las que ya no quieras: si borras una, el Asesor la olvida de verdad. Y si le preguntas «¿qué monto me diste el martes?», te contesta desde lo guardado, con la respuesta de ese día.",
+      ],
+      en: [
+        "Every answer from the Advisor is now kept on a new page, Your questions, with your question, the answer exactly as it was given, and its date. You open it with the history icon in the Advisor's header.",
+        "You can pin the answers you want to keep an eye on, search through them, export them, and delete the ones you no longer want: if you delete one, the Advisor truly forgets it. And if you ask «what amount did you give me on Tuesday?», it answers from what is saved, with that day's answer.",
+      ],
+    },
+  },
+  {
+    version: "1.3.922",
+    date: "2026-12-18",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Si le pides al Asesor que anote algo, ya no te contesta como si fuera una pregunta", en: "If you ask the Advisor to note something down, it no longer answers as if it were a question" },
+    points: {
+      es: [
+        "Cuando le dices al Asesor «anota que pagué tanto» o «guarda esto», a veces contestaba con los datos de tu libro como si le hubieras preguntado otra cosa. Ahora reconoce que le estás pidiendo un apunte y deja ese turno para la hoja de apuntes, como debe ser.",
+      ],
+      en: [
+        "When you told the Advisor «note that I paid this much» or «save this», it sometimes answered with your book's figures as if you had asked something else. It now recognizes that you are asking for a note to be written and leaves that turn to the note sheet, as it should.",
+      ],
+    },
+  },
+  {
     version: "1.3.921",
     date: "2026-12-18",
     level: "menor",

@@ -1283,6 +1283,37 @@ export function isLedgerDeep(x: unknown): x is LedgerState {
       if (!aliasShapeOk(p)) return false;
     }
   }
+  // askRecord (Tus preguntas, 1.3.923): si está, es la lista de
+  // entradas del registro con su forma entera — pregunta y respuesta
+  // literales en texto, la clave con su familia, y las cifras con
+  // rótulo y monto finito. Una entrada torcida tumba el pack entero,
+  // como toda corrupción de campo desde la 1.3.166: el registro es
+  // memoria citada, y una memoria torcida no se repara en silencio.
+  if (s.askRecord !== undefined) {
+    if (!Array.isArray(s.askRecord)) return false;
+    for (const e of s.askRecord as unknown[]) {
+      if (!isObjD(e)) return false;
+      if (!isStrD(e.id) || !isStrD(e.at) || !isStrD(e.day) || !isStrD(e.q) || !isStrD(e.verdict)) return false;
+      if (e.note !== null && e.note !== undefined && !isStrD(e.note)) return false;
+      if (!isObjD(e.key) || !isStrD((e.key as { family?: unknown }).family) || !Array.isArray((e.key as { source?: unknown }).source)) return false;
+      if (!Array.isArray(e.figures)) return false;
+      for (const f of e.figures as unknown[]) {
+        if (!isObjD(f) || !isStrD((f as { label?: unknown }).label) || !isFinD((f as { minor?: unknown }).minor)) return false;
+      }
+      if (e.currency !== undefined && e.currency !== null && e.currency !== "NIO" && e.currency !== "USD") return false;
+      if (e.pinned !== undefined && typeof e.pinned !== "boolean") return false;
+    }
+  }
+  if (s.askRecordGone !== undefined) {
+    if (!Array.isArray(s.askRecordGone)) return false;
+    for (const g of s.askRecordGone as unknown[]) {
+      if (!isObjD(g) || !isStrD((g as { day?: unknown }).day) || !isFinD((g as { n?: unknown }).n)) return false;
+    }
+  }
+  if (s.askRecordKeepDays !== undefined && !isFinD(s.askRecordKeepDays)) return false;
+  if (s.askRecordCleaned !== undefined) {
+    if (!isObjD(s.askRecordCleaned) || !isStrD((s.askRecordCleaned as { at?: unknown }).at) || !isFinD((s.askRecordCleaned as { n?: unknown }).n)) return false;
+  }
   // noticeRules (las formas silenciadas de la billetera, Ola 8): si
   // está, es una lista de reglas con su llave, su app y su etiqueta —
   // la forma se juzga entera y el lector (noticeRulesOf) además filtra

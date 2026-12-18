@@ -949,6 +949,42 @@ export type NoticeRule = {
   at: string;
 };
 
+/** Una cifra del registro: el rótulo tal como la respuesta lo nombró y
+ * su monto en menores, tal como la maquinaria lo produjo. */
+export type AskFigure = { label: string; minor: number };
+/** La clave de una lectura, en forma llana y estable: qué familia la
+ * produjo, qué se leyó, con qué período o meses, y bajo qué filtro.
+ * Dos respuestas con la misma clave son la misma lectura en días
+ * distintos: eso sostiene la serie, la fijada y el «ya preguntaste». */
+export type AskKey = {
+  family: string;
+  source: string[];
+  period?: { kind: "month"; key: string; label: string } | { kind: "range"; from: string; to: string; label: string } | { kind: "year"; year: string; label: string } | null;
+  months?: [string, string] | null;
+  filterLabel?: string | null;
+};
+/** Una entrada de Tus preguntas: un intercambio completado con el
+ * Asesor, literal en los dos sentidos. */
+export type AskEntry = {
+  id: string;
+  /** Fecha y hora del intercambio (ISO, hora local del aparato). */
+  at: string;
+  /** El día local, YYYY-MM-DD: agrupa la lista y contesta la memoria. */
+  day: string;
+  /** La pregunta literal, tal como la caja la entregó al motor. */
+  q: string;
+  /** La respuesta literal: el veredicto tal como se presentó. */
+  verdict: string;
+  /** La nota de la respuesta, si la traía. */
+  note: string | null;
+  key: AskKey;
+  /** Las cifras sobre las que la respuesta se sostuvo. */
+  figures: AskFigure[];
+  /** La moneda de las cifras cuando el resultado la nombraba. */
+  currency: Currency | null;
+  pinned?: boolean;
+};
+
 export type LedgerState = {
   v: 1;
   structure: Structure;
@@ -1026,6 +1062,28 @@ export type LedgerState = {
    * cifra. Fuera de months: ningún total los lee. Ausente en libros
    * viejos = nada aprendido. Viaja con el libro (D1). */
   askPatterns?: LearnedAlias[];
+  /** Tus preguntas (1.3.923): el registro de las respuestas del Asesor,
+   * gobernado por el usuario. Cada entrada guarda la pregunta literal,
+   * la respuesta literal tal como se dio, su fecha, la clave de la
+   * lectura que la produjo y las cifras sobre las que se sostuvo —
+   * tomadas de la misma maquinaria que las produjo, nunca raspadas del
+   * texto. Vive fuera de months: ningún total lo lee. El registro
+   * certifica lo que el Asesor DIJO, nunca lo que fue verdad. Borrar
+   * una entrada la olvida en todas partes; el borrado deja solo una
+   * lápida sin contenido en askRecordGone. Ausente en libros viejos =
+   * registro vacío. Viaja con el libro (D1). Ver askrecord.ts. */
+  askRecord?: AskEntry[];
+  /** Las lápidas del registro: el día y cuántas entradas se fueron
+   * (borradas o limpiadas), sin contenido ninguno. Son lo único que
+   * permite decir «eso ya no está en tus preguntas» sin fingir que se
+   * recuerda lo borrado, y distinguirlo de «no me preguntaste nada». */
+  askRecordGone?: { day: string; n: number }[];
+  /** La regla de limpieza del registro, en días (7 | 30 | 90).
+   * Ausente = para siempre, el defecto asentado. */
+  askRecordKeepDays?: number;
+  /** La última limpieza automática, para que la página la cuente una
+   * vez («se limpiaron N»): la página la lee y la gasta. */
+  askRecordCleaned?: { at: string; n: number };
   /** Loans received (Nov 2026). Missing in older ledgers and backups (= none). */
   loans?: Loan[];
   /** Money the user lent (Me deben, 1.3.92; device-only before). Abonos are income lines with `lentId`. See debts.ts. */

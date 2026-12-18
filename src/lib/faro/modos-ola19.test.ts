@@ -575,6 +575,26 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // a guardada por esa negativa nueva, no por mudanza de casa: siguen
   // siendo la palabra del usuario sobre su propio almacén.
   "components/faro/ask-box.tsx|commitGuarded|askPatternsOf|—": ["guardada", 2],
+  // 1.3.923 (Tus preguntas): el registro de la respuesta — la caja
+  // re-lee el almacén dentro de la receta (askRecordOf, la lectura
+  // desconfiada) y asienta la entrada con appendEntry por la puerta
+  // GUARDADA: puede negarse — si la respuesta no es registrable o la
+  // entrada ya vive, no hay cambio y no se deja marco por un no-acto.
+  "components/faro/ask-box.tsx|commitGuarded|askRecordOf|appendEntry": ["guardada", 1],
+  // 1.3.923 (Tus preguntas): la limpieza automática al abrir la
+  // página — cleanRecord cobra solo lo vencido y no fijado, y se
+  // niega (null) cuando no hay nada que limpiar: puerta GUARDADA.
+  "components/faro/ask-record.tsx|commitGuarded|cleanRecord|—": ["guardada", 1],
+  // 1.3.923 (Tus preguntas): las dos escrituras planas de la página
+  // — consumir el aviso de la limpieza y asentar el plazo de guardado
+  // — son la palabra del usuario sobre su propio registro por la
+  // puerta ordinaria: siempre aterrizan, no se niegan.
+  "components/faro/ask-record.tsx|commit|inline|—": ["aterrizaje", 2],
+  // 1.3.923 (Tus preguntas): fijar y borrar desde la página —
+  // setPinned y removeEntry se niegan (null) si la entrada ya no
+  // vive: puerta GUARDADA, como la captura en la caja.
+  "components/faro/ask-record.tsx|commitGuarded|setPinned|—": ["guardada", 1],
+  "components/faro/ask-record.tsx|commitGuarded|removeEntry|—": ["guardada", 1],
   // 1.3.383 (Ola 17): el conteo de usos de un patrón que disparó —
   // touchAlias dentro de la receta de la caja. Contar un uso jamás se
   // niega ni crea un patrón: mide la vida de uno ya confirmado.

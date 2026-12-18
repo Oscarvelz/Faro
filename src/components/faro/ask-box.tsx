@@ -69,8 +69,11 @@
  * emitido resuelva a un tema con ruta.
  */
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Compass, CreditCard, LogIn, LogOut, PiggyBank, Scale, Send, Settings, ThumbsDown, ThumbsUp, Wallet, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Compass, CreditCard, History, LogIn, LogOut, PiggyBank, Scale, Send, Settings, ThumbsDown, ThumbsUp, Wallet, X } from "lucide-react";
 import { answerBankQuestion, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
+import { appendEntry, askRecordOf, entryDateLabel, entryFromResult, latestOfKey } from "@/lib/faro/askrecord";
+import type { AskEntry } from "@/lib/faro/types";
+import { AskRecordPage } from "./ask-record";
 import { parsePrograma, parseRelato, parseRelatoRespuesta, programaCadenceText, type ProgramaResult, type RelatoDraft, type RelatoResult } from "@/lib/faro/relato";
 import { parseOrden, parseOrdenRespuesta, type OrdenResult } from "@/lib/faro/orden";
 import { applyOrdenDraft } from "@/lib/faro/orden-settle";
@@ -195,6 +198,15 @@ export function AskBox() {
   const [text, setText] = useState("");
   const [result, setResult] = useState<BankResult | null>(null);
   const [asked, setAsked] = useState("");
+  // TUS PREGUNTAS (1.3.923): la página del registro vive como vista de
+  // la propia caja — abrirla no toca el estado de la conversación, y
+  // volver la deja tal como estaba, por construcción. El eco es la
+  // respuesta anterior de la misma lectura, citada bajo la fresca.
+  const [recOpen, setRecOpen] = useState(false);
+  const [recFocus, setRecFocus] = useState<string | null>(null);
+  const [echo, setEcho] = useState<AskEntry | null>(null);
+  const [taught, setTaught] = useState(false);
+  const pendingEchoRef = useRef<AskEntry | null>(null);
   // 2026-12-04 · EL OÍDO (vara partida): cuando la cascada se abstiene,
   // el oído del teléfono oye la familia; Faro contesta su pregunta
   // canónica con «Entendí:» y deja 2–3 tarjetas para corregir.
@@ -773,6 +785,30 @@ export function AskBox() {
         const hit = aliasIn(patterns, foldQ(clean));
         if (hit) commit((s) => ({ ...s, askPatterns: touchAlias(askPatternsOf(s), hit.word) }), L("Pregunta al Asesor", "Asked the Advisor"));
       }
+      // TUS PREGUNTAS (1.3.923): el intercambio completado se escribe
+      // en el registro, desde el resultado FINAL ya tejido (el
+      // veredicto tal como se presenta), por la puerta guardada: la
+      // entrada se construye dentro del commit contra el estado vivo.
+      // Y si la misma lectura ya se preguntó antes, la respuesta
+      // fresca lleva su eco: la anterior, con su fecha y su puerta.
+      const recEntry = entryFromResult(clean, r, new Date());
+      if (recEntry) {
+        const before = askRecordOf(session.ledger);
+        const prev = pendingEchoRef.current ?? latestOfKey(before, recEntry.key, recEntry.at);
+        pendingEchoRef.current = null;
+        setEcho(prev);
+        if (before.length === 0 && !localStorage.getItem("faro.askrec.taught")) {
+          localStorage.setItem("faro.askrec.taught", "1");
+          setTaught(true);
+        } else setTaught(false);
+        commitGuarded((s) => {
+          const live = askRecordOf(s);
+          return live.some((e) => e.id === recEntry.id) ? null : appendEntry(s, recEntry);
+        }, L("Pregunta al Asesor", "Asked the Advisor"));
+      } else {
+        setEcho(null);
+        setTaught(false);
+      }
     }
     setText(""); // al preguntar, la caja se contrae (348)
   }
@@ -1040,6 +1076,9 @@ export function AskBox() {
         <span className="ask-ico" aria-hidden><Compass size={16} /></span>
         <strong>{askTitle(lang, advisorName)}</strong>
         <Hint topic="preguntar-asesor" />
+        <button type="button" className="ask-gear" data-anchor="ask-record-open" aria-label={L("Tus preguntas", "Your questions")} onClick={() => { setRecFocus(null); setRecOpen(true); }}>
+          <History size={15} />
+        </button>
         {has("settings.ask-presets") && presetsTopic?.go ? (
           <button type="button" className="ask-gear" data-anchor="ask-presets-gear" aria-label={L("Ajustar las preguntas a la mano", "Adjust the questions at hand")} onClick={() => goTopic(presetsTopic.id, presetsTopic.go!, "preguntar-asesor")}>
             <Settings size={15} />
@@ -1506,6 +1545,31 @@ export function AskBox() {
               toca el libro ni sale del teléfono. */}
           <AnswerVote q={asked} family={result.family} lang={lang} />
         </div>
+      ) : null}
+      {/* TUS PREGUNTAS (1.3.923): el eco de la misma lectura — la
+          respuesta anterior, con su fecha, bajo la fresca, y su puerta
+          a la entrada exacta del registro. Y la línea de enseñanza de
+          una sola vez, bajo la primera respuesta guardada. */}
+      {result?.kind === "answer" && echo ? (
+        <button type="button" className="ask-echo" data-anchor="ask-echo" onClick={() => { setRecFocus(echo.id); setRecOpen(true); }}>
+          <History size={13} aria-hidden /> <span>{L(`Ya preguntaste esto el ${entryDateLabel(echo, lang)}: ${echo.verdict}`, `You already asked this on ${entryDateLabel(echo, lang)}: ${echo.verdict}`)}</span>
+        </button>
+      ) : null}
+      {result?.kind === "answer" && taught ? (
+        <button type="button" className="ask-taught" data-anchor="ask-taught" onClick={() => { setTaught(false); setRecFocus(null); setRecOpen(true); }}>
+          {L("Quedó guardada en Tus preguntas.", "Saved in Your questions.")}
+        </button>
+      ) : null}
+      {recOpen && session ? (
+        <AskRecordPage
+          focusId={recFocus}
+          onClose={() => setRecOpen(false)}
+          onReask={(e) => { pendingEchoRef.current = e; setRecOpen(false); ask(e.q); }}
+          reAskEntry={(e) => {
+            const r = answerBankQuestion(session.ledger, key, lang, names, e.q, ctx(), todayLocal());
+            return entryFromResult(e.q, r, new Date());
+          }}
+        />
       ) : null}
       {greet && !result && !caps && !relato && !programa && !orden && !crear ? (
         <p className="ask-greet" data-anchor="ask-greet">{greet}</p>

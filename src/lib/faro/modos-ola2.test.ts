@@ -490,6 +490,13 @@ describe("ola2 · cerca estructural: todo componente de cara nombra al sistema d
   // familia (1) — pinta la foto congelada que bitacora.tsx (que sí
   // nombra el sistema) le entrega; no decide nada de modo y su única
   // escritura es la descarga de la tarjeta visible.
+  // ENMIENDA 1.3.923 (Tus preguntas): ask-record.tsx entra por la
+  // familia (1) — es la página del registro de las respuestas del
+  // Asesor: el registro es el mismo en todo modo (nace de las
+  // respuestas, que ningún modo filtra), no decide nada de modo y
+  // sus escrituras (fijar, borrar, guardar-por) viajan por los
+  // commits guardados del proveedor; su cara madre, ask-box.tsx,
+  // nombra el sistema por sus asientos.
   const EXEMPT = [
     "bank-figure.tsx", "bank-guides.tsx", "bank-import.tsx", "bank-mark.tsx", "bank-pick.tsx",
     "bank-settings.tsx", "battery-row.tsx", "book-side.tsx", "card-art.tsx", "card-catalog-pick.tsx", "category-gate.tsx",
@@ -497,7 +504,7 @@ describe("ola2 · cerca estructural: todo componente de cara nombra al sistema d
     "icons.tsx", "manual-figure.tsx", "manual-text.tsx", "rewards-real.tsx",
     "sample-mode.tsx", "selection.tsx", "shared-view.tsx", "signature.tsx", "slip-apply.tsx", "stmt-scan.tsx", "sub-presets.tsx",
     "passive-folios.tsx", "to-top.tsx", "ui.tsx",
-    "panel.tsx", "papelera-fold.tsx", "queda-card.tsx", "bitacora-v2.tsx",
+    "panel.tsx", "papelera-fold.tsx", "queda-card.tsx", "bitacora-v2.tsx", "ask-record.tsx",
   ];
   const NAMES_SYSTEM = /has\("|hasFeature|modeOf|modeReaches|featureForGo|topicMode|bookMode|modeRank|modeImpact|unlockedGroups|settings\.mode|lib\/faro\/mode/;
 
