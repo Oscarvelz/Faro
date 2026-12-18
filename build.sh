@@ -6,6 +6,6 @@ python3 tools/stamp-version.py
 npx vite build -c vite.spa.config.ts
 cd dist
 rm -rf __grok og.jpg
-ls | grep -v -e '^sw.js$' -e '^precache.json$' -e '^pdftext-' -e '^pdf\.worker' -e '^ocr$' -e '^oido$' -e '^ocrrun-' -e '^legal$' | python3 -c "import sys,json;print(json.dumps(['./'+l.strip() for l in sys.stdin if l.strip()]))" > precache.json
+ls | grep -v -e '^sw.js$' -e '^precache.json$' -e '^pdftext-' -e '^pdf\.worker' -e '^ocr$' -e '^ocr2$' -e '^oido$' -e '^ocrrun-' -e '^legal$' | python3 -c "import sys,json;print(json.dumps(['./'+l.strip() for l in sys.stdin if l.strip()]))" > precache.json
 touch .nojekyll
 ls -la
