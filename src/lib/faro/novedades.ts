@@ -50,6 +50,68 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.917",
+    date: "2026-12-18",
+    level: "grande",
+    topic: "escanear",
+    title: { es: "Un lector de recibos nuevo y mucho más capaz", en: "A new, far more capable receipt reader" },
+    points: {
+      es: [
+        "Faro estrena un lector de recibos de otra generación: las fotos reales (recibos inclinados, con letra pequeña, borrosos o ya desvanecidos) se leen enteras y con sus montos, donde el lector anterior se rendía.",
+        "La lectura sigue haciéndose completa en tu teléfono: ninguna foto sale de tu aparato. La primera vez que escanees se descargará el lector nuevo, unos 32 MB, y quedará guardado para las próximas veces.",
+      ],
+      en: [
+        "Faro gets a receipt reader of another generation: real photos (tilted receipts, small print, blurry or faded) are read whole, with their amounts, where the previous reader gave up.",
+        "Reading still happens entirely on your phone: no photo ever leaves your device. The first time you scan, the new reader will download, about 32 MB, and stay saved for next time.",
+      ],
+    },
+  },
+  {
+    version: "1.3.916",
+    date: "2026-12-18",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor cambia de corte y desenlaza la comparación", en: "The Advisor switches the cut and settles the comparison" },
+    points: {
+      es: [
+        "Cuando el Asesor te contesta algo, ahora puedes seguir con «¿y en la tarjeta?», «solo mantenimiento», «¿y el sábado?» o «sin contar lo guardado» y te corre la misma cuenta con ese cambio. Y si te comparó dos meses o dos días, puedes pedir «¿la diferencia?» o «¿cuál fue más?» y te da el desenlace con sus cifras.",
+      ],
+      en: [
+        "When the Advisor answers you, you can now follow up with \"and on the card?\", \"just maintenance\", \"and on Saturday?\" or \"not counting savings\" and it runs the same count with that change. And if it compared two months or two days for you, you can ask \"the difference?\" or \"which was more?\" and it gives you the outcome with its figures.",
+      ],
+    },
+  },
+  {
+    version: "1.3.915",
+    date: "2026-12-18",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor completa la cifra cuando la pides", en: "The Advisor completes the figure when you ask" },
+    points: {
+      es: [
+        "Cuando el Asesor te contesta algo y sigues con un «¿cuánto?» o un «¿y cuánto falta?», ya no se queda callado: busca en tu libro la cifra de lo que venían hablando y te la da. Si le debes a alguien y preguntas cuánto llevas pagado, te dice también el otro lado: lo que ya pagaste y lo que te falta.",
+      ],
+      en: [
+        "When the Advisor answers you and you follow up with a \"how much?\" or a \"how much is left?\", it no longer stays silent: it looks up the figure for what you were talking about in your book and gives it to you. If you owe someone and ask how much you have paid, it also tells you the other side: what you already paid and what is still missing.",
+      ],
+    },
+  },
+  {
+    version: "1.3.914",
+    date: "2026-12-18",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor dice cuando algo no está en tu libro", en: "The Advisor says when something is not in your book" },
+    points: {
+      es: [
+        "Antes el Asesor se quedaba callado cuando preguntabas por algo que no llevas anotado. Ahora te lo dice con claridad: si preguntas cuánto te falta para una meta que no has declarado, cuánto te debe alguien que no aparece en tu libro o cuánto pagaste de intereses, responde que eso no está en tu libro y te muestra lo que sí llevas.",
+      ],
+      en: [
+        "The Advisor used to stay silent when you asked about something you do not keep in your book. Now it tells you plainly: if you ask how much is left toward a goal you have not declared, how much someone who is not in your book owes you, or how much interest you paid, it answers that it is not in your book and shows you what you do have.",
+      ],
+    },
+  },
+  {
     version: "1.3.913",
     date: "2026-12-18",
     level: "menor",

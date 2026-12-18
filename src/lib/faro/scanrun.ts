@@ -7,6 +7,7 @@
 import { readStrength, type OcrBox, type OcrLine } from "./receiptparse";
 import { shrinkIcon } from "./icon";
 import { OCR_TIMEOUT_MS, withOcrTimeout } from "./ocrrun";
+import { paddleLines } from "./ppocr";
 
 export type ScanStage = "load" | "read";
 export type ScanImage = { lines: OcrLine[]; text: string; w: number; h: number; dark: boolean; canvas: HTMLCanvasElement; ms: number };
@@ -119,6 +120,26 @@ export async function openScanner(): Promise<Scanner> {
         const lines = text.split(/\r?\n/).filter((x) => x.trim()).map((t) => ({ text: t.trim() }));
         return { lines, text, w: canvas.width, h: canvas.height, dark: false, canvas, ms: 0 };
       }
+      // 1.3.916 (Oscar, 2026-12-18): the new engine reads first. PP-OCRv6
+      // (ppocr.ts) is a generation above the Tesseract stack below: on real
+      // receipt photos it finds the words Tesseract misses, which is the
+      // failure Oscar kept hitting on his own receipts. It reads the colour
+      // picture as it stands (no greyscale, no segmentation modes) and its
+      // lines arrive already assembled by geometry. When it finds an amount,
+      // the old stack never even boots. When it cannot run, or finds no
+      // amount, the whole ladder below still runs as before — it remains the
+      // only path that turns a sideways picture — and the stronger read wins.
+      onProgress("load", 0);
+      let paddle: { lines: OcrLine[]; text: string; dark: boolean } | null = null;
+      try {
+        const lines = await withOcrTimeout(paddleLines(canvas), OCR_TIMEOUT_MS, () => {});
+        if (stopped) throw new Error("stopped");
+        paddle = { lines, text: lines.map((l) => l.text).join("\n"), dark: false };
+      } catch { paddle = null; }
+      if (paddle && readStrength(paddle.lines).amounts) {
+        onProgress("read", 1);
+        return { lines: paddle.lines, text: paddle.text, w: canvas.width, h: canvas.height, dark: false, canvas, ms: Math.round(performance.now() - t0) };
+      }
       if (!worker) { onProgress("load", 0); await boot(); }
       const readCanvas = async (c: HTMLCanvasElement, psm: "6" | "3") => {
         await withOcrTimeout(worker!.setParameters({ tessedit_pageseg_mode: psm }), OCR_TIMEOUT_MS, killWorker);
@@ -171,6 +192,7 @@ export async function openScanner(): Promise<Scanner> {
           if (readStrength(best.lines).amounts) break;
         }
       }
+      if (paddle && stronger(paddle, best)) best = { ...paddle, canvas };
       return { lines: best.lines, text: best.text, w: best.canvas.width, h: best.canvas.height, dark: best.dark, canvas: best.canvas, ms: Math.round(performance.now() - t0) };
     },
     stop() {
