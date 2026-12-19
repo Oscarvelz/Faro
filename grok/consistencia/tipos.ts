@@ -21,7 +21,10 @@ export type ClaseHallazgo =
   | 'monto_roto'
   | 'remesa_sin_direccion'
   | 'cuenta_en_dos_monedas'
-  | 'prestamo_sin_nombre';
+  | 'prestamo_sin_nombre'
+  | 'mover_sin_pareja'
+  | 'piernas_con_monto_distinto'
+  | 'abono_que_pasa';
 
 export type SeveridadHallazgo = 'hecho' | 'sospecha';
 
@@ -33,7 +36,7 @@ export type Hallazgo = {
   detalle: string;
 };
 
-/** Orden canónico de clases (1..8). El desempate interno es por `lineas`. */
+/** Orden canónico de clases (1..11). El desempate interno es por `lineas`. */
 export const ORDEN_CLASES: readonly ClaseHallazgo[] = [
   'duplicada_exacta',
   'duplicada_cercana',
@@ -43,6 +46,9 @@ export const ORDEN_CLASES: readonly ClaseHallazgo[] = [
   'remesa_sin_direccion',
   'cuenta_en_dos_monedas',
   'prestamo_sin_nombre',
+  'mover_sin_pareja',
+  'piernas_con_monto_distinto',
+  'abono_que_pasa',
 ];
 
 /**

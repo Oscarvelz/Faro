@@ -91,3 +91,26 @@ export function montoEsFinito(monto: unknown): monto is number {
 export function montoEstaRoto(monto: unknown): boolean {
   return typeof monto !== 'number' || !Number.isFinite(monto) || monto <= 0;
 }
+
+/**
+ * Clave de entidad o cuenta: recorte, minúsculas, sin acentos, espacios colapsados.
+ * `Visa` y `vísa` coinciden.
+ */
+export function claveNormalizada(valor: unknown): string {
+  return comoCadena(valor)
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * `a` es estrictamente mayor que `b` más allá del ruido IEEE-754.
+ * `20.3` frente a `10.1 + 10.2` no cuenta como exceso.
+ */
+export function mayorQueConHolgura(a: number, b: number): boolean {
+  if (!(a > b)) return false;
+  const escala = Math.max(1, Math.abs(a), Math.abs(b));
+  return a - b > 1e-9 * escala;
+}
