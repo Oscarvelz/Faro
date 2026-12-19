@@ -43,7 +43,8 @@ export interface Opciones {
   readonly tasas?: readonly Tasa[];
 }
 
-export type Forma = 'ritmo' | 'parte' | 'diferencia';
+/** D1 ritmo, D2 parte, D3 diferencia (tajada 1); D4 proyección, D5 meta (tajada 2). */
+export type Forma = 'ritmo' | 'parte' | 'diferencia' | 'proyeccion' | 'meta';
 
 export type Idioma = 'es' | 'en';
 
@@ -65,7 +66,13 @@ export type DatoFaltante =
   | 'historial'
   | 'tasa'
   /** D2: el total es cero o no está en el libro. */
-  | 'total';
+  | 'total'
+  /** D4 (tajada 2): la frase no dice hasta cuándo proyectar, o no se resuelve. */
+  | 'horizonte'
+  /** D5 (tajada 2): la frase no dice la cifra de la meta. */
+  | 'meta'
+  /** D5 (tajada 2): la frase no dice para cuándo, no se resuelve, o ya pasó. */
+  | 'fecha';
 
 export interface Faltante {
   readonly dato: DatoFaltante;
@@ -155,7 +162,60 @@ export interface ResultadoDiferencia extends Comunes {
   readonly sentido: 'mas' | 'menos';
 }
 
-export type ResultadoCalculado = ResultadoRitmo | ResultadoParte | ResultadoDiferencia;
+// ---------------------------------------------------------------- tajada 2: la proyección
+
+/** El horizonte de una proyección: un número de meses, o los días de mañana a una fecha (o N días/semanas). */
+export interface Horizonte {
+  readonly tipo: 'meses' | 'dias';
+  readonly n: number;
+  /** El trozo de la frase que lo dio, normalizado. */
+  readonly texto: string;
+  /** Fecha final, inclusive, cuando el horizonte llega a una fecha. */
+  readonly hasta?: string;
+}
+
+/**
+ * La base de toda proyección: sin ella la cifra no sale. La ventana medida, lo que sumó, el ritmo usado
+ * (por mes o por día), la división de la D1 que lo dio y el horizonte.
+ */
+export interface BaseProyeccion {
+  readonly ventana: Ventana;
+  readonly total: Dinero;
+  readonly lineas: number;
+  readonly ritmo: Dinero;
+  readonly ritmoPor: 'mes' | 'dia';
+  readonly division: 'meses' | 'dias';
+  readonly meses?: number;
+  readonly horizonte: Horizonte;
+}
+
+export interface ResultadoProyeccion extends Comunes {
+  readonly forma: 'proyeccion';
+  /** Siempre true: esta cifra es una proyección, no una cifra del libro. */
+  readonly esProyeccion: true;
+  readonly proyectada: Dinero;
+  readonly base: BaseProyeccion;
+}
+
+export interface ResultadoMeta extends Comunes {
+  readonly forma: 'meta';
+  readonly esProyeccion: true;
+  readonly veredicto: 'llega' | 'no_llega';
+  readonly meta: Dinero;
+  /** La fecha de la meta, 'AAAA-MM-DD', resuelta contra hoy. */
+  readonly fecha: string;
+  /** El ahorro asentado hasta hoy que casa con las marcas. */
+  readonly acumulado: { readonly cifra: Dinero; readonly lineas: number };
+  /** acumulado + ritmo × horizonte. */
+  readonly proyectada: Dinero;
+  /** llega: proyectada − meta. */
+  readonly margen?: Dinero;
+  /** no llega: meta − proyectada. */
+  readonly falta?: Dinero;
+  readonly base: BaseProyeccion;
+}
+
+export type ResultadoCalculado = ResultadoRitmo | ResultadoParte | ResultadoDiferencia | ResultadoProyeccion | ResultadoMeta;
 
 export interface ResultadoFaltaDato {
   readonly estado: 'falta_dato';

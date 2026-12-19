@@ -104,14 +104,18 @@ export type LecturaVentana =
  * D1 y D2: una sola ventana. La de la frase si nombra un periodo; ninguna → los tres meses
  * completos antes del mes de hoy; un periodo que no se fija, uno elíptico o dos periodos → falta el periodo.
  */
-export function ventanaUnica(ctx: Contexto): LecturaVentana {
-  const ps = leerPeriodos(ctx.n, ctx.hoy);
+export function ventanaUnica(ctx: Contexto, excluir: readonly string[] = []): LecturaVentana {
+  // Tajada 2: los trozos de horizonte o fecha de meta se quitan antes de leer la ventana. Sin `excluir`
+  // (las formas D1 y D2) la lectura es la misma de la tajada 1.
+  let n = ctx.n;
+  for (const x of excluir) if (x) n = n.split(x).join(' ');
+  const ps = leerPeriodos(n, ctx.hoy);
   const textos = ps.map((p) => p.texto);
-  const nr = RE_PERIODO_NO_RESUELTO.exec(ctx.n);
+  const nr = RE_PERIODO_NO_RESUELTO.exec(n);
   if (nr) {
     return { textos: [...textos, nr[0]], faltante: { dato: 'periodo', detalle: ctx.t(`«${nr[0]}» no se puede fijar en fechas.`, `"${nr[0]}" can't be pinned to dates.`) } };
   }
-  const el = RE_PERIODO_ELIPTICO.exec(ctx.n);
+  const el = RE_PERIODO_ELIPTICO.exec(n);
   if (el) {
     return { textos: [...textos, el[0]], faltante: { dato: 'periodo', detalle: ctx.t(`«${el[0]}» no dice qué periodo.`, `"${el[0]}" doesn't say which period.`) } };
   }

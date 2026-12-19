@@ -1,4 +1,4 @@
-// Módulo de derivadas del libro de Faro (primera tajada: formas D1, D2, D3).
+// Módulo de derivadas del libro de Faro (tajada 1: formas D1, D2, D3; tajada 2: D4 proyección, D5 meta).
 // Computa ritmos, partes de un total y diferencias entre periodos desde las líneas
 // asentadas. Nunca asienta, nunca borra, nunca modifica la entrada, nunca enruta,
 // nunca lee el reloj, nunca inventa una cifra, una ventana ni una tasa: lo que falta se nombra.
@@ -11,6 +11,9 @@ import { RE_DIFERENCIA, RE_PARTE, RE_PROMEDIO, esSupuesto, leerIdioma, leerUnida
 import { ritmo } from './ritmo.ts';
 import { parte } from './parte.ts';
 import { diferencia } from './diferencia.ts';
+import { RE_FUTURO, RE_META, RE_PROYECCION } from './horizonte.ts';
+import { proyeccion } from './proyeccion.ts';
+import { meta } from './meta.ts';
 import type { Linea, Opciones, Resultado } from './tipos.ts';
 
 export type * from './tipos.ts';
@@ -44,6 +47,12 @@ export function responderDerivada(libro: readonly Linea[], pregunta: string, opc
       ),
     };
   }
+  // Tajada 2: el ritmo sin supuesto («a este ritmo», «si sigo así», futuro) y la meta van antes de la puerta
+  // de los otros supuestos, porque «si sigo así» empieza con «si». El supuesto de los contrafactuales ya salió arriba.
+  const ctx: Contexto = { n, hoy, idioma, t, libro: leerLibro(libro), tasas: opciones.tasas };
+  if (RE_META.test(n)) return meta(ctx);
+  if (RE_PROYECCION.test(n) || RE_FUTURO.test(n)) return proyeccion(ctx);
+
   if (sup.otro) {
     return {
       estado: 'no_reconocida',
@@ -56,8 +65,6 @@ export function responderDerivada(libro: readonly Linea[], pregunta: string, opc
     };
   }
 
-  const ctx: Contexto = { n, hoy, idioma, t, libro: leerLibro(libro), tasas: opciones.tasas };
-
   if (RE_DIFERENCIA.test(n)) return diferencia(ctx);
   if (RE_PARTE.test(n)) return parte(ctx);
   if (leerUnidades(n).length > 0 || RE_PROMEDIO.test(n)) return ritmo(ctx);
@@ -67,8 +74,8 @@ export function responderDerivada(libro: readonly Linea[], pregunta: string, opc
     idioma,
     razon: 'sin_forma',
     motivo: t(
-      'No casa con ninguna de las tres formas (ritmo por unidad, parte de un total, diferencia entre dos periodos).',
-      'It matches none of the three forms (rate per unit, share of a total, difference between two periods).',
+      'No casa con ninguna de las cinco formas (ritmo por unidad, parte de un total, diferencia entre dos periodos, proyección, alcance de una meta).',
+      'It matches none of the five forms (rate per unit, share of a total, difference between two periods, projection, reaching a goal).',
     ),
   };
 }
