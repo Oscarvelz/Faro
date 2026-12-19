@@ -26,7 +26,7 @@ import {
 } from './marcas.ts';
 import { normalizarFrase, tokenizar } from './normalizar.ts';
 import { consumirNumero, hayPalabraNumericaAjena } from './numeros.ts';
-import { esPronombre, normalizarSujeto } from './sujetos.ts';
+import { esPronombre, normalizarSujeto, recortarColgantesFinales } from './sujetos.ts';
 import type { Idioma, LecturaInteres } from './tipos.ts';
 
 export type { Idioma, LecturaInteres, PeriodoInteres } from './tipos.ts';
@@ -73,12 +73,13 @@ function extraerSujeto(
     resto.push(t);
   }
 
-  if (resto.length === 0) return { ok: true, sujeto: null };
-  if (resto.every((t) => esPronombre(t) || ARTICULOS_SUELTOS.has(t))) {
+  const limpio = recortarColgantesFinales(resto, idioma);
+  if (limpio.length === 0) return { ok: true, sujeto: null };
+  if (limpio.every((t) => esPronombre(t) || ARTICULOS_SUELTOS.has(t))) {
     return { ok: true, sujeto: null };
   }
 
-  const sujeto = normalizarSujeto(resto, idioma);
+  const sujeto = normalizarSujeto(limpio, idioma);
   if (sujeto === null) return { ok: false };
   return { ok: true, sujeto };
 }
@@ -140,8 +141,15 @@ export function leerInteres(frase: string, idioma: Idioma): LecturaInteres | nul
 
   const usados = new Set<number>(periodo.usados);
   for (let i = hallada.inicio; i < marca.fin; i++) usados.add(i);
-  if (hallada.inicio > 0 && (tokens[hallada.inicio - 1] === 'al' || tokens[hallada.inicio - 1] === 'at' || tokens[hallada.inicio - 1] === 'del')) {
-    usados.add(hallada.inicio - 1);
+  if (hallada.inicio > 0) {
+    const prev = tokens[hallada.inicio - 1]!;
+    if (
+      prev === 'al' || prev === 'at' || prev === 'del' ||
+      prev === 'el' || prev === 'la' || prev === 'los' || prev === 'las' ||
+      prev === 'un' || prev === 'una' || prev === 'the' || prev === 'a' || prev === 'an'
+    ) {
+      usados.add(hallada.inicio - 1);
+    }
   }
   marcarContexto(tokens, idioma, usados);
 

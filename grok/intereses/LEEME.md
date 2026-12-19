@@ -48,7 +48,7 @@ leerInteres(frase: string, idioma: Idioma): LecturaInteres | null
 | Idioma | Formas soportadas |
 |---|---|
 | `es` | `anual`, `anuales`, `anualmente`, `al año`, `al ano`, `por año`, `por ano`, `cada año`, `cada ano`, `/año`, `/ano`, `TEA`, `TNA` |
-| `en` | `annual`, `annually`, `yearly`, `per year`, `a year`, `each year`, `every year`, `/year`, `/yr`, `APR`, `APY` |
+| `en` | `annual`, `annually`, `yearly`, `per year`, `a year`, `each year`, `every year`, `per annum`, `/year`, `/yr`, `APR`, `APY` |
 
 `TEA` / `TNA` / `APR` / `APY` solo cuentan como periodo anual cuando la frase ya trae la marca de tanto. `APR 24` sin `%` / `percent` sale `null`.
 
@@ -100,6 +100,7 @@ Convención única, alineada con otros lectores `grok/`:
 3. Se quitan, al frente y de forma repetida, artículos y posesivos: `el/la/los/las/un/una/mi/mis/su/sus` y `the/a/an/my/our/their` (también `tu/tus/your`).
 4. Envoltorios `tarjeta` / `cuenta` / `card` se quitan solo si queda un nombre propio: `mi tarjeta Visa` → `visa`, `our Visa card` → `visa`.
 5. Un tipo genérico se conserva: `la tarjeta de credito` → `tarjeta de credito`, `my credit card` → `credit card`.
+6. El instrumento genérico a secas se conserva: `my card charges 24% per annum` → `card`.
 
 | Dictado | `sujeto` |
 |---|---|
@@ -107,6 +108,29 @@ Convención única, alineada con otros lectores `grok/`:
 | `el préstamo es al 3% mensual` | `prestamo` |
 | `my Visa charges 24% interest` | `visa` |
 | `I pay 24% interest on my Visa` | `visa` |
+| `La Visa cobra el 24 por ciento al año` | `visa` |
+| `my card charges 24% per annum` | `card` |
+
+### Toque de casa · periodo anual inglés y artículo colgante
+
+Este toque queda declarado aquí, sin mover las 19 pruebas originales.
+
+**Censo inglés de año, antes del toque.** El lector ya listaba `annual`, `annually`, `yearly`, `per year`, `a year`, `each year`, `every year`, `/year`, `/yr`, `APR`, `APY`. En aislamiento, `24% annually`, `24% a year` y `24% per year` sí leían `periodo: 'anio'`. Las formas que se quedaban cortas eran estas:
+
+- `per annum` no estaba en el censo. Sin otra marca de contexto, `24% per annum` y `18.5 percent per annum` salían `null`. Con sujeto, `per annum` no se consumía y se filtraba: `my card charges 18% per annum` devolvía `sujeto: 'card per annum'` y `periodo: null`.
+- `a year` / `per year` fallaban cuando el sujeto era el instrumento genérico a secas. `normalizarSujeto` trataba `card` / `account` solos como envoltorio vacío y devolvía `null`, y el lector tiraba la frase entera. Por eso `my card charges 18% a year` y `the card charges 18% per year` salían `null`, aunque el periodo sí se había reconocido. Esa colisión de sujeto, no un fallo de tokenizar `a year`, era la causa de los `null` en esas combinaciones.
+
+**Censo inglés de año, después del toque.** `annual`, `annually`, `yearly`, `per year`, `a year`, `each year`, `every year`, `per annum`, `/year`, `/yr`, `APR`, `APY`. `per annum` se consume como periodo `'anio'` y nunca entra en `sujeto`. El instrumento genérico a secas (`card`, `account`, `tarjeta`, `cuenta`) se conserva como sujeto.
+
+**Regla del borde final de `sujeto`.** Tras recoger los tokens que no son tasa, marca, periodo ni relleno, se recortan del **final** las palabras colgadas justo delante de la cifra:
+
+- Se recortan, en español: `el`, `la`, `los`, `las`, `un`, `una`, `de`, `del`, `al`.
+- Se recortan, en inglés: `the`, `a`, `an`, `of`.
+- Esas mismas palabras también se marcan como usadas cuando van inmediatamente delante del número de la tasa (`cobra el 24%`).
+- Se conservan en el interior del nombre: `de` en `tarjeta de credito`, `of` no aparece en sujetos ingleses típicos, y el instrumento o la marca (`visa`, `prestamo`, `card`, `banpro`).
+- No se recorta un nombre propio ni un genérico de tipo (`credito`, `credit`).
+
+Así, `La Visa cobra el 24 por ciento al año` → `sujeto: 'visa'`, no `visa el`.
 
 ### `0%` y tasas negativas
 
@@ -177,60 +201,67 @@ npx tsx --test --test-reporter=spec "grok/intereses/*.test.ts"
 
 ```
 ▶ anual y mensual · español
-  ✔ formas de periodo anual y mensual (4.60495ms)
-✔ anual y mensual · español (5.27379ms)
+  ✔ formas de periodo anual y mensual (4.65351ms)
+✔ anual y mensual · español (5.29902ms)
 ▶ anual y mensual · inglés
-  ✔ formas de periodo annual y monthly (1.103315ms)
-✔ anual y mensual · inglés (1.234048ms)
+  ✔ formas de periodo annual y monthly (1.112669ms)
+✔ anual y mensual · inglés (1.223264ms)
 ▶ periodo omitido
-  ✔ sin marca de periodo → periodo null (0.450916ms)
-✔ periodo omitido (0.593094ms)
+  ✔ sin marca de periodo → periodo null (0.437804ms)
+✔ periodo omitido (0.582643ms)
 ▶ sujeto omitido
-  ✔ sin sujeto nombrado → sujeto null (0.257482ms)
-✔ sujeto omitido (0.338415ms)
+  ✔ sin sujeto nombrado → sujeto null (0.240618ms)
+✔ sujeto omitido (0.336814ms)
 ▶ normalización de sujeto
-  ✔ artículos, posesivos y pliegue ASCII (0.75204ms)
-✔ normalización de sujeto (0.97342ms)
+  ✔ artículos, posesivos y pliegue ASCII (0.781307ms)
+✔ normalización de sujeto (1.023875ms)
 ▶ decimales y números hablados
-  ✔ español · punto, coma y palabras (0.73452ms)
-  ✔ inglés · punto y palabras (1.239592ms)
-✔ decimales y números hablados (2.154107ms)
+  ✔ español · punto, coma y palabras (1.650267ms)
+  ✔ inglés · punto y palabras (0.288714ms)
+✔ decimales y números hablados (2.117179ms)
 ▶ cero y negativos
-  ✔ 0% con contexto es tasa válida (0.208458ms)
-  ✔ tasas negativas → null (0.214957ms)
-✔ cero y negativos (0.589878ms)
+  ✔ 0% con contexto es tasa válida (0.201885ms)
+  ✔ tasas negativas → null (0.203881ms)
+✔ cero y negativos (0.565693ms)
 ▶ interés sin cifra
-  ✔ interés sin número → null (0.243278ms)
-✔ interés sin cifra (0.297756ms)
+  ✔ interés sin número → null (0.264182ms)
+✔ interés sin cifra (0.31786ms)
 ▶ interés no financiero
-  ✔ curiosidad o interés personal → null (0.158733ms)
-✔ interés no financiero (0.203259ms)
+  ✔ curiosidad o interés personal → null (0.12306ms)
+✔ interés no financiero (0.165126ms)
 ▶ porcentajes que no son interés
-  ✔ descuentos, metas, propinas, impuestos, inflación y cifras desnudas → null (0.323297ms)
-✔ porcentajes que no son interés (0.388265ms)
+  ✔ descuentos, metas, propinas, impuestos, inflación y cifras desnudas → null (0.299214ms)
+✔ porcentajes que no son interés (0.350925ms)
 ▶ importe monetario de interés
-  ✔ cantidad de dinero de interés → null (0.139649ms)
-✔ importe monetario de interés (0.188528ms)
+  ✔ cantidad de dinero de interés → null (0.126721ms)
+✔ importe monetario de interés (0.168485ms)
 ▶ periodos no soportados y contradicción
-  ✔ otro periodo o mensual + anual → null (0.253364ms)
-✔ periodos no soportados y contradicción (0.294591ms)
+  ✔ otro periodo o mensual + anual → null (0.240706ms)
+✔ periodos no soportados y contradicción (0.277429ms)
 ▶ varias tasas o rangos
-  ✔ más de una tasa o un rango → null (0.110607ms)
-✔ varias tasas o rangos (0.146573ms)
+  ✔ más de una tasa o un rango → null (0.116658ms)
+✔ varias tasas o rangos (0.150555ms)
 ▶ separación estricta de lengua
-  ✔ clave del otro idioma → null (0.104085ms)
-  ✔ idioma inválido, vacío o marca ausente → null (0.084643ms)
-✔ separación estricta de lengua (0.234331ms)
+  ✔ clave del otro idioma → null (0.102838ms)
+  ✔ idioma inválido, vacío o marca ausente → null (0.084231ms)
+✔ separación estricta de lengua (0.240029ms)
+▶ toque · periodo anual inglés a year / per year / per annum
+  ✔ a year, per year y per annum con % y percent, entero y decimal (0.37305ms)
+  ✔ con sujeto · per annum no se filtra al sujeto (0.404113ms)
+✔ toque · periodo anual inglés a year / per year / per annum (0.83347ms)
+▶ toque · artículo colgante en sujeto español
+  ✔ el artículo delante de la cifra no entra en sujeto (0.32944ms)
+✔ toque · artículo colgante en sujeto español (0.372696ms)
 ▶ pureza y determinismo
-  ✔ el módulo no usa reloj, azar ni escrituras (0.710587ms)
-  ✔ la misma entrada produce la misma salida (0.381999ms)
-✔ pureza y determinismo (1.166004ms)
-ℹ tests 19
-ℹ suites 15
-ℹ pass 19
+  ✔ el módulo no usa reloj, azar ni escrituras (0.714793ms)
+  ✔ la misma entrada produce la misma salida (0.312925ms)
+✔ pureza y determinismo (1.104515ms)
+ℹ tests 22
+ℹ suites 17
+ℹ pass 22
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 150.006348
+ℹ duration_ms 157.372822
 ```

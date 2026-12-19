@@ -9,7 +9,9 @@ import type { Idioma } from './tipos.ts';
  * 1. Se recortan artículos y posesivos al frente, de forma repetida.
  * 2. Envoltorios de tarjeta o cuenta se quitan solo si queda un nombre propio.
  * 3. Un tipo genérico se conserva: `tarjeta de credito`, `credit card`.
- * 4. Vacío, número suelto, `tarjeta`/`card` a secas o un pronombre → inválido.
+ * 4. Vacío, número suelto o un pronombre → inválido.
+ * 5. El instrumento genérico a secas se conserva: `my card` → `card`.
+ * 6. Artículos o conectores colgados al final (`visa el`) se recortan.
  */
 
 const ARTICULOS_ES = new Set([
@@ -46,11 +48,27 @@ const SOLO_ENVOLTORIO = new Set([
   'cuenta', 'cuentas', 'account', 'accounts',
 ]);
 
+const COLGANTES_ES = new Set([
+  'el', 'la', 'los', 'las', 'un', 'una', 'de', 'del', 'al',
+]);
+
+const COLGANTES_EN = new Set([
+  'the', 'a', 'an', 'of',
+]);
+
 function recortarArticulos(tokens: string[], idioma: Idioma): string[] {
   const arts = idioma === 'es' ? ARTICULOS_ES : ARTICULOS_EN;
   let i = 0;
   while (i < tokens.length && arts.has(tokens[i]!)) i += 1;
   return tokens.slice(i);
+}
+
+/** Recorta artículos y conectores colgados al final, p. ej. `visa el`. */
+export function recortarColgantesFinales(tokens: string[], idioma: Idioma): string[] {
+  const colgantes = idioma === 'es' ? COLGANTES_ES : COLGANTES_EN;
+  let j = tokens.length;
+  while (j > 0 && colgantes.has(tokens[j - 1]!)) j -= 1;
+  return tokens.slice(0, j);
 }
 
 function esGenerico(tokens: string[], idioma: Idioma): boolean {
@@ -111,16 +129,17 @@ export function normalizarSujeto(tokens: string[], idioma: Idioma): string | nul
   if (tokens.some((t) => /^[0-9.,]+$/u.test(t))) return null;
   if (tokens.some((t) => t === 'y' || t === 'and' || t === 'o' || t === 'or')) return null;
 
-  let t = recortarArticulos(tokens, idioma);
+  let t = recortarColgantesFinales(recortarArticulos(tokens, idioma), idioma);
   if (t.length === 0) return null;
 
   const sinEnvoltorio = idioma === 'es' ? quitarEnvoltorioEs(t) : quitarEnvoltorioEn(t);
   if (sinEnvoltorio === null) return null;
-  t = recortarArticulos(sinEnvoltorio, idioma);
+  t = recortarColgantesFinales(recortarArticulos(sinEnvoltorio, idioma), idioma);
   if (t.length === 0) return null;
 
-  if (t.length === 1 && (PRONOMBRES.has(t[0]!) || SOLO_ENVOLTORIO.has(t[0]!))) return null;
+  if (t.length === 1 && PRONOMBRES.has(t[0]!)) return null;
   if (t.every((x) => PRONOMBRES.has(x))) return null;
+  if (t.length === 1 && SOLO_ENVOLTORIO.has(t[0]!)) return t[0]!;
 
   const nombre = t.join(' ').replace(/\s+/gu, ' ').trim();
   if (nombre.length === 0) return null;

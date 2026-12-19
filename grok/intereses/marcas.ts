@@ -85,7 +85,7 @@ const RANGO = new Set(['entre', 'between', 'desde']);
 
 const AJENA_ES = new Set([
   'percent', 'interest', 'rate', 'rates', 'monthly', 'annual', 'annually',
-  'yearly', 'apr', 'apy', 'charge', 'charges', 'charged',
+  'yearly', 'apr', 'apy', 'annum', 'charge', 'charges', 'charged',
   'discount', 'tip', 'tax', 'inflation', 'daily', 'weekly', 'biweekly',
   'quarterly', 'semiannual',
 ]);
@@ -150,6 +150,7 @@ export function hayLenguaAjena(tokens: string[], idioma: Idioma): boolean {
     if (tokens.includes('percent')) return true;
     if (contieneSecuencia(tokens, ['per', 'cent'])) return true;
     if (contieneSecuencia(tokens, ['per', 'month']) || contieneSecuencia(tokens, ['per', 'year'])) return true;
+    if (contieneSecuencia(tokens, ['per', 'annum'])) return true;
     if (contieneSecuencia(tokens, ['a', 'month']) || contieneSecuencia(tokens, ['a', 'year'])) return true;
     return tokens.some((t) => AJENA_ES.has(t));
   }
@@ -221,6 +222,7 @@ export function hallarPeriodo(tokens: string[], idioma: Idioma): PeriodoHallado 
   ];
   const anioSeqEn: readonly (readonly string[])[] = [
     ['per', 'year'], ['a', 'year'], ['each', 'year'], ['every', 'year'],
+    ['per', 'annum'],
     ['/', 'year'], ['/', 'yr'],
   ];
   const noSeqEs: readonly (readonly string[])[] = [

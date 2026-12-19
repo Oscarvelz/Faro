@@ -254,6 +254,44 @@ describe('separación estricta de lengua', () => {
   });
 });
 
+describe('toque · periodo anual inglés a year / per year / per annum', () => {
+  test('a year, per year y per annum con % y percent, entero y decimal', () => {
+    ok('24% a year', 'en', tasa(null, 24, 'anio'));
+    ok('24 percent a year', 'en', tasa(null, 24, 'anio'));
+    ok('3.5% a year', 'en', tasa(null, 3.5, 'anio'));
+    ok('3.5 percent a year', 'en', tasa(null, 3.5, 'anio'));
+    ok('24% per year', 'en', tasa(null, 24, 'anio'));
+    ok('24 percent per year', 'en', tasa(null, 24, 'anio'));
+    ok('3.5% per year', 'en', tasa(null, 3.5, 'anio'));
+    ok('3.5 percent per year', 'en', tasa(null, 3.5, 'anio'));
+    ok('24% per annum', 'en', tasa(null, 24, 'anio'));
+    ok('24 percent per annum', 'en', tasa(null, 24, 'anio'));
+    ok('18.5% per annum', 'en', tasa(null, 18.5, 'anio'));
+    ok('18.5 percent per annum', 'en', tasa(null, 18.5, 'anio'));
+  });
+
+  test('con sujeto · per annum no se filtra al sujeto', () => {
+    ok('my Visa charges 24% per year', 'en', tasa('visa', 24, 'anio'));
+    ok('my Visa charges 24% a year', 'en', tasa('visa', 24, 'anio'));
+    ok('my Visa charges 3.5 percent per year', 'en', tasa('visa', 3.5, 'anio'));
+    ok('my card charges 24% per annum', 'en', tasa('card', 24, 'anio'));
+    ok('my card charges 18% per annum', 'en', tasa('card', 18, 'anio'));
+    ok('my card charges 18.5 percent per annum', 'en', tasa('card', 18.5, 'anio'));
+    ok('the card charges 18% a year', 'en', tasa('card', 18, 'anio'));
+    ok('my card charges 18% per year', 'en', tasa('card', 18, 'anio'));
+  });
+});
+
+describe('toque · artículo colgante en sujeto español', () => {
+  test('el artículo delante de la cifra no entra en sujeto', () => {
+    ok('La Visa cobra el 24 por ciento al año', 'es', tasa('visa', 24, 'anio'));
+    ok('La Visa cobra el 24% al año', 'es', tasa('visa', 24, 'anio'));
+    ok('Visa cobra el 24 por ciento anual', 'es', tasa('visa', 24, 'anio'));
+    ok('el préstamo cobra el 3 por ciento mensual', 'es', tasa('prestamo', 3, 'mes'));
+    ok('la tarjeta de credito cobra el 24% anual', 'es', tasa('tarjeta de credito', 24, 'anio'));
+  });
+});
+
 describe('pureza y determinismo', () => {
   test('el módulo no usa reloj, azar ni escrituras', () => {
     const files = readdirSync(DIR).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts'));
