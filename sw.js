@@ -1,5 +1,5 @@
 // FARO service worker: the app opens with no internet. Bump VERSION on every release.
-const VERSION = "faro-1.3.926";
+const VERSION = "faro-1.3.927";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./favicon.svg", "./icon-192.png", "./icon-512.png", "./precache.json"];
 
 self.addEventListener("install", (event) => {
@@ -116,6 +116,20 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.includes("/ocr2/")) {
     event.respondWith((async () => {
       const cache = await caches.open("ocr2-1");
+      const hit = await cache.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+      const res = await fetch(req);
+      if (res.ok) cache.put(req, res.clone());
+      return res;
+    })());
+    return;
+  }
+  // The photo-format decoders (./decoders/: libheif in WebAssembly for HEIC, UTIF for TIFF,
+  // ~1.46 MB together, 1.3.927) get the same treatment: their own cache that survives releases,
+  // so a camera-format conversion is downloaded once and not paid again on every app update.
+  if (url.pathname.includes("/decoders/")) {
+    event.respondWith((async () => {
+      const cache = await caches.open("decoders-1");
       const hit = await cache.match(req, { ignoreSearch: true });
       if (hit) return hit;
       const res = await fetch(req);
