@@ -243,6 +243,8 @@ La fecha o el periodo pertenecen a los lectores de fechas, de frecuencias o a la
 - `200 pesos de interés`, `500 pesos in interest` → `null`
 - `24 de interés` (sin moneda) → `null`
 
+**`$` desnudo + código ISO → se queda fuera.** `"$50 USD in interest"` y `"$24 USD de interés"` salen `null`, aunque el código `USD` aparezca después del `$`. La regla es uniforme en las dos tajadas: el `$` desnudo se rechaza siempre, también si más adelante hay un ISO explícito. Entran, en cambio, los símbolos prefijados inequívocos (`US$`, `U$S`, `C$`) y el ISO suelto (`50 USD`). Motivo: un rechazo uniforme del `$` desnudo evita el conflicto o la ambigüedad entre símbolo y código, y entre las monedas que comparten `$`, y deja una sola cerca simple. No se abre una excepción que combine `$` con ISO.
+
 Formas inequívocas, con disciplina de lengua en las palabras de moneda:
 
 | Formas | Código |
@@ -271,6 +273,10 @@ Formas inequívocas, con disciplina de lengua en las palabras de moneda:
 | `my Visa charged 50 USD in interest this month` | `visa` |
 | `my card charged 30 dollars in interest` | `card` |
 | `la tarjeta de credito me cobró 24 dólares de interés` | `tarjeta de credito` |
+| `I was charged 50 dollars in interest` | `null` |
+| `I was charged 50 dollars in interest by my Visa` | `visa` |
+| `I was charged 50 dollars in interest on my Visa` | `visa` |
+| `I got charged 30 USD in interest by Chase` | `chase` |
 
 ### 8.3 Censo de la tajada 2
 
@@ -280,10 +286,28 @@ Cada clase, con ejemplos. Todas devuelven `null` en `leerInteresMonto`, salvo do
 2. **Interés sin cifra de dinero.** `me cobra mucho interés`, `tiene intereses altos`, `charges a lot of interest`, `24 de interés`.
 3. **Interés no financiero y sin intereses.** `perdí el interés`, `no tengo interés en 20 dólares`, `sin intereses`, `interest-free`.
 4. **Cargos que no son interés.** `me cobraron 24 dólares de envío`, `pagué 50 dólares de comisión`, `charged 24 USD for shipping`, `paid 50 dollars in fees`, `50 USD shipping fee`, `24 dollars for coffee`. Sin la palabra de interés del idioma, no hay lectura.
-5. **Moneda ambigua o ausente.** `$50 in interest`, `$24 de interés`, `200 pesos de interés`, `24 de interés`.
+5. **Moneda ambigua o ausente.** `$50 in interest`, `$24 de interés`, `200 pesos de interés`, `24 de interés`. También `$50 USD in interest` y `$24 USD de interés`: el `$` desnudo sigue fuera aunque haya ISO.
 6. **Cero, negativos, rangos y varios montos.** `0 dólares de interés`, `-24 dólares de interés`, `entre 20 y 30 dólares de interés`, `20 y 30 dólares de interés`.
 7. **Cruce de lengua, vacío o idioma inválido.** `24 dollars in interest` con `'es'`; `24 dólares de interés` con `'en'`; `idioma = 'fr'`; `""`.
 8. **Palabra de interés del otro idioma.** `'es'` exige `interés` / `interes` / `intereses` y rechaza `interest`. `'en'` exige `interest` y rechaza `interés` / `intereses`.
+
+### 8.3.1 Toque · voz pasiva inglesa
+
+La revisión de casa encontró que `"I was charged 50 dollars in interest"` leía bien `cantidad` y `moneda`, pero devolvía `sujeto: 'was'`. El auxiliar de la pasiva no es el sujeto del cobro.
+
+**Censo de auxiliares y perífrasis pasivas**, todos relleno, nunca `sujeto`:
+
+- `was charged`, `were charged`
+- `got charged`, `get charged`, `getting charged`
+- `been charged`, `has been charged`, `have been charged`, `had been charged`
+- `is charged`, `am charged`, `are charged`, `be charged`, `being charged`
+
+También se consumen las preposiciones `by`, `on` y `from` delante del sujeto nombrado.
+
+- Sin sujeto nombrado: `I was charged 50 dollars in interest`, `we were charged 30 USD in interest`, `I got charged 25 dollars in interest this month` → `sujeto: null`.
+- Con sujeto nombrado: `I was charged 50 dollars in interest by my Visa` → `visa`; `… on my Visa` → `visa`; `I got charged 30 USD in interest by Chase` → `chase`.
+
+`from` deja de tratarse como marca de rango en esta tajada: en `from Chase` nombra al sujeto, no un intervalo.
 
 ### 8.4 Copias internas de la tajada 2
 
@@ -319,108 +343,112 @@ npx tsx --test --test-reporter=spec "grok/intereses/*.test.ts"
 
 ```
 ▶ anual y mensual · español
-  ✔ formas de periodo anual y mensual (4.678297ms)
-✔ anual y mensual · español (5.315795ms)
+  ✔ formas de periodo anual y mensual (4.666947ms)
+✔ anual y mensual · español (7.718265ms)
 ▶ anual y mensual · inglés
-  ✔ formas de periodo annual y monthly (1.165758ms)
-✔ anual y mensual · inglés (1.265836ms)
+  ✔ formas de periodo annual y monthly (1.626704ms)
+✔ anual y mensual · inglés (1.731833ms)
 ▶ periodo omitido
-  ✔ sin marca de periodo → periodo null (0.445307ms)
-✔ periodo omitido (0.58166ms)
+  ✔ sin marca de periodo → periodo null (0.458397ms)
+✔ periodo omitido (0.59672ms)
 ▶ sujeto omitido
-  ✔ sin sujeto nombrado → sujeto null (1.651939ms)
-✔ sujeto omitido (1.747053ms)
+  ✔ sin sujeto nombrado → sujeto null (1.347636ms)
+✔ sujeto omitido (1.448601ms)
 ▶ normalización de sujeto
-  ✔ artículos, posesivos y pliegue ASCII (0.792887ms)
-✔ normalización de sujeto (1.023497ms)
+  ✔ artículos, posesivos y pliegue ASCII (0.763534ms)
+✔ normalización de sujeto (0.983721ms)
 ▶ decimales y números hablados
-  ✔ español · punto, coma y palabras (0.61318ms)
-  ✔ inglés · punto y palabras (0.289889ms)
-✔ decimales y números hablados (1.071827ms)
+  ✔ español · punto, coma y palabras (0.584621ms)
+  ✔ inglés · punto y palabras (0.267306ms)
+✔ decimales y números hablados (1.011438ms)
 ▶ cero y negativos
-  ✔ 0% con contexto es tasa válida (0.189271ms)
-  ✔ tasas negativas → null (0.196848ms)
-✔ cero y negativos (0.540304ms)
+  ✔ 0% con contexto es tasa válida (0.184868ms)
+  ✔ tasas negativas → null (0.201445ms)
+✔ cero y negativos (0.539851ms)
 ▶ interés sin cifra
-  ✔ interés sin número → null (0.235136ms)
-✔ interés sin cifra (0.288588ms)
+  ✔ interés sin número → null (0.247158ms)
+✔ interés sin cifra (0.300957ms)
 ▶ interés no financiero
-  ✔ curiosidad o interés personal → null (0.13116ms)
-✔ interés no financiero (0.173695ms)
+  ✔ curiosidad o interés personal → null (0.126817ms)
+✔ interés no financiero (0.167404ms)
 ▶ porcentajes que no son interés
-  ✔ descuentos, metas, propinas, impuestos, inflación y cifras desnudas → null (0.317776ms)
-✔ porcentajes que no son interés (0.367711ms)
+  ✔ descuentos, metas, propinas, impuestos, inflación y cifras desnudas → null (0.309812ms)
+✔ porcentajes que no son interés (0.35917ms)
 ▶ importe monetario de interés
-  ✔ cantidad de dinero de interés → null (0.122978ms)
-✔ importe monetario de interés (0.159005ms)
+  ✔ cantidad de dinero de interés → null (0.141819ms)
+✔ importe monetario de interés (0.179096ms)
 ▶ periodos no soportados y contradicción
-  ✔ otro periodo o mensual + anual → null (0.250188ms)
-✔ periodos no soportados y contradicción (0.285444ms)
+  ✔ otro periodo o mensual + anual → null (0.251665ms)
+✔ periodos no soportados y contradicción (0.288832ms)
 ▶ varias tasas o rangos
-  ✔ más de una tasa o un rango → null (0.110954ms)
-✔ varias tasas o rangos (0.144109ms)
+  ✔ más de una tasa o un rango → null (0.113178ms)
+✔ varias tasas o rangos (0.148632ms)
 ▶ separación estricta de lengua
-  ✔ clave del otro idioma → null (0.103992ms)
-  ✔ idioma inválido, vacío o marca ausente → null (0.082478ms)
-✔ separación estricta de lengua (0.230453ms)
+  ✔ clave del otro idioma → null (0.109377ms)
+  ✔ idioma inválido, vacío o marca ausente → null (0.083508ms)
+✔ separación estricta de lengua (0.237754ms)
 ▶ toque · periodo anual inglés a year / per year / per annum
-  ✔ a year, per year y per annum con % y percent, entero y decimal (0.39255ms)
-  ✔ con sujeto · per annum no se filtra al sujeto (0.487831ms)
-✔ toque · periodo anual inglés a year / per year / per annum (0.946486ms)
+  ✔ a year, per year y per annum con % y percent, entero y decimal (0.387693ms)
+  ✔ con sujeto · per annum no se filtra al sujeto (0.459151ms)
+✔ toque · periodo anual inglés a year / per year / per annum (0.907643ms)
 ▶ toque · artículo colgante en sujeto español
-  ✔ el artículo delante de la cifra no entra en sujeto (0.372336ms)
-✔ toque · artículo colgante en sujeto español (0.421028ms)
+  ✔ el artículo delante de la cifra no entra en sujeto (0.37895ms)
+✔ toque · artículo colgante en sujeto español (0.431939ms)
 ▶ pureza y determinismo
-  ✔ el módulo no usa reloj, azar ni escrituras (0.937919ms)
-  ✔ la misma entrada produce la misma salida (0.314588ms)
-✔ pureza y determinismo (1.331641ms)
+  ✔ el módulo no usa reloj, azar ni escrituras (0.927725ms)
+  ✔ la misma entrada produce la misma salida (0.318219ms)
+✔ pureza y determinismo (1.32185ms)
 ▶ v2 · importe de interés · español
-  ✔ dígitos, decimales, palabras y monedas inequívocas (8.479891ms)
-✔ v2 · importe de interés · español (9.42301ms)
+  ✔ dígitos, decimales, palabras y monedas inequívocas (7.233564ms)
+✔ v2 · importe de interés · español (7.878365ms)
 ▶ v2 · importe de interés · inglés
-  ✔ digits, decimals, spoken numbers and unambiguous currencies (2.981067ms)
-✔ v2 · importe de interés · inglés (3.105681ms)
+  ✔ digits, decimals, spoken numbers and unambiguous currencies (2.790641ms)
+✔ v2 · importe de interés · inglés (2.895732ms)
 ▶ v2 · sujeto nombrado y omitido
-  ✔ con sujeto · tarjeta, préstamo e instrumento genérico (1.685629ms)
-  ✔ sin sujeto nombrado → sujeto null (0.625385ms)
-✔ v2 · sujeto nombrado y omitido (2.507919ms)
+  ✔ con sujeto · tarjeta, préstamo e instrumento genérico (1.18965ms)
+  ✔ sin sujeto nombrado → sujeto null (0.370439ms)
+✔ v2 · sujeto nombrado y omitido (1.698371ms)
 ▶ v2 · periodo del cobro no viaja y no se filtra al sujeto
-  ✔ al mes, este mes, this month y per month se consumen (1.008955ms)
-✔ v2 · periodo del cobro no viaja y no se filtra al sujeto (1.274944ms)
+  ✔ al mes, este mes, this month y per month se consumen (1.633735ms)
+✔ v2 · periodo del cobro no viaja y no se filtra al sujeto (1.879415ms)
 ▶ v2 · frontera de dos vías con la tajada 1
-  ✔ tasas → null en leerInteresMonto (0.335391ms)
-  ✔ importes monetarios → null en leerInteres (0.500344ms)
-  ✔ frase mixta de tasa e importe → null (0.17823ms)
-✔ v2 · frontera de dos vías con la tajada 1 (1.217376ms)
+  ✔ tasas → null en leerInteresMonto (0.309083ms)
+  ✔ importes monetarios → null en leerInteres (0.496271ms)
+  ✔ frase mixta de tasa e importe → null (0.181309ms)
+✔ v2 · frontera de dos vías con la tajada 1 (1.190418ms)
 ▶ v2 · interés sin cifra de dinero
-  ✔ interés sin monto → null (0.287187ms)
-✔ v2 · interés sin cifra de dinero (0.405923ms)
+  ✔ interés sin monto → null (0.283456ms)
+✔ v2 · interés sin cifra de dinero (0.399446ms)
 ▶ v2 · interés no financiero y sin intereses
-  ✔ curiosidad, sin intereses e interest-free → null (0.220275ms)
-✔ v2 · interés no financiero y sin intereses (0.272617ms)
+  ✔ curiosidad, sin intereses e interest-free → null (0.227375ms)
+✔ v2 · interés no financiero y sin intereses (0.282563ms)
 ▶ v2 · cargos que no son interés
-  ✔ envío, comisión, shipping y fees → null (0.141113ms)
-✔ v2 · cargos que no son interés (0.18245ms)
+  ✔ envío, comisión, shipping y fees → null (0.150807ms)
+✔ v2 · cargos que no son interés (0.194112ms)
 ▶ v2 · moneda ambigua o ausente
-  ✔ $ desnudo, pesos sin país y sin moneda → null (0.141332ms)
-✔ v2 · moneda ambigua o ausente (0.181725ms)
+  ✔ $ desnudo, pesos sin país y sin moneda → null (0.16888ms)
+✔ v2 · moneda ambigua o ausente (0.208609ms)
+▶ v2 · toque · voz pasiva inglesa
+  ✔ auxiliares pasivos sin sujeto nombrado → sujeto null (0.421662ms)
+  ✔ sujeto nombrado tras by / on / from · preposiciones fuera de sujeto (0.373241ms)
+✔ v2 · toque · voz pasiva inglesa (0.88956ms)
 ▶ v2 · cero, negativos, rangos y varios montos
-  ✔ 0, negativos, rangos y dos cantidades → null (0.260789ms)
-✔ v2 · cero, negativos, rangos y varios montos (0.318196ms)
+  ✔ 0, negativos, rangos y dos cantidades → null (0.239717ms)
+✔ v2 · cero, negativos, rangos y varios montos (0.289639ms)
 ▶ v2 · separación estricta de lengua
-  ✔ clave del otro idioma → null (0.107847ms)
-  ✔ idioma inválido o vacío → null (0.05706ms)
-✔ v2 · separación estricta de lengua (0.22848ms)
+  ✔ clave del otro idioma → null (0.124027ms)
+  ✔ idioma inválido o vacío → null (0.066889ms)
+✔ v2 · separación estricta de lengua (0.252149ms)
 ▶ v2 · pureza y determinismo
-  ✔ el módulo no usa reloj, azar ni escrituras (0.912341ms)
-  ✔ la misma entrada produce la misma salida (0.407206ms)
-✔ v2 · pureza y determinismo (1.391789ms)
-ℹ tests 39
-ℹ suites 29
-ℹ pass 39
+  ✔ el módulo no usa reloj, azar ni escrituras (1.064148ms)
+  ✔ la misma entrada produce la misma salida (0.450362ms)
+✔ v2 · pureza y determinismo (1.594818ms)
+ℹ tests 41
+ℹ suites 30
+ℹ pass 41
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 229.031223
+ℹ duration_ms 195.910822
 ```

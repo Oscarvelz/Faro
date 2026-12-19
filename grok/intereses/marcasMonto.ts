@@ -27,7 +27,7 @@ const TASA = new Set([
   '%', 'porciento', 'percent', 'apr', 'apy', 'tea', 'tna',
 ]);
 
-const RANGO = new Set(['entre', 'between', 'desde', 'hasta', 'from']);
+const RANGO = new Set(['entre', 'between', 'desde', 'hasta']);
 
 const AJENA_ES = new Set([
   'interest', 'percent', 'monthly', 'annual', 'annually', 'yearly',
@@ -180,7 +180,10 @@ export const RELLENO_MONTO_ES = new Set([
 ]);
 
 export const RELLENO_MONTO_EN = new Set([
-  'on', 'at', 'is', 'are', 'it', 'in', 'for', 'with',
+  'on', 'at', 'by', 'from', 'is', 'are', 'am', 'be', 'being',
+  'was', 'were', 'been', 'had',
+  'got', 'get', 'gets', 'getting',
+  'it', 'in', 'for', 'with',
   'charge', 'charges', 'charged', 'charging',
   'has', 'have', 'interest',
   'pays', 'pay', 'paid', 'paying', 'i', 'we', 'me',

@@ -191,6 +191,29 @@ describe('v2 · moneda ambigua o ausente', () => {
     nulo('200 pesos de interés', 'es');
     nulo('500 pesos in interest', 'en');
     nulo('24 de interés', 'es');
+    nulo('$50 USD in interest', 'en');
+    nulo('$24 USD de interés', 'es');
+  });
+});
+
+describe('v2 · toque · voz pasiva inglesa', () => {
+  test('auxiliares pasivos sin sujeto nombrado → sujeto null', () => {
+    ok('I was charged 50 dollars in interest', 'en', monto(null, 50, 'USD'));
+    ok('we were charged 30 USD in interest', 'en', monto(null, 30, 'USD'));
+    ok('I got charged 25 dollars in interest this month', 'en', monto(null, 25, 'USD'));
+    ok('I get charged 25 dollars in interest', 'en', monto(null, 25, 'USD'));
+    ok('I am charged 40 dollars in interest', 'en', monto(null, 40, 'USD'));
+    ok('I am being charged 40 dollars in interest', 'en', monto(null, 40, 'USD'));
+    ok('I have been charged 18 USD in interest', 'en', monto(null, 18, 'USD'));
+    ok('I had been charged 18 USD in interest', 'en', monto(null, 18, 'USD'));
+  });
+
+  test('sujeto nombrado tras by / on / from · preposiciones fuera de sujeto', () => {
+    ok('I was charged 50 dollars in interest by my Visa', 'en', monto('visa', 50, 'USD'));
+    ok('I was charged 50 dollars in interest on my Visa', 'en', monto('visa', 50, 'USD'));
+    ok('I got charged 30 USD in interest by Chase', 'en', monto('chase', 30, 'USD'));
+    ok('I was charged 50 dollars in interest from Chase', 'en', monto('chase', 50, 'USD'));
+    ok('we were charged 30 USD in interest by my card', 'en', monto('card', 30, 'USD'));
   });
 });
 
