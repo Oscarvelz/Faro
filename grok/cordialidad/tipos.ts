@@ -1,8 +1,16 @@
 /** Idioma de respuesta. El turno puede imponerlo; ver `resolverIdioma`. */
 export type Idioma = 'es' | 'en';
 
-/** Las cuatro familias de forma social pura. */
-export type Familia = 'saludo' | 'despedida' | 'agradecimiento' | 'apertura';
+/** Las ocho familias de forma social pura. */
+export type Familia =
+  | 'saludo'
+  | 'despedida'
+  | 'agradecimiento'
+  | 'apertura'
+  | 'buenosDeseos'
+  | 'respuestaGracias'
+  | 'felicitacion'
+  | 'disculpa';
 
 /**
  * Contexto mínimo del turno. El módulo no decide si es el primer
@@ -22,6 +30,12 @@ export interface ContextoCordial {
   readonly primeraDespedida: boolean;
   /** Índice entero de rotación. Nunca se usa azar interno. */
   readonly indice: number;
+  /**
+   * Cierre de la sesión. Si es verdadero, «buenas noches» y
+   * «good night» (y sus variantes dictadas) se contestan como
+   * despedida. Omitido o falso: se conserva el trato de v1.
+   */
+  readonly cierre?: boolean;
 }
 
 export interface FormaDetectada {

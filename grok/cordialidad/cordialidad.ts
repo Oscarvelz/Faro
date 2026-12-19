@@ -6,7 +6,7 @@
  * Sin estado, sin azar, sin escrituras.
  */
 
-import { detectarForma, resolverIdioma } from './formas.ts';
+import { detectarForma, familiaEfectiva, resolverIdioma } from './formas.ts';
 import { indiceEntero, nombreUsable } from './normalizar.ts';
 import { elegirLinea, repertorioDe, tejerNombre } from './repertorio.ts';
 import type { ContextoCordial, Familia, Idioma } from './tipos.ts';
@@ -34,12 +34,13 @@ export function responderCordialidad(texto: string, ctx: ContextoCordial): strin
   const forma = detectarForma(texto);
   if (!forma) return null;
 
+  const familia = familiaEfectiva(forma, ctx.cierre === true);
   const idioma: Idioma = resolverIdioma(forma, ctx.idioma);
-  const repertorio = repertorioDe(forma.familia, idioma);
+  const repertorio = repertorioDe(familia, idioma);
   const indice = indiceEntero(ctx.indice);
   const nombre = nombreUsable(ctx.nombre);
 
-  if (usaNombre(forma.familia, ctx, nombre) && repertorio.conNombre) {
+  if (usaNombre(familia, ctx, nombre) && repertorio.conNombre) {
     return tejerNombre(elegirLinea(repertorio.conNombre, indice), nombre);
   }
   return elegirLinea(repertorio.sinNombre, indice);

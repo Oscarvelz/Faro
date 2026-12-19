@@ -68,8 +68,6 @@ const FORMAS: ReadonlyArray<readonly [string, Entrada]> = [
   ['chau', { familia: 'despedida', idioma: 'es' }],
   ['me voy', { familia: 'despedida', idioma: 'es' }],
   ['me despido', { familia: 'despedida', idioma: 'es' }],
-  ['cuidate', { familia: 'despedida', idioma: 'es' }],
-  ['que te vaya bien', { familia: 'despedida', idioma: 'es' }],
 
   // —— Despedida · inglés ——
   ['bye', { familia: 'despedida', idioma: 'en' }],
@@ -152,7 +150,112 @@ const FORMAS: ReadonlyArray<readonly [string, Entrada]> = [
   ['how are things', { familia: 'apertura', idioma: 'en' }],
   ['how you doing', { familia: 'apertura', idioma: 'en' }],
   ['how ya doing', { familia: 'apertura', idioma: 'en' }],
+
+  // —— Buenos deseos · español ——
+  // «cuídate» y «que te vaya bien» vivían en despedida en v1; pasan
+  // aquí porque esta tajada las nombra como buenos deseos.
+  ['que tengas un buen dia', { familia: 'buenosDeseos', idioma: 'es' }],
+  ['que tengas buen dia', { familia: 'buenosDeseos', idioma: 'es' }],
+  ['que tengas un lindo dia', { familia: 'buenosDeseos', idioma: 'es' }],
+  ['que tengas un excelente dia', { familia: 'buenosDeseos', idioma: 'es' }],
+  ['que tengas un bonito dia', { familia: 'buenosDeseos', idioma: 'es' }],
+  ['que te vaya bien', { familia: 'buenosDeseos', idioma: 'es' }],
+  ['que te vaya muy bien', { familia: 'buenosDeseos', idioma: 'es' }],
+  ['que te vaya bonito', { familia: 'buenosDeseos', idioma: 'es' }],
+  ['pasala bien', { familia: 'buenosDeseos', idioma: 'es' }],
+  ['pasalo bien', { familia: 'buenosDeseos', idioma: 'es' }],
+  ['que la pases bien', { familia: 'buenosDeseos', idioma: 'es' }],
+  ['que lo pases bien', { familia: 'buenosDeseos', idioma: 'es' }],
+  ['que estes bien', { familia: 'buenosDeseos', idioma: 'es' }],
+  ['cuidate', { familia: 'buenosDeseos', idioma: 'es' }],
+  ['cuidate mucho', { familia: 'buenosDeseos', idioma: 'es' }],
+  ['disfruta tu dia', { familia: 'buenosDeseos', idioma: 'es' }],
+  ['que disfrutes el dia', { familia: 'buenosDeseos', idioma: 'es' }],
+
+  // —— Buenos deseos · inglés ——
+  // «take care» sigue en despedida: ya vivía ahí en v1.
+  ['have a nice day', { familia: 'buenosDeseos', idioma: 'en' }],
+  ['have a good day', { familia: 'buenosDeseos', idioma: 'en' }],
+  ['have a great day', { familia: 'buenosDeseos', idioma: 'en' }],
+  ['have a lovely day', { familia: 'buenosDeseos', idioma: 'en' }],
+  ['have a wonderful day', { familia: 'buenosDeseos', idioma: 'en' }],
+  ['have a good one', { familia: 'buenosDeseos', idioma: 'en' }],
+  ['have a great one', { familia: 'buenosDeseos', idioma: 'en' }],
+  ['enjoy your day', { familia: 'buenosDeseos', idioma: 'en' }],
+  ['enjoy the rest of your day', { familia: 'buenosDeseos', idioma: 'en' }],
+  ['all the best', { familia: 'buenosDeseos', idioma: 'en' }],
+
+  // —— Respuesta al agradecimiento · español ——
+  ['de nada', { familia: 'respuestaGracias', idioma: 'es' }],
+  ['de nada de nada', { familia: 'respuestaGracias', idioma: 'es' }],
+  ['no hay de que', { familia: 'respuestaGracias', idioma: 'es' }],
+  ['no hay por que', { familia: 'respuestaGracias', idioma: 'es' }],
+  ['a la orden', { familia: 'respuestaGracias', idioma: 'es' }],
+  ['no hay problema', { familia: 'respuestaGracias', idioma: 'es' }],
+  ['no es nada', { familia: 'respuestaGracias', idioma: 'es' }],
+  ['con gusto', { familia: 'respuestaGracias', idioma: 'es' }],
+  ['para eso estamos', { familia: 'respuestaGracias', idioma: 'es' }],
+
+  // —— Respuesta al agradecimiento · inglés ——
+  ['youre welcome', { familia: 'respuestaGracias', idioma: 'en' }],
+  ['you are welcome', { familia: 'respuestaGracias', idioma: 'en' }],
+  ['no problem', { familia: 'respuestaGracias', idioma: 'en' }],
+  ['no problems', { familia: 'respuestaGracias', idioma: 'en' }],
+  ['anytime', { familia: 'respuestaGracias', idioma: 'en' }],
+  ['my pleasure', { familia: 'respuestaGracias', idioma: 'en' }],
+  ['dont mention it', { familia: 'respuestaGracias', idioma: 'en' }],
+  ['no worries', { familia: 'respuestaGracias', idioma: 'en' }],
+  ['sure thing', { familia: 'respuestaGracias', idioma: 'en' }],
+
+  // —— Felicitación pura · español ——
+  ['felicidades', { familia: 'felicitacion', idioma: 'es' }],
+  ['felicitaciones', { familia: 'felicitacion', idioma: 'es' }],
+  ['enhorabuena', { familia: 'felicitacion', idioma: 'es' }],
+  ['en hora buena', { familia: 'felicitacion', idioma: 'es' }],
+  ['muchas felicidades', { familia: 'felicitacion', idioma: 'es' }],
+  ['mil felicidades', { familia: 'felicitacion', idioma: 'es' }],
+  ['te felicito', { familia: 'felicitacion', idioma: 'es' }],
+
+  // —— Felicitación pura · inglés ——
+  ['congrats', { familia: 'felicitacion', idioma: 'en' }],
+  ['congratulations', { familia: 'felicitacion', idioma: 'en' }],
+  ['congrats to you', { familia: 'felicitacion', idioma: 'en' }],
+  ['congratulations to you', { familia: 'felicitacion', idioma: 'en' }],
+  ['many congratulations', { familia: 'felicitacion', idioma: 'en' }],
+
+  // —— Disculpa pura · español ——
+  ['perdon', { familia: 'disculpa', idioma: 'es' }],
+  ['disculpa', { familia: 'disculpa', idioma: 'es' }],
+  ['disculpe', { familia: 'disculpa', idioma: 'es' }],
+  ['perdon por eso', { familia: 'disculpa', idioma: 'es' }],
+  ['disculpa por eso', { familia: 'disculpa', idioma: 'es' }],
+  ['disculpame', { familia: 'disculpa', idioma: 'es' }],
+  ['perdoname', { familia: 'disculpa', idioma: 'es' }],
+  ['lo siento', { familia: 'disculpa', idioma: 'es' }],
+  ['mil disculpas', { familia: 'disculpa', idioma: 'es' }],
+  ['una disculpa', { familia: 'disculpa', idioma: 'es' }],
+
+  // —— Disculpa pura · inglés ——
+  ['sorry', { familia: 'disculpa', idioma: 'en' }],
+  ['my bad', { familia: 'disculpa', idioma: 'en' }],
+  ['sorry about that', { familia: 'disculpa', idioma: 'en' }],
+  ['im sorry', { familia: 'disculpa', idioma: 'en' }],
+  ['i am sorry', { familia: 'disculpa', idioma: 'en' }],
+  ['so sorry', { familia: 'disculpa', idioma: 'en' }],
+  ['apologies', { familia: 'disculpa', idioma: 'en' }],
+  ['i apologize', { familia: 'disculpa', idioma: 'en' }],
 ];
+
+/**
+ * Formas de noche que, con `cierre === true`, se contestan como
+ * despedida. `detectarForma` sigue clasificando «buenas noches»
+ * como saludo, para no mover el censo de v1.
+ */
+const FORMAS_NOCHE_CIERRE = new Set([
+  'buenas noches',
+  'muy buenas noches',
+  'good night',
+]);
 
 const INDICE: ReadonlyMap<string, Entrada> = new Map(FORMAS);
 
@@ -206,6 +309,15 @@ export function detectarForma(texto: string): FormaDetectada | null {
 export function resolverIdioma(forma: FormaDetectada, idiomaSesion: Idioma): Idioma {
   if (forma.idiomaTurno === 'es' || forma.idiomaTurno === 'en') return forma.idiomaTurno;
   return idiomaSesion === 'en' ? 'en' : 'es';
+}
+
+/**
+ * Familia con la que se responde. Con `cierre`, las formas de noche
+ * pasan a despedida; el resto no cambia.
+ */
+export function familiaEfectiva(forma: FormaDetectada, cierre: boolean): Familia {
+  if (cierre && FORMAS_NOCHE_CIERRE.has(forma.forma)) return 'despedida';
+  return forma.familia;
 }
 
 /** Solo para pruebas: el censo cerrado de formas. */

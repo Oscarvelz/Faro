@@ -34,19 +34,19 @@ const SALUDO_ES: RepertorioFamilia = {
 const SALUDO_EN: RepertorioFamilia = {
   sinNombre: [
     'Hi. Good to hear from you.',
-    'Hello. I am here.',
-    'Hey. I am listening.',
+    'Hello. Nice to see you.',
+    'Hey. I\'m listening.',
     'Hello there. Good to see you.',
     'Hi. Glad you stopped by.',
-    'Hello. Whenever you are ready.',
+    'Hello. Whenever you\'re ready.',
   ],
   conNombre: [
     'Hi, {nombre}. Good to hear from you.',
-    'Hello, {nombre}. I am here.',
-    'Hey, {nombre}. I am listening.',
+    'Hello, {nombre}. Nice to see you.',
+    'Hey, {nombre}. I\'m listening.',
     'Hello, {nombre}. Good to see you.',
     'Hi, {nombre}. Glad you stopped by.',
-    'Hello, {nombre}. Whenever you are ready.',
+    'Hello, {nombre}. Whenever you\'re ready.',
   ],
 };
 
@@ -72,19 +72,19 @@ const DESPEDIDA_ES: RepertorioFamilia = {
 const DESPEDIDA_EN: RepertorioFamilia = {
   sinNombre: [
     'See you later. Take care.',
-    'Bye. I will be here when you return.',
-    'Goodbye. It was good talking with you.',
+    'Bye. I\'ll be here when you get back.',
+    'Goodbye. It was nice talking with you.',
     'See you soon.',
-    'Take care. Come back whenever you like.',
-    'Bye for now. Be well.',
+    'Take care. Come back anytime.',
+    'Bye for now. Take it easy.',
   ],
   conNombre: [
     'See you later, {nombre}. Take care.',
-    'Bye, {nombre}. I will be here when you return.',
-    'Goodbye, {nombre}. It was good talking with you.',
+    'Bye, {nombre}. I\'ll be here when you get back.',
+    'Goodbye, {nombre}. It was nice talking with you.',
     'See you soon, {nombre}.',
-    'Take care, {nombre}. Come back whenever you like.',
-    'Bye for now, {nombre}. Be well.',
+    'Take care, {nombre}. Come back anytime.',
+    'Bye for now, {nombre}. Take it easy.',
   ],
 };
 
@@ -101,7 +101,7 @@ const GRACIAS_ES: RepertorioFamilia = {
 
 const GRACIAS_EN: RepertorioFamilia = {
   sinNombre: [
-    'You are welcome.',
+    'You\'re welcome.',
     'Happy to help.',
     'Anytime.',
     'Glad to help.',
@@ -124,11 +124,99 @@ const APERTURA_ES: RepertorioFamilia = {
 const APERTURA_EN: RepertorioFamilia = {
   sinNombre: [
     'Doing well, thank you. And you?',
-    'Very well. I am here.',
+    'Very well, thanks.',
     'All good. How are you?',
     'Well, thanks for asking.',
-    'Here, glad to talk.',
+    'Pretty good. Happy to chat.',
     'Doing fine. Nice of you to ask.',
+  ],
+};
+
+const DESEOS_ES: RepertorioFamilia = {
+  sinNombre: [
+    'Igualmente.',
+    'Que tengas un buen día también.',
+    'Gracias, igualmente.',
+    'Que te vaya muy bien.',
+    'Un gusto. Que estés bien.',
+    'Igualmente. Un abrazo de lejos.',
+  ],
+};
+
+const DESEOS_EN: RepertorioFamilia = {
+  sinNombre: [
+    'You too.',
+    'Same to you.',
+    'Have a good one as well.',
+    'Enjoy your day too.',
+    'Wishing you the same.',
+    'You as well.',
+  ],
+};
+
+const NADA_ES: RepertorioFamilia = {
+  sinNombre: [
+    'Qué amable.',
+    'Un placer.',
+    'Me alegra.',
+    'Aquí seguimos.',
+    'Cuando quieras, aquí estoy.',
+    'Con gusto, de verdad.',
+  ],
+};
+
+const NADA_EN: RepertorioFamilia = {
+  sinNombre: [
+    'Of course.',
+    'Glad to.',
+    'Happy to.',
+    'You got it.',
+    'Sure thing.',
+    'Anytime you need.',
+  ],
+};
+
+const FELIZ_ES: RepertorioFamilia = {
+  sinNombre: [
+    'Qué alegría.',
+    'Gracias, qué detalle.',
+    'Me alegra mucho.',
+    'Qué gusto oír eso.',
+    'Gracias de corazón.',
+    'Qué bonito detalle.',
+  ],
+};
+
+const FELIZ_EN: RepertorioFamilia = {
+  sinNombre: [
+    'That\'s so kind.',
+    'Thank you, that means a lot.',
+    'I appreciate that.',
+    'How kind of you.',
+    'That made my day.',
+    'Thanks, that\'s sweet of you.',
+  ],
+};
+
+const DISCULPA_ES: RepertorioFamilia = {
+  sinNombre: [
+    'No te preocupes.',
+    'No pasa nada.',
+    'Está bien, de verdad.',
+    'No hay de qué preocuparse.',
+    'Todo bien.',
+    'No te apures.',
+  ],
+};
+
+const DISCULPA_EN: RepertorioFamilia = {
+  sinNombre: [
+    'No worries at all.',
+    'It\'s all good.',
+    'Don\'t worry about it.',
+    'You\'re fine.',
+    'No harm done.',
+    'All good, really.',
   ],
 };
 
@@ -137,6 +225,10 @@ const TABLA: Record<Familia, Record<Idioma, RepertorioFamilia>> = {
   despedida: { es: DESPEDIDA_ES, en: DESPEDIDA_EN },
   agradecimiento: { es: GRACIAS_ES, en: GRACIAS_EN },
   apertura: { es: APERTURA_ES, en: APERTURA_EN },
+  buenosDeseos: { es: DESEOS_ES, en: DESEOS_EN },
+  respuestaGracias: { es: NADA_ES, en: NADA_EN },
+  felicitacion: { es: FELIZ_ES, en: FELIZ_EN },
+  disculpa: { es: DISCULPA_ES, en: DISCULPA_EN },
 };
 
 export function repertorioDe(familia: Familia, idioma: Idioma): RepertorioFamilia {
@@ -162,6 +254,17 @@ export function todasLasPlantillas(): string[] {
       out.push(...r.sinNombre);
       if (r.conNombre) out.push(...r.conNombre);
     }
+  }
+  return out;
+}
+
+/** Plantillas en inglés, para la cerca de voz nativa. */
+export function plantillasIngles(): string[] {
+  const out: string[] = [];
+  for (const familia of Object.keys(TABLA) as Familia[]) {
+    const r = TABLA[familia].en;
+    out.push(...r.sinNombre);
+    if (r.conNombre) out.push(...r.conNombre);
   }
   return out;
 }
