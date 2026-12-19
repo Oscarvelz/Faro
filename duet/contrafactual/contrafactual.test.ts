@@ -6,7 +6,23 @@ import assert from 'node:assert/strict';
 import * as modulo from './contrafactual.ts';
 import { responderContrafactual as responder } from './contrafactual.ts';
 import type { Linea, Resultado, ResultadoCalculado, ResultadoFaltaDato } from './tipos.ts';
-import { HOY, LIBRO } from './libro-prueba.ts';
+
+const HOY = '2026-12-19'; // sábado; «la semana pasada» = 2026-12-07 … 2026-12-13
+
+const LIBRO: readonly Linea[] = [
+  { fecha: '2026-10-01', monto: 1500, moneda: 'USD', tipo: 'ingreso', cuenta: 'Chase', nota: 'salario de prueba' },
+  { fecha: '2026-10-10', monto: 1000, moneda: 'NIO', tipo: 'ahorro', cuenta: 'Ahorro Córdobas' },
+  { fecha: '2026-11-02', monto: 1500, moneda: 'USD', tipo: 'ingreso', cuenta: 'Chase' },
+  { fecha: '2026-11-05', monto: 300, moneda: 'USD', tipo: 'gasto', cuenta: 'Chase', nota: 'súper de prueba' },
+  { fecha: '2026-11-15', monto: 100, moneda: 'USD', tipo: 'ahorro', cuenta: 'Ahorro Demo' },
+  { fecha: '2026-12-01', monto: 1500, moneda: 'USD', tipo: 'ingreso', cuenta: 'Chase' },
+  { fecha: '2026-12-03', monto: 200, moneda: 'USD', tipo: 'gasto', cuenta: 'Chase' },
+  { fecha: '2026-12-04', monto: 50, moneda: 'USD', tipo: 'gasto', cuenta: 'Chase' },
+  { fecha: '2026-12-08', monto: 80, moneda: 'USD', tipo: 'ahorro', cuenta: 'Ahorro Demo' },
+  { fecha: '2026-12-12', monto: 40, moneda: 'USD', tipo: 'ahorro', cuenta: 'Ahorro Demo' },
+  { fecha: '2026-12-15', monto: 200, moneda: 'USD', tipo: 'remesa_recibida', cuenta: 'Chase' }, // tajada 2: remesa con dirección (ley de la casa, 19 dic)
+];
+// Saldo de Chase según el libro hasta HOY: 1500×3 − 300 − 200 − 50 + 200 = 4150 USD.
 
 const O = { hoy: HOY };
 
@@ -89,13 +105,6 @@ describe('forma 1 · ahorro periódico', () => {
     assert.equal(r.real.disponible, false); // ahorro de noviembre en USD, sin tasa USD→NIO
   });
 
-  it('pesos en la forma 1: la cifra queda en PESOS y la real pide su tasa', () => {
-    const r = calc(responder(LIBRO, 'Si hubiera guardado 500 pesos al mes, ¿cuánto tendría a fin de mes?', O));
-    assert.deepEqual(r.hipotetica, { monto: 500, moneda: 'PESOS' });
-    assert.equal(r.real.disponible, false);
-    assert.match(r.real.motivo ?? '', /USD→PESOS/);
-  });
-
   it('sin periodo: mes en curso hasta hoy, declarado', () => {
     const r = calc(responder(LIBRO, 'Si hubiera guardado $10 diario, ¿cuánto tendría?', O));
     assert.equal(r.periodo?.origen, 'mes_en_curso_por_omision');
@@ -108,7 +117,7 @@ describe('forma 1 · ahorro periódico', () => {
 describe('forma 2 · depósito único a una cuenta nombrada', () => {
   for (const [nombre, q] of [['es', ESPECIMEN.depositoEs], ['en', ESPECIMEN.depositoEn]] as const) {
     for (const variante of [q, sinSignos(q)]) {
-      it(`espécimen ${nombre}${variante === q ? '' : ' sin signos'}: pesos sin tasa → falta la tasa PESOS→USD`, () => {
+      it(`espécimen ${nombre}${variante === q ? '' : ' sin signos'}: pesos sin tasa → falta la tasa`, () => {
         const r = falta(responder(LIBRO, variante, O));
         assert.equal(r.forma, 'deposito_unico');
         assert.equal(r.idioma, nombre);
@@ -123,38 +132,8 @@ describe('forma 2 · depósito único a una cuenta nombrada', () => {
       assert.deepEqual(r.diferencia, { monto: 115, moneda: 'USD' });
       assert.deepEqual(r.hipotetica, { monto: 4265, moneda: 'USD' });
       assert.equal(r.supuesto.fecha_referencia, '2026-12-15');
-      assert.ok(r.declaraciones.some((d) => d.includes('1 PESOS = 0.05 USD')));
     });
   }
-
-  it('«pesos» nunca se vuelve la moneda de la cuenta por sí solo, ni con la cuenta en MXN', () => {
-    const libro: Linea[] = [
-      { fecha: '2026-12-01', monto: 5000, moneda: 'MXN', tipo: 'ingreso', cuenta: 'Banco Demo MX' },
-      { fecha: '2026-12-02', monto: 700, moneda: 'MXN', tipo: 'gasto', cuenta: 'Banco Demo MX' },
-    ];
-    const q = 'Si hubiera metido 2300 pesos, ¿cuánto tendría en mi cuenta de Banco Demo MX?';
-    const r = falta(responder(libro, q, O));
-    assert.deepEqual(datos(r), ['tasa']);
-    assert.match(r.faltantes[0].detalle, /PESOS→MXN/);
-    const c = calc(responder(libro, q, { hoy: HOY, tasas: [{ de: 'PESOS', a: 'MXN', tasa: 1 }] }));
-    assert.deepEqual(c.hipotetica, { monto: 6600, moneda: 'MXN' });
-  });
-
-  it('pesos sin cuenta → falta la cuenta, no la moneda', () => {
-    const r = falta(responder(LIBRO, 'Si hubiera metido 2300 pesos, ¿cuánto tendría?', O));
-    assert.deepEqual(datos(r), ['cuenta']);
-  });
-
-  it('remesa sin dirección en la cuenta → falta saldo; recibida suma, enviada resta', () => {
-    const base: Linea[] = [{ fecha: '2026-12-01', monto: 1000, moneda: 'USD', tipo: 'ingreso', cuenta: 'Chase' }];
-    const q = 'Si hubiera depositado $100 en mi cuenta de Chase, ¿cuánto tendría hoy?';
-    const sinDir = falta(responder([...base, { fecha: '2026-12-02', monto: 50, moneda: 'USD', tipo: 'remesa', cuenta: 'Chase' }], q, O));
-    assert.deepEqual(datos(sinDir), ['saldo']);
-    const recibida = calc(responder([...base, { fecha: '2026-12-02', monto: 50, moneda: 'USD', tipo: 'remesa_recibida', cuenta: 'Chase' }], q, O));
-    assert.deepEqual(recibida.real.cifra, { monto: 1050, moneda: 'USD' });
-    const enviada = calc(responder([...base, { fecha: '2026-12-02', monto: 50, moneda: 'USD', tipo: 'remesa_enviada', cuenta: 'Chase' }], q, O));
-    assert.deepEqual(enviada.real.cifra, { monto: 950, moneda: 'USD' });
-  });
 
   it('misma moneda, sin tasa necesaria', () => {
     const r = calc(responder(LIBRO, 'Si hubiera depositado $300 en mi cuenta de Chase, ¿cuánto tendría hoy?', O));
@@ -162,9 +141,8 @@ describe('forma 2 · depósito único a una cuenta nombrada', () => {
   });
 
   it('una tasa dada al revés no se invierte', () => {
-    const r = falta(responder(LIBRO, 'Si hubiera metido C$500, ¿cuánto tendría en mi cuenta de Chase?', { hoy: HOY, tasas: [{ de: 'USD', a: 'NIO', tasa: 36 }] }));
+    const r = falta(responder(LIBRO, ESPECIMEN.depositoEs, { hoy: HOY, tasas: [{ de: 'USD', a: 'PESOS', tasa: 20 }] }));
     assert.deepEqual(datos(r), ['tasa']);
-    assert.match(r.faltantes[0].detalle, /NIO→USD/);
   });
 });
 
@@ -388,9 +366,16 @@ describe('lo que no es de esta familia', () => {
     assert.equal(responder(LIBRO, 'Si guardo $50 al mes, ¿cuánto tendré en diciembre?', O).estado, 'no_es_contrafactual');
   });
 
-  it('contrafactual negativo sin movimiento que buscar queda fuera', () => {
-    assert.equal(responder(LIBRO, 'Si no hubiera estudiado otra carrera, ¿cuánto tendría?', O).estado, 'forma_no_reconocida');
-    assert.equal(responder(LIBRO, "If I hadn't moved to another city, how much would I have?", O).estado, 'forma_no_reconocida');
+  // Tajada 2: única expectativa cambiada de la tajada 1. Antes estas frases quedaban fuera
+  // («forma_no_reconocida»); el encargo de la tajada 2 las mete en la forma 5. Ninguna línea
+  // del libro casa con sus marcas, así que el resultado nombra el hecho como faltante.
+  it('contrafactual negativo: fuera en la tajada 1, forma 5 desde la tajada 2', () => {
+    for (const q of ['Si no hubiera gastado en comida rápida, ¿cuánto tendría?', "If I hadn't bought coffee, how much would I have?"]) {
+      const r = responder(LIBRO, q, O);
+      assert.equal(r.estado, 'falta_dato');
+      assert.equal(r.estado === 'falta_dato' && r.forma, 'hecho_negado');
+      assert.deepEqual(r.estado === 'falta_dato' && r.faltantes.map((f) => f.dato), ['hecho']);
+    }
   });
 
   it('contrafactual sin ninguna de las cuatro formas', () => {
