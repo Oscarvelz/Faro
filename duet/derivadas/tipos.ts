@@ -122,6 +122,13 @@ export interface ResultadoRitmo extends Comunes {
   readonly unidad: Unidad;
   /** Días que vale la unidad en la cuenta (ver LEEME: mes y año son supuestos declarados). */
   readonly diasUnidad: number;
+  /**
+   * Qué división usó (toque 1, ley de la casa del 19 dic): 'meses' = total ÷ meses completos de la
+   * ventana (solo ritmo mensual con ventana de meses completos); 'dias' = total ÷ días × días de la unidad.
+   */
+  readonly division: 'meses' | 'dias';
+  /** Meses completos de la ventana, cuando la división fue por meses. */
+  readonly meses?: number;
   readonly total: Cifra;
 }
 

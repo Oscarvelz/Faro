@@ -16,15 +16,26 @@ import {
   sumarEnUnaMoneda,
   ventanaUnica,
 } from './comun.ts';
+import { finDeMes } from './fechas.ts';
 import { redondear } from './libro.ts';
 import { leerClase, leerMonedaFrase, leerUnidades, marcas } from './texto.ts';
 import type { Dinero, Faltante, Resultado, Unidad } from './tipos.ts';
 
 /**
- * Días que vale cada unidad. Día y semana son exactos. Mes y año son supuestos declarados
- * (no hay ley de la casa sobre esto; ver LEEME, huecos): mes = 365/12 días, año = 365 días.
+ * Días que vale cada unidad en la fórmula de días. Día y semana son exactos; mes = 365/12 y año = 365
+ * (ley de la casa, 19 dic). El ritmo mensual con ventana de meses completos no usa esto: divide entre meses.
  */
 export const DIAS_UNIDAD: Readonly<Record<Unidad, number>> = { dia: 1, semana: 7, mes: 365 / 12, ano: 365 };
+
+/**
+ * Toque 1 · ley de la casa (19 dic): si la ventana es de meses completos (empieza un día 1 y termina el
+ * último día de un mes, sin recorte), devuelve cuántos meses son; si no, null.
+ */
+export function mesesCompletos(desde: string, hasta: string): number | null {
+  if (desde.slice(8) !== '01' || hasta !== finDeMes(hasta)) return null;
+  const n = (Number(hasta.slice(0, 4)) - Number(desde.slice(0, 4))) * 12 + (Number(hasta.slice(5, 7)) - Number(desde.slice(5, 7))) + 1;
+  return n >= 1 ? n : null;
+}
 
 export const NOMBRE_UNIDAD: Readonly<Record<Unidad, [string, string]>> = {
   dia: ['día', 'day'],
@@ -78,7 +89,14 @@ export function ritmo(ctx: Contexto): Resultado {
 
   const total: Dinero = { monto: s.cifras[0].monto, moneda: s.moneda };
   const diasUnidad = DIAS_UNIDAD[unidad];
-  const r: Dinero = { monto: redondear((total.monto / v.dias) * diasUnidad), moneda: s.moneda };
+  // Toque 1 · ley de la casa (19 dic): ritmo mensual con ventana de meses completos = total ÷ meses;
+  // cualquier otra ventana o unidad, la fórmula de días.
+  const meses = unidad === 'mes' ? mesesCompletos(v.desde, v.hasta) : null;
+  const division: 'meses' | 'dias' = meses !== null ? 'meses' : 'dias';
+  const r: Dinero = {
+    monto: redondear(meses !== null ? total.monto / meses : (total.monto / v.dias) * diasUnidad),
+    moneda: s.moneda,
+  };
   const [ue, ui] = NOMBRE_UNIDAD[unidad];
   const que = queSeMide(ctx, clase, mk);
   supuesto.total_ventana = total.monto;
@@ -95,8 +113,17 @@ export function ritmo(ctx: Contexto): Resultado {
       : `All lines of type ${clase} are counted: the sentence names no category, destination or account.`,
   ));
   if (porOmision) declaraciones.push(t('La frase no dice si es gasto, ingreso o ahorro; se lee como gasto.', "The sentence doesn't say spending, income or saving; it is read as spending."));
-  if (unidad === 'mes') declaraciones.push(t('Un mes vale 365/12 = 30.4167 días (supuesto declarado, no ley de la casa).', 'A month counts as 365/12 = 30.4167 days (declared assumption, not a house law).'));
-  if (unidad === 'ano') declaraciones.push(t('Un año vale 365 días (supuesto declarado, no ley de la casa).', 'A year counts as 365 days (declared assumption, not a house law).'));
+  if (meses !== null) {
+    declaraciones.push(t(
+      `División por meses: la ventana es de ${meses} mes(es) completo(s), así que el ritmo mensual es el total ÷ ${meses} (ley de la casa, 19 dic).`,
+      `Division by months: the window is ${meses} full month(s), so the monthly rate is the total ÷ ${meses} (house law, Dec 19).`,
+    ));
+  } else {
+    declaraciones.push(t(
+      `División por días: total ÷ ${v.dias} días de la ventana × ${unidad === 'mes' ? '365/12 = 30.4167' : String(diasUnidad)} días por ${NOMBRE_UNIDAD[unidad][0]}${unidad === 'mes' ? ' (la ventana no es de meses completos; ley de la casa, 19 dic)' : unidad === 'ano' ? ' (año = 365 días, ley de la casa, 19 dic)' : ''}.`,
+      `Division by days: total ÷ ${v.dias} window days × ${unidad === 'mes' ? '365/12 = 30.4167' : String(diasUnidad)} days per ${NOMBRE_UNIDAD[unidad][1]}${unidad === 'mes' ? ' (the window is not whole months; house law, Dec 19)' : unidad === 'ano' ? ' (year = 365 days, house law, Dec 19)' : ''}.`,
+    ));
+  }
   if (lineas.length === 0) {
     declaraciones.push(t(
       'Ninguna línea de esta categoría cae en la ventana; como el libro cubre la ventana, cuenta como cero.',
@@ -107,7 +134,9 @@ export function ritmo(ctx: Contexto): Resultado {
   const diasU = unidad === 'mes' ? '30.4167' : String(diasUnidad);
   const pasos = [
     t(`${que[0].toUpperCase()}${que.slice(1)} del ${v.desde} al ${v.hasta}: ${fmt(total)} (${lineas.length} línea(s))`, `${que[0].toUpperCase()}${que.slice(1)} from ${v.desde} to ${v.hasta}: ${fmt(total)} (${lineas.length} line(s))`),
-    t(`${fmt(total)} ÷ ${v.dias} días × ${diasU} días por ${ue} = ${fmt(r)} por ${ue}`, `${fmt(total)} ÷ ${v.dias} days × ${diasU} days per ${ui} = ${fmt(r)} per ${ui}`),
+    meses !== null
+      ? t(`${fmt(total)} ÷ ${meses} meses = ${fmt(r)} por mes`, `${fmt(total)} ÷ ${meses} months = ${fmt(r)} per month`)
+      : t(`${fmt(total)} ÷ ${v.dias} días × ${diasU} días por ${ue} = ${fmt(r)} por ${ue}`, `${fmt(total)} ÷ ${v.dias} days × ${diasU} days per ${ui} = ${fmt(r)} per ${ui}`),
   ];
   const resumen = t(
     `Ritmo de ${que}: unos ${fmt(r)} por ${ue} (${fmt(total)} del ${v.desde} al ${v.hasta}, ${v.dias} días).`,
@@ -122,6 +151,8 @@ export function ritmo(ctx: Contexto): Resultado {
     ritmo: r,
     unidad,
     diasUnidad,
+    division,
+    ...(meses !== null ? { meses } : {}),
     total: { cifra: total, ventana: v, lineas: lineas.length },
     supuesto,
     pasos,

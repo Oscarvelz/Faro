@@ -36,9 +36,11 @@ describe('D1 · el ritmo: especímenes del encargo', () => {
   const casos = [
     // [frase, idioma, marcas, unidad, total, ritmo esperado]
     ['¿Cuánto gasto en café por semana?', 'es', ['cafe'], 'semana', 120, 9.23], // 120 ÷ 91 × 7 = 9.2307…
-    ['¿Cuál es mi gasto promedio al mes en gasolina?', 'es', ['gasolina'], 'mes', 140, 46.79], // 140 ÷ 91 × 30.4167 = 46.794…
+    // TOQUE 1 (ley de la casa, 19 dic): expectativa movida de 46.79 (140 ÷ 91 × 30.4167) a 46.67 (140 ÷ 3 meses completos).
+    ['¿Cuál es mi gasto promedio al mes en gasolina?', 'es', ['gasolina'], 'mes', 140, 46.67],
     ['How much do I spend on groceries per week?', 'en', ['groceries'], 'semana', 600, 46.15], // 600 ÷ 91 × 7 = 46.153…
-    ["What's my average monthly spend on gas?", 'en', ['gas'], 'mes', 140, 46.79],
+    // TOQUE 1 (ley de la casa, 19 dic): expectativa movida de 46.79 a 46.67 (140 ÷ 3 meses completos).
+    ["What's my average monthly spend on gas?", 'en', ['gas'], 'mes', 140, 46.67],
   ] as const;
   for (const [q, idioma, mk, unidad, total, esperado] of casos) {
     for (const v of variantes(q)) {
@@ -67,9 +69,12 @@ describe('D1 · el ritmo: especímenes del encargo', () => {
     ]);
   });
 
-  it('mes y año declaran cuántos días valen', () => {
+  // TOQUE 1 (ley de la casa, 19 dic): prueba reescrita. Antes esperaba que el ritmo mensual de la ventana por
+  // omisión declarara «365/12 = 30.4167 días»; con la ley, esa ventana es de meses completos y divide entre meses.
+  it('mes declara la división por meses en ventana de meses completos; año declara sus 365 días', () => {
     const mes = ritmo(responder(LIBRO, '¿Cuál es mi gasto promedio al mes en gasolina?', O));
-    assert.ok(mes.declaraciones.some((d) => /365\/12 = 30\.4167 días/.test(d)));
+    assert.equal(mes.division, 'meses');
+    assert.ok(mes.declaraciones.some((d) => /División por meses: la ventana es de 3 mes\(es\) completo\(s\)/.test(d)));
     const ano = ritmo(responder(LIBRO, '¿Cuánto gasto en café al año?', O));
     assert.equal(ano.diasUnidad, 365);
     assert.equal(ano.ritmo.monto, 481.32); // 120 ÷ 91 × 365 = 481.318…
@@ -109,7 +114,8 @@ describe('D1 · el ritmo: especímenes del encargo', () => {
     const i = ritmo(responder(LIBRO, '¿Cuánto gano al mes?', O));
     assert.equal(i.clase, 'ingreso');
     assert.equal(i.total.cifra.monto, 4700);
-    assert.equal(i.ritmo.monto, 1570.97); // 4700 ÷ 91 × 30.4167 = 1570.97…
+    // TOQUE 1 (ley de la casa, 19 dic): expectativa movida de 1570.97 (4700 ÷ 91 × 30.4167) a 1566.67 (4700 ÷ 3 meses).
+    assert.equal(i.ritmo.monto, 1566.67);
     const a = ritmo(responder(LIBRO, 'How much do I save per month?', O));
     assert.equal(a.clase, 'ahorro');
     assert.equal(a.total.cifra.monto, 300);
