@@ -59,7 +59,7 @@ export interface Dinero {
 export type DatoFaltante =
   /** La cuenta no está en el libro, casa con varias, o la frase no la nombra y el libro trae más de una cuenta de dinero. */
   | 'cuenta'
-  /** La cuenta trae líneas de un tipo cuyo signo sobre el saldo la casa no ha dicho (venta, préstamo, otros). */
+  /** La cuenta trae líneas sin signo: un tipo que la casa no ha dicho, o un préstamo, una remesa o un mover sin dirección (TOQUE). */
   | 'signo'
   /** Falta una tasa dada, con su dirección (p. ej. 'NIO→USD'). */
   | 'tasa'

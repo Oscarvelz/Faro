@@ -71,7 +71,7 @@ export const LIBRO: readonly Linea[] = [
   { fecha: '2026-10-01', monto: 600, moneda: 'USD', tipo: 'remesa_recibida', cuenta: 'BDF' },
   { fecha: '2026-12-01', monto: 60, moneda: 'USD', tipo: 'gasto', cuenta: 'BDF' },
 
-  // Tienda (USD): una venta, tipo sin signo dicho por la casa → falta el signo.
+  // Tienda (USD): una venta. Antes del TOQUE de signos, falta el signo; con el toque (ley 1), la venta suma → saldo 500.00.
   { fecha: '2026-11-01', monto: 200, moneda: 'USD', tipo: 'ingreso', cuenta: 'Tienda' },
   { fecha: '2026-12-05', monto: 300, moneda: 'USD', tipo: 'venta', cuenta: 'Tienda' },
 

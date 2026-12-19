@@ -6,6 +6,7 @@
 import { diferenciaDias, fechaISO, sumarDias } from './fechas.ts';
 import {
   type LineaLeida,
+  TIPOS_POR_DIRECCION,
   clave,
   cuentasDelLibro,
   deCuenta,
@@ -204,14 +205,24 @@ export function responderHorizonte(libro: readonly Linea[], pregunta: string, op
   });
   const signo = (l: LineaLeida): 1 | -1 => signoEnCuenta(l, k) as 1 | -1;
   if (sinSigno.length) {
-    const tipos = [...new Set(sinSigno.map((l) => l.tipo || '(sin tipo)'))].join(', ');
-    faltantes.push({
-      dato: 'signo',
-      detalle: t(
-        `La cuenta ${cuenta} trae ${sinSigno.length} línea(s) de tipo ${tipos}, y la casa no ha dicho si suman o restan al saldo.`,
-        `The account ${cuenta} has ${sinSigno.length} line(s) of type ${tipos}, and the house has not said whether they add to or subtract from the balance.`,
-      ),
-    });
+    // TOQUE de signos: préstamo, remesa y mover sin dirección se nombran citando la ley; otro tipo, como antes.
+    const porDir = sinSigno.filter((l) => TIPOS_POR_DIRECCION.has(l.tipo));
+    const otros = sinSigno.filter((l) => !TIPOS_POR_DIRECCION.has(l.tipo));
+    const lista = (ls: readonly LineaLeida[]) => [...new Set(ls.map((l) => l.tipo || '(sin tipo)'))].join(', ');
+    const partes: string[] = [];
+    if (porDir.length) {
+      partes.push(t(
+        `La cuenta ${cuenta} trae ${porDir.length} línea(s) de tipo ${lista(porDir)} sin palabra de dirección: la dirección no se adivina (ley de la casa, 19 dic: el préstamo, la remesa y el mover firman por dirección leída de la propia línea; el mover, por su campo «hacia» o por una marca de dirección).`,
+        `The account ${cuenta} has ${porDir.length} line(s) of type ${lista(porDir)} with no direction word: the direction is not guessed (house law, Dec 19: loans, remittances and moves sign by the direction read from the line itself; a move, by its «hacia» field or a direction mark).`,
+      ));
+    }
+    if (otros.length) {
+      partes.push(t(
+        `La cuenta ${cuenta} trae ${otros.length} línea(s) de tipo ${lista(otros)}, y la casa no ha dicho si suman o restan al saldo.`,
+        `The account ${cuenta} has ${otros.length} line(s) of type ${lista(otros)}, and the house has not said whether they add to or subtract from the balance.`,
+      ));
+    }
+    faltantes.push({ dato: 'signo', detalle: partes.join(' ') });
   }
 
   // 6. La moneda y el saldo a hoy.
@@ -238,8 +249,8 @@ export function responderHorizonte(libro: readonly Linea[], pregunta: string, op
   ];
   const declaraciones: string[] = [
     t(
-      'Saldo según el libro = suma con signo de las líneas de la cuenta hasta hoy: ingreso, ahorro, remesa recibida y mover de entrada suman; gasto, abono, remesa, remesa enviada y mover de salida restan. El libro no trae saldo de apertura: se supone que la cuenta empezó en cero.',
-      'Balance per the book = signed sum of the account lines up to today: ingreso, ahorro, remesa_recibida and incoming mover add; gasto, abono, remesa, remesa_enviada and outgoing mover subtract. The book has no opening balance: the account is assumed to start at zero.',
+      'Saldo según el libro = suma con signo de las líneas de la cuenta hasta hoy (ley de signos de la casa, 19 dic): ingreso, ahorro, venta, remesa recibida, préstamo recibido y mover de entrada suman; gasto, abono, remesa enviada, préstamo dado y mover de salida restan; préstamo, remesa y mover firman por la dirección de la propia línea. El libro no trae saldo de apertura: se supone que la cuenta empezó en cero.',
+      'Balance per the book = signed sum of the account lines up to today (house sign law, Dec 19): ingreso, ahorro, venta, received remittance, received loan and incoming move add; gasto, abono, sent remittance, given loan and outgoing move subtract; loans, remittances and moves sign by the direction of the line itself. The book has no opening balance: the account is assumed to start at zero.',
     ),
   ];
   if (lc.por === 'unica_del_libro') {

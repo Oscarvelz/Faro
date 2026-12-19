@@ -193,10 +193,16 @@ describe('H1 · faltas', () => {
     }
   });
 
-  it('un tipo sin signo dicho por la casa: Tienda (venta) → falta el signo', () => {
+  // TOQUE de signos (ley 1 de la casa, 19 dic): EXPECTATIVA MOVIDA. Antes: falta `signo` (la venta no tenía signo dicho).
+  // Ahora la venta suma: saldo 200 + 300 = 500; en la ventana solo entra la venta → no se acaba.
+  it('[TOQUE, expectativa movida por la ley 1] Tienda: la venta suma → saldo 500.00, no se acaba', () => {
     const r = responderHorizonte(LIBRO, '¿Cuándo se me acaba lo de Tienda?', O);
-    assert.deepEqual(faltan(r), ['signo']);
-    if (r.estado === 'falta_dato') assert.match(r.faltantes[0].detalle, /venta/);
+    assert.equal(r.estado, 'calculado', JSON.stringify(r));
+    if (r.estado !== 'calculado' || !('ritmo' in r)) return assert.fail(JSON.stringify(r));
+    assert.equal(r.veredicto, 'no_se_acaba');
+    assert.deepEqual(r.saldo, { monto: 500, moneda: 'USD' });
+    assert.equal(r.ritmo.entradas.monto, 300);
+    assert.equal(r.ritmo.neto.monto, -300);
   });
 });
 

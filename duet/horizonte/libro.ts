@@ -6,7 +6,8 @@
 //   `GENERICAS`, `clave`: de duet/comparaciones/libro.ts (rama duet/comparaciones-v2, beeaff1), sin cambios.
 //   `cuentasDelLibro`, `deCuenta`: de la misma, con un cambio declarado: miran también `hacia`.
 //   `sumarConSigno`: de la misma, sin cambios.
-// `SIGNO_H1` y `signoEnCuenta` son de este módulo (la tabla de signos de la nota de la casa del 19 dic).
+// `SIGNO_H1`, `TIPOS_POR_DIRECCION`, `DIRECCION`, `direccionDeLinea` y `signoEnCuenta` son de este módulo (la ley de
+// signos de la casa del 19 dic, con el TOQUE de signos).
 
 import { fechaISO } from './fechas.ts';
 import { codigoMoneda, normalizar } from './texto.ts';
@@ -139,21 +140,25 @@ export function deCuenta(lineas: readonly LineaLeida[], cuenta: string): LineaLe
 // ---------------------------------------------------------------- signo sobre el saldo
 
 /**
- * La tabla de signos de esta forma (nota de la casa del 19 dic): ingreso, ahorro y mover de entrada suman; gasto, abono,
- * remesa y mover de salida restan. Añadidos declarados en el LEEME:
- *   remesa_recibida suma y remesa_enviada resta (ley de la casa del 19 dic: el signo de la remesa sale de su dirección);
- *   'transferencia' se lee como 'mover' (es el nombre de esa acción en los contratos).
- * 'fuera' = no es saldo de una cuenta de dinero (deuda y compra a crédito, nota de la casa): la línea no entra.
- * Un tipo que no está aquí (venta, préstamo, cualquier otro) no tiene signo dicho por la casa: se nombra como faltante.
+ * La ley de signos de esta forma (TOQUE de signos, ley de la casa del 19 dic, sobre la nota del encargo):
+ *   suman: ingreso, ahorro, venta, remesa recibida, préstamo recibido, mover de entrada;
+ *   restan: gasto, abono, remesa enviada, préstamo dado, mover de salida;
+ *   no entran: deuda y compra a crédito (no son saldo de una cuenta de dinero);
+ *   préstamo, remesa y mover firman POR DIRECCIÓN, leída de la propia línea; sin dirección, la línea no tiene signo
+ *   y se nombra como faltante («la dirección no se adivina»).
+ * 'transferencia' se lee como 'mover' (es el nombre de esa acción en los contratos).
+ * Un tipo que no está aquí no tiene signo dicho por la casa: se nombra como faltante.
  */
-export const SIGNO_H1: Readonly<Record<string, 1 | -1 | 'mover' | 'fuera'>> = {
+export const SIGNO_H1: Readonly<Record<string, 1 | -1 | 'remesa' | 'prestamo' | 'mover' | 'fuera'>> = {
   ingreso: 1,
   ahorro: 1,
+  venta: 1,
   remesa_recibida: 1,
   gasto: -1,
   abono: -1,
-  remesa: -1,
   remesa_enviada: -1,
+  remesa: 'remesa',
+  prestamo: 'prestamo',
   mover: 'mover',
   transferencia: 'mover',
   deuda: 'fuera',
@@ -161,17 +166,55 @@ export const SIGNO_H1: Readonly<Record<string, 1 | -1 | 'mover' | 'fuera'>> = {
   compra_a_credito: 'fuera',
 };
 
+/** Los tipos que firman por dirección (TOQUE, leyes 1, 2 y 5 de la casa, 19 dic). */
+export const TIPOS_POR_DIRECCION = new Set(['remesa', 'prestamo', 'mover', 'transferencia']);
+
 /**
- * El signo de una línea sobre el saldo de la cuenta `k` (su clave): +1, −1, 'fuera' (no entra), o null (tipo sin signo
- * dicho). Un movimiento entre cuentas resta en la cuenta de salida (`cuenta`) y suma en la de entrada (`hacia`).
+ * Las palabras de dirección, en los dos idiomas, sobre el texto normalizado de la línea (su tipo y su nota). Declaradas
+ * en el LEEME. Si la línea trae palabras de las dos direcciones, no hay dirección: falta el signo.
+ */
+export const DIRECCION = {
+  prestamo: {
+    entra: /\b(me prestaron|nos prestaron|me presto|nos presto|recibi (un |el )?prestamo|prestamo recibido|pedi prestado|i borrowed|we borrowed|a loan i took|loan i took|i took (out )?a loan|took out a loan|loan received)\b/,
+    sale: /\b(preste|prestamo dado|di (un |el )?prestamo|di prestado|i lent|we lent|lent to|i loaned|loaned to|loan given|gave a loan)\b/,
+  },
+  remesa: {
+    entra: /\b(recibida|recibido|recibi|me enviaron|nos enviaron|me mandaron|nos mandaron|me envio|me mando|me llego|received|sent me|sent us|i got|we got|incoming)\b/,
+    sale: /\b(enviada|enviado|envie|enviamos|mandada|mandado|mande|mandamos|i sent|we sent|sent to|outgoing)\b/,
+  },
+  mover: {
+    entra: /\b(entrada|recibi|me pasaron|llego de|entro de|received|moved in|transfer in|incoming)\b/,
+    sale: /\b(salida|envie|mande|pase a|movi a|transferi a|i sent|sent to|moved to|transfer out|outgoing)\b/,
+  },
+} as const;
+
+/** La dirección que dicen las palabras de la línea: +1 entra, −1 sale, null si no dicen ninguna o dicen las dos. */
+export function direccionDeLinea(l: LineaLeida, tabla: { readonly entra: RegExp; readonly sale: RegExp }): 1 | -1 | null {
+  const texto = normalizar(`${l.tipo.replace(/_/g, ' ')} ${l.nota}`);
+  const entra = tabla.entra.test(texto);
+  const sale = tabla.sale.test(texto);
+  if (entra === sale) return null;
+  return entra ? 1 : -1;
+}
+
+/**
+ * El signo de una línea sobre el saldo de la cuenta `k` (su clave): +1, −1, 'fuera' (no entra), o null (sin signo:
+ * tipo no dicho por la casa, o tipo por dirección sin dirección).
+ * Mover (ley 5): con `hacia`, resta en la cuenta de origen (`cuenta`) y suma en la de destino (`hacia`); sin `hacia`,
+ * firma solo con marca de dirección en la línea.
  */
 export function signoEnCuenta(l: LineaLeida, k: string): 1 | -1 | 'fuera' | null {
   const s = SIGNO_H1[l.tipo];
   if (s === undefined) return null;
+  if (s === 'remesa') return direccionDeLinea(l, DIRECCION.remesa);
+  if (s === 'prestamo') return direccionDeLinea(l, DIRECCION.prestamo);
   if (s !== 'mover') return s;
-  if (clave(l.cuenta) === k) return -1;
-  if (l.hacia !== '' && clave(l.hacia) === k) return 1;
-  return null;
+  if (l.hacia !== '') {
+    if (clave(l.cuenta) === k) return -1;
+    if (clave(l.hacia) === k) return 1;
+    return null;
+  }
+  return clave(l.cuenta) === k ? direccionDeLinea(l, DIRECCION.mover) : null;
 }
 
 /** Suma con signo: `signo(l)` da +1 o −1 por línea. Convierte solo con tasas dadas. (Copia de duet/comparaciones/libro.ts.) */
