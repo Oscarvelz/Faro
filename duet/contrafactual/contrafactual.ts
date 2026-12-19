@@ -27,6 +27,7 @@ import {
   type Contexto,
   type Saldo,
   conDiferencia,
+  conMonedaPorOmision,
   declaracionSaldo,
   declaracionesComunes,
   falta,
@@ -86,7 +87,7 @@ export function responderContrafactual(
     };
   }
 
-  const ctx: Contexto = {
+  const base: Contexto = {
     n,
     hoy,
     idioma,
@@ -94,10 +95,26 @@ export function responderContrafactual(
     libro: leerLibro(libro),
     tasas: opciones.tasas,
     montos: leerMontos(n),
+    contexto: opciones.contexto,
+    avisos: [],
   };
+  // Toque del 19 dic: un monto sin moneda toma la moneda por omisión de la casa, si se puede.
+  const ctx: Contexto = { ...base, montos: base.montos.map((m) => conMonedaPorOmision(base, m)) };
 
-  if (marca.cese) return cese(ctx);
-  if (marca.negativa) return hechoNegado(ctx);
+  return conAvisos(ctx, repartir(ctx, marca.cese, marca.negativa));
+}
+
+/** Toque del 19 dic: todo uso del contexto de la casa queda en las declaraciones del resultado. */
+function conAvisos(ctx: Contexto, r: Resultado): Resultado {
+  if (r.estado !== 'calculado' || ctx.avisos.length === 0) return r;
+  const faltan = ctx.avisos.filter((a) => !r.declaraciones.includes(a));
+  return faltan.length ? { ...r, declaraciones: [...faltan, ...r.declaraciones] } : r;
+}
+
+function repartir(ctx: Contexto, esCese: boolean, esNegativa: boolean): Resultado {
+  const { n, idioma, t } = ctx;
+  if (esCese) return cese(ctx);
+  if (esNegativa) return hechoNegado(ctx);
   const tarifa = ctx.montos.find((m) => m.porHora);
   if (tarifa || RE_TIEMPO_EXTRA.test(n)) return ingresoHipotetico(ctx);
   if (leerPorcentaje(n) !== null) return porcentajeIngresos(ctx);

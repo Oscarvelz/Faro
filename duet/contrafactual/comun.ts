@@ -1,6 +1,6 @@
 // Piezas comunes a todas las formas: contexto, formato, faltantes, cifra real.
 
-import { type Monto, leerNombreCuenta } from './frase.ts';
+import { type Monto, codigoMoneda, leerNombreCuenta } from './frase.ts';
 import {
   type LibroLeido,
   type LineaLeida,
@@ -11,7 +11,7 @@ import {
   redondear,
   sumar,
 } from './libro.ts';
-import type { Dinero, Faltante, Forma, Idioma, Opciones, Periodo, Real, Resultado } from './tipos.ts';
+import type { ContextoCasa, Dinero, Faltante, Forma, Idioma, Opciones, Periodo, Real, Resultado } from './tipos.ts';
 import { inicioDeMes } from './fechas.ts';
 
 
@@ -23,6 +23,48 @@ export interface Contexto {
   readonly libro: LibroLeido;
   readonly tasas: Opciones['tasas'];
   readonly montos: readonly Monto[];
+  /** Contexto de la casa (toque del 19 dic). */
+  readonly contexto?: ContextoCasa;
+  /** Declaraciones del uso del contexto; las formas las heredan en declaracionesComunes. */
+  readonly avisos: string[];
+}
+
+/**
+ * La moneda por omisión de la casa, si se puede usar: hay una, y todas las líneas
+ * legibles del libro están en ella. Si no se puede, devuelve null.
+ */
+export function monedaPorOmision(ctx: Contexto): string | null {
+  const m = ctx.contexto?.monedaPorOmision;
+  if (!m) return null;
+  const codigo = codigoMoneda(m);
+  if (codigo === 'PESOS') return null;
+  const monedas = new Set(ctx.libro.lineas.map((l) => l.moneda));
+  if (monedas.size > 1 || (monedas.size === 1 && !monedas.has(codigo))) return null;
+  return codigo;
+}
+
+/** Un monto sin moneda toma la moneda por omisión si se puede; el uso se declara una vez. */
+export function conMonedaPorOmision(ctx: Contexto, m: Monto): Monto {
+  if (m.moneda !== null) return m;
+  const codigo = monedaPorOmision(ctx);
+  if (!codigo) {
+    if (ctx.contexto?.monedaPorOmision) {
+      avisar(ctx, ctx.t(
+        `La casa dio ${ctx.contexto.monedaPorOmision} como moneda por omisión, pero el libro no es de esa sola moneda: no se usó.`,
+        `The house gave ${ctx.contexto.monedaPorOmision} as the default currency, but the book is not in that single currency: it was not used.`,
+      ));
+    }
+    return m;
+  }
+  avisar(ctx, ctx.t(
+    `El monto ${m.monto} no traía moneda; se usó ${codigo}, la moneda por omisión que dio la casa (el libro es de una sola moneda).`,
+    `The amount ${m.monto} had no currency; ${codigo} was used, the default currency given by the house (the book is in a single currency).`,
+  ));
+  return { ...m, moneda: codigo };
+}
+
+export function avisar(ctx: Contexto, texto: string): void {
+  if (!ctx.avisos.includes(texto)) ctx.avisos.push(texto);
 }
 
 export function fmt(d: Dinero): string {
@@ -43,7 +85,7 @@ export function falta(ctx: Contexto, forma: Forma, faltantes: Faltante[], supues
 }
 
 export function declaracionesComunes(ctx: Contexto): string[] {
-  const d: string[] = [];
+  const d: string[] = [...ctx.avisos];
   if (ctx.libro.descartadas > 0) {
     d.push(
       ctx.t(
@@ -137,6 +179,27 @@ export function resolverCuenta(
   if (menc.length === 1) return { cuenta: menc[0] };
   if (menc.length > 1) {
     return { faltante: { dato: 'cuenta', detalle: t(`La frase nombra varias cuentas: ${menc.join(', ')}.`, `The sentence names several accounts: ${menc.join(', ')}.`) } };
+  }
+  // Toque del 19 dic: la frase no nombra cuenta; si la casa dio un punto de medida de cuenta, se usa.
+  const pm = ctx.contexto?.puntoDeMedida;
+  if (pm && 'cuenta' in pm) {
+    supuesto.cuenta_del_contexto = pm.cuenta;
+    const casan = cuentasQueCasan(ctx.libro.lineas, pm.cuenta);
+    if (casan.length === 1) {
+      avisar(ctx, t(
+        `La frase no dice en qué cuenta; se usó el punto de medida que dio la casa: ${casan[0]}.`,
+        `The sentence doesn't say which account; the measuring point given by the house was used: ${casan[0]}.`,
+      ));
+      return { cuenta: casan[0] };
+    }
+    return {
+      faltante: {
+        dato: 'cuenta',
+        detalle: casan.length === 0
+          ? t(`La frase no dice en qué cuenta, y la del contexto («${pm.cuenta}») no aparece en el libro.`, `The sentence doesn't say which account, and the context's ("${pm.cuenta}") is not in the book.`)
+          : t(`La frase no dice en qué cuenta, y la del contexto («${pm.cuenta}») casa con varias: ${casan.join(', ')}.`, `The sentence doesn't say which account, and the context's ("${pm.cuenta}") matches several: ${casan.join(', ')}.`),
+      },
+    };
   }
   return { faltante: { dato: 'cuenta', detalle: t('La frase no dice en qué cuenta.', "The sentence doesn't say which account.") } };
 }
