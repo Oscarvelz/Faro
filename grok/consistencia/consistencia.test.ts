@@ -108,6 +108,8 @@ describe('libro vacío y libro limpio', () => {
       L({ fecha: '2026-12-03', tipo: 'remesa enviada', monto: 15, moneda: 'USD', cuenta: 'banco', nota: 'Ana' }),
       L({ fecha: '2026-12-04', tipo: 'préstamo', monto: 50, moneda: 'CRC', cuenta: 'Luis', nota: '' }),
       L({ fecha: '2024-02-29', tipo: 'programa', monto: 1, moneda: 'CRC', cuenta: 'meta', nota: 'viaje' }),
+      // Tajada 3: class 12 (programa_vencido_sin_hecho) brought overdue unfulfilled programs into scope.
+      L({ fecha: '2024-02-29', tipo: 'ahorro', monto: 1, moneda: 'CRC', cuenta: 'meta', nota: 'viaje' }),
     ];
     assert.deepEqual(auditar(limpio), []);
   });

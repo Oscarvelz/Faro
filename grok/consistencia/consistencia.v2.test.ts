@@ -290,7 +290,8 @@ describe('v2 · orden de las 11 clases y redacción', () => {
     assert.equal(out.length, 11);
     assert.deepEqual(
       out.map((h) => h.clase),
-      [...ORDEN_CLASES],
+      // Tajada 3: ORDEN_CLASES grew to 12 classes with class 12 (programa_vencido_sin_hecho).
+      [...ORDEN_CLASES.slice(0, 11)],
     );
     assertOrdenCanonico(out);
     assertNeutral(out);
@@ -318,7 +319,8 @@ describe('v2 · orden de las 11 clases y redacción', () => {
     assert.equal(out.length, 11);
     assert.deepEqual(
       out.map((h) => h.clase),
-      [...ORDEN_CLASES],
+      // Tajada 3: ORDEN_CLASES grew to 12 classes with class 12 (programa_vencido_sin_hecho).
+      [...ORDEN_CLASES.slice(0, 11)],
     );
     assertOrdenCanonico(out);
     assert.deepEqual(out[8].lineas, [4]);

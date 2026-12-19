@@ -197,16 +197,15 @@ Consumo 1 a 1: cada movimiento cumple **como máximo un** programa vencido. El e
 - Un `programa` y su movimiento cumplidor pueden compartir fecha, monto, moneda, cuenta o nota. Tienen `tipo` distinto, así que no disparan `duplicada_exacta` ni `duplicada_cercana`.
 - La clase 12 se añade al final del orden canónico, después de la 11.
 
-## Compatibilidad con las pruebas v1 y v2
+## Enmienda de 3 puntos a las pruebas v1 y v2
 
-`consistencia.test.ts` y `consistencia.v2.test.ts` no se editaron.
+La tajada 3 trajo `programa_vencido_sin_hecho` al alcance del auditor. Eso dejó tres aserciones congeladas incompatibles con la clase 12 y con el orden canónico 1..12. La casa aprobó esta enmienda mínima. No cambia la implementación de la clase 12 ni las 12 pruebas v3, y no toca ninguna otra expectativa de v1 o v2.
 
-La inspección pedida al inicio encontró dos choques con fixtures congelados:
+1. **`consistencia.test.ts` · `libro limpio → []`.** El fixture conservaba un `programa` del `2024-02-29` por `1` `CRC` en la cuenta `meta`, sin hecho cumplidor. Se añadió un `ahorro` del mismo día, monto, moneda y cuenta, dentro de `[2024-02-29, 2024-03-10]`. Así el libro queda limpio para las 12 clases y se conserva la cobertura de la fecha bisiesta `2024-02-29`. Un comentario en ese punto declara que la tajada 3 lo enmendó porque la clase 12 (`programa_vencido_sin_hecho`) trajo al alcance los programas vencidos sin hecho.
+2. **`consistencia.v2.test.ts` · `un hallazgo de cada clase 1..11 en orden canónico`.** La aserción comparaba las clases emitidas con `[...ORDEN_CLASES]`. Ahora compara con `[...ORDEN_CLASES.slice(0, 11)]`, las 11 clases que esa prueba ejercita. Un comentario en ese punto declara que la tajada 3 lo enmendó porque `ORDEN_CLASES` creció a 12 clases con la clase 12 (`programa_vencido_sin_hecho`).
+3. **`consistencia.v2.test.ts` · `el orden no depende de invertir el libro`.** El mismo cambio: `[...ORDEN_CLASES]` pasa a `[...ORDEN_CLASES.slice(0, 11)]`, con el mismo comentario de la tajada 3.
 
-- El libro limpio de v1 incluye `programa` del `2024-02-29` por `1` `CRC` en la cuenta `meta`, sin movimiento cumplidor. Con `hoy = 2026-12-19` esa fila es un programa vencido sin hecho. La prueba `libro limpio → []` afirma `[]`, así que ahora observa la clase 12.
-- Las dos pruebas de orden de v2 comparan la salida de un libro de 11 hallazgos con `[...ORDEN_CLASES]`. Al pasar el orden canónico a 1..12, esa igualdad deja de sostenerse aunque el libro v2 no emita la clase 12.
-
-Esas tres aserciones no se pueden satisfacer a la vez que la regla exacta de la clase 12 y el orden 1..12, sin editar los archivos congelados. El resto de las 49 pruebas v1 y v2 sigue verde. Las pruebas nuevas viven en `consistencia.v3.test.ts`.
+**Rationale.** El brief de la tajada 3 incorporó `programa_vencido_sin_hecho`. El libro limpio de v1 y las dos igualdades de orden de v2 se escribieron cuando esa clase y el duodécimo puesto del orden canónico aún no existían.
 
 ## Archivos
 
@@ -218,8 +217,8 @@ Esas tres aserciones no se pueden satisfacer a la vez que la regla exacta de la 
 - `grok/consistencia/reglas.ts` — las 8 clases de v1
 - `grok/consistencia/pares.ts` — clases 9, 10 y 11 (pares `mover` y `abono_que_pasa`)
 - `grok/consistencia/programas.ts` — clase 12 (`programa_vencido_sin_hecho`)
-- `grok/consistencia/consistencia.test.ts` — suite v1 `node:test` (intacta)
-- `grok/consistencia/consistencia.v2.test.ts` — suite v2 `node:test` (intacta)
+- `grok/consistencia/consistencia.test.ts` — suite v1 `node:test` (enmienda de 1 punto en el libro limpio)
+- `grok/consistencia/consistencia.v2.test.ts` — suite v2 `node:test` (enmienda de 2 puntos en el orden 1..11)
 - `grok/consistencia/consistencia.v3.test.ts` — suite v3 `node:test`
 - `grok/consistencia/LEEME.md` — este archivo
 
@@ -231,215 +230,112 @@ npx tsx --test --test-reporter=spec "grok/consistencia/*.test.ts"
 
 ```
 ▶ libro vacío y libro limpio
-  ✔ libro vacío → [] (1.838615ms)
-  ✖ libro limpio → [] (2.902297ms)
-✖ libro vacío y libro limpio (5.515788ms)
+  ✔ libro vacío → [] (1.754915ms)
+  ✔ libro limpio → [] (1.569143ms)
+✔ libro vacío y libro limpio (4.014972ms)
 ▶ parámetro hoy inválido
-  ✔ hoy="2025-02-29" → un solo fecha_invalida y se detiene (0.463769ms)
-  ✔ hoy="2026-13-01" → un solo fecha_invalida y se detiene (0.151054ms)
-  ✔ hoy="" → un solo fecha_invalida y se detiene (0.078615ms)
-  ✔ hoy="hoy" → un solo fecha_invalida y se detiene (0.07062ms)
-  ✔ hoy="2026-02-30" → un solo fecha_invalida y se detiene (0.135454ms)
-  ✔ hoy="05/12/2026" → un solo fecha_invalida y se detiene (0.20088ms)
-  ✔ hoy ausente en tiempo de ejecución también se detiene (0.242815ms)
-✔ parámetro hoy inválido (1.814067ms)
+  ✔ hoy="2025-02-29" → un solo fecha_invalida y se detiene (0.420181ms)
+  ✔ hoy="2026-13-01" → un solo fecha_invalida y se detiene (0.15019ms)
+  ✔ hoy="" → un solo fecha_invalida y se detiene (0.125795ms)
+  ✔ hoy="hoy" → un solo fecha_invalida y se detiene (0.070285ms)
+  ✔ hoy="2026-02-30" → un solo fecha_invalida y se detiene (0.159844ms)
+  ✔ hoy="05/12/2026" → un solo fecha_invalida y se detiene (0.276ms)
+  ✔ hoy ausente en tiempo de ejecución también se detiene (0.295287ms)
+✔ parámetro hoy inválido (1.97096ms)
 ▶ libro semilla con las 8 clases
-  ✔ un hallazgo de cada clase, severidades, índices y orden (1.219439ms)
-  ✔ el orden de clases no depende de dónde estén los hallazgos en el libro (0.356108ms)
-✔ libro semilla con las 8 clases (1.694287ms)
+  ✔ un hallazgo de cada clase, severidades, índices y orden (1.371002ms)
+  ✔ el orden de clases no depende de dónde estén los hallazgos en el libro (0.501718ms)
+✔ libro semilla con las 8 clases (2.001915ms)
 ▶ 1 · duplicada_exacta
-  ✔ dos líneas idénticas, incluida cuenta ausente como vacía (0.343802ms)
-  ✔ tres copias forman un solo grupo (0.144781ms)
-  ✔ la nota cruda distingue mayúsculas: no es exacta (0.185416ms)
-  ✔ dos grupos exactos se ordenan por el primer índice (0.198017ms)
-✔ 1 · duplicada_exacta (0.982503ms)
+  ✔ dos líneas idénticas, incluida cuenta ausente como vacía (0.322315ms)
+  ✔ tres copias forman un solo grupo (0.172185ms)
+  ✔ la nota cruda distingue mayúsculas: no es exacta (0.214285ms)
+  ✔ dos grupos exactos se ordenan por el primer índice (0.260542ms)
+✔ 1 · duplicada_exacta (1.104832ms)
 ▶ 2 · duplicada_cercana
-  ✔ notas que solo cambian caso, acento, espacio o puntuación (0.316709ms)
-  ✔ un par con la misma nota cruda emite solo duplicada_exacta (1.319721ms)
-  ✔ notas distintas de verdad no son cercanas (0.181337ms)
-  ✔ grupo mixto: exactas más una cercana listan todos los índices (0.284629ms)
-✔ 2 · duplicada_cercana (2.250759ms)
+  ✔ notas que solo cambian caso, acento, espacio o puntuación (2.855694ms)
+  ✔ un par con la misma nota cruda emite solo duplicada_exacta (0.281965ms)
+  ✔ notas distintas de verdad no son cercanas (0.151964ms)
+  ✔ grupo mixto: exactas más una cercana listan todos los índices (0.286134ms)
+✔ 2 · duplicada_cercana (3.783208ms)
 ▶ 3 · fecha_invalida
-  ✔ imposibles, no-ISO y vacío; 2024-02-29 es válida y 2025-02-29 no (0.274084ms)
-  ✔ fecha inválida no emite fecha_futura aunque el texto parezca posterior (0.09359ms)
-✔ 3 · fecha_invalida (0.454774ms)
+  ✔ imposibles, no-ISO y vacío; 2024-02-29 es válida y 2025-02-29 no (0.333375ms)
+  ✔ fecha inválida no emite fecha_futura aunque el texto parezca posterior (0.11166ms)
+✔ 3 · fecha_invalida (0.551313ms)
 ▶ 4 · fecha_futura
-  ✔ movimiento con fecha estrictamente posterior a hoy (0.131633ms)
-  ✔ hoy mismo no es futuro; programa futuro no dispara (0.15762ms)
-  ✔ tipos de movimiento normalizados, incluidos remesa_enviada y préstamo (0.495515ms)
-✔ 4 · fecha_futura (0.870628ms)
+  ✔ movimiento con fecha estrictamente posterior a hoy (0.139086ms)
+  ✔ hoy mismo no es futuro; programa futuro no dispara (0.101769ms)
+  ✔ tipos de movimiento normalizados, incluidos remesa_enviada y préstamo (0.472253ms)
+✔ 4 · fecha_futura (0.793208ms)
 ▶ 5 · monto_roto
-  ✔ NaN, Infinity, 0, -10 y no-número en tiempo de ejecución (0.237932ms)
-✔ 5 · monto_roto (0.295365ms)
+  ✔ NaN, Infinity, 0, -10 y no-número en tiempo de ejecución (0.256377ms)
+✔ 5 · monto_roto (0.370735ms)
 ▶ 6 · remesa_sin_direccion
-  ✔ remesa desnuda sí; enviada/recibida no (0.173505ms)
-✔ 6 · remesa_sin_direccion (0.220009ms)
+  ✔ remesa desnuda sí; enviada/recibida no (0.166184ms)
+✔ 6 · remesa_sin_direccion (0.209984ms)
 ▶ 7 · cuenta_en_dos_monedas
-  ✔ usd y USD no disparan; CRC y USD sí, con monedas ordenadas (0.22708ms)
-  ✔ cuenta vacía no agrupa (0.100785ms)
-✔ 7 · cuenta_en_dos_monedas (0.40825ms)
+  ✔ usd y USD no disparan; CRC y USD sí, con monedas ordenadas (0.211067ms)
+  ✔ cuenta vacía no agrupa (0.091428ms)
+✔ 7 · cuenta_en_dos_monedas (0.368353ms)
 ▶ 8 · prestamo_sin_nombre
-  ✔ préstamo/deuda sin cuenta ni nota fallan; con cuenta o nota quedan limpios (0.229844ms)
-✔ 8 · prestamo_sin_nombre (0.271075ms)
+  ✔ préstamo/deuda sin cuenta ni nota fallan; con cuenta o nota quedan limpios (0.223905ms)
+✔ 8 · prestamo_sin_nombre (0.28832ms)
 ▶ pureza, inmutabilidad y redacción
-  ✔ no muta las líneas de entrada (0.338261ms)
-  ✔ la misma entrada produce la misma salida (0.333958ms)
-  ✔ los fuentes no usan Date, Math.random ni escrituras (0.5056ms)
-  ✔ detalle de cada clase nombra lo observado, sin acusar (0.328385ms)
-✔ pureza, inmutabilidad y redacción (1.612992ms)
+  ✔ no muta las líneas de entrada (0.334885ms)
+  ✔ la misma entrada produce la misma salida (0.304602ms)
+  ✔ los fuentes no usan Date, Math.random ni escrituras (0.495605ms)
+  ✔ detalle de cada clase nombra lo observado, sin acusar (0.319101ms)
+✔ pureza, inmutabilidad y redacción (1.559334ms)
 ▶ v2 · libro limpio con pares y abonos exactos
-  ✔ par mover completo y abono igual a la deuda → [] (3.340732ms)
-✔ v2 · libro limpio con pares y abonos exactos (4.259927ms)
+  ✔ par mover completo y abono igual a la deuda → [] (3.353546ms)
+✔ v2 · libro limpio con pares y abonos exactos (4.187465ms)
 ▶ 9 · mover_sin_pareja
-  ✔ par completo misma fecha, mismo monto y dos cuentas no emite hallazgo ni duplicada_exacta (0.601151ms)
-  ✔ mover sin pierna pareja emite hecho con fecha, cuenta, monto y moneda (0.706925ms)
-  ✔ mover sin cuenta no puede formar par de dos cuentas (0.521732ms)
-  ✔ fecha inválida o monto roto no entran al emparejamiento (0.554045ms)
-  ✔ la nota prioriza la pareja nombrada frente al orden de índices (0.462755ms)
-✔ 9 · mover_sin_pareja (3.103952ms)
+  ✔ par completo misma fecha, mismo monto y dos cuentas no emite hallazgo ni duplicada_exacta (0.573948ms)
+  ✔ mover sin pierna pareja emite hecho con fecha, cuenta, monto y moneda (0.785961ms)
+  ✔ mover sin cuenta no puede formar par de dos cuentas (0.529721ms)
+  ✔ fecha inválida o monto roto no entran al emparejamiento (0.579319ms)
+  ✔ la nota prioriza la pareja nombrada frente al orden de índices (0.465274ms)
+✔ 9 · mover_sin_pareja (3.235788ms)
 ▶ 10 · piernas_con_monto_distinto
-  ✔ par con montos distintos declara ambos montos y ambas cuentas (0.560624ms)
-  ✔ exactamente dos movers restantes sin nota conflictiva también se emparejan (0.341576ms)
-  ✔ tres movers sueltos el mismo día no se fuerzan a un par (0.310023ms)
-✔ 10 · piernas_con_monto_distinto (1.57419ms)
+  ✔ par con montos distintos declara ambos montos y ambas cuentas (0.55331ms)
+  ✔ exactamente dos movers restantes sin nota conflictiva también se emparejan (0.358723ms)
+  ✔ tres movers sueltos el mismo día no se fuerzan a un par (0.316736ms)
+✔ 10 · piernas_con_monto_distinto (1.592979ms)
 ▶ 11 · abono_que_pasa
-  ✔ abono mayor que la deuda declara ambas cifras, entidad y moneda (0.352617ms)
-  ✔ no mezcla tarjetas ni monedas distintas (0.25169ms)
-  ✔ abono exacto, incluido 100.1 + 100.2 frente a 200.3, no emite hallazgo (0.268958ms)
-  ✔ agrupa por nota si no hay cuenta; compra a credito cuenta como deuda (0.182798ms)
-  ✔ líneas sin cuenta ni nota no forman un cubo anónimo (0.138033ms)
-✔ 11 · abono_que_pasa (1.321004ms)
+  ✔ abono mayor que la deuda declara ambas cifras, entidad y moneda (0.355424ms)
+  ✔ no mezcla tarjetas ni monedas distintas (0.264961ms)
+  ✔ abono exacto, incluido 100.1 + 100.2 frente a 200.3, no emite hallazgo (0.275391ms)
+  ✔ agrupa por nota si no hay cuenta; compra a credito cuenta como deuda (0.182892ms)
+  ✔ líneas sin cuenta ni nota no forman un cubo anónimo (0.16734ms)
+✔ 11 · abono_que_pasa (1.386261ms)
 ▶ v2 · orden de las 11 clases y redacción
-  ✖ un hallazgo de cada clase 1..11 en orden canónico (2.096947ms)
-  ✖ el orden no depende de invertir el libro (0.86855ms)
-✖ v2 · orden de las 11 clases y redacción (3.148119ms)
+  ✔ un hallazgo de cada clase 1..11 en orden canónico (1.008225ms)
+  ✔ el orden no depende de invertir el libro (0.59998ms)
+✔ v2 · orden de las 11 clases y redacción (1.764056ms)
 ▶ v3 · calendario civil de la ventana
-  ✔ sumarDiasIso cruza mes, año y bisiesto sin Date (0.839036ms)
-✔ v3 · calendario civil de la ventana (1.574965ms)
+  ✔ sumarDiasIso cruza mes, año y bisiesto sin Date (0.816425ms)
+✔ v3 · calendario civil de la ventana (1.618937ms)
 ▶ 12 · programa_vencido_sin_hecho
-  ✔ programa cumplido en su fecha exacta no emite hallazgo ni duplicada_exacta (2.636438ms)
-  ✔ cumplido el día +10, incluido cruce de mes y de año; el día +11 sí emite (1.205697ms)
-  ✔ programa vencido sin hecho por cuenta declara fecha, monto, moneda y cuenta (0.531972ms)
-  ✔ programa vencido sin cuenta se cumple si la nota del hecho contiene la nota del programa (2.752095ms)
-  ✔ programa en hoy y programa futuro no emiten hallazgo (0.50993ms)
-  ✔ un movimiento estrictamente anterior a la fecha del programa no lo cumple (0.504997ms)
-  ✔ un solo movimiento que calza con dos programas vencidos cumple solo el más temprano (0.481179ms)
-  ✔ fecha inválida o monto roto no entran a la clase 12 (0.35478ms)
-  ✔ programa sin cuenta ni nota no puede emparejarse y emite la sospecha (0.361058ms)
-✔ 12 · programa_vencido_sin_hecho (9.868228ms)
+  ✔ programa cumplido en su fecha exacta no emite hallazgo ni duplicada_exacta (2.893538ms)
+  ✔ cumplido el día +10, incluido cruce de mes y de año; el día +11 sí emite (1.209136ms)
+  ✔ programa vencido sin hecho por cuenta declara fecha, monto, moneda y cuenta (0.571031ms)
+  ✔ programa vencido sin cuenta se cumple si la nota del hecho contiene la nota del programa (0.340119ms)
+  ✔ programa en hoy y programa futuro no emiten hallazgo (0.383655ms)
+  ✔ un movimiento estrictamente anterior a la fecha del programa no lo cumple (0.50388ms)
+  ✔ un solo movimiento que calza con dos programas vencidos cumple solo el más temprano (0.414516ms)
+  ✔ fecha inválida o monto roto no entran a la clase 12 (0.317605ms)
+  ✔ programa sin cuenta ni nota no puede emparejarse y emite la sospecha (0.350068ms)
+✔ 12 · programa_vencido_sin_hecho (9.135543ms)
 ▶ v3 · orden de las 12 clases y redacción
-  ✔ un hallazgo de cada clase 1..12 en orden canónico (1.567564ms)
-  ✔ el orden no depende de invertir el libro (0.695718ms)
-✔ v3 · orden de las 12 clases y redacción (2.36915ms)
+  ✔ un hallazgo de cada clase 1..12 en orden canónico (1.478206ms)
+  ✔ el orden no depende de invertir el libro (0.708573ms)
+✔ v3 · orden de las 12 clases y redacción (2.291662ms)
 ℹ tests 61
 ℹ suites 20
-ℹ pass 58
-ℹ fail 3
+ℹ pass 61
+ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 231.630834
-
-✖ failing tests:
-
-test at grok/consistencia/consistencia.test.ts:104:3
-✖ libro limpio → [] (2.902297ms)
-  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
-  + actual - expected
-  
-  + [
-  +   {
-  +     clase: 'programa_vencido_sin_hecho',
-  +     detalle: 'La línea 4 es un programa del «2024-02-29» por 1 «CRC» en la cuenta «meta», sin hecho de movimiento observado en la ventana de 10 días.',
-  +     lineas: [
-  +       4
-  +     ],
-  +     severidad: 'sospecha'
-  +   }
-  + ]
-  - []
-  
-      at TestContext.<anonymous> (/agent/repos/Faro/grok/consistencia/consistencia.test.ts:112:12)
-      at Test.runInAsyncScope (node:async_hooks:214:14)
-      at Test.run (node:internal/test_runner/test:1047:25)
-      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
-      at Test.postRun (node:internal/test_runner/test:1173:19)
-      at Test.run (node:internal/test_runner/test:1101:12)
-      at async Promise.all (index 0)
-      at async Suite.run (node:internal/test_runner/test:1442:7)
-      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
-    generatedMessage: true,
-    code: 'ERR_ASSERTION',
-    actual: [ { clase: 'programa_vencido_sin_hecho', severidad: 'sospecha', lineas: [Array], detalle: 'La línea 4 es un programa del «2024-02-29» por 1 «CRC» en la cuenta «meta», sin hecho de movimiento observado en la ventana de 10 días.' } ],
-    expected: [],
-    operator: 'deepStrictEqual',
-    diff: 'simple'
-  }
-
-test at grok/consistencia/consistencia.v2.test.ts:288:3
-✖ un hallazgo de cada clase 1..11 en orden canónico (2.096947ms)
-  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
-  + actual - expected
-  ... Skipped lines
-  
-    [
-      'duplicada_exacta',
-      'duplicada_cercana',
-      'fecha_invalida',
-      'fecha_futura',
-  ...
-      'abono_que_pasa',
-  -   'programa_vencido_sin_hecho'
-    ]
-  
-      at TestContext.<anonymous> (/agent/repos/Faro/grok/consistencia/consistencia.v2.test.ts:291:12)
-      at Test.runInAsyncScope (node:async_hooks:214:14)
-      at Test.run (node:internal/test_runner/test:1047:25)
-      at Test.start (node:internal/test_runner/test:944:17)
-      at node:internal/test_runner/test:1440:71
-      at node:internal/per_context/primordials:466:82
-      at new Promise (<anonymous>)
-      at new SafePromise (node:internal/per_context/primordials:435:3)
-      at node:internal/per_context/primordials:466:9
-      at Array.map (<anonymous>) {
-    generatedMessage: true,
-    code: 'ERR_ASSERTION',
-    actual: [ 'duplicada_exacta', 'duplicada_cercana', 'fecha_invalida', 'fecha_futura', 'monto_roto', 'remesa_sin_direccion', 'cuenta_en_dos_monedas', 'prestamo_sin_nombre', 'mover_sin_pareja', 'piernas_con_monto_distinto', 'abono_que_pasa' ],
-    expected: [ 'duplicada_exacta', 'duplicada_cercana', 'fecha_invalida', 'fecha_futura', 'monto_roto', 'remesa_sin_direccion', 'cuenta_en_dos_monedas', 'prestamo_sin_nombre', 'mover_sin_pareja', 'piernas_con_monto_distinto', 'abono_que_pasa', 'programa_vencido_sin_hecho' ],
-    operator: 'deepStrictEqual',
-    diff: 'simple'
-  }
-
-test at grok/consistencia/consistencia.v2.test.ts:315:3
-✖ el orden no depende de invertir el libro (0.86855ms)
-  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
-  + actual - expected
-  ... Skipped lines
-  
-    [
-      'duplicada_exacta',
-      'duplicada_cercana',
-      'fecha_invalida',
-      'fecha_futura',
-  ...
-      'abono_que_pasa',
-  -   'programa_vencido_sin_hecho'
-    ]
-  
-      at TestContext.<anonymous> (/agent/repos/Faro/grok/consistencia/consistencia.v2.test.ts:319:12)
-      at Test.runInAsyncScope (node:async_hooks:214:14)
-      at Test.run (node:internal/test_runner/test:1047:25)
-      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
-      at Test.postRun (node:internal/test_runner/test:1173:19)
-      at Test.run (node:internal/test_runner/test:1101:12)
-      at async Promise.all (index 0)
-      at async Suite.run (node:internal/test_runner/test:1442:7)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
-    generatedMessage: true,
-    code: 'ERR_ASSERTION',
-    actual: [ 'duplicada_exacta', 'duplicada_cercana', 'fecha_invalida', 'fecha_futura', 'monto_roto', 'remesa_sin_direccion', 'cuenta_en_dos_monedas', 'prestamo_sin_nombre', 'mover_sin_pareja', 'piernas_con_monto_distinto', 'abono_que_pasa' ],
-    expected: [ 'duplicada_exacta', 'duplicada_cercana', 'fecha_invalida', 'fecha_futura', 'monto_roto', 'remesa_sin_direccion', 'cuenta_en_dos_monedas', 'prestamo_sin_nombre', 'mover_sin_pareja', 'piernas_con_monto_distinto', 'abono_que_pasa', 'programa_vencido_sin_hecho' ],
-    operator: 'deepStrictEqual',
-    diff: 'simple'
-  }
+ℹ duration_ms 242.73899
 ```
