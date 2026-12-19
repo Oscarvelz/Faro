@@ -32,6 +32,7 @@ const saldo = (cuenta: string, cantidad: number, moneda: string): ResultadoSaldo
   cuenta,
   cantidad,
   moneda,
+  fecha: null, // v2: ResultadoSaldo añade fecha: null sin ancla
 });
 
 describe('formas puras · español', () => {

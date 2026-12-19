@@ -8,11 +8,14 @@ export type CodigoMoneda = string;
  * Lectura limpia de un saldo de cuenta dictado.
  * `cantidad` es finita y `>= 0` (el cero es un saldo válido).
  * `moneda` es obligatoria: si falta, el lector devuelve `null`.
+ * `fecha` es `YYYY-MM-DD` si la frase trae ancla y `hoy` es válido;
+ * sin ancla, `fecha` es `null`.
  */
 export type ResultadoSaldo = {
   cuenta: string;
   cantidad: number;
   moneda: CodigoMoneda;
+  fecha: string | null;
 };
 
 /** Decimal exacto no negativo: `scaled / 10^scale`. */
