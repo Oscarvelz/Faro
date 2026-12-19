@@ -1,3 +1,4 @@
+import { hallazgosDichos } from './dichos.ts';
 import { esFechaIsoValida } from './fecha.ts';
 import { textoObservado } from './normalizar.ts';
 import { hallazgosAbonoQuePasa, hallazgosParesMover } from './pares.ts';
@@ -14,6 +15,10 @@ import {
 } from './reglas.ts';
 import type {
   ClaseHallazgo,
+  Dicho,
+  DichoDeuda,
+  DichoSaldo,
+  DireccionDeudaDicha,
   Hallazgo,
   LineaLibro,
   OpcionesAuditoria,
@@ -23,6 +28,10 @@ import { ORDEN_CLASES } from './tipos.ts';
 
 export type {
   ClaseHallazgo,
+  Dicho,
+  DichoDeuda,
+  DichoSaldo,
+  DireccionDeudaDicha,
   Hallazgo,
   LineaLibro,
   OpcionesAuditoria,
@@ -46,12 +55,17 @@ function compararLineas(a: readonly number[], b: readonly number[]): number {
 }
 
 function ordenarHallazgos(hallazgos: Hallazgo[]): Hallazgo[] {
-  return hallazgos.slice().sort((a, b) => {
-    const ca = RANGO_CLASE.get(a.clase) ?? 99;
-    const cb = RANGO_CLASE.get(b.clase) ?? 99;
-    if (ca !== cb) return ca - cb;
-    return compararLineas(a.lineas, b.lineas);
-  });
+  return hallazgos
+    .map((hallazgo, orden) => ({ hallazgo, orden }))
+    .sort((a, b) => {
+      const ca = RANGO_CLASE.get(a.hallazgo.clase) ?? 99;
+      const cb = RANGO_CLASE.get(b.hallazgo.clase) ?? 99;
+      if (ca !== cb) return ca - cb;
+      const porLineas = compararLineas(a.hallazgo.lineas, b.hallazgo.lineas);
+      if (porLineas !== 0) return porLineas;
+      return a.orden - b.orden;
+    })
+    .map((entrada) => entrada.hallazgo);
 }
 
 function hallazgoHoyInvalido(hoy: unknown): Hallazgo {
@@ -89,6 +103,7 @@ export function auditarLibro(
     ...hallazgosParesMover(libro),
     ...hallazgosAbonoQuePasa(libro),
     ...hallazgosProgramaVencidoSinHecho(libro, hoy),
+    ...hallazgosDichos(libro, opciones?.dichos, hoy),
   ];
   return ordenarHallazgos(hallazgos);
 }

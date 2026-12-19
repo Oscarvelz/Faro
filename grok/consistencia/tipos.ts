@@ -8,9 +8,36 @@ export type LineaLibro = {
   nota?: string;
 };
 
+export type DireccionDeudaDicha = 'debo' | 'me_deben';
+
+export type DichoSaldo = {
+  clase: 'saldo';
+  /** Nombre de la cuenta tal como la leyó el lector de saldos. */
+  nombre: string;
+  cantidad: number;
+  moneda: string;
+  /** Fecha ISO `YYYY-MM-DD` del saldo dicho, o `null` (usa `hoy`). */
+  fecha: string | null;
+};
+
+export type DichoDeuda = {
+  clase: 'deuda';
+  /** Dirección de la deuda dicha: lo que se debe (`debo`) o lo que le deben (`me_deben`). */
+  direccion: DireccionDeudaDicha;
+  /** Sujeto (tarjeta, cuenta o persona) tal como lo leyó el lector de deudas. */
+  nombre: string;
+  cantidad: number;
+  moneda: string;
+  /** Fecha ISO `YYYY-MM-DD` de corte del dicho, o `null` (usa `hoy`). */
+  fecha: string | null;
+};
+
+export type Dicho = DichoSaldo | DichoDeuda;
+
 /** `hoy` es la fecha de corte ISO `YYYY-MM-DD`. El auditor no consulta el reloj. */
 export type OpcionesAuditoria = {
   hoy: string;
+  dichos?: readonly Dicho[];
 };
 
 export type ClaseHallazgo =
@@ -25,7 +52,9 @@ export type ClaseHallazgo =
   | 'mover_sin_pareja'
   | 'piernas_con_monto_distinto'
   | 'abono_que_pasa'
-  | 'programa_vencido_sin_hecho';
+  | 'programa_vencido_sin_hecho'
+  | 'saldo_dicho_contra_libro'
+  | 'deuda_dicha_contra_libro';
 
 export type SeveridadHallazgo = 'hecho' | 'sospecha';
 
@@ -37,7 +66,7 @@ export type Hallazgo = {
   detalle: string;
 };
 
-/** Orden canónico de clases (1..12). El desempate interno es por `lineas`. */
+/** Orden canónico de clases (1..14). El desempate interno es por `lineas`. */
 export const ORDEN_CLASES: readonly ClaseHallazgo[] = [
   'duplicada_exacta',
   'duplicada_cercana',
@@ -51,6 +80,8 @@ export const ORDEN_CLASES: readonly ClaseHallazgo[] = [
   'piernas_con_monto_distinto',
   'abono_que_pasa',
   'programa_vencido_sin_hecho',
+  'saldo_dicho_contra_libro',
+  'deuda_dicha_contra_libro',
 ];
 
 /**
