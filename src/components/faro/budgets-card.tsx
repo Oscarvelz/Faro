@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown, ChevronRight, Wallet, X } from "lucide-react";
+import { ChevronDown, ChevronRight, CircleDashed, Lightbulb, Repeat, Wallet, Waves, X, Zap } from "lucide-react";
 import { useFaro } from "./provider";
 import { Hint } from "./hint";
 import { budgetFigures, type BudgetFigure } from "@/lib/faro/budgets";
@@ -36,17 +36,21 @@ export function BudgetRows({ rows, lang, names }: { rows: BudgetFigure[]; lang: 
           <div key={f.cat.id} className="bud-row" data-anchor="budgets-row">
             <div className="bud-top">
               <span className="bud-dot" style={{ background: color }} aria-hidden />
-              <span className="bud-name">{names.cat(f.cat.id)}</span>
+              {/* UNA sola ayuda por fila (Oscar, 2026-12-19): las tres
+                  cifras llevaban el mismo «?» tres veces y la fila se veía
+                  mal; la única ayuda vive en la cabecera y el tema explica
+                  cada cifra. */}
+              <span className="bud-name">{names.cat(f.cat.id)}</span><Hint topic="presupuestos" />
             </div>
             <div className="bud-track" aria-hidden>
               <b style={{ width: `${Math.max(2, pct)}%`, background: color }} />
             </div>
             <p className="bud-figs">
-              <span className="bud-fig">{L(lang, "llevas", "you've spent")} <b className="num">{formatMoney(f.spentMinor, f.capCurrency, lang)}</b><Hint topic="presupuestos" /></span>
-              <span className="bud-fig">{L(lang, "de", "of")} <b className="num">{formatMoney(f.capMinor, f.capCurrency, lang)}</b><Hint topic="presupuestos" /></span>
+              <span className="bud-fig">{L(lang, "llevas", "you've spent")} <b className="num">{formatMoney(f.spentMinor, f.capCurrency, lang)}</b></span>
+              <span className="bud-fig">{L(lang, "de", "of")} <b className="num">{formatMoney(f.capMinor, f.capCurrency, lang)}</b></span>
               {f.over
-                ? <span className="bud-fig">{L(lang, "pasado por", "over by")} <b className="num">{formatMoney(f.overMinor, f.capCurrency, lang)}</b><Hint topic="presupuestos" /></span>
-                : <span className="bud-fig">{L(lang, "te quedan", "you have left")} <b className="num">{formatMoney(f.leftMinor, f.capCurrency, lang)}</b><Hint topic="presupuestos" /></span>}
+                ? <span className="bud-fig">{L(lang, "pasado por", "over by")} <b className="num">{formatMoney(f.overMinor, f.capCurrency, lang)}</b></span>
+                : <span className="bud-fig">{L(lang, "te quedan", "you have left")} <b className="num">{formatMoney(f.leftMinor, f.capCurrency, lang)}</b></span>}
             </p>
             {f.converted ? <p className="bud-note">{L(lang, `Convertido con la tasa anotada en tu libro: ${(f.rateE4 / 10000).toFixed(4).replace(/\.?0+$/, "")} córdobas por dólar.`, `Converted at the rate recorded in your book: ${(f.rateE4 / 10000).toFixed(4).replace(/\.?0+$/, "")} córdobas per dollar.`)}</p> : null}
             {f.uncounted.map((u) => (
@@ -188,36 +192,68 @@ export function FlexCard() {
   const f = flexFigures(session.ledger, key);
   const cur = session.ledger.settings.display;
   const fmt = (n: number) => formatMoney(n, cur, lang);
-  const group = (label: string, g: { cap: number; spent: number; count: number }) => (
-    <div className="bud-row">
-      <div className="bud-top"><span className="bud-name">{label} · {g.count}</span></div>
-      <p className="bud-figs">
-        <span className="bud-fig">{L(lang, "llevado", "spent")} <b className="num">{fmt(g.spent)}</b></span>
-        <span className="bud-fig">{L(lang, "de", "of")} <b className="num">{fmt(g.cap)}</b></span>
-      </p>
-    </div>
-  );
+  // Cada grupo con su icono propio y prístino, en su pastilla tintada
+  // (Oscar, 2026-12-19): lo fijo se repite, lo no mensual cae de golpe,
+  // lo flexible se dobla, lo sin clasificar aún no tiene forma.
+  const group = (label: string, g: { cap: number; spent: number; count: number }, Icon: typeof Repeat, color: string) => {
+    const left = g.cap - g.spent;
+    const pct = g.cap > 0 ? Math.min(100, Math.max(0, (g.spent / g.cap) * 100)) : 0;
+    return (
+      <div className="bud-row">
+        <span className="bud-row-ico" style={{ "--c": color } as React.CSSProperties} aria-hidden><Icon /></span>
+        <div>
+          {/* Orden claro con el espacio usado (Oscar, 2026-12-19): el dato
+              que manda a la derecha — lo que queda —, la cuenta bajo el
+              nombre y la barra de la casa en el color de la fila. */}
+          <div className="bud-top">
+            <span className="bud-name">{label} · {g.count}</span>
+            <span className="bud-left">{left >= 0 ? L(lang, "te quedan", "left") : L(lang, "pasado", "over")} <b className="num">{fmt(Math.abs(left))}</b></span>
+          </div>
+          <div className="bud-track"><b style={{ width: `${pct}%`, background: color }} /></div>
+          <p className="bud-figs">
+            <span className="bud-fig">{L(lang, "llevado", "spent")} <b className="num">{fmt(g.spent)}</b></span>
+            <span className="bud-fig">{L(lang, "de", "of")} <b className="num">{fmt(g.cap)}</b></span>
+          </p>
+        </div>
+      </div>
+    );
+  };
   return (
-    <section className="card bud-card is-study" data-anchor="flex-card">
+    <section className="card bud-card is-study is-flex" data-anchor="flex-card">
       <div className="bud-head">
         <Wallet aria-hidden />
         <h2 className="serif">{L(lang, "Tu número flexible", "Your flexible number")}</h2>
         <Hint topic="presupuestos" />
       </div>
-      <p className="bud-figs"><span className="bud-fig"><b className="num" style={{ fontSize: "1.4rem" }}>{fmt(f.flexibleNumber)}</b></span></p>
-      <p className="bud-empty">{L(lang,
-        "Eso te queda por gastar este mes en lo flexible, lo que sí puedes apretar. Lo fijo sale igual y lo no mensual sale fuerte algunos meses: ninguno de los dos manda en tu semana, este sí.",
-        "That is what you have left to spend this month on the flexible things, the ones you can actually tighten. Fixed costs leave the same every month and non-monthly ones hit hard some months: neither rules your week, this one does.")}</p>
-      <div className="bud-rows">
-        {group(L(lang, "Fijo", "Fixed"), f.fixed)}
-        {group(L(lang, "No mensual", "Non-monthly"), f.nonmonthly)}
-        {group(L(lang, "Flexible", "Flexible"), f.flexible)}
+      {/* El monto sobre su haz (Oscar, 2026-12-19: de tres formas
+          fotografiadas eligió esta), ANTES del texto, como antes, y un
+          poco más chico que su primera medida. */}
+      <div className="bud-flex-fig"><b className="num serif">{fmt(f.flexibleNumber)}</b></div>
+      {/* Ley de envoltorio (Oscar, 2026-12-19, con sus capturas): la tarjeta
+          no lleva su explicación encima — vive en el tema «presupuestos» de
+          su propia ayuda — y lo sin clasificar es una fila más de la
+          familia, no un párrafo al pie. El contexto que la tarjeta sí
+          carga es un solo párrafo corto y llano (palabra de Oscar al ver
+          la cura), con su icono introductorio pequeño y secundario; su
+          primera frase se repensó para claridad, con su mismo largo. */}
+      <div className="bud-context">
+        <span className="bud-context-ico" aria-hidden><Lightbulb /></span>
+        <p>{L(lang, "Es lo que te queda de lo flexible, lo que sí puedes apretar. Lo fijo sale igual cada mes; lo no mensual sale fuerte algunos meses.", "This is what you have left of the flexible money, the part you can tighten. Fixed costs leave the same every month; non-monthly ones hit hard some months.")}</p>
       </div>
-      {f.unclassified ? (
-        <p className="bud-empty">{L(lang,
-          `${f.unclassified} ${f.unclassified === 1 ? "categoría con presupuesto" : "categorías con presupuesto"} sin clasificar: no cuentan en ningún grupo hasta que les digas su clase en Estructura.`,
-          `${f.unclassified} ${f.unclassified === 1 ? "budgeted category is" : "budgeted categories are"} unclassified: they count in no group until you give them their class in Structure.`)}</p>
-      ) : null}
+      <div className="bud-rows">
+        {group(L(lang, "Fijo", "Fixed"), f.fixed, Repeat, "#7aa2c4")}
+        {group(L(lang, "No mensual", "Non-monthly"), f.nonmonthly, Zap, "#e0956f")}
+        {group(L(lang, "Flexible", "Flexible"), f.flexible, Waves, "#8fb9a6")}
+        {f.unclassified ? (
+          <div className="bud-row">
+            <span className="bud-row-ico" style={{ "--c": "var(--muted)" } as React.CSSProperties} aria-hidden><CircleDashed /></span>
+            <div>
+              <div className="bud-top"><span className="bud-name">{L(lang, "Sin clasificar", "Unclassified")} · {f.unclassified}</span></div>
+              <p className="bud-figs"><span className="bud-fig">{L(lang, "no cuentan en ningún grupo", "they count in no group")}</span></p>
+            </div>
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 }

@@ -277,17 +277,60 @@
 .arch-group-head b { color: var(--faint); font-size: .85rem; font-weight: 560; }
 .arch-card {
   background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
-  padding: 12px 14px; display: grid; gap: 8px;
+  /* Un poco más de altura (Oscar, 2026-12-19): la tarjeta principal
+     se veía plana; el respiro vertical sube de 12 a 16. */
+  padding: 16px 14px; display: grid; gap: 8px;
 }
 .arch-card-top { display: flex; align-items: flex-start; gap: 10px; }
 .arch-origin {
-  flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line);
+  /* El texto, centrado de verdad en su burbuja (Oscar, 2026-12-19):
+     caja de línea exacta y centrado por flex, sin el aire desigual
+     que dejaba la línea heredada. */
+  flex: none; display: inline-flex; align-items: center; line-height: 1; padding: 4px 8px 2px; border-radius: 999px; border: 1px solid var(--line);
   color: var(--muted); font-size: .66rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
 }
 .arch-name { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }
-.arch-meta { margin: 0; color: var(--muted); font-size: .85rem; }
-.arch-lines { border-top: 1px solid var(--line); }
-.arch-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.arch-meta { margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.35; }
+/* La línea de contexto bajo la meta (Oscar, 2026-12-19): los libros
+   que el período toca y cuándo se apartó, en su línea propia y más
+   quieta que los hechos; la meta ya no es un párrafo corrido. La
+   línea va arrimada a la de los hechos («arrima un poquito el texto
+   de la tercera fila a la segunda») y abre con su icono secundario,
+   la bombilla pequeña de los textos de contexto. */
+.arch-meta-sub { margin-top: 0; color: var(--faint); font-size: .82rem; display: flex; gap: 6px; align-items: flex-start; }
+.arch-meta-ico { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+/* El texto del icono secundario, en una sola línea (Oscar, 2026-12-19):
+   si un período cruzara muchos libros, la línea corta con sus puntos
+   en vez de romper el marco; la lista entera vive en la ventana de
+   borrado y en las líneas mismas. */
+.arch-meta-sub > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+/* Los montos del período en la banda de tres celdas (maqueta A,
+   elegida por Oscar, 2026-12-19, por su claridad: el resumen se ve
+   de un vistazo). La banda corre al mismo ancho que la tarjeta de
+   la línea de abajo, para mantener las proporciones, y sus
+   divisiones verticales se leen: el filo entre celdas subió del
+   7% al 16%, el mismo punto que ganó el recuadro de la línea. */
+.arch-band { margin: 6px 0 0; display: flex; border-radius: 10px; background: color-mix(in oklab, var(--fg) 5%, transparent); overflow: hidden; border: 1px solid color-mix(in oklab, var(--fg) 16%, transparent); }
+.arch-band-cell { flex: 1; text-align: center; padding: 7px 2px; }
+.arch-band-cell + .arch-band-cell { border-left: 1px solid color-mix(in oklab, var(--fg) 16%, transparent); }
+.arch-band-cell b { display: block; color: var(--fg); font-size: .95rem; font-weight: 650; line-height: 1.2; }
+.arch-band-cell span { color: var(--muted); font-size: .85rem; }
+/* El orden de la tarjeta del período vive en el JSX (asentado por
+   Oscar, 2026-12-19): título, contexto, la línea, la banda, los
+   botones. La prueba visual que lo precedió salió el mismo día. */
+/* La lista se separa de la meta por aire, no por una raya: la raya
+   de ancho completo se leía como suciedad (Oscar, 2026-12-19, con
+   la foto de sus extremos marcados). El marco propio de cada línea
+   ya separa; aquí solo va el respiro. */
+.arch-lines { margin-top: 2px; }
+/* El recuadro de la línea dentro del Archivo, con un poquito más
+   de contraste (Oscar, 2026-12-19): dentro de la tarjeta madre el
+   filo de la casa (8%) se lavaba; aquí sube al 16%. */
+.arch-lines .hist-row { border-color: color-mix(in oklab, var(--fg) 16%, transparent); }
+/* Los botones respiran debajo de la tarjeta (Oscar, 2026-12-19):
+   la tarjeta informativa sube hacia su meta y los botones del fondo
+   bajan lo mismo, para que no queden pegados. */
+.arch-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 /* La pareja repartida (Oscar, 2026-11-13): con DOS verbos, la tarjeta se parte
    a medias — ninguno amontonado a la izquierda; el verbo solo guarda su ancho. */
 .arch-acts:has(> :nth-child(2)) .btn { flex: 1 1 0; }
@@ -342,7 +385,14 @@
 .hist-row { background: linear-gradient(160deg, color-mix(in oklab, var(--accent) 7%, var(--surface)), var(--surface) 62%);
   border: 1px solid color-mix(in oklab, var(--accent) 16%, transparent);
   box-shadow: inset 0 1px 0 color-mix(in oklab, var(--fg) 7%, transparent); }
-.hist-row-amt { background: color-mix(in oklab, #ff9d7a 13%, transparent); color: #ffb59c; }
+/* El dígito y su burbuja con el color de la línea (Oscar, 2026-12-19,
+   con su foto del teléfono: «la paleta de colores para el dígito, y su
+   burbuja, no se ve bien»): el salmón fijo para todo gasto sale; la
+   pastilla toma el tono propio de la línea (--selc, el de su placa) en
+   el tinte de la casa, fondo al 13% y letra en el tono pleno. Lo que
+   entra sigue en verde y el traspaso en el acento: la dirección manda
+   sobre la familia. */
+.hist-row-amt { background: color-mix(in oklab, var(--selc, var(--fg)) 13%, transparent); color: var(--selc, var(--fg)); }
 .hist-row-amt.is-in { background: color-mix(in oklab, var(--good) 15%, transparent); color: var(--good); }
 .hist-row-amt.is-xfer { background: color-mix(in oklab, var(--accent) 14%, transparent); color: var(--accent); }
 .hist-row-note { color: var(--muted); }

@@ -20,6 +20,13 @@
 .pano-kicker { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--muted); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
 .pano-kicker svg { width: 13px; height: 13px; color: var(--accent); }
 .pano-lead { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+.pano-head-ico { display: inline-grid; place-items: center; margin-right: 8px; vertical-align: -3px; color: var(--accent); }
+.pano-head-ico svg { width: 20px; height: 20px; }
+.pano-lead-row { display: flex; gap: 8px; align-items: flex-start; }
+.pano-lead-row.is-rule .pano-lead { font-size: 0.88rem; }
+.pano-lead-sub { margin: 3px 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--muted); opacity: .85; }
+.pano-lead-ico { flex: none; display: grid; place-items: center; margin-top: 2px; color: var(--accent); opacity: .75; }
+.pano-lead-ico svg { width: 14px; height: 14px; }
 .pano-empty { margin: 0; color: var(--faint); font-size: 0.86rem; }
 .pano-pick { display: grid; gap: 8px; padding: 12px; border-radius: 16px; background: var(--surface-2); animation: pano-in 0.25s ease both; }
 @supports (color: color-mix(in lab, red, red)) { .pano-pick { background: color-mix(in oklab, var(--surface-2) 70%, transparent); } }
@@ -86,7 +93,10 @@
 .pano-rule-top span { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
 .pano-rule-top span i { width: 10px; height: 10px; border-radius: 3px; }
 .pano-rule-top strong { font-family: var(--font-serif); font-size: 1.3rem; }
-.pano-rule-track { position: relative; height: 12px; border-radius: 999px; background: var(--surface-2); }
+/* La barra se extiende un poco más allá de la columna del texto, para
+   que no quede corta de los números de arriba y de abajo (Oscar,
+   2026-12-19); relleno y rayita comparten la misma escala extendida. */
+.pano-rule-track { position: relative; height: 12px; margin: 0 -3px; border-radius: 999px; background: color-mix(in srgb, var(--surface-2), var(--fg) 9%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border) 55%, transparent); }
 .pano-rule-track b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; animation: pano-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: left; }
 .pano-rule-track u { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--fg); }
 .pano-rule-foot { font-size: 0.8rem; color: var(--muted); }

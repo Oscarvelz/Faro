@@ -160,10 +160,21 @@ button.a2-sum-row:active, button.a2-sum-row.is-open { background: rgba(255,255,2
 .a2-sum-row.is-total.is-short .a2-op { background: #ff9a8a; }
 .a2-sum-row.is-total.is-short strong { color: #ff9a8a; }
 
-.a2-do { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start; padding: 14px; border-radius: 18px; background: linear-gradient(135deg, rgba(255, 217, 138, .16), rgba(255, 217, 138, .04)); border: 1px solid rgba(255, 217, 138, .3); }
-.a2-do-ico { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #ffd98a; color: #2b1e06; font-weight: 800; }
-.a2-do-head { margin: 4px 0 0; font-size: 1rem; line-height: 1.35; font-weight: 700; }
+.a2-do { display: block; padding: 14px; border-radius: 18px; background: linear-gradient(135deg, rgba(255, 217, 138, .16), rgba(255, 217, 138, .04)); border: 1px solid rgba(255, 217, 138, .3); }
+.a2-do-ico { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; flex: none; background: rgba(255, 217, 138, .14); color: #ffd98a; }
+.a2-do-ico svg { width: 15px; height: 15px; }
+.a2-do-head { margin: 0; font-size: 1rem; line-height: 1.35; font-weight: 700; display: flex; align-items: center; gap: 10px; }
 .a2-do-rest { margin: 4px 0 0; font-size: .86rem; line-height: 1.45; color: rgba(238,242,246,.72); }
+/* El texto de la acción lleva su icono secundario, la bombilla de la
+   casa, como los demás textos libres (Oscar, 2026-12-19). */
+.a2-do-restrow { display: flex; gap: 10px; align-items: flex-start; }
+.a2-do-restrow .a2-do-rest { margin-top: 2px; }
+/* La bombilla vive en una ranura del mismo ancho que la pastilla del
+   titular, centrada en ella: los dos iconos comparten un solo eje y el
+   texto arranca en la misma columna (ley de la línea roja, Oscar,
+   2026-12-19). */
+.a2-do-bulb { flex: none; width: 30px; display: flex; justify-content: center; color: var(--accent); opacity: .75; margin-top: 3px; }
+.a2-do-bulb svg { width: 14px; height: 14px; }
 .a2-more { justify-self: start; padding: 4px 2px; border: 0; background: none; color: rgba(238,242,246,.65); font: inherit; font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; }
 .a2-tower .advice-aside { padding: 0; color: rgba(238,242,246,.75); }
 .a2-tower .advice-facts { padding: 0; }
@@ -197,6 +208,7 @@ button.a2-sum-row:active, button.a2-sum-row.is-open { background: rgba(255,255,2
 .a2-note.is-warn .a2-note-ico { background: rgba(240,170,110,.14); color: #f0b27a; }
 .a2-note-ico svg { width: 15px; height: 15px; }
 .a2-note p { margin: 0; font-size: .88rem; line-height: 1.45; color: rgba(238,242,246,.66); }
+.a2-note-rest { display: block; }
 .a2-note p strong { color: rgba(244,247,250,.95); font-weight: 650; }
 .a2-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; }
 .a2-tiles span { display: grid; gap: 4px; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(238,242,246,.08); min-width: 0; }
@@ -264,7 +276,7 @@ button.a2-sum-row:active, button.a2-sum-row.is-open { background: rgba(255,255,2
   & .a2-sum-row.is-total.is-short { background: rgba(200, 80, 60, .08); }
   & .a2-sum-row.is-total.is-short strong { color: #b4473a; }
   & .a2-do { background: linear-gradient(135deg, rgba(255, 236, 196, .9), rgba(255, 255, 255, .75)); border-color: rgba(214, 160, 60, .35); box-shadow: 0 10px 22px -18px rgba(150, 100, 20, .5); }
-  & .a2-do-ico { background: #f2b33d; color: #2b1e06; }
+  & .a2-do-ico { background: rgba(242, 179, 61, .2); color: #8a5f0e; }
   & .a2-do-rest { color: var(--ink2); }
   & .a2-more { color: var(--ink2); border-color: rgba(29, 42, 54, .14); background: rgba(255, 255, 255, .7); }
   & .advice-aside { color: var(--ink2); }

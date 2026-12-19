@@ -78,7 +78,7 @@ strong.s2-out { color: var(--c); }
 .s2-limit-track b { background: var(--good); }
 .s2-limit.is-near .s2-limit-track b { background: var(--warn); }
 .s2-limit.is-over .s2-limit-track b { background: var(--bad); opacity: .45; }
-.s2-limit-track i { position: absolute; right: 0; top: 0; bottom: 0; background: var(--bad); border-radius: 99px; }
+.s2-limit-track i { position: absolute; top: 0; bottom: 0; background: var(--bad); border-radius: 99px; }
 .s2-limit-sub { margin: 0; font-size: 0.78rem; color: var(--muted); }
 
 .s2-keys ul { list-style: none; margin: 0; padding: 0; display: grid; }
@@ -91,21 +91,24 @@ strong.s2-out { color: var(--c); }
 
 @media (prefers-reduced-motion: reduce) { .s2-pair i, .s2-cells b, .s2-track b, .s2-ring-on { transition: none; } }
 
-/* Voyage */
+/* Voyage. La escena queda quieta (Oscar, 2026-12-19, orden de ligereza):
+   estrellas, olas, lámpara, barco y agua corrían sin fin y mantenían la
+   vista pintando para siempre; su forma quieta es la misma que la casa
+   ya sirve con «reducir movimiento». Los keyframes quedan para revertir. */
 .s2-voyage { display: grid; gap: 10px; }
 .s2-voyage svg { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid var(--line); }
-.s2-star { fill: #fff; opacity: .5; animation: s2-twinkle 4s ease-in-out infinite; }
-.s2-wave { fill: #1d3a4f; opacity: .55; animation: s2-drift 9s linear infinite; }
+.s2-star { fill: #fff; opacity: .5; animation: none; }
+.s2-wave { fill: #1d3a4f; opacity: .55; animation: none; }
 .s2-wave.b { fill: #16303f; opacity: .8; animation-duration: 13s; animation-direction: reverse; }
 .s2-route { stroke: #5f7383; stroke-width: 1.4; stroke-dasharray: 2 4; }
 .s2-route-on { stroke: #ffd98a; stroke-width: 2; stroke-linecap: round; }
 .s2-tick circle { fill: #33444f; }
 .s2-tick.is-on circle { fill: #ffd98a; }
 .s2-tick text { fill: #8ea0ad; font-size: 8px; font-family: inherit; }
-.s2-lamp { fill: #ffd98a; animation: s2-glow 3s ease-in-out infinite; }
-.s2-beamcone { opacity: .55; animation: s2-glow 3s ease-in-out infinite; }
+.s2-lamp { fill: #ffd98a; animation: none; }
+.s2-beamcone { opacity: .55; animation: none; }
 .s2-boat { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
-.s2-bob { animation: s2-bob 3.2s ease-in-out infinite; transform-origin: 0 95px; }
+.s2-bob { animation: none; transform-origin: 0 95px; }
 .s2-voyage.is-home .s2-lamp { filter: drop-shadow(0 0 6px #ffd98a); }
 .s2-voyage-read { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .s2-voyage-read div { padding: 10px 12px; border-radius: 16px; background: color-mix(in oklab, var(--fg) 4%, var(--surface)); border: 1px solid var(--line); display: grid; gap: 2px; min-width: 0; }
@@ -118,7 +121,7 @@ strong.s2-out { color: var(--c); }
 .s2-jar { position: relative; width: 64px; height: 80px; justify-self: center; }
 .s2-jar-glass { position: absolute; inset: 8px 2px 0; border: 2px solid color-mix(in oklab, var(--fg) 35%, transparent); border-radius: 12px 12px 16px 16px; overflow: hidden; background: color-mix(in oklab, var(--fg) 5%, transparent); }
 .s2-jar-water { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(#7fa6cf, #4f7aa3); transition: height 1s cubic-bezier(.22, 1, .36, 1); }
-.s2-jar-water svg { position: absolute; left: -50%; top: -7px; width: 200%; height: 8px; animation: s2-slosh 4s linear infinite; }
+.s2-jar-water svg { position: absolute; left: -50%; top: -7px; width: 200%; height: 8px; animation: none; }
 .s2-jar-water svg path { fill: #7fa6cf; }
 .s2-jar-glass span { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; font-size: .95rem; color: var(--fg); text-shadow: 0 1px 3px rgb(0 0 0 / 35%); }
 .s2-jar-lid { position: absolute; left: 10px; right: 10px; top: 0; height: 9px; border-radius: 4px; background: #c4a15a; }

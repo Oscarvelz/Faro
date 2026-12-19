@@ -5771,7 +5771,9 @@ export function Advisor() {
               return (
                 <div key={n.id} className={`a2-note is-${n.tone}`}>
                   <span className="a2-note-ico" aria-hidden><n.Icon /></span>
-                  <p><strong>{lead}</strong>{rest ? <span> {rest}</span> : null}</p>
+                  {/* El resto de la nota empieza en su propia línea, bajo
+                      su titular (Oscar, 2026-12-19, sobre su captura). */}
+                  <p><strong>{lead}</strong>{rest ? <span className="a2-note-rest">{rest}</span> : null}</p>
                 </div>
               );
             })}

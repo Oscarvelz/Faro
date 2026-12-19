@@ -64,7 +64,7 @@
 [data-theme="piedra"] .hist-day, [data-theme="piedra"] .arch-card {
   border-color: color-mix(in oklab, var(--fg) 26%, var(--line));
 }
-[data-theme="piedra"] .hist-row + .hist-row, [data-theme="piedra"] .arch-lines {
+[data-theme="piedra"] .hist-row + .hist-row {
   border-top-color: color-mix(in oklab, var(--fg) 20%, var(--line));
 }
 

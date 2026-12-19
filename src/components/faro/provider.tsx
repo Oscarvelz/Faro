@@ -49,7 +49,7 @@ import { DEFAULT_SHORTCUTS, NIGHT_THEMES, THEME_IDS } from "@/lib/faro/types";
  * consecuencia con su icono, la primera en tarjeta con sus cifras en
  * pastillas. La traen los borrados del Archivo; las demás ventanas siguen
  * con el cuerpo de texto. */
-type ConfirmPart = { icon: "card" | "cloud" | "chart" | "book"; text: string; /** La segunda línea de la tarjeta, en el estilo menor de la casa. */ sub?: string; pills?: string[] };
+export type ConfirmPart = { icon: "card" | "cloud" | "chart" | "book"; text: string; /** La segunda línea de la tarjeta: la continuación del hecho, en su mismo estilo. */ sub?: string; /** La nota secundaria de la tarjeta: texto menor, sin énfasis (la fecha de la línea). */ note?: string; pills?: string[] };
 type ConfirmOpts = { title: string; body: string; danger?: boolean; yes?: string; no?: string; center?: boolean; run: () => void; /** La línea bajo el título (p. ej. «Esta acción no se puede deshacer»): la trae la forma de partes. */ subtitle?: string; /** El cuerpo en partes con icono: si viene, manda sobre el texto. */ parts?: ConfirmPart[]; /** La puerta de GitHub (Oscar, chat de ventanas, 2026-11-10): la ventana más irreversible exige ESCRIBIR este texto exacto para armar el botón de confirmar — que el usuario demuestre que sabe lo que está haciendo, no solo que tocó dos veces. Vive SOLO en «Eliminar cuenta»: cerrar sesión es ida y vuelta y no la merece (su corrección del 2026-11-11), y los borrados dentro del Archivo de Folios tampoco: para esos basta la ventana de confirmación (orden de Oscar del 2026-12-18, que retiró el typeText que archivo.tsx llevaba desde el 2026-11-12). Y se escribe LETRA POR LETRA (misma orden): el campo no acepta un salto de más de un carácter — pegar el correo o tocarlo cuando el teclado lo ofrece no cuenta. */ typeText?: string; /** La nota visible de la puerta escrita (p. ej. que hay que escribir letra por letra): se pinta bajo el campo, solo cuando la ventana la trae. */ typeNote?: string; /** Una salida amable DENTRO de la ventana, antes del punto de no retorno (p. ej. «Descargar mi libro» al eliminar la cuenta): corre sin cerrar la ventana. */ extraLabel?: string; extraRun?: () => void };
 // La puerta escrita ganó una segunda casa por orden de Oscar (2026-11-12, el Historial):
 // eliminar un período apartado en el Archivo universal la exige con el mismo ritual
@@ -2296,6 +2296,7 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
                     <div>
                       <p className="askp-text">{part.text}</p>
                       {part.sub ? <p className="askp-sub">{part.sub}</p> : null}
+                      {part.note ? <p className="askp-note">{part.note}</p> : null}
                       {part.pills ? (
                         <div className="askp-pills">
                           {part.pills.map((pill, j) => <span key={j} className="askp-pill">{pill}</span>)}

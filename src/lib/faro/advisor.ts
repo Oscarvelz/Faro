@@ -56,6 +56,13 @@ export type Lever = {
 
 export type ScenarioId = "base" | "repeat" | "plan";
 
+/* El icono de la acción: cada acción lleva el suyo, que representa lo
+   que pide hacer (Oscar, 2026-12-19: la flecha genérica «no representa
+   lo que eso hace»). note=anota, cut=recorta, decide=pesa lo ahorrado,
+   undo=devuelve o cancela, tag=marca, watch=vigila, habit=costumbre,
+   subs=suscripciones, save=guarda, calm=frena, big=el gasto grande. */
+export type ActionIcon = "note" | "cut" | "decide" | "undo" | "tag" | "watch" | "habit" | "subs" | "save" | "calm" | "big";
+
 export type Reading = {
   currency: Currency;
   monthTag: string;
@@ -63,6 +70,7 @@ export type Reading = {
   toneLabel: string;
   headline: string;
   action: string;
+  actionIcon: ActionIcon;
   alert: string;
   creditBlurb: string;
   baseSurplus: number;
@@ -821,19 +829,20 @@ function readAdvisorFresh(state: LedgerState, key: string, lang: Lang, names: Na
 
   let headline = "";
   let action = "";
+  let actionIcon: ActionIcon = "note";
   if (income <= 0 && emptyMonth) {
     headline = L(lang, "Todavía no hay nada anotado este mes. Empieza por lo que te entra y lo que pagas cada mes.", "Nothing is recorded this month yet. Start with what comes in and what you pay every month.");
     action = L(lang, "Qué hacer: anota tu ingreso y tus gastos de cada mes (casa, comida, transporte).", "What to do: enter your income and your monthly bills (home, food, transport).");
   } else if (income <= 0 && missingPay) {
     headline = L(
       lang,
-      `Todavía no anotaste ingresos este mes. El mes pasado entraron ${money(missingPay.minor)} (${missingPay.name}). Si ya llegó, anótalo. Si se cortó, lo de cada mes te cuesta ${money(recurrentMinor)} y eso saldría de tus ahorros.`,
-      `No income is recorded this month yet. Last month ${money(missingPay.minor)} came in (${missingPay.name}). If it arrived, add it. If it stopped, your monthly bills cost ${money(recurrentMinor)} and that would come out of savings.`,
+      `Todavía no anotaste ingresos este mes. El mes pasado entraron ${money(missingPay.minor)} (${missingPay.name}).`,
+      `No income is recorded this month yet. Last month ${money(missingPay.minor)} came in (${missingPay.name}).`,
     );
     action = L(
       lang,
-      `Qué hacer: si perdiste ese ingreso, deja solo lo esencial (${money(essentialsMonthly)} al mes) y pausa lo demás hasta que vuelva a entrar dinero.${completo && cushionStock > 0 && essentialsMonthly > 0 ? ` Lo que tienes guardado alcanza para unos ${Math.max(0, Math.floor((cushionStock / essentialsMonthly) * 10) / 10)} meses de lo esencial.` : ""}`,
-      `What to do: if that income is gone, keep only the essentials (${money(essentialsMonthly)} a month) and pause the rest until money comes in again.${completo && cushionStock > 0 && essentialsMonthly > 0 ? ` Your savings cover about ${Math.max(0, Math.floor((cushionStock / essentialsMonthly) * 10) / 10)} months of essentials.` : ""}`,
+      `Qué hacer: si ya llegó, anótalo. Si se cortó: gasta solo lo esencial (${money(essentialsMonthly)} al mes) y pausa el resto hasta que entre dinero.${completo && cushionStock > 0 && essentialsMonthly > 0 ? ` Tu guardado lo cubre por unos ${Math.max(0, Math.floor((cushionStock / essentialsMonthly) * 10) / 10)} meses.` : ""}`,
+      `What to do: if it arrived, add it. If it stopped: spend only on the essentials (${money(essentialsMonthly)} a month) and pause the rest until money comes in.${completo && cushionStock > 0 && essentialsMonthly > 0 ? ` Your savings cover that for about ${Math.max(0, Math.floor((cushionStock / essentialsMonthly) * 10) / 10)} months.` : ""}`,
     );
   } else if (income <= 0) {
     headline = L(
@@ -848,6 +857,7 @@ function readAdvisorFresh(state: LedgerState, key: string, lang: Lang, names: Na
       `Tus gastos de cada mes ya son más grandes que lo que entra: faltan ${money(-baseSurplus)}. Esto no se arregla solo.`,
       `Your monthly bills are already larger than what comes in: ${money(-baseSurplus)} short. This won't fix itself.`,
     );
+    actionIcon = "cut";
     action = movableSum >= -baseSurplus && movable.length
       ? L(
           lang,
@@ -865,6 +875,7 @@ function readAdvisorFresh(state: LedgerState, key: string, lang: Lang, names: Na
       `Tu día a día está bien. Lo que desbalanceó el mes ${plural(uniqueCount, "fue 1 compra grande", `fueron ${uniqueCount} compras grandes`)} y un apartado en el peor momento.`,
       `Your everyday spending is fine. ${uniqueCount} large ${plural(uniqueCount, "purchase", "purchases")} and a transfer at the wrong moment tipped the month.`,
     );
+    actionIcon = "decide";
     action = L(
       lang,
       `Qué hacer: decide qué pasa con los ${money(transferMinor)} que ahorraste. Si pueden tapar el hueco, lo que falta baja a ${money(Math.abs(leftIfTransferCovers))}. Si son intocables, hay que recortar en otro lado.`,
@@ -876,6 +887,7 @@ function readAdvisorFresh(state: LedgerState, key: string, lang: Lang, names: Na
       `Tu día a día está bien. Lo que desbalanceó el mes ${plural(uniqueCount, "fue 1 compra grande. Sin ella", `fueron ${uniqueCount} compras grandes. Sin ellas`)}, te sobraban ${money(baseSurplus)}.`,
       `Your everyday spending is fine. ${uniqueCount} large ${plural(uniqueCount, "purchase", "purchases")} tipped the month. Without ${plural(uniqueCount, "it", "them")}, ${money(baseSurplus)} would be left.`,
     );
+    actionIcon = biggestUnique ? "undo" : "tag";
     action = biggestUnique
       ? biggestUniqueIsPurchase
         ? L(
@@ -905,24 +917,28 @@ function readAdvisorFresh(state: LedgerState, key: string, lang: Lang, names: Na
         : L(lang, `Tus gastos de cada mes caben y la resta va en ${money(left)}.`, `Your monthly bills fit and ${money(left)} is left.`);
     const cushionGap = Math.max(0, cushionMinor - cushionStock);
     if (trendNote && trendLine) {
+      actionIcon = "watch";
       action = L(
         lang,
         `Qué hacer: vigila ${trendLine.name}. ${trendNote} A este paso, el margen se va acabando.`,
         `What to do: watch ${trendLine.name}. ${trendNote} At this pace the margin keeps shrinking.`,
       );
     } else if (buyHabit) {
+      actionIcon = "habit";
       action = L(
         lang,
         `Qué hacer: tus compras sueltas ya son costumbre: ${habitBuys.length} este mes por ${money(habitSum)}, y se repiten cada mes. Ponles un tope mensual (por ejemplo ${money(niceDown(habitSum / 2, display))}) y lo demás mándalo a tu ahorro.`,
         `What to do: your small purchases are a habit now: ${habitBuys.length} this month for ${money(habitSum)}, and they repeat every month. Give them a monthly cap (say ${money(niceDown(habitSum / 2, display))}) and send the rest to savings.`,
       );
     } else if (subsHeavy) {
+      actionIcon = "subs";
       action = L(
         lang,
         `Qué hacer: tus ${subsRead.length} suscripciones se llevan ${money(subsSum)} al mes. Quita las que no usaste este mes; empieza por ${subsRead.slice(0, 2).map((line) => line.name).join(" y ")}.`,
         `What to do: your ${subsRead.length} subscriptions take ${money(subsSum)} a month. Drop the ones you didn't use; start with ${subsRead.slice(0, 2).map((line) => line.name).join(" and ")}.`,
       );
     } else if (goalGap <= 0 && transferMinor > 0) {
+      actionIcon = "save";
       action = cushionGap > 0
         ? completo
           ? L(
@@ -941,6 +957,7 @@ function readAdvisorFresh(state: LedgerState, key: string, lang: Lang, names: Na
             `What to do: keep going. Your cushion is full; what's left can go to a goal with a date.`,
           );
     } else if (left > 0) {
+      actionIcon = "save";
       const move = niceDown(Math.min(left, goalGap > 0 ? goalGap : left), display);
       action = L(
         lang,
@@ -948,6 +965,7 @@ function readAdvisorFresh(state: LedgerState, key: string, lang: Lang, names: Na
         `What to do: move ${money(move)} to your ${cushionGap > 0 ? "cushion" : "savings"} today, before small spending eats it.${ritmoUp && goalGap > left ? ` Your ${state.settings.savingsGoalPct}% goal would be ${money(goalMinor)}; start with what fits.` : ""}`,
       );
     } else {
+      actionIcon = "calm";
       action = L(lang, "Qué hacer: el mes queda justo. Evita compras nuevas hasta que vuelvas a cobrar.", "What to do: the month is tight. Avoid new purchases until your next paycheck.");
     }
   } else {
@@ -956,6 +974,7 @@ function readAdvisorFresh(state: LedgerState, key: string, lang: Lang, names: Na
       `El mes cierra en ${money(left)}. Lo de cada mes deja ${money(baseSurplus)}; las compras de una vez fueron ${money(uniqueMinor)}${transferMinor > 0 ? ` y el ahorro ${money(transferMinor)}` : ""}.`,
       `The month closes at ${money(left)}. What repeats leaves ${money(baseSurplus)}; one-time buys were ${money(uniqueMinor)}${transferMinor > 0 ? ` and savings ${money(transferMinor)}` : ""}.`,
     );
+    actionIcon = "big";
     action = L(
       lang,
       `Qué hacer: empieza por el gasto más grande que todavía puedes cambiar, no por el más chiquito.`,
@@ -1329,6 +1348,7 @@ function readAdvisorFresh(state: LedgerState, key: string, lang: Lang, names: Na
     currency: display,
     monthTag,
     tone,
+    actionIcon,
     toneLabel: ritmoUp ? toneLabel : "",
     headline,
     action,

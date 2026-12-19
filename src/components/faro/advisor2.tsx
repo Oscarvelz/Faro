@@ -1,6 +1,6 @@
 // Asesor 2: each advice card leads with a picture; words come second.
 import "./advisor2.css";
-import { Calculator, ChevronDown, ChevronRight, House, PiggyBank, ShoppingBag, Wallet } from "lucide-react";
+import { Calculator, ChevronDown, ChevronRight, Eye, Hand, House, Lightbulb, ListX, NotebookPen, PiggyBank, Repeat, Scale, Scissors, ShoppingBag, Tags, Target, Undo2, Wallet } from "lucide-react";
 import { Fragment, useId, useMemo, useState } from "react";
 import type React from "react";
 import { useFaro } from "@/components/faro/provider";
@@ -347,6 +347,7 @@ export function MonthTower({ reading, income, left, openPart, onPart, more, onMo
     { id: "transfer" as const, Icon: PiggyBank, name: L(lang, "Lo que guardaste", "What you saved"), hint: L(lang, "sigue siendo tuyo", "still yours"), minor: reading.transferMinor },
   ].filter((r) => r.minor > 0);
   const scale = Math.max(income, reading.outTotal, 1);
+  const DoIcon = { note: NotebookPen, cut: Scissors, decide: Scale, undo: Undo2, tag: Tags, watch: Eye, habit: Repeat, subs: ListX, save: PiggyBank, calm: Hand, big: Target }[reading.actionIcon] ?? NotebookPen;
   const action = reading.action.replace(/^(Qué hacer|What to do):\s*/, "");
   const cap = action.charAt(0).toUpperCase() + action.slice(1);
   const m = cap.match(/^(.+?\.)\s+(.*)$/);
@@ -419,10 +420,20 @@ export function MonthTower({ reading, income, left, openPart, onPart, more, onMo
         </div>
       </div>
       <div className="a2-do">
-        <span className="a2-do-ico" aria-hidden>➜</span>
+        {/* Icono pequeño de la familia de las notas, no el círculo grande
+            con glifo de texto (Oscar, 2026-12-19: «dale un icono pequeño
+            al texto, para que se vea mejor ahí»). Va EN LÍNEA con el
+            titular, no en su propia columna: la columna dejaba un hueco
+            vacío a la izquierda en toda la altura de la tarjeta (Oscar,
+            2026-12-19: «es un hueco»). */}
         <div>
-          <p className="a2-do-head">{doHead}</p>
-          {doRest ? <p className="a2-do-rest">{doRest}</p> : null}
+          <p className="a2-do-head"><span className="a2-do-ico" aria-hidden><DoIcon /></span><span>{doHead}</span></p>
+          {doRest ? (
+            <div className="a2-do-restrow">
+              <span className="a2-do-bulb" aria-hidden><Lightbulb /></span>
+              <p className="a2-do-rest">{doRest}</p>
+            </div>
+          ) : null}
         </div>
       </div>
       {has("advisor.month-detail") ? (

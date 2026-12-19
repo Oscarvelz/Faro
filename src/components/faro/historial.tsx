@@ -114,7 +114,7 @@ export function StreamRow({ m, state, sel, anchor, onWhisper, hold }: { m: Movem
       data-line-id={m.lineId}
       {...(sel ? sel.bind(m.lineId) : hold ? hold.bind(m.lineId) : {})}
       onClick={sel ? () => { if (!sel.consumeClick()) sel.onTap(m); } : onWhisper}
-      style={sel ? ({ "--selc": tone } as CSSProperties) : undefined}
+      style={{ "--selc": tone } as CSSProperties}
     >
       {sel?.mode ? <SelMark on={sel.marked} /> : null}
       {plate}

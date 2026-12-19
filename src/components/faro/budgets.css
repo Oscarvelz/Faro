@@ -16,6 +16,37 @@
  * familia, para que el hueco sea 22 arriba y 22 abajo. */
 .card.bud-card { margin-top: 0; margin-bottom: 10px; }
 .bud-head { display: flex; align-items: center; gap: 8px; }
+/* En Estudio la tarjeta vive dentro del marco con fijar y plegar en su
+   esquina: si el título empuja la ayuda hasta el borde (flex: 1), la
+   ayuda queda bajo esos botones y se la comen. Como en las demás
+   tarjetas de Estudio, la ayuda va junto a su título (Oscar, 2026-12-19,
+   ley de envoltorio: solape cazado en su captura). */
+.bud-card.is-flex .bud-head h2 { flex: none; }
+/* El monto flexible en su bandeja: tinte del acento al 13%, borde al
+   45%, la cifra en el acento pleno y grande (la receta de tinte de la
+   casa), para que el número pese lo que es (Oscar, 2026-12-19). */
+.bud-flex-fig { display: inline-block; margin: 10px 0 2px; padding: 2px 2px 4px; border-radius: 0; background: none; border: none; border-bottom: 3px solid var(--accent); }
+.bud-flex-fig b { font-size: 1.3rem; line-height: 1.1; color: var(--accent); }
+/* El párrafo de contexto de la tarjeta flexible: uno solo, corto y
+   llano, abierto por su icono pequeño y secundario. */
+.bud-context { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 2px; }
+.bud-context-ico { flex: none; display: grid; place-items: center; margin-top: 2px; color: var(--accent); opacity: .75; }
+.bud-context-ico svg { width: 14px; height: 14px; }
+.bud-context p { margin: 0; font-size: .88rem; line-height: 1.45; color: var(--muted); }
+/* Las filas de la tarjeta flexible con su pastilla de icono propio;
+   las de Presupuestos en Central quedan con su punto y su barra. Sin
+   relleno lateral: la pastilla abre en la misma línea que el icono de
+   la cabecera y el del contexto (Oscar, 2026-12-19, su línea roja).
+   OJO: el alcance es .is-flex, SOLO la tarjeta flexible — el pliegue
+   de Presupuestos en Estudio también vive bajo un .bud-card.is-study
+   (el marco de Estudio), y esta rejilla le rompía las filas: la barra
+   cruzaba el nombre y las cifras se apilaban en 30px (medido el
+   2026-12-19; era el «se ven mal» de Oscar). */
+.bud-card.is-flex .bud-row { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: start; padding-left: 0; padding-right: 0; }
+.bud-left { margin-left: auto; font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+.bud-left b { color: var(--ink, inherit); }
+.bud-card.is-flex .bud-row-ico { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); }
+.bud-card.is-flex .bud-row-ico svg { width: 15px; height: 15px; }
 .bud-head svg { width: 18px; height: 18px; color: var(--accent); }
 .bud-head h2 { font-size: 17px; margin: 0; flex: 1; }
 /* Las tres pastillas de la cabecera — el «?», el despliegue y la ✕ —

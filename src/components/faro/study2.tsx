@@ -2,7 +2,7 @@
 import "./study2.css";
 import { Note } from "./finish";
 import { useEffect, useMemo, useState } from "react";
-import { Lock, LockOpen } from "lucide-react";
+import { Lightbulb, Lock, LockOpen, Target } from "lucide-react";
 import { useFaro } from "@/components/faro/provider";
 import { Head } from "@/components/faro/panorama";
 import { Explain } from "@/components/faro/ui";
@@ -326,16 +326,29 @@ export function LimitsCard({ rows }: { rows: { name: string; budget: number; act
   const { fmt, lang, has } = useFaro();
   return (
     <section className="card s2-limits">
-      <Head kicker={L(lang, "Tu plan", "Your plan")} title={L(lang, "¿Vas dentro del tope?", "Within your limits?")} />
+      <Head sub icon={<Target />} kicker={L(lang, "Tu plan", "Your plan")} title={L(lang, "¿Vas dentro del tope?", "Within your limits?")} />
       {/* E-6: en Ritmo el lead habla de lo que queda por gastar, sin nombrar el
           apartado como función; la forma de Completo lo nombra. El semáforo
           (85% / más de 100%) no se toca. */}
-      <p className="pano-lead">{has("study.cushion-dial")
-        ? L(lang, "Cuánto ya gastaste de lo que te cabe en cada grupo, después de apartar tu ahorro.", "How much of each group's room you've used, after setting savings aside.")
-        : L(lang, "De lo que te queda por gastar, así va cada categoría.", "Of what's left for you to spend, here's how each category is doing.")}</p>
+      <div className="pano-lead-row">
+        <span className="pano-lead-ico" aria-hidden><Lightbulb /></span>
+        <p className="pano-lead">{has("study.cushion-dial")
+          ? L(lang, "Cuánto ya gastaste de lo que te cabe en cada grupo, después de apartar tu ahorro.", "How much of each group's room you've used, after setting savings aside.")
+          : L(lang, "De lo que te queda por gastar, así va cada categoría.", "Of what's left for you to spend, here's how each category is doing.")}</p>
+      </div>
       {rows.map((r) => {
         const used = r.budget > 0 ? (r.actual / r.budget) * 100 : r.actual > 0 ? 150 : 0;
         const over = r.actual > r.budget;
+        // Sin espacio en el plan (budget 0) no hay porcentaje que contar:
+        // el 150 era un centinela impreso como hecho, y Oscar no lo
+        // entendía (2026-12-19). La fila lo dice en palabras y la barra
+        // entera es el exceso. Con tope, la barra es honesta: el tramo
+        // atenuado llega hasta el tope y el vivo nace donde el tope
+        // termina, en su sitio verdadero de la escala.
+        const noRoom = r.budget <= 0;
+        const total = Math.max(100, used);
+        const withinW = noRoom ? 0 : (Math.min(used, 100) / total) * 100;
+        const overW = over ? (noRoom ? 100 : ((used - 100) / total) * 100) : 0;
         return (
           <div key={r.name} className={`s2-limit${over ? " is-over" : used >= 85 ? " is-near" : ""}`}>
             <div className="s2-limit-top">
@@ -343,10 +356,12 @@ export function LimitsCard({ rows }: { rows: { name: string; budget: number; act
               <strong className="num">{over ? L(lang, `Te pasaste ${fmt(r.actual - r.budget)}`, `Over by ${fmt(r.actual - r.budget)}`) : L(lang, `Te quedan ${fmt(r.budget - r.actual)}`, `${fmt(r.budget - r.actual)} left`)}</strong>
             </div>
             <div className="s2-track s2-limit-track">
-              <b style={{ width: `${Math.min(100, used)}%` }} />
-              {over ? <i style={{ width: `${Math.min(100, used - 100)}%` }} /> : null}
+              <b style={{ width: `${withinW}%` }} />
+              {over ? <i style={{ left: `${withinW}%`, width: `${overW}%` }} /> : null}
             </div>
-            <p className="s2-limit-sub num">{fmt(r.actual)} {L(lang, "de", "of")} {fmt(r.budget)} · {Math.round(used)}%</p>
+            {noRoom
+              ? <p className="s2-limit-sub">{r.actual > 0 ? L(lang, `Sin espacio en tu plan · llevas ${fmt(r.actual)}`, `No room in your plan · you've spent ${fmt(r.actual)}`) : L(lang, "Sin espacio en tu plan", "No room in your plan")}</p>
+              : <p className="s2-limit-sub num">{fmt(r.actual)} {L(lang, "de", "of")} {fmt(r.budget)} · {Math.round(used)}%</p>}
           </div>
         );
       })}

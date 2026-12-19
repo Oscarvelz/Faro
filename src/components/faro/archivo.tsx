@@ -19,11 +19,12 @@
  */
 import { useMemo, useState, type CSSProperties } from "react";
 import { RotateCcw, Trash2 } from "lucide-react";
-import { useFaro } from "./provider";
+import { useFaro, type ConfirmPart } from "./provider";
 import { useLongPress } from "./use-longpress";
 import { SelectionBar, SelMark, useSelection } from "./selection";
 import { Note } from "./finish";
 import { PiecePlate } from "./fit-pick";
+import { Glyph } from "./icons";
 import { bookLabel, dayLabel, shortDay } from "./historial";
 import { PassiveFolios } from "./passive-folios";
 import { passiveRecordsOf } from "@/lib/faro/exit";
@@ -67,6 +68,9 @@ export function ArchivoScreen() {
   const rate = state.settings.rateE4;
   const view = (minor: number, currency: Line["currency"]) => convertMinor(minor, currency, display, rate);
   const stamp = (iso: string) => (iso ? dayLabel(lang, iso.slice(0, 10)) : "");
+  // La fecha sin el día de la semana, para la línea de una sola fila
+  // de la tarjeta del período (Oscar, 2026-12-19): «6 de diciembre».
+  const dayPlain = (iso: string) => (iso ? new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "long" }).format(new Date(`${iso.slice(0, 10)}T12:00:00`)) : "");
 
   const spanPeriod = (e: RestingEntry) => e.span.label || `${shortDay(lang, e.span.from)} – ${shortDay(lang, e.span.to)}`;
   const countWords = (n: number) => (n === 1 ? t("hist.count1") : t("hist.count").replace("{n}", String(n)));
@@ -77,7 +81,7 @@ export function ArchivoScreen() {
     // icono. La línea de los libros solo entra si el período toca
     // alguno: con la lista vacía la ventana decía «Libros que toca: .»
     // (captura de Oscar, 2026-12-18, la misma de la clase 17).
-    const parts = [
+    const parts: ConfirmPart[] = [
       {
         icon: "card" as const,
         text: t("arch.del.part1"),
@@ -96,7 +100,7 @@ export function ArchivoScreen() {
       title: t("arch.del.title"),
       subtitle: t("ask.undo"),
       parts,
-      body: parts.map((p) => (p.sub ? `${p.text} ${p.sub}` : p.text)).join("\n\n"),
+      body: parts.map((p) => [p.text, p.sub, p.note].filter(Boolean).join(" ")).join("\n\n"),
       danger: true,
       // Sin correo escrito (Oscar, 2026-12-18): dentro del Archivo basta la
       // ventana de confirmación; el correo queda solo para la cuenta entera.
@@ -163,15 +167,17 @@ export function ArchivoScreen() {
     }
     // La misma forma de partes que el período (mockup de Oscar,
     // 2026-12-18): hecho en tarjeta, la copia como su fila.
-    const parts = one
+    const parts: ConfirmPart[] = one
       ? [
           {
             icon: "card" as const,
             text: t("arch.delOne.part1"),
             sub: t("arch.delOne.sub")
               .replace("{concept}", one.concept)
-              .replace("{amount}", recordLine(one))
-              .replace("{day}", dayLabel(lang, movementDate(one))),
+              .replace("{amount}", recordLine(one)),
+            // La fecha baja separada del monto, como texto secundario
+            // sin énfasis (Oscar, 2026-12-19, con su foto de la tarjeta).
+            note: dayLabel(lang, movementDate(one)),
           },
           { icon: "cloud" as const, text: t("arch.backup") },
         ]
@@ -190,7 +196,7 @@ export function ArchivoScreen() {
         : t(lines.length === 1 ? "arch.delSel.title.one" : "arch.delSel.title").replace("{n}", String(lines.length)),
       subtitle: t("ask.undo"),
       parts,
-      body: parts.map((p) => (p.sub ? `${p.text} ${p.sub}` : p.text)).join("\n\n"),
+      body: parts.map((p) => [p.text, p.sub, p.note].filter(Boolean).join(" ")).join("\n\n"),
       danger: true,
       extraLabel: t("arch.del.getBook"),
       extraRun: () => exportJson(),
@@ -254,13 +260,30 @@ export function ArchivoScreen() {
           {spans.map((e, i) => (
             <article key={e.span.id} className="arch-card" data-anchor={i === 0 ? "arch-card" : undefined}>
               <div className="arch-card-top">
+                {/* La tarjeta con nombre de fuente lleva su icono (Oscar,
+                    2026-12-19: «al banco le hace falta su icono»): la
+                    placa de la casa con el Landmark, el glifo del banco. */}
+                {e.span.label ? <PiecePlate small color="var(--muted)" icon="Landmark" /> : null}
                 <strong className="arch-name">{spanPeriod(e)}</strong>
                 <span className="arch-origin">{t("arch.spans")}</span>
               </div>
-              <p className="arch-meta">
-                {t("arch.span.moves").replace("{count}", countWords(e.count)).replace("{inn}", fmt(e.inMinor)).replace("{out}", fmt(e.outMinor))}
-                {" · "}{t("arch.span.months").replace("{months}", e.months.map((mk) => bookLabel(lang, mk)).join(", "))}
-                {" · "}{t("arch.span.hiddenOn").replace("{date}", stamp(new Date(e.span.hiddenAt).toISOString()))}
+              {/* La ley de envoltorio sobre esta meta (Oscar, 2026-12-19,
+                  «aplica la ley a estos textos», como en la línea de
+                  Inspiration): no un solo párrafo corrido de cinco
+                  hechos cosidos con puntos. El orden asentado por
+                  Oscar el mismo día («Ahí muere»): la línea del
+                  contexto con su icono secundario de primero, en una
+                  sola línea (los libros que toca y cuándo se apartó,
+                  con la fecha sin el día de la semana para que quepa);
+                  después la tarjeta de la línea; y la banda de la
+                  maqueta A cierra el resumen: tres celdas (movimientos,
+                  entró, salió) que se ven de un vistazo. */}
+              <p className="arch-meta arch-meta-sub">
+                <Glyph name="Lightbulb" className="arch-meta-ico" />
+                <span>
+                  {t("arch.span.months").replace("{months}", e.months.map((mk) => bookLabel(lang, mk)).join(", "))}
+                  {" · "}{t("arch.span.hiddenOn").replace("{date}", dayPlain(new Date(e.span.hiddenAt).toISOString()))}
+                </span>
               </p>
               <div className="arch-lines">
                 {[...e.lines].sort((a, b) => movementDate(b).localeCompare(movementDate(a))).map((line) => {
@@ -310,6 +333,11 @@ export function ArchivoScreen() {
                     </div>
                   );
                 })}
+              </div>
+              <div className="arch-band">
+                <div className="arch-band-cell"><b>{e.count}</b><span>{t(e.count === 1 ? "arch.span.mov1" : "arch.span.movN")}</span></div>
+                <div className="arch-band-cell"><b>{fmt(e.inMinor)}</b><span>{t("arch.span.in")}</span></div>
+                <div className="arch-band-cell"><b>{fmt(e.outMinor)}</b><span>{t("arch.span.out")}</span></div>
               </div>
               {canSpanVerbs || canDeleteSpan ? (
               <div className="arch-acts">

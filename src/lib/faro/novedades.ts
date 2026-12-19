@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.937",
+    date: "2026-12-19",
+    level: "menor",
+    topic: "novedades",
+    title: { es: "Las tarjetas del Archivo se leen de un vistazo", en: "Archive cards read at a glance" },
+    points: {
+      es: [
+        "Cada período apartado muestra ahora sus movimientos, lo que entró y lo que salió en una banda con sus tres cifras, y la pastilla de cada movimiento lleva el color de su propia línea.",
+        "Varias tarjetas del Asesor y de Estudio se ordenaron igual: cada texto con su icono y sus cifras en su sitio, sin párrafos corridos.",
+      ],
+      en: [
+        "Each set-aside period now shows its movements, what came in and what went out in a band with its three figures, and each movement's pill carries its own line's color.",
+        "Several Advisor and Study cards were tidied the same way: each text with its icon and its figures in place, no run-on paragraphs.",
+      ],
+    },
+  },
+  {
     version: "1.3.936",
     date: "2026-12-19",
     level: "menor",

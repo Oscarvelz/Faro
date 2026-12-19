@@ -1,7 +1,7 @@
 import "./panorama.css";
 import { Note } from "./finish";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { ArrowDownRight, ArrowUpRight, CalendarClock, ChevronDown, ChevronRight, CircleHelp, Sparkles, X } from "lucide-react";
+import { ArrowDownRight, ArrowLeftRight, ArrowUpRight, CalendarClock, ChevronDown, ChevronRight, CircleHelp, Lightbulb, Scale, Sparkles, X } from "lucide-react";
 import { useLayer } from "@/lib/manual/back";
 import { useFaro } from "@/components/faro/provider";
 import { readCoach, SCORE_WEIGHTS, type Coach, type CoachLine, type Pillar, type Tone } from "@/lib/faro/coach";
@@ -130,7 +130,7 @@ function TronDial({ score, tone, label, size }: { score: number; tone: Tone; lab
   );
 }
 
-export function Head({ kicker, title, children, topic, explain }: { kicker?: string; title: string; children?: ReactNode; topic?: string; explain?: { title: string; meaning: string; formula: string; implication: string; label: string } }) {
+export function Head({ kicker, title, children, topic, explain, icon, sub }: { kicker?: string; title: string; children?: ReactNode; topic?: string; explain?: { title: string; meaning: string; formula: string; implication: string; label: string }; icon?: ReactNode; sub?: boolean }) {
   // The card's (?) rides on the short kicker line (or after the title when there is none), so titles never re-wrap.
   // 1.3.494: con `explain`, el (?) gana la puerta de la hoja de cálculo (Explain)
   // en vez de la burbuja sola — para las tarjetas cuya cifra ES una forma.
@@ -141,10 +141,15 @@ export function Head({ kicker, title, children, topic, explain }: { kicker?: str
       ? <Explain topic={id} title={explain.title} meaning={explain.meaning} formula={explain.formula} implication={explain.implication} label={explain.label} />
       : <Hint topic={id} />
     : null;
+  const kick = kicker ? <p className="pano-kicker">{id ? <span className="lab-head">{kicker}{mark}</span> : kicker}</p> : null;
   return (
     <div className="pano-head">
-      {kicker ? <p className="pano-kicker">{id ? <span className="lab-head">{kicker}{mark}</span> : kicker}</p> : null}
-      <h2 className={`serif text-2xl${!kicker && id ? " lab-head is-title" : ""}`}>{title}{!kicker && id ? (explain ? <Explain topic={id} title={explain.title} meaning={explain.meaning} formula={explain.formula} implication={explain.implication} label={explain.label} /> : <Hint topic={id} fitParent />) : null}</h2>
+      {/* Con `sub`, el kicker baja bajo el título y el título gana su
+          icono (Oscar, 2026-12-19, en «Qué se movió»: «Contra el mes
+          pasado» se lee mejor abajo). Sin `sub`, la forma de siempre. */}
+      {sub ? null : kick}
+      <h2 className={`serif text-2xl${!kicker && id ? " lab-head is-title" : ""}`}>{icon ? <span className="pano-head-ico" aria-hidden>{icon}</span> : null}{title}{!kicker && id ? (explain ? <Explain topic={id} title={explain.title} meaning={explain.meaning} formula={explain.formula} implication={explain.implication} label={explain.label} /> : <Hint topic={id} fitParent />) : null}</h2>
+      {sub ? kick : null}
       {children}
     </div>
   );
@@ -308,12 +313,18 @@ export function RuleCard({ coach }: { coach: Coach }) {
   const fieldLabels = [needs.label, wants.label, lang === "en" ? "Your future" : "Tu futuro"];
   return (
     <section className="card pano-card">
-      <Head kicker={g.custom ? (lang === "en" ? "Your guide" : "Tu guía") : (lang === "en" ? "A simple guide" : "Una guía sencilla")} title={lang === "en" ? `The ${g.needs} · ${g.wants} · ${g.save} rule` : `La regla ${g.needs} · ${g.wants} · ${g.save}`} />
-      <p className="pano-lead">
-        {lang === "en"
-          ? `Of every 100 that come in: ${g.needs} for needs, ${g.wants} for wants, ${g.save} for your future. The tick is the guide; the bar is you.`
-          : `De cada 100 que entran: ${g.needs} para lo necesario, ${g.wants} para gustos y ${g.save} para tu futuro. La rayita es la guía; la barra eres tú.`}
-      </p>
+      <Head sub icon={<Scale />} kicker={g.custom ? (lang === "en" ? "Your guide" : "Tu guía") : (lang === "en" ? "A simple guide" : "Una guía sencilla")} title={lang === "en" ? `The ${g.needs} · ${g.wants} · ${g.save} rule` : `La regla ${g.needs} · ${g.wants} · ${g.save}`} />
+      <div className="pano-lead-row is-rule">
+        <span className="pano-lead-ico" aria-hidden><Lightbulb /></span>
+        {/* Un solo texto otra vez (Oscar, 2026-12-19: la cola vuelve al
+            párrafo), con la distribución ganada: un punto más chico,
+            acoplado a la tarjeta. */}
+        <p className="pano-lead">
+          {lang === "en"
+            ? `Of every 100 that come in: ${g.needs} for needs, ${g.wants} for wants, ${g.save} for your future. The tick is the guide; the bar is you.`
+            : `De cada 100 que entran: ${g.needs} para lo necesario, ${g.wants} para gustos y ${g.save} para tu futuro. La rayita es la guía; la barra eres tú.`}
+        </p>
+      </div>
       <div className="pano-rule">
         {rows.map((r) => {
           const ok = r.more ? r.pct >= r.ideal : r.pct <= r.ideal;
@@ -432,8 +443,15 @@ export function MoversCard({ coach }: { coach: Coach }) {
   const peak = Math.max(1, ...coach.movers.map((m) => Math.abs(m.delta)));
   return (
     <section className="card pano-card">
-      <Head kicker={lang === "en" ? "Vs. last month" : "Contra el mes pasado"} title={lang === "en" ? "What moved" : "Qué se movió"} />
-      {coach.hasPrior ? <p className="pano-lead">{coach.moversNote}</p> : <Note kind="wait">{coach.moversNote}</Note>}
+      <Head sub icon={<ArrowLeftRight />} kicker={lang === "en" ? "Vs. last month" : "Contra el mes pasado"} title={lang === "en" ? "What moved" : "Qué se movió"} />
+      {coach.hasPrior ? (
+        <div className="pano-lead-row">
+          {/* El mismo icono secundario de la tarjeta flexible, por
+              consistencia (Oscar, 2026-12-19). */}
+          <span className="pano-lead-ico" aria-hidden><Lightbulb /></span>
+          <p className="pano-lead">{coach.moversNote}</p>
+        </div>
+      ) : <Note kind="wait">{coach.moversNote}</Note>}
       {coach.movers.length ? (
         <div className="pano-movers">
           <div className="pano-movers-axis"><span>{lang === "en" ? "spent less" : "gastaste menos"}</span><span>{lang === "en" ? "spent more" : "gastaste más"}</span></div>

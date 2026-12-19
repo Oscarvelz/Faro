@@ -119,7 +119,13 @@ export function adviceRules(state: LedgerState, key: string, lang: Lang, names: 
   const other: Currency = display === "USD" ? "NIO" : "USD";
   const view = (l: Line) => (l.active && !l.rest ? convertMinor(l.amountMinor, l.currency, display, rateE4) : 0);
   const money = (n: number) => formatMoney(n, display, lang);
-  const both = (n: number) => `${money(n)} (${formatMoney(convertMinor(n, display, other, rateE4), other, lang)})`;
+  const both = (n: number) => {
+    const conv = convertMinor(n, display, other, rateE4);
+    // El dato en córdobas entre paréntesis no lee centavos (Oscar,
+    // 2026-12-19, sobre su captura): se redondea al córdoba entero.
+    const shown = other === "NIO" ? Math.round(conv / 100) * 100 : conv;
+    return `${money(n)} (${formatMoney(shown, other, lang)})`;
+  };
   const signed = (n: number) => `${n < 0 ? "−" : "+"}${money(Math.abs(n))}`;
   const lineName = (l: Line) => l.concept || names.sub(l.subId) || names.cat(l.categoryId) || names.purchase(l.categoryId) || "—";
   const catName = (id: string) => names.cat(id) || names.purchase(id) || L(lang, "Otros", "Other");
@@ -431,13 +437,16 @@ export function adviceRules(state: LedgerState, key: string, lang: Lang, names: 
         title: L(lang, "Ritmo de tu Meta", "Your Goal's pace"),
         kicker: L(lang, `${money(pace)} al mes`, `${money(pace)} a month`),
         num: done ? L(lang, "Lista", "Done") : target > 0 ? (mine >= 0 ? when(mine) : L(lang, "Sin fecha", "No date")) : money(stock),
+        // Ley de envoltorio (Oscar, 2026-12-19): cada hecho una sola vez
+        // por superficie — la cifra grande de la fila ya dice el monto
+        // llevado y la fecha a este ritmo; la frase no los repite.
         say: !target
-          ? L(lang, `Llevas ${both(stock)} en Meta y apartas ${money(pace)} al mes (promedio de 3 meses). Ponle un plan y te digo cuándo llegas.`, `You have ${both(stock)} in your Goal and set aside ${money(pace)} a month (3-month average). Give it a plan and I'll say when you get there.`)
+          ? L(lang, `Apartas ${money(pace)} al mes (promedio de 3 meses). Ponle un plan y te digo cuándo llegas.`, `You set aside ${money(pace)} a month (3-month average). Give it a plan and I'll say when you get there.`)
           : done
             ? L(lang, `Ya juntaste ${both(stock)}, más que tu meta de ${money(target)}.`, `You already gathered ${both(stock)}, more than your ${money(target)} goal.`)
             : mine < 0
-              ? L(lang, `Llevas ${money(stock)} de ${both(target)} y en 3 meses no apartaste nada: a este ritmo no llegas.${plan >= 0 ? ` Con tu plan de ${money(goal!.monthlyMinor)} al mes llegas en ${when(plan)}.` : ""}`, `You have ${money(stock)} of ${both(target)} and set nothing aside in 3 months: at this pace you won't get there.${plan >= 0 ? ` With your ${money(goal!.monthlyMinor)} a month plan you'd arrive in ${when(plan)}.` : ""}`)
-              : L(lang, `Llevas ${money(stock)} de ${both(target)}. Apartando ${money(pace)} al mes llegas en ${when(mine)}${plan >= 0 && plan !== mine ? `; con tu plan de ${money(goal!.monthlyMinor)}, en ${when(plan)}` : ""}.`, `You have ${money(stock)} of ${both(target)}. Setting aside ${money(pace)} a month you arrive in ${when(mine)}${plan >= 0 && plan !== mine ? `; with your ${money(goal!.monthlyMinor)} plan, in ${when(plan)}` : ""}.`),
+              ? L(lang, `Llevas ${money(stock)} de ${both(target)} y en 3 meses no apartaste nada.${plan >= 0 ? ` Con tu plan de ${money(goal!.monthlyMinor)} al mes llegas en ${when(plan)}.` : ""}`, `You have ${money(stock)} of ${both(target)} and set nothing aside in 3 months.${plan >= 0 ? ` With your ${money(goal!.monthlyMinor)} a month plan you'd arrive in ${when(plan)}.` : ""}`)
+              : L(lang, `Llevas ${money(stock)} de ${both(target)}. Apartas ${money(pace)} al mes${plan >= 0 && plan !== mine ? `; con tu plan de ${money(goal!.monthlyMinor)}, llegas en ${when(plan)}` : ""}.`, `You have ${money(stock)} of ${both(target)}. You set aside ${money(pace)} a month${plan >= 0 && plan !== mine ? `; with your ${money(goal!.monthlyMinor)} plan, you'd arrive in ${when(plan)}` : ""}.`),
         fill: target > 0 ? Math.min(1, stock / target) : 0,
         topic: "regla-meta",
         go: { kind: "place", topic: "meta", screen: "vault-meta" },
@@ -580,7 +589,9 @@ export function alertCensus(state: LedgerState, key: string, lang: Lang, names: 
   return [...byFamily.entries()].map(([id, count]) => ({ id, count }));
 }
 
-/** The rate line under the rules: the same rate Cambio uses for every converted figure. */
+/** The rate line under the rules: the same rate Cambio uses for every converted figure.
+ *  One fact on one line (Oscar, 2026-12-19, ley de envoltorio): what the
+ *  brackets mean lives in the «tasa» topic its own help opens. */
 export function rateLine(state: LedgerState, lang: Lang): string {
-  return L(lang, `Cambio: US$1 = C$${formatRate(state.settings.rateE4)}. Las cifras entre paréntesis usan esta tasa.`, `Exchange: US$1 = C$${formatRate(state.settings.rateE4)}. Figures in brackets use this rate.`);
+  return L(lang, `Cambio: US$1 = C$${formatRate(state.settings.rateE4)}`, `Exchange: US$1 = C$${formatRate(state.settings.rateE4)}`);
 }

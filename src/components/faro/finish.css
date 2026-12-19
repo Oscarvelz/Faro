@@ -80,6 +80,10 @@
 .askp-rico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .askp-card .askp-text { font-weight: 550; }
 .askp-sub { margin: 2px 0 0; color: var(--fg); font-size: .98rem; font-weight: 550; line-height: 1.45; }
+/* La nota secundaria de la tarjeta (Oscar, 2026-12-19): lo que baja
+   separado del hecho principal — la fecha de la línea — como texto
+   secundario, sin mucho énfasis, como la casa lo hace en sus filas. */
+.askp-note { margin: 3px 0 0; color: var(--muted); font-size: .85rem; font-weight: 400; line-height: 1.4; }
 /* El difuminado rojo amplio sobre el sello de peligro (Oscar,
    2026-12-19): no un anillo, una luz ancha y suave que respira
    alrededor del botón de emergencia. */
