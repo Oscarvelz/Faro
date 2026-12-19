@@ -188,6 +188,20 @@ describe('forma 6 · el cese', () => {
     assert.match(r.faltantes[0].detalle, /zapatos/);
   });
 
+  it('categoría sin ninguna línea en todo el libro y libro corto → nombra primero el gasto, luego el historial', () => {
+    const corto = LIBRO.filter((l) => l.fecha >= '2026-10-01');
+    const r = falta(responder(corto, 'Si dejo de gastar en zapatos, ¿cuánto ahorraría en tres meses?', O));
+    assert.deepEqual(datos(r), ['gasto', 'historial']);
+    assert.match(r.faltantes[0].detalle, /zapatos/);
+  });
+
+  it('categoría con líneas en el libro pero fuera de la ventana → falta el gasto de la ventana', () => {
+    const libro: Linea[] = [...LIBRO, { fecha: '2026-12-05', monto: 60, moneda: 'USD', tipo: 'gasto', cuenta: 'Efectivo', nota: 'zapatos' }];
+    const r = falta(responder(libro, 'Si dejo de gastar en zapatos, ¿cuánto ahorraría en tres meses?', O));
+    assert.deepEqual(datos(r), ['gasto']);
+    assert.match(r.faltantes[0].detalle, /2026-09-01/);
+  });
+
   it('sin horizonte → falta periodo', () => {
     const r = falta(responder(LIBRO, 'Si dejo de gastar en café, ¿cuánto ahorraría?', O));
     assert.deepEqual(datos(r), ['periodo']);

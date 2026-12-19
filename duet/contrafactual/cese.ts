@@ -47,8 +47,19 @@ export function cese(ctx: Contexto): Resultado {
   const horizonte = leerHorizonte(ctx.n, ctx.hoy);
 
   const faltantes = [];
+  const casaMarcas = (l: { cuenta: string; nota: string }) => marcas.every((w) => contienePalabra(normalizar(`${l.cuenta} ${l.nota}`), w));
   if (marcas.length === 0) {
     faltantes.push({ dato: 'gasto' as const, detalle: t('La frase no dice en qué se dejaría de gastar.', "The sentence doesn't say what spending would stop.") });
+  } else if (!ctx.libro.lineas.some((l) => l.tipo === 'gasto' && l.fecha <= ctx.hoy && casaMarcas(l))) {
+    // Arreglo pedido por la casa (19 dic): sin ninguna línea en todo el libro, el gasto que
+    // falta se nombra primero, antes que el periodo y el historial.
+    faltantes.push({
+      dato: 'gasto' as const,
+      detalle: t(
+        `El libro no trae ningún gasto de «${marcas.join(' ')}», en ninguna fecha.`,
+        `The book has no spending on "${marcas.join(' ')}" on any date.`,
+      ),
+    });
   }
   if (!horizonte) {
     faltantes.push({ dato: 'periodo' as const, detalle: t('La frase no dice en cuánto tiempo (en tres meses, a fin de año…).', "The sentence doesn't say over what time (in three months, by year end…).") });
@@ -66,7 +77,7 @@ export function cese(ctx: Contexto): Resultado {
   if (faltantes.length || !horizonte) return falta(ctx, forma, faltantes, supuesto);
 
   const lineas = ctx.libro.lineas.filter(
-    (l) => l.tipo === 'gasto' && enRango(l, desde, hasta) && marcas.every((w) => contienePalabra(normalizar(`${l.cuenta} ${l.nota}`), w)),
+    (l) => l.tipo === 'gasto' && enRango(l, desde, hasta) && casaMarcas(l),
   );
   if (lineas.length === 0) {
     return falta(ctx, forma, [{
