@@ -56,7 +56,35 @@ export function abonoDeuda(ctx: Contexto): Resultado {
   let deudaHoy: Dinero | null = null;
   if (marcas.length) {
     const nombre = marcas.map((w) => `«${w}»`).join(' ');
-    if (altas.length === 0) {
+    // Toque de la v3 (19 dic): si ninguna deuda casa con todas las marcas, se mira marca por
+    // marca. Dos o más deudas registradas nombradas → ambigüedad; las que no casan con
+    // ninguna → «no está en el libro».
+    const porMarca = altas.length === 0 && marcas.length > 1
+      ? marcas.map((w) => ({
+          marca: w,
+          cuentas: [...new Set(ctx.libro.lineas.filter((l) => l.tipo === 'deuda' && l.fecha <= ctx.hoy && contienePalabra(normalizar(`${l.cuenta} ${l.nota}`), w)).map((l) => l.cuenta))],
+        }))
+      : [];
+    const registradas = [...new Set(porMarca.flatMap((p) => p.cuentas))];
+    const ausentes = porMarca.filter((p) => p.cuentas.length === 0).map((p) => p.marca);
+    if (altas.length === 0 && registradas.length >= 2 && ausentes.length === 0) {
+      faltantes.push({
+        dato: 'deuda',
+        detalle: t(
+          `La frase nombra dos deudas del libro: ${registradas.join(' y ')}. ¿A cuál iría el abono?`,
+          `The sentence names two debts in the book: ${registradas.join(' and ')}. Which one would the payment go to?`,
+        ),
+      });
+    } else if (altas.length === 0 && registradas.length >= 1 && ausentes.length > 0) {
+      const nombreAusente = ausentes.map((w) => `«${w}»`).join(' ');
+      faltantes.push({
+        dato: 'deuda',
+        detalle: t(
+          `La deuda ${nombreAusente} no está en el libro (ninguna línea de tipo deuda la nombra); la frase nombra también ${registradas.join(', ')}.`,
+          `The debt ${nombreAusente} is not in the book (no line of type deuda names it); the sentence also names ${registradas.join(', ')}.`,
+        ),
+      });
+    } else if (altas.length === 0) {
       faltantes.push({ dato: 'deuda', detalle: t(`La deuda ${nombre} no está en el libro (ninguna línea de tipo deuda la nombra).`, `The debt ${nombre} is not in the book (no line of type deuda names it).`) });
     } else if (cuentasDeuda.length > 1) {
       faltantes.push({ dato: 'deuda', detalle: t(`${nombre} nombra varias deudas: ${cuentasDeuda.join(', ')}.`, `${nombre} names several debts: ${cuentasDeuda.join(', ')}.`) });
@@ -156,9 +184,15 @@ export function abonoDeuda(ctx: Contexto): Resultado {
       `max(0, ${fmt(deudaHoy)} − ${fmt({ monto: abonoConvertido, moneda: deudaHoy.moneda })}) = ${fmt(hip)}`,
     ],
     declaraciones,
-    resumen: t(
-      `Deberías ${fmt(hip)} en ${supuesto.deuda}; según el libro hoy debes ${fmt(deudaHoy)}.`,
-      `You would owe ${fmt(hip)} on ${supuesto.deuda}; per the book you owe ${fmt(deudaHoy)} today.`,
-    ),
+    // Toque de la v3 (19 dic): el resumen declara el sobrante cuando lo hay.
+    resumen: bruto < 0
+      ? t(
+          `Deberías ${fmt(hip)} en ${supuesto.deuda} y sobrarían ${fmt({ monto: -bruto, moneda: deudaHoy.moneda })}; según el libro hoy debes ${fmt(deudaHoy)}.`,
+          `You would owe ${fmt(hip)} on ${supuesto.deuda}, with ${fmt({ monto: -bruto, moneda: deudaHoy.moneda })} left over; per the book you owe ${fmt(deudaHoy)} today.`,
+        )
+      : t(
+          `Deberías ${fmt(hip)} en ${supuesto.deuda}; según el libro hoy debes ${fmt(deudaHoy)}.`,
+          `You would owe ${fmt(hip)} on ${supuesto.deuda}; per the book you owe ${fmt(deudaHoy)} today.`,
+        ),
   };
 }

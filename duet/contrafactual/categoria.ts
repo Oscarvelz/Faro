@@ -6,6 +6,7 @@
 
 import {
   type Contexto,
+  avisar,
   declaracionSaldo,
   declaracionesComunes,
   falta,
@@ -82,8 +83,10 @@ export function categoriaNegada(ctx: Contexto, e: EntradaCategoria): Resultado {
   declaraciones.push(t('Sin intereses ni efectos en cadena: solo se devuelven los montos de esas líneas.', 'No interest or knock-on effects: only the amounts of those lines are returned.'));
   const periodo = { desde, hasta, origen: 'frase' as const, texto: e.rango.texto };
 
-  // ¿Dónde se mide? Cuenta nombrada, ahorro o gasto.
-  if (leerNombreCuenta(e.resto) !== null) {
+  // ¿Dónde se mide? Cuenta nombrada, ahorro o gasto; si la frase calla, el punto de medida de la casa.
+  const objetivoFrase: 'ahorro' | 'gasto' | null = RE_VERBO_AHORRO.test(e.resto) ? 'ahorro' : RE_VERBO_GASTO.test(e.resto) ? 'gasto' : null;
+  const pm = ctx.contexto?.puntoDeMedida;
+  if (leerNombreCuenta(e.resto) !== null || (!objetivoFrase && pm && 'cuenta' in pm)) {
     const rc = resolverCuenta(ctx, e.resto, supuesto);
     if ('faltante' in rc) return falta(ctx, forma, [rc.faltante], supuesto);
     const cuenta = rc.cuenta;
@@ -132,7 +135,14 @@ export function categoriaNegada(ctx: Contexto, e: EntradaCategoria): Resultado {
     };
   }
 
-  const objetivo: 'ahorro' | 'gasto' | null = RE_VERBO_AHORRO.test(e.resto) ? 'ahorro' : RE_VERBO_GASTO.test(e.resto) ? 'gasto' : null;
+  let objetivo = objetivoFrase;
+  if (!objetivo && pm && 'medida' in pm) {
+    objetivo = pm.medida;
+    avisar(ctx, t(
+      `La frase no dice dónde medirlo; se usó el punto de medida que dio la casa: lo ${pm.medida === 'ahorro' ? 'ahorrado' : 'gastado'}.`,
+      `The sentence doesn't say where to measure it; the measuring point given by the house was used: ${pm.medida === 'ahorro' ? 'savings' : 'spending'}.`,
+    ));
+  }
   if (!objetivo) {
     return falta(ctx, forma, [{
       dato: 'cuenta',

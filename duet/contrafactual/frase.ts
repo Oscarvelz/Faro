@@ -25,7 +25,9 @@ export function normalizar(texto: string): string {
 
 // ---------------------------------------------------------------- marcas
 
-const MARCA_ES = /\b(si (yo )?(hubiera|hubiese|hubieramos|hubiesemos|habria)|de haber)\b/;
+// Toque de la v3 (19 dic): la marca afirmativa admite una clítica antepuesta al auxiliar
+// («si le hubiera abonado…»), como ya la admitía la negada («si no le hubiera…»).
+const MARCA_ES = /\b(si (yo )?(le |les |lo |la |los |las |me |te |se |nos )?(hubiera|hubiese|hubieramos|hubiesemos|habria)|de haber)\b/;
 const MARCA_EN = /(\bif (i|we)(?: had|'d| would have| would've)\b|^had (i|we)\b|\bwhat if i had\b)/;
 export const NEGATIVA_ES =
   /\b(si (yo )?no (le |les |lo |la |los |las |me |te |se |nos )?(hubiera|hubiese|hubieramos|hubiesemos|habria)|de no haber(le|lo|la)?)\b/;
@@ -431,4 +433,63 @@ function diasDespues(hoy: string, hasta: string): number {
   let k = 0;
   for (let d = sumarDias(hoy, 1); d <= hasta; d = sumarDias(d, 1)) k++;
   return k;
+}
+
+// ---------------------------------------------------------------- mes como nombre (regla de la remesa)
+
+const NOMBRES_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const NOMBRES_EN = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+
+export interface MesComoNombre {
+  /** El trozo de la frase que lo dio, normalizado. */
+  readonly texto: string;
+  /** 1 a 12. */
+  readonly mes: number;
+  readonly anio: number;
+  /** El mes en español y en inglés, como se busca en la nota. */
+  readonly nombres: readonly [string, string];
+  /** «el mes en curso», «el mes pasado» o '' si la frase nombró el mes. */
+  readonly relativo: '' | 'en_curso' | 'pasado';
+}
+
+/**
+ * Regla estricta de la casa (19 dic): el mes pegado al nombre del hecho («la remesa de
+ * noviembre», «la de este mes», «November's remittance», «the remittance for last month»)
+ * es un nombre, y se busca en la nota de la línea, nunca en su fecha. «En noviembre» sigue
+ * siendo periodo. Quedan fuera los giros de fecha: «a partir de», «principios de»,
+ * «el mes de», «15 de noviembre».
+ */
+export function leerMesComoNombre(n: string, hoy: string): MesComoNombre | null {
+  const anioHoy = Number(hoy.slice(0, 4));
+  const mesHoy = Number(hoy.slice(5, 7));
+  const construir = (texto: string, mes: number, anio: number, relativo: MesComoNombre['relativo']): MesComoNombre => ({
+    texto,
+    mes,
+    anio,
+    nombres: [NOMBRES_ES[mes - 1], NOMBRES_EN[mes - 1]],
+    relativo,
+  });
+  const relativoA = (r: 'en_curso' | 'pasado', texto: string) =>
+    r === 'en_curso'
+      ? construir(texto, mesHoy, anioHoy, 'en_curso')
+      : construir(texto, mesHoy === 1 ? 12 : mesHoy - 1, mesHoy === 1 ? anioHoy - 1 : anioHoy, 'pasado');
+  let m = /\b(de este mes|del mes en curso|this month's|for this month|of this month)\b/.exec(n);
+  if (m) return relativoA('en_curso', m[0]);
+  m = /\b(del mes pasado|de el mes pasado|last month's|for last month|of last month)\b/.exec(n);
+  if (m) return relativoA('pasado', m[0]);
+  m = new RegExp(`(^|[^\\d\\s]\\s*)\\b(de|del|of|for) (${MESES_RE})(?:(?: de| del|,)? (\\d{4}))?\\b`).exec(n);
+  if (m) {
+    const antes = n.slice(0, m.index + m[1].length);
+    if (!/\b(partir|principios|inicios|finales|fines|fin|mediados|mes|month|end|start|beginning|middle)\s*$/.test(antes) && !/\d\s*$/.test(antes)) {
+      const mes = MESES[m[3]];
+      const anio = m[4] ? Number(m[4]) : mes <= mesHoy ? anioHoy : anioHoy - 1;
+      return construir(m[0].slice(m[1].length).trim(), mes, anio, '');
+    }
+  }
+  m = new RegExp(`\\b(${MESES_RE})'s\\b`).exec(n);
+  if (m) {
+    const mes = MESES[m[1]];
+    return construir(m[0], mes, mes <= mesHoy ? anioHoy : anioHoy - 1, '');
+  }
+  return null;
 }

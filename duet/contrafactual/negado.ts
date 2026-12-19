@@ -18,6 +18,7 @@ import {
   NEGATIVA_EN,
   NEGATIVA_ES,
   RE_PERIODO_NO_RESUELTO,
+  leerMesComoNombre,
   RE_VERBO_AHORRO,
   RE_VERBO_GASTO,
   clausula,
@@ -31,6 +32,9 @@ import {
 import { type LineaLeida, enRango, esDeCuenta, redondear, sumar } from './libro.ts';
 import type { Dinero, Faltante, Forma, Real, Resultado } from './tipos.ts';
 import { categoriaNegada } from './categoria.ts';
+
+/** Sustantivos que nombran el tipo remesa; no son marcas del hecho. */
+const PALABRAS_REMESA = ['remesa', 'remesas', 'envio', 'envios', 'giro', 'giros', 'remittance', 'remittances', 'transfer', 'transfers'];
 
 interface Verbo {
   readonly re: RegExp;
@@ -75,30 +79,38 @@ export function hechoNegado(ctx: Contexto): Resultado {
   const supuesto: Record<string, string | number> = { verbo: verbo.nombre };
   const montoFrase = leerMontos(texto).find((m) => !m.porHora);
   const monto = montoFrase ? conMonedaPorOmision(ctx, montoFrase) : undefined;
-  const per = leerPeriodo(texto, ctx.hoy);
+  // Regla estricta de la remesa (toque de la v3): el mes pegado al nombre del hecho se
+  // busca en la nota, nunca en la fecha; se quita de la frase antes de leer el periodo.
+  const mesNombre = leerMesComoNombre(texto, ctx.hoy);
+  const textoBusqueda = mesNombre ? texto.replace(mesNombre.texto, ' ') : texto;
+  const per = leerPeriodo(textoBusqueda, ctx.hoy);
   // El nombre de cuenta de la pregunta no es marca del hecho.
   const nombreCuentaPregunta = leerNombreCuenta(resto);
   const quitar = [per.rango?.texto ?? '', per.textoHastaHoy, per.vezPasada ? 'la vez pasada' : ''];
-  const marcas = terminos(texto, quitar, verbo.re);
+  // El sustantivo del tipo («remesa», «remittance») ya lo dice el verbo: no es marca.
+  const palabrasDelTipo = verbo.tipos.some((x) => x.startsWith('remesa')) ? PALABRAS_REMESA : [];
+  const marcas = terminos(textoBusqueda, quitar, verbo.re).filter((w) => !palabrasDelTipo.includes(w));
   if (monto) {
     supuesto.monto = monto.monto;
     if (monto.moneda) supuesto.moneda = monto.moneda;
   }
   if (marcas.length) supuesto.marcas = marcas.join(' ');
   if (per.rango) supuesto.periodo_del_hecho = `${per.rango.desde}…${per.rango.hasta}`;
+  if (mesNombre) supuesto.mes_como_nombre = mesNombre.nombres[0];
 
   // Frontera con la forma 7 (tajada 3): sin monto, con verbo de gasto y un periodo en la
   // frase (fijado o no), manda la forma 7. Con monto, o sin periodo, sigue la forma 5.
-  const noResuelto = per.rango ? null : (RE_PERIODO_NO_RESUELTO.exec(texto)?.[0] ?? null);
-  if (!monto && verbo.tipos.includes('gasto') && (per.rango || noResuelto)) {
-    return categoriaNegada(ctx, { texto, resto, verbo: verbo.re, rango: per.rango, noResuelto });
+  const noResuelto = per.rango ? null : (RE_PERIODO_NO_RESUELTO.exec(textoBusqueda)?.[0] ?? null);
+  if (!monto && !mesNombre && verbo.tipos.includes('gasto') && (per.rango || noResuelto)) {
+    return categoriaNegada(ctx, { texto: textoBusqueda, resto, verbo: verbo.re, rango: per.rango, noResuelto });
   }
 
-  if (!monto && marcas.length === 0) {
+  if (!monto && marcas.length === 0 && !mesNombre) {
     return falta(ctx, forma, [{ dato: 'hecho', detalle: t('La frase no da marcas para hallar el movimiento (monto, persona, cosa).', "The sentence gives no marks to find the movement (amount, person, item).") }], supuesto);
   }
 
-  const candidatas = ctx.libro.lineas.filter((l) => {
+  // Todo menos el mes como nombre: tipo, fecha hasta hoy, periodo, monto y marcas.
+  const casaSinMes = (l: LineaLeida): boolean => {
     if (!verbo.tipos.includes(l.tipo) || l.fecha > ctx.hoy) return false;
     if (per.rango && !enRango(l, per.rango.desde, per.rango.hasta)) return false;
     if (monto) {
@@ -107,11 +119,38 @@ export function hechoNegado(ctx: Contexto): Resultado {
     }
     const texto = normalizar(`${l.cuenta} ${l.nota}`);
     return marcas.every((m) => contienePalabra(texto, m));
-  });
+  };
+  const nombraElMes = (l: LineaLeida): boolean => {
+    if (!mesNombre) return true;
+    const nota = normalizar(l.nota);
+    return mesNombre.nombres.some((m) => new RegExp(`\\b${m}\\b`).test(nota));
+  };
+  const candidatas = ctx.libro.lineas.filter((l) => casaSinMes(l) && nombraElMes(l));
+
+  // Sin nota que nombre el mes: falta el hecho, con las dos lecturas. Nunca se pasa a la fecha.
+  if (mesNombre && candidatas.length === 0) {
+    const mm = String(mesNombre.mes).padStart(2, '0');
+    const porFecha = ctx.libro.lineas.filter((l) => casaSinMes(l) && l.fecha.startsWith(`${mesNombre.anio}-${mm}`));
+    const cual = { en_curso: t(' (el mes en curso)', ' (the current month)'), pasado: t(' (el mes pasado)', ' (last month)'), '': '' }[mesNombre.relativo];
+    const lecturaFecha =
+      porFecha.length === 1
+        ? t(`por la fecha, sería la línea ${describir(porFecha[0])}`, `by date, it would be the line ${describir(porFecha[0])}`)
+        : porFecha.length === 0
+          ? t('por la fecha, tampoco hay ninguna línea de ese mes que case', 'by date, no line from that month matches either')
+          : t(`por la fecha, casan ${porFecha.length} líneas de ese mes`, `by date, ${porFecha.length} lines from that month match`);
+    return falta(ctx, forma, [{
+      dato: 'hecho',
+      detalle: t(
+        `Dos lecturas de «${mesNombre.texto}»: como nombre, ninguna nota dice «${mesNombre.nombres[0]}»${cual}; ${lecturaFecha}. No elijo por la fecha: ¿cuál es?`,
+        `Two readings of "${mesNombre.texto}": as a name, no note says "${mesNombre.nombres[1]}"${cual}; ${lecturaFecha}. I don't pick by date: which one is it?`,
+      ),
+    }], supuesto);
+  }
 
   const descripcionMarcas = [
     monto ? fmt({ monto: monto.monto, moneda: monto.moneda ?? '' }).trim() : '',
     ...marcas.map((m) => `«${m}»`),
+    mesNombre ? `«${mesNombre.nombres[0]}» en la nota` : '',
     per.rango ? per.rango.texto : '',
   ]
     .filter(Boolean)
