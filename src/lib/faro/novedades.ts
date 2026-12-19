@@ -50,6 +50,51 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.926",
+    date: "2026-12-18",
+    level: "menor",
+    topic: "escanear",
+    title: { es: "El escáner abre las fotos que guardan dos fotos en un archivo", en: "The scanner opens photos that hold two photos in one file" },
+    points: {
+      es: [
+        "Algunas fotos de la cámara guardan dos fotos dentro de un mismo archivo, como las del modo movimiento. Antes el escáner no podía abrir esas fotos y la lectura fallaba. Ahora abre la primera foto del archivo y la lee como cualquier otra, así que tus recibos tomados en ese modo también entran al escaneo.",
+      ],
+      en: [
+        "Some camera photos hold two photos inside a single file, like the ones from motion mode. The scanner could not open those photos before and the read failed. It now opens the first photo in the file and reads it like any other, so your receipts taken in that mode go through the scan too.",
+      ],
+    },
+  },
+  {
+    version: "1.3.925",
+    date: "2026-12-18",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor distingue mejor un apunte de una pregunta", en: "The Advisor is better at telling a note from a question" },
+    points: {
+      es: [
+        "Cuando le dictas un apunte, el Asesor lo reconoce mejor y lo deja en tu hoja de apuntes en vez de contestarlo como si fuera una pregunta. Contarle algo que ya pasó («pagué la renta») sigue sin anotarse solo: eso se queda como conversación, como siempre.",
+      ],
+      en: [
+        "When you dictate a note, the Advisor now recognizes it better and leaves it on your note sheet instead of answering it as if it were a question. Telling it something that already happened (\"I paid the rent\") still does not get noted on its own: that stays conversation, as always.",
+      ],
+    },
+  },
+  {
+    version: "1.3.924",
+    date: "2026-12-18",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor contesta más preguntas seguidas sobre tu libro", en: "The Advisor answers more follow-up questions about your book" },
+    points: {
+      es: [
+        "El Asesor ahora entiende más preguntas que antes dejaba sin respuesta: cuánto gastaste en un día concreto, cuál fue tu compra más cara, cuánto debes a cada quien y cuánto te falta para un fondo, de dónde vino un ingreso, cuánto tienes guardado fuera de una cuenta, y si gastaste más o menos que el mes pasado. También sigue mejor el hilo: si preguntas algo corto después de una respuesta, lo contesta sobre lo mismo que venían hablando.",
+      ],
+      en: [
+        "The Advisor now understands more questions it used to leave unanswered: how much you spent on a given day, what your most expensive purchase was, how much you owe each person and how much is left to reach a fund, where an income came from, how much you have saved outside one account, and whether you spent more or less than last month. It also follows the thread better: if you ask something short right after an answer, it answers about the same thing you were just discussing.",
+      ],
+    },
+  },
+  {
     version: "1.3.923",
     date: "2026-12-18",
     level: "grande",

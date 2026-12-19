@@ -23,6 +23,54 @@ type Worker = { recognize: (img: Blob, o?: unknown, out?: unknown) => Promise<{ 
 type Bbox = { x0: number; y0: number; x1: number; y1: number };
 type ScanData = { text: string; blocks?: { paragraphs: { lines: { text: string; bbox: Bbox; words: { text: string; bbox: Bbox }[] }[] }[] }[] | null };
 
+/** The end (exclusive) of the FIRST JPEG stream inside a file, or 0 when
+ * the file is not a JPEG or its first stream has no clean end. The walk
+ * follows the segment lengths to SOS and then the entropy data to its
+ * EOI; segment payloads are jumped, never scanned, so an EXIF thumbnail's
+ * own EOI cannot fake the end. In the entropy data an FF is always
+ * followed by a stuffed 00, a restart marker (D0–D7) or a real marker,
+ * so the first FF D9 met is the end of the picture. */
+export function primaryJpegEnd(b: Uint8Array): number {
+  if (b.length < 4 || b[0] !== 0xff || b[1] !== 0xd8) return 0;
+  let i = 2;
+  while (i + 3 < b.length) {
+    if (b[i] !== 0xff) return 0;
+    const m = b[i + 1];
+    if (m === 0xda) {
+      const ls = (b[i + 2] << 8) | b[i + 3];
+      if (ls < 2) return 0;
+      let j = i + 2 + ls;
+      while (j + 1 < b.length) {
+        if (b[j] === 0xff && b[j + 1] === 0xd9) return j + 2;
+        j++;
+      }
+      return 0;
+    }
+    if (m === 0xd9 || m === 0xd8 || m === 0x01 || (m >= 0xd0 && m <= 0xd7)) { i += 2; continue; }
+    const ln = (b[i + 2] << 8) | b[i + 3];
+    if (ln < 2) return 0;
+    i += 2 + ln;
+  }
+  return 0;
+}
+
+/** The photo's own first picture, cut out of a multi-picture file
+ * (1.3.926). A phone camera that shoots with its motion/portrait mode on
+ * saves an MPO: the receipt's JPEG followed by a second, small picture.
+ * Some phones' decoders refuse the whole container — Oscar's phone
+ * rejected his receipt photo on every road while a computer opened the
+ * same file fine, which is why the bench could never reproduce it. The
+ * cut is byte-exact (the primary stream carries its own EXIF and colour
+ * profile), so the pixels every decoder sees are the photo itself, in a
+ * container no decoder refuses. Null when the file is not a JPEG with
+ * trailing data: a plain JPEG goes to the decoders untouched. */
+async function primaryJpegSlice(file: Blob): Promise<Blob | null> {
+  const buf = new Uint8Array(await file.arrayBuffer());
+  const end = primaryJpegEnd(buf);
+  if (end <= 0 || end >= buf.length) return null;
+  return new Blob([buf.subarray(0, end)], { type: "image/jpeg" });
+}
+
 /** Colour copy of the picture, at most capW px wide / 2800 px tall (tall phone screenshots keep their text size).
  * 1.3.921: three roads to the pixels. A phone's camera file can defeat the
  * first decoder (a huge original, an orientation the bitmap path dislikes)
@@ -30,20 +78,29 @@ type ScanData = { text: string; blocks?: { paragraphs: { lines: { text: string; 
  * road and the sheet could only say «No se leyó». The bitmap with EXIF
  * orientation goes first, the plain bitmap second, and an <img> over an
  * object URL last; only when all three refuse is the photo unopenable,
- * and that fact travels in the result (fail: "open") instead of a throw. */
+ * and that fact travels in the result (fail: "open") instead of a throw.
+ * 1.3.926: a multi-picture file is cut to its first picture BEFORE any
+ * road (see primaryJpegSlice); when the cut exists, the whole file is
+ * still tried after it, in case a decoder prefers the original. */
 async function draw(file: Blob, capW = 1280): Promise<HTMLCanvasElement> {
+  const roads = async (form: Blob): Promise<ImageBitmap | HTMLImageElement | null> => {
+    try { return await createImageBitmap(form, { imageOrientation: "from-image" } as ImageBitmapOptions); } catch { /* next road */ }
+    try { return await createImageBitmap(form); } catch { /* next road */ }
+    try {
+      return await new Promise<HTMLImageElement>((ok, no) => {
+        const img = new Image();
+        const url = URL.createObjectURL(form);
+        img.onload = () => { URL.revokeObjectURL(url); ok(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); no(new Error("foto-no-abre")); };
+        img.src = url;
+      });
+    } catch { return null; }
+  };
+  const sliced = await primaryJpegSlice(file).catch(() => null);
   let src: ImageBitmap | HTMLImageElement | null = null;
-  try { src = await createImageBitmap(file, { imageOrientation: "from-image" } as ImageBitmapOptions); } catch { src = null; }
-  if (!src) { try { src = await createImageBitmap(file); } catch { src = null; } }
-  if (!src) {
-    src = await new Promise<HTMLImageElement>((ok, no) => {
-      const img = new Image();
-      const url = URL.createObjectURL(file);
-      img.onload = () => { URL.revokeObjectURL(url); ok(img); };
-      img.onerror = () => { URL.revokeObjectURL(url); no(new Error("foto-no-abre")); };
-      img.src = url;
-    });
-  }
+  if (sliced) src = await roads(sliced);
+  if (!src) src = await roads(file);
+  if (!src) throw new Error("foto-no-abre");
   const sw = src instanceof HTMLImageElement ? src.naturalWidth : src.width;
   const sh = src instanceof HTMLImageElement ? src.naturalHeight : src.height;
   if (!sw || !sh) throw new Error("foto-no-abre");

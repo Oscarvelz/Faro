@@ -16,9 +16,9 @@ const scanrun = readFileSync(new URL("./scanrun.ts", import.meta.url), "utf8");
 const sheet = readFileSync(new URL("../../components/faro/receipt-scan.tsx", import.meta.url), "utf8");
 
 test("921 · la apertura de la foto es una escalera de tres caminos", () => {
-  assert.match(scanrun, /createImageBitmap\(file, \{ imageOrientation: "from-image" \}/);
-  assert.match(scanrun, /createImageBitmap\(file\)/);
-  assert.match(scanrun, /URL\.createObjectURL\(file\)/);
+  assert.match(scanrun, /createImageBitmap\(form, \{ imageOrientation: "from-image" \}/);
+  assert.match(scanrun, /createImageBitmap\(form\)/);
+  assert.match(scanrun, /URL\.createObjectURL\(form\)/);
   assert.match(scanrun, /foto-no-abre/);
 });
 
