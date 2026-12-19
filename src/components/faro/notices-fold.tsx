@@ -59,8 +59,8 @@ export function NoticesFold() {
       confirm({
         title: L(lang, "Dejar de escuchar", "Stop listening"),
         body: L(lang,
-          "Faro deja de escuchar los avisos de tu billetera en el acto. Lo ya anotado no se toca, y los borradores que esperan en la bandeja se quedan donde están.",
-          "Faro stops listening to your wallet's notices right away. What is already noted is untouched, and drafts waiting in the tray stay where they are."),
+          "Faro deja de escuchar los avisos de tu billetera en el acto.\n\nLo ya anotado no se toca, y los borradores que esperan en la bandeja se quedan donde están.",
+          "Faro stops listening to your wallet's notices right away.\n\nWhat is already noted is untouched, and drafts waiting in the tray stay where they are."),
         yes: L(lang, "Dejar de escuchar", "Stop listening"),
         run: () => commit((s) => ({ ...s, settings: { ...s.settings, noticesListen: false } }),
           L(lang, "Escucha apagada", "Listening off")),

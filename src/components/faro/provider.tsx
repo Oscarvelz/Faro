@@ -2274,7 +2274,11 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
               )}
             </span>
             <h2 id="faro-confirm-title" className="ask-title">{confirmState.title}</h2>
-            <p id="faro-confirm-body" className="ask-body">{confirmState.body}</p>
+            <div id="faro-confirm-body" className="ask-bodies">
+              {confirmState.body.split(/\n{2,}/).map((par, i) => (
+                <p key={i} className="ask-body">{par}</p>
+              ))}
+            </div>
             {confirmState.extraLabel && confirmState.extraRun ? (
               <button type="button" className="ask-extra" onClick={() => confirmState.extraRun?.()}>{confirmState.extraLabel}</button>
             ) : null}

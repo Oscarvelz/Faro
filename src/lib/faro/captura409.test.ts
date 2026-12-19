@@ -65,9 +65,12 @@ describe("409 · el diálogo de confirmación se compone", () => {
   it("la pareja de botones llena su fila, con alcance propio", () => {
     assert.ok(styles.includes(".ask .ask-actions, .mode-gate .ask-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr;"), "la rejilla igual manda en los diálogos");
   });
-  it("el cuerpo del diálogo se centra; el sello y el título no se mueven", () => {
+  it("el cuerpo del diálogo va a la izquierda desde la 930; el sello y el título no se mueven", () => {
+    // La centra de la 409 la revirtió Oscar el 2026-12-18 para el texto
+    // corrido (clase 17 de la ley de envoltorio: párrafo centrado); el
+    // sello a la izquierda y el título quedan como la 409 los compuso.
     const finish = read("../../components/faro/finish.css");
-    assert.ok(finish.includes(".ask > .ask-body { max-width: none; margin-top: 6px; text-align: center; }"), "el cuerpo centrado");
+    assert.ok(finish.includes(".ask > .ask-body { max-width: none; margin-top: 6px; text-align: left; }"), "el cuerpo a la izquierda");
     assert.ok(finish.includes(".ask > .ask-seal { grid-column: 1; grid-row: 1;"), "el sello sigue a la izquierda");
   });
 });

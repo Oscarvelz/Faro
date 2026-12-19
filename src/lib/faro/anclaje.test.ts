@@ -106,16 +106,19 @@ describe("anclaje: las palabras — sencillas, con nombre y en los dos idiomas (
   });
 
   it("los cuerpos dicen a dónde va el nombre y que el libro no cambia", () => {
+    // Re-fijado 1.3.930: el cuerpo de fijar se cortó en párrafos (clase 17
+    // y la regla del texto corto); la frase que antes iba tras dos puntos
+    // ahora abre su párrafo y lleva su mayúscula. Las palabras no cambian.
     for (const s of [
       "Su nombre saldrá en la tarjeta de apuntes de tu pantalla de inicio",
-      "lo que anotes eligiéndolo se archiva en ese lugar",
+      "Lo que anotes eligiéndolo se archiva en ese lugar",
       "entra en Compras con ese nombre",
       "Nada se borra ni se mueve",
       "El cambio se aplica al tocar Guardar.",
     ]) assert.ok(i18n.includes(s), `el español dice: ${s.slice(0, 52)}`);
     for (const s of [
       "Its name will show on the quick-note card on your home screen",
-      "anything you jot by choosing it is filed in that place",
+      "Anything you jot by choosing it is filed in that place",
       "lands in Shopping under that name",
       "Nothing is deleted or moved",
       "The change applies when you tap Save.",

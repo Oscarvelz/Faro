@@ -79,7 +79,14 @@ export function ArchivoScreen() {
         .replace("{period}", spanPeriod(e))
         .replace("{inn}", fmt(e.inMinor))
         .replace("{out}", fmt(e.outMinor))
-        .replace("{months}", e.months.map((mk) => bookLabel(lang, mk)).join(", ")),
+        // La línea de los libros solo entra si el período toca alguno: con
+        // la lista vacía la ventana decía «Libros que toca: .» (captura de
+        // Oscar, 2026-12-18, la misma de la clase 17).
+        .replace("{monthsLine}", e.months.length
+          ? (lang === "en"
+            ? `\n\nBooks it touches: ${e.months.map((mk) => bookLabel(lang, mk)).join(", ")}.`
+            : `\n\nLibros que toca: ${e.months.map((mk) => bookLabel(lang, mk)).join(", ")}.`)
+          : ""),
       danger: true,
       // Sin correo escrito (Oscar, 2026-12-18): dentro del Archivo basta la
       // ventana de confirmación; el correo queda solo para la cuenta entera.

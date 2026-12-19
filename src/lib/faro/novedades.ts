@@ -50,6 +50,36 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.930",
+    date: "2026-12-18",
+    level: "menor",
+    topic: "novedades",
+    title: { es: "Las ventanas de confirmación se leen de un vistazo", en: "Confirmation windows now read at a glance" },
+    points: {
+      es: [
+        "El texto de las ventanas de confirmación va ahora a la izquierda y en párrafos cortos separados, como el Manual: se lee de un vistazo, sin el bloque centrado de antes.",
+      ],
+      en: [
+        "Confirmation window text now sits on the left in short, separated paragraphs, like the Manual: it reads at a glance, without the centered block from before.",
+      ],
+    },
+  },
+  {
+    version: "1.3.929",
+    date: "2026-12-18",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor ya no confunde a dos personas o cuentas con el mismo nombre", en: "The Advisor no longer mixes up two people or accounts that share a name" },
+    points: {
+      es: [
+        "Si tu libro tiene dos nombres parecidos — una persona y un préstamo con el mismo nombre, o dos fondos — el Asesor ya no adivina cuál es: cuando el nombre no alcanza para saberlo, te lo pregunta o se queda callado en vez de darte la cifra de otro.",
+      ],
+      en: [
+        "If your book holds two similar names — a person and a loan with the same name, or two funds — the Advisor no longer guesses which one you mean: when the name is not enough to tell, it asks or stays quiet instead of giving you someone else's figure.",
+      ],
+    },
+  },
+  {
     version: "1.3.928",
     date: "2026-12-18",
     level: "menor",

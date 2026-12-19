@@ -22,8 +22,8 @@ export function DueAlertsRow() {
       confirm({
         title: L(lang, "Desactivar avisos de pagos", "Turn off payment notices"),
         body: L(lang,
-          "Faro deja de mostrarte en Central los pagos que se acercan. Los pagos siguen venciendo igual; solo se apaga el aviso. Puedes volver a activarlo cuando quieras, aquí mismo.",
-          "Faro will stop showing you upcoming payments on Central. The payments still come due; only the notice turns off. You can turn it back on any time, right here."),
+          "Faro deja de mostrarte en Central los pagos que se acercan.\n\nLos pagos siguen venciendo igual; solo se apaga el aviso. Puedes volver a activarlo cuando quieras, aquí mismo.",
+          "Faro will stop showing you upcoming payments on Central.\n\nThe payments still come due; only the notice turns off. You can turn it back on any time, right here."),
         yes: L(lang, "Desactivar", "Turn off"),
         run: () => commit((s) => ({ ...s, settings: { ...s.settings, dueAlerts: false } }),
           L(lang, "Avisos de pagos apagados", "Payment notices off")),

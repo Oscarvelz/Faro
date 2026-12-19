@@ -49,8 +49,8 @@ export function SampleRow() {
     confirm({
       title: L(lang, "Activar datos de ejemplo", "Turn on sample data"),
       body: L(lang,
-        "Verás el libro de ejemplo: los números de una casa inventada, para explorar y aprender Faro. Tu libro queda intacto — nada se borra ni se mezcla — y al apagar el ejemplo vuelve tal como estaba.",
-        "You will see the sample book: a made-up household's numbers, to explore and learn Faro. Your book stays untouched — nothing is erased or mixed — and when you turn the sample off it comes back exactly as it was."),
+        "Verás el libro de ejemplo: los números de una casa inventada, para explorar y aprender Faro.\n\nTu libro queda intacto — nada se borra ni se mezcla — y al apagar el ejemplo vuelve tal como estaba.",
+        "You will see the sample book: a made-up household's numbers, to explore and learn Faro.\n\nYour book stays untouched — nothing is erased or mixed — and when you turn the sample off it comes back exactly as it was."),
       yes: L(lang, "Activar", "Turn on"),
       run: () => setSampleMode(true),
     });

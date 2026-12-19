@@ -204,7 +204,7 @@
 @keyframes gate-shine { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
 
 .gate-link { justify-self: center; min-height: 40px; border: 0; background: none; font: inherit; font-size: 0.9rem; color: var(--ink-2); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.25); text-underline-offset: 4px; }
-.gate-foot { width: min(430px, 100%); margin: 0; text-align: center; font-size: 0.78rem; line-height: 1.5; color: var(--ink-3); }
+.gate-foot { width: min(430px, 100%); margin: 0; text-align: left; font-size: 0.78rem; line-height: 1.5; color: var(--ink-3); }
 
 @media (min-height: 860px) { .gate { padding-top: calc(10vh + env(safe-area-inset-top)); } .gate-beam { top: calc(10vh + 28px + env(safe-area-inset-top)); } }
 @media (prefers-reduced-motion: reduce) {
