@@ -77,12 +77,25 @@ describe('forma 5 · el hecho que no ocurrió', () => {
     assert.deepEqual(r.hipotetica, { monto: 690, moneda: 'USD' });
   });
 
-  it('marcas que casan con varias líneas → ambiguo, las nombra todas', () => {
+  // Tajada 3: expectativa cambiada por fallo de la casa (19 dic), bajo la enmienda del contrato.
+  // Antes: forma 5, faltante 'hecho' con las 3 líneas. Ahora: las marcas nombran una clase de
+  // líneas de gasto, así que manda la forma 7 y el dato faltante es el periodo.
+  it('marcas que casan con varias líneas de gasto → forma 7, falta el periodo (antes: forma 5 ambigua)', () => {
     const r = falta(responder(LIBRO5, 'Si no hubiera gastado en café, ¿cuánto hubiera ahorrado?', NIO));
-    assert.deepEqual(datos(r), ['hecho']);
+    assert.equal(r.forma, 'categoria_negada');
+    assert.deepEqual(datos(r), ['periodo']);
     assert.match(r.faltantes[0].detalle, /3 líneas/);
-    assert.match(r.faltantes[0].detalle, /2026-09-05/);
-    assert.match(r.faltantes[0].detalle, /2026-11-09/);
+  });
+
+  it('marcas que casan con varias líneas que no son de gasto → la forma 5 sigue preguntando cuál', () => {
+    const libro: Linea[] = [
+      ...LIBRO5,
+      { fecha: '2026-12-05', monto: 100, moneda: 'USD', tipo: 'préstamo', cuenta: 'Chase', nota: 'préstamo a Carlos' },
+    ];
+    const r = falta(responder(libro, 'Si no le hubiera prestado a Carlos, ¿cuánto tendría en mi cuenta de Chase?', O));
+    assert.equal(r.forma, 'hecho_negado');
+    assert.deepEqual(datos(r), ['hecho']);
+    assert.match(r.faltantes[0].detalle, /2 líneas/);
   });
 
   it('el monto desempata: una sola línea de café de 30', () => {

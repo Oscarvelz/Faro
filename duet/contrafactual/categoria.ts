@@ -27,6 +27,8 @@ export interface EntradaCategoria {
   readonly rango: Rango | null;
   /** El trozo de periodo que la frase nombra y no se puede fijar en fechas. */
   readonly noResuelto: string | null;
+  /** Sin periodo en la frase: cuántas líneas casan con las marcas (la clase que se nombra). */
+  readonly clase?: number;
 }
 
 export function categoriaNegada(ctx: Contexto, e: EntradaCategoria): Resultado {
@@ -43,10 +45,12 @@ export function categoriaNegada(ctx: Contexto, e: EntradaCategoria): Resultado {
   if (!e.rango) {
     faltantes.push({
       dato: 'periodo',
-      detalle: t(
-        `La frase dice «${e.noResuelto}», y eso no se puede fijar en fechas.`,
-        `The sentence says "${e.noResuelto}", which can't be pinned to dates.`,
-      ),
+      detalle: e.noResuelto
+        ? t(`La frase dice «${e.noResuelto}», y eso no se puede fijar en fechas.`, `The sentence says "${e.noResuelto}", which can't be pinned to dates.`)
+        : t(
+            `La frase no dice en qué periodo, y ${marcas.map((w) => `«${w}»`).join(' ')} nombra ${e.clase ?? 'varias'} líneas de gasto: falta el periodo (un mes, el mes pasado, este año…).`,
+            `The sentence doesn't say what period, and ${marcas.map((w) => `"${w}"`).join(' ')} names ${e.clase ?? 'several'} spending lines: the period is missing (a month, last month, this year…).`,
+          ),
     });
   }
   if (faltantes.length || !e.rango) return falta(ctx, forma, faltantes, supuesto);
@@ -62,8 +66,8 @@ export function categoriaNegada(ctx: Contexto, e: EntradaCategoria): Resultado {
     return falta(ctx, forma, [{
       dato: 'hecho',
       detalle: t(
-        `El libro no trae gasto de ${nombreCategoria} en ${e.rango.texto} (del ${desde} al ${hasta}).`,
-        `The book has no spending on ${nombreCategoria} in ${e.rango.texto} (from ${desde} to ${hasta}).`,
+        `El libro no trae gasto de ${nombreCategoria} en el periodo «${e.rango.texto}» (del ${desde} al ${hasta}).`,
+        `The book has no spending on ${nombreCategoria} in the period "${e.rango.texto}" (from ${desde} to ${hasta}).`,
       ),
     }], supuesto);
   }

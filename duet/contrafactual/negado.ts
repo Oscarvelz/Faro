@@ -122,6 +122,12 @@ export function hechoNegado(ctx: Contexto): Resultado {
       ),
     }], supuesto);
   }
+  // Fallo de la casa (19 dic): sin monto, si las marcas nombran una clase de líneas de gasto
+  // (más de una), manda la forma 7 y su dato faltante es el periodo. Con exactamente una
+  // línea, la forma 5 la niega como antes.
+  if (!monto && verbo.tipos.includes('gasto') && candidatas.length > 1) {
+    return categoriaNegada(ctx, { texto, resto, verbo: verbo.re, rango: null, noResuelto: null, clase: candidatas.length });
+  }
   if (candidatas.length > 1) {
     const lista = candidatas.slice(0, 5).map(describir).join('; ');
     const mas = candidatas.length > 5 ? t(` y ${candidatas.length - 5} más`, ` and ${candidatas.length - 5} more`) : '';

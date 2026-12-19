@@ -87,11 +87,29 @@ describe('forma 7 · el hecho negado por categoría y periodo', () => {
     assert.equal(siete.forma, 'categoria_negada');
   });
 
-  it('sin monto y sin periodo sigue en la forma 5 (varias líneas → pregunta cuál)', () => {
-    const r = falta(responder(LIBRO7, 'Si no hubiera gastado en restaurantes, ¿cuánto tendría en mi cuenta de Chase?', O));
+  // Expectativa cambiada por fallo de la casa (19 dic): antes «sigue en la forma 5».
+  it('sin monto y sin periodo, marcas que nombran una clase → forma 7, falta el periodo', () => {
+    for (const q of [
+      'Si no hubiera gastado en restaurantes, ¿cuánto tendría en mi cuenta de Chase?',
+      "If I hadn't spent on eating out, how much would I have in my Chase account?",
+    ]) {
+      const r = falta(responder(LIBRO7, q, O));
+      assert.equal(r.forma, 'categoria_negada');
+      assert.deepEqual(datos(r), ['periodo']);
+      assert.match(r.faltantes[0].detalle, /3/);
+    }
+  });
+
+  it('sin monto y sin periodo, marcas que señalan exactamente un hecho → forma 5 lo niega', () => {
+    const r = calc(responder(LIBRO7, 'Si no hubiera comprado en el súper, ¿cuánto tendría en mi cuenta de Chase?', O));
     assert.equal(r.forma, 'hecho_negado');
-    assert.deepEqual(datos(r), ['hecho']);
-    assert.match(r.faltantes[0].detalle, /3 líneas/);
+    assert.deepEqual(r.diferencia, { monto: 300, moneda: 'USD' });
+  });
+
+  it('el faltante de la forma 7 no dobla la palabra del periodo', () => {
+    const r = falta(responder(LIBRO7, 'Si no hubiera gastado en restaurantes en diciembre, ¿cuánto tendría en mi cuenta de Chase?', O));
+    assert.doesNotMatch(r.faltantes[0].detalle, /\ben en\b/);
+    assert.match(r.faltantes[0].detalle, /«en diciembre»/);
   });
 
   it('una línea de la categoría asentada en otra cuenta → falta la cuenta', () => {
