@@ -45,7 +45,7 @@ import { autopaySealedOn, autopaySealedSeries, sealAutopayDay, settleAutopay, ty
 import { settleLogbook } from "@/lib/faro/bitacora";
 import { DEFAULT_SHORTCUTS, NIGHT_THEMES, THEME_IDS } from "@/lib/faro/types";
 
-type ConfirmOpts = { title: string; body: string; danger?: boolean; yes?: string; no?: string; center?: boolean; run: () => void; /** La puerta de GitHub (Oscar, chat de ventanas, 2026-11-10): la ventana más irreversible exige ESCRIBIR este texto exacto para armar el botón de confirmar — que el usuario demuestre que sabe lo que está haciendo, no solo que tocó dos veces. Vive SOLO en «Eliminar cuenta»: cerrar sesión es ida y vuelta y no la merece (su corrección del 2026-11-11). */ typeText?: string; /** Una salida amable DENTRO de la ventana, antes del punto de no retorno (p. ej. «Descargar mi libro» al eliminar la cuenta): corre sin cerrar la ventana. */ extraLabel?: string; extraRun?: () => void };
+type ConfirmOpts = { title: string; body: string; danger?: boolean; yes?: string; no?: string; center?: boolean; run: () => void; /** La puerta de GitHub (Oscar, chat de ventanas, 2026-11-10): la ventana más irreversible exige ESCRIBIR este texto exacto para armar el botón de confirmar — que el usuario demuestre que sabe lo que está haciendo, no solo que tocó dos veces. Vive SOLO en «Eliminar cuenta»: cerrar sesión es ida y vuelta y no la merece (su corrección del 2026-11-11), y los borrados dentro del Archivo de Folios tampoco: para esos basta la ventana de confirmación (orden de Oscar del 2026-12-18, que retiró el typeText que archivo.tsx llevaba desde el 2026-11-12). Y se escribe LETRA POR LETRA (misma orden): el campo no acepta un salto de más de un carácter — pegar el correo o tocarlo cuando el teclado lo ofrece no cuenta. */ typeText?: string; /** La nota visible de la puerta escrita (p. ej. que hay que escribir letra por letra): se pinta bajo el campo, solo cuando la ventana la trae. */ typeNote?: string; /** Una salida amable DENTRO de la ventana, antes del punto de no retorno (p. ej. «Descargar mi libro» al eliminar la cuenta): corre sin cerrar la ventana. */ extraLabel?: string; extraRun?: () => void };
 // La puerta escrita ganó una segunda casa por orden de Oscar (2026-11-12, el Historial):
 // eliminar un período apartado en el Archivo universal la exige con el mismo ritual
 // (el correo de la sesión, exacto y case sensitive, sin ayuda del teclado — las
@@ -2291,7 +2291,17 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
                   autoComplete="off"
                   spellCheck={false}
                   aria-label={confirmState.typeText}
-                  onChange={(e) => setConfirmTyped(e.target.value)}
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    // Letra por letra (Oscar, 2026-12-18): un salto de más
+                    // de un carácter de una vez es un pegado o el correo
+                    // elegido del teclado, y no cuenta. Borrar de golpe sí
+                    // vale: eso no arma nada.
+                    if (v.length > confirmTyped.length + 1) return;
+                    setConfirmTyped(v);
+                  }}
+                  onPaste={(e) => e.preventDefault()}
+                  onDrop={(e) => e.preventDefault()}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && confirmTyped === confirmState.typeText) {
                       confirmState.run();
@@ -2299,6 +2309,7 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
                     }
                   }}
                 />
+                {confirmState.typeNote ? <p className="ask-type-hint">{confirmState.typeNote}</p> : null}
               </>
             ) : null}
             <div className="ask-actions">

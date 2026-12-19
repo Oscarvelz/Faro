@@ -250,9 +250,12 @@ describe("selección — el cableado", () => {
     assert.ok(provider.includes("commitFinal((s) => deleteRestingLines(s, ids)"), "borrar compromete final, como borrar un período");
   });
 
-  it("el borrado en el Archivo — el lote y el suelto — pasa por la puerta escrita de la casa", () => {
+  it("el borrado en el Archivo — el lote y el suelto — pasa por la ventana, SIN la puerta escrita", () => {
+    // Ley nueva de Oscar (2026-12-18), que retira la de 2026-11-12/13: dentro
+    // del Archivo basta la ventana de confirmación; el correo escrito queda
+    // solo para eliminar la cuenta entera.
     const archivo = read("components/faro/archivo.tsx");
-    assert.ok(archivo.includes("typeText: user?.email || undefined"), "la misma puerta que el borrado de período: el correo de la sesión, o ninguna sin cuenta");
+    assert.ok(!archivo.includes("typeText"), "ningún borrado del Archivo pide el correo desde la orden de Oscar del 2026-12-18");
     assert.ok(archivo.includes("deleteRestingLineSelection(lines.map((l) => l.id))"), "el verbo del proveedor hace el borrado, nunca la pantalla a mano");
     const historial = read("components/faro/historial.tsx");
     assert.ok(!historial.includes("typeText"), "ocultar NO lleva puerta escrita: es ida y vuelta (el gradiente de puertas de Oscar, 2026-11-13)");

@@ -5,8 +5,10 @@
 // cercar el CAMPO: sus atributos de «sin ayuda» vivían sin cerca, y una edición futura
 // podía quitárselos sin romper una sola prueba. Esta cerca los fija en provider.tsx,
 // que es donde la ventana de confirmación (la única que sabe pedir texto) se dibuja.
-// La puerta tiene dos casas: Eliminar cuenta (gates.tsx) y eliminar un período
-// apartado en el Archivo universal (archivo.tsx) — el mismo ritual en ambas.
+// La puerta tuvo dos casas: Eliminar cuenta (gates.tsx) y eliminar un período
+// apartado en el Archivo universal (archivo.tsx). Desde la orden de Oscar del
+// 2026-12-18 tiene UNA: la cuenta entera. Dentro del Archivo basta la ventana
+// de confirmación, y la puerta de la cuenta se escribe letra por letra.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -15,6 +17,7 @@ import { describe, it } from "node:test";
 const root = path.join(process.cwd(), "src");
 const provider = fs.readFileSync(path.join(root, "components/faro/provider.tsx"), "utf8");
 const archivo = fs.readFileSync(path.join(root, "components/faro/archivo.tsx"), "utf8");
+const gates = fs.readFileSync(path.join(root, "spa/gates.tsx"), "utf8");
 
 /** El bloque JSX del campo donde se escribe el texto de la puerta. */
 function askTypeInput(src: string): string {
@@ -49,9 +52,20 @@ describe("la puerta escrita: el campo no acepta ayuda del teclado", () => {
     assert.ok(!/toLowerCase|trim\(\)/.test(around.replace("confirmTyped", "x")), "nada normaliza lo escrito junto a la puerta");
   });
 
-  it("el Archivo pide la misma puerta para eliminar un período, con su salida amable", () => {
-    assert.match(archivo, /typeText: user\?\.email \|\| undefined/, "eliminar un período exige el correo de la sesión");
+  it("el Archivo ya NO pide el correo para eliminar: basta la ventana, con su salida amable", () => {
+    // Orden de Oscar del 2026-12-18, que retira la extensión del 2026-11-12:
+    // dentro del Archivo (períodos y líneas) basta la ventana de confirmación;
+    // el correo escrito queda solo para eliminar la cuenta entera.
+    assert.ok(!archivo.includes("typeText"), "eliminar dentro del Archivo no lleva la puerta escrita");
     assert.match(archivo, /extraRun: \(\) => exportJson\(\)/, "«Descargar mi libro primero» vive dentro de la ventana");
     assert.match(archivo, /danger: true/);
+  });
+
+  it("la puerta de la cuenta se escribe letra por letra y lo dice en la ventana", () => {
+    // Oscar, 2026-12-18: pegar el correo o elegirlo del teclado no cuenta.
+    assert.match(provider, /if \(v\.length > confirmTyped\.length \+ 1\) return;/, "un salto de más de un carácter no entra");
+    assert.match(provider, /onPaste=\{\(e\) => e\.preventDefault\(\)\}/);
+    assert.match(provider, /confirmState\.typeNote/);
+    assert.match(gates, /typeNote: w\("acct\.typeNote"\)/);
   });
 });

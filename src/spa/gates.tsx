@@ -139,6 +139,7 @@ export function UserButton() {
             body: w("acct.delWarn"),
             danger: true,
             typeText: user.email || undefined,
+            typeNote: w("acct.typeNote"),
             extraLabel: w("acct.delGetBook"),
             extraRun: () => exportJson(),
             yes: w("acct.delYes"),

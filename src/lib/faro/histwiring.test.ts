@@ -277,7 +277,8 @@ describe("el manual: el capítulo de Folios (Oscar, 2026-11-13)", () => {
   it("Ocultar y Eliminar se distinguen con su referencia: la copia anterior puede devolver lo borrado", () => {
     const tp = findTopic("folios-apartar")!;
     assert.match(tp.what[0], /como si nunca hubiera existido/);
-    assert.match(tp.what[0], /escribes el correo de tu sesión/);
+    assert.match(tp.what[0], /la ventana te pide confirmarlo/);
+    assert.match(tp.what[0], /correo escrito se pide solo para eliminar la cuenta entera/);
     assert.match(tp.tip![0], /\[\[Copias de seguridad\]\]/);
     assert.match(tp.tip![1], /\[\[Backups\]\]/);
   });

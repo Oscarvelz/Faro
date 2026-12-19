@@ -1043,8 +1043,8 @@ const FOLIOS_DESCANSO: Module = {
     { id: "m9-eliminar", chapter: "puerta", anchors: ["arch-delete"], keys: [["eliminar", "delete"]], steps: [
       { kind: "do", anchor: "arch-delete", caption: ["Eliminar no es un botón más: abre la puerta seria.", "Delete is no ordinary button: it opens the serious door."] },
     ] },
-    { id: "m9-puerta", chapter: "puerta", anchors: ["ask-dialog"], keys: [["la puerta", "the door"], ["el correo", "the email"]], steps: [
-      { kind: "show", anchor: "ask-dialog", caption: ["La puerta pide tu correo escrito a mano, exacto.", "The door asks for your email, typed by hand, exact."], contexto: ["«Descargar mi libro primero» guarda tu copia antes del no retorno.", "“Download my book first” saves your copy before the point of no return."] },
+    { id: "m9-puerta", chapter: "puerta", anchors: ["ask-dialog"], keys: [["la puerta", "the door"], ["la confirmación", "the confirmation"]], steps: [
+      { kind: "show", anchor: "ask-dialog", caption: ["Nombra lo que se borra y pide confirmación; el correo, solo al borrar la cuenta.", "It names what is deleted and asks confirmation; the email belongs to the account alone."], contexto: ["«Descargar mi libro primero» guarda tu copia antes del no retorno.", "“Download my book first” saves your copy before the point of no return."] },
     ] },
     { id: "m9-cancelar", chapter: "puerta", anchors: ["ask-no"], keys: [["cancelar", "cancel"]], steps: [
       { kind: "do", anchor: "ask-no", caption: ["Cancelar no toca nada: el período sigue descansando.", "Cancelling touches nothing: the period keeps resting."] },

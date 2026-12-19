@@ -9,19 +9,19 @@
  * Debo con su mecánica propia, descanso.restoreSpan vía el proveedor) — el mismo ítem
  * por dos puertas. Los archivos por área se quedan en sus áreas, intactos.
  *
- * Y es el único lugar donde un período apartado puede morir: Eliminar lleva la puerta
- * de GitHub de la casa — la ventana que nombra y cuenta, «Descargar mi libro primero»
- * de salida amable, y el botón que solo se arma cuando el dueño ESCRIBE el correo de
- * su sesión, exacto y case sensitive (provider.confirm con typeText, el mismo ritual
- * que Eliminar cuenta). Lo que descansa aquí no cuenta en ninguna lectura: la puerta
- * anti-fuga (descanso.ts) lo garantiza en la fuente, no en esta pantalla.
+ * Y es el único lugar donde un período apartado puede morir: Eliminar lleva la ventana
+ * de confirmación de la casa — la que nombra y cuenta, con «Descargar mi libro primero»
+ * de salida amable y el botón de peligro. Escribir el correo NO hace falta aquí: esa
+ * puerta quedó solo para eliminar la cuenta entera, lo más drástico (orden de Oscar
+ * del 2026-12-18; antes, del 2026-11-12 al 2026-12-18, estos borrados llevaban el
+ * correo escrito como la cuenta). Lo que descansa aquí no cuenta en ninguna lectura:
+ * la puerta anti-fuga (descanso.ts) lo garantiza en la fuente, no en esta pantalla.
  */
 import { useMemo, useState, type CSSProperties } from "react";
 import { RotateCcw, Trash2 } from "lucide-react";
 import { useFaro } from "./provider";
 import { useLongPress } from "./use-longpress";
 import { SelectionBar, SelMark, useSelection } from "./selection";
-import { useFaroUser } from "@/spa/gates";
 import { Note } from "./finish";
 import { PiecePlate } from "./fit-pick";
 import { bookLabel, dayLabel, shortDay } from "./historial";
@@ -47,7 +47,6 @@ import "./hist-temas.css";
 export function ArchivoScreen() {
   const api = useFaro();
   const { session, t, lang, fmt, names, commit, commitGuarded, confirm, restoreRestingSpan, deleteRestingSpan, deleteRestingLineSelection, exportJson, recordLine, has } = api;
-  const user = useFaroUser();
   const state = session?.ledger ?? null;
   const [dueRows, setDueRows] = useState<DueFile[]>(() => readDueFileRows(browserPackStorage()));
 
@@ -82,9 +81,8 @@ export function ArchivoScreen() {
         .replace("{out}", fmt(e.outMinor))
         .replace("{months}", e.months.map((mk) => bookLabel(lang, mk)).join(", ")),
       danger: true,
-      // La puerta de GitHub (Oscar, 2026-11-10; extendida a los períodos 2026-11-12):
-      // el correo de la sesión, escrito a mano, exacto — como en Eliminar cuenta.
-      typeText: user?.email || undefined,
+      // Sin correo escrito (Oscar, 2026-12-18): dentro del Archivo basta la
+      // ventana de confirmación; el correo queda solo para la cuenta entera.
       extraLabel: t("arch.del.getBook"),
       extraRun: () => exportJson(),
       yes: t("arch.del.yes"),
@@ -160,7 +158,6 @@ export function ArchivoScreen() {
             .replace("{inn}", fmt(inMinor))
             .replace("{out}", fmt(outMinor)),
       danger: true,
-      typeText: user?.email || undefined,
       extraLabel: t("arch.del.getBook"),
       extraRun: () => exportJson(),
       yes: t("arch.del.yes"),

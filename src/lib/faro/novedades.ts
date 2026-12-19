@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.928",
+    date: "2026-12-18",
+    level: "menor",
+    topic: "novedades",
+    title: { es: "Borrar dentro del Archivo ya no pide tu correo", en: "Deleting inside the Archive no longer asks for your email" },
+    points: {
+      es: [
+        "Eliminar un período o unas líneas dentro del Archivo de Folios ahora pide solo la confirmación de la ventana, sin escribir tu correo. Escribir el correo queda únicamente para eliminar la cuenta entera, y allí se escribe letra por letra: la ventana lo indica, y pegarlo o elegirlo del teclado no cuenta.",
+      ],
+      en: [
+        "Deleting a period or some lines inside the Folios Archive now asks only for the window's confirmation, with no email to type. Typing your email remains only for deleting the whole account, and there it is typed letter by letter: the window says so, and pasting it or picking it from the keyboard does not count.",
+      ],
+    },
+  },
+  {
     version: "1.3.927",
     date: "2026-12-18",
     level: "menor",
