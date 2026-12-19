@@ -1,7 +1,7 @@
 /** Idioma de respuesta. El turno puede imponerlo; ver `resolverIdioma`. */
 export type Idioma = 'es' | 'en';
 
-/** Las ocho familias de forma social pura. */
+/** Las diez familias de forma social pura. */
 export type Familia =
   | 'saludo'
   | 'despedida'
@@ -10,7 +10,9 @@ export type Familia =
   | 'buenosDeseos'
   | 'respuestaGracias'
   | 'felicitacion'
-  | 'disculpa';
+  | 'disculpa'
+  | 'chequeo'
+  | 'deseoOcasion';
 
 /**
  * Contexto mínimo del turno. El módulo no decide si es el primer

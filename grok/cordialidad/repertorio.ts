@@ -1,7 +1,7 @@
 import type { Familia, Idioma } from './tipos.ts';
 
 /**
- * Repertorios cerrados. Cada lista tiene al menos dos líneas
+ * Repertorios cerrados. Cada lista tiene al menos cuatro líneas
  * distintas, de modo que índices consecutivos nunca repiten.
  * Ninguna línea lleva dígitos ni afirma datos del libro.
  * El nombre se teje con `{nombre}` solo en las listas de primer
@@ -166,8 +166,11 @@ const NADA_ES: RepertorioFamilia = {
 };
 
 const NADA_EN: RepertorioFamilia = {
+  // v3 · Pieza 0: «Of course.» salió de esta silla. Ante «you're
+  // welcome» esa línea sonaba a acuse de un favor, no a gratitud.
+  // Se sustituye por «Thank you.», voz de agradecimiento.
   sinNombre: [
-    'Of course.',
+    'Thank you.',
     'Glad to.',
     'Happy to.',
     'You got it.',
@@ -220,6 +223,50 @@ const DISCULPA_EN: RepertorioFamilia = {
   ],
 };
 
+const CHEQUEO_ES: RepertorioFamilia = {
+  sinNombre: [
+    'Te escucho.',
+    'Aquí estoy, te leo.',
+    'Sí, aquí estoy.',
+    'Te oigo bien.',
+    'Aquí sigo, te leo.',
+    'Presente. Te escucho.',
+  ],
+};
+
+const CHEQUEO_EN: RepertorioFamilia = {
+  sinNombre: [
+    'Loud and clear.',
+    'I\'m here, I can hear you.',
+    'Yes, I hear you.',
+    'Still here.',
+    'I can hear you just fine.',
+    'Right here. Go ahead.',
+  ],
+};
+
+const OCASION_ES: RepertorioFamilia = {
+  sinNombre: [
+    '¡Igualmente, muchas felicidades!',
+    'Gracias, igualmente.',
+    '¡Igualmente! Qué detalle.',
+    'Muchas gracias, igualmente.',
+    'Igualmente, de corazón.',
+    'Gracias. Igualmente para ti.',
+  ],
+};
+
+const OCASION_EN: RepertorioFamilia = {
+  sinNombre: [
+    'Thank you, and the same to you!',
+    'Thank you! Same to you.',
+    'That\'s kind of you. Same to you!',
+    'I appreciate that. Same to you!',
+    'Thank you. Wishing you the same.',
+    'Same to you, and thank you!',
+  ],
+};
+
 const TABLA: Record<Familia, Record<Idioma, RepertorioFamilia>> = {
   saludo: { es: SALUDO_ES, en: SALUDO_EN },
   despedida: { es: DESPEDIDA_ES, en: DESPEDIDA_EN },
@@ -229,6 +276,8 @@ const TABLA: Record<Familia, Record<Idioma, RepertorioFamilia>> = {
   respuestaGracias: { es: NADA_ES, en: NADA_EN },
   felicitacion: { es: FELIZ_ES, en: FELIZ_EN },
   disculpa: { es: DISCULPA_ES, en: DISCULPA_EN },
+  chequeo: { es: CHEQUEO_ES, en: CHEQUEO_EN },
+  deseoOcasion: { es: OCASION_ES, en: OCASION_EN },
 };
 
 export function repertorioDe(familia: Familia, idioma: Idioma): RepertorioFamilia {
