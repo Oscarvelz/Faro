@@ -41,6 +41,18 @@ const saldo = (cuenta, cantidad, moneda): ResultadoSaldo => ({ cuenta, cantidad,
 
 pasa a devolver también `fecha: null`, con el comentario `// v2: ResultadoSaldo añade fecha: null sin ancla`. **No se movió ningún caso, entrada ni expectativa** de `saldos.test.ts`. La clase 7 (`Ayer la Chase tenía 1.200 dólares`, `Hoy en Banpro quedan 850 córdobas`, `Yesterday Chase had 1,200 dollars`) llama a `leerSaldo(frase, idioma)` **sin** `hoy`, así que sigue en `null` y la batería v1 queda verde.
 
+### Toque en v2
+
+La revisión de casa pidió comprobar un supuesto fallback al reloj del sistema cuando `leerSaldo(frase, idioma)` se llama **sin** `hoy` sobre una frase anclada (p. ej. `Ayer la Chase tenía 900 dólares`).
+
+Regla de casa: ningún lector lee el reloj del sistema. Sin `hoy`, las formas ancladas no se intentan y devuelven `null`. Las frases v1 sin ancla siguen devolviendo `fecha: null`.
+
+Qué se encontró al revisar cada archivo de `grok/saldos/`: no hay `Date`, `Intl`, `Temporal`, `performance`, `hoy` por defecto ni otro fallback implícito. `leerSaldo` ya cortaba en `hoy === undefined` y devolvía `null` si `pareceFraseAnclada` veía un ancla. La llamada de la revisión ya salía `null`; no devolvía el ayer civil del reloj real.
+
+Por qué la prueba de pureza v1 no habría cazado un reloj disfrazado: solo buscaba `\bDate\b`, `Math.random` y escrituras. No miraba `Intl`, `Temporal` ni `performance`.
+
+Qué cambió en este toque: se deja explícito en `leerSaldo.ts` que sin `hoy` no hay reloj de respaldo; se añaden pruebas v2 que llaman sin `hoy` anclas relativas y fechas nombradas en `es` y `en`; y la pureza v2 rechaza también `Intl`, `Temporal`, `performance` y otras APIs de reloj. No se movió ninguna expectativa previa.
+
 ### Normalización de `cuenta`
 
 Los tokens de la cuenta se pliegan igual que el resto del dictado: minúsculas, sin diacríticos, espacios colapsados. Luego:
@@ -294,85 +306,87 @@ npx tsx --test --test-reporter=spec "grok/saldos/*.test.ts"
 
 ```
 ▶ formas puras · español
-  ✔ ejemplos del encargo · tiene / quedan / hay / invertido (5.205539ms)
-  ✔ cuenta con / tengo con cuenta nombrada (0.609593ms)
-✔ formas puras · español (6.526161ms)
+  ✔ ejemplos del encargo · tiene / quedan / hay / invertido (4.533691ms)
+  ✔ cuenta con / tengo con cuenta nombrada (0.601623ms)
+✔ formas puras · español (5.817929ms)
 ▶ formas puras · inglés
-  ✔ ejemplos del encargo · has / there / left / in (1.27582ms)
-  ✔ there sin left, in-account, I have con cuenta (0.412474ms)
-✔ formas puras · inglés (1.882981ms)
+  ✔ ejemplos del encargo · has / there / left / in (1.311462ms)
+  ✔ there sin left, in-account, I have con cuenta (0.396165ms)
+✔ formas puras · inglés (1.887764ms)
 ▶ saldo cero
-  ✔ cero / zero / 0 es un saldo válido (0.296595ms)
-✔ saldo cero (0.37844ms)
+  ✔ cero / zero / 0 es un saldo válido (0.265688ms)
+✔ saldo cero (0.343156ms)
 ▶ normalización de cuenta
-  ✔ artículos, posesivos, cuenta de, account (0.54209ms)
-✔ normalización de cuenta (0.76232ms)
+  ✔ artículos, posesivos, cuenta de, account (0.47129ms)
+✔ normalización de cuenta (0.683577ms)
 ▶ números hablados y separadores
-  ✔ español · palabras y decimales hablados (0.786821ms)
-  ✔ inglés · palabras y point (0.368451ms)
-  ✔ millones hablados y códigos ISO (0.340565ms)
-✔ números hablados y separadores (1.753273ms)
+  ✔ español · palabras y decimales hablados (0.766558ms)
+  ✔ inglés · palabras y point (0.368729ms)
+  ✔ millones hablados y códigos ISO (0.324402ms)
+✔ números hablados y separadores (1.713105ms)
 ▶ censo de ambigüedad · cada clase → null
-  ✔ 1 · verbo de movimiento (0.337552ms)
-  ✔ 2 · falta la moneda (0.18288ms)
-  ✔ 3 · sin verbo de tenencia (0.17618ms)
-  ✔ 4 · monto sin cuenta (1.75002ms)
-  ✔ 5 · dos cuentas o dos montos (0.315153ms)
-  ✔ 6 · aproximaciones y rangos (0.159357ms)
-  ✔ 7 · fechas, horas, duraciones, frecuencias o cambios (0.134784ms)
-  ✔ 8 · saldo negativo o deuda (0.103524ms)
-  ✔ 9 · moneda o símbolo ambiguo (0.194926ms)
-  ✔ 10 · residuo no consumido (0.167844ms)
-  ✔ 11 · cruce de lengua y separador cruzado (0.156963ms)
-  ✔ 12 · vacío, basura, idioma inválido, cuenta inválida (0.184535ms)
-✔ censo de ambigüedad · cada clase → null (4.164781ms)
+  ✔ 1 · verbo de movimiento (0.349646ms)
+  ✔ 2 · falta la moneda (0.217058ms)
+  ✔ 3 · sin verbo de tenencia (0.163361ms)
+  ✔ 4 · monto sin cuenta (0.140777ms)
+  ✔ 5 · dos cuentas o dos montos (0.316168ms)
+  ✔ 6 · aproximaciones y rangos (0.154343ms)
+  ✔ 7 · fechas, horas, duraciones, frecuencias o cambios (0.136023ms)
+  ✔ 8 · saldo negativo o deuda (0.099796ms)
+  ✔ 9 · moneda o símbolo ambiguo (0.178126ms)
+  ✔ 10 · residuo no consumido (0.159346ms)
+  ✔ 11 · cruce de lengua y separador cruzado (0.155341ms)
+  ✔ 12 · vacío, basura, idioma inválido, cuenta inválida (0.174635ms)
+✔ censo de ambigüedad · cada clase → null (3.731239ms)
 ▶ bordes de números y monedas
-  ✔ yuxtaposición inglesa 1–9 + decena redonda → null (0.126024ms)
-  ✔ dólares bajo en y dollars bajo es → null (0.066855ms)
-✔ bordes de números y monedas (0.255417ms)
+  ✔ yuxtaposición inglesa 1–9 + decena redonda → null (0.108998ms)
+  ✔ dólares bajo en y dollars bajo es → null (0.06103ms)
+✔ bordes de números y monedas (0.224823ms)
 ▶ pureza y determinismo
-  ✔ el módulo no usa Date ni Math.random ni escrituras (0.752309ms)
-  ✔ la misma entrada produce la misma salida (0.186923ms)
-✔ pureza y determinismo (1.005837ms)
+  ✔ el módulo no usa Date ni Math.random ni escrituras (0.715828ms)
+  ✔ la misma entrada produce la misma salida (0.170523ms)
+✔ pureza y determinismo (0.948386ms)
 ▶ v2 · fechas nombradas
-  ✔ español · ancla al inicio y al final, con y sin año (5.436666ms)
-  ✔ inglés · ancla al inicio y al final, ordinal y año (1.490908ms)
-  ✔ año implícito · rollover si el día aún no llegó (0.33707ms)
-  ✔ 29 de febrero · validez de bisiesto (0.412427ms)
-  ✔ fecha inválida o futura con año explícito → null (0.200081ms)
-✔ v2 · fechas nombradas (8.713045ms)
+  ✔ español · ancla al inicio y al final, con y sin año (5.643543ms)
+  ✔ inglés · ancla al inicio y al final, ordinal y año (1.519165ms)
+  ✔ año implícito · rollover si el día aún no llegó (0.371896ms)
+  ✔ 29 de febrero · validez de bisiesto (0.43885ms)
+  ✔ fecha inválida o futura con año explícito → null (0.198676ms)
+✔ v2 · fechas nombradas (9.037774ms)
 ▶ v2 · anclas relativas
-  ✔ hoy / today / ayer / yesterday / anteayer (0.631545ms)
-  ✔ la semana pasada / last week · domingo de la semana lunes–domingo anterior (0.556188ms)
-  ✔ el mes pasado / last month · último día del mes anterior, incluido febrero bisiesto (0.524467ms)
-  ✔ el año pasado / last year · 31 de diciembre del año anterior (0.370271ms)
-✔ v2 · anclas relativas (2.488836ms)
+  ✔ hoy / today / ayer / yesterday / anteayer (0.678681ms)
+  ✔ la semana pasada / last week · domingo de la semana lunes–domingo anterior (0.572786ms)
+  ✔ el mes pasado / last month · último día del mes anterior, incluido febrero bisiesto (0.571133ms)
+  ✔ el año pasado / last year · 31 de diciembre del año anterior (0.437597ms)
+✔ v2 · anclas relativas (2.695634ms)
 ▶ v2 · verbos de tenencia en pasado
-  ✔ español · tenía / quedaban / quedaba / había / contaba con / tenía en (1.907546ms)
-  ✔ inglés · had / was left / were left / there was/were (0.411535ms)
-✔ v2 · verbos de tenencia en pasado (2.431896ms)
+  ✔ español · tenía / quedaban / quedaba / había / contaba con / tenía en (0.736168ms)
+  ✔ inglés · had / was left / were left / there was/were (0.382396ms)
+✔ v2 · verbos de tenencia en pasado (3.01875ms)
 ▶ v2 · frases v1 con hoy siguen sin ancla
-  ✔ presente sin ancla · fecha null aunque venga hoy (0.479768ms)
-✔ v2 · frases v1 con hoy siguen sin ancla (0.544556ms)
+  ✔ presente sin ancla · fecha null aunque venga hoy (0.47289ms)
+✔ v2 · frases v1 con hoy siguen sin ancla (0.536671ms)
 ▶ v2 · censo de ambigüedad
-  ✔ futuro · ancla o tiempo verbal → null (0.292959ms)
-  ✔ ancla vaga o irresoluble → null (0.099316ms)
-  ✔ dos anclas o dos saldos → null (0.152668ms)
-  ✔ ancla sin hoy o con hoy inválido → null (0.146829ms)
-  ✔ pasado sin ancla → null (0.129605ms)
-  ✔ día de semana desnudo → null (0.063451ms)
-  ✔ vallas v1 con ancla presente → null (0.489506ms)
-✔ v2 · censo de ambigüedad (1.519993ms)
+  ✔ futuro · ancla o tiempo verbal → null (0.274339ms)
+  ✔ ancla vaga o irresoluble → null (0.098487ms)
+  ✔ dos anclas o dos saldos → null (0.163176ms)
+  ✔ ancla sin hoy o con hoy inválido → null (0.154128ms)
+  ✔ toque v2 · ancla sin hoy no lee reloj y sale null (0.131411ms)
+  ✔ pasado sin ancla → null (0.128193ms)
+  ✔ día de semana desnudo → null (0.066182ms)
+  ✔ vallas v1 con ancla presente → null (0.549758ms)
+✔ v2 · censo de ambigüedad (1.718976ms)
 ▶ v2 · pureza y determinismo
-  ✔ el módulo no usa Date ni Math.random ni escrituras (0.746017ms)
-  ✔ la misma entrada con hoy produce la misma salida (0.219196ms)
-✔ v2 · pureza y determinismo (1.055352ms)
-ℹ tests 46
+  ✔ el módulo no usa Date ni Math.random ni escrituras (0.759618ms)
+  ✔ toque v2 · ningún archivo de lectura usa reloj del sistema (0.682086ms)
+  ✔ la misma entrada con hoy produce la misma salida (0.222164ms)
+✔ v2 · pureza y determinismo (1.763444ms)
+ℹ tests 48
 ℹ suites 14
-ℹ pass 46
+ℹ pass 48
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 186.661765
+ℹ duration_ms 184.917156
 ```

@@ -380,6 +380,7 @@ export function leerSaldo(frase: string, idioma: Idioma, hoy?: string): Resultad
   const tokens = tokenizar(normal);
   if (tokens.length === 0) return null;
 
+  // Sin `hoy` no hay reloj de respaldo: un ancla no se intenta y sale `null`.
   if (hoy === undefined) {
     if (pareceFraseAnclada(tokens, idioma)) return null;
     return leerNucleo(tokens, idioma, false, null, false);

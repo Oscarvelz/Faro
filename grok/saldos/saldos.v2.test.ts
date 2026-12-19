@@ -230,6 +230,19 @@ describe('v2 · censo de ambigüedad', () => {
     nulo('La Chase tiene 1.200 dólares', 'es', '2026-13-01');
   });
 
+  test('toque v2 · ancla sin hoy no lee reloj y sale null', () => {
+    nulo('Ayer la Chase tenía 900 dólares', 'es');
+    nulo('La semana pasada Banpro tenía 20.000 córdobas', 'es');
+    nulo('El 5 de diciembre la Chase tenía 900 dólares', 'es');
+    nulo('Yesterday Chase had 900 dollars', 'en');
+    nulo('Last week Banpro had 20,000 córdobas', 'en');
+    nulo('On December 5, Chase had 900 dollars', 'en');
+    nulo('La Chase tenía 900 dólares ayer', 'es');
+    nulo('Chase had 900 dollars yesterday', 'en');
+    nulo('La Chase tenía 900 dólares el 5 de diciembre', 'es');
+    nulo('Chase had 900 dollars on December 5', 'en');
+  });
+
   test('pasado sin ancla → null', () => {
     nulo('La Chase tenía 900 dólares', 'es', HOY);
     nulo('Chase had 900 dollars', 'en', HOY);
@@ -283,6 +296,15 @@ describe('v2 · pureza y determinismo', () => {
       assert.equal(/\bDate\b/.test(src), false, `${f} usa Date`);
       assert.equal(/Math\.random/.test(src), false, `${f} usa Math.random`);
       assert.equal(/writeFile|appendFile|createWriteStream/.test(src), false, `${f} escribe`);
+    }
+  });
+
+  test('toque v2 · ningún archivo de lectura usa reloj del sistema', () => {
+    const files = readdirSync(DIR).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts'));
+    const reloj = /\bDate\b|\bIntl\b|\bTemporal\b|\bperformance\b|Date\.now|performance\.now|process\.hrtime|toISOString|getTimezoneOffset/;
+    for (const f of files) {
+      const src = readFileSync(join(DIR, f), 'utf8');
+      assert.equal(reloj.test(src), false, `${f} lee un reloj o formatea con API de sistema`);
     }
   });
 
