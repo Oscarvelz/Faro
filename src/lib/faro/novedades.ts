@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.927",
+    date: "2026-12-18",
+    level: "menor",
+    topic: "escanear",
+    title: { es: "El escáner abre las fotos HEIC de la cámara", en: "The scanner opens the camera's HEIC photos" },
+    points: {
+      es: [
+        "Las fotos que la cámara guarda en formato HEIC, como las de los Samsung, ya se pueden escanear directamente, sin pasar por una captura de pantalla: el escáner las convierte en el propio teléfono y las lee como cualquier otra foto. Las fotos TIFF también entran. Y si alguna foto llega en un formato que no se puede abrir, el escáner ahora dice cuál es y qué probar, en vez de quedarse callado.",
+      ],
+      en: [
+        "Photos your camera saves in HEIC format, like Samsung's, can now be scanned directly, with no screenshot detour: the scanner converts them on the phone itself and reads them like any other photo. TIFF photos come in too. And if a photo ever arrives in a format that cannot be opened, the scanner now says which format it is and what to try, instead of staying silent.",
+      ],
+    },
+  },
+  {
     version: "1.3.926",
     date: "2026-12-18",
     level: "menor",

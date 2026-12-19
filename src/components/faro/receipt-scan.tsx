@@ -25,7 +25,7 @@ import { ScanRewardsRow, saveScanRewards, scanRewards, type ScanRw } from "./car
 
 const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
 const BOOKS: ScanBook[] = ["subscription", "purchase", "expense-variable"];
-type Item = { name: string; stage: "wait" | "load" | "read" | "done" | "fail" | "fetch"; p: number; found: number; reader?: "new" | "backup"; newFailed?: boolean; failWhy?: "open" | "reader" };
+type Item = { name: string; stage: "wait" | "load" | "read" | "done" | "fail" | "fetch"; p: number; found: number; reader?: "new" | "backup"; newFailed?: boolean; failWhy?: "open" | "reader" | "format"; failFormat?: string };
 type Card = {
   id: string; src: number; on: boolean; dup: boolean; book: ScanBook | "expense-fixed";
   concept: string; amount: string; currency: Currency; date: string; cadence: string; note: string;
@@ -179,7 +179,7 @@ export function ScanSheet({ files, from, onClose, onReview }: { files: File[]; f
           // keeps the reason, so the empty line below can say it plainly.
           if (img.fail) {
             if (!live) return;
-            setItems((l) => l.map((x, j) => (j === i ? { ...x, stage: "fail", p: 0, failWhy: img.fail } : x)));
+            setItems((l) => l.map((x, j) => (j === i ? { ...x, stage: "fail", p: 0, failWhy: img.fail, failFormat: img.failFormat } : x)));
             return;
           }
           const found = replace ? [] : scanRewards(img.lines, day, ledger);
@@ -256,6 +256,7 @@ export function ScanSheet({ files, from, onClose, onReview }: { files: File[]; f
   // none of them silent (Oscar's first scans with the new engine, where
   // the fallback hid everything).
   const readDone = items.map((x, i) => ({ x, i })).filter(({ x }) => x.stage === "done");
+  const formatItem = items.find((x) => x.failWhy === "format");
   const failedIdx = readDone.filter(({ x }) => x.newFailed).map(({ i }) => i);
   const backupIdx = readDone.filter(({ x }) => !x.newFailed && x.reader === "backup").map(({ i }) => i);
   const allNew = readDone.length > 0 && !failedIdx.length && !backupIdx.length;
@@ -307,7 +308,7 @@ export function ScanSheet({ files, from, onClose, onReview }: { files: File[]; f
           ) : null}
           {done && backupIdx.length ? <p className="scn-note">{backupIdx.length === 1 ? L(lang, `La foto ${backupIdx[0] + 1} se leyó con el lector de respaldo.`, `Photo ${backupIdx[0] + 1} was read with the backup reader.`) : L(lang, `Las fotos ${photoList(backupIdx)} se leyeron con el lector de respaldo.`, `Photos ${photoList(backupIdx)} were read with the backup reader.`)}</p> : null}
           {done && allNew ? <p className="scn-note">{L(lang, "Leído con el lector nuevo.", "Read with the new reader.")}</p> : null}
-          {done && !pairs.length && !rws.length ? <p className="scn-empty">{items.some((x) => x.failWhy === "open") ? L(lang, "Faro no pudo abrir esa foto. Prueba con otra foto del recibo.", "Faro could not open that photo. Try another photo of the receipt.") : items.some((x) => x.failWhy === "reader") ? L(lang, "Ningún lector pudo con esa foto. Prueba con otra, con más luz y el recibo plano.", "No reader could read that photo. Try another one, with more light and the receipt flat.") : L(lang, "No encontré montos. Prueba otra foto.", "No amounts found. Try another photo.")}</p> : null}
+          {done && !pairs.length && !rws.length ? <p className="scn-empty">{formatItem ? L(lang, `Esa foto viene en formato ${formatItem.failFormat ?? "HEIC"}, que el teléfono no puede abrir tal cual. Prueba con una captura de pantalla de la foto.`, `That photo is in ${formatItem.failFormat ?? "HEIC"} format, which the phone cannot open as it is. Try a screenshot of the photo.`) : items.some((x) => x.failWhy === "open") ? L(lang, "Faro no pudo abrir esa foto. Prueba con otra foto del recibo.", "Faro could not open that photo. Try another photo of the receipt.") : items.some((x) => x.failWhy === "reader") ? L(lang, "Ningún lector pudo con esa foto. Prueba con otra, con más luz y el recibo plano.", "No reader could read that photo. Try another one, with more light and the receipt flat.") : L(lang, "No encontré montos. Prueba otra foto.", "No amounts found. Try another photo.")}</p> : null}
           {done && pairs.length ? <p className="scn-note">{L(lang, "Caen en la bandeja para revisarlos en la mesa.", "They land in the tray, to review at the table.")}</p> : null}
           {done && (pairs.length || rws.length) ? <p className="scn-note">{L(lang, "Las fotos no se guardan ni salen del teléfono.", "Photos are never kept or sent anywhere.")}</p> : null}
         </div>

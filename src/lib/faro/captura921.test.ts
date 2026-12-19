@@ -24,13 +24,13 @@ test("921 · la apertura de la foto es una escalera de tres caminos", () => {
 
 test("921 · la lectura que muere se reintenta a 960 y el fallo lleva su razón", () => {
   assert.match(scanrun, /for \(const cap of \[1280, 960\]\)/);
-  assert.match(scanrun, /draw\(file, cap\)/);
-  assert.match(scanrun, /fail\?: "open" \| "reader"/);
-  assert.match(scanrun, /newFailed: true, fail \}/);
+  assert.match(scanrun, /draw\(work, cap\)/);
+  assert.match(scanrun, /fail\?: "open" \| "reader" \| "format"/);
+  assert.match(scanrun, /newFailed: true, fail, /);
 });
 
 test("921 · la hoja marca el fallo con su razón y la línea vacía lo dice en llano", () => {
-  assert.match(sheet, /failWhy\?: "open" \| "reader"/);
+  assert.match(sheet, /failWhy\?: "open" \| "reader" \| "format"/);
   assert.match(sheet, /if \(img\.fail\)/);
   assert.match(sheet, /Faro no pudo abrir esa foto/);
   assert.match(sheet, /Ningún lector pudo con esa foto/);

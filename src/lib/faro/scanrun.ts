@@ -8,9 +8,10 @@ import { readStrength, type OcrBox, type OcrLine } from "./receiptparse";
 import { shrinkIcon } from "./icon";
 import { OCR_TIMEOUT_MS, withOcrTimeout } from "./ocrrun";
 import { openPaddle, paddleLines, paddleReady } from "./ppocr";
+import { decodeHeic, decodeTiff, sniffBlob } from "./formatos";
 
 export type ScanStage = "load" | "read" | "fetch";
-export type ScanImage = { lines: OcrLine[]; text: string; w: number; h: number; dark: boolean; canvas: HTMLCanvasElement; ms: number; reader: "new" | "backup"; newFailed: boolean; fail?: "open" | "reader" };
+export type ScanImage = { lines: OcrLine[]; text: string; w: number; h: number; dark: boolean; canvas: HTMLCanvasElement; ms: number; reader: "new" | "backup"; newFailed: boolean; fail?: "open" | "reader" | "format"; failFormat?: string };
 
 /** The new reader's first download gets its own clock (1.3.920): 32 MB is
  * not a reading, and losing it against the 90 s reading timeout — in
@@ -304,14 +305,33 @@ export async function openScanner(): Promise<Scanner> {
       // (fail) instead of throwing into the sheet's old silence: "open"
       // when no road could open the photo at all, "reader" when the
       // photo opened and both readers died on it.
-      let fail: "open" | "reader" = "reader";
+      // 1.3.927: the format speaks first. A HEIC photo (the Samsung
+      // camera's own format) is converted on the device before the
+      // ladder, because no browser road can open it at all; a format
+      // that still never opens is named in the result (fail: "format")
+      // so the sheet can say which format it is, instead of the old
+      // mute «No se leyó». When the conversion fails, the ladder still
+      // gets the original file: some browsers open HEIC natively.
+      let work = file;
+      let unopenedFormat: string | undefined;
+      const fmt = await sniffBlob(file).catch(() => "unknown" as const);
+      if (fmt === "heic") {
+        onProgress("load", 0);
+        try { work = await decodeHeic(file); } catch { work = file; }
+        if (work === file) unopenedFormat = "HEIC";
+      } else if (fmt === "tiff") {
+        onProgress("load", 0);
+        try { work = await decodeTiff(file); } catch { work = file; }
+        if (work === file) unopenedFormat = "TIFF";
+      }
+      let fail: "open" | "reader" | "format" = "reader";
       for (const cap of [1280, 960]) {
         let canvas: HTMLCanvasElement;
-        try { canvas = await draw(file, cap); } catch { fail = "open"; continue; }
+        try { canvas = await draw(work, cap); } catch { fail = unopenedFormat ? "format" : "open"; continue; }
         try { return await readDrawn(canvas, t0, onProgress); } catch { if (stopped) throw new Error("stopped"); fail = "reader"; }
       }
       const blank = document.createElement("canvas");
-      return { lines: [], text: "", w: 0, h: 0, dark: false, canvas: blank, ms: Math.round(performance.now() - t0), reader: "backup", newFailed: true, fail };
+      return { lines: [], text: "", w: 0, h: 0, dark: false, canvas: blank, ms: Math.round(performance.now() - t0), reader: "backup", newFailed: true, fail, ...(fail === "format" ? { failFormat: unopenedFormat } : {}) };
     },
     stop() {
       stopped = true;
