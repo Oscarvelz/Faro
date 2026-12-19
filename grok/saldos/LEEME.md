@@ -270,7 +270,20 @@ Cada clase, con ejemplos. Todas devuelven `null`. Las doce clases v1 siguen vige
 `git diff main --stat` muestra solo archivos dentro de `grok/saldos/`:
 
 ```
-STAT_PLACEHOLDER
+ grok/saldos/LEEME.md          | 365 +++++++++++++++++++++++++++
+ grok/saldos/anclas.ts         | 449 +++++++++++++++++++++++++++++++++
+ grok/saldos/calendario.ts     | 127 ++++++++++
+ grok/saldos/cuentas.ts        | 101 ++++++++
+ grok/saldos/decimal.ts        |  31 +++
+ grok/saldos/index.ts          |   2 +
+ grok/saldos/leerSaldo.ts      | 398 +++++++++++++++++++++++++++++
+ grok/saldos/monedas.ts        | 201 +++++++++++++++
+ grok/saldos/normalizar.ts     |  37 +++
+ grok/saldos/numeros.ts        | 567 ++++++++++++++++++++++++++++++++++++++++++
+ grok/saldos/saldos.test.ts    | 253 +++++++++++++++++++
+ grok/saldos/saldos.v2.test.ts | 295 ++++++++++++++++++++++
+ grok/saldos/tipos.ts          |  25 ++
+ 13 files changed, 2851 insertions(+)
 ```
 
 ## 8. Pruebas
