@@ -368,6 +368,70 @@ describe('15 · programa_recurrente_sin_hecho', () => {
     assert.equal(deClase(out, 'programa_recurrente_sin_hecho').length, 0);
   });
 
+  test('viernes suelto perdido dispara aunque los viernes siguientes sí depositen', () => {
+    const programa = P({
+      sujeto: 'nomina',
+      cantidad: 80,
+      moneda: 'USD',
+      ritmo: { unidad: 'semana', cada: 1 },
+      ancla: { tipo: 'dia_semana', dia: 'viernes' },
+      desde: '2026-11-06',
+    });
+    const out = auditar(
+      [
+        L({ fecha: '2026-11-13', tipo: 'ingreso', monto: 80, moneda: 'USD', cuenta: 'nomina', nota: 'semana' }),
+        L({ fecha: '2026-11-20', tipo: 'ingreso', monto: 80, moneda: 'USD', cuenta: 'nomina', nota: 'semana' }),
+      ],
+      [programa],
+      '2026-11-25',
+    );
+    const h = deClase(out, 'programa_recurrente_sin_hecho');
+    assert.equal(h.length, 1);
+    assert.match(h[0].detalle, /2026-11-06/);
+    assert.equal(/2026-11-13/.test(h[0].detalle), false);
+    assert.equal(/2026-11-20/.test(h[0].detalle), false);
+    assertNeutral(h);
+  });
+
+  test('depósito 5 días tarde dentro de su propio período semanal cumple sin hallazgo', () => {
+    const programa = P({
+      sujeto: 'nomina',
+      cantidad: 80,
+      moneda: 'USD',
+      ritmo: { unidad: 'semana', cada: 1 },
+      ancla: { tipo: 'dia_semana', dia: 'viernes' },
+      desde: '2026-11-06',
+    });
+    const out = auditar(
+      [L({ fecha: '2026-11-11', tipo: 'ingreso', monto: 80, moneda: 'USD', cuenta: 'nomina', nota: 'tarde' })],
+      [programa],
+      '2026-11-17',
+    );
+    assert.equal(deClase(out, 'programa_recurrente_sin_hecho').length, 0);
+    assert.deepEqual(out, []);
+  });
+
+  test('dos viernes perdidos seguidos disparan dos hallazgos aunque el tercero reanude', () => {
+    const programa = P({
+      sujeto: 'nomina',
+      cantidad: 80,
+      moneda: 'USD',
+      ritmo: { unidad: 'semana', cada: 1 },
+      ancla: { tipo: 'dia_semana', dia: 'viernes' },
+      desde: '2026-11-06',
+    });
+    const out = auditar(
+      [L({ fecha: '2026-11-20', tipo: 'ingreso', monto: 80, moneda: 'USD', cuenta: 'nomina', nota: 'reanuda' })],
+      [programa],
+      '2026-11-25',
+    );
+    const h = deClase(out, 'programa_recurrente_sin_hecho');
+    assert.equal(h.length, 2);
+    assert.match(h[0].detalle, /2026-11-06/);
+    assert.match(h[1].detalle, /2026-11-13/);
+    assertNeutral(h);
+  });
+
   test('dos períodos vencidos sin hecho emiten dos hallazgos; un hecho no cumple dos períodos', () => {
     const programa = P({
       sujeto: 'visa',

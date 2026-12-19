@@ -95,6 +95,7 @@ function identidadCoincide(sujetoClave: string, hecho: HechoCandidato): boolean 
 
 function hechoElegible(
   fechaDebida: string,
+  siguienteDebida: string | null,
   moneda: string,
   cantidad: number,
   sujetoClave: string,
@@ -103,6 +104,7 @@ function hechoElegible(
   if (hecho.fecha < fechaDebida) return false;
   const limite = sumarDiasIso(fechaDebida, GRACIA_DIAS);
   if (hecho.fecha > limite) return false;
+  if (siguienteDebida !== null && !(hecho.fecha < siguienteDebida)) return false;
   if (hecho.moneda !== moneda) return false;
   if (!montosCasan(hecho.monto, cantidad)) return false;
   return identidadCoincide(sujetoClave, hecho);
@@ -242,12 +244,16 @@ function hallazgosDePrograma(
 
   while (fecha <= hoy && pasos < TOPE_PERIODOS) {
     pasos += 1;
+    const siguiente = serie.siguiente(fecha, pasos);
+    const siguienteDebida = siguiente > fecha ? siguiente : null;
     const cobra = desdeFiltro === null || fecha >= desdeFiltro;
     if (cobra) {
       let pareja: HechoCandidato | undefined;
       for (const hecho of hechos) {
         if (usados.has(hecho.indice)) continue;
-        if (!hechoElegible(fecha, moneda, programa.cantidad, sujetoClave, hecho)) continue;
+        if (!hechoElegible(fecha, siguienteDebida, moneda, programa.cantidad, sujetoClave, hecho)) {
+          continue;
+        }
         pareja = hecho;
         break;
       }
@@ -265,9 +271,8 @@ function hallazgosDePrograma(
         }
       }
     }
-    const siguiente = serie.siguiente(fecha, pasos);
-    if (!(siguiente > fecha)) break;
-    fecha = siguiente;
+    if (siguienteDebida === null) break;
+    fecha = siguienteDebida;
   }
 
   return hallazgos;
@@ -275,7 +280,8 @@ function hallazgosDePrograma(
 
 /**
  * Clase 15: programa recurrente con fecha debida computable, gracia de 10 días
- * vencida (`hoy > fechaDebida + 10`) y sin hecho 1 a 1 en `[fechaDebida, fechaDebida+10]`.
+ * vencida (`hoy > fechaDebida + 10`) y sin hecho 1 a 1 en
+ * `[fechaDebida, mínimo(fechaDebida+10, siguienteDebida))`.
  * Sin `hoy` válido no emite. Sin ancla computable no cobra.
  */
 export function hallazgosProgramaRecurrenteSinHecho(
