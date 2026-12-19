@@ -1,6 +1,6 @@
 // Asesor 2: each advice card leads with a picture; words come second.
 import "./advisor2.css";
-import { Calculator, ChevronDown, ChevronRight, Eye, Hand, House, Lightbulb, ListX, NotebookPen, PiggyBank, Repeat, Scale, Scissors, ShoppingBag, Tags, Target, Undo2, Wallet } from "lucide-react";
+import { Calculator, ChevronDown, ChevronRight, Eye, Hand, House, Lightbulb, ListX, NotebookPen, Pause, PiggyBank, Repeat, Scale, Scissors, ShoppingBag, Tags, Target, Undo2, Wallet } from "lucide-react";
 import { Fragment, useId, useMemo, useState } from "react";
 import type React from "react";
 import { useFaro } from "@/components/faro/provider";
@@ -426,6 +426,41 @@ export function MonthTower({ reading, income, left, openPart, onPart, more, onMo
           <strong className="num">{fmt(Math.abs(left))}</strong>
         </div>
       </div>
+      {reading.actionFork ? (
+        /* La acción-bifurcación en filas (maqueta A de Oscar, 2026-12-19;
+           de sus tres variantes construidas eligió la A3: cada camino en
+           su bandeja). La cobertura cierra en su propia bandeja, con el
+           chanchito en su pastilla y su cifra con su frase entera: la
+           primera A3 dejaba la frase colgando («por unos» sin su cifra
+           al lado) y sin el chanchito; Oscar lo corrigió el mismo día. */
+        <div className="a2-do a2-fork">
+          <div className="a2-fork-row">
+            <span className="a2-do-ico" aria-hidden><NotebookPen /></span>
+            <div className="a2-fork-txt"><b>{reading.actionFork.aHead}</b><span>{reading.actionFork.aRest}</span></div>
+          </div>
+          {/* La tarjeta de en medio, asentada por Oscar (2026-12-19)
+              entre tres presentaciones: sin caja. Los dos puntos de su
+              frase anuncian el dato y el dato cierra la frase misma, en
+              negrita de acento. El envoltorio en caja es solo del
+              chanchito. */}
+          <div className="a2-fork-row is-mid">
+            <div className="a2-fork-midhead">
+              <span className="a2-do-ico" aria-hidden><Pause /></span>
+              <b>{reading.actionFork.bHead}</b>
+            </div>
+            <p className="a2-fork-midrest">{reading.actionFork.bRest} <b className="a2-fork-inlinefig">{reading.actionFork.bFig} {reading.actionFork.bFigSub}</b></p>
+          </div>
+          {reading.actionFork.coverFig ? (
+            /* La bandeja del chanchito, asentada por Oscar (2026-12-19):
+               su emblema a la derecha con el chanchito y sus meses. No
+               se toca. */
+            <div className="a2-fork-cover">
+              <div className="a2-fork-txt"><b>{reading.actionFork.coverHead}</b><span>{reading.actionFork.coverRest}</span></div>
+              <div className="a2-fork-emblem" aria-hidden><PiggyBank /><b>{reading.actionFork.coverFig}</b></div>
+            </div>
+          ) : null}
+        </div>
+      ) : (
       <div className="a2-do">
         {/* Icono pequeño de la familia de las notas, no el círculo grande
             con glifo de texto (Oscar, 2026-12-19: «dale un icono pequeño
@@ -443,6 +478,7 @@ export function MonthTower({ reading, income, left, openPart, onPart, more, onMo
           ) : null}
         </div>
       </div>
+      )}
       {has("advisor.month-detail") ? (
       <div className="a2-more-row">
         <button type="button" className="a2-more" aria-expanded={more} onClick={onMore}><span>{more ? L(lang, "Ocultar detalle", "Hide detail") : L(lang, "Ver el detalle", "See the detail")}</span><ChevronRight aria-hidden className="a2-more-chev" /></button>

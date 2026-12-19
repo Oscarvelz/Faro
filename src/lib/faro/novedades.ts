@@ -50,6 +50,51 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.942",
+    date: "2026-12-19",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El aviso de tu ingreso, en dos caminos", en: "Your income notice, in two paths" },
+    points: {
+      es: [
+        "Cuando el Asesor te avisa de que falta un ingreso, ahora lo ves en dos bandejas claras: si tu ingreso llegó, anótalo; si no llegó, quédate en lo esencial, con el dato de cuánto te dura lo que tienes.",
+      ],
+      en: [
+        "When the Advisor flags a missing income, you now see it in two clear trays: if your income arrived, record it; if it didn't, stay with the essentials, with the figure for how long what you have will last.",
+      ],
+    },
+  },
+  {
+    version: "1.3.941",
+    date: "2026-12-19",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor responde a los «si hubiera»", en: "The Advisor answers “what if I had” questions" },
+    points: {
+      es: [
+        "Si preguntas qué habría pasado si hubieras ahorrado, gastado o dejado de pagar algo, el Asesor ahora lo calcula sobre tu libro y te dice la cifra que tendrías junto a la que tienes.",
+      ],
+      en: [
+        "If you ask what would have happened if you had saved, spent or stopped paying something, the Advisor now works it out from your book and tells you the figure you would have next to the one you have.",
+      ],
+    },
+  },
+  {
+    version: "1.3.940",
+    date: "2026-12-19",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor entiende mejor las preguntas que siguen", en: "The Advisor follows follow-up questions better" },
+    points: {
+      es: [
+        "Cuando una pregunta queda sin respuesta y la siguiente cambia solo una parte, como el día o el período, el Asesor ahora junta las dos y responde sobre tu libro.",
+      ],
+      en: [
+        "When a question goes unanswered and the next one changes only one part, like the day or the period, the Advisor now joins the two and answers from your book.",
+      ],
+    },
+  },
+  {
     version: "1.3.939",
     date: "2026-12-19",
     level: "menor",

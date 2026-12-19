@@ -63,6 +63,24 @@ export type ScenarioId = "base" | "repeat" | "plan";
    subs=suscripciones, save=guarda, calm=frena, big=el gasto grande. */
 export type ActionIcon = "note" | "cut" | "decide" | "undo" | "tag" | "watch" | "habit" | "subs" | "save" | "calm" | "big";
 
+/* La acción como dos caminos, cuando la acción ES una bifurcación:
+   la torre la dibuja en bandejas, no en párrafo (Oscar, 2026-12-19).
+   Arriba «Si tu ingreso llegó»; en el centro «Si tu ingreso no llegó»,
+   cuya frase cierra con dos puntos y su dato (bFig/bFigSub) como final
+   de la frase misma; la cobertura cierra en su bandeja con el
+   chanchito: coverFig bajo coverHead/coverRest. */
+export type ActionFork = {
+  aHead: string;
+  aRest: string;
+  bHead: string;
+  bRest: string;
+  bFig: string;
+  bFigSub: string;
+  coverFig?: string;
+  coverHead?: string;
+  coverRest?: string;
+};
+
 export type Reading = {
   currency: Currency;
   monthTag: string;
@@ -71,6 +89,7 @@ export type Reading = {
   headline: string;
   action: string;
   actionIcon: ActionIcon;
+  actionFork?: ActionFork;
   alert: string;
   creditBlurb: string;
   baseSurplus: number;
@@ -830,6 +849,7 @@ function readAdvisorFresh(state: LedgerState, key: string, lang: Lang, names: Na
   let headline = "";
   let action = "";
   let actionIcon: ActionIcon = "note";
+  let actionFork: ActionFork | undefined;
   if (income <= 0 && emptyMonth) {
     headline = L(lang, "Todavía no hay nada anotado este mes. Empieza por lo que te entra y lo que pagas cada mes.", "Nothing is recorded this month yet. Start with what comes in and what you pay every month.");
     action = L(lang, "Qué hacer: anota tu ingreso y tus gastos de cada mes (casa, comida, transporte).", "What to do: enter your income and your monthly bills (home, food, transport).");
@@ -841,9 +861,27 @@ function readAdvisorFresh(state: LedgerState, key: string, lang: Lang, names: Na
     );
     action = L(
       lang,
-      `Qué hacer: si ya llegó, anótalo. Si se cortó: gasta solo lo esencial (${money(essentialsMonthly)} al mes) y pausa el resto hasta que entre dinero.${completo && cushionStock > 0 && essentialsMonthly > 0 ? ` Tu guardado lo cubre por unos ${Math.max(0, Math.floor((cushionStock / essentialsMonthly) * 10) / 10)} meses.` : ""}`,
-      `What to do: if it arrived, add it. If it stopped: spend only on the essentials (${money(essentialsMonthly)} a month) and pause the rest until money comes in.${completo && cushionStock > 0 && essentialsMonthly > 0 ? ` Your savings cover that for about ${Math.max(0, Math.floor((cushionStock / essentialsMonthly) * 10) / 10)} months.` : ""}`,
+      `Qué hacer: si tu ingreso llegó, anótalo. Si no llegó: quédate en lo esencial (${money(essentialsMonthly)} al mes) hasta que vuelva a entrar dinero.${completo && cushionStock > 0 && essentialsMonthly > 0 ? ` Tu guardado lo cubre por unos ${Math.max(0, Math.floor((cushionStock / essentialsMonthly) * 10) / 10)} meses.` : ""}`,
+      `What to do: if your income arrived, add it. If it didn't: stay on the essentials (${money(essentialsMonthly)} a month) until money comes in again.${completo && cushionStock > 0 && essentialsMonthly > 0 ? ` Your savings cover that for about ${Math.max(0, Math.floor((cushionStock / essentialsMonthly) * 10) / 10)} months.` : ""}`,
     );
+    const coverMonths = Math.max(0, Math.floor((cushionStock / essentialsMonthly) * 10) / 10);
+    actionFork = {
+      aHead: L(lang, "Si tu ingreso llegó", "If your income arrived"),
+      aRest: L(lang, "Anótalo y el mes se mide con él.", "Add it and the month is measured with it."),
+      bHead: L(lang, "Si tu ingreso no llegó", "If your income didn't arrive"),
+      bRest: L(lang, "Quédate en lo esencial hasta que vuelva a entrar dinero:", "Stay on the essentials until money comes in again:"),
+      bFig: money(essentialsMonthly),
+      bFigSub: L(lang, "al mes", "a month"),
+      coverFig: completo && cushionStock > 0 && essentialsMonthly > 0
+        ? L(lang, `${coverMonths} meses`, `${coverMonths} months`)
+        : undefined,
+      coverHead: completo && cushionStock > 0 && essentialsMonthly > 0
+        ? L(lang, "Tu guardado", "Your savings")
+        : undefined,
+      coverRest: completo && cushionStock > 0 && essentialsMonthly > 0
+        ? L(lang, "Cubre lo esencial.", "Covers the essentials.")
+        : undefined,
+    };
   } else if (income <= 0) {
     headline = L(
       lang,
@@ -1349,6 +1387,7 @@ function readAdvisorFresh(state: LedgerState, key: string, lang: Lang, names: Na
     monthTag,
     tone,
     actionIcon,
+    actionFork,
     toneLabel: ritmoUp ? toneLabel : "",
     headline,
     action,
