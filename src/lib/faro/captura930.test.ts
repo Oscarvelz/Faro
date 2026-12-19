@@ -70,7 +70,12 @@ test("captura930 · la ventana pinta el cuerpo en párrafos separados", () => {
 
 test("captura930 · los cuerpos largos del censo quedaron cortos y cortados", () => {
   const i18n = read("lib/faro/i18n.ts");
-  const keys = ["arch.del.body", "arch.delSel.body", "arch.delOne.body", "widget.pin.ask.body", "hide.cat.body", "hide.sub.body", "hide.item.body"];
+  // RE-FIJADO 1.3.936 (declarado): las tres llaves de borrado del Archivo
+  // salieron del censo de cuerpos de texto porque sus ventanas tomaron la
+  // forma de partes del mockup de Oscar; su contenido vive ahora en las
+  // llaves cortas arch.del.part1/sub, arch.backup y arch.rhythm, cercadas
+  // por captura936.
+  const keys = ["widget.pin.ask.body", "hide.cat.body", "hide.sub.body", "hide.item.body"];
   for (const k of keys) {
     const vals = [...i18n.matchAll(new RegExp(`"${k}": "((?:[^"\\\\]|\\\\.)*)"`, "g"))].map((m) => m[1]);
     assert.equal(vals.length, 2, `${k} existe en los dos idiomas`);
@@ -86,7 +91,11 @@ test("captura930 · los cuerpos largos del censo quedaron cortos y cortados", ()
 });
 
 test("captura930 · la línea de los libros solo entra si el período toca alguno", () => {
+  // RE-FIJADO 1.3.936 (declarado): la línea de libros ya no es un hueco
+  // del cuerpo de texto; es una parte con su icono (arch.books) que se
+  // compone solo cuando el período toca libros. La ley no cambia: con
+  // la lista vacía la ventana nunca dice «Libros que toca: .».
   const archivo = read("components/faro/archivo.tsx");
-  assert.ok(archivo.includes('"{monthsLine}"'), "el cuerpo trae el hueco de la línea de libros");
-  assert.ok(archivo.includes("e.months.length"), "la línea se compone solo con libros presentes: nunca «Libros que toca: .»");
+  assert.ok(archivo.includes('"arch.books"'), "la línea de libros vive en su propia llave de parte");
+  assert.ok(archivo.includes("e.months.length"), "la parte se compone solo con libros presentes: nunca «Libros que toca: .»");
 });

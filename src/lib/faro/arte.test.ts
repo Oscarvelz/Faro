@@ -154,8 +154,13 @@ describe("arte 216: el semáforo de deuda", () => {
 describe("arte 216: lo que no se tocó", () => {
   it("la pintura base de los motivos sobrevive intacta para los demás temas", () => {
     assert.ok(advisor2.includes(".a2-lamp { filter: drop-shadow(0 0 7px #fff1c4);"), "la lámpara base cambió");
-    assert.ok(study2.includes(".s2-lamp { fill: #ffd98a; animation: s2-glow 3s ease-in-out infinite; }"), "la lámpara miniatura base cambió");
-    assert.ok(study2.includes(".s2-wave { fill: #1d3a4f; opacity: .55; animation: s2-drift 9s linear infinite; }"), "el mar base cambió");
+    // RE-FIJADO 1.3.936 (declarado): el paquete de ligereza de Inspiration
+    // (decisión delegada de Oscar, 2026-12-19, en vivo desde la 1.3.934)
+    // aquietó la escena de Estudio: la pintura base de la lámpara y del
+    // mar sobrevive (mismos rellenos), su movimiento no; el pin guarda
+    // ahora el estado quieto asentado.
+    assert.ok(study2.includes(".s2-lamp { fill: #ffd98a; animation: none; }"), "la lámpara miniatura base cambió");
+    assert.ok(study2.includes(".s2-wave { fill: #1d3a4f; opacity: .55; animation: none; }"), "el mar base cambió");
   });
 
   it("el repintado propio de Tron sobre esta misma torre queda intacto", () => {

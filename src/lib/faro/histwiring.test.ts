@@ -226,8 +226,11 @@ describe("la segunda pasada: las pantallas que reimplementan lecturas (auditorí
 
   it("eliminar un período usa el commit SIN deshacer, y la ventana promete la copia anterior (D3)", () => {
     assert.match(provider, /commitFinal\(\(s\) => deleteSpan\(s, spanId\), "Eliminar período"\)/);
-    assert.match(translate("es", "arch.del.body"), /copia de seguridad anterior/);
-    assert.match(translate("en", "arch.del.body"), /older backup/);
+    // RE-FIJADO 1.3.936 (declarado): la promesa de la copia vive ahora en
+    // su propia llave de parte (arch.backup), la fila de la nube de la
+    // forma de partes; la ventana la sigue prometiendo, palabra por palabra.
+    assert.match(translate("es", "arch.backup"), /copia de seguridad anterior/);
+    assert.match(translate("en", "arch.backup"), /older backup/);
   });
 });
 

@@ -45,7 +45,12 @@ import { autopaySealedOn, autopaySealedSeries, sealAutopayDay, settleAutopay, ty
 import { settleLogbook } from "@/lib/faro/bitacora";
 import { DEFAULT_SHORTCUTS, NIGHT_THEMES, THEME_IDS } from "@/lib/faro/types";
 
-type ConfirmOpts = { title: string; body: string; danger?: boolean; yes?: string; no?: string; center?: boolean; run: () => void; /** La puerta de GitHub (Oscar, chat de ventanas, 2026-11-10): la ventana más irreversible exige ESCRIBIR este texto exacto para armar el botón de confirmar — que el usuario demuestre que sabe lo que está haciendo, no solo que tocó dos veces. Vive SOLO en «Eliminar cuenta»: cerrar sesión es ida y vuelta y no la merece (su corrección del 2026-11-11), y los borrados dentro del Archivo de Folios tampoco: para esos basta la ventana de confirmación (orden de Oscar del 2026-12-18, que retiró el typeText que archivo.tsx llevaba desde el 2026-11-12). Y se escribe LETRA POR LETRA (misma orden): el campo no acepta un salto de más de un carácter — pegar el correo o tocarlo cuando el teclado lo ofrece no cuenta. */ typeText?: string; /** La nota visible de la puerta escrita (p. ej. que hay que escribir letra por letra): se pinta bajo el campo, solo cuando la ventana la trae. */ typeNote?: string; /** Una salida amable DENTRO de la ventana, antes del punto de no retorno (p. ej. «Descargar mi libro» al eliminar la cuenta): corre sin cerrar la ventana. */ extraLabel?: string; extraRun?: () => void };
+/** Una parte del cuerpo en la forma del mockup de Oscar (2026-12-18): cada
+ * consecuencia con su icono, la primera en tarjeta con sus cifras en
+ * pastillas. La traen los borrados del Archivo; las demás ventanas siguen
+ * con el cuerpo de texto. */
+type ConfirmPart = { icon: "card" | "cloud" | "chart" | "book"; text: string; /** La segunda línea de la tarjeta, en el estilo menor de la casa. */ sub?: string; pills?: string[] };
+type ConfirmOpts = { title: string; body: string; danger?: boolean; yes?: string; no?: string; center?: boolean; run: () => void; /** La línea bajo el título (p. ej. «Esta acción no se puede deshacer»): la trae la forma de partes. */ subtitle?: string; /** El cuerpo en partes con icono: si viene, manda sobre el texto. */ parts?: ConfirmPart[]; /** La puerta de GitHub (Oscar, chat de ventanas, 2026-11-10): la ventana más irreversible exige ESCRIBIR este texto exacto para armar el botón de confirmar — que el usuario demuestre que sabe lo que está haciendo, no solo que tocó dos veces. Vive SOLO en «Eliminar cuenta»: cerrar sesión es ida y vuelta y no la merece (su corrección del 2026-11-11), y los borrados dentro del Archivo de Folios tampoco: para esos basta la ventana de confirmación (orden de Oscar del 2026-12-18, que retiró el typeText que archivo.tsx llevaba desde el 2026-11-12). Y se escribe LETRA POR LETRA (misma orden): el campo no acepta un salto de más de un carácter — pegar el correo o tocarlo cuando el teclado lo ofrece no cuenta. */ typeText?: string; /** La nota visible de la puerta escrita (p. ej. que hay que escribir letra por letra): se pinta bajo el campo, solo cuando la ventana la trae. */ typeNote?: string; /** Una salida amable DENTRO de la ventana, antes del punto de no retorno (p. ej. «Descargar mi libro» al eliminar la cuenta): corre sin cerrar la ventana. */ extraLabel?: string; extraRun?: () => void };
 // La puerta escrita ganó una segunda casa por orden de Oscar (2026-11-12, el Historial):
 // eliminar un período apartado en el Archivo universal la exige con el mismo ritual
 // (el correo de la sesión, exacto y case sensitive, sin ayuda del teclado — las
@@ -238,6 +243,14 @@ export type Api = {
   goTopic: (id: string, go: GoLike, from?: string, explain?: string) => void;
   /** Make the current spot a step, before an in-page jump. */
   markSpot: () => void;
+};
+
+/** Los iconos de las partes del cuerpo (trazo de la casa, como el sello). */
+const PART_ICONS: Record<ConfirmPart["icon"], ReactNode> = {
+  card: (<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" /><path d="M2.5 10h19" /></svg>),
+  cloud: (<svg viewBox="0 0 24 24"><path d="M6.8 19a4.2 4.2 0 1 1 .45-8.37 6 6 0 0 1 11.6 1.23A3.6 3.6 0 0 1 17.8 19h-4.3" /><path d="M12 12.5V21" /><path d="m8.9 15.4 3.1-3.1 3.1 3.1" /></svg>),
+  chart: (<svg viewBox="0 0 24 24"><path d="m3 17.5 6-6 4 4 7.5-7.5" /><path d="M14.8 8H21v6.2" /></svg>),
+  book: (<svg viewBox="0 0 24 24"><path d="M5.5 4.6A1.6 1.6 0 0 1 7.1 3H19.5v14.5H7.1a1.6 1.6 0 0 0-1.6 1.6V4.6Z" /><path d="M5.5 19.1A1.6 1.6 0 0 0 7.1 20.7h12.4v-3.2" /></svg>),
 };
 
 const Ctx = createContext<Api | null>(null);
@@ -2264,23 +2277,56 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
       {children}
       {confirmState ? (
         <div className={`ask-back${confirmState.center ? " is-center" : ""}`} role="presentation" onMouseDown={() => setConfirm(null)}>
-          <div className={`ask${confirmState.danger ? " is-danger" : ""}`} data-anchor="ask-dialog" role="alertdialog" aria-modal="true" aria-labelledby="faro-confirm-title" aria-describedby="faro-confirm-body" onMouseDown={(e) => e.stopPropagation()}>
+          <div className={`ask${confirmState.danger ? " is-danger" : ""}${confirmState.parts ? " is-parts" : ""}`} data-anchor="ask-dialog" role="alertdialog" aria-modal="true" aria-labelledby="faro-confirm-title" aria-describedby="faro-confirm-body" onMouseDown={(e) => e.stopPropagation()}>
             <i className="ask-glow" aria-hidden />
             <span className="ask-seal" aria-hidden>
               {confirmState.danger ? (
-                <svg viewBox="0 0 24 24"><path d="M12 4.2 2.8 19.5h18.4L12 4.2Z" /><path d="M12 10v4.2" /><path d="M12 17.2h.01" /></svg>
+                <svg viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>
               ) : (
                 <svg viewBox="0 0 32 32"><path d="M16 4.5 20.4 13H11.6L16 4.5Z" className="ask-lamp" /><rect x="14.2" y="13" width="3.6" height="10.5" rx="1" /><path d="M7.5 27h17" /></svg>
               )}
             </span>
             <h2 id="faro-confirm-title" className="ask-title">{confirmState.title}</h2>
-            <div id="faro-confirm-body" className="ask-bodies">
-              {confirmState.body.split(/\n{2,}/).map((par, i) => (
-                <p key={i} className="ask-body">{par}</p>
-              ))}
-            </div>
+            {confirmState.subtitle ? <p className="ask-sub">{confirmState.subtitle}</p> : null}
+            {confirmState.parts ? (
+              <div id="faro-confirm-body" className="ask-parts">
+                {confirmState.parts.map((part, i) => i === 0 ? (
+                  <div key={i} className="askp-card">
+                    <span className="askp-ico" aria-hidden>{PART_ICONS[part.icon]}</span>
+                    <div>
+                      <p className="askp-text">{part.text}</p>
+                      {part.sub ? <p className="askp-sub">{part.sub}</p> : null}
+                      {part.pills ? (
+                        <div className="askp-pills">
+                          {part.pills.map((pill, j) => <span key={j} className="askp-pill">{pill}</span>)}
+                        </div>
+                      ) : null}
+                    </div>
+                  </div>
+                ) : (
+                  <div key={i} className="askp-row">
+                    <span className="askp-rico" aria-hidden>{PART_ICONS[part.icon]}</span>
+                    <p className="askp-text">{part.text}</p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div id="faro-confirm-body" className="ask-bodies">
+                {confirmState.body.split(/\n{2,}/).map((par, i) => (
+                  <p key={i} className="ask-body">{par}</p>
+                ))}
+              </div>
+            )}
             {confirmState.extraLabel && confirmState.extraRun ? (
-              <button type="button" className="ask-extra" onClick={() => confirmState.extraRun?.()}>{confirmState.extraLabel}</button>
+              <button type="button" className="ask-extra" onClick={() => confirmState.extraRun?.()}>
+                {confirmState.parts ? (
+                  <>
+                    <svg viewBox="0 0 24 24" aria-hidden><path d="M12 4v10.5" /><path d="m6.6 10.4 5.4 5.4 5.4-5.4" /><path d="M4.5 20.5h15" /></svg>
+                    <span className="ask-extra-label">{confirmState.extraLabel}</span>
+                    <svg viewBox="0 0 24 24" aria-hidden><path d="m9.5 5.5 6.5 6.5-6.5 6.5" /></svg>
+                  </>
+                ) : confirmState.extraLabel}
+              </button>
             ) : null}
             {confirmState.typeText ? (
               <>

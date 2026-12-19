@@ -50,6 +50,81 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.936",
+    date: "2026-12-19",
+    level: "menor",
+    topic: "novedades",
+    title: { es: "Eliminar en el Archivo se lee de un vistazo", en: "Deleting in the Archive reads at a glance" },
+    points: {
+      es: [
+        "Las ventanas para eliminar un período o unos movimientos apartados muestran ahora cada cosa que se pierde con su propio icono: lo que se borra, con sus cifras; la copia de seguridad; y tu ritmo de gasto, cada uno en su línea.",
+      ],
+      en: [
+        "The windows for deleting a period or some set-aside movements now show each thing you lose with its own icon: what is deleted, with its figures; the backup; and your spending pace, each on its own line.",
+      ],
+    },
+  },
+  {
+    version: "1.3.935",
+    date: "2026-12-19",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Las preguntas sin respuesta ahora guardan mejor su tema", en: "Unanswered questions now keep their subject better" },
+    points: {
+      es: [
+        "Cuando una pregunta queda sin respuesta, el Asesor ahora reconoce mejor de qué trataba, para que lo que preguntes después sobre ese mismo tema se entienda en su contexto.",
+      ],
+      en: [
+        "When a question goes unanswered, the Advisor now recognizes better what it was about, so what you ask next on that same subject is understood in its context.",
+      ],
+    },
+  },
+  {
+    version: "1.3.934",
+    date: "2026-12-19",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Si una pregunta no tiene respuesta, la siguiente ya no parte de cero", en: "If a question gets no answer, the next one no longer starts from zero" },
+    points: {
+      es: [
+        "Cuando el Asesor no puede contestar una pregunta y sigues con un «¿y el mes pasado?» o un «¿y en comida?», ahora entiende que sigues hablando de lo mismo y te contesta sobre esa pregunta, en vez de perder el hilo.",
+      ],
+      en: [
+        "When the Advisor cannot answer a question and you follow up with \"and last month?\" or \"and on food?\", it now understands you are still on the same subject and answers about that question, instead of losing the thread.",
+      ],
+    },
+  },
+  {
+    version: "1.3.933",
+    date: "2026-12-18",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Contar que ahorraste ya no se confunde con una orden de anotar", en: "Saying that you saved no longer reads as an order to write it down" },
+    points: {
+      es: [
+        "Si le cuentas al Asesor que ya ahorraste algo («ahorré 200 de las propinas»), ya no lo toma como una orden de anotarlo: entiende que es un relato de algo hecho, en español y en inglés.",
+      ],
+      en: [
+        "If you tell the Advisor that you already saved something (\"saved 200 from tips\"), it no longer takes it as an order to write it down: it understands it as a report of something done, in English and in Spanish.",
+      ],
+    },
+  },
+  {
+    version: "1.3.932",
+    date: "2026-12-18",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor distingue los nombres repetidos también en deudas, tarjetas y ahorros", en: "The Advisor tells repeated names apart in debts, cards and savings too" },
+    points: {
+      es: [
+        "El mismo cuidado de la nota anterior llega a más preguntas: si preguntas por una deuda, una tarjeta o un ahorro cuyo nombre se repite en tu libro, el Asesor ya no sirve la cifra de uno solo como si fuera seguro: te muestra el total con todos a la vista o se queda callado.",
+      ],
+      en: [
+        "The same care from the previous note reaches more questions: if you ask about a debt, a card or a savings pot whose name repeats in your book, the Advisor no longer serves one figure as if it were certain — it shows you the total with everyone in sight or stays quiet.",
+      ],
+    },
+  },
+  {
     version: "1.3.931",
     date: "2026-12-18",
     level: "menor",

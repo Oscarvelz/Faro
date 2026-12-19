@@ -72,21 +72,31 @@ export function ArchivoScreen() {
   const countWords = (n: number) => (n === 1 ? t("hist.count1") : t("hist.count").replace("{n}", String(n)));
 
   const askDeleteSpan = (e: RestingEntry) => {
+    // La forma de partes (mockup de Oscar, 2026-12-18): el hecho en su
+    // tarjeta con las cifras en pastillas, y cada consecuencia con su
+    // icono. La línea de los libros solo entra si el período toca
+    // alguno: con la lista vacía la ventana decía «Libros que toca: .»
+    // (captura de Oscar, 2026-12-18, la misma de la clase 17).
+    const parts = [
+      {
+        icon: "card" as const,
+        text: t("arch.del.part1"),
+        sub: t("arch.del.sub")
+          .replace("{count}", countWords(e.count))
+          .replace("{period}", spanPeriod(e)),
+        pills: [`${t("hist.in")}: ${fmt(e.inMinor)}`, `${t("hist.out")}: ${fmt(e.outMinor)}`],
+      },
+      ...(e.months.length
+        ? [{ icon: "book" as const, text: t("arch.books").replace("{list}", e.months.map((mk) => bookLabel(lang, mk)).join(", ")) }]
+        : []),
+      { icon: "cloud" as const, text: t("arch.backup") },
+      { icon: "chart" as const, text: t("arch.rhythm") },
+    ];
     confirm({
       title: t("arch.del.title"),
-      body: t("arch.del.body")
-        .replace("{count}", countWords(e.count))
-        .replace("{period}", spanPeriod(e))
-        .replace("{inn}", fmt(e.inMinor))
-        .replace("{out}", fmt(e.outMinor))
-        // La línea de los libros solo entra si el período toca alguno: con
-        // la lista vacía la ventana decía «Libros que toca: .» (captura de
-        // Oscar, 2026-12-18, la misma de la clase 17).
-        .replace("{monthsLine}", e.months.length
-          ? (lang === "en"
-            ? `\n\nBooks it touches: ${e.months.map((mk) => bookLabel(lang, mk)).join(", ")}.`
-            : `\n\nLibros que toca: ${e.months.map((mk) => bookLabel(lang, mk)).join(", ")}.`)
-          : ""),
+      subtitle: t("ask.undo"),
+      parts,
+      body: parts.map((p) => (p.sub ? `${p.text} ${p.sub}` : p.text)).join("\n\n"),
       danger: true,
       // Sin correo escrito (Oscar, 2026-12-18): dentro del Archivo basta la
       // ventana de confirmación; el correo queda solo para la cuenta entera.
@@ -151,19 +161,36 @@ export function ArchivoScreen() {
       if (l.kind.startsWith("income")) inMinor += v;
       else if (!l.xfer) outMinor += v;
     }
+    // La misma forma de partes que el período (mockup de Oscar,
+    // 2026-12-18): hecho en tarjeta, la copia como su fila.
+    const parts = one
+      ? [
+          {
+            icon: "card" as const,
+            text: t("arch.delOne.part1"),
+            sub: t("arch.delOne.sub")
+              .replace("{concept}", one.concept)
+              .replace("{amount}", recordLine(one))
+              .replace("{day}", dayLabel(lang, movementDate(one))),
+          },
+          { icon: "cloud" as const, text: t("arch.backup") },
+        ]
+      : [
+          {
+            icon: "card" as const,
+            text: t("arch.delSel.part1"),
+            sub: t("arch.delSel.sub").replace("{n}", String(lines.length)),
+            pills: [`${t("hist.in")}: ${fmt(inMinor)}`, `${t("hist.out")}: ${fmt(outMinor)}`],
+          },
+          { icon: "cloud" as const, text: t("arch.backup") },
+        ];
     confirm({
       title: one
         ? t("arch.delOne.title")
         : t(lines.length === 1 ? "arch.delSel.title.one" : "arch.delSel.title").replace("{n}", String(lines.length)),
-      body: one
-        ? t("arch.delOne.body")
-            .replace("{concept}", one.concept)
-            .replace("{amount}", recordLine(one))
-            .replace("{day}", dayLabel(lang, movementDate(one)))
-        : t("arch.delSel.body")
-            .replace("{n}", String(lines.length))
-            .replace("{inn}", fmt(inMinor))
-            .replace("{out}", fmt(outMinor)),
+      subtitle: t("ask.undo"),
+      parts,
+      body: parts.map((p) => (p.sub ? `${p.text} ${p.sub}` : p.text)).join("\n\n"),
       danger: true,
       extraLabel: t("arch.del.getBook"),
       extraRun: () => exportJson(),

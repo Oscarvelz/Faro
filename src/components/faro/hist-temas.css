@@ -342,6 +342,15 @@
   to { transform: translateX(440%); }
 }
 
+/* 1.3.933 (Oscar, sobre la foto de banco): la ventana de partes lleva su
+   marco, pero no en rojo — ni el filete en reposo ni el marco completo
+   del armado ni su ciclo de luz entran en esta forma. */
+[data-theme="tron"] .ask.is-parts,
+[data-theme="tron"] .ask.is-parts:has(.ask-btn.is-danger:not(:disabled)) {
+  border-color: rgba(120, 225, 250, .16);
+}
+[data-theme="tron"] .ask.is-parts:has(.ask-btn.is-danger:not(:disabled))::after { content: none; }
+
 /* ================= Pulido especial — CYBERPUNK =================
    Sus leyes no se doblan (cyberpunk-vivo.css, cyberpunk-hud.css): amarillo es
    el primario, el cian es DATO, magenta/rojo es peligro, impresión plana sobre
