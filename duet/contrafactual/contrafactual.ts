@@ -39,7 +39,6 @@ import {
   primerMonto,
   realDe,
   resolverCuenta,
-  resolverMoneda,
   saldoCuenta,
 } from './comun.ts';
 import { hechoNegado } from './negado.ts';
@@ -160,10 +159,6 @@ function ahorroPeriodico(ctx: Contexto): Resultado {
   if (cuota?.moneda) supuesto.moneda = cuota.moneda;
 
   const faltantes = faltantesDeMonto(ctx, cuota, { es: 'cuánto se habría guardado', en: 'how much would have been saved' });
-  if (cuota?.moneda === 'PESOS') {
-    const r = resolverMoneda(ctx, 'PESOS', null);
-    if ('faltante' in r) faltantes.push(r.faltante);
-  }
   let periodo: Periodo | null = null;
   if (per.rango) periodo = { ...per.rango, origen: 'frase' };
   else if (per.hastaHoy) faltantes.push(faltaPeriodoSinInicio(ctx, per.textoHastaHoy));
@@ -248,19 +243,9 @@ function depositoUnico(ctx: Contexto): Resultado {
     }
   }
 
-  // «Pesos» se resuelve por la cuenta (ley de la casa); si la cuenta falta, se pregunta.
-  let monedaDep: string | null = dep?.moneda ?? null;
-  if (monedaDep === 'PESOS' && (saldo || 'faltante' in rc)) {
-    const r = resolverMoneda(ctx, 'PESOS', saldo && cuenta ? { nombre: cuenta, moneda: saldo.moneda } : null);
-    if ('faltante' in r) {
-      faltantes.push(r.faltante);
-      monedaDep = null;
-    } else {
-      monedaDep = r.moneda;
-      if (r.declaracion) declaraciones.push(r.declaracion);
-      supuesto.moneda_deposito = r.moneda;
-    }
-  }
+  // «Pesos» nunca se vuelve la moneda de la cuenta por sí solo (ley de la casa, 19 dic):
+  // queda como PESOS y, sin tasa dada, falta la tasa con su par exacto.
+  const monedaDep: string | null = dep?.moneda ?? null;
 
   let tasa: number | null = null;
   if (monedaDep && saldo) {
@@ -347,10 +332,7 @@ function ingresoHipotetico(ctx: Contexto): Resultado {
   const faltantes: Faltante[] = [];
   if (!tarifa) faltantes.push({ dato: 'tarifa', detalle: t('La frase no dice cuánto se gana por hora.', "The sentence doesn't say the hourly rate.") });
   else if (tarifa.moneda === null) faltantes.push(...faltantesDeMonto(ctx, tarifa, { es: '', en: '' }));
-  else if (tarifa.moneda === 'PESOS') {
-    const r = resolverMoneda(ctx, 'PESOS', null);
-    if ('faltante' in r) faltantes.push(r.faltante);
-  }
+
   if (horas.horas === null) {
     faltantes.push({ dato: 'horas', detalle: t('La frase no dice cuántas horas de tiempo extra.', "The sentence doesn't say how many overtime hours.") });
   } else if (horas.porUnidad) {

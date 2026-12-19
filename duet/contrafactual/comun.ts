@@ -5,7 +5,6 @@ import {
   type LibroLeido,
   type LineaLeida,
   SIGNO_EN_CUENTA,
-  buscarTasa,
   cuentasMencionadas,
   cuentasQueCasan,
   deCuenta,
@@ -111,61 +110,6 @@ export function faltaPeriodoSinInicio(ctx: Contexto, texto: string): Faltante {
     ),
   };
 }
-
-// ---------------------------------------------------------------- «pesos» (respuesta de la casa, 19 dic)
-
-/** Monedas que se llaman «peso». */
-export const CODIGOS_PESO: ReadonlySet<string> = new Set(['PESOS', 'MXN', 'COP', 'ARS', 'CLP', 'DOP', 'UYU', 'PHP', 'CUP']);
-
-export type MonedaResuelta =
-  | { readonly moneda: string; readonly declaracion?: string }
-  | { readonly faltante: Faltante };
-
-/**
- * Ley de la casa: «pesos» se resuelve por la moneda de la cuenta nombrada cuando esa
- * cuenta es única en el libro; si no hay cuenta o la moneda sigue ambigua, se pregunta.
- * Lectura de este módulo: la cuenta resuelve «pesos» solo si su moneda es un peso.
- * Excepción declarada: si la entrada trae una tasa explícita PESOS → moneda de la cuenta,
- * se usa esa tasa (la dio quien llama, no el módulo).
- */
-export function resolverMoneda(
-  ctx: Contexto,
-  moneda: string,
-  cuenta: { nombre: string; moneda: string } | null,
-): MonedaResuelta {
-  if (moneda !== 'PESOS') return { moneda };
-  const { t } = ctx;
-  if (cuenta && CODIGOS_PESO.has(cuenta.moneda)) {
-    return {
-      moneda: cuenta.moneda,
-      declaracion: t(
-        `«Pesos» se leyó como ${cuenta.moneda}, la moneda de la cuenta ${cuenta.nombre}.`,
-        `"Pesos" was read as ${cuenta.moneda}, the currency of the account ${cuenta.nombre}.`,
-      ),
-    };
-  }
-  if (cuenta && buscarTasa(ctx.tasas, 'PESOS', cuenta.moneda) !== null) {
-    return {
-      moneda: 'PESOS',
-      declaracion: t(
-        `«Pesos» no se resolvió por la cuenta (${cuenta.nombre} está en ${cuenta.moneda}); se usó la tasa PESOS→${cuenta.moneda} que trae la entrada.`,
-        `"Pesos" was not resolved by the account (${cuenta.nombre} is in ${cuenta.moneda}); the PESOS→${cuenta.moneda} rate given in the input was used.`,
-      ),
-    };
-  }
-  return {
-    faltante: {
-      dato: 'moneda',
-      detalle: cuenta
-        ? t(
-            `«Pesos» no dice qué peso es, y la cuenta ${cuenta.nombre} está en ${cuenta.moneda}.`,
-            `"Pesos" doesn't say which peso, and the account ${cuenta.nombre} is in ${cuenta.moneda}.`,
-          )
-        : t('«Pesos» no dice qué peso es, y la frase no nombra una cuenta que lo resuelva.', '"Pesos" doesn\'t say which peso, and the sentence names no account that settles it.'),
-    },
-  };
-}
-
 
 // ---------------------------------------------------------------- cuenta y saldo (formas 2 y 5)
 

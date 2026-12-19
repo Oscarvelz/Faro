@@ -96,7 +96,7 @@ function leerCantidad(s: string): number {
 
 /**
  * Moneda nombrada en la frase o en una línea → código.
- * 'PESOS' se deja así a propósito: la frase no dice qué peso es (ver LEEME, huecos).
+ * 'PESOS' se deja así a propósito: nunca se vuelve otra moneda por sí solo (ley de la casa, 19 dic).
  */
 export function codigoMoneda(s: string): string {
   const t = normalizar(s).replace(/\s+/g, '');

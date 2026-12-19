@@ -5,7 +5,6 @@
 
 import {
   type Contexto,
-  CODIGOS_PESO,
   declaracionSaldo,
   declaracionesComunes,
   falta,
@@ -92,7 +91,7 @@ export function hechoNegado(ctx: Contexto): Resultado {
     if (per.rango && !enRango(l, per.rango.desde, per.rango.hasta)) return false;
     if (monto) {
       if (Math.abs(l.monto - monto.monto) >= 0.005) return false;
-      if (monto.moneda === 'PESOS' ? !CODIGOS_PESO.has(l.moneda) : monto.moneda !== null && monto.moneda !== l.moneda) return false;
+      if (monto.moneda !== null && monto.moneda !== l.moneda) return false;
     }
     const texto = normalizar(`${l.cuenta} ${l.nota}`);
     return marcas.every((m) => contienePalabra(texto, m));

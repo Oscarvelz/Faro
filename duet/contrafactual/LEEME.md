@@ -10,7 +10,7 @@ Módulo autocontenido que responde preguntas de «si hubiera…», «si no hubie
 | `fechas.ts` | Aritmética de fechas en días UTC. No lee el reloj. |
 | `frase.ts` | Lectura de la frase: normalización, idioma, marcas (afirmativa, negada, cese), montos y monedas, porcentaje, horas, tarifa, frecuencia, periodo, horizonte, nombre de cuenta, cláusula del supuesto y sus marcas. |
 | `libro.ts` | Lectura del libro: copia de lectura, filtros por tipo/fecha/cuenta, sumas, conversión solo con tasas dadas, signo de cada tipo sobre el saldo. |
-| `comun.ts` | Piezas comunes: contexto, formato, faltantes, cifra real, «pesos», cuenta y saldo. *(tajada 2)* |
+| `comun.ts` | Piezas comunes: contexto, formato, faltantes, cifra real, cuenta y saldo. *(tajada 2)* |
 | `contrafactual.ts` | La boca del módulo: `responderContrafactual(libro, pregunta, { hoy, tasas })`, el reparto entre formas y las formas 1 a 4. Exporta también `contarCuotas`. |
 | `negado.ts` | Forma 5, el hecho que no ocurrió. *(tajada 2)* |
 | `cese.ts` | Forma 6, el cese. *(tajada 2)* |
@@ -50,7 +50,7 @@ Orden del reparto: cese en pasado («si hubiera dejado de…») → `forma_no_re
 | No asienta ni modifica | Funciones puras; el libro se lee a una copia; el resultado es dato plano. | «no modifica la entrada» (dos suites), «no asienta» |
 | No inventa datos | Cada factor ausente sale en `faltantes` (monto, moneda, horas, tarifa, periodo, cuenta, tasa, base, saldo, hecho, gasto, historial); varios a la vez se nombran todos. | cercas y faltas de cada forma |
 | Nunca elige en silencio (forma 5) | Varias líneas casan → `falta_dato: hecho` con la lista; ninguna → con las marcas. | «varias líneas», «ninguna línea casa», «el monto desempata» |
-| Monedas | Solo se usa una tasa exacta `de → a` dada en `opciones.tasas`; nunca se invierte ni se encadena. «Pesos» según la ley de la casa (abajo). | especímenes 2, moto sin tasa, «tasa al revés», tarifa en córdobas, ingresos y gasto en dos monedas |
+| Monedas | Solo se usa una tasa exacta `de → a` dada en `opciones.tasas`; nunca se invierte ni se encadena. «Pesos» queda como `PESOS` y nunca se vuelve otra moneda (ley de la casa, abajo). | especímenes 2, moto sin tasa, «tasa al revés», tarifa en córdobas, ingresos y gasto en dos monedas |
 | Periodo | Sale de la frase. Formas 1 y 4 sin periodo usan el mes en curso hasta hoy y lo declaran; forma 3 y forma 6 lo piden; «hasta ahora/hoy» sin inicio lo pide. La ventana de la forma 6 se declara siempre. `hoy` es parámetro obligatorio. | «sin periodo», «sin horizonte», «hoy es parámetro», «no lee el reloj» |
 | Ninguna tasa de gasto inventada (forma 6) | La tasa sale solo de líneas asentadas; si no hay, `falta_dato: gasto`; si el libro no cubre la ventana, `falta_dato: historial`. | «el libro no trae ese gasto», «no cubre la ventana» |
 | Bilingüe | Español e inglés, con y sin signos. | 32 corridas de especímenes (8 frases × 2 idiomas × con/sin signos) y variantes |
@@ -58,7 +58,7 @@ Orden del reparto: cese en pasado («si hubiera dejado de…») → `forma_no_re
 
 ## Leyes de la casa aplicadas (respuestas del 19 dic)
 
-- **«Pesos»**: se resuelve por la moneda de la cuenta nombrada cuando esa cuenta es única en el libro; si no hay cuenta o la moneda sigue ambigua, se pregunta (`falta_dato: moneda`). Lectura mía de «sigue ambigua»: la cuenta resuelve «pesos» solo si su moneda es un peso (MXN, COP, ARS, CLP, DOP, UYU, PHP, CUP o el código literal PESOS); una cuenta en USD no lo resuelve. Excepción declarada en el resultado: si la entrada trae una tasa explícita PESOS → moneda de la cuenta, se usa (la dio quien llama). Formas 1 y 3 no tienen cuenta: «pesos» se pregunta.
+- **«Pesos»**: nunca se convierte en la moneda de la cuenta por sí solo, porque eso sería una conversión silenciosa uno a uno. Queda como `PESOS` y, sin una tasa dada `PESOS → moneda`, el resultado es `falta_dato: tasa` con el par exacto (p. ej. `PESOS→USD`). Esto vale aunque la cuenta esté en un peso (MXN): falta `PESOS→MXN`. No se pregunta la moneda: la persona ya dijo pesos. En la forma 5, un monto en pesos solo casa con líneas en `PESOS`.
 - **Remesa (supuesto actualizado)**: el signo sale de la dirección. El módulo acepta `remesa_recibida` (suma) y `remesa_enviada` (resta); el adaptador de la casa hace el mapeo desde los tipos de la app. Una línea `remesa` sin dirección no tiene signo: si está en la cuenta, `falta_dato: saldo`.
 - **Base de la forma 4**: solo líneas `ingreso`; ventas y remesas quedan fuera, declarado en cada resultado.
 
@@ -96,26 +96,24 @@ Cada uno está aislado en un solo lugar del código.
 **Del encargo de la tajada 2**
 
 1. **El texto del encargo llegó cortado** después de «un plan futuro genérico («si guardo $50 al mes») sigue fuera,». No sé qué seguía. Lo que construí cumple lo que sí llegó; si lo que falta trae otra regla o términos de entrega, cambia esta tajada.
-2. **¿«Pesos» con una cuenta en USD?** Lo leí como ambiguo (se pregunta). Si la casa quiso que «pesos» tome siempre la moneda de la cuenta, cambia una línea de `comun.ts`.
-3. **¿Vale la tasa explícita PESOS→X** que trae la entrada, o «pesos» sin resolver debe preguntarse aunque haya tasa?
-4. **Categoría en la forma 5**: «si no hubiera gastado en comida rápida» casa con varias líneas y hoy se pregunta cuál, como pide la regla. ¿Quiere la casa que una categoría niegue todas sus líneas juntas (la suma)?
-5. **Cuenta de origen en la forma 5**: el libro tiene un solo campo «cuenta o destino». Si el préstamo está asentado con destino «Carlos», no sé de qué cuenta salió y se pregunta. ¿El adaptador dará la cuenta de origen?
-6. **Ventana de la forma 6**: ¿«completos del libro» son los tres meses antes del mes de hoy (lo que hace) o los tres últimos meses completos que el libro trae, aunque sean más viejos?
-7. **«Tendría a fin de año» en la forma 6**: ¿lo dejado de gastar (lo que hace) o el saldo total más eso?
-8. **Cese en pasado** («si hubiera dejado de gastar en café») queda fuera. ¿Es forma 5 por categoría, forma 6 hacia atrás, o una forma nueva?
-9. **Verbos de cese**: solo gastar, pagar, comprar, pedir (y sus equivalentes en inglés). «Dejar de ir al gimnasio» queda fuera.
+2. **Categoría en la forma 5**: «si no hubiera gastado en comida rápida» casa con varias líneas y hoy se pregunta cuál, como pide la regla. ¿Quiere la casa que una categoría niegue todas sus líneas juntas (la suma)?
+3. **Cuenta de origen en la forma 5**: el libro tiene un solo campo «cuenta o destino». Si el préstamo está asentado con destino «Carlos», no sé de qué cuenta salió y se pregunta. ¿El adaptador dará la cuenta de origen?
+4. **Ventana de la forma 6**: ¿«completos del libro» son los tres meses antes del mes de hoy (lo que hace) o los tres últimos meses completos que el libro trae, aunque sean más viejos?
+5. **«Tendría a fin de año» en la forma 6**: ¿lo dejado de gastar (lo que hace) o el saldo total más eso?
+6. **Cese en pasado** («si hubiera dejado de gastar en café») queda fuera. ¿Es forma 5 por categoría, forma 6 hacia atrás, o una forma nueva?
+7. **Verbos de cese**: solo gastar, pagar, comprar, pedir (y sus equivalentes en inglés). «Dejar de ir al gimnasio» queda fuera.
 
 **Que siguen abiertos de la tajada 1**
 
-10. ¿Qué mide «cuánto hubiera tenido» en la forma 1: lo apartado (lo que hace) o el saldo total + lo apartado?
-11. ¿Se puede usar la inversa de una tasa dada? (Hoy no.)
-12. ¿El periodo por omisión es el mes en curso hasta hoy o hasta fin de mes?
-13. ¿«Quincenal» es cada 15 días (lo que hace) o los días 15 y último?
-14. En la forma 3 con «ahorrado», ¿todo lo ganado de más cuenta como ahorro?
-15. Ahorro periódico con cuenta nombrada: hoy se ignora la cuenta.
-16. Números en palabras: solo para horas, «últimos N meses/semanas» y horizontes (uno a veinte); no para montos.
+8. ¿Qué mide «cuánto hubiera tenido» en la forma 1: lo apartado (lo que hace) o el saldo total + lo apartado?
+9. ¿Se puede usar la inversa de una tasa dada? (Hoy no.)
+10. ¿El periodo por omisión es el mes en curso hasta hoy o hasta fin de mes?
+11. ¿«Quincenal» es cada 15 días (lo que hace) o los días 15 y último?
+12. En la forma 3 con «ahorrado», ¿todo lo ganado de más cuenta como ahorro?
+13. Ahorro periódico con cuenta nombrada: hoy se ignora la cuenta.
+14. Números en palabras: solo para horas, «últimos N meses/semanas» y horizontes (uno a veinte); no para montos.
 
-Respondidos por la casa el 19 dic: qué peso es «pesos», el signo de la remesa, la base de la forma 4.
+Respondidos por la casa el 19 dic: «pesos» (nunca se convierte solo; sin tasa, falta la tasa), el signo de la remesa, la base de la forma 4.
 
 ## Lo que no verifiqué
 
@@ -148,126 +146,126 @@ tsc --noEmit --strict --noUnusedLocals --target es2022 --module nodenext --modul
 
 ```
 ▶ forma 1 · ahorro periódico
-  ✔ espécimen es (7.54874ms)
-  ✔ espécimen es sin signos (1.131315ms)
-  ✔ espécimen en (0.35696ms)
-  ✔ espécimen en sin signos (0.286444ms)
-  ✔ semanal desde octubre, real no disponible por ahorro en córdobas sin tasa (3.184891ms)
-  ✔ semanal desde octubre con tasa NIO→USD dada: real disponible (1.138089ms)
-  ✔ inglés, mensual este año, sin signo (0.472788ms)
-  ✔ córdobas quincenal el mes pasado (0.433488ms)
-  ✔ «pesos» sin cuenta que lo resuelva → falta moneda (0.752436ms)
-  ✔ sin periodo: mes en curso hasta hoy, declarado (0.989987ms)
-✔ forma 1 · ahorro periódico (17.559299ms)
+  ✔ espécimen es (7.696082ms)
+  ✔ espécimen es sin signos (1.224958ms)
+  ✔ espécimen en (0.438891ms)
+  ✔ espécimen en sin signos (0.296084ms)
+  ✔ semanal desde octubre, real no disponible por ahorro en córdobas sin tasa (3.775061ms)
+  ✔ semanal desde octubre con tasa NIO→USD dada: real disponible (1.276083ms)
+  ✔ inglés, mensual este año, sin signo (0.549174ms)
+  ✔ córdobas quincenal el mes pasado (0.409119ms)
+  ✔ pesos en la forma 1: la cifra queda en PESOS y la real pide su tasa (0.649633ms)
+  ✔ sin periodo: mes en curso hasta hoy, declarado (1.111191ms)
+✔ forma 1 · ahorro periódico (18.848929ms)
 ▶ forma 2 · depósito único a una cuenta nombrada
-  ✔ espécimen es: «pesos» con Chase en USD → se pregunta la moneda (1.605246ms)
-  ✔ espécimen es sin signos: «pesos» con Chase en USD → se pregunta la moneda (0.578416ms)
-  ✔ espécimen es con tasa PESOS→USD explícita en la entrada (0.539632ms)
-  ✔ espécimen en: «pesos» con Chase en USD → se pregunta la moneda (0.801803ms)
-  ✔ espécimen en sin signos: «pesos» con Chase en USD → se pregunta la moneda (0.511839ms)
-  ✔ espécimen en con tasa PESOS→USD explícita en la entrada (0.463067ms)
-  ✔ «pesos» se resuelve por la moneda de la cuenta cuando es un peso (MXN) (0.342688ms)
-  ✔ «pesos» sin cuenta → se pregunta la moneda (y la cuenta) (0.63302ms)
-  ✔ remesa sin dirección en la cuenta → falta saldo; recibida suma, enviada resta (0.696251ms)
-  ✔ misma moneda, sin tasa necesaria (0.472431ms)
-  ✔ una tasa dada al revés no se invierte (0.485756ms)
-✔ forma 2 · depósito único a una cuenta nombrada (7.512469ms)
+  ✔ espécimen es: pesos sin tasa → falta la tasa PESOS→USD (1.93604ms)
+  ✔ espécimen es sin signos: pesos sin tasa → falta la tasa PESOS→USD (0.62245ms)
+  ✔ espécimen es con tasa dada (0.585707ms)
+  ✔ espécimen en: pesos sin tasa → falta la tasa PESOS→USD (0.770218ms)
+  ✔ espécimen en sin signos: pesos sin tasa → falta la tasa PESOS→USD (0.474497ms)
+  ✔ espécimen en con tasa dada (0.34457ms)
+  ✔ «pesos» nunca se vuelve la moneda de la cuenta por sí solo, ni con la cuenta en MXN (0.455713ms)
+  ✔ pesos sin cuenta → falta la cuenta, no la moneda (0.556223ms)
+  ✔ remesa sin dirección en la cuenta → falta saldo; recibida suma, enviada resta (0.737426ms)
+  ✔ misma moneda, sin tasa necesaria (0.463637ms)
+  ✔ una tasa dada al revés no se invierte (0.390729ms)
+✔ forma 2 · depósito único a una cuenta nombrada (7.741646ms)
 ▶ forma 3 · ingreso hipotético
-  ✔ espécimen es: faltan las horas (1.397612ms)
-  ✔ espécimen es sin signos: faltan las horas (0.546498ms)
-  ✔ espécimen en: faltan las horas (0.197164ms)
-  ✔ espécimen en sin signos: faltan las horas (0.200978ms)
-  ✔ con horas: ahorro real de la semana pasada hasta hoy más lo ganado de más (0.828722ms)
-  ✔ inglés, horas en palabras, «earned» compara con ingresos de la semana (0.320503ms)
-  ✔ horas por día sin número de días → falta horas (0.372684ms)
-  ✔ sin tarifa → falta tarifa (0.634155ms)
-  ✔ sin periodo → falta periodo (0.295964ms)
-  ✔ tarifa en córdobas y ahorro en dólares sin tasa → falta tasa (0.328886ms)
-✔ forma 3 · ingreso hipotético (5.396511ms)
+  ✔ espécimen es: faltan las horas (1.541328ms)
+  ✔ espécimen es sin signos: faltan las horas (0.514049ms)
+  ✔ espécimen en: faltan las horas (0.195309ms)
+  ✔ espécimen en sin signos: faltan las horas (0.205868ms)
+  ✔ con horas: ahorro real de la semana pasada hasta hoy más lo ganado de más (0.876639ms)
+  ✔ inglés, horas en palabras, «earned» compara con ingresos de la semana (0.374912ms)
+  ✔ horas por día sin número de días → falta horas (0.358277ms)
+  ✔ sin tarifa → falta tarifa (0.209567ms)
+  ✔ sin periodo → falta periodo (0.259937ms)
+  ✔ tarifa en córdobas y ahorro en dólares sin tasa → falta tasa (0.338472ms)
+✔ forma 3 · ingreso hipotético (5.182716ms)
 ▶ forma 4 · porcentaje de los ingresos
-  ✔ espécimen es: mes en curso declarado (1.077925ms)
-  ✔ espécimen es sin signos: mes en curso declarado (0.430055ms)
-  ✔ espécimen en: mes en curso declarado (0.218751ms)
-  ✔ espécimen en sin signos: mes en curso declarado (0.227641ms)
-  ✔ ahorro del 10 % del sueldo el mes pasado (0.510664ms)
-  ✔ inglés con símbolo % y sin signo (0.343715ms)
-  ✔ ingresos en dos monedas sin tasa → falta tasa (0.268631ms)
-  ✔ sin ingresos en el periodo → falta la base (0.234886ms)
-✔ forma 4 · porcentaje de los ingresos (3.569845ms)
+  ✔ espécimen es: mes en curso declarado (1.097731ms)
+  ✔ espécimen es sin signos: mes en curso declarado (1.660873ms)
+  ✔ espécimen en: mes en curso declarado (0.227099ms)
+  ✔ espécimen en sin signos: mes en curso declarado (0.393683ms)
+  ✔ ahorro del 10 % del sueldo el mes pasado (0.503929ms)
+  ✔ inglés con símbolo % y sin signo (0.3788ms)
+  ✔ ingresos en dos monedas sin tasa → falta tasa (0.278628ms)
+  ✔ sin ingresos en el periodo → falta la base (0.196249ms)
+✔ forma 4 · porcentaje de los ingresos (4.986368ms)
 ▶ cercas
-  ✔ moneda ausente en el monto → falta moneda (1.505573ms)
-  ✔ cuenta desconocida → falta cuenta, con el nombre (0.393119ms)
-  ✔ cuenta sin nombre → falta cuenta (0.404437ms)
-  ✔ nombre que casa con dos cuentas → falta cuenta (0.225949ms)
-  ✔ cuenta con línea de signo desconocido (préstamo) → falta saldo (0.317626ms)
-  ✔ periodo ausente con «hasta ahora» sin inicio → falta periodo (0.214753ms)
-  ✔ varios datos faltan a la vez → se nombran todos (0.217237ms)
-  ✔ «hoy» es parámetro: otro hoy, otro periodo (0.321802ms)
-  ✔ sin «hoy» o con «hoy» inválido lanza error en vez de leer el reloj (0.427086ms)
-  ✔ no lee el reloj: Date() sin argumentos y Date.now() rotos no cambian nada (0.473635ms)
-  ✔ no modifica la entrada (libro congelado y comparado byte a byte) (2.272795ms)
-  ✔ no asienta: solo exporta funciones de cálculo y el resultado es dato plano (1.647193ms)
-  ✔ líneas ilegibles quedan fuera y se declaran (0.358676ms)
-✔ cercas (9.127086ms)
+  ✔ moneda ausente en el monto → falta moneda (0.426707ms)
+  ✔ cuenta desconocida → falta cuenta, con el nombre (0.296544ms)
+  ✔ cuenta sin nombre → falta cuenta (0.523975ms)
+  ✔ nombre que casa con dos cuentas → falta cuenta (0.248245ms)
+  ✔ cuenta con línea de signo desconocido (préstamo) → falta saldo (0.315614ms)
+  ✔ periodo ausente con «hasta ahora» sin inicio → falta periodo (0.214983ms)
+  ✔ varios datos faltan a la vez → se nombran todos (0.31691ms)
+  ✔ «hoy» es parámetro: otro hoy, otro periodo (0.372392ms)
+  ✔ sin «hoy» o con «hoy» inválido lanza error en vez de leer el reloj (0.476577ms)
+  ✔ no lee el reloj: Date() sin argumentos y Date.now() rotos no cambian nada (0.540827ms)
+  ✔ no modifica la entrada (libro congelado y comparado byte a byte) (2.873717ms)
+  ✔ no asienta: solo exporta funciones de cálculo y el resultado es dato plano (1.829772ms)
+  ✔ líneas ilegibles quedan fuera y se declaran (0.352037ms)
+✔ cercas (9.157511ms)
 ▶ lo que no es de esta familia
-  ✔ pregunta de hecho, sin «si hubiera» (0.607428ms)
-  ✔ hipotético futuro («si guardo…») no es contrafactual (0.153062ms)
-  ✔ contrafactual negativo sin movimiento que buscar queda fuera (1.26809ms)
-  ✔ contrafactual sin ninguna de las cuatro formas (0.162875ms)
-✔ lo que no es de esta familia (2.326522ms)
+  ✔ pregunta de hecho, sin «si hubiera» (0.616304ms)
+  ✔ hipotético futuro («si guardo…») no es contrafactual (0.112534ms)
+  ✔ contrafactual negativo sin movimiento que buscar queda fuera (1.440256ms)
+  ✔ contrafactual sin ninguna de las cuatro formas (0.252403ms)
+✔ lo que no es de esta familia (2.591773ms)
 ▶ números y montos
-  ✔ formatos de número (0.822309ms)
-  ✔ monedas (2.945241ms)
-  ✔ porcentaje y horas (1.175545ms)
-✔ números y montos (5.738657ms)
+  ✔ formatos de número (3.281323ms)
+  ✔ monedas (6.276642ms)
+  ✔ porcentaje y horas (1.344511ms)
+✔ números y montos (13.316063ms)
 ▶ fechas y periodos
-  ✔ la semana va de lunes a domingo (0.503088ms)
-  ✔ sumar meses recorta al último día (0.287318ms)
-  ✔ periodos de la frase (4.886273ms)
-  ✔ cuotas (0.423047ms)
-✔ fechas y periodos (6.436981ms)
+  ✔ la semana va de lunes a domingo (0.570801ms)
+  ✔ sumar meses recorta al último día (0.201097ms)
+  ✔ periodos de la frase (5.444056ms)
+  ✔ cuotas (0.42227ms)
+✔ fechas y periodos (7.092638ms)
 ▶ forma 5 · el hecho que no ocurrió
-  ✔ espécimen préstamo es: saldo de Chase más lo prestado (8.763192ms)
-  ✔ espécimen préstamo es sin signos: saldo de Chase más lo prestado (1.502594ms)
-  ✔ espécimen préstamo en: saldo de Chase más lo prestado (1.960813ms)
-  ✔ espécimen préstamo en sin signos: saldo de Chase más lo prestado (0.397141ms)
-  ✔ espécimen moto es: ahorro real más la compra (1.065924ms)
-  ✔ espécimen moto es sin signos: ahorro real más la compra (0.523033ms)
-  ✔ espécimen moto en: ahorro real más la compra (0.435295ms)
-  ✔ espécimen moto en sin signos: ahorro real más la compra (0.349548ms)
-  ✔ moto sin tasa NIO→USD → falta la tasa (el ahorro trae córdobas) (0.630756ms)
-  ✔ moto medida como gasto: gasto real menos la compra (0.829648ms)
-  ✔ marcas que casan con varias líneas → ambiguo, las nombra todas (0.597389ms)
-  ✔ el monto desempata: una sola línea de café de 30 (0.345929ms)
-  ✔ ninguna línea casa → falta el hecho, con las marcas (0.316124ms)
-  ✔ las marcas se leen tal cual: una palabra que no está en la línea no casa (0.374433ms)
-  ✔ el hecho no está asentado en la cuenta preguntada → falta cuenta (0.271755ms)
-  ✔ otra línea sin signo en la cuenta → falta saldo (0.278531ms)
-  ✔ sin dónde medirlo (ni cuenta, ni ahorro, ni gasto) → falta cuenta (0.237044ms)
-  ✔ sin marcas para hallar el hecho → falta el hecho (0.145856ms)
-  ✔ no modifica la entrada (1.591852ms)
-✔ forma 5 · el hecho que no ocurrió (21.875271ms)
+  ✔ espécimen préstamo es: saldo de Chase más lo prestado (11.276579ms)
+  ✔ espécimen préstamo es sin signos: saldo de Chase más lo prestado (1.943306ms)
+  ✔ espécimen préstamo en: saldo de Chase más lo prestado (1.298136ms)
+  ✔ espécimen préstamo en sin signos: saldo de Chase más lo prestado (0.452177ms)
+  ✔ espécimen moto es: ahorro real más la compra (1.248726ms)
+  ✔ espécimen moto es sin signos: ahorro real más la compra (0.72856ms)
+  ✔ espécimen moto en: ahorro real más la compra (0.546527ms)
+  ✔ espécimen moto en sin signos: ahorro real más la compra (0.44025ms)
+  ✔ moto sin tasa NIO→USD → falta la tasa (el ahorro trae córdobas) (0.840953ms)
+  ✔ moto medida como gasto: gasto real menos la compra (0.898557ms)
+  ✔ marcas que casan con varias líneas → ambiguo, las nombra todas (0.68694ms)
+  ✔ el monto desempata: una sola línea de café de 30 (0.512667ms)
+  ✔ ninguna línea casa → falta el hecho, con las marcas (0.381654ms)
+  ✔ las marcas se leen tal cual: una palabra que no está en la línea no casa (0.534848ms)
+  ✔ el hecho no está asentado en la cuenta preguntada → falta cuenta (0.403437ms)
+  ✔ otra línea sin signo en la cuenta → falta saldo (0.45065ms)
+  ✔ sin dónde medirlo (ni cuenta, ni ahorro, ni gasto) → falta cuenta (0.265023ms)
+  ✔ sin marcas para hallar el hecho → falta el hecho (0.224362ms)
+  ✔ no modifica la entrada (1.998328ms)
+✔ forma 5 · el hecho que no ocurrió (26.993738ms)
 ▶ forma 6 · el cese
-  ✔ espécimen café es: 120 en la ventana → 40 por mes × 3 (3.284159ms)
-  ✔ espécimen café es sin signos: 120 en la ventana → 40 por mes × 3 (0.710359ms)
-  ✔ espécimen café en: 120 en la ventana → 40 por mes × 3 (0.502182ms)
-  ✔ espécimen café en sin signos: 120 en la ventana → 40 por mes × 3 (0.366456ms)
-  ✔ espécimen gimnasio es: tasa diaria × días hasta el 31 de diciembre (0.857481ms)
-  ✔ espécimen gimnasio es sin signos: tasa diaria × días hasta el 31 de diciembre (0.419511ms)
-  ✔ espécimen gimnasio en: tasa diaria × días hasta el 31 de diciembre (0.924177ms)
-  ✔ espécimen gimnasio en sin signos: tasa diaria × días hasta el 31 de diciembre (0.338782ms)
-  ✔ al mes (0.509461ms)
-  ✔ en un año (0.362449ms)
-  ✔ en dos semanas, con la tasa diaria (0.396719ms)
-  ✔ el libro no trae ese gasto → lo dice (0.373513ms)
-  ✔ sin horizonte → falta periodo (0.236504ms)
-  ✔ el libro no cubre la ventana entera → falta historial (0.28391ms)
-  ✔ gasto en dos monedas sin tasa → falta tasa (0.272833ms)
-  ✔ las líneas fuera de la ventana no cuentan (0.32487ms)
-  ✔ cese que no es de gasto («dejo de trabajar») queda fuera (0.272255ms)
-  ✔ cese en pasado («si hubiera dejado de…») queda fuera (0.994146ms)
-  ✔ plan futuro genérico («si guardo $50 al mes») sigue fuera (0.456436ms)
-✔ forma 6 · el cese (12.457474ms)
+  ✔ espécimen café es: 120 en la ventana → 40 por mes × 3 (4.16353ms)
+  ✔ espécimen café es sin signos: 120 en la ventana → 40 por mes × 3 (0.918244ms)
+  ✔ espécimen café en: 120 en la ventana → 40 por mes × 3 (0.628163ms)
+  ✔ espécimen café en sin signos: 120 en la ventana → 40 por mes × 3 (0.429878ms)
+  ✔ espécimen gimnasio es: tasa diaria × días hasta el 31 de diciembre (0.864308ms)
+  ✔ espécimen gimnasio es sin signos: tasa diaria × días hasta el 31 de diciembre (0.477244ms)
+  ✔ espécimen gimnasio en: tasa diaria × días hasta el 31 de diciembre (1.665412ms)
+  ✔ espécimen gimnasio en sin signos: tasa diaria × días hasta el 31 de diciembre (0.343264ms)
+  ✔ al mes (0.641717ms)
+  ✔ en un año (0.424465ms)
+  ✔ en dos semanas, con la tasa diaria (0.433841ms)
+  ✔ el libro no trae ese gasto → lo dice (0.47791ms)
+  ✔ sin horizonte → falta periodo (0.352125ms)
+  ✔ el libro no cubre la ventana entera → falta historial (0.257631ms)
+  ✔ gasto en dos monedas sin tasa → falta tasa (0.274578ms)
+  ✔ las líneas fuera de la ventana no cuentan (0.457105ms)
+  ✔ cese que no es de gasto («dejo de trabajar») queda fuera (0.360693ms)
+  ✔ cese en pasado («si hubiera dejado de…») queda fuera (0.107278ms)
+  ✔ plan futuro genérico («si guardo $50 al mes») sigue fuera (0.609359ms)
+✔ forma 6 · el cese (14.544176ms)
 ℹ tests 101
 ℹ suites 10
 ℹ pass 101
@@ -275,5 +273,5 @@ tsc --noEmit --strict --noUnusedLocals --target es2022 --module nodenext --modul
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 312.782426
+ℹ duration_ms 463.018221
 ```

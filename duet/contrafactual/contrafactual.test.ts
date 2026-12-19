@@ -89,9 +89,11 @@ describe('forma 1 · ahorro periódico', () => {
     assert.equal(r.real.disponible, false); // ahorro de noviembre en USD, sin tasa USD→NIO
   });
 
-  it('«pesos» sin cuenta que lo resuelva → falta moneda', () => {
-    const r = falta(responder(LIBRO, 'Si hubiera guardado 500 pesos al mes, ¿cuánto tendría a fin de mes?', O));
-    assert.deepEqual(datos(r), ['moneda']);
+  it('pesos en la forma 1: la cifra queda en PESOS y la real pide su tasa', () => {
+    const r = calc(responder(LIBRO, 'Si hubiera guardado 500 pesos al mes, ¿cuánto tendría a fin de mes?', O));
+    assert.deepEqual(r.hipotetica, { monto: 500, moneda: 'PESOS' });
+    assert.equal(r.real.disponible, false);
+    assert.match(r.real.motivo ?? '', /USD→PESOS/);
   });
 
   it('sin periodo: mes en curso hasta hoy, declarado', () => {
@@ -106,40 +108,41 @@ describe('forma 1 · ahorro periódico', () => {
 describe('forma 2 · depósito único a una cuenta nombrada', () => {
   for (const [nombre, q] of [['es', ESPECIMEN.depositoEs], ['en', ESPECIMEN.depositoEn]] as const) {
     for (const variante of [q, sinSignos(q)]) {
-      it(`espécimen ${nombre}${variante === q ? '' : ' sin signos'}: «pesos» con Chase en USD → se pregunta la moneda`, () => {
+      it(`espécimen ${nombre}${variante === q ? '' : ' sin signos'}: pesos sin tasa → falta la tasa PESOS→USD`, () => {
         const r = falta(responder(LIBRO, variante, O));
         assert.equal(r.forma, 'deposito_unico');
         assert.equal(r.idioma, nombre);
-        assert.deepEqual(datos(r), ['moneda']);
-        assert.match(r.faltantes[0].detalle, /Chase/);
-        assert.match(r.faltantes[0].detalle, /USD/);
+        assert.deepEqual(datos(r), ['tasa']);
+        assert.match(r.faltantes[0].detalle, /PESOS→USD/);
         assert.equal(r.supuesto.cuenta, 'Chase');
       });
     }
-    it(`espécimen ${nombre} con tasa PESOS→USD explícita en la entrada`, () => {
+    it(`espécimen ${nombre} con tasa dada`, () => {
       const r = calc(responder(LIBRO, q, { hoy: HOY, tasas: [{ de: 'PESOS', a: 'USD', tasa: 0.05 }] }));
       assert.deepEqual(r.real.cifra, { monto: 4150, moneda: 'USD' });
       assert.deepEqual(r.diferencia, { monto: 115, moneda: 'USD' });
       assert.deepEqual(r.hipotetica, { monto: 4265, moneda: 'USD' });
       assert.equal(r.supuesto.fecha_referencia, '2026-12-15');
-      assert.ok(r.declaraciones.some((d) => /PESOS→USD/.test(d)));
+      assert.ok(r.declaraciones.some((d) => d.includes('1 PESOS = 0.05 USD')));
     });
   }
 
-  it('«pesos» se resuelve por la moneda de la cuenta cuando es un peso (MXN)', () => {
+  it('«pesos» nunca se vuelve la moneda de la cuenta por sí solo, ni con la cuenta en MXN', () => {
     const libro: Linea[] = [
       { fecha: '2026-12-01', monto: 5000, moneda: 'MXN', tipo: 'ingreso', cuenta: 'Banco Demo MX' },
       { fecha: '2026-12-02', monto: 700, moneda: 'MXN', tipo: 'gasto', cuenta: 'Banco Demo MX' },
     ];
-    const r = calc(responder(libro, 'Si hubiera metido 2300 pesos, ¿cuánto tendría en mi cuenta de Banco Demo MX?', O));
-    assert.deepEqual(r.hipotetica, { monto: 6600, moneda: 'MXN' });
-    assert.equal(r.supuesto.moneda_deposito, 'MXN');
-    assert.ok(r.declaraciones.some((d) => d.includes('«Pesos» se leyó como MXN')));
+    const q = 'Si hubiera metido 2300 pesos, ¿cuánto tendría en mi cuenta de Banco Demo MX?';
+    const r = falta(responder(libro, q, O));
+    assert.deepEqual(datos(r), ['tasa']);
+    assert.match(r.faltantes[0].detalle, /PESOS→MXN/);
+    const c = calc(responder(libro, q, { hoy: HOY, tasas: [{ de: 'PESOS', a: 'MXN', tasa: 1 }] }));
+    assert.deepEqual(c.hipotetica, { monto: 6600, moneda: 'MXN' });
   });
 
-  it('«pesos» sin cuenta → se pregunta la moneda (y la cuenta)', () => {
+  it('pesos sin cuenta → falta la cuenta, no la moneda', () => {
     const r = falta(responder(LIBRO, 'Si hubiera metido 2300 pesos, ¿cuánto tendría?', O));
-    assert.deepEqual(datos(r).sort(), ['cuenta', 'moneda']);
+    assert.deepEqual(datos(r), ['cuenta']);
   });
 
   it('remesa sin dirección en la cuenta → falta saldo; recibida suma, enviada resta', () => {
