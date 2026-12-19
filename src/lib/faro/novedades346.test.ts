@@ -146,6 +146,10 @@ test("346 · el anuncio: una sola tarjeta, la grande más nueva sin ver", () => 
   // texto corto de las ventanas) también nació menor, así que la
   // grande más nueva sigue siendo la 923 y la expectativa no se
   // mueve; el pin queda re-fijado a la verdad del árbol en la 930.
+  // ENMIENDA 1.3.931: la cadena sigue — la 931 (el paquete de forma
+  // de Inspiration) también nació menor, así que la grande más
+  // nueva sigue siendo la 923 y la expectativa no se mueve; el pin
+  // queda re-fijado a la verdad del árbol en la 931.
   assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.923");
   // Desde la 342 (menor): la grande más nueva del tramo es una sola, no una pila.
   assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.923");

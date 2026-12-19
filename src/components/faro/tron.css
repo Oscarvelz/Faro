@@ -265,7 +265,9 @@ html[data-theme="tron"] .lens-corner.is-cobro[aria-pressed="true"] { box-shadow:
 [data-theme="tron"] .a2-tower-art defs linearGradient:nth-of-type(3) stop { stop-color: #ff9410; }
 [data-theme="tron"] .a2-tower-art defs linearGradient:nth-of-type(3) stop:first-child { stop-color: #ffd36a; }
 [data-theme="tron"] .a2-tower-art defs linearGradient:nth-of-type(4) stop { stop-color: #ffd98a; }
-[data-theme="tron"] .a2-tower-art .a2-lamp { fill: #fff1c8; filter: drop-shadow(0 0 5px #ffc23a) drop-shadow(0 0 12px rgba(255, 170, 40, .8)); animation: a2-amberflash 9s linear infinite; }
+/* 2026-12-18 (Oscar): sin el pulso ámbar de 9s — la luz va quieta en todos
+   los temas (ver advisor2.css); la lámpara queda encendida con su brillo. */
+[data-theme="tron"] .a2-tower-art .a2-lamp { fill: #fff1c8; filter: drop-shadow(0 0 5px #ffc23a) drop-shadow(0 0 12px rgba(255, 170, 40, .8)); }
 [data-theme="tron"] .a2-tower-art .a2-lantern { fill: rgba(255, 194, 58, .22); stroke: #ffc23a; }
 [data-theme="tron"] .a2-tower-art .a2-mullion { stroke: rgba(255, 194, 58, .7); }
 [data-theme="tron"] .a2-tower-art .a2-beam { mix-blend-mode: plus-lighter; }
@@ -274,7 +276,6 @@ html[data-theme="tron"] .lens-corner.is-cobro[aria-pressed="true"] { box-shadow:
 [data-theme="tron"] .a2-tower-art defs linearGradient:nth-of-type(3) stop:nth-child(3) { stop-opacity: .38; }
 [data-theme="tron"] .a2-tower-art defs linearGradient:nth-of-type(3) stop:nth-child(4) { stop-opacity: .14; }
 [data-theme="tron"] .a2-tower-art defs linearGradient:nth-of-type(4) stop:first-child { stop-color: #ffe7a8; stop-opacity: .7; }
-@keyframes a2-amberflash { 0%, 15%, 35%, 100% { transform: scale(1); } 25% { transform: scale(1.5); } }
 [data-theme="tron"] .a2-tower.is-short .a2-tower-art defs radialGradient stop { stop-color: #ff5a4a; }
 [data-theme="tron"] .a2-tower.is-short .a2-tower-art .a2-lamp { fill: #ffd0c8; filter: drop-shadow(0 0 6px #ff3a2e); }
 [data-theme="tron"] .a2-tower.is-short .a2-tower-art .a2-lantern { fill: rgba(255, 58, 46, .2); stroke: #ff5a4a; }
@@ -595,21 +596,16 @@ html[data-theme="tron"] .save-ledger {
 [data-theme="tron"] .save-seg { container-type: inline-size; }
 [data-theme="tron"] .save-seg strong { font-size: clamp(.5rem, 10.5cqi, .74rem); letter-spacing: .05em; white-space: nowrap; overflow: visible; text-overflow: clip; }
 
-/* Bank disc: a full identity disc. Spinning ring, bright temple glyph. */
+/* Bank disc: a full identity disc. Bright temple glyph.
+   2026-12-18 (Oscar): el anillo de arcos que giraba sin parar alrededor del
+   botón se retira — solo ese anillo; el círculo propio del botón (su disco
+   y su aro quieto) queda intacto. Rendimiento y calma. */
 [data-theme="tron"] .save-band .bank-tap { width: 44px !important; height: 44px !important; min-width: 44px !important; isolation: isolate; }
-[data-theme="tron"] .save-band .bank-tap::before {
-  content: ""; position: absolute; inset: -3px; border-radius: 50%; z-index: -1; pointer-events: none;
-  background: conic-gradient(from 0deg, transparent 0 8%, #3fd6f5 8% 30%, transparent 30% 50%, #ff9d2a 50% 72%, transparent 72%);
-  -webkit-mask: radial-gradient(circle, transparent 0 calc(70% - 3px), #000 calc(70% - 2px)); mask: radial-gradient(circle, transparent 0 calc(70% - 3px), #000 calc(70% - 2px));
-  filter: drop-shadow(0 0 4px #3fd6f5); animation: tron-disc-spin 7s linear infinite;
-}
 [data-theme="tron"] .save-band .bank-mark { width: 24px !important; height: 24px !important; filter: drop-shadow(0 0 2px #3fd6f5) drop-shadow(0 0 7px rgba(63, 214, 245, .8)); }
 [data-theme="tron"] .save-band .bank-mark :is(path, circle) { fill: #dffaff !important; }
 [data-theme="tron"] .save-band .bank-tap[aria-expanded="true"] .bank-mark :is(path, circle) { fill: #ffe2bd !important; }
 [data-theme="tron"] .save-band .bank-tap[aria-expanded="true"] .bank-mark { filter: drop-shadow(0 0 2px #ff9d2a) drop-shadow(0 0 7px rgba(255, 157, 42, .8)); }
 @keyframes tron-disc-spin { to { transform: rotate(360deg); } }
-html[data-hidden][data-theme="tron"] .bank-tap::before { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { [data-theme="tron"] .save-band .bank-tap::before { animation: none; } }
 
 /* New-account row: an upload bay on the Grid. */
 [data-theme="tron"] .bank-photo-btn {
@@ -1175,7 +1171,6 @@ html[data-hidden] .line-edit::before, html[data-hidden] .line-edit::after { anim
   background: radial-gradient(circle, #061014 58%, transparent 60%), conic-gradient(from 210deg, var(--sav), color-mix(in oklab, var(--sav) 15%, transparent) 40%, var(--sav-lite) 62%, color-mix(in oklab, var(--sav-lite) 15%, transparent) 85%, var(--sav)) !important;
   box-shadow: 0 0 12px color-mix(in oklab, var(--sav) 50%, transparent) !important;
 }
-[data-theme="tron"] .sav-scope .bank-tap::before { background: conic-gradient(from 0deg, transparent 0 8%, var(--sav) 8% 30%, transparent 30% 50%, var(--sav-lite) 50% 72%, transparent 72%); filter: drop-shadow(0 0 4px var(--sav)); }
 [data-theme="tron"] .sav-scope .bank-tap::after { box-shadow: 0 0 0 1.5px #efe6ff, 0 0 14px var(--sav) !important; }
 [data-theme="tron"] .sav-scope .bank-tap .bank-mark { filter: drop-shadow(0 0 2px var(--sav)) drop-shadow(0 0 7px color-mix(in oklab, var(--sav) 80%, transparent)); }
 [data-theme="tron"] .sav-scope .bank-tap .bank-mark :is(path, circle) { fill: #f3ecff !important; }

@@ -390,6 +390,36 @@ html:is([data-theme="ion"], [data-theme="ion-noche"], [data-theme="oscuro"], [da
 [data-theme="tron"] .debt-book .cobro-swap .cobro-file-head { color: #8aa6ae; }
 [data-theme="tron"] .debt-book .cobro-group > .cobro-card + .cobro-card { border-top-color: rgba(120, 225, 250, .1); }
 
+/* ---------- La cabeza del libro lleva tarjeta (Oscar, 2026-12-18) ----------
+   Balance neto, la cifra y la línea de ayuda flotaban sobre el fondo
+   (texto suelto). La cabeza viste la misma tarjeta que los grupos del
+   libro — misma forma en la base, en la noche y en Tron — y la línea
+   neta, cuando va sola (lado Debo, cara lectora), lleva la suya.
+   En Central la caja .debt-head es display:contents: no cambia nada. */
+.debt-head { display: contents; }
+.debt-book .debt-head {
+  display: grid; gap: 10px; padding: 12px 14px 14px;
+  border-radius: 18px; border: 1px solid color-mix(in oklab, var(--accent) 16%, var(--line));
+  background: color-mix(in oklab, var(--accent) 4%, color-mix(in oklab, var(--surface) 86%, var(--bg)));
+  box-shadow: inset 0 1px 0 color-mix(in oklab, white 14%, transparent);
+}
+.debt-book > .debt-net {
+  padding: 10px 14px;
+  border-radius: 18px; border: 1px solid color-mix(in oklab, var(--accent) 16%, var(--line));
+  background: color-mix(in oklab, var(--accent) 4%, color-mix(in oklab, var(--surface) 86%, var(--bg)));
+  box-shadow: inset 0 1px 0 color-mix(in oklab, white 14%, transparent);
+}
+.debt-book .debt-head .debt-net {
+  padding: 0 0 8px; border: 0; border-radius: 0; background: none; box-shadow: none;
+  border-bottom: 1px solid color-mix(in oklab, var(--fg) 10%, transparent);
+}
+html:is([data-theme="ion"], [data-theme="ion-noche"], [data-theme="oscuro"], [data-theme="oled"], [data-theme="tinta"], [data-theme="humo"], [data-theme="bosque"], [data-theme="oceano"], [data-theme="naturaleza"], [data-theme="sunset"], [data-theme="cyberpunk"]) .debt-book .debt-head,
+html:is([data-theme="ion"], [data-theme="ion-noche"], [data-theme="oscuro"], [data-theme="oled"], [data-theme="tinta"], [data-theme="humo"], [data-theme="bosque"], [data-theme="oceano"], [data-theme="naturaleza"], [data-theme="sunset"], [data-theme="cyberpunk"]) .debt-book > .debt-net { background: color-mix(in oklab, var(--accent) 5%, var(--surface)); }
+[data-theme="tron"] .debt-book .debt-head,
+[data-theme="tron"] .debt-book > .debt-net {
+  border-radius: 10px; background: rgba(17, 22, 25, .95); border-color: rgba(120, 225, 250, .16); box-shadow: inset 0 0 0 1px rgba(120, 225, 250, .04);
+}
+
 /* ---------- Debo → Cuotas · Préstamos: minimal tabs with presence (Libros only) ---------- */
 .debt-book .debo-tabs.is-lux {
   --tone: var(--owe); align-items: stretch; gap: 0; padding: 0 4px; margin: 0;

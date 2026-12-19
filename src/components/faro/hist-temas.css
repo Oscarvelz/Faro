@@ -298,6 +298,27 @@
 }
 [data-theme="tron"] .hist-tool-btn.is-on { border-color: var(--t-teal); color: var(--t-teal-hot); }
 
+/* La ventana de confirmación en Tron (Oscar, 2026-12-18: «Ventanas así
+   deben pasar por la ley de envoltorio todavía. No se ve del todo
+   premium»): solo la de peligro tenía traje de Tron; la común quedaba
+   con el de la casa genérica — radio de 30px, degradado suave y el halo
+   (.ask-glow) derramado desde la esquina del sello, luz sin oficio en
+   este tema. Ahora viste como su hermana de peligro y como los paneles
+   del tema: acero gunmetal, filete teal, radio de 6px en ventana, sello
+   y botones, y sin halo. Esta cura es solo el traje del tema: no toca
+   la composición. (El cuerpo centrado de 1.3.409 quedó revertido por
+   Oscar el 2026-12-18: cuerpo a la izquierda en párrafos cortos, y
+   esa parte vive en la ola 1.3.930 de Canon, no aquí.) */
+[data-theme="tron"] .ask {
+  background: var(--t-steel);
+  border-color: rgba(120, 225, 250, .16);
+  border-radius: 6px;
+  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(120, 225, 250, .04);
+}
+[data-theme="tron"] .ask-glow { display: none; }
+[data-theme="tron"] .ask-seal { border-radius: 6px; }
+[data-theme="tron"] .ask-btn { border-radius: 6px; }
+
 /* La puerta: la losa de gunmetal de Eliminar lleva el borde en rojo Ares —
    tenue en reposo, completo solo cuando el correo escrito arma el botón. Y la
    historia más rara de Tron, el segundo ciclo de luz que persigue al primero,

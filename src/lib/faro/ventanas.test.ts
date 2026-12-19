@@ -107,12 +107,17 @@ describe("el registro de ventanas — ninguna ventana nace fuera del sistema", (
   });
 
   it("las entradas (punto 5): la decisión se asienta en el centro; la hoja de trabajo sube", () => {
-    // Las ventanas de decisión NACEN en el centro: desvanecido + asentada (scale),
+    // Las ventanas de decisión NACEN en el centro: asentada (scale),
     // sin viaje vertical. ask-rise sirve a .ask y a la ficha de persona (debt-person).
-    assert.match(allCss, /@keyframes ask-rise \{ from \{ opacity: 0; transform: scale\(0\.97\); \} \}/);
+    // RE-FIJADO 1.3.931: la opacidad salió de ask-rise y modal-in con la
+    // pieza 7 del paquete de Inspiration (ninguna ventana confía su
+    // opacidad a una animación: es la cura de la hoja transparente que
+    // Oscar reportó en vivo); las entradas de decisión son solo
+    // transformadas. xp-up conserva la suya: el paquete no la tocó.
+    assert.match(allCss, /@keyframes ask-rise \{ from \{ transform: scale\(0\.97\); \} \}/);
     assert.ok(!/@keyframes ask-rise[^}]*translateY/.test(allCss), "ask-rise ya no viaja desde abajo");
     assert.match(allCss, /@keyframes xp-up \{ from \{ transform: scale\(0\.97\); opacity: 0; \} \}/);
-    assert.match(allCss, /@keyframes modal-in \{ from \{ opacity: 0; transform: scale\(0\.97\); \} \}/);
+    assert.match(allCss, /@keyframes modal-in \{ from \{ transform: scale\(0\.97\); \} \}/);
     // Las hojas altas de trabajo conservan su subida — a su tamaño les queda bien.
     for (const [name, file] of [["fit-rise", "fit-form.css"], ["imp-up", "bank.css"], ["scn-up", "scan.css"], ["stm-up", "stmt.css"]] as const) {
       const css = fs.readFileSync(path.join(root, "components/faro", file), "utf8");

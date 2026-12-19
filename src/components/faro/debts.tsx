@@ -90,7 +90,7 @@ function takeHello(side: DebtSide): boolean {
   helloSide = null;
   return true;
 }
-const HELLO: Record<DebtSide, string> = { owe: ".debo-tab", owed: ".debt-book > .cobro-swap > .cobro-top, .debt-book .cobro-group" };
+const HELLO: Record<DebtSide, string> = { owe: ".debo-tab", owed: ".debt-book .cobro-top, .debt-book .cobro-group" };
 
 export function DebtScale({ value, onPick, top = false }: { value: DebtSide | null; onPick: (side: DebtSide) => void; top?: boolean }) {
   const { session, fmt } = useFaro();
@@ -411,6 +411,14 @@ export function OwedSide({ libros = false, dir }: { libros?: boolean; dir?: numb
   };
   return (
     <div className="cobro-swap" data-dir={dir} data-anchor={libros ? "debt-owed" : "cobros-in"}>
+      {/* 2026-12-18 (Oscar, ley de envoltorio): en Libros la cabeza del
+          libro (Balance neto, la cifra, la línea de ayuda) flotaba sin
+          tarjeta sobre el fondo. Ahora vive en .debt-head, una tarjeta
+          con la forma de los grupos del libro; la línea neta se mudó
+          aquí desde DebtsBook. En Central (libros = false) la caja es
+          display:contents y la vista queda como estaba. */}
+      <div className="debt-head">
+        {libros ? <NetLine /> : null}
       <div className="cobro-top">
         <div><strong className="num" data-anchor="owed-total">{fmt(sums.left + rwSum.total)}</strong></div>
         {libros ? (
@@ -437,6 +445,7 @@ export function OwedSide({ libros = false, dir }: { libros?: boolean; dir?: numb
         [`${rwSum.count} ${lang === "en" ? (rwSum.count === 1 ? "card" : "cards") : (rwSum.count === 1 ? "tarjeta" : "tarjetas")}`],
         [{ num: fmt(rwSum.total) }, lang === "en" ? "in card rewards" : "en recompensas"],
       ] : null} />
+      </div>
       {draft ? <LoanForm mode="lend" parkKey="loan-new:lend" onCancel={() => setDraft(false)} onSave={save} /> : null}
       {(() => {
         const row = editFor ? active.find((r) => r.id === editFor) : null;
@@ -644,6 +653,9 @@ export function OweBook() {
   };
   return (
     <>
+      {/* La línea neta encabeza también este lado, con su tarjeta
+          (la monta OwedSide dentro de .debt-head; aquí va sola). */}
+      <NetLine />
       <div className="debo-tabs is-lux" role="tablist" data-anchor="debt-owe-tabs" data-on={tab} data-lit={flip ? (flip.n % 2 ? "a" : "b") : undefined} ref={tabsRef}>
         <i className="debo-ink" aria-hidden />
         <span className="debo-tab" data-on={tab === "dues" || undefined}>
@@ -698,7 +710,6 @@ export function DebtBook({ side }: { side: DebtSide }) {
   }, [side]);
   return (
     <div className="debt-book" data-side={side} ref={box}>
-      <NetLine />
       {side === "owed" ? <OwedSide libros /> : <OweBook />}
     </div>
   );

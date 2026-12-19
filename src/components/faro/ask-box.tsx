@@ -69,8 +69,10 @@
  * emitido resuelva a un tema con ruta.
  */
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Compass, CreditCard, History, LogIn, LogOut, PiggyBank, Scale, Send, Settings, ThumbsDown, ThumbsUp, Wallet, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Compass, CreditCard, Flag, History, Hourglass, LogIn, LogOut, PiggyBank, Scale, Send, Settings, Shield, ThumbsDown, ThumbsUp, Wallet, X } from "lucide-react";
 import { answerBankQuestion, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
+import { cabezaOidoCargar, cabezaOidoLista, type PesosOido } from "@/lib/faro/cabeza-oido";
+import { cabezaCiudadanoCargar, cabezaCiudadanoLista, type PesosCiudadano } from "@/lib/faro/cabeza-ciudadano";
 import { appendEntry, askRecordOf, entryDateLabel, entryFromResult, latestOfKey } from "@/lib/faro/askrecord";
 import type { AskEntry } from "@/lib/faro/types";
 import { AskRecordPage } from "./ask-record";
@@ -216,6 +218,32 @@ export function AskBox() {
   const [oidoListo, setOidoListo] = useState(() => oidoInstalado());
   const [oidoNuevo, setOidoNuevo] = useState(false);
   useEffect(() => { if (oidoListo && session) void oidoNuevoDisponible().then(setOidoNuevo); }, [oidoListo, session]);
+  // LA CABEZA OÍDO DEL TRASLADO (1.3.925): sus pesos viven en
+  // un activo perezoso fuera del precache; la caja los pide
+  // una vez al abrir y la cabeza vota en memoria desde ahí.
+  // Sin red o sin activo, la cabeza no vota y nada cambia.
+  useEffect(() => {
+    if (!session || cabezaOidoLista()) return;
+    let viva = true;
+    fetch(new URL("./cabeza-oido/pesos.json", document.baseURI).href)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((p) => { if (viva && p) cabezaOidoCargar(p as PesosOido); })
+      .catch(() => { /* sin cabeza: la puerta queda como siempre */ });
+    return () => { viva = false; };
+  }, [session]);
+  // LA CABEZA CIUDADANO DEL TRASLADO: el resolvedor de
+  // nombres; sus pesos viajan como activo perezoso fuera
+  // del precache, igual que los del OÍDO. Sin activo, no
+  // vota y la cascada resuelve como siempre.
+  useEffect(() => {
+    if (!session || cabezaCiudadanoLista()) return;
+    let viva = true;
+    fetch(new URL("./cabeza-ciudadano/pesos.json", document.baseURI).href)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((p) => { if (viva && p) cabezaCiudadanoCargar(p as PesosCiudadano); })
+      .catch(() => { /* sin cabeza: la resolución queda como siempre */ });
+    return () => { viva = false; };
+  }, [session]);
   const oidoTurno = useRef(0);
   const [caps, setCaps] = useState(false);
   // 1.3.412: el acordeón de la descripción — qué grupo está abierto
@@ -1434,11 +1462,23 @@ export function AskBox() {
                  nace de la palabra que el motor ya escribio; lo que no
                  se reconoce queda neutro, sin inventar direccion. */
               const w = p.label.toLowerCase();
+              /* CADA CATEGORÍA CON EL ICONO DE SU FAMILIA (Oscar,
+                 2026-12-18, sobre su foto de la resta de gustos:
+                 «Apartado del saldo» y «Colchón por cubrir» salían
+                 con el mismo cerdito): el mismo icono solo viste a
+                 una familia. El colchón es Emergencia (Shield),
+                 el retiro es Retiro (Hourglass) y la meta es Meta
+                 (Flag) — los mismos emparejamientos que los
+                 segmentos de Ahorros ya usan en shell.tsx; el
+                 cerdito queda para lo apartado y lo ahorrado. */
               const kind = /^(entró|entra|ingreso|in\b|income|received)/.test(w) ? "in"
                 : /^(salió|sale|gasto|gast|out\b|spent|expense)/.test(w) ? "out"
-                : /(ahorr|apart|colchón|retiro|sav|cushion|retirement)/.test(w) ? "save"
+                : /(colchón|cushion)/.test(w) ? "cushion"
+                : /(retiro|retirement)/.test(w) ? "retire"
+                : /\b(meta|goal)\b/.test(w) ? "goal"
+                : /(ahorr|apart|sav)/.test(w) ? "save"
                 : /(queda|quedó|libre|left|free|saldo|balance)/.test(w) ? "left" : "plain";
-              const PIcon = kind === "in" ? LogIn : kind === "out" ? LogOut : kind === "save" ? PiggyBank : kind === "left" ? Scale : Wallet;
+              const PIcon = kind === "in" ? LogIn : kind === "out" ? LogOut : kind === "cushion" ? Shield : kind === "retire" ? Hourglass : kind === "goal" ? Flag : kind === "save" ? PiggyBank : kind === "left" ? Scale : Wallet;
               return (
               <div key={i} className={`ask-piece panel-fact is-${kind}`}>
                 <span className="panel-fact-ic"><PIcon aria-hidden /></span>

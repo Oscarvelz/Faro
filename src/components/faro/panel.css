@@ -459,6 +459,15 @@
 .panel-fact.is-in .panel-fact-ic { background: color-mix(in srgb, var(--good, #1b5e43) 16%, transparent); color: var(--good, #1b5e43); }
 .panel-fact.is-out .panel-fact-ic { background: color-mix(in srgb, var(--bad, #8d3a32) 14%, transparent); color: var(--bad, #8d3a32); }
 .panel-fact.is-save .panel-fact-ic { background: color-mix(in srgb, var(--warn, #8a5a12) 16%, transparent); color: var(--warn, #8a5a12); }
+/* Las familias nuevas de la resta (ask-box, 2026-12-18) visten su pastilla
+   como las demás: Oscar, sobre la foto: «al icono del colchón le hace falta
+   lo que hace que el icono se vea más completo afuera; el Shield por sí
+   solo no hace el trabajo que hacen los que están arriba». Cada una con el
+   color de su bolsa en la casa (la paleta de area-advice): emergencia
+   azul acero, retiro verde azulado, meta verde salvia. */
+.panel-fact.is-cushion .panel-fact-ic { background: color-mix(in srgb, #7aa2c4 16%, transparent); color: #7aa2c4; }
+.panel-fact.is-retire .panel-fact-ic { background: color-mix(in srgb, #72b4b2 16%, transparent); color: #72b4b2; }
+.panel-fact.is-goal .panel-fact-ic { background: color-mix(in srgb, #8fb9a6 16%, transparent); color: #8fb9a6; }
 .panel-fact-label { font-size: .95rem; color: var(--fg, #1c1917); }
 .panel-fact-val { margin-left: auto; font-size: .98rem; }
 /* Los montos llevan el color de su dirección (fallo de Oscar,

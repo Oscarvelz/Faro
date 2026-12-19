@@ -145,9 +145,45 @@ export function DayField({ value, onChange, min, max }: { value: string; onChang
   );
 }
 
+/**
+ * El menú de un selector abierto se ve entero o no cuenta como abierto
+ * (Oscar, 2026-12-18, sobre su foto de Revisar: el selector de casa de una
+ * tarjeta baja abría hacia abajo y el menú quedaba cortado por el pie de
+ * la hoja: «no permite ver del todo el menú»). La medida se toma contra
+ * la caja que rueda (la misma búsqueda del DayField): si abajo no cabe y
+ * arriba hay más sitio, el menú abre hacia arriba; si en ningún lado
+ * cabe entero, se acorta hasta caber y rueda por dentro. Dirección y
+ * contenido no cambian nunca: solo el lado y, en el peor caso, el alto.
+ */
+function useMenuPlace(open: boolean, ref: { current: HTMLDivElement | null }, count: number) {
+  const [place, setPlace] = useState<{ up: boolean; maxH: number } | null>(null);
+  useLayoutEffect(() => {
+    if (!open) { setPlace(null); return; }
+    const root = ref.current;
+    const btn = root?.querySelector<HTMLElement>(".theme-select-btn");
+    if (!root || !btn) return;
+    let sc: HTMLElement | null = root.parentElement;
+    while (sc && !/(auto|scroll)/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
+    const top = sc ? sc.getBoundingClientRect().top : 0;
+    const bottom = sc ? sc.getBoundingClientRect().bottom : window.innerHeight;
+    const br = btn.getBoundingClientRect();
+    const want = Math.min(240, count * 42 + 14);
+    const below = bottom - br.bottom - 8;
+    const above = br.top - top - 8;
+    // La lógica de Oscar (2026-12-18, sobre su foto): si abajo se corta,
+    // se muestra hacia arriba. Solo si arriba tampoco hay sitio vuelve
+    // abajo, acortado a lo que quepa.
+    if (below >= want) setPlace({ up: false, maxH: 240 });
+    else if (above >= 120) setPlace({ up: true, maxH: Math.min(240, above) });
+    else setPlace({ up: false, maxH: Math.max(120, Math.min(240, below)) });
+  }, [open, count]);
+  return place;
+}
+
 export function ThemeSelect({ value, onChange, options }: { value: string; onChange: (value: string) => void; options: { value: string; label: string }[] }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const place = useMenuPlace(open, ref, options.length);
   useEffect(() => {
     if (!open) return;
     const close = (e: PointerEvent) => {
@@ -159,13 +195,13 @@ export function ThemeSelect({ value, onChange, options }: { value: string; onCha
   }, [open]);
   const current = options.find((o) => o.value === value);
   return (
-    <div className="theme-select" ref={ref}>
+    <div className={`theme-select${place?.up ? " is-up" : ""}`} ref={ref}>
       <button type="button" className="theme-select-btn" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
         <span>{current?.label || "—"}</span>
         <ChevronDown className={open ? "size-4 fold-chev is-open" : "size-4 fold-chev"} />
       </button>
       {open ? (
-        <div className="theme-select-menu" role="listbox">
+        <div className="theme-select-menu" role="listbox" style={place ? { maxHeight: place.maxH } : undefined}>
           {options.map((o) => (
             <button key={o.value || "empty"} type="button" role="option" aria-selected={o.value === value} onClick={() => { onChange(o.value); setOpen(false); }}>
               {o.label || "—"}
@@ -185,6 +221,7 @@ export function ThemeSelect({ value, onChange, options }: { value: string; onCha
 export function MarkSelect({ value, onChange, options }: { value: string; onChange: (value: string) => void; options: { value: string; label: string; mark?: ReactNode }[] }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const place = useMenuPlace(open, ref, options.length);
   useEffect(() => {
     if (!open) return;
     const close = (e: PointerEvent) => {
@@ -196,13 +233,13 @@ export function MarkSelect({ value, onChange, options }: { value: string; onChan
   }, [open]);
   const current = options.find((o) => o.value === value);
   return (
-    <div className="theme-select theme-select--mark" ref={ref}>
+    <div className={`theme-select theme-select--mark${place?.up ? " is-up" : ""}`} ref={ref}>
       <button type="button" className="theme-select-btn" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
         <span className="ts-face">{current?.mark}<span className="ts-txt">{current?.label || "—"}</span></span>
         <ChevronDown className={open ? "size-4 fold-chev is-open" : "size-4 fold-chev"} />
       </button>
       {open ? (
-        <div className="theme-select-menu" role="listbox">
+        <div className="theme-select-menu" role="listbox" style={place ? { maxHeight: place.maxH } : undefined}>
           {options.map((o) => (
             <button key={o.value || "empty"} type="button" role="option" aria-selected={o.value === value} onClick={() => { onChange(o.value); setOpen(false); }}>
               <span className="ts-face">{o.mark}<span className="ts-txt">{o.label || "—"}</span></span>

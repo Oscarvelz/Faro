@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.931",
+    date: "2026-12-18",
+    level: "menor",
+    topic: "novedades",
+    title: { es: "Arreglos de forma en varias pantallas", en: "Look-and-feel fixes across several screens" },
+    points: {
+      es: [
+        "Los menús de los selectores bajos se abren ahora hacia arriba y ya no se salen de la pantalla; el interruptor de la revisión ya no se sale de su tarjeta.",
+        "Las ventanas ya no aparecen transparentes por un instante al abrirse, y en el tema Tron la ventana de confirmación lleva el mismo traje de acero que las demás.",
+      ],
+      en: [
+        "Menus on low selectors now open upward and stay on screen; the review toggle no longer sticks out of its card.",
+        "Windows no longer flash transparent for an instant as they open, and in the Tron theme the confirmation window wears the same steel suit as the rest.",
+      ],
+    },
+  },
+  {
     version: "1.3.930",
     date: "2026-12-18",
     level: "menor",

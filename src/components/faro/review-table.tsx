@@ -322,10 +322,16 @@ export function ReviewTable({ onClose }: { onClose: () => void }) {
                   <input className="field rev-note" value={d.note} placeholder={L(lang, "Nota", "Note")} aria-label={L(lang, "Nota", "Note")} onChange={(e) => patch(d.id, { note: e.target.value })} />
                 </div>
                 {full ? (
-                  <label className="rev-remember">
+                  /* 2026-12-18 (Oscar): esto era un <label>, y la etiqueta
+                     reenviaba al interruptor cualquier toque sobre su
+                     texto: el check se movía desde fuera de su botón.
+                     Su regla: el toque que cambia un check cae en el
+                     check, no fuera. La fila es ahora una caja muda y
+                     solo el botón cambia. */
+                  <div className="rev-remember">
                     <button type="button" role="switch" aria-checked={rememberOn(d)} className="scn-switch is-small" aria-label={L(lang, "Recordar esta tienda así", "Remember this store this way")} onClick={() => setRemember((r) => ({ ...r, [d.id]: !rememberOn(d) }))}><i /></button>
                     <span>{L(lang, "Recordar esta tienda así", "Remember this store this way")}</span>
-                  </label>
+                  </div>
                 ) : null}
                 {missing.map((f) => (
                   <p key={f} className="rev-missing">{L(lang, MISSING_PHRASE[f]![0], MISSING_PHRASE[f]![1])}</p>

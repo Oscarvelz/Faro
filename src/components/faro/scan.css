@@ -57,7 +57,7 @@
   transform-origin: top right; animation: scn-pop .16s cubic-bezier(.22, 1, .36, 1) both;
 }
 .scn-pop.is-up { transform-origin: bottom right; }
-@keyframes scn-pop { from { opacity: 0; transform: scale(.94); } }
+@keyframes scn-pop { from { transform: scale(.94); } }
 .scn-opt {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 46px; min-width: 0; padding: 0 8px; border-radius: 13px;
   border: 1px solid color-mix(in oklab, var(--scn) 30%, transparent); background: color-mix(in oklab, var(--scn) 9%, transparent); color: var(--fg);
@@ -73,15 +73,26 @@
   /* Oscar's center law (2026-11-10): centered at every width. */
   --scn: #72b4b2; --amb: #e3a63a; position: fixed; inset: 0; z-index: 70; display: grid; align-items: center; justify-items: center;
   padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); background: color-mix(in oklab, #05080c 46%, transparent);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: scn-fade .2s ease both;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  /* 2026-12-18 (Oscar, en vivo): la hoja de Revisar se le quedó
+     TRANSPARENTE, viva al toque, hasta que le dio Cancelar. La causa
+     vive aquí: este velo es el PADRE de la hoja y su entrada era un
+     desvanecido de opacidad (scn-fade); la opacidad de un padre se
+     aplica a todo lo que lleva dentro, así que si esa animación de
+     0,2s se congela a mitad de camino (un teléfono cargado puede
+     dejar una animación quieta), la hoja entera hereda la
+     semitransparencia y responde igual, porque la opacidad no
+     bloquea toques. Regla que queda para toda ventana de la casa:
+     ninguna ventana confía su opacidad a una animación; las entradas
+     se mueven (subida, asentada) pero no se desvanecen. El velo nace
+     puesto; la subida de la hoja le da la entrada. */
 }
 .scn-sheet {
   display: flex; flex-direction: column; width: min(560px, 100%); max-height: calc(100dvh - 16px - env(safe-area-inset-bottom));
   border-radius: 26px; color: var(--fg); background: var(--surface); border: 1px solid color-mix(in oklab, var(--scn) 40%, var(--line));
   box-shadow: 0 24px 60px -18px rgba(0, 0, 0, .55); overflow: hidden; animation: scn-up .3s cubic-bezier(.22, 1, .36, 1) both; container-type: inline-size;
 }
-@keyframes scn-fade { from { opacity: 0; } }
-@keyframes scn-up { from { transform: translateY(20px); opacity: 0; } }
+@keyframes scn-up { from { transform: translateY(20px); } }
 .scn-head { flex: none; display: grid; grid-template-columns: 34px minmax(0, 1fr) 34px; gap: 10px; align-items: center; padding: 12px 14px 10px; border-bottom: 1px solid color-mix(in oklab, var(--fg) 8%, transparent); }
 .scn-badge { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: color-mix(in oklab, var(--scn) 18%, var(--surface)); color: var(--scn); }
 .scn-badge svg { width: 17px; height: 17px; }
@@ -141,7 +152,14 @@
 .scn-del { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
 .scn-del svg { width: 16px; height: 16px; }
 .scn-del:active { color: var(--bad); }
-.scn-switch { width: 40px; height: 24px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in oklab, var(--fg) 8%, transparent); padding: 0; position: relative; cursor: pointer; }
+/* 2026-12-18 (Oscar, sobre su foto de Revisar): «el botón de selector se
+   sale de su lugar». La fila rev-r1 es flex y el interruptor no tenía
+   flex: none: bajo presión (concepto largo + papelera) su pista se
+   encogía de 40 a 29,8px y la perilla, puesta para la pista entera,
+   salía 7,2px por la derecha sobre el campo del concepto. La variante
+   is-small ya llevaba flex: none; la base lo recibe también: un
+   interruptor nunca se encoge. */
+.scn-switch { width: 40px; height: 24px; flex: none; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in oklab, var(--fg) 8%, transparent); padding: 0; position: relative; cursor: pointer; }
 .scn-switch i { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--muted); transition: transform .18s, background-color .18s; }
 .scn-switch[aria-checked="true"] { background: color-mix(in oklab, var(--scn) 40%, transparent); border-color: var(--scn); }
 .scn-switch[aria-checked="true"] i { transform: translateX(16px); background: var(--scn); }
@@ -210,8 +228,20 @@ img.scn-mk { object-fit: cover; }
 }
 .rev-missing { margin: 0; font-size: min(.78rem, 3.7cqi); color: var(--bad); }
 .rev-dup { margin: 0; font-size: min(.78rem, 3.7cqi); color: var(--amb); }
-.rev-sign { display: inline-flex; flex: none; border: 1px solid color-mix(in oklab, var(--bad) 45%, transparent); border-radius: 11px; overflow: hidden; }
-.rev-sign button { border: 0; background: transparent; color: var(--fg); font: inherit; font-size: min(.82rem, 3.8cqi); font-weight: 580; padding: 0 12px; height: 40px; cursor: pointer; }
+/* 2026-12-18 (Oscar, sobre la foto de esta hoja: «Pregúntate si esta
+   imagen necesita ley de envoltorio y te darás cuenta que sí»): el
+   selector Entra/Sale caía a su propia línea a ancho de contenido y
+   dejaba el resto de la línea vacío, contra la proporción medida de
+   sus filas hermanas, que llenan la suya. Ahora crece como ellas: si
+   comparte la línea ocupa lo que queda, y si cae solo, la llena.
+   Segunda palabra de Oscar, la misma noche: «Entra y Sale no tienen
+   botón propio, se ven raro. Deberían tener su propio botón». El grupo
+   deja de ser un marco compartido con dos palabras desnudas: cada
+   palabra es su propio botón enmarcado, con la gramática de los campos
+   de su fila (Sin casa y Nota son dos marcos con su hueco), y el rojo
+   de lo que falta lo lleva cada botón. */
+.rev-sign { display: flex; flex: 1 1 160px; gap: 8px; }
+.rev-sign button { flex: 1 1 0; border: 1px solid color-mix(in oklab, var(--bad) 45%, transparent); border-radius: 11px; background: color-mix(in oklab, var(--fg) 4%, var(--surface)); color: var(--fg); font: inherit; font-size: min(.82rem, 3.8cqi); font-weight: 580; padding: 0 12px; height: 40px; cursor: pointer; }
 .rev-sign button.is-on { background: color-mix(in oklab, var(--scn) 35%, transparent); }
 .rev-remember { display: flex; align-items: center; gap: 8px; font-size: min(.8rem, 3.7cqi); color: var(--muted); cursor: pointer; }
 .scn-switch.is-small { width: 34px; height: 20px; flex: none; }
@@ -235,6 +265,10 @@ img.scn-mk { object-fit: cover; }
 .rev-foot { grid-template-columns: 1fr 1fr; }
 .rev-totals { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: min(.84rem, 3.9cqi); color: var(--muted); }
 .rev-totals b { color: var(--fg); font-variant-numeric: tabular-nums; }
+/* 2026-12-18 (la misma pasada de la ley): los totales del pie eran texto
+   suelto sobre el fondo del pie; cada total viste su píldora, como las
+   cifras de la casa, con la etiqueta en voz baja y la cifra en firme. */
+.rev-total { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in oklab, var(--fg) 4%, transparent); }
 [data-theme="tron"] .rev-row { background: color-mix(in oklab, #1c2328 70%, var(--surface)); border-color: color-mix(in oklab, var(--scn) 22%, transparent); }
 [data-theme="cyberpunk"] .rev-row { border-radius: 3px; }
 

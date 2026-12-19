@@ -127,6 +127,8 @@
   .app-frame:not(.is-split) .swipe-pane .debt-book .cobro-swap { display: block; columns: 2; column-gap: 20px; }
   .app-frame:not(.is-split) .swipe-pane .debt-book .cobro-swap > * { break-inside: avoid; margin: 0 0 12px; }
   .app-frame:not(.is-split) .swipe-pane .debt-book .cobro-swap > :is(.cobro-top, .debo-sum) { column-span: all; }
+  /* La cabeza del libro (2026-12-18) abarca las dos columnas como antes su cifra y su línea. */
+  .app-frame:not(.is-split) .swipe-pane .debt-book .cobro-swap > .debt-head { column-span: all; }
 
   /* Pen and mouse: rows answer the hover, so the S-Pen shows which row a tap will open. */
   @media (any-hover: hover) {

@@ -903,6 +903,17 @@ html:is([data-theme="oscuro"], [data-theme="oled"], [data-theme="naturaleza"], [
 .debo-sum-bit[hidden] { display: none; }
 .debo-sum-bit:not([hidden]) ~ .debo-sum-bit:not([hidden])::before { content: "·"; margin: 0 .45em; color: var(--faint); }
 .debo-sum b.num { font-weight: 680; color: var(--fg); }
+/* Línea roja (Oscar, 2026-12-18, sobre su foto de la línea de ayuda):
+   la ayuda cerraba esta fila fuera del centro de la tinta — alta en
+   su teléfono, baja en el banco. La ley de la casa ya centra toda
+   ayuda en su caja de línea (.hint:not(...) con align-self: center),
+   y la medida del banco, con la línea sobre la foto, dice que la
+   fila, la caja y el botón se centran en 426,0 mientras la tinta de
+   esta letra vive en 424,5: la ayuda queda 1,5px bajo la tinta. El
+   empujón va en `translate`, la propiedad que la ley del transform
+   no toca — la misma herramienta de la cura de la cabecera de las
+   hojas (scan.css). */
+.debo-sum .ftip { translate: 0 -0.13em; }
 .debo-sum.is-empty { color: var(--faint); }
 .debo-sum > .hint, .debo-sum > :last-child:not(.debo-sum-bit) { margin-left: 5px; flex: none; align-self: center; }
 /* Cobros date pickers (Nov 3): the open picker's branch rises above the chart and person cards that follow it. */
@@ -1608,6 +1619,8 @@ html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-t
 .theme-select { position: relative; }
 .theme-select-btn { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; }
 .theme-select-menu { position: absolute; z-index: 40; left: 0; right: 0; top: calc(100% + 6px); max-height: 240px; overflow: auto; display: grid; gap: 2px; padding: 6px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 16px 36px color-mix(in oklab, var(--fg) 16%, transparent); }
+/* El menú que no cabe abajo abre arriba (useMenuPlace en line-form.tsx). */
+.theme-select.is-up .theme-select-menu { top: auto; bottom: calc(100% + 6px); box-shadow: 0 -16px 36px color-mix(in oklab, var(--fg) 16%, transparent); }
 .theme-select-menu button { width: 100%; min-height: 40px; border: 0; border-radius: 12px; background: transparent; color: var(--fg); font: inherit; text-align: left; padding: 0 12px; }
 .theme-select-menu button[aria-selected="true"] { background: var(--accent); color: var(--accent-fg); }
 /* 1.3.156: the mark-bearing select («Pagado con») — face = plate + label, in the list and on the closed field. */
@@ -2257,7 +2270,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, .app-frame *::-webkit-scrollba
    2026-11-10, «Windows» line): a decision window sits at the precise center
    of the screen at every width — the WINDOW moves, never its buttons or its
    design. PersonSheet (.debt-person-back) rides this same scrim. */
-.ask-back { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px 14px calc(18px + env(safe-area-inset-bottom)); background: color-mix(in oklab, #04070a 58%, transparent); backdrop-filter: blur(6px) saturate(1.1); -webkit-backdrop-filter: blur(6px) saturate(1.1); animation: ask-fade .22s ease-out both; }
+.ask-back { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px 14px calc(18px + env(safe-area-inset-bottom)); background: color-mix(in oklab, #04070a 58%, transparent); backdrop-filter: blur(6px) saturate(1.1); -webkit-backdrop-filter: blur(6px) saturate(1.1); /* Sin desvanecido: la regla de la hoja (scan.css, 2026-12-18) — ninguna ventana confía su opacidad a una animación. */ }
 /* Kept for the exit dialog's call site (provider.tsx passes center: true);
    centering is now the scrim's only placement, so the flag is a no-op. */
 .ask-back.is-center { place-items: center; }
@@ -2300,14 +2313,16 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, .app-frame *::-webkit-scrollba
 .ask-btn.is-quiet { background: color-mix(in oklab, var(--fg) 6%, transparent); color: var(--fg); border-color: var(--line); }
 .ask-btn.is-go { background: var(--accent); color: var(--accent-fg); }
 .ask-btn.is-danger { background: var(--bad); color: var(--bg); }
-@keyframes ask-fade { from { opacity: 0; } }
 /* La entrada asentada (Oscar, chat de ventanas, 2026-11-11): las ventanas de decisión
    viven en el centro y ahora también NACEN en el centro — un desvanecido con una
    asentada leve (scale), sin viajar desde abajo. Las hojas altas de trabajo
-   (selectores, importación, escaneo) conservan su subida: a su tamaño les queda bien. */
-@keyframes ask-rise { from { opacity: 0; transform: scale(0.97); } }
+   (selectores, importación, escaneo) conservan su subida: a su tamaño les queda bien.
+   Enmienda 2026-12-18 (el bug de la hoja transparente): la asentada se queda,
+   el desvanecido se va; ninguna ventana confía su opacidad a una animación,
+   porque una animación congelada a mitad deja la ventana semitransparente. */
+@keyframes ask-rise { from { transform: scale(0.97); } }
 .modal { animation: modal-in 0.18s cubic-bezier(0.22, 1, 0.36, 1) both; }
-@keyframes modal-in { from { opacity: 0; transform: scale(0.97); } }
+@keyframes modal-in { from { transform: scale(0.97); } }
 @media (prefers-reduced-motion: reduce) { .modal { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .ask-back, .ask { animation: none; } }
 .seg button[aria-pressed=true] { background: var(--fg); color: var(--bg); border-color: transparent; }

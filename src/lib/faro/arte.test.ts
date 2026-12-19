@@ -169,36 +169,32 @@ describe("arte 216: lo que no se tocó", () => {
   });
 });
 
-describe("arte 218: la luz se mueve otra vez (corrección de Oscar, aprendida de Hark)", () => {
-  const motion = section.slice(section.indexOf("— 1b · THE LIGHT MOVES AGAIN"));
-
-  it("el barrido es la pista de transformadas de la base (a2-turn) con la opacidad a la mitad: techo --glow × 0.5", () => {
-    assert.ok(motion.includes("@keyframes cp-a2-turn {"), "falta la reemisión del barrido");
-    // La vuelta completa: de frente al 25% (techo de la 216), de
-    // espaldas al 75% (el suelo), pasada de lado al 50%.
-    assert.ok(motion.includes("25.0% { transform: scale(0.030, 1.450); opacity: calc(var(--glow) * 0.5); }"), "el pico del barrido no es el techo de la 216");
-    assert.ok(motion.includes("50.0% { transform: scale(-1.000, 1.000); opacity: calc(var(--glow) * 0.172); }"), "la pasada de espaldas cambió");
-    assert.ok(motion.includes("75.0% { transform: scale(-0.030, 1.000); opacity: calc(var(--glow) * 0.069); }"), "el suelo del barrido cambió");
-    assert.ok(motion.includes("0.0% { transform: scale(1.000, 1.000); opacity: calc(var(--glow) * 0.3125); }"), "el arranque del barrido cambió");
-    const stops = motion.split("\n").filter((l) => /^\s+\d+\.\d+% \{ transform: scale\(/.test(l));
-    assert.equal(stops.length, 41, "la pista reemitida debe tener las 41 paradas de la base");
+describe("arte 218, revertido en la 931: la luz queda quieta (decisión de Oscar, por rendimiento)", () => {
+  // RE-FIJADO 1.3.931: la 218 había devuelto el movimiento a la luz por
+  // corrección de Oscar aprendida de Hark (el barrido cp-a2-turn, el
+  // destello de la lámpara y el pulso del halo, con su ley de pausa).
+  // El 2026-12-18 Oscar retiró la ceremonia entera por rendimiento —
+  // la página del Asesor se sentía pesada al subir y bajar rápido,
+  // incluso en un teléfono de gama alta — en el paquete de forma de
+  // Inspiration que aprobó («Pásalas a Canon», 22:09 EST); su razón
+  // quedó escrita en el propio advisor2.css. Esta cerca fija la ley
+  // nueva: la luz quieta, tal como se dibuja. Si la ceremonia vuelve
+  // algún día, vuelve por palabra de Oscar y esta cerca se re-fija
+  // otra vez, no en silencio.
+  it("el barrido y el destello ya no existen en ninguna hoja del faro", () => {
+    for (const css of [section, advisor2]) {
+      assert.ok(!css.includes("@keyframes cp-a2-turn"), "el barrido volvió");
+      assert.ok(!css.includes("animation: cp-a2-turn"), "el barrido volvió a asignarse");
+      assert.ok(!css.includes("animation: a2-lampflash"), "el destello volvió a asignarse");
+    }
   });
 
-  it("el movimiento se asigna solo tras la guarda de no-preferencia, a la manera de vivo", () => {
-    assert.ok(motion.includes("@media (prefers-reduced-motion: no-preference) {"), "falta la guarda de Hark");
-    assert.ok(motion.includes('.a2-beam { animation: cp-a2-turn 9s linear infinite; }'), "el barrido no está asignado");
-    // El destello de la lámpara es el de la base, por su nombre, y
-    // cercado a la torre sana: en corto el disco rojo queda quieto.
-    assert.ok(motion.includes('.a2-tower:not(.is-short) .a2-lamp { animation: a2-lampflash 9s linear infinite; }'), "el destello no volvió cercado a la torre sana");
-  });
-
-  it("la ley de pausa de Hark cubre el haz y la lámpara: oculto, quieto, calmo y el silencio del cambio", () => {
-    assert.ok(motion.includes(":is([data-hidden], [data-cp-still], [data-cp-calm], [data-cp-hush]) :is(.a2-beam, .a2-lamp) { animation-play-state: paused !important; }"), "falta la ley de pausa");
-  });
-
-  it("el movimiento reducido apaga la luz con la muerte explícita, además de no asignarla", () => {
-    assert.ok(motion.includes("@media (prefers-reduced-motion: reduce) {"), "falta el bloque de quietud");
-    assert.ok(motion.includes(":is(.a2-beam, .a2-lamp) { animation: none !important; }"), "falta la muerte explícita");
+  it("ni el haz ni la lámpara de la base llevan animación", () => {
+    const beam = advisor2.slice(advisor2.indexOf(".a2-beam {"), advisor2.indexOf("}", advisor2.indexOf(".a2-beam {")));
+    const lamp = advisor2.slice(advisor2.indexOf(".a2-lamp {"), advisor2.indexOf("}", advisor2.indexOf(".a2-lamp {")));
+    assert.ok(!beam.includes("animation:"), "el haz lleva animación");
+    assert.ok(!lamp.includes("animation:"), "la lámpara lleva animación");
+    assert.ok(advisor2.includes("la luz del faro queda QUIETA"), "la razón de Oscar salió de la hoja");
   });
 
   it("el halo sigue ido (es pintura de la 216, no movimiento) y el haz de la ruta nunca se movió", () => {
