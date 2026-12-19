@@ -4,7 +4,8 @@
 //  1. El cuerpo del bucle de `piezas` sale a una función exportada, `piezaEn` (lee una pieza en una posición), y
 //     `piezas` la llama: mismo comportamiento (cifras.test.ts, copiado sin cambios, lo prueba).
 //  2. `leerFraccion` y `piezaEn` aceptan la opción `libre`: la fracción vale también seguida de una palabra que
-//     asigna («para», «pa», «a», «for», «to»), como en «la mitad para Carlos». Sin la opción, nada cambia.
+//     asigna («para», «pa», «a», «for», «to»), como en «la mitad para Carlos», con el numerador en palabras
+//     (nunca en dígitos: «Out of 900, half for…» no es «900 halves»). Sin la opción, nada cambia.
 //  3. `leerFraccion`, `sigueACiento` y `ASIGNA` se exportan (el léxico del reparto los usa).
 
 import { type Exacto, desdeDecimal, entero, multiplicar, sumar } from './exacto.ts';
@@ -273,7 +274,8 @@ export function leerFraccion(ws: readonly string[], i: number, idioma: Idioma, l
   const sig = i + f.largo;
   if (sig < ws.length && DE[idioma].has(ws[sig])) return f;
   if (ws.slice(sig).every((w) => RELLENO[idioma].has(w))) return f;
-  if (libre && sig < ws.length && ASIGNA[idioma].has(ws[sig])) return f;
+  // Con `libre`, el numerador en dígitos no vale («Out of 900, half for Carlos» no es «900 halves»): solo en palabras.
+  if (libre && !/^\d/.test(w0) && sig < ws.length && ASIGNA[idioma].has(ws[sig])) return f;
   return null;
 }
 
