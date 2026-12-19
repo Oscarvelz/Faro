@@ -130,13 +130,13 @@ export interface LadosLeidos {
   readonly marcasB: string[];
 }
 
-function limpiarLado(crudo: string, quitar: readonly string[]): string[] {
+function limpiarLado(crudo: string, quitar: readonly string[], extra?: ReadonlySet<string>): string[] {
   let t = ` ${crudo} `;
   for (const q of [...quitar].sort((a, b) => b.length - a.length)) if (q) t = t.split(` ${q} `).join(' ').split(q).join(' ');
   return t
     .split(/[\s,.;/]+/)
     .map((w) => w.replace(/'s$/, ''))
-    .filter((w) => w.length >= 2 && !LIGERAS.has(w) && !/^[\d$%€]/.test(w));
+    .filter((w) => w.length >= 2 && !LIGERAS.has(w) && !extra?.has(w) && !/^[\d$%€]/.test(w));
 }
 
 const RE_DISYUNCION = /\s(o|u|or|versus|vs)\s/;
@@ -220,4 +220,27 @@ export function leerForma(n: string, crudoA: string): { forma: Forma; medida: Me
   if (RE_SALDO.test(n)) return { forma: 'cuentas', medida: 'saldo' };
   const { clase, porOmision } = leerClase(n);
   return { forma: 'frentes', medida: clase, claseOmision: porOmision };
+}
+
+// ---------------------------------------------------------------- tajada 2 · la costumbre (forma C4, nuevo)
+
+/**
+ * La marca de la costumbre: sin ella, la frase no es C4. «de costumbre», «que lo normal / usual / habitual»,
+ * «than usual», «than normal», «than I usually do»…
+ */
+export const RE_COSTUMBRE =
+  /\b(?:que |de )?(?:de costumbre|lo normal|lo usual|lo habitual|lo acostumbrado)\b|\bthan (?:usual|normal|i usually do|i usually spend|i normally do|i normally spend|i typically do|i typically spend|typical|my usual|my normal)\b/;
+
+/** Lo que se quita del frente de la C4, además de las palabras ligeras de los lados. */
+const LIGERAS_C4 = new Set([
+  'costumbre', 'normal', 'usual', 'habitual', 'acostumbrado', 'typical', 'usually', 'normally', 'typically',
+  'lower', 'higher', 'bigger', 'larger', 'smaller', 'greater', 'mayor', 'menor', 'than', 'mucho', 'much', 'bit', 'poco',
+  'were', 'are', 'be', 'been', 'cuanto', 'cuanta', 'how', 'gastos', 'expenses', 'ingresos', 'income', 'ahorros', 'savings', 'gaste', 'gasto',
+]);
+
+/** La C4: el frente de la frase (las marcas que quedan sin periodo, costumbre, moneda ni palabras ligeras). */
+export function leerFrenteCostumbre(n: string, quitar: readonly string[]): string[] {
+  const m = RE_COSTUMBRE.exec(n);
+  const sin = m ? `${n.slice(0, m.index)} ${n.slice(m.index + m[0].length)}` : n;
+  return limpiarLado(sin, quitar, LIGERAS_C4);
 }

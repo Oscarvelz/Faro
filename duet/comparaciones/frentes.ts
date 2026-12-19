@@ -39,7 +39,7 @@ const NOMBRE: Readonly<Record<Clase, [string, string]>> = {
   ahorro: ['ahorro', 'saving'],
 };
 
-function casaFrente(l: LineaLeida, clase: Clase, marcas: readonly string[]): boolean {
+export function casaFrente(l: LineaLeida, clase: Clase, marcas: readonly string[]): boolean {
   if (!TIPOS_CLASE[clase].includes(l.tipo)) return false;
   if (clase === 'ingreso' && marcas.length === 1 && FRENTE_TIPO[marcas[0]]) {
     return l.tipo === FRENTE_TIPO[marcas[0]] || casaMarcas(l, marcas);

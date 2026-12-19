@@ -43,8 +43,8 @@ export interface Opciones {
   readonly tasas?: readonly Tasa[];
 }
 
-/** C1 = dos frentes en un periodo; C2 = dos ciudadanos; C3 = dos cuentas. */
-export type Forma = 'frentes' | 'ciudadanos' | 'cuentas';
+/** C1 = dos frentes en un periodo; C2 = dos ciudadanos; C3 = dos cuentas; C4 = un frente contra su costumbre (tajada 2). */
+export type Forma = 'frentes' | 'ciudadanos' | 'cuentas' | 'costumbre';
 
 export type Idioma = 'es' | 'en';
 
@@ -85,7 +85,7 @@ export type DatoFaltante =
 
 export interface Faltante {
   readonly dato: DatoFaltante;
-  /** El lado al que toca: 'a' (el primero que nombra la frase), 'b' (el segundo) o null (los dos o ninguno). */
+  /** El lado al que toca: 'a' (el primero que nombra la frase), 'b' (el segundo) o null (los dos o ninguno). En la C4: 'a' = el periodo medido, 'b' = la ventana base de la costumbre. */
   readonly lado: 'a' | 'b' | null;
   /** Explicación corta en el idioma de la pregunta. */
   readonly detalle: string;
@@ -105,9 +105,10 @@ export interface Ventana {
   readonly dias: number;
   /**
    * 'frase': salió del periodo de la pregunta (en C2/C3, para un saldo o una deuda, es el corte: desde el inicio del libro hasta el fin del periodo);
-   * 'tres_meses_por_omision': C1 sin periodo; 'todo_el_libro': C2/C3 sin periodo (del inicio del libro a hoy).
+   * 'tres_meses_por_omision': C1 sin periodo; 'todo_el_libro': C2/C3 sin periodo (del inicio del libro a hoy);
+   * 'base_costumbre': C4, los tres meses completos anteriores al periodo medido (tajada 2).
    */
-  readonly origen: 'frase' | 'tres_meses_por_omision' | 'todo_el_libro';
+  readonly origen: 'frase' | 'tres_meses_por_omision' | 'todo_el_libro' | 'base_costumbre';
   /** El trozo de la frase que la dio, normalizado; vacío si no salió de la frase. */
   readonly texto: string;
 }
@@ -185,4 +186,55 @@ export interface ResultadoNoReconocido {
   readonly motivo: string;
 }
 
-export type Resultado = ResultadoComparado | ResultadoFaltaDato | ResultadoNoReconocido;
+// ---------------------------------------------------------------- tajada 2 · forma C4
+
+/** C4: la cifra del frente en el periodo que nombra la frase. */
+export interface LadoMedido {
+  readonly cifra: Dinero;
+  /** El periodo medido (origen 'frase'), cortado en hoy si pasa de hoy. */
+  readonly ventana: Ventana;
+  readonly lineas: number;
+  /** 'libro': hay líneas en el periodo; 'cero_medido': ninguna, con la ventana base cubierta (cero declarado, no es falta). */
+  readonly registro: 'libro' | 'cero_medido';
+}
+
+/** C4: el ritmo típico del frente, por la ley de la D1, llevado a la medida del periodo medido. */
+export interface LadoTipico {
+  readonly cifra: Dinero;
+  /** La ventana base: los tres meses completos anteriores al periodo medido. */
+  readonly ventana: Ventana;
+  /** El total del frente en la ventana base. */
+  readonly total: Dinero;
+  readonly lineas: number;
+  /** 'meses': periodo medido de meses completos → total ÷ 3 × meses medidos; 'dias': total ÷ días base × días medidos. */
+  readonly division: 'meses' | 'dias';
+  /** Meses completos del periodo medido, cuando la división fue por meses. */
+  readonly meses?: number;
+  readonly diasBase: number;
+  readonly diasMedidos: number;
+}
+
+export interface ResultadoCostumbre {
+  readonly estado: 'comparado';
+  readonly forma: 'costumbre';
+  readonly idioma: Idioma;
+  readonly clase: Clase;
+  /** El frente como lo nombra la frase, normalizado; vacío = toda la clase (declarado). */
+  readonly frente: string;
+  readonly marcas: readonly string[];
+  readonly medido: LadoMedido;
+  readonly tipico: LadoTipico;
+  readonly sentido: 'mas' | 'menos';
+  /** Cuál cifra es mayor, o 'empate' (iguales a dos decimales). */
+  readonly mayor: 'medido' | 'tipico' | 'empate';
+  /** La respuesta a la pregunta: 'si' (fue más, o menos, que de costumbre, como pregunta la frase), 'no' o 'empate'. */
+  readonly respuesta: 'si' | 'no' | 'empate';
+  /** |medido − típico|, a dos decimales. */
+  readonly diferencia: Dinero;
+  readonly supuesto: Readonly<Record<string, string | number>>;
+  readonly pasos: readonly string[];
+  readonly declaraciones: readonly string[];
+  readonly resumen: string;
+}
+
+export type Resultado = ResultadoComparado | ResultadoCostumbre | ResultadoFaltaDato | ResultadoNoReconocido;

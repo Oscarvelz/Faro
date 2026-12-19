@@ -1,16 +1,17 @@
-// Módulo de comparaciones del libro de Faro (primera tajada: formas C1, C2, C3).
-// Compara dos frentes en un periodo, dos ciudadanos o dos cuentas, con las dos cifras siempre declaradas.
+// Módulo de comparaciones del libro de Faro (tajada 1: formas C1, C2, C3; tajada 2: forma C4).
+// Compara dos frentes en un periodo, dos ciudadanos, dos cuentas, o un frente contra su costumbre, con las dos cifras siempre declaradas.
 // Nunca asienta, nunca borra, nunca modifica la entrada, nunca enruta, nunca lee el reloj, nunca inventa una
 // cifra, una ventana ni una tasa: lo que falta se nombra, lado por lado.
 // Autocontenido: no importa nada de duet/contrafactual/ ni de duet/derivadas/ (lo copiado está declarado en el LEEME).
 
 import { type Contexto, type LadoFrase, falta, leerPeriodo } from './comun.ts';
 import { ciudadanos } from './ciudadanos.ts';
+import { costumbre } from './costumbre.ts';
 import { cuentas } from './cuentas.ts';
 import { fechaISO } from './fechas.ts';
 import { frentes } from './frentes.ts';
 import { leerLibro } from './libro.ts';
-import { RE_COMPARATIVO, esSupuesto, leerForma, leerIdioma, leerLados, leerMonedaFrase, leerSentido, normalizar } from './texto.ts';
+import { RE_COMPARATIVO, RE_COSTUMBRE, esSupuesto, leerFrenteCostumbre, leerForma, leerIdioma, leerLados, leerMonedaFrase, leerSentido, normalizar } from './texto.ts';
 import type { Clase, Linea, Opciones, Resultado } from './tipos.ts';
 
 export type * from './tipos.ts';
@@ -64,6 +65,14 @@ export function responderComparacion(libro: readonly Linea[], pregunta: string, 
     n, hoy, idioma, t, libro: leerLibro(libro), tasas: opciones.tasas, monedaFrase: moneda?.moneda ?? null, sentido: leerSentido(n),
   };
   const per = leerPeriodo(ctx);
+
+  // Tajada 2 · la forma C4: la marca de la costumbre manda («de costumbre», «que lo normal», «than usual»…).
+  if (RE_COSTUMBRE.test(n)) {
+    const sup: Record<string, string | number> = { forma: 'costumbre', sentido: ctx.sentido };
+    if (moneda) sup.moneda_frase = moneda.moneda;
+    return costumbre(ctx, per, leerFrenteCostumbre(n, [...per.textos, moneda?.texto ?? '']), sup);
+  }
+
   const lados = leerLados(n, [...per.textos, moneda?.texto ?? '']);
   if (!lados) {
     return {
