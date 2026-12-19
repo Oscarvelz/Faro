@@ -199,11 +199,27 @@ describe('dinero con centavos', () => {
 
   test('inglés: entero + centavos 10-99, salvo años', () => {
     ok('ten fifty', 'en', 10.5);
+    ok('eleven fifty', 'en', 11.5);
     ok('ten thirty', 'en', 10.3);
     ok('ten oh five', 'en', 10.05);
     ok('ten zero five', 'en', 10.05);
-    ok('three thirty', 'en', 3.3);
     ok('forty fifty', 'en', 40.5);
+  });
+
+  test('inglés: 1–9 + decena redonda es ambiguo (cientos vs centavos) → null', () => {
+    nulo('three sixty', 'en');
+    nulo('four eighty', 'en');
+    nulo('one twenty', 'en');
+    nulo('five fifty', 'en');
+    nulo('nine ninety', 'en');
+    nulo('three thirty', 'en');
+    nulo('minus three sixty', 'en');
+    nulo('three sixty dollars', 'en');
+    nulo('minus four eighty dollars', 'en');
+    nulo('minus one twenty pesos', 'en');
+    ok('ten fifty', 'en', 10.5);
+    ok('eleven fifty', 'en', 11.5);
+    ok('minus ten fifty dollars', 'en', -10.5, 'USD');
   });
 
   test('inglés: centavos de un dígito o año → null', () => {
@@ -212,6 +228,9 @@ describe('dinero con centavos', () => {
     nulo('nineteen fifty', 'en');
     nulo('twenty fifteen', 'en');
     nulo('ten hundred', 'en');
+    nulo('mil millones', 'es');
+    nulo('one billion', 'en');
+    nulo('un billón', 'es');
   });
 });
 

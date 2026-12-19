@@ -544,6 +544,16 @@ export function esAnioIngles(dolares: bigint, centavos: number): boolean {
   return false;
 }
 
+/**
+ * «three sixty» admite 360 (cientos hablados) y 3.60 (centavos).
+ * Solo aplica a 1–9 + decena redonda; «ten fifty» / «eleven fifty» no entran.
+ */
+export function esCientosYuxtapuestos(dolares: bigint, centavos: number): boolean {
+  if (dolares < 1n || dolares > 9n) return false;
+  return centavos === 20 || centavos === 30 || centavos === 40 || centavos === 50
+    || centavos === 60 || centavos === 70 || centavos === 80 || centavos === 90;
+}
+
 const PALABRAS_ES = new Set<string>([
   ...Object.keys(UNIDAD_ES),
   ...Object.keys(DIEZ_ES),

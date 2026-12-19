@@ -12,6 +12,7 @@ import { esMonedaAjena, monedaDe, tieneSimboloAmbiguo } from './moneda.ts';
 import { partirPalabras, plegar, quitarBordes, recortar } from './normalizar.ts';
 import {
   esAnioIngles,
+  esCientosYuxtapuestos,
   hayMezclaDeLengua,
   leerCentavosPalabras,
   leerConMitad,
@@ -162,6 +163,7 @@ function leerDineroEn(tokens: string[]): DecimalExacto | null {
   const cents = leerCentavosPalabras(corte.der, 'en');
   if (dolares === null || cents === null) return null;
   if (esAnioIngles(dolares, cents)) return null;
+  if (esCientosYuxtapuestos(dolares, cents)) return null;
   return conCentavos(dolares, cents);
 }
 

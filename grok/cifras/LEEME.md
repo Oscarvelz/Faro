@@ -52,13 +52,17 @@ Un compuesto inglés bien formado se lee como número, no como dinero: `one hund
 
 **`diez con cinco` es ambiguo** y se rechaza. Puede oírse como 10.05 (cinco céntimos) o como 10.50 (cinco = media unidad, por analogía con «diez cincuenta»). Lo mismo vale para cualquier centavo de un solo dígito 1–9, en palabras o en un solo dígito (`diez con 5`). Sin `con`, `diez cincuenta` son dos números → `null`.
 
-**Inglés.** Patrón exacto: `<entero que no forma compuesto con lo que sigue> <centavos>`, centavos 10–99, o `oh`/`zero` + unidad (`ten oh five` = 10.05).
+**Inglés.** Patrón exacto: `<entero que no forma compuesto con lo que sigue> <centavos>`, centavos 10–99, o `oh`/`zero` + unidad (`ten oh five` = 10.05). La parte entera tiene que ser `>= 10` cuando los centavos son una decena redonda.
 
 - `ten fifty` = 10.5
+- `eleven fifty` = 11.5
 - `ten thirty` = 10.3
 - Un centavo de un dígito (`ten five`) es ambiguo entre 10.05 y 10.50 → `null`
+- Yuxtaposición `1–9` + decena redonda (`three sixty`, `four eighty`, `one twenty`, `five fifty`, `nine ninety`) → `null`: en inglés hablado también se oye como cientos (`360`, `480`, `120`, `550`, `990`)
 - Pares de año `19xx` / `20xx` (`nineteen fifty`, `twenty twenty`, `twenty fifteen`) → `null`
 - `10 20` en dígitos con espacio son dos números, no dinero
+
+**Cambio de expectativa.** La prueba anterior leía `three thirty` como `3.3`. Esa forma es `1–9` + decena redonda (`330` vs `3.30`), así que ahora devuelve `null`. `ten thirty` sigue valiendo `10.3` porque la parte entera es `>= 10`.
 
 ### Moneda nombrada
 
@@ -95,21 +99,23 @@ Cada clase, con ejemplos y por qué sale `null`.
 3. **Centavos de un dígito en español.** `diez con cinco`, `diez con uno`, `diez con 5`. 10.05 vs 10.50.
 4. **Centavos de un dígito en inglés.** `ten five`. 10.05 vs 10.50.
 5. **Par año / dinero / dos números.** `twenty twenty`, `veinte veinte`, `nineteen fifty`, `twenty fifteen`. Año, hora informal o par de cifras.
-6. **Dos números en un fragmento.** `ciento cincuenta y doscientos`, `fifty and sixty`, `10 20`. No hay una sola cifra.
-7. **Escalas repetidas o mal formadas.** `mil mil`, `cien cien`, `thousand thousand`, `million million`. No hay composición canónica.
-8. **`cien` + resto / `ciento` suelto.** `cien cincuenta` no es la forma canónica (`ciento cincuenta`). `ciento` solo no es 100 (`cien` lo es).
-9. **Decena sin `y`.** `treinta uno` no es `treinta y uno`.
-10. **`$` / `€` / `£`.** El símbolo no desambigua la moneda.
-11. **Lengua cruzada.** `ciento fifty`, `cien dollars`, `one hundred dólares`, `150 dollars` con `es`, `150 dólares` con `en`.
-12. **Fechas con mes.** `15 de marzo`, `March 15`. Son fechas, no una cifra suelta.
-13. **Horas.** `las tres y media`, `three thirty pm`, `3:30`. Reloj, no cantidad.
-14. **Fracciones y expresiones.** `mitad de cien`, `diez menos cinco`, `ten minus five`. Hay operación o parte, no una cifra dictada.
-15. **Resta o signo fuera del frente.** `ciento menos`, `menos menos cinco`, `150-`, `15-20`.
-16. **Frase más larga.** `tengo 150`, `about fifty`, `son ciento cincuenta dólares en total`. Extraer el número violaría el contrato del fragmento entero.
-17. **No-números, vacío, idioma inválido.** `hola`, `hello`, `suma cien`, `""`, `"   "`, `idioma = 'fr'`.
-18. **Agrupación de miles inválida.** `50.25` en `es`, `50,25` en `en`, `1.20`, `1,20`. El separador no forma grupos de 3 y tampoco es el decimal de ese idioma.
-19. **Centavos fuera de rango.** `diez con cien`, `diez con 100`.
-20. **`hundred` / `thousand` / `million` sin cuantificador.** En inglés hace falta `a`/`one`/un número delante.
+6. **Yuxtaposición inglesa `1–9` + decena redonda.** `three sixty`, `four eighty`, `one twenty`, `five fifty`, `nine ninety`, `three thirty`, también con `minus` o moneda (`three sixty dollars`, `minus four eighty dollars`). En habla real puede ser el ciento (`360`, `480`, `120`) o el dinero con centavos (`3.60`, `4.80`, `1.20`). El módulo no elige. Con parte entera `>= 10` no hay lectura de cientos por yuxtaposición: `ten fifty` = 10.5, `eleven fifty` = 11.5. Las exclusiones de año (`twenty twenty` → `null`) se conservan.
+7. **Dos números en un fragmento.** `ciento cincuenta y doscientos`, `fifty and sixty`, `10 20`. No hay una sola cifra.
+8. **Escalas repetidas o mal formadas.** `mil mil`, `cien cien`, `thousand thousand`, `million million`. No hay composición canónica.
+9. **`cien` + resto / `ciento` suelto.** `cien cincuenta` no es la forma canónica (`ciento cincuenta`). `ciento` solo no es 100 (`cien` lo es).
+10. **Decena sin `y`.** `treinta uno` no es `treinta y uno`.
+11. **`$` / `€` / `£`.** El símbolo no desambigua la moneda.
+12. **Lengua cruzada.** `ciento fifty`, `cien dollars`, `one hundred dólares`, `150 dollars` con `es`, `150 dólares` con `en`.
+13. **Fechas con mes.** `15 de marzo`, `March 15`. Son fechas, no una cifra suelta.
+14. **Horas.** `las tres y media`, `three thirty pm`, `3:30`. Reloj, no cantidad.
+15. **Fracciones y expresiones.** `mitad de cien`, `diez menos cinco`, `ten minus five`. Hay operación o parte, no una cifra dictada.
+16. **Resta o signo fuera del frente.** `ciento menos`, `menos menos cinco`, `150-`, `15-20`.
+17. **Frase más larga.** `tengo 150`, `about fifty`, `son ciento cincuenta dólares en total`. Extraer el número violaría el contrato del fragmento entero.
+18. **No-números, vacío, idioma inválido.** `hola`, `hello`, `suma cien`, `""`, `"   "`, `idioma = 'fr'`.
+19. **Agrupación de miles inválida.** `50.25` en `es`, `50,25` en `en`, `1.20`, `1,20`. El separador no forma grupos de 3 y tampoco es el decimal de ese idioma.
+20. **Centavos fuera de rango.** `diez con cien`, `diez con 100`.
+21. **`hundred` / `thousand` / `million` sin cuantificador.** En inglés hace falta `a`/`one`/un número delante.
+22. **Escalas fuera de contrato.** `mil millones`, `one billion`, `un billón` siguen en `null`: el módulo se detiene en millones.
 
 ## Archivos creados
 
@@ -136,56 +142,57 @@ npx tsx --test --test-reporter=spec "grok/cifras/*.test.ts"
 
 ```
 ▶ dígitos · contrato de separadores
-  ✔ enteros sin separador en ambos idiomas (2.996718ms)
-  ✔ español: punto de miles y coma decimal (0.811977ms)
-  ✔ inglés: coma de miles y punto decimal (0.329169ms)
-  ✔ agrupación inválida → null (0.256257ms)
-  ✔ signo menos en dígitos y nunca -0 (0.236407ms)
-✔ dígitos · contrato de separadores (5.765092ms)
+  ✔ enteros sin separador en ambos idiomas (3.047265ms)
+  ✔ español: punto de miles y coma decimal (1.065681ms)
+  ✔ inglés: coma de miles y punto decimal (0.430086ms)
+  ✔ agrupación inválida → null (0.311413ms)
+  ✔ signo menos en dígitos y nunca -0 (0.329849ms)
+✔ dígitos · contrato de separadores (6.333797ms)
 ▶ español · palabras
-  ✔ cero a veintinueve y dictado sin tildes (1.24572ms)
-  ✔ decenas con y, cienes y femeninos (0.575386ms)
-  ✔ miles y millones (0.744232ms)
-  ✔ mayúsculas, espacios y puntuación de dictado (0.28163ms)
-✔ español · palabras (3.198759ms)
+  ✔ cero a veintinueve y dictado sin tildes (1.458374ms)
+  ✔ decenas con y, cienes y femeninos (0.754802ms)
+  ✔ miles y millones (0.942949ms)
+  ✔ mayúsculas, espacios y puntuación de dictado (0.373594ms)
+✔ español · palabras (4.002641ms)
 ▶ inglés · palabras
-  ✔ cero a 99 con y sin guion (0.523873ms)
-  ✔ cientos, miles y millones (0.556848ms)
-  ✔ mayúsculas y dictado (0.143023ms)
-✔ inglés · palabras (1.357039ms)
+  ✔ cero a 99 con y sin guion (0.595812ms)
+  ✔ cientos, miles y millones (0.55927ms)
+  ✔ mayúsculas y dictado (0.109565ms)
+✔ inglés · palabras (1.39809ms)
 ▶ dinero con centavos
-  ✔ español: entero + con + centavos inequívocos (0.539399ms)
-  ✔ español: centavos ambiguos o fuera de rango → null (0.182961ms)
-  ✔ inglés: entero + centavos 10-99, salvo años (0.254571ms)
-  ✔ inglés: centavos de un dígito o año → null (0.226192ms)
-✔ dinero con centavos (1.317212ms)
+  ✔ español: entero + con + centavos inequívocos (0.598662ms)
+  ✔ español: centavos ambiguos o fuera de rango → null (0.283476ms)
+  ✔ inglés: entero + centavos 10-99, salvo años (0.393627ms)
+  ✔ inglés: 1–9 + decena redonda es ambiguo (cientos vs centavos) → null (0.796283ms)
+  ✔ inglés: centavos de un dígito o año → null (1.415637ms)
+✔ dinero con centavos (3.695745ms)
 ▶ moneda nombrada
-  ✔ normalización USD y canónicos (0.558086ms)
-  ✔ sin moneda se omite la clave (1.649989ms)
-✔ moneda nombrada (2.309463ms)
+  ✔ normalización USD y canónicos (0.628693ms)
+  ✔ sin moneda se omite la clave (0.85515ms)
+✔ moneda nombrada (1.610126ms)
 ▶ negativo inicial
-  ✔ menos / minus / - solo al frente (0.309043ms)
-  ✔ menos / minus / - fuera del frente → null (0.137781ms)
-✔ negativo inicial (0.538133ms)
+  ✔ menos / minus / - solo al frente (0.345525ms)
+  ✔ menos / minus / - fuera del frente → null (0.136704ms)
+✔ negativo inicial (0.593732ms)
 ▶ censo de ambigüedad y no-cifras → null
-  ✔ mitad ambigua bajo el millón (0.243944ms)
-  ✔ escalas repetidas o mal formadas (0.167041ms)
-  ✔ pares año / dos números (0.13885ms)
-  ✔ fechas, horas, fracciones, órdenes, vacío (0.176198ms)
-  ✔ mezcla de lenguas y $ ambiguo (0.149254ms)
-  ✔ no extrae una cifra de una frase (0.092708ms)
-  ✔ idioma inválido (0.043141ms)
-✔ censo de ambigüedad y no-cifras → null (1.141019ms)
+  ✔ mitad ambigua bajo el millón (0.34218ms)
+  ✔ escalas repetidas o mal formadas (0.193307ms)
+  ✔ pares año / dos números (0.160673ms)
+  ✔ fechas, horas, fracciones, órdenes, vacío (0.184005ms)
+  ✔ mezcla de lenguas y $ ambiguo (0.129859ms)
+  ✔ no extrae una cifra de una frase (0.084258ms)
+  ✔ idioma inválido (0.040594ms)
+✔ censo de ambigüedad y no-cifras → null (1.303492ms)
 ▶ pureza y determinismo
-  ✔ el módulo no usa Date ni Math.random ni escrituras (0.583455ms)
-  ✔ la misma entrada produce la misma salida (0.217362ms)
-✔ pureza y determinismo (0.867788ms)
-ℹ tests 29
+  ✔ el módulo no usa Date ni Math.random ni escrituras (0.655024ms)
+  ✔ la misma entrada produce la misma salida (0.259268ms)
+✔ pureza y determinismo (0.987052ms)
+ℹ tests 30
 ℹ suites 8
-ℹ pass 29
+ℹ pass 30
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 173.839162
+ℹ duration_ms 197.500982
 ```
