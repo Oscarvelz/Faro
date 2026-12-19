@@ -77,7 +77,9 @@ describe('D1 · el ritmo: especímenes del encargo', () => {
     assert.ok(mes.declaraciones.some((d) => /División por meses: la ventana es de 3 mes\(es\) completo\(s\)/.test(d)));
     const ano = ritmo(responder(LIBRO, '¿Cuánto gasto en café al año?', O));
     assert.equal(ano.diasUnidad, 365);
-    assert.equal(ano.ritmo.monto, 481.32); // 120 ÷ 91 × 365 = 481.318…
+    // TOQUE 2 (ley de la casa, 19 dic): expectativa movida de 481.32 (120 ÷ 91 × 365) a 480.00 (120 ÷ 3 × 12).
+    assert.equal(ano.ritmo.monto, 480);
+    assert.equal(ano.division, 'meses');
   });
 
   it('día: «al día» / «per day»', () => {

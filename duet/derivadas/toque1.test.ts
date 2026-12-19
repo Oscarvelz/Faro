@@ -77,11 +77,13 @@ describe('toque 1 · cualquier otra ventana: manda la fórmula de días', () => 
     assert.ok(r.declaraciones.some((d) => /^División por días: total ÷ 91 días de la ventana × 7 días por semana\.$/.test(d)));
   });
 
-  it('año con ventana de meses completos: fórmula de días, año = 365 (la ley nombra solo el ritmo mensual)', () => {
+  // TOQUE 2 (ley de la casa, 19 dic): prueba reescrita y renombrada. Antes esperaba la fórmula de días para el
+  // año con ventana de meses completos (división 'dias', 481.32, «year = 365 days»); con la ley, el anual es el mensual × 12.
+  it('año con ventana de meses completos: el mensual por 12 (toque 2)', () => {
     const r = ritmo(responder(LIBRO, 'How much do I spend on coffee per year?', O));
-    assert.equal(r.division, 'dias');
-    assert.equal(r.ritmo.monto, 481.32);
-    assert.ok(r.declaraciones.some((d) => /year = 365 days, house law/.test(d)));
+    assert.equal(r.division, 'meses');
+    assert.equal(r.ritmo.monto, 480);
+    assert.ok(r.declaraciones.some((d) => /the monthly rate times 12 \(house law, Dec 19\)/.test(d)));
   });
 });
 
