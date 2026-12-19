@@ -7,6 +7,8 @@ import {
   type Contexto,
   declaracionSaldo,
   declaracionesComunes,
+  avisar,
+  conMonedaPorOmision,
   falta,
   fmt,
   saldoCuenta,
@@ -71,7 +73,8 @@ export function hechoNegado(ctx: Contexto): Resultado {
   }
 
   const supuesto: Record<string, string | number> = { verbo: verbo.nombre };
-  const monto = leerMontos(texto).find((m) => !m.porHora);
+  const montoFrase = leerMontos(texto).find((m) => !m.porHora);
+  const monto = montoFrase ? conMonedaPorOmision(ctx, montoFrase) : undefined;
   const per = leerPeriodo(texto, ctx.hoy);
   // El nombre de cuenta de la pregunta no es marca del hecho.
   const nombreCuentaPregunta = leerNombreCuenta(resto);
@@ -156,8 +159,10 @@ export function hechoNegado(ctx: Contexto): Resultado {
   );
   declaraciones.push(t('Sin intereses ni efectos en cadena: solo se devuelve el monto del hecho.', 'No interest or knock-on effects: only the amount of the fact is returned.'));
 
-  // ¿Dónde se mide? Cuenta nombrada, ahorro o gasto.
-  if (nombreCuentaPregunta !== null) {
+  // ¿Dónde se mide? Cuenta nombrada, ahorro o gasto; si la frase calla, el punto de medida de la casa.
+  const objetivoFrase: 'ahorro' | 'gasto' | null = RE_VERBO_AHORRO.test(resto) ? 'ahorro' : RE_VERBO_GASTO.test(resto) ? 'gasto' : null;
+  const pm = ctx.contexto?.puntoDeMedida;
+  if (nombreCuentaPregunta !== null || (!objetivoFrase && pm && 'cuenta' in pm)) {
     const faltantes: Faltante[] = [];
     const rc = resolverCuenta(ctx, resto, supuesto);
     if ('faltante' in rc) return falta(ctx, forma, [rc.faltante], supuesto);
@@ -209,7 +214,14 @@ export function hechoNegado(ctx: Contexto): Resultado {
     };
   }
 
-  const objetivo: 'ahorro' | 'gasto' | null = RE_VERBO_AHORRO.test(resto) ? 'ahorro' : RE_VERBO_GASTO.test(resto) ? 'gasto' : null;
+  let objetivo = objetivoFrase;
+  if (!objetivo && pm && 'medida' in pm) {
+    objetivo = pm.medida;
+    avisar(ctx, t(
+      `La frase no dice dónde medirlo; se usó el punto de medida que dio la casa: lo ${pm.medida === 'ahorro' ? 'ahorrado' : 'gastado'}.`,
+      `The sentence doesn't say where to measure it; the measuring point given by the house was used: ${pm.medida === 'ahorro' ? 'savings' : 'spending'}.`,
+    ));
+  }
   if (!objetivo) {
     return falta(ctx, forma, [{
       dato: 'cuenta',

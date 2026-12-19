@@ -35,11 +35,31 @@ export interface Tasa {
   readonly tasa: number;
 }
 
+/**
+ * Contexto que pasa la casa (toque del 19 dic, pedido por el asiento temprano).
+ * Cada dato se usa solo donde la frase calla, y cada uso se declara en el resultado.
+ */
+export interface ContextoCasa {
+  /**
+   * Moneda por omisión, p. ej. 'USD'. Se aplica solo a un monto de la frase que no trae
+   * moneda, y solo si todas las líneas legibles del libro están en esa moneda.
+   * «Pesos» no es un monto sin moneda: queda como PESOS.
+   */
+  readonly monedaPorOmision?: string;
+  /**
+   * Dónde medir cuando la frase no lo dice (formas 2 y 5): una cuenta del libro por su
+   * nombre, o lo ahorrado / lo gastado (solo forma 5).
+   */
+  readonly puntoDeMedida?: { readonly cuenta: string } | { readonly medida: 'ahorro' | 'gasto' };
+}
+
 export interface Opciones {
   /** El «hoy» de la pregunta, 'AAAA-MM-DD'. Obligatorio: el módulo no lee el reloj. */
   readonly hoy: string;
   /** Tasas disponibles. Si falta la necesaria, el resultado la nombra como faltante. */
   readonly tasas?: readonly Tasa[];
+  /** Contexto de la casa (opcional). Sin él, el módulo se comporta como antes del toque. */
+  readonly contexto?: ContextoCasa;
 }
 
 export type Forma =
