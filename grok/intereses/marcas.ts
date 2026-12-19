@@ -77,8 +77,10 @@ const MONEDA = new Set([
   'peso', 'pesos', 'colon', 'colones',
   'libra', 'libras', 'pound', 'pounds',
   'quetzal', 'quetzales', 'lempira', 'lempiras',
+  'sol', 'soles',
   'usd', 'nio', 'eur', 'crc', 'mxn', 'gbp', 'cad',
-  '$',
+  'cop', 'ars', 'clp', 'pen', 'gtq', 'hnl',
+  '$', 'us$', 'u$s', 'c$', '€', '£',
 ]);
 
 const RANGO = new Set(['entre', 'between', 'desde']);

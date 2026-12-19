@@ -1,8 +1,12 @@
-# Tasas de interés dictadas · `grok/intereses`
+# Tasas e importes de interés dictados · `grok/intereses`
 
-Módulo autocontenido, puro y sin estado que lee una frase dictada como **una** tasa de interés. Si hay una sola cifra con marca de tanto (`%`, `por ciento`, `porciento`, `percent`, `per cent`) y contexto de interés, tasa, cobro o periodo, devuelve `{ sujeto, tasa, periodo }`. Si falta la marca, hay dos tasas, un periodo no soportado o una cerca del censo, devuelve `null`. La confianza gana a la cobertura: nunca se divide entre 100, nunca se convierte mes ↔ año y nunca se adivina el periodo.
+Módulo autocontenido, puro y sin estado que lee una frase dictada como **una** tasa de interés o como **un** importe de interés.
 
-No está conectado al resto de Faro. Esta tajada no toca `src/`, `package.json`, lockfiles, config ni ninguna otra carpeta `grok/`. El análisis de números, sujetos y marcas vive entero dentro de `grok/intereses/`. No hay reloj, no hay estado mutable y no hay escrituras.
+La tajada 1, `leerInteres`, lee una tasa. Si hay una sola cifra con marca de tanto (`%`, `por ciento`, `porciento`, `percent`, `per cent`) y contexto de interés, tasa, cobro o periodo, devuelve `{ sujeto, tasa, periodo }`. Si falta la marca, hay dos tasas, un periodo no soportado o una cerca del censo, devuelve `null`. La confianza gana a la cobertura: nunca se divide entre 100, nunca se convierte mes ↔ año y nunca se adivina el periodo.
+
+La tajada 2, `leerInteresMonto`, lee un **importe** cobrado como interés. Si hay una sola cantidad `> 0` con moneda inequívoca y la palabra de interés del idioma pedido, devuelve `{ sujeto, cantidad, moneda }`. Las tasas de la tajada 1, el `$` desnudo, `pesos` sin país, el cero, los negativos y las demás cercas del censo salen `null`.
+
+No está conectado al resto de Faro. Esta tajada no toca `src/`, `package.json`, lockfiles, config ni ninguna otra carpeta `grok/`. El análisis de números, sujetos, marcas y monedas vive entero dentro de `grok/intereses/`. No hay reloj, no hay estado mutable y no hay escrituras.
 
 ## 1. Forma de salida y boca pública
 
@@ -180,7 +184,7 @@ Este módulo **no importa** nada de otras carpetas `grok/`. Las piezas siguiente
 - `sujetos.ts` — recorte de artículos, posesivos y envoltorios de tarjeta/cuenta, misma convención ASCII que `grok/deudas`.
 - `marcas.ts` — marcas de tanto, periodo, contexto y cercas propias de este lector.
 
-## 6. Archivos
+## 6. Archivos de la tajada 1
 
 - `grok/intereses/index.ts` — boca pública
 - `grok/intereses/leerInteres.ts` — lector y reexportación de tipos
@@ -193,7 +197,121 @@ Este módulo **no importa** nada de otras carpetas `grok/`. Las piezas siguiente
 - `grok/intereses/intereses.test.ts` — batería `node:test`
 - `grok/intereses/LEEME.md` — este documento
 
-## 7. Pruebas
+## 8. Tajada 2 · `leerInteresMonto`
+
+Lee un importe de interés dictado. Hace falta la palabra de interés del idioma (`interés` / `interes` / `intereses` en `'es'`; `interest` en `'en'`), **una** cantidad estrictamente positiva y **una** moneda inequívoca.
+
+### 8.1 Forma de salida y boca pública
+
+```ts
+export type LecturaInteresMonto = {
+  sujeto: string | null;
+  cantidad: number;
+  moneda: string; // ISO-4217, p. ej. 'USD', 'NIO', 'EUR', 'MXN'
+};
+
+leerInteresMonto(frase: string, idioma: Idioma): LecturaInteresMonto | null
+```
+
+- `cantidad` es el número tal como se dijo o se escribió. Dígitos con decimal: `.` y `,` en `'es'`; solo `.` en `'en'`. También números hablados, reutilizando `numeros.ts`. Tiene que ser finita y **`> 0`**.
+- `moneda` es un código ISO 4217 en mayúsculas. Nunca se adivina.
+- `sujeto` usa la misma normalización ASCII de la tajada 1, o `null` si la frase no nombra sujeto.
+- El periodo del cobro **no** viaja en el objeto: el importe es un asiento, no una tasa.
+- Si `idioma` no es `'es'` ni `'en'`, devuelve `null`.
+- `index.ts` exporta `leerInteres` y `leerInteresMonto`.
+
+### 8.2 Juicios explícitos
+
+**Sujeto omitido → `sujeto: null`.** Cuando el cobro es limpio y la frase no nombra tarjeta, cuenta, préstamo, banco ni persona, la lectura sigue en pie:
+
+- `me cobraron 24 dólares de interés` → `{ sujeto: null, cantidad: 24, moneda: 'USD' }`
+- `50 dollars in interest this month` → `{ sujeto: null, cantidad: 50, moneda: 'USD' }`
+- `paid 50 USD in interest` → `{ sujeto: null, cantidad: 50, moneda: 'USD' }`
+
+**Periodo del cobro omitido y recortado del sujeto.** `al mes`, `mensuales`, `este mes`, `el mes pasado`, `this month`, `last month`, `per month`, `monthly`, `anual`, `this year` no entran en `{ sujeto, cantidad, moneda }`. Esos tokens se consumen para que no se filtren a `sujeto`:
+
+- `me cobraron 24 dólares de interés al mes` → `sujeto: null`
+- `my Visa charged 50 USD in interest this month` → `sujeto: 'visa'`
+
+La fecha o el periodo pertenecen a los lectores de fechas, de frecuencias o a la fecha del asiento.
+
+**`0` y cantidades negativas → `null`.** Un asiento de interés tiene que ser `> 0`. `0 dólares de interés`, `cero dólares de interés`, `0 dollars in interest`, `-24 dólares de interés` y `menos 24 dólares de interés` salen `null`. Distinto de la tajada 1, donde `0%` sí es una tasa válida.
+
+**Moneda ambigua → `null`.** El `$` desnudo y `pesos` / `peso` sin país no nombran un ISO único:
+
+- `$50 in interest`, `$24 de interés`, `pago $50 de intereses mensuales` → `null`
+- `200 pesos de interés`, `500 pesos in interest` → `null`
+- `24 de interés` (sin moneda) → `null`
+
+Formas inequívocas, con disciplina de lengua en las palabras de moneda:
+
+| Formas | Código |
+|---|---|
+| `dólares` / `dolar` (`es`), `dollars` / `dollar` (`en`), `USD`, `US$`, `U$S` | `USD` |
+| `córdobas` / `cordoba`, `C$`, `NIO` | `NIO` |
+| `euros` / `euro`, `€`, `EUR` | `EUR` |
+| `libras` / `libras esterlinas` (`es`), `pounds` (`en`), `£`, `GBP` | `GBP` |
+| `pesos mexicanos` (`es`), `Mexican pesos` (`en`), `MXN` | `MXN` |
+| `pesos colombianos` / `COP` | `COP` |
+| `pesos argentinos` / `ARS` | `ARS` |
+| `pesos chilenos` / `CLP` | `CLP` |
+| `soles` (`es`), `PEN` | `PEN` |
+| `quetzales` / `GTQ` | `GTQ` |
+| `lempiras` / `HNL` | `HNL` |
+| `colones` / `CRC` | `CRC` |
+
+`dollars` con `'es'` y `dólares` con `'en'` salen `null`. `córdobas` y `euros` valen en ambos idiomas.
+
+**Normalización de `sujeto`.** La misma convención de la tajada 1: minúsculas, pliegue ASCII, artículos al frente recortados, envoltorio quitado solo si queda nombre propio, instrumento genérico a secas conservado.
+
+| Dictado | `sujeto` |
+|---|---|
+| `la Visa me cobró 24 dólares de interés` | `visa` |
+| `el préstamo me cobró 500 córdobas de intereses` | `prestamo` |
+| `my Visa charged 50 USD in interest this month` | `visa` |
+| `my card charged 30 dollars in interest` | `card` |
+| `la tarjeta de credito me cobró 24 dólares de interés` | `tarjeta de credito` |
+
+### 8.3 Censo de la tajada 2
+
+Cada clase, con ejemplos. Todas devuelven `null` en `leerInteresMonto`, salvo donde se nombra `leerInteres`.
+
+1. **Frontera de dos vías con la tajada 1.** Las tasas salen `null` en `leerInteresMonto`: `24% anual`, `3 percent a month`, `la Visa me cobra 24% de interés anual`, `24% APR`, `3% monthly`. Los importes monetarios siguen saliendo `null` en `leerInteres`: `24 dólares de interés al mes`, `pago $24 de intereses mensuales`, `500 córdobas de interés`, `$50 in interest per month`, `24 dollars of interest monthly`. Una frase mixta de tasa e importe también sale `null`: `la Visa cobra 24% anual y me cobró 50 dólares de interés`.
+2. **Interés sin cifra de dinero.** `me cobra mucho interés`, `tiene intereses altos`, `charges a lot of interest`, `24 de interés`.
+3. **Interés no financiero y sin intereses.** `perdí el interés`, `no tengo interés en 20 dólares`, `sin intereses`, `interest-free`.
+4. **Cargos que no son interés.** `me cobraron 24 dólares de envío`, `pagué 50 dólares de comisión`, `charged 24 USD for shipping`, `paid 50 dollars in fees`, `50 USD shipping fee`, `24 dollars for coffee`. Sin la palabra de interés del idioma, no hay lectura.
+5. **Moneda ambigua o ausente.** `$50 in interest`, `$24 de interés`, `200 pesos de interés`, `24 de interés`.
+6. **Cero, negativos, rangos y varios montos.** `0 dólares de interés`, `-24 dólares de interés`, `entre 20 y 30 dólares de interés`, `20 y 30 dólares de interés`.
+7. **Cruce de lengua, vacío o idioma inválido.** `24 dollars in interest` con `'es'`; `24 dólares de interés` con `'en'`; `idioma = 'fr'`; `""`.
+8. **Palabra de interés del otro idioma.** `'es'` exige `interés` / `interes` / `intereses` y rechaza `interest`. `'en'` exige `interest` y rechaza `interés` / `intereses`.
+
+### 8.4 Copias internas de la tajada 2
+
+Además de las copias de la tajada 1:
+
+- `monedas.ts` — tabla ISO, símbolos inequívocos (`US$`, `U$S`, `C$`, `€`, `£`) y rechazo de `$` / `pesos` a secas. Copia interna adaptada de `grok/deudas` / `grok/transferencias`.
+- `marcasMonto.ts` — palabra de interés obligatoria, cargos ajenos, periodo del cobro y relleno propios de este lector.
+- `normalizar.ts` — se extendió para conservar `us$`, `u$s` y `c$` y para partir `€` y `£`. El `$` desnudo sigue siendo token propio.
+- `marcas.ts` — `hayMoneda` de la tajada 1 ahora también ve `US$`, `U$S`, `C$`, `€`, `£`, `soles` y los ISO de la tajada 2, para que el importe monetario siga saliendo `null` en `leerInteres`.
+
+### 8.5 Archivos
+
+- `grok/intereses/index.ts` — boca pública (`leerInteres`, `leerInteresMonto`)
+- `grok/intereses/leerInteres.ts` — lector de tasas
+- `grok/intereses/leerInteresMonto.ts` — lector de importes
+- `grok/intereses/tipos.ts` — `Idioma`, `PeriodoInteres`, `LecturaInteres`, `LecturaInteresMonto`
+- `grok/intereses/normalizar.ts` — pliegue de dictado y tokens
+- `grok/intereses/numeros.ts` — dígitos, palabras y decimales hablados
+- `grok/intereses/decimal.ts` — decimal exacto no negativo
+- `grok/intereses/sujetos.ts` — normalización del sujeto
+- `grok/intereses/marcas.ts` — marcas de tanto, periodo, contexto y cercas de la tajada 1
+- `grok/intereses/marcasMonto.ts` — marcas y cercas de la tajada 2
+- `grok/intereses/monedas.ts` — monedas ISO y rechazo de formas ambiguas
+- `grok/intereses/intereses.test.ts` — batería de la tajada 1 (22 pruebas, sin tocar)
+- `grok/intereses/intereses.v2.test.ts` — batería de la tajada 2
+- `grok/intereses/LEEME.md` — este documento
+
+## 9. Pruebas
 
 ```bash
 npx tsx --test --test-reporter=spec "grok/intereses/*.test.ts"
@@ -201,67 +319,108 @@ npx tsx --test --test-reporter=spec "grok/intereses/*.test.ts"
 
 ```
 ▶ anual y mensual · español
-  ✔ formas de periodo anual y mensual (4.65351ms)
-✔ anual y mensual · español (5.29902ms)
+  ✔ formas de periodo anual y mensual (4.678297ms)
+✔ anual y mensual · español (5.315795ms)
 ▶ anual y mensual · inglés
-  ✔ formas de periodo annual y monthly (1.112669ms)
-✔ anual y mensual · inglés (1.223264ms)
+  ✔ formas de periodo annual y monthly (1.165758ms)
+✔ anual y mensual · inglés (1.265836ms)
 ▶ periodo omitido
-  ✔ sin marca de periodo → periodo null (0.437804ms)
-✔ periodo omitido (0.582643ms)
+  ✔ sin marca de periodo → periodo null (0.445307ms)
+✔ periodo omitido (0.58166ms)
 ▶ sujeto omitido
-  ✔ sin sujeto nombrado → sujeto null (0.240618ms)
-✔ sujeto omitido (0.336814ms)
+  ✔ sin sujeto nombrado → sujeto null (1.651939ms)
+✔ sujeto omitido (1.747053ms)
 ▶ normalización de sujeto
-  ✔ artículos, posesivos y pliegue ASCII (0.781307ms)
-✔ normalización de sujeto (1.023875ms)
+  ✔ artículos, posesivos y pliegue ASCII (0.792887ms)
+✔ normalización de sujeto (1.023497ms)
 ▶ decimales y números hablados
-  ✔ español · punto, coma y palabras (1.650267ms)
-  ✔ inglés · punto y palabras (0.288714ms)
-✔ decimales y números hablados (2.117179ms)
+  ✔ español · punto, coma y palabras (0.61318ms)
+  ✔ inglés · punto y palabras (0.289889ms)
+✔ decimales y números hablados (1.071827ms)
 ▶ cero y negativos
-  ✔ 0% con contexto es tasa válida (0.201885ms)
-  ✔ tasas negativas → null (0.203881ms)
-✔ cero y negativos (0.565693ms)
+  ✔ 0% con contexto es tasa válida (0.189271ms)
+  ✔ tasas negativas → null (0.196848ms)
+✔ cero y negativos (0.540304ms)
 ▶ interés sin cifra
-  ✔ interés sin número → null (0.264182ms)
-✔ interés sin cifra (0.31786ms)
+  ✔ interés sin número → null (0.235136ms)
+✔ interés sin cifra (0.288588ms)
 ▶ interés no financiero
-  ✔ curiosidad o interés personal → null (0.12306ms)
-✔ interés no financiero (0.165126ms)
+  ✔ curiosidad o interés personal → null (0.13116ms)
+✔ interés no financiero (0.173695ms)
 ▶ porcentajes que no son interés
-  ✔ descuentos, metas, propinas, impuestos, inflación y cifras desnudas → null (0.299214ms)
-✔ porcentajes que no son interés (0.350925ms)
+  ✔ descuentos, metas, propinas, impuestos, inflación y cifras desnudas → null (0.317776ms)
+✔ porcentajes que no son interés (0.367711ms)
 ▶ importe monetario de interés
-  ✔ cantidad de dinero de interés → null (0.126721ms)
-✔ importe monetario de interés (0.168485ms)
+  ✔ cantidad de dinero de interés → null (0.122978ms)
+✔ importe monetario de interés (0.159005ms)
 ▶ periodos no soportados y contradicción
-  ✔ otro periodo o mensual + anual → null (0.240706ms)
-✔ periodos no soportados y contradicción (0.277429ms)
+  ✔ otro periodo o mensual + anual → null (0.250188ms)
+✔ periodos no soportados y contradicción (0.285444ms)
 ▶ varias tasas o rangos
-  ✔ más de una tasa o un rango → null (0.116658ms)
-✔ varias tasas o rangos (0.150555ms)
+  ✔ más de una tasa o un rango → null (0.110954ms)
+✔ varias tasas o rangos (0.144109ms)
 ▶ separación estricta de lengua
-  ✔ clave del otro idioma → null (0.102838ms)
-  ✔ idioma inválido, vacío o marca ausente → null (0.084231ms)
-✔ separación estricta de lengua (0.240029ms)
+  ✔ clave del otro idioma → null (0.103992ms)
+  ✔ idioma inválido, vacío o marca ausente → null (0.082478ms)
+✔ separación estricta de lengua (0.230453ms)
 ▶ toque · periodo anual inglés a year / per year / per annum
-  ✔ a year, per year y per annum con % y percent, entero y decimal (0.37305ms)
-  ✔ con sujeto · per annum no se filtra al sujeto (0.404113ms)
-✔ toque · periodo anual inglés a year / per year / per annum (0.83347ms)
+  ✔ a year, per year y per annum con % y percent, entero y decimal (0.39255ms)
+  ✔ con sujeto · per annum no se filtra al sujeto (0.487831ms)
+✔ toque · periodo anual inglés a year / per year / per annum (0.946486ms)
 ▶ toque · artículo colgante en sujeto español
-  ✔ el artículo delante de la cifra no entra en sujeto (0.32944ms)
-✔ toque · artículo colgante en sujeto español (0.372696ms)
+  ✔ el artículo delante de la cifra no entra en sujeto (0.372336ms)
+✔ toque · artículo colgante en sujeto español (0.421028ms)
 ▶ pureza y determinismo
-  ✔ el módulo no usa reloj, azar ni escrituras (0.714793ms)
-  ✔ la misma entrada produce la misma salida (0.312925ms)
-✔ pureza y determinismo (1.104515ms)
-ℹ tests 22
-ℹ suites 17
-ℹ pass 22
+  ✔ el módulo no usa reloj, azar ni escrituras (0.937919ms)
+  ✔ la misma entrada produce la misma salida (0.314588ms)
+✔ pureza y determinismo (1.331641ms)
+▶ v2 · importe de interés · español
+  ✔ dígitos, decimales, palabras y monedas inequívocas (8.479891ms)
+✔ v2 · importe de interés · español (9.42301ms)
+▶ v2 · importe de interés · inglés
+  ✔ digits, decimals, spoken numbers and unambiguous currencies (2.981067ms)
+✔ v2 · importe de interés · inglés (3.105681ms)
+▶ v2 · sujeto nombrado y omitido
+  ✔ con sujeto · tarjeta, préstamo e instrumento genérico (1.685629ms)
+  ✔ sin sujeto nombrado → sujeto null (0.625385ms)
+✔ v2 · sujeto nombrado y omitido (2.507919ms)
+▶ v2 · periodo del cobro no viaja y no se filtra al sujeto
+  ✔ al mes, este mes, this month y per month se consumen (1.008955ms)
+✔ v2 · periodo del cobro no viaja y no se filtra al sujeto (1.274944ms)
+▶ v2 · frontera de dos vías con la tajada 1
+  ✔ tasas → null en leerInteresMonto (0.335391ms)
+  ✔ importes monetarios → null en leerInteres (0.500344ms)
+  ✔ frase mixta de tasa e importe → null (0.17823ms)
+✔ v2 · frontera de dos vías con la tajada 1 (1.217376ms)
+▶ v2 · interés sin cifra de dinero
+  ✔ interés sin monto → null (0.287187ms)
+✔ v2 · interés sin cifra de dinero (0.405923ms)
+▶ v2 · interés no financiero y sin intereses
+  ✔ curiosidad, sin intereses e interest-free → null (0.220275ms)
+✔ v2 · interés no financiero y sin intereses (0.272617ms)
+▶ v2 · cargos que no son interés
+  ✔ envío, comisión, shipping y fees → null (0.141113ms)
+✔ v2 · cargos que no son interés (0.18245ms)
+▶ v2 · moneda ambigua o ausente
+  ✔ $ desnudo, pesos sin país y sin moneda → null (0.141332ms)
+✔ v2 · moneda ambigua o ausente (0.181725ms)
+▶ v2 · cero, negativos, rangos y varios montos
+  ✔ 0, negativos, rangos y dos cantidades → null (0.260789ms)
+✔ v2 · cero, negativos, rangos y varios montos (0.318196ms)
+▶ v2 · separación estricta de lengua
+  ✔ clave del otro idioma → null (0.107847ms)
+  ✔ idioma inválido o vacío → null (0.05706ms)
+✔ v2 · separación estricta de lengua (0.22848ms)
+▶ v2 · pureza y determinismo
+  ✔ el módulo no usa reloj, azar ni escrituras (0.912341ms)
+  ✔ la misma entrada produce la misma salida (0.407206ms)
+✔ v2 · pureza y determinismo (1.391789ms)
+ℹ tests 39
+ℹ suites 29
+ℹ pass 39
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 157.372822
+ℹ duration_ms 229.031223
 ```
