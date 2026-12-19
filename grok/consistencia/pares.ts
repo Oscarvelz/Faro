@@ -26,6 +26,8 @@ type PiernaMover = {
 type ParIndices = { i: number; j: number };
 
 const TIPOS_DEUDA = new Set(['deuda', 'compra a credito', 'compra credito']);
+/** Base registrada de la clase 11: deuda, compra a crédito y préstamo. */
+const TIPOS_REGISTRADOS_ABONO = new Set([...TIPOS_DEUDA, 'prestamo']);
 
 function indicesOrdenados(indices: number[]): number[] {
   return indices.slice().sort((a, b) => a - b);
@@ -266,12 +268,13 @@ function claveEntidad(linea: LineaLibro): { clave: string; etiqueta: string } | 
   return null;
 }
 
-function esLineaDeuda(tipo: string): boolean {
-  return TIPOS_DEUDA.has(tipo);
+function esLineaRegistradaAbono(tipo: string): boolean {
+  return TIPOS_REGISTRADOS_ABONO.has(tipo);
 }
 
 /**
- * Compara abonos acumulados contra deuda registrada por entidad y moneda.
+ * Compara abonos acumulados contra lo registrado por entidad y moneda.
+ * Lo registrado suma `deuda`, `compra a credito` y `prestamo`.
  * Un pago exacto, incluido el ruido IEEE-754, no emite hallazgo.
  */
 export function hallazgosAbonoQuePasa(lineas: readonly LineaLibro[]): Hallazgo[] {
@@ -281,8 +284,8 @@ export function hallazgosAbonoQuePasa(lineas: readonly LineaLibro[]): Hallazgo[]
     const linea = lineas[i];
     const tipo = normalizarTipo(linea.tipo);
     const esAbono = tipo === 'abono';
-    const esDeuda = esLineaDeuda(tipo);
-    if (!esAbono && !esDeuda) continue;
+    const esRegistrado = esLineaRegistradaAbono(tipo);
+    if (!esAbono && !esRegistrado) continue;
     if (montoEstaRoto(linea.monto)) continue;
     const entidad = claveEntidad(linea);
     if (entidad === null) continue;
@@ -300,7 +303,7 @@ export function hallazgosAbonoQuePasa(lineas: readonly LineaLibro[]): Hallazgo[]
         monedaCruda: typeof linea.moneda === 'string' ? linea.moneda : '',
         indices: [i],
         abonado: esAbono ? linea.monto : 0,
-        registrado: esDeuda ? linea.monto : 0,
+        registrado: esRegistrado ? linea.monto : 0,
       });
     }
   }

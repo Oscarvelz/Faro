@@ -165,7 +165,7 @@ Dos piernas `mover` emparejadas en la misma fecha y la misma moneda normalizada,
 
 ### 11. `abono_que_pasa` · severidad `hecho`
 
-Por entidad (tarjeta o persona) y por moneda normalizada, la suma de `abono` supera la deuda registrada (`deuda`, más `compra a credito` / `compra_credito` / `compra credito`). Un hallazgo por cubo que excede, con todos los índices de deuda y abono de ese cubo. `detalle` declara **lo abonado**, **lo registrado**, la entidad y la moneda.
+Por entidad (tarjeta o persona) y por moneda normalizada, la suma de `abono` supera lo registrado (`deuda`, más `compra a credito` / `compra_credito` / `compra credito`, más `prestamo`). Un hallazgo por cubo que excede, con todos los índices de lo registrado y de los abonos de ese cubo. `detalle` declara **lo abonado**, **lo registrado**, la entidad y la moneda.
 
 Pago exacto o abono menor: sin hallazgo. `100.1 + 100.2` frente a `200.3`, y `20.3` frente a `10.1 + 10.2`, cuentan como iguales: la comparación usa holgura IEEE-754 (`1e-9` relativo a la escala), no un `>` crudo.
 
@@ -218,9 +218,17 @@ Clave de entidad:
 - `cuenta` recortada, normalizada sin mayúsculas ni acentos, si `cuenta` no está vacía;
 - si no, `nota` recortada y normalizada igual, cuando `nota` no está vacía.
 
-**Juicio.** Una línea sin `cuenta` ni `nota` **no** entra a un cubo anónimo compartido. Solo suman montos finitos `> 0`. `prestamo` no cuenta como deuda registrada de esta clase.
+**Juicio.** Una línea sin `cuenta` ni `nota` **no** entra a un cubo anónimo compartido. Solo suman montos finitos `> 0`.
 
-Si hay abonos y no hay deuda registrada en ese cubo, lo registrado es `0` y el exceso se informa.
+Si hay abonos y no hay nada registrado en ese cubo, lo registrado es `0` y el exceso se informa.
+
+### Toque a la clase 11 tras aprobar la tajada 4
+
+La casa aprobó las clases 13 y 14 tal como quedaron en `grok/consistencia-v4`, y pidió este toque quirúrgico sobre la clase 11.
+
+- **Base anterior.** Lo registrado sumaba solo `deuda` y `compra a credito` / `compra_credito` / `compra credito`. `prestamo` no entraba.
+- **Libro que la dejaba corta.** Una devolución de préstamo entre personas: `prestamo` de `300` a Carlos y `abono` de `100` de Carlos. La clase disparaba «lo abonado es 100 y lo registrado es 0», porque el préstamo no formaba parte de la base.
+- **Base actual.** Lo registrado suma `deuda` + `compra_credito` + `prestamo` por entidad y por moneda, igual que antes en el agrupamiento. El `detalle` sigue declarando lo abonado y lo registrado, ahora con esa base completa. Las clases 13 y 14 no cambian.
 
 ## Hecho que cumple un `programa`
 
@@ -281,11 +289,11 @@ Cualquier otro tipo (`remesa` sin dirección, `compra a credito`, etc.) no cambi
 
 Sujeto de una línea: `cuenta` recortada si no está vacía; si no, `nota` recortada. Se compara con `dicho.nombre` mediante `claveNormalizada`, igual que la entidad de `abono_que_pasa`. El prefijo `c:` / `n:` de v2 no se usa aquí: el nombre dicho no dice si vino de `cuenta` o de `nota`.
 
-- `'debo'`: principal = `deuda`, `compra a credito`, `compra credito` (los mismos tipos de deuda registrada de v2).
+- `'debo'`: principal = `deuda`, `compra a credito`, `compra credito` (los tipos de deuda de v2; la clase 14 sigue sin mezclar `prestamo` en `'debo'`).
 - `'me_deben'`: principal = `prestamo`.
 - Un `prestamo` no entra a `'debo'`. Una `deuda` no entra a `'me_deben'`.
 
-Atribución de `abono` (alineada con `abono_que_pasa`, donde `prestamo` no es deuda registrada):
+Atribución de `abono` en la clase 14 (por dirección; la clase 11 ahora sí suma `prestamo` en su base registrada):
 
 - Si el sujeto tiene principal `'debo'` al corte, los `abono` de ese sujeto y moneda reducen `'debo'`.
 - Si el sujeto tiene principal `'me_deben'` y **no** tiene principal `'debo'`, los `abono` reducen `'me_deben'`.
@@ -348,7 +356,7 @@ La tajada 4 trajo las clases 13 y 14 y alargó `ORDEN_CLASES` a 14. Tres asercio
 - `grok/consistencia/consistencia.test.ts` — suite v1 `node:test` (enmienda de 1 punto en el libro limpio; intacta en la tajada 4)
 - `grok/consistencia/consistencia.v2.test.ts` — suite v2 `node:test` (enmienda de 2 puntos en el orden 1..11; intacta en la tajada 4)
 - `grok/consistencia/consistencia.v3.test.ts` — suite v3 `node:test` (enmienda de 3 puntos en el orden 1..12)
-- `grok/consistencia/consistencia.v4.test.ts` — suite v4 `node:test`
+- `grok/consistencia/consistencia.v4.test.ts` — suite v4 `node:test`, más el toque de la clase 11
 - `grok/consistencia/LEEME.md` — este archivo
 
 `git diff grok/consistencia-v3 --stat` toca solo archivos dentro de `grok/consistencia/`. El diff de tres puntos contra `main` (`git diff main...HEAD --stat`) también queda dentro de `grok/consistencia/`. El diff de dos puntos contra el `main` vigente puede listar dist ajeno porque `main` avanzó después de cortar las ramas de consistencia; esta tajada no edita esos archivos.
@@ -361,143 +369,148 @@ npx tsx --test --test-reporter=spec "grok/consistencia/*.test.ts"
 
 ```
 ▶ libro vacío y libro limpio
-  ✔ libro vacío → [] (1.832462ms)
-  ✔ libro limpio → [] (1.55554ms)
-✔ libro vacío y libro limpio (4.101661ms)
+  ✔ libro vacío → [] (1.894769ms)
+  ✔ libro limpio → [] (2.129764ms)
+✔ libro vacío y libro limpio (4.855049ms)
 ▶ parámetro hoy inválido
-  ✔ hoy="2025-02-29" → un solo fecha_invalida y se detiene (0.402797ms)
-  ✔ hoy="2026-13-01" → un solo fecha_invalida y se detiene (0.148285ms)
-  ✔ hoy="" → un solo fecha_invalida y se detiene (0.1292ms)
-  ✔ hoy="hoy" → un solo fecha_invalida y se detiene (0.068655ms)
-  ✔ hoy="2026-02-30" → un solo fecha_invalida y se detiene (0.152242ms)
-  ✔ hoy="05/12/2026" → un solo fecha_invalida y se detiene (0.201653ms)
-  ✔ hoy ausente en tiempo de ejecución también se detiene (0.306409ms)
-✔ parámetro hoy inválido (1.787608ms)
+  ✔ hoy="2025-02-29" → un solo fecha_invalida y se detiene (0.655036ms)
+  ✔ hoy="2026-13-01" → un solo fecha_invalida y se detiene (0.237677ms)
+  ✔ hoy="" → un solo fecha_invalida y se detiene (0.205299ms)
+  ✔ hoy="hoy" → un solo fecha_invalida y se detiene (0.112957ms)
+  ✔ hoy="2026-02-30" → un solo fecha_invalida y se detiene (0.222577ms)
+  ✔ hoy="05/12/2026" → un solo fecha_invalida y se detiene (0.308812ms)
+  ✔ hoy ausente en tiempo de ejecución también se detiene (0.358673ms)
+✔ parámetro hoy inválido (2.642698ms)
 ▶ libro semilla con las 8 clases
-  ✔ un hallazgo de cada clase, severidades, índices y orden (1.142763ms)
-  ✔ el orden de clases no depende de dónde estén los hallazgos en el libro (0.389177ms)
-✔ libro semilla con las 8 clases (1.630644ms)
+  ✔ un hallazgo de cada clase, severidades, índices y orden (1.21466ms)
+  ✔ el orden de clases no depende de dónde estén los hallazgos en el libro (0.423565ms)
+✔ libro semilla con las 8 clases (1.747247ms)
 ▶ 1 · duplicada_exacta
-  ✔ dos líneas idénticas, incluida cuenta ausente como vacía (0.259492ms)
-  ✔ tres copias forman un solo grupo (0.139669ms)
-  ✔ la nota cruda distingue mayúsculas: no es exacta (0.175597ms)
-  ✔ dos grupos exactos se ordenan por el primer índice (0.197433ms)
-✔ 1 · duplicada_exacta (2.681316ms)
+  ✔ dos líneas idénticas, incluida cuenta ausente como vacía (0.273532ms)
+  ✔ tres copias forman un solo grupo (0.143257ms)
+  ✔ la nota cruda distingue mayúsculas: no es exacta (0.178152ms)
+  ✔ dos grupos exactos se ordenan por el primer índice (1.785ms)
+✔ 1 · duplicada_exacta (2.499266ms)
 ▶ 2 · duplicada_cercana
-  ✔ notas que solo cambian caso, acento, espacio o puntuación (0.387198ms)
-  ✔ un par con la misma nota cruda emite solo duplicada_exacta (0.157883ms)
-  ✔ notas distintas de verdad no son cercanas (0.108949ms)
-  ✔ grupo mixto: exactas más una cercana listan todos los índices (0.201746ms)
-✔ 2 · duplicada_cercana (1.038606ms)
+  ✔ notas que solo cambian caso, acento, espacio o puntuación (0.374629ms)
+  ✔ un par con la misma nota cruda emite solo duplicada_exacta (0.156622ms)
+  ✔ notas distintas de verdad no son cercanas (0.107037ms)
+  ✔ grupo mixto: exactas más una cercana listan todos los índices (0.198771ms)
+✔ 2 · duplicada_cercana (1.025296ms)
 ▶ 3 · fecha_invalida
-  ✔ imposibles, no-ISO y vacío; 2024-02-29 es válida y 2025-02-29 no (0.222161ms)
-  ✔ fecha inválida no emite fecha_futura aunque el texto parezca posterior (0.086634ms)
-✔ 3 · fecha_invalida (0.370389ms)
+  ✔ imposibles, no-ISO y vacío; 2024-02-29 es válida y 2025-02-29 no (0.242932ms)
+  ✔ fecha inválida no emite fecha_futura aunque el texto parezca posterior (0.082135ms)
+✔ 3 · fecha_invalida (0.385804ms)
 ▶ 4 · fecha_futura
-  ✔ movimiento con fecha estrictamente posterior a hoy (0.124924ms)
-  ✔ hoy mismo no es futuro; programa futuro no dispara (0.106891ms)
-  ✔ tipos de movimiento normalizados, incluidos remesa_enviada y préstamo (0.480164ms)
-✔ 4 · fecha_futura (0.786754ms)
+  ✔ movimiento con fecha estrictamente posterior a hoy (0.121865ms)
+  ✔ hoy mismo no es futuro; programa futuro no dispara (0.110128ms)
+  ✔ tipos de movimiento normalizados, incluidos remesa_enviada y préstamo (0.421173ms)
+✔ 4 · fecha_futura (0.725762ms)
 ▶ 5 · monto_roto
-  ✔ NaN, Infinity, 0, -10 y no-número en tiempo de ejecución (0.234297ms)
-✔ 5 · monto_roto (0.285301ms)
+  ✔ NaN, Infinity, 0, -10 y no-número en tiempo de ejecución (0.224906ms)
+✔ 5 · monto_roto (0.271603ms)
 ▶ 6 · remesa_sin_direccion
-  ✔ remesa desnuda sí; enviada/recibida no (0.176925ms)
-✔ 6 · remesa_sin_direccion (0.221213ms)
+  ✔ remesa desnuda sí; enviada/recibida no (0.168385ms)
+✔ 6 · remesa_sin_direccion (0.213824ms)
 ▶ 7 · cuenta_en_dos_monedas
-  ✔ usd y USD no disparan; CRC y USD sí, con monedas ordenadas (0.284813ms)
-  ✔ cuenta vacía no agrupa (0.152685ms)
-✔ 7 · cuenta_en_dos_monedas (0.509498ms)
+  ✔ usd y USD no disparan; CRC y USD sí, con monedas ordenadas (0.226814ms)
+  ✔ cuenta vacía no agrupa (0.098907ms)
+✔ 7 · cuenta_en_dos_monedas (0.394971ms)
 ▶ 8 · prestamo_sin_nombre
-  ✔ préstamo/deuda sin cuenta ni nota fallan; con cuenta o nota quedan limpios (0.229456ms)
-✔ 8 · prestamo_sin_nombre (0.272508ms)
+  ✔ préstamo/deuda sin cuenta ni nota fallan; con cuenta o nota quedan limpios (0.223212ms)
+✔ 8 · prestamo_sin_nombre (0.262519ms)
 ▶ pureza, inmutabilidad y redacción
-  ✔ no muta las líneas de entrada (0.352706ms)
-  ✔ la misma entrada produce la misma salida (0.301543ms)
-  ✔ los fuentes no usan Date, Math.random ni escrituras (0.570097ms)
-  ✔ detalle de cada clase nombra lo observado, sin acusar (0.318592ms)
-✔ pureza, inmutabilidad y redacción (1.652305ms)
+  ✔ no muta las líneas de entrada (0.335361ms)
+  ✔ la misma entrada produce la misma salida (0.315919ms)
+  ✔ los fuentes no usan Date, Math.random ni escrituras (0.593301ms)
+  ✔ detalle de cada clase nombra lo observado, sin acusar (0.33236ms)
+✔ pureza, inmutabilidad y redacción (1.681171ms)
 ▶ v2 · libro limpio con pares y abonos exactos
-  ✔ par mover completo y abono igual a la deuda → [] (3.647999ms)
-✔ v2 · libro limpio con pares y abonos exactos (4.355321ms)
+  ✔ par mover completo y abono igual a la deuda → [] (4.809972ms)
+✔ v2 · libro limpio con pares y abonos exactos (5.861592ms)
 ▶ 9 · mover_sin_pareja
-  ✔ par completo misma fecha, mismo monto y dos cuentas no emite hallazgo ni duplicada_exacta (0.573831ms)
-  ✔ mover sin pierna pareja emite hecho con fecha, cuenta, monto y moneda (0.749061ms)
-  ✔ mover sin cuenta no puede formar par de dos cuentas (0.537599ms)
-  ✔ fecha inválida o monto roto no entran al emparejamiento (0.613073ms)
-  ✔ la nota prioriza la pareja nombrada frente al orden de índices (0.466679ms)
-✔ 9 · mover_sin_pareja (3.201791ms)
+  ✔ par completo misma fecha, mismo monto y dos cuentas no emite hallazgo ni duplicada_exacta (0.810714ms)
+  ✔ mover sin pierna pareja emite hecho con fecha, cuenta, monto y moneda (1.077ms)
+  ✔ mover sin cuenta no puede formar par de dos cuentas (0.776864ms)
+  ✔ fecha inválida o monto roto no entran al emparejamiento (0.829751ms)
+  ✔ la nota prioriza la pareja nombrada frente al orden de índices (0.722021ms)
+✔ 9 · mover_sin_pareja (4.600979ms)
 ▶ 10 · piernas_con_monto_distinto
-  ✔ par con montos distintos declara ambos montos y ambas cuentas (0.470033ms)
-  ✔ exactamente dos movers restantes sin nota conflictiva también se emparejan (0.338194ms)
-  ✔ tres movers sueltos el mismo día no se fuerzan a un par (0.372258ms)
-✔ 10 · piernas_con_monto_distinto (1.510238ms)
+  ✔ par con montos distintos declara ambos montos y ambas cuentas (0.682134ms)
+  ✔ exactamente dos movers restantes sin nota conflictiva también se emparejan (0.49876ms)
+  ✔ tres movers sueltos el mismo día no se fuerzan a un par (0.544314ms)
+✔ 10 · piernas_con_monto_distinto (2.205374ms)
 ▶ 11 · abono_que_pasa
-  ✔ abono mayor que la deuda declara ambas cifras, entidad y moneda (0.368016ms)
-  ✔ no mezcla tarjetas ni monedas distintas (0.25536ms)
-  ✔ abono exacto, incluido 100.1 + 100.2 frente a 200.3, no emite hallazgo (0.272442ms)
-  ✔ agrupa por nota si no hay cuenta; compra a credito cuenta como deuda (0.183114ms)
-  ✔ líneas sin cuenta ni nota no forman un cubo anónimo (0.130485ms)
-✔ 11 · abono_que_pasa (1.339364ms)
+  ✔ abono mayor que la deuda declara ambas cifras, entidad y moneda (0.560839ms)
+  ✔ no mezcla tarjetas ni monedas distintas (0.426719ms)
+  ✔ abono exacto, incluido 100.1 + 100.2 frente a 200.3, no emite hallazgo (0.436474ms)
+  ✔ agrupa por nota si no hay cuenta; compra a credito cuenta como deuda (0.283343ms)
+  ✔ líneas sin cuenta ni nota no forman un cubo anónimo (0.208443ms)
+✔ 11 · abono_que_pasa (2.109413ms)
 ▶ v2 · orden de las 11 clases y redacción
-  ✔ un hallazgo de cada clase 1..11 en orden canónico (1.070268ms)
-  ✔ el orden no depende de invertir el libro (0.603945ms)
-✔ v2 · orden de las 11 clases y redacción (1.846065ms)
+  ✔ un hallazgo de cada clase 1..11 en orden canónico (1.440807ms)
+  ✔ el orden no depende de invertir el libro (0.886064ms)
+✔ v2 · orden de las 11 clases y redacción (2.554006ms)
 ▶ v3 · calendario civil de la ventana
-  ✔ sumarDiasIso cruza mes, año y bisiesto sin Date (0.738592ms)
-✔ v3 · calendario civil de la ventana (1.497194ms)
+  ✔ sumarDiasIso cruza mes, año y bisiesto sin Date (0.73277ms)
+✔ v3 · calendario civil de la ventana (7.083165ms)
 ▶ 12 · programa_vencido_sin_hecho
-  ✔ programa cumplido en su fecha exacta no emite hallazgo ni duplicada_exacta (3.784103ms)
-  ✔ cumplido el día +10, incluido cruce de mes y de año; el día +11 sí emite (1.456985ms)
-  ✔ programa vencido sin hecho por cuenta declara fecha, monto, moneda y cuenta (0.571879ms)
-  ✔ programa vencido sin cuenta se cumple si la nota del hecho contiene la nota del programa (0.328898ms)
-  ✔ programa en hoy y programa futuro no emiten hallazgo (0.269026ms)
-  ✔ un movimiento estrictamente anterior a la fecha del programa no lo cumple (0.399638ms)
-  ✔ un solo movimiento que calza con dos programas vencidos cumple solo el más temprano (0.387454ms)
-  ✔ fecha inválida o monto roto no entran a la clase 12 (0.300306ms)
-  ✔ programa sin cuenta ni nota no puede emparejarse y emite la sospecha (0.330707ms)
-✔ 12 · programa_vencido_sin_hecho (8.255407ms)
+  ✔ programa cumplido en su fecha exacta no emite hallazgo ni duplicada_exacta (3.530624ms)
+  ✔ cumplido el día +10, incluido cruce de mes y de año; el día +11 sí emite (1.184231ms)
+  ✔ programa vencido sin hecho por cuenta declara fecha, monto, moneda y cuenta (0.52556ms)
+  ✔ programa vencido sin cuenta se cumple si la nota del hecho contiene la nota del programa (0.376902ms)
+  ✔ programa en hoy y programa futuro no emiten hallazgo (0.275979ms)
+  ✔ un movimiento estrictamente anterior a la fecha del programa no lo cumple (0.408746ms)
+  ✔ un solo movimiento que calza con dos programas vencidos cumple solo el más temprano (0.393679ms)
+  ✔ fecha inválida o monto roto no entran a la clase 12 (0.303919ms)
+  ✔ programa sin cuenta ni nota no puede emparejarse y emite la sospecha (0.338061ms)
+✔ 12 · programa_vencido_sin_hecho (7.797806ms)
 ▶ v3 · orden de las 12 clases y redacción
-  ✔ un hallazgo de cada clase 1..12 en orden canónico (1.560543ms)
-  ✔ el orden no depende de invertir el libro (0.754635ms)
-✔ v3 · orden de las 12 clases y redacción (2.442407ms)
+  ✔ un hallazgo de cada clase 1..12 en orden canónico (1.508247ms)
+  ✔ el orden no depende de invertir el libro (0.659247ms)
+✔ v3 · orden de las 12 clases y redacción (2.271002ms)
 ▶ v4 · compatibilidad con la tajada 3
-  ✔ sin dichos, con dichos undefined y con dichos [] la salida es idéntica (5.881538ms)
-  ✔ hoy inválido se detiene igual aunque vengan dichos (0.215675ms)
-✔ v4 · compatibilidad con la tajada 3 (6.810165ms)
+  ✔ sin dichos, con dichos undefined y con dichos [] la salida es idéntica (6.14103ms)
+  ✔ hoy inválido se detiene igual aunque vengan dichos (0.211636ms)
+✔ v4 · compatibilidad con la tajada 3 (7.044112ms)
 ▶ 13 · saldo_dicho_contra_libro
-  ✔ saldo dicho igual al computado, con signos, sin programa y sin líneas posteriores (1.588953ms)
-  ✔ prestamo, deuda y abono entran al saldo con signo −, + y − (0.471042ms)
-  ✔ saldo dicho distinto emite sospecha neutra con cuenta, fecha y ambas cifras (0.692429ms)
-  ✔ fecha null usa opciones.hoy como corte (1.196432ms)
-  ✔ cuenta desconocida emite hallazgo aunque el saldo dicho sea 0 (0.700677ms)
-  ✔ solo un programa en esa cuenta cuenta como cuenta desconocida (0.328453ms)
-  ✔ desajuste de moneda nombra ambas monedas y no convierte (0.357952ms)
-  ✔ tolerancia de un centavo: ±0.01 no dispara; ±0.02 y ±0.011 sí (0.524357ms)
-  ✔ fecha de dicho inválida emite fecha_invalida y no concilia ese dicho (0.39455ms)
-✔ 13 · saldo_dicho_contra_libro (6.746614ms)
+  ✔ saldo dicho igual al computado, con signos, sin programa y sin líneas posteriores (2.560358ms)
+  ✔ prestamo, deuda y abono entran al saldo con signo −, + y − (0.759128ms)
+  ✔ saldo dicho distinto emite sospecha neutra con cuenta, fecha y ambas cifras (1.076452ms)
+  ✔ fecha null usa opciones.hoy como corte (0.515775ms)
+  ✔ cuenta desconocida emite hallazgo aunque el saldo dicho sea 0 (0.781009ms)
+  ✔ solo un programa en esa cuenta cuenta como cuenta desconocida (0.38776ms)
+  ✔ desajuste de moneda nombra ambas monedas y no convierte (0.364678ms)
+  ✔ tolerancia de un centavo: ±0.01 no dispara; ±0.02 y ±0.011 sí (0.532165ms)
+  ✔ fecha de dicho inválida emite fecha_invalida y no concilia ese dicho (0.396275ms)
+✔ 13 · saldo_dicho_contra_libro (7.993776ms)
 ▶ 14 · deuda_dicha_contra_libro
-  ✔ debo igual a deuda menos abono no emite; distinto sí, con dirección (0.699839ms)
-  ✔ me_deben igual a prestamo menos abono no emite; distinto sí (0.319042ms)
-  ✔ un prestamo no satisface un debo, y una deuda no satisface un me_deben (0.247095ms)
-  ✔ sujeto desconocido con cantidad > 0.01 emite computado 0; <= 0.01 no emite (0.15916ms)
-  ✔ desajuste de moneda nombra ambas monedas y no convierte (0.155854ms)
-  ✔ tolerancia de un centavo en ambos sentidos (0.428966ms)
-  ✔ compra a credito cuenta como debo; el sujeto puede vivir en la nota (0.179383ms)
-  ✔ fecha null usa hoy; línea posterior al corte no entra (0.121859ms)
-✔ 14 · deuda_dicha_contra_libro (2.516023ms)
+  ✔ debo igual a deuda menos abono no emite; distinto sí, con dirección (0.694235ms)
+  ✔ me_deben igual a prestamo menos abono no emite; distinto sí (0.2627ms)
+  ✔ un prestamo no satisface un debo, y una deuda no satisface un me_deben (0.24189ms)
+  ✔ sujeto desconocido con cantidad > 0.01 emite computado 0; <= 0.01 no emite (0.180792ms)
+  ✔ desajuste de moneda nombra ambas monedas y no convierte (0.159806ms)
+  ✔ tolerancia de un centavo en ambos sentidos (0.423746ms)
+  ✔ compra a credito cuenta como debo; el sujeto puede vivir en la nota (0.175385ms)
+  ✔ fecha null usa hoy; línea posterior al corte no entra (0.119658ms)
+✔ 14 · deuda_dicha_contra_libro (2.465046ms)
+▶ v4 · toque a la clase 11 · abono_que_pasa con prestamo
+  ✔ devolución parcial de un préstamo no dispara abono_que_pasa (0.14382ms)
+  ✔ devolución que iguala el préstamo no dispara abono_que_pasa (0.114323ms)
+  ✔ abono que supera deuda más prestamo dispara con la base combinada (0.206645ms)
+✔ v4 · toque a la clase 11 · abono_que_pasa con prestamo (0.539183ms)
 ▶ v4 · orden de las 14 clases, inmutabilidad y pureza
-  ✔ un hallazgo de cada clase 1..14 en orden canónico (0.659268ms)
-  ✔ dos hallazgos con lineas [] se desempatan por el orden de dichos (0.18619ms)
-  ✔ no muta lineas ni dichos; la misma entrada produce la misma salida (0.83499ms)
-  ✔ los fuentes no usan Date, Intl, Temporal, performance, Math.random ni escrituras (0.731089ms)
-✔ v4 · orden de las 14 clases, inmutabilidad y pureza (2.532524ms)
-ℹ tests 84
-ℹ suites 24
-ℹ pass 84
+  ✔ un hallazgo de cada clase 1..14 en orden canónico (0.825271ms)
+  ✔ dos hallazgos con lineas [] se desempatan por el orden de dichos (0.206146ms)
+  ✔ no muta lineas ni dichos; la misma entrada produce la misma salida (0.927248ms)
+  ✔ los fuentes no usan Date, Intl, Temporal, performance, Math.random ni escrituras (0.838492ms)
+✔ v4 · orden de las 14 clases, inmutabilidad y pureza (2.940791ms)
+ℹ tests 87
+ℹ suites 25
+ℹ pass 87
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 365.573272
+ℹ duration_ms 405.856657
 ```

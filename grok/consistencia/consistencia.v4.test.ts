@@ -386,6 +386,55 @@ describe('14 · deuda_dicha_contra_libro', () => {
   });
 });
 
+describe('v4 · toque a la clase 11 · abono_que_pasa con prestamo', () => {
+  test('devolución parcial de un préstamo no dispara abono_que_pasa', () => {
+    const out = auditar([
+      L({ fecha: '2026-12-01', tipo: 'prestamo', monto: 300, moneda: 'CRC', cuenta: 'Carlos', nota: 'presté' }),
+      L({ fecha: '2026-12-05', tipo: 'abono', monto: 100, moneda: 'CRC', cuenta: 'Carlos', nota: 'devolvió' }),
+    ]);
+    assert.equal(deClase(out, 'abono_que_pasa').length, 0);
+    assert.deepEqual(out, []);
+  });
+
+  test('devolución que iguala el préstamo no dispara abono_que_pasa', () => {
+    const out = auditar([
+      L({ fecha: '2026-12-01', tipo: 'préstamo', monto: 300, moneda: 'CRC', cuenta: 'Carlos', nota: 'presté' }),
+      L({ fecha: '2026-12-05', tipo: 'abono', monto: 300, moneda: 'CRC', cuenta: 'carlos', nota: 'saldó' }),
+    ]);
+    assert.equal(deClase(out, 'abono_que_pasa').length, 0);
+    assert.deepEqual(out, []);
+  });
+
+  test('abono que supera deuda más prestamo dispara con la base combinada', () => {
+    const combinado = auditar([
+      L({ fecha: '2026-12-01', tipo: 'deuda', monto: 80, moneda: 'CRC', cuenta: 'Carlos', nota: 'corte' }),
+      L({ fecha: '2026-12-02', tipo: 'prestamo', monto: 50, moneda: 'CRC', cuenta: 'Carlos', nota: 'presté' }),
+      L({ fecha: '2026-12-03', tipo: 'abono', monto: 140, moneda: 'CRC', cuenta: 'Carlos', nota: 'pago' }),
+    ]);
+    const h = deClase(combinado, 'abono_que_pasa');
+    assert.equal(h.length, 1);
+    assert.equal(h[0].severidad, 'hecho');
+    assert.deepEqual(h[0].lineas, [0, 1, 2]);
+    assert.match(h[0].detalle, /abonado es 140/);
+    assert.match(h[0].detalle, /registrado es 130/);
+    assert.match(h[0].detalle, /Carlos/);
+    assert.match(h[0].detalle, /CRC/);
+    assertNeutral(h);
+
+    const soloPrestamo = auditar([
+      L({ fecha: '2026-12-01', tipo: 'prestamo', monto: 300, moneda: 'USD', cuenta: 'Carlos', nota: 'presté' }),
+      L({ fecha: '2026-12-04', tipo: 'abono', monto: 310, moneda: 'USD', cuenta: 'Carlos', nota: 'de más' }),
+    ]);
+    const exceso = deClase(soloPrestamo, 'abono_que_pasa');
+    assert.equal(exceso.length, 1);
+    assert.equal(exceso[0].severidad, 'hecho');
+    assert.deepEqual(exceso[0].lineas, [0, 1]);
+    assert.match(exceso[0].detalle, /abonado es 310/);
+    assert.match(exceso[0].detalle, /registrado es 300/);
+    assertNeutral(exceso);
+  });
+});
+
 describe('v4 · orden de las 14 clases, inmutabilidad y pureza', () => {
   test('un hallazgo de cada clase 1..14 en orden canónico', () => {
     const dichos: Dicho[] = [
