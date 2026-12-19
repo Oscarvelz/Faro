@@ -224,6 +224,51 @@ function leftoverLimpio(tokens: string[], idioma: Idioma, usados: Set<number>): 
   return true;
 }
 
+function esPalabraPreamble(token: string): boolean {
+  return /^[a-z]+$/u.test(token);
+}
+
+/**
+ * Construcción con conteo delante: `N pagos/cuotas/mensualidades de X`
+ * o `N payments/installments of X`, con el importe detrás del nombre.
+ */
+function esConteoPrimero(
+  tokens: string[],
+  idioma: Idioma,
+  monto: HallazgoMonto,
+  conteo: HallazgoNumero,
+): boolean {
+  if (conteo.inicio >= monto.inicio) return false;
+  let j = conteo.inicio + conteo.n;
+  while (j < tokens.length && esAdjetivoPeriodico(tokens[j]!, idioma)) j += 1;
+  if (j >= tokens.length || !esNombreCuota(tokens[j]!, idioma)) return false;
+  return monto.inicio > j;
+}
+
+/**
+ * Preámbulo admisible: sujeto o verbo **antes** del conteo, sin cifra,
+ * sin moneda y sin residuo detrás del importe. El resto de la frase
+ * (entre conteo e importe, y después del importe) sigue exigiendo relleno.
+ */
+function leftoverConPreambulo(
+  tokens: string[],
+  idioma: Idioma,
+  usados: Set<number>,
+  conteoInicio: number,
+  montoFin: number,
+): boolean {
+  const relleno = idioma === 'es' ? RELLENO_ES : RELLENO_EN;
+  for (let i = 0; i < tokens.length; i++) {
+    if (usados.has(i)) continue;
+    const t = tokens[i]!;
+    if (relleno.has(t)) continue;
+    if (i < conteoInicio && esPalabraPreamble(t)) continue;
+    if (i >= montoFin) return false;
+    return false;
+  }
+  return true;
+}
+
 /**
  * Lee una cuota dictada.
  * Hace falta marca de cuota del idioma, importe `> 0` y moneda inequívoca.
@@ -269,14 +314,21 @@ export function leerCuota(frase: string, idioma: Idioma): LecturaCuota | null {
 
   if (esTotalPartido(tokens, idioma, montos, conteoHallado.conteos)) return null;
 
+  const conteo = conteoHallado.conteos.length === 1 ? conteoHallado.conteos[0]! : null;
+  // Un importe delante del conteo es un total, no la cuota. Nunca se divide.
+  if (conteo !== null && monto.inicio < conteo.inicio) return null;
+
   const usados = new Set<number>();
   marcar(usados, monto.inicio, monto.fin);
-  if (conteoHallado.conteos.length === 1) {
-    const c = conteoHallado.conteos[0]!;
-    marcar(usados, c.inicio, c.inicio + c.n);
+  if (conteo !== null) {
+    marcar(usados, conteo.inicio, conteo.inicio + conteo.n);
   }
 
-  if (!leftoverLimpio(tokens, idioma, usados)) return null;
+  const admitePreambulo = conteo !== null && esConteoPrimero(tokens, idioma, monto, conteo);
+  const limpio = admitePreambulo
+    ? leftoverConPreambulo(tokens, idioma, usados, conteo!.inicio, monto.fin)
+    : leftoverLimpio(tokens, idioma, usados);
+  if (!limpio) return null;
 
   return { cantidad: monto.cantidad, moneda: monto.moneda, cuotas };
 }

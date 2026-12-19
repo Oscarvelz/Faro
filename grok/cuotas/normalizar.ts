@@ -26,6 +26,9 @@ export function normalizarFrase(frase: string): string {
   t = t.replace(/[’‘`]/gu, "'");
   t = t.replace(/\bit's\b/gu, 'it is');
   t = t.replace(/\bthat's\b/gu, 'that is');
+  t = t.replace(/\bi'm\b/gu, 'i am');
+  t = t.replace(/\bi'll\b/gu, 'i will');
+  t = t.replace(/\bwe're\b/gu, 'we are');
   t = t.replace(/([a-z])-([a-z])/gu, '$1 $2');
   t = t.replace(/([0-9])%/gu, '$1 %');
   t = t.replace(/%([0-9a-z])/gu, '% $1');

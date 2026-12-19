@@ -242,6 +242,38 @@ describe('separación estricta de lengua', () => {
   });
 });
 
+describe('toque · preámbulo natural ante conteo primero', () => {
+  test('español · sujeto o verbo antes de N pagos/cuotas/mensualidades de X', () => {
+    ok('la compra es en 6 pagos de 200 dólares', 'es', cuota(200, 'USD', 6));
+    ok('pagaré en 6 cuotas de 200 euros', 'es', cuota(200, 'EUR', 6));
+    ok('voy a pagar en 6 pagos de 80 dólares', 'es', cuota(80, 'USD', 6));
+    ok('quedó en 12 cuotas de 50 dólares', 'es', cuota(50, 'USD', 12));
+    ok('el teléfono quedó en 12 pagos de 80 USD', 'es', cuota(80, 'USD', 12));
+    ok('lo saqué en 6 cuotas de 100 dólares', 'es', cuota(100, 'USD', 6));
+    ok('me lo dejaron en 12 mensualidades de 50 euros', 'es', cuota(50, 'EUR', 12));
+  });
+
+  test('inglés · sujeto o verbo antes de N payments/installments of X', () => {
+    ok('the purchase is in 6 payments of 200 dollars', 'en', cuota(200, 'USD', 6));
+    ok('I will pay in 6 installments of 200 euros', 'en', cuota(200, 'EUR', 6));
+    ok("I'm paying in 6 payments of 80 USD", 'en', cuota(80, 'USD', 6));
+    ok('the phone is 12 payments of 80 dollars', 'en', cuota(80, 'USD', 12));
+    ok('it comes to 6 monthly payments of 50 euros', 'en', cuota(50, 'EUR', 6));
+  });
+
+  test('preámbulo con total, deuda, interés o pago puntual → null', () => {
+    nulo('la compra de 1200 dólares es en 6 pagos', 'es');
+    nulo('debo 1200 dólares en 12 cuotas', 'es');
+    nulo('the purchase of 1200 dollars is in 6 payments', 'en');
+    nulo('I owe 1200 dollars in 12 installments', 'en');
+    nulo('la compra es en 6 pagos de 200 dólares al 24% anual', 'es');
+    nulo('the purchase is in 6 payments of 200 dollars at 18% APR', 'en');
+    nulo('pagué 80 dólares', 'es');
+    nulo('I paid 80 dollars', 'en');
+    nulo('la compra es en 6 pagos de 200 dólares y 3 de 50 dólares', 'es');
+  });
+});
+
 describe('pureza y determinismo', () => {
   test('el módulo no usa reloj, azar ni escrituras', () => {
     const files = readdirSync(DIR).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts'));

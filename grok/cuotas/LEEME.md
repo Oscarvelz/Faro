@@ -17,7 +17,7 @@ export type LecturaCuota = {
 leerCuota(frase: string, idioma: Idioma): LecturaCuota | null
 ```
 
-- La frase entera tiene que consumirse. Cualquier residuo produce `null`.
+- La frase entera tiene que consumirse. Cualquier residuo produce `null`, salvo el preámbulo admisible del toque (sección 2).
 - Si `idioma` no es `'es'` ni `'en'`, devuelve `null`.
 - `cantidad` es el importe de **cada** cuota, finito y **estrictamente `> 0`**.
 - `moneda` es un código ISO 4217 en mayúsculas y **es obligatoria**.
@@ -42,6 +42,40 @@ Cuando la frase nombra el importe de la cuota con una marca válida y **no** dic
 ### `cuotas` entero `>= 1`
 
 Si el conteo se dice, tiene que ser un entero positivo. `0 cuotas`, `-3 cuotas` y `2.5 cuotas` salen `null`. Un conteo fraccionario no es un número de pagos.
+
+### Toque · preámbulo natural ante conteo primero
+
+Las construcciones desnudas con conteo delante ya se leían (`son 6 pagos de 200 euros`, `en 6 pagos de 200 euros`). El habla real suele anteponer un sujeto o un verbo. Ese preámbulo ahora entra **solo** cuando detrás viene una construcción de conteo primero y el importe de cada cuota va después del nombre:
+
+- `N pagos/cuotas/mensualidades de X`
+- `N payments/installments of X`
+- `N monthly payments of X`
+
+**Preámbulo admisible.** Palabras de sujeto o verbo **antes** del conteo, sin cifra, sin moneda, sin tasa, sin interés, sin rango y sin verbo de deuda. El tramo entre el conteo y el importe, y cualquier resto **después** del importe, sigue exigiendo relleno. Ejemplos que ahora se leen:
+
+- `la compra es en 6 pagos de 200 dólares` → `{ cantidad: 200, moneda: 'USD', cuotas: 6 }`
+- `pagaré en 6 cuotas de 200 euros` → `{ cantidad: 200, moneda: 'EUR', cuotas: 6 }`
+- `voy a pagar en 6 pagos de 80 dólares` → `{ cantidad: 80, moneda: 'USD', cuotas: 6 }`
+- `quedó en 12 cuotas de 50 dólares` → `{ cantidad: 50, moneda: 'USD', cuotas: 12 }`
+- `el teléfono quedó en 12 pagos de 80 USD` → `{ cantidad: 80, moneda: 'USD', cuotas: 12 }`
+- `lo saqué en 6 cuotas de 100 dólares` → `{ cantidad: 100, moneda: 'USD', cuotas: 6 }`
+- `me lo dejaron en 12 mensualidades de 50 euros` → `{ cantidad: 50, moneda: 'EUR', cuotas: 12 }`
+- `the purchase is in 6 payments of 200 dollars` → `{ cantidad: 200, moneda: 'USD', cuotas: 6 }`
+- `I will pay in 6 installments of 200 euros` → `{ cantidad: 200, moneda: 'EUR', cuotas: 6 }`
+- `I'm paying in 6 payments of 80 USD` → `{ cantidad: 80, moneda: 'USD', cuotas: 6 }`
+- `the phone is 12 payments of 80 dollars` → `{ cantidad: 80, moneda: 'USD', cuotas: 12 }`
+- `it comes to 6 monthly payments of 50 euros` → `{ cantidad: 50, moneda: 'EUR', cuotas: 6 }`
+
+**Lo que sigue fuera.**
+
+- Preámbulo con cifra, importe o total delante de `en N cuotas` / `in N payments`: `la compra de 1200 dólares es en 6 pagos`, `the purchase of 1200 dollars is in 6 payments`, `debo 1200 dólares en 12 cuotas` → `null`. Nunca se divide el total.
+- Si hay conteo y el único importe con moneda va **delante** del conteo, es un total partido → `null`, aunque el preámbulo sea natural.
+- Tasa, interés o rango en el preámbulo o en cualquier otro sitio: `la compra es en 6 pagos de 200 dólares al 24% anual` → `null`.
+- Pago puntual sin construcción de cuota: `pagué 80 dólares`, `I paid 80 dollars` → `null`. El pasado `pagué` / `paid` sigue siendo cerca global.
+- Preámbulo sin conteo primero (`pagaré la cuota de 120 dólares` no entra por este toque: no hay `N cuotas de X`).
+- Residuo detrás del importe (`… de 200 dólares desde enero`) → `null`.
+
+`I'm` / `I'll` / `we're` se pliegan a `i am` / `i will` / `we are` antes de tokenizar.
 
 ### Total partido → `null`, nunca se divide
 
@@ -154,12 +188,13 @@ Cada clase, con ejemplos. Todas devuelven `null`.
 11. **Separación estricta de lengua.** `12 cuotas de 80 dollars` con `'es'`; `12 payments of 80 dólares` con `'en'`; `12 cuotas de 80 USD` con `'en'`; `12 payments of 80 USD` con `'es'`; `la cuota es de 120 dólares` con `'en'`; `the installment is 120 USD` con `'es'`.
 12. **Importe periódico sin marca de cuota.** `80 dollars a month`, `80 dólares al mes`.
 13. **Separador ambiguo de tres dígitos, decimal inglés con coma, vacío o idioma inválido.** `12 cuotas de 1.200 dólares`, `12 payments of 1,200 dollars`, `12 payments of 80,5 dollars`, `""`, `idioma = 'fr'`.
+14. **Preámbulo con total, deuda, interés o pago puntual.** `la compra de 1200 dólares es en 6 pagos`, `the purchase of 1200 dollars is in 6 payments`, `debo 1200 dólares en 12 cuotas`, `la compra es en 6 pagos de 200 dólares al 24% anual`, `pagué 80 dólares`, `I paid 80 dollars`.
 
 ## 6. Copias internas
 
 Este módulo **no importa** nada de otras carpetas `grok/`. Las piezas siguientes son copias internas:
 
-- `normalizar.ts` — pliegue de dictado y tokens. Conserva `us$`, `u$s` y `c$`; parte `$` desnudo, `€` y `£`. Adaptada de `grok/intereses`.
+- `normalizar.ts` — pliegue de dictado y tokens. Conserva `us$`, `u$s` y `c$`; parte `$` desnudo, `€` y `£`. Pliega `I'm` / `I'll` / `we're`. Adaptada de `grok/intereses`.
 - `numeros.ts` — dígitos y palabras, con decimal español `.` y `,`, decimal inglés solo `.`, y rechazo de tres dígitos tras el separador. Adaptada de `grok/intereses`, con millones hablados de la línea `grok/deudas`.
 - `decimal.ts` — decimal exacto no negativo.
 - `monedas.ts` — tabla ISO, símbolos inequívocos (`US$`, `U$S`, `C$`, `€`, `£`) y rechazo de `$` / `pesos` a secas. Adaptada de `grok/intereses`.
@@ -186,51 +221,56 @@ npx tsx --test --test-reporter=spec "grok/cuotas/*.test.ts"
 
 ```
 ▶ cuota con conteo · español
-  ✔ dígitos, palabras y monedas inequívocas (6.63808ms)
-✔ cuota con conteo · español (7.279252ms)
+  ✔ dígitos, palabras y monedas inequívocas (6.634293ms)
+✔ cuota con conteo · español (7.291154ms)
 ▶ cuota con conteo · inglés
-  ✔ digits, spoken numbers and unambiguous currencies (2.367907ms)
-✔ cuota con conteo · inglés (2.473985ms)
+  ✔ digits, spoken numbers and unambiguous currencies (2.336373ms)
+✔ cuota con conteo · inglés (2.442522ms)
 ▶ cuota sin conteo · cuotas null
-  ✔ español · cuota, mensualidad y pago periódico (1.122879ms)
-  ✔ inglés · installment y payment periódico (0.491884ms)
-✔ cuota sin conteo · cuotas null (1.86768ms)
+  ✔ español · cuota, mensualidad y pago periódico (0.945998ms)
+  ✔ inglés · installment y payment periódico (0.572357ms)
+✔ cuota sin conteo · cuotas null (1.71568ms)
 ▶ pago puntual sin construcción de cuota
-  ✔ pagué / I paid / made a payment → null (0.460624ms)
-✔ pago puntual sin construcción de cuota (0.668586ms)
+  ✔ pagué / I paid / made a payment → null (0.448479ms)
+✔ pago puntual sin construcción de cuota (0.675131ms)
 ▶ frontera con grok/deudas · total sin marca y total partido
-  ✔ deuda sin marca de cuota → null (0.224783ms)
-  ✔ total partido sin importe por cuota → null, nunca se divide (0.185313ms)
-✔ frontera con grok/deudas · total sin marca y total partido (0.575168ms)
+  ✔ deuda sin marca de cuota → null (0.236048ms)
+  ✔ total partido sin importe por cuota → null, nunca se divide (0.203367ms)
+✔ frontera con grok/deudas · total sin marca y total partido (0.60685ms)
 ▶ frontera con grok/intereses · tasas, importes y frases mixtas
-  ✔ tasas → null (0.129115ms)
-  ✔ importe de interés → null (0.199528ms)
-  ✔ cuota mezclada con interés → null (0.23011ms)
-✔ frontera con grok/intereses · tasas, importes y frases mixtas (0.647785ms)
+  ✔ tasas → null (0.12521ms)
+  ✔ importe de interés → null (0.176174ms)
+  ✔ cuota mezclada con interés → null (0.218529ms)
+✔ frontera con grok/intereses · tasas, importes y frases mixtas (0.607203ms)
 ▶ cuota sin cifra
-  ✔ marca sin importe → null (0.177694ms)
-✔ cuota sin cifra (0.224448ms)
+  ✔ marca sin importe → null (0.189663ms)
+✔ cuota sin cifra (0.240458ms)
 ▶ moneda ambigua o ausente
-  ✔ $ desnudo, pesos sin país y sin moneda → null (0.162848ms)
-✔ moneda ambigua o ausente (0.204274ms)
+  ✔ $ desnudo, pesos sin país y sin moneda → null (0.145343ms)
+✔ moneda ambigua o ausente (0.18604ms)
 ▶ rangos, cifras rivales, cero, negativo y conteo fraccionario
-  ✔ rangos y dos importes → null (0.184298ms)
-  ✔ cero, negativo y conteo fraccionario → null (0.438912ms)
-✔ rangos, cifras rivales, cero, negativo y conteo fraccionario (0.728826ms)
+  ✔ rangos y dos importes → null (0.171065ms)
+  ✔ cero, negativo y conteo fraccionario → null (0.22396ms)
+✔ rangos, cifras rivales, cero, negativo y conteo fraccionario (0.460426ms)
 ▶ separación estricta de lengua
-  ✔ marca o moneda del otro idioma → null (0.184619ms)
-  ✔ idioma inválido, vacío o separador ambiguo (0.113894ms)
-✔ separación estricta de lengua (0.39297ms)
+  ✔ marca o moneda del otro idioma → null (0.149528ms)
+  ✔ idioma inválido, vacío o separador ambiguo (0.111241ms)
+✔ separación estricta de lengua (0.330342ms)
+▶ toque · preámbulo natural ante conteo primero
+  ✔ español · sujeto o verbo antes de N pagos/cuotas/mensualidades de X (0.448497ms)
+  ✔ inglés · sujeto o verbo antes de N payments/installments of X (0.278894ms)
+  ✔ preámbulo con total, deuda, interés o pago puntual → null (0.25746ms)
+✔ toque · preámbulo natural ante conteo primero (1.056546ms)
 ▶ pureza y determinismo
-  ✔ el módulo no usa reloj, azar ni escrituras (0.770582ms)
-  ✔ la misma entrada produce la misma salida (0.289879ms)
-✔ pureza y determinismo (1.127764ms)
-ℹ tests 18
-ℹ suites 11
-ℹ pass 18
+  ✔ el módulo no usa reloj, azar ni escrituras (0.846852ms)
+  ✔ la misma entrada produce la misma salida (0.280921ms)
+✔ pureza y determinismo (1.194573ms)
+ℹ tests 21
+ℹ suites 12
+ℹ pass 21
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 148.613375
+ℹ duration_ms 150.534909
 ```
