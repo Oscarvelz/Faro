@@ -10,6 +10,8 @@ export type TipoLinea =
   | 'venta'
   | 'préstamo'
   | 'remesa'
+  | 'remesa_recibida'
+  | 'remesa_enviada'
   | 'abono';
 
 /** Una línea del libro de movimientos, tal como entra al módulo. */
@@ -44,7 +46,9 @@ export type Forma =
   | 'ahorro_periodico'
   | 'deposito_unico'
   | 'ingreso_hipotetico'
-  | 'porcentaje_ingresos';
+  | 'porcentaje_ingresos'
+  | 'hecho_negado'
+  | 'cese';
 
 export type Idioma = 'es' | 'en';
 
@@ -58,7 +62,10 @@ export type DatoFaltante =
   | 'tasa'
   | 'porcentaje'
   | 'base_del_porcentaje'
-  | 'saldo';
+  | 'saldo'
+  | 'hecho'
+  | 'gasto'
+  | 'historial';
 
 export interface Faltante {
   readonly dato: DatoFaltante;

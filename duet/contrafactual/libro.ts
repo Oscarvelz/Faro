@@ -11,6 +11,7 @@ export interface LineaLeida {
   readonly moneda: string;
   readonly tipo: string;
   readonly cuenta: string;
+  readonly nota: string;
 }
 
 export interface LibroLeido {
@@ -36,6 +37,7 @@ export function leerLibro(libro: readonly Linea[]): LibroLeido {
       moneda: codigoMoneda(l.moneda),
       tipo: normalizar(String(l.tipo ?? '')),
       cuenta: typeof l.cuenta === 'string' ? l.cuenta : '',
+      nota: typeof l.nota === 'string' ? l.nota : '',
     });
   }
   return { lineas, descartadas };
@@ -90,13 +92,16 @@ export function redondear(x: number): number {
 }
 
 /**
- * Signo de cada tipo sobre el saldo de una cuenta (decisión de forma, ver LEEME):
- * entra +1, sale −1, null = el tipo no dice si entra o sale.
+ * Signo de cada tipo sobre el saldo de una cuenta (ver LEEME): entra +1, sale −1,
+ * null = el tipo no dice si entra o sale. Remesa: ley de la casa (19 dic), el signo sale
+ * de la dirección; la recibida suma, la enviada resta; «remesa» sin dirección no tiene signo.
  */
 export const SIGNO_EN_CUENTA: Readonly<Record<string, 1 | -1 | null>> = {
   ingreso: 1,
   venta: 1,
-  remesa: 1,
+  remesa_recibida: 1,
+  remesa_enviada: -1,
+  remesa: null,
   ahorro: 1,
   gasto: -1,
   abono: -1,
@@ -139,6 +144,11 @@ export function cuentasMencionadas(lineas: readonly LineaLeida[], fraseNormaliza
     const kc = clave(c);
     return kc.length >= 3 && new RegExp(`\\b${kc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(fraseNormalizada);
   });
+}
+
+/** ¿Es esta línea de esa cuenta? */
+export function esDeCuenta(l: LineaLeida, cuenta: string): boolean {
+  return clave(l.cuenta) === clave(cuenta);
 }
 
 export function deCuenta(lineas: readonly LineaLeida[], cuenta: string): LineaLeida[] {

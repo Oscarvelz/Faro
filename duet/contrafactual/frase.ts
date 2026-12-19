@@ -27,25 +27,35 @@ export function normalizar(texto: string): string {
 
 const MARCA_ES = /\b(si (yo )?(hubiera|hubiese|hubieramos|hubiesemos|habria)|de haber)\b/;
 const MARCA_EN = /(\bif (i|we)(?: had|'d| would have| would've)\b|^had (i|we)\b|\bwhat if i had\b)/;
-const NEGATIVA_ES = /\bsi (yo )?no (hubiera|hubiese|habria)\b/;
-const NEGATIVA_EN = /(\bif (i|we) (hadn't|had not|didn't|did not|wouldn't have)\b|^had (i|we) not\b)/;
+export const NEGATIVA_ES =
+  /\b(si (yo )?no (le |les |lo |la |los |las |me |te |se |nos )?(hubiera|hubiese|hubieramos|hubiesemos|habria)|de no haber(le|lo|la)?)\b/;
+export const NEGATIVA_EN = /(\bif (i|we) (hadn't|had not|hadnt|didn't|did not|didnt|wouldn't have)\b|^had (i|we) not\b)/;
+/** El cese: «si dejo de…», «si dejara de…», «if I stop…». */
+export const CESE_ES = /\bsi (yo )?(dejo|dejara|dejase|dejaria|dejare|dejamos|dejaramos|dejasemos) de\b/;
+export const CESE_EN = /\bif (i|we) (stop|stopped|were to stop|quit|quitted|gave up|give up|cut out|cut back on)\b/;
+/** El cese en pasado («si hubiera dejado de…»): fuera de las formas de esta tajada. */
+const CESE_PASADO = /\b(si (yo )?(hubiera|hubiese) dejado de|de haber dejado de|if (i|we) had (stopped|quit|given up|cut out))\b/;
 
 export interface Marca {
   readonly contrafactual: boolean;
   readonly negativa: boolean;
+  readonly cese: boolean;
+  readonly cesePasado: boolean;
   readonly idioma: Idioma;
 }
 
 export function leerMarca(n: string): Marca {
-  const es = MARCA_ES.test(n) || NEGATIVA_ES.test(n);
-  const en = MARCA_EN.test(n) || NEGATIVA_EN.test(n);
+  const es = MARCA_ES.test(n) || NEGATIVA_ES.test(n) || CESE_ES.test(n);
+  const en = MARCA_EN.test(n) || NEGATIVA_EN.test(n) || CESE_EN.test(n);
   let idioma: Idioma;
   if (en && !es) idioma = 'en';
   else if (es && !en) idioma = 'es';
   else idioma = contarIngles(n) > contarEspanol(n) ? 'en' : 'es';
   return {
-    contrafactual: es || en,
+    contrafactual: MARCA_ES.test(n) || MARCA_EN.test(n) || NEGATIVA_ES.test(n) || NEGATIVA_EN.test(n),
     negativa: NEGATIVA_ES.test(n) || NEGATIVA_EN.test(n),
+    cese: CESE_ES.test(n) || CESE_EN.test(n),
+    cesePasado: CESE_PASADO.test(n),
     idioma,
   };
 }
@@ -320,4 +330,91 @@ export const RE_BASE_INGRESOS =
 export function partePregunta(n: string): string {
   const m = /\b(cuanto|cuanta|cuantos|how much|what would|what'd)\b/.exec(n);
   return m ? n.slice(m.index) : n;
+}
+
+// ---------------------------------------------------------------- cláusula y términos
+
+/** La cláusula del supuesto: desde el fin de la marca hasta la coma o la pregunta. */
+export function clausula(n: string, marca: RegExp): { texto: string; resto: string } | null {
+  const m = marca.exec(n);
+  if (!m) return null;
+  const inicio = m.index + m[0].length;
+  const fines = [n.length];
+  const coma = n.indexOf(',', inicio);
+  if (coma >= 0) fines.push(coma);
+  const p = /\b(cuanto|cuanta|cuantos|how much|what would|what'd)\b/.exec(n.slice(inicio));
+  if (p) fines.push(inicio + p.index);
+  const fin = Math.min(...fines);
+  return { texto: n.slice(inicio, fin).trim(), resto: (n.slice(0, m.index) + ' ' + n.slice(fin)).trim() };
+}
+
+const VACIAS = new Set([
+  'a', 'al', 'el', 'la', 'los', 'las', 'lo', 'le', 'les', 'un', 'una', 'unos', 'unas', 'de', 'del', 'en', 'mi', 'mis',
+  'me', 'con', 'para', 'por', 'que', 'y', 'o', 'su', 'sus', 'ese', 'esa', 'eso', 'esos', 'esas', 'este', 'esta', 'esto',
+  'tanto', 'tanta', 'dinero', 'plata', 'ya', 'nunca', 'ayer', 'hoy', 'ahora', 'tan', 'mas', 'nada', 'todo', 'cosas', 'cosa',
+  'to', 'the', 'an', 'my', 'on', 'for', 'of', 'with', 'in', 'at', 'some', 'money', 'it', 'that', 'this', 'those', 'these',
+  'yesterday', 'today', 'now', 'ever', 'again', 'more', 'so', 'much', 'any', 'all', 'and', 'or', 'his', 'her', 'their',
+  'him', 'them', 'out', 'up', 'back', 'away', 'cash',
+  'dolares', 'dolar', 'dollars', 'dollar', 'bucks', 'usd', 'cordobas', 'cordoba', 'nio', 'pesos', 'peso', 'euros', 'euro',
+]);
+
+/**
+ * Las palabras de contenido de la cláusula: sin montos, sin el verbo, sin palabras vacías,
+ * sin los trozos de periodo dados. Son las marcas con que se busca en el libro.
+ */
+export function terminos(texto: string, quitar: readonly string[], verbo: RegExp | null): string[] {
+  let t = ` ${texto} `;
+  for (const m of [...leerMontos(texto)].reverse()) t = t.slice(0, m.inicio + 1) + ' ' + t.slice(m.fin + 1);
+  for (const q of quitar) if (q) t = t.split(q).join(' ');
+  if (verbo) t = t.replace(new RegExp(verbo.source, 'g'), ' ');
+  return t
+    .split(/[\s,.;]+/)
+    .filter((w) => w.length >= 2 && !VACIAS.has(w) && !/^[\d$%€]/.test(w));
+}
+
+/** ¿Contiene el texto normalizado la palabra (o su plural en -s / -es)? */
+export function contienePalabra(textoNormalizado: string, palabra: string): boolean {
+  const p = palabra.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const base = p.replace(/(es|s)$/, '');
+  return new RegExp(`\\b(${p}|${base}|${base}s|${base}es)\\b`).test(textoNormalizado);
+}
+
+// ---------------------------------------------------------------- horizonte (forma 6)
+
+export type Horizonte =
+  | { readonly tipo: 'meses'; readonly n: number; readonly texto: string }
+  | { readonly tipo: 'dias'; readonly n: number; readonly texto: string; readonly hasta?: string };
+
+export function leerHorizonte(n: string, hoy: string): Horizonte | null {
+  const nRe = `${NUM}|${PALABRA_NUMERO_RE}`;
+  let m = new RegExp(`\\b(?:en|durante|por|dentro de|in|over|for|within|after) (?:los proximos |las proximas |the next )?(${nRe}|a|an) (meses|mes|months?|semanas?|weeks?|anos?|years?|dias?|days?)\\b`).exec(n);
+  if (m) {
+    const k = m[1] === 'a' || m[1] === 'an' ? 1 : leerCantidad(m[1]);
+    const u = m[2];
+    if (/^(mes|month)/.test(u)) return { tipo: 'meses', n: k, texto: m[0] };
+    if (/^(ano|year)/.test(u)) return { tipo: 'meses', n: 12 * k, texto: m[0] };
+    if (/^(semana|week)/.test(u)) return { tipo: 'dias', n: 7 * k, texto: m[0] };
+    return { tipo: 'dias', n: k, texto: m[0] };
+  }
+  m = /\b((a|al|para|hasta|por) (el )?fin(al)? de(l)? ano|fin de ano|(at|by) the end of (the|this) year|by year'?s? end|end of the year|end of this year)\b/.exec(n);
+  if (m) {
+    const hasta = `${hoy.slice(0, 4)}-12-31`;
+    return { tipo: 'dias', n: diasDespues(hoy, hasta), texto: m[0], hasta };
+  }
+  m = /\b((a|al|para|hasta|por) (el )?fin(al)? de(l)? mes|fin de mes|(at|by) the end of (the|this) month|end of the month)\b/.exec(n);
+  if (m) {
+    const hasta = finDeMes(hoy);
+    return { tipo: 'dias', n: diasDespues(hoy, hasta), texto: m[0], hasta };
+  }
+  if ((m = /\b(al mes|por mes|cada mes|a month|per month|monthly|every month)\b/.exec(n))) return { tipo: 'meses', n: 1, texto: m[0] };
+  if ((m = /\b(al ano|por ano|cada ano|a year|per year|yearly|every year)\b/.exec(n))) return { tipo: 'meses', n: 12, texto: m[0] };
+  if ((m = /\b(a la semana|por semana|cada semana|a week|per week|weekly|every week)\b/.exec(n))) return { tipo: 'dias', n: 7, texto: m[0] };
+  return null;
+}
+
+/** Días después de hoy hasta `hasta`, inclusive (hoy no cuenta). */
+function diasDespues(hoy: string, hasta: string): number {
+  let k = 0;
+  for (let d = sumarDias(hoy, 1); d <= hasta; d = sumarDias(d, 1)) k++;
+  return k;
 }

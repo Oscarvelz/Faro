@@ -1,12 +1,11 @@
-// Módulo de contrafactuales de Faro, primera tajada.
+// Módulo de contrafactuales de Faro (tajadas 1 y 2: formas 1 a 6).
 // Calcula sobre el libro lo que habría pasado con un supuesto dado. Nunca
 // asienta, nunca borra, nunca crea borradores, nunca modifica la entrada,
 // nunca lee el reloj, nunca inventa una tasa ni un dato que la frase no trae.
 
-import { diferenciaDias, fechaISO, inicioDeMes, sumarMeses } from './fechas.ts';
+import { diferenciaDias, fechaISO, sumarMeses } from './fechas.ts';
 import {
   type Frecuencia,
-  type Monto,
   leerFrecuencia,
   leerHoras,
   leerMarca,
@@ -23,31 +22,29 @@ import {
   RE_VERBO_GANAR,
   RE_VERBO_GASTO,
 } from './frase.ts';
+import { buscarTasa, deTipo, enRango, leerLibro, redondear, sumar } from './libro.ts';
 import {
-  type LibroLeido,
-  type LineaLeida,
-  SIGNO_EN_CUENTA,
-  buscarTasa,
-  cuentasMencionadas,
-  cuentasQueCasan,
-  deCuenta,
-  deTipo,
-  enRango,
-  leerLibro,
-  redondear,
-  sumar,
-} from './libro.ts';
-import type {
-  Dinero,
-  Faltante,
-  Forma,
-  Idioma,
-  Linea,
-  Opciones,
-  Periodo,
-  Real,
-  Resultado,
-} from './tipos.ts';
+  type Contexto,
+  type Saldo,
+  conDiferencia,
+  declaracionSaldo,
+  declaracionesComunes,
+  falta,
+  faltaPeriodoSinInicio,
+  faltantesDeMonto,
+  fmt,
+  minFecha,
+  monedaMayoritaria,
+  periodoPorOmision,
+  primerMonto,
+  realDe,
+  resolverCuenta,
+  resolverMoneda,
+  saldoCuenta,
+} from './comun.ts';
+import { hechoNegado } from './negado.ts';
+import { cese } from './cese.ts';
+import type { Dinero, Faltante, Forma, Linea, Opciones, Periodo, Real, Resultado } from './tipos.ts';
 
 export type * from './tipos.ts';
 
@@ -72,20 +69,20 @@ export function responderContrafactual(
   const idioma = marca.idioma;
   const t = (es: string, en: string): string => (idioma === 'es' ? es : en);
 
-  if (!marca.contrafactual) {
+  if (!marca.contrafactual && !marca.cese) {
     return {
       estado: 'no_es_contrafactual',
       idioma,
-      motivo: t('La frase no trae la marca «si hubiera…».', 'The sentence has no "if I had…" marker.'),
+      motivo: t('La frase no trae la marca «si hubiera…», «si no hubiera…» ni «si dejo de…».', 'The sentence has no "if I had…", "if I hadn\'t…" or "if I stop…" marker.'),
     };
   }
-  if (marca.negativa) {
+  if (marca.cesePasado) {
     return {
       estado: 'forma_no_reconocida',
       idioma,
       motivo: t(
-        'Contrafactual negativo («si no hubiera…»): fuera de las cuatro formas de esta tajada.',
-        'Negative counterfactual ("if I hadn\'t…"): outside the four forms of this slice.',
+        'Cese en pasado («si hubiera dejado de…»): fuera de las seis formas de estas tajadas.',
+        'Past cessation ("if I had stopped…"): outside the six forms of these slices.',
       ),
     };
   }
@@ -100,6 +97,8 @@ export function responderContrafactual(
     montos: leerMontos(n),
   };
 
+  if (marca.cese) return cese(ctx);
+  if (marca.negativa) return hechoNegado(ctx);
   const tarifa = ctx.montos.find((m) => m.porHora);
   if (tarifa || RE_TIEMPO_EXTRA.test(n)) return ingresoHipotetico(ctx);
   if (leerPorcentaje(n) !== null) return porcentajeIngresos(ctx);
@@ -110,106 +109,8 @@ export function responderContrafactual(
     estado: 'forma_no_reconocida',
     idioma,
     motivo: t(
-      'Es un contrafactual, pero no casa con ninguna de las cuatro formas (ahorro periódico, depósito único, ingreso hipotético, porcentaje de los ingresos).',
-      'It is a counterfactual, but it matches none of the four forms (periodic saving, single deposit, hypothetical income, percentage of income).',
-    ),
-  };
-}
-
-// ---------------------------------------------------------------- contexto común
-
-interface Contexto {
-  readonly n: string;
-  readonly hoy: string;
-  readonly idioma: Idioma;
-  readonly t: (es: string, en: string) => string;
-  readonly libro: LibroLeido;
-  readonly tasas: Opciones['tasas'];
-  readonly montos: readonly Monto[];
-}
-
-function fmt(d: Dinero): string {
-  const [ent, dec] = Math.abs(d.monto).toFixed(2).split('.');
-  return `${d.monto < 0 ? '-' : ''}${ent.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}.${dec} ${d.moneda}`;
-}
-
-function falta(ctx: Contexto, forma: Forma, faltantes: Faltante[], supuesto: Record<string, string | number>): Resultado {
-  const lista = faltantes.map((f) => f.detalle).join(' ');
-  return {
-    estado: 'falta_dato',
-    forma,
-    idioma: ctx.idioma,
-    faltantes,
-    supuesto,
-    resumen: ctx.t(`No puedo calcularlo sin un dato. ${lista}`, `I can't work it out without some data. ${lista}`),
-  };
-}
-
-function declaracionesComunes(ctx: Contexto): string[] {
-  const d: string[] = [];
-  if (ctx.libro.descartadas > 0) {
-    d.push(
-      ctx.t(
-        `${ctx.libro.descartadas} línea(s) del libro sin fecha, monto o moneda válidos quedaron fuera de toda cifra.`,
-        `${ctx.libro.descartadas} book line(s) without a valid date, amount or currency were left out of every figure.`,
-      ),
-    );
-  }
-  return d;
-}
-
-function periodoPorOmision(ctx: Contexto): Periodo {
-  return { desde: inicioDeMes(ctx.hoy), hasta: ctx.hoy, origen: 'mes_en_curso_por_omision', texto: '' };
-}
-
-function minFecha(a: string, b: string): string {
-  return a < b ? a : b;
-}
-
-function primerMonto(ctx: Contexto): Monto | undefined {
-  return ctx.montos.find((m) => !m.porHora);
-}
-
-function faltantesDeMonto(ctx: Contexto, m: Monto | undefined, que: { es: string; en: string }): Faltante[] {
-  if (!m) return [{ dato: 'monto', detalle: ctx.t(`La frase no dice ${que.es}.`, `The sentence doesn't say ${que.en}.`) }];
-  if (m.moneda === null) {
-    return [
-      {
-        dato: 'moneda',
-        detalle: ctx.t(
-          `El monto ${m.monto} no trae moneda (dólares, córdobas…).`,
-          `The amount ${m.monto} has no currency (dollars, córdobas…).`,
-        ),
-      },
-    ];
-  }
-  return [];
-}
-
-function realDe(ctx: Contexto, lineas: LineaLeida[], moneda: string, mide: string): Real {
-  const s = sumar(lineas, moneda, ctx.tasas);
-  if (s.total === null) {
-    return {
-      disponible: false,
-      mide,
-      lineas: s.lineas,
-      motivo: ctx.t(`Falta la tasa ${s.sinTasa.join(', ')}.`, `Missing exchange rate ${s.sinTasa.join(', ')}.`),
-    };
-  }
-  return { disponible: true, cifra: { monto: s.total, moneda }, mide, lineas: s.lineas };
-}
-
-function conDiferencia(hip: Dinero, real: Real): Dinero | undefined {
-  if (!real.disponible || !real.cifra || real.cifra.moneda !== hip.moneda) return undefined;
-  return { monto: redondear(hip.monto - real.cifra.monto), moneda: hip.moneda };
-}
-
-function faltaPeriodoSinInicio(ctx: Contexto, texto: string): Faltante {
-  return {
-    dato: 'periodo',
-    detalle: ctx.t(
-      `La frase dice «${texto}» pero no desde cuándo.`,
-      `The sentence says "${texto}" but not since when.`,
+      'Es un contrafactual, pero no casa con ninguna de las seis formas (ahorro periódico, depósito único, ingreso hipotético, porcentaje de los ingresos, hecho negado, cese).',
+      'It is a counterfactual, but it matches none of the six forms (periodic saving, single deposit, hypothetical income, percentage of income, negated fact, cessation).',
     ),
   };
 }
@@ -259,6 +160,10 @@ function ahorroPeriodico(ctx: Contexto): Resultado {
   if (cuota?.moneda) supuesto.moneda = cuota.moneda;
 
   const faltantes = faltantesDeMonto(ctx, cuota, { es: 'cuánto se habría guardado', en: 'how much would have been saved' });
+  if (cuota?.moneda === 'PESOS') {
+    const r = resolverMoneda(ctx, 'PESOS', null);
+    if ('faltante' in r) faltantes.push(r.faltante);
+  }
   let periodo: Periodo | null = null;
   if (per.rango) periodo = { ...per.rango, origen: 'frase' };
   else if (per.hastaHoy) faltantes.push(faltaPeriodoSinInicio(ctx, per.textoHastaHoy));
@@ -325,98 +230,71 @@ function depositoUnico(ctx: Contexto): Resultado {
   if (dep) supuesto.deposito = dep.monto;
   if (dep?.moneda) supuesto.moneda_deposito = dep.moneda;
   const faltantes = faltantesDeMonto(ctx, dep, { es: 'cuánto se habría metido', en: 'how much would have been put in' });
+  const declaraciones = declaracionesComunes(ctx);
 
   // La cuenta: la nombrada en la frase, o una cuenta del libro mencionada tal cual.
-  const nombre = leerNombreCuenta(ctx.n);
+  const rc = resolverCuenta(ctx, ctx.n, supuesto);
   let cuenta: string | null = null;
-  if (nombre) {
-    supuesto.cuenta_en_frase = nombre;
-    const casan = cuentasQueCasan(ctx.libro.lineas, nombre);
-    if (casan.length === 1) cuenta = casan[0];
-    else if (casan.length === 0) {
-      faltantes.push({ dato: 'cuenta', detalle: t(`La cuenta «${nombre}» no aparece en el libro.`, `The account "${nombre}" is not in the book.`) });
-    } else {
-      faltantes.push({ dato: 'cuenta', detalle: t(`«${nombre}» casa con varias cuentas: ${casan.join(', ')}.`, `"${nombre}" matches several accounts: ${casan.join(', ')}.`) });
-    }
-  } else {
-    const menc = cuentasMencionadas(ctx.libro.lineas, ctx.n);
-    if (menc.length === 1) cuenta = menc[0];
-    else if (menc.length > 1) {
-      faltantes.push({ dato: 'cuenta', detalle: t(`La frase nombra varias cuentas: ${menc.join(', ')}.`, `The sentence names several accounts: ${menc.join(', ')}.`) });
-    } else {
-      faltantes.push({ dato: 'cuenta', detalle: t('La frase no dice en qué cuenta.', "The sentence doesn't say which account.") });
+  let saldo: Saldo | null = null;
+  if ('faltante' in rc) faltantes.push(rc.faltante);
+  else {
+    cuenta = rc.cuenta;
+    supuesto.cuenta = cuenta;
+    const s = saldoCuenta(ctx, cuenta);
+    if ('faltante' in s) faltantes.push(s.faltante);
+    else {
+      saldo = s;
+      supuesto.moneda_cuenta = s.moneda;
     }
   }
 
-  let saldo: number | null = null;
-  let monedaCuenta: string | null = null;
-  let lineasCuenta: LineaLeida[] = [];
-  if (cuenta) {
-    supuesto.cuenta = cuenta;
-    lineasCuenta = deCuenta(ctx.libro.lineas, cuenta).filter((l) => l.fecha <= ctx.hoy);
-    const monedas = [...new Set(lineasCuenta.map((l) => l.moneda))];
-    const sinSigno = lineasCuenta.filter((l) => (SIGNO_EN_CUENTA[l.tipo] ?? null) === null);
-    if (monedas.length !== 1) {
-      faltantes.push({
-        dato: 'saldo',
-        detalle: monedas.length === 0
-          ? t(`El libro no trae líneas de la cuenta ${cuenta} hasta hoy.`, `The book has no lines for the account ${cuenta} up to today.`)
-          : t(`La cuenta ${cuenta} trae líneas en varias monedas (${monedas.join(', ')}).`, `The account ${cuenta} has lines in several currencies (${monedas.join(', ')}).`),
-      });
-    } else if (sinSigno.length > 0) {
-      const tipos = [...new Set(sinSigno.map((l) => l.tipo))].join(', ');
-      faltantes.push({
-        dato: 'saldo',
-        detalle: t(
-          `La cuenta ${cuenta} trae ${sinSigno.length} línea(s) de tipo ${tipos}, y no sé si suman o restan al saldo.`,
-          `The account ${cuenta} has ${sinSigno.length} line(s) of type ${tipos}, and I don't know whether they add to or subtract from the balance.`,
-        ),
-      });
+  // «Pesos» se resuelve por la cuenta (ley de la casa); si la cuenta falta, se pregunta.
+  let monedaDep: string | null = dep?.moneda ?? null;
+  if (monedaDep === 'PESOS' && (saldo || 'faltante' in rc)) {
+    const r = resolverMoneda(ctx, 'PESOS', saldo && cuenta ? { nombre: cuenta, moneda: saldo.moneda } : null);
+    if ('faltante' in r) {
+      faltantes.push(r.faltante);
+      monedaDep = null;
     } else {
-      monedaCuenta = monedas[0];
-      saldo = redondear(lineasCuenta.reduce((s, l) => s + (SIGNO_EN_CUENTA[l.tipo] as number) * l.monto, 0));
-      supuesto.moneda_cuenta = monedaCuenta;
+      monedaDep = r.moneda;
+      if (r.declaracion) declaraciones.push(r.declaracion);
+      supuesto.moneda_deposito = r.moneda;
     }
   }
 
   let tasa: number | null = null;
-  if (dep?.moneda && monedaCuenta) {
-    tasa = buscarTasa(ctx.tasas, dep.moneda, monedaCuenta);
+  if (monedaDep && saldo) {
+    tasa = buscarTasa(ctx.tasas, monedaDep, saldo.moneda);
     if (tasa === null) {
       faltantes.push({
         dato: 'tasa',
         detalle: t(
-          `El depósito viene en ${dep.moneda} y la cuenta ${cuenta} está en ${monedaCuenta}: falta la tasa ${dep.moneda}→${monedaCuenta}.`,
-          `The deposit is in ${dep.moneda} and the account ${cuenta} is in ${monedaCuenta}: missing the ${dep.moneda}→${monedaCuenta} rate.`,
+          `El depósito viene en ${monedaDep} y la cuenta ${cuenta} está en ${saldo.moneda}: falta la tasa ${monedaDep}→${saldo.moneda}.`,
+          `The deposit is in ${monedaDep} and the account ${cuenta} is in ${saldo.moneda}: missing the ${monedaDep}→${saldo.moneda} rate.`,
         ),
       });
     }
   }
-  if (faltantes.length || !dep || saldo === null || !monedaCuenta || tasa === null || !cuenta) {
+  if (faltantes.length || !dep || !saldo || !monedaDep || tasa === null || !cuenta) {
     return falta(ctx, forma, faltantes, supuesto);
   }
 
+  const monedaCuenta = saldo.moneda;
   const convertido = redondear(dep.monto * tasa);
-  const hip: Dinero = { monto: redondear(saldo + convertido), moneda: monedaCuenta };
+  const hip: Dinero = { monto: redondear(saldo.saldo + convertido), moneda: monedaCuenta };
   const real: Real = {
     disponible: true,
-    cifra: { monto: saldo, moneda: monedaCuenta },
+    cifra: { monto: saldo.saldo, moneda: monedaCuenta },
     mide: t(`saldo de ${cuenta} según el libro hasta ${ctx.hoy}`, `balance of ${cuenta} per the book up to ${ctx.hoy}`),
-    lineas: lineasCuenta.length,
+    lineas: saldo.lineas.length,
   };
-  const declaraciones = declaracionesComunes(ctx);
-  declaraciones.push(
-    t(
-      'Saldo según el libro = suma con signo de las líneas de la cuenta hasta hoy (ingreso, venta, remesa y ahorro suman; gasto y abono restan). El libro no trae saldo de apertura: se supone que la cuenta empezó en cero.',
-      'Balance per the book = signed sum of the account lines up to today (ingreso, venta, remesa and ahorro add; gasto and abono subtract). The book has no opening balance: the account is assumed to start at zero.',
-    ),
-  );
+  declaraciones.push(declaracionSaldo(ctx));
   declaraciones.push(t('Sin intereses: la fecha del depósito no cambia la cifra.', 'No interest: the deposit date does not change the figure.'));
   if (tasa !== 1) {
-    declaraciones.push(t(`Tasa usada: 1 ${dep.moneda} = ${tasa} ${monedaCuenta} (dada en la entrada).`, `Rate used: 1 ${dep.moneda} = ${tasa} ${monedaCuenta} (given in the input).`));
+    declaraciones.push(t(`Tasa usada: 1 ${monedaDep} = ${tasa} ${monedaCuenta} (dada en la entrada).`, `Rate used: 1 ${monedaDep} = ${tasa} ${monedaCuenta} (given in the input).`));
   }
   if (per.vezPasada) {
-    const ultima = lineasCuenta.reduce<string | null>((a, l) => (a === null || l.fecha > a ? l.fecha : a), null);
+    const ultima = saldo.lineas.reduce<string | null>((a, l) => (a === null || l.fecha > a ? l.fecha : a), null);
     if (ultima) {
       supuesto.fecha_referencia = ultima;
       declaraciones.push(
@@ -430,7 +308,7 @@ function depositoUnico(ctx: Contexto): Resultado {
   const pasos = [
     t(`Saldo de ${cuenta} en el libro: ${fmt(real.cifra!)} (${real.lineas} línea(s))`, `Balance of ${cuenta} in the book: ${fmt(real.cifra!)} (${real.lineas} line(s))`),
     tasa !== 1
-      ? `${fmt({ monto: dep.monto, moneda: dep.moneda! })} × ${tasa} = ${fmt({ monto: convertido, moneda: monedaCuenta })}`
+      ? `${fmt({ monto: dep.monto, moneda: monedaDep })} × ${tasa} = ${fmt({ monto: convertido, moneda: monedaCuenta })}`
       : t(`Depósito: ${fmt({ monto: convertido, moneda: monedaCuenta })}`, `Deposit: ${fmt({ monto: convertido, moneda: monedaCuenta })}`),
     `${fmt(real.cifra!)} + ${fmt({ monto: convertido, moneda: monedaCuenta })} = ${fmt(hip)}`,
   ];
@@ -469,6 +347,10 @@ function ingresoHipotetico(ctx: Contexto): Resultado {
   const faltantes: Faltante[] = [];
   if (!tarifa) faltantes.push({ dato: 'tarifa', detalle: t('La frase no dice cuánto se gana por hora.', "The sentence doesn't say the hourly rate.") });
   else if (tarifa.moneda === null) faltantes.push(...faltantesDeMonto(ctx, tarifa, { es: '', en: '' }));
+  else if (tarifa.moneda === 'PESOS') {
+    const r = resolverMoneda(ctx, 'PESOS', null);
+    if ('faltante' in r) faltantes.push(r.faltante);
+  }
   if (horas.horas === null) {
     faltantes.push({ dato: 'horas', detalle: t('La frase no dice cuántas horas de tiempo extra.', "The sentence doesn't say how many overtime hours.") });
   } else if (horas.porUnidad) {
@@ -593,9 +475,8 @@ function porcentajeIngresos(ctx: Contexto): Resultado {
     );
   }
   // Moneda del total: la que más líneas de ingreso tiene; empate → orden alfabético.
-  const cuenta = new Map<string, number>();
-  for (const l of ingresos) cuenta.set(l.moneda, (cuenta.get(l.moneda) ?? 0) + 1);
-  const moneda = [...cuenta.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
+  const moneda = monedaMayoritaria(ingresos);
+  const variasMonedas = new Set(ingresos.map((l) => l.moneda)).size > 1;
   const base = sumar(ingresos, moneda, ctx.tasas);
   if (base.total === null) {
     return falta(
@@ -635,11 +516,11 @@ function porcentajeIngresos(ctx: Contexto): Resultado {
   const declaraciones = declaracionesComunes(ctx);
   declaraciones.push(
     t(
-      'Ingresos = líneas de tipo «ingreso». Ventas y remesas no entran en la base.',
-      'Income = lines of type "ingreso". Sales (venta) and remittances (remesa) are not in the base.',
+      'Ingresos = solo líneas de tipo «ingreso»; ventas y remesas quedan fuera de la base (ley de la casa, 19 dic).',
+      'Income = only lines of type "ingreso"; sales (venta) and remittances (remesa) stay out of the base (house law, Dec 19).',
     ),
   );
-  if (cuenta.size > 1) {
+  if (variasMonedas) {
     declaraciones.push(t(`Los ingresos venían en varias monedas; se sumaron en ${moneda} con las tasas dadas.`, `Income came in several currencies; it was added up in ${moneda} with the given rates.`));
   }
   if (periodo.origen === 'mes_en_curso_por_omision') {
