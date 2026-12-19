@@ -3,6 +3,7 @@ import { esFechaIsoValida } from './fecha.ts';
 import { textoObservado } from './normalizar.ts';
 import { hallazgosAbonoQuePasa, hallazgosParesMover } from './pares.ts';
 import { hallazgosProgramaVencidoSinHecho } from './programas.ts';
+import { hallazgosProgramaRecurrenteSinHecho } from './recurrentes.ts';
 import {
   hallazgosCuentaEnDosMonedas,
   hallazgosDuplicadaCercana,
@@ -14,7 +15,9 @@ import {
   hallazgosRemesaSinDireccion,
 } from './reglas.ts';
 import type {
+  AnclaProgramaRecurrente,
   ClaseHallazgo,
+  DiaSemanaPrograma,
   Dicho,
   DichoDeuda,
   DichoSaldo,
@@ -22,12 +25,16 @@ import type {
   Hallazgo,
   LineaLibro,
   OpcionesAuditoria,
+  ProgramaRecurrenteEntrada,
+  RitmoProgramaRecurrente,
   SeveridadHallazgo,
 } from './tipos.ts';
 import { ORDEN_CLASES } from './tipos.ts';
 
 export type {
+  AnclaProgramaRecurrente,
   ClaseHallazgo,
+  DiaSemanaPrograma,
   Dicho,
   DichoDeuda,
   DichoSaldo,
@@ -35,6 +42,8 @@ export type {
   Hallazgo,
   LineaLibro,
   OpcionesAuditoria,
+  ProgramaRecurrenteEntrada,
+  RitmoProgramaRecurrente,
   SeveridadHallazgo,
 };
 
@@ -104,6 +113,7 @@ export function auditarLibro(
     ...hallazgosAbonoQuePasa(libro),
     ...hallazgosProgramaVencidoSinHecho(libro, hoy),
     ...hallazgosDichos(libro, opciones?.dichos, hoy),
+    ...hallazgosProgramaRecurrenteSinHecho(libro, opciones?.programasRecurrentes, hoy),
   ];
   return ordenarHallazgos(hallazgos);
 }

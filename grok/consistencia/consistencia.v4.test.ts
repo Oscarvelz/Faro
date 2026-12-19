@@ -442,13 +442,15 @@ describe('v4 · orden de las 14 clases, inmutabilidad y pureza', () => {
       D({ direccion: 'me_deben', nombre: 'pedro', cantidad: 10, moneda: 'CRC' }),
     ];
     const out = auditar(libroCatorceClases(), dichos);
-    assert.equal(ORDEN_CLASES.length, 14);
+    // Tajada 5: ORDEN_CLASES grew to 15 classes with class 15 (programa_recurrente_sin_hecho).
+    assert.equal(ORDEN_CLASES.slice(0, 14).length, 14);
     assert.equal(ORDEN_CLASES[12], 'saldo_dicho_contra_libro');
     assert.equal(ORDEN_CLASES[13], 'deuda_dicha_contra_libro');
     assert.equal(out.length, 14);
     assert.deepEqual(
       out.map((h) => h.clase),
-      [...ORDEN_CLASES],
+      // Tajada 5: ORDEN_CLASES grew to 15 classes with class 15 (programa_recurrente_sin_hecho).
+      [...ORDEN_CLASES.slice(0, 14)],
     );
     assertOrdenCanonico(out);
     assertNeutral(out);

@@ -4,7 +4,7 @@ function esBisiesto(anio: number): boolean {
   return (anio % 4 === 0 && anio % 100 !== 0) || anio % 400 === 0;
 }
 
-function diasDelMes(anio: number, mes: number): number {
+export function diasDelMes(anio: number, mes: number): number {
   switch (mes) {
     case 1:
     case 3:
@@ -97,4 +97,56 @@ export function sumarDiasIso(fecha: string, dias: number): string {
     }
   }
   return `${String(anio).padStart(4, '0')}-${dosDigitos(mes)}-${dosDigitos(dia)}`;
+}
+
+export type PartesFechaIso = {
+  anio: number;
+  mes: number;
+  dia: number;
+};
+
+/** Parte una fecha ISO ya válida. No usa reloj. */
+export function partesIso(fecha: string): PartesFechaIso | null {
+  const m = ISO.exec(fecha);
+  if (!m) return null;
+  return { anio: Number(m[1]), mes: Number(m[2]), dia: Number(m[3]) };
+}
+
+export function formatearIso(anio: number, mes: number, dia: number): string {
+  return `${String(anio).padStart(4, '0')}-${dosDigitos(mes)}-${dosDigitos(dia)}`;
+}
+
+/**
+ * Fecha civil con día `min(diaAncla, diasDelMes)`.
+ * `diaAncla` es el día de origen de la serie, no el día ya recortado.
+ */
+export function fechaEnMesIso(anio: number, mes: number, diaAncla: number): string {
+  const max = diasDelMes(anio, mes);
+  const dia = diaAncla < max ? diaAncla : max;
+  return formatearIso(anio, mes, dia < 1 ? 1 : dia);
+}
+
+/** Avanza `meses` meses civiles. El día usa la regla del mes corto sobre `diaAncla`. */
+export function avanzarMeses(
+  anio: number,
+  mes: number,
+  meses: number,
+): { anio: number; mes: number } {
+  const total = anio * 12 + (mes - 1) + meses;
+  const anioOut = Math.floor(total / 12);
+  const mesOut = (total % 12) + 1;
+  return { anio: anioOut, mes: mesOut };
+}
+
+/**
+ * Día de la semana civil: 0 domingo … 6 sábado.
+ * Aritmética de Sakamoto; no usa reloj.
+ */
+export function diaSemanaNumero(fecha: string): number {
+  const p = partesIso(fecha);
+  if (!p) return -1;
+  const tabla = [0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4];
+  let anio = p.anio;
+  if (p.mes < 3) anio -= 1;
+  return (anio + Math.floor(anio / 4) - Math.floor(anio / 100) + Math.floor(anio / 400) + tabla[p.mes - 1] + p.dia) % 7;
 }

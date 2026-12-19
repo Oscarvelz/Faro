@@ -34,10 +34,40 @@ export type DichoDeuda = {
 
 export type Dicho = DichoSaldo | DichoDeuda;
 
+export type RitmoProgramaRecurrente = {
+  unidad: 'dia' | 'semana' | 'mes' | 'anio';
+  cada: number;
+};
+
+export type DiaSemanaPrograma =
+  | 'lunes'
+  | 'martes'
+  | 'miercoles'
+  | 'jueves'
+  | 'viernes'
+  | 'sabado'
+  | 'domingo';
+
+export type AnclaProgramaRecurrente =
+  | { tipo: 'dia_mes'; dia: number }
+  | { tipo: 'dia_semana'; dia: DiaSemanaPrograma }
+  | { tipo: 'fecha_inicio'; fecha: string };
+
+export type ProgramaRecurrenteEntrada = {
+  sujeto: string;
+  cantidad: number;
+  moneda: string;
+  ritmo: RitmoProgramaRecurrente;
+  ancla: AnclaProgramaRecurrente | null;
+  /** Fecha civil YYYY-MM-DD desde la que corre el programa cuando el ancla no la trae. */
+  desde?: string;
+};
+
 /** `hoy` es la fecha de corte ISO `YYYY-MM-DD`. El auditor no consulta el reloj. */
 export type OpcionesAuditoria = {
   hoy: string;
   dichos?: readonly Dicho[];
+  programasRecurrentes?: readonly ProgramaRecurrenteEntrada[];
 };
 
 export type ClaseHallazgo =
@@ -54,7 +84,8 @@ export type ClaseHallazgo =
   | 'abono_que_pasa'
   | 'programa_vencido_sin_hecho'
   | 'saldo_dicho_contra_libro'
-  | 'deuda_dicha_contra_libro';
+  | 'deuda_dicha_contra_libro'
+  | 'programa_recurrente_sin_hecho';
 
 export type SeveridadHallazgo = 'hecho' | 'sospecha';
 
@@ -66,7 +97,7 @@ export type Hallazgo = {
   detalle: string;
 };
 
-/** Orden canónico de clases (1..14). El desempate interno es por `lineas`. */
+/** Orden canónico de clases (1..15). El desempate interno es por `lineas`. */
 export const ORDEN_CLASES: readonly ClaseHallazgo[] = [
   'duplicada_exacta',
   'duplicada_cercana',
@@ -82,6 +113,7 @@ export const ORDEN_CLASES: readonly ClaseHallazgo[] = [
   'programa_vencido_sin_hecho',
   'saldo_dicho_contra_libro',
   'deuda_dicha_contra_libro',
+  'programa_recurrente_sin_hecho',
 ];
 
 /**

@@ -17,9 +17,10 @@ auditarLibro(
 
 - Libro vacío o limpio → `[]`.
 - Cada `Hallazgo.lineas` usa índices **0-based** sobre el arreglo recibido, ordenados de menor a mayor.
-- La salida se ordena por clase en el orden canónico 1..14 de abajo y, dentro de cada clase, por `lineas` (desempate lexicográfico). Si dos hallazgos de la misma clase tienen el mismo `lineas` (p. ej. ambos `[]`), el desempate es el orden de emisión: para las clases 13 y 14, el orden de `dichos`.
+- La salida se ordena por clase en el orden canónico 1..15 de abajo y, dentro de cada clase, por `lineas` (desempate lexicográfico). Si dos hallazgos de la misma clase tienen el mismo `lineas` (p. ej. ambos `[]`), el desempate es el orden de emisión: para las clases 13 y 14, el orden de `dichos`; para la clase 15, el orden de `programasRecurrentes` y, dentro de cada programa, el orden cronológico de fechas debidas.
 - Cada `detalle` nombra solo lo observado y dónde. No acusa a quien anotó ni afirma una causa.
 - Sin `dichos`, o con `dichos` `undefined` o `[]`, la salida es exactamente la de la tajada 3.
+- Sin `programasRecurrentes`, o con `programasRecurrentes` `undefined` o `[]`, la salida es exactamente la de la tajada 4.
 
 ## Entrada opcional `dichos` (tajada 4)
 
@@ -50,12 +51,52 @@ export type Dicho = DichoSaldo | DichoDeuda;
 export type OpcionesAuditoria = {
   hoy: string;
   dichos?: readonly Dicho[];
+  programasRecurrentes?: readonly ProgramaRecurrenteEntrada[];
 };
 ```
 
 - `fecha: null` usa `opciones.hoy` como corte.
 - Si `hoy` es inválido, se conserva el corte de v1–v3: un único `fecha_invalida` con `lineas: []`. Los `dichos` no se miran.
 - El auditor no muta `lineas` ni `dichos`.
+
+## Entrada opcional `programasRecurrentes` (tajada 5)
+
+El auditor recibe lecturas ya hechas por el lector de programas. No vuelve a parsear frases.
+
+```ts
+export type RitmoProgramaRecurrente = {
+  unidad: 'dia' | 'semana' | 'mes' | 'anio';
+  cada: number;
+};
+
+export type DiaSemanaPrograma =
+  | 'lunes'
+  | 'martes'
+  | 'miercoles'
+  | 'jueves'
+  | 'viernes'
+  | 'sabado'
+  | 'domingo';
+
+export type AnclaProgramaRecurrente =
+  | { tipo: 'dia_mes'; dia: number }
+  | { tipo: 'dia_semana'; dia: DiaSemanaPrograma }
+  | { tipo: 'fecha_inicio'; fecha: string };
+
+export type ProgramaRecurrenteEntrada = {
+  sujeto: string;
+  cantidad: number;
+  moneda: string;
+  ritmo: RitmoProgramaRecurrente;
+  ancla: AnclaProgramaRecurrente | null;
+  /** Fecha civil YYYY-MM-DD desde la que corre el programa cuando el ancla no la trae. */
+  desde?: string;
+};
+```
+
+- `desde` es la fecha civil desde la que corre el programa cuando el ancla no trae una fecha de inicio.
+- El auditor no muta `programasRecurrentes`.
+- Si `hoy` es inválido, se conserva el único `fecha_invalida`. La clase 15 no se mira.
 
 ## Convención de índices
 
@@ -95,7 +136,7 @@ La validación de fechas no usa `Date`: comprueba `YYYY-MM-DD`, mes 1–12 y dí
 
 `programa` **no** es un tipo de movimiento y no emite `fecha_futura`. Una fecha inválida emite `fecha_invalida`, no `fecha_futura`. La comparación es estricta: `fecha > hoy`.
 
-## Las 14 clases
+## Las 15 clases
 
 ### 1. `duplicada_exacta` · severidad `hecho`
 
@@ -195,6 +236,14 @@ Concilia un `DichoDeuda` contra la deuda computada de ese sujeto, en esa direcci
 
 **Rationale.** Una deuda dicha que no cierra con el libro es una sospecha. Un `prestamo` no reconcilia un `debo`, y una `deuda` no reconcilia un `me_deben`: son vínculos distintos.
 
+### 15. `programa_recurrente_sin_hecho` · severidad `sospecha`
+
+Cobra un programa recurrente contra los hechos del libro. Un hallazgo por cada período vencido sin hecho, en orden cronológico, con `lineas: []` porque el programa no es una fila del libro. `detalle` declara el `sujeto`, la `fechaDebida` (`YYYY-MM-DD`) y el monto esperado con su moneda. Ejemplo: `Programa recurrente «visa»: período con fecha debida 2026-11-15 sin línea registrada por 200 USD (gracia de 10 días vencida).` Nunca dice que la persona dejó de pagar ni atribuye una causa.
+
+Requiere `opciones.hoy` válido. Si `hoy` falta o es inválido, la clase 15 no emite: el auditor se detiene en el único `fecha_invalida`, igual que ocurre con la clase 12.
+
+**Rationale.** Un período vencido de un programa recurrente, sin un movimiento que lo respalde, es una sospecha. El libro no dice por qué falta el asiento.
+
 ## Conciliación de pares `mover`
 
 Identificación de las dos cuentas:
@@ -258,6 +307,7 @@ Consumo 1 a 1: cada movimiento cumple **como máximo un** programa vencido. El e
 - Un `programa` y su movimiento cumplidor pueden compartir fecha, monto, moneda, cuenta o nota. Tienen `tipo` distinto, así que no disparan `duplicada_exacta` ni `duplicada_cercana`.
 - La clase 12 se añade al final del orden canónico, después de la 11.
 - Las clases 13 y 14 se añaden al final, después de la 12. Sin `dichos`, un libro de v3 sigue produciendo exactamente las 12 clases de v3.
+- La clase 15 se añade al final, después de la 14. Sin `programasRecurrentes`, un libro de v4 sigue produciendo exactamente las 14 clases de v4.
 
 ## Tabla de signos para el saldo de una cuenta (clase 13)
 
@@ -342,24 +392,78 @@ La tajada 4 trajo las clases 13 y 14 y alargó `ORDEN_CLASES` a 14. Tres asercio
 
 **Rationale.** Esas igualdades se escribieron cuando el orden canónico terminaba en la clase 12. El libro de v3 no trae `dichos`, así que sigue emitiendo 12 hallazgos.
 
+## Cómputo de fechas debidas (clase 15)
+
+Aritmética civil pura, sin reloj. `ritmo.cada` tiene que ser un entero `>= 1`. Si no lo es, no hay serie y el programa no se cobra.
+
+- `ancla: { tipo: 'fecha_inicio', fecha }`: parte en `fecha` validada civilmente. Avanza según `ritmo`: `dia` suma `cada` días; `semana` suma `cada * 7` días; `mes` suma `cada` meses con la regla del mes corto `min(diaInicial, diasDelMes(y, m))`; `anio` suma `cada` años con la misma regla, también para el 29 de febrero. El `diaInicial` es el día de la fecha de inicio, no el día ya recortado del período anterior: `2026-01-31` mensual sigue en `2026-02-28` y vuelve a `2026-03-31`. Si además viene `desde` civil válido posterior a `fecha`, solo se cobran fechas debidas `>= desde`.
+- `ancla: { tipo: 'dia_mes', dia }` (`1..31`, con `unidad: 'mes'` o `'anio'`): requiere `desde` civil válido. La primera fecha debida es la primera `>= desde` con día `min(dia, diasDelMes(y, m))`. Con `unidad: 'mes'` avanza de `cada` en `cada` meses. Con `unidad: 'anio'` el mes de la serie es el mes de `desde`, y avanza de `cada` en `cada` años. Día 31 en febrero cae en 28 o 29 según bisiesto; día 31 en abril cae en 30.
+- `ancla: { tipo: 'dia_semana', dia }` (con `unidad: 'semana'`): requiere `desde` civil válido. La primera fecha debida es la primera `>= desde` que cae en ese día de la semana. Avanza de `cada * 7` en `cada * 7` días. El día de la semana se calcula con aritmética de Sakamoto, sin reloj.
+
+## Gracia y ventana de cumplimiento (clase 15)
+
+Gracia de **10 días** desde la fecha debida. Un período está vencido solo cuando `hoy > fechaDebida + 10 días`. Si la primera fecha debida aún no llegó, o si `hoy` está dentro de `[fechaDebida, fechaDebida + 10]`, no emite nada. El borde exacto del día +10 no emite; el día +11 sí.
+
+La ventana de cumplimiento es `[fechaDebida, fechaDebida + 10 días]`. Un hecho anterior a la fecha debida no cumple. Un hecho 11 o más días después tampoco.
+
+Asignación 1 a 1, voraz y determinista, **dentro de cada programa**: los períodos se recorren en orden cronológico y cada uno toma el primer hecho libre elegible, ordenados por `(fecha ASC, índice ASC)`. Un mismo hecho no cumple dos períodos del mismo programa. Cada programa consume hechos por su cuenta: dos programas distintos pueden casar con el mismo hecho si ambos lo eligen.
+
+## Hecho que cumple un programa recurrente
+
+Misma disciplina de movimiento real que la clase 12: tipo normalizado en la lista de movimientos de la tajada 1, nunca `programa`, fecha ISO válida y monto finito `> 0`. Además:
+
+- misma moneda normalizada;
+- mismo monto dentro de tolerancia `0.01` (`Math.abs(a - b) <= 0.01 + 1e-9`);
+- `sujeto` normalizado (`claveNormalizada`) que casa contra la `cuenta` del movimiento **o** contra su `nota` (la nota normalizada contiene el sujeto). Un sujeto vacío no casa.
+
+## Hallazgos por programa y tope
+
+Un hallazgo por cada período vencido sin hecho, en orden cronológico. Tope: **24 hallazgos por programa**. Contra libros muy viejos se emiten los 24 períodos vencidos más tempranos; el resto de ese programa no se lista. El tope no cambia el casamiento 1 a 1 de los períodos que sí se recorren hasta completar esos 24.
+
+`lineas` es `[]`. El desempate entre hallazgos de la clase 15 es el orden de emisión.
+
+## Censo de casos que no se cobran
+
+Estos casos no emiten `programa_recurrente_sin_hecho`. La razón es siempre que **no hay fecha debida que computar**, o que el período todavía no está vencido:
+
+- `ancla: null`, en cualquier unidad, aunque venga `desde`. **Juicio declarado:** sin ancla computable no se cobra nunca. El de cada quince días usa `ancla: { tipo: 'fecha_inicio', fecha }`. `ancla: null` con `unidad: 'dia'` y `desde` válido tampoco se cobra.
+- `dia_mes` o `dia_semana` sin `desde` civil válido.
+- `dia_mes` con `unidad` distinta de `mes` o `anio`; `dia_semana` con `unidad` distinta de `semana`.
+- `fecha_inicio` con fecha inválida; `desde` presente e inválido junto a `fecha_inicio`.
+- `ritmo.cada` que no es un entero `>= 1`; `cantidad` rota (`montoEstaRoto`).
+- primera fecha debida todavía futura respecto de `hoy`.
+- período dentro de la gracia `[fechaDebida, fechaDebida + 10]`, incluido el día +10.
+- `hoy` ausente o inválido: el auditor se detiene antes y la clase 15 no emite.
+
+## Enmienda de 2 puntos a las pruebas v4
+
+La tajada 5 trajo la clase 15 y alargó `ORDEN_CLASES` a 15. Dos aserciones de v4 quedaron incompatibles. `consistencia.test.ts`, `consistencia.v2.test.ts` y `consistencia.v3.test.ts` siguen byte a byte como en v4: ya usan `.slice(...)` o no afirman el largo de `ORDEN_CLASES`.
+
+1. **`consistencia.v4.test.ts` · `un hallazgo de cada clase 1..14 en orden canónico`.** `ORDEN_CLASES.length === 14` pasa a `ORDEN_CLASES.slice(0, 14).length === 14`, con comentario inline de la tajada 5.
+2. **La misma prueba.** `[...ORDEN_CLASES]` pasa a `[...ORDEN_CLASES.slice(0, 14)]`, con el mismo comentario. El libro de v4 no trae `programasRecurrentes`, así que sigue emitiendo 14 hallazgos. `ORDEN_CLASES[12]` y `ORDEN_CLASES[13]` no cambian.
+
+**Rationale.** Esas igualdades se escribieron cuando el orden canónico terminaba en la clase 14.
+
 ## Archivos
 
 - `grok/consistencia/index.ts` — reexporta la boca pública
 - `grok/consistencia/auditarLibro.ts` — orquesta, valida `hoy` y ordena
-- `grok/consistencia/tipos.ts` — tipos, `dichos`, orden canónico 1..14 y lista de movimientos
-- `grok/consistencia/fecha.ts` — fecha ISO civil sin `Date`, más `sumarDiasIso`
+- `grok/consistencia/tipos.ts` — tipos, `dichos`, `programasRecurrentes`, orden canónico 1..15 y lista de movimientos
+- `grok/consistencia/fecha.ts` — fecha ISO civil sin reloj, más `sumarDiasIso`, mes corto y día de la semana
 - `grok/consistencia/normalizar.ts` — tipo, nota, cuenta, moneda, texto observado y holgura numérica
 - `grok/consistencia/reglas.ts` — las 8 clases de v1
 - `grok/consistencia/pares.ts` — clases 9, 10 y 11 (pares `mover` y `abono_que_pasa`)
 - `grok/consistencia/programas.ts` — clase 12 (`programa_vencido_sin_hecho`)
 - `grok/consistencia/dichos.ts` — clases 13 y 14 (saldos y deudas dichos)
-- `grok/consistencia/consistencia.test.ts` — suite v1 `node:test` (enmienda de 1 punto en el libro limpio; intacta en la tajada 4)
-- `grok/consistencia/consistencia.v2.test.ts` — suite v2 `node:test` (enmienda de 2 puntos en el orden 1..11; intacta en la tajada 4)
-- `grok/consistencia/consistencia.v3.test.ts` — suite v3 `node:test` (enmienda de 3 puntos en el orden 1..12)
-- `grok/consistencia/consistencia.v4.test.ts` — suite v4 `node:test`, más el toque de la clase 11
+- `grok/consistencia/recurrentes.ts` — clase 15 (`programa_recurrente_sin_hecho`)
+- `grok/consistencia/consistencia.test.ts` — suite v1 `node:test` (enmienda de 1 punto en el libro limpio; intacta en las tajadas 4 y 5)
+- `grok/consistencia/consistencia.v2.test.ts` — suite v2 `node:test` (enmienda de 2 puntos en el orden 1..11; intacta en las tajadas 4 y 5)
+- `grok/consistencia/consistencia.v3.test.ts` — suite v3 `node:test` (enmienda de 3 puntos en el orden 1..12; intacta en la tajada 5)
+- `grok/consistencia/consistencia.v4.test.ts` — suite v4 `node:test`, más el toque de la clase 11 (enmienda de 2 puntos en el orden 1..14)
+- `grok/consistencia/consistencia.v5.test.ts` — suite v5 `node:test`
 - `grok/consistencia/LEEME.md` — este archivo
 
-`git diff grok/consistencia-v3 --stat` toca solo archivos dentro de `grok/consistencia/`. El diff de tres puntos contra `main` (`git diff main...HEAD --stat`) también queda dentro de `grok/consistencia/`. El diff de dos puntos contra el `main` vigente puede listar dist ajeno porque `main` avanzó después de cortar las ramas de consistencia; esta tajada no edita esos archivos.
+`git diff grok/consistencia-v4 --stat` toca solo archivos dentro de `grok/consistencia/`. El diff de tres puntos contra `main` (`git diff main...HEAD --stat`) también queda dentro de `grok/consistencia/`. El diff de dos puntos contra el `main` vigente puede listar dist ajeno porque `main` avanzó después de cortar las ramas de consistencia; esta tajada no edita esos archivos.
 
 ## Pruebas
 
@@ -369,148 +473,168 @@ npx tsx --test --test-reporter=spec "grok/consistencia/*.test.ts"
 
 ```
 ▶ libro vacío y libro limpio
-  ✔ libro vacío → [] (1.894769ms)
-  ✔ libro limpio → [] (2.129764ms)
-✔ libro vacío y libro limpio (4.855049ms)
+  ✔ libro vacío → [] (1.846219ms)
+  ✔ libro limpio → [] (1.456277ms)
+✔ libro vacío y libro limpio (3.978657ms)
 ▶ parámetro hoy inválido
-  ✔ hoy="2025-02-29" → un solo fecha_invalida y se detiene (0.655036ms)
-  ✔ hoy="2026-13-01" → un solo fecha_invalida y se detiene (0.237677ms)
-  ✔ hoy="" → un solo fecha_invalida y se detiene (0.205299ms)
-  ✔ hoy="hoy" → un solo fecha_invalida y se detiene (0.112957ms)
-  ✔ hoy="2026-02-30" → un solo fecha_invalida y se detiene (0.222577ms)
-  ✔ hoy="05/12/2026" → un solo fecha_invalida y se detiene (0.308812ms)
-  ✔ hoy ausente en tiempo de ejecución también se detiene (0.358673ms)
-✔ parámetro hoy inválido (2.642698ms)
+  ✔ hoy="2025-02-29" → un solo fecha_invalida y se detiene (0.399501ms)
+  ✔ hoy="2026-13-01" → un solo fecha_invalida y se detiene (0.151274ms)
+  ✔ hoy="" → un solo fecha_invalida y se detiene (0.132925ms)
+  ✔ hoy="hoy" → un solo fecha_invalida y se detiene (0.080555ms)
+  ✔ hoy="2026-02-30" → un solo fecha_invalida y se detiene (0.144762ms)
+  ✔ hoy="05/12/2026" → un solo fecha_invalida y se detiene (0.235538ms)
+  ✔ hoy ausente en tiempo de ejecución también se detiene (0.244268ms)
+✔ parámetro hoy inválido (1.763498ms)
 ▶ libro semilla con las 8 clases
-  ✔ un hallazgo de cada clase, severidades, índices y orden (1.21466ms)
-  ✔ el orden de clases no depende de dónde estén los hallazgos en el libro (0.423565ms)
-✔ libro semilla con las 8 clases (1.747247ms)
+  ✔ un hallazgo de cada clase, severidades, índices y orden (1.128345ms)
+  ✔ el orden de clases no depende de dónde estén los hallazgos en el libro (0.381017ms)
+✔ libro semilla con las 8 clases (1.606816ms)
 ▶ 1 · duplicada_exacta
-  ✔ dos líneas idénticas, incluida cuenta ausente como vacía (0.273532ms)
-  ✔ tres copias forman un solo grupo (0.143257ms)
-  ✔ la nota cruda distingue mayúsculas: no es exacta (0.178152ms)
-  ✔ dos grupos exactos se ordenan por el primer índice (1.785ms)
-✔ 1 · duplicada_exacta (2.499266ms)
+  ✔ dos líneas idénticas, incluida cuenta ausente como vacía (1.236515ms)
+  ✔ tres copias forman un solo grupo (0.271322ms)
+  ✔ la nota cruda distingue mayúsculas: no es exacta (0.218736ms)
+  ✔ dos grupos exactos se ordenan por el primer índice (0.21969ms)
+✔ 1 · duplicada_exacta (2.074563ms)
 ▶ 2 · duplicada_cercana
-  ✔ notas que solo cambian caso, acento, espacio o puntuación (0.374629ms)
-  ✔ un par con la misma nota cruda emite solo duplicada_exacta (0.156622ms)
-  ✔ notas distintas de verdad no son cercanas (0.107037ms)
-  ✔ grupo mixto: exactas más una cercana listan todos los índices (0.198771ms)
-✔ 2 · duplicada_cercana (1.025296ms)
+  ✔ notas que solo cambian caso, acento, espacio o puntuación (0.307743ms)
+  ✔ un par con la misma nota cruda emite solo duplicada_exacta (0.139107ms)
+  ✔ notas distintas de verdad no son cercanas (0.09921ms)
+  ✔ grupo mixto: exactas más una cercana listan todos los índices (0.192047ms)
+✔ 2 · duplicada_cercana (0.881732ms)
 ▶ 3 · fecha_invalida
-  ✔ imposibles, no-ISO y vacío; 2024-02-29 es válida y 2025-02-29 no (0.242932ms)
-  ✔ fecha inválida no emite fecha_futura aunque el texto parezca posterior (0.082135ms)
-✔ 3 · fecha_invalida (0.385804ms)
+  ✔ imposibles, no-ISO y vacío; 2024-02-29 es válida y 2025-02-29 no (0.217191ms)
+  ✔ fecha inválida no emite fecha_futura aunque el texto parezca posterior (0.075947ms)
+✔ 3 · fecha_invalida (0.349599ms)
 ▶ 4 · fecha_futura
-  ✔ movimiento con fecha estrictamente posterior a hoy (0.121865ms)
-  ✔ hoy mismo no es futuro; programa futuro no dispara (0.110128ms)
-  ✔ tipos de movimiento normalizados, incluidos remesa_enviada y préstamo (0.421173ms)
-✔ 4 · fecha_futura (0.725762ms)
+  ✔ movimiento con fecha estrictamente posterior a hoy (0.123789ms)
+  ✔ hoy mismo no es futuro; programa futuro no dispara (0.103183ms)
+  ✔ tipos de movimiento normalizados, incluidos remesa_enviada y préstamo (0.412168ms)
+✔ 4 · fecha_futura (0.712985ms)
 ▶ 5 · monto_roto
-  ✔ NaN, Infinity, 0, -10 y no-número en tiempo de ejecución (0.224906ms)
-✔ 5 · monto_roto (0.271603ms)
+  ✔ NaN, Infinity, 0, -10 y no-número en tiempo de ejecución (0.221334ms)
+✔ 5 · monto_roto (0.269447ms)
 ▶ 6 · remesa_sin_direccion
-  ✔ remesa desnuda sí; enviada/recibida no (0.168385ms)
-✔ 6 · remesa_sin_direccion (0.213824ms)
+  ✔ remesa desnuda sí; enviada/recibida no (0.165332ms)
+✔ 6 · remesa_sin_direccion (0.209335ms)
 ▶ 7 · cuenta_en_dos_monedas
-  ✔ usd y USD no disparan; CRC y USD sí, con monedas ordenadas (0.226814ms)
-  ✔ cuenta vacía no agrupa (0.098907ms)
-✔ 7 · cuenta_en_dos_monedas (0.394971ms)
+  ✔ usd y USD no disparan; CRC y USD sí, con monedas ordenadas (0.214179ms)
+  ✔ cuenta vacía no agrupa (0.097364ms)
+✔ 7 · cuenta_en_dos_monedas (0.379629ms)
 ▶ 8 · prestamo_sin_nombre
-  ✔ préstamo/deuda sin cuenta ni nota fallan; con cuenta o nota quedan limpios (0.223212ms)
-✔ 8 · prestamo_sin_nombre (0.262519ms)
+  ✔ préstamo/deuda sin cuenta ni nota fallan; con cuenta o nota quedan limpios (0.216847ms)
+✔ 8 · prestamo_sin_nombre (0.257195ms)
 ▶ pureza, inmutabilidad y redacción
-  ✔ no muta las líneas de entrada (0.335361ms)
-  ✔ la misma entrada produce la misma salida (0.315919ms)
-  ✔ los fuentes no usan Date, Math.random ni escrituras (0.593301ms)
-  ✔ detalle de cada clase nombra lo observado, sin acusar (0.33236ms)
-✔ pureza, inmutabilidad y redacción (1.681171ms)
+  ✔ no muta las líneas de entrada (0.3707ms)
+  ✔ la misma entrada produce la misma salida (0.321423ms)
+  ✔ los fuentes no usan Date, Math.random ni escrituras (0.669317ms)
+  ✔ detalle de cada clase nombra lo observado, sin acusar (0.332758ms)
+✔ pureza, inmutabilidad y redacción (1.799089ms)
 ▶ v2 · libro limpio con pares y abonos exactos
-  ✔ par mover completo y abono igual a la deuda → [] (4.809972ms)
-✔ v2 · libro limpio con pares y abonos exactos (5.861592ms)
+  ✔ par mover completo y abono igual a la deuda → [] (3.322189ms)
+✔ v2 · libro limpio con pares y abonos exactos (4.023159ms)
 ▶ 9 · mover_sin_pareja
-  ✔ par completo misma fecha, mismo monto y dos cuentas no emite hallazgo ni duplicada_exacta (0.810714ms)
-  ✔ mover sin pierna pareja emite hecho con fecha, cuenta, monto y moneda (1.077ms)
-  ✔ mover sin cuenta no puede formar par de dos cuentas (0.776864ms)
-  ✔ fecha inválida o monto roto no entran al emparejamiento (0.829751ms)
-  ✔ la nota prioriza la pareja nombrada frente al orden de índices (0.722021ms)
-✔ 9 · mover_sin_pareja (4.600979ms)
+  ✔ par completo misma fecha, mismo monto y dos cuentas no emite hallazgo ni duplicada_exacta (0.551238ms)
+  ✔ mover sin pierna pareja emite hecho con fecha, cuenta, monto y moneda (0.708671ms)
+  ✔ mover sin cuenta no puede formar par de dos cuentas (0.545948ms)
+  ✔ fecha inválida o monto roto no entran al emparejamiento (0.584133ms)
+  ✔ la nota prioriza la pareja nombrada frente al orden de índices (0.468545ms)
+✔ 9 · mover_sin_pareja (3.125963ms)
 ▶ 10 · piernas_con_monto_distinto
-  ✔ par con montos distintos declara ambos montos y ambas cuentas (0.682134ms)
-  ✔ exactamente dos movers restantes sin nota conflictiva también se emparejan (0.49876ms)
-  ✔ tres movers sueltos el mismo día no se fuerzan a un par (0.544314ms)
-✔ 10 · piernas_con_monto_distinto (2.205374ms)
+  ✔ par con montos distintos declara ambos montos y ambas cuentas (0.466032ms)
+  ✔ exactamente dos movers restantes sin nota conflictiva también se emparejan (0.348447ms)
+  ✔ tres movers sueltos el mismo día no se fuerzan a un par (0.355972ms)
+✔ 10 · piernas_con_monto_distinto (1.493614ms)
 ▶ 11 · abono_que_pasa
-  ✔ abono mayor que la deuda declara ambas cifras, entidad y moneda (0.560839ms)
-  ✔ no mezcla tarjetas ni monedas distintas (0.426719ms)
-  ✔ abono exacto, incluido 100.1 + 100.2 frente a 200.3, no emite hallazgo (0.436474ms)
-  ✔ agrupa por nota si no hay cuenta; compra a credito cuenta como deuda (0.283343ms)
-  ✔ líneas sin cuenta ni nota no forman un cubo anónimo (0.208443ms)
-✔ 11 · abono_que_pasa (2.109413ms)
+  ✔ abono mayor que la deuda declara ambas cifras, entidad y moneda (0.357041ms)
+  ✔ no mezcla tarjetas ni monedas distintas (0.264151ms)
+  ✔ abono exacto, incluido 100.1 + 100.2 frente a 200.3, no emite hallazgo (0.284262ms)
+  ✔ agrupa por nota si no hay cuenta; compra a credito cuenta como deuda (0.192683ms)
+  ✔ líneas sin cuenta ni nota no forman un cubo anónimo (0.139777ms)
+✔ 11 · abono_que_pasa (1.375524ms)
 ▶ v2 · orden de las 11 clases y redacción
-  ✔ un hallazgo de cada clase 1..11 en orden canónico (1.440807ms)
-  ✔ el orden no depende de invertir el libro (0.886064ms)
-✔ v2 · orden de las 11 clases y redacción (2.554006ms)
+  ✔ un hallazgo de cada clase 1..11 en orden canónico (0.992498ms)
+  ✔ el orden no depende de invertir el libro (0.678633ms)
+✔ v2 · orden de las 11 clases y redacción (3.081674ms)
 ▶ v3 · calendario civil de la ventana
-  ✔ sumarDiasIso cruza mes, año y bisiesto sin Date (0.73277ms)
-✔ v3 · calendario civil de la ventana (7.083165ms)
+  ✔ sumarDiasIso cruza mes, año y bisiesto sin Date (0.639654ms)
+✔ v3 · calendario civil de la ventana (1.32988ms)
 ▶ 12 · programa_vencido_sin_hecho
-  ✔ programa cumplido en su fecha exacta no emite hallazgo ni duplicada_exacta (3.530624ms)
-  ✔ cumplido el día +10, incluido cruce de mes y de año; el día +11 sí emite (1.184231ms)
-  ✔ programa vencido sin hecho por cuenta declara fecha, monto, moneda y cuenta (0.52556ms)
-  ✔ programa vencido sin cuenta se cumple si la nota del hecho contiene la nota del programa (0.376902ms)
-  ✔ programa en hoy y programa futuro no emiten hallazgo (0.275979ms)
-  ✔ un movimiento estrictamente anterior a la fecha del programa no lo cumple (0.408746ms)
-  ✔ un solo movimiento que calza con dos programas vencidos cumple solo el más temprano (0.393679ms)
-  ✔ fecha inválida o monto roto no entran a la clase 12 (0.303919ms)
-  ✔ programa sin cuenta ni nota no puede emparejarse y emite la sospecha (0.338061ms)
-✔ 12 · programa_vencido_sin_hecho (7.797806ms)
+  ✔ programa cumplido en su fecha exacta no emite hallazgo ni duplicada_exacta (2.551858ms)
+  ✔ cumplido el día +10, incluido cruce de mes y de año; el día +11 sí emite (1.126334ms)
+  ✔ programa vencido sin hecho por cuenta declara fecha, monto, moneda y cuenta (0.510713ms)
+  ✔ programa vencido sin cuenta se cumple si la nota del hecho contiene la nota del programa (0.338239ms)
+  ✔ programa en hoy y programa futuro no emiten hallazgo (0.28679ms)
+  ✔ un movimiento estrictamente anterior a la fecha del programa no lo cumple (0.487473ms)
+  ✔ un solo movimiento que calza con dos programas vencidos cumple solo el más temprano (0.463883ms)
+  ✔ fecha inválida o monto roto no entran a la clase 12 (0.305742ms)
+  ✔ programa sin cuenta ni nota no puede emparejarse y emite la sospecha (0.327622ms)
+✔ 12 · programa_vencido_sin_hecho (6.807772ms)
 ▶ v3 · orden de las 12 clases y redacción
-  ✔ un hallazgo de cada clase 1..12 en orden canónico (1.508247ms)
-  ✔ el orden no depende de invertir el libro (0.659247ms)
-✔ v3 · orden de las 12 clases y redacción (2.271002ms)
+  ✔ un hallazgo de cada clase 1..12 en orden canónico (1.575491ms)
+  ✔ el orden no depende de invertir el libro (0.674635ms)
+✔ v3 · orden de las 12 clases y redacción (2.35415ms)
 ▶ v4 · compatibilidad con la tajada 3
-  ✔ sin dichos, con dichos undefined y con dichos [] la salida es idéntica (6.14103ms)
-  ✔ hoy inválido se detiene igual aunque vengan dichos (0.211636ms)
-✔ v4 · compatibilidad con la tajada 3 (7.044112ms)
+  ✔ sin dichos, con dichos undefined y con dichos [] la salida es idéntica (5.943947ms)
+  ✔ hoy inválido se detiene igual aunque vengan dichos (0.204103ms)
+✔ v4 · compatibilidad con la tajada 3 (6.834524ms)
 ▶ 13 · saldo_dicho_contra_libro
-  ✔ saldo dicho igual al computado, con signos, sin programa y sin líneas posteriores (2.560358ms)
-  ✔ prestamo, deuda y abono entran al saldo con signo −, + y − (0.759128ms)
-  ✔ saldo dicho distinto emite sospecha neutra con cuenta, fecha y ambas cifras (1.076452ms)
-  ✔ fecha null usa opciones.hoy como corte (0.515775ms)
-  ✔ cuenta desconocida emite hallazgo aunque el saldo dicho sea 0 (0.781009ms)
-  ✔ solo un programa en esa cuenta cuenta como cuenta desconocida (0.38776ms)
-  ✔ desajuste de moneda nombra ambas monedas y no convierte (0.364678ms)
-  ✔ tolerancia de un centavo: ±0.01 no dispara; ±0.02 y ±0.011 sí (0.532165ms)
-  ✔ fecha de dicho inválida emite fecha_invalida y no concilia ese dicho (0.396275ms)
-✔ 13 · saldo_dicho_contra_libro (7.993776ms)
+  ✔ saldo dicho igual al computado, con signos, sin programa y sin líneas posteriores (2.543974ms)
+  ✔ prestamo, deuda y abono entran al saldo con signo −, + y − (0.475829ms)
+  ✔ saldo dicho distinto emite sospecha neutra con cuenta, fecha y ambas cifras (0.676722ms)
+  ✔ fecha null usa opciones.hoy como corte (0.311294ms)
+  ✔ cuenta desconocida emite hallazgo aunque el saldo dicho sea 0 (0.458397ms)
+  ✔ solo un programa en esa cuenta cuenta como cuenta desconocida (0.282602ms)
+  ✔ desajuste de moneda nombra ambas monedas y no convierte (0.369833ms)
+  ✔ tolerancia de un centavo: ±0.01 no dispara; ±0.02 y ±0.011 sí (0.527577ms)
+  ✔ fecha de dicho inválida emite fecha_invalida y no concilia ese dicho (0.412751ms)
+✔ 13 · saldo_dicho_contra_libro (6.525076ms)
 ▶ 14 · deuda_dicha_contra_libro
-  ✔ debo igual a deuda menos abono no emite; distinto sí, con dirección (0.694235ms)
-  ✔ me_deben igual a prestamo menos abono no emite; distinto sí (0.2627ms)
-  ✔ un prestamo no satisface un debo, y una deuda no satisface un me_deben (0.24189ms)
-  ✔ sujeto desconocido con cantidad > 0.01 emite computado 0; <= 0.01 no emite (0.180792ms)
-  ✔ desajuste de moneda nombra ambas monedas y no convierte (0.159806ms)
-  ✔ tolerancia de un centavo en ambos sentidos (0.423746ms)
-  ✔ compra a credito cuenta como debo; el sujeto puede vivir en la nota (0.175385ms)
-  ✔ fecha null usa hoy; línea posterior al corte no entra (0.119658ms)
-✔ 14 · deuda_dicha_contra_libro (2.465046ms)
+  ✔ debo igual a deuda menos abono no emite; distinto sí, con dirección (0.737694ms)
+  ✔ me_deben igual a prestamo menos abono no emite; distinto sí (0.271259ms)
+  ✔ un prestamo no satisface un debo, y una deuda no satisface un me_deben (0.238756ms)
+  ✔ sujeto desconocido con cantidad > 0.01 emite computado 0; <= 0.01 no emite (0.161808ms)
+  ✔ desajuste de moneda nombra ambas monedas y no convierte (0.170338ms)
+  ✔ tolerancia de un centavo en ambos sentidos (0.369829ms)
+  ✔ compra a credito cuenta como debo; el sujeto puede vivir en la nota (0.168171ms)
+  ✔ fecha null usa hoy; línea posterior al corte no entra (0.114602ms)
+✔ 14 · deuda_dicha_contra_libro (2.414436ms)
 ▶ v4 · toque a la clase 11 · abono_que_pasa con prestamo
-  ✔ devolución parcial de un préstamo no dispara abono_que_pasa (0.14382ms)
-  ✔ devolución que iguala el préstamo no dispara abono_que_pasa (0.114323ms)
-  ✔ abono que supera deuda más prestamo dispara con la base combinada (0.206645ms)
-✔ v4 · toque a la clase 11 · abono_que_pasa con prestamo (0.539183ms)
+  ✔ devolución parcial de un préstamo no dispara abono_que_pasa (0.193044ms)
+  ✔ devolución que iguala el préstamo no dispara abono_que_pasa (0.136517ms)
+  ✔ abono que supera deuda más prestamo dispara con la base combinada (0.241708ms)
+✔ v4 · toque a la clase 11 · abono_que_pasa con prestamo (0.651157ms)
 ▶ v4 · orden de las 14 clases, inmutabilidad y pureza
-  ✔ un hallazgo de cada clase 1..14 en orden canónico (0.825271ms)
-  ✔ dos hallazgos con lineas [] se desempatan por el orden de dichos (0.206146ms)
-  ✔ no muta lineas ni dichos; la misma entrada produce la misma salida (0.927248ms)
-  ✔ los fuentes no usan Date, Intl, Temporal, performance, Math.random ni escrituras (0.838492ms)
-✔ v4 · orden de las 14 clases, inmutabilidad y pureza (2.940791ms)
-ℹ tests 87
-ℹ suites 25
-ℹ pass 87
+  ✔ un hallazgo de cada clase 1..14 en orden canónico (0.80128ms)
+  ✔ dos hallazgos con lineas [] se desempatan por el orden de dichos (0.2075ms)
+  ✔ no muta lineas ni dichos; la misma entrada produce la misma salida (1.18891ms)
+  ✔ los fuentes no usan Date, Intl, Temporal, performance, Math.random ni escrituras (0.953006ms)
+✔ v4 · orden de las 14 clases, inmutabilidad y pureza (3.292015ms)
+▶ v5 · compatibilidad con la tajada 4
+  ✔ sin programasRecurrentes, undefined y [] la salida es idéntica a v4 (7.01749ms)
+  ✔ sin hoy válido la clase 15 no emite (0.179112ms)
+✔ v5 · compatibilidad con la tajada 4 (8.033866ms)
+▶ 15 · programa_recurrente_sin_hecho
+  ✔ mensual cumplido no emite; mensual vencido declara sujeto, fecha debida y monto (1.385872ms)
+  ✔ regla de mes corto: día 31 cae en 28/29 de febrero y en 30 de abril (0.740119ms)
+  ✔ semanal cumplido por día de semana no emite; semanal vencido sí (0.443008ms)
+  ✔ quincenal desde fecha de inicio: cumplido sin hallazgo y vencido con hallazgo (0.400233ms)
+  ✔ gracia de 10 días: el día +10 no emite; el día +11 sí (0.306981ms)
+  ✔ primera fecha debida aún no llegada no emite hallazgo (0.278555ms)
+  ✔ programa sin ancla va al censo y no emite hallazgo (0.260625ms)
+  ✔ el hecho cumple por la nota aunque la cuenta no case (1.343074ms)
+  ✔ dos períodos vencidos sin hecho emiten dos hallazgos; un hecho no cumple dos períodos (0.347213ms)
+✔ 15 · programa_recurrente_sin_hecho (5.916144ms)
+▶ v5 · orden de las 15 clases, tono y pureza
+  ✔ un hallazgo de cada clase 1..15 en orden canónico (0.922187ms)
+  ✔ no muta lineas ni programasRecurrentes; la misma entrada produce la misma salida (0.359088ms)
+  ✔ los fuentes no usan Date, Intl, Temporal, performance, Math.random ni escrituras (0.924674ms)
+✔ v5 · orden de las 15 clases, tono y pureza (2.32531ms)
+ℹ tests 101
+ℹ suites 28
+ℹ pass 101
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 405.856657
+ℹ duration_ms 392.708253
 ```

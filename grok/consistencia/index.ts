@@ -1,6 +1,8 @@
 export { auditarLibro } from './auditarLibro.ts';
 export type {
+  AnclaProgramaRecurrente,
   ClaseHallazgo,
+  DiaSemanaPrograma,
   Dicho,
   DichoDeuda,
   DichoSaldo,
@@ -8,5 +10,7 @@ export type {
   Hallazgo,
   LineaLibro,
   OpcionesAuditoria,
+  ProgramaRecurrenteEntrada,
+  RitmoProgramaRecurrente,
   SeveridadHallazgo,
 } from './auditarLibro.ts';
