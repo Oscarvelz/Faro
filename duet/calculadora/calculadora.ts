@@ -136,7 +136,7 @@ export function calcular(frase: string, idioma: Idioma): Resultado {
     );
   }
   if (ops.length >= 2) {
-    const leidas = ops.map((i) => textoPieza(ps[i])).join(', ');
+    const leidas = ops.map((i) => textoPieza(ps[i], idioma)).join(', ');
     return noRec(
       'cadena',
       t(
@@ -393,7 +393,10 @@ function textoFraccion(p: Extract<Pieza, { tipo: 'fraccion' }>, idioma: Idioma):
   return p.texto;
 }
 
-function textoPieza(p: Pieza): string {
-  if (p.tipo === 'porcentaje') return '%';
+/** Cómo se nombra una operación en el motivo de la cadena: «por ciento», «más», «la mitad»… */
+function textoPieza(p: Pieza, idioma: Idioma): string {
+  if (p.tipo === 'porcentaje') return idioma === 'es' ? 'por ciento' : 'percent';
+  if (p.tipo === 'operador') return PALABRA_OP[idioma][p.op];
+  if (p.tipo === 'fraccion') return textoFraccion(p, idioma);
   return p.texto;
 }
