@@ -161,7 +161,7 @@ Cada clase, con ejemplos. Todas devuelven `null`.
 `git diff main --stat` muestra solo archivos dentro de `grok/saldos/`:
 
 ```
- grok/saldos/LEEME.md       | 219 +++++++++++++++++
+ grok/saldos/LEEME.md       | 233 +++++++++++++++++++
  grok/saldos/cuentas.ts     | 101 ++++++++
  grok/saldos/decimal.ts     |  31 +++
  grok/saldos/index.ts       |   2 +
@@ -171,7 +171,7 @@ Cada clase, con ejemplos. Todas devuelven `null`.
  grok/saldos/numeros.ts     | 567 +++++++++++++++++++++++++++++++++++++++++++++
  grok/saldos/saldos.test.ts | 252 ++++++++++++++++++++
  grok/saldos/tipos.ts       |  22 ++
- 10 files changed, 1750 insertions(+)
+ 10 files changed, 1764 insertions(+)
 ```
 
 ## 7. Pruebas
