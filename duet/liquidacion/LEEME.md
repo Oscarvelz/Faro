@@ -141,7 +141,7 @@ Nuevo: `RE_LIQUIDA`, `RE_DEUDA_FUTURA`, `RE_INTERES`, `esContrafactual`, `leerId
 
 1. **`compra_credito` en una tarjeta.** La doctrina de los hermanos para la deuda es deuda − abono, y cualquier otro tipo en la cuenta hace preguntar. Una compra a crédito en la Visa sube la deuda en la vida real, pero ningún módulo de deuda lo ha dicho, así que aquí pide `deuda` («no sé si sube o baja»). Si la casa la pone en la tabla con signo +1, es una línea en `SIGNO_DEUDA`.
 2. **El abono no mensual** (por semana, por quincena) sale como falta. Pasarlo a meses pide una convención (52/12, 26/12, 365/12…) que la casa no ha dicho.
-3. **Defecto conocido, encontrado después de correr y sin arreglar: la pregunta inversa no sale.** «¿Cuánto abono para salir en 12 meses?» no es esta forma, pero el módulo no tiene cerca para ella, y medí en una copia aparte qué hace:
+3. **Defecto conocido, encontrado después de correr y sin arreglar: la pregunta inversa no sale.** (**Cerrado por la corrección de la casa, ver «La corrección de la v1» abajo: la inversa entró como forma propia y las tres frases de aquí son sus pruebas.**) «¿Cuánto abono para salir en 12 meses?» no es esta forma, pero el módulo no tiene cerca para ella, y medí en una copia aparte qué hace:
    - «¿Cuánto tengo que abonar al mes para salir de la deuda de la Visa en 12 meses?» → **calculado, 395 pagos**: lee «12» como el abono, porque es la única cifra y la frase trae «al mes». **Es una respuesta equivocada.**
    - «How much do I need to pay a month to pay off the Visa in a year?» → **calculado al ritmo del libro, 32 pagos**: responde otra pregunta.
    - «¿Cuánto tengo que abonar para terminar de pagar la Visa en 12 meses?» → falta `abono` (la cifra sin frecuencia).
@@ -149,6 +149,35 @@ Nuevo: `RE_LIQUIDA`, `RE_DEUDA_FUTURA`, `RE_INTERES`, `esContrafactual`, `leerId
    No lo arreglé porque el código de esta entrega es el del commit del pronóstico. **Propongo un toque aparte, con su propio pronóstico**: una cerca que saque la frase que pregunta por el abono («cuánto tengo que / debo / necesito abonar o pagar», «how much do I need to / should I pay») con una razón propia, y una cifra seguida de «meses» / «months» que no se lea como abono. La pregunta inversa merece su propia forma.
 4. **Las palabras de las marcas** (de la liquidación y de la deuda a una fecha) son mías y quedan a la revisión.
 5. **El solape con la D1 y el hueco de la D4** (ver «Las fronteras»), para el asiento.
+
+## La corrección de la v1: la pregunta inversa (orden de la casa, 2026-12-19)
+
+La casa aprobó la forma directa y ensanchó la propuesta del hueco 3: la pregunta inversa es la misma familia preguntada del otro lado («¿cuándo termino?» contra «¿cuánto abono para terminar en tanto?»), y Faro debe responderla, no solo negarse. La corrección corrió sobre esta misma rama, con su propio pronóstico (`PRONOSTICO-CORRECCION.md`, subido en su propio commit 3ef5bf9 antes de tocar el código y antes de correr nada).
+
+**La forma inversa (`liquidacion_inversa`, forma propia de esta pieza).** La marca es `RE_INVERSA` en `texto.ts`: «cuánto tengo que / debo / necesito abonar o pagar», «cuánto abono», «how much do I need to / should I pay». Con esa marca la frase entra aunque no traiga la marca de la forma directa. El plazo lo lee `plazo.ts`, nuevo:
+
+- **Conteo**: una cifra seguida de «meses»/«months» (×1) o «años»/«years» (×12), y el conteo sin cifra («in a year», «en un año», «en un mes»). Cero o no entero → falta `plazo` (dato nuevo en `tipos.ts`).
+- **Mes nombrado** («para salir en diciembre», «by December»): los pagos se cuentan desde el mes siguiente a hoy hasta ese mes inclusive; si en el año en curso ese mes no queda después del mes de hoy, el plazo rueda al año siguiente y se declara en el resultado (`plazo.rueda`). Con año explícito no hay rueda: un mes ya pasado sale como falta `plazo`.
+- **El abono** es la deuda entre el número de pagos, en centavos enteros **hacia arriba** (declarado: hacia abajo quedaría resto pasado el plazo). El último pago es lo que queda tras los pagos completos (deuda − abono × (pagos − 1)), menor o igual al abono, declarado; cuando la división es exacta, todos los pagos son iguales y el resultado lo dice. La regla del día es la de la forma directa (el pago k cae en hoy + k meses). El resultado calculado trae `forma: 'liquidacion_inversa'`, `abono.origen: 'plazo'` y el campo `plazo` entero; la falta trae la misma forma. Sin plazo sale la falta `plazo` con su motivo, en el lugar que el abono ocupa en el orden de faltas. La entidad, la deuda, la tasa y la cerca del interés se heredan de la forma directa sin cambios (medido: Banpro en la inversa sin tasa → falta `tasa` USD→NIO; con la tasa, 14,340.00 NIO en 5 meses → abono de 2,868.00 NIO exacto).
+
+**La cerca en la forma directa.** En `leerAbono`, una cifra seguida de «meses» o «months» es un plazo y nunca se lee como abono: sale de las candidatas, y si era la única cifra el abono no se nombra (manda el ritmo del libro o su falta). Medido en prueba: «¿Cuándo termino de pagar la Visa en 12 meses?», sin marca inversa, sale al ritmo del libro (150.00, 32 pagos), no a 395 pagos; y una directa con abono nombrado y plazo al lado («abono 200 al mes durante 12 meses») sigue en 24 pagos.
+
+**Pronóstico contra lo medido (la corrección)**
+
+| | Pronóstico | Medido |
+|---|---|---|
+| Las 172 pruebas actuales | verdes, sin mover ninguna expectativa | **172: 156 pasan, 16 saltan, 0 fallan**, sin tocar ningún archivo de pruebas actual |
+| `inversa.test.ts` (nuevo) | 18 pasan | **18 pasan** |
+| Total en la rama | 190: 174 pasan, 16 saltan, 0 fallan | **190: 174 pasan, 16 saltan, 0 fallan**, exacto |
+| Las tres frases del hueco 3 | Visa en 12 pagos de 394.75, exacto, último 2027-12-19 | exactas, las tres |
+| Marta en 12 meses | abono 41.67, último 41.63 | exacto |
+| Mes nombrado | diciembre rueda a 2027 (12 pagos); marzo con hoy 2027-01-15 no rueda (2 pagos, Carlos 750.00, 2027-03-15); diciembre de 2026 con año → falta `plazo` | exacto |
+| Compilación estricta (`tsc --noEmit --strict`, módulo ES) | sin errores | sin errores |
+| Sondas propias fuera de las pruebas | — | 6 de 6 exactas (Banpro con y sin tasa, Claro en 1 mes, la directa con plazo al lado, el plazo no entero en falta, «en un año») |
+
+**El único fallo de la primera corrida, declarado**: 189 de 190, con la prueba de Lafise en falta `entidad` (««para» no está en el libro»): `palabrasDeEntidad` no traía «para» entre las palabras vacías, y la frase inversa de un libro de una sola deuda nombra a nadie y dice «para salir». La cura fue una palabra en `VACIAS` (`texto.ts`), sin tocar ninguna expectativa; la corrida final es la de la tabla. El pronóstico acertó los conteos y las cifras; falló en no prever ese hueco de las vacías, que queda registrado aquí.
+
+**Del asiento** (asentado por la casa, sin cambio en esta corrección): la liquidación se consulta antes que la D1 de las derivadas cuando la frase pregunta por terminar de pagar una deuda; la forma inversa entra por esa misma puerta, porque su marca ya distingue la pregunta por el abono con plazo de la pregunta por el ritmo. El hueco de la D4 («¿cuánto deberé en marzo?») queda anotado para el asiento de las derivadas.
 
 ## Pronóstico contra lo medido
 
@@ -187,8 +216,9 @@ Sin tocar `package.json`. Para medir la mitad de la frontera que corre en los ve
 
 | Archivo | Qué es |
 |---|---|
-| `liquidacion.ts` | la forma P1: `responderLiquidacion(libro, pregunta, { hoy, tasas })` |
-| `abono.ts` | el abono fijo de la frase: cifra, moneda y frecuencia |
+| `liquidacion.ts` | la forma P1: `responderLiquidacion(libro, pregunta, { hoy, tasas })`; con la corrección, también la forma inversa |
+| `abono.ts` | el abono fijo de la frase: cifra, moneda y frecuencia; con la corrección, la cerca del plazo (la cifra seguida de «meses»/«months» no es abono) |
+| `plazo.ts` | el plazo de la pregunta inversa: conteo y mes nombrado, con su rueda declarada (nuevo en la corrección) |
 | `tipos.ts` | tipos planos del módulo |
 | `texto.ts` | normalización, idioma, la marca de la liquidación, las marcas de los vecinos, la cerca del interés, la moneda pedida, las palabras de la entidad |
 | `libro.ts` | lectura del libro, sumas con tasas dadas, las deudas del libro y sus líneas |
@@ -201,7 +231,9 @@ Sin tocar `package.json`. Para medir la mitad de la frontera que corre en los ve
 | `cercas.test.ts` | 12 pruebas: la tasa de interés nombrada, el contrafactual, la frase sin marca |
 | `frontera.test.ts` | 36 pruebas de las fronteras con el horizonte y la D4, en los dos sentidos (16 saltan sin los vecinos) |
 | `cifras.test.ts` | 72 pruebas de la lectura de cifras copiada (copia del reparto) |
+| `inversa.test.ts` | 18 pruebas de la corrección: las tres frases del hueco 3, el abono desde el plazo, el mes nombrado con y sin rueda, las faltas de plazo y las cercas heredadas, la cerca del plazo en la directa |
 | `PRONOSTICO.md` | el pronóstico de la entrega, registrado antes de correr |
+| `PRONOSTICO-CORRECCION.md` | el pronóstico de la corrección de la inversa, registrado en su propio commit antes de tocar el código |
 | `LEEME.md` | este archivo |
 
 ## Salida completa de las pruebas en esta rama (sin `duet/horizonte/` ni `duet/derivadas/`)

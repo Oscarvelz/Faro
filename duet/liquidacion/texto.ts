@@ -47,8 +47,8 @@ export function contienePalabra(textoNormalizado: string, palabra: string): bool
 
 /** Cuenta palabras de cada idioma; gana el que más trae (empate → español). Nuevo, con las palabras de esta forma. */
 export function leerIdioma(n: string): Idioma {
-  const en = (n.match(/\b(if|i|we|pay|paying|paid|off|month|monthly|months|when|will|it|be|the|on|my|what|owe|until|clear|how|long|many|much|payments|at|this|rate|debt|done|by|in|out|still|of|per|every|each|is|does)\b/g) ?? []).length;
-  const es = (n.match(/\b(si|abono|abonando|abonandole|pago|pagando|pagar|pagarla|pagarlo|pagarle|al|mes|mensuales|mensual|meses|cuando|termino|de|la|lo|el|en|cuantos|cuantas|cuanto|salgo|mi|deuda|debere|le|que|se|me|con|este|ritmo|pagos|liquido|del|por|cada)\b/g) ?? []).length;
+  const en = (n.match(/\b(if|i|we|pay|paying|paid|off|month|monthly|months|when|will|it|be|the|on|my|what|owe|until|clear|how|long|many|much|payments|at|this|rate|debt|done|by|in|out|still|of|per|every|each|is|does|need|should)\b/g) ?? []).length;
+  const es = (n.match(/\b(si|abono|abonando|abonandole|pago|pagando|pagar|pagarla|pagarlo|pagarle|al|mes|mensuales|mensual|meses|cuando|termino|de|la|lo|el|en|cuantos|cuantas|cuanto|salgo|mi|deuda|debere|le|que|se|me|con|este|ritmo|pagos|liquido|del|por|cada|debo|necesito|hay)\b/g) ?? []).length;
   return en > es ? 'en' : 'es';
 }
 
@@ -80,6 +80,15 @@ export const RE_LIQUIDA = new RegExp(
     '\\bhow many (?:payments|months|installments) (?:will it take|until|to pay|left|do i (?:need|have left))\\b',
   ].join('|'),
 );
+
+/**
+ * Nuevo en la corrección de la v1: la marca de la pregunta inversa, la misma familia preguntada del otro lado.
+ * La frase pregunta por el abono («cuánto tengo que / debo / necesito abonar o pagar», «cuánto abono»,
+ * «how much do I need to / should I pay») y trae un plazo (que lee `plazo.ts`). Con esta marca la frase es de
+ * este módulo aunque no traiga la marca de la forma directa.
+ */
+export const RE_INVERSA =
+  /\b(cuant[oa] (?:tengo que|debo|necesito|hay que) (?:abonar|pagar)(?:le|la|lo|les)?|cuant[oa] abono|how much (?:do i need to|do i have to|should i|do we need to|do we have to|should we) pay)\b/;
 
 // ---------------------------------------------------------------- los vecinos (para sacar la frase nombrándolos)
 
@@ -168,16 +177,22 @@ export const VACIAS = new Set([
   'termino', 'terminare', 'terminaria', 'terminar', 'terminamos', 'acabo', 'acabare', 'acabar', 'salgo', 'saldre', 'salir',
   'salimos', 'quedo', 'quedare', 'libre', 'mano', 'faltan', 'quedan', 'necesito', 'tengo', 'hacer', 'acaba', 'acabara',
   'termina', 'terminara', 'queda', 'quedara', 'pagada', 'pagado', 'saldada', 'cancelada', 'liquidada', 'esta', 'estara',
-  'al', 'mes', 'meses', 'mensual', 'mensuales', 'mensualmente', 'cada', 'por', 'cuando', 'cuanto', 'cuanta', 'cuantos',
+  'al', 'mes', 'meses', 'mensual', 'mensuales', 'mensualmente', 'cada', 'por', 'para', 'cuando', 'cuanto', 'cuanta', 'cuantos',
   'cuantas', 'tiempo', 'anos', 'semanas', 'abonos', 'de', 'del', 'la', 'las', 'lo', 'los', 'el', 'en', 'a', 'mi', 'mis', 'tu',
   'tus', 'su', 'sus', 'le', 'les', 'me', 'nos', 'se', 'que', 'con', 'y', 'o', 'un', 'una', 'este', 'esa', 'ese', 'esas',
   'estas', 'esto', 'eso', 'ritmo', 'paso', 'voy', 'como', 'hoy', 'ahora', 'todo', 'toda', 'cuenta', 'banco',
+  // la pregunta inversa y su plazo (corrección de la v1)
+  'debo', 'hay', 'plazo', 'ano', 'anos',
+  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'setiembre', 'octubre', 'noviembre', 'diciembre',
   // inglés
   'if', 'i', 'we', 'pay', 'paying', 'paid', 'payment', 'payments', 'off', 'month', 'months', 'monthly', 'every', 'each', 'per',
   'when', 'will', 'would', 'it', 'be', 'the', 'on', 'my', 'our', 'what', 'owe', 'owed', 'until', 'clear', 'clearing', 'how',
   'long', 'many', 'much', 'take', 'left', 'need', 'have', 'done', 'finish', 'finished', 'free', 'out', 'of', 'to', 'for', 'at',
   'this', 'that', 'rate', 'current', 'pace', 'full', 'in', 'settle', 'installments', 'do', 'does', 'is', 'am', 'are', 'a', 'an',
   'and', 'or', 'by', 'still', 'account', 'bank',
+  // la pregunta inversa y su plazo (corrección de la v1)
+  'should', 'need', 'year', 'years',
+  'january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december',
   // monedas
   'dolares', 'dolar', 'dollars', 'dollar', 'bucks', 'usd', 'cordobas', 'cordoba', 'nio', 'pesos', 'peso', 'euros', 'euro', 'eur', 'mxn',
 ]);

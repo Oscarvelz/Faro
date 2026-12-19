@@ -1,4 +1,5 @@
 // Módulo de liquidación del libro de Faro (forma P1): cuándo se acaba una deuda si se le abona a un ritmo fijo.
+// La corrección de la v1 suma la forma inversa (`liquidacion_inversa`): dado el plazo, cuánto hay que abonar.
 // El espejo del horizonte: el horizonte acaba un saldo que se gasta; la liquidación acaba una deuda que se abona.
 // Calcula y declara: nunca asienta, nunca borra, nunca modifica la entrada, nunca enruta, nunca lee el reloj, nunca
 // inventa un abono, una tasa ni un interés; lo que falta se nombra.
@@ -19,6 +20,7 @@ import {
   redondear,
   sumar,
 } from './libro.ts';
+import { leerPlazo } from './plazo.ts';
 import { cubreVentana, ventanaDelRitmo } from './ritmo.ts';
 import {
   RE_CIFRA_FUTURA,
@@ -26,6 +28,7 @@ import {
   RE_FIN,
   RE_FUTURO,
   RE_INTERES,
+  RE_INVERSA,
   RE_LIQUIDA,
   RE_PROYECCION,
   contienePalabra,
@@ -35,7 +38,7 @@ import {
   normalizar,
   palabrasDeEntidad,
 } from './texto.ts';
-import type { Abono, Dinero, Faltante, Idioma, Linea, Opciones, Resultado } from './tipos.ts';
+import type { Abono, Dinero, Faltante, Idioma, Linea, Opciones, Plazo, Resultado } from './tipos.ts';
 
 export type * from './tipos.ts';
 
@@ -155,8 +158,13 @@ export function responderLiquidacion(libro: readonly Linea[], pregunta: string, 
   }
 
   // 2. La marca que manda: el fin de una deuda que se abona. Sin ella, la frase no es de este módulo.
+  //    La corrección de la v1 suma la marca inversa: la frase pregunta por el abono y trae un plazo; es la
+  //    misma familia del otro lado y entra por su marca propia, traiga o no la de la forma directa.
   const mL = RE_LIQUIDA.exec(n);
-  if (!mL) {
+  const inversa = RE_INVERSA.test(n);
+  const forma = inversa ? ('liquidacion_inversa' as const) : ('liquidacion' as const);
+  const lp = inversa ? leerPlazo(n, idioma, hoy) : null;
+  if (!mL && !inversa) {
     if (RE_FIN.test(n)) {
       return fuera(
         'horizonte',
@@ -187,13 +195,18 @@ export function responderLiquidacion(libro: readonly Linea[], pregunta: string, 
     );
   }
 
-  // 4. Lo que la frase dice: el abono y la moneda pedida.
+  // 4. Lo que la frase dice: el abono y la moneda pedida. En la inversa el abono es lo que se pregunta:
+  //    no se lee de la frase (la cerca del plazo ya dejó fuera la cifra del plazo) y el plazo queda registrado.
   const la = leerAbono(n, idioma);
   const mf = leerMonedaFrase(n);
   const supuesto: Record<string, string | number> = { hoy };
-  if (la.tipo === 'leido') {
+  if (!inversa && la.tipo === 'leido') {
     supuesto.abono = la.monto;
     if (la.moneda) supuesto.moneda_abono = la.moneda;
+  }
+  if (lp?.tipo === 'leido') {
+    supuesto.plazo = lp.texto;
+    supuesto.plazo_pagos = lp.pagos;
   }
   if (mf) supuesto.moneda_pedida = mf.moneda;
 
@@ -202,9 +215,9 @@ export function responderLiquidacion(libro: readonly Linea[], pregunta: string, 
   const futuras = leido.lineas.length - hastaHoy.length;
 
   // 5. La entidad. Va sola: sin ella no hay nada más que mirar.
-  const quitar = [mL[0], la.tipo === 'ninguno' ? '' : la.texto, mf?.texto ?? ''];
+  const quitar = [mL?.[0] ?? '', inversa ? (RE_INVERSA.exec(n)?.[0] ?? '') : '', lp?.tipo === 'leido' ? lp.texto : '', la.tipo === 'ninguno' ? '' : la.texto, mf?.texto ?? ''];
   const le = resolverEntidad(n, quitar, hastaHoy, t);
-  if ('faltante' in le) return falta(idioma, t, [le.faltante], supuesto);
+  if ('faltante' in le) return falta(idioma, t, [le.faltante], supuesto, forma);
   const entidad = le.entidad;
   supuesto.entidad = entidad;
 
@@ -257,7 +270,23 @@ export function responderLiquidacion(libro: readonly Linea[], pregunta: string, 
     } else tasaAbono = ta;
   }
   const faltaAbonoFrase: Faltante | null = la.tipo === 'falta' ? { dato: 'abono', detalle: t(la.detalle[0], la.detalle[1]) } : null;
-  if (faltantes.length) return falta(idioma, t, faltaAbonoFrase ? [...faltantes, faltaAbonoFrase] : faltantes, supuesto);
+  // En la inversa, el lugar del abono entre las faltas lo ocupa el plazo: sin plazo, con plazo en cero o en
+  // pasado sin rueda posible, sale la falta `plazo` con su motivo.
+  const faltaPlazo: Faltante | null = !inversa || !lp
+    ? null
+    : lp.tipo === 'falta'
+    ? { dato: 'plazo', detalle: t(lp.detalle[0], lp.detalle[1]) }
+    : lp.tipo === 'ninguno'
+    ? {
+        dato: 'plazo',
+        detalle: t(
+          'La frase pregunta por el abono pero no trae el plazo: di en cuántos meses («en 12 meses») o el mes en que quieres salir («para salir en diciembre»).',
+          'The sentence asks for the payment but names no term: say in how many months ("in 12 months") or the month you want to be done by ("by December").',
+        ),
+      }
+    : null;
+  const faltaExtra = inversa ? faltaPlazo : faltaAbonoFrase;
+  if (faltantes.length) return falta(idioma, t, faltaExtra ? [...faltantes, faltaExtra] : faltantes, supuesto, forma);
 
   const registrado: Dinero = { monto: sR.total as number, moneda };
   const abonado: Dinero = { monto: sA.total as number, moneda };
@@ -314,7 +343,7 @@ export function responderLiquidacion(libro: readonly Linea[], pregunta: string, 
   ));
 
   const base = {
-    forma: 'liquidacion' as const,
+    forma,
     idioma,
     entidad,
     entidadPor: le.por,
@@ -348,9 +377,42 @@ export function responderLiquidacion(libro: readonly Linea[], pregunta: string, 
   }
 
   // 8. El abono mensual: de la frase, o el ritmo de abonos del libro (la D1, copiada y declarada).
-  if (faltaAbonoFrase) return falta(idioma, t, [faltaAbonoFrase], supuesto);
+  //    En la inversa: del plazo y la deuda (el cálculo va en el paso 9, en centavos enteros).
+  if (faltaAbonoFrase && !inversa) return falta(idioma, t, [faltaAbonoFrase], supuesto, forma);
+  if (inversa && faltaPlazo) return falta(idioma, t, [faltaPlazo], supuesto, forma);
   let abono: Abono;
-  if (la.tipo === 'leido') {
+  let plazoLeido: Plazo | null = null;
+  if (inversa) {
+    const p = lp as Extract<NonNullable<typeof lp>, { tipo: 'leido' }>;
+    plazoLeido = {
+      pagos: p.pagos,
+      origen: p.origen,
+      texto: p.texto,
+      ...(p.origen === 'mes_nombrado' ? { mes: p.mes, anio: p.anio, rueda: p.rueda } : {}),
+    };
+    abono = { mensual: { monto: 0, moneda }, origen: 'plazo', plazo: plazoLeido };
+    if (p.origen === 'conteo') {
+      pasos.push(t(
+        `Plazo de la frase: «${p.texto}» = ${p.pagos} pago(s).`,
+        `Term from the sentence: "${p.texto}" = ${p.pagos} payment(s).`,
+      ));
+    } else {
+      pasos.push(t(
+        `Plazo de la frase: el mes nombrado «${p.texto}» (cae en ${p.anio}): los pagos se cuentan desde el mes siguiente a hoy hasta ese mes inclusive = ${p.pagos} pago(s).`,
+        `Term from the sentence: the named month "${p.texto}" (falls in ${p.anio}): payments are counted from the month after today through that month inclusive = ${p.pagos} payment(s).`,
+      ));
+      if (p.rueda) {
+        declaraciones.push(t(
+          `El mes nombrado, en el año en curso, no queda después del mes de hoy: el plazo rueda al año siguiente, ${p.anio}, y se declara.`,
+          `The named month, in the current year, does not fall after this month: the term rolls to the next year, ${p.anio}, and that is declared.`,
+        ));
+      }
+    }
+    declaraciones.push(t(
+      'La pregunta es la inversa de la forma directa: dado el plazo, el abono es la deuda entre el número de pagos, redondeado hacia arriba al centavo: hacia abajo quedaría resto pasado el plazo.',
+      'The question is the inverse of the direct form: given the term, the payment is the debt divided by the number of payments, rounded up to the cent: rounding down would leave a remainder past the term.',
+    ));
+  } else if (la.tipo === 'leido') {
     const monedaLeida = la.moneda ?? moneda;
     const mensual: Dinero = { monto: redondear(la.monto * tasaAbono), moneda };
     abono = {
@@ -388,7 +450,7 @@ export function responderLiquidacion(libro: readonly Linea[], pregunta: string, 
           `La frase no nombra el abono, y el ritmo de abonos del libro se mide en la ventana de la D1, del ${v.desde} al ${v.hasta} (los tres meses completos antes del mes de hoy); el libro ${cv.primera ? `empieza el ${cv.primera}` : 'está vacío'}: no la cubre entera. Di el abono al mes («200 al mes»).`,
           `The sentence names no payment, and the book's payment rate is measured in the D1 window, ${v.desde} to ${v.hasta} (the three full months before this month); the book ${cv.primera ? `starts on ${cv.primera}` : 'is empty'}: it doesn't cover it fully. Say the monthly payment ("200 a month").`,
         ),
-      }], supuesto);
+      }], supuesto, forma);
     }
     const enVentana = abonos.filter((l) => l.fecha >= v.desde && l.fecha <= v.hasta);
     const total = sumar(enVentana, moneda, opciones.tasas).total as number;
@@ -400,7 +462,7 @@ export function responderLiquidacion(libro: readonly Linea[], pregunta: string, 
           `La frase no nombra el abono, y ${entidad} no trae abonos en la ventana del ritmo (del ${v.desde} al ${v.hasta}, los tres meses completos antes del mes de hoy): a un ritmo de cero la deuda no se liquida, y otra ventana cambiaría la pregunta. Di el abono al mes («200 al mes»).`,
           `The sentence names no payment, and ${entidad} has no payments in the rate window (${v.desde} to ${v.hasta}, the three full months before this month): at a zero rate the debt is never paid off, and another window would change the question. Say the monthly payment ("200 a month").`,
         ),
-      }], supuesto);
+      }], supuesto, forma);
     }
     abono = { mensual, origen: 'ritmo_del_libro', ritmo: { ventana: v, total: { monto: total, moneda }, lineas: enVentana.length } };
     pasos.push(t(
@@ -415,11 +477,28 @@ export function responderLiquidacion(libro: readonly Linea[], pregunta: string, 
 
   // 9. Los pagos, en centavos enteros: la deuda entre el abono, hacia arriba; el último, lo que queda.
   const dC = Math.round(deuda.monto * 100);
-  const aC = Math.round(abono.mensual.monto * 100);
-  const completos = Math.floor(dC / aC);
-  const restoC = dC - completos * aC;
-  const exacto = restoC === 0;
-  const pagos = exacto ? completos : completos + 1;
+  let aC: number;
+  let completos: number;
+  let restoC: number;
+  let exacto: boolean;
+  let pagos: number;
+  if (plazoLeido) {
+    // La inversa, en centavos enteros: el abono es la deuda entre el plazo, hacia arriba al centavo;
+    // el último pago es lo que queda tras los pagos completos, menor o igual al abono.
+    pagos = plazoLeido.pagos;
+    aC = Math.ceil(dC / pagos);
+    exacto = dC % pagos === 0;
+    completos = exacto ? pagos : pagos - 1;
+    restoC = dC - completos * aC;
+    abono = { ...abono, mensual: { monto: aC / 100, moneda } };
+    supuesto.abono = aC / 100;
+  } else {
+    aC = Math.round(abono.mensual.monto * 100);
+    completos = Math.floor(dC / aC);
+    restoC = dC - completos * aC;
+    exacto = restoC === 0;
+    pagos = exacto ? completos : completos + 1;
+  }
   const ultimoPago: Dinero = { monto: (exacto ? aC : restoC) / 100, moneda };
   const primerPago = sumarMeses(hoy, 1);
   const fechaUltimoPago = sumarMeses(hoy, pagos);
@@ -427,23 +506,49 @@ export function responderLiquidacion(libro: readonly Linea[], pregunta: string, 
   supuesto.pagos = pagos;
 
   const cociente = (deuda.monto / abono.mensual.monto).toFixed(2);
-  pasos.push(
-    exacto
-      ? t(`Pagos = ${fmt(deuda)} ÷ ${fmt(abono.mensual)} = ${cociente}: ${pagos} pago(s) de ${fmt(abono.mensual)}, exacto.`, `Payments = ${fmt(deuda)} ÷ ${fmt(abono.mensual)} = ${cociente}: ${pagos} payment(s) of ${fmt(abono.mensual)}, exact.`)
-      : t(
-        `Pagos = ${fmt(deuda)} ÷ ${fmt(abono.mensual)} = ${cociente} → hacia arriba, ${pagos}: ${completos} de ${fmt(abono.mensual)} (${fmt({ monto: (completos * aC) / 100, moneda })}) y un último de ${fmt(deuda)} − ${fmt({ monto: (completos * aC) / 100, moneda })} = ${fmt(ultimoPago)}.`,
-        `Payments = ${fmt(deuda)} ÷ ${fmt(abono.mensual)} = ${cociente} → rounded up, ${pagos}: ${completos} of ${fmt(abono.mensual)} (${fmt({ monto: (completos * aC) / 100, moneda })}) and a last one of ${fmt(deuda)} − ${fmt({ monto: (completos * aC) / 100, moneda })} = ${fmt(ultimoPago)}.`,
-      ),
-  );
+  if (plazoLeido) {
+    pasos.push(
+      exacto
+        ? t(
+          `Abono = ${fmt(deuda)} ÷ ${pagos} pago(s) = ${fmt(abono.mensual)}: la división es exacta, todos los pagos son iguales.`,
+          `Payment = ${fmt(deuda)} ÷ ${pagos} payment(s) = ${fmt(abono.mensual)}: the division is exact, all payments are equal.`,
+        )
+        : t(
+          `Abono = ${fmt(deuda)} ÷ ${pagos} pago(s) = ${(deuda.monto / pagos).toFixed(2)}… → hacia arriba al centavo, ${fmt(abono.mensual)}; último pago = ${fmt(deuda)} − ${fmt(abono.mensual)} × ${completos} = ${fmt(ultimoPago)}, menor que el abono.`,
+          `Payment = ${fmt(deuda)} ÷ ${pagos} payment(s) = ${(deuda.monto / pagos).toFixed(2)}… → rounded up to the cent, ${fmt(abono.mensual)}; last payment = ${fmt(deuda)} − ${fmt(abono.mensual)} × ${completos} = ${fmt(ultimoPago)}, less than the payment.`,
+        ),
+    );
+  } else {
+    pasos.push(
+      exacto
+        ? t(`Pagos = ${fmt(deuda)} ÷ ${fmt(abono.mensual)} = ${cociente}: ${pagos} pago(s) de ${fmt(abono.mensual)}, exacto.`, `Payments = ${fmt(deuda)} ÷ ${fmt(abono.mensual)} = ${cociente}: ${pagos} payment(s) of ${fmt(abono.mensual)}, exact.`)
+        : t(
+          `Pagos = ${fmt(deuda)} ÷ ${fmt(abono.mensual)} = ${cociente} → hacia arriba, ${pagos}: ${completos} de ${fmt(abono.mensual)} (${fmt({ monto: (completos * aC) / 100, moneda })}) y un último de ${fmt(deuda)} − ${fmt({ monto: (completos * aC) / 100, moneda })} = ${fmt(ultimoPago)}.`,
+          `Payments = ${fmt(deuda)} ÷ ${fmt(abono.mensual)} = ${cociente} → rounded up, ${pagos}: ${completos} of ${fmt(abono.mensual)} (${fmt({ monto: (completos * aC) / 100, moneda })}) and a last one of ${fmt(deuda)} − ${fmt({ monto: (completos * aC) / 100, moneda })} = ${fmt(ultimoPago)}.`,
+        ),
+    );
+  }
   pasos.push(t(
     `Primer pago = ${hoy} + 1 mes = ${primerPago}; último pago = ${hoy} + ${pagos} mes(es) = ${fechaUltimoPago}.`,
     `First payment = ${hoy} + 1 month = ${primerPago}; last payment = ${hoy} + ${pagos} month(s) = ${fechaUltimoPago}.`,
   ));
-  declaraciones.push(t(
-    'Número de pagos = la deuda entre el abono, hacia arriba: los pagos completos cubren lo que cubren, y lo que queda va en un último pago menor. Hacia abajo quedaría deuda sin pagar.',
-    'Number of payments = the debt divided by the payment, rounded up: the full payments cover what they cover, and what is left goes in a smaller last payment. Rounding down would leave debt unpaid.',
-  ));
-  if (completos === 0) {
+  if (!plazoLeido) {
+    declaraciones.push(t(
+      'Número de pagos = la deuda entre el abono, hacia arriba: los pagos completos cubren lo que cubren, y lo que queda va en un último pago menor. Hacia abajo quedaría deuda sin pagar.',
+      'Number of payments = the debt divided by the payment, rounded up: the full payments cover what they cover, and what is left goes in a smaller last payment. Rounding down would leave debt unpaid.',
+    ));
+  } else if (exacto) {
+    declaraciones.push(t(
+      'La división del plazo es exacta: todos los pagos son iguales, no hay último pago menor.',
+      'The term division is exact: all payments are equal, there is no smaller last payment.',
+    ));
+  } else {
+    declaraciones.push(t(
+      `El último pago es lo que queda tras los ${completos} pagos completos: ${fmt(ultimoPago)}, menor que el abono de ${fmt(abono.mensual)}.`,
+      `The last payment is what is left after the ${completos} full payments: ${fmt(ultimoPago)}, less than the payment of ${fmt(abono.mensual)}.`,
+    ));
+  }
+  if (completos === 0 && !plazoLeido) {
     declaraciones.push(t(
       `La deuda (${fmt(deuda)}) es menor que el abono (${fmt(abono.mensual)}): basta un solo pago de ${fmt(ultimoPago)}.`,
       `The debt (${fmt(deuda)}) is less than the payment (${fmt(abono.mensual)}): a single payment of ${fmt(ultimoPago)} is enough.`,
@@ -469,15 +574,21 @@ export function responderLiquidacion(libro: readonly Linea[], pregunta: string, 
     : completos === 0
     ? t(` de ${fmt(ultimoPago)} (menos que el abono)`, ` of ${fmt(ultimoPago)} (less than the payment)`)
     : t(`: ${completos} de ${fmt(abono.mensual)} y un último de ${fmt(ultimoPago)}`, `: ${completos} of ${fmt(abono.mensual)} and a last one of ${fmt(ultimoPago)}`);
-  const resumen = t(
-    `La deuda con ${entidad} es hoy de ${fmt(deuda)}; ${como}, terminas de pagarla en ${pagos} pago(s)${detalle}, el último el ${fechaUltimoPago}. ${SIN_INTERES[0]}`,
-    `The debt with ${entidad} is ${fmt(deuda)} today; ${como}, it is paid off in ${pagos} payment(s)${detalle}, the last on ${fechaUltimoPago}. ${SIN_INTERES[1]}`,
-  );
+  const resumen = plazoLeido
+    ? t(
+      `Para terminar de pagar a ${entidad} en ${pagos} pago(s) (su deuda de hoy es ${fmt(deuda)}), el abono es de ${fmt(abono.mensual)} al mes${exacto ? `: ${pagos} pago(s) de ${fmt(abono.mensual)}` : `: ${completos} de ${fmt(abono.mensual)} y un último de ${fmt(ultimoPago)}`}, el último el ${fechaUltimoPago}. ${SIN_INTERES[0]}`,
+      `To pay off ${entidad} in ${pagos} payment(s) (its debt today is ${fmt(deuda)}), the payment is ${fmt(abono.mensual)} a month${exacto ? `: ${pagos} payment(s) of ${fmt(abono.mensual)}` : `: ${completos} of ${fmt(abono.mensual)} and a last one of ${fmt(ultimoPago)}`}, the last on ${fechaUltimoPago}. ${SIN_INTERES[1]}`,
+    )
+    : t(
+      `La deuda con ${entidad} es hoy de ${fmt(deuda)}; ${como}, terminas de pagarla en ${pagos} pago(s)${detalle}, el último el ${fechaUltimoPago}. ${SIN_INTERES[0]}`,
+      `The debt with ${entidad} is ${fmt(deuda)} today; ${como}, it is paid off in ${pagos} payment(s)${detalle}, the last on ${fechaUltimoPago}. ${SIN_INTERES[1]}`,
+    );
   return {
     estado: 'calculado',
     veredicto: 'se_liquida',
     ...base,
     abono,
+    ...(plazoLeido ? { plazo: plazoLeido } : {}),
     pagos,
     pagosCompletos: completos,
     ultimoPago,
@@ -492,10 +603,10 @@ export function responderLiquidacion(libro: readonly Linea[], pregunta: string, 
   };
 }
 
-function falta(idioma: Idioma, t: T, faltantes: readonly Faltante[], supuesto: Record<string, string | number>): Resultado {
+function falta(idioma: Idioma, t: T, faltantes: readonly Faltante[], supuesto: Record<string, string | number>, forma: 'liquidacion' | 'liquidacion_inversa' = 'liquidacion'): Resultado {
   return {
     estado: 'falta_dato',
-    forma: 'liquidacion',
+    forma,
     idioma,
     faltantes,
     supuesto,

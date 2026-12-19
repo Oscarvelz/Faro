@@ -62,7 +62,9 @@ export type DatoFaltante =
   /** Falta una tasa dada, con su dirección (p. ej. 'USD→NIO'). */
   | 'tasa'
   /** El abono de la frase no se lee (ambiguo, sin frecuencia, otra frecuencia, cero), o el libro no da un ritmo de abonos. */
-  | 'abono';
+  | 'abono'
+  /** Solo en la forma inversa: la frase no trae plazo, o el plazo es cero, no entero, o en pasado sin rueda posible. */
+  | 'plazo';
 
 export interface Faltante {
   readonly dato: DatoFaltante;
@@ -77,12 +79,30 @@ export interface VentanaRitmo {
   readonly meses: number;
 }
 
+/** El plazo de la forma inversa: cuántos pagos caben, y de dónde sale la cuenta. */
+export interface Plazo {
+  /** Número de pagos del plazo. */
+  readonly pagos: number;
+  /** 'conteo': la frase lo cuenta («en 12 meses», «in a year»); 'mes_nombrado': la frase nombra el mes («en diciembre», «by December»). */
+  readonly origen: 'conteo' | 'mes_nombrado';
+  /** El texto leído de la frase. */
+  readonly texto: string;
+  /** Con origen 'mes_nombrado': el mes (1-12) y el año en que cae el último pago. */
+  readonly mes?: number;
+  readonly anio?: number;
+  /** Con origen 'mes_nombrado': true si el mes nombrado rodó al año siguiente (ver `leerPlazo`). */
+  readonly rueda?: boolean;
+}
+
 /** El abono mensual usado y su origen. */
 export interface Abono {
   /** El abono al mes en la moneda de la deuda, a dos decimales: la cifra de cada pago completo. */
   readonly mensual: Dinero;
-  /** 'frase': la frase lo nombra; 'ritmo_del_libro': la D1 sobre los abonos de la entidad, copiada y declarada. */
-  readonly origen: 'frase' | 'ritmo_del_libro';
+  /** 'frase': la frase lo nombra; 'ritmo_del_libro': la D1 sobre los abonos de la entidad, copiada y declarada;
+   *  'plazo': la forma inversa lo calcula de la deuda y el plazo. */
+  readonly origen: 'frase' | 'ritmo_del_libro' | 'plazo';
+  /** Con origen 'plazo': el plazo del que el abono sale. */
+  readonly plazo?: Plazo;
   /** Con origen 'frase': la cifra tal como vino, en su moneda (antes de convertir), y el texto leído. */
   readonly leido?: { readonly cifra: Dinero; readonly texto: string; readonly monedaDeLaFrase: boolean; readonly tasa: number };
   /** Con origen 'ritmo_del_libro': la ventana, lo abonado en ella y cuántas líneas. */
@@ -90,7 +110,9 @@ export interface Abono {
 }
 
 interface Comunes {
-  readonly forma: 'liquidacion';
+  /** 'liquidacion': la forma directa (la frase da el abono y se pide la fecha); 'liquidacion_inversa': la frase
+   *  da el plazo y se pide el abono (corrección de la v1, orden de la casa). */
+  readonly forma: 'liquidacion' | 'liquidacion_inversa';
   readonly idioma: Idioma;
   /** La entidad de la deuda (la tarjeta o la persona), con el texto de su cuenta en el libro. */
   readonly entidad: string;
@@ -121,6 +143,8 @@ export interface ResultadoSeLiquida extends Comunes {
   /** El último pago: el abono si es exacto; lo que queda si no. */
   readonly ultimoPago: Dinero;
   readonly exacto: boolean;
+  /** Solo en la forma inversa: el plazo del que salió el abono. */
+  readonly plazo?: Plazo;
   /** La fecha del primer pago (hoy + 1 mes) y la del último (hoy + `pagos` meses), con la regla del día del LEEME. */
   readonly primerPago: string;
   readonly fechaUltimoPago: string;
@@ -148,9 +172,9 @@ export type ResultadoCalculado = ResultadoSeLiquida | ResultadoYaEnCero | Result
 
 export interface ResultadoFaltaDato {
   readonly estado: 'falta_dato';
-  readonly forma: 'liquidacion';
+  readonly forma: 'liquidacion' | 'liquidacion_inversa';
   readonly idioma: Idioma;
-  /** En el orden asentado del módulo: entidad (sola); deuda, tasa, abono (ver LEEME). */
+  /** En el orden asentado del módulo: entidad (sola); deuda, tasa, abono (en la inversa: plazo en el lugar del abono) (ver LEEME). */
   readonly faltantes: readonly Faltante[];
   readonly supuesto: Readonly<Record<string, string | number>>;
   readonly resumen: string;

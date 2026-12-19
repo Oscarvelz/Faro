@@ -69,9 +69,15 @@ export function leerAbono(n: string, idioma: Idioma): LecturaAbono {
   }
   if (cifras.length === 0) return { tipo: 'ninguno' };
 
+  // La cerca del plazo (corrección de la v1, orden de la casa): una cifra seguida de «meses» o «months» es un
+  // plazo y nunca se lee como abono. Sale de las candidatas; si era la única cifra, el abono no se nombra y
+  // manda el ritmo del libro o su falta, como en cualquier frase sin abono.
+  const candidatas = cifras.filter((c) => !/^(meses|months)\b/.test(ws.slice(c.fin, c.fin + 2).join(' ')));
+  if (candidatas.length === 0) return { tipo: 'ninguno' };
+
   const sigue = (c: CifraLeida) => ws.slice(c.fin, c.fin + 4).join(' ');
-  const conMes = cifras.filter((c) => MES_SIGUE.test(sigue(c)));
-  const conOtra = cifras.filter((c) => OTRA_SIGUE.test(sigue(c)));
+  const conMes = candidatas.filter((c) => MES_SIGUE.test(sigue(c)));
+  const conOtra = candidatas.filter((c) => OTRA_SIGUE.test(sigue(c)));
   let elegida: CifraLeida | null = null;
   let textoMarca = '';
   if (conMes.length === 1) {
@@ -85,7 +91,7 @@ export function leerAbono(n: string, idioma: Idioma): LecturaAbono {
       detalle: [`La frase nombra varios abonos al mes (${lista}); esta forma usa uno.`, `The sentence names several monthly payments (${lista.replace(/[«»]/g, '"')}); this form uses one.`],
     };
   } else if (conOtra.length > 0 || (OTRA_EN_FRASE.test(n) && !MES_EN_FRASE.test(n))) {
-    const c = conOtra[0] ?? cifras[0];
+    const c = conOtra[0] ?? candidatas[0];
     const marca = (OTRA_SIGUE.exec(sigue(c)) ?? OTRA_EN_FRASE.exec(n))?.[0] ?? '';
     return {
       tipo: 'falta',
@@ -95,14 +101,14 @@ export function leerAbono(n: string, idioma: Idioma): LecturaAbono {
         `The payment "${c.texto}" comes "${marca}", not monthly: this piece pays off with a monthly payment, and turning it into months would be a convention of mine. Say it per month.`,
       ],
     };
-  } else if (MES_EN_FRASE.test(n) && cifras.length === 1) {
-    elegida = cifras[0];
+  } else if (MES_EN_FRASE.test(n) && candidatas.length === 1) {
+    elegida = candidatas[0];
     textoMarca = MES_EN_FRASE.exec(n)?.[0] ?? '';
   } else {
-    const lista = cifras.map((c) => `«${c.texto}»`).join(', ');
+    const lista = candidatas.map((c) => `«${c.texto}»`).join(', ');
     return {
       tipo: 'falta',
-      texto: cifras.map((c) => c.texto).join(' '),
+      texto: candidatas.map((c) => c.texto).join(' '),
       detalle: [
         `La frase trae ${lista} pero no dice cada cuánto se abona: esta pieza liquida con un abono al mes («200 al mes», «150 mensuales»).`,
         `The sentence has ${lista.replace(/[«»]/g, '"')} but doesn't say how often it is paid: this piece pays off with a monthly payment ("200 a month", "150 monthly").`,
