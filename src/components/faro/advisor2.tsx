@@ -371,6 +371,12 @@ export function MonthTower({ reading, income, left, openPart, onPart, more, onMo
             <clipPath id={`${uid}-body`}><path d="M40 66 L80 66 L90 192 L30 192 Z" /></clipPath>
           </defs>
           {!short ? <g className="a2-beam" filter={`url(#${uid}-soft)`}><path d="M60 41 L400 -24 L400 124 L60 49 Z" fill={`url(#${uid}-beam)`} /><path d="M60 43.5 L250 36 L250 56 L60 46.5 Z" fill={`url(#${uid}-core)`} /></g> : null}
+          {/* 1.3.939: el cuerpo de la torre viaja en un solo grupo para
+              que el resplandor de Tron se pinte UNA vez sobre el grupo
+              y no pieza por pieza (cada pieza llevaba dos sombras y el
+              scroll de la cara lo pagaba). El haz queda fuera, como
+              siempre: su luz no se tiñe. */}
+          <g className="a2-tower-body">
           <circle cx="60" cy="46" r="32" fill={`url(#${uid}-glow)`} className="a2-halo" />
           <path d="M43 34 Q60 16 77 34 Z" fill={`url(#${uid}-band)`} />
           <circle cx="60" cy="19" r="2.2" fill="#c9584d" />
@@ -388,6 +394,7 @@ export function MonthTower({ reading, income, left, openPart, onPart, more, onMo
           <rect x="56.5" y="128" width="7" height="11" rx="3.5" className="a2-window" />
           <path d="M54 192 V178 Q60 171 66 178 V192 Z" className="a2-door" />
           <path d="M14 194 Q36 186 60 189 Q86 186 106 194 L106 206 L14 206 Z" className="a2-rock" />
+          </g>
         </svg>
         <div className="a2-tower-say">
           <em className="lab-head">{short ? L(lang, "Este mes te faltan", "Short this month") : L(lang, "Este mes te quedan", "Left this month")}<Hint topic="faro-del-mes" avoid=".a2-tower-say" /></em>

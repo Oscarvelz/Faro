@@ -844,7 +844,7 @@ export function CoachHero() {
       </div>
       {coach.income > 0 && has("advisor.hero-cubes") ? (
         <div className="coach-bar" aria-hidden>
-          {coach.buckets.filter((b) => b.minor > 0).map((b) => <i key={b.id} className={b.id === "free" ? "is-free" : undefined} style={{ flexGrow: b.minor, background: b.id === "free" ? undefined : b.color }} />)}
+          {coach.buckets.filter((b) => b.minor > 0).map((b) => <i key={b.id} className={b.id === "free" ? "is-free" : undefined} style={{ flexGrow: b.minor, background: b.id === "free" ? undefined : b.color, color: b.color }} />)}
         </div>
       ) : null}
       {coach.income > 0 && has("advisor.hero-cubes") ? <p className="coach-line">{coach.per100Line}</p> : null}

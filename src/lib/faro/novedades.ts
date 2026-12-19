@@ -50,6 +50,38 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.939",
+    date: "2026-12-19",
+    level: "menor",
+    topic: "novedades",
+    title: { es: "El Asesor se mueve más ligero", en: "The Advisor moves more lightly" },
+    points: {
+      es: [
+        "La página del Asesor ahora se recorre sin tirones: su faro y sus medidores pintan la misma luz con menos esfuerzo para el teléfono.",
+        "El brillo de la barra de colores bajo tu resumen del mes toma ahora el color de cada parte, más suave.",
+      ],
+      en: [
+        "The Advisor page now scrolls without stuttering: its lighthouse and gauges paint the same light with less work for the phone.",
+        "The glow of the color bar under your month summary now takes each part's own color, softer.",
+      ],
+    },
+  },
+  {
+    version: "1.3.938",
+    date: "2026-12-19",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Las preguntas en inglés también guardan su tema", en: "Questions in English now keep their subject too" },
+    points: {
+      es: [
+        "Cuando una pregunta en inglés queda sin respuesta, el Asesor ahora también reconoce de qué trataba, para que lo que preguntes después sobre ese tema se entienda en su contexto.",
+      ],
+      en: [
+        "When a question in English goes unanswered, the Advisor now also recognizes what it was about, so what you ask next on that subject is understood in its context.",
+      ],
+    },
+  },
+  {
     version: "1.3.937",
     date: "2026-12-19",
     level: "menor",
