@@ -48,7 +48,9 @@ export type Forma =
   | 'ingreso_hipotetico'
   | 'porcentaje_ingresos'
   | 'hecho_negado'
-  | 'cese';
+  | 'cese'
+  | 'categoria_negada'
+  | 'abono_deuda';
 
 export type Idioma = 'es' | 'en';
 
@@ -65,7 +67,8 @@ export type DatoFaltante =
   | 'saldo'
   | 'hecho'
   | 'gasto'
-  | 'historial';
+  | 'historial'
+  | 'deuda';
 
 export interface Faltante {
   readonly dato: DatoFaltante;

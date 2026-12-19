@@ -1,4 +1,4 @@
-// Módulo de contrafactuales de Faro (tajadas 1 y 2: formas 1 a 6).
+// Módulo de contrafactuales de Faro (tajadas 1 a 3: formas 1 a 8).
 // Calcula sobre el libro lo que habría pasado con un supuesto dado. Nunca
 // asienta, nunca borra, nunca crea borradores, nunca modifica la entrada,
 // nunca lee el reloj, nunca inventa una tasa ni un dato que la frase no trae.
@@ -43,6 +43,7 @@ import {
 } from './comun.ts';
 import { hechoNegado } from './negado.ts';
 import { cese } from './cese.ts';
+import { abonoDeuda, esAbonoDeuda } from './deuda.ts';
 import type { Dinero, Faltante, Forma, Linea, Opciones, Periodo, Real, Resultado } from './tipos.ts';
 
 export type * from './tipos.ts';
@@ -98,6 +99,7 @@ export function responderContrafactual(
 
   if (marca.cese) return cese(ctx);
   if (marca.negativa) return hechoNegado(ctx);
+  if (esAbonoDeuda(n)) return abonoDeuda(ctx);
   const tarifa = ctx.montos.find((m) => m.porHora);
   if (tarifa || RE_TIEMPO_EXTRA.test(n)) return ingresoHipotetico(ctx);
   if (leerPorcentaje(n) !== null) return porcentajeIngresos(ctx);
@@ -108,8 +110,8 @@ export function responderContrafactual(
     estado: 'forma_no_reconocida',
     idioma,
     motivo: t(
-      'Es un contrafactual, pero no casa con ninguna de las seis formas (ahorro periódico, depósito único, ingreso hipotético, porcentaje de los ingresos, hecho negado, cese).',
-      'It is a counterfactual, but it matches none of the six forms (periodic saving, single deposit, hypothetical income, percentage of income, negated fact, cessation).',
+      'Es un contrafactual, pero no casa con ninguna de las ocho formas (ahorro periódico, depósito único, ingreso hipotético, porcentaje de los ingresos, hecho negado, cese, categoría negada, abono a una deuda).',
+      'It is a counterfactual, but it matches none of the eight forms (periodic saving, single deposit, hypothetical income, percentage of income, negated fact, cessation, negated category, debt payment).',
     ),
   };
 }

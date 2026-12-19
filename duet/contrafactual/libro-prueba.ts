@@ -34,3 +34,15 @@ export const LIBRO5: readonly Linea[] = [
   { fecha: '2026-11-20', monto: 250, moneda: 'USD', tipo: 'préstamo', cuenta: 'Chase', nota: 'préstamo a Carlos' },
 ];
 // Saldo de Chase en LIBRO5 con el préstamo como salida: 4150 − 1800 − 250 = 2100 USD.
+
+/** El libro de la tajada 3: el de arriba más restaurantes en Chase y una tarjeta Visa. */
+export const LIBRO7: readonly Linea[] = [
+  ...LIBRO,
+  { fecha: '2026-10-18', monto: 35, moneda: 'USD', tipo: 'gasto', cuenta: 'Chase', nota: 'restaurante / eating out' },
+  { fecha: '2026-11-08', monto: 40, moneda: 'USD', tipo: 'gasto', cuenta: 'Chase', nota: 'restaurante / eating out' },
+  { fecha: '2026-11-22', monto: 60, moneda: 'USD', tipo: 'gasto', cuenta: 'Chase', nota: 'restaurante / eating out' },
+  { fecha: '2026-10-05', monto: 900, moneda: 'USD', tipo: 'deuda', cuenta: 'Visa', nota: 'saldo de la tarjeta' },
+  { fecha: '2026-11-10', monto: 150, moneda: 'USD', tipo: 'abono', cuenta: 'Visa', nota: 'abono' },
+  { fecha: '2026-12-10', monto: 100, moneda: 'USD', tipo: 'abono', cuenta: 'Visa', nota: 'abono' },
+];
+// Saldo de Chase en LIBRO7: 4150 − 35 − 40 − 60 = 4015 USD. Deuda Visa: 900 − 150 − 100 = 650 USD.

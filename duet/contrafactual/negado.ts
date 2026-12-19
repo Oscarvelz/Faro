@@ -15,6 +15,7 @@ import {
 import {
   NEGATIVA_EN,
   NEGATIVA_ES,
+  RE_PERIODO_NO_RESUELTO,
   RE_VERBO_AHORRO,
   RE_VERBO_GASTO,
   clausula,
@@ -27,6 +28,7 @@ import {
 } from './frase.ts';
 import { type LineaLeida, enRango, esDeCuenta, redondear, sumar } from './libro.ts';
 import type { Dinero, Faltante, Forma, Real, Resultado } from './tipos.ts';
+import { categoriaNegada } from './categoria.ts';
 
 interface Verbo {
   readonly re: RegExp;
@@ -81,6 +83,13 @@ export function hechoNegado(ctx: Contexto): Resultado {
   }
   if (marcas.length) supuesto.marcas = marcas.join(' ');
   if (per.rango) supuesto.periodo_del_hecho = `${per.rango.desde}…${per.rango.hasta}`;
+
+  // Frontera con la forma 7 (tajada 3): sin monto, con verbo de gasto y un periodo en la
+  // frase (fijado o no), manda la forma 7. Con monto, o sin periodo, sigue la forma 5.
+  const noResuelto = per.rango ? null : (RE_PERIODO_NO_RESUELTO.exec(texto)?.[0] ?? null);
+  if (!monto && verbo.tipos.includes('gasto') && (per.rango || noResuelto)) {
+    return categoriaNegada(ctx, { texto, resto, verbo: verbo.re, rango: per.rango, noResuelto });
+  }
 
   if (!monto && marcas.length === 0) {
     return falta(ctx, forma, [{ dato: 'hecho', detalle: t('La frase no da marcas para hallar el movimiento (monto, persona, cosa).', "The sentence gives no marks to find the movement (amount, person, item).") }], supuesto);

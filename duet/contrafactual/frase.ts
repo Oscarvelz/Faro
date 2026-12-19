@@ -270,6 +270,15 @@ function leerRango(n: string, hoy: string): Rango | null {
     const k = leerCantidad(m[1] ?? m[2]);
     return { desde: sumarDias(hoy, -7 * k + 1), hasta: hoy, texto: m[0] };
   }
+  // Tajada 3: un mes nombrado («en noviembre», «in November 2025»): el más reciente que ya empezó, o el del año dado.
+  if ((m = new RegExp(`\\b(?:en|in|durante|during) (?:el mes de |the month of )?(${MESES_RE})(?:(?: de| del|,)? (\\d{4}))?\\b`).exec(n))) {
+    const mes = MESES[m[1]];
+    const anioHoy = Number(hoy.slice(0, 4));
+    const mesHoy = Number(hoy.slice(5, 7));
+    const anio = m[2] ? Number(m[2]) : mes <= mesHoy ? anioHoy : anioHoy - 1;
+    const ini = `${anio}-${String(mes).padStart(2, '0')}-01`;
+    return { desde: ini, hasta: finDeMes(ini), texto: m[0] };
+  }
   if ((m = new RegExp(`\\b(?:desde|a partir de|since|starting in|from) (?:el mes de |principios de |inicios de )?(${MESES_RE})\\b`).exec(n))) {
     const mes = MESES[m[1]];
     const anioHoy = Number(hoy.slice(0, 4));
@@ -372,12 +381,17 @@ export function terminos(texto: string, quitar: readonly string[], verbo: RegExp
     .filter((w) => w.length >= 2 && !VACIAS.has(w) && !/^[\d$%€]/.test(w));
 }
 
-/** ¿Contiene el texto normalizado la palabra (o su plural en -s / -es)? */
+/** ¿Contiene el texto normalizado la palabra (o su singular/plural en -s / -es)? */
 export function contienePalabra(textoNormalizado: string, palabra: string): boolean {
   const p = palabra.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const base = p.replace(/(es|s)$/, '');
-  return new RegExp(`\\b(${p}|${base}|${base}s|${base}es)\\b`).test(textoNormalizado);
+  // Tajada 3: «restaurantes» casa con «restaurante» (quitar solo la -s) y con «restaurant».
+  const formas = new Set([p, p.replace(/s$/, ''), p.replace(/es$/, ''), `${p}s`, `${p}es`].filter(Boolean));
+  return new RegExp(`\\b(${[...formas].join('|')})\\b`).test(textoNormalizado);
 }
+
+/** Un periodo que la frase nombra pero que no se puede fijar en fechas («en las vacaciones», «over the holidays»). */
+export const RE_PERIODO_NO_RESUELTO =
+  /\b(?:en|durante|para|in|during|over|for) (?:las |la |el |los |mis |mi |the |my )?(vacaciones|navidad|navidades|semana santa|verano|invierno|primavera|otono|temporada|fiestas|quincena|cumpleanos|holidays|holiday|vacation|christmas|summer|winter|spring|fall|autumn|season|break|birthday)\b/;
 
 // ---------------------------------------------------------------- horizonte (forma 6)
 
