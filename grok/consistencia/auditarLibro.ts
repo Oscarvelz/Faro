@@ -1,3 +1,4 @@
+import { hallazgosAbonoEnOtraMonedaSinCambio } from './cruce.ts';
 import { hallazgosDichos } from './dichos.ts';
 import { esFechaIsoValida } from './fecha.ts';
 import { textoObservado } from './normalizar.ts';
@@ -114,6 +115,7 @@ export function auditarLibro(
     ...hallazgosProgramaVencidoSinHecho(libro, hoy),
     ...hallazgosDichos(libro, opciones?.dichos, hoy),
     ...hallazgosProgramaRecurrenteSinHecho(libro, opciones?.programasRecurrentes, hoy),
+    ...hallazgosAbonoEnOtraMonedaSinCambio(libro),
   ];
   return ordenarHallazgos(hallazgos);
 }

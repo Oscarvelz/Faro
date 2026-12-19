@@ -465,12 +465,14 @@ describe('v5 · orden de las 15 clases, tono y pureza', () => {
       D({ direccion: 'me_deben', nombre: 'pedro', cantidad: 10, moneda: 'CRC' }),
     ];
     const out = auditar(libroCatorceClases(), [MENSUAL_VISA], HOY, dichos);
-    assert.equal(ORDEN_CLASES.length, 15);
+    // Tajada 6: ORDEN_CLASES grew to 16 classes with class 16 (abono_en_otra_moneda_sin_cambio).
+    assert.equal(ORDEN_CLASES.slice(0, 15).length, 15);
     assert.equal(ORDEN_CLASES[14], 'programa_recurrente_sin_hecho');
     assert.equal(out.length, 15);
     assert.deepEqual(
       out.map((h) => h.clase),
-      [...ORDEN_CLASES],
+      // Tajada 6: ORDEN_CLASES grew to 16 classes with class 16 (abono_en_otra_moneda_sin_cambio).
+      [...ORDEN_CLASES.slice(0, 15)],
     );
     assertOrdenCanonico(out);
     assertNeutral(out);
