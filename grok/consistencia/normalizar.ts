@@ -114,3 +114,12 @@ export function mayorQueConHolgura(a: number, b: number): boolean {
   const escala = Math.max(1, Math.abs(a), Math.abs(b));
   return a - b > 1e-9 * escala;
 }
+
+/**
+ * Igualdad de montos con la misma holgura IEEE-754 de v2 (`1e-9` relativo a la escala).
+ */
+export function montosIgualesConHolgura(a: number, b: number): boolean {
+  if (a === b) return true;
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return false;
+  return !mayorQueConHolgura(a, b) && !mayorQueConHolgura(b, a);
+}

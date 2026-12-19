@@ -47,3 +47,54 @@ export function esFechaIsoValida(valor: unknown): valor is string {
 export function fechaIsoPosterior(fecha: string, hoy: string): boolean {
   return fecha > hoy;
 }
+
+function dosDigitos(n: number): string {
+  return n < 10 ? `0${n}` : String(n);
+}
+
+/**
+ * Suma `dias` civiles a una fecha ISO `YYYY-MM-DD` ya válida.
+ * Aritmética entera de calendario: no usa `Date`.
+ */
+export function sumarDiasIso(fecha: string, dias: number): string {
+  const m = ISO.exec(fecha);
+  if (!m) return fecha;
+  let anio = Number(m[1]);
+  let mes = Number(m[2]);
+  let dia = Number(m[3]);
+  let restante = dias;
+  if (restante >= 0) {
+    while (restante > 0) {
+      const max = diasDelMes(anio, mes);
+      const hueco = max - dia;
+      if (restante <= hueco) {
+        dia += restante;
+        restante = 0;
+      } else {
+        restante -= hueco + 1;
+        dia = 1;
+        mes += 1;
+        if (mes > 12) {
+          mes = 1;
+          anio += 1;
+        }
+      }
+    }
+  } else {
+    while (restante < 0) {
+      if (dia + restante >= 1) {
+        dia += restante;
+        restante = 0;
+      } else {
+        restante += dia;
+        mes -= 1;
+        if (mes < 1) {
+          mes = 12;
+          anio -= 1;
+        }
+        dia = diasDelMes(anio, mes);
+      }
+    }
+  }
+  return `${String(anio).padStart(4, '0')}-${dosDigitos(mes)}-${dosDigitos(dia)}`;
+}

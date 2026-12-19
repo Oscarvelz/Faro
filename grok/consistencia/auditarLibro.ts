@@ -1,6 +1,7 @@
 import { esFechaIsoValida } from './fecha.ts';
 import { textoObservado } from './normalizar.ts';
 import { hallazgosAbonoQuePasa, hallazgosParesMover } from './pares.ts';
+import { hallazgosProgramaVencidoSinHecho } from './programas.ts';
 import {
   hallazgosCuentaEnDosMonedas,
   hallazgosDuplicadaCercana,
@@ -87,6 +88,7 @@ export function auditarLibro(
     ...hallazgosPrestamoSinNombre(libro),
     ...hallazgosParesMover(libro),
     ...hallazgosAbonoQuePasa(libro),
+    ...hallazgosProgramaVencidoSinHecho(libro, hoy),
   ];
   return ordenarHallazgos(hallazgos);
 }
