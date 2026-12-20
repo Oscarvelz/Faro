@@ -77,11 +77,27 @@ export function minGap(colors: string[], render: (c: string) => string = (c) => 
  * previa del selector y la burbuja dibujan con la misma cuenta, así
  * que el color elegido es exactamente el que luego se presenta, en
  * este lado y en el otro. */
+/** El color de una pieza en hex canónico, venga en el formato que
+ * venga (hex, rgb() o hsl()): los colores de las subcategorías se
+ * guardan en hsl y las placas solo sabían leer hex, así que toda
+ * placa en hsl caía al mismo lavado gris mientras su pastilla sí
+ * tomaba el color (fallo de Oscar, 2026-12-19, con su captura del
+ * Archivo: la placa gris y el dinero violeta de la misma línea).
+ * rgbOf ya lee los tres formatos; esta es la única puerta. */
+export function toHex(color?: string): string | null {
+  if (!color) return null;
+  const c = rgbOf(color);
+  if (!c) return null;
+  const h = (n: number) => n.toString(16).padStart(2, "0");
+  return `#${h(c[0])}${h(c[1])}${h(c[2])}`;
+}
+
 export function washForInk(hex?: string): string {
-  if (!hex || !/^#[0-9a-fA-F]{6}$/.test(hex)) return "#d7e6dc";
-  let r = parseInt(hex.slice(1, 3), 16);
-  let g = parseInt(hex.slice(3, 5), 16);
-  let b = parseInt(hex.slice(5, 7), 16);
+  const base = toHex(hex);
+  if (!base) return "#d7e6dc";
+  let r = parseInt(base.slice(1, 3), 16);
+  let g = parseInt(base.slice(3, 5), 16);
+  let b = parseInt(base.slice(5, 7), 16);
   for (let step = 0; step < 8; step += 1) {
     if ((r * 299 + g * 587 + b * 114) / 1000 >= 186) break;
     r = Math.round(r + (255 - r) * 0.2);
@@ -109,7 +125,7 @@ export function washForInk(hex?: string): string {
  * genérico); cada tema pone su marco alrededor, como ya hace
  * con el lavado de día. */
 export function nightPlate(hex?: string): { bg: string; ink: string } {
-  const base = hex && /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : "#d7e6dc";
+  const base = toHex(hex) ?? "#d7e6dc";
   let r = parseInt(base.slice(1, 3), 16);
   let g = parseInt(base.slice(3, 5), 16);
   let b = parseInt(base.slice(5, 7), 16);

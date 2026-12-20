@@ -262,8 +262,12 @@ export function ArchivoScreen() {
               <div className="arch-card-top">
                 {/* La tarjeta con nombre de fuente lleva su icono (Oscar,
                     2026-12-19: «al banco le hace falta su icono»): la
-                    placa de la casa con el Landmark, el glifo del banco. */}
-                {e.span.label ? <PiecePlate small color="var(--muted)" icon="Landmark" /> : null}
+                    placa de la casa con el Landmark, el glifo del banco.
+                    Y la que no trae nombre lleva la marca del Archivo
+                    (Oscar, 2026-12-19, con su captura: la cabecera no
+                    puede salir pelada, solo la fecha): toda tarjeta de
+                    período abre con su placa. */}
+                {e.span.label ? <PiecePlate small color="var(--muted)" icon="Landmark" /> : <PiecePlate small color="var(--muted)" icon="Archive" />}
                 <strong className="arch-name">{spanPeriod(e)}</strong>
                 <span className="arch-origin">{t("arch.spans")}</span>
               </div>

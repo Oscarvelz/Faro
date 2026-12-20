@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.946",
+    date: "2026-12-19",
+    level: "menor",
+    topic: "bitacora",
+    title: { es: "Las tarjetas del Archivo, con su placa y su color", en: "Archive cards, with their plate and their colour" },
+    points: {
+      es: [
+        "En el Archivo, la tarjeta de un período sin nombre ya abre con la marca del Archivo, y la placa de cada línea lleva su propio color, el mismo de su pastilla: antes algunas placas salían grises.",
+      ],
+      en: [
+        "In the Archive, an unnamed period's card now opens with the Archive's own mark, and each line's plate carries its own colour, the same as its pill: before, some plates came out grey.",
+      ],
+    },
+  },
+  {
     version: "1.3.945",
     date: "2026-12-19",
     level: "menor",

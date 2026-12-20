@@ -147,6 +147,7 @@ import { SUB_POOL } from "@/lib/faro/subs";
 import { forwardRef, useEffect, useState } from "react";
 
 const MAP: Record<string, LucideIcon> = {
+  Archive,
   ArrowDownLeft,
   ArrowLeftRight,
   AudioLines,
