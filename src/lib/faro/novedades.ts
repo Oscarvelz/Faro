@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.967",
+    date: "2026-12-20",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Siete lectores de alcance aprenden en silencio de tu libro", en: "Seven reach readers quietly learn from your book" },
+    points: {
+      es: [
+        "Siete lectores nuevos quedan atentos a lo que tu libro puede derivar: comparaciones, cálculos, horizontes, repartos, liquidaciones y metas. Todavía no contestan nada: aprenden de tu libro para servirte mejor más adelante.",
+      ],
+      en: [
+        "Seven new readers now watch for what your book can derive: comparisons, calculations, horizons, splits, settlements and goals. They answer nothing yet: they learn from your book to serve you better later on.",
+      ],
+    },
+  },
+  {
     version: "1.3.966",
     date: "2026-12-20",
     level: "menor",

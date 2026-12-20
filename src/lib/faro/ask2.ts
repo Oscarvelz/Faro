@@ -55,6 +55,7 @@ import { adaptarLibro } from "./contrafactual-adaptador.ts";
 import { auditarSombra } from "./adaptador-auditor.ts";
 import { presupuestoSombra } from "./adaptador-presupuesto.ts";
 import { liquidezSombra } from "./adaptador-liquidez.ts";
+import { alcanceSombra, type SombraAlcance } from "./adaptador-alcance.ts";
 import { responderContrafactual } from "./contrafactual/contrafactual.ts";
 import { responderCordialidad } from "./cordialidad/cordialidad.ts";
 import { responderSobre } from "./sobre-consulta.ts";
@@ -185,10 +186,10 @@ export interface SombraPresupuestoResumen { conTope: number; pasadas: number; ce
 export interface SombraLiquidezResumen { cuentas: number; descubiertas: number; comprometido: number; faltas: number }
 
 export type BankResult =
-  | { kind: "answer"; family: BankFamilyId | "spend" | "free" | "left" | "how" | "reach"; verdict: string; pieces: BankPiece[]; note: string | null; source: string[]; lines: number; draft?: { amountMinor: number; currency: Currency; concept: string } | null; actions?: BankAction[]; proposal?: { word: string; question: string } | null; forgetWord?: string | null; frame?: AskFrame; convo?: ConvoFrame | null; graph?: AskNode[]; figure?: BankFigure; rename?: { name: string | null } | null; nameCall?: { form: "greet" | "summon"; variant: number } | null; personSave?: PersonSave | null; whoami?: boolean | null; fechaBase?: string | null; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null }
-  | { kind: "ask-back"; family: BankFamilyId; verdict: string; options: (BankPiece & { id: string })[]; source: string[]; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null }
-  | { kind: "need-amount"; family: BankFamilyId; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null }
-  | { kind: "unknown"; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null };
+  | { kind: "answer"; family: BankFamilyId | "spend" | "free" | "left" | "how" | "reach"; verdict: string; pieces: BankPiece[]; note: string | null; source: string[]; lines: number; draft?: { amountMinor: number; currency: Currency; concept: string } | null; actions?: BankAction[]; proposal?: { word: string; question: string } | null; forgetWord?: string | null; frame?: AskFrame; convo?: ConvoFrame | null; graph?: AskNode[]; figure?: BankFigure; rename?: { name: string | null } | null; nameCall?: { form: "greet" | "summon"; variant: number } | null; personSave?: PersonSave | null; whoami?: boolean | null; fechaBase?: string | null; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null; sombraAlcance?: SombraAlcance | null }
+  | { kind: "ask-back"; family: BankFamilyId; verdict: string; options: (BankPiece & { id: string })[]; source: string[]; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null; sombraAlcance?: SombraAlcance | null }
+  | { kind: "need-amount"; family: BankFamilyId; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null; sombraAlcance?: SombraAlcance | null }
+  | { kind: "unknown"; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null; sombraAlcance?: SombraAlcance | null };
 
 /* ------------------------------------------------------------------ */
 /* EL MARCO DEL SEGUIMIENTO (§20, 1.3.380 — re-cosido en la          */
@@ -33127,7 +33128,7 @@ export function answerBankQuestion(
   self?: AskSelf,
 ): BankResult {
   const mem = memoryAnswer(state, lang, raw, today);
-  if (mem) return conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conSombraFamilia(mem, convo, raw), state, today, names), state, key, names), state, today, names);
+  if (mem) return conSombraAlcance(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conSombraFamilia(mem, convo, raw), state, today, names), state, key, names), state, today, names), state, today, names, raw, lang);
   const r0 = answerBankQuestionInner(state, key, lang, names, raw, parseCtx, today, pin, mode, learned, convo, askFrame, self);
   let r = r0;
   if (r.kind !== "unknown" && "family" in r) {
@@ -33144,7 +33145,7 @@ export function answerBankQuestion(
     const g = greetingPrefixOf(raw);
     if (g) r = { ...r, verdict: `${g} ${r.verdict}` };
   }
-  return conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conSombraFamilia(r, convo, raw), state, today, names), state, key, names), state, today, names);
+  return conSombraAlcance(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conSombraFamilia(r, convo, raw), state, today, names), state, key, names), state, today, names), state, today, names, raw, lang);
 }
 
 /* LA SEGUNDA OPINIÓN EN SOMBRA (traslado, 2026-12-19): la
@@ -33212,6 +33213,22 @@ function conSombraLiquidez(r: BankResult, state: LedgerState, today: string, nam
   try {
     const { sombra } = liquidezSombra(state, today, (id) => names.catalog(id));
     return { ...r, sombraLiquidez: { cuentas: sombra.cuentas, descubiertas: sombra.descubiertas, comprometido: sombra.comprometido, faltas: sombra.faltas } };
+  } catch {
+    return r;
+  }
+}
+
+/* LAS PIEZAS DE ALCANCE EN SOMBRA (❄️, asiento
+ * 2026-12-20): derivadas, comparaciones, horizonte,
+ * liquidación y metas leen el libro proyectado y la
+ * pregunta, y calculadora y reparto leen la frase, a la
+ * salida de la cascada; sus veredictos quedan asentados
+ * en sombraAlcance, sin servir nada: ninguna rama lee
+ * ese campo para responder. Si el cómputo falla, la
+ * respuesta va sin el campo, byte a byte como siempre. */
+function conSombraAlcance(r: BankResult, state: LedgerState, today: string, names: Namer, raw: string, lang: Lang): BankResult {
+  try {
+    return { ...r, sombraAlcance: alcanceSombra(state, today, (id) => names.catalog(id), raw, lang) };
   } catch {
     return r;
   }
