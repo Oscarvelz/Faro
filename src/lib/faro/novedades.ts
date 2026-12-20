@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.950",
+    date: "2026-12-20",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Una segunda opinión interna para el Asesor", en: "An internal second opinion for the Advisor" },
+    points: {
+      es: [
+        "El Asesor suma una segunda lectura interna que contrasta cada respuesta y guarda su voto, sin cambiar lo que te contesta: es un paso para afinar sus aciertos de mañana con las preguntas de hoy.",
+      ],
+      en: [
+        "The Advisor gains an internal second reading that checks each answer and records its vote, without changing what it answers you: a step toward sharpening tomorrow's accuracy with today's questions.",
+      ],
+    },
+  },
+  {
     version: "1.3.949",
     date: "2026-12-20",
     level: "menor",

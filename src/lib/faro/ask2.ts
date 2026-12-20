@@ -50,6 +50,7 @@ import { bookMode, readAdvisor, type BookMode } from "./advisor.ts";
 import { cabezaOidoVota } from "./cabeza-oido.ts";
 import { cabezaCiudadanoLista, cabezaCiudadanoResuelve, type CiudadanoLibro } from "./cabeza-ciudadano.ts";
 import { cabezaFormaVota } from "./cabeza-forma.ts";
+import { cabezaFamiliaSegundaVota } from "./cabeza-familia-segunda.ts";
 import { adaptarLibro } from "./contrafactual-adaptador.ts";
 import { responderContrafactual } from "./contrafactual/contrafactual.ts";
 import { responderCordialidad } from "./cordialidad/cordialidad.ts";
@@ -155,11 +156,13 @@ export type BankFigure = {
   band?: { floor: number; median?: number; total: number };
   note: string | null;
 };
+export interface SombraFamilia { familia: string; p: number }
+
 export type BankResult =
-  | { kind: "answer"; family: BankFamilyId | "spend" | "free" | "left" | "how" | "reach"; verdict: string; pieces: BankPiece[]; note: string | null; source: string[]; lines: number; draft?: { amountMinor: number; currency: Currency; concept: string } | null; actions?: BankAction[]; proposal?: { word: string; question: string } | null; forgetWord?: string | null; frame?: AskFrame; convo?: ConvoFrame | null; graph?: AskNode[]; figure?: BankFigure; rename?: { name: string | null } | null; nameCall?: { form: "greet" | "summon"; variant: number } | null; personSave?: PersonSave | null; whoami?: boolean | null; fechaBase?: string | null }
-  | { kind: "ask-back"; family: BankFamilyId; verdict: string; options: (BankPiece & { id: string })[]; source: string[] }
-  | { kind: "need-amount"; family: BankFamilyId }
-  | { kind: "unknown" };
+  | { kind: "answer"; family: BankFamilyId | "spend" | "free" | "left" | "how" | "reach"; verdict: string; pieces: BankPiece[]; note: string | null; source: string[]; lines: number; draft?: { amountMinor: number; currency: Currency; concept: string } | null; actions?: BankAction[]; proposal?: { word: string; question: string } | null; forgetWord?: string | null; frame?: AskFrame; convo?: ConvoFrame | null; graph?: AskNode[]; figure?: BankFigure; rename?: { name: string | null } | null; nameCall?: { form: "greet" | "summon"; variant: number } | null; personSave?: PersonSave | null; whoami?: boolean | null; fechaBase?: string | null; sombraFamilia?: SombraFamilia | null }
+  | { kind: "ask-back"; family: BankFamilyId; verdict: string; options: (BankPiece & { id: string })[]; source: string[]; sombraFamilia?: SombraFamilia | null }
+  | { kind: "need-amount"; family: BankFamilyId; sombraFamilia?: SombraFamilia | null }
+  | { kind: "unknown"; sombraFamilia?: SombraFamilia | null };
 
 /* ------------------------------------------------------------------ */
 /* EL MARCO DEL SEGUIMIENTO (§20, 1.3.380 — re-cosido en la          */
@@ -32520,7 +32523,7 @@ export function answerBankQuestion(
   self?: AskSelf,
 ): BankResult {
   const mem = memoryAnswer(state, lang, raw, today);
-  if (mem) return mem;
+  if (mem) return conSombraFamilia(mem, convo, raw);
   const r0 = answerBankQuestionInner(state, key, lang, names, raw, parseCtx, today, pin, mode, learned, convo, askFrame, self);
   let r = r0;
   if (r.kind !== "unknown" && "family" in r) {
@@ -32537,7 +32540,21 @@ export function answerBankQuestion(
     const g = greetingPrefixOf(raw);
     if (g) r = { ...r, verdict: `${g} ${r.verdict}` };
   }
-  return r;
+  return conSombraFamilia(r, convo, raw);
+}
+
+/* LA SEGUNDA OPINIÓN EN SOMBRA (traslado, 2026-12-19): la
+ * cabeza FAMILIA vota sobre (contexto, pregunta) a la salida
+ * de la cascada y su voto queda asentado contra la respuesta
+ * en sombraFamilia, sin servir nada: ninguna rama lee ese
+ * campo para responder. Sin pesos cargados, el resultado va
+ * sin el campo, byte a byte como siempre. Su forma de
+ * hablar se decide sobre la cuenta de esta sombra en suelo
+ * vivo. */
+function conSombraFamilia(r: BankResult, convo: ConvoFrame | null | undefined, raw: string): BankResult {
+  const voto = cabezaFamiliaSegundaVota(convo?.question ?? "", raw);
+  if (!voto) return r;
+  return { ...r, sombraFamilia: voto };
 }
 
 function answerSingle(

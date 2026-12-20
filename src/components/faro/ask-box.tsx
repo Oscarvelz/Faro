@@ -70,9 +70,11 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Compass, CreditCard, Flag, History, Hourglass, LogIn, LogOut, PiggyBank, Scale, Send, Settings, Shield, ThumbsDown, ThumbsUp, Wallet, X } from "lucide-react";
-import { answerBankQuestion, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
+import { answerBankQuestion, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, convoTurnoMuerto, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
 import { cabezaOidoCargar, cabezaOidoLista, type PesosOido } from "@/lib/faro/cabeza-oido";
 import { cabezaCiudadanoCargar, cabezaCiudadanoLista, type PesosCiudadano } from "@/lib/faro/cabeza-ciudadano";
+import { cabezaFormaCargar, cabezaFormaLista, type PesosForma } from "@/lib/faro/cabeza-forma";
+import { cabezaFamiliaSegundaCargar, cabezaFamiliaSegundaLista, type PesosFamiliaSegunda } from "@/lib/faro/cabeza-familia-segunda";
 import { appendEntry, askRecordOf, entryDateLabel, entryFromResult, latestOfKey } from "@/lib/faro/askrecord";
 import type { AskEntry } from "@/lib/faro/types";
 import { AskRecordPage } from "./ask-record";
@@ -242,6 +244,32 @@ export function AskBox() {
       .then((r) => (r.ok ? r.json() : null))
       .then((p) => { if (viva && p) cabezaCiudadanoCargar(p as PesosCiudadano); })
       .catch(() => { /* sin cabeza: la resolución queda como siempre */ });
+    return () => { viva = false; };
+  }, [session]);
+  // LA CABEZA FORMA DEL TRASLADO: el enrutador de formas no
+  // oídas; sus pesos viajan como activo perezoso fuera del
+  // precache, igual que los de sus hermanas. Sin activo, no
+  // vota y el marco del turno muerto queda como siempre.
+  useEffect(() => {
+    if (!session || cabezaFormaLista()) return;
+    let viva = true;
+    fetch(new URL("./cabeza-forma/pesos.json", document.baseURI).href)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((p) => { if (viva && p) cabezaFormaCargar(p as PesosForma); })
+      .catch(() => { /* sin cabeza: la etiqueta queda como siempre */ });
+    return () => { viva = false; };
+  }, [session]);
+  // LA SEGUNDA OPINIÓN DE FAMILIA (traslado): entra en
+  // sombra; sus pesos viajan como activo perezoso fuera del
+  // precache, igual que los de sus hermanas. Su voto queda
+  // asentado contra la respuesta y no sirve nada todavía.
+  useEffect(() => {
+    if (!session || cabezaFamiliaSegundaLista()) return;
+    let viva = true;
+    fetch(new URL("./cabeza-familia-segunda/pesos.json", document.baseURI).href)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((p) => { if (viva && p) cabezaFamiliaSegundaCargar(p as PesosFamiliaSegunda); })
+      .catch(() => { /* sin cabeza: la respuesta queda como siempre */ });
     return () => { viva = false; };
   }, [session]);
   const oidoTurno = useRef(0);
@@ -680,7 +708,7 @@ export function AskBox() {
     // OLA 32 (Familia 4, Q32-4): la caja enhebra también su marco §20
     // vivo a la cascada — el turno del «¿por qué?» lo devuelve intacto
     // (porqueResult lo conserva), en vez de cerrarlo con r.frame ?? null.
-    let r = fu ?? answerBankQuestion(session.ledger, key, lang, names, clean, ctx(), todayLocal(), pin, mode, patterns, convo, frame, { advisorName, greetPending: greet != null && !greetSpentRef.current, callIndex: nameCallCount.current + tratoCount.current });
+    let r = fu ?? answerBankQuestion(session.ledger, key, lang, names, clean, ctx(), todayLocal(), pin, mode, patterns, convo, frame, { advisorName, greetPending: greet != null && !greetSpentRef.current, callIndex: nameCallCount.current + tratoCount.current, cierreCordial: namedFarewellRef.current });
     if (!fu && r.kind === "answer" && r.family === "social") tratoCount.current += 1;
     /* LA CURA V2: la cascada no tuvo respuesta; el borrador de la
      * puerta desnuda, guardado arriba, se presenta ahora. */
@@ -787,6 +815,19 @@ export function AskBox() {
     }
     setResult(r);
     if (r.kind === "unknown" && !pin && !delOido && oidoListo) oirPregunta(clean);
+    // EL TURNO MUERTO (paso cero de HILO): un turno sin respuesta ya
+    // no deja el hilo como estaba — la caja guarda el turno muerto
+    // como el convo vivo, con su texto y su familia clasificada, y
+    // el marco §20 muere con él (el turno muerto no tiene marco:
+    // conservar el del turno contestado anterior mezclaría dos
+    // madres). La hija hereda de su madre verdadera.
+    if (r.kind === "unknown" && !pin) {
+      const muerto = convoTurnoMuerto(clean);
+      if (muerto) {
+        setFrame(null);
+        setConvo(muerto);
+      }
+    }
     if (r.kind === "answer") {
       setFrame(r.frame ?? null);
       // El marco conversacional describe SIEMPRE la respuesta de la
