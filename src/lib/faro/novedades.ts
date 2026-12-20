@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.956",
+    date: "2026-12-20",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor compara un gasto entre dos días", en: "The Advisor sets one expense across two days" },
+    points: {
+      es: [
+        "Preguntas como «comida hoy y ayer» ya se contestan con la cifra de cada día, una al lado de la otra, leídas de tu libro.",
+      ],
+      en: [
+        "Questions like “food today and yesterday” are now answered with each day's figure, side by side, read from your book.",
+      ],
+    },
+  },
+  {
     version: "1.3.955",
     date: "2026-12-20",
     level: "menor",

@@ -29283,6 +29283,71 @@ function diasEn(c: Ctx, texto: string): { iso: string; label: string; idx: numbe
  * — y sin meta lo dice, sirviendo el llevo. El sujeto
  * que no resuelve no se viste: la lectura cede y la
  * ausencia del sujeto es de otra forma. */
+/* EL CIUDADANO EN DOS DÍAS (frontera de composición,
+ * clase D, 2026-12-20): «gas yesterday and today»,
+ * «gasolina ayer y hoy» — un ciudadano sobre dos días
+ * sueltos sin palabra de comparación callaba entero,
+ * porque la comparación pide su marca y el día pide un
+ * solo ancla. La lectura sirve la cifra del ciudadano
+ * en cada día, las dos, sin juicio de diferencia (la
+ * diferencia es de doscortes cuando su marca viene).
+ * Y su costura de sesión: la hija nombra otro ciudadano
+ * («and bus fare») sobre la madre que traía los dos
+ * días, y se sirve el ciudadano nuevo sobre los mismos
+ * días. Las cercas de la casa: el ciudadano que no
+ * resuelve no se viste, y las dos albercas vacías son
+ * silencio debido. */
+function lecDosDias(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
+  /* La marca de comparación es de doscortes, aunque
+   * doscortes se abstenga: esta lectura no sirve un par
+   * de días donde se pidió una comparación — ni la
+   * palabra ni la forma discontinua (mas/menos … que,
+   * more/less … than). Tampoco sirve donde la pregunta
+   * es hipotética («si pago hoy en vez del viernes»,
+   * de las capacidades y el hipotético) ni donde la
+   * hija pide el detalle («en qué se fue») y no las
+   * cifras. Las tres cercas las cazó la pareja entera. */
+  if (/\b(contra|vs|versus|compar\w*|compared|diferencia|difference)\b/.test(folded)) return null;
+  if (/\b(mas|menos|mayor|menor)\b[^.]{0,40}?\b(que|q)\b/.test(folded) || /\b(more|less)\b[^.]{0,40}?\bthan\b/.test(folded)) return null;
+  if (/\b(si (pago|pagara|pagase|gasto|gastara|compro|comprara)|y si |en vez de|if i (pay|paid|spend)|instead of)\b/.test(folded)) return null;
+  if (/\b(en que|en q|para que|what was|what .* for|detalle)\b/.test(folded)) return null;
+  let dias = diasEn(c, folded);
+  let cit = frameCitizenIn(c.state, c.names, folded, c.lang);
+  if (convo && (dias.length < 2 || !cit)) {
+    /* La costura: lo que el turno no trae (los días o el
+     * ciudadano) puede vivir en la madre; el ciudadano
+     * nuevo de la hija manda sobre el de la madre. El
+     * ciudadano de la madre solo se hereda cuando la hija
+     * no nombra objeto propio: si nombra uno que no
+     * resuelve («and bus fare» en este libro), servir el
+     * de la madre vestiría su pregunta con otra cifra. */
+    const madre = normalizeEs(repairGateTypos(foldQ(convo.question)));
+    if (dias.length < 2) {
+      const diasM = diasEn(c, madre);
+      if (diasM.length >= 2) dias = diasM;
+    }
+    if (!cit) {
+      const resto = folded.replace(/\b(and|y|e|also|tambien|the|el|la|ayer|hoy|ayer|today|yesterday|manana|tomorrow)\b/g, " ").replace(/[^a-záéíóúñ ]/g, " ").trim();
+      if (resto === "") cit = frameCitizenIn(c.state, c.names, madre, c.lang);
+    }
+  }
+  if (!cit || dias.length !== 2) return null;
+  const [d1, d2] = [dias[0], dias[1]];
+  if (d1.iso === d2.iso) return null;
+  const per = (d: { iso: string; label: string }): Period => ({ kind: "range", from: d.iso, to: d.iso, label: d.label });
+  const a = historiaPool(c, per(d1), false, cit.fn);
+  const b = historiaPool(c, per(d2), false, cit.fn);
+  /* Sin la cerca de las dos albercas vacías de doscortes:
+   * aquí los dos anclajes son días nombrados y el
+   * ciudadano resolvió, así que el cero de cada día es
+   * el hecho del libro para lo que se preguntó, como en
+   * la verificación del día. */
+  return lecAnswer("historia", "dosdias",
+    L(c.lang, `${cit.display} · ${d1.label}: ${c.money(a.total)} · ${d2.label}: ${c.money(b.total)}.`,
+      `${cit.display} · ${d1.label}: ${c.money(a.total)} · ${d2.label}: ${c.money(b.total)}.`),
+    [{ label: cit.display, minor: a.total }, { label: cit.display, minor: b.total }], a.lines + b.lines);
+}
+
 function lecProgreso(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
   const MARCA_PROG = /\b(llevo|llevas|pagado|pagando|juntado|juntando|ahorrado|ahorrando|falta|faltan|faltaba|quedan|queda|progreso|progress|halfway|mitad)\b/;
   const deudas = planDebts(c.state, c.today);
@@ -31738,6 +31803,7 @@ function capaLecturas(state: LedgerState, key: string, lang: Lang, names: Namer,
     ?? lecDerivada(c, folded, convo ?? null)
     ?? lecComparacion(c, folded)
     ?? lecDosCortes(c, folded, convo ?? null)
+    ?? lecDosDias(c, folded, convo ?? null)
     ?? lecProgreso(c, folded, convo ?? null)
     ?? lecDiaVerificado(c, folded)
     ?? lecEvaluacion(c, folded)
