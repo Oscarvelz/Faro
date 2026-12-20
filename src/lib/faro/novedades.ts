@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.960",
+    date: "2026-12-20",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Al apuntar, la cantidad en palabras ya no se asienta como precio", en: "When posting, a quantity in words no longer posts as a price" },
+    points: {
+      es: [
+        "Si apuntas «compré tres quintales a 920», Faro asienta solo los 920: el «tres» es la cantidad de la cosa, no un precio.",
+        "Y si una frase trae una cifra, una palabra-número suelta ya no pare un segundo apunte: es el número de la cosa o su turno. El precio dicho en palabras («pagué dos mil») se sigue oyendo igual.",
+      ],
+      en: [
+        "If you post “I bought three sacks at 920”, Faro posts only the 920: the “three” is the quantity of the thing, not a price.",
+        "And when a phrase carries a figure, a lone number word no longer spawns a second entry: it is the thing's number or its turn. A price spoken in words (“I paid two thousand”) is still heard the same.",
+      ],
+    },
+  },
+  {
     version: "1.3.959",
     date: "2026-12-20",
     level: "menor",

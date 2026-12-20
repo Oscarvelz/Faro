@@ -346,7 +346,38 @@ function amountSpans(toks: string[], dayTok: number | ReadonlySet<number>, def: 
     if (p && p.value === 1 && p.end === i + 1 && !CUR_WORDS.has(toks[p.end] ?? "")) { i++; continue; }
     if (p && p.value >= 1) {
       const near = [toks[p.end] ?? "", toks[p.end + 1] ?? ""];
-      const certified = near.some((x) => CUR_WORDS.has(x)) || hasVerb || hasDigit;
+      /* LA PALABRA-NÚMERO QUE NO ES PRECIO (textos sucios
+       * al asentar, cerca 1, 2026-12-20): la cantidad
+       * dicha en palabras se asentaba como monto —
+       * «compre tres quintales a 920» paría un borrador
+       * de $3 junto al bueno, «con dos amigos» sin precio
+       * paría solo el de $2. La gramática separa: la
+       * palabra-número seguida de la COSA es su cantidad
+       * («tres quintales», «dos bolsas», «cuatro vacas»,
+       * «dos amigos»), no el precio; y la que convive con
+       * una cifra en dígitos sin moneda propia es el
+       * número de la cosa o su turno («el cuarto dos debe
+       * 1200», «salimos los dos»), no un segundo monto.
+       * El precio en palabras queda intacto: el que se
+       * compone («dos mil», «ciento cuatro», ya consumido
+       * por parseWordNumber), el que trae su moneda
+       * («tres dolares») y el que cierra su cláusula
+       * («me pagaron cien», «gaste veinte en el mercado»:
+       * tras él va preposición, verbo o el fin). */
+      const despues = toks[p.end] ?? "";
+      const esCantidad = despues !== ""
+        && !CUR_WORDS.has(despues)
+        && !isVerbToken(toks, p.end)
+        && digitValue(despues) === null
+        && !/^(de|en|a|por|para|con|y|and|el|la|los|las|un|una|cada|del|al|for|of|to|the|an|per|each)$/.test(despues);
+      /* El nombre compuesto con cifra («7-eleven») no es
+       * la cosa ni un segundo monto: su palabra-número va
+       * pegada a la cifra y guarda su lectura de siempre
+       * (la primera pareja del campo lo cazó: al matarla,
+       * el 7 quedaba solo y paría un borrador de $7). */
+      const pegadaACifra = i > 0 && digitValue(toks[i - 1]) !== null;
+      const esNumeroConCifra = hasDigit && !pegadaACifra && !near.some((x) => CUR_WORDS.has(x));
+      const certified = !esCantidad && !esNumeroConCifra && (near.some((x) => CUR_WORDS.has(x)) || hasVerb || hasDigit);
       if (certified) {
         const named: Currency | null = near.some((x) => x === "pesos" || x === "cordobas") ? "NIO" : near.some((x) => x === "dolares" || x === "dollars" || x === "usd") ? "USD" : null;
         const cur: Currency = named ?? running;
@@ -1616,16 +1647,69 @@ const ESTADO_TOK = new Set(["deje", "dejado", "dejados", "dejada", "dejadas", "q
  * sigue su camino: la cerca es por cláusula, no por
  * frase. */
 const INTERROG_TOK = new Set(["cuanto", "cuanta", "cuantos", "cuantas"]);
+/* EL PEDIDO DE CORTESÍA (la pregunta con signo, 2026-12-17):
+ * la cláusula con signo que PIDE una anotación no es una
+ * pregunta: es la orden en su forma cortés, y la cura de
+ * la anotación la asienta por sus puertas. Sus marcos son
+ * cerrados: el «¿me + verbo de anotación?» voseado o
+ * tuteado, el verbo de anotación abriendo la cláusula, y
+ * el inglés «can/could/will/would you + record/log/add»
+ * y «can i have/get ... added». Pedir OTRA cosa con la
+ * misma cortesía («¿me puedes prestar?», «can you compare
+ * my spending?») no es un pedido de anotación: es la
+ * pregunta o la petición, y la cerca la cubre. */
+const PEDIDO_VERBO = new Set(["guardas", "anotas", "apuntas", "registras", "metes", "pones", "sumas", "agregas", "anades"]);
+const INTERROG_CUALQUIERA = new Set(["cuanto", "cuanta", "cuantos", "cuantas", "donde", "quien", "quienes", "cual", "cuales", "como"]);
+function esPedidoDeAnotacion(toks: string[]): boolean {
+  /* Un pedido de anotación jamás pregunta cuánto, dónde
+   * ni cuándo: la cláusula que trae una palabra
+   * interrogativa es una pregunta aunque abra con el
+   * verbo de anotar en pasado («¿Anoté en alguna parte
+   * cuánto le presté a don Ramiro?» pregunta por su
+   * propio apunte, no ordena otro). */
+  if (toks.some((t) => INTERROG_CUALQUIERA.has(t))) return false;
+  if (toks.length && FRAME.has(toks[0])) return true;
+  for (let i = 0; i < toks.length; i++) {
+    const a = toks[i], b = toks[i + 1], c = toks[i + 2];
+    if (a === "me" && PEDIDO_VERBO.has(b)) return true;
+    if ((a === "can" || a === "could" || a === "will" || a === "would") && b === "you" && (c === "record" || c === "log" || c === "add" || c === "note" || c === "put" || c === "write")) return true;
+    if ((a === "can" || a === "could") && b === "i" && (c === "have" || c === "get") && toks.some((t) => t === "added" || t === "logged" || t === "recorded")) return true;
+    if ((a === "can" || a === "could" || a === "will" || a === "would") && toks.some((t) => t === "get") && toks.some((t) => t === "added" || t === "logged" || t === "recorded")) return true;
+  }
+  return false;
+}
+/* LA CIFRA DEL ASESOR (frente de reglas, 2026-12-17): la
+ * cláusula que le atribuye la cifra al propio Asesor
+ * («dijiste que gasté 3,090», «esa cifra de 642 que me
+ * acabas de dar», «el gasto de 3,120 que me diste») no
+ * dice un hecho nuevo: cita la respuesta anterior para
+ * pedir su explicación, y asentarla duplica en el libro
+ * lo que el Asesor ya contó una vez. La atribución es la
+ * forma: dijiste/dices, el «que me diste» y el «que me
+ * dio» SIN persona nombrada tras el dio. Cuando una
+ * persona da («que me dio mi hija»), el hecho es real y
+ * la cerca no lo toca. */
+const DADOR_NOMBRADO = new Set(["mi", "don", "dona", "la", "el", "una", "un", "su", "esa", "ese"]);
+function esCifraDelAsesor(toks: string[]): boolean {
+  for (let i = 0; i < toks.length; i++) {
+    const a = toks[i], b = toks[i + 1], c = toks[i + 2], d = toks[i + 3];
+    if (a === "dijiste" || a === "dices") return true;
+    if (a === "me" && b === "diste") return true;
+    if (a === "acabas" && b === "de" && c === "dar") return true;
+    if (a === "que" && b === "me" && c === "dio" && !(d !== undefined && DADOR_NOMBRADO.has(d))) return true;
+  }
+  return false;
+}
 function esFormaPregunta(toks: string[], clauseText: string): boolean {
-  /* El signo NO entra en esta cerca: la medida en
-   * pareja la cazó matando los pedidos de cortesía
-   * («¿me guardás C$1,100 que me pagó mi primo?»,
-   * «can i have 14 added for parking?»), que son
-   * órdenes en forma de pregunta y la pieza publicada
-   * sí asienta por sus puertas. La pregunta CON signo
-   * que escribe por una puerta sin cerca es otra
-   * pieza, nombrada en el LEEME de la cura. */
-  void clauseText;
+  /* LA PREGUNTA CON SIGNO (frente de reglas, 2026-12-17):
+   * con el signo, la cerca cubre la cláusula entera menos
+   * el pedido de cortesía de arriba. Las puertas que
+   * asientan dentro de la pregunta marcada son las de
+   * verbo (el gasto y el ingreso dichos en pasado) y la
+   * del préstamo: sus cercas de «?» viven en las puertas
+   * sin verbo, y la consulta marcada asentaba igual. */
+  if (clauseText.includes("?") || clauseText.includes("¿")) return !esPedidoDeAnotacion(toks);
+  if (esCifraDelAsesor(toks)) return true;
   if (toks.some((t) => INTERROG_TOK.has(t))) return true;
   const t0 = toks[0], t1 = toks[1];
   if (t0 === "si" || (t0 === "pero" && t1 === "si") || (t0 === "y" && t1 === "si") || (t0 === "entonces" && t1 === "si")) return true;
