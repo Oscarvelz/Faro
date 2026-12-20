@@ -1,0 +1,35 @@
+# Banco de liquidez comprometida · duet/liquidez-banco
+
+**Qué es.** Un banco sin código: la especificación completa de la pieza de liquidez comprometida y el banco de pruebas ejecutable que fija su comportamiento al centavo. No trae el módulo: cuando la casa construya la pieza, este banco es su examen de entrada, y cualquier construcción que no dé estos números no cumple la especificación.
+
+**Nota de origen.** Lo construyó el relevo de la casa de esta línea, bajo el cambio de modo ordenado por Oscar el 2026-12-20, como la tercera pieza de su cola, tras el corpus de libros corruptos y el banco de presupuesto por categoría.
+
+## Contenido
+
+- `ESPECIFICACION.md`: la especificación entera: entrada, salida, diez cercas, las faltas nombradas y la frontera con horizonte, derivadas, la reconciliación y el presupuesto por categoría.
+- `tipos.ts`: las formas de la entrada y la salida, con el añadido declarado de `tasas` sobre la línea plana de los módulos hermanos.
+- `banco.ts`: 15 casos con la salida esperada fijada a mano, al centavo. Todos los nombres son inventados y todos los libros son de juguete. El día de la pregunta de los casos es 2026-12-20 y la ventana cierra el 2026-12-31.
+- `verificar.ts`: la cuenta de referencia del banco. Recomputa cada caso desde la especificación, sin leer el esperado. No es el módulo futuro: su único oficio es que el banco no se contradiga a sí mismo.
+- `banco.test.ts`: la suite del banco: los 15 casos exactos, los invariantes (libre como saldo menos comprometido, comprometido como suma de su lista, vencido como fecha anterior a hoy, compromisos ordenados por fecha) y la pureza de la cuenta.
+
+## Decisiones que la especificación declara y la casa puede firmar o cambiar en un solo lugar
+
+- Compromete solo lo programado: una deuda sin programa no compromete en esta versión (cerca 2).
+- Las entradas programadas se reportan y no suben el libre: la versión es conservadora a propósito (cerca 8).
+- La cuenta cuyo saldo no se puede convertir no entra en nada, en vez de entrar a medias (cerca 4).
+- El programa vencido sigue comprometiendo y sale marcado (cerca 3).
+
+## Una cerca que nació del propio banco
+
+Al construirlo, la primera cuenta de referencia creaba una posición vacía en otra moneda para la cuenta de un programa que había salido por su falta de tasa. La suite lo cazó contra el caso fijado a mano, la cuenta se corrigió, y la regla quedó escrita como cerca 7 de la especificación: un programa que sale por una falta no deja posición vacía. El caso `programa-sin-tasa` la fija para siempre.
+
+## Huecos declarados
+
+- La dirección de un programa se lee de su texto con las palabras de la casa. Si el libro real guarda la dirección de un programa en un campo propio, la integración de la casa lo alimenta ahí; este banco fija el comportamiento cuando la dirección viene en el texto o no viene, no el campo.
+- El banco no fija los textos de las faltas, solo su `dato` y su línea o cuenta.
+- Compromisos que no son líneas `programa` (cuotas de una deuda con calendario propio, por ejemplo) quedan fuera de esta versión por la cerca 2; si la casa los quiere, son una versión nueva de la especificación y del banco.
+- Una cuenta con líneas en dos monedas se trata como dos posiciones, una por moneda; la inconsistencia de fondo es clase del auditor de consistencia, no de esta pieza.
+
+## Pruebas
+
+`banco.test.ts`, 8 de 8 al momento de entregar con `node --test`: los 15 casos recomputan exactos contra lo fijado a mano y los invariantes se cumplen en todos. Tipos en estricto sin errores.

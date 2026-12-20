@@ -1,0 +1,46 @@
+# Especificación: liquidez comprometida · duet/liquidez-banco
+
+Esta es la especificación de una pieza futura de Faro: dado el libro de movimientos y un día de pregunta, separar el dinero que una cuenta tiene del dinero que ya está comprometido, porque no es lo mismo tener 1.000 que tener 1.000 con 800 ya hablados. La pieza dice, por cuenta, el saldo a hoy, cuánto de ese saldo está comprometido por programas dentro de una ventana, y cuánto queda libre de verdad. Este documento manda sobre la pieza cuando se construya; el banco de esta carpeta (`banco.ts`) fija el comportamiento al centavo.
+
+## Entrada
+
+```
+liquidezComprometida(libro, opciones)
+```
+
+- `libro`: líneas con la forma plana de los módulos hermanos (`fecha`, `monto`, `moneda`, `tipo`, `cuenta`, `hacia`, `nota`), con un añadido declarado: `tasas`, las tasas que el libro guarda en ese movimiento, como en la reconciliación.
+- `opciones.hoy`: el día de la pregunta. La pieza no lee el reloj.
+- `opciones.hasta`: el fin de la ventana de compromisos, dentro.
+- `opciones.moneda`: la moneda de reporte; todas las cifras de la salida van en ella.
+- `opciones.tasas`: tasas dadas para convertir saldos y programas que no traen la suya. Solo pares directos.
+
+## Salida
+
+- `porCuenta`: una entrada por cuenta y moneda, en el orden en que aparecen: `saldo` a hoy convertido a la moneda de reporte, `comprometido` (la suma de sus compromisos de la ventana), `libre` (saldo menos comprometido, negativo si lo comprometido pasa al saldo), `estado` (`cubierta` o `descubierta`), la lista de `compromisos` ordenada por fecha (cada uno con su línea en el libro, su fecha, su monto ya convertido y si está `vencido`), y sus `entradasProgramadas`.
+- `totales`: saldo, comprometido y libre sumados solo sobre las cuentas que entraron enteras.
+- `faltas`: cada dato que faltó, nombrado (cercas 4, 6 y 7). El banco fija el `dato` y la línea o la cuenta; el texto lo pone el módulo.
+- `conteos`: líneas del libro, líneas que entraron en algún saldo, programas cargados en la ventana, programas fuera de la ventana y líneas futuras que no son programa.
+
+## Cercas
+
+1. **El saldo se lee a hoy, con la ley de signos de la casa.** Suman ingreso, ahorro, venta y remesa recibida; restan gasto, abono y remesa enviada; préstamo, remesa y mover firman por la dirección que la propia línea dice, con las palabras de la casa en los dos idiomas; un mover con cuenta de destino resta en el origen y suma en el destino; deuda y compra a crédito no son saldo de una cuenta de dinero. Las líneas de tipo `programa` nunca entran en el saldo: son planes, no movimientos. Una línea futura que no es programa no es saldo ni compromiso en esta versión, y se cuenta en `futurasNoPrograma`.
+2. **Compromete solo lo programado.** Un compromiso es una línea `programa` de salida con fecha hasta `hasta`, cargada a su cuenta. La dirección del programa se lee de su propio texto con las palabras de dirección de la casa: si no dice si entra o sale, no entra y sale por su falta `direccion`. Lo no programado no compromete en esta versión: una deuda anotada sin programa no compromete nada aquí (caso `deuda-fuera`), y esa frontera es decisión declarada, no descuido.
+3. **El vencido cuenta, y se marca.** Un programa con fecha anterior a hoy sigue comprometiendo: se debe y no se ha asentado. Sale en la lista con `vencido: true`. El que vence hoy cuenta y no sale vencido.
+4. **La cuenta sin tasa no mezcla cifras a medias.** El saldo de una cuenta en otra moneda se convierte con las tasas dadas. Sin tasa para su saldo, la cuenta entera no entra: ni su saldo ni sus programas, y sale una sola falta `tasa` con su cuenta nombrada. Los totales solo suman cuentas que entraron enteras.
+5. **Cada programa se convierte con su tasa.** Un programa en la moneda de reporte entra por su monto. En otra moneda, con la tasa que el propio programa guarda en su campo `tasas`; si no la trae, con la tasa dada en `opciones.tasas`. Sin ninguna, no entra y sale por su falta `tasa` con su línea. Nunca se invierte una tasa, nunca se encadena, nunca se toma la de otra línea ni la de hoy.
+6. **Un programa sin cuenta no se carga a nadie.** Sale por su falta `cuenta`, con su línea.
+7. **Un programa que sale por una falta no deja posición vacía.** La posición de una cuenta nace de sus movimientos de saldo o de un programa que entra de verdad. Un programa rechazado no crea una cuenta fantasma en la salida (esta cerca nació de una caída del propio banco al construirlo: el caso `programa-sin-tasa` la fija).
+8. **Las entradas programadas se reportan y no suben el libre.** En esta versión la pieza es conservadora a propósito: una entrada programada sale listada en su cuenta, con su monto, y el libre no la cuenta. Contarla es una decisión de producto que, si la casa la toma, será una versión nueva de esta especificación y de este banco.
+9. **Una cuenta puede nacer de un programa.** Un programa sobre una cuenta sin movimientos crea su posición con saldo cero: queda descubierta por el monto entero del compromiso (caso `programa-sin-saldo`).
+10. **Al centavo y pureza.** Cada cifra sale redondeada a dos decimales; el redondeo se aplica a la salida. La pieza no muta sus entradas y la misma entrada da la misma salida.
+
+## Frontera
+
+- **Con horizonte:** horizonte proyecta cuándo se acaba el dinero de una cuenta a su ritmo de gasto. Esta pieza no proyecta ningún ritmo ni ninguna fecha de fin: lee los programas que el propio libro ya trae, dentro de una ventana dada. Si no hay programa, no hay compromiso aquí, aunque el ritmo de gasto exista.
+- **Con derivadas:** las derivadas calculan cifras del libro (saldos, ritmos, sumas). El saldo de esta pieza se lee con la misma ley de signos, pero la pregunta es otra: no cuánto hay ni a qué ritmo sale, sino cuánto de lo que hay ya está hablado.
+- **Con la reconciliación:** la reconciliación separa el neto real del efecto cambiario en un periodo pasado. Esta pieza mira de hoy hacia adelante dentro de su ventana, y no mide efecto cambiario: convierte con tasas dadas o propias solo para cargar cada compromiso en la moneda de reporte.
+- **Con presupuesto por categoría:** el presupuesto mide gasto ya ocurrido contra topes que la persona fijó. Esta pieza mide dinero de hoy contra salidas ya programadas. Un gasto pasado no compromete, y un programa no es un tope: son dos preguntas distintas sobre el mismo libro.
+
+## Lo que el banco fija
+
+15 casos en `banco.ts`, cada uno con su salida esperada escrita a mano: el caso base, la cuenta descubierta, el programa fuera de la ventana, el vencido y el que vence hoy, la entrada programada que no sube el libre, dos cuentas, la cuenta en otra moneda con sus tasas, el saldo sin tasa que excluye la cuenta entera, el programa sin tasa, el traspaso dentro del saldo, la ausencia de programas, el programa sin cuenta, la deuda que no compromete y el programa que crea su posición sin saldo. `verificar.ts` recomputa cada caso desde esta especificación sin leer el esperado; si una cifra fijada a mano no es la que la especificación manda, la suite del banco cae y el banco no se entrega.
