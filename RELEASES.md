@@ -6947,3 +6947,11 @@ Segunda lista. (1) Los sobres se dejan editar: tocar la línea de un sobre en Ce
 
 Novedades menor 958, tema sobres.
 La edición añade el séptimo aterrizaje de la receta de sobres en el censo permanente (ola19 §B re-clasificado, 6 → 7).
+
+## 1.3.959 — El asiento de la clase E: el juicio (2026-12-20)
+
+Puerto del asiento de juicio de la frontera de composición, cerrado por unanimidad (juez SÍ, Constructor SÍ, comandante SÍ) y asentado aquí con su medida: banco propio 5 ganadas, 0 perdidas y 2 movidas dirimidas; campo 1.739 → 1.732 con 0 perdidas; la clase E 3 de 4; órdenes y no-órdenes en 0. Con este asiento la serie de la frontera de composición cierra entera; la clase F quedó dirimida sin construcción y su acta viaja como capital medido.
+
+Todo vive en ask2.ts, dentro de lecEvaluacion y su llamada (puerto de 43 líneas contra el ask2 de hechocifra, huella del asiento b322479f): la preocupación entra por su forma desnuda al final del turno («me conviene preocuparme?», «should i be worried?»), porque la raíz suelta es palabra de tema y no la forma de la pregunta (la primera pareja la cazó sirviendo el juicio a dichos que no lo pedían); y el ciudadano del juicio se lee también de la madre, de modo que la hija desnuda juzga la cifra de su sesión. La sonda de Canon reprodujo la sesión J101 del banco del asiento y el juicio desnudo J102 byte a byte contra el árbol del asiento (familia promedio, fuente lectura.evaluacion, el juicio sobre Comida en J101 y sobre el gasto entero en J102). Sin enmienda de tipos: el tipado queda en su base de 3.
+
+Novedades menor 959, tema asesor.
