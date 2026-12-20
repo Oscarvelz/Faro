@@ -1,7 +1,7 @@
 // Aritmética en centavos enteros. Nuevo en este módulo.
 // Los montos se leen a centavos (a lo sumo dos decimales) y las tasas a millonésimas (a lo sumo seis decimales);
-// la conversión multiplica enteros y redondea una sola vez, al centavo, la mitad lejos del cero. Ninguna cifra pasa
-// por una suma de números de coma flotante.
+// la conversión multiplica o divide enteros y redondea una sola vez, al centavo, la mitad lejos del cero. Ninguna
+// cifra pasa por una suma de números de coma flotante.
 
 /** Monto → centavos enteros; null si trae más de dos decimales o no es finito. */
 export function aCentavos(monto: number): number | null {
@@ -29,6 +29,22 @@ export function convertir(centavos: number, millonesimas: number): number {
   const q = a / 1000000n;
   const r = a % 1000000n;
   const redondeado = r * 2n >= 1000000n ? q + 1n : q;
+  return Number(neg ? -redondeado : redondeado);
+}
+
+/**
+ * centavos ÷ tasa, redondeado al centavo, la mitad lejos del cero. Exacto: enteros grandes.
+ * Es la tasa misma del libro aplicada en el sentido que el reporte necesita (fallo del
+ * comandante, 2026-12-20): dividir entre la cotización guardada, sin pasar por un
+ * recíproco redondeado que el libro nunca declaró.
+ */
+export function convertirDividiendo(centavos: number, millonesimas: number): number {
+  const neg = centavos < 0;
+  const a = BigInt(neg ? -centavos : centavos) * 1000000n;
+  const d = BigInt(millonesimas);
+  const q = a / d;
+  const r = a % d;
+  const redondeado = r * 2n >= d ? q + 1n : q;
   return Number(neg ? -redondeado : redondeado);
 }
 

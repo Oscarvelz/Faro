@@ -1,5 +1,6 @@
-// Las cercas del encargo: una moneda = trivial y válida; ninguna tasa de fuera del libro; nada se invierte, encadena
-// ni convierte por sí solo; sin estado; autocontenido. Material sintético.
+// Las cercas del encargo: una moneda = trivial y válida; ninguna tasa de fuera del libro; ninguna tasa se inventa
+// para un par no cotizado ni se encadenan dos; la tasa propia se aplica en el sentido del reporte, dividiendo
+// contra el sentido de la cotización; sin estado; autocontenido. Material sintético.
 
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -69,10 +70,13 @@ describe('ninguna tasa sale de fuera del libro', () => {
     assert.deepEqual(r.total.salidas, { monto: 0, moneda: 'NIO' });
   });
 
-  it('una tasa guardada al revés no se invierte (NIO→USD no sirve para USD→NIO)', () => {
-    const r = reconciliar([gastoUSD([{ de: 'NIO', a: 'USD', tasa: 0.0273 }])], { moneda: 'NIO', ...NOV });
-    assert.equal(r.faltas.length, 1);
-    assert.equal(r.faltas[0].par, 'USD→NIO');
+  it('una tasa guardada al revés se aplica dividiendo: es la tasa misma del libro (fallo del comandante, 2026-12-20)', () => {
+    // La línea cotiza NIO→USD a 0,0273 y el reporte es en NIO: 100,00 USD ÷ 0,0273 = 3.663,00 NIO, al centavo.
+    // El cierre va aparte, como opción explícita: a 36,80, el saldo de −100,00 USD vale −3.680,00 y el efecto es −17,00.
+    const r = reconciliar([gastoUSD([{ de: 'NIO', a: 'USD', tasa: 0.0273 }])], { moneda: 'NIO', ...NOV, tasasCierre: [{ de: 'USD', a: 'NIO', tasa: 36.8 }] });
+    assert.deepEqual(r.faltas, []);
+    assert.deepEqual(r.total.salidas, { monto: 3663, moneda: 'NIO' });
+    assert.deepEqual(r.total.efectoCambiario, { monto: -17, moneda: 'NIO' });
   });
 
   it('dos tasas no se encadenan (EUR→USD y USD→NIO no dan EUR→NIO)', () => {
@@ -90,11 +94,15 @@ describe('ninguna tasa sale de fuera del libro', () => {
     assert.equal(r.faltas[0].par, 'PESOS→NIO');
   });
 
-  it('la tasa de cierre al revés tampoco se invierte: falta la de cierre', () => {
+  it('la tasa de cierre al revés se aplica dividiendo entre la cotización misma (fallo del comandante, 2026-12-20)', () => {
+    // A mano: Garza cierra con 1.150,20 USD; ÷ 0,0272 = 42.286,76 NIO. Efecto: 42.286,76 − 36.500,00 − 5.552,34 = 234,42.
     const r = reconciliar(LIBRO_A_MANO, { ...OPCIONES_A_MANO, tasasCierre: [{ de: 'NIO', a: 'USD', tasa: 0.0272 }] });
-    assert.deepEqual(r.faltas.map((f) => [f.dato, f.par]), [['tasa_cierre', 'USD→NIO']]);
-    assert.equal(r.total.efectoCambiario, null);
+    assert.deepEqual(r.faltas, []);
     assert.deepEqual(r.total.netoReal, { monto: 7161.84, moneda: 'NIO' });
+    assert.deepEqual(r.total.efectoCambiario, { monto: 234.42, moneda: 'NIO' });
+    const garza = r.cuentas.find((c) => c.cuenta === 'Cuenta Garza')!.posiciones[0];
+    assert.deepEqual(garza.valorFinal, { monto: 42286.76, moneda: 'NIO' });
+    assert.equal(garza.tasaCierre, 0.0272);
   });
 
   it('el módulo no lee el reloj ni guarda una tasa de hoy', () => {
@@ -173,5 +181,33 @@ describe('autocontenido', () => {
       const src = readFileSync(join(dir, f), 'utf8');
       assert.doesNotMatch(src, /from '\.\.\//, f);
     }
+  });
+});
+
+describe('la división contra el sentido de la cotización (la cura de la centésima)', () => {
+  it('el ancla: 56.575,00 NIO a 36,5 por dólar, reportado en USD, da 1.550,00 exacto', () => {
+    // El libro cotiza 36,5 NIO por dólar (USD→NIO). Reportar en USD divide entre 36,5,
+    // la tasa misma del libro: 56.575 ÷ 36,5 = 1.550 exacto. Con un recíproco redondeado
+    // a seis decimales (0,027397) daría 1.549,99: esa centésima era el defecto.
+    const libro: Linea[] = [
+      { fecha: '2026-11-05', monto: 56575, moneda: 'NIO', tipo: 'ingreso', cuenta: 'Banco Zulu', tasas: [{ de: 'USD', a: 'NIO', tasa: 36.5 }] },
+    ];
+    const r = reconciliar(libro, { moneda: 'USD', ...NOV, tasasCierre: [{ de: 'USD', a: 'NIO', tasa: 36.5 }] });
+    assert.deepEqual(r.faltas, []);
+    assert.deepEqual(r.total.netoReal, { monto: 1550, moneda: 'USD' });
+    assert.deepEqual(r.total.valorFinal, { monto: 1550, moneda: 'USD' });
+    assert.deepEqual(r.total.efectoCambiario, { monto: 0, moneda: 'USD' });
+  });
+
+  it('la tasa directa manda sobre la inversa cuando el libro guarda las dos', () => {
+    const libro: Linea[] = [
+      {
+        fecha: '2026-11-05', monto: 3650, moneda: 'NIO', tipo: 'ingreso', cuenta: 'Banco Zulu',
+        tasas: [{ de: 'USD', a: 'NIO', tasa: 36.5 }, { de: 'NIO', a: 'USD', tasa: 0.0274 }],
+      },
+    ];
+    const r = reconciliar(libro, { moneda: 'USD', ...NOV });
+    // Con la directa: 3.650 × 0,0274 = 100,01. Dividiendo daría 100,00: vale la directa guardada.
+    assert.deepEqual(r.total.netoReal, { monto: 100.01, moneda: 'USD' });
   });
 });

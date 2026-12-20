@@ -131,7 +131,8 @@ describe('caso a mano: libro de dos monedas con tasas guardadas', () => {
   it('declara la regla de tasas, la del traspaso y la frontera (no proyecta)', () => {
     const todo = r.declaraciones.join('\n');
     assert.match(todo, /tasa propia/);
-    assert.match(todo, /nunca se invierte ni se encadena/);
+    assert.match(todo, /divide entre la tasa misma del libro/);
+    assert.match(todo, /nunca se inventa una tasa para un par que el libro no cotiza/);
     assert.match(todo, /opciones explícitas de la entrada/);
     assert.match(todo, /cuenta una sola vez/);
     assert.match(todo, /no proyecta nada/);

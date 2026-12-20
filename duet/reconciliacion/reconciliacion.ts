@@ -1,10 +1,13 @@
 // Reconciliación bimoneda del libro de Faro: separa, en un período, el neto real (los movimientos a su tasa propia)
 // del efecto cambiario (la diferencia entre valorar los saldos a la tasa de cierre y valorarlos a sus tasas propias).
 // Reconcilia lo que ya pasó; no proyecta nada. Ninguna tasa sale de fuera del libro: las del movimiento las guarda el
-// libro en la propia línea; las de apertura y cierre son opciones explícitas de la entrada. Nunca se invierte ni se
-// encadena una tasa. Nada se escribe: la función devuelve un objeto nuevo y no toca la entrada.
+// libro en la propia línea; las de apertura y cierre son opciones explícitas de la entrada. La tasa propia del libro
+// se aplica en el sentido que el reporte necesita: si el reporte va contra el sentido de la cotización, la
+// conversión divide entre la cotización misma (fallo del comandante, 2026-12-20; la ley aclarada vive en el LEEME).
+// Lo prohibido es inventar una tasa para un par que el libro no cotiza, encadenar dos tasas y tomar la del vecino
+// o la de fuera. Nada se escribe: la función devuelve un objeto nuevo y no toca la entrada.
 
-import { aMillonesimas, aMonto, convertir } from './centavos.ts';
+import { aMillonesimas, aMonto, convertir, convertirDividiendo } from './centavos.ts';
 import { fechaISO } from './fechas.ts';
 import { DIRECCION, SIGNO_H1, clave, direccionDeLinea, leerLinea } from './libro.ts';
 import type { LineaLeida } from './libro.ts';
@@ -52,6 +55,30 @@ function buscarTasa(tasas: readonly Tasa[] | undefined, de: string, a: string): 
     conDecimales = true;
   }
   return { falta: conDecimales ? 'la tasa dada no es positiva o trae más de seis decimales' : 'no está' };
+}
+
+type Conversion =
+  | { readonly millonesimas: number; readonly tasa: number; readonly dividir: boolean }
+  | { readonly falta: string };
+
+/**
+ * La conversión de `de` a `a` con una lista de tasas: primero la tasa directa guardada
+ * para ese par; si el libro solo cotiza el par al revés (`a` → `de`), la conversión
+ * divide entre esa cotización misma, que es la tasa propia del libro aplicada en el
+ * sentido que el reporte necesita (fallo del comandante, 2026-12-20). La falta que se
+ * nombra es siempre la de la dirección pedida.
+ */
+function buscarConversion(tasas: readonly Tasa[] | undefined, de: string, a: string): Conversion {
+  const directa = buscarTasa(tasas, de, a);
+  if (!('falta' in directa)) return { ...directa, dividir: false };
+  const inversa = buscarTasa(tasas, a, de);
+  if (!('falta' in inversa)) return { ...inversa, dividir: true };
+  return directa;
+}
+
+/** Aplica una conversión hallada: multiplica por la tasa directa o divide entre la cotización inversa. */
+function aplicarConversion(centavos: number, c: { readonly millonesimas: number; readonly dividir: boolean }): number {
+  return c.dividir ? convertirDividiendo(centavos, c.millonesimas) : convertir(centavos, c.millonesimas);
 }
 
 function dinero(centavos: number, moneda: string): Dinero {
@@ -154,28 +181,28 @@ export function reconciliar(libro: readonly Linea[], opciones: Opciones): Result
       const c2 = l.monedaHacia;
       let entra = l.centavos;
       if (c1 !== c2) {
-        const t = buscarTasa(l.tasas, c1, c2);
+        const t = buscarConversion(l.tasas, c1, c2);
         if ('falta' in t) {
           posicion(l.cuenta, c1).completa = false;
           posicion(l.hacia, c2).completa = false;
           faltaDeLinea(l, 'tasa', `${c1}→${c2}`, `el traspaso cambia de moneda y su tasa propia ${c1}→${c2} ${t.falta}; sale de las dos cuentas`);
           return;
         }
-        entra = convertir(l.centavos, t.millonesimas);
+        entra = aplicarConversion(l.centavos, t);
       }
       let valor = 0;
       if (delPeriodo) {
         if (c1 === R) valor = l.centavos;
         else if (c2 === R) valor = entra;
         else {
-          const t = buscarTasa(l.tasas, c1, R);
+          const t = buscarConversion(l.tasas, c1, R);
           if ('falta' in t) {
             posicion(l.cuenta, c1).completa = false;
             posicion(l.hacia, c2).completa = false;
             faltaDeLinea(l, 'tasa', `${c1}→${R}`, `su tasa propia ${c1}→${R} ${t.falta}; sale de las dos cuentas`);
             return;
           }
-          valor = convertir(l.centavos, t.millonesimas);
+          valor = aplicarConversion(l.centavos, t);
         }
       }
       const sale = posicion(l.cuenta, c1);
@@ -219,13 +246,13 @@ export function reconciliar(libro: readonly Linea[], opciones: Opciones): Result
     if (delPeriodo) {
       if (l.moneda === R) valor = l.centavos;
       else {
-        const t = buscarTasa(l.tasas, l.moneda, R);
+        const t = buscarConversion(l.tasas, l.moneda, R);
         if ('falta' in t) {
           p.completa = false;
           faltaDeLinea(l, 'tasa', `${l.moneda}→${R}`, `su tasa propia ${l.moneda}→${R} ${t.falta}; sale por su falta, sin tasa inventada`);
           return;
         }
-        valor = convertir(l.centavos, t.millonesimas);
+        valor = aplicarConversion(l.centavos, t);
       }
     }
     p.saldoFinal += signo * l.centavos;
@@ -253,7 +280,7 @@ export function reconciliar(libro: readonly Linea[], opciones: Opciones): Result
     { valor: number | null; tasa: number | null } => {
     if (moneda === R) return { valor: centavos, tasa: null };
     if (centavos === 0) return { valor: 0, tasa: null };
-    const t = buscarTasa(tasas, moneda, R);
+    const t = buscarConversion(tasas, moneda, R);
     if ('falta' in t) {
       const cual = dato === 'tasa_cierre' ? 'de cierre' : 'de apertura';
       const saldo = dato === 'tasa_cierre' ? 'final' : 'inicial';
@@ -267,7 +294,9 @@ export function reconciliar(libro: readonly Linea[], opciones: Opciones): Result
       });
       return { valor: null, tasa: null };
     }
-    return { valor: convertir(centavos, t.millonesimas), tasa: t.tasa };
+    // La tasa que se reporta es la cotización guardada que se aplicó: la directa, o la
+    // inversa entre la que se dividió. Nunca un recíproco calculado.
+    return { valor: aplicarConversion(centavos, t), tasa: t.tasa };
   };
 
   for (const c of cuentas.values()) {
@@ -331,7 +360,7 @@ export function reconciliar(libro: readonly Linea[], opciones: Opciones): Result
 
   const declaraciones: string[] = [
     `Moneda de reporte: ${R}. Período del ${desde} al ${hasta}, los dos días dentro.`,
-    'Neto real: cada movimiento del período convertido a su tasa propia, la que el libro guarda en la línea; la tasa nunca se invierte ni se encadena.',
+    'Neto real: cada movimiento del período convertido a su tasa propia, la que el libro guarda en la línea; cuando el reporte va contra el sentido de la cotización, la conversión divide entre la tasa misma del libro; nunca se inventa una tasa para un par que el libro no cotiza ni se encadenan dos tasas.',
     'Efecto cambiario: el saldo final a la tasa de cierre, menos el saldo inicial a la tasa de apertura, menos el neto real.',
     'Cada conversión se redondea al centavo, la mitad lejos del cero; el efecto cambiario es lo que queda para que la identidad cierre al centavo.',
     'Las tasas de apertura y de cierre son opciones explícitas de la entrada; este módulo no busca ninguna tasa fuera del libro y de la entrada.',

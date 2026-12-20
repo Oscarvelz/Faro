@@ -5,7 +5,11 @@
 // entre cuentas de distinta moneda) e `id` (para nombrar el movimiento en las faltas). `Tasa` y `Dinero` son copia.
 // El resto es nuevo.
 
-/** Una tasa dada: 1 `de` = `tasa` `a`. Nunca se invierte ni se encadena. (Copia.) */
+/**
+ * Una tasa dada: 1 `de` = `tasa` `a`. Nunca se inventa una tasa para un par que el
+ * libro no cotiza ni se encadenan dos; cuando el reporte va contra el sentido de la
+ * cotización, la conversión divide entre la cotización misma (ver LEEME, D-1). (Copia.)
+ */
 export interface Tasa {
   readonly de: string;
   readonly a: string;
