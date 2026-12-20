@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.947",
+    date: "2026-12-19",
+    level: "menor",
+    topic: "bitacora",
+    title: { es: "Cabezas más calladas", en: "Quieter card heads" },
+    points: {
+      es: [
+        "Las placas de las filas ya no llevan marco en ningún tema: quedan su color y su icono. La tarjeta de un período de un solo día se titula con su fecha entera, y dos tarjetas de Estudio llevan títulos más cortos, en una línea.",
+      ],
+      en: [
+        "Row plates no longer wear a frame in any theme: their colour and icon remain. A one-day period's card is titled with its full date, and two Study cards carry shorter titles, on one line.",
+      ],
+    },
+  },
+  {
     version: "1.3.946",
     date: "2026-12-19",
     level: "menor",

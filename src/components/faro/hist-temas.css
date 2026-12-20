@@ -160,7 +160,9 @@
 /* Naturaleza: las placas son marcas de sendero — un anillo redondo en su salvia
    alrededor de cada cara, en el bosque de noche. */
 [data-theme="naturaleza"] :is(.hist-row, .arch-card) .piece-plate {
-  border: 1px solid color-mix(in oklab, var(--accent) 38%, transparent);
+  /* Sin el anillo (Oscar, 2026-12-19): el marco de las placas llama
+     demasiado la atención; la placa es su lavado y su glifo, en todo
+     tema igual. La forma redonda de sendero se queda. */
   border-radius: 999px;
 }
 
@@ -274,10 +276,10 @@
    alrededor de la cara, cuyo interior sigue siendo su lavado-DATO (la tinta de
    la placa se calcula contra ese lavado; un interior de acero la enterraría).
    El acero queda alrededor: es el panel donde la placa se sienta. */
-[data-theme="tron"] :is(.hist-row, .arch-card) .piece-plate {
-  border: 1px solid var(--t-edge);
-  box-shadow: 0 0 0 1px rgb(0 0 0 / .4), 0 0 10px color-mix(in oklab, var(--t-teal) 22%, transparent);
-}
+/* Tron ya no enmarca las placas de las filas ni del Archivo (Oscar,
+   2026-12-19, con sus capturas: «el marco llama demasiado la
+   atención»): fuera el borde y el resplandor; la placa queda en su
+   forma base, su lavado y su glifo, como en todo tema. */
 
 /* Los filtros como selectores de sector: esténcil de acero en reposo; el activo
    se enciende con la línea de luz teal (los filtros son del lado del usuario). */
@@ -413,7 +415,8 @@
    con su anillo oscuro — el glifo conserva su tinta sobre su lavado-DATO. */
 [data-theme="cyberpunk"] :is(.hist-row, .arch-card) .piece-plate {
   border-radius: 3px; opacity: .85;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .4);
+  /* Sin el anillo interior (Oscar, 2026-12-19): ningún tema enmarca
+     estas placas; quedan su lavado y su glifo. */
 }
 
 /* La placa encendida del idioma HUD (las fichas de Ahorros): riel de 3px a la

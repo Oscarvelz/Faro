@@ -73,6 +73,13 @@ export function ArchivoScreen() {
   const dayPlain = (iso: string) => (iso ? new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "long" }).format(new Date(`${iso.slice(0, 10)}T12:00:00`)) : "");
 
   const spanPeriod = (e: RestingEntry) => e.span.label || `${shortDay(lang, e.span.from)} – ${shortDay(lang, e.span.to)}`;
+  /* La cabeza de la tarjeta (Oscar, 2026-12-19, con su captura): un
+     período de un solo día no se titula repitiendo el día dos veces
+     («1 dic – 1 dic»); se escribe entero y en una línea: «1 de
+     diciembre». El año no va en el título porque ya vive en la línea
+     de contexto («Libros: dic 2026»). Los rangos conservan su forma
+     corta. spanPeriod sigue sirviendo a los textos de las ventanas. */
+  const spanTitle = (e: RestingEntry) => e.span.label || (e.span.from === e.span.to ? dayPlain(e.span.from) : spanPeriod(e));
   const countWords = (n: number) => (n === 1 ? t("hist.count1") : t("hist.count").replace("{n}", String(n)));
 
   const askDeleteSpan = (e: RestingEntry) => {
@@ -268,7 +275,7 @@ export function ArchivoScreen() {
                     puede salir pelada, solo la fecha): toda tarjeta de
                     período abre con su placa. */}
                 {e.span.label ? <PiecePlate small color="var(--muted)" icon="Landmark" /> : <PiecePlate small color="var(--muted)" icon="Archive" />}
-                <strong className="arch-name">{spanPeriod(e)}</strong>
+                <strong className="arch-name">{spanTitle(e)}</strong>
                 <span className="arch-origin">{t("arch.spans")}</span>
               </div>
               {/* La ley de envoltorio sobre esta meta (Oscar, 2026-12-19,

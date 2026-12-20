@@ -130,7 +130,11 @@ describe("el envoltorio por temas del Historial y el Archivo", () => {
 
   it("Tron: los paneles son gunmetal con líneas de luz (--t-steel / --t-edge)", () => {
     assert.ok(themeRules("tron").some((r) => r.sel.includes(".hist-day") && /var\(--t-steel\)/.test(r.body) && /var\(--t-edge\)/.test(r.body)));
-    assert.ok(themeRules("tron").some((r) => r.sel.includes(".piece-plate") && /var\(--t-edge\)/.test(r.body)), "las placas como marcos de luz");
+    // RE-FIJADO 1.3.947 (orden de Oscar, 2026-12-19, con sus capturas):
+    // el marco de las placas «llama demasiado la atención»; Tron ya no
+    // las enmarca: ningún borde ni resplandor sobre .piece-plate, la
+    // placa queda en su forma base (lavado y glifo) como en todo tema.
+    assert.ok(themeRules("tron").every((r) => !(r.sel.includes(".piece-plate") && /border|box-shadow/.test(r.body))), "las placas sin marco en Tron");
     assert.ok(themeRules("tron").some((r) => /aria-pressed="true"/.test(r.sel) && /var\(--t-teal\)/.test(r.body)), "los filtros activos, selectores de sector en teal");
   });
 

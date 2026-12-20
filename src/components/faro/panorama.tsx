@@ -782,8 +782,8 @@ export const PANORAMA_IDS = ["pulse", "waffle", "health", "rule", "pace", "mover
 
 export function panoramaLabels(lang: "es" | "en"): Record<(typeof PANORAMA_IDS)[number], string> {
   return lang === "en"
-    ? { pulse: "Month at a glance", waffle: "Your 100", health: "Your money's health", rule: "The 50 · 30 · 20 rule", pace: "How far it goes", movers: "What moved", history: "How each month closed", agenda: "Payments ahead" }
-    : { pulse: "Tu mes de un vistazo", waffle: "Tus 100", health: "La salud de tu dinero", rule: "La regla 50 · 30 · 20", pace: "Hasta dónde te alcanza", movers: "Qué se movió", history: "Cómo cerró cada mes", agenda: "Próximos pagos" };
+    ? { pulse: "Month at a glance", waffle: "Your 100", health: "Your money's health", rule: "50 · 30 · 20 rule", pace: "How far it goes", movers: "What moved", history: "How each month closed", agenda: "Payments ahead" }
+    : { pulse: "Tu mes de un vistazo", waffle: "Tus 100", health: "La salud de tu dinero", rule: "Regla 50 · 30 · 20", pace: "Hasta dónde te alcanza", movers: "Qué se movió", history: "Cómo cerró cada mes", agenda: "Próximos pagos" };
 }
 
 /** The visual layer at the top of Estudio. Each card folds and sorts like the others. */

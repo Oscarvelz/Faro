@@ -222,7 +222,11 @@ export function FlexCard() {
     <section className="card bud-card is-study is-flex" data-anchor="flex-card">
       <div className="bud-head">
         <Wallet aria-hidden />
-        <h2 className="serif">{L(lang, "Tu número flexible", "Your flexible number")}</h2>
+        {/* El título corto (Oscar, 2026-12-19, con su captura): con
+            «Tu número flexible» entero, los iconos de la cabeza se
+            encaramaban sobre la ayuda «?»; sin el «Tu» la cabeza
+            respira en una línea. */}
+        <h2 className="serif">{L(lang, "Número flexible", "Flexible number")}</h2>
         <Hint topic="presupuestos" />
       </div>
       {/* El monto sobre su haz (Oscar, 2026-12-19: de tres formas
