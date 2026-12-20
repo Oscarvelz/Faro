@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.953",
+    date: "2026-12-20",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor compara mejor", en: "The Advisor compares better" },
+    points: {
+      es: [
+        "Las comparaciones entre periodos y entre gastos, también dichas en inglés («compared to last month»), ya no quedan sin respuesta: el Asesor compone los dos lados y te dice la diferencia con las cifras de tu libro.",
+      ],
+      en: [
+        "Comparisons between periods and between expenses, including ones said in English (“compared to last month”), no longer go unanswered: the Advisor composes both sides and tells you the difference from your book's figures.",
+      ],
+    },
+  },
+  {
     version: "1.3.952",
     date: "2026-12-20",
     level: "menor",

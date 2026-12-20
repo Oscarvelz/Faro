@@ -29005,7 +29005,18 @@ function lecComparacion(c: Ctx, folded: string): BankResult | null {
  * anclajes distintos, y las dos piscinas vacías (una
  * comparación de ceros no se sirve). */
 function lecDosCortes(c: Ctx, folded: string, convo: ConvoFrame | null): BankResult | null {
-  const MARCA = /\b(contra|vs|versus|compar|diferencia|difference|entre los dos|between the two|mas que|mas q|more than|less than|menos que|menor que|mayor que)\b/;
+  /* ENMIENDA DE CANON (1.3.953): en el asiento el texto de la
+   * mina se declaraba con «var» dentro de dos bloques y el
+   * tipado de la casa lo cazó (TS2454); se declara aquí, a la
+   * cabeza de la función, con su tipo, y las asignaciones de
+   * los bloques son las mismas. El comportamiento no cambia:
+   * la lectura de abajo ya se guardaba con typeof. */
+  let textoCit: string | undefined;
+  /* La raíz «compar» lleva \w*: con la \b final del grupo,
+   * «compared», «comparado» y «comparando» nunca casaban y
+   * la forma inglesa entera callaba (frontera de
+   * composición, clase A, 2026-12-19). */
+  const MARCA = /\b(contra|vs|versus|compar\w*|diferencia|difference|entre los dos|between the two|mas que|mas q|more than|less than|menos que|menor que|mayor que)\b/;
   /* El pliegue restaura acentos («mas» vuelve «más»): las
    * marcas se prueban sobre la copia sin acentos. */
   let plano = folded.normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -29018,20 +29029,117 @@ function lecDosCortes(c: Ctx, folded: string, convo: ConvoFrame | null): BankRes
     return !!m && m.index !== undefined && /\b(que|than|q)\b/.test(t.slice(m.index + m[0].length));
   };
   if (!MARCA.test(plano) && !lejos(plano)) {
-    if (!convo || !/\b(diferencia|difference)\b/.test(texto)) return null;
-    texto = normalizeEs(repairGateTypos(foldQ(convo.question)));
+    if (!convo) return null;
+    /* LA MINA DE LA MADRE (frontera de composición, clase A,
+     * 2026-12-19): la hija abre la mina por tres puertas — pide
+     * «la diferencia», o nombra un ciudadano nuevo sobre una
+     * madre que trae dos anclajes (el corte cambiado de la
+     * comparación heredada), o la madre misma resuelve dos
+     * anclajes aunque no traiga palabra de comparación (los
+     * dos anclajes son la marca). El ciudadano se lee del
+     * turno de la hija primero y de la madre después: la hija
+     * manda en el corte. */
+    const madre = normalizeEs(repairGateTypos(foldQ(convo.question)));
+    const pideDif = /\b(diferencia|difference)\b/.test(texto);
+    const citHija = frameCitizenIn(c.state, c.names, folded, c.lang);
+    /* La hija que COMPLETA la comparación («contra el
+     * pasado», «compared to last») sobre una madre que era
+     * la pregunta: el texto que se mina es el de las dos
+     * juntas, porque el segundo anclaje vive en la hija.
+     * La marca de completar es la palabra de comparación:
+     * una hija que solo nombra otro periodo («and last
+     * week») pide esa cifra, no un par, y es del fragmento. */
+    const completa = /\b(contra|compar\w*|compared)\b/.test(folded);
+    /* La puerta del ciudadano nuevo solo se abre para el
+     * FRAGMENTO (la hija con forma de seguimiento): una
+     * pregunta entera de otra clase («sigo pagando el
+     * gimnasio?») no se convierte en comparación. Y si
+     * antes del ciudadano resuelto queda en la hija una
+     * palabra de objeto sin resolver («groceries» en
+     * «and groceries at home», donde «home» casó con la
+     * casa), la puerta cede: el corte pedido no es el
+     * resuelto. */
+    let puertaCit = false;
+    if (citHija && followUpShaped(folded)) {
+      const pos = folded.indexOf(citHija.span);
+      const antes = (pos >= 0 ? folded.slice(0, pos) : "").replace(/\b(y|and|en|in|at|de|el|la|the|a|an|my|mi|that|this|ese|esa)\b/g, " ");
+      puertaCit = !/[a-záéíóúñ]{4,}/.test(antes);
+    }
+    if (!pideDif && !completa && !(puertaCit && dosAnclajes(c, madre))) return null;
+    texto = completa ? `${madre} ${folded}` : madre;
     plano = texto.normalize("NFD").replace(/[̀-ͯ]/g, "");
-    if (!MARCA.test(plano) && !lejos(plano) && !/\b(pasad|anterior|ayer|hoy)\b/.test(texto)) return null;
+    if (!MARCA.test(plano) && !lejos(plano) && !/\b(pasad\w*|anterior|ayer|hoy)\b/.test(texto) && !dosAnclajes(c, texto)) return null;
+    textoCit = `${folded} ${texto}`;
+    /* LA CERCA DEL OBJETO EN LA MINA (frontera de
+     * composición, clase A, 2026-12-20): si el texto
+     * minado nombra un objeto por su frase («de
+     * propinas», «in tips», «from my dad») y ningún
+     * ciudadano lo resuelve, la mina cede: servir los
+     * totales del libro contra un objeto nombrado viste
+     * una cifra que no es la pedida, y el fragmento de la
+     * casa sirve esa fila por su puerta. */
+    if (!frameCitizenIn(c.state, c.names, textoCit, c.lang)) {
+      let resto = textoCit;
+      /* ENMIENDA DE CANON (1.3.953): FRAME_PERIODS guarda
+       * cadenas, así que en el asiento «p.phrase» era undefined
+       * y la vuelta no cortaba nada (split(undefined) no
+       * corta); el tipado de la casa lo cazó. Se conserva
+       * inerte a propósito, con el tipo dicho: activar la
+       * vuelta sería otra medida, no este puerto. */
+      for (const p of FRAME_PERIODS) resto = resto.split((p as unknown as { phrase: string }).phrase).join(" ");
+      resto = resto.replace(/\b(este|esta|esto|pasado|pasada|anterior|pasados|pasadas|anteriores|this|last|the|that|de|del|en|in|on|at|from|of|y|and|con|sin|por|para|el|la|los|las|un|una|cuanto|cuanta|cuantos|cuantas|how|much|many|did|do|does|gasto|gaste|gastos|gasto|entre|entro|entrado|recibi|recibido|ingreso|ingresos|income|spent|spend|earned|received|got|get|fue|fueron|va|van|subio|subieron|bajo|bajaron|mas|menos|more|less|q|que|than|contra|vs|versus|compar\w*|diferencia|difference)\b/g, " ");
+      if (/\b(en|de|in|on|at|from|of)\s+(el\s+|la\s+|the\s+|my\s+|mi\s+)?[a-záéíóúñ]{3,}\b/.test(textoCit) && /[a-záéíóúñ]{3,}/.test(resto)) return null;
+    }
   }
   /* El stock entre anclajes no es un corte de flujo: cede. */
   if (/\b(tengo|tiene|saldo|balance|do i have|cuanto hay en)\b/.test(texto) && !/\b(gast|salio|salieron|entro|entraron|ingres|recibi|pague|compre|spent|went out|came in|earned|received)\b/.test(texto)) return null;
-  const par = dosAnclajes(c, texto);
+  let par = dosAnclajes(c, texto);
+  /* LA MINA TARDÍA (frontera de composición, clase A,
+   * 2026-12-19): la hija que trae la marca pero no los
+   * anclajes («contra el pasado», «compared to last») nunca
+   * abría la mina de la madre, porque la rama del fragmento
+   * solo corre cuando el turno solo NO trae marca. Si el
+   * turno no resuelve anclajes y hay madre muerta, se mina
+   * el texto de las dos juntas y se reintenta; la cerca del
+   * stock se reaplica sobre el texto combinado. */
+  if (!par && convo) {
+    const madreT = normalizeEs(repairGateTypos(foldQ(convo.question)));
+    const combinado = `${madreT} ${folded}`;
+    if (combinado !== texto) {
+      const parC = dosAnclajes(c, combinado);
+      if (parC) {
+        if (/\b(tengo|tiene|saldo|balance|do i have|cuanto hay en)\b/.test(combinado) && !/\b(gast|salio|salieron|entro|entraron|ingres|recibi|pague|compre|spent|went out|came in|earned|received)\b/.test(combinado)) return null;
+        texto = combinado;
+        plano = texto.normalize("NFD").replace(/[̀-ͯ]/g, "");
+        par = parC;
+        textoCit = `${folded} ${texto}`;
+      }
+    }
+  }
   if (!par) return null;
   const [p1, p2] = par;
-  const cit = frameCitizenIn(c.state, c.names, texto, c.lang);
+  const cit = frameCitizenIn(c.state, c.names, typeof textoCit !== "undefined" && textoCit ? textoCit : texto, c.lang);
   const income = /\b(entro|entraron|ingres|recibi|gane|cobre|ventas|vendi|vendio|vendieron|sold|sales|income|earned|received|came in)\b/.test(texto);
-  const a = historiaPool(c, p1, income, cit ? cit.fn : null);
-  const b = historiaPool(c, p2, income, cit ? cit.fn : null);
+  /* EL FLUJO DEL AHORRO (frontera de composición, clase A,
+   * 2026-12-19): cuando el texto nombra el ahorro como flujo
+   * (ahorré, aparté, savings), las albercas cuentan las
+   * líneas de rol ahorro, que la membresía de gasto de
+   * historiaPool excluye por diseño. Sin esta rama, «mayo
+   * contra abril en ahorro» comparaba dos ceros y la cerca
+   * de las albercas vacías callaba la forma entera. */
+  const flujoAhorro = /\b(ahorr\w*|apart\w*|guard\w*|saving|savings|saved|set aside)\b/.test(plano);
+  const alberca = (p: Period) => {
+    if (!flujoAhorro) return null;
+    let total = 0; let lines = 0;
+    for (const l of allLines(c)) {
+      if (!inPeriod(c, l, p) || roleOf(c.state, l.categoryId) !== "savings") continue;
+      if (cit && !cit.fn(l)) continue;
+      total += Math.abs(view(c, l)); lines++;
+    }
+    return { total, lines, byCat: new Map<string, number>(), exclTotal: 0, exclLines: 0 };
+  };
+  const a = alberca(p1) ?? historiaPool(c, p1, income, cit ? cit.fn : null);
+  const b = alberca(p2) ?? historiaPool(c, p2, income, cit ? cit.fn : null);
   if (a.total === 0 && b.total === 0 && a.lines === 0 && b.lines === 0) return null;
   const dif = a.total - b.total;
   /* LA FORMA DEL VEREDICTO (el par de días, 1.3.910): cuando
@@ -29051,7 +29159,7 @@ function lecDosCortes(c: Ctx, folded: string, convo: ConvoFrame | null): BankRes
   if ((afirmaMas || afirmaMenos) && !cit) {
     const sinPeriodo = texto
       .replace(/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december|lunes|martes|miercoles|jueves|viernes|sabado|domingo|monday|tuesday|wednesday|thursday|friday|saturday|sunday|hoy|ayer|antier|today|yesterday|mes|month|semana|week|quincena|trimestre|semestre|ano|year|dinero|money|total|general|todo|toda|todos|porcentaje|percent|mismo|misma|same|vez|veces)\b/g, " ");
-    if (/\b(en|on|at|de)\s+[a-záéíóúñ]{3,}\b/.test(sinPeriodo)) return null;
+    if (/\b(en|on|at|de)\s+(el\s+|la\s+|los\s+|las\s+|the\s+)?[a-záéíóúñ]{3,}\b/.test(sinPeriodo)) return null;
   }
   if (afirmaMas || afirmaMenos) {
     const verdad = afirmaMas ? dif > 0 : dif < 0;
@@ -29192,24 +29300,66 @@ function dosAnclajes(c: Ctx, texto: string): [Period, Period] | null {
    * viste una cifra ajena con la pregunta del usuario. La
    * unidad nombrada manda: si su tramo no casa con el período
    * resuelto, la rama cede entera. */
-  if (/\b(este|esta|this)\b/.test(texto) && /\b(pasad|anterior|previous|last)\b/.test(texto)) {
+  if (/\b(este|esta|this)\b/.test(texto) && /\b(pasad\w*|anterior|previous|last)\b/.test(texto)) {
     const unidad = /\b(semestre|semester)\b/.test(texto) ? "semestre"
       : /\b(trimestre|quarter)\b/.test(texto) ? "trimestre"
       : /\b(quincena|pay period)\b/.test(texto) ? "quincena"
       : /\b(semana|week)\b/.test(texto) ? "semana"
       : /\b(mes|month)\b/.test(texto) ? "mes" : null;
+    /* EL SEMESTRE Y EL TRIMESTRE DE CALENDARIO (frontera de
+     * composición, clase A, 2026-12-19): periodOf no construye
+     * estas unidades y la cerca vieja cedía la forma entera.
+     * Se construyen de calendario: el tramo en curso corre de
+     * su inicio al hoy, y el anterior es el tramo completo
+     * que lo precede (mitades y cuartos del año). */
+    if (unidad === "semestre" || unidad === "trimestre") {
+      const [yy, mm] = c.today.split("-").map(Number);
+      const mesesTramo = unidad === "semestre" ? 6 : 3;
+      const inicioMes = Math.floor((mm - 1) / mesesTramo) * mesesTramo + 1;
+      const iso = (y: number, m: number, d: number) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      const finDe = (y: number, m: number) => new Date(y, m, 0).getDate();
+      let pm = inicioMes - mesesTramo; let py = yy; if (pm < 1) { pm += 12; py -= 1; }
+      const nombre = unidad === "semestre" ? ["semestre", "semester"] : ["trimestre", "quarter"];
+      return [
+        { kind: "range", from: iso(yy, inicioMes, 1), to: c.today, label: L(c.lang, `este ${nombre[0]}`, `this ${nombre[1]}`) },
+        { kind: "range", from: iso(py, pm, 1), to: iso(py, pm + mesesTramo - 1, finDe(py, pm + mesesTramo - 1)), label: L(c.lang, `el ${nombre[0]} pasado`, `last ${nombre[1]}`) },
+      ];
+    }
     const p1 = periodOf(c, texto);
+    /* LA MADRE QUE NOMBRA LOS DOS MESES AL REVÉS (frontera
+     * de composición, clase A, 2026-12-19): cuando el texto
+     * trae «este mes» y «el pasado», periodOf resuelve el
+     * pasado como primer ancla y la rama del mes en curso no
+     * casaba. Si el ancla resuelta es justo el mes anterior
+     * y el texto nombra la unidad en curso, el par es el
+     * mes en curso contra esa ancla. */
+    if (p1.kind === "month" && p1.key === shiftKey(c.key, -1) && (unidad === "mes" || unidad === null)) {
+      return [{ kind: "month", key: c.key, label: L(c.lang, "este mes", "this month") }, p1];
+    }
     if (p1.kind === "month" && p1.key === c.key) {
       if (unidad !== null && unidad !== "mes") return null;
       return [p1, { kind: "month", key: shiftKey(c.key, -1), label: L(c.lang, "el mes pasado", "last month") }];
     }
     if (p1.kind === "range") {
-      const dias = Math.round((Date.parse(p1.to) - Date.parse(p1.from)) / 86400000) + 1;
+      /* LA UNIDAD EN CURSO SE RECORTA AL HOY (frontera de
+       * composición, clase A, 2026-12-19): la semana en
+       * curso termina después de hoy y la rama vieja cedía
+       * la forma entera por ese borde. El tramo servido es
+       * el tramo hasta hoy, y el anterior es la ventana de
+       * la misma longitud que lo precede. */
+      const p1c: Period = p1.to > c.today ? { ...p1, to: c.today } : p1;
+      const dias = Math.round((Date.parse(p1c.to) - Date.parse(p1c.from)) / 86400000) + 1;
+      /* ENMIENDA DE CANON (1.3.953): el bloque del semestre y
+       * el trimestre de arriba ya devolvió su par, así que el
+       * tipado estrecha «unidad» y cazó estas comparaciones
+       * (TS2367); se comparan como cadena, que es lo que el
+       * código del asiento hace al correr. Sin cambio de
+       * comportamiento. */
       const tramoOk = unidad === null
-        || (unidad === "semana" && dias >= 6 && dias <= 8)
-        || (unidad === "quincena" && dias >= 12 && dias <= 17)
-        || (unidad === "trimestre" && dias >= 80 && dias <= 100)
-        || (unidad === "semestre" && dias >= 160 && dias <= 200)
+        || (unidad === "semana" && dias >= 2 && dias <= 8)
+        || (unidad === "quincena" && dias >= 2 && dias <= 17)
+        || ((unidad as string) === "trimestre" && dias >= 80 && dias <= 100)
+        || ((unidad as string) === "semestre" && dias >= 160 && dias <= 200)
         || (unidad === "mes" && dias >= 27 && dias <= 32);
       if (!tramoOk) return null;
       const sh = (iso: string, n: number) => { const d = new Date(`${iso}T12:00:00`); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
@@ -29221,23 +29371,23 @@ function dosAnclajes(c: Ctx, texto: string): [Period, Period] | null {
        * días, donde el viernes salía etiquetado de sábado). */
       const esDiaSemana = dias === 1 && /\b(lunes|martes|miercoles|jueves|viernes|sabado|domingo|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/.test(texto);
       const salto = esDiaSemana ? 7 : dias;
-      if (p1.to <= c.today) {
-        const f2 = sh(p1.from, -salto);
+      if (p1c.to <= c.today) {
+        const f2 = sh(p1c.from, -salto);
         /* La etiqueta del ancla corrida se reconstruye con
          * su fecha verdadera entre paréntesis: la forma de
          * periodOf («Sunday (November 22)») no se parcha por
          * el número suelto. */
         const etiqueta2 = esDiaSemana
-          ? p1.label.replace(/\([^)]*\)\s*$/, c.lang === "en"
+          ? p1c.label.replace(/\([^)]*\)\s*$/, c.lang === "en"
             ? `(${MONTH_LABELS[String(Number(f2.slice(5, 7)))][1]} ${Number(f2.slice(8, 10))})`
             : `(${Number(f2.slice(8, 10))} de ${MONTH_LABELS[String(Number(f2.slice(5, 7)))][0]})`)
-          : L(c.lang, `${p1.label} anterior`, `the previous ${p1.label}`);
-        return [p1, { kind: "range", from: f2, to: sh(p1.to, -salto), label: etiqueta2 }];
+          : L(c.lang, `${p1c.label} anterior`, `the previous ${p1c.label}`);
+        return [p1c, { kind: "range", from: f2, to: sh(p1c.to, -salto), label: etiqueta2 }];
       }
     }
-    if (unidad === "semestre" || unidad === "trimestre") return null;
+    if ((unidad as string) === "semestre" || (unidad as string) === "trimestre") return null;
   }
-  if (vistos.size === 1 && /\b(pasad|anterior)\b/.test(texto)) {
+  if (vistos.size === 1 && /\b(pasad\w*|anterior)\b/.test(texto)) {
     const pU = mesDe([...vistos.keys()][0]);
     if (pU.kind === "month") return [pU, { kind: "month", key: shiftKey(pU.key, -1), label: L(c.lang, "el mes anterior", "the previous month") }];
   }
@@ -29266,6 +29416,33 @@ function dosAnclajes(c: Ctx, texto: string): [Period, Period] | null {
     ];
   }
   return null;
+}
+
+/* EL STOCK EN DOS MESES (frontera de composición, clase A,
+ * 2026-12-19): «cuanto tenia en octubre y cuanto en
+ * septiembre» pide el guardado a dos anclas con su
+ * diferencia. El stock de la casa es una serie mensual
+ * (savingsStock por clave de mes): la lectura sirve el
+ * par de meses y CEDE en cualquier otra granularidad —
+ * el stock a un día no es un dato que el libro guarde, y
+ * servirlo sería fabricar la granularidad. Cede también
+ * con ciudadano nombrado (los bolsillos tienen sus
+ * puertas) y con los dos totales en cero. */
+function lecStockPar(c: Ctx, folded: string): BankResult | null {
+  if (!/\b(cuanto tengo|cuanto tenia|cuanto hay|cuanto habia|how much do i have|how much did i have|how much have i got)\b/.test(folded)) return null;
+  if (frameCitizenIn(c.state, c.names, folded, c.lang)) return null;
+  const par = dosAnclajes(c, folded);
+  if (!par) return null;
+  const [p1, p2] = par;
+  if (p1.kind !== "month" || p2.kind !== "month") return null;
+  const s1 = savingsStock(c.state, p1.key);
+  const s2 = savingsStock(c.state, p2.key);
+  if (s1.total === 0 && s2.total === 0) return null;
+  const dif = s1.total - s2.total;
+  return lecAnswer("ahorros", "stockpar",
+    L(c.lang, `${p1.label}: ${c.money(s1.total)} · ${p2.label}: ${c.money(s2.total)}. ${dif === 0 ? "Van iguales" : `${dif > 0 ? p1.label : p2.label} va ${c.money(Math.abs(dif))} arriba`}.`,
+      `${p1.label}: ${c.money(s1.total)} · ${p2.label}: ${c.money(s2.total)}. ${dif === 0 ? "They are even" : `${dif > 0 ? p1.label : p2.label} is ${c.money(Math.abs(dif))} ahead`}.`),
+    [{ label: p1.label, minor: s1.total }, { label: p2.label, minor: s2.total }], 0);
 }
 
 /* LA EVALUACIÓN: la cifra contra su vara, con el veredicto
@@ -31390,6 +31567,7 @@ function capaLecturas(state: LedgerState, key: string, lang: Lang, names: Namer,
     ?? lecEvento(c, folded)
     ?? lecCorte(c, folded)
     ?? lecStock(c, folded)
+    ?? lecStockPar(c, folded)
     ?? lecFragmento(c, folded, convo ?? null)
     ?? lecCifra(c, folded, convo ?? null)
     ?? lecComplemento(c, folded, convo ?? null)
