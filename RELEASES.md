@@ -6926,3 +6926,13 @@ Pieza del traslado (frontera de composición), cerrada por unanimidad (juez, Con
 La pieza: la lectura nueva lecDosDias, tras lecDosCortes en la cascada — un ciudadano resuelto sobre exactamente dos días nombrados («food today and yesterday»), con la costura de sesión para el segundo ciudadano, y las cercas de vecindad: la comparación en su palabra y en su forma discontinua, lo hipotético y la hija del detalle quedan fuera.
 
 La medida que viajó (acta en traslado/frontera-composicion/ACTA-MEDIDA-DOSDIAS.md): banco propio 3 ganadas con 0 perdidas y 0 cambiadas; campo 1.763 a 1.760 con 0 perdidas; la clase D 2 de 14 con 12 silencios debidos; órdenes y no-órdenes en 0; pares {173, 6, 13}; la lectura del juez: su pareja entera en cero. Probado en Canon: el turno solo C1780 («food today and yesterday») sirve por lectura.dosdias el veredicto exacto del asiento: «Food · today (28): $0 · yesterday (27): $0.» Novedades menor 956, tema asesor.
+
+## 1.3.957 — La clase C: la cifra del hecho (2026-12-20)
+
+Pieza del traslado (frontera de composición), cerrada por unanimidad (juez, Constructor y comandante) y portada a Canon como diff de 2 tajadas sobre el ask2 de dosdias, ambas con solo desplazamiento; el puerto se verificó por diff contra el árbol del asiento (5fe81f26): Canon difiere solo en lo suyo y en las enmiendas declaradas.
+
+La pieza: la lectura nueva lecCifraMadre, tras lecRelector en la cascada — la hija desnuda de la cifra («cuanto fue», «how much», conjunto cerrado sin cola) recibe la única cifra del marco de la madre, o la línea que la narración muerta de la madre casa exactamente una vez; sin línea que case, se abstiene.
+
+La medida que viajó (acta en traslado/frontera-composicion/ACTA-MEDIDA-HECHOCIFRA.md): banco propio 3 ganadas con 0 perdidas y 0 cambiadas; campo 1.760 a 1.739 con 0 perdidas; la clase C 1 de 12 con 11 silencios debidos; órdenes y no-órdenes en 0; pares {173, 6, 13}; la lectura del juez: hilo 0, consulta 2 dirimidas de cifra verdadera. Probado en Canon: la pareja C4274 («pague la luz ayer» → «cuanto fue») sirve por lectura.ciframadre el veredicto exacto del asiento: «Fue $45 (Luz).»
+
+Enmienda de Canon, declarada: la familia del marco se compara al tipo BankFamilyId al llamar a lecAnswer (TS2345; en el asiento la familia viajaba sin ese estrechamiento); la comparación es de tipos y en tiempo de corrida la cadena pasa intacta. El tipado de Canon queda en 3. Novedades menor 957, tema asesor.
