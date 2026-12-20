@@ -1,0 +1,21 @@
+export { evaluarConsejos } from './consejos.ts';
+export type {
+  CategoriaVista,
+  CompromisoVista,
+  Consejo,
+  ConsejoCategoriaDisparada,
+  ConsejoCobroDuplicado,
+  ConsejoMetaAtrasada,
+  ConsejoSaldoNegativo,
+  ConsejoTarjetaCercaDelCorte,
+  CuentaVista,
+  DatoFaltante,
+  EntradaConsejos,
+  Falta,
+  HallazgoVista,
+  LineaVista,
+  MetaVista,
+  ResultadoConsejos,
+  TarjetaVista,
+  TipoConsejo,
+} from './tipos.ts';
