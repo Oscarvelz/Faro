@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown, ChevronRight, CircleDashed, Lightbulb, Repeat, Wallet, Waves, X, Zap } from "lucide-react";
+import { ChevronDown, ChevronRight, CircleDashed, Lightbulb, Pencil, Repeat, Wallet, Waves, X, Zap } from "lucide-react";
 import { useFaro } from "./provider";
 import { Hint } from "./hint";
 import { budgetFigures, type BudgetFigure } from "@/lib/faro/budgets";
@@ -28,6 +28,48 @@ const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
  * tope fijado: sin topes no hay tarjeta ni pliegue.
  */
 export function BudgetRows({ rows, lang, names }: { rows: BudgetFigure[]; lang: Lang; names: { cat: (id: string) => string } }) {
+  const { commit, confirm, has } = useFaro();
+  /* El editor de la fila vive bajo los asientos de presupuestos:
+   * su puerta los consulta aquí, y cada verbo del editor los
+   * vuelve a consultar antes de escribir — sin asiento de
+   * presupuestos no hay edición, aunque la fila se vea. */
+  const seatOk = () => has("central.budgets") || has("study.budgets");
+  const canEdit = seatOk();
+  /* LAS PUERTAS DE LA FILA (1.3.962, orden de Oscar): el tope se
+   * edita y se quita AQUÍ, con un toque, sin viajar a Estructura —
+   * el mismo dato que el editor de la tarjeta de categoría
+   * (capMinor / capCurrency sobre la categoría), con un solo
+   * commit. Un tope no tiene archivo: quitarlo es su salida, y se
+   * dice con su confirmación. */
+  const [editId, setEditId] = useState<string | null>(null);
+  const [amt, setAmt] = useState("");
+  const [cur, setCur] = useState("");
+  const openEdit = (f: BudgetFigure) => {
+    setEditId(f.cat.id);
+    setAmt(String(f.capMinor / 100));
+    setCur(f.capCurrency);
+  };
+  const saveEdit = (f: BudgetFigure) => {
+    if (!seatOk()) return;
+    const minor = parseAmount(amt);
+    if (minor === null || minor <= 0) return;
+    const currency = cur === "NIO" || cur === "USD" ? cur : f.capCurrency;
+    commit(
+      (s) => ({ ...s, structure: { ...s.structure, categories: s.structure.categories.map((c) => (c.id === f.cat.id ? { ...c, capMinor: minor, capCurrency: currency } : c)) } }),
+      L(lang, `Presupuesto en ${names.cat(f.cat.id)}`, `Budget on ${names.cat(f.cat.id)}`));
+    setEditId(null);
+  };
+  const removeCap = (f: BudgetFigure) => {
+    if (!seatOk()) return;
+    confirm({
+      title: L(lang, `Quitar el presupuesto de «${names.cat(f.cat.id)}»`, `Remove the budget on "${names.cat(f.cat.id)}"`),
+      body: L(lang, "La categoría deja de tener tope y su gasto deja de contar contra un presupuesto. La categoría y su historia no se tocan.", "The category stops having a cap and its spending stops counting against a budget. The category and its history are untouched."),
+      yes: L(lang, "Quitar el presupuesto", "Remove the budget"),
+      run: () => commit(
+        (s) => ({ ...s, structure: { ...s.structure, categories: s.structure.categories.map((c) => (c.id === f.cat.id ? { ...c, capMinor: undefined, capCurrency: undefined } : c)) } }),
+        L(lang, `Presupuesto quitado de ${names.cat(f.cat.id)}`, `Budget removed from ${names.cat(f.cat.id)}`)),
+    });
+  };
   return (
     <div className="bud-rows">
       {rows.map((f) => {
@@ -42,6 +84,11 @@ export function BudgetRows({ rows, lang, names }: { rows: BudgetFigure[]; lang: 
                   mal; la única ayuda vive en la cabecera y el tema explica
                   cada cifra. */}
               <span className="bud-name">{names.cat(f.cat.id)}</span><Hint topic="presupuestos" />
+              {canEdit ? (
+                <button type="button" className="bud-row-edit" data-anchor="budgets-row-edit" aria-label={L(lang, `Editar el presupuesto de ${names.cat(f.cat.id)}`, `Edit the budget on ${names.cat(f.cat.id)}`)} onClick={() => (editId === f.cat.id ? setEditId(null) : openEdit(f))}>
+                  <Pencil aria-hidden />
+                </button>
+              ) : null}
             </div>
             <div className="bud-track" aria-hidden>
               <b style={{ width: `${Math.max(2, pct)}%`, background: color }} />
@@ -51,12 +98,28 @@ export function BudgetRows({ rows, lang, names }: { rows: BudgetFigure[]; lang: 
               <span className="bud-fig">{L(lang, "de", "of")} <b className="num">{formatMoney(f.capMinor, f.capCurrency, lang)}</b></span>
               {f.over
                 ? <span className="bud-fig">{L(lang, "pasado por", "over by")} <b className="num">{formatMoney(f.overMinor, f.capCurrency, lang)}</b></span>
-                : <span className="bud-fig">{L(lang, "te quedan", "you have left")} <b className="num">{formatMoney(f.leftMinor, f.capCurrency, lang)}</b></span>}
+                : <span className="bud-fig">{L(lang, "Te quedan", "You have left")} <b className="num">{formatMoney(f.leftMinor, f.capCurrency, lang)}</b></span>}
             </p>
             {f.converted ? <p className="bud-note">{L(lang, `Convertido con la tasa anotada en tu libro: ${(f.rateE4 / 10000).toFixed(4).replace(/\.?0+$/, "")} córdobas por dólar.`, `Converted at the rate recorded in your book: ${(f.rateE4 / 10000).toFixed(4).replace(/\.?0+$/, "")} córdobas per dollar.`)}</p> : null}
             {f.uncounted.map((u) => (
               <p key={u.currency} className="bud-note">{L(lang, `Sin contar: ${formatMoney(u.minor, u.currency, lang)} en ${u.currency === "NIO" ? "córdobas" : "dólares"} — tu libro no trae una tasa anotada para convertirlos.`, `Not counted: ${formatMoney(u.minor, u.currency, lang)} in ${u.currency === "NIO" ? "córdobas" : "dollars"} — your book holds no recorded rate to convert them.`)}</p>
             ))}
+            {editId === f.cat.id ? (
+              <div className="bud-row-editor">
+                <span className="bud-add-line">
+                  <input className="field num" data-anchor="budgets-row-amt" inputMode="decimal" value={amt} onChange={(e) => setAmt(e.target.value)} placeholder="0.00" />
+                  <span className="bud-add-curs" role="group" aria-label={L(lang, "Moneda", "Currency")}>
+                    <button type="button" className={(cur || f.capCurrency) === "USD" ? "is-on" : ""} onClick={() => setCur("USD")}>$</button>
+                    <button type="button" className={(cur || f.capCurrency) === "NIO" ? "is-on" : ""} onClick={() => setCur("NIO")}>C$</button>
+                  </span>
+                </span>
+                <span className="bud-add-actions">
+                  <button type="button" className="bud-quiet-btn" data-anchor="budgets-row-remove" onClick={() => removeCap(f)}>{L(lang, "Quitar el presupuesto", "Remove the budget")}</button>
+                  <button type="button" className="bud-quiet-btn" onClick={() => setEditId(null)}>{L(lang, "Cancelar", "Cancel")}</button>
+                  <button type="button" className="bud-chip-cta" data-anchor="budgets-row-save" onClick={() => saveEdit(f)}>{L(lang, "Guardar", "Save")}</button>
+                </span>
+              </div>
+            ) : null}
           </div>
         );
       })}
@@ -131,8 +194,8 @@ export function BudgetsCard() {
         </div>
         <p className="bud-empty">
           {L(lang,
-            "Todavía no tienes presupuestos. Un presupuesto es el tope que le pones a una categoría, por ejemplo cuánto quieres gastar en comida este mes: Faro lleva la cuenta y te dice cuánto te queda.",
-            "You have no budgets yet. A budget is the cap you put on a category, for example how much you want to spend on food this month: Faro keeps the count and tells you how much is left.")}
+            "Todavía no tienes presupuestos: pon un tope a una categoría y Faro te dice cuánto te queda.",
+            "You have no budgets yet: put a cap on a category and Faro tells you how much is left.")}
         </p>
         {topic0?.go ? (
           <button type="button" className="bud-more" data-anchor="budgets-first" onClick={() => goTopic(topic0.id, topic0.go!, "presupuestos")}>
@@ -156,6 +219,10 @@ export function BudgetsCard() {
       <div className="bud-head">
         <Wallet aria-hidden />
         <h2 className="serif">{L(lang, "Presupuestos", "Budgets")}</h2>
+        {/* El número de presupuestos abiertos, en la cabeza
+            (Oscar, 1.3.962): con varios topes, la cuenta se ve sin
+            abrir nada. */}
+        <span className="bud-count num">{rows.length} {L(lang, rows.length === 1 ? "abierto" : "abiertos", rows.length === 1 ? "open" : "open")}</span>
         <span className="bud-head-actions">
           <Hint topic="presupuestos" />
           <button type="button" className="bud-pill" data-anchor="budgets-fold" aria-label={L(lang, open ? "Plegar" : "Desplegar", open ? "Fold" : "Unfold")} onClick={toggle}>
@@ -208,7 +275,7 @@ export function FlexCard() {
               nombre y la barra de la casa en el color de la fila. */}
           <div className="bud-top">
             <span className="bud-name">{label} · {g.count}</span>
-            <span className="bud-left">{left >= 0 ? L(lang, "te quedan", "left") : L(lang, "pasado", "over")} <b className="num">{fmt(Math.abs(left))}</b></span>
+            <span className="bud-left">{left >= 0 ? L(lang, "Te quedan", "Left") : L(lang, "pasado", "over")} <b className="num">{fmt(Math.abs(left))}</b></span>
           </div>
           <div className="bud-track"><b style={{ width: `${pct}%`, background: color }} /></div>
           <p className="bud-figs">
@@ -348,16 +415,22 @@ export function BudgetsChip() {
   const summary = rows.length === 0
     ? L(lang, "Ninguno", "None")
     : rows.length === 1
-      ? `${L(lang, "te quedan", "left")} ${formatMoney(Math.max(0, rows[0].leftMinor), rows[0].capCurrency, lang)}`
+      ? `${L(lang, "Te quedan", "Left")} ${formatMoney(Math.max(0, rows[0].leftMinor), rows[0].capCurrency, lang)}`
       : `${rows.length} ${L(lang, "este mes", "this month")}`;
   return (
     <div className={`bud-chip${open ? " is-open" : ""}`} data-anchor="budgets-chip">
-      <button type="button" className="bud-chip-bar" aria-expanded={open} onClick={toggle}>
-        <span className="bud-chip-ico"><Wallet aria-hidden /></span>
-        <span className="bud-chip-name">{L(lang, "Presupuestos", "Budgets")}</span>
-        <span className="bud-chip-sum num">{summary}</span>
-        <ChevronDown aria-hidden className={open ? "fold-chev is-open" : "fold-chev"} />
-      </button>
+      {/* El párrafo que explicaba el presupuesto salió del cuerpo
+          (Oscar, 1.3.962): vive tras el «?» de la cabeza, en su tema
+          del Manual, y la chip vacía enseña solo su puerta. */}
+      <div className="bud-chip-headrow">
+        <button type="button" className="bud-chip-bar" aria-expanded={open} onClick={toggle}>
+          <span className="bud-chip-ico"><Wallet aria-hidden /></span>
+          <span className="bud-chip-name">{L(lang, "Presupuestos", "Budgets")}</span>
+          <span className="bud-chip-sum num">{summary}</span>
+          <ChevronDown aria-hidden className={open ? "fold-chev is-open" : "fold-chev"} />
+        </button>
+        <Hint topic="presupuestos" />
+      </div>
       {open ? (
         <div className="bud-chip-body">
           {rows.length ? (
@@ -367,13 +440,7 @@ export function BudgetsChip() {
                 <p className="bud-chip-more">{L(lang, `y ${more} más en Estudio`, `and ${more} more in Study`)}</p>
               ) : null}
             </>
-          ) : (
-            <p className="bud-chip-empty">
-              {L(lang,
-                "Un presupuesto es el tope mensual de una categoría. Faro cuenta el gasto contra él y te dice cuánto te queda.",
-                "A budget is a category's monthly cap. Faro counts the spending against it and tells you how much is left.")}
-            </p>
-          )}
+          ) : null}
           {adding ? addForm : addable.length ? (
             <button type="button" className="bud-chip-cta bud-add-door" data-anchor="budgets-add" onClick={() => setAdding(true)}>
               {rows.length ? L(lang, "Añadir un presupuesto", "Add a budget") : L(lang, "Poner mi primer presupuesto", "Set my first budget")}

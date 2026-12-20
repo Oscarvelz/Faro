@@ -163,9 +163,13 @@ test("346 · el anuncio: una sola tarjeta, la grande más nueva sin ver", () => 
   // ENMIENDA 1.3.948: la cadena se mueve — la 948 (LOS SOBRES)
   // nace GRANDE, así que la grande más nueva pasa a ser la 948
   // y la expectativa se re-fija a la verdad del árbol en la 948.
-  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.948");
+  // ENMIENDA 1.3.962: la cadena se mueve — la 962 (LOS SOBRES
+  // BAJO SU CATEGORÍA, el rediseño de Oscar) nace GRANDE, así
+  // que la grande más nueva pasa a ser la 962 y la expectativa
+  // se re-fija a la verdad del árbol en la 962.
+  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.962");
   // Desde la 342 (menor): la grande más nueva del tramo es una sola, no una pila.
-  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.948");
+  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.962");
   // El tramo (seen, current] no incluye lo ya visto ni lo futuro.
   const tramo = newsBetween("1.3.340", "1.3.344").map((n) => n.version);
   assert.deepEqual(tramo, ["1.3.344", "1.3.343", "1.3.342"]);

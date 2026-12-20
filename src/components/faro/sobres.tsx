@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  Archive, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, History, MailOpen, Pencil, Plus, RotateCcw, Trash2, X,
+  Archive, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, History, Lightbulb, MailOpen, Pencil, Plus, RotateCcw, Trash2, X,
 } from "lucide-react";
 import { useFaro } from "./provider";
 import { Hint } from "./hint";
@@ -129,7 +129,7 @@ export function keyToTie(state: LedgerState, key: string): EnvelopeTie | undefin
  * gasto (el ahorro nunca, y la puerta lo dice) y sus subcategorías.
  * Las ocupadas se NOMBRAN con su sobre, nunca se esconden (regla 6):
  * elegir una ocupada no ata nada y la cerca lo dice en el sitio. */
-export function TiePick({ state, lang, names, value, onChange, range, selfEnvelopeId, selfPartId, selfSubId, envCurrency, onSuggest }: {
+export function TiePick({ state, lang, names, value, onChange, range, selfEnvelopeId, selfPartId, selfSubId, envCurrency, onSuggest, scopeCatId }: {
   state: LedgerState;
   lang: Lang;
   names: { cat: (id: string) => string; sub: (id: string) => string };
@@ -141,20 +141,28 @@ export function TiePick({ state, lang, names, value, onChange, range, selfEnvelo
   selfSubId?: string;
   envCurrency: Currency;
   onSuggest?: (minor: number) => void;
+  /** EL ALCANCE BAJO SU CATEGORÍA (1.3.962): cuando el sobre ya
+   * vive bajo una categoría, sus partes se atan solo a las
+   * subcategorías de ESA categoría (o quedan a mano): las partes
+   * son el desglose de su categoría, no de cualquier otra. */
+  scopeCatId?: string;
 }) {
   const [warn, setWarn] = useState("");
   const options = useMemo(() => {
     const out: { id: string; label: string; mark?: React.ReactNode; group?: string }[] = [];
     for (const c of state.structure.categories) {
       if (roleOf(state.structure, c.id) === "savings") continue;
-      const catTie: EnvelopeTie = { kind: "cat", categoryId: c.id };
-      const hit = tieConflict(state, range, catTie, { partId: selfPartId, subId: selfSubId });
-      out.push({
-        id: tieToKey(catTie),
-        label: hit ? `${names.cat(c.id)} · ${L(lang, "en", "in")} «${hit.envelopeName}»` : names.cat(c.id),
-        mark: <PiecePlate small color={categoryColor(c.id, c.color)} icon={namedIconFor(c)} />,
-        group: c.group,
-      });
+      if (!scopeCatId) {
+        const catTie: EnvelopeTie = { kind: "cat", categoryId: c.id };
+        const hit = tieConflict(state, range, catTie, { partId: selfPartId, subId: selfSubId });
+        out.push({
+          id: tieToKey(catTie),
+          label: hit ? `${names.cat(c.id)} · ${L(lang, "en", "in")} «${hit.envelopeName}»` : names.cat(c.id),
+          mark: <PiecePlate small color={categoryColor(c.id, c.color)} icon={namedIconFor(c)} />,
+          group: c.group,
+        });
+      }
+      if (scopeCatId && c.id !== scopeCatId) continue;
       for (const s of c.subs) {
         const subTie: EnvelopeTie = { kind: "sub", categoryId: c.id, subId: s.id };
         const hitSub = tieConflict(state, range, subTie, { partId: selfPartId, subId: selfSubId });
@@ -279,26 +287,62 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
     return [{ id: newEnvelopeId(), name: "", amount: "" }];
   });
   const [fenceMsg, setFenceMsg] = useState("");
+  /* LA CATEGORÍA DEL SOBRE (1.3.962, orden de Oscar): el sobre
+   * nace bajo una categoría elegida o creada en esta misma hoja, y
+   * la sigue de dos maneras: su TOTAL (una sola parte atada a la
+   * categoría, con la cuenta de siempre) o POR PARTES (el desglose
+   * en las subcategorías de esa categoría, en dos pisos). */
+  const esTotalDe = (e: Envelope | null | undefined): boolean =>
+    !!e?.categoryId && e.parts.length === 1 && e.parts[0].tie?.kind === "cat" && e.parts[0].tie.categoryId === e.categoryId;
+  const [catId, setCatId] = useState(editing?.categoryId ?? base?.categoryId ?? "");
+  const [mode, setMode] = useState<"total" | "partes">(esTotalDe(editing ?? base) || (!editing && !base) ? "total" : "partes");
+  const [newCatOpen, setNewCatOpen] = useState(false);
+  const [newCatName, setNewCatName] = useState("");
+  const [newCatGroup, setNewCatGroup] = useState<"fixed" | "variable">("variable");
   if (!state) return null;
   const totalMinor = parseAmount(total) ?? 0;
-  const allocated = parts.reduce((acc, p) => acc + (parseAmount(p.amount) ?? 0), 0);
+  const catOptions = state.structure.categories
+    .filter((c) => roleOf(state.structure, c.id) !== "savings")
+    .map((c) => ({ id: c.id, label: names.cat(c.id), group: c.group, mark: <PiecePlate small color={categoryColor(c.id, c.color)} icon={namedIconFor(c)} /> }));
+  const addCategory = () => {
+    const nm = newCatName.trim();
+    if (!nm) return;
+    const id = `c-${newEnvelopeId().slice(0, 8)}`;
+    commit((s) => ({ ...s, structure: { ...s.structure, categories: [...s.structure.categories, { id, nameKey: "", customName: nm, icon: "Circle", hidden: false, order: 99, group: newCatGroup, role: "", subs: [] }] } }), nm);
+    setCatId(id);
+    setNewCatName("");
+    setNewCatOpen(false);
+  };
+  const allocated = mode === "total" && catId ? totalMinor : parts.reduce((acc, p) => acc + (parseAmount(p.amount) ?? 0), 0);
   const unassigned = totalMinor - allocated;
   const setPart = (id: string, patch: Partial<PartDraft>) => setParts((ps) => ps.map((p) => (p.id === id ? { ...p, ...patch } : p)));
   const save = () => {
     const cleanName = name.trim();
     if (!cleanName || totalMinor <= 0 || from > to) return;
-    const envParts: EnvelopePart[] = parts
-      .filter((p) => p.name.trim() || (parseAmount(p.amount) ?? 0) > 0 || p.tie)
-      .map((p) => ({
-        id: p.id,
-        name: p.name.trim() || (p.tie ? (p.tie.kind === "cat" ? names.cat(p.tie.categoryId) : names.sub(p.tie.subId)) : ""),
-        amountMinor: Math.max(0, parseAmount(p.amount) ?? 0),
-        tie: p.tie,
-        subs: p.subs ?? [],
-      }));
+    if (!editing && !catId) return;
+    // Seguir el TOTAL: el sobre nace con una sola parte atada a su
+    // categoría por el total entero — la cuenta de siempre la sigue
+    // sin código nuevo. Seguir POR PARTES: el desglose de la hoja.
+    const envParts: EnvelopePart[] = mode === "total" && catId
+      ? [{
+          id: (editing ?? base)?.parts.find((p) => p.tie?.kind === "cat" && p.tie.categoryId === catId)?.id ?? newEnvelopeId(),
+          name: names.cat(catId),
+          amountMinor: totalMinor,
+          tie: { kind: "cat", categoryId: catId },
+          subs: [],
+        }]
+      : parts
+        .filter((p) => p.name.trim() || (parseAmount(p.amount) ?? 0) > 0 || p.tie)
+        .map((p) => ({
+          id: p.id,
+          name: p.name.trim() || (p.tie ? (p.tie.kind === "cat" ? names.cat(p.tie.categoryId) : names.sub(p.tie.subId)) : ""),
+          amountMinor: Math.max(0, parseAmount(p.amount) ?? 0),
+          tie: p.tie,
+          subs: p.subs ?? [],
+        }));
     // La cerca de solapes corre sobre el candidato entero antes de
     // crear nada: cada atadura contra el libro y contra sus hermanas.
-    const candidate: Envelope = { id: editing?.id ?? base?.id ?? newEnvelopeId(), name: cleanName, totalMinor, currency: editing?.currency ?? currency, from, to, state: "live", bornFrom: editing?.bornFrom ?? origin?.id, parts: envParts };
+    const candidate: Envelope = { id: editing?.id ?? base?.id ?? newEnvelopeId(), name: cleanName, categoryId: catId || undefined, totalMinor, currency: editing?.currency ?? currency, from, to, state: "live", bornFrom: editing?.bornFrom ?? origin?.id, parts: envParts };
     let sim: LedgerState = { ...state, envelopes: editing ? envelopesOf(state).map((e) => (e.id === editing.id ? candidate : e)) : [...envelopesOf(state), candidate] };
     for (const p of envParts) {
       if (!p.tie) continue;
@@ -311,6 +355,7 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
       // solo commit; sin cambios, la hoja se cierra sin tocar el libro.
       const evs: EnvelopeEvent[] = [];
       if (candidate.name !== editing.name) evs.push(makeEvent(candidate, "renamed", { at: today, fromName: editing.name, toName: candidate.name }));
+      if (candidate.categoryId && candidate.categoryId !== editing.categoryId) evs.push(makeEvent(candidate, "category", { at: today, toName: names.cat(candidate.categoryId) }));
       if (candidate.totalMinor !== editing.totalMinor) evs.push(makeEvent(candidate, "total", { at: today, fromMinor: editing.totalMinor, toMinor: candidate.totalMinor }));
       if (candidate.from !== editing.from || candidate.to !== editing.to) evs.push(makeEvent(candidate, "dates", { at: today, toName: `${candidate.from}/${candidate.to}` }));
       const before = new Map(editing.parts.map((p) => [p.id, p]));
@@ -356,6 +401,46 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
             <span className="lab-head">{L(lang, "Nombre", "Name")}</span>
             <input className="field" data-anchor="sobre-name" value={name} onChange={(e) => setName(e.target.value)} placeholder={L(lang, "Vacaciones", "Vacation")} />
           </label>
+          {/* LA CATEGORÍA (1.3.962): el sobre vive bajo ella; se
+           * elige de la lista o se crea en esta misma hoja. */}
+          <div className="label">
+            <span className="lab-head">{L(lang, "Categoría", "Category")}</span>
+            <ListPick
+              test="sobre-cat"
+              sheetTest="sobre-cat-sheet"
+              title={L(lang, "Categoría", "Category")}
+              value={catId}
+              onChange={setCatId}
+              groups={[{ id: "fixed", label: L(lang, "Fijos", "Fixed") }, { id: "variable", label: L(lang, "Variables", "Variable") }]}
+              options={catOptions}
+            />
+            {newCatOpen ? (
+              <div className="sob-newcat">
+                <span className="bud-add-line">
+                  <input className="field" data-anchor="sobre-newcat-name" value={newCatName} onChange={(e) => setNewCatName(e.target.value)} placeholder={L(lang, "Nombre de la categoría", "Category name")} />
+                  <span className="bud-add-curs" role="group" aria-label={L(lang, "Grupo", "Group")}>
+                    <button type="button" className={newCatGroup === "fixed" ? "is-on" : ""} onClick={() => setNewCatGroup("fixed")}>{L(lang, "Fija", "Fixed")}</button>
+                    <button type="button" className={newCatGroup === "variable" ? "is-on" : ""} onClick={() => setNewCatGroup("variable")}>{L(lang, "Variable", "Variable")}</button>
+                  </span>
+                </span>
+                <span className="bud-add-actions">
+                  <button type="button" className="bud-quiet-btn" onClick={() => setNewCatOpen(false)}>{L(lang, "Cancelar", "Cancel")}</button>
+                  <button type="button" className="bud-chip-cta" data-anchor="sobre-newcat-add" disabled={!newCatName.trim()} onClick={addCategory}>{L(lang, "Añadir", "Add")}</button>
+                </span>
+              </div>
+            ) : (
+              <button type="button" className="sob-add-line" data-anchor="sobre-newcat-door" onClick={() => setNewCatOpen(true)}>
+                <Plus aria-hidden />{L(lang, "Crear una categoría", "Create a category")}
+              </button>
+            )}
+          </div>
+          <div className="label">
+            <span className="lab-head">{L(lang, "Cómo lo sigue", "How it follows it")}</span>
+            <span className="sob-mode" role="group" aria-label={L(lang, "Cómo lo sigue", "How it follows it")}>
+              <button type="button" data-anchor="sobre-mode-total" className={mode === "total" ? "is-on" : ""} onClick={() => setMode("total")}>{L(lang, "El total", "The total")}</button>
+              <button type="button" data-anchor="sobre-mode-partes" className={mode === "partes" ? "is-on" : ""} onClick={() => setMode("partes")}>{L(lang, "Por partes", "By parts")}</button>
+            </span>
+          </div>
           <div className="sob-two">
             <label className="label">
               <span className="lab-head">{L(lang, "Total", "Total")}</span>
@@ -376,6 +461,15 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
             </label>
           </div>
           {editing ? <p className="sob-note">{L(lang, "La moneda es la del nacimiento del sobre y no cambia.", "The currency is the envelope's birth currency and does not change.")}</p> : null}
+          {mode === "total" ? (
+            <div className="bud-context">
+              <span className="bud-context-ico" aria-hidden><Lightbulb /></span>
+              <p>{catId
+                ? L(lang, `El sobre sigue el gasto entero de «${names.cat(catId)}» entre sus fechas.`, `The envelope follows all the spending of "${names.cat(catId)}" between its dates.`)
+                : L(lang, "Elige primero la categoría: el sobre sigue su gasto entero entre sus fechas.", "Pick the category first: the envelope follows all its spending between its dates.")}</p>
+            </div>
+          ) : null}
+          {mode === "partes" ? (
           <div className="sob-parts">
             {parts.map((p) => (
               <div key={p.id} className="sob-part-row">
@@ -390,6 +484,7 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
                   range={{ from, to, envelopeId: base?.id ?? "__nuevo__" }}
                   selfEnvelopeId={base?.id ?? "__nuevo__"} selfPartId={p.id}
                   envCurrency={currency}
+                  scopeCatId={catId || undefined}
                   onSuggest={(minor) => setPart(p.id, { amount: String(minor / 100) })}
                 />
                 {p.originSpent !== undefined && p.originSpent !== null ? (
@@ -405,6 +500,7 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
               <Plus aria-hidden />{L(lang, "Añadir otra parte", "Add another part")}
             </button>
           </div>
+          ) : null}
           {fenceMsg ? <p className="sob-warn">{fenceMsg}</p> : null}
         </div>
         <div className="sob-sumrow num">
@@ -416,7 +512,7 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
         </div>
         <div className="sob-sheet-actions">
           <button type="button" className="bud-quiet-btn" onClick={onClose}>{L(lang, "Cancelar", "Cancel")}</button>
-          <button type="button" className="bud-chip-cta" data-anchor="sobre-save" disabled={!name.trim() || totalMinor <= 0 || from > to} onClick={save}>
+          <button type="button" className="bud-chip-cta" data-anchor="sobre-save" disabled={!name.trim() || totalMinor <= 0 || from > to || (!editing && !catId)} onClick={save}>
             {editing ? L(lang, "Guardar los cambios", "Save the changes") : origin ? L(lang, "Crear la copia", "Create the copy") : L(lang, "Crear el sobre", "Create the envelope")}
           </button>
         </div>
@@ -465,7 +561,7 @@ export function SobreDeleteCard({ env, onClose }: { env: Envelope; onClose: () =
         </div>
         <div className="sob-fork-tray">
           <div className="sob-fork-tray-head"><Archive aria-hidden /><h3>{L(lang, "Archivarlo", "Archive it")}</h3></div>
-          <p>{L(lang, "Deja de contar y se guarda en el Archivo, en la carpeta Presupuestos, con su resumen de cierre. Cuando quieras, vuelve como base de un sobre nuevo.", "It stops counting and is kept in the Archive, in the Budgets folder, with its closing summary. Whenever you want, it comes back as the base of a new envelope.")}</p>
+          <p>{L(lang, "Deja de contar y se guarda en el Archivo con su resumen. Vuelve como base de un sobre nuevo cuando quieras.", "It stops counting and is kept in the Archive with its summary. It comes back as the base of a new envelope whenever you want.")}</p>
           <button type="button" className="bud-quiet-btn" data-anchor="sobre-archive" onClick={archive}>{L(lang, "Archivar el sobre", "Archive the envelope")}</button>
         </div>
         <div className="sob-fork-center">
@@ -476,7 +572,7 @@ export function SobreDeleteCard({ env, onClose }: { env: Envelope; onClose: () =
         </div>
         <div className="sob-fork-tray">
           <div className="sob-fork-tray-head"><Trash2 aria-hidden /><h3>{L(lang, "Eliminarlo para siempre", "Delete it for good")}</h3></div>
-          <p>{L(lang, "Se borra el sobre con sus partes y sus montos. No hay vuelta atrás: queda solo el registro de que existió.", "The envelope is deleted with its parts and amounts. There is no way back: only the record that it existed remains.")}</p>
+          <p>{L(lang, "Se borra con sus partes y sus montos, sin vuelta atrás; queda solo el registro de que existió.", "It is deleted with its parts and amounts, with no way back; only the record that it existed remains.")}</p>
           <button type="button" className="bud-quiet-btn" data-anchor="sobre-destroy" onClick={destroy}>{L(lang, "Eliminar para siempre", "Delete for good")}</button>
         </div>
         <div className="sob-sheet-actions">
@@ -902,13 +998,23 @@ export function useSobreMaintenance() {
 /* ---------- el pliegue de Estudio ---------- */
 
 export function SobresFold() {
-  const { session, lang } = useFaro();
+  const { session, lang, names } = useFaro();
   useSobreMaintenance();
   const [creating, setCreating] = useState(false);
   if (!session) return null;
   const state = session.ledger;
   const live = liveEnvelopesOf(state);
   const closed = closedEnvelopesOf(state);
+  const all = [...live, ...closed];
+  /* LOS SOBRES BAJO SU CATEGORÍA (1.3.962): el pliegue los enseña
+   * agrupados bajo la categoría de cada uno, en el orden del
+   * libro; los nacidos antes de la categoría van al final, como
+   * están. */
+  const catOrder = state.structure.categories.map((c) => c.id);
+  const grouped = catOrder
+    .map((cid) => ({ cid, envs: all.filter((e) => e.categoryId === cid) }))
+    .filter((g) => g.envs.length);
+  const sueltos = all.filter((e) => !e.categoryId || !catOrder.includes(e.categoryId));
   return (
     <section className="card bud-card is-study sob-fold" data-anchor="sobres-fold">
       <div className="bud-head">
@@ -918,15 +1024,23 @@ export function SobresFold() {
           <Hint topic="sobres" />
         </span>
       </div>
-      {!live.length && !closed.length ? (
+      {!all.length ? (
         <p className="bud-empty">
           {L(lang,
-            "Todavía no tienes sobres. Un sobre es un presupuesto con nombre y fechas — el viaje, la fiesta, el mes de diciembre — repartido en partes: Faro vigila que las partes sumen el total y lleva la cuenta de cada una.",
-            "You have no envelopes yet. An envelope is a budget with a name and dates — the trip, the party, the month of December — split into parts: Faro watches that the parts add up to the total and keeps each one's count.")}
+            "Todavía no tienes sobres. Un sobre vive bajo una categoría y sigue su total o sus partes, con sus fechas.",
+            "You have no envelopes yet. An envelope lives under a category and follows its total or its parts, with its dates.")}
         </p>
       ) : null}
-      {live.map((env) => <SobreCard key={env.id} env={env} />)}
-      {closed.map((env) => <SobreCard key={env.id} env={env} />)}
+      {grouped.map((g) => (
+        <div key={g.cid} className="sob-cat-group">
+          <div className="sob-cat-head">
+            <PiecePlate small color={categoryColor(g.cid, state.structure.categories.find((c) => c.id === g.cid)?.color)} icon={namedIconFor(state.structure.categories.find((c) => c.id === g.cid)!)} />
+            <span>{names.cat(g.cid)}</span>
+          </div>
+          {g.envs.map((env) => <SobreCard key={env.id} env={env} />)}
+        </div>
+      ))}
+      {sueltos.map((env) => <SobreCard key={env.id} env={env} />)}
       {/* La puerta de crear vive como línea al pie del pliegue, no
        * como pastilla en la cabeza: en la cabeza se encaramaba
        * sobre la ayuda y las piezas del pliegue (apreciación
@@ -942,7 +1056,7 @@ export function SobresFold() {
 /* ---------- la sección de la chip de Central (§7 y §8) ---------- */
 
 export function SobresChipSection() {
-  const { session, lang, setUi } = useFaro();
+  const { session, lang, setUi, names } = useFaro();
   useSobreMaintenance();
   const [creating, setCreating] = useState(false);
   const [deleting, setDeleting] = useState<Envelope | null>(null);
@@ -969,8 +1083,8 @@ export function SobresChipSection() {
              * y borrar no es editar (Oscar, 1.3.958). */}
             <button type="button" className="sob-chip-go" data-anchor="sobre-chip-go" onClick={goStudy}>
               <PiecePlate small color={envelopeColor(env.id)} icon="MailOpen" />
-              <span className="sob-chip-name">{shortName(env.name)}</span>
-              <span className="sob-chip-left num">{L(lang, "te quedan", "left")} {formatMoney(fig.leftMinor, env.currency, lang)}</span>
+              <span className="sob-chip-name">{shortName(env.name)}{env.categoryId ? <span className="sob-chip-cat"> · {names.cat(env.categoryId)}</span> : null}</span>
+              <span className="sob-chip-left num">{L(lang, "Te quedan", "Left")} {formatMoney(fig.leftMinor, env.currency, lang)}</span>
             </button>
             <button type="button" className="sob-x" aria-label={L(lang, `Borrar «${env.name}»`, `Delete "${env.name}"`)} onClick={() => setDeleting(env)}><X aria-hidden /></button>
           </div>
@@ -1057,22 +1171,22 @@ function SobreArchivedCard({ env }: { env: Envelope }) {
 }
 
 export function SobresArchivoGroup({ anyOther }: { anyOther: boolean }) {
+  void anyOther;
   const { session, lang } = useFaro();
   if (!session) return null;
   const archived = archivedEnvelopesOf(session.ledger);
-  if (!archived.length && !anyOther) return null;
+  /* EL ESPACIO VACÍO NO NACE (Oscar, 1.3.962): la carpeta de
+   * Presupuestos no se enseña hasta que el primer sobre archivado
+   * llega a ella; vacía, se mantiene en silencio. */
+  if (!archived.length) return null;
   return (
     <section className="arch-group" data-anchor="arch-sobres">
       <div className="arch-group-head"><h3>{L(lang, "Presupuestos", "Budgets")}</h3><b>{archived.length}</b></div>
-      {!archived.length ? (
-        <article className="arch-card">
-          <p className="arch-meta">
-            {L(lang,
-              "Aquí viven los sobres que archivas: cada uno con su nombre, su período y su resumen de cierre. Archivar un sobre es su salida blanda al borrarlo, y desde aquí vuelve como base de uno nuevo, con fechas nuevas. Todavía no hay ninguno.",
-              "Here live the envelopes you archive: each with its name, its period and its closing summary. Archiving an envelope is its soft way out when deleting, and from here it comes back as the base of a new one, with new dates. There are none yet.")}
-          </p>
-        </article>
-      ) : archived.map((env) => <SobreArchivedCard key={env.id} env={env} />)}
+      <p className="arch-meta arch-meta-sub">
+        <Lightbulb className="arch-meta-ico" aria-hidden />
+        <span>{L(lang, "Los sobres que archivas viven aquí, con su resumen de cierre.", "The envelopes you archive live here, with their closing summary.")}</span>
+      </p>
+      {archived.map((env) => <SobreArchivedCard key={env.id} env={env} />)}
     </section>
   );
 }

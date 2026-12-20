@@ -356,6 +356,14 @@ export type EnvelopeClose = {
 export type Envelope = {
   id: string;
   name: string;
+  /** LA CATEGORÍA DEL SOBRE (1.3.962, orden de Oscar): el sobre
+   * vive BAJO una categoría del libro, elegido o creado en su
+   * misma hoja de crear, y el menú de presupuestos lo enseña bajo
+   * ella. Sigue su total (una sola parte atada a la categoría) o
+   * sus partes (las subcategorías de esa categoría, en dos pisos).
+   * Aditivo: los sobres nacidos antes no lo traen y quedan como
+   * están; desde la hoja de editar pueden ganar el suyo. */
+  categoryId?: string;
   totalMinor: number;
   currency: Currency;
   /** Rango efectivo, días ISO. Un sobre creado sin tocar fechas guarda
@@ -389,7 +397,7 @@ export type EnvelopeEvent = {
    * también cuando el sobre ya no existe. */
   currency?: Currency;
   at: string;
-  kind: "created" | "renamed" | "total" | "dates" | "part-added" | "part-removed" | "amount" | "sub-amount" | "tie" | "closed" | "archived" | "restored" | "deleted" | "untied";
+  kind: "created" | "renamed" | "total" | "dates" | "part-added" | "part-removed" | "amount" | "sub-amount" | "tie" | "closed" | "archived" | "restored" | "deleted" | "untied" | "category";
   partId?: string;
   partName?: string;
   subId?: string;

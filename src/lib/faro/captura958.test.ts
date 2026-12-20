@@ -55,7 +55,7 @@ describe("captura 958 · contraste y altura de la ventana (lista 1, punto 5)", (
   test("el telón oscurece más y la hoja se despega con borde y sombra", () => {
     assert.ok(css.includes("background: rgba(6, 8, 10, .62)"), "telón al 62%");
     assert.ok(css.includes("box-shadow: 0 18px 50px rgba(0, 0, 0, .5)"), "la hoja lleva su sombra");
-    assert.ok(css.includes('.sob-sheet[data-anchor="sobre-create"] { min-height: min(78dvh, 700px); }'), "la hoja de crear nace con altura");
+    assert.ok(css.includes('.sob-sheet[data-anchor="sobre-create"] { min-height: min(74dvh, 628px); }'), "la hoja de crear nace con altura (su medida la ajustó la 962: la brecha a la mitad, por orden de Oscar)");
   });
 });
 

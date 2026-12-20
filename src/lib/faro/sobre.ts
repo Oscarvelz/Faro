@@ -433,6 +433,7 @@ export function eventPhrase(ev: EnvelopeEvent, lang: string): { fact: string; fi
     case "amount": return { fact: evL(lang, `La parte ${part} cambió`, `The part ${part} changed`), figures: `${money(ev.fromMinor)} → ${money(ev.toMinor)}` };
     case "sub-amount": return { fact: evL(lang, `La subparte ${sub} de ${part} cambió`, `The subpart ${sub} of ${part} changed`), figures: `${money(ev.fromMinor)} → ${money(ev.toMinor)}` };
     case "tie": return { fact: evL(lang, `La atadura de ${part || sub} cambió`, `The tie of ${part || sub} changed`) };
+    case "category": return { fact: evL(lang, `Ahora vive bajo la categoría «${ev.toName ?? ""}»`, `It now lives under the category "${ev.toName ?? ""}"`) };
     case "untied": return { fact: evL(lang, `${part || sub} quedó a mano: su categoría ya no está`, `${part || sub} is by hand now: its category is gone`) };
     case "closed": return { fact: evL(lang, "Se cerró el sobre", "The envelope was closed") };
     case "archived": return { fact: evL(lang, "Se archivó el sobre", "The envelope was archived") };

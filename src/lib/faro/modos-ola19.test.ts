@@ -434,7 +434,10 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // en un solo commit (el paquete F); la cuenta pasa de 2 a 3. (La
   // 705 publicó con esta cuenta sin mover; la suite de la 706 lo cazó
   // y aquí queda asentado.)
-  "components/faro/budgets-card.tsx|commit|inline|—": ["aterrizaje", 3],
+  // 1.3.962: la fila del tope gana dos aterrizajes en línea — el
+  // editor guarda el cap nuevo y el run de «Quitar el presupuesto»
+  // lo retira, cada uno en su commit; la cuenta pasa de 3 a 5.
+  "components/faro/budgets-card.tsx|commit|inline|—": ["aterrizaje", 5],
   // 1.3.948 (Los sobres): las escrituras de sobres.tsx componen el
   // estado desde envelopesOf del vivo dentro del commit — nacen,
   // cambian montos y ataduras, cierran, archivan y vuelven como base
@@ -443,7 +446,9 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // aterrizaje de la misma receta — reemplaza el sobre y añade sus
   // eventos en el mismo commit; la cuenta pasa de 6 a 7.
   "components/faro/sobres.tsx|commit|envelopesOf|—": ["aterrizaje", 7],
-  "components/faro/sobres.tsx|commit|inline|—": ["aterrizaje", 1],
+  // 1.3.962: la hoja de sobres gana el aterrizaje en línea que
+  // crea una categoría sin salir de ella; la cuenta pasa de 1 a 2.
+  "components/faro/sobres.tsx|commit|inline|—": ["aterrizaje", 2],
   // 1.3.501: la misma tarjeta gana el aterrizaje que escribe de
   // verdad — «Programarlo» delega en settleProgramaDrafts (la
   // costura de la casa, la misma del Asesor) y suprime el

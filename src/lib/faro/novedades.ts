@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.962",
+    date: "2026-12-20",
+    level: "grande",
+    topic: "sobres",
+    title: { es: "Los sobres viven bajo su categoría", en: "Envelopes live under their category" },
+    points: {
+      es: [
+        "Al crear un sobre eliges su categoría, o la creas en esa misma pantalla, y eliges cómo lo sigue: por el total de la categoría o por partes, que son sus subcategorías.",
+        "En Estudio, cada sobre se enseña bajo la categoría que lo lleva, y los sobres que ya tenías quedan como están hasta que les des la suya al editarlos.",
+        "Los presupuestos se editan y se quitan desde su propia fila, y las cabezas dicen cuántos tienes abiertos.",
+      ],
+      en: [
+        "When you create an envelope you pick its category, or create it on that same screen, and choose how it follows it: by the category's total, or by parts, which are its subcategories.",
+        "In Study, each envelope shows under the category that carries it, and the envelopes you already had stay as they are until you give them theirs when editing.",
+        "Budgets are edited and removed from their own row, and the headers say how many you have open.",
+      ],
+    },
+  },
+  {
     version: "1.3.961",
     date: "2026-12-20",
     level: "menor",

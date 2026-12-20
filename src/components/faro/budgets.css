@@ -243,3 +243,15 @@
 .qd-head h2.qd-title { white-space: nowrap; }
 [data-theme="tron"] .qd-head h2.qd-title { font-size: .92rem; letter-spacing: .02em; }
 .qd-head h2.qd-title { display: block; }
+
+/* ——— 1.3.962: la cabeza de la chip con su «?», el conteo de
+ * abiertos y el editor del tope en su fila ——— */
+.bud-chip-headrow { display: flex; align-items: center; }
+.bud-chip-headrow .bud-chip-bar { flex: 1; width: auto; min-width: 0; }
+.bud-chip-headrow .ftip.hint { margin-right: 10px; flex: none; }
+.bud-count { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.bud-row-edit { margin-left: auto; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; }
+.bud-row-edit svg { width: 15px; height: 15px; }
+.bud-row-editor { display: grid; gap: 8px; margin-top: 8px; }
+.bud-row-editor .bud-add-line { display: flex; gap: 8px; align-items: stretch; }
+.bud-row-editor .bud-add-line .field { flex: 1; }

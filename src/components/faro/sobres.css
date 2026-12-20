@@ -40,7 +40,12 @@
  * fondo con su borde y su sombra, el telón oscurece más, y la
  * hoja de crear nace con altura de ventana, no de papelito. */
 .sob-sheet { background: var(--surface, #fff); color: var(--fg); width: 100%; max-width: 560px; max-height: 92dvh; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--fg) 22%, transparent); box-shadow: 0 18px 50px rgba(0, 0, 0, .5); }
-.sob-sheet[data-anchor="sobre-create"] { min-height: min(78dvh, 700px); }
+/* La altura de la hoja de crear (1.3.958) dejaba una brecha
+ * grande entre «Añadir otra parte» y la banda de la suma: Oscar
+ * pidió la brecha a la mitad (1.3.962). El tope en píxeles manda:
+ * en el banco la brecha pasó de 63px a ~31px y la hoja conserva
+ * su presencia (628px de suelo en pantallas altas). */
+.sob-sheet[data-anchor="sobre-create"] { min-height: min(74dvh, 628px); }
 .sob-sheet-head { display: flex; align-items: center; gap: 8px; padding: 14px 16px 8px; }
 .sob-sheet-head h2 { flex: 1; margin: 0; font-size: 1.05rem; line-height: 1.25; }
 /* En la hoja de crear el título no empuja: la ayuda queda junto a
@@ -168,3 +173,12 @@
 /* Restaurar desde el Archivo */
 .sob-restore { margin-top: 8px; }
 .sob-restore .arch-acts { margin-top: 8px; }
+
+/* ——— 1.3.962: el sobre bajo su categoría ——— */
+.sob-mode { display: inline-flex; border: 1px solid color-mix(in srgb, var(--bud) 45%, transparent); border-radius: 9px; overflow: hidden; }
+.sob-mode button { padding: .45rem .9rem; cursor: pointer; font: inherit; font-size: .9rem; font-weight: 600; color: var(--muted, #57534e); background: transparent; border: 0; min-height: 40px; }
+.sob-mode button.is-on { color: var(--bud); background: color-mix(in srgb, var(--bud) 14%, transparent); }
+.sob-newcat { display: grid; gap: 8px; margin-top: 8px; }
+.sob-cat-head { display: flex; align-items: center; gap: 8px; margin: 14px 0 2px; font-weight: 600; }
+.sob-cat-head:first-of-type { margin-top: 4px; }
+.sob-chip-cat { color: var(--muted); font-weight: 400; }

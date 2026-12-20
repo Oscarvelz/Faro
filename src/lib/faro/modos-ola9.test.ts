@@ -1005,6 +1005,7 @@ const MANOS_EN_MASA: Record<string, [string, string]> = {
   "components/faro/historial.tsx:askHideSel#1": ["archive.hide-selection", "el apartado de la selección entera: la misma puerta (canRest) gobierna la entrada al modo selección que alimenta la lista"],
   "components/faro/remit-people.tsx:RemitToPick#1": ["remit.manage", "el canal: RemitToPick entrega su manage SOLO bajo has(\"remit.manage\") en el propio archivo (la cura de la ola 16 — antes la entrega no llevaba puerta y la cita era prosa); la hoja dispara solo el onDropMany que esa entrega gobernada le pasó"],
   "components/faro/tray.tsx:TraySheet#1": ["capture.tray", "Captura Ola 1: el descarte de un borrador desde la hoja de la bandeja — el verbo vive dentro de TraySheet y se gobierna por has(\"capture.tray\") consultado en el cuerpo de la propia hoja (canTray), que cierra el descarte; la hoja entera solo se monta bajo el mismo asiento en TrayCard"],
+  "components/faro/budgets-card.tsx:BudgetRows#1": ["central.budgets", "OLA 962: el editor del tope en la fila (guardar y quitar el cap de UNA categoría con map sobre la lista viva dentro del commit) — cada verbo del editor consulta has(\"central.budgets\") || has(\"study.budgets\") en su propio cuerpo (seatOk en BudgetRows) y se niega a escribir sin asiento; la misma consulta cierra el lápiz (canEdit), y la fila solo se monta bajo esos asientos en Central (este archivo) y en Estudio (screens.tsx)"],
 };
 /* OLA 15 (Cara S3) · CITAR NO BASTA: la clasificación se verifica
  * contra el sitio. La caza clasificó la mano de borrado total del kit
