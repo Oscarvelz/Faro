@@ -423,7 +423,9 @@ export function eventPhrase(ev: EnvelopeEvent, lang: string): { fact: string; fi
   switch (ev.kind) {
     case "created": return { fact: evL(lang, "Se creó el sobre", "The envelope was created") };
     case "restored": return { fact: evL(lang, "Volvió desde el archivo, con fechas nuevas", "It came back from the Archive, with new dates") };
-    case "renamed": return { fact: evL(lang, `Se renombró de «${ev.fromName ?? ""}» a «${ev.toName ?? ""}»`, `Renamed from "${ev.fromName ?? ""}" to "${ev.toName ?? ""}"`) };
+    case "renamed": return ev.partId
+      ? { fact: evL(lang, `La parte se renombró de «${ev.fromName ?? ""}» a «${ev.toName ?? ""}»`, `The part was renamed from "${ev.fromName ?? ""}" to "${ev.toName ?? ""}"`) }
+      : { fact: evL(lang, `Se renombró de «${ev.fromName ?? ""}» a «${ev.toName ?? ""}»`, `Renamed from "${ev.fromName ?? ""}" to "${ev.toName ?? ""}"`) };
     case "total": return { fact: evL(lang, "El total cambió", "The total changed"), figures: `${money(ev.fromMinor)} → ${money(ev.toMinor)}` };
     case "dates": return { fact: evL(lang, "Las fechas cambiaron", "The dates changed"), figures: ev.toName ? fmtRangeShort(lang, ev.toName.split("/")[0], ev.toName.split("/")[1] ?? ev.toName) : undefined };
     case "part-added": return { fact: evL(lang, `Se añadió la parte ${part}`, `The part ${part} was added`), figures: money(ev.toMinor) || undefined };

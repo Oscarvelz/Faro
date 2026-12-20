@@ -26,6 +26,7 @@ import {
   Laptop,
   LayoutDashboard,
   Lock,
+  MailOpen,
   Package,
   Palette,
   PawPrint,
@@ -149,6 +150,7 @@ import { forwardRef, useEffect, useState } from "react";
 const MAP: Record<string, LucideIcon> = {
   Archive,
   ArrowDownLeft,
+  MailOpen,
   ArrowLeftRight,
   AudioLines,
   BarChart3,

@@ -30,16 +30,32 @@
 /* La hoja del sobre es VENTANA de la casa: nace centrada en su
  * telón, como manda el registro de ventanas (la 948 la trajo
  * anclada al fondo y la cerca de ventanas la cazó). */
-.sob-scrim { position: fixed; inset: 0; z-index: 90; background: rgba(10, 10, 12, .45); display: flex; align-items: center; justify-content: center; padding: 12px; }
-.sob-sheet { background: var(--surface, #fff); color: var(--fg); width: 100%; max-width: 560px; max-height: 92dvh; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; }
+/* El telón vive en 75, BAJO el selector de la casa (fit-scrim,
+ * 80, que se monta en portal fuera de la hoja): en 90 el
+ * selector «A mano» abría bajo la hoja y no respondía al toque
+ * (Oscar, en su teléfono, 1.3.958). Sobre la cáscara de la app
+ * (máx. 60) sigue mandando. */
+.sob-scrim { position: fixed; inset: 0; z-index: 75; background: rgba(6, 8, 10, .62); display: flex; align-items: center; justify-content: center; padding: 12px; }
+/* Contraste y altura (Oscar, 1.3.958): la ventana se despega del
+ * fondo con su borde y su sombra, el telón oscurece más, y la
+ * hoja de crear nace con altura de ventana, no de papelito. */
+.sob-sheet { background: var(--surface, #fff); color: var(--fg); width: 100%; max-width: 560px; max-height: 92dvh; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--fg) 22%, transparent); box-shadow: 0 18px 50px rgba(0, 0, 0, .5); }
+.sob-sheet[data-anchor="sobre-create"] { min-height: min(78dvh, 700px); }
 .sob-sheet-head { display: flex; align-items: center; gap: 8px; padding: 14px 16px 8px; }
 .sob-sheet-head h2 { flex: 1; margin: 0; font-size: 1.05rem; line-height: 1.25; }
-.sob-sheet-body { overflow-y: auto; padding: 4px 16px 12px; }
-.sob-sheet-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 16px 14px; border-top: 1px solid var(--line, rgba(127, 127, 127, .25)); }
+/* En la hoja de crear el título no empuja: la ayuda queda junto a
+ * la cabecera y la ✕ se va a su esquina con el margen. */
+.sob-sheet-head.is-create h2 { flex: none; }
+.sob-sheet-head.is-create .sob-x { margin-left: auto; }
+.sob-sheet-body { overflow-y: auto; padding: 4px 16px 12px; flex: 1; }
+.sob-sheet-actions { display: flex; justify-content: flex-end; gap: 10px; padding: 12px 16px 16px; border-top: 1px solid var(--line, rgba(127, 127, 127, .25)); }
+.sob-sheet-actions .bud-quiet-btn, .sob-sheet-actions .bud-chip-cta { min-height: 44px; padding-left: 18px; padding-right: 18px; }
 /* Total y fechas van APILADOS: a ancho de teléfono las dos fechas
  * lado a lado ya llenan la fila; junto al total, la segunda fecha
  * se salía de la hoja (medido en el banco de la 948). */
-.sob-two { display: grid; grid-template-columns: 1fr; gap: 10px; }
+/* Aire sobre el bloque: la palabra «Total» quedaba pegada al
+ * campo de arriba (Oscar, 1.3.958). */
+.sob-two { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
 .sob-parts { margin-top: 12px; display: flex; flex-direction: column; gap: 12px; }
 .sob-part-row { border: 1px solid var(--line, rgba(127, 127, 127, .25)); border-radius: 12px; padding: 10px; }
 .sob-part-line { display: flex; gap: 6px; align-items: center; }
@@ -48,9 +64,34 @@
 .sob-add-line { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; font-size: .9rem; color: var(--accent); background: none; border: none; cursor: pointer; }
 .sob-add-line svg { width: 15px; height: 15px; }
 /* La fila de la suma: fija a la vista mientras se escribe (la
- * vigilancia en vivo no es promesa rota). */
-.sob-sumrow { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 10px 16px; border-top: 1px solid var(--line, rgba(127, 127, 127, .25)); background: color-mix(in srgb, var(--accent) 8%, transparent); font-size: .9rem; }
-.sob-sumrow b { font-weight: 600; }
+ * vigilancia en vivo no es promesa rota). Desde la 1.3.958 lee
+ * en tres celdas con su división, como la banda del Archivo:
+ * el nombre pequeño arriba y la cifra debajo (Oscar: mejorar
+ * este apartado). */
+.sob-sumrow { display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 10px 16px 12px; border-top: 1px solid var(--line, rgba(127, 127, 127, .25)); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.sob-sum-cell { display: flex; flex-direction: column; gap: 1px; padding: 0 10px; min-width: 0; }
+.sob-sum-cell:first-child { padding-left: 0; }
+.sob-sum-cell + .sob-sum-cell { border-left: 1px solid color-mix(in srgb, var(--fg) 14%, transparent); }
+.sob-sum-lab { font-size: .74rem; color: var(--muted); white-space: nowrap; overflow: hidden; }
+.sob-sum-cell b { font-weight: 600; font-size: .98rem; white-space: nowrap; }
+.sob-sum-cell.is-over .sob-sum-lab, .sob-sum-cell.is-over b { color: var(--bad); }
+
+/* El campo de fecha y el calendario de la casa (1.3.958): el
+ * botón viste de campo y enseña la fecha en palabras; el
+ * calendario nace centrado en su telón, con el día de hoy en
+ * anillo y el elegido en el acento pleno. */
+.sob-date-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; cursor: pointer; }
+.sob-date-btn svg { width: 17px; height: 17px; color: var(--muted); flex: none; }
+.sob-cal { background: var(--surface, #fff); color: var(--fg); width: min(330px, 94vw); border-radius: 16px; border: 1px solid color-mix(in srgb, var(--fg) 22%, transparent); box-shadow: 0 18px 50px rgba(0, 0, 0, .5); padding: 14px; }
+.sob-cal-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.sob-cal-title { flex: 1; text-align: center; font-size: 1rem; }
+.sob-cal-title::first-letter { text-transform: uppercase; }
+.sob-cal-week { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 4px; }
+.sob-cal-week span { text-align: center; font-size: .72rem; color: var(--muted); padding: 4px 0; }
+.sob-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.sob-cal-day { min-height: 40px; border: 1px solid transparent; background: none; color: var(--fg); font: inherit; font-size: .92rem; border-radius: 999px; cursor: pointer; }
+.sob-cal-day.is-today { border-color: color-mix(in srgb, var(--fg) 45%, transparent); }
+.sob-cal-day.is-sel { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
 
 /* La tarjeta de los dos caminos */
 .sob-fork { padding-bottom: 4px; }
@@ -109,6 +150,12 @@
 
 /* La sección de la chip de Central */
 .sob-chip { margin-top: 12px; border-top: 1px solid var(--line, rgba(127, 127, 127, .25)); padding-top: 10px; }
+/* La ayuda del pliegue va junto a su título, como en la tarjeta
+ * flexible: si el título empuja (flex: 1 de .bud-head h2), la
+ * ayuda cae al borde, bajo los botones flotantes de la esquina
+ * (Oscar, 1.3.958; la ley ya estaba en budgets.css para .is-flex). */
+.bud-card.sob-fold .bud-head h2 { flex: none; }
+.sob-chip-go { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; background: none; border: none; color: inherit; font: inherit; text-align: left; cursor: pointer; padding: 0; }
 .sob-chip-head { display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: .95rem; }
 .sob-chip-head svg { width: 16px; height: 16px; color: var(--accent); }
 .sob-chip-line { display: flex; align-items: center; gap: 8px; padding: 7px 0 0; }

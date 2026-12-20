@@ -439,7 +439,10 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // estado desde envelopesOf del vivo dentro del commit — nacen,
   // cambian montos y ataduras, cierran, archivan y vuelven como base
   // por la puerta ordinaria, cada una con su evento en el mismo commit.
-  "components/faro/sobres.tsx|commit|envelopesOf|—": ["aterrizaje", 6],
+  // 1.3.958: la hoja de editar guarda sus cambios por el séptimo
+  // aterrizaje de la misma receta — reemplaza el sobre y añade sus
+  // eventos en el mismo commit; la cuenta pasa de 6 a 7.
+  "components/faro/sobres.tsx|commit|envelopesOf|—": ["aterrizaje", 7],
   "components/faro/sobres.tsx|commit|inline|—": ["aterrizaje", 1],
   // 1.3.501: la misma tarjeta gana el aterrizaje que escribe de
   // verdad — «Programarlo» delega en settleProgramaDrafts (la

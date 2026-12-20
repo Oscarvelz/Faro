@@ -50,6 +50,27 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.958",
+    date: "2026-12-20",
+    level: "menor",
+    topic: "sobres",
+    title: { es: "Los sobres se dejan editar y estrenan calendario propio", en: "Envelopes can now be edited and get their own calendar" },
+    points: {
+      es: [
+        "Un sobre creado se puede editar: su tarjeta tiene la puerta «Editar» y una sola pantalla cambia el nombre, el total, las fechas y las partes, con cada cambio en el registro.",
+        "Tocar un sobre en la tarjeta de Presupuestos te lleva a su tarjeta en Estudio; borrar sigue siendo su propia puerta.",
+        "Las fechas de los sobres se eligen en un calendario de Faro, con el estilo de la app, en vez del selector del sistema.",
+        "El selector de «A mano» y las categorías ya abre sobre la pantalla de crear, y la ayuda vive junto al título de cada pantalla de sobres.",
+      ],
+      en: [
+        "A created envelope can be edited: its card has an “Edit” door and one screen changes the name, the total, the dates and the parts, with each change in the record.",
+        "Tapping an envelope in the Budgets card takes you to its card in Study; deleting stays its own door.",
+        "Envelope dates are picked on a Faro calendar, in the app's own style, instead of the system picker.",
+        "The “By hand” and category picker now opens over the create screen, and help lives next to each envelope screen's title.",
+      ],
+    },
+  },
+  {
     version: "1.3.957",
     date: "2026-12-20",
     level: "menor",

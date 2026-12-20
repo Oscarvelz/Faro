@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  Archive, ChevronDown, ChevronRight, History, MailOpen, Plus, RotateCcw, Trash2, X,
+  Archive, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, History, MailOpen, Pencil, Plus, RotateCcw, Trash2, X,
 } from "lucide-react";
 import { useFaro } from "./provider";
 import { Hint } from "./hint";
@@ -16,7 +16,7 @@ import {
   suggestedAmount, tieConflict, untieDead,
   type EnvelopeFigure, type PartFigure,
 } from "@/lib/faro/sobre";
-import type { Currency, Envelope, EnvelopeEvent, EnvelopePart, EnvelopeTie, Lang, LedgerState } from "@/lib/faro/types";
+import type { Currency, Envelope, EnvelopeEvent, EnvelopePart, EnvelopeSub, EnvelopeTie, Lang, LedgerState } from "@/lib/faro/types";
 import "./budgets.css";
 import "./sobres.css";
 
@@ -62,6 +62,55 @@ const fmtDay = (lang: string, iso: string): string =>
   new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" }).format(new Date(`${iso.slice(0, 10)}T12:00:00`)).replace(".", "");
 const fmtRange = (lang: string, from: string, to: string): string =>
   from === to ? fmtDay(lang, from) : `${fmtDay(lang, from)} – ${fmtDay(lang, to)}`;
+/* ---------- el calendario de la casa ----------
+ * El selector gris del sistema queda vetado (Oscar, 1.3.958):
+ * las fechas de los sobres se eligen en un calendario con el
+ * vestido de Faro, en ventana centrada como manda la casa. */
+export function SobDateField({ value, onChange, anchor }: { value: string; onChange: (iso: string) => void; anchor?: string }) {
+  const { lang } = useFaro();
+  const [open, setOpen] = useState(false);
+  const [cursor, setCursor] = useState(value.slice(0, 7));
+  const today = todayIso();
+  const cy = Number(cursor.slice(0, 4)), cm = Number(cursor.slice(5, 7));
+  const firstDow = new Date(`${cursor}-01T12:00:00`).getDay();
+  const lead = lang === "es" ? (firstDow + 6) % 7 : firstDow;
+  const daysInMonth = new Date(cy, cm, 0).getDate();
+  const cells: (string | null)[] = [
+    ...Array.from({ length: lead }, () => null),
+    ...Array.from({ length: daysInMonth }, (_, i) => `${cursor}-${pad2(i + 1)}`),
+  ];
+  const monthName = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { month: "long", year: "numeric" }).format(new Date(`${cursor}-01T12:00:00`));
+  const move = (d: number) => {
+    const dt = new Date(cy, cm - 1 + d, 1);
+    setCursor(`${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}`);
+  };
+  const week = lang === "es" ? ["L", "M", "X", "J", "V", "S", "D"] : ["S", "M", "T", "W", "T", "F", "S"];
+  return (
+    <>
+      <button type="button" className="field sob-date-btn" data-anchor={anchor} onClick={() => { setCursor(value.slice(0, 7)); setOpen(true); }}>
+        <span>{fmtDay(lang, value)} {value.slice(0, 4)}</span>
+        <CalendarDays aria-hidden />
+      </button>
+      {open ? (
+        <div className="sob-scrim" role="presentation" onClick={() => setOpen(false)}>
+          <div className="sob-cal" role="dialog" aria-modal="true" data-anchor="sobre-cal" onClick={(e) => e.stopPropagation()}>
+            <div className="sob-cal-head">
+              <button type="button" className="sob-x" aria-label={L(lang, "Mes anterior", "Previous month")} onClick={() => move(-1)}><ChevronLeft aria-hidden /></button>
+              <strong className="sob-cal-title">{monthName}</strong>
+              <button type="button" className="sob-x" aria-label={L(lang, "Mes siguiente", "Next month")} onClick={() => move(1)}><ChevronRight aria-hidden /></button>
+            </div>
+            <div className="sob-cal-week">{week.map((d, i) => <span key={i}>{d}</span>)}</div>
+            <div className="sob-cal-grid">
+              {cells.map((iso, i) => (iso === null
+                ? <span key={i} />
+                : <button key={i} type="button" className={`sob-cal-day num${iso === value ? " is-sel" : ""}${iso === today ? " is-today" : ""}`} onClick={() => { onChange(iso); setOpen(false); }}>{Number(iso.slice(8))}</button>))}
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
+}
 
 /* ---------- la atadura: codificación para el ListPick ---------- */
 
@@ -187,7 +236,7 @@ export function CambiosFold({ state, env, lang }: { state: LedgerState; env: Env
         <div className="sob-change is-seal">
           <p className="sob-change-fact"><span className="sob-change-date">{fmtDay(lang, env.close.closedAt)}</span>{L(lang, "Resumen del cierre", "Closing summary")}</p>
           <p className="sob-change-figs num">
-            {L(lang, "gastado", "spent")} {formatMoney(env.close.spentMinor, env.currency, lang)} {L(lang, "de", "of")} {formatMoney(env.close.totalMinor, env.currency, lang)}
+            {L(lang, "Gastado", "Spent")} {formatMoney(env.close.spentMinor, env.currency, lang)} {L(lang, "de", "of")} {formatMoney(env.close.totalMinor, env.currency, lang)}
           </p>
         </div>
       ) : null}
@@ -197,12 +246,15 @@ export function CambiosFold({ state, env, lang }: { state: LedgerState; env: Env
 
 /* ---------- la pantalla de crear: una sola visita ---------- */
 
-type PartDraft = { id: string; name: string; amount: string; tie?: EnvelopeTie; originSpent?: number | null };
+type PartDraft = { id: string; name: string; amount: string; tie?: EnvelopeTie; originSpent?: number | null; subs?: EnvelopeSub[] };
 
-export function SobreCreateSheet({ origin, birthKind, onClose }: {
+export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
   origin?: Envelope;
   birthKind: "created" | "restored";
   onClose: () => void;
+  /** El modo de editar (1.3.958): la misma hoja abre sobre un
+   * sobre vivo y guarda sus cambios con sus eventos. */
+  editing?: Envelope;
 }) {
   const { session, lang, names, commit } = useFaro();
   const state = session?.ledger ?? null;
@@ -213,12 +265,13 @@ export function SobreCreateSheet({ origin, birthKind, onClose }: {
     return copyAsBase(origin, today, addDays(today, dur));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [origin]);
-  const [name, setName] = useState(base?.name ?? "");
-  const [total, setTotal] = useState(base ? String(base.totalMinor / 100) : "");
-  const [currency, setCurrency] = useState<Currency>(base?.currency ?? (state?.settings.display ?? "USD"));
-  const [from, setFrom] = useState(base?.from ?? monthRangeOf(today).from);
-  const [to, setTo] = useState(base?.to ?? monthRangeOf(today).to);
+  const [name, setName] = useState(editing?.name ?? base?.name ?? "");
+  const [total, setTotal] = useState(editing ? String(editing.totalMinor / 100) : base ? String(base.totalMinor / 100) : "");
+  const [currency, setCurrency] = useState<Currency>(editing?.currency ?? base?.currency ?? (state?.settings.display ?? "USD"));
+  const [from, setFrom] = useState(editing?.from ?? base?.from ?? monthRangeOf(today).from);
+  const [to, setTo] = useState(editing?.to ?? base?.to ?? monthRangeOf(today).to);
   const [parts, setParts] = useState<PartDraft[]>(() => {
+    if (editing) return editing.parts.map((p) => ({ id: p.id, name: p.name, amount: String(p.amountMinor / 100), tie: p.tie, subs: p.subs }));
     if (base && state) {
       const spent = originSpentByPart(state, origin!);
       return base.parts.map((p, i) => ({ id: p.id, name: p.name, amount: String(p.amountMinor / 100), tie: p.tie, originSpent: spent.get(origin!.parts[i].id) ?? null }));
@@ -241,18 +294,46 @@ export function SobreCreateSheet({ origin, birthKind, onClose }: {
         name: p.name.trim() || (p.tie ? (p.tie.kind === "cat" ? names.cat(p.tie.categoryId) : names.sub(p.tie.subId)) : ""),
         amountMinor: Math.max(0, parseAmount(p.amount) ?? 0),
         tie: p.tie,
-        subs: [],
+        subs: p.subs ?? [],
       }));
     // La cerca de solapes corre sobre el candidato entero antes de
     // crear nada: cada atadura contra el libro y contra sus hermanas.
-    const candidate: Envelope = { id: base?.id ?? newEnvelopeId(), name: cleanName, totalMinor, currency, from, to, state: "live", bornFrom: origin?.id, parts: envParts };
-    let sim: LedgerState = { ...state, envelopes: [...envelopesOf(state), candidate] };
+    const candidate: Envelope = { id: editing?.id ?? base?.id ?? newEnvelopeId(), name: cleanName, totalMinor, currency: editing?.currency ?? currency, from, to, state: "live", bornFrom: editing?.bornFrom ?? origin?.id, parts: envParts };
+    let sim: LedgerState = { ...state, envelopes: editing ? envelopesOf(state).map((e) => (e.id === editing.id ? candidate : e)) : [...envelopesOf(state), candidate] };
     for (const p of envParts) {
       if (!p.tie) continue;
       const hit = tieConflict(sim, { from, to, envelopeId: candidate.id }, p.tie, { partId: p.id });
       if (hit) { setFenceMsg(L(lang, `«${p.name}» no puede atarse: ya vive en «${hit.envelopeName}», en la parte «${hit.partName}».`, `"${p.name}" cannot be tied: it already lives in "${hit.envelopeName}", in the part "${hit.partName}".`)); return; }
     }
     sim = sim; // (la simulación solo sirvió a la cerca)
+    if (editing) {
+      // El guardado de la edición: cada cambio con su evento, en un
+      // solo commit; sin cambios, la hoja se cierra sin tocar el libro.
+      const evs: EnvelopeEvent[] = [];
+      if (candidate.name !== editing.name) evs.push(makeEvent(candidate, "renamed", { at: today, fromName: editing.name, toName: candidate.name }));
+      if (candidate.totalMinor !== editing.totalMinor) evs.push(makeEvent(candidate, "total", { at: today, fromMinor: editing.totalMinor, toMinor: candidate.totalMinor }));
+      if (candidate.from !== editing.from || candidate.to !== editing.to) evs.push(makeEvent(candidate, "dates", { at: today, toName: `${candidate.from}/${candidate.to}` }));
+      const before = new Map(editing.parts.map((p) => [p.id, p]));
+      const after = new Map(candidate.parts.map((p) => [p.id, p]));
+      for (const p of candidate.parts) if (!before.has(p.id)) evs.push(makeEvent(candidate, "part-added", { at: today, partId: p.id, partName: p.name }));
+      for (const p of editing.parts) if (!after.has(p.id)) evs.push(makeEvent(candidate, "part-removed", { at: today, partId: p.id, partName: p.name }));
+      for (const p of candidate.parts) {
+        const old = before.get(p.id);
+        if (!old) continue;
+        if (p.name !== old.name) evs.push(makeEvent(candidate, "renamed", { at: today, partId: p.id, partName: p.name, fromName: old.name, toName: p.name }));
+        if (p.amountMinor !== old.amountMinor) evs.push(makeEvent(candidate, "amount", { at: today, partId: p.id, partName: p.name, fromMinor: old.amountMinor, toMinor: p.amountMinor }));
+        if (tieToKey(p.tie) !== tieToKey(old.tie)) evs.push(makeEvent(candidate, "tie", { at: today, partId: p.id, partName: p.name }));
+      }
+      if (evs.length) {
+        commit((s) => ({
+          ...s,
+          envelopes: envelopesOf(s).map((e) => (e.id === editing.id ? candidate : e)),
+          envelopeEvents: [...envelopeEventsOf(s), ...evs],
+        }), cleanName);
+      }
+      onClose();
+      return;
+    }
     commit((s) => ({
       ...s,
       envelopes: [...envelopesOf(s), candidate],
@@ -263,14 +344,17 @@ export function SobreCreateSheet({ origin, birthKind, onClose }: {
   return (
     <div className="sob-scrim" role="presentation" onClick={onClose}>
       <div className="sob-sheet" role="dialog" aria-modal="true" data-anchor="sobre-create" onClick={(e) => e.stopPropagation()}>
-        <div className="sob-sheet-head">
-          <h2 className="serif">{origin ? L(lang, "Usar como base", "Use as a base") : L(lang, "Crear un sobre", "Create an envelope")}</h2>
+        <div className="sob-sheet-head is-create">
+          <h2 className="serif">{editing ? L(lang, "Editar el sobre", "Edit the envelope") : origin ? L(lang, "Usar como base", "Use as a base") : L(lang, "Crear un sobre", "Create an envelope")}</h2>
+          {/* La ayuda junto a la cabecera, no en la esquina: en la
+           * esquina la tapan los botones flotantes (Oscar, 1.3.958). */}
+          <Hint topic="sobres" />
           <button type="button" className="sob-x" aria-label={L(lang, "Cerrar", "Close")} onClick={onClose}><X aria-hidden /></button>
         </div>
         <div className="sob-sheet-body">
           <label className="label">
             <span className="lab-head">{L(lang, "Nombre", "Name")}</span>
-            <input className="field" data-anchor="sobre-name" value={name} onChange={(e) => setName(e.target.value)} placeholder={L(lang, "Viaje a Nicaragua", "Trip to Nicaragua")} />
+            <input className="field" data-anchor="sobre-name" value={name} onChange={(e) => setName(e.target.value)} placeholder={L(lang, "Vacaciones", "Vacation")} />
           </label>
           <div className="sob-two">
             <label className="label">
@@ -278,19 +362,20 @@ export function SobreCreateSheet({ origin, birthKind, onClose }: {
               <span className="bud-add-line">
                 <input className="field num" data-anchor="sobre-total" inputMode="decimal" value={total} onChange={(e) => setTotal(e.target.value)} placeholder="0.00" />
                 <span className="bud-add-curs" role="group" aria-label={L(lang, "Moneda", "Currency")}>
-                  <button type="button" className={currency === "USD" ? "is-on" : ""} onClick={() => setCurrency("USD")}>$</button>
-                  <button type="button" className={currency === "NIO" ? "is-on" : ""} onClick={() => setCurrency("NIO")}>C$</button>
+                  <button type="button" className={currency === "USD" ? "is-on" : ""} disabled={!!editing} onClick={() => setCurrency("USD")}>$</button>
+                  <button type="button" className={currency === "NIO" ? "is-on" : ""} disabled={!!editing} onClick={() => setCurrency("NIO")}>C$</button>
                 </span>
               </span>
             </label>
             <label className="label">
               <span className="lab-head">{L(lang, "Fechas", "Dates")}</span>
               <span className="sob-dates">
-                <input className="field" type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
-                <input className="field" type="date" value={to} onChange={(e) => setTo(e.target.value)} />
+                <SobDateField value={from} onChange={setFrom} anchor="sobre-from" />
+                <SobDateField value={to} onChange={setTo} anchor="sobre-to" />
               </span>
             </label>
           </div>
+          {editing ? <p className="sob-note">{L(lang, "La moneda es la del nacimiento del sobre y no cambia.", "The currency is the envelope's birth currency and does not change.")}</p> : null}
           <div className="sob-parts">
             {parts.map((p) => (
               <div key={p.id} className="sob-part-row">
@@ -323,16 +408,16 @@ export function SobreCreateSheet({ origin, birthKind, onClose }: {
           {fenceMsg ? <p className="sob-warn">{fenceMsg}</p> : null}
         </div>
         <div className="sob-sumrow num">
-          <span>{L(lang, "Total", "Total")} <b>{formatMoney(totalMinor, currency, lang)}</b></span>
-          <span>{L(lang, "Repartido", "Allocated")} <b>{formatMoney(allocated, currency, lang)}</b></span>
+          <span className="sob-sum-cell"><span className="sob-sum-lab">{L(lang, "Total", "Total")}</span><b>{formatMoney(totalMinor, currency, lang)}</b></span>
+          <span className="sob-sum-cell"><span className="sob-sum-lab">{L(lang, "Repartido", "Allocated")}</span><b>{formatMoney(allocated, currency, lang)}</b></span>
           {unassigned >= 0
-            ? <span>{L(lang, "Sin repartir", "Unassigned")} <b>{formatMoney(unassigned, currency, lang)}</b></span>
-            : <span>{L(lang, "Repartido de más por", "Over-allocated by")} <b>{formatMoney(-unassigned, currency, lang)}</b></span>}
+            ? <span className="sob-sum-cell"><span className="sob-sum-lab">{L(lang, "Sin repartir", "Unassigned")}</span><b>{formatMoney(unassigned, currency, lang)}</b></span>
+            : <span className="sob-sum-cell is-over"><span className="sob-sum-lab">{L(lang, "Repartido de más por", "Over-allocated by")}</span><b>{formatMoney(-unassigned, currency, lang)}</b></span>}
         </div>
         <div className="sob-sheet-actions">
           <button type="button" className="bud-quiet-btn" onClick={onClose}>{L(lang, "Cancelar", "Cancel")}</button>
           <button type="button" className="bud-chip-cta" data-anchor="sobre-save" disabled={!name.trim() || totalMinor <= 0 || from > to} onClick={save}>
-            {origin ? L(lang, "Crear la copia", "Create the copy") : L(lang, "Crear el sobre", "Create the envelope")}
+            {editing ? L(lang, "Guardar los cambios", "Save the changes") : origin ? L(lang, "Crear la copia", "Create the copy") : L(lang, "Crear el sobre", "Create the envelope")}
           </button>
         </div>
       </div>
@@ -528,7 +613,7 @@ function PartRow({ state, env, pf, lang, names, expanded, onToggle }: {
         <>
           <div className="bud-track" aria-hidden><b style={{ width: `${Math.max(2, pct)}%`, background: color }} /></div>
           <p className="bud-figs">
-            <span className="bud-fig">{L(lang, "llevas", "you've spent")} <b className="num">{formatMoney(pf.spentMinor, env.currency, lang)}</b></span>
+            <span className="bud-fig">{L(lang, "Llevas", "You've spent")} <b className="num">{formatMoney(pf.spentMinor, env.currency, lang)}</b></span>
             <span className="bud-fig">{L(lang, "de", "of")} <b className="num">{formatMoney(part.amountMinor, env.currency, lang)}</b></span>
             {pf.overMinor > 0
               ? <span className="bud-fig">{L(lang, "pasado por", "over by")} <b className="num">{formatMoney(pf.overMinor, env.currency, lang)}</b></span>
@@ -536,7 +621,7 @@ function PartRow({ state, env, pf, lang, names, expanded, onToggle }: {
           </p>
         </>
       ) : (
-        <p className="bud-figs"><span className="bud-fig">{L(lang, "a mano: guarda su monto, sin conteo", "by hand: it keeps its amount, no count")}</span></p>
+        <p className="bud-figs"><span className="bud-fig">{L(lang, "A mano: guarda su monto, sin conteo.", "By hand: it keeps its amount, no count.")}</span></p>
       )}
       {expanded ? (
         <div className="sob-part-body">
@@ -606,6 +691,7 @@ export function SobreCard({ env }: { env: Envelope }) {
   const [openPart, setOpenPart] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
   const [basing, setBasing] = useState(false);
+  const [editingEnv, setEditingEnv] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [addingPart, setAddingPart] = useState(false);
   const [npName, setNpName] = useState("");
@@ -626,6 +712,9 @@ export function SobreCard({ env }: { env: Envelope }) {
   const doors = (
     <div className="sob-doors">
       {env.state === "live" ? (
+        <button type="button" className="bud-quiet-btn" data-anchor="sobre-edit-door" onClick={() => setEditingEnv(true)}><Pencil aria-hidden />{L(lang, "Editar", "Edit")}</button>
+      ) : null}
+      {env.state === "live" ? (
         <button type="button" className="bud-quiet-btn" data-anchor="sobre-close-now" onClick={() => confirm({
           title: L(lang, `Cerrar «${env.name}» ahora`, `Close "${env.name}" now`),
           body: L(lang, "El sobre se cierra con su resumen sellado: lo planeado contra lo gastado, parte por parte. Un sobre cerrado no se reabre; para seguir, úsalo como base.", "The envelope closes with its sealed summary: planned against spent, part by part. A closed envelope does not reopen; to go on, use it as a base."),
@@ -640,6 +729,7 @@ export function SobreCard({ env }: { env: Envelope }) {
       <button type="button" className="bud-quiet-btn" data-anchor="sobre-use-base" onClick={() => setBasing(true)}><RotateCcw aria-hidden />{L(lang, "Usar como base", "Use as a base")}</button>
       <button type="button" className="bud-quiet-btn" data-anchor="sobre-delete-door" onClick={() => setDeleting(true)}><Trash2 aria-hidden />{L(lang, "Borrar", "Delete")}</button>
       {basing ? <SobreCreateSheet origin={env} birthKind="created" onClose={() => setBasing(false)} /> : null}
+      {editingEnv ? <SobreCreateSheet editing={env} birthKind="created" onClose={() => setEditingEnv(false)} /> : null}
       {deleting ? <SobreDeleteCard env={env} onClose={() => setDeleting(false)} /> : null}
     </div>
   );
@@ -658,7 +748,7 @@ export function SobreCard({ env }: { env: Envelope }) {
             <div key={p.partId} className="sob-seal-row">
               <span>{p.name}</span>
               {p.spentMinor === null
-                ? <span className="num">{L(lang, "a mano", "by hand")} · {formatMoney(p.amountMinor, env.currency, lang)}</span>
+                ? <span className="num">{L(lang, "A mano", "By hand")} · {formatMoney(p.amountMinor, env.currency, lang)}</span>
                 : <span className="num">{formatMoney(p.spentMinor, env.currency, lang)} / {formatMoney(p.amountMinor, env.currency, lang)}{p.spentMinor > p.amountMinor ? ` · +${formatMoney(p.spentMinor - p.amountMinor, env.currency, lang)}` : ""}</span>}
             </div>
           ))}
@@ -727,8 +817,8 @@ export function SobreCard({ env }: { env: Envelope }) {
         )}
         {editDates ? (
           <span className="sob-dates">
-            <input className="field" type="date" value={editDates.from} onChange={(e) => setEditDates({ ...editDates, from: e.target.value })} />
-            <input className="field" type="date" value={editDates.to} onChange={(e) => setEditDates({ ...editDates, to: e.target.value })} />
+            <SobDateField value={editDates.from} onChange={(iso) => setEditDates({ ...editDates, from: iso })} />
+            <SobDateField value={editDates.to} onChange={(iso) => setEditDates({ ...editDates, to: iso })} />
             <button type="button" className="bud-quiet-btn" onClick={saveDates}>{L(lang, "Guardar", "Save")}</button>
           </span>
         ) : (
@@ -874,9 +964,14 @@ export function SobresChipSection() {
         const fig = envelopeFigure(state, env);
         return (
           <div key={env.id} className="sob-chip-line">
-            <PiecePlate small color={envelopeColor(env.id)} icon="MailOpen" />
-            <span className="sob-chip-name">{shortName(env.name)}</span>
-            <span className="sob-chip-left num">{L(lang, "te quedan", "left")} {formatMoney(fig.leftMinor, env.currency, lang)}</span>
+            {/* Tocar la línea lleva a la tarjeta del sobre en
+             * Estudio, donde se edita: la ✕ era la única puerta
+             * y borrar no es editar (Oscar, 1.3.958). */}
+            <button type="button" className="sob-chip-go" data-anchor="sobre-chip-go" onClick={goStudy}>
+              <PiecePlate small color={envelopeColor(env.id)} icon="MailOpen" />
+              <span className="sob-chip-name">{shortName(env.name)}</span>
+              <span className="sob-chip-left num">{L(lang, "te quedan", "left")} {formatMoney(fig.leftMinor, env.currency, lang)}</span>
+            </button>
             <button type="button" className="sob-x" aria-label={L(lang, `Borrar «${env.name}»`, `Delete "${env.name}"`)} onClick={() => setDeleting(env)}><X aria-hidden /></button>
           </div>
         );
@@ -944,8 +1039,8 @@ function SobreArchivedCard({ env }: { env: Envelope }) {
       {restoring ? (
         <div className="sob-restore">
           <span className="sob-dates">
-            <input className="field" type="date" value={from} onChange={(e) => { setFrom(e.target.value); setTo(addDays(e.target.value, dur)); }} />
-            <input className="field" type="date" value={to} onChange={(e) => setTo(e.target.value)} />
+            <SobDateField value={from} onChange={(iso) => { setFrom(iso); setTo(addDays(iso, dur)); }} />
+            <SobDateField value={to} onChange={setTo} />
           </span>
           <div className="arch-acts">
             <button type="button" className="btn secondary" data-anchor="arch-sobre-restore-go" onClick={restore}><RotateCcw aria-hidden />{L(lang, "Crear la copia", "Create the copy")}</button>
