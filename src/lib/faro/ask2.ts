@@ -29012,6 +29012,12 @@ function lecDosCortes(c: Ctx, folded: string, convo: ConvoFrame | null): BankRes
    * los bloques son las mismas. El comportamiento no cambia:
    * la lectura de abajo ya se guardaba con typeof. */
   let textoCit: string | undefined;
+  /* ENMIENDA DE CANON (1.3.954): la misma cura para el
+   * «cadaLadoSolo» del marco2, que el asiento declara con
+   * «var» dentro de su bloque (TS2454); se declara aquí y la
+   * asignación de su bloque es la misma. Su lectura ya se
+   * guardaba con typeof. */
+  let cadaLadoSolo: boolean | undefined;
   /* La raíz «compar» lleva \w*: con la \b final del grupo,
    * «compared», «comparado» y «comparando» nunca casaban y
    * la forma inglesa entera callaba (frontera de
@@ -29028,6 +29034,7 @@ function lecDosCortes(c: Ctx, folded: string, convo: ConvoFrame | null): BankRes
     const m = t.match(/\b(mas|menos|mayor|menor|more|less)\b/);
     return !!m && m.index !== undefined && /\b(que|than|q)\b/.test(t.slice(m.index + m[0].length));
   };
+  var flujoForzado: boolean | null = null;
   if (!MARCA.test(plano) && !lejos(plano)) {
     if (!convo) return null;
     /* LA MINA DE LA MADRE (frontera de composición, clase A,
@@ -29041,7 +29048,32 @@ function lecDosCortes(c: Ctx, folded: string, convo: ConvoFrame | null): BankRes
      * manda en el corte. */
     const madre = normalizeEs(repairGateTypos(foldQ(convo.question)));
     const pideDif = /\b(diferencia|difference)\b/.test(texto);
+    /* LAS PUERTAS DE LA MADRE CONTESTADA (frontera de
+     * composición, segundo asiento, 2026-12-20): la madre
+     * ya sirvió su par por otra puerta y la hija pide la
+     * diferencia en porcentaje, la diferencia por su
+     * cuanto («by how much»), el cada-lado del par de
+     * días, el flujo contrario, o el sentido del par
+     * (quién va arriba, si hubo aumento). Cada puerta mina
+     * la madre por la misma costura; la casa contesta con
+     * las cifras del par, no con un juicio. */
+    const pidePctH = /\b(porcentaje|por ciento|percent|percentage)\b/.test(folded);
+    const pideCuanto = /\b(by how much|how much more|how much less|cuanto mas|cuanto menos)\b/.test(folded);
+    const cadaLado = /\b(cada dia|each day|por dia|per day|dia por dia|day by day)\b/.test(folded);
+    const ganador = (/\b(cual|which|who)\b/.test(folded) && /\b(mas|more|most)\b/.test(folded))
+      || /\b(aumento|subio|bajo|subieron|bajaron|increase|increased|decreased|dropped|rose|went up|went down)\b/.test(folded);
+    const flujoIn = /\b(entradas|ingresos|money in)\b/.test(folded);
+    const flujoOut = /\b(salidas|money out)\b/.test(folded);
+    if (flujoIn) flujoForzado = true;
+    if (flujoOut) flujoForzado = false;
+    cadaLadoSolo = cadaLado && !pideDif && !pideCuanto && !pidePctH && !ganador && !flujoIn && !flujoOut;
     const citHija = frameCitizenIn(c.state, c.names, folded, c.lang);
+    /* Con el flujo mandado por la hija, el ciudadano se
+     * lee de la hija sola: la palabra de flujo de la madre
+     * («salidas») se resuelve como ciudadano contra el
+     * texto combinado y filtra las albercas del flujo
+     * nuevo a cero. */
+    var citFlujo: ReturnType<typeof frameCitizenIn> | undefined = (flujoIn || flujoOut) ? citHija : undefined;
     /* La hija que COMPLETA la comparación («contra el
      * pasado», «compared to last») sobre una madre que era
      * la pregunta: el texto que se mina es el de las dos
@@ -29065,8 +29097,8 @@ function lecDosCortes(c: Ctx, folded: string, convo: ConvoFrame | null): BankRes
       const antes = (pos >= 0 ? folded.slice(0, pos) : "").replace(/\b(y|and|en|in|at|de|el|la|the|a|an|my|mi|that|this|ese|esa)\b/g, " ");
       puertaCit = !/[a-záéíóúñ]{4,}/.test(antes);
     }
-    if (!pideDif && !completa && !(puertaCit && dosAnclajes(c, madre))) return null;
-    texto = completa ? `${madre} ${folded}` : madre;
+    if (!pideDif && !pideCuanto && !pidePctH && !cadaLado && !ganador && !flujoIn && !flujoOut && !completa && !(puertaCit && dosAnclajes(c, madre))) return null;
+    texto = (completa || pidePctH || flujoIn || flujoOut) ? `${madre} ${folded}` : madre;
     plano = texto.normalize("NFD").replace(/[̀-ͯ]/g, "");
     if (!MARCA.test(plano) && !lejos(plano) && !/\b(pasad\w*|anterior|ayer|hoy)\b/.test(texto) && !dosAnclajes(c, texto)) return null;
     textoCit = `${folded} ${texto}`;
@@ -29079,16 +29111,16 @@ function lecDosCortes(c: Ctx, folded: string, convo: ConvoFrame | null): BankRes
      * una cifra que no es la pedida, y el fragmento de la
      * casa sirve esa fila por su puerta. */
     if (!frameCitizenIn(c.state, c.names, textoCit, c.lang)) {
-      let resto = textoCit;
-      /* ENMIENDA DE CANON (1.3.953): FRAME_PERIODS guarda
-       * cadenas, así que en el asiento «p.phrase» era undefined
-       * y la vuelta no cortaba nada (split(undefined) no
-       * corta); el tipado de la casa lo cazó. Se conserva
-       * inerte a propósito, con el tipo dicho: activar la
-       * vuelta sería otra medida, no este puerto. */
-      for (const p of FRAME_PERIODS) resto = resto.split((p as unknown as { phrase: string }).phrase).join(" ");
-      resto = resto.replace(/\b(este|esta|esto|pasado|pasada|anterior|pasados|pasadas|anteriores|this|last|the|that|de|del|en|in|on|at|from|of|y|and|con|sin|por|para|el|la|los|las|un|una|cuanto|cuanta|cuantos|cuantas|how|much|many|did|do|does|gasto|gaste|gastos|gasto|entre|entro|entrado|recibi|recibido|ingreso|ingresos|income|spent|spend|earned|received|got|get|fue|fueron|va|van|subio|subieron|bajo|bajaron|mas|menos|more|less|q|que|than|contra|vs|versus|compar\w*|diferencia|difference)\b/g, " ");
-      if (/\b(en|de|in|on|at|from|of)\s+(el\s+|la\s+|the\s+|my\s+|mi\s+)?[a-záéíóúñ]{3,}\b/.test(textoCit) && /[a-záéíóúñ]{3,}/.test(resto)) return null;
+      /* El vocabulario de la lectura misma (periodos,
+       * flujos, las palabras de las puertas) no es objeto:
+       * la cerca caza el sustantivo de la frase con
+       * preposición que no vive en ese vocabulario. */
+      const VOCAB_MINA = new Set(("enero febrero marzo abril mayo junio julio agosto septiembre setiembre octubre noviembre diciembre january february march april may june july august september october november december lunes martes miercoles jueves viernes sabado domingo monday tuesday wednesday thursday friday saturday sunday mes meses month months semana semanas week weeks quincena quincenas trimestre semestre ano anos year years hoy ayer antier today yesterday manana tomorrow este esta esto ese esa this that last past pasad pasado pasada anterior anteriores dinero money total general todo toda todos gasto gaste gastos entre entro entrado entradas salidas recibi recibido ingreso ingresos income sueldo salario salary wages paycheck spent spend earned received ventas vendi vendio sold sales gane cobre pague compre cada dia dias day days porcentaje percent percentage ciento aumento subio bajo subieron bajaron diferencia difference mismo misma same vez veces flujo entradas salidas corriente cuanto cuanta cuantos cuantas how much many hey hi hello hola buenas gracias thanks please favor").split(" "));
+      let objetoSinResolver = false;
+      for (const m of textoCit.matchAll(/\b(?:en|de|in|on|at|from|of)\s+(?:el\s+|la\s+|los\s+|las\s+|the\s+|my\s+|mi\s+)?([a-záéíóúñ]{3,})\b/g)) {
+        if (!VOCAB_MINA.has(m[1])) { objetoSinResolver = true; break; }
+      }
+      if (objetoSinResolver) return null;
     }
   }
   /* El stock entre anclajes no es un corte de flujo: cede. */
@@ -29117,9 +29149,18 @@ function lecDosCortes(c: Ctx, folded: string, convo: ConvoFrame | null): BankRes
     }
   }
   if (!par) return null;
+  /* LA CERCA DEL CADA-LADO (segundo asiento, 2026-12-20):
+   * «cuanto en cada dia» sobre un par de meses vestiría
+   * totales mensuales por cifras diarias; la puerta solo
+   * sirve sobre un par de días sueltos, donde el par
+   * mismo es el cada-lado. */
+  if (typeof cadaLadoSolo !== "undefined" && cadaLadoSolo
+    && !(par[0].kind === "range" && par[0].from === par[0].to && par[1].kind === "range" && par[1].from === par[1].to)) return null;
   const [p1, p2] = par;
-  const cit = frameCitizenIn(c.state, c.names, typeof textoCit !== "undefined" && textoCit ? textoCit : texto, c.lang);
-  const income = /\b(entro|entraron|ingres|recibi|gane|cobre|ventas|vendi|vendio|vendieron|sold|sales|income|earned|received|came in)\b/.test(texto);
+  const cit = (typeof citFlujo !== "undefined" && citFlujo !== undefined)
+    ? citFlujo
+    : frameCitizenIn(c.state, c.names, typeof textoCit !== "undefined" && textoCit ? textoCit : texto, c.lang);
+  const income = flujoForzado ?? /\b(entro|entraron|ingres|recibi|gane|cobre|ventas|vendi|vendio|vendieron|entradas|sold|sales|income|earned|received|came in)\b/.test(texto);
   /* EL FLUJO DEL AHORRO (frontera de composición, clase A,
    * 2026-12-19): cuando el texto nombra el ahorro como flujo
    * (ahorré, aparté, savings), las albercas cuentan las

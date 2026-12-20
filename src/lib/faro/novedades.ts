@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.954",
+    date: "2026-12-20",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Los seguimientos de una comparación ya contestan", en: "Comparison follow-ups now answer" },
+    points: {
+      es: [
+        "Tras una comparación, seguimientos como «¿en porcentaje?», «¿por cuánto?» o «¿y quién va arriba?» ya no quedan sin respuesta: el Asesor sigue sobre la misma comparación y contesta con sus cifras.",
+      ],
+      en: [
+        "After a comparison, follow-ups like “in percentage?”, “by how much?” or “and who's ahead?” no longer go unanswered: the Advisor stays on the same comparison and answers with its figures.",
+      ],
+    },
+  },
+  {
     version: "1.3.953",
     date: "2026-12-20",
     level: "menor",
