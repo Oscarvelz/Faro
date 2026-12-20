@@ -1,4 +1,4 @@
-import { bookMode, readAdvisor } from "./advisor";
+import { bookMode, readAdvisor, readMonthBase } from "./advisor";
 import { colorFor } from "./colors";
 import { displayName, visibleNamer } from "./defaults";
 import { isRemitLine } from "./remesas";
@@ -1238,7 +1238,8 @@ export function buildAdvice(state: LedgerState, key: string, lang: Lang, names: 
   const perKey = new Map<string, { income: number; baseSurplus: number }>();
   const readKey = (k: string) => {
     let r = perKey.get(k);
-    if (!r) { const x = k === key ? reading : readAdvisor(state, k, lang, names); r = { income: x.income, baseSurplus: x.baseSurplus }; perKey.set(k, r); }
+    // Cura C (faro ligero): los otros meses solo aportan estos dos números; se leen con la lectura corta.
+    if (!r) { r = k === key ? { income: reading.income, baseSurplus: reading.baseSurplus } : readMonthBase(state, k); perKey.set(k, r); }
     return r;
   };
   const paidKeys = keys.filter((k) => readKey(k).income > 0);

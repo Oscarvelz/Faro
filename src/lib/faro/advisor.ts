@@ -6,7 +6,7 @@ import { remitTrend } from "./remesas.ts";
 import { remitByPerson } from "./remit-people.ts";
 import { savingsStock } from "./savings.ts";
 import { cushionOf } from "./funds.ts";
-import { duesWindow } from "./dues.ts";
+import { duesWindow, type DueEntry } from "./dues.ts";
 import { visibleNamer } from "./defaults.ts";
 
 type Namer = {
@@ -315,6 +315,31 @@ function classify(line: Line, state: LedgerState, key: string, income = 0, minor
   return { cls: "essential-fixed", recurrent: true, unconfirmed: false };
 }
 
+/* Cura C (faro ligero): el promedio de meses de buildAdvice solo usa el ingreso y el sobrante base
+ * de cada mes. Esta lectura corta los saca con las mismas expresiones de readAdvisorFresh (mismas
+ * líneas activas, misma classify, mismas sumas en el mismo orden), sin textos, fechas ni pagos.
+ * No depende del idioma, de los nombres ni de la fecha: la lectura completa tampoco los usa para estos dos. */
+export function readMonthBase(state: LedgerState, key: string): { income: number; baseSurplus: number } {
+  const { display, rateE4 } = state.settings;
+  const lines = (state.months[key]?.lines ?? []).filter((line) => line.active);
+  const incomeAll = lines.filter((line) => line.kind.startsWith("income")).reduce((acc, line) => acc + inView(line, display, rateE4), 0);
+  const uniqueFloorMinor = display === "USD" ? 5000 : Number.isFinite(rateE4) && rateE4 > 0 ? Math.round((5000 * rateE4) / 10000) : 0;
+  const kept: number[] = [];
+  for (const line of lines) {
+    if (line.kind.startsWith("income")) continue;
+    const minor = inView(line, display, rateE4);
+    if (!minor) continue;
+    const cls = classify(line, state, key, incomeAll, minor, uniqueFloorMinor).cls;
+    if (cls !== "unique" && cls !== "transfer") kept.push(minor);
+  }
+  const recurrentMinor = kept.reduce((acc, minor) => acc + minor, 0);
+  const incomeLines = lines.filter((line) => line.kind.startsWith("income"));
+  const incomeOf = (kind: Line["kind"]) =>
+    incomeLines.filter((line) => line.kind === kind).reduce((acc, line) => acc + inView(line, display, rateE4), 0);
+  const income = incomeOf("income-fixed") + incomeOf("income-variable");
+  return { income, baseSurplus: income - recurrentMinor };
+}
+
 function goalMinorOf(income: number, pctGoal: number): number {
   return income > 0 ? Math.round((income * pctGoal) / 100) : 0;
 }
@@ -335,6 +360,24 @@ export type BookMode = "esencial" | "ritmo" | "completo";
 export function bookMode(state: LedgerState): BookMode {
   const m = state.settings.mode;
   return m === "esencial" || m === "ritmo" ? m : "completo";
+}
+
+/* Cura B2 de «Faro ligero» (2026-12-18): la ventana de pagos (dues.ts) depende solo del libro,
+ * del horizonte y del día — no del mes que se lee —, y el plan del Asesor lee TODOS los meses del
+ * libro en la misma pasada: cada lectura la recalculaba dos veces sobre el libro entero. En la app
+ * se guarda por objeto-libro (que nunca cambia en su sitio, la misma regla del caché de abajo),
+ * por revisión, horizonte y día; las pruebas (sin window) y las lecturas con `today` fijo la
+ * calculan siempre de nuevo, como siempre. Las listas guardadas solo se leen (filter), jamás se
+ * tocan, y no salen de esta lectura. */
+const duesCache = new WeakMap<LedgerState, Map<string, DueEntry[]>>();
+function duesFor(state: LedgerState, days: number, today: string, shared: boolean): DueEntry[] {
+  if (!shared) return duesWindow(state, days, today);
+  const id = `${days}|${today}|${state.revision}`;
+  let byId = duesCache.get(state);
+  if (!byId) { byId = new Map(); duesCache.set(state, byId); }
+  let hit = byId.get(id);
+  if (!hit) { hit = duesWindow(state, days, today); byId.set(id, hit); }
+  return hit;
 }
 
 /* 1.3.117: in the app the same month is read by the coach, the advice cards, the rules and the Asesor screen in one render;
@@ -611,8 +654,9 @@ function readAdvisorFresh(state: LedgerState, key: string, lang: Lang, names: Na
   // nota de «no hay pagos» necesita saber que el pasado existe (un libro de
   // solo vencidos tiene fechas: ya pasaron, y aconsejar «ponles fecha» era
   // aconsejar lo imposible).
-  const overdue = duesWindow(state, 0, iso(today)).filter((e) => e.on < iso(today));
-  const upcoming = duesWindow(state, 30, iso(today)).filter((e) => e.kind !== "lent" && e.on >= iso(today));
+  const sharedDues = typeof window !== "undefined" && !options.today;
+  const overdue = duesFor(state, 0, iso(today), sharedDues).filter((e) => e.on < iso(today));
+  const upcoming = duesFor(state, 30, iso(today), sharedDues).filter((e) => e.kind !== "lent" && e.on >= iso(today));
   // Ola 2 (BR2-5): la suma cuenta solo lo que tiene cifra — el préstamo entra
   // a la ventana con amt null y ninguna cifra se inventa; si algún pago no la
   // tiene, la frase lo dice en vez de presentar una suma parcial como total.
@@ -1142,8 +1186,12 @@ function readAdvisorFresh(state: LedgerState, key: string, lang: Lang, names: Na
   const when7 = iso(addDays(today, 7));
   const when30 = iso(addDays(today, 30));
   const when90 = iso(addDays(today, 90));
+  // Cura B1 de «Faro ligero» (2026-12-18): la máquina de fechas se arma una vez por lectura,
+  // no en cada fecha (antes se construía de nuevo en cada llamada, dos por frase bilingüe).
+  // Mismo idioma, mismas opciones, misma zona horaria dentro de la lectura: mismo texto.
+  let dayFmt: Intl.DateTimeFormat | null = null;
   const fmtDay = (value: string) =>
-    new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" }).format(
+    (dayFmt ??= new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" })).format(
       new Date(`${value}T12:00:00`),
     );
 

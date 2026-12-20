@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.945",
+    date: "2026-12-19",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Faro guarda y responde más rápido", en: "Faro saves and answers faster" },
+    points: {
+      es: [
+        "Guardar un cambio y pedirle una lectura al Asesor ahora tarda menos, sobre todo en libros con muchos meses. Nada cambia en tus cifras ni en lo que el Asesor responde: solo llega antes.",
+      ],
+      en: [
+        "Saving a change and asking the Advisor for a reading now takes less time, especially in books with many months. Nothing changes in your figures or in what the Advisor answers: it just arrives sooner.",
+      ],
+    },
+  },
+  {
     version: "1.3.944",
     date: "2026-12-19",
     level: "menor",

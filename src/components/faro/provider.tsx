@@ -1041,8 +1041,13 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
     // libro guardado se lee del mismo crudo ya en la mano; si no valida
     // en profundidad, el contenido es null y el veredicto juzga solo
     // por el sello, como siempre.
+    // Cura A de «Faro ligero» (2026-12-18): el veredicto solo mira el contenido en la ventana de
+    // igual revisión (guardado = base = sesión); fuera de ella lo ignora, así que el libro guardado
+    // se lee y se valida en profundidad solo ahí. El sello sale de la misma lectura (storedRevision
+    // recuerda el último crudo).
     let storedLedger: LedgerState | null = null;
-    if (storedRaw) {
+    const storedRevNow = storedRevision(storedRaw);
+    if (storedRaw && storedRevNow !== null && storedRevNow === baseRevRef.current && session.ledger.revision === baseRevRef.current) {
       try {
         const p = JSON.parse(storedRaw) as { ledger?: unknown };
         storedLedger = isLedgerDeep(p.ledger) ? (p.ledger as LedgerState) : null;

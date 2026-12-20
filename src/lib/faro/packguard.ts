@@ -116,12 +116,22 @@ export function quarantinePack(store: PackStorage, uid: string, opts: { force?: 
 /** El sello de revisión de un crudo de pack; null si no se puede leer. */
 export function storedRevision(raw: string | null | undefined): number | null {
   if (!raw) return null;
+  // Cura A de «Faro ligero» (2026-12-18): el guardado pregunta el sello del MISMO crudo dos veces
+  // seguidas; la respuesta depende solo del texto, así que la segunda vez se responde sin volver a
+  // leer el libro entero. La comparación es por contenido: un texto igual da el mismo sello.
+  if (raw === lastRaw) return lastRev;
+  let rev: number | null;
   try {
     const pack = JSON.parse(raw) as { ledger?: Partial<LedgerState> };
     const r = pack?.ledger?.revision;
-    return typeof r === "number" && Number.isFinite(r) ? r : null;
-  } catch { return null; }
+    rev = typeof r === "number" && Number.isFinite(r) ? r : null;
+  } catch { rev = null; }
+  lastRaw = raw;
+  lastRev = rev;
+  return rev;
 }
+let lastRaw: string | null = null;
+let lastRev: number | null = null;
 
 export type TabVerdict = "write" | "adopt" | "surface";
 
