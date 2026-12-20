@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.957",
+    date: "2026-12-20",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El «¿cuánto fue?» tras un pago ya contesta", en: "“How much was it?” after a payment now answers" },
+    points: {
+      es: [
+        "Si cuentas un pago y luego preguntas solo «¿cuánto fue?», el Asesor ya no pierde la cifra: contesta con el monto de ese pago, leído de tu libro.",
+      ],
+      en: [
+        "If you mention a payment and then ask just “how much was it?”, the Advisor no longer loses the figure: it answers with that payment's amount, read from your book.",
+      ],
+    },
+  },
+  {
     version: "1.3.956",
     date: "2026-12-20",
     level: "menor",

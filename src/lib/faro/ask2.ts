@@ -29297,6 +29297,55 @@ function diasEn(c: Ctx, texto: string): { iso: string; label: string; idx: numbe
  * días. Las cercas de la casa: el ciudadano que no
  * resuelve no se viste, y las dos albercas vacías son
  * silencio debido. */
+/* LA CIFRA DEL HECHO (frontera de composición, clase
+ * C, 2026-12-20): la madre narra un movimiento o lo
+ * sirve con su cifra en el marco, y la hija pregunta
+ * desnuda «cuanto fue» — y moría, porque la pregunta
+ * desnuda no hereda la cifra. La lectura sirve la
+ * cifra de la madre: si el marco trae piezas con una
+ * sola cifra, esa; si la madre murió narrando, la mina
+ * resuelve el ciudadano y el día de la narración y
+ * sirve la línea que casa, solo si casa exactamente
+ * una. Sin línea que case se abstiene: la ausencia del
+ * hecho es de las lecturas del hecho, no de esta
+ * costura. */
+function lecCifraMadre(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
+  if (!convo) return null;
+  /* SOLO la pregunta desnuda ENTERA: la hija que trae
+   * cola («cuanto me falta», «cuanto para la navidad»,
+   * «cuanto y cuanto me falta») pregunta OTRA cosa y la
+   * cifra de la madre la vestiría — la primera pareja
+   * entera lo cazó en 58 filas. El conjunto es cerrado. */
+  const desnuda = folded.replace(/^[¿?¡!.,\s]+|[¿?¡!.,\s]+$/g, "").replace(/^(y|and)\s+/, "");
+  if (!/^(cuanto fue|de cuanto fue|cuanto es|cuanto era|de cuanto era|cuanto|cuanto le di|how much|how much was it|what was it)$/.test(desnuda)) return null;
+  const piezas = convo.pieces ?? [];
+  const cifras = [...new Set(piezas.map((p) => p.minor))];
+  if (piezas.length > 0 && cifras.length === 1) {
+    const p0 = piezas[0];
+    /* ENMIENDA DE CANON (1.3.957): la familia del marco
+     * viaja como cadena en ConvoFrame y lecAnswer pide el
+     * tipo BankFamilyId (TS2345 en el tipado de la casa);
+     * la comparación es de tipos: en tiempo de corrida la
+     * cadena pasa intacta, como en el asiento. */
+    return lecAnswer((convo.family ?? "historia") as BankFamilyId, "ciframadre",
+      L(c.lang, `Fue ${c.money(cifras[0])} (${p0.label}).`, `It was ${c.money(cifras[0])} (${p0.label}).`),
+      piezas, piezas.length);
+  }
+  if (piezas.length > 0) return null;
+  /* La madre muerta que narra: su ciudadano y su día. */
+  const madre = normalizeEs(repairGateTypos(foldQ(convo.question)));
+  const cit = frameCitizenIn(c.state, c.names, madre, c.lang);
+  if (!cit) return null;
+  const dias = diasEn(c, madre);
+  const lineas = allLines(c).filter((l) => cit.fn(l));
+  const enDia = dias.length > 0 ? lineas.filter((l) => dias.some((d) => (l.bookedOn ?? `${l.monthKey}-01`) === d.iso)) : lineas;
+  const montos = [...new Set(enDia.map((l) => Math.abs(view(c, l))))];
+  if (enDia.length === 0 || montos.length !== 1) return null;
+  return lecAnswer("historia", "ciframadre",
+    L(c.lang, `Fue ${c.money(montos[0])} (${cit.display}).`, `It was ${c.money(montos[0])} (${cit.display}).`),
+    [{ label: cit.display, minor: montos[0] }], enDia.length);
+}
+
 function lecDosDias(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
   /* La marca de comparación es de doscortes, aunque
    * doscortes se abstenga: esta lectura no sirve un par
@@ -31819,6 +31868,7 @@ function capaLecturas(state: LedgerState, key: string, lang: Lang, names: Namer,
     ?? lecRanura(c, folded, convo ?? null)
     ?? lecVeredicto(c, folded, convo ?? null)
     ?? lecRelector(c, folded, convo ?? null)
+    ?? lecCifraMadre(c, folded, convo ?? null)
     ?? lecEjes(c, folded, convo ?? null, raw)
     ?? lecEjesSolo(c, folded, convo ?? null, raw)
     ?? lecVerifHilo(c, folded, convo ?? null)
