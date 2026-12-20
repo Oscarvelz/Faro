@@ -1,7 +1,7 @@
 import type { CasoBanco } from './tipos.ts';
 
 /**
- * El banco de los cinco consejos deterministas: 19 casos con la salida
+ * El banco de los cinco consejos deterministas: 21 casos con la salida
  * esperada fijada a mano, contra la ESPECIFICACION.md de esta carpeta.
  * Todos los nombres son inventados y todas las cifras son de juguete.
  * El dia de la pregunta en todos los casos es 2026-12-20.
@@ -279,6 +279,36 @@ export const CASOS: readonly CasoBanco[] = [
       consejos: [],
       faltas: [{ dato: 'tarjeta', indice: 0, detalle: 'Fijada por el banco: dato e indice; el texto lo pone la pieza.' }],
       conteos: { ...SIN },
+    },
+  },
+  {
+    id: 'tarjeta-corte-ajustado-noviembre',
+    descripcion: 'El corte guardado es el 31 y el mes de la pregunta es noviembre, que no lo tiene: el corte cae el 30, a tres dias, y dispara con esa fecha. Llego con la v1.1, con la direccion del Juez al cerrar la v1: la regla del corte ajustado declarada y cumplida por la cuenta, fijada por fin en un caso de mes corto.',
+    entrada: {
+      hoy: '2026-11-27',
+      tarjetas: [{ cuenta: 'Tarjeta Zulu', diaCorte: 31, saldo: 300 }],
+    },
+    esperado: {
+      consejos: [
+        { tipo: 'tarjeta_cerca_del_corte', cuenta: 'Tarjeta Zulu', saldo: 300, fechaCorte: '2026-11-30', diasParaCorte: 3 },
+      ],
+      faltas: [],
+      conteos: { ...SIN, disparados: 1, tarjetaCercaDelCorte: 1 },
+    },
+  },
+  {
+    id: 'tarjeta-corte-ajustado-febrero',
+    descripcion: 'El corte guardado es el 31 y el mes de la pregunta es febrero de 2027, que no es bisiesto: el corte cae el 28, a tres dias, y dispara con esa fecha.',
+    entrada: {
+      hoy: '2027-02-25',
+      tarjetas: [{ cuenta: 'Tarjeta Zulu', diaCorte: 31, saldo: 120 }],
+    },
+    esperado: {
+      consejos: [
+        { tipo: 'tarjeta_cerca_del_corte', cuenta: 'Tarjeta Zulu', saldo: 120, fechaCorte: '2027-02-28', diasParaCorte: 3 },
+      ],
+      faltas: [],
+      conteos: { ...SIN, disparados: 1, tarjetaCercaDelCorte: 1 },
     },
   },
   {

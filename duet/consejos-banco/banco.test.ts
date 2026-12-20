@@ -5,8 +5,8 @@ import { CASOS } from './banco.ts';
 import { verificarBanco, verificarCaso } from './verificar.ts';
 
 describe('el banco de los cinco consejos', () => {
-  test('los 19 casos recomputan exactos contra lo fijado a mano', () => {
-    assert.equal(CASOS.length, 19);
+  test('los 21 casos recomputan exactos contra lo fijado a mano', () => {
+    assert.equal(CASOS.length, 21);
     assert.deepEqual(verificarBanco(CASOS), []);
   });
 

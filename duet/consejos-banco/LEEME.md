@@ -4,13 +4,15 @@
 
 **Nota de origen.** Lo construyó el relevo de la casa de la línea Duet (Círculo ❄️), por la cola declarada por el comandante el 2026-12-20, como preparación del parque de los consejos. **Su fecha de revisión es la llegada del paquete de integridad**: el banco deja los consejos listos para construirse ese día, sin construirlos hoy.
 
+**Nota de la v1.1.** El banco trae los dos casos del corte ajustado al mes corto, por la dirección del Juez · Círculo ❄️ al cerrar la v1, adelantados por la cola del comandante antes de que el parque se construya: el corte guardado en 31 cae el 30 de noviembre y el 28 de febrero, y dispara con esa fecha. Los 19 de la v1 quedaron intactos; la especificación y la cuenta no cambiaron, porque la regla ya estaba declarada y cumplida: lo que faltaba era el caso que la fija.
+
 ## Contenido
 
 - `ESPECIFICACION.md`: la especificación entera: entrada, salida, los cinco consejos con sus cercas, las cercas generales, lo que falta por consejo y el banco.
 - `tipos.ts`: las formas de la entrada (proyecciones de las salidas de los módulos cerrados, y las dos formas que aún no existen) y de la salida.
-- `banco.ts`: 19 casos con la salida esperada fijada a mano. Todos los nombres son inventados y todas las cifras son de juguete. El día de la pregunta de los casos es 2026-12-20.
+- `banco.ts`: 21 casos con la salida esperada fijada a mano. Todos los nombres son inventados y todas las cifras son de juguete. El día de la pregunta de los casos es 2026-12-20, salvo los dos del corte ajustado, que preguntan en noviembre y en febrero porque su caso es el mes corto.
 - `verificar.ts`: la cuenta de referencia del banco. Recomputa cada caso desde la especificación, sin leer el esperado. No es la pieza futura: su único oficio es que el banco no se contradiga a sí mismo.
-- `banco.test.ts`: la suite del banco: los 19 casos exactos, que los cinco consejos de la ley tienen su caso de disparo, y los invariantes de conteo.
+- `banco.test.ts`: la suite del banco: los 21 casos exactos, que los cinco consejos de la ley tienen su caso de disparo, y los invariantes de conteo.
 - `index.ts`: la entrada pública del banco.
 
 ## Decisiones, tomadas por esta mano y declaradas aquí
@@ -24,7 +26,7 @@
 
 ## Pruebas
 
-`banco.test.ts`, 5 de 5 al momento de entregar con `node --test`: los 19 casos recomputan exactos contra lo fijado a mano, los cinco consejos tienen su disparo, y los conteos cuadran. Tipos en estricto sin errores.
+`banco.test.ts`, 5 de 5 al momento de entregar esta v1.1 con `node --test`: los 21 casos recomputan exactos contra lo fijado a mano, los cinco consejos tienen su disparo, y los conteos cuadran. Tipos en estricto sin errores.
 
 ## Huecos declarados
 
