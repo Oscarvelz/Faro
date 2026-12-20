@@ -48,7 +48,7 @@ export interface Meta {
 export type DatoFaltante =
   /** Una declaracion sin nombre de meta, o vacio. */
   | 'nombre'
-  /** Una declaracion cuya fecha de inicio no tiene la forma o no es una fecha real. */
+  /** Una declaracion cuya fecha de inicio no tiene la forma o no es una fecha real, o un apartado cuya fecha tiene la forma y no es una fecha real (cerca 8). */
   | 'fecha'
   /** Una declaracion sin plazo, con un plazo que no es fecha real, o con un plazo que no es posterior al inicio. */
   | 'plazo'

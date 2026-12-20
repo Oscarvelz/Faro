@@ -108,6 +108,11 @@ export function calcularMetas(libro: readonly Linea[]): ResultadoMetas {
       faltas.push({ dato: 'meta', linea: indice, detalle: `El apartado de la linea ${indice} nombra una meta que el libro no declara; no se aplico.` });
       return;
     }
+    const fecha = String(linea.fecha ?? '').slice(0, 10);
+    if (FORMA_FECHA.test(fecha) && !esFechaReal(fecha)) {
+      faltas.push({ dato: 'fecha', linea: indice, detalle: `La fecha del apartado de la linea ${indice} no es una fecha real; no se aplico.` });
+      return;
+    }
     if (typeof linea.monto !== 'number' || !Number.isFinite(linea.monto)) {
       faltas.push({ dato: 'monto', linea: indice, detalle: `El monto del apartado de la linea ${indice} no es un numero finito; no se aplico.` });
       return;

@@ -6,6 +6,8 @@
 
 **Nota de la v1.1.** La cerca 1 se alineó con la redacción del banco de consejos, por la dirección del Juez · Círculo ❄️ al verificar la v1: el plazo debe ser posterior al inicio; un plazo igual al inicio no entra y sale por su falta `plazo`, porque lo que no se puede medir se nombra donde nace. El caso `plazo-igual-al-inicio` lo fija; los 12 de la v1 quedaron intactos.
 
+**Nota de la v1.2.** El banco adverso de este lector (`duet/metas-banco-adverso`, sellado) nombró un hueco: la especificación fijaba las fechas de la declaración y ninguna del apartado, así que un apartado de fecha imposible se aplicaba. El Juez · Círculo ❄️ lo falló y el comandante lo firmó: la cerca 8 lo cierra, el apartado de fecha imposible no entra y se nombra por su falta `fecha`, bajo la misma ley que los dos módulos cargan. El caso `apartado-fecha-imposible` la fija; los 13 de la v1.1 quedaron intactos.
+
 ## Qué hace
 
 `leerMetas(libro)`: lee las metas del libro y entrega, por cada una, su nombre, su objetivo, lo apartado hacia ella, su inicio, su plazo y su moneda, en la forma que el banco de consejos espera. Una meta se declara con una línea de tipo `meta` (nombre en su campo `meta`, objetivo en su monto, inicio en su fecha, límite en su campo `plazo`) y se aparta hacia ella con líneas de `ahorro` que la nombran en el mismo campo. Todo lo que no se pudo leer sale nombrado en `faltas`, con su dato y su línea.
@@ -14,10 +16,10 @@
 
 - `ESPECIFICACION.md`: la especificación entera: qué es una meta en el libro, la salida, las siete cercas y la frontera con el banco de consejos, la liquidez y el auditor.
 - `tipos.ts`: las formas de la entrada y la salida, con los dos añadidos declarados sobre la línea plana (`meta` y `plazo`).
-- `banco.ts`: el banco: 13 casos con la salida esperada fijada a mano, al centavo. Todos los nombres son inventados y todos los libros son de juguete.
+- `banco.ts`: el banco: 14 casos con la salida esperada fijada a mano, al centavo. Todos los nombres son inventados y todos los libros son de juguete.
 - `verificar.ts`: la cuenta de referencia del banco. Recomputa cada caso desde la especificación, sin leer el esperado. No es el módulo.
 - `metas.ts`: el módulo.
-- `banco.test.ts`: la suite del banco: los 13 casos recomputan exactos contra lo fijado a mano, con sus invariantes y la pureza de la cuenta.
+- `banco.test.ts`: la suite del banco: los 14 casos recomputan exactos contra lo fijado a mano, con sus invariantes y la pureza de la cuenta.
 - `metas.test.ts`: la suite del módulo: la batería del banco exacta (cifras, conteos y faltas por dato y línea; los textos son del módulo y ninguno sale vacío) y la pureza.
 - `index.ts`: la entrada pública.
 
@@ -36,4 +38,4 @@
 
 ## Pruebas
 
-`banco.test.ts`, 5 de 5, y `metas.test.ts`, 4 de 4, al momento de entregar esta v1.1 con `node --test`: el banco se sostiene contra su especificación y el módulo da la batería exacta, los 13 casos. Tipos en estricto sin errores.
+`banco.test.ts`, 5 de 5, y `metas.test.ts`, 4 de 4, al momento de entregar esta v1.2 con `node --test`: el banco se sostiene contra su especificación y el módulo da la batería exacta, los 14 casos. Tipos en estricto sin errores.
