@@ -6,18 +6,20 @@
 
 **Nota de la v1.1.** La v1 (rama `duet/presupuesto-banco-v1`) recibió el voto SÍ del Juez · Círculo ❄️, con una dirección para la cola: la especificación no decidía la fecha imposible, y con `hasta` en 2027-01-31 una línea «2026-12-32» entraba al periodo por formato y rango de texto, y su gasto se aplicaba. Esta v1.1, en rama nueva desde la v1, trae la cerca que lo decide (la cerca 11 de la especificación, con su falta nombrada `fecha`) y el caso 15 del banco que la fija. Nada más cambió: los 14 casos de la v1 quedan con sus cifras intactas.
 
+**Nota de la v1.2.** El banco adverso de los módulos nuevos dejó tres ataques sin cerca, el Juez · Círculo ❄️ los falló al sellarlo y el comandante firmó los tres fallos. Esta v1.2, en rama nueva desde la v1.1, los trae dentro: la cerca 12 (el monto no finito no entra y se nombra, con su falta `monto`), la cerca 13 (la identidad de cuenta normalizada, escrita con su forma exacta, la misma para la casa) y la cerca 14 (la tabla del tipo alineada con la de liquidez: el código de crédito vale en sus dos escrituras). Los casos 16 a 18 los fijan. Los 15 de la v1.1 quedaron intactos.
+
 ## Contenido
 
-- `ESPECIFICACION.md`: la especificación entera: entrada, salida, once cercas, las faltas nombradas y la frontera con derivadas, horizonte, la reconciliación y los sobres.
+- `ESPECIFICACION.md`: la especificación entera: entrada, salida, catorce cercas, las faltas nombradas y la frontera con derivadas, horizonte, la reconciliación y los sobres.
 - `tipos.ts`: las formas de la entrada y la salida, con los dos añadidos declarados sobre la línea plana de los módulos hermanos (`categoria` y `tasas`).
-- `banco.ts`: 15 casos con la salida esperada fijada a mano, al centavo. Todos los nombres son inventados y todos los libros son de juguete.
+- `banco.ts`: 18 casos con la salida esperada fijada a mano, al centavo. Todos los nombres son inventados y todos los libros son de juguete.
 - `verificar.ts`: la cuenta de referencia del banco. Recomputa cada caso desde la especificación, sin leer el esperado, para comprobar que lo fijado a mano es lo que la especificación manda. No es el módulo futuro: no produce textos para una persona y no pretende integrarse; su único oficio es que el banco no se contradiga a sí mismo.
-- `banco.test.ts`: la suite del banco: los 15 casos exactos, los invariantes de totales y conteos sobre todos los casos, y la pureza de la cuenta.
+- `banco.test.ts`: la suite del banco: los 18 casos exactos, los invariantes de totales y conteos sobre todos los casos, y la pureza de la cuenta.
 
 ## Decisiones que la especificación declara y la casa puede firmar o cambiar en un solo lugar
 
 - El umbral de `cerca_del_tope` es 80 sobre el porcentaje ya redondeado (cerca 6). El caso `cerca-y-redondeo` fija el borde: 79,995 redondea a 80,00 y el estado es `cerca_del_tope`.
-- Cuentan como gasto `gasto` y `compra_credito`; el abono no cuenta y el ingreso no resta (cerca 1).
+- Cuentan como gasto `gasto` y el código de crédito en sus dos escrituras; el abono no cuenta y el ingreso no resta (cercas 1 y 14).
 - El gasto sin presupuesto se reporta aparte y nunca se mezcla con los totales contra tope.
 - Ante un duplicado vale el primer tope; el segundo se nombra (cerca 7).
 
@@ -30,4 +32,4 @@
 
 ## Pruebas
 
-`banco.test.ts`, 8 de 8 al momento de entregar esta v1.1 con `node --test`: los 15 casos recomputan exactos contra lo fijado a mano, y los invariantes (totales como suma de categorías, gasto sin presupuesto separado, conteos que cuadran, estado `pasado` solo cuando el gastado supera el tope) se cumplen en todos los casos. Tipos en estricto sin errores.
+`banco.test.ts`, 8 de 8 al momento de entregar esta v1.2 con `node --test`: los 18 casos recomputan exactos contra lo fijado a mano, y los invariantes (totales como suma de categorías, gasto sin presupuesto separado, conteos que cuadran con las faltas de tasa y de monto, estado `pasado` solo cuando el gastado supera el tope) se cumplen en todos los casos. Tipos en estricto sin errores.

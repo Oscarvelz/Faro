@@ -1,13 +1,16 @@
 import type { CasoBanco } from './tipos.ts';
 
 /**
- * El banco de presupuesto por categoria: 15 casos con la salida esperada
+ * El banco de presupuesto por categoria: 18 casos con la salida esperada
  * fijada a mano, al centavo, contra la ESPECIFICACION.md de esta carpeta.
  * Todos los nombres son inventados y todos los libros son de juguete.
  * Las cifras esperadas no salen de verificar.ts: se escribieron a mano y
  * verificar.ts las comprueba recomputando desde la especificacion.
  * El caso 15 (fecha-imposible) llego con la v1.1, por direccion del Juez
- * · Circulo ❄️: la v1 no decidia la fecha imposible.
+ * · Circulo ❄️: la v1 no decidia la fecha imposible. Los casos 16 a 18
+ * llegaron con la v1.2 y fijan los tres fallos firmados del banco
+ * adverso: el monto no finito, la identidad de cuenta normalizada y la
+ * tabla del tipo alineada. Los 15 de la v1.1 quedaron intactos.
  */
 
 const OPS = { moneda: 'USD', desde: '2026-12-01', hasta: '2026-12-31' } as const;
@@ -322,6 +325,66 @@ export const CASOS: readonly CasoBanco[] = [
       sinPresupuesto: [],
       totales: { tope: 200, gastado: 50, restante: 150, gastadoSinPresupuesto: 0 },
       faltas: [{ dato: 'fecha', linea: 1, detalle: 'Fijada por el banco: dato y linea; el texto lo pone el modulo.' }],
+      conteos: { enPeriodo: 1, aplicadas: 1, noAplican: 0 },
+    },
+  },
+  {
+    id: 'monto-no-finito',
+    descripcion: 'Dos gastos con montos que no son numeros finitos (uno no es un numero, el otro es infinito) no entran y salen por su falta monto; el gasto sano entra solo. Cerca 12 de la v1.2, por el fallo firmado del banco adverso.',
+    libro: [
+      { fecha: '2026-12-05', tipo: 'gasto', monto: Number.NaN, moneda: 'USD', cuenta: 'Banco Zulu', categoria: 'Mercado', nota: 'Un monto roto' },
+      { fecha: '2026-12-06', tipo: 'gasto', monto: Number.POSITIVE_INFINITY, moneda: 'USD', cuenta: 'Banco Zulu', categoria: 'Mercado', nota: 'Un monto sin fin' },
+      { fecha: '2026-12-07', tipo: 'gasto', monto: 40, moneda: 'USD', cuenta: 'Banco Zulu', categoria: 'Mercado', nota: 'Mercado semanal' },
+    ],
+    presupuestos: [{ categoria: 'Mercado', tope: 200, moneda: 'USD' }],
+    opciones: OPS,
+    esperado: {
+      porCategoria: [
+        { categoria: 'Mercado', tope: 200, gastado: 40, restante: 160, porcentaje: 20, estado: 'en_rango' },
+      ],
+      sinPresupuesto: [],
+      totales: { tope: 200, gastado: 40, restante: 160, gastadoSinPresupuesto: 0 },
+      faltas: [
+        { dato: 'monto', linea: 0, detalle: 'Fijada por el banco: dato y linea; el texto lo pone el modulo.' },
+        { dato: 'monto', linea: 1, detalle: 'Fijada por el banco: dato y linea; el texto lo pone el modulo.' },
+      ],
+      conteos: { enPeriodo: 3, aplicadas: 1, noAplican: 0 },
+    },
+  },
+  {
+    id: 'cuenta-escritura-no-parte',
+    descripcion: 'La misma cuenta escrita de dos maneras en dos gastos de la misma categoria: el gasto cuenta junto, porque la identidad de la cuenta es una sola para la casa (cerca 13 de la v1.2).',
+    libro: [
+      { fecha: '2026-12-05', tipo: 'gasto', monto: 30, moneda: 'USD', cuenta: 'Banco Zulu', categoria: 'Mercado', nota: 'Mercado del lunes' },
+      { fecha: '2026-12-06', tipo: 'gasto', monto: 20, moneda: 'USD', cuenta: 'BANCO ZULU', categoria: 'Mercado', nota: 'Mercado del martes' },
+    ],
+    presupuestos: [{ categoria: 'Mercado', tope: 200, moneda: 'USD' }],
+    opciones: OPS,
+    esperado: {
+      porCategoria: [
+        { categoria: 'Mercado', tope: 200, gastado: 50, restante: 150, porcentaje: 25, estado: 'en_rango' },
+      ],
+      sinPresupuesto: [],
+      totales: { tope: 200, gastado: 50, restante: 150, gastadoSinPresupuesto: 0 },
+      faltas: [],
+      conteos: { enPeriodo: 2, aplicadas: 2, noAplican: 0 },
+    },
+  },
+  {
+    id: 'tipo-frase-credito',
+    descripcion: 'El codigo de credito escrito como frase, con espacios, cuenta como gasto: la tabla del tipo es la alineada con la de liquidez y trae las dos escrituras (cerca 14 de la v1.2).',
+    libro: [
+      { fecha: '2026-12-08', tipo: 'compra a credito', monto: 60, moneda: 'USD', cuenta: 'Banco Zulu', categoria: 'Hogar', nota: 'La lampara de la sala' },
+    ],
+    presupuestos: [{ categoria: 'Hogar', tope: 300, moneda: 'USD' }],
+    opciones: OPS,
+    esperado: {
+      porCategoria: [
+        { categoria: 'Hogar', tope: 300, gastado: 60, restante: 240, porcentaje: 20, estado: 'en_rango' },
+      ],
+      sinPresupuesto: [],
+      totales: { tope: 300, gastado: 60, restante: 240, gastadoSinPresupuesto: 0 },
+      faltas: [],
       conteos: { enPeriodo: 1, aplicadas: 1, noAplican: 0 },
     },
   },

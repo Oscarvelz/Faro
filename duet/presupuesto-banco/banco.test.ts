@@ -5,8 +5,8 @@ import { CASOS } from './banco.ts';
 import { calcularPresupuesto, verificarBanco, verificarCaso } from './verificar.ts';
 
 describe('el banco se sostiene contra su especificacion', () => {
-  test('los 15 casos recomputan exactos contra lo fijado a mano', () => {
-    assert.equal(CASOS.length, 15);
+  test('los 18 casos recomputan exactos contra lo fijado a mano', () => {
+    assert.equal(CASOS.length, 18);
     const fallos = verificarBanco(CASOS);
     assert.deepEqual(fallos, []);
   });
@@ -38,11 +38,12 @@ describe('invariantes de todo caso', () => {
     }
   });
 
-  test('aplicadas + noAplican + las faltas de tasa = lineas en periodo', () => {
+  test('aplicadas + noAplican + las faltas de tasa y de monto = lineas en periodo', () => {
     for (const caso of CASOS) {
       const r = calcularPresupuesto(caso.libro, caso.presupuestos, caso.opciones);
       const sinTasa = r.faltas.filter((f) => f.dato === 'tasa').length;
-      assert.equal(r.conteos.aplicadas + r.conteos.noAplican + sinTasa, r.conteos.enPeriodo, caso.id);
+      const sinMonto = r.faltas.filter((f) => f.dato === 'monto').length;
+      assert.equal(r.conteos.aplicadas + r.conteos.noAplican + sinTasa + sinMonto, r.conteos.enPeriodo, caso.id);
     }
   });
 

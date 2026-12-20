@@ -65,7 +65,9 @@ export type DatoFaltanteBanco =
   /** Un presupuesto en una moneda distinta de la de reporte: no entra y se nombra. */
   | 'moneda_presupuesto'
   /** Una fecha con la forma ISO que no es una fecha real del calendario: la linea no entra y se nombra. */
-  | 'fecha';
+  | 'fecha'
+  /** Un monto que no es un numero finito (v1.2, fallo firmado del banco adverso): la linea no entra y se nombra. */
+  | 'monto';
 
 export interface FaltaBanco {
   readonly dato: DatoFaltanteBanco;

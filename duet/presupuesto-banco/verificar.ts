@@ -48,8 +48,8 @@ function esFechaReal(fecha: string): boolean {
   return dia <= dias[mes - 1];
 }
 
-/** Los tipos que cuentan como gasto de categoria (ESPECIFICACION, cerca 1). */
-const TIPOS_GASTO = new Set(['gasto', 'compra_credito']);
+/** Los tipos que cuentan como gasto de categoria (ESPECIFICACION, cercas 1 y 14: la tabla alineada con la de liquidez, con las dos escrituras del codigo de credito). */
+const TIPOS_GASTO = new Set(['gasto', 'compra_credito', 'compra_a_credito']);
 
 /** El umbral de 'cerca_del_tope', en porcentaje (ESPECIFICACION, cerca 6). */
 const UMBRAL_CERCA = 80;
@@ -118,6 +118,14 @@ export function calcularPresupuesto(
     }
     if (fecha < opciones.desde || fecha > opciones.hasta) return;
     enPeriodo++;
+    if (typeof linea.monto !== 'number' || !Number.isFinite(linea.monto)) {
+      faltas.push({
+        dato: 'monto',
+        linea: indice,
+        detalle: `El monto de la linea ${indice} no es un numero finito; la linea no entro.`,
+      });
+      return;
+    }
     if (!TIPOS_GASTO.has(normalizarTipo(linea.tipo))) {
       noAplican++;
       return;
