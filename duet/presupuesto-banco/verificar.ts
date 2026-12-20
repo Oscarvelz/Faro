@@ -38,6 +38,25 @@ function redondear2(valor: number): number {
 }
 
 /** Una fecha con la forma AAAA-MM-DD que ademas existe en el calendario (cerca 11). */
+/**
+ * El ajuste al mes corto de una fecha de referencia (cerca 15): si la
+ * fecha tiene la forma y su dia pasa del ultimo dia de su mes sin
+ * pasar de 31, se desplaza a ese ultimo dia; en cualquier otro caso
+ * queda como esta escrita.
+ */
+function ajustarAlMesCorto(fecha: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return fecha;
+  const anio = Number(fecha.slice(0, 4));
+  const mes = Number(fecha.slice(5, 7));
+  const dia = Number(fecha.slice(8, 10));
+  if (mes < 1 || mes > 12 || dia < 1 || dia > 31) return fecha;
+  const bisiesto = (anio % 4 === 0 && anio % 100 !== 0) || anio % 400 === 0;
+  const dias = [31, bisiesto ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const ultimo = dias[mes - 1];
+  if (dia <= ultimo) return fecha;
+  return `${fecha.slice(0, 8)}${String(ultimo).padStart(2, '0')}`;
+}
+
 function esFechaReal(fecha: string): boolean {
   const anio = Number(fecha.slice(0, 4));
   const mes = Number(fecha.slice(5, 7));
@@ -99,6 +118,12 @@ export function calcularPresupuesto(
     vigentes.set(clave, { categoria, tope: p.tope, moneda: reporte });
   }
 
+  // Las fechas de referencia del periodo, ajustadas al mes corto
+  // (cerca 15): una referencia que nombra un dia que su mes no tiene
+  // se desplaza al ultimo dia de ese mes.
+  const desde = ajustarAlMesCorto(String(opciones.desde ?? '').slice(0, 10));
+  const hasta = ajustarAlMesCorto(String(opciones.hasta ?? '').slice(0, 10));
+
   // Gasto por categoria.
   const gastoPorCategoria = new Map<string, { nombre: string; total: number }>();
   let enPeriodo = 0;
@@ -116,7 +141,7 @@ export function calcularPresupuesto(
       });
       return;
     }
-    if (fecha < opciones.desde || fecha > opciones.hasta) return;
+    if (fecha < desde || fecha > hasta) return;
     enPeriodo++;
     if (typeof linea.monto !== 'number' || !Number.isFinite(linea.monto)) {
       faltas.push({

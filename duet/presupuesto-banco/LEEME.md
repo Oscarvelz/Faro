@@ -8,13 +8,15 @@
 
 **Nota de la v1.2.** El banco adverso de los módulos nuevos dejó tres ataques sin cerca, el Juez · Círculo ❄️ los falló al sellarlo y el comandante firmó los tres fallos. Esta v1.2, en rama nueva desde la v1.1, los trae dentro: la cerca 12 (el monto no finito no entra y se nombra, con su falta `monto`), la cerca 13 (la identidad de cuenta normalizada, escrita con su forma exacta, la misma para la casa) y la cerca 14 (la tabla del tipo alineada con la de liquidez: el código de crédito vale en sus dos escrituras). Los casos 16 a 18 los fijan. Los 15 de la v1.1 quedaron intactos.
 
+**Nota de la v1.3.** La v1.1 del banco de consejos demostró que faltaba este caso, y el comandante lo ordenó en su cola: la fecha de referencia que cae en un mes corto se desplaza al último día de ese mes (la cerca 15), y el caso `mes-corto-ajustado` la fija, con el gasto del último día dentro del periodo solo por el ajuste. Esta versión se apila sobre la v1.2 cerrada como v1.3, porque la rama con el nombre v1.2 ya existe y está cerrada con los tres fallos firmados; la orden la nombraba v1.2 y la colisión va declarada en el parte. Los 18 casos anteriores quedaron intactos.
+
 ## Contenido
 
 - `ESPECIFICACION.md`: la especificación entera: entrada, salida, catorce cercas, las faltas nombradas y la frontera con derivadas, horizonte, la reconciliación y los sobres.
 - `tipos.ts`: las formas de la entrada y la salida, con los dos añadidos declarados sobre la línea plana de los módulos hermanos (`categoria` y `tasas`).
-- `banco.ts`: 18 casos con la salida esperada fijada a mano, al centavo. Todos los nombres son inventados y todos los libros son de juguete.
+- `banco.ts`: 19 casos con la salida esperada fijada a mano, al centavo. Todos los nombres son inventados y todos los libros son de juguete.
 - `verificar.ts`: la cuenta de referencia del banco. Recomputa cada caso desde la especificación, sin leer el esperado, para comprobar que lo fijado a mano es lo que la especificación manda. No es el módulo futuro: no produce textos para una persona y no pretende integrarse; su único oficio es que el banco no se contradiga a sí mismo.
-- `banco.test.ts`: la suite del banco: los 18 casos exactos, los invariantes de totales y conteos sobre todos los casos, y la pureza de la cuenta.
+- `banco.test.ts`: la suite del banco: los 19 casos exactos, los invariantes de totales y conteos sobre todos los casos, y la pureza de la cuenta.
 
 ## Decisiones que la especificación declara y la casa puede firmar o cambiar en un solo lugar
 
@@ -32,4 +34,4 @@
 
 ## Pruebas
 
-`banco.test.ts`, 8 de 8 al momento de entregar esta v1.2 con `node --test`: los 18 casos recomputan exactos contra lo fijado a mano, y los invariantes (totales como suma de categorías, gasto sin presupuesto separado, conteos que cuadran con las faltas de tasa y de monto, estado `pasado` solo cuando el gastado supera el tope) se cumplen en todos los casos. Tipos en estricto sin errores.
+`banco.test.ts`, 8 de 8 al momento de entregar esta v1.3 con `node --test`: los 19 casos recomputan exactos contra lo fijado a mano, y los invariantes (totales como suma de categorías, gasto sin presupuesto separado, conteos que cuadran con las faltas de tasa y de monto, estado `pasado` solo cuando el gastado supera el tope) se cumplen en todos los casos. Tipos en estricto sin errores.

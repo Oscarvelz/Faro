@@ -1,7 +1,7 @@
 import type { CasoBanco } from './tipos.ts';
 
 /**
- * El banco de presupuesto por categoria: 18 casos con la salida esperada
+ * El banco de presupuesto por categoria: 19 casos con la salida esperada
  * fijada a mano, al centavo, contra la ESPECIFICACION.md de esta carpeta.
  * Todos los nombres son inventados y todos los libros son de juguete.
  * Las cifras esperadas no salen de verificar.ts: se escribieron a mano y
@@ -384,6 +384,25 @@ export const CASOS: readonly CasoBanco[] = [
       ],
       sinPresupuesto: [],
       totales: { tope: 300, gastado: 60, restante: 240, gastadoSinPresupuesto: 0 },
+      faltas: [],
+      conteos: { enPeriodo: 1, aplicadas: 1, noAplican: 0 },
+    },
+  },
+  {
+    id: 'mes-corto-ajustado',
+    descripcion: 'La fecha de referencia del periodo nombra el 31 de noviembre, que no existe: se desplaza al 30, y el gasto del 30 entra solo por ese ajuste; el del 15 queda antes del periodo leido. Llego con la v1.3, con la cola del comandante tras la v1.1 del banco de consejos (cerca 15).',
+    libro: [
+      { fecha: '2026-11-15', tipo: 'gasto', monto: 50, moneda: 'USD', cuenta: 'Banco Zulu', categoria: 'Comida', nota: 'Antes del periodo leido' },
+      { fecha: '2026-11-30', tipo: 'gasto', monto: 120, moneda: 'USD', cuenta: 'Banco Zulu', categoria: 'Comida', nota: 'El ultimo dia del mes' },
+    ],
+    presupuestos: [{ categoria: 'Comida', tope: 200, moneda: 'USD' }],
+    opciones: { moneda: 'USD', desde: '2026-11-31', hasta: '2026-12-31' },
+    esperado: {
+      porCategoria: [
+        { categoria: 'Comida', tope: 200, gastado: 120, restante: 80, porcentaje: 60, estado: 'en_rango' },
+      ],
+      sinPresupuesto: [],
+      totales: { tope: 200, gastado: 120, restante: 80, gastadoSinPresupuesto: 0 },
       faltas: [],
       conteos: { enPeriodo: 1, aplicadas: 1, noAplican: 0 },
     },
