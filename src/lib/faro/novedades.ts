@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.951",
+    date: "2026-12-20",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "La cortesía ya no tapa una cuenta ausente", en: "Politeness no longer hides a missing account" },
+    points: {
+      es: [
+        "Si preguntas por una cuenta que no está en tu libro y cierras con un «gracias» en su propia frase, el Asesor igual lo dice con su nombre: la cortesía al final ya no tapa la respuesta.",
+      ],
+      en: [
+        "If you ask about an account that is not in your book and close with a “thanks” in its own sentence, the Advisor still says so by name: the politeness at the end no longer covers the answer.",
+      ],
+    },
+  },
+  {
     version: "1.3.950",
     date: "2026-12-20",
     level: "menor",

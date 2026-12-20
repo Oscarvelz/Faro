@@ -1318,10 +1318,22 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
       const PREGUNTA_CA = new Set(["cuanto", "cuanta", "cuantos", "cuantas", "tengo", "tienes", "tiene", "entre", "queda", "quedan", "debo", "debes", "debe", "hay", "son", "era", "fue", "quiero", "puedo", "falta", "faltan", "gracias", "favor", "please", "thank", "thanks"]);
       const MONEDA_CA = new Set(["usd", "nio", "eur", "mxn", "gbp", "cop", "pen", "clp", "ars", "cad", "jpy", "chf", "brl"]);
       let nombreAusente: string | null = null;
-      const mDos = /[A-ZÁÉÍÓÚ][a-záéíóúñ]{1,}(?: (?:of|de) [A-ZÁÉÍÓÚ][a-záéíóúñ]{2,}| [A-ZÁÉÍÓÚ][a-záéíóúñ]{2,})+/.exec(rawTail);
+      /* LA CABEZA DE LA PREGUNTA (1.3.951, el hueco que el juez
+       * midió sobre la 949): con la cortesía como oración aparte
+       * tras el signo («¿Cuánto tengo en Banpro? Gracias»), la
+       * vía del token final juzgaba «Gracias», la rechazaba por
+       * cortesía y rendía la puerta sin caer al nombre que vive
+       * dentro de la pregunta. Las vías del nombre buscan
+       * primero en la cabeza (la cola cortada en su primer
+       * cierre de oración) y solo si ahí no hay nombre buscan
+       * en la cola entera, como antes: la puerta no se cierra
+       * por la cortesía en ninguna de sus posiciones. */
+      const corteCabeza = rawTail.search(/[?!.]\s+\S/);
+      const cabeza = corteCabeza >= 0 ? rawTail.slice(0, corteCabeza + 1) : rawTail;
+      const mDos = /[A-ZÁÉÍÓÚ][a-záéíóúñ]{1,}(?: (?:of|de) [A-ZÁÉÍÓÚ][a-záéíóúñ]{2,}| [A-ZÁÉÍÓÚ][a-záéíóúñ]{2,})+/.exec(cabeza) ?? /[A-ZÁÉÍÓÚ][a-záéíóúñ]{1,}(?: (?:of|de) [A-ZÁÉÍÓÚ][a-záéíóúñ]{2,}| [A-ZÁÉÍÓÚ][a-záéíóúñ]{2,})+/.exec(rawTail);
       if (mDos && !mDos[0].split(" ").every((w) => GENERICO_CA.has(foldQ(w))) && !mDos[0].split(" ").some((w) => PREGUNTA_CA.has(foldQ(w)))) nombreAusente = mDos[0];
       if (!nombreAusente) {
-        const mCap = /(?:^|\s)([A-ZÁÉÍÓÚ][A-Za-zÁÉÍÓÚáéíóúñ]{1,}|[A-ZÁÉÍÓÚ]{2,})\s*$/.exec(rawTail.replace(/[?¿!.\s]+$/, "")) ?? /\ben (?:mi |la |el |the |my )?([A-ZÁÉÍÓÚ][A-Za-zÁÉÍÓÚáéíóúñ]{1,}|[A-ZÁÉÍÓÚ]{2,})/.exec(rawTail) ?? /\bin (?:the |my )?([A-ZÁÉÍÓÚ][A-Za-zÁÉÍÓÚáéíóúñ]{1,}|[A-ZÁÉÍÓÚ]{2,})/.exec(rawTail);
+        const mCap = /(?:^|\s)([A-ZÁÉÍÓÚ][A-Za-zÁÉÍÓÚáéíóúñ]{1,}|[A-ZÁÉÍÓÚ]{2,})\s*$/.exec(cabeza.replace(/[?¿!.\s]+$/, "")) ?? /\ben (?:mi |la |el |the |my )?([A-ZÁÉÍÓÚ][A-Za-zÁÉÍÓÚáéíóúñ]{1,}|[A-ZÁÉÍÓÚ]{2,})/.exec(cabeza) ?? /\bin (?:the |my )?([A-ZÁÉÍÓÚ][A-Za-zÁÉÍÓÚáéíóúñ]{1,}|[A-ZÁÉÍÓÚ]{2,})/.exec(cabeza) ?? /(?:^|\s)([A-ZÁÉÍÓÚ][A-Za-zÁÉÍÓÚáéíóúñ]{1,}|[A-ZÁÉÍÓÚ]{2,})\s*$/.exec(rawTail.replace(/[?¿!.\s]+$/, "")) ?? /\ben (?:mi |la |el |the |my )?([A-ZÁÉÍÓÚ][A-Za-zÁÉÍÓÚáéíóúñ]{1,}|[A-ZÁÉÍÓÚ]{2,})/.exec(rawTail) ?? /\bin (?:the |my )?([A-ZÁÉÍÓÚ][A-Za-zÁÉÍÓÚáéíóúñ]{1,}|[A-ZÁÉÍÓÚ]{2,})/.exec(rawTail);
         if (mCap && !GENERICO_CA.has(foldQ(mCap[1])) && !PREGUNTA_CA.has(foldQ(mCap[1])) && !MONEDA_CA.has(foldQ(mCap[1]))) nombreAusente = mCap[1];
       }
       if (!nombreAusente) {
