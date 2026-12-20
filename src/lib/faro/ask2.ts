@@ -1283,6 +1283,61 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
     const rawTail = raw.replace(/^[¿¡\s]+/, "").replace(/^\S+\s+/, "");
     const properName = /[A-ZÁÉÍÓÚ][a-záéíóúñ]{1,} [A-ZÁÉÍÓÚ][a-záéíóúñ]{2,}/.test(rawTail);
     if (!anyAcct && !anyNamed && !classTarget61() && /(cuenta|cuentas|account|accounts)/.test(folded) && properName) return { kind: "unknown" };
+    /* LA CUENTA NOMBRADA AUSENTE (traslado, lectura de estado
+     * del hilo sobre la 943, 2026-12-19): la cerca de arriba
+     * callaba solo sin cuentas en el libro y con nombre de dos
+     * palabras; con cuentas en el libro, o con el nombre de una
+     * palabra, o sin la palabra «cuenta», la frase caía al
+     * total y el total se servía como si fuera el saldo de esa
+     * cuenta — fabricación en 6 filas del examen de hilo. La
+     * cuenta nombrada que no está en el libro SE DICE AUSENTE,
+     * con su nombre, y el total se ofrece declarado como el
+     * total, nunca prestado como su saldo. El nombre se lee de
+     * su ranura (tras «cuenta de», tras «en» con mayúscula, o
+     * delante de «account») y la frontera sigue siendo el
+     * nombre propio: la cuenta genérica («la cuenta de
+     * ahorros», «the savings account», «mi cuenta») no trae
+     * nombre y la sirven las ramas de siempre, como falló
+     * Oscar el 2026-11-30. Sin nada del libro casado (ni
+     * cuenta, ni bolsillo, ni clase), el nombre manda. */
+    if (!best && !anyNamed && !classTarget61()) {
+      const GENERICO_CA = new Set(["ahorros", "ahorro", "banco", "bank", "savings", "saving", "cuenta", "account", "the", "mi", "my", "la", "el", "de", "del", "en", "in", "una", "un", "esa", "ese", "esta", "este", "su", "their", "his", "her"]);
+      /* Las palabras de la pregunta misma no son un nombre:
+       * el dictado en mayúsculas («Cuánto Tengo Entre
+       * Ahorros») no nombra ninguna institución, y un código
+       * de moneda (USD, NIO) tampoco es una cuenta. */
+      /* ENMIENDA DE CANON (1.3.949, la corrida de la casa): las
+       * palabras de cortesía que cierran la pregunta («Gracias»,
+       * «Por favor», «thanks») tampoco son un nombre — la cerca
+       * de invariancia de la casa las caza sirviendo la ausencia
+       * de «Gracias» donde la pregunta limpia servía su rama. Se
+       * suman a la guarda de la pregunta, que es su sitio. */
+      const PREGUNTA_CA = new Set(["cuanto", "cuanta", "cuantos", "cuantas", "tengo", "tienes", "tiene", "entre", "queda", "quedan", "debo", "debes", "debe", "hay", "son", "era", "fue", "quiero", "puedo", "falta", "faltan", "gracias", "favor", "please", "thank", "thanks"]);
+      const MONEDA_CA = new Set(["usd", "nio", "eur", "mxn", "gbp", "cop", "pen", "clp", "ars", "cad", "jpy", "chf", "brl"]);
+      let nombreAusente: string | null = null;
+      const mDos = /[A-ZÁÉÍÓÚ][a-záéíóúñ]{1,}(?: (?:of|de) [A-ZÁÉÍÓÚ][a-záéíóúñ]{2,}| [A-ZÁÉÍÓÚ][a-záéíóúñ]{2,})+/.exec(rawTail);
+      if (mDos && !mDos[0].split(" ").every((w) => GENERICO_CA.has(foldQ(w))) && !mDos[0].split(" ").some((w) => PREGUNTA_CA.has(foldQ(w)))) nombreAusente = mDos[0];
+      if (!nombreAusente) {
+        const mCap = /(?:^|\s)([A-ZÁÉÍÓÚ][A-Za-zÁÉÍÓÚáéíóúñ]{1,}|[A-ZÁÉÍÓÚ]{2,})\s*$/.exec(rawTail.replace(/[?¿!.\s]+$/, "")) ?? /\ben (?:mi |la |el |the |my )?([A-ZÁÉÍÓÚ][A-Za-zÁÉÍÓÚáéíóúñ]{1,}|[A-ZÁÉÍÓÚ]{2,})/.exec(rawTail) ?? /\bin (?:the |my )?([A-ZÁÉÍÓÚ][A-Za-zÁÉÍÓÚáéíóúñ]{1,}|[A-ZÁÉÍÓÚ]{2,})/.exec(rawTail);
+        if (mCap && !GENERICO_CA.has(foldQ(mCap[1])) && !PREGUNTA_CA.has(foldQ(mCap[1])) && !MONEDA_CA.has(foldQ(mCap[1]))) nombreAusente = mCap[1];
+      }
+      if (!nombreAusente) {
+        const mRanura = /(?:cuenta (?:de|del) |cuentas (?:de|del) )([a-zñ]{3,}(?: [a-zñ]{3,})?)/.exec(folded) ?? /([a-z]{3,}) accounts?\b/.exec(folded) ?? /\bmy ([a-z]{3,}) account\b/.exec(folded);
+        if (mRanura && !GENERICO_CA.has(mRanura[1])) {
+          const partes = mRanura[1].split(" ");
+          nombreAusente = partes.length > 1 && /^(de|del|en|y|the|of|a|hoy|today|ahora|now|ayer|yesterday|manana|tomorrow|ahorita)$/.test(partes[1]) ? partes[0] : mRanura[1];
+          if (GENERICO_CA.has(nombreAusente) || MONEDA_CA.has(nombreAusente)) nombreAusente = null;
+        }
+      }
+      if (nombreAusente) {
+        return {
+          kind: "answer", family: "ahorros",
+          verdict: L(c.lang, `La cuenta de ${nombreAusente} no está en tu libro: no tienes nada anotado con ese nombre. En ahorros en total tienes ${c.money(stock0.total)}, pero ese total es de tus bolsillos y cuentas del libro, no de ${nombreAusente}.`, `The ${nombreAusente} account is not in your book: you have nothing recorded under that name. In savings in total you have ${c.money(stock0.total)}, but that total belongs to your book's pockets and accounts, not to ${nombreAusente}.`),
+          pieces: [{ label: L(c.lang, "Ahorros en total", "Savings in total"), minor: stock0.total }],
+          note: null, source: ["ahorros.stock"], lines: 0,
+        };
+      }
+    }
   }
   /* OLA 61 · EL BOLSILLO POR SU NOMBRE: la rama de la cuenta
    * nombrada solo miraba cuentas y saldos; un bolsillo con nombre

@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.949",
+    date: "2026-12-20",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor ya no presta saldos", en: "The Advisor no longer lends balances" },
+    points: {
+      es: [
+        "Si preguntas por una cuenta que no está en tu libro, el Asesor ahora lo dice con su nombre, en vez de contestarte con el total de tus ahorros como si fuera el saldo de esa cuenta.",
+        "El total de tus ahorros se sigue ofreciendo, pero declarado como lo que es: el total de tus bolsillos y cuentas del libro.",
+      ],
+      en: [
+        "If you ask about an account that is not in your book, the Advisor now says so by name, instead of answering with your savings total as if it were that account's balance.",
+        "Your savings total is still offered, but declared as what it is: the total of your book's pockets and accounts.",
+      ],
+    },
+  },
+  {
     version: "1.3.948",
     date: "2026-12-19",
     level: "grande",
