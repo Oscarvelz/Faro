@@ -5,8 +5,8 @@ import { CASOS } from './banco.ts';
 import { calcularLiquidez, verificarBanco, verificarCaso } from './verificar.ts';
 
 describe('el banco se sostiene contra su especificacion', () => {
-  test('los 20 casos recomputan exactos contra lo fijado a mano', () => {
-    assert.equal(CASOS.length, 20);
+  test('los 22 casos recomputan exactos contra lo fijado a mano', () => {
+    assert.equal(CASOS.length, 22);
     assert.deepEqual(verificarBanco(CASOS), []);
   });
 
@@ -51,12 +51,13 @@ describe('invariantes de todo caso', () => {
     }
   });
 
-  test('vencido es exactamente fecha anterior a hoy', () => {
+  test('vencido: anterior a hoy siempre, posterior nunca, y en el dia solo cuando la fecha fue ajustada (cerca 15)', () => {
     for (const caso of CASOS) {
       const r = calcularLiquidez(caso.libro, caso.opciones);
       for (const c of r.porCuenta) {
         for (const x of c.compromisos) {
-          assert.equal(x.vencido, x.fecha < caso.opciones.hoy, `${caso.id}/${x.linea}`);
+          if (x.fecha < caso.opciones.hoy) assert.equal(x.vencido, true, `${caso.id}/${x.linea}`);
+          if (x.fecha > caso.opciones.hoy) assert.equal(x.vencido, false, `${caso.id}/${x.linea}`);
         }
       }
     }

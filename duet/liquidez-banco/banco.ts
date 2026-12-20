@@ -1,7 +1,7 @@
 import type { CasoBanco } from './tipos.ts';
 
 /**
- * El banco de liquidez comprometida: 20 casos con la salida esperada
+ * El banco de liquidez comprometida: 22 casos con la salida esperada
  * fijada a mano, al centavo, contra la ESPECIFICACION.md de esta carpeta.
  * Todos los nombres son inventados y todos los libros son de juguete.
  * El dia de la pregunta en todos los casos es 2026-12-20 y la ventana
@@ -415,6 +415,48 @@ export const CASOS: readonly CasoBanco[] = [
       totales: { saldo: 1000, comprometido: 0, libre: 1000 },
       faltas: [],
       conteos: { lineasLibro: 2, enSaldo: 1, programasEnVentana: 0, programasFueraDeVentana: 0, futurasNoPrograma: 0 },
+    },
+  },
+  {
+    id: 'programa-mes-corto-ajustado-vencido',
+    descripcion: 'Un programa anotado el 31 de noviembre, que no existe: su fecha se ajusta al 30, sale en la lista con esa fecha y, como ya paso, sale por vencido (cerca 15 de la v1.3). Sin el ajuste salia por su falta fecha y no comprometia nada.',
+    libro: [
+      { fecha: '2026-12-01', tipo: 'ingreso', monto: 1000, moneda: 'USD', cuenta: 'Banco Zulu', nota: 'Salario' },
+      { fecha: '2026-11-31', tipo: 'programa', monto: 200, moneda: 'USD', cuenta: 'Banco Zulu', nota: 'salida el pago de la renta' },
+    ],
+    opciones: OPS,
+    esperado: {
+      porCuenta: [
+        {
+          cuenta: 'Banco Zulu', moneda: 'USD', saldo: 1000, comprometido: 200, libre: 800, estado: 'cubierta',
+          compromisos: [{ linea: 1, fecha: '2026-11-30', monto: 200, vencido: true }],
+          entradasProgramadas: [],
+        },
+      ],
+      totales: { saldo: 1000, comprometido: 200, libre: 800 },
+      faltas: [],
+      conteos: { lineasLibro: 2, enSaldo: 1, programasEnVentana: 1, programasFueraDeVentana: 0, futurasNoPrograma: 0 },
+    },
+  },
+  {
+    id: 'programa-mes-corto-ajustado-vence-hoy',
+    descripcion: 'El mismo programa del 31 de noviembre, preguntado el 30: su fecha ajustada pasa hoy y sale por vencido, como la forma que el Asesor en vivo sostiene (cerca 15 de la v1.3). Un programa de fecha escrita que vence hoy contaria sin la marca; el ajustado la trae.',
+    libro: [
+      { fecha: '2026-11-01', tipo: 'ingreso', monto: 1000, moneda: 'USD', cuenta: 'Banco Zulu', nota: 'Salario' },
+      { fecha: '2026-11-31', tipo: 'programa', monto: 200, moneda: 'USD', cuenta: 'Banco Zulu', nota: 'salida el pago de la renta' },
+    ],
+    opciones: { hoy: '2026-11-30', hasta: '2026-12-31', moneda: 'USD' },
+    esperado: {
+      porCuenta: [
+        {
+          cuenta: 'Banco Zulu', moneda: 'USD', saldo: 1000, comprometido: 200, libre: 800, estado: 'cubierta',
+          compromisos: [{ linea: 1, fecha: '2026-11-30', monto: 200, vencido: true }],
+          entradasProgramadas: [],
+        },
+      ],
+      totales: { saldo: 1000, comprometido: 200, libre: 800 },
+      faltas: [],
+      conteos: { lineasLibro: 2, enSaldo: 1, programasEnVentana: 1, programasFueraDeVentana: 0, futurasNoPrograma: 0 },
     },
   },
 ];

@@ -52,6 +52,25 @@ function redondear2(valor: number): number {
 }
 
 /** Una fecha con la forma AAAA-MM-DD que ademas existe en el calendario (cerca 11). */
+/**
+ * El ajuste al mes corto de la fecha de un programa (cerca 15): si la
+ * fecha tiene la forma y su dia pasa del ultimo dia de su mes sin
+ * pasar de 31, se desplaza a ese ultimo dia; en cualquier otro caso
+ * queda como esta escrita.
+ */
+function ajustarAlMesCorto(fecha: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return fecha;
+  const anio = Number(fecha.slice(0, 4));
+  const mes = Number(fecha.slice(5, 7));
+  const dia = Number(fecha.slice(8, 10));
+  if (mes < 1 || mes > 12 || dia < 1 || dia > 31) return fecha;
+  const bisiesto = (anio % 4 === 0 && anio % 100 !== 0) || anio % 400 === 0;
+  const dias = [31, bisiesto ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const ultimo = dias[mes - 1];
+  if (dia <= ultimo) return fecha;
+  return `${fecha.slice(0, 8)}${String(ultimo).padStart(2, '0')}`;
+}
+
 function esFechaReal(fecha: string): boolean {
   const anio = Number(fecha.slice(0, 4));
   const mes = Number(fecha.slice(5, 7));
@@ -247,14 +266,24 @@ export function calcularLiquidez(
   // Segunda pasada: programas.
   libro.forEach((linea, indice) => {
     if (normalizarTipo(linea.tipo) !== 'programa') return;
-    const fecha = String(linea.fecha ?? '').slice(0, 10);
+    let fecha = String(linea.fecha ?? '').slice(0, 10);
+    let ajustada = false;
     if (/^\d{4}-\d{2}-\d{2}$/.test(fecha) && !esFechaReal(fecha)) {
-      faltas.push({
-        dato: 'fecha',
-        linea: indice,
-        detalle: `La fecha ${fecha} del programa de la linea ${indice} no es una fecha real del calendario; no entro.`,
-      });
-      return;
+      // La cerca 15: la fecha del programa que cae en un mes corto se
+      // ajusta a su ultimo dia antes de juzgarla; la que no se puede
+      // ajustar sigue saliendo por su falta fecha.
+      const desplazada = ajustarAlMesCorto(fecha);
+      if (desplazada !== fecha) {
+        fecha = desplazada;
+        ajustada = true;
+      } else {
+        faltas.push({
+          dato: 'fecha',
+          linea: indice,
+          detalle: `La fecha ${fecha} del programa de la linea ${indice} no es una fecha real del calendario; no entro.`,
+        });
+        return;
+      }
     }
     if (typeof linea.monto !== 'number' || !Number.isFinite(linea.monto)) {
       faltas.push({
@@ -301,7 +330,10 @@ export function calcularLiquidez(
         linea: indice,
         fecha,
         monto: redondear2(monto),
-        vencido: fecha < opciones.hoy,
+        // La cerca 15: el compromiso de fecha ajustada que ya paso, o
+        // que pasa hoy, sale por vencido; el de fecha escrita sigue la
+        // regla de siempre, vencido solo si su fecha es anterior a hoy.
+        vencido: ajustada ? fecha <= opciones.hoy : fecha < opciones.hoy,
       });
       programasEnVentana++;
     }
