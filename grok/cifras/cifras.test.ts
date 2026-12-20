@@ -33,15 +33,23 @@ describe('dígitos · contrato de separadores', () => {
     }
   });
 
-  test('español: punto de miles y coma decimal', () => {
-    ok('1.200', 'es', 1200);
-    ok('1.200.000', 'es', 1200000);
-    ok('12.345', 'es', 12345);
-    ok('1.200,50', 'es', 1200.5);
-    ok('1.200.000,50', 'es', 1200000.5);
+  test('español: coma de miles y punto decimal (tabla de la casa)', () => {
+    ok('2,400', 'es', 2400);
+    ok('1,250', 'es', 1250);
+    ok('1,250,000', 'es', 1250000);
+    ok('12,345', 'es', 12345);
+    ok('1,250.50', 'es', 1250.5);
+    ok('1,200,000.50', 'es', 1200000.5);
+    ok('142.35', 'es', 142.35);
+    ok('3.5', 'es', 3.5);
+    ok('50.25', 'es', 50.25);
+    ok('1.20', 'es', 1.2);
+    ok('142,35', 'es', 142.35);
+    ok('3,5', 'es', 3.5);
     ok('50,25', 'es', 50.25);
-    ok('1,200', 'es', 1.2);
     ok('0,5', 'es', 0.5);
+    ok('2,400 dólares', 'es', 2400, 'USD');
+    ok('142.35 dólares', 'es', 142.35, 'USD');
   });
 
   test('inglés: coma de miles y punto decimal', () => {
@@ -56,8 +64,11 @@ describe('dígitos · contrato de separadores', () => {
   });
 
   test('agrupación inválida → null', () => {
-    nulo('50.25', 'es');
-    nulo('1.20', 'es');
+    nulo('2.400', 'es');
+    nulo('1.250', 'es');
+    nulo('2.400,50', 'es');
+    nulo('1.200,50', 'es');
+    nulo('1.200.000', 'es');
     nulo('1.2000', 'es');
     nulo('1.20.000', 'es');
     nulo('50,25', 'en');
@@ -65,13 +76,12 @@ describe('dígitos · contrato de separadores', () => {
     nulo('1,2000', 'en');
     nulo('1,20,000', 'en');
     nulo('1.200,50', 'en');
-    nulo('1,200.50', 'es');
   });
 
   test('signo menos en dígitos y nunca -0', () => {
     ok('-150', 'es', -150);
     ok('-150', 'en', -150);
-    ok('-1.200,50', 'es', -1200.5);
+    ok('-1,200.50', 'es', -1200.5);
     ok('-1,200.50', 'en', -1200.5);
     ok('-0', 'es', 0);
     ok('-0', 'en', 0);
@@ -270,7 +280,7 @@ describe('negativo inicial', () => {
     ok('minus 150', 'en', -150);
     ok('minus one hundred', 'en', -100);
     ok('minus twenty-five', 'en', -25);
-    ok('-1.200', 'es', -1200);
+    ok('-1,200', 'es', -1200);
   });
 
   test('menos / minus / - fuera del frente → null', () => {

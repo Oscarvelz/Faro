@@ -3,7 +3,11 @@ import type { DecimalExacto, Idioma } from './tipos.ts';
 
 /**
  * Contrato de separadores:
- * - es: `.` miles (grupos estrictos de 3), `,` decimal
+ * - es: `,` miles (grupos estrictos de 3), `.` decimal (1 o 2 dígitos);
+ *   la coma con 1 o 2 dígitos detrás, sin forma de miles, es decimal
+ *   (`142,35` = 142.35); un solo punto con 3 o más dígitos detrás es
+ *   ambiguo → `null` (`2.400`), y la forma europea completa con los
+ *   dos signos (`2.400,50`) es `null`: una sola convención, la de la casa.
  * - en: `,` miles (grupos estrictos de 3), `.` decimal
  * Sin separador de miles, la parte entera es una tira de dígitos.
  */
@@ -17,8 +21,10 @@ export function leerDigitos(texto: string, idioma: Idioma): DecimalExacto | null
   if (s.length === 0 || s.startsWith('-') || s.endsWith('-')) return null;
   if (!/^[0-9.,]+$/u.test(s)) return null;
 
-  const miles = idioma === 'es' ? '.' : ',';
-  const decimal = idioma === 'es' ? ',' : '.';
+  if (idioma === 'es') return leerDigitosEs(s, signo);
+
+  const miles = ',';
+  const decimal = '.';
 
   if (s.includes(miles) && s.includes(decimal)) {
     const i = s.indexOf(decimal);
@@ -43,6 +49,46 @@ export function leerDigitos(texto: string, idioma: Idioma): DecimalExacto | null
     const entera = leerEnteroAgrupado(s, miles);
     if (entera === null) return null;
     return entero(entera, signo);
+  }
+
+  if (!/^[0-9]+$/u.test(s)) return null;
+  return entero(BigInt(s), signo);
+}
+
+/** Tabla española de la casa: coma de miles, punto decimal. */
+function leerDigitosEs(s: string, signo: 1 | -1): DecimalExacto | null {
+  if (s.includes(',') && s.includes('.')) {
+    // Solo entra la forma de la casa: miles con coma y decimal con punto.
+    // La europea (`2.400,50`) trae el punto antes de la coma y cae aquí.
+    if (s.split('.').length !== 2) return null;
+    const [izq, der] = s.split('.');
+    if (!izq || !der || !/^[0-9]+$/u.test(der)) return null;
+    if (izq.includes('.')) return null;
+    const entera = leerEnteroAgrupado(izq, ',');
+    if (entera === null) return null;
+    return desdePartes(entera, der, signo);
+  }
+
+  if (s.includes(',')) {
+    const agrupada = leerEnteroAgrupado(s, ',');
+    if (agrupada !== null) return entero(agrupada, signo);
+    // Coma decimal: una sola coma con 1 o 2 dígitos detrás no puede
+    // ser separador de miles, así que no hay segunda lectura.
+    if (s.split(',').length !== 2) return null;
+    const [izq, der] = s.split(',');
+    if (!izq || der.length < 1 || der.length > 2) return null;
+    if (!/^[0-9]+$/u.test(izq) || !/^[0-9]+$/u.test(der)) return null;
+    return desdePartes(BigInt(izq), der, signo);
+  }
+
+  if (s.includes('.')) {
+    // Punto decimal solo con 1 o 2 dígitos detrás. Con 3 o más
+    // (`2.400`, `3.1416`) la forma es ambigua para esta casa → null.
+    if (s.split('.').length !== 2) return null;
+    const [izq, der] = s.split('.');
+    if (!izq || der.length < 1 || der.length > 2) return null;
+    if (!/^[0-9]+$/u.test(izq) || !/^[0-9]+$/u.test(der)) return null;
+    return desdePartes(BigInt(izq), der, signo);
   }
 
   if (!/^[0-9]+$/u.test(s)) return null;

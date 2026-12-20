@@ -27,10 +27,12 @@ Sobre el texto: recorte, espacios simples, minúsculas y pliegue de acentos (`mi
 
 | Idioma | Miles | Decimal | Ejemplos válidos | Agrupación inválida |
 |---|---|---|---|---|
-| `es` | `.` en grupos estrictos de 3 | `,` | `1.200` → 1200, `1.200.000` → 1200000, `1.200,50` → 1200.5, `50,25` → 50.25, `1,200` → 1.2 | `50.25`, `1.20`, `1.2000` → `null` |
+| `es` | `,` en grupos estrictos de 3 | `.` con 1 o 2 dígitos; la coma con 1 o 2 dígitos, sin forma de miles, también es decimal | `2,400` → 2400, `1,250,000` → 1250000, `1,250.50` → 1250.5, `142.35` → 142.35, `142,35` → 142.35, `3,5` → 3.5 | `2.400`, `2.400,50`, `1.200.000`, `1.2000` → `null` |
 | `en` | `,` en grupos estrictos de 3 | `.` | `1,200` → 1200, `1,200,000` → 1200000, `1,200.50` → 1200.5, `50.25` → 50.25, `1.200` → 1.2 | `50,25`, `1,20`, `1,2000` → `null` |
 
 Sin separador de miles, la parte entera es una tira de dígitos (`150`, `1200`). El primer grupo de miles tiene 1–3 dígitos; los siguientes, exactamente 3. No se admite espacio como separador de miles (`10 20` son dos números → `null`).
+
+**Toque de la casa (2026-12-20, Relevo de Grok, Círculo ❄️).** La tabla española original era la europea (punto de miles, coma decimal) y divergía de la práctica viva de la casa y del dialecto del dueño. Medida en sombra sobre el campo de práctica: acuerdo 88,0% sobre 4.343 fragmentos comparables, con 84 desacuerdos concentrados en esta clase (`2,400` se leía 2,4; `142.35` se callaba). Fallo del comandante: la tabla `es` pasa a ser la de la casa (coma de miles, punto decimal), con dos bordes expresos: la coma con 1 o 2 dígitos se lee decimal (`142,35` = 142.35, sin segunda lectura posible) y la forma europea completa es `null` (`2.400,50`: una sola convención por libro). El resto del módulo no cambia; la cerca de la ambigüedad no se abre. Verificación de este toque en casa: suite 30 de 30 y 19 sondas propias del relevo, 19 de 19. El lector sigue sin servir el asentado en español hasta la verificación del Juez · Círculo ❄️ y una sombra fresca que muestre la clase cerrada.
 
 ### Palabras
 
@@ -112,7 +114,7 @@ Cada clase, con ejemplos y por qué sale `null`.
 16. **Resta o signo fuera del frente.** `ciento menos`, `menos menos cinco`, `150-`, `15-20`.
 17. **Frase más larga.** `tengo 150`, `about fifty`, `son ciento cincuenta dólares en total`. Extraer el número violaría el contrato del fragmento entero.
 18. **No-números, vacío, idioma inválido.** `hola`, `hello`, `suma cien`, `""`, `"   "`, `idioma = 'fr'`.
-19. **Agrupación de miles inválida.** `50.25` en `es`, `50,25` en `en`, `1.20`, `1,20`. El separador no forma grupos de 3 y tampoco es el decimal de ese idioma.
+19. **Agrupación de miles inválida y formas fuera de la tabla.** `50,25` y `1,20` en `en`; en `es`, el punto con 3 o más dígitos detrás (`2.400`, `1.2000`) y la forma europea completa (`2.400,50`, `1.200,50`). El separador no forma grupos de 3, no es el decimal de la tabla de ese idioma, o trae la otra convención.
 20. **Centavos fuera de rango.** `diez con cien`, `diez con 100`.
 21. **`hundred` / `thousand` / `million` sin cuantificador.** En inglés hace falta `a`/`one`/un número delante.
 22. **Escalas fuera de contrato.** `mil millones`, `one billion`, `un billón` siguen en `null`: el módulo se detiene en millones.
