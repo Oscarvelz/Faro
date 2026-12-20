@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.965",
+    date: "2026-12-20",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Al dictar, un lector nuevo aprende cómo se componen tus apuntes", en: "When you dictate, a new reader learns how your entries are composed" },
+    points: {
+      es: [
+        "Cuando dictas un apunte con varias partes, un lector nuevo queda atento a cómo se compone: todavía no contesta nada, aprende de tu libro para partir mejor tus dictados más adelante.",
+      ],
+      en: [
+        "When you dictate an entry with several parts, a new reader now watches how it is composed: it answers nothing yet, it learns from your book to split your dictations better later on.",
+      ],
+    },
+  },
+  {
     version: "1.3.964",
     date: "2026-12-20",
     level: "menor",

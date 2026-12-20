@@ -32,6 +32,7 @@
  */
 import { readAdvisor } from "./advisor.ts";
 import { sombraLectoresDe, valorCifraEs, type SombraLectores } from "./adaptador-lectores.ts";
+import { sombraComposicionDe, type SombraComposicion } from "./adaptador-componedor.ts";
 import { cardsOf } from "./cards.ts";
 import { lentOf, lentState, personKey } from "./debts.ts";
 import { loansOf, loanState } from "./loans.ts";
@@ -96,9 +97,9 @@ export type RelatoDraft = {
 };
 export type FiguraKind = "estado-bajo" | "cantidad-grande";
 export type RelatoResult =
-  | { kind: "drafts"; drafts: RelatoDraft[]; echo: string; figures: FiguraKind[]; projected: string | null; bareOnly?: boolean; sombraLectores?: SombraLectores | null }
-  | { kind: "ask"; question: string; missing: "monto" | "origen" | "destino" | "concepto" | "tarjeta" | "exceso" | "prestamo" | "accion"; bareAsk?: boolean; sombraLectores?: SombraLectores | null }
-  | { kind: "unknown"; figures: FiguraKind[]; sombraLectores?: SombraLectores | null };
+  | { kind: "drafts"; drafts: RelatoDraft[]; echo: string; figures: FiguraKind[]; projected: string | null; bareOnly?: boolean; sombraLectores?: SombraLectores | null; sombraComposicion?: SombraComposicion | null }
+  | { kind: "ask"; question: string; missing: "monto" | "origen" | "destino" | "concepto" | "tarjeta" | "exceso" | "prestamo" | "accion"; bareAsk?: boolean; sombraLectores?: SombraLectores | null; sombraComposicion?: SombraComposicion | null }
+  | { kind: "unknown"; figures: FiguraKind[]; sombraLectores?: SombraLectores | null; sombraComposicion?: SombraComposicion | null };
 
 const L = (lang: Lang, es: string, en: string) => (lang === "es" ? es : en);
 
@@ -1909,10 +1910,21 @@ export function parseRelato(
   forced?: RelatoForced,
 ): RelatoResult {
   const r = parseRelatoInterno(state, key, lang, names, raw, today, forced);
+  /* EL COMPONEDOR EN SOMBRA (❄️, asiento 2026-12-20):
+   * el componedor de lectores lee la misma frase y su
+   * composición queda asentada en sombraComposicion,
+   * junto a la sombra de los lectores, sin servir nada:
+   * ninguna rama lee ese campo para asentar. Cada sombra
+   * se computa bajo su propio try: si una falla, la otra
+   * viaja igual y el resultado va como siempre. */
+  let conLectores = r;
   try {
-    return { ...r, sombraLectores: sombraLectoresDe(raw, lang) };
+    conLectores = { ...r, sombraLectores: sombraLectoresDe(raw, lang) };
+  } catch { /* el resultado va sin la sombra */ }
+  try {
+    return { ...conLectores, sombraComposicion: sombraComposicionDe(raw, lang, today) };
   } catch {
-    return r;
+    return conLectores;
   }
 }
 
