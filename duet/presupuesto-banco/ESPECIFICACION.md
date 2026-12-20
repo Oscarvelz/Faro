@@ -17,7 +17,7 @@ presupuestoPorCategoria(libro, presupuestos, opciones)
 - `porCategoria`, en el orden en que llegaron los presupuestos vigentes: por cada categoría, `tope`, `gastado`, `restante` (tope menos gastado, negativo si se pasó), `porcentaje` (gastado entre tope por cien, a dos decimales; `null` si el tope es cero) y `estado`.
 - `sinPresupuesto`: el gasto del periodo en categorías sin presupuesto vigente, por categoría, ordenado por nombre; las líneas sin categoría anotada se agrupan bajo `(sin categoría)`.
 - `totales`: `tope` y `gastado` solo sobre las categorías con presupuesto vigente, su `restante`, y `gastadoSinPresupuesto` aparte. El gasto sin tope nunca se mezcla con el gasto contra tope.
-- `faltas`: cada dato que faltó, nombrado (ver cercas 3, 7, 8 y 9). El banco fija el `dato` y, cuando es por línea, su índice; el texto de la explicación lo pone el módulo.
+- `faltas`: cada dato que faltó, nombrado (ver cercas 3, 7, 8, 9 y 11). El banco fija el `dato` y, cuando es por línea, su índice; el texto de la explicación lo pone el módulo.
 - `conteos`: líneas con fecha dentro del periodo, cuántas entraron como gasto (`aplicadas`) y cuántas no aplican (`noAplican`).
 
 ## Cercas
@@ -32,6 +32,7 @@ presupuestoPorCategoria(libro, presupuestos, opciones)
 8. **Tope inválido.** Un tope que no es un número finito o es negativo no entra, y sale por su falta `tope_invalido`. El tope cero es válido (cerca 6). La categoría de un tope inválido queda sin presupuesto: su gasto va a `sinPresupuesto`.
 9. **Presupuesto en otra moneda.** Un tope cuya moneda no es la de reporte no entra, y sale por su falta `moneda_presupuesto`. No se convierte: un tope no es un movimiento y no trae tasa propia.
 10. **Pureza.** La pieza no lee el reloj, no muta sus entradas y la misma entrada da la misma salida.
+11. **La fecha imposible no entra** (v1.1; la v1 no lo decidía y el Juez · Círculo ❄️ lo señaló). Una línea cuya fecha tiene la forma ISO pero no es una fecha real del calendario (el 32 de diciembre, el 30 de febrero, el 29 de febrero de un año no bisiesto) no entra en nada: no es del periodo, no es gasto, no cuenta en `noAplican`, y sale por su falta `fecha`, nombrada con su índice, sea del tipo que sea la línea. El rango de texto no la salva: `2026-12-32` es menor que `2027-01-31` como texto y aun así no es un día. Una fecha que ni la forma tiene queda fuera en silencio, como en la v1: esa invalidez es clase del auditor de consistencia, no de esta pieza.
 
 ## Frontera
 
@@ -42,4 +43,4 @@ presupuestoPorCategoria(libro, presupuestos, opciones)
 
 ## Lo que el banco fija
 
-14 casos en `banco.ts`, cada uno con su salida esperada escrita a mano: el caso base, el pasado, el umbral de cerca con su redondeo, el gasto sin presupuesto y sin categoría, la conversión con tasa propia y la falta sin ella, el crédito que cuenta y el abono que no, el duplicado, el tope cero, el tope inválido, el periodo con sus extremos, el libro vacío, el ingreso que no resta y el presupuesto en otra moneda. `verificar.ts` recomputa cada caso desde esta especificación sin leer el esperado; si una cifra fijada a mano no es la que la especificación manda, la suite del banco cae y el banco no se entrega.
+15 casos en `banco.ts`, cada uno con su salida esperada escrita a mano: el caso base, el pasado, el umbral de cerca con su redondeo, el gasto sin presupuesto y sin categoría, la conversión con tasa propia y la falta sin ella, el crédito que cuenta y el abono que no, el duplicado, el tope cero, el tope inválido, el periodo con sus extremos, el libro vacío, el ingreso que no resta, el presupuesto en otra moneda y la fecha imposible. `verificar.ts` recomputa cada caso desde esta especificación sin leer el esperado; si una cifra fijada a mano no es la que la especificación manda, la suite del banco cae y el banco no se entrega.

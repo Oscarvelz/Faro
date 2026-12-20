@@ -37,6 +37,17 @@ function redondear2(valor: number): number {
   return Math.round((valor + Number.EPSILON) * 100) / 100;
 }
 
+/** Una fecha con la forma AAAA-MM-DD que ademas existe en el calendario (cerca 11). */
+function esFechaReal(fecha: string): boolean {
+  const anio = Number(fecha.slice(0, 4));
+  const mes = Number(fecha.slice(5, 7));
+  const dia = Number(fecha.slice(8, 10));
+  if (mes < 1 || mes > 12 || dia < 1) return false;
+  const bisiesto = (anio % 4 === 0 && anio % 100 !== 0) || anio % 400 === 0;
+  const dias = [31, bisiesto ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  return dia <= dias[mes - 1];
+}
+
 /** Los tipos que cuentan como gasto de categoria (ESPECIFICACION, cerca 1). */
 const TIPOS_GASTO = new Set(['gasto', 'compra_credito']);
 
@@ -96,7 +107,16 @@ export function calcularPresupuesto(
 
   libro.forEach((linea, indice) => {
     const fecha = String(linea.fecha ?? '').slice(0, 10);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || fecha < opciones.desde || fecha > opciones.hasta) return;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return;
+    if (!esFechaReal(fecha)) {
+      faltas.push({
+        dato: 'fecha',
+        linea: indice,
+        detalle: `La fecha ${fecha} de la linea ${indice} no es una fecha real del calendario; la linea no entro.`,
+      });
+      return;
+    }
+    if (fecha < opciones.desde || fecha > opciones.hasta) return;
     enPeriodo++;
     if (!TIPOS_GASTO.has(normalizarTipo(linea.tipo))) {
       noAplican++;

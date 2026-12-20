@@ -1,11 +1,13 @@
 import type { CasoBanco } from './tipos.ts';
 
 /**
- * El banco de presupuesto por categoria: 14 casos con la salida esperada
+ * El banco de presupuesto por categoria: 15 casos con la salida esperada
  * fijada a mano, al centavo, contra la ESPECIFICACION.md de esta carpeta.
  * Todos los nombres son inventados y todos los libros son de juguete.
  * Las cifras esperadas no salen de verificar.ts: se escribieron a mano y
  * verificar.ts las comprueba recomputando desde la especificacion.
+ * El caso 15 (fecha-imposible) llego con la v1.1, por direccion del Juez
+ * · Circulo ❄️: la v1 no decidia la fecha imposible.
  */
 
 const OPS = { moneda: 'USD', desde: '2026-12-01', hasta: '2026-12-31' } as const;
@@ -301,6 +303,25 @@ export const CASOS: readonly CasoBanco[] = [
       sinPresupuesto: [{ categoria: 'Transporte', gastado: 40 }],
       totales: { tope: 300, gastado: 0, restante: 300, gastadoSinPresupuesto: 40 },
       faltas: [{ dato: 'moneda_presupuesto', detalle: 'Fijada por el banco: el dato; el texto lo pone el modulo.' }],
+      conteos: { enPeriodo: 1, aplicadas: 1, noAplican: 0 },
+    },
+  },
+  {
+    id: 'fecha-imposible',
+    descripcion: 'Una fecha con la forma ISO que no existe en el calendario no entra, aunque como texto caiga dentro del periodo: sale por su falta fecha y su gasto no se aplica.',
+    libro: [
+      { fecha: '2026-12-10', tipo: 'gasto', monto: 50, moneda: 'USD', cuenta: 'Banco Zulu', categoria: 'Mercado', nota: 'Mercado semanal' },
+      { fecha: '2026-12-32', tipo: 'gasto', monto: 999, moneda: 'USD', cuenta: 'Banco Zulu', categoria: 'Mercado', nota: 'Un dia que no existe' },
+    ],
+    presupuestos: [{ categoria: 'Mercado', tope: 200, moneda: 'USD' }],
+    opciones: { moneda: 'USD', desde: '2026-12-01', hasta: '2027-01-31' },
+    esperado: {
+      porCategoria: [
+        { categoria: 'Mercado', tope: 200, gastado: 50, restante: 150, porcentaje: 25, estado: 'en_rango' },
+      ],
+      sinPresupuesto: [],
+      totales: { tope: 200, gastado: 50, restante: 150, gastadoSinPresupuesto: 0 },
+      faltas: [{ dato: 'fecha', linea: 1, detalle: 'Fijada por el banco: dato y linea; el texto lo pone el modulo.' }],
       conteos: { enPeriodo: 1, aplicadas: 1, noAplican: 0 },
     },
   },
