@@ -11,6 +11,17 @@ Construido en casa por el Relevo de Duet, bajo el contrato de siempre:
 carpeta nueva, TypeScript, cero archivos existentes tocados, sin
 dependencias nuevas, todo sintético con nombres inventados.
 
+**Nota de la v2.** La v1 (rama `duet/corpus-corrupto-v1`) se cerró con un
+hueco con dirección: `NaN` e `Infinity` no iban plantados, y la dirección
+que el Juez · Círculo ❄️ dejó nombrada, y el comandante ordenó ejecutar,
+era que la v2 los planta. Esta v2, en rama nueva desde la v1, los planta
+en código, que es donde el generador vive: dos libros nuevos,
+`monto_roto--nan` y `monto_roto--infinito`, cada uno con su acta y su
+hallazgo esperado. El corpus pasa a 38 libros y 40 hallazgos esperados;
+los 36 libros de la v1 quedan intactos. Con esto la certificación del
+auditor queda completa para su asiento: su clase `monto_roto` queda
+plantada en todas sus formas, la finita y las dos no finitas.
+
 ## La forma
 
 ```ts
@@ -37,7 +48,7 @@ type LibroCorrupto = {
 - Sin reloj, sin azar, sin estado: dos generaciones son idénticas, y la
   suite lo prueba.
 
-## El contenido: 36 libros, 38 hallazgos esperados
+## El contenido: 38 libros, 40 hallazgos esperados
 
 | Grupo | Libros | Hallazgos por libro |
 | --- | ---: | ---: |
@@ -84,23 +95,25 @@ node --test "duet/corpus-corrupto/*.test.ts"
 npx tsx --test "duet/corpus-corrupto/*.test.ts"
 ```
 
-Salida completa de la corrida en casa, 2026-12-20:
+Salida completa de la corrida en casa de esta v2, 2026-12-20:
 
 ```
-forma del corpus: 5 de 5
-  36 libros, cada clase en base y 3 mutaciones, 38 hallazgos,
-  determinismo y material inventado
+forma del corpus: 6 de 6
+  38 libros, cada clase en base y 3 mutaciones, monto_roto con sus
+  dos no finitos, 40 hallazgos, determinismo y material inventado
 el acta cuadra con los libros: 4 de 4
   verificarActa sin diferencias, limpios en cero, cruzados en orden
 la verificacion caza una plantacion movida: 2 de 2
-tests 11 · pass 11 · fail 0
+tests 12 · pass 12 · fail 0
 ```
 
 Sonda de la casa contra el auditor real, declarada como sonda y no como
 dependencia del corpus: en este relevo se corrió el corpus contra
 `auditarLibro` traído de la rama `grok/consistencia-v1`, fuera de esta
-carpeta. Resultado: **36 de 36 libros exactos, 38 de 38 hallazgos, cero
-hallazgos extra**. La certificación formal es del Juez del Círculo ❄️,
+carpeta. Resultado de la v2: **38 de 38 libros exactos, 40 de 40
+hallazgos, cero hallazgos extra**: el auditor caza el `NaN` y el
+`Infinity` plantados como `monto_roto`, en su línea, como la sonda del
+juez había medido. La certificación formal es del Juez del Círculo ❄️,
 contra su propio banco y en su silla.
 
 ## Decisiones
@@ -118,10 +131,12 @@ contra su propio banco y en su silla.
 
 ## Huecos
 
-- `monto_roto` se planta con monto negativo y con cero. `NaN` e `Infinity`
-  no van plantados en esta v1: son valores que un libro guardado no
-  transporta igual que un número, y su forma de plantarlos pide una decisión
-  del juez, no una invención de esta mano.
+- `monto_roto` se planta con monto negativo, con cero y, desde la v2, con
+  `NaN` e `Infinity` plantados en código. La frontera que la v1 dejó
+  abierta queda así ejecutada, no firmada como permanente: un libro que
+  viaje por JSON perdería estos valores (llegarían como `null`), y esa
+  pérdida es del transporte, no del corpus; el corpus certifica al
+  auditor sobre los valores mismos.
 - El caso del parámetro `hoy` inválido del auditor no se planta: no es una
   contradicción de una línea del libro, es un parámetro roto, y el acta de
   este corpus es por línea. Queda nombrado para el banco del juez.

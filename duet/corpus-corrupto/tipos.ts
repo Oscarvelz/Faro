@@ -60,7 +60,11 @@ export type Mutacion =
   | 'moneda_cambiada'
   | 'fecha_corrida'
   | 'cruce'
-  | 'limpio';
+  | 'limpio'
+  /** v2: el monto es NaN, plantado en codigo, sin pasar por JSON. */
+  | 'nan'
+  /** v2: el monto es Infinity, plantado en codigo, sin pasar por JSON. */
+  | 'infinito';
 
 /** Lo que el auditor deberia devolver por este libro, ni uno mas ni uno menos. */
 export type HallazgoEsperado = {

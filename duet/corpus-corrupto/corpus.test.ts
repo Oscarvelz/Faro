@@ -8,15 +8,16 @@ import { ORDEN_CLASES } from './tipos.ts';
 const corpus = generarCorpus();
 
 describe('forma del corpus', () => {
-  test('36 libros: 32 de una clase, 2 limpios y 2 cruzados', () => {
-    assert.equal(corpus.length, 36);
+  test('38 libros: 32 de una clase, 2 limpios, 2 cruzados y 2 no finitos', () => {
+    assert.equal(corpus.length, 38);
     assert.equal(corpus.filter((l) => l.id.startsWith('limpio--')).length, 2);
     assert.equal(corpus.filter((l) => l.id.startsWith('cruce--')).length, 2);
-    assert.equal(new Set(corpus.map((l) => l.id)).size, 36);
+    assert.equal(new Set(corpus.map((l) => l.id)).size, 38);
   });
 
   test('cada clase aparece en su base y en sus tres mutaciones', () => {
     for (const clase of ORDEN_CLASES) {
+      if (clase === 'monto_roto') continue;
       const deLaClase = corpus.filter((l) => l.id.startsWith(`${clase}--`));
       assert.equal(deLaClase.length, 4, clase);
       assert.deepEqual(
@@ -27,8 +28,21 @@ describe('forma del corpus', () => {
     }
   });
 
-  test('38 hallazgos esperados en total, ni uno mas', () => {
-    assert.equal(corpus.reduce((n, l) => n + l.esperado.length, 0), 38);
+  test('monto_roto trae ademas los dos no finitos de la v2: NaN e Infinity', () => {
+    const deLaClase = corpus.filter((l) => l.id.startsWith('monto_roto--'));
+    assert.equal(deLaClase.length, 6);
+    assert.deepEqual(
+      deLaClase.map((l) => l.acta[0]?.mutacion).sort(),
+      ['base', 'cifra_movida', 'fecha_corrida', 'infinito', 'moneda_cambiada', 'nan'],
+    );
+    const nan = corpus.find((l) => l.id === 'monto_roto--nan');
+    const infinito = corpus.find((l) => l.id === 'monto_roto--infinito');
+    assert.ok(nan && Number.isNaN(nan.lineas[4].monto));
+    assert.ok(infinito && infinito.lineas[4].monto === Number.POSITIVE_INFINITY);
+  });
+
+  test('40 hallazgos esperados en total, ni uno mas', () => {
+    assert.equal(corpus.reduce((n, l) => n + l.esperado.length, 0), 40);
   });
 
   test('determinista: dos generaciones son identicas', () => {

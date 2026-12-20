@@ -260,7 +260,43 @@ function librosCruzados(): LibroCorrupto[] {
   return [cruce1, cruce2];
 }
 
-/** El corpus entero: 32 libros de una clase, 2 limpios y 2 cruzados. 36 en total. */
+/**
+ * Los dos libros de la v2: montos que no son numeros finitos, plantados
+ * en codigo. El auditor los caza como monto_roto segun su propia sonda
+ * (verificada por el Juez · Circulo ❄️ al cerrar la v1); la v1 los dejo
+ * fuera por una razon de transporte que no aplicaba, porque el
+ * generador es codigo y nada pasa por JSON. Con estos dos libros la
+ * direccion que el juez dejo nombrada queda ejecutada.
+ */
+function librosNoFinitos(): LibroCorrupto[] {
+  const nan: LibroCorrupto = {
+    id: 'monto_roto--nan',
+    hoy: HOY_DEL_CORPUS,
+    lineas: [
+      ...baseLimpia(),
+      L('2026-12-05', 'gasto', Number.NaN, 'USD', 'Efectivo Zulu', 'Gasto sin cifra'),
+    ],
+    esperado: [esperadoDe('monto_roto', [4])],
+    acta: [
+      { clase: 'monto_roto', mutacion: 'nan', lineas: [4], descripcion: 'Monto NaN: no es un numero finito.' },
+    ],
+  };
+  const infinito: LibroCorrupto = {
+    id: 'monto_roto--infinito',
+    hoy: HOY_DEL_CORPUS,
+    lineas: [
+      ...baseLimpia(),
+      L('2026-12-05', 'gasto', Number.POSITIVE_INFINITY, 'USD', 'Efectivo Zulu', 'Gasto sin techo'),
+    ],
+    esperado: [esperadoDe('monto_roto', [4])],
+    acta: [
+      { clase: 'monto_roto', mutacion: 'infinito', lineas: [4], descripcion: 'Monto Infinity: no es un numero finito.' },
+    ],
+  };
+  return [nan, infinito];
+}
+
+/** El corpus entero: 32 libros de una clase, 2 limpios, 2 cruzados y 2 no finitos. 38 en total. */
 export function generarCorpus(): LibroCorrupto[] {
   const libros: LibroCorrupto[] = [];
   for (const clase of CLASES) {
@@ -270,5 +306,6 @@ export function generarCorpus(): LibroCorrupto[] {
   }
   libros.push(...librosLimpios());
   libros.push(...librosCruzados());
+  libros.push(...librosNoFinitos());
   return libros;
 }
