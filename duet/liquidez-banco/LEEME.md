@@ -4,13 +4,15 @@
 
 **Nota de origen.** Lo construyó el relevo de la casa de esta línea, bajo el cambio de modo ordenado por Oscar el 2026-12-20, como la tercera pieza de su cola, tras el corpus de libros corruptos y el banco de presupuesto por categoría.
 
+**Nota de la v1.1.** La v1 (rama `duet/liquidez-banco-v1`) recibió el voto SÍ del Juez · Círculo ❄️, con la dirección repetida de la fecha imposible: el rincón también vivía en esta especificación, y un programa «2026-12-32» entraba a la ventana por rango de texto. Esta v1.1, en rama nueva desde la v1, trae la cerca que lo decide (la cerca 11 de la especificación, con su falta nombrada `fecha`, la misma dirección ya adoptada para el banco de presupuesto) y el caso 16 del banco que la fija. Nada más cambió: los 15 casos de la v1 quedan con sus cifras intactas.
+
 ## Contenido
 
-- `ESPECIFICACION.md`: la especificación entera: entrada, salida, diez cercas, las faltas nombradas y la frontera con horizonte, derivadas, la reconciliación y el presupuesto por categoría.
+- `ESPECIFICACION.md`: la especificación entera: entrada, salida, once cercas, las faltas nombradas y la frontera con horizonte, derivadas, la reconciliación y el presupuesto por categoría.
 - `tipos.ts`: las formas de la entrada y la salida, con el añadido declarado de `tasas` sobre la línea plana de los módulos hermanos.
-- `banco.ts`: 15 casos con la salida esperada fijada a mano, al centavo. Todos los nombres son inventados y todos los libros son de juguete. El día de la pregunta de los casos es 2026-12-20 y la ventana cierra el 2026-12-31.
+- `banco.ts`: 16 casos con la salida esperada fijada a mano, al centavo. Todos los nombres son inventados y todos los libros son de juguete. El día de la pregunta de los casos es 2026-12-20 y la ventana cierra el 2026-12-31, salvo el caso 16, cuya ventana cierra el 2027-01-31 para que la trampa de texto sea real.
 - `verificar.ts`: la cuenta de referencia del banco. Recomputa cada caso desde la especificación, sin leer el esperado. No es el módulo futuro: su único oficio es que el banco no se contradiga a sí mismo.
-- `banco.test.ts`: la suite del banco: los 15 casos exactos, los invariantes (libre como saldo menos comprometido, comprometido como suma de su lista, vencido como fecha anterior a hoy, compromisos ordenados por fecha) y la pureza de la cuenta.
+- `banco.test.ts`: la suite del banco: los 16 casos exactos, los invariantes (libre como saldo menos comprometido, comprometido como suma de su lista, vencido como fecha anterior a hoy, compromisos ordenados por fecha) y la pureza de la cuenta.
 
 ## Decisiones que la especificación declara y la casa puede firmar o cambiar en un solo lugar
 
@@ -32,4 +34,4 @@ Al construirlo, la primera cuenta de referencia creaba una posición vacía en o
 
 ## Pruebas
 
-`banco.test.ts`, 8 de 8 al momento de entregar con `node --test`: los 15 casos recomputan exactos contra lo fijado a mano y los invariantes se cumplen en todos. Tipos en estricto sin errores.
+`banco.test.ts`, 8 de 8 al momento de entregar esta v1.1 con `node --test`: los 16 casos recomputan exactos contra lo fijado a mano y los invariantes se cumplen en todos. Tipos en estricto sin errores.

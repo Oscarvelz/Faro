@@ -18,7 +18,7 @@ liquidezComprometida(libro, opciones)
 
 - `porCuenta`: una entrada por cuenta y moneda, en el orden en que aparecen: `saldo` a hoy convertido a la moneda de reporte, `comprometido` (la suma de sus compromisos de la ventana), `libre` (saldo menos comprometido, negativo si lo comprometido pasa al saldo), `estado` (`cubierta` o `descubierta`), la lista de `compromisos` ordenada por fecha (cada uno con su línea en el libro, su fecha, su monto ya convertido y si está `vencido`), y sus `entradasProgramadas`.
 - `totales`: saldo, comprometido y libre sumados solo sobre las cuentas que entraron enteras.
-- `faltas`: cada dato que faltó, nombrado (cercas 4, 6 y 7). El banco fija el `dato` y la línea o la cuenta; el texto lo pone el módulo.
+- `faltas`: cada dato que faltó, nombrado (cercas 4, 5, 6 y 11). El banco fija el `dato` y la línea o la cuenta; el texto lo pone el módulo.
 - `conteos`: líneas del libro, líneas que entraron en algún saldo, programas cargados en la ventana, programas fuera de la ventana y líneas futuras que no son programa.
 
 ## Cercas
@@ -33,6 +33,7 @@ liquidezComprometida(libro, opciones)
 8. **Las entradas programadas se reportan y no suben el libre.** En esta versión la pieza es conservadora a propósito: una entrada programada sale listada en su cuenta, con su monto, y el libre no la cuenta. Contarla es una decisión de producto que, si la casa la toma, será una versión nueva de esta especificación y de este banco.
 9. **Una cuenta puede nacer de un programa.** Un programa sobre una cuenta sin movimientos crea su posición con saldo cero: queda descubierta por el monto entero del compromiso (caso `programa-sin-saldo`).
 10. **Al centavo y pureza.** Cada cifra sale redondeada a dos decimales; el redondeo se aplica a la salida. La pieza no muta sus entradas y la misma entrada da la misma salida.
+11. **La fecha imposible no entra** (v1.1; la v1 no lo decidía y el Juez · Círculo ❄️ lo señaló, con la misma dirección ya adoptada para el banco de presupuesto: el rincón es de la línea entera). Una línea cuya fecha tiene la forma ISO pero no es una fecha real del calendario (el 32 de diciembre, el 30 de febrero, el 29 de febrero de un año no bisiesto) no entra en nada: no es saldo, no es compromiso, no cuenta en `futurasNoPrograma` ni en `programasFueraDeVentana`, y sale por su falta `fecha`, nombrada con su índice, sea movimiento o programa. El rango de texto no la salva: `2026-12-32` es menor que `2027-01-31` como texto y aun así no es un día. Una fecha que ni la forma tiene se trata como en la v1 (fuera de la ventana si es programa; fuera del saldo si no lo es): esa invalidez es clase del auditor de consistencia, no de esta pieza.
 
 ## Frontera
 
@@ -43,4 +44,4 @@ liquidezComprometida(libro, opciones)
 
 ## Lo que el banco fija
 
-15 casos en `banco.ts`, cada uno con su salida esperada escrita a mano: el caso base, la cuenta descubierta, el programa fuera de la ventana, el vencido y el que vence hoy, la entrada programada que no sube el libre, dos cuentas, la cuenta en otra moneda con sus tasas, el saldo sin tasa que excluye la cuenta entera, el programa sin tasa, el traspaso dentro del saldo, la ausencia de programas, el programa sin cuenta, la deuda que no compromete y el programa que crea su posición sin saldo. `verificar.ts` recomputa cada caso desde esta especificación sin leer el esperado; si una cifra fijada a mano no es la que la especificación manda, la suite del banco cae y el banco no se entrega.
+16 casos en `banco.ts`, cada uno con su salida esperada escrita a mano: el caso base, la cuenta descubierta, el programa fuera de la ventana, el vencido y el que vence hoy, la entrada programada que no sube el libre, dos cuentas, la cuenta en otra moneda con sus tasas, el saldo sin tasa que excluye la cuenta entera, el programa sin tasa, el traspaso dentro del saldo, la ausencia de programas, el programa sin cuenta, la deuda que no compromete, el programa que crea su posición sin saldo y el programa con fecha imposible. `verificar.ts` recomputa cada caso desde esta especificación sin leer el esperado; si una cifra fijada a mano no es la que la especificación manda, la suite del banco cae y el banco no se entrega.

@@ -1,11 +1,13 @@
 import type { CasoBanco } from './tipos.ts';
 
 /**
- * El banco de liquidez comprometida: 15 casos con la salida esperada
+ * El banco de liquidez comprometida: 16 casos con la salida esperada
  * fijada a mano, al centavo, contra la ESPECIFICACION.md de esta carpeta.
  * Todos los nombres son inventados y todos los libros son de juguete.
  * El dia de la pregunta en todos los casos es 2026-12-20 y la ventana
  * de compromisos cierra el 2026-12-31, salvo donde el caso diga otra cosa.
+ * El caso 16 (programa-fecha-imposible) llego con la v1.1, con la misma
+ * direccion de la fecha imposible ya adoptada para el banco de presupuesto.
  */
 
 const OPS = { hoy: '2026-12-20', hasta: '2026-12-31', moneda: 'USD' } as const;
@@ -306,6 +308,28 @@ export const CASOS: readonly CasoBanco[] = [
       totales: { saldo: 0, comprometido: 100, libre: -100 },
       faltas: [],
       conteos: { lineasLibro: 1, enSaldo: 0, programasEnVentana: 1, programasFueraDeVentana: 0, futurasNoPrograma: 0 },
+    },
+  },
+  {
+    id: 'programa-fecha-imposible',
+    descripcion: 'Un programa con fecha de forma ISO que no existe en el calendario no entra a la ventana, aunque como texto caiga dentro de ella: sale por su falta fecha y no compromete nada.',
+    libro: [
+      { fecha: '2026-12-01', tipo: 'ingreso', monto: 1000, moneda: 'USD', cuenta: 'Banco Zulu', nota: 'Salario' },
+      { fecha: '2026-12-32', tipo: 'programa', monto: 200, moneda: 'USD', cuenta: 'Banco Zulu', nota: 'Salida programada: la renta' },
+      { fecha: '2026-12-28', tipo: 'programa', monto: 150, moneda: 'USD', cuenta: 'Banco Zulu', nota: 'Salida programada: la tarjeta' },
+    ],
+    opciones: { hoy: '2026-12-20', hasta: '2027-01-31', moneda: 'USD' },
+    esperado: {
+      porCuenta: [
+        {
+          cuenta: 'Banco Zulu', moneda: 'USD', saldo: 1000, comprometido: 150, libre: 850, estado: 'cubierta',
+          compromisos: [{ linea: 2, fecha: '2026-12-28', monto: 150, vencido: false }],
+          entradasProgramadas: [],
+        },
+      ],
+      totales: { saldo: 1000, comprometido: 150, libre: 850 },
+      faltas: [{ dato: 'fecha', linea: 1, detalle: 'Fijada por el banco: dato y linea; el texto lo pone el modulo.' }],
+      conteos: { lineasLibro: 3, enSaldo: 1, programasEnVentana: 1, programasFueraDeVentana: 0, futurasNoPrograma: 0 },
     },
   },
 ];
