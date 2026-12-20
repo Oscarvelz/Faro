@@ -1,7 +1,7 @@
 import type { CasoBanco } from './tipos.ts';
 
 /**
- * El banco del lector del dia de corte y de deudas de tarjeta: 13 casos
+ * El banco del lector del dia de corte y de deudas de tarjeta: 14 casos
  * con la salida esperada fijada a mano, al centavo, contra la
  * ESPECIFICACION.md de esta carpeta. Todos los nombres son inventados y
  * todos los libros son de juguete. El dia de la pregunta en todos los
@@ -69,6 +69,21 @@ export const CASOS: readonly CasoBanco[] = [
       tarjetas: [],
       faltas: [{ dato: 'corte', linea: 0, detalle: F }],
       conteos: { lineasLibro: 1, tarjetas: 0, lineasDeuda: 0 },
+    },
+  },
+  {
+    id: 'duplicada',
+    descripcion: 'La misma tarjeta declarada dos veces, la segunda con la escritura sucia y otro corte: vale la primera, con su corte, y la segunda sale por su falta tarjeta_duplicada. Llego con la v1.1, con la direccion del Juez al verificar la v1: la cerca 2 viva fijada y no solo declarada.',
+    libro: [
+      { fecha: '2026-01-05', tipo: 'tarjeta', monto: 0, moneda: 'USD', cuenta: 'Tarjeta Zulu', corte: 23, nota: 'La primera' },
+      { fecha: '2026-02-05', tipo: 'tarjeta', monto: 0, moneda: 'USD', cuenta: ' TARJETA ZULU ', corte: 10, nota: 'La repetida' },
+      { fecha: '2026-12-05', tipo: 'compra_credito', monto: 100, moneda: 'USD', cuenta: 'Tarjeta Zulu', nota: 'Compra' },
+    ],
+    opciones: HOY,
+    esperado: {
+      tarjetas: [{ nombre: 'Tarjeta Zulu', saldo: 100, corte: 23, moneda: 'USD' }],
+      faltas: [{ dato: 'tarjeta_duplicada', linea: 1, detalle: F }],
+      conteos: { lineasLibro: 3, tarjetas: 1, lineasDeuda: 1 },
     },
   },
   {

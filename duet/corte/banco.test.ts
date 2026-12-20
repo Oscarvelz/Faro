@@ -5,8 +5,8 @@ import { CASOS } from './banco.ts';
 import { calcularCorte, verificarBanco, verificarCaso } from './verificar.ts';
 
 describe('el banco se sostiene contra su especificacion', () => {
-  test('los 13 casos recomputan exactos contra lo fijado a mano', () => {
-    assert.equal(CASOS.length, 13);
+  test('los 14 casos recomputan exactos contra lo fijado a mano', () => {
+    assert.equal(CASOS.length, 14);
     assert.deepEqual(verificarBanco(CASOS), []);
   });
 

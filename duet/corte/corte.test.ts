@@ -4,9 +4,9 @@ import { describe, test } from 'node:test';
 import { CASOS } from './banco.ts';
 import { leerCorte } from './corte.ts';
 
-describe('la bateria del banco: los 13 casos, exactos', () => {
-  test('son 13 casos y cada uno da la salida fijada a mano', () => {
-    assert.equal(CASOS.length, 13);
+describe('la bateria del banco: los 14 casos, exactos', () => {
+  test('son 14 casos y cada uno da la salida fijada a mano', () => {
+    assert.equal(CASOS.length, 14);
     for (const caso of CASOS) {
       const r = leerCorte(caso.libro, caso.opciones);
       assert.deepEqual(r.tarjetas, caso.esperado.tarjetas, `${caso.id}: tarjetas`);

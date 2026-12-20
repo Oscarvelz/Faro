@@ -4,6 +4,8 @@
 
 **Nota de origen.** Lo construyó el relevo de la casa de la línea Duet (Círculo ❄️), por la cola declarada por el comandante el 2026-12-20: atacar lo que el banco de consejos declaró que falta. Es la segunda de las dos fuentes de esa cola; la primera es el lector de metas (`duet/metas`).
 
+**Nota de la v1.1.** El banco trae el caso de la declaración duplicada, por la dirección del Juez · Círculo ❄️ al verificar la v1: la cerca 2 estaba declarada y el módulo la cumplía por sonda, pero ningún caso la fijaba. El caso `duplicada` la fija; los 13 de la v1 quedaron intactos. La v1.1 es del banco: en el módulo solo cambió el encabezado que cuenta los casos.
+
 ## Qué hace
 
 `leerCorte(libro, { hoy })`: lee el día de corte guardado de cada tarjeta y lo que se debe en ella a hoy, y entrega cada tarjeta en la forma que el banco de consejos espera: nombre, saldo, corte y moneda. Una tarjeta se declara con una línea de tipo `tarjeta` (el nombre en su cuenta, el día en su campo `corte`) y su deuda se lee de sus compras a crédito, sus deudas declaradas y sus abonos. Todo lo que no se pudo leer sale nombrado en `faltas`.
@@ -12,10 +14,10 @@
 
 - `ESPECIFICACION.md`: la especificación entera: qué es una tarjeta en el libro, la salida, las siete cercas y la frontera con el banco de consejos y la liquidez.
 - `tipos.ts`: las formas de la entrada y la salida, con el añadido declarado sobre la línea plana (`corte`).
-- `banco.ts`: el banco: 13 casos con la salida esperada fijada a mano, al centavo. Todos los nombres son inventados y todos los libros son de juguete.
+- `banco.ts`: el banco: 14 casos con la salida esperada fijada a mano, al centavo. Todos los nombres son inventados y todos los libros son de juguete.
 - `verificar.ts`: la cuenta de referencia del banco. Recomputa cada caso desde la especificación, sin leer el esperado. No es el módulo.
 - `corte.ts`: el módulo.
-- `banco.test.ts`: la suite del banco: los 13 casos recomputan exactos contra lo fijado a mano, con sus invariantes y la pureza de la cuenta.
+- `banco.test.ts`: la suite del banco: los 14 casos recomputan exactos contra lo fijado a mano, con sus invariantes y la pureza de la cuenta.
 - `corte.test.ts`: la suite del módulo: la batería del banco exacta (cifras, conteos y faltas por dato, línea y cuenta; los textos son del módulo y ninguno sale vacío) y la pureza.
 - `index.ts`: la entrada pública.
 
@@ -34,4 +36,4 @@
 
 ## Pruebas
 
-`banco.test.ts`, 5 de 5, y `corte.test.ts`, 4 de 4, al momento de entregar con `node --test`: el banco se sostiene contra su especificación y el módulo da la batería exacta. Tipos en estricto sin errores.
+`banco.test.ts`, 5 de 5, y `corte.test.ts`, 4 de 4, al momento de entregar esta v1.1 con `node --test`: el banco se sostiene contra su especificación y el módulo da la batería exacta, los 14 casos. Tipos en estricto sin errores.

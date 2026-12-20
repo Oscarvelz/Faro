@@ -9,7 +9,7 @@ import type { Falta, Linea, Opciones, ResultadoCorte, Tarjeta } from './tipos.ts
  * y la ley firmada de la liquidez excluye la deuda de su saldo, asi
  * que ninguna pieza cerrada los leia.
  *
- * Cumple la especificacion de esta carpeta, cerca por cerca; los 13
+ * Cumple la especificacion de esta carpeta, cerca por cerca; los 14
  * casos de su banco (banco.ts) son la bateria de este modulo y pasan
  * exactos. La funcion es pura: no lee el reloj, no muta sus entradas
  * y la misma entrada da la misma salida.
