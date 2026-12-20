@@ -4,9 +4,9 @@ import { describe, test } from 'node:test';
 import { CASOS } from './casos-banco.ts';
 import { liquidezComprometida } from './liquidez.ts';
 
-describe('la bateria del banco cerrado (v1.1): los 16 casos, exactos', () => {
-  test('son 16 casos y cada uno da la salida fijada a mano', () => {
-    assert.equal(CASOS.length, 16);
+describe('la bateria del banco cerrado (v1.2): los 20 casos, exactos', () => {
+  test('son 20 casos y cada uno da la salida fijada a mano', () => {
+    assert.equal(CASOS.length, 20);
     for (const caso of CASOS) {
       const r = liquidezComprometida(caso.libro, caso.opciones);
       assert.deepEqual(r.porCuenta, caso.esperado.porCuenta, `${caso.id}: porCuenta`);

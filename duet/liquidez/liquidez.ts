@@ -18,12 +18,16 @@ import type {
  * cuanto queda libre de verdad.
  *
  * Cumple la especificacion del banco cerrado duet/liquidez-banco en su
- * v1.1, cerca por cerca; los 16 casos de ese banco son la bateria de
+ * v1.2, cerca por cerca; los 20 casos de ese banco son la bateria de
  * este modulo (casos-banco.ts) y pasan exactos. Las decisiones firmadas
  * por el comandante al cerrar el banco viven aqui tal como quedaron:
  * compromete solo lo programado, las entradas programadas se reportan
  * y no suben el libre en esta version, y la cuenta sin tasa de saldo no
- * entra en nada.
+ * entra en nada. La v1.2 trae vivas las cercas de los tres fallos
+ * firmados del banco adverso: el monto no finito no entra y se nombra
+ * en el saldo y en el programa (cerca 12), la identidad de cuenta es
+ * la forma normalizada de la casa (cerca 13) y la tabla del tipo trae
+ * las dos escrituras del codigo de credito (cerca 14).
  *
  * La funcion es pura: no lee el reloj, no muta sus entradas y la misma
  * entrada da la misma salida.
@@ -42,6 +46,21 @@ function normalizarTexto(texto: string): string {
 
 function normalizarTipo(tipo: string): string {
   return normalizarTexto(tipo).replace(/[\s-]+/g, '_').replace(/^_+|_+$/g, '');
+}
+
+/**
+ * La identidad de una cuenta (cerca 13 de la v1.2): su nombre
+ * recortado, con los espacios internos corridos colapsados a uno solo,
+ * sin acentos y en minusculas. Dos escrituras con la misma identidad
+ * son la misma cuenta; el nombre que se muestra es el de la primera
+ * escritura que se ve, recortado.
+ */
+function identidadCuenta(cuenta: string | undefined): string {
+  return normalizarTexto(String(cuenta ?? '').trim().replace(/\s+/g, ' '));
+}
+
+function clavePosicion(cuenta: string | undefined, moneda: string): string {
+  return identidadCuenta(cuenta) + String.fromCharCode(0) + codigoMoneda(moneda);
 }
 
 function redondear2(valor: number): number {
@@ -115,6 +134,7 @@ function direccionDeLinea(linea: Linea, familia: string): 1 | -1 | null {
 }
 
 interface Posicion {
+  clave: string;
   cuenta: string;
   moneda: string;
   saldoNativo: number;
@@ -138,10 +158,11 @@ export function liquidezComprometida(
 
   const posicionDe = (cuentaCruda: string | undefined, moneda: string): Posicion => {
     const cuenta = String(cuentaCruda ?? '').trim();
-    const clave = `${cuenta}\u0000${codigoMoneda(moneda)}`;
+    const clave = clavePosicion(cuentaCruda, moneda);
     let p = posiciones.get(clave);
     if (!p) {
       p = {
+        clave,
         cuenta,
         moneda: codigoMoneda(moneda),
         saldoNativo: 0,
@@ -169,6 +190,14 @@ export function liquidezComprometida(
       });
       return;
     }
+    if (typeof linea.monto !== 'number' || !Number.isFinite(linea.monto)) {
+      faltas.push({
+        dato: 'monto',
+        linea: indice,
+        detalle: `El monto de la linea ${indice} no es un numero finito; la linea no entro.`,
+      });
+      return;
+    }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || fecha > opciones.hoy) {
       if (/^\d{4}-\d{2}-\d{2}$/.test(fecha) && fecha > opciones.hoy) futurasNoPrograma++;
       return;
@@ -176,8 +205,8 @@ export function liquidezComprometida(
     if (FUERA_DEL_SALDO.has(tipo)) return;
     const esMover = (tipo === 'mover' || tipo === 'transferencia') && String(linea.hacia ?? '').trim() !== '';
     if (esMover) {
-      const claveOrigen = `${String(linea.cuenta ?? '').trim()}\u0000${codigoMoneda(linea.moneda)}`;
-      const claveDestino = `${String(linea.hacia ?? '').trim()}\u0000${codigoMoneda(linea.moneda)}`;
+      const claveOrigen = clavePosicion(linea.cuenta, linea.moneda);
+      const claveDestino = clavePosicion(linea.hacia, linea.moneda);
       saldosNativos.set(claveOrigen, (saldosNativos.get(claveOrigen) ?? 0) - Math.abs(linea.monto));
       saldosNativos.set(claveDestino, (saldosNativos.get(claveDestino) ?? 0) + Math.abs(linea.monto));
       posicionDe(linea.cuenta, linea.moneda);
@@ -191,7 +220,7 @@ export function liquidezComprometida(
     else if (tipo === 'mover' || tipo === 'transferencia') signo = direccionDeLinea(linea, 'mover');
     else signo = null;
     if (signo === null) return;
-    const clave = `${String(linea.cuenta ?? '').trim()}\u0000${codigoMoneda(linea.moneda)}`;
+    const clave = clavePosicion(linea.cuenta, linea.moneda);
     saldosNativos.set(clave, (saldosNativos.get(clave) ?? 0) + signo * Math.abs(linea.monto));
     posicionDe(linea.cuenta, linea.moneda);
     enSaldo++;
@@ -199,7 +228,7 @@ export function liquidezComprometida(
 
   // Conversion de saldos a la moneda de reporte.
   for (const p of posiciones.values()) {
-    p.saldoNativo = saldosNativos.get(`${p.cuenta}\u0000${p.moneda}`) ?? 0;
+    p.saldoNativo = saldosNativos.get(p.clave) ?? 0;
     if (p.moneda === reporte) {
       p.saldo = p.saldoNativo;
     } else {
@@ -243,6 +272,14 @@ export function liquidezComprometida(
       });
       return;
     }
+    if (typeof linea.monto !== 'number' || !Number.isFinite(linea.monto)) {
+      faltas.push({
+        dato: 'monto',
+        linea: indice,
+        detalle: `El monto del programa de la linea ${indice} no es un numero finito; no entro.`,
+      });
+      return;
+    }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || fecha > opciones.hasta) {
       programasFueraDeVentana++;
       return;
@@ -256,7 +293,7 @@ export function liquidezComprometida(
       });
       return;
     }
-    const clave = `${cuenta}\u0000${codigoMoneda(linea.moneda)}`;
+    const clave = clavePosicion(cuenta, linea.moneda);
     const existente = posiciones.get(clave);
     if (existente?.excluida) return;
     const direccion = direccionDeLinea(linea, 'mover');

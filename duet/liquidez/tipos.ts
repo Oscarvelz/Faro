@@ -2,7 +2,7 @@
  * Tipos del modulo de liquidez comprometida · duet/liquidez
  *
  * La especificacion que este modulo cumple es la del banco cerrado
- * duet/liquidez-banco en su v1.1 (rama duet/liquidez-banco-v1.1);
+ * duet/liquidez-banco en su v1.2 (rama duet/liquidez-banco-v1.2);
  * este archivo declara las formas de su entrada y su salida.
  */
 
@@ -81,7 +81,9 @@ export type DatoFaltante =
   /** Un programa sin direccion legible en su texto: no se sabe si compromete y se nombra por linea. */
   | 'direccion'
   /** Una fecha con la forma ISO que no es una fecha real del calendario: la linea no entra y se nombra. */
-  | 'fecha';
+  | 'fecha'
+  /** Un monto que no es un numero finito (cerca 12 de la v1.2): la linea no entra y se nombra. */
+  | 'monto';
 
 export interface Falta {
   readonly dato: DatoFaltante;

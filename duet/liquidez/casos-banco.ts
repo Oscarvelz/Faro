@@ -1,15 +1,18 @@
 import type { CasoBanco } from './tipos.ts';
 
 /**
- * La bateria del banco cerrado: los 16 casos de duet/liquidez-banco
- * en su v1.1 (rama duet/liquidez-banco-v1.1, cerrada y verificada),
- * copiados palabra por palabra de su banco.ts. Son la bateria minima
- * de este modulo: deben pasar exactos. Las salidas esperadas se fijaron
- * a mano contra la especificacion del banco; este modulo las cumple o
- * no cumple. El caso 16 (programa-fecha-imposible) llego con la v1.1
- * del banco. Todos los nombres son inventados y todos los libros son
- * de juguete. El dia de la pregunta en todos los casos es 2026-12-20 y
- * la ventana cierra el 2026-12-31, salvo donde el caso diga otra cosa.
+ * La bateria del banco cerrado: los 20 casos de duet/liquidez-banco en
+ * su v1.2 (rama duet/liquidez-banco-v1.2), copiados palabra por palabra
+ * de su banco.ts. Son la bateria minima de este modulo: deben pasar
+ * exactos. Las salidas esperadas se fijaron a mano contra la
+ * especificacion del banco; este modulo las cumple o no cumple. El caso
+ * 16 (programa-fecha-imposible) llego con la v1.1 del banco, y los
+ * casos 17 a 20 con su v1.2: el monto no finito en el saldo y en el
+ * programa, la identidad de cuenta normalizada y la tabla del tipo
+ * alineada, los tres fallos firmados del banco adverso. Todos los
+ * nombres son inventados y todos los libros son de juguete. El dia de
+ * la pregunta en todos los casos es 2026-12-20 y la ventana cierra el
+ * 2026-12-31, salvo donde el caso diga otra cosa.
  */
 
 const OPS = { hoy: '2026-12-20', hasta: '2026-12-31', moneda: 'USD' } as const;
@@ -332,6 +335,87 @@ export const CASOS: readonly CasoBanco[] = [
       totales: { saldo: 1000, comprometido: 150, libre: 850 },
       faltas: [{ dato: 'fecha', linea: 1, detalle: 'Fijada por el banco: dato y linea; el texto lo pone el modulo.' }],
       conteos: { lineasLibro: 3, enSaldo: 1, programasEnVentana: 1, programasFueraDeVentana: 0, futurasNoPrograma: 0 },
+    },
+  },
+  {
+    id: 'monto-no-finito-saldo',
+    descripcion: 'Un ingreso con el monto que no es un numero no entra al saldo y sale por su falta monto; el ingreso sano entra solo. Cerca 12 de la v1.2, por el fallo firmado del banco adverso.',
+    libro: [
+      { fecha: '2026-12-01', tipo: 'ingreso', monto: Number.NaN, moneda: 'USD', cuenta: 'Banco Zulu', nota: 'Un monto roto' },
+      { fecha: '2026-12-02', tipo: 'ingreso', monto: 500, moneda: 'USD', cuenta: 'Banco Zulu', nota: 'Salario' },
+    ],
+    opciones: OPS,
+    esperado: {
+      porCuenta: [
+        {
+          cuenta: 'Banco Zulu', moneda: 'USD', saldo: 500, comprometido: 0, libre: 500, estado: 'cubierta',
+          compromisos: [], entradasProgramadas: [],
+        },
+      ],
+      totales: { saldo: 500, comprometido: 0, libre: 500 },
+      faltas: [{ dato: 'monto', linea: 0, detalle: 'Fijada por el banco: dato y linea; el texto lo pone el modulo.' }],
+      conteos: { lineasLibro: 2, enSaldo: 1, programasEnVentana: 0, programasFueraDeVentana: 0, futurasNoPrograma: 0 },
+    },
+  },
+  {
+    id: 'programa-monto-infinito',
+    descripcion: 'Un programa con el monto infinito no compromete nada y sale por su falta monto: no entra a la ventana ni deja posicion.',
+    libro: [
+      { fecha: '2026-12-01', tipo: 'ingreso', monto: 1000, moneda: 'USD', cuenta: 'Banco Zulu', nota: 'Salario' },
+      { fecha: '2026-12-26', tipo: 'programa', monto: Number.POSITIVE_INFINITY, moneda: 'USD', cuenta: 'Banco Zulu', nota: 'Salida programada: la renta' },
+    ],
+    opciones: OPS,
+    esperado: {
+      porCuenta: [
+        {
+          cuenta: 'Banco Zulu', moneda: 'USD', saldo: 1000, comprometido: 0, libre: 1000, estado: 'cubierta',
+          compromisos: [], entradasProgramadas: [],
+        },
+      ],
+      totales: { saldo: 1000, comprometido: 0, libre: 1000 },
+      faltas: [{ dato: 'monto', linea: 1, detalle: 'Fijada por el banco: dato y linea; el texto lo pone el modulo.' }],
+      conteos: { lineasLibro: 2, enSaldo: 1, programasEnVentana: 0, programasFueraDeVentana: 0, futurasNoPrograma: 0 },
+    },
+  },
+  {
+    id: 'cuenta-identidad-normalizada',
+    descripcion: 'El programa nombra su cuenta gritada y con espacios, y el saldo la nombra normal: es la misma cuenta, porque la identidad es la forma normalizada (cerca 13 de la v1.2), y el programa le carga a ella.',
+    libro: [
+      { fecha: '2026-12-01', tipo: 'ingreso', monto: 1000, moneda: 'USD', cuenta: 'Banco Zulu', nota: 'Salario' },
+      { fecha: '2026-12-26', tipo: 'programa', monto: 200, moneda: 'USD', cuenta: ' BANCO ZULU ', nota: 'Salida programada: la renta' },
+    ],
+    opciones: OPS,
+    esperado: {
+      porCuenta: [
+        {
+          cuenta: 'Banco Zulu', moneda: 'USD', saldo: 1000, comprometido: 200, libre: 800, estado: 'cubierta',
+          compromisos: [{ linea: 1, fecha: '2026-12-26', monto: 200, vencido: false }],
+          entradasProgramadas: [],
+        },
+      ],
+      totales: { saldo: 1000, comprometido: 200, libre: 800 },
+      faltas: [],
+      conteos: { lineasLibro: 2, enSaldo: 1, programasEnVentana: 1, programasFueraDeVentana: 0, futurasNoPrograma: 0 },
+    },
+  },
+  {
+    id: 'tipo-frase-credito-fuera',
+    descripcion: 'El codigo de credito escrito como frase, con espacios, tampoco es saldo: la tabla del tipo es la alineada y las dos escrituras quedan fuera (cerca 14 de la v1.2).',
+    libro: [
+      { fecha: '2026-12-01', tipo: 'ingreso', monto: 1000, moneda: 'USD', cuenta: 'Banco Zulu', nota: 'Salario' },
+      { fecha: '2026-12-05', tipo: 'compra a credito', monto: 200, moneda: 'USD', cuenta: 'Banco Zulu', nota: 'La lampara de la sala' },
+    ],
+    opciones: OPS,
+    esperado: {
+      porCuenta: [
+        {
+          cuenta: 'Banco Zulu', moneda: 'USD', saldo: 1000, comprometido: 0, libre: 1000, estado: 'cubierta',
+          compromisos: [], entradasProgramadas: [],
+        },
+      ],
+      totales: { saldo: 1000, comprometido: 0, libre: 1000 },
+      faltas: [],
+      conteos: { lineasLibro: 2, enSaldo: 1, programasEnVentana: 0, programasFueraDeVentana: 0, futurasNoPrograma: 0 },
     },
   },
 ];
