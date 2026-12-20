@@ -1,7 +1,7 @@
 import type { CasoBanco } from './tipos.ts';
 
 /**
- * El banco del lector de metas: 14 casos con la salida esperada fijada
+ * El banco del lector de metas: 15 casos con la salida esperada fijada
  * a mano, al centavo, contra la ESPECIFICACION.md de esta carpeta.
  * Todos los nombres son inventados y todos los libros son de juguete.
  * Las cifras esperadas no salen de verificar.ts: se escribieron a mano
@@ -179,6 +179,22 @@ export const CASOS: readonly CasoBanco[] = [
         { nombre: 'Viaje', objetivo: 1000, apartado: 300, inicio: '2026-09-01', plazo: '2027-03-01', moneda: 'USD' },
       ],
       faltas: [{ dato: 'fecha', linea: 1, detalle: F }],
+      conteos: { lineasLibro: 3, metas: 1, apartadosAplicados: 1 },
+    },
+  },
+  {
+    id: 'apartado-fecha-sin-forma',
+    descripcion: 'Un apartado cuya fecha ni la forma tiene («ayer»), junto a un apartado bueno: el de la fecha sin forma no se aplica, en silencio y sin falta, porque es clase del auditor, y el bueno si entra. Llego con la v1.2.1, con la cura del Juez al verificar la v1.2: la mitad silenciosa de la cerca 8 construida y fijada.',
+    libro: [
+      { fecha: '2026-09-01', tipo: 'meta', monto: 1000, moneda: 'USD', meta: 'Viaje', plazo: '2027-03-01', nota: 'La declaracion' },
+      { fecha: 'ayer', tipo: 'ahorro', monto: 200, moneda: 'USD', cuenta: 'Banco Zulu', meta: 'Viaje', nota: 'El apartado de fecha sin forma' },
+      { fecha: '2026-10-01', tipo: 'ahorro', monto: 300, moneda: 'USD', cuenta: 'Banco Zulu', meta: 'Viaje', nota: 'El apartado bueno' },
+    ],
+    esperado: {
+      metas: [
+        { nombre: 'Viaje', objetivo: 1000, apartado: 300, inicio: '2026-09-01', plazo: '2027-03-01', moneda: 'USD' },
+      ],
+      faltas: [],
       conteos: { lineasLibro: 3, metas: 1, apartadosAplicados: 1 },
     },
   },

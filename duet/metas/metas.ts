@@ -115,7 +115,8 @@ export function leerMetas(libro: readonly Linea[]): ResultadoMetas {
       return;
     }
     const fecha = String(linea.fecha ?? '').slice(0, 10);
-    if (FORMA_FECHA.test(fecha) && !esFechaReal(fecha)) {
+    if (!FORMA_FECHA.test(fecha)) return;
+    if (!esFechaReal(fecha)) {
       faltas.push({ dato: 'fecha', linea: indice, detalle: `La fecha del apartado de la linea ${indice} no es una fecha real; no se aplico.` });
       return;
     }

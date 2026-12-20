@@ -4,9 +4,9 @@ import { describe, test } from 'node:test';
 import { CASOS } from './banco.ts';
 import { leerMetas } from './metas.ts';
 
-describe('la bateria del banco: los 14 casos, exactos', () => {
-  test('son 14 casos y cada uno da la salida fijada a mano', () => {
-    assert.equal(CASOS.length, 14);
+describe('la bateria del banco: los 15 casos, exactos', () => {
+  test('son 15 casos y cada uno da la salida fijada a mano', () => {
+    assert.equal(CASOS.length, 15);
     for (const caso of CASOS) {
       const r = leerMetas(caso.libro);
       assert.deepEqual(r.metas, caso.esperado.metas, `${caso.id}: metas`);
