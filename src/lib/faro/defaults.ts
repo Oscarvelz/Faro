@@ -1113,6 +1113,12 @@ export function isLedgerDeep(x: unknown): x is LedgerState {
   // desconfianza en spansOf, así que aquí no se exige más forma y un registro dañado jamás
   // manda el libro entero a cuarentena.
   if (s.restingSpans !== undefined && !Array.isArray(s.restingSpans)) return false;
+  // envelopes y envelopeEvents (los sobres, 1.3.948): si están, son
+  // listas — las entradas se leen con desconfianza en sobre.ts, así que
+  // aquí no se exige más forma y un registro dañado jamás manda el
+  // libro entero a cuarentena.
+  if (s.envelopes !== undefined && !Array.isArray(s.envelopes)) return false;
+  if (s.envelopeEvents !== undefined && !Array.isArray(s.envelopeEvents)) return false;
   if (s.imports !== undefined) {
     if (!isObjD(s.imports)) return false;
     if (!Array.isArray(s.imports.sources) || !Array.isArray(s.imports.rules) || !isObjD(s.imports.maps)) return false;

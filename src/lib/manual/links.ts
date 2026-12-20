@@ -53,6 +53,8 @@ export const LINKS: Record<string, string> = {
   "Oportunidad de mejora": "oportunidad", "Room to improve": "oportunidad",
   "Traer recurrentes": "traer-recurrentes", "Bring recurring items": "traer-recurrentes",
   Queda: "queda", Left: "queda",
+  "El presupuesto de una categoría": "presupuestos", "A category's budget": "presupuestos",
+  "Los sobres": "sobres", Envelopes: "sobres", // 1.3.948 — el sobre y su distinción del tope se enlazan entre temas
   "Si apartas": "si-apartas", "If you set aside": "si-apartas",
   "Dónde vive tu ahorro": "donde-vive", "Where your savings live": "donde-vive",
   Esencial: "modos", Essential: "modos",

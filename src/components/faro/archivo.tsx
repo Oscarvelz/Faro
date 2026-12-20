@@ -36,6 +36,8 @@ import { loansOf, restoreLoan } from "@/lib/faro/loans";
 import { restoreCard, storedCards } from "@/lib/faro/cards";
 import { applyDueFile, reactivateDueSeries, readDueFileRows } from "@/lib/faro/duefile";
 import { closedPlans, dropPlan, resumePlan } from "@/lib/faro/plan";
+import { archivedEnvelopesOf } from "@/lib/faro/sobre";
+import { SobresArchivoGroup } from "./sobres";
 import { todayIso } from "@/lib/faro/loans";
 import { browserPackStorage } from "@/lib/faro/packguard";
 import { namedIconFor, subIconFor } from "@/lib/faro/faces";
@@ -61,7 +63,13 @@ export function ArchivoScreen() {
    * unión llama al mutador de su área. */
   const folios = useMemo(() => (state ? closedPlans(state) : []), [state]);
   const passives = useMemo(() => (state ? passiveRecordsOf(state).length : 0), [state]);
-  const total = spans.length + lent.length + loans.length + cards.length + dueRows.length + folios.length + passives;
+  /* La carpeta «Presupuestos» de los sobres (1.3.948, diseño §9): los
+   * sobres archivados mueren aquí, cada uno en su burbuja con su
+   * resumen sellado, y desde aquí vuelven como base con fechas
+   * nuevas. La carpeta nace con la pieza: su estado vacío se enseña
+   * en cuanto el Archivo guarda cualquier otra cosa. */
+  const sobresArch = useMemo(() => (state ? archivedEnvelopesOf(state) : []), [state]);
+  const total = spans.length + lent.length + loans.length + cards.length + dueRows.length + folios.length + passives + sobresArch.length;
 
   if (!state) return null;
   const display = state.settings.display;
@@ -477,6 +485,7 @@ export function ArchivoScreen() {
           ))}
         </section>
       ) : null}
+      <SobresArchivoGroup anyOther={total - sobresArch.length > 0} />
       <PassiveFolios />
       {canDeleteLines && selection.mode ? (
         <SelectionBar count={selection.count} onExit={selection.exit}>

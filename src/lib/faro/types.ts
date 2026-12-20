@@ -304,6 +304,102 @@ export type RestingSpan = {
   lineIds: string[];
 };
 
+/** EL SOBRE (1.3.948, diseño de registro en ~/workspace/faro-sobres/diseno.md):
+ * un presupuesto con nombre, total, moneda única y fechas, repartido en
+ * PARTES y SUBPARTES (dos pisos y no más). No sustituye al tope mensual
+ * de la categoría: convive con él y cada cuenta es la suya. La identidad
+ * es por id, nunca por nombre: renombrar no mueve cuentas ni eventos. */
+export type EnvelopeTie =
+  | { kind: "cat"; categoryId: string }
+  | { kind: "sub"; categoryId: string; subId: string };
+
+export type EnvelopeSub = {
+  id: string;
+  name: string;
+  amountMinor: number;
+  /** Atada a una categoría o subcategoría: Faro cuenta su gasto dentro
+   * del de su parte. Sin atadura, es A MANO: guarda su monto para
+   * planear y ninguna superficie finge un conteo suyo. */
+  tie?: EnvelopeTie;
+};
+
+export type EnvelopePart = {
+  id: string;
+  /** Su nombre propio: el de su atadura al nacer, y el que queda
+   * guardado si la categoría atada se borra (la parte pasa a mano). */
+  name: string;
+  amountMinor: number;
+  tie?: EnvelopeTie;
+  subs: EnvelopeSub[];
+};
+
+/** El resumen con el que un sobre se cierra: nace sellado (§3 del
+ * diseño) y ninguna edición posterior del libro lo mueve. */
+export type EnvelopeClose = {
+  closedAt: string;
+  totalMinor: number;
+  spentMinor: number;
+  parts: {
+    partId: string;
+    name: string;
+    amountMinor: number;
+    /** null cuando la parte es a mano: sin conteo, declarado. */
+    spentMinor: number | null;
+    subs: { subId: string; name: string; amountMinor: number; spentMinor: number | null }[];
+  }[];
+  /** Lo que no se contó, declarado: sin tasa para convertir, por moneda. */
+  uncounted: { currency: Currency; minor: number; count: number }[];
+  /** Hubo conversión con la tasa del libro. */
+  converted: boolean;
+};
+
+export type Envelope = {
+  id: string;
+  name: string;
+  totalMinor: number;
+  currency: Currency;
+  /** Rango efectivo, días ISO. Un sobre creado sin tocar fechas guarda
+   * el mes de su nacimiento: nunca apunta a un mes que se mueve. */
+  from: string;
+  to: string;
+  parts: EnvelopePart[];
+  /** live: cuenta viva. closed: sellado al pasar su fin o al cerrarlo
+   * a mano. archived: murió en la carpeta «Presupuestos» del Archivo
+   * (su cierre viaja con él). El borrado para siempre lo quita de la
+   * lista; su evento queda en envelopeEvents. */
+  state: "live" | "closed" | "archived";
+  close?: EnvelopeClose;
+  /** El sobre del que nació como copia («usar como base»). */
+  bornFrom?: string;
+};
+
+/** El hecho de un cambio en un sobre (§4 del diseño): el evento guarda
+ * el HECHO (tipo, ids, montos, fecha), nunca la frase — la frase se
+ * compone al leer, en el idioma de pantalla. Vive en el libro, fuera
+ * del sobre, para que el borrado para siempre de un sobre no se lleve
+ * su historia: el Asesor puede contar el cambio aunque el sobre ya no
+ * exista. */
+export type EnvelopeEvent = {
+  id: string;
+  envelopeId: string;
+  /** Nombre del sobre al momento del hecho, para poder contarlo
+   * cuando el sobre ya no existe. */
+  envelopeName: string;
+  /** La moneda del sobre: las cifras del hecho se leen en ella,
+   * también cuando el sobre ya no existe. */
+  currency?: Currency;
+  at: string;
+  kind: "created" | "renamed" | "total" | "dates" | "part-added" | "part-removed" | "amount" | "sub-amount" | "tie" | "closed" | "archived" | "restored" | "deleted" | "untied";
+  partId?: string;
+  partName?: string;
+  subId?: string;
+  subName?: string;
+  fromMinor?: number;
+  toMinor?: number;
+  fromName?: string;
+  toName?: string;
+};
+
 /** Money the user lent to someone (Me deben). Interest follows the same rule as Loan (simple, by the day, from startedOn). */
 export type Lent = {
   id: string;
@@ -1113,6 +1209,16 @@ export type LedgerState = {
   /** Los períodos apartados (Historial → Archivo, descanso.ts). Missing in older ledgers and
    *  backups (= nada apartado). Viaja con el libro: lo apartado en un aparato, apartado en todos. */
   restingSpans?: RestingSpan[];
+  /** Los sobres (1.3.948): presupuestos con nombre, total y fechas,
+   * repartidos en partes y subpartes. Viven fuera de months: ningún
+   * total del mes los lee; su cuenta es la de sobre.ts. Ausente en
+   * libros viejos = ningún sobre. Viaja con el libro (D1). */
+  envelopes?: Envelope[];
+  /** Los hechos de los sobres (EnvelopeEvent): el registro de cambios
+   * del que leen el pliegue «Cambios» y el Asesor. Vive separado de los
+   * sobres para que un borrado para siempre no se lleve la historia.
+   * Ausente en libros viejos = ningún hecho. */
+  envelopeEvents?: EnvelopeEvent[];
   revision: number;
   updatedAt: string;
 };

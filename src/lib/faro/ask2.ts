@@ -53,6 +53,7 @@ import { cabezaFormaVota } from "./cabeza-forma.ts";
 import { adaptarLibro } from "./contrafactual-adaptador.ts";
 import { responderContrafactual } from "./contrafactual/contrafactual.ts";
 import { responderCordialidad } from "./cordialidad/cordialidad.ts";
+import { responderSobre } from "./sobre-consulta.ts";
 import { detectarForma, familiaEfectiva } from "./cordialidad/formas.ts";
 import { acuseSolo } from "./acuse.ts";
 import { cleanAdvisorName, defaultAdvisorName, renameAskBack, renameQuestion } from "./advisorname.ts";
@@ -103,7 +104,7 @@ export type BankFamilyId =
   | "deudas" | "confirmacion" | "sintesis"
   | "promedio" | "relator" | "frecuencia" | "precio-tiempo" | "regla"
   | "simulador" | "estacionalidad" | "reparto" | "aprendizaje"
-  | "porque" | "falta" | "series" | "factibilidad" | "ingreso" | "deriva" | "ausencia" | "identidad" | "total" | "figurada" | "proyeccion" | "seguro" | "cargo" | "tasa" | "frontera" | "social" | "memoria";
+  | "porque" | "falta" | "series" | "factibilidad" | "ingreso" | "deriva" | "ausencia" | "identidad" | "total" | "figurada" | "proyeccion" | "seguro" | "cargo" | "tasa" | "frontera" | "social" | "memoria" | "sobres";
 
 export type BankPiece = { label: string; minor: number };
 /* OLA 27 · EL GRAFO QUE EXPLICA (investigación II, mecanismos #1 y
@@ -29844,6 +29845,27 @@ function puertaCordialidad(c: Ctx, rawPregunta: string, self?: AskSelf): BankRes
   return lecAnswer("social", "cordialidad", linea, [], 0);
 }
 
+/* LA PUERTA DE LOS SOBRES (pieza 1.3.948, diseño §5): la consulta
+ * de los sobres vive en su módulo (sobre-consulta.ts), que lee LA
+ * ÚNICA cuenta del sobre y sale por null en todo lo que no es
+ * consulta de sobres — órdenes, contrafactuales y el resto de la
+ * cascada quedan intactos. Crear un sobre por orden no nace: el
+ * módulo lo declara y calla, y la creación vive en su pantalla.
+ * La familia firma «sobres». */
+function puertaSobres(c: Ctx, rawPregunta: string): BankResult | null {
+  let r: ReturnType<typeof responderSobre>;
+  try {
+    r = responderSobre(c.state, rawPregunta, {
+      lang: c.lang,
+      names: { cat: (id) => c.names.cat(id), sub: (id) => c.names.sub(id) },
+      display: c.display,
+      today: c.today,
+    });
+  } catch { return null; }
+  if (!r) return null;
+  return lecAnswer("sobres", "sobres", r.verdict, r.pieces, 0);
+}
+
 function lecHonesta(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
   /* LA DIRECCIÓN DEL «STILL OWED»: tras una madre de deudas
    * propias (un préstamo que él paga), «whats still owed»
@@ -31365,6 +31387,15 @@ function answerBankQuestionInner(
   if (!convo && !pin) {
     const cor = puertaCordialidad(lecCtx(state, key, lang, names, today, mode, learned), raw, self);
     if (cor) return cor;
+  }
+  /* LA PUERTA DE LOS SOBRES (1.3.948): tras la de la cordialidad,
+   * con su misma guarda. El módulo solo responde a la consulta que
+   * nombra un sobre, una parte o una subparte (o pregunta por los
+   * sobres sin nombre habiendo uno solo vivo); todo lo demás sale
+   * por null y la cascada sigue como hoy. */
+  if (!convo && !pin) {
+    const sob = puertaSobres(lecCtx(state, key, lang, names, today, mode, learned), raw);
+    if (sob) return sob;
   }
   if (!pin) {
     const bare = foldQ(raw).replace(/[¿?¡!.,;]+/g, " ").replace(/\s+/g, " ").trim();

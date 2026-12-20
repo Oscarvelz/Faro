@@ -323,12 +323,15 @@ describe("tres modos, etapa 5 — el metadato del Manual (T-2)", () => {
     // ENMIENDA TUS PREGUNTAS (1.3.923): nace «tus-preguntas» leído
     // Esencial (advisor.ask): esencial +1 y el total +1, y por
     // alcance ritmo +1 y completo +1 — acumulados 142 · 256 · 388.
-    assert.equal(count("esencial"), 142);
+    // ENMIENDA SOBRES (1.3.948): nace «sobres» leído Esencial
+    // (study.budgets): esencial +1 y el total +1, y por alcance
+    // ritmo +1 y completo +1 — acumulados 143 · 257 · 389.
+    assert.equal(count("esencial"), 143);
     // ENMIENDA EXPEDIENTE (1.3.839): «asesor-expediente» en Ritmo — acumulados 141 · 255 · 386.
-    assert.equal(count("ritmo"), 256);
+    assert.equal(count("ritmo"), 257);
     // ENMIENDA SELECTOR (1.3.846): «imp-tarjeta-verificada» en Completo — acumulados 141 · 255 · 387.
-    assert.equal(count("completo"), 388);
-    assert.equal(MANUAL_TOPICS.length, 388);
+    assert.equal(count("completo"), 389);
+    assert.equal(MANUAL_TOPICS.length, 389);
   });
 
   it("las excepciones de §6.2 llevan su valor exacto", () => {

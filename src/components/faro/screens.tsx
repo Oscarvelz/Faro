@@ -4,6 +4,8 @@ import { useTabletOne as useTabletOneAA } from "./book-side";
 import { DueAlertsCard } from "./due-alerts";
 import { BirthdayCards } from "./birthday-card";
 import { BudgetsChip, BudgetRows, BudgetsShowCentralPill, FlexCard } from "./budgets-card";
+import { SobresFold } from "./sobres";
+import { envelopesOf, untieDead } from "@/lib/faro/sobre";
 import { QuedaDetail } from "./queda-card";
 import { PinnedNotices } from "./panel";
 import { quedaFigure } from "@/lib/faro/queda";
@@ -5380,7 +5382,7 @@ export function Study() {
   const FOLD_FEATURE = {
     pulse: "pano.month-ring", health: "pano.health-note", pace: "pano.runway-linear", agenda: "pano.next-dues-reduced",
     waffle: "pano.hundred", where: "study.where", rule: "pano.rule-503020", movers: "pano.movers", time: "study.flow-simple",
-    cushion: "study.month-jar", plan: "study.budget-caps", budgets: "study.budgets", flex: "study.budgets", numeros: "study.key-numbers", sankey: "study.sankey",
+    cushion: "study.month-jar", plan: "study.budget-caps", budgets: "study.budgets", flex: "study.budgets", sobres: "study.budgets", numeros: "study.key-numbers", sankey: "study.sankey",
     owed: "study.owed", loans: "study.loans", people: "study.people", remesas: "study.remit", earnings: "study.income-sources",
     prices: "study.prices",
     year: "study.income-sources", rewards: "cards.rewards", seguro: "ins.premiums-paid",
@@ -5410,6 +5412,7 @@ export function Study() {
         { id: "plan", label: es ? "¿Vas dentro del tope?" : "Within your limits?", section: "general" },
         { id: "budgets", label: es ? "Presupuestos" : "Budgets", section: "general" },
         { id: "flex", label: es ? "Número flexible" : "Flexible number", section: "general" },
+        { id: "sobres", label: es ? "Sobres" : "Envelopes", section: "general" },
         { id: "movers", label: es ? "Qué se movió" : "What moved", section: "general" },
         { id: "time", label: es ? "Entra, sale y queda" : "In, out and left", section: "time" },
         { id: "earnings", label: es ? "De dónde viene tu dinero" : "Where your money comes from", section: "time" },
@@ -5455,6 +5458,7 @@ export function Study() {
       {board?.envelopes.length && has("study.budget-caps") ? <StatFold id="plan"><LimitsCard rows={board.envelopes} /></StatFold> : null}
       {has("study.budgets") ? <StatFold id="budgets"><section className="card bud-card is-study"><div className="bud-head"><Wallet aria-hidden /><h2 className="serif">{es ? "Presupuestos" : "Budgets"}</h2><BudgetsShowCentralPill /><Hint topic="presupuestos" /></div>{budgetRows.length ? <BudgetRows rows={budgetRows} lang={lang} names={names} /> : <p className="bud-empty">{es ? "Todavía no tienes presupuestos. Pon el primero abriendo una categoría en Estructura y fijándole su tope." : "You have no budgets yet. Set the first one by opening a category in Structure and giving it its cap."}</p>}</section></StatFold> : null}
       {has("study.budgets") ? <StatFold id="flex"><FlexCard /></StatFold> : null}
+      {has("study.budgets") ? <StatFold id="sobres"><SobresFold /></StatFold> : null}
       {numerosAny && has("study.key-numbers") ? <StatFold id="numeros"><KeyNumbers items={insights} /></StatFold> : null}
       <StudyCharts
         points={points}
@@ -8133,11 +8137,17 @@ function TreePanel({ cat, onClose, exitRef }: { cat: Category; onClose: () => vo
         commit((s) => {
           const userVis = { ...(s.structure.userVis ?? {}) };
           delete userVis[sub.id];
-          return {
+          const next: LedgerState = {
             ...s,
             months: dropSubLines(s.months, sub.id),
             structure: { ...s.structure, userVis, categories: s.structure.categories.map((c) => (c.id === cat.id ? { ...c, subs: c.subs.filter((x) => x.id !== sub.id) } : c)) },
           };
+          // LOS SOBRES (1.3.948, diseño §7): si la subcategoría vivía
+          // atada en un sobre, su parte queda A MANO con el nombre
+          // guardado y el sobre lo registra como evento — en este
+          // mismo commit, para que ningún estado intermedio la deje
+          // atada a un id muerto.
+          return untieDead(next, todayIso());
         }, sub.id);
       },
     });
@@ -8352,6 +8362,31 @@ function TreePanel({ cat, onClose, exitRef }: { cat: Category; onClose: () => vo
           </div>
         ) : null}
       </div>
+      {/* LOS SOBRES (1.3.948, diseño §7): la estructura viva contra el
+          sobre — la tarjeta de una categoría atada DECLARA que vive en
+          un sobre, con su parte nombrada. La identidad es por id:
+          renombrar la categoría no mueve la atadura. */}
+      {(() => {
+        const ties = (session?.ledger ? envelopesOf(session.ledger) : [])
+          .filter((e) => e.state !== "archived")
+          .flatMap((e) => e.parts.flatMap((p) => {
+            const hits: { env: string; part: string; sub: boolean }[] = [];
+            if (p.tie?.kind === "cat" && p.tie.categoryId === cat.id) hits.push({ env: e.name, part: p.name, sub: false });
+            if (p.tie?.kind === "sub" && p.tie.categoryId === cat.id) hits.push({ env: e.name, part: p.name, sub: true });
+            for (const s of p.subs) if (s.tie?.kind === "sub" && s.tie.categoryId === cat.id) hits.push({ env: e.name, part: p.name, sub: true });
+            return hits;
+          }));
+        if (!ties.length) return null;
+        return (
+          <div className="tree-budget" data-anchor="est-envelope">
+            {ties.map((hit, i) => (
+              <div key={i} className="tree-budget-row">
+                <span className="tree-budget-none">{hit.sub ? t("budget.inEnvelopePart").replace("{env}", hit.env).replace("{part}", hit.part) : t("budget.inEnvelope").replace("{env}", hit.env)}</span>
+              </div>
+            ))}
+          </div>
+        );
+      })()}
       {/* LA CLASE FLEXIBLE (cosecha): bajo el presupuesto, su clase — la
           declara la persona y se prepara como todo en esta tarjeta;
           Guardar la confirma en el mismo commit. Sin clase, la categoría

@@ -28,6 +28,7 @@ import { budgetFigures } from "./budgets";
 import { duesWindow, type DueEntry } from "./dues";
 import { summarize } from "./engine";
 import { convertMinor } from "./money";
+import { envelopeFigure, envelopesOf } from "./sobre";
 
 /** El resumen del motor: engine lo declara sin exportarlo, así que aquí
  * se nombra por lo que summarize devuelve, sin tocar el motor. */
@@ -85,6 +86,25 @@ export function quedaFigure(state: LedgerState, key: string, lang: Lang, today: 
   for (const f of figures) {
     const left = convertMinor(f.capMinor - f.spentMinor, f.capCurrency, display, rateE4);
     if (left > 0) leftByCat.set(f.cat.id, left);
+  }
+  // EL SOBRE Y QUEDA (diseño de sobres §7, 1.3.948): si una categoría
+  // con tope está atada a un sobre VIVO y hoy cae dentro de su rango,
+  // la reserva de esa categoría es el MENOR entre el resto del tope y
+  // el resto de la parte — la misma plata comprometida no se reserva
+  // dos veces a dos alturas distintas. Fuera del rango, o con el
+  // sobre cerrado o archivado, manda el tope como siempre. El sobre
+  // es un plan, no dinero apartado: sin tope no nace reserva nueva.
+  for (const env of envelopesOf(state)) {
+    if (env.state !== "live") continue;
+    if (today < env.from || today > env.to) continue;
+    const fig = envelopeFigure(state, env);
+    for (const pf of fig.parts) {
+      if (!pf.part.tie || pf.spentMinor === null) continue;
+      const catId = pf.part.tie.categoryId;
+      if (!leftByCat.has(catId)) continue;
+      const partLeft = convertMinor(Math.max(0, pf.part.amountMinor - pf.spentMinor), env.currency, display, rateE4);
+      leftByCat.set(catId, Math.min(leftByCat.get(catId) ?? 0, partLeft));
+    }
   }
   // Contra el doble descuento: lo que un pago programado ocupa de una
   // categoría con presupuesto sale de la reserva de esa categoría.

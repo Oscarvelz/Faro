@@ -50,6 +50,27 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.948",
+    date: "2026-12-19",
+    level: "grande",
+    topic: "sobres",
+    title: { es: "Llegan los sobres", en: "Envelopes are here" },
+    points: {
+      es: [
+        "Ahora puedes crear un SOBRE: un presupuesto con nombre, total y fechas — el viaje, la fiesta, diciembre — repartido en partes. Lo creas en un solo paso desde la tarjeta de Presupuestos de Central o en Estudio.",
+        "Cada parte puede atarse a una categoría para que Faro cuente su gasto, o quedar a mano, solo con su monto. Dentro de una parte caben subpartes que la desglosan. La tarjeta vigila la suma: lo que falta es «Sin repartir», y si repartes de más, también lo dice.",
+        "El Asesor ya conoce tus sobres: pregúntale por el sobre, por una parte o por una subparte, por su nombre. Y cada cambio queda en el registro «Cambios» de su tarjeta.",
+        "Al pasar su fecha final, el sobre se cierra con su resumen sellado. Al borrarlo puedes archivarlo: vive en el Archivo, en la carpeta Presupuestos, y desde ahí vuelve como base de un sobre nuevo, con fechas nuevas.",
+      ],
+      en: [
+        "You can now create an ENVELOPE: a budget with a name, a total and dates — the trip, the party, December — split into parts. You create it in one step from Central's Budgets card or in Study.",
+        "Each part can be tied to a category so Faro counts its spending, or stay by hand, with only its amount. Inside a part fit subparts that break it down. The card watches the sum: what is missing is “Unassigned”, and if you allocate too much, it says that too.",
+        "The Advisor knows your envelopes now: ask it about the envelope, a part or a subpart, by name. And every change stays in its card's “Changes” record.",
+        "Once its end date passes, the envelope closes with its sealed summary. When deleting it you can archive it instead: it lives in the Archive, in the Budgets folder, and from there it comes back as the base of a new envelope, with new dates.",
+      ],
+    },
+  },
+  {
     version: "1.3.947",
     date: "2026-12-19",
     level: "menor",

@@ -249,8 +249,9 @@ describe("ola6 · los temas re-asentados viven en el modo de su función", () =>
     // ENMIENDA EXPEDIENTE (1.3.839): nace «asesor-expediente» en Ritmo, el modo de export.panel. 141 · 114 · 131 sobre 386.
     // ENMIENDA SELECTOR (1.3.846): nace «imp-tarjeta-verificada» en Completo, con settings.bank-sources como su ficha. 141 · 114 · 132 sobre 387.
     // ENMIENDA TUS PREGUNTAS (1.3.923): nace «tus-preguntas» en Esencial (su función es advisor.ask — el registro vive en la caja de preguntar). 142 · 114 · 132 sobre 388.
-    assert.equal(MANUAL_TOPICS.length, 388);
-    assert.equal(count("esencial"), 142);
+    // ENMIENDA SOBRES (1.3.948): nace «sobres» en Esencial (su función es study.budgets — el pliegue de Estudio). 143 · 114 · 132 sobre 389.
+    assert.equal(MANUAL_TOPICS.length, 389);
+    assert.equal(count("esencial"), 143);
     assert.equal(count("ritmo"), 114);
     assert.equal(count("completo"), 132);
   });

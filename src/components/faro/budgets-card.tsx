@@ -12,6 +12,7 @@ import { roleOf } from "@/lib/faro/engine";
 import { formatMoney, parseAmount } from "@/lib/faro/money";
 import { todayIso } from "@/lib/faro/loans";
 import { findTopic } from "@/lib/manual/topics";
+import { SobresChipSection } from "./sobres";
 import "./budgets.css";
 
 const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
@@ -378,6 +379,10 @@ export function BudgetsChip() {
               {rows.length ? L(lang, "Añadir un presupuesto", "Add a budget") : L(lang, "Poner mi primer presupuesto", "Set my first budget")}
             </button>
           ) : null}
+          {/* LOS SOBRES (1.3.948, diseño §7): su puerta de crear vive
+              en esta chip, junto a la de los topes, y su resumen en
+              líneas propias — nunca mezclado con el conteo de topes. */}
+          <SobresChipSection />
         </div>
       ) : null}
     </div>

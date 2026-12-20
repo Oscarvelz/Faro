@@ -1,0 +1,123 @@
+/* LOS SOBRES (1.3.948) — la forma de la pieza, bajo la ley de
+ * envoltorio: filas de una altura, nada de texto corrido centrado,
+ * las cifras en su columna, y la barra de reparto con oficio propio
+ * (trama rayada) frente a las barras de gasto (color pleno). */
+
+.sob-x { flex: none; width: 26px; height: 26px; padding: 0; display: inline-flex; align-items: center; justify-content: center; color: var(--muted); background: none; border: none; cursor: pointer; }
+.sob-x svg { width: 15px; height: 15px; }
+.sob-warn { margin: 6px 0 0; font-size: .85rem; line-height: 1.4; color: var(--bad, #c0453e); }
+.sob-note { margin: 4px 0 0; font-size: .82rem; color: var(--muted); }
+.sob-suggest { margin-top: 6px; padding: 3px 10px; font-size: .82rem; color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 999px; cursor: pointer; }
+.sob-more { display: block; margin-top: 8px; padding: 2px 0; font-size: .85rem; color: var(--accent); background: none; border: none; cursor: pointer; }
+.sob-dates { display: flex; gap: 6px; align-items: center; width: 100%; }
+.sob-dates .field { flex: 1; min-width: 0; width: auto; padding: 4px 6px; font-size: .85rem; }
+
+/* La atadura dentro de su fila */
+.sob-tie { margin-top: 6px; }
+.sob-tie .sob-warn { margin-top: 4px; }
+
+/* El pliegue Cambios: burbujas de dos líneas con oficio */
+.sob-changes { margin-top: 14px; border-top: 1px solid var(--line, rgba(127, 127, 127, .25)); padding-top: 10px; }
+.sob-changes-head { display: flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); margin-bottom: 6px; }
+.sob-changes-head svg { width: 14px; height: 14px; }
+.sob-change { padding: 7px 10px; margin-bottom: 6px; border: 1px solid var(--line, rgba(127, 127, 127, .25)); border-radius: 10px; }
+.sob-change-fact { margin: 0; font-size: .88rem; line-height: 1.35; }
+.sob-change-date { color: var(--muted); margin-right: 8px; font-size: .8rem; white-space: nowrap; }
+.sob-change-figs { margin: 2px 0 0; font-size: .9rem; }
+.sob-change.is-seal { border-style: dashed; }
+
+/* La hoja (crear / los dos caminos) */
+/* La hoja del sobre es VENTANA de la casa: nace centrada en su
+ * telón, como manda el registro de ventanas (la 948 la trajo
+ * anclada al fondo y la cerca de ventanas la cazó). */
+.sob-scrim { position: fixed; inset: 0; z-index: 90; background: rgba(10, 10, 12, .45); display: flex; align-items: center; justify-content: center; padding: 12px; }
+.sob-sheet { background: var(--surface, #fff); color: var(--fg); width: 100%; max-width: 560px; max-height: 92dvh; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; }
+.sob-sheet-head { display: flex; align-items: center; gap: 8px; padding: 14px 16px 8px; }
+.sob-sheet-head h2 { flex: 1; margin: 0; font-size: 1.05rem; line-height: 1.25; }
+.sob-sheet-body { overflow-y: auto; padding: 4px 16px 12px; }
+.sob-sheet-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 16px 14px; border-top: 1px solid var(--line, rgba(127, 127, 127, .25)); }
+/* Total y fechas van APILADOS: a ancho de teléfono las dos fechas
+ * lado a lado ya llenan la fila; junto al total, la segunda fecha
+ * se salía de la hoja (medido en el banco de la 948). */
+.sob-two { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.sob-parts { margin-top: 12px; display: flex; flex-direction: column; gap: 12px; }
+.sob-part-row { border: 1px solid var(--line, rgba(127, 127, 127, .25)); border-radius: 12px; padding: 10px; }
+.sob-part-line { display: flex; gap: 6px; align-items: center; }
+.sob-part-name { flex: 1; min-width: 0; }
+.sob-part-amt { width: 96px; flex: none; }
+.sob-add-line { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; font-size: .9rem; color: var(--accent); background: none; border: none; cursor: pointer; }
+.sob-add-line svg { width: 15px; height: 15px; }
+/* La fila de la suma: fija a la vista mientras se escribe (la
+ * vigilancia en vivo no es promesa rota). */
+.sob-sumrow { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 10px 16px; border-top: 1px solid var(--line, rgba(127, 127, 127, .25)); background: color-mix(in srgb, var(--accent) 8%, transparent); font-size: .9rem; }
+.sob-sumrow b { font-weight: 600; }
+
+/* La tarjeta de los dos caminos */
+.sob-fork { padding-bottom: 4px; }
+.sob-fork-tray { margin: 6px 16px; padding: 12px; border: 1px solid var(--line, rgba(127, 127, 127, .3)); border-radius: 12px; }
+.sob-fork-tray-head { display: flex; align-items: center; gap: 8px; }
+.sob-fork-tray-head svg { width: 17px; height: 17px; color: var(--accent); }
+.sob-fork-tray-head h3 { margin: 0; font-size: .98rem; }
+.sob-fork-tray p { margin: 6px 0 10px; font-size: .88rem; line-height: 1.45; color: var(--muted); }
+.sob-fork-center { margin: 8px 16px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 10%, transparent); display: flex; flex-direction: column; gap: 2px; }
+.sob-fork-center-name { font-weight: 600; }
+.sob-fork-center-figs { font-size: .88rem; color: var(--muted); }
+
+/* La tarjeta del sobre */
+.sob-env { border-top: 1px solid var(--line, rgba(127, 127, 127, .25)); padding: 14px 0 6px; margin-top: 14px; }
+.sob-env-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sob-env-title { font-size: 1rem; font-weight: 600; background: none; border: none; color: inherit; cursor: pointer; padding: 0; text-align: left; }
+.sob-env-name-in { flex: 1; min-width: 120px; }
+.sob-env-range { margin-left: auto; font-size: .85rem; color: var(--muted); background: none; border: none; cursor: pointer; padding: 0; white-space: nowrap; }
+.sob-env-total { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; color: var(--muted); }
+.sob-amt { font: inherit; font-weight: 600; color: var(--fg); background: none; border: none; border-bottom: 1px dashed color-mix(in srgb, var(--fg) 35%, transparent); cursor: pointer; padding: 0 1px; }
+.sob-amt-in { width: 92px; padding: 2px 6px; }
+.sob-alloc { height: 10px; margin-top: 10px; border: 1px solid var(--line, rgba(127, 127, 127, .4)); border-radius: 999px; overflow: hidden; }
+.sob-alloc-fill { height: 100%; }
+.sob-alloc-label { margin: 4px 0 0; font-size: .85rem; color: var(--muted); }
+.sob-unassigned { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding: 7px 10px; border: 1px dashed var(--line, rgba(127, 127, 127, .4)); border-radius: 10px; font-size: .9rem; }
+.sob-unassigned.is-inner { margin: 8px 0; font-size: .85rem; }
+.sob-parts-list { margin-top: 6px; }
+.sob-part { border-top: 1px solid var(--line, rgba(127, 127, 127, .18)); padding: 10px 0 8px; }
+.sob-part-top { display: flex; align-items: center; gap: 8px; }
+.sob-part-name { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0; background: none; border: none; color: inherit; cursor: pointer; padding: 0; text-align: left; }
+.sob-part-title { font-weight: 600; font-size: .95rem; }
+.sob-part-tie { font-size: .78rem; color: var(--muted); }
+.sob-chev { width: 15px; height: 15px; color: var(--muted); flex: none; }
+.sob-part .bud-track { margin-top: 8px; }
+.sob-part-body { margin-top: 10px; }
+.sob-sub-row { display: flex; align-items: center; gap: 8px; padding: 6px 0 6px 14px; border-top: 1px solid var(--line, rgba(127, 127, 127, .12)); }
+.sob-sub-name { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: .9rem; }
+.sob-sub-figs { display: inline-flex; align-items: center; gap: 5px; font-size: .88rem; white-space: nowrap; }
+.sob-over { color: var(--bad, #c0453e); }
+.sob-add-sub { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; margin-top: 8px; }
+.sob-add-name { flex: 1; min-width: 110px; }
+.sob-add-amt { width: 88px; flex: none; }
+.sob-part-tie-edit { margin-top: 10px; }
+/* «Quitar la parte» no va en rojo: el rojo nunca es la voz de un
+ * botón permanente (regla 5; apreciación ciega de la 948). Su peso
+ * va en la palabra y en su lugar al pie del editor. */
+.sob-remove { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 4px 0; font-size: .87rem; color: var(--fg); background: none; border: none; cursor: pointer; }
+.sob-remove svg { width: 14px; height: 14px; }
+.sob-add-part { margin-top: 10px; border: 1px dashed var(--line, rgba(127, 127, 127, .35)); border-radius: 12px; padding: 10px; }
+.sob-doors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.sob-doors .bud-quiet-btn { display: inline-flex; align-items: center; gap: 6px; }
+.sob-doors svg { width: 14px; height: 14px; }
+.sob-seal-rows { margin-top: 10px; }
+.sob-seal-row { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px solid var(--line, rgba(127, 127, 127, .15)); font-size: .9rem; }
+.sob-seal-row.is-total { font-weight: 600; }
+
+/* La sección de la chip de Central */
+.sob-chip { margin-top: 12px; border-top: 1px solid var(--line, rgba(127, 127, 127, .25)); padding-top: 10px; }
+.sob-chip-head { display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: .95rem; }
+.sob-chip-head svg { width: 16px; height: 16px; color: var(--accent); }
+.sob-chip-line { display: flex; align-items: center; gap: 8px; padding: 7px 0 0; }
+.sob-chip-name { flex: 1; min-width: 0; font-size: .92rem; }
+.sob-chip-left { font-size: .88rem; color: var(--muted); white-space: nowrap; }
+.sob-chip-door { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 8px 0 0; font-size: .92rem; color: inherit; background: none; border: none; cursor: pointer; }
+.sob-chip-door svg { width: 15px; height: 15px; color: var(--muted); }
+.sob-chip .bud-add-door { margin-top: 10px; }
+
+/* Restaurar desde el Archivo */
+.sob-restore { margin-top: 8px; }
+.sob-restore .arch-acts { margin-top: 8px; }

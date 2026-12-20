@@ -435,6 +435,12 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // 705 publicó con esta cuenta sin mover; la suite de la 706 lo cazó
   // y aquí queda asentado.)
   "components/faro/budgets-card.tsx|commit|inline|—": ["aterrizaje", 3],
+  // 1.3.948 (Los sobres): las escrituras de sobres.tsx componen el
+  // estado desde envelopesOf del vivo dentro del commit — nacen,
+  // cambian montos y ataduras, cierran, archivan y vuelven como base
+  // por la puerta ordinaria, cada una con su evento en el mismo commit.
+  "components/faro/sobres.tsx|commit|envelopesOf|—": ["aterrizaje", 6],
+  "components/faro/sobres.tsx|commit|inline|—": ["aterrizaje", 1],
   // 1.3.501: la misma tarjeta gana el aterrizaje que escribe de
   // verdad — «Programarlo» delega en settleProgramaDrafts (la
   // costura de la casa, la misma del Asesor) y suprime el
@@ -678,7 +684,12 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   "components/faro/screens.tsx|commitGuarded|withDeskSeedFlag|—": ["guardada", 3],
   "components/faro/screens.tsx|commit|applyCardEdits|—": ["aterrizaje", 1],
   "components/faro/screens.tsx|commit|applyTemplate|—": ["aterrizaje", 1],
-  "components/faro/screens.tsx|commit|dropSubLines|—": ["aterrizaje", 2],
+  // 1.3.948 (Los sobres): el borrado de la subcategoría en la tarjeta
+  // de categoría compone su estado y lo pasa por untieDead (la firma
+  // de la receta cambia y su cuenta se reparte: 1 queda con la firma
+  // desnuda y 1 viaja con la de untieDead, clasificada abajo).
+  "components/faro/screens.tsx|commit|dropSubLines|—": ["aterrizaje", 1],
+  "components/faro/screens.tsx|commit|dropSubLines|untieDead": ["aterrizaje", 1],
   // 1.3.344 (Captura Ola 4): el pliegue de la invitada suma cuatro
   // aterrizajes en línea — elegir la moneda, fijar la tasa manual,
   // volver a la del BCE y quitar la invitada — cada uno compone los

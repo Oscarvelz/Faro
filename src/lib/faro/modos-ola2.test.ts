@@ -505,7 +505,15 @@ describe("ola2 · cerca estructural: todo componente de cara nombra al sistema d
     "sample-mode.tsx", "selection.tsx", "shared-view.tsx", "signature.tsx", "slip-apply.tsx", "stmt-scan.tsx", "sub-presets.tsx",
     "passive-folios.tsx", "to-top.tsx", "ui.tsx",
     "panel.tsx", "papelera-fold.tsx", "queda-card.tsx", "bitacora-v2.tsx", "ask-record.tsx",
+    "sobres.tsx",
   ];
+  // ENMIENDA 1.3.948 (Los sobres): sobres.tsx entra por la familia
+  // (1) — vive montado dentro de caras que sí nombran el sistema
+  // (la chip de budgets-card en Central, el pliegue de screens en
+  // Estudio bajo su llave study.budgets, y el grupo del Archivo en
+  // archivo.tsx) y no decide nada de modo: el sobre es el mismo en
+  // todo modo, y sus escrituras viajan por los commits guardados
+  // del proveedor.
   const NAMES_SYSTEM = /has\("|hasFeature|modeOf|modeReaches|featureForGo|topicMode|bookMode|modeRank|modeImpact|unlockedGroups|settings\.mode|lib\/faro\/mode/;
 
   it("el conjunto de componentes que no nombran al sistema es exactamente el exento declarado", () => {
