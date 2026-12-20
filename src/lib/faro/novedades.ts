@@ -50,6 +50,36 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.944",
+    date: "2026-12-19",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Más «si hubiera»: por categoría y por deuda", en: "More “what if”: by category and by debt" },
+    points: {
+      es: [
+        "El Asesor ya calcula qué habría pasado si no hubieras gastado en una categoría en un período («si no hubiera gastado en comida en noviembre») y qué deberías hoy si le hubieras abonado más a una deuda o a una tarjeta.",
+      ],
+      en: [
+        "The Advisor now works out what would have happened if you had not spent in a category over a period (“if I hadn't spent on food in November”) and what you would owe today if you had paid more toward a loan or a card.",
+      ],
+    },
+  },
+  {
+    version: "1.3.943",
+    date: "2026-12-19",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor también responde a lo cordial", en: "The Advisor answers the friendly things too" },
+    points: {
+      es: [
+        "Un saludo, unas gracias o una despedida ya reciben su respuesta cálida, en tu idioma, en vez del aviso de que no se sabe responder.",
+      ],
+      en: [
+        "A greeting, a thank-you or a goodbye now gets its warm answer, in your language, instead of the notice that it cannot be answered.",
+      ],
+    },
+  },
+  {
     version: "1.3.942",
     date: "2026-12-19",
     level: "menor",

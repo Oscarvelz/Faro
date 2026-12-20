@@ -47,6 +47,14 @@
  *    seguía contando entre las no nacidas.)
  */
 import { bookMode, readAdvisor, type BookMode } from "./advisor.ts";
+import { cabezaOidoVota } from "./cabeza-oido.ts";
+import { cabezaCiudadanoLista, cabezaCiudadanoResuelve, type CiudadanoLibro } from "./cabeza-ciudadano.ts";
+import { cabezaFormaVota } from "./cabeza-forma.ts";
+import { adaptarLibro } from "./contrafactual-adaptador.ts";
+import { responderContrafactual } from "./contrafactual/contrafactual.ts";
+import { responderCordialidad } from "./cordialidad/cordialidad.ts";
+import { detectarForma, familiaEfectiva } from "./cordialidad/formas.ts";
+import { acuseSolo } from "./acuse.ts";
 import { cleanAdvisorName, defaultAdvisorName, renameAskBack, renameQuestion } from "./advisorname.ts";
 import { greetingPrefixOf, socialKindOf, socialLine } from "./social.ts";
 import { ageOn, dateText, ownAgeDeclaredOf, ownBirthdateOf, parseDatePhrase, personByRelation, personHasRealName, personSaveQuestion, relationFromText, relationWord, type PersonSave } from "./person-registry.ts";
@@ -234,7 +242,7 @@ type Ctx = {
 };
 
 /** 1.3.537: lo que la caja enhebra sobre el propio Asesor. */
-export type AskSelf = { advisorName?: string | null; greetPending?: boolean; callIndex?: number };
+export type AskSelf = { advisorName?: string | null; greetPending?: boolean; callIndex?: number; cierreCordial?: boolean };
 
 function roleOf(state: LedgerState, categoryId: string): string {
   return state.structure.categories.find((c) => c.id === categoryId)?.role ?? "";
@@ -1221,6 +1229,15 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
     }
     if (best) {
       const b = best as { name: string; minor: number };
+      /* EL ASIENTO EN CASCADA (el saldo): el bolsillo
+       * cuyo nombre lo lleva también una categoría, un
+       * plan o una persona del libro pasa por la
+       * cabeza; si no lo resuelve a él, la lectura cede
+       * la frase en vez de servir su cifra. */
+      const cedeAsiento = cabezaCiudadanoLista()
+        && reRivalDeToken(reCid("fondo", b.name), b.name, reLibroSaldos(c))
+        && cabezaCiudadanoResuelve(folded, reLibroSaldos(c)) !== reCid("fondo", b.name);
+      if (!cedeAsiento) {
       /* OLA 760 (examen sellado, clase 4, S-puente-04): LA PUERTA
        * PEDIDA CON LA CIFRA — «¿cuánto tengo en el Banco? ábreme
        * eso» recibía la cifra sin la puerta que pedía, y la
@@ -1237,6 +1254,7 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
         note: null, source: ["ahorros.stock"], lines: 0,
         ...(doorAsk760 ? { actions: reportDoor(c, "ahorros.stock", "Verlo en Ahorros", "See it in Savings") } : {}),
       };
+      }
     }
     /* AHORROS (Regla de 50, 2026-12-03): LA CUENTA CON NOMBRE
      * DE FUERA — «¿cuánto tengo en mi cuenta de Wells Fargo?»
@@ -22190,7 +22208,13 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
     const loans = loans739;
     const scoreOf785 = (l: (typeof loans)[number]) => foldQ(`${l.lender} ${l.note ?? ""}`).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !/^(prestamo|loan|del|de|el|la|mi|the|my|para|con)$/.test(w) && folded.includes(w)).length;
     const scored785 = loans.map((l) => ({ l, s: scoreOf785(l) })).sort((a, b) => b.s - a.s);
-    const one785 = loans.length === 1 ? loans[0] : (scored785[0] && scored785[0].s > 0 && scored785[0].s > (scored785[1]?.s ?? 0) ? scored785[0].l : null);
+    let one785 = loans.length === 1 ? loans[0] : (scored785[0] && scored785[0].s > 0 && scored785[0].s > (scored785[1]?.s ?? 0) ? scored785[0].l : null);
+    /* EL ASIENTO EN CASCADA (la puerta del préstamo):
+     * el mismo dirimir que en el saldo. */
+    if (one785 && cabezaCiudadanoLista() && reRivalDeToken(reCid("prestamo", one785.lender), one785.lender, [...reLibroDeudas(c), ...reLibroSaldos(c)])) {
+      const idResuelto785 = cabezaCiudadanoResuelve(folded, reLibroDeudas(c));
+      one785 = idResuelto785 ? (loans.find((l) => reCid("prestamo", l.lender) === idResuelto785) ?? null) : null;
+    }
     if (one785) {
       const f785 = loanState(c.state, one785, c.today);
       const vw785 = (minor: number) => convertMinor(minor, one785.currency, c.display, c.rateE4);
@@ -22212,7 +22236,15 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
       const nameOf = (l: (typeof loans)[number]) => l.lender;
       const scoreOf = (l: (typeof loans)[number]) => foldQ(`${l.lender} ${l.note ?? ""}`).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !/^(prestamo|loan|del|de|el|la|mi|the|my|para|con)$/.test(w) && folded.includes(w)).length;
       const scored = loans.map((l) => ({ l, s: scoreOf(l) })).sort((a, b) => b.s - a.s);
-      const one = loans.length === 1 ? loans[0] : (scored[0].s > 0 && scored[0].s > (scored[1]?.s ?? 0) ? scored[0].l : null);
+      let one = loans.length === 1 ? loans[0] : (scored[0].s > 0 && scored[0].s > (scored[1]?.s ?? 0) ? scored[0].l : null);
+      /* EL ASIENTO EN CASCADA (deudas): el elegido cuyo
+       * nombre lo lleva otro ciudadano del libro pasa
+       * por la cabeza; si no lo resuelve a él, el
+       * elegido cae y la lectura sirve sus totales. */
+      if (one && cabezaCiudadanoLista() && reRivalDeToken(reCid("prestamo", nameOf(one)), nameOf(one), [...reLibroDeudas(c), ...reLibroSaldos(c)])) {
+        const idResuelto = cabezaCiudadanoResuelve(folded, reLibroDeudas(c));
+        one = idResuelto ? (loans.find((l) => reCid("prestamo", nameOf(l)) === idResuelto) ?? null) : null;
+      }
       const paysOf = (l: (typeof loans)[number]) => loanPays(c.state, l.id).filter((p) => !p.rest && (p.bookedOn || `${p.monthKey}-01`) <= c.today);
       if (/(de cuanto es la cuota|cuanto es la cuota|cuanto es el pago|cuanto pago de cuota|how much is (my|the) (loan )?(payment|installment)|what is (my|the) loan payment)/.test(folded)) {
         if (one) {
@@ -22278,7 +22310,18 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
       return f.split(/\s+/).some((w) => (w.length >= 4 && folded.includes(w)) || (w.length === 3 && new RegExp(`\\b${w}\\b`).test(folded)));
     });
     const known735 = cards735.filter((card) => cardFigures(c.state, card, c.today).known);
-    const pick735 = named735.length === 1 ? named735[0] : named735.length === 0 && known735.length === 1 ? known735[0] : null;
+    let pick735 = named735.length === 1 ? named735[0] : named735.length === 0 && known735.length === 1 ? known735[0] : null;
+    /* EL ASIENTO EN CASCADA (la puerta del límite y el
+     * mínimo): la tarjeta nombrada solo por la palabra
+     * genérica del tipo, con dos o más tarjetas en el
+     * libro, pasa por la cabeza; si no la resuelve a
+     * ella, la elección cae. */
+    if (pick735 && named735.length === 1 && cards735.length >= 2 && cabezaCiudadanoLista()) {
+      const f735 = foldQ(pick735.name);
+      const fuerte735 = f735.length >= 3 && folded.includes(f735);
+      const debil735 = !fuerte735 && f735.split(/\s+/).every((w) => !folded.includes(w) || /^(tarjeta|tarjetas|card|cards|credito|credit)$/.test(w));
+      if (debil735 && cabezaCiudadanoResuelve(folded, reLibroTarjetas(c)) !== reCid("tarjeta", pick735.name)) pick735 = null;
+    }
     /* La tarjeta ÚNICA como referente solo vale cuando la
      * frase no trae otro asunto: «los límites de la ciudad»
      * o «el límite de edad» traen su propio sustantivo y no
@@ -22338,10 +22381,23 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
    * siguen donde estaban. */
   if (/(saldo|balance|debo|debe|deuda|debt|owes?|cuanto|cuanta|how much)/.test(folded)) {
     const cards = storedCards(c.state).filter((x) => !x.archived);
-    const named = cards.filter((card) => {
+    const namedBrutas = cards.filter((card) => {
       const f = foldQ(card.name);
       if (f.length >= 3 && folded.includes(f)) return true;
       return f.split(/\s+/).some((w) => w.length >= 4 && folded.includes(w) || w.length === 3 && new RegExp(`\\b${w}\\b`).test(folded));
+    });
+    /* EL ASIENTO EN CASCADA (la tarjeta por su nombre):
+     * la tarjeta nombrada solo por la palabra genérica
+     * del tipo, con dos o más tarjetas en el libro, pasa
+     * por la cabeza; si no la resuelve a ella, sale de
+     * las nombradas y no sirve sola por el genérico. */
+    const named = namedBrutas.filter((card) => {
+      if (cards.length < 2 || !cabezaCiudadanoLista()) return true;
+      const f = foldQ(card.name);
+      if (f.length >= 3 && folded.includes(f)) return true;
+      const debil = f.split(/\s+/).every((w) => !folded.includes(w) || /^(tarjeta|tarjetas|card|cards|credito|credit)$/.test(w));
+      if (!debil) return true;
+      return cabezaCiudadanoResuelve(folded, reLibroTarjetas(c)) === reCid("tarjeta", card.name);
     });
     if (named.length) {
       // OLA 628: la condición sobre la queda («¿cuánto me queda
@@ -25181,6 +25237,13 @@ export function answerFollowUp(
 export type ConvoFrame = {
   question: string;
   family: string;
+  // LA CABEZA FORMA DEL TRASLADO: la familia D9 que su voto
+  // asigna a un turno muerto que el clasificador dejó sin
+  // familia; vive en su propio campo, sin tocar la familia
+  // bancaria que las lecturas consumen, para que el re-lector
+  // y las lecturas de familia la lean ahí.
+  formaFamily?: string;
+  soloEtiqueta?: boolean;
   periodPhrase?: string;
   personName?: string;
   accountName?: string;
@@ -27115,6 +27178,22 @@ function deployNamedFigure686(state: LedgerState, key: string, lang: Lang, names
 
 function porqueResult(state: LedgerState, frame: ConvoFrame | null, lang: Lang, mode?: BookMode, askFrame?: AskFrame | null, raw = "", extra?: { key: string; names: Namer; learned?: LearnedAlias[] }): BankResult {
   const keep = askFrame ? { frame: askFrame } : {};
+  /* EL TURNO MUERTO (paso cero de HILO): un marco sin piezas y sin
+   * veredicto no trae cifra que explicar — la madre murió sin
+   * servir ninguna. Sin esta puerta, el despliegue componía la
+   * procedencia desde la pregunta misma («Sale de tu pregunta…,
+   * contando estas piezas: » en vacío) y citaba la marca del turno
+   * muerto como fuente del libro: procedencia falsa, medida en la
+   * segunda pareja del paso (3 filas). La respuesta honesta es la
+   * de siempre: todavía no hay una cifra que explicar. */
+  if (frame && (frame.pieces.length === 0 && !frame.verdict)) {
+    return {
+      kind: "answer", family: "porque",
+      verdict: L(lang, "Todavía no hay una cifra que explicar en esta conversación: pregúntame primero la cifra y te enseño de dónde sale, pieza por pieza.", "There's no figure to explain yet in this conversation: ask me the figure first and I'll show you where it comes from, piece by piece."),
+      pieces: [], note: null, source: [], lines: 0, convo: frame,
+      ...keep,
+    };
+  }
   if (!frame) {
     /* OLA 686: sin conversación, la cifra nombrada en la pregunta
      * se despliega del libro antes de declarar que no hay cifra. */
@@ -28517,6 +28596,7 @@ function lecCorte(c: Ctx, folded: string): BankResult | null {
  * contra esa piscina. Sin marco no hay fragmento: sin madre
  * viva esta lectura no existe. */
 function lecFragmento(c: Ctx, folded: string, convo: ConvoFrame | null): BankResult | null {
+  if (convoSoloEtiqueta(convo)) return null;
   if (!convo) return null;
   /* LA MADRE HONESTA NO TIENE CORTE QUE HEREDAR: su hija no
    * se lee contra una piscina que la madre nunca cortó. Sin
@@ -28627,6 +28707,7 @@ function lecFragmento(c: Ctx, folded: string, convo: ConvoFrame | null): BankRes
 }
 
 function lecDetalle(c: Ctx, folded: string, convo: ConvoFrame | null): BankResult | null {
+  if (convoSoloEtiqueta(convo)) return null;
   if (!convo) return null;
   if (!/^(y )?(cuales son|cuales fueron|el detalle|desglose|desglosame|desglosalo|which ones|what are they|the breakdown|break it down)$/.test(folded.replace(/[¿?¡!.,;]+/g, "").trim())) return null;
   const mq = foldQ(convo.question);
@@ -29595,6 +29676,174 @@ function honestaCalifica(c: Ctx, folded: string): { forma: "meta-numerica" | "de
   return null;
 }
 
+/* EL CONTRAFACTUAL DE DUET (integración): la puerta vive
+ * temprano, junto a la forma de orden y la cabeza OÍDO, y
+ * solo se consulta el módulo cuando el texto trae la
+ * marca; el módulo manda sobre su
+ * territorio: si dice «no_es_contrafactual» o
+ * «forma_no_reconocida», esta lectura calla y el turno
+ * sigue como hoy. Si calcula, se sirve su resumen con sus
+ * dos cifras cuando el libro trae la real; si le falta un
+ * dato, se sirve su nombre del faltante, que es la
+ * respuesta honesta de esta familia. Sin tasas: la casa no
+ * le pasa ninguna en esta tajada y el módulo pide la que
+ * necesite en vez de inventarla, como su entrega declara.
+ * El signo de la remesa ya viene puesto por el adaptador. */
+const MARCA_CONTRAFACTUAL = /(hubiera|hubiese|habria|hadn'?t|if i'?d|would'?ve|if i had|si (hubiera|hubiese))/;
+
+function puertaContrafactual(c: Ctx, rawPregunta: string): BankResult | null {
+  const plegado = foldQ(rawPregunta);
+  if (!MARCA_CONTRAFACTUAL.test(plegado)) return null;
+  /* LAS CERCAS DE LA PUERTA (decisión de las tres sillas,
+   * 2026-12-19, sobre la medida del asiento temprano; la
+   * primera se levantó con la tajada 3, el mismo día): las
+   * clases que el módulo sirve mal no le llegan, y el turno
+   * sigue por la cascada de hoy.
+   * (1) EL ABONO A UNA DEUDA: la cerca ancha (todo verbo de
+   * pagar con deuda nombrada) SE LEVANTÓ con la forma 8 de
+   * la tajada 3, que sirve el abono único; el adaptador le
+   * asienta las deudas del plan como líneas «deuda». Lo que
+   * queda cercado es el abono RECURRENTE («100 más a la
+   * Visa cada mes»): la forma 8 lee un solo abono, y servir
+   * su cifra contra esa frase fabricaría la respuesta; el
+   * turno sigue por la cascada, como quedó declarado en el
+   * banco para ES48 y EN48. (2) EL HORIZONTE «POR N MESES»
+   * SIN ANCLA: la forma 1 del módulo no lee el horizonte y
+   * sirve un mes (ES22: 300 por 1.800); con ancla de
+   * desde/since el módulo lee su periodo y la cerca no
+   * aplica. */
+  const pagaDeuda = /\bpag\w*\b|\bpaid\b|\bpaying\b|\babon\w*\b/.test(plegado)
+    && (/\b(visa|mastercard|tarjeta\w*|card|deuda\w*|prestamo\w*|loan\w*|credito\w*)\b/.test(plegado)
+      || (c.state.cards ?? []).some((t) => {
+        const n = foldQ(t.name ?? "");
+        return n.length >= 3 && plegado.includes(n);
+      }));
+  const abonoRecurrente = /\bcada\s+(mes|semana|año|quincena)\b|\bevery\s+(month|week|year)\b|\bmensual\w*\b|\bmonthly\b|\bal mes\b|\bpor mes\b/.test(plegado);
+  if (pagaDeuda && abonoRecurrente) return null;
+  const horizonteSinAncla = (/\bpor\s+\d+\s*(mes|meses)\b/.test(plegado) || /\bfor\s+\d+\s+months?\b/.test(plegado))
+    && !/\bdesde\b|\bsince\b/.test(plegado);
+  if (horizonteSinAncla) return null;
+  let r: ReturnType<typeof responderContrafactual>;
+  try {
+    r = responderContrafactual(
+      adaptarLibro(c.state, c.key, {
+        catalogo: (id) => c.names.catalog(id),
+        sub: (id) => c.names.sub(id),
+        categoria: (id) => c.names.cat(id),
+      }, c.today),
+      rawPregunta,
+      {
+        hoy: c.today,
+        /* EL CONTEXTO DE LA CASA (toque de Duet
+         * reverificado, 2026-12-19): la moneda de la vista
+         * como candidata a moneda por omisión (el módulo la
+         * aplica solo si el libro entero es de esa moneda)
+         * y lo ahorrado como punto de medida cuando la
+         * frase no nombra ninguno; la frase manda sobre el
+         * contexto. Sin tasas: la casa no le inventa una
+         * tasa al módulo. */
+        contexto: { monedaPorOmision: c.display, puntoDeMedida: { medida: "ahorro" } },
+      },
+    );
+  } catch { return null; }
+  if (r.estado === "no_es_contrafactual" || r.estado === "forma_no_reconocida") return null;
+  /* LA FAMILIA DE LA PUERTA ES «contrafactual», el nombre
+   * que la taxonomía de la casa le da a este territorio
+   * desde el banco de pares (2026-11-30): lo calculado y
+   * la falta honesta del módulo salen con esa familia, no
+   * prestada de ahorros, historia o falta. */
+  if (r.estado === "falta_dato") {
+    return lecAnswer("contrafactual", "contrafactual", r.resumen, [], 0);
+  }
+  if (r.estado !== "calculado") return null;
+  const familia = "contrafactual";
+  const piezas: { label: string; minor: number }[] = [];
+  if (r.hipotetica.moneda === c.display) {
+    piezas.push({ label: L(c.lang, "En el supuesto", "In the supposition"), minor: Math.round(r.hipotetica.monto * 100) });
+    if (r.real.disponible && r.real.cifra && r.real.cifra.moneda === c.display) {
+      piezas.push({ label: r.real.mide, minor: Math.round(r.real.cifra.monto * 100) });
+    }
+  }
+  return lecAnswer(familia, "contrafactual", r.resumen, piezas, 0);
+}
+
+/* LA PUERTA DE LA CORDIALIDAD (Grok, asiento temprano,
+ * 2026-12-19): las formas sociales puras (un «Hi» a secas, un
+ * «buenas noches», un «de nada») se responden con cordialidad
+ * antes de que el turno caiga en el desvío de no saber, que es
+ * para lo que el libro no sabe y no para el trato. El módulo
+ * solo reconoce su censo cerrado de formas puras: cualquier
+ * turno con contenido sale por null y sigue por la cascada
+ * sin tocar nada. El cableado de la casa: el nombre NO viaja
+ * al módulo (la caja teje el nombre en la respuesta social,
+ * como manda la ola 902); el primer saludo y la primera
+ * despedida del módulo quedan sin nombre por la misma razón,
+ * y su efecto era solo ese tejido. La bandera de cierre viene
+ * de la sesión (la caja la enhebra en self: una despedida ya
+ * servida en la conversación), y con ella «buenas noches» se
+ * contesta como despedida; sin ella, como el saludo de la
+ * noche que es. El vocativo con el nombre del propio Asesor
+ * («hola Faro») se retira del turno antes de consultar,
+ * porque el censo del módulo no lo trae: solo el vocativo
+ * suelto al abrir o al cerrar, nunca una palabra de dentro. */
+function puertaCordialidad(c: Ctx, rawPregunta: string, self?: AskSelf): BankResult | null {
+  let texto = rawPregunta.trim();
+  const nombreAsesor = (self?.advisorName ?? "Faro").trim();
+  if (nombreAsesor) {
+    const esc = nombreAsesor.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    texto = texto
+      .replace(new RegExp(`^(hola|buenas|hi|hello|hey)[,\\s]+${esc}\\b[\\s,]*`, "i"), "$1")
+      .replace(new RegExp(`[\\s,]+${esc}\\s*[.!]?\\s*$`, "i"), "")
+      .trim();
+  }
+  const forma = detectarForma(texto);
+  if (!forma) return null;
+  /* LAS CESIONES DEL ASIENTO (la batería de Canon las falló
+   * contra la puerta ancha, 2026-12-19): la puerta sirve el
+   * hueco que la casa deja en silencio, no el territorio que
+   * la casa ya tiene asentado. Tres cesiones, cada una con la
+   * frontera de la propia casa, medidas forma a forma contra
+   * la base (sonda-reclamos: 146 formas de hueco verdadero,
+   * 6 del acuse, 4 del espejo, 91 reclamadas por el espacio
+   * social y 8 sociales sin reclamo, cuya línea cambia dentro
+   * de la misma familia):
+   * (1) EL ACUSE: si el turno entero es un acuse de la lista
+   *     cerrada de la casa (las gracias a solas son su clase
+   *     mayor), es el turno nulo del hilo (ola 479, 1.3.609):
+   *     el motor calla y la caja acusa. La puerta se abstiene.
+   * (2) EL ESPEJO: las cinco formas que la lectura del espejo
+   *     nombra («como estas», «como te va», «how are you»,
+   *     «hows it going», «how is it going») tienen su
+   *     respuesta asentada en la familia meta y no entran al
+   *     trato nuevo.
+   * (3) EL ESPACIO SOCIAL DE LA CASA: lo que socialKindOf
+   *     reclama ya tiene su forma devuelta en su forma y su
+   *     repertorio medidos (Escudriñio, Frentes C y F): la
+   *     puerta se abstiene y la cascada lo sirve como hoy.
+   *     La única excepción es el cierre: con la bandera de la
+   *     sesión puesta y el módulo leyendo el turno como
+   *     despedida, la puerta sirve esa despedida, porque el
+   *     espacio de la casa no oye la sesión. */
+  const cierre = self?.cierreCordial === true;
+  const desnudo = foldQ(texto).replace(/[¿?¡!.,;:\"\"]/g, " ").replace(/\s+/g, " ").trim();
+  const esDespedidaDeCierre = cierre && familiaEfectiva(forma, true) === "despedida" && forma.familia !== "despedida";
+  if (!esDespedidaDeCierre) {
+    if (acuseSolo(texto)) return null;
+    if (desnudo === "como estas" || desnudo === "como te va" || desnudo === "how are you" || desnudo === "hows it going" || desnudo === "how is it going") return null;
+    if (socialKindOf(desnudo, c.lang)) return null;
+  }
+  const linea = responderCordialidad(texto, {
+    nombre: null,
+    idioma: c.lang,
+    primerSaludo: false,
+    primeraDespedida: false,
+    indice: self?.callIndex ?? 0,
+    cierre,
+  });
+  if (!linea) return null;
+  return lecAnswer("social", "cordialidad", linea, [], 0);
+}
+
 function lecHonesta(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
   /* LA DIRECCIÓN DEL «STILL OWED»: tras una madre de deudas
    * propias (un préstamo que él paga), «whats still owed»
@@ -29797,6 +30046,7 @@ function cifraOriginal(c: Ctx, nombre: string): { paid: number; left: number; na
 }
 
 function lecCifra(c: Ctx, folded: string, convo: ConvoFrame | null): BankResult | null {
+  if (convoSoloEtiqueta(convo)) return null;
   if (!convo) return null;
   const fuenteMadre = Array.isArray(convo.source) ? convo.source.join(" ") : `${convo.source ?? ""}`;
   if (fuenteMadre.includes("lectura.honesta")) return null;
@@ -30029,6 +30279,7 @@ function lecComplemento(c: Ctx, folded: string, convo: ConvoFrame | null): BankR
  * resuelve en el libro cede en silencio, y una piscina
  * vacía nunca se sirve como negativa. */
 function lecRanura(c: Ctx, folded: string, convo: ConvoFrame | null): BankResult | null {
+  if (convoSoloEtiqueta(convo)) return null;
   if (!convo) return null;
   const fuenteMadre = Array.isArray(convo.source) ? convo.source.join(" ") : `${convo.source ?? ""}`;
   if (fuenteMadre.includes("lectura.honesta")) return null;
@@ -30293,6 +30544,528 @@ function lecVeredicto(c: Ctx, folded: string, convo: ConvoFrame | null): BankRes
     [{ label: mayor.label, minor: d }], 0);
 }
 
+/* ============================================================
+ * EL RE-LECTOR COMPOSITIVO (Forma 1, sobre la base 1.3.922):
+ * un solo asiento al final de la capa que compone la demanda
+ * del turno — y la de la madre servida, por campo — con los
+ * cortes que el libro sí trae, en el orden de familias del
+ * dimensionado D9: F6 el gasto por destino, día y extremo;
+ * F4 la deuda por acreedor y estado; F5 el fondo por nombre
+ * y distancia; F1 el ingreso por su origen; F2 el saldo con
+ * condición o a fecha pasada; F3 el detalle pedido como
+ * envío; F8 la comparación sí/no. F9 (conversión) fuera por
+ * doctrina. F7 (el hecho narrado) NO se construye aquí: su
+ * subconjunto servible exige que la caja guarde el turno no
+ * contestado, y hoy no lo guarda — declarado en el LEEME.
+ * El destino de un ingreso («¿a dónde fue el sueldo?») se
+ * cede entero: trazar un ingreso hasta su gasto no es una
+ * piscina, y servir el mes en su lugar sería otra pregunta.
+ * El ritmo («a este paso, ¿cuándo llego?») se cede: la casa
+ * no sirve proyecciones.
+ * ============================================================ */
+function reSinAcentos(s: string): string {
+  return s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+function rePalabras(s: string): string[] {
+  return reSinAcentos(s.toLowerCase()).split(/[^a-z0-9]+/).filter((w) => w.length >= 4);
+}
+/* El ciudadano suelto: una etiqueta de la estructura o un
+ * concepto de línea cuyo nombre, o una palabra suya de 4+
+ * letras, vive en el texto. Devuelve el filtro y el nombre. */
+function reCiudadano(c: Ctx, folded: string): { fn: (l: Line) => boolean; display: string } | null {
+  const plano = reSinAcentos(folded);
+  const cats = c.state.structure.categories;
+  for (const cat of cats) {
+    const etiqueta = c.names.cat(cat.id);
+    const palabras = rePalabras(etiqueta);
+    if (palabras.some((w) => plano.includes(w))) return { fn: (l: Line) => l.categoryId === cat.id, display: etiqueta };
+    for (const sub of cat.subs) {
+      const etSub = c.names.sub(sub.id);
+      if (rePalabras(etSub).some((w) => plano.includes(w))) return { fn: (l: Line) => l.subId === sub.id, display: etSub };
+    }
+  }
+  const conceptos = new Map<string, string>();
+  for (const l of allLines(c)) { const k = foldQ(l.concept); if (!conceptos.has(k)) conceptos.set(k, l.concept); }
+  for (const [k, original] of conceptos) {
+    if (k.length >= 4 && plano.includes(reSinAcentos(k))) return { fn: (l: Line) => foldQ(l.concept) === k, display: original };
+  }
+  return null;
+}
+/* LA CABEZA CIUDADANO EN LOS RIELES F4/F5: los resolvedores
+ * de abajo casan por palabra compartida y devolvían el
+ * primero. Cuando dos ciudadanos del mismo tipo casan, o el
+ * nombre casado es de un token que otro ciudadano del libro
+ * lleva como nombre o nombre de pila (la familia del acta
+ * del juez: persona y préstamo homónimos), la cabeza dirime
+ * contra el libro o el riel se abstiene: nunca se nombra a
+ * un ciudadano por desempate ciego. Con un solo casado sin
+ * rival, el comportamiento es el de siempre, byte a byte. */
+function reCid(tipo: string, nombre: string): string {
+  return `${tipo}-${nombre.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, "-")}`;
+}
+function reLibroPlanes(c: Ctx): CiudadanoLibro[] {
+  const libro: CiudadanoLibro[] = [];
+  for (const p of planDebts(c.state, c.today)) libro.push({ id: reCid("prestamo", p.name), tipo: "prestamo", nombre: p.name });
+  for (const rp of remitPeopleOf(c.state)) libro.push({ id: reCid("persona", rp.name), tipo: "persona", nombre: rp.name });
+  for (const pp of [...peopleOf(c.state, "owed", c.today), ...peopleOf(c.state, "owe", c.today)]) {
+    libro.push({ id: reCid("persona", pp.name), tipo: "persona", nombre: pp.name });
+  }
+  return libro;
+}
+/* LA GUARDA DE CIUDADANO EN LA CASCADA (la ola del
+ * asiento): los libros con los que las lecturas de la
+ * cascada consultan a la cabeza cuando su elegido tiene
+ * un rival en el libro. La guarda solo dirime o se
+ * abstiene; sin los pesos cargados, no se consulta y la
+ * lectura queda como siempre. */
+function reLibroSaldos(c: Ctx): CiudadanoLibro[] {
+  const libro: CiudadanoLibro[] = [];
+  const stock = savingsStock(c.state, c.key);
+  const vistos = new Set<string>();
+  for (const s of stock.series.values()) {
+    const et = c.names.sub(s.subId);
+    if (et && !vistos.has(et)) { vistos.add(et); libro.push({ id: reCid("fondo", et), tipo: "fondo", nombre: et }); }
+  }
+  for (const cat of c.state.structure.categories) {
+    const nm = c.names.cat(cat.id);
+    if (nm) libro.push({ id: reCid("categoria", nm), tipo: "categoria", nombre: nm });
+  }
+  for (const p of planDebts(c.state, c.today)) libro.push({ id: reCid("prestamo", p.name), tipo: "prestamo", nombre: p.name });
+  return libro;
+}
+/* El libro del asiento de deudas: los planes, las
+ * personas de remesa y las personas que le deben — sin
+ * las personas que él debe, que son el espejo de los
+ * propios préstamos y harían rival a cada prestamista
+ * de su propio préstamo. El rival verdadero de un plan
+ * es la relación distinta con el mismo nombre. */
+function reLibroDeudas(c: Ctx): CiudadanoLibro[] {
+  const libro: CiudadanoLibro[] = [];
+  for (const p of planDebts(c.state, c.today)) libro.push({ id: reCid("prestamo", p.name), tipo: "prestamo", nombre: p.name });
+  for (const rp of remitPeopleOf(c.state)) libro.push({ id: reCid("persona", rp.name), tipo: "persona", nombre: rp.name });
+  for (const pp of peopleOf(c.state, "owed", c.today)) libro.push({ id: reCid("persona", pp.name), tipo: "persona", nombre: pp.name });
+  return libro;
+}
+function reLibroTarjetas(c: Ctx): CiudadanoLibro[] {
+  const libro: CiudadanoLibro[] = [];
+  for (const card of storedCards(c.state)) if (!card.archived) libro.push({ id: reCid("tarjeta", card.name), tipo: "tarjeta", nombre: card.name });
+  for (const p of planDebts(c.state, c.today)) libro.push({ id: reCid("prestamo", p.name), tipo: "prestamo", nombre: p.name });
+  return libro;
+}
+function reRivalDeToken(idPropio: string, nombreCasado: string, libro: CiudadanoLibro[]): boolean {
+  const t = nombreCasado.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+  if (t.includes(" ")) return false;
+  return libro.some((x) => x.id !== idPropio && x.nombre.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").split(/\s+/).includes(t));
+}
+function rePlan(c: Ctx, folded: string): { plan: ReturnType<typeof planDebts>[number] } | null {
+  const plano = reSinAcentos(folded);
+  const planes = planDebts(c.state, c.today);
+  const casados = planes.filter((p) => rePalabras(p.name).some((w) => plano.includes(w)));
+  if (casados.length === 0) return null;
+  if (casados.length === 1) {
+    if (reRivalDeToken(reCid("prestamo", casados[0].name), casados[0].name, reLibroPlanes(c))) return null;
+    return { plan: casados[0] };
+  }
+  const libro = reLibroPlanes(c);
+  const id = cabezaCiudadanoResuelve(folded, libro);
+  const elegido = id ? casados.find((p) => reCid("prestamo", p.name) === id) : undefined;
+  return elegido ? { plan: elegido } : null;
+}
+function reFondo(c: Ctx, folded: string): { subId: string; etiqueta: string; minor: number } | null {
+  const plano = reSinAcentos(folded);
+  const stock = savingsStock(c.state, c.key);
+  const porSub = new Map<string, { etiqueta: string; minor: number }>();
+  for (const s of stock.series.values()) {
+    const et = c.names.sub(s.subId);
+    const prev = porSub.get(s.subId);
+    porSub.set(s.subId, { etiqueta: et, minor: (prev?.minor ?? 0) + s.minor });
+  }
+  const casados = [...porSub.entries()].filter(([, v]) => rePalabras(v.etiqueta).some((w) => plano.includes(w)));
+  if (casados.length === 0) return null;
+  if (casados.length === 1) {
+    const [subId, v] = casados[0];
+    const libro: CiudadanoLibro[] = [...porSub.values()].map((x) => ({ id: reCid("fondo", x.etiqueta), tipo: "fondo", nombre: x.etiqueta }));
+    for (const cat of c.state.structure.categories) {
+      const et = c.names.cat(cat.id);
+      libro.push({ id: reCid("categoria", et), tipo: "categoria", nombre: et });
+    }
+    if (reRivalDeToken(reCid("fondo", v.etiqueta), v.etiqueta, libro)) return null;
+    return { subId, etiqueta: v.etiqueta, minor: v.minor };
+  }
+  const libro: CiudadanoLibro[] = [...porSub.values()].map((x) => ({ id: reCid("fondo", x.etiqueta), tipo: "fondo", nombre: x.etiqueta }));
+  for (const cat of c.state.structure.categories) {
+    const et = c.names.cat(cat.id);
+    libro.push({ id: reCid("categoria", et), tipo: "categoria", nombre: et });
+  }
+  const id = cabezaCiudadanoResuelve(folded, libro);
+  const elegida = id ? casados.find(([, v]) => reCid("fondo", v.etiqueta) === id) : undefined;
+  return elegida ? { subId: elegida[0], etiqueta: elegida[1].etiqueta, minor: elegida[1].minor } : null;
+}
+function lecRelector(c: Ctx, folded: string, convo: ConvoFrame | null): BankResult | null {
+  const periodo = periodOf(c, folded);
+  const per = periodo.kind === "month" && periodo.key === c.key ? L(c.lang, "este mes", "this month") : periodo.label;
+  /* F6a · EL DÍA NOMBRADO: el gasto de un día con nombre.
+   * La forma de permiso («cuánto puedo gastar», «can I spend»)
+   * cede entera: pregunta por lo que se puede, no por lo
+   * gastado, y servir el gasto sería otra pregunta. */
+  if (/\b(cuanto|how much)\b/.test(folded) && /\b(gast|spend|spent|salio|salieron|cost)\b/.test(folded)
+    && !/\b(puedo|puedes|puede|can i|can you|sin tocar|without touching|safely|seguro gastar)\b/.test(folded)) {
+    const dias = diasEn(c, folded);
+    if (dias.length >= 1) {
+      const d = dias[0];
+      if (d.iso <= c.today) {
+        const pool = historiaPool(c, { kind: "range", from: d.iso, to: d.iso, label: d.label }, false, null);
+        if (pool.total > 0) {
+          return lecAnswer("historia", "relector",
+            L(c.lang, `El ${d.label} gastaste ${c.money(pool.total)} en ${pool.lines} ${pool.lines === 1 ? "movimiento" : "movimientos"}.`, `On ${d.label} you spent ${c.money(pool.total)} in ${pool.lines} ${pool.lines === 1 ? "entry" : "entries"}.`),
+            [{ label: d.label, minor: pool.total }], pool.lines);
+        }
+        return lecAnswer("historia", "relector",
+          L(c.lang, `El ${d.label} no tuviste gastos anotados.`, `On ${d.label} you had no recorded spending.`),
+          [{ label: d.label, minor: 0 }], 0);
+      }
+    }
+  }
+  /* F6b · EL EXTREMO: la compra o la cuenta más cara de una
+   * piscina. El crecimiento («la que más creció») cede: es
+   * otra cuenta, no un máximo. */
+  if (/\b(mas cara|mas caro|mas grande|biggest|most expensive|largest)\b/.test(folded)
+    && !/\b(crec|grew|growth)\b/.test(folded)
+    && /\b(compra|cuenta|gasto|purchase|expense|bill|spending|pago|payment)\b/.test(folded)) {
+    const cit = frameCitizenIn(c.state, c.names, folded, c.lang) ?? reCiudadano(c, folded);
+    const pool = historiaPool(c, periodo, false, cit ? cit.fn : null);
+    if (pool.lines > 0) {
+      const gastos = allLines(c).filter((l) => inPeriod(c, l, periodo) && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && (cit ? cit.fn(l) : true));
+      const conMonto = gastos.map((l) => ({ l, v: Math.abs(view(c, l)) })).filter((x) => x.v > 0).sort((a, b) => b.v - a.v);
+      if (conMonto.length > 0) {
+        const top = conMonto[0];
+        return lecAnswer("historia", "relector",
+          L(c.lang, `Tu compra más cara de ${per} fue ${top.l.concept}: ${c.money(top.v)}, ${lecFecha(c, lineDate(top.l))}.`, `Your most expensive purchase of ${per} was ${top.l.concept}: ${c.money(top.v)}, ${lecFecha(c, lineDate(top.l))}.`),
+          [{ label: top.l.concept, minor: top.v }], 1);
+      }
+    }
+  }
+  /* F6c · CUÁNTO FUE A UN NOMBRE SUELTO: el ciudadano dicho
+   * como nombre o apodo, con la demanda de total. */
+  if (/\b(cuanto|how much)\b/.test(folded) && /\b(fue a|fueron a|se fue en|went to|gaste en|gastado en|spent on|spend on|went|salio en)\b/.test(folded)
+    && !/\b(debo|deuda|debt|owe|ahorr|guardad)\b/.test(folded)) {
+    const cit = frameCitizenIn(c.state, c.names, folded, c.lang) ?? reCiudadano(c, folded);
+    if (cit) {
+      const pool = historiaPool(c, periodo, false, cit.fn);
+      if (pool.lines > 0) {
+        return lecAnswer("historia", "relector",
+          L(c.lang, `En ${cit.display} llevas ${c.money(pool.total)} en ${per} (${pool.lines} ${pool.lines === 1 ? "movimiento" : "movimientos"}).`, `On ${cit.display} you have ${c.money(pool.total)} in ${per} (${pool.lines} ${pool.lines === 1 ? "entry" : "entries"}).`),
+          [{ label: cit.display, minor: pool.total }], pool.lines);
+      }
+    }
+  }
+  /* F4 · LA DEUDA POR SU ACREEDOR: saldo, lo llevado o lo que
+   * falta, del plan que el texto nombra por su nombre o apodo.
+   * La fecha de corte y el vencimiento no viven en el libro:
+   * esas formas ceden enteras. */
+  if (!/\b(cuando|when)\b/.test(folded) || /\b(cuanto|how much)\b/.test(folded)) {
+    const rp = rePlan(c, folded);
+    if (rp && /\b(debo|debe|owe|deuda|debt|saldo|balance|falta|falta por|queda|llevo|pagado|pagando|paid|left|still owe|cuanto|how much)\b/.test(folded)) {
+      const p = rp.plan;
+      if (/\b(llevo pagado|he pagado|cuanto he pagado|pagado de|paid so far|how much have i paid|have i paid)\b/.test(folded)) {
+        const pagos = allLines(c).filter((l) => view(c, l) < 0 && rePalabras(p.name).some((w) => reSinAcentos(foldQ(l.concept)).includes(w)));
+        if (pagos.length > 0) {
+          const total = pagos.reduce((a, l) => a + Math.abs(view(c, l)), 0);
+          return lecAnswer("deudas", "relector",
+            L(c.lang, `De ${p.name} llevas pagados ${c.money(total)} en ${pagos.length} ${pagos.length === 1 ? "pago" : "pagos"}; te quedan ${c.money(p.left)}.`, `On ${p.name} you have paid ${c.money(total)} in ${pagos.length} ${pagos.length === 1 ? "payment" : "payments"}; you still owe ${c.money(p.left)}.`),
+            [{ label: p.name, minor: total }], pagos.length);
+        }
+      } else {
+        return lecAnswer("deudas", "relector",
+          L(c.lang, `De ${p.name} debes ${c.money(p.left)}${p.monthlyInterest > 0 ? `, con interés mensual de ${c.money(p.monthlyInterest)}` : ""}.`, `On ${p.name} you owe ${c.money(p.left)}${p.monthlyInterest > 0 ? `, with monthly interest of ${c.money(p.monthlyInterest)}` : ""}.`),
+          [{ label: p.name, minor: p.left }], 0);
+      }
+    }
+    /* F4b · A QUIÉN LE TENGO QUE PAGAR: la lista viva de
+     * deudas con su saldo. Sin fechas: el libro no las lleva
+     * y el veredicto no las promete. */
+    if (/\b(a quien|quien|que|what|who)\b/.test(folded) && /\b(tengo q pagar|tengo que pagar|me toca pagar|have to pay|do i have to pay|hay q pagar)\b/.test(folded)) {
+      const vivas = planDebts(c.state, c.today).filter((p) => p.left > 0);
+      if (vivas.length > 0) {
+        const total = vivas.reduce((a, p) => a + p.left, 0);
+        return lecAnswer("deudas", "relector",
+          L(c.lang, `Esto es lo que debes, según tu libro: ${vivas.map((p) => `${p.name} ${c.money(p.left)}`).join(" · ")}. En total, ${c.money(total)}.`, `Here is what you owe, per your book: ${vivas.map((p) => `${p.name} ${c.money(p.left)}`).join(" · ")}. In total, ${c.money(total)}.`),
+          vivas.slice(0, 6).map((p) => ({ label: p.name, minor: p.left })), 0);
+      }
+    }
+  }
+  /* F5 · EL FONDO POR SU NOMBRE: cuánto lleva, cuánto falta
+   * contra la meta declarada, si saqué algo. El ritmo cede. */
+  {
+    const rf = reFondo(c, folded);
+    if (rf && !/\b(ritmo|pace|cuando llego|when do i get|puedo anadir|puedo agregar|can i add)\b/.test(folded)
+      && !/\b(cuanto tiempo|cuanto me dura|cuanto dura|me alcanza|alcanza|alcanzo|how long|cuantos meses|cuanto cubre|cubro con)\b/.test(folded)) {
+      if (/\b(saque|retire|quite|took out|take out|withdraw)\b/.test(folded)) {
+        const retiros = allLines(c).filter((l) => l.subId === rf.subId && l.monthKey === c.key && view(c, l) < 0);
+        const total = retiros.reduce((a, l) => a + Math.abs(view(c, l)), 0);
+        return lecAnswer("ahorros", "relector",
+          retiros.length > 0
+            ? L(c.lang, `De ${rf.etiqueta} sacaste ${c.money(total)} este mes. Te quedan ${c.money(rf.minor)}.`, `From ${rf.etiqueta} you took out ${c.money(total)} this month. You have ${c.money(rf.minor)} left.`)
+            : L(c.lang, `De ${rf.etiqueta} no sacaste nada este mes; tienes ${c.money(rf.minor)}.`, `From ${rf.etiqueta} you took nothing out this month; you have ${c.money(rf.minor)}.`),
+          [{ label: rf.etiqueta, minor: rf.minor }], retiros.length);
+      }
+      if (/\b(falta|faltan|how much more|more to|necesito|need)\b/.test(folded)) {
+        const meta = allLines(c).find((l) => l.subId === rf.subId && typeof l.targetMinor === "number" && (l.targetMinor ?? 0) > 0);
+        if (meta && typeof meta.targetMinor === "number") {
+          const falta = Math.max(0, meta.targetMinor - rf.minor);
+          return lecAnswer("ahorros", "relector",
+            L(c.lang, `Para ${rf.etiqueta} te faltan ${c.money(falta)}: tienes ${c.money(rf.minor)} de una meta de ${c.money(meta.targetMinor)}.`, `For ${rf.etiqueta} you are ${c.money(falta)} short: you have ${c.money(rf.minor)} of a goal of ${c.money(meta.targetMinor)}.`),
+            [{ label: rf.etiqueta, minor: falta }], 0);
+        }
+      } else if (/\b(cuanto|how much|tiene|tengo|hay|llev|so far|put away|apartado|guardado)\b/.test(folded)) {
+        return lecAnswer("ahorros", "relector",
+          L(c.lang, `En ${rf.etiqueta} tienes guardados ${c.money(rf.minor)}.`, `In ${rf.etiqueta} you have ${c.money(rf.minor)} saved.`),
+          [{ label: rf.etiqueta, minor: rf.minor }], 0);
+      }
+    }
+  }
+  /* F1 · EL INGRESO POR SU ORIGEN: el ciudadano de ingreso
+   * dicho por su concepto o su fuente. */
+  if (/\b(cuanto|how much)\b/.test(folded) && /\b(entro|entraron|llego|recibi|gane|cobre|got|received|earned|from|de|por)\b/.test(folded)) {
+    const cit = reCiudadano(c, folded);
+    if (cit) {
+      const pool = historiaPool(c, periodo, true, cit.fn);
+      if (pool.lines > 0) {
+        return lecAnswer("historia", "relector",
+          L(c.lang, `De ${cit.display} entraron ${c.money(pool.total)} en ${per} (${pool.lines} ${pool.lines === 1 ? "movimiento" : "movimientos"}).`, `From ${cit.display} you received ${c.money(pool.total)} in ${per} (${pool.lines} ${pool.lines === 1 ? "entry" : "entries"}).`),
+          [{ label: cit.display, minor: pool.total }], pool.lines);
+      }
+    }
+  }
+  /* F2a · LA EXCLUSIÓN COMO TURNO: el total menos el
+   * ciudadano nombrado, en su mismo dominio. */
+  {
+    const excl = /\b(sin contar|sin lo de|sin la|sin el|not counting|without|except)\b/.test(folded);
+    if (excl && /\b(cuanto|how much|total)\b/.test(folded)) {
+      if (/\b(debo|deuda|debt|owe)\b/.test(folded)) {
+        const rp = rePlan(c, folded);
+        if (rp) {
+          const total = totalDebt(c.state, c.today) - rp.plan.left;
+          return lecAnswer("deudas", "relector",
+            L(c.lang, `Sin contar ${rp.plan.name}, debes ${c.money(total)} en total.`, `Not counting ${rp.plan.name}, you owe ${c.money(total)} in total.`),
+            [{ label: L(c.lang, "Sin " + rp.plan.name, "Without " + rp.plan.name), minor: total }], 0);
+        }
+      }
+      if (/\b(ahorr|guardad|saved|savings)\b/.test(folded)) {
+        const rf = reFondo(c, folded);
+        if (rf) {
+          const total = savingsStock(c.state, c.key).total - rf.minor;
+          return lecAnswer("ahorros", "relector",
+            L(c.lang, `Sin contar ${rf.etiqueta}, tienes guardados ${c.money(total)} en total.`, `Not counting ${rf.etiqueta}, you have ${c.money(total)} saved in total.`),
+            [{ label: L(c.lang, "Guardado", "Saved"), minor: total }], 0);
+        }
+      }
+      const cit = reCiudadano(c, folded);
+      if (cit && /\b(gast|spend|spent)\b/.test(folded)) {
+        const todo = historiaPool(c, periodo, false, null);
+        const parte = historiaPool(c, periodo, false, cit.fn);
+        if (todo.lines > 0 && parte.lines > 0) {
+          return lecAnswer("historia", "relector",
+            L(c.lang, `Sin contar ${cit.display}, gastaste ${c.money(todo.total - parte.total)} en ${per}.`, `Not counting ${cit.display}, you spent ${c.money(todo.total - parte.total)} in ${per}.`),
+            [{ label: cit.display, minor: todo.total - parte.total }], todo.lines - parte.lines);
+        }
+      }
+    }
+    /* F2b · EL STOCK A UNA FECHA: el guardado a fin del mes
+     * pasado o a principio de año. «Al abrirla» cede: el
+     * libro no guarda la fecha de apertura. */
+    if (/\b(cuanto tenia|cuanto habia|how much did i have|a principio de|al principio de|start of the year|principio de ano)\b/.test(folded)
+      && /\b(ahorr|guardad|saved|savings|cuenta|account|total)\b/.test(folded)) {
+      const ano = /\b(principio de ano|principio de este ano|start of the year)\b/.test(folded);
+      const clave = ano ? `${Number(c.key.slice(0, 4)) - 1}-12` : shiftKey(c.key, -1);
+      const stock = savingsStock(c.state, clave);
+      return lecAnswer("ahorros", "relector",
+        L(c.lang, `${ano ? "A principio de año" : "A fin del mes pasado"} tenías guardados ${c.money(stock.total)} en total.`, `${ano ? "At the start of the year" : "At the end of last month"} you had ${c.money(stock.total)} saved in total.`),
+        [{ label: L(c.lang, "Guardado", "Saved"), minor: stock.total }], 0);
+    }
+  }
+  /* F3 · EL DETALLE PEDIDO COMO ENVÍO: la lista detrás de la
+   * cifra de la madre servida. Madre honesta fuera. */
+  if (convo && !convo.source.some((s) => s.includes("lectura.honesta"))
+    && /\b(mandame|enviame|pasame|send me|dame el detalle|el detalle|the details|desglose|breakdown)\b/.test(folded)) {
+    const corte = cifraCorteMadre(c, convo);
+    const lineas = allLines(c).filter((l) => inPeriod(c, l, corte.mPeriod) && (corte.mCit ? corte.mCit.fn(l) : true) && (corte.income ? view(c, l) > 0 : view(c, l) < 0));
+    if (lineas.length > 0) {
+      const top = lineas.slice(0, 6);
+      return lecAnswer((convo.family ?? "historia") as BankFamilyId, "relector",
+        L(c.lang, `Esto es lo que hay detrás: ${top.map((l) => `${l.concept} ${c.money(Math.abs(view(c, l)))} (${lecFecha(c, lineDate(l))})`).join(" · ")}.`, `Here is what is behind it: ${top.map((l) => `${l.concept} ${c.money(Math.abs(view(c, l)))} (${lecFecha(c, lineDate(l))})`).join(" · ")}.`),
+        top.map((l) => ({ label: l.concept, minor: Math.abs(view(c, l)) })), lineas.length);
+    }
+  }
+  /* F8 · LA COMPARACIÓN SÍ/NO: dos meses, un ciudadano, un
+   * veredicto con las dos cifras. */
+  if (/\b(gaste mas|gaste menos|gastando mas|spend more|spent more|spend less|spent less|subio|bajo|went up|went down|go up|go down|gasto mas|gasto menos)\b/.test(folded)) {
+    const cit = frameCitizenIn(c.state, c.names, folded, c.lang) ?? reCiudadano(c, folded);
+    /* La comparación entre DOS ciudadanos («más en comida que
+     * en gasolina») y la pregunta por la persona («quién gastó
+     * más») ceden enteras: este riel compara dos tiempos de un
+     * solo ciudadano, y servir eso sería otra pregunta. */
+    const colaQue = folded.split(/\bque\b/).slice(1).join(" que ");
+    const cit2 = colaQue && !/\b(mes|ano|semana|dia|ayer|anoche)\b/.test(colaQue)
+      ? (frameCitizenIn(c.state, c.names, colaQue, c.lang) ?? reCiudadano(c, colaQue)) : null;
+    const dosCiudadanos = /\bque\s+en\s+/.test(folded) || (cit2 !== null && cit !== null && cit2.display !== cit.display);
+    const preguntaPersona = /^\s*(y\s+)?(quien|who)\b/.test(folded);
+    if (cit && !dosCiudadanos && !preguntaPersona) {
+      const pasadoNombrado = /\b(mes pasado|last month)\b/.test(folded);
+      const claveA = pasadoNombrado ? shiftKey(c.key, -1) : c.key;
+      const claveB = shiftKey(claveA, -1);
+      const poolA = historiaPool(c, { kind: "month", key: claveA, label: claveA }, false, cit.fn);
+      const poolB = historiaPool(c, { kind: "month", key: claveB, label: claveB }, false, cit.fn);
+      if (poolA.lines + poolB.lines > 0) {
+        const mas = poolA.total > poolB.total;
+        const igual = poolA.total === poolB.total;
+        return lecAnswer("comparar", "relector",
+          L(c.lang, igual
+            ? `En ${cit.display} gastaste lo mismo: ${c.money(poolA.total)} en el mes comparado y ${c.money(poolB.total)} en el anterior.`
+            : `${mas ? "Sí" : "No"}: en ${cit.display} gastaste ${c.money(poolA.total)} en el mes comparado y ${c.money(poolB.total)} en el anterior.`,
+            igual
+              ? `On ${cit.display} you spent the same: ${c.money(poolA.total)} in the compared month and ${c.money(poolB.total)} in the one before.`
+              : `${mas ? "Yes" : "No"}: on ${cit.display} you spent ${c.money(poolA.total)} in the compared month and ${c.money(poolB.total)} in the one before.`),
+          [{ label: cit.display, minor: poolA.total }, { label: cit.display, minor: poolB.total }], poolA.lines + poolB.lines);
+      }
+    }
+  }
+  /* R-HERENCIA · LA COMPOSICIÓN POR CAMPO: la hija corta trae
+   * la demanda y ningún ciudadano propio; el corte vive en la
+   * madre servida y se hereda entero (ciudadano y período de
+   * su marco), contra las piscinas de siempre. La madre
+   * honesta queda fuera, y la hija con período o ciudadano
+   * propios ya tuvo sus lecturas: esto es solo el resto. */
+  if (convo && !convo.source.some((s) => s.includes("lectura.honesta"))
+    && folded.split(/\s+/).filter(Boolean).length <= 9
+    && !/\b(falta|faltan)\b/.test(folded)
+    && !/\b(ya casi|mucho o|poco o|es mucho|es poco|mas o menos)\b/.test(folded)
+    && /\b(cuanto|cuanta|how much|how many|queda|quedan|llevo|total)\b/.test(folded)
+    && !frameCitizenIn(c.state, c.names, folded, c.lang)
+    && !reCiudadano(c, folded) && !rePlan(c, folded) && !reFondo(c, folded)
+    && !periodPhraseIn(folded)) {
+    const corte = cifraCorteMadre(c, convo);
+    if (corte.mCit) {
+      const pool = historiaPool(c, corte.mPeriod, corte.income, corte.mCit.fn);
+      if (pool.lines > 0) {
+        const perMadre = corte.mPeriod.kind === "month" && corte.mPeriod.key === c.key ? L(c.lang, "este mes", "this month") : corte.mPeriod.label;
+        return lecAnswer("historia", "relector",
+          L(c.lang, `De ${corte.mCit.display} son ${c.money(pool.total)} en ${perMadre} (${pool.lines} ${pool.lines === 1 ? "movimiento" : "movimientos"}).`, `For ${corte.mCit.display} it is ${c.money(pool.total)} in ${perMadre} (${pool.lines} ${pool.lines === 1 ? "entry" : "entries"}).`),
+          [{ label: corte.mCit.display, minor: pool.total }], pool.lines);
+      }
+    }
+  }
+  return null;
+}
+
+/* EL COMPOSITOR POR EJES (el consumo de la etiqueta de FORMA,
+ * segunda forma): la composición cruda pegaba el texto de la
+ * madre con el de la hija y el re-lector no lo leía (medido:
+ * 1 de 20), porque la forma D9 de la madre es la forma que el
+ * re-lector no lee. Esta pieza no pega textos: resuelve los
+ * EJES de la madre con los resolvedores asentados (el sujeto
+ * por rePlan, reFondo o reCiudadano; el periodo por su frase;
+ * el día por diasEn) y el cambio de eje de la hija, con
+ * precedencia de la hija, y le pregunta a la capa como turno
+ * fresco con una pregunta CANÓNICA por familia, en el idioma
+ * de la sesión. El resultado se acepta solo si su familia cae
+ * en el dominio de la etiqueta (la cerca FORMA_DOMINIO de la
+ * composición cruda, heredada entera); si el sujeto de la
+ * madre no se resuelve en el libro, la pieza se abstiene y el
+ * silencio queda como hoy. La F7 conserva su cerca de marcas
+ * del hecho narrado y su ruta cruda, como quedó declarado. */
+const FORMA_DOMINIO: Record<string, string[]> = {
+  F1: ["historia"],
+  F2: ["ahorros", "deudas", "historia"],
+  F4: ["deudas"],
+  F5: ["ahorros"],
+  F6: ["historia"],
+  F7: ["historia", "deudas"],
+  F8: ["comparar"],
+};
+const FORMA_NARRA = /(preste|presto|lent|gaste|gasto|spent|pague|pago|paid|compre|compro|bought|gave|dio|sent|mande|vendio|sold|recibi|received|devolvio|returned)/;
+const FORMA_NARRA_OBJ = /(\\$|\\b\\d+\\b|herman|brother|mama|mom|primo|cousin|hermana|sister|vecin|neighbor|don )/;
+
+function ejeSujeto(c: Ctx, folded: string, fam: string): string | null {
+  if (fam === "F4") {
+    return rePlan(c, folded)?.plan.name ?? reCiudadano(c, folded)?.display ?? null;
+  }
+  if (fam === "F5") {
+    return reFondo(c, folded)?.etiqueta ?? reCiudadano(c, folded)?.display ?? null;
+  }
+  return reCiudadano(c, folded)?.display ?? rePlan(c, folded)?.plan.name ?? reFondo(c, folded)?.etiqueta ?? null;
+}
+
+function lecEjes(c: Ctx, folded: string, convo: ConvoFrame | null, raw: string): BankResult | null {
+  const fam = convo?.formaFamily;
+  if (!convo || !fam) return null;
+  const dominio = FORMA_DOMINIO[fam];
+  if (!dominio) return null;
+  if (!followUpShaped(raw)) return null;
+  const madre = foldQ(convo.question);
+  if (fam === "F7") {
+    const ent = madre.toLowerCase();
+    if (!(FORMA_NARRA.test(ent) && FORMA_NARRA_OBJ.test(ent))) return null;
+    let m = madre;
+    if (periodPhraseIn(folded)) {
+      const pm = periodPhraseIn(m);
+      if (pm) m = m.replace(new RegExp(`(^|[^a-z0-9])${pm}([^a-z0-9]|$)`), " ");
+    }
+    const r = lecRelector(c, (m + " " + folded).replace(/\s+/g, " ").trim(), convo);
+    if (!r || r.kind !== "answer" || !dominio.includes(r.family)) return null;
+    return { ...r, source: ["libros.lineas", "lectura.ejes"] };
+  }
+  const sujetoMadre = ejeSujeto(c, madre, fam);
+  if (!sujetoMadre && fam !== "F6" && fam !== "F2") return null;
+  const sujetoHija = ejeSujeto(c, folded, fam);
+  const periodo = periodPhraseIn(folded) ?? periodPhraseIn(madre);
+  const diaHija = diasEn(c, folded)[0];
+  const diaMadre = diasEn(c, madre)[0];
+  const exc = folded.match(/\bsin\s+([a-záéíóúñ][a-záéíóúñ ]*)$/)?.[1]
+    ?? folded.match(/\bwithout\s+(?:the\s+)?([a-z ]*)$/)?.[1];
+  const es = c.lang === "es";
+  const per = periodo ? ` ${periodo}` : "";
+  const excTxt = exc ? (es ? ` sin ${exc}` : ` without ${exc}`) : "";
+  let canonica: string | null = null;
+  if (fam === "F8") {
+    if (!sujetoHija || sujetoHija === sujetoMadre) return null;
+    canonica = es
+      ? `gaste mas en ${sujetoMadre} o en ${sujetoHija}${per}`
+      : `did i spend more on ${sujetoMadre} or on ${sujetoHija}${per}`;
+  } else if (fam === "F4") {
+    const s = sujetoHija ?? sujetoMadre;
+    canonica = es ? `cuanto debo de ${s}` : `how much do i owe on ${s}`;
+  } else if (fam === "F5") {
+    const s = sujetoHija ?? sujetoMadre;
+    canonica = periodo
+      ? (es ? `cuanto tenia en ${s} ${periodo}` : `how much did i have in ${s} ${periodo}`)
+      : (es ? `cuanto tengo en ${s}` : `how much do i have in ${s}`);
+  } else if (fam === "F1") {
+    const s = sujetoHija ?? sujetoMadre;
+    canonica = es ? `cuanto entro de ${s}${per}` : `how much came in from ${s}${per}`;
+  } else if (fam === "F2") {
+    const s = sujetoHija ?? sujetoMadre;
+    canonica = s
+      ? (es ? `cuanto tenia en ${s}${per}` : `how much did i have in ${s}${per}`)
+      : (es ? `cuanto tenia ahorrado${per}` : `how much did i have saved${per}`);
+  } else {
+    const s = sujetoHija ?? sujetoMadre;
+    const dia = diaHija ?? diaMadre;
+    if (!s) {
+      if (!dia) return null;
+      canonica = es ? `cuanto gaste ${dia.label}` : `how much did i spend on ${dia.label}`;
+    } else if (dia && (diaHija || !periodo)) {
+      canonica = es ? `cuanto gaste en ${s} ${dia.label}` : `how much did i spend on ${s} ${dia.label}`;
+    } else {
+      canonica = es ? `cuanto gaste en ${s}${per}${excTxt}` : `how much did i spend on ${s}${per}${excTxt}`;
+    }
+  }
+  if (!canonica) return null;
+  const r = capaLecturas(c.state, c.key, c.lang, c.names, canonica, null as never, c.today, c.mode, c.learned, null);
+  if (!r || r.kind !== "answer" || !dominio.includes(r.family)) return null;
+  return { ...r, source: ["libros.lineas", "lectura.ejes"] };
+}
+
 function lecVerifHilo(c: Ctx, folded: string, convo: ConvoFrame | null): BankResult | null {
   if (!convo) return null;
   const fuenteMadre = Array.isArray(convo.source) ? convo.source.join(" ") : `${convo.source ?? ""}`;
@@ -30452,6 +31225,8 @@ function capaLecturas(state: LedgerState, key: string, lang: Lang, names: Namer,
     ?? lecComplemento(c, folded, convo ?? null)
     ?? lecRanura(c, folded, convo ?? null)
     ?? lecVeredicto(c, folded, convo ?? null)
+    ?? lecRelector(c, folded, convo ?? null)
+    ?? lecEjes(c, folded, convo ?? null, raw)
     ?? lecVerifHilo(c, folded, convo ?? null)
     ?? lecHerenciaHonesta(c, folded, convo ?? null)
     ?? lecHonesta(c, folded, convo ?? null);
@@ -30557,6 +31332,40 @@ function answerBankQuestionInner(
    * gemelo de la pregunta de confirmación y su sitio es la
    * puerta de orden de la caja, no esta guarda. */
   if (!convo && !pin && formaDeOrden(rawGate, raw)) return { kind: "unknown" };
+  /* LA CABEZA OÍDO (1.3.925): donde la guarda de la forma no
+   * disparó, la cabeza especializada del traslado vota sobre
+   * el turno crudo; su voto «anotar» deja el turno fuera de
+   * la consulta, como la guarda, y cualquier otro voto (o la
+   * cabeza sin pesos cargados) deja la cascada como siempre.
+   * La cabeza nunca escribe ni sirve cifra: solo vota. */
+  if (!convo && !pin && cabezaOidoVota(raw) === "anotar") return { kind: "unknown" };
+  /* LA PUERTA DEL CONTRAFACTUAL (Duet, asiento temprano por
+   * orden del comandante, 2026-12-19): la forma se reconoce
+   * antes de computar sobre el contenido, como la puerta de
+   * la orden. Cuando el turno trae la forma (hubiera,
+   * hubiese, habría y sus pares en inglés), el módulo se
+   * consulta ANTES de las lecturas de contenido: si calcula
+   * o nombra su faltante, eso se sirve; si sale por
+   * no_es_contrafactual o forma_no_reconocida, el turno
+   * sigue por la cascada de hoy sin tocar nada. La medida
+   * del asiento tardío quedó en su acta: esta puerta la
+   * reemplaza porque las lecturas de arriba fabricaban o
+   * contestaban otra pregunta en filas que el asiento
+   * tardío no alcanzaba. Sin marco y sin cuenta fijada,
+   * como las dos puertas de arriba. */
+  if (!convo && !pin) {
+    const cf = puertaContrafactual(lecCtx(state, key, lang, names, today, mode, learned), raw);
+    if (cf) return cf;
+  }
+  /* LA PUERTA DE LA CORDIALIDAD (Grok, asiento temprano,
+   * 2026-12-19): tras la del contrafactual, con su misma
+   * guarda. Su censo es de formas puras y cerrado: un turno
+   * con cualquier contenido sale por null y la cascada queda
+   * intacta. */
+  if (!convo && !pin) {
+    const cor = puertaCordialidad(lecCtx(state, key, lang, names, today, mode, learned), raw, self);
+    if (cor) return cor;
+  }
   if (!pin) {
     const bare = foldQ(raw).replace(/[¿?¡!.,;]+/g, " ").replace(/\s+/g, " ").trim();
     /* OLA 68: «¿de dónde salió este cargo de $250?» no interroga
@@ -31334,7 +32143,18 @@ function answerBankQuestionInner(
    * esta cerca, una madre que la capa revive le roba al hijo la
    * respuesta que ya tenía — medido en la primera pareja. */
   const convoDeCapa = !!convo && Array.isArray(convo.source) && convo.source.some((s) => typeof s === "string" && s.startsWith("lectura."));
-  if (single.kind === "unknown" && convo && !convoDeCapa && !pin && followUpShaped(raw) && !esPregunta678) {
+  /* EL TURNO MUERTO (paso cero de HILO): una madre muerta tampoco
+   * dispara ni la reparación ni el veto — nunca sirvió respuesta
+   * que reparar ni cifra que robar. Sin esta cerca, toda hija con
+   * forma de seguimiento caía en la reparación contra una pregunta
+   * que no tiene respuesta que recalcular, y la desviación le
+   * robaba a la hija su lectura fresca: medido en la primera pareja
+   * del paso (409 desviaciones, 124 respuestas vivas movidas). Lo
+   * que la capa sepa de la hija contra su madre muerta lo sirve la
+   * capa misma, más abajo, con el texto verdadero de la madre. */
+  const convoMuerto = !!convo && Array.isArray(convo.source) && convo.source.some((s) => s === "caja.turno-muerto");
+  const sinReparacion = convoDeCapa || convoMuerto;
+  if (single.kind === "unknown" && convo && !sinReparacion && !pin && followUpShaped(raw) && !esPregunta678) {
     return repairResult(convo, lang, askFrame ?? null, self?.callIndex ?? 0, raw, today);
   }
   /* HERENCIA · EL VETO DEL ROBO GENÉRICO (examen de
@@ -31347,7 +32167,7 @@ function answerBankQuestionInner(
    * reparación honesta y contada, como el silencio de siempre:
    * el veto no inventa la respuesta del hilo, se niega a
    * servir la ajena. */
-  if (single.kind === "answer" && convo && !convoDeCapa && !pin && roboGenerico(state, key, names, convo, raw, lang, today, single)) {
+  if (single.kind === "answer" && convo && !sinReparacion && !pin && roboGenerico(state, key, names, convo, raw, lang, today, single)) {
     return repairResult(convo, lang, askFrame ?? null, self?.callIndex ?? 0, raw, today);
   }
   /* LA CAPA DE LECTURAS (frente de consulta, 2026-12-17): el
@@ -33815,6 +34635,90 @@ export function classifyBankQuestion(raw: string): { isQuestion: boolean; family
   if (hasDigit && /(mas|\+|suma|total|resta|menos|divid|repart|por ciento|porcentaje|percent|%|entre \d|partes iguales)/.test(folded)) return { isQuestion, family: "calculadora" };
   for (const [re, fam] of G) if (re.test(folded)) return { isQuestion, family: fam };
   return { isQuestion, family: null };
+}
+
+/** EL TURNO MUERTO (paso cero de HILO): el marco conversacional de un
+ * turno que la cascada no contestó. Lleva el texto del turno, la
+ * familia que el clasificador le asigna (o «falta» si no le da
+ * ninguna) y la fuente marcada como turno muerto; las piezas y el
+ * veredicto van vacíos, porque la madre no sirvió cifra alguna y
+ * ninguna lectura puede heredar una figura que no existió. La caja
+ * lo guarda como el convo vivo para que la hija herede de su madre
+ * verdadera, y no del último turno contestado o de la nada. */
+/* LA FORMA INTERROGATIVA INGLESA (la ceguera de la puerta del
+ * marco): classifyBankQuestion llama pregunta a un turno si
+ * trae signo o una palabra interrogativa española; las
+ * preguntas inglesas sin signo («how much can i actually
+ * spend», «what was it when i opened it») no existían para la
+ * puerta y morían sin marco — medido en sesión: 166 de 201
+ * madres de la clase D9 quedaban fuera. Para EL MARCO solo
+ * (el clasificador y su enrutado no se tocan), la forma
+ * inglesa también pregunta cuando gobierna el turno: al
+ * frente, o tras un tema corto separado por coma («car debt,
+ * how much paid already»). Los fragmentos sin forma
+ * interrogativa quedan fuera, declarados. */
+const MARCO_EN_FRENTE = /^(y |and |oye |hey |so |ok |bueno )?(how much|how many|how big|how|what|when|where|who|why|can i|can u|can you|could i|do i|did|do|does|is it|is there|is|are there|are|have i|have|has|was|were|should i|should)\b/;
+const MARCO_EN_TRAS_TEMA = /^[^,]{1,44},\s*(how much|how many|how|what|when|where|who|why|is|are|did|do|does|can|could|has|have|should)\b/;
+
+/* EL MARCO DE SOLO ETIQUETA: un marco nacido de la puerta
+ * inglesa vive solo para la etiqueta y su consumo — las
+ * lecturas de ranura genéricas (fragmento, cifra, ranura,
+ * detalle) no sirven contra él, porque su composición cae al
+ * total del periodo contra madres cuya forma no componen:
+ * medido en la primera pareja de esta pieza, 26 hijas
+ * «ganadas» de las que 19 servían otra pregunta. */
+export function convoSoloEtiqueta(convo: ConvoFrame | null): boolean {
+  return !!convo && Array.isArray(convo.source) && convo.source.some((s) => s === "caja.turno-muerto") && (convo as { soloEtiqueta?: boolean }).soloEtiqueta === true;
+}
+
+export function convoTurnoMuerto(raw: string): ConvoFrame | null {
+  const cal = classifyBankQuestion(raw);
+  /* Solo la PREGUNTA muerta deja marco: el enunciado que no es
+   * pregunta es material de anotación (la caja lo presenta como
+   * borrador por su camino), y guardarlo como madre hacía que las
+   * lecturas de fragmento y cifra sirvieran totales del periodo a
+   * hijas desnudas («cuanto») contra un hecho que nunca fue
+   * pregunta — medido en la segunda pareja del paso: 177 filas
+   * ganadas en falso contra 57 verdaderas. Sin pregunta, la caja
+   * deja el hilo como estaba, como siempre. */
+  let soloEtiqueta = false;
+  if (!cal.isQuestion) {
+    const plegado = foldQ(raw);
+    if (!MARCO_EN_FRENTE.test(plegado) && !MARCO_EN_TRAS_TEMA.test(plegado)) return null;
+    /* La puerta inglesa enmarca solo si la cabeza FORMA
+     * etiqueta el turno: el marco nace para la etiqueta y su
+     * consumo, con la cerca de arriba. Sin etiqueta, el turno
+     * queda como hoy: sin marco. */
+    const voto = cabezaFormaVota("", raw);
+    if (!voto || voto === "ninguna") return null;
+    soloEtiqueta = true;
+    return {
+      question: raw,
+      family: cal.family ?? "falta",
+      formaFamily: voto,
+      pieces: [],
+      source: ["caja.turno-muerto"],
+      verdict: "",
+      soloEtiqueta: true,
+    } as ConvoFrame;
+  }
+  /* LA CABEZA FORMA: si el clasificador no le dio familia al
+   * turno muerto, su voto nombra la familia D9 en el campo
+   * propio del marco; sin voto (o «ninguna»), el marco queda
+   * como siempre. La cabeza no sirve cifra: etiqueta. */
+  let formaFamily: string | undefined;
+  if (!cal.family) {
+    const voto = cabezaFormaVota("", raw);
+    if (voto && voto !== "ninguna") formaFamily = voto;
+  }
+  return {
+    question: raw,
+    family: cal.family ?? "falta",
+    ...(formaFamily ? { formaFamily } : {}),
+    pieces: [],
+    source: ["caja.turno-muerto"],
+    verdict: "",
+  };
 }
 
 /** Los chips vecinos del banco (§17.2 VECINDAD, en su forma simple: las
