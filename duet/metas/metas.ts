@@ -79,8 +79,8 @@ export function leerMetas(libro: readonly Linea[]): ResultadoMetas {
       return;
     }
     const plazo = String(linea.plazo ?? '').slice(0, 10);
-    if (!FORMA_FECHA.test(plazo) || !esFechaReal(plazo) || plazo < inicio) {
-      faltas.push({ dato: 'plazo', linea: indice, detalle: `El plazo de la linea ${indice} no es una fecha real o es anterior a su inicio; la declaracion no entro.` });
+    if (!FORMA_FECHA.test(plazo) || !esFechaReal(plazo) || plazo <= inicio) {
+      faltas.push({ dato: 'plazo', linea: indice, detalle: `El plazo de la linea ${indice} no es una fecha real o no es posterior a su inicio; la declaracion no entro.` });
       return;
     }
     if (typeof linea.monto !== 'number' || !Number.isFinite(linea.monto) || linea.monto <= 0) {

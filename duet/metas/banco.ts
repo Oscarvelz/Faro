@@ -1,7 +1,7 @@
 import type { CasoBanco } from './tipos.ts';
 
 /**
- * El banco del lector de metas: 12 casos con la salida esperada fijada
+ * El banco del lector de metas: 13 casos con la salida esperada fijada
  * a mano, al centavo, contra la ESPECIFICACION.md de esta carpeta.
  * Todos los nombres son inventados y todos los libros son de juguete.
  * Las cifras esperadas no salen de verificar.ts: se escribieron a mano
@@ -147,6 +147,18 @@ export const CASOS: readonly CasoBanco[] = [
     descripcion: 'Una declaracion cuyo plazo es anterior a su propio inicio no entra: sale por su falta plazo.',
     libro: [
       { fecha: '2026-12-01', tipo: 'meta', monto: 1000, moneda: 'USD', meta: 'Viaje', plazo: '2026-11-01', nota: 'Al reves' },
+    ],
+    esperado: {
+      metas: [],
+      faltas: [{ dato: 'plazo', linea: 0, detalle: F }],
+      conteos: { lineasLibro: 1, metas: 0, apartadosAplicados: 0 },
+    },
+  },
+  {
+    id: 'plazo-igual-al-inicio',
+    descripcion: 'Una declaracion cuyo plazo es el mismo dia que su inicio no entra: el limite no es posterior al inicio y no hay ritmo que medir. Llego con la v1.1, con la direccion del Juez al verificar la v1: la cerca 1 se alinea con la redaccion del banco de consejos.',
+    libro: [
+      { fecha: '2026-12-01', tipo: 'meta', monto: 1000, moneda: 'USD', meta: 'Viaje', plazo: '2026-12-01', nota: 'El mismo dia' },
     ],
     esperado: {
       metas: [],

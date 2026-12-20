@@ -50,7 +50,7 @@ export type DatoFaltante =
   | 'nombre'
   /** Una declaracion cuya fecha de inicio no tiene la forma o no es una fecha real. */
   | 'fecha'
-  /** Una declaracion sin plazo, con un plazo que no es fecha real, o con el plazo antes del inicio. */
+  /** Una declaracion sin plazo, con un plazo que no es fecha real, o con un plazo que no es posterior al inicio. */
   | 'plazo'
   /** Un objetivo o un apartado cuyo monto no es un numero finito, o un objetivo que no es mayor que cero. */
   | 'monto'
