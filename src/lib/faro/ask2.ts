@@ -29740,14 +29740,28 @@ function lecStockPar(c: Ctx, folded: string): BankResult | null {
 /* LA EVALUACIÓN: la cifra contra su vara, con el veredicto
  * nombrado como lo que es — una lectura del libro, no un
  * hecho. La vara es el mismo corte en el mes anterior. */
-function lecEvaluacion(c: Ctx, folded: string): BankResult | null {
-  if (!/\b(es mucho|es poco|es normal|son normales|es demasiado|gaste mucho|gaste demasiado|voy bien|esta bien|preocup|should i be worried|is that (a lot|normal)|is it (a lot|normal|too much)|too much|demasiado)\b/.test(folded)) return null;
+function lecEvaluacion(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
+  /* LA HIJA DEL JUICIO (frontera de composición, clase
+   * E, 2026-12-20): «me conviene preocuparme?» moría en
+   * la puerta de su propia lectura, porque la raíz
+   * «preocup» con \b no casa «preocuparme». Pero la raíz
+   * suelta es palabra de TEMA, no la forma de la
+   * pregunta: la primera pareja la cazó sirviendo el
+   * juicio a «¿cuál deuda me preocupa más?», a «¿qué té
+   * es bueno para las preocupaciones?» y a dichos sin
+   * pregunta. La preocupación entra solo cuando ES la
+   * pregunta: la forma desnuda al final del turno. Y el
+   * ciudadano, cuando la hija viene desnuda, se lee de
+   * la madre: el juicio compuesto es sobre SU tema. */
+  const juicioDesnudo = /(me conviene preocuparme|debo preocuparme|tengo que preocuparme|deberia preocuparme|me deberia preocupar|hay que preocuparse|es para preocuparse|should i worry)\s*[?]?$/.test(folded);
+  if (!juicioDesnudo && !/\b(es mucho|es poco|es normal|son normales|es demasiado|gaste mucho|gaste demasiado|voy bien|esta bien|preocup|should i be worried|is that (a lot|normal)|is it (a lot|normal|too much)|too much|demasiado)\b/.test(folded)) return null;
   /* LA CESIÓN DEL PAGO NOMBRADO (batería de Canon, encargo 4,
    * 2026-12-17): «That $2,250 payment: too much?» juzga UN pago
    * con su monto, y eso es factibilidad, no el nivel del mes:
    * la vara del mes contra el mes no juzga pagos sueltos. */
   if (amountsIn(folded).length > 0) return null;
-  const cit = frameCitizenIn(c.state, c.names, folded, c.lang);
+  const cit = frameCitizenIn(c.state, c.names, folded, c.lang)
+    ?? (convo ? frameCitizenIn(c.state, c.names, normalizeEs(repairGateTypos(foldQ(convo.question))), c.lang) : null);
   const cur = historiaPool(c, { kind: "month", key: c.key, label: "" }, false, cit ? cit.fn : null);
   const prevK = shiftKey(c.key, -1);
   const prev = historiaPool(c, { kind: "month", key: prevK, label: "" }, false, cit ? cit.fn : null);
@@ -31855,7 +31869,7 @@ function capaLecturas(state: LedgerState, key: string, lang: Lang, names: Namer,
     ?? lecDosDias(c, folded, convo ?? null)
     ?? lecProgreso(c, folded, convo ?? null)
     ?? lecDiaVerificado(c, folded)
-    ?? lecEvaluacion(c, folded)
+    ?? lecEvaluacion(c, folded, convo ?? null)
     ?? lecConsejo(c, folded)
     ?? lecProyeccion(c, folded)
     ?? lecEvento(c, folded)

@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.959",
+    date: "2026-12-20",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor ya oye «¿me conviene preocuparme?»", en: "The Advisor now hears “should I be worried?”" },
+    points: {
+      es: [
+        "Tras una respuesta, puedes preguntar «¿me conviene preocuparme?» y el Asesor juzga esa misma cifra contra tu propio mes pasado, nombrando el juicio como lo que es: una lectura de tu libro.",
+        "La misma pregunta a secas, sin pregunta anterior, juzga tu gasto entero del mes.",
+      ],
+      en: [
+        "After an answer, you can ask “should I be worried?” and the Advisor judges that same figure against your own last month, naming the judgment for what it is: a reading of your book.",
+        "The same question on its own, with no question before it, judges your whole month's spending.",
+      ],
+    },
+  },
+  {
     version: "1.3.958",
     date: "2026-12-20",
     level: "menor",
