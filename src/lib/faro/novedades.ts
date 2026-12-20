@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.964",
+    date: "2026-12-20",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Al apuntar, las cifras con separador ya se leen enteras", en: "When posting, figures with separators now read whole" },
+    points: {
+      es: [
+        "Si apuntas un monto con su separador de miles («pagué 84,600.00»), Faro ya lo lee entero, con su cifra exacta, en vez de quedarse sin monto.",
+        "Y al dictar, tres lectores nuevos quedan atentos a tus cuotas, tus transferencias y tu día de pago: todavía no contestan nada, aprenden de tu libro para servirte mejor más adelante.",
+      ],
+      en: [
+        "If you post an amount with its thousands separator (“I paid 84,600.00”), Faro now reads it whole, with its exact figure, instead of coming up without an amount.",
+        "And when you dictate, three new readers now watch for your installments, your transfers and your payday: they answer nothing yet, they learn from your book to serve you better later on.",
+      ],
+    },
+  },
+  {
     version: "1.3.963",
     date: "2026-12-20",
     level: "menor",

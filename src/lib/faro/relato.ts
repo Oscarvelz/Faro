@@ -31,6 +31,7 @@
  * número: lo que quedaría del mes con esto asentado.
  */
 import { readAdvisor } from "./advisor.ts";
+import { sombraLectoresDe, valorCifraEs, type SombraLectores } from "./adaptador-lectores.ts";
 import { cardsOf } from "./cards.ts";
 import { lentOf, lentState, personKey } from "./debts.ts";
 import { loansOf, loanState } from "./loans.ts";
@@ -95,9 +96,9 @@ export type RelatoDraft = {
 };
 export type FiguraKind = "estado-bajo" | "cantidad-grande";
 export type RelatoResult =
-  | { kind: "drafts"; drafts: RelatoDraft[]; echo: string; figures: FiguraKind[]; projected: string | null; bareOnly?: boolean }
-  | { kind: "ask"; question: string; missing: "monto" | "origen" | "destino" | "concepto" | "tarjeta" | "exceso" | "prestamo" | "accion"; bareAsk?: boolean }
-  | { kind: "unknown"; figures: FiguraKind[] };
+  | { kind: "drafts"; drafts: RelatoDraft[]; echo: string; figures: FiguraKind[]; projected: string | null; bareOnly?: boolean; sombraLectores?: SombraLectores | null }
+  | { kind: "ask"; question: string; missing: "monto" | "origen" | "destino" | "concepto" | "tarjeta" | "exceso" | "prestamo" | "accion"; bareAsk?: boolean; sombraLectores?: SombraLectores | null }
+  | { kind: "unknown"; figures: FiguraKind[]; sombraLectores?: SombraLectores | null };
 
 const L = (lang: Lang, es: string, en: string) => (lang === "es" ? es : en);
 
@@ -289,9 +290,22 @@ function tokenize(folded: string): string[] {
 
 type Span = { minor: number; currency: Currency; start: number; end: number; explicit: boolean };
 
-function digitValue(tok: string): number | null {
+function digitValue(tok: string, lang?: Lang): number | null {
   const t = tok.replace("$", "");
   if (!/^\d/.test(t)) return null;
+  /* EL TOQUE DE LA TABLA ESPAÑOLA (❄️, alza del
+   * 2026-12-20): en español, el token de dígitos lo lee
+   * la tabla del lector de cifras, la que la sombra
+   * fresca midió cerrada: coma de miles en grupos
+   * estrictos, punto decimal de 1 o 2, la forma mixta
+   * entera y — por la ENMIENDA DE CANON 1.3.964 (fallo
+   * del comandante: gana la cerca de la ola 702) — el
+   * punto en grupos estrictos de tres también lee
+   * miles. Si el lector se abstiene,
+   * el token no es cifra en español. El camino inglés y
+   * los conteos de fechas (numAt) quedan con la tabla
+   * de la casa, como el toque firmado manda. */
+  if (lang === "es") return valorCifraEs(t);
   let v: number;
   if (/^\d{1,3}([.,]\d{3})+$/.test(t)) v = Number(t.replace(/[.,]/g, ""));
   else v = Number(t.replace(",", "."));
@@ -302,14 +316,14 @@ function digitValue(tok: string): number | null {
  *  palabra-número solo cuenta si está certificada (moneda al lado, un
  *  verbo de movimiento en la cláusula, u otro monto en dígitos) — la
  *  misma disciplina de certificación del lector del banco. */
-function amountSpans(toks: string[], dayTok: number | ReadonlySet<number>, def: Currency = "USD"): Span[] {
+function amountSpans(toks: string[], dayTok: number | ReadonlySet<number>, def: Currency = "USD", lang?: Lang): Span[] {
   // La cerca: un índice suelto (el día de «el 15») o el conjunto de
   // tokens del ancla de tiempo (dateOf): lo cercado jamás es dinero
   // (ola del punto y el temporizador, puerto 1.3.459 — el 2 de
   // «hace 2 días» no es un gasto de $2).
   const fenced: ReadonlySet<number> = typeof dayTok === "number" ? (dayTok < 0 ? new Set<number>() : new Set([dayTok])) : dayTok;
   const hasVerb = toks.some((t, i) => isVerbToken(toks, i));
-  const hasDigit = toks.some((t, i) => !fenced.has(i) && digitValue(t) !== null);
+  const hasDigit = toks.some((t, i) => !fenced.has(i) && digitValue(t, lang) !== null);
   const spans: Span[] = [];
   // LA MONEDA DE LA FRASE (caza de Oscar, 2026-11-25; puerto
   // 1.3.460): «compré un pollo por 20 pesos y una licuadora por
@@ -322,7 +336,7 @@ function amountSpans(toks: string[], dayTok: number | ReadonlySet<number>, def: 
   let i = 0;
   while (i < toks.length) {
     if (fenced.has(i)) { i++; continue; }
-    const dv = digitValue(toks[i]);
+    const dv = digitValue(toks[i], lang);
     if (dv !== null) {
       let v = dv;
       let end = i + 1;
@@ -368,14 +382,14 @@ function amountSpans(toks: string[], dayTok: number | ReadonlySet<number>, def: 
       const esCantidad = despues !== ""
         && !CUR_WORDS.has(despues)
         && !isVerbToken(toks, p.end)
-        && digitValue(despues) === null
+        && digitValue(despues, lang) === null
         && !/^(de|en|a|por|para|con|y|and|el|la|los|las|un|una|cada|del|al|for|of|to|the|an|per|each)$/.test(despues);
       /* El nombre compuesto con cifra («7-eleven») no es
        * la cosa ni un segundo monto: su palabra-número va
        * pegada a la cifra y guarda su lectura de siempre
        * (la primera pareja del campo lo cazó: al matarla,
        * el 7 quedaba solo y paría un borrador de $7). */
-      const pegadaACifra = i > 0 && digitValue(toks[i - 1]) !== null;
+      const pegadaACifra = i > 0 && digitValue(toks[i - 1], lang) !== null;
       const esNumeroConCifra = hasDigit && !pegadaACifra && !near.some((x) => CUR_WORDS.has(x));
       const certified = !esCantidad && !esNumeroConCifra && (near.some((x) => CUR_WORDS.has(x)) || hasVerb || hasDigit);
       if (certified) {
@@ -688,7 +702,7 @@ function remesaClause(
   lang: Lang, def: Currency = "USD",
 ): ClauseOut | undefined {
   if (!toks.some((t) => SEND_VERBS.has(t))) return undefined;
-  const spans = amountSpans(toks, dayTok, def);
+  const spans = amountSpans(toks, dayTok, def, lang);
   // La persona: tras «a» o «to», una palabra de parentesco o el
   // nombre de una persona del registro de remesas.
   let person: string | null = null;
@@ -768,7 +782,7 @@ function remesaLlegadaClause(
     }
   }
   if (!person) return undefined;
-  const spans = amountSpans(toks, dayTok, def);
+  const spans = amountSpans(toks, dayTok, def, lang);
   if (!spans.length) return { ask: askResult(lang, "monto") };
   let categoryId = "";
   let subId = "";
@@ -810,7 +824,7 @@ function fileConcept(residual: string, idx: Map<string, Filing>): Filing {
 
 /* ---------------- el corte por cláusulas ---------------- */
 
-function splitClauses(foldedIn: string, today: string): Array<{ text: string; fresh: boolean }> {
+function splitClauses(foldedIn: string, today: string, lang?: Lang): Array<{ text: string; fresh: boolean }> {
   /* EL PUNTO CORTA (ola del punto y el temporizador, puerto
    * 1.3.459): el punto es frontera de ORACIÓN, y la oración nueva
    * empieza fresca: el verbo heredado no cruza el punto (un
@@ -823,7 +837,7 @@ function splitClauses(foldedIn: string, today: string): Array<{ text: string; fr
   const out: Array<{ text: string; fresh: boolean }> = [];
   let first = true;
   for (const s of sentences) {
-    const parts = splitSentence(s, today);
+    const parts = splitSentence(s, today, lang);
     parts.forEach((text, j) => out.push({ text, fresh: !first && j === 0 }));
     if (parts.length) first = false;
   }
@@ -835,9 +849,17 @@ function splitClauses(foldedIn: string, today: string): Array<{ text: string; fr
  *  verbo o monto — sin partir los números en palabras («treinta y cinco»)
  *  ni las enumeraciones sin verbo («luz y agua» queda en su cláusula y la
  *  reparte el lector de montos). */
-function splitSentence(folded: string, today: string): string[] {
-  const protectedText = folded.replace(/(\d)[.,](\d{3})\b/g, "$1$2");
-  const rawParts = protectedText.split(/[,;]+/).map((s) => s.replace(//g, ",").trim()).filter(Boolean);
+function splitSentence(folded: string, today: string, lang?: Lang): string[] {
+  /* El separador protegido vuelve como el que era (coma
+   * o punto): la restauración antigua lo volvía siempre
+   * coma, y con eso la forma europea «2.400» llegaba al
+   * lector ya reescrita como «2,400» — la tabla española
+   * del lector de cifras, alzada el 2026-12-20, decide
+   * sobre la forma que la persona dictó, no sobre la
+   * reescrita. En inglés el valor no cambia: su tabla
+   * lee los dos separadores como miles. */
+  const protectedText = folded.replace(/(\d)([.,])(\d{3})\b/g, (_m, a: string, sep: string, b: string) => a + (sep === "." ? "" : "") + b);
+  const rawParts = protectedText.split(/[,;]+/).map((s) => s.replace(//g, ",").replace(//g, ".").trim()).filter(Boolean);
   const out: string[] = [];
   for (const part of rawParts) {
     const toks = tokenize(part);
@@ -857,8 +879,8 @@ function splitSentence(folded: string, today: string): string[] {
       // de dos cláusulas para el mismo oído que corta los relatos de
       // lo hecho; sin esto, la segunda cláusula se perdía en silencio
       // dentro de la primera.
-      const afterHas = verbOf(after) !== null || amountSpans(after, dateOf(after, today).timeToks).length > 0 || after.some((t) => PROG_VERBS.has(t));
-      const beforeHas = verbOf(before) !== null || amountSpans(before, dateOf(before, today).timeToks).length > 0 || before.some((t) => PROG_VERBS.has(t));
+      const afterHas = verbOf(after) !== null || amountSpans(after, dateOf(after, today).timeToks, "USD", lang).length > 0 || after.some((t) => PROG_VERBS.has(t));
+      const beforeHas = verbOf(before) !== null || amountSpans(before, dateOf(before, today).timeToks, "USD", lang).length > 0 || before.some((t) => PROG_VERBS.has(t));
       if (afterHas && beforeHas) cuts.push(i);
     }
     /* LA COMA QUE FALTA (campaña de mutaciones de la Rama, puerto
@@ -878,7 +900,7 @@ function splitSentence(folded: string, today: string): string[] {
       if (!isVerbToken(toks, i) || conjSet.has(i)) continue;
       if ([...conjSet].some((j) => i - j >= 0 && i - j < 3)) continue;
       const before = toks.slice(0, i);
-      if (verbOf(before) !== null && amountSpans(before, dateOf(before, today).timeToks).length > 0) verbCuts.push(i);
+      if (verbOf(before) !== null && amountSpans(before, dateOf(before, today).timeToks, "USD", lang).length > 0) verbCuts.push(i);
     }
     if (!cuts.length && !verbCuts.length) { out.push(part); continue; }
     const verbSet = new Set(verbCuts);
@@ -911,7 +933,7 @@ function askResult(lang: Lang, missing: "monto" | "origen" | "destino" | "concep
 }
 
 function moverClause(toks: string[], clause: string, date: string, dayTok: ReadonlySet<number>, places: RelatoPlace[], lang: Lang, def: Currency = "USD", forcedBox?: RelatoForced | null): ClauseOut {
-  const spans = amountSpans(toks, dayTok, def);
+  const spans = amountSpans(toks, dayTok, def, lang);
   if (!spans.length) return { ask: askResult(lang, "monto") };
   const text = toks.join(" ");
   const both = text.match(/(?:de|del|desde|from)\s+(.+?)\s+(?:a|al|hacia|para|to|into)\s+(.+)$/);
@@ -1041,7 +1063,7 @@ function cardClause(
   // «con la tarjeta» / «with the card»: la tarjeta es el medio con
   // que se pagó otra cosa, no lo pagado — manda la cláusula simple.
   if (ti >= 0 && (toks[ti - 1] === "con" || toks[ti - 1] === "with" || toks[ti - 2] === "con" || toks[ti - 2] === "with")) return undefined;
-  const spans = amountSpans(toks, dayTok, def);
+  const spans = amountSpans(toks, dayTok, def, lang);
   const used = new Set<number>();
   spans.forEach((s) => { for (let i = s.start; i < s.end; i++) used.add(i); });
   toks.forEach((t, i) => { if (isVerbToken(toks, i) || FRAME.has(t) || PRECIO.has(t) || CUR_WORDS.has(t) || dayTok.has(i)) used.add(i); });
@@ -1155,7 +1177,7 @@ function prestClause(
    * es debo. Sin esos marcadores y con persona, es dado. */
   const debo = (vi > 0 && toks[vi - 1] === "me") || vt === "borrowed" || ((vt === "lent" || vt === "loaned") && toks[vi + 1] === "me")
     || (viV < 0 && (toks.slice(0, vi).includes("me") || toks.some((t) => INGRESO.has(t))));
-  const spans = amountSpans(toks, dayTok, def);
+  const spans = amountSpans(toks, dayTok, def, lang);
   const used = new Set<number>();
   spans.forEach((s) => { for (let i = s.start; i < s.end; i++) used.add(i); });
   used.add(vi);
@@ -1216,7 +1238,7 @@ function simpleClause(
     const thirdVerb = toks.some((t) => ["pagaron", "depositaron", "dieron", "paid", "gave", "deposited"].includes(t));
     if (thirdVerb && toks.some((t) => KIN3.has(t))) return { drafts: [] };
   }
-  let spans = amountSpans(toks, dayTok, def);
+  let spans = amountSpans(toks, dayTok, def, lang);
   /* OLA 702: el monto forzado por la respuesta («¿De cuánto fue?»
    * → «setecientos») entra como un tramo al final de la cláusula:
    * la ventana del concepto lee las palabras de antes, que son
@@ -1597,12 +1619,12 @@ export function parseRelatoRespuesta(
       return { kind: "unknown", figures: [] };
     }
     const fb: RelatoForced = { accion };
-    const spansA = amountSpans(toksA, new Set<number>(), state.settings.display);
+    const spansA = amountSpans(toksA, new Set<number>(), state.settings.display, lang);
     if (spansA.length) { fb.amountMinor = spansA[0].minor; fb.currency = spansA[0].currency; }
     return parseRelato(state, key, lang, names, rawOriginal, today, fb);
   }
   const toks = tokenize(agentFold(state, lang, names, resp));
-  const spans = amountSpans(toks, new Set<number>(), state.settings.display);
+  const spans = amountSpans(toks, new Set<number>(), state.settings.display, lang);
   if (spans.length) return parseRelato(state, key, lang, names, rawOriginal, today, { amountMinor: spans[0].minor, currency: spans[0].currency });
   for (let i = 0; i < toks.length; i++) {
     const p = parseWordNumber(toks, i);
@@ -1875,7 +1897,26 @@ function reescribirPeticion(folded: string): string {
   return folded;
 }
 
+/* LOS LECTORES EN SOMBRA (❄️, asiento 2026-12-20): los
+ * lectores de cuotas, transferencias y día de pago
+ * leen la frase entera a la salida del relato y su
+ * lectura queda asentada en sombraLectores, sin servir
+ * nada: ninguna rama lee ese campo para asentar. El
+ * cuarto lector, el de cifras, no va en esta sombra:
+ * su tabla española ya sirve dentro de amountSpans. */
 export function parseRelato(
+  state: LedgerState, key: string, lang: Lang, names: Namer, raw: string, today: string,
+  forced?: RelatoForced,
+): RelatoResult {
+  const r = parseRelatoInterno(state, key, lang, names, raw, today, forced);
+  try {
+    return { ...r, sombraLectores: sombraLectoresDe(raw, lang) };
+  } catch {
+    return r;
+  }
+}
+
+function parseRelatoInterno(
   state: LedgerState, key: string, lang: Lang, names: Namer, raw: string, today: string,
   forced?: RelatoForced,
 ): RelatoResult {
@@ -1962,7 +2003,7 @@ export function parseRelato(
    * viejo de los verbos no se toca. La remesa además no corre
    * si la frase trae más de un monto: repartir no es girar. */
   const fraseToks = tokenize(folded);
-  const fraseSpans = amountSpans(fraseToks, dateOf(fraseToks, today).timeToks, state.settings.display);
+  const fraseSpans = amountSpans(fraseToks, dateOf(fraseToks, today).timeToks, state.settings.display, lang);
   const deliberacion = /\b(wondering|whether|figuring|gustaria|pregunto)\b/.test(folded) || folded.includes("figure out") || folded.includes("quisiera saber") || folded.includes("i wonder") || /(^|,\s*)si\s/.test(folded)
     /* LA OCTAVA PIEZA (2026-12-13): la deliberación que abre con
      * la duda dicha («no sé si…», «not sure if…», «pensando
@@ -2151,7 +2192,7 @@ export function parseRelato(
    * lo traía pasa en silencio. La diferida quedó cerrada en la
    * novena; las de la rama desnuda ya viven bajo la cerca. */
   const montoCercado = (a: { kind: string; missing?: string }): boolean => cercaDesnuda && a.kind === "ask" && a.missing === "monto";
-  const partesRelato = splitClauses(body, today);
+  const partesRelato = splitClauses(body, today, lang);
   for (const part of partesRelato) {
     if (part.fresh) inherited = null; // el punto cierra la oración: su verbo no cruza
     const clause = part.text;
@@ -2190,7 +2231,7 @@ export function parseRelato(
     // la pregunta fantasma que pedía el monto de «anadelos cuenta».
     if (toks.every((t) => STOP.has(t) || FRAME.has(t) || FRAME_TAIL.has(t))) continue;
     const defCur = phraseCur ?? state.settings.display;
-    const spans = amountSpans(toks, timeToks, defCur);
+    const spans = amountSpans(toks, timeToks, defCur, lang);
     for (const s of spans) if (s.explicit) phraseCur = s.currency;
     // La cláusula cuya única «cantidad» era figurada («gasté una
     // fortuna en zapatos») no deja un monto faltante: era color.
@@ -2972,7 +3013,7 @@ export function parsePrograma(
   const drafts: ProgramaDraft[] = [];
   let inheritedCad: CadHit | null = null;
   let ask: ProgramaResult | null = null;
-  for (const part of splitClauses(folded, today)) {
+  for (const part of splitClauses(folded, today, lang)) {
     const clause = part.text;
     const toks = tokenize(clause);
     if (!toks.length) continue;
@@ -2997,7 +3038,7 @@ export function parsePrograma(
     const dayM = /(?:el dia|el)\s*(\d{1,2})\b/.exec(clause);
     const fence = new Set<number>(anchor.timeToks);
     if (dayM) fence.add(toks.indexOf(dayM[1]));
-    const spans = amountSpans(toks, fence, state.settings.display);
+    const spans = amountSpans(toks, fence, state.settings.display, lang);
     const op: ProgramaDraft["op"] = toks.some((t) => PROG_INGRESO.has(t)) ? "ingreso" : "gasto";
     const used = new Set<number>();
     spans.forEach((s) => { for (let i = s.start; i < s.end; i++) used.add(i); });
