@@ -15,11 +15,15 @@ import type {
  * todo lo que no se pudo contar.
  *
  * Cumple la especificacion del banco cerrado duet/presupuesto-banco en
- * su v1.1, cerca por cerca; los 15 casos de ese banco son la bateria de
+ * su v1.2, cerca por cerca; los 18 casos de ese banco son la bateria de
  * este modulo (casos-banco.ts) y pasan exactos. Las decisiones firmadas
  * por el comandante al cerrar el banco viven aqui tal como quedaron:
  * el umbral de cerca_del_tope es 80 sobre el porcentaje ya redondeado,
- * y el ingreso no resta gasto en esta version.
+ * y el ingreso no resta gasto en esta version. La v1.2 trae vivas las
+ * cercas de los tres fallos firmados del banco adverso: el monto no
+ * finito no entra y se nombra (cerca 12), la identidad de cuenta es la
+ * forma normalizada de la casa (cerca 13) y la tabla del tipo trae las
+ * dos escrituras del codigo de credito (cerca 14).
  *
  * La funcion es pura: no lee el reloj, no muta sus entradas y la misma
  * entrada da la misma salida.
@@ -55,8 +59,8 @@ function esFechaReal(fecha: string): boolean {
   return dia <= dias[mes - 1];
 }
 
-/** Los tipos que cuentan como gasto de categoria (cerca 1). */
-const TIPOS_GASTO = new Set(['gasto', 'compra_credito']);
+/** Los tipos que cuentan como gasto de categoria (cercas 1 y 14: la tabla alineada, con las dos escrituras del codigo de credito). */
+const TIPOS_GASTO = new Set(['gasto', 'compra_credito', 'compra_a_credito']);
 
 /** El umbral de 'cerca_del_tope', en porcentaje, sobre el porcentaje ya redondeado (cerca 6). */
 const UMBRAL_CERCA = 80;
@@ -125,6 +129,14 @@ export function presupuestoPorCategoria(
     }
     if (fecha < opciones.desde || fecha > opciones.hasta) return;
     enPeriodo++;
+    if (typeof linea.monto !== 'number' || !Number.isFinite(linea.monto)) {
+      faltas.push({
+        dato: 'monto',
+        linea: indice,
+        detalle: `El monto de la linea ${indice} no es un numero finito; la linea no entro.`,
+      });
+      return;
+    }
     if (!TIPOS_GASTO.has(normalizarTipo(linea.tipo))) {
       noAplican++;
       return;

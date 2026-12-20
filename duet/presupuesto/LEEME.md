@@ -4,6 +4,8 @@
 
 **Nota de origen.** Lo construyó el relevo de la casa de la línea Duet (Círculo ❄️), por la cola nueva declarada por el comandante el 2026-12-20 por orden expresa de Oscar. Cumple la especificación del banco `duet/presupuesto-banco` cerrado en su v1.1 (ramas `duet/presupuesto-banco-v1` y `duet/presupuesto-banco-v1.1`, verificadas por el Juez · Círculo ❄️ y cerradas por el comandante). Su destino es el Asesor, por el asiento de integración del Constructor cuando su turno llegue.
 
+**Nota de la v2.** Esta versión cumple el banco v1.2 (rama `duet/presupuesto-banco-v1.2`) y trae vivas sus tres cercas nuevas, las de los fallos firmados del banco adverso: el monto no finito no entra y se nombra (cerca 12), la identidad de cuenta es la forma normalizada de la casa (cerca 13) y la tabla del tipo trae las dos escrituras del código de crédito (cerca 14). La batería es la del banco v1.2: 18 casos.
+
 ## Entrada y salida
 
 - `libro`: líneas con la forma plana de los módulos hermanos (`fecha`, `monto`, `moneda`, `tipo`, `cuenta`, `nota`) y dos añadidos declarados: `categoria` y `tasas` (las tasas que el libro guarda en el movimiento, pares directos).
@@ -13,7 +15,8 @@
 
 ## Las reglas, tal como quedaron firmadas al cerrar el banco
 
-- Cuentan como gasto `gasto` y `compra_credito`; el abono no cuenta y **el ingreso no resta gasto en esta versión** (decisión firmada; la resta de devoluciones es una cerca futura declarada).
+- Cuentan como gasto `gasto` y el código de crédito en sus dos escrituras, `compra_credito` y `compra_a_credito` (cerca 14 del banco v1.2); el abono no cuenta y **el ingreso no resta gasto en esta versión** (decisión firmada; la resta de devoluciones es una cerca futura declarada).
+- El monto no finito no entra y se nombra con su falta `monto` (cerca 12 del banco v1.2): la línea cuenta en el periodo y en nada más.
 - Los estados se leen del porcentaje ya redondeado: `pasado` si el gastado supera el tope, `en_el_tope` en 100, **`cerca_del_tope` desde 80** (umbral firmado), `en_rango` en lo demás. Con tope cero el porcentaje es `null`.
 - Un gasto en otra moneda entra solo con la tasa propia que el movimiento guarda; sin ella sale por su falta `tasa`, por movimiento. Nunca se invierte ni se encadena una tasa.
 - Presupuesto duplicado: vale el primero y el segundo se nombra. Tope inválido y presupuesto en otra moneda: no entran y se nombran.
@@ -24,13 +27,13 @@
 
 - `presupuesto.ts`: el módulo.
 - `tipos.ts`: las formas de la entrada y la salida.
-- `casos-banco.ts`: la batería del banco cerrado, los 15 casos copiados palabra por palabra de `duet/presupuesto-banco` v1.1, con sus salidas fijadas a mano.
+- `casos-banco.ts`: la batería del banco cerrado, los 18 casos copiados palabra por palabra de `duet/presupuesto-banco` v1.2, con sus salidas fijadas a mano.
 - `presupuesto.test.ts`: la suite: la batería entera exacta (cifras, conteos y faltas por dato y línea; los textos de las faltas son del módulo y la suite exige que ninguno salga vacío), la pureza y los invariantes de estado.
 - `index.ts`: la entrada pública.
 
 ## Pruebas
 
-`presupuesto.test.ts`, 5 de 5 al momento de entregar con `node --test`, con los 15 casos del banco exactos dentro. Tipos en estricto sin errores.
+`presupuesto.test.ts`, 5 de 5 al momento de entregar esta v2 con `node --test`, con los 18 casos del banco v1.2 exactos dentro. Tipos en estricto sin errores.
 
 ## Huecos declarados
 

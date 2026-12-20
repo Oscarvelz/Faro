@@ -4,9 +4,9 @@ import { describe, test } from 'node:test';
 import { CASOS } from './casos-banco.ts';
 import { presupuestoPorCategoria } from './presupuesto.ts';
 
-describe('la bateria del banco cerrado (v1.1): los 15 casos, exactos', () => {
-  test('son 15 casos y cada uno da la salida fijada a mano', () => {
-    assert.equal(CASOS.length, 15);
+describe('la bateria del banco cerrado (v1.2): los 18 casos, exactos', () => {
+  test('son 18 casos y cada uno da la salida fijada a mano', () => {
+    assert.equal(CASOS.length, 18);
     for (const caso of CASOS) {
       const r = presupuestoPorCategoria(caso.libro, caso.presupuestos, caso.opciones);
       assert.deepEqual(r.porCategoria, caso.esperado.porCategoria, `${caso.id}: porCategoria`);

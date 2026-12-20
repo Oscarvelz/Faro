@@ -2,7 +2,7 @@
  * Tipos del modulo de presupuesto por categoria · duet/presupuesto
  *
  * La especificacion que este modulo cumple es la del banco cerrado
- * duet/presupuesto-banco en su v1.1 (rama duet/presupuesto-banco-v1.1);
+ * duet/presupuesto-banco en su v1.2 (rama duet/presupuesto-banco-v1.2);
  * este archivo declara las formas de su entrada y su salida.
  */
 
@@ -65,7 +65,9 @@ export type DatoFaltante =
   /** Un presupuesto en una moneda distinta de la de reporte: no entra y se nombra. */
   | 'moneda_presupuesto'
   /** Una fecha con la forma ISO que no es una fecha real del calendario: la linea no entra y se nombra. */
-  | 'fecha';
+  | 'fecha'
+  /** Un monto que no es un numero finito (cerca 12 de la v1.2): la linea no entra y se nombra. */
+  | 'monto';
 
 export interface Falta {
   readonly dato: DatoFaltante;
