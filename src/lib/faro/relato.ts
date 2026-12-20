@@ -2631,6 +2631,33 @@ export function parseRelato(
     }
     return { kind: "unknown", figures };
   }
+  /* LA PIERNA QUE FALTA EN EL CAMBIO (textos sucios al
+   * asentar, cerca 3, 2026-12-20): «cambie 100 dolares y
+   * me dieron 3650 cordobas» asentaba una sola pierna —
+   * el ingreso de 3.650 — y los 100 dólares se perdían
+   * en silencio: dos movimientos en un respiro asentados
+   * a medias. La cerca: si el relato nombra un cambio
+   * (la raíz cambi-) con las dos monedas nombradas y
+   * queda UN solo borrador, no se asienta: se pregunta
+   * antes de que el borrador consulte siquiera el
+   * registro de deudas, porque su pierna recibida no es
+   * un ingreso suelto. El asiento entero del cambio,
+   * con sus dos piernas, es de la línea del lector de
+   * cambios; esta cerca solo le niega el silencio. El
+   * «cambie» sin dinero («cambie la llanta y me dieron
+   * 200 de vuelto») no trae las dos monedas y no entra. */
+  {
+    const toksCambio = tokenize(folded);
+    const hayCambio = toksCambio.some((t) => t.startsWith("cambi"));
+    const curUSD = toksCambio.some((t) => t === "dolares" || t === "dollars" || t === "usd" || t === "dolar" || t.startsWith("$"));
+    const curNIO = toksCambio.some((t) => t === "cordobas" || t === "pesos");
+    if (hayCambio && curUSD && curNIO && drafts.length === 1) {
+      return {
+        kind: "ask", missing: "accion",
+        question: L(lang, "Eso es un cambio de moneda y me queda una sola pierna clara. No lo asiento a medias: ¿me confirmas el cambio para asentarlo entero, con lo que diste y lo que recibiste?", "That is a currency exchange and I can only see one leg clearly. I won't post half of it: will you confirm the exchange so I post it whole, with what you gave and what you received?"),
+      };
+    }
+  }
   // El pago de vuelta y su espejo: con los borradores ya
   // formados, cada ingreso/gasto sin archivar consulta el
   // registro de deudas vivas antes de cerrarse.

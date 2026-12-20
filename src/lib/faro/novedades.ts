@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.961",
+    date: "2026-12-20",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Un cambio de moneda ya no se asienta a medias", en: "A currency exchange no longer posts halfway" },
+    points: {
+      es: [
+        "Si apuntas un cambio («cambié 100 dólares y me dieron 3,650 córdobas») y solo una pierna queda clara, Faro no lo asienta a medias: te pregunta para asentarlo entero, con lo que diste y lo que recibiste.",
+      ],
+      en: [
+        "If you post an exchange (“I exchanged 100 dollars and got 3,650 cordobas”) and only one leg is clear, Faro won't post half of it: it asks you so it can post it whole, with what you gave and what you received.",
+      ],
+    },
+  },
+  {
     version: "1.3.960",
     date: "2026-12-20",
     level: "menor",
