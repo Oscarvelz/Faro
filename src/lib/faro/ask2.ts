@@ -31158,6 +31158,84 @@ function lecEjes(c: Ctx, folded: string, convo: ConvoFrame | null, raw: string):
   return { ...r, source: ["libros.lineas", "lectura.ejes"] };
 }
 
+/* LOS EJES DEL TURNO SOLO (la ronda de consumo, 2026-12-19):
+ * la misma puerta de FORMA sobre los enunciados sin madre.
+ * El recuento fresco contó 384 silencios recuperables por
+ * módulo: 246 de D9 y 138 de D1, y de las de D1 la mitad
+ * llega sin contexto — un turno solo cuya demanda es
+ * implícita («ke me queda despues de pagar la renta y los
+ * servicios») y que ninguna lectura sirve porque su forma
+ * no es la de la pregunta canónica. Cuando la cascada lo
+ * deja en silencio y FORMA lo etiqueta dentro de su
+ * dominio, esta lectura construye la pregunta canónica
+ * desde los ejes del PROPIO turno (el sujeto por los
+ * resolvedores asentados, el periodo por su frase, el día
+ * por diasEn) y pregunta a la capa en fresco, aceptando
+ * solo familias del dominio, con la misma fuente que su
+ * hermana de las hijas. La F7 queda fuera: el hecho
+ * narrado sin madre no tiene contra qué componerse. La
+ * F8 queda fuera: un solo turno trae un sujeto, y la
+ * comparación de un lado es familia de ajuste de la
+ * hermana, no de esta puerta. Sin etiqueta en dominio o
+ * sin eje que construir, calla: el silencio debido no se
+ * toca. Solo corre sin marco vivo; con marco, la tierra
+ * es de lecEjes. */
+let ejesSoloDentro = false;
+function lecEjesSolo(c: Ctx, folded: string, convo: ConvoFrame | null, raw: string): BankResult | null {
+  if (convo || ejesSoloDentro) return null;
+  const fam = cabezaFormaVota("", raw);
+  if (!fam || fam === "F7" || fam === "F8") return null;
+  const dominio = FORMA_DOMINIO[fam];
+  if (!dominio) return null;
+  const sujeto = ejeSujeto(c, folded, fam);
+  if (!sujeto && fam !== "F6" && fam !== "F2") return null;
+  const periodo = periodPhraseIn(folded);
+  const dia = diasEn(c, folded)[0];
+  const exc = folded.match(/\bsin\s+([a-záéíóúñ][a-záéíóúñ ]*)$/)?.[1]
+    ?? folded.match(/\bwithout\s+(?:the\s+)?([a-z ]*)$/)?.[1];
+  const es = c.lang === "es";
+  const per = periodo ? ` ${periodo}` : "";
+  const excTxt = exc ? (es ? ` sin ${exc}` : ` without ${exc}`) : "";
+  let canonica: string | null = null;
+  if (fam === "F4") {
+    canonica = es ? `cuanto debo de ${sujeto}` : `how much do i owe on ${sujeto}`;
+  } else if (fam === "F5") {
+    canonica = periodo
+      ? (es ? `cuanto tenia en ${sujeto} ${periodo}` : `how much did i have in ${sujeto} ${periodo}`)
+      : (es ? `cuanto tengo en ${sujeto}` : `how much do i have in ${sujeto}`);
+  } else if (fam === "F1") {
+    canonica = es ? `cuanto entro de ${sujeto}${per}` : `how much came in from ${sujeto}${per}`;
+  } else if (fam === "F2") {
+    canonica = sujeto
+      ? (es ? `cuanto tenia en ${sujeto}${per}` : `how much did i have in ${sujeto}${per}`)
+      : (es ? `cuanto tenia ahorrado${per}` : `how much did i have saved${per}`);
+  } else {
+    if (!sujeto) {
+      if (!dia) return null;
+      canonica = es ? `cuanto gaste ${dia.label}` : `how much did i spend on ${dia.label}`;
+    } else if (dia && !periodo) {
+      canonica = es ? `cuanto gaste en ${sujeto} ${dia.label}` : `how much did i spend on ${sujeto} ${dia.label}`;
+    } else {
+      canonica = es ? `cuanto gaste en ${sujeto}${per}${excTxt}` : `how much did i spend on ${sujeto}${per}${excTxt}`;
+    }
+  }
+  if (!canonica) return null;
+  ejesSoloDentro = true;
+  let r: BankResult | null = null;
+  try {
+    r = capaLecturas(c.state, c.key, c.lang, c.names, canonica, null as never, c.today, c.mode, c.learned, null);
+  } finally {
+    ejesSoloDentro = false;
+  }
+  if (!r || r.kind !== "answer" || !dominio.includes(r.family)) return null;
+  /* La madre contestada deja su marco en pie: si este
+   * turno trae una hija de fragmento, su reparación corre
+   * contra el mismo marco que el paso cero le habría
+   * guardado de haber muerto el turno. Contestar a la
+   * madre no puede costarle la respuesta a la hija. */
+  return { ...r, source: ["libros.lineas", "lectura.ejes"], convo: convoTurnoMuerto(raw) };
+}
+
 function lecVerifHilo(c: Ctx, folded: string, convo: ConvoFrame | null): BankResult | null {
   if (!convo) return null;
   const fuenteMadre = Array.isArray(convo.source) ? convo.source.join(" ") : `${convo.source ?? ""}`;
@@ -31319,6 +31397,7 @@ function capaLecturas(state: LedgerState, key: string, lang: Lang, names: Namer,
     ?? lecVeredicto(c, folded, convo ?? null)
     ?? lecRelector(c, folded, convo ?? null)
     ?? lecEjes(c, folded, convo ?? null, raw)
+    ?? lecEjesSolo(c, folded, convo ?? null, raw)
     ?? lecVerifHilo(c, folded, convo ?? null)
     ?? lecHerenciaHonesta(c, folded, convo ?? null)
     ?? lecHonesta(c, folded, convo ?? null);

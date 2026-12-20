@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.952",
+    date: "2026-12-20",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor entiende más preguntas sueltas", en: "The Advisor understands more lone questions" },
+    points: {
+      es: [
+        "Preguntas sueltas dichas a tu manera, como «qué me queda después de pagar la renta y los servicios», ya no quedan sin respuesta: el Asesor las compone por dentro y contesta con los datos de tu libro.",
+      ],
+      en: [
+        "Lone questions said your own way, like “what do I have left after paying rent and utilities”, no longer go unanswered: the Advisor composes them internally and answers from your book's data.",
+      ],
+    },
+  },
+  {
     version: "1.3.951",
     date: "2026-12-20",
     level: "menor",
