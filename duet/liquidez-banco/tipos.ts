@@ -81,7 +81,9 @@ export type DatoFaltanteBanco =
   /** Un programa sin direccion legible en su texto: no se sabe si compromete y se nombra por linea. */
   | 'direccion'
   /** Una fecha con la forma ISO que no es una fecha real del calendario: la linea no entra y se nombra. */
-  | 'fecha';
+  | 'fecha'
+  /** Un monto que no es un numero finito (v1.2, fallo firmado del banco adverso): la linea no entra y se nombra. */
+  | 'monto';
 
 export interface FaltaBanco {
   readonly dato: DatoFaltanteBanco;

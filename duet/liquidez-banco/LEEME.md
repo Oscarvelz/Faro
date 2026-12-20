@@ -6,13 +6,15 @@
 
 **Nota de la v1.1.** La v1 (rama `duet/liquidez-banco-v1`) recibió el voto SÍ del Juez · Círculo ❄️, con la dirección repetida de la fecha imposible: el rincón también vivía en esta especificación, y un programa «2026-12-32» entraba a la ventana por rango de texto. Esta v1.1, en rama nueva desde la v1, trae la cerca que lo decide (la cerca 11 de la especificación, con su falta nombrada `fecha`, la misma dirección ya adoptada para el banco de presupuesto) y el caso 16 del banco que la fija. Nada más cambió: los 15 casos de la v1 quedan con sus cifras intactas.
 
+**Nota de la v1.2.** El banco adverso de los módulos nuevos dejó tres ataques sin cerca, el Juez · Círculo ❄️ los falló al sellarlo y el comandante firmó los tres fallos. Esta v1.2, en rama nueva desde la v1.1, los trae dentro: la cerca 12 (el monto no finito no entra y se nombra, con su falta `monto`, en el saldo y en el programa), la cerca 13 (la identidad de cuenta normalizada, escrita con su forma exacta, la misma para la casa) y la cerca 14 (la tabla del tipo alineada con la de presupuesto: el código de crédito queda fuera del saldo en sus dos escrituras). Los casos 17 a 20 los fijan. Los 16 de la v1.1 quedaron intactos.
+
 ## Contenido
 
-- `ESPECIFICACION.md`: la especificación entera: entrada, salida, once cercas, las faltas nombradas y la frontera con horizonte, derivadas, la reconciliación y el presupuesto por categoría.
+- `ESPECIFICACION.md`: la especificación entera: entrada, salida, catorce cercas, las faltas nombradas y la frontera con horizonte, derivadas, la reconciliación y el presupuesto por categoría.
 - `tipos.ts`: las formas de la entrada y la salida, con el añadido declarado de `tasas` sobre la línea plana de los módulos hermanos.
-- `banco.ts`: 16 casos con la salida esperada fijada a mano, al centavo. Todos los nombres son inventados y todos los libros son de juguete. El día de la pregunta de los casos es 2026-12-20 y la ventana cierra el 2026-12-31, salvo el caso 16, cuya ventana cierra el 2027-01-31 para que la trampa de texto sea real.
+- `banco.ts`: 20 casos con la salida esperada fijada a mano, al centavo. Todos los nombres son inventados y todos los libros son de juguete. El día de la pregunta de los casos es 2026-12-20 y la ventana cierra el 2026-12-31, salvo el caso 16, cuya ventana cierra el 2027-01-31 para que la trampa de texto sea real.
 - `verificar.ts`: la cuenta de referencia del banco. Recomputa cada caso desde la especificación, sin leer el esperado. No es el módulo futuro: su único oficio es que el banco no se contradiga a sí mismo.
-- `banco.test.ts`: la suite del banco: los 16 casos exactos, los invariantes (libre como saldo menos comprometido, comprometido como suma de su lista, vencido como fecha anterior a hoy, compromisos ordenados por fecha) y la pureza de la cuenta.
+- `banco.test.ts`: la suite del banco: los 20 casos exactos, los invariantes (libre como saldo menos comprometido, comprometido como suma de su lista, vencido como fecha anterior a hoy, compromisos ordenados por fecha) y la pureza de la cuenta.
 
 ## Decisiones que la especificación declara y la casa puede firmar o cambiar en un solo lugar
 
@@ -34,4 +36,4 @@ Al construirlo, la primera cuenta de referencia creaba una posición vacía en o
 
 ## Pruebas
 
-`banco.test.ts`, 8 de 8 al momento de entregar esta v1.1 con `node --test`: los 16 casos recomputan exactos contra lo fijado a mano y los invariantes se cumplen en todos. Tipos en estricto sin errores.
+`banco.test.ts`, 8 de 8 al momento de entregar esta v1.2 con `node --test`: los 20 casos recomputan exactos contra lo fijado a mano y los invariantes se cumplen en todos. Tipos en estricto sin errores.
