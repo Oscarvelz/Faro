@@ -52,6 +52,9 @@ import { cabezaCiudadanoLista, cabezaCiudadanoResuelve, type CiudadanoLibro } fr
 import { cabezaFormaVota } from "./cabeza-forma.ts";
 import { cabezaFamiliaSegundaVota } from "./cabeza-familia-segunda.ts";
 import { adaptarLibro } from "./contrafactual-adaptador.ts";
+import { auditarSombra } from "./adaptador-auditor.ts";
+import { presupuestoSombra } from "./adaptador-presupuesto.ts";
+import { liquidezSombra } from "./adaptador-liquidez.ts";
 import { responderContrafactual } from "./contrafactual/contrafactual.ts";
 import { responderCordialidad } from "./cordialidad/cordialidad.ts";
 import { responderSobre } from "./sobre-consulta.ts";
@@ -158,11 +161,34 @@ export type BankFigure = {
 };
 export interface SombraFamilia { familia: string; p: number }
 
+/* LA SOMBRA DEL AUDITOR (❄️, asiento 2026-12-20): el
+ * resumen de la auditoría del libro entero, computado a
+ * la salida de la cascada y asentado contra la respuesta
+ * sin servir nada: ninguna rama lee este campo para
+ * responder ni se muestra en ninguna superficie. */
+export interface SombraAuditorResumen { total: number; clases: Record<string, number>; proyectadas: number }
+
+/* LA SOMBRA DEL PRESUPUESTO (❄️, asiento 2026-12-20):
+ * el resumen del módulo de presupuesto por categoría,
+ * computado a la salida de la cascada y asentado contra
+ * la respuesta sin servir nada: ninguna rama lee este
+ * campo para responder ni se muestra en ninguna
+ * superficie. */
+export interface SombraPresupuestoResumen { conTope: number; pasadas: number; cerca: number; faltas: number }
+
+/* LA SOMBRA DE LA LIQUIDEZ (❄️, asiento 2026-12-20):
+ * el resumen del módulo de liquidez comprometida,
+ * computado a la salida de la cascada y asentado contra
+ * la respuesta sin servir nada: ninguna rama lee este
+ * campo para responder ni se muestra en ninguna
+ * superficie. */
+export interface SombraLiquidezResumen { cuentas: number; descubiertas: number; comprometido: number; faltas: number }
+
 export type BankResult =
-  | { kind: "answer"; family: BankFamilyId | "spend" | "free" | "left" | "how" | "reach"; verdict: string; pieces: BankPiece[]; note: string | null; source: string[]; lines: number; draft?: { amountMinor: number; currency: Currency; concept: string } | null; actions?: BankAction[]; proposal?: { word: string; question: string } | null; forgetWord?: string | null; frame?: AskFrame; convo?: ConvoFrame | null; graph?: AskNode[]; figure?: BankFigure; rename?: { name: string | null } | null; nameCall?: { form: "greet" | "summon"; variant: number } | null; personSave?: PersonSave | null; whoami?: boolean | null; fechaBase?: string | null; sombraFamilia?: SombraFamilia | null }
-  | { kind: "ask-back"; family: BankFamilyId; verdict: string; options: (BankPiece & { id: string })[]; source: string[]; sombraFamilia?: SombraFamilia | null }
-  | { kind: "need-amount"; family: BankFamilyId; sombraFamilia?: SombraFamilia | null }
-  | { kind: "unknown"; sombraFamilia?: SombraFamilia | null };
+  | { kind: "answer"; family: BankFamilyId | "spend" | "free" | "left" | "how" | "reach"; verdict: string; pieces: BankPiece[]; note: string | null; source: string[]; lines: number; draft?: { amountMinor: number; currency: Currency; concept: string } | null; actions?: BankAction[]; proposal?: { word: string; question: string } | null; forgetWord?: string | null; frame?: AskFrame; convo?: ConvoFrame | null; graph?: AskNode[]; figure?: BankFigure; rename?: { name: string | null } | null; nameCall?: { form: "greet" | "summon"; variant: number } | null; personSave?: PersonSave | null; whoami?: boolean | null; fechaBase?: string | null; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null }
+  | { kind: "ask-back"; family: BankFamilyId; verdict: string; options: (BankPiece & { id: string })[]; source: string[]; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null }
+  | { kind: "need-amount"; family: BankFamilyId; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null }
+  | { kind: "unknown"; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null };
 
 /* ------------------------------------------------------------------ */
 /* EL MARCO DEL SEGUIMIENTO (§20, 1.3.380 — re-cosido en la          */
@@ -33101,7 +33127,7 @@ export function answerBankQuestion(
   self?: AskSelf,
 ): BankResult {
   const mem = memoryAnswer(state, lang, raw, today);
-  if (mem) return conSombraFamilia(mem, convo, raw);
+  if (mem) return conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conSombraFamilia(mem, convo, raw), state, today, names), state, key, names), state, today, names);
   const r0 = answerBankQuestionInner(state, key, lang, names, raw, parseCtx, today, pin, mode, learned, convo, askFrame, self);
   let r = r0;
   if (r.kind !== "unknown" && "family" in r) {
@@ -33118,7 +33144,7 @@ export function answerBankQuestion(
     const g = greetingPrefixOf(raw);
     if (g) r = { ...r, verdict: `${g} ${r.verdict}` };
   }
-  return conSombraFamilia(r, convo, raw);
+  return conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conSombraFamilia(r, convo, raw), state, today, names), state, key, names), state, today, names);
 }
 
 /* LA SEGUNDA OPINIÓN EN SOMBRA (traslado, 2026-12-19): la
@@ -33133,6 +33159,62 @@ function conSombraFamilia(r: BankResult, convo: ConvoFrame | null | undefined, r
   const voto = cabezaFamiliaSegundaVota(convo?.question ?? "", raw);
   if (!voto) return r;
   return { ...r, sombraFamilia: voto };
+}
+
+/* EL AUDITOR EN SOMBRA (❄️, asiento 2026-12-20): el
+ * auditor de consistencia (grok/consistencia-v6, vía su
+ * adaptador de la casa) corre sobre el libro entero a la
+ * salida de la cascada y su resumen queda asentado en
+ * sombraAuditor, sin servir nada: ninguna rama lee ese
+ * campo para responder. En modo de detección, como manda
+ * el Libro de Integración; su forma de hablar se decide
+ * sobre su cuenta en suelo vivo. Si la proyección o la
+ * auditoría fallan, la respuesta va sin el campo, byte a
+ * byte como siempre. */
+function conSombraAuditor(r: BankResult, state: LedgerState, today: string, names: Namer): BankResult {
+  try {
+    const { sombra } = auditarSombra(state, today, (id) => names.catalog(id));
+    return { ...r, sombraAuditor: { total: sombra.total, clases: sombra.clases, proyectadas: sombra.proyectadas } };
+  } catch {
+    return r;
+  }
+}
+
+/* EL PRESUPUESTO EN SOMBRA (❄️, asiento 2026-12-20):
+ * el módulo de presupuesto por categoría (duet, vía su
+ * adaptador de la casa) corre sobre el mes de la
+ * pregunta a la salida de la cascada y su resumen queda
+ * asentado en sombraPresupuesto, sin servir nada:
+ * ninguna rama lee ese campo para responder. El módulo
+ * solo lee el libro; su forma de hablar se decide
+ * sobre su cuenta en suelo vivo. Si el cómputo falla,
+ * la respuesta va sin el campo, byte a byte como
+ * siempre. */
+function conSombraPresupuesto(r: BankResult, state: LedgerState, key: string, names: Namer): BankResult {
+  try {
+    const { sombra } = presupuestoSombra(state, key, (id) => names.cat(id), (id) => names.catalog(id));
+    return { ...r, sombraPresupuesto: { conTope: sombra.conTope, pasadas: sombra.pasadas, cerca: sombra.cerca, faltas: sombra.faltas } };
+  } catch {
+    return r;
+  }
+}
+
+/* LA LIQUIDEZ EN SOMBRA (❄️, asiento 2026-12-20): el
+ * módulo de liquidez comprometida (duet, vía su
+ * adaptador de la casa) corre sobre el libro entero a
+ * la salida de la cascada y su resumen queda asentado
+ * en sombraLiquidez, sin servir nada: ninguna rama lee
+ * ese campo para responder. El módulo solo lee el
+ * libro; su forma de hablar se decide sobre su cuenta
+ * en suelo vivo. Si el cómputo falla, la respuesta va
+ * sin el campo, byte a byte como siempre. */
+function conSombraLiquidez(r: BankResult, state: LedgerState, today: string, names: Namer): BankResult {
+  try {
+    const { sombra } = liquidezSombra(state, today, (id) => names.catalog(id));
+    return { ...r, sombraLiquidez: { cuentas: sombra.cuentas, descubiertas: sombra.descubiertas, comprometido: sombra.comprometido, faltas: sombra.faltas } };
+  } catch {
+    return r;
+  }
 }
 
 function answerSingle(

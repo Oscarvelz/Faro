@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.963",
+    date: "2026-12-20",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor revisa tu libro por dentro", en: "The Advisor checks your book from the inside" },
+    points: {
+      es: [
+        "Con cada respuesta, el Asesor pasa tres revisiones silenciosas sobre tu libro: una busca inconsistencias, otra sigue tus presupuestos por categoría y otra mira qué parte de tu saldo ya está comprometida. No cambian ninguna respuesta; sirven para que Faro conozca tu libro mejor y te avise mejor más adelante.",
+      ],
+      en: [
+        "With every answer, the Advisor runs three silent checks over your book: one looks for inconsistencies, one follows your budgets by category, and one watches how much of your balance is already committed. They change no answer; they help Faro know your book better and advise you better later on.",
+      ],
+    },
+  },
+  {
     version: "1.3.962",
     date: "2026-12-20",
     level: "grande",
