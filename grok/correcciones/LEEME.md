@@ -39,9 +39,9 @@ La corrección clásica cambia un dato y deja el asiento en pie. La forma que es
 
 `fue` y `fueron` sueltos no son marca: abren hechos (`fue a la tienda`, `fueron 200 personas`) tantas veces como correcciones. Con `no` delante sí entran (`no fue el lunes…`): el `no` ancla la corrección. La misma cerca en inglés: `it was` y `that was` sueltos quedan fuera (`it was a gift`), `no it was` entra. `era` y `eran` sí entran sueltos: en posición de fragmento tras un asiento nombran el dato en pie (`eran 200`, `era en efectivo`), y su lectura de hecho suelto es la rara. La asimetría queda declarada aquí porque es una decisión, no un descuido.
 
-### Las cortesías no cargan la corrección
+### Las cortesías no cargan la corrección, y tampoco la bloquean
 
-`perdón` y `sorry` quedan fuera del censo de marcas: abren disculpas y llegadas tarde (`sorry, i am late`, `perdón por el ruido`) sin corregir dato alguno. La corrección con cortesía llega por su otra marca (`perdón, eran 200` se lee por `eran`).
+`perdón` y `sorry` no son marcas: por sí solas no corrigen nada, y seguidas de algo que no es corrección el fragmento sigue fuera (`sorry, i am late`, `perdón por el ruido`). Pero la cortesía que abre el fragmento tampoco lo cierra: se aparta y lo que sigue se lee por su propia marca, sea sustitución o retractación (`perdón, eran 200` se lee por `eran`; `perdón, olvida eso` retracta; `sorry, make that 200` sustituye). La cura de esta forma la nombró el juez del Círculo ❄️ en su verificación de la primera entrega, y va fijada por casos en la suite.
 
 ### La carga viaja plegada y sin interpretar
 
@@ -51,7 +51,7 @@ La corrección clásica cambia un dato y deja el asiento en pie. La forma que es
 
 1. **Hechos y negaciones del hecho sin marca.** `fui a la tienda`, `fue a comprar gasolina`, `no fui a trabajar`, `no pasó el camión`, `it was a gift`, `that was yesterday`, y los asientos mismos: `gasté 200 en gasolina`, `i spent 200 on gas`. Negar un hecho es territorio del lector de modalidad; aquí solo entra la negación que desautoriza lo recién asentado y trae su ancla (`eso no pasó`, `that did not happen`).
 2. **Marcas sin carga.** `mejor dicho`, `eran`, `i mean` a secas: anuncian una corrección que no llegó.
-3. **Cortesías y pausas.** `perdón`, `perdón por el ruido`, `sorry, i am late`, `espera`, `wait`, `no`, `no sé`.
+3. **Cortesías sin corrección detrás, y pausas.** `perdón` a secas, `perdón por el ruido`, `sorry` a secas, `sorry, i am late`, `espera`, `wait`, `no`, `no sé`. (La cortesía seguida de una corrección sí lee, por la marca que sigue: ver la decisión de diseño.)
 4. **Dos actos en un respiro.** `olvida eso y anota 200`, `forget that, it was 200`: retractar y asentar en la misma frase es composición, territorio del banco de frases compuestas, no de este lector.
 5. **Preguntas y lengua cruzada.** `¿cuánto era?`, `olvida eso` en inglés, `forget that` en español, idioma inválido y vacío.
 
@@ -72,4 +72,4 @@ La corrección clásica cambia un dato y deja el asiento en pie. La forma que es
 npx tsx --test --test-reporter=spec "grok/correcciones/*.test.ts"
 ```
 
-Resultado de la corrida en casa al entregar: **10 pruebas, 10 en verde, 0 fallos** (6 suites: retractación total en español e inglés, retractación con parte nombrada, sustitución en español e inglés, censo de no-correcciones, pureza y determinismo). Tipos en estricto sobre las fuentes del módulo: sin errores.
+Resultado de la corrida en casa al entregar la cura: **12 pruebas, 12 en verde, 0 fallos** (7 suites: retractación total en español e inglés, retractación con parte nombrada, sustitución en español e inglés, la cortesía que abre, censo de no-correcciones, pureza y determinismo). Tipos en estricto sobre las fuentes del módulo: sin errores.

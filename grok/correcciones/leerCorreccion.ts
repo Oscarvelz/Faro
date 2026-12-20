@@ -16,8 +16,17 @@ import type { Correccion, Idioma } from './tipos.ts';
 export function leerCorreccion(frase: string, idioma: Idioma): Correccion | null {
   if (idioma !== 'es' && idioma !== 'en') return null;
   if (typeof frase !== 'string') return null;
-  const t = tokensDe(frase);
+  let t = tokensDe(frase);
   if (t.length === 0) return null;
+  // La cortesía que abre el fragmento («perdón, …», «sorry, …»)
+  // no carga la corrección ni la bloquea: se aparta y lo que
+  // sigue se lee por su propia marca. Sola, o seguida de algo
+  // que no es corrección, el fragmento sigue siendo `null`.
+  const cortesia = idioma === 'es' ? 'perdon' : 'sorry';
+  if (t[0] === cortesia) {
+    t = t.slice(1);
+    if (t.length === 0) return null;
+  }
   return idioma === 'es' ? leerEs(t) : leerEn(t);
 }
 

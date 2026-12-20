@@ -85,6 +85,25 @@ describe('sustitución en inglés', () => {
   });
 });
 
+describe('la cortesía que abre no carga ni bloquea', () => {
+  test('lo que sigue se lee por su propia marca', () => {
+    sustituye('perdón, eran 200', 'es', '200');
+    sustituye('perdón, corrijo 150', 'es', '150');
+    sustituye('perdón, mejor dicho 200', 'es', '200');
+    sustituye('sorry, make that 200', 'en', '200');
+    sustituye('sorry, i mean 200', 'en', '200');
+    retracta('perdón, olvida eso', 'es');
+    retracta('sorry, forget that', 'en');
+  });
+
+  test('la cortesía sola o ante ruido sigue en null', () => {
+    nulo('perdón', 'es');
+    nulo('sorry', 'en');
+    nulo('perdón por el ruido', 'es');
+    nulo('sorry, i am late', 'en');
+  });
+});
+
 describe('censo de no-correcciones → null', () => {
   test('hechos y negaciones del hecho sin marca', () => {
     nulo('fui a la tienda', 'es');
