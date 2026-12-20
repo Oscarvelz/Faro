@@ -21,7 +21,10 @@
  * lee los montos en dígitos del relato en español: la
  * coma de miles en grupos estrictos de tres, el punto
  * decimal de 1 o 2 dígitos, la forma mixta leída entera
- * («1,250.50» = 1250.5) y la forma europea nula. El
+ * («1,250.50» = 1250.5) y — por el fallo del comandante
+ * en la 1.3.964, que ganó la cerca de la ola 702 — el
+ * punto en grupos de tres también de miles, con la
+ * compuesta europea leída entera («2.400,50» = 2400.5). El
  * relato la consume por esta boca: valorCifraEs lee un
  * token de dígitos por la tabla del lector, con una
  * frase portadora mínima. Las palabras-número siguen
@@ -32,18 +35,57 @@ import { leerCuota } from "./lectores/cuotas/index.ts";
 import { leerTransferencia } from "./lectores/transferencias/index.ts";
 import { leerDiaPago } from "./lectores/diapago/index.ts";
 import { leerCifra } from "./lectores/cifras/index.ts";
+import { leerHora } from "./lectores/horas/index.ts";
+import { leerDuracion } from "./lectores/duraciones/index.ts";
+import { leerFrecuencia } from "./lectores/frecuencias/index.ts";
+import { leerCambio } from "./lectores/cambio/index.ts";
+import { leerSaldo } from "./lectores/saldos/index.ts";
+import { leerDeuda } from "./lectores/deudas/index.ts";
+import { resolverNombre } from "./lectores/nombres/index.ts";
+import { leerProgramaRecurrente } from "./lectores/programas/index.ts";
+import { leerInteres } from "./lectores/intereses/index.ts";
+import { leerAproximacion } from "./lectores/aproximaciones/index.ts";
 
 export type SombraLectores = {
   cuota: boolean;
   transferencia: boolean;
   diaPago: boolean;
+  /* EL RESTO DEL INVENTARIO (asiento 2026-12-20, sobre
+   * la base 965): los lectores aprobados que no
+   * viajaron en el primer bloque se sientan en la
+   * misma sombra, cada uno leyendo la frase entera y
+   * asentando si leyó, sin servir nada. El de nombres
+   * resuelve contra los candidatos que la casa le pasa
+   * (categorías, subcategorías, tarjetas y personas del
+   * registro); el de programas recibe el hoy del
+   * relato. */
+  hora: boolean;
+  duracion: boolean;
+  frecuencia: boolean;
+  cambio: boolean;
+  saldo: boolean;
+  deuda: boolean;
+  nombre: boolean;
+  programa: boolean;
+  interes: boolean;
+  aproximacion: boolean;
 };
 
-export function sombraLectoresDe(raw: string, lang: "es" | "en"): SombraLectores {
+export function sombraLectoresDe(raw: string, lang: "es" | "en", hoy?: string, candidatos?: readonly string[]): SombraLectores {
   return {
     cuota: leerCuota(raw, lang) !== null,
     transferencia: leerTransferencia(raw, lang) !== null,
     diaPago: leerDiaPago(raw, lang) !== null,
+    hora: leerHora(raw, lang) !== null,
+    duracion: leerDuracion(raw, lang) !== null,
+    frecuencia: leerFrecuencia(raw, lang) !== null,
+    cambio: leerCambio(raw, lang) !== null,
+    saldo: leerSaldo(raw, lang) !== null,
+    deuda: leerDeuda(raw, lang) !== null,
+    nombre: candidatos && candidatos.length > 0 ? resolverNombre(raw, candidatos) !== null : false,
+    programa: leerProgramaRecurrente(raw, lang, hoy) !== null,
+    interes: leerInteres(raw, lang) !== null,
+    aproximacion: leerAproximacion(raw, lang) !== null,
   };
 }
 

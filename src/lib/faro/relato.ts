@@ -1919,7 +1919,19 @@ export function parseRelato(
    * viaja igual y el resultado va como siempre. */
   let conLectores = r;
   try {
-    conLectores = { ...r, sombraLectores: sombraLectoresDe(raw, lang) };
+    /* Los candidatos del lector de nombres: las
+     * categorías y subcategorías de la estructura, las
+     * tarjetas y las personas del registro de deudas y
+     * préstamos, por su nombre visible. */
+    const candidatos: string[] = [];
+    for (const it of state.structure.catalog) {
+      candidatos.push(names.catalog(it.id));
+      if (it.customName) candidatos.push(it.customName);
+    }
+    for (const card of cardsOf(state)) candidatos.push(card.name);
+    for (const l of loansOf(state)) candidatos.push(l.lender);
+    for (const l of lentOf(state)) candidatos.push(l.person);
+    conLectores = { ...r, sombraLectores: sombraLectoresDe(raw, lang, today, candidatos) };
   } catch { /* el resultado va sin la sombra */ }
   try {
     return { ...conLectores, sombraComposicion: sombraComposicionDe(raw, lang, today) };
