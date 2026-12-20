@@ -116,16 +116,16 @@ export const CASOS: readonly CasoAdverso[] = [
   },
   {
     id: 'm-apartado-fecha-imposible',
-    familia: 'hueco_sin_cerca',
-    descripcion: 'Un apartado con la fecha «2026-12-32», que no existe. La especificacion cerrada no nombra cerca para la fecha del apartado: el caso se fija como esta escrita, el apartado se aplica, y el hueco queda nombrado en la especificacion de este banco para que el juez lo nombre y el comandante lo firme antes de que corra.',
+    familia: 'fecha_imposible',
+    descripcion: 'Un apartado con la fecha «2026-12-32», que no existe. En la v1 de este banco el caso se fijo como la especificacion estaba escrita, sin cerca, y el apartado se aplicaba: era el hueco nombrado. La v1.2 de la especificacion del lector lo cerro con su cerca 8, por el fallo del Juez firmado por el comandante: el apartado no se aplica y sale por su falta fecha. Este esperado es el de la especificacion v1.2.',
     libro: [
       { fecha: '2026-09-01', tipo: 'meta', monto: 1000, moneda: 'USD', meta: 'Viaje', plazo: '2027-03-01' },
       { fecha: '2026-12-32', tipo: 'ahorro', monto: 200, moneda: 'USD', meta: 'Viaje', nota: 'El apartado de fecha imposible' },
     ],
     esperado: {
-      metas: [{ nombre: 'Viaje', objetivo: 1000, apartado: 200, inicio: '2026-09-01', plazo: '2027-03-01', moneda: 'USD' }],
-      faltas: [],
-      conteos: { lineasLibro: 2, metas: 1, apartadosAplicados: 1 },
+      metas: [{ nombre: 'Viaje', objetivo: 1000, apartado: 0, inicio: '2026-09-01', plazo: '2027-03-01', moneda: 'USD' }],
+      faltas: [{ dato: 'fecha', linea: 1 }],
+      conteos: { lineasLibro: 2, metas: 1, apartadosAplicados: 0 },
     },
   },
 ];

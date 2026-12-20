@@ -17,7 +17,7 @@ Van contra las cercas que la fuente declaró, en seis familias:
 - `plazo_que_no_mide`: el plazo igual al inicio y el plazo anterior al inicio, la redacción del banco de consejos que la v1.1 plantó en el lector, atacados con apartados que nombran la meta muerta.
 - `tasa_trampa`: el apartado en otra moneda cuya tasa vive en otra línea, y el apartado cuya tasa apunta al revés: la conversión es con la tasa propia y en su dirección, o no entra.
 - `dato_que_no_es`: el ahorro libre que no es de este lector y el gasto que trae el campo `meta` sin ser apartado: ninguno cuenta en nada.
-- `hueco_sin_cerca`: el apartado con fecha imposible. La especificación cerrada no nombra cerca para la fecha del apartado: fija las fechas de la declaración y ninguna del apartado. El caso lo fija como la especificación está escrita (el apartado se aplica), y queda nombrado aquí para que el juez lo nombre y el comandante lo firme antes de que corra: si la casa quiere la cerca, es versión nueva de la especificación del lector, no un esperado distinto en este banco.
+- `fecha_imposible`: el apartado con fecha imposible. En la v1 de este banco el caso era el hueco nombrado (`hueco_sin_cerca`): la especificación del lector no nombraba cerca para la fecha del apartado y el caso se fijó como estaba escrita, con el apartado aplicado. El Juez · Círculo ❄️ lo falló al sellar la v1 y el comandante lo firmó: la v1.2 de la especificación del lector lo cerró con su cerca 8, y esta versión sucesora del banco fija el caso contra esa especificación: el apartado no se aplica y sale por su falta `fecha`. El banco sellado y su caso no se tocaron: esta sucesora vive en su rama propia.
 
 ## Lo que el banco fija
 

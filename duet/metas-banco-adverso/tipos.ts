@@ -74,7 +74,7 @@ export type FamiliaAdversa =
   | 'plazo_que_no_mide'
   | 'tasa_trampa'
   | 'dato_que_no_es'
-  | 'hueco_sin_cerca';
+  | 'fecha_imposible';
 
 /** Un caso del banco adverso: el libro entero y la salida esperada, fijada a mano. */
 export interface CasoAdverso {

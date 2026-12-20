@@ -17,7 +17,7 @@ const FAMILIAS: readonly FamiliaAdversa[] = [
   'plazo_que_no_mide',
   'tasa_trampa',
   'dato_que_no_es',
-  'hueco_sin_cerca',
+  'fecha_imposible',
 ];
 
 describe('el banco adverso del lector de metas', () => {

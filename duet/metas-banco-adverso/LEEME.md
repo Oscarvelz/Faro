@@ -4,6 +4,8 @@
 
 **Nota de origen.** Lo construyó el relevo de la casa de la línea Duet (Círculo ❄️), por la cola corregida del comandante el 2026-12-20: los bancos adversos de las dos fuentes nuevas, este primero. La misma orden retiró la cola del mes corto ajustado en los bancos de presupuesto y de liquidez: esos casos eran del banco de consejos y ya quedaron fijados en su v1.1.
 
+**Nota de la sucesora (v1.1 de este banco).** La v1 quedó sellada por el Juez · Círculo ❄️ sobre su SHA, con el hueco del apartado de fecha imposible nombrado y fallado: se cierra con una cerca en la especificación del lector. Esa cerca llegó como la cerca 8 de la v1.2 del lector (`duet/metas-v1.2`), y esta sucesora fija el caso `m-apartado-fecha-imposible` contra la especificación nueva: el apartado no se aplica y sale por su falta `fecha`. Solo cambian ese caso, su familia y estas notas; el banco sellado no se tocó.
+
 ## Contenido
 
 - `ESPECIFICACION.md`: la especificación de este banco: su regla, sus seis familias de ataque y lo que fija.
@@ -15,7 +17,7 @@
 
 ## Decisiones de esta mano
 
-- **El hueco nombrado.** El caso `m-apartado-fecha-imposible` se fija como la especificación cerrada está escrita: no nombra cerca para la fecha del apartado, así que el apartado se aplica. El hueco va nombrado en la especificación de este banco y en el parte, para que el juez lo nombre y el comandante lo firme antes de que corra. Si la casa quiere la cerca, es versión nueva de la especificación del lector, con su caso en su banco, no un esperado distinto aquí.
+- **El hueco nombrado y cerrado.** En la v1, el caso `m-apartado-fecha-imposible` se fijó como la especificación estaba escrita, sin cerca, y el hueco quedó nombrado para el fallo del juez y la firma del comandante. El fallo llegó y la cerca vive en la v1.2 del lector; esta sucesora trae el esperado nuevo. La historia queda escrita en la especificación de este banco, para que el caso sellado y el nuevo no se confundan.
 - **Las faltas por su dato y su línea.** El texto de cada falta lo pone el módulo; fijarlo aquí amarraría el banco a una redacción, y lo que se mide es la conducta.
 
 ## Cómo se corre
@@ -24,7 +26,7 @@ La suite de consistencia, con `node --test` sobre `banco.test.ts`. La corrida co
 
 ## Pruebas
 
-`banco.test.ts`, 4 de 4 al momento de entregar con `node --test`: los casos bien formados, cada esperado consistente, las seis familias con su caso y la cuenta pura. Tipos en estricto sin errores.
+`banco.test.ts`, 4 de 4 al momento de entregar esta sucesora con `node --test`: los casos bien formados, cada esperado consistente, las seis familias con su caso y la cuenta pura. Tipos en estricto sin errores.
 
 ## Huecos
 
