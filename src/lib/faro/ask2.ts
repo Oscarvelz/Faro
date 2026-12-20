@@ -29268,6 +29268,143 @@ function diasEn(c: Ctx, texto: string): { iso: string; label: string; idx: numbe
  * sería prematuro. Sin ciudadano ni genérico («algo», dinero)
  * el objeto no se nombra y la lectura cede: no viste el día
  * entero con un nombre que el libro no resolvió. */
+/* EL PROGRESO EN DOS CIFRAS (frontera de composición,
+ * clase B, 2026-12-20): sobre un sujeto, el turno — o la
+ * sesión entera — pide cuanto llevo y cuanto falta, y
+ * ninguna lectura servía las dos en una forma. La
+ * lectura resuelve el sujeto por las rutas de la casa
+ * (las deudas del plan, con la nota del préstamo como
+ * palabra suya — «del carro» nombra el préstamo del
+ * carro —; los bolsillos por reFondo) y sirve el par:
+ * en la deuda de préstamo, lo pagado y el saldo de
+ * loanState; en la tarjeta, el saldo y la suma de sus
+ * líneas de pago; en el bolsillo, su stock y, si el
+ * libro trae meta para él, lo que falta contra la meta
+ * — y sin meta lo dice, sirviendo el llevo. El sujeto
+ * que no resuelve no se viste: la lectura cede y la
+ * ausencia del sujeto es de otra forma. */
+function lecProgreso(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
+  const MARCA_PROG = /\b(llevo|llevas|pagado|pagando|juntado|juntando|ahorrado|ahorrando|falta|faltan|faltaba|quedan|queda|progreso|progress|halfway|mitad)\b/;
+  const deudas = planDebts(c.state, c.today);
+  const prestamos = new Map(loansOf(c.state).map((l) => [l.id, l]));
+  const casadasEn = (t: string) => {
+    const pl = t.normalize("NFD").replace(/[̀-ͯ]/g, "");
+    return deudas.filter((p) => {
+      const palabras = new Set(rePalabras(p.name));
+      const prest = prestamos.get(p.id);
+      /* La nota aporta solo sus palabras con nombre: las
+       * genéricas («préstamo», «deuda») nombran a cualquier
+       * préstamo y casarían esta deuda con la de otro
+       * («cuanto le debo a don ramon por el prestamo»). */
+      const GENERICA_NOTA = new Set(["prestamo", "prestamos", "deuda", "deudas", "loan", "loans", "debt", "debts", "credito", "credit", "pago", "pagos", "cuenta", "banco"]);
+      if (prest) for (const w of rePalabras(prest.note ?? "")) if (!GENERICA_NOTA.has(w)) palabras.add(w);
+      return [...palabras].some((w) => pl.includes(w));
+    });
+  };
+  let texto = folded;
+  if (!MARCA_PROG.test(folded)) {
+    if (!convo) return null;
+    const madre = normalizeEs(repairGateTypos(foldQ(convo.question)));
+    if (!MARCA_PROG.test(madre)) return null;
+    texto = `${madre} ${folded}`;
+  } else if (convo && casadasEn(folded).length === 0 && !reFondo(c, folded)) {
+    /* La hija trae la segunda cifra y la madre el sujeto:
+     * se mina la madre, como en la costura asentada. */
+    const madre = normalizeEs(repairGateTypos(foldQ(convo.question)));
+    texto = `${madre} ${folded}`;
+  }
+  const plano = texto.normalize("NFD").replace(/[̀-ͯ]/g, "");
+  /* DOS CERCAS DE VECINDAD (la pareja de campo las cazó):
+   * la proyección («si continúo pagando, cuánto quedará
+   * en julio») pide el saldo de un mes futuro y es de
+   * lecProyeccion, no el progreso de hoy; y la hija que
+   * pide lo puesto EN un periodo («cuanto puse este mes»)
+   * pide el movimiento del periodo, no el acumulado: la
+   * sirven las lecturas del periodo. */
+  if (/\b(si continuo|si sigo|if i keep|if i continue|quedara|quedaria)\b/.test(plano)) return null;
+  if (/\b(este mes|esta semana|this month|this week)\b/.test(folded) && /\b(puse|puso|deposite|meti|agregue|aporte|put|deposited|added)\b/.test(folded)) return null;
+  const casadas = casadasEn(texto);
+  /* EL DESEMPATE CON EL BOLSILLO (la primera medida): la
+   * nota del préstamo («Préstamo del carro») hace al
+   * préstamo ciudadano del «carro», pero el bolsillo del
+   * Carro lleva ese nombre propio. La palabra del turno
+   * manda: lo ahorrado o juntado lee el bolsillo primero;
+   * lo pagado lee la deuda; y sin palabra de lado, el
+   * nombre propio de la deuda manda sobre su nota, y el
+   * bolsillo manda sobre la nota sola. */
+  const esAhorro = /\b(ahorr\w*|juntad\w*|juntado|guardad\w*|saved|set aside)\b/.test(plano);
+  const esPago = /\b(pagad\w*|pagando|pagar|pague|pago|paga|paid|pay)\b/.test(plano);
+  if (casadas.length > 1) {
+    const porNombre = casadas.filter((p) => rePalabras(p.name).some((w) => plano.includes(w)));
+    if (porNombre.length === 1) casadas.splice(0, casadas.length, porNombre[0]);
+    else return null;
+  }
+  if (casadas.length === 1 && esAhorro && !esPago) {
+    const f = reFondo(c, texto);
+    if (f) casadas.splice(0, casadas.length);
+  }
+  if (casadas.length === 1 && !esPago && !esAhorro) {
+    const p = casadas[0];
+    const porSuNombre = rePalabras(p.name).some((w) => plano.includes(w));
+    if (!porSuNombre && reFondo(c, texto)) casadas.splice(0, casadas.length);
+  }
+  if (casadas.length === 1) {
+    const plan = casadas[0];
+    const prest = prestamos.get(plan.id);
+    if (prest) {
+      const s = loanState(c.state, prest, c.today);
+      if (s.paid === 0 && s.left === 0) return null;
+      return lecAnswer("deudas", "progreso",
+        L(c.lang, `De ${plan.name} llevas pagado ${c.money(s.paid)} y te faltan ${c.money(s.left)} por pagar.`,
+          `On ${plan.name} you have paid ${c.money(s.paid)} and you still owe ${c.money(s.left)}.`),
+        [{ label: plan.name, minor: s.paid }, { label: plan.name, minor: s.left }], 0);
+    }
+    if ((c.state.cards ?? []).some((card) => card.id === plan.id)) {
+      let pagado = 0; let lineas = 0;
+      for (const l of allLines(c)) {
+        if ((l as { cardId?: string }).cardId !== plan.id) continue;
+        pagado += Math.abs(view(c, l)); lineas++;
+      }
+      if (plan.left === 0 && pagado === 0) return null;
+      return lecAnswer("deudas", "progreso",
+        L(c.lang, `De la ${plan.name} te faltan ${c.money(plan.left)} por pagar y en el libro hay ${c.money(pagado)} en pagos anotados contra ella.`,
+          `On the ${plan.name} you still owe ${c.money(plan.left)} and the book holds ${c.money(pagado)} in payments noted against it.`),
+        [{ label: plan.name, minor: plan.left }, { label: plan.name, minor: pagado }], lineas);
+    }
+    if (plan.left > 0) {
+      return lecAnswer("deudas", "progreso",
+        L(c.lang, `De ${plan.name} te faltan ${c.money(plan.left)} por pagar; el libro no trae el bruto de esa deuda, así que lo pagado no se puede leer de él.`,
+          `On ${plan.name} you still owe ${c.money(plan.left)}; the book does not hold that debt's original amount, so what you have paid cannot be read from it.`),
+        [{ label: plan.name, minor: plan.left }], 0);
+    }
+    return null;
+  }
+  const fondo = reFondo(c, texto);
+  if (!fondo) return null;
+  let meta: number | null = null;
+  for (const l of allLines(c)) {
+    const t = (l as { targetMinor?: number }).targetMinor;
+    if (l.subId === fondo.subId && typeof t === "number" && t > 0 && l.currency === c.display) { meta = t; break; }
+  }
+  const pideMitad = /\b(mitad|halfway)\b/.test(plano);
+  if (meta !== null) {
+    const falta = meta - fondo.minor;
+    let veredicto = L(c.lang, `Para ${fondo.etiqueta} llevas ${c.money(fondo.minor)} juntado y te faltan ${c.money(falta)} para la meta de ${c.money(meta)}.`,
+      `For ${fondo.etiqueta} you have set aside ${c.money(fondo.minor)} and you are ${c.money(falta)} short of the ${c.money(meta)} goal.`);
+    if (pideMitad) {
+      veredicto += fondo.minor * 2 >= meta
+        ? L(c.lang, " Ya pasaste la mitad.", " You are past halfway.")
+        : L(c.lang, " Todavía no llegas a la mitad.", " You are not halfway there yet.");
+    }
+    return lecAnswer("ahorros", "progreso", veredicto,
+      [{ label: fondo.etiqueta, minor: fondo.minor }, { label: fondo.etiqueta, minor: falta }], 0);
+  }
+  return lecAnswer("ahorros", "progreso",
+    L(c.lang, `Para ${fondo.etiqueta} llevas ${c.money(fondo.minor)} juntado. No tienes una meta anotada para ${fondo.etiqueta}, así que lo que falta no se puede leer del libro.`,
+      `For ${fondo.etiqueta} you have set aside ${c.money(fondo.minor)}. You have no goal noted for ${fondo.etiqueta}, so what is left cannot be read from the book.`),
+    [{ label: fondo.etiqueta, minor: fondo.minor }], 0);
+}
+
 function lecDiaVerificado(c: Ctx, folded: string): BankResult | null {
   /* LA CERCA DEL CUÁNTO (su primera medida): «¿cuánto dinero
    * salió hoy?» pide la cifra del día, no un sí o un no — esa
@@ -31601,6 +31738,7 @@ function capaLecturas(state: LedgerState, key: string, lang: Lang, names: Namer,
     ?? lecDerivada(c, folded, convo ?? null)
     ?? lecComparacion(c, folded)
     ?? lecDosCortes(c, folded, convo ?? null)
+    ?? lecProgreso(c, folded, convo ?? null)
     ?? lecDiaVerificado(c, folded)
     ?? lecEvaluacion(c, folded)
     ?? lecConsejo(c, folded)

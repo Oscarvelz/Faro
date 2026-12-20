@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.955",
+    date: "2026-12-20",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor dice tu progreso en dos cifras", en: "The Advisor states your progress in two figures" },
+    points: {
+      es: [
+        "Preguntas como «¿cuánto llevo para el carro?» y su seguimiento «¿y cuánto me falta?» ya se contestan en dos cifras: lo juntado o pagado hasta hoy y lo que falta, leído de tu libro.",
+      ],
+      en: [
+        "Questions like “how much have I saved up for the car?” and their follow-up “and how much is left?” are now answered in two figures: what you have gathered or paid so far and what remains, read from your book.",
+      ],
+    },
+  },
+  {
     version: "1.3.954",
     date: "2026-12-20",
     level: "menor",
