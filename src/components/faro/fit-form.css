@@ -38,6 +38,11 @@
 .form-block.is-fit :is(.field, .theme-select-btn, .day-field-btn) { min-height: 40px; height: 40px; border-radius: 12px; font-size: .95rem; padding: 0 12px; min-width: 0; max-width: 100%; text-transform: none; letter-spacing: 0; }
 .form-block.is-fit .field.num { font-size: 1.05rem; }
 .form-block.is-fit .theme-select-btn { padding: 0 8px 0 12px; gap: 6px; }
+/* El destino en el plan (la ruta B, 2026-12-20): su renglón es ancho
+   entero — la cabeza nombra el plan y no cabe en media columna — y
+   su selector llena el renglón: sin este ancho, el selector se mide
+   por su contenido y se sale de la forma. */
+.form-block.is-fit [data-f="partref"] .theme-select { width: 100%; min-width: 0; }
 .form-block.is-fit :is(.theme-select-btn, .day-field-btn) > span:first-child { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: clip; line-height: 1.2; }
 .form-block.is-fit :is(.theme-select-btn, .day-field-btn) svg { flex: none; width: 16px; height: 16px; }
 /* 1.3.336 (Oscar, 2026-11-20): la fecha del Día se cortaba a mitad del año
@@ -69,7 +74,17 @@
 .form-block.is-fit .fit-chip, .form-block.is-fit .fit-chip:has(input:checked) { display: flex; align-items: center; gap: 10px !important; min-width: 0; height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid color-mix(in oklab, var(--fg) 10%, var(--line)); background: color-mix(in oklab, var(--fg) 3%, var(--surface)); font-size: .86rem; font-weight: 620; white-space: nowrap; justify-self: stretch; }
 .form-block.is-fit .fit-chip:has(input:checked) { border-color: color-mix(in oklab, var(--accent) 40%, var(--line)); background: color-mix(in oklab, var(--accent) 8%, var(--surface)); }
 .form-block.is-fit .fit-chip > span { min-width: 0; }
-.form-block.is-fit .fit-chip .ftip { margin-left: auto !important; transform: none !important; }
+/* 2026-12-06 (fallo de Oscar): la «?» de la píldora ya no se empuja al
+   borde (margin-left:auto hacía que en «Activo» flotara lejos de su
+   palabra y en «Recurrente» quedara apretada contra ella y contra el
+   borde: dos hermanos, dos colocaciones). Ahora viaja junto a su
+   palabra, con la misma separación en toda píldora, como viaja junto a
+   cada rótulo del formulario.
+   2026-12-07 (su precisión sobre la foto): en las píldoras la ayuda se
+   separa UN POCO MÁS de su palabra (margin-left 6px sobre el hueco de
+   4px del chip estrecho: 10px en total) y sube 2px, nivelada con el
+   texto como manda la base de .ftip en styles.css. */
+.form-block.is-fit .fit-chip .ftip { margin-left: 6px !important; transform: translateY(-2px) !important; }
 .form-block.is-fit .fit-chip input { width: 32px; height: 20px; }
 .form-block.is-fit .fit-chip input::after { width: 16px; height: 16px; }
 .form-block.is-fit .fit-chip input:checked::after { transform: translateX(12px); }
@@ -91,6 +106,14 @@
 .fit-sheet { display: flex; flex-direction: column; gap: 10px; width: min(560px, 100%); max-height: min(78dvh, 640px); padding: 12px 12px 12px; border-radius: 22px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); box-shadow: 0 24px 60px -18px rgb(0 0 0 / 55%); animation: fit-rise .24s cubic-bezier(.22, 1, .36, 1) both; overflow: hidden; }
 .fit-sheet-head { display: flex; align-items: center; gap: 6px; min-height: 36px; }
 .fit-sheet-head strong { flex: 1; min-width: 0; padding-left: 4px; font-size: 1.02rem; font-weight: 700; white-space: nowrap; overflow: hidden; }
+/* La hoja con icono propio: su pastilla junto al título y el
+   título un punto más grande (Oscar, 2026-12-20). */
+.fit-sheet-ico { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: color-mix(in oklab, var(--accent, #35c4e8) 13%, transparent); border: 1px solid color-mix(in oklab, var(--accent, #35c4e8) 45%, transparent); color: var(--accent, #35c4e8); }
+.fit-sheet-ico svg { width: 16px; height: 16px; }
+/* Proporción de la cabeza con icono (Oscar, 2026-12-20): la
+   pastilla un punto menor y el título con su aire. */
+.fit-sheet.is-iconed .fit-sheet-head { gap: 10px; }
+.fit-sheet.is-iconed .fit-sheet-head strong { font-size: 1.14rem; padding-left: 0; }
 .fit-sheet-tool { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 1px solid color-mix(in oklab, var(--fg) 10%, var(--line)); background: color-mix(in oklab, var(--fg) 3%, var(--surface)); color: var(--fg); cursor: pointer; }
 .fit-sheet-tool svg { width: 17px; height: 17px; }
 .fit-sheet-tool[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in oklab, var(--accent) 14%, var(--surface)); }

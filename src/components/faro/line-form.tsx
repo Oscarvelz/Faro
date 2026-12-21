@@ -21,6 +21,7 @@ import { formDirty } from "@/lib/faro/dirty";
 import { clearEditorExit, setEditorExit, type EditorExit } from "@/lib/faro/editor-exit";
 import { declareSeries, guardFor, hostAccounts, isFundSub, isMetaSubId, isRetiroSubId, natureMode, stampFor, type FundNature } from "@/lib/faro/funds";
 import { savingsStock } from "@/lib/faro/savings";
+import { envelopesOf } from "@/lib/faro/sobre";
 import { NaturePick } from "./fund-light";
 import { suggestHome } from "@/lib/faro/quickadd";
 import { BankMark } from "./bank-mark";
@@ -331,6 +332,10 @@ export function LineForm({ kind, existing, onClose, preset, money, onMoney, seed
   const [note, setNote] = useState(existing?.note ?? seed?.note ?? "");
   const [categoryId, setCategoryId] = useState(existing?.categoryId || widgetSuggestion?.c || seed?.categoryId || preset?.categoryId || "");
   const [subId, setSubId] = useState(existing?.subId || widgetSuggestion?.s || seed?.subId || preset?.subId || "");
+  /* El destino en el plan (la ruta B, Oscar 2026-12-20): el tipo y
+   * la clase del plan vivo de la categoría a los que este gasto va,
+   * guardados como «plan|tipo|clase» en el selector. */
+  const [partPick, setPartPick] = useState(existing?.partRef ? `${existing.partRef.envId}|${existing.partRef.partId}|${existing.partRef.subId ?? ""}` : "");
   const [recurring, setRecurring] = useState(existing?.recurring ?? seed?.recurring ?? (kind === "expense-fixed" || kind === "subscription" || kind === "income-fixed"));
   const [storeId, setStoreId] = useState(existing?.storeId ?? seed?.storeId ?? "");
   const [providerId, setProviderId] = useState(existing?.providerId ?? seed?.providerId ?? "");
@@ -513,6 +518,10 @@ export function LineForm({ kind, existing, onClose, preset, money, onMoney, seed
   const cats = structure.categories.filter((c) => !c.hidden && (!group || c.group === group)).sort((a, b) => a.order - b.order);
   const cat = cats.find((c) => c.id === categoryId);
   const subs = (cat?.subs ?? []).filter((s) => !s.hidden).sort((a, b) => a.order - b.order);
+  /* El plan vivo de esta categoría con tipos que ofrecer (la ruta
+   * B): sin plan vivo, el campo no existe y la línea no gana nada. */
+  const plan = ledNow ? envelopesOf(ledNow).find((e) => e.state === "live" && e.categoryId === categoryId && e.parts.length > 0) : undefined;
+  const partRefObj = plan && partPick ? (() => { const [envId, partId, subId] = partPick.split("|"); return envId === plan.id && plan.parts.some((p) => p.id === partId) ? { envId, partId, ...(subId ? { subId } : {}) } : undefined; })() : undefined;
   const role = cat?.role ?? "";
   const ais = structure.catalog.filter((c) => c.kind === "ai" && !c.hidden);
 
@@ -587,6 +596,9 @@ export function LineForm({ kind, existing, onClose, preset, money, onMoney, seed
       // Only a colour the user actually picked is stored; an untouched default stays a default (follows the category).
       color: swatch || ((bubbleTone || kind === "purchase") && tone !== toneStart ? tone : existing?.color),
       ...(personId ? { personId, ...(existing?.occasionId && existing.personId === personId ? { occasionId: existing.occasionId } : {}) } : {}),
+      // El destino en el plan, solo entero y solo si el plan sigue
+      // siendo el de la categoría elegida (la ruta B).
+      ...(partRefObj ? { partRef: partRefObj } : {}),
       // El blanco solo existe entero y solo en su casa (la meta): fuera
       // de ella, o con el campo vacío, la línea queda sin blanco.
       ...(targetMinor != null ? { targetMinor } : {}),
@@ -618,6 +630,11 @@ export function LineForm({ kind, existing, onClose, preset, money, onMoney, seed
       // el esparcido no resucita lo que el usuario quitó a propósito.
       if (!personId) { delete line.personId; delete line.occasionId; }
       else if (existing.personId !== personId) delete line.occasionId;
+      // El destino en el plan se borra de verdad cuando la mano lo
+      // dejó en «sin destino» o la categoría cambió. Si la forma no
+      // pintó el campo (la categoría ya no tiene plan vivo), el
+      // guardián manda: el destino guardado sobrevive a la edición.
+      if (!partRefObj && (categoryId !== existing.categoryId || plan)) delete line.partRef;
       if (!splitEff) delete line.split;
       if (!(to && group && session && isRemitCat(session.ledger, categoryId))) delete line.to;
       if (!payEff) delete line.sourceId;
@@ -742,7 +759,7 @@ export function LineForm({ kind, existing, onClose, preset, money, onMoney, seed
         {group ? (
           <div className={`label fit-f${long(nameOf(structure.categories, categoryId))}`} data-f="category">
             {head(t("category"), "f-categoria")}
-            <CategoryPick group={group} value={categoryId} onChange={(value) => { setCategoryId(value); setSubId(""); }} />
+            <CategoryPick group={group} value={categoryId} onChange={(value) => { setCategoryId(value); setSubId(""); setPartPick(""); }} />
             {widgetSuggestion && categoryId === widgetSuggestion.c && subId === widgetSuggestion.s ? (
               <span className="fit-suggest">{t("widget.suggested")}</span>
             ) : null}
@@ -752,6 +769,22 @@ export function LineForm({ kind, existing, onClose, preset, money, onMoney, seed
           <div className={`label fit-f${long(nameOf(cat.subs, subId))}`} data-f="sub">
             {head(t("sub"), "f-sub")}
             <SubPick categoryId={cat.id} value={subId} onChange={setSubId} />
+          </div>
+        ) : null}
+        {/* El destino en el plan (la ruta B, Oscar 2026-12-20): si la
+            categoría tiene un plan vivo, el gasto puede nombrar el
+            tipo o la clase a la que va, y ese destino es el que el
+            plan cuenta. Lo que el usuario crea existe al asentar. */}
+        {group && plan ? (
+          <div className="label fit-f is-wide" data-f="partref">
+            {head(lang === "en" ? `In ${plan.name}: type or class` : `En ${plan.name}: tipo o clase`, "f-tipo-clase")}
+            <ThemeSelect value={partPick} onChange={setPartPick} options={[
+              { value: "", label: lang === "en" ? "No destination in the plan" : "Sin destino en el plan" },
+              ...plan.parts.flatMap((p) => [
+                { value: `${plan.id}|${p.id}|`, label: `${p.name} · ${lang === "en" ? "type" : "tipo"}` },
+                ...p.subs.map((s) => ({ value: `${plan.id}|${p.id}|${s.id}`, label: `— ${s.name} · ${lang === "en" ? "class" : "clase"}` })),
+              ]),
+            ]} />
           </div>
         ) : null}
         {/* Oscar (2026-11-20): «Gestionar categorías» vivía dentro de la

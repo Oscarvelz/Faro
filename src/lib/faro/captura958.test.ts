@@ -44,8 +44,8 @@ describe("captura 958 · las frases abren con mayúscula (lista 1, punto 4)", ()
   test("ninguna frase suelta de sobres abre en minúscula", () => {
     assert.ok(sobres.includes('"A mano: guarda su monto, sin conteo."'), "la frase de a mano, con mayúscula y punto");
     assert.ok(!sobres.includes('"a mano: guarda'), "la minúscula salió");
-    assert.ok(sobres.includes('"Llevas", "You\'ve spent"'), "las cifras de la parte abren con mayúscula");
-    assert.ok(!sobres.includes('<span className="bud-fig">{L(lang, "llevas"'), "la línea de cifras de la parte ya no abre en minúscula (la de en medio de la frase, tras el punto de «Repartido… de…», es continuación y se queda)");
+    assert.ok(sobres.includes('className="sob-figs is-head"'), "las cifras de la cabeza viven en su banda (la línea suelta «Llevas…» salió el 2026-12-20; la cabeza asentada por Oscar lleva su anillo y su banda de dos celdas porque se lee mejor en vertical; la cerca guarda su intención: ninguna frase suelta abre en minúscula — las etiquetas de celda son etiquetas, no frases)");
+    assert.ok(!sobres.includes('<span className="bud-fig">{L(lang, "llevas"'), "la línea de cifras de la parte ya no abre en minúscula (la «llevas» cosida a la línea de «Repartido…» salió de la cabeza el 2026-12-20, por apreciación ciega: hoy «Llevas» abre su propia línea, con mayúscula)");
     assert.ok(sobres.includes('"Gastado", "Spent"'), "el resumen del cierre abre con mayúscula");
     assert.ok(sobres.includes('"A mano", "By hand")'), "la parte cerrada a mano, con mayúscula");
   });
@@ -90,7 +90,7 @@ describe("captura 958 · los sobres se dejan editar (lista 2, punto 1)", () => {
     assert.ok(sobres.includes('data-anchor="sobre-edit-door"'), "la puerta «Editar» vive en la tarjeta");
     assert.ok(sobres.includes("editing?: Envelope"), "la hoja recibe el sobre a editar");
     assert.ok(sobres.includes('"Guardar los cambios", "Save the changes"'), "el guardado de la edición se nombra");
-    assert.ok(sobres.includes('"Editar el sobre", "Edit the envelope"'), "la cabeza de la edición se nombra");
+    assert.ok(sobres.includes('"Editar el plan", "Edit the plan"'), "la cabeza de la edición se nombra (la escalera firmada el 2026-12-20: el sobre es hoy un plan)");
   });
   test("el renombre de una parte tiene su frase en el registro", () => {
     assert.ok(sobreTs.includes("La parte se renombró de"), "eventPhrase compone el renombre de la parte");

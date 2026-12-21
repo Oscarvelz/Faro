@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown, ChevronRight, CircleDashed, Lightbulb, Pencil, Repeat, Wallet, Waves, X, Zap } from "lucide-react";
+import { ChevronDown, ChevronRight, CircleDashed, Lightbulb, Pencil, Repeat, Split, Wallet, Waves, X, Zap } from "lucide-react";
 import { useFaro } from "./provider";
 import { Hint } from "./hint";
 import { budgetFigures, type BudgetFigure } from "@/lib/faro/budgets";
@@ -12,7 +12,7 @@ import { roleOf } from "@/lib/faro/engine";
 import { formatMoney, parseAmount } from "@/lib/faro/money";
 import { todayIso } from "@/lib/faro/loans";
 import { findTopic } from "@/lib/manual/topics";
-import { SobresChipSection } from "./sobres";
+import { envelopeFigure, envelopesOf, type EnvelopeFigure } from "@/lib/faro/sobre";
 import "./budgets.css";
 
 const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
@@ -22,12 +22,19 @@ const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
  * Central y el pliegue de Estudio leen LA MISMA cuenta (budgets.ts) y
  * pintan LOS MISMOS renglones (BudgetRows): una categoría con tope por
  * renglón, su barra en su color, y las tres cifras — lo llevado, el
- * tope y lo que queda o el pase en palabras — cada una con su «?» al
- * tema del Manual, como mandó Oscar. El pase se dice en palabras, sin
- * color de alarma permanente. La tarjeta NACE solo si hay al menos un
- * tope fijado: sin topes no hay tarjeta ni pliegue.
+ * tope y lo que queda — cada una con su «?» al tema del Manual, como
+ * mandó Oscar. La tercera cifra se llama siempre «quedan»: cuando el
+ * gasto pasa del tope, la cifra va en negativo y lo dice su signo,
+ * sin cambiar de nombre ni color de alarma (Oscar, 2026-12-20: la
+ * consistencia del nombre manda sobre el «pasado por» anterior). La
+ * tarjeta NACE solo si hay al menos un tope fijado: sin topes no hay
+ * tarjeta ni pliegue.
  */
-export function BudgetRows({ rows, lang, names }: { rows: BudgetFigure[]; lang: Lang; names: { cat: (id: string) => string } }) {
+export function BudgetRows({ rows, lang, names, total, card, partsOf }: { rows: BudgetFigure[]; lang: Lang; names: { cat: (id: string) => string }; total?: number; card?: boolean; partsOf?: Map<string, EnvelopeFigure> }) {
+  /* Con UN solo presupuesto en el libro, la cifra se dice «Quedan»,
+   * sin el «te» (Oscar, 2026-12-20): el «te» es para el total de
+   * varios. La misma palabra manda en la fila y en la cabeza. */
+  const leftWord = (total ?? rows.length) === 1 ? L(lang, "Quedan", "Left") : L(lang, "Te quedan", "You have left");
   const { commit, confirm, has } = useFaro();
   /* El editor de la fila vive bajo los asientos de presupuestos:
    * su puerta los consulta aquí, y cada verbo del editor los
@@ -42,6 +49,11 @@ export function BudgetRows({ rows, lang, names }: { rows: BudgetFigure[]; lang: 
    * commit. Un tope no tiene archivo: quitarlo es su salida, y se
    * dice con su confirmación. */
   const [editId, setEditId] = useState<string | null>(null);
+  /* Las partes desplegadas por tarjeta (solo la chip las trae): la
+   * tarjeta cerrada dice lo mínimo de sí misma y su pliegue enseña
+   * el reparto (Oscar, 2026-12-20). */
+  const [openParts, setOpenParts] = useState<ReadonlySet<string>>(new Set());
+  const toggleParts = (id: string) => setOpenParts((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const [amt, setAmt] = useState("");
   const [cur, setCur] = useState("");
   const openEdit = (f: BudgetFigure) => {
@@ -74,32 +86,111 @@ export function BudgetRows({ rows, lang, names }: { rows: BudgetFigure[]; lang: 
     <div className="bud-rows">
       {rows.map((f) => {
         const color = categoryColor(f.cat.id, f.cat.color);
-        const pct = Math.min(100, (f.spentMinor / f.capMinor) * 100);
         return (
-          <div key={f.cat.id} className="bud-row" data-anchor="budgets-row">
+          <div key={f.cat.id} className={`bud-row${card ? " is-card" : ""}`} data-anchor="budgets-row" style={{ ["--rowc" as string]: color }}>
             <div className="bud-top">
-              <span className="bud-dot" style={{ background: color }} aria-hidden />
-              {/* UNA sola ayuda por fila (Oscar, 2026-12-19): las tres
-                  cifras llevaban el mismo «?» tres veces y la fila se veía
-                  mal; la única ayuda vive en la cabecera y el tema explica
-                  cada cifra. */}
-              <span className="bud-name">{names.cat(f.cat.id)}</span><Hint topic="presupuestos" />
+              {card ? <PiecePlate small color={color} icon={namedIconFor(f.cat)} /> : <span className="bud-dot" style={{ background: color }} aria-hidden />}
+              {/* UNA sola ayuda por fila. En la tarjeta de la chip la
+                  ayuda de la fila es SU tema («presupuesto-fila», el
+                  área de la categoría), no el texto de la cabecera
+                  repetido: repetirlo va contra la ley de envoltorio
+                  (Oscar, 2026-12-20, sobre su captura: los dos «?»
+                  decían literalmente lo mismo). */}
+              <span className="bud-name">{names.cat(f.cat.id)}</span><Hint topic={card ? "presupuesto-fila" : "presupuestos"} />
               {canEdit ? (
                 <button type="button" className="bud-row-edit" data-anchor="budgets-row-edit" aria-label={L(lang, `Editar el presupuesto de ${names.cat(f.cat.id)}`, `Edit the budget on ${names.cat(f.cat.id)}`)} onClick={() => (editId === f.cat.id ? setEditId(null) : openEdit(f))}>
                   <Pencil aria-hidden />
                 </button>
               ) : null}
             </div>
-            <div className="bud-track" aria-hidden>
-              <b style={{ width: `${Math.max(2, pct)}%`, background: color }} />
-            </div>
-            <p className="bud-figs">
-              <span className="bud-fig">{L(lang, "llevas", "you've spent")} <b className="num">{formatMoney(f.spentMinor, f.capCurrency, lang)}</b></span>
-              <span className="bud-fig">{L(lang, "de", "of")} <b className="num">{formatMoney(f.capMinor, f.capCurrency, lang)}</b></span>
-              {f.over
-                ? <span className="bud-fig">{L(lang, "pasado por", "over by")} <b className="num">{formatMoney(f.overMinor, f.capCurrency, lang)}</b></span>
-                : <span className="bud-fig">{L(lang, "Te quedan", "You have left")} <b className="num">{formatMoney(f.leftMinor, f.capCurrency, lang)}</b></span>}
-            </p>
+            {/* La barra en dos tonos, una sola pieza (budgets.css):
+                el relleno abarca todo el gasto y su degradado corta
+                en --capstop, el punto exacto del tope dentro del
+                gasto: pleno hasta ahí, tinte denso en lo pasado. */}
+            {(() => {
+              const tot = Math.max(f.capMinor, f.spentMinor);
+              const wPct = tot > 0 ? (f.spentMinor / tot) * 100 : 0;
+              const capStop = f.overMinor > 0 && f.spentMinor > 0 ? (f.capMinor / f.spentMinor) * 100 : undefined;
+              return (
+                <div className="bud-track" aria-hidden>
+                  <b style={{ width: `${Math.max(2, wPct)}%`, ...(capStop !== undefined ? ({ "--capstop": `${capStop}%` } as React.CSSProperties) : {}) }} />
+                </div>
+              );
+            })()}
+            {card ? (
+              <div className="bud-band">
+                <div className="bud-cell"><b className="num">{formatMoney(f.spentMinor, f.capCurrency, lang)}</b><span>{L(lang, "llevas", "spent")}</span></div>
+                <div className="bud-cell"><b className="num">{formatMoney(f.capMinor, f.capCurrency, lang)}</b><span>{L(lang, "tope", "cap")}</span></div>
+                <div className="bud-cell"><b className="num">{formatMoney(f.overMinor > 0 ? -f.overMinor : f.leftMinor, f.capCurrency, lang)}</b><span>{leftWord.toLowerCase()}</span></div>
+              </div>
+            ) : (
+              <p className="bud-figs">
+                <span className="bud-fig">{L(lang, "llevas", "you've spent")} <b className="num">{formatMoney(f.spentMinor, f.capCurrency, lang)}</b></span>
+                <span className="bud-fig">{L(lang, "de", "of")} <b className="num">{formatMoney(f.capMinor, f.capCurrency, lang)}</b></span>
+                <span className="bud-fig">{leftWord} <b className="num">{formatMoney(f.overMinor > 0 ? -f.overMinor : f.leftMinor, f.capCurrency, lang)}</b></span>
+              </p>
+            )}
+            {/* EL REPARTO DENTRO DE LA TARJETA (Oscar, 2026-12-20): si
+                la categoría vive partida en partes (su sobre bajo
+                ella), la tarjeta cerrada dice lo mínimo y su pliegue
+                enseña cada parte con sus números, y el único segundo
+                nivel dentro de su parte — mismo color de la categoría,
+                otra sangría: se lee distinto y se sabe de quién es.
+                Solo la chip lo trae; Estudio guarda su propio pliegue. */}
+            {card && partsOf?.get(f.cat.id) ? (() => {
+              const pf = partsOf.get(f.cat.id)!;
+              const openP = openParts.has(f.cat.id);
+              return (
+                <div className="bud-parts">
+                  <button type="button" className="bud-parts-door" aria-expanded={openP} onClick={() => toggleParts(f.cat.id)}>
+                    <Split aria-hidden />
+                    <span className="bud-parts-name">{pf.env.name}</span>
+                    <span className="bud-parts-n">{pf.parts.length} {L(lang, pf.parts.length === 1 ? "tipo" : "tipos", pf.parts.length === 1 ? "type" : "types")}</span>
+                    <ChevronDown aria-hidden className={openP ? "fold-chev is-open" : "fold-chev"} />
+                  </button>
+                  {openP ? (
+                    <div className="bud-parts-list">
+                      {pf.parts.map((p) => {
+                        return (
+                          <div key={p.part.id} className="bud-part">
+                            <div className="bud-part-top">
+                              <span className="bud-part-name">{p.part.name}</span>
+                              {p.spentMinor != null
+                                ? <span className="bud-part-left num">{L(lang, "quedan", "left")} <b>{formatMoney(p.overMinor > 0 ? -p.overMinor : p.leftMinor, pf.env.currency, lang)}</b></span>
+                                : <span className="bud-part-left num">{L(lang, "su monto", "its amount")} <b>{formatMoney(p.part.amountMinor, pf.env.currency, lang)}</b></span>}
+                            </div>
+                            {p.spentMinor != null ? (
+                              <>
+                                {(() => {
+                                  const wPct = p.part.amountMinor > 0 || (p.spentMinor ?? 0) > 0 ? ((p.spentMinor ?? 0) / Math.max(p.part.amountMinor, p.spentMinor ?? 0)) * 100 : 0;
+                                  const capStop = p.overMinor > 0 && (p.spentMinor ?? 0) > 0 ? (p.part.amountMinor / (p.spentMinor ?? 1)) * 100 : undefined;
+                                  return (
+                                    <div className="bud-part-track" aria-hidden>
+                                      <b style={{ width: `${Math.max(2, wPct)}%`, ...(capStop !== undefined ? ({ "--capstop": `${capStop}%` } as React.CSSProperties) : {}) }} />
+                                    </div>
+                                  );
+                                })()}
+                                <p className="bud-part-sub">{L(lang, "llevas", "spent")} {formatMoney(p.spentMinor, pf.env.currency, lang)} · {L(lang, "de", "of")} {formatMoney(p.part.amountMinor, pf.env.currency, lang)}</p>
+                              </>
+                            ) : (
+                              <p className="bud-part-sub">{L(lang, "A mano: guarda su monto, sin conteo.", "By hand: it keeps its amount, no count.")}</p>
+                            )}
+                            {p.subs.map((s) => (
+                              <div key={s.sub.id} className="bud-sub">
+                                <span className="bud-sub-name">{s.sub.name}</span>
+                                {s.spentMinor != null
+                                  ? <span className="bud-sub-left num">{L(lang, "quedan", "left")} <b>{formatMoney(s.overMinor > 0 ? -s.overMinor : s.leftMinor, pf.env.currency, lang)}</b></span>
+                                  : <span className="bud-sub-left num">{L(lang, "su monto", "its amount")} <b>{formatMoney(s.sub.amountMinor, pf.env.currency, lang)}</b></span>}
+                              </div>
+                            ))}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })() : null}
             {f.converted ? <p className="bud-note">{L(lang, `Convertido con la tasa anotada en tu libro: ${(f.rateE4 / 10000).toFixed(4).replace(/\.?0+$/, "")} córdobas por dólar.`, `Converted at the rate recorded in your book: ${(f.rateE4 / 10000).toFixed(4).replace(/\.?0+$/, "")} córdobas per dollar.`)}</p> : null}
             {f.uncounted.map((u) => (
               <p key={u.currency} className="bud-note">{L(lang, `Sin contar: ${formatMoney(u.minor, u.currency, lang)} en ${u.currency === "NIO" ? "córdobas" : "dólares"} — tu libro no trae una tasa anotada para convertirlos.`, `Not counted: ${formatMoney(u.minor, u.currency, lang)} in ${u.currency === "NIO" ? "córdobas" : "dollars"} — your book holds no recorded rate to convert them.`)}</p>
@@ -235,7 +326,7 @@ export function BudgetsCard() {
       </div>
       {open ? (
         <>
-          <BudgetRows rows={shown} lang={lang} names={names} />
+          <BudgetRows rows={shown} lang={lang} names={names} total={rows.length} />
           {more > 0 && topic?.go ? (
             <button type="button" className="bud-more" data-anchor="budgets-more" onClick={() => goTopic(topic.id, topic.go!, "presupuestos")}>
               {L(lang, `Ver ${more === 1 ? "uno más" : `${more} más`} en Estudio`, `See ${more} more in Study`)}
@@ -360,15 +451,27 @@ export function BudgetsChip() {
   const [pick, setPick] = useState("");
   const [amt, setAmt] = useState("");
   const [cur, setCur] = useState("");
+  const [figPop, setFigPop] = useState(false);
   if (!session || !has("central.budgets")) return null;
   if (session.ledger.settings.budgetsCardHidden) return null;
   const rows = budgetFigures(session.ledger, todayIso().slice(0, 7));
   const shown = rows.slice(0, 3);
   const more = rows.length - shown.length;
-  const toggle = () => setOpen((v) => {
+  /* El reparto de cada categoría: su primer sobre vivo con partes,
+   * contado por la misma cuenta de los sobres (sobre.ts). La chip
+   * lo enseña dentro de la tarjeta de su categoría (Oscar,
+   * 2026-12-20); si una categoría trae más de un sobre vivo, el
+   * pliegue enseña el primero y Estudio los enseña todos. */
+  const partsOf = new Map<string, EnvelopeFigure>();
+  for (const e of envelopesOf(session.ledger)) {
+    if (e.state === "live" && e.categoryId && e.parts.length && !partsOf.has(e.categoryId)) {
+      partsOf.set(e.categoryId, envelopeFigure(session.ledger, e));
+    }
+  }
+  const toggle = () => { setFigPop(false); setOpen((v) => {
     try { localStorage.setItem("faro-budgets-chip-open", v ? "0" : "1"); } catch { /* sin memoria: se queda como está */ }
     return !v;
-  });
+  }); };
   const addable = session.ledger.structure.categories.filter((c) => roleOf(session.ledger.structure, c.id) !== "savings" && !(c.capMinor !== undefined && c.capMinor > 0));
   const picked = pick && addable.some((c) => c.id === pick) ? pick : (addable[0]?.id ?? "");
   const curEff = (cur === "NIO" || cur === "USD") ? cur : session.ledger.settings.display;
@@ -414,28 +517,49 @@ export function BudgetsChip() {
   );
   const summary = rows.length === 0
     ? L(lang, "Ninguno", "None")
-    : rows.length === 1
-      ? `${L(lang, "Te quedan", "Left")} ${formatMoney(Math.max(0, rows[0].leftMinor), rows[0].capCurrency, lang)}`
-      : `${rows.length} ${L(lang, "este mes", "this month")}`;
+    : `${rows.length} ${L(lang, "este mes", "this month")}`;
   return (
+    <div className="bud-chip-wrap">
     <div className={`bud-chip${open ? " is-open" : ""}`} data-anchor="budgets-chip">
       {/* El párrafo que explicaba el presupuesto salió del cuerpo
           (Oscar, 1.3.962): vive tras el «?» de la cabeza, en su tema
           del Manual, y la chip vacía enseña solo su puerta. */}
+      {/* La ayuda de la cabeza vive JUNTO al título, no en la esquina
+          (Oscar, 2026-12-20): el «?» que vale es el de «Presupuestos»,
+          con su puerta al Manual. Como la ayuda es un botón y no
+          puede vivir dentro del botón que pliega, el pliegue es una
+          capa entera bajo la cara y la cara no toma toques salvo en
+          la ayuda: la cabeza entera sigue plegando. */}
       <div className="bud-chip-headrow">
-        <button type="button" className="bud-chip-bar" aria-expanded={open} onClick={toggle}>
+        <button type="button" className="bud-chip-bar" aria-expanded={open} onClick={toggle} aria-label={L(lang, "Presupuestos", "Budgets")} />
+        <div className="bud-chip-face">
+          {/* La cabeza en el formato de la casa (Oscar, 2026-12-20):
+              la placa enmarca al título y a su línea de estado
+              juntos — se estira a la altura del par — y la suma
+              vive como descriptor bajo el título, no apretada en
+              la misma línea contra la flecha. */}
           <span className="bud-chip-ico"><Wallet aria-hidden /></span>
-          <span className="bud-chip-name">{L(lang, "Presupuestos", "Budgets")}</span>
-          <span className="bud-chip-sum num">{summary}</span>
+          <div className="bud-chip-text">
+            <div className="bud-chip-titlerow">
+              <span className="bud-chip-name">{L(lang, "Presupuestos", "Budgets")}</span>
+              <Hint topic="presupuestos" />
+            </div>
+            {rows.length === 1 ? (
+              <button type="button" className="bud-chip-sum num is-fig" aria-expanded={figPop} onClick={() => setFigPop((v) => !v)}>
+                {formatMoney(rows[0].overMinor > 0 ? -rows[0].overMinor : rows[0].leftMinor, rows[0].capCurrency, lang)}<i className="bud-fly" aria-hidden />
+              </button>
+            ) : (
+              <span className="bud-chip-sum num">{summary}</span>
+            )}
+          </div>
           <ChevronDown aria-hidden className={open ? "fold-chev is-open" : "fold-chev"} />
-        </button>
-        <Hint topic="presupuestos" />
+        </div>
       </div>
       {open ? (
         <div className="bud-chip-body">
           {rows.length ? (
             <>
-              <BudgetRows rows={shown} lang={lang} names={names} />
+              <BudgetRows rows={shown} lang={lang} names={names} total={rows.length} card partsOf={partsOf} />
               {more > 0 ? (
                 <p className="bud-chip-more">{L(lang, `y ${more} más en Estudio`, `and ${more} more in Study`)}</p>
               ) : null}
@@ -446,12 +570,25 @@ export function BudgetsChip() {
               {rows.length ? L(lang, "Añadir un presupuesto", "Add a budget") : L(lang, "Poner mi primer presupuesto", "Set my first budget")}
             </button>
           ) : null}
-          {/* LOS SOBRES (1.3.948, diseño §7): su puerta de crear vive
-              en esta chip, junto a la de los topes, y su resumen en
-              líneas propias — nunca mezclado con el conteo de topes. */}
-          <SobresChipSection />
+          {/* Los sobres ya no viven en esta chip (Oscar, 2026-12-20):
+              son subordinados de las categorías y aquí tenían sección
+              y puerta de crear propias, fuera de toda categoría. Su
+              casa es el pliegue de Estudio, agrupados bajo su
+              categoría; esta tarjeta queda solo de presupuestos. */}
         </div>
       ) : null}
+    </div>
+    {/* La ventanita de la luciérnaga vive FUERA de la chip (Oscar,
+        2026-12-20): la chip recorta su interior (overflow hidden) y
+        la ventana sale arriba de la cabeza, así que su madre es el
+        envoltorio, que no recorta. */}
+    {figPop && rows.length === 1 ? (
+      <div className="bud-sum-pop" role="note">
+        {L(lang,
+          `Lo que queda de ${names.cat(rows[0].cat.id)} este mes: llevas ${formatMoney(rows[0].spentMinor, rows[0].capCurrency, lang)} de tu tope de ${formatMoney(rows[0].capMinor, rows[0].capCurrency, lang)}.${rows[0].overMinor > 0 ? ` Vas pasado por ${formatMoney(rows[0].overMinor, rows[0].capCurrency, lang)}.` : ""}`,
+          `What's left of ${names.cat(rows[0].cat.id)} this month: you've spent ${formatMoney(rows[0].spentMinor, rows[0].capCurrency, lang)} of your ${formatMoney(rows[0].capMinor, rows[0].capCurrency, lang)} cap.${rows[0].overMinor > 0 ? ` You're over by ${formatMoney(rows[0].overMinor, rows[0].capCurrency, lang)}.` : ""}`)}
+      </div>
+    ) : null}
     </div>
   );
 }

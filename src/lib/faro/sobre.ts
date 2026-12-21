@@ -89,7 +89,7 @@ export type EnvelopeFigure = {
   uncounted: { currency: Currency; minor: number; count: number }[];
 };
 
-type Bucket = { part: number; subs: Map<string, number> };
+type Bucket = { part: number; subs: Map<string, number>; filed: boolean };
 
 function monthKeysBetween(from: string, to: string): string[] {
   const keys: string[] = [];
@@ -124,7 +124,7 @@ export function envelopeFigure(state: LedgerState, env: Envelope): EnvelopeFigur
     if (p.tie?.kind === "sub" && tieAlive(p.tie)) bySubAsPart.set(p.tie.subId, pi);
     p.subs.forEach((s, si) => { if (s.tie?.kind === "sub" && tieAlive(s.tie)) bySubPart.set(s.tie.subId, { p: pi, s: si }); });
   });
-  const buckets: Bucket[] = env.parts.map(() => ({ part: 0, subs: new Map<string, number>() }));
+  const buckets: Bucket[] = env.parts.map(() => ({ part: 0, subs: new Map<string, number>(), filed: false }));
   let converted = false;
   const uncountedMap = new Map<Currency, { minor: number; count: number }>();
   const addUncounted = (currency: Currency, minor: number) => {
@@ -139,16 +139,34 @@ export function envelopeFigure(state: LedgerState, env: Envelope): EnvelopeFigur
       if (day < env.from || day > env.to) continue;
       if (!isSpendLine(state.structure, l)) continue;
       if (roleOf(state.structure, l.categoryId) === "savings") continue;
-      // Resolución en una pasada: la atadura más específica manda.
+      // Resolución en una pasada. Primero manda el destino que la
+      // propia línea nombra (la ruta B, Oscar 2026-12-20): si el
+      // gasto se asentó a un tipo o a una clase de ESTE plan, ahí
+      // cae, sin pasar por las ataduras. Si el destino ya no existe
+      // en el plan, la línea cae a la resolución de siempre.
       let pi = -1, si = -1;
-      if (l.subId && bySubPart.has(l.subId)) { const hit = bySubPart.get(l.subId)!; pi = hit.p; si = hit.s; }
-      else if (l.subId && bySubAsPart.has(l.subId)) { pi = bySubAsPart.get(l.subId)!; }
-      else if (byCat.has(l.categoryId)) {
-        pi = byCat.get(l.categoryId)!;
-        // El desglose: si la parte tiene una subparte atada a esta sub, la línea también la desglosa.
-        const part = env.parts[pi];
-        const sIdx = part.subs.findIndex((s) => s.tie?.kind === "sub" && s.tie.subId === l.subId);
-        if (sIdx >= 0) si = sIdx;
+      let filed = false;
+      if (l.partRef && l.partRef.envId === env.id) {
+        const rp = env.parts.findIndex((p) => p.id === l.partRef!.partId);
+        if (rp >= 0) {
+          pi = rp; filed = true;
+          if (l.partRef.subId) {
+            const rs = env.parts[rp].subs.findIndex((s) => s.id === l.partRef!.subId);
+            if (rs >= 0) si = rs;
+          }
+        }
+      }
+      if (pi < 0) {
+        // La resolución de siempre: la atadura más específica manda.
+        if (l.subId && bySubPart.has(l.subId)) { const hit = bySubPart.get(l.subId)!; pi = hit.p; si = hit.s; }
+        else if (l.subId && bySubAsPart.has(l.subId)) { pi = bySubAsPart.get(l.subId)!; }
+        else if (byCat.has(l.categoryId)) {
+          pi = byCat.get(l.categoryId)!;
+          // El desglose: si la parte tiene una subparte atada a esta sub, la línea también la desglosa.
+          const part = env.parts[pi];
+          const sIdx = part.subs.findIndex((s) => s.tie?.kind === "sub" && s.tie.subId === l.subId);
+          if (sIdx >= 0) si = sIdx;
+        }
       }
       if (pi < 0) continue;
       let amount = l.amountMinor;
@@ -157,6 +175,7 @@ export function envelopeFigure(state: LedgerState, env: Envelope): EnvelopeFigur
         amount = convertMinor(l.amountMinor, l.currency, env.currency, rateE4);
         converted = true;
       }
+      if (filed) buckets[pi].filed = true;
       buckets[pi].part += amount;
       if (si >= 0) {
         const sub = env.parts[pi].subs[si];
@@ -167,11 +186,16 @@ export function envelopeFigure(state: LedgerState, env: Envelope): EnvelopeFigur
   const parts: PartFigure[] = env.parts.map((part, pi) => {
     const subs: SubFigure[] = part.subs.map((sub) => {
       const has = buckets[pi].subs.has(sub.id);
-      const spent = sub.tie && tieAlive(sub.tie) ? (has ? buckets[pi].subs.get(sub.id)! : 0) : null;
+      // Una clase con gastos asentados a su nombre cuenta por esa
+      // vía aunque no tenga atadura (la ruta B): su cubeta tiene la
+      // cifra. Sin cubeta, manda la atadura de siempre; sin ninguna
+      // de las dos, la clase es a mano y no cuenta.
+      const spent = has ? buckets[pi].subs.get(sub.id)! : (sub.tie && tieAlive(sub.tie) ? 0 : null);
       return { sub, spentMinor: spent, leftMinor: spent === null ? sub.amountMinor : Math.max(0, sub.amountMinor - spent), overMinor: spent === null ? 0 : Math.max(0, spent - sub.amountMinor) };
     });
     let spent: number | null;
     if (part.tie && tieAlive(part.tie)) spent = buckets[pi].part;
+    else if (buckets[pi].filed) spent = buckets[pi].part;
     else if (subs.some((s) => s.spentMinor !== null)) spent = subs.reduce((acc, s) => acc + (s.spentMinor ?? 0), 0);
     else spent = null;
     const subAllocated = part.subs.reduce((acc, s) => acc + s.amountMinor, 0);

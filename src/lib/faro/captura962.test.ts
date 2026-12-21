@@ -33,11 +33,11 @@ describe("captura 962 · el párrafo tras el «?» y los textos cortos", () => {
   test("la tarjeta de dos caminos dice lo mismo en menos palabras", () => {
     assert.ok(sobres.includes("Deja de contar y se guarda en el Archivo con su resumen."), "el camino de archivar, corto");
     assert.ok(!sobres.includes("en la carpeta Presupuestos, con su resumen de cierre. Cuando quieras"), "la frase larga salió");
-    assert.ok(sobres.includes("Se borra con sus partes y sus montos, sin vuelta atrás"), "el camino de borrar, corto");
+    assert.ok(sobres.includes("Se borra con sus tipos y sus montos, sin vuelta atrás"), "el camino de borrar, corto");
   });
   test("el pliegue de sobres ya no se presenta con un párrafo largo", () => {
     assert.ok(!sobres.includes("el viaje, la fiesta, el mes de diciembre"), "el ejemplo largo salió");
-    assert.ok(sobres.includes("Un sobre vive bajo una categoría"), "la presentación corta dice lo nuevo");
+    assert.ok(sobres.includes("Un plan vive bajo una categoría"), "la presentación corta dice lo nuevo");
   });
 });
 
@@ -46,7 +46,7 @@ describe("captura 962 · el espacio vacío no nace", () => {
     const group = sobres.slice(sobres.indexOf("export function SobresArchivoGroup"));
     assert.ok(group.includes("if (!archived.length) return null;"), "sin archivados, la carpeta no nace");
     assert.ok(!group.includes("Todavía no hay ninguno"), "la tarjeta vacía con su párrafo salió");
-    assert.ok(group.includes("Los sobres que archivas viven aquí"), "con archivados, su línea es breve y con bombilla");
+    assert.ok(group.includes("Los planes que archivas viven aquí"), "con archivados, su línea es breve y con bombilla");
   });
 });
 

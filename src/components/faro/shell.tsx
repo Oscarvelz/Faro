@@ -212,6 +212,50 @@ function hubOf(section: SectionId) {
   return "desk";
 }
 
+/* LAS DOS CARAS DEL ESTUDIO QUEDAN VIVAS (Oscar, 2026-12-19; la decisión
+   la delegó en Muse: «toma tú la decisión por mí… y no volver a
+   consultarte por lo mismo»). Cambiar entre Estudio y Asesor desmontaba
+   el árbol entero en cada viaje — Estudio son unos 1.600 nodos con su
+   escena — y el cambio se sentía pesado aun en su teléfono de gama alta
+   (medido en el banco: una tarea larga de más de 300 ms por cambio, en
+   las dos direcciones). Cada cara se monta la primera vez que se visita
+   y después solo se oculta: el cambio pasa a ser mostrar y ocultar, y
+   cada cara conserva su punto de lectura y su estado. */
+function StudyFaces({ section }: { section: SectionId }) {
+  const advice = section === "advice";
+  const [seen, setSeen] = useState({ study: !advice, advice });
+  const shownOnce = useRef({ study: !advice, advice });
+  const studyRef = useRef<HTMLDivElement | null>(null);
+  const adviceRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const key = advice ? "advice" : "study";
+    if (!seen[key]) { setSeen((s) => ({ ...s, [key]: true })); return; }
+    const el = advice ? adviceRef.current : studyRef.current;
+    if (!el) return;
+    if (!shownOnce.current[key]) { shownOnce.current[key] = true; return; }
+    // Al volver a una cara ya visitada, su ceremonia de entrada no se
+    // repite: las animaciones finitas saltan a su estado final y la cara
+    // aparece asentada. Las infinitas (el respiro del total, la firma de
+    // la casa) no se tocan. Sin esto, mostrar de nuevo repetía la
+    // coreografía entera y el cambio pesaba casi como el montaje.
+    const settle = () => {
+      for (const a of el.getAnimations({ subtree: true })) {
+        const it = a.effect?.getComputedTiming().iterations;
+        if (it !== Infinity && a.playState !== "finished") { try { a.finish(); } catch { /* ya terminó */ } }
+      }
+    };
+    const raf = requestAnimationFrame(settle);
+    const late = window.setTimeout(settle, 140);
+    return () => { cancelAnimationFrame(raf); window.clearTimeout(late); };
+  }, [advice, seen]);
+  return (
+    <>
+      {seen.study ? <div ref={studyRef} style={{ display: advice ? "none" : undefined }}><Study /></div> : null}
+      {seen.advice ? <div ref={adviceRef} style={{ display: advice ? undefined : "none" }}><Advisor /></div> : null}
+    </>
+  );
+}
+
 export function Shell() {
   const faro = useFaro();
   const { ready, session, ui, setUi, sync, t, lang, hits, undo, redo, canUndo, canRedo, goSection, goTopic, fmt, persistFailed, tabConflict, dismissTabConflict, has, names, key } = faro;
@@ -632,6 +676,15 @@ export function Shell() {
     const html = document.documentElement;
     if (hub === "desk") html.removeAttribute("data-cp-away"); else html.setAttribute("data-cp-away", "");
     return () => html.removeAttribute("data-cp-away");
+  }, [hub]);
+  // El piso inerte en Estudio (Oscar, 2026-12-20): con la pestaña
+  // de Estudio abierta — sus dos caras, Estudio y Asesor — el
+  // piso de Tron no se anima; la rejilla queda quieta para que
+  // la página corra fluida. tron-floor.css lee [data-study].
+  useEffect(() => {
+    const html = document.documentElement;
+    if (hub === "study") html.setAttribute("data-study", ""); else html.removeAttribute("data-study");
+    return () => html.removeAttribute("data-study");
   }, [hub]);
 
   useEffect(() => {
@@ -1841,7 +1894,7 @@ if (swipeBlocked(e.currentTarget, e.target as Element)) return;
                     </button>
                   ))}
                 </div>
-                {ui.section === "advice" ? <Advisor /> : <Study />}
+                <StudyFaces section={ui.section} />
               </div>
             ) : null}
             {hub === "desk" ? <Desk /> : null}
@@ -2394,7 +2447,7 @@ if (swipeBlocked(e.currentTarget, e.target as Element)) return;
               </button>
             ))}
           </div>
-          {ui.section === "advice" ? <Advisor /> : <Study />}
+          <StudyFaces section={ui.section} />
         </div>
       ) : null}
       {hub === "desk" ? <Desk /> : null}

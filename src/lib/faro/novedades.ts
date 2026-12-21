@@ -50,6 +50,27 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.969",
+    date: "2026-12-20",
+    level: "grande",
+    topic: "presupuestos",
+    title: { es: "Presupuestos y planes, con una cara nueva", en: "Budgets and plans, with a new face" },
+    points: {
+      es: [
+        "La tarjeta de Presupuestos en Central se presenta de nuevo: cada presupuesto vive en su propia tarjeta, con lo que llevas, tu tope y lo que te queda, y cada cifra se explica tocando su lucecita.",
+        "En Estudio, cada plan cuelga de su categoría con un hilo fino, y su cabeza se lee de un vistazo: el total, lo que llevas y lo que te queda. Cada tipo lleva su anillo con su avance.",
+        "Al anotar un gasto ya puedes decir a qué tipo o clase de tu plan fue, y el plan lo cuenta ahí. Y un tipo o una clase se mueve a otra categoría desde su tarjeta, sin perder su cuenta.",
+        "Cuando el mes viene corto, la luz de la torre del Asesor se ve roja, como sus números. Y en Estudio y en el Asesor el suelo de Tron se queda quieto, para que la página pese menos.",
+      ],
+      en: [
+        "The Budgets card on Central has a new face: each budget lives on its own card, with what you've spent, your cap and what's left, and each figure explains itself when you tap its little light.",
+        "In Study, each plan hangs from its category by a fine thread, and its head reads at a glance: the total, what you've spent and what's left. Each type carries its ring with its progress.",
+        "When you record a spend you can now say which type or class of your plan it went to, and the plan counts it there. And a type or a class moves to another category from its card, keeping its count.",
+        "When the month runs short, the Advisor tower's light turns red, like its numbers. And in Study and the Advisor the Tron floor stays still, so the page feels lighter.",
+      ],
+    },
+  },
+  {
     version: "1.3.968",
     date: "2026-12-20",
     level: "menor",

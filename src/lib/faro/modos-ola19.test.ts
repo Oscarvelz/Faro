@@ -446,6 +446,17 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // aterrizaje de la misma receta — reemplaza el sobre y añade sus
   // eventos en el mismo commit; la cuenta pasa de 6 a 7.
   "components/faro/sobres.tsx|commit|envelopesOf|—": ["aterrizaje", 7],
+  // 1.3.969: mover un tipo a otra categoría compone el estado
+  // entero en mover.ts y aterriza por la puerta ordinaria en un
+  // solo commit — los dos planes, las líneas reescritas y sus
+  // eventos; la negativa (el destino no admite el tipo) se
+  // decide antes de la puerta, en el ayudante, y no deja marco.
+  "components/faro/sobres.tsx|commit|movePartToCategory|movePartToCategory": ["aterrizaje", 1],
+  // 1.3.969: mover una clase a otro tipo — del mismo plan o de
+  // otro — compone el estado en el mismo ayudante y aterriza
+  // igual: un commit, sus eventos, y la negativa antes de la
+  // puerta.
+  "components/faro/sobres.tsx|commit|moveSubToPart|moveSubToPart": ["aterrizaje", 1],
   // 1.3.962: la hoja de sobres gana el aterrizaje en línea que
   // crea una categoría sin salir de ella; la cuenta pasa de 1 a 2.
   "components/faro/sobres.tsx|commit|inline|—": ["aterrizaje", 2],

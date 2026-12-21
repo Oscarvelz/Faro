@@ -5412,7 +5412,7 @@ export function Study() {
         { id: "plan", label: es ? "¿Vas dentro del tope?" : "Within your limits?", section: "general" },
         { id: "budgets", label: es ? "Presupuestos" : "Budgets", section: "general" },
         { id: "flex", label: es ? "Número flexible" : "Flexible number", section: "general" },
-        { id: "sobres", label: es ? "Sobres" : "Envelopes", section: "general" },
+        { id: "sobres", label: es ? "Planes" : "Plans", section: "general" },
         { id: "movers", label: es ? "Qué se movió" : "What moved", section: "general" },
         { id: "time", label: es ? "Entra, sale y queda" : "In, out and left", section: "time" },
         { id: "earnings", label: es ? "De dónde viene tu dinero" : "Where your money comes from", section: "time" },

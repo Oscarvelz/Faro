@@ -250,8 +250,9 @@ describe("ola6 · los temas re-asentados viven en el modo de su función", () =>
     // ENMIENDA SELECTOR (1.3.846): nace «imp-tarjeta-verificada» en Completo, con settings.bank-sources como su ficha. 141 · 114 · 132 sobre 387.
     // ENMIENDA TUS PREGUNTAS (1.3.923): nace «tus-preguntas» en Esencial (su función es advisor.ask — el registro vive en la caja de preguntar). 142 · 114 · 132 sobre 388.
     // ENMIENDA SOBRES (1.3.948): nace «sobres» en Esencial (su función es study.budgets — el pliegue de Estudio). 143 · 114 · 132 sobre 389.
-    assert.equal(MANUAL_TOPICS.length, 389);
-    assert.equal(count("esencial"), 143);
+    // ENMIENDA 1.3.969: nacen «presupuesto-fila» en Esencial (declarado; su función es central.budgets — la fila de la tarjeta) y «f-tipo-clase» leído Esencial (su capítulo es el del formulario de la línea, junto a sus hermanas f-). 145 · 114 · 132 sobre 391.
+    assert.equal(MANUAL_TOPICS.length, 391);
+    assert.equal(count("esencial"), 145);
     assert.equal(count("ritmo"), 114);
     assert.equal(count("completo"), 132);
   });

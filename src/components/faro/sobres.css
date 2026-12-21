@@ -109,8 +109,11 @@
 .sob-fork-center-name { font-weight: 600; }
 .sob-fork-center-figs { font-size: .88rem; color: var(--muted); }
 
-/* La tarjeta del sobre */
-.sob-env { border-top: 1px solid var(--line, rgba(127, 127, 127, .25)); padding: 14px 0 6px; margin-top: 14px; }
+/* La tarjeta del plan (Oscar, 2026-12-20): tarjeta de verdad,
+   con su borde entero y su cuerpo, no una sección colgando de
+   un filete — entre la cabecera de la categoría y la tarjeta
+   hay separación real y aire, para que la pieza respire. */
+.sob-env { border: 1px solid var(--line, rgba(127, 127, 127, .25)); border-radius: 16px; background: color-mix(in oklab, var(--fg) 1.5%, transparent); padding: 14px 14px 10px; margin-top: 12px; }
 .sob-env-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .sob-env-title { font-size: 1rem; font-weight: 600; background: none; border: none; color: inherit; cursor: pointer; padding: 0; text-align: left; }
 .sob-env-name-in { flex: 1; min-width: 120px; }
@@ -118,9 +121,52 @@
 .sob-env-total { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; color: var(--muted); }
 .sob-amt { font: inherit; font-weight: 600; color: var(--fg); background: none; border: none; border-bottom: 1px dashed color-mix(in srgb, var(--fg) 35%, transparent); cursor: pointer; padding: 0 1px; }
 .sob-amt-in { width: 92px; padding: 2px 6px; }
-.sob-alloc { height: 10px; margin-top: 10px; border: 1px solid var(--line, rgba(127, 127, 127, .4)); border-radius: 999px; overflow: hidden; }
+.sob-alloc { height: 10px; margin-top: 10px; border: 1px solid var(--line, rgba(127, 127, 127, .4)); border-radius: 999px; overflow: hidden; box-shadow: inset 0 1px 2px rgb(0 0 0 / .18); }
 .sob-alloc-fill { height: 100%; }
-.sob-alloc-label { margin: 4px 0 0; font-size: .85rem; color: var(--muted); }
+/* Plena al completarse el reparto: su brillo interior de 1px es
+   toda su ceremonia (apreciación ciega, 2026-12-20). */
+.sob-alloc-fill.is-full { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18); }
+/* «Llevas», la suma de los tipos, en su línea quieta: rótulo en
+   gris, cifra en blanco, a la derecha sobre la lista. */
+/* La cabeza del plan con su anillo (Oscar, 2026-12-20):
+   la fila del resumen — el anillo del plan, mayor que el de
+   los tipos, y su columna de cifras: el Total y, debajo,
+   llevas y te quedan en una línea quieta. */
+.sob-head-row { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.sob-head-figs { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.sob-head-figs .sob-env-total { font-size: 1.02rem; }
+.sob-figs.is-head { margin-top: 2px; }
+.sob-figs.is-head .sob-cell { padding: 6px 4px 5px; }
+.sob-figs.is-head .sob-cell b { font-size: 1.04rem; }
+/* El anillo de la cabeza, a su escala: la cabeza asentada
+   por Oscar el 2026-12-20 (anillo grande y banda de dos
+   celdas) porque se lee mejor en vertical. */
+.sob-ring.is-plan { width: 52px; height: 52px; }
+.sob-ring.is-plan circle { stroke-width: 5; }
+.sob-ring.is-plan i { font-size: .72rem; }
+/* El tallo entre la categoría y su plan (Oscar, 2026-12-20):
+   una línea de 2px en el color de la categoría, centrada
+   bajo su placa — con el recuadro, la placa arranca a 12px
+   del borde y su centro cae en 29 — que cruza la brecha y
+   toca el borde de la tarjeta. La tarjeta que sigue al
+   tallo no lleva el margen de la que sigue a la cabeza: el
+   tallo ya cruzó ese espacio. */
+.sob-stem { display: block; width: 2px; height: 12px; margin-left: 28px; border-radius: 2px; opacity: .45; position: relative; z-index: 1; }
+.sob-stem + .sob-env { margin-top: 0; }
+/* La luciérnaga del tope del tipo (Oscar, 2026-12-20):
+   mucho más pequeña que la de Central — 3.5px, con su brillo
+   corto — en la esquina del monto; su botón lleva un área de
+   toque honesta alrededor del punto, y su ventanita sale
+   bajo la fila del tipo, a la derecha. */
+.sob-part { position: relative; }
+/* La luciérnaga cuelga a la IZQUIERDA del número, en su
+   mismo ángulo de arriba (Oscar, 2026-12-20): posición
+   absoluta, cero espacio de layout — el número del tope no
+   se mueve ni un píxel de donde estaba. */
+.sob-amt-fly { position: relative; display: inline-flex; }
+.sob-fly-btn { position: absolute; right: calc(100% - 2px); top: -2px; display: grid; place-items: center; width: 15px; height: 15px; background: none; border: 0; padding: 0; cursor: pointer; }
+.sob-fly { width: 3.5px; height: 3.5px; border-radius: 50%; background: #e8a33d; box-shadow: 0 0 4px 1px color-mix(in oklab, #e8a33d 50%, transparent); }
+.sob-fly-pop { position: absolute; top: 36px; right: 8px; z-index: 8; width: min(272px, calc(100% - 20px)); background: var(--panel, #10161a); border: 1px solid color-mix(in srgb, #e8a33d 45%, var(--line, rgba(127, 127, 127, .35))); border-radius: 12px; padding: 10px 12px; font-size: .86rem; line-height: 1.45; color: var(--fg); box-shadow: 0 10px 28px rgba(0, 0, 0, .35); }
 .sob-unassigned { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding: 7px 10px; border: 1px dashed var(--line, rgba(127, 127, 127, .4)); border-radius: 10px; font-size: .9rem; }
 .sob-unassigned.is-inner { margin: 8px 0; font-size: .85rem; }
 .sob-parts-list { margin-top: 6px; }
@@ -131,20 +177,80 @@
 .sob-part-tie { font-size: .78rem; color: var(--muted); }
 .sob-chev { width: 15px; height: 15px; color: var(--muted); flex: none; }
 .sob-part .bud-track { margin-top: 8px; }
+/* Las cifras del tipo, en la banda de la casa (Oscar,
+   2026-12-20): la misma bandeja de celdas que lee la fila de
+   Central — cifra en fuerza sobre su etiqueta, filetes entre
+   celdas — para que el mismo dato se lea igual en las dos
+   pestañas. La forma alterna [data-figs="lead"] quita la
+   bandeja y pone la cifra que queda al frente, grande a la
+   derecha, con llevas y tope quietos a la izquierda. */
+/* El tipo en Estudio, con su anillo (Oscar, 2026-12-20):
+   la proporción como gráfica — un anillo con su porcentaje
+   dentro — y la banda de dos celdas a su lado. */
+.sob-tipo-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.sob-ring { position: relative; flex: none; width: 44px; height: 44px; display: grid; place-items: center; }
+.sob-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.sob-ring circle { fill: none; stroke-width: 4.5; }
+.sob-ring-track { stroke: color-mix(in oklab, var(--fg) 12%, transparent); }
+.sob-ring-arc { stroke-linecap: round; }
+.sob-ring i { font-style: normal; font-size: .66rem; font-weight: 650; color: var(--fg); }
+.sob-tipo-row .sob-figs { flex: 1; min-width: 0; margin-top: 0; }
+.sob-figs { display: flex; margin-top: 8px; border: 1px solid var(--line, rgba(127, 127, 127, .25)); border-radius: 12px; background: color-mix(in oklab, var(--fg) 2%, transparent); }
+.sob-cell { flex: 1; min-width: 0; display: grid; gap: 1px; text-align: center; padding: 7px 4px 6px; }
+.sob-cell + .sob-cell { border-left: 1px solid var(--line, rgba(127, 127, 127, .25)); }
+.sob-cell b { font-size: 1rem; font-weight: 650; }
+.sob-cell i { font-style: normal; font-size: .7rem; color: var(--muted); }
+html[data-figs="lead"] .sob-figs { border: none; background: none; border-radius: 0; padding: 0; align-items: baseline; }
+html[data-figs="lead"] .sob-cell { flex: none; display: flex; align-items: baseline; gap: 5px; text-align: left; padding: 0; }
+html[data-figs="lead"] .sob-cell + .sob-cell { border-left: none; margin-left: 14px; }
+html[data-figs="lead"] .sob-cell i { order: -1; font-size: .8rem; }
+html[data-figs="lead"] .sob-cell b { font-size: .92rem; font-weight: 560; }
+html[data-figs="lead"] .sob-cell:last-child { margin-left: auto; }
+html[data-figs="lead"] .sob-cell:last-child i { order: 0; }
+html[data-figs="lead"] .sob-cell:last-child b { font-size: 1.22rem; font-weight: 680; }
 .sob-part-body { margin-top: 10px; }
+/* La bandeja de las clases: la lista y su resto, un solo cuerpo
+   con su borde (Oscar, 2026-12-20). Dentro, las filas pierden su
+   sangría suelta y la primera su filete superior; el resto va de
+   pie de la lista, sin caja propia. */
+.sob-subs { border: 1px solid var(--line, rgba(127, 127, 127, .25)); border-radius: 12px; background: color-mix(in oklab, var(--fg) 2.5%, transparent); padding: 2px 12px; }
+.sob-subs .sob-sub-row { padding-left: 2px; }
+.sob-subs .sob-sub-row:first-child { border-top: none; }
+.sob-subs .sob-unassigned.is-inner { border: none; border-top: 1px solid var(--line, rgba(127, 127, 127, .12)); border-radius: 0; margin: 0; padding: 7px 0; }
 .sob-sub-row { display: flex; align-items: center; gap: 8px; padding: 6px 0 6px 14px; border-top: 1px solid var(--line, rgba(127, 127, 127, .12)); }
 .sob-sub-name { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: .9rem; }
 .sob-sub-figs { display: inline-flex; align-items: center; gap: 5px; font-size: .88rem; white-space: nowrap; }
 .sob-over { color: var(--bad, #c0453e); }
-.sob-add-sub { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; margin-top: 8px; }
+/* El formulario de la clase nueva, en su propia bandeja: se ve
+   dónde empieza y dónde termina (Oscar, 2026-12-20). */
+.sob-add-sub { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; margin-top: 10px; border: 1px solid var(--line, rgba(127, 127, 127, .25)); border-radius: 12px; padding: 10px 12px; }
 .sob-add-name { flex: 1; min-width: 110px; }
 .sob-add-amt { width: 88px; flex: none; }
+/* El formulario, compuesto (Oscar, 2026-12-20, cuarta
+   corrección: «piensa de forma diferente»): el defecto no era
+   el tamaño de ninguna ficha, era la COMPOSICIÓN — las dos
+   filas partían la tarjeta por costuras distintas (el monto
+   a una altura, «Añadir» a otra) y un campo compartía fila
+   con la acción. La forma sana: los campos forman UNA
+   retícula (nombre y monto; el selector en su fila entera, a
+   la medida del campo de atadura que vive justo debajo del
+   formulario) y la acción CIERRA el formulario en su propia
+   línea, a la derecha, como «Guardar» cierra el editor de
+   presupuestos. */
+.sob-add-sub .sob-tie { flex: 1 1 100%; min-width: 0; }
+.sob-add-sub .bud-quiet-btn { flex: none; margin-left: auto; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; font-size: .9rem; font-weight: 560; padding: 0 14px; }
 .sob-part-tie-edit { margin-top: 10px; }
 /* «Quitar la parte» no va en rojo: el rojo nunca es la voz de un
  * botón permanente (regla 5; apreciación ciega de la 948). Su peso
  * va en la palabra y en su lugar al pie del editor. */
 .sob-remove { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 4px 0; font-size: .87rem; color: var(--fg); background: none; border: none; cursor: pointer; }
 .sob-remove svg { width: 14px; height: 14px; }
+/* Mover y quitar, en una fila (2026-12-20): las dos acciones del
+   tipo comparten renglón y forma; la fila carga el margen. */
+.sob-part-actions { display: flex; gap: 20px; margin-top: 12px; }
+.sob-part-actions .sob-remove { margin-top: 0; }
+.sob-move { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; font-size: .87rem; color: var(--fg); background: none; border: none; cursor: pointer; }
+.sob-move svg { width: 14px; height: 14px; }
 .sob-add-part { margin-top: 10px; border: 1px dashed var(--line, rgba(127, 127, 127, .35)); border-radius: 12px; padding: 10px; }
 .sob-doors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .sob-doors .bud-quiet-btn { display: inline-flex; align-items: center; gap: 6px; }
@@ -179,6 +285,46 @@
 .sob-mode button { padding: .45rem .9rem; cursor: pointer; font: inherit; font-size: .9rem; font-weight: 600; color: var(--muted, #57534e); background: transparent; border: 0; min-height: 40px; }
 .sob-mode button.is-on { color: var(--bud); background: color-mix(in srgb, var(--bud) 14%, transparent); }
 .sob-newcat { display: grid; gap: 8px; margin-top: 8px; }
-.sob-cat-head { display: flex; align-items: center; gap: 8px; margin: 14px 0 2px; font-weight: 600; }
-.sob-cat-head:first-of-type { margin-top: 4px; }
+/* La cabecera de la categoría, en el formato de la casa
+   (Oscar, 2026-12-20): la placa ENMARCA al título y a su
+   descriptor juntos — se estira a la altura del par y el
+   glifo queda centrado dentro del marco — y el hueco muerto
+   entre la cabecera y el primer plan se cierra. Sin caja
+   alrededor: la bandeja que probé antes pesaba más que el
+   plan que encabeza (clase 8). */
+.sob-cat-head { display: flex; align-items: stretch; gap: 10px; margin: 20px 0 0; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in oklab, var(--fg) 4%, transparent); padding: 10px 12px; }
+.sob-cat-head:first-of-type { margin-top: 6px; }
+.sob-cat-head .piece-plate { align-self: stretch; width: 34px; height: auto; border-radius: 10px; }
+.sob-cat-head .piece-plate svg { width: 18px; height: 18px; }
+.sob-cat-text { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.sob-cat-name { font-size: 1.02rem; font-weight: 620; color: var(--fg); }
+.sob-cat-head + .sob-env { margin-top: 12px; }
+/* La banda de trabajo del pliegue (Oscar, 2026-12-20):
+   bajo la línea de «Planes», distinta de la tarjeta — el
+   conteo y el agregado a la izquierda, la puerta de crear a
+   la derecha, y la barra del agregado cuando lo hay. Ocupa
+   su sitio trabajando, no solo dividiendo. */
+.sob-fold-sum { margin: 12px 0 0; padding: 9px 10px 9px 12px; border: 1px solid color-mix(in oklab, var(--line, rgba(127, 127, 127, .25)) 55%, transparent); border-radius: 10px; background: color-mix(in oklab, var(--fg) 3%, transparent); font-size: .88rem; color: var(--muted); }
+.sob-fold-sum b { color: var(--fg); font-weight: 650; }
+.sob-fold-row { display: flex; align-items: center; gap: 10px; }
+.sob-fold-count { flex: 1; min-width: 0; }
+.sob-fold-new { flex: none; display: inline-flex; align-items: center; gap: 5px; font: inherit; font-size: .85rem; font-weight: 620; color: var(--accent, #4cc3ff); background: color-mix(in srgb, var(--accent, #4cc3ff) 10%, transparent); border: 1px solid color-mix(in srgb, var(--accent, #4cc3ff) 45%, transparent); border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+.sob-fold-new svg { width: 14px; height: 14px; }
+.sob-fold-bar { margin-top: 8px; height: 5px; border-radius: 999px; background: color-mix(in oklab, var(--accent, #4cc3ff) 13%, rgba(127, 127, 127, .18)); box-shadow: inset 0 1px 2px rgb(0 0 0 / .18); overflow: hidden; }
+.sob-fold-bar b { display: block; height: 100%; border-radius: 999px; background: var(--accent, #4cc3ff); }
+.sob-fold-sum + .sob-cat-group > .sob-cat-head { margin-top: 14px; }
+/* El descriptor de la categoría: sus subcategorías, en quieto
+   bajo el título, dentro del marco de la placa. */
+/* El descriptor de la categoría: una fila de pastillas, una
+   por nombre (Oscar, 2026-12-20: el texto corrido «se ve
+   suelto») — filete fino, letra quieta, el conjunto envuelto
+   como un objeto diseñado y no como un párrafo colgando. */
+.sob-cat-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.sob-cat-tag { border: 1px solid var(--line, rgba(127, 127, 127, .25)); border-radius: 999px; padding: 2px 8px; font-size: .74rem; font-weight: 500; color: var(--muted); background: color-mix(in oklab, var(--fg) 2%, transparent); white-space: nowrap; }
 .sob-chip-cat { color: var(--muted); font-weight: 400; }
+/* LA CABECERA DE CATEGORÍA LLEVA SU RECUADRO (Oscar,
+   2026-12-20): la banda teñida con su borde — la forma B
+   que esperó tras la compuerta — es la forma de la casa
+   desde su palabra, y esta vez va CON el hilo: el tallo
+   baja del recuadro a la tarjeta. Las declaraciones viven
+   en la regla base de .sob-cat-head; la compuerta murió. */

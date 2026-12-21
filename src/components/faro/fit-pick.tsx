@@ -172,8 +172,12 @@ export type Manage = {
   hide?: boolean;
 };
 
-export function PickSheet({ title, items, groups, value, onPick, onClose, add, manage, none, test, look, onLookDone, startEditing, onPalette }: {
+export function PickSheet({ title, items, groups, value, onPick, onClose, add, manage, none, test, look, onLookDone, startEditing, onPalette, icon }: {
   title: string;
+  /** Su icono propio junto al título, en su pastilla (regla 12):
+   *  la hoja que lo trae se presenta con él y su título crece un
+   *  punto (Oscar, 2026-12-20, sobre la hoja de mover). */
+  icon?: ReactNode;
   items: PickItem[];
   groups?: { id: string; label: string }[];
   value: string;
@@ -300,8 +304,9 @@ export function PickSheet({ title, items, groups, value, onPick, onClose, add, m
   const body = (
     <div className="fit-scrim" role="presentation" onPointerDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       {hint ? <div className="pp-toast fit-toast" role="status" data-test="kit-tick-hint" style={hint.bottom != null ? { bottom: hint.bottom } : { top: hint.top }}>{L(lang, "Marca primero lo que quieres cambiar", "Tick what you want to change first")}</div> : null}
-      <div ref={sheetRef} className={`fit-sheet${editing ? " is-editing" : ""}${lookView ? " is-look" : ""}${hint ? " is-nudge" : ""}`} data-nudge={nudge % 2} role="dialog" aria-modal="true" aria-label={title} data-test={test} onPointerDown={(e) => e.stopPropagation()}>
+      <div ref={sheetRef} className={`fit-sheet${editing ? " is-editing" : ""}${lookView ? " is-look" : ""}${hint ? " is-nudge" : ""}${icon ? " is-iconed" : ""}`} data-nudge={nudge % 2} role="dialog" aria-modal="true" aria-label={title} data-test={test} onPointerDown={(e) => e.stopPropagation()}>
         <div className="fit-sheet-head">
+          {icon ? <span className="fit-sheet-ico" aria-hidden>{icon}</span> : null}
           <strong>{title}</strong>
           {look && !lookOnly ? (
             <button type="button" className="fit-sheet-tool is-pal" data-test="look-pal" aria-pressed={lookOn} aria-label={L(lang, "Color e íconos", "Colour and icons")} title={L(lang, "Color e íconos", "Colour and icons")} onClick={toggleLook}>

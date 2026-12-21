@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  Archive, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, History, Lightbulb, MailOpen, Pencil, Plus, RotateCcw, Trash2, X,
+  Archive, ArrowLeftRight, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, History, Lightbulb, Pencil, Plus, RotateCcw, Split, Trash2, X,
 } from "lucide-react";
 import { useFaro } from "./provider";
 import { Hint } from "./hint";
-import { ListPick, PiecePlate } from "./fit-pick";
+import { ListPick, PiecePlate, PickSheet } from "./fit-pick";
+import { movePartToCategory, moveSubToPart } from "@/lib/faro/mover";
 import { categoryColor, subColorFor } from "@/lib/faro/colors";
 import { namedIconFor, subIconFor } from "@/lib/faro/faces";
 import { roleOf } from "@/lib/faro/engine";
@@ -193,7 +194,7 @@ export function TiePick({ state, lang, names, value, onChange, range, selfEnvelo
           if (tie) {
             const hit = tieConflict(state, range, tie, { partId: selfPartId, subId: selfSubId });
             if (hit) {
-              setWarn(L(lang, `Ya vive en «${hit.envelopeName}», en la parte «${hit.partName}».`, `It already lives in "${hit.envelopeName}", in the part "${hit.partName}".`));
+              setWarn(L(lang, `Ya vive en «${hit.envelopeName}», en el tipo «${hit.partName}».`, `It already lives in "${hit.envelopeName}", in the type "${hit.partName}".`));
               return;
             }
           }
@@ -264,7 +265,7 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
    * sobre vivo y guarda sus cambios con sus eventos. */
   editing?: Envelope;
 }) {
-  const { session, lang, names, commit } = useFaro();
+  const { session, lang, names, commit, confirm } = useFaro();
   const state = session?.ledger ?? null;
   const today = todayIso();
   const base = useMemo(() => {
@@ -390,7 +391,7 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
     <div className="sob-scrim" role="presentation" onClick={onClose}>
       <div className="sob-sheet" role="dialog" aria-modal="true" data-anchor="sobre-create" onClick={(e) => e.stopPropagation()}>
         <div className="sob-sheet-head is-create">
-          <h2 className="serif">{editing ? L(lang, "Editar el sobre", "Edit the envelope") : origin ? L(lang, "Usar como base", "Use as a base") : L(lang, "Crear un sobre", "Create an envelope")}</h2>
+          <h2 className="serif">{editing ? L(lang, "Editar el plan", "Edit the plan") : origin ? L(lang, "Usar como base", "Use as a base") : L(lang, "Crear un plan", "Create a plan")}</h2>
           {/* La ayuda junto a la cabecera, no en la esquina: en la
            * esquina la tapan los botones flotantes (Oscar, 1.3.958). */}
           <Hint topic="sobres" />
@@ -438,7 +439,7 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
             <span className="lab-head">{L(lang, "Cómo lo sigue", "How it follows it")}</span>
             <span className="sob-mode" role="group" aria-label={L(lang, "Cómo lo sigue", "How it follows it")}>
               <button type="button" data-anchor="sobre-mode-total" className={mode === "total" ? "is-on" : ""} onClick={() => setMode("total")}>{L(lang, "El total", "The total")}</button>
-              <button type="button" data-anchor="sobre-mode-partes" className={mode === "partes" ? "is-on" : ""} onClick={() => setMode("partes")}>{L(lang, "Por partes", "By parts")}</button>
+              <button type="button" data-anchor="sobre-mode-partes" className={mode === "partes" ? "is-on" : ""} onClick={() => setMode("partes")}>{L(lang, "Por tipos", "By types")}</button>
             </span>
           </div>
           <div className="sob-two">
@@ -460,13 +461,13 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
               </span>
             </label>
           </div>
-          {editing ? <p className="sob-note">{L(lang, "La moneda es la del nacimiento del sobre y no cambia.", "The currency is the envelope's birth currency and does not change.")}</p> : null}
+          {editing ? <p className="sob-note">{L(lang, "La moneda es la del nacimiento del plan y no cambia.", "The currency is the plan's birth currency and does not change.")}</p> : null}
           {mode === "total" ? (
             <div className="bud-context">
               <span className="bud-context-ico" aria-hidden><Lightbulb /></span>
               <p>{catId
-                ? L(lang, `El sobre sigue el gasto entero de «${names.cat(catId)}» entre sus fechas.`, `The envelope follows all the spending of "${names.cat(catId)}" between its dates.`)
-                : L(lang, "Elige primero la categoría: el sobre sigue su gasto entero entre sus fechas.", "Pick the category first: the envelope follows all its spending between its dates.")}</p>
+                ? L(lang, `El plan sigue el gasto entero de «${names.cat(catId)}» entre sus fechas.`, `The plan follows all the spending of "${names.cat(catId)}" between its dates.`)
+                : L(lang, "Elige primero la categoría: el plan sigue su gasto entero entre sus fechas.", "Pick the category first: the plan follows all its spending between its dates.")}</p>
             </div>
           ) : null}
           {mode === "partes" ? (
@@ -474,9 +475,21 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
             {parts.map((p) => (
               <div key={p.id} className="sob-part-row">
                 <div className="sob-part-line">
-                  <input className="field sob-part-name" value={p.name} onChange={(e) => setPart(p.id, { name: e.target.value })} placeholder={L(lang, "Nombre de la parte", "Part name")} />
+                  <input className="field sob-part-name" value={p.name} onChange={(e) => setPart(p.id, { name: e.target.value })} placeholder={L(lang, "Nombre del tipo", "Type name")} />
                   <input className="field num sob-part-amt" inputMode="decimal" value={p.amount} onChange={(e) => setPart(p.id, { amount: e.target.value })} placeholder="0.00" />
-                  <button type="button" className="sob-x" aria-label={L(lang, "Quitar la parte", "Remove the part")} onClick={() => setParts((ps) => ps.filter((x) => x.id !== p.id))}><X aria-hidden /></button>
+                  <button type="button" className="sob-x" aria-label={L(lang, "Quitar el tipo", "Remove the type")} onClick={() => {
+                    /* Quitar un tipo pasa por la ventanita en TODAS
+                     * partes (orden de Oscar, 2026-12-20), también en
+                     * esta hoja: al editar un plan vivo, esta X borra
+                     * de verdad al guardar. */
+                    const nm = p.name.trim();
+                    confirm({
+                      title: nm ? L(lang, `Quitar el tipo «${nm}»`, `Remove the type "${nm}"`) : L(lang, "Quitar el tipo", "Remove the type"),
+                      body: L(lang, "El tipo sale del plan con sus clases.", "The type leaves the plan with its classes."),
+                      yes: L(lang, "Quitar el tipo", "Remove the type"),
+                      run: () => setParts((ps) => ps.filter((x) => x.id !== p.id)),
+                    });
+                  }}><X aria-hidden /></button>
                 </div>
                 <TiePick
                   state={state} lang={lang} names={names} value={p.tie}
@@ -489,7 +502,7 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
                 />
                 {p.originSpent !== undefined && p.originSpent !== null ? (
                   <button type="button" className="sob-suggest" onClick={() => setPart(p.id, { amount: String((p.originSpent ?? 0) / 100) })}>
-                    {L(lang, "En el sobre de origen se gastó", "The origin envelope spent")} {formatMoney(p.originSpent, currency, lang)}
+                    {L(lang, "En el plan de origen se gastó", "The origin plan spent")} {formatMoney(p.originSpent, currency, lang)}
                   </button>
                 ) : p.originSpent === null && origin ? (
                   <p className="sob-note">{L(lang, "En el origen era a mano: sin conteo.", "In the origin it was by hand: no count.")}</p>
@@ -497,7 +510,7 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
               </div>
             ))}
             <button type="button" className="sob-add-line" data-anchor="sobre-add-part" onClick={() => setParts((ps) => [...ps, { id: newEnvelopeId(), name: "", amount: "" }])}>
-              <Plus aria-hidden />{L(lang, "Añadir otra parte", "Add another part")}
+              <Plus aria-hidden />{L(lang, "Añadir otro tipo", "Add another type")}
             </button>
           </div>
           ) : null}
@@ -513,7 +526,7 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
         <div className="sob-sheet-actions">
           <button type="button" className="bud-quiet-btn" onClick={onClose}>{L(lang, "Cancelar", "Cancel")}</button>
           <button type="button" className="bud-chip-cta" data-anchor="sobre-save" disabled={!name.trim() || totalMinor <= 0 || from > to || (!editing && !catId)} onClick={save}>
-            {editing ? L(lang, "Guardar los cambios", "Save the changes") : origin ? L(lang, "Crear la copia", "Create the copy") : L(lang, "Crear el sobre", "Create the envelope")}
+            {editing ? L(lang, "Guardar los cambios", "Save the changes") : origin ? L(lang, "Crear la copia", "Create the copy") : L(lang, "Crear el plan", "Create the plan")}
           </button>
         </div>
       </div>
@@ -555,14 +568,14 @@ export function SobreDeleteCard({ env, onClose }: { env: Envelope; onClose: () =
     <div className="sob-scrim" role="presentation" onClick={onClose}>
       <div className="sob-sheet sob-fork" role="dialog" aria-modal="true" data-anchor="sobre-delete" onClick={(e) => e.stopPropagation()}>
         <div className="sob-sheet-head">
-          <PiecePlate small color={envelopeColor(env.id)} icon="MailOpen" />
+          <PiecePlate small color={envelopeColor(env.id)} icon="Split" />
           <h2 className="serif">{L(lang, `¿Qué quieres hacer con «${env.name}»?`, `What do you want to do with "${env.name}"?`)}</h2>
           <button type="button" className="sob-x" aria-label={L(lang, "Cerrar", "Close")} onClick={onClose}><X aria-hidden /></button>
         </div>
         <div className="sob-fork-tray">
           <div className="sob-fork-tray-head"><Archive aria-hidden /><h3>{L(lang, "Archivarlo", "Archive it")}</h3></div>
-          <p>{L(lang, "Deja de contar y se guarda en el Archivo con su resumen. Vuelve como base de un sobre nuevo cuando quieras.", "It stops counting and is kept in the Archive with its summary. It comes back as the base of a new envelope whenever you want.")}</p>
-          <button type="button" className="bud-quiet-btn" data-anchor="sobre-archive" onClick={archive}>{L(lang, "Archivar el sobre", "Archive the envelope")}</button>
+          <p>{L(lang, "Deja de contar y se guarda en el Archivo con su resumen. Vuelve como base de un plan nuevo cuando quieras.", "It stops counting and is kept in the Archive with its summary. It comes back as the base of a new plan whenever you want.")}</p>
+          <button type="button" className="bud-quiet-btn" data-anchor="sobre-archive" onClick={archive}>{L(lang, "Archivar el plan", "Archive the plan")}</button>
         </div>
         <div className="sob-fork-center">
           <span className="sob-fork-center-name">{env.name}</span>
@@ -572,7 +585,7 @@ export function SobreDeleteCard({ env, onClose }: { env: Envelope; onClose: () =
         </div>
         <div className="sob-fork-tray">
           <div className="sob-fork-tray-head"><Trash2 aria-hidden /><h3>{L(lang, "Eliminarlo para siempre", "Delete it for good")}</h3></div>
-          <p>{L(lang, "Se borra con sus partes y sus montos, sin vuelta atrás; queda solo el registro de que existió.", "It is deleted with its parts and amounts, with no way back; only the record that it existed remains.")}</p>
+          <p>{L(lang, "Se borra con sus tipos y sus montos, sin vuelta atrás; queda solo el registro de que existió.", "It is deleted with its types and amounts, with no way back; only the record that it existed remains.")}</p>
           <button type="button" className="bud-quiet-btn" data-anchor="sobre-destroy" onClick={destroy}>{L(lang, "Eliminar para siempre", "Delete for good")}</button>
         </div>
         <div className="sob-sheet-actions">
@@ -626,7 +639,7 @@ function PartRow({ state, env, pf, lang, names, expanded, onToggle }: {
   const color = part.tie
     ? part.tie.kind === "cat" ? categoryColor(part.tie.categoryId, cat?.color) : subColorFor(state.structure, part.tie.categoryId, part.tie.subId)
     : envelopeColor(env.id);
-  const icon = part.tie ? (part.tie.kind === "cat" ? namedIconFor(cat!) : subIconFor(state.structure, part.tie.categoryId, part.tie.subId)) : "MailOpen";
+  const icon = part.tie ? (part.tie.kind === "cat" ? namedIconFor(cat!) : subIconFor(state.structure, part.tie.categoryId, part.tie.subId)) : "Split";
   const tieLabel = part.tie
     ? part.tie.kind === "cat" ? names.cat(part.tie.categoryId) : `${names.cat(part.tie.categoryId)} · ${names.sub(part.tie.subId)}`
     : L(lang, "A mano", "By hand");
@@ -669,9 +682,9 @@ function PartRow({ state, env, pf, lang, names, expanded, onToggle }: {
   };
   const removePart = () => {
     confirm({
-      title: L(lang, `Quitar la parte «${part.name}»`, `Remove the part "${part.name}"`),
-      body: L(lang, "La parte sale del sobre con sus subpartes. El cambio queda en el registro.", "The part leaves the envelope with its subparts. The change stays in the record."),
-      yes: L(lang, "Quitar la parte", "Remove the part"),
+      title: L(lang, `Quitar el tipo «${part.name}»`, `Remove the type "${part.name}"`),
+      body: L(lang, "El tipo sale del plan con sus clases. El cambio queda en el registro.", "The type leaves the plan with its classes. The change stays in the record."),
+      yes: L(lang, "Quitar el tipo", "Remove the type"),
       run: () => patchEnv(
         (e) => ({ ...e, parts: e.parts.filter((p) => p.id !== part.id) }),
         makeEvent(env, "part-removed", { at: today, partId: part.id, partName: part.name }),
@@ -679,11 +692,62 @@ function PartRow({ state, env, pf, lang, names, expanded, onToggle }: {
       ),
     });
   };
+  /* MOVER (orden de Oscar, 2026-12-20): el tipo o la clase se van a
+   * otra categoría sin recrearlos; mover no pide ventana porque se
+   * deshace moviendo de vuelta — la ventana es solo para el
+   * nacimiento de un plan, que sí crea algo. */
+  const [movePick, setMovePick] = useState(false);
+  const [flyPop, setFlyPop] = useState(false);
+  const [moveSubPick, setMoveSubPick] = useState<
+    | { sub: EnvelopeSub; stage: "cat" }
+    | { sub: EnvelopeSub; stage: "part"; destEnv: Envelope }
+    | null
+  >(null);
+  const planOfCat = (catId: string) => liveEnvelopesOf(state).find((e) => e.categoryId === catId);
+  const catMark = (c: (typeof state.structure.categories)[number]) => (
+    <PiecePlate small color={categoryColor(c.id, c.color)} icon={namedIconFor(c)} />
+  );
+  const moveCatItems = state.structure.categories
+    .filter((c) => {
+      if (c.hidden || c.id === env.categoryId) return false;
+      const p = planOfCat(c.id);
+      return !p || p.currency === env.currency;
+    })
+    .map((c) => ({
+      id: c.id,
+      label: planOfCat(c.id) ? names.cat(c.id) : `${names.cat(c.id)} · ${L(lang, "sin plan", "no plan")}`,
+      mark: catMark(c),
+      color: categoryColor(c.id, c.color),
+      group: c.group,
+    }));
+  const catGroups = [
+    { id: "fixed", label: L(lang, "Fijos", "Fixed") },
+    { id: "variable", label: L(lang, "Variables", "Variable") },
+  ];
+  const doMovePart = (catId: string) => {
+    const go = () => {
+      commit((s) => movePartToCategory(s, env.id, part.id, catId, names.cat(catId), today), part.name);
+      setMovePick(false);
+    };
+    if (planOfCat(catId)) { go(); return; }
+    confirm({
+      title: L(lang, `Mover «${part.name}» a ${names.cat(catId)}`, `Move "${part.name}" to ${names.cat(catId)}`),
+      body: L(lang, `${names.cat(catId)} no tiene plan: nace uno con las fechas de este plan, y el tipo llega con sus clases.`, `${names.cat(catId)} has no plan: one is born with this plan's dates, and the type arrives with its classes.`),
+      yes: L(lang, "Mover", "Move"),
+      run: go,
+    });
+  };
+  const subDestCats = state.structure.categories.filter((c) => {
+    if (c.hidden) return false;
+    const p = planOfCat(c.id);
+    if (!p || p.currency !== env.currency || p.parts.length === 0) return false;
+    return p.id === env.id ? p.parts.length > 1 : true;
+  });
   const removeSub = (subId: string, subNameStr: string) => {
     confirm({
-      title: L(lang, `Quitar la subparte «${subNameStr}»`, `Remove the subpart "${subNameStr}"`),
-      body: L(lang, "La subparte sale de su parte. El cambio queda en el registro.", "The subpart leaves its part. The change stays in the record."),
-      yes: L(lang, "Quitar la subparte", "Remove the subpart"),
+      title: L(lang, `Quitar la clase «${subNameStr}»`, `Remove the class "${subNameStr}"`),
+      body: L(lang, "La clase sale de su tipo. El cambio queda en el registro.", "The class leaves its type. The change stays in the record."),
+      yes: L(lang, "Quitar la clase", "Remove the class"),
       run: () => patchEnv(
         (e) => ({ ...e, parts: e.parts.map((p) => (p.id === part.id ? { ...p, subs: p.subs.filter((x) => x.id !== subId) } : p)) }),
         makeEvent(env, "part-removed", { at: today, partId: part.id, partName: part.name, subId, subName: subNameStr }),
@@ -702,25 +766,56 @@ function PartRow({ state, env, pf, lang, names, expanded, onToggle }: {
            * conteo») — apreciación ciega de la 948, clase 15. */}
           {part.tie ? <span className="sob-part-tie">{tieLabel}</span> : null}
         </button>
-        <TapAmount minor={part.amountMinor} currency={env.currency} lang={lang} onSave={savePartAmount} />
+        {/* La luciérnaga del tope (Oscar, 2026-12-20): el monto
+            de arriba a la derecha no se explica solo — es el
+            único número de la fila sin nombre — así que lleva
+            su luciérnaga, mucho más pequeña que la de Central,
+            y al tocarla dice qué es. El número sigue siendo el
+            toque que edita; la luciérnaga es su propio botón. */}
+        <span className="sob-amt-fly">
+          <TapAmount minor={part.amountMinor} currency={env.currency} lang={lang} onSave={savePartAmount} />
+          <button type="button" className="sob-fly-btn" aria-label={L(lang, "Qué es este monto", "What this amount is")} aria-expanded={flyPop} onClick={() => setFlyPop((v) => !v)}><i className="sob-fly" aria-hidden /></button>
+        </span>
         {expanded ? <ChevronDown aria-hidden className="sob-chev" /> : <ChevronRight aria-hidden className="sob-chev" />}
       </div>
+      {flyPop ? (
+        <span className="sob-fly-pop" role="note">
+          {L(lang, `El tope de ${part.name} en este plan: su monto asignado. Toca el número para cambiarlo.`, `The cap for ${part.name} in this plan: its assigned amount. Tap the number to change it.`)}
+        </span>
+      ) : null}
       {pf.spentMinor !== null ? (
-        <>
-          <div className="bud-track" aria-hidden><b style={{ width: `${Math.max(2, pct)}%`, background: color }} /></div>
-          <p className="bud-figs">
-            <span className="bud-fig">{L(lang, "Llevas", "You've spent")} <b className="num">{formatMoney(pf.spentMinor, env.currency, lang)}</b></span>
-            <span className="bud-fig">{L(lang, "de", "of")} <b className="num">{formatMoney(part.amountMinor, env.currency, lang)}</b></span>
-            {pf.overMinor > 0
-              ? <span className="bud-fig">{L(lang, "pasado por", "over by")} <b className="num">{formatMoney(pf.overMinor, env.currency, lang)}</b></span>
-              : <span className="bud-fig">{L(lang, "te quedan", "you have left")} <b className="num">{formatMoney(pf.leftMinor, env.currency, lang)}</b></span>}
-          </p>
-        </>
+        /* El tipo en Estudio se presenta a su manera (Oscar,
+           2026-12-20): no la tarjeta de Central repetida — su
+           proporción vive en un ANILLO con su porcentaje, y la
+           banda lleva solo dos celdas, llevas y te quedan: el
+           tope ya se declara arriba a la derecha de la fila,
+           donde a Oscar le gusta, y no se repite en el centro. */
+        <div className="sob-tipo-row">
+          <span className="sob-ring" aria-hidden>
+            <svg viewBox="0 0 44 44">
+              <circle className="sob-ring-track" cx="22" cy="22" r="18" />
+              <circle className="sob-ring-arc" cx="22" cy="22" r="18" stroke={color} strokeDasharray={`${(pct / 100) * 113.1} 113.1`} />
+            </svg>
+            <i>{Math.round(pct)}%</i>
+          </span>
+          <div className="sob-figs">
+            <span className="sob-cell"><b className="num">{formatMoney(pf.spentMinor, env.currency, lang)}</b><i>{L(lang, "llevas", "spent")}</i></span>
+            <span className="sob-cell"><b className="num">{formatMoney(pf.overMinor > 0 ? -pf.overMinor : pf.leftMinor, env.currency, lang)}</b><i>{L(lang, "te quedan", "you have left")}</i></span>
+          </div>
+        </div>
       ) : (
         <p className="bud-figs"><span className="bud-fig">{L(lang, "A mano: guarda su monto, sin conteo.", "By hand: it keeps its amount, no count.")}</span></p>
       )}
       {expanded ? (
         <div className="sob-part-body">
+          {/* EL ENVOLTORIO DEL TIPO ABIERTO (Oscar, 2026-12-20):
+              cada zona con su borde, para que se vea dónde termina
+              qué. La lista de clases y su resto viven en UNA bandeja
+              (el resto es el pie de la lista, no una caja suelta
+              entre la lista y el formulario); el formulario de la
+              clase nueva lleva la suya; la atadura y las acciones
+              cierran, cada una en su sitio. */}
+          <div className="sob-subs">
           {pf.subs.map((sf) => (
             <div key={sf.sub.id} className="sob-sub-row">
               <span className="sob-sub-name">{sf.sub.name}{(() => {
@@ -738,15 +833,17 @@ function PartRow({ state, env, pf, lang, names, expanded, onToggle }: {
               ) : (
                 <span className="sob-sub-figs num"><TapAmount minor={sf.sub.amountMinor} currency={env.currency} lang={lang} onSave={(m) => saveSubAmount(sf.sub.id, sf.sub.name, sf.sub.amountMinor, m)} /></span>
               )}
-              <button type="button" className="sob-x" aria-label={L(lang, "Quitar la subparte", "Remove the subpart")} onClick={() => removeSub(sf.sub.id, sf.sub.name)}><X aria-hidden /></button>
+              <button type="button" className="sob-x" aria-label={L(lang, "Mover la clase", "Move the class")} onClick={() => setMoveSubPick({ sub: sf.sub, stage: "cat" })}><ArrowLeftRight aria-hidden /></button>
+              <button type="button" className="sob-x" aria-label={L(lang, "Quitar la clase", "Remove the class")} onClick={() => removeSub(sf.sub.id, sf.sub.name)}><X aria-hidden /></button>
             </div>
           ))}
           <div className="sob-unassigned is-inner">
-            <span>{L(lang, "Sin repartir dentro de la parte", "Unassigned inside the part")}</span>
+            <span>{L(lang, "Sin repartir dentro del tipo", "Unassigned inside the type")}</span>
             <b className="num">{pf.unassignedMinor >= 0 ? formatMoney(pf.unassignedMinor, env.currency, lang) : `${L(lang, "de más por", "over by")} ${formatMoney(-pf.unassignedMinor, env.currency, lang)}`}</b>
           </div>
+          </div>
           <div className="sob-add-sub">
-            <input className="field sob-add-name" value={subName} onChange={(e) => setSubName(e.target.value)} placeholder={L(lang, "Nueva subparte", "New subpart")} />
+            <input className="field sob-add-name" value={subName} onChange={(e) => setSubName(e.target.value)} placeholder={L(lang, "Nueva clase", "New class")} />
             <input className="field num sob-add-amt" inputMode="decimal" value={subAmt} onChange={(e) => setSubAmt(e.target.value)} placeholder="0.00" />
             <TiePick
               state={state} lang={lang} names={names} value={subTie}
@@ -759,7 +856,7 @@ function PartRow({ state, env, pf, lang, names, expanded, onToggle }: {
             <button type="button" className="bud-quiet-btn" data-anchor="sobre-add-sub" onClick={addSub}>{L(lang, "Añadir", "Add")}</button>
           </div>
           <div className="sob-part-tie-edit">
-            <span className="lab-head">{L(lang, "Atadura de la parte", "The part's tie")}</span>
+            <span className="lab-head">{L(lang, "Atadura del tipo", "The type's tie")}</span>
             <TiePick
               state={state} lang={lang} names={names} value={part.tie}
               onChange={(tie) => patchEnv(
@@ -772,8 +869,54 @@ function PartRow({ state, env, pf, lang, names, expanded, onToggle }: {
               envCurrency={env.currency}
             />
           </div>
-          <button type="button" className="sob-remove" onClick={removePart}><Trash2 aria-hidden />{L(lang, "Quitar la parte", "Remove the part")}</button>
+          <div className="sob-part-actions">
+            <button type="button" className="sob-move" onClick={() => setMovePick(true)}><ArrowLeftRight aria-hidden />{L(lang, "Mover el tipo", "Move the type")}</button>
+            <button type="button" className="sob-remove" onClick={removePart}><Trash2 aria-hidden />{L(lang, "Quitar el tipo", "Remove the type")}</button>
+          </div>
         </div>
+      ) : null}
+      {movePick ? (
+        <PickSheet
+          test="sobre-move-cat"
+          icon={<ArrowLeftRight aria-hidden />}
+          title={L(lang, "Mover el tipo a…", "Move the type to…")}
+          value=""
+          items={moveCatItems}
+          groups={catGroups}
+          onClose={() => setMovePick(false)}
+          onPick={(id) => doMovePart(id)}
+        />
+      ) : null}
+      {moveSubPick?.stage === "cat" ? (
+        <PickSheet
+          test="sobre-move-sub-cat"
+          icon={<ArrowLeftRight aria-hidden />}
+          title={L(lang, "Mover la clase a…", "Move the class to…")}
+          value=""
+          items={subDestCats.map((c) => ({ id: c.id, label: names.cat(c.id), mark: catMark(c), color: categoryColor(c.id, c.color), group: c.group }))}
+          groups={catGroups}
+          onClose={() => setMoveSubPick(null)}
+          onPick={(id) => {
+            const p = planOfCat(id);
+            if (p) setMoveSubPick({ sub: moveSubPick.sub, stage: "part", destEnv: p });
+          }}
+        />
+      ) : null}
+      {moveSubPick?.stage === "part" ? (
+        <PickSheet
+          test="sobre-move-sub-part"
+          icon={<ArrowLeftRight aria-hidden />}
+          title={L(lang, "¿A qué tipo?", "To which type?")}
+          value=""
+          items={moveSubPick.destEnv.parts
+            .filter((p) => !(moveSubPick.destEnv.id === env.id && p.id === part.id))
+            .map((p) => ({ id: p.id, label: p.name, mark: <PiecePlate small color={envelopeColor(moveSubPick.destEnv.id)} icon="Split" />, color: envelopeColor(moveSubPick.destEnv.id) }))}
+          onClose={() => setMoveSubPick(null)}
+          onPick={(id) => {
+            commit((s) => moveSubToPart(s, env.id, part.id, moveSubPick.sub.id, moveSubPick.destEnv.id, id, today), moveSubPick.sub.name);
+            setMoveSubPick(null);
+          }}
+        />
       ) : null}
     </div>
   );
@@ -813,8 +956,8 @@ export function SobreCard({ env }: { env: Envelope }) {
       {env.state === "live" ? (
         <button type="button" className="bud-quiet-btn" data-anchor="sobre-close-now" onClick={() => confirm({
           title: L(lang, `Cerrar «${env.name}» ahora`, `Close "${env.name}" now`),
-          body: L(lang, "El sobre se cierra con su resumen sellado: lo planeado contra lo gastado, parte por parte. Un sobre cerrado no se reabre; para seguir, úsalo como base.", "The envelope closes with its sealed summary: planned against spent, part by part. A closed envelope does not reopen; to go on, use it as a base."),
-          yes: L(lang, "Cerrar el sobre", "Close the envelope"),
+          body: L(lang, "El plan se cierra con su resumen sellado: lo planeado contra lo gastado, tipo por tipo. Un plan cerrado no se reabre; para seguir, úsalo como base.", "The plan closes with its sealed summary: planned against spent, type by type. A closed plan does not reopen; to go on, use it as a base."),
+          yes: L(lang, "Cerrar el plan", "Close the plan"),
           run: () => patchEnv(
             (e) => ({ ...e, state: "closed", close: sealClose(state, e, today) }),
             makeEvent(env, "closed", { at: today }),
@@ -835,7 +978,7 @@ export function SobreCard({ env }: { env: Envelope }) {
     return (
       <div className="sob-env is-closed" data-anchor="sobre-card">
         <div className="sob-env-head">
-          <PiecePlate small color={color} icon="MailOpen" />
+          <PiecePlate small color={color} icon="Split" />
           <span className="sob-env-title">{env.name}</span>
           <span className="sob-env-range">{fmtRange(lang, env.from, env.to)} · {L(lang, "cerrado", "closed")}</span>
         </div>
@@ -864,6 +1007,8 @@ export function SobreCard({ env }: { env: Envelope }) {
 
   const fig: EnvelopeFigure = envelopeFigure(state, env);
   const allocPct = env.totalMinor > 0 ? Math.min(100, (fig.allocatedMinor / env.totalMinor) * 100) : 0;
+  const repartoCompleto = fig.unassignedMinor === 0 && fig.allocatedMinor > 0;
+
   const shownParts = showAll ? fig.parts : fig.parts.slice(0, 4);
   const saveDates = () => {
     if (!editDates || editDates.from > editDates.to) return;
@@ -900,7 +1045,7 @@ export function SobreCard({ env }: { env: Envelope }) {
   return (
     <div className="sob-env" data-anchor="sobre-card">
       <div className="sob-env-head">
-        <PiecePlate small color={color} icon="MailOpen" />
+        <PiecePlate small color={color} icon="Split" />
         {editName !== null ? (
           <input
             className="field sob-env-name-in" autoFocus value={editName}
@@ -920,23 +1065,60 @@ export function SobreCard({ env }: { env: Envelope }) {
         ) : (
           <button type="button" className="sob-env-range" onClick={() => setEditDates({ from: env.from, to: env.to })}>{fmtRange(lang, env.from, env.to)}</button>
         )}
-        <span className="sob-env-total">{L(lang, "Total", "Total")} <TapAmount minor={env.totalMinor} currency={env.currency} lang={lang} onSave={(minor) => patchEnv((e) => ({ ...e, totalMinor: minor }), makeEvent(env, "total", { at: today, fromMinor: env.totalMinor, toMinor: minor }), env.name)} /></span>
       </div>
       {dateWarn ? <p className="sob-warn">{dateWarn}</p> : null}
-      {/* La barra de REPARTO: su oficio es cuánto del total ya tiene
-          parte, no cuánto se gastó — por eso viste trama rayada y su
-          rótulo, nunca el color solo (clase 11). */}
-      <div className="sob-alloc" aria-hidden>
-        <div className="sob-alloc-fill" style={{ width: `${allocPct}%`, background: `repeating-linear-gradient(45deg, ${color} 0 6px, transparent 6px, transparent 12px)` }} />
+      {/* LA CABEZA DEL PLAN, rehecha (Oscar, 2026-12-20: «esta
+          parte es la que mas necesita ayuda»). La cabeza habla
+          ahora el idioma gráfico de sus tipos: un ANILLO con la
+          parte gastada del total, y a su lado las cifras en
+          orden — el Total primero (se toca y se edita, como
+          siempre) y debajo, en una línea quieta, llevas y te
+          quedan. La barra del reparto queda solo para su propio
+          hecho, lo repartido: vive mientras falte repartir y
+          muere cuando el reparto se completa, como la bandeja
+          (regla 6). Su historia: la barra rayada murió en dos
+          pasadas ciegas por vestir lo completo con la forma de
+          lo inacabado (clase 18); la línea «Repartido…» murió
+          por repetir el total y desplazar a «Llevas» (clases
+          15 y 9); la barra sólida plena de aquella forma cede
+          hoy su sitio al anillo por la palabra de Oscar. */}
+      {/* LA CABEZA ASENTADA (Oscar, 2026-12-20): su anillo
+          grande y su banda de dos celdas bajo el Total. Pasó
+          por el rectángulo, la barra segmentada y la vista
+          tipográfica, y Oscar volvió a ESTA con su captura en
+          la mano: «decidí que se quedara así porque se lee
+          mejor en vertical». No se reabre sin su palabra. */}
+      <div className="sob-head-row">
+        {fig.spentMinor !== null ? (
+          <span className="sob-ring is-plan" aria-hidden>
+            <svg viewBox="0 0 52 52">
+              <circle className="sob-ring-track" cx="26" cy="26" r="21" />
+              <circle className="sob-ring-arc" cx="26" cy="26" r="21" stroke={color} strokeDasharray={`${((fig.spentMinor / env.totalMinor) * 100 / 100) * 131.9} 131.9`} />
+            </svg>
+            <i>{Math.round(Math.min(100, env.totalMinor > 0 ? (fig.spentMinor / env.totalMinor) * 100 : 0))}%</i>
+          </span>
+        ) : null}
+        <div className="sob-head-figs">
+          <span className="sob-env-total">{L(lang, "Total", "Total")} <TapAmount minor={env.totalMinor} currency={env.currency} lang={lang} onSave={(minor) => patchEnv((e) => ({ ...e, totalMinor: minor }), makeEvent(env, "total", { at: today, fromMinor: env.totalMinor, toMinor: minor }), env.name)} /></span>
+          {fig.spentMinor !== null ? (
+            <div className="sob-figs is-head">
+              <span className="sob-cell"><b className="num">{formatMoney(fig.spentMinor, env.currency, lang)}</b><i>{L(lang, "llevas", "spent")}</i></span>
+              <span className="sob-cell"><b className="num">{formatMoney(env.totalMinor - fig.spentMinor, env.currency, lang)}</b><i>{L(lang, "te quedan", "you have left")}</i></span>
+            </div>
+          ) : null}
+        </div>
       </div>
-      <p className="sob-alloc-label num">
-        {L(lang, "Repartido", "Allocated")} {formatMoney(fig.allocatedMinor, env.currency, lang)} {L(lang, "de", "of")} {formatMoney(env.totalMinor, env.currency, lang)}
-        {" · "}{L(lang, "llevas", "you've spent")} {formatMoney(fig.spentMinor, env.currency, lang)}
-      </p>
-      <div className="sob-unassigned">
-        <span>{fig.unassignedMinor >= 0 ? L(lang, "Sin repartir", "Unassigned") : L(lang, "Repartido de más", "Over-allocated")}</span>
-        <b className="num">{formatMoney(Math.abs(fig.unassignedMinor), env.currency, lang)}</b>
-      </div>
+      {!repartoCompleto ? (
+        <div className="sob-alloc" aria-hidden style={{ background: `color-mix(in oklab, ${color} 13%, rgba(127, 127, 127, .18))` }}>
+          <div className="sob-alloc-fill" style={{ width: `${allocPct}%`, background: color }} />
+        </div>
+      ) : null}
+      {fig.unassignedMinor !== 0 ? (
+        <div className="sob-unassigned">
+          <span>{fig.unassignedMinor > 0 ? L(lang, "Sin repartir", "Unassigned") : L(lang, "Repartido de más", "Over-allocated")}</span>
+          <b className="num">{formatMoney(Math.abs(fig.unassignedMinor), env.currency, lang)}</b>
+        </div>
+      ) : null}
       <div className="sob-parts-list">
         {shownParts.map((pf) => (
           <PartRow key={pf.part.id} state={state} env={env} pf={pf} lang={lang} names={names} expanded={openPart === pf.part.id} onToggle={() => setOpenPart((cur) => (cur === pf.part.id ? null : pf.part.id))} />
@@ -952,7 +1134,7 @@ export function SobreCard({ env }: { env: Envelope }) {
       {addingPart ? (
         <div className="sob-add-part">
           <div className="sob-part-line">
-            <input className="field sob-part-name" value={npName} onChange={(e) => setNpName(e.target.value)} placeholder={L(lang, "Nombre de la parte", "Part name")} />
+            <input className="field sob-part-name" value={npName} onChange={(e) => setNpName(e.target.value)} placeholder={L(lang, "Nombre del tipo", "Type name")} />
             <input className="field num sob-part-amt" inputMode="decimal" value={npAmt} onChange={(e) => setNpAmt(e.target.value)} placeholder="0.00" />
           </div>
           <TiePick
@@ -970,7 +1152,7 @@ export function SobreCard({ env }: { env: Envelope }) {
         </div>
       ) : (
         <button type="button" className="sob-add-line" data-anchor="sobre-add-part-door" onClick={() => setAddingPart(true)}>
-          <Plus aria-hidden />{L(lang, "Añadir una parte", "Add a part")}
+          <Plus aria-hidden />{L(lang, "Añadir un tipo", "Add a type")}
         </button>
       )}
       <CambiosFold state={state} env={env} lang={lang} />
@@ -1015,39 +1197,98 @@ export function SobresFold() {
     .map((cid) => ({ cid, envs: all.filter((e) => e.categoryId === cid) }))
     .filter((g) => g.envs.length);
   const sueltos = all.filter((e) => !e.categoryId || !catOrder.includes(e.categoryId));
+  /* La banda de trabajo del pliegue (Oscar, 2026-12-20): bajo
+   * la línea de «Planes» vive algo DIFERENTE a la tarjeta, y
+   * la banda TRABAJA — lleva el conteo de los planes vivos,
+   * su agregado cuando suma información nueva (con dos o más
+   * planes de una moneda: lo llevado contra el total junto,
+   * con su barra; con uno solo, esas cifras ya viven en su
+   * tarjeta y no se repiten) y la puerta de crear el plan.
+   * La puerta vivía al pie del pliegue desde la apreciación
+   * ciega de la 948, que la bajó de la CABEZA porque allí se
+   * encaramaba sobre la ayuda; la banda no es la cabeza, y la
+   * orden de hoy la asienta aquí: una sola puerta, en la banda. */
+  const aggCur = live.length > 1 && live.every((e) => e.currency === live[0].currency) ? live[0].currency : null;
+  const aggSpent = aggCur ? live.reduce((a, e) => a + (envelopeFigure(state, e).spentMinor ?? 0), 0) : null;
+  const aggTotal = aggCur ? live.reduce((a, e) => a + e.totalMinor, 0) : null;
   return (
     <section className="card bud-card is-study sob-fold" data-anchor="sobres-fold">
       <div className="bud-head">
-        <MailOpen aria-hidden />
-        <h2 className="serif">{L(lang, "Sobres", "Envelopes")}</h2>
+        <Split aria-hidden />
+        <h2 className="serif">{L(lang, "Planes", "Plans")}</h2>
         <span className="bud-head-actions">
           <Hint topic="sobres" />
         </span>
       </div>
+      <div className="sob-fold-sum">
+        <div className="sob-fold-row">
+          {all.length ? (
+            <span className="sob-fold-count">
+              {live.length === 1 ? L(lang, "1 plan vivo", "1 live plan") : live.length > 1 ? `${live.length} ${L(lang, "planes vivos", "live plans")}` : L(lang, "Sin planes vivos", "No live plans")}
+              {aggSpent !== null && aggTotal !== null && aggCur ? (<> · {L(lang, "llevas", "spent")} <b className="num">{formatMoney(aggSpent, aggCur, lang)}</b> {L(lang, "de", "of")} <b className="num">{formatMoney(aggTotal, aggCur, lang)}</b></>) : null}
+            </span>
+          ) : <span className="sob-fold-count" />}
+          <button type="button" className="sob-fold-new" data-anchor="sobre-create-door" onClick={() => setCreating(true)}>
+            <Plus aria-hidden />{L(lang, "Crear un plan", "Create a plan")}
+          </button>
+        </div>
+        {aggSpent !== null && aggTotal !== null && aggTotal > 0 ? (
+          <div className="sob-fold-bar" aria-hidden><b style={{ width: `${Math.min(100, Math.max(2, Math.round((aggSpent / aggTotal) * 100)))}%` }} /></div>
+        ) : null}
+      </div>
       {!all.length ? (
         <p className="bud-empty">
           {L(lang,
-            "Todavía no tienes sobres. Un sobre vive bajo una categoría y sigue su total o sus partes, con sus fechas.",
-            "You have no envelopes yet. An envelope lives under a category and follows its total or its parts, with its dates.")}
+            "Todavía no tienes planes. Un plan vive bajo una categoría y sigue su total o sus tipos, con sus fechas.",
+            "You have no plans yet. A plan lives under a category and follows its total or its types, with its dates.")}
         </p>
       ) : null}
-      {grouped.map((g) => (
+      {grouped.map((g) => {
+        const cat = state.structure.categories.find((c) => c.id === g.cid);
+        /* La cabecera de la categoría lleva su descriptor (Oscar,
+         * 2026-12-20): el nombre solo dejaba la banda vacía antes
+         * de la información; de qué va la categoría lo dicen sus
+         * propias subcategorías, con los datos del libro. Sin
+         * subcategorías no hay descriptor que dar y no se nombra
+         * ninguno (regla 6). */
+        const subNames = cat?.subs?.length ? cat.subs.map((s) => names.sub(s.id)) : [];
+        return (
         <div key={g.cid} className="sob-cat-group">
           <div className="sob-cat-head">
-            <PiecePlate small color={categoryColor(g.cid, state.structure.categories.find((c) => c.id === g.cid)?.color)} icon={namedIconFor(state.structure.categories.find((c) => c.id === g.cid)!)} />
-            <span>{names.cat(g.cid)}</span>
+            {/* El formato de la casa (Oscar, 2026-12-20): la
+                placa ENMARCA al título y a su descriptor juntos
+                — se estira a la altura del par y el glifo queda
+                centrado dentro del marco. Mis dos formas
+                anteriores (la placa centrada en el bloque, la
+                placa en la línea del título con el descriptor a
+                todo el ancho) quedaron fuera por su palabra.
+                El descriptor no es texto suelto: cada nombre de
+                la categoría lleva su pastilla (Oscar, 2026-12-20:
+                «se ve suelto el texto») — la fila de pastillas
+                es un conjunto diseñado, no un párrafo colgando. */}
+            <PiecePlate color={categoryColor(g.cid, cat?.color)} icon={cat ? namedIconFor(cat) : "Split"} />
+            <div className="sob-cat-text">
+              <span className="sob-cat-name">{names.cat(g.cid)}</span>
+              {subNames.length ? (
+                <span className="sob-cat-tags">{subNames.map((n) => <span key={n} className="sob-cat-tag">{n}</span>)}</span>
+              ) : null}
+            </div>
           </div>
+          {/* El tallo (Oscar, 2026-12-20): entre la categoría
+              y su plan había una brecha — la cabeza flotaba y
+              la tarjeta empezaba huérfana. Una línea fina en el
+              color de la categoría baja desde su placa hasta el
+              borde de la tarjeta: la conexión se muestra, y es
+              sutil. */}
+          {g.envs.length ? <span className="sob-stem" style={{ background: categoryColor(g.cid, cat?.color) }} aria-hidden /> : null}
           {g.envs.map((env) => <SobreCard key={env.id} env={env} />)}
         </div>
-      ))}
+        );
+      })}
       {sueltos.map((env) => <SobreCard key={env.id} env={env} />)}
-      {/* La puerta de crear vive como línea al pie del pliegue, no
-       * como pastilla en la cabeza: en la cabeza se encaramaba
-       * sobre la ayuda y las piezas del pliegue (apreciación
-       * ciega de la 948, clase 5). */}
-      <button type="button" className="sob-add-line" data-anchor="sobre-create-door" onClick={() => setCreating(true)}>
-        <Plus aria-hidden />{L(lang, "Crear un sobre", "Create an envelope")}
-      </button>
+      {/* La puerta de crear vive en la banda de trabajo del
+       * pliegue (Oscar, 2026-12-20); la línea del pie se retiró
+       * — una sola puerta. */}
       {creating ? <SobreCreateSheet birthKind="created" onClose={() => setCreating(false)} /> : null}
     </section>
   );
@@ -1070,7 +1311,7 @@ export function SobresChipSection() {
   return (
     <div className="sob-chip" data-anchor="sobres-chip">
       <div className="sob-chip-head">
-        <MailOpen aria-hidden />
+        <Split aria-hidden />
         <span>{L(lang, "Sobres", "Envelopes")}</span>
         <Hint topic="sobres" />
       </div>
@@ -1082,7 +1323,7 @@ export function SobresChipSection() {
              * Estudio, donde se edita: la ✕ era la única puerta
              * y borrar no es editar (Oscar, 1.3.958). */}
             <button type="button" className="sob-chip-go" data-anchor="sobre-chip-go" onClick={goStudy}>
-              <PiecePlate small color={envelopeColor(env.id)} icon="MailOpen" />
+              <PiecePlate small color={envelopeColor(env.id)} icon="Split" />
               <span className="sob-chip-name">{shortName(env.name)}{env.categoryId ? <span className="sob-chip-cat"> · {names.cat(env.categoryId)}</span> : null}</span>
               <span className="sob-chip-left num">{L(lang, "Te quedan", "Left")} {formatMoney(fig.leftMinor, env.currency, lang)}</span>
             </button>
@@ -1091,12 +1332,12 @@ export function SobresChipSection() {
         );
       }) : (
         <button type="button" className="sob-chip-door" data-anchor="sobres-chip-gostudy" onClick={goStudy}>
-          <span>{live.length} {L(lang, "sobres", "envelopes")}</span>
+          <span>{live.length} {L(lang, "planes", "plans")}</span>
           <ChevronRight aria-hidden />
         </button>
       )}
       <button type="button" className="bud-chip-cta bud-add-door" data-anchor="sobre-create-door-chip" onClick={() => setCreating(true)}>
-        {live.length ? L(lang, "Crear otro sobre", "Create another envelope") : L(lang, "Crear un sobre", "Create an envelope")}
+        {live.length ? L(lang, "Crear otro plan", "Create another plan") : L(lang, "Crear un plan", "Create a plan")}
       </button>
       {creating ? <SobreCreateSheet birthKind="created" onClose={() => setCreating(false)} /> : null}
       {deleting ? <SobreDeleteCard env={deleting} onClose={() => setDeleting(null)} /> : null}
@@ -1137,7 +1378,7 @@ function SobreArchivedCard({ env }: { env: Envelope }) {
   return (
     <article className="arch-card" data-anchor="arch-sobre-card">
       <div className="arch-card-top">
-        <PiecePlate small color={envelopeColor(env.id)} icon="MailOpen" />
+        <PiecePlate small color={envelopeColor(env.id)} icon="Split" />
         <strong className="arch-name">{env.name}</strong>
         <span className="arch-origin">{L(lang, "Sobres", "Envelopes")}</span>
       </div>
@@ -1184,7 +1425,7 @@ export function SobresArchivoGroup({ anyOther }: { anyOther: boolean }) {
       <div className="arch-group-head"><h3>{L(lang, "Presupuestos", "Budgets")}</h3><b>{archived.length}</b></div>
       <p className="arch-meta arch-meta-sub">
         <Lightbulb className="arch-meta-ico" aria-hidden />
-        <span>{L(lang, "Los sobres que archivas viven aquí, con su resumen de cierre.", "The envelopes you archive live here, with their closing summary.")}</span>
+        <span>{L(lang, "Los planes que archivas viven aquí, con su resumen de cierre.", "The plans you archive live here, with their closing summary.")}</span>
       </p>
       {archived.map((env) => <SobreArchivedCard key={env.id} env={env} />)}
     </section>

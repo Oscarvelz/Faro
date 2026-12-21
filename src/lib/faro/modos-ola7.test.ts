@@ -255,7 +255,10 @@ describe("ola7 · la conservación de los campos puertados, fijada por fin", () 
     // como sourceId: el esparcido del guardián no lo resucita.
     // ENMIENDA 1.3.489: la marca de compartido entra con su delete —
     // apagarla en el editor la borra entera, como sourceId.
-    assert.deepEqual(tally, { personId: 1, occasionId: 2, to: 1, sourceId: 1, rc: 1, bookedOn: 1, startedOn: 1, fund: 1, fundHost: 2, autopay: 1, autopayAccountId: 1, split: 1 },
+    // ENMIENDA 1.3.969: el destino en el plan entra con su delete —
+    // dejar el gasto «Sin destino en el plan» borra su partRef entero,
+    // como sourceId: el esparcido del guardián no lo resucita.
+    assert.deepEqual(tally, { personId: 1, occasionId: 2, partRef: 1, to: 1, sourceId: 1, rc: 1, bookedOn: 1, startedOn: 1, fund: 1, fundHost: 2, autopay: 1, autopayAccountId: 1, split: 1 },
       "cada delete de save() es deliberado y nombrado: un delete escondido entre los legítimos borraría su campo en cada edición, en cualquier modo");
   });
 });

@@ -1310,6 +1310,10 @@ html[data-theme="cyberpunk"] .a2-halo { display: none; }
    flat and still, as this wave settled it. */
 html[data-theme="cyberpunk"] .a2-lamp { fill: #fcee0a; filter: none; r: 7px; }
 html[data-theme="cyberpunk"] .a2-tower.is-short .a2-lamp { fill: #ff003c; }
+/* El haz del estado corto, en la pintura plana del tema: el mismo
+   rojo de su lámpara corta (Oscar, 2026-12-20: la luz presente y
+   roja cuando los números son rojos). */
+html[data-theme="cyberpunk"] .a2-tower.is-short .a2-beam path { fill: #ff003c; }
 html[data-theme="cyberpunk"] .a2-lantern { fill: #201b16; stroke: #f2eee3; stroke-width: 1.5px; }
 html[data-theme="cyberpunk"] .a2-mullion { stroke: #a79e8d; stroke-width: 1px; }
 html[data-theme="cyberpunk"] .a2-gallery { fill: #201b16; stroke: #3a332a; stroke-width: 1px; }

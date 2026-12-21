@@ -267,6 +267,39 @@ describe("sobre · el peso de la cuenta (la cura del lag no se deshace)", () => 
   });
 });
 
+describe("sobre · la ruta B: el gasto nombra su tipo y su clase (Oscar, 2026-12-20)", () => {
+  it("una clase sin atadura cuenta lo que se le asienta por nombre, y el destino manda sobre la atadura", () => {
+    const ledger = fixture();
+    const env = viaje();
+    env.parts[1].subs = [
+      { id: "s-recuerdos", name: "Recuerdos", amountMinor: 5000 },
+      { id: "s-vuelos", name: "Vuelos", amountMinor: 7000 },
+    ];
+    ledger.envelopes = [env];
+    ledger.months["2026-12"].lines.push(
+      line({ id: "r1", kind: "expense-variable" as LineKind, concept: "Imán", amountMinor: 2750, categoryId: FOOD, subId: DESPENSA, bookedOn: "2026-12-08", partRef: { envId: "sobre1", partId: "p-gustos", subId: "s-recuerdos" } }),
+      line({ id: "r2", kind: "expense-variable" as LineKind, concept: "Tour", amountMinor: 1000, categoryId: FOOD, subId: "", bookedOn: "2026-12-09", partRef: { envId: "sobre1", partId: "p-gustos" } }),
+    );
+    const f = envelopeFigure(ledger, env);
+    const gustos = f.parts[1];
+    assert.equal(gustos.spentMinor, 3750, "el tipo sin atadura cuenta lo asentado a su nombre (2750 + 1000)");
+    assert.equal(gustos.subs[0].spentMinor, 2750, "la clase cuenta su línea asentada");
+    assert.equal(gustos.subs[0].leftMinor, 2250, "a la clase le quedan 2250 de 5000");
+    assert.equal(gustos.subs[1].spentMinor, null, "la clase sin atadura y sin asientos sigue a mano: no finge conteo");
+    assert.equal(f.parts[0].spentMinor, 15000, "la parte atada no roba las líneas asentadas a otro destino (12000 + 3000)");
+    assert.equal(f.spentMinor, 15000 + 3750 + 15000, "el total del plan suma tipos, una sola vez");
+  });
+  it("la línea con destino sobrevive a la puerta de carga del libro", () => {
+    const ledger = fixture();
+    ledger.months["2026-12"].lines.push(
+      line({ id: "r9", kind: "expense-variable" as LineKind, concept: "Imán", amountMinor: 100, categoryId: FOOD, subId: DESPENSA, bookedOn: "2026-12-08", partRef: { envId: "sobre1", partId: "p-gustos", subId: "s-recuerdos" } }),
+    );
+    const back = JSON.parse(JSON.stringify(ledger)) as LedgerState;
+    assert.equal(isLedgerDeep(back), true, "el libro con destinos pasa la puerta");
+    assert.equal(back.months["2026-12"].lines.find((l) => l.id === "r9")?.partRef?.subId, "s-recuerdos", "el destino llega entero");
+  });
+});
+
 describe("sobre · la recarga del libro", () => {
   it("crear, guardar, cerrar y reabrir: el sobre sigue ahí entero", () => {
     const ledger = fixture();

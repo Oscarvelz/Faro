@@ -63,11 +63,102 @@
 .bud-row { padding: 10px 2px 9px; border-top: 1px solid var(--line, rgba(127, 127, 127, 0.18)); }
 .bud-row:first-child { border-top: none; }
 .bud-top { display: flex; align-items: center; gap: 8px; }
+/* LA DISTANCIA DE LA AYUDA, fijada por Oscar (2026-12-20):
+ * la deseable es la de la cabeza de la tarjeta madre — 5px de
+ * la palabra a la caja de la ayuda, medidos en el banco. La
+ * fila sumaba el hueco flex de 8px y el margen de la casa de
+ * 5px: 13px medidos. El margen que la deja en 5px es -3px
+ * (8 del hueco menos 3); la primera cura puso -8px y la dejó
+ * en 0, medido y corregido en la misma tarde. La regla lleva
+ * la especificidad que vence a la ley global (0,4,0). */
+.bud-row .bud-top .hint:not(.is-field):not(.is-corner):not(.is-lens) { margin-left: -3px; }
 .bud-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .bud-name { font-weight: 600; font-size: 15px; }
-.bud-track { height: 8px; border-radius: 999px; background: var(--line, rgba(127, 127, 127, 0.18)); margin: 8px 0 7px; overflow: hidden; }
-.bud-track b { display: block; height: 100%; border-radius: 999px; }
+/* LA BARRA EN DOS TONOS (Oscar, 2026-12-20: la primera versión
+ * con marcas y rayas se volvió más compleja de lo debido; esta es
+ * la forma simple que se explica sola). La barra es la proporción
+ * y nada más: el color pleno de la categoría es lo que va dentro
+ * de tu tope, el tramo vacío es lo que te queda, y si te pasas, lo
+ * pasado sigue en un tono más hondo del mismo color — se ve cuánto
+ * es el pase sin aprender ninguna marca. El relleno barre el color
+ * de claro a pleno para que no sea un bloque plano. */
+.bud-track { height: 10px; border-radius: 999px; background: color-mix(in oklab, var(--rowc, rgba(127, 127, 127, 0)) 13%, var(--line, rgba(127, 127, 127, 0.18))); margin: 8px 0 7px; overflow: hidden; position: relative; box-shadow: inset 0 1px 2px rgb(0 0 0 / .18); }
+/* LA BARRA ES UNA SOLA PIEZA (Oscar, 2026-12-20: «No lo hagas a
+ * mano. Deja que tu sistema lo haga.»). Un solo elemento y un solo
+ * fondo compuesto: el degradado corta en --capstop — el color pleno
+ * llega hasta el tope y lo pasado sigue en el tinte denso del mismo
+ * color, del mismo material que el track — y un disco radial del
+ * color pleno, centrado en ese mismo punto, le da al tramo pleno
+ * su cabeza redonda, la misma punta de las barras que no se pasan:
+ * el disco es tangente a los bordes, así que la unión no deja
+ * escalón ni muesca. Sin capas de cajas ni encuentros cosidos: el
+ * navegador pinta la unión. Sin pase, --capstop no existe y el
+ * degradado llega pleno al final. */
+.bud-track b { display: block; position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: radial-gradient(circle 5px at var(--capstop, 100%) 50%, var(--rowc, #888) 96%, transparent 100%), linear-gradient(90deg, color-mix(in oklab, var(--rowc, #888) 60%, #ffffff 16%) 0%, var(--rowc, #888) var(--capstop, 100%), color-mix(in oklab, var(--rowc, #888) 42%, transparent) var(--capstop, 100%)); }
 .bud-figs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0; font-size: 13.5px; }
+/* LA FILA COMO TARJETA PROPIA en la chip (Oscar, 2026-12-20): la
+ * fila suelta se veía pobre; cada presupuesto lleva su tarjeta con
+ * la placa e icono de SU categoría, la barra teñida con el color de
+ * la categoría (útil: se lee contra su propio tinte, no contra un
+ * gris ajeno) y las tres cifras en la banda de la casa, cifra sobre
+ * rótulo, como la tarjeta del Archivo que él aprobó. El pase se
+ * sigue diciendo en palabras, sin color de alarma. */
+.bud-row.is-card {
+  border: 1px solid var(--line, rgba(127, 127, 127, 0.18));
+  border-radius: 14px; padding: 12px 13px; margin-top: 10px;
+  background: color-mix(in oklab, var(--fg, #1c1917) 2.5%, transparent);
+}
+.bud-row.is-card:first-child { margin-top: 6px; }
+.bud-row.is-card .bud-track {
+  height: 10px; margin: 10px 0 0;
+  background: color-mix(in oklab, var(--rowc) 15%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--rowc) 22%, transparent);
+}
+/* (La regla que aquí pintaba el relleno de la tarjeta con su
+ * propio degradado de dos paradas murió el 2026-12-20: tapaba el
+ * degradado de una pieza de la regla base y la barra de la tarjeta
+ * nunca enseñó su tramo pasado. Una sola regla pinta todas las
+ * barras de presupuestos.) */
+.bud-band {
+  display: flex; margin-top: 10px;
+  border: 1px solid var(--line, rgba(127, 127, 127, 0.16)); border-radius: 12px;
+  background: color-mix(in oklab, var(--fg, #1c1917) 2%, transparent);
+}
+.bud-cell { flex: 1; min-width: 0; display: grid; gap: 1px; text-align: center; padding: 7px 4px 6px; }
+.bud-cell + .bud-cell { border-left: 1px solid var(--line, rgba(127, 127, 127, 0.16)); }
+.bud-cell b { font-size: 1rem; font-weight: 650; }
+.bud-cell span { font-size: .7rem; color: var(--muted, #57534e); }
+/* EL REPARTO DENTRO DE LA TARJETA (Oscar, 2026-12-20): la puerta
+ * del pliegue lleva el icono de partir y el nombre del reparto; las
+ * partes cuelgan de una espina del color de la categoría sobre su
+ * tinte, y el único segundo nivel cuelga de su parte con más
+ * sangría y espina punteada: otro piso, la misma casa. */
+.bud-parts { margin-top: 10px; border-top: 1px solid var(--line, rgba(127, 127, 127, 0.16)); padding-top: 8px; }
+.bud-parts-door { display: flex; align-items: center; gap: 7px; width: 100%; padding: 4px 2px; background: none; border: 0; cursor: pointer; color: inherit; font: inherit; font-size: .86rem; font-weight: 600; text-align: left; }
+.bud-parts-door > svg { width: 15px; height: 15px; color: var(--rowc); flex: none; }
+.bud-parts-door .fold-chev { width: 16px; height: 16px; margin-left: auto; color: var(--muted, #57534e); flex: none; }
+.bud-parts-n { color: var(--muted, #57534e); font-weight: 500; font-size: .8rem; }
+.bud-parts-list { margin-top: 6px; display: grid; gap: 8px; }
+.bud-part { border-left: 3px solid var(--rowc); background: color-mix(in oklab, var(--rowc) 6%, transparent); border-radius: 0 10px 10px 0; padding: 8px 10px 8px 12px; }
+.bud-part-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.bud-part-name { font-weight: 600; font-size: .92rem; }
+.bud-part-left { font-size: .84rem; color: var(--muted, #57534e); white-space: nowrap; }
+.bud-part-left b { color: var(--fg, #1c1917); font-size: .95rem; }
+.bud-part-track { height: 6px; border-radius: 999px; background: color-mix(in oklab, var(--rowc) 15%, transparent); margin: 6px 0 4px; overflow: hidden; position: relative; }
+.bud-part-track b { display: block; position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: radial-gradient(circle 3px at var(--capstop, 100%) 50%, var(--rowc, #888) 96%, transparent 100%), linear-gradient(90deg, color-mix(in oklab, var(--rowc, #888) 60%, #ffffff 16%) 0%, var(--rowc, #888) var(--capstop, 100%), color-mix(in oklab, var(--rowc, #888) 42%, transparent) var(--capstop, 100%)); }
+.bud-part-sub { margin: 0; font-size: .78rem; color: var(--muted, #57534e); }
+.bud-sub { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 7px 0 1px 12px; padding: 2px 0 2px 10px; border-left: 1px dashed color-mix(in oklab, var(--rowc) 45%, transparent); font-size: .84rem; }
+.bud-sub-name { color: var(--muted, #57534e); }
+.bud-sub-left { font-size: .8rem; color: var(--muted, #57534e); white-space: nowrap; }
+.bud-sub-left b { color: var(--fg, #1c1917); }
+/* LO GUARDADO, CON SU BANDEJA (Oscar, 2026-12-20): el desglose de
+ * lo guardado en presupuestos deja de ser renglones sueltos y vive
+ * en una bandeja propia, cada presupuesto con la placa de su
+ * categoría: se lee como lo importante que es. */
+.qd-held { margin: 4px 0 2px; border: 1px solid var(--line, rgba(127, 127, 127, 0.18)); border-radius: 14px; padding: 2px 12px; background: color-mix(in oklab, var(--fg, #1c1917) 3%, transparent); }
+.qd-held .qd-row { border-top: 1px solid var(--line, rgba(127, 127, 127, 0.14)); }
+.qd-held .qd-row:first-child { border-top: 0; }
+.qd-held-name { display: inline-flex; align-items: center; gap: 8px; font-weight: 550; }
 .bud-fig { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
 .bud-fig b.num { white-space: nowrap; }
 .bud-note { margin: 5px 0 0; font-size: 12.5px; line-height: 1.45; opacity: 0.75; }
@@ -127,34 +218,82 @@
  * debajo de los chips de Ahorros y encima de Tus cuentas. Su color
  * propio es el ámbar; cerrada es una barra profesional de una línea,
  * abierta crece en su mismo lugar y al cerrarse vuelve a la barra. */
+/* LA TARJETA MADRE (Oscar, 2026-12-20: «para la pestaña
+ * principal crea una tarjeta nueva»): la chip deja de ser una
+ * barra y se vuelve una tarjeta entera de Central — su propio
+ * cuerpo con el ámbar de la casa, la cabeza en el formato de
+ * la casa y aire de verdad entre la cabeza y las filas. */
 .bud-chip {
   --bud: #e8a33d;
-  margin-top: 10px;
-  background: color-mix(in oklab, var(--fg, #1c1917) 3%, transparent);
+  position: relative;
+  margin-top: 12px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bud) 5%, transparent), color-mix(in oklab, var(--fg, #1c1917) 3%, transparent) 55%);
   border: 1px solid color-mix(in srgb, var(--bud) 45%, var(--line, rgba(127, 127, 127, 0.35)));
-  border-radius: 16px;
+  border-radius: 20px;
   box-shadow: inset 0 2px 8px rgb(0 0 0 / .13);
   overflow: hidden;
 }
+/* La cabeza de la chip en dos capas (Oscar, 2026-12-20): el botón
+ * que pliega es una capa entera bajo la cara, para que la ayuda «?»
+ * pueda vivir junto al título sin anidar un botón en otro botón.
+ * La cara no toma toques; solo la ayuda los toma. */
 .bud-chip-bar {
-  display: flex; align-items: center; gap: 10px; width: 100%;
-  padding: 11px 13px; background: none; border: 0; cursor: pointer;
-  color: inherit; font: inherit; text-align: left;
+  position: absolute; inset: 0; width: 100%;
+  padding: 0; background: none; border: 0; cursor: pointer;
 }
+.bud-chip-bar:focus-visible { outline: 2px solid var(--accent, #b45309); outline-offset: -2px; }
+.bud-chip-face {
+  display: flex; align-items: stretch; gap: 11px; flex: 1;
+  padding: 13px 10px 13px 14px; pointer-events: none; position: relative;
+}
+.bud-chip-text { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+.bud-chip-titlerow { display: flex; align-items: center; }
+.bud-chip-face .fold-chev { align-self: center; }
+/* La ayuda de la cabeza lleva LA MISMA distancia que las
+ * ayudas de las filas de abajo (Oscar, 2026-12-20: la de
+ * «Presupuestos» estaba demasiado junta; consistencia manda).
+ * Las filas computan con el margen ordinario de la casa, 5px
+ * (la ley global (0,4,0) vence al -4px de .bud-top); aquí el
+ * mismo 5px se declara con (0,5,0) para que ninguna otra
+ * regla lo mueva. La bajada de 1,5px es solo vertical: centra
+ * el medallón en la línea del título. */
+.bud-chip-face .hint:not(.is-field):not(.is-corner):not(.is-lens) { pointer-events: auto; margin-left: 5px; transform: translateY(1.5px); }
+/* El envoltorio de la chip: no recorta (la chip sí, overflow
+ * hidden) y ancla la ventanita de la luciérnaga, que sale arriba de
+ * la cabeza sin cubrir los números de los presupuestos. Con la
+ * ventana abierta el envoltorio se alza sobre las cajas de Ahorros
+ * que la ventana cubre. */
+.bud-chip-wrap { position: relative; }
+.bud-chip-wrap:has(.bud-sum-pop) { z-index: 7; }
+/* CON UN SOLO PRESUPUESTO, la cabeza enseña solo su cifra, sin la
+ * palabra «quedan» (Oscar, 2026-12-20: la palabra está de más y
+ * toma espacio; la cifra sola tampoco se explica, así que lleva su
+ * luciérnaga: al tocar la cifra, una ventanita dice qué es lo que
+ * queda, con las cuentas de ese presupuesto). Con varios, la
+ * cabeza enseña el conteo, que habla por todo lo de adentro. */
+.bud-chip-sum.is-fig { pointer-events: auto; background: none; border: 0; cursor: pointer; font: inherit; color: var(--fg, #1c1917); font-weight: 650; font-size: .98rem; display: inline-flex; align-items: flex-start; gap: 3px; padding: 0; }
+.bud-fly { width: 5px; height: 5px; border-radius: 50%; background: var(--bud); box-shadow: 0 0 5px 1px color-mix(in oklab, var(--bud) 55%, transparent); margin-top: 2px; flex: none; }
+/* La ventanita de la luciérnaga sale ARRIBA de la cabeza (Oscar,
+ * 2026-12-20): abajo cubría los números de los presupuestos; arriba
+ * no cubre nada de esta tarjeta. */
+.bud-sum-pop { position: absolute; bottom: calc(100% + 8px); right: 8px; z-index: 6; width: min(272px, calc(100% - 20px)); background: var(--panel, #10161a); border: 1px solid color-mix(in srgb, var(--bud) 45%, var(--line, rgba(127, 127, 127, 0.35))); border-radius: 12px; padding: 10px 12px; font-size: .86rem; line-height: 1.45; color: var(--fg, #1c1917); box-shadow: 0 10px 28px rgba(0, 0, 0, .35); }
+/* La placa de la cabeza, en el formato de la casa: se estira
+   a la altura del par (título y su línea de estado) y el
+   glifo queda centrado dentro del marco. */
 .bud-chip-ico {
-  flex: none; width: 30px; height: 30px; display: grid; place-items: center;
-  border-radius: 9px;
+  flex: none; align-self: stretch; width: 38px; display: grid; place-items: center;
+  border-radius: 11px;
   color: var(--bud);
   background: color-mix(in srgb, var(--bud) 16%, transparent);
   border: 1px solid color-mix(in srgb, var(--bud) 40%, transparent);
 }
-.bud-chip-ico svg { width: 16px; height: 16px; }
-.bud-chip-name { font-weight: 650; font-size: 1rem; flex: none; }
-.bud-chip-sum { margin-left: auto; min-width: 0; text-align: right; color: var(--muted, #57534e); font-size: .9rem; white-space: nowrap; }
-.bud-chip-bar .fold-chev { flex: none; width: 18px; height: 18px; color: var(--muted, #57534e); transition: transform .2s ease; }
-.bud-chip-bar .fold-chev.is-open { transform: rotate(180deg); }
+.bud-chip-ico svg { width: 18px; height: 18px; }
+.bud-chip-name { font-weight: 650; font-size: 1.02rem; flex: none; }
+.bud-chip-sum { min-width: 0; text-align: left; color: var(--muted, #57534e); font-size: .9rem; white-space: nowrap; }
+.bud-chip-face .fold-chev { flex: none; width: 18px; height: 18px; color: var(--muted, #57534e); transition: transform .2s ease; }
+.bud-chip-face .fold-chev.is-open { transform: rotate(180deg); }
 .bud-chip-body {
-  padding: 2px 13px 13px;
+  padding: 6px 14px 14px;
   border-top: 1px solid color-mix(in oklab, var(--line, rgba(127, 127, 127, 0.35)) 55%, transparent);
 }
 .bud-chip-empty { margin: .55rem 0 .7rem; color: var(--muted, #57534e); font-size: .93rem; line-height: 1.45; }
@@ -184,6 +323,13 @@
 }
 .bud-add-curs button.is-on { color: var(--bud); background: color-mix(in srgb, var(--bud) 14%, transparent); }
 .bud-add-actions { display: flex; justify-content: flex-end; gap: 8px; align-items: center; }
+/* EL EDITOR NO SE SALE DE SU TARJETA (Oscar, 2026-12-20, sobre su
+ * captura viva; medido en el banco: las filas internas medían 343px
+ * dentro de un editor de 284px): el campo trae width:100% y su
+ * mínimo de contenido no lo deja encoger, y los botones de la fila
+ * de acciones tampoco ceden. El campo cede y la fila envuelve. */
+.bud-add-line .field { flex: 1 1 auto; min-width: 0; }
+.bud-add-actions { flex-wrap: wrap; row-gap: 8px; }
 
 
 /* ——— El desglose de Queda, rediseño del 2026-12-06 ———
@@ -228,7 +374,7 @@
    su «?», su medidor; la cuenta debajo como contexto, sin amarillo. */
 .qd-gauge svg { width: 27px; height: 27px; transform: translateY(-4px); }
 .qd-title { display: inline-flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
-.qd-head .qd-hoy-amt { margin-left: auto; }
+.qd-hoy-line { display: flex; justify-content: flex-end; margin-top: 2px; }
 .qd-detail { padding-left: 14px; opacity: .78; font-size: .92em; }
 .qd-sum { border-top: 1px solid var(--line); padding-top: 10px; font-weight: 650; }
 .qd-foot { text-align: center; color: var(--muted); font-size: .8rem; margin: 10px 0 0; }
@@ -246,9 +392,7 @@
 
 /* ——— 1.3.962: la cabeza de la chip con su «?», el conteo de
  * abiertos y el editor del tope en su fila ——— */
-.bud-chip-headrow { display: flex; align-items: center; }
-.bud-chip-headrow .bud-chip-bar { flex: 1; width: auto; min-width: 0; }
-.bud-chip-headrow .ftip.hint { margin-right: 10px; flex: none; }
+.bud-chip-headrow { position: relative; display: flex; align-items: center; }
 .bud-count { color: var(--muted); font-size: .85rem; white-space: nowrap; }
 .bud-row-edit { margin-left: auto; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; }
 .bud-row-edit svg { width: 15px; height: 15px; }

@@ -367,10 +367,19 @@ export function MonthTower({ reading, income, left, openPart, onPart, more, onMo
             <radialGradient id={`${uid}-glow`}><stop offset="0" stopColor={short ? "#ff9a8a" : "#fff1c4"} /><stop offset="1" stopColor={short ? "#ff9a8a" : "#ffd98a"} stopOpacity="0" /></radialGradient>
             <linearGradient id={`${uid}-beam`} gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="400" y2="0"><stop offset="0" stopColor="#fff4d0" stopOpacity=".62" /><stop offset=".12" stopColor="#ffe7a8" stopOpacity=".34" /><stop offset=".35" stopColor="#ffd98a" stopOpacity=".14" /><stop offset=".65" stopColor="#ffd98a" stopOpacity=".05" /><stop offset="1" stopColor="#ffd98a" stopOpacity="0" /></linearGradient>
             <linearGradient id={`${uid}-core`} gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="250" y2="0"><stop offset="0" stopColor="#fffaf0" stopOpacity=".55" /><stop offset="1" stopColor="#fffaf0" stopOpacity="0" /></linearGradient>
+            <linearGradient id={`${uid}-beamred`} gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="400" y2="0"><stop offset="0" stopColor="#ffc9b8" stopOpacity=".62" /><stop offset=".12" stopColor="#ffa07e" stopOpacity=".34" /><stop offset=".35" stopColor="#ff7a5c" stopOpacity=".14" /><stop offset=".65" stopColor="#ff7a5c" stopOpacity=".05" /><stop offset="1" stopColor="#ff7a5c" stopOpacity="0" /></linearGradient>
+            <linearGradient id={`${uid}-corered`} gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="250" y2="0"><stop offset="0" stopColor="#fff2ec" stopOpacity=".55" /><stop offset="1" stopColor="#fff2ec" stopOpacity="0" /></linearGradient>
             <filter id={`${uid}-soft`} x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="2.4" /></filter>
             <clipPath id={`${uid}-body`}><path d="M40 66 L80 66 L90 192 L30 192 Z" /></clipPath>
           </defs>
-          {!short ? <g className="a2-beam" filter={`url(#${uid}-soft)`}><path d="M60 41 L400 -24 L400 124 L60 49 Z" fill={`url(#${uid}-beam)`} /><path d="M60 43.5 L250 36 L250 56 L60 46.5 Z" fill={`url(#${uid}-core)`} /></g> : null}
+          {/* El haz vive también en el estado corto, y ahí es ROJO
+              (Oscar, 2026-12-20, sobre su captura viva): el estado
+              corto lo apagaba entero y él pidió la luz presente,
+              del color de sus números rojos. Su palabra revoca el
+              vínculo de ausencia asentado en la 1.3.215. La
+              geometría no se toca: el haz nace en la bombilla en
+              los dos estados, quieto como quedó en la 1.3.931. */}
+          <g className="a2-beam" filter={`url(#${uid}-soft)`}><path d="M60 41 L400 -24 L400 124 L60 49 Z" fill={`url(#${uid}-${short ? "beamred" : "beam"})`} /><path d="M60 43.5 L250 36 L250 56 L60 46.5 Z" fill={`url(#${uid}-${short ? "corered" : "core"})`} /></g>
           {/* 1.3.939: el cuerpo de la torre viaja en un solo grupo para
               que el resplandor de Tron se pinte UNA vez sobre el grupo
               y no pieza por pieza (cada pieza llevaba dos sombras y el

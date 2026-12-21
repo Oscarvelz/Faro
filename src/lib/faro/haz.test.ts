@@ -48,8 +48,11 @@ describe("el haz de la torre del Asesor (advisor2, viewBox 120x210)", () => {
       "el pivote del haz no coincide con la bombilla");
     assert.ok(!advisor2Css.includes("transform-origin: 60px 46px"), "el pivote viejo (60px 46px) sigue presente");
   });
-  it("el haz sigue existiendo solo cuando no falta (el estado corto lo apaga entero)", () => {
-    assert.ok(advisor2.includes('{!short ? <g className="a2-beam"'), "la condición del estado corto cambió");
+  it("el haz vive en los dos estados; en el corto es rojo (Oscar, 2026-12-20: revoca la ausencia de la 1.3.215)", () => {
+    assert.ok(advisor2.includes('<g className="a2-beam"'), "el haz dejó de dibujarse siempre");
+    assert.ok(!advisor2.includes('{!short ? <g className="a2-beam"'), "la ausencia en el estado corto volvió");
+    assert.ok(advisor2.includes('short ? "beamred" : "beam"'), "el haz del estado corto no toma su degradado rojo");
+    assert.ok(advisor2.includes('short ? "corered" : "core"'), "el núcleo del estado corto no toma su degradado rojo");
     assert.ok(advisor2.includes('fill={short ? "#ff9a8a" : "#fff1c4"}'), "la lámpara salmón del estado corto cambió");
   });
 });

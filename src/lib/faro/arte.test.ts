@@ -2,7 +2,9 @@
 // — el faro del Asesor, la ruta del mar nocturno, el frasco y el semáforo
 // de deuda — se reemitan como letreros Cyberpunk (planos, de imprenta), y
 // decidió una sola cosa sobre el estudio: las bandas son LADRILLO #B44A40
-// en AMBOS faros; el #FF003C queda reservado a la lámpara en corto. La ola
+// en AMBOS faros; el #FF003C queda reservado a la lámpara en corto.
+// (2026-12-20, palabra de Oscar: el haz del estado corto nace rojo —
+// el #FF003C gana una cuarta casa, el haz en corto, y solo esa.) La ola
 // es solo pintura CSS bajo la cerca del tema; esta suite fija los valores
 // aprobados y, con la misma fuerza, lo que la ola no tocó (la pintura base
 // de los demás temas, Tron nombrado, y los hexes-dato del semáforo).
@@ -30,9 +32,9 @@ describe("arte 216: la cerca", () => {
     for (const s of selectors) assert.ok(s.includes('[data-theme="cyberpunk"]'), `regla fuera de la cerca: ${s.trim()}`);
   });
 
-  it("el rojo del tema aparece solo donde Oscar lo reservó (lámpara en corto, cifra en corto, punto en corto)", () => {
+  it("el rojo del tema aparece solo donde Oscar lo reservó (lámpara en corto, cifra en corto, punto en corto, haz en corto)", () => {
     const paint = section.replace(/\/\*[\s\S]*?\*\//g, "");
-    assert.equal(paint.split("#ff003c").length - 1, 3, "el #ff003c escapó de sus tres casas de corto");
+    assert.equal(paint.split("#ff003c").length - 1, 4, "el #ff003c escapó de sus cuatro casas de corto");
     assert.ok(!paint.includes("#FF003C"), "el rojo no debe aparecer en otra capitalización");
   });
 });

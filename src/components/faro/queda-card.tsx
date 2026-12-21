@@ -4,6 +4,9 @@ import { useFaro } from "./provider";
 import { Hint } from "./hint";
 import { quedaFigure } from "@/lib/faro/queda";
 import { formatMoney } from "@/lib/faro/money";
+import { PiecePlate } from "./fit-pick";
+import { categoryColor } from "@/lib/faro/colors";
+import { namedIconFor } from "@/lib/faro/faces";
 import { todayIso } from "@/lib/faro/loans";
 import "./budgets.css";
 
@@ -68,8 +71,13 @@ export function QuedaDetail() {
           <svg viewBox="0 0 28 28" fill="none" stroke="#d98f06" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 20.5a9.5 9.5 0 0 1 19 0" opacity=".45"/><path d="M4.5 20.5a9.5 9.5 0 0 1 6.4-8.9"/><path d="M14 20.5 18.2 13.4"/><circle cx="14" cy="20.5" r="1.7" fill="#f6c453" stroke="none"/><path d="M7 24.6h14" opacity=".45"/></svg>
         </span>
         <h2 className="serif qd-title">{cur2 ? L(lang, "Puedes gastar hoy", "What you can spend today") : L(lang, "Queda, con su cuenta", "Left, with its math")}<Hint topic={cur2 ? "puedes-gastar-hoy" : "queda"} /></h2>
-        {cur2 ? <span className={`qd-hoy-amt num${per < 0 ? " bad" : ""}`}>{fmt(per)}</span> : null}
       </div>
+      {/* La cifra de hoy vive en su propia línea, debajo de la cabeza
+          (Oscar, 2026-12-20, sobre su captura viva): en la línea del
+          título la cifra se anteponía al título y pisaba su ayuda,
+          porque el título no se encoge. La línea del título queda
+          intacta; el número baja a su sitio. */}
+      {cur2 ? <div className="qd-hoy-line"><span className={`qd-hoy-amt num${per < 0 ? " bad" : ""}`}>{fmt(per)}</span></div> : null}
       <div className="qd-rows">
         <div className="qd-row">
           <span className="qd-name">{L(lang, "Lo que va del mes", "The month so far")} <span className="qd-sub">{L(lang, "(entró − salió)", "(in − out)")}</span></span>
@@ -97,12 +105,23 @@ export function QuedaDetail() {
             <span className="qd-amt num">− {fmt(q.reserve)}</span>
           </div>
         ) : null}
-        {q.budgets.map((b) => (
-          <div className="qd-row qd-detail" key={b.catId}>
-            <span className="qd-name">{names.cat(b.catId)}</span>
-            <span className="qd-amt num">{fmt(b.left)}</span>
+        {/* Lo guardado, con acabado propio (Oscar, 2026-12-20): los
+            presupuestos del desglose viven en su bandeja, cada uno
+            con la placa e icono de su categoría, para que lo
+            guardado se lea con la importancia que tiene. */}
+        {q.budgets.length ? (
+          <div className="qd-held">
+            {q.budgets.map((b) => {
+              const cat = session.ledger.structure.categories.find((c) => c.id === b.catId);
+              return (
+                <div className="qd-row" key={b.catId}>
+                  <span className="qd-name qd-held-name">{cat ? <PiecePlate small color={categoryColor(cat.id, cat.color)} icon={namedIconFor(cat)} /> : null}{names.cat(b.catId)}</span>
+                  <span className="qd-amt num">{fmt(b.left)}</span>
+                </div>
+              );
+            })}
           </div>
-        ))}
+        ) : null}
         {cur2 ? <p className="qd-foot">{L(lang, `a ${days} ${days === 1 ? "día" : "días"} de cerrar el mes`, `${days} ${days === 1 ? "day" : "days"} from closing the month`)}</p> : null}
       </div>
     </section>

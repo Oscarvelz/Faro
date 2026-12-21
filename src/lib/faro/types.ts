@@ -160,6 +160,14 @@ export type Line = {
   note: string;
   categoryId: string;
   subId: string;
+  /** La ruta B del reparto (Oscar, 2026-12-20): al asentar el gasto,
+   * la línea puede nombrar el tipo (parte) y la clase (subparte) del
+   * plan vivo de su categoría a los que fue, y el plan los cuenta por
+   * esa vía. Es la existencia que su ley manda: lo que el usuario
+   * crea en el reparto está disponible al ingresar un gasto, y la
+   * línea guarda a cuál fue. Ausente = la línea no nombró destino en
+   * el plan y el plan la cuenta por atadura, como siempre. */
+  partRef?: { envId: string; partId: string; subId?: string };
   recurring: boolean;
   storeId: string;
   providerId: string;
