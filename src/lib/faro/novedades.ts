@@ -50,6 +50,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.987",
+    date: "2026-12-21",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor responde más preguntas de deudas y comparaciones",
+      en: "The Advisor answers more debt and comparison questions",
+    },
+    points: {
+      es: [
+        "Algunas preguntas sobre tus deudas y tus comparaciones que antes quedaban sin respuesta ahora la reciben, con la cifra de tu libro.",
+        "Y si preguntas por una deuda con un nombre que no está en tu libro, el Asesor te lo dice con claridad en vez de quedarse en silencio.",
+      ],
+      en: [
+        "Some questions about your debts and your comparisons that used to go unanswered now get their answer, with the figure from your book.",
+        "And if you ask about a debt under a name that is not in your book, the Advisor now says so plainly instead of staying silent.",
+      ],
+    },
+  },
+  {
     version: "1.3.986",
     date: "2026-12-21",
     level: "menor",

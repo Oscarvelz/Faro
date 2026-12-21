@@ -62,6 +62,7 @@ import {
 } from "./hilo-cadena.ts";
 import { sueloDeLibro } from "./hilo-cadena-libro.ts";
 import { rutaUltracorta } from "./ultracortas.ts";
+import { planDeudas, planComparar, planCapacidades, CLASES_QUE_SIRVEN, PISO_VOTO_FUERTE } from "./puerta-familia.ts";
 import { consejosSombra, type SombraConsejos } from "./adaptador-consejos.ts";
 import { universoSombra, type SombraUniverso } from "./adaptador-consejos-universo.ts";
 import { responderContrafactual } from "./contrafactual/contrafactual.ts";
@@ -33606,7 +33607,7 @@ export function answerBankQuestion(
   self?: AskSelf,
 ): BankResult {
   const mem = memoryAnswer(state, lang, raw, today);
-  if (mem) return conMayusculaInicial(conSombraUniverso(conSombraConsejos(conSombraAlcance(conServicioCadena(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conSombraFamilia(mem, convo, raw), state, today, names), state, key, names), state, today, names), state, key, today, names, raw, lang, parseCtx, convo), state, today, names, raw, lang), state, key, today, names, lang), state, key, today, names, lang));
+  if (mem) return conMayusculaInicial(conSombraUniverso(conSombraConsejos(conSombraAlcance(conServicioCadena(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conPuertaFamilia(conSombraFamilia(mem, convo, raw), state, key, lang, names, raw, parseCtx, today, convo), state, today, names), state, key, names), state, today, names), state, key, today, names, raw, lang, parseCtx, convo), state, today, names, raw, lang), state, key, today, names, lang), state, key, today, names, lang));
   const r0 = answerBankQuestionInner(state, key, lang, names, raw, parseCtx, today, pin, mode, learned, convo, askFrame, self);
   let r = r0;
   if (r.kind !== "unknown" && "family" in r) {
@@ -33623,7 +33624,104 @@ export function answerBankQuestion(
     const g = greetingPrefixOf(raw);
     if (g) r = { ...r, verdict: `${g} ${r.verdict}` };
   }
-  return conMayusculaInicial(conSombraUniverso(conSombraConsejos(conSombraAlcance(conServicioCadena(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conSombraFamilia(r, convo, raw), state, today, names), state, key, names), state, today, names), state, key, today, names, raw, lang, parseCtx, convo), state, today, names, raw, lang), state, key, today, names, lang), state, key, today, names, lang));
+  return conMayusculaInicial(conSombraUniverso(conSombraConsejos(conSombraAlcance(conServicioCadena(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conPuertaFamilia(conSombraFamilia(r, convo, raw), state, key, lang, names, raw, parseCtx, today, convo), state, today, names), state, key, names), state, today, names), state, key, today, names, raw, lang, parseCtx, convo), state, today, names, raw, lang), state, key, today, names, lang), state, key, today, names, lang));
+}
+
+/* LA PUERTA POR CLASE DE FAMILIA (territorio
+ * 2026-12-21, sobre el acta de precisión 2 del
+ * Corredor y el veredicto de certificación del
+ * mismo día): la cabeza sigue en segunda opinión
+ * en todo, salvo cuando su voto fuerte (p ≥ 0,7)
+ * cae en una clase que subió (deudas, comparar)
+ * y el turno quedó en silencio. Capacidades,
+ * medida en 39 de 120 contra el piso del 50%,
+ * queda en segunda opinión: su lector vive en la
+ * pieza y no sirve.
+ * Ahí la puerta sirve la respuesta de la familia
+ * misma, por la pregunta canónica que el módulo
+ * extrae del turno; la respuesta solo se acepta
+ * si la familia que responde es la de la clase,
+ * y ante cualquier duda el silencio queda como
+ * estaba, con su voto asentado. La honesta de la
+ * deuda con nombre ajeno la compone esta puerta
+ * con la forma de la familia, porque la puerta
+ * de deudas empareja ese nombre con el préstamo
+ * que sí guarda y serviría una cifra falsa. */
+function conPuertaFamilia(
+  r: BankResult,
+  state: LedgerState,
+  key: string,
+  lang: Lang,
+  names: Namer,
+  raw: string,
+  parseCtx: ParseCtx,
+  today: string,
+  convo?: ConvoFrame | null,
+): BankResult {
+  try {
+    if (r.kind !== "unknown") return r;
+    const voto = r.sombraFamilia;
+    if (!voto || voto.p < PISO_VOTO_FUERTE || !CLASES_QUE_SIRVEN.has(voto.familia)) return r;
+    const plan = voto.familia === "deudas"
+      ? planDeudas(state, raw, lang, today)
+      : voto.familia === "comparar"
+        ? planComparar(categoriasParaComparar(state, names), raw, lang)
+        : planCapacidades(state, raw, lang, today);
+    if (!plan) return r;
+    if (plan.tipo === "honesta") {
+      const servida: BankResult = {
+        kind: "answer", family: "deudas",
+        verdict: L(lang,
+          `No tienes a ${plan.entidad} en tu libro: no hay ninguna deuda anotada con ese nombre.`,
+          `You don't have ${plan.entidad} in your book: there is no debt recorded under that name.`),
+        /* ENMIENDA DE CANON (1.3.987, declarada): el asiento
+         * citaba «puerta.familia», una fuente que no resuelve a
+         * ningún tema con ruta (la cerca de captura456 lo cazó en
+         * la corrida: la caja la descartaría en silencio). La
+         * cita verdadera de esta honesta es el censo de deudas
+         * donde el nombre se buscó: los préstamos que debo, los
+         * que me deben y las tarjetas. */
+        pieces: [], note: null, source: ["cobros.debo", "cobros.mideben", "cobros.tarjetas"], lines: 0, sombraFamilia: voto,
+        convo: convoTurnoMuerto(raw) ?? undefined,
+      };
+      return servida;
+    }
+    const inner = answerBankQuestionInner(state, key, lang, names, plan.texto, parseCtx, today);
+    if (inner.kind !== "answer") return r;
+    /* la familia se lee con el mismo remapeo de
+     * subetiquetas que la salida de la casa aplica
+     * a todo lo que la cascada responde */
+    const familiaInner = (SUBLABEL_MOTHER[inner.family as string] ?? inner.family) as string;
+    const familiaBien = voto.familia === "deudas" ? familiaInner === "deudas"
+      : voto.familia === "comparar" ? familiaInner === "comparar"
+      : familiaInner === "factibilidad" || familiaInner === "meta";
+    if (!familiaBien) return r;
+    /* la respuesta servida es una hoja, no un nodo
+     * de la cadena: viaja con la huella que el
+     * turno sin respuesta habría dejado (el convo
+     * del turno muerto), no con el marco de la
+     * puerta, para que el turno siguiente corra
+     * como habría corrido sin la puerta — medido
+     * en el par de campo: el marco de la puerta
+     * convertía la hija «and on cards» en una
+     * corrección sin figura */
+    return { ...inner, family: familiaInner as typeof inner.family, frame: undefined, convo: convoTurnoMuerto(raw) ?? undefined, sombraFamilia: voto };
+  } catch {
+    return r;
+  }
+}
+
+function categoriasParaComparar(state: LedgerState, names: Namer): { id: string; nombre: string; en: string }[] {
+  const out: { id: string; nombre: string; en: string }[] = [];
+  for (const c of state.structure.categories ?? []) {
+    const nombre = names.cat(c.id);
+    if (nombre) out.push({ id: c.id, nombre, en: nombre });
+    for (const s of c.subs ?? []) {
+      const nSub = names.cat(s.id);
+      if (nSub) out.push({ id: s.id, nombre: nSub, en: nSub });
+    }
+  }
+  return out;
 }
 
 /* LA SEGUNDA OPINIÓN EN SOMBRA (traslado, 2026-12-19): la
