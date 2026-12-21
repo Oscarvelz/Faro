@@ -59,6 +59,7 @@ import { alcanceSombra, type SombraAlcance } from "./adaptador-alcance.ts";
 import { responderContrafactual } from "./contrafactual/contrafactual.ts";
 import { responderCordialidad } from "./cordialidad/cordialidad.ts";
 import { responderSobre } from "./sobre-consulta.ts";
+import { formaExistencia, veredictoExistencia, esHijaDeMonto, veredictoHerencia, type DatosExistencia, type FormaExistencia } from "./existencia.ts";
 import { detectarForma, familiaEfectiva } from "./cordialidad/formas.ts";
 import { acuseSolo } from "./acuse.ts";
 import { cleanAdvisorName, defaultAdvisorName, renameAskBack, renameQuestion } from "./advisorname.ts";
@@ -109,7 +110,7 @@ export type BankFamilyId =
   | "deudas" | "confirmacion" | "sintesis"
   | "promedio" | "relator" | "frecuencia" | "precio-tiempo" | "regla"
   | "simulador" | "estacionalidad" | "reparto" | "aprendizaje"
-  | "porque" | "falta" | "series" | "factibilidad" | "ingreso" | "deriva" | "ausencia" | "identidad" | "total" | "figurada" | "proyeccion" | "seguro" | "cargo" | "tasa" | "frontera" | "social" | "memoria" | "sobres";
+  | "porque" | "falta" | "series" | "factibilidad" | "ingreso" | "deriva" | "ausencia" | "identidad" | "total" | "figurada" | "proyeccion" | "seguro" | "cargo" | "tasa" | "frontera" | "social" | "memoria" | "sobres" | "existencia";
 
 export type BankPiece = { label: string; minor: number };
 /* OLA 27 · EL GRAFO QUE EXPLICA (investigación II, mecanismos #1 y
@@ -30446,6 +30447,114 @@ function puertaSobres(c: Ctx, rawPregunta: string): BankResult | null {
   return lecAnswer("sobres", "sobres", r.verdict, r.pieces, 0);
 }
 
+/* LA PUERTA DE LA EXISTENCIA (Constructor, 2026-12-20):
+ * tras la de los sobres, con su misma guarda. Lee el
+ * turno entero cuando su forma es tener o haber hecho
+ * más un género desnudo del libro, y contesta sí o no
+ * desde el libro bajo la ley de respuesta honesta.
+ * Cualquier añadido (cifra, periodo, ciudadano, cola)
+ * sale por null y la cascada sigue como siempre. La
+ * familia firma «existencia». */
+function datosExistenciaDe(c: Ctx, forma: FormaExistencia): DatosExistencia {
+    const lineas = allLines(c);
+    const conv = (l: Line) => convertMinor(l.amountMinor, l.currency, c.display, c.rateE4);
+    const ing = lineas.filter((l) => l.kind === "income-fixed" || l.kind === "income-variable");
+    const gas = lineas.filter((l) => l.kind === "expense-fixed" || l.kind === "expense-variable" || l.kind === "purchase" || l.kind === "subscription");
+    const aho = lineas.filter((l) => roleOf(c.state, l.categoryId) === "savings");
+    const deudasVivas = planDebts(c.state, c.today);
+    let contraparte: DatosExistencia["contraparte"] = undefined;
+    if (forma.contraparte) {
+      const buscado = foldQ(forma.contraparte.replace(/^(la|el|los|las|the)\s+/, ""));
+      contraparte = null;
+      for (const d of deudasVivas) {
+        const nombre = foldQ(d.name);
+        if (nombre && buscado.length >= 3 && (nombre === buscado || nombre.includes(buscado) || buscado.includes(nombre))) { contraparte = { resta: d.left, sentido: "debo" }; break; }
+      }
+      if (!contraparte) {
+        for (const l of lentOf(c.state)) {
+          if (foldQ(l.person) === buscado) { contraparte = { resta: convertMinor(lentState(c.state, l, c.today).left, l.currency, c.display, c.rateE4), sentido: "debe" }; break; }
+        }
+      }
+      /* EL DESCRIPTOR DEL BANCO (la costura que el
+       * juez nombró contra la cerca, 2026-12-20):
+       * «the bank» llega como «bank» y no casa con
+       * «Banco Nacional» por contención entre lenguas,
+       * y sin resolución la clase firmaba un no falso
+       * con la deuda del banco viva en el libro. El
+       * descriptor genérico resuelve a las deudas cuyo
+       * nombre trae el tallo banco/bank, sumadas; con
+       * la resolución, la vía de la deuda se abstiene
+       * hacia cobros y la de lo pendiente contesta la
+       * cifra. */
+      if (!contraparte && buscado === "bank") {
+        let suma = 0;
+        for (const d of deudasVivas) {
+          const nombre = foldQ(d.name);
+          if (nombre.includes("banco") || nombre.includes("bank")) suma += d.left;
+        }
+        if (suma > 0) contraparte = { resta: suma, sentido: "debo" };
+      }
+    }
+    return {
+      ingresos: { n: ing.length, total: ing.reduce((a, l) => a + conv(l), 0) },
+      gastos: { n: gas.length, total: gas.reduce((a, l) => a + conv(l), 0) },
+      ahorrosLineas: aho.length,
+      ahorrosStock: savingsStock(c.state, c.key).total,
+      deudas: { n: deudasVivas.length, total: deudasVivas.reduce((a, d) => a + d.left, 0) },
+      contraparte,
+    };
+}
+
+/* El marco de la sesión nace con la respuesta, como
+ * la cascada lo adjunta con su withConvo: una puerta
+ * que contesta sin marco deja huérfana a la hija que
+ * sigue (la sonda del juez lo cazó: la madre
+ * contestada y la hija en silencio). */
+function conMarco(c: Ctx, raw: string, r: BankResult): BankResult {
+  return r.kind === "answer" ? { ...r, convo: buildConvoFrame(c.state, c.key, c.names, raw, c.today, r) } : r;
+}
+
+function puertaExistencia(c: Ctx, rawPregunta: string): BankResult | null {
+  const forma = formaExistencia(rawPregunta);
+  if (!forma) return null;
+  try {
+    const datos = datosExistenciaDe(c, forma);
+    /* LA ABSTENCIÓN DE LA VÍA DE LA DEUDA CON NOMBRE
+     * RESUELTO (la pareja del campo la cazó, fila
+     * C2080, con la misma ley de la 968): las formas
+     * «le debo algo a X» y sus hermanas las contesta
+     * cobros en vivo, y mejor, cuando el nombre
+     * resuelve en el libro (la cifra de la Visa, el
+     * detalle del préstamo, la corrección de sentido
+     * con la persona que te debe); la puerta se
+     * abstiene ahí y no degrada la respuesta viva. Su
+     * tierra queda entera en la vía de lo pendiente,
+     * que es silencio para todo nombre, y en el no del
+     * nombre que el libro no guarda. */
+    if (forma.contraparte && forma.via === "debo" && datos.contraparte) return null;
+    const verdict = veredictoExistencia(datos, forma, c.lang, c.money);
+    const leidas = forma.genero === "ingresos" ? datos.ingresos.n : forma.genero === "gastos" ? datos.gastos.n : datos.ahorrosLineas;
+    return conMarco(c, rawPregunta, lecAnswer("existencia", "existencia", verdict, [], leidas));
+  } catch { return null; }
+}
+
+/* LA HERENCIA DE LA CLASE (Constructor, 2026-12-20):
+ * la madre de existencia con la hija de monto se
+ * contesta de la madre. Vive fuera de la guarda de la
+ * puerta porque su turno sí trae conversación: la
+ * forma se lee de la pregunta de la madre y la hija
+ * debe ser de monto, desnuda. */
+function herenciaExistencia(c: Ctx, convo: ConvoFrame, rawPregunta: string): BankResult | null {
+  if (!esHijaDeMonto(rawPregunta)) return null;
+  const formaMadre = formaExistencia(convo.question);
+  if (!formaMadre) return null;
+  try {
+    const datos = datosExistenciaDe(c, formaMadre);
+    if (formaMadre.contraparte && formaMadre.via === "debo" && datos.contraparte) return null;
+    return conMarco(c, rawPregunta, lecAnswer("existencia", "existencia.herencia", veredictoHerencia(datos, formaMadre, c.lang, c.money), [], 0));
+  } catch { return null; }
+}
+
 function lecHonesta(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
   /* LA DIRECCIÓN DEL «STILL OWED»: tras una madre de deudas
    * propias (un préstamo que él paga), «whats still owed»
@@ -32059,6 +32168,20 @@ function answerBankQuestionInner(
   if (!convo && !pin) {
     const sob = puertaSobres(lecCtx(state, key, lang, names, today, mode, learned), raw);
     if (sob) return sob;
+  }
+  /* LA PUERTA DE LA EXISTENCIA (Constructor, 2026-12-20):
+   * tras la de los sobres, con su misma guarda. */
+  if (!convo && !pin) {
+    const exi = puertaExistencia(lecCtx(state, key, lang, names, today, mode, learned), raw);
+    if (exi) return exi;
+  }
+  /* LA HERENCIA DE LA EXISTENCIA (Constructor,
+   * 2026-12-20): la madre de la clase con la hija de
+   * monto, fuera de la guarda porque su turno trae
+   * conversación por definición. */
+  if (convo && !pin) {
+    const her = herenciaExistencia(lecCtx(state, key, lang, names, today, mode, learned), convo, raw);
+    if (her) return her;
   }
   if (!pin) {
     const bare = foldQ(raw).replace(/[¿?¡!.,;]+/g, " ").replace(/\s+/g, " ").trim();

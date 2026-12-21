@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.968",
+    date: "2026-12-20",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor ya contesta si tienes algo, sin vueltas", en: "The Advisor now answers whether you have something, plainly" },
+    points: {
+      es: [
+        "Preguntas directas como «¿tengo ahorros?», «¿tengo gastos?» o «¿he hecho ingresos?» ya reciben un sí o un no desde tu libro, con el conteo y la cifra que tu libro sostiene. Si no hay nada, el Asesor lo dice tal cual, sin pedirte aclaraciones.",
+      ],
+      en: [
+        "Direct questions like \"do I have savings?\", \"do I have expenses?\" or \"have I made income?\" now get a yes or a no from your book, with the count and figure your book sustains. If there is nothing, the Advisor says so plainly, without asking you to clarify.",
+      ],
+    },
+  },
+  {
     version: "1.3.967",
     date: "2026-12-20",
     level: "menor",
