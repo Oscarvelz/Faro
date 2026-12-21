@@ -47,10 +47,10 @@ export function ScanEntry({ from, bare, startRect, onSettled }: { from: LineKind
   const [files, setFiles] = useState<File[] | null>(null);
   const [review, setReview] = useState(false);
   const [menu, setMenu] = useState<DOMRect | null>(null);
+  const [camOpen, setCamOpen] = useState(false);
   const [hasCam, setHasCam] = useState(true);
   const btn = useRef<HTMLButtonElement>(null);
   const many = useRef<HTMLInputElement>(null);
-  const cam = useRef<HTMLInputElement>(null);
   // 1.3.350: born bare when a Central gesture fires the scan door — no pill of
   // its own; the Cámara/Imágenes chooser opens at once, anchored to the corner
   // button the finger just left (startRect), and onSettled tells the host the
@@ -93,8 +93,8 @@ export function ScanEntry({ from, bare, startRect, onSettled }: { from: LineKind
         </button>
       )}
       <input ref={many} className="scn-file" type="file" accept="image/*" multiple tabIndex={-1} aria-hidden onChange={(e) => { pick(e.target.files); e.target.value = ""; }} />
-      <input ref={cam} className="scn-file is-cam" type="file" accept="image/*" capture="environment" tabIndex={-1} aria-hidden onChange={(e) => { pick(e.target.files); e.target.value = ""; }} />
-      {menu ? createPortal(<ScanChooser at={menu} onCamera={() => choose(cam)} onImages={() => choose(many)} onClose={closeMenu} />, document.body) : null}
+      {menu ? createPortal(<ScanChooser at={menu} onCamera={() => { setMenu(null); setCamOpen(true); }} onImages={() => choose(many)} onClose={closeMenu} />, document.body) : null}
+      {camOpen ? createPortal(<ScanCamera onDone={(f) => { setCamOpen(false); if (f.length) setFiles(f.slice(0, 12)); else if (bare) onSettled?.(); }} onClose={() => { setCamOpen(false); if (bare) onSettled?.(); }} onFallback={() => { setCamOpen(false); many.current?.click(); }} />, document.body) : null}
       {files ? createPortal(<ScanSheet files={files} from={from} onClose={closeSheet} onReview={() => { setFiles(null); setReview(true); }} />, document.body) : null}
       {review ? <ReviewTable onClose={closeReview} /> : null}
     </span>
@@ -126,6 +126,106 @@ function ScanChooser({ at, onCamera, onImages, onClose }: { at: DOMRect; onCamer
         <button type="button" role="menuitem" className="scn-opt" data-opt="images" onClick={(e) => { stop(e); onImages(); }}>
           <Images aria-hidden /><span>{L(lang, "Imágenes", "Images")}</span>
         </button>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * LA CÁMARA INTERNA (1.3.974, orden de Oscar por su fallo de campo
+ * «Escanear con la cámara pierde la foto»): la puerta nativa
+ * (input capture) sacaba al usuario a la app de cámara del
+ * teléfono y Android podía descartar la página de Faro mientras
+ * tanto; la foto nunca llegaba. Ahora el visor vive dentro de
+ * Faro (getUserMedia): el usuario no sale de la app, saca las
+ * fotos que quiera — cada una se alinea en la tira de abajo,
+ * con su conteo y su quitar — y Continuar entrega el lote
+ * entero a la vía del escaneo; nada se procesa hasta Continuar,
+ * así ninguna foto espera a la anterior. Sin permiso o sin
+ * cámara usable, la hoja ofrece Imágenes: las puertas de hoy
+ * quedan como camino, nunca un callejón.
+ */
+function ScanCamera({ onDone, onClose, onFallback }: { onDone: (files: File[]) => void; onClose: () => void; onFallback: () => void }) {
+  const { lang } = useFaro();
+  const video = useRef<HTMLVideoElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const [shots, setShots] = useState<{ url: string; file: File }[]>([]);
+  const [camState, setCamState] = useState<"starting" | "live" | "blocked">("starting");
+  useLayer(true, onClose);
+  useEffect(() => {
+    let dead = false;
+    const md = navigator.mediaDevices;
+    if (!md?.getUserMedia) { setCamState("blocked"); return; }
+    md.getUserMedia({ video: { facingMode: "environment" }, audio: false })
+      .then((s) => {
+        if (dead) { s.getTracks().forEach((t) => t.stop()); return; }
+        streamRef.current = s;
+        if (video.current) { video.current.srcObject = s; void video.current.play().catch(() => {}); }
+        setCamState("live");
+      })
+      .catch(() => { if (!dead) setCamState("blocked"); });
+    return () => {
+      dead = true;
+      streamRef.current?.getTracks().forEach((t) => t.stop());
+      streamRef.current = null;
+    };
+  }, []);
+  useEffect(() => () => { shots.forEach((s) => URL.revokeObjectURL(s.url)); }, [shots]);
+  const shoot = () => {
+    const v = video.current;
+    if (!v || camState !== "live" || shots.length >= 12) return;
+    const cv = document.createElement("canvas");
+    cv.width = v.videoWidth || 1280;
+    cv.height = v.videoHeight || 960;
+    const ctx = cv.getContext("2d");
+    if (!ctx) return;
+    ctx.drawImage(v, 0, 0, cv.width, cv.height);
+    cv.toBlob((b) => {
+      if (!b) return;
+      const file = new File([b], `faro-foto-${Date.now()}.jpg`, { type: "image/jpeg" });
+      setShots((s) => (s.length >= 12 ? s : [...s, { url: URL.createObjectURL(b), file }]));
+    }, "image/jpeg", 0.92);
+  };
+  const remove = (i: number) => setShots((s) => s.filter((_, j) => j !== i));
+  return (
+    <div className="scn-scrim" onPointerDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="scn-sheet scn-cam" role="dialog" aria-modal="true" aria-label={L(lang, "Cámara", "Camera")}>
+        <div className="scn-head">
+          <span className="scn-badge" aria-hidden><Camera /></span>
+          <strong>{L(lang, "Cámara", "Camera")}</strong>
+          <span className="scn-cam-count">{shots.length ? `${shots.length}` : ""}</span>
+          <button type="button" className="scn-x" aria-label={L(lang, "Cerrar", "Close")} onClick={onClose}><X aria-hidden /></button>
+        </div>
+        {camState === "blocked" ? (
+          <div className="scn-cam-blocked">
+            <p>{L(lang, "La cámara no está disponible aquí. Puedes traer las fotos desde Imágenes.", "The camera is not available here. You can bring the photos from Images.")}</p>
+            <button type="button" className="scn-go" onClick={onFallback}><Images aria-hidden />{L(lang, "Imágenes", "Images")}</button>
+          </div>
+        ) : (
+          <>
+            <div className="scn-cam-view">
+              <video ref={video} autoPlay playsInline muted aria-label={L(lang, "Visor de la cámara", "Camera viewfinder")} />
+              {camState === "starting" ? <span className="scn-cam-start">{L(lang, "Abriendo la cámara…", "Opening the camera…")}</span> : null}
+            </div>
+            {shots.length ? (
+              <div className="scn-cam-strip" role="list" aria-label={L(lang, "Fotos tomadas", "Photos taken")}>
+                {shots.map((s, i) => (
+                  <span key={s.url} className="scn-cam-thumb" role="listitem">
+                    <img src={s.url} alt="" />
+                    <button type="button" aria-label={L(lang, "Quitar esta foto", "Remove this photo")} onClick={() => remove(i)}><Trash2 aria-hidden /></button>
+                  </span>
+                ))}
+              </div>
+            ) : null}
+            <div className="scn-cam-foot">
+              <button type="button" className="scn-cam-cancel" onClick={onClose}>{L(lang, "Cancelar", "Cancel")}</button>
+              <button type="button" className="scn-shutter" aria-label={L(lang, "Tomar la foto", "Take the photo")} disabled={camState !== "live" || shots.length >= 12} onClick={shoot} />
+              <button type="button" className="scn-go" disabled={!shots.length} onClick={() => onDone(shots.map((s) => s.file))}>
+                <Check aria-hidden />{L(lang, "Continuar", "Continue")}
+              </button>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

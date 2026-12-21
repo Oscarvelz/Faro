@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.974",
+    date: "2026-12-21",
+    level: "menor",
+    topic: "escanear",
+    title: { es: "La cámara del escáner vive dentro de Faro", en: "The scanner's camera lives inside Faro" },
+    points: {
+      es: [
+        "Al escanear, la cámara se abre dentro de la app: sacas las fotos que quieras, se alinean abajo y con Continuar entran todas a la vez. Ya no sales a la cámara del teléfono, donde la foto podía perderse.",
+        "Los comercios que la app conoce se escriben con su nombre: el recibo de Publix entra como Publix.",
+      ],
+      en: [
+        "When you scan, the camera opens inside the app: take as many photos as you want, they line up at the bottom, and Continue sends them all in at once. You no longer leave for the phone's camera, where the photo could be lost.",
+        "Stores the app knows are written with their proper name: a Publix receipt comes in as Publix.",
+      ],
+    },
+  },
+  {
     version: "1.3.973",
     date: "2026-12-21",
     level: "menor",

@@ -216,7 +216,7 @@ function parseSubs(lines: OcrLine[], today: string): ScanDraft[] {
       else if (before.replace(/[^A-Za-zÀ-ÿ]/g, "").length >= 3 && !RENEW_DATE.test(fold(before))) name = before.replace(SUB_CUE, "").trim();
     }
     if (!labelled) for (const j of cand) if (t[j] !== name && !LABEL.test(f[j])) plan.push(t[j]);
-    const concept = cleanAppName(name);
+    const concept = canonicalMerchant(cleanAppName(name));
     if (!concept && a.amt == null) return;
     const all = block.map((j) => t[j]).join(" ") + " " + (end !== a.end ? t[end] : "");
     let cadence = cadenceOf(all);
@@ -304,7 +304,7 @@ function parseReceipt(lines: OcrLine[], today: string): ScanDraft | null {
   if (RESTAURANT.test(all) && !HOME.test(all)) { book = "expense-variable"; category = COFFEE.test(all) ? "v-hormiga" : "v-entretenimiento"; sub = COFFEE.test(all) ? "v.hormiga.cafe" : "v.entretenimiento.restaurantes"; }
   else if (GAS.test(fold(m.name)) && !HOME.test(all)) { book = "expense-variable"; category = "v-transporte"; sub = ""; }
   return {
-    type: "receipt", concept: m.name, note: "", amountMinor: amount, currency: nio ? "NIO" : "USD", date, cadence: "", brand: "", generic: "",
+    type: "receipt", concept: canonicalMerchant(m.name), note: "", amountMinor: amount, currency: nio ? "NIO" : "USD", date, cadence: "", brand: "", generic: "",
     book, category, sub, unsure, box: boxOf(lines),
   };
 }
@@ -345,6 +345,28 @@ export function readStrength(lines: OcrLine[]): { amounts: number; letters: numb
     letters += l.text.replace(/[^A-Za-zÀ-ÿ0-9]/g, "").length;
   }
   return { amounts, letters };
+}
+
+/* LOS NOMBRES CANÓNICOS DE COMERCIO (orden de Oscar, 2026-12-20:
+ * «Enséñale al escáner a reconocer a Publix con mayúscula»). El
+ * logotipo de Publix va en minúscula y la lectura lo trae como
+ * se lee; el concepto nace de ese texto y nada en la vía sabía
+ * que es un nombre propio. La tabla casa el nombre leído sin
+ * mirar mayúsculas y lo presenta en su forma canónica; la
+ * tabla queda abierta a los comercios que Oscar enseñe. Se
+ * aplica donde el concepto se compone, para que el borrador y
+ * la llave de comercio de las reglas nazcan ya canónicos. */
+const MERCHANT_CANON: { folded: string; canon: string }[] = [
+  { folded: "publix", canon: "Publix" },
+];
+
+export function canonicalMerchant(name: string): string {
+  const trimmed = name.trim();
+  if (!trimmed) return name;
+  const first = trimmed.split(/\s+/)[0] ?? "";
+  const hit = MERCHANT_CANON.find((m) => fold(first) === m.folded);
+  if (!hit) return name;
+  return hit.canon + trimmed.slice(first.length);
 }
 
 /** Is the draft already in the ledger (same concept, amount and day)? */
