@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.972",
+    date: "2026-12-20",
+    level: "grande",
+    topic: "presupuestos",
+    title: { es: "La tarjeta de Presupuestos, más tranquila y más clara", en: "The Budgets card, calmer and clearer" },
+    points: {
+      es: [
+        "La cifra de la tarjeta de Presupuestos en Central se lee ahora en un tono más tranquilo, y su punto de luz abre una nota breve que explica de dónde sale.",
+        "Quitar un presupuesto lo dice en corto: la categoría queda sin tope y sus líneas no se borran. El botón se llama Remover y los tres botones del editor van en una sola fila.",
+        "Las notas que abren los puntos de luz — en Presupuestos, en los planes y en Ahorros — traen ahora la misma bombilla pequeña y se abren sin tapar la cifra que explican.",
+      ],
+      en: [
+        "The figure on the Central Budgets card now reads in a calmer tone, and its small light opens a short note that explains where it comes from.",
+        "Removing a budget says it briefly: the category is left with no cap and its lines are not deleted. The button is called Remove, and the editor's three buttons sit in a single row.",
+        "The notes opened by the small lights — in Budgets, in plans, and in Savings — now carry the same small bulb and open without covering the figure they explain.",
+      ],
+    },
+  },
+  {
     version: "1.3.971",
     date: "2026-12-20",
     level: "menor",

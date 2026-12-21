@@ -780,7 +780,8 @@ function PartRow({ state, env, pf, lang, names, expanded, onToggle }: {
       </div>
       {flyPop ? (
         <span className="sob-fly-pop" role="note">
-          {L(lang, `El tope de ${part.name} en este plan: su monto asignado. Toca el número para cambiarlo.`, `The cap for ${part.name} in this plan: its assigned amount. Tap the number to change it.`)}
+          <span className="sob-fly-ico"><Lightbulb aria-hidden /></span>
+          <span>{L(lang, `El tope de ${part.name} en este plan: su monto asignado. Toca el número para cambiarlo.`, `The cap for ${part.name} in this plan: its assigned amount. Tap the number to change it.`)}</span>
         </span>
       ) : null}
       {pf.spentMinor !== null ? (

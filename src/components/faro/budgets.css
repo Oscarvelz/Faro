@@ -263,20 +263,39 @@
  * la cabeza sin cubrir los números de los presupuestos. Con la
  * ventana abierta el envoltorio se alza sobre las cajas de Ahorros
  * que la ventana cubre. */
-.bud-chip-wrap { position: relative; }
-.bud-chip-wrap:has(.bud-sum-pop) { z-index: 7; }
+/* El ámbar vive también en el envoltorio (hallazgo de la pasada
+ * de envoltorio, 2026-12-20): la nota de la luciérnaga es hija
+ * del envoltorio, no de la chip, y su borde y su tinte leían
+ * var(--bud) sin que la variable la alcanzara — la nota salía
+ * sin borde y, al teñir su fondo con el mismo ámbar, sin fondo.
+ * La variable se declara aquí para que madre e hija la compartan. */
+.bud-chip-wrap { position: relative; --bud: #e8a33d; }
+
 /* CON UN SOLO PRESUPUESTO, la cabeza enseña solo su cifra, sin la
  * palabra «quedan» (Oscar, 2026-12-20: la palabra está de más y
  * toma espacio; la cifra sola tampoco se explica, así que lleva su
  * luciérnaga: al tocar la cifra, una ventanita dice qué es lo que
  * queda, con las cuentas de ese presupuesto). Con varios, la
  * cabeza enseña el conteo, que habla por todo lo de adentro. */
-.bud-chip-sum.is-fig { pointer-events: auto; background: none; border: 0; cursor: pointer; font: inherit; color: var(--fg, #1c1917); font-weight: 650; font-size: .98rem; display: inline-flex; align-items: flex-start; gap: 3px; padding: 0; }
-.bud-fly { width: 5px; height: 5px; border-radius: 50%; background: var(--bud); box-shadow: 0 0 5px 1px color-mix(in oklab, var(--bud) 55%, transparent); margin-top: 2px; flex: none; }
+/* La cifra de la cabeza no viste el blanco intenso del título
+ * (Oscar, 2026-12-20, con su imagen de guía): el dinero que se
+ * reporta baja un registro, hacia el tono quieto de su línea de
+ * estado, conservando su peso y su tamaño de cifra. */
+.bud-chip-sum.is-fig { pointer-events: auto; background: none; border: 0; cursor: pointer; font: inherit; color: color-mix(in oklab, var(--fg, #1c1917) 72%, var(--muted, #57534e) 28%); font-weight: 650; font-size: .98rem; display: inline-flex; align-items: flex-start; gap: 3px; padding: 0; }
+.bud-fly { width: 4px; height: 4px; border-radius: 50%; background: var(--bud); box-shadow: 0 0 4px 1px color-mix(in oklab, var(--bud) 55%, transparent); margin-top: 2px; flex: none; }
 /* La ventanita de la luciérnaga sale ARRIBA de la cabeza (Oscar,
  * 2026-12-20): abajo cubría los números de los presupuestos; arriba
  * no cubre nada de esta tarjeta. */
-.bud-sum-pop { position: absolute; bottom: calc(100% + 8px); right: 8px; z-index: 6; width: min(272px, calc(100% - 20px)); background: var(--panel, #10161a); border: 1px solid color-mix(in srgb, var(--bud) 45%, var(--line, rgba(127, 127, 127, 0.35))); border-radius: 12px; padding: 10px 12px; font-size: .86rem; line-height: 1.45; color: var(--fg, #1c1917); box-shadow: 0 10px 28px rgba(0, 0, 0, .35); }
+/* La nota de la luciérnaga, la tarjeta misma rehecha (Oscar,
+ * 2026-12-20: «el lugar no es el problema, es la tarjeta»):
+ * superficie sólida, sin transparencia, y su marca dentro no
+ * es un punto sino el icono secundario de la casa, la bombilla,
+ * en el color de la luciérnaga — la nota se presenta como lo
+ * que es, una ayuda breve con su icono al lado. */
+.bud-sum-pop { position: absolute; bottom: calc(100% + 8px); right: 8px; z-index: 6; width: min(272px, calc(100% - 20px)); display: flex; gap: 8px; align-items: flex-start; background: var(--surface, var(--panel, #10161a)); border: 1px solid color-mix(in oklab, var(--bud) 25%, var(--line, rgba(127, 127, 127, 0.35))); border-radius: 14px; padding: 11px 12px; font-size: .82rem; font-weight: 500; line-height: 1.45; color: var(--fg, #1c1917); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 14px 30px -12px rgba(0, 0, 0, .5); }
+.bud-sum-ico { color: var(--bud); flex: none; margin-top: 1px; display: inline-flex; }
+.bud-sum-ico svg { width: 15px; height: 15px; }
+.bud-chip-wrap:has(.bud-sum-pop) { z-index: 7; }
 /* La placa de la cabeza, en el formato de la casa: se estira
    a la altura del par (título y su línea de estado) y el
    glifo queda centrado dentro del marco. */
@@ -330,6 +349,13 @@
  * de acciones tampoco ceden. El campo cede y la fila envuelve. */
 .bud-add-line .field { flex: 1 1 auto; min-width: 0; }
 .bud-add-actions { flex-wrap: wrap; row-gap: 8px; }
+/* LOS TRES BOTONES DEL EDITOR, UNIDOS (Oscar, 2026-12-20): con
+ * «Remover» corto, los tres caben en una sola fila y la forman
+ * entera — el hueco que dejaba Guardar solo en su línea se va.
+ * Solo en el editor de la fila; el formulario de añadir conserva
+ * su fila envolvente. */
+.bud-row-editor .bud-add-actions { flex-wrap: nowrap; width: 100%; }
+.bud-row-editor .bud-add-actions > button { flex: 1 1 0; }
 
 
 /* ——— El desglose de Queda, rediseño del 2026-12-06 ———

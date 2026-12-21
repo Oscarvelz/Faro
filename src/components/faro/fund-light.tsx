@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Lightbulb } from "lucide-react";
 import { useLayer } from "@/lib/manual/back";
 import type { FundNature, NatureMode } from "@/lib/faro/funds";
 import { useFaro } from "./provider";
@@ -20,7 +21,7 @@ import "./fund.css";
  * las tarjetas de la banda la recortaban siempre — una explicación que no puede
  * mostrarse entera no explica nada (auditoría de ventanas, 2026-11-16).
  */
-export function FundLight({ cls, tone, hostName, asSpan }: { cls: "aparte" | "saldo" | "sin-declarar"; tone?: string; hostName?: string; asSpan?: boolean }) {
+export function FundLight({ cls, tone, hostName, asSpan, popUp }: { cls: "aparte" | "saldo" | "sin-declarar"; tone?: string; hostName?: string; asSpan?: boolean; popUp?: boolean }) {
   const { t } = useFaro();
   const [open, setOpen] = useState(false);
   const [place, setPlace] = useState<{ left: number; top: number } | null>(null);
@@ -62,8 +63,22 @@ export function FundLight({ cls, tone, hostName, asSpan }: { cls: "aparte" | "sa
     const ph = el.offsetHeight;
     const M = 12;
     const left = Math.min(Math.max(r.left, M), Math.max(M, window.innerWidth - pw - M));
-    let top = r.bottom + 6;
-    if (top + ph > window.innerHeight - M && r.top - 6 - ph >= M) top = r.top - 6 - ph;
+    // La nota cuelga FUERA del widget que explica (Oscar,
+    // 2026-12-20): ancla en el borde del anfitrión, no en la luz,
+    // que vive dentro de su caja — desde la luz, «abajo» caía en
+    // el centro de la caja de Emergencia. La dirección sigue al
+    // anfitrión: cerrado, abajo; abierto, arriba. Sin sitio en
+    // su dirección, cae a la otra.
+    const host = anchor.closest(".save-seg");
+    const ar = host ? host.getBoundingClientRect() : r;
+    let top: number;
+    if (popUp) {
+      top = ar.top - 6 - ph;
+      if (top < M) top = ar.bottom + 6;
+    } else {
+      top = ar.bottom + 6;
+      if (top + ph > window.innerHeight - M && ar.top - 6 - ph >= M) top = ar.top - 6 - ph;
+    }
     top = Math.min(Math.max(top, M), Math.max(M, window.innerHeight - ph - M));
     setPlace({ left, top });
   }, [open ]);
@@ -96,11 +111,11 @@ export function FundLight({ cls, tone, hostName, asSpan }: { cls: "aparte" | "sa
       )}
       {open ? createPortal(
         <span
-          className="fund-light-pop"
+          className={`fund-light-pop is-${cls}`}
           role="note"
           ref={pop}
-          style={place ? { left: place.left, top: place.top } : { left: 0, top: 0, visibility: "hidden" }}
-        >{text}</span>,
+          style={{ ...(style ?? {}), ...(place ? { left: place.left, top: place.top } : { left: 0, top: 0, visibility: "hidden" as const }) }}
+        ><span className="fund-light-ico"><Lightbulb aria-hidden /></span><span>{text}</span></span>,
         document.body,
       ) : null}
     </span>

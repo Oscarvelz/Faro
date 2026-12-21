@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronRight, CircleDashed, Lightbulb, Pencil, Repeat, Split, Wallet, Waves, X, Zap } from "lucide-react";
 import { useFaro } from "./provider";
 import { Hint } from "./hint";
@@ -75,8 +75,8 @@ export function BudgetRows({ rows, lang, names, total, card, partsOf }: { rows: 
     if (!seatOk()) return;
     confirm({
       title: L(lang, `Quitar el presupuesto de «${names.cat(f.cat.id)}»`, `Remove the budget on "${names.cat(f.cat.id)}"`),
-      body: L(lang, "La categoría deja de tener tope y su gasto deja de contar contra un presupuesto. La categoría y su historia no se tocan.", "The category stops having a cap and its spending stops counting against a budget. The category and its history are untouched."),
-      yes: L(lang, "Quitar el presupuesto", "Remove the budget"),
+      body: L(lang, "El presupuesto se quita: la categoría queda sin tope y su gasto deja de contar contra uno. Sus líneas no se borran.", "The budget is removed: the category is left with no cap and its spending stops counting against one. Its lines are not deleted."),
+      yes: L(lang, "Remover", "Remove"),
       run: () => commit(
         (s) => ({ ...s, structure: { ...s.structure, categories: s.structure.categories.map((c) => (c.id === f.cat.id ? { ...c, capMinor: undefined, capCurrency: undefined } : c)) } }),
         L(lang, `Presupuesto quitado de ${names.cat(f.cat.id)}`, `Budget removed from ${names.cat(f.cat.id)}`)),
@@ -205,7 +205,7 @@ export function BudgetRows({ rows, lang, names, total, card, partsOf }: { rows: 
                   </span>
                 </span>
                 <span className="bud-add-actions">
-                  <button type="button" className="bud-quiet-btn" data-anchor="budgets-row-remove" onClick={() => removeCap(f)}>{L(lang, "Quitar el presupuesto", "Remove the budget")}</button>
+                  <button type="button" className="bud-quiet-btn" data-anchor="budgets-row-remove" onClick={() => removeCap(f)}>{L(lang, "Remover", "Remove")}</button>
                   <button type="button" className="bud-quiet-btn" onClick={() => setEditId(null)}>{L(lang, "Cancelar", "Cancel")}</button>
                   <button type="button" className="bud-chip-cta" data-anchor="budgets-row-save" onClick={() => saveEdit(f)}>{L(lang, "Guardar", "Save")}</button>
                 </span>
@@ -452,6 +452,21 @@ export function BudgetsChip() {
   const [amt, setAmt] = useState("");
   const [cur, setCur] = useState("");
   const [figPop, setFigPop] = useState(false);
+  const chipWrapRef = useRef<HTMLDivElement>(null);
+  /* La nota de la luciérnaga se cierra tocando fuera de ella
+   * (Oscar, 2026-12-20): no solo desde la luciérnaga misma. La
+   * nota y la cifra que la abre son los dos toques que no la
+   * cierran; cualquier otro toque sí. */
+  useEffect(() => {
+    if (!figPop) return;
+    const onDown = (e: PointerEvent) => {
+      const el = e.target as Element;
+      if (el.closest(".bud-sum-pop") || el.closest(".bud-chip-sum.is-fig")) return;
+      setFigPop(false);
+    };
+    document.addEventListener("pointerdown", onDown, true);
+    return () => document.removeEventListener("pointerdown", onDown, true);
+  }, [figPop]);
   if (!session || !has("central.budgets")) return null;
   if (session.ledger.settings.budgetsCardHidden) return null;
   const rows = budgetFigures(session.ledger, todayIso().slice(0, 7));
@@ -519,7 +534,7 @@ export function BudgetsChip() {
     ? L(lang, "Ninguno", "None")
     : `${rows.length} ${L(lang, "este mes", "this month")}`;
   return (
-    <div className="bud-chip-wrap">
+    <div className="bud-chip-wrap" ref={chipWrapRef}>
     <div className={`bud-chip${open ? " is-open" : ""}`} data-anchor="budgets-chip">
       {/* El párrafo que explicaba el presupuesto salió del cuerpo
           (Oscar, 1.3.962): vive tras el «?» de la cabeza, en su tema
@@ -578,15 +593,18 @@ export function BudgetsChip() {
         </div>
       ) : null}
     </div>
-    {/* La ventanita de la luciérnaga vive FUERA de la chip (Oscar,
-        2026-12-20): la chip recorta su interior (overflow hidden) y
-        la ventana sale arriba de la cabeza, así que su madre es el
-        envoltorio, que no recorta. */}
+    {/* La nota de la luciérnaga flota sobre la cabeza, hija del
+        envoltorio (el lugar lo asentó Oscar, 2026-12-20: «el
+        lugar no es el problema, es la tarjeta»): lo que cambia
+        en esta vuelta es la tarjeta misma, no su sitio. */}
     {figPop && rows.length === 1 ? (
       <div className="bud-sum-pop" role="note">
-        {L(lang,
-          `Lo que queda de ${names.cat(rows[0].cat.id)} este mes: llevas ${formatMoney(rows[0].spentMinor, rows[0].capCurrency, lang)} de tu tope de ${formatMoney(rows[0].capMinor, rows[0].capCurrency, lang)}.${rows[0].overMinor > 0 ? ` Vas pasado por ${formatMoney(rows[0].overMinor, rows[0].capCurrency, lang)}.` : ""}`,
-          `What's left of ${names.cat(rows[0].cat.id)} this month: you've spent ${formatMoney(rows[0].spentMinor, rows[0].capCurrency, lang)} of your ${formatMoney(rows[0].capMinor, rows[0].capCurrency, lang)} cap.${rows[0].overMinor > 0 ? ` You're over by ${formatMoney(rows[0].overMinor, rows[0].capCurrency, lang)}.` : ""}`)}
+        <span className="bud-sum-ico"><Lightbulb aria-hidden /></span>
+        <span>
+          {L(lang,
+            `Lo que queda de ${names.cat(rows[0].cat.id)} este mes: llevas ${formatMoney(rows[0].spentMinor, rows[0].capCurrency, lang)} de tu tope de ${formatMoney(rows[0].capMinor, rows[0].capCurrency, lang)}.${rows[0].overMinor > 0 ? ` Vas pasado por ${formatMoney(rows[0].overMinor, rows[0].capCurrency, lang)}.` : ""}`,
+            `What's left of ${names.cat(rows[0].cat.id)} this month: you've spent ${formatMoney(rows[0].spentMinor, rows[0].capCurrency, lang)} of your ${formatMoney(rows[0].capMinor, rows[0].capCurrency, lang)} cap.${rows[0].overMinor > 0 ? ` You're over by ${formatMoney(rows[0].overMinor, rows[0].capCurrency, lang)}.` : ""}`)}
+        </span>
       </div>
     ) : null}
     </div>

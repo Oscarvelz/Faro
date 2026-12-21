@@ -2764,7 +2764,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
     if (!has("nature.light")) return null;
     const row = stock.series.get(line.seriesId || line.id);
     if (!row || row.cls === "cuenta" || row.cls === "retiro") return null;
-    return <FundLight cls={row.cls} tone={tintOf(row.subId)} hostName={row.fundHost ? (names.sub(row.fundHost) || undefined) : undefined} />;
+    return <FundLight cls={row.cls} tone={tintOf(row.subId)} hostName={row.fundHost ? (names.sub(row.fundHost) || undefined) : undefined} popUp />;
   };
   /** El encuentro de §5.2, en modo de postura fija: la respuesta global ya está dada por
    *  Ajustes y se aplica en el acto — pero bajo «Todo sale de mi saldo» el guardia habla
