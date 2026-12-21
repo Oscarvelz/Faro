@@ -152,8 +152,32 @@ export type DatosExistencia = {
   /* La forma con tercero: lo que el libro guarda con
    * ese nombre (resto y sentido), o null si el nombre
    * no guarda nada. Solo se computa cuando la forma
-   * trae contraparte. */
-  contraparte?: { resta: number; sentido: "debo" | "debe" } | null;
+   * trae contraparte. La casa nombra el motor que lo
+   * guardaba, para la cita exacta. */
+  contraparte?: { resta: number; sentido: "debo" | "debe"; casa?: "debo" | "mideben" | "tarjetas" | "linea" } | null;
+};
+
+/* LA CITA EXACTA DE LA CLASE (ley firmada por Oscar,
+ * 2026-12-20: «si vamos a citar, hay que ser
+ * exactos»): la fuente verdadera de cada cifra que el
+ * veredicto sirve, por género y por casa de la
+ * contraparte; el no de un nombre cita las casas que
+ * se buscaron. Ninguna cita genérica. */
+export function fuentesExistencia(d: DatosExistencia, f: FormaExistencia): string[] {
+  if (f.contraparte) {
+    const cp = d.contraparte;
+    if (cp) {
+      if (cp.casa === "mideben") return ["cobros.mideben"];
+      if (cp.casa === "tarjetas") return ["cobros.tarjetas"];
+      if (cp.casa === "linea") return ["libros.lineas"];
+      return ["cobros.debo"];
+    }
+    return ["cobros.debo", "cobros.mideben", "cobros.tarjetas"];
+  }
+  if (f.genero === "dinero") return ["ahorros.stock"];
+  if (f.genero === "ahorros") return f.hecho ? ["ahorros.stock", "historial.stream"] : ["ahorros.stock"];
+  if (f.genero === "deudas") return ["cobros.debo", "cobros.tarjetas"];
+  return ["historial.stream"];
 };
 
 /* LA HERENCIA DE LA CLASE (la pierna que faltaba,

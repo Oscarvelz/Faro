@@ -30,7 +30,7 @@ describe("logros · la forma y sus controles", () => {
   for (const q of si) test(`lee: ${q}`, () => assert.ok(formaLogros(q, HOY_PRUEBA) !== null));
   const no = [
     "metas alcanzadas este año",
-    "sobres cerrados",
+    "presupuestos cerrados",
     "deudas saldadas",
     "¿cuántos logros tengo?",
     "lista de logros",
@@ -42,23 +42,11 @@ describe("logros · la forma y sus controles", () => {
     assert.equal(formaLogros("logros del año pasado", HOY_PRUEBA)?.anio, 2025);
     assert.equal(formaLogros("mis logros", HOY_PRUEBA)?.anio, null);
   });
-  test("la cola desnuda sin «de» ata el año (la forma exacta de Oscar)", () => {
-    assert.equal(formaLogros("Cuales son mis logros este año?", HOY_PRUEBA)?.anio, 2026);
-    const r = pregunta(libroPrueba(), "Cuales son mis logros este año?");
-    assert.equal(r.kind, "answer");
-    if (r.kind === "answer") {
-      assert.equal(r.family, "logros");
-      assert.match(r.verdict, /presupuestos cerrados de 2026: 0/);
-      assert.doesNotMatch(r.verdict, /movimientos de salida/);
-      assert.ok(r.source.includes("logros.clases"), "la cita nombra su fuente verdadera");
-      assert.ok(!r.source.includes("libros.lineas"), "la cita no hereda los libros del mes");
-    }
-  });
 });
 
 describe("logros · las cercas", () => {
   test("trampa 1 y 2: no cae en los movimientos del año y nombra lo cercano", () => {
-    const r = pregunta(libroPrueba(), "Muéstrame mis logros de este año");
+    const r = pregunta(libroPrueba(), "Cuales son mis logros este año?");
     assert.equal(r.kind, "answer");
     if (r.kind === "answer") {
       assert.equal(r.family, "logros");
@@ -68,7 +56,7 @@ describe("logros · las cercas", () => {
     }
   });
 
-  test("el sobre cerrado del año se cuenta con su total", () => {
+  test("el presupuesto cerrado del año se cuenta con su total", () => {
     const state = libroPrueba();
     state.envelopes = [{
       id: "env-t", name: "Vacaciones", totalMinor: 50000, currency: "USD",
@@ -102,5 +90,38 @@ describe("logros · las cercas", () => {
     const r = pregunta(libroPrueba(), "Muéstrame mis logros de este año");
     assert.equal(r.kind, "answer");
     if (r.kind === "answer") assert.equal(r.pieces.length, 0);
+  });
+
+  test("la cita nombra las casas verdaderas de sus cifras, y ninguna sobre el libro vacío", () => {
+    /* La ley de la cita exacta (2026-12-20): el
+     * veredicto cuenta presupuestos, metas y deudas; su
+     * bloque de procedencia nombra esas casas, nunca
+     * la genérica de los libros del mes. */
+    const r = pregunta(libroPrueba(), "Muéstrame mis logros de este año");
+    assert.equal(r.kind, "answer");
+    if (r.kind === "answer") assert.deepEqual(r.source, ["presupuestos.cierres", "ahorros.stock", "cobros.debo", "cobros.mideben", "cobros.tarjetas"]);
+    const state = libroPrueba() as ReturnType<typeof libroPrueba> & { loans?: unknown[]; lent?: unknown[]; cards?: unknown[] };
+    state.months = {}; state.loans = []; state.lent = []; state.cards = []; state.envelopes = [];
+    const rv = pregunta(state, "Muéstrame mis logros de este año");
+    assert.equal(rv.kind, "answer");
+    if (rv.kind === "answer") assert.deepEqual(rv.source, []);
+  });
+
+  test("la tarjeta saldada se cuenta por su saldo verdadero, no por un campo que no existe", () => {
+    /* La cura de la corrida de la 970: CreditCard no
+     * guarda balanceMinor; su saldo vive en sus
+     * lecturas. Cuenta la archivada con lectura en
+     * cero; no cuentan la archivada con saldo ni la
+     * archivada sin lectura. */
+    const base = { issuer: "Banco", mark: "", color: "", currency: "USD", limitMinor: 300000, dueDay: 2, aprBps: 2400, autopay: null, rewards: "" };
+    const state = libroPrueba() as ReturnType<typeof libroPrueba> & { cards?: unknown[] };
+    state.cards = [
+      { ...base, id: "card-ok", name: "Visa Vieja", last4: "1111", archived: true, snaps: [{ on: "2026-10-01", at: "2026-10-01T00:00:00.000Z", balanceMinor: 0, src: "manual" }] },
+      { ...base, id: "card-debe", name: "Master Vieja", last4: "2222", archived: true, snaps: [{ on: "2026-10-01", at: "2026-10-01T00:00:00.000Z", balanceMinor: 12000, src: "manual" }] },
+      { ...base, id: "card-sin", name: "Sin Lectura", last4: "3333", archived: true, snaps: [] },
+    ] as never;
+    const r = pregunta(state, "Muéstrame mis logros");
+    assert.equal(r.kind, "answer");
+    if (r.kind === "answer") assert.match(r.verdict, /deudas saldadas en total: 1\./);
   });
 });

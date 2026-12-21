@@ -2508,7 +2508,12 @@ const FORMAS_DELEGADAS: Record<string, [Doctrina, string, string]> = {
   "components/faro/remit-people.tsx:icon#1": ["campo", "iconRemitPerson cambia el icono por id sobre la lista viva, dentro del commit", "iconRemitPerson"],
   "components/faro/screens.tsx:savePerson#1": ["campo", "1.3.544: el editor del registro guarda la fila de la persona delegando en upsertPerson, que la escribe por id sobre la lista viva dentro del commit — la fila viaja como dato (nombre, parentesco, cumpleaños, archivo) y la escritura es de la librería (person-registry), la misma lista que la conversación alimenta", "upsertPerson"],
   "components/faro/rewards-real.tsx:save#1": ["campo", "withBook aplica la función sobre el libro de la cuenta, vivo, dentro del commit (el sitio además escribe por setRewardReal)", "withBook"],
-  "components/faro/sample-mode.tsx:run#1": ["naturaleza", "stripSample ES la operación: el estado sin las filas de muestra es su objeto, compuesto desde el vivo", "stripSample"],
+  // ENMIENDA 1.3.975 (adjudicada en la corrida de la 976): la ruta
+  // delegada de sample-mode.tsx:run#1 era el run del botón «Quitar
+  // filas de ejemplo» (commit con stripSample); el botón salió en
+  // la 975 y la limpieza vive en la carga (seedLedger, que no es
+  // una ruta delegada de guardado). La entrada se retira, como
+  // manda el propio censo a las entradas muertas.
   "components/faro/screens.tsx:run#1": ["campo", "deleteLine borra la línea por id sobre el vivo (el reducer), dentro del commit", "deleteLine"],
   "components/faro/screens.tsx:LinesBlock#1": ["campo", "deleteLine borra la línea por id sobre el vivo (el reducer), dentro del commit", "deleteLine"],
   "components/faro/screens.tsx:run#2": ["campo", "deleteLine borra la línea por id sobre el vivo (el reducer), dentro del commit", "deleteLine"],

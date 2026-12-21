@@ -44,7 +44,9 @@
  * de la cota por su fecha de cierre (sin cota, todos),
  * con su total; deudas saldadas, préstamos y
  * prestados archivados con resto cero y monto mayor
- * que cero, y tarjetas archivadas con saldo cero —
+ * que cero, y tarjetas archivadas con lectura
+ * conocida y saldo verdadero en cero (la última
+ * lectura menos sus pagos, la lectura de cardFigures) —
  * lo no archivado con resto cero no se declara
  * saldado, porque el libro no lo distingue de lo
  * nunca usado. */
@@ -61,13 +63,15 @@ export function formaLogros(raw: string, hoy: string): CotaLogros | null {
   if (!/(^|\s)(logro|logros|achievement|achievements)(\s|$)/.test(q)) return null;
   if (/(cuanto|cuantos|lista|listado|detalle|movimientos)/.test(q)) return null;
   const anioActual = Number(hoy.slice(0, 4));
-  if (/de este ano|del este ano|this year/.test(q)) return { anio: anioActual };
-  /* ENMIENDA DE CANON (2026-12-20, fallo de campo de Oscar):
-   * la cola desnuda «este año» sin el «de» («Cuales son mis
-   * logros este año?») ata el mismo año; sin esta línea la
-   * cota salía vacía y la cuenta corría por todos los años. */
-  if (/este ano/.test(q)) return { anio: anioActual };
-  if (/del ano pasado|de el ano pasado|last year/.test(q)) return { anio: anioActual - 1 };
+  /* La cola del año amarra también sin la preposición:
+   * «mis logros este año» es la forma del campo (la
+   * pregunta de Oscar en vivo, 2026-12-20) y la cerca
+   * vieja solo oía «de este año», así que la cota
+   * quedaba sin amarrar. (La forma plena del asiento,
+   * 1.3.976: sucede a la enmienda local de la 971, que
+   * solo amarraba «este año».) */
+  if (/este ano|this year/.test(q)) return { anio: anioActual };
+  if (/ano pasado|last year/.test(q)) return { anio: anioActual - 1 };
   const m = q.match(/\b(20\d{2})\b/);
   if (m) return { anio: Number(m[1]) };
   return { anio: null };

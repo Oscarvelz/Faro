@@ -59,7 +59,7 @@ import { alcanceSombra, type SombraAlcance } from "./adaptador-alcance.ts";
 import { responderContrafactual } from "./contrafactual/contrafactual.ts";
 import { responderCordialidad } from "./cordialidad/cordialidad.ts";
 import { responderSobre } from "./sobre-consulta.ts";
-import { formaExistencia, veredictoExistencia, esHijaDeMonto, veredictoHerencia, type DatosExistencia, type FormaExistencia } from "./existencia.ts";
+import { formaExistencia, fuentesExistencia, veredictoExistencia, esHijaDeMonto, veredictoHerencia, type DatosExistencia, type FormaExistencia } from "./existencia.ts";
 import { formaLogros, veredictoLogros, type DatosLogros } from "./logros.ts";
 import { formaComoVoy, veredictoSujeto, veredictoCola, clavesDescriptivas, hijaComparativa, veredictoComparacion, type DatosSujeto } from "./comovoy.ts";
 import { detectarForma, familiaEfectiva } from "./cordialidad/formas.ts";
@@ -30474,11 +30474,15 @@ function datosExistenciaDe(c: Ctx, forma: FormaExistencia): DatosExistencia {
       contraparte = null;
       for (const d of deudasVivas) {
         const nombre = foldQ(d.name);
-        if (nombre && buscado.length >= 3 && (nombre === buscado || nombre.includes(buscado) || buscado.includes(nombre))) { contraparte = { resta: d.left, sentido: "debo" }; break; }
+        if (nombre && buscado.length >= 3 && (nombre === buscado || nombre.includes(buscado) || buscado.includes(nombre))) {
+          const casa = storedCards(c.state).some((card) => card.id === d.id) ? "tarjetas" as const : loansOf(c.state).some((l) => l.id === d.id) ? "debo" as const : "linea" as const;
+          contraparte = { resta: d.left, sentido: "debo", casa };
+          break;
+        }
       }
       if (!contraparte) {
         for (const l of lentOf(c.state)) {
-          if (foldQ(l.person) === buscado) { contraparte = { resta: convertMinor(lentState(c.state, l, c.today).left, l.currency, c.display, c.rateE4), sentido: "debe" }; break; }
+          if (foldQ(l.person) === buscado) { contraparte = { resta: convertMinor(lentState(c.state, l, c.today).left, l.currency, c.display, c.rateE4), sentido: "debe", casa: "mideben" }; break; }
         }
       }
       /* EL DESCRIPTOR DEL BANCO (la costura que el
@@ -30498,7 +30502,7 @@ function datosExistenciaDe(c: Ctx, forma: FormaExistencia): DatosExistencia {
           const nombre = foldQ(d.name);
           if (nombre.includes("banco") || nombre.includes("bank")) suma += d.left;
         }
-        if (suma > 0) contraparte = { resta: suma, sentido: "debo" };
+        if (suma > 0) contraparte = { resta: suma, sentido: "debo", casa: "debo" };
       }
     }
     return {
@@ -30608,7 +30612,13 @@ function puertaComoVoy(c: Ctx, rawPregunta: string): BankResult | null {
         entro = s.income;
         salio = s.expense;
       }
-      return conMarco(c, rawPregunta, lecAnswer("sintesis", "sintesis.cola", veredictoCola(forma.cola, entro, salio, c.lang, c.money), [], 0));
+      /* LA CITA EXACTA (ley de 2026-12-20): el mes se
+       * lee del resumen del mes (libros.lineas, cuyo
+       * motor es summarize); el día y el año se leen de
+       * los movimientos de todos los meses. */
+      const rCola = lecAnswer("sintesis", "sintesis.cola", veredictoCola(forma.cola, entro, salio, c.lang, c.money), [], 0) as Extract<BankResult, { kind: "answer" }>; /* ENMIENDA DE CANON (1.3.976, solo tipado): lecAnswer siempre devuelve la variante answer; el estrechamiento deja asignar su source sin tocar conducta. */
+      rCola.source = forma.cola === "mes" ? ["libros.lineas"] : ["historial.stream"];
+      return conMarco(c, rawPregunta, rCola);
     }
     const buscado = foldQ(forma.sujeto);
     let datos: DatosSujeto | null = null;
@@ -30638,8 +30648,15 @@ function puertaComoVoy(c: Ctx, rawPregunta: string): BankResult | null {
     }
     if (!datos) {
       for (const e of c.state.envelopes ?? []) {
-        if (foldQ(e.name) !== buscado) continue;
-        datos = { clase: "sobre", nombre: e.name, estado: e.state, total: convertMinor(e.totalMinor, e.currency, c.display, c.rateE4) };
+        /* El presupuesto se busca también por el nombre
+         * de su categoría, que es su nombre en la voz
+         * del Asesor desde la escalera. */
+        const calzaCategoria = !!e.categoryId && foldQ(c.names.cat(e.categoryId)) === buscado;
+        if (foldQ(e.name) !== buscado && !calzaCategoria) continue;
+        /* Nombrado siempre por su categoría si la
+         * tiene, se pregunte por el nombre que se
+         * pregunte; sin categoría, por su nombre. */
+        datos = { clase: "sobre", nombre: e.categoryId ? c.names.cat(e.categoryId) : e.name, porCategoria: !!e.categoryId, estado: e.state, total: convertMinor(e.totalMinor, e.currency, c.display, c.rateE4) };
         break;
       }
     }
@@ -30655,16 +30672,20 @@ function puertaComoVoy(c: Ctx, rawPregunta: string): BankResult | null {
       const nucleo = forma.sujeto.replace(/^(las|los|la|el|mis|mi|the|my)\s+/, "").trim();
       if (/^(finanzas|dinero|gastos|ingresos|cuentas|ahorros|deudas|presupuesto|presupuestos|plata|finances|money|expenses|income|accounts|savings|debts|budget|budgets)$/.test(nucleo)) return null;
     }
-    /* LA CITA EXACTA (Oscar, 2026-12-20): la procedencia del
-     * sujeto es la de su clase resuelta: la tarjeta cita las
-     * tarjetas, la persona cita su vía de cobros, el sobre
-     * cita los sobres; el ciudadano sale de las líneas. */
-    const fuente = !datos ? undefined
-      : datos.clase === "tarjeta" ? "cobros.tarjetas"
-      : datos.clase === "persona" ? (datos.sentido === "debe" ? "cobros.mideben" : "cobros.debo")
-      : datos.clase === "sobre" ? "presupuestos.cuenta"
-      : undefined;
-    return conMarco(c, rawPregunta, lecAnswer("sintesis", "sintesis.sujeto", veredictoSujeto(datos, forma.escrito, c.lang, c.money), [], 0, fuente));
+    /* LA CITA EXACTA (ley de 2026-12-20): la fuente
+     * verdadera según la clase del sujeto; la
+     * declaración de un nombre que el libro no guarda
+     * no trae cifra y no cita nada. (La clave de los
+     * presupuestos lleva el grano de la 973:
+     * presupuestos.cierres, la forma medida del
+     * asiento con la clave renombrada.) */
+    const rSuj = lecAnswer("sintesis", "sintesis.sujeto", veredictoSujeto(datos, forma.escrito, c.lang, c.money), [], 0) as Extract<BankResult, { kind: "answer" }>; /* ENMIENDA DE CANON (1.3.976, solo tipado): la misma de la cola. */
+    rSuj.source = !datos ? []
+      : datos.clase === "ciudadano" ? ["historial.stream"]
+      : datos.clase === "tarjeta" ? ["cobros.tarjetas"]
+      : datos.clase === "sobre" ? ["presupuestos.cierres"]
+      : datos.sentido === "debe" ? ["cobros.mideben"] : ["cobros.debo"];
+    return conMarco(c, rawPregunta, rSuj);
   } catch { return null; }
 }
 
@@ -30740,12 +30761,22 @@ function puertaLogros(c: Ctx, rawPregunta: string): BankResult | null {
     let deudasSaldadas = 0;
     for (const l of loansOf(c.state)) if (l.archived && (l.unpaidMinor ?? -1) === 0 && l.amountMinor > 0) deudasSaldadas++;
     for (const l of lentOf(c.state)) if (l.archived && (l.unpaidMinor ?? -1) === 0 && l.amountMinor > 0) deudasSaldadas++;
-    /* ENMIENDA DE CANON (1.3.970): CreditCard no guarda
-     * balanceMinor (su saldo vive en sus lecturas); el
-     * molde es solo de tipado y conserva el valor exacto
-     * que el asiento midió (sin balance leído, la tarjeta
-     * no cuenta como saldada en esta cuenta). */
-    for (const card of storedCards(c.state)) if (card.archived && ((card as { balanceMinor?: number }).balanceMinor ?? -1) === 0) deudasSaldadas++;
+    /* LA TARJETA SALDADA SE LEE POR SU SALDO VERDADERO
+     * (cura del asiento, 1.3.976; sucede a la enmienda de
+     * tipado de la 970): CreditCard no guarda
+     * balanceMinor; su saldo vive en sus lecturas, la
+     * última menos sus pagos, como lo lee cardFigures.
+     * La línea anterior leía el campo que no existe y la
+     * tarjeta archivada nunca contaba. Cuenta la
+     * archivada con lectura conocida y saldo verdadero
+     * en cero; la archivada con saldo no está saldada, y
+     * la que nunca tuvo lectura no declara deuda
+     * saldada. */
+    for (const card of storedCards(c.state)) {
+      if (!card.archived) continue;
+      const fig = cardFigures(c.state, card, c.today);
+      if (fig.known && fig.balance === 0) deudasSaldadas++;
+    }
     const datos: DatosLogros = {
       metasAlcanzadas,
       sobresCerrados,
@@ -30753,7 +30784,18 @@ function puertaLogros(c: Ctx, rawPregunta: string): BankResult | null {
       deudasSaldadas,
       libroVacio: lineas.length === 0 && (c.state.envelopes ?? []).length === 0 && loansOf(c.state).length === 0 && lentOf(c.state).length === 0,
     };
-    return conMarco(c, rawPregunta, lecAnswer("logros", "logros", veredictoLogros(datos, cota, c.lang, c.money), [], 0, "logros.clases"));
+    /* LA CITA EXACTA (ley firmada por Oscar, 2026-12-20:
+     * «si vamos a citar, hay que ser exactos»): el
+     * veredicto cuenta presupuestos, metas y deudas, y
+     * su procedencia nombra las casas verdaderas de esas
+     * tres cifras, no la genérica de las líneas del mes
+     * que traía lecAnswer. Sobre el libro vacío no hay
+     * cifra que citar y la procedencia va vacía. (La
+     * clave de los cierres lleva el grano de la 973:
+     * presupuestos.cierres.) */
+    const rLogros = lecAnswer("logros", "logros", veredictoLogros(datos, cota, c.lang, c.money), [], 0) as Extract<BankResult, { kind: "answer" }>; /* ENMIENDA DE CANON (1.3.976, solo tipado): la misma de la cola. */
+    rLogros.source = datos.libroVacio ? [] : ["presupuestos.cierres", "ahorros.stock", "cobros.debo", "cobros.mideben", "cobros.tarjetas"];
+    return conMarco(c, rawPregunta, rLogros);
   } catch { return null; }
 }
 
@@ -30777,7 +30819,13 @@ function puertaExistencia(c: Ctx, rawPregunta: string): BankResult | null {
     if (forma.contraparte && forma.via === "debo" && datos.contraparte) return null;
     const verdict = veredictoExistencia(datos, forma, c.lang, c.money);
     const leidas = forma.genero === "ingresos" ? datos.ingresos.n : forma.genero === "gastos" ? datos.gastos.n : datos.ahorrosLineas;
-    return conMarco(c, rawPregunta, lecAnswer("existencia", "existencia", verdict, [], leidas, "existencia.clases"));
+    /* LA CITA EXACTA (ley de 2026-12-20): la fuente
+     * verdadera de la cifra servida, por género y por
+     * casa; la genérica de las líneas del mes no sale
+     * de esta puerta. */
+    const rEx = lecAnswer("existencia", "existencia", verdict, [], leidas) as Extract<BankResult, { kind: "answer" }>; /* ENMIENDA DE CANON (1.3.976, solo tipado): la misma de la cola. */
+    rEx.source = fuentesExistencia(datos, forma);
+    return conMarco(c, rawPregunta, rEx);
   } catch { return null; }
 }
 

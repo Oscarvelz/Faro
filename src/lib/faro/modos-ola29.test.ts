@@ -350,11 +350,27 @@ const MAPA_EXCEPCIONES: Record<string, { llega: string; razon: string }> = {
     llega: "presupuestos.cuenta",
     razon: "«sobres» es llave de las dos casas que lo cuentan (la cuenta del presupuesto y la clase cercana de logros); la palabra sola llega a la cuenta, que es su casa, y logros se alcanza por «logros» y «metas», que son suyas (excepción escrita en la 1.3.971, con la ley de la cita exacta).",
   },
+  "presupuestos.cierres|sobre": {
+    llega: "presupuestos.cuenta",
+    razon: "«sobre» nombra el concepto entero y llega a su cuenta, que va primero en el mapa; los cierres se alcanzan por «cerrado» y «cerrados», que son suyos (excepción escrita en la 1.3.976, con la cita por clase).",
+  },
+  "presupuestos.cierres|sobres": {
+    llega: "presupuestos.cuenta",
+    razon: "La misma de «sobre», en plural: la palabra del concepto llega a la cuenta y los cierres se alcanzan por su palabra propia (excepción escrita en la 1.3.976).",
+  },
+  "presupuestos.cierres|envelope": {
+    llega: "presupuestos.cuenta",
+    razon: "La misma en inglés: «envelope» llega a la cuenta del presupuesto, primero en el mapa (excepción escrita en la 1.3.976).",
+  },
+  "presupuestos.cierres|envelopes": {
+    llega: "presupuestos.cuenta",
+    razon: "La misma de «envelope», en plural (excepción escrita en la 1.3.976).",
+  },
 };
 
 describe("ola29 · F5b el barrido del mapa: cada entrada se alcanza por sus keys (E29-F2)", () => {
-  it("las 43 entradas × sus keys por functionOfQuestion, con las excepciones escritas", () => {
-    assert.equal(FARO_FUNCTION_MAP.length, 43, "el mapa tiene 43 entradas (la 39, «asesor.trato», nació con la familia social en la 1.3.610 — Frente C del Escudriñio; la 40, «ajustes.papelera», nació en la ola 895: la Papelera tenía superficie y el mapa no la había aprendido, la misma clase de hueco que «ajustes.exportar» en su día; las 41 a 43 nacieron en la 1.3.971 con la ley de la cita exacta: «logros.clases», «sobres.cuenta» y «existencia.clases», las fuentes verdaderas de las puertas nuevas, que el mapa no nombraba y por eso sus respuestas citaban los libros del mes sin serlo; en la 1.3.973, con la escalera de Oscar, «sobres.cuenta» pasó a llamarse «presupuestos.cuenta» y su nombre a «Tus presupuestos»)");
+  it("las 44 entradas × sus keys por functionOfQuestion, con las excepciones escritas", () => {
+    assert.equal(FARO_FUNCTION_MAP.length, 44, "el mapa tiene 44 entradas (la 39, «asesor.trato», nació con la familia social en la 1.3.610 — Frente C del Escudriñio; la 40, «ajustes.papelera», nació en la ola 895: la Papelera tenía superficie y el mapa no la había aprendido, la misma clase de hueco que «ajustes.exportar» en su día; las 41 a 43 nacieron en la 1.3.971 con la ley de la cita exacta: «logros.clases», «sobres.cuenta» y «existencia.clases», las fuentes verdaderas de las puertas nuevas, que el mapa no nombraba y por eso sus respuestas citaban los libros del mes sin serlo; en la 1.3.973, con la escalera de Oscar, «sobres.cuenta» pasó a llamarse «presupuestos.cuenta» y su nombre a «Tus presupuestos»; la 44, «presupuestos.cierres», nació en la 1.3.976 con la cita por clase del paquete del Constructor: la casa verdadera de los presupuestos cerrados que la puerta de logros cuenta, con la clave en el grano de la escalera)");
     for (const f of FARO_FUNCTION_MAP) {
       for (const k of f.keys) {
         const got = functionOfQuestion(foldQ(k))?.id ?? null;

@@ -111,4 +111,48 @@ describe("comovoy · el sujeto se sirve o se declara", () => {
     assert.equal(r.kind, "answer");
     if (r.kind === "answer") assert.match(r.verdict, /Este mes: entraron/);
   });
+
+  test("el presupuesto se nombra presupuesto, por su categoría o por su nombre", () => {
+    /* La escalera (2026-12-20): el sustantivo es
+     * «presupuesto»; con categoría se nombra por
+     * ella, se pregunte por el nombre que se
+     * pregunte. La forma inglesa es la que esta
+     * puerta sirve: la española la toma antes la
+     * puerta de los presupuestos de la casa. */
+    const state = libroPrueba();
+    state.envelopes = [{
+      id: "env-t", name: "Vacaciones", categoryId: "f-alimentos", totalMinor: 50000, currency: "USD",
+      from: "2026-01-01", to: "2026-12-31", parts: [], state: "live",
+    } as never];
+    const names = makeNamer(state.structure, "en");
+    const porNombre = answerBankQuestion(state, KEY_PRUEBA, "en", names, "how am I doing with Vacaciones?", null as never, HOY_PRUEBA);
+    assert.equal(porNombre.kind, "answer");
+    if (porNombre.kind === "answer") assert.match(porNombre.verdict, /^The budget for "Food" is live, with \$500\./);
+    const sinCat = libroPrueba();
+    sinCat.envelopes = [{
+      id: "env-t", name: "Vacaciones", totalMinor: 50000, currency: "USD",
+      from: "2026-01-01", to: "2026-12-31", parts: [], state: "live",
+    } as never];
+    const names2 = makeNamer(sinCat.structure, "en");
+    const propio = answerBankQuestion(sinCat, KEY_PRUEBA, "en", names2, "how am I doing with Vacaciones?", null as never, HOY_PRUEBA);
+    assert.equal(propio.kind, "answer");
+    if (propio.kind === "answer") assert.match(propio.verdict, /^The "Vacaciones" budget is live, with \$500\./);
+  });
+
+  test("la cita nombra la fuente verdadera según la clase del sujeto y la cola", () => {
+    /* La ley de la cita exacta (2026-12-20). */
+    const casos: [string, string[]][] = [
+      ["¿cómo voy con la Visa?", ["cobros.tarjetas"]],
+      ["¿cómo voy con Carlos?", ["cobros.mideben"]],
+      ["¿cómo voy con alimentos?", ["historial.stream"]],
+      ["¿cómo voy con la universidad?", []],
+      ["¿cómo voy hoy?", ["historial.stream"]],
+      ["¿cómo voy este mes?", ["libros.lineas"]],
+    ];
+    for (const [q, fuente] of casos) {
+      const r = pregunta(q);
+      assert.equal(r.kind, "answer", q);
+      if (r.kind === "answer") assert.deepEqual(r.source, fuente, q);
+    }
+  });
 });

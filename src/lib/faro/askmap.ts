@@ -172,6 +172,23 @@ export const FARO_FUNCTION_MAP: FunctionEntry[] = [
     keys: ["sobres", "sobre", "envelopes", "envelope"],
   },
   {
+    /* LA FUENTE DE LOS PRESUPUESTOS CERRADOS (2026-12-20,
+     * la ley de la cita exacta; la clave lleva el grano
+     * de la escalera de la 973): la puerta de logros
+     * cuenta presupuestos cerrados y el mapa no tenía
+     * función que los nombrara; su cita salía genérica.
+     * Esta entrada es la casa verdadera de esa cifra. */
+    id: "presupuestos.cierres",
+    area: { es: "Presupuestos", en: "Budgets" },
+    name: { es: "Los presupuestos cerrados", en: "Closed budgets" },
+    does: { es: "Tus presupuestos ya cerrados: cuántos son y por cuánto se cerraron.", en: "Your closed budgets: how many there are and for how much they closed." },
+    screen: { es: "Presupuestos, los cerrados", en: "Budgets, the closed ones" },
+    engine: "sobre.ts · responderSobre + LedgerState.envelopes (close)",
+    figures: ["presupuestos cerrados", "total de los cierres"],
+    counts: "Por presupuesto con cierre sellado: el año del cierre es el de close.closedAt y el total, su close.totalMinor convertido a la moneda de la vista.",
+    keys: ["sobre", "sobres", "cerrado", "cerrados", "envelope", "envelopes"],
+  },
+  {
     id: "existencia.clases",
     area: { es: "Libros", en: "Books" },
     name: { es: "Tus movimientos, tus ahorros y tus deudas", en: "Your movements, your savings and your debts" },
@@ -648,6 +665,7 @@ export const FUNCTION_TOPIC: Record<string, string> = {
   "cobros.tarjetas": "tarjetas",
   "cobros.cuotas": "cuotas",
   "cobros.plan": "plan-pago",
+  "presupuestos.cierres": "sobres",
   "estudio.salud": "estudio",
   "estudio.flujo": "estudio",
   "estudio.regla": "estudio",

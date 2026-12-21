@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.976",
+    date: "2026-12-21",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor cita la fuente verdadera de cada cifra", en: "The Advisor cites the true source of each figure" },
+    points: {
+      es: [
+        "Cuando el Asesor te cuenta tus logros, si vas bien con algo o si tienes algo pendiente, la procedencia bajo la respuesta nombra ahora la casa verdadera de esa cifra: tus presupuestos cerrados, tus tarjetas, lo que te deben o lo que debes, según lo que contó.",
+        "Una tarjeta archivada cuenta como deuda saldada solo si su saldo verdadero, leído de sus movimientos, es cero.",
+        "«¿Cómo voy con…?» también encuentra un presupuesto por el nombre de su categoría, y lo nombra por ella.",
+      ],
+      en: [
+        "When the Advisor tells you your achievements, how you are doing with something, or whether you have something outstanding, the source under the answer now names the true home of that figure: your closed budgets, your cards, what you are owed or what you owe, according to what it counted.",
+        "An archived card counts as a paid-off debt only when its true balance, read from its activity, is zero.",
+        "\"How am I doing with...?\" also finds a budget by its category's name, and names it by it.",
+      ],
+    },
+  },
+  {
     version: "1.3.975",
     date: "2026-12-21",
     level: "menor",

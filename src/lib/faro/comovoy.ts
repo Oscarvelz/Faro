@@ -14,7 +14,7 @@
  * - «cómo voy con <sujeto>» (y «<sujeto>, cómo voy»,
  *   y la forma inglesa): el sujeto se resuelve contra
  *   el libro (ciudadanos, tarjetas, personas,
- *   sobres). Si resuelve, la respuesta es la de ese
+ *   presupuestos). Si resuelve, la respuesta es la de ese
  *   sujeto, con sus cifras. Si no resuelve, se dice
  *   que no está en el libro, nombrándolo tal como se
  *   escribió, sin veredicto de conjunto.
@@ -124,7 +124,7 @@ export type DatosSujeto =
   | { clase: "ciudadano"; nombre: string; rol: string; mes: number; total: number; n: number }
   | { clase: "persona"; nombre: string; resta: number; sentido: "debe" | "debo" }
   | { clase: "tarjeta"; nombre: string; resta: number }
-  | { clase: "sobre"; nombre: string; estado: string; total: number };
+  | { clase: "sobre"; nombre: string; porCategoria?: boolean; estado: string; total: number };
 
 export function veredictoSujeto(d: DatosSujeto | null, escrito: string, lang: "es" | "en", money: (minor: number) => string): string {
   const es = lang === "es";
@@ -146,9 +146,17 @@ export function veredictoSujeto(d: DatosSujeto | null, escrito: string, lang: "e
   if (d.clase === "tarjeta") {
     return es ? `Con «${d.nombre}»: debes ${money(d.resta)}.` : `With "${d.nombre}": you owe ${money(d.resta)}.`;
   }
+  /* LA ESCALERA (2026-12-20): el concepto se nombra
+   * «presupuesto», y el presupuesto se nombra por su
+   * categoría, la madre, o por su nombre propio si
+   * aún no tiene categoría. */
   return es
-    ? `Con «${d.nombre}»: el sobre está ${d.estado}, con ${money(d.total)}.`
-    : `With "${d.nombre}": the envelope is ${d.estado}, with ${money(d.total)}.`;
+    ? d.porCategoria
+      ? `El presupuesto de «${d.nombre}» está ${d.estado}, con ${money(d.total)}.`
+      : `El presupuesto «${d.nombre}» está ${d.estado}, con ${money(d.total)}.`
+    : d.porCategoria
+      ? `The budget for "${d.nombre}" is ${d.estado}, with ${money(d.total)}.`
+      : `The "${d.nombre}" budget is ${d.estado}, with ${money(d.total)}.`;
 }
 
 export function veredictoCola(cola: "hoy" | "mes" | "anio", entro: number, salio: number, lang: "es" | "en", money: (minor: number) => string): string {

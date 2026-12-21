@@ -144,6 +144,26 @@ describe("existencia · el examen de los especímenes", () => {
     if (banco.kind === "answer") assert.equal(banco.family, "deudas");
   });
 
+  test("la cita nombra la fuente verdadera de cada cifra", () => {
+    /* La ley de la cita exacta (2026-12-20): cada
+     * veredicto cita el motor que produjo su cifra. */
+    const state = libroPrueba();
+    const names = makeNamer(state.structure, "es");
+    const casos: [string, string[]][] = [
+      ["¿Tengo dinero?", ["ahorros.stock"]],
+      ["¿He gastado?", ["historial.stream"]],
+      ["¿Tengo algo pendiente?", ["cobros.debo", "cobros.tarjetas"]],
+      ["¿Tengo algo pendiente con la Visa?", ["cobros.tarjetas"]],
+      ["¿Tengo algo pendiente con Carlos?", ["cobros.mideben"]],
+      ["¿Tengo algo pendiente con la tienda de electrodomésticos?", ["cobros.debo", "cobros.mideben", "cobros.tarjetas"]],
+    ];
+    for (const [q, fuente] of casos) {
+      const r = answerBankQuestion(state, KEY_PRUEBA, "es", names, q, null as never, HOY_PRUEBA);
+      assert.equal(r.kind, "answer", q);
+      if (r.kind === "answer") assert.deepEqual(r.source, fuente, q);
+    }
+  });
+
   test("el descriptor del banco resuelve: nunca un no falso con la deuda viva", () => {
     /* La costura del juez contra la cerca: «the bank»
      * no casa con «Banco Nacional» entre lenguas; el
