@@ -56,6 +56,11 @@ import { auditarSombra } from "./adaptador-auditor.ts";
 import { presupuestoSombra } from "./adaptador-presupuesto.ts";
 import { liquidezSombra } from "./adaptador-liquidez.ts";
 import { alcanceSombra, type SombraAlcance } from "./adaptador-alcance.ts";
+import {
+  leeTurno, actoDePreguntaCompleta,
+  type LibretaHilo,
+} from "./hilo-cadena.ts";
+import { sueloDeLibro } from "./hilo-cadena-libro.ts";
 import { consejosSombra, type SombraConsejos } from "./adaptador-consejos.ts";
 import { universoSombra, type SombraUniverso } from "./adaptador-consejos-universo.ts";
 import { responderContrafactual } from "./contrafactual/contrafactual.ts";
@@ -191,10 +196,10 @@ export interface SombraPresupuestoResumen { conTope: number; pasadas: number; ce
 export interface SombraLiquidezResumen { cuentas: number; descubiertas: number; comprometido: number; faltas: number }
 
 export type BankResult =
-  | { kind: "answer"; family: BankFamilyId | "spend" | "free" | "left" | "how" | "reach"; verdict: string; pieces: BankPiece[]; note: string | null; source: string[]; lines: number; draft?: { amountMinor: number; currency: Currency; concept: string } | null; actions?: BankAction[]; proposal?: { word: string; question: string } | null; forgetWord?: string | null; frame?: AskFrame; convo?: ConvoFrame | null; graph?: AskNode[]; figure?: BankFigure; rename?: { name: string | null } | null; nameCall?: { form: "greet" | "summon"; variant: number } | null; personSave?: PersonSave | null; whoami?: boolean | null; fechaBase?: string | null; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null; sombraAlcance?: SombraAlcance | null; sombraConsejos?: SombraConsejos | null; consejos?: string[] | null; sombraUniverso?: SombraUniverso | null }
+  | { kind: "answer"; family: BankFamilyId | "spend" | "free" | "left" | "how" | "reach"; verdict: string; pieces: BankPiece[]; note: string | null; source: string[]; lines: number; draft?: { amountMinor: number; currency: Currency; concept: string } | null; actions?: BankAction[]; proposal?: { word: string; question: string } | null; forgetWord?: string | null; frame?: AskFrame; convo?: ConvoFrame | null; graph?: AskNode[]; figure?: BankFigure; rename?: { name: string | null } | null; nameCall?: { form: "greet" | "summon"; variant: number } | null; personSave?: PersonSave | null; whoami?: boolean | null; fechaBase?: string | null; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null; sombraAlcance?: SombraAlcance | null; sombraConsejos?: SombraConsejos | null; consejos?: string[] | null; sombraUniverso?: SombraUniverso | null; ramaCadena?: string | null }
   | { kind: "ask-back"; family: BankFamilyId; verdict: string; options: (BankPiece & { id: string })[]; source: string[]; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null; sombraAlcance?: SombraAlcance | null; sombraConsejos?: SombraConsejos | null; consejos?: string[] | null; sombraUniverso?: SombraUniverso | null }
   | { kind: "need-amount"; family: BankFamilyId; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null; sombraAlcance?: SombraAlcance | null; sombraConsejos?: SombraConsejos | null; consejos?: string[] | null; sombraUniverso?: SombraUniverso | null }
-  | { kind: "unknown"; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null; sombraAlcance?: SombraAlcance | null; sombraConsejos?: SombraConsejos | null; consejos?: string[] | null; sombraUniverso?: SombraUniverso | null };
+  | { kind: "unknown"; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null; sombraAlcance?: SombraAlcance | null; sombraConsejos?: SombraConsejos | null; consejos?: string[] | null; sombraUniverso?: SombraUniverso | null; sombraCadena?: { rama: string; serviria: string } | null };
 
 /* ------------------------------------------------------------------ */
 /* EL MARCO DEL SEGUIMIENTO (§20, 1.3.380 — re-cosido en la          */
@@ -25353,6 +25358,12 @@ export type ConvoFrame = {
   pieces: BankPiece[];
   source: string[];
   verdict: string;
+  /* LA LIBRETA DE LA CADENA (Plan HILO V3, Fase 4,
+   * Constructor 2026-12-21): el estado de la cadena
+   * viaja en el marco que la caja ya pasa de turno
+   * en turno, en su propio campo, sin tocar los que
+   * las lecturas de familia consumen. */
+  cadena?: LibretaHilo | null;
   // OLA 27: el grafo que la respuesta declaró (si declaró) y el nodo
   // que el último ¿por qué? dejó abierto — el descenso continúa ahí.
   graph?: AskNode[];
@@ -33583,7 +33594,7 @@ export function answerBankQuestion(
   self?: AskSelf,
 ): BankResult {
   const mem = memoryAnswer(state, lang, raw, today);
-  if (mem) return conMayusculaInicial(conSombraUniverso(conSombraConsejos(conSombraAlcance(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conSombraFamilia(mem, convo, raw), state, today, names), state, key, names), state, today, names), state, today, names, raw, lang), state, key, today, names, lang), state, key, today, names, lang));
+  if (mem) return conMayusculaInicial(conSombraUniverso(conSombraConsejos(conSombraAlcance(conServicioCadena(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conSombraFamilia(mem, convo, raw), state, today, names), state, key, names), state, today, names), state, key, today, names, raw, lang, parseCtx, convo), state, today, names, raw, lang), state, key, today, names, lang), state, key, today, names, lang));
   const r0 = answerBankQuestionInner(state, key, lang, names, raw, parseCtx, today, pin, mode, learned, convo, askFrame, self);
   let r = r0;
   if (r.kind !== "unknown" && "family" in r) {
@@ -33600,7 +33611,7 @@ export function answerBankQuestion(
     const g = greetingPrefixOf(raw);
     if (g) r = { ...r, verdict: `${g} ${r.verdict}` };
   }
-  return conMayusculaInicial(conSombraUniverso(conSombraConsejos(conSombraAlcance(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conSombraFamilia(r, convo, raw), state, today, names), state, key, names), state, today, names), state, today, names, raw, lang), state, key, today, names, lang), state, key, today, names, lang));
+  return conMayusculaInicial(conSombraUniverso(conSombraConsejos(conSombraAlcance(conServicioCadena(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conSombraFamilia(r, convo, raw), state, today, names), state, key, names), state, today, names), state, key, today, names, raw, lang, parseCtx, convo), state, today, names, raw, lang), state, key, today, names, lang), state, key, today, names, lang));
 }
 
 /* LA SEGUNDA OPINIÓN EN SOMBRA (traslado, 2026-12-19): la
@@ -33727,6 +33738,99 @@ function conSombraConsejos(r: BankResult, state: LedgerState, key: string, today
  * en sombraAlcance, sin servir nada: ninguna rama lee
  * ese campo para responder. Si el cómputo falla, la
  * respuesta va sin el campo, byte a byte como siempre. */
+/* LA LECTURA DEL ESTADO DE LA CADENA (Plan HILO V3,
+ * Fase 4, Constructor 2026-12-21; el contrato en
+ * traslado/hilo-v3-desarrollo/CONTRATO-HILO-V3.md).
+ * Solo lectura: la pieza guarda la libreta en el
+ * marco de la sesión y sirve la hija que la cascada
+ * dejó sin respuesta cuando el estado la completa,
+ * con su eco en la primera línea. La rama disparada
+ * de cada turno servido queda en el campo
+ * ramaCadena del resultado, columna permanente de
+ * cada lectura. */
+function conServicioCadena(
+  r: BankResult, state: LedgerState, key: string, today: string, names: Namer,
+  raw: string, lang: Lang, parseCtx: ParseCtx, convo: ConvoFrame | null | undefined,
+): BankResult {
+  try {
+    const suelo = sueloDeLibro(state, names, today);
+    let libreta: LibretaHilo = convo?.cadena ?? { version: 1, pila: [], borrador: null };
+    const conLibreta = (res: BankResult, lib: LibretaHilo, rama?: string): BankResult => {
+      if (res.kind !== "answer") return res;
+      /* La libreta viaja SOLO en un marco que la
+       * casa ya construyó: forjar uno activaría la
+       * maquinaria de marcos en cadenas donde la
+       * sesión no tenía ninguno, y la pareja del
+       * banco de hilo lo midió (cientos de vueltas
+       * ajenas). Sin marco de la casa, la libreta
+       * de este turno no persiste, y así se declara. */
+      if (!res.convo) return rama ? { ...res, ramaCadena: rama } : res;
+      return { ...res, convo: { ...res.convo, cadena: lib }, ...(rama ? { ramaCadena: rama } : {}) };
+    };
+    if (r.kind === "answer") {
+      /* EL CIERRE DE CADENA (contrato §4): todo
+       * turno respondido que no cuelga de la cadena
+       * (no abre con la marca de hija ni corrige)
+       * cierra la cadena anterior: la libreta nace
+       * de nuevo para la cadena que este turno
+       * abre. Sin este cierre, el acto de una
+       * pregunta sobrevive a decenas de preguntas
+       * completas ajenas y una hija tardía lo hereda
+       * en falso — la pareja de consulta lo midió
+       * sirviendo totales desde actos viejos. */
+      const cuelga = /^[¿?]?\s*(y|and)\b/.test(raw.trim().toLowerCase()) || /^(no,|no |era )/.test(raw.trim().toLowerCase());
+      if (!cuelga) {
+        /* La captura, tras su cerca de v1: solo las
+         * respuestas cuya familia y cuya única pieza
+         * hacen el acto inequívoco (el gasto de una
+         * categoría, la deuda de una persona) siembran
+         * el primer acto de la cadena nueva; las
+         * demás dejan la libreta vacía, nunca vieja. */
+        const cifra = r.pieces.length === 1 ? r.pieces[0].minor : null;
+        const acto = (r.family === "spend" || r.family === "left") && r.pieces.length === 1
+          ? actoDePreguntaCompleta(raw, suelo, cifra, r.family)
+          : null;
+        libreta = acto && (acto.categoria !== null || acto.ciudadano !== null)
+          ? { version: 1, pila: [acto], borrador: null }
+          : { version: 1, pila: [], borrador: null };
+      }
+      return conLibreta(r, libreta);
+    }
+    if (r.kind === "ask-back" || r.kind === "need-amount") {
+      const parcial = actoDePreguntaCompleta(raw, suelo, null, r.kind === "ask-back" ? r.family : r.family);
+      if (parcial) libreta = { ...libreta, borrador: parcial };
+      return r;
+    }
+    if (r.kind !== "unknown") return r;
+    const lectura = leeTurno(raw, lang, libreta, suelo);
+    /* EL ASIENTO EN V1 ES SOMBRA, POR MEDIDA (acta
+     * de la construcción): el núcleo está probado
+     * entero en el juego de desarrollo (196 de 196),
+     * donde la libreta es la memoria entera de la
+     * cadena; en este suelo la sesión no trae una
+     * señal de cierre de cadena que la pieza pueda
+     * honrar (el banco de campo corre 4.939 preguntas
+     * como una sola sesión, y la caja real abre y
+     * cierra sin que la pieza lo vea), y sirviendo,
+     * la pareja de consulta midió compleciones de
+     * cadenas que el instrumento no delimita. La
+     * pieza calcula la lectura, la deja escrita en
+     * sombraCadena con su rama y lo que serviría, y
+     * no sirve: el servicio en la app espera la
+     * señal de frontera de sesión, que es la cerca
+     * abierta declarada en el acta. La certificación
+     * contra el examen sellado corre en la silla del
+     * juez, sobre el núcleo. */
+    const serviria = lectura.honesta ? "honesta"
+      : lectura.cifraDerivada !== null ? "cifra-derivada"
+      : lectura.acto ? "complecion"
+      : "nada";
+    return { ...r, sombraCadena: { rama: lectura.rama, serviria } };
+  } catch {
+    return r;
+  }
+}
+
 function conSombraAlcance(r: BankResult, state: LedgerState, today: string, names: Namer, raw: string, lang: Lang): BankResult {
   try {
     return { ...r, sombraAlcance: alcanceSombra(state, today, (id) => names.catalog(id), raw, lang) };

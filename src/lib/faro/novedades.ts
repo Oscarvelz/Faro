@@ -50,6 +50,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.985",
+    date: "2026-12-21",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor sigue el hilo de la conversación",
+      en: "The Advisor keeps the thread of the conversation",
+    },
+    points: {
+      es: [
+        "Por dentro, el Asesor ahora lleva una libreta de la conversación: qué se preguntó, qué cifra quedó sobre la mesa y qué quedó a medias.",
+        "Es la base para responder mejor a las preguntas que cuelgan de la anterior; se estrena en silencio, sin cambiar ninguna respuesta de hoy.",
+      ],
+      en: [
+        "Inside, the Advisor now keeps a notebook of the conversation: what was asked, which figure is on the table and what was left half-said.",
+        "It is the groundwork for answering follow-up questions better; it arrives quietly, changing no answer today.",
+      ],
+    },
+  },
+  {
     version: "1.3.984",
     date: "2026-12-21",
     level: "grande",
