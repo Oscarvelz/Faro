@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.971",
+    date: "2026-12-20",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "«¿Cómo voy?» con nombre, contestado de su nombre", en: "“How am I doing?” with a name, answered from its name" },
+    points: {
+      es: [
+        "Si preguntas cómo vas con algo nombrado, tu tarjeta, una persona o un sobre, el Asesor te contesta de eso mismo: su mes y su total, lo que resta, o su estado. Y si el nombre no es una clase de tu libro, te lo dice con su nombre.",
+        "Y si le pides tus logros de este año, la cuenta sale de ese año, como lo pediste.",
+      ],
+      en: [
+        "Ask how you are doing with something named, a card, a person or an envelope, and the Advisor answers from that very thing: its month and total, what is left, or its state. And if the name is not a class in your book, it tells you so, by name.",
+        "And when you ask for this year's achievements, the count comes from that year, as you asked.",
+      ],
+    },
+  },
+  {
     version: "1.3.970",
     date: "2026-12-20",
     level: "menor",

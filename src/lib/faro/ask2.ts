@@ -61,6 +61,7 @@ import { responderCordialidad } from "./cordialidad/cordialidad.ts";
 import { responderSobre } from "./sobre-consulta.ts";
 import { formaExistencia, veredictoExistencia, esHijaDeMonto, veredictoHerencia, type DatosExistencia, type FormaExistencia } from "./existencia.ts";
 import { formaLogros, veredictoLogros, type DatosLogros } from "./logros.ts";
+import { formaComoVoy, veredictoSujeto, veredictoCola, clavesDescriptivas, hijaComparativa, veredictoComparacion, type DatosSujeto } from "./comovoy.ts";
 import { detectarForma, familiaEfectiva } from "./cordialidad/formas.ts";
 import { acuseSolo } from "./acuse.ts";
 import { cleanAdvisorName, defaultAdvisorName, renameAskBack, renameQuestion } from "./advisorname.ts";
@@ -28539,8 +28540,12 @@ function lecCtx(state: LedgerState, key: string, lang: Lang, names: Namer, today
   };
 }
 
-function lecAnswer(family: BankFamilyId, clase: string, verdict: string, pieces: BankPiece[], lines: number): BankResult {
-  return { kind: "answer", family, verdict, pieces, note: null, source: ["libros.lineas", `lectura.${clase}`], lines };
+function lecAnswer(family: BankFamilyId, clase: string, verdict: string, pieces: BankPiece[], lines: number, fuente?: string): BankResult {
+  /* LA CITA EXACTA (Oscar, 2026-12-20): la línea de procedencia
+   * nombra la fuente verdadera de la cifra que acompaña; la
+   * puerta cuya cuenta no sale de las líneas del mes pasa su
+   * propia fuente y no hereda «libros.lineas». */
+  return { kind: "answer", family, verdict, pieces, note: null, source: [fuente ?? "libros.lineas", `lectura.${clase}`], lines };
 }
 
 function lecFecha(c: Ctx, iso: string): string {
@@ -30445,7 +30450,7 @@ function puertaSobres(c: Ctx, rawPregunta: string): BankResult | null {
     });
   } catch { return null; }
   if (!r) return null;
-  return lecAnswer("sobres", "sobres", r.verdict, r.pieces, 0);
+  return lecAnswer("sobres", "sobres", r.verdict, r.pieces, 0, "sobres.cuenta");
 }
 
 /* LA PUERTA DE LA EXISTENCIA (Constructor, 2026-12-20):
@@ -30515,6 +30520,190 @@ function conMarco(c: Ctx, raw: string, r: BankResult): BankResult {
   return r.kind === "answer" ? { ...r, convo: buildConvoFrame(c.state, c.key, c.names, raw, c.today, r) } : r;
 }
 
+/* LA PUERTA DE «CÓMO VOY» CON SUJETO (Constructor,
+ * 2026-12-20): el concepto con sujeto nombrado se
+ * sirve de su sujeto o se declara sin clase; el
+ * veredicto genérico del conjunto no es respuesta
+ * para un sujeto. Tras la de los sobres, con su misma
+ * guarda. La familia firma «sintesis», la clase
+ * «sintesis.sujeto» o «sintesis.cola». */
+/* La resolución del sujeto de «cómo voy»: primero el
+ * nombre exacto del ciudadano; después la frase
+ * descriptiva que calza una clase por su descriptor
+ * asentado (la costura de B4959). */
+function resolverCiudadano(c: Ctx, buscado: string): { nombre: string; catId: string; subId: string | null } | null {
+  for (const cat of c.state.structure.categories) {
+    if (foldQ(c.names.cat(cat.id)) === buscado || (cat.customName && foldQ(cat.customName) === buscado)) return { nombre: c.names.cat(cat.id), catId: cat.id, subId: null };
+    for (const s of cat.subs ?? []) {
+      if (foldQ(c.names.sub(s.id)) === buscado || (s.customName && foldQ(s.customName) === buscado)) return { nombre: c.names.sub(s.id), catId: cat.id, subId: s.id };
+    }
+  }
+  for (const clave of clavesDescriptivas(buscado)) {
+    for (const cat of c.state.structure.categories) {
+      if (foldQ(c.names.cat(cat.id)).includes(clave)) return { nombre: c.names.cat(cat.id), catId: cat.id, subId: null };
+      for (const s of cat.subs ?? []) {
+        if (foldQ(c.names.sub(s.id)).includes(clave)) return { nombre: c.names.sub(s.id), catId: cat.id, subId: s.id };
+      }
+    }
+  }
+  return null;
+}
+
+function datosCiudadano(c: Ctx, res: { nombre: string; catId: string; subId: string | null }): DatosSujeto | null {
+  const conv = (l: Line) => convertMinor(l.amountMinor, l.currency, c.display, c.rateE4);
+  const lineas = allLines(c).filter((l) => (res.subId ? l.subId === res.subId : l.categoryId === res.catId));
+  if (lineas.length === 0) return null;
+  const rol = roleOf(c.state, res.catId);
+  const delRol = lineas.filter((l) => rol === "income" ? (l.kind === "income-fixed" || l.kind === "income-variable") : !(l.kind === "income-fixed" || l.kind === "income-variable"));
+  if (delRol.length === 0) return null;
+  const mes = delRol.filter((l) => l.monthKey === c.key).reduce((a, l) => a + conv(l), 0);
+  const total = delRol.reduce((a, l) => a + conv(l), 0);
+  return { clase: "ciudadano", nombre: res.nombre, rol, mes, total, n: delRol.length };
+}
+
+function puertaComoVoy(c: Ctx, rawPregunta: string): BankResult | null {
+  /* ENMIENDA DE CANON (2026-12-20): la comparación desnuda
+   * contra un periodo («respecto al año pasado, ¿cómo
+   * voy?», «¿voy mejor que el año pasado?») la sirve la
+   * síntesis comparativa de la casa a igual tramo (la
+   * cerca de la ola 835); la cláusula del frente no es un
+   * sujeto. Con marcador de comparación, la puerta no
+   * entra. */
+  if (/(respect|comparad|compared|mejor que|peor que|better than|worse than|versus|\bvs\b)/.test(rawPregunta.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""))) return null;
+  const forma = formaComoVoy(rawPregunta);
+  if (!forma) return null;
+  /* ENMIENDA DE CANON (2026-12-20): la regla 50/30/20 es
+   * una clase del libro con familia propia (regla), que la
+   * sirve nombrándola, en cualquiera de sus escrituras
+   * («50/30/20», «50, 30, 20», «50,30,20»); declararla
+   * «sin clase» desde esta puerta sería falso y la robaría
+   * de su casa (lo cazó la corrida de la casa: modos-ola33
+   * F5 y ola34 F8). Si el sujeto nombra la regla, la puerta
+   * se abstiene. */
+  if (forma.tipo === "sujeto") {
+    const plano = forma.sujeto.replace(/[\s,/]+/g, "");
+    if (plano.includes("503020") || /^(la|el|the)?(regla|rule)$/.test(plano)) return null;
+  }
+  try {
+    if (forma.tipo === "cola") {
+      let entro = 0;
+      let salio = 0;
+      if (forma.cola === "hoy") {
+        for (const l of allLines(c)) {
+          const fecha = l.bookedOn && l.bookedOn.startsWith(l.monthKey) ? l.bookedOn : `${l.monthKey}-01`;
+          if (fecha !== c.today) continue;
+          const v = convertMinor(l.amountMinor, l.currency, c.display, c.rateE4);
+          if (l.kind === "income-fixed" || l.kind === "income-variable") entro += v; else salio += v;
+        }
+      } else if (forma.cola === "anio") {
+        const anio = c.today.slice(0, 4);
+        for (const k of Object.keys(c.state.months)) {
+          if (!k.startsWith(anio)) continue;
+          const s = summarize(c.state, k, c.lang);
+          entro += s.income;
+          salio += s.expense;
+        }
+      } else {
+        const s = summarize(c.state, c.key, c.lang);
+        entro = s.income;
+        salio = s.expense;
+      }
+      return conMarco(c, rawPregunta, lecAnswer("sintesis", "sintesis.cola", veredictoCola(forma.cola, entro, salio, c.lang, c.money), [], 0));
+    }
+    const buscado = foldQ(forma.sujeto);
+    let datos: DatosSujeto | null = null;
+    const resuelto = resolverCiudadano(c, buscado);
+    if (resuelto) datos = datosCiudadano(c, resuelto);
+    if (!datos) {
+      for (const card of cardsOf(c.state)) {
+        if (foldQ(card.name) !== buscado) continue;
+        const deuda = planDebts(c.state, c.today).find((d) => foldQ(d.name) === buscado);
+        datos = { clase: "tarjeta", nombre: card.name, resta: deuda ? deuda.left : 0 };
+        break;
+      }
+    }
+    if (!datos) {
+      for (const l of lentOf(c.state)) {
+        if (foldQ(l.person) !== buscado) continue;
+        datos = { clase: "persona", nombre: l.person, resta: convertMinor(lentState(c.state, l, c.today).left, l.currency, c.display, c.rateE4), sentido: "debe" };
+        break;
+      }
+    }
+    if (!datos) {
+      for (const l of loansOf(c.state)) {
+        if (foldQ(l.lender) !== buscado) continue;
+        datos = { clase: "persona", nombre: l.lender, resta: convertMinor(loanState(c.state, l, c.today).left, l.currency, c.display, c.rateE4), sentido: "debo" };
+        break;
+      }
+    }
+    if (!datos) {
+      for (const e of c.state.envelopes ?? []) {
+        if (foldQ(e.name) !== buscado) continue;
+        datos = { clase: "sobre", nombre: e.name, estado: e.state, total: convertMinor(e.totalMinor, e.currency, c.display, c.rateE4) };
+        break;
+      }
+    }
+    /* ENMIENDA DE CANON (2026-12-20): el sustantivo genérico
+     * del dominio («las finanzas») no es un nombre: es la
+     * cola de dominio de la síntesis, que lo sirve como su
+     * «¿cómo voy?» a secas (lo cazó la corrida de la casa:
+     * escudriñio-c, el plural inclusivo con dominio). Si el
+     * sujeto no resolvió a ningún objeto del libro y su
+     * palabra es genérica del dominio, la puerta se abstiene
+     * en vez de declararla sin clase. */
+    if (!datos) {
+      const nucleo = forma.sujeto.replace(/^(las|los|la|el|mis|mi|the|my)\s+/, "").trim();
+      if (/^(finanzas|dinero|gastos|ingresos|cuentas|ahorros|deudas|presupuesto|presupuestos|plata|finances|money|expenses|income|accounts|savings|debts|budget|budgets)$/.test(nucleo)) return null;
+    }
+    /* LA CITA EXACTA (Oscar, 2026-12-20): la procedencia del
+     * sujeto es la de su clase resuelta: la tarjeta cita las
+     * tarjetas, la persona cita su vía de cobros, el sobre
+     * cita los sobres; el ciudadano sale de las líneas. */
+    const fuente = !datos ? undefined
+      : datos.clase === "tarjeta" ? "cobros.tarjetas"
+      : datos.clase === "persona" ? (datos.sentido === "debe" ? "cobros.mideben" : "cobros.debo")
+      : datos.clase === "sobre" ? "sobres.cuenta"
+      : undefined;
+    return conMarco(c, rawPregunta, lecAnswer("sintesis", "sintesis.sujeto", veredictoSujeto(datos, forma.escrito, c.lang, c.money), [], 0, fuente));
+  } catch { return null; }
+}
+
+/* LA HERENCIA DE «CÓMO VOY» (Constructor, 2026-12-20):
+ * la madre con sujeto y la hija comparativa se
+ * contestan del sujeto de la madre, comparando sus
+ * dos periodos. Solo ciudadanos: la comparación de
+ * una persona o una tarjeta no es de esta pierna. */
+function herenciaComoVoy(c: Ctx, convo: ConvoFrame, rawPregunta: string): BankResult | null {
+  const periodo = hijaComparativa(rawPregunta);
+  if (!periodo) return null;
+  const formaMadre = formaComoVoy(convo.question);
+  if (!formaMadre || formaMadre.tipo !== "sujeto") return null;
+  try {
+    const resuelto = resolverCiudadano(c, foldQ(formaMadre.sujeto));
+    if (!resuelto) return null;
+    const conv = (l: Line) => convertMinor(l.amountMinor, l.currency, c.display, c.rateE4);
+    const lineas = allLines(c).filter((l) => (resuelto.subId ? l.subId === resuelto.subId : l.categoryId === resuelto.catId));
+    const rol = roleOf(c.state, resuelto.catId);
+    const delRol = lineas.filter((l) => rol === "income" ? (l.kind === "income-fixed" || l.kind === "income-variable") : !(l.kind === "income-fixed" || l.kind === "income-variable"));
+    let actual = 0;
+    let anterior = 0;
+    if (periodo === "anio") {
+      const y = Number(c.today.slice(0, 4));
+      for (const l of delRol) {
+        const ly = Number(l.monthKey.slice(0, 4));
+        if (ly === y) actual += conv(l); else if (ly === y - 1) anterior += conv(l);
+      }
+    } else {
+      const [yy, mm] = c.key.split("-").map(Number);
+      const prev = mm === 1 ? `${yy - 1}-12` : `${yy}-${String(mm - 1).padStart(2, "0")}`;
+      for (const l of delRol) {
+        if (l.monthKey === c.key) actual += conv(l); else if (l.monthKey === prev) anterior += conv(l);
+      }
+    }
+    return conMarco(c, rawPregunta, lecAnswer("sintesis", "sintesis.herencia", veredictoComparacion(resuelto.nombre, actual, anterior, periodo, c.lang, c.money), [], delRol.length));
+  } catch { return null; }
+}
+
 /* LA PUERTA DE LOS LOGROS (Constructor, 2026-12-20):
  * el concepto sin clase. Cuando el turno nombra
  * «logros» como su demanda, la puerta contesta que la
@@ -30564,7 +30753,7 @@ function puertaLogros(c: Ctx, rawPregunta: string): BankResult | null {
       deudasSaldadas,
       libroVacio: lineas.length === 0 && (c.state.envelopes ?? []).length === 0 && loansOf(c.state).length === 0 && lentOf(c.state).length === 0,
     };
-    return conMarco(c, rawPregunta, lecAnswer("logros", "logros", veredictoLogros(datos, cota, c.lang, c.money), [], 0));
+    return conMarco(c, rawPregunta, lecAnswer("logros", "logros", veredictoLogros(datos, cota, c.lang, c.money), [], 0, "logros.clases"));
   } catch { return null; }
 }
 
@@ -30588,7 +30777,7 @@ function puertaExistencia(c: Ctx, rawPregunta: string): BankResult | null {
     if (forma.contraparte && forma.via === "debo" && datos.contraparte) return null;
     const verdict = veredictoExistencia(datos, forma, c.lang, c.money);
     const leidas = forma.genero === "ingresos" ? datos.ingresos.n : forma.genero === "gastos" ? datos.gastos.n : datos.ahorrosLineas;
-    return conMarco(c, rawPregunta, lecAnswer("existencia", "existencia", verdict, [], leidas));
+    return conMarco(c, rawPregunta, lecAnswer("existencia", "existencia", verdict, [], leidas, "existencia.clases"));
   } catch { return null; }
 }
 
@@ -30605,7 +30794,7 @@ function herenciaExistencia(c: Ctx, convo: ConvoFrame, rawPregunta: string): Ban
   try {
     const datos = datosExistenciaDe(c, formaMadre);
     if (formaMadre.contraparte && formaMadre.via === "debo" && datos.contraparte) return null;
-    return conMarco(c, rawPregunta, lecAnswer("existencia", "existencia.herencia", veredictoHerencia(datos, formaMadre, c.lang, c.money), [], 0));
+    return conMarco(c, rawPregunta, lecAnswer("existencia", "existencia.herencia", veredictoHerencia(datos, formaMadre, c.lang, c.money), [], 0, "existencia.clases"));
   } catch { return null; }
 }
 
@@ -32229,6 +32418,20 @@ function answerBankQuestionInner(
     const log = puertaLogros(lecCtx(state, key, lang, names, today, mode, learned), raw);
     if (log) return log;
   }
+  /* LA PUERTA DE «CÓMO VOY» CON SUJETO (Constructor,
+   * 2026-12-20): tras la de los sobres, con su misma
+   * guarda. */
+  if (!convo && !pin) {
+    const voy = puertaComoVoy(lecCtx(state, key, lang, names, today, mode, learned), raw);
+    if (voy) return voy;
+  }
+  /* LA HERENCIA DE «CÓMO VOY» (Constructor, 2026-12-20):
+   * la madre con sujeto y la hija comparativa, fuera
+   * de la guarda porque su turno trae conversación. */
+  if (convo && !pin) {
+    const her = herenciaComoVoy(lecCtx(state, key, lang, names, today, mode, learned), convo, raw);
+    if (her) return her;
+  }
   /* LA PUERTA DE LA EXISTENCIA (Constructor, 2026-12-20):
    * tras la de los sobres, con su misma guarda. */
   if (!convo && !pin) {
@@ -33295,6 +33498,25 @@ function memoryAnswer(state: LedgerState, lang: Lang, raw: string, today: string
     `On ${dateLabelOfDay(d, lang)} you asked me ${list.length} questions with a saved answer: ${lines}. Tell me which one and I will quote it in full.`));
 }
 
+/* LA CERCA DE LA MAYÚSCULA INICIAL (fallo de campo de
+ * Oscar, 2026-12-20): toda respuesta del Asesor abre con
+ * mayúscula. La cerca vive en la salida, sobre el veredicto
+ * ya compuesto, venga de la plantilla que venga: se sube
+ * la primera letra del texto, tras la apertura que la
+ * preceda (« " ¿ ¡ y su familia), y nada más se toca. */
+function abreConMayuscula(texto: string): string {
+  const m = texto.match(/^([\s«"“”'¿¡(]*)([a-záéíóúñü])/);
+  if (!m) return texto;
+  return m[1] + m[2].toUpperCase() + texto.slice(m[0].length);
+}
+function conMayusculaInicial(r: BankResult): BankResult {
+  if ((r.kind === "answer" || r.kind === "ask-back") && typeof r.verdict === "string") {
+    const v = abreConMayuscula(r.verdict);
+    if (v !== r.verdict) return { ...r, verdict: v };
+  }
+  return r;
+}
+
 export function answerBankQuestion(
   state: LedgerState,
   key: string,
@@ -33311,7 +33533,7 @@ export function answerBankQuestion(
   self?: AskSelf,
 ): BankResult {
   const mem = memoryAnswer(state, lang, raw, today);
-  if (mem) return conSombraAlcance(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conSombraFamilia(mem, convo, raw), state, today, names), state, key, names), state, today, names), state, today, names, raw, lang);
+  if (mem) return conMayusculaInicial(conSombraAlcance(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conSombraFamilia(mem, convo, raw), state, today, names), state, key, names), state, today, names), state, today, names, raw, lang));
   const r0 = answerBankQuestionInner(state, key, lang, names, raw, parseCtx, today, pin, mode, learned, convo, askFrame, self);
   let r = r0;
   if (r.kind !== "unknown" && "family" in r) {
@@ -33328,7 +33550,7 @@ export function answerBankQuestion(
     const g = greetingPrefixOf(raw);
     if (g) r = { ...r, verdict: `${g} ${r.verdict}` };
   }
-  return conSombraAlcance(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conSombraFamilia(r, convo, raw), state, today, names), state, key, names), state, today, names), state, today, names, raw, lang);
+  return conMayusculaInicial(conSombraAlcance(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conSombraFamilia(r, convo, raw), state, today, names), state, key, names), state, today, names), state, today, names, raw, lang));
 }
 
 /* LA SEGUNDA OPINIÓN EN SOMBRA (traslado, 2026-12-19): la

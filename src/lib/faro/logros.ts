@@ -62,6 +62,11 @@ export function formaLogros(raw: string, hoy: string): CotaLogros | null {
   if (/(cuanto|cuantos|lista|listado|detalle|movimientos)/.test(q)) return null;
   const anioActual = Number(hoy.slice(0, 4));
   if (/de este ano|del este ano|this year/.test(q)) return { anio: anioActual };
+  /* ENMIENDA DE CANON (2026-12-20, fallo de campo de Oscar):
+   * la cola desnuda «este año» sin el «de» («Cuales son mis
+   * logros este año?») ata el mismo año; sin esta línea la
+   * cota salía vacía y la cuenta corría por todos los años. */
+  if (/este ano/.test(q)) return { anio: anioActual };
   if (/del ano pasado|de el ano pasado|last year/.test(q)) return { anio: anioActual - 1 };
   const m = q.match(/\b(20\d{2})\b/);
   if (m) return { anio: Number(m[1]) };

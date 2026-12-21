@@ -42,6 +42,18 @@ describe("logros · la forma y sus controles", () => {
     assert.equal(formaLogros("logros del año pasado", HOY_PRUEBA)?.anio, 2025);
     assert.equal(formaLogros("mis logros", HOY_PRUEBA)?.anio, null);
   });
+  test("la cola desnuda sin «de» ata el año (la forma exacta de Oscar)", () => {
+    assert.equal(formaLogros("Cuales son mis logros este año?", HOY_PRUEBA)?.anio, 2026);
+    const r = pregunta(libroPrueba(), "Cuales son mis logros este año?");
+    assert.equal(r.kind, "answer");
+    if (r.kind === "answer") {
+      assert.equal(r.family, "logros");
+      assert.match(r.verdict, /sobres cerrados de 2026: 0/);
+      assert.doesNotMatch(r.verdict, /movimientos de salida/);
+      assert.ok(r.source.includes("logros.clases"), "la cita nombra su fuente verdadera");
+      assert.ok(!r.source.includes("libros.lineas"), "la cita no hereda los libros del mes");
+    }
+  });
 });
 
 describe("logros · las cercas", () => {

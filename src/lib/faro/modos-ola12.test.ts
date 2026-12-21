@@ -388,6 +388,7 @@ const CARAS: Record<string, [Clase, string]> = {
   "lib/faro/ask2.ts:dictado849:s849.opportunity": ["movimiento", "la queda en el dictado y el neto (1.3.849)"],
   "lib/faro/ask2.ts:dictado849:s849.spend": ["gasto", "el gasto del mes en ritmo, ranking y destino (1.3.849)"],
   "lib/faro/ask2.ts:resumen:s.expense": ["movimiento", "«salieron» en el resumen de un mes (1.3.849)"],
+  "lib/faro/ask2.ts:puertaComoVoy:s.expense": ["movimiento", "«salieron» en la síntesis de la cola de «cómo voy» (1.3.971): la salida nombrada como salida, junto a lo que entró"],
   "lib/faro/ask2.ts:resumen:s.opportunity": ["movimiento", "la queda en el resumen de un mes (1.3.849)"],
   "lib/faro/ask2.ts:resumen:s.spend": ["gasto", "el gasto solo, dicho gasto, en el resumen (1.3.849)"],
   "lib/faro/ask2.ts:dictado849:p.spend": ["gasto", "el gasto del mes anterior en la deriva suelta (1.3.849)"],
