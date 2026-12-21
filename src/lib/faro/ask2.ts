@@ -60,6 +60,7 @@ import { responderContrafactual } from "./contrafactual/contrafactual.ts";
 import { responderCordialidad } from "./cordialidad/cordialidad.ts";
 import { responderSobre } from "./sobre-consulta.ts";
 import { formaExistencia, veredictoExistencia, esHijaDeMonto, veredictoHerencia, type DatosExistencia, type FormaExistencia } from "./existencia.ts";
+import { formaLogros, veredictoLogros, type DatosLogros } from "./logros.ts";
 import { detectarForma, familiaEfectiva } from "./cordialidad/formas.ts";
 import { acuseSolo } from "./acuse.ts";
 import { cleanAdvisorName, defaultAdvisorName, renameAskBack, renameQuestion } from "./advisorname.ts";
@@ -110,7 +111,7 @@ export type BankFamilyId =
   | "deudas" | "confirmacion" | "sintesis"
   | "promedio" | "relator" | "frecuencia" | "precio-tiempo" | "regla"
   | "simulador" | "estacionalidad" | "reparto" | "aprendizaje"
-  | "porque" | "falta" | "series" | "factibilidad" | "ingreso" | "deriva" | "ausencia" | "identidad" | "total" | "figurada" | "proyeccion" | "seguro" | "cargo" | "tasa" | "frontera" | "social" | "memoria" | "sobres" | "existencia";
+  | "porque" | "falta" | "series" | "factibilidad" | "ingreso" | "deriva" | "ausencia" | "identidad" | "total" | "figurada" | "proyeccion" | "seguro" | "cargo" | "tasa" | "frontera" | "social" | "memoria" | "sobres" | "existencia" | "logros";
 
 export type BankPiece = { label: string; minor: number };
 /* OLA 27 · EL GRAFO QUE EXPLICA (investigación II, mecanismos #1 y
@@ -30514,6 +30515,59 @@ function conMarco(c: Ctx, raw: string, r: BankResult): BankResult {
   return r.kind === "answer" ? { ...r, convo: buildConvoFrame(c.state, c.key, c.names, raw, c.today, r) } : r;
 }
 
+/* LA PUERTA DE LOS LOGROS (Constructor, 2026-12-20):
+ * el concepto sin clase. Cuando el turno nombra
+ * «logros» como su demanda, la puerta contesta que la
+ * clase no existe en el libro y nombra lo más cercano
+ * que el libro sí guarda, con sus cuentas — antes de
+ * que la cola temporal lo capture hacia los
+ * movimientos del periodo. Tras la de los sobres, con
+ * su misma guarda. La familia firma «logros». */
+function puertaLogros(c: Ctx, rawPregunta: string): BankResult | null {
+  const cota = formaLogros(rawPregunta, c.today);
+  if (!cota) return null;
+  try {
+    const lineas = allLines(c);
+    const stock = savingsStock(c.state, c.key);
+    const metasPorSerie = new Map<string, number>();
+    for (const l of lineas) {
+      if (roleOf(c.state, l.categoryId) === "savings" && (l.targetMinor ?? 0) > 0) {
+        metasPorSerie.set(l.seriesId, Math.max(metasPorSerie.get(l.seriesId) ?? 0, convertMinor(l.targetMinor ?? 0, l.currency, c.display, c.rateE4)));
+      }
+    }
+    let metasAlcanzadas = 0;
+    for (const [serie, meta] of metasPorSerie) {
+      const s = stock.series.get(serie);
+      if (s && s.minor >= meta) metasAlcanzadas++;
+    }
+    let sobresCerrados = 0;
+    let sobresTotal = 0;
+    for (const e of c.state.envelopes ?? []) {
+      if (!e.close) continue;
+      if (cota.anio && Number(e.close.closedAt.slice(0, 4)) !== cota.anio) continue;
+      sobresCerrados++;
+      sobresTotal += convertMinor(e.close.totalMinor, e.currency, c.display, c.rateE4);
+    }
+    let deudasSaldadas = 0;
+    for (const l of loansOf(c.state)) if (l.archived && (l.unpaidMinor ?? -1) === 0 && l.amountMinor > 0) deudasSaldadas++;
+    for (const l of lentOf(c.state)) if (l.archived && (l.unpaidMinor ?? -1) === 0 && l.amountMinor > 0) deudasSaldadas++;
+    /* ENMIENDA DE CANON (1.3.970): CreditCard no guarda
+     * balanceMinor (su saldo vive en sus lecturas); el
+     * molde es solo de tipado y conserva el valor exacto
+     * que el asiento midió (sin balance leído, la tarjeta
+     * no cuenta como saldada en esta cuenta). */
+    for (const card of storedCards(c.state)) if (card.archived && ((card as { balanceMinor?: number }).balanceMinor ?? -1) === 0) deudasSaldadas++;
+    const datos: DatosLogros = {
+      metasAlcanzadas,
+      sobresCerrados,
+      sobresTotal,
+      deudasSaldadas,
+      libroVacio: lineas.length === 0 && (c.state.envelopes ?? []).length === 0 && loansOf(c.state).length === 0 && lentOf(c.state).length === 0,
+    };
+    return conMarco(c, rawPregunta, lecAnswer("logros", "logros", veredictoLogros(datos, cota, c.lang, c.money), [], 0));
+  } catch { return null; }
+}
+
 function puertaExistencia(c: Ctx, rawPregunta: string): BankResult | null {
   const forma = formaExistencia(rawPregunta);
   if (!forma) return null;
@@ -32168,6 +32222,12 @@ function answerBankQuestionInner(
   if (!convo && !pin) {
     const sob = puertaSobres(lecCtx(state, key, lang, names, today, mode, learned), raw);
     if (sob) return sob;
+  }
+  /* LA PUERTA DE LOS LOGROS (Constructor, 2026-12-20):
+   * tras la de los sobres, con su misma guarda. */
+  if (!convo && !pin) {
+    const log = puertaLogros(lecCtx(state, key, lang, names, today, mode, learned), raw);
+    if (log) return log;
   }
   /* LA PUERTA DE LA EXISTENCIA (Constructor, 2026-12-20):
    * tras la de los sobres, con su misma guarda. */

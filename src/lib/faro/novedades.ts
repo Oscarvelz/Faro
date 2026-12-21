@@ -50,6 +50,21 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.970",
+    date: "2026-12-20",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Tus logros, con su respuesta", en: "Your achievements, answered" },
+    points: {
+      es: [
+        "Si le pides tus logros, el Asesor te dice lo que tu libro sí guarda: sobres cerrados, metas alcanzadas y deudas saldadas, cada uno con su cuenta.",
+      ],
+      en: [
+        "Ask for your achievements and the Advisor tells you what your book truly holds: closed envelopes, goals reached and debts paid off, each with its count.",
+      ],
+    },
+  },
+  {
     version: "1.3.969",
     date: "2026-12-20",
     level: "grande",
