@@ -116,7 +116,12 @@ describe("consejos-asiento · el parque sobre el libro de prueba", () => {
     const r = answerBankQuestion(state, KEY_PRUEBA, "es", names, "¿cuánto gasté en alimentos este mes?", null as never, HOY_PRUEBA);
     assert.equal(r.kind, "answer");
     if (r.kind === "answer") {
-      assert.deepEqual(r.consejos, ["Alimentos va pasada de su presupuesto: gastaste 542.50 de un tope de 500, 42.50 por encima, el 108.50 por ciento."]);
+      /* En este árbol la extensión del universo sirve
+       * detrás de los cinco en el mismo campo: la
+       * primera frase es la de los cinco y el campo
+       * entero se fija en la batería de la extensión. */
+      assert.equal(r.consejos?.[0], "Alimentos va pasada de su presupuesto: gastaste 542.50 de un tope de 500, 42.50 por encima, el 108.50 por ciento.");
+      assert.equal((r.consejos ?? []).length, 8);
     }
   });
 });

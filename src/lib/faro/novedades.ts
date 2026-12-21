@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.978",
+    date: "2026-12-21",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Más consejos del Asesor, con el resto de tus números", en: "More advice from the Advisor, from the rest of your numbers" },
+    points: {
+      es: [
+        "El Asesor suma siete consejos nuevos a los de la versión anterior: pagos programados vencidos sin asentar, entradas programadas por llegar, cuentas que mezclan dos monedas y otras lecturas del resto de tu libro.",
+        "Llegan después de los primeros consejos, en el mismo sitio y en tu idioma, y solo cuando tus cifras los piden.",
+      ],
+      en: [
+        "The Advisor adds seven new pieces of advice to the previous ones: scheduled payments past due and still unsettled, scheduled deposits on their way, accounts mixing two currencies, and other readings from the rest of your book.",
+        "They arrive after the first pieces of advice, in the same place and in your language, and only when your figures call for them.",
+      ],
+    },
+  },
+  {
     version: "1.3.977",
     date: "2026-12-21",
     level: "grande",
