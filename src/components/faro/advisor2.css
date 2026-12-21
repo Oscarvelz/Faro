@@ -502,6 +502,15 @@ button.a2-sum-row:active, button.a2-sum-row.is-open { background: rgba(255,255,2
 /* 1.3.117 Lo que dicen tus números: the same a2-line rows; the sentence under each row uses the a2-foot type. */
 .a2-rule { cursor: pointer; }
 .a2-rule-say { grid-column: 1 / -1; flex: 1 0 100%; margin: 0; font-size: .82rem; line-height: 1.45; color: var(--muted); font-weight: 400; }
+/* 1.3.982 (Oscar, 2026-12-19): la banda de la fila — las cifras de la frase
+   en celdas, con la ropa de la banda de Presupuestos (.bud-band): bandeja
+   fina a todo el ancho de la fila, celdas centradas, la cifra sobre su
+   rótulo, divisores de un pelo entre celdas. */
+.a2-rule-band { grid-column: 1 / -1; flex: 1 0 100%; display: flex; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in oklab, var(--fg) 2%, transparent); overflow: hidden; }
+.a2-rule-cell { flex: 1 1 0; display: grid; justify-items: center; gap: 1px; padding: 7px 4px 6px; min-width: 0; }
+.a2-rule-cell + .a2-rule-cell { border-left: 1px solid var(--line); }
+.a2-rule-cell b { font-size: 1rem; font-weight: 650; color: var(--fg); white-space: nowrap; }
+.a2-rule-cell i { font-style: normal; font-size: .7rem; color: var(--muted); text-transform: lowercase; white-space: nowrap; }
 /* 1.3.248 Tu patrón de mes: the learned curve under the pace rule — a quiet inset
    panel in the same skin as the rule rows; the line wears the rule's tone colour. */
 .a2-pattern { margin: 0 4px 2px 16px; padding: 10px 12px 12px; border: 1px solid var(--line); border-radius: 16px; background: color-mix(in oklab, var(--fg) 3%, var(--surface)); }

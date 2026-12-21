@@ -50,6 +50,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.982",
+    date: "2026-12-21",
+    level: "grande",
+    topic: "asesor",
+    title: { es: "Tus reglas, con sus cifras en banda", en: "Your rules, with their figures in a band" },
+    points: {
+      es: [
+        "El ritmo de tu meta y tu colchón muestran ahora sus cifras en una banda de celdas, como los presupuestos: cuánto llevas, cuál es tu meta y qué plan te lleva, cada cifra sobre su nombre.",
+        "El cálculo completo de cada regla sigue donde estaba, en su hoja de explicación.",
+        "Las tarjetas del libro de Deudas se despegan del fondo con su luz y su sombra: ya no se ven planas.",
+      ],
+      en: [
+        "Your goal's pace and your cushion now show their figures in a band of cells, like the budgets: how much you have saved, what your goal is and what plan gets you there, each figure over its name.",
+        "Each rule's full calculation stays where it was, in its explanation sheet.",
+        "The Debt book's cards lift off the background with their light and shadow: they no longer look flat.",
+      ],
+    },
+  },
+  {
     version: "1.3.981",
     date: "2026-12-21",
     level: "menor",

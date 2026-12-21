@@ -97,7 +97,7 @@ export type AreaGo =
   | { kind: "line"; section: SectionId; lineId: string }
   | { kind: "book"; section: SectionId }
   | { kind: "place"; topic: string; screen: string; anchor?: string; fold?: string };
-export type AreaItem = { id: string; tone: AreaTone; title: string; kicker: string; num: string; say: string; fill: number; topic: string; go: AreaGo; act: string };
+export type AreaItem = { id: string; tone: AreaTone; title: string; kicker: string; num: string; say: string; cells?: { v: string; l: string }[]; fill: number; topic: string; go: AreaGo; act: string };
 export type AreaReport = { items: AreaItem[]; calm: string; chart: AreaChart; caption: string };
 type Namer = { cat: (id: string) => string; sub: (id: string) => string; purchase: (id: string) => string; catalog: (id: string) => string };
 export type AreaOptions = { today?: Date; goal?: { monthlyMinor: number; totalMinor: number; years: number } | null };
@@ -324,7 +324,7 @@ export function areaItems(state: LedgerState, key: string, lang: string, names: 
   }
   const own = ownItems(state, key, lang, area, today).filter((it) => MODE_RANK[bookMode(state)] >= MODE_RANK[ITEM_MIN[it.id] ?? "completo"]);
   const rank: Record<AreaTone, number> = { bad: 0, warn: 1, calm: 2, good: 3 };
-  const items: AreaItem[] = [...out.map((r) => ({ id: r.id, tone: r.tone, title: r.title, kicker: r.kicker, num: r.num, say: r.say, fill: r.fill, topic: r.topic, go: r.go as AreaGo, act: "" })), ...own]
+  const items: AreaItem[] = [...out.map((r) => ({ id: r.id, tone: r.tone, title: r.title, kicker: r.kicker, num: r.num, say: r.say, cells: r.cells, fill: r.fill, topic: r.topic, go: r.go as AreaGo, act: "" })), ...own]
     .sort((a, b) => rank[a.tone] - rank[b.tone]);
   // Same place as the card: an action that only re-opens this book points at the line that matters most instead.
   const here = AREA_SECTION[area];

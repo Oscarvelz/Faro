@@ -587,7 +587,11 @@ export function RulesCard({ rules, open, onToggle, enter }: { rules: Rule[]; ope
                   <span className="a2-line-name">{r.title}<em style={{ color: tc(RULE_C[r.tone]) }}>{r.kicker}</em></span>
                   <span className="a2-line-amt"><strong className="num">{r.num}</strong>{r.explain ? <Explain topic={r.topic} title={r.title} meaning={r.explain.meaning} formula={r.explain.formula} implication={r.explain.implication} label={r.title} /> : <Hint topic={r.topic} />}<ChevronRight aria-hidden /></span>
                   <span className="a2-line-bar" aria-hidden><b style={{ width: `${Math.max(4, Math.round(r.fill * 100))}%` }} /></span>
-                  <p className="a2-rule-say">{r.say}</p>
+                  {r.cells?.length ? (
+                    <span className="a2-rule-band">{r.cells.map((c, ci) => (
+                      <span className="a2-rule-cell" key={ci}><b>{c.v}</b><i>{c.l}</i></span>
+                    ))}</span>
+                  ) : <p className="a2-rule-say">{r.say}</p>}
                 </div>
                 {r.id === "pace" && has("patron.verdict") ? <PatternBlock tone={r.tone} /> : null}
               </Fragment>

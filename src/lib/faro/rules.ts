@@ -44,6 +44,12 @@ export type Rule = {
       Solo la llevan las reglas cuya mini-ayuda ES una forma (ritmo, colchón y
       piso de emergencia); su (?) abre la hoja Explain en vez de la burbuja sola. */
   explain?: { meaning: string; formula: string; implication: string };
+  /** 1.3.982 (Oscar, 2026-12-19, «Ve, aprende. Vuelve.»): la banda de la
+      fila — las cifras de la frase en celdas (cifra sobre rótulo), con la
+      ropa de la banda de Presupuestos. La frase queda entera en el dato:
+      la hoja de cálculo y las demás superficies la siguen leyendo; la
+      torre y el área pintan la banda cuando la fila la lleva. */
+  cells?: { v: string; l: string }[];
 };
 export type RuleGoal = { monthlyMinor: number; totalMinor: number; years: number };
 export type RuleOptions = { today?: Date; goal?: RuleGoal | null; census?: boolean };
@@ -431,6 +437,17 @@ export function adviceRules(state: LedgerState, key: string, lang: Lang, names: 
       const when = (m: number) => fmtMonth(shiftKey(todayKey, m));
       const done = target > 0 && rest <= 0;
       const behind = target > 0 && !done && goal && goal.monthlyMinor > 0 && pace < goal.monthlyMinor;
+      // La banda (1.3.982): las cifras de la frase en celdas. El plan entra
+      // solo cuando la frase lo nombra (su misma condición); sin meta la
+      // frase es una invitación, no datos, y la fila no lleva banda.
+      const planCells: { v: string; l: string }[] = plan >= 0 && plan !== mine
+        ? [{ v: money(goal!.monthlyMinor), l: L(lang, "plan al mes", "plan a month") }, { v: when(plan), l: L(lang, "llegas", "you arrive") }]
+        : [];
+      const goalCells: { v: string; l: string }[] | undefined = !target
+        ? undefined
+        : done
+          ? [{ v: money(stock), l: L(lang, "juntaste", "gathered") }, { v: money(target), l: L(lang, "tu meta", "your goal") }]
+          : [{ v: money(stock), l: L(lang, "llevas", "saved") }, { v: money(target), l: L(lang, "meta", "goal") }, ...planCells];
       rules.push({
         id: "goal",
         tone: done ? "good" : target > 0 && pace <= 0 ? "warn" : behind ? "warn" : target > 0 ? "good" : "calm",
@@ -447,6 +464,7 @@ export function adviceRules(state: LedgerState, key: string, lang: Lang, names: 
             : mine < 0
               ? L(lang, `Llevas ${money(stock)} de ${both(target)} y en 3 meses no apartaste nada.${plan >= 0 ? ` Con tu plan de ${money(goal!.monthlyMinor)} al mes llegas en ${when(plan)}.` : ""}`, `You have ${money(stock)} of ${both(target)} and set nothing aside in 3 months.${plan >= 0 ? ` With your ${money(goal!.monthlyMinor)} a month plan you'd arrive in ${when(plan)}.` : ""}`)
               : L(lang, `Llevas ${money(stock)} de ${both(target)}. Apartas ${money(pace)} al mes${plan >= 0 && plan !== mine ? `; con tu plan de ${money(goal!.monthlyMinor)}, llegas en ${when(plan)}` : ""}.`, `You have ${money(stock)} of ${both(target)}. You set aside ${money(pace)} a month${plan >= 0 && plan !== mine ? `; with your ${money(goal!.monthlyMinor)} plan, you'd arrive in ${when(plan)}` : ""}.`),
+        cells: goalCells,
         fill: target > 0 ? Math.min(1, stock / target) : 0,
         topic: "regla-meta",
         go: { kind: "place", topic: "meta", screen: "vault-meta" },
@@ -469,6 +487,13 @@ export function adviceRules(state: LedgerState, key: string, lang: Lang, names: 
       kicker: L(lang, `meta ${want} meses`, `goal ${want} months`),
       num: L(lang, `${txt} ${tenths === 10 ? "mes" : "meses"}`, `${txt} ${tenths === 10 ? "month" : "months"}`),
       say: L(lang, `Tienes ${both(stock)} guardado y lo esencial te cuesta ${money(ess)} al mes. ${tenths >= want * 10 ? "Ya cubres tu meta." : `Para ${want} meses te faltan ${money(Math.max(0, ess * want - stock))}.`}`, `You have ${both(stock)} saved and essentials cost ${money(ess)} a month. ${tenths >= want * 10 ? "You already cover your goal." : `For ${want} months you need ${money(Math.max(0, ess * want - stock))} more.`}`),
+      cells: [
+        { v: money(stock), l: L(lang, "guardado", "saved") },
+        { v: money(ess), l: L(lang, "lo esencial al mes", "essentials a month") },
+        ...(tenths >= want * 10
+          ? [{ v: money(ess * want), l: L(lang, "tu meta", "your goal") }]
+          : [{ v: money(Math.max(0, ess * want - stock)), l: L(lang, "te faltan", "you need") }]),
+      ],
       fill: Math.min(1, tenths / (want * 10)),
       topic: "regla-colchon",
       go: { kind: "place", topic: "emergencia", screen: "vault-emergencia" },

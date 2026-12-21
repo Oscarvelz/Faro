@@ -110,7 +110,11 @@ export function AreaAdvisor({ area, label, onLeave }: { area: AreaId; label?: st
                   <span className="a2-line-name">{it.title}<em style={{ color: tc(RULE_C[it.tone]) }}>{it.kicker}</em></span>
                   <span className="a2-line-amt"><strong className="num">{it.num}<Hint topic={it.topic} /></strong><ChevronRight aria-hidden /></span>
                   <span className="a2-line-bar" aria-hidden><b style={{ width: `${Math.max(4, Math.round(Math.max(0, Math.min(1, it.fill)) * 100))}%` }} /></span>
-                  <p className="a2-rule-say">{it.say}</p>
+                  {it.cells?.length ? (
+                    <span className="a2-rule-band">{it.cells.map((c, ci) => (
+                      <span className="a2-rule-cell" key={ci}><b>{c.v}</b><i>{c.l}</i></span>
+                    ))}</span>
+                  ) : <p className="a2-rule-say">{it.say}</p>}
                   <span className="aa-act">{it.act}<ArrowRight aria-hidden /></span>
                 </div>
               ))}
