@@ -1,0 +1,26 @@
+export { evaluarUniverso } from './universo.ts';
+export { fraseConsejoUniverso } from './voz.ts';
+export type {
+  CategoriaVista,
+  ClaseIntegridad,
+  CompromisoVista,
+  ConsejoCercaDelTope,
+  ConsejoEntradaProgramada,
+  ConsejoIntegridad,
+  ConsejoMetaCumplida,
+  ConsejoProgramaVencido,
+  ConsejoSaldoAFavor,
+  ConsejoSinPresupuesto,
+  ConsejoUniverso,
+  CuentaVista,
+  EntradaProgramadaVista,
+  EntradaUniverso,
+  Falta,
+  HallazgoVista,
+  Idioma,
+  LineaVista,
+  MetaVista,
+  ResultadoUniverso,
+  SinPresupuestoVista,
+  TarjetaVista,
+} from './tipos.ts';
