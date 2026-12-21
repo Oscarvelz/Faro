@@ -20,14 +20,12 @@ html[data-theme="tron"] .tron-floor {
   background-size: 44px 44px; background-position: center top;
   will-change: transform; backface-visibility: hidden;
 }
-html[data-theme="tron"] .tron-floor > i { animation: tron-floor-run 5s linear infinite; }
-@keyframes tron-floor-run { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 44px, 0); } }
+/* El piso, quieto en toda la app (Oscar, 2026-12-21: «el piso
+   deje de moverse en tron. No más movimiento. Que se quede
+   steady»). La rejilla se queda visible y fija; su corrida de 5s
+   se retira entera. Esto gasta la regla de Estudio del 2026-12-20,
+   que lo aquietaba solo en esa pestaña: ya no hace falta. */
 html[data-hidden] .tron-floor > i { animation-play-state: paused !important; }
-/* El piso inerte en Estudio (Oscar, 2026-12-20): con la pestaña
-   de Estudio abierta (Estudio o Asesor), la rejilla no corre —
-   queda quieta, visible pero sin animación, para que la página
-   se desplace fluida. Fuera de Estudio el piso vive como siempre. */
-html[data-theme="tron"][data-study] .tron-floor > i { animation: none; }
 @media (prefers-reduced-motion: reduce) { .tron-floor > i { animation: none !important; } }
 
 /* TRON RAPIDO SIN PERDER NADA (Oscar, 2026-12-10). El culpable no

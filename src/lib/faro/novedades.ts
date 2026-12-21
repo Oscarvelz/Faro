@@ -50,6 +50,27 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.980",
+    date: "2026-12-21",
+    level: "grande",
+    topic: "asesor",
+    title: { es: "El faro del Asesor vuelve a girar", en: "The Advisor's lighthouse turns again" },
+    points: {
+      es: [
+        "El faro del Asesor vuelve a moverse con su luz: su haz gira y su lámpara destella, como antes.",
+        "En el tema Tron el piso queda quieto y las tarjetas van un poco más oscuras: la pantalla se siente más serena.",
+        "La barra del Asesor estrena una línea divisoria fina en su acento, y la pregunta que hiciste se lee separada de la barra.",
+        "Tus preguntas guardadas tienen relieve, con el día marcado por su línea, y el historial y los ajustes del Asesor van juntos a la derecha.",
+      ],
+      en: [
+        "The Advisor's lighthouse moves with its light again: its beam turns and its lamp flashes, as before.",
+        "In the Tron theme the floor stands still and the cards sit a little darker: the screen feels calmer.",
+        "The Advisor's bar gains a fine divider line in its accent, and the question you asked reads apart from the bar.",
+        "Your saved questions gain relief, with the day marked by its line, and the Advisor's history and settings sit together on the right.",
+      ],
+    },
+  },
+  {
     version: "1.3.979",
     date: "2026-12-21",
     level: "menor",

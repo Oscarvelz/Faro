@@ -10,7 +10,8 @@
    ===================================================================== */
 
 [data-theme="tron"] {
-  --bg: #03080b; --surface: #0a1317; --surface-2: #111e24; --fg: #e4f7fb; --muted: #8fb1bb; --faint: #5d7d87;
+  /* 2026-12-21 (Oscar): la superficie de las tarjetas, un gris un poco más oscuro. */
+  --bg: #03080b; --surface: #070f12; --surface-2: #0d181d; --fg: #e4f7fb; --muted: #8fb1bb; --faint: #5d7d87;
   --line: rgba(80, 200, 230, 0.22); --accent: #3fd6f5; --accent-fg: #021014;
   --good: #3fd6f5; --warn: #ff9d2a; --bad: #ff3b30; --glow: #3fd6f5;
   --t-teal: #3fd6f5; --t-teal-hot: #c9f6ff; --t-orange: #ff9d2a; --t-orange-hot: #ffe2b0; --t-red: #ff2a2a;
@@ -268,8 +269,9 @@ html[data-theme="tron"] .lens-corner.is-cobro[aria-pressed="true"] { box-shadow:
 [data-theme="tron"] .a2-tower-art defs linearGradient:nth-of-type(3) stop { stop-color: #ff9410; }
 [data-theme="tron"] .a2-tower-art defs linearGradient:nth-of-type(3) stop:first-child { stop-color: #ffd36a; }
 [data-theme="tron"] .a2-tower-art defs linearGradient:nth-of-type(4) stop { stop-color: #ffd98a; }
-/* 2026-12-18 (Oscar): sin el pulso ámbar de 9s — la luz va quieta en todos
-   los temas (ver advisor2.css); la lámpara queda encendida con su brillo. */
+/* La lámpara de Tron: ámbar, encendida con su brillo. Su ceremonia
+   de 9s vive en la base (advisor2.css); estuvo retirada del
+   2026-12-18 al 2026-12-21, cuando Oscar la devolvió. */
 [data-theme="tron"] .a2-tower-art .a2-lamp { fill: #fff1c8; filter: drop-shadow(0 0 5px #ffc23a) drop-shadow(0 0 12px rgba(255, 170, 40, .8)); }
 [data-theme="tron"] .a2-tower-art .a2-lantern { fill: rgba(255, 194, 58, .22); stroke: #ffc23a; }
 [data-theme="tron"] .a2-tower-art .a2-mullion { stroke: rgba(255, 194, 58, .7); }
