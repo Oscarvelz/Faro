@@ -141,6 +141,17 @@ export function stripSample(ledger: LedgerState): LedgerState {
   return { ...ledger, months, structure };
 }
 
+/** ¿Queda residuo de la muestra legada en un libro personal?
+ * (1.3.975): filas demo o el mobiliario exacto de la semilla
+ * (la sub de su cuenta, sus topes exactos). Es la pregunta que
+ * la ley de carga de la 975 hace en vez de la pureza: el
+ * residuo sale siempre, se haya tocado el libro o no. */
+export function sampleResidue(ledger: LedgerState): boolean {
+  if (countSampleRows(ledger) > 0) return true;
+  if (ledger.structure.categories.some((c) => c.subs.some((s) => s.id === SAMPLE_ACCOUNT_ID))) return true;
+  return ledger.structure.categories.some((c) => SAMPLE_CAPS.some((cap) => cap.id === c.id && c.capMinor === cap.capMinor && c.capCurrency === cap.capCurrency));
+}
+
 /* ------------------------------------------------------------------ *
  *  EL ARCO (1.3.280) — «la casa de ejemplo», jun → nov 2026.
  *

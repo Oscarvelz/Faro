@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.975",
+    date: "2026-12-21",
+    level: "menor",
+    topic: "ejemplo",
+    title: { es: "Tu libro personal, sin filas de ejemplo", en: "Your personal book, free of sample rows" },
+    points: {
+      es: [
+        "Si tu libro personal guardaba filas de la muestra antigua, esta versión las quita al abrir, sin que toques nada: quedan solo tus datos. Los libros nuevos ya nacen vacíos.",
+        "El modo de ejemplo sigue igual: su libro vive aparte y se enciende y se apaga desde Ajustes.",
+      ],
+      en: [
+        "If your personal book still held rows from the old sample, this version removes them on open, without you touching anything: only your own data stays. New books are already born empty.",
+        "Sample mode is unchanged: its book lives apart and turns on and off in Settings.",
+      ],
+    },
+  },
+  {
     version: "1.3.974",
     date: "2026-12-21",
     level: "menor",

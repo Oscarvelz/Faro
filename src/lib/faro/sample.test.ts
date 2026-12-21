@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { buildSampleArc, countSampleRows, isPureArcSample, isPureArcSampleV5, isPureLegacySample, isPureSample, sampleArcLines, stripSample, withAugustSample, withSampleArc } from "./sample.ts";
+import { buildSampleArc, countSampleRows, isPureArcSample, isPureArcSampleV5, isPureLegacySample, isPureSample, sampleArcLines, sampleResidue, stripSample, withAugustSample, withSampleArc } from "./sample.ts";
 import { copyRecurring } from "./reducer.ts";
 import { createInitial } from "./defaults.ts";
 import { summarize } from "./engine.ts";
@@ -68,13 +68,15 @@ describe("ejemplo: la quita es por linaje, no por id", () => {
     assert.equal(allLines(dec).filter((l) => l.seriesId.startsWith("demo-ago-")).length, 0);
   });
 
-  it("un libro con solo descendientes NO es 'muestra pura': nada se auto-borra en silencio", () => {
+  it("un libro con solo descendientes NO es 'muestra pura', y desde la 975 la carga lo limpia igual: el residuo manda, no la pureza", () => {
     const led = bookWithCarriedSample();
     const onlyDescendants: LedgerState = { ...led, months: { "2026-11": { lines: (led.months["2026-11"]?.lines ?? []).filter((l) => l.id !== "mio-1") } } };
-    assert.equal(isPureSample(onlyDescendants), false, "la auto-quita de carga sigue exigiendo la muestra exacta");
+    assert.equal(isPureSample(onlyDescendants), false, "la pureza sigue diciendo que no es la muestra exacta");
+    assert.equal(sampleResidue(onlyDescendants), true, "pero el residuo sí está: la ley de carga de la 975 lo quita por su linaje");
+    assert.equal(countSampleRows(stripSample(onlyDescendants)), 0, "y la quita no deja ni un descendiente");
   });
 
-  it("la muestra pura de agosto sigue reconociéndose (la puerta de carga no cambia)", () => {
+  it("la muestra pura de agosto sigue reconociéndose (el reconocimiento vive para la regla de ascenso del modo; la puerta de carga ya no depende de él)", () => {
     const led = withAugustSample(createInitial("es")).ledger;
     assert.equal(isPureSample(led), true);
     assert.equal(isPureLegacySample(led), true);

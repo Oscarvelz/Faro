@@ -3272,7 +3272,7 @@ export const MANUAL_CHAPTERS: Chapter[] = [
           "With the sample on, nothing goes to the cloud, no backups are made, and nothing is written to your data (books, [[Owed to me]], [[Plans]], contacts, rate, undo). When you turn it off, your data comes back identical and the cloud resumes.",
         ],
         go: { screen: "settings", anchor: "aj-ejemplo", where: ["Ajustes → Datos de ejemplo", "Settings → Sample data"] },
-        terms: [["Ejemplo", "Sample"], ["Reiniciar ejemplo", "Reset sample"], ["Quitar filas de ejemplo", "Remove sample rows"]],
+        terms: [["Ejemplo", "Sample"], ["Reiniciar ejemplo", "Reset sample"]],
       },
       {
         id: "copias",

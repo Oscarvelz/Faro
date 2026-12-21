@@ -673,7 +673,11 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // ajustes de screens.tsx: guardada ×2.
   "components/faro/panorama.tsx|commitGuarded|inline|—": ["guardada", 2],
   "components/faro/review-table.tsx|commitGuarded|dropDraft|dropDraft+learnNoticeRule": ["guardada", 1],
-  "components/faro/sample-mode.tsx|commit|stripSample|stripSample": ["aterrizaje", 1],
+  // ENMIENDA 1.3.975: la receta del botón «Quitar filas de ejemplo»
+  // (commit con stripSample desde sample-mode.tsx) salió con el
+  // botón: la limpieza del residuo legado vive ahora en la carga
+  // (seedLedger), no en una puerta de guardado. La entrada se retira,
+  // como manda el propio censo a las entradas muertas.
   "components/faro/screens.tsx|commitAnnounced|modeOf|—": ["anunciada", 1],
   "components/faro/screens.tsx|commitGuarded|declareSeries|declareSeries": ["guardada", 6],
   "components/faro/screens.tsx|commitGuarded|deleteLine|deleteLine+migrateAutopayConfig+withTrashed": ["guardada", 3],

@@ -15,9 +15,19 @@ const settle = read("./orden-settle.ts");
 
 describe("captura 447 · la costura de las órdenes en la caja", () => {
   it("la orden se oye tras el relato y el programa, y buscar por la reserva tras la cascada", () => {
-    const relatoAt = box.indexOf("parseRelato(session.ledger");
-    const programaAt = box.indexOf("parsePrograma(session.ledger");
-    const ordenAt = box.indexOf("parseOrden(session.ledger");
+    // ENMIENDA 1.3.975 (declarada en la ola, sin tocar la puerta): la
+    // medición corre desde la costura de la cascada. La tanda del
+    // traslado (2026-12-13) asentó ANTES en el archivo los bloques de
+    // continuación del relato y de la orden (la sonda «solo» que
+    // decide si el turno sigue o se suelta); esos bloques no son la
+    // puerta y su parseOrden temprano volvía imposible la medición
+    // por primera aparición. La ley no cambia: dentro de la cascada
+    // el orden es pregunta, relato, programa, orden.
+    const seam = box.indexOf("LA COSTURA DEL RELATO");
+    assert.ok(seam > 0, "la costura de la cascada vive en la caja");
+    const relatoAt = box.indexOf("parseRelato(session.ledger", seam);
+    const programaAt = box.indexOf("parsePrograma(session.ledger", seam);
+    const ordenAt = box.indexOf("parseOrden(session.ledger", seam);
     assert.ok(relatoAt > 0 && programaAt > relatoAt && ordenAt > programaAt, "el orden de la puerta: pregunta, relato, programa, orden");
     const cascadeAt = box.indexOf("answerBankQuestion(session.ledger");
     const reservaAt = box.indexOf("parseOrden(session.ledger", cascadeAt);

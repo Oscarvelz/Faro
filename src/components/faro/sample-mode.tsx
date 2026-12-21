@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import { Eraser, FlaskConical, RotateCcw } from "lucide-react";
+import { FlaskConical, RotateCcw } from "lucide-react";
 import { useFaro } from "./provider";
 import { Hint } from "./hint";
-import { countSampleRows, stripSample } from "@/lib/faro/sample";
 import { SAMPLE_EVENT, STAGE_EVENT, resetSample, sampleOn, setSampleMode } from "@/lib/faro/samplemode";
 import "./sample-mode.css";
 
@@ -38,9 +37,8 @@ export function SampleEdge() {
 
 /** Ajustes → Datos de ejemplo. */
 export function SampleRow() {
-  const { lang, confirm, session, commit } = useFaro();
+  const { lang, confirm } = useFaro();
   const on = sampleOn();
-  const leftovers = !on && session ? countSampleRows(session.ledger) : 0;
   // 1.3.254 (Oscar, 2026-11-13): ACTIVAR el ejemplo pide confirmación primero — la ventana de la
   // casa explica, en palabras sencillas, qué se va a ver y que lo suyo queda intacto. APAGAR
   // vuelve a su libro sin ceremonia, como siempre.
@@ -75,16 +73,6 @@ export function SampleRow() {
             yes: L(lang, "Reiniciar", "Reset"),
             run: () => void resetSample(),
           })}><RotateCcw aria-hidden />{L(lang, "Reiniciar ejemplo", "Reset sample")}</button>
-        </div>
-      ) : leftovers ? (
-        <div className="smp-acts">
-          <button type="button" className="btn ghost smp-act" onClick={() => confirm({
-            title: L(lang, "Quitar filas de ejemplo", "Remove sample rows"),
-            body: L(lang, `Quita ${leftovers} filas de la muestra de agosto de tus libros. Lo demás queda igual. Puedes deshacerlo.`, `Removes ${leftovers} August sample rows from your books. Everything else stays. You can undo it.`),
-            danger: true,
-            yes: L(lang, "Quitar", "Remove"),
-            run: () => commit((s) => stripSample(s), L(lang, "Filas de ejemplo quitadas", "Sample rows removed")),
-          })}><Eraser aria-hidden />{L(lang, "Quitar filas de ejemplo", "Remove sample rows")}</button>
         </div>
       ) : null}
       </div>

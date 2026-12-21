@@ -27,7 +27,7 @@ import { convertMinor, eventCombo, formatGuest, formatMoney, formatMoneyShort, f
 import { blankSession, commit as commitSession, commitAnnounced as commitAnnouncedSession, commitFinal as commitFinalSession, commitGuarded as commitGuardedSession, copyRecurring, redo as redoSession, undo as undoSession, type Session } from "@/lib/faro/reducer";
 import { searchLedger, type Hit } from "@/lib/faro/search";
 import { deleteRestingLines, deleteSpan, hideLines, hidePeriod, restoreSpan } from "@/lib/faro/descanso";
-import { isPureSample, sampleLanding, stripSample, withSampleArc } from "@/lib/faro/sample";
+import { sampleLanding, sampleResidue, stripSample, withSampleArc } from "@/lib/faro/sample";
 import { dataMode, sampleOn, sealedOn, stageOn, takeSwitchRemount } from "@/lib/faro/samplemode";
 import { featureForGo, featureMinMode, hasFeature, isMode, modeOf, modeReaches, type FeatureId, type Mode } from "@/lib/faro/mode";
 import { ModeGate } from "./mode-gate";
@@ -59,10 +59,16 @@ type ConfirmOpts = { title: string; body: string; danger?: boolean; yes?: string
 /** Load-time seeds: the sample arc, then the one-time Remesas categories (1.3.86). */
 function seedLedger(ledger: LedgerState): { ledger: LedgerState; added: boolean; sample: boolean } {
   // 1.3.87: the sample lives only in sample mode (its own store). 1.3.280: the seed is the
-  // six-month arc («la casa de ejemplo») with its upgrade rule (withSampleArc). Personal books
-  // that are still pure, untouched sample — of either generation — start empty; anything the
-  // user touched is kept as theirs.
-  const a = sampleOn() ? withSampleArc(ledger) : isPureSample(ledger) ? { ledger: { ...stripSample(ledger), revision: ledger.revision + 1, updatedAt: new Date().toISOString() }, added: true } : { ledger, added: false };
+  // six-month arc («la casa de ejemplo») with its upgrade rule (withSampleArc).
+  // 1.3.975 (decisión de Oscar, 2026-12-20): la muestra legada sale del libro personal
+  // SIEMPRE, sin pedir pureza. La puerta vieja solo limpiaba el libro que se leía puro
+  // contra la plantilla de hoy; una copia que vivió versiones ya no se lee pura y su
+  // residuo se quedaba para siempre (el caso de Oscar: las 15 líneas de agosto vivas en
+  // su libro con su interruptor apagado). Ahora la carga quita el residuo por su
+  // identidad (las filas demo y el mobiliario exacto de la semilla) y nada más: lo que
+  // el usuario asentó, editó o fijó con otra cifra es suyo y no se toca. El modo de
+  // ejemplo (su almacén sellado) no pasa por esta ley: sigue con withSampleArc.
+  const a = sampleOn() ? withSampleArc(ledger) : sampleResidue(ledger) ? { ledger: { ...stripSample(ledger), revision: ledger.revision + 1, updatedAt: new Date().toISOString() }, added: true } : { ledger, added: false };
   const b = withRemesas(a.ledger);
   // 1.3.271: la pieza del seguro de vida llega a los libros personales; el libro de
   // ejemplo no la recibe de esta ola (es provincia de la línea de Estructura).
