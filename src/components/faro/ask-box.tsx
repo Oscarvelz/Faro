@@ -1619,7 +1619,7 @@ export function AskBox() {
               el mapa y se nombra; la que no resuelve, no se pinta. Las
               piezas de la cifra ya viven arriba, en ask-pieces. */}
           {result.source.length ? (
-            <SourceRows ids={result.source} lang={lang} />
+            <SourceRows ids={result.source} lang={lang} onDoor={(topic) => goTopic(topic.id, topic.go!, "preguntar-asesor")} />
           ) : null}
           {/* LOS PULGARES (cosecha): señal de campo, no examen — el voto
               se guarda en el aparato con la pregunta y la familia, y no
@@ -1717,25 +1717,40 @@ export function AskBox() {
  * cuatro. Una clave que el mapa no conoce no se pinta: la tarjeta nunca
  * inventa una procedencia. (La forma de la cosecha resolvía `source`
  * como ids de líneas del libro; en el motor, `source` trae las claves
- * del mapa — corrección del Canon al integrar.) */
-function SourceRows({ ids, lang }: { ids: string[]; lang: string }) {
+ * del mapa — corrección del Canon al integrar.)
+ * LOS PUNTEADOS QUE VIAJAN (1.3.983, pieza de Oscar relayada por
+ * Inspiration): el nombre de una fuente cuya función tiene puerta
+ * única — la misma resolución que las acciones de la respuesta,
+ * topicForAction — viste el punteado de la casa (.term-link, la forma
+ * de los términos del Manual) y su toque viaja a esa puerta por la
+ * misma vía (goTopic con el tema y su ruta, desde «preguntar-asesor»).
+ * El nombre sin puerta única queda en texto plano, sin punteado: un
+ * enlace que no viaja es promesa falsa (regla 6 de la ley de
+ * envoltorio) y la fila no lo finge. */
+function SourceRows({ ids, lang, onDoor }: { ids: string[]; lang: string; onDoor: (topic: NonNullable<ReturnType<typeof topicForAction>>) => void }) {
   const en = lang === "en";
   const seen = new Set<string>();
-  const rows: string[] = [];
+  const rows: { name: string; topic: ReturnType<typeof topicForAction> }[] = [];
   for (const id of ids) {
     const fn = FARO_FUNCTION_MAP.find((f) => f.id === id);
     if (!fn || seen.has(fn.id)) continue;
     seen.add(fn.id);
-    rows.push(en ? fn.name.en : fn.name.es);
+    rows.push({ name: en ? fn.name.en : fn.name.es, topic: topicForAction(fn.id) });
     if (rows.length >= 4) break;
   }
   if (!rows.length) return null;
   return (
     <div className="ask-source" data-anchor="ask-source">
       <span className="ask-source-label">{en ? "Where this figure comes from" : "De dónde sale esta cifra"}</span>
-      {rows.map((name) => (
+      {rows.map(({ name, topic }) => (
         <div key={name} className="ask-source-row">
-          <span>{name}</span>
+          {topic ? (
+            <button type="button" className="term-link" data-anchor="ask-source-door" onClick={() => onDoor(topic)}>
+              {name}
+            </button>
+          ) : (
+            <span>{name}</span>
+          )}
         </div>
       ))}
     </div>

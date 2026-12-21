@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.983",
+    date: "2026-12-21",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "La procedencia ahora te lleva a su sitio", en: "Provenance now takes you to its place" },
+    points: {
+      es: [
+        "En «De dónde sale esta cifra», los nombres que tienen un lugar propio en la app van ahora con el subrayado punteado de la casa, como los términos del Manual: tócalos y te llevan a donde esa cifra vive.",
+        "El nombre que no tiene un lugar único al que llevarte queda en texto sencillo, sin punteado: ningún enlace promete un viaje que no hace.",
+      ],
+      en: [
+        "In \"Where this figure comes from\", the names that have a place of their own in the app now carry the house's dotted underline, like the Manual's terms: tap them and they take you to where that figure lives.",
+        "A name with no single place to take you stays in plain text, with no dotted line: no link promises a trip it does not make.",
+      ],
+    },
+  },
+  {
     version: "1.3.982",
     date: "2026-12-21",
     level: "grande",

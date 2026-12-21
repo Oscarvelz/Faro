@@ -666,6 +666,10 @@ export const FUNCTION_TOPIC: Record<string, string> = {
   "cobros.cuotas": "cuotas",
   "cobros.plan": "plan-pago",
   "presupuestos.cierres": "sobres",
+  // 1.3.983: la cuenta de los presupuestos vive en la misma
+  // superficie que sus cierres (la tarjeta de cada presupuesto en
+  // Estudio); su puerta es el mismo tema, que tiene ruta.
+  "presupuestos.cuenta": "sobres",
   "estudio.salud": "estudio",
   "estudio.flujo": "estudio",
   "estudio.regla": "estudio",
