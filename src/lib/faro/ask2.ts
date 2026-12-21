@@ -56,6 +56,7 @@ import { auditarSombra } from "./adaptador-auditor.ts";
 import { presupuestoSombra } from "./adaptador-presupuesto.ts";
 import { liquidezSombra } from "./adaptador-liquidez.ts";
 import { alcanceSombra, type SombraAlcance } from "./adaptador-alcance.ts";
+import { consejosSombra, type SombraConsejos } from "./adaptador-consejos.ts";
 import { responderContrafactual } from "./contrafactual/contrafactual.ts";
 import { responderCordialidad } from "./cordialidad/cordialidad.ts";
 import { responderSobre } from "./sobre-consulta.ts";
@@ -189,10 +190,10 @@ export interface SombraPresupuestoResumen { conTope: number; pasadas: number; ce
 export interface SombraLiquidezResumen { cuentas: number; descubiertas: number; comprometido: number; faltas: number }
 
 export type BankResult =
-  | { kind: "answer"; family: BankFamilyId | "spend" | "free" | "left" | "how" | "reach"; verdict: string; pieces: BankPiece[]; note: string | null; source: string[]; lines: number; draft?: { amountMinor: number; currency: Currency; concept: string } | null; actions?: BankAction[]; proposal?: { word: string; question: string } | null; forgetWord?: string | null; frame?: AskFrame; convo?: ConvoFrame | null; graph?: AskNode[]; figure?: BankFigure; rename?: { name: string | null } | null; nameCall?: { form: "greet" | "summon"; variant: number } | null; personSave?: PersonSave | null; whoami?: boolean | null; fechaBase?: string | null; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null; sombraAlcance?: SombraAlcance | null }
-  | { kind: "ask-back"; family: BankFamilyId; verdict: string; options: (BankPiece & { id: string })[]; source: string[]; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null; sombraAlcance?: SombraAlcance | null }
-  | { kind: "need-amount"; family: BankFamilyId; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null; sombraAlcance?: SombraAlcance | null }
-  | { kind: "unknown"; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null; sombraAlcance?: SombraAlcance | null };
+  | { kind: "answer"; family: BankFamilyId | "spend" | "free" | "left" | "how" | "reach"; verdict: string; pieces: BankPiece[]; note: string | null; source: string[]; lines: number; draft?: { amountMinor: number; currency: Currency; concept: string } | null; actions?: BankAction[]; proposal?: { word: string; question: string } | null; forgetWord?: string | null; frame?: AskFrame; convo?: ConvoFrame | null; graph?: AskNode[]; figure?: BankFigure; rename?: { name: string | null } | null; nameCall?: { form: "greet" | "summon"; variant: number } | null; personSave?: PersonSave | null; whoami?: boolean | null; fechaBase?: string | null; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null; sombraAlcance?: SombraAlcance | null; sombraConsejos?: SombraConsejos | null; consejos?: string[] | null }
+  | { kind: "ask-back"; family: BankFamilyId; verdict: string; options: (BankPiece & { id: string })[]; source: string[]; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null; sombraAlcance?: SombraAlcance | null; sombraConsejos?: SombraConsejos | null; consejos?: string[] | null }
+  | { kind: "need-amount"; family: BankFamilyId; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null; sombraAlcance?: SombraAlcance | null; sombraConsejos?: SombraConsejos | null; consejos?: string[] | null }
+  | { kind: "unknown"; sombraFamilia?: SombraFamilia | null; sombraAuditor?: SombraAuditorResumen | null; sombraPresupuesto?: SombraPresupuestoResumen | null; sombraLiquidez?: SombraLiquidezResumen | null; sombraAlcance?: SombraAlcance | null; sombraConsejos?: SombraConsejos | null; consejos?: string[] | null };
 
 /* ------------------------------------------------------------------ */
 /* EL MARCO DEL SEGUIMIENTO (§20, 1.3.380 — re-cosido en la          */
@@ -33581,7 +33582,7 @@ export function answerBankQuestion(
   self?: AskSelf,
 ): BankResult {
   const mem = memoryAnswer(state, lang, raw, today);
-  if (mem) return conMayusculaInicial(conSombraAlcance(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conSombraFamilia(mem, convo, raw), state, today, names), state, key, names), state, today, names), state, today, names, raw, lang));
+  if (mem) return conMayusculaInicial(conSombraConsejos(conSombraAlcance(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conSombraFamilia(mem, convo, raw), state, today, names), state, key, names), state, today, names), state, today, names, raw, lang), state, key, today, names, lang));
   const r0 = answerBankQuestionInner(state, key, lang, names, raw, parseCtx, today, pin, mode, learned, convo, askFrame, self);
   let r = r0;
   if (r.kind !== "unknown" && "family" in r) {
@@ -33598,7 +33599,7 @@ export function answerBankQuestion(
     const g = greetingPrefixOf(raw);
     if (g) r = { ...r, verdict: `${g} ${r.verdict}` };
   }
-  return conMayusculaInicial(conSombraAlcance(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conSombraFamilia(r, convo, raw), state, today, names), state, key, names), state, today, names), state, today, names, raw, lang));
+  return conMayusculaInicial(conSombraConsejos(conSombraAlcance(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conSombraFamilia(r, convo, raw), state, today, names), state, key, names), state, today, names), state, today, names, raw, lang), state, key, today, names, lang));
 }
 
 /* LA SEGUNDA OPINIÓN EN SOMBRA (traslado, 2026-12-19): la
@@ -33666,6 +33667,29 @@ function conSombraLiquidez(r: BankResult, state: LedgerState, today: string, nam
   try {
     const { sombra } = liquidezSombra(state, today, (id) => names.catalog(id));
     return { ...r, sombraLiquidez: { cuentas: sombra.cuentas, descubiertas: sombra.descubiertas, comprometido: sombra.comprometido, faltas: sombra.faltas } };
+  } catch {
+    return r;
+  }
+}
+
+/* EL PARQUE DE LOS CONSEJOS (❄️, asiento 2026-12-20;
+ * SUBE A SERVIR en la 1.3.977 con el voto de
+ * preparación del Juez ❄️): el parque junta
+ * presupuesto, liquidez (con su ventana de fin de
+ * mes), auditor y los lectores de metas y de corte,
+ * decide los cinco consejos y les da la voz verificada
+ * del parque; su cuenta y sus voces quedan asentadas
+ * en sombraConsejos, y las frases de los consejos que
+ * disparan viajan además en el campo consejos de la
+ * respuesta, en el idioma del turno, para que la caja
+ * las sirva junto a la respuesta. La subida se midió
+ * antes de servir contra el banco de precisión sellado
+ * (34 filas). Si el cómputo falla, la respuesta va sin
+ * los campos, byte a byte como siempre. */
+function conSombraConsejos(r: BankResult, state: LedgerState, key: string, today: string, names: Namer, lang: Lang): BankResult {
+  try {
+    const { sombra } = consejosSombra(state, key, today, lang, (id) => names.cat(id), (id) => names.catalog(id));
+    return { ...r, sombraConsejos: sombra, consejos: sombra.disparados > 0 ? sombra.voces : null };
   } catch {
     return r;
   }

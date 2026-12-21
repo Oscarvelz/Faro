@@ -77,8 +77,12 @@ function mas30(hoy: string): string {
   return t.toISOString().slice(0, 10);
 }
 
-export function liquidezSombra(state: LedgerState, hoy: string, nombreDe: (id: string) => string): { sombra: SombraLiquidez; resultado: ResultadoLiquidez } {
-  const hasta = mas30(hoy);
+export function liquidezSombra(state: LedgerState, hoy: string, nombreDe: (id: string) => string, hastaDada?: string): { sombra: SombraLiquidez; resultado: ResultadoLiquidez } {
+  /* La ventana de siempre es hoy + 30 días; el parque
+   * de los consejos corre la suya hasta el fin del mes
+   * de la pregunta, como su especificación manda, y la
+   * pasa por este parámetro sin tocar la de la sombra. */
+  const hasta = hastaDada ?? mas30(hoy);
   const prestamos = new Map(loansOf(state).map((l) => [l.id, l]));
   const dados = new Map(lentOf(state).map((l) => [l.id, l]));
   const lineas: Linea[] = [];

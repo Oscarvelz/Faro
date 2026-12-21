@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.977",
+    date: "2026-12-21",
+    level: "grande",
+    topic: "asesor",
+    title: { es: "El Asesor ahora te da consejos con tus cifras", en: "The Advisor now gives you advice with your own figures" },
+    points: {
+      es: [
+        "Junto a sus respuestas, el Asesor puede añadir un consejo cuando tus números lo piden: una categoría que se pasó de su tope, un saldo que puede quedar en negativo antes de fin de mes, un cobro repetido o una meta que va atrasada.",
+        "Cada consejo se compone solo con tus cifras y llega en tu idioma. Si nada pide consejo, no añade nada.",
+      ],
+      en: [
+        "Alongside its answers, the Advisor can now add a piece of advice when your numbers call for it: a category over its cap, a balance that may go negative before month's end, a repeated charge, or a goal that is falling behind.",
+        "Each piece of advice is composed only from your figures and arrives in your language. If nothing calls for advice, it adds nothing.",
+      ],
+    },
+  },
+  {
     version: "1.3.976",
     date: "2026-12-21",
     level: "menor",

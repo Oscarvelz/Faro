@@ -1,0 +1,177 @@
+/* EL PARQUE DE LOS CONSEJOS (Círculo ❄️, asiento del
+ * Constructor, 2026-12-20): la casa habla con este
+ * adaptador, nunca con los internos de las piezas. El
+ * parque junta lo que la pieza de los consejos
+ * (consejos/, duet/consejos-v1, verificada por el Juez
+ * ❄️ con su banco cerrado y su banco adverso) declaró
+ * que no era suyo:
+ *
+ * - Corre la liquidez con la ventana hasta el fin del
+ *   mes del día de la pregunta, como la especificación
+ *   cerrada manda: el consejo del saldo se llama «antes
+ *   de fin de mes» solo con esa ventana, y la pieza lee
+ *   la que recibe sin juzgarla.
+ * - Proyecta las salidas de los módulos que ya viven
+ *   en la app (presupuesto por categoría y liquidez
+ *   comprometida, por sus adaptadores de la casa; el
+ *   auditor de consistencia, por el suyo) a las vistas
+ *   que la pieza consume.
+ * - Adapta los nombres entre los lectores y las
+ *   vistas: del lector de metas (el de alcance, ya
+ *   sentado) `apartado` pasa a `ahorrado`, `inicio` a
+ *   `fechaInicio` y `plazo` a `fechaLimite`; del lector
+ *   de corte (consejos/corte, sentado con este parque)
+ *   `nombre` pasa a `cuenta` y `corte` a `diaCorte`.
+ * - Le da a cada consejo la voz del Asesor: la voz
+ *   verificada del parque (consejos-voz/, la pieza de
+ *   Duet verificada por el Juez ❄️), que dice cada
+ *   consejo con sus cifras y ninguna otra, sin nombrar
+ *   moneda porque la salida del consejo no la trae.
+ *
+ * LAS ABSTENCIONES DECLARADAS DE ESTE ASIENTO:
+ * - Las metas: el lector lee declaraciones con plazo
+ *   y el libro de la app no guarda plazo en sus líneas
+ *   de ahorro (la misma abstención que el adaptador de
+ *   alcance declara): la proyección nombra cada fondo
+ *   en su línea de ahorro y el lector lee lo que el
+ *   libro declara; sin declaración con plazo no hay
+ *   meta en la vista y el consejo de la meta no
+ *   dispara sobre este libro. El día que la app
+ *   guarde el plazo, solo cambia esta proyección.
+ * - Las tarjetas: el día de corte no vive en la app
+ *   (la tarjeta guarda su día de pago, que no es el
+ *   corte, y no se alimenta como si lo fuera, como la
+ *   especificación de la pieza declara: «es un dato de
+ *   la tarjeta que el parque debe guardar»). La
+ *   corriente de movimientos por tarjeta corre por el
+ *   lector (compras a crédito y abonos por su cuenta) y
+ *   sin declaración de corte ninguna tarjeta entra en
+ *   la vista: el consejo de la tarjeta no dispara
+ *   sobre este libro hasta que el dato exista.
+ *
+ * El asiento corrió EN SOMBRA desde su nacimiento
+ * (2026-12-20) y SUBE A SERVIR con el voto de
+ * preparación del Juez ❄️ (2026-12-21): su cuenta
+ * sigue asentada en sombraConsejos contra cada
+ * respuesta, y las frases de los consejos que
+ * disparan viajan además en el campo consejos de la
+ * respuesta, en el idioma del turno, para que la caja
+ * las sirva. La subida se midió antes de servir
+ * contra el banco de precisión sellado del parque
+ * (34 filas, en la custodia del Juez ❄️). */
+import type { LedgerState, Line } from "./types.ts";
+import { presupuestoSombra } from "./adaptador-presupuesto.ts";
+import { liquidezSombra } from "./adaptador-liquidez.ts";
+import { auditarSombra, proyectarLibro } from "./adaptador-auditor.ts";
+import { leerMetas } from "./alcance/metas/metas.ts";
+import { leerCorte } from "./corte/index.ts";
+import type { Linea as LineaCorte } from "./corte/index.ts";
+import { evaluarConsejos } from "./consejos/index.ts";
+import type { ResultadoConsejos } from "./consejos/index.ts";
+import { fraseConsejo } from "./consejos-voz/index.ts";
+
+export type SombraConsejos = {
+  disparados: number;
+  saldoNegativo: number;
+  categoriaDisparada: number;
+  metaAtrasada: number;
+  cobroDuplicado: number;
+  tarjetaCercaDelCorte: number;
+  faltas: number;
+  metasLeidas: number;
+  tarjetasLeidas: number;
+  cuentas: number;
+  voces: string[];
+};
+
+function finDeMes(hoy: string): string {
+  const [y, m] = hoy.split("-").map(Number);
+  const d = [31, (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+  return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+}
+
+function fechaDe(l: Line): string {
+  return l.bookedOn && l.bookedOn.startsWith(l.monthKey) ? l.bookedOn.slice(0, 10) : `${l.monthKey}-01`;
+}
+
+export function consejosSombra(
+  state: LedgerState,
+  key: string,
+  hoy: string,
+  lang: "es" | "en",
+  nombreCat: (id: string) => string,
+  nombreDe: (id: string) => string,
+): { sombra: SombraConsejos; resultado: ResultadoConsejos } {
+  const presupuesto = presupuestoSombra(state, key, nombreCat, nombreDe).resultado;
+  const categorias = presupuesto.porCategoria.map((x) => ({
+    categoria: x.categoria, tope: x.tope, gastado: x.gastado, porcentaje: x.porcentaje, estado: x.estado,
+  }));
+
+  const liquidez = liquidezSombra(state, hoy, nombreDe, finDeMes(hoy)).resultado;
+  const cuentas = liquidez.porCuenta.map((x) => ({
+    cuenta: x.cuenta,
+    saldo: x.saldo,
+    comprometido: x.comprometido,
+    libre: x.libre,
+    compromisos: x.compromisos.map((cm) => ({ fecha: cm.fecha, monto: cm.monto })),
+  }));
+
+  const { lineas } = proyectarLibro(state, nombreDe);
+  const { hallazgos } = auditarSombra(state, hoy, nombreDe);
+  const hallazgosVista = hallazgos.map((h) => ({ clase: h.clase, lineas: h.lineas }));
+  const lineasVista = lineas.map((l) => ({ fecha: l.fecha, monto: l.monto, cuenta: l.cuenta }));
+
+  /* Las metas, por el lector ya sentado de alcance,
+   * con la proyección declarada de su adaptador: la
+   * línea de ahorro nombra su fondo. */
+  const metasLibro = lineas.map((l) => {
+    const x = l as typeof l & { meta?: string };
+    if (l.tipo === "ahorro") {
+      const nombre = (l.nota ?? "").trim() || (l.cuenta ?? "").trim();
+      if (nombre) return { ...x, meta: nombre };
+    }
+    return x;
+  });
+  const metasLeidas = leerMetas(metasLibro as never);
+  const metas = metasLeidas.metas.map((m) => ({
+    nombre: m.nombre, objetivo: m.objetivo, ahorrado: m.apartado, fechaInicio: m.inicio, fechaLimite: m.plazo,
+  }));
+
+  /* Las tarjetas, por el lector de corte sentado con
+   * este parque: la corriente de movimientos por su
+   * cuenta (la compra a crédito suma, el abono resta);
+   * las declaraciones de corte no se alimentan, por la
+   * abstención declarada de la cabecera. */
+  const corriente: LineaCorte[] = [];
+  for (const keyMes of Object.keys(state.months ?? {})) {
+    for (const l of state.months[keyMes]?.lines ?? []) {
+      if (!l || !l.active) continue;
+      if (l.xfer) {
+        if (l.cardId) corriente.push({ fecha: fechaDe(l), monto: l.amountMinor / 100, moneda: l.currency, tipo: "abono", cuenta: nombreDe(l.cardId) });
+        continue;
+      }
+      if (l.cardId) corriente.push({ fecha: fechaDe(l), monto: l.amountMinor / 100, moneda: l.currency, tipo: "compra_credito", cuenta: nombreDe(l.cardId) });
+    }
+  }
+  const corteLeido = leerCorte(corriente, { hoy });
+  const tarjetas = corteLeido.tarjetas.map((t) => ({ cuenta: t.nombre, diaCorte: t.corte, saldo: t.saldo }));
+
+  const resultado = evaluarConsejos({ hoy, categorias, cuentas, hallazgos: hallazgosVista, lineas: lineasVista, metas, tarjetas });
+  const c = resultado.conteos;
+  return {
+    sombra: {
+      disparados: c.disparados,
+      saldoNegativo: c.saldoNegativo,
+      categoriaDisparada: c.categoriaDisparada,
+      metaAtrasada: c.metaAtrasada,
+      cobroDuplicado: c.cobroDuplicado,
+      tarjetaCercaDelCorte: c.tarjetaCercaDelCorte,
+      faltas: resultado.faltas.length,
+      metasLeidas: metas.length,
+      tarjetasLeidas: tarjetas.length,
+      cuentas: cuentas.length,
+      voces: resultado.consejos.map((x) => fraseConsejo(x as never, lang)),
+    },
+    resultado,
+  };
+}

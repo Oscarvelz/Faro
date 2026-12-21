@@ -175,9 +175,12 @@ test("346 · el anuncio: una sola tarjeta, la grande más nueva sin ver", () => 
   // ENMIENDA 1.3.972 (re-fijada en la 973, cuya corrida la cazó):
   // la 972 (TINTA, de Inspiration) también nace GRANDE: la
   // grande más nueva pasa a ser la 972.
-  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.972");
+  // ENMIENDA 1.3.977: la 977 (el parque de consejos sube a
+  // servir) también nace GRANDE: la grande más nueva pasa a
+  // ser la 977.
+  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.977");
   // Desde la 342 (menor): la grande más nueva del tramo es una sola, no una pila.
-  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.972");
+  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.977");
   // El tramo (seen, current] no incluye lo ya visto ni lo futuro.
   const tramo = newsBetween("1.3.340", "1.3.344").map((n) => n.version);
   assert.deepEqual(tramo, ["1.3.344", "1.3.343", "1.3.342"]);
