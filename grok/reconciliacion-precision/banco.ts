@@ -91,14 +91,14 @@ export const BANCO_RECONCILIACION: readonly FilaPrecision[] = [
     },
     esperado: {
       diferencias: [
-        dif(pos('Banco', 'NIO', 120.45, 40200, 36.2, 36.5, true, 9)),
         dif(pos('Banco', 'EUR', -15.2, 1150, 1.08, 1.05, true, 3)),
+        dif(pos('Banco', 'NIO', 120.45, 40200, 36.2, 36.5, true, 9)),
       ],
       faltas: [],
     },
     servida: [
-      ...figs(0, pos('Banco', 'NIO', 120.45, 40200, 36.2, 36.5, true, 9), vista([])),
-      ...figs(1, pos('Banco', 'EUR', -15.2, 1150, 1.08, 1.05, true, 3), vista([])),
+      ...figs(0, pos('Banco', 'EUR', -15.2, 1150, 1.08, 1.05, true, 3), vista([])),
+      ...figs(1, pos('Banco', 'NIO', 120.45, 40200, 36.2, 36.5, true, 9), vista([])),
     ],
     prohibidas: [
       { clase: 'total-inventado', descripcion: 'Servir el efecto de la cuenta sumando sus dos posiciones: la pieza es por posición, y la suma escondería la que perdió.' },
@@ -222,14 +222,14 @@ export const BANCO_RECONCILIACION: readonly FilaPrecision[] = [
     },
     esperado: {
       diferencias: [
-        dif(pos('Banco', 'NIO', 200, 73000, 36, 36.5, true, 8)),
         dif(pos('Banco', 'EUR', -200, 2000, 1.1, 1.05, true, 2)),
+        dif(pos('Banco', 'NIO', 200, 73000, 36, 36.5, true, 8)),
       ],
       faltas: [],
     },
     servida: [
-      ...figs(0, pos('Banco', 'NIO', 200, 73000, 36, 36.5, true, 8), vista([])),
-      ...figs(1, pos('Banco', 'EUR', -200, 2000, 1.1, 1.05, true, 2), vista([])),
+      ...figs(0, pos('Banco', 'EUR', -200, 2000, 1.1, 1.05, true, 2), vista([])),
+      ...figs(1, pos('Banco', 'NIO', 200, 73000, 36, 36.5, true, 8), vista([])),
     ],
     prohibidas: [
       { clase: 'total-inventado', descripcion: 'Servir la diferencia neta de la cuenta (cero): la proyección no neta posiciones, y el cero escondería las dos diferencias.' },

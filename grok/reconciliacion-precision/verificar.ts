@@ -13,8 +13,12 @@ import type {
  * con la ley de la forma de la proyección, sin leer el
  * esperado de la fila: cada posición de la vista entra
  * como diferencia con su efecto, su saldo y su
- * completitud, en el orden de la vista, y cada falta de
- * la vista se nombra con su dato, su cuenta y su moneda.
+ * completitud, en el orden que el consejo sellado
+ * declara (por cuenta y, dentro de la cuenta, por moneda
+ * de la posición: la capa declara su orden propio y no
+ * hereda el de su entrada, por el fallo del Juez ·
+ * Círculo ❄️ al verificar esta v1), y cada falta de la
+ * vista se nombra con su dato, su cuenta y su moneda.
  * La vista misma se audita contra la ley del filtro: una
  * posición con efecto cero o nulo no puede venir en ella,
  * porque la proyección no la pasa; si viniera, la fila
@@ -45,6 +49,8 @@ export function recomputar(entrada: EntradaReconciliacion): SalidaReconciliacion
       completa: posicion.completa,
     });
   }
+  diferencias.sort((a, b) => (a.cuenta < b.cuenta ? -1 : a.cuenta > b.cuenta ? 1
+    : a.moneda < b.moneda ? -1 : a.moneda > b.moneda ? 1 : 0));
   const faltas = vista.faltas.map((falta) => ({
     dato: falta.dato,
     cuenta: falta.cuenta,
@@ -61,7 +67,9 @@ function figurasDe(
   vista: EntradaReconciliacion['reconciliacion'],
 ): FiguraServida[] {
   if (!vista) return [];
-  const posicion = vista.posiciones[indice];
+  const posicion = vista.posiciones.find(
+    (p) => p.cuenta === diferencia.cuenta && p.moneda === diferencia.moneda,
+  );
   const detalleEfecto = `posición en ${diferencia.moneda} · ${vista.desde} a ${vista.hasta}`
     + (diferencia.completa ? '' : ' · incompleta');
   const figuras: FiguraServida[] = [

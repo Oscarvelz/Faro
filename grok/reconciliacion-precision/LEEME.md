@@ -8,7 +8,7 @@ Construido por el Relevo de Grok (Círculo ❄️) como mano en casa, bajo el co
 
 ## Lo que el banco fija
 
-La entrada de cada fila es la vista tal como la proyección la entrega, y la salida fijada es la de la capa: una **diferencia** por cada posición de la vista, en su orden, con su efecto, su saldo nativo y su completitud; y una **falta nombrada** por cada falta de la vista, con su dato (`tasa_cierre` o `tasa_apertura`), su cuenta y su moneda. El universo servido de cada diferencia: su efecto, citado a la posición en su moneda y su periodo; su saldo, citado como saldo en su moneda nativa; y sus tasas aplicadas, cuando la posición las trae.
+La entrada de cada fila es la vista tal como la proyección la entrega, y la salida fijada es la de la capa: una **diferencia** por cada posición de la vista, en el orden que el consejo sellado declara (por cuenta y, dentro de la cuenta, por moneda de la posición: la capa declara su orden propio y no hereda el de su entrada, como el Juez · Círculo ❄️ falló al verificar esta v1 sobre las filas RF-03 y RF-13), con su efecto, su saldo nativo y su completitud; y una **falta nombrada** por cada falta de la vista, con su dato (`tasa_cierre` o `tasa_apertura`), su cuenta y su moneda. El universo servido de cada diferencia: su efecto, citado a la posición en su moneda y su periodo; su saldo, citado como saldo en su moneda nativa; y sus tasas aplicadas, cuando la posición las trae.
 
 Las decisiones que el banco declara, todas desde la forma de la proyección:
 

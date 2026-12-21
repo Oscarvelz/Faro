@@ -49,7 +49,9 @@ export interface EntradaReconciliacion {
 
 /**
  * Una diferencia servida: la posición con su efecto, su
- * saldo nativo y su completitud, en el orden de la vista.
+ * saldo nativo y su completitud, en el orden que el
+ * consejo sellado declara: por cuenta y, dentro de la
+ * cuenta, por moneda de la posición.
  */
 export interface Diferencia {
   readonly cuenta: string;
