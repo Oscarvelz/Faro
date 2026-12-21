@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.981",
+    date: "2026-12-21",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El relato entiende más ritmos al programar", en: "Dictation understands more rhythms when scheduling" },
+    points: {
+      es: [
+        "Al dictar un programa, el Asesor entiende ahora más formas de decir el ritmo: «cada quince días», «quincenalmente», «al mes» o «anualmente» arman el programa con su paso, donde antes algunas quedaban en silencio.",
+        "El ritmo que no cabe en los pasos de la casa no se redondea a otro: la frase queda como estaba, sin inventar una cadencia distinta.",
+      ],
+      en: [
+        "When you dictate a schedule, the Advisor now understands more ways of saying the rhythm: \"every fifteen days\", \"biweekly\", \"a month\" or \"annually\" build the schedule with its step, where some used to fall silent.",
+        "A rhythm that does not fit the house's steps is not rounded into another one: the phrase stays as it was, with no invented cadence.",
+      ],
+    },
+  },
+  {
     version: "1.3.980",
     date: "2026-12-21",
     level: "grande",

@@ -124,6 +124,66 @@ export type DeudaServida = {
   concept: string;
 };
 
+/* LA SEGUNDA ALZA (la familia de programas, por su
+ * punto de cadencia, Constructor 2026-12-21): el
+ * lector de programas sirve SU RITMO donde la tabla
+ * de cadencias de la casa se abstiene. No arma el
+ * borrador: la maquinaria del programa de la casa lo
+ * arma con su verbo, su concepto y su archivo, como
+ * cuando su tabla acierta; el lector solo suple la
+ * cadencia que la tabla no leyó. El mapa del ritmo al
+ * modelo de la casa es exacto o no es:
+ * - semana a 1 → weekly; mes a 1 → monthly; año a 1
+ *   → yearly; día a 15 → biweekly (la quincena de la
+ *   casa corre de 15 en 15, su propio paso);
+ * - cualquier otro intervalo (cada 2 semanas, cada 3
+ *   meses) no cabe en el modelo de cadencia de la
+ *   casa y el lector se abstiene: no se redondea un
+ *   ritmo a otro;
+ * - el ancla de día de semana acompaña al weekly y
+ *   la de día de mes al monthly; el ancla de fecha de
+ *   inicio no cabe en el golpe de cadencia y abstiene
+ *   la lectura entera, para no perderla en silencio.
+ * La forma que sale es la del golpe de cadencia de la
+ * casa, declarada aquí porque es el adaptador quien
+ * traduce. */
+export type CadenciaServida = {
+  cadence: "weekly" | "biweekly" | "monthly" | "yearly";
+  dayOfMonth: number | null;
+  weekday: number | null;
+  monthDay: { m: number; d: number } | null;
+};
+
+const DIA_SEMANA_NUM: Record<string, number> = {
+  domingo: 0, lunes: 1, martes: 2, miercoles: 3, jueves: 4, viernes: 5, sabado: 6,
+};
+
+export function cadenciaServidaDe(clausula: string, lang: "es" | "en"): CadenciaServida | null {
+  const leida = leerProgramaRecurrente(clausula, lang);
+  if (!leida) return null;
+  let cadence: CadenciaServida["cadence"] | null = null;
+  if (leida.ritmo.unidad === "semana" && leida.ritmo.cada === 1) cadence = "weekly";
+  else if (leida.ritmo.unidad === "mes" && leida.ritmo.cada === 1) cadence = "monthly";
+  else if (leida.ritmo.unidad === "anio" && leida.ritmo.cada === 1) cadence = "yearly";
+  else if (leida.ritmo.unidad === "dia" && leida.ritmo.cada === 15) cadence = "biweekly";
+  if (!cadence) return null;
+  let weekday: number | null = null;
+  let dayOfMonth: number | null = null;
+  if (leida.ancla) {
+    if (leida.ancla.tipo === "fecha_inicio") return null;
+    if (leida.ancla.tipo === "dia_semana") {
+      if (cadence !== "weekly") return null;
+      weekday = DIA_SEMANA_NUM[leida.ancla.dia] ?? null;
+      if (weekday === null) return null;
+    }
+    if (leida.ancla.tipo === "dia_mes") {
+      if (cadence !== "monthly") return null;
+      dayOfMonth = leida.ancla.dia;
+    }
+  }
+  return { cadence, dayOfMonth, weekday, monthDay: null };
+}
+
 export function deudaServidaDe(raw: string, lang: "es" | "en", tarjetas: readonly string[]): DeudaServida | null {
   const leida = leerDeuda(raw, lang);
   if (!leida) return null;

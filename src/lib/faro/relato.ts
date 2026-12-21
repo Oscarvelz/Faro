@@ -31,7 +31,7 @@
  * número: lo que quedaría del mes con esto asentado.
  */
 import { readAdvisor } from "./advisor.ts";
-import { sombraLectoresDe, valorCifraEs, deudaServidaDe, type SombraLectores } from "./adaptador-lectores.ts";
+import { sombraLectoresDe, valorCifraEs, deudaServidaDe, cadenciaServidaDe, type SombraLectores } from "./adaptador-lectores.ts";
 import { sombraComposicionDe, type SombraComposicion } from "./adaptador-componedor.ts";
 import { cardsOf } from "./cards.ts";
 import { lentOf, lentState, personKey } from "./debts.ts";
@@ -3072,7 +3072,15 @@ export function parsePrograma(
     // Son un programa de una sola vez con la fecha del ancla.
     const anchor = dateOf(toks, today);
     const futureOnce = anchor.future && toks.some((t) => PROG_GASTO.has(t) || PROG_INGRESO.has(t));
-    let cad = cadenceOf(toks) ?? inheritedCad;
+    /* EL ALZA DEL LECTOR DE PROGRAMAS (Constructor
+     * 2026-12-21): donde la tabla de cadencias de la
+     * casa se abstiene, el lector de programas suple el
+     * ritmo que sí leyó en la cláusula, traducido por
+     * el adaptador al golpe de la casa; la cadencia
+     * heredada de la cláusula anterior sigue mandando
+     * sobre la lectura nueva, y el golpe del lector no
+     * se hereda. */
+    let cad = cadenceOf(toks) ?? cadenciaServidaDe(clause, lang) ?? inheritedCad;
     if (cadenceOf(toks)) inheritedCad = cadenceOf(toks);
     const anchorDate = !cadenceOf(toks) && !inheritedCad && futureOnce ? anchor.date : null;
     if (!cad && futureOnce) cad = { cadence: "once", dayOfMonth: null, weekday: null, monthDay: null };
