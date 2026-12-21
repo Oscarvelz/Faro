@@ -331,12 +331,16 @@ describe("tres modos, etapa 5 — el metadato del Manual (T-2)", () => {
     // Esencial, el capítulo del formulario): esencial +2 y el
     // total +2, y por alcance ritmo +2 y completo +2 —
     // acumulados 145 · 259 · 391.
-    assert.equal(count("esencial"), 145);
+    // ENMIENDA TU DÍA EN BREVE (1.3.984): nace «dia-en-breve»
+    // leído Esencial (settings.resumen-dia): esencial +1 y el
+    // total +1, y por alcance ritmo +1 y completo +1 —
+    // acumulados 146 · 260 · 392.
+    assert.equal(count("esencial"), 146);
     // ENMIENDA EXPEDIENTE (1.3.839): «asesor-expediente» en Ritmo — acumulados 141 · 255 · 386.
-    assert.equal(count("ritmo"), 259);
+    assert.equal(count("ritmo"), 260);
     // ENMIENDA SELECTOR (1.3.846): «imp-tarjeta-verificada» en Completo — acumulados 141 · 255 · 387.
-    assert.equal(count("completo"), 391);
-    assert.equal(MANUAL_TOPICS.length, 391);
+    assert.equal(count("completo"), 392);
+    assert.equal(MANUAL_TOPICS.length, 392);
   });
 
   it("las excepciones de §6.2 llevan su valor exacto", () => {

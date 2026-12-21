@@ -50,6 +50,27 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.984",
+    date: "2026-12-21",
+    level: "grande",
+    topic: "dia-en-breve",
+    title: { es: "Tu día en breve: tu resumen al abrir el Asesor", en: "Your day in brief: your summary on opening the Advisor" },
+    points: {
+      es: [
+        "Al abrir el Asesor por primera vez en el día, a tu hora, te espera «Tu día en breve»: una pieza cerrada bajo el saludo que se despliega al tocarla. El saludo no cambia.",
+        "Tres líneas como mucho, en orden: lo que vence hoy; lo que vence mañana, cerrando su cuenta contra tu Queda; lo que rompió el plan; ayer, solo si se salió de lo normal y con su causa; y tu colchón, solo si se movió. Cada línea lleva la procedencia de su cifra, como cualquier respuesta.",
+        "El resumen de cada día queda guardado tal como nació en Tus preguntas, y su icono del amanecer en la cabecera de la caja lo vuelve a abrir el resto del día.",
+        "Se ajusta en Ajustes → Tu día en breve: su interruptor, la hora entre semana y la del fin de semana (8:00 por defecto), si también nace en el widget y si lleva la línea de ayer.",
+      ],
+      en: [
+        "When you open the Advisor for the first time in the day, at your hour, \"Your day in brief\" waits: a closed piece under the greeting that unfolds when you tap it. The greeting does not change.",
+        "Three lines at most, in order: what is due today; what is due tomorrow, closing its account against your Left; what broke the plan; yesterday, only if it left the normal and with its cause; and your cushion, only if it moved. Each line carries the provenance of its figure, like any answer.",
+        "Each day's summary is kept just as it was born in Your questions, and its sunrise icon in the box's header opens it again the rest of the day.",
+        "Adjust it in Settings → Your day in brief: its switch, the weekday hour and the weekend hour (8:00 by default), whether it is also born on the widget, and whether it carries yesterday's line.",
+      ],
+    },
+  },
+  {
     version: "1.3.983",
     date: "2026-12-21",
     level: "menor",

@@ -461,6 +461,7 @@ const CARAS: Record<string, [Clase, string]> = {
   "lib/faro/avisos.ts:buildAvisos:s.expense": ["movimiento", "el mismo aviso nombra lo que salió del mes cerrado junto a lo que entró — la pareja de flujos, nunca «gasto» a secas"],
   "lib/faro/avisos.ts:buildAvisos:s.savingsFlow": ["movimiento", "el mismo aviso nombra el apartado del mes cerrado como apartado a ahorros"],
   "lib/faro/queda.ts:quedaFigure:summary.opportunity": ["movimiento", "la base de Queda fusionado (cosecha 1.3.632) es la caja del mes (entró − salió) y la cara la presenta como Queda con su cuenta de reservas renglón por renglón; jamás se nombra gasto"],
+  "lib/faro/resumen-dia.ts:componerResumenDia:sumAyer.spend": ["gasto", "el resumen diario (1.3.984) lee el spend (solo-gasto) de ayer para su vara de lo normal y lo presenta como el gasto de ayer, con su causa"],
 };
 
 /* ENMIENDA CAPTURA OLA 1: sale «receipt-scan.tsx:ScanSheet» — la hoja ya

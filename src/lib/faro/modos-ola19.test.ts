@@ -606,6 +606,18 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // GUARDADA: puede negarse — si la respuesta no es registrable o la
   // entrada ya vive, no hay cambio y no se deja marco por un no-acto.
   "components/faro/ask-box.tsx|commitGuarded|askRecordOf|appendEntry": ["guardada", 1],
+  // 1.3.984 (Tu día en breve): el nacimiento del resumen — la caja
+  // re-lee el almacén dentro de la receta (resumenDeFecha) y asienta
+  // el resumen congelado y su entrada del registro con appendEntry
+  // por la puerta GUARDADA: puede negarse — si el día ya trae su
+  // resumen, no hay cambio y no se deja marco por un no-acto.
+  "components/faro/ask-box.tsx|commitGuarded|resumenDeFecha|appendEntry": ["guardada", 1],
+  // 1.3.984 (Tu día en breve): los ajustes del resumen — el
+  // administrador re-lee los ajustes dentro de la receta
+  // (resumenDiaAjustesDe) y los asienta por la puerta plana: es la
+  // palabra del usuario sobre su propio almacén, como las
+  // preguntas a la mano — ATERRIZAJE.
+  "components/faro/resumen-ajustes.tsx|commit|resumenDiaAjustesDe|—": ["aterrizaje", 1],
   // 1.3.923 (Tus preguntas): la limpieza automática al abrir la
   // página — cleanRecord cobra solo lo vencido y no fijado, y se
   // niega (null) cuando no hay nada que limpiar: puerta GUARDADA.

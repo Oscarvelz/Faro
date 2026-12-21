@@ -635,6 +635,10 @@ export const FEATURES = {
    * Esencial; la tarjeta del anuncio al abrir no conoce modo, como el
    * letrero de cambio de modo. */
   "settings.news": E, "settings.about": E, "settings.wait-time": R, "settings.ask-presets": R, "settings.ask-learned": R,
+  /* «Tu día en breve» (1.3.984): el resumen diario es del Asesor de
+   * todos los modos — leer tu día al abrir es Esencial, como leer
+   * lo nuevo; su pliegue de ajustes vive junto a los de la caja. */
+  "settings.resumen-dia": E,
   /* §2 Ajustes atados — siguen a su función (fallos D-bis 34–39 y el catálogo
    * partido: añadir en Esencial, administrar Tiendas en Ritmo, Suscripciones y
    * Seguros en Completo; la Moneda de vista gana casa en «La app») */

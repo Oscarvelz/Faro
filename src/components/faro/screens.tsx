@@ -41,6 +41,7 @@ import { LongVisual, MediumVisual, MonthTower, PlanRoute, RulesCard, ShortVisual
 import { AskBox } from "@/components/faro/ask-box";
 import { AskPresetsManager } from "@/components/faro/ask-presets";
 import { AskLearnedManager } from "@/components/faro/ask-learned";
+import { ResumenDiaManager } from "@/components/faro/resumen-ajustes";
 import { WaitlistSection, WishEntry, WishSheet } from "@/components/faro/waitlist";
 import { ProjectionSection } from "@/components/faro/projection";
 import { useMasonry, usePinchZoom } from "@/components/faro/pinch";
@@ -6087,6 +6088,7 @@ const SETTING_NAMES: Record<string, { es: string; en: string }> = {
   modo: { es: "Modo", en: "Mode" },
   askpresets: { es: "Preguntas a la mano", en: "Questions at hand" },
   asklearned: { es: "Lo que tu Asesor ha aprendido", en: "What your Advisor has learned" },
+  resumendia: { es: "Tu día en breve", en: "Your day in brief" },
   guest: { es: "Moneda invitada", en: "Guest currency" },
   theme: { es: "Tema", en: "Theme" },
   keys: { es: "Atajos de teclado", en: "Keyboard shortcuts" },
@@ -6105,7 +6107,7 @@ const SETTING_NAMES: Record<string, { es: string; en: string }> = {
 };
 
 const SETTING_CLUSTER: Record<string, string> = {
-  lang: "app", modo: "app", askpresets: "app", asklearned: "app", guest: "app", theme: "app", keys: "app", gestures: "app", acerca: "app",
+  lang: "app", modo: "app", askpresets: "app", asklearned: "app", resumendia: "app", guest: "app", theme: "app", keys: "app", gestures: "app", acerca: "app",
   structure: "book", banks: "book", rate: "book",
   presentaciones: "learn", novedades: "learn",
   widget: "phone",
@@ -6676,6 +6678,11 @@ export function Settings() {
       {has("settings.ask-learned") ? (
       <Fold id="asklearned" icon={GraduationCap} sub={lang === "en" ? "Only the words you confirmed" : "Solo las palabras que tú confirmaste"} topic="preguntar-asesor" title={lang === "en" ? "What your Advisor has learned" : "Lo que tu Asesor ha aprendido"} open={openFold === "asklearned"} onToggle={() => toggle("asklearned")}>
         <AskLearnedManager />
+      </Fold>
+      ) : null}
+      {has("settings.resumen-dia") ? (
+      <Fold id="resumendia" icon={Sunrise} sub={lang === "en" ? "A short summary when you open the Advisor" : "Un resumen corto al abrir el Asesor"} topic="dia-en-breve" title={lang === "en" ? "Your day in brief" : "Tu día en breve"} open={openFold === "resumendia"} onToggle={() => toggle("resumendia")}>
+        <ResumenDiaManager />
       </Fold>
       ) : null}
       {has("settings.guest-currency") ? (

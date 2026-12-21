@@ -202,6 +202,7 @@ const MANIFEST: readonly (readonly [FeatureId, Mode])[] = [
   ["folios.logbook", E], // 1.3.367 — la Bitácora: la tercera pastilla de Folios y leer sus ediciones; leer la propia historia es esencial, declarado antes que la superficie
   ["settings.ask-presets", R], // 1.3.369 — las preguntas a la mano: administrar la lista en su pliegue de Ajustes es de Ritmo (el precedente de los pines); usarlas en la caja es de Esencial (advisor.ask)
   ["settings.ask-learned", R], // 1.3.383 — lo que el Asesor ha aprendido (Ola 11/17 del banco): administrar los patrones en su pliegue es de Ritmo; el aprendizaje mismo funciona en todo modo, como el de las predeterminadas
+  ["settings.resumen-dia", E], // 1.3.984 — Tu día en breve: el resumen nace en la caja en todo modo y sus ajustes (dos interruptores y dos horas) son lectura del propio día, de Esencial como leer lo nuevo (settings.news)
   // §1.22 Bandeja de documentos compartidos
   ["inbox.bank", C], ["inbox.vcf", R], ["inbox.image-card", C], ["inbox.image-receipt", E], ["inbox.link", E],
   // §1.23 Exportar informes

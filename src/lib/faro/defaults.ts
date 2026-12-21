@@ -1107,6 +1107,18 @@ export function isLedgerDeep(x: unknown): x is LedgerState {
   if (set.guestRate !== undefined) {
     if (!isObjD(set.guestRate) || !isFinD(set.guestRate.per) || !isStrD(set.guestRate.asOf) || !isStrD(set.guestRate.source)) return false;
   }
+  // resumenDia (Tu día en breve, 1.3.984): si está, tiene su forma —
+  // el interruptor y las dos horas como cadenas «HH:MM»; el lector
+  // (resumenDiaAjustesDe) además cae a los defectos con desconfianza.
+  if (set.resumenDia !== undefined) {
+    const r = set.resumenDia as Record<string, unknown>;
+    if (!isObjD(r)) return false;
+    if (r.on !== undefined && typeof r.on !== "boolean") return false;
+    if (r.widget !== undefined && typeof r.widget !== "boolean") return false;
+    if (r.ayer !== undefined && typeof r.ayer !== "boolean") return false;
+    if (r.hora !== undefined && !isStrD(r.hora)) return false;
+    if (r.horaFinde !== undefined && !isStrD(r.horaFinde)) return false;
+  }
   // audit e imports: si están, tienen que tener su forma (su ausencia es forma vieja, válida).
   if (s.audit !== undefined && !Array.isArray(s.audit)) return false;
   // restingSpans (el descanso, descanso.ts): si está, es una lista — las entradas se leen con
@@ -1264,6 +1276,22 @@ export function isLedgerDeep(x: unknown): x is LedgerState {
     for (const p of s.askPresets as unknown[]) {
       if (!isObjD(p)) return false;
       if (!isStrD(p.id) || !isStrD(p.text)) return false;
+    }
+  }
+  // resumenesDia (Tu día en breve, 1.3.984): si está, es la lista de
+  // los resúmenes congelados, uno por fecha, cada uno con su fecha,
+  // su hora de nacimiento y sus líneas con su procedencia; la forma
+  // se juzga entera y el lector filtra con desconfianza.
+  if (s.resumenesDia !== undefined) {
+    if (!Array.isArray(s.resumenesDia)) return false;
+    for (const r of s.resumenesDia as unknown[]) {
+      if (!isObjD(r)) return false;
+      if (!isStrD(r.fecha) || !isStrD(r.at)) return false;
+      if (!Array.isArray(r.lineas)) return false;
+      for (const ln of r.lineas as unknown[]) {
+        if (!isObjD(ln) || !isStrD(ln.texto) || !isStrD(ln.fechaHecho)) return false;
+        if (!Array.isArray(ln.fuente)) return false;
+      }
     }
   }
   // askPatterns (los patrones aprendidos del Asesor, 1.3.383): si

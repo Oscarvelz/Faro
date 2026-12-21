@@ -69,7 +69,7 @@
  * emitido resuelva a un tema con ruta.
  */
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Compass, CreditCard, Flag, History, Hourglass, LogIn, LogOut, PiggyBank, Scale, Send, Settings, Shield, ThumbsDown, ThumbsUp, Wallet, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Compass, CreditCard, Flag, History, Hourglass, LogIn, LogOut, PiggyBank, Scale, Send, Settings, Shield, Sunrise, ThumbsDown, ThumbsUp, Wallet, X } from "lucide-react";
 import { answerBankQuestion, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, convoTurnoMuerto, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
 import { cabezaOidoCargar, cabezaOidoLista, type PesosOido } from "@/lib/faro/cabeza-oido";
 import { cabezaCiudadanoCargar, cabezaCiudadanoLista, type PesosCiudadano } from "@/lib/faro/cabeza-ciudadano";
@@ -113,6 +113,7 @@ import { useFaroUser } from "@/spa/gates";
 import { addressHeadline, chosenNameOf, whoamiLine } from "@/lib/faro/personname";
 import { applyPersonSave, personSaveDone, type PersonSave } from "@/lib/faro/person-registry";
 import { dayPartOf, greetingLine, markGreeted, shouldGreet } from "@/lib/faro/greeting";
+import { componerResumenDia, resumenDeFecha, resumenDiaAjustesDe, resumenPrevio, resumenTocaHoy } from "@/lib/faro/resumen-dia";
 import { weaveFarewellName, weaveGreetingName } from "@/lib/faro/social";
 import { advisorNameOf, askTitle, cleanAdvisorName, greetCallLine, houseQuestion, renameAskBack, renameQuestion, selfIntro, summonLine } from "@/lib/faro/advisorname";
 import { sampleQuestion, takeSampleIndex } from "@/lib/faro/samples";
@@ -1133,6 +1134,47 @@ export function AskBox() {
   const presets = askPresetsOf(session.ledger);
   const presetsTopic = findTopic("preguntas-a-la-mano");
 
+  // TU DÍA EN BREVE (1.3.984): el resumen diario nace en la primera
+  // apertura del Asesor del día, a la hora elegida o después, y se
+  // congela en esa primera presentación: se compone una vez, se
+  // guarda en el libro (resumenesDia) y se escribe en Tus preguntas
+  // como una entrada más del registro. El saludo y la cordialidad
+  // no se mueven: el resumen es la primera pieza de contenido, bajo
+  // el saludo, y se ofrece cerrado — se despliega al tocarlo. En
+  // las visitas siguientes la caja es la de siempre y el resumen
+  // espera en su icono de la cabecera, que es su camino de vuelta.
+  const ajustesDia = session ? resumenDiaAjustesDe(session.ledger) : null;
+  const hoyDia = todayLocal();
+  const guardadoDia = session ? resumenDeFecha(session.ledger, hoyDia) : null;
+  const [resumenShown, setResumenShown] = useState(false);
+  const [resumenOpen, setResumenOpen] = useState(false);
+  const resumenFrozenRef = useRef(false);
+  useEffect(() => {
+    if (!session || guardadoDia || resumenFrozenRef.current || !ajustesDia) return;
+    if (!resumenTocaHoy(ajustesDia, new Date())) return;
+    resumenFrozenRef.current = true;
+    const previo = resumenPrevio(session.ledger, hoyDia);
+    const nuevo = componerResumenDia(session.ledger, { fecha: hoyDia, lang, fmt, previo });
+    const fuentes = [...new Set(nuevo.lineas.flatMap((ln) => ln.fuente))];
+    const entry: AskEntry = {
+      id: uid(),
+      at: new Date().toISOString(),
+      day: hoyDia,
+      q: L("Tu día en breve", "Your day in brief"),
+      verdict: nuevo.lineas.map((ln) => ln.texto).join("\n"),
+      note: null,
+      key: { family: "resumen-dia", source: fuentes },
+      figures: [],
+      currency: null,
+    };
+    commitGuarded((s) => {
+      if (resumenDeFecha(s, hoyDia)) return null;
+      const conResumen = { ...s, resumenesDia: [...(s.resumenesDia ?? []), nuevo].slice(-62) };
+      return appendEntry(conResumen, entry);
+    }, L("Tu día en breve", "Your day in brief"));
+    setResumenShown(true);
+  }, [session, guardadoDia, ajustesDia, hoyDia, lang, fmt, commitGuarded]);
+
   // La puerta de «Faro mismo»: la función nombrada, si su tema del mapa
   // trae ruta, se abre por la vía del Manual (atrás vuelve a la caja).
   const doorTopic = result?.kind === "answer" && result.family === "faro-mismo"
@@ -1145,6 +1187,11 @@ export function AskBox() {
         <span className="ask-ico" aria-hidden><Compass size={16} /></span>
         <strong>{askTitle(lang, advisorName)}</strong>
         <Hint topic="preguntar-asesor" />
+        {guardadoDia ? (
+          <button type="button" className="ask-gear" data-anchor="resumen-dia-open" aria-label={L("Tu día en breve", "Your day in brief")} onClick={() => { setResumenShown(true); setResumenOpen(true); }}>
+            <Sunrise size={15} />
+          </button>
+        ) : null}
         <button type="button" className="ask-gear" data-anchor="ask-record-open" aria-label={L("Tus preguntas", "Your questions")} onClick={() => { setRecFocus(null); setRecOpen(true); }}>
           <History size={15} />
         </button>
@@ -1654,6 +1701,29 @@ export function AskBox() {
       ) : null}
       {greet && !result && !caps && !relato && !programa && !orden && !crear ? (
         <p className="ask-greet" data-anchor="ask-greet">{greet}</p>
+      ) : null}
+      {/* TU DÍA EN BREVE (1.3.984): la pieza cerrada bajo el saludo,
+          en la primera visita del día (o al volver por su icono de
+          la cabecera). Se ofrece, no se impone: una línea con su
+          puerta; al tocarla se despliega con sus líneas y la
+          procedencia de sus cifras, y su ajuste vive en Ajustes. */}
+      {guardadoDia && resumenShown && !result && !caps && !relato && !programa && !orden && !crear ? (
+        <div className="ask-resumen" data-anchor="resumen-dia">
+          <button type="button" className="ask-resumen-head" data-anchor="resumen-dia-toggle" aria-expanded={resumenOpen} onClick={() => setResumenOpen((v) => !v)}>
+            <Sunrise size={14} aria-hidden />
+            <span>{L("Tu día en breve", "Your day in brief")}</span>
+            <span className="ask-resumen-count">{L(`${guardadoDia.lineas.length} ${guardadoDia.lineas.length === 1 ? "línea" : "líneas"}`, `${guardadoDia.lineas.length} ${guardadoDia.lineas.length === 1 ? "line" : "lines"}`)}</span>
+            <ChevronDown size={14} className={resumenOpen ? "is-up" : ""} aria-hidden />
+          </button>
+          {resumenOpen ? (
+            <div className="ask-resumen-body">
+              {guardadoDia.lineas.map((ln, i) => (
+                <p key={i} className="ask-resumen-line">{ln.texto}</p>
+              ))}
+              <SourceRows ids={[...new Set(guardadoDia.lineas.flatMap((ln) => ln.fuente))]} lang={lang} onDoor={(topic) => goTopic(topic.id, topic.go!, "preguntar-asesor")} />
+            </div>
+          ) : null}
+        </div>
       ) : null}
       {/* LA FILA «A LA MANO» (1.3.369; sitio corregido en la 1.3.371;
           orden fallado en la 1.3.376): vive SIEMPRE — también tras una

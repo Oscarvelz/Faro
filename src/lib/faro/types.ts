@@ -609,6 +609,13 @@ export type Settings = {
    * Faro siempre reabre en la moneda oficial (fallo D3). */
   guestCur?: string;
   guestRate?: { per: number; asOf: string; source: string };
+  /** «Tu día en breve» (1.3.984): los ajustes del resumen diario del
+   * Asesor — su interruptor, la hora de nacimiento entre semana y la
+   * del fin de semana («HH:MM»), si también nace en el widget y si
+   * lleva la línea de ayer. Ausente = los defectos de la pieza
+   * (encendido, 8:00, widget sí, ayer sí), que vive el lector
+   * resumenDiaAjustesDe. */
+  resumenDia?: ResumenDiaAjustes;
   /** La lista de espera (5c, 1.3.360): el plazo que rige para los deseos
    * NUEVOS, en horas — pasos cerrados 24 / 48 / 72 / 168 (una semana);
    * ausente = 48. Cada deseo guarda su propio plazo al nacer (su foto del
@@ -1068,6 +1075,41 @@ export type AskFigure = { label: string; minor: number };
  * produjo, qué se leyó, con qué período o meses, y bajo qué filtro.
  * Dos respuestas con la misma clave son la misma lectura en días
  * distintos: eso sostiene la serie, la fijada y el «ya preguntaste». */
+/** Los ajustes de «Tu día en breve» (1.3.984): el resumen diario
+ * del Asesor. `on` es su interruptor en la app; `hora` y `horaFinde`
+ * son la hora de nacimiento («HH:MM», hora local) entre semana y en
+ * fin de semana; `widget` dice si también nace en el widget (cuando
+ * el widget del Asesor exista) y `ayer` si lleva la línea de ayer. */
+export type ResumenDiaAjustes = {
+  on: boolean;
+  hora: string;
+  horaFinde: string;
+  widget: boolean;
+  ayer: boolean;
+};
+
+/** Una línea del resumen diario: su texto ya compuesto, la fecha
+ * del hecho que cuenta y la procedencia de su cifra (las claves del
+ * mapa de funciones, como las de una respuesta). */
+export type ResumenDiaLinea = {
+  texto: string;
+  fechaHecho: string;
+  fuente: string[];
+};
+
+/** Un «Tu día en breve» congelado: su fecha destino, cuándo nació
+ * (ISO local) y sus líneas. Las cifras de juicio que la ola
+ * siguiente compara (el colchón en meses y lo guardado en la meta)
+ * viajan junto a las líneas, para que «se movió» se mida contra el
+ * resumen anterior y no contra el aire. */
+export type ResumenDiaGuardado = {
+  fecha: string;
+  at: string;
+  lineas: ResumenDiaLinea[];
+  colchonMeses?: number | null;
+  metaAhorrado?: number | null;
+};
+
 export type AskKey = {
   family: string;
   source: string[];
@@ -1142,6 +1184,12 @@ export type LedgerState = {
    * persona, en SU orden, fuera de months — ningún total la lee. Ausente
    * en libros viejos = ninguna guardada. Viaja con el libro (D1). */
   askPresets?: AskPreset[];
+  /** Los resúmenes «Tu día en breve» ya nacidos (1.3.984): uno por
+   * fecha, congelado en su primera presentación en cualquier
+   * superficie — corregir el libro no reescribe el resumen de un
+   * día. Fuera de months: ningún total los lee. Ausente en libros
+   * viejos = ninguno. Viaja con el libro (D1). */
+  resumenesDia?: ResumenDiaGuardado[];
   /** Las formas que la mesa enseñó que NO son un movimiento (Ola 8,
    * 1.3.388): «esto no es un movimiento» sobre un borrador de aviso
    * guarda la forma (app + texto con las cifras plegadas) y esa forma
