@@ -97,3 +97,56 @@ export function valorCifraEs(tok: string): number | null {
   if (!leida) return null;
   return Number.isFinite(leida.valor) && leida.valor > 0 ? leida.valor : null;
 }
+
+/* LA PRIMERA ALZA DEL RESTO (piloto de la familia de
+ * deudas, Constructor 2026-12-21, sobre la base 978):
+ * el lector de deudas SIRVE donde la casa calla. La
+ * cerca es la ley de la casa, no la del lector:
+ * - solo se consulta cuando el relato de la casa no
+ *   produjo borradores: el lector no compite por la
+ *   frase, la sirve donde la casa se abstuvo;
+ * - la moneda tiene que ser de las del libro (USD o
+ *   NIO): la del lector es un universo más ancho y lo
+ *   que el libro no puede guardar no se propone;
+ * - sin sujeto no hay borrador: la casa no asienta un
+ *   préstamo sin nombre («sin el nombre no lo
+ *   asiento»), y su pregunta queda en pie;
+ * - si el sujeto es una tarjeta del libro, la deuda
+ *   es el saldo de esa tarjeta, no un préstamo de una
+ *   persona: el lector se abstiene y la casa sigue.
+ * Lo que sale es la materia del borrador de préstamo
+ * con la forma exacta del camino de la casa; el
+ * relato arma el borrador, que es su tipo. */
+export type DeudaServida = {
+  debtSide: "debo" | "me-deben";
+  amountMinor: number;
+  currency: "USD" | "NIO";
+  concept: string;
+};
+
+export function deudaServidaDe(raw: string, lang: "es" | "en", tarjetas: readonly string[]): DeudaServida | null {
+  const leida = leerDeuda(raw, lang);
+  if (!leida) return null;
+  if (leida.moneda !== "USD" && leida.moneda !== "NIO") return null;
+  if (!leida.sujeto) return null;
+  const sujeto = leida.sujeto.trim();
+  if (!sujeto) return null;
+  if (tarjetas.some((t) => t === sujeto)) return null;
+  /* El sujeto que se tragó la instrucción del dictado
+   * («anota q Camila me debe…»: el lector leyó «anota
+   * q camila» como persona) no es un nombre: la
+   * palabra de instrucción al frente, o la «q» suelta
+   * del «que» dictado, delatan el prefijo dentro del
+   * sujeto, y el lector se abstiene. */
+  const palabras = sujeto.split(" ");
+  if (palabras.some((p) => p === "q")) return null;
+  if (["anota", "apunta", "pon", "registra", "agrega", "anotar", "apuntar"].includes(palabras[0])) return null;
+  const amountMinor = Math.round(leida.cantidad * 100);
+  if (!Number.isFinite(amountMinor) || amountMinor <= 0) return null;
+  return {
+    debtSide: leida.direccion === "debo" ? "debo" : "me-deben",
+    amountMinor,
+    currency: leida.moneda,
+    concept: sujeto.charAt(0).toUpperCase() + sujeto.slice(1),
+  };
+}

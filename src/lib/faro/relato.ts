@@ -31,7 +31,7 @@
  * número: lo que quedaría del mes con esto asentado.
  */
 import { readAdvisor } from "./advisor.ts";
-import { sombraLectoresDe, valorCifraEs, type SombraLectores } from "./adaptador-lectores.ts";
+import { sombraLectoresDe, valorCifraEs, deudaServidaDe, type SombraLectores } from "./adaptador-lectores.ts";
 import { sombraComposicionDe, type SombraComposicion } from "./adaptador-componedor.ts";
 import { cardsOf } from "./cards.ts";
 import { lentOf, lentState, personKey } from "./debts.ts";
@@ -1415,7 +1415,7 @@ function findDuplicate(state: LedgerState, d: RelatoDraft): string | null {
  * y no es repetición: la fecha cuando no es hoy y la cuenta
  * de origen o destino. La línea proyectada de E2 viaja ahora
  * en su propio campo (projected) y se lee bajo las tarjetas. */
-function buildEcho(lang: Lang, drafts: RelatoDraft[]): string {
+export function buildEcho(lang: Lang, drafts: RelatoDraft[]): string {
   const fresh = drafts.some((d) => !d.duplicate);
   const head = L(lang, "Esto es lo que entendí:", "Here's what I understood:");
   const foot = fresh
@@ -1909,7 +1909,31 @@ export function parseRelato(
   state: LedgerState, key: string, lang: Lang, names: Namer, raw: string, today: string,
   forced?: RelatoForced,
 ): RelatoResult {
-  const r = parseRelatoInterno(state, key, lang, names, raw, today, forced);
+  const rInterno = parseRelatoInterno(state, key, lang, names, raw, today, forced);
+  /* LA ALZA DEL LECTOR DE DEUDAS (piloto de familia,
+   * Constructor 2026-12-21): donde el camino de la casa
+   * no produjo borradores, el lector de deudas sirve
+   * su lectura como borrador de préstamo con la forma
+   * del camino propio, tras las cercas del adaptador
+   * (moneda del libro, sujeto nombrado, y el sujeto
+   * que es tarjeta del libro no es un préstamo). Si el
+   * lector se abstiene, el resultado de la casa queda
+   * intacto, con su pregunta o su silencio. */
+  let r = rInterno;
+  if (rInterno.kind !== "drafts") {
+    try {
+      const tarjetas = cardsOf(state).map((c) => foldQ(c.name));
+      const servida = deudaServidaDe(raw, lang, tarjetas);
+      if (servida) {
+        const drafts: RelatoDraft[] = [{
+          op: "prestamo", debtSide: servida.debtSide, amountMinor: servida.amountMinor,
+          currency: servida.currency, concept: servida.concept, categoryId: "", subId: "",
+          from: null, to: null, date: today, clause: raw.trim(), duplicate: null,
+        }];
+        r = { kind: "drafts", drafts, echo: buildEcho(lang, drafts), figures: [], projected: null };
+      }
+    } catch { /* el resultado de la casa queda como va */ }
+  }
   /* EL COMPONEDOR EN SOMBRA (❄️, asiento 2026-12-20):
    * el componedor de lectores lee la misma frase y su
    * composición queda asentada en sombraComposicion,

@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.979",
+    date: "2026-12-21",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El relato entiende más deudas al dictar", en: "Dictation understands more debts" },
+    points: {
+      es: [
+        "Cuando le cuentas al Asesor una deuda con nombre y cifra («le debo 150 dólares a mi compañero», «Camila me debe 20 dólares») y su camino propio no armaba el borrador, un lector nuevo de la casa lo arma ahora con la misma forma: préstamo a confirmar, con su persona y su monto.",
+        "Sin nombre no propone nada, como siempre: la pregunta de la casa queda en pie. Y si el nombre es una de tus tarjetas, entiende que hablas de su saldo, no de un préstamo.",
+      ],
+      en: [
+        "When you tell the Advisor a debt with a name and a figure (\"I owe my roommate 150 dollars\", \"Camila owes me 20 dollars\") and its own path did not build the draft, a new in-house reader now builds it in the same shape: a loan to confirm, with its person and amount.",
+        "With no name it proposes nothing, as always: the house's question stands. And if the name is one of your cards, it understands you mean its balance, not a loan.",
+      ],
+    },
+  },
+  {
     version: "1.3.978",
     date: "2026-12-21",
     level: "menor",
