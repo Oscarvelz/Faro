@@ -50,6 +50,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.986",
+    date: "2026-12-21",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor entiende las preguntas cortas",
+      en: "The Advisor understands short questions",
+    },
+    points: {
+      es: [
+        "Preguntas de una a tres palabras, como «¿Qué debo?», «Abonos?» o «Any updates?», llegan ahora a su respuesta de siempre, en inglés, español y mezcladas, con o sin signos.",
+        "No hay respuestas nuevas: cada forma corta se enruta a la pregunta completa que el Asesor ya respondía.",
+      ],
+      en: [
+        "Questions of one to three words, like \"How much do I owe?\", \"Payments?\" or \"Any updates?\", now reach the same answer as always, in English, Spanish and mixed, with or without punctuation.",
+        "There are no new answers: each short form routes to the full question the Advisor already answered.",
+      ],
+    },
+  },
+  {
     version: "1.3.985",
     date: "2026-12-21",
     level: "menor",

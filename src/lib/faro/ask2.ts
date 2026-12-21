@@ -61,6 +61,7 @@ import {
   type LibretaHilo,
 } from "./hilo-cadena.ts";
 import { sueloDeLibro } from "./hilo-cadena-libro.ts";
+import { rutaUltracorta } from "./ultracortas.ts";
 import { consejosSombra, type SombraConsejos } from "./adaptador-consejos.ts";
 import { universoSombra, type SombraUniverso } from "./adaptador-consejos-universo.ts";
 import { responderContrafactual } from "./contrafactual/contrafactual.ts";
@@ -32430,6 +32431,17 @@ function answerBankQuestionInner(
    * gemelo de la pregunta de confirmación y su sitio es la
    * puerta de orden de la caja, no esta guarda. */
   if (!convo && !pin && formaDeOrden(rawGate, raw)) return { kind: "unknown" };
+  /* LAS PREGUNTAS ULTRACORTAS (territorio de Oscar
+   * 2026-12-21, sobre el censo del Corredor): en el
+   * turno fresco, la forma de una a tres palabras
+   * que la tabla conoce se reescribe a la pregunta
+   * canónica de su puerta y la cascada responde
+   * con su voz de siempre. No se construye ninguna
+   * respuesta nueva: es cobertura de formas. */
+  if (!convo && !pin && !askFrame) {
+    const rutaUltra = rutaUltracorta(raw);
+    if (rutaUltra) raw = rutaUltra;
+  }
   /* LA CABEZA OÍDO (1.3.925): donde la guarda de la forma no
    * disparó, la cabeza especializada del traslado vota sobre
    * el turno crudo; su voto «anotar» deja el turno fuera de
