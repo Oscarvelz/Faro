@@ -347,14 +347,14 @@ const MAPA_EXCEPCIONES: Record<string, { llega: string; razon: string }> = {
     razon: "«excel» nombra las dos puertas del archivo (importar del banco y exportar la hoja); la palabra sola resuelve a la importación por orden del mapa, y la exportación se alcanza por sus palabras propias («exportar», «export», «descargar», «imprimir»).",
   },
   "logros.clases|sobres": {
-    llega: "sobres.cuenta",
+    llega: "presupuestos.cuenta",
     razon: "«sobres» es llave de las dos casas que lo cuentan (la cuenta del presupuesto y la clase cercana de logros); la palabra sola llega a la cuenta, que es su casa, y logros se alcanza por «logros» y «metas», que son suyas (excepción escrita en la 1.3.971, con la ley de la cita exacta).",
   },
 };
 
 describe("ola29 · F5b el barrido del mapa: cada entrada se alcanza por sus keys (E29-F2)", () => {
   it("las 43 entradas × sus keys por functionOfQuestion, con las excepciones escritas", () => {
-    assert.equal(FARO_FUNCTION_MAP.length, 43, "el mapa tiene 43 entradas (la 39, «asesor.trato», nació con la familia social en la 1.3.610 — Frente C del Escudriñio; la 40, «ajustes.papelera», nació en la ola 895: la Papelera tenía superficie y el mapa no la había aprendido, la misma clase de hueco que «ajustes.exportar» en su día; las 41 a 43 nacieron en la 1.3.971 con la ley de la cita exacta: «logros.clases», «sobres.cuenta» y «existencia.clases», las fuentes verdaderas de las puertas nuevas, que el mapa no nombraba y por eso sus respuestas citaban los libros del mes sin serlo)");
+    assert.equal(FARO_FUNCTION_MAP.length, 43, "el mapa tiene 43 entradas (la 39, «asesor.trato», nació con la familia social en la 1.3.610 — Frente C del Escudriñio; la 40, «ajustes.papelera», nació en la ola 895: la Papelera tenía superficie y el mapa no la había aprendido, la misma clase de hueco que «ajustes.exportar» en su día; las 41 a 43 nacieron en la 1.3.971 con la ley de la cita exacta: «logros.clases», «sobres.cuenta» y «existencia.clases», las fuentes verdaderas de las puertas nuevas, que el mapa no nombraba y por eso sus respuestas citaban los libros del mes sin serlo; en la 1.3.973, con la escalera de Oscar, «sobres.cuenta» pasó a llamarse «presupuestos.cuenta» y su nombre a «Tus presupuestos»)");
     for (const f of FARO_FUNCTION_MAP) {
       for (const k of f.keys) {
         const got = functionOfQuestion(foldQ(k))?.id ?? null;

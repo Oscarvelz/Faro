@@ -41,7 +41,9 @@ describe("la luz de naturaleza (ventanas, 2026-11-16)", () => {
     assert.match(tsx, /createPortal\(/);
     assert.match(tsx, /document\.body/);
     const portalAt = tsx.indexOf("createPortal(");
-    const popAt = tsx.indexOf('className="fund-light-pop"');
+    // La 972 (TINTA) viste el pop con su clase de estado
+    // (`fund-light-pop is-…`): la cerca busca la clase base.
+    const popAt = tsx.indexOf("fund-light-pop is-");
     assert.ok(popAt > portalAt, "el pop debe rendirse dentro del portal");
     // Anclada y apretada a la ventana desde su luz; si la página se mueve, se cierra.
     assert.match(tsx, /getBoundingClientRect\(\)/);
@@ -53,7 +55,7 @@ describe("la luz de naturaleza (ventanas, 2026-11-16)", () => {
     const pop = rule(fundCss, ".fund-light-pop");
     assert.match(pop, /position:\s*fixed/);
     assert.match(pop, /font-family:\s*var\(--font-sans\)/);
-    assert.match(pop, /font-weight:\s*400/);
+    assert.match(pop, /font-weight:\s*500/); // la 972 (TINTA) asentó la letra de la nota en 500, con su bombilla
     assert.match(pop, /max-width:\s*min\(240px/);
     assert.ok(!/position:\s*absolute/.test(pop), "el pop no vuelve a vivir dentro de su anfitrión");
   });

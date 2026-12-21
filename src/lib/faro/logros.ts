@@ -11,12 +11,12 @@
  * 1. EL CONCEPTO SIN CLASE: «logros» no es una clase
  *    del libro. La pieza lo dice, y nombra lo más
  *    cercano que el libro sí guarda: metas alcanzadas,
- *    sobres cerrados y deudas saldadas, cada una con
+ *    presupuestos cerrados y deudas saldadas, cada una con
  *    su cuenta del libro. Rellenar el concepto con lo
  *    primero que se encuentra queda fuera.
  * 2. LA CAPTURA POR LA COLA TEMPORAL: «de este año»
  *    acota la pregunta, no la sustituye. Aquí la cota
- *    manda donde la clase trae fecha (los sobres, por
+ *    manda donde la clase trae fecha (los presupuestos, por
  *    su cierre); las clases sin fecha legible se
  *    cuentan del libro entero y el veredicto lo dice.
  *    Ninguna ruta de movimientos del periodo recibe
@@ -33,14 +33,14 @@
  * LA FORMA: el turno nombra logros (o achievements)
  * como su demanda, con o sin «muéstrame», con o sin
  * cola temporal. Las preguntas que nombran la clase
- * real («metas alcanzadas», «sobres cerrados»,
+ * real («metas alcanzadas», «presupuestos cerrados»,
  * «deudas saldadas») no son de esta pieza: siguen su
  * camino.
  *
  * LO QUE CUENTA CADA CLASE (declarado): metas
  * alcanzadas, los fondos de ahorro cuyo stock cubre su
  * meta (targetMinor) — sin meta declarada no hay
- * alcanzada que contar; sobres cerrados, los del año
+ * alcanzada que contar; presupuestos cerrados, los del año
  * de la cota por su fecha de cierre (sin cota, todos),
  * con su total; deudas saldadas, préstamos y
  * prestados archivados con resto cero y monto mayor
@@ -85,11 +85,11 @@ export function veredictoLogros(d: DatosLogros, cota: CotaLogros, lang: "es" | "
   const es = lang === "es";
   if (d.libroVacio) {
     return es
-      ? "«Logros» no es una clase de tu libro, y tu libro está vacío: no hay metas, sobres ni deudas asentados todavía."
-      : "\"Achievements\" is not a class in your book, and your book is empty: no goals, envelopes or debts recorded yet.";
+      ? "«Logros» no es una clase de tu libro, y tu libro está vacío: no hay metas, presupuestos ni deudas asentados todavía."
+      : "\"Achievements\" is not a class in your book, and your book is empty: no goals, budgets or debts recorded yet.";
   }
   const cotaTxt = cota.anio ? (es ? ` de ${cota.anio}` : ` of ${cota.anio}`) : "";
   return es
-    ? `«Logros» no es una clase de tu libro. Lo más cercano que tu libro sí guarda: sobres cerrados${cotaTxt}: ${d.sobresCerrados}${d.sobresCerrados > 0 ? `, por ${money(d.sobresTotal)}` : ""}; metas alcanzadas en total: ${d.metasAlcanzadas}; deudas saldadas en total: ${d.deudasSaldadas}.`
-    : `"Achievements" is not a class in your book. The closest your book does keep: envelopes closed${cotaTxt}: ${d.sobresCerrados}${d.sobresCerrados > 0 ? `, for ${money(d.sobresTotal)}` : ""}; goals reached in total: ${d.metasAlcanzadas}; debts paid off in total: ${d.deudasSaldadas}.`;
+    ? `«Logros» no es una clase de tu libro. Lo más cercano que tu libro sí guarda: presupuestos cerrados${cotaTxt}: ${d.sobresCerrados}${d.sobresCerrados > 0 ? `, por ${money(d.sobresTotal)}` : ""}; metas alcanzadas en total: ${d.metasAlcanzadas}; deudas saldadas en total: ${d.deudasSaldadas}.`
+    : `"Achievements" is not a class in your book. The closest your book does keep: budgets closed${cotaTxt}: ${d.sobresCerrados}${d.sobresCerrados > 0 ? `, for ${money(d.sobresTotal)}` : ""}; goals reached in total: ${d.metasAlcanzadas}; debts paid off in total: ${d.deudasSaldadas}.`;
 }

@@ -194,19 +194,19 @@ describe("sobre-consulta · la ambigüedad se nombra, no se adivina", () => {
     const otro: Envelope = { id: "sobre2", name: "Fiesta", totalMinor: 50000, currency: "USD", from: "2026-12-01", to: "2026-12-31", state: "live", parts: [{ id: "p2-comida", name: "Comida", amountMinor: 20000, subs: [] }] };
     s.envelopes = [viaje(), otro];
     const r = ask(s, "¿Cuánto llevo en Comida?");
-    assert.ok(r && /más de un sobre/.test(r.verdict) && r.verdict.includes("Fiesta") && r.verdict.includes("Viaje a Nicaragua"), r?.verdict);
+    assert.ok(r && /más de un presupuesto/.test(r.verdict) && r.verdict.includes("Fiesta") && r.verdict.includes("Viaje a Nicaragua"), r?.verdict);
   });
   it("ES17 «mi sobre» con dos vivos: los nombra y pide cuál", () => {
     const s = fixture();
     s.envelopes = [viaje(), { id: "sobre2", name: "Fiesta", totalMinor: 50000, currency: "USD", from: "2026-12-01", to: "2026-12-31", state: "live", parts: [] }];
     const r = ask(s, "¿Cómo va mi sobre?");
-    assert.ok(r && /2 sobres vivos/.test(r.verdict) && r.verdict.includes("Fiesta"), r?.verdict);
+    assert.ok(r && /2 presupuestos vivos/.test(r.verdict) && r.verdict.includes("Fiesta"), r?.verdict);
   });
   it("ES18 sin sobres, la pregunta que los nombra recibe la falta honesta", () => {
     const s = fixture();
     s.envelopes = [];
     const r = ask(s, "¿Cuánto llevo en mi sobre?");
-    assert.ok(r && /Todavía no tienes sobres/.test(r.verdict), r?.verdict);
+    assert.ok(r && /Todavía no tienes presupuestos/.test(r.verdict), r?.verdict);
   });
 });
 
@@ -242,7 +242,7 @@ describe("sobre-consulta · el pasado se dice pasado", () => {
     const s = fixture();
     s.months["2026-12"].lines.push(line({ id: "extra", kind: "expense-variable" as LineKind, concept: "Extra", amountMinor: 30000, categoryId: VIAJES, subId: HOTEL, bookedOn: "2026-12-15" }));
     const r = ask(s, "¿Me pasé en el Hotel del sobre?");
-    assert.ok(r && /pasada por/.test(r.verdict) && r.verdict.includes("$250"), r?.verdict);
+    assert.ok(r && /pasado por/.test(r.verdict) && r.verdict.includes("$250"), r?.verdict);
   });
   it("ES27 el sobre pasado se dice pasado en su respuesta entera", () => {
     const s = fixture();

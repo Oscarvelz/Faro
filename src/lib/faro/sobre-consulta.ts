@@ -27,6 +27,17 @@ import type { Currency, Envelope, EnvelopePart, EnvelopeSub, Lang, LedgerState }
 
 export type SobreNames = { cat: (id: string) => string; sub: (id: string) => string };
 
+/* LA ESCALERA EN LA VOZ (Oscar, 2026-12-20: «Ya no se llaman
+ * sobres»): el presupuesto se nombra por su categoría, que es
+ * la madre; sin categoría, por su nombre propio, pero el
+ * sustantivo es siempre «presupuesto». La parte es el TIPO y
+ * la subparte es la CLASE, en las dos lenguas. */
+export const presuBase = (env: Envelope, names: SobreNames | undefined, lang: Lang): string => {
+  const cat = env.categoryId && names ? names.cat(env.categoryId) : null;
+  if (lang === "en") return cat ? `${cat} budget` : `"${env.name}" budget`;
+  return cat ? `presupuesto de ${cat}` : `presupuesto «${env.name}»`;
+};
+
 export type SobreConsultaResult = {
   verdict: string;
   /** Piezas en la moneda de la vista (solo cuando el sobre vive en
@@ -62,13 +73,30 @@ type Hit =
   | { env: Envelope; part?: EnvelopePart; sub?: EnvelopeSub }
   | { ambiguous: string[] };
 
-function findHits(state: LedgerState, t: string): Hit | null {
+function findHits(state: LedgerState, t: string, names?: SobreNames): Hit | null {
   const envs = envelopesOf(state).filter((e) => e.state !== "archived");
-  // El sobre nombrado manda.
+  // El presupuesto nombrado manda.
   const namedEnvs = envs.filter((e) => {
     const n = foldSobre(e.name);
     return n.length >= 3 && t.includes(n);
   });
+  /* LA ESCALERA (2026-12-20): el presupuesto también se
+   * encuentra por su categoría, la madre, cuando el turno
+   * nombra la estructura («el presupuesto de Casa»): el
+   * nombre de la categoría a secas no basta, porque nombra
+   * también la categoría misma en otras preguntas. Y la
+   * forma del tope («¿cuánto me queda de mi presupuesto
+   * de X?») queda fuera entera: es de la familia del tope
+   * mensual, no de este plan (la cerca de ES24). */
+  if (!namedEnvs.length && names && /\b(presupuesto|presupuestos|sobre|sobres|budget|budgets|envelope|envelopes)\b/.test(t)
+    && !/\b(cuanto|cuanta) me queda\b|\bme queda\b/.test(t)) {
+    const byCat = envs.filter((e) => {
+      if (!e.categoryId) return false;
+      const n = foldSobre(names.cat(e.categoryId));
+      return n.length >= 3 && t.includes(n);
+    });
+    if (byCat.length) namedEnvs.push(...byCat);
+  }
   const searchIn = namedEnvs.length ? namedEnvs : envs;
   // La subparte nombrada (más específica que su parte).
   const subHits: { env: Envelope; part: EnvelopePart; sub: EnvelopeSub }[] = [];
@@ -100,13 +128,14 @@ function piecesFor(env: Envelope, display: Currency, lang: Lang, spent: number, 
   return out;
 }
 
-function envAnswer(state: LedgerState, env: Envelope, lang: Lang, display: Currency): SobreConsultaResult {
+function envAnswer(state: LedgerState, env: Envelope, lang: Lang, display: Currency, names?: SobreNames): SobreConsultaResult {
   const range = fmtRangeShort(lang, env.from, env.to);
+  const P = presuBase(env, names, lang);
   if (env.close) {
     const c = env.close;
     const verdict = L(lang,
-      `El sobre «${env.name}» (${range}) cerró con ${money(c.spentMinor, env.currency, lang)} gastados de ${money(c.totalMinor, env.currency, lang)}: ${c.parts.map((p) => p.spentMinor === null ? `«${p.name}» fue a mano, sin conteo` : `«${p.name}» ${money(p.spentMinor, env.currency, lang)} de ${money(p.amountMinor, env.currency, lang)}`).join("; ")}. El resumen está sellado: ya no se mueve aunque el libro cambie.`,
-      `The envelope "${env.name}" (${range}) closed with ${money(c.spentMinor, env.currency, lang)} spent of ${money(c.totalMinor, env.currency, lang)}: ${c.parts.map((p) => p.spentMinor === null ? `"${p.name}" was by hand, with no count` : `"${p.name}" ${money(p.spentMinor, env.currency, lang)} of ${money(p.amountMinor, env.currency, lang)}`).join("; ")}. The summary is sealed: it no longer moves even if the book changes.`);
+      `El ${P} (${range}) cerró con ${money(c.spentMinor, env.currency, lang)} gastados de ${money(c.totalMinor, env.currency, lang)}: ${c.parts.map((p) => p.spentMinor === null ? `«${p.name}» fue a mano, sin conteo` : `«${p.name}» ${money(p.spentMinor, env.currency, lang)} de ${money(p.amountMinor, env.currency, lang)}`).join("; ")}. El resumen está sellado: ya no se mueve aunque el libro cambie.`,
+      `The ${P} (${range}) closed with ${money(c.spentMinor, env.currency, lang)} spent of ${money(c.totalMinor, env.currency, lang)}: ${c.parts.map((p) => p.spentMinor === null ? `"${p.name}" was by hand, with no count` : `"${p.name}" ${money(p.spentMinor, env.currency, lang)} of ${money(p.amountMinor, env.currency, lang)}`).join("; ")}. The summary is sealed: it no longer moves even if the book changes.`);
     return { verdict, pieces: piecesFor(env, display, lang, c.spentMinor, c.totalMinor - c.spentMinor, Math.max(0, c.spentMinor - c.totalMinor)) };
   }
   const fig: EnvelopeFigure = envelopeFigure(state, env);
@@ -114,75 +143,77 @@ function envAnswer(state: LedgerState, env: Envelope, lang: Lang, display: Curre
     ? L(lang, `Quedan ${money(fig.unassignedMinor, env.currency, lang)} sin repartir.`, `${money(fig.unassignedMinor, env.currency, lang)} is still unassigned.`)
     : L(lang, `Está repartido de más por ${money(-fig.unassignedMinor, env.currency, lang)}.`, `It is over-allocated by ${money(-fig.unassignedMinor, env.currency, lang)}.`);
   const verdict = L(lang,
-    `El sobre «${env.name}» (${range}) es de ${money(env.totalMinor, env.currency, lang)}: llevas ${money(fig.spentMinor, env.currency, lang)} gastados y ${fig.overMinor > 0 ? `te pasaste por ${money(fig.overMinor, env.currency, lang)}` : `te quedan ${money(fig.leftMinor, env.currency, lang)}`}. Repartido: ${money(fig.allocatedMinor, env.currency, lang)}. ${unassigned}`,
-    `The envelope "${env.name}" (${range}) is ${money(env.totalMinor, env.currency, lang)}: you have spent ${money(fig.spentMinor, env.currency, lang)} and ${fig.overMinor > 0 ? `you are over by ${money(fig.overMinor, env.currency, lang)}` : `you have ${money(fig.leftMinor, env.currency, lang)} left`}. Allocated: ${money(fig.allocatedMinor, env.currency, lang)}. ${unassigned}`);
+    `El ${P} (${range}) es de ${money(env.totalMinor, env.currency, lang)}: llevas ${money(fig.spentMinor, env.currency, lang)} gastados y ${fig.overMinor > 0 ? `te pasaste por ${money(fig.overMinor, env.currency, lang)}` : `te quedan ${money(fig.leftMinor, env.currency, lang)}`}. Repartido: ${money(fig.allocatedMinor, env.currency, lang)}. ${unassigned}`,
+    `The ${P} (${range}) is ${money(env.totalMinor, env.currency, lang)}: you have spent ${money(fig.spentMinor, env.currency, lang)} and ${fig.overMinor > 0 ? `you are over by ${money(fig.overMinor, env.currency, lang)}` : `you have ${money(fig.leftMinor, env.currency, lang)} left`}. Allocated: ${money(fig.allocatedMinor, env.currency, lang)}. ${unassigned}`);
   return { verdict, pieces: piecesFor(env, display, lang, fig.spentMinor, fig.leftMinor, fig.overMinor) };
 }
 
 function partAnswer(state: LedgerState, env: Envelope, part: EnvelopePart, lang: Lang, display: Currency, names: SobreNames): SobreConsultaResult {
   const range = fmtRangeShort(lang, env.from, env.to);
+  const P = presuBase(env, names, lang);
   if (env.close) {
     const cp = env.close.parts.find((p) => p.partId === part.id);
     if (cp) {
       const verdict = cp.spentMinor === null
-        ? L(lang, `La parte «${part.name}» del sobre «${env.name}» fue a mano: guardaba ${money(cp.amountMinor, env.currency, lang)} y no lleva conteo de gasto. Así quedó en el cierre sellado.`, `The part "${part.name}" of the envelope "${env.name}" was by hand: it held ${money(cp.amountMinor, env.currency, lang)} and carries no spend count. That is how it stands in the sealed close.`)
-        : L(lang, `La parte «${part.name}» del sobre «${env.name}» cerró con ${money(cp.spentMinor, env.currency, lang)} gastados de ${money(cp.amountMinor, env.currency, lang)}${cp.spentMinor > cp.amountMinor ? `, pasada por ${money(cp.spentMinor - cp.amountMinor, env.currency, lang)}` : `, y le quedaron ${money(cp.amountMinor - cp.spentMinor, env.currency, lang)}`}. Es el resumen sellado del cierre.`, `The part "${part.name}" of the envelope "${env.name}" closed with ${money(cp.spentMinor, env.currency, lang)} spent of ${money(cp.amountMinor, env.currency, lang)}${cp.spentMinor > cp.amountMinor ? `, over by ${money(cp.spentMinor - cp.amountMinor, env.currency, lang)}` : `, with ${money(cp.amountMinor - cp.spentMinor, env.currency, lang)} left`}. It is the sealed closing summary.`);
+        ? L(lang, `El tipo «${part.name}» del ${P} fue a mano: guardaba ${money(cp.amountMinor, env.currency, lang)} y no lleva conteo de gasto. Así quedó en el cierre sellado.`, `The type "${part.name}" of the ${P} was by hand: it held ${money(cp.amountMinor, env.currency, lang)} and carries no spend count. That is how it stands in the sealed close.`)
+        : L(lang, `El tipo «${part.name}» del ${P} cerró con ${money(cp.spentMinor, env.currency, lang)} gastados de ${money(cp.amountMinor, env.currency, lang)}${cp.spentMinor > cp.amountMinor ? `, pasado por ${money(cp.spentMinor - cp.amountMinor, env.currency, lang)}` : `, y le quedaron ${money(cp.amountMinor - cp.spentMinor, env.currency, lang)}`}. Es el resumen sellado del cierre.`, `The type "${part.name}" of the ${P} closed with ${money(cp.spentMinor, env.currency, lang)} spent of ${money(cp.amountMinor, env.currency, lang)}${cp.spentMinor > cp.amountMinor ? `, over by ${money(cp.spentMinor - cp.amountMinor, env.currency, lang)}` : `, with ${money(cp.amountMinor - cp.spentMinor, env.currency, lang)} left`}. It is the sealed closing summary.`);
       return { verdict, pieces: [] };
     }
   }
   const fig = envelopeFigure(state, env);
   const pf = fig.parts.find((p) => p.part.id === part.id);
-  if (!pf) return envAnswer(state, env, lang, display);
+  if (!pf) return envAnswer(state, env, lang, display, names);
   const tieTxt = part.tie
     ? part.tie.kind === "cat" ? names.cat(part.tie.categoryId) : names.sub(part.tie.subId)
     : null;
   if (pf.spentMinor === null) {
     return {
       verdict: L(lang,
-        `La parte «${part.name}» del sobre «${env.name}» (${range}) es a mano: guarda su monto de ${money(part.amountMinor, env.currency, lang)} para planear, pero no lleva conteo de gasto. Si quieres que cuente, átala a una categoría desde su tarjeta.`,
-        `The part "${part.name}" of the envelope "${env.name}" (${range}) is by hand: it holds its amount of ${money(part.amountMinor, env.currency, lang)} for planning, but it carries no spend count. If you want it to count, tie it to a category from its card.`),
+        `El tipo «${part.name}» del ${P} (${range}) es a mano: guarda su monto de ${money(part.amountMinor, env.currency, lang)} para planear, pero no lleva conteo de gasto. Si quieres que cuente, átalo a una categoría desde su tarjeta.`,
+        `The type "${part.name}" of the ${P} (${range}) is by hand: it holds its amount of ${money(part.amountMinor, env.currency, lang)} for planning, but it carries no spend count. If you want it to count, tie it to a category from its card.`),
       pieces: [],
     };
   }
   const inner = pf.unassignedMinor >= 0
-    ? L(lang, ` Dentro de la parte quedan ${money(pf.unassignedMinor, env.currency, lang)} sin repartir entre sus subpartes.`, ` Inside the part, ${money(pf.unassignedMinor, env.currency, lang)} is still unassigned among its subparts.`)
-    : L(lang, ` Sus subpartes están repartidas de más por ${money(-pf.unassignedMinor, env.currency, lang)}.`, ` Its subparts are over-allocated by ${money(-pf.unassignedMinor, env.currency, lang)}.`);
+    ? L(lang, ` Dentro del tipo quedan ${money(pf.unassignedMinor, env.currency, lang)} sin repartir entre sus clases.`, ` Inside the type, ${money(pf.unassignedMinor, env.currency, lang)} is still unassigned among its classes.`)
+    : L(lang, ` Sus clases están repartidas de más por ${money(-pf.unassignedMinor, env.currency, lang)}.`, ` Its classes are over-allocated by ${money(-pf.unassignedMinor, env.currency, lang)}.`);
   return {
     verdict: L(lang,
-      `La parte «${part.name}» del sobre «${env.name}» (${range})${tieTxt ? `, atada a ${tieTxt},` : ""} lleva ${money(pf.spentMinor, env.currency, lang)} gastados de ${money(part.amountMinor, env.currency, lang)}: ${pf.overMinor > 0 ? `va pasada por ${money(pf.overMinor, env.currency, lang)}` : `te quedan ${money(pf.leftMinor, env.currency, lang)}`}.${part.subs.length ? inner : ""}`,
-      `The part "${part.name}" of the envelope "${env.name}" (${range})${tieTxt ? `, tied to ${tieTxt},` : ""} has ${money(pf.spentMinor, env.currency, lang)} spent of ${money(part.amountMinor, env.currency, lang)}: ${pf.overMinor > 0 ? `it is over by ${money(pf.overMinor, env.currency, lang)}` : `you have ${money(pf.leftMinor, env.currency, lang)} left`}.${part.subs.length ? inner : ""}`),
+      `El tipo «${part.name}» del ${P} (${range})${tieTxt ? `, atado a ${tieTxt},` : ""} lleva ${money(pf.spentMinor, env.currency, lang)} gastados de ${money(part.amountMinor, env.currency, lang)}: ${pf.overMinor > 0 ? `va pasado por ${money(pf.overMinor, env.currency, lang)}` : `te quedan ${money(pf.leftMinor, env.currency, lang)}`}.${part.subs.length ? inner : ""}`,
+      `The type "${part.name}" of the ${P} (${range})${tieTxt ? `, tied to ${tieTxt},` : ""} has ${money(pf.spentMinor, env.currency, lang)} spent of ${money(part.amountMinor, env.currency, lang)}: ${pf.overMinor > 0 ? `it is over by ${money(pf.overMinor, env.currency, lang)}` : `you have ${money(pf.leftMinor, env.currency, lang)} left`}.${part.subs.length ? inner : ""}`),
     pieces: piecesFor(env, display, lang, pf.spentMinor, pf.leftMinor, pf.overMinor),
   };
 }
 
-function subAnswer(state: LedgerState, env: Envelope, part: EnvelopePart, sub: EnvelopeSub, lang: Lang, display: Currency): SobreConsultaResult {
+function subAnswer(state: LedgerState, env: Envelope, part: EnvelopePart, sub: EnvelopeSub, lang: Lang, display: Currency, names?: SobreNames): SobreConsultaResult {
+  const P = presuBase(env, names, lang);
   if (env.close) {
     const cp = env.close.parts.find((p) => p.partId === part.id);
     const cs = cp?.subs.find((s) => s.subId === sub.id);
     if (cs) {
       return {
         verdict: cs.spentMinor === null
-          ? L(lang, `La subparte «${sub.name}» de «${part.name}» fue a mano: guardaba ${money(cs.amountMinor, env.currency, lang)}, sin conteo. Así quedó en el cierre sellado.`, `The subpart "${sub.name}" of "${part.name}" was by hand: it held ${money(cs.amountMinor, env.currency, lang)}, with no count. That is how it stands in the sealed close.`)
-          : L(lang, `La subparte «${sub.name}» de «${part.name}» cerró con ${money(cs.spentMinor, env.currency, lang)} gastados de ${money(cs.amountMinor, env.currency, lang)}. Es el resumen sellado del cierre.`, `The subpart "${sub.name}" of "${part.name}" closed with ${money(cs.spentMinor, env.currency, lang)} spent of ${money(cs.amountMinor, env.currency, lang)}. It is the sealed closing summary.`),
+          ? L(lang, `La clase «${sub.name}» de «${part.name}» fue a mano: guardaba ${money(cs.amountMinor, env.currency, lang)}, sin conteo. Así quedó en el cierre sellado.`, `The class "${sub.name}" of "${part.name}" was by hand: it held ${money(cs.amountMinor, env.currency, lang)}, with no count. That is how it stands in the sealed close.`)
+          : L(lang, `La clase «${sub.name}» de «${part.name}» cerró con ${money(cs.spentMinor, env.currency, lang)} gastados de ${money(cs.amountMinor, env.currency, lang)}. Es el resumen sellado del cierre.`, `The class "${sub.name}" of "${part.name}" closed with ${money(cs.spentMinor, env.currency, lang)} spent of ${money(cs.amountMinor, env.currency, lang)}. It is the sealed closing summary.`),
         pieces: [],
       };
     }
   }
   const fig = envelopeFigure(state, env);
   const sf = fig.parts.find((p) => p.part.id === part.id)?.subs.find((s) => s.sub.id === sub.id);
-  if (!sf) return partAnswer(state, env, part, lang, display, { cat: (id) => id, sub: (id) => id });
+  if (!sf) return partAnswer(state, env, part, lang, display, names ?? { cat: (id) => id, sub: (id) => id });
   if (sf.spentMinor === null) {
     return {
       verdict: L(lang,
-        `La subparte «${sub.name}» de «${part.name}» es a mano: guarda ${money(sub.amountMinor, env.currency, lang)} y no lleva conteo de gasto.`,
-        `The subpart "${sub.name}" of "${part.name}" is by hand: it holds ${money(sub.amountMinor, env.currency, lang)} and carries no spend count.`),
+        `La clase «${sub.name}» de «${part.name}» es a mano: guarda ${money(sub.amountMinor, env.currency, lang)} y no lleva conteo de gasto.`,
+        `The class "${sub.name}" of "${part.name}" is by hand: it holds ${money(sub.amountMinor, env.currency, lang)} and carries no spend count.`),
       pieces: [],
     };
   }
   return {
     verdict: L(lang,
-      `La subparte «${sub.name}» de «${part.name}» (sobre «${env.name}») lleva ${money(sf.spentMinor, env.currency, lang)} gastados de ${money(sub.amountMinor, env.currency, lang)}: ${sf.overMinor > 0 ? `va pasada por ${money(sf.overMinor, env.currency, lang)}` : `te quedan ${money(sf.leftMinor, env.currency, lang)}`}. Su gasto ya vive dentro del de su parte; no se suma dos veces.`,
-      `The subpart "${sub.name}" of "${part.name}" (envelope "${env.name}") has ${money(sf.spentMinor, env.currency, lang)} spent of ${money(sub.amountMinor, env.currency, lang)}: ${sf.overMinor > 0 ? `it is over by ${money(sf.overMinor, env.currency, lang)}` : `you have ${money(sf.leftMinor, env.currency, lang)} left`}. Its spend already lives inside its part's; it is never counted twice.`),
+      `La clase «${sub.name}» de «${part.name}» (${P}) lleva ${money(sf.spentMinor, env.currency, lang)} gastados de ${money(sub.amountMinor, env.currency, lang)}: ${sf.overMinor > 0 ? `va pasada por ${money(sf.overMinor, env.currency, lang)}` : `te quedan ${money(sf.leftMinor, env.currency, lang)}`}. Su gasto ya vive dentro del de su tipo; no se suma dos veces.`,
+      `The class "${sub.name}" of "${part.name}" (the ${P}) has ${money(sf.spentMinor, env.currency, lang)} spent of ${money(sub.amountMinor, env.currency, lang)}: ${sf.overMinor > 0 ? `it is over by ${money(sf.overMinor, env.currency, lang)}` : `you have ${money(sf.leftMinor, env.currency, lang)} left`}. Its spend already lives inside its type's; it is never counted twice.`),
     pieces: piecesFor(env, display, lang, sf.spentMinor, sf.leftMinor, sf.overMinor),
   };
 }
@@ -199,7 +230,7 @@ export function responderSobre(
   const envs = envelopesOf(state);
   const anyEnv = envs.length > 0;
   const mentionsSobre = /\bsobre(s)?\b|\benvelope(s)?\b/.test(t);
-  const hit = findHits(state, t);
+  const hit = findHits(state, t, names);
   const pregunta = /\b(cuanto|cuanta|cuantos|como|que|queda|quedan|llevo|llevas|gaste|gastado|pasad|pase|paso|cerro|cierro|cambio|cambios|sin repartir|how much|how did|what|left|spent|over|unassigned|changed|close|closed)\b/.test(t);
   if (!pregunta) return null;
 
@@ -210,24 +241,25 @@ export function responderSobre(
     if (mentionsSobre) {
       return {
         verdict: L(lang,
-          "Todavía no tienes sobres. Un sobre es un presupuesto con nombre y fechas que se reparte en partes; lo creas en la chip de Presupuestos de Central o en su tarjeta de Estudio, en un solo paso.",
-          "You have no envelopes yet. An envelope is a budget with a name and dates, split into parts; you create it in Central's Budgets chip or in its Study card, in one step."),
+          "Todavía no tienes presupuestos. Un presupuesto es un plan con nombre y fechas, bajo su categoría, que se reparte en tipos; lo creas en la chip de Presupuestos de Central o en su tarjeta de Estudio, en un solo paso.",
+          "You have no budgets yet. A budget is a plan with a name and dates, under its category, split into types; you create it in Central's Budgets chip or in its Study card, in one step."),
         pieces: [],
       };
     }
     return null;
   }
   if (!hit) {
-    // «¿Cuánto queda sin repartir?» / «¿cómo va mi sobre?» sin nombre:
-    // con un solo sobre vivo se responde; con varios, se nombran.
+    // «¿Cuánto queda sin repartir?» / «¿cómo va mi presupuesto?»
+    // sin nombre: con uno solo vivo se responde; con varios, se
+    // nombran.
     if (!mentionsSobre && !/\bsin repartir\b|\bunassigned\b/.test(t)) return null;
     const live = envs.filter((e) => e.state === "live");
-    if (live.length === 1) return envAnswer(state, live[0], lang, display);
+    if (live.length === 1) return envAnswer(state, live[0], lang, display, names);
     if (live.length > 1) {
       return {
         verdict: L(lang,
-          `Tienes ${live.length} sobres vivos: ${live.map((e) => `«${e.name}»`).join(", ")}. Dime cuál y te doy su cuenta entera.`,
-          `You have ${live.length} live envelopes: ${live.map((e) => `"${e.name}"`).join(", ")}. Tell me which one and I'll give you its whole count.`),
+          `Tienes ${live.length} presupuestos vivos: ${live.map((e) => `«${e.name}»`).join(", ")}. Dime cuál y te doy su cuenta entera.`,
+          `You have ${live.length} live budgets: ${live.map((e) => `"${e.name}"`).join(", ")}. Tell me which one and I'll give you its whole count.`),
         pieces: [],
       };
     }
@@ -236,18 +268,19 @@ export function responderSobre(
   if ("ambiguous" in hit) {
     return {
       verdict: L(lang,
-        `Ese nombre vive en más de un sobre: ${hit.ambiguous.join(" y ")}. Dime de cuál sobre y te respondo de ese.`,
-        `That name lives in more than one envelope: ${hit.ambiguous.join(" and ")}. Tell me which envelope and I'll answer for that one.`),
+        `Ese nombre vive en más de un presupuesto: ${hit.ambiguous.join(" y ")}. Dime de cuál presupuesto y te respondo de ese.`,
+        `That name lives in more than one budget: ${hit.ambiguous.join(" and ")}. Tell me which budget and I'll answer for that one.`),
       pieces: [],
     };
   }
 
   const env = hit.env;
-  // «¿Qué cambió?»: el registro del sobre, contado con sus frases.
+  const P = presuBase(env, names, lang);
+  // «¿Qué cambió?»: el registro del presupuesto, con sus frases.
   if (/\b(que cambio|que cambios|cambio en|cambios (en|del)|what changed|changes)\b/.test(t)) {
     const evs = envelopeEventsOf(state).filter((e) => e.envelopeId === env.id).slice(-3).reverse();
     if (!evs.length) {
-      return { verdict: L(lang, `El sobre «${env.name}» no tiene cambios registrados todavía.`, `The envelope "${env.name}" has no recorded changes yet.`), pieces: [] };
+      return { verdict: L(lang, `El ${P} no tiene cambios registrados todavía.`, `The ${P} has no recorded changes yet.`), pieces: [] };
     }
     const lines = evs.map((e) => {
       const p = eventPhrase(e, lang);
@@ -255,12 +288,12 @@ export function responderSobre(
     });
     return {
       verdict: L(lang,
-        `Lo último que cambió en el sobre «${env.name}»: ${lines.join("; ")}. El registro entero vive en el pliegue «Cambios» de su tarjeta, en Estudio.`,
-        `The latest changes in the envelope "${env.name}": ${lines.join("; ")}. The whole record lives in the "Changes" fold of its card, in Study.`),
+        `Lo último que cambió en el ${P}: ${lines.join("; ")}. El registro entero vive en el pliegue «Cambios» de su tarjeta, en Estudio.`,
+        `The latest changes in the ${P}: ${lines.join("; ")}. The whole record lives in the "Changes" fold of its card, in Study.`),
       pieces: [],
     };
   }
-  // «Sin repartir»: del sobre entero o dentro de una parte nombrada.
+  // «Sin repartir»: del presupuesto entero o dentro de un tipo.
   if (/\b(sin repartir|unassigned|unallocated)\b/.test(t)) {
     const fig = envelopeFigure(state, env);
     if (hit.part) {
@@ -268,20 +301,20 @@ export function responderSobre(
       if (pf) {
         return {
           verdict: pf.unassignedMinor >= 0
-            ? L(lang, `Dentro de la parte «${hit.part.name}» del sobre «${env.name}» quedan ${money(pf.unassignedMinor, env.currency, lang)} sin repartir entre sus subpartes.`, `Inside the part "${hit.part.name}" of the envelope "${env.name}", ${money(pf.unassignedMinor, env.currency, lang)} is still unassigned among its subparts.`)
-            : L(lang, `Las subpartes de «${hit.part.name}» están repartidas de más por ${money(-pf.unassignedMinor, env.currency, lang)}: suman más que la parte.`, `The subparts of "${hit.part.name}" are over-allocated by ${money(-pf.unassignedMinor, env.currency, lang)}: they add up to more than the part.`),
+            ? L(lang, `Dentro del tipo «${hit.part.name}» del ${P} quedan ${money(pf.unassignedMinor, env.currency, lang)} sin repartir entre sus clases.`, `Inside the type "${hit.part.name}" of the ${P}, ${money(pf.unassignedMinor, env.currency, lang)} is still unassigned among its classes.`)
+            : L(lang, `Las clases de «${hit.part.name}» están repartidas de más por ${money(-pf.unassignedMinor, env.currency, lang)}: suman más que el tipo.`, `The classes of "${hit.part.name}" are over-allocated by ${money(-pf.unassignedMinor, env.currency, lang)}: they add up to more than the type.`),
           pieces: [],
         };
       }
     }
     return {
       verdict: fig.unassignedMinor >= 0
-        ? L(lang, `En el sobre «${env.name}» quedan ${money(fig.unassignedMinor, env.currency, lang)} sin repartir: el total es ${money(env.totalMinor, env.currency, lang)} y lo repartido entre sus partes, ${money(fig.allocatedMinor, env.currency, lang)}.`, `In the envelope "${env.name}", ${money(fig.unassignedMinor, env.currency, lang)} is unassigned: the total is ${money(env.totalMinor, env.currency, lang)} and what is allocated among its parts is ${money(fig.allocatedMinor, env.currency, lang)}.`)
-        : L(lang, `El sobre «${env.name}» está repartido de más por ${money(-fig.unassignedMinor, env.currency, lang)}: sus partes suman más que el total de ${money(env.totalMinor, env.currency, lang)}. Se puede guardar así, pero la cuenta lo declara.`, `The envelope "${env.name}" is over-allocated by ${money(-fig.unassignedMinor, env.currency, lang)}: its parts add up to more than the total of ${money(env.totalMinor, env.currency, lang)}. It can be saved that way, but the count declares it.`),
+        ? L(lang, `En el ${P} quedan ${money(fig.unassignedMinor, env.currency, lang)} sin repartir: el total es ${money(env.totalMinor, env.currency, lang)} y lo repartido entre sus tipos, ${money(fig.allocatedMinor, env.currency, lang)}.`, `In the ${P}, ${money(fig.unassignedMinor, env.currency, lang)} is unassigned: the total is ${money(env.totalMinor, env.currency, lang)} and what is allocated among its types is ${money(fig.allocatedMinor, env.currency, lang)}.`)
+        : L(lang, `El ${P} está repartido de más por ${money(-fig.unassignedMinor, env.currency, lang)}: sus tipos suman más que el total de ${money(env.totalMinor, env.currency, lang)}. Se puede guardar así, pero la cuenta lo declara.`, `The ${P} is over-allocated by ${money(-fig.unassignedMinor, env.currency, lang)}: its types add up to more than the total of ${money(env.totalMinor, env.currency, lang)}. It can be saved that way, but the count declares it.`),
       pieces: [],
     };
   }
-  if (hit.sub && hit.part) return subAnswer(state, env, hit.part, hit.sub, lang, display);
+  if (hit.sub && hit.part) return subAnswer(state, env, hit.part, hit.sub, lang, display, names);
   if (hit.part) {
     // La doble cuenta: la categoría de la parte también tiene tope
     // mensual — se dicen las dos, cada una con su período (§5).
@@ -293,12 +326,12 @@ export function responderSobre(
       const bf = cat ? budgetOf(state, cat, opts.today.slice(0, 7)) : null;
       if (bf && part.tie?.kind === "cat") {
         const capTxt = L(lang,
-          ` Y aparte: ${names.cat(catId)} tiene su tope mensual de ${money(bf.capMinor, bf.capCurrency, lang)}, del que este mes te quedan ${money(bf.leftMinor, bf.capCurrency, lang)}. Son dos cuentas distintas: el tope es del mes y la parte es del sobre, en sus fechas.`,
-          ` And apart from that: ${names.cat(catId)} has its monthly cap of ${money(bf.capMinor, bf.capCurrency, lang)}, of which you have ${money(bf.leftMinor, bf.capCurrency, lang)} left this month. They are two different counts: the cap is for the month and the part is for the envelope, on its dates.`);
+          ` Y aparte: ${names.cat(catId)} tiene su tope mensual de ${money(bf.capMinor, bf.capCurrency, lang)}, del que este mes te quedan ${money(bf.leftMinor, bf.capCurrency, lang)}. Son dos cuentas distintas: el tope es del mes y el tipo es del presupuesto, en sus fechas.`,
+          ` And apart from that: ${names.cat(catId)} has its monthly cap of ${money(bf.capMinor, bf.capCurrency, lang)}, of which you have ${money(bf.leftMinor, bf.capCurrency, lang)} left this month. They are two different counts: the cap is for the month and the type is for the budget, on its dates.`);
         return { verdict: base.verdict + capTxt, pieces: base.pieces };
       }
     }
     return base;
   }
-  return envAnswer(state, env, lang, display);
+  return envAnswer(state, env, lang, display, names);
 }

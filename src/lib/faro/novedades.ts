@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.973",
+    date: "2026-12-21",
+    level: "menor",
+    topic: "presupuestos",
+    title: { es: "El Asesor habla por categoría, tipo y clase", en: "The Advisor speaks by category, type and class" },
+    points: {
+      es: [
+        "Si le preguntas a tu Asesor por un presupuesto, te contesta por su escalera: la categoría que lo nombra, sus tipos y las clases de cada tipo, cada piso con su nombre.",
+        "También lo encuentras por su categoría: «¿cómo va el presupuesto de Casa?» llega a ese presupuesto y te da su cuenta.",
+      ],
+      en: [
+        "Ask your Advisor about a budget and it answers by its ladder: the category that names it, its types and each type's classes, every level with its own name.",
+        "You can also reach it by its category: “how is the Casa budget doing?” gets that budget and gives you its count.",
+      ],
+    },
+  },
+  {
     version: "1.3.972",
     date: "2026-12-20",
     level: "grande",

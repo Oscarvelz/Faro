@@ -2368,7 +2368,7 @@ function gustosAnswer(c: Ctx, folded: string, raw: string, parseCtx: ParseCtx): 
     return {
       kind: "answer", family: "gustos",
       verdict: wantsMes > bruto
-        ? L(c.lang, `Sí: te pasaste. Llevas ${c.money(wantsMes)} en gustos y ${guiaTxt} deja ${c.money(bruto)} para todo el mes (el ${guide.wants}% de tu ingreso): vas ${c.money(wantsMes - bruto)} por encima de ese sobre. ${capacidad > 0 ? canVerdict : zeroVerdict}`, `Yes: you went over. You've spent ${c.money(wantsMes)} on treats and ${guiaTxt} leaves ${c.money(bruto)} for the whole month (${guide.wants}% of your income): you're ${c.money(wantsMes - bruto)} over that envelope. ${capacidad > 0 ? canVerdict : zeroVerdict}`)
+        ? L(c.lang, `Sí: te pasaste. Llevas ${c.money(wantsMes)} en gustos y ${guiaTxt} deja ${c.money(bruto)} para todo el mes (el ${guide.wants}% de tu ingreso): vas ${c.money(wantsMes - bruto)} por encima de ese presupuesto. ${capacidad > 0 ? canVerdict : zeroVerdict}`, `Yes: you went over. You've spent ${c.money(wantsMes)} on treats and ${guiaTxt} leaves ${c.money(bruto)} for the whole month (${guide.wants}% of your income): you're ${c.money(wantsMes - bruto)} over that budget. ${capacidad > 0 ? canVerdict : zeroVerdict}`)
         : L(c.lang, `No: no te has pasado. Llevas ${c.money(wantsMes)} en gustos de los ${c.money(bruto)} que ${guiaTxt} deja para el mes (el ${guide.wants}% de tu ingreso). ${capacidad > 0 ? canVerdict : zeroVerdict}`, `No: you haven't gone over. You've spent ${c.money(wantsMes)} on treats of the ${c.money(bruto)} ${guiaTxt} leaves for the month (${guide.wants}% of your income). ${capacidad > 0 ? canVerdict : zeroVerdict}`),
       pieces: allPieces, note: null, source: ["estudio.regla", "asesor.lectura", "cobros.cuotas"], lines: 0,
     };
@@ -2383,7 +2383,7 @@ function gustosAnswer(c: Ctx, folded: string, raw: string, parseCtx: ParseCtx): 
   if (bruto != null && techo != null && /(cuanto deberia|deberia (gastar|ir)|how much should|what should i spend|cuanto me toca|how much do i get)/.test(folded)) {
     return {
       kind: "answer", family: "gustos",
-      verdict: L(c.lang, `Según ${guiaTxt}, para gustos van ${c.money(bruto)} — el ${guide.wants}% de tu ingreso. Ya gastaste ${c.money(wantsMes)} en gustos: de ese sobre te quedan ${c.money(techo)}. ${capacidad > 0 ? canVerdict : zeroVerdict}`, `Under ${guiaTxt}, treats get ${c.money(bruto)} — ${guide.wants}% of your income. You've already spent ${c.money(wantsMes)} on treats: ${c.money(techo)} of that envelope is left. ${capacidad > 0 ? canVerdict : zeroVerdict}`),
+      verdict: L(c.lang, `Según ${guiaTxt}, para gustos van ${c.money(bruto)} — el ${guide.wants}% de tu ingreso. Ya gastaste ${c.money(wantsMes)} en gustos: de ese presupuesto te quedan ${c.money(techo)}. ${capacidad > 0 ? canVerdict : zeroVerdict}`, `Under ${guiaTxt}, treats get ${c.money(bruto)} — ${guide.wants}% of your income. You've already spent ${c.money(wantsMes)} on treats: ${c.money(techo)} of that budget is left. ${capacidad > 0 ? canVerdict : zeroVerdict}`),
       pieces: allPieces, note: null, source: ["estudio.regla", "asesor.lectura", "cobros.cuotas"], lines: 0,
     };
   }
@@ -30450,7 +30450,7 @@ function puertaSobres(c: Ctx, rawPregunta: string): BankResult | null {
     });
   } catch { return null; }
   if (!r) return null;
-  return lecAnswer("sobres", "sobres", r.verdict, r.pieces, 0, "sobres.cuenta");
+  return lecAnswer("sobres", "sobres", r.verdict, r.pieces, 0, "presupuestos.cuenta");
 }
 
 /* LA PUERTA DE LA EXISTENCIA (Constructor, 2026-12-20):
@@ -30662,7 +30662,7 @@ function puertaComoVoy(c: Ctx, rawPregunta: string): BankResult | null {
     const fuente = !datos ? undefined
       : datos.clase === "tarjeta" ? "cobros.tarjetas"
       : datos.clase === "persona" ? (datos.sentido === "debe" ? "cobros.mideben" : "cobros.debo")
-      : datos.clase === "sobre" ? "sobres.cuenta"
+      : datos.clase === "sobre" ? "presupuestos.cuenta"
       : undefined;
     return conMarco(c, rawPregunta, lecAnswer("sintesis", "sintesis.sujeto", veredictoSujeto(datos, forma.escrito, c.lang, c.money), [], 0, fuente));
   } catch { return null; }

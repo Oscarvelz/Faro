@@ -93,7 +93,7 @@ describe("captura 958 · los sobres se dejan editar (lista 2, punto 1)", () => {
     assert.ok(sobres.includes('"Editar el plan", "Edit the plan"'), "la cabeza de la edición se nombra (la escalera firmada el 2026-12-20: el sobre es hoy un plan)");
   });
   test("el renombre de una parte tiene su frase en el registro", () => {
-    assert.ok(sobreTs.includes("La parte se renombró de"), "eventPhrase compone el renombre de la parte");
+    assert.ok(sobreTs.includes("El tipo se renombró de"), "eventPhrase compone el renombre del tipo (la escalera de la 1.3.973: la parte se llama tipo)");
   });
   test("la línea de Central lleva a la tarjeta del sobre", () => {
     assert.ok(sobres.includes('data-anchor="sobre-chip-go"'), "la línea es puerta a Estudio");

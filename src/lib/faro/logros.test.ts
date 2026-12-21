@@ -48,7 +48,7 @@ describe("logros · la forma y sus controles", () => {
     assert.equal(r.kind, "answer");
     if (r.kind === "answer") {
       assert.equal(r.family, "logros");
-      assert.match(r.verdict, /sobres cerrados de 2026: 0/);
+      assert.match(r.verdict, /presupuestos cerrados de 2026: 0/);
       assert.doesNotMatch(r.verdict, /movimientos de salida/);
       assert.ok(r.source.includes("logros.clases"), "la cita nombra su fuente verdadera");
       assert.ok(!r.source.includes("libros.lineas"), "la cita no hereda los libros del mes");
@@ -63,7 +63,7 @@ describe("logros · las cercas", () => {
     if (r.kind === "answer") {
       assert.equal(r.family, "logros");
       assert.match(r.verdict, /no es una clase de tu libro/);
-      assert.match(r.verdict, /sobres cerrados de 2026: 0/);
+      assert.match(r.verdict, /presupuestos cerrados de 2026: 0/);
       assert.doesNotMatch(r.verdict, /movimientos de salida/);
     }
   });
@@ -77,10 +77,10 @@ describe("logros · las cercas", () => {
     } as never];
     const r = pregunta(state, "Muéstrame mis logros de este año");
     assert.equal(r.kind, "answer");
-    if (r.kind === "answer") assert.match(r.verdict, /sobres cerrados de 2026: 1, por \$500/);
+    if (r.kind === "answer") assert.match(r.verdict, /presupuestos cerrados de 2026: 1, por \$500/);
     const r2 = pregunta(state, "logros del año pasado");
     assert.equal(r2.kind, "answer");
-    if (r2.kind === "answer") assert.match(r2.verdict, /sobres cerrados de 2025: 0/);
+    if (r2.kind === "answer") assert.match(r2.verdict, /presupuestos cerrados de 2025: 0/);
   });
 
   test("trampa 3: el libro vacío contesta vacío, sin una cifra ajena", () => {

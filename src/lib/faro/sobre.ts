@@ -445,22 +445,22 @@ export function eventPhrase(ev: EnvelopeEvent, lang: string): { fact: string; fi
   const part = ev.partName ? `«${ev.partName}»` : "";
   const sub = ev.subName ? `«${ev.subName}»` : "";
   switch (ev.kind) {
-    case "created": return { fact: evL(lang, "Se creó el sobre", "The envelope was created") };
+    case "created": return { fact: evL(lang, "Se creó el presupuesto", "The budget was created") };
     case "restored": return { fact: evL(lang, "Volvió desde el archivo, con fechas nuevas", "It came back from the Archive, with new dates") };
     case "renamed": return ev.partId
-      ? { fact: evL(lang, `La parte se renombró de «${ev.fromName ?? ""}» a «${ev.toName ?? ""}»`, `The part was renamed from "${ev.fromName ?? ""}" to "${ev.toName ?? ""}"`) }
+      ? { fact: evL(lang, `El tipo se renombró de «${ev.fromName ?? ""}» a «${ev.toName ?? ""}»`, `The type was renamed from "${ev.fromName ?? ""}" to "${ev.toName ?? ""}"`) }
       : { fact: evL(lang, `Se renombró de «${ev.fromName ?? ""}» a «${ev.toName ?? ""}»`, `Renamed from "${ev.fromName ?? ""}" to "${ev.toName ?? ""}"`) };
     case "total": return { fact: evL(lang, "El total cambió", "The total changed"), figures: `${money(ev.fromMinor)} → ${money(ev.toMinor)}` };
     case "dates": return { fact: evL(lang, "Las fechas cambiaron", "The dates changed"), figures: ev.toName ? fmtRangeShort(lang, ev.toName.split("/")[0], ev.toName.split("/")[1] ?? ev.toName) : undefined };
-    case "part-added": return { fact: evL(lang, `Se añadió la parte ${part}`, `The part ${part} was added`), figures: money(ev.toMinor) || undefined };
-    case "part-removed": return { fact: evL(lang, `Se quitó la parte ${part}`, `The part ${part} was removed`) };
-    case "amount": return { fact: evL(lang, `La parte ${part} cambió`, `The part ${part} changed`), figures: `${money(ev.fromMinor)} → ${money(ev.toMinor)}` };
-    case "sub-amount": return { fact: evL(lang, `La subparte ${sub} de ${part} cambió`, `The subpart ${sub} of ${part} changed`), figures: `${money(ev.fromMinor)} → ${money(ev.toMinor)}` };
+    case "part-added": return { fact: evL(lang, `Se añadió el tipo ${part}`, `The type ${part} was added`), figures: money(ev.toMinor) || undefined };
+    case "part-removed": return { fact: evL(lang, `Se quitó el tipo ${part}`, `The type ${part} was removed`) };
+    case "amount": return { fact: evL(lang, `El tipo ${part} cambió`, `The type ${part} changed`), figures: `${money(ev.fromMinor)} → ${money(ev.toMinor)}` };
+    case "sub-amount": return { fact: evL(lang, `La clase ${sub} de ${part} cambió`, `The class ${sub} of ${part} changed`), figures: `${money(ev.fromMinor)} → ${money(ev.toMinor)}` };
     case "tie": return { fact: evL(lang, `La atadura de ${part || sub} cambió`, `The tie of ${part || sub} changed`) };
     case "category": return { fact: evL(lang, `Ahora vive bajo la categoría «${ev.toName ?? ""}»`, `It now lives under the category "${ev.toName ?? ""}"`) };
     case "untied": return { fact: evL(lang, `${part || sub} quedó a mano: su categoría ya no está`, `${part || sub} is by hand now: its category is gone`) };
-    case "closed": return { fact: evL(lang, "Se cerró el sobre", "The envelope was closed") };
-    case "archived": return { fact: evL(lang, "Se archivó el sobre", "The envelope was archived") };
+    case "closed": return { fact: evL(lang, "Se cerró el presupuesto", "The budget was closed") };
+    case "archived": return { fact: evL(lang, "Se archivó el presupuesto", "The budget was archived") };
     case "deleted": return { fact: evL(lang, "Se eliminó para siempre", "It was deleted for good") };
     default: return { fact: "" };
   }
