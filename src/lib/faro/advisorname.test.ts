@@ -52,10 +52,12 @@ describe("el nombre del Asesor · el lector y la limpieza", () => {
     assert.equal(cleanAdvisorName("Capitán Faro"), "Capitán Faro");
   });
   test("la presentación: título, casa y firma — sin nombre, las formas de siempre", () => {
-    assert.equal(askTitle("es", null), "Pregúntale a tu Asesor");
-    assert.equal(askTitle("en", null), "Ask your Advisor");
-    assert.equal(askTitle("es", "Lumi"), "Pregúntale a Lumi");
-    assert.equal(askTitle("en", "Lumi"), "Ask Lumi");
+    // Enmienda 2026-12-21 (Oscar): la cabecera lleva su nombre solo,
+    // en una línea — «Asesor», o el nombre que la persona le puso.
+    assert.equal(askTitle("es", null), "Asesor");
+    assert.equal(askTitle("en", null), "Advisor");
+    assert.equal(askTitle("es", "Lumi"), "Lumi");
+    assert.equal(askTitle("en", "Lumi"), "Lumi");
     assert.equal(houseQuestion("es", null), "¿Qué puede hacer el asesor?");
     assert.equal(houseQuestion("en", null), "What can the Advisor do?");
     assert.equal(houseQuestion("es", "Faro"), "¿Qué puede hacer Faro?");

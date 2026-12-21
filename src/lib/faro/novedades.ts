@@ -50,6 +50,30 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.988",
+    date: "2026-12-21",
+    level: "grande",
+    topic: "asesor",
+    title: {
+      es: "La cabecera del Asesor, en una línea",
+      en: "The Advisor's head, on one line",
+    },
+    points: {
+      es: [
+        "La cabecera de la caja ahora dice solo «Asesor», en una línea, con su ayuda al lado como en las demás cabeceras.",
+        "El icono del amanecer es un interruptor: un toque abre «Tu día en breve» y otro toque lo cierra.",
+        "Su ayuda ahora cuenta en corto qué es el Asesor y qué no hace, y su tarjeta ya no se sale de la caja.",
+        "Y las tarjetas de Deudas pierden el blanco lavado: su luz es un filo de cristal y se ven de la familia del resto.",
+      ],
+      en: [
+        "The box's head now says just “Advisor”, on one line, with its help beside it like the other heads.",
+        "The sunrise icon is a switch now: one tap opens “Your day in brief” and another tap closes it.",
+        "Its help now says briefly what the Advisor is and what it does not do, and its card no longer leaves the box.",
+        "And the Debts cards lose their washed white: their light is a glass edge now and they sit with the rest of the family.",
+      ],
+    },
+  },
+  {
     version: "1.3.987",
     date: "2026-12-21",
     level: "menor",

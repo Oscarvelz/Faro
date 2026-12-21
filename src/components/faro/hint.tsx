@@ -13,7 +13,7 @@ import { richText } from "./manual-text";
 import "./manual.css";
 
 /** Where a bubble may sit: inside the form or card it belongs to (never clipped by it, never wider than it). */
-const HOST = ".cobro-form, .line-edit, .ah-form, .sc-form, .form-block, .look-dock, .card, .stat-fold, main, .tool-sheet, .mn-layer, .imp-pick, .imp-sheet";
+const HOST = ".cobro-form, .line-edit, .ah-form, .sc-form, .form-block, .look-dock, .card, .stat-fold, main, .tool-sheet, .mn-layer, .imp-pick, .imp-sheet, .ask-box";
 
 /** Forms and sheets where leaving would drop what is being typed or reviewed. */
 const STILL = ".cobro-form, .line-edit, .ah-form, .sc-form, .form-block, .look-dock, .imp-sheet, .imp-pick, .stm-sheet, [data-anchor=\"card-scan\"], [data-anchor=\"card-form\"], [data-anchor=\"card-redeem-sheet\"]";

@@ -1188,7 +1188,7 @@ export function AskBox() {
         <strong>{askTitle(lang, advisorName)}</strong>
         <Hint topic="preguntar-asesor" />
         {guardadoDia ? (
-          <button type="button" className="ask-gear" data-anchor="resumen-dia-open" aria-label={L("Tu día en breve", "Your day in brief")} onClick={() => { setResumenShown(true); setResumenOpen(true); }}>
+          <button type="button" className={resumenShown && resumenOpen ? "ask-gear is-on" : "ask-gear"} data-anchor="resumen-dia-open" aria-label={L("Tu día en breve", "Your day in brief")} aria-pressed={resumenShown && resumenOpen} onClick={() => { if (!resumenShown) { setResumenShown(true); setResumenOpen(true); } else { setResumenOpen((v) => !v); } }}>
             <Sunrise size={15} />
           </button>
         ) : null}

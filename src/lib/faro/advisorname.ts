@@ -84,10 +84,12 @@ export function renameAskBack(lang: "es" | "en"): string {
   return lang === "en" ? "What would you like to call me?" : "¿Cómo quieres llamarme?";
 }
 
-/** El título del panel de Preguntar, con su nombre si lo tiene. */
+/** El título del panel de Preguntar: su nombre, solo (Oscar,
+ * 2026-12-21: «solo escribe asesor en la cabecera, para que no se
+ * divida en dos líneas»). Con nombre propio, el nombre solo. */
 export function askTitle(lang: "es" | "en", name: string | null): string {
-  if (!name) return lang === "en" ? "Ask your Advisor" : "Pregúntale a tu Asesor";
-  return lang === "en" ? `Ask ${name}` : `Pregúntale a ${name}`;
+  if (!name) return lang === "en" ? "Advisor" : "Asesor";
+  return name;
 }
 
 /** La pregunta de la casa, con su nombre si lo tiene. */

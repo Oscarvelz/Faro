@@ -539,6 +539,14 @@ button.a2-sum-row:active, button.a2-sum-row.is-open { background: rgba(255,255,2
    una regla de luz en el acento de la casa (borde al 45 %) que se
    desvanece en los dos extremos, pintada al pie de la cabecera. */
 .ask-head { display: flex; align-items: center; gap: 9px; font-size: 1rem; padding-bottom: 9px; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--accent) 45%, var(--line)), transparent) bottom / 100% 1px no-repeat; }
+/* La ayuda de la cabecera, a la distancia de la casa (Oscar,
+   2026-12-21): 5px de la caja del título a la caja de la ayuda,
+   como las demás cabeceras — el gap de la fila (9) más el margen
+   global de la ayuda (5) la dejaban a 14. */
+.ask-head .hint:not(.is-field):not(.is-corner):not(.is-lens) { margin-left: -4px; }
+/* El icono del resumen, encendido mientras su bandeja está abierta
+   (Oscar, 2026-12-21): la misma ropa que su hover, sostenida. */
+.ask-gear.is-on { color: var(--ink); border-color: color-mix(in oklab, var(--accent) 45%, var(--line)); }
 .ask-ico { color: var(--accent); display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex: none; border-radius: 9px; background: color-mix(in oklab, var(--accent) 16%, transparent); }
 /* La caja de texto despega un poquito de la línea premium
    (Oscar, 2026-12-21): 4px más de aire bajo la cabecera,
