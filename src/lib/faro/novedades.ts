@@ -50,6 +50,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1003",
+    date: "2026-12-22",
+    level: "grande",
+    topic: "asesor",
+    title: {
+      es: "Tus metas ya tienen fecha",
+      en: "Your goals now have a date",
+    },
+    points: {
+      es: [
+        "Tu Asesor ahora sabe la fecha que le pusiste a una meta: te dice cuánto te falta para esa fecha, cuánto apartar al día y al mes para llegar, si vas a llegar y cuánto deberías llevar a estas alturas.",
+        "Cuando anotas el blanco de una meta, ahora puedes ponerle su fecha en el mismo formulario, en el editor de la línea y en el bolsillo: sin fecha, la meta sigue como hoy.",
+      ],
+      en: [
+        "Your Advisor now knows the date you set for a goal: it tells you how much you still need by that date, how much to set aside per day and per month to get there, whether you will make it, and how much you should have by now.",
+        "When you record a goal's target, you can now give it its date in the same form, in the line editor and in the pocket: with no date, the goal stays as it is today.",
+      ],
+    },
+  },
+  {
     version: "1.3.1002",
     date: "2026-12-22",
     level: "menor",

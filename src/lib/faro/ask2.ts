@@ -54,6 +54,7 @@ import { cabezaFamiliaSegundaVota } from "./cabeza-familia-segunda.ts";
 import { adaptarLibro } from "./contrafactual-adaptador.ts";
 import { auditarSombra } from "./adaptador-auditor.ts";
 import { saldosSombra } from "./adaptador-saldos.ts";
+import { metasPlazoSombra } from "./metas-plazo-libro.ts";
 import { presupuestoSombra } from "./adaptador-presupuesto.ts";
 import { liquidezSombra } from "./adaptador-liquidez.ts";
 import { alcanceSombra, type SombraAlcance } from "./adaptador-alcance.ts";
@@ -30692,6 +30693,69 @@ function lecSaldoDeclarado(c: Ctx, folded: string): BankResult | null {
   };
 }
 
+/* LA META CON PLAZO (Paso 3, frente del cubo 2, primer corte,
+ * 2026-12-22): el ritmo de la meta que declara su plazo, por el
+ * lector de la casa (metas-plazo-libro) sobre el modelo sellado
+ * en ❄️. La puerta solo existe donde el libro declara un plazo:
+ * sin línea con blanco y plazo, cede sin proyectar nada, y la
+ * meta sin plazo sigue sin decir ritmo por las lecturas de hoy. */
+function lecMetaPlazo(c: Ctx, folded: string): BankResult | null {
+  const formaRitmoDia = /\b(apartar (al|por) dia|set aside (per|a) day|cuanto (tengo|debo|hay) que apartar al dia|how much (do i|should i) (need to )?set aside (per|a) day)\b/.test(folded);
+  const formaRitmoMes = /\b(apartar (al|por) mes|set aside (per|a) month|cuanto (me )?falta por mes|how much (is )?left per month|cuanto (tengo|debo|hay) que apartar (al|por) mes)\b/.test(folded);
+  const formaDeberia = /\b(deberia llevar|cuanto deberia|tendria que llevar|should i have (by now|saved)|how much should i have)\b/.test(folded);
+  /* La caja pliega «llegar» a «llega» al normalizar la pregunta
+   * (medido de primera mano): la forma trae las dos caras. */
+  const formaEstado = /\b(voy a llegar|voy a llega|llegare|llego a tiempo|voy bien con|will i (make it|reach it)|am i on track|on track)\b/.test(folded);
+  const formaFalta = /\b(cuanto (me |le )?falta|cuanto falta|how much (is |more |left)|cuanto le falta)\b/.test(folded);
+  if (!formaRitmoDia && !formaRitmoMes && !formaDeberia && !formaEstado && !formaFalta) return null;
+  const { posiciones } = metasPlazoSombra(c.state, c.today, (id) => c.names.sub(id));
+  if (!posiciones.length) return null;
+  const nombradas = posiciones.filter((p) => {
+    const nombre = foldQ(p.nombre);
+    return nombre.length >= 3 && nombre.split(/\s+/).some((w) => w.length >= 3 && folded.includes(w));
+  });
+  const nombraMeta = /\b(meta|metas|goal|goals)\b/.test(folded);
+  let elegidas = nombradas.length ? nombradas : [];
+  if (!elegidas.length) {
+    if (posiciones.length === 1 && (nombraMeta || formaRitmoDia || formaRitmoMes || formaDeberia)) elegidas = posiciones;
+    else if (nombraMeta && formaFalta && posiciones.length === 1) elegidas = posiciones;
+    else return null;
+  }
+  const cifra = (p: (typeof posiciones)[number], monto: number) => formatMoney(Math.round(monto * 100), p.moneda as "USD" | "NIO", c.lang);
+  const frases = elegidas.map((p) => {
+    const plazoTxt = fmtFecha(c, p.plazo);
+    if (p.estado === "cumplida") {
+      return L(c.lang, `Ya llegaste a «${p.nombre}»: llevas ${cifra(p, p.apartado)} de una meta de ${cifra(p, p.blanco)}, con plazo al ${plazoTxt}.`, `You already reached "${p.nombre}": you have ${cifra(p, p.apartado)} of a ${cifra(p, p.blanco)} goal, due ${plazoTxt}.`);
+    }
+    if (p.estado === "vencida") {
+      return L(c.lang, `El plazo de «${p.nombre}» pasó el ${plazoTxt} y te faltaron ${cifra(p, p.restante)}: llevas ${cifra(p, p.apartado)} de ${cifra(p, p.blanco)}.`, `The deadline for "${p.nombre}" passed on ${plazoTxt} and you were ${cifra(p, p.restante)} short: you have ${cifra(p, p.apartado)} of ${cifra(p, p.blanco)}.`);
+    }
+    if (formaDeberia) {
+      const total = Math.max(1, Math.round((Date.parse(p.plazo) - Date.parse(p.inicio)) / 86_400_000));
+      const pasados = Math.min(total, Math.max(0, Math.round((Date.parse(c.today) - Date.parse(p.inicio)) / 86_400_000)));
+      const esperado = Math.round(((p.blanco * pasados) / total + Number.EPSILON) * 100) / 100;
+      return L(c.lang, `A estas alturas deberías llevar ${cifra(p, esperado)} de «${p.nombre}» y llevas ${cifra(p, p.apartado)}: la meta es ${cifra(p, p.blanco)} para el ${plazoTxt}.`, `By now you should have ${cifra(p, esperado)} toward "${p.nombre}" and you have ${cifra(p, p.apartado)}: the goal is ${cifra(p, p.blanco)} by ${plazoTxt}.`);
+    }
+    if (formaRitmoDia || formaRitmoMes) {
+      const porMes = p.diasRestantes > 0 ? Math.round(((p.restante * 30.4375) / p.diasRestantes + Number.EPSILON) * 100) / 100 : 0;
+      if (formaRitmoMes && !formaRitmoDia) {
+        return L(c.lang, `Para llegar a «${p.nombre}» el ${plazoTxt} necesitas apartar ${cifra(p, porMes)} al mes: te faltan ${cifra(p, p.restante)} y quedan ${p.diasRestantes} días.`, `To reach "${p.nombre}" by ${plazoTxt} you need to set aside ${cifra(p, porMes)} a month: you are ${cifra(p, p.restante)} short and ${p.diasRestantes} days remain.`);
+      }
+      return L(c.lang, `Para llegar a «${p.nombre}» el ${plazoTxt} necesitas apartar ${cifra(p, p.ritmoDiarioNecesario ?? 0)} al día (${cifra(p, porMes)} al mes): te faltan ${cifra(p, p.restante)} y quedan ${p.diasRestantes} días.`, `To reach "${p.nombre}" by ${plazoTxt} you need to set aside ${cifra(p, p.ritmoDiarioNecesario ?? 0)} a day (${cifra(p, porMes)} a month): you are ${cifra(p, p.restante)} short and ${p.diasRestantes} days remain.`);
+    }
+    if (formaEstado) {
+      return L(c.lang, `Vas en curso con «${p.nombre}»: te faltan ${cifra(p, p.restante)} de ${cifra(p, p.blanco)} y el plazo es el ${plazoTxt}; apartando ${cifra(p, p.ritmoDiarioNecesario ?? 0)} al día llegas.`, `You are on track with "${p.nombre}": you are ${cifra(p, p.restante)} short of ${cifra(p, p.blanco)} and the deadline is ${plazoTxt}; setting aside ${cifra(p, p.ritmoDiarioNecesario ?? 0)} a day gets you there.`);
+    }
+    return L(c.lang, `Para «${p.nombre}» te faltan ${cifra(p, p.restante)} de una meta de ${cifra(p, p.blanco)}: llevas ${cifra(p, p.apartado)} y el plazo es el ${plazoTxt}.`, `For "${p.nombre}" you are ${cifra(p, p.restante)} short of a ${cifra(p, p.blanco)} goal: you have ${cifra(p, p.apartado)} and the deadline is ${plazoTxt}.`);
+  });
+  return {
+    kind: "answer", family: "meta",
+    verdict: frases.join(" "),
+    pieces: elegidas.map((p) => ({ label: p.nombre, minor: Math.round((formaRitmoDia || formaRitmoMes ? (p.ritmoDiarioNecesario ?? 0) : p.restante) * 100) })),
+    note: null, source: ["central.queda"], lines: elegidas.length,
+  };
+}
+
 function lecStock(c: Ctx, folded: string): BankResult | null {
   if (/\b(ahorr|guardad|apartad|saved|saving|savings)\b/.test(folded)) return null;
   if (/\b(sin contar|quitando|menos lo|without|not counting|except)\b/.test(folded)) return null;
@@ -35136,6 +35200,22 @@ function answerSingle(
     && !/(de|del|from)\s+(mi\s+|mis\s+|el\s+|la\s+|the\s+|my\s+)?(retiro|emergencia|emergencias|meta|fondo|ahorros|retirement|emergency|goal|savings)\b/.test(folded)) {
     return cuentaOrigenAnswer(c, raw, parseCtx, pin?.accountId);
   }
+  // 0--b2 · LA META CON PLAZO (Paso 3, frente del cubo 2, primer
+  // corte, 2026-12-22): el ritmo de la meta que declara su plazo
+  // en el libro — falta con plazo, apartar al día y por mes, el
+  // estado y el debería-llevar. Se juzga ANTES de las puertas de
+  // la meta que leen el monto en la pregunta (la fuerte de aquí
+  // abajo, la de pares 0a3b), porque aquellas declaran que el
+  // libro no guarda montos-meta por nombre: donde la meta trae
+  // su blanco y su plazo declarados en su línea, esa declaración
+  // sería una negación en falso. La puerta solo existe donde el
+  // libro declara un plazo y la pregunta nombra esa meta (o hay
+  // una sola y la forma es del ritmo); sin plazo, cede y la
+  // cascada sigue intacta.
+  {
+    const mp = lecMetaPlazo(c, folded);
+    if (mp) return mp;
+  }
   // 0--c · ENCARGO 4 · LA META FUERTE, antes del Camino y de la
   // capacidad: la brecha, el alcance con propósito y el ritmo con
   // meta se juzgan aquí por su discriminador (metaStrongShape),
@@ -35349,6 +35429,17 @@ function answerSingle(
     const tt = totalTodoAnswer(c, folded, rawR);
     if (tt) return tt;
   }
+  // 0a3a2 · LA META CON PLAZO (Paso 3, frente del cubo 2, primer
+  // corte, 2026-12-22): el ritmo de la meta que declara su plazo
+  // en el libro — falta con plazo, apartar al día y por mes, el
+  // estado y el debería-llevar. Se juzga ANTES de las puertas de
+  // la meta que leen el monto en la pregunta (0a3b y la fuerte),
+  // porque aquellas declaran que el libro no guarda montos-meta
+  // por nombre: donde la meta trae su blanco y su plazo
+  // declarados en su línea, esa declaración sería una negación
+  // en falso. La puerta solo existe donde el libro declara un
+  // plazo y la pregunta nombra esa meta (o hay una sola y la
+  // forma es del ritmo); sin plazo, cede y todo sigue intacto.
   // 0a3b · PARES DE CONTRASTE · LA META, antes del bloque de
   // hipotéticos y del asiento de ahorros: la meta vecina de ahorros
   // se juzga aquí por su discriminador (la brecha, el alcance, el

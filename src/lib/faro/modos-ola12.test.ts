@@ -468,6 +468,7 @@ const CARAS: Record<string, [Clase, string]> = {
  * no suma partidas: enseña resúmenes de solo lectura y los borradores
  * caen en la bandeja; la suma vive en la mesa (draftTotals, librería). */
 const AGREGADORES: Record<string, [Clase, string]> = {
+  "lib/faro/metas-plazo-libro.ts:leerMetasPlazoLibro": ["movimiento", "el lector de la meta con plazo (Paso 3, frente del cubo 2, 2026-12-22): suma los apartados de la serie de la meta que declara su blanco y su plazo, con la regla de la foto del stock, para derivar lo apartado, lo que falta y el ritmo diario: lee movimientos de apartado de esa serie sola; no presenta gasto propio, no escribe"],
   "lib/faro/bitacora.ts:refreshLogbook": ["interna", "la Bitácora viva (1.3.879): recompone meses y ediciones con los compositores M1 y compara contra la foto guardada para marcar lo que cambió; no suma por su cuenta, la cifra nace en los compositores"],
   "lib/faro/ask2.ts:torcidas861": ["movimiento", "las tres torcidas (1.3.861): suma fines de semana, apartado de dos meses y la cuenta del mes pasado para contestar la pregunta hecha; lee movimientos, no escribe"],
   "lib/faro/ask2.ts:flujo": ["movimiento", "el apartado del mes (1.3.850): suma las líneas de rol ahorro de un mes para decir si aparta menos que el anterior; movimiento, no gasto"],

@@ -2164,6 +2164,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
   const [pocketName, setPocketName] = useState("");
   const [pocketAmt, setPocketAmt] = useState("");
   const [pocketTarget, setPocketTarget] = useState("");
+  const [pocketPlazo, setPocketPlazo] = useState("");
   // El modelo de ahorros (oleada 2): la respuesta a «¿dónde vive?» del formulario de bolsa,
   // la lista de migración de la ventana Ahorros y el encuentro de §5.2.
   const [pocketNature, setPocketNature] = useState<FundNature | null>(null);
@@ -2850,10 +2851,19 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
                     <input className="field num" data-anchor="pocket-target" inputMode="decimal" value={pocketTarget} placeholder="0.00" onChange={(e) => setPocketTarget(e.target.value)} />
                   </label>
                   ) : null}
+                  {/* El plazo de la meta (2026-12-22): el día para el que
+                      el blanco debe estar apartado. Viaja en la misma
+                      línea que nace (plazo); vacío = sin plazo. */}
+                  {pocketKind === "meta" ? (
+                  <label className="label is-wide">
+                    <span className="lab-head">{t("save.deadline")}<FieldTip topic="meta" /></span>
+                    <input className="field" data-anchor="pocket-plazo" type="date" value={pocketPlazo} onChange={(e) => setPocketPlazo(e.target.value)} />
+                  </label>
+                  ) : null}
                   <NaturePick mode={mode} value={pocketNature} onPick={setPocketNature} host={pocketHost} onHost={setPocketHost} accounts={namedAccts} simple={!has("nature.naturepick-full")} />
                 </div>
                 <div className="ah-actions">
-                  <button type="button" className="btn secondary" onClick={() => { setAdding(false); setPocketName(""); setPocketAmt(""); setPocketTarget(""); }}>{t("cancel")}</button>
+                  <button type="button" className="btn secondary" onClick={() => { setAdding(false); setPocketName(""); setPocketAmt(""); setPocketTarget(""); setPocketPlazo(""); }}>{t("cancel")}</button>
                   <button type="button" className="btn" data-anchor="pocket-save" onClick={addPocket}>{t("save.keep")}</button>
                 </div>
               </div>
@@ -3213,10 +3223,11 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
     const stamp = stampFor(mode, pocketNature, pocketHost, hostAccts);
     if (!stamp.ready) return;
     const targetMinor = pocketKind === "meta" && pocketTarget.trim() ? parseAmount(pocketTarget) : null;
-    commit((s) => upsertLine(s, freshLine(name, minor, openSeg.id === "rest" ? "" : openSeg.id, openSeg.categoryId, { icon: pocketGlyph, color: pocketColor, ...(targetMinor != null ? { targetMinor } : {}), ...(stamp.fund ? { fund: stamp.fund } : {}), ...(stamp.fundHost ? { fundHost: stamp.fundHost } : {}) })), name);
+    commit((s) => upsertLine(s, freshLine(name, minor, openSeg.id === "rest" ? "" : openSeg.id, openSeg.categoryId, { icon: pocketGlyph, color: pocketColor, ...(targetMinor != null ? { targetMinor } : {}), ...(targetMinor != null && pocketPlazo.trim() ? { plazo: pocketPlazo.trim() } : {}), ...(stamp.fund ? { fund: stamp.fund } : {}), ...(stamp.fundHost ? { fundHost: stamp.fundHost } : {}) })), name);
     setPocketName("");
     setPocketAmt("");
     setPocketTarget("");
+    setPocketPlazo("");
     setAdding(false);
   }
 

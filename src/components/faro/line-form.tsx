@@ -348,6 +348,9 @@ export function LineForm({ kind, existing, onClose, preset, money, onMoney, seed
   // El blanco de la meta (2026-12-07): solo vive en líneas de meta; el
   // campo vacío lo borra (la línea vuelve a no tener blanco).
   const [target, setTarget] = useState(existing?.targetMinor != null ? (existing.targetMinor / 100).toFixed(2) : "");
+  // El plazo de la meta (2026-12-22): junto al blanco, vacío permitido;
+  // sin plazo la meta no dice ritmo.
+  const [plazo, setPlazo] = useState(existing?.plazo ?? "");
   const [active, setActive] = useState(existing?.active ?? true);
   // Oscar (2026-11-20): activar o desactivar Activo/Recurrente se confirma
   // siempre, con una nota breve de qué hace cada interruptor — «y así evitar
@@ -602,6 +605,10 @@ export function LineForm({ kind, existing, onClose, preset, money, onMoney, seed
       // El blanco solo existe entero y solo en su casa (la meta): fuera
       // de ella, o con el campo vacío, la línea queda sin blanco.
       ...(targetMinor != null ? { targetMinor } : {}),
+      // El plazo solo existe entero y solo en su casa (la meta con
+      // blanco): fuera de ella, o con el campo vacío, la línea queda
+      // sin plazo.
+      ...(targetMinor != null && plazo.trim() ? { plazo: plazo.trim() } : {}),
       ...(to && group && session && isRemitCat(session.ledger, categoryId) ? { to } : {}),
       // Unspecified stays absent: the line keeps exactly the shape it had before this field existed.
       ...(payEff ? { sourceId: payEff } : {}),
@@ -887,6 +894,12 @@ export function LineForm({ kind, existing, onClose, preset, money, onMoney, seed
           <label className="label fit-f is-num" data-f="target">
             {head(t("save.target"), "meta")}
             <input className="field num" inputMode="decimal" value={target} onChange={(e) => setTarget(e.target.value)} onFocus={() => focusAmount((n) => setTarget(n.toFixed(2)))} />
+          </label>
+        ) : null}
+        {role === "savings" && isMetaSubId(subId) ? (
+          <label className="label fit-f" data-f="plazo">
+            {head(t("save.deadline"), "meta")}
+            <input className="field" type="date" value={plazo} onChange={(e) => setPlazo(e.target.value)} />
           </label>
         ) : null}
         {role === "savings" && fundSubNow ? (

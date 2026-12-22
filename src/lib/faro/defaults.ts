@@ -1025,6 +1025,8 @@ export function passiveRecordShapeOk(r: unknown): r is PassiveRecord {
       if (l.byName !== undefined && !isStrD(l.byName)) return false;
       // El blanco de la meta (2026-12-07): si está, es un número finito.
       if (l.targetMinor !== undefined && !isFinD(l.targetMinor)) return false;
+      // El plazo de la meta (2026-12-22): si está, es una cadena.
+      if (l.plazo !== undefined && !isStrD(l.plazo)) return false;
     }
   }
   if (!Array.isArray(r.categories)) return false;
@@ -1063,6 +1065,8 @@ export function isLedgerDeep(x: unknown): x is LedgerState {
       if (l.byName !== undefined && !isStrD(l.byName)) return false;
       // El blanco de la meta (2026-12-07): si está, es un número finito.
       if (l.targetMinor !== undefined && !isFinD(l.targetMinor)) return false;
+      // El plazo de la meta (2026-12-22): si está, es una cadena.
+      if (l.plazo !== undefined && !isStrD(l.plazo)) return false;
       // El dinero y el reflejo (Pieza C6, 1.3.396): si están, su forma.
       if (l.fundedBy !== undefined && !isStrD(l.fundedBy)) return false;
       if (l.declaredAccount !== undefined && !isStrD(l.declaredAccount)) return false;

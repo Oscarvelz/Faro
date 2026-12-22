@@ -191,6 +191,12 @@ export type Line = {
    * distancia. Vive en la línea porque la meta ES la línea; el bolsillo
    * es su familia. */
   targetMinor?: number;
+  /** El plazo de la meta (Paso 3, frente del cubo 2, 2026-12-22): el
+   * día para el que el blanco debe estar apartado, en la misma línea
+   * que lo declara, con la forma del modelo sellado de la meta con
+   * plazo (❄️). Ausente = la meta no tiene plazo y no dice ritmo. El
+   * ritmo se deriva de los dos días y las dos cifras; no se guarda. */
+  plazo?: string;
   /** La firma de autoría del libro compartido (Pieza C4, 1.3.393): la
    * cuenta que anotó la línea y su nombre de la Pieza 0 CONGELADO al
    * anotar — renombrarse después no reescribe ninguna firma. Los actos
