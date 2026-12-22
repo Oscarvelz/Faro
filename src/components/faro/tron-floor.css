@@ -47,6 +47,9 @@ html[data-theme="tron"] body { background-image: none; background-attachment: sc
 /* One selector each: a pseudo-element inside :is() is invalid and silently dropped, so the header kept moving through every scroll. */
 html[data-theme="tron"][data-scrolling] .top-chrome::before,
 html[data-theme="tron"][data-scrolling] .top-chrome::after,
-html[data-scrolling] :is(.a2-lamp, .a2-halo, .a2-beam),
+/* The ring around the logo is small, but while it turned through a scroll the whole screen's layers were rebuilt on every
+   frame: measured in Asesor at 4x, 4.8 ms of layer work per frame with it turning, 1.6 ms with it paused. */
+html[data-theme="tron"][data-scrolling] .brand-lamp::after,
+html[data-scrolling] :is(.a2-lamp, .a2-halo, .a2-beam, .a2-lampdot),
 /* …and the Asesor's lighthouse rests while it is off screen (rest-offscreen.ts). */
 .a2-tower[data-offscreen] :is(.a2-lamp, .a2-halo, .a2-beam, .a2-lampdot) { animation-play-state: paused !important; }

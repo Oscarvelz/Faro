@@ -345,9 +345,21 @@ export function fitAll() {
   requestAnimationFrame(tick);
 }
 
+// The header and the bar sliding away, and the arrows that come and go with the scroll, hold no amount and resize
+// none: sweeping the page for them (twice each time) put the whole measuring round in the middle of every fast scroll.
+const sameButAway = (a: string | null, b: string | null) => {
+  const bare = (s: string | null) => (s ?? "").split(/\s+/).filter((c) => c && c !== "is-away").join(" ");
+  return bare(a) === bare(b);
+};
+const isArrow = (n: Node) => n instanceof Element && n.classList.contains("to-top");
+function onlyChrome(r: MutationRecord): boolean {
+  if (r.type === "attributes") return r.attributeName === "class" && sameButAway(r.oldValue, (r.target as Element).getAttribute("class"));
+  return r.type === "childList" && [...r.addedNodes, ...r.removedNodes].every(isArrow);
+}
+
 export function startFit() {
-  const mo = new MutationObserver(fitAll);
-  mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class", "aria-expanded", "aria-pressed", "aria-current", "data-theme", "open"] });
+  const mo = new MutationObserver((recs) => { if (!recs.every(onlyChrome)) fitAll(); });
+  mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeOldValue: true, attributeFilter: ["class", "aria-expanded", "aria-pressed", "aria-current", "data-theme", "open"] });
   addEventListener("resize", fitAll);
   document.fonts?.ready.then(fitAll);
   fitAll();

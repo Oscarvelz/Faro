@@ -71,10 +71,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Compass, CreditCard, Flag, History, Hourglass, LogIn, LogOut, PiggyBank, Scale, Send, Settings, Shield, Sunrise, ThumbsDown, ThumbsUp, Wallet, X } from "lucide-react";
 import { answerBankQuestion, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, convoTurnoMuerto, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
-import { cabezaOidoCargar, cabezaOidoLista, type PesosOido } from "@/lib/faro/cabeza-oido";
-import { cabezaCiudadanoCargar, cabezaCiudadanoLista, type PesosCiudadano } from "@/lib/faro/cabeza-ciudadano";
-import { cabezaFormaCargar, cabezaFormaLista, type PesosForma } from "@/lib/faro/cabeza-forma";
-import { cabezaFamiliaSegundaCargar, cabezaFamiliaSegundaLista, type PesosFamiliaSegunda } from "@/lib/faro/cabeza-familia-segunda";
+import { pedirCabezas } from "@/lib/faro/cabezas-carga";
 import { appendEntry, askRecordOf, entryDateLabel, entryFromResult, latestOfKey } from "@/lib/faro/askrecord";
 import type { AskEntry } from "@/lib/faro/types";
 import { AskRecordPage } from "./ask-record";
@@ -221,58 +218,13 @@ export function AskBox() {
   const [oidoListo, setOidoListo] = useState(() => oidoInstalado());
   const [oidoNuevo, setOidoNuevo] = useState(false);
   useEffect(() => { if (oidoListo && session) void oidoNuevoDisponible().then(setOidoNuevo); }, [oidoListo, session]);
-  // LA CABEZA OÍDO DEL TRASLADO (1.3.925): sus pesos viven en
-  // un activo perezoso fuera del precache; la caja los pide
-  // una vez al abrir y la cabeza vota en memoria desde ahí.
-  // Sin red o sin activo, la cabeza no vota y nada cambia.
-  useEffect(() => {
-    if (!session || cabezaOidoLista()) return;
-    let viva = true;
-    fetch(new URL("./cabeza-oido/pesos.json", document.baseURI).href)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((p) => { if (viva && p) cabezaOidoCargar(p as PesosOido); })
-      .catch(() => { /* sin cabeza: la puerta queda como siempre */ });
-    return () => { viva = false; };
-  }, [session]);
-  // LA CABEZA CIUDADANO DEL TRASLADO: el resolvedor de
-  // nombres; sus pesos viajan como activo perezoso fuera
-  // del precache, igual que los del OÍDO. Sin activo, no
-  // vota y la cascada resuelve como siempre.
-  useEffect(() => {
-    if (!session || cabezaCiudadanoLista()) return;
-    let viva = true;
-    fetch(new URL("./cabeza-ciudadano/pesos.json", document.baseURI).href)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((p) => { if (viva && p) cabezaCiudadanoCargar(p as PesosCiudadano); })
-      .catch(() => { /* sin cabeza: la resolución queda como siempre */ });
-    return () => { viva = false; };
-  }, [session]);
-  // LA CABEZA FORMA DEL TRASLADO: el enrutador de formas no
-  // oídas; sus pesos viajan como activo perezoso fuera del
-  // precache, igual que los de sus hermanas. Sin activo, no
-  // vota y el marco del turno muerto queda como siempre.
-  useEffect(() => {
-    if (!session || cabezaFormaLista()) return;
-    let viva = true;
-    fetch(new URL("./cabeza-forma/pesos.json", document.baseURI).href)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((p) => { if (viva && p) cabezaFormaCargar(p as PesosForma); })
-      .catch(() => { /* sin cabeza: la etiqueta queda como siempre */ });
-    return () => { viva = false; };
-  }, [session]);
-  // LA SEGUNDA OPINIÓN DE FAMILIA (traslado): entra en
-  // sombra; sus pesos viajan como activo perezoso fuera del
-  // precache, igual que los de sus hermanas. Su voto queda
-  // asentado contra la respuesta y no sirve nada todavía.
-  useEffect(() => {
-    if (!session || cabezaFamiliaSegundaLista()) return;
-    let viva = true;
-    fetch(new URL("./cabeza-familia-segunda/pesos.json", document.baseURI).href)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((p) => { if (viva && p) cabezaFamiliaSegundaCargar(p as PesosFamiliaSegunda); })
-      .catch(() => { /* sin cabeza: la respuesta queda como siempre */ });
-    return () => { viva = false; };
-  }, [session]);
+  // LAS CABEZAS DEL TRASLADO (OÍDO 1.3.925, CIUDADANO, FORMA y la
+  // SEGUNDA OPINIÓN de familia, en sombra): sus pesos viven en activos
+  // perezosos fuera del precache; la caja los pide una vez al abrir y
+  // las cabezas votan en memoria desde ahí. Se leen fuera del hilo de
+  // la pantalla (cabezas-carga.ts). Sin red o sin activo, la cabeza no
+  // vota y nada cambia.
+  useEffect(() => { if (session) pedirCabezas(); }, [session]);
   const oidoTurno = useRef(0);
   const [caps, setCaps] = useState(false);
   // 1.3.412: el acordeón de la descripción — qué grupo está abierto

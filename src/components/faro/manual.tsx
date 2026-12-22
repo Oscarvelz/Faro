@@ -7,7 +7,7 @@ import { hitRanges, plain, queryWords, searchTopics, snippet } from "@/lib/manua
 import type { L, Numbered } from "@/lib/manual/topics";
 import { modeReaches } from "@/lib/faro/mode";
 import { Mark } from "./icons";
-import { useFaroRoot } from "./provider";
+import { useDepth, useFaroRoot } from "./provider";
 import { richBlocks, richText } from "./manual-text";
 import { ManualFigure } from "./manual-figure";
 import { selectAllOnFocus, useIdleClear } from "./search-behavior";
@@ -114,6 +114,7 @@ export default function ManualLayer() {
 
 function Manual({ data }: { data: ManualData }) {
   const root = useFaroRoot();
+  const depth = useDepth();
   const { t, lang, ui, mode } = root;
   const { MANUAL_CHAPTERS, MANUAL_TOPICS, findTopic, pick, alphaIndex, topicMode } = data;
   const say = (pair: L) => pick(lang, pair);
@@ -286,9 +287,9 @@ function Manual({ data }: { data: ManualData }) {
     root.goTopic(dest.topic, dest.go, entryId, explain);
   };
 
-  const backLabel = (root.depth > 1 ? t("manual.back").replace("{screen}", root.backName()) : t("manual.home")).replace(/\ba el\b/, "al");
+  const backLabel = (depth > 1 ? t("manual.back").replace("{screen}", root.backName()) : t("manual.home")).replace(/\ba el\b/, "al");
   const goBack = () => {
-    if (root.depth > 1) history.back();
+    if (depth > 1) history.back();
     else root.setUi({ manual: null, section: "settings" });
   };
 

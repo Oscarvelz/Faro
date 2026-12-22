@@ -25,6 +25,12 @@ const STILL = ".cobro-form, .line-edit, .ah-form, .sc-form, .form-block, .look-d
  * `calc` adds "Ver el cálculo" for live-number sheets (the Explain sheet with this month's figures).
  * Solid, small, beside the button (below or above, whichever fits). Esc, a tap outside or phone back close it.
  */
+/** A (?) on the Estudio or Asesor face that is waiting has nothing to dodge: measuring it had the browser work out the whole
+ *  hidden page, half a second after every change between the two. It notes that it owes a check and pays it when its face shows. */
+function asleep(me: Element, waiting: { check: boolean }): boolean {
+  return (waiting.check = !!me.closest(".is-face-away"));
+}
+
 export function Hint({
   topic,
   alt = false,
@@ -82,7 +88,9 @@ export function Hint({
     const target = sel ? box?.querySelector(whole ? sel.slice(1) : sel) : null;
     if (!box || (sel && !target) || !btn.current) return;
     const me = ref.current!;
+    const waiting = { check: false };
     const check = () => {
+      if (asleep(me, waiting)) return;
       me.style.left = ""; me.style.top = ""; me.style.right = ""; me.removeAttribute("data-moved");
       let a: DOMRect | null = null;
       if (target) { const r = document.createRange(); r.selectNodeContents(target); a = whole ? target.getBoundingClientRect() : r.getBoundingClientRect(); }
@@ -137,14 +145,18 @@ export function Hint({
     let live = true;
     void document.fonts?.ready.then(() => { if (live) check(); });
     window.addEventListener("faro-fit", check);
-    return () => { live = false; ro.disconnect(); window.removeEventListener("faro-fit", check); window.removeEventListener("faro-hint-group", regroup); };
+    const shown = () => { if (waiting.check) requestAnimationFrame(() => { if (live) check(); }); };
+    window.addEventListener("faro-face-shown", shown);
+    return () => { live = false; ro.disconnect(); window.removeEventListener("faro-fit", check); window.removeEventListener("faro-face-shown", shown); window.removeEventListener("faro-hint-group", regroup); };
   }, [avoid, fallback, lang, group]);
 
   // Corner (?): never within 4px of an independent control in its container.
   useLayoutEffect(() => {
     if (!corner || overlay) return;
     const me = ref.current; const box = me?.parentElement; if (!me || !box) return;
+    const waiting = { check: false };
     const check = () => {
+      if (asleep(me, waiting)) return;
       const g = btn.current?.querySelector("svg")?.getBoundingClientRect(); if (!g || !g.width) return;
       const clash = [...box.querySelectorAll<HTMLElement>("button, a[href], [role='tab'], input, select, textarea")].some((c) => {
         if (me.contains(c)) return false;
@@ -159,7 +171,9 @@ export function Hint({
     let live = true;
     void document.fonts?.ready.then(() => { if (live) check(); });
     window.addEventListener("faro-fit", check);
-    return () => { live = false; ro.disconnect(); window.removeEventListener("faro-fit", check); };
+    const shown = () => { if (waiting.check) requestAnimationFrame(() => { if (live) check(); }); };
+    window.addEventListener("faro-face-shown", shown);
+    return () => { live = false; ro.disconnect(); window.removeEventListener("faro-fit", check); window.removeEventListener("faro-face-shown", shown); };
   }, [corner, overlay, lang]);
 
   useLayoutEffect(() => {

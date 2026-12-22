@@ -295,7 +295,7 @@ html[data-theme="tron"] .lens-corner.is-cobro[aria-pressed="true"] { box-shadow:
 }
 
 /* Panels power on when they appear. */
-[data-theme="tron"] :is(.card, .ridge) { animation: tron-rez .45s cubic-bezier(.2, .8, .2, 1) both; }
+[data-theme="tron"] :is(.card, .ridge) { animation: tron-rez .45s cubic-bezier(.2, .8, .2, 1) backwards; isolation: isolate; }
 @keyframes tron-rez { 0% { opacity: 0; filter: brightness(2); clip-path: inset(0 0 100% 0); } 70% { opacity: 1; clip-path: inset(0); filter: brightness(1.25); } 100% { opacity: 1; clip-path: none; filter: none; } }
 
 @media (prefers-reduced-motion: reduce) {
