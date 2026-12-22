@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.989",
+    date: "2026-12-21",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor avisa si una meta se queda sin movimiento",
+      en: "The Advisor flags a savings goal that stops moving",
+    },
+    points: {
+      es: [
+        "Si una de tus metas con fecha lleva 30 días sin ningún apartado, el Asesor te lo señala en sus consejos, con la fecha del último movimiento.",
+      ],
+      en: [
+        "If one of your dated savings goals goes 30 days without a single set-aside, the Advisor points it out in its advice, with the date of the last movement.",
+      ],
+    },
+  },
+  {
     version: "1.3.988",
     date: "2026-12-21",
     level: "grande",

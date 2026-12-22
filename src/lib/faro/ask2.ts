@@ -33834,7 +33834,11 @@ function conSombraUniverso(r: BankResult, state: LedgerState, key: string, today
 function conSombraConsejos(r: BankResult, state: LedgerState, key: string, today: string, names: Namer, lang: Lang): BankResult {
   try {
     const { sombra } = consejosSombra(state, key, today, lang, (id) => names.cat(id), (id) => names.catalog(id));
-    return { ...r, sombraConsejos: sombra, consejos: sombra.disparados > 0 ? sombra.voces : null };
+    /* las voces viajan si dispara el parque o la meta
+     * sin movimiento que el parque junta desde el
+     * 2026-12-21: la cuenta de los cinco solos
+     * tragaba el consejo nuevo cuando era el único */
+    return { ...r, sombraConsejos: sombra, consejos: sombra.disparados > 0 || sombra.metaSinMovimiento > 0 ? sombra.voces : null };
   } catch {
     return r;
   }

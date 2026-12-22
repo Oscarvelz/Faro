@@ -27,6 +27,14 @@
  *   Duet verificada por el Juez ❄️), que dice cada
  *   consejo con sus cifras y ninguna otra, sin nombrar
  *   moneda porque la salida del consejo no la trae.
+ * - Desde el 2026-12-21 junta además la meta sin
+ *   movimiento: la extensión sellada del lector de
+ *   metas (alcance/metas-ultimo-apartado/) corre sobre
+ *   las mismas líneas y trae la fecha del último
+ *   apartado, y el consejo sellado que la consume
+ *   (consejos/metas-movimiento/) dispara con el tramo
+ *   de 30 días que su banco midió; sus frases cierran
+ *   las voces y su cuenta va en la sombra.
  *
  * LAS ABSTENCIONES DECLARADAS DE ESTE ASIENTO:
  * - Las metas: el lector lee declaraciones con plazo
@@ -64,6 +72,8 @@ import { presupuestoSombra } from "./adaptador-presupuesto.ts";
 import { liquidezSombra } from "./adaptador-liquidez.ts";
 import { auditarSombra, proyectarLibro } from "./adaptador-auditor.ts";
 import { leerMetas } from "./alcance/metas/metas.ts";
+import { leerMetasExtendidas } from "./alcance/metas-ultimo-apartado/index.ts";
+import { evaluarMetasSinMovimiento, fraseMetaSinMovimiento } from "./consejos/metas-movimiento/index.ts";
 import { leerCorte } from "./corte/index.ts";
 import type { Linea as LineaCorte } from "./corte/index.ts";
 import { evaluarConsejos } from "./consejos/index.ts";
@@ -78,6 +88,7 @@ export type SombraConsejos = {
   cobroDuplicado: number;
   tarjetaCercaDelCorte: number;
   faltas: number;
+  metaSinMovimiento: number;
   metasLeidas: number;
   tarjetasLeidas: number;
   cuentas: number;
@@ -158,6 +169,30 @@ export function consejosSombra(
 
   const resultado = evaluarConsejos({ hoy, categorias, cuentas, hallazgos: hallazgosVista, lineas: lineasVista, metas, tarjetas });
   const c = resultado.conteos;
+
+  /* LA META SIN MOVIMIENTO (territorio ❄️, asiento
+   * del Constructor, 2026-12-21): la extensión del
+   * lector de metas (grok/metas-ultimo-apartado,
+   * sellada: banco 20 de 20 y cruce idéntico 20 de
+   * 20 contra el lector v1.2.1) corre sobre las
+   * mismas líneas proyectadas y trae la fecha del
+   * último apartado; el consejo de Duet
+   * (duet/metas-movimiento, sellado: banco 8 de 8)
+   * la consume con el tramo que su banco midió,
+   * 30 días, declarado aquí como el valor del
+   * asiento. Sus frases viajan tras las del parque
+   * en las mismas voces, y su cuenta en la sombra.
+   * Las faltas de la extensión son las del lector
+   * mismo sobre las mismas líneas (el cruce sellado
+   * las da idénticas) y no se cuentan dos veces. */
+  const extendidas = leerMetasExtendidas(metasLibro as never);
+  const vistasMovimiento = extendidas.metas.map((m) => ({
+    nombre: m.nombre, objetivo: m.objetivo, ahorrado: m.apartado,
+    fechaInicio: m.inicio, fechaLimite: m.plazo, ultimoApartado: m.ultimoApartado,
+  }));
+  const sinMovimiento = evaluarMetasSinMovimiento(vistasMovimiento, { hoy, diasTramo: 30 });
+  const vocesMovimiento = sinMovimiento.consejos.map((x) => fraseMetaSinMovimiento(x, lang));
+
   return {
     sombra: {
       disparados: c.disparados,
@@ -167,10 +202,11 @@ export function consejosSombra(
       cobroDuplicado: c.cobroDuplicado,
       tarjetaCercaDelCorte: c.tarjetaCercaDelCorte,
       faltas: resultado.faltas.length,
+      metaSinMovimiento: sinMovimiento.conteos.disparados,
       metasLeidas: metas.length,
       tarjetasLeidas: tarjetas.length,
       cuentas: cuentas.length,
-      voces: resultado.consejos.map((x) => fraseConsejo(x as never, lang)),
+      voces: [...resultado.consejos.map((x) => fraseConsejo(x as never, lang)), ...vocesMovimiento],
     },
     resultado,
   };
