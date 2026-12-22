@@ -100,7 +100,12 @@ html:is([data-theme="ion"], [data-theme="ion-noche"], [data-theme="oscuro"], [da
 .debt-net[data-tone="in"] strong { color: color-mix(in oklab, #2f8f86 80%, var(--fg)); }
 .debt-net[data-tone="out"] strong { color: color-mix(in oklab, #c8742a 80%, var(--fg)); }
 [data-theme="tron"] .debt-net[data-tone="in"] strong { color: #3fd6f5; text-shadow: 0 0 8px rgba(63, 214, 245, .5); }
-[data-theme="tron"] .debt-net[data-tone="out"] strong { color: #ff9d2a; text-shadow: 0 0 8px rgba(255, 157, 42, .45); }
+/* Enmienda (Oscar, 2026-12-21, con sus dos marcas sobre la captura):
+   la cifra del Balance neto en negativo llevaba el naranja neón
+   #ff9d2a, que no es el ámbar de la página; lleva el ámbar del lado
+   Debo de la balanza (#e8a54a), el mismo de las cifras de arriba y
+   de abajo, con su resplandor en ese tono. */
+[data-theme="tron"] .debt-net[data-tone="out"] strong { color: #e8a54a; text-shadow: 0 0 8px rgba(232, 165, 74, .45); }
 
 .debt-chart, .debt-plan { display: grid; gap: 8px; padding: 12px; border-radius: 16px; border: 1px solid color-mix(in oklab, var(--fg) 9%, var(--line)); background: color-mix(in oklab, var(--surface) 92%, var(--bg)); }
 .debt-chart-head, .plan-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }

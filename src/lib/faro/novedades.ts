@@ -50,6 +50,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.991",
+    date: "2026-12-21",
+    level: "grande",
+    topic: "asesor",
+    title: {
+      es: "El resumen del día, a tu toque, y el Balance neto en su ámbar",
+      en: "Your day in brief, at your tap, and the Net balance in its amber",
+    },
+    points: {
+      es: [
+        "«Tu día en breve» ya no se presenta solo: el icono del amanecer de la cabecera del Asesor lo trae y lo quita, a tu toque.",
+        "El resumen sigue naciendo a su hora y guardándose en tus preguntas; su presencia en la caja la decides tú.",
+        "En Deudas, la cifra del Balance neto en negativo lleva ahora el ámbar del lado Debo de la balanza, el mismo de las demás cifras de la página.",
+      ],
+      en: [
+        "“Your day in brief” no longer presents itself: the sunrise icon in the Advisor's head brings it and removes it, at your tap.",
+        "The brief is still born at its hour and kept in your questions; its presence in the box is yours to decide.",
+        "In Debts, a negative Net balance figure now wears the amber of the scale's I-owe side, the same as the page's other figures.",
+      ],
+    },
+  },
+  {
     version: "1.3.990",
     date: "2026-12-21",
     level: "menor",

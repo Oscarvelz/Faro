@@ -1172,7 +1172,10 @@ export function AskBox() {
       const conResumen = { ...s, resumenesDia: [...(s.resumenesDia ?? []), nuevo].slice(-62) };
       return appendEntry(conResumen, entry);
     }, L("Tu día en breve", "Your day in brief"));
-    setResumenShown(true);
+    // La pieza NO se presenta sola (Oscar, 2026-12-21): el resumen
+    // nace y se guarda a su hora, pero su presencia en la caja la
+    // decide el icono del amanecer — aparece y desaparece con él,
+    // nunca permanente.
   }, [session, guardadoDia, ajustesDia, hoyDia, lang, fmt, commitGuarded]);
 
   // La puerta de «Faro mismo»: la función nombrada, si su tema del mapa
@@ -1188,7 +1191,7 @@ export function AskBox() {
         <strong>{askTitle(lang, advisorName)}</strong>
         <Hint topic="preguntar-asesor" />
         {guardadoDia ? (
-          <button type="button" className={resumenShown && resumenOpen ? "ask-gear is-on" : "ask-gear"} data-anchor="resumen-dia-open" aria-label={L("Tu día en breve", "Your day in brief")} aria-pressed={resumenShown && resumenOpen} onClick={() => { if (!resumenShown) { setResumenShown(true); setResumenOpen(true); } else { setResumenOpen((v) => !v); } }}>
+          <button type="button" className={resumenShown ? "ask-gear is-on" : "ask-gear"} data-anchor="resumen-dia-open" aria-label={L("Tu día en breve", "Your day in brief")} aria-pressed={resumenShown} onClick={() => setResumenShown((v) => !v)}>
             <Sunrise size={15} />
           </button>
         ) : null}

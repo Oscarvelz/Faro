@@ -544,7 +544,7 @@ button.a2-sum-row:active, button.a2-sum-row.is-open { background: rgba(255,255,2
    como las demás cabeceras — el gap de la fila (9) más el margen
    global de la ayuda (5) la dejaban a 14. */
 .ask-head .hint:not(.is-field):not(.is-corner):not(.is-lens) { margin-left: -4px; }
-/* El icono del resumen, encendido mientras su bandeja está abierta
+/* El icono del resumen, encendido mientras la pieza está presente
    (Oscar, 2026-12-21): la misma ropa que su hover, sostenida. */
 .ask-gear.is-on { color: var(--ink); border-color: color-mix(in oklab, var(--accent) 45%, var(--line)); }
 .ask-ico { color: var(--accent); display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex: none; border-radius: 9px; background: color-mix(in oklab, var(--accent) 16%, transparent); }
