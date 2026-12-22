@@ -1,4 +1,5 @@
 // Asesor 2: each advice card leads with a picture; words come second.
+import { restOffscreen } from "./rest-offscreen";
 import "./advisor2.css";
 import { Calculator, ChevronDown, ChevronRight, Eye, Hand, House, Lightbulb, ListX, NotebookPen, Pause, PiggyBank, Repeat, Scale, Scissors, ShoppingBag, Tags, Target, Undo2, Wallet } from "lucide-react";
 import { Fragment, useId, useMemo, useState } from "react";
@@ -354,7 +355,7 @@ export function MonthTower({ reading, income, left, openPart, onPart, more, onMo
   const [doHead, doRest] = m ? [m[1], m[2]] : [cap, ""];
   const glow = short ? 0.35 : 0.55 + Math.min(0.45, pctLeft / 60);
   return (
-    <div className={`a2-tower${short ? " is-short" : ""}`}>
+    <div ref={restOffscreen} className={`a2-tower${short ? " is-short" : ""}`}>
       <div className="a2-tower-top">
         <svg viewBox="0 0 120 210" className="a2-tower-art" aria-hidden style={{ ["--glow" as string]: glow }}>
           <defs>

@@ -124,7 +124,7 @@ export function Hint({
     // Grouped: hidden when any sibling of the group has to step aside (decided from the siblings' own checks, not from timing).
     const regroup = (e?: Event) => {
       if (!group || (e && (e as CustomEvent).detail !== group)) return;
-      const all = Array.from(document.querySelectorAll<HTMLElement>(`.hint[data-group="${group}"]`)).filter((h) => h.getClientRects().length);
+      const all = Array.from(document.querySelectorAll<HTMLElement>(`.hint[data-group="${group}"]`)).filter((h) => h.getClientRects().length && !h.closest(".is-face-away"));
       setTight(all.some((h) => h.dataset.hit !== "0"));
     };
     window.addEventListener("faro-hint-group", regroup);

@@ -50,6 +50,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.992",
+    date: "2026-12-21",
+    level: "grande",
+    topic: "asesor",
+    title: {
+      es: "Faro se mueve más rápido",
+      en: "Faro moves faster",
+    },
+    points: {
+      es: [
+        "Estudio y el Asesor ya no consumen tu teléfono mientras están quietos: cambiar entre ellos y desplazar la página cuesta mucho menos, y todo se ve igual que antes.",
+        "Las animaciones de la cabecera y del faro ahora descansan cuando no se ven o no se mueven, sin cambiar su aspecto.",
+      ],
+      en: [
+        "Studio and the Advisor no longer drain your phone while they sit still: switching between them and scrolling costs much less, and everything looks the same as before.",
+        "The header and lighthouse animations now rest when they are off screen or standing still, without changing how they look.",
+      ],
+    },
+  },
+  {
     version: "1.3.991",
     date: "2026-12-21",
     level: "grande",

@@ -127,7 +127,7 @@ function fitLoop(el: HTMLElement) {
 
 // Every amount the sweep can touch, in document order, minus the opted-out ones.
 function fitList(): HTMLElement[] {
-  return [...document.querySelectorAll<HTMLElement>(FIT)].filter((el) => !el.closest("[data-nofit]"));
+  return [...document.querySelectorAll<HTMLElement>(FIT)].filter((el) => !el.closest("[data-nofit], .is-face-away"));
 }
 
 // Reads-only candidacy, exactly the checks fitOne ran before its loop: visible,

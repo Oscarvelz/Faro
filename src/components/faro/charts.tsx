@@ -290,12 +290,17 @@ export function StudyStack({ children }: { children: ReactNode }) {
       };
       const kids = items(root).filter((el) => !el.classList.contains("pack-fill") && el.getBoundingClientRect().height > 0);
       for (const el of kids) {
-        if (el.style.getPropertyPriority("order") !== "important") el.dataset.ord = el.style.order || getComputedStyle(el).order || "0";
+        if (el.style.getPropertyPriority("order") !== "important") {
+          const ord = el.style.order || getComputedStyle(el).order || "0";
+          if (el.dataset.ord !== ord) el.dataset.ord = ord;
+        }
       }
       if (!pack) {
         balanced = false;
         unghost();
-        root.classList.remove("is-land-pack");
+        // Only when it is there: classList.remove() rewrites the attribute even when the class is absent, and that write
+        // woke this component's own observer (and the document-wide amount fitter) on every frame, for ever.
+        if (root.classList.contains("is-land-pack")) root.classList.remove("is-land-pack");
         root.style.removeProperty("--pack-h");
         for (const el of kids) {
           if (el.style.getPropertyPriority("order") === "important" && el.dataset.ord) el.style.setProperty("order", el.dataset.ord);
@@ -432,7 +437,19 @@ export function StudyStack({ children }: { children: ReactNode }) {
     // restack: sizes changed (RO) or cards came/went (MO); the column choice waits until nothing has resized for SETTLE ms.
     let wantFull = false;
     let wantGlide = false;
-    const run = () => { const full = wantFull; const glide = wantGlide; wantFull = false; wantGlide = false; apply(full, glide); };
+    // Declared before `run` uses it; created below, once `arm` exists.
+    let mo: MutationObserver | null = null;
+    let waiting = false;
+    const run = () => {
+      // Estudio stays mounted while the Asesor shows. Measuring it then would lay out a page nobody sees, so the last places
+      // are kept and the work waits for "faro-face-shown".
+      if (root.closest(".is-face-away")) { waiting = true; return; }
+      waiting = false;
+      const full = wantFull; const glide = wantGlide; wantFull = false; wantGlide = false;
+      apply(full, glide);
+      // What apply() just wrote is not news. Anything else queued was delivered before this frame began.
+      mo?.takeRecords();
+    };
     const restack = (settle: boolean, now = false) => {
       cancelAnimationFrame(frame);
       const w = window.innerWidth;
@@ -479,9 +496,11 @@ export function StudyStack({ children }: { children: ReactNode }) {
       seen = now;
       restack(false);
     };
-    const mo = new MutationObserver(arm);
+    mo = new MutationObserver(arm);
     mo.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"] });
     window.addEventListener("resize", watch);
+    const onShown = () => { if (waiting) restack(true, true); };
+    window.addEventListener("faro-face-shown", onShown);
     arm();
     // Late content (charts sizing themselves) is checked once more shortly after Estudio opens.
     const late = [700, 1600].map((ms) => window.setTimeout(() => { if (!frozen) { wantFull = true; cancelAnimationFrame(frame); frame = requestAnimationFrame(run); } }, ms));
@@ -492,8 +511,9 @@ export function StudyStack({ children }: { children: ReactNode }) {
       document.removeEventListener("pointerdown", onTap, true);
       document.removeEventListener("keydown", onTap, true);
       ro.disconnect();
-      mo.disconnect();
+      mo?.disconnect();
       window.removeEventListener("resize", watch);
+      window.removeEventListener("faro-face-shown", onShown);
     };
   }, []);
   return (
