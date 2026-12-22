@@ -7499,3 +7499,39 @@ C3658, C3703 y C3852; ninguna cifra falsa y ninguna respuesta
 verdadera de la base se pierde). Corrida de la casa 7.778 pruebas, con solo los dos especímenes
 adjudicados de la base (captura882 y el «todo» de frontera), y
 el conteo de tipos en cero. Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1006 — EL RANKING Y LAS COMPARACIONES (Paso 3, frente del cubo 2, cuarto corte)
+
+El cuarto corte del frente del cubo 2, construido y medido en
+la silla del Constructor (acta ACTA-ASIENTO-RANKING.md, árbol
+arbol-ranking sobre el árbol del desglose) y compuesto en
+Canon: dos archivos con las huellas del acta (el ask2 y la
+batería nueva, 7 de 7). Una sola puerta temprana tras la del
+desglose, sin guardar nada nuevo, que completa la familia en
+tres ramas: el gasto más grande solo donde la casa calla o
+sirve otro dato, con el alcance de categoría resuelto en los
+dos idiomas y sin forzar nunca el global; la categoría
+superlativa servida del lector del desglose (la que más se
+llevó en el período, con el año en curso y el mes nombrado
+como períodos propios, y la que más creció contra el período
+anterior); y la deuda más grande en inglés por la familia
+ranking, espejo de la que el español ya sirve. Las curas que
+la medición cazó en el acto quedan nombradas en el acta (la
+puerta quedó reducida a llenar huecos, no a repintar servicios;
+la cesión por subclase nombrada; el alcance por medio de pago
+cede porque el libro no guarda el medio por línea; el segundo
+puesto cede entero a composición). El par de campo: 19 filas
+distintas de 4.939 adjudicadas una por una en el acta (8
+ganancias, 6 servicios con el alcance nombrado sin cambiar
+cifra, 2 variantes con el mismo dato, 2 variantes neutras y 1
+costo declarado de composición, C3891), con la divergencia de
+C4119 declarada para la adjudicación del Corredor: la categoría
+del año es Casa en las dos respuestas, pero la base sirve
+$12,145.89 y esta puerta $12,045.89; la cifra de esta puerta es
+la suma con el predicado de gasto de la casa verificada por
+dos caminos, y queda nombrada como divergencia entre dos
+lectores de la casa, no como cifra falsa de ninguno. Ninguna
+respuesta verdadera de la base se pierde. Corrida de la casa
+7.785 pruebas, con solo los dos especímenes adjudicados de la
+base (captura882 y el «todo» de frontera), y el conteo de
+tipos en cero. Novedades: nota menor con el tema del Asesor.
