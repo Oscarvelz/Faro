@@ -7466,3 +7466,36 @@ parciales; ninguna respuesta verdadera de la base se pierde).
 Corrida de la casa 7.772 pruebas, con solo los dos especímenes
 adjudicados de la base (captura882 y el «todo» de frontera), y
 el conteo de tipos en cero. Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1005 — EL DESGLOSE EN QUÉ SE FUE (Paso 3, frente del cubo 2, tercer corte)
+
+El tercer corte del frente del cubo 2, construido y medido en
+la silla del Constructor (acta ACTA-ASIENTO-DESGLOSE.md, árbol
+arbol-desglose sobre el árbol de vencimientos) y compuesto en
+Canon: tres archivos con las huellas del acta (el ask2, la
+batería nueva 6 de 6 y la clasificación del agregador nuevo en
+el censo de ola12). Una sola puerta temprana tras la de
+vencimientos, sin guardar nada nuevo: su lector suma el gasto
+por categoría con el predicado de la casa, de modo que las
+partes suman el total que la casa ya sirve para el período, no
+una cuenta paralela. Sirve el desglose de este mes, el mes
+pasado, esta semana, la semana pasada, este trimestre o la
+quincena pasada (sin período nombrado, el mes en curso): el
+total y las categorías de mayor a menor, las cinco primeras y
+el resto agrupado, o exactamente las pedidas; sin gasto en el
+período se dice y no se inventan partes. Sirve también la
+comparación: dónde creció el gasto contra el mes anterior, con
+sus dos cifras y su diferencia. Las cesiones quedan medidas
+por la suite de la casa y nombradas en el acta: el presente es
+del relator, la comparación de dos categorías nombradas es de
+comparar, la fuente nombrada cede a su frente, la exclusión de
+partidas cede entera a su familia y el grano de un día al suyo.
+El par de campo enciende respuestas por diseño: 35 filas
+distintas de 4.939 adjudicadas una por una en el acta (25
+ganancias plenas, 2 con el dato pedido dentro del desglose, 1
+de composición vecina, 3 parciales declaradas y 4 costos
+declarados de la especie del frente de composición, C3555,
+C3658, C3703 y C3852; ninguna cifra falsa y ninguna respuesta
+verdadera de la base se pierde). Corrida de la casa 7.778 pruebas, con solo los dos especímenes
+adjudicados de la base (captura882 y el «todo» de frontera), y
+el conteo de tipos en cero. Novedades: nota menor con el tema del Asesor.
