@@ -590,6 +590,14 @@ html:is([data-theme="oscuro"], [data-theme="oled"], [data-theme="naturaleza"], [
 .bk-acct.is-sub .bk-acct-name { font-weight: 560; font-size: .94rem; }
 .bk-acct.is-off { min-height: 38px; }
 .bk-acct.is-off .bk-acct-name { color: var(--faint); font-weight: 560; }
+/* El saldo declarado (Paso 3, corte SALDOS, 2026-12-22): su lectura
+ * vigente en la fila de la cuenta y su puerta en el editor. */
+.bk-saldo { color: var(--muted); }
+.bk-saldo-form { display: grid; gap: 8px; padding: 10px 0 2px; }
+.bk-saldo-last { margin: 0; color: var(--muted); font-size: .86rem; }
+.bk-saldo-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bk-saldo-row .field.num { flex: 1 1 110px; min-width: 0; }
+.bk-saldo-row .field[type="date"] { flex: 0 1 auto; }
 .bk-acct.is-off .bk-sub-dot { margin-left: 11px; }
 .bk-accts .bk-acct:last-child { border-bottom: 0; }
 .bk-acct-edit { list-style: none; padding: 4px 0 12px; border-bottom: 1px solid color-mix(in oklab, var(--fg) 7%, transparent); }

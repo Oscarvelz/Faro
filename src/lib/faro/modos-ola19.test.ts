@@ -374,6 +374,7 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   "components/faro/bank-settings.tsx|commit|archiveAccount|archiveAccount+withBook+ensureAccounts": ["aterrizaje", 1],
   "components/faro/bank-settings.tsx|commit|archiveBank|archiveBank+withBook+ensureAccounts": ["aterrizaje", 1],
   "components/faro/bank-settings.tsx|commit|editAccount|editAccount+ensureAccounts": ["aterrizaje", 1],
+  "components/faro/bank-settings.tsx|commit|anotarSaldo|anotarSaldo": ["aterrizaje", 1],
   "components/faro/bank-settings.tsx|commit|restoreAccount|restoreAccount+withBook+ensureAccounts": ["aterrizaje", 1],
   "components/faro/bank-settings.tsx|commit|restoreBank|restoreBank+withBook+ensureAccounts": ["aterrizaje", 1],
   "components/faro/bank-settings.tsx|commit|withBook|withBook+ensureAccounts": ["aterrizaje", 5],

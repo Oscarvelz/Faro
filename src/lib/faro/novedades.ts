@@ -50,6 +50,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1001",
+    date: "2026-12-22",
+    level: "grande",
+    topic: "imp-saldo-declarado",
+    title: {
+      es: "El saldo que tu banco declara",
+      en: "The balance your bank states",
+    },
+    points: {
+      es: [
+        "Tu Asesor ahora puede decirte cuánto dice tu banco que hay en una cuenta cuando anotas el saldo que el banco muestra: te dice si cuadra con tu libro y por cuánto no, y cuánto hay hoy contando desde esa lectura.",
+        "En el editor de cada cuenta tienes la puerta «Anotar saldo»: escribes el saldo que muestra tu banco y su día, y la fila de la cuenta nombra la lectura vigente.",
+      ],
+      en: [
+        "Your Advisor can now tell you how much your bank says is in an account when you write down the balance the bank shows: it tells you whether it matches your book and by how much it does not, and how much there is today counting from that reading.",
+        "In each account's editor you have the “Record balance” door: you write the balance your bank shows and its day, and the account's row names the current reading.",
+      ],
+    },
+  },
+  {
     version: "1.3.1000",
     date: "2026-12-22",
     level: "menor",

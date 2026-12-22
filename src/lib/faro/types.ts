@@ -539,6 +539,21 @@ export type CreditCard = {
   archivedOn?: string;
 };
 
+/** El saldo declarado de una cuenta (Paso 3, corte SALDOS, 2026-12-22): una lectura del saldo que el
+ * banco muestra en una cuenta que no es tarjeta, con la misma forma que la casa guarda para las
+ * tarjetas (CardSnap) estirada a toda cuenta — el modelo sellado del Círculo ❄️ (duet/modelo-saldos).
+ * Una lectura no es un movimiento: ancla la cuenta en su día y no suma por la vía de los movimientos.
+ * `balanceMinor` lleva su signo tal como el banco lo da (una cuenta puede declarar negativo).
+ * El origen viaja en la forma real (foto o manual), como en las tarjetas. */
+export type AccountSnap = {
+  /** Day the reading is for (YYYY-MM-DD) and when it was saved (ISO). */
+  on: string;
+  at: string;
+  balanceMinor: number;
+  currency: Currency;
+  src: "shot" | "manual";
+};
+
 /** Someone the user spends on (gifts). Entered by hand; money lives in normal lines tagged with personId. */
 export type OccasionKind = "anniversary" | "mother" | "father" | "christmas" | "graduation" | "saint" | "custom";
 /** A yearly date. `kind` names a preset; "custom" uses `label`. Old data has no kind (read as custom or a matching preset). */
@@ -1283,6 +1298,14 @@ export type LedgerState = {
    * sobres para que un borrado para siempre no se lleve la historia.
    * Ausente en libros viejos = ningún hecho. */
   envelopeEvents?: EnvelopeEvent[];
+  /** Las lecturas del saldo declarado de las cuentas (Paso 3, corte
+   * SALDOS, 2026-12-22): por id de cuenta del catálogo, sus AccountSnap
+   * en orden de escritura, guardadas para siempre como las de tarjeta.
+   * Viven fuera de months: ningún total los lee; su cuenta es la del
+   * lector de saldos (saldos/). Ausente en libros viejos = ninguna
+   * lectura: el destino sigue sin existir para ese libro. Viaja con el
+   * libro (D1). */
+  accountSnaps?: Record<string, AccountSnap[]>;
   revision: number;
   updatedAt: string;
 };

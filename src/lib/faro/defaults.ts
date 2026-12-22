@@ -1131,6 +1131,20 @@ export function isLedgerDeep(x: unknown): x is LedgerState {
   // libro entero a cuarentena.
   if (s.envelopes !== undefined && !Array.isArray(s.envelopes)) return false;
   if (s.envelopeEvents !== undefined && !Array.isArray(s.envelopeEvents)) return false;
+  // accountSnaps (el saldo declarado de las cuentas, Paso 3 corte
+  // SALDOS, 2026-12-22): si está, es un objeto de listas de lecturas —
+  // cada lectura con su día como cadena, su saldo como número finito y
+  // su moneda como cadena, que son los campos que el lector de saldos
+  // desreferencia sin red. Su ausencia es forma vieja, válida.
+  if (s.accountSnaps !== undefined) {
+    if (!isObjD(s.accountSnaps)) return false;
+    for (const lista of Object.values(s.accountSnaps as Record<string, unknown>)) {
+      if (!Array.isArray(lista)) return false;
+      for (const snap of lista as unknown[]) {
+        if (!isObjD(snap) || !isStrD(snap.on) || !isFinD(snap.balanceMinor) || !isStrD(snap.currency)) return false;
+      }
+    }
+  }
   if (s.imports !== undefined) {
     if (!isObjD(s.imports)) return false;
     if (!Array.isArray(s.imports.sources) || !Array.isArray(s.imports.rules) || !isObjD(s.imports.maps)) return false;

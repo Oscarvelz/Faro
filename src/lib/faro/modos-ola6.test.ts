@@ -252,10 +252,11 @@ describe("ola6 · los temas re-asentados viven en el modo de su función", () =>
     // ENMIENDA SOBRES (1.3.948): nace «sobres» en Esencial (su función es study.budgets — el pliegue de Estudio). 143 · 114 · 132 sobre 389.
     // ENMIENDA 1.3.969: nacen «presupuesto-fila» en Esencial (declarado; su función es central.budgets — la fila de la tarjeta) y «f-tipo-clase» leído Esencial (su capítulo es el del formulario de la línea, junto a sus hermanas f-). 145 · 114 · 132 sobre 391.
     // ENMIENDA 1.3.984: nace «dia-en-breve» en Esencial (declarado; su función es settings.resumen-dia — su pliegue de Ajustes). 146 · 114 · 132 sobre 392.
-    assert.equal(MANUAL_TOPICS.length, 392);
+    // ENMIENDA SALDOS (2026-12-22): nace «imp-saldo-declarado» en Completo (declarado; su función es settings.bank-sources — la ficha de la cuenta, como sus hermanas imp-tarjeta). 146 · 114 · 133 sobre 393.
+    assert.equal(MANUAL_TOPICS.length, 393);
     assert.equal(count("esencial"), 146);
     assert.equal(count("ritmo"), 114);
-    assert.equal(count("completo"), 132);
+    assert.equal(count("completo"), 133);
   });
 });
 

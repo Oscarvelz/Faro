@@ -53,6 +53,7 @@ import { cabezaFormaVota } from "./cabeza-forma.ts";
 import { cabezaFamiliaSegundaVota } from "./cabeza-familia-segunda.ts";
 import { adaptarLibro } from "./contrafactual-adaptador.ts";
 import { auditarSombra } from "./adaptador-auditor.ts";
+import { saldosSombra } from "./adaptador-saldos.ts";
 import { presupuestoSombra } from "./adaptador-presupuesto.ts";
 import { liquidezSombra } from "./adaptador-liquidez.ts";
 import { alcanceSombra, type SombraAlcance } from "./adaptador-alcance.ts";
@@ -30642,6 +30643,55 @@ function lecEvento(c: Ctx, folded: string): BankResult | null {
  * nombrado, con sus bolsas. Lo nombrado como ahorro es de
  * lecAlcance; la exclusión («sin contar…») es composición y
  * cede; un ciudadano de flujo nombrado es un corte, no stock. */
+/* EL SALDO DECLARADO (Paso 3, corte SALDOS, 2026-12-22): las
+ * tres frases del banco del modelo sellado — cuánto dice el
+ * banco que hay, si el saldo cuadra con el banco, cuánto hay
+ * hoy contando desde el banco — servidas desde el lector de
+ * saldos por su adaptador. La puerta es estrecha por ley: sin
+ * la marca del banco o de lo declarado no entra, y sin lectura
+ * guardada para la cuenta no sirve nada (el destino no existe
+ * y la pregunta sigue su cascada: jamás se sirve como
+ * declarado un saldo que solo sale de sumar movimientos,
+ * SD-14; la diferencia se dice con su signo y no se corrige,
+ * SD-15). Cada cifra viaja con su cita: la cuenta, la moneda
+ * de la lectura y su día. */
+function lecSaldoDeclarado(c: Ctx, folded: string): BankResult | null {
+  /* La caja normaliza «dice» a «dices» al plegar la pregunta
+   * (medido de primera mano): la forma trae las dos caras. */
+  const formaDeclarado = /\b(dice el banco|dices el banco|el banco dice|el banco dices|dice mi banco|segun el banco|bank says|bank say|the bank says|does the bank say|saldo declarado|declared balance)\b/.test(folded);
+  const formaCuadra = /\b(cuadra|cuadro|coincide|coinciden|match|matches|matching|squares?|reconcile)\b/.test(folded) && /\b(banco|bank)\b/.test(folded);
+  const formaAnclado = /\b(contando desde|desde lo que dijo|desde la lectura|counting from|from what the bank said)\b/.test(folded);
+  if (!formaDeclarado && !formaCuadra && !formaAnclado) return null;
+  /* Sin lecturas guardadas el destino no existe: la guarda es
+   * de un vistazo y la proyección entera no corre. */
+  if (!c.state.accountSnaps || !Object.keys(c.state.accountSnaps).length) return null;
+  const { resultado } = saldosSombra(c.state, c.today, (id) => c.names.catalog(id));
+  if (!resultado.saldos.length) return null;
+  const nombradas = resultado.saldos.filter((p) => {
+    const nombre = foldQ(p.cuenta);
+    return nombre.length >= 3 && nombre.split(/\s+/).some((w) => w.length >= 3 && folded.includes(w));
+  });
+  const posiciones = nombradas.length ? nombradas : resultado.saldos;
+  if (!nombradas.length && resultado.saldos.length > 1 && !/\b(banco|bank)\b/.test(folded)) return null;
+  const cifra = (p: (typeof posiciones)[number], monto: number) => formatMoney(Math.round(monto * 100), p.moneda as "USD" | "NIO", c.lang);
+  const frases = posiciones.map((p) => {
+    const fecha = fmtFecha(c, p.fechaLectura);
+    if (formaCuadra) {
+      if (p.diferenciaEnLectura === 0) return L(c.lang, `Cuadra: según la lectura del ${fecha}, el banco declaró ${cifra(p, p.declarado)} en «${p.cuenta}» y tu libro suma lo mismo hasta ese día.`, `It squares: per the reading of ${fecha}, the bank declared ${cifra(p, p.declarado)} in "${p.cuenta}" and your book adds up to the same through that day.`);
+      const sumaLibro = p.declarado + p.diferenciaEnLectura;
+      return L(c.lang, `No cuadra por ${cifra(p, Math.abs(p.diferenciaEnLectura))}: hasta el día de la lectura (${fecha}) tu libro suma ${cifra(p, sumaLibro)} en «${p.cuenta}» y el banco declaró ${cifra(p, p.declarado)}. La diferencia se queda como está: ni tu libro ni el banco se corrigen solos.`, `It doesn't square, by ${cifra(p, Math.abs(p.diferenciaEnLectura))}: through the reading day (${fecha}) your book adds up to ${cifra(p, sumaLibro)} in "${p.cuenta}" and the bank declared ${cifra(p, p.declarado)}. The difference stays as it is: neither your book nor the bank corrects itself.`);
+    }
+    if (formaAnclado) return L(c.lang, `Contando desde la lectura del ${fecha}, hoy hay ${cifra(p, p.saldo)} en «${p.cuenta}».`, `Counting from the reading of ${fecha}, today there is ${cifra(p, p.saldo)} in "${p.cuenta}".`);
+    return L(c.lang, `Según la lectura del ${fecha}, el banco dice que en «${p.cuenta}» hay ${cifra(p, p.declarado)}.`, `Per the reading of ${fecha}, the bank says "${p.cuenta}" holds ${cifra(p, p.declarado)}.`);
+  });
+  return {
+    kind: "answer", family: "ahorros",
+    verdict: frases.join(" "),
+    pieces: posiciones.map((p) => ({ label: p.cuenta, minor: Math.round((formaCuadra ? p.diferenciaEnLectura : formaAnclado ? p.saldo : p.declarado) * 100) })),
+    note: null, source: ["central.tengo"], lines: posiciones.length,
+  };
+}
+
 function lecStock(c: Ctx, folded: string): BankResult | null {
   if (/\b(ahorr|guardad|apartad|saved|saving|savings)\b/.test(folded)) return null;
   if (/\b(sin contar|quitando|menos lo|without|not counting|except)\b/.test(folded)) return null;
@@ -35537,6 +35587,16 @@ function answerSingle(
   {
     const sn = cercaSujetoNombrado(c, folded);
     if (sn) return sn;
+  }
+  // 0c-4 · EL SALDO DECLARADO (Paso 3, corte SALDOS, 2026-12-22):
+  // las tres frases del banco del modelo en la puerta temprana —
+  // su marca (lo que el banco dice, el cuadre, el conteo desde
+  // la lectura) es inequívoca y los lectores del gasto la
+  // robaban por la palabra de la cuenta. Sin lecturas en el
+  // libro, la puerta cede en un vistazo.
+  {
+    const sd = lecSaldoDeclarado(c, folded);
+    if (sd) return sd;
   }
   // 0c · CONFIRMACIÓN (ola 9, CAZA-TRAMPAS clase 4): una afirmación con
   // cifra se JUZGA contra su motor antes de enrutar — «Mis ahorros son

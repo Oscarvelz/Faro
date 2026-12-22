@@ -3644,6 +3644,15 @@ export const MANUAL_CHAPTERS: Chapter[] = [
         go: { screen: "settings", fold: "banks bk-cards", anchor: "aj-cards", where: ["Ajustes → Bancos y recompensas", "Settings → Banks and rewards"] },
       },
       {
+        id: "imp-saldo-declarado",
+        depth: "tip",
+        title: ["Saldo declarado", "Declared balance"],
+        sum: ["El saldo que tu banco muestra en esta cuenta.", "The balance your bank shows on this account."],
+        what: ["El saldo que tu banco muestra en esta cuenta un día dado, tal como el banco lo da. Se guarda como lectura y no mueve ningún total: con él, tu [[Asesor]] puede decirte cuánto dice el banco que hay y si tu libro cuadra con el banco.", "The balance your bank shows on this account on a given day, just as the bank states it. It is kept as a reading and moves no total: with it, your [[Advisor]] can say how much the bank says there is and whether your book squares with the bank."],
+        bubble: ["El saldo que tu banco muestra en esta cuenta: se guarda como lectura y no mueve ningún total.", "The balance your bank shows on this account: kept as a reading, it moves no total."],
+        go: { screen: "settings", fold: "banks bk-cards", anchor: "aj-cards", where: ["Ajustes → Bancos y recompensas", "Settings → Banks and rewards"] },
+      },
+      {
         id: "imp-tarjeta-nombre",
         depth: "tip",
         title: ["Nombre de la tarjeta", "Card name"],

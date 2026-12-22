@@ -6,7 +6,10 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Note } from "./finish";
 import { Archive, BadgeCheck, Check, ChevronDown, Pencil, Plus, RotateCcw, Trash2, X } from "lucide-react";
 import { DEFAULT_SOURCES, ISSUERS, acctColor, acctKindWord, archiveBank, bankGroups, editAccount, isDefaultAcct, restoreBank, type Acct, type BankGroup, restoreDefaultAccounts, REWARD_CLASSES, accounts, addAccount, archiveAccount, classOfLabel, importBook, newBonus, rcLabel, restoreAccount, rowApplies, targets, withBook, type Target } from "@/lib/faro/bankbook";
-import type { AcctKind, BankSource, BonusRow } from "@/lib/faro/types";
+import type { AccountSnap, AcctKind, BankSource, BonusRow, Currency } from "@/lib/faro/types";
+import { anotarSaldo, lecturasDeCuenta } from "@/lib/faro/saldos-libro";
+import { formatMoney } from "@/lib/faro/money";
+import { todayIso } from "@/lib/faro/loans";
 import { FieldTip } from "./ui";
 import { useFaro } from "./provider";
 import { Hint } from "./hint";
@@ -113,9 +116,20 @@ export default function BankSettings() {
   );
   const editor = (a: Acct) => editing === a.id ? (
     <li key={`ed-${a.id}`} className="bk-acct-edit">
-      <EditAcct lang={lang} a={a} onCancel={() => setEditing(null)} onSave={(p) => { commit((s) => editAccount(s, a.id, p), p.name || a.name); setEditing(null); }} />
+      <EditAcct lang={lang} a={a} snaps={lecturasDeCuenta(state, a.id)} onAnotar={(snap) => commit((s) => anotarSaldo(s, a.id, snap), L(lang, `Saldo de ${a.name}`, `${a.name} balance`))} onCancel={() => setEditing(null)} onSave={(p) => { commit((s) => editAccount(s, a.id, p), p.name || a.name); setEditing(null); }} />
     </li>
   ) : null;
+  /* EL SALDO DECLARADO EN LA FILA (Paso 3, corte SALDOS, 2026-12-22):
+   * la lectura vigente de la cuenta (la última con fecha en o antes
+   * de hoy) se nombra bajo su nombre, con su cifra y su día — el
+   * destino se ve donde la cuenta vive, sin abrir el editor. */
+  const saldoVigente = (a: Acct) => {
+    const hoy = todayIso();
+    const vigentes = lecturasDeCuenta(state, a.id).filter((s) => s.on <= hoy);
+    if (!vigentes.length) return null;
+    const u = vigentes[vigentes.length - 1];
+    return <small className="bk-saldo">{L(lang, "Saldo declarado", "Declared balance")}: {formatMoney(u.balanceMinor, u.currency, lang)} · {u.on}</small>;
+  };
   return (
     <div className={`bk-set${manage ? " is-manage" : ""}`}>
       <BkFold id="bk-rewards" open={bkOpen.rewards} onToggle={() => setBkOpen((f) => ({ ...f, rewards: !f.rewards }))} head={(
@@ -184,7 +198,7 @@ export default function BankSettings() {
           if (g.accts.length === 1) return [
             <li key={lead.id} className="bk-acct" data-test="bk-acct">
               <BankMark a={lead} />
-              <span className="bk-acct-name">{rowName(g, lead) !== lead.name ? <b>{g.name}</b> : <span>{lead.name}</span>}<em className="bk-kind">{kindChip(lead.kind)}</em></span>
+              <span className="bk-acct-name">{rowName(g, lead) !== lead.name ? <b>{g.name}</b> : <span>{lead.name}</span>}<em className="bk-kind">{kindChip(lead.kind)}</em>{saldoVigente(lead)}</span>
               {acts(lead)}
             </li>,
             editor(lead),
@@ -198,7 +212,7 @@ export default function BankSettings() {
             ...g.accts.flatMap((a) => a.off ? [ghost(a, () => back(a), <i className="bk-sub-dot" aria-hidden />, rowName(g, a))] : [
               <li key={a.id} className="bk-acct is-sub" data-test="bk-acct">
                 <i className="bk-sub-dot" aria-hidden />
-                <span className="bk-acct-name"><span>{rowName(g, a)}</span>{rowName(g, a).toLowerCase() === kindChip(a.kind).toLowerCase() ? null : <em className="bk-kind">{kindChip(a.kind)}</em>}</span>
+                <span className="bk-acct-name"><span>{rowName(g, a)}</span>{rowName(g, a).toLowerCase() === kindChip(a.kind).toLowerCase() ? null : <em className="bk-kind">{kindChip(a.kind)}</em>}{saldoVigente(a)}</span>
                 {acts(a)}
               </li>,
               editor(a),
@@ -363,7 +377,7 @@ function ColorPoint({ lang, value, onPick }: { lang: string; value: string; onPi
  * editadas a mano sin preguntar: la pregunta es cerrada y las dos
  * salidas guardan la tarjeta. Una clave desconocida no muestra nada
  * y no rompe nada. */
-function EditAcct({ lang, a, onCancel, onSave }: { lang: string; a: Acct; onCancel: () => void; onSave: (p: { name?: string; color?: string | null; bank?: string; product?: string | null; rates?: Record<string, number> }) => void }) {
+function EditAcct({ lang, a, snaps, onAnotar, onCancel, onSave }: { lang: string; a: Acct; snaps?: AccountSnap[]; onAnotar?: (snap: AccountSnap) => void; onCancel: () => void; onSave: (p: { name?: string; color?: string | null; bank?: string; product?: string | null; rates?: Record<string, number> }) => void }) {
   const [name, setName] = useState(a.name);
   const [color, setColor] = useState(acctColor(a));
   const [bank, setBank] = useState(a.bank);
@@ -371,6 +385,25 @@ function EditAcct({ lang, a, onCancel, onSave }: { lang: string; a: Acct; onCanc
   const [catalog, setCatalog] = useState(false);
   const [askRates, setAskRates] = useState<CardProduct | null>(null);
   const [rates, setRates] = useState<Record<string, number> | null>(null);
+  /* ANOTAR SALDO (Paso 3, corte SALDOS, 2026-12-22): la puerta del
+   * saldo declarado en el editor de la cuenta — el saldo que el banco
+   * muestra, su fecha puesta en hoy y cambiable, y su moneda. La
+   * lectura se guarda para siempre, como las de tarjeta; su origen
+   * por esta puerta es manual. */
+  const [saldoTxt, setSaldoTxt] = useState("");
+  const [saldoDia, setSaldoDia] = useState(todayIso());
+  const [saldoMoneda, setSaldoMoneda] = useState<Currency>("USD");
+  const saldoMinor = (() => {
+    const t = saldoTxt.replace(/[$\s]/g, "").replace(/,(?=\d{3}(\D|$))/g, "").replace(",", ".");
+    if (!t || t === "-" || t === ".") return null;
+    const n = Number(t);
+    return Number.isFinite(n) ? Math.round(n * 100) : null;
+  })();
+  const anotar = () => {
+    if (saldoMinor === null || !onAnotar) return;
+    onAnotar({ on: saldoDia || todayIso(), at: new Date().toISOString(), balanceMinor: saldoMinor, currency: saldoMoneda, src: "manual" });
+    setSaldoTxt("");
+  };
   const takeProd = (x: CardProduct) => { setCatalog(false); setProd(x); if (a.mine) setBank(x.bank); setAskRates(x); };
   const save = () => onSave({ ...(name.trim() && name.trim() !== a.name ? { name: name.trim() } : {}), ...(color !== acctColor(a) ? { color } : {}), ...(a.mine && bank !== a.bank ? { bank } : {}),
     ...((prod?.key ?? null) !== (productOf(a.product)?.key ?? null) ? { product: prod ? prod.key : null } : {}), ...(rates ? { rates } : {}) });
@@ -401,6 +434,18 @@ function EditAcct({ lang, a, onCancel, onSave }: { lang: string; a: Acct; onCanc
           ) : <button type="button" className="btn secondary" data-test="bk-catalog-open" onClick={() => setCatalog(true)}><BadgeCheck aria-hidden />{prod ? L(lang, "Cambiar tarjeta verificada", "Change verified card") : L(lang, "Elegir tarjeta verificada", "Choose a verified card")}</button>}
         </>
       )) : null}
+      {onAnotar ? (
+        <div className="bk-saldo-form" data-test="bk-saldo-form">
+          <span className="lab-head">{L(lang, "Saldo declarado", "Declared balance")}<FieldTip topic="imp-saldo-declarado" /></span>
+          {snaps?.length ? <p className="bk-saldo-last">{L(lang, "Última lectura", "Latest reading")}: {formatMoney(snaps[snaps.length - 1].balanceMinor, snaps[snaps.length - 1].currency, lang === "en" ? "en" : "es")} · {snaps[snaps.length - 1].on}</p> : null}
+          <div className="bk-saldo-row">
+            <input className="field num" inputMode="decimal" value={saldoTxt} placeholder="0.00" aria-label={L(lang, "Saldo que muestra el banco", "Balance the bank shows")} onChange={(e) => setSaldoTxt(e.target.value)} />
+            <ThemeSelect value={saldoMoneda} onChange={(v) => setSaldoMoneda(v as Currency)} options={[{ value: "USD", label: "USD" }, { value: "NIO", label: "NIO" }]} />
+            <input className="field" type="date" value={saldoDia} aria-label={L(lang, "Día de la lectura", "Reading day")} onChange={(e) => setSaldoDia(e.target.value)} />
+            <button type="button" className="btn" disabled={saldoMinor === null} onClick={anotar}>{L(lang, "Anotar saldo", "Note balance")}</button>
+          </div>
+        </div>
+      ) : null}
       <div className="ah-actions bk-edit-acts">
         <button type="button" className="btn secondary" onClick={onCancel}>{L(lang, "Cancelar", "Cancel")}</button>
         <button type="button" className="btn" data-test="bk-edit-save" onClick={save}>{L(lang, "Guardar", "Save")}</button>
