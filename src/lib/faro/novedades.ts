@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1005",
+    date: "2026-12-22",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "En qué se fue tu dinero, por categorías",
+      en: "Where your money went, by category",
+    },
+    points: {
+      es: [
+        "Tu Asesor ahora te dice en qué se fue tu dinero: el desglose por categorías de este mes, de la semana, del trimestre o de la quincena, con el total y cada monto, y también dónde gastaste más que el mes pasado y por cuánto.",
+      ],
+      en: [
+        "Your Advisor now tells you where your money went: the breakdown by category for this month, the week, the quarter or the last two weeks, with the total and each amount, and also where you spent more than last month and by how much.",
+      ],
+    },
+  },
+  {
     version: "1.3.1004",
     date: "2026-12-22",
     level: "menor",

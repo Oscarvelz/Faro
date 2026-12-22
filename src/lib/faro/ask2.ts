@@ -30996,6 +30996,146 @@ function lecVencimientos(c: Ctx, folded: string): BankResult | null {
   return null;
 }
 
+/* ── EL DESGLOSE EN QUÉ SE FUE (Paso 3, frente del cubo 2,
+ * tercer corte, 2026-12-22) ─────────────────────────────────────
+ * La pregunta por las partes: en qué se fue el dinero de un
+ * período, por categoría, con el predicado de gasto de la casa
+ * (isSpendLine + inView), de modo que las partes suman el total
+ * que la casa ya sirve para ese período. Formas: el desglose de
+ * un período (este mes, el pasado, esta semana, la pasada, el
+ * trimestre, la quincena pasada; sin período, el mes en curso),
+ * la forma de las categorías más grandes, y la comparación
+ * (dónde creció contra el período anterior). Frontera: el rastro
+ * de una fuente nombrada (el sueldo, la remesa) NO entra — el
+ * libro no marca cada salida con la entrada que la pagó — y el
+ * grano de un día es de su familia; con fuente nombrada y sin
+ * período, esta puerta cede. */
+function sumarDiasVenc(iso: string, n: number): string {
+  const d = new Date(`${iso}T12:00:00`);
+  d.setDate(d.getDate() + n);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+type PeriodoDesg = { etiqueta: string; etiquetaEn: string; desde: string; hasta: string; meses: string[] };
+
+function periodoDesglose(c: Ctx, folded: string): PeriodoDesg {
+  const hoy = c.today;
+  const key = c.key;
+  const [ay, am] = key.split("-").map(Number);
+  const mesDe = (y: number, m: number) => `${y}-${String(m).padStart(2, "0")}`;
+  const prevKey = am === 1 ? mesDe(ay - 1, 12) : mesDe(ay, am - 1);
+  const dow = new Date(`${hoy}T12:00:00`).getDay();
+  const lunes = sumarDiasVenc(hoy, -((dow + 6) % 7));
+  if (/\b(esta semana|this week)\b/.test(folded)) return { etiqueta: "esta semana", etiquetaEn: "this week", desde: lunes, hasta: hoy, meses: [key] };
+  if (/\b(semana pasada|last week)\b/.test(folded)) return { etiqueta: "la semana pasada", etiquetaEn: "last week", desde: sumarDiasVenc(lunes, -7), hasta: sumarDiasVenc(lunes, -1), meses: [prevKey, key] };
+  if (/\b(quincena pasada|last pay period)\b/.test(folded)) {
+    if (Number(hoy.slice(8, 10)) > 15) return { etiqueta: "la quincena pasada", etiquetaEn: "last pay period", desde: `${key}-01`, hasta: `${key}-15`, meses: [key] };
+    const ultimo = new Date(ay, am - 1, 0).getDate();
+    return { etiqueta: "la quincena pasada", etiquetaEn: "last pay period", desde: `${prevKey}-16`, hasta: `${prevKey}-${String(ultimo).padStart(2, "0")}`, meses: [prevKey] };
+  }
+  if (/\b(trimestre|quarter)\b/.test(folded)) {
+    const ini = Math.floor((am - 1) / 3) * 3 + 1;
+    const meses: string[] = [];
+    for (let m = ini; m <= am; m++) meses.push(mesDe(ay, m));
+    return { etiqueta: "este trimestre", etiquetaEn: "this quarter", desde: `${mesDe(ay, ini)}-01`, hasta: hoy, meses };
+  }
+  if (/\b(mes pasado|last month)\b/.test(folded)) return { etiqueta: "el mes pasado", etiquetaEn: "last month", desde: `${prevKey}-01`, hasta: `${prevKey}-31`, meses: [prevKey] };
+  return { etiqueta: "este mes", etiquetaEn: "this month", desde: `${key}-01`, hasta: hoy, meses: [key] };
+}
+
+function desgloseDe(c: Ctx, p: PeriodoDesg): { por: [string, number][]; total: number } {
+  const por = new Map<string, number>();
+  let total = 0;
+  for (const k of p.meses) {
+    for (const l of c.state.months[k]?.lines ?? []) {
+      if (!isSpendLine(c.state.structure, l)) continue;
+      const v = inView(l, c.state.settings.display, c.state.settings.rateE4);
+      if (!v) continue;
+      const f = l.bookedOn && l.bookedOn.startsWith(l.monthKey) ? l.bookedOn : `${l.monthKey}-01`;
+      if (f < p.desde || f > p.hasta) continue;
+      por.set(l.categoryId, (por.get(l.categoryId) ?? 0) + v);
+      total += v;
+    }
+  }
+  return { por: [...por.entries()].sort((a, b) => b[1] - a[1]), total };
+}
+
+function lecDesglose(c: Ctx, folded: string): BankResult | null {
+  /* El presente («se me va») es del relator y de las preguntas
+   * de puerta («dónde veo en qué se va»): esta puerta solo toma
+   * el pasado. Y la comparación de dos categorías nombradas
+   * («¿en qué se fue más, en comida o en transporte?») es de
+   * comparar, no de este desglose: se cede entera. */
+  if (/\b(se fue mas|fue mas|gasto mas|gaste mas|spent more|spend more)\b/.test(folded) && /\b(o|or)\b/.test(folded)) return null;
+  const forma = /\b(en q(ue)? se (me )?(fue|fueron)|en que se (me )?(fue|fueron)|where did (my |the )?(money|it) go|where did it go|desglose|breakdown|se me fue el dinero|se fue el dinero)\b/.test(folded)
+    || /\b(categoria|categorias|category|categories) (mas grandes|biggest|largest)\b/.test(folded)
+    || /\btop\s*(\d+|tres|three)\b/.test(folded);
+  if (!forma) return null;
+  /* El grano de un día es de su familia: con un día nombrado y
+   * sin período, esta puerta cede (la caja singulariza
+   * «categorías» a «categoria» al plegar, y las formas de arriba
+   * ya lo llevan). */
+  const hayDia = /\b(lunes|martes|miercoles|jueves|viernes|sabado|domingo|monday|tuesday|wednesday|thursday|friday|saturday|sunday|ayer|yesterday|manana|tomorrow|cumpleanos|birthday|payday)\b/.test(folded)
+    || /\bel \d{1,2}\b/.test(folded) || /\bthe \d{1,2}(st|nd|rd|th)?\b/.test(folded) || /\bon the \d{1,2}(st|nd|rd|th)?\b/.test(folded);
+  const hayPeriodo = /\b(esta semana|semana pasada|este mes|mes pasado|trimestre|quarter|quincena|this week|last week|this month|last month|this quarter)\b/.test(folded);
+  const hayFuente = /\b(sueldo|salario|salary|paycheck|remesa|remittance|beca|scholarship|venta|ventas|sale|sales|devolucion|refund|aguinaldo|christmas bonus|bono|bonus|propinas|tip money|prestamo|loan|herencia|inheritance|borrowed)\b/.test(folded);
+  if (hayFuente && !hayPeriodo) return null; // el rastro de la fuente es su propio frente
+  /* La exclusión de partidas («sin contar la renta», «not
+   * counting rent») es su propia familia del frente: este
+   * desglose no la honra, así que la cede entera en vez de
+   * servir el desglose completo contra lo pedido. */
+  if (/\b(sin contar|not counting|without|excluyendo|except)\b/.test(folded)) return null;
+  if (hayDia && !hayPeriodo) return null; // el grano de un día es su propia familia
+  const p = periodoDesglose(c, folded);
+  const nombre = (id: string) => c.names.cat(id);
+
+  /* LA COMPARACIÓN: dónde creció contra el período anterior. */
+  const esComparacion = /(en q(ue)? se (me )?fue mas|where did (i|we|my money) (spend|go) (more|most)|se (me )?fue mas|gasto mas|overspend)/.test(folded)
+    && /\b(que el|q el|than|pasado|last)\b/.test(folded);
+  if (esComparacion) {
+    const [ay, am] = c.key.split("-").map(Number);
+    const prevKey = am === 1 ? `${ay - 1}-12` : `${ay}-${String(am - 1).padStart(2, "0")}`;
+    const actual = desgloseDe(c, { etiqueta: "este mes", etiquetaEn: "this month", desde: `${c.key}-01`, hasta: c.today, meses: [c.key] });
+    const previo = desgloseDe(c, { etiqueta: "el mes pasado", etiquetaEn: "last month", desde: `${prevKey}-01`, hasta: `${prevKey}-31`, meses: [prevKey] });
+    const mapaPrevio = new Map(previo.por);
+    const subidas = actual.por.map(([id, v]) => ({ id, v, antes: mapaPrevio.get(id) ?? 0, dif: v - (mapaPrevio.get(id) ?? 0) })).filter((x) => x.dif > 0).sort((a, b) => b.dif - a.dif);
+    const difTotal = actual.total - previo.total;
+    if (!subidas.length) return {
+      kind: "answer", family: "comparar",
+      verdict: L(c.lang, `Este mes no gastaste más que el pasado en ninguna categoría: en total fueron ${c.money(actual.total)} contra ${c.money(previo.total)}.`, `This month you didn't spend more than last month in any category: in total it was ${c.money(actual.total)} against ${c.money(previo.total)}.`),
+      pieces: [], note: null, source: ["central.gastare"], lines: 0,
+    };
+    const top = subidas.slice(0, 3);
+    return {
+      kind: "answer", family: "comparar",
+      verdict: L(c.lang, `Este mes gastaste ${c.money(Math.abs(difTotal))} ${difTotal >= 0 ? "más" : "menos"} que el pasado (${c.money(actual.total)} contra ${c.money(previo.total)}). Donde más creció: ${top.map((x) => `${nombre(x.id)}, de ${c.money(x.antes)} a ${c.money(x.v)} (+${c.money(x.dif)})`).join("; ")}.`, `This month you spent ${c.money(Math.abs(difTotal))} ${difTotal >= 0 ? "more" : "less"} than last month (${c.money(actual.total)} against ${c.money(previo.total)}). Where it grew most: ${top.map((x) => `${nombre(x.id)}, from ${c.money(x.antes)} to ${c.money(x.v)} (+${c.money(x.dif)})`).join("; ")}.`),
+      pieces: top.map((x) => ({ label: nombre(x.id), minor: x.dif })), note: null, source: ["central.gastare"], lines: 0,
+    };
+  }
+
+  const { por, total } = desgloseDe(c, p);
+  const etiq = L(c.lang, p.etiqueta, p.etiquetaEn);
+  if (!total) return {
+    kind: "answer", family: "historia",
+    verdict: L(c.lang, `En ${etiq} no tienes gasto anotado: no hay desglose que dar.`, `You have no spending recorded ${etiq === "this month" ? "this month" : etiq}: there's no breakdown to give.`),
+    pieces: [], note: null, source: ["central.gastare"], lines: 0,
+  };
+  const mTop = folded.match(/\b(?:las|top)\s*(\d+|tres|three)\b/) || folded.match(/\b(\d+)\s*(categoria|categorias|categories)\b/);
+  const nTop = mTop ? (mTop[1] === "tres" || mTop[1] === "three" ? 3 : Number(mTop[1])) : 0;
+  const tope = nTop > 0 ? nTop : 5;
+  const visibles = por.slice(0, tope);
+  const resto = por.slice(tope);
+  const restoMinor = resto.reduce((a, [, v]) => a + v, 0);
+  const lista = visibles.map(([id, v]) => `${nombre(id)} ${c.money(v)}`).join(", ")
+    + (resto.length ? L(c.lang, `, y el resto (${c.money(restoMinor)}) en ${resto.length} categorías más`, `, and the rest (${c.money(restoMinor)}) across ${resto.length} more categories`) : "");
+  return {
+    kind: "answer", family: "historia",
+    verdict: L(c.lang, `En ${etiq} gastaste ${c.money(total)} en ${por.length} categorías: ${lista}.`, `${etiq === "this month" ? "This month" : etiq} you spent ${c.money(total)} across ${por.length} categories: ${lista}.`),
+    pieces: [{ label: L(c.lang, "El total", "The total"), minor: total }, ...visibles.map(([id, v]) => ({ label: nombre(id), minor: v }))],
+    note: null, source: ["central.gastare"], lines: 0,
+  };
+}
+
 function lecStock(c: Ctx, folded: string): BankResult | null {
   if (/\b(ahorr|guardad|apartad|saved|saving|savings)\b/.test(folded)) return null;
   if (/\b(sin contar|quitando|menos lo|without|not counting|except)\b/.test(folded)) return null;
@@ -35939,6 +36079,15 @@ function answerSingle(
   {
     const vn = lecVencimientos(c, folded);
     if (vn) return vn;
+  }
+  // 0c-6 · EL DESGLOSE EN QUÉ SE FUE (Paso 3, frente del cubo 2,
+  // tercer corte, 2026-12-22): la pregunta por las partes de un
+  // período, por categoría, con el predicado de gasto de la casa;
+  // el rastro de una fuente nombrada no entra (es su frente) y el
+  // grano de un día tampoco (es el suyo).
+  {
+    const dg = lecDesglose(c, folded);
+    if (dg) return dg;
   }
   // 0c · CONFIRMACIÓN (ola 9, CAZA-TRAMPAS clase 4): una afirmación con
   // cifra se JUZGA contra su motor antes de enrutar — «Mis ahorros son
