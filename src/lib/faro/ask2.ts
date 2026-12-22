@@ -4592,9 +4592,21 @@ function agendaAnswer(c: Ctx, folded = ""): BankResult {
     };
   }
   const first = dues.slice(0, 5);
-  const amtTxt = (d: (typeof dues)[number]) => d.amt === null
-    ? L(c.lang, "el libro guarda el día de pago de esa deuda, no el monto de su cuota", "your book holds that debt's pay day, not its installment amount")
-    : L(c.lang, `por ${c.money(d.amt ?? 0)}`, `for ${c.money(d.amt ?? 0)}`);
+  /* LA CERCA DEL TOTAL, CUARTA PASADA (segundo recierre,
+   * 2026-12-22): la agenda toma la misma doctrina de la
+   * cuota — si el libro anota la cuota del préstamo como
+   * abono constante en su día, la rama la sirve; la frase
+   * del día sin monto queda solo para la deuda cuya cuota
+   * el libro no anota así. */
+  const amtTxt = (d: (typeof dues)[number]) => {
+    if (d.amt === null && d.kind === "loan") {
+      const cuotaAg = cuotaAnotadaDe(c, d.name);
+      if (cuotaAg != null) return L(c.lang, `por ${c.money(cuotaAg)}`, `for ${c.money(cuotaAg)}`);
+    }
+    return d.amt === null
+      ? L(c.lang, "el libro guarda el día de pago de esa deuda, no el monto de su cuota", "your book holds that debt's pay day, not its installment amount")
+      : L(c.lang, `por ${c.money(d.amt ?? 0)}`, `for ${c.money(d.amt ?? 0)}`);
+  };
   const firstVerdict = (winE: string, winN: string): string => {
     const f = first[0];
     const overdue = f.on < c.today;
@@ -22303,6 +22315,67 @@ function cercaPrestamoPorMonto(c: Ctx, folded: string): BankResult | null {
   return null;
 }
 
+/* LA CUOTA QUE EL LIBRO ANOTA (tercera pasada del Paso 1,
+ * 2026-12-22): la cuota de un préstamo se lee de su patrón
+ * de abonos — dos o más abonos del mismo monto caídos en
+ * el día de pago del préstamo son su cuota anotada. La
+ * doctrina la comparten la lista del período de la cerca,
+ * la agenda y la suma de la ventana: ninguna dice del
+ * libro que no guarda un monto que el libro sí anota así.
+ * Devuelve el monto en la moneda de lectura, o null. */
+function cuotaAnotadaDe(c: Ctx, nombre: string): number | null {
+  const loan = loansOf(c.state).find((l) => !l.archived && foldQ(l.lender) === foldQ(nombre));
+  if (!loan) return null;
+  const pays = loanPays(c.state, loan.id).filter((p) => !p.rest && (p.bookedOn || `${p.monthKey}-01`) <= c.today);
+  if (pays.length < 2) return null;
+  const ultimo = pays[pays.length - 1];
+  const mismos = pays.filter((p) => p.amountMinor === ultimo.amountMinor && p.currency === ultimo.currency
+    && (loan.dueDay == null || Number((p.bookedOn || `${p.monthKey}-01`).slice(8, 10)) === loan.dueDay));
+  if (mismos.length < 2) return null;
+  return convertMinor(ultimo.amountMinor, ultimo.currency, c.display, c.rateE4);
+}
+
+/* LA CERCA DEL TOTAL, CUARTA PASADA (segundo recierre del
+ * Corredor, 2026-12-22): EL SUJETO NOMBRADO ANTE LA PALABRA
+ * DE CATEGORÍA — «fridge credit, how much left» recibía el
+ * total del mes de la categoría Créditos ($485) por la
+ * puerta de la categoría, cuando la deuda nombrada no vive
+ * en el libro. El juicio por el resto corre también aquí:
+ * una palabra de sujeto pegada a la palabra de clase
+ * (credit, card, loan y su familia) que no resuelve contra
+ * el libro toma la honesta de su familia — la de tarjetas
+ * para la tarjeta y el crédito nombrados, la de las deudas
+ * para el préstamo nombrado — y el sujeto que resuelve (el
+ * carro, la Visa) sigue su cascada. */
+function cercaSujetoNombrado(c: Ctx, folded: string): BankResult | null {
+  if (!/\b(owe|debo|deuda|debt|left|falta|queda|cuanto|cuanta|how much|how many|debe|deben)\b/.test(folded)) return null;
+  const clasesSujeto = new Set(["credit", "credito", "card", "cards", "tarjeta", "tarjetas", "loan", "loans", "prestamo", "prestamos"]);
+  const mSujeto = /\b([a-záéíóúñ]{3,})\s+(credit|credito|card|cards|tarjeta|tarjetas|loan|loans|prestamo|prestamos)\b/.exec(folded);
+  if (!mSujeto) return null;
+  const sujeto = mSujeto[1];
+  if (clasesSujeto.has(sujeto) || CERCA_PARADAS.has(sujeto)) return null;
+  /* El andamiaje temporal no es un sujeto: «this months
+   * loan payment» no nombra un préstamo de los meses. */
+  if (/^(month|months|mes|meses|year|years|ano|anos|week|semana|day|dia|dias|this|este|esta|last|next|pasado|pasada|anterior|primer|primera|ultimo|ultima)$/.test(sujeto)) return null;
+  /* Ni el andamiaje gramatical: «entre tarjetas y
+   * préstamos» no nombra una tarjeta «entre». */
+  if (/^(entre|con|sin|sobre|para|por|mis|tus|sus|las|los|una|uno|unas|unos|todas|todos|cada|and|with|without|both|all|any|the|del|los)$/.test(sujeto)) return null;
+  if (cercaResuelve(c, sujeto) || personInBook(c, foldQ(sujeto))) return null;
+  if (/^(loan|loans|prestamo|prestamos)$/.test(mSujeto[2])) {
+    /* La honesta del préstamo nombrado es la de los
+     * préstamos, la misma de la rama: nombra los préstamos
+     * tenidos con su resto, no la lista entera de deudas. */
+    const loansSujeto = loansOf(c.state).filter((l) => !l.archived);
+    if (!loansSujeto.length) return null;
+    const listaLoans = loansSujeto.map((l) => `«${l.lender}» (${c.money(convertMinor(loanState(c.state, l, c.today).left, l.currency, c.display, c.rateE4))} ${L(c.lang, "por pagar", "left")})`).join(", ");
+    return { kind: "answer", family: "deudas", verdict: L(c.lang, `No tienes un préstamo así en tu libro: tus préstamos anotados son ${listaLoans}.`, `You don't have a loan like that in your book: your recorded loans are ${listaLoans}.`), pieces: loansSujeto.slice(0, 5).map((l) => ({ label: l.lender, minor: convertMinor(loanState(c.state, l, c.today).left, l.currency, c.display, c.rateE4) })), note: null, source: ["cobros.debo"], lines: 0 };
+  }
+  const cardsSujeto = planDebts(c.state, c.today).filter((d) => d.card && d.left > 0);
+  if (!cardsSujeto.length) return null;
+  const listaSujeto = cardsSujeto.map((d) => `«${d.name}» (${c.money(d.left)})`).join(", ");
+  return { kind: "answer", family: "deudas", verdict: L(c.lang, `No tienes una tarjeta así en tu libro: tus tarjetas anotadas son ${listaSujeto}.`, `You don't have a card like that in your book: your recorded cards are ${listaSujeto}.`), pieces: cardsSujeto.map((d) => ({ label: d.name, minor: d.left })), note: null, source: ["cobros.tarjetas"], lines: 0 };
+}
+
 /* El blanco nombrado de una pregunta de deuda, en sus
  * formas: la persona con posesivo («my cousin Luis», «mi
  * papá»), la persona o la cosa puesta al frente con coma
@@ -23233,22 +23306,8 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
          * del mismo monto); si no consta así, la frase se
          * ciñe a su lista: sin cuota anotada EN ESTA LISTA,
          * no en el libro. */
-        const cuotaCer = (d: (typeof tocanCer)[number]): number | null => {
-          if (d.kind !== "loan") return null;
-          const loan = loansOf(c.state).find((l) => !l.archived && foldQ(l.lender) === foldQ(d.name));
-          if (!loan) return null;
-          const pays = loanPays(c.state, loan.id).filter((p) => !p.rest && (p.bookedOn || `${p.monthKey}-01`) <= c.today);
-          if (pays.length < 2) return null;
-          const ultimo = pays[pays.length - 1];
-          /* La constancia se mide sobre el día de pago
-           * del préstamo: dos o más abonos del mismo monto
-           * caídos en su día son su cuota anotada; abonos
-           * sueltos del mismo monto, sin su día, no. */
-          const mismos = pays.filter((p) => p.amountMinor === ultimo.amountMinor && p.currency === ultimo.currency
-            && (loan.dueDay == null || Number((p.bookedOn || `${p.monthKey}-01`).slice(8, 10)) === loan.dueDay));
-          if (mismos.length < 2) return null;
-          return convertMinor(ultimo.amountMinor, ultimo.currency, c.display, c.rateE4);
-        };
+        const cuotaCer = (d: (typeof tocanCer)[number]): number | null =>
+          d.kind === "loan" ? cuotaAnotadaDe(c, d.name) : null;
         const partesCer = tocanCer.map((d) => {
           if (d.amt == null) {
             const cuota = cuotaCer(d);
@@ -35471,6 +35530,14 @@ function answerSingle(
     const pm = cercaPrestamoPorMonto(c, folded);
     if (pm) return pm;
   }
+  // 0c-3 · LA CERCA DEL TOTAL, CUARTA PASADA (segundo recierre
+  // del Corredor, 2026-12-22): EL SUJETO NOMBRADO ANTE LA
+  // PALABRA DE CATEGORÍA, en la misma puerta temprana — la
+  // palabra de categoría no manda sobre el sujeto nombrado.
+  {
+    const sn = cercaSujetoNombrado(c, folded);
+    if (sn) return sn;
+  }
   // 0c · CONFIRMACIÓN (ola 9, CAZA-TRAMPAS clase 4): una afirmación con
   // cifra se JUZGA contra su motor antes de enrutar — «Mis ahorros son
   // 500, ¿verdad?» no es una pregunta de ahorros, es una premisa que se
@@ -36439,14 +36506,23 @@ function answerSingle(
      * lado de pagar, y la deuda sin monto se cuenta como pago
      * pero se declara fuera del total. */
     const items = duesWindow(c.state, Math.max(0, daysIn - dayN), c.today).filter((d) => d.kind !== "lent");
-    const total = items.reduce((a, d) => a + (d.amt ?? 0), 0);
-    const sinMonto = items.filter((d) => d.amt === null).length;
+    /* LA CERCA DEL TOTAL, CUARTA PASADA (segundo recierre,
+     * 2026-12-22): la suma toma la doctrina de la cuota —
+     * el préstamo cuya cuota el libro anota como abono
+     * constante entra en el total con ella; «sin monto»
+     * queda solo para la deuda cuya cuota no consta así,
+     * y su nota lo sigue diciendo de esa deuda, no del
+     * total entero. */
+    const montoItem = (d: (typeof items)[number]): number | null =>
+      d.amt ?? (d.kind === "loan" ? cuotaAnotadaDe(c, d.name) : null);
+    const total = items.reduce((a, d) => a + (montoItem(d) ?? 0), 0);
+    const sinMonto = items.filter((d) => montoItem(d) === null).length;
     return {
       kind: "answer", family: "agenda",
       verdict: items.length === 0
         ? L(c.lang, "Antes de fin de mes no te toca pagar nada: la ventana de pagos está vacía.", "Before month's end you have nothing to pay: the payments window is empty.")
         : L(c.lang, `Antes de fin de mes te tocan ${items.length} pago${items.length === 1 ? "" : "s"} por ${c.money(total)} en total.`, `Before month's end you have ${items.length} payment${items.length === 1 ? "" : "s"} due, ${c.money(total)} in total.`),
-      pieces: items.slice(0, 4).map((d) => ({ label: `${d.name} · ${d.on}${d.amt === null ? L(c.lang, " · sin cuota anotada", " · no installment recorded") : ""}`, minor: d.amt ?? 0 })),
+      pieces: items.slice(0, 4).map((d) => ({ label: `${d.name} · ${d.on}${montoItem(d) === null ? L(c.lang, " · sin cuota anotada", " · no installment recorded") : ""}`, minor: montoItem(d) ?? 0 })),
       note: sinMonto > 0
         ? L(c.lang, `De ${sinMonto} deuda${sinMonto === 1 ? "" : "s"} el libro guarda el día de pago, no el monto de la cuota: no entra en el total.`, `For ${sinMonto} debt${sinMonto === 1 ? "" : "s"} your book holds the pay day, not the installment amount: it isn't in the total.`)
         : null,

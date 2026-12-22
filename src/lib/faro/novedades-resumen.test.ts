@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { NEWS, summaryFor } from "./novedades.ts";
+import { NEWS, cmpVersion, summaryFor } from "./novedades.ts";
 
 /* 1.3.533 · EL RESUMEN DEL TRAMO SIN GRANDES (fallo de Oscar): un tramo de
  * puras menores ya no calla — se presenta una vez, resumido en UN punto,
@@ -75,6 +75,9 @@ test("857 · la coma no lleva mayúscula", () => {
 
 import { visibleNews } from "./novedades.ts";
 test("858 · nadie hereda la historia", () => {
-  assert.equal(visibleNews("1.3.857", "1.3.857").filter((n) => n.version <= "1.3.857").length, 0);
+  // ENMIENDA 1.3.1000: el filtro comparaba versiones como texto; con el
+  // parche de cuatro dígitos («1.3.1000») el texto ordena mal y la cerca
+  // heredaba la historia que niega. Compara con la ley de la casa.
+  assert.equal(visibleNews("1.3.857", "1.3.857").filter((n) => cmpVersion(n.version, "1.3.857") <= 0).length, 0);
   assert.ok(visibleNews(null).length >= 10);
 });

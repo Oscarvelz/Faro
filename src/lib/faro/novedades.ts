@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1000",
+    date: "2026-12-22",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "La cuota anotada se dice, no se esconde",
+      en: "A recorded installment is said, not hidden",
+    },
+    points: {
+      es: [
+        "Cuando tu libro anota la cuota de un préstamo en sus pagos, el Asesor la dice: tu agenda muestra el monto que toca y la suma de la semana suma las cuotas que constan.",
+      ],
+      en: [
+        "When your book records a loan's installment in its payments, the Advisor says it: your agenda shows the amount due and the week's total adds the installments on record.",
+      ],
+    },
+  },
+  {
     version: "1.3.999",
     date: "2026-12-22",
     level: "menor",
