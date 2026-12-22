@@ -31136,6 +31136,176 @@ function lecDesglose(c: Ctx, folded: string): BankResult | null {
   };
 }
 
+/* ── EL RANKING Y LAS COMPARACIONES (Paso 3, frente del cubo 2,
+ * cuarto corte, 2026-12-22) ────────────────────────────────────
+ * La compleción de la familia: extremos ya sirve el gasto más
+ * grande sin alcance en español; esta puerta trae sus formas
+ * inglesas y las de alcance nombrado (una categoría de la casa
+ * o una clase que resuelve a su madre — un alcance que no
+ * resuelve hace ceder la pregunta, nunca fuerza el gasto
+ * global), la categoría que más se llevó y la que más creció
+ * desde el lector del desglose, y la deuda más grande en
+ * inglés, espejo de la que el español ya sirve por ranking. */
+function categoriaPorNombreRank(c: Ctx, folded: string): string | null {
+  /* Los alias cuelgan del nombre plegado de la categoría en el
+   * idioma de la pregunta: la misma tabla trae las dos caras. */
+  const alias: Record<string, string[]> = {
+    alimentos: ["food", "groceries", "grocery", "comida", "super", "supermercado"],
+    food: ["groceries", "grocery", "comida", "super", "supermercado", "alimentos"],
+    transporte: ["transport", "gasolina", "gas"],
+    transport: ["gasolina", "gas", "transporte"],
+    creditos: ["credit", "credito"],
+    credit: ["credito", "creditos"],
+    remesas: ["remittance", "remittances"],
+    remittances: ["remesa", "remesas"],
+    entretenimiento: ["entertainment", "fun"],
+    entertainment: ["entretenimiento", "salidas"],
+    seguros: ["insurance"],
+    insurance: ["seguro", "seguros"],
+    personales: ["personal"],
+    personal: ["personales"],
+    casa: ["home", "house", "rent", "renta"],
+    home: ["renta", "casa"],
+  };
+  for (const cat of c.state.structure.categories) {
+    const nombre = foldQ(c.names.cat(cat.id));
+    if (nombre.length >= 4 && folded.includes(nombre)) return cat.id;
+    for (const w of nombre.split(/\s+/)) if (w.length >= 4 && new RegExp(`\\b${w}\\b`).test(folded)) return cat.id;
+    const claves = alias[nombre];
+    if (claves && claves.some((k) => new RegExp(`\\b${k}\\b`).test(folded))) return cat.id;
+  }
+  return null;
+}
+
+function lecRanking(c: Ctx, folded: string): BankResult | null {
+  /* A · EL GASTO MÁS GRANDE, con alcance o en inglés. */
+  const superGasto = /(mas (grande|caro)|most expensive|biggest|largest|mayor gasto)/.test(folded)
+    && /(gasto|compra|purchase|expense|spend|cargo|charge|salio|costo)/.test(folded);
+  if (superGasto) {
+    /* Cesiones medidas en el primer par de campo: el alcance
+     * por medio de pago o por canal (tarjeta, efectivo, en
+     * línea) no vive en el libro y se cede a la honesta de su
+     * familia; el segundo puesto es suelo de composición, no
+     * de esta puerta; y si el alcance resuelve a una categoría
+     * y una subclase DE ESA CATEGORÍA va nombrada por su nombre
+     * entero, extremos resuelve ese alcance más fino y se le
+     * cede (la palabra suelta, nunca un tramo de otra palabra:
+     * «purchase» no nombra a la subclase Chase). */
+    if (/\b(tarjeta|card|efectivo|cash|online|en linea)\b/.test(folded)) return null;
+    if (/\b(the second|runner up|segundo|segunda)\b/.test(folded)) return null;
+    const intentoAlcance = /\b(food|groceries|grocery|comida|super|supermercado|servicios|services|ropa|clothing|educacion|education|viajes|trips|travel|salud|health|transporte|transport|seguros|insurance|alimentos)\b/.test(folded);
+    const alcance = categoriaPorNombreRank(c, folded);
+    if (intentoAlcance && !alcance) return null; // el alcance no resuelve: se cede, no se fuerza el global
+    if (alcance) {
+      const cat = c.state.structure.categories.find((x) => x.id === alcance);
+      for (const s of cat?.subs ?? []) {
+        const ns = foldQ(c.names.sub(s.id));
+        if (ns.length >= 4 && new RegExp(`\\b${ns}\\b`).test(folded)) return null;
+      }
+    }
+    /* Sin alcance, esta puerta solo llena los huecos medidos de
+     * extremos: la forma con «purchase» o «most expensive», que
+     * callaba, y las semanas, que extremos ignora sirviendo el
+     * historial. Lo demás que extremos ya sirve no se repinta. */
+    const llenaHueco = /\b(purchase|most expensive)\b/.test(folded) || /\b(esta semana|this week|semana pasada|last week)\b/.test(folded);
+    if (alcance || llenaHueco) {
+      let meses: string[] = Object.keys(c.state.months);
+      let desde = "0000-01-01", hasta = "9999-12-31";
+      let etiq = L(c.lang, "en todo tu historial", "in your whole history");
+      if (/\b(este mes|this month)\b/.test(folded)) { meses = [c.key]; desde = `${c.key}-01`; hasta = c.today; etiq = L(c.lang, "este mes", "this month"); }
+      else if (/\b(este ano|this year)\b/.test(folded)) { const y = c.key.slice(0, 4); meses = meses.filter((k) => k.startsWith(y)); desde = `${y}-01-01`; hasta = c.today; etiq = L(c.lang, "este año", "this year"); }
+      else if (/\b(hoy|today)\b/.test(folded)) { meses = [c.key]; desde = c.today; hasta = c.today; etiq = L(c.lang, "hoy", "today"); }
+      else if (/\b(esta semana|this week)\b/.test(folded)) { const lunes = sumarDiasVenc(c.today, -((new Date(`${c.today}T12:00:00Z`).getUTCDay() + 6) % 7)); meses = [c.key]; desde = lunes; hasta = c.today; etiq = L(c.lang, "esta semana", "this week"); }
+      else if (/\b(semana pasada|last week)\b/.test(folded)) { const lunes = sumarDiasVenc(c.today, -((new Date(`${c.today}T12:00:00Z`).getUTCDay() + 6) % 7) - 7); desde = lunes; hasta = sumarDiasVenc(lunes, 6); meses = [desde.slice(0, 7), hasta.slice(0, 7)]; etiq = L(c.lang, "la semana pasada", "last week"); }
+      let mejor: { v: number; l: Line; f: string } | null = null;
+      for (const k of meses) {
+        for (const l of c.state.months[k]?.lines ?? []) {
+          if (alcance && l.categoryId !== alcance) continue;
+          if (!isSpendLine(c.state.structure, l)) continue;
+          const v = inView(l, c.state.settings.display, c.state.settings.rateE4);
+          if (!v) continue;
+          const f = l.bookedOn && l.bookedOn.startsWith(l.monthKey) ? l.bookedOn : `${l.monthKey}-01`;
+          if (f < desde || f > hasta) continue;
+          if (!mejor || v > mejor.v || (v === mejor.v && f > mejor.f)) mejor = { v, l, f };
+        }
+      }
+      if (mejor) {
+        const m: { v: number; l: Line; f: string } = mejor;
+        const nombreAlcance = alcance ? c.names.cat(alcance) : null;
+        return {
+          kind: "answer", family: "extremos",
+          verdict: L(c.lang, `Tu gasto más grande${nombreAlcance ? ` en ${nombreAlcance}` : ""} ${etiq} fue «${m.l.concept}»: ${c.money(m.v)}, el ${fmtFecha(c, m.f)}.`, `Your biggest expense${nombreAlcance ? ` in ${nombreAlcance}` : ""} ${etiq} was "${m.l.concept}": ${c.money(m.v)}, on ${fmtFecha(c, m.f)}.`),
+          pieces: [{ label: m.l.concept, minor: m.v }], note: null, source: ["central.gastare"], lines: 0,
+        };
+      }
+      return null;
+    }
+    return null; // sin alcance y en español: extremos lo sirve
+  }
+
+  /* B · LA CATEGORÍA SUPERLATIVA, del lector del desglose. */
+  const crecio = /(grew the most|crecio mas|que mas crecio|grown the most|mas crecio)/.test(folded);
+  const seLlevo = /(which category|cual categoria|que categoria)/.test(folded) && /(most|mas|mayor|took|got|se llevo|gasto)/.test(folded);
+  if (crecio || seLlevo) {
+    const [ay, am] = c.key.split("-").map(Number);
+    const prevKey = am === 1 ? `${ay - 1}-12` : `${ay}-${String(am - 1).padStart(2, "0")}`;
+    if (crecio) {
+      const actual = desgloseDe(c, { etiqueta: "este mes", etiquetaEn: "this month", desde: `${c.key}-01`, hasta: c.today, meses: [c.key] });
+      const previo = desgloseDe(c, { etiqueta: "el mes pasado", etiquetaEn: "last month", desde: `${prevKey}-01`, hasta: `${prevKey}-31`, meses: [prevKey] });
+      const mapaPrevio = new Map(previo.por);
+      const subidas = actual.por.map(([id, v]) => ({ id, v, antes: mapaPrevio.get(id) ?? 0, dif: v - (mapaPrevio.get(id) ?? 0) })).filter((x) => x.dif > 0).sort((a, b) => b.dif - a.dif);
+      if (!subidas.length) return null;
+      const t = subidas[0];
+      return {
+        kind: "answer", family: "comparar",
+        verdict: L(c.lang, `La categoría que más creció este mes fue ${c.names.cat(t.id)}: de ${c.money(t.antes)} a ${c.money(t.v)} (+${c.money(t.dif)}).`, `The category that grew the most this month was ${c.names.cat(t.id)}: from ${c.money(t.antes)} to ${c.money(t.v)} (+${c.money(t.dif)}).`),
+        pieces: [{ label: c.names.cat(t.id), minor: t.dif }], note: null, source: ["central.gastare"], lines: 0,
+      };
+    }
+    /* El año en curso y el mes nombrado son períodos propios
+     * (medido en el par: «this year» caía en el mes por defecto
+     * contra la respuesta del año que el ranking ya servía). */
+    let p: PeriodoDesg | null = null;
+    if (/\b(este ano|this year)\b/.test(folded)) {
+      const y = c.key.slice(0, 4);
+      p = { etiqueta: "este año", etiquetaEn: "this year", desde: `${y}-01-01`, hasta: c.today, meses: Object.keys(c.state.months).filter((k) => k.startsWith(y)) };
+    }
+    /* El mes nombrado por su nombre es un período propio. */
+    const MESES: Record<string, number> = { enero: 1, january: 1, febrero: 2, february: 2, marzo: 3, march: 3, abril: 4, april: 4, mayo: 5, may: 5, junio: 6, june: 6, julio: 7, july: 7, agosto: 8, august: 8, septiembre: 9, september: 9, octubre: 10, october: 10, noviembre: 11, november: 11, diciembre: 12, december: 12 };
+    for (const [nombreMes, num] of Object.entries(MESES)) {
+      if (new RegExp(`\\b${nombreMes}\\b`).test(folded)) {
+        const y = num > am ? ay - 1 : ay;
+        const k = `${y}-${String(num).padStart(2, "0")}`;
+        p = { etiqueta: `en ${nombreMes}`, etiquetaEn: `in ${nombreMes}`, desde: `${k}-01`, hasta: `${k}-31`, meses: [k] };
+        break;
+      }
+    }
+    if (!p) p = periodoDesglose(c, folded);
+    const { por, total } = desgloseDe(c, p);
+    if (!por.length || !total) return null;
+    const [topId, topV] = por[0];
+    const etiq = L(c.lang, p.etiqueta, p.etiquetaEn);
+    return {
+      kind: "answer", family: "ranking",
+      verdict: L(c.lang, `La categoría que más se llevó ${etiq} fue ${c.names.cat(topId)}: ${c.money(topV)} de ${c.money(total)}.`, `The category that took the most ${etiq} was ${c.names.cat(topId)}: ${c.money(topV)} of ${c.money(total)}.`),
+      pieces: [{ label: c.names.cat(topId), minor: topV }], note: null, source: ["central.gastare"], lines: 0,
+    };
+  }
+
+  /* C · LA DEUDA MÁS GRANDE EN INGLÉS, espejo del ranking. */
+  if (/\b(which|what) (debt|loan|card) is the (biggest|largest)\b/.test(folded) || /\bbiggest (debt|loan)\b/.test(folded)) {
+    const planes = planDebts(c.state, c.today).filter((d) => d.left > 0);
+    if (!planes.length) return null;
+    const mayor = planes.reduce((a, b) => (b.left > a.left ? b : a));
+    return {
+      kind: "answer", family: "ranking",
+      verdict: L(c.lang, `Donde más debes es con ${mayor.name}: ${c.money(mayor.left)}.`, `Where you owe the most is with ${mayor.name}: ${c.money(mayor.left)}.`),
+      pieces: [{ label: mayor.name, minor: mayor.left }], note: null, source: ["central.pagos"], lines: 0,
+    };
+  }
+  return null;
+}
+
 function lecStock(c: Ctx, folded: string): BankResult | null {
   if (/\b(ahorr|guardad|apartad|saved|saving|savings)\b/.test(folded)) return null;
   if (/\b(sin contar|quitando|menos lo|without|not counting|except)\b/.test(folded)) return null;
@@ -36088,6 +36258,15 @@ function answerSingle(
   {
     const dg = lecDesglose(c, folded);
     if (dg) return dg;
+  }
+  // 0c-7 · EL RANKING (Paso 3, frente del cubo 2, cuarto corte,
+  // 2026-12-22): el gasto más grande con alcance o en inglés, la
+  // categoría que más se llevó y la que más creció desde el
+  // lector del desglose, y la deuda más grande en inglés; lo que
+  // extremos y el ranking ya sirven en español cede entero.
+  {
+    const rk = lecRanking(c, folded);
+    if (rk) return rk;
   }
   // 0c · CONFIRMACIÓN (ola 9, CAZA-TRAMPAS clase 4): una afirmación con
   // cifra se JUZGA contra su motor antes de enrutar — «Mis ahorros son
