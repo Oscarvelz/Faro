@@ -50,6 +50,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.996",
+    date: "2026-12-22",
+    level: "grande",
+    topic: "asesor",
+    title: {
+      es: "El Asesor responde cada deuda por su nombre",
+      en: "The Advisor answers each debt by its name",
+    },
+    points: {
+      es: [
+        "Tu Asesor ahora responde con la cifra de cada deuda por su nombre: si preguntas por una tarjeta te da lo de esa tarjeta, y si preguntas por un préstamo que no tienes, te lo dice en vez de darte el total de todo.",
+        "Cuando comparas dos gastos dentro de una semana, el Asesor juzga esa semana, no el mes que la rodea; y cuando preguntas si tus ahorros alcanzan para algo, responde sobre lo ahorrado, no sobre el mes en curso.",
+      ],
+      en: [
+        "Your Advisor now answers with each debt's own figure by name: ask about a card and you get that card's figure, and if you ask about a loan you do not have, it tells you so instead of giving you the total of everything.",
+        "When you compare two expenses inside a week, the Advisor judges that week, not the month around it; and when you ask whether your savings cover something, it answers from what you have saved, not from the current month.",
+      ],
+    },
+  },
+  {
     version: "1.3.995",
     date: "2026-12-22",
     level: "menor",

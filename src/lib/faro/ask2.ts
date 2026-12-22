@@ -7729,10 +7729,25 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
        * los dos meses, no es esta rama (la de un filtro
        * contra su pasado juzga arriba). */
       const pastOnly = /(mes pasado|last month)/.test(folded) && !/(este mes|this month)/.test(folded);
+      /* PASO 1 DEL PLAN DE LOS DOS CÍRCULOS (cuenta
+       * parada de la base del Corredor, 2026-12-21):
+       * LOS GANADORES FALSOS DE SEMANA. La misma rama
+       * leía el mes cuando la frase nombraba la semana:
+       * «¿gasté más en comida o en transporte esta
+       * semana?» recibía las cifras del mes con su
+       * etiqueta («Este mes: … gana …») — 4 ganadores
+       * falsos de esa forma en la cuenta de la base.
+       * Nombrada la semana y ningún mes, la alberca es
+       * la semana de la casa (periodRange, lunes a
+       * domingo, cortada a hoy como la cuenta de la
+       * 678) y la etiqueta lo dice. */
+      const weekOnly = !pastOnly && /(esta semana|en la semana|this week)/.test(folded) && !/(este mes|this month|mes pasado|last month)/.test(folded);
+      const weekR = weekOnly ? periodRange("week", c.today, 1) : null;
+      const weekTo = weekR && weekR.to > c.today ? c.today : weekR?.to ?? "";
       const poolKey = pastOnly ? prevKey(c.key) : c.key;
-      const poolLbl = pastOnly ? L(c.lang, "El mes pasado", "Last month") : L(c.lang, "Este mes", "This month");
-      const poolIn = pastOnly ? L(c.lang, "el mes pasado", "last month") : L(c.lang, "este mes", "this month");
-      const t = (f: ((l: Line) => boolean) | null) => f ? allLines(c).filter((l) => l.monthKey === poolKey && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && f(l)).reduce((a, l) => a + view(c, l), 0) : 0;
+      const poolLbl = weekOnly ? L(c.lang, "Esta semana", "This week") : pastOnly ? L(c.lang, "El mes pasado", "Last month") : L(c.lang, "Este mes", "This month");
+      const poolIn = weekOnly ? L(c.lang, "esta semana", "this week") : pastOnly ? L(c.lang, "el mes pasado", "last month") : L(c.lang, "este mes", "this month");
+      const t = (f: ((l: Line) => boolean) | null) => f ? allLines(c).filter((l) => (weekOnly ? (lineDate(l) >= weekR!.from && lineDate(l) <= weekTo) : l.monthKey === poolKey) && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && f(l)).reduce((a, l) => a + view(c, l), 0) : 0;
       const [t1, t2] = [t(f1), t(f2)];
       const w1 = strayFilterWord(c, halves[0]);
       const w2 = strayFilterWord(c, halves[1]);
@@ -16752,6 +16767,16 @@ function namedMonthNotCurrent(folded: string, key: string): number | null {
 }
 
 function capacidadAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
+  /* PASO 1 DEL PLAN DE LOS DOS CÍRCULOS (cuenta parada
+   * de la base del Corredor, 2026-12-21): LA SUFICIENCIA
+   * SOBRE LO AHORRADO CEDE — la misma cesión que la
+   * cabeza de factibilidad recibió en esta ola, porque
+   * las dos cabezas comparten el paseo del mes: cuando
+   * lo ahorrado es el punto de medida nombrado del
+   * turno, el veredicto contra la queda del mes es un
+   * veredicto falso aunque su signo coincida. */
+  if (/(me alcanzan? (los |mis |el |lo )?(ahorr|guardado))|((con|de) (lo que tengo|mis|los) ahorr\w*)|(mis ahorros (para|alcanzan))|(ahorr\w+ para (pagar|comprar|un|una|\d))/.test(folded)
+    || (/\b(savings|saved)\b/.test(folded) && /\b(cover|covers|afford|with my savings|from my savings|using my savings|my savings)\b/.test(folded))) return null;
   /* REGLA DE 50 DE SIMULADOR (2026-12-03): el ensayo del
    * pago extra no es una capacidad — «si abono $100 extra
    * al mes, ¿cuándo salgo?» y «¿cuánto interés pago si
@@ -17573,6 +17598,22 @@ function factibilidadAnswer(c: Ctx, folded: string, raw: string): BankResult | n
    * cuenta, con qué cuenta, de dónde saco) es de
    * cuenta-origen y la cascada la juzga en su puerta. */
   if (/(de que cuenta|con que cuenta|de donde (saco|sacar|va a salir|salio)|which account|what account|where should)/.test(folded)) return null;
+  /* PASO 1 DEL PLAN DE LOS DOS CÍRCULOS (cuenta parada
+   * de la base del Corredor, 2026-12-21): LA SUFICIENCIA
+   * SOBRE LO AHORRADO CEDE. Cuando lo ahorrado es el
+   * punto de medida del turno («me alcanzan los ahorros
+   * para…», «…con lo que tengo ahorrado», «de mis
+   * ahorros», "with my savings"), el paseo del mes no
+   * juzga: su veredicto contra la queda condenaba
+   * gastos que lo guardado cubre entero (11 veredictos
+   * falsos de capacidades contra el mes en la cuenta).
+   * La cesión es de la medida nombrada, no de la
+   * mención: el colchón como respaldo dentro de un
+   * chequeo del mes sigue siendo de esta familia. La
+   * misma cesión vive en la cerca del delegado de
+   * gasto, que servía la otra mitad de la clase. */
+  if (/(me alcanzan? (los |mis |el |lo )?(ahorr|guardado))|((con|de) (lo que tengo|mis|los) ahorr\w*)|(mis ahorros (para|alcanzan))|(ahorr\w+ para (pagar|comprar|un|una|\d))/.test(folded)
+    || (/\b(savings|saved)\b/.test(folded) && /\b(cover|covers|afford|with my savings|from my savings|using my savings|my savings)\b/.test(folded))) return null;
   /* OLA 665 (examen sellado, cifras de regla): LA FIRMA DE
    * LA REGLA NO ES UN MONTO — la misma cesión que en la
    * cabeza de la capacidad: «50 30 20» en cualquiera de sus
@@ -22387,6 +22428,57 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
         const f = loanState(c.state, one, c.today);
         return { kind: "answer", family: "deudas", verdict: L(c.lang, `Del préstamo de ${nameOf(one)} te quedan ${c.money(vw(f.left, one.currency))} por pagar: fueron ${c.money(vw(one.amountMinor, one.currency))} y has pagado ${c.money(vw(f.paid, one.currency))}.`, `On the ${nameOf(one)} loan you have ${c.money(vw(f.left, one.currency))} left to pay: it was ${c.money(vw(one.amountMinor, one.currency))} and you've paid ${c.money(vw(f.paid, one.currency))}.`), pieces: [{ label: nameOf(one), minor: vw(f.left, one.currency) }, { label: L(c.lang, "Pagado", "Paid"), minor: vw(f.paid, one.currency) }], note: null, source: ["cobros.debo"], lines: paysOf(one).length };
       }
+      /* LA CERCA DEL TOTAL (cuenta de la base del Corredor,
+       * 2026-12-21; su clase 1, territorio): este agregado es
+       * la cifra de reserva de la rama y se servía también
+       * donde el turno nombra un préstamo que el libro no
+       * guarda — la motocicleta, el del tío, el de la casa,
+       * el estudiantil, el de nómina, el de la cooperativa,
+       * don Ramón — y el total contestaba a otra pregunta.
+       * La cerca: el préstamo nombrado por su clase, su mes
+       * o su monto se resuelve contra el libro (el del banco
+       * es el de Banco Nacional; el del carro, el de su
+       * nota; el de marzo, el tomado en marzo; el de 2.000,
+       * el de ese monto); el que no resuelve recibe la
+       * honesta de su ausencia con los préstamos que sí
+       * viven; y la pregunta por pagos de un período sin
+       * nombre cede su cascada en vez de disfrazarse de
+       * saldo. El agregado queda para el préstamo sin nombre,
+       * la lectura limítrofe que la cuenta declaró aparte. */
+      {
+        const mesesCerca: Record<string, string> = { enero: "01", febrero: "02", marzo: "03", april: "04", abril: "04", mayo: "05", may: "05", junio: "06", june: "06", julio: "07", july: "07", agosto: "08", august: "08", septiembre: "09", setiembre: "09", september: "09", octubre: "10", october: "10", noviembre: "11", november: "11", diciembre: "12", december: "12", january: "01", february: "02", march: "03" };
+        const porClase = (re: RegExp) => loans.filter((l) => re.test(foldQ(`${l.lender} ${l.note ?? ""}`)));
+        let resuelto: (typeof loans)[number] | null = null;
+        if (/\b(bank|banco)\b/.test(folded)) { const m = porClase(/banco|bank/); if (m.length === 1) resuelto = m[0]; }
+        if (!resuelto && /\b(carro|coche|auto|car|vehiculo|vehicle)\b/.test(folded)) { const m = porClase(/carro|coche|auto|car/); if (m.length === 1) resuelto = m[0]; }
+        if (!resuelto) {
+          const mesNom = /\b(?:from|de|del|en)\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/.exec(folded);
+          if (mesNom) { const m = loans.filter((l) => l.takenOn.slice(5, 7) === mesesCerca[mesNom[1]]); if (m.length === 1) resuelto = m[0]; }
+        }
+        if (!resuelto) {
+          const montoNom = /\b(\d{3,})\s*(?:loan|prestamo)\b/.exec(folded) ?? /\b(?:loan|prestamo)\s+(?:of|de|del)\s+(\d{3,})\b/.exec(folded);
+          if (montoNom) { const n = Number(montoNom[1]); const m = loans.filter((l) => l.amountMinor / 100 === n || vw(loanState(c.state, l, c.today).left, l.currency) / 100 === n); if (m.length === 1) resuelto = m[0]; }
+        }
+        if (resuelto) {
+          const f = loanState(c.state, resuelto, c.today);
+          return { kind: "answer", family: "deudas", verdict: L(c.lang, `Del préstamo de ${nameOf(resuelto)} te quedan ${c.money(vw(f.left, resuelto.currency))} por pagar: fueron ${c.money(vw(resuelto.amountMinor, resuelto.currency))} y has pagado ${c.money(vw(f.paid, resuelto.currency))}.`, `On the ${nameOf(resuelto)} loan you have ${c.money(vw(f.left, resuelto.currency))} left to pay: it was ${c.money(vw(resuelto.amountMinor, resuelto.currency))} and you've paid ${c.money(vw(f.paid, resuelto.currency))}.`), pieces: [{ label: nameOf(resuelto), minor: vw(f.left, resuelto.currency) }, { label: L(c.lang, "Pagado", "Paid"), minor: vw(f.paid, resuelto.currency) }], note: null, source: ["cobros.debo"], lines: paysOf(resuelto).length };
+        }
+        const nombreAusente = /\b(motorcycle|motocicleta|uncle|tio|house loan|prestamo de la casa|student|estudiantil|school|payroll|nomina|business|negocio|credit union|cooperativa|informal)\b/.test(folded)
+          /* «don ramón» llega a esta rama como «done
+           * ramon»: la normalización de la pregunta lee el
+           * tratamiento como la palabra inglesa, la misma
+           * lectura que la captura de persona de la casa ya
+           * sufre («Done ramon»). La cerca lo nombra en sus
+           * dos formas, anclado al frente del turno. */
+          || /(?:^|,)\s*(?:don|done)\s+[a-z]+\b/.test(folded)
+          || /\b(\d{3,})\s*(?:loan|prestamo)\b/.test(folded)
+          || /\b(?:from|de|del|en)\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(folded);
+        if (nombreAusente) {
+          const lista = loans.map((l) => `«${nameOf(l)}» (${c.money(vw(loanState(c.state, l, c.today).left, l.currency))} ${L(c.lang, "por pagar", "left")})`).join(", ");
+          return { kind: "answer", family: "deudas", verdict: L(c.lang, `No tienes un préstamo así en tu libro: tus préstamos anotados son ${lista}.`, `You don't have a loan like that in your book: your recorded loans are ${lista}.`), pieces: loans.slice(0, 5).map((l) => ({ label: nameOf(l), minor: vw(loanState(c.state, l, c.today).left, l.currency) })), note: null, source: ["cobros.debo"], lines: 0 };
+        }
+        if (/\b(pay period|periodo de pago|quincena|paycheck period)\b/.test(folded)) return null;
+      }
       const totalLeft = loans.reduce((a, l) => a + vw(loanState(c.state, l, c.today).left, l.currency), 0);
       return { kind: "answer", family: "deudas", verdict: L(c.lang, `En préstamos te quedan ${c.money(totalLeft)} por pagar en total.`, `On loans you have ${c.money(totalLeft)} left to pay in total.`), pieces: loans.slice(0, 5).map((l) => ({ label: nameOf(l), minor: vw(loanState(c.state, l, c.today).left, l.currency) })), note: null, source: ["cobros.debo"], lines: 0 };
     }
@@ -22734,6 +22826,19 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
    * de las ramas con persona). */
   if (!/(mas|most)/.test(folded) && !findIn(owed) && !findIn(owe)
     && /(tengo (alguna |algun |algún )?deudas?\b|tengo (algun |algún )?prestamos?\b|debo (algo|dinero)\b|estoy endeudad[oa]\b|do i have any (debt|debts|loans?)\b|do i owe (anything|any money)\b|am i in debt\b)/.test(folded)) {
+    /* LA CERCA DEL TOTAL (cuenta de la base, 2026-12-21):
+     * la existencia con un acreedor nombrado que el libro
+     * no guarda — «¿debo algo en la tienda de la esquina?» —
+     * recibía el «Sí» con el total entero, y el total
+     * contestaba a otra pregunta. La existencia de ese
+     * nombre se contesta con su ausencia, no con la cifra
+     * de todos. */
+    if (/\b(tienda|esquina|corner|store)\b/.test(folded)) {
+      const lugar = /(esquina|corner)/.test(folded)
+        ? L(c.lang, "la tienda de la esquina", "the corner store")
+        : L(c.lang, "la tienda", "the store");
+      return { kind: "answer", family: "deudas", verdict: L(c.lang, `No: no tienes nada anotado en ${lugar}.`, `No: you have nothing recorded at ${lugar}.`), pieces: [], note: null, source: ["cobros.debo"], lines: 0 };
+    }
     const nb = netBalance(c.state, c.today);
     const total = nb.owe;
     const parts: string[] = [];
@@ -22830,6 +22935,70 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
     // la preposición y la rama del total moría en silencio. La
     // preposición se busca como palabra entera.
     if (/(en total|total|todo|altogether|everything)/.test(folded) || inclCards724 || !/\s(a|al|hacia)\s/.test(folded)) {
+      /* LA CERCA DEL TOTAL (cuenta de la base del Corredor,
+       * 2026-12-21; su clase 1, territorio): la tarjeta
+       * nombrada o genérica recibía aquí el total entero con
+       * préstamos incluidos, y la cifra de las tarjetas es
+       * otra. La cerca: la pregunta por tarjetas se sirve
+       * con la cifra de las tarjetas — la tarjeta nombrada
+       * que vive, con la suya; la genérica, con la suma de
+       * las dos; la nombrada que el libro no guarda (la oro,
+       * la departamental, la de enero), con la honesta de su
+       * ausencia; y la forma de pago recibe su cifra de pago
+       * (el saldo entero para no pagar intereses, los
+       * mínimos para este mes). El total queda para su forma
+       * propia: la palabra de total o el «¿cuánto debo?»
+       * desnudo, sin objeto. */
+      /* Dos rendiciones de la cerca, cazadas por la
+       * batería de la casa al correr el árbol entero
+       * (2026-12-22): la palabra de total manda — «¿cuánto
+       * debo en total en tarjetas?» pide el total y el
+       * total lo sirve su composición de abajo, como la
+       * prueba de la casa lo fija — y sin tarjetas con
+       * saldo la cerca no compone su cifra (un «En
+       * tarjetas debes $0» con la lista vacía no es la
+       * honesta del cero: el cero lo dice la composición
+       * del total, «no debes nada»). */
+      const cardDebtsCerca = planDebts(c.state, c.today).filter((d) => d.card && d.left > 0);
+      if (/\b(tarjetas?|cards?|credito|credit)\b/.test(folded) && !inclCards724 && !/\b(prestamos?|loans?)\b/.test(folded) && !/\btotal\b/.test(folded) && cardDebtsCerca.length > 0) {
+        const cardDebts = cardDebtsCerca;
+        const sumaTarjetas = cardDebts.reduce((a, d) => a + d.left, 0);
+        const detalleTarjetas = cardDebts.map((d) => `${d.name} ${c.money(d.left)}`).join(" · ");
+        const nombradaViva = cardDebts.find((d) => new RegExp(`(^|[^a-z0-9])${foldQ(d.name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(folded));
+        if (nombradaViva) {
+          return { kind: "answer", family: "deudas", verdict: L(c.lang, `De la ${nombradaViva.name} debes ${c.money(nombradaViva.left)}.`, `On the ${nombradaViva.name} you owe ${c.money(nombradaViva.left)}.`), pieces: [{ label: nombradaViva.name, minor: nombradaViva.left }], note: null, source: ["cobros.tarjetas"], lines: 0 };
+        }
+        const descriptorAjena = /(oro|gold|departamental|store card|tarjeta de la tienda|de enero|opened in january|saque en enero|i opened)/.test(folded);
+        /* El crédito con nombre de tienda o de nómina
+         * (la mueblería, el crédito de nómina) tampoco
+         * vive en el libro: su honesta nombra un crédito,
+         * no una tarjeta. */
+        const creditoAjeno = /(muebleria|furniture|credito de nomina|payroll credit)/.test(folded);
+        const mezclaGenerica = /(tarjeta de credito|credit card)/.test(folded) && /(departamental|store card|tarjeta de la tienda)/.test(folded);
+        if ((descriptorAjena || creditoAjeno) && !mezclaGenerica) {
+          const lista = cardDebts.map((d) => `«${d.name}» (${c.money(d.left)})`).join(", ");
+          return { kind: "answer", family: "deudas", verdict: creditoAjeno
+            ? L(c.lang, `No tienes un crédito con ese nombre en tu libro: tus tarjetas anotadas son ${lista}.`, `You don't have a credit under that name in your book: your recorded cards are ${lista}.`)
+            : L(c.lang, `No tienes una tarjeta así en tu libro: tus tarjetas anotadas son ${lista}.`, `You don't have a card like that in your book: your recorded cards are ${lista}.`), pieces: cardDebts.map((d) => ({ label: d.name, minor: d.left })), note: null, source: ["cobros.tarjetas"], lines: 0 };
+        }
+        let veredictoTarjetas: string;
+        if (/(para no pagar intereses|sin pagar intereses|to avoid (paying )?interest|avoid interest)/.test(folded)) {
+          veredictoTarjetas = L(c.lang, `Para no pagar intereses hay que cubrir el saldo entero de las tarjetas: ${c.money(sumaTarjetas)} (${detalleTarjetas}).`, `To avoid interest you'd need to cover the cards' whole balance: ${c.money(sumaTarjetas)} (${detalleTarjetas}).`);
+        } else if (/\b(pagar|pago|pay|payment)\b/.test(folded) && /(este mes|this month|del mes)/.test(folded)) {
+          const minimos = cardDebts.reduce((a, d) => a + (d.min ?? 0), 0);
+          const detalleMinimos = cardDebts.map((d) => `${d.name} ${c.money(d.min ?? 0)}`).join(" · ");
+          veredictoTarjetas = L(c.lang, `El pago de este mes por los mínimos de las tarjetas es ${c.money(minimos)} (${detalleMinimos}); el saldo entero es ${c.money(sumaTarjetas)}.`, `This month's payment by the cards' minimums is ${c.money(minimos)} (${detalleMinimos}); the whole balance is ${c.money(sumaTarjetas)}.`);
+        } else {
+          veredictoTarjetas = L(c.lang, `En tarjetas debes ${c.money(sumaTarjetas)}: ${detalleTarjetas}.`, `On cards you owe ${c.money(sumaTarjetas)}: ${detalleTarjetas}.`);
+        }
+        if (/(a meses|installments)/.test(folded)) {
+          veredictoTarjetas += L(c.lang, " Tu libro no separa cuánto de eso va a meses.", " Your book doesn't separate how much of that is in installments.");
+        }
+        if (mezclaGenerica) {
+          veredictoTarjetas += L(c.lang, " Y no tienes una tarjeta departamental ni de tienda en tu libro.", " And you have no store or department card in your book.");
+        }
+        return { kind: "answer", family: "deudas", verdict: veredictoTarjetas, pieces: cardDebts.map((d) => ({ label: d.name, minor: d.left })), note: null, source: ["cobros.tarjetas"], lines: 0 };
+      }
       /* OLA 44 (D1) · LA DEUDA SE CUENTA DE UNA SOLA FUENTE: la
        * rama vieja sumaba personas + tarjetas del registro y no
        * veía ni los préstamos de entidades ni los saldos anotados
@@ -31917,6 +32086,19 @@ function lecRelector(c: Ctx, folded: string, convo: ConvoFrame | null): BankResu
   /* F8 · LA COMPARACIÓN SÍ/NO: dos meses, un ciudadano, un
    * veredicto con las dos cifras. */
   if (/\b(gaste mas|gaste menos|gastando mas|spend more|spent more|spend less|spent less|subio|bajo|went up|went down|go up|go down|gasto mas|gasto menos)\b/.test(folded)) {
+    /* PASO 1 DEL PLAN DE LOS DOS CÍRCULOS (deuda de base,
+     * ola 74): LA PREGUNTA DE PORCENTAJE NO ES ESTE RIEL.
+     * «¿En qué porcentaje subió mi recibo de agua este mes
+     * respecto al mes pasado?» recibía el sí/no de este
+     * riel con las cifras corridas un mes («$40 en el mes
+     * comparado»), fabricando la respuesta de un recibo
+     * que este mes no llegó. El riel compara dos tiempos
+     * con su sí o su no; el porcentaje pedido se cede
+     * entero, y el par nombrado «este mes contra el mes
+     * pasado» se juzga con este mes como lado comparado,
+     * no corrido: la ventana solo se corre cuando el mes
+     * pasado es el único lado nombrado. */
+    if (/\b(porcentaje|por ciento|percent|percentage)\b/.test(folded)) return null;
     const cit = frameCitizenIn(c.state, c.names, folded, c.lang) ?? reCiudadano(c, folded);
     /* La comparación entre DOS ciudadanos («más en comida que
      * en gasolina») y la pregunta por la persona («quién gastó
@@ -31929,7 +32111,8 @@ function lecRelector(c: Ctx, folded: string, convo: ConvoFrame | null): BankResu
     const preguntaPersona = /^\s*(y\s+)?(quien|who)\b/.test(folded);
     if (cit && !dosCiudadanos && !preguntaPersona) {
       const pasadoNombrado = /\b(mes pasado|last month)\b/.test(folded);
-      const claveA = pasadoNombrado ? shiftKey(c.key, -1) : c.key;
+      const esteMesNombrado = /\b(este mes|this month)\b/.test(folded);
+      const claveA = pasadoNombrado && !esteMesNombrado ? shiftKey(c.key, -1) : c.key;
       const claveB = shiftKey(claveA, -1);
       const poolA = historiaPool(c, { kind: "month", key: claveA, label: claveA }, false, cit.fn);
       const poolB = historiaPool(c, { kind: "month", key: claveB, label: claveB }, false, cit.fn);
@@ -32005,6 +32188,19 @@ const FORMA_NARRA_OBJ = /(\\$|\\b\\d+\\b|herman|brother|mama|mom|primo|cousin|he
 
 function ejeSujeto(c: Ctx, folded: string, fam: string): string | null {
   if (fam === "F4") {
+    /* LA CERCA DEL TOTAL (cuenta de la base del
+     * Corredor, 2026-12-21): el turno que nombra las
+     * dos clases («total owed on cards and loans»)
+     * pide el total, y reducir su sujeto a una sola
+     * clase hacía que la canónica de la puerta
+     * sirviera la parte por el todo en cuanto la
+     * puerta de deudas dejó de disfrazarla. Con las
+     * dos clases nombradas, el sujeto viaja entero y
+     * la canónica pide el total, que es lo que el
+     * turno pidió. */
+    if (/\b(tarjetas?|cards?|credito|credit)\b/.test(folded) && /\b(prestamos?|loans?)\b/.test(folded)) {
+      return /\b(tarjetas?|prestamos?)\b/.test(folded) ? "tarjetas y prestamos" : "cards and loans";
+    }
     return rePlan(c, folded)?.plan.name ?? reCiudadano(c, folded)?.display ?? null;
   }
   if (fam === "F5") {
@@ -35977,6 +36173,26 @@ function answerSingle(
    * libro no guarda el día de corte contra el que se juzga
    * ese pago, y editar una línea no es gastar. */
   if (base.kind === "answer" && /(minimo de la tarjeta|pago minimo|card minimum|minimum payment|pay the minimum)/.test(folded) && /(el \d{1,2}\b|on the \d{1,2}(st|nd|rd|th)?\b|el dia \d)/.test(folded)) return { kind: "unknown" };
+  /* PASO 1 DEL PLAN DE LOS DOS CÍRCULOS (cuenta parada
+   * de la base del Corredor, 2026-12-21): LOS VEREDICTOS
+   * DE CAPACIDADES CONTRA EL MES. La pregunta de
+   * suficiencia SOBRE LO AHORRADO («me alcanzan los
+   * ahorros para pagar 5000», «puedo comprar un carro
+   * de 20000 con lo que tengo ahorrado») caía en el
+   * chequeo de gasto del delegado, que la juzga contra
+   * la queda del mes y la condena con su cifra («te
+   * faltarían $6,884.44 para cerrar el mes») aunque lo
+   * guardado la cubra entera: 11 veredictos falsos de
+   * esa forma en la cuenta de la base. Cuando el turno
+   * nombra lo ahorrado como su punto de medida, el
+   * chequeo del mes no se sirve: el turno sigue por la
+   * cascada, donde los lectores de ahorros y de metas
+   * contestan sobre el guardado, que es su suelo. La
+   * cerca es del delegado y de su intención de gasto,
+   * como las de la 637 y la 654 de arriba. */
+  if (base.kind === "answer" && base.intent === "spend"
+    && (/(me alcanzan? (los |mis |el |lo )?(ahorr|guardado))|((con|de) (lo que tengo|mis|los) ahorr\w*)|(mis ahorros (para|alcanzan))|(ahorr\w+ para (pagar|comprar|un|una|\d))/.test(folded)
+      || (/\b(savings|saved)\b/.test(folded) && /\b(cover|covers|afford|with my savings|from my savings|using my savings|my savings)\b/.test(folded)))) return { kind: "unknown" };
   if (base.kind === "answer" && /^(cambiame|cambia|change|set)\b/.test(folded.trim()) && /(a|to)\s*\$?\s*\d/.test(folded) && /(en el libro|in the book|mi |my )/.test(folded)) return { kind: "unknown" };
   if (base.kind === "answer" && base.intent === "how") {
     if (/(en (el|la|mi) (juego|partido|examen|clase)|in (the|my) (game|match|exam|class)|last night'?s game|juego de anoche)/.test(folded)) return { kind: "unknown" };

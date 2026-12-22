@@ -10,6 +10,16 @@ export type RemoteRow = {
   deviceId: string;
 };
 
+/* PASO 1 DEL PLAN DE LOS DOS CÍRCULOS (deuda de tipado de
+ * la base, 2026-12-21): la bandera que el proveedor importa
+ * y que este módulo no exportaba. La app publicada es la
+ * local: sin esta bandera el valor efectivo al correr era
+ * «no definido», y la puerta del proveedor ya leía local —
+ * la cura fija el tipo con ese mismo valor, sin cambiar
+ * ningún comportamiento vivo. Encender la nube es otra
+ * decisión, con su propia ola. */
+export const CLOUD_READY = false;
+
 type PushInput = { dataJson: string; revision: number; updatedAt: string; deviceId: string };
 
 function asPush(input: unknown): PushInput {

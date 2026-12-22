@@ -3,6 +3,11 @@
 // 2026-11-29. Cada día y mes del piso lleva una cifra única;
 // las respuestas esperadas se fijaron desde la lista de Oscar
 // ANTES de curar (acta en LOGICO50-ACTA.md).
+// RE-APUNTADO (Paso 1 del Plan de los dos círculos, deuda de
+// base, 2026-12-21): las esperadas de cifra entera pedían la
+// forma vieja con «.00» y la app ya sirve la forma de la ley
+// de cifras sin ceros colgando (2026-12-20); la tabla se
+// re-apunta a la forma legal, cifra por cifra.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { answerBankQuestion } from "../src/lib/faro/ask2.ts";
@@ -56,39 +61,39 @@ const says = (raw: string, lang: "es" | "en", family: string, ...fragments: stri
 
 describe("Regla de tiempo · el pasado y el presente (ES)", () => {
   it("hoy, ayer y antier nombran su día y su cifra", () => {
-    says("¿Cuánto gasté hoy?", "es", "historia", "día de hoy", "$11.00");
-    says("¿Cuánto gasté ayer?", "es", "historia", "día de ayer", "$22.00");
-    says("¿Cuánto gasté antier?", "es", "historia", "día de antier", "$33.00");
+    says("¿Cuánto gasté hoy?", "es", "historia", "día de hoy", "$11");
+    says("¿Cuánto gasté ayer?", "es", "historia", "día de ayer", "$22");
+    says("¿Cuánto gasté antier?", "es", "historia", "día de antier", "$33");
   });
   it("el presente en horas y minutos converge a hoy", () => {
-    says("¿Cuánto gasté hace dos horas?", "es", "historia", "día de hoy", "$11.00");
-    says("¿Cuánto gasté hace una hora?", "es", "historia", "día de hoy", "$11.00");
-    says("¿Cuánto gasté hace quince minutos?", "es", "historia", "día de hoy", "$11.00");
-    says("¿Cuánto gasté hace 15 minutos?", "es", "historia", "día de hoy", "$11.00");
+    says("¿Cuánto gasté hace dos horas?", "es", "historia", "día de hoy", "$11");
+    says("¿Cuánto gasté hace una hora?", "es", "historia", "día de hoy", "$11");
+    says("¿Cuánto gasté hace quince minutos?", "es", "historia", "día de hoy", "$11");
+    says("¿Cuánto gasté hace 15 minutos?", "es", "historia", "día de hoy", "$11");
   });
   it("hace N días es el día de hace N días", () => {
-    says("¿Cuánto gasté hace tres días?", "es", "historia", "hace 3 días", "26 de noviembre", "$0.00");
-    says("¿Cuánto gasté hace 3 días?", "es", "historia", "hace 3 días", "$0.00");
+    says("¿Cuánto gasté hace tres días?", "es", "historia", "hace 3 días", "26 de noviembre", "$0");
+    says("¿Cuánto gasté hace 3 días?", "es", "historia", "hace 3 días", "$0");
   });
   it("las semanas: una, dos, la pasada y esta", () => {
-    says("¿Cuánto gasté hace una semana?", "es", "historia", "hace una semana", "$55.00");
-    says("¿Cuánto gasté hace dos semanas?", "es", "historia", "hace 2 semanas", "$0.00");
-    says("¿Cuánto gasté hace 2 semanas?", "es", "historia", "hace 2 semanas", "$0.00");
-    says("¿Cuánto gasté la semana pasada?", "es", "historia", "la semana pasada", "$55.00");
-    says("¿Cuánto gasté esta semana?", "es", "historia", "esta semana", "$110.00");
+    says("¿Cuánto gasté hace una semana?", "es", "historia", "hace una semana", "$55");
+    says("¿Cuánto gasté hace dos semanas?", "es", "historia", "hace 2 semanas", "$0");
+    says("¿Cuánto gasté hace 2 semanas?", "es", "historia", "hace 2 semanas", "$0");
+    says("¿Cuánto gasté la semana pasada?", "es", "historia", "la semana pasada", "$55");
+    says("¿Cuánto gasté esta semana?", "es", "historia", "esta semana", "$110");
   });
   it("los meses: uno, dos, siete y el pasado", () => {
-    says("¿Cuánto gasté hace un mes?", "es", "historia", "2026-10", "$70.00");
-    says("¿Cuánto gasté hace dos meses?", "es", "historia", "2026-09", "$80.00");
-    says("¿Cuánto gasté hace siete meses?", "es", "historia", "2026-04", "$90.00");
-    says("¿Cuánto gasté el mes pasado?", "es", "historia", "el mes pasado", "$70.00");
+    says("¿Cuánto gasté hace un mes?", "es", "historia", "2026-10", "$70");
+    says("¿Cuánto gasté hace dos meses?", "es", "historia", "2026-09", "$80");
+    says("¿Cuánto gasté hace siete meses?", "es", "historia", "2026-04", "$90");
+    says("¿Cuánto gasté el mes pasado?", "es", "historia", "el mes pasado", "$70");
   });
   it("los años: uno, dos, seis y el pasado", () => {
-    says("¿Cuánto gasté hace un año?", "es", "historia", "hace un año", "$120.00");
-    says("¿Cuánto gasté hace dos años?", "es", "historia", "hace 2 años", "$140.00");
-    says("¿Cuánto gasté hace seis años?", "es", "historia", "hace 6 años", "$130.00");
-    says("¿Cuánto gasté hace 6 años?", "es", "historia", "hace 6 años", "$130.00");
-    says("¿Cuánto gasté el año pasado?", "es", "historia", "año pasado", "$120.00");
+    says("¿Cuánto gasté hace un año?", "es", "historia", "hace un año", "$120");
+    says("¿Cuánto gasté hace dos años?", "es", "historia", "hace 2 años", "$140");
+    says("¿Cuánto gasté hace seis años?", "es", "historia", "hace 6 años", "$130");
+    says("¿Cuánto gasté hace 6 años?", "es", "historia", "hace 6 años", "$130");
+    says("¿Cuánto gasté el año pasado?", "es", "historia", "año pasado", "$120");
   });
 });
 
@@ -121,18 +126,18 @@ describe("Regla de tiempo · el futuro (ES)", () => {
 
 describe("Regla de tiempo · EN, sin el robo de la confirmación", () => {
   it("the sub-day present converges to today", () => {
-    says("How much did I spend two hours ago?", "en", "historia", "today", "$11.00");
-    says("How much did I spend fifteen minutes ago?", "en", "historia", "today", "$11.00");
-    says("How much did I spend an hour ago?", "en", "historia", "today", "$11.00");
+    says("How much did I spend two hours ago?", "en", "historia", "today", "$11");
+    says("How much did I spend fifteen minutes ago?", "en", "historia", "today", "$11");
+    says("How much did I spend an hour ago?", "en", "historia", "today", "$11");
   });
   it("days, weeks, months and years ago resolve and are not stolen", () => {
-    says("How much did I spend three days ago?", "en", "historia", "3 days ago", "$0.00");
-    says("How much did I spend 3 days ago?", "en", "historia", "3 days ago", "$0.00");
-    says("How much did I spend two weeks ago?", "en", "historia", "2 weeks ago", "$0.00");
-    says("How much did I spend two months ago?", "en", "historia", "2 months ago", "$80.00");
-    says("How much did I spend seven months ago?", "en", "historia", "7 months ago", "$90.00");
-    says("How much did I spend two years ago?", "en", "historia", "2 years ago", "$140.00");
-    says("How much did I spend six years ago?", "en", "historia", "6 years ago", "$130.00");
+    says("How much did I spend three days ago?", "en", "historia", "3 days ago", "$0");
+    says("How much did I spend 3 days ago?", "en", "historia", "3 days ago", "$0");
+    says("How much did I spend two weeks ago?", "en", "historia", "2 weeks ago", "$0");
+    says("How much did I spend two months ago?", "en", "historia", "2 months ago", "$80");
+    says("How much did I spend seven months ago?", "en", "historia", "7 months ago", "$90");
+    says("How much did I spend two years ago?", "en", "historia", "2 years ago", "$140");
+    says("How much did I spend six years ago?", "en", "historia", "6 years ago", "$130");
   });
   it("the future names its own horizon", () => {
     says("What do I have to pay the day after tomorrow?", "en", "agenda", "day after tomorrow");

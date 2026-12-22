@@ -171,6 +171,22 @@ export function planDeudas(state: LedgerState, raw: string, lang: "es" | "en", t
   const propia = nombrePropioAjeno(raw);
   if (propia) return { tipo: "honesta", entidad: propia };
 
+  /* LA CERCA DEL TOTAL (cuenta de la base del
+   * Corredor, 2026-12-21): el turno que nombra las
+   * dos clases juntas («total owed on cards and
+   * loans») pide la suma de las dos, que es el
+   * total; reducirlo a la primera clase servía la
+   * parte por el todo en cuanto la puerta de
+   * deudas dejó de disfrazarla con su total de
+   * reserva. Las dos clases genéricas nombradas
+   * componen el total, y su canónica es la del
+   * total. (Las entidades con nombre ya se
+   * resolvieron arriba; aquí solo llegan las
+   * clases desnudas.) */
+  if (/\b(tarjetas|cards)\b/.test(texto) && /\b(prestamos|prestamo|loans|loan)\b/.test(texto)) {
+    if (pagado) return null;
+    return { tipo: "pregunta", texto: es ? "¿cuánto debo en total?" : "how much do I owe in total?" };
+  }
   if (/\b(tarjetas|cards)\b/.test(texto)) {
     if (pagado) return null;
     return { tipo: "pregunta", texto: es ? "¿cuánto debo en tarjetas?" : "how much do I owe on cards?" };
