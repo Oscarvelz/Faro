@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1002",
+    date: "2026-12-22",
+    level: "menor",
+    topic: "imp-saldo-declarado",
+    title: {
+      es: "El saldo también se lee de una foto",
+      en: "The balance can also be read from a photo",
+    },
+    points: {
+      es: [
+        "Tu Asesor ahora también puede guardar el saldo que tu banco muestra cuando lo lees de una foto: la foto se lee en tu teléfono, tú revisas la cifra y la cuenta antes de guardarla, y la lectura queda con su origen, como la que anotas a mano.",
+      ],
+      en: [
+        "Your Advisor can now also save the balance your bank shows when you read it from a photo: the photo is read on your phone, you review the figure and the account before saving it, and the reading is kept with its origin, like the one you record by hand.",
+      ],
+    },
+  },
+  {
     version: "1.3.1001",
     date: "2026-12-22",
     level: "grande",

@@ -8,6 +8,7 @@ import { Archive, BadgeCheck, Check, ChevronDown, Pencil, Plus, RotateCcw, Trash
 import { DEFAULT_SOURCES, ISSUERS, acctColor, acctKindWord, archiveBank, bankGroups, editAccount, isDefaultAcct, restoreBank, type Acct, type BankGroup, restoreDefaultAccounts, REWARD_CLASSES, accounts, addAccount, archiveAccount, classOfLabel, importBook, newBonus, rcLabel, restoreAccount, rowApplies, targets, withBook, type Target } from "@/lib/faro/bankbook";
 import type { AccountSnap, AcctKind, BankSource, BonusRow, Currency } from "@/lib/faro/types";
 import { anotarSaldo, lecturasDeCuenta } from "@/lib/faro/saldos-libro";
+import { SaldosScan } from "./saldos-scan";
 import { formatMoney } from "@/lib/faro/money";
 import { todayIso } from "@/lib/faro/loans";
 import { FieldTip } from "./ui";
@@ -220,6 +221,16 @@ export default function BankSettings() {
           ];
         })}
       </ul>
+      {/* LA RUTA DE LA FOTO (Paso 3, segundo corte, 2026-12-22): el
+       * saldo también entra por una foto del banco, con su origen,
+       * por la misma escritura de la puerta manual. */}
+      {groups.some((g) => g.live.length) ? (
+        <SaldosScan
+          lang={lang}
+          cuentas={groups.flatMap((g) => g.live).map((a) => ({ id: a.id, nombre: a.name }))}
+          onSave={(cuentaId, snap) => { const a = groups.flatMap((g) => g.live).find((x) => x.id === cuentaId); commit((s) => anotarSaldo(s, cuentaId, snap), L(lang, `Saldo de ${a?.name ?? ""}`, `${a?.name ?? ""} balance`)); }}
+        />
+      ) : null}
       {adding ? <AddCard lang={lang} list={list} bonus={bonus} kindName={kindName} onCancel={() => setAdding(false)}
         onSave={(n) => { commit((s) => addAccount(s, n).state, n.name); setAdding(false); }} />
         : <button type="button" className="btn secondary bk-add" data-anchor="aj-card-add" onClick={() => setAdding(true)}><Plus aria-hidden />{L(lang, "Añadir tarjeta o banco", "Add a card or bank")}</button>}

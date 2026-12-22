@@ -503,6 +503,11 @@ describe("ola2 · cerca estructural: todo componente de cara nombra al sistema d
     "color-pick.tsx", "draft-row.tsx", "earnings.tsx", "finish.tsx", "focus-host.tsx", "fold-end.tsx", "folios-chips.tsx",
     "icons.tsx", "manual-figure.tsx", "manual-text.tsx", "rewards-real.tsx",
     "sample-mode.tsx", "selection.tsx", "shared-view.tsx", "signature.tsx", "slip-apply.tsx", "stmt-scan.tsx", "sub-presets.tsx",
+    // ENMIENDA del corte de la foto de SALDOS (Paso 3, 2026-12-22):
+    // saldos-scan.tsx entra por la familia (2) — su única montura
+    // vive tras la puerta de bank-settings, que sí nombra el
+    // sistema, como su hermana stmt-scan.
+    "saldos-scan.tsx",
     "passive-folios.tsx", "to-top.tsx", "ui.tsx",
     "panel.tsx", "papelera-fold.tsx", "queda-card.tsx", "bitacora-v2.tsx", "ask-record.tsx",
     "sobres.tsx",

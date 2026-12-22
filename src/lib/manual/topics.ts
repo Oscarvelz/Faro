@@ -3650,6 +3650,7 @@ export const MANUAL_CHAPTERS: Chapter[] = [
         sum: ["El saldo que tu banco muestra en esta cuenta.", "The balance your bank shows on this account."],
         what: ["El saldo que tu banco muestra en esta cuenta un día dado, tal como el banco lo da. Se guarda como lectura y no mueve ningún total: con él, tu [[Asesor]] puede decirte cuánto dice el banco que hay y si tu libro cuadra con el banco.", "The balance your bank shows on this account on a given day, just as the bank states it. It is kept as a reading and moves no total: with it, your [[Advisor]] can say how much the bank says there is and whether your book squares with the bank."],
         bubble: ["El saldo que tu banco muestra en esta cuenta: se guarda como lectura y no mueve ningún total.", "The balance your bank shows on this account: kept as a reading, it moves no total."],
+        how: ["Anota el saldo en el editor de la cuenta, en Bancos y recompensas, o léelo de una foto con «Leer saldo de una foto»: la foto se lee en tu teléfono y tú revisas la cifra antes de guardarla.", "Note the balance in the account's editor, under Banks and rewards, or read it from a photo with \"Read balance from a photo\": the photo is read on your phone and you check the figure before saving it."],
         go: { screen: "settings", fold: "banks bk-cards", anchor: "aj-cards", where: ["Ajustes → Bancos y recompensas", "Settings → Banks and rewards"] },
       },
       {
