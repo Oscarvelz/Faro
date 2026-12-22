@@ -105,7 +105,7 @@ import { isRemitLine } from "./remesas.ts";
 import { savingsStock } from "./savings.ts";
 import { quedaFigure } from "./queda.ts";
 import { parsePhrase, type ParseCtx } from "./textparse.ts";
-import type { Category, Currency, Lang, LedgerState, Line } from "./types.ts";
+import type { Category, Currency, Lang, LedgerState, Line, Loan } from "./types.ts";
 
 type Namer = {
   cat: (id: string) => string;
@@ -30756,6 +30756,246 @@ function lecMetaPlazo(c: Ctx, folded: string): BankResult | null {
   };
 }
 
+/* ── VENCIMIENTOS Y FECHAS DE DEUDA (Paso 3, frente del cubo 2,
+ * segundo corte, 2026-12-22) ─────────────────────────────────────
+ * La familia que el censo puso en el cubo 2 bajo «vencimientos»:
+ * las fechas que el libro ya guarda y nadie servía en su forma.
+ * No se guarda nada nuevo y el modelo de duraciones no se
+ * desarchiva: se lee el día declarado de cada deuda, la ventana
+ * de vencimientos de la casa y los pagos asentados.
+ * Ramas: la ventana en su grafía informal pasa por la agenda con
+ * su texto canónico; la fecha del préstamo nombrado por su
+ * concepto (el calendario lo resolvía al préstamo vencido, no al
+ * nombrado); el fin derivado del saldo y la cuota anotada; el
+ * préstamo genérico sin resolver, con la honesta de sus días; el
+ * cierre del estado, que el libro no guarda, declarado con el día
+ * de pago que sí guarda; y la suscripción que se acaba, sin fin
+ * guardado, con su próximo cobro. Lo que ya se sirve (la agenda
+ * en su grafía, el calendario por el nombre del prestamista o de
+ * la tarjeta) no se toca: esta puerta cede esas formas. */
+const VENC_PARADAS = new Set(["prestamo", "prestamos", "cuota", "cuotas", "banco", "pago", "pagos", "deuda", "deudas", "loan", "loans", "payment", "payments", "debt", "debts"]);
+
+function prestamoPorConcepto(c: Ctx, folded: string): Loan | null {
+  for (const l of loansOf(c.state)) {
+    if (l.archived) continue;
+    const claves = [l.note ?? "", l.id.replace(/^loan-/, "").replace(/-/g, " ")];
+    for (const p of loanPays(c.state, l.id).slice(0, 3)) claves.push(p.concept ?? "");
+    const hit = claves.some((t) => {
+      const f = foldQ(t);
+      return f.split(/[^a-záéíóúñ]+/).some((w) => w.length >= 4 && !VENC_PARADAS.has(w) && new RegExp(`\\b${w}\\b`).test(folded));
+    });
+    if (hit) return l;
+  }
+  return null;
+}
+
+function prestamoNombrado(c: Ctx, folded: string): Loan | null {
+  const porConcepto = prestamoPorConcepto(c, folded);
+  if (porConcepto) return porConcepto;
+  for (const l of loansOf(c.state)) {
+    if (l.archived) continue;
+    const f = foldQ(l.lender);
+    if (f.split(/[^a-záéíóúñ]+/).some((w) => w.length >= 5 && new RegExp(`\\b${w}\\b`).test(folded))) return l;
+  }
+  return null;
+}
+
+function diaSiguienteVenc(iso: string): string {
+  const d = new Date(`${iso}T12:00:00`);
+  d.setDate(d.getDate() + 1);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function proximoVencimientoPrestamo(c: Ctx, loan: Loan) {
+  const d = duesWindow(c.state, 62, c.today).find((x) => x.kind === "loan" && x.id === loan.id);
+  if (!d) return null;
+  /* La ventana anuncia la cuota en su día aunque el pago de ese
+   * día ya esté asentado; para la PRÓXIMA cuota manda la misma
+   * regla de cobertura que el módulo declara para el atraso: un
+   * pago asentado en o tras la fecha la cubre, y la fecha rueda. */
+  let on = d.on;
+  const cubierto = loanPays(c.state, loan.id).some((p) => !p.rest && (p.bookedOn || `${p.monthKey}-01`) >= on);
+  if (cubierto && loan.dueDay) on = nextDueDayOn(loan.dueDay, diaSiguienteVenc(on));
+  return { ...d, on };
+}
+
+/* La próxima ocurrencia de una serie fija nombrada (su día es el
+ * de sus instancias y su monto el de la instancia en curso), la
+ * misma lectura con la que el lector de programas la proyecta:
+ * la ventana de vencimientos no la trae porque sus instancias no
+ * cargan nextDue en este libro. */
+function proximoCobroSerie(c: Ctx, folded: string): { nombre: string; on: string; amt: number } | null {
+  const porSerie = new Map<string, Line[]>();
+  for (const k of Object.keys(c.state.months).sort()) {
+    if (k > c.key) continue;
+    for (const l of c.state.months[k]?.lines ?? []) {
+      if (!l.active || l.rest || !l.seriesId) continue;
+      const arr = porSerie.get(l.seriesId) ?? [];
+      arr.push(l);
+      porSerie.set(l.seriesId, arr);
+    }
+  }
+  for (const [, ls] of porSerie) {
+    const nombre = (ls[0].concept || "").trim();
+    if (!nombre) continue;
+    const f = foldQ(nombre);
+    if (!f.split(/[^a-záéíóúñ]+/).some((w) => w.length >= 3 && new RegExp(`\\b${w}\\b`).test(folded))) continue;
+    const ultima = ls[ls.length - 1];
+    const fecha = ultima.bookedOn && ultima.bookedOn.startsWith(ultima.monthKey) ? ultima.bookedOn : `${ultima.monthKey}-01`;
+    const dia = Number(fecha.slice(8, 10));
+    if (!dia) continue;
+    return { nombre, on: nextDueDayOn(dia, c.today), amt: Math.abs(ultima.amountMinor) };
+  }
+  return null;
+}
+
+function lecVencimientos(c: Ctx, folded: string): BankResult | null {
+  /* 1 · LA VENTANA EN SU GRAFÍA INFORMAL: «q vence», «que se
+   * vence», «q deuda vence» — la agenda sirve la forma canónica
+   * con su propio texto; esta puerta solo le pasa la frase
+   * corregida, como las ultracortas reescriben la pregunta. */
+  if (/\b(q|que se|q se)\s+(vence|vencen)\b/.test(folded) || /\bq deuda vence\b/.test(folded)) {
+    const canonica = folded
+      .replace(/\bq se vence\b/g, "que vence").replace(/\bque se vence\b/g, "que vence")
+      .replace(/\bq deuda vence\b/g, "que deuda vence").replace(/\bq vence\b/g, "que vence")
+      .replace(/\bq vencen\b/g, "que vencen");
+    const ag = agendaAnswer(c, canonica);
+    if (ag) return ag;
+  }
+  const hayCuando = /\b(cuando|when)\b/.test(folded);
+
+  /* 2 · EL CIERRE DEL ESTADO DE CUENTA: el libro no guarda el
+   * día de corte de ninguna tarjeta; se declara, y se sirve el
+   * día de pago que sí guarda. */
+  if (hayCuando && /(cierra|cierre|corta|corte|close|closes|closing|statement)/.test(folded) && /(estado|statement|tarjeta|card|corte|cierre)/.test(folded)) {
+    const cards = cardsOf(c.state);
+    const nombrada = cards.find((cd) => foldQ(cd.name).split(/[^a-záéíóúñ]+/).some((w) => w.length >= 3 && new RegExp(`\\b${w}\\b`).test(folded)));
+    const conDia = (cd: (typeof cards)[number]) => {
+      const f = cardFigures(c.state, cd, c.today);
+      return f.dueOn ? { nombre: cd.name, dia: f.dueOn } : null;
+    };
+    if (nombrada) {
+      const d = conDia(nombrada);
+      if (d) return {
+        kind: "answer", family: "deudas",
+        verdict: L(c.lang, `Tu libro no guarda el día de corte del estado de «${d.nombre}»: ese día no se anota en ninguna parte. El pago de «${d.nombre}» sí tiene su día: vence el ${fmtFecha(c, d.dia)}.`, `Your book doesn't keep the statement closing day for "${d.nombre}": that day isn't written anywhere. The "${d.nombre}" payment does have its day: it's due on ${fmtFecha(c, d.dia)}.`),
+        pieces: [{ label: L(c.lang, "El pago vence", "Payment due"), minor: 0 }], note: null, source: ["central.pagos"], lines: 0,
+      };
+    }
+    return {
+      kind: "answer", family: "deudas",
+      verdict: L(c.lang, "Tu libro no guarda el día de corte del estado de cuenta de ninguna tarjeta: ese día no se anota en ninguna parte. Los días de pago de tus tarjetas sí están en sus tarjetas.", "Your book doesn't keep the statement closing day for any card: that day isn't written anywhere. Your cards' payment due days are on their cards."),
+      pieces: [], note: null, source: ["central.pagos"], lines: 0,
+    };
+  }
+
+  /* 3 · LA SUSCRIPCIÓN QUE SE ACABA: ningún fin está guardado
+   * para una suscripción; se declara y se sirve su próximo
+   * cobro, que es el día que el libro sí trae. */
+  if (hayCuando && /(se acaba|termina|acaba|ends?|expires?|renueva|renews?)/.test(folded) && /(suscrip|subscription|netflix|spotify|hbo|prime|icloud|disney|chatgpt|claude)/.test(folded)) {
+    const hit = proximoCobroSerie(c, folded);
+    if (hit) return {
+      kind: "answer", family: "agenda",
+      verdict: L(c.lang, `Tu libro no guarda cuándo se acaba «${hit.nombre}»: una suscripción no declara su fin. Su próximo cobro sí está: cae el ${fmtFecha(c, hit.on)}, por ${c.money(hit.amt)}.`, `Your book doesn't keep when "${hit.nombre}" ends: a subscription doesn't declare its end. Its next charge is there: it falls on ${fmtFecha(c, hit.on)}, for ${c.money(hit.amt)}.`),
+      pieces: [], note: null, source: ["central.pagos"], lines: 0,
+    };
+    return {
+      kind: "answer", family: "agenda",
+      verdict: L(c.lang, "Tu libro no guarda cuándo se acaba una suscripción: las suscripciones no declaran su fin en ninguna línea; lo que sí trae cada una es el día de su próximo cobro.", "Your book doesn't keep when a subscription ends: subscriptions don't declare their end on any line; what each one does carry is its next charge day."),
+      pieces: [], note: null, source: ["central.pagos"], lines: 0,
+    };
+  }
+
+  const hayPrestamo = /\b(prestamo|prestamos|loan|loans)\b/.test(folded);
+
+  /* 3b · EL ÚLTIMO PAGO: el día y el monto del pago más reciente
+   * asentado de la deuda nombrada. La familia de deudas servía
+   * estas formas con el saldo y lo pagado, sin el día que la
+   * pregunta pide: el dato pedido manda. */
+  if (hayCuando && /(ultimo|last)\b[^?]{0,24}\b(pago|payment|abono|installment)/.test(folded)) {
+    const loan = prestamoNombrado(c, folded);
+    if (loan) {
+      const pays = loanPays(c.state, loan.id).filter((p) => !p.rest);
+      if (pays.length) {
+        const u = pays.reduce((a, b) => ((b.bookedOn || `${b.monthKey}-01`) > (a.bookedOn || `${a.monthKey}-01`) ? b : a));
+        const fecha = u.bookedOn && u.bookedOn.startsWith(u.monthKey) ? u.bookedOn : `${u.monthKey}-01`;
+        const monto = convertMinor(u.amountMinor, u.currency, c.state.settings.display, c.state.settings.rateE4);
+        return {
+          kind: "answer", family: "deudas",
+          verdict: L(c.lang, `El último pago del préstamo de ${loan.lender} fue el ${fmtFecha(c, fecha)}, por ${c.money(monto)}.`, `The ${loan.lender} loan's last payment was on ${fmtFecha(c, fecha)}, for ${c.money(monto)}.`),
+          pieces: [{ label: L(c.lang, "El último pago", "The last payment"), minor: monto }], note: null, source: ["central.pagos"], lines: 0,
+        };
+      }
+    }
+  }
+
+  /* 4 · EL FIN DEL PRÉSTAMO, DERIVADO: los meses que quedan
+   * salen del saldo vivo partido por la cuota anotada, y el fin
+   * cae en el mes de la última cuota. La suposición se dice. */
+  if (hayPrestamo && (/(se acaba|termina|acaba|ends?|paid off|pay ?off)/.test(folded) || /(cuantos|cuántos) meses (le )?(quedan|faltan)|how many months (are )?(left|remain)/.test(folded)) && (hayCuando || /meses/.test(folded))) {
+    const loan = prestamoNombrado(c, folded);
+    if (loan) {
+      const plan = planDebts(c.state, c.today).find((p) => p.id === loan.id);
+      const cuota = cuotaAnotadaDe(c, loan.lender);
+      const prox = proximoVencimientoPrestamo(c, loan);
+      if (plan && plan.left > 0 && cuota != null && cuota > 0 && prox) {
+        const meses = Math.ceil(plan.left / cuota);
+        const [ay, am] = prox.on.split("-").map(Number);
+        const idx = (am - 1) + (meses - 1);
+        const ey = ay + Math.floor(idx / 12);
+        const em = (idx % 12) + 1;
+        const ultimoDia = new Date(ey, em, 0).getDate();
+        const fin = `${ey}-${String(em).padStart(2, "0")}-${String(Math.min(loan.dueDay ?? Number(prox.on.slice(8, 10)), ultimoDia)).padStart(2, "0")}`;
+        return {
+          kind: "answer", family: "deudas",
+          verdict: L(c.lang, `A la cuota que vienes pagando (${c.money(cuota)}), al préstamo de ${loan.lender} le quedan ${meses} meses: su última cuota cae en ${fmtFecha(c, fin)}. Te quedan ${c.money(plan.left)} por pagar.`, `At the installment you've been paying (${c.money(cuota)}), the ${loan.lender} loan has ${meses} months left: its last installment falls in ${fmtFecha(c, fin)}. You have ${c.money(plan.left)} left to pay.`),
+          pieces: [{ label: L(c.lang, "Te queda", "Still to go"), minor: plan.left }, { label: L(c.lang, "La cuota", "The installment"), minor: cuota }],
+          note: L(c.lang, "Derivado de dos datos de tu libro: el saldo vivo y la cuota que vienes pagando; si la cuota cambia, el fin se mueve.", "Derived from two figures in your book: the live balance and the installment you've been paying; if the installment changes, the end moves."),
+          source: ["central.pagos"], lines: 0,
+        };
+      }
+      if (plan && plan.left > 0) return {
+        kind: "answer", family: "deudas",
+        verdict: L(c.lang, `Del préstamo de ${loan.lender} te quedan ${c.money(plan.left)} por pagar, pero tu libro no trae una cuota fija suya con la que contar los meses que le quedan: sin la cuota, el fin no se deriva.`, `You have ${c.money(plan.left)} left on the ${loan.lender} loan, but your book holds no fixed installment for it to count its remaining months with: without the installment, the end isn't derived.`),
+        pieces: [{ label: L(c.lang, "Te queda", "Still to go"), minor: plan.left }], note: null, source: ["central.pagos"], lines: 0,
+      };
+    }
+  }
+
+  /* 5 · LA FECHA DEL PRÉSTAMO NOMBRADO POR SU CONCEPTO («lo del
+   * carro», «el préstamo del carro»): el calendario resolvía
+   * estas formas al préstamo vencido, no al nombrado. Por el
+   * nombre del prestamista cede: el calendario lo sirve bien. */
+  if (hayCuando && /(vence|toca|pagar|due|cae)/.test(folded) && (hayPrestamo || prestamoPorConcepto(c, folded))) {
+    const porConcepto = prestamoPorConcepto(c, folded);
+    if (porConcepto) {
+      const prox = proximoVencimientoPrestamo(c, porConcepto);
+      const cuota = cuotaAnotadaDe(c, porConcepto.lender);
+      if (prox) return {
+        kind: "answer", family: "deudas",
+        verdict: prox.on < c.today
+          ? L(c.lang, `La cuota del préstamo de ${porConcepto.lender} venció el ${fmtFecha(c, prox.on)} y sigue sin pagar${cuota != null ? `; la cuota es ${c.money(cuota)}` : ""}.`, `The ${porConcepto.lender} loan's installment was due on ${fmtFecha(c, prox.on)} and is still unpaid${cuota != null ? `; the installment is ${c.money(cuota)}` : ""}.`)
+          : L(c.lang, `La próxima cuota del préstamo de ${porConcepto.lender} vence el ${fmtFecha(c, prox.on)}${cuota != null ? `, por ${c.money(cuota)}` : ""}.`, `The ${porConcepto.lender} loan's next installment is due on ${fmtFecha(c, prox.on)}${cuota != null ? `, for ${c.money(cuota)}` : ""}.`),
+        pieces: cuota != null ? [{ label: L(c.lang, "La cuota", "The installment"), minor: cuota }] : [], note: null, source: ["central.pagos"], lines: 0,
+      };
+    }
+    /* 6 · EL PRÉSTAMO GENÉRICO SIN RESOLVER («cuándo tengo que
+     * pagar el préstamo», «el préstamo personal»): la honesta de
+     * la familia, con los días de los préstamos que sí hay. */
+    const porPrestamista = loansOf(c.state).some((l) => !l.archived && foldQ(l.lender).split(/[^a-záéíóúñ]+/).some((w) => w.length >= 5 && new RegExp(`\\b${w}\\b`).test(folded)));
+    if (!porPrestamista) {
+      const vivos = loansOf(c.state).filter((l) => !l.archived);
+      const conDia = vivos.map((l) => ({ l, prox: proximoVencimientoPrestamo(c, l) })).filter((x) => x.prox);
+      if (conDia.length) return {
+        kind: "answer", family: "deudas",
+        verdict: L(c.lang, `Tu libro no trae un préstamo con ese nombre. Los préstamos que sí tienes vencen así: ${conDia.map((x) => `el de ${x.l.lender}, el ${fmtFecha(c, x.prox!.on)}`).join("; ")}.`, `Your book holds no loan by that name. The loans you do have fall due like this: ${conDia.map((x) => `the ${x.l.lender} one, on ${fmtFecha(c, x.prox!.on)}`).join("; ")}.`),
+        pieces: [], note: null, source: ["central.pagos"], lines: 0,
+      };
+    }
+  }
+  return null;
+}
+
 function lecStock(c: Ctx, folded: string): BankResult | null {
   if (/\b(ahorr|guardad|apartad|saved|saving|savings)\b/.test(folded)) return null;
   if (/\b(sin contar|quitando|menos lo|without|not counting|except)\b/.test(folded)) return null;
@@ -35688,6 +35928,17 @@ function answerSingle(
   {
     const sd = lecSaldoDeclarado(c, folded);
     if (sd) return sd;
+  }
+  // 0c-5 · VENCIMIENTOS Y FECHAS DE DEUDA (Paso 3, frente del
+  // cubo 2, segundo corte, 2026-12-22): las fechas que el libro
+  // ya guarda en la forma que caía en silencio — la ventana en
+  // su grafía informal pasa por la agenda, la fecha del préstamo
+  // nombrado por su concepto, su fin derivado, el genérico con
+  // su honesta, el cierre del estado declarado ausente y la
+  // suscripción sin fin con su próximo cobro.
+  {
+    const vn = lecVencimientos(c, folded);
+    if (vn) return vn;
   }
   // 0c · CONFIRMACIÓN (ola 9, CAZA-TRAMPAS clase 4): una afirmación con
   // cifra se JUZGA contra su motor antes de enrutar — «Mis ahorros son

@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1004",
+    date: "2026-12-22",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "Las fechas de tus deudas, como las preguntas",
+      en: "Your debts' dates, the way you ask them",
+    },
+    points: {
+      es: [
+        "Tu Asesor ahora responde las fechas de tus deudas en la forma en que las preguntas: qué vence esta semana o el viernes, cuándo vence el préstamo del carro, cuántos meses le quedan y cuándo se acaba, cuándo fue tu último pago, y te dice con honestidad que no guarda el día de corte de tus tarjetas.",
+      ],
+      en: [
+        "Your Advisor now answers your debts' dates in the way you ask them: what is due this week or on Friday, when the car loan is due, how many months it has left and when it ends, when your last payment was, and it honestly tells you it does not keep your cards' statement closing day.",
+      ],
+    },
+  },
+  {
     version: "1.3.1003",
     date: "2026-12-22",
     level: "grande",
