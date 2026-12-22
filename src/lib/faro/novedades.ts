@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.998",
+    date: "2026-12-22",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor avisa del ritmo de cada categoría",
+      en: "The Advisor watches each category's pace",
+    },
+    points: {
+      es: [
+        "Tu Asesor ahora te avisa cuando una categoría va por encima del ritmo de su presupuesto, antes de que se pase del tope: te dice cuánto llevas gastado, cuánto pide el ritmo a estas alturas del mes y por cuánto vas encima.",
+      ],
+      en: [
+        "Your Advisor now tells you when a category is running above the pace of its budget, before it goes over the cap: it tells you how much you have spent, how much the pace calls for at this point in the month, and by how much you are over.",
+      ],
+    },
+  },
+  {
     version: "1.3.997",
     date: "2026-12-22",
     level: "menor",

@@ -34400,7 +34400,7 @@ function conSombraConsejos(r: BankResult, state: LedgerState, key: string, today
      * sin movimiento que el parque junta desde el
      * 2026-12-21: la cuenta de los cinco solos
      * tragaba el consejo nuevo cuando era el único */
-    return { ...r, sombraConsejos: sombra, consejos: sombra.disparados > 0 || sombra.metaSinMovimiento > 0 ? sombra.voces : null };
+    return { ...r, sombraConsejos: sombra, consejos: sombra.disparados > 0 || sombra.metaSinMovimiento > 0 || sombra.ritmoCategoria > 0 ? sombra.voces : null };
   } catch {
     return r;
   }

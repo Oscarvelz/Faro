@@ -35,6 +35,17 @@
  *   (consejos/metas-movimiento/) dispara con el tramo
  *   de 30 días que su banco midió; sus frases cierran
  *   las voces y su cuenta va en la sombra.
+ * - Desde el 2026-12-22 junta además el ritmo de
+ *   gasto por categoría: el consejo sellado de Duet
+ *   (consejos/ritmo-categoria/) corre sobre la vista
+ *   del presupuesto de este mismo adaptador, con el
+ *   período del mes en curso y el umbral firmado en
+ *   0,10 (la cuenta del Paso 4 del Constructor y la
+ *   firma del comandante por delegación de Oscar, el
+ *   2026-12-21; el valor es el del banco sellado de
+ *   la pieza); sus frases cierran las voces tras las
+ *   de la meta sin movimiento y su cuenta va en la
+ *   sombra.
  *
  * LAS ABSTENCIONES DECLARADAS DE ESTE ASIENTO:
  * - Las metas: el lector lee declaraciones con plazo
@@ -74,6 +85,8 @@ import { auditarSombra, proyectarLibro } from "./adaptador-auditor.ts";
 import { leerMetas } from "./alcance/metas/metas.ts";
 import { leerMetasExtendidas } from "./alcance/metas-ultimo-apartado/index.ts";
 import { evaluarMetasSinMovimiento, fraseMetaSinMovimiento } from "./consejos/metas-movimiento/index.ts";
+import { evaluarRitmoCategoria, fraseSobreRitmo } from "./consejos/ritmo-categoria/index.ts";
+import type { CategoriaVista as CategoriaVistaRitmo } from "./consejos/ritmo-categoria/index.ts";
 import { leerCorte } from "./corte/index.ts";
 import type { Linea as LineaCorte } from "./corte/index.ts";
 import { evaluarConsejos } from "./consejos/index.ts";
@@ -89,6 +102,7 @@ export type SombraConsejos = {
   tarjetaCercaDelCorte: number;
   faltas: number;
   metaSinMovimiento: number;
+  ritmoCategoria: number;
   metasLeidas: number;
   tarjetasLeidas: number;
   cuentas: number;
@@ -193,6 +207,29 @@ export function consejosSombra(
   const sinMovimiento = evaluarMetasSinMovimiento(vistasMovimiento, { hoy, diasTramo: 30 });
   const vocesMovimiento = sinMovimiento.consejos.map((x) => fraseMetaSinMovimiento(x, lang));
 
+  /* EL RITMO DE GASTO POR CATEGORÍA (territorio ❄️,
+   * asiento del Constructor, 2026-12-22): el consejo
+   * sellado de Duet (duet/ritmo-categoria-v1, banco
+   * 9 de 9 y banco de precisión de Grok sellado
+   * contra él) corre sobre la vista del presupuesto
+   * que este adaptador ya compuso para el parque,
+   * con el período del mes en curso (del día 1 al fin
+   * de mes de hoy) y el umbral firmado: 0,10, el valor
+   * del banco sellado, firmado por el comandante con
+   * la cuenta del Paso 4 en la mano, por delegación
+   * de Oscar. La categoría pasada calla aquí por la
+   * ley de la pieza: es la disparada del parque. Sin
+   * umbral válido la pieza no dispara y nombra su
+   * falta; el de este asiento es constante y válido. */
+  const vistasRitmo: CategoriaVistaRitmo[] = presupuesto.porCategoria.map((x) => ({
+    categoria: x.categoria, tope: x.tope, gastado: x.gastado, porcentaje: x.porcentaje,
+    estado: x.estado as CategoriaVistaRitmo["estado"],
+  }));
+  const ritmo = evaluarRitmoCategoria({
+    hoy, periodoInicio: `${key}-01`, periodoFin: finDeMes(hoy), umbral: 0.10, categorias: vistasRitmo,
+  });
+  const vocesRitmo = ritmo.consejos.map((x) => fraseSobreRitmo(x, lang));
+
   return {
     sombra: {
       disparados: c.disparados,
@@ -203,10 +240,11 @@ export function consejosSombra(
       tarjetaCercaDelCorte: c.tarjetaCercaDelCorte,
       faltas: resultado.faltas.length,
       metaSinMovimiento: sinMovimiento.conteos.disparados,
+      ritmoCategoria: ritmo.conteos.disparados,
       metasLeidas: metas.length,
       tarjetasLeidas: tarjetas.length,
       cuentas: cuentas.length,
-      voces: [...resultado.consejos.map((x) => fraseConsejo(x as never, lang)), ...vocesMovimiento],
+      voces: [...resultado.consejos.map((x) => fraseConsejo(x as never, lang)), ...vocesMovimiento, ...vocesRitmo],
     },
     resultado,
   };
