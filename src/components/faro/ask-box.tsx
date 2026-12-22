@@ -79,7 +79,7 @@ import { appendEntry, askRecordOf, entryDateLabel, entryFromResult, latestOfKey 
 import type { AskEntry } from "@/lib/faro/types";
 import { AskRecordPage } from "./ask-record";
 import { parsePrograma, parseRelato, parseRelatoRespuesta, programaCadenceText, type ProgramaResult, type RelatoDraft, type RelatoResult } from "@/lib/faro/relato";
-import { parseOrden, parseOrdenRespuesta, type OrdenResult } from "@/lib/faro/orden";
+import { esRefinamientoOrden, parseOrden, parseOrdenRespuesta, type OrdenResult } from "@/lib/faro/orden";
 import { applyOrdenDraft } from "@/lib/faro/orden-settle";
 import { crearDesdeRelato, crearInicio, crearRespuesta, type CrearPropuesta, type CrearStep } from "@/lib/faro/crear";
 import { applyCrearDraft, locatePendingLine, rawNameFor } from "@/lib/faro/crear-settle";
@@ -332,6 +332,8 @@ export function AskBox() {
   // El texto crudo del relato vigente: de él sale el nombre nuevo
   // tal como el usuario lo escribió (rawNameFor), con su acento.
   const [relatoRaw, setRelatoRaw] = useState("");
+  // C5 (2026-12-22): el texto del programa que preguntó, para su continuación.
+  const [programaRaw, setProgramaRaw] = useState("");
   // LA CONTINUACIÓN DEL OBJETIVO (tanda del traslado, 2026-12-13):
   // el texto de la orden que preguntó «¿Cuál?», guardado como el
   // del relato para que su respuesta vuelva contra él.
@@ -507,6 +509,25 @@ export function AskBox() {
         }
       }
     }
+    /* LAS CURAS DEL ASESOR · C5 (2026-12-22): LA CONTINUACIÓN DEL
+     * PROGRAMA, gemela de la del relato. Si el programa acaba de
+     * preguntar («¿Cada cuánto se repite?», «¿Qué es lo que
+     * programo?»), lo escrito completa la orden guardada y el
+     * programa vuelve a correr sobre la frase entera. Una pregunta
+     * nueva, una orden completa o un «olvídalo» sueltan el turno. */
+    if (!pin && programa?.kind === "ask" && has("advisor.relato")) {
+      const esPregunta = classifyBankQuestion(clean).isQuestion;
+      const solo = parsePrograma(session.ledger, key, lang, names, clean, todayLocal());
+      if (!esPregunta && (solo.kind === "unknown" || solo.kind === "ask") && !/^(olv[ií]dalo|cancel|cancela|d[eé]jalo|forget it|cancel it|stop)$/i.test(clean)) {
+        const pr2 = parsePrograma(session.ledger, key, lang, names, `${programaRaw} ${clean}`, todayLocal());
+        if (pr2.kind !== "unknown") {
+          setPrograma(pr2);
+          setProgramaRaw(`${programaRaw} ${clean}`);
+          setText("");
+          return;
+        }
+      }
+    }
     // LA CONTINUACIÓN DEL OBJETIVO (tanda del traslado,
     // 2026-12-13): si la orden acaba de preguntar «¿Cuál?», lo
     // escrito ES el objetivo y vuelve a la orden que lo pidió
@@ -514,12 +535,18 @@ export function AskBox() {
     // con el mismo soltar del turno del relato: una pregunta
     // nueva, una orden completa parseable o un «olvídalo»
     // sueltan el turno y corren por su camino de siempre.
-    if (!pin && orden?.kind === "ask" && has("advisor.orden")) {
+    /* LAS CURAS DEL ASESOR (2026-12-22): la continuación también
+     * afina un borrador de orden ya presentado («borra el café» →
+     * «el de este mes»), y acepta una pregunta nueva de la orden
+     * cuando pregunta OTRA cosa (la moneda contestada, ahora la
+     * categoría): el texto guardado crece con cada respuesta. */
+    if (!pin && (orden?.kind === "ask" || (orden?.kind === "order" && esRefinamientoOrden(clean))) && has("advisor.orden")) {
       const esPregunta = classifyBankQuestion(clean).isQuestion;
       const solo = parseOrden(session.ledger, key, lang, names, clean, todayLocal());
       if (!esPregunta && solo.kind === "unknown" && !/^(olv[ií]dalo|cancel|cancela|d[eé]jalo|forget it|cancel it|stop)$/i.test(clean)) {
         const or2 = parseOrdenRespuesta(session.ledger, key, lang, names, ordenRaw, clean, todayLocal());
-        if (or2.kind !== "unknown" && or2.kind !== "ask") {
+        if (or2.kind !== "unknown" && (or2.kind !== "ask" || (orden.kind === "ask" && or2.missing !== orden.missing))) {
+          if (or2.kind === "ask") setOrdenRaw(`${ordenRaw} ${clean}`);
           setOrden(or2);
           setText("");
           return;
@@ -648,6 +675,7 @@ export function AskBox() {
           const pr: ProgramaResult = (relatoDesnudo || relatoAccion) ? { kind: "unknown" } : parsePrograma(session.ledger, key, lang, names, clean, todayLocal());
           if (pr.kind !== "unknown") {
             setPrograma(pr);
+            setProgramaRaw(clean);
             setResult(null);
             setFrame(null);
             setConvo(null);
@@ -983,6 +1011,10 @@ export function AskBox() {
     } else if (o.op === "ajuste") {
       commit((s) => applyOrdenDraft(s, o), L("Cambiar el ajuste", "Change the setting"));
       importToast({ text: L("Quedó cambiado.", "It's changed.") });
+    } else if (o.op === "tope") {
+      // C6 (2026-12-22): el tope mensual de la categoría, por orden-settle.
+      commit((s) => applyOrdenDraft(s, o), L("Fijar el presupuesto", "Set the budget"));
+      importToast({ text: L("Quedó fijado el presupuesto.", "The budget is set.") });
     } else {
       commit((s) => applyOrdenDraft(s, o), L("Corregir la línea", "Correct the line"));
       importToast({ text: L("Quedó corregido en tu libro.", "It's corrected in your book.") });

@@ -49,7 +49,10 @@ export type OrdenDraft =
   | { op: "archivar"; lineId: string; monthKey: string; concept: string; amountMinor: number; currency: Currency; date: string; alreadyArchived: boolean }
   | { op: "corregir-monto"; lineId: string; monthKey: string; concept: string; fromMinor: number; toMinor: number; currency: Currency }
   | { op: "corregir-fecha"; lineId: string; monthKey: string; concept: string; fromDate: string; toDate: string }
-  | { op: "ajuste"; setting: AjusteKey; value: string | number | boolean; fromText: string; toText: string };
+  | { op: "ajuste"; setting: AjusteKey; value: string | number | boolean; fromText: string; toText: string }
+  /** C6 (2026-12-22): fijar el tope mensual de una categoría
+   * (Category.capMinor/capCurrency, el presupuesto de 1.3.522). */
+  | { op: "tope"; categoryId: string; categoryName: string; fromMinor: number | null; fromCurrency: Currency | null; toMinor: number; currency: Currency };
 
 export type DondeHit = {
   where: "linea" | "borrador" | "estructura";
@@ -60,7 +63,7 @@ export type DondeHit = {
 export type OrdenResult =
   | { kind: "order"; order: OrdenDraft; echo: string }
   | { kind: "found"; hits: DondeHit[]; text: string }
-  | { kind: "ask"; question: string; missing: "objetivo" }
+  | { kind: "ask"; question: string; missing: "objetivo" | "moneda" | "categoria" }
   | { kind: "note"; text: string }
   | { kind: "unknown" };
 
@@ -88,6 +91,204 @@ function stripWords(text: string, words: string[]): string {
   let out = ` ${text} `;
   for (const w of words) out = out.split(` ${w} `).join(" ");
   return out.trim().replace(/\s+/g, " ");
+}
+
+/* ================================================================== */
+/* LAS CURAS DEL ASESOR · C3 (2026-12-22) — BORRAR, CAMBIAR Y          */
+/* CORREGIR CON REFERENCIA. Ley: contrato 1 de la 1.20 (1.1, fallo de  */
+/* la casa) y las marcas de borrar de la 8.0.2 (borra, elimina, quita, */
+/* corrige, delete, remove). En el app, borrar una línea es archivarla */
+/* (descanso: restaurable desde el Archivo), y la orden sale como el   */
+/* borrador de archivar que ya existe, con su eco y su sí.             */
+/*  · Con verbo explícito, la referencia puede ser el concepto, el     */
+/*    comercio, la persona, el periodo, el tipo, «el último» o el      */
+/*    monto que señala un solo movimiento («el de 45»).                */
+/*  · En la forma de corrección («era/fue A no B»), el monto viejo no  */
+/*    es referencia: sin concepto, fecha o tipo, la frase no toca el   */
+/*    libro (aquí: no es orden, sale como antes).                      */
+/*  · Dos candidatos que la frase no separa: «¿Cuál?» (AMBIGUO).       */
+/*  Lo mío, declarado: «el último»/«last one» = la línea asentada más   */
+/*  reciente (del tipo nombrado si lo hay); «undo» = archivar esa       */
+/*  línea; sin periodo, entre líneas del mismo concepto en meses        */
+/*  distintos manda la más reciente (el eco dice su fecha).             */
+/* ================================================================== */
+const BORRAR_RE = /\b(borra|borralo|borrala|borrar|borre|borrame|elimina|eliminalo|eliminala|eliminar|elimine|quita|quitalo|quitala|quitar|quite|quitame|delete|remove|undo|deshaz|deshace|deshacer)\b/;
+const CAMBIAR_RE = /\b(cambia|cambiala|cambialo|cambiar|cambie|change|edit|edita|editar|modifica|modificar|modify|fix|update|actualiza)\b/;
+const CONFIG_NOUN_RE = /\b(presupuesto|presupuestos|budget|budgets|limite|limites|limit|limits|tope|topes|cap|meta|metas|goal|goals|categoria|categorias|category|categories|moneda|idioma|modo|tasa|currency|language|mode|rate|alerta|alertas|aviso|avisos|alert|alerts|recordatorio|reminder)\b/;
+const REF_VACIAS = new Set(["el", "la", "los", "las", "lo", "un", "una", "de", "del", "a", "al", "en", "que", "the", "an", "of", "my", "mi", "mis", "to", "on", "for", "y", "and", "por", "favor", "please", "este", "esta", "this", "mes", "month", "gasto", "gastos", "expense", "expenses", "ingreso", "ingresos", "income", "linea", "line", "movimiento", "entry", "one", "uno", "monto", "registro", "anotado", "anote", "ese", "esa", "eso", "it", "that", "hoy", "today", "ayer", "yesterday", "pasado", "last", "ultimo", "ultima", "fue", "era", "eran", "fueron", "was", "were", "no", "not", "sino", "but", "dia", "day", "solo", "only"]);
+const REF_SINON: Record<string, string> = { gas: "gasolina", restaurant: "restaurante", coffee: "cafe", rent: "renta", mom: "mama", mother: "mama", madre: "mama", groceries: "super", grocery: "super", water: "agua", light: "luz", electricity: "luz", salary: "salario", paycheck: "salario", brother: "hermano", remittance: "remesa" };
+function refToks(text: string): string[] {
+  return text.split(/[^a-z0-9ñ]+/).filter((w) => w && !REF_VACIAS.has(w) && !/^\d/.test(w)).map((w) => REF_SINON[w] ?? w);
+}
+/** Las marcas de editar o borrar que la 8.0.2 nombra, más «cambia X a N». */
+export function marcaEditar(raw: string): boolean {
+  const f = foldQ(raw);
+  if (/[¿?]/.test(raw) || /\b(como|how|puedo|can i|se puede)\b/.test(f)) return false;
+  if (CONFIG_NOUN_RE.test(f)) return false;
+  if (BORRAR_RE.test(f)) return true;
+  if (CAMBIAR_RE.test(f) && /\b(a|al|to|en|por)\s+\$?\d/.test(f)) return true;
+  return false;
+}
+type Cand = { line: Line; monthKey: string };
+function candidatos(state: LedgerState, names: Namer, key: string, folded: string, amounts: { minor: number }[], today: string): { cands: Cand[]; porRef: boolean } {
+  const keys = Object.keys(state.months).sort().reverse();
+  const esteMes = /\b(este mes|this month)\b/.test(folded);
+  const mesPasado = /\b(mes pasado|last month|el mes anterior)\b/.test(folded);
+  const ayer = /\b(ayer|yesterday)\b/.test(folded);
+  const hoy = /\b(hoy|today)\b/.test(folded);
+  const prevKey = (() => { const [y, m] = key.split("-").map(Number); const d = new Date(Date.UTC(y, m - 2, 1)); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`; })();
+  const tipoGasto = /\b(gasto|gastos|expense|expenses|compra|purchase)\b/.test(folded);
+  const tipoIngreso = /\b(ingreso|ingresos|income|deposito|deposit)\b/.test(folded);
+  const toks = refToks(folded);
+  const all: Cand[] = [];
+  for (const k of keys) {
+    if (esteMes && k !== key) continue;
+    if (mesPasado && k !== prevKey) continue;
+    for (const l of state.months[k]?.lines ?? []) {
+      if (!l.active || l.rest || l.xfer) continue;
+      if ((l.bookedOn ?? "") > today) continue;
+      if (ayer && l.bookedOn !== new Date(Date.parse(today + "T12:00:00Z") - 864e5).toISOString().slice(0, 10)) continue;
+      if (hoy && l.bookedOn !== today) continue;
+      if (tipoGasto && l.kind.startsWith("income")) continue;
+      if (tipoIngreso && !l.kind.startsWith("income")) continue;
+      all.push({ line: l, monthKey: k });
+    }
+  }
+  let cands = all;
+  let porRef = esteMes || mesPasado || ayer || hoy;
+  if (toks.length) {
+    const hit = all.filter(({ line }) => {
+      const hay = refToks(foldQ(line.concept) + " " + (line.subId ? foldQ(names.sub(line.subId)) : ""));
+      return toks.every((t) => hay.some((h) => h === t || (t.length >= 4 && h.startsWith(t)) || (h.length >= 4 && t.startsWith(h))));
+    });
+    if (!hit.length) return { cands: [], porRef: true };
+    cands = hit; porRef = true;
+  }
+  if (amounts.length) {
+    const byAmt = cands.filter(({ line }) => amounts.some((a) => a.minor === line.amountMinor));
+    if (byAmt.length) { cands = byAmt; porRef = true; }
+  }
+  cands = [...cands].sort((a, b) => (b.line.bookedOn ?? "").localeCompare(a.line.bookedOn ?? ""));
+  return { cands, porRef };
+}
+/** Entre los candidatos, el que la frase señala: el más reciente si
+ * los demás son del mismo concepto en otros días; dos del mismo día
+ * y concepto que la frase no separa = ambiguo. */
+function elegir(cands: Cand[]): Cand | "amb" | null {
+  if (!cands.length) return null;
+  const top = cands[0];
+  const gemelos = cands.filter((c) => c.line.bookedOn === top.line.bookedOn && c !== top);
+  if (gemelos.length) return "amb";
+  const conceptos = new Set(cands.map((c) => foldQ(c.line.concept)));
+  if (conceptos.size > 1 && cands.length > 1 && cands[1].line.bookedOn === top.line.bookedOn) return "amb";
+  return top;
+}
+
+
+/* ================================================================== */
+/* LAS CURAS DEL ASESOR · C6 (2026-12-22) — CONFIGURAR POR FRASE.      */
+/* Ley: el destino decide (presupuesto, categoría, límite o tope =     */
+/* CONFIGURA, nunca movimiento) y el contrato 5 en su 5.0.2.2: destino */
+/* con forma de orden = fijar; delta = consulta CONFIGURA_RELATIVO en   */
+/* cualquier forma; relato en pasado de primera persona con destino =  */
+/* consulta; tercera persona en pasado = narración (no configura); el  */
+/* deseo (ojalá, quisiera, me gustaría, pudiera; I wish, if only,      */
+/* hopefully, I'd like, I would like, I'd love) no configura.          */
+/* Lo que el app tiene para fijar: el tope mensual por categoría        */
+/* (Category.capMinor). Lo mío, declarado: el tope vive en la categoría */
+/* (una subcategoría o un concepto preguntan la categoría); «por        */
+/* semana» pregunta, porque el tope del app es mensual; el monto sin    */
+/* moneda pregunta la moneda (hueco de ley: moneda de un monto sin      */
+/* marca). Metas, avisos con umbral y recordatorios por frase no tienen */
+/* objeto en el app: la orden lo dice, no propone nada.                 */
+/* ================================================================== */
+const TOPE_RE = /\b(presupuesto|presupuestos|budget|budgets|limite|limites|limit|limits|tope|topes|cap|caps)\b/;
+const DESEO_RE = /\b(ojala|quisiera|me gustaria|pudiera|i wish|wish i could|if only|hopefully|i'?d like|i would like|i'?d love)\b/;
+const CAT_SINON: Record<string, string> = { comida: "f-alimentos", food: "f-alimentos", alimentos: "f-alimentos", alimentacion: "f-alimentos", groceries: "f-alimentos", super: "f-alimentos", supermercado: "f-alimentos", transporte: "", transport: "", gasolina: "f-transporte", ropa: "v-personales", clothes: "v-personales", entretenimiento: "v-entretenimiento", entertainment: "v-entretenimiento", salidas: "v-entretenimiento", "eating out": "v-entretenimiento", restaurante: "v-entretenimiento", restaurantes: "v-entretenimiento", restaurants: "v-entretenimiento", remesas: "", hormiga: "v-hormiga", antojos: "v-hormiga", mascotas: "", pets: "", viajes: "v-viajes", travel: "v-viajes", casa: "", home: "", renta: "f-casa", rent: "f-casa" };
+/** La marca de configurar que la cerca del relato respeta. */
+export function marcaConfigurar(raw: string): boolean {
+  const f = foldQ(raw);
+  return TOPE_RE.test(f) && /\d/.test(f);
+}
+function catResolve(state: LedgerState, names: Namer, text: string): { cats: string[]; sub: { id: string; parent: string } | null } {
+  const t = ` ${text.replace(/[^a-z0-9ñ ]+/g, " ").replace(/\s+/g, " ").trim()} `;
+  const cats = new Set<string>();
+  for (const [w, id] of Object.entries(CAT_SINON)) {
+    if (!t.includes(` ${w} `)) continue;
+    if (id) cats.add(id);
+    else for (const c of state.structure.categories) if (foldQ(names.cat(c.id)).split(" ")[0] === w || foldQ(names.cat(c.id)) === w) cats.add(c.id);
+  }
+  for (const c of state.structure.categories) {
+    const n = foldQ(names.cat(c.id));
+    if (n && t.includes(` ${n} `)) cats.add(c.id);
+  }
+  if (cats.size) return { cats: [...cats].filter((id) => state.structure.categories.some((c) => c.id === id)), sub: null };
+  for (const c of state.structure.categories) {
+    for (const sb of c.subs) {
+      const sn = foldQ(names.sub(sb.id));
+      const parts = sn.split(/\s*\/\s*/).map((x) => x.trim()).filter(Boolean);
+      if (parts.some((p0) => p0.length >= 3 && (t.includes(` ${p0} `) || (p0.length >= 5 && t.includes(` ${p0.slice(0, -1)}`))))) return { cats: [], sub: { id: sb.id, parent: c.id } };
+    }
+  }
+  return { cats: [], sub: null };
+}
+function parseConfigurar(state: LedgerState, names: Namer, lang: Lang, raw: string, folded: string): OrdenResult | null {
+  const money = (n: number, cur: Currency) => formatMoney(n, cur, lang);
+  const note = (text: string): OrdenResult => ({ kind: "note", text });
+  const esPregunta = /[¿?]/.test(raw) || /^(cuanto|cuanta|cual|como|que|tengo|hay|how much|how|what|which|do i|is there|am i)\b/.test(folded);
+  /* Meta con monto: el app no fija el blanco de una meta por frase;
+   * sin meta reconocida (puente de la ley del ahorro: solo la lista
+   * cerrada de metas implícitas sella) es consulta «meta no reconocida». */
+  if (/\b(meta|goal|objetivo)\b/.test(folded) && /\d/.test(folded) && !esPregunta && !DESEO_RE.test(folded)
+    && !/\b(pon|pone|pase|pasa|mete|meti|puse|aparta|aparte|guarda|put|move|moved|moves|transfer|transfiere|transferi|traslada|mueve|movi|mover|deposita|abona)\b/.test(folded)
+    && !/\b(?:de|del|desde|from)\s+.+\s+(?:a|al|hacia|to|into)\s+/.test(folded)) {
+    const implicitas = /\b(viaje|boda|navidad|vacaciones|estudios|emergencia|emergencias|retiro|mudanza|universidad|trip|wedding|christmas|vacation|school|retirement|move|moving)\b/.test(folded);
+    if (!implicitas) return note(L(lang, "¿Para qué meta es? No reconozco la meta en la frase: dime cuál (viaje, boda, navidad, estudios, emergencia, retiro, mudanza…) o créala en Ahorro, y ahí le fijas el blanco y la fecha.", "Which goal is it for? I don't recognize the goal in the sentence: tell me which one (trip, wedding, Christmas, school, emergency, retirement, moving…) or create it under Savings, and set its target and date there."));
+    return note(L(lang, "El blanco de una meta todavía no lo fijo desde una frase: ábrela en Ahorro y ahí le pones la cifra y la fecha. No anoté nada.", "I can't set a goal's target from a sentence yet: open it under Savings and set the amount and date there. I didn't record anything."));
+  }
+  /* Aviso con umbral: sin objeto en el app. */
+  if (/\b(avisame|avises|avisa|alertame|alerta|notify me|alert me|let me know|warn me)\b/.test(folded) && /\b(pase|pasando|pasado|paso|pasar|supere|superar|over|exceed|exceeds|more than|mas de)\b/.test(folded) && /\d/.test(folded)) {
+    return note(L(lang, "Avisos por umbral todavía no los tengo: no puedo vigilar una cifra y avisarte. Lo que sí puedo es dejar un tope de presupuesto mensual en esa categoría, y el Asesor te dice cuánto te queda. No anoté nada.", "I don't have threshold alerts yet: I can't watch an amount and alert you. What I can do is set a monthly budget cap on that category, and the Advisor tells you how much is left. I didn't record anything."));
+  }
+  if (!TOPE_RE.test(folded) || !/\d/.test(folded) || esPregunta) return null;
+  if (DESEO_RE.test(folded)) return null;
+  // narración: tercera persona en pasado antes de todo monto
+  const primerMonto = folded.search(/\d/);
+  const narr = folded.slice(0, primerMonto).match(/\b(subio|bajo|aumento|disminuyo|cambio|went up|went down|increased|decreased|rose|dropped)\b/);
+  if (narr && !/\b(yo|i|we|nosotros)\b/.test(folded.slice(0, primerMonto))) return null;
+  const amounts = amountsIn(raw, state.settings.display);
+  if (!amounts.length) return null;
+  const delta = /\b(subele|subile|sube|bajale|bajile|baja|aumentale|aumenta|agregale|agregale|sumale|anadele|add|raise|increase|lower|reduce|cut)\b[^\d]{0,40}\$?\d/.test(folded) && /\b(\d+(?:[.,]\d+)?)\s*(mas|menos|more|less)\b|\b(subele|subile|bajale|bajile|aumentale|agregale|sumale|anadele|add)\b|\bby\s+\$?\d/.test(folded)
+    && !/\b(a|al|to|hasta|en)\s+\$?\d+(?:[.,]\d+)?\s*(dolares|cordobas|pesos|usd|nio)?\s*$/.test(folded);
+  if (delta) return { kind: "note", text: L(lang, "¿En cuánto lo dejo? Me dices cuánto sumar o restar, pero un tope se fija con su cifra final («déjalo en 350»). No cambié nada.", "What should I set it to? You're telling me how much to add or take off, but a cap is set with its final amount (\"make it 350\"). I changed nothing.") };
+  const reporte = /\b(subi|baje|puse|cambie|fije|deje|aumente|i raised|i lowered|i set|i changed|i put)\b/.test(folded);
+  if (reporte) return { kind: "note", text: L(lang, "Me cuentas que ya lo cambiaste: ¿quieres que el tope quede en esa cifra? Dímelo como orden («pon el presupuesto de comida en 350») y lo dejo listo para tu sí.", "You're telling me you already changed it: do you want the cap set to that amount? Say it as an order (\"set the food budget to 350\") and I'll have it ready for your yes.") };
+  if (/\b(por semana|semanal|a la semana|weekly|a week|per week|por dia|diario|daily|per day|al ano|anual|yearly|per year)\b/.test(folded)) {
+    return note(L(lang, "El presupuesto del app es un tope por mes. ¿Lo dejo como tope mensual? Dime la cifra por mes y lo preparo.", "The app's budget is a monthly cap. Should I set it as a monthly cap? Tell me the monthly amount and I'll prepare it."));
+  }
+  const a = amounts[amounts.length - 1];
+  const marcada = /(\$|us\$|c\$|\b(dolares|dolar|dollars|dollar|bucks|usd|cordobas|cordoba|cords|nio|pesos)\b)/.test(folded) || /[$]/.test(raw);
+  if (!marcada) {
+    return { kind: "ask", missing: "moneda", question: L(lang, `¿Los ${a.minor / 100} son en dólares o en córdobas? El tope guarda su moneda y no la adivino.`, `Is the ${a.minor / 100} in dollars or cordobas? The cap keeps its currency and I won't guess it.`) };
+  }
+  const resto = folded.replace(TOPE_RE, " ").replace(/\$?\d+(?:[.,]\d+)?/g, " ");
+  const { cats, sub } = catResolve(state, names, resto);
+  if (cats.length > 1) return { kind: "ask", missing: "categoria", question: L(lang, `¿En cuál categoría? Hay varias que se llaman así: ${cats.map((id) => names.cat(id)).join(" o ")}.`, `Which category? There are several with that name: ${cats.map((id) => names.cat(id)).join(" or ")}.`) };
+  if (!cats.length && sub) return { kind: "ask", missing: "categoria", question: L(lang, `Los topes van por categoría, y «${names.sub(sub.id)}» vive dentro de «${names.cat(sub.parent)}». ¿Pongo el tope en «${names.cat(sub.parent)}»?`, `Caps go by category, and "${names.sub(sub.id)}" lives inside "${names.cat(sub.parent)}". Should I put the cap on "${names.cat(sub.parent)}"?`) };
+  if (!cats.length) return { kind: "ask", missing: "categoria", question: L(lang, "¿Para cuál categoría es el tope? Nómbrame la categoría y lo preparo.", "Which category is the cap for? Name the category and I'll prepare it.") };
+  const cat = state.structure.categories.find((c) => c.id === cats[0])!;
+  const fromMinor = typeof cat.capMinor === "number" && cat.capMinor > 0 ? cat.capMinor : null;
+  const fromCurrency = fromMinor != null ? ((cat.capCurrency === "NIO" ? "NIO" : "USD") as Currency) : null;
+  const order: OrdenDraft = { op: "tope", categoryId: cat.id, categoryName: names.cat(cat.id), fromMinor, fromCurrency, toMinor: a.minor, currency: a.currency };
+  const antes = fromMinor != null && fromCurrency ? money(fromMinor, fromCurrency) : L(lang, "sin tope", "no cap");
+  const echo = [
+    L(lang, "Esto es lo que entendí:", "Here's what I understood:"),
+    "",
+    `• ${L(lang, "Presupuesto mensual de", "Monthly budget for")} «${names.cat(cat.id)}»: ${antes} → ${money(a.minor, a.currency)}`,
+    "",
+    L(lang, "¿Lo dejo así?", "Shall I set it like this?"),
+  ].join("\n");
+  return { kind: "order", order, echo };
 }
 
 export function parseOrden(
@@ -164,6 +365,81 @@ export function parseOrden(
     return { kind: "found", hits, text };
   }
 
+  /* ---- C3 · BORRAR (2026-12-22): las marcas de la 8.0.2 + undo/deshaz
+   * → el borrador de archivar, con la referencia del contrato 1. */
+  const archEcho = (l: Line, date: string): string => [
+    L(lang, "Esto es lo que entendí:", "Here's what I understood:"),
+    "",
+    `• ${L(lang, "Archivar (quitar de tus cuentas; se puede recuperar en el Archivo)", "Archive (remove from your totals; it can be restored from the Archive)")} «${l.concept}» - ${money(l.amountMinor, l.currency)}${date ? `, ${fmtDay(date, lang)}` : ""}`,
+    "",
+    L(lang, "¿Lo hago así?", "Shall I do it like this?"),
+  ].join("\n");
+  if (BORRAR_RE.test(folded) && !CONFIG_NOUN_RE.test(folded)) {
+    const resto = folded.replace(BORRAR_RE, " ");
+    const amounts = amountsIn(resto, state.settings.display);
+    const { cands, porRef } = candidatos(state, names, key, resto, amounts, today);
+    const ultimo = /\b(ultimo|ultima|last|lo ultimo)\b/.test(resto) || /\bundo\b/.test(folded) || /\bdeshaz|deshacer\b/.test(folded);
+    if (!porRef && !ultimo) return askTarget();
+    const pick = ultimo && !refToks(resto).length && !amounts.length ? (cands[0] ?? null) : elegir(cands);
+    if (pick === "amb" || pick === null) return askTarget();
+    const l = pick.line;
+    const order: OrdenDraft = { op: "archivar", lineId: l.id, monthKey: pick.monthKey, concept: l.concept, amountMinor: l.amountMinor, currency: l.currency, date: l.bookedOn || l.nextDue || "", alreadyArchived: !l.active || l.rest === true };
+    return { kind: "order", order, echo: archEcho(l, order.date) };
+  }
+
+  /* ---- C3 · CAMBIAR Y CORREGIR CON REFERENCIA (2026-12-22): «cambia la
+   * gasolina a 90», «change gas to 90» (verbo explícito: el monto nuevo
+   * tras a/to), «el gas era 90 not 100», «la gasolina fue el 14 no el
+   * 15» (forma de corrección: edita solo con referencia de concepto,
+   * fecha o tipo; el monto viejo filtra). */
+  {
+    const verbo = CAMBIAR_RE.test(folded) && /\b(a|al|to|en|por)\s+\$?\d/.test(folded);
+    const contraste = folded.match(/\b(?:era|eran|fue|fueron|was|were|is)\s+(?:el\s+|de\s+|on the\s+|the\s+)?(\$?\d+(?:[.,]\d{1,2})?)(?:\s*(?:dolares|cordobas|pesos))?\s*(?:,\s*)?(?:no|not)\s+(?:el\s+|de\s+|the\s+)?(\$?\d+(?:[.,]\d{1,2})?)/);
+    if ((verbo || contraste) && !CONFIG_NOUN_RE.test(folded)) {
+      const esFecha = contraste ? /\b(?:fue|era|was)\s+el\s+\d|\bon the\s+\d/.test(folded) && !/\$|dolares|cordobas|pesos/.test(folded) : false;
+      let nuevo: number | null = null; let viejo: number | null = null;
+      if (verbo) {
+        const m = folded.match(/\b(?:a|al|to|en|por)\s+\$?(\d+(?:[.,]\d{1,2})?)\s*(?:dolares|dollars|cordobas|pesos)?\s*$/) ?? folded.match(/\b(?:a|al|to|en|por)\s+\$?(\d+(?:[.,]\d{1,2})?)/);
+        if (m) nuevo = Number(m[1].replace(",", "."));
+        const mv = folded.match(/\b(?:de|from)\s+\$?(\d+(?:[.,]\d{1,2})?)\s+(?:a|to)\b/);
+        if (mv) viejo = Number(mv[1].replace(",", "."));
+      } else if (contraste) {
+        nuevo = Number(contraste[1].replace("$", "").replace(",", "."));
+        viejo = Number(contraste[2].replace("$", "").replace(",", "."));
+      }
+      if (nuevo != null) {
+        const sinCifras = folded.replace(/\$?\d+(?:[.,]\d{1,2})?/g, " ").replace(CAMBIAR_RE, " ");
+        const toksRef = refToks(sinCifras);
+        const tieneRef = toksRef.length > 0 || /\b(gasto|ingreso|expense|income|transferencia)\b/.test(folded);
+        if (!tieneRef) return { kind: "unknown" };
+        if (esFecha && contraste) {
+          const amounts: { minor: number }[] = [];
+          const { cands } = candidatos(state, names, key, sinCifras, amounts, today);
+          const conDia = cands.filter((c) => Number((c.line.bookedOn ?? "").slice(8, 10)) === viejo);
+          const pick = elegir(conDia.length ? conDia : cands);
+          if (pick === "amb" || pick === null) return askTarget();
+          const l = pick.line;
+          const from = l.bookedOn || l.nextDue || `${key}-01`;
+          const [fy, fm] = from.split("-").map(Number);
+          const toDate = `${fy}-${String(fm).padStart(2, "0")}-${String(Math.min(31, nuevo)).padStart(2, "0")}`;
+          const order: OrdenDraft = { op: "corregir-fecha", lineId: l.id, monthKey: pick.monthKey, concept: l.concept, fromDate: from, toDate };
+          const echo = [L(lang, "Esto es lo que entendí:", "Here's what I understood:"), "", `• ${L(lang, "Mover la fecha de", "Move the date of")} «${l.concept}»: ${fmtDay(from, lang)} → ${fmtDay(toDate, lang)}`, "", L(lang, "¿Lo hago así?", "Shall I do it like this?")].join("\n");
+          return { kind: "order", order, echo };
+        }
+        const amounts = viejo != null ? [{ minor: Math.round(viejo * 100) }] : [];
+        const { cands } = candidatos(state, names, key, sinCifras, amounts, today);
+        const pick = elegir(cands);
+        if (pick === "amb" || pick === null) return askTarget();
+        const l = pick.line;
+        const toMinor = Math.round(nuevo * 100);
+        if (toMinor === l.amountMinor) return { kind: "note", text: L(lang, `«${l.concept}» ya está en ${money(l.amountMinor, l.currency)}; no hay cambio que hacer.`, `"${l.concept}" is already ${money(l.amountMinor, l.currency)}; there's no change to make.`) };
+        const order: OrdenDraft = { op: "corregir-monto", lineId: l.id, monthKey: pick.monthKey, concept: l.concept, fromMinor: l.amountMinor, toMinor, currency: l.currency };
+        const echo = [L(lang, "Esto es lo que entendí:", "Here's what I understood:"), "", `• ${L(lang, "Corregir", "Correct")} «${l.concept}» (${fmtDay(l.bookedOn || l.nextDue || `${key}-01`, lang)}): ${money(l.amountMinor, l.currency)} → ${money(toMinor, l.currency)}`, "", L(lang, "¿Lo hago así?", "Shall I do it like this?")].join("\n");
+        return { kind: "order", order, echo };
+      }
+    }
+  }
+
   /* ---- ARCHIVAR: la orden nombra su línea con monto y fecha. */
   const archM = folded.match(/\b(archiva|archivar|archivalo|archivala|archivame|manda|envia|pasa)\b/);
   const archTail = /\b(a archivos|al archivo|to the archive|archive it)\b/.test(folded);
@@ -193,6 +469,30 @@ export function parseOrden(
           L(lang, "¿Lo hago así?", "Shall I do it like this?"),
         ].join("\n");
     return { kind: "order", order, echo };
+  }
+
+  /* ---- C6 · CONFIGURAR (2026-12-22): tope de categoría, meta y aviso. */
+  {
+    const cfg = parseConfigurar(state, names, lang, raw, folded);
+    if (cfg) return cfg;
+  }
+  /* ---- C6 · LOS AJUSTES QUE LA GENTE DICE SIN EL SUSTANTIVO
+   * (2026-12-22): «la tasa es 36.7» (la declaración es fijar,
+   * contrato 5), «switch to english», «muéstrame todo en córdobas»,
+   * «cambia el modo a dólares» (el modo del app no es una moneda:
+   * la moneda nombrada manda la vista). Se reescriben a la forma
+   * con su sustantivo y su verbo y corren por la rama de siempre. */
+  {
+    let re: string | null = null;
+    const tasaDecl = folded.match(/^(?:la\s+)?(?:tasa|tipo de cambio|rate|exchange rate)\s+(?:es|esta en|queda en|is|is now|de hoy es)\s+(\d{1,4}(?:[.,]\d{1,4})?)$/);
+    if (tasaDecl) re = `cambia la tasa a ${tasaDecl[1]}`;
+    else if (/\b(switch|change|cambia|pon|pone|ponme|ponlo|deja|dejame|set)\b/.test(folded) && /\b(to|a|al|en|in)\s+(english|ingles|spanish|espanol)\b/.test(folded) && !/\b(idioma|lenguaje|language)\b/.test(folded)) re = `cambia el idioma a ${/\b(english|ingles)\b/.test(folded) ? "ingles" : "espanol"}`;
+    else if (/^(?:muestrame|ensename|show me|ponme|pon|deja|dejame|quiero ver)\s+(?:todo|toda la app|la app|everything|the app|todos los numeros|all)\s+(?:en|in)\s+(cordobas|dolares|dollars|cordobas|nio|usd)$/.test(folded)) re = `cambia la moneda a ${/\b(cordobas|nio)\b/.test(folded) ? "cordobas" : "dolares"}`;
+    else if (/\b(modo|mode)\b/.test(folded) && /\b(cordobas|dolares|dollars|nio|usd)\b/.test(folded) && /\b(cambia|cambiar|pon|pone|deja|switch|change|set)\b/.test(folded)) re = `cambia la moneda a ${/\b(cordobas|nio)\b/.test(folded) ? "cordobas" : "dolares"}`;
+    if (re && re !== folded) {
+      const r2 = parseOrden(state, key, lang, names, re, today);
+      if (r2.kind !== "unknown") return r2;
+    }
   }
 
   /* ---- AJUSTE: cambiar un ajuste nombrado, como borrador con su
@@ -342,6 +642,13 @@ export function parseOrden(
  * medias ni sobre una línea adivinada. parseOrden sin
  * continuación queda idéntico: esta función solo corre cuando
  * la caja la llama contra una pregunta guardada. */
+/** C3 (2026-12-22): «el de este mes», «la de ayer», «the one from
+ * last month» tras un borrador de orden ya presentado: afina la misma
+ * orden (la caja vuelve a correr la original con la afinación). */
+export function esRefinamientoOrden(raw: string): boolean {
+  const f = foldQ(raw).trim();
+  return /^(no,?\s+)?(el|la|lo|the one|that one)\s+(de|del|from|of|that)\b/.test(f) && f.split(/\s+/).length <= 7 && !/[?]/.test(raw);
+}
 export function parseOrdenRespuesta(
   state: LedgerState, key: string, lang: Lang, names: Namer, rawOriginal: string, respuesta: string, today: string,
 ): OrdenResult {
@@ -349,6 +656,15 @@ export function parseOrdenRespuesta(
   if (!resp) return { kind: "unknown" };
   const orig = (rawOriginal ?? "").trim();
   const fo = foldQ(orig);
+  /* C6 (2026-12-22): el «sí» a «¿Pongo el tope en X?» completa la
+   * orden de configurar con la categoría que la pregunta nombró. */
+  if (/^(si|yes|ok|okay|dale|claro|va|sure|correcto|eso)\b/.test(foldQ(resp)) && marcaConfigurar(orig)) {
+    const { cats, sub } = catResolve(state, names, fo);
+    if (!cats.length && sub) {
+      const r = parseOrden(state, key, lang, names, `${orig} ${names.cat(sub.parent)}`, today);
+      if (r.kind !== "unknown") return r;
+    }
+  }
   if (/\b(donde (?:esta|estan|anote|puse|quedo)|where (?:is|are|did i))\b/.test(fo)) {
     const r = parseOrden(state, key, lang, names, `${lang === "es" ? "¿dónde está" : "where is"} ${resp}`, today);
     if (r.kind !== "ask") return r;
