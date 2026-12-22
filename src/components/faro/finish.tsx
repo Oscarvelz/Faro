@@ -2,10 +2,12 @@
 import "./finish.css";
 import { Signature } from "./signature";
 import { mountTronFloor } from "./tron-floor";
+import { startBrandFlourish } from "./brand-flourish";
 import type { ReactNode } from "react";
 import { CalendarClock, Hourglass, Inbox, Lightbulb, PenLine, type LucideIcon } from "lucide-react";
 
 mountTronFloor();
+startBrandFlourish();
 
 export type NoteKind = "empty" | "tip" | "wait" | "date" | "pen";
 const ICON: Record<NoteKind, LucideIcon> = { empty: Inbox, tip: Lightbulb, wait: Hourglass, date: CalendarClock, pen: PenLine };

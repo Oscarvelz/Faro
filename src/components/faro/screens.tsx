@@ -727,7 +727,7 @@ function SpanCut({ kinds, subs, span, onSpan, tone, pinKey, saving }: { kinds: s
   useEffect(() => {
     const onOpen = (e: Event) => {
       if ((e as CustomEvent).detail !== "book-span") return;
-      const first = Array.from(document.querySelectorAll(".span-cut")).find((el) => (el as HTMLElement).offsetParent !== null);
+      const first = Array.from(document.querySelectorAll(".span-cut")).find((el) => (el as HTMLElement).offsetParent !== null && !el.closest(".is-face-away"));
       if (first === cutRef.current) setOpen(true);
     };
     window.addEventListener("faro-open", onOpen);

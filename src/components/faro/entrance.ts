@@ -8,7 +8,7 @@
 import { useLayoutEffect, type RefObject } from "react";
 
 const BLOCKS = ".card, .ridge, .coach, .advice-hero-2";
-const SKIP = ".is-swap, .is-ring, .ask, .modal, [data-noenter]";
+const SKIP = ".is-swap, .is-ring, .ask, .modal, [data-noenter], .is-face-away";
 const WATCH_MS = 700;
 const MAX_I = 6;
 

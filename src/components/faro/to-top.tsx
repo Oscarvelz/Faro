@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { rideDock } from "./dock-clock";
 import "./to-top.css";
 
 // "Back to top" (after Brizna's ScrollTop): one small framed arrow for whichever element is scrolling
@@ -138,6 +139,7 @@ export function ToTop({ lang }: { lang: string }) {
   return (
     <>
       <button
+        ref={rideDock}
         type="button"
         data-anchor="to-end"
         className={`to-top to-end${showEnd ? " is-on" : ""}`}
@@ -150,6 +152,7 @@ export function ToTop({ lang }: { lang: string }) {
         <ChevronDown aria-hidden />
       </button>
       <button
+        ref={rideDock}
         type="button"
         data-anchor="to-top"
         className={`to-top${show ? " is-on" : ""}`}

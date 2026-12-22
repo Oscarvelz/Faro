@@ -58,6 +58,7 @@ import { BankDock, importToast, newsCard } from "./bank-dock";
 import { FARO_VERSION } from "@/lib/faro/build-version";
 import { announcementsFor, summaryFor } from "@/lib/faro/novedades";
 import { ToTop } from "./to-top";
+import { dockClock, dockRiders, rideDock } from "./dock-clock";
 import { inAndroidApp } from "@/spa/native";
 import { LockOffer } from "@/spa/lockoffer";
 import { Presentacion, PresOffer, launchScene } from "./presentacion";
@@ -227,6 +228,11 @@ function StudyFaces({ section }: { section: SectionId }) {
   const shownOnce = useRef({ study: !advice, advice });
   const studyRef = useRef<HTMLDivElement | null>(null);
   const adviceRef = useRef<HTMLDivElement | null>(null);
+  // La cara que espera se guarda con content-visibility (.is-face-away, styles.css), no con display: none. Con display: none
+  // el navegador tira los estilos de la cara entera: cada regreso los recalculaba para ~1.000 elementos y volvía a crear 159
+  // animaciones de entrada solo para darlas por terminadas (~250 ms a 4x; ahora ~70). El apilado de Estudio pudo quedar con
+  // trabajo pendiente mientras esperaba: se le avisa antes de pintar.
+  useLayoutEffect(() => { window.dispatchEvent(new Event("faro-face-shown")); }, [advice]);
   useEffect(() => {
     const key = advice ? "advice" : "study";
     if (!seen[key]) { setSeen((s) => ({ ...s, [key]: true })); return; }
@@ -250,8 +256,8 @@ function StudyFaces({ section }: { section: SectionId }) {
   }, [advice, seen]);
   return (
     <>
-      {seen.study ? <div ref={studyRef} style={{ display: advice ? "none" : undefined }}><Study /></div> : null}
-      {seen.advice ? <div ref={adviceRef} style={{ display: advice ? undefined : "none" }}><Advisor /></div> : null}
+      {seen.study ? <div ref={studyRef} className={advice ? "is-face-away" : undefined} inert={advice}><Study /></div> : null}
+      {seen.advice ? <div ref={adviceRef} className={advice ? undefined : "is-face-away"} inert={!advice}><Advisor /></div> : null}
     </>
   );
 }
@@ -917,18 +923,25 @@ export function Shell() {
           if (lastDockAway !== da) { lastDockAway = da; dock.classList.toggle("is-away", da); }
           // 1.3.372: los flotantes (Subir y el botón de Vista) viajan con la
           // barra en UN solo reloj — este paso publica el descenso visual y
-          // el recorrido total en la RAÍZ del documento, y ambos botones lo
-          // consumen por la variable (la lección de Brizna: si cada uno
-          // mide por su cuenta, aterrizan el uno sobre el otro). Va en la
-          // raíz y no en el marco porque los dos botones viven FUERA del
-          // marco: publicada en el marco, la variable nunca les llegaba y
-          // el botón de Vista no se hundía (cazado en el banco de la 372).
+          // el recorrido total SOBRE LOS PROPIOS BOTONES, y ambos lo consumen
+          // por la variable (la lección de Brizna: si cada uno mide por su
+          // cuenta, aterrizan el uno sobre el otro). Los dos viven FUERA del
+          // marco: publicada en el marco, la variable no les llega. Antes iba
+          // en la raíz, pero una variable en <html> la hereda la página
+          // entera: cada cuadro del desliz recalculaba el estilo de todos los
+          // elementos (~135 ms por cuadro en Estudio a 4x; ver dock-clock.ts).
           const drop = `${dockVisual.toFixed(2)}px`;
           if (lastDrop !== drop) {
             lastDrop = drop;
-            document.documentElement.style.setProperty("--dock-drop", drop);
-            const trav = `${dock.offsetHeight > 0 ? T : 0}px`;
-            if (lastTravel !== trav) { lastTravel = trav; document.documentElement.style.setProperty("--dock-travel", trav); }
+            const trav = `${T > 0 && dock.offsetHeight > 0 ? T : 0}px`;
+            const newTrav = lastTravel !== trav;
+            lastTravel = trav;
+            dockClock.drop = drop;
+            dockClock.travel = trav;
+            dockRiders().forEach((el) => {
+              el.style.setProperty("--dock-drop", drop);
+              if (newTrav) el.style.setProperty("--dock-travel", trav);
+            });
           }
         }
         if (Math.abs(headerTarget - headerVisual) > 0.2 || Math.abs(dockTarget - dockVisual) > 0.2) raf = requestAnimationFrame(step);
@@ -987,8 +1000,9 @@ export function Shell() {
           dock.style.transform = "";
           dock.classList.remove("is-away");
         }
-        document.documentElement.style.removeProperty("--dock-drop");
-        document.documentElement.style.removeProperty("--dock-travel");
+        dockClock.drop = null;
+        dockClock.travel = null;
+        dockRiders().forEach((el) => { el.style.removeProperty("--dock-drop"); el.style.removeProperty("--dock-travel"); });
         host?.style.removeProperty("--chrome-h");
         host?.style.removeProperty("--dock-h");
       };
@@ -2021,6 +2035,7 @@ function ViewFloat({ split, splitAxis, wide, floatOn, floatMin, onOne, onCols, o
   const { t } = useFaro();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => { rideDock(ref.current); }, []);
   useEffect(() => {
     if (!open) return;
     const off = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };

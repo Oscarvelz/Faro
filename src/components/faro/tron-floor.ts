@@ -17,7 +17,7 @@ export function mountTronFloor() {
   // parar. Nadie ve la pausa; el desplazamiento gana sus fotogramas.
   let quiet: ReturnType<typeof setTimeout> | undefined;
   addEventListener("scroll", () => {
-    document.documentElement.dataset.scrolling = "1";
+    if (!document.documentElement.dataset.scrolling) document.documentElement.dataset.scrolling = "1";
     clearTimeout(quiet);
     quiet = setTimeout(() => { delete document.documentElement.dataset.scrolling; }, 160);
   }, { passive: true, capture: true });

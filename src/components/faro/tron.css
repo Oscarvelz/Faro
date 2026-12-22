@@ -106,13 +106,13 @@ html[data-theme="tron"], html[data-theme="tron"] body { overflow-x: clip; }
 [data-theme="tron"] .brand-word::after {
   content: "Faro"; position: absolute; inset: 0; pointer-events: none; opacity: 0;
   -webkit-text-stroke: 1.3px #ffd0c8; text-shadow: 0 0 8px #ff2a2a, 0 0 18px rgba(255, 42, 42, .6);
-  animation: tron-derez 12s steps(1) 4s infinite;
 }
+/* The glitch lasts .24s of every 12s; brand-flourish.ts sets data-derez for just that long (see .brand-word[data-shine]). */
+[data-theme="tron"] .brand-word[data-derez]::after { animation: tron-derez .24s steps(1) 1; }
 @keyframes tron-derez {
-  0%, 92%, 100% { opacity: 0; transform: none; clip-path: none; }
-  93% { opacity: 1; transform: translateX(-2px); clip-path: inset(12% 0 52% 0); }
-  94% { opacity: 1; transform: translateX(2px); clip-path: inset(58% 0 8% 0); }
-  95% { opacity: 0; }
+  0% { opacity: 1; transform: translateX(-2px); clip-path: inset(12% 0 52% 0); }
+  50% { opacity: 1; transform: translateX(2px); clip-path: inset(58% 0 8% 0); }
+  100% { opacity: 0; }
 }
 [data-theme="tron"] .hub-name { color: #a9ecfb; font-family: var(--font-sans); font-weight: 500; text-transform: uppercase; letter-spacing: .3em; font-size: .7rem; text-shadow: 0 0 8px rgba(63, 214, 245, .5); }
 [data-theme="tron"] .brand-lamp { filter: drop-shadow(0 0 6px rgba(255, 157, 42, .6)); }

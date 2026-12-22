@@ -809,6 +809,7 @@ export function Presentacion() {
         if (sc) for (const a of sc.anchors) { const n = anchorEl(a); if (n && !els.includes(n)) els.push(n); }
         let l = Infinity, t = Infinity, rr = -Infinity, b = -Infinity;
         for (const n of els) {
+          if (n.closest(".is-face-away")) continue;
           const q = n.getBoundingClientRect();
           if (q.width === 0 && q.height === 0) continue;
           l = Math.min(l, q.left); t = Math.min(t, q.top); rr = Math.max(rr, q.right); b = Math.max(b, q.bottom);

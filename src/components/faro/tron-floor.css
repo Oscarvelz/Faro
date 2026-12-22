@@ -44,4 +44,9 @@ html[data-theme="tron"] .tron-sky {
     linear-gradient(180deg, #071419 0%, #040b0e 45%, #03080b 100%);
 }
 html[data-theme="tron"] body { background-image: none; background-attachment: scroll; }
-html[data-theme="tron"][data-scrolling] :is(.tron-floor > i, .top-chrome::before, .top-chrome::after, .brand-word::after) { animation-play-state: paused !important; }
+/* One selector each: a pseudo-element inside :is() is invalid and silently dropped, so the header kept moving through every scroll. */
+html[data-theme="tron"][data-scrolling] .top-chrome::before,
+html[data-theme="tron"][data-scrolling] .top-chrome::after,
+html[data-scrolling] :is(.a2-lamp, .a2-halo, .a2-beam),
+/* …and the Asesor's lighthouse rests while it is off screen (rest-offscreen.ts). */
+.a2-tower[data-offscreen] :is(.a2-lamp, .a2-halo, .a2-beam, .a2-lampdot) { animation-play-state: paused !important; }
