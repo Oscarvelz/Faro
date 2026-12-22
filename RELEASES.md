@@ -7430,3 +7430,39 @@ como agregador en ola12. Frontera declarada: el pronóstico «a
 este ritmo, ¿cuándo llego?» no entra, es del frente de alcance;
 las formas de duraciones del cubo 2 son el corte siguiente del
 frente. Novedades: nota grande con el tema del Asesor.
+
+## 1.3.1004 — VENCIMIENTOS Y FECHAS DE DEUDA (Paso 3, frente del cubo 2, segundo corte)
+
+El segundo corte del frente del cubo 2, construido y medido en
+la silla del Constructor (acta ACTA-ASIENTO-VENCIMIENTOS.md,
+árbol arbol-vencimientos sobre la base 1.3.1003, declaración
+asentada por el Corredor) y compuesto en Canon: dos archivos,
+el ask2 con la huella del acta y la batería nueva, 8 de 8. Una
+sola puerta temprana tras la del saldo declarado, sin guardar
+nada nuevo: la ventana en su grafía informal pasa su frase
+corregida a la agenda de la casa, que sirve con su propio
+texto; la fecha del préstamo nombrado corre por su concepto,
+nunca por el nombre del prestamista, y su próxima cuota sale
+de la ventana con la regla de cobertura (la cuota del 28 de
+noviembre ya está pagada; la próxima es la del 28 de diciembre
+de 2026, por $285); el fin se deriva del saldo vivo partido
+por la cuota anotada, con la suposición dicha en el veredicto
+(el acta corrige el pronóstico de su declaración: el fin del
+préstamo del Banco Nacional es septiembre de 2028, no octubre,
+porque noviembre ya estaba cubierto); el último pago sirve su
+día y su monto; el préstamo genérico sin resolver recibe la
+honesta con los días de los que sí hay; el cierre del estado
+de cuenta se declara ausente (el libro no guarda el día de
+corte) y se sirve el día de pago; la suscripción sin fin
+guardado lo declara y sirve su próximo cobro. El par de campo
+enciende respuestas por diseño: 20 filas distintas de 4.939,
+adjudicadas una por una en el acta (11 ganancias de silencio a
+respuesta, 4 respuestas vivas que pasan a la verdadera, 1 con
+solo la etiqueta cambiada, 1 variante de redacción con la
+misma cifra, 2 ganancias parciales de composición y 1 costo
+declarado, C2016, cuya cura pertenece al frente de composición
+de seguimiento, el mismo al que ya pertenecen C2584 y las
+parciales; ninguna respuesta verdadera de la base se pierde).
+Corrida de la casa 7.772 pruebas, con solo los dos especímenes
+adjudicados de la base (captura882 y el «todo» de frontera), y
+el conteo de tipos en cero. Novedades: nota menor con el tema del Asesor.
