@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.994",
+    date: "2026-12-22",
+    level: "menor",
+    topic: "dia-en-breve",
+    title: {
+      es: "La hora de tu resumen se elige en la hoja de Faro",
+      en: "Your summary's hour is picked on Faro's own sheet",
+    },
+    points: {
+      es: [
+        "En los ajustes de «Tu día en breve», la hora ya no abre el menú del teléfono: se elige en una hoja con el estilo de Faro, y la explicación del pliegue quedó más corta.",
+      ],
+      en: [
+        "In the «Your day in brief» settings, the hour no longer opens the phone's menu: you pick it on a sheet in Faro's own style, and the fold's explanation is shorter.",
+      ],
+    },
+  },
+  {
     version: "1.3.993",
     date: "2026-12-21",
     level: "menor",

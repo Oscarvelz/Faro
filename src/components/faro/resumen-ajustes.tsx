@@ -10,16 +10,25 @@
  * (settings.resumenDia) por la puerta de siempre, en el acto. Las
  * filas de interruptor visten la forma asentada de Ajustes (la
  * fila manual-row con su smp-switch, la del ejemplo).
+ *
+ * 1.3.994 (orden de Oscar, 2026-12-21): la hora se elige en la
+ * hoja de horas de la casa (PickSheet), nunca en el selector
+ * nativo, cuyo menú del sistema queda fuera de Faro; y la nota
+ * explicativa del pliegue queda corta, una línea.
  */
+import { useState } from "react";
+import { ChevronDown, Clock } from "lucide-react";
 import { resumenDiaAjustesDe } from "@/lib/faro/resumen-dia";
 import type { ResumenDiaAjustes } from "@/lib/faro/types";
 import { Note } from "./finish";
+import { PickSheet } from "./fit-pick";
 import { useFaro } from "./provider";
 
 const HORAS = Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, "0")}:00`);
 
 export function ResumenDiaManager() {
   const { session, lang, commit, has } = useFaro();
+  const [horaAbierta, setHoraAbierta] = useState<"hora" | "horaFinde" | null>(null);
   if (!has("settings.resumen-dia") || !session) return null;
   const L = (es: string, en: string) => (lang === "en" ? en : es);
   const ajustes = resumenDiaAjustesDe(session.ledger);
@@ -52,16 +61,31 @@ export function ResumenDiaManager() {
         <strong>{titulo}</strong>
         <span>{detalle}</span>
       </span>
-      <select
-        className="field rd-hour"
+      <button
+        type="button"
+        className="field rd-hourbtn"
         data-anchor={`resumen-ajuste-${clave}`}
-        value={ajustes[clave]}
-        onChange={(e) => set({ [clave]: e.target.value }, L("Hora del resumen", "Summary hour"))}
+        aria-haspopup="dialog"
+        aria-expanded={horaAbierta === clave}
+        aria-label={titulo}
+        onClick={() => setHoraAbierta(clave)}
       >
-        {HORAS.map((h) => (
-          <option key={h} value={h}>{h}</option>
-        ))}
-      </select>
+        <b>{ajustes[clave]}</b>
+        <ChevronDown aria-hidden />
+      </button>
+      {horaAbierta === clave ? (
+        <PickSheet
+          test="resumen-hora-sheet"
+          title={titulo}
+          value={ajustes[clave]}
+          items={HORAS.map((h) => ({ id: h, label: h, mark: <Clock size={16} aria-hidden /> }))}
+          onClose={() => setHoraAbierta(null)}
+          onPick={(id) => {
+            set({ [clave]: id }, L("Hora del resumen", "Summary hour"));
+            setHoraAbierta(null);
+          }}
+        />
+      ) : null}
     </div>
   );
 
@@ -69,8 +93,8 @@ export function ResumenDiaManager() {
     <div className="ap-wrap" data-anchor="resumen-dia-manager">
       <Note kind="tip">
         {L(
-          "Al abrir el Asesor por primera vez en el día, a tu hora, te espera un resumen corto de tu panorama: lo que vence, lo de ayer y lo que se movió. El saludo no cambia; el resumen va debajo.",
-          "When you open the Advisor for the first time in the day, at your hour, a short summary of your panorama waits: what is due, yesterday, and what moved. The greeting does not change; the summary goes below it.",
+          "Un resumen corto al abrir el Asesor por primera vez en el día, a tu hora: lo que vence, lo de ayer y lo que se movió.",
+          "A short summary when you open the Advisor for the first time in the day, at your hour: what is due, yesterday, and what moved.",
         )}
       </Note>
       {filaInterruptor("on", L("Resumen diario", "Daily summary"), L("Encendido, el resumen nace cada día en la caja del Asesor.", "On, the summary is born each day in the Advisor's box."))}
