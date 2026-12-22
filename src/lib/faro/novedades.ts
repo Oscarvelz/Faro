@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.999",
+    date: "2026-12-22",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya no niega una deuda que sí tienes",
+      en: "The Advisor no longer denies a debt you do have",
+    },
+    points: {
+      es: [
+        "Si una deuda está en tu libro, el Asesor la encuentra por su nombre: ya no te dice que no la tienes cuando preguntas por tu banco, por el préstamo de una cantidad o por tu tarjeta de tienda.",
+      ],
+      en: [
+        "If a debt is in your book, the Advisor finds it by its name: it no longer tells you that you do not have it when you ask about your bank, about the loan of an amount, or about your store card.",
+      ],
+    },
+  },
+  {
     version: "1.3.998",
     date: "2026-12-22",
     level: "menor",
