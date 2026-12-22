@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.997",
+    date: "2026-12-22",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "La cerca de las deudas llega a cada nombre",
+      en: "The debt fence reaches every name",
+    },
+    points: {
+      es: [
+        "Si nombras una deuda por su persona o su propósito y no está en tu libro, el Asesor te lo dice y te nombra las deudas que sí tienes, en vez de darte el total de todo; y lo que toca pagar en un período se responde con la cifra de ese período.",
+      ],
+      en: [
+        "Name a debt by its person or its purpose and, if it is not in your book, the Advisor tells you so and names the debts you do have, instead of giving you the total of everything; and what falls due in a period is answered with that period's figure.",
+      ],
+    },
+  },
+  {
     version: "1.3.996",
     date: "2026-12-22",
     level: "grande",

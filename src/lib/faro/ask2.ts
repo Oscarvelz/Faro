@@ -21272,6 +21272,25 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
 
   // Crédito nuevo.
   if (/(prestamo (pa|para) pagar|otra tarjeta|tarjeta me conviene sacar|con cual tarjeta pago|dejo de pagar una|nuevo prestamo)/.test(folded)) {
+    /* LA CERCA DEL TOTAL, SEGUNDA PASADA (auditoría de
+     * la clase 1, 2026-12-22): LA OTRA TARJETA A SECAS —
+     * la hija «¿y la otra tarjeta?» caía en este consejo
+     * y recibía el total entero con la tasa más cara,
+     * cuando su pregunta es de tarjetas y su servicio es
+     * el de las tarjetas: la nombrada que vive, con su
+     * cifra; las tenidas, con la suya cada una. El
+     * consejo del crédito nuevo queda para su forma
+     * entera («me conviene sacar otra tarjeta…»), que no
+     * es este puntero desnudo. */
+    const puntero865 = folded.replace(/[¿?¡!.,]+/g, "").trim().replace(/^(y|and)\s+/, "");
+    if (/^(la\s+)?(otra tarjeta|other card)$/.test(puntero865)) {
+      const tarjetas865 = planDebts(c.state, c.today).filter((d) => d.card && d.left > 0);
+      if (!tarjetas865.length) return r("deudas", L(c.lang, "No tienes tarjetas anotadas en tu libro.", "You have no cards recorded in your book."), [], "cobros.tarjetas", 0);
+      if (tarjetas865.length === 1) return r("deudas", L(c.lang, `De la ${tarjetas865[0].name} debes ${c.money(tarjetas865[0].left)}.`, `On the ${tarjetas865[0].name} you owe ${c.money(tarjetas865[0].left)}.`), [{ label: tarjetas865[0].name, minor: tarjetas865[0].left }], "cobros.tarjetas", 0);
+      const suma865 = tarjetas865.reduce((a, d) => a + d.left, 0);
+      const detalle865 = tarjetas865.map((d) => `${d.name} ${c.money(d.left)}`).join(" · ");
+      return r("deudas", L(c.lang, `En tarjetas debes ${c.money(suma865)}: ${detalle865}.`, `On cards you owe ${c.money(suma865)}: ${detalle865}.`), tarjetas865.map((d) => ({ label: d.name, minor: d.left })), "cobros.tarjetas", 0);
+    }
     return r("deudas", L(c.lang,
       `Con tus datos, sin venderte nada: debes ${c.money(deuda)}${cara?.aprBps ? ` y tu tasa más cara es ${(cara.aprBps / 100).toFixed(cara.aprBps % 100 ? 2 : 0)}%${cara.aprGuess ? " (la que la app estima, porque esa tarjeta no trae tasa anotada)" : ""}` : ""}. Un préstamo o una tarjeta nueva solo te sirve si su tasa de verdad, con cargos dentro, queda por debajo de eso y si la deuda vieja muere el mismo día; si no, es la misma deuda con otro nombre y un pago más. Qué producto sacar no te lo fallo yo: eso es del banco y de tu crédito. Y dejar de pagar una es lo que más caro sale, en cargos y en crédito.${ojo}`,
       `With your data, selling you nothing: you owe ${c.money(deuda)}${cara?.aprBps ? ` and your priciest rate is ${(cara.aprBps / 100).toFixed(0)}%` : ""}. A new loan or card only serves you if its true rate, fees inside, lands below that and the old debt dies the same day. Which product to take isn't mine to rule.${ojo}`),
@@ -22178,6 +22197,97 @@ function pendientes850(c: Ctx, folded: string): BankResult | null {
   return null;
 }
 
+/* LA CERCA DEL TOTAL, SEGUNDA PASADA (Paso 1 del plan de
+ * los dos círculos, auditoría entera de la clase 1 del
+ * Corredor, 2026-12-22): el anexo de la cuenta nombraba 39
+ * filas y la auditoría del campo curado halló 50 más de la
+ * misma forma — la deuda nombrada por persona, propósito o
+ * descriptor en las dos lenguas, el pago de período y las
+ * hijas de contexto. Estas piezas comparten la cerca: el
+ * extractor del blanco nombrado, la prueba de si el blanco
+ * resuelve contra el libro, y la honesta de las deudas
+ * tenidas. El total sirve solo a su forma propia: la
+ * palabra de total o el «¿cuánto debo?» desnudo, sin
+ * blanco. */
+const CERCA_PARENTESCO = /^(cousin|primo|prima|mom|mother|mama|dad|father|papa|brother|sister|hermano|hermana|uncle|aunt|tio|tia|grandma|grandpa|abuela|abuelo|neighbor|neighbour|vecino|vecina|boss|jefe|buddy|friend|amigo|amiga|wife|husband|esposo|esposa|son|daughter|hijo|hija|coworker|colega|companero|novio|novia|girlfriend|boyfriend|suegro|suegra|yerno|nuera|cunado|cunada|sobrino|sobrina|nieto|nieta|ahijado|ahijada|compadre|comadre)$/;
+const CERCA_PARADAS = new Set("cuanto cuanta cuantos debo debes debe deber debemos le les me te se lo la los las el un una unos unas de del en a al con por para que q es son fue era eran cuanto debo i do does did owe owes owed owing how much many is are was were the my mi mis su sus tu tus the of on in at to for from and or y o e u todavia still yet ya already just her him them it its anything something any anyone anybody someone que left money dinero".split(" "));
+/* El andamiaje de una frase de préstamo: verbos, períodos
+ * y muletillas que no nombran ningún préstamo. Lo usan la
+ * rama de préstamos y la cerca de la hija sobre la madre:
+ * lo que queda tras quitarlo y quitar lo tenido es el
+ * blanco nombrado. */
+const CERCA_PARADAS_PRESTAMO = new Set("pedi saque tome agarre pidiendo pide quedan queda faltan falta resta pagado pague pagando pagar despues este esta estos estas ese esa terminar terminare termino acaba acabo acabar saldar liquidar quincena pasada pasado anterior siguiente proxima proximo vez entre put toward have has had paid pays paying llevo llevas lleva llevamos cuota cuotas pago pagos don done senor senora hace desde cuando sigue siguen mes ano anos ano year years after months month payment payments this whats what last period periodo one pay".split(" "));
+
+/* Las palabras con contenido de una frase: fuera el
+ * andamiaje de la pregunta y las clases genéricas. */
+function cercaContenido(frase: string, extra?: Set<string>): string[] {
+  return foldQ(frase).split(/[^a-z0-9áéíóúñ]+/).filter((w) => w.length >= 2 && !CERCA_PARADAS.has(w)
+    && !(extra?.has(w))
+    && !/^(tarjeta|tarjetas|card|cards|prestamo|prestamos|loan|loans|deuda|deudas|debt|debts|credito|credit|total|todo|toda|altogether|everything)$/.test(w));
+}
+
+/* ¿El blanco nombrado resuelve contra el libro? Resuelve
+ * si alguna de sus palabras con contenido vive en el
+ * nombre de una deuda tenida (plan completo: préstamos,
+ * tarjetas y saldos de líneas) o en el prestamista y la
+ * nota de un préstamo. */
+function cercaResuelve(c: Ctx, frase: string): boolean {
+  const palabras = cercaContenido(frase);
+  if (!palabras.length) return true;
+  const nombres: string[] = [];
+  for (const d of planDebts(c.state, c.today)) if (d.left > 0) nombres.push(d.name);
+  for (const l of loansOf(c.state)) if (!l.archived) nombres.push(`${l.lender} ${l.note ?? ""}`);
+  /* Lo prestado también resuelve: la persona a la que el
+   * libro prestó (Carlos) es ciudadana del libro, y su
+   * cifra vive aunque la deuda corra al revés. */
+  for (const x of lentOf(c.state)) if (!x.archived) nombres.push(x.person);
+  const bolsa = new Set(nombres.flatMap((n) => foldQ(n).split(/[^a-z0-9áéíóúñ]+/).filter((w) => w.length >= 3)));
+  return palabras.some((w) => bolsa.has(w));
+}
+
+/* La honesta de la cerca para un blanco que no resuelve:
+ * nombra las deudas que sí viven, con su cifra. */
+function cercaHonesta(c: Ctx): BankResult {
+  const deudas = planDebts(c.state, c.today).filter((d) => d.left > 0);
+  const lista = deudas.map((d) => `«${d.name}» (${c.money(d.left)} ${L(c.lang, "por pagar", "left")})`).join(", ");
+  return {
+    kind: "answer", family: "deudas",
+    verdict: deudas.length
+      ? L(c.lang, `No tienes una deuda así en tu libro: tus deudas anotadas son ${lista}.`, `You don't have a debt like that in your book: your recorded debts are ${lista}.`)
+      : L(c.lang, "No tienes una deuda así en tu libro: no hay deudas anotadas.", "You don't have a debt like that in your book: there are no debts recorded."),
+    pieces: deudas.slice(0, 5).map((d) => ({ label: d.name, minor: d.left })),
+    note: null, source: ["cobros.debo"], lines: 0,
+  };
+}
+
+/* El blanco nombrado de una pregunta de deuda, en sus
+ * formas: la persona con posesivo («my cousin Luis», «mi
+ * papá»), la persona o la cosa puesta al frente con coma
+ * («phone, …», «grandma, …», «boss, …»), el grupo («anyone
+ * at work», «de la tanda», «from the savings circle»), el
+ * propósito tras la marca de existencia o de deuda («debo
+ * algo de la escuela…», «owe anything for the kids
+ * school»), el propósito pegado al verbo («rent do i
+ * owe») y el descriptor del préstamo («student loan», «el
+ * préstamo de la moto» lo juzga la rama de préstamos con
+ * su resto). Devuelve la frase del blanco o null. */
+function cercaDescriptor(folded: string): string | null {
+  const posesivo = /\b(?:my|mi|mis)\s+([a-záéíóúñ]+(?:\s+(?:de\s+|del\s+)?[a-záéíóúñ]+){0,2})/.exec(folded);
+  if (posesivo && CERCA_PARENTESCO.test(posesivo[1].split(" ")[0])) return posesivo[1];
+  const frente = /^([a-záéíóúñ][a-záéíóúñ ]{1,26}),\s*(?:cuanto|how much|do i owe|le debo|debo|y cuanto|and how much|todavia|still)\b/.exec(folded);
+  if (frente && !/^(hey|hola|ok|bueno|bien|oye|mira|en total|por cierto|disculpa|perdon|sorry|pregunta|question|una pregunta|otra cosa|y|and|entonces|so|buenas|buenos dias)\b/.test(frente[1].trim()) && cercaContenido(frente[1]).length) return frente[1].trim();
+  const grupo = /\b(?:anyone|anybody|someone|alguien)\s+(at work|del trabajo|en el trabajo|at the office|de la oficina)\b/.exec(folded)
+    ?? /\b(?:de la|del|from the|from|de)\s+(tanda|savings circle|circulo de ahorros)\b/.exec(folded);
+  if (grupo) return grupo[1] ?? grupo[0];
+  const cola = /(?:debo algo|do i owe anything|owe anything|tengo alguna deuda|tengo algun prestamo|do i have any (?:debt|debts|loan|loans))\b[^?]*?\b(?:de|del|en|a|con|por|para|for|at|on|from)\s+((?:la\s+|el\s+|los\s+|las\s+|the\s+|mi\s+|my\s+)?[a-záéíóúñ]+(?:\s+(?:de\s+|del\s+|la\s+|el\s+|the\s+)?[a-záéíóúñ]+){0,3})/.exec(folded);
+  /* La moneda sola no es un blanco: «¿tengo alguna deuda
+   * en dólares?» pregunta por la clase en su moneda, no
+   * nombra una deuda; la cola de moneda no captura. */
+  if (cola && cercaContenido(cola[1]).length && !cercaContenido(cola[1]).every((w) => /^(dolares|dollars|pesos|cordobas|euros|moneda|currency|efectivo|cash)$/.test(w))) return cola[1];
+  if (/\b(rent|renta|alquiler)\b/.test(folded) && /\b(owe|debo)\b/.test(folded)) return "renta";
+  return null;
+}
+
 function deudasAnswer(c: Ctx, folded: string): BankResult | null {
   /* OLA 841 (acta 728-B re-medida contra la 840, eje 1): LAS
    * DEUDAS FINAS. El instrumento disparó de nuevo y el eje
@@ -22463,16 +22573,28 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
           const f = loanState(c.state, resuelto, c.today);
           return { kind: "answer", family: "deudas", verdict: L(c.lang, `Del préstamo de ${nameOf(resuelto)} te quedan ${c.money(vw(f.left, resuelto.currency))} por pagar: fueron ${c.money(vw(resuelto.amountMinor, resuelto.currency))} y has pagado ${c.money(vw(f.paid, resuelto.currency))}.`, `On the ${nameOf(resuelto)} loan you have ${c.money(vw(f.left, resuelto.currency))} left to pay: it was ${c.money(vw(resuelto.amountMinor, resuelto.currency))} and you've paid ${c.money(vw(f.paid, resuelto.currency))}.`), pieces: [{ label: nameOf(resuelto), minor: vw(f.left, resuelto.currency) }, { label: L(c.lang, "Pagado", "Paid"), minor: vw(f.paid, resuelto.currency) }], note: null, source: ["cobros.debo"], lines: paysOf(resuelto).length };
         }
-        const nombreAusente = /\b(motorcycle|motocicleta|uncle|tio|house loan|prestamo de la casa|student|estudiantil|school|payroll|nomina|business|negocio|credit union|cooperativa|informal)\b/.test(folded)
-          /* «don ramón» llega a esta rama como «done
-           * ramon»: la normalización de la pregunta lee el
-           * tratamiento como la palabra inglesa, la misma
-           * lectura que la captura de persona de la casa ya
-           * sufre («Done ramon»). La cerca lo nombra en sus
-           * dos formas, anclado al frente del turno. */
-          || /(?:^|,)\s*(?:don|done)\s+[a-z]+\b/.test(folded)
-          || /\b(\d{3,})\s*(?:loan|prestamo)\b/.test(folded)
-          || /\b(?:from|de|del|en)\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(folded);
+        /* LA CERCA DEL TOTAL, SEGUNDA PASADA (auditoría
+         * de la clase 1, 2026-12-22): la primera cerca
+         * nombraba los descriptores ausentes de una lista
+         * y la auditoría halló los que la lista no traía —
+         * la moto sin «motocicleta», el personal, la
+         * escuela en español, el de 2.000 con el monto
+         * detrás, don Ramón a mitad de frase. La forma
+         * entera manda ahora: resueltos ya el banco, el
+         * carro, el mes y el monto, TODO resto con
+         * contenido que no vive en el prestamista ni en la
+         * nota de un préstamo tenido es un préstamo
+         * nombrado que el libro no guarda, y recibe la
+         * honesta. El agregado queda para el resto vacío:
+         * el préstamo sin nombre. */
+        const bolsaTenidos = new Set(loans.flatMap((l) => foldQ(`${l.lender} ${l.note ?? ""}`).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !/^(prestamo|loan|del|de|el|la|mi|the|my|para|con)$/.test(w))));
+        /* La palabra de la casa en la otra lengua vale por
+         * la tenida: «bank loan» nombra al Banco Nacional
+         * como «banco» lo nombra en español. */
+        if (bolsaTenidos.has("banco")) bolsaTenidos.add("bank");
+        if (bolsaTenidos.has("carro")) bolsaTenidos.add("car");
+        const resto = cercaContenido(folded, CERCA_PARADAS_PRESTAMO).filter((w) => !bolsaTenidos.has(w));
+        const nombreAusente = resto.length > 0;
         if (nombreAusente) {
           const lista = loans.map((l) => `«${nameOf(l)}» (${c.money(vw(loanState(c.state, l, c.today).left, l.currency))} ${L(c.lang, "por pagar", "left")})`).join(", ");
           return { kind: "answer", family: "deudas", verdict: L(c.lang, `No tienes un préstamo así en tu libro: tus préstamos anotados son ${lista}.`, `You don't have a loan like that in your book: your recorded loans are ${lista}.`), pieces: loans.slice(0, 5).map((l) => ({ label: nameOf(l), minor: vw(loanState(c.state, l, c.today).left, l.currency) })), note: null, source: ["cobros.debo"], lines: 0 };
@@ -22803,6 +22925,15 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
   // total que decir (la batería del mundo la cazó: era el último
   // silencio de 81).
   if (/(a quien le debo|quien le debo|a quienes le debo|who do i owe)/.test(folded) && !/(mas|most)/.test(folded)) {
+    /* LA CERCA DEL TOTAL, SEGUNDA PASADA (auditoría de
+     * la clase 1, 2026-12-22): el «¿a quién?» con un
+     * grupo nombrado que el libro no guarda — «who do i
+     * owe from the savings circle» — recibía la lista
+     * entera como si el grupo no se hubiera nombrado. El
+     * grupo sin resolver recibe la honesta; la lista
+     * queda para el «¿a quién?» desnudo. */
+    const descQuien = cercaDescriptor(folded);
+    if (descQuien && !cercaResuelve(c, descQuien)) return cercaHonesta(c);
     /* OLA 44 (D1): también los saldos de líneas de deuda. */
     const lineCardsOwe = lineDebtLines(c.state, c.today).map((line) => ({ name: line.concept || "Créditos", bal: convertMinor(line.balanceMinor as number, line.balanceCurrency || line.currency, c.display, c.rateE4) })).filter((x) => x.bal > 0);
     const cardsOwe = [...cardsOf(c.state).map((card) => ({ name: card.name, bal: cardFigures(c.state, card, c.today).balance })), ...lineCardsOwe].filter((x) => x.bal > 0);
@@ -22838,6 +22969,34 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
         ? L(c.lang, "la tienda de la esquina", "the corner store")
         : L(c.lang, "la tienda", "the store");
       return { kind: "answer", family: "deudas", verdict: L(c.lang, `No: no tienes nada anotado en ${lugar}.`, `No: you have nothing recorded at ${lugar}.`), pieces: [], note: null, source: ["cobros.debo"], lines: 0 };
+    }
+    /* LA CERCA DEL TOTAL, SEGUNDA PASADA (auditoría de la
+     * clase 1, 2026-12-22): la existencia con CUALQUIER
+     * blanco nombrado que el libro no guarda — la escuela
+     * de los niños, el teléfono, la renta del local, la
+     * señora de los tamales, mi papá — recibía el mismo
+     * «Sí» con el total. La persona puesta al frente se
+     * juzga con las salidas de la persona (su ausencia o
+     * su cero); el blanco de cosa o propósito, con la
+     * honesta de su ausencia nombrándolo. El blanco que
+     * resuelve contra el libro sigue a la composición de
+     * abajo, como siempre. */
+    const personaFrente = /^a\s+(?:la\s+|el\s+|mi\s+|su\s+)?([a-záéíóúñ]+(?:\s+(?:de\s+|del\s+)?[a-záéíóúñ]+){0,3}?)\s+le debo\b/.exec(folded);
+    if (personaFrente && cercaContenido(personaFrente[1]).length) {
+      const cand = personaFrente[1].trim();
+      if (!personInBook(c, foldQ(cand))) return noSuchPerson(c, cand, "owe");
+      return noDebtWith(c, cand, "owe");
+    }
+    const descExistencia = cercaDescriptor(folded);
+    if (descExistencia && !cercaResuelve(c, descExistencia)) {
+      /* El blanco de la cola («debo algo de…») se nombra
+       * en la honesta; el puesto al frente con coma se
+       * contesta sin eco, porque su forma plegada no es
+       * su nombre («phone» se pliega a «pone»). */
+      const alFrente = /^[^,]+,\s*(?:cuanto|how much|do i owe|le debo|debo)\b/.test(folded);
+      return { kind: "answer", family: "deudas", verdict: alFrente
+        ? L(c.lang, "No: no tienes nada anotado con ese nombre.", "No: you have nothing recorded under that name.")
+        : L(c.lang, `No: no tienes nada anotado bajo «${descExistencia}».`, `No: you have nothing recorded under "${descExistencia}".`), pieces: [], note: null, source: ["cobros.debo"], lines: 0 };
     }
     const nb = netBalance(c.state, c.today);
     const total = nb.owe;
@@ -22935,6 +23094,57 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
     // la preposición y la rama del total moría en silencio. La
     // preposición se busca como palabra entera.
     if (/(en total|total|todo|altogether|everything)/.test(folded) || inclCards724 || !/\s(a|al|hacia)\s/.test(folded)) {
+      /* LA CERCA DEL TOTAL, SEGUNDA PASADA (auditoría de
+       * la clase 1, 2026-12-22): EL PAGO DE PERÍODO SIN
+       * TARJETA NOMBRADA — «¿cuánto debo pagar este mes
+       * en deudas?», «¿cuánto debo pagar mañana?», «esta
+       * quincena», «esta semana» — recibía el saldo
+       * entero como si el período no se hubiera nombrado.
+       * El pago de un período se lee por su fecha, no
+       * por el saldo: el mes y la semana se sirven aquí
+       * con la lista de vencimientos de la casa, y los
+       * demás períodos ceden su cascada (la misma
+       * doctrina de la Ola 743 para el «tengo que pagar
+       * mañana»). Con tarjeta nombrada manda la cerca de
+       * tarjetas de abajo, que sí trae la cifra del
+       * período de las tarjetas. */
+      if (/\b(pagar|pago|pague|pay)\b/.test(folded) && /\b(este mes|esta semana|esta quincena|esta noche|manana|hoy|this month|this week|tomorrow|today|tonight)\b/.test(folded) && !/\b(tarjetas?|cards?|credito|credit)\b/.test(folded) && !/\btotal\b/.test(folded)) {
+        /* El mes y la semana traen su cifra de período de
+         * la lista de vencimientos de la casa (la misma
+         * de la agenda): cada deuda con su fecha, y su
+         * monto donde el libro lo guarda — el mínimo de
+         * la tarjeta; el préstamo sin cuota anotada se
+         * nombra sin cifra, no se le inventa una. Los
+         * demás períodos (mañana, la quincena, hoy) ceden
+         * su cascada como arriba. */
+        const esMesCerca = /\b(este mes|this month)\b/.test(folded);
+        const esSemanaCerca = /\b(esta semana|this week)\b/.test(folded);
+        if (!esMesCerca && !esSemanaCerca) return null;
+        const [yCer, mCer] = c.today.split("-").map(Number);
+        const finCer = esMesCerca
+          ? `${c.key}-${String(new Date(yCer, mCer, 0).getDate()).padStart(2, "0")}`
+          : periodRange("week", c.today, 1).to;
+        const tocanCer = duesWindow(c.state, 45, c.today)
+          .filter((d) => (d.kind === "card" || d.kind === "loan") && d.on <= finCer)
+          .sort((a, b) => (a.on < b.on ? -1 : a.on > b.on ? 1 : a.name < b.name ? -1 : 1));
+        const nombrePeriodo = esMesCerca ? L(c.lang, "Este mes", "This month") : L(c.lang, "Esta semana", "This week");
+        if (!tocanCer.length) {
+          return { kind: "answer", family: "deudas", verdict: L(c.lang, `${nombrePeriodo} no tienes pagos de deuda con fecha anotada en tu libro.`, `${nombrePeriodo} you have no debt payments with a recorded date in your book.`), pieces: [], note: null, source: ["cobros.debo", "cobros.cuotas"], lines: 0 };
+        }
+        const partesCer = tocanCer.map((d) => {
+          if (d.amt == null) return `«${d.name}» ${L(c.lang, "el", "on")} ${fmtFecha(c, d.on)} (${L(c.lang, "sin cuota anotada", "no recorded installment")})`;
+          const esMinimo = d.kind === "card" && (() => { const card = cardsOf(c.state).find((cd) => foldQ(cd.name) === foldQ(d.name)); return card ? cardFigures(c.state, card, c.today).min != null : false; })();
+          return `«${d.name}» ${c.money(d.amt)}${esMinimo ? L(c.lang, " (mínimo)", " (minimum)") : ""} ${L(c.lang, "el", "on")} ${fmtFecha(c, d.on)}`;
+        });
+        const sumaCer = tocanCer.reduce((a, d) => a + (d.amt ?? 0), 0);
+        const conCifra = tocanCer.some((d) => d.amt != null);
+        return {
+          kind: "answer", family: "deudas",
+          verdict: L(c.lang, `${nombrePeriodo} te toca pagar de tus deudas: ${partesCer.join(" · ")}.${conCifra ? ` Lo que trae cifra suma ${c.money(sumaCer)}.` : ""}`, `${nombrePeriodo} your debt payments come due: ${partesCer.join(" · ")}.${conCifra ? ` The amounts with a figure add up to ${c.money(sumaCer)}.` : ""}`),
+          pieces: tocanCer.filter((d) => d.amt != null).map((d) => ({ label: d.name, minor: d.amt as number })),
+          note: null, source: ["cobros.debo", "cobros.cuotas"], lines: tocanCer.length,
+        };
+      }
       /* LA CERCA DEL TOTAL (cuenta de la base del Corredor,
        * 2026-12-21; su clase 1, territorio): la tarjeta
        * nombrada o genérica recibía aquí el total entero con
@@ -22998,6 +23208,35 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
           veredictoTarjetas += L(c.lang, " Y no tienes una tarjeta departamental ni de tienda en tu libro.", " And you have no store or department card in your book.");
         }
         return { kind: "answer", family: "deudas", verdict: veredictoTarjetas, pieces: cardDebts.map((d) => ({ label: d.name, minor: d.left })), note: null, source: ["cobros.tarjetas"], lines: 0 };
+      }
+      /* LA CERCA DEL TOTAL, SEGUNDA PASADA (auditoría de
+       * la clase 1, 2026-12-22): EL BLANCO NOMBRADO QUE
+       * NO RESUELVE — la persona con posesivo («how much
+       * do i owe my cousin Luis», «do i owe my mom»), la
+       * persona o la cosa al frente con coma («phone, how
+       * much do i owe», «grandma, do i owe her
+       * anything»), el grupo («anyone at work»), el
+       * propósito pegado al verbo («how much rent do i
+       * owe») y el descriptor tras la clase («cuánto debo
+       * de la deuda del refrigerador», cuya primera cola
+       * sí era la clase propia y pasaba) recibían el
+       * total entero. La cerca: el blanco nombrado que no
+       * resuelve contra el libro recibe la honesta de su
+       * ausencia con las deudas tenidas; y el resto con
+       * contenido que ninguna cerca nombró — fuera el
+       * andamiaje, las clases y el vocabulario que no es
+       * blanco (intereses, mínimos, monedas, fechas) —
+       * recibe la misma honesta. El total queda para su
+       * forma propia. */
+      {
+        const descTotal = cercaDescriptor(folded);
+        if (descTotal && !cercaResuelve(c, descTotal)) return cercaHonesta(c);
+        const colaClase = /\b(?:deuda|deudas|debt|debts)\b[^?]*?\b(?:de|del|of)\s+((?:la\s+|el\s+|the\s+)?[a-záéíóúñ]+(?:\s+(?:de\s+|del\s+)?[a-záéíóúñ]+){0,2})/.exec(folded);
+        if (colaClase && cercaContenido(colaClase[1]).length && !cercaResuelve(c, colaClase[1])) return cercaHonesta(c);
+        const paradasTotal = new Set("pagar pago pague pagando intereses interes interest minimo minimos minimum cuota cuotas mes month semana week quincena manana tomorrow hoy today tonight dolares cordobas dollars euros pesos moneda currency ano year anos years dia day dias days fecha date vence due plazo vez veces tiempo time vida life ahora ahorita actualmente currently now recien lately ultimamente entre between sumo suma sumar sumando contando contar counting cuenta cuentas including incluye incluidos minus menos sin without junto juntos junta combined personas persona gente people familia family falta faltan resta restan queda quedan terminar termino acabar despues sigue siguen si if what oye hey mira bueno well pendiente pendientes pending".split(" "));
+        const bolsaTotal = new Set(planDebts(c.state, c.today).filter((d) => d.left > 0).flatMap((d) => foldQ(d.name).split(/[^a-z0-9]+/).filter((w) => w.length >= 3)));
+        const restoTotal = cercaContenido(folded, paradasTotal).filter((w) => !bolsaTotal.has(w));
+        if (restoTotal.length) return cercaHonesta(c);
       }
       /* OLA 44 (D1) · LA DEUDA SE CUENTA DE UNA SOLA FUENTE: la
        * rama vieja sumaba personas + tarjetas del registro y no
@@ -29536,6 +29775,18 @@ function lecCifraMadre(c: Ctx, folded: string, convo?: ConvoFrame | null): BankR
    * entera lo cazó en 58 filas. El conjunto es cerrado. */
   const desnuda = folded.replace(/^[¿?¡!.,\s]+|[¿?¡!.,\s]+$/g, "").replace(/^(y|and)\s+/, "");
   if (!/^(cuanto fue|de cuanto fue|cuanto es|cuanto era|de cuanto era|cuanto|cuanto le di|how much|how much was it|what was it)$/.test(desnuda)) return null;
+  /* LA CERCA DEL TOTAL, SEGUNDA PASADA (2026-12-22): la
+   * madre de deuda con blanco sin resolver no deja su
+   * cifra por el camino del ciudadano tampoco («debo
+   * algo de la renta del local» → «Fue $950 (Renta)»
+   * vestía la hija con el gasto de la categoría). */
+  {
+    const mqCer = normalizeEs(repairGateTypos(foldQ(convo.question)));
+    if (/\b(debo|deuda|debt|owe|prestamo|loan)\b/.test(mqCer)) {
+      const dCer = cercaDescriptor(mqCer);
+      if (dCer && !cercaResuelve(c, dCer)) return null;
+    }
+  }
   const piezas = convo.pieces ?? [];
   const cifras = [...new Set(piezas.map((p) => p.minor))];
   if (piezas.length > 0 && cifras.length === 1) {
@@ -31244,6 +31495,20 @@ function lecCifra(c: Ctx, folded: string, convo: ConvoFrame | null): BankResult 
     || /^(how much was it|what did it cost)$/.test(frag)
     || /^de cuanto fue( .{1,16})?$/.test(frag);
   if (!esCifra) return null;
+  /* LA CERCA DEL TOTAL, SEGUNDA PASADA (2026-12-22): la
+   * madre de deuda con blanco sin resolver tampoco deja
+   * cifra por los demás rieles de esta lectura — su
+   * ciudadano de gasto («renta» en «debo algo de la renta
+   * del local») no es la cifra de su deuda. La cerca se
+   * limita a las madres de deuda: la madre de gasto con
+   * frente («phone, how much did i spend») no se toca. */
+  {
+    const mqCer = foldQ(convo.question);
+    if (/\b(debo|deuda|debt|owe|prestamo|loan)\b/.test(mqCer)) {
+      const dCer = cercaDescriptor(mqCer);
+      if (dCer && !cercaResuelve(c, dCer)) return null;
+    }
+  }
   /* La ranura nueva es de otro empujón: si la hija nombra su
    * propio ciudadano o su propio período, no es la cifra de
    * la madre. */
@@ -31297,7 +31562,22 @@ function lecCifra(c: Ctx, folded: string, convo: ConvoFrame | null): BankResult 
         `The ${esMenos ? "smallest" : "biggest"} is ${plan.name}: ${c.money(plan.left)}.`),
       [{ label: plan.name, minor: plan.left }], 0);
   }
+  /* LA CERCA DEL TOTAL, SEGUNDA PASADA (auditoría de la
+   * clase 1, 2026-12-22): LA MADRE CON BLANCO QUE NO
+   * RESOLVIÓ — las hijas desnudas («cuanto», «how much»)
+   * de las madres de existencia y de frente («debo algo
+   * de la escuela de los niños», «do i owe anything at
+   * the corner store», «phone, do i owe anything on
+   * it», «grandma, do i owe her anything», «a quien le
+   * debo de la tanda») recibían por este riel el total
+   * desglosado, y la cerca de la madre no alcanzaba a su
+   * hija. Si la madre nombró un blanco que el libro no
+   * guarda, su cifra no es el total: el riel cede. La
+   * deuda nombrada que sí resuelve ya salió por el riel
+   * de la deuda nombrada de arriba. */
   if (/\b(debo|debes|deber|deuda|deudas|owe|owes|debt|debts)\b/.test(mq)) {
+    const descMadre = cercaDescriptor(mq);
+    if (descMadre && !cercaResuelve(c, descMadre)) return null;
     const deudas = planDebts(c.state, c.today).filter((d) => d.left > 0);
     if (deudas.length === 0) return null;
     const total = totalDebt(c.state, c.today);
@@ -32135,8 +32415,15 @@ function lecRelector(c: Ctx, folded: string, convo: ConvoFrame | null): BankResu
    * madre servida y se hereda entero (ciudadano y período de
    * su marco), contra las piscinas de siempre. La madre
    * honesta queda fuera, y la hija con período o ciudadano
-   * propios ya tuvo sus lecturas: esto es solo el resto. */
+   * propios ya tuvo sus lecturas: esto es solo el resto.
+   * CERCA DEL TOTAL, SEGUNDA PASADA (2026-12-22): la madre
+   * que nombró un blanco de deuda que el libro no guarda
+   * («debo algo de la renta del local», cuyo «renta» sí
+   * resuelve como ciudadano de gasto) tampoco hereda su
+   * corte: la hija de esa madre no recibe la cifra del
+   * gasto por la cifra de la deuda. */
   if (convo && !convo.source.some((s) => s.includes("lectura.honesta"))
+    && !(/\b(debo|deuda|debt|owe|prestamo|loan)\b/.test(foldQ(convo.question)) && cercaDescriptor(foldQ(convo.question)) && !cercaResuelve(c, cercaDescriptor(foldQ(convo.question))!))
     && folded.split(/\s+/).filter(Boolean).length <= 9
     && !/\b(falta|faltan)\b/.test(folded)
     && !/\b(ya casi|mucho o|poco o|es mucho|es poco|mas o menos)\b/.test(folded)
@@ -33075,6 +33362,81 @@ function answerBankQuestionInner(
           note: null, source: ["cobros.debo"], lines: pays813.length,
         };
         return { ...r813, convo: buildConvoFrame(state, key, names, raw, today, r813) };
+      }
+    }
+    /* LA CERCA DEL TOTAL, SEGUNDA PASADA (auditoría de la
+     * clase 1 del Corredor, 2026-12-22): LA HIJA SOBRE LA
+     * MADRE CON BLANCO SIN RESOLVER — la madre nombró una
+     * deuda que el libro no guarda (lo que le pidió a
+     * mamá, el día de pago de don Ramón, el préstamo
+     * estudiantil) y la hija desnuda («¿todavía le
+     * debo?», «¿y cuánto le debo?», «and when will i
+     * finish paying it») caía a la cascada sin la madre,
+     * y el total o el plan entero contestaban por el
+     * blanco ausente. La cerca lee la madre del marco: la
+     * persona nombrada recibe su salida (su cifra si la
+     * deuda vive, su cero si vive sin deuda, su ausencia
+     * si no vive en el libro); el préstamo nombrado que
+     * no resuelve, la honesta de los préstamos. La hija
+     * que nombra su propio blanco tenido sigue su
+     * cascada, y la madre sin blanco no se toca. */
+    if (convo && convo.question) {
+      const hijaCad = foldQ(raw);
+      const esHijaDeuda = (/^(y\s+|and\s+)?(cuanto|how much|todavia|still|cuanto le debo|le debo|do i owe|me falta|cuanto me falta)\b/.test(hijaCad) && /\b(debo|owe|deuda|debt|falta|left|queda)\b/.test(hijaCad))
+        || /\b(when|cuando)\b[^?]*\b(finish|termino|termina|acabo|acaba|pay off|paying|pagar)\b/.test(hijaCad)
+        || /\b(debt[- ]?free|libre de deudas|salir de deudas|quedo sin deudas)\b/.test(hijaCad);
+      if (esHijaDeuda) {
+        const readingCad = readAdvisor(state, key, lang, names, { today: new Date(`${today}T12:00:00`) });
+        const cCad: Ctx = {
+          state, key, lang, names, today, display: state.settings.display, rateE4: state.settings.rateE4,
+          money: (n: number) => formatMoney(n, readingCad.currency, lang),
+          mode: mode ?? bookMode(state), learned: learned ?? [], advisorName: null, greetPending: false, callIndex: 0,
+        };
+        if (!cifraDeudaNombrada(cCad, hijaCad)) {
+          const madreCad = foldQ(convo.question);
+          const donCad = /(?:don|done)\s+([a-záéíóúñ]+)/.exec(madreCad);
+          const capCruda = donCad ? `don ${donCad[1]}`
+            : (debtNameAfter(madreCad, /(?:le pedi a|pedi a|pagarle a|le debo a|debo a|i owe|owe)\s+(?:mi\s+|my\s+|la\s+|el\s+|the\s+)?([a-záéíóúñ]+(?:\s+(?:de\s+)?[a-záéíóúñ]+){0,2})/)
+              /* El parentesco solo captura cuando la madre
+               * habla de deuda: la madre del regalo o del
+               * ahorro («pa el regalo de mi mama cuanto
+               * llevo») no nombra una deuda, y su hija no
+               * hereda una honesta de deuda. */
+              ?? (() => { const d = /\b(debo|deuda|deudas|debt|owe|prestamo|prestamos|loan|loans|pedi|prestado|preste)\b/.test(madreCad) ? cercaDescriptor(madreCad) : null; return d && CERCA_PARENTESCO.test(d.split(" ")[0]) ? d : null; })());
+          /* La captura se corta en el andamiaje: «a mi mamá
+           * cuánto le he devuelto» captura «mamá», no la
+           * cola de la pregunta de la madre. */
+          const capCad = capCruda ? capCruda.split(/\s+/).filter((w, i) => i === 0 || !/^(cuanto|cuanta|cuando|que|q|e|ha|he|has|han|todavia|y|and|how|much|do|does|did|le|les|se|me|te|de|del|en|a|al|con|por|para|el|la|los|las|un|una|the|my|su|llevo|llevas|lleva|llevamos|gastado|gaste|puesto|ahorrado|juntado|pagado|debo|debe|deuda)$/.test(w)).join(" ").trim() || null : null;
+          if (capCad && !/^(algo|anything|something|nada|her|him|them|it|money|dinero|mas|more|any|least|most|less|bank|banco|total|todo)$/.test(capCad)) {
+            const prestCad = loansOf(state).filter((l) => !l.archived).find((l) => foldQ(l.lender) === foldQ(capCad));
+            if (prestCad) {
+              const fCad = loanState(state, prestCad, today);
+              const leftCad = convertMinor(fCad.left, prestCad.currency, cCad.display, cCad.rateE4);
+              const rCad: BankResult = { kind: "answer", family: "deudas", verdict: L(lang, `A ${prestCad.lender} le debes ${cCad.money(leftCad)}.`, `You owe ${prestCad.lender} ${cCad.money(leftCad)}.`), pieces: [{ label: prestCad.lender, minor: leftCad }], note: null, source: ["cobros.debo"], lines: 0 };
+              return { ...rCad, convo: buildConvoFrame(state, key, names, raw, today, rCad) };
+            }
+            const rCad = personInBook(cCad, foldQ(capCad)) ? noDebtWith(cCad, capCad, "owe") : noSuchPerson(cCad, capCad, "owe");
+            /* Las dos salidas de persona son siempre
+             * respuesta; el marco pide ese tipo exacto. */
+            if (rCad.kind !== "answer") return rCad;
+            return { ...rCad, convo: buildConvoFrame(state, key, names, raw, today, rCad) };
+          }
+          /* La madre de préstamo se juzga por su resto,
+           * como en la rama: fuera el andamiaje y lo
+           * tenido («bank» vale por «banco», la palabra
+           * de la casa en la otra lengua), lo que queda
+           * es el blanco. La madre genérica no dispara. */
+          const bolsaCad = new Set(loansOf(state).filter((l) => !l.archived).flatMap((l) => foldQ(`${l.lender} ${l.note ?? ""}`).split(/[^a-z0-9]+/).filter((w) => w.length >= 4)));
+          if (bolsaCad.has("banco")) bolsaCad.add("bank");
+          if (bolsaCad.has("carro")) bolsaCad.add("car");
+          const restoCad = cercaContenido(madreCad, CERCA_PARADAS_PRESTAMO).filter((w) => !bolsaCad.has(w));
+          if (/\b(prestamo|loan)\b/.test(madreCad) && restoCad.length > 0) {
+            const loansCad = loansOf(state).filter((l) => !l.archived);
+            const listaCad = loansCad.map((l) => `«${l.lender}» (${cCad.money(convertMinor(loanState(state, l, today).left, l.currency, cCad.display, cCad.rateE4))} ${L(lang, "por pagar", "left")})`).join(", ");
+            const rCad: BankResult = { kind: "answer", family: "deudas", verdict: L(lang, `No tienes un préstamo así en tu libro: tus préstamos anotados son ${listaCad}.`, `You don't have a loan like that in your book: your recorded loans are ${listaCad}.`), pieces: loansCad.slice(0, 5).map((l) => ({ label: l.lender, minor: convertMinor(loanState(state, l, today).left, l.currency, cCad.display, cCad.rateE4) })), note: null, source: ["cobros.debo"], lines: 0 };
+            return { ...rCad, convo: buildConvoFrame(state, key, names, raw, today, rCad) };
+          }
+        }
       }
     }
     /* OLA 814 (clase 5 del examen sellado): «¿Y ESO TODO ES
