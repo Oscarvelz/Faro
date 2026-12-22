@@ -31043,12 +31043,13 @@ function periodoDesglose(c: Ctx, folded: string): PeriodoDesg {
   return { etiqueta: "este mes", etiquetaEn: "this month", desde: `${key}-01`, hasta: hoy, meses: [key] };
 }
 
-function desgloseDe(c: Ctx, p: PeriodoDesg): { por: [string, number][]; total: number } {
+function desgloseDe(c: Ctx, p: PeriodoDesg, sinFn?: (l: Line) => boolean): { por: [string, number][]; total: number } {
   const por = new Map<string, number>();
   let total = 0;
   for (const k of p.meses) {
     for (const l of c.state.months[k]?.lines ?? []) {
       if (!isSpendLine(c.state.structure, l)) continue;
+      if (sinFn && sinFn(l)) continue;
       const v = inView(l, c.state.settings.display, c.state.settings.rateE4);
       if (!v) continue;
       const f = l.bookedOn && l.bookedOn.startsWith(l.monthKey) ? l.bookedOn : `${l.monthKey}-01`;
@@ -31058,6 +31059,21 @@ function desgloseDe(c: Ctx, p: PeriodoDesg): { por: [string, number][]; total: n
     }
   }
   return { por: [...por.entries()].sort((a, b) => b[1] - a[1]), total };
+}
+
+/* La alberca del período con el predicado de gasto, para el
+ * desempate del resolvedor de exclusiones de la casa. */
+function albercaDesglose(c: Ctx, p: PeriodoDesg): Line[] {
+  const out: Line[] = [];
+  for (const k of p.meses) {
+    for (const l of c.state.months[k]?.lines ?? []) {
+      if (!isSpendLine(c.state.structure, l)) continue;
+      const f = l.bookedOn && l.bookedOn.startsWith(l.monthKey) ? l.bookedOn : `${l.monthKey}-01`;
+      if (f < p.desde || f > p.hasta) continue;
+      out.push(l);
+    }
+  }
+  return out;
 }
 
 function lecDesglose(c: Ctx, folded: string): BankResult | null {
@@ -31080,11 +31096,16 @@ function lecDesglose(c: Ctx, folded: string): BankResult | null {
   const hayPeriodo = /\b(esta semana|semana pasada|este mes|mes pasado|trimestre|quarter|quincena|this week|last week|this month|last month|this quarter)\b/.test(folded);
   const hayFuente = /\b(sueldo|salario|salary|paycheck|remesa|remittance|beca|scholarship|venta|ventas|sale|sales|devolucion|refund|aguinaldo|christmas bonus|bono|bonus|propinas|tip money|prestamo|loan|herencia|inheritance|borrowed)\b/.test(folded);
   if (hayFuente && !hayPeriodo) return null; // el rastro de la fuente es su propio frente
-  /* La exclusión de partidas («sin contar la renta», «not
-   * counting rent») es su propia familia del frente: este
-   * desglose no la honra, así que la cede entera en vez de
-   * servir el desglose completo contra lo pedido. */
-  if (/\b(sin contar|not counting|without|excluyendo|except)\b/.test(folded)) return null;
+  /* La exclusión de partidas (quinto corte del frente,
+   * 2026-12-22): con marca de exclusión, el desglose la honra
+   * con el resolvedor de la casa contra la alberca del período
+   * — resuelta y apartando algo, se sirve sin esas líneas y lo
+   * excluido se nombra con su suma; no resuelta, o apartando
+   * cero, la pregunta cede entera, nunca se sirve el desglose
+   * completo contra lo pedido ni se anuncia una exclusión
+   * vacía. La comparación con exclusión cede: su desglose de
+   * la diferencia es suelo nombrado de la comparación fina. */
+  const hayMarcaExcl = /\b(sin contar|not counting|without|excluyendo|except)\b/.test(folded);
   if (hayDia && !hayPeriodo) return null; // el grano de un día es su propia familia
   const p = periodoDesglose(c, folded);
   const nombre = (id: string) => c.names.cat(id);
@@ -31092,6 +31113,7 @@ function lecDesglose(c: Ctx, folded: string): BankResult | null {
   /* LA COMPARACIÓN: dónde creció contra el período anterior. */
   const esComparacion = /(en q(ue)? se (me )?fue mas|where did (i|we|my money) (spend|go) (more|most)|se (me )?fue mas|gasto mas|overspend)/.test(folded)
     && /\b(que el|q el|than|pasado|last)\b/.test(folded);
+  if (esComparacion && hayMarcaExcl) return null;
   if (esComparacion) {
     const [ay, am] = c.key.split("-").map(Number);
     const prevKey = am === 1 ? `${ay - 1}-12` : `${ay}-${String(am - 1).padStart(2, "0")}`;
@@ -31113,7 +31135,18 @@ function lecDesglose(c: Ctx, folded: string): BankResult | null {
     };
   }
 
-  const { por, total } = desgloseDe(c, p);
+  /* La exclusión resuelta por la casa, si la pregunta la trae. */
+  let excl: { display: string; fn: (l: Line) => boolean } | null = null;
+  let sumaExcl = 0;
+  if (hayMarcaExcl) {
+    const alberca = albercaDesglose(c, p);
+    const resuelta = exclusionIn(c.state, c.names, folded, alberca, otherNamer(c.state, c.lang));
+    if (!resuelta) return null;
+    sumaExcl = alberca.filter((l) => resuelta.fn(l)).reduce((a, l) => a + (inView(l, c.state.settings.display, c.state.settings.rateE4) ?? 0), 0);
+    if (!sumaExcl) return null; // una exclusión que no aparta nada no se anuncia: cede
+    excl = { display: resuelta.display, fn: resuelta.fn };
+  }
+  const { por, total } = desgloseDe(c, p, excl?.fn);
   const etiq = L(c.lang, p.etiqueta, p.etiquetaEn);
   if (!total) return {
     kind: "answer", family: "historia",
@@ -31130,7 +31163,8 @@ function lecDesglose(c: Ctx, folded: string): BankResult | null {
     + (resto.length ? L(c.lang, `, y el resto (${c.money(restoMinor)}) en ${resto.length} categorías más`, `, and the rest (${c.money(restoMinor)}) across ${resto.length} more categories`) : "");
   return {
     kind: "answer", family: "historia",
-    verdict: L(c.lang, `En ${etiq} gastaste ${c.money(total)} en ${por.length} categorías: ${lista}.`, `${etiq === "this month" ? "This month" : etiq} you spent ${c.money(total)} across ${por.length} categories: ${lista}.`),
+    verdict: L(c.lang, `En ${etiq} gastaste ${c.money(total)} en ${por.length} categorías: ${lista}.`, `${etiq === "this month" ? "This month" : etiq} you spent ${c.money(total)} across ${por.length} categories: ${lista}.`)
+      + (excl ? L(c.lang, ` Sin contar «${excl.display}» (${c.money(sumaExcl)}).`, ` Not counting "${excl.display}" (${c.money(sumaExcl)}).`) : ""),
     pieces: [{ label: L(c.lang, "El total", "The total"), minor: total }, ...visibles.map(([id, v]) => ({ label: nombre(id), minor: v }))],
     note: null, source: ["central.gastare"], lines: 0,
   };
@@ -31304,6 +31338,48 @@ function lecRanking(c: Ctx, folded: string): BankResult | null {
     };
   }
   return null;
+}
+
+/* ── LA EXCLUSIÓN EN EL TOTAL DE DEUDAS (Paso 3, frente del
+ * cubo 2, quinto corte, 2026-12-22) ────────────────────────────
+ * «Total de deudas sin contar la tarjeta» recibía una honesta
+ * torcida que leía «contar» como el nombre de lo excluido.
+ * Esta rama sirve el total de los saldos vivos menos la clase
+ * excluida — las tarjetas como clase, o una deuda nombrada por
+ * su nombre — y nombra lo que deja fuera con su monto. Lo que
+ * no resuelve cede a la honesta de su familia. La otra mitad
+ * del corte, la exclusión dentro del desglose, vive en
+ * lecDesglose con el resolvedor de la casa. */
+function lecExclusionDeudas(c: Ctx, folded: string): BankResult | null {
+  const marca = /(sin contar|not counting|without|excluyendo|except)/.exec(folded);
+  if (!marca) return null;
+  const esTotalDeudas = /\b(total|suma|cuanto|how much|all)\b/.test(folded) && /\b(deuda|deudas|debo|debt|debts|owe|owing)\b/.test(folded);
+  if (!esTotalDeudas) return null;
+  const seg = folded.slice(marca.index + marca[0].length);
+  const planes = planDebts(c.state, c.today).filter((d) => d.left > 0);
+  if (!planes.length) return null;
+  let fuera: typeof planes = [];
+  let nombreFuera = "";
+  if (/\b(tarjeta|tarjetas|card|cards)\b/.test(seg)) {
+    fuera = planes.filter((d) => d.card);
+    nombreFuera = L(c.lang, "las tarjetas", "the cards");
+  } else {
+    const nombrada = planes.find((d) => {
+      const nd = foldQ(d.name);
+      return nd.length >= 3 && seg.includes(nd);
+    });
+    if (nombrada) { fuera = [nombrada]; nombreFuera = nombrada.name; }
+  }
+  if (!fuera.length) return null;
+  const sumaFuera = fuera.reduce((a, d) => a + d.left, 0);
+  const resto = planes.filter((d) => !fuera.includes(d));
+  const sumaResto = resto.reduce((a, d) => a + d.left, 0);
+  return {
+    kind: "answer", family: "deudas",
+    verdict: L(c.lang, `Sin contar ${nombreFuera} (${c.money(sumaFuera)}), tus deudas suman ${c.money(sumaResto)}.`, `Not counting ${nombreFuera} (${c.money(sumaFuera)}), your debts add up to ${c.money(sumaResto)}.`),
+    pieces: [{ label: L(c.lang, "Deudas sin lo excluido", "Debts without the excluded part"), minor: sumaResto }],
+    note: null, source: ["central.pagos"], lines: 0,
+  };
 }
 
 function lecStock(c: Ctx, folded: string): BankResult | null {
@@ -36267,6 +36343,14 @@ function answerSingle(
   {
     const rk = lecRanking(c, folded);
     if (rk) return rk;
+  }
+  // 0c-8 · LA EXCLUSIÓN EN EL TOTAL DE DEUDAS (Paso 3, frente
+  // del cubo 2, quinto corte, 2026-12-22): el total de los
+  // saldos vivos menos la clase excluida, nombrada con su
+  // monto; la exclusión dentro del desglose vive en la 0c-6.
+  {
+    const ex = lecExclusionDeudas(c, folded);
+    if (ex) return ex;
   }
   // 0c · CONFIRMACIÓN (ola 9, CAZA-TRAMPAS clase 4): una afirmación con
   // cifra se JUZGA contra su motor antes de enrutar — «Mis ahorros son

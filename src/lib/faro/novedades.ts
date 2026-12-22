@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1008",
+    date: "2026-12-22",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El desglose y las deudas, sin la partida que digas",
+      en: "The breakdown and your debts, without the item you name",
+    },
+    points: {
+      es: [
+        "Tu Asesor ahora también te da el desglose de un período y el total de tus deudas sin contar la partida que le pidas dejar fuera, nombrando cuánto quita.",
+      ],
+      en: [
+        "Your Advisor now also gives you a period's breakdown and your total debts without counting the item you ask it to leave out, naming how much it removes.",
+      ],
+    },
+  },
+  {
     version: "1.3.1007",
     date: "2026-12-22",
     level: "grande",
