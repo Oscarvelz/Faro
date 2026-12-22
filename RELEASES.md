@@ -7535,3 +7535,67 @@ respuesta verdadera de la base se pierde. Corrida de la casa
 7.785 pruebas, con solo los dos especímenes adjudicados de la
 base (captura882 y el «todo» de frontera), y el conteo de
 tipos en cero. Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1007 — LA LUZ DEL FARO EN REPOSO (ola de Inspiration, por orden de Oscar)
+
+Dos piezas de forma del Asesor, construidas en el banco de
+Inspiration (faro-luzquieta) sobre el árbol de la 1.3.1006 y
+aterrizadas por su mano con el visto de Oscar («Send it»,
+2026-12-22). La primera: la luz del faro queda quieta otra
+vez. Oscar la detiene sobre su propia orden del 2026-12-21
+que la había devuelto («make the faro light stop»): salen
+las tres asignaciones de la ceremonia de 9s (el giro a2-turn
+del haz, el destello a2-lampflash de la lámpara y el pulso
+a2-flash del halo) y salen sus tres @keyframes de
+advisor2.css, como en la quietud de la 931; la lámpara se
+dibuja encendida y el haz en su postura natural. La cerca
+de arte se re-fija por tercera vez con la historia entera
+escrita, y la hoja lleva la razón en su comentario. La
+segunda: el resplandor de la cifra corta de la torre en
+Tron. La cifra heredaba el halo cian de la regla general de
+la torre y el halo se mezclaba con el salmón de sus dígitos;
+ahora lleva su propia regla en tron.css con la luz blanca y
+tenue (0 0 12px al 28% y 0 0 30px al 10%), con la misma
+geometría y sin tocar la letra ni la cifra sana. Medido en
+el banco: las tres piezas computan sin animación y el haz
+conserva su postura en dos lecturas a tres segundos; la
+familia de pruebas del paquete, 33 de 33 (arte y haz), y la
+foto de la torre con su luz en reposo. Novedades: nota
+grande con el tema del Asesor, y las dos cercas del anuncio
+(captura385 y novedades346) re-fijadas a esta grande con su
+enmienda.
+
+## 1.3.1008 — LA EXCLUSIÓN DE PARTIDAS (Paso 3, frente del cubo 2, quinto corte)
+
+El quinto corte del frente del cubo 2, construido y medido en
+la silla del Constructor (acta ACTA-ASIENTO-EXCLUSION.md,
+árbol arbol-exclusion sobre el árbol del ranking) y compuesto
+en Canon: tres archivos con las huellas del acta (el ask2, la
+batería nueva 4 de 4 y el censo de ola12 con las dos
+clasificaciones debidas). La familia resultó más chica y más
+servida de lo que su nombre decía: el patrón estricto del
+censo trae 4 filas y la casa ya honraba la exclusión en los
+totales por su propio resolvedor; el corte es solo lo no
+servido. Dentro del desglose, el veto que cedía toda forma con
+marca de exclusión se retira: la exclusión se resuelve con el
+resolvedor de la casa contra la alberca del período, el
+desglose se sirve sin esas líneas y lo excluido se nombra con
+la fórmula de la casa («Sin contar «Renta» ($950)»: noviembre
+sin la renta suma $2,484.44, con Casa en $135.99); no resuelta,
+o apartando cero en el período, la pregunta cede entera:
+ninguna exclusión se anuncia sin excluir. Y una puerta nueva
+tras la del ranking sirve el total de deudas sin la clase
+excluida, nombrándola con su monto (sin las tarjetas: $6,315,
+con los $882 nombrados); lo que no resuelve cede a la honesta
+de su familia. El par de campo: exactamente las 4 filas de la
+familia de 4.939, todas ganancia, y ninguna otra fila se mueve.
+El acta del Constructor corrige además el registro del corte
+del ranking: la única falla de aquella corrida en su forma de
+suite era la acusación del censo contra su propio lector
+lecRanking sin clasificar, no el espécimen de la base; la
+clasificación debida viaja con este árbol junto a la de
+albercaDesglose, y la corrección queda escrita en su acta y en
+una nota al acta del ranking. Corrida de la casa: 7.789 pruebas; los únicos fallos son los
+dos especímenes adjudicados de la base (captura882 y el
+«todo» de frontera); el conteo de tipos cierra en 0.
+Novedades: nota menor con el tema del Asesor.
