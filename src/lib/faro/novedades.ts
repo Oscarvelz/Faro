@@ -50,6 +50,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1007",
+    date: "2026-12-22",
+    level: "grande",
+    topic: "asesor",
+    title: {
+      es: "La luz del faro, en reposo",
+      en: "The lighthouse light, at rest",
+    },
+    points: {
+      es: [
+        "La luz del faro de tu Asesor ya no gira: queda encendida y quieta, para que la página se sienta en calma.",
+        "Y cuando la cifra de la torre va en corto, su resplandor ahora es blanco y tenue, más suave de leer.",
+      ],
+      en: [
+        "Your Advisor's lighthouse light no longer turns: it stays lit and still, so the page feels calm.",
+        "And when the tower's figure runs short, its glow is now white and faint, softer to read.",
+      ],
+    },
+  },
+  {
     version: "1.3.1006",
     date: "2026-12-22",
     level: "menor",

@@ -250,6 +250,10 @@ html[data-theme="tron"] .lens-corner.is-cobro[aria-pressed="true"] { box-shadow:
 
 /* The lighthouse, Grid edition: a tower of light, Ares-red bands, orange lamp, teal beam. */
 [data-theme="tron"] .a2-tower-say strong { color: #f2fdff; text-shadow: 0 0 12px rgba(63, 214, 245, .7), 0 0 30px rgba(63, 214, 245, .3); }
+/* La cifra corta: su resplandor, tenue y blanco (Oscar, 2026-12-22:
+   el halo cian de la regla general se mezclaba con el salmón de los
+   dígitos; la letra no se toca, solo la luz que la rodea). */
+[data-theme="tron"] .a2-tower-say strong.bad { text-shadow: 0 0 12px rgba(255, 255, 255, .28), 0 0 30px rgba(255, 255, 255, .1); }
 /* The tower in the poster: dark gunmetal, edged in teal light, Ares-red bands, a teal beam. */
 [data-theme="tron"] .a2-tower-art { filter: none; }
 /* The teal glow sits on the tower only, so it never tints the amber beam.

@@ -176,7 +176,7 @@ describe("arte 216: lo que no se tocó", () => {
   });
 });
 
-describe("arte 218, revertido en la 931 y devuelto por Oscar el 2026-12-21: la luz se mueve otra vez", () => {
+describe("arte 218, revertido en la 931, devuelto el 2026-12-21 y detenido otra vez por Oscar el 2026-12-22: la luz quieta", () => {
   // RE-FIJADO 1.3.931: la 218 había devuelto el movimiento a la luz por
   // corrección de Oscar aprendida de Hark (el barrido cp-a2-turn, el
   // destello de la lámpara y el pulso del halo, con su ley de pausa).
@@ -193,22 +193,29 @@ describe("arte 218, revertido en la 931 y devuelto por Oscar el 2026-12-21: la l
   // (giro a2-turn, destello a2-lampflash, pulso a2-flash, 9s) vuelve
   // tal como vivía antes del retiro; la quietud se la queda el piso
   // de Tron. El barrido cp-a2-turn de la 218 NO vuelve: sigue muerto.
-  it("el barrido cp no existe en ninguna hoja, y el destello de la base volvió", () => {
+  // RE-FIJADO LA TERCERA VEZ (Oscar, 2026-12-22): «make the faro
+  // light stop» — la luz se detiene otra vez, sobre su propia orden
+  // de devolverla del día anterior. La ceremonia sale entera: sin
+  // asignaciones y sin sus tres @keyframes, como en la 931.
+  it("el barrido cp no existe en ninguna hoja, y la ceremonia de la base tampoco", () => {
     for (const css of [section, advisor2]) {
       assert.ok(!css.includes("@keyframes cp-a2-turn"), "el barrido volvió");
       assert.ok(!css.includes("animation: cp-a2-turn"), "el barrido volvió a asignarse");
     }
-    assert.ok(advisor2.includes("animation: a2-lampflash"), "el destello no volvió a asignarse");
+    assert.ok(!advisor2.includes("animation: a2-lampflash"), "el destello volvió a asignarse");
+    assert.ok(!advisor2.includes("@keyframes a2-lampflash"), "los keyframes del destello volvieron");
+    assert.ok(!advisor2.includes("@keyframes a2-turn"), "los keyframes del giro volvieron");
+    assert.ok(!advisor2.includes("@keyframes a2-flash"), "los keyframes del pulso volvieron");
   });
 
-  it("el haz, la lámpara y el halo de la base llevan su ceremonia de 9s", () => {
+  it("el haz, la lámpara y el halo de la base se dibujan quietos, tal como se pintan", () => {
     const beam = advisor2.slice(advisor2.indexOf(".a2-beam {"), advisor2.indexOf("}", advisor2.indexOf(".a2-beam {")));
     const lamp = advisor2.slice(advisor2.indexOf(".a2-lamp {"), advisor2.indexOf("}", advisor2.indexOf(".a2-lamp {")));
     const halo = advisor2.slice(advisor2.indexOf(".a2-halo {"), advisor2.indexOf("}", advisor2.indexOf(".a2-halo {")));
-    assert.ok(beam.includes("animation: a2-turn 9s"), "el haz no gira");
-    assert.ok(lamp.includes("animation: a2-lampflash 9s"), "la lámpara no destella");
-    assert.ok(halo.includes("animation: a2-flash 9s"), "el halo no pulsa");
-    assert.ok(advisor2.includes("movimiento del faro en el asesor con su luz"), "la razón de Oscar salió de la hoja");
+    assert.ok(!beam.includes("animation:"), "el haz se mueve");
+    assert.ok(!lamp.includes("animation:"), "la lámpara se mueve");
+    assert.ok(!halo.includes("animation:"), "el halo se mueve");
+    assert.ok(advisor2.includes("make the faro light"), "la razón de Oscar salió de la hoja");
   });
 
   it("el halo sigue ido (es pintura de la 216, no movimiento) y el haz de la ruta nunca se movió", () => {
