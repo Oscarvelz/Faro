@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.993",
+    date: "2026-12-21",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor avisa si un pago fijo del mes que viene no cabe",
+      en: "The Advisor warns you when a fixed payment next month does not fit",
+    },
+    points: {
+      es: [
+        "Tu Asesor ahora avisa cuando un pago fijo del mes que viene no cabe en lo que te queda: la renta, las suscripciones, las remesas de siempre, el mínimo de tus tarjetas y la cuota de tu préstamo, cada uno con su monto y su fecha.",
+      ],
+      en: [
+        "Your Advisor now warns you when a fixed payment next month does not fit in what you have left: rent, subscriptions, your regular remittances, your cards' minimums and your loan payment, each with its amount and its date.",
+      ],
+    },
+  },
+  {
     version: "1.3.992",
     date: "2026-12-21",
     level: "grande",

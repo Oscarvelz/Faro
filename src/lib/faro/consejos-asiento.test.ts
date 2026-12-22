@@ -119,9 +119,13 @@ describe("consejos-asiento · el parque sobre el libro de prueba", () => {
       /* En este árbol la extensión del universo sirve
        * detrás de los cinco en el mismo campo: la
        * primera frase es la de los cinco y el campo
-       * entero se fija en la batería de la extensión. */
+       * entero se fija en la batería de la extensión.
+       * ENMIENDA 1.3.993: el programa sin saldo añade
+       * sus 19 frases del censo de diciembre contra el
+       * libre negativo de este libro: el campo entero
+       * pasa de 8 a 27. */
       assert.equal(r.consejos?.[0], "Alimentos va pasada de su presupuesto: gastaste 542.50 de un tope de 500, 42.50 por encima, el 108.50 por ciento.");
-      assert.equal((r.consejos ?? []).length, 8);
+      assert.equal((r.consejos ?? []).length, 27);
     }
   });
 });

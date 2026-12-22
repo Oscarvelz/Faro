@@ -33813,7 +33813,7 @@ function conSombraUniverso(r: BankResult, state: LedgerState, key: string, today
      * diferencia sin explicar que la extensión junta
      * desde el 2026-12-21: la cuenta de los siete solos
      * tragaba el consejo nuevo cuando era el único */
-    if (sombra.disparados === 0 && sombra.diferenciaSinExplicar === 0) return { ...r, sombraUniverso: sombra };
+    if (sombra.disparados === 0 && sombra.diferenciaSinExplicar === 0 && sombra.programaSinSaldo === 0) return { ...r, sombraUniverso: sombra };
     const previas = "consejos" in r && Array.isArray(r.consejos) ? r.consejos : [];
     return { ...r, sombraUniverso: sombra, consejos: [...previas, ...sombra.voces] };
   } catch {

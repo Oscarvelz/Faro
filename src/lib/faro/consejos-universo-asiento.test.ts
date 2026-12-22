@@ -30,7 +30,11 @@ describe("consejos-universo-asiento · la extensión sobre el libro de prueba", 
     assert.equal(sombra.tarjetaConSaldoAFavor, 0);
     assert.equal(sombra.faltas, 0);
     assert.equal(sombra.voces[0], "Estás gastando en Casa sin presupuesto: llevas 1,085.99.");
-    assert.equal(sombra.voces.length, 7);
+    /* ENMIENDA 1.3.993: tras las siete voces viajan las
+     * 19 del programa sin saldo (sombra.programaSinSaldo):
+     * las voces del campo pasan de 7 a 26; los disparados
+     * de la extensión quedan en 7, como arriba. */
+    assert.equal(sombra.voces.length, 26);
   });
 
   test("el servicio conjunto: primero los cinco, después la extensión, en un solo campo", () => {
@@ -39,7 +43,9 @@ describe("consejos-universo-asiento · la extensión sobre el libro de prueba", 
     const r = answerBankQuestion(state, KEY_PRUEBA, "es", names, "¿cuánto gasté en alimentos este mes?", null as never, HOY_PRUEBA);
     assert.equal(r.kind, "answer");
     if (r.kind === "answer") {
-      assert.equal((r.consejos ?? []).length, 8);
+      /* ENMIENDA 1.3.993: el campo entero pasa de 8 a 27
+       * con las 19 frases del programa sin saldo. */
+      assert.equal((r.consejos ?? []).length, 27);
       assert.equal(r.consejos?.[0], "Alimentos va pasada de su presupuesto: gastaste 542.50 de un tope de 500, 42.50 por encima, el 108.50 por ciento.");
       assert.equal(r.consejos?.[1], "Estás gastando en Casa sin presupuesto: llevas 1,085.99.");
       assert.equal(r.sombraUniverso?.disparados, 7);

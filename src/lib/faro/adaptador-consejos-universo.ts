@@ -35,13 +35,19 @@
  * favor no dispara hasta que el dato exista). Y lo que
  * el mapa de la pieza dejó con hueco nombrado NO sube
  * hasta que su hueco se produce en casa: el ritmo de
- * gasto espera la ley de su umbral firmada y el
- * programa sin cobertura espera una pieza que lo
- * proyecte. La meta sin movimiento se juntó en el
- * asiento del parque y la diferencia de la
- * reconciliación se junta aquí, con la proyección que
- * el asiento declaró por escrito (ver
- * proyectarReconciliacion en este archivo).
+ * gasto espera la ley de su umbral firmada. La meta
+ * sin movimiento se juntó en el asiento del parque y
+ * la diferencia de la reconciliación se junta aquí,
+ * con la proyección que el asiento declaró por
+ * escrito (ver proyectarReconciliacion en este
+ * archivo). El programa sin saldo que lo cubra se
+ * junta también aquí desde el asiento de 2026-12-21:
+ * el cálculo de proyección construido en casa y
+ * certificado por el Corredor (proyeccion-programa/)
+ * corre sobre el libro y el consejo sellado
+ * (consejos/programa-sin-saldo/) lo consume en la
+ * proyección que este asiento declara en
+ * proyectarVistaPrograma.
  *
  * La extensión viaja en su propia versión, detrás de
  * la subida de los cinco, medida antes de servir
@@ -64,6 +70,9 @@ import { reconciliar } from "./reconciliacion/reconciliacion.ts";
 import type { Linea as LineaReconciliacion, Tasa as TasaReconciliacion } from "./reconciliacion/tipos.ts";
 import { evaluarDiferencia, fraseDiferencia } from "./consejos/diferencia-reconciliacion/index.ts";
 import type { ReconciliacionVista } from "./consejos/diferencia-reconciliacion/index.ts";
+import { proyectarProgramas } from "./proyeccion-programa/index.ts";
+import { evaluarProgramasSinSaldo, fraseProgramaSinSaldo } from "./consejos/programa-sin-saldo/index.ts";
+import type { VistaProgramaSinSaldo } from "./consejos/programa-sin-saldo/index.ts";
 
 export type SombraUniverso = {
   disparados: number;
@@ -75,6 +84,7 @@ export type SombraUniverso = {
   metaCumplida: number;
   tarjetaConSaldoAFavor: number;
   diferenciaSinExplicar: number;
+  programaSinSaldo: number;
   faltas: number;
   voces: string[];
 };
@@ -320,6 +330,22 @@ export function universoSombra(
   const diferencia = evaluarDiferencia(vistaReconciliacion);
   const vocesDiferencia = diferencia.consejos.map((x) => fraseDiferencia(x, lang));
 
+  /* EL PROGRAMA QUE VIENE SIN SALDO QUE LO CUBRA
+   * (territorio ❄️, asiento del Constructor,
+   * 2026-12-21): el cálculo de proyección certificado
+   * (proyeccion-programa/, construido en casa y
+   * certificado por el Corredor con su examen entero)
+   * corre sobre el libro y el consejo sellado
+   * (consejos/programa-sin-saldo/,
+   * duet/programa-sin-saldo-v1) lo consume en la
+   * proyección de proyectarVistaPrograma; sus frases
+   * cierran las voces de la extensión y su cuenta va
+   * en la sombra. El banco de precisión de Grok contra
+   * el consejo quedó sellado en la silla del Juez ❄️
+   * (19 filas, 46 figuras, veredictos 25 de 25). */
+  const programa = evaluarProgramasSinSaldo(proyectarVistaPrograma(state, hoy));
+  const vocesPrograma = programa.consejos.map((x) => fraseProgramaSinSaldo(x, lang));
+
   return {
     sombra: {
       disparados: c.disparados,
@@ -331,9 +357,39 @@ export function universoSombra(
       metaCumplida: c.metaCumplida,
       tarjetaConSaldoAFavor: c.tarjetaConSaldoAFavor,
       diferenciaSinExplicar: diferencia.conteos.disparados,
+      programaSinSaldo: programa.conteos.disparados,
       faltas: resultado.faltas.length,
-      voces: [...resultado.consejos.map((x) => fraseConsejoUniverso(x as never, lang)), ...vocesDiferencia],
+      voces: [...resultado.consejos.map((x) => fraseConsejoUniverso(x as never, lang)), ...vocesDiferencia, ...vocesPrograma],
     },
     resultado,
+  };
+}
+
+/* LA PROYECCIÓN DE LA VISTA DEL PROGRAMA (la forma de
+ * este asiento): la salida del cálculo certificado se
+ * lleva a la vista que el consejo sellado declara, sin
+ * tocar una cifra. El libre viaja como monto con su
+ * moneda, la de exhibición del libro; cada programa
+ * viaja con su nombre, su clase, su monto, su fecha y
+ * su veredicto; la falta de tasa viaja con el nombre
+ * del programa. Cuando el libre no se compone, ningún
+ * programa trae veredicto en el cálculo y la vista lo
+ * sostiene como la forma manda: la lista viaja vacía
+ * y la falta del libre viaja nombrada — la ausencia se
+ * lee como ausencia, nunca como cobertura. */
+function proyectarVistaPrograma(state: LedgerState, hoy: string): VistaProgramaSinSaldo {
+  const calculo = proyectarProgramas(state, hoy);
+  return {
+    libre: calculo.libre === null ? null : { monto: calculo.libre, moneda: calculo.moneda },
+    programas: calculo.libre === null ? [] : calculo.programas.map((p) => ({
+      nombre: p.nombre,
+      clase: p.clase,
+      monto: p.monto,
+      fecha: p.fecha,
+      veredicto: p.veredicto ?? "cubierto",
+    })),
+    faltas: calculo.faltas.map((f) => f.dato === "tasa"
+      ? { dato: "tasa" as const, nombre: f.programa ?? "" }
+      : { dato: "libre" as const }),
   };
 }
