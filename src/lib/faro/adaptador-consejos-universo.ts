@@ -33,12 +33,15 @@
  * libro hasta que el dato exista) y sin día de corte
  * declarado no hay tarjetas en la vista (el saldo a
  * favor no dispara hasta que el dato exista). Y lo que
- * el mapa de la pieza dejó con hueco nombrado NO sube:
- * el ritmo de gasto espera la ley de su umbral firmada,
- * la meta sin movimiento espera la fecha del último
- * apartado en la salida del lector, la diferencia de
- * la reconciliación espera su proyección, y el programa
- * sin cobertura espera una pieza que lo proyecte.
+ * el mapa de la pieza dejó con hueco nombrado NO sube
+ * hasta que su hueco se produce en casa: el ritmo de
+ * gasto espera la ley de su umbral firmada y el
+ * programa sin cobertura espera una pieza que lo
+ * proyecte. La meta sin movimiento se juntó en el
+ * asiento del parque y la diferencia de la
+ * reconciliación se junta aquí, con la proyección que
+ * el asiento declaró por escrito (ver
+ * proyectarReconciliacion en este archivo).
  *
  * La extensión viaja en su propia versión, detrás de
  * la subida de los cinco, medida antes de servir
@@ -54,6 +57,13 @@ import type { Linea as LineaCorte } from "./corte/index.ts";
 import { evaluarUniverso } from "./consejos-universo/index.ts";
 import type { ResultadoUniverso } from "./consejos-universo/index.ts";
 import { fraseConsejoUniverso } from "./consejos-universo/index.ts";
+import { roleOf } from "./engine.ts";
+import { loansOf } from "./loans.ts";
+import { lentOf } from "./debts.ts";
+import { reconciliar } from "./reconciliacion/reconciliacion.ts";
+import type { Linea as LineaReconciliacion, Tasa as TasaReconciliacion } from "./reconciliacion/tipos.ts";
+import { evaluarDiferencia, fraseDiferencia } from "./consejos/diferencia-reconciliacion/index.ts";
+import type { ReconciliacionVista } from "./consejos/diferencia-reconciliacion/index.ts";
 
 export type SombraUniverso = {
   disparados: number;
@@ -64,6 +74,7 @@ export type SombraUniverso = {
   integridadDelLibro: number;
   metaCumplida: number;
   tarjetaConSaldoAFavor: number;
+  diferenciaSinExplicar: number;
   faltas: number;
   voces: string[];
 };
@@ -76,6 +87,154 @@ function finDeMes(hoy: string): string {
 
 function fechaDe(l: Line): string {
   return l.bookedOn && l.bookedOn.startsWith(l.monthKey) ? l.bookedOn.slice(0, 10) : `${l.monthKey}-01`;
+}
+
+/* LA PROYECCIÓN DE LA RECONCILIACIÓN (la forma que
+ * esta silla declaró por escrito el 2026-12-21,
+ * FORMA-PROYECCION-RECONCILIACION, leída y asentada
+ * por el Juez ❄️ en su registro del territorio):
+ * del libro de la app a la vista que el consejo de
+ * la diferencia sin explicar consume. El período es
+ * el mes en curso (desde el día 1 hasta hoy) y la
+ * moneda de reporte es la de exhibición del libro.
+ *
+ * - Cada línea se proyecta a la Linea del módulo con
+ *   su tasa propia cuando la guarda (srcMinor y
+ *   srcCurrency: lo que salió de la cuenta en su
+ *   moneda), redondeada a seis decimales, la forma
+ *   que el módulo acepta.
+ * - El traspaso de una sola moneda viaja como un
+ *   mover con sus dos puntas; el de moneda cruzada
+ *   viaja como dos piernas huérfanas firmadas por su
+ *   dirección («salida a», «entrada de»), la lectura
+ *   D-2 del módulo, porque la entrada exacta es el
+ *   amountMinor guardado y no una conversión
+ *   re-redondeada. El traspaso sin las dos puntas
+ *   nombradas no se proyecta, la abstención del
+ *   auditor.
+ * - Las tasas de cierre y de apertura salen de las
+ *   tasas propias guardadas en las líneas (la última
+ *   hasta la fecha; para la apertura, la última
+ *   anterior al período) y, a falta de línea, de la
+ *   tasa del libro (rateE4) para el par USD/NIO.
+ *   Ninguna tasa se inventa: sin ninguna, la opción
+ *   no viaja y la falta del módulo nombra el dato.
+ * - A la vista entra solo la posición con efecto no
+ *   nulo y distinto de cero, con sus cifras tal como
+ *   el módulo las compone; la posición sin efecto
+ *   porque le falta su tasa no entra y su falta de
+ *   posición viaja en su lugar. Sin bimoneda, la
+ *   vista viaja vacía y se lee como ausencia. */
+function tasaPropiaDe(l: Line): TasaReconciliacion | null {
+  if (!l.srcCurrency || !l.srcMinor || l.srcCurrency === l.currency) return null;
+  const tasa = Math.round((l.amountMinor / l.srcMinor) * 1e6) / 1e6;
+  if (!(tasa > 0)) return null;
+  return { de: l.srcCurrency, a: l.currency, tasa };
+}
+
+function proyectarReconciliacion(
+  state: LedgerState,
+  hoy: string,
+  nombreDe: (id: string) => string,
+): ReconciliacionVista {
+  const reporte = state.settings.display;
+  const desde = `${hoy.slice(0, 7)}-01`;
+  const hasta = hoy;
+  const lineas: LineaReconciliacion[] = [];
+  const prestamos = new Map(loansOf(state).map((l) => [l.id, l]));
+  const dados = new Map(lentOf(state).map((l) => [l.id, l]));
+  const meses = state.months ?? {};
+  for (const key of Object.keys(meses)) {
+    for (const l of meses[key]?.lines ?? []) {
+      if (!l) continue;
+      const fecha = fechaDe(l);
+      const nota = [l.concept, l.note].filter((s) => s && s.trim()).join(" ");
+      const propia = tasaPropiaDe(l);
+      const tasas = propia ? [propia] : undefined;
+      if (l.xfer) {
+        const origen = l.sourceId ? nombreDe(l.sourceId) : "";
+        const destino = l.cardId ? nombreDe(l.cardId) : "";
+        if (!origen || !destino) continue;
+        if (l.srcCurrency && l.srcMinor && l.srcCurrency !== l.currency) {
+          lineas.push({ id: l.id, fecha, tipo: "mover", monto: l.srcMinor / 100, moneda: l.srcCurrency, cuenta: origen, nota: `${nota} salida a ${destino}`.trim(), tasas });
+          lineas.push({ id: l.id, fecha, tipo: "mover", monto: l.amountMinor / 100, moneda: l.currency, cuenta: destino, nota: `${nota} entrada de ${origen}`.trim(), tasas });
+        } else {
+          lineas.push({ id: l.id, fecha, tipo: "mover", monto: l.amountMinor / 100, moneda: l.currency, monedaHacia: l.currency, cuenta: origen, hacia: destino, nota, tasas });
+        }
+        continue;
+      }
+      if (!l.active) continue;
+      if (l.loanId && prestamos.has(l.loanId)) {
+        lineas.push({ id: l.id, fecha, tipo: "abono", monto: l.amountMinor / 100, moneda: l.currency, cuenta: prestamos.get(l.loanId)!.lender, nota, tasas });
+        continue;
+      }
+      if (l.lentId && dados.has(l.lentId)) {
+        lineas.push({ id: l.id, fecha, tipo: "abono", monto: l.amountMinor / 100, moneda: l.currency, cuenta: dados.get(l.lentId)!.person, nota, tasas });
+        continue;
+      }
+      let tipo = "gasto";
+      if (l.kind.startsWith("income")) tipo = "ingreso";
+      else if (roleOf(state.structure, l.categoryId) === "savings") tipo = "ahorro";
+      lineas.push({ id: l.id, fecha, tipo, monto: l.amountMinor / 100, moneda: l.currency, cuenta: l.sourceId ? nombreDe(l.sourceId) : "", nota, tasas });
+    }
+  }
+  for (const p of prestamos.values()) {
+    lineas.push({ fecha: p.takenOn, tipo: "deuda", monto: p.amountMinor / 100, moneda: p.currency, cuenta: p.lender, nota: p.note || "prestamo" });
+  }
+  for (const d of dados.values()) {
+    lineas.push({ fecha: d.startedOn, tipo: "prestamo", monto: d.amountMinor / 100, moneda: d.currency, cuenta: d.person, nota: d.note || "prestamo" });
+  }
+
+  const ajenas = new Set<string>();
+  for (const l of lineas) if (l.moneda !== reporte) ajenas.add(l.moneda);
+  const tasasHasta = (limite: string, anterior: boolean): TasaReconciliacion[] => {
+    const out: TasaReconciliacion[] = [];
+    for (const m of ajenas) {
+      let mejor: { fecha: string; tasa: TasaReconciliacion } | null = null;
+      for (const l of lineas) {
+        if (anterior ? l.fecha >= limite : l.fecha > limite) continue;
+        for (const t of l.tasas ?? []) {
+          if ((t.de === m && t.a === reporte) || (t.de === reporte && t.a === m)) {
+            if (!mejor || l.fecha >= mejor.fecha) mejor = { fecha: l.fecha, tasa: t };
+          }
+        }
+      }
+      if (mejor) out.push(mejor.tasa);
+      else if (state.settings.rateE4 > 0 && ((reporte === "USD" && m === "NIO") || (reporte === "NIO" && m === "USD"))) {
+        out.push({ de: "USD", a: "NIO", tasa: state.settings.rateE4 / 10000 });
+      }
+    }
+    return out;
+  };
+  const tasasCierre = tasasHasta(hasta, false);
+  const tasasApertura = tasasHasta(desde, true);
+
+  const r = reconciliar(lineas, {
+    moneda: reporte, desde, hasta,
+    ...(tasasCierre.length ? { tasasCierre } : {}),
+    ...(tasasApertura.length ? { tasasApertura } : {}),
+  });
+  if (!r.bimoneda) return { moneda: reporte, desde, hasta, posiciones: [], faltas: [] };
+  const posiciones: ReconciliacionVista["posiciones"][number][] = [];
+  for (const c of r.cuentas) {
+    for (const p of c.posiciones) {
+      if (p.efectoCambiario && p.efectoCambiario.monto !== 0) {
+        posiciones.push({
+          cuenta: c.cuenta, moneda: p.moneda, efecto: p.efectoCambiario.monto,
+          saldoFinal: p.saldoFinal.monto, tasaApertura: p.tasaApertura, tasaCierre: p.tasaCierre,
+          completa: p.completa, movimientos: p.movimientos,
+        });
+      }
+    }
+  }
+  const faltas: ReconciliacionVista["faltas"][number][] = [];
+  for (const f of r.faltas) {
+    if (f.linea !== null) continue;
+    if (f.dato !== "tasa_cierre" && f.dato !== "tasa_apertura") continue;
+    const ajena = (f.par ?? "").split("→").find((x) => x && x !== reporte) ?? "";
+    faltas.push({ cuenta: f.cuenta, moneda: ajena, dato: f.dato });
+  }
+  return { moneda: reporte, desde, hasta, posiciones, faltas };
 }
 
 export function universoSombra(
@@ -145,6 +304,22 @@ export function universoSombra(
     hallazgos: hallazgosVista, lineas: lineasVista, metas, tarjetas,
   });
   const c = resultado.conteos;
+
+  /* LA DIFERENCIA SIN EXPLICAR DE LA RECONCILIACIÓN
+   * (territorio ❄️, asiento del Constructor,
+   * 2026-12-21): el módulo de la reconciliación
+   * (reconciliacion/, duet/reconciliacion-v2 sellado)
+   * corre sobre la proyección que esta silla declaró
+   * y el consejo sellado (consejos/diferencia-
+   * reconciliacion/, duet/diferencia-reconciliacion-v1)
+   * lo consume; sus frases cierran las voces de la
+   * extensión y su cuenta va en la sombra. El banco
+   * de precisión de Grok contra el consejo quedó
+   * sellado en la silla del Juez (18 de 18). */
+  const vistaReconciliacion = proyectarReconciliacion(state, hoy, nombreDe);
+  const diferencia = evaluarDiferencia(vistaReconciliacion);
+  const vocesDiferencia = diferencia.consejos.map((x) => fraseDiferencia(x, lang));
+
   return {
     sombra: {
       disparados: c.disparados,
@@ -155,8 +330,9 @@ export function universoSombra(
       integridadDelLibro: c.integridadDelLibro,
       metaCumplida: c.metaCumplida,
       tarjetaConSaldoAFavor: c.tarjetaConSaldoAFavor,
+      diferenciaSinExplicar: diferencia.conteos.disparados,
       faltas: resultado.faltas.length,
-      voces: resultado.consejos.map((x) => fraseConsejoUniverso(x as never, lang)),
+      voces: [...resultado.consejos.map((x) => fraseConsejoUniverso(x as never, lang)), ...vocesDiferencia],
     },
     resultado,
   };

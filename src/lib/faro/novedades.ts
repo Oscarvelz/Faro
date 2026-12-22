@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.990",
+    date: "2026-12-21",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor señala la diferencia sin explicar de tus cuentas en dos monedas",
+      en: "The Advisor flags the unexplained difference in your two-currency accounts",
+    },
+    points: {
+      es: [
+        "Si guardas dinero en dos monedas y el movimiento de la tasa deja una diferencia que tus movimientos no explican, el Asesor te la señala en sus consejos, con la cuenta y la cifra.",
+      ],
+      en: [
+        "If you keep money in two currencies and the rate's movement leaves a difference your movements do not explain, the Advisor flags it in its advice, with the account and the figure.",
+      ],
+    },
+  },
+  {
     version: "1.3.989",
     date: "2026-12-21",
     level: "menor",
