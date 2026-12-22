@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.995",
+    date: "2026-12-22",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El cálculo de tus pagos fijos lee cada fecha con la regla de la casa",
+      en: "The fixed-payment calculation reads every date the house way",
+    },
+    points: {
+      es: [
+        "Por dentro: si a una línea de un pago fijo le faltara su fecha de asiento, el cálculo usa el primer día de su mes, como manda la regla de la casa, en vez de detenerse. Tus cifras no cambian.",
+      ],
+      en: [
+        "Inside: if a fixed payment's line were missing its booked date, the calculation uses the first day of its month, as the house rule commands, instead of stopping. Your figures do not change.",
+      ],
+    },
+  },
+  {
     version: "1.3.994",
     date: "2026-12-22",
     level: "menor",

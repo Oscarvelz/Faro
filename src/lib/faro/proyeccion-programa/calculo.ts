@@ -50,6 +50,23 @@ import type {
   VistaProyeccion,
 } from "./tipos.ts";
 
+/** La fecha de una línea: su bookedOn, y solo cuando
+ * falta, el día 1 de su mes (el relleno de la regla de
+ * la casa). El tipo declara bookedOn opcional: una
+ * línea legada sin él no rompe el cálculo (cura en la
+ * fuente asentada el 2026-12-22, a la nota de Canon
+ * sobre la 1.3.993). La cura guarda SOLO el hueco: la
+ * lectura del bookedOn presente queda como el cálculo
+ * certificado la midió. (El nombre es fechaLinea
+ * porque proyectarProgramas ya trae su propio fechaDe
+ * local, el que compone la fecha de un día; la primera
+ * versión de esta cura lo pisó por colisión de nombre
+ * y la batería del censo la cazó: 22 programas con
+ * días NaN contra los 19 certificados.) */
+function fechaLinea(l: Line): string {
+  return l.bookedOn ?? `${l.monthKey}-01`;
+}
+
 function aMayores(minor: number): number {
   return Math.round(minor) / 100;
 }
@@ -91,20 +108,8 @@ function ultimoDiaDelMes(mes: string): number {
   return new Date(Date.UTC(y, m, 0)).getUTCDate();
 }
 
-/* ENMIENDA DE CANON (1.3.993), solo de tipos: las
- * instancias de una serie o de un préstamo nacen del
- * motor de programas y del asentador de préstamos, que
- * siempre escriben su bookedOn; el tipo de la casa lo
- * declara opcional para el resto de las líneas. Este
- * alias estrecha el tipo donde el módulo agrupa sus
- * instancias, sin tocar el cálculo certificado ni su
- * corrida. La arista latente (una línea de serie sin
- * bookedOn lanzaría al comparar) queda declarada al
- * Constructor para su cura en la fuente. */
-type LineaDeSerie = Line & { bookedOn: string };
-
 interface Serie {
-  instancias: LineaDeSerie[];
+  instancias: Line[];
   /** Cada mes desde la primera instancia hasta el mes
    * en curso trae instancia, sin huecos. */
   sinHuecos: boolean;
@@ -112,15 +117,15 @@ interface Serie {
   montoConstante: { minor: number; moneda: string } | null;
 }
 
-function leerSerie(instancias: LineaDeSerie[], mesEnCurso: string): Serie {
-  const ordenadas = [...instancias].sort((a, b) => a.bookedOn.localeCompare(b.bookedOn));
+function leerSerie(instancias: Line[], mesEnCurso: string): Serie {
+  const ordenadas = [...instancias].sort((a, b) => fechaLinea(a).localeCompare(fechaLinea(b)));
   const meses = new Set(ordenadas.map((l) => l.monthKey));
   const primera = ordenadas[0].monthKey;
   const sinHuecos =
     meses.size === ordenadas.length &&
     meses.size === mesesEntre(primera, mesEnCurso) &&
     ordenadas[ordenadas.length - 1].monthKey === mesEnCurso;
-  const dias = new Set(ordenadas.map((l) => Number(l.bookedOn.slice(8, 10))));
+  const dias = new Set(ordenadas.map((l) => Number(fechaLinea(l).slice(8, 10))));
   const montos = new Set(ordenadas.map((l) => `${l.amountMinor}|${l.currency}`));
   return {
     instancias: ordenadas,
@@ -176,34 +181,34 @@ export function proyectarProgramas(state: LedgerState, hoy: string): VistaProyec
 
   /* LAS SERIES DEL LIBRO, agrupadas por su serie; las
    * líneas de abono de un préstamo van por su préstamo. */
-  const porSerie = new Map<string, LineaDeSerie[]>();
-  const porPrestamo = new Map<string, LineaDeSerie[]>();
+  const porSerie = new Map<string, Line[]>();
+  const porPrestamo = new Map<string, Line[]>();
   const meses = state.months ?? {};
   for (const key of Object.keys(meses)) {
     for (const l of meses[key]?.lines ?? []) {
       if (!l || !l.active || l.xfer) continue;
       if (l.loanId) {
         const arr = porPrestamo.get(l.loanId) ?? [];
-        arr.push(l as LineaDeSerie);
+        arr.push(l);
         porPrestamo.set(l.loanId, arr);
       } else if (l.seriesId) {
         const arr = porSerie.get(l.seriesId) ?? [];
-        arr.push(l as LineaDeSerie);
+        arr.push(l);
         porSerie.set(l.seriesId, arr);
       }
     }
   }
 
   for (const [, instancias] of porSerie) {
-    const ultima = instancias.reduce((a, b) => (a.bookedOn >= b.bookedOn ? a : b));
+    const ultima = instancias.reduce((a, b) => (fechaLinea(a) >= fechaLinea(b) ? a : b));
     const esAhorro = roleOf(state.structure, ultima.categoryId) === "savings";
     if (esAhorro) continue; /* el apartado no es programa */
     const serie = leerSerie(instancias, mesEnCurso);
     /* La serie anual del regalo: instancias en un mismo
      * mes y día, en años consecutivos, monto constante;
      * proyecta solo cuando su mes es el de proyección. */
-    const mesesDeSerie = new Set(instancias.map((l) => l.bookedOn.slice(5, 7)));
-    const diasDeSerie = new Set(instancias.map((l) => l.bookedOn.slice(8, 10)));
+    const mesesDeSerie = new Set(instancias.map((l) => fechaLinea(l).slice(5, 7)));
+    const diasDeSerie = new Set(instancias.map((l) => fechaLinea(l).slice(8, 10)));
     const montosDeSerie = new Set(instancias.map((l) => `${l.amountMinor}|${l.currency}`));
     const esRegalo =
       (ultima.categoryId ?? "").includes("familia") ||
@@ -264,7 +269,7 @@ export function proyectarProgramas(state: LedgerState, hoy: string): VistaProyec
       faltas.push({ dato: "tasa", programa: ultima.concept, detalle: `la cuota declarada es en ${serie.montoConstante.moneda} y el libro no guarda su tasa` });
       continue;
     }
-    const dia = prestamo.dueDay ?? serie.diaConstante ?? Number(ultima.bookedOn.slice(8, 10));
+    const dia = prestamo.dueDay ?? serie.diaConstante ?? Number(fechaLinea(ultima).slice(8, 10));
     agregar({ nombre: ultima.concept, clase: "cuota", monto, fecha: fechaDe(dia), dia });
   }
 
