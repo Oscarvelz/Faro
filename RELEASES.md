@@ -7357,3 +7357,40 @@ Corrida de la casa: 7.689 pruebas (la batería del ritmo sobre la copia, 5 de 5)
 El primer corte del Paso 3 del Plan de los dos círculos, SALDOS, construido y medido en la silla del Constructor sobre la base 1.3.1000 (acta ACTA-ASIENTO-SALDOS) y compuesto en Canon archivo por archivo contra sus huellas, todas iguales. La pieza: el lector de saldos sellado en el Círculo ❄️ entra byte por byte en src/lib/faro/saldos/ con su banco de precisión (19 filas, 76 cifras, cruzadas 19 de 19); la forma del libro gana las lecturas de cuenta (AccountSnap y LedgerState.accountSnaps, sin migración: la ausencia del campo es la ausencia del destino, y la puerta de carga las valida ligeras); el adaptador proyecta la vista de cuenta con su abstención declarada (el principal de un préstamo no entra, porque el libro no nombra la cuenta que recibió ese dinero); la puerta «Anotar saldo» vive en el editor de la cuenta con origen manual y la fila de la cuenta nombra su lectura vigente (la ruta de la foto, con su origen shot, queda nombrada como la pieza que sigue, no construida en este corte); y el Asesor sirve el saldo declarado por su puerta temprana con la cita exacta de cada cifra, bajo la ley del lector: jamás se sirve como declarado un saldo que solo sale de sumar movimientos, y la diferencia se dice con su signo y no se corrige. Medidas del acta: bancos 9 de 9 y 19 de 19, conjunto de la pieza 18 de 18, par de campo contra la base pura 0 filas distintas de 4.939 (sobre el libro de prueba, que no guarda lecturas, el destino no existe y nada cambia); en Canon, el grupo de la pieza y de los censos enmendados corre 190 de 190 y el conteo de tipos cierra en 0. El tema nuevo del Manual, «Saldo declarado», trae los censos enmendados que el acta declara (manualejemplos275, modos-ola5, modos-ola6, modos299 y la receta de la puerta en modos-ola19). La medida de cierre del corte corre en la silla del Corredor sobre este árbol vivo.
 
 Corrida de la casa: 7.707 pruebas; los únicos fallos son los dos especímenes adjudicados de la base (captura882 y el «todo» de frontera); el conteo de tipos cierra en 0. El espécimen que la suite de una sola corrida del Constructor acusó en modos-ola12 (proyectarProgramas sin clasificar) no se reproduce en la corrida por trozos de la casa, y su propia verificación lo halla igual sobre la base pura: deuda de la base en su forma de corrida, no de este corte. La corrida cazó además la segunda trampa del parche de cuatro dígitos: la cerca 385 construía su expectativa ordenando las versiones como texto; la aplicación ordena por su ley numérica en todas partes y la trampa vivía solo en esa expectativa, curada en Canon con su enmienda fechada (la primera, en la cerca 858, quedó curada en la 1.3.1000).
+
+## 1.3.1002 — LA RUTA DE LA FOTO (segundo corte del Paso 3)
+
+El segundo corte del Paso 3, construido y medido en la silla del
+Constructor (acta ACTA-ASIENTO-FOTO.md, árbol arbol-foto sobre la
+base 1.3.1001) y compuesto en Canon archivo por archivo contra
+las huellas del acta, todas iguales. El lector de la captura,
+saldoocr.ts: sobre el texto de la foto solo entra el monto
+rotulado como saldo (prioridad disponible, actual, total, saldo;
+misma línea o la siguiente sin rótulo propio); los saldos de
+apertura, mínimos y promedios quedan vetados, y sin rótulo no
+hay lectura. La moneda se lee de su marca en el texto crudo: el
+plegado baja «C$» a «c$» y la moneda salía USD; el lector la lee
+cruda y el comentario del archivo lo dice. La hoja
+saldos-scan.tsx, en la forma de la casa: cámara y elegir foto,
+el OCR carga perezoso en el teléfono, la foto no se guarda ni
+sale del teléfono, y la revisión (cuenta, monto, moneda y día)
+manda: nada se anota sin Guardar, y al guardar entra por la
+misma escritura del primer corte con su origen «shot». La fila
+«Leer saldo de una foto» vive en el pliegue de cuentas cuando
+hay cuentas vivas, y el tema del Manual ganó su «cómo» corto con
+la ruta. Medido: el banco del lector 10 de 10, la prueba de
+punta a punta 2 de 2 (de la foto a la lectura con su origen, su
+recarga y el servicio por la misma puerta y la misma voz; la
+foto sin rótulo no anota nada), el par de campo contra la base
+1.3.1001 en 0 filas distintas de 4.939 (ask2 intacto), corrida
+de la casa 7.719 pruebas, con solo los dos especímenes
+adjudicados de la base (captura882 y el «todo» de frontera), y
+el conteo de tipos en 0.
+Los censos que el corte mueve viajan enmendados en su forma: la
+exención de la hoja en ola2 por su familia, y la receta del
+guardado en ola19 con su cuenta en 2, porque la foto guarda por
+el mismo sitio tras su revisión. Quedan nombradas, asignadas a
+sus frentes verdaderos y no construidas en este corte, las dos
+formas de saldo por suma llana que la cuenta del Constructor
+halló fuera del destino: C2584 en el cubo 2 y C2601 en el cubo
+4. Novedades: nota menor con el tema del saldo declarado.
