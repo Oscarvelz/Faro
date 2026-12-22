@@ -7394,3 +7394,39 @@ sus frentes verdaderos y no construidas en este corte, las dos
 formas de saldo por suma llana que la cuenta del Constructor
 halló fuera del destino: C2584 en el cubo 2 y C2601 en el cubo
 4. Novedades: nota menor con el tema del saldo declarado.
+
+## 1.3.1003 — LA META CON PLAZO (Paso 3, frente del cubo 2, primer corte)
+
+El primer corte del frente por familias del cubo 2, construido y
+medido en la silla del Constructor (acta ACTA-ASIENTO-METAS-
+PLAZO.md, árbol arbol-plazo sobre la base 1.3.1002, declaración
+asentada por el Corredor) y compuesto en Canon archivo por
+archivo contra las huellas del acta, las once iguales. La línea
+gana su plazo junto a su blanco, sin migración (la ausencia del
+campo es la ausencia del plazo, y la puerta de carga lo valida);
+los dos formularios que declaran el blanco ganan «¿Para
+cuándo?», vacío permitido; el lector de la casa lee la
+declaración y el apartado con la regla de la foto del stock, y
+el modelo con su banco de precisión viajan sentados byte a
+byte. El Asesor sirve el ritmo por su puerta temprana, antes de
+las puertas de la meta que leen el monto en la pregunta (el
+acta cuenta por qué la puerta subió dos veces: tras ellas, la
+meta con blanco y plazo recibía una negación en falso, de la
+especie que el Paso 1 cerró): cuánto falta para la fecha,
+cuánto apartar al día y al mes, el estado y cuánto debería
+llevar a estas alturas, con su cita. Sin plazo declarado, la
+meta no entra y la pregunta cae a las lecturas de hoy. Medido:
+el cruce contra los bancos sellados 35 de 35, con las
+divergencias TM-08 y TM-18 declaradas y sancionadas por el
+propio banco; el asiento y el servicio 10 de 10, con la lectura
+sobreviviendo a la recarga entera del libro; el par de campo
+contra la base 1.3.1002 en cero filas distintas de 4.939;
+corrida de la casa 7.764 pruebas, con solo los dos especímenes
+adjudicados de la base (captura882 y el «todo» de frontera), y
+el conteo de tipos en cero. Los censos que el asiento mueve viajan curados en su
+forma: la base de hooks del tramo en ola10 pasa de 39 a 40 con
+el estado del plazo clasificado, y el lector nuevo clasificado
+como agregador en ola12. Frontera declarada: el pronóstico «a
+este ritmo, ¿cuándo llego?» no entra, es del frente de alcance;
+las formas de duraciones del cubo 2 son el corte siguiente del
+frente. Novedades: nota grande con el tema del Asesor.
