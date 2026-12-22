@@ -327,3 +327,51 @@ export function parseOrden(
   void today;
   return { kind: "unknown" };
 }
+
+/* LA CONTINUACIÓN DEL OBJETIVO (tanda del traslado, 2026-12-13):
+ * la pregunta «¿Cuál?» de la orden también tiene puerta, como
+ * las del relato desde la ola 702. La pregunta nace de las
+ * ramas de buscar y archivar — y de corregir, que la
+ * decimoquinta pieza sumó a la continuación — cuando la
+ * orden no nombra su línea o la nombra y no se encuentra. La continuación lee la
+ * familia de la orden original por sus mismos patrones y la
+ * reconstruye con el objetivo que la respuesta nombra; si la
+ * reconstrucción vuelve a preguntar el objetivo, intenta la
+ * frase completada (la original con la respuesta al final); si
+ * ninguna lectura cierra, devuelve la pregunta: nada se hace a
+ * medias ni sobre una línea adivinada. parseOrden sin
+ * continuación queda idéntico: esta función solo corre cuando
+ * la caja la llama contra una pregunta guardada. */
+export function parseOrdenRespuesta(
+  state: LedgerState, key: string, lang: Lang, names: Namer, rawOriginal: string, respuesta: string, today: string,
+): OrdenResult {
+  const resp = (respuesta ?? "").trim();
+  if (!resp) return { kind: "unknown" };
+  const orig = (rawOriginal ?? "").trim();
+  const fo = foldQ(orig);
+  if (/\b(donde (?:esta|estan|anote|puse|quedo)|where (?:is|are|did i))\b/.test(fo)) {
+    const r = parseOrden(state, key, lang, names, `${lang === "es" ? "¿dónde está" : "where is"} ${resp}`, today);
+    if (r.kind !== "ask") return r;
+  } else if (/\b(archiva|archivar|archivalo|archivala|archivame|manda|envia|pasa)\b/.test(fo)) {
+    const r = parseOrden(state, key, lang, names, `${lang === "es" ? "archiva" : "archive"} ${resp}`, today);
+    if (r.kind !== "ask") return r;
+  } else if (/\b(corrige|corregir|corregilo|corregila|no fueron|no fue|en realidad|actually|correct)\b/.test(fo)
+    || /\b(pasala|pasalo|muevela|muevelo|cambiala|cambialo)\b/.test(fo)) {
+    /* LA DECIMOQUINTA PIEZA (2026-12-13) · LA FAMILIA DE
+     * CORREGIR: la tanda no la leía y su continuación
+     * devolvía la pregunta sin cerrar, aunque en canon la
+     * orden de corregir presenta su «¿Cuál?» cuando el
+     * nombre no se encuentra. La reconstrucción pone el
+     * objetivo que la respuesta nombra en el sitio del
+     * nombre vago de la original («eso», «it»), conservando
+     * el monto o el día que la original traía, que es lo
+     * que la corrección necesita para cerrar; sin nombre
+     * vago, corre la frase completada de siempre. */
+    const conNombre = orig.replace(/\b(eso|esa|ese|esto|esta|it|that)\b/i, resp);
+    if (conNombre !== orig) {
+      const r = parseOrden(state, key, lang, names, conNombre, today);
+      if (r.kind !== "ask") return r;
+    }
+  }
+  return parseOrden(state, key, lang, names, `${orig} ${resp}`, today);
+}

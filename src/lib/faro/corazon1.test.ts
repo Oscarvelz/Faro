@@ -5,6 +5,14 @@
 // los nombres visibles y el totalDebt real), D3 (el colchón del Asesor significa una sola
 // cosa), P3 (línea OCR con límite y saldo a la vez), P4 (cotas de interés y de ventana).
 // Datos sintéticos solamente; el libro es el fixture adversarial de la auditoría.
+// DISCIPLINA DE RELOJ (1.3.906, la bomba de calendario): ninguna prueba de esta casa
+// depende del reloj real. Toda lectura en el camino de un fixture recibe su fecha
+// fijada (TODAY) o derivada de ella; una fecha escrita como «futura» lo es contra el
+// TODAY fijado del fixture, no contra el calendario. La bomba que lo enseñó: el pago
+// «futuro» del 2026-12-15 era futuro contra el TODAY de este archivo, pero la
+// exportación leía totalDebt() con el reloj real, y el día en que el calendario
+// alcanzó la fecha, D2 y su vecino cayeron sin que el código cambiara. La
+// exportación acepta ahora su hoy declarado (buildSheets/buildPdfPages) y D2 lo pasa.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { createInitial, makeNamer } from "./defaults.ts";
@@ -217,7 +225,7 @@ describe("P4 — cotas de la ventana y del interés", () => {
 describe("D2 — la exportación: nombres visibles y deuda real", () => {
   const s = buildBook();
   const pick: ExportPick = { scope: "month", activeOnly: false, kinds: ["expense-variable"], savings: true, debt: true, summary: true, charts: false, advice: false, remit: false };
-  const sheets = buildSheets(s, KEY, "es", makeNamer(s.structure, "es"), pick);
+  const sheets = buildSheets(s, KEY, "es", makeNamer(s.structure, "es"), pick, TODAY);
 
   it("ningún nombre oculto se imprime en el libro", () => {
     const text = JSON.stringify(sheets);

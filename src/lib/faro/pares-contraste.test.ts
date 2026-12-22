@@ -173,12 +173,43 @@ describe("pares de contraste · el banco de diseño, contado entero", () => {
     // envíos del hermano (mal) y pasa al silencio honesto
     // (sin): total 167 · 6 · 19, vecina 77 · 5 · 14, la
     // verdadera no se mueve.
-    assert.deepEqual(total, { bien: 167, mal: 6, sin: 19 });
+    // LA ENMIENDA DE LA CAPA DE LECTURAS (frente de consulta,
+    // 2026-12-17): el último asiento de la cascada aprende a
+    // leer el corte, y el lado vecino de dos fronteras lo
+    // cobra: «¿Cuánto le he mandado a mi hermano este año?» y
+    // «¿A cuánto cambié los dólares el mes pasado?»
+    // (falta/historia) y «¿De cuánto fue mi sueldo el mes
+    // pasado?» y «How much did I make last month?»
+    // (ingreso/historia) pasan de silencio a bien en
+    // historia, que es su familia adjudicada. La adjudicación
+    // se hizo frase por frase contra el motor en reposo de la
+    // 1.3.903 (sonda de pares de la entrega): cinco robos
+    // iniciales de la capa se estrecharon por el significado
+    // antes de esta foto (la composición de stock, el ahorro
+    // nombrado, la fuente de un gasto, el mes no resuelto y
+    // la piscina vacía no se sirven), y ningún mal nuevo
+    // queda en las 192: total 171 · 6 · 15, vecina 81 · 5 ·
+    // 10, la verdadera no se mueve.
+    // LA ENMIENDA DEL CONTRAFACTUAL INTEGRADO (1.3.941,
+    // 2026-12-19): la puerta del módulo contrafactual de
+    // Duet sirve la frontera con la familia de la casa, y
+    // cuatro frases del lado verdadero se mueven,
+    // adjudicadas una por una contra la sonda de pares de
+    // la entrega: las dos de Carlos («¿Cómo estaría mi
+    // ahorro si no le hubiera prestado a Carlos?» y su par
+    // en inglés) las calcula el módulo y vuelven a bien
+    // con su familia, y las dos de la moto y la bicicleta,
+    // que la casa dejaba en silencio, salen con la falta
+    // honesta del módulo bajo la misma familia: el lado
+    // verdadero de contrafactual/ahorros queda 16 · 0 · 0
+    // y el total bien 173 · mal 6 · sin 13, sin un solo
+    // mal nuevo y con el lado vecino intacto.
+    assert.deepEqual(total, { bien: 173, mal: 6, sin: 13 });
   });
   it("el lado verdadero por frontera: la bisagra se oye", () => {
     const esperado: Record<string, Cuenta> = {
       "meta/ahorros · verdadera": { bien: 16, mal: 0, sin: 0 },
-      "contrafactual/ahorros · verdadera": { bien: 14, mal: 0, sin: 2 },
+      "contrafactual/ahorros · verdadera": { bien: 16, mal: 0, sin: 0 },
       "cuenta-origen/ahorros · verdadera": { bien: 15, mal: 0, sin: 1 },
       "total/ahorros · verdadera": { bien: 15, mal: 0, sin: 1 },
       "falta/historia · verdadera": { bien: 15, mal: 0, sin: 1 },
@@ -194,7 +225,7 @@ describe("pares de contraste · el banco de diseño, contado entero", () => {
       if (!clave.endsWith("vecina")) continue;
       bien += c.bien; mal += c.mal; sin += c.sin;
     }
-    assert.deepEqual({ bien, mal, sin }, { bien: 77, mal: 5, sin: 14 });
+    assert.deepEqual({ bien, mal, sin }, { bien: 81, mal: 5, sin: 10 });
   });
 });
 /* LA SÉPTIMA FRONTERA · RESPALDO CONTRA AHORROS (fallo de Oscar,

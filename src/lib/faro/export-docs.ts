@@ -513,7 +513,7 @@ function debtTone(pct: number | null, green: number, yellow: number): number {
   return S.bad;
 }
 
-function budgetSheet(ledger: LedgerState, month: string, lang: Lang, names: Names, pick: ExportPick, used: Set<string>, solo: boolean): Sheet {
+function budgetSheet(ledger: LedgerState, month: string, lang: Lang, names: Names, pick: ExportPick, used: Set<string>, solo: boolean, today?: string): Sheet {
   const lines = monthLinesPicked(ledger, month, pick);
   // Ola 13 (BR13-A4): el reparto — las líneas de apartado salen de los
   // bloques y totales de GASTOS y viven en su sección AHORRO; «Total de
@@ -628,7 +628,7 @@ function budgetSheet(ledger: LedgerState, month: string, lang: Lang, names: Name
     // (cards + loans + debt-role lines), the figure Debo shows. It used to print `debt`, the
     // month's debt PAYMENTS ($350 on the audit's book against $4,270 actually owed). The cell's
     // traffic light still reads the payments-vs-income ratio (debtPct), as everywhere else.
-    { v: totalDebt(ledger) / 100, s: debtPct !== null && debtPct > yellow ? S.leftBad : debtPct !== null && debtPct >= green ? S.spendNum : S.leftNum },
+    { v: totalDebt(ledger, today) / 100, s: debtPct !== null && debtPct > yellow ? S.leftBad : debtPct !== null && debtPct >= green ? S.spendNum : S.leftNum },
   ]);
   merges.push(`A${rows.length}:C${rows.length}`);
   const note = say(
@@ -641,20 +641,25 @@ function budgetSheet(ledger: LedgerState, month: string, lang: Lang, names: Name
   return { name: sheetTitle(name, used), rows, widths: [34, 14, 3, 34, 14, 3, 28, 16], merges };
 }
 
-function budgetSheets(ledger: LedgerState, key: string, lang: Lang, names: Names, pick: ExportPick): Sheet[] {
+function budgetSheets(ledger: LedgerState, key: string, lang: Lang, names: Names, pick: ExportPick, today?: string): Sheet[] {
   const used = new Set<string>();
   const months = budgetMonths(ledger, key, pick.scope);
   const solo = months.length === 1;
-  return months.map((month) => budgetSheet(ledger, month, lang, names, pick, used, solo));
+  return months.map((month) => budgetSheet(ledger, month, lang, names, pick, used, solo, today));
 }
 
-/** Exported for tests (1.3.148): the sheet list is where the pick gates are honored or not. */
-export function buildSheets(ledger: LedgerState, key: string, lang: Lang, names: Names, pick: ExportPick): Sheet[] {
+/** Exported for tests (1.3.148): the sheet list is where the pick gates are honored or not.
+ * 1.3.906 (la bomba de calendario de corazon1 D2): la exportación acepta su «hoy» declarado.
+ * Sin él, totalDebt() leía el reloj real y la misma exportación cambiaba de cifra el día en
+ * que un pago fechado como futuro vencía — en la app es el hoy verdadero, pero ninguna
+ * lectura con fecha propia podía fijarse. Con el parámetro, quien declara su fecha la fija;
+ * quien no, sigue con el reloj real, byte a byte como antes. */
+export function buildSheets(ledger: LedgerState, key: string, lang: Lang, names: Names, pick: ExportPick, today?: string): Sheet[] {
   pick = pickForMode(pick, bookModeOf(ledger));
   // 1.3.163 (audit D2): the export speaks with the VISIBLE names, like every screen — a hidden
   // category's own name used to print in «Movimientos» while the app showed its generic stand-in.
   names = visibleNamer(ledger.structure, names);
-  const sheets: Sheet[] = budgetSheets(ledger, key, lang, names, pick);
+  const sheets: Sheet[] = budgetSheets(ledger, key, lang, names, pick, today);
   const lines = pickedLines(ledger, key, pick);
   if (pick.kinds.length || pick.savings || pick.debt) {
     sheets.push({
@@ -965,7 +970,7 @@ function clip(value: string, size: number): string {
   return value.length > size ? `${value.slice(0, size - 3)}...` : value;
 }
 
-function buildPdfPages(ledger: LedgerState, key: string, lang: Lang, names: Names, pick: ExportPick): string[] {
+function buildPdfPages(ledger: LedgerState, key: string, lang: Lang, names: Names, pick: ExportPick, today?: string): string[] {
   pick = pickForMode(pick, bookModeOf(ledger));
   // 1.3.163 (audit D2): same visible-names rule as the workbook — the PDF printed them raw too.
   names = visibleNamer(ledger.structure, names);
@@ -1136,7 +1141,7 @@ function buildPdfPages(ledger: LedgerState, key: string, lang: Lang, names: Name
     rect(420, y - 8, 344, 22, debtHot ? rose : sage);
     stroke(420, y - 8, 344, 22, debtHot ? "0.55 0.23 0.2" : green);
     // 1.3.163 (audit D2): the same honesty as the workbook — the label shows totalDebt(), not the month's payments (the tone above still reads the payments ratio).
-    text(428, y, 9, `${say(lang, "Total de deudas", "Total debt")}    ${shown(totalDebt(ledger) / 100)}`, debtHot ? "0.55 0.23 0.2" : green);
+    text(428, y, 9, `${say(lang, "Total de deudas", "Total debt")}    ${shown(totalDebt(ledger, today) / 100)}`, debtHot ? "0.55 0.23 0.2" : green);
     y -= 28;
     const note = say(
       lang,

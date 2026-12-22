@@ -337,19 +337,54 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
     assert.equal(total.bien + total.mal + total.sin, 1882);
   });
   it("el total queda donde la adjudicación lo dejó: bien 1.118 · mal 181 · sin 583 (1.3.744, examen sellado clase 4: la puerta del respaldo oye el colchón pedido en meses y seis formas que ahorros servía con la cifra pasan a la medida en tiempo; la cesión de la brecha guarda las filas de la meta y ningún bien se perdió en ningún grupo)", () => {
-    assert.deepEqual(total, { bien: 1120, mal: 180, sin: 582 }); // 1.3.881: las puertas de la cacería del 2026-12-12 (lo que salió, la persona ausente) curan un mal sin perder ningún bien
+    assert.deepEqual(total, { bien: 1153, mal: 218, sin: 511 }); // 1.3.881: las puertas de la cacería del 2026-12-12 (lo que salió, la persona ausente) curan un mal sin perder ningún bien
+    // LA ENMIENDA DE LA RESPUESTA HONESTA (1.3.914, frente de
+    // consulta, 2026-12-18): la foto se re-fija en dos partes
+    // adjudicadas por separado. (1) LA DERIVA PREVIA, medida
+    // contra el árbol 1.3.913 con la pieza revertida: el pin
+    // venía viejo en bien 1.152 · mal 183 · sin 547 (ahorros
+    // vecina +6 bien, factibilidad vecina +2 mal, respaldo
+    // vecina +1 mal, en olas que no re-fijaron esta foto).
+    // (2) LA PIEZA: 36 frases se mueven, volcadas y leídas
+    // una por una — 35 de meta verdadera de silencio a mal
+    // SOLO por la etiqueta de familia: la capa nueva sirve
+    // la cuenta de la meta («te faltan $X para llegar a $Y:
+    // tienes $600 guardados», «ya lo pasaste») y la ausencia
+    // verdadera («no tienes un apartado ni una meta
+    // declarada para…»; este libro solo trae Emergencia)
+    // bajo la familia «falta», que es su familia por la ley
+    // de la respuesta honesta; la sustancia es la respuesta
+    // adjudicada buena y ningún bien se pierde. Y 1 de falta
+    // verdadera de silencio a bien (los intereses en inglés).
+    // Dos defectos reales de la pieza cayeron en esta cerca
+    // antes de la foto: el tramo numérico citado como deuda
+    // («¿me faltan $315 para pagar?» → «de "315"») y el cobro
+    // servido como componente de una suma total; cercados,
+    // esas frases volvieron al silencio y no cuentan aquí.
+    // LA ENMIENDA DE LA CAPA DE LECTURAS (frente de consulta,
+    // 2026-12-17): el último asiento de la cascada mueve 26
+    // frases, TODAS de silencio a bien y ninguna a mal ni de
+    // mal: 6 de meta verdadera (la lectura de lo que falta
+    // sirve su propia familia) y 20 vecinas de historia (el
+    // corte sirve la suya). La adjudicación se hizo frase por
+    // frase contra el motor en reposo de la 1.3.903: los robos
+    // iniciales de la capa (la factibilidad, el resto por
+    // pagar, la acumulación a una fecha, la quincena no
+    // resuelta, el período futuro) se estrecharon por el
+    // significado antes de esta foto, y el mal total no se
+    // movió (180, el de la 1.3.881).
   });
   it("meta verdadera: bien 450 · mal 61 · sin 235 de 746 (1.3.679: dos llegadas con «reach» e «in <month>» que la proyección servía mal quedan en silencio honesto por la cesión de la llegada; el bien no se movió)", () => {
-    assert.deepEqual(suma(["meta"], "verdadera"), { bien: 451, mal: 61, sin: 234 });
+    assert.deepEqual(suma(["meta"], "verdadera"), { bien: 457, mal: 96, sin: 193 }); // 1.3.914: +35 mal por etiqueta de familia (la cuenta y la ausencia de la meta servidas bajo «falta»), bien intacto; ver la enmienda en el total
   });
   it("falta verdadera: bien 141 · mal 14 · sin 40 de 195 (1.3.600: la frase del equipo de salón, sin→bien)", () => {
-    assert.deepEqual(porLado.get("falta · verdadera"), { bien: 141, mal: 14, sin: 40 });
+    assert.deepEqual(porLado.get("falta · verdadera"), { bien: 142, mal: 14, sin: 39 }); // 1.3.914: +1 bien (los intereses en inglés, de silencio a bien), mal intacto
   });
   it("las vecinas se conservan contra la foto de antes", () => {
-    assert.deepEqual(porLado.get("ahorros · vecina"), { bien: 144, mal: 13, sin: 37 });
-    assert.deepEqual(porLado.get("factibilidad · vecina"), { bien: 70, mal: 22, sin: 106 });
+    assert.deepEqual(porLado.get("ahorros · vecina"), { bien: 150, mal: 13, sin: 31 }); // deriva previa a la 1.3.914, medida con la pieza revertida (ver la enmienda en el total); la pieza no mueve ninguna vecina
+    assert.deepEqual(porLado.get("factibilidad · vecina"), { bien: 70, mal: 24, sin: 104 }); // deriva previa, idem
     assert.deepEqual(porLado.get("proyeccion · vecina"), { bien: 130, mal: 19, sin: 29 });
-    assert.deepEqual(porLado.get("respaldo · vecina"), { bien: 89, mal: 24, sin: 63 });
-    assert.deepEqual(porLado.get("historia · vecina"), { bien: 95, mal: 27, sin: 73 }); // 1.3.881: la misma cura mueve una vecina de historia de mal a bien
+    assert.deepEqual(porLado.get("respaldo · vecina"), { bien: 89, mal: 25, sin: 62 }); // deriva previa, idem
+    assert.deepEqual(porLado.get("historia · vecina"), { bien: 115, mal: 27, sin: 53 }); // 1.3.881: la misma cura mueve una vecina de historia de mal a bien; la capa de lecturas (2026-12-17) mueve veinte más, todas de silencio a bien
   });
 });

@@ -1638,7 +1638,34 @@ html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-t
   .top-actions .icon-btn, .account-slot img { width: 36px; height: 36px; min-width: 36px; }
   .top-actions .export-anchor .cal-launch { width: 26px; height: 26px; min-width: 26px; }
   .theme-toggle, .currency-bubble, .gold-coin, .icon-desk .cal-launch { width: 26px; height: 26px; min-width: 26px; }
+  /* El término medio de la banda (Oscar, 2026-12-19): lo que pedía bajar
+     era la SEGUNDA línea de la cabecera, el desk, no la primera — «todo
+     este tiempo has estado bajando la cabecera principal de logos;
+     déjala a donde estaba». La primera cabecera queda donde estaba
+     (relleno de 8px) y el término medio vive en el margen del desk:
+     20px, entre los 10 de la forma fijada y los ~34 del estado crecido
+     del principio — a los 24 su ojo pidió «un pelín hacia arriba» y
+     ahí quedó asentado. */
   .top-chrome { padding: 8px 12px 10px; }
+  /* LA CABECERA NO CRECE (Oscar, 2026-12-19, sobre su foto de la 1.3.933:
+     la banda entre la marca y la fila del lugar medía unos 25px de más en
+     su teléfono con el código compacto en el banco — la fila de la marca
+     y la del lugar quedan fijadas a 40px, y la segunda fila de la rejilla
+     de la marca, la del mes, fósil sin ningún elemento que la habite,
+     queda en 0 por construcción: ningún estado de la app puede estirar
+     la cabecera, y si algo volviera a ocupar esa fila se vería pintado
+     sobre la fila del lugar en vez de empujarla en silencio.) */
+  .top-row { grid-template-rows: 40px 0; row-gap: 0; }
+  .icon-desk { height: 40px; margin-top: 20px; }
+  /* Alineación vertical de la segunda línea (Oscar, 2026-12-19): el
+     calendario cae sobre el botón de exportación y la moneda sobre el
+     de ajustes. La fila de herramientas del desk pierde 5px por su
+     translateX(-5px); el bloque del calendario y la moneda se corre
+     esos 5px a la derecha y los dos caen sobre su par de arriba. Solo
+     esos dos se mueven: el sol, la brújula y la lupa quedan donde
+     están. Medido en el banco: exportación 320, engranaje 360;
+     calendario 315 → 320, moneda 355 → 360. */
+  .icon-desk .desk-grid { position: relative; left: 5px; }
   .main-pad { padding: 20px 12px 128px; }
   .theme-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .theme-swatch { min-height: 92px; padding: 6px; }
@@ -2248,15 +2275,20 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, .app-frame *::-webkit-scrollba
 .explain-pop p{overflow-wrap:anywhere}
 @media (width<=380px){.seg-label{font-size:.92em;letter-spacing:-.01em}}
 
-/* Brand mark: a warm lamp that breathes, a slow beam, a rare shimmer on the name. */
+/* Brand mark: a warm lamp, still. Its breathing, glow pulse, beam sweep
+   and name shimmer ran forever on every screen and were frozen on
+   2026-12-19 (Oscar's lightness order, the same cure as the Asesor
+   tower's in 1.3.931): the mark keeps its exact still form — lamp lit,
+   halo at rest, beam away — and the entrances (lamp-in, word-in) stay.
+   The keyframes remain below for reversal. */
 .brand-mini { --lamp: #f0b85a; }
 [data-theme=claro] .brand-mini, [data-theme=lino] .brand-mini, [data-theme=costa] .brand-mini { --lamp: #b8761f; }
 .brand-lamp { position: relative; display: inline-grid; place-items: center; isolation: isolate; }
 .brand-lamp svg { position: relative; z-index: 2; animation: lamp-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.brand-lamp svg path:first-child { fill: var(--lamp); animation: lamp-breathe 5.5s ease-in-out infinite; transform-origin: 50% 28%; }
-.brand-glow { position: absolute; z-index: 1; left: 50%; top: 27%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 999px; background: radial-gradient(circle, color-mix(in oklab, var(--lamp) 70%, transparent) 0%, transparent 68%); opacity: 0.5; animation: lamp-glow 5.5s ease-in-out infinite; pointer-events: none; }
-.brand-beam { position: absolute; z-index: 0; left: 50%; top: 27%; width: 104px; height: 32px; margin-top: -16px; transform-origin: 0 50%; background: linear-gradient(90deg, color-mix(in oklab, var(--lamp) 38%, transparent), transparent 85%); clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%); opacity: 0; animation: lamp-sweep 11s ease-in-out infinite 1.4s; pointer-events: none; filter: blur(1.5px); }
-.brand-word { background: linear-gradient(100deg, currentColor 0 42%, var(--lamp) 50%, currentColor 58% 100%); background-size: 320% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: word-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) both 0.15s, word-shine 14s ease-in-out infinite 3s; }
+.brand-lamp svg path:first-child { fill: var(--lamp); animation: none; transform-origin: 50% 28%; }
+.brand-glow { position: absolute; z-index: 1; left: 50%; top: 27%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 999px; background: radial-gradient(circle, color-mix(in oklab, var(--lamp) 70%, transparent) 0%, transparent 68%); opacity: 0.5; animation: none; pointer-events: none; }
+.brand-beam { position: absolute; z-index: 0; left: 50%; top: 27%; width: 104px; height: 32px; margin-top: -16px; transform-origin: 0 50%; background: linear-gradient(90deg, color-mix(in oklab, var(--lamp) 38%, transparent), transparent 85%); clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%); opacity: 0; animation: none; pointer-events: none; filter: blur(1.5px); }
+.brand-word { background: linear-gradient(100deg, currentColor 0 42%, var(--lamp) 50%, currentColor 58% 100%); background-size: 320% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: word-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) both 0.15s; }
 @keyframes lamp-in { from { opacity: 0; transform: translateY(5px) scale(0.92); } to { opacity: 1; transform: none; } }
 @keyframes word-in { from { opacity: 0; letter-spacing: 0.02em; filter: blur(3px); } to { opacity: 1; filter: none; } }
 @keyframes lamp-breathe { 0%, 100% { opacity: 0.88; } 50% { opacity: 1; } }
