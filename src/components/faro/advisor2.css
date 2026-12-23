@@ -111,8 +111,10 @@
 .advice-card > .a2 { margin: 14px 14px 16px; }
 .advice-card.is-plan > .a2 { margin: 14px 14px 6px; }
 
-/* Month tower hero */
-.a2-tower { position: relative; display: grid; gap: 16px; padding: 18px 16px 16px; border-radius: 26px; border: 1px solid var(--line); overflow: hidden;
+/* Month tower hero. `isolation`: the beam blends with what is behind it (mix-blend-mode), and without a closed group
+   "behind" was the whole Asesor page: the browser split the card into five layers (one 18 million px tall) and re-blended
+   them on every frame of a scroll. Closed at the card, the light is the same and is painted once. */
+.a2-tower { position: relative; isolation: isolate; display: grid; gap: 16px; padding: 18px 16px 16px; border-radius: 26px; border: 1px solid var(--line); overflow: hidden;
   background: radial-gradient(90% 70% at 18% 6%, color-mix(in oklab, #ffd98a 13%, transparent), transparent 60%), linear-gradient(180deg, #0f1a2b 0%, color-mix(in oklab, #0f1a2b 45%, var(--surface)) 60%, var(--surface)); color: #eef2f6; }
 .a2-tower.is-short { background: radial-gradient(90% 70% at 18% 6%, color-mix(in oklab, #ff8a7a 12%, transparent), transparent 60%), linear-gradient(180deg, #1d1418, var(--surface)); }
 .a2-tower-top { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; }
