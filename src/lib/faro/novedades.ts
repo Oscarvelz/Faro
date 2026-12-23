@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1020",
+    date: "2026-12-23",
+    level: "menor",
+    topic: "privacidad",
+    title: {
+      es: "Las páginas legales ya nombran al responsable",
+      en: "The legal pages now name the controller",
+    },
+    points: {
+      es: [
+        "Las páginas de privacidad y de términos ya dicen el nombre legal del responsable de tus datos, Oscar Velásquez. El correo de contacto se anunciará cuando esté creado.",
+      ],
+      en: [
+        "The privacy and terms pages now state the legal name of the controller of your data, Oscar Velásquez. The contact email will be announced once it is created.",
+      ],
+    },
+  },
+  {
     version: "1.3.1019",
     date: "2026-12-23",
     level: "grande",
