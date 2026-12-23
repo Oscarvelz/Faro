@@ -8105,3 +8105,66 @@ Corrida de la casa sobre el árbol compuesto y sobre
 Canon: 7.847 pruebas, únicos fallos los dos
 especímenes parados de la base, tipos en cero.
 Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1023 — TU HISTORIAL, DÍA POR DÍA
+
+La ventana de «Tus preguntas», paquete de Inspiration
+aprobado por Oscar foto a foto la mañana del 2026-12-23
+y aterrizado por su mano sobre la 1022 viva: solo Hoy
+nace desplegado; cada otro día espera plegado en su
+fecha y se abre a un toque en su encabezado. Todas las
+fechas visten la misma píldora con la fecha entera — Hoy
+y Ayer conservan su palabra delante, y el año entra en
+la píldora solo cuando el día es de otro año. Las
+flechas del pliegue viven en el extremo derecho, tras la
+línea, y apuntan abajo al desplegar y arriba al plegar.
+Los encabezados de día comparten los dos bordes de las
+tarjetas, como marcó su línea roja. La página muestra
+los últimos 15 días: la ventana es de presentación, no
+borra nada — la conservación la sigue mandando Gestionar
+—, las fijadas viven fuera de la ventana y la búsqueda
+la atraviesa entera con los días abiertos. Al fondo, su
+nota en una línea, centrada y en letra menor, sin icono:
+«Aquí se muestran tus últimos 15 días de historial.»
+Corrida: 87 de 87 puertas en el árbol (captura385,
+novedades346, captura923, captura984, captura409,
+captura936, captura435, arte, versión y el resumen de
+novedades), tipos en cero.
+Novedades: nota grande con el tema del Asesor.
+
+## 1.3.1024 — EN QUÉ SE FUE LA FUENTE: LA FALTA DEL RASTRO (Paso 3, frente de la cuenta-origen, primer corte)
+
+La puerta del rastro: la pregunta por en qué se fue
+una fuente nombrada sirve la falta honesta con su
+razón entera, porque el libro no ata cada gasto a la
+entrada que lo pagó, y muestra lo que sí sabe, lo que
+entró ese mes y en qué se repartió el gasto del mes,
+nombrado como gasto del mes y no como rastro. Tres
+caras: el sueldo con el dato del mes, el préstamo
+nombrando los guardados con sus montos recibidos, y
+las demás fuentes con la falta doble. Y sus hijas en
+los tres asientos del frente: el cambio de mes, la
+corrección de fuente en las dos lenguas, la hija del
+resto, la hija del monto y la hija de la categoría.
+Batería 12 de 12. Par de campo: 35 distintas, todas
+ganancia de la especie; el pronóstico de 19 quedó
+refutado por lo bajo y las 16 hermanas quedaron
+adjudicadas una a una en su acta. Enmienda declarada
+en la batería del desglose: su cerca de la fuente
+fijaba que la pregunta del sueldo cayera en silencio,
+escrita cuando este frente no existía; ahora fija su
+verdad nueva. La composición contra la base viva se
+hizo por fusión de tres vías contra su base del
+saldo de tarjetas, verificada línea a línea, con lo
+de la 1.3.1022 conservado entero; su copia de mi
+cerca de rangos se retiró antes de fundir y la cerca
+vive una sola vez, en la forma de Canon. Corrida de
+la casa: 7.859 pruebas, únicos fallos los dos
+especímenes parados de la base, tipos en cero.
+Declarado el cruce de aterrizajes: la mano de
+Inspiration aterrizó su 1.3.1023 en el mismo momento y
+su construcción tomó este ask2 ya compuesto, así que el
+código de esta pieza ya servía dentro del dist de la
+1023, comprobado en el paquete vivo; esta versión le da
+su número propio, su nota y su acta. Novedades: nota
+menor con el tema del Asesor.
