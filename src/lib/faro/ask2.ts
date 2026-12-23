@@ -31017,6 +31017,127 @@ function proximoCobroSerie(c: Ctx, folded: string): { nombre: string; on: string
 }
 
 function lecVencimientos(c: Ctx, folded: string): BankResult | null {
+  /* 0 · EL MES NOMBRADO (Paso 3, frente del cubo 2, octavo
+   * corte, 2026-12-22): la proyección de los vencimientos a un
+   * mes nombrado futuro, compuesta desde los días declarados
+   * del libro — tarjetas por su día y su mínimo, préstamos por
+   * su día y su cuota, series fijas y suscripciones vivas en el
+   * mes en curso por su día y su último monto — sin contar dos
+   * veces la cuota que entra por su préstamo y fuera el papel
+   * de ahorro. Lo que no se conoce (el gasto variable) se dice
+   * fuera de la cuenta, no se inventa. Un mes que no es futuro
+   * cede entero: eso es historia, no proyección. */
+  const mesNom = folded.match(/\b(?:en|in)\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/);
+  if (mesNom && /\b(vence|vencen|vencimientos|due|comes due|is due)\b/.test(folded)) {
+    const mm = MESES_GRANO.find(([n]) => folded.includes(n) && mesNom[0].includes(n))?.[1];
+    if (mm) {
+      /* El horizonte honesto de la proyección: el mes nombrado
+       * en su próxima ocurrencia, hasta dos meses fuera — los
+       * días declarados hablan de lo próximo; un mes a once
+       * meses no se viste de conocido y cede entero. */
+      let y = Number(c.today.slice(0, 4));
+      let target = `${y}-${mm}`;
+      if (target <= c.key) { y += 1; target = `${y}-${mm}`; }
+      const distMeses = (y * 12 + Number(mm)) - (Number(c.key.slice(0, 4)) * 12 + Number(c.key.slice(5, 7)));
+      if (distMeses > 2) return null;
+      const deudas: { dia: number; texto: string; v: number }[] = [];
+      for (const cd of cardsOf(c.state)) {
+        const f = cardFigures(c.state, cd, c.today);
+        if (f.min != null && f.min > 0 && cd.dueDay) deudas.push({ dia: cd.dueDay, texto: `${cd.name} ${c.money(f.min)}`, v: f.min });
+      }
+      const planes = planDebts(c.state, c.today);
+      for (const ln of loansOf(c.state)) {
+        if (!ln.dueDay) continue;
+        const pd = planes.find((p) => p.id === ln.id);
+        if (!pd || pd.left <= 0) continue;
+        let cuota = 0; let ultK = "";
+        for (const k of Object.keys(c.state.months).sort()) for (const l of c.state.months[k]?.lines ?? []) {
+          if (l.active && (l as unknown as { loanId?: string }).loanId === ln.id && k >= ultK) { ultK = k; cuota = Math.abs(l.amountMinor); }
+        }
+        if (cuota > 0) deudas.push({ dia: ln.dueDay, texto: `${ln.lender} ${c.money(cuota)}`, v: cuota });
+      }
+      const fijos: { dia: number; texto: string; v: number }[] = [];
+      const vistos = new Set<string>();
+      for (const l of c.state.months[c.key]?.lines ?? []) {
+        if (!l.active || l.rest || (l.kind !== "expense-fixed" && l.kind !== "subscription")) continue;
+        if ((l as unknown as { loanId?: string }).loanId) continue;
+        if (roleOf(c.state, l.categoryId) === "savings") continue;
+        const clave = l.seriesId || foldQ(l.concept);
+        if (vistos.has(clave)) continue;
+        vistos.add(clave);
+        const v = Math.abs(view(c, l));
+        if (v <= 0) continue;
+        fijos.push({ dia: Number(fechaDeLineaGrano(l).slice(8, 10)), texto: `${l.concept} ${c.money(v)}`, v });
+      }
+      if (deudas.length || fijos.length) {
+        deudas.sort((a, b) => a.dia - b.dia);
+        fijos.sort((a, b) => a.dia - b.dia);
+        const totD = deudas.reduce((a, x) => a + x.v, 0);
+        const totF = fijos.reduce((a, x) => a + x.v, 0);
+        const nombreMes = L(c.lang, `${NOMBRE_MES[mm][0]} de ${y}`, `${NOMBRE_MES[mm][1]} ${y}`);
+        const partes: string[] = [];
+        if (deudas.length) partes.push(L(c.lang, `Deudas: ${deudas.map((d) => `${d.texto} (el ${d.dia})`).join(" · ")}`, `Debts: ${deudas.map((d) => `${d.texto} (on the ${d.dia})`).join(" · ")}`));
+        if (fijos.length) partes.push(L(c.lang, `Cargos fijos: ${fijos.map((d) => `${d.texto} (el ${d.dia})`).join(" · ")}`, `Fixed charges: ${fijos.map((d) => `${d.texto} (on the ${d.dia})`).join(" · ")}`));
+        return {
+          kind: "answer", family: "agenda",
+          verdict: L(c.lang, `En ${nombreMes} vence esto, según los días que tu libro trae declarados: ${partes.join(". ")}. En total, lo conocido suma ${c.money(totD + totF)}; el gasto variable de ese mes no está en esta cuenta, porque todavía no se conoce.`, `In ${nombreMes}, this comes due, by the days your book has declared: ${partes.join(". ")}. In total, what is known adds up to ${c.money(totD + totF)}; that month's variable spending is not in this count, because it is not known yet.`),
+          pieces: [...deudas, ...fijos].map((d) => ({ label: d.texto, minor: d.v })),
+          note: null, source: ["central.pagos"], lines: 0,
+          /* Sin marco de período a propósito: un marco de rango
+           * futuro haría que las hijas de alberca sirvieran el
+           * gasto anotado en ese mes ($0, porque nadie ha
+           * anotado en el futuro) como si fuera el total de la
+           * proyección. La hija «y cuanto en total» queda como
+           * costo declarado del frente de composición. */
+        };
+      }
+    }
+    return null;
+  }
+  /* 0b · LA FORMA ESCUETA DE SUSCRIPCIONES (octavo corte): la
+   * frase desnuda sirve el total de las suscripciones del mes
+   * en curso con su conteo, por las líneas de la clase. */
+  if (/^\s*(subscriptions|suscripciones)(\s+(this month|este mes))?\s*\??\s*$/.test(folded)) {
+    const subs = (c.state.months[c.key]?.lines ?? []).filter((l) => l.active && l.kind === "subscription");
+    const total = subs.reduce((a, l) => a + Math.abs(view(c, l)), 0);
+    if (total > 0) {
+      return {
+        kind: "answer", family: "historia",
+        verdict: L(c.lang, `Este mes salieron ${c.money(total)} en suscripciones (${subs.length} movimientos).`, `This month ${c.money(total)} went to subscriptions (${subs.length} movements).`),
+        pieces: subs.map((l) => ({ label: l.concept, minor: Math.abs(view(c, l)) })),
+        note: null, source: ["central.gastare"], lines: subs.length,
+      };
+    }
+    return null;
+  }
+  /* 0c · LA FALTA DEL NOMBRE SIN DEUDA (octavo corte): cuándo
+   * pagar a un nombre propio que no resuelve a ninguna deuda
+   * del libro sirve la falta de la casa con el nombre dicho.
+   * Las palabras de parentesco y todo lo que resuelve quedan
+   * fuera: lo que la casa ya sirve no se toca. */
+  {
+    const mPay = folded.match(/\b(?:pay|pagar(?:le)?|pago)\s+(?:a\s+)?(don\s+|done\s+|senor\s+|senora\s+|sr\s+|sra\s+|mr\s+|mrs\s+|miss\s+)?(?:el\s+|la\s+)?([a-záéíóúñ]{3,})(?:\s+([a-záéíóúñ]{3,}))?\s*\??\s*$/);
+    const hayCuandoP = /\b(cuando|when)\b/.test(folded) || /^when\b/.test(folded);
+    /* El nombre ha de parecer nombre: con tratamiento delante
+     * (don, señor, mr) o una palabra de cuatro o más letras
+     * que no sea pronombre, posesivo ni palabra de clase
+     * (tarjeta, deuda, préstamo): esas formas ya tienen dueño
+     * en la casa y esta falta no las toca. */
+    const noEsNombre = /^(him|her|them|his|hers|mis|tus|sus|your|their|tarjeta|tarjetas|card|cards|deuda|deudas|debt|debts|prestamo|prestamos|loan|loans|credito|creditos|credit|banco|bank|cuenta|cuentas|account|bills?|recibos?|todo|all|everything)$/;
+    if (mPay && hayCuandoP && !/\b(brother|sister|mother|father|mom|dad|hermano|hermana|madre|padre|mama|papa|hijo|hija|esposo|esposa|amigo|amiga|friend|wife|husband)\b/.test(folded)) {
+      const nombreTok = mPay[2];
+      const pareceNombre = !!mPay[1] || (nombreTok.length >= 4 && !noEsNombre.test(nombreTok));
+      const resuelve = planDebts(c.state, c.today).some((p) => foldQ(p.name).includes(nombreTok)) || loansOf(c.state).some((ln) => foldQ(ln.lender).includes(nombreTok)) || (c.state.lent ?? []).some((lt) => foldQ(lt.person).includes(nombreTok)) || (c.state.remitPeople ?? []).some((rp) => foldQ(rp.name ?? "").includes(nombreTok)) || seriesOf(c).some((s) => foldQ(s.name).includes(nombreTok));
+      if (pareceNombre && !resuelve && !categoriaPorNombreRank(c, folded)) {
+        const nombre = nombreTok.charAt(0).toUpperCase() + nombreTok.slice(1);
+        return {
+          kind: "answer", family: "deudas",
+          verdict: L(c.lang, `Eso no está en tu libro: no tienes una deuda anotada con «${nombre}». Si le debes, anótala y te llevo la cuenta.`, `That is not in your book: you have no debt recorded with "${nombre}". If you owe them, record it and I will keep the count.`),
+          pieces: [], note: null, source: ["central.pagos"], lines: 0,
+        };
+      }
+    }
+  }
   /* 1 · LA VENTANA EN SU GRAFÍA INFORMAL: «q vence», «que se
    * vence», «q deuda vence» — la agenda sirve la forma canónica
    * con su propio texto; esta puerta solo le pasa la frase

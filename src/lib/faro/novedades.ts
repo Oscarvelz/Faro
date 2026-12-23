@@ -50,6 +50,48 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1014",
+    date: "2026-12-23",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor te dice qué vence el mes que viene",
+      en: "The Advisor tells you what is due next month",
+    },
+    points: {
+      es: [
+        "Tu Asesor ahora también te dice qué vence el mes que viene: tus deudas y tus cargos fijos de diciembre, cada uno con su día y su monto, y el total de lo que ya se conoce.",
+      ],
+      en: [
+        "Your Advisor now also tells you what is due next month: your debts and your fixed charges for December, each with its day and amount, and the total of what is already known.",
+      ],
+    },
+  },
+  {
+    version: "1.3.1013",
+    date: "2026-12-22",
+    level: "grande",
+    topic: "estudio",
+    title: {
+      es: "El Estudio se ve más fino",
+      en: "The Studio looks finer",
+    },
+    points: {
+      es: [
+        "Próximos pagos y la tarjeta de tus cien estrenan cabecera: cada una lleva su propio icono y su línea corta de ayuda debajo del título. La de tus cien ahora se llama De cien en cien.",
+        "La leyenda de colores de esa tarjeta es ahora una lista fina e integrada: cada rubro lleva debajo una línea de su propio color.",
+        "La ventana que confirma al guardar un registro y el aviso de tus deudas se ven terminados: la primera, bien proporcionada y sin transparencias; el aviso, con su icono y sus dos botones en pareja.",
+        "Tres toques finos: el título de la regla 50 · 30 · 20 ahora cabe en una sola línea; los pines de las tarjetas de Estudio solo aparecen cuando Desplegar está apagado, que es cuando sirven; y el icono del amanecer despliega tu día en breve de una vez, sin un segundo toque.",
+      ],
+      en: [
+        "Payments ahead and your hundreds card have new heads: each carries its own icon, with its short help line under the title. The hundreds card is now called Hundred by hundred.",
+        "That card's color legend is now a slim, integrated list: each item carries a fine line in its own color underneath.",
+        "The window that confirms saving a record and the notice about your debts look finished: the first, well proportioned and fully opaque; the notice, with its icon and its two buttons as a pair.",
+        "Three fine touches: the 50 · 30 · 20 rule's title now fits on one line; the Studio cards' pins only appear while Unfold is off, which is when they are useful; and the sunrise icon unfolds your day in brief at once, with no second tap.",
+      ],
+    },
+  },
+  {
     version: "1.3.1012",
     date: "2026-12-22",
     level: "menor",
