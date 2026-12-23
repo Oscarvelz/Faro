@@ -1516,7 +1516,7 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
   // opening Faro and its cards never waits on them.
   const ledgerNow = session?.ledger ?? null;
   openBook(ledgerNow); // desde aquí, cada pregunta a este libro se contesta una vez (live-book.ts)
-  const bookId = `${key}|${lang}`;
+  const bookId = `${key}|${lang}|${new Date().toDateString()}`;
   const summary = useMemo(() => (ledgerNow ? summarize(ledgerNow, key, lang) : null), [ledgerNow, key, lang]);
   const lazy = useMemo(() => {
     let i: ReturnType<typeof buildInsights> | null = null;

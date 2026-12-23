@@ -20,6 +20,7 @@ const shell = fs.readFileSync(new URL("../../components/faro/shell.tsx", import.
 const historial = fs.readFileSync(new URL("../../components/faro/historial.tsx", import.meta.url), "utf8");
 const archivo = fs.readFileSync(new URL("../../components/faro/archivo.tsx", import.meta.url), "utf8");
 const chips = fs.readFileSync(new URL("../../components/faro/folios-chips.tsx", import.meta.url), "utf8");
+const lane = fs.readFileSync(new URL("../../components/faro/measure-lane.ts", import.meta.url), "utf8");
 const css = fs.readFileSync(new URL("../../styles.css", import.meta.url), "utf8");
 
 const count = (src: string, needle: string) => src.split(needle).length - 1;
@@ -45,10 +46,12 @@ test("pastillas: el par conserva su identidad — las mismas clases, el mismo ro
 });
 
 test("pastillas: el colocador queda intacto — medir, trasladar, y el brillo que renace con la clase", () => {
-  assert.ok(chips.includes("pill.style.width = `${current.offsetWidth}px`;"), "the placer still measures the current button's width");
-  assert.ok(chips.includes("pill.style.transform = `translate3d(${current.offsetLeft}px, ${current.offsetTop}px, 0)`;"), "the placer still translates the pill onto the current button");
-  assert.ok(chips.includes('pill.classList.remove("is-gliding");'), "the gliding restart still opens the placement");
-  assert.ok(chips.includes('pill.classList.add("is-gliding");'), "the gliding restart still closes the placement");
+  // 23 dic 2026: la receta es una sola para todas las filas de fichas y vive en la fila de medir.
+  assert.ok(chips.includes("placePill(pill, current"), "the chips use the shared placer");
+  assert.ok(lane.includes("width = `${current.offsetWidth}px`") && lane.includes("pill.style.width = width;"), "the placer still measures the current button's width");
+  assert.ok(lane.includes("transform = `translate3d(${current.offsetLeft}px, ${current.offsetTop}px, 0)`;") && lane.includes("pill.style.transform = transform;"), "the placer still translates the pill onto the current button");
+  assert.ok(lane.includes('pill.classList.remove("is-gliding");'), "the gliding restart still opens the placement");
+  assert.ok(lane.includes('pill.classList.add("is-gliding");'), "the gliding restart still closes the placement");
   assert.ok(chips.includes("}, [ui.section]);"), "the placer still answers to the section alone");
 });
 
