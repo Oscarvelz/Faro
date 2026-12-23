@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1021",
+    date: "2026-12-23",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor te dice el balance de tus tarjetas",
+      en: "The Advisor tells you your card balances",
+    },
+    points: {
+      es: [
+        "Si preguntas por lo que has pagado en la tarjeta y luego «¿y el balance ahora?», tu Asesor te dice lo que queda en cada tarjeta; y si preguntas por una tarjeta que no tienes anotada, te lo dice y te nombra las que sí tienes, con sus saldos.",
+      ],
+      en: [
+        "If you ask what you have paid on the card and then “and the balance now?”, your Advisor tells you what is left on each card; and if you ask about a card you do not have noted, it tells you and names the ones you do have, with their balances.",
+      ],
+    },
+  },
+  {
     version: "1.3.1020",
     date: "2026-12-23",
     level: "menor",

@@ -31718,6 +31718,31 @@ function lecExclusionDeudas(c: Ctx, folded: string): BankResult | null {
   return exclusionDeudasDe(c, folded, true);
 }
 
+/* EL DESCRIPTOR DE TARJETA QUE NO EXISTE (frente de
+ * composición, quinto corte, 2026-12-23): la forma de balance
+ * con un descriptor de tarjeta que no se resuelve contra
+ * ninguna tarjeta del libro sirve la falta honesta que nombra
+ * las guardadas con sus saldos. */
+function lecDescriptorTarjeta(c: Ctx, folded: string): BankResult | null {
+  if (!/\b(balance|saldo)\b/.test(folded) || !/\b(card|tarjeta)\b/.test(folded)) return null;
+  const descriptores = ["gold", "platinum", "platino", "amex", "american express", "discover", "black", "oro"];
+  const desc = descriptores.find((d) => new RegExp(`\\b${d}\\b`).test(folded));
+  if (!desc) return null;
+  const tarjetas = planDebts(c.state, c.today).filter((d) => d.card && d.left > 0);
+  if (!tarjetas.length) return null;
+  const resuelve = tarjetas.some((d) => foldQ(d.name).includes(desc));
+  if (resuelve) return null;
+  const lista = tarjetas.map((d) => `${d.name} (${c.money(d.left)})`).join(" · ");
+  return {
+    kind: "answer", family: "deudas",
+    verdict: L(c.lang,
+      `No tengo ninguna tarjeta «${desc}» anotada. Tus tarjetas son: ${lista}.`,
+      `I don't have any "${desc}" card recorded. Your cards are: ${lista}.`),
+    pieces: tarjetas.map((d) => ({ label: d.name, minor: d.left })),
+    note: null, source: ["central.pagos"], lines: 0,
+  };
+}
+
 function exclusionDeudasDe(c: Ctx, folded: string, exigirForma: boolean): BankResult | null {
   const marca = /(sin contar|not counting|without|excluyendo|except)/.exec(folded);
   if (!marca) return null;
@@ -32842,6 +32867,25 @@ function lecHijasDeudas(c: Ctx, folded: string, convo?: ConvoFrame | null): Bank
   if (!convo?.question) return null;
   if (convo.family === "deudas" && /(sin contar|not counting|without|excluyendo|except)/.test(folded)) {
     return exclusionDeudasDe(c, folded, false);
+  }
+  /* EL BALANCE TRAS LO PAGADO EN LA TARJETA (frente de
+   * composición, quinto corte, 2026-12-23): la madre habló de
+   * lo pagado en la tarjeta y la hija pide el balance de
+   * ahora; el libro lo guarda por la vía de las deudas. */
+  if (convo.family === "historia" && /\b(card|tarjeta)\b/.test(foldQ(convo.question)) && /\b(balance|saldo)\b/.test(folded) && folded.split(/\s+/).length <= 6) {
+    const tarjetas = planDebts(c.state, c.today).filter((d) => d.card && d.left > 0);
+    if (tarjetas.length) {
+      const suma = tarjetas.reduce((a, d) => a + d.left, 0);
+      const lista = tarjetas.map((d) => `${d.name}: ${c.money(d.left)}`).join(" · ");
+      return {
+        kind: "answer", family: "deudas",
+        verdict: L(c.lang,
+          `El balance de ahora: ${lista} — ${c.money(suma)} entre las tarjetas.`,
+          `The balance now: ${lista} — ${c.money(suma)} across the cards.`),
+        pieces: tarjetas.map((d) => ({ label: d.name, minor: d.left })),
+        note: null, source: ["central.pagos"], lines: 0,
+      };
+    }
   }
   if (convo.family !== "agenda") return null;
   let piezas = (convo.pieces ?? []).filter((p) => typeof p.minor === "number");
@@ -37426,6 +37470,16 @@ function answerSingle(
   {
     const ex = lecExclusionDeudas(c, folded);
     if (ex) return ex;
+  }
+  // 0c-8b · EL DESCRIPTOR DE TARJETA QUE NO EXISTE (frente de
+  // composición, quinto corte, 2026-12-23): «gold card
+  // balance?» caía en silencio; el libro guarda Visa y
+  // Mastercard. La falta nombra las tarjetas guardadas con
+  // sus saldos; si el descriptor sí nombra una del libro,
+  // esta puerta cede entera.
+  {
+    const dt = lecDescriptorTarjeta(c, folded);
+    if (dt) return dt;
   }
   // 0c-9 · EL PORCENTAJE DE LA META (Paso 3, frente del cubo 2,
   // sexto corte, 2026-12-22): la meta nombrada con monto sirve
