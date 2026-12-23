@@ -1,3 +1,4 @@
+import { takeTurn } from "@/lib/faro/turns";
 /**
  * ask-box.tsx — la caja de Preguntar al Asesor (Captura Inteligente,
  * mapa F8; Ola 5a, 1.3.345). Vive en la pantalla del Asesor, no en una
@@ -70,7 +71,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Compass, CreditCard, Flag, History, Hourglass, LogIn, LogOut, PiggyBank, Scale, Send, Settings, Shield, Sunrise, ThumbsDown, ThumbsUp, Wallet, X } from "lucide-react";
-import { answerBankQuestion, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, convoTurnoMuerto, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
+import { answerBankQuestion, preparaRespuesta, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, convoTurnoMuerto, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
 import { pedirCabezas } from "@/lib/faro/cabezas-carga";
 import { appendEntry, askRecordOf, entryDateLabel, entryFromResult, latestOfKey } from "@/lib/faro/askrecord";
 import type { AskEntry } from "@/lib/faro/types";
@@ -294,6 +295,16 @@ export function AskBox() {
   // número de entrada elige el trío de sugerencias del banco.
   const [entry] = useState(() => nextAskEntry());
   const taRef = useRef<HTMLTextAreaElement | null>(null);
+  // Quien toca el campo va a preguntar: mientras sube el teclado, la caja adelanta por pasos lo que toda pregunta le pide al
+  // libro. Quien solo lee o desliza el Asesor no paga nada.
+  const openLedger = session?.ledger;
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    if (!openLedger || !near) return;
+    const turns = preparaRespuesta(openLedger, key, todayLocal(), names, lang).map((step) =>
+      takeTurn(() => { try { step(); } catch { /* al preguntar se intenta de nuevo */ } }, () => true));
+    return () => turns.forEach((turn) => turn.leave());
+  }, [openLedger, near, key, names, lang]);
   // §21 (1.3.382): LA REFERENCIA — la búsqueda despacha la pregunta del
   // usuario (verbatim) por «faro-ask-seed» y la caja la instala y la
   // envía como si la hubiera escrito aquí: el hilo del Seguimiento
@@ -1175,7 +1186,7 @@ export function AskBox() {
         <strong>{askTitle(lang, advisorName)}</strong>
         <Hint topic="preguntar-asesor" />
         {guardadoDia ? (
-          <button type="button" className={resumenShown ? "ask-gear is-on" : "ask-gear"} data-anchor="resumen-dia-open" aria-label={L("Tu día en breve", "Your day in brief")} aria-pressed={resumenShown} onClick={() => setResumenShown((v) => !v)}>
+          <button type="button" className={resumenShown ? "ask-gear is-on" : "ask-gear"} data-anchor="resumen-dia-open" aria-label={L("Tu día en breve", "Your day in brief")} aria-pressed={resumenShown} onClick={() => { if (!resumenShown) setResumenOpen(true); setResumenShown((v) => !v); }}>
             <Sunrise size={15} />
           </button>
         ) : null}
@@ -1196,6 +1207,7 @@ export function AskBox() {
           rows={1}
           value={text}
           placeholder={sampleQuestion(lang, sampleIdx)}
+          onFocus={() => setNear(true)}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(text); } }}
         />

@@ -1,3 +1,4 @@
+import { arriveAll } from "@/lib/faro/late-cards";
 import { useRef } from "react";
 import { ChevronUp } from "lucide-react";
 import "./fold-end.css";
@@ -16,6 +17,7 @@ export function FoldEndArrow({ lang, onClose }: { lang: string; onClose: () => v
     onClose();
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.setTimeout(() => {
+      arriveAll();
       sec?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     }, 60);
   };

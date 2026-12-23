@@ -55,6 +55,7 @@
  * muestra. */
 import type { LedgerState, Line } from "./types.ts";
 import { roleOf } from "./engine.ts";
+import { onceNamed } from "./live-book.ts";
 import { loansOf } from "./loans.ts";
 import { lentOf } from "./debts.ts";
 import { liquidezComprometida } from "./liquidez/index.ts";
@@ -78,6 +79,11 @@ function mas30(hoy: string): string {
 }
 
 export function liquidezSombra(state: LedgerState, hoy: string, nombreDe: (id: string) => string, hastaDada?: string): { sombra: SombraLiquidez; resultado: ResultadoLiquidez } {
+  const hasta = hastaDada ?? mas30(hoy);
+  return onceNamed(state, `liquidez|${hoy}|${hasta}`, [nombreDe], (de) => liquidezFresca(state, hoy, de, hastaDada));
+}
+
+function liquidezFresca(state: LedgerState, hoy: string, nombreDe: (id: string) => string, hastaDada?: string): { sombra: SombraLiquidez; resultado: ResultadoLiquidez } {
   /* La ventana de siempre es hoy + 30 días; el parque
    * de los consejos corre la suya hasta el fin del mes
    * de la pregunta, como su especificación manda, y la

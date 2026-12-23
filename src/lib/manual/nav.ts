@@ -1,3 +1,4 @@
+import { arriveAll } from "@/lib/faro/late-cards";
 /**
  * Hint ↔ manual ↔ app navigation glue. Every jump is a real step on the provider's place stack (a history
  * entry), so the phone's back button, Esc and the in-app arrow all walk the same path.
@@ -50,6 +51,7 @@ export function readY(): number {
 }
 
 export function writeY(y: number) {
+  if (y > 0) arriveAll();
   const el = topScroller();
   if (el) el.scrollTop = y;
   else window.scrollTo(0, y);

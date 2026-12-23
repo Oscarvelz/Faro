@@ -19,6 +19,7 @@
  * la tarjeta de deudas porque su saldo a 31 de diciembre no se puede
  * reconstruir con exactitud desde las líneas; los préstamos sí.
  */
+import { dateFmt } from "./datefmt";
 import { composeMonthV2, composeYearV2 } from "./bitacora-v2";
 import { makeNamer } from "./defaults";
 import { categorySlices, summarize } from "./engine";
@@ -134,7 +135,7 @@ export function logbookOf(state: LedgerState): Logbook {
 
 export function monthName(monthKey: string, lang: "es" | "en"): string {
   const [y, m] = monthKey.split("-").map(Number);
-  const name = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { month: "long" }).format(new Date(y, (m ?? 1) - 1, 1));
+  const name = dateFmt(lang === "en" ? "en-US" : "es-NI", { month: "long" }).format(new Date(y, (m ?? 1) - 1, 1));
   return name.charAt(0).toUpperCase() + name.slice(1);
 }
 

@@ -1,3 +1,4 @@
+import { forgetMeasure, measureSoon, type Measure, fontsSettled } from "./measure-lane";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, Calculator, CircleHelp, Presentation } from "lucide-react";
@@ -28,7 +29,7 @@ const STILL = ".cobro-form, .line-edit, .ah-form, .sc-form, .form-block, .look-d
 /** A (?) on the Estudio or Asesor face that is waiting has nothing to dodge: measuring it had the browser work out the whole
  *  hidden page, half a second after every change between the two. It notes that it owes a check and pays it when its face shows. */
 function asleep(me: Element, waiting: { check: boolean }): boolean {
-  return (waiting.check = !!me.closest(".is-face-away"));
+  return (waiting.check = !!me.closest(".is-face-away, [data-late]"));
 }
 
 export function Hint({
@@ -89,9 +90,13 @@ export function Hint({
     if (!box || (sel && !target) || !btn.current) return;
     const me = ref.current!;
     const waiting = { check: false };
-    const check = () => {
-      if (asleep(me, waiting)) return;
-      me.style.left = ""; me.style.top = ""; me.style.right = ""; me.removeAttribute("data-moved");
+    const job = function* (): Measure {
+      if (asleep(me, waiting) || !btn.current) return;
+      if (me.style.left) me.style.left = "";
+      if (me.style.top) me.style.top = "";
+      if (me.style.right) me.style.right = "";
+      if (me.hasAttribute("data-moved")) me.removeAttribute("data-moved");
+      yield; // lee
       let a: DOMRect | null = null;
       if (target) { const r = document.createRange(); r.selectNodeContents(target); a = whole ? target.getBoundingClientRect() : r.getBoundingClientRect(); }
       const b = btn.current!.getBoundingClientRect();
@@ -116,6 +121,7 @@ export function Hint({
             const x = last.right + 4, y = last.top + last.height / 2 - svg.height / 2;
             const fits = x + svg.width <= edge && (!ob || x + svg.width < ob.left - 8 || y > ob.bottom || y + svg.height < ob.top);
             if (fits) {
+              yield; // escribe
               me.style.right = "auto";
               me.style.left = `${Math.round(x - ox - pos.left)}px`;
               me.style.top = `${Math.round(y - oy - pos.top)}px`;
@@ -126,9 +132,11 @@ export function Hint({
           }
         }
       }
+      yield; // escribe
       if (group) { me.dataset.hit = hit ? "1" : "0"; window.dispatchEvent(new CustomEvent("faro-hint-group", { detail: group })); }
       else setTight(hit);
     };
+    const check = () => measureSoon(job, job);
     // Grouped: hidden when any sibling of the group has to step aside (decided from the siblings' own checks, not from timing).
     const regroup = (e?: Event) => {
       if (!group || (e && (e as CustomEvent).detail !== group)) return;
@@ -143,11 +151,11 @@ export function Hint({
     // The words it avoids can change width without any box resizing: the web font arriving, or fit.ts shrinking a kicker.
     // Check again after each, so the (?) settles the same way on every load (it used to depend on which came first).
     let live = true;
-    void document.fonts?.ready.then(() => { if (live) check(); });
+    const offFonts = fontsSettled(check);
     window.addEventListener("faro-fit", check);
     const shown = () => { if (waiting.check) requestAnimationFrame(() => { if (live) check(); }); };
     window.addEventListener("faro-face-shown", shown);
-    return () => { live = false; ro.disconnect(); window.removeEventListener("faro-fit", check); window.removeEventListener("faro-face-shown", shown); window.removeEventListener("faro-hint-group", regroup); };
+    return () => { live = false; offFonts(); forgetMeasure(job); ro.disconnect(); window.removeEventListener("faro-fit", check); window.removeEventListener("faro-face-shown", shown); window.removeEventListener("faro-hint-group", regroup); };
   }, [avoid, fallback, lang, group]);
 
   // Corner (?): never within 4px of an independent control in its container.
@@ -155,46 +163,63 @@ export function Hint({
     if (!corner || overlay) return;
     const me = ref.current; const box = me?.parentElement; if (!me || !box) return;
     const waiting = { check: false };
-    const check = () => {
+    const job = function* (): Measure {
       if (asleep(me, waiting)) return;
+      yield; // lee
       const g = btn.current?.querySelector("svg")?.getBoundingClientRect(); if (!g || !g.width) return;
       const clash = [...box.querySelectorAll<HTMLElement>("button, a[href], [role='tab'], input, select, textarea")].some((c) => {
         if (me.contains(c)) return false;
         const q = c.getBoundingClientRect(); if (!q.width) return false;
         return g.left < q.right + 4 && g.right > q.left - 4 && g.top < q.bottom + 4 && g.bottom > q.top - 4;
       });
+      yield; // escribe
       if (clash) me.setAttribute("data-clash", ""); else me.removeAttribute("data-clash");
       setTight(clash);
     };
+    const check = () => measureSoon(job, job);
     check();
     const ro = new ResizeObserver(check); ro.observe(box);
     let live = true;
-    void document.fonts?.ready.then(() => { if (live) check(); });
+    const offFonts = fontsSettled(check);
     window.addEventListener("faro-fit", check);
     const shown = () => { if (waiting.check) requestAnimationFrame(() => { if (live) check(); }); };
     window.addEventListener("faro-face-shown", shown);
-    return () => { live = false; ro.disconnect(); window.removeEventListener("faro-fit", check); window.removeEventListener("faro-face-shown", shown); };
+    return () => { live = false; offFonts(); forgetMeasure(job); ro.disconnect(); window.removeEventListener("faro-fit", check); window.removeEventListener("faro-face-shown", shown); };
   }, [corner, overlay, lang]);
 
   useLayoutEffect(() => {
     if (!fitParent) return;
     const me = ref.current; const h = (me?.parentElement?.classList.contains("hint-glue") ? me.parentElement.parentElement : me?.parentElement) as HTMLElement | null; if (!me || !h) return;
     const lines = () => { const cs = getComputedStyle(h); const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.25; return Math.round(h.getBoundingClientRect().height / lh); };
-    const fit = () => {
-      h.style.fontSize = ""; h.style.lineHeight = "";
+    const fit = function* (): Measure {
+      if (h.closest("[data-late]")) return; // al llegar su tarjeta, el observador de abajo lo pide
+      if (h.style.fontSize) h.style.fontSize = "";
+      if (h.style.lineHeight) h.style.lineHeight = "";
+      yield; // lee
       const n = lines(); if (n < 2) return;
-      me.style.display = "none"; const alone = lines(); me.style.display = "";
+      const own = getComputedStyle(h); const base = parseFloat(own.fontSize); const lh = own.lineHeight;
+      yield; // escribe
+      me.style.display = "none";
+      yield; // lee
+      const alone = lines();
+      yield; // escribe
+      me.style.display = "";
       if (alone >= n) return; // the title wraps on its own (long words, large text): leave it as it was
-      const base = parseFloat(getComputedStyle(h).fontSize);
-      const lh = getComputedStyle(h).lineHeight; if (lh !== "normal") h.style.lineHeight = lh; // the line keeps its height: only the letters shrink
-      for (let k = 0.98; k >= 0.899; k -= 0.02) { h.style.fontSize = `${(base * k).toFixed(2)}px`; if (lines() <= alone) return; }
+      if (lh !== "normal") h.style.lineHeight = lh; // the line keeps its height: only the letters shrink
+      for (let k = 0.98; k >= 0.899; k -= 0.02) {
+        h.style.fontSize = `${(base * k).toFixed(2)}px`;
+        yield; // lee
+        const fits = lines() <= alone;
+        yield; // escribe
+        if (fits) return;
+      }
       h.style.fontSize = ""; h.style.lineHeight = "";
     };
-    fit();
+    measureSoon(fit, fit);
     // Re-fit on the next frame, not inside the observer callback: resizing the title there re-triggers the observer (ResizeObserver loop error).
     let raf = 0;
-    const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); }); if (h.parentElement) ro.observe(h.parentElement);
-    return () => { ro.disconnect(); cancelAnimationFrame(raf); };
+    const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => measureSoon(fit, fit)); }); if (h.parentElement) ro.observe(h.parentElement);
+    return () => { forgetMeasure(fit); ro.disconnect(); cancelAnimationFrame(raf); };
   }, [fitParent, lang]);
 
   useEffect(() => {

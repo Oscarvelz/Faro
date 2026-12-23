@@ -1,3 +1,4 @@
+import { dateFmt } from "./datefmt";
 import { movementDate } from "./descanso";
 import { isSpendLine, monthLines, roleOf } from "./engine";
 import { convertMinor, formatMoney } from "./money";
@@ -435,7 +436,7 @@ export function copyAsBase(source: Envelope, from: string, to: string): Envelope
 
 const evL = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
 const evDay = (lang: string, iso: string): string =>
-  new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" }).format(new Date(`${iso.slice(0, 10)}T12:00:00`)).replace(".", "");
+  dateFmt(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" }).format(new Date(`${iso.slice(0, 10)}T12:00:00`)).replace(".", "");
 export const fmtRangeShort = (lang: string, from: string, to: string): string =>
   from === to ? evDay(lang, from) : `${evDay(lang, from)} – ${evDay(lang, to)}`;
 

@@ -1,5 +1,6 @@
 // Coach: turns one month of the books into plain language and simple pictures.
 // Everything here is read-only; it never writes the ledger.
+import { dateFmt, numFmt } from "./datefmt";
 import { bookMode, readAdvisor, type BookMode, type ReadLine } from "./advisor";
 import { paceReading, paceSay } from "./patron";
 import { savingsPicture } from "./awake";
@@ -243,7 +244,7 @@ export function readCoach(state: LedgerState, key: string, lang: Lang, names: Na
   const cushionStock = reading.cushionStock;
   // 1.3.117: tenths rounded DOWN, so 2.96 months never reads "3 de 3" (the goal) when it is not there yet.
   const cushionMonths = needsMonthly > 0 ? Math.floor((cushionStock * 10) / needsMonthly) / 10 : null;
-  const tenths = (n: number) => new Intl.NumberFormat(lang === "en" ? "en-US" : "es-NI", { minimumFractionDigits: n % 1 ? 1 : 0, maximumFractionDigits: 1 }).format(n);
+  const tenths = (n: number) => numFmt(lang === "en" ? "en-US" : "es-NI", { minimumFractionDigits: n % 1 ? 1 : 0, maximumFractionDigits: 1 }).format(n);
   const cushionTarget = emergencyMonths || 3;
 
   // Pillars, each 0-100.
@@ -621,7 +622,7 @@ export function readCoach(state: LedgerState, key: string, lang: Lang, names: Na
   for (let i = 11; i >= 0; i -= 1) {
     const k = shiftKey(key, -i);
     const t = monthTotals(state, k);
-    const label = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { month: "short" }).format(new Date(Number(k.slice(0, 4)), Number(k.slice(5, 7)) - 1, 1)).replace(".", "");
+    const label = dateFmt(lang === "en" ? "en-US" : "es-NI", { month: "short" }).format(new Date(Number(k.slice(0, 4)), Number(k.slice(5, 7)) - 1, 1)).replace(".", "");
     months.push({ key: k, label, income: t.income, expense: t.expense, net: t.income - t.expense - t.saved, rate: t.income > 0 ? (t.saved / t.income) * 100 : null, current: k === key });
   }
   const active = months.filter((m) => m.income > 0 || m.expense > 0);

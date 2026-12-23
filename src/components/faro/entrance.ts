@@ -5,10 +5,11 @@
  * Never inside a pane swapped by a tab tap or ring step (`.is-swap`, `.is-ring`: the 1.3.97 no-empty-frame rule),
  * never under reduced motion. Overlays only: transform/opacity/clip, no layout change.
  */
+import { measureSoon } from "./measure-lane";
 import { useLayoutEffect, type RefObject } from "react";
 
 const BLOCKS = ".card, .ridge, .coach, .advice-hero-2";
-const SKIP = ".is-swap, .is-ring, .ask, .modal, [data-noenter], .is-face-away";
+const SKIP = ".is-swap, .is-ring, .ask, .modal, [data-noenter], .is-face-away, [data-late]";
 const WATCH_MS = 700;
 const MAX_I = 6;
 
@@ -20,7 +21,8 @@ export function useScreenEntrance(ref: RefObject<HTMLElement | null>, key: strin
     let n = 0;
     const seen = new WeakSet<Element>();
     // Reads first, writes after (no layout thrash): one style/layout pass per batch.
-    const scan = (scopes: HTMLElement[]) => {
+    const scan = (scopes: HTMLElement[]) => measureSoon(scopes, function* () {
+      yield; // lee
       const found: HTMLElement[] = [];
       for (const scope of scopes) {
         if (scope.matches(BLOCKS)) found.push(scope);
@@ -31,11 +33,12 @@ export function useScreenEntrance(ref: RefObject<HTMLElement | null>, key: strin
       const rows = fresh.map((el) => ({ el, r: el.getBoundingClientRect(), own: tron ? false : getComputedStyle(el).animationName !== "none" }))
         .filter(({ r, own }) => !own && r.height > 0 && r.top <= window.innerHeight && r.bottom >= 0)
         .sort((a, b) => a.r.top - b.r.top || a.r.left - b.r.left);
+      yield; // escribe
       for (const { el } of rows) {
         el.style.setProperty("--enter-i", String(Math.min(n++, MAX_I)));
         el.setAttribute("data-enter", tron ? "rez" : "rise");
       }
-    };
+    });
     scan([root]);
     const until = performance.now() + WATCH_MS;
     const mo = new MutationObserver((recs) => {

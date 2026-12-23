@@ -44,6 +44,7 @@
  * lo muestra y ninguna rama responde con él. */
 import type { LedgerState, Line } from "./types.ts";
 import { roleOf } from "./engine.ts";
+import { onceNamed } from "./live-book.ts";
 import { loansOf } from "./loans.ts";
 import { lentOf } from "./debts.ts";
 import { auditarLibro } from "./auditor/auditarLibro.ts";
@@ -61,7 +62,14 @@ function fechaDe(l: Line): string {
   return l.bookedOn && l.bookedOn.startsWith(l.monthKey) ? l.bookedOn.slice(0, 10) : `${l.monthKey}-01`;
 }
 
+/* Una pregunta al Asesor proyecta y audita el mismo libro desde cinco piezas; el libro abierto lo hace una vez. Quien
+ * recibe la lista recibe su copia. */
 export function proyectarLibro(state: LedgerState, nombreDe: (id: string) => string): { lineas: LineaLibro[]; xferSinPar: number; xferCruzadas: number } {
+  const p = onceNamed(state, "proyectado", [nombreDe], (de) => proyectar(state, de));
+  return { ...p, lineas: [...p.lineas] };
+}
+
+function proyectar(state: LedgerState, nombreDe: (id: string) => string): { lineas: LineaLibro[]; xferSinPar: number; xferCruzadas: number } {
   const out: LineaLibro[] = [];
   let xferSinPar = 0;
   let xferCruzadas = 0;
@@ -107,6 +115,11 @@ export function proyectarLibro(state: LedgerState, nombreDe: (id: string) => str
 }
 
 export function auditarSombra(state: LedgerState, hoy: string, nombreDe: (id: string) => string): { sombra: SombraAuditor; hallazgos: Hallazgo[] } {
+  const a = onceNamed(state, `auditado|${hoy}`, [nombreDe], (de) => auditar(state, hoy, de));
+  return { sombra: { ...a.sombra, clases: { ...a.sombra.clases } }, hallazgos: [...a.hallazgos] };
+}
+
+function auditar(state: LedgerState, hoy: string, nombreDe: (id: string) => string): { sombra: SombraAuditor; hallazgos: Hallazgo[] } {
   const { lineas, xferSinPar, xferCruzadas } = proyectarLibro(state, nombreDe);
   const hallazgos = auditarLibro(lineas, { hoy });
   const clases: Record<string, number> = {};

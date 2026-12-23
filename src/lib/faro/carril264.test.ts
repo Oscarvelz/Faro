@@ -30,6 +30,7 @@ import { describe, it } from "node:test";
 const root = path.join(process.cwd(), "src");
 const read = (rel: string) => fs.readFileSync(path.join(root, rel), "utf8");
 const tsx = read("components/faro/historial.tsx");
+const lane = read("components/faro/measure-lane.ts");
 const css = read("components/faro/historial.css");
 
 describe("el carril: el traje y el asiento", () => {
@@ -72,12 +73,16 @@ describe("el carril: la maquinaria real, no una rederivación", () => {
     assert.match(tsx, /useLayoutEffect\(\(\) => \{/);
     assert.match(tsx, /root\.querySelector<HTMLElement>\('\[aria-current="page"\]'\)/);
     assert.match(tsx, /root\.querySelector<HTMLElement>\("\.seg-pill"\)/);
-    assert.match(tsx, /pill\.style\.transform = `translate3d\(\$\{current\.offsetLeft\}px, \$\{current\.offsetTop\}px, 0\)`;/);
-    assert.match(tsx, /pill\.classList\.remove\("is-gliding"\);\s+void pill\.offsetWidth;\s+pill\.classList\.add\("is-gliding"\);/);
+    // 23 dic 2026: la receta de la pastilla es una sola y vive en la fila de medir; el carril la usa.
+    assert.match(tsx, /placePill\(pill, current/);
+    assert.match(lane, /transform = `translate3d\(\$\{current\.offsetLeft\}px, \$\{current\.offsetTop\}px, 0\)`;/);
+    assert.match(lane, /pill\.style\.transform = transform;/);
+    assert.match(lane, /pill\.classList\.remove\("is-gliding"\);\s+yield;[^\n]*\s+void pill\.offsetWidth;\s+yield;[^\n]*\s+pill\.classList\.add\("is-gliding"\);/);
   });
 
   it("recoloca cuando las fuentes asientan y cuando el libro llega (la lección de la 1.3.206)", () => {
-    assert.match(tsx, /document\.fonts\?\.ready\.then/);
+    assert.match(tsx, /return fontsSettled\(/);
+    assert.match(lane, /addEventListener\("loadingdone"/);
     assert.match(tsx, /\}, \[lens, lang, !!state\]\);/);
   });
 });

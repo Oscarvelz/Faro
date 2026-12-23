@@ -12,6 +12,7 @@
  * el libro real: todas aterrizan por la misma puerta (`pres.stay`), y «Quedarme aquí»
  * disuelve el escenario y deja al usuario en ese mismo lugar de SU app.
  */
+import { arriveAll } from "@/lib/faro/late-cards";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Bookmark, Camera, Check, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, Gauge, Globe, Hand, List, MessageCircle, Music, Pause, Play, Presentation, X } from "lucide-react";
 import { useFaroRoot } from "./provider";
@@ -172,6 +173,7 @@ export function PresentacionesCard() {
     const onDoor = () => {
       setOpen(true);
       window.setTimeout(() => {
+        arriveAll();
         document.querySelector('[data-anchor="aj-presentaciones"]')?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       }, 90);
     };
@@ -856,6 +858,7 @@ export function Presentacion() {
         const els: HTMLElement[] = [el];
         if (sc2) for (const a of sc2.anchors) { const n = anchorEl(a); if (n && !els.includes(n)) els.push(n); }
         const behavior = reduce ? "auto" : "smooth";
+        arriveAll();
         if (els.length === 1) {
           el.scrollIntoView({ block: "center", behavior });
         } else {

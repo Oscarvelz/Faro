@@ -1,3 +1,4 @@
+import { dateFmt } from "./datefmt";
 import { bookMode, readAdvisor, readMonthBase } from "./advisor";
 import { colorFor } from "./colors";
 import { displayName, visibleNamer } from "./defaults";
@@ -269,7 +270,7 @@ function pointSums(lines: Line[], structure: Structure, display: Currency, rateE
 
 export function yearPoints(state: LedgerState, year: number, lang: Lang, kinds?: string[], subs?: string[]): MonthPoint[] {
   const { display, rateE4 } = state.settings;
-  const fmt = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { month: "short" });
+  const fmt = dateFmt(lang === "en" ? "en-US" : "es-NI", { month: "short" });
   const points: MonthPoint[] = [];
   for (let m = 1; m <= 12; m += 1) {
     const key = `${year}-${String(m).padStart(2, "0")}`;
@@ -321,7 +322,7 @@ export function spanPoints(state: LedgerState, year: number, month: number, span
   const monday = new Date(anchor);
   const dow = monday.getDay();
   monday.setDate(monday.getDate() + (dow === 0 ? -6 : 1 - dow));
-  const fmt = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { weekday: "short" });
+  const fmt = dateFmt(lang === "en" ? "en-US" : "es-NI", { weekday: "short" });
   const points: MonthPoint[] = [];
   for (let i = 0; i < 7; i += 1) {
     const d = new Date(monday);
@@ -347,7 +348,7 @@ export function compareSpans(state: LedgerState, year: number, month: number, sp
     });
   }
   if (span === "month") {
-    const fmt = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { month: "short" });
+    const fmt = dateFmt(lang === "en" ? "en-US" : "es-NI", { month: "short" });
     return Array.from({ length: count }, (_, index) => {
       const date = new Date(year, month - 1 - (count - 1 - index), 1);
       const y = date.getFullYear();
@@ -362,7 +363,7 @@ export function compareSpans(state: LedgerState, year: number, month: number, sp
   const monday = new Date(anchor);
   const dow = monday.getDay();
   monday.setDate(monday.getDate() + (dow === 0 ? -6 : 1 - dow) - (count - 1) * 7);
-  const fmt = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" });
+  const fmt = dateFmt(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" });
   return Array.from({ length: count }, (_, index) => {
     const start = new Date(monday);
     start.setDate(monday.getDate() + index * 7);
@@ -413,7 +414,7 @@ export function studyBoard(state: LedgerState, key: string, lang: Lang, names: N
   const prevDays = new Date(Number(prev.slice(0, 4)), Number(prev.slice(5, 7)), 0).getDate() || 30;
   const burnPrev = hasPrev ? Math.round(prevSpend / prevDays) : null;
   const savingsRate = s.income > 0 ? ((s.income - s.expense) / s.income) * 100 : null;
-  const fmtMonth = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { month: "short" });
+  const fmtMonth = dateFmt(lang === "en" ? "en-US" : "es-NI", { month: "short" });
   const subs = Array.from({ length: 12 }, (_, i) => {
     const k = `${y}-${String(i + 1).padStart(2, "0")}`;
     return {

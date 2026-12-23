@@ -1,6 +1,7 @@
 /* 1.3.114 tablet only: the pane beside a book (Fijos, Compras, savings). It never repeats the list: it compares this month
    with the month before, line by line (what went up, what went down, what is new, what is gone), which the book itself
    does not show anywhere. Rendered only on a one-pane screen >= 1100 wide; phones never mount it. */
+import { dateFmt } from "@/lib/faro/datefmt";
 import { useLayoutEffect, useState } from "react";
 import { useFaro } from "./provider";
 import { monthLines } from "@/lib/faro/engine";
@@ -61,7 +62,7 @@ export function BookSide({ book }: { book: SideBook }) {
   const same = all.length - moved.length;
   // More spent is "up" (warn) in Fijos/Compras; more set aside is good in savings.
   const tone = (d: number) => (d === 0 ? "zero" : (d > 0) === (book === "save") ? "good" : "bad");
-  const month = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { month: "long" }).format(new Date(Number(prev.slice(0, 4)), Number(prev.slice(5, 7)) - 1, 1));
+  const month = dateFmt(lang === "en" ? "en-US" : "es-NI", { month: "long" }).format(new Date(Number(prev.slice(0, 4)), Number(prev.slice(5, 7)) - 1, 1));
   const sign = (d: number) => (d > 0 ? "+" : d < 0 ? "−" : "");
   return (
     <aside className="book-side" data-book={book} aria-label={L(`Comparado con ${month}`, `Compared with ${month}`)}>
@@ -111,7 +112,7 @@ export function DueSide() {
     });
   const soon = rows.filter((r) => r.days >= 0 && r.days <= 30);
   const late = rows.filter((r) => r.days < 0);
-  const fmtDay = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" });
+  const fmtDay = dateFmt(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" });
   const left = (n: number) => (n < 0 ? L(`hace ${-n} d`, `${-n} d ago`) : n === 0 ? L("hoy", "today") : n === 1 ? L("mañana", "tomorrow") : L(`en ${n} d`, `in ${n} d`));
   const list = [...late, ...soon];
   // Ola 3 (BR3-2): la quinta superficie respeta el null como sus cuatro

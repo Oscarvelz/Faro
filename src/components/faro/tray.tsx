@@ -6,6 +6,7 @@
  * Revisar (abre la mesa con todos) y la papelera (con su confirmación de
  * dos toques, como manda el gradiente de verbos de la casa).
  */
+import { dateFmt } from "@/lib/faro/datefmt";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { Inbox, Trash2, X } from "lucide-react";
@@ -32,7 +33,7 @@ const humanDay = (iso: string, lang: string) => {
   const now = new Date();
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
   if (iso === today) return L(lang, "hoy", "today");
-  return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es", { day: "numeric", month: "short" }).format(new Date(`${iso}T12:00:00`));
+  return dateFmt(lang === "en" ? "en-US" : "es", { day: "numeric", month: "short" }).format(new Date(`${iso}T12:00:00`));
 };
 const sym = (c: string) => (c === "USD" ? "$" : "C$");
 const fmtAmt = (minor: number, c: string) => `${sym(c)}${(minor / 100).toLocaleString("en-US", { minimumFractionDigits: Math.round(minor) % 100 === 0 ? 0 : 2, maximumFractionDigits: 2 })}`;

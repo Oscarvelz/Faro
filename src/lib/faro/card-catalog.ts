@@ -1,3 +1,4 @@
+import { dateFmt } from "./datefmt";
 /* EL CATÁLOGO VERIFICADO (1.3.846, aprobación de Oscar
  * 2026-12-10 con cuatro condiciones). Cada tarjeta se releyó en
  * la página oficial de su banco en la pasada de desconfianza
@@ -144,6 +145,6 @@ export const productOf = (key: string | undefined | null): CardProduct | null =>
 export const verifiedText = (p: CardProduct, lang: string): string => {
   if (p.verified === "2025-Q3") return lang === "en" ? "Fee from the regulator, Q3 2025" : "Cuota del regulador, 3T 2025";
   const [y, m] = p.verified.split("-").map(Number);
-  const mes = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es", { month: "long", year: "numeric" }).format(new Date(y, (m || 1) - 1, 15));
+  const mes = dateFmt(lang === "en" ? "en-US" : "es", { month: "long", year: "numeric" }).format(new Date(y, (m || 1) - 1, 15));
   return lang === "en" ? `Verified in ${mes}` : `Verificado en ${mes}`;
 };

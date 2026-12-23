@@ -1,3 +1,5 @@
+import { changeLight } from "@/lib/faro/late-cards";
+import { once, openBook } from "@/lib/faro/live-book";
 import {
   createContext,
   useCallback,
@@ -13,7 +15,7 @@ import {
 import { CLOUD_READY, fetchOfficialRate, pullLedger, pushLedger, type RemoteRow } from "@/lib/faro/api";
 import { advicePrints, readStoredGoals, wake, type WakeLog, type WakeResult } from "@/lib/faro/awake";
 import { applyTemplate, birthChoiceStructure, createInitial, isLedger, isLedgerDeep, makeNamer, moveNamed, withRemesas, withSeguroDeVida } from "@/lib/faro/defaults";
-import { announcedAbsent, apartDecision, browserPackStorage, listQuarantine, localWorkVerdict, packLedgerOk, quarantinePack, readQuarantine, storedRevision, tabConflictOutcome, tabVerdict, type QuarantineEntry } from "@/lib/faro/packguard";
+import { announcedAbsent, apartDecision, browserPackStorage, listQuarantine, localWorkVerdict, packLedgerOk, packText, quarantinePack, readQuarantine, stampWritten, storedRevision, tabConflictOutcome, tabVerdict, type QuarantineEntry } from "@/lib/faro/packguard";
 import { applyDeviceLayer, deviceSectionOf, snapshotDeviceLayer } from "@/lib/faro/devicelayer";
 import { bootPlace, isMainSection, lastMainPlace, readPlace, writePlace } from "@/lib/faro/navplace";
 import { guardPanelExit, hasPanelExit } from "@/lib/faro/panel-exit";
@@ -274,6 +276,14 @@ function createDepthStore(): DepthStore {
 const Ctx = createContext<Api | null>(null);
 const PaneCtx = createContext<Api | null>(null);
 
+/**
+ * La sesión para una página, con lo suyo cambiado. Las lecturas perezosas (insights, advice, budget, slices) siguen siéndolo:
+ * copiar con `...api` las calculaba todas en cada cambio, aunque la página no las mirara.
+ */
+export function paneApi(api: Api, own: Partial<Api>): Api {
+  return Object.defineProperties(Object.defineProperties({}, Object.getOwnPropertyDescriptors(api)), Object.getOwnPropertyDescriptors(own)) as Api;
+}
+
 export function FaroPane({ map, children }: { map: (api: Api) => Api; children: ReactNode }) {
   const api = useContext(Ctx);
   const parent = useContext(PaneCtx);
@@ -446,6 +456,7 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
   const remoteBookRef = useRef(false);
   const modeGateDoneRef = useRef(false);
   const [quarantined, setQuarantined] = useState<QuarantineEntry[]>([]);
+  const wroteRef = useRef<{ raw: string; ledger: LedgerState } | null>(null);
   const flipGen = useRef(0); // 1.3.159: generation of the current fr-flip; stale lifts check it before removing the class.
   const planCopied = useRef(false);
   const dismissedRef = useRef<{ id: string; reason: string }[]>([]);
@@ -1073,7 +1084,9 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
     let storedLedger: LedgerState | null = null;
     const storedRevNow = storedRevision(storedRaw);
     if (storedRaw && storedRevNow !== null && storedRevNow === baseRevRef.current && session.ledger.revision === baseRevRef.current) {
-      try {
+      // Si es letra por letra lo que esta pestaña escribió la última vez, ya se sabe qué libro es.
+      if (wroteRef.current?.raw === storedRaw) storedLedger = wroteRef.current.ledger;
+      else try {
         const p = JSON.parse(storedRaw) as { ledger?: unknown };
         storedLedger = isLedgerDeep(p.ledger) ? (p.ledger as LedgerState) : null;
       } catch { storedLedger = null; }
@@ -1083,7 +1096,10 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
     if (verdict === "adopt") { settleFlush(null, false); adoptStoredPack(); return; }
     // 1.3.146: a failed write (full storage) must not pass as saved — the shell shows a banner until a write lands.
     try {
-      localStorage.setItem(packKey(userId), JSON.stringify({ ledger: session.ledger, dirty: session.dirty }));
+      const raw = packText(session.ledger, session.dirty);
+      localStorage.setItem(packKey(userId), raw);
+      stampWritten(raw, session.ledger.revision);
+      wroteRef.current = { raw, ledger: session.ledger };
       baseRevRef.current = session.ledger.revision;
       if (tabAdoptRevRef.current !== null && session.ledger.revision > tabAdoptRevRef.current) setTabBanner(false);
       if (persistFailedRef.current) { persistFailedRef.current = false; setPersistFailed(false); }
@@ -1492,12 +1508,15 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
   const mode: Mode = session ? modeOf(session.ledger.settings) : "completo";
   const t = useCallback((key: string) => translate(lang, key), [lang]);
   const key = toKey(ui.year, ui.month);
-  const names = useMemo(() => (session ? makeNamer(session.ledger.structure, lang) : makeNamer(createInitial().structure, lang)), [session, lang]);
+  const structureNow = session?.ledger.structure;
+  const names = useMemo(() => makeNamer(structureNow ?? createInitial().structure, lang), [structureNow, lang]);
   const lines = session ? monthLines(session.ledger, key) : [];
   // 1.3.117: the month's figures are computed once per ledger/month/language (not on every tap), and the heavy readings
   // (Estudio's numbers, the Asesor's advice and budget, the category slices) only when a screen asks for them, so
   // opening Faro and its cards never waits on them.
   const ledgerNow = session?.ledger ?? null;
+  openBook(ledgerNow); // desde aquí, cada pregunta a este libro se contesta una vez (live-book.ts)
+  const bookId = `${key}|${lang}|${new Date().toDateString()}`;
   const summary = useMemo(() => (ledgerNow ? summarize(ledgerNow, key, lang) : null), [ledgerNow, key, lang]);
   const lazy = useMemo(() => {
     let i: ReturnType<typeof buildInsights> | null = null;
@@ -1505,8 +1524,8 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
     let b: ReturnType<typeof buildBudget> | null | undefined;
     let sl: ReturnType<typeof categorySlices> | null = null;
     return {
-      insights: () => (i ??= ledgerNow ? buildInsights(ledgerNow, key, lang, names) : []),
-      advice: () => (a ??= ledgerNow ? buildAdvice(ledgerNow, key, lang, names) : []),
+      insights: () => (i ??= ledgerNow ? once(ledgerNow, `lecturas|${bookId}|${ledgerNow.settings.theme}`, () => buildInsights(ledgerNow, key, lang, names)) : []),
+      advice: () => (a ??= ledgerNow ? once(ledgerNow, `consejos|${bookId}`, () => buildAdvice(ledgerNow, key, lang, names)) : []),
       budget: () => (b === undefined ? (b = ledgerNow ? buildBudget(ledgerNow, key, lang, names) : null) : b),
       // Ola 13 (BR13-A3): las rebanadas del proveedor alimentan UNA sola cara,
       // el donut del Estudio bajo «En qué se va el gasto» — leen las del gasto
@@ -2287,17 +2306,18 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
   // Apply the theme during render, before children paint, so colour maths (isTron, tints) and CSS flip in the same frame.
   // 1.3.159: THE FLIP NECK — everything a flip needs happens in this one task: fr-flip goes on (it kills
   // every colour transition), the theme attribute swaps, the meta bar colour is written HERE (not in a
-  // post-commit effect), and a forced reflow makes the kill live before a single child renders. The
+  // post-commit effect). The kill and the swap reach the browser in ONE style pass, so no colour ever has a
+  // transition to start; forcing a reflow between them (until 23 dic 2026) only laid the page out twice. The
   // class comes off only in the post-commit layout effect above — never on a fuse counted from render,
   // which a slow phone could burn before the new theme ever painted (Oscar's two-speed flip).
   if (session && typeof document !== "undefined") {
     const shownNow = session.ledger.settings.theme === "ion" ? "ion-noche" : session.ledger.settings.theme;
     const root = document.documentElement;
     if (root.dataset.theme !== shownNow) {
+      changeLight(document.querySelector<HTMLElement>("main")); // measured before the swap: what is off screen changes a moment later
       root.classList.add("fr-flip");
       root.dataset.theme = shownNow;
       document.querySelector('meta[name="theme-color"]')?.setAttribute("content", chromeForTheme(shownNow));
-      void root.offsetWidth;
       flipGen.current += 1;
     }
   }

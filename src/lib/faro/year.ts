@@ -8,6 +8,7 @@
  * retirement (*.retiro) and emergency (*.emergencia) by their subs, and goals = the rest
  * (total − emergency − retirement): every other pocket is a specific-goal pocket by definition.
  */
+import { dateFmt } from "./datefmt";
 import { colorFor } from "./colors";
 import type { makeNamer } from "./defaults";
 import { categorySlices, foldSlices, summarize } from "./engine";
@@ -41,7 +42,7 @@ export type YearReport = {
 };
 
 export function yearReport(state: LedgerState, year: number, lang: Lang, names: ReturnType<typeof makeNamer>): YearReport {
-  const fmt = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { month: "short" });
+  const fmt = dateFmt(lang === "en" ? "en-US" : "es-NI", { month: "short" });
   const months: YearMonth[] = [];
   let income = 0, expense = 0, remittance = 0, spend = 0, savedFlow = 0;
   const byCat = new Map<string, Slice>();

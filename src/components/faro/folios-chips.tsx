@@ -27,6 +27,7 @@
  * solo crecía de ancho en el sitio, con todo el brillo encima: el golpe
  * que Oscar vio. Ninguna pantalla debe volver a renderizar este par.
  */
+import { fontsSettled, measureSoon, placePill } from "./measure-lane";
 import { useLayoutEffect, useRef } from "react";
 import { useFaro } from "./provider";
 import { SectionIcon } from "./icons";
@@ -49,17 +50,10 @@ export function FoliosChips() {
     const current = root.querySelector<HTMLElement>('[aria-current="page"]');
     const pill = root.querySelector<HTMLElement>(".seg-pill");
     if (!current || !pill) return;
-    const place = () => {
-      pill.style.width = `${current.offsetWidth}px`;
-      pill.style.height = `${current.offsetHeight}px`;
-      pill.style.transform = `translate3d(${current.offsetLeft}px, ${current.offsetTop}px, 0)`;
-      pill.classList.remove("is-gliding");
-      void pill.offsetWidth;
-      pill.classList.add("is-gliding");
-    };
-    place();
-    void document.fonts?.ready.then(() => {
-      if (pill.isConnected && current.isConnected && current.getAttribute("aria-current") === "page") place();
+    const place = () => placePill(pill, current);
+    measureSoon(pill, place);
+    return fontsSettled(() => {
+      if (pill.isConnected && current.isConnected && current.getAttribute("aria-current") === "page") measureSoon(pill, place);
     });
   }, [ui.section]);
 

@@ -19,6 +19,7 @@
  * el aparato (localStorage), como otras preferencias de la casa: no son
  * parte del libro y no sincronizan.
  */
+import { dateFmt } from "./datefmt";
 import { duesWindow } from "./dues";
 import { summarize } from "./engine";
 import { formatMoney } from "./money";
@@ -103,7 +104,7 @@ export function buildAvisos(state: LedgerState, lang: Lang, today: string = toda
       id: `recap:${prevKey}`,
       kind: "recap",
       title: L(lang, "El mes que cerró, en corto", "The month that closed, in short"),
-      sub: (() => { const mn = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { month: "long" }).format(prev); return `${mn.charAt(0).toUpperCase()}${mn.slice(1)} ${prev.getFullYear()}`; })(),
+      sub: (() => { const mn = dateFmt(lang === "en" ? "en-US" : "es-NI", { month: "long" }).format(prev); return `${mn.charAt(0).toUpperCase()}${mn.slice(1)} ${prev.getFullYear()}`; })(),
       facts: [
         { icon: "in", label: L(lang, "Entró", "Came in"), value: money(s.income) },
         { icon: "out", label: L(lang, "Salió", "Went out"), value: money(s.expense) },

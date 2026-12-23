@@ -109,25 +109,113 @@ function overflow(el: HTMLElement): number {
 // the current sweep; gates the `faro-fit` dispatch (see the note at the top).
 let sweepWrote = false;
 
-// The shrink loop itself, unchanged: from the amount's natural size, step down
-// until it fits its box (floor 55%).
-function fitLoop(el: HTMLElement) {
-  const base = parseFloat(getComputedStyle(el).fontSize);
-  let scale = 1;
-  for (let i = 0; i < 4; i++) {
-    const over = overflow(el);
-    if (!over) break;
-    const need = Math.max(el.scrollWidth, el.getBoundingClientRect().width);
-    scale = Math.max(MIN, scale * ((need - over) / need) * 0.98);
-    el.style.fontSize = `${(base * scale).toFixed(2)}px`;
-    sweepWrote = true;
-    if (scale === MIN) break;
+// The shrink loop itself, same steps and same end sizes: from the amount's natural size, step down until it fits its box
+// (floor 55%). 23 dic 2026: every step used to write a size and measure it at once, one amount after another, and each
+// measure laid the whole page out again. Amounts in different boxes do not change each other's room, so they now step
+// together: all are measured, then all are written. Amounts that share a box still take turns, in document order.
+function fitLoops(els: HTMLElement[]) {
+  const queues = new Map<Element, HTMLElement[]>();
+  for (const el of els) {
+    const box = boxOf(el) ?? document.body;
+    const q = queues.get(box);
+    if (q) q.push(el); else queues.set(box, [el]);
+  }
+  const running = [...queues.values()].map((queue) => ({ queue, i: 0, base: 0, scale: 1 }));
+  while (running.some((r) => r.queue.length)) {
+    const writes: [HTMLElement, string][] = [];
+    for (const r of running) {
+      // The next amount of this box starts in the same round its neighbour is found to fit.
+      while (r.queue.length) {
+        const el = r.queue[0]!;
+        if (!r.i) { r.base = parseFloat(getComputedStyle(el).fontSize); r.scale = 1; }
+        const over = r.i < 4 && !(r.i && r.scale === MIN) ? overflow(el) : 0;
+        if (!over) { r.queue.shift(); r.i = 0; continue; }
+        const need = Math.max(el.scrollWidth, el.getBoundingClientRect().width);
+        r.scale = Math.max(MIN, r.scale * ((need - over) / need) * 0.98);
+        r.i++;
+        writes.push([el, `${(r.base * r.scale).toFixed(2)}px`]);
+        break;
+      }
+    }
+    for (const [el, size] of writes) { el.style.fontSize = size; sweepWrote = true; }
   }
 }
 
+// WHAT HAS NOT CHANGED IS NOT MEASURED AGAIN (23 dic 2026). Every tap in the app starts a sweep, and every sweep used to undo
+// each fitted size and work it out again to reach the same one: two or three layouts of the whole page per tap, for nothing.
+// A place that was fitted remembers what it was when it settled: its whole content (with the sizes it was given), its width,
+// and what surrounds it (theme, text size, screen, fonts, the classes above it). While that is identical, it is left alone.
+let fontsEpoch = 0;
+let around = "";
+const settled = new WeakMap<Element, string>();
+let picture = new Map<Element, string>(); // one per sweep: several amounts share a place
+// What only the browser can tell (it lays the page out to answer), kept from the last sweep.
+let measured = { width: 0, height: 0, letter: "" };
+function describeAround() {
+  const root = document.documentElement;
+  // Scrolling and which page is open are marked on the root too, and change no amount.
+  const marks = Object.entries(root.dataset).filter(([k]) => !/^(scrolling|study|cp(Away|Ask|Blocked|Still|Hush|Calm))$/.test(k));
+  around = `${fontsEpoch}|${measured.width}|${measured.height}|${root.lang}|${root.className.replace(/\s*\bfr-flip\b/, "")}|${JSON.stringify(marks)}|${measured.letter}`;
+  picture = new Map();
+}
+function readAround() {
+  const root = document.documentElement;
+  measured = { width: root.clientWidth, height: window.innerHeight, letter: getComputedStyle(root).fontSize };
+  describeAround();
+}
+// Where a box has slid to says nothing of how much fits in it (the bell rides the header on every scroll).
+const MOVED = /\b(?:translate|transform|top): [^;"]*;?/g;
+function pictureOf(place: HTMLElement): string {
+  let p = picture.get(place);
+  if (p === undefined) {
+    let above = "";
+    for (let a = place.parentElement; a && a !== document.documentElement; a = a.parentElement) above += `${a.className}>`;
+    p = `${around}|${place.clientWidth}|${above}|${place.outerHTML.replace(MOVED, "")}`;
+    picture.set(place, p);
+  }
+  return p;
+}
+const unchanged = (place: HTMLElement) => settled.has(place) && settled.get(place) === pictureOf(place);
+function remember(places: Iterable<HTMLElement>) {
+  readAround();
+  for (const place of places) settled.set(place, pictureOf(place));
+}
+// A PAGE THAT COMES BACK IS NOT WORKED OUT AGAIN. Leaving a page removes it, and coming back builds it anew: same amounts,
+// same boxes, new elements. The size each amount ended with is kept by what it says and where it sits. A new one is written
+// with it before its first frame, and the sweep only confirms it (same picture, width included) or starts over from natural.
+const known = new Map<string, { size: string; up: number; picture: string }>();
+function chainOf(el: HTMLElement): string {
+  let above = "";
+  for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) above += `${a.className}>`;
+  return above;
+}
+const naturalKey = (el: HTMLElement) => `${around}|${chainOf(el)}|${el.className}|${el.textContent}`;
+function foresee(els: HTMLElement[]) {
+  const found = els.flatMap((el) => { const was = known.get(naturalKey(el)); return was ? [[el, was] as const] : []; });
+  for (const [el, was] of found) {
+    el.style.fontSize = was.size;
+    let place: HTMLElement | null = el;
+    for (let i = 0; i < was.up && place; i++) place = place.parentElement;
+    if (place) settled.set(place, was.picture);
+  }
+}
+const newAmounts = (recs: MutationRecord[]) => recs.flatMap((rec) => [...rec.addedNodes].flatMap((node) =>
+  node instanceof HTMLElement && node.isConnected ? [...node.querySelectorAll<HTMLElement>(FIT)].filter((el) => !el.style.fontSize) : []));
+function keepSizes(els: HTMLElement[]) {
+  if (known.size > 600) known.clear();
+  for (const el of els) {
+    const place = placeOf(el);
+    let up = 0;
+    for (let a: HTMLElement | null = el; a && a !== place; a = a.parentElement) up++;
+    known.set(naturalKey(el), { size: el.style.fontSize, up, picture: pictureOf(place) });
+  }
+}
+// Where an amount's size is decided: the siblings that share one size, or else its own box.
+const placeOf = (el: HTMLElement) => el.closest<HTMLElement>(".save-segs, .lenses, .vault-lever-read") ?? boxOf(el) ?? el;
+
 // Every amount the sweep can touch, in document order, minus the opted-out ones.
 function fitList(): HTMLElement[] {
-  return [...document.querySelectorAll<HTMLElement>(FIT)].filter((el) => !el.closest("[data-nofit], .is-face-away"));
+  return [...document.querySelectorAll<HTMLElement>(FIT)].filter((el) => !el.closest("[data-nofit], .is-face-away, [data-late]"));
 }
 
 // Reads-only candidacy, exactly the checks fitOne ran before its loop: visible,
@@ -143,13 +231,19 @@ function measureOver(els: HTMLElement[]): HTMLElement[] {
   return over;
 }
 
+// An amount can end at the floor and still not fit. That was its answer for this same place: asking again gives it again.
+const stillOver = (els: HTMLElement[]) => measureOver(els).filter((el) => !(el.style.fontSize && unchanged(placeOf(el))));
+
 // The .num pass, phased (see the note at the top): resets together, measures
 // reads-only, shrinks only what overflows. Returns the amounts it shrank.
 function fitNums(): HTMLElement[] {
   const els = fitList();
-  for (const el of els) if (el.style.fontSize) { el.style.fontSize = ""; sweepWrote = true; }
-  const over = measureOver(els);
-  for (const el of over) fitLoop(el);
+  const stale = els.filter((el) => el.style.fontSize && !unchanged(placeOf(el)));
+  for (const el of stale) { el.style.fontSize = ""; sweepWrote = true; }
+  const over = stillOver(els);
+  // One that kept its size and no longer fits starts over from its natural size, like the rest.
+  for (const el of over) if (el.style.fontSize) el.style.fontSize = "";
+  fitLoops(over);
   return over;
 }
 
@@ -202,7 +296,7 @@ function groupSegs() {
 // that bar tightens its spacing (1), then its letters (2). Bars whose labels fit keep their exact look.
 function segTabs() {
   document.querySelectorAll<HTMLElement>(".seg.is-follow:not(.is-pair)").forEach((seg) => {
-    if (!seg.getBoundingClientRect().width) return;
+    if (!seg.getBoundingClientRect().width || unchanged(seg)) return;
     const labels = [...seg.querySelectorAll<HTMLElement>(".seg-label")];
     const cut = () => labels.some((l) => l.scrollWidth > l.clientWidth + 0.5);
     if (seg.hasAttribute("data-squeeze")) { seg.removeAttribute("data-squeeze"); sweepWrote = true; }
@@ -222,7 +316,8 @@ function cobroNames() {
     const key = row.closest(".cobro-swap, .cobro-group, .cobros") ?? document.body;
     lists.set(key, [...(lists.get(key) ?? []), row]);
   });
-  lists.forEach((rows) => {
+  lists.forEach((rows, key) => {
+    if (key !== document.body && unchanged(key as HTMLElement)) return;
     const parts = rows.map((row) => ({ row, name: row.querySelector<HTMLElement>(".cobro-who strong"), amt: row.querySelector<HTMLElement>(":scope > .num") }))
       .filter((x): x is { row: HTMLElement; name: HTMLElement; amt: HTMLElement } => !!x.name && !!x.amt);
     parts.forEach(({ row, name }) => { if (row.hasAttribute("data-one") || name.style.fontSize) sweepWrote = true; row.removeAttribute("data-one"); name.style.fontSize = ""; });
@@ -256,6 +351,7 @@ function cobroNames() {
 // large text, long amounts) the muted tail shrinks first (to 78%), then amount and tail together (floor 60%), so the amount stays dominant.
 function leverAmt() {
   document.querySelectorAll<HTMLElement>(".vault-lever-read .lever-amt").forEach((row) => {
+    if (unchanged(row)) return;
     const amt = row.querySelector<HTMLElement>("strong");
     const tail = row.querySelector<HTMLElement>("em");
     if (!amt || !tail) return;
@@ -275,6 +371,16 @@ function leverAmt() {
   });
 }
 
+// The sweep is over: every place it could touch, as it was left.
+function rememberAll() {
+  const places = new Set<HTMLElement>();
+  const sized = fitList().filter((el) => el.style.fontSize);
+  for (const el of sized) places.add(placeOf(el));
+  document.querySelectorAll<HTMLElement>(".seg.is-follow:not(.is-pair), .cobro-swap, .cobro-group, .cobros, .vault-lever-read .lever-amt").forEach((el) => places.add(el));
+  remember(places);
+  keepSizes(sized);
+}
+
 let queued = false;
 let recheckQueued = false;
 
@@ -292,14 +398,17 @@ function scheduleRecheck() {
     recheckQueued = false;
     sweepCache = newSweepCache();
     sweepWrote = false;
+    readAround();
     try {
       segTabs();
       cobroNames();
       leverAmt();
-      const over = measureOver(fitList());
-      for (const el of over) { el.style.fontSize = ""; fitLoop(el); }
+      const over = stillOver(fitList());
+      for (const el of over) el.style.fontSize = "";
+      fitLoops(over);
       groupKickers();
       groupSegs();
+      rememberAll();
     } finally {
       sweepCache = null;
     }
@@ -326,6 +435,7 @@ export function fitAll() {
     lastSweepAt = now;
     sweepCache = newSweepCache();
     sweepWrote = false;
+    readAround();
     try {
       segTabs();
       cobroNames();
@@ -333,6 +443,7 @@ export function fitAll() {
       fitNums();
       groupKickers();
       groupSegs();
+      rememberAll();
     } finally {
       sweepCache = null;
     }
@@ -353,14 +464,28 @@ const sameButAway = (a: string | null, b: string | null) => {
 };
 const isArrow = (n: Node) => n instanceof Element && n.classList.contains("to-top");
 function onlyChrome(r: MutationRecord): boolean {
+  if (r.type === "attributes" && isArrow(r.target)) return true;
   if (r.type === "attributes") return r.attributeName === "class" && sameButAway(r.oldValue, (r.target as Element).getAttribute("class"));
   return r.type === "childList" && [...r.addedNodes, ...r.removedNodes].every(isArrow);
 }
 
 export function startFit() {
-  const mo = new MutationObserver((recs) => { if (!recs.every(onlyChrome)) fitAll(); });
+  const mo = new MutationObserver((recs) => { 
+    if (recs.every(onlyChrome)) return;
+    if (recs.some((r) => r.attributeName === "data-theme" && r.target === document.documentElement)) {
+      // Another theme, other letters: every amount goes back to its natural size, or to the one it had in this theme.
+      describeAround();
+      const els = fitList();
+      for (const el of els) if (el.style.fontSize) el.style.fontSize = "";
+      foresee(els);
+    } else if (known.size) foresee(newAmounts(recs));
+    fitAll();
+  });
   mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeOldValue: true, attributeFilter: ["class", "aria-expanded", "aria-pressed", "aria-current", "data-theme", "open"] });
+  mo.observe(document.documentElement, { attributes: true, attributeOldValue: true, attributeFilter: ["data-theme"] }); // the theme is written on the root, above the body
   addEventListener("resize", fitAll);
-  document.fonts?.ready.then(fitAll);
+  addEventListener("faro-late-done", fitAll); // the cards that waited their turn have arrived
+  document.fonts?.ready.then(() => { fontsEpoch++; fitAll(); });
+  document.fonts?.addEventListener("loadingdone", () => { fontsEpoch++; fitAll(); });
   fitAll();
 }

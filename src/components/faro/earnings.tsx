@@ -2,6 +2,7 @@
  * Estudio → "De dónde viene tu dinero" (1.3.109): the year's earnings by source, with card rewards (cash back) as their
  * own source, per card and month by month from the rewards readings. Money in is teal. Numbers live in lib/faro/earnings.ts.
  */
+import { fontsSettled } from "./measure-lane";
 import { Hint } from "./hint";
 import "./earnings.css";
 import { useLayoutEffect, useRef } from "react";
@@ -30,8 +31,8 @@ export function EarningsStudy() {
     let w = el.clientWidth, raf = 0;
     const ro = new ResizeObserver(() => { if (el.clientWidth === w) return; w = el.clientWidth; cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); });
     ro.observe(el);
-    void document.fonts?.ready.then(() => requestAnimationFrame(fit));
-    return () => { ro.disconnect(); cancelAnimationFrame(raf); };
+    const offFonts = fontsSettled(() => requestAnimationFrame(fit));
+    return () => { offFonts(); ro.disconnect(); cancelAnimationFrame(raf); };
   });
   if (!session) return null;
   const e = earningsBySource(session.ledger, ui.year, lang === "en" ? "en" : "es");

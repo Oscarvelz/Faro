@@ -129,10 +129,6 @@ function destOf(subId: string): "meta" | "retiro" | "emergencia" | null {
   return null;
 }
 
-function linesOf(state: LedgerState): Line[] {
-  return Object.values(state.months).flatMap((month) => month.lines);
-}
-
 export function savingsPicture(state: LedgerState, monthKey: string): SavingsPicture {
   const { savingsGoalPct } = state.settings;
   // 1.3.290 (modelo de ahorros, oleada 4 — §2.3): the wake picture reads the ONE
@@ -189,9 +185,10 @@ function printCard(card: WakeCardPrint): string {
   return `${card.lead}|${card.points.map((point) => point.value).join("|")}`;
 }
 
-function indexLines(state: LedgerState): Map<string, Line> {
+/** Las líneas de los meses que cambiaron entre los dos libros: un mes que es el mismo objeto no pudo cambiar. */
+function indexLines(state: LedgerState, other: LedgerState): Map<string, Line> {
   const map = new Map<string, Line>();
-  for (const line of linesOf(state)) map.set(line.id, line);
+  for (const [key, month] of Object.entries(state.months)) if (other.months[key] !== month) for (const line of month.lines) map.set(line.id, line);
   return map;
 }
 
@@ -254,8 +251,8 @@ export function wake(input: WakeInput): WakeResult {
   if (!input.before || input.opened) events.push(input.opened && input.before ? "calendario" : "apertura");
 
   if (input.before) {
-    const prev = indexLines(input.before);
-    const next = indexLines(after);
+    const prev = indexLines(input.before, after);
+    const next = indexLines(after, input.before);
     for (const [id, line] of next) {
       const old = prev.get(id);
       if (!old) {
@@ -293,8 +290,8 @@ export function wake(input: WakeInput): WakeResult {
 
   let delta = 0;
   if (input.before) {
-    const prev = indexLines(input.before);
-    const next = indexLines(after);
+    const prev = indexLines(input.before, after);
+    const next = indexLines(after, input.before);
     const ids = new Set([...prev.keys(), ...next.keys()]);
     for (const id of ids) delta += Math.abs(lineDelta(prev.get(id), next.get(id), display, rate));
   }
@@ -376,13 +373,13 @@ export function wake(input: WakeInput): WakeResult {
 
   const prior = input.before;
   const deleted: Line[] = [];
+  const createdIncomes: Line[] = [];
   if (prior) {
-    const next = indexLines(after);
-    for (const line of linesOf(prior)) if (!next.has(line.id)) deleted.push(line);
+    const was = indexLines(prior, after);
+    const next = indexLines(after, prior);
+    for (const line of was.values()) if (!next.has(line.id)) deleted.push(line);
+    for (const line of next.values()) if (line.kind.startsWith("income") && !was.has(line.id)) createdIncomes.push(line);
   }
-  const createdIncomes = prior
-    ? linesOf(after).filter((line) => line.kind.startsWith("income") && !indexLines(prior).has(line.id))
-    : [];
 
   if (createdIncomes.length && loud) {
     const added = createdIncomes.reduce((sum, line) => sum + viewOf(line, display, rate), 0);

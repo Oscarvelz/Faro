@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1022",
+    date: "2026-12-23",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "Faro se mueve más rápido otra vez",
+      en: "Faro moves faster again",
+    },
+    points: {
+      es: [
+        "Cambiar de página, guardar un gasto, deshacer y volver a Estudio cuestan menos de la mitad que antes: el libro abierto se lee una sola vez por cambio y al guardar solo se reescribe el mes que cambió.",
+      ],
+      en: [
+        "Switching pages, saving an expense, undoing and returning to Study cost less than half of before: the open book is read only once per change, and saving rewrites only the month that changed.",
+      ],
+    },
+  },
+  {
     version: "1.3.1021",
     date: "2026-12-23",
     level: "menor",

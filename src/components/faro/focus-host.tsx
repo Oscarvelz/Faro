@@ -1,3 +1,4 @@
+import { arriveAll } from "@/lib/faro/late-cards";
 import { useEffect, useRef } from "react";
 import { glow, reduced, takeFocus } from "@/lib/manual/nav";
 import { useFaro } from "./provider";
@@ -87,6 +88,7 @@ export function FocusHost() {
           else say("No encontré eso en esta pantalla.", "I couldn't find that on this screen.");
           return;
         }
+        arriveAll();
         target.scrollIntoView({ block: "center", behavior: reduced() ? "auto" : "smooth" });
         // Glow once the scroll has settled.
         let last = -1;

@@ -1,4 +1,7 @@
+import { dateFmt } from "@/lib/faro/datefmt";
+import { fontsSettled, forgetMeasure, isMeasuring, measureSoon, placePill, type Measure } from "./measure-lane";
 import { useScreenEntrance } from "./entrance";
+import { arriveAll, openLight } from "@/lib/faro/late-cards";
 import { createPortal } from "react-dom";
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { SampleEdge, SamplePill } from "./sample-mode";
@@ -44,7 +47,7 @@ import { Mark, SectionIcon } from "./icons";
 import { Instruments } from "./instruments";
 import { SAVINGS_PURPLE, isTron as vtTron, tronize as vtTronize } from "@/lib/faro/colors";
 const vtint = (c: string) => (vtTron() ? vtTronize(c) : c);
-import { FaroPane, useFaro, type Api } from "./provider";
+import { FaroPane, paneApi, useFaro, type Api } from "./provider";
 import { useLayer } from "@/lib/manual/back";
 import { loadManual, manualNow, prefetchManual, type ManualData } from "@/lib/manual/load";
 import { searchSettings } from "@/lib/faro/settings-search";
@@ -233,6 +236,7 @@ function StudyFaces({ section }: { section: SectionId }) {
   // animaciones de entrada solo para darlas por terminadas (~250 ms a 4x; ahora ~70). El apilado de Estudio pudo quedar con
   // trabajo pendiente mientras esperaba: se le avisa antes de pintar.
   useLayoutEffect(() => { window.dispatchEvent(new Event("faro-face-shown")); }, [advice]);
+  useLayoutEffect(() => { openLight(advice ? adviceRef.current : studyRef.current); }, [advice, seen]);
   useEffect(() => {
     const key = advice ? "advice" : "study";
     if (!seen[key]) { setSeen((s) => ({ ...s, [key]: true })); return; }
@@ -245,10 +249,10 @@ function StudyFaces({ section }: { section: SectionId }) {
     // la casa) no se tocan. Sin esto, mostrar de nuevo repetía la
     // coreografía entera y el cambio pesaba casi como el montaje.
     const settle = () => {
-      for (const a of el.getAnimations({ subtree: true })) {
-        const it = a.effect?.getComputedTiming().iterations;
-        if (it !== Infinity && a.playState !== "finished") { try { a.finish(); } catch { /* ya terminó */ } }
-      }
+      // Primero se pregunta por todas y después se cierran: preguntar entre cierre y cierre recolocaba la página entera
+      // cada vez, unas 160 veces al abrir Estudio (0,9 s en un teléfono modesto).
+      const running = el.getAnimations({ subtree: true }).filter((a) => a.effect?.getComputedTiming().iterations !== Infinity && a.playState !== "finished");
+      for (const a of running) { try { a.finish(); } catch { /* ya terminó */ } }
     };
     const raf = requestAnimationFrame(settle);
     const late = window.setTimeout(settle, 140);
@@ -260,6 +264,17 @@ function StudyFaces({ section }: { section: SectionId }) {
       {seen.advice ? <div ref={adviceRef} className={advice ? undefined : "is-face-away"} inert={!advice}><Advisor /></div> : null}
     </>
   );
+}
+
+/** La luz de la barra de Ahorros, bajo la ficha elegida. */
+function* placeVault(bar: HTMLElement): Measure {
+  const current = bar.querySelector<HTMLElement>('[aria-current="page"]');
+  const glide = bar.querySelector<HTMLElement>(".vault-glide");
+  if (!current || !glide) return;
+  yield; // lee
+  const box = { width: `${current.offsetWidth}px`, height: `${current.offsetHeight}px`, left: `${current.offsetLeft}px`, top: `${current.offsetTop}px` };
+  yield; // escribe
+  Object.assign(glide.style, box);
 }
 
 export function Shell() {
@@ -282,6 +297,7 @@ export function Shell() {
   // como el ciudadano del dock (DockNav guarda la suya).
   const lastPastilla = useRef<SectionId>("historial");
   if (ui.section === "historial" || ui.section === "archivo" || ui.section === "bitacora") lastPastilla.current = ui.section;
+  useLayoutEffect(() => { openLight(mainRef.current); }, [ui.section]); // antes que la entrada: solo se anima lo que se ve
   useScreenEntrance(mainRef, `${ui.section}`);
   const [calOpen, setCalOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -669,8 +685,7 @@ export function Shell() {
     return () => document.removeEventListener("pointerup", close);
   }, [moneyOpen]);
   const claimLower = useCallback(() => setToolHost("lower"), []);
-  const mapTop = useCallback((api: Api): Api => ({
-    ...api,
+  const mapTop = useCallback((api: Api): Api => paneApi(api, {
     setUi: (patch) => {
       if (patch.instruments || patch.calcOpen) setToolHost("top");
       api.setUi(patch);
@@ -1079,6 +1094,7 @@ export function Shell() {
   useEffect(() => {
     if (!ui.highlight) return;
     const timer = window.setTimeout(() => {
+      arriveAll();
       document.querySelector(`[data-line-id="${CSS.escape(ui.highlight)}"]`)?.scrollIntoView({ block: "center", behavior: "smooth" });
     }, 80);
     return () => window.clearTimeout(timer);
@@ -1136,15 +1152,10 @@ export function Shell() {
     const current = root.querySelector<HTMLElement>('[aria-current="page"]');
     const pill = root.querySelector<HTMLElement>(".seg-pill");
     if (!current || !pill) return;
-    const place = () => {
-      pill.style.width = `${current.offsetWidth}px`;
-      pill.style.height = `${current.offsetHeight}px`;
-      pill.style.transform = `translate3d(${current.offsetLeft}px, ${current.offsetTop}px, 0)`;
-      pill.classList.remove("is-gliding");
-      void pill.offsetWidth;
-      pill.classList.add("is-gliding");
+    const again = () => {
+      if (pill.isConnected && current.isConnected && current.getAttribute("aria-current") === "page") measureSoon(pill, () => placePill(pill, current, false));
     };
-    place();
+    measureSoon(pill, () => placePill(pill, current));
     // 1.3.836 (captura de Oscar: la ficha de Ingresos «apagada»
     // estando seleccionada, vista dos veces y nunca reproducible
     // a voluntad): el colocador no oía la bóveda. Llegar a Libros
@@ -1155,13 +1166,13 @@ export function Shell() {
     // hasta tocar otra ficha. La bóveda entra en las dependencias
     // y la barra se vigila por tamaño: si la fila cambia de ancho
     // (giro, letra, modo), la pastilla se recoloca sola.
-    const ro836 = new ResizeObserver(() => { if (pill.isConnected && current.isConnected && current.getAttribute("aria-current") === "page") place(); });
+    const ro836 = new ResizeObserver(again);
     ro836.observe(root);
     // 1.3.206: the strip is only drawn once the books are ready (the loading frame renders first), so a Shell
     // mounted straight onto Libros or Estudio — every unlock, resume behind the lock, reload — used to leave
     // the pill at 0 px until a tap. Placing again when the screen appears (and once the fonts settle) fixes it.
-    void document.fonts?.ready.then(() => { if (pill.isConnected && current.isConnected && current.getAttribute("aria-current") === "page") { pill.style.width = `${current.offsetWidth}px`; pill.style.height = `${current.offsetHeight}px`; pill.style.transform = `translate3d(${current.offsetLeft}px, ${current.offsetTop}px, 0)`; } });
-    return () => ro836.disconnect();
+    const offFonts = fontsSettled(again);
+    return () => { ro836.disconnect(); offFonts(); };
   }, [ui.section, vault, hub, ready, !!session]);
 
   // Savings tabs: when the four tabs don't fit on one bar (narrow phone, large text, long English labels), they drop their small icons
@@ -1169,70 +1180,63 @@ export function Shell() {
   useLayoutEffect(() => {
     const bar = vaultRef.current;
     if (!bar) return;
-    const fit = () => {
-      const was = bar.getAttribute("data-squeeze");
+    const fit = function* (): Measure {
       const btns = [...bar.querySelectorAll<HTMLElement>(":scope > button")];
-      const cs = getComputedStyle(bar);
-      const room = bar.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+      const lay = (level: number, flex: string) => {
+        if (level) bar.setAttribute("data-squeeze", String(level)); else bar.removeAttribute("data-squeeze");
+        btns.forEach((b) => { b.style.flex = flex; });
+      };
       let level = 0;
       for (; level < 3; level++) {
-        if (level) bar.setAttribute("data-squeeze", String(level)); else bar.removeAttribute("data-squeeze");
-        btns.forEach((b) => { b.style.flex = "none"; });
-        const gap = parseFloat(getComputedStyle(bar).columnGap) || 0;
-        const need = btns.reduce((sum, b) => sum + b.getBoundingClientRect().width, 0) + gap * (btns.length - 1);
-        btns.forEach((b) => { b.style.flex = ""; });
+        lay(level, "none");
+        yield; // lee
+        const cs = getComputedStyle(bar);
+        const room = bar.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+        const need = btns.reduce((sum, b) => sum + b.getBoundingClientRect().width, 0) + (parseFloat(cs.columnGap) || 0) * (btns.length - 1);
+        yield; // escribe
         if (need <= room + 0.5) break;
       }
-      if (level >= 3) bar.setAttribute("data-squeeze", "2");
-      if (bar.getAttribute("data-squeeze") !== was) {
-        const current = bar.querySelector<HTMLElement>('[aria-current="page"]');
-        const glide = bar.querySelector<HTMLElement>(".vault-glide");
-        if (current && glide) { glide.style.width = `${current.offsetWidth}px`; glide.style.left = `${current.offsetLeft}px`; }
-      }
+      lay(Math.min(level, 2), "");
+      yield* placeVault(bar);
     };
-    fit();
-    const ro = new ResizeObserver(fit);
+    const again = () => measureSoon(bar, fit);
+    again();
+    const ro = new ResizeObserver(again);
     ro.observe(bar);
-    void document.fonts?.ready.then(fit);
-    return () => ro.disconnect();
+    const offFonts = fontsSettled(again);
+    return () => { ro.disconnect(); offFonts(); forgetMeasure(bar); };
   }, [hub, lang]);
 
   useLayoutEffect(() => {
-    const root = vaultRef.current;
-    if (!root) return;
-    const current = root.querySelector<HTMLElement>('[aria-current="page"]');
-    const glide = root.querySelector<HTMLElement>(".vault-glide");
-    if (!current || !glide) return;
-    glide.style.width = `${current.offsetWidth}px`;
-    glide.style.height = `${current.offsetHeight}px`;
-    glide.style.left = `${current.offsetLeft}px`;
-    glide.style.top = `${current.offsetTop}px`;
+    const bar = vaultRef.current;
+    if (bar && !isMeasuring(bar)) measureSoon(bar, () => placeVault(bar)); // si la barra se está ajustando, ella coloca su luz
   }, [vault, hub, ready, !!session]);
 
   useLayoutEffect(() => {
     const place = (root: HTMLElement | null) => {
-      if (!root) return;
-      const pill = root.querySelector<HTMLElement>(".dock-glass");
-      if (!pill) return;
-      const current = root.querySelector<HTMLElement>('[aria-current="page"], [aria-pressed="true"]');
-      if (!current) {
-        pill.classList.remove("is-on", "is-gliding");
-        return;
-      }
-      const glide = pill.classList.contains("is-on");
-      if (!glide) pill.style.transition = "none";
-      pill.style.width = `${current.offsetWidth}px`;
-      pill.style.height = `${current.offsetHeight}px`;
-      pill.style.transform = `translate3d(${current.offsetLeft}px, ${current.offsetTop}px, 0)`;
-      pill.classList.add("is-on");
-      if (!glide) {
+      const pill = root?.querySelector<HTMLElement>(".dock-glass");
+      if (!root || !pill) return;
+      measureSoon(pill, function* () {
+        const current = root.querySelector<HTMLElement>('[aria-current="page"], [aria-pressed="true"]');
+        if (!current) {
+          pill.classList.remove("is-on", "is-gliding");
+          return;
+        }
+        const glide = pill.classList.contains("is-on");
+        if (!glide) pill.style.transition = "none";
+        yield; // lee
+        const width = `${current.offsetWidth}px`, height = `${current.offsetHeight}px`, transform = `translate3d(${current.offsetLeft}px, ${current.offsetTop}px, 0)`;
+        yield; // escribe
+        pill.style.width = width;
+        pill.style.height = height;
+        pill.style.transform = transform;
+        pill.classList.add("is-on");
+        pill.classList.remove("is-gliding");
+        yield; // lee: así el brillo vuelve a empezar, y la primera colocación no se ve llegar
         void pill.offsetWidth;
-        pill.style.transition = "";
-        return;
-      }
-      pill.classList.remove("is-gliding");
-      void pill.offsetWidth;
-      pill.classList.add("is-gliding");
+        yield; // escribe
+        if (glide) pill.classList.add("is-gliding"); else pill.style.transition = "";
+      });
     };
     place(railRef.current);
     place(sideRef.current);
@@ -1397,7 +1401,7 @@ export function Shell() {
       else faro.openGuestConfig();
     }
   };
-  const week = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { weekday: "narrow" }).format;
+  const week = dateFmt(lang === "en" ? "en-US" : "es-NI", { weekday: "narrow" }).format;
   const weekStart = new Date(2024, 0, 1);
 
   const homeSide = moneyOpen || vault || ui.section === "desk" || ui.section === "settings" ? "left" : "right";
@@ -2151,8 +2155,7 @@ function DockNav({ section, onSection }: { section: SectionId; onSection: (id: S
 }
 
 function SplitLower({ section, onSection, showTools, onClaim }: { section: SectionId; onSection: (id: SectionId) => void; showTools: boolean; onClaim: () => void }) {
-  const map = useCallback((api: Api): Api => ({
-    ...api,
+  const map = useCallback((api: Api): Api => paneApi(api, {
     ui: { ...api.ui, section },
     goSection: (delta: number) => onSection(stepSection(section, delta)),
     setUi: (patch) => {
@@ -2870,8 +2873,7 @@ function FloatWindow({ section, onSection, folded, onFold, onClose, onFull }: {
     setGeo((g) => clampFloat(kind === "move" ? { ...g, x: g.x + d[0], y: g.y + d[1] } : { ...g, w: g.w + d[0], h: g.h + d[1] }));
   };
 
-  const map = useCallback((api: Api): Api => ({
-    ...api,
+  const map = useCallback((api: Api): Api => paneApi(api, {
     ui: { ...api.ui, section },
     goSection: (delta: number) => onSection(stepSection(section, delta)),
     setUi: (patch) => {

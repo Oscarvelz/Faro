@@ -19,6 +19,8 @@
  * `faro.hist.views`, como el pliegue del catálogo): nombre del dueño, su idioma, jamás
  * dato del libro.
  */
+import { dateFmt } from "@/lib/faro/datefmt";
+import { fontsSettled, measureSoon, placePill } from "./measure-lane";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ChevronLeft, ChevronRight, EyeOff, Landmark, Search, SlidersHorizontal, X } from "lucide-react";
 import { useFaro } from "./provider";
@@ -62,10 +64,10 @@ const isoOf = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padSta
 const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 
 export function dayLabel(lang: Lang, iso: string): string {
-  return cap(new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { weekday: "long", day: "numeric", month: "long" }).format(at(iso)));
+  return cap(dateFmt(lang === "en" ? "en-US" : "es-NI", { weekday: "long", day: "numeric", month: "long" }).format(at(iso)));
 }
 export function shortDay(lang: Lang, iso: string): string {
-  return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" }).format(at(iso)).replace(".", "");
+  return dateFmt(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" }).format(at(iso)).replace(".", "");
 }
 export function bookLabel(lang: Lang, monthKey: string): string {
   return `${monthName(lang, Number(monthKey.slice(5, 7)), true).replace(".", "")} ${monthKey.slice(0, 4)}`;
@@ -182,17 +184,10 @@ export function HistorialScreen() {
     const current = root.querySelector<HTMLElement>('[aria-current="page"]');
     const pill = root.querySelector<HTMLElement>(".seg-pill");
     if (!current || !pill) return;
-    const place = () => {
-      pill.style.width = `${current.offsetWidth}px`;
-      pill.style.height = `${current.offsetHeight}px`;
-      pill.style.transform = `translate3d(${current.offsetLeft}px, ${current.offsetTop}px, 0)`;
-      pill.classList.remove("is-gliding");
-      void pill.offsetWidth;
-      pill.classList.add("is-gliding");
-    };
-    place();
-    void document.fonts?.ready.then(() => {
-      if (pill.isConnected && current.isConnected && current.getAttribute("aria-current") === "page") place();
+    const place = () => placePill(pill, current);
+    measureSoon(pill, place);
+    return fontsSettled(() => {
+      if (pill.isConnected && current.isConnected && current.getAttribute("aria-current") === "page") measureSoon(pill, place);
     });
   }, [lens, lang, !!state]);
 
