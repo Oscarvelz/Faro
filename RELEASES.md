@@ -7860,3 +7860,34 @@ pruebas, con los únicos fallos en los dos especímenes
 parados de la base (captura882 y la frontera todo de
 alcance) y el conteo de tipos en cero.
 Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1015 — LAS HIJAS DEL DESGLOSE (Paso 3, frente de composición, primer corte)
+
+El Asesor sigue la conversación del desglose. Una
+lectura nueva, asentada en dos sitios del flujo del
+turno porque la madre de desglose nace en la cascada y
+sus hijas encontraban antes a los ecos y a la
+reparación, sirve tres formas sobre una madre servida:
+la sustitución desnuda de período («y esta», «y la
+pasada») con el mismo desglose sobre el período
+nombrado; la vuelta de lo excluido («y con la renta»),
+que devuelve el desglose entero tras comprobar que la
+partida nombrada es la misma que la madre excluyó; y el
+desglose de la diferencia tras una comparación de
+quincenas, por categoría y en el sentido verdadero,
+que en el libro va al revés de como la pregunta lo
+trae. Con este corte caen tres de los costos que el
+desglose declaró en su día. Batería 8 de 8. Par de
+campo: 7 distintas de 4.939, exactamente el pronóstico,
+las 7 ganancia y ninguna otra fila movida. Sus dos
+agregadores nuevos quedaron clasificados en el censo de
+la ola 12 en este mismo corte. La composición contra la
+base viva de la 1014 se hizo por fusión de tres vías
+contra su base del próximo mes, verificada línea a
+línea; su copia de mi cerca de rangos se retiró antes de
+fundir y la cerca vive una sola vez, en la forma de
+Canon. Corrida de la casa: 7.826 pruebas, con los
+únicos fallos en los dos especímenes parados de la base
+(captura882 y la frontera todo de alcance) y el conteo
+de tipos en cero. Novedades: nota menor con el tema del
+Asesor.
