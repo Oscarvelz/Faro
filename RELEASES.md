@@ -7599,3 +7599,51 @@ una nota al acta del ranking. Corrida de la casa: 7.789 pruebas; los únicos fal
 dos especímenes adjudicados de la base (captura882 y el
 «todo» de frontera); el conteo de tipos cierra en 0.
 Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1009 — EL PR #40 DE CLAUDE: ENTRAR Y BAJAR EN EL ASESOR SIN TIRONES
+
+El trabajo de velocidad de Claude (su rama perf/deslizar-asesor,
+PR #40), que dormía en la cola por palabra de Oscar, entra por
+su orden de publicarlo para verlo funcionar, compuesto contra
+el árbol vivo de la 1.3.1008 y no contra la base del PR: de
+sus 24 archivos, 19 llegaron idénticos a su base y se tomaron
+enteros, 2 son nuevos y 3 se compusieron a mano sobre las
+zonas de la casa (advisor2.css, donde manda la luz quieta de
+la 1007; screens.tsx, donde vive el plazo de la 1003; tron.css,
+con el resplandor de la 1007), verificado por diff: del PR no
+falta una sola línea y de la casa no se pierde ninguna.
+
+La cura, en sus piezas: las cuatro cabezas del traslado se
+piden ahora por un trabajador fuera del hilo de la pantalla
+(cabezas-carga.ts, nuevo): sus pesos, unos 19 MB de JSON que se
+leían en el hilo de la pantalla en la primera entrada al
+Asesor, llegan como matrices que cambian de dueño sin copiarse
+y los votos salen idénticos, doble por doble, por su batería
+nueva (6 de 6, contra los archivos reales). Las animaciones de
+entrada dejan de rellenar hacia adelante en toda la casa
+(asesor, estudio, paneles, tarjetas): una entrada retenida con
+«both» dejaba cada elemento como capa propia para siempre, y
+al bajar se reconstruían por cuadro; ahora rellenan hacia
+atrás y la tarjeta conserva su orden con «isolation». La
+profundidad de la pila deja de vivir como valor del contexto
+que re-renderizaba la app entera con cada cambio de página:
+vive en su propia tienda y solo la leen las pantallas que la
+piden (provider, debts, manual, screens). La campana del panel
+se mide en quieto y viaja como capa durante el desliz, en vez
+de obligar dos recálculos por cuadro. Las ayudas de la cara
+oculta ya no se miden contra la página escondida: esperan a
+que su cara se muestre. El reloj del muelle lee colecciones
+vivas en vez de buscar en la página por cuadro; el observador
+de ajustes ignora los cambios que son solo cromo en retirada;
+la barra de estado muestrea cuando la página se aquieta; el
+anillo del logo se pausa durante el desplazamiento en Tron.
+Las tres notas de Claude quedan como las dejó: las casillas
+que no eliges en «Tus C$100» se atenúan, el borde izquierdo
+que abre los avisos y cambia de página ya pasaba antes y no
+lo tocó, y a la primera entrada al Asesor le quedan dos
+tirones cortos. La versión y las novedades las pone la casa,
+como en la 992. Corrida de la casa: 7.795 pruebas, con los
+únicos fallos en los dos especímenes de base adjudicados de
+siempre (la cesión de captura882 y la frontera marcada todo),
+y el conteo de tipos en cero. Novedades: nota menor con el
+tema del Asesor.
