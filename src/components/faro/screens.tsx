@@ -1,3 +1,4 @@
+import { takeTurn } from "@/lib/faro/turns";
 import { fontsSettled, forgetMeasure, measureSoon, type Measure } from "./measure-lane";
 import { arriveAll } from "@/lib/faro/late-cards";
 import { AreaAdvisor } from "./area-advisor";
@@ -5625,7 +5626,10 @@ function useUnfoldHello() {
  * into view), so a turn only pays for what the eye can reach. Wide layouts
  * (the masonry range, ≥700px) render everything at once, exactly as before;
  * a faro-open jump or a print mounts the whole stack immediately. No spinner,
- * no placeholder content: the slot is simply not there until its card is. */
+ * no placeholder content: the slot is simply not there until its card is.
+ * 23 dic 2026: "as it approaches" used to be the first moment of a scroll, and every card within reach mounted at once. Now
+ * they also mount ahead, one by one, while the open page is at rest; and whatever a scroll does reach comes one per frame. */
+const AHEAD_MS = 900;
 function DeferredCard({ force, children }: { force?: boolean; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
@@ -5633,11 +5637,13 @@ function DeferredCard({ force, children }: { force?: boolean; children: ReactNod
     if (shown || force) return;
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined" || !window.matchMedia("(max-width: 699px)").matches) { setShown(true); return; }
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setShown(true); io.disconnect(); } }, { rootMargin: "1200px 0px" });
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { turn.hurry(); io.disconnect(); } }, { rootMargin: "1200px 0px" });
+    const from = performance.now() + AHEAD_MS;
+    const turn = takeTurn(() => setShown(true), () => performance.now() > from && !el.closest(".is-face-away"));
     io.observe(el);
     const onPrint = () => setShown(true);
     window.addEventListener("beforeprint", onPrint);
-    return () => { io.disconnect(); window.removeEventListener("beforeprint", onPrint); };
+    return () => { turn.leave(); io.disconnect(); window.removeEventListener("beforeprint", onPrint); };
   }, [shown, force]);
   if (shown || force) return <>{children}</>;
   return <div ref={ref} aria-hidden style={{ height: 0 }} />;

@@ -163,12 +163,14 @@ function readAround() {
   measured = { width: root.clientWidth, height: window.innerHeight, letter: getComputedStyle(root).fontSize };
   describeAround();
 }
+// Where a box has slid to says nothing of how much fits in it (the bell rides the header on every scroll).
+const MOVED = /\b(?:translate|transform|top): [^;"]*;?/g;
 function pictureOf(place: HTMLElement): string {
   let p = picture.get(place);
   if (p === undefined) {
     let above = "";
     for (let a = place.parentElement; a && a !== document.documentElement; a = a.parentElement) above += `${a.className}>`;
-    p = `${around}|${place.clientWidth}|${above}|${place.outerHTML}`;
+    p = `${around}|${place.clientWidth}|${above}|${place.outerHTML.replace(MOVED, "")}`;
     picture.set(place, p);
   }
   return p;
@@ -462,6 +464,7 @@ const sameButAway = (a: string | null, b: string | null) => {
 };
 const isArrow = (n: Node) => n instanceof Element && n.classList.contains("to-top");
 function onlyChrome(r: MutationRecord): boolean {
+  if (r.type === "attributes" && isArrow(r.target)) return true;
   if (r.type === "attributes") return r.attributeName === "class" && sameButAway(r.oldValue, (r.target as Element).getAttribute("class"));
   return r.type === "childList" && [...r.addedNodes, ...r.removedNodes].every(isArrow);
 }

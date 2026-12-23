@@ -1,3 +1,4 @@
+import { takeTurn } from "@/lib/faro/turns";
 /**
  * ask-box.tsx — la caja de Preguntar al Asesor (Captura Inteligente,
  * mapa F8; Ola 5a, 1.3.345). Vive en la pantalla del Asesor, no en una
@@ -292,23 +293,16 @@ export function AskBox() {
   // número de entrada elige el trío de sugerencias del banco.
   const [entry] = useState(() => nextAskEntry());
   const taRef = useRef<HTMLTextAreaElement | null>(null);
-  // Mientras la persona lee o escribe, la caja adelanta por pasos lo que toda pregunta le pide al libro. Nunca con el dedo
-  // moviendo la página ni con el Asesor fuera de la vista: entonces espera.
+  // Quien toca el campo va a preguntar: mientras sube el teclado, la caja adelanta por pasos lo que toda pregunta le pide al
+  // libro. Quien solo lee o desliza el Asesor no paga nada.
   const openLedger = session?.ledger;
+  const [near, setNear] = useState(false);
   useEffect(() => {
-    if (!openLedger) return;
-    let next = 0;
-    let steps: (() => void)[] | null = null;
-    let timer = 0;
-    const run = () => {
-      if (document.documentElement.dataset.scrolling || document.hidden || !taRef.current || taRef.current.closest(".is-face-away, [data-late]")) { timer = window.setTimeout(run, 700); return; }
-      steps ??= preparaRespuesta(openLedger, key, todayLocal(), names, lang);
-      try { steps[next++]!(); } catch { /* al preguntar se intenta de nuevo */ }
-      if (next < steps.length) timer = window.setTimeout(run, 120);
-    };
-    timer = window.setTimeout(run, 1200);
-    return () => window.clearTimeout(timer);
-  }, [openLedger, key, names, lang]);
+    if (!openLedger || !near) return;
+    const turns = preparaRespuesta(openLedger, key, todayLocal(), names, lang).map((step) =>
+      takeTurn(() => { try { step(); } catch { /* al preguntar se intenta de nuevo */ } }, () => true));
+    return () => turns.forEach((turn) => turn.leave());
+  }, [openLedger, near, key, names, lang]);
   // §21 (1.3.382): LA REFERENCIA — la búsqueda despacha la pregunta del
   // usuario (verbatim) por «faro-ask-seed» y la caja la instala y la
   // envía como si la hubiera escrito aquí: el hilo del Seguimiento
@@ -1181,6 +1175,7 @@ export function AskBox() {
           rows={1}
           value={text}
           placeholder={sampleQuestion(lang, sampleIdx)}
+          onFocus={() => setNear(true)}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(text); } }}
         />
