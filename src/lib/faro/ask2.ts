@@ -25918,6 +25918,31 @@ export function answerFollowUp(
     // eje manda: desplaza con el desplazamiento, se sirve con su
     // verbo propio y jamás llega a la puerta de estrechar.
     const exclF = exclusionIn(state, names, folded, frame.kind === "period1" ? frameTiePool(c, frame) : undefined, otherNamer(state, lang));
+    /* LOS GRANOS (Paso 3, frente del cubo 2, séptimo corte,
+     * 2026-12-22): las hijas del día y de la semana del mes
+     * viven del marco que sus madres dejan — un rango de un
+     * solo día o un bloque de semana — y nombran otro día u
+     * otra semana del mismo mes. */
+    if (frame.kind === "period1" && frame.period.kind === "range") {
+      const p = frame.period;
+      const hijaDia = folded.match(/^\s*(y|and)\s+(el|the)\s+(\d{1,2})(st|nd|rd|th)?\s*\??\s*$/);
+      if (p.from === p.to && hijaDia) {
+        const dia = Number(hijaDia[3]);
+        if (dia >= 1 && dia <= 31) return servirDiaGrano(c, `${p.from.slice(0, 8)}${String(dia).padStart(2, "0")}`);
+      }
+      const ordinalesHija = ordinalesSemanaEn(folded);
+      if (ordinalesHija.length && p.from.startsWith(c.key)) {
+        /* Con la palabra («y la tercera semana») o desnuda
+         * («y la tercera») cuando el marco ES un bloque de
+         * semana de este mes, verificado contra los bloques
+         * declarados: la hija nombra otra semana del mismo
+         * mes y de la misma dirección que la madre dejó. */
+        const esBloque = [1, 2, 3, 4].some((n) => { const r = rangoSemanaDelMes(c.key, n); return r.from === p.from && r.to === p.to; });
+        if (/\bsemana\b|\bweek\b/.test(folded) || (esBloque && /^\s*(y|and)\s+(la|the)\s+\S+\s*\??\s*$/.test(folded))) {
+          return servirSemanaDelMes(c, [ordinalesHija[0]], frame.income);
+        }
+      }
+    }
     /* EL PORCENTAJE COMO RESPUESTA (Paso 3, frente del cubo 2,
      * sexto corte, 2026-12-22): la hija que pide el porcentaje
      * de lo que la madre acaba de servir se lee desde el MARCO,
@@ -31354,6 +31379,37 @@ function categoriaPorNombreRank(c: Ctx, folded: string): string | null {
 }
 
 function lecRanking(c: Ctx, folded: string): BankResult | null {
+  /* EL DÍA MÁS GRANDE (Paso 3, frente del cubo 2, séptimo corte,
+   * 2026-12-22): el superlativo del DÍA, sin alcance de
+   * categoría, sirve el día de mayor gasto total del mes en
+   * curso con su fecha y su cifra; el alcance declarado es el
+   * mes, que es el período por defecto de la casa. */
+  if (/\b(what day|que dia|which day|cual dia)\b/.test(folded) && /\b(biggest|mas grande|mayor|largest|highest)\b/.test(folded)) {
+    const porDia = new Map<string, { total: number; mayor: { concepto: string; v: number } }>();
+    for (const l of c.state.months[c.key]?.lines ?? []) {
+      if (!isSpendLine(c.state.structure, l)) continue;
+      const v = Math.abs(view(c, l));
+      if (v <= 0) continue;
+      const f = fechaDeLineaGrano(l);
+      const e = porDia.get(f) ?? { total: 0, mayor: { concepto: "", v: 0 } };
+      e.total += v;
+      if (v > e.mayor.v) e.mayor = { concepto: l.concept, v };
+      porDia.set(f, e);
+    }
+    let mejor: { f: string; total: number; mayor: { concepto: string; v: number } } | null = null;
+    for (const [f, e] of porDia) if (!mejor || e.total > mejor.total) mejor = { f, ...e };
+    if (mejor && mejor.total > 0) {
+      const mj: { f: string; total: number; mayor: { concepto: string; v: number } } = mejor;
+      const [, mm, dd] = mj.f.split("-");
+      return {
+        kind: "answer", family: "ranking",
+        verdict: L(c.lang, `El día que más gastaste este mes fue el ${Number(dd)} de ${NOMBRE_MES[mm][0]}: ${c.money(mj.total)} en total (lo mayor, ${mj.mayor.concepto} ${c.money(mj.mayor.v)}).`, `Your biggest day this month was ${NOMBRE_MES[mm][1]} ${Number(dd)}: ${c.money(mj.total)} in total (the biggest entry, ${mj.mayor.concepto} ${c.money(mj.mayor.v)}).`),
+        pieces: [{ label: mj.mayor.concepto, minor: mj.mayor.v }],
+        note: null, source: ["central.gastare"], lines: 0,
+      };
+    }
+    return null;
+  }
   /* A · EL GASTO MÁS GRANDE, con alcance o en inglés. */
   const superGasto = /(mas (grande|caro)|most expensive|biggest|largest|mayor gasto)/.test(folded)
     && /(gasto|compra|purchase|expense|spend|cargo|charge|salio|costo)/.test(folded);
@@ -31534,6 +31590,139 @@ function lecExclusionDeudas(c: Ctx, folded: string): BankResult | null {
  * palabras de su propio lector de metas, jamás un porcentaje
  * fabricado. Las ramas de continuación del corte viven en el
  * seguimiento del marco y en la capa de lecturas. */
+/* ---------------------------------------------------------------
+ * LOS GRANOS DE DÍA Y SEMANA DEL MES (Paso 3, frente del cubo 2,
+ * séptimo corte, 2026-12-22): el libro también se lee al grano del
+ * día y de la semana del mes. El día nombrado se sirve antes del
+ * juicio de confirmación, que leía el número del día como un
+ * monto y corregía una premisa que nadie hizo; la semana del mes
+ * va por bloques del calendario (1 a 7, 8 a 14, 15 a 21, 22 a
+ * fin), declarados en la declaración del corte. El día sin
+ * movimientos sirve su cero verdadero, que es una cifra y no un
+ * silencio. Toda cifra sale del libro con el predicado de la
+ * casa; la fecha de una línea es su bookedOn dentro de su mes.
+ * --------------------------------------------------------------- */
+const MESES_GRANO: [string, string][] = [
+  ["enero", "01"], ["febrero", "02"], ["marzo", "03"], ["abril", "04"], ["mayo", "05"], ["junio", "06"],
+  ["julio", "07"], ["agosto", "08"], ["septiembre", "09"], ["octubre", "10"], ["noviembre", "11"], ["diciembre", "12"],
+  ["january", "01"], ["february", "02"], ["march", "03"], ["april", "04"], ["may", "05"], ["june", "06"],
+  ["july", "07"], ["august", "08"], ["september", "09"], ["october", "10"], ["november", "11"], ["december", "12"],
+];
+const NOMBRE_MES: Record<string, [string, string]> = {
+  "01": ["enero", "January"], "02": ["febrero", "February"], "03": ["marzo", "March"], "04": ["abril", "April"],
+  "05": ["mayo", "May"], "06": ["junio", "June"], "07": ["julio", "July"], "08": ["agosto", "August"],
+  "09": ["septiembre", "September"], "10": ["octubre", "October"], "11": ["noviembre", "November"], "12": ["diciembre", "December"],
+};
+function fechaDeLineaGrano(l: Line): string {
+  return l.bookedOn && l.bookedOn.startsWith(l.monthKey) ? l.bookedOn : `${l.monthKey}-01`;
+}
+function servirDiaGrano(c: Ctx, fecha: string): BankResult {
+  const mk = fecha.slice(0, 7);
+  const lineas = (c.state.months[mk]?.lines ?? []).filter((l) => isSpendLine(c.state.structure, l) && fechaDeLineaGrano(l) === fecha)
+    .map((l) => ({ l, v: Math.abs(view(c, l)) })).filter((x) => x.v > 0).sort((a, b) => b.v - a.v);
+  const total = lineas.reduce((a, x) => a + x.v, 0);
+  const [y, m, d] = fecha.split("-");
+  const nombreFecha = L(c.lang, `${Number(d)} de ${NOMBRE_MES[m][0]} de ${y}`, `${NOMBRE_MES[m][1]} ${Number(d)}, ${y}`);
+  const frame: AskFrame = { kind: "period1", period: { kind: "range", from: fecha, to: fecha, label: fecha }, income: false, filter: null, total, exclusion: null };
+  if (total <= 0) {
+    return {
+      kind: "answer", family: "historia",
+      verdict: L(c.lang, `El ${nombreFecha} no salió nada: no hay gastos anotados ese día.`, `On ${nombreFecha} nothing went out: there is no spending recorded that day.`),
+      pieces: [], note: null, source: ["central.gastare"], lines: 0, frame,
+    };
+  }
+  const lista = lineas.slice(0, 4).map((x) => `${x.l.concept} ${c.money(x.v)}`).join(" · ");
+  return {
+    kind: "answer", family: "historia",
+    verdict: L(c.lang, `El ${nombreFecha} salieron ${c.money(total)}: ${lista}.`, `On ${nombreFecha} you spent ${c.money(total)}: ${lista}.`),
+    pieces: lineas.slice(0, 6).map((x) => ({ label: x.l.concept, minor: x.v })),
+    note: null, source: ["central.gastare"], lines: lineas.length, frame,
+  };
+}
+function lecDiaNombrado(c: Ctx, folded: string): BankResult | null {
+  if (!/\b(gaste|gastaste|gasto|gastos|salio|salieron|pague|spend|spent|spending)\b/.test(folded)) return null;
+  if (/\b(semana|week|quincena|cumpleanos|birthday|payday)\b/.test(folded)) return null;
+  /* ENMIENDA DE CANON (1.3.1012): el día nombrado dentro de un
+   * rango no es el grano del día: «desde el 5 de diciembre»,
+   * «entre el 3 y el 9», «since december 5» son ventanas y las
+   * sirve su lector de siempre. La corrida de la casa lo cazó
+   * en captura850 («los sobrevivientes»), que la base pura
+   * pasa y este corte rompía; la cerca devuelve esas formas
+   * intactas y no toca ninguna forma de la batería del corte. */
+  if (/\b(desde|since|entre|between|hasta|until)\b/.test(folded)) return null;
+  /* Día con mes nombrado: «el 24 de diciembre», «on december 24». */
+  for (const [nombre, mm] of MESES_GRANO) {
+    const mEs = folded.match(new RegExp(`\\b(\\d{1,2}) de ${nombre}\\b`));
+    const mEn = folded.match(new RegExp(`\\b${nombre} (\\d{1,2})(st|nd|rd|th)?\\b`));
+    const dia = mEs ? Number(mEs[1]) : mEn ? Number(mEn[1]) : 0;
+    if (dia >= 1 && dia <= 31) {
+      let y = Number(c.today.slice(0, 4));
+      const fecha = `${y}-${mm}-${String(dia).padStart(2, "0")}`;
+      if (fecha > c.today) y -= 1;
+      return servirDiaGrano(c, `${y}-${mm}-${String(dia).padStart(2, "0")}`);
+    }
+  }
+  /* Día del mes en curso: «el 15», «on the 15th». */
+  const m = folded.match(/\b(?:el|on the|the) (\d{1,2})(st|nd|rd|th)?\b/);
+  if (m) {
+    const dia = Number(m[1]);
+    if (dia >= 1 && dia <= 31) {
+      const fecha = `${c.key}-${String(dia).padStart(2, "0")}`;
+      if (fecha > c.today) {
+        return {
+          kind: "answer", family: "historia",
+          verdict: L(c.lang, `El ${dia} de este mes aún no llega: no hay nada anotado para ese día.`, `The ${dia}th of this month has not come yet: nothing is recorded for that day.`),
+          pieces: [], note: null, source: ["central.gastare"], lines: 0,
+        };
+      }
+      return servirDiaGrano(c, fecha);
+    }
+  }
+  return null;
+}
+const ORDINAL_SEMANA: [RegExp, number][] = [
+  [/\b(primera|first)\b/, 1], [/\b(segunda|second)\b/, 2], [/\b(tercera|third)\b/, 3], [/\b(cuarta|fourth)\b/, 4],
+];
+function rangoSemanaDelMes(key: string, ordinal: number): { from: string; to: string } {
+  const desde = (ordinal - 1) * 7 + 1;
+  const hasta = ordinal === 4 ? 31 : ordinal * 7;
+  const tope = sumarDiasVenc(`${key}-${String(hasta).padStart(2, "0")}`, 0);
+  return { from: `${key}-${String(desde).padStart(2, "0")}`, to: ordinal === 4 ? `${key}-31` : tope };
+}
+function ordinalesSemanaEn(folded: string): number[] {
+  const out: number[] = [];
+  for (const [rx, n] of ORDINAL_SEMANA) if (rx.test(folded) && !out.includes(n)) out.push(n);
+  return out;
+}
+function servirSemanaDelMes(c: Ctx, ordinales: number[], income: boolean): BankResult {
+  const nombreSem = (n: number) => L(c.lang, ["", "la primera semana", "la segunda semana", "la tercera semana", "la cuarta semana"][n], ["", "the first week", "the second week", "the third week", "the fourth week"][n]);
+  const partes: string[] = [];
+  const piezas: BankPiece[] = [];
+  let frame: AskFrame | undefined;
+  for (const n of ordinales) {
+    const r = rangoSemanaDelMes(c.key, n);
+    const per: Period = { kind: "range", from: r.from, to: r.to, label: nombreSem(n) };
+    const total = historiaPool(c, per, income, null).total;
+    partes.push(L(c.lang, `${nombreSem(n)} (del ${Number(r.from.slice(8))} al ${Number(r.to.slice(8))}): ${c.money(total)}`, `${nombreSem(n)} (${NOMBRE_MES[c.key.slice(5, 7)][1]} ${Number(r.from.slice(8))} to ${Number(r.to.slice(8))}): ${c.money(total)}`));
+    piezas.push({ label: nombreSem(n), minor: total });
+    if (!frame) frame = { kind: "period1", period: per, income, filter: null, total, exclusion: null };
+  }
+  return {
+    kind: "answer", family: "historia",
+    verdict: L(c.lang, `${income ? "Entró" : "Salió"} — ${partes.join(" · ")}.`, `${income ? "Came in" : "Went out"} — ${partes.join(" · ")}.`),
+    pieces: piezas, note: null, source: [income ? "central.tengo" : "central.gastare"], lines: 0, frame,
+  };
+}
+function lecSemanaDelMes(c: Ctx, folded: string): BankResult | null {
+  const esSemana = /\bsemana\b/.test(folded) && /\b(del mes|de este mes)\b/.test(folded);
+  const enWeek = /\bweek\b/.test(folded) && /\bof the month\b/.test(folded);
+  if (!esSemana && !enWeek) return null;
+  const ordinales = ordinalesSemanaEn(folded);
+  if (!ordinales.length) return null;
+  const income = /\b(entre|entro|entraron|cobre|recibi|ingres|income|came in|got paid|earned)\b/.test(folded);
+  return servirSemanaDelMes(c, ordinales, income);
+}
+
 function lecMetaPorcentaje(c: Ctx, folded: string): BankResult | null {
   if (!/\b(porcentaje|por ciento|percent|percentage)\b/.test(folded)) return null;
   if (!/\b(meta|metas|goal|goals)\b/.test(folded)) return null;
@@ -32407,6 +32596,36 @@ function herenciaExistencia(c: Ctx, convo: ConvoFrame, rawPregunta: string): Ban
  * (líneas vivas de papel de ahorro). Las otras dos ramas del
  * corte viven en el seguimiento del marco. Sin conversación de
  * la tasa, el turno cede entero. */
+/* LOS GRANOS · CADA DÍA (Paso 3, frente del cubo 2, séptimo
+ * corte, 2026-12-22): la hija «cuanto en cada dia» tras la
+ * confirmación de ayer con una categoría nombrada en la pregunta
+ * de la madre recibe las dos cifras — ayer y hoy — de esa
+ * categoría, computadas del libro; las piezas del veredicto de
+ * la madre no traen las dos y no se leen. */
+function lecCadaDia(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
+  if (!convo || convo.family !== "confirmacion") return null;
+  if (!/\b(ayer|yesterday)\b/.test(convo.periodPhrase ?? "")) return null;
+  if (!/\b(cada dia|each day)\b/.test(folded)) return null;
+  const catId = categoriaPorNombreRank(c, convo.question ?? "");
+  if (!catId) return null;
+  const cat = c.state.structure.categories.find((x) => x.id === catId);
+  if (!cat) return null;
+  const subIds = new Set((cat.subs ?? []).map((s) => s.id));
+  const ayer = sumarDiasVenc(c.today, -1);
+  const sumaDia = (fecha: string) => (c.state.months[fecha.slice(0, 7)]?.lines ?? [])
+    .filter((l) => isSpendLine(c.state.structure, l) && fechaDeLineaGrano(l) === fecha && (l.categoryId === catId || subIds.has(l.subId ?? "")))
+    .reduce((a, l) => a + Math.abs(view(c, l)), 0);
+  const vHoy = sumaDia(c.today);
+  const vAyer = sumaDia(ayer);
+  const nombre = c.names.cat(catId);
+  return {
+    kind: "answer", family: "historia",
+    verdict: L(c.lang, `${nombre}: hoy ${c.money(vHoy)} · ayer ${c.money(vAyer)}.`, `${nombre}: today ${c.money(vHoy)} · yesterday ${c.money(vAyer)}.`),
+    pieces: [{ label: L(c.lang, "Hoy", "Today"), minor: vHoy }, { label: L(c.lang, "Ayer", "Yesterday"), minor: vAyer }],
+    note: null, source: ["central.gastare"], lines: 0,
+  };
+}
+
 function lecPorcentaje(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
   if (!convo) return null;
   if (!/\b(porcentaje|por ciento|percent|percentage)\b/.test(folded)) return null;
@@ -33985,6 +34204,7 @@ function capaLecturas(state: LedgerState, key: string, lang: Lang, names: Namer,
     ?? lecEjesSolo(c, folded, convo ?? null, raw)
     ?? lecVerifHilo(c, folded, convo ?? null)
     ?? lecHerenciaHonesta(c, folded, convo ?? null)
+    ?? lecCadaDia(c, folded, convo ?? null)
     ?? lecPorcentaje(c, folded, convo ?? null)
     ?? lecHonesta(c, folded, convo ?? null);
 }
@@ -36773,6 +36993,23 @@ function answerSingle(
   {
     const mp9 = lecMetaPorcentaje(c, folded);
     if (mp9) return mp9;
+  }
+  // 0c-10 · EL DÍA NOMBRADO (Paso 3, frente del cubo 2, séptimo
+  // corte, 2026-12-22): el gasto de un día nombrado se sirve
+  // ANTES del juicio de confirmación, que leía el número del
+  // día como un monto y corregía una premisa que nadie hizo
+  // («what did i spend on the 15th» → «no fueron $15»).
+  {
+    const dn = lecDiaNombrado(c, folded);
+    if (dn) return dn;
+  }
+  // 0c-11 · LA SEMANA DEL MES (Paso 3, frente del cubo 2,
+  // séptimo corte, 2026-12-22): los bloques del calendario del
+  // mes en curso, en gasto o en entradas según el verbo; la
+  // casa servía estas formas con el tramo de «esta semana».
+  {
+    const sm = lecSemanaDelMes(c, folded);
+    if (sm) return sm;
   }
   // 0c · CONFIRMACIÓN (ola 9, CAZA-TRAMPAS clase 4): una afirmación con
   // cifra se JUZGA contra su motor antes de enrutar — «Mis ahorros son

@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1012",
+    date: "2026-12-22",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor contesta al grano del día",
+      en: "The Advisor answers down to the day",
+    },
+    points: {
+      es: [
+        "Tu Asesor ahora también te contesta al grano del día: cuánto gastaste un día concreto, cuánto entró o salió en cada semana del mes y qué día fue el más grande.",
+      ],
+      en: [
+        "Your Advisor now also answers down to the day: how much you spent on a given day, how much came in or went out in each week of the month, and which day was the biggest.",
+      ],
+    },
+  },
+  {
     version: "1.3.1011",
     date: "2026-12-22",
     level: "menor",
