@@ -206,9 +206,19 @@ test("346 · el anuncio: una sola tarjeta, la grande más nueva sin ver", () => 
   // el resplandor tenue de la cifra corta, de Inspiration)
   // también nace GRANDE: la grande más nueva pasa a ser
   // la 1007.
-  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.1007");
+  // ENMIENDA 1.3.1013: la 1013 (la noche de envoltorio de
+  // Inspiration: el Estudio más fino, la ventana de guardar
+  // reproporcionada, la leyenda con su línea de color)
+  // también nace GRANDE: la grande más nueva pasa a ser
+  // la 1013.
+  // ENMIENDA 1.3.1019: la 1019 (Tus preguntas con su hora
+  // y su forma, de Inspiration: el historial asentado el
+  // 2026-12-21 por fin en la app, y las flechitas de scroll
+  // en su sitio en las hojas completas) también nace
+  // GRANDE: la grande más nueva pasa a ser la 1019.
+  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.1019");
   // Desde la 342 (menor): la grande más nueva del tramo es una sola, no una pila.
-  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.1007");
+  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.1019");
   // El tramo (seen, current] no incluye lo ya visto ni lo futuro.
   const tramo = newsBetween("1.3.340", "1.3.344").map((n) => n.version);
   assert.deepEqual(tramo, ["1.3.344", "1.3.343", "1.3.342"]);

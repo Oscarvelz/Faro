@@ -49,13 +49,29 @@ export function ToTop({ lang }: { lang: string }) {
       let bottom = 16;
       let right = 12;
       const dock = document.querySelector(".dock");
+      // La capa que cubre (Oscar, 2026-12-23, con su captura del
+      // historial): si el scroller vive dentro de una capa fija por
+      // encima del dock — una hoja a pantalla completa como «Tus
+      // preguntas» — el dock no está en esta superficie aunque siga
+      // en el DOM bajo la hoja: su altura no se reserva y las
+      // flechas bajan a su sitio, al borde de la hoja. Sin esta
+      // cuenta quedaban flotando a la altura del dock ausente.
+      let coverZ: number | null = null;
+      if (s) {
+        for (let e: HTMLElement | null = s; e; e = e.parentElement) {
+          const st = getComputedStyle(e);
+          if (st.position === "fixed" && st.zIndex !== "auto") { coverZ = Number(st.zIndex); break; }
+        }
+      }
+      const dockZ = dock ? Number(getComputedStyle(dock).zIndex) : NaN;
+      const dockCovered = coverZ !== null && Number.isFinite(dockZ) && dockZ < coverZ;
       // 1.3.372: la altura de casa se mide SIN el deslizamiento (offsetHeight
       // y el bottom del CSS no sienten el transform): el descenso mismo lo
       // aporta la variable --dock-drop que publica el cromo, consumida por
       // la propiedad translate — así Subir y el botón de Vista se mueven en
       // un solo reloj, exactamente con la barra.
       // 1.3.374: el botón mide 31 (otro 13 % menos, palabra de Oscar).
-      if (vis(dock) && (dock as HTMLElement).offsetHeight > 0) {
+      if (!dockCovered && vis(dock) && (dock as HTMLElement).offsetHeight > 0) {
         const extra = parseFloat(getComputedStyle(dock).bottom);
         const travel = (dock as HTMLElement).offsetHeight + (Number.isFinite(extra) ? Math.max(0, extra) : 0);
         bottom = Math.max(bottom, travel + 12);
@@ -75,12 +91,7 @@ export function ToTop({ lang }: { lang: string }) {
         if (r.left < W - right && r.right > ax && r.top < H - bottom && r.bottom > ay) bottom = H - r.top + 10;
       }
       let z = 32;
-      if (s) {
-        for (let e: HTMLElement | null = s; e; e = e.parentElement) {
-          const st = getComputedStyle(e);
-          if (st.position === "fixed" && st.zIndex !== "auto") { z = Number(st.zIndex) + 1; break; }
-        }
-      }
+      if (coverZ !== null) z = coverZ + 1;
       setPos((p) => (p.right === right && p.bottom === bottom && p.z === z ? p : { right, bottom, z }));
     };
     const check = (moving = false) => {

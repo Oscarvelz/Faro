@@ -50,6 +50,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1019",
+    date: "2026-12-23",
+    level: "grande",
+    topic: "asesor",
+    title: {
+      es: "Tus preguntas, con su hora y su forma",
+      en: "Your questions, with their time and their form",
+    },
+    points: {
+      es: [
+        "En «Tus preguntas», cada pregunta muestra ahora la hora en que la hiciste; la fecha vive una sola vez, en el encabezado de su día.",
+        "Desliza una pregunta para fijarla o borrarla; las fijadas conservan su fecha y su hora.",
+        "Las flechas de desplazamiento rápido vuelven a su sitio en las páginas que cubren toda la pantalla.",
+      ],
+      en: [
+        "In “Your questions”, each question now shows the time you asked it; the date lives once, in its day's heading.",
+        "Slide a question to pin or delete it; pinned ones keep their date and time.",
+        "The quick-scroll arrows are back in place on pages that cover the whole screen.",
+      ],
+    },
+  },
+  {
     version: "1.3.1018",
     date: "2026-12-23",
     level: "menor",

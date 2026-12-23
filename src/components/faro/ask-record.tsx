@@ -17,7 +17,7 @@
  * confirmación, y la confirmación lleva su icono junto al título.
  */
 import "./ask-record.css";
-import { ArrowLeft, Download, GraduationCap, History, Pin, PinOff, RotateCcw, Search, Trash2, X } from "lucide-react";
+import { ArrowLeft, Download, GraduationCap, History, MoveHorizontal, Pin, PinOff, RotateCcw, Search, Trash2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFaro } from "@/components/faro/provider";
 import type { AskEntry, Currency } from "@/lib/faro/types";
@@ -76,6 +76,11 @@ export function AskRecordPage({ focusId, onClose, onReask, reAskEntry }: Props) 
     if (g) g.items.push(e); else days.push({ day: e.day, items: [e] });
   }
   const today = dayOf(new Date());
+  // Ayer, con la misma cuenta de dayLabel (mediodía anclado, sin
+  // atajos de 24 horas que un cambio de horario rompe).
+  const ayerDate = new Date(`${today}T12:00:00`);
+  ayerDate.setDate(ayerDate.getDate() - 1);
+  const ayer = dayOf(ayerDate);
 
   const doDelete = (e: AskEntry) => {
     commitGuarded((s) => removeEntry(s, e.id), L(lg, "Tus preguntas", "Your questions"));
@@ -204,9 +209,18 @@ export function AskRecordPage({ focusId, onClose, onReask, reAskEntry }: Props) 
               {pinned.map((e) => renderRow(e, true))}
             </div>
           ) : null}
+          {/* La línea que anuncia el gesto (Oscar, 2026-12-21): las
+              acciones viven escondidas tras la fila; sin esta línea
+              corta y quieta, con su icono pequeño al lado, quien no
+              conoce el deslizamiento nunca las encuentra. Su asiento
+              es el espacio entre Fijadas y Hoy, con aire a los dos
+              lados para que nada quede pegado. */}
+          {days.length > 0 ? (
+            <p className="askrec-slide-hint"><MoveHorizontal size={13} aria-hidden /> {L(lg, "Desliza una pregunta para fijarla o borrarla.", "Slide a question to pin or delete it.")}</p>
+          ) : null}
           {days.map((g) => (
             <div className="askrec-group" key={g.day}>
-              <p className="askrec-day">{dayLabel(g.day, lg, today)}</p>
+              <p className="askrec-day">{dayLabel(g.day, lg, today)}{g.day === today || g.day === ayer ? <span className="askrec-date">{dateLabelOfDay(g.day, lg)}</span> : null}</p>
               {g.items.map((e) => renderRow(e))}
             </div>
           ))}
@@ -269,11 +283,14 @@ function RecordRow(props: {
     <div className="askrec-row-wrap">
      <div className="askrec-row-shell">
       <div className="askrec-row-actions" aria-hidden={!props.revealed}>
-        <button type="button" className="askrec-act is-pin" data-anchor="ask-record-swipe-pin" onClick={props.onPin}>
-          {e.pinned ? <PinOff size={14} /> : <Pin size={14} />} {e.pinned ? L(lang, "Desfijar", "Unpin") : L(lang, "Fijar", "Pin")}
+        {/* Sin texto bajo el icono (Oscar, 2026-12-21): el glifo dice
+            la acción y la palabra la repetía; el nombre queda en el
+            aria-label para quien lo lee con la voz. */}
+        <button type="button" className="askrec-act is-pin" data-anchor="ask-record-swipe-pin" aria-label={e.pinned ? L(lang, "Desfijar", "Unpin") : L(lang, "Fijar", "Pin")} onClick={props.onPin}>
+          {e.pinned ? <PinOff size={20} /> : <Pin size={20} />}
         </button>
-        <button type="button" className="askrec-act is-del" data-anchor="ask-record-swipe-del" onClick={props.onDelete}>
-          <Trash2 size={14} /> {L(lang, "Borrar", "Delete")}
+        <button type="button" className="askrec-act is-del" data-anchor="ask-record-swipe-del" aria-label={L(lang, "Borrar", "Delete")} onClick={props.onDelete}>
+          <Trash2 size={20} />
         </button>
       </div>
       <div
@@ -307,7 +324,14 @@ function RecordRow(props: {
         <div className="askrec-row-main">
           <span className="askrec-q">{e.q}</span>
           <span className="askrec-meta">
-            {dateLabelOfDay(e.day, lang)}
+            {/* La fecha vive en el encabezado del día (Oscar, 2026-12-21):
+                la fila captura la hora en que se preguntó, que es lo que
+                distingue a una pregunta de otra dentro del mismo día. En
+                el grupo de Fijadas, que mezcla días, la fila lleva la
+                fecha y la hora. */}
+            {props.inPinnedGroup
+              ? `${dateLabelOfDay(e.day, lang)} · ${new Date(e.at).toLocaleTimeString(lang === "es" ? "es" : "en", { hour: "2-digit", minute: "2-digit" })}`
+              : new Date(e.at).toLocaleTimeString(lang === "es" ? "es" : "en", { hour: "2-digit", minute: "2-digit" })}
             {e.pinned && !props.inPinnedGroup ? <Pin size={11} aria-hidden /> : null}
           </span>
         </div>
