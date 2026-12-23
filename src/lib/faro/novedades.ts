@@ -50,6 +50,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1023",
+    date: "2026-12-23",
+    level: "grande",
+    topic: "asesor",
+    title: {
+      es: "Tu historial, día por día",
+      en: "Your history, day by day",
+    },
+    points: {
+      es: [
+        "En «Tus preguntas», solo hoy viene abierto: cada otro día espera plegado en su fecha y se abre con un toque en su encabezado.",
+        "La página muestra tus últimos 15 días; tus preguntas fijadas se quedan siempre a la vista, y al buscar encuentras también las más viejas.",
+      ],
+      en: [
+        "In Your questions, only today starts open: every other day waits folded under its date and opens with a tap on its heading.",
+        "The page shows your last 15 days; your pinned questions always stay in view, and searching finds the older ones too.",
+      ],
+    },
+  },
+  {
     version: "1.3.1022",
     date: "2026-12-23",
     level: "menor",

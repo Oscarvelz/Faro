@@ -29,7 +29,11 @@
 .askrec-keep { display: flex; gap: 6px; flex-wrap: wrap; }
 .askrec-manage .askrec-note { margin: 0; font-size: .86rem; color: var(--muted); line-height: 1.45; }
 
-.askrec-day { margin: 0; padding: 2px 12px 4px; color: var(--faint); font-size: .68rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+/* Las fechas nacen en el borde de las tarjetas (la línea
+   roja de Oscar, 2026-12-23): sin relleno horizontal, el
+   encabezado del día, su píldora y su flecha comparten los
+   dos bordes de las filas, 16 y 374. */
+.askrec-day { margin: 0; padding: 2px 0 4px; color: var(--faint); font-size: .68rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
 /* La fecha del día, en su pastilla quieta junto al rótulo (Oscar,
    2026-12-21): HOY y AYER la llevan aquí, una sola vez por día, y las
    filas quedan libres para la hora. */
@@ -37,6 +41,22 @@
 /* El rótulo del día cierra con su regla hasta el borde: la página
    se lee por secciones, no como una pila de losas sueltas. */
 .askrec-day::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+/* El encabezado del día como puerta (Oscar, 2026-12-23): el
+   día plegado se abre tocando su fecha; el botón hereda la
+   forma de la línea y no trae traje propio. */
+button.askrec-day { width: 100%; background: none; border: 0; font-family: inherit; cursor: pointer; text-align: left; }
+.askrec-day-txt { display: inline-flex; align-items: center; gap: 6px; }
+/* La flecha del pliegue vive en el extremo derecho (Oscar,
+   2026-12-23): tras la línea, alineada en la misma columna
+   en todos los encabezados. */
+.askrec-day.is-toggle .askrec-day-txt { order: 1; }
+.askrec-day.is-toggle::after { order: 2; }
+.askrec-day.is-toggle svg { order: 3; }
+/* La nota de la ventana (Oscar, 2026-12-23): una línea,
+   centrada, como estaba bien. Sin icono secundario y en
+   letra menor que la nota de la cabecera, por su palabra
+   de la misma mañana. */
+.askrec-window-note { padding: 12px 12px 2px; font-size: .8rem; white-space: nowrap; text-align: center; }
 .askrec-day svg { color: var(--accent); }
 .askrec-row-wrap { margin-bottom: 8px; }
 .askrec-row-shell { position: relative; }

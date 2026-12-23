@@ -17,7 +17,7 @@
  * confirmación, y la confirmación lleva su icono junto al título.
  */
 import "./ask-record.css";
-import { ArrowLeft, Download, GraduationCap, History, MoveHorizontal, Pin, PinOff, RotateCcw, Search, Trash2, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronUp, Download, GraduationCap, History, MoveHorizontal, Pin, PinOff, RotateCcw, Search, Trash2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFaro } from "@/components/faro/provider";
 import type { AskEntry, Currency } from "@/lib/faro/types";
@@ -48,6 +48,11 @@ export function AskRecordPage({ focusId, onClose, onReask, reAskEntry }: Props) 
   const [revealedId, setRevealedId] = useState<string | null>(null);
   const [confirmDel, setConfirmDel] = useState<AskEntry | null>(null);
   const [seriesOpen, setSeriesOpen] = useState(false);
+  // Solo Hoy nace desplegado (Oscar, 2026-12-23): los demás días
+  // esperan plegados en su fecha y se abren a un toque en su
+  // encabezado, para que la página no sea una cola interminable.
+  const [openDays, setOpenDays] = useState<ReadonlySet<string>>(() => new Set([dayOf(new Date())]));
+  const toggleDay = (d: string) => setOpenDays((prev) => { const next = new Set(prev); if (next.has(d)) next.delete(d); else next.add(d); return next; });
   const [deadDoor] = useState(() => Boolean(focusId) && !entries.some((e) => e.id === focusId));
   const consumedRef = useRef<string | null>(null);
 
@@ -81,6 +86,18 @@ export function AskRecordPage({ focusId, onClose, onReask, reAskEntry }: Props) 
   const ayerDate = new Date(`${today}T12:00:00`);
   ayerDate.setDate(ayerDate.getDate() - 1);
   const ayer = dayOf(ayerDate);
+  // La ventana de la página (Oscar, 2026-12-23): aquí se
+  // muestran hasta los últimos 15 días. Lo más viejo no se
+  // borra por esta ventana — eso lo manda la conservación de
+  // Gestionar —, solo no se presenta en esta lista; las
+  // fijadas viven fuera de la ventana, como viven fuera de
+  // la limpieza. Al buscar, la ventana cede: quien busca una
+  // pregunta la encuentra aunque sea vieja, con su día abierto.
+  const winDate = new Date(`${today}T12:00:00`);
+  winDate.setDate(winDate.getDate() - 14);
+  const winStart = dayOf(winDate);
+  const searching = query.trim().length > 0;
+  const shownDays = searching ? days : days.filter((g) => g.day >= winStart);
 
   const doDelete = (e: AskEntry) => {
     commitGuarded((s) => removeEntry(s, e.id), L(lg, "Tus preguntas", "Your questions"));
@@ -215,15 +232,38 @@ export function AskRecordPage({ focusId, onClose, onReask, reAskEntry }: Props) 
               conoce el deslizamiento nunca las encuentra. Su asiento
               es el espacio entre Fijadas y Hoy, con aire a los dos
               lados para que nada quede pegado. */}
-          {days.length > 0 ? (
+          {shownDays.length > 0 ? (
             <p className="askrec-slide-hint"><MoveHorizontal size={13} aria-hidden /> {L(lg, "Desliza una pregunta para fijarla o borrarla.", "Slide a question to pin or delete it.")}</p>
           ) : null}
-          {days.map((g) => (
-            <div className="askrec-group" key={g.day}>
-              <p className="askrec-day">{dayLabel(g.day, lg, today)}{g.day === today || g.day === ayer ? <span className="askrec-date">{dateLabelOfDay(g.day, lg)}</span> : null}</p>
-              {g.items.map((e) => renderRow(e))}
-            </div>
-          ))}
+          {shownDays.map((g) => {
+            const open = searching || openDays.has(g.day);
+            const isHA = g.day === today || g.day === ayer;
+            // Todas las fechas visten igual (Oscar, 2026-12-23):
+            // la píldora quieta con la fecha entera; Hoy y Ayer
+            // conservan su palabra delante, y el año entra en
+            // la píldora solo cuando el día es de otro año.
+            const pillText = dateLabelOfDay(g.day, lg) + (g.day.slice(0, 4) !== today.slice(0, 4) ? L(lg, ` de ${g.day.slice(0, 4)}`, `, ${g.day.slice(0, 4)}`) : "");
+            return (
+              <div className="askrec-group" key={g.day}>
+                <button type="button" className="askrec-day is-toggle" data-anchor={`ask-record-day-${g.day}`} aria-expanded={open} onClick={() => toggleDay(g.day)}>
+                  <span className="askrec-day-txt">{isHA ? dayLabel(g.day, lg, today) : null}<span className="askrec-date">{pillText}</span></span>
+                  {/* Las flechas del pliegue apuntan abajo al
+                      desplegar y arriba al plegar (Oscar,
+                      2026-12-23): nada de flechas hacia afuera. */}
+                  {open ? <ChevronUp size={14} aria-hidden /> : <ChevronDown size={14} aria-hidden />}
+                </button>
+                {open ? g.items.map((e) => renderRow(e)) : null}
+              </div>
+            );
+          })}
+          {/* La nota del fondo (Oscar, 2026-12-23): la ventana
+              se dice a sí misma, en una línea quieta, para que
+              nadie crea que el historial entero vive aquí ni
+              que lo viejo se borró. Se renueva sola porque la
+              ventana rueda con el calendario. */}
+          {!searching ? (
+            <p className="askrec-note askrec-window-note">{L(lg, "Aquí se muestran tus últimos 15 días de historial.", "Your last 15 days of history show here.")}</p>
+          ) : null}
         </>
       )}
       </div>
