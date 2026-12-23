@@ -229,13 +229,16 @@ function measureOver(els: HTMLElement[]): HTMLElement[] {
   return over;
 }
 
+// An amount can end at the floor and still not fit. That was its answer for this same place: asking again gives it again.
+const stillOver = (els: HTMLElement[]) => measureOver(els).filter((el) => !(el.style.fontSize && unchanged(placeOf(el))));
+
 // The .num pass, phased (see the note at the top): resets together, measures
 // reads-only, shrinks only what overflows. Returns the amounts it shrank.
 function fitNums(): HTMLElement[] {
   const els = fitList();
   const stale = els.filter((el) => el.style.fontSize && !unchanged(placeOf(el)));
   for (const el of stale) { el.style.fontSize = ""; sweepWrote = true; }
-  const over = measureOver(els);
+  const over = stillOver(els);
   // One that kept its size and no longer fits starts over from its natural size, like the rest.
   for (const el of over) if (el.style.fontSize) el.style.fontSize = "";
   fitLoops(over);
@@ -398,7 +401,7 @@ function scheduleRecheck() {
       segTabs();
       cobroNames();
       leverAmt();
-      const over = measureOver(fitList());
+      const over = stillOver(fitList());
       for (const el of over) el.style.fontSize = "";
       fitLoops(over);
       groupKickers();
