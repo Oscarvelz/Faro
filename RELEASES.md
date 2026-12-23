@@ -7677,3 +7677,51 @@ censo de la ola 12 en este mismo corte. Corrida de la casa: 7.801 pruebas, con l
 de los dos especímenes parados de la base (captura882 y la
 frontera todo de alcance) y el conteo de tipos en cero.
 Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1011 — LAS CURAS DEL ASESOR DE CLAUDE, INTEGRADAS
+
+La rama duet/asesor-curas-v1 de Claude, el agente (un commit
+sobre la 1.3.1006, cinco archivos), verificada por la casa
+por muestra y medición sobre un árbol de prueba antes de
+integrar, e integrada con el fallo del comandante sobre sus
+dos decisiones en hueco de ley. Lo que entra: borrar, cambiar
+y corregir con referencia sobre lo ya asentado (C3, con sus
+cercas: las preguntas no son orden, dos candidatos que la
+frase no separa salen como «¿Cuál?»); configurar por frase
+(C6: el tope mensual de la categoría, que se asienta por
+orden-settle con su caso nuevo en la unión de borradores);
+la forma canónica que lleva unas pocas formas cortas y de
+la calle a la pregunta que su familia ya sirve, sin inventar
+respuestas; el veto del asentado y las cercas del relato
+(C5: la repetición y el futuro no son movimiento de hoy; la
+cola en futuro del préstamo no se asienta ni se programa a
+ciegas, el eco lo dice); el ahorro desnudo que pregunta el
+destino; y las curas de detalle C1, C4 y C7. LAS DOS
+DECISIONES, FALLADAS A FAVOR Y VERIFICADAS EN LA PIEZA:
+«me pagan 750» sin concepto toma la línea de ingreso fijo
+del libro solo cuando hay exactamente una entre este mes y
+el anterior; con varias o ninguna se pregunta como siempre,
+y la cerca está escrita así en el código. «El último» y
+«undo» son la línea asentada más reciente, y deshacer es
+archivarla: restaurable desde el Archivo, nada se borra.
+EL ASIENTO DE LA CASA, DECLARADO: tres enmiendas propias,
+cada una con su comentario fechado — el censo de rutas
+delegadas de la ola 12 clasifica el cuarto sitio de
+confirmOrden (el del tope); el censo de recetas de la ola 19
+sube la cuenta del sitio de ask-box de 3 a 4; y la firma de
+la prueba de mutaciones nombra la variante «tope» de la
+unión ensanchada. La composición del ask2 se hizo por fusión
+de tres vías contra el ancestro común (la 1008), porque un
+parche por contexto ancló un bloque en un gemelo y el conteo
+de tipos lo cazó antes de publicar: la fusión deja las 274
+líneas de las curas y las 169 del porcentaje, verificadas
+línea a línea. Medida de la casa sobre el árbol portado:
+7.795 pruebas sin regresiones de comportamiento. EL
+HALLAZGO GRAVE NO ENTRA EN ESTA RAMA: «pagué 40 de uber con
+la visa» sigue asentando un abono a la tarjeta y perdiendo
+el gasto, comprobado en el árbol vivo; queda en la lista de
+la ronda siguiente, como su acta lo declara. Corrida de la
+casa: 7.801 pruebas, con los únicos fallos de los dos
+especímenes parados de la base (captura882 y la frontera
+todo de alcance) y el conteo de tipos en cero.
+Novedades: nota menor con el tema del Asesor.
