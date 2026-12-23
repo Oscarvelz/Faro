@@ -7772,3 +7772,91 @@ Corredor (acta custodia-granos/ACTA-CIERRE-GRANOS.md): la
 pieza entera en el árbol de llegada, su batería 9 de 9 por
 su mano y las 16 filas del par adjudicadas contra el libro.
 Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1013 — EL ESTUDIO SE VE MÁS FINO (2026-12-22)
+
+Ola grande de Inspiration, la noche de envoltorio de Oscar,
+aprobada por él pieza a pieza en su chat y aterrizada por la
+mano de Inspiration sobre la base exacta de la 1012 en vivo.
+
+La ficha Gastaré de las lentes del Estudio queda opaca por
+construcción: su fondo llevaba el acero de Tron solo, un
+degradado translúcido, y ahora compone sobre el fondo opaco
+de la casa, como la ficha Tengo. La ventana que confirma al
+guardar un registro queda reproporcionada y opaca también en
+Tron: título un paso menor, sello un paso mayor, aire menor,
+botones a 46, y el sello estirado a la altura de su columna.
+
+La leyenda de colores de la tarjeta de los cien deja las
+burbujas: lista fina en dos columnas, sin borde ni fondo,
+cada rubro con su cuenta a la derecha y debajo una línea
+premium de su propio color que se desvanece en los extremos.
+El aviso de deudas del entrenador gana su forma terminada:
+bandeja sólida, su icono de bombilla junto al texto y sus
+dos botones en pareja llenando la fila. Las líneas rectas
+de Próximos pagos, su riel y el divisor de su lista, pasan
+a la línea premium del acento al 45 % que se desvanece en
+los extremos, y el titular cuenta bien el singular en las
+dos lenguas y en todas sus ramas.
+
+Dos cabeceras del panorama estrenan la forma asentada de
+la casa: icono único y la descripción corta con su ayuda
+debajo del título. Próximos pagos lleva CalendarClock y
+«Lo que viene»; la tarjeta de los cien lleva LayoutGrid y
+se llama ahora «De cien en cien», nombre que dice cómo la
+tarjeta lee el dinero y vale en las dos monedas. El título
+de la Regla baja un paso su letra solo en su cabecera y
+cabe en una sola línea. El pin de las tarjetas plegables
+del Estudio se gana su sitio solo con todo plegado: con
+Desplegar activo no se pinta, y al deseleccionarlo aparece
+como estaba, fallo de Oscar del 2026-12-20 aterrizado por
+fin. El icono del amanecer del Asesor despliega el día en
+breve al mostrarlo, sin un segundo toque.
+
+Coordinación declarada: los ocho archivos de fuente de esta
+ola entraron al árbol con la 1012 en curso; la capa de
+versión se retiró entera mientras Canon publicaba la suya,
+y se repuso sobre su base en vivo verificada, con los dos
+pines de captura385 y los de novedades346 re-fijados a la
+1013 con sus enmiendas fechadas.
+
+Corrida de la casa: (se completa al cierre) y el conteo de
+tipos en cero.
+Novedades: nota grande con el tema del Estudio.
+
+## 1.3.1014 — EL PRÓXIMO COBRO Y EL MES NOMBRADO (Paso 3, frente del cubo 2, octavo corte)
+
+Tres ramas dentro del lector de vencimientos. La
+proyección a un mes nombrado, en su próxima ocurrencia y
+hasta dos meses fuera, compone el mes desde los días
+declarados: tarjetas por su día y su mínimo, préstamos por
+su día y su cuota, series fijas y suscripciones vivas por
+su día y su último monto; sirve los dos grupos nombrados
+con el total de lo conocido y su cerca dicha, porque el
+gasto variable de ese mes no está en esta cuenta.
+Diciembre de 2026: deudas $375 y catorce cargos fijos por
+$1,385.94; lo conocido suma $1,760.94, y el apartado de
+Chase no es un cargo fijo, como la sonda del libro mostró
+y el Corredor falló. La forma escueta de suscripciones
+sirve su total del mes con su conteo ($99.95 en 6). Y
+cuándo pagar a un nombre que no resuelve a ninguna deuda
+del libro sirve la falta de la casa con el nombre dicho,
+tras la cerca que la medida cazó robando seis formas con
+dueño y que este corte devolvió enteras. Batería 8 de 8.
+Par de campo: 7 distintas de 4.939, 6 ganancia y 1 costo
+declarado — la hija «y cuanto en total» tras la proyección
+cae en desconocido, porque el marco futuro que la servía
+era una trampa y se retiró en el mismo empuje; la hija
+queda nombrada en el frente de composición. Su agregador
+tocado quedó clasificado en el censo de la ola 12 en este
+mismo corte. La composición contra la base viva de la
+1013 se hizo por fusión de tres vías contra su base de los
+granos, verificada línea a línea: su árbol traía mi cerca
+de rangos de la 1012 asentada por su mano en otra posición
+y con otra redacción del comentario, de modo que la copia
+suya se retiró antes de fundir y la cerca vive una sola
+vez, en la forma de Canon. Corrida de la casa: 7.818
+pruebas, con los únicos fallos en los dos especímenes
+parados de la base (captura882 y la frontera todo de
+alcance) y el conteo de tipos en cero.
+Novedades: nota menor con el tema del Asesor.
