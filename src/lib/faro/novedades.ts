@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1032",
+    date: "2026-12-23",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor dice cuándo un total no se puede saber",
+      en: "The Advisor says when a total cannot be known",
+    },
+    points: {
+      es: [
+        "El Asesor ya dice con franqueza cuando un total no se puede saber: lo que entró por una venta, una beca o un bono no está anotado como ingreso, el sueldo está anotado tal como entró porque el libro no guarda descuentos ni montos brutos, y de un préstamo puede decir cuánto se recibió.",
+      ],
+      en: [
+        "The Advisor now says plainly when a total cannot be known: what came in from a sale, a scholarship or a bonus is not recorded as income, the salary is recorded as it came in because the book keeps no deductions or gross amounts, and for a loan it can say how much was received.",
+      ],
+    },
+  },
+  {
     version: "1.3.1031",
     date: "2026-12-23",
     level: "grande",
