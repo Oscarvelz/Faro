@@ -13,7 +13,11 @@ const PHONE = "(max-width: 699px)";
 const BUDGET_MS = 7;
 
 const heights = new Map<string, number>();
+// Al girar el teléfono los altos ya no valen. (Se escucha en vez de mirar `innerWidth`: leerlo coloca la página entera.)
+if (typeof window !== "undefined") window.addEventListener("resize", () => heights.clear());
 let queue: HTMLElement[] = [];
+/** Las que abrieron la página a la vista: su alto se anota al final, con todo ya colocado. */
+let opening: HTMLElement[] = [];
 let raf = 0;
 let timer = 0;
 /** Lo que tarda la entrada de una página: mientras se mueve, nada más compite por el cuadro. */
@@ -44,6 +48,8 @@ function hurry() {
 
 function done() {
   halt();
+  for (const el of opening) if (el.isConnected) heights.set(el.dataset.lateName!, el.offsetHeight);
+  opening = [];
   window.dispatchEvent(new Event("faro-face-shown"));
   window.dispatchEvent(new Event("faro-late-done"));
 }
@@ -85,14 +91,22 @@ export function openLight(root: HTMLElement | null): void {
   const place = (el: HTMLElement) => Number(el.style.order) || 0;
   cards.sort((a, b) => place(a) - place(b));
   cards.forEach((el, i) => {
-    if (!i) return;
     el.dataset.lateName = nameOf(el, i);
+    if (!i) return;
     el.style.setProperty("--late-h", `${heights.get(el.dataset.lateName) ?? guess(el)}px`);
     el.setAttribute("data-late", "");
   });
   const floor = window.innerHeight + 40;
+  // Con los altos de la última visita basta una mirada a la primera; las demás se destapan de una en una hasta llenar la
+  // pantalla. A una tarjeta que espera no se le pregunta dónde está: contestar obligaría a colocar lo que está esperando.
   let next = 1;
-  while (next < cards.length && cards[next - 1]!.getBoundingClientRect().bottom < floor) show(cards[next++]!);
+  let foot = cards[0]!.getBoundingClientRect().bottom;
+  while (next < cards.length && foot < floor) {
+    const el = cards[next++]!, tall = heights.get(el.dataset.lateName!);
+    show(el);
+    foot = tall ? foot + tall : el.getBoundingClientRect().bottom;
+  }
+  opening = cards.slice(0, next);
   wait(cards.slice(next));
 }
 
