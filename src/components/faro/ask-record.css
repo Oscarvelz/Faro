@@ -17,8 +17,10 @@
 .askrec-seal svg { color: var(--accent); flex: none; margin-top: 1px; }
 .askrec-seal p { margin: 0; font-size: .86rem; line-height: 1.45; }
 .askrec-note { margin: 0; font-size: .88rem; color: var(--muted); line-height: 1.45; }
-.askrec-slide-hint { display: flex; align-items: center; gap: 6px; margin: 0; padding-left: 12px; font-size: .8rem; color: var(--muted); }
-.askrec-slide-hint svg { flex: none; opacity: .75; }
+/* Centrada como la nota del fondo y sin icono secundario
+   (Oscar, 2026-12-23): las dos líneas quietas de la página
+   visten igual. */
+.askrec-slide-hint { margin: 0; font-size: .8rem; color: var(--muted); text-align: center; }
 .askrec-search { display: flex; align-items: center; gap: 8px; width: 100%; box-sizing: border-box; }
 .askrec-search svg { color: var(--muted); flex: none; margin-left: 4px; }
 .askrec-search input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--fg); font: inherit; font-size: .95rem; padding: 9px 0; }

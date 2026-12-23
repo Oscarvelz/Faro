@@ -17,7 +17,7 @@
  * confirmación, y la confirmación lleva su icono junto al título.
  */
 import "./ask-record.css";
-import { ArrowLeft, ChevronDown, ChevronUp, Download, GraduationCap, History, MoveHorizontal, Pin, PinOff, RotateCcw, Search, Trash2, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronUp, Download, GraduationCap, History, Pin, PinOff, RotateCcw, Search, Trash2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFaro } from "@/components/faro/provider";
 import type { AskEntry, Currency } from "@/lib/faro/types";
@@ -220,20 +220,20 @@ export function AskRecordPage({ focusId, onClose, onReask, reAskEntry }: Props) 
         <p className="askrec-note" data-anchor="ask-record-nomatch">{L(lg, "Ninguna pregunta guardada casa con esa búsqueda.", "No saved question matches that search.")}</p>
       ) : (
         <>
+          {/* La línea que anuncia el gesto (Oscar, 2026-12-21;
+              asiento y forma del 2026-12-23): las acciones viven
+              escondidas tras la fila; sin esta línea corta y
+              quieta, quien no conoce el deslizamiento nunca las
+              encuentra. Vive encima de Fijadas, centrada como la
+              nota del fondo y sin icono secundario. */}
+          {shownDays.length > 0 ? (
+            <p className="askrec-slide-hint">{L(lg, "Desliza una pregunta para fijarla o borrarla.", "Slide a question to pin or delete it.")}</p>
+          ) : null}
           {pinned.length > 0 ? (
             <div className="askrec-group">
               <p className="askrec-day">{L(lg, "Fijadas", "Pinned")}</p>
               {pinned.map((e) => renderRow(e, true))}
             </div>
-          ) : null}
-          {/* La línea que anuncia el gesto (Oscar, 2026-12-21): las
-              acciones viven escondidas tras la fila; sin esta línea
-              corta y quieta, con su icono pequeño al lado, quien no
-              conoce el deslizamiento nunca las encuentra. Su asiento
-              es el espacio entre Fijadas y Hoy, con aire a los dos
-              lados para que nada quede pegado. */}
-          {shownDays.length > 0 ? (
-            <p className="askrec-slide-hint"><MoveHorizontal size={13} aria-hidden /> {L(lg, "Desliza una pregunta para fijarla o borrarla.", "Slide a question to pin or delete it.")}</p>
           ) : null}
           {shownDays.map((g) => {
             const open = searching || openDays.has(g.day);

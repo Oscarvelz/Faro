@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1026",
+    date: "2026-12-23",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "La línea del gesto, en su sitio",
+      en: "The gesture line, in its place",
+    },
+    points: {
+      es: [
+        "En «Tus preguntas», la línea que avisa del deslizamiento vive ahora encima de tus fijadas, centrada y sin icono, como la nota del fondo de la página.",
+      ],
+      en: [
+        "In Your questions, the line that tells you about the swipe now lives above your pinned questions, centered and without an icon, like the note at the foot of the page.",
+      ],
+    },
+  },
+  {
     version: "1.3.1025",
     date: "2026-12-23",
     level: "menor",
