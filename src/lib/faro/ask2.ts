@@ -31017,6 +31017,51 @@ function proximoCobroSerie(c: Ctx, folded: string): { nombre: string; on: string
 }
 
 function lecVencimientos(c: Ctx, folded: string): BankResult | null {
+  /* -1 · LA COMPARACIÓN DE VENCIMIENTOS (frente de composición,
+   * cuarto corte, 2026-12-23): «q vence antes, la tarjeta o la
+   * renta» la respondía la ventana con una lista que no dice
+   * cuál de las dos vence antes. Con las dos nombradas, sirve
+   * las dos próximas fechas con sus montos y declara la
+   * anterior, dejando las dos piezas en la conversación. */
+  if (/(vence antes|vence primero|due first|which (is|one is) due first|what is due first)/.test(folded) && /\b(tarjeta|tarjetas|card|cards)\b/.test(folded) && /\b(renta|rent)\b/.test(folded)) {
+    let tarjeta: { nombre: string; fecha: string; monto: number } | null = null;
+    for (const card of cardsOf(c.state)) {
+      const f = cardFigures(c.state, card, c.today);
+      if (!f.known || !f.dueOn) continue;
+      const monto = f.min ?? f.balance;
+      if (!tarjeta || f.dueOn < tarjeta.fecha) tarjeta = { nombre: card.name, fecha: f.dueOn, monto };
+    }
+    let renta: { fecha: string; monto: number } | null = null;
+    for (const l of c.state.months[c.key]?.lines ?? []) {
+      if (!l.active || l.rest) continue;
+      if (foldQ(l.concept) !== "renta") continue;
+      const v = inView(l, c.state.settings.display, c.state.settings.rateE4);
+      if (!v) continue;
+      const dia = Number(fechaDeLineaGrano(l).slice(8, 10));
+      renta = { fecha: nextDueDayOn(dia, c.today), monto: Math.abs(v) };
+      break;
+    }
+    if (tarjeta && renta) {
+      const ganaRenta = renta.fecha <= tarjeta.fecha;
+      const verboT = tarjeta.fecha < c.today ? L(c.lang, "venció", "was due") : L(c.lang, "vence", "is due");
+      const verboR = renta.fecha < c.today ? L(c.lang, "venció", "was due") : L(c.lang, "vence", "is due");
+      return {
+        kind: "answer", family: "agenda",
+        verdict: L(c.lang,
+          ganaRenta
+            ? `Vence antes la renta: ${verboR} el ${fmtFecha(c, renta.fecha)}, ${c.money(renta.monto)}. La tarjeta (${tarjeta.nombre}) ${verboT} el ${fmtFecha(c, tarjeta.fecha)}, ${c.money(tarjeta.monto)} de mínimo.`
+            : `Vence antes la tarjeta (${tarjeta.nombre}): ${verboT} el ${fmtFecha(c, tarjeta.fecha)}, ${c.money(tarjeta.monto)} de mínimo. La renta ${verboR} el ${fmtFecha(c, renta.fecha)}, ${c.money(renta.monto)}.`,
+          ganaRenta
+            ? `The rent is due first: it ${verboR} on ${fmtFecha(c, renta.fecha)}, ${c.money(renta.monto)}. The card (${tarjeta.nombre}) ${verboT} on ${fmtFecha(c, tarjeta.fecha)}, ${c.money(tarjeta.monto)} minimum.`
+            : `The card (${tarjeta.nombre}) is due first: it ${verboT} on ${fmtFecha(c, tarjeta.fecha)}, ${c.money(tarjeta.monto)} minimum. The rent ${verboR} on ${fmtFecha(c, renta.fecha)}, ${c.money(renta.monto)}.`),
+        pieces: [
+          { label: `Renta · ${fmtFecha(c, renta.fecha)}`, minor: renta.monto },
+          { label: `${tarjeta.nombre} · ${fmtFecha(c, tarjeta.fecha)}`, minor: tarjeta.monto },
+        ],
+        note: null, source: ["central.pagos"], lines: 0,
+      };
+    }
+  }
   /* 0 · EL MES NOMBRADO (Paso 3, frente del cubo 2, octavo
    * corte, 2026-12-22): la proyección de los vencimientos a un
    * mes nombrado futuro, compuesta desde los días declarados
@@ -31670,10 +31715,14 @@ function lecRanking(c: Ctx, folded: string): BankResult | null {
  * del corte, la exclusión dentro del desglose, vive en
  * lecDesglose con el resolvedor de la casa. */
 function lecExclusionDeudas(c: Ctx, folded: string): BankResult | null {
+  return exclusionDeudasDe(c, folded, true);
+}
+
+function exclusionDeudasDe(c: Ctx, folded: string, exigirForma: boolean): BankResult | null {
   const marca = /(sin contar|not counting|without|excluyendo|except)/.exec(folded);
   if (!marca) return null;
   const esTotalDeudas = /\b(total|suma|cuanto|how much|all)\b/.test(folded) && /\b(deuda|deudas|debo|debt|debts|owe|owing)\b/.test(folded);
-  if (!esTotalDeudas) return null;
+  if (exigirForma && !esTotalDeudas) return null;
   const seg = folded.slice(marca.index + marca[0].length);
   const planes = planDebts(c.state, c.today).filter((d) => d.left > 0);
   if (!planes.length) return null;
@@ -32780,6 +32829,60 @@ function lecHijaPorcentaje(c: Ctx, folded: string, convo?: ConvoFrame | null): B
     pieces: piezas.map((p) => ({ label: p.label, minor: p.minor })), note: null,
     source: Array.isArray(convo.source) && convo.source.length ? convo.source : ["central.gastare"], lines: 0,
   };
+}
+
+/* LAS HIJAS DE DEUDAS Y DE LA AGENDA (frente de composición,
+ * cuarto corte, 2026-12-23): la exclusión como continuación
+ * tras el total de deudas (el núcleo de la exclusión sin su
+ * exigencia de forma de pie), el total como suma de las
+ * piezas que una madre de agenda dejó en la conversación, la
+ * otra de la ventana como la segunda pieza de la madre, y el
+ * monto de cada uno tras la comparación de vencimientos. */
+function lecHijasDeudas(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
+  if (!convo?.question) return null;
+  if (convo.family === "deudas" && /(sin contar|not counting|without|excluyendo|except)/.test(folded)) {
+    return exclusionDeudasDe(c, folded, false);
+  }
+  if (convo.family !== "agenda") return null;
+  let piezas = (convo.pieces ?? []).filter((p) => typeof p.minor === "number");
+  /* La conversación guarda solo las primeras piezas de la
+   * madre; cuando la madre es una lectura de vencimientos que
+   * se puede recomputar de su propia pregunta, sus piezas
+   * enteras mandan sobre las guardadas. */
+  if (/(vence|due)/.test(foldQ(convo.question))) {
+    const madreRes = lecVencimientos(c, foldQ(convo.question));
+    const piezasMadre = madreRes && madreRes.kind === "answer" ? (madreRes.pieces ?? []).filter((p) => typeof p.minor === "number") : [];
+    if (piezasMadre.length > piezas.length) piezas = piezasMadre;
+  }
+  const fuente = Array.isArray(convo.source) && convo.source.length ? convo.source : ["central.pagos"];
+  /* El total solo se sirve cuando cada pieza trae su precio:
+   * las ventanas de la agenda dejan los préstamos sin monto en
+   * sus piezas, y sumarlas daría un total falso por debajo de
+   * lo que la madre nombró. */
+  if (piezas.length >= 2 && piezas.every((p) => p.minor > 0) && /(en total|in total|el total|the total)/.test(folded) && folded.split(/\s+/).length <= 7) {
+    const suma = piezas.reduce((a, p) => a + p.minor, 0);
+    return {
+      kind: "answer", family: "agenda",
+      verdict: L(c.lang, `En total: ${c.money(suma)}, sumando las ${piezas.length} partidas que te nombré.`, `In total: ${c.money(suma)}, adding up the ${piezas.length} items I just named.`),
+      pieces: piezas.map((p) => ({ label: p.label, minor: p.minor })), note: null, source: fuente, lines: 0,
+    };
+  }
+  if (piezas.length >= 2 && /^\s*(y\s+|and\s+)?(la otra|el otro|the other one|the other)\s*\??\s*$/.test(folded)) {
+    const seg = piezas[1];
+    return {
+      kind: "answer", family: "agenda",
+      verdict: L(c.lang, `La que sigue es «${seg.label}»${seg.minor > 0 ? `: ${c.money(seg.minor)}` : ""}.`, `The next one is "${seg.label}"${seg.minor > 0 ? `: ${c.money(seg.minor)}` : ""}.`),
+      pieces: piezas.map((p) => ({ label: p.label, minor: p.minor })), note: null, source: fuente, lines: 0,
+    };
+  }
+  if (piezas.length === 2 && /(vence antes|vence primero|due first)/.test(foldQ(convo.question)) && /(cuanto es cada uno|cuanto sale cada uno|how much is each|how much for each)/.test(folded)) {
+    return {
+      kind: "answer", family: "agenda",
+      verdict: L(c.lang, `«${piezas[0].label}»: ${c.money(piezas[0].minor)}; «${piezas[1].label}»: ${c.money(piezas[1].minor)}.`, `"${piezas[0].label}": ${c.money(piezas[0].minor)}; "${piezas[1].label}": ${c.money(piezas[1].minor)}.`),
+      pieces: piezas.map((p) => ({ label: p.label, minor: p.minor })), note: null, source: fuente, lines: 0,
+    };
+  }
+  return null;
 }
 
 function periodoDesgloseHija(c: Ctx, frase: string): PeriodoDesg {
@@ -34522,7 +34625,7 @@ function capaLecturas(state: LedgerState, key: string, lang: Lang, names: Namer,
     ?? lecEjesSolo(c, folded, convo ?? null, raw)
     ?? lecVerifHilo(c, folded, convo ?? null)
     ?? lecHerenciaHonesta(c, folded, convo ?? null)
-    ?? lecHijaDesglose(c, folded, convo ?? null) ?? lecHijaPorcentaje(c, folded, convo ?? null)
+    ?? lecHijaDesglose(c, folded, convo ?? null) ?? lecHijaPorcentaje(c, folded, convo ?? null) ?? lecHijasDeudas(c, folded, convo ?? null)
     ?? lecCadaDia(c, folded, convo ?? null)
     ?? lecPorcentaje(c, folded, convo ?? null)
     ?? lecHonesta(c, folded, convo ?? null);
@@ -34797,7 +34900,7 @@ function answerBankQuestionInner(
    * contra lo pedido. La lectura solo sirve sus formas
    * declaradas sobre una madre de desglose; lo demás sigue. */
   if (!pin && convo) {
-    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
+    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
     if (hijaD) return withConvo(hijaD, raw);
   }
   // LA MONEDA SE OYE · EL ECO CONVERSOR (puerto de la Rama Agente,
@@ -35601,7 +35704,7 @@ function answerBankQuestionInner(
    * sirve sus formas declaradas: la sustitución de período, la
    * vuelta de lo excluido y el desglose de la diferencia. */
   if (single.kind === "unknown" && convo && !pin && followUpShaped(raw)) {
-    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
+    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
     if (hijaD) return withConvo(hijaD, raw);
   }
   if (single.kind === "unknown" && convo && !sinReparacion && !pin && followUpShaped(raw) && !esPregunta678) {

@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1018",
+    date: "2026-12-23",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor compara vencimientos y sigue la lista",
+      en: "The Advisor compares due dates and follows the list",
+    },
+    points: {
+      es: [
+        "Si preguntas «¿qué vence antes, la tarjeta o la renta?», tu Asesor ahora te lo dice con las dos fechas y montos; si tras una lista de vencimientos preguntas «¿y la otra?» o «¿y cuánto en total?», te responde de lo que ya te nombró, sin perder partidas por el camino.",
+      ],
+      en: [
+        "If you ask “which is due first, the card or the rent?”, your Advisor now tells you with both dates and amounts; if after a list of due dates you ask “and the other one?” or “and how much in total?”, it answers from what it already named, without losing items along the way.",
+      ],
+    },
+  },
+  {
     version: "1.3.1017",
     date: "2026-12-23",
     level: "menor",
