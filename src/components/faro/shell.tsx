@@ -862,6 +862,8 @@ export function Shell() {
       const step = (ts = 0) => {
         const dt = lastTs ? Math.min(34, ts - lastTs) : 16;
         lastTs = ts;
+        // Leído antes de escribir nada: tras mover la cabecera, preguntar por la barra obligaba a recalcular la página.
+        const dockOn = !!dock && dock.offsetHeight > 0;
         const y = yNow;
         if (y <= 0 || searchOpen || calOpen || exportOpen) headerTarget = 0;
         if (y <= 0) dockTarget = 0;
@@ -933,7 +935,7 @@ export function Shell() {
           const drop = `${dockVisual.toFixed(2)}px`;
           if (lastDrop !== drop) {
             lastDrop = drop;
-            const trav = `${T > 0 && dock.offsetHeight > 0 ? T : 0}px`;
+            const trav = `${T > 0 && dockOn ? T : 0}px`;
             const newTrav = lastTravel !== trav;
             lastTravel = trav;
             dockClock.drop = drop;

@@ -39,6 +39,7 @@
   opacity: .45;
   cursor: pointer;
   box-shadow: 0 4px 14px rgb(0 0 0 / .28);
+  will-change: translate;
 }
 .panel-handle svg { width: 15px; height: 15px; color: var(--accent, #b45309); }
 .panel-handle.has-count { opacity: 1; }

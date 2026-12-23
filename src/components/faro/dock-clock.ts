@@ -5,11 +5,13 @@
  * property is inherited: every frame of the bar's glide restyled every element of the page (~135 ms per frame in
  * Estudio at 4x CPU, against ~0.5 ms for moving the bar itself). It is now written on the buttons that read it.
  */
-export const DOCK_RIDERS = ".to-top, .view-fab-anchor";
 export const dockClock: { drop: string | null; travel: string | null } = { drop: null, travel: null };
 
-export function dockRiders(): NodeListOf<HTMLElement> {
-  return document.querySelectorAll<HTMLElement>(DOCK_RIDERS);
+/** Asked for on every frame of the glide: live collections, which the browser keeps, instead of a search of the page. */
+let riders: HTMLCollectionOf<Element>[] | null = null;
+export function dockRiders(): HTMLElement[] {
+  riders ??= [document.getElementsByClassName("to-top"), document.getElementsByClassName("view-fab-anchor")];
+  return riders.flatMap((c) => Array.from(c) as HTMLElement[]);
 }
 
 /** Ref for a rider: one that mounts between two frames of the clock starts at the current time, not at zero. */

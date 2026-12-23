@@ -118,7 +118,7 @@ import { Signature } from "./signature";
 /** Books whose + editor offers Escanear (1.3.101). */
 const SCAN_KINDS: LineKind[] = ["subscription", "purchase", "expense-variable", "expense-fixed"];
 import { StmtScan, type StmtSave } from "./stmt-scan";
-import { useFaro } from "./provider";
+import { useDepth, useFaro } from "./provider";
 import type { BackupInfo } from "@/spa/vault";
 import type { QuarantineEntry } from "@/lib/faro/packguard";
 import { Explain, FieldTip, Modal } from "./ui";
@@ -2050,7 +2050,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
   // la cifra mayor de la barra es la cuenta con reservas de queda.ts; el
   // opportunity del motor sigue siendo la base y lo leen las demás caras.
   const qf = session ? quedaFigure(session.ledger, key, lang) : null;
-  const { depth } = useFaro();
+  const depth = useDepth();
   // Etapa 3.1: la cara se recompone por el registro, solo vía el contexto (has).
   // `mode` a secas ya es la postura de naturalezas en esta función; el modo de la
   // app viaja como `faroMode`.

@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
   type ReactNode,
+  useSyncExternalStore,
 } from "react";
 import { CLOUD_READY, fetchOfficialRate, pullLedger, pushLedger, type RemoteRow } from "@/lib/faro/api";
 import { advicePrints, readStoredGoals, wake, type WakeLog, type WakeResult } from "@/lib/faro/awake";
@@ -229,8 +230,9 @@ export type Api = {
   planStale: boolean;
   /** True while the last save to this device failed (storage full/blocked); the shell shows a banner until a write lands. */
   persistFailed: boolean;
-  /** Number of places on the stack (1 = nothing to go back to). */
-  depth: number;
+  /** Number of places on the stack (1 = nothing to go back to): read it with useDepth(). It grows on every page change,
+   *  and as a value of this context it had the whole app rendered a second time after each one. */
+  depthStore: DepthStore;
   /** Name of the place under the current one ("Central", "Meta"…), for "Volver a …". */
   backName: () => string;
   /** Open the manual at the cover ("") or at an entry. Always a new history step. */
@@ -259,6 +261,16 @@ const PART_ICONS: Record<ConfirmPart["icon"], ReactNode> = {
   book: (<svg viewBox="0 0 24 24"><path d="M5.5 4.6A1.6 1.6 0 0 1 7.1 3H19.5v14.5H7.1a1.6 1.6 0 0 0-1.6 1.6V4.6Z" /><path d="M5.5 19.1A1.6 1.6 0 0 0 7.1 20.7h12.4v-3.2" /></svg>),
 };
 
+type DepthStore = { get: () => number; set: (n: number) => void; subscribe: (fn: () => void) => () => void };
+function createDepthStore(): DepthStore {
+  let depth = 1;
+  const heard = new Set<() => void>();
+  return {
+    get: () => depth,
+    set: (n) => { if (n !== depth) { depth = n; heard.forEach((fn) => fn()); } },
+    subscribe: (fn) => { heard.add(fn); return () => { heard.delete(fn); }; },
+  };
+}
 const Ctx = createContext<Api | null>(null);
 const PaneCtx = createContext<Api | null>(null);
 
@@ -276,6 +288,12 @@ export function useFaroRoot(): Api {
   const v = useContext(Ctx);
   if (!v) throw new Error("Faro missing");
   return v;
+}
+
+/** Number of places on the stack; only the screens that ask for it render when it changes. */
+export function useDepth(): number {
+  const { depthStore } = useFaroRoot();
+  return useSyncExternalStore(depthStore.subscribe, depthStore.get, depthStore.get);
 }
 
 export function useFaro(): Api {
@@ -443,7 +461,8 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
   /** Lo escrito en la puerta de GitHub; se vacía con cada ventana nueva. */
   const [confirmTyped, setConfirmTyped] = useState("");
   useEffect(() => { setConfirmTyped(""); }, [confirmState]);
-  const [depth, setDepth] = useState(1);
+  const [depthStore] = useState(createDepthStore);
+  const setDepth = depthStore.set;
   const [ui, setUiState] = useState<UiState>(() => {
     const d = now();
     const base: UiState = {
@@ -2255,7 +2274,7 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
     dismissFinding,
     planStale,
     persistFailed,
-    depth,
+    depthStore,
     backName: () => {
       const under = places.current[places.current.length - 2];
       return under ? placeName(under, lang) : placeName({ section: "settings" }, lang);

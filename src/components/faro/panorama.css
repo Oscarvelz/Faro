@@ -44,7 +44,7 @@
 /* Ring */
 .pano-pulse { position: relative; display: grid; place-items: center; }
 .pano-ring { width: min(240px, 72vw); height: auto; overflow: visible; }
-.pano-seg { cursor: pointer; transition: opacity 0.2s, stroke-width 0.2s; animation: pano-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.pano-seg { cursor: pointer; transition: opacity 0.2s, stroke-width 0.2s; animation: pano-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 .pano-seg.is-dim { opacity: 0.28; }
 @keyframes pano-draw { from { stroke-dasharray: 0 999; } }
 .pano-ring-read { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; pointer-events: none; padding: 0 22%; }
@@ -63,7 +63,7 @@
 
 /* Waffle */
 .pano-waffle { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; width: min(100%, 320px); justify-self: center; }
-.pano-waffle button { aspect-ratio: 1; padding: 0; border: 0; border-radius: 5px; background: var(--surface-2); transition: opacity 0.2s, transform 0.2s; animation: pano-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.pano-waffle button { aspect-ratio: 1; padding: 0; border: 0; border-radius: 5px; background: var(--surface-2); transition: opacity 0.2s, transform 0.2s; animation: pano-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 .pano-waffle button.is-dim { opacity: 0.18; }
 .pano-waffle button.is-blank { background: var(--surface-2); opacity: 0.5; }
 .pano-waffle button:not(.is-blank):active { transform: scale(0.9); }
@@ -97,7 +97,7 @@
    que no quede corta de los números de arriba y de abajo (Oscar,
    2026-12-19); relleno y rayita comparten la misma escala extendida. */
 .pano-rule-track { position: relative; height: 12px; margin: 0 -3px; border-radius: 999px; background: color-mix(in srgb, var(--surface-2), var(--fg) 9%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border) 55%, transparent); }
-.pano-rule-track b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; animation: pano-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: left; }
+.pano-rule-track b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; animation: pano-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards; transform-origin: left; }
 .pano-rule-track u { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--fg); }
 .pano-rule-foot { font-size: 0.8rem; color: var(--muted); }
 .pano-rule-foot em { font-style: normal; font-weight: 600; }
@@ -111,7 +111,7 @@
 .pano-pace-top .is-good strong { color: var(--good); }
 .pano-pace-top .is-bad strong { color: var(--bad); }
 .pano-days { position: relative; display: flex; gap: 2px; align-items: flex-end; height: 44px; padding-right: 34px; }
-.pano-days i { flex: 1; height: 100%; border-radius: 3px; background: var(--surface-2); animation: pano-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: bottom; }
+.pano-days i { flex: 1; height: 100%; border-radius: 3px; background: var(--surface-2); animation: pano-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards; transform-origin: bottom; }
 .pano-days i.is-on { background: var(--good); opacity: 0.85; }
 .pano-days i.is-off { background: var(--bad); opacity: 0.55; height: 60%; }
 .pano-days i.is-today { outline: 2px solid var(--fg); outline-offset: 1px; }
@@ -129,7 +129,7 @@
 .pano-mover.is-up strong { color: var(--bad); }
 .pano-mover.is-down strong { color: var(--good); }
 .pano-mover-track { grid-area: bar; position: relative; height: 10px; border-radius: 999px; background: var(--surface-2); }
-.pano-mover-track b { position: absolute; top: 0; bottom: 0; border-radius: 999px; animation: pano-in 0.5s ease both; }
+.pano-mover-track b { position: absolute; top: 0; bottom: 0; border-radius: 999px; animation: pano-in 0.5s ease backwards; }
 .pano-mover.is-up b { background: var(--bad); }
 .pano-mover.is-down b { background: var(--good); }
 .pano-mover-track u { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--fg); opacity: 0.5; }
@@ -175,7 +175,7 @@
 .pano-pillar > button { width: 100%; min-height: 50px; display: grid; grid-template-columns: 86px minmax(0, 1fr) 16px; grid-template-areas: "name track chev" "name val chev"; gap: 2px 10px; align-items: center; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
 .pano-pillar-name { grid-area: name; font-weight: 600; font-size: 0.9rem; }
 .pano-pillar-track { grid-area: track; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
-.pano-pillar-track b { display: block; height: 100%; border-radius: 999px; animation: pano-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: left; }
+.pano-pillar-track b { display: block; height: 100%; border-radius: 999px; animation: pano-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards; transform-origin: left; }
 .pano-pillar-val { grid-area: val; font-size: 0.76rem; color: var(--muted); }
 .pano-pillar > button svg { grid-area: chev; width: 16px; height: 16px; color: var(--faint); transition: transform 0.2s; }
 .pano-pillar.is-open > button svg { transform: rotate(180deg); }
@@ -197,7 +197,7 @@
 .coach-verdict { margin: 0; font-size: clamp(1.3rem, 5.4vw, 1.75rem); line-height: 1.15; letter-spacing: -0.02em; font-weight: 540; }
 .coach-sub { margin: 0; font-size: 0.88rem; line-height: 1.4; color: var(--muted); }
 .coach-bar { display: flex; gap: 3px; height: 12px; }
-.coach-bar i { flex-basis: 0; min-width: 6px; border-radius: 999px; animation: pano-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: left; }
+.coach-bar i { flex-basis: 0; min-width: 6px; border-radius: 999px; animation: pano-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards; transform-origin: left; }
 .coach-line { margin: -4px 0 0; font-size: 0.86rem; color: var(--muted); line-height: 1.4; }
 /* Etapa 4 (tres modos): la sugerencia de subida del Asesor — una línea
  * discreta bajo los pasos, con su puerta a Ajustes y su descarte. */
@@ -206,7 +206,7 @@
 .coach-hint-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .coach-h3 { margin: 4px 0 -4px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
 .coach-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.coach-steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); grid-template-areas: "n body" "n imp"; gap: 4px 10px; padding: 12px; border-radius: 18px; background: var(--surface-2); animation: pano-in 0.35s ease both; }
+.coach-steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); grid-template-areas: "n body" "n imp"; gap: 4px 10px; padding: 12px; border-radius: 18px; background: var(--surface-2); animation: pano-in 0.35s ease backwards; }
 .coach-steps li:nth-child(2) { animation-delay: 60ms; }
 .coach-steps li:nth-child(3) { animation-delay: 120ms; }
 .coach-n { grid-area: n; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 999px; font-weight: 700; font-size: 0.9rem; background: var(--fg); color: var(--bg); }

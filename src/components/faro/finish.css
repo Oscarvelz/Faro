@@ -6,7 +6,7 @@
   margin: 10px 0 0; padding: 8px 13px 8px 10px; border-radius: 12px;
   border: 1px solid var(--line); background: transparent;
   color: var(--muted); font-size: .86rem; line-height: 1.4; text-align: left;
-  animation: fx-note-in .44s cubic-bezier(.22, 1, .36, 1) both;
+  animation: fx-note-in .44s cubic-bezier(.22, 1, .36, 1) backwards;
 }
 @supports (color: color-mix(in lab, red, red)) {
   .fx-note { border-color: color-mix(in oklab, var(--fx-tone) 30%, var(--line)); background: color-mix(in oklab, var(--fx-tone) 6%, transparent); }
@@ -27,7 +27,7 @@
 .fx-log li {
   display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; align-items: center; gap: 10px;
   min-height: 34px; padding: 6px 0; border-top: 1px solid var(--line); font-size: .86rem; color: var(--fg);
-  animation: fx-note-in .4s cubic-bezier(.22, 1, .36, 1) both;
+  animation: fx-note-in .4s cubic-bezier(.22, 1, .36, 1) backwards;
 }
 .fx-log li:first-child { border-top: 0; }
 .fx-log li > i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }

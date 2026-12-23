@@ -11,7 +11,7 @@ import { createPortal } from "react-dom";
 import { ArrowRight, ChevronDown, HandCoins, Plus, RefreshCw, Scale, X } from "lucide-react";
 import "./debts.css";
 import "./top-scale.css";
-import { useFaro } from "./provider";
+import { useDepth, useFaro } from "./provider";
 import { Hint } from "./hint";
 import { Note } from "./finish";
 import { useLayer } from "@/lib/manual/back";
@@ -854,7 +854,8 @@ export function DebtsReadOnly({ side }: { side: DebtSide }) {
 
 /** "Ver todo" at the foot of each side of Central's Cobros. */
 export function SeeAll({ side, onGo }: { side: "in" | "out"; onGo: () => void }) {
-  const { setUi, depth } = useFaro();
+  const { setUi } = useFaro();
+  const depth = useDepth();
   const L = useL();
   return (
     <button type="button" className="btn secondary cobro-all" data-anchor="cobros-see-all" onClick={() => {

@@ -375,24 +375,47 @@ export function FaroPanel() {
   const handleRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     let lastTop = NaN;
-    let chrome: Element | null = null;
+    let lastSlide = NaN;
+    let home = NaN; // el borde inferior de la cabecera sin su desliz
+    let settle = 0;
+    let chrome: HTMLElement | null = null;
     let observer: MutationObserver | null = null;
-    const place = () => {
+    let sizes: ResizeObserver | null = null;
+    const slideOf = (bar: HTMLElement) => Number(/^translate3d\([^,]+,\s*(-?[\d.]+)px/.exec(bar.style.transform)?.[1] ?? 0);
+    /* La campana baja y sube con la cabecera. Medirla en cada cuadro del
+     * desliz obligaba al navegador a recalcular la página dos veces por
+     * cuadro (leer el borde recién movido, y otra vez por escribir top).
+     * El borde se mide en quieto; durante el desliz basta sumarle lo que
+     * la propia cabecera dice haber corrido, y la campana viaja como capa. */
+    const put = () => {
       const el = handleRef.current;
-      const bar = document.querySelector(".top-chrome");
-      if (!el || !bar) return;
-      const top = Math.round(bar.getBoundingClientRect().bottom - 18);
+      if (!el || !chrome || Number.isNaN(home)) return;
+      const top = Math.round(home - 18);
+      const slide = Math.round(home + slideOf(chrome) - 18) - top;
       if (top !== lastTop) { lastTop = top; el.style.top = `${top}px`; }
+      if (slide !== lastSlide) { lastSlide = slide; el.style.translate = slide ? `0 ${slide}px` : ""; }
     };
+    const place = () => {
+      if (!chrome) return;
+      home = chrome.getBoundingClientRect().bottom - slideOf(chrome);
+      put();
+    };
+    const later = () => { window.clearTimeout(settle); settle = window.setTimeout(place, 160); };
     const watch = () => {
-      const bar = document.querySelector(".top-chrome");
+      const bar = document.querySelector<HTMLElement>(".top-chrome");
       if (bar !== chrome) {
         observer?.disconnect();
         observer = null;
+        sizes?.disconnect();
+        sizes = null;
         chrome = bar;
         if (bar && typeof MutationObserver !== "undefined") {
-          observer = new MutationObserver(place);
+          observer = new MutationObserver(put);
           observer.observe(bar, { attributes: true, attributeFilter: ["style"] });
+        }
+        if (bar && typeof ResizeObserver !== "undefined") {
+          sizes = new ResizeObserver(place);
+          sizes.observe(bar);
         }
       }
       place();
@@ -405,10 +428,8 @@ export function FaroPanel() {
     const iv = window.setInterval(watch, 15000);
     window.addEventListener("resize", watch);
     window.addEventListener("orientationchange", watch);
-    let queued = 0;
-    const onScroll = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; place(); }); };
-    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
-    return () => { window.clearInterval(iv); window.removeEventListener("resize", watch); window.removeEventListener("orientationchange", watch); document.removeEventListener("scroll", onScroll, { capture: true }); observer?.disconnect(); };
+    document.addEventListener("scroll", later, { capture: true, passive: true });
+    return () => { window.clearInterval(iv); window.clearTimeout(settle); window.removeEventListener("resize", watch); window.removeEventListener("orientationchange", watch); document.removeEventListener("scroll", later, { capture: true }); observer?.disconnect(); sizes?.disconnect(); };
   }, []);
 
   // El desliz que abre: franja de 84px a la izquierda (los

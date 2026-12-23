@@ -38,8 +38,9 @@ export function takeFocus(): FocusWant | null {
 /** The element that scrolls the top pane: the split pane's workspace, or the window. */
 export function topScroller(): HTMLElement | null {
   if (typeof document === "undefined") return null;
-  const frame = document.querySelector(".app-frame.is-split");
-  if (!frame) return null;
+  // Read on every scroll event: ".app-frame.is-split" walked the whole page each time to find nothing.
+  const frame = document.querySelector(".app-frame");
+  if (!frame?.classList.contains("is-split")) return null;
   return frame.querySelector<HTMLElement>(".split-pane:not(.is-lower) .workspace");
 }
 

@@ -41,6 +41,7 @@ export function ToTop({ lang }: { lang: string }) {
 
   useEffect(() => {
     let raf = 0;
+    let placed: Scroller | undefined; // the scroller the arrows were last placed for
     const place = () => {
       const s = target.current;
       const W = window.innerWidth;
@@ -82,7 +83,7 @@ export function ToTop({ lang }: { lang: string }) {
       }
       setPos((p) => (p.right === right && p.bottom === bottom && p.z === z ? p : { right, bottom, z }));
     };
-    const check = () => {
+    const check = (moving = false) => {
       raf = 0;
       const s = target.current;
       if (s && !s.isConnected) target.current = null;
@@ -92,7 +93,10 @@ export function ToTop({ lang }: { lang: string }) {
       // de bajada. Ahora nace a media pantalla; la histéresis se conserva.
       const next = shown.current ? t > Math.min(180, vh * 0.25) : t > Math.max(300, vh * 0.5);
       if (next !== shown.current) { shown.current = next; setShow(next); }
-      if (next) place();
+      // Mid-scroll nothing the arrows avoid changes place, and measuring it all on every frame was a good part of a
+      // fast scroll's work: they are placed when they appear, when another box scrolls, on resize and on the slow tick.
+      if (!next) placed = undefined;
+      else if (!moving || placed !== target.current) { placed = target.current; place(); }
       // La gemela del fondo: vive en las pantallas largas (el escritorio
       // de Central, la pila de Estudio, el Asesor y el tablero de Ajustes)
       // y se apaga al llegar al fondo.
@@ -109,14 +113,15 @@ export function ToTop({ lang }: { lang: string }) {
         if (el.clientHeight < window.innerHeight * 0.55 || el.scrollHeight <= el.clientHeight + 4) return;
         target.current = el;
       } else return;
-      if (!raf) raf = requestAnimationFrame(check);
+      if (!raf) raf = requestAnimationFrame(() => check(true));
     };
     const tick = window.setInterval(() => { if (shown.current || shownEnd.current) check(); }, 700);
     document.addEventListener("scroll", onScroll, { capture: true, passive: true });
-    window.addEventListener("resize", check);
+    const onResize = () => check();
+    window.addEventListener("resize", onResize);
     return () => {
       document.removeEventListener("scroll", onScroll, { capture: true } as EventListenerOptions);
-      window.removeEventListener("resize", check);
+      window.removeEventListener("resize", onResize);
       window.clearInterval(tick);
       if (raf) cancelAnimationFrame(raf);
     };

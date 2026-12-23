@@ -602,9 +602,9 @@ html:not([data-theme="tron"]) .vb-fill { background: linear-gradient(90deg, colo
    Tron: staggered rez — the panel powers on top → bottom while its four corner brackets draw out from the corners and flash once.
    Other themes: a soft rise-fade from .45 (never blank). 65/55 ms apart, first one at 40/30 ms, so nothing waits long; transform/opacity/clip only. */
 html[data-theme="tron"] main [data-enter="rez"]:is(.card, .ridge, .coach, .advice-hero-2) {
-  animation: tron-rez-in .52s cubic-bezier(.25, .8, .25, 1) calc(40ms + var(--enter-i, 0) * 65ms) both, tron-brackets .7s cubic-bezier(.3, .7, .2, 1) calc(120ms + var(--enter-i, 0) * 65ms) both;
+  isolation: isolate; animation: tron-rez-in .52s cubic-bezier(.25, .8, .25, 1) calc(40ms + var(--enter-i, 0) * 65ms) backwards, tron-brackets .7s cubic-bezier(.3, .7, .2, 1) calc(120ms + var(--enter-i, 0) * 65ms) both;
 }
-html[data-theme="tron"] main [data-enter="rez"]:is(.ridge, .advice-hero-2) { animation: tron-rez-in .52s cubic-bezier(.25, .8, .25, 1) calc(40ms + var(--enter-i, 0) * 65ms) both; }
+html[data-theme="tron"] main [data-enter="rez"]:is(.ridge, .advice-hero-2) { isolation: isolate; animation: tron-rez-in .52s cubic-bezier(.25, .8, .25, 1) calc(40ms + var(--enter-i, 0) * 65ms) backwards; }
 /* Starts as a faint ghost (top part, 40%), never a blank frame, then powers on top → bottom with a brief brightness. */
 @keyframes tron-rez-in { 0% { opacity: .4; filter: brightness(1.6); clip-path: inset(0 0 58% 0); } 70% { opacity: 1; clip-path: inset(0); filter: brightness(1.2); } 100% { opacity: 1; clip-path: none; filter: none; } }
 @keyframes tron-brackets {
@@ -612,7 +612,7 @@ html[data-theme="tron"] main [data-enter="rez"]:is(.ridge, .advice-hero-2) { ani
   55% { background-size: 22px 1.5px, 1.5px 22px, 22px 1.5px, 1.5px 22px, 100% 1px, auto; }
   100% { background-size: 16px 1.5px, 1.5px 16px, 16px 1.5px, 1.5px 16px, 100% 1px, auto; }
 }
-html:not([data-theme="tron"]) main [data-enter="rise"] { animation: screen-rise .42s cubic-bezier(.2, .8, .2, 1) calc(30ms + var(--enter-i, 0) * 55ms) both; }
+html:not([data-theme="tron"]) main [data-enter="rise"] { isolation: isolate; animation: screen-rise .42s cubic-bezier(.2, .8, .2, 1) calc(30ms + var(--enter-i, 0) * 55ms) backwards; }
 @keyframes screen-rise { from { opacity: .45; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { main [data-enter] { animation: none !important; } }
 
