@@ -8335,3 +8335,73 @@ con fallos solo en los dos especímenes de la base
 (captura882 y el todo de frontera) y el conteo de
 tipos en cero. Novedades:
 nota menor con el tema del Asesor.
+
+## 1.3.1031 — LA LETRA DE LAS CABECERAS (la ola de Inspiration, con el visto de Oscar)
+
+Oscar probó la 1029 en su teléfono y devolvió dos fallos y una
+ventana rota. La letra: los títulos de las cabeceras de Estudio
+en Tron salían en Orbitron, la letra ancha de pantalla, y no en
+la letra que las fotos del banco enseñaban, porque el navegador
+del banco no puede cargar las letras de Google y cada foto
+salía con la letra de repuesto del sistema mientras su teléfono
+sí cargaba la verdadera. La cura pone los títulos de las
+cabeceras en la letra de la casa de Tron, la misma del cuerpo
+(una regla en tron.css), y el banco queda curado de raíz: las
+letras verdaderas (Exo 2 y Orbitron) se sirven en local desde
+faro-shots/fuentes y ningún juicio de letra se hace ya sin
+ellas. Medidos con la letra real a ancho de teléfono, los 21
+títulos de Estudio quedan en una sola línea en español y en
+inglés; «La regla 50 · 30 · 20», que en su teléfono partía en
+dos, entra entera. La ventana rota era «De dónde viene tu
+dinero»: su icono vivía junto a la cifra y su cabecera no
+llevaba ninguno. El icono (HandCoins) sube a la cabecera, junto
+a su título, y la placa junto a la cifra sale entera: el héroe
+es la cifra a lo ancho, sin dibujo, porque el año mes a mes ya
+lo dibuja «Entra, sale y queda» con sus barras y su línea,
+mejor que cualquier copia (las candidatas de la placa, anillo,
+mes mayor, alcancía, inicial y la subida acumulada, quedaron
+descartadas por Oscar una a una, la última por redundante).
+earnings.ts no cambia; de earnings.tsx solo se mueven la línea
+del Head y la de la placa, con el fontsSettled de Canon
+intacto. Novedades: nota grande con el tema de Estudio.
+
+## 1.3.1032 — EL TOTAL RECIBIDO Y EL BRUTO (tercer corte de la cuenta-origen)
+
+El Asesor ya dice con franqueza cuando un total no se
+puede saber. La forma «recibido» del estado del
+préstamo y su hija de lo depositado; la hija del total
+tras la madre del rastro del sueldo; la puerta del
+total de una fuente (asiento 0c-8e) sirve la falta del
+total de una fuente sin líneas de ingreso, con su
+hija, y la hija del bruto sirve la falta con el sueldo
+anotado como entró ($1.150 por pago, $2.300 el mes en
+el libro de prueba): el libro no guarda descuentos ni
+montos brutos. Acta del asiento:
+traslado/integracion/total-recibido/ACTA-ASIENTO-TOTAL-RECIBIDO.md.
+Su medida: batería 11 de 11 y par de campo 40
+distintas, todas ganancia; el Corredor cerró su medida
+con su par en 34 distintas, las 34 ganancia (acta en
+custodia-total-recibido).
+
+La composición en Canon fue por fusión de tres vías
+contra el árbol del estado del préstamo, con la copia
+de mi cerca de la 1012 retirada de su ask2 antes de
+fundir (la cerca vive una sola vez) y mi cerca del
+interés de la 1.3.1028 conservada en su forma de Canon
+(el único conflicto de la fusión fue el comentario de
+esa cerca; el código es el mismo). ENMIENDA DE CANON
+declarada: tres cercas de remesa de su batería medían
+contra un árbol sin la puerta de dirección de remesas
+de la casa (remesasDireccionAnswer, que en Canon sirve
+«cuanto recibí de la remesa» y sus hermanas con su
+falta de ingreso nombrado, antes en la cascada); las
+cercas quedaron re-fijadas en total-recibido.test.ts
+a la cascada verdadera de Canon, con su comentario
+fechado, y la pieza no se tocó. Grupo de la casa
+39 de 39 y tipos en cero. Corrida de la casa: 7.886
+pruebas, únicos fallos los dos especímenes parados de
+la base y tipos en cero (la batería de la pieza entró
+a la copia tras el chunk 06 por una línea de eco al
+final de la corrida y se corrió aislada sobre la misma
+copia: 11 de 11). Novedades: nota menor con el tema
+del Asesor y la línea del acta.
