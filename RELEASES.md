@@ -7725,3 +7725,50 @@ casa: 7.801 pruebas, con los únicos fallos de los dos
 especímenes parados de la base (captura882 y la frontera
 todo de alcance) y el conteo de tipos en cero.
 Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1012 — LOS GRANOS DE DÍA Y SEMANA DEL MES (Paso 3, frente del cubo 2, séptimo corte)
+
+El día nombrado deja de leerse como monto: la puerta
+temprana 0c-10 (lecDiaNombrado) sirve el gasto de un día
+concreto antes del juicio de confirmación, donde nacía el
+falso, con el predicado de la casa y sus partidas mayores, y
+el día sin movimientos sirve su cero verdadero como cifra;
+el día con mes nombrado se lee con su fecha entera y, si en
+el año en curso aún no llega, se lee el año anterior. La
+puerta 0c-11 (lecSemanaDelMes) sirve la semana ordinal del
+mes por los bloques declarados del calendario (1 a 7, 8 a
+14, 15 a 21, 22 a fin), en gasto o en entradas según el
+verbo, una semana o dos comparadas. Las hijas corren sobre
+los marcos de un día y de un bloque, con la palabra o
+desnudas cuando el marco se verifica; lecCadaDia sirve los
+dos días de una categoría tras la confirmación de ayer, y
+el día más grande del mes entra como rama del ranking.
+Batería 9 de 9: el 15 como día ($730) y no como monto, el
+24 de diciembre con $27.50 y el 25 con su cero, las semanas
+en entradas ($1,150 contra $0) y en gasto ($1,323.49,
+$390.97, $973.48), el día más grande el 3 con $950. Par de
+campo: 16 distintas de 4.939, las 16 ganancia, cero
+pérdidas y cero cifras falsas; C1812 queda en silencio
+porque su madre en forma de afirmación no sirve, como la
+declaración manda. Sus tres agregadores nuevos quedaron
+clasificados en el censo de la ola 12 en este mismo corte.
+La composición contra la base viva de la 1011 se hizo por
+fusión de tres vías contra su base del porcentaje,
+verificada línea a línea: las líneas de los granos, las de
+las curas de la 1011 y la clasificación del cuarto sitio de
+confirmOrden conviven sin pérdida. UNA CURA DE CANON,
+DECLARADA: la corrida cazó lo que el par de campo no
+cubría — «¿Cuánto gasté desde el 5 de diciembre?» caía en
+la puerta del día nombrado y perdía su respuesta de ventana
+(captura850, que la base pura pasa); la puerta ahora se
+abstiene cuando la frase trae marca de rango (desde, entre,
+hasta, since, between, until), con su comentario fechado en
+el código, y la batería del corte queda intacta, 9 de 9.
+Corrida de la casa: 7.810 pruebas, con los únicos fallos
+en los dos especímenes parados de la base (captura882 y la
+frontera todo de alcance) y el conteo de tipos en cero.
+El corte cierra en sus dos cuentas por la medida del
+Corredor (acta custodia-granos/ACTA-CIERRE-GRANOS.md): la
+pieza entera en el árbol de llegada, su batería 9 de 9 por
+su mano y las 16 filas del par adjudicadas contra el libro.
+Novedades: nota menor con el tema del Asesor.
