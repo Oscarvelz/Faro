@@ -1,6 +1,7 @@
 // Asesor rules (1.3.117): small, exact checks on the user's own books. Every rule carries the one number that backs it
 // (integer minor units, never floats), the help topic that explains that number, and one place to go and act.
 // Pure and read-only: it never writes the ledger. No guessing: a rule with too little history says nothing.
+import { dateFmt, numFmt } from "./datefmt";
 import { bookMode, readAdvisor, type BookMode } from "./advisor.ts";
 import { cushionOf } from "./funds.ts";
 import { savingsStock } from "./savings.ts";
@@ -135,8 +136,8 @@ export function adviceRules(state: LedgerState, key: string, lang: Lang, names: 
   const signed = (n: number) => `${n < 0 ? "−" : "+"}${money(Math.abs(n))}`;
   const lineName = (l: Line) => l.concept || names.sub(l.subId) || names.cat(l.categoryId) || names.purchase(l.categoryId) || "—";
   const catName = (id: string) => names.cat(id) || names.purchase(id) || L(lang, "Otros", "Other");
-  const fmtDay = (iso: string) => new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" }).format(new Date(`${iso}T12:00:00`)).replace(".", "");
-  const fmtMonth = (k: string) => new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { month: "short", year: "numeric" }).format(new Date(Number(k.slice(0, 4)), Number(k.slice(5, 7)) - 1, 1)).replace(".", "").replace(" de ", " ");
+  const fmtDay = (iso: string) => dateFmt(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" }).format(new Date(`${iso}T12:00:00`)).replace(".", "");
+  const fmtMonth = (k: string) => dateFmt(lang === "en" ? "en-US" : "es-NI", { month: "short", year: "numeric" }).format(new Date(Number(k.slice(0, 4)), Number(k.slice(5, 7)) - 1, 1)).replace(".", "").replace(" de ", " ");
   const lines = state.months[key]?.lines ?? [];
   const reading = readAdvisor(state, key, lang, names, { today });
   // 1.3.290 (modelo de ahorros, oleada 4): the partition is the only stock any rule reads —
@@ -479,7 +480,7 @@ export function adviceRules(state: LedgerState, key: string, lang: Lang, names: 
     const stock = reading.cushionStock;
     const want = state.settings.emergencyMonths || 3;
     const tenths = Math.floor((stock * 10) / ess);
-    const txt = new Intl.NumberFormat(lang === "en" ? "en-US" : "es-NI", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(tenths / 10);
+    const txt = numFmt(lang === "en" ? "en-US" : "es-NI", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(tenths / 10);
     rules.push({
       id: "cushion",
       tone: tenths >= want * 10 ? "good" : tenths >= 10 ? "calm" : "warn",

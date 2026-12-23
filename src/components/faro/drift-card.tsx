@@ -1,3 +1,4 @@
+import { once } from "@/lib/faro/live-book";
 import { useRef, useState } from "react";
 import { CalendarPlus, ChevronDown, ChevronRight, ShieldCheck, X } from "lucide-react";
 import { useFaro } from "./provider";
@@ -120,9 +121,11 @@ export function guardCandidates(ledger: Parameters<typeof driftCandidates>[0], l
   const key = today.slice(0, 7);
   const driftMuted = new Set(ledger.settings.driftMuted ?? []);
   const vigilMuted = new Set(ledger.settings.vigilMuted ?? []);
-  const drift = driftCandidates(ledger, key, lang, names, today, driftMuted);
-  const vigilAll = vigilancia(ledger, key, lang, today).filter((c) => c.kind !== "llega" && !vigilMuted.has(vigilKey(c)));
-  return { drift, vigilAll };
+  // Central y la ventana de Avisos preguntan lo mismo: se cuenta una vez por libro. El tema entra porque tiñe sus colores.
+  return once(ledger, `guardia|${lang}|${today}|${document.documentElement.dataset.theme}`, () => ({
+    drift: driftCandidates(ledger, key, lang, names, today, driftMuted),
+    vigilAll: vigilancia(ledger, key, lang, today).filter((c) => c.kind !== "llega" && !vigilMuted.has(vigilKey(c))),
+  }));
 }
 
 /**

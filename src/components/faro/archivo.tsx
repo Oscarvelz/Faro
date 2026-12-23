@@ -17,6 +17,7 @@
  * correo escrito como la cuenta). Lo que descansa aquí no cuenta en ninguna lectura:
  * la puerta anti-fuga (descanso.ts) lo garantiza en la fuente, no en esta pantalla.
  */
+import { dateFmt } from "@/lib/faro/datefmt";
 import { useMemo, useState, type CSSProperties } from "react";
 import { RotateCcw, Trash2 } from "lucide-react";
 import { useFaro, type ConfirmPart } from "./provider";
@@ -78,7 +79,7 @@ export function ArchivoScreen() {
   const stamp = (iso: string) => (iso ? dayLabel(lang, iso.slice(0, 10)) : "");
   // La fecha sin el día de la semana, para la línea de una sola fila
   // de la tarjeta del período (Oscar, 2026-12-19): «6 de diciembre».
-  const dayPlain = (iso: string) => (iso ? new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "long" }).format(new Date(`${iso.slice(0, 10)}T12:00:00`)) : "");
+  const dayPlain = (iso: string) => (iso ? dateFmt(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "long" }).format(new Date(`${iso.slice(0, 10)}T12:00:00`)) : "");
 
   const spanPeriod = (e: RestingEntry) => e.span.label || `${shortDay(lang, e.span.from)} – ${shortDay(lang, e.span.to)}`;
   /* La cabeza de la tarjeta (Oscar, 2026-12-19, con su captura): un

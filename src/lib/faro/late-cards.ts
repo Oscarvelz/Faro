@@ -39,7 +39,7 @@ function halt() {
 function hurry() {
   if (!timer) return;
   halt();
-  step();
+  raf = requestAnimationFrame(step); // nunca dentro del toque: el toque va primero
 }
 
 function done() {

@@ -119,7 +119,8 @@ export function storedRevision(raw: string | null | undefined): number | null {
   // Cura A de «Faro ligero» (2026-12-18): el guardado pregunta el sello del MISMO crudo dos veces
   // seguidas; la respuesta depende solo del texto, así que la segunda vez se responde sin volver a
   // leer el libro entero. La comparación es por contenido: un texto igual da el mismo sello.
-  if (raw === lastRaw) return lastRev;
+  // Tras acertar se guarda ESTE texto: las preguntas siguientes del mismo guardado ya no comparan letra a letra.
+  if (raw === lastRaw) { lastRaw = raw; return lastRev; }
   let rev: number | null;
   try {
     const pack = JSON.parse(raw) as { ledger?: Partial<LedgerState> };
@@ -132,6 +133,35 @@ export function storedRevision(raw: string | null | undefined): number | null {
 }
 let lastRaw: string | null = null;
 let lastRev: number | null = null;
+
+const written = new WeakMap<object, string>();
+/** El texto de una pieza del libro. Las piezas no cambian en su sitio: la que es el mismo objeto dice lo mismo. */
+function textOf(piece: unknown): string | undefined {
+  if (typeof piece !== "object" || piece === null) return JSON.stringify(piece);
+  let text = written.get(piece);
+  if (text === undefined) { text = JSON.stringify(piece); written.set(piece, text); }
+  return text;
+}
+/** Un objeto, pieza por pieza: letra por letra lo mismo que `JSON.stringify`. */
+function joinText(o: object, each: (v: unknown, k: string) => string | undefined): string {
+  const out: string[] = [];
+  for (const [k, v] of Object.entries(o)) { const text = each(v, k); if (text !== undefined) out.push(`${JSON.stringify(k)}:${text}`); }
+  return `{${out.join(",")}}`;
+}
+/**
+ * El pack que se guarda, idéntico a `JSON.stringify({ ledger, dirty })`. Guardar un café reescribía el texto de los tres años
+ * del libro; ahora solo se vuelve a escribir el mes que cambió y los demás conservan el suyo.
+ */
+export function packText(ledger: LedgerState, dirty: boolean): string {
+  return joinText({ ledger, dirty }, (part, name) => name !== "ledger" ? JSON.stringify(part)
+    : joinText(part as object, (v, k) => k === "months" && v ? joinText(v as object, textOf) : textOf(v)));
+}
+
+/** Esta pestaña acaba de escribir `raw` con ese sello: la próxima pregunta no vuelve a leer el libro entero. */
+export function stampWritten(raw: string, rev: number): void {
+  lastRaw = raw;
+  lastRev = Number.isFinite(rev) ? rev : null;
+}
 
 export type TabVerdict = "write" | "adopt" | "surface";
 

@@ -24,6 +24,7 @@
  * partition is pure classification: the five classes sum exactly to `total`, for declared
  * and undeclared books alike, so no figure moves until a later wave reads the classes.
  */
+import { once } from "./live-book";
 import { convertMinor } from "./money";
 import type { LedgerState, Line } from "./types";
 
@@ -82,6 +83,10 @@ function orderOf(p: Placed): string {
 }
 
 export function savingsStock(state: LedgerState, asOfKey: string): SavingsStock {
+  return once(state, `guardado|${asOfKey}`, () => readSavingsStock(state, asOfKey));
+}
+
+function readSavingsStock(state: LedgerState, asOfKey: string): SavingsStock {
   const { display, rateE4 } = state.settings;
   // Account subs (icon "vault" / "vault:…"): a series whose determining line sits in one
   // is an account — the base itself — never a fund (same test advisor.ts/awake.ts use).

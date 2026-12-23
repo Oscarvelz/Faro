@@ -13,6 +13,7 @@
  * credit cards (their minimum, or the balance when no minimum is known), received loans with a
  * due day (new in 1.3.149), and lent items (money due IN, on their dueOn).
  */
+import { once } from "./live-book";
 import { cardFigures, cardsOf } from "./cards";
 import { lentOf, lentState } from "./debts";
 import { ISO_DAY, loanPays, loanState, loansOf, todayIso } from "./loans";
@@ -61,7 +62,12 @@ export function nextDueDayOn(dueDay: number, today: string): string {
  * Everything due from any past date up to `today + days`, oldest first. There is no lower bound:
  * what is overdue is due. Consumers that only want the future filter `on >= today` themselves.
  */
+/** La lista es de quien la pide: se puede ordenar o recortar. Sus entradas solo se leen. */
 export function duesWindow(state: LedgerState, days: number, today = todayIso()): DueEntry[] {
+  return [...once(state, `vence|${days}|${today}`, () => readDuesWindow(state, days, today))];
+}
+
+function readDuesWindow(state: LedgerState, days: number, today: string): DueEntry[] {
   if (!ISO_DAY.test(today)) return [];
   const { display, rateE4 } = state.settings;
   const view = (minor: number, currency: Line["currency"]) => convertMinor(minor, currency, display, rateE4);
@@ -122,6 +128,7 @@ export function duesWindow(state: LedgerState, days: number, today = todayIso())
   for (const k of Object.keys(state.months).sort()) {
     if (k > lastKey) continue;
     for (const l of state.months[k]?.lines ?? []) {
+      if (!l.nextDue) continue; // sin fecha no hay vencimiento: la mayoría de las líneas se descarta aquí
       if (!l.active || l.rest || l.xfer || l.kind.startsWith("income") || roleOf(state, l.categoryId) === "savings") continue;
       if (l.loanId || l.cardId || l.lentId) continue; // entity dues come from their own entries below
       const on = (l.nextDue || "").slice(0, 10);

@@ -1,3 +1,4 @@
+import { dateFmt } from "@/lib/faro/datefmt";
 import { useEffect, useState } from "react";
 import { Wallet } from "lucide-react";
 import { useFaro } from "./provider";
@@ -25,7 +26,7 @@ function humanDay(iso: string, lang: string): string {
   t.setDate(t.getDate() + 1);
   const tomorrow = todayIso(t);
   if (iso === tomorrow) return L(lang, "mañana", "tomorrow");
-  return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es", { day: "numeric", month: "short" }).format(new Date(`${iso}T12:00:00`));
+  return dateFmt(lang === "en" ? "en-US" : "es", { day: "numeric", month: "short" }).format(new Date(`${iso}T12:00:00`));
 }
 
 /**

@@ -1,3 +1,4 @@
+import { dateFmt } from "./datefmt";
 import type { Lang } from "./types";
 
 const es: Record<string, string> = {
@@ -2309,7 +2310,7 @@ export function translate(lang: Lang, key: string): string {
 
 export function monthName(lang: Lang, month: number, short = false): string {
   const d = new Date(2026, month - 1, 1);
-  return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", {
+  return dateFmt(lang === "en" ? "en-US" : "es-NI", {
     month: short ? "short" : "long",
   }).format(d);
 }

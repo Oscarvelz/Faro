@@ -19,6 +19,7 @@
  * Puro y sin pantalla: las preguntas viven en Desk/LineForm; aquí solo hay lectura
  * y la única escritura (declareSeries), siempre sobre el estado entero.
  */
+import { isOpen, once } from "./live-book";
 import { savingsStock, type SavingsStock } from "./savings.ts";
 import type { LedgerState, Line, Settings } from "./types.ts";
 
@@ -110,9 +111,26 @@ export function undeclaredFunds(stock: SavingsStock): PendingFund[] {
   return out;
 }
 
+/** Los nombres de todas las series del libro abierto, en un solo recorrido (Central nombra cada fondo y recorría el libro por cada uno). */
+function seriesNames(state: LedgerState): Map<string, { k: string; concept: string }> {
+  return once(state, "nombres", () => {
+    const names = new Map<string, { k: string; concept: string }>();
+    for (const [monthKey, bucket] of Object.entries(state.months)) {
+      for (const l of bucket.lines) {
+        const id = l.seriesId || l.id;
+        const k = `${monthKey}|${l.bookedOn && l.bookedOn.startsWith(monthKey) ? l.bookedOn : ""}|${l.id}`;
+        const best = names.get(id);
+        if (!best || k > best.k) names.set(id, { k, concept: l.concept });
+      }
+    }
+    return names;
+  });
+}
+
 /** El nombre de una serie como el libro la nombra: el concepto de su línea más reciente
  *  (mes, luego día anotado, luego id — el mismo orden que la línea determinante). */
 export function seriesName(state: LedgerState, seriesId: string): string {
+  if (isOpen(state)) return seriesNames(state).get(seriesId)?.concept ?? "";
   let best: { k: string; concept: string } | null = null;
   for (const [monthKey, bucket] of Object.entries(state.months)) {
     for (const l of bucket.lines) {

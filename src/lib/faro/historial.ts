@@ -15,6 +15,7 @@
  * Puro y sin pantalla: la navegación por períodos, las vistas guardadas y el render en
  * ventana viven en la capa de UI; aquí solo hay matemáticas de períodos y el río.
  */
+import { once } from "./live-book";
 import { ISO_DAY, movementDate } from "./descanso.ts";
 import { fundOfLine, saveKindOf, type SaveKind } from "./funds.ts";
 import { convertMinor } from "./money.ts";
@@ -207,6 +208,10 @@ function passes(m: Movement, f: StreamFilters, text: string, display: Currency, 
  * una línea que descansa jamás se convierte en movimiento.
  */
 export function buildStream(state: LedgerState, filters: StreamFilters = {}): Movement[] {
+  return [...once(state, `rio|${JSON.stringify(filters)}`, () => readStream(state, filters))];
+}
+
+function readStream(state: LedgerState, filters: StreamFilters): Movement[] {
   const text = filters.text ? fold(filters.text) : "";
   const { display, rateE4 } = state.settings;
   const out: Movement[] = [];

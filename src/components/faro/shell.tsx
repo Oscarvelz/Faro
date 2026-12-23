@@ -1,3 +1,4 @@
+import { dateFmt } from "@/lib/faro/datefmt";
 import { fontsSettled, forgetMeasure, isMeasuring, measureSoon, placePill, type Measure } from "./measure-lane";
 import { useScreenEntrance } from "./entrance";
 import { arriveAll, openLight } from "@/lib/faro/late-cards";
@@ -46,7 +47,7 @@ import { Mark, SectionIcon } from "./icons";
 import { Instruments } from "./instruments";
 import { SAVINGS_PURPLE, isTron as vtTron, tronize as vtTronize } from "@/lib/faro/colors";
 const vtint = (c: string) => (vtTron() ? vtTronize(c) : c);
-import { FaroPane, useFaro, type Api } from "./provider";
+import { FaroPane, paneApi, useFaro, type Api } from "./provider";
 import { useLayer } from "@/lib/manual/back";
 import { loadManual, manualNow, prefetchManual, type ManualData } from "@/lib/manual/load";
 import { searchSettings } from "@/lib/faro/settings-search";
@@ -684,8 +685,7 @@ export function Shell() {
     return () => document.removeEventListener("pointerup", close);
   }, [moneyOpen]);
   const claimLower = useCallback(() => setToolHost("lower"), []);
-  const mapTop = useCallback((api: Api): Api => ({
-    ...api,
+  const mapTop = useCallback((api: Api): Api => paneApi(api, {
     setUi: (patch) => {
       if (patch.instruments || patch.calcOpen) setToolHost("top");
       api.setUi(patch);
@@ -1401,7 +1401,7 @@ export function Shell() {
       else faro.openGuestConfig();
     }
   };
-  const week = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { weekday: "narrow" }).format;
+  const week = dateFmt(lang === "en" ? "en-US" : "es-NI", { weekday: "narrow" }).format;
   const weekStart = new Date(2024, 0, 1);
 
   const homeSide = moneyOpen || vault || ui.section === "desk" || ui.section === "settings" ? "left" : "right";
@@ -2155,8 +2155,7 @@ function DockNav({ section, onSection }: { section: SectionId; onSection: (id: S
 }
 
 function SplitLower({ section, onSection, showTools, onClaim }: { section: SectionId; onSection: (id: SectionId) => void; showTools: boolean; onClaim: () => void }) {
-  const map = useCallback((api: Api): Api => ({
-    ...api,
+  const map = useCallback((api: Api): Api => paneApi(api, {
     ui: { ...api.ui, section },
     goSection: (delta: number) => onSection(stepSection(section, delta)),
     setUi: (patch) => {
@@ -2874,8 +2873,7 @@ function FloatWindow({ section, onSection, folded, onFold, onClose, onFull }: {
     setGeo((g) => clampFloat(kind === "move" ? { ...g, x: g.x + d[0], y: g.y + d[1] } : { ...g, w: g.w + d[0], h: g.h + d[1] }));
   };
 
-  const map = useCallback((api: Api): Api => ({
-    ...api,
+  const map = useCallback((api: Api): Api => paneApi(api, {
     ui: { ...api.ui, section },
     goSection: (delta: number) => onSection(stepSection(section, delta)),
     setUi: (patch) => {

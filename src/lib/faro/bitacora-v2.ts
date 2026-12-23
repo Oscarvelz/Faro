@@ -6,6 +6,7 @@
  * la historia de deudas usa préstamos y cobros exactos, nunca un saldo
  * pasado de tarjeta reconstruido a ojo.
  */
+import { dateFmt } from "./datefmt";
 import { lentOf, lentPays, lentState } from "./debts";
 import { makeNamer } from "./defaults";
 import { spendCategorySlices, summarize } from "./engine";
@@ -31,7 +32,7 @@ const endOf = (key: string) => {
 };
 const monthLong = (key: string, lang: Lg) => {
   const [y, m] = key.split("-").map(Number);
-  const s = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { month: "long" }).format(new Date(y, m - 1, 1));
+  const s = dateFmt(lang === "en" ? "en-US" : "es-NI", { month: "long" }).format(new Date(y, m - 1, 1));
   return s.charAt(0).toUpperCase() + s.slice(1);
 };
 const median = (xs: number[]) => {

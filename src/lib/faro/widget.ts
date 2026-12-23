@@ -14,6 +14,7 @@
  *   partition — and each pocket's nature for the light. saveTotal keeps its old meaning on purpose: an old shell
  *   must never read a new figure under the old label.
  */
+import { dateFmt } from "./datefmt";
 import { categorySlices, summarize } from "./engine";
 import { keptTotal } from "./funds";
 import { modeOf, type Mode } from "./mode";
@@ -329,7 +330,7 @@ export function buildWidgetSnapshot(state: LedgerState, lang: Lang, opts: Widget
 
   const loc = lang === "en" ? "en-US" : "es-NI";
   const mid = (k: string) => new Date(Date.UTC(Number(k.slice(0, 4)), Number(k.slice(5, 7)) - 1, 15));
-  const shortFmt = new Intl.DateTimeFormat(loc, { month: "short", timeZone: "UTC" });
+  const shortFmt = dateFmt(loc, { month: "short", timeZone: "UTC" });
   const flow: WidgetFlow[] = [];
   for (let i = 5; i >= 0; i--) {
     const k = shiftKey(key, -i);
@@ -338,7 +339,7 @@ export function buildWidgetSnapshot(state: LedgerState, lang: Lang, opts: Widget
     const label = shortFmt.format(mid(k)).replace(".", "").slice(0, 3);
     flow.push({ key: k, label: label.charAt(0).toUpperCase() + label.slice(1), inn: m.income, out: m.expense });
   }
-  const longMonth = new Intl.DateTimeFormat(loc, { month: "long", timeZone: "UTC" }).format(mid(key));
+  const longMonth = dateFmt(loc, { month: "long", timeZone: "UTC" }).format(mid(key));
 
   return {
     v: 1,

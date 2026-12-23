@@ -22,6 +22,7 @@
  * (cerca 2) porque solo presenta los cambios cuya aparición nueva cae
  * en el mes en curso: al mes siguiente ese cambio ya es historia y
  * vive en Estudio, no en el aviso. */
+import { once } from "./live-book";
 import { convertMinor } from "./money.ts";
 import { dateOf } from "./remit-people.ts";
 import type { Currency, LedgerState, Line } from "./types.ts";
@@ -185,6 +186,10 @@ function changesOf(state: LedgerState, g: Group, start: string): PriceChange[] {
 }
 
 function allChanges(state: LedgerState, today: string): PriceChange[] {
+  return once(state, `precios|${today}`, () => readChanges(state, today));
+}
+
+function readChanges(state: LedgerState, today: string): PriceChange[] {
   const start = windowStart(today);
   const out: PriceChange[] = [];
   for (const g of groups(state)) {

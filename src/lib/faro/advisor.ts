@@ -1,3 +1,4 @@
+import { isOpen, once } from "./live-book";
 import { convertMinor, formatMoney, formatPct, niceDown, niceUp } from "./money.ts";
 import { cardTotals } from "./cards.ts";
 import { perYear } from "./cadence.ts";
@@ -215,7 +216,28 @@ function lastKeys(key: string, count: number): string[] {
   return keys;
 }
 
+/** Las series y los conceptos (con su categoría) que salieron un mes: la misma pregunta de abajo, contestada para todas las líneas a la vez. */
+function seenMonth(state: LedgerState, month: string): Set<string> {
+  return once(state, `visto|${month}`, () => {
+    const seen = new Set<string>();
+    for (const item of state.months[month]?.lines ?? []) {
+      if (!item.active || item.rest || item.kind.startsWith("income")) continue;
+      if (item.seriesId) seen.add(`s|${item.seriesId}`);
+      const said = norm(item.concept);
+      if (said !== "") seen.add(`c|${item.categoryId}|${said}`);
+    }
+    return seen;
+  });
+}
+
 function seenIn(state: LedgerState, line: Line, key: string): number {
+  if (isOpen(state)) {
+    const said = norm(line.concept);
+    return lastKeys(key, 3).filter((month) => {
+      const seen = seenMonth(state, month);
+      return (!!line.seriesId && seen.has(`s|${line.seriesId}`)) || (said !== "" && seen.has(`c|${line.categoryId}|${said}`));
+    }).length;
+  }
   let hits = 0;
   for (const month of lastKeys(key, 3)) {
     const bucket = state.months[month]?.lines ?? [];
@@ -384,10 +406,17 @@ function duesFor(state: LedgerState, days: number, today: string, shared: boolea
  * a ledger never changes in place (every commit makes a new one), so each reading is kept per ledger object. Tests (no
  * window) and calls with a fixed `today` always read fresh. */
 const readCache = new WeakMap<LedgerState, Map<string, Reading>>();
+const dayId = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 export function readAdvisor(state: LedgerState, key: string, lang: Lang, names: Namer, options: AdvisorOptions = {}): Reading {
-  if (typeof window === "undefined" || options.today) return readAdvisorFresh(state, key, lang, names, options);
+  // La lectura solo mira el DÍA de `today`, nunca la hora: quien fija el mediodía de hoy pregunta lo mismo que quien no fija nada.
+  if (options.today) return once(state, `asesor|${key}|${lang}|${dayId(options.today)}`, () => readAdvisorFresh(state, key, lang, names, options));
+  if (typeof window === "undefined") return readAdvisorFresh(state, key, lang, names, options);
   const now = new Date();
   const id = `${key}|${lang}|${state.revision}|${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+  return once(state, `asesor|${key}|${lang}|${dayId(now)}`, () => readShared(state, key, lang, names, options, id));
+}
+
+function readShared(state: LedgerState, key: string, lang: Lang, names: Namer, options: AdvisorOptions, id: string): Reading {
   let byKey = readCache.get(state);
   if (!byKey) { byKey = new Map(); readCache.set(state, byKey); }
   let hit = byKey.get(id);

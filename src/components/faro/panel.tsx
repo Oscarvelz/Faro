@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { dateFmt } from "@/lib/faro/datefmt";
+import { useCallback, useEffect, useMemo, useRef, useState, useDeferredValue } from "react";
 import { Bell, BellOff, BellRing, CalendarClock, ChevronDown, ChevronUp, Ear, Inbox, ListPlus, LogIn, LogOut, PenLine, PiggyBank, Pin, PinOff, ScrollText, ShieldCheck, Trash2, Undo2, X } from "lucide-react";
 import { Mark } from "./icons";
 import { useFaro } from "./provider";
@@ -50,7 +51,7 @@ function whenWord(iso: string, lang: string): string {
   t.setDate(t.getDate() + 1);
   const tm = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
   if (iso === tm) return L(lang, "mañana", "tomorrow");
-  return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" }).format(new Date(`${iso}T12:00:00`));
+  return dateFmt(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" }).format(new Date(`${iso}T12:00:00`));
 }
 
 /* Los títulos guardados de los avisos traen la fecha en ISO; al
@@ -59,7 +60,7 @@ function whenWord(iso: string, lang: string): string {
  * área de descarte, que es registro, con su año. */
 function humanTitle(title: string, lang: string, withYear: boolean): string {
   return title.replace(/\d{4}-\d{2}-\d{2}/g, (iso) =>
-    new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI",
+    dateFmt(lang === "en" ? "en-US" : "es-NI",
       withYear ? { day: "numeric", month: "short", year: "numeric" } : { day: "numeric", month: "short" },
     ).format(new Date(`${iso}T12:00:00`)));
 }
@@ -184,7 +185,7 @@ function houseFindings(lang: Lang, refresh: () => void): HouseFinding[] {
    * avisos» ahí mismo, o no habría cómo volver. */
   const paused = avisosPausedUntil();
   if (paused && paused >= todayIso() && live("pausa")) {
-    const fecha = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short", year: "numeric" }).format(new Date(`${paused}T12:00:00`));
+    const fecha = dateFmt(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short", year: "numeric" }).format(new Date(`${paused}T12:00:00`));
     out.push({
       id: "pausa",
       title: L(lang, "Avisos en pausa", "Notices paused"),
@@ -285,15 +286,17 @@ export function FaroPanel() {
    * se recalcula cuando el LIBRO cambia, no cuando la sesión
    * cambia de identidad — teclear en el Asesor ya no reconstruye
    * avisos, guardia ni hallazgos por tecla. */
-  const rev = session?.ledger.revision ?? 0;
+  // La campana cuenta sobre todo el libro. Primero se dibuja lo que la persona acaba de hacer; el recuento llega enseguida después.
+  const counted = useDeferredValue(session);
+  const rev = counted?.ledger.revision ?? 0;
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const avisos = useMemo(() => (session ? buildAvisos(session.ledger, lang) : []), [rev, lang, render, tick]);
+  const avisos = useMemo(() => (counted ? buildAvisos(counted.ledger, lang) : []), [rev, lang, render, tick]);
   /* 2026-12-09 (fallo de Oscar): En guardia vive en esta ventana.
    * Sus tarjetas son de esta casa: aparecen cuando hay información
    * y la campana las cuenta, para que nadie tenga que ir hasta el
    * fondo de Central a buscarlas. */
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const guard = useMemo(() => (session ? guardCandidates(session.ledger, lang, names) : { drift: [], vigilAll: [] }), [rev, lang, names, render, tick]);
+  const guard = useMemo(() => (counted ? guardCandidates(counted.ledger, lang, names) : { drift: [], vigilAll: [] }), [rev, lang, names, render, tick]);
   const guardCount = guard.drift.length + guard.vigilAll.length;
   /* 2026-12-09 (fallo de Oscar): la guardia tiene su propia tarjeta
    * desplegable — para no terminar con una chorrera de información,

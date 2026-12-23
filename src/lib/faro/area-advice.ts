@@ -1,6 +1,7 @@
 // 1.3.122 Asesor de esta área (tablet only): what one book/area needs from the Asesor, plus a small chart that adds
 // something the book and its comparison pane do not show (six months of the area, a path ahead, upcoming dates).
 // Pure and read-only. Money is integer minor units in the view currency; every average is an exact integer division.
+import { dateFmt, numFmt } from "./datefmt";
 import { convertMinor, formatMoney } from "./money.ts";
 import { adviceRules, type Rule } from "./rules.ts";
 import { bookMode, readAdvisor, type BookMode } from "./advisor.ts";
@@ -180,7 +181,7 @@ export function areaPicture(state: LedgerState, key: string, lang: string, area:
     const want = state.settings.emergencyMonths || 3;
     const bars = [5, 4, 3, 2, 1, 0].map((i) => { const k = shiftKey(key, -i); return { key: k, minor: ess > 0 ? Math.floor((pocketStock(state, "emergencia", k) * 10) / ess) : 0 }; });
     const tenths = bars[bars.length - 1]!.minor;
-    const txt = (t: number) => new Intl.NumberFormat(lang === "en" ? "en-US" : "es-NI", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(t / 10);
+    const txt = (t: number) => numFmt(lang === "en" ? "en-US" : "es-NI", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(t / 10);
     const caption = nm(`Meses de lo esencial que cubría tu fondo al cierre de cada mes (con lo esencial de hoy); la raya es tu meta de ${want}.`, `Months of essentials your fund covered at each month end (at today's essentials); the line is your ${want}-month goal.`);
     const calm = ess <= 0
       ? nm(`Anota tus gastos fijos y te digo cuántos meses te cubre este fondo.`, `Record your fixed costs and I'll tell you how many months this fund covers.`)
@@ -385,7 +386,7 @@ function ownItems(state: LedgerState, key: string, lang: string, area: AreaId, t
     if (plan.debts.length) {
       if (plan.chosen) {
         const end = shiftKey(`${today.getFullYear()}-${pad(today.getMonth() + 1)}`, plan.chosen.months);
-        const when = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { month: "short", year: "numeric" }).format(new Date(Number(end.slice(0, 4)), Number(end.slice(5, 7)) - 1, 1)).replace(".", "").replace(" de ", " ");
+        const when = dateFmt(lang === "en" ? "en-US" : "es-NI", { month: "short", year: "numeric" }).format(new Date(Number(end.slice(0, 4)), Number(end.slice(5, 7)) - 1, 1)).replace(".", "").replace(" de ", " ");
         const first = plan.first;
         out.push(mk({ id: "loans-plan", tone: "calm", title: nm("Libre de deudas", "Debt-free"), kicker: nm(`interés ${money(plan.chosen.interest)}`, `interest ${money(plan.chosen.interest)}`), num: when,
           say: nm(`Pagando ${money(plan.perPay)} ${plan.cadence === "monthly" ? "al mes" : "por pago"}, terminas en ${plan.chosen.months} ${plan.chosen.months === 1 ? "mes" : "meses"}${first ? `; primero ${first.name}` : ""}. Interés por pagar: ${both(plan.chosen.interest)}.`, `Paying ${money(plan.perPay)} ${plan.cadence === "monthly" ? "a month" : "per payment"}, you finish in ${plan.chosen.months} ${plan.chosen.months === 1 ? "month" : "months"}${first ? `; ${first.name} first` : ""}. Interest to pay: ${both(plan.chosen.interest)}.`),

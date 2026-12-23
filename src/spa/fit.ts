@@ -149,10 +149,19 @@ let fontsEpoch = 0;
 let around = "";
 const settled = new WeakMap<Element, string>();
 let picture = new Map<Element, string>(); // one per sweep: several amounts share a place
+// What only the browser can tell (it lays the page out to answer), kept from the last sweep.
+let measured = { width: 0, height: 0, letter: "" };
+function describeAround() {
+  const root = document.documentElement;
+  // Scrolling and which page is open are marked on the root too, and change no amount.
+  const marks = Object.entries(root.dataset).filter(([k]) => !/^(scrolling|study|cp(Away|Ask|Blocked|Still|Hush|Calm))$/.test(k));
+  around = `${fontsEpoch}|${measured.width}|${measured.height}|${root.lang}|${root.className.replace(/\s*\bfr-flip\b/, "")}|${JSON.stringify(marks)}|${measured.letter}`;
+  picture = new Map();
+}
 function readAround() {
   const root = document.documentElement;
-  around = `${fontsEpoch}|${root.clientWidth}|${window.innerHeight}|${root.lang}|${root.className}|${JSON.stringify(root.dataset)}|${getComputedStyle(root).fontSize}`;
-  picture = new Map();
+  measured = { width: root.clientWidth, height: window.innerHeight, letter: getComputedStyle(root).fontSize };
+  describeAround();
 }
 function pictureOf(place: HTMLElement): string {
   let p = picture.get(place);
@@ -168,6 +177,36 @@ const unchanged = (place: HTMLElement) => settled.has(place) && settled.get(plac
 function remember(places: Iterable<HTMLElement>) {
   readAround();
   for (const place of places) settled.set(place, pictureOf(place));
+}
+// A PAGE THAT COMES BACK IS NOT WORKED OUT AGAIN. Leaving a page removes it, and coming back builds it anew: same amounts,
+// same boxes, new elements. The size each amount ended with is kept by what it says and where it sits. A new one is written
+// with it before its first frame, and the sweep only confirms it (same picture, width included) or starts over from natural.
+const known = new Map<string, { size: string; up: number; picture: string }>();
+function chainOf(el: HTMLElement): string {
+  let above = "";
+  for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) above += `${a.className}>`;
+  return above;
+}
+const naturalKey = (el: HTMLElement) => `${around}|${chainOf(el)}|${el.className}|${el.textContent}`;
+function foresee(els: HTMLElement[]) {
+  const found = els.flatMap((el) => { const was = known.get(naturalKey(el)); return was ? [[el, was] as const] : []; });
+  for (const [el, was] of found) {
+    el.style.fontSize = was.size;
+    let place: HTMLElement | null = el;
+    for (let i = 0; i < was.up && place; i++) place = place.parentElement;
+    if (place) settled.set(place, was.picture);
+  }
+}
+const newAmounts = (recs: MutationRecord[]) => recs.flatMap((rec) => [...rec.addedNodes].flatMap((node) =>
+  node instanceof HTMLElement && node.isConnected ? [...node.querySelectorAll<HTMLElement>(FIT)].filter((el) => !el.style.fontSize) : []));
+function keepSizes(els: HTMLElement[]) {
+  if (known.size > 600) known.clear();
+  for (const el of els) {
+    const place = placeOf(el);
+    let up = 0;
+    for (let a: HTMLElement | null = el; a && a !== place; a = a.parentElement) up++;
+    known.set(naturalKey(el), { size: el.style.fontSize, up, picture: pictureOf(place) });
+  }
 }
 // Where an amount's size is decided: the siblings that share one size, or else its own box.
 const placeOf = (el: HTMLElement) => el.closest<HTMLElement>(".save-segs, .lenses, .vault-lever-read") ?? boxOf(el) ?? el;
@@ -330,9 +369,11 @@ function leverAmt() {
 // The sweep is over: every place it could touch, as it was left.
 function rememberAll() {
   const places = new Set<HTMLElement>();
-  for (const el of fitList()) if (el.style.fontSize) places.add(placeOf(el));
+  const sized = fitList().filter((el) => el.style.fontSize);
+  for (const el of sized) places.add(placeOf(el));
   document.querySelectorAll<HTMLElement>(".seg.is-follow:not(.is-pair), .cobro-swap, .cobro-group, .cobros, .vault-lever-read .lever-amt").forEach((el) => places.add(el));
   remember(places);
+  keepSizes(sized);
 }
 
 let queued = false;
@@ -423,8 +464,19 @@ function onlyChrome(r: MutationRecord): boolean {
 }
 
 export function startFit() {
-  const mo = new MutationObserver((recs) => { if (!recs.every(onlyChrome)) fitAll(); });
+  const mo = new MutationObserver((recs) => { 
+    if (recs.every(onlyChrome)) return;
+    if (recs.some((r) => r.attributeName === "data-theme" && r.target === document.documentElement)) {
+      // Another theme, other letters: every amount goes back to its natural size, or to the one it had in this theme.
+      describeAround();
+      const els = fitList();
+      for (const el of els) if (el.style.fontSize) el.style.fontSize = "";
+      foresee(els);
+    } else if (known.size) foresee(newAmounts(recs));
+    fitAll();
+  });
   mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeOldValue: true, attributeFilter: ["class", "aria-expanded", "aria-pressed", "aria-current", "data-theme", "open"] });
+  mo.observe(document.documentElement, { attributes: true, attributeOldValue: true, attributeFilter: ["data-theme"] }); // the theme is written on the root, above the body
   addEventListener("resize", fitAll);
   addEventListener("faro-late-done", fitAll); // the cards that waited their turn have arrived
   document.fonts?.ready.then(() => { fontsEpoch++; fitAll(); });
