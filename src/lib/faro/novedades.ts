@@ -50,6 +50,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1027",
+    date: "2026-12-23",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "Deslizar ya cumple su promesa",
+      en: "The swipe now keeps its promise",
+    },
+    points: {
+      es: [
+        "En «Tus preguntas», deslizar una pregunta hacia la izquierda ya muestra sus opciones de fijar y borrar: los desplazamientos de esa página quedan aislados y ningún barrido te saca de ella.",
+        "El botón de «Tu día en breve» ya no se queda viéndose encendido cuando el resumen está escondido: su luz sigue solo al resumen, como debe ser.",
+      ],
+      en: [
+        "In Your questions, swiping a question to the left now shows its pin and delete options: that page's swipes stay its own, and no sweep carries you out of it.",
+        "The Your day in brief button no longer stays lit when the brief is hidden: its light now follows the brief alone, as it should.",
+      ],
+    },
+  },
+  {
     version: "1.3.1026",
     date: "2026-12-23",
     level: "menor",

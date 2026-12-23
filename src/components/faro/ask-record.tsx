@@ -159,8 +159,16 @@ export function AskRecordPage({ focusId, onClose, onReask, reAskEntry }: Props) 
     />
   );
 
+  // Los desplazamientos de esta página quedan aislados
+  // (Oscar, 2026-12-23): sin la marca data-noswipe, el barrido
+  // global de <main> capturaba el puntero al tocar
+  // (setPointerCapture en su onPointerDownCapture) y la fila
+  // nunca recibía el arrastre — la promesa de deslizar era
+  // falsa — y al soltar caminaba el cubo y botaba al usuario
+  // de la página. Con data-noswipe, swipeBlocked corta antes
+  // de la captura y todo toque nacido aquí se queda aquí.
   return (
-    <div className="askrec-page" role="dialog" aria-label={L(lg, "Tus preguntas", "Your questions")} data-anchor="ask-record-page">
+    <div className="askrec-page" role="dialog" aria-label={L(lg, "Tus preguntas", "Your questions")} data-anchor="ask-record-page" data-noswipe>
       <div className="askrec-top">
         <button type="button" className="askrec-backbtn" data-anchor="ask-record-back" aria-label={L(lg, "Volver al Asesor", "Back to the Advisor")} onClick={onClose}>
           <ArrowLeft size={17} />
