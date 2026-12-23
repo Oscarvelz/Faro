@@ -8168,3 +8168,21 @@ código de esta pieza ya servía dentro del dist de la
 1023, comprobado en el paquete vivo; esta versión le da
 su número propio, su nota y su acta. Novedades: nota
 menor con el tema del Asesor.
+
+## 1.3.1025 — LA CURA DEL RASTRO: LA FORMA DEL PRÉSTAMO EN INGLÉS
+
+La cura del hueco que el cierre del Corredor cazó en
+el primer corte de la cuenta-origen: la forma inglesa
+del uso del préstamo no llegaba a la puerta del rastro
+porque la reparación de erratas de la casa lee «use»
+como «puse» y la forma de la puerta no la reconocía,
+con su hija del resto colgando de ella. La batería del
+rastro fija la cadena verdadera y sube a 13 de 13. La
+composición es el delta exacto de la cura sobre el
+árbol del rastro, por fusión de tres vías verificada
+línea a línea. Corrida de la casa: 7.860 pruebas,
+únicos fallos los dos especímenes parados de la base,
+tipos en cero. El recierre del
+corte queda en la medida del Corredor, un par contra
+su campo donde solo esas dos filas pueden moverse.
+Novedades: nota menor con el tema del Asesor.
