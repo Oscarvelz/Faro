@@ -50,6 +50,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1029",
+    date: "2026-12-23",
+    level: "grande",
+    topic: "estudio",
+    title: {
+      es: "Estudio estrena cabeceras",
+      en: "Study gets new heads",
+    },
+    points: {
+      es: [
+        "Cada tarjeta de Estudio abre ahora con la misma cabecera: una banda con el icono de la tarjeta y su título en una sola línea.",
+        "Las líneas que explican algo llevan una bombilla a su lado, para encontrarlas de un vistazo.",
+        "Las cabeceras respiran: ningún texto queda pegado a los bordes de su tarjeta.",
+      ],
+      en: [
+        "Every Study card now opens with the same head: a band with the card's icon and its title on a single line.",
+        "The lines that explain something carry a lightbulb beside them, so you can spot them at a glance.",
+        "The heads breathe: no text sits stuck to its card's edges.",
+      ],
+    },
+  },
+  {
     version: "1.3.1028",
     date: "2026-12-23",
     level: "menor",

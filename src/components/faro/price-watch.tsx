@@ -16,6 +16,7 @@ import { useMemo, useState } from "react";
 import { currentFixedChanges, priceWatch, type PriceChange } from "@/lib/faro/prices";
 import { todayIso } from "@/lib/faro/loans";
 import { formatMoney } from "@/lib/faro/money";
+import { Lightbulb, Receipt } from "lucide-react";
 import { Hint } from "./hint";
 import { useFaro } from "./provider";
 import "./price-watch.css";
@@ -242,15 +243,21 @@ export function PriceWatchStudy() {
   };
   return (
     <section className="card pw-study" data-anchor="study-prices">
+      <div className="band-head pw-band">
+        <span className="pano-mark"><Receipt aria-hidden /></span>
       <h2 className="serif text-2xl lab-head">
         {L(lang, "Cambios de precio", "Price changes")}
         <Hint topic="cambios-precio" />
       </h2>
-      <p className="pw-intro">
+      </div>
+      <div className="pano-lead-row">
+        <span className="pano-lead-ico" aria-hidden><Lightbulb /></span>
+        <p className="pw-intro">
         {L(lang,
           "Qué cambió de precio en los últimos 12 meses, lo de mayor efecto primero. Toca un cambio, o un escalón de su escalera, para ver su detalle.",
           "What changed price in the last 12 months, biggest effect first. Tap a change, or a step on its staircase, to see its detail.")}
-      </p>
+        </p>
+      </div>
       {current && fx ? (
         <>
           <div className="pw-plot">

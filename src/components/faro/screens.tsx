@@ -48,7 +48,7 @@ import { ResumenDiaManager } from "@/components/faro/resumen-ajustes";
 import { WaitlistSection, WishEntry, WishSheet } from "@/components/faro/waitlist";
 import { ProjectionSection } from "@/components/faro/projection";
 import { useMasonry, usePinchZoom } from "@/components/faro/pinch";
-import { RotateCcw, Languages, Fingerprint, FolderTree, SlidersHorizontal, Keyboard, Hand, Hourglass, Lock, LockOpen, ShieldCheck, UserRound, ArrowDownLeft, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Check, ChevronDown, ChevronUp, CreditCard, Eraser, Eye, EyeOff, Filter, Gauge, GraduationCap, GripVertical, Image as ImageIcon, Info, Landmark, ListChecks, ClipboardList, Minus, Palette, Pencil, Pin, Plus, Repeat2, Search, Send, Settings as Gear, Smartphone, Sparkles, Trash2, Users, Wallet, X, FoldVertical, UnfoldVertical, Star, History, Sunrise } from "lucide-react";
+import { RotateCcw, Languages, Fingerprint, FolderTree, SlidersHorizontal, Keyboard, Hand, Hourglass, HandCoins, Umbrella, Lightbulb, Lock, LockOpen, ShieldCheck, UserRound, ArrowDownLeft, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Check, ChevronDown, ChevronUp, CreditCard, Eraser, Eye, EyeOff, Filter, Gauge, GraduationCap, GripVertical, Image as ImageIcon, Info, Landmark, ListChecks, ClipboardList, Minus, Palette, Pencil, Pin, Plus, Repeat2, Search, Send, Settings as Gear, Smartphone, Sparkles, Trash2, Users, Wallet, X, FoldVertical, UnfoldVertical, Star, History, Sunrise } from "lucide-react";
 import { APK_URL, androidBrowser, inAndroidApp, nativeCanPickContactName, nativePickContactName } from "@/spa/native";
 import { WidgetCard, WIDGET_REFRESH } from "./widget-host";
 import { AccountLocalNote, NameRow, UserButton } from "@/lib/auth/gates";
@@ -5162,7 +5162,8 @@ export function YearCard() {
   const peak = Math.max(...r.top.map((s) => s.minor), 1);
   return (
     <section className="card">
-      <div className="stat-head">
+      <div className="stat-head band-head">
+        <span className="pano-mark"><CalendarDays aria-hidden /></span>
         <h2 className="serif text-2xl lab-head">{t("study.year.title")}<Hint topic="estudio-ano" fitParent /></h2>
         <span className="hist-nav">
           <button type="button" className="hist-btn" aria-label={t("study.year.prev")} disabled={at <= 0} onClick={() => setPick(years[at - 1]!)}><ChevronLeft /></button>
@@ -5477,7 +5478,7 @@ export function Study() {
       {earnAny && has("study.income-sources") ? <StatFold id="earnings"><EarningsStudy /></StatFold> : null}
       {pricesAny && has("study.prices") ? <StatFold id="prices"><PriceWatchStudy /></StatFold> : null}
       {board?.envelopes.length && has("study.budget-caps") ? <StatFold id="plan"><LimitsCard rows={board.envelopes} /></StatFold> : null}
-      {has("study.budgets") ? <StatFold id="budgets"><section className="card bud-card is-study"><div className="bud-head"><Wallet aria-hidden /><h2 className="serif">{es ? "Presupuestos" : "Budgets"}</h2>{budgetRows.length ? <span className="bud-count num">{budgetRows.length} {es ? (budgetRows.length === 1 ? "abierto" : "abiertos") : "open"}</span> : null}<BudgetsShowCentralPill /><Hint topic="presupuestos" /></div>{budgetRows.length ? <BudgetRows rows={budgetRows} lang={lang} names={names} /> : <p className="bud-empty">{es ? "Todavía no tienes presupuestos." : "You have no budgets yet."}</p>}</section></StatFold> : null}
+      {has("study.budgets") ? <StatFold id="budgets"><section className="card bud-card is-study"><div className="bud-head band-head is-stack"><span className="pano-mark"><Wallet aria-hidden /></span><div className="band-txt"><h2 className="serif">{es ? "Presupuestos" : "Budgets"}</h2><div className="band-sub">{budgetRows.length ? <span className="bud-count num">{budgetRows.length} {es ? (budgetRows.length === 1 ? "abierto" : "abiertos") : "open"}</span> : null}<Hint topic="presupuestos" /></div></div><BudgetsShowCentralPill /></div>{budgetRows.length ? <BudgetRows rows={budgetRows} lang={lang} names={names} /> : <div className="pano-lead-row"><span className="pano-lead-ico" aria-hidden><Lightbulb /></span><p className="bud-empty">{es ? "Todavía no tienes presupuestos." : "You have no budgets yet."}</p></div>}</section></StatFold> : null}
       {has("study.budgets") ? <StatFold id="flex"><FlexCard /></StatFold> : null}
       {has("study.budgets") ? <StatFold id="sobres"><SobresFold /></StatFold> : null}
       {numerosAny && has("study.key-numbers") ? <StatFold id="numeros"><KeyNumbers items={insights} /></StatFold> : null}
@@ -5550,7 +5551,8 @@ export function Study() {
       {owedAny && has("study.owed") ? (
       <StatFold id="owed">
         <section className="card">
-          <div className="stat-head">
+          <div className="stat-head band-head">
+            <span className="pano-mark"><HandCoins aria-hidden /></span>
             <h2 className="serif text-2xl lab-head">{t("study.owed.title")}<Hint topic="lo-que-me-deben" fitParent /></h2>
           </div>
           <p className="num serif text-3xl">{fmt(owedLeft)}</p>
@@ -5581,7 +5583,8 @@ export function Study() {
       {insStat && has("ins.premiums-paid") ? (
       <StatFold id="seguro">
         <section className="card">
-          <div className="stat-head">
+          <div className="stat-head band-head">
+            <span className="pano-mark"><Umbrella aria-hidden /></span>
             <h2 className="serif text-2xl lab-head">{t("cat.g.ins")}<Hint topic="seguro-vida" fitParent /></h2>
           </div>
           <p className="num serif text-3xl">{fmt(insStat.totalMinor)}</p>

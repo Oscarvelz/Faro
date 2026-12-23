@@ -2,7 +2,7 @@
 import "./study2.css";
 import { Note } from "./finish";
 import { useEffect, useMemo, useState } from "react";
-import { Lightbulb, Lock, LockOpen, Target } from "lucide-react";
+import { ArrowDownUp, Hash, Lightbulb, Lock, LockOpen, Shield, Target } from "lucide-react";
 import { useFaro } from "@/components/faro/provider";
 import { Head } from "@/components/faro/panorama";
 import { Explain } from "@/components/faro/ui";
@@ -41,7 +41,7 @@ export function TimeCard({ points, span, onSpan, activeKey }: { points: Point[];
   const path = pts.filter((p) => p.has).map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(" ");
   return (
     <section className="card s2-time">
-      <Head title={L(lang, "Entra, sale y queda", "In, out and left")} />
+      <Head icon={<ArrowDownUp />} title={L(lang, "Entra, sale y queda", "In, out and left")} />
       {!simple ? (
       <div className="s2-seg" role="tablist">
         {(["week", "month", "year"] as const).map((id) => (
@@ -168,8 +168,8 @@ export function CushionCard({ coach, pockets, goal, have, pledged }: { coach: Co
   return (
     <section className="card s2-cushion">
       {dial
-        ? <Head kicker={L(lang, "Ahorro", "Savings")} title={L(lang, "Si mañana no entrara nada", "If pay stopped tomorrow")} explain={cushionExplain} />
-        : <Head kicker={L(lang, "Ahorro", "Savings")} title={L(lang, "Este mes en tu ahorro", "This month in your savings")} explain={cushionExplain} />}
+        ? <Head icon={<Shield />} kicker={L(lang, "Tu colchón", "Your cushion")} title={L(lang, "Si mañana no entrara nada", "If pay stopped tomorrow")} explain={cushionExplain} />
+        : <Head icon={<Shield />} kicker={L(lang, "Tu colchón", "Your cushion")} title={L(lang, "Este mes en tu ahorro", "This month in your savings")} explain={cushionExplain} />}
       {dial ? (
       <>
       <div className={`s2-voyage${done ? " is-home" : ""}`}>
@@ -227,13 +227,16 @@ export function CushionCard({ coach, pockets, goal, have, pledged }: { coach: Co
           </div>
         </div>
       </div>
-      <p className="pano-lead">
+      <div className="pano-lead-row">
+        <span className="pano-lead-ico" aria-hidden><Lightbulb /></span>
+        <p className="pano-lead">
         {months === null
           ? L(lang, "Anota tus gastos de casa y comida para trazar la ruta.", "Record your home and food costs to chart the route.")
           : done
             ? L(lang, `Llegaste al faro: lo guardado (${fmt(have)}) cubre ${covered.toFixed(1).replace(/\.0$/, "")} meses de lo básico.`, `You reached the lighthouse: your savings (${fmt(have)}) cover ${covered.toFixed(1).replace(/\.0$/, "")} months of basics.`)
             : L(lang, `Lo básico te cuesta ${fmt(need)} al mes. El faro está a ${target} meses: ${fmt(target * need)} guardados.`, `Basics cost ${fmt(need)} a month. The lighthouse is ${target} months out: ${fmt(target * need)} saved.`)}
-      </p>
+        </p>
+      </div>
       </>
       ) : null}
 
@@ -326,7 +329,7 @@ export function LimitsCard({ rows }: { rows: { name: string; budget: number; act
   const { fmt, lang, has } = useFaro();
   return (
     <section className="card s2-limits">
-      <Head sub icon={<Target />} kicker={L(lang, "Tu plan", "Your plan")} title={L(lang, "¿Vas dentro del tope?", "Within your limits?")} />
+      <Head icon={<Target />} kicker={L(lang, "Tu plan", "Your plan")} title={L(lang, "¿Vas dentro del tope?", "Within your limits?")} />
       {/* E-6: en Ritmo el lead habla de lo que queda por gastar, sin nombrar el
           apartado como función; la forma de Completo lo nombra. El semáforo
           (85% / más de 100%) no se toca. */}
@@ -483,8 +486,11 @@ export function KeyNumbers({ items }: { items: Insight[] }) {
   if (!shown.length) return null;
   return (
     <section className="card s2-keys">
-      <Head title={L(lang, "Números clave", "Key numbers")}>
-        <p className="pano-lead">{L(lang, "Lo que hay debajo de tu mes. Toca el ? para ver cómo se calcula.", "What sits under your month. Tap the ? to see how it's worked out.")}</p>
+      <Head icon={<Hash />} title={L(lang, "Números clave", "Key numbers")}>
+        <div className="pano-lead-row">
+          <span className="pano-lead-ico" aria-hidden><Lightbulb /></span>
+          <p className="pano-lead">{L(lang, "Lo que hay debajo de tu mes. Toca el ? para ver cómo se calcula.", "What sits under your month. Tap the ? to see how it's worked out.")}</p>
+        </div>
       </Head>
       <ul className="kn-list">
         {list.map((i, n) => {

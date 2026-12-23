@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Note } from "./finish";
-import { ArrowUpDown, ChevronDown, ChevronUp, Pin } from "lucide-react";
+import { ArrowUpDown, ChartPie, ChevronDown, ChevronUp, Lightbulb, Pin, Waypoints } from "lucide-react";
 import type { CashSankey, StudyBoard } from "@/lib/faro/engine";
 import { Hint } from "./hint";
 import { useFaro } from "./provider";
@@ -23,6 +23,8 @@ const UNFOLD_KEY = "faro-study-unfold";
 const unfoldChoice = () => { try { return localStorage.getItem(UNFOLD_KEY) !== "0"; } catch { return true; } };
 
 type FoldApi = {
+  /** Desplegar activo: todo abierto por la vía general. */
+  spread: boolean;
   isOpen: (id: string) => boolean;
   isPinned: (id: string) => boolean;
   toggle: (id: string) => void;
@@ -153,6 +155,7 @@ export function StatFoldProvider({
     return out;
   }, [placed, items, sections, live]);
   const api = useMemo<FoldApi>(() => ({
+    spread,
     pinLabel,
     foldLabel,
     breaks,
@@ -562,9 +565,15 @@ export function StatFold({ id, children }: { id: string; children: ReactNode }) 
       }}
     >
       <div className="stat-fold-tools">
-        <button type="button" className="fold-pin" aria-label={ctx.pinLabel} aria-pressed={on} onClick={() => ctx.pin(id)}>
-          <Pin />
-        </button>
+        {/* El pin se gana su sitio solo con todo plegado (Oscar,
+            2026-12-20): con Desplegar activo todo está abierto por
+            la vía general y fijar no tiene trabajo; al deseleccionar
+            Desplegar, todo se pliega y el pin aparece, como estaba. */}
+        {ctx.spread ? null : (
+          <button type="button" className="fold-pin" aria-label={ctx.pinLabel} aria-pressed={on} onClick={() => ctx.pin(id)}>
+            <Pin />
+          </button>
+        )}
         <button type="button" className="fold-chev" data-anchor={`chev-${id}`} aria-label={ctx.foldLabel} aria-expanded={open} onClick={() => ctx.toggle(id)}>
           <ChevronDown />
         </button>
@@ -852,7 +861,7 @@ function MoneySankey({
   }, []);
   const laid = useMemo(() => layoutSankey(model, width), [model, width]);
   if (!laid) {
-    return <section className="card sankey-card"><h2 className="serif text-2xl">{title}</h2><Note>{empty}</Note></section>;
+    return <section className="card sankey-card"><div className="band-head pw-band"><span className="pano-mark"><Waypoints aria-hidden /></span><h2 className="serif text-2xl">{title}</h2></div><Note>{empty}</Note></section>;
   }
   const total = laid.nodes.filter((node) => node.col === 0).reduce((sum, node) => sum + node.value, 0) || 1;
   const last = Math.max(...laid.nodes.map((node) => node.col));
@@ -886,8 +895,14 @@ function MoneySankey({
   };
   return (
     <section className="card sankey-card">
-      <h2 className="serif text-2xl lab-head">{title}<Hint topic="recorrido" fitParent /></h2>
-      <p className="sankey-note">{note}</p>
+      <div className="band-head pw-band">
+        <span className="pano-mark"><Waypoints aria-hidden /></span>
+        <h2 className="serif text-2xl lab-head">{title}<Hint topic="recorrido" fitParent /></h2>
+      </div>
+      <div className="pano-lead-row">
+        <span className="pano-lead-ico" aria-hidden><Lightbulb /></span>
+        <p className="sankey-note">{note}</p>
+      </div>
       <div ref={host}>
         <svg className="sankey-chart" viewBox={`0 -6 ${width} ${laid.height + 12}`} height={laid.height + 12} role="img" aria-label={title} onClick={() => setPicked(null)}>
           {laid.links.map((link) => (
@@ -1184,8 +1199,14 @@ export function StudyCharts({
       {has("study.where") ? (
       <StatFold id="where">
       <section className="card">
-        <h2 className="serif text-2xl lab-head">{whereLabel}<Hint topic="en-que-se-va" fitParent /></h2>
-        <p className="pano-lead where-hint">{copy.whereHint}</p>
+        <div className="band-head pw-band">
+          <span className="pano-mark"><ChartPie aria-hidden /></span>
+          <h2 className="serif text-2xl lab-head">{whereLabel}<Hint topic="en-que-se-va" fitParent /></h2>
+        </div>
+        <div className="pano-lead-row">
+          <span className="pano-lead-ico" aria-hidden><Lightbulb /></span>
+          <p className="pano-lead where-hint">{copy.whereHint}</p>
+        </div>
         {slices.length ? (
           <Donut
             slices={slices.map((s) => ({ id: s.id, name: s.name, minor: s.minor, color: s.color }))}

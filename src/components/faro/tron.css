@@ -171,7 +171,12 @@ html[data-theme="tron"], html[data-theme="tron"] body { overflow-x: clip; }
 
 html[data-theme="tron"] .lens {
   color: #e4f7fb !important; border-color: rgba(120, 225, 250, .18) !important;
-  background: var(--t-steel) !important;
+  /* Opaca como las ventanas del tema (Oscar, 2026-12-22): el acero
+     solo, al 94–97%, dejaba ver el motivo central del piso a través
+     de la ficha de Gastaré al seleccionar una de las laterales; con
+     el respaldo sólido de las ventanas (.modal y hermanas) la ficha
+     no deja ver nada debajo, tenga los números que tenga. */
+  background: var(--t-steel), #050b0e !important;
 }
 html[data-theme="tron"] .lens .lens-kicker { color: #8fb1bb !important; letter-spacing: .12em; }
 html[data-theme="tron"] .lens .lens-note { color: #8fb1bb !important; }
@@ -697,6 +702,11 @@ html[data-theme="tron"] .save-ledger { padding-left: max(16px, var(--pad-l, 0px)
 [data-theme="tron"] .a2-hub { fill: #061015 !important; stroke: #3fd6f5 !important; stroke-width: 1.5; filter: drop-shadow(0 0 4px #3fd6f5); }
 
 /* Month ring (Estudio): a speedometer bezel of ticks turns slowly around it. */
+/* El bisel mide 262px sobre una caja de 240: desborda 11px por lado, más
+   su sombra, y su borde superior chocaba con el borde de la banda de la
+   cabecera (marca de Oscar, 2026-12-23). El pulso baja 8px en Tron y el
+   bisel respira bajo la banda. */
+[data-theme="tron"] .pano-pulse { margin-top: 8px; }
 [data-theme="tron"] .pano-pulse::before { content: ""; position: absolute; width: min(262px, 79vw); aspect-ratio: 1; border-radius: 50%; pointer-events: none;
   background: repeating-conic-gradient(from 0deg, rgba(150, 230, 250, .55) 0 .6deg, transparent .6deg 6deg);
   -webkit-mask: radial-gradient(circle, transparent 0 calc(70.7% - 6px), #000 calc(70.7% - 5px) calc(70.7% - 1px), transparent 70.7%);

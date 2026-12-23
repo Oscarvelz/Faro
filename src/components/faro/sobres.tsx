@@ -1215,8 +1215,8 @@ export function SobresFold() {
   const aggTotal = aggCur ? live.reduce((a, e) => a + e.totalMinor, 0) : null;
   return (
     <section className="card bud-card is-study sob-fold" data-anchor="sobres-fold">
-      <div className="bud-head">
-        <Split aria-hidden />
+      <div className="bud-head band-head">
+        <span className="pano-mark"><Split aria-hidden /></span>
         <h2 className="serif">{L(lang, "Planes", "Plans")}</h2>
         <span className="bud-head-actions">
           <Hint topic="sobres" />
@@ -1239,11 +1239,14 @@ export function SobresFold() {
         ) : null}
       </div>
       {!all.length ? (
-        <p className="bud-empty">
+        <div className="pano-lead-row">
+          <span className="pano-lead-ico" aria-hidden><Lightbulb /></span>
+          <p className="bud-empty">
           {L(lang,
             "Todavía no tienes planes. Un plan vive bajo una categoría y sigue su total o sus tipos, con sus fechas.",
             "You have no plans yet. A plan lives under a category and follows its total or its types, with its dates.")}
-        </p>
+          </p>
+        </div>
       ) : null}
       {grouped.map((g) => {
         const cat = state.structure.categories.find((c) => c.id === g.cid);

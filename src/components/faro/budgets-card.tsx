@@ -379,8 +379,8 @@ export function FlexCard() {
   };
   return (
     <section className="card bud-card is-study is-flex" data-anchor="flex-card">
-      <div className="bud-head">
-        <Wallet aria-hidden />
+      <div className="bud-head band-head">
+        <span className="pano-mark"><Waves aria-hidden /></span>
         {/* El título corto (Oscar, 2026-12-19, con su captura): con
             «Tu número flexible» entero, los iconos de la cabeza se
             encaramaban sobre la ayuda «?»; sin el «Tu» la cabeza

@@ -6,7 +6,7 @@
  */
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Note } from "./finish";
-import { ChevronDown, Plus } from "lucide-react";
+import { ChevronDown, Landmark, Plus } from "lucide-react";
 import { useFaro } from "./provider";
 import { FieldTip } from "./ui";
 import { Hint } from "./hint";
@@ -648,7 +648,8 @@ export function LoansStudy() {
   const whole = Math.max(sums.paid + sums.left, 1);
   return (
     <section className="card">
-      <div className="stat-head">
+      <div className="stat-head band-head">
+        <span className="pano-mark"><Landmark aria-hidden /></span>
         <h2 className="serif text-2xl lab-head">{t("study.loans.title")}<Hint topic="estudio-prestamos" fitParent /></h2>
       </div>
       <p className="num serif text-3xl">{fmt(totalDebt(ledger))}</p>

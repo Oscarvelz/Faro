@@ -1,7 +1,7 @@
 import "./panorama.css";
 import { Note } from "./finish";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { ArrowDownRight, ArrowLeftRight, ArrowUpRight, CalendarClock, ChevronDown, ChevronRight, CircleHelp, Lightbulb, Scale, Sparkles, X } from "lucide-react";
+import { ArrowDownRight, ArrowLeftRight, ArrowUpRight, CalendarClock, CalendarRange, ChevronDown, ChevronRight, CircleHelp, Eye, HeartPulse, Hourglass, LayoutGrid, Lightbulb, Scale, Sparkles, X } from "lucide-react";
 import { useLayer } from "@/lib/manual/back";
 import { useFaro } from "@/components/faro/provider";
 import { readCoach, SCORE_WEIGHTS, type Coach, type CoachLine, type Pillar, type Tone } from "@/lib/faro/coach";
@@ -130,10 +130,17 @@ function TronDial({ score, tone, label, size }: { score: number; tone: Tone; lab
   );
 }
 
-export function Head({ kicker, title, children, topic, explain, icon, sub }: { kicker?: string; title: string; children?: ReactNode; topic?: string; explain?: { title: string; meaning: string; formula: string; implication: string; label: string }; icon?: ReactNode; sub?: boolean }) {
+export function Head({ kicker, title, children, topic, explain, icon }: { kicker?: string; title: string; children?: ReactNode; topic?: string; explain?: { title: string; meaning: string; formula: string; implication: string; label: string }; icon?: ReactNode }) {
   // The card's (?) rides on the short kicker line (or after the title when there is none), so titles never re-wrap.
   // 1.3.494: con `explain`, el (?) gana la puerta de la hoja de cálculo (Explain)
   // en vez de la burbuja sola — para las tarjetas cuya cifra ES una forma.
+  // La placa (Oscar, 2026-12-23, con su foto de las cabeceras del
+  // Asesor): la cabecera lleva la anatomía del Asesor, su placa con
+  // el icono único enmarcando la pareja línea corta y título, con
+  // la terminación propia del Estudio (la placa de cristal con su
+  // línea premium debajo, no la banda teñida). La línea corta va
+  // arriba, dentro del marco, como en su foto; la forma `sub` de
+  // la 1013 queda retirada por este fallo.
   const fold = useFoldTopic();
   const id = topic ?? fold;
   const mark = id
@@ -144,12 +151,13 @@ export function Head({ kicker, title, children, topic, explain, icon, sub }: { k
   const kick = kicker ? <p className="pano-kicker">{id ? <span className="lab-head">{kicker}{mark}</span> : kicker}</p> : null;
   return (
     <div className="pano-head">
-      {/* Con `sub`, el kicker baja bajo el título y el título gana su
-          icono (Oscar, 2026-12-19, en «Qué se movió»: «Contra el mes
-          pasado» se lee mejor abajo). Sin `sub`, la forma de siempre. */}
-      {sub ? null : kick}
-      <h2 className={`serif text-2xl${!kicker && id ? " lab-head is-title" : ""}`}>{icon ? <span className="pano-head-ico" aria-hidden>{icon}</span> : null}{title}{!kicker && id ? (explain ? <Explain topic={id} title={explain.title} meaning={explain.meaning} formula={explain.formula} implication={explain.implication} label={explain.label} /> : <Hint topic={id} fitParent />) : null}</h2>
-      {sub ? kick : null}
+      <div className="pano-head-row">
+        {icon ? <span className="pano-mark" aria-hidden>{icon}</span> : null}
+        <div className="pano-head-txt">
+          {kick}
+          <h2 className={`serif text-2xl${!kicker && id ? " lab-head is-title" : ""}`}>{title}{!kicker && id ? (explain ? <Explain topic={id} title={explain.title} meaning={explain.meaning} formula={explain.formula} implication={explain.implication} label={explain.label} /> : <Hint topic={id} fitParent />) : null}</h2>
+        </div>
+      </div>
       {children}
     </div>
   );
@@ -169,7 +177,7 @@ export function PulseCard({ coach }: { coach: Coach }) {
   const over = coach.left < 0;
   return (
     <section className="card pano-card">
-      <Head kicker={lang === "en" ? "What comes in and goes out" : "Lo que entra y sale"} title={lang === "en" ? "Month at a glance" : "Tu mes de un vistazo"} />
+      <Head icon={<Eye />} kicker={lang === "en" ? "What comes in and goes out" : "Lo que entra y sale"} title={lang === "en" ? "Month at a glance" : "Tu mes de un vistazo"} />
       <div className="pano-pulse">
         <svg viewBox="0 0 160 160" className={`pano-ring${pick ? " has-pick" : ""}`} role="img" aria-label={coach.verdict}>
           <circle cx="80" cy="80" r={R} fill="none" stroke="var(--surface-2)" strokeWidth="18" className="pano-ring-base" />
@@ -201,7 +209,7 @@ export function PulseCard({ coach }: { coach: Coach }) {
       {coach.income > 0 ? <p className="pano-lead">{coach.verdict} {coach.verdictSub}</p> : <Note kind="pen">{coach.verdict} {coach.verdictSub}</Note>}
       <div className="pano-chips">
         {coach.buckets.map((b) => (
-          <button key={b.id} type="button" aria-pressed={pick === b.id} disabled={b.minor <= 0} onClick={() => setPick((cur) => (cur === b.id ? null : b.id))}>
+          <button key={b.id} type="button" style={{ ["--c" as string]: b.color }} aria-pressed={pick === b.id} disabled={b.minor <= 0} onClick={() => setPick((cur) => (cur === b.id ? null : b.id))}>
             <i style={{ background: b.color }} />
             <span>{b.label}</span>
             <strong className="num">{Math.round(b.pct)}%</strong>
@@ -229,8 +237,8 @@ export function WaffleCard({ coach }: { coach: Coach }) {
   const chosen = coach.per100.find((c) => c.id === pick);
   return (
     <section className="card pano-card">
-      <Head kicker={lang === "en" ? "Simple math" : "Cuentas claras"} title={lang === "en" ? `Your ${unit}` : `Tus ${unit}`} />
-      {coach.per100.length ? <p className="pano-lead">{coach.per100Line}</p> : <Note>{coach.per100Line}</Note>}
+      <Head icon={<LayoutGrid />} kicker={lang === "en" ? "Simple math" : "Cuentas claras"} title={lang === "en" ? "Hundred by hundred" : "De cien en cien"} />
+      {coach.per100.length ? <div className="pano-lead-row"><span className="pano-lead-ico" aria-hidden><Lightbulb /></span><p className="pano-lead">{coach.per100Line}</p></div> : <Note>{coach.per100Line}</Note>}
       <div className="pano-waffle" role="img" aria-label={coach.per100Line}>
         {squares.map((sq, i) => (
           <button
@@ -246,7 +254,7 @@ export function WaffleCard({ coach }: { coach: Coach }) {
       </div>
       <div className="pano-legend">
         {coach.per100.map((c) => (
-          <button key={c.id} type="button" className={c.id === "free" ? "is-free" : undefined} aria-pressed={pick === c.id} onClick={() => setPick((cur) => (cur === c.id ? null : c.id))}>
+          <button key={c.id} type="button" style={{ ["--c" as string]: c.color }} className={c.id === "free" ? "is-free" : undefined} aria-pressed={pick === c.id} onClick={() => setPick((cur) => (cur === c.id ? null : c.id))}>
             <i style={c.id === "free" ? undefined : { background: c.color }} />
             <span>{c.name}</span>
             <strong className="num">{c.count}</strong>
@@ -312,8 +320,8 @@ export function RuleCard({ coach }: { coach: Coach }) {
   };
   const fieldLabels = [needs.label, wants.label, lang === "en" ? "Your future" : "Tu futuro"];
   return (
-    <section className="card pano-card">
-      <Head sub icon={<Scale />} kicker={g.custom ? (lang === "en" ? "Your guide" : "Tu guía") : (lang === "en" ? "A simple guide" : "Una guía sencilla")} title={lang === "en" ? `The ${g.needs} · ${g.wants} · ${g.save} rule` : `La regla ${g.needs} · ${g.wants} · ${g.save}`} />
+    <section className="card pano-card is-rule">
+      <Head icon={<Scale />} kicker={g.custom ? (lang === "en" ? "Your guide" : "Tu guía") : (lang === "en" ? "A simple guide" : "Una guía sencilla")} title={lang === "en" ? `The ${g.needs} · ${g.wants} · ${g.save} rule` : `La regla ${g.needs} · ${g.wants} · ${g.save}`} />
       <div className="pano-lead-row is-rule">
         <span className="pano-lead-ico" aria-hidden><Lightbulb /></span>
         {/* Un solo texto otra vez (Oscar, 2026-12-19: la cola vuelve al
@@ -397,8 +405,8 @@ export function PaceCard({ coach }: { coach: Coach }) {
   const nowSerial = now.getFullYear() * 12 + (now.getMonth() + 1);
   const elapsed = openSerial < nowSerial ? coach.daysInMonth : openSerial > nowSerial ? 0 : now.getDate();
   return (
-    <section className="card pano-card">
-      <Head kicker={lang === "en" ? "Pace" : "Ritmo"} title={lang === "en" ? "How far it goes" : "Hasta dónde te alcanza"} />
+    <section className="card pano-card is-pace">
+      <Head icon={<Hourglass />} kicker={lang === "en" ? "Pace" : "Ritmo"} title={lang === "en" ? "How far it goes" : "Hasta dónde te alcanza"} />
       <div className="pano-pace-top">
         <div>
           <em>{lang === "en" ? "A day, on average" : "Al día, en promedio"}</em>
@@ -443,7 +451,7 @@ export function MoversCard({ coach }: { coach: Coach }) {
   const peak = Math.max(1, ...coach.movers.map((m) => Math.abs(m.delta)));
   return (
     <section className="card pano-card">
-      <Head sub icon={<ArrowLeftRight />} kicker={lang === "en" ? "Vs. last month" : "Contra el mes pasado"} title={lang === "en" ? "What moved" : "Qué se movió"} />
+      <Head icon={<ArrowLeftRight />} kicker={lang === "en" ? "Vs. last month" : "Contra el mes pasado"} title={lang === "en" ? "What moved" : "Qué se movió"} />
       {coach.hasPrior ? (
         <div className="pano-lead-row">
           {/* El mismo icono secundario de la tarjeta flexible, por
@@ -501,7 +509,7 @@ export function HistoryCard({ coach }: { coach: Coach }) {
   const mid = H / 2;
   return (
     <section className="card pano-card">
-      <Head kicker={lang === "en" ? "12 months" : "12 meses"} title={lang === "en" ? "How each month closed" : "Cómo cerró cada mes"} />
+      <Head icon={<CalendarRange />} kicker={lang === "en" ? "12 months" : "12 meses"} title={lang === "en" ? "How each month closed" : "Cómo cerró cada mes"} />
       <p className="pano-lead">{coach.historyNote}</p>
       {any ? (
         <>
@@ -574,16 +582,16 @@ export function AgendaCard({ coach }: { coach: Coach }) {
     ? unknownCount === 0
       ? `${coach.dues.length} dated payment${coach.dues.length === 1 ? "" : "s"} in the next 5 weeks, ${fmt(total)} in all.`
       : total > 0
-        ? `${coach.dues.length} dated payments in the next 5 weeks, ${fmt(total)} across those with a known amount, and ${unknownCount} with no known amount.`
-        : `${coach.dues.length} dated payments in the next 5 weeks, with no known amounts.`
+        ? `${coach.dues.length} dated payment${coach.dues.length === 1 ? "" : "s"} in the next 5 weeks, ${fmt(total)} across those with a known amount, and ${unknownCount} with no known amount.`
+        : `${coach.dues.length} dated payment${coach.dues.length === 1 ? "" : "s"} in the next 5 weeks, with no known amounts.`
     : unknownCount === 0
       ? `${coach.dues.length} pago${coach.dues.length === 1 ? "" : "s"} con fecha en las próximas 5 semanas, ${fmt(total)} en total.`
       : total > 0
-        ? `${coach.dues.length} pagos con fecha en las próximas 5 semanas, ${fmt(total)} en los que tienen importe, y ${unknownCount} sin importe conocido.`
-        : `${coach.dues.length} pagos con fecha en las próximas 5 semanas, sin importe conocido.`;
+        ? `${coach.dues.length} pago${coach.dues.length === 1 ? "" : "s"} con fecha en las próximas 5 semanas, ${fmt(total)} en los que tienen importe, y ${unknownCount} sin importe conocido.`
+        : `${coach.dues.length} pago${coach.dues.length === 1 ? "" : "s"} con fecha en las próximas 5 semanas, sin importe conocido.`;
   return (
     <section className="card pano-card">
-      <Head kicker={lang === "en" ? "Coming up" : "Lo que viene"} title={lang === "en" ? "Payments ahead" : "Próximos pagos"} />
+      <Head icon={<CalendarClock />} kicker={lang === "en" ? "Coming up" : "Lo que viene"} title={lang === "en" ? "Payments ahead" : "Próximos pagos"} />
       {coach.dues.length ? (
         <>
           <p className="pano-lead">{headline}</p>
@@ -750,8 +758,8 @@ export function HealthCard({ coach }: { coach: Coach }) {
   const [help, setHelp] = useState(false);
   const en = lang === "en";
   return (
-    <section className="card pano-card">
-      <Head kicker={en ? "Health" : "Salud"} title={en ? "Your money's health" : "La salud de tu dinero"} />
+    <section className="card pano-card is-health">
+      <Head icon={<HeartPulse />} kicker={en ? "Your pulse" : "Tu pulso"} title={en ? "Your money's health" : "La salud de tu dinero"} />
       <div className="pano-health">
         <div className="pano-dial-wrap">
           <ScoreDial score={coach.score} tone={coach.scoreTone} label={coach.scoreLabel} />
@@ -764,12 +772,15 @@ export function HealthCard({ coach }: { coach: Coach }) {
           ><CircleHelp aria-hidden /></button>
         </div>
         {help ? <ScoreHelp coach={coach} onClose={() => setHelp(false)} /> : null}
-        <p className="pano-lead">
+        <div className="pano-lead-row">
+          <span className="pano-lead-ico" aria-hidden><Lightbulb /></span>
+          <p className="pano-lead">
           {lang === "en"
             ? "A 0–100 score from five things: how much you spend, save, owe, how big your cushion is, and how steady your income is."
             : "Una nota de 0 a 100 hecha con cinco cosas: cuánto gastas, ahorras y debes, qué tan grande es tu colchón y qué tan seguro es lo que entra."}
           <Hint topic="pilares" className="is-inline" avoid=".pano-health" />
-        </p>
+          </p>
+        </div>
       </div>
       <div className="pano-pillars">
         {coach.pillars.map((p) => <PillarRow key={p.id} pillar={p} open={open === p.id} onToggle={() => setOpen((cur) => (cur === p.id ? null : p.id))} />)}
@@ -782,8 +793,8 @@ export const PANORAMA_IDS = ["pulse", "waffle", "health", "rule", "pace", "mover
 
 export function panoramaLabels(lang: "es" | "en"): Record<(typeof PANORAMA_IDS)[number], string> {
   return lang === "en"
-    ? { pulse: "Month at a glance", waffle: "Your 100", health: "Your money's health", rule: "50 · 30 · 20 rule", pace: "How far it goes", movers: "What moved", history: "How each month closed", agenda: "Payments ahead" }
-    : { pulse: "Tu mes de un vistazo", waffle: "Tus 100", health: "La salud de tu dinero", rule: "Regla 50 · 30 · 20", pace: "Hasta dónde te alcanza", movers: "Qué se movió", history: "Cómo cerró cada mes", agenda: "Próximos pagos" };
+    ? { pulse: "Month at a glance", waffle: "Hundred by hundred", health: "Your money's health", rule: "50 · 30 · 20 rule", pace: "How far it goes", movers: "What moved", history: "How each month closed", agenda: "Payments ahead" }
+    : { pulse: "Tu mes de un vistazo", waffle: "De cien en cien", health: "La salud de tu dinero", rule: "Regla 50 · 30 · 20", pace: "Hasta dónde te alcanza", movers: "Qué se movió", history: "Cómo cerró cada mes", agenda: "Próximos pagos" };
 }
 
 /** The visual layer at the top of Estudio. Each card folds and sorts like the others. */
@@ -874,10 +885,17 @@ export function CoachHero() {
           Ajustes, donde la persona decide. */}
       {has("advisor.mode-hint") && coach.upgradeHint && !hintGone.includes(coach.upgradeHint.sig) ? (
         <div className="coach-hint">
-          <p>{coach.upgradeHint.text}</p>
+          {/* Su icono secundario (Oscar, 2026-12-22): el de la casa
+              para la línea que sugiere — la bombilla quieta de
+              .pano-lead-ico, la misma forma de las demás líneas
+              guía de esta pila. */}
+          <div className="pano-lead-row">
+            <span className="pano-lead-ico" aria-hidden><Lightbulb /></span>
+            <p>{coach.upgradeHint.text}</p>
+          </div>
           <span className="coach-hint-actions">
-            <button type="button" className="btn ghost advice-copy" onClick={() => { const tp = findTopic("modos"); if (tp?.go) goTopic(tp.id, tp.go); }}>{lang === "en" ? "See it in Settings" : "Verlo en Ajustes"}</button>
-            <button type="button" className="btn ghost advice-copy" onClick={() => dismissHint(coach.upgradeHint!.sig)}>{lang === "en" ? "Not now" : "Ahora no"}</button>
+            <button type="button" className="coach-hint-go" onClick={() => { const tp = findTopic("modos"); if (tp?.go) goTopic(tp.id, tp.go); }}>{lang === "en" ? "See it in Settings" : "Verlo en Ajustes"}</button>
+            <button type="button" className="coach-hint-no" onClick={() => dismissHint(coach.upgradeHint!.sig)}>{lang === "en" ? "Not now" : "Ahora no"}</button>
           </span>
         </div>
       ) : null}
