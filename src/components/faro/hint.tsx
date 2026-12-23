@@ -1,4 +1,4 @@
-import { forgetMeasure, measureSoon, type Measure } from "./measure-lane";
+import { forgetMeasure, measureSoon, type Measure, fontsSettled } from "./measure-lane";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, Calculator, CircleHelp, Presentation } from "lucide-react";
@@ -29,7 +29,7 @@ const STILL = ".cobro-form, .line-edit, .ah-form, .sc-form, .form-block, .look-d
 /** A (?) on the Estudio or Asesor face that is waiting has nothing to dodge: measuring it had the browser work out the whole
  *  hidden page, half a second after every change between the two. It notes that it owes a check and pays it when its face shows. */
 function asleep(me: Element, waiting: { check: boolean }): boolean {
-  return (waiting.check = !!me.closest(".is-face-away"));
+  return (waiting.check = !!me.closest(".is-face-away, [data-late]"));
 }
 
 export function Hint({
@@ -151,11 +151,11 @@ export function Hint({
     // The words it avoids can change width without any box resizing: the web font arriving, or fit.ts shrinking a kicker.
     // Check again after each, so the (?) settles the same way on every load (it used to depend on which came first).
     let live = true;
-    void document.fonts?.ready.then(() => { if (live) check(); });
+    const offFonts = fontsSettled(check);
     window.addEventListener("faro-fit", check);
     const shown = () => { if (waiting.check) requestAnimationFrame(() => { if (live) check(); }); };
     window.addEventListener("faro-face-shown", shown);
-    return () => { live = false; forgetMeasure(job); ro.disconnect(); window.removeEventListener("faro-fit", check); window.removeEventListener("faro-face-shown", shown); window.removeEventListener("faro-hint-group", regroup); };
+    return () => { live = false; offFonts(); forgetMeasure(job); ro.disconnect(); window.removeEventListener("faro-fit", check); window.removeEventListener("faro-face-shown", shown); window.removeEventListener("faro-hint-group", regroup); };
   }, [avoid, fallback, lang, group]);
 
   // Corner (?): never within 4px of an independent control in its container.
@@ -180,11 +180,11 @@ export function Hint({
     check();
     const ro = new ResizeObserver(check); ro.observe(box);
     let live = true;
-    void document.fonts?.ready.then(() => { if (live) check(); });
+    const offFonts = fontsSettled(check);
     window.addEventListener("faro-fit", check);
     const shown = () => { if (waiting.check) requestAnimationFrame(() => { if (live) check(); }); };
     window.addEventListener("faro-face-shown", shown);
-    return () => { live = false; forgetMeasure(job); ro.disconnect(); window.removeEventListener("faro-fit", check); window.removeEventListener("faro-face-shown", shown); };
+    return () => { live = false; offFonts(); forgetMeasure(job); ro.disconnect(); window.removeEventListener("faro-fit", check); window.removeEventListener("faro-face-shown", shown); };
   }, [corner, overlay, lang]);
 
   useLayoutEffect(() => {
@@ -192,6 +192,7 @@ export function Hint({
     const me = ref.current; const h = (me?.parentElement?.classList.contains("hint-glue") ? me.parentElement.parentElement : me?.parentElement) as HTMLElement | null; if (!me || !h) return;
     const lines = () => { const cs = getComputedStyle(h); const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.25; return Math.round(h.getBoundingClientRect().height / lh); };
     const fit = function* (): Measure {
+      if (h.closest("[data-late]")) return; // al llegar su tarjeta, el observador de abajo lo pide
       if (h.style.fontSize) h.style.fontSize = "";
       if (h.style.lineHeight) h.style.lineHeight = "";
       yield; // lee

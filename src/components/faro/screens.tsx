@@ -1,3 +1,5 @@
+import { fontsSettled, forgetMeasure, measureSoon, type Measure } from "./measure-lane";
+import { arriveAll } from "@/lib/faro/late-cards";
 import { AreaAdvisor } from "./area-advisor";
 import { FoldEndArrow } from "./fold-end";
 import { useTabletOne as useTabletOneAA } from "./book-side";
@@ -189,6 +191,7 @@ function revealEditor(node: HTMLElement | null) {
   if (!node) return;
   const run = () => {
     const chrome = document.querySelector(".top-chrome")?.getBoundingClientRect().height ?? 72;
+    arriveAll();
     node.scrollIntoView({ behavior: "smooth", block: "start" });
     let parent: HTMLElement | null = node.parentElement;
     while (parent) {
@@ -1718,8 +1721,8 @@ export function CobroSpan({ title, total, facts, events, out = false, help }: { 
     const ro = new ResizeObserver(fit);
     ro.observe(bar);
     addEventListener("faro-fit", fit);
-    document.fonts?.ready.then(fit).catch(() => {});
-    return () => { ro.disconnect(); removeEventListener("faro-fit", fit); };
+    const offFonts = fontsSettled(fit);
+    return () => { offFonts(); ro.disconnect(); removeEventListener("faro-fit", fit); };
   }, [openStats, total, title]);
   return (
     <div className={`span-cut${openStats ? " is-open" : ""}${out ? " is-out" : ""}`}>
@@ -1903,13 +1906,13 @@ function RateHint() {
   const ref = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
     const me = ref.current; const bar = me?.parentElement; if (!me || !bar) return;
-    const place = () => {
+    const job = function* (): Measure {
+      yield; // lee
       const em = bar.querySelector<HTMLElement>('[data-anchor="desk-rate"] > em'); if (!em) return;
       const b = bar.getBoundingClientRect(); const r = em.getBoundingClientRect();
       // Range = the text itself (the em may stretch the cell width).
       const rg = document.createRange(); rg.selectNodeContents(em); const tr = rg.getBoundingClientRect();
       const right = tr.width ? tr.right : r.right;
-      me.style.left = `${Math.round(right - b.left + 3)}px`;
       // El centro de la TINTA, no de la caja (Hark/Oscar, 2026-12-11):
       // la caja lleva aire que la mayuscula no tiene.
       const cs = getComputedStyle(em); const cv = document.createElement("canvas").getContext("2d");
@@ -1918,17 +1921,21 @@ function RateHint() {
         const asc = m.actualBoundingBoxAscent, desc = m.actualBoundingBoxDescent;
         const base = (r.height - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
         ink = base - (asc - desc) / 2; }
+      const color = cs.color;
+      yield; // escribe
+      me.style.left = `${Math.round(right - b.left + 3)}px`;
       me.style.top = `${Math.round(r.top - b.top + ink)}px`;
-      me.style.color = getComputedStyle(em).color; // same tint as the other bar (?)s, which sit inside their label
+      me.style.color = color; // same tint as the other bar (?)s, which sit inside their label
       me.style.visibility = "";
     };
+    const place = () => measureSoon(job, job);
     place();
     const ro = new ResizeObserver(place); ro.observe(bar);
     const em = bar.querySelector('[data-anchor="desk-rate"]'); if (em) ro.observe(em);
     // 1.3.88: the label can change width without any box resizing (web font arriving, fit.ts shrinking a kicker); re-place after each.
-    let live = true; void document.fonts?.ready.then(() => { if (live) place(); });
+    const offFonts = fontsSettled(place);
     window.addEventListener("faro-fit", place);
-    return () => { live = false; ro.disconnect(); window.removeEventListener("faro-fit", place); };
+    return () => { offFonts(); forgetMeasure(job); ro.disconnect(); window.removeEventListener("faro-fit", place); };
   }, []);
   return <span ref={ref} className="desk-rate-hint" style={{ visibility: "hidden" }}><Hint topic="tasa-rapida" className="is-bar" /></span>;
 }
@@ -5268,6 +5275,7 @@ export function Study() {
       }
       window.setTimeout(() => {
         window.dispatchEvent(new CustomEvent("faro-open", { detail: "time" }));
+        arriveAll();
         document.querySelector('[data-anchor="time"]')?.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 120);
     };
@@ -6651,6 +6659,7 @@ export function Settings() {
       if (cluster) writeCluster(cluster, false);
       setOpenFold(id);
       window.setTimeout(() => {
+        arriveAll();
         document.querySelector(`[data-fold="${id}"]`)?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       }, 90);
     };

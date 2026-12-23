@@ -2280,6 +2280,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, .app-frame *::-webkit-scrollba
    skip [inert] or .is-face-away. Older WebViews fall back to display: none. */
 .is-face-away { display: none; }
 @supports (content-visibility: hidden) { .is-face-away { display: block; content-visibility: hidden; } }
+/* A card below the screen waits a few frames to be drawn (late-cards.ts). */
+[data-late] { content-visibility: hidden; contain-intrinsic-block-size: var(--late-h, 360px); }
 
 /* Brand mark: a warm lamp, still. Its breathing, glow pulse, beam sweep
    and name shimmer ran forever on every screen and were frozen on

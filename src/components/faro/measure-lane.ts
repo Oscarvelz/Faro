@@ -45,3 +45,45 @@ export function measureSoon(who: object, start: () => Measure): void {
 export function forgetMeasure(who: object): void {
   waiting.delete(who);
 }
+
+/** ¿Está apuntado y sin correr todavía? */
+export const isMeasuring = (who: object) => waiting.has(who);
+
+/** Un ajuste corriente que primero mide y luego escribe, con `write` recibiendo lo medido. */
+export function readThen<T>(who: object, read: () => T, write: (seen: T) => void): void {
+  measureSoon(who, function* () {
+    yield;
+    const seen = read();
+    yield;
+    write(seen);
+  });
+}
+
+const onFonts = new Set<() => void>();
+let listening = false;
+/**
+ * Avisa cuando llega una letra que faltaba. `document.fonts.ready` parece gratis y no lo es: leerlo obliga al navegador a
+ * recolocar la página en ese instante (53 ms cada vez que se volvía a Central), aunque la letra lleve horas cargada.
+ */
+export function fontsSettled(then: () => void): () => void {
+  const fonts = typeof document === "undefined" ? undefined : document.fonts;
+  if (!fonts) return () => {};
+  if (!listening) { listening = true; fonts.addEventListener("loadingdone", () => { for (const f of [...onFonts]) f(); }); }
+  onFonts.add(then);
+  return () => { onFonts.delete(then); };
+}
+
+/** La pastilla de una fila de fichas se coloca bajo la elegida y su brillo arranca de nuevo; si ya estaba ahí, no se mueve. */
+export function* placePill(pill: HTMLElement, current: HTMLElement, sure = true): Measure {
+  yield; // lee
+  const width = `${current.offsetWidth}px`, height = `${current.offsetHeight}px`, transform = `translate3d(${current.offsetLeft}px, ${current.offsetTop}px, 0)`;
+  if (!sure && pill.style.width === width && pill.style.height === height && pill.dataset.at === transform) return;
+  yield; // escribe
+  pill.style.width = width; pill.style.height = height; pill.style.transform = transform;
+  pill.dataset.at = transform;
+  pill.classList.remove("is-gliding");
+  yield; // lee: el brillo solo vuelve a empezar si el navegador vio la pastilla sin él
+  void pill.offsetWidth;
+  yield; // escribe
+  pill.classList.add("is-gliding");
+}

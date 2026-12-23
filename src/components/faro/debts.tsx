@@ -6,6 +6,7 @@
  * - PersonSheet: one person's full history; NetLine; DebtChart; PayoffPlan.
  * The money rules live in lib/faro/debts.ts and lib/faro/loans.ts.
  */
+import { fontsSettled } from "./measure-lane";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, ChevronDown, HandCoins, Plus, RefreshCw, Scale, X } from "lucide-react";
@@ -625,8 +626,8 @@ export function OweBook() {
     };
     place();
     const ro = new ResizeObserver(place); ro.observe(row);
-    void document.fonts?.ready.then(place);
-    return () => ro.disconnect();
+    const offFonts = fontsSettled(place);
+    return () => { ro.disconnect(); offFonts(); };
   }, [tab, lang]);
   useEffect(() => {
     const onOpen = (e: Event) => {

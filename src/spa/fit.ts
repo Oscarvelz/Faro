@@ -174,7 +174,7 @@ const placeOf = (el: HTMLElement) => el.closest<HTMLElement>(".save-segs, .lense
 
 // Every amount the sweep can touch, in document order, minus the opted-out ones.
 function fitList(): HTMLElement[] {
-  return [...document.querySelectorAll<HTMLElement>(FIT)].filter((el) => !el.closest("[data-nofit], .is-face-away"));
+  return [...document.querySelectorAll<HTMLElement>(FIT)].filter((el) => !el.closest("[data-nofit], .is-face-away, [data-late]"));
 }
 
 // Reads-only candidacy, exactly the checks fitOne ran before its loop: visible,
@@ -426,6 +426,8 @@ export function startFit() {
   const mo = new MutationObserver((recs) => { if (!recs.every(onlyChrome)) fitAll(); });
   mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeOldValue: true, attributeFilter: ["class", "aria-expanded", "aria-pressed", "aria-current", "data-theme", "open"] });
   addEventListener("resize", fitAll);
+  addEventListener("faro-late-done", fitAll); // the cards that waited their turn have arrived
   document.fonts?.ready.then(() => { fontsEpoch++; fitAll(); });
+  document.fonts?.addEventListener("loadingdone", () => { fontsEpoch++; fitAll(); });
   fitAll();
 }

@@ -19,6 +19,7 @@
  * `faro.hist.views`, como el pliegue del catálogo): nombre del dueño, su idioma, jamás
  * dato del libro.
  */
+import { fontsSettled, measureSoon, placePill } from "./measure-lane";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ChevronLeft, ChevronRight, EyeOff, Landmark, Search, SlidersHorizontal, X } from "lucide-react";
 import { useFaro } from "./provider";
@@ -182,17 +183,10 @@ export function HistorialScreen() {
     const current = root.querySelector<HTMLElement>('[aria-current="page"]');
     const pill = root.querySelector<HTMLElement>(".seg-pill");
     if (!current || !pill) return;
-    const place = () => {
-      pill.style.width = `${current.offsetWidth}px`;
-      pill.style.height = `${current.offsetHeight}px`;
-      pill.style.transform = `translate3d(${current.offsetLeft}px, ${current.offsetTop}px, 0)`;
-      pill.classList.remove("is-gliding");
-      void pill.offsetWidth;
-      pill.classList.add("is-gliding");
-    };
-    place();
-    void document.fonts?.ready.then(() => {
-      if (pill.isConnected && current.isConnected && current.getAttribute("aria-current") === "page") place();
+    const place = () => placePill(pill, current);
+    measureSoon(pill, place);
+    return fontsSettled(() => {
+      if (pill.isConnected && current.isConnected && current.getAttribute("aria-current") === "page") measureSoon(pill, place);
     });
   }, [lens, lang, !!state]);
 

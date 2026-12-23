@@ -8,6 +8,7 @@
  *   RewardsGroup (Me deben → "Recompensas de tarjetas") and RedeemSheet (statement credit or deposit, never counted twice).
  * Money rules live in lib/faro/cards.ts; the reader in lib/faro/cardparse.ts. Pictures are never stored or sent.
  */
+import { fontsSettled } from "./measure-lane";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { Aperture, Camera, Check, ChevronDown, CreditCard as CardIcon, Images, Pencil, Plus, RotateCcw, SquarePen, Star, Trash2, X } from "lucide-react";
@@ -166,8 +167,8 @@ function useFitNames(box: RefObject<HTMLDivElement | null>, sig: string) {
     let w = el.clientWidth, raf = 0;
     const ro = new ResizeObserver(() => { if (el.clientWidth === w) return; w = el.clientWidth; cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); });
     ro.observe(el);
-    void document.fonts?.ready.then(() => requestAnimationFrame(fit));
-    return () => { ro.disconnect(); cancelAnimationFrame(raf); };
+    const offFonts = fontsSettled(() => requestAnimationFrame(fit));
+    return () => { offFonts(); ro.disconnect(); cancelAnimationFrame(raf); };
   }, [box, sig]);
 }
 
@@ -292,7 +293,7 @@ function Sheet({ title, art, children, foot, onClose, anchor, tone = "owe" }: { 
       if (k < 1) t.style.fontSize = `${(parseFloat(getComputedStyle(t).fontSize) * Math.max(0.82, k)).toFixed(2)}px`;
     };
     fit();
-    void document.fonts?.ready.then(fit);
+    return fontsSettled(fit);
   });
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
