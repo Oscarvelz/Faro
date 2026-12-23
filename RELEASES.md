@@ -7647,3 +7647,33 @@ como en la 992. Corrida de la casa: 7.795 pruebas, con los
 siempre (la cesión de captura882 y la frontera marcada todo),
 y el conteo de tipos en cero. Novedades: nota menor con el
 tema del Asesor.
+
+## 1.3.1010 — EL PORCENTAJE COMO RESPUESTA (Paso 3, frente del cubo 2, sexto corte)
+
+El porcentaje como forma de la respuesta, nunca como familia:
+ningún lector fabrica un porcentaje sin un antecedente
+identificable en el marco o en la conversación, y ninguna de
+las dos cifras sale del texto del veredicto. Cuatro piezas:
+el seguimiento dentro del marco tras la exclusión (la parte
+sobre el total con las dos cifras, o la diferencia contra el
+período anterior natural con su ayudante periodoPrevioP); la
+diferencia del ahorro comparado en la capa de lecturas
+(lecPorcentaje, con la vara de la propia tasa); la semana sin
+marco, cuyo antecedente vive en la conversación y cuyas
+cifras se computan del libro con la alberca de la casa (esta
+rama nació de la medida: la madre fría de la semana no deja
+marco); y la meta en porcentaje por la puerta temprana 0c-9
+(lecMetaPorcentaje), donde la cosa nombrada sin monto recibe
+la falta honesta del propio lector de metas, sin porcentaje
+inventado. Batería 6 de 6: la parte de Alimentos 15.8%
+($542.50 de $3,434.44), la diferencia de la semana por la
+cadena fría +131.7% ($691.50 contra $298.48), la del marco
+de mes +31.6%, la del ahorro comparado 0% ($750 y $750).
+Par de campo: 5 distintas de 4.939, todas ganancia (C4110,
+C1835, C1264, C2830 y C3745, esta de la misma familia fuera
+del conjunto estricto), cero pérdidas y cero cifras falsas.
+Sus dos agregadores nuevos quedaron clasificados en el
+censo de la ola 12 en este mismo corte. Corrida de la casa: 7.801 pruebas, con los únicos fallos
+de los dos especímenes parados de la base (captura882 y la
+frontera todo de alcance) y el conteo de tipos en cero.
+Novedades: nota menor con el tema del Asesor.
