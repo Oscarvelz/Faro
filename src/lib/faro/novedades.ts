@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1017",
+    date: "2026-12-23",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor calcula la diferencia en porcentaje",
+      en: "The Advisor works out the difference in percent",
+    },
+    points: {
+      es: [
+        "Si comparas dos meses o dos semanas y luego preguntas «¿y la diferencia en porcentaje?», tu Asesor ahora te la calcula de las cifras que ya te dio; y si una de las dos fue cero, te dice la diferencia en dinero y por qué no hay porcentaje.",
+      ],
+      en: [
+        "If you compare two months or two weeks and then ask “and the difference in percent?”, your Advisor now works it out from the figures it already gave you; and if one of the two was zero, it tells you the difference in money and why there is no percentage.",
+      ],
+    },
+  },
+  {
     version: "1.3.1016",
     date: "2026-12-23",
     level: "menor",

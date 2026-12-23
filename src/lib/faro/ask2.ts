@@ -32735,6 +32735,53 @@ function herenciaExistencia(c: Ctx, convo: ConvoFrame, rawPregunta: string): Ban
  * el sentido en que la diferencia vaya. La madre ha de ser de
  * desglose por su forma y la hija ha de ser la sustitución o
  * la vuelta, desnuda: nada más entra por esta puerta. */
+/* LAS HIJAS DEL PORCENTAJE SIN MARCO (frente de composición,
+ * tercer corte, 2026-12-23): tras una madre de comparar, la
+ * conversación guarda las dos cifras comparadas en sus piezas,
+ * y la hija del porcentaje se sirve desde ellas, con el orden
+ * leído de las propias etiquetas (la pasada o el mes anterior
+ * es la base). Sobre base cero no hay porcentaje honesto: se
+ * sirve la diferencia en dinero con la razón dicha. Si las
+ * etiquetas no ordenan las piezas, la lectura cede entera. */
+const MESES_HIJA_PCT: Record<string, number> = {
+  enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5, junio: 6, julio: 7, agosto: 8, septiembre: 9, setiembre: 9, octubre: 10, noviembre: 11, diciembre: 12,
+  january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
+};
+function lecHijaPorcentaje(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
+  if (!convo || convo.family !== "comparar") return null;
+  if (!/(diferencia|difference)/.test(folded) || !/(porcentaje|por ciento|porciento|percent|percentage)/.test(folded)) return null;
+  if (folded.split(/\s+/).length > 7) return null;
+  const piezas = (convo.pieces ?? []).filter((p) => typeof p.minor === "number");
+  if (piezas.length !== 2) return null;
+  const esPasada = (label: string) => /(pasada|pasado|last|anterior|previous)/.test(foldQ(label));
+  const idxMes = (label: string) => { const f = foldQ(label); for (const k of Object.keys(MESES_HIJA_PCT)) if (f.includes(k)) return MESES_HIJA_PCT[k]; return 0; };
+  let base: { label: string; minor: number } | undefined;
+  let otro: { label: string; minor: number } | undefined;
+  if (esPasada(piezas[0].label) && !esPasada(piezas[1].label)) { base = piezas[0]; otro = piezas[1]; }
+  else if (esPasada(piezas[1].label) && !esPasada(piezas[0].label)) { base = piezas[1]; otro = piezas[0]; }
+  else {
+    const m0 = idxMes(piezas[0].label), m1 = idxMes(piezas[1].label);
+    if (m0 && m1 && m0 !== m1) { base = m0 < m1 ? piezas[0] : piezas[1]; otro = m0 < m1 ? piezas[1] : piezas[0]; }
+  }
+  if (!base || !otro) return null;
+  const b = base.minor, o = otro.minor;
+  const fmtP = (p: number) => (Number.isInteger(p) ? `${p}%` : `${p.toFixed(1)}%`);
+  let verdict: string;
+  if (b === o) {
+    verdict = L(c.lang, `La diferencia es 0%: «${base.label}» y «${otro.label}» quedaron iguales, ${c.money(b)} cada uno.`, `The difference is 0%: "${base.label}" and "${otro.label}" came out even, ${c.money(b)} each.`);
+  } else if (b === 0) {
+    verdict = L(c.lang, `No hay porcentaje que dar: «${base.label}» fue ${c.money(0)} y «${otro.label}» ${c.money(o)}; la diferencia es ${c.money(Math.abs(o - b))}.`, `There's no percent to give: "${base.label}" was ${c.money(0)} and "${otro.label}" ${c.money(o)}; the difference is ${c.money(Math.abs(o - b))}.`);
+  } else {
+    const pct = Math.round(Math.abs(((o - b) / b) * 100) * 10) / 10;
+    verdict = L(c.lang, `«${otro.label}» (${c.money(o)}) ${o > b ? "supera a" : "queda por debajo de"} «${base.label}» (${c.money(b)}) en un ${fmtP(pct)}: la diferencia es ${c.money(Math.abs(o - b))}.`, `"${otro.label}" (${c.money(o)}) ${o > b ? "is above" : "is below"} "${base.label}" (${c.money(b)}) by ${fmtP(pct)}: the difference is ${c.money(Math.abs(o - b))}.`);
+  }
+  return {
+    kind: "answer", family: "comparar", verdict,
+    pieces: piezas.map((p) => ({ label: p.label, minor: p.minor })), note: null,
+    source: Array.isArray(convo.source) && convo.source.length ? convo.source : ["central.gastare"], lines: 0,
+  };
+}
+
 function periodoDesgloseHija(c: Ctx, frase: string): PeriodoDesg {
   if (frase === "esta quincena") {
     const dia = Number(c.today.slice(8, 10));
@@ -34475,7 +34522,7 @@ function capaLecturas(state: LedgerState, key: string, lang: Lang, names: Namer,
     ?? lecEjesSolo(c, folded, convo ?? null, raw)
     ?? lecVerifHilo(c, folded, convo ?? null)
     ?? lecHerenciaHonesta(c, folded, convo ?? null)
-    ?? lecHijaDesglose(c, folded, convo ?? null)
+    ?? lecHijaDesglose(c, folded, convo ?? null) ?? lecHijaPorcentaje(c, folded, convo ?? null)
     ?? lecCadaDia(c, folded, convo ?? null)
     ?? lecPorcentaje(c, folded, convo ?? null)
     ?? lecHonesta(c, folded, convo ?? null);
@@ -34750,7 +34797,7 @@ function answerBankQuestionInner(
    * contra lo pedido. La lectura solo sirve sus formas
    * declaradas sobre una madre de desglose; lo demás sigue. */
   if (!pin && convo) {
-    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
+    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
     if (hijaD) return withConvo(hijaD, raw);
   }
   // LA MONEDA SE OYE · EL ECO CONVERSOR (puerto de la Rama Agente,
@@ -35554,7 +35601,7 @@ function answerBankQuestionInner(
    * sirve sus formas declaradas: la sustitución de período, la
    * vuelta de lo excluido y el desglose de la diferencia. */
   if (single.kind === "unknown" && convo && !pin && followUpShaped(raw)) {
-    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
+    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
     if (hijaD) return withConvo(hijaD, raw);
   }
   if (single.kind === "unknown" && convo && !sinReparacion && !pin && followUpShaped(raw) && !esPregunta678) {
