@@ -8267,3 +8267,71 @@ vive escrita en el código con su fecha. Con la cerca,
 la corrida cierra entera: 7.875 pruebas, únicos fallos
 los dos especímenes parados de la base, tipos en cero.
 Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1029 — LAS CABECERAS DE ESTUDIO (la ola de Inspiration, con el visto de Oscar)
+
+Las 21 tarjetas de Estudio abren con la misma anatomía
+que Oscar asentó con su foto de las cabeceras del Asesor:
+la banda superior de la caja con el tinte del acento y
+su filo inferior, nacida un paso dentro del recuadro
+para que el marco corra continuo, la placa corta con
+el icono único de cada tarjeta y el título en una
+línea, con sus bajadas medidas en Tron para los cuatro
+títulos largos. La forma B que Oscar eligió: banda de
+borde a borde dentro de la caja, sin bandeja interna y
+sin línea premium. La familia plegable recibe la misma
+banda: Presupuestos con su cabeza en dos filas y la
+cuenta bajo el título, Planes, Número flexible, El
+año, Lo que me deben, Préstamos que debo, el Seguro y
+Cambios de precio; y las dos que la auditoría cazó
+fuera de la familia, En qué se va el gasto y Recorrido,
+con su banda y su placa. Los kickers que repetían su
+título quedan corregidos: Salud dice «Tu pulso» y el
+colchón «Tu colchón». El bisel del anillo del mes baja
+8px en Tron y ya no choca con la banda. Antes de
+aterrizar, la auditoría que Oscar pidió recorrió la
+pila entera: cinco líneas que hablan sin su bombilla
+quedaron curadas (la del faro, la entrada de Cambios
+de precio, la de Números clave y las dos de vacío), el
+aire tras las 21 bandas medido una a una y las tres
+líneas bajo banda igualadas a 8. El banco descansa
+sobre la base de la 1013: el puerto al árbol vivo fue
+archivo por archivo, solo con los cambios del paquete,
+y el resto del diff contra el banco son las obras de
+Canon posteriores a la 1013, intactas. Novedades: nota
+grande con el tema de Estudio.
+
+## 1.3.1030 — EL FARO YA NO FRENA EL SCROLL EN TRON (la cura de Claude, PR #42)
+
+Oscar señaló que su teléfono se frena justo al pasar
+por la tarjeta del faro en el Asesor, al deslizar
+rápido. La causa, medida por Claude en su rama
+perf/torre (PR #42): el haz del faro se funde con lo
+que tiene detrás (mix-blend-mode), y como la tarjeta
+no era un grupo cerrado, «detrás» era la página entera
+del Asesor; en Tron el navegador partía la tarjeta en
+cinco capas y las volvía a fundir en cada cuadro del
+deslizamiento. Su medida: componer un cuadro bajó de
+unos 25 ms a unos 7 ms, y las pasadas por cuadro de
+7,7 a 2,6. La cura es una declaración en advisor2.css:
+la tarjeta de la torre se aísla (isolation: isolate)
+y el haz se funde solo dentro de ella.
+
+La revisión en casa verificó el diff línea a línea
+(una declaración y su comentario, tal como venía),
+probó el efecto en el banco: el estilo computado de
+la torre pasa de auto a isolate con la cura, y la
+foto de la tarjeta antes y después no difiere en
+ningún píxel por más de 8 niveles dentro de la
+tarjeta; las diferencias mayores quedan en la
+cabecera, en la fase de su barrido animado. Las
+cuatro pruebas que su acta nombra en fallo son de su
+base y ajenas a esta línea de CSS; la puerta de la
+casa es la corrida sobre el árbol compuesto. Con
+esta versión se cierra también su PR #41 en el
+registro: su trabajo de velocidad ya vive en el canon
+desde la 1.3.1022. Corrida de la casa: 7.875 pruebas
+con fallos solo en los dos especímenes de la base
+(captura882 y el todo de frontera) y el conteo de
+tipos en cero. Novedades:
+nota menor con el tema del Asesor.
