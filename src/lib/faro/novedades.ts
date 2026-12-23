@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1028",
+    date: "2026-12-23",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El estado de tus préstamos",
+      en: "The state of your loans",
+    },
+    points: {
+      es: [
+        "Ahora puedes preguntar por el estado de un préstamo (cuánto te queda, cuánto has pagado, cuánto pagaste este año, de cuánto es la cuota o a quién es el préstamo informal) y el Asesor responde con las cifras de tu libro; si el préstamo que nombras no está anotado, te lo dice y te muestra los que sí tienes.",
+      ],
+      en: [
+        "You can now ask about the state of a loan (how much is left, how much you have paid, how much you paid this year, how big the payment is, or who an informal loan is with) and the Advisor answers with your book's figures; if the loan you name is not recorded, it tells you and shows you the ones you do have.",
+      ],
+    },
+  },
+  {
     version: "1.3.1027",
     date: "2026-12-23",
     level: "menor",

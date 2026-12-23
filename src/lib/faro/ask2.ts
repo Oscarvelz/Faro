@@ -32878,7 +32878,7 @@ function esPreguntaRastro(folded: string): boolean {
    * «what did i puse»; «en que use» llega «en que puse»):
    * la forma reparada se acepta como lo que es, y la pasiva
    * «used for» entra por su nombre. Cura cazada por el cierre
-   * del Corredor (C4169, 2026-12-23). */
+   * del Corredor (C4169, 2026-12-23), heredada en este árbol. */
   return /(en q se|en que se|se me fue|se fue|where did|what did i (use|spend|puse)|how did i puse|used for|en que puse|what happened to)/.test(folded);
 }
 const MESES_RASTRO: [string, string][] = [["enero", "01"], ["febrero", "02"], ["marzo", "03"], ["abril", "04"], ["mayo", "05"], ["junio", "06"], ["julio", "07"], ["agosto", "08"], ["septiembre", "09"], ["octubre", "10"], ["noviembre", "11"], ["diciembre", "12"], ["january", "01"], ["february", "02"], ["march", "03"], ["april", "04"], ["may", "05"], ["june", "06"], ["july", "07"], ["august", "08"], ["september", "09"], ["october", "10"], ["november", "11"], ["december", "12"]];
@@ -33009,6 +33009,179 @@ function lecHijaRastro(c: Ctx, folded: string, convo?: ConvoFrame | null): BankR
     };
   }
   return null;
+}
+
+/* EL ESTADO DEL PRÉSTAMO (frente de la cuenta-origen, segundo
+ * corte, 2026-12-23): el estado de cada préstamo se deriva de
+ * sus líneas de pago. El referente se resuelve por su nombre
+ * en el libro; el que no se resuelve sirve la falta que nombra
+ * los préstamos guardados, y el parentesco del prestamista no
+ * lo dice el libro. */
+type EstadoPrestamo = { lender: string; recibido: number; pagado: number; npagos: number; cuota: number; quedan: number; faltan: number; pagadoAnio: number };
+function estadoPrestamo(c: Ctx, loan: Loan): EstadoPrestamo {
+  const pagos: { f: string; v: number }[] = [];
+  for (const [k, m] of Object.entries(c.state.months)) {
+    for (const l of m.lines) {
+      if (l.loanId !== loan.id || !l.active || l.rest) continue;
+      const v = inView(l, c.state.settings.display, c.state.settings.rateE4);
+      if (!v) continue;
+      pagos.push({ f: l.bookedOn && l.bookedOn.startsWith(l.monthKey) ? l.bookedOn : `${k}-01`, v: Math.abs(v) });
+    }
+  }
+  pagos.sort((a, b) => (a.f < b.f ? -1 : 1));
+  const pagado = pagos.reduce((a, p) => a + p.v, 0);
+  const anio = c.today.slice(0, 4);
+  const pagadoAnio = pagos.filter((p) => p.f.startsWith(anio)).reduce((a, p) => a + p.v, 0);
+  const cuota = pagos.length ? pagos[pagos.length - 1].v : 0;
+  const quedan = Math.max(0, loan.amountMinor - pagado);
+  return { lender: loan.lender, recibido: loan.amountMinor, pagado, npagos: pagos.length, cuota, quedan, faltan: cuota > 0 ? Math.ceil(quedan / cuota) : 0, pagadoAnio };
+}
+function prestamosDelLibro(c: Ctx): { loan: Loan; e: EstadoPrestamo }[] {
+  return loansOf(c.state).map((loan) => ({ loan, e: estadoPrestamo(c, loan) }));
+}
+/* El referente: "banco" si algún prestamista lo nombra, "carro"
+ * si los pagos de un préstamo lo nombran; el personal o
+ * informal es el que no es del banco. */
+function prestamoReferente(c: Ctx, folded: string): { loan: Loan; e: EstadoPrestamo } | "falta" | null {
+  const todos = prestamosDelLibro(c);
+  if (!todos.length) return null;
+  const pideFalta = /\b(business|negocio|negocios|credit union|cooperativa|uncle|tio|aunt|tia|cousin|primo|brother|hermano|father|papa|dad|suegro|cunado)\b/.test(folded) || /\b\d{4,}\b/.test(folded.replace(/[$,]/g, "")) || /\b(don|mr|mrs|senor|senora)\s+[a-z]{3,}/.test(folded);
+  if (/\b(banco|bank)\b/.test(folded)) return todos.find((t) => foldQ(t.loan.lender).includes("banco")) ?? null;
+  if (/\b(carro|car|auto)\b/.test(folded)) {
+    const delCarro = todos.find((t) => {
+      for (const m of Object.values(c.state.months)) for (const l of m.lines) if (l.loanId === t.loan.id && foldQ(l.concept).includes("carro")) return true;
+      return false;
+    });
+    return delCarro ?? null;
+  }
+  if (/\b(personal|informal)\b/.test(folded)) return todos.find((t) => !foldQ(t.loan.lender).includes("banco")) ?? null;
+  const porNombre = todos.find((t) => folded.includes(foldQ(t.loan.lender)));
+  if (porNombre) return porNombre;
+  if (pideFalta) return "falta";
+  return null;
+}
+function faltaPrestamo(c: Ctx): BankResult {
+  const lista = prestamosDelLibro(c).map((t) => `${t.loan.lender} (${c.money(t.e.recibido)})`).join(" · ");
+  return {
+    kind: "answer", family: "deudas",
+    verdict: L(c.lang, `Ese préstamo no lo tengo anotado. Los préstamos de tu libro son: ${lista}.`, `I don't have that loan recorded. The loans in your book are: ${lista}.`),
+    pieces: [], note: null, source: ["central.pagos"], lines: 0,
+  };
+}
+function servirEstadoPrestamo(c: Ctx, t: { loan: Loan; e: EstadoPrestamo }, forma: string, enAnios = false): Extract<BankResult, { kind: "answer" }> {
+  const e = t.e;
+  const nombre = e.lender;
+  let verdict = "";
+  if (forma === "pagado-anio") verdict = L(c.lang, `Del préstamo de ${nombre} has pagado ${c.money(e.pagadoAnio)} este año (${c.money(e.pagado)} en total, en ${e.npagos} pagos).`, `On the ${nombre} loan you have paid ${c.money(e.pagadoAnio)} this year (${c.money(e.pagado)} in total, over ${e.npagos} payments).`);
+  else if (forma === "pagado") verdict = L(c.lang, `Al préstamo de ${nombre} le has pagado ${c.money(e.pagado)} en ${e.npagos} pagos, de los ${c.money(e.recibido)} recibidos; te quedan ${c.money(e.quedan)}.`, `On the ${nombre} loan you have paid ${c.money(e.pagado)} over ${e.npagos} payments, of the ${c.money(e.recibido)} received; ${c.money(e.quedan)} left.`);
+  else if (forma === "cuota") verdict = L(c.lang, `La cuota del préstamo de ${nombre} es ${c.money(e.cuota)}; te quedan ${c.money(e.quedan)} por pagar.`, `The ${nombre} loan payment is ${c.money(e.cuota)}; you have ${c.money(e.quedan)} left to pay.`);
+  else if (forma === "faltan" && enAnios) verdict = L(c.lang, `Te quedan ${c.money(e.quedan)} del préstamo de ${nombre}: a ${c.money(e.cuota)} por cuota son ${e.faltan} pagos más, unos ${e.faltan} meses (cerca de ${Math.floor(e.faltan / 12)} años y ${e.faltan % 12} meses).`, `You have ${c.money(e.quedan)} left on the ${nombre} loan: at ${c.money(e.cuota)} per payment that is ${e.faltan} more payments, about ${e.faltan} months (roughly ${Math.floor(e.faltan / 12)} years and ${e.faltan % 12} months).`);
+  else if (forma === "faltan") verdict = L(c.lang, `Te quedan ${c.money(e.quedan)} del préstamo de ${nombre}: a ${c.money(e.cuota)} por cuota, son ${e.faltan} pagos más.`, `You have ${c.money(e.quedan)} left on the ${nombre} loan: at ${c.money(e.cuota)} per payment, that is ${e.faltan} more payments.`);
+  else if (forma === "quien") verdict = L(c.lang, `El préstamo es con ${nombre}: recibiste ${c.money(e.recibido)} y te quedan ${c.money(e.quedan)}.`, `The loan is with ${nombre}: you received ${c.money(e.recibido)} and ${c.money(e.quedan)} is left.`);
+  else verdict = L(c.lang, `Del préstamo de ${nombre} te quedan ${c.money(e.quedan)} (recibiste ${c.money(e.recibido)} y has pagado ${c.money(e.pagado)}).`, `On the ${nombre} loan, ${c.money(e.quedan)} is left (you received ${c.money(e.recibido)} and have paid ${c.money(e.pagado)}).`);
+  return { kind: "answer", family: "deudas", verdict, pieces: [{ label: nombre, minor: e.quedan }], note: null, source: ["central.pagos"], lines: 0 };
+}
+function formaEstadoPrestamo(folded: string): string | null {
+  if (/\b(a quien|who)\b/.test(folded) && /\b(deb|owe|prestamo|loan)\b/.test(folded)) return "quien";
+  if (/(cuanto|how much).*(pagado|he pagado|paid|put toward|aportado)/.test(folded)) return /(este ano|this year)/.test(folded) ? "pagado-anio" : "pagado";
+  if (/(cuantas cuotas|how many payments|cuantos pagos|cuantos anos|how many years)/.test(folded)) return "faltan";
+  if (/(cual es la cuota|whats the installment|what is the payment|cuanto es la cuota|whats the payment|de cuanto es la cuota)/.test(folded)) return "cuota";
+  if (/(cuanto|how much).*(queda|quedan|left|still owed|more to finish|falta|faltan)/.test(folded)) return "queda";
+  return null;
+}
+function servirAmbosPrestamos(c: Ctx, forma: string, enAnios = false): BankResult {
+  const todos = prestamosDelLibro(c);
+  const partes = todos.map((t) => servirEstadoPrestamo(c, t, forma, enAnios).verdict);
+  return { kind: "answer", family: "deudas", verdict: L(c.lang, `Tienes dos préstamos. ${partes.join(" ")}`, `You have two loans. ${partes.join(" ")}`), pieces: todos.map((t) => ({ label: t.loan.lender, minor: t.e.quedan })), note: null, source: ["central.pagos"], lines: 0 };
+}
+function lecEstadoPrestamo(c: Ctx, folded: string): BankResult | null {
+  if (!/\b(prestamo|prestamos|loan|loans)\b/.test(folded)) return null;
+  /* ENMIENDA DE CANON (1.3.1028): el interés no es de esta
+   * puerta. La pregunta por el interés la sirve la lectura
+   * honesta de la casa (devengado y pagado entero, sin
+   * partir el pago, cerca de la captura 841); sin esta
+   * cerca, la forma de lo pagado sin referente robaba
+   * «¿cuánto interés llevo pagado del préstamo?» y servía
+   * el estado de los dos préstamos. */
+  if (/\b(interes|intereses|interest)\b/.test(folded)) return null;
+  const forma = formaEstadoPrestamo(folded);
+  if (!forma) return null;
+  const ref = prestamoReferente(c, folded);
+  /* Lo pagado ESTE AÑO no lo sirve la puerta de la casa en
+   * ninguna cara: entra con cualquier referente. */
+  if (forma === "pagado-anio") {
+    if (ref === "falta") return faltaPrestamo(c);
+    if (ref) return servirEstadoPrestamo(c, ref, forma);
+    return servirAmbosPrestamos(c, forma);
+  }
+  if (ref === "falta") {
+    /* La falta del pariente (el tío, el hermano) ya la sirve
+     * la falta de la casa con el mismo dato: esta puerta cede
+     * y solo sirve las faltas que la casa no alcanza (el
+     * negocio, el monto nombrado, la cooperativa, el nombre). */
+    const soloPariente = /\b(uncle|tio|aunt|tia|cousin|primo|brother|hermano|father|papa|dad|suegro|cunado)\b/.test(folded)
+      && !/\b(business|negocio|negocios|credit union|cooperativa)\b/.test(folded) && !/\b\d{4,}\b/.test(folded.replace(/[$,]/g, "")) && !/\b(don|mr|mrs|senor|senora)\s+[a-z]{3,}/.test(folded);
+    if (soloPariente) return null;
+    return faltaPrestamo(c);
+  }
+  /* Con referente resuelto, la puerta del préstamo de la casa
+   * ya sirve su queda, su cuota y su pagado (cerca del punto
+   * 4): esta puerta cede, salvo el quién del préstamo
+   * informal, que la casa leía al revés (lo prestado por él). */
+  if (ref) {
+    if (forma === "quien" && /\b(personal|informal)\b/.test(folded)) return servirEstadoPrestamo(c, ref, forma);
+    return null;
+  }
+  /* Sin referente: solo las formas que la base deja en
+   * silencio — el resto para terminar de pagar y lo pagado. */
+  if (forma === "pagado") return servirAmbosPrestamos(c, forma);
+  if (forma === "queda" && /(more to finish|finish paying|para terminar|para saldar|para liquidar)/.test(folded)) return servirAmbosPrestamos(c, forma);
+  return null;
+}
+function lecHijaPrestamo(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
+  if (!convo?.question) return null;
+  /* ENMIENDA DE CANON (1.3.1028): la hija tampoco sirve el
+   * interés; es la misma cerca de la puerta madre. */
+  if (/\b(interes|intereses|interest)\b/.test(folded)) return null;
+  const madre = foldQ(convo.question);
+  if (!/\b(prestamo|prestamos|loan|loans)\b/.test(madre)) return null;
+  const ref = prestamoReferente(c, madre);
+  if (/(familia|family)/.test(folded) && folded.split(/\s+/).length <= 7) {
+    const nombre = ref && ref !== "falta" ? ref.loan.lender : null;
+    return {
+      kind: "answer", family: "deudas",
+      verdict: L(c.lang,
+        `Eso no lo dice tu libro: guarda el préstamo ${nombre ? `con ${nombre}` : ""} y sus pagos, pero no el parentesco de quien presta.`,
+        `Your book doesn't say that: it holds the loan ${nombre ? `with ${nombre}` : ""} and its payments, but not the lender's relation to you.`),
+      pieces: [], note: null, source: ["central.pagos"], lines: 0,
+    };
+  }
+  /* La forma corta de la cuota («and whats the payment» y sus
+   * plegados) solo se lee en la hija, nunca en la puerta de
+   * pie: de pie, esa forma robaría los asientos ya dichos. */
+  const forma = formaEstadoPrestamo(folded)
+    ?? (/(how much is it|cuanto es)\??$/.test(folded.trim()) ? "cuota" : null)
+    ?? (/\b(payment|installment|cuota)\b/.test(folded) && folded.split(/\s+/).length <= 6 && !/(pagado|paid|queda|left|vence|due|cuando|when)/.test(folded) ? "cuota" : null);
+  if (!forma) return null;
+  const madreDeCobros = (convo.source ?? []).some((s) => s.startsWith("cobros."));
+  if (ref === "falta") {
+    /* Tras la madre que no existe, la hija repite la falta —
+     * salvo la hija del resto en su forma llana en español
+     * tras la falta de la casa, que la cadena de la casa ya
+     * repite servida (C2055); las demás formas caían en
+     * silencio (C2429) y las sirve esta falta. */
+    if (madreDeCobros && /(cuanto me (falta|queda)|y cuanto)/.test(folded)) return null;
+    return faltaPrestamo(c);
+  }
+  /* Las hijas componen las respuestas de esta pieza, las
+   * faltas y las lecturas de líneas; sobre una respuesta
+   * compuesta por la puerta de cobros de la casa, el resto,
+   * lo pagado y las que faltan los sigue su cadena y esta
+   * lectura cede (la cuota sí compone: su cadena la dejaba en
+   * la reparación). */
+  if (madreDeCobros && forma !== "cuota" && forma !== "pagado-anio") return null;
+  if (ref) return servirEstadoPrestamo(c, ref, forma, /(ano|anos|year|years)/.test(folded));
+  return servirAmbosPrestamos(c, forma, /(ano|anos|year|years)/.test(folded));
 }
 
 /* LAS HIJAS DE DEUDAS Y DE LA AGENDA (frente de composición,
@@ -34824,7 +34997,7 @@ function capaLecturas(state: LedgerState, key: string, lang: Lang, names: Namer,
     ?? lecEjesSolo(c, folded, convo ?? null, raw)
     ?? lecVerifHilo(c, folded, convo ?? null)
     ?? lecHerenciaHonesta(c, folded, convo ?? null)
-    ?? lecHijaDesglose(c, folded, convo ?? null) ?? lecHijaPorcentaje(c, folded, convo ?? null) ?? lecHijasDeudas(c, folded, convo ?? null) ?? lecHijaRastro(c, folded, convo ?? null)
+    ?? lecHijaDesglose(c, folded, convo ?? null) ?? lecHijaPorcentaje(c, folded, convo ?? null) ?? lecHijasDeudas(c, folded, convo ?? null) ?? lecHijaRastro(c, folded, convo ?? null) ?? lecHijaPrestamo(c, folded, convo ?? null)
     ?? lecCadaDia(c, folded, convo ?? null)
     ?? lecPorcentaje(c, folded, convo ?? null)
     ?? lecHonesta(c, folded, convo ?? null);
@@ -35099,7 +35272,7 @@ function answerBankQuestionInner(
    * contra lo pedido. La lectura solo sirve sus formas
    * declaradas sobre una madre de desglose; lo demás sigue. */
   if (!pin && convo) {
-    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaRastro(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
+    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaRastro(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPrestamo(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
     if (hijaD) return withConvo(hijaD, raw);
   }
   // LA MONEDA SE OYE · EL ECO CONVERSOR (puerto de la Rama Agente,
@@ -35903,7 +36076,7 @@ function answerBankQuestionInner(
    * sirve sus formas declaradas: la sustitución de período, la
    * vuelta de lo excluido y el desglose de la diferencia. */
   if (single.kind === "unknown" && convo && !pin && followUpShaped(raw)) {
-    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaRastro(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
+    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaRastro(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPrestamo(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
     if (hijaD) return withConvo(hijaD, raw);
   }
   if (single.kind === "unknown" && convo && !sinReparacion && !pin && followUpShaped(raw) && !esPregunta678) {
@@ -37661,6 +37834,14 @@ function answerSingle(
   {
     const rf = lecRastroFuente(c, folded);
     if (rf) return rf;
+  }
+  // 0c-8d · EL ESTADO DEL PRÉSTAMO (frente de la cuenta-origen,
+  // segundo corte, 2026-12-23): cuánto se ha pagado, cuánto
+  // queda, cuál es la cuota y cuántas faltan caían en silencio;
+  // el estado se deriva de las líneas de cada préstamo.
+  {
+    const ep = lecEstadoPrestamo(c, folded);
+    if (ep) return ep;
   }
   // 0c-9 · EL PORCENTAJE DE LA META (Paso 3, frente del cubo 2,
   // sexto corte, 2026-12-22): la meta nombrada con monto sirve
