@@ -32769,6 +32769,38 @@ function lecHijaDesglose(c: Ctx, folded: string, convo?: ConvoFrame | null): Ban
   if (!convo?.question) return null;
   const madre = foldQ(convo.question);
   const nombre = (id: string) => c.names.cat(id);
+  /* EL SEGUNDO LUGAR (frente de composición, segundo corte,
+   * 2026-12-23): tras una madre de extremos, la hija desnuda
+   * del segundo sirve la línea que sigue a la mayor en el
+   * período de la madre, con la medida de la propia madre. */
+  if (convo.family === "extremos" && /^\s*(y\s+|and\s+)?(el segundo|la segunda|the second one|the second|second one|segundo|segunda)\s*\??\s*$/.test(folded)) {
+    /* El alcance es el de la propia madre, con su escalera: lo
+     * que su pregunta no acota (ni mes, ni año, ni semana) lo
+     * sirvió ella sobre todo el historial, y la hija hereda
+     * ese alcance entero, no el mes por defecto. */
+    const acotada = /(mes pasado|last month|este mes|this month|este ano|this year|esta semana|this week|semana pasada|last week)/.test(madre);
+    const p = periodoDesglose(c, madre);
+    const lineas: { l: Line; v: number; f: string }[] = [];
+    for (const k of acotada ? p.meses : Object.keys(c.state.months)) {
+      for (const l of c.state.months[k]?.lines ?? []) {
+        if (!isSpendLine(c.state.structure, l)) continue;
+        const v = inView(l, c.state.settings.display, c.state.settings.rateE4);
+        if (!v || v <= 0) continue;
+        const f = fechaDeLineaGrano(l);
+        if (acotada && (f < p.desde || f > p.hasta)) continue;
+        lineas.push({ l, v, f });
+      }
+    }
+    lineas.sort((a, b) => b.v - a.v);
+    const seg = lineas[1];
+    if (!seg) return null;
+    return {
+      kind: "answer", family: "extremos",
+      verdict: L(c.lang, `El segundo fue «${seg.l.concept}»: ${c.money(seg.v)}, el ${fmtFecha(c, seg.f)}.`, `The second one was "${seg.l.concept}": ${c.money(seg.v)}, on ${fmtFecha(c, seg.f)}.`),
+      pieces: [{ label: seg.l.concept, minor: seg.v }], note: null,
+      source: Array.isArray(convo.source) && convo.source.length ? convo.source : ["central.gastare"], lines: 0,
+    };
+  }
   /* El desglose de la diferencia entre quincenas. */
   if (convo.family === "comparar" && /\bquincena\b/.test(madre) && /\b(en q(ue)? se (me )?fue la diferencia|where did the difference go)\b/.test(folded)) {
     const dia = Number(c.today.slice(8, 10));
@@ -32808,6 +32840,18 @@ function lecHijaDesglose(c: Ctx, folded: string, convo?: ConvoFrame | null): Ban
     const suma = (fn: (l: Line) => boolean) => alberca.filter((l) => fn(l)).reduce((a, l) => a + (inView(l, c.state.settings.display, c.state.settings.rateE4) ?? 0), 0);
     if (!suma(deMadre.fn) || suma(deMadre.fn) !== suma(deHija.fn)) return null;
     return servirDesgloseHija(c, p);
+  }
+  /* LAS HIJAS DEL MEDIO (frente de composición, segundo corte,
+   * 2026-12-23): la hija desnuda que pide el desglose por un
+   * medio recibe la falta honesta de su especie — el libro no
+   * guarda con qué se pagó cada gasto, y ese corte no se puede
+   * hacer sin inventarlo. El desglose ya servido no se toca. */
+  if (/^\s*(y\s+|and\s+)?(en\s+|con\s+|on\s+|by\s+)?(la\s+|el\s+)?(tarjeta|tarjetas|card|cards|efectivo|cash|en linea|online)\s*\??\s*$/.test(folded)) {
+    return {
+      kind: "answer", family: "historia",
+      verdict: L(c.lang, `Ese corte no lo puedo hacer: tu libro no guarda con qué pagaste cada gasto, así que no sé qué parte fue por ese medio. El desglose completo es el que te acabo de dar.`, `I can't make that cut: your book doesn't record how you paid for each expense, so I don't know which part went through that means. The full breakdown is the one I just gave you.`),
+      pieces: [], note: null, source: ["central.gastare"], lines: 0,
+    };
   }
   /* La sustitución desnuda de período. */
   const mSub = folded.match(/^\s*(y\s+|and\s+)?(esta|este|la pasada|el pasado|la anterior|el anterior|la otra|el otro|este mes|el mes pasado|esta semana|la semana pasada|esta quincena|la quincena pasada|this one|this month|last month|this week|last week|the other one|the other)\s*\??\s*$/);

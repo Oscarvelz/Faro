@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1016",
+    date: "2026-12-23",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor te dice el segundo y avisa lo que no guarda",
+      en: "The Advisor names the second and says what it does not keep",
+    },
+    points: {
+      es: [
+        "Si preguntas cuál fue tu gasto más grande y luego dices «¿y el segundo?», tu Asesor ahora te lo dice; y si pides el desglose solo de lo que pagaste con tarjeta, te dice con claridad que ese dato no está en tu libro, en vez de no responder.",
+      ],
+      en: [
+        "If you ask what your biggest expense was and then say “and the second?”, your Advisor now tells you; and if you ask for the breakdown of only what you paid by card, it clearly tells you that your book does not keep that, instead of not answering.",
+      ],
+    },
+  },
+  {
     version: "1.3.1015",
     date: "2026-12-23",
     level: "menor",
