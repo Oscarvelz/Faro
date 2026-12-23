@@ -82,6 +82,7 @@ import type { LedgerState, Line } from "./types.ts";
 import { presupuestoSombra } from "./adaptador-presupuesto.ts";
 import { liquidezSombra } from "./adaptador-liquidez.ts";
 import { auditarSombra, proyectarLibro } from "./adaptador-auditor.ts";
+import { onceNamed } from "./live-book.ts";
 import { leerMetas } from "./alcance/metas/metas.ts";
 import { leerMetasExtendidas } from "./alcance/metas-ultimo-apartado/index.ts";
 import { evaluarMetasSinMovimiento, fraseMetaSinMovimiento } from "./consejos/metas-movimiento/index.ts";
@@ -120,6 +121,17 @@ function fechaDe(l: Line): string {
 }
 
 export function consejosSombra(
+  state: LedgerState,
+  key: string,
+  hoy: string,
+  lang: "es" | "en",
+  nombreCat: (id: string) => string,
+  nombreDe: (id: string) => string,
+): { sombra: SombraConsejos; resultado: ResultadoConsejos } {
+  return onceNamed(state, `consejosSombra|${key}|${hoy}|${lang}`, [nombreCat, nombreDe], (cat, de) => consejosSombraFresca(state, key, hoy, lang, cat, de));
+}
+
+function consejosSombraFresca(
   state: LedgerState,
   key: string,
   hoy: string,

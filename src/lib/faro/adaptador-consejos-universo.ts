@@ -64,6 +64,7 @@ import { evaluarUniverso } from "./consejos-universo/index.ts";
 import type { ResultadoUniverso } from "./consejos-universo/index.ts";
 import { fraseConsejoUniverso } from "./consejos-universo/index.ts";
 import { roleOf } from "./engine.ts";
+import { onceNamed } from "./live-book.ts";
 import { loansOf } from "./loans.ts";
 import { lentOf } from "./debts.ts";
 import { reconciliar } from "./reconciliacion/reconciliacion.ts";
@@ -248,6 +249,17 @@ function proyectarReconciliacion(
 }
 
 export function universoSombra(
+  state: LedgerState,
+  key: string,
+  hoy: string,
+  lang: "es" | "en",
+  nombreCat: (id: string) => string,
+  nombreDe: (id: string) => string,
+): { sombra: SombraUniverso; resultado: ResultadoUniverso } {
+  return onceNamed(state, `universoSombra|${key}|${hoy}|${lang}`, [nombreCat, nombreDe], (cat, de) => universoSombraFresca(state, key, hoy, lang, cat, de));
+}
+
+function universoSombraFresca(
   state: LedgerState,
   key: string,
   hoy: string,

@@ -52,7 +52,7 @@ import { cabezaCiudadanoLista, cabezaCiudadanoResuelve, type CiudadanoLibro } fr
 import { cabezaFormaVota } from "./cabeza-forma.ts";
 import { cabezaFamiliaSegundaVota } from "./cabeza-familia-segunda.ts";
 import { adaptarLibro } from "./contrafactual-adaptador.ts";
-import { auditarSombra } from "./adaptador-auditor.ts";
+import { auditarSombra, proyectarLibro } from "./adaptador-auditor.ts";
 import { saldosSombra } from "./adaptador-saldos.ts";
 import { metasPlazoSombra } from "./metas-plazo-libro.ts";
 import { presupuestoSombra } from "./adaptador-presupuesto.ts";
@@ -35084,6 +35084,23 @@ function conMayusculaInicial(r: BankResult): BankResult {
     if (v !== r.verdict) return { ...r, verdict: v };
   }
   return r;
+}
+
+/* LO QUE TODA PREGUNTA NECESITA DEL LIBRO, adelantado por pasos
+ * (23 dic 2026): son las mismas piezas que la salida de la
+ * cascada pide abajo, con las mismas señas. La caja las corre de
+ * una en una mientras la persona todavía lee; al preguntar ya
+ * están. Aquí no se decide ni se sirve nada: en un libro que no
+ * es el abierto, no queda ni rastro. */
+export function preparaRespuesta(state: LedgerState, key: string, today: string, names: Namer, lang: Lang): (() => void)[] {
+  const cat = (id: string) => names.cat(id), de = (id: string) => names.catalog(id);
+  return [
+    () => { proyectarLibro(state, de); },
+    () => { auditarSombra(state, today, de); },
+    () => { liquidezSombra(state, today, de); },
+    () => { consejosSombra(state, key, today, lang, cat, de); },
+    () => { universoSombra(state, key, today, lang, cat, de); },
+  ];
 }
 
 export function answerBankQuestion(

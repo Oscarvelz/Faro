@@ -70,7 +70,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Compass, CreditCard, Flag, History, Hourglass, LogIn, LogOut, PiggyBank, Scale, Send, Settings, Shield, Sunrise, ThumbsDown, ThumbsUp, Wallet, X } from "lucide-react";
-import { answerBankQuestion, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, convoTurnoMuerto, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
+import { answerBankQuestion, preparaRespuesta, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, convoTurnoMuerto, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
 import { pedirCabezas } from "@/lib/faro/cabezas-carga";
 import { appendEntry, askRecordOf, entryDateLabel, entryFromResult, latestOfKey } from "@/lib/faro/askrecord";
 import type { AskEntry } from "@/lib/faro/types";
@@ -292,6 +292,23 @@ export function AskBox() {
   // número de entrada elige el trío de sugerencias del banco.
   const [entry] = useState(() => nextAskEntry());
   const taRef = useRef<HTMLTextAreaElement | null>(null);
+  // Mientras la persona lee o escribe, la caja adelanta por pasos lo que toda pregunta le pide al libro. Nunca con el dedo
+  // moviendo la página ni con el Asesor fuera de la vista: entonces espera.
+  const openLedger = session?.ledger;
+  useEffect(() => {
+    if (!openLedger) return;
+    let next = 0;
+    let steps: (() => void)[] | null = null;
+    let timer = 0;
+    const run = () => {
+      if (document.documentElement.dataset.scrolling || document.hidden || !taRef.current || taRef.current.closest(".is-face-away, [data-late]")) { timer = window.setTimeout(run, 700); return; }
+      steps ??= preparaRespuesta(openLedger, key, todayLocal(), names, lang);
+      try { steps[next++]!(); } catch { /* al preguntar se intenta de nuevo */ }
+      if (next < steps.length) timer = window.setTimeout(run, 120);
+    };
+    timer = window.setTimeout(run, 1200);
+    return () => window.clearTimeout(timer);
+  }, [openLedger, key, names, lang]);
   // §21 (1.3.382): LA REFERENCIA — la búsqueda despacha la pregunta del
   // usuario (verbatim) por «faro-ask-seed» y la caja la instala y la
   // envía como si la hubiera escrito aquí: el hilo del Seguimiento
