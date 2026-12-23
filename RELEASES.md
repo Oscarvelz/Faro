@@ -7923,3 +7923,38 @@ fallos en los dos especímenes parados de la base
 (captura882 y la frontera todo de alcance) y el conteo
 de tipos en cero. Novedades: nota menor con el tema del
 Asesor.
+
+## 1.3.1017 — LAS HIJAS DEL PORCENTAJE SIN MARCO (Paso 3, frente de composición, tercer corte)
+
+Una lectura chica en los tres asientos del frente:
+tras una madre de comparar, sirve la diferencia en
+porcentaje entre las dos cifras que la conversación
+guarda en sus piezas, con la base ordenada por las
+etiquetas; sobre base cero sirve la diferencia en
+dinero con la razón dicha, y con cifras iguales el
+0% como igualdad. Su agregador quedó clasificado en
+el censo en el mismo corte. La medida entera, en dos
+suelos: la batería corre 4 de 4 con las cadenas
+completas tal como un usuario las vive, y el par de
+campo da 0 distintas de 4.939, porque el banco trae un
+solo turno de contexto por fila y en estas cadenas de
+tres turnos la madre fría no sirve, así que la hija
+llega sin conversación y el instrumento no ve la
+pieza; ninguna fila del campo se mueve en ningún
+sentido. El Corredor falló que la pieza se alza como
+verdad de la app medida en cadena completa, con el
+campo ciego por su instrumento y su causa nombrada en
+el acta para que no se lea como refutación, y la
+llegada corre bajo ese fallo (acta
+custodia-hijas-porcentaje/ACTA-CIERRE-Y-FALLO-HIJAS-
+PORCENTAJE.md). C1437 queda nombrada como resto sin
+suelo: su cadena nace de una falta y no guarda cifras.
+La composición contra la base viva de la 1016 se hizo
+por fusión de tres vías contra su base del segundo
+corte, verificada línea a línea; su copia de mi cerca
+de rangos se retiró antes de fundir y la cerca vive
+una sola vez, en la forma de Canon. Corrida de la
+casa: 7.835 pruebas, con los únicos fallos en los dos
+especímenes parados de la base (captura882 y la
+frontera todo de alcance) y el conteo de tipos en
+cero. Novedades: nota menor con el tema del Asesor.
