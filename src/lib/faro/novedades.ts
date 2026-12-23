@@ -50,6 +50,44 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1031",
+    date: "2026-12-23",
+    level: "grande",
+    topic: "estudio",
+    title: {
+      es: "La letra de las cabeceras",
+      en: "The heads' own typeface",
+    },
+    points: {
+      es: [
+        "Los títulos de Estudio se leen ahora en la letra de la casa, clara y en una sola línea en cada tarjeta.",
+        "La tarjeta de tus ganancias lleva su icono junto al título, y su cifra respira a lo ancho, sin caja al lado.",
+      ],
+      en: [
+        "Study titles now read in the house typeface, clear and on a single line on every card.",
+        "Your earnings card carries its icon beside its title, and its total breathes at full width, with no box beside it.",
+      ],
+    },
+  },
+  {
+    version: "1.3.1030",
+    date: "2026-12-23",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El faro ya no frena tu paso",
+      en: "The lighthouse no longer slows your scroll",
+    },
+    points: {
+      es: [
+        "Al pasar rápido por la tarjeta del faro en el Asesor, el teléfono ya no se frena: la luz del faro se compone dentro de su tarjeta y no contra toda la página.",
+      ],
+      en: [
+        "Scrolling fast past the lighthouse card in the Advisor no longer catches on your phone: the lighthouse light is now composed inside its card instead of against the whole page.",
+      ],
+    },
+  },
+  {
     version: "1.3.1029",
     date: "2026-12-23",
     level: "grande",
