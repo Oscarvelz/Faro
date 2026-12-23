@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1011",
+    date: "2026-12-22",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor entiende corregir lo ya anotado",
+      en: "The Advisor understands fixing what is already noted",
+    },
+    points: {
+      es: [
+        "Ahora puedes pedirle al Asesor que corrija lo ya anotado: borrar un movimiento, cambiar su monto o su fecha, fijar el tope de una categoría o deshacer lo último. Nada se pierde: lo borrado queda en el Archivo y se puede recuperar.",
+      ],
+      en: [
+        "You can now ask the Advisor to fix what is already noted: delete a movement, change its amount or date, set a category cap, or undo the last one. Nothing is lost: what is deleted stays in the Archive and can be recovered.",
+      ],
+    },
+  },
+  {
     version: "1.3.1010",
     date: "2026-12-22",
     level: "menor",

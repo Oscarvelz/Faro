@@ -573,7 +573,11 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // línea ni otro ajuste que el nombrado en el eco. Tres sitios
   // (archivar, ajuste, corregir); el ajuste de modo no comete aquí:
   // va por chooseMode, la mano del proveedor.
-  "components/faro/ask-box.tsx|commit|applyOrdenDraft|applyOrdenDraft+hideLines": ["aterrizaje", 3],
+  // ENMIENDA DE CANON (1.3.1011): las curas del Asesor de Claude
+  // añaden el cuarto sitio — «Hacerlo así» del tope de la categoría
+  // (C6) comete por la misma receta de aterrizaje; la cuenta sube
+  // de 3 a 4.
+  "components/faro/ask-box.tsx|commit|applyOrdenDraft|applyOrdenDraft+hideLines": ["aterrizaje", 4],
   // 1.3.448 (puerto de la Rama Agente, E5): la confirmación de la
   // creación compone la costura DENTRO de su commit — applyCrearDraft
   // nace la pieza (o devuelve la existente, si la cerca repetida la
