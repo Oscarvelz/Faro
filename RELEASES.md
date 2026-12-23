@@ -7996,3 +7996,46 @@ sola vez, en la forma de Canon. Corrida de la casa:
 especímenes parados de la base (captura882 y la
 frontera todo de alcance) y el conteo de tipos en
 cero. Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1019 — TUS PREGUNTAS, CON SU HORA Y SU FORMA (Inspiration, por orden de Oscar)
+
+La ola de Inspiration que trae por fin a la app la forma del
+historial «Tus preguntas» asentada con Oscar el 2026-12-21 y
+guardada en el banco desde entonces esperando su visto: esta
+mañana Oscar mandó sus capturas de la página viva sin ninguno
+de esos ajustes y ordenó «vuelve todos los cambios que
+pusimos». La fecha sale de las filas: cada pregunta lleva la
+hora en que se hizo, la fecha vive una sola vez en el
+encabezado de su día, Hoy y Ayer llevan su píldora con la
+fecha entera, la línea del gesto («Desliza una pregunta para
+fijarla o borrarla», con su icono) vive entre Fijadas y Hoy,
+las acciones de deslizar son los glifos solos, juntos, a su
+tono entero, y las tarjetas llevan el cristal opaco de la
+casa en Tron; las fijadas, que mezclan días, conservan fecha
+y hora. Segundo corte, de la misma mañana y la misma orden:
+las flechitas gemelas de scroll rápido quedaban flotando a
+la altura de la barra de navegación en las hojas que la
+cubren entera, porque su reloj reservaba la altura de una
+barra que en esa superficie no está; ahora la capa que cubre
+manda y en esas hojas bajan a su sitio, al borde de la hoja
+(16px), y donde la barra vive siguen a su altura de siempre
+(88px), medido en banco en las dos superficies. Tres
+archivos: ask-record.tsx, ask-record.css y to-top.tsx.
+Novedades: nota grande con el tema del Asesor. Corrida de
+la casa: 87 de 87 en las puertas del paquete y de la capa
+de versión (captura385, novedades346, captura923,
+captura984, captura409, captura936, captura435, arte,
+versión y novedades-resumen) y el conteo de tipos en cero.
+
+## 1.3.1020 — EL NOMBRE LEGAL EN LAS PÁGINAS
+
+El dato llegó de Oscar el 2026-12-23 por la mano de
+Inspiration: su nombre legal es Oscar Velásquez. Entra
+en las cuatro páginas que llevaban el marcador del
+responsable, privacidad y términos en las dos lenguas,
+y el marcador desaparece de las seis. El correo de
+contacto queda en su marcador en las seis páginas,
+por su palabra: aún no crea uno específico para Faro,
+y se rellenará el día que lo tenga. Novedades: nota
+menor con el tema de privacidad, que lo dice sin
+nombrar el marcador.
