@@ -95,6 +95,15 @@ test("C3642: la corrección en español sirve la falta de la fuente corregida", 
   if (r.kind === "answer") assert.ok(r.verdict.includes("el bono") && r.verdict.includes("ninguna entrada anotada"), r.verdict);
 });
 
+test("C4169/C4170: la forma del uso del préstamo en inglés sirve, y su hija del resto con ella", () => {
+  const madre = cadena(["the loan money, what did i use it for"], "en");
+  assert.equal(madre.kind, "answer");
+  if (madre.kind === "answer") assert.ok(madre.verdict.includes("Banco Nacional"), madre.verdict);
+  const r = cadena(["the loan money, what did i use it for", "is there any left"], "en");
+  assert.equal(r.kind, "answer");
+  if (r.kind === "answer") assert.ok(r.verdict.includes("remainder per source"), r.verdict);
+});
+
 test("la cerca: el desglose sin fuente nombrada no cae en esta puerta", () => {
   const r = cadena(["en q se me fue la plata este mes"]);
   assert.ok(!(r.kind === "answer" && r.verdict.includes("no ata cada gasto")), r.kind === "answer" ? r.verdict : r.kind);

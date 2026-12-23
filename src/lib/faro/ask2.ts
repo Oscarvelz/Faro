@@ -32873,7 +32873,13 @@ function fuenteRastroEn(folded: string): FuenteRastro | null {
   return null;
 }
 function esPreguntaRastro(folded: string): boolean {
-  return /(en q se|en que se|se me fue|se fue|where did|what did i (use|spend)|what happened to)/.test(folded);
+  /* La reparación de erratas de la casa lee «use» como errata
+   * de «puse» en las dos lenguas («what did i use» llega
+   * «what did i puse»; «en que use» llega «en que puse»):
+   * la forma reparada se acepta como lo que es, y la pasiva
+   * «used for» entra por su nombre. Cura cazada por el cierre
+   * del Corredor (C4169, 2026-12-23). */
+  return /(en q se|en que se|se me fue|se fue|where did|what did i (use|spend|puse)|how did i puse|used for|en que puse|what happened to)/.test(folded);
 }
 const MESES_RASTRO: [string, string][] = [["enero", "01"], ["febrero", "02"], ["marzo", "03"], ["abril", "04"], ["mayo", "05"], ["junio", "06"], ["julio", "07"], ["agosto", "08"], ["septiembre", "09"], ["octubre", "10"], ["noviembre", "11"], ["diciembre", "12"], ["january", "01"], ["february", "02"], ["march", "03"], ["april", "04"], ["may", "05"], ["june", "06"], ["july", "07"], ["august", "08"], ["september", "09"], ["october", "10"], ["november", "11"], ["december", "12"]];
 const NOMBRE_MES_RASTRO = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];

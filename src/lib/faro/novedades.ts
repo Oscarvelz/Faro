@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1025",
+    date: "2026-12-23",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El rastro del préstamo, también en inglés",
+      en: "The loan trace, in English too",
+    },
+    points: {
+      es: [
+        "Preguntar en inglés en qué se usó el dinero del préstamo ya llega a la misma respuesta honesta que en español.",
+      ],
+      en: [
+        "Asking in English what the loan money was used for now reaches the same honest answer as in Spanish.",
+      ],
+    },
+  },
+  {
     version: "1.3.1024",
     date: "2026-12-23",
     level: "menor",
