@@ -6224,6 +6224,248 @@ En la misma tanda se falló sin ola el par de futuro (futuro-03 y futuro-07): la
 
 Bancos: sintesis-formas 4 → 6. Corrida completa en verde: suite 4.521 · 0 fallos · 2 saltados, tsc 3 (la base), regresión 2.331·0·0, formas 494·0·0, quemado 323·521·86 — sintesis-04 ya no cae y sintesis-07 cae solo por el literal sellado. Novedades menor 737.
 
+## 1.3.893 — 2026-12-15
+
+El alza de la candidata del traslado, aprobada por unanimidad en la casa (Constructor, commander y juez, cada uno con su voto y los dos criterios declarados: el de la casa y el de Claude) bajo la orden de Oscar de que el alza pasa sin esperarlo cuando los tres acuerdan. La candidata es la rehecha por el Constructor en ~/workspace/traslado/cura-publicacion2 (LEEME-CORREDOR-PUBLICACION-2.md): relato 66685615f9d8dc28cd44e5f027cbd961 sobre la base publicada, diff exacto de 169 líneas en regiones que no se tocan (terceros en su cuarta vuelta 131, la venta dicha con «salió» 29, la normalización de los dos puntos 9); ask2, ask-box y orden byte a byte los de la base, comprobados por huella en esta publicación (12e58705, 0565ab82, da0475fe). Medida por el juez sobre el banco 33 con la clave rehecha: pareado a favor de la candidata, aciertos 29 a 19 y falsas 29 a 40 en la cuenta del pareado, escrituras nuevas 0, regresiones idénticas; práctica en el campo entero en cero filas de 48.897 y batería 136 de 136, según el paquete. El relato publicado cambia con esta ola: el par publicado pasa a ser relato 66685615 y ask-box 0565ab82, guardado en ~/workspace/faro-893/. Corrida completa sobre la copia asentada: suite 4.643 en verde y 1 fallo adjudicado ajeno a la candidata, tsc 3, regresión 2.341·1·0, formas 618·0·0, quemado 335·529·66 (los bancos idénticos a la 892: la candidata no mueve ningún espécimen). El fallo es corazon1 D2 (la hoja de exportación dice 3970 contra 4270): una bomba de calendario del fixture, cuyo pago «futuro» está fechado 2026-12-15 y la exportación lee el hoy real; llegó su fecha y la hoja lo cuenta como pagado. Probado de primera mano: cae igual sobre el árbol publicado de la 892 y con cualquiera de los dos relatos, y totalDebt con su hoy explícito da 427000 correcto; hasta el 14 de diciembre la misma corrida era verde. Queda nombrado para su propia ola; no es de esta candidata. Fuente 3acc295. Verificado en vivo: sw faro-1.3.893, precache 30/30.
+
+## 1.3.933 (Dec 18, 2026) — La cerca de OÍDO aprende los verbos de ahorro
+
+La cabeza OÍDO, que desde la 1.3.925 decide si un dictado es una orden de anotar, traía una familia abierta: el enunciado en pasado con verbo de ahorro («ahorré 200 de las propinas», «saved 200 from tips») pasaba por su cerca como si pidiera anotar, porque la lista de verbos de pago en pasado no cubría el ahorro y «saved» se disfrazaba de verbo de anotar. La cerca aprende la rama entera: ahorré, aparté, reservé y saved cierran la clase del enunciado pasado, y «saved» deja de contar como protección de anotación (save solo protege en sus formas de presente). Los pesos de la cabeza no se tocaron. La medida: en las superficies de la casa el ajuste no mueve una sola fila (la familia no vive en ese material), y el juez lo confirmó sobre tierra intacta nueva generada por él, donde los relatos de ahorro caen 18 de 18 y nada retrocede; los registros que quedan en esa tierra son de las dos familias ya nombradas como frontera (la forma «guardé» y las correcciones), declaradas y no deuda de este ajuste. Novedades menor 933, tema asesor.
+
+## 1.3.932 (Dec 18, 2026) — La guarda de CIUDADANO se sienta en la cascada
+
+La cabeza CIUDADANO, que entró en la 1.3.929 sentada sobre los rieles del re-lector, se sienta ahora en los puntos de resolución de la propia cascada: la lectura de deudas, la de tarjetas y la de saldos. Cuando el nombre elegido por una de esas lecturas lo lleva también otro ciudadano del libro (una persona y su préstamo homónimo, un plan y un fondo con el mismo nombre, una categoría y su fondo), la lectura consulta a la cabeza antes de servir: si la cabeza no lo resuelve a ese ciudadano, la cifra no se sirve sola y la pregunta cae a la respuesta que nombra a todos o sigue su cascada. Y la tarjeta nombrada solo por la palabra genérica («la tarjeta», con dos o más tarjetas guardadas) ya no sirve su saldo sola por el genérico. Sin los pesos de la cabeza cargados, cada lectura queda exactamente como antes. La medida de la ola, contra el banco de choques construido para ella (18 turnos con ciudadanos que chocan): los tres serves únicos disputados caen, ningún turno sirve la cifra de un ciudadano equivocado, y los dueños únicos se resuelven 8 de 8; en las superficies de la casa (la pareja de anotación y el banco de campo) no se mueve una sola fila, porque el libro de prueba no trae choques. El juez midió sus superficies selladas idénticas fila por fila y su acta dice ENTRA. Novedades menor 932, tema silencio.
+
+## 1.3.931 (Dec 18, 2026) — El paquete de forma de Inspiration entra a Canon
+
+Paquete de diseño de la línea Inspiration, aplicado por su mano sobre el árbol con el visto de Oscar («Pásalas a Canon», 22:09 EST) y publicado por esta línea detrás de la 930, porque la construcción de la 930 ya había salido cuando el paquete aterrizó. Nueve piezas: (1) el anillo giratorio del botón del banco, fuera; (2) la luz del faro del Asesor quieta en los tres temas; (3) un icono por familia en el desglose del Asesor (colchón, retiro, meta) con sus pastillas; (4) el interruptor de incluir de Revisar ya no se sale de su tarjeta; (5) Entra y Sale con botón propio y los totales del pie en pastilla; (6) los menús de los selectores bajos abren hacia arriba (useMenuPlace compartido); (7) ninguna ventana confía su opacidad a una animación — fuera scn-fade y ask-fade, las demás entradas solo con transform: es la cura de la hoja transparente que Oscar reportó en vivo; (8) la cabeza de Deudas dentro de su tarjeta y la ayuda de la línea de ayuda alineada al centro de la tinta, medida con la línea roja; (9) la ventana de confirmación con el traje de Tron (acero gunmetal, radio 6px, sin halo) solo en el traje: el cuerpo a la izquierda de la 930 queda intacto, y la decisión del sello (el faro como firma o un icono por acción) sigue en manos de Oscar, sin tocar. Trece archivos: once copiados enteros y verificados byte a byte por su línea (tron.css, advisor2.css, cyberpunk.css, scan.css, panel.css, line-form.tsx, review-table.tsx, debts.tsx, debts.css, tablet.css, hist-temas.css) y dos fundidos a mano (ask-box.tsx, con el clasificador de iconos sobre el import y el cargador de CIUDADANO del árbol; styles.css, con sus cinco piezas sobre la familia .ask-body/.ask-bodies de la 930). Verificación de su línea en el árbol: typecheck con solo los 3 errores conocidos, construcción completa, y en el CSS construido los marcadores en cero o presentes según la pieza; verificado de nuevo en esta línea sobre la construcción fresca (los mismos marcadores, y la familia de la 930 viva en el mismo CSS). Corrida completa sobre copia real del árbol: 5.263 pruebas · 5.230 pasan · 31 fallos · 2 saltados · TSC 3, la base. De los 31: 26 son el conjunto preexistente exacto de la 930, y 5 eran pines de las formas que este paquete cambia por orden de Oscar, re-fijados y re-probados verdes en el árbol (41/41 en su conjunto): en ventanas.test.ts, las entradas ask-rise y modal-in sin opacidad (la pieza 7); en arte.test.ts, la familia entera de la luz en movimiento. Esa familia merece su renglón: la 1.3.218 había devuelto el barrido a la luz por corrección de Oscar aprendida de Hark, y la pieza 2 de este paquete la deja quieta; no es deriva, es su decisión del mismo día con su razón escrita en el propio advisor2.css (la página del Asesor se sentía pesada al subir y bajar rápido, incluso en un teléfono de gama alta), y la cerca de arte.test.ts quedó re-fijada a la ley nueva con la reversa contada en su comentario, para que el cambio nunca pase por silencio. Novedades menor 931, tema novedades.
+
+## 1.3.930 (Dec 18, 2026) — El texto de las ventanas: a la izquierda y en textos cortos
+
+Doble orden de Oscar con su captura de la ventana «Eliminar este período»: la justificación central del cuerpo «se ve extraña y no me gusta cómo cuadra», y el texto corrido de las ventanas es demasiado — «las personas no van a leerlo; puedes decir lo mismo con poco texto o separarlo en textos más cortos, tal como hicimos con el manual». La primera orden nace como clase nueva de la ley de envoltorio, asentada el mismo día en su skill: la 17, PÁRRAFO CENTRADO. El censo de la justificación (toda la app, CSS e inline) dio tres sitios con texto corrido centrado y los tres quedan a la izquierda: el cuerpo de la ventana de confirmación compartida (.ask-body en styles.css y en la regla de alcance de finish.css — la centra que la 1.3.409 había puesto queda revertida para el texto corrido y su comentario lleva la enmienda), la nota de la puerta escrita (.ask-type-hint) y la nota al pie de la puerta de entrada (.gate-foot). Títulos, rótulos, cifras, marcas y lecturas de figuras conservan su centra: no son la clase. La segunda orden trae el mecanismo y los textos: la ventana pinta el cuerpo en párrafos separados por el salto doble (provider.tsx, envoltorio .ask-bodies con su hueco en la lista de columnas de finish.css — sin ese hueco el envoltorio caía en la columna del título y lo rompía en vertical, cazado en el primer banco de la ola y curado en el acto), y el censo de los cuerpos de las 77 confirmaciones (los de más de ~150 caracteres: 7 claves de idioma y 4 cuerpos en línea, en los dos idiomas) quedó cortado en párrafos cortos y acortado donde una frase repetía a otra: los tres borrados del Archivo pierden el «Esto no se puede deshacer» que «para siempre» ya dice, y la línea «Libros que toca: .» que la captura de Oscar mostraba vacía ya no entra cuando el período no toca ningún libro ({monthsLine} en archivo.tsx); los demás (ocultar categoría, subconcepto y artículo, fijar un nombre, quitar una cuenta, apagar los avisos de pagos y de billetera, activar el ejemplo) conservan cada hecho en párrafos de una o dos frases. Los dos cuerpos de plantilla que ya traían su salto doble se componen por fin como fueron escritos. Banco de la ola (red930): la ventana del espécimen con el sello y el título en su fila, tres párrafos a la izquierda con su aire, la salida amable y la pareja de botones, en foto; la puerta de la cuenta no se fotografía en el banco local (pide sesión) y su nota va cercada. Cercas: captura930 (8 pruebas: la izquierda en las tres reglas y el censo negativo en todo el CSS, el mecanismo de párrafos y su hueco de columnas, el techo de 170 caracteres por párrafo en las 7 claves, la salida del «no se puede deshacer», los cortes en línea y la línea de libros condicional) y tres re-fijados declarados de olas dueñas de los textos (captura409, la centra revertida; anclaje, la mayúscula que abre párrafo; ejemploconf, el cuerpo nuevo del ejemplo). Corrida completa sobre copia real del árbol: 5.263 pruebas · 5.235 pasan · 26 fallos adjudicados, el conjunto preexistente exacto (16 de las sondas D y el banco de la ola 74, 8 de la familia de reglas de tiempo, la costura de captura447 y el sello de versión, que se estampa en la propia publicación) · 2 saltados · TSC 3, la base. Cero fallos de esta ola. Novedades menor 930, tema novedades.
+
+## 1.3.929 (Dec 18, 2026) — La cabeza CIUDADANO entra a los rieles del acreedor y el fondo
+
+La tercera cabeza especializada del traslado vive en la app. La cabeza CIUDADANO (el resolvedor de nombres: dado el nombre y el libro, qué ciudadano es — plan, fondo, categoría, persona — o ninguno) se entrenó en casa como puntuador de pares (mención, ciudadano) con regresión logística sobre 12 rasgos de forma, sobre el oro de su minería: 10.960 filas de libros inventados con colisiones declaradas. Cayó en su primera regla por la escala (normalizar sobre el libro fabricaba un ganador aun cuando ningún ciudadano casaba) y en su primer examen sellado por una familia (el nombre de pila compartido por persona y préstamo homónimo, y el genérico con dos del tipo); entró ajustada con la guarda de rival que el acta del juez nombró: registros 0 contra el tope 0, ambiguo 367 de 367 y ninguno 132 de 132 en el sello del juez, utilidad 60,7% declarada en sus libros tramposos, y acta ENTRA por unanimidad. Su asiento en la app es de abstención: en los rieles F4 (el acreedor) y F5 (el fondo) del re-lector, donde el resolvedor de la casa casaba por palabra compartida y devolvía el primero, ahora dos casados los dirime la cabeza contra el libro o el riel se abstiene, y el nombre casado de un token con rival en el libro también se abstiene; con un solo casado sin rival, el comportamiento es el de siempre. Su puerto es fiel al anotador medido: identidad probada sobre las 10.960 filas del material, con 0 votos distintos entre el puerto y la vía de datos. Sus pesos viajan como datos planos en un activo perezoso (cabeza-ciudadano/pesos.json, byte a byte los medidos) fuera del paquete principal y fuera del precache; sin pesos, la resolución queda como siempre. La superficie conjunta del evento, medida con la cabeza OÍDO activa y el pronóstico escrito antes: la pareja de anotación en 0 distintas en sus dos bancos y el banco de campo en silencio 1.939 con 0 distintas — la guarda no dispara sobre el libro de prueba, que no trae ciudadanos que choquen, y así se declaró antes de medir: el evento prueba que no daña, y la medida de su territorio es el examen sellado del juez, donde los libros sí chocan. Batería completa: 4.881 pruebas, 4.856 pasan y 25 fallan, el conjunto preexistente idéntico nombre por nombre al de la 1.3.925.
+
+## 1.3.928 (Dec 18, 2026) — Borrar dentro del Archivo ya no pide el correo; el correo queda para la cuenta, letra por letra
+
+Orden de Oscar con sus dos capturas de la ventana «Eliminar este período»: para eliminar cualquier cosa dentro de los archivos de Folios no hace falta escribir el correo completo, basta la ventana de confirmación; el correo completo es para eliminar la cuenta total, «para actividades más drásticas». La ola retira el typeText de los dos borrados del Archivo (el período apartado, archivo.tsx askDeleteSpan, y las líneas, askDeleteLines): la ventana queda entera — título, cuerpo que nombra y cuenta, peligro, y «Descargar mi libro primero» de salida amable — y el botón de peligro nace armado. El Archivo ya no importa ni pide el correo de la sesión. La puerta escrita queda con una sola casa, la cuenta (gates.tsx), y gana el cumplimiento que Oscar pidió en la misma orden: si el usuario usa un teclado que solo selecciona su correo, eso no cuenta — el correo se escribe letra por letra. El campo compartido de provider.tsx ahora rechaza todo salto de más de un carácter (pegar y soltar quedan anulados con preventDefault; borrar de golpe sí vale, porque no arma nada) y la ventana de la cuenta pinta su nota bajo el campo (words.ts «acct.typeNote» en los dos idiomas: «Escríbelo letra por letra: pegarlo o elegirlo del teclado no cuenta.»). La enseñanza vieja salió con la ola: el Manual (el tema de ocultar y eliminar: sum, what y bubble) y el guion de Folios (la escena m9-puerta) ya dicen la ley nueva. Banco de la ola (redfolios, flujo real): un período apartado sembrado como el de su captura (Banco, 0 movimientos, $0) abre su ventana sin ningún campo de correo y con «Eliminar para siempre» armado, en foto; la puerta de la cuenta no se puede fotografiar en el banco local (pide una sesión iniciada) y su prueba es la cerca. Cercas: captura928 (6 pruebas: el Archivo sin typeText en ningún camino, las dos ventanas con peligro y salida, la cuenta como única casa con su nota, la nota en los dos idiomas, el rechazo del salto y del pegado, y el Manual y el guion en la ley nueva) y la cerca histórica puerta-escrita re-fijada a la ley nueva por su dueño. Corrida completa sobre copia real del árbol: 5.117 pruebas · 5.087 pasan · 28 fallos adjudicados (los 26 de la base de la 927 — 24 preexistentes, la costura de captura447 y el sello de versión, que se estampa en la propia publicación — y 2 de esta ola: los pines de seleccion y de histwiring que fijaban la ley vieja, re-fijados a la ley nueva y re-probados en verde, 42/42) · 2 saltados · TSC 3, la base. Novedades menor 928, tema novedades.
+
+## 1.3.927 (Dec 18, 2026) — El escáner abre las fotos HEIC de la cámara, y nombra el formato que no abre
+
+La foto original de la cámara de Oscar es HEIC (20261217_185158.heic, 1,96 MB, 3000×4000, Galaxy S24 Ultra): ningún navegador de Android lo decodifica, así que la hoja moría muda antes de leer. Él mismo halló la salida: una captura de pantalla de la foto (un formato común) se leyó al instante, y pidió que el lector reconociera más formatos o al menos no se quedara callado. La cura tiene tres piezas. (1) El formato se huele por sus primeros bytes ANTES de la escalera de apertura (formatos.ts: sniffFormat, con las marcas de la familia HEIC, AVIF aparte porque el navegador sí lo abre, TIFF, y los comunes). (2) Lo que el navegador no abre y tiene decodificador en casa se convierte en el aparato a un JPEG común: HEIC con libheif en WebAssembly (heic2any, 1.351.840 bytes) y TIFF con UTIF.js (58.271) más pako (45.847) para sus páginas comprimidas — la puerta de convertidores que Oscar pidió al ver el HEIC («si este conversor puede también convertir otros archivos difíciles… estamos matando varios pájaros con el mismo tiro»): viven en public/decoders/, perezosos, fuera del precache (exclusión ^decoders$ en build.sh, verificada: precache 30 sin la carpeta) y con su propia caché del service worker («decoders-1») que sobrevive a las versiones. (3) El formato que aun así no abre viaja NOMBRADO en el resultado (fail: "format", failFormat) y la hoja lo dice con su salida: «Esa foto viene en formato HEIC, que el teléfono no puede abrir tal cual. Prueba con una captura de pantalla de la foto.» La lección cara de la ola quedó medida en el banco: la carpeta se llamaba «formatos», como el módulo formatos.ts, y el empaquetador reescribe todo `new URL("./<nombre>/", import.meta.url)` cuyo nombre coincide con un módulo hermano — la forma interpolada resolvió a «/undefined» y la estática al propio archivo emitido («formatos-<hash>.ts»); el decodificador se pedía a una dirección equivocada y nunca llegaba, con el fallo disfrazado de «el formato no abre». Renombrada la carpeta a «decoders», sin módulo hermano, la dirección llega intacta como las de ./ocr/ y ./ocr2/. Banco de la ola (red927, flujo real de Escanear, sin simulación: el Chromium del banco tampoco abre HEIC): un HEIC verdadero creado en esta caja desde el recibo R01 del corpus (207.985 bytes, marca heic, verificado con heif-dec) se lee entero — Mart Market $161.12, lector nuevo; el TIFF del mismo recibo (10.341.969 bytes) se convierte y se lee igual; el PNG del corpus y la foto MPO de Oscar ($50.01) sin regresión; un HEIC con la cabecera buena y el cuerpo podrido falla nombrado, con la captura ofrecida. Cerca: captura927, 6 pruebas (el olfato por marcas, la puerta de convertidores, el fallo nombrado en los dos idiomas, la exclusión del precache y la caché propia). Corrida completa sobre copia real del árbol: 5.110 pruebas · 5.082 pasan · 26 fallos adjudicados (24 preexistentes de la base — las sondas D, la ola 74 y la familia de reglas de tiempo —, la costura de captura447 y el sello de versión, que se estampa en la propia publicación) · 2 saltados · TSC 3, la base. Novedades menor 927, tema escanear.
+
+## 1.3.926 (Dec 18, 2026) — El escáner abre las fotos con dos fotos dentro (MPO)
+
+La foto que Oscar probó en su teléfono y que la hoja no pudo abrir es un archivo MPO: un solo archivo de 424.620 bytes que guarda dos fotos JPEG, con su segmento MPF; la primera foto termina en el byte 414.368 y detrás viene la segunda. Los caminos de apertura del teléfono rehúsan ese archivo entero, así que la lectura moría antes de que ningún lector viera el recibo. La reproducción quedó medida en el banco de la ola (~/workspace/faro-shots/red926, scan-926-scn.mjs): sin la cura y con la negativa del teléfono simulada, la hoja repite el fallo de Oscar palabra por palabra; con la cura, la misma foto se lee entera ($50.01, lector nuevo); sin simulación, sin regresión. La cura, en scanrun.ts: primaryJpegEnd camina la estructura del JPEG y halla el fin verdadero de la primera foto (saltando las cargas de los segmentos por su largo, así una miniatura dentro de un segmento no finge el final, y leyendo los datos de entropía hasta el EOI), primaryJpegSlice corta el archivo a esa primera foto, y draw() consulta el corte antes de las vías de apertura, así que el resto del flujo lee un JPEG común. Lo que no es JPEG no se corta. Cerca: captura926, 7/7 verde (el JPEG solo se declara entero, con segunda foto el final es el EOI de la primera, la miniatura EXIF no finge el final, lo que no es JPEG no se corta). TSC base 3. Novedades menor 926, tema escanear.
+
+## 1.3.925 (Dec 18, 2026) — La cabeza OÍDO entra a la puerta de la consulta
+
+La primera cabeza especializada del traslado vive en la app. La cabeza OÍDO (TF-IDF de palabra y de caracteres + regresión logística, cuatro clases: anotar, pregunta, fuera, relleno) se entrenó en casa sobre el material de práctica del frente de anotación, cayó en su primera medida sellada por un registro y entró ajustada con una cerca de forma sobre la familia que la tumbó (el enunciado de pago pasado sin verbo de anotar), con registros 0 contra el tope 1 en el sello del juez y acta ENTRA por unanimidad. Su puerto a la app es fiel al anotador medido: identidad probada sobre las 21.221 filas del material de práctica, con 0 votos distintos y 0 cercas distintas entre el puerto y la vía de datos. La cabeza vota solo en la puerta de la cascada de consulta, sobre el turno crudo, cuando la guarda de la forma de orden no disparó y no hay conversación ni pin vivos: su voto «anotar» deja el turno fuera de la consulta, en la hoja de apuntes, como la guarda; la abstención y el «no-anotar» dejan la cascada como siempre; la cabeza nunca escribe ni sirve cifra por sí misma. Sus pesos viajan como datos planos en un activo perezoso (cabeza-oido/pesos.json, byte a byte los medidos) fuera del paquete principal y fuera del precache: la caja los pide al abrir el Asesor y los guarda en memoria, y sin pesos la puerta se comporta como siempre. La superficie conjunta, medida en el evento contra el árbol de la 1.3.924 con el pronóstico escrito antes: en la pareja de anotación la participación de la consulta sobre las órdenes cae de 9 a 2 (la banda declarada era 5 a 9; cayó por el lado bueno y así se declara) y las no-órdenes quedan en 0 perdidas, 0 ganadas y 0 distintas; en el banco de campo el silencio pasa de 1.938 a 1.939 por una sola fila adjudicada («le presté 250 a un compañero», un hecho narrado sin forma de pregunta que recibía un veredicto de alcance y que la cabeza manda a la hoja de apuntes, su casa), sin filas distintas y sin malas de las tres clases. Batería completa: 4.880 pruebas, 4.855 pasan y 25 fallan, el conjunto preexistente intacto. Los dos filos de la cerca quedan nombrados como frontera en el acta (la protección por tallos cede ante «Metro» y ante «guardé»); no pesaron en el sello ni en la superficie conjunta.
+
+## 1.3.924 (Dec 18, 2026) — El re-lector compositivo: la Forma 1 del frente de consulta
+
+La pieza que cierra el retorno a casa del frente de consulta, construida sobre la base congelada de la 1.3.922 y rebasada sobre la viva: una lectura nueva al final de la capa, `lecRelector`, que compone la demanda del turno con las piscinas de siempre — el día nombrado, el extremo del período, cuánto fue a un nombre suelto, el acreedor con su saldo y lo pagado, a quién se le debe pagar, el fondo por su nombre con sus retiros y su falta contra la meta declarada, el origen de un ingreso, el total menos un ciudadano nombrado, el ahorro guardado a una fecha pasada, el detalle detrás de la cifra que la madre acaba de servir, la comparación sí/no entre dos meses, y la hija corta que hereda el corte entero de la madre servida. Cada riel cede donde su forma no es la suya: el ritmo del fondo, la conversión de moneda, el hecho narrado de la madre no contestada (la caja no guarda el turno sin respuesta; frontera declarada en el paquete, con sus 109 filas brutas medidas), y el juicio («¿me falta mucho o ya casi?») en la herencia. Medida en pareja sobre el banco de campo de 4.939 preguntas, con el corredor de la caja: silencio 1.995 → 1.938, 57 ganadas, 0 perdidas, 0 distintas, todas con dato y ninguna mala de las tres clases; el pronóstico declarado de 130 a 190 quedó refutado por abajo y así se declara (tercera pieza seguida que aterriza cerca de un tercio de su bruto: el banco corre sobre el libro de prueba y la masa dimensionada nombra ciudadanos de otros libros). El juez midió en sus superficies selladas: en el examen en hilo el silencio baja 88 → 86 sin que ninguna mala suba, y en el de consulta 10 filas salen del silencio con cifras del libro, ninguna a peor; acta ENTRA por unanimidad, y su adenda re-corrió las dos superficies sobre la huella cercada con salidas idénticas fila por fila (753 de 753 y 978 de 978).
+
+La cerca de anotación, corrida como adenda sobre la superficie ancha de práctica, cazó tres desenlaces malos de la pieza antes del viaje y los tres quedaron cercados en el mismo empuje: la comparación entre dos ciudadanos («más en comida que en gasolina») y la pregunta por la persona («¿quién gastó más?») ya no reciben la comparación de dos meses, y la forma de permiso («how much can I safely spend») ya no recibe lo gastado; la re-medida de esa superficie deja 79 respuestas nuevas desde el silencio, ninguna viva tocada y ninguna sospechosa. En Canon, la batería cazó el cuarto: ante «¿cuánto tiempo me alcanza lo que hay?» el riel del fondo servía el saldo en vez del tiempo que dura — la forma de duración cede entera en el riel, con costo cero medido en la pareja de campo (57 · 0 · 0 idéntica) y el banco contado de pares verde sin re-fijar su foto. La pieza suma líneas por su cuenta vía las piscinas, así que entra en el censo de agregadores de modos-ola12 como clase «movimiento», con su razón escrita. Huella del ask2 publicado: 3906cc03 (el bloque de la pieza, byte a byte el medido por el juez sobre su árbol). Batería completa en dos mitades seriadas: 4.880 · 4.855 pasan · 25 fallos · 0 saltados, y los 25 son el conjunto preexistente intacto (la desconfianza, el tiempo y la costura de captura447), con los dos fallos que la pieza traía — el banco de pares y la nota de novedades — curados y en verde. Novedades menor 924.
+
+## 1.3.923 (Dec 18, 2026) — Tus preguntas: el Asesor guarda sus respuestas
+
+La página nueva que Oscar asentó el 2026-12-18 por la mañana. Cada respuesta del Asesor queda registrada dentro del libro, tras el mismo candado y en la misma copia: la pregunta tal como se escribió, la respuesta tal como se dio, su fecha, la clave de la lectura que la produjo (familia, fuentes, período, filtro, compuesta de la propia maquinaria, nunca raspada del texto) y las cifras sobre las que se sostuvo. La página «Tus preguntas» se abre con el icono de historial en la cabecera de la caja: lista por días con las fijadas arriba, cada fila solo con pregunta y fecha; deslizar a la izquierda revela Fijar y Borrar, a la derecha pregunta de nuevo, y tocar abre el registro en su sitio con la respuesta entera y sus filas anchas. Preguntar de nuevo corre contra el libro de hoy, nace como registro nuevo y deja el eco debajo de la respuesta fresca: «ya preguntaste esto el…» con la respuesta de entonces y su puerta al registro exacto. La fijada enseña su cifra de cierre de entonces junto a la de hoy, con la misma lectura repetida; dentro del registro, la misma clave en varias fechas enseña la serie en lista llana. Buscar casa con las palabras de la pregunta y con el tema canónico de la familia, en los dos idiomas; Exportar baja lo filtrado como un documento legible. Gestionar guarda el plazo (para siempre, 7, 30 o 90 días; las fijadas nunca se limpian solas y la página cuenta lo que la limpieza cobró) y lleva la línea quieta con su puerta a Ajustes › Aprender: el registro y lo aprendido son dos memorias con su muro, en los dos sentidos. Borrar es total y deja solo una lápida sin contenido (día y cuenta), para que el olvido se distinga de lo nunca preguntado.
+
+La familia nueva «memoria» contesta las preguntas sobre lo ya dicho SOLO desde el registro, con la ley de la respuesta honesta y sus tres malas gemelas: cita la respuesta guardada con su pregunta y su fecha; si ese día hay varias candidatas, las presenta sin adivinar; si lo preguntado se borró o se limpió, dice «Eso ya no está en tus preguntas, así que no lo tengo»; si nunca se preguntó, «No me preguntaste nada el…». El registro certifica lo que el Asesor DIJO, nunca lo que era verdad. El trato social, los flujos meta y la propia memoria no se registran; «falta» sí, porque es la respuesta honesta. La puerta del registro entra al sistema único de puertas como tema del Manual («tus-preguntas», con su ficha tema→función y sus conteos), y la fuente «registro» de la familia memoria resuelve a ese tema. Cercas nuevas: captura923 (16: la captura desde el resultado final, lo no registrable, la lápida, la limpieza con fijadas exentas, la búsqueda por tema, la serie por clave, la puerta de forma isLedgerDeep y la familia memoria con su cerca negativa — «¿cuánto gasté ayer?» es del libro, no memoria). Las cercas de la casa que el nacimiento movió quedaron re-fijadas con su enmienda: captura385 y novedades346 (la grande más nueva), ventanas (el telón askrec-modal-back, centrado), modos-ola2 (ask-record.tsx exento por escrito), modos-ola19 (cuatro recetas clasificadas: la captura y el fijar/borrar guardados, la limpieza guardada, las dos escrituras planas de aterrizaje), modos-ola5/ola6/modos299/manualejemplos275 (el tema 388 y sus conteos). Banco de comportamiento sobre la app construida, de punta a punta: preguntar escribe el registro con su línea de enseñanza única; la recarga completa lo conserva (la prueba de persistencia de la casa); la memoria cita literal con su fecha; borrar vacía el registro, deja su lápida y la memoria pasa a decir «ya no está». Dos caídas del propio banco curadas en la ola: el panel abierto nacía bajo las acciones del desliz (la cáscara de la fila ahora acota el telón de acciones) y las cifras duplicaban piezas con puntos de figura (la captura desduplica por rótulo y cifra). Corrida red923b sobre copia fresca: suite 4.716 · 4.713 pasan · 2 fallos · 2 saltados · TSC 3 — los dos fallos adjudicados: captura447 (la costura preexistente nombrada) y 379-1 (una línea del tema nuevo pasaba de 50 palabras; curada en el árbol partiéndola, con su aislamiento en verde 4/4). El envoltorio corrió su juicio completo en tres pasadas, con manos distintas a la que construyó: la primera vistió la página con las piezas de la casa (la tarjeta de entrada del Manual para la promesa, la píldora de buscar, las puertas y las piezas de la respuesta, el rótulo de grupo de la búsqueda); la segunda, pedida por Oscar sobre su captura, compuso la promesa en dos líneas llenas sin viuda y dio a las tarjetas la luz interior de la casa; la tercera, con tres auditores y su rejuicio, curó la redundancia del panel abierto (la pregunta y la fecha viven en su fila, no se repiten), el borde de acento de la fijada nacido dentro del radio, los rótulos de grupo con una sola salida, la línea de Aprender como frase quieta con su puerta de la casa, el vacío sin controles sin oficio y sentado bajo las herramientas, y el documento de Exportar con su cabecera de la casa, la hora de cada registro y sus reglas de separación. Dos hallazgos del rejuicio quedaron rechazados con su evidencia: la ventana de borrar viste la .modal y los .btn globales de la casa, los mismos de todas sus confirmaciones. Veredicto final del rejuicio: las ocho superficies pasan en teléfono y tema oscuro. Novedades grande 923.
+
+## 1.3.922 (Dec 18, 2026) — La forma de orden
+
+El frente de anotación del traslado cierra con esta ola. Hasta la 921, un texto de orden («anota que pagué la luz», «guarda 200 en Viaje», «borra el gasto del taxi») que llegaba a la vía de consulta podía recibir como respuesta una lectura del libro — la historia de ese gasto, el juicio de si alcanzaba, la confirmación de un pago — como si hubiera sido una pregunta: la participación de la consulta sobre textos de orden medía 370 de 1.482 en el arnés del oído. La pieza es una sola guarda a la entrada de la cascada: si el turno dice ser una orden (el verbo en posición de mando tras el saludo y el por favor, el verbo con su clítico, la orden vestida de permiso, la continuación «y que…»), la vía de consulta cede y el turno queda para la puerta de orden de la caja. La guarda cede ella ante los signos y los tallos fuertes de pregunta, el gerundio, el marco «pon… en orden», el clítico bajo negación y la cola «a ver si». Medida del Constructor con la vara declarada: participación 370 → 9 (el residuo son enunciados pelados y prefacios conversados, las formas duras declaradas), no-órdenes con solo las 5 adjudicadas de 19.623 y ninguna respuesta verdadera perdida, campo intacto, borradores cero. Acta del juez: ENTRA, con sus superficies en cero exacto y el espécimen del permiso adjudicado frontera de la regla. Alza por unanimidad. Huella publicada ask2 4d558689. Corrida red922: typecheck con solo los 3 errores preexistentes ajenos; batería 4.880 · 4.856 pasan · 24 fallos = el conjunto preexistente nombrado (desconfianza 15, tiempo 8, captura447 1).
+
+## 1.3.921 (Dec 18, 2026) — Si no se lee, la hoja dice por qué
+
+Oscar probó la 920 en su teléfono con el mismo recibo y la hoja volvió a decir «No se leyó», sin nombrar lector y sin más explicación. La foto gigante equivalente a la de su cámara (3060×4080) se lee entera en el banco con el lector nuevo, y el archivo que él envió es un JPEG sano de 1536×2048: el mecanismo exacto de su teléfono no se reproduce desde esta máquina, y esta ola no finge lo contrario. Lo que sí se cura es lo que ese fallo dejó al desnudo: la lectura compartía un solo camino frágil para abrir la foto (un createImageBitmap y nada más) y un solo silencio para todos los fallos.
+
+La cura, en scanrun.ts: la apertura de la foto es una escalera de tres caminos (bitmap con orientación EXIF, bitmap sencillo, imagen sobre URL de objeto) y solo cuando los tres rehúsan la foto se declara inabrible; la lectura que muere se reintenta entera sobre una copia a 960 px (la mitad de memoria, legibilidad intacta en los bancos) antes de rendirse; y todo fallo total viaja en el resultado con su razón (`fail: "open" | "reader"`) en vez de caer como excepción en el silencio de la hoja. La hoja (receipt-scan.tsx) marca la foto fallida con su razón y la línea vacía la dice en llano, con tres caras distintas: «Faro no pudo abrir esa foto. Prueba con otra foto del recibo.», «Ningún lector pudo con esa foto. Prueba con otra, con más luz y el recibo plano.» y la de siempre para la foto leída sin montos. Bancos sobre la app construida: un archivo corrupto con extensión de imagen produce la primera cara, nombrada; la foto gigante y el recibo de Oscar se leen enteros con «Leído con el lector nuevo». captura921 clava la escalera, el reintento y las tres caras. La próxima captura que Oscar mande de un fallo traerá su diagnóstico en la propia hoja. Corrida red921: 4.697 pruebas, 4.694 pasan, 1 fallo nombrado (captura447, la costura conocida y ajena) y 2 saltados; TSC 3, la base. Publicada y verificada en vivo de primera mano: sw faro-1.3.921, precache 30/30, md5 vivos iguales a dist.
+
+## 1.3.920 (Dec 18, 2026) — El lector nuevo se queda, se anuncia y se nombra
+
+- Fallo de Oscar, con su recibo real en la mano (2026-12-18): abrió la app, vio las Novedades, probó el escáner nuevo y no vio señal de descarga alguna; el recibo no se leyó. Su foto, corrida aquí por el flujo publicado de la app, se lee entera: «Don Jediondo Sawgrass 1 · $50.01», comercio y total correctos. El motor sirve; en su teléfono nunca corrió. Tres defectos de entrega, medidos en el código: (1) los archivos de ./ocr2/ no tenían caché propia y caían en la caché de la generación, que cada actualización borra: la 917, la 918 y la 919 llegaron en una mañana y cada una tiró los 32 MB del lector, así que su «primer» escaneo era siempre el primero; (2) la descarga corría dentro de la misma llamada que la lectura, contra el reloj de 90 segundos, y perder esa carrera era silencioso; (3) cuando el lector nuevo no abría, el de respaldo leía sin decirlo, y la hoja no mostraba ni la descarga ni el cambio de lector.
+- La cura: sw.js da a ./ocr2/ su propia caché (ocr2-1), sin prefijo de generación, la misma forma que ./ocr/ tiene desde siempre (ocr-1), así que el lector se descarga una vez por teléfono y sobrevive a las actualizaciones. En scanrun, la apertura del motor sale del reloj de lectura: es una etapa propia («fetch») con su propio plazo de 300 segundos (ENGINE_LOAD_MS), y un plazo vencido no cancela la carga que sigue por debajo. Cada foto leída declara su lector (reader: new | backup) y si el nuevo no pudo abrirse (newFailed). La hoja de escaneo muestra «Descargando el lector nuevo» durante la etapa, y al terminar nombra el lector de cada foto: «Leído con el lector nuevo», «La foto N se leyó con el lector de respaldo», o el aviso con su puerta cuando la descarga falló: «El lector nuevo no pudo descargarse esta vez; esas fotos se leyeron con el lector de respaldo» con el botón «Descargar el lector nuevo y leerlas otra vez», que reintenta la descarga y relee esas fotos con el lector nuevo reemplazando sus borradores (las filas de recompensas de la primera lectura quedan como estaban).
+- Y el banco de esta misma ola cazó el defecto más hondo, que llevaba vivo desde la 917: ppocr leía la fábrica del motor del namespace del módulo importado (mod.__createPaddle), pero el paquete no exporta nada: la fábrica vive en el global (window.__createPaddle), como la página del banco la usaba. Resultado: la apertura rechazaba siempre y EL MOTOR NUEVO NUNCA CORRIÓ EN LA APP; cada escaneo «con el motor nuevo» de la 917 a la 919 fue en realidad el lector viejo, en silencio. Las lecturas de extremo a extremo de la 917 fueron verdaderas como borradores, pero las produjo Tesseract, no PP-OCRv6; la calidad del motor nuevo estaba probada solo en el banco suelto. La cura lee la fábrica del global y lo clava en captura920 para que no vuelva. Con la cura, el banco sobre la app publicada localmente lee el recibo real de Oscar («Don Jediondo Sawgrass 1 · $50.01») y el recibo largo inventado («Mart Market · $156.23») con la hoja diciendo «Leído con el lector nuevo», y la apertura suelta del motor dentro de la página viva contesta OK.
+- Espécimen: captura920.test.ts (6 pruebas) clava la caché propia en sw.js, la etapa fetch con su reloj, la apertura antes de la lectura, la lectura de la fábrica desde el global, la declaración del lector por foto y las líneas y la puerta de la hoja. captura916 recibió una enmienda declarada: su pin del arbitraje ahora cubre la línea que también asienta el lector ganador.
+- Corrida red920: 4.697 pruebas · 4.693 pasan · 2 fallos nombrados (captura447, la costura conocida que no es de esta ola; y el sello de versión del paquete sobre la copia congelada, artefacto que la propia publicación cura: el build-version vivo lee 1.3.920) · 2 saltadas · TSC 3 tras curar en la ola el error que la etapa nueva destapó en cards.tsx (su Item no conocía «fetch»; ahora lo conoce y su hoja también anuncia la descarga). Verificación en vivo de primera mano: sw faro-1.3.920, precache 30/30, md5 vivos iguales a dist (principal, CSS y el trozo del escáner), la caché ocr2-1 presente en el worker vivo y la lectura de la fábrica desde el global presente en el trozo vivo del escáner.
+
+## 1.3.919 (Dec 18, 2026) — La ayuda aterriza abriendo su sección
+
+- Fallo de Oscar, con sus fotos (2026-12-18): la ayuda mandaba a un ajuste y Faro contestaba «Eso no está visible en esta pantalla ahora mismo» en vez de abrirlo. La causa, medida en el código: Ajustes tiene dos capas, los grupos (La app, El libro, Aprender, El teléfono, Tus datos) y los pliegues dentro de cada grupo; un grupo plegado no monta sus pliegues, así que el pliegue ni existe en la pantalla. El oyente de saltos de Ajustes abría solo el pliegue, con una lista escrita a mano a la que le faltaban cinco asientos (asklearned, acerca, presentaciones, share, perfil), y nunca abría el grupo.
+- La cura no añade un mecanismo: el oyente pasa por la puerta entera de la casa, goToSetting, la misma que usa el buscador de ajustes: atiende solo asientos del registro SETTING_NAMES, abre el grupo por SETTING_CLUSTER, abre el pliegue, cuenta la visita y desliza hasta él, con la guarda de salida de Estructura heredada y una sola atención por puerta y ventana (FocusHost repite el aviso mientras la pantalla monta). La disculpa queda para lo que de verdad no está en la pantalla.
+- Prueba: captura918 (5 pruebas: la lista vieja fuera, la puerta y su mapa clavados, la atención única) y banco con toques reales sobre la app: con el grupo «Tus datos» plegado en su almacén, el salto a Cuenta abre el grupo y el pliegue, el contenido queda rendido y el texto de la disculpa no aparece en la página.
+- Los tres pines que la batería del Constructor dejó nombrados contra la 917 quedan curados en esta ola: novedades346 y captura385 re-fijan la grande más nueva a la 1.3.917 con su enmienda declarada (la corrida red917 corrió con el sello en 1.3.916 porque el número de la ola se movió a mitad de vuelo, y la expectativa vieja pasó por el tope), y modos293 re-apunta su pin de la lista jubilada a la puerta nueva. Los tres archivos, verdes: 24 de 24. La corrida de esta ola cazó un cuarto pin de la misma lista jubilada, en tarjeta-widget, re-apuntado a la misma puerta y verde en su re-corrida (8 de 8).
+- Corrida red919 sobre copia congelada del árbol: 4.691 pruebas, 4.686 pasan, 3 fallos nombrados (captura447, la costura conocida que no es de esta ola; el pin de tarjeta-widget ya curado arriba; y el sello del paquete contra sw.js, artefacto de la copia congelada que la propia construcción de publicación cura al estampar), 2 saltadas, TSC 3.
+- Novedades menor 919, en lenguaje de usuario.
+
+## 1.3.918 (Dec 18, 2026) — La cerca de edad del veredicto heredado
+
+El desenlace de una comparación heredada ya no contesta a las preguntas de edad. La medida del juez sobre el segundo empujón trajo un espécimen: tras una comparación de deudas, «¿cuál es la más vieja?» recibía la deuda más grande. La cerca excluye las formas de edad (vieja, antigua, primero, oldest, earliest) de la puerta del «cuál es más» de lecVeredicto: esa pregunta queda sin respuesta antes que con la equivocada. La evidencia: la pareja contra la viva 1.3.916 sale 0 ganadas, 0 perdidas, 0 distintas, y la pareja de la pieza contra su base sale idéntica a la aprobada; la sonda del espécimen reproduce el defecto sobre la base sin cerca y su silencio con la cerca, con la forma de tamaño intacta. La batería trae tres fallos nombrados de la ola 1.3.917 (los pines de Novedades de la entrada grande y el pliegue de Ajustes de modos293), adjudicados contra el árbol con esta pieza revertida: ya fallaban sin ella.
+
+## 1.3.917 (Dec 18, 2026) — El escáner cambia de motor
+
+- El lector de recibos de Escanear es desde hoy PP-OCRv6 tiny (PaddleOCR, su SDK oficial de JavaScript), otra generación de lector: corre entero en el teléfono, sin servidor y sin que ninguna foto salga del aparato, con los modelos y el runtime servidos desde ./ocr2/ y descargados solo a la primera escaneada (el paquete completo de la primera vez suma unos 32 MB: motor 11,0 MB, runtime 14,9 MB, modelos 6,3 MB; cada archivo queda bajo el techo medido de subida). Lo ordenó Oscar tras su veredicto de que el escáner seguía inepto en sus recibos reales.
+- La medida que lo sostiene: en el banco independiente de 190 imágenes reales (80 fotos de recibos), PaddleOCR halla el 95,1% de las palabras y el 94,8% en fotos de recibos; Tesseract halla el 67,5% y solo el 37,6% en recibos (en 24 de 80 fotos no devolvió nada). En el banco propio de 8 recibos inventados (limpios, foto dura inclinada, perspectiva, térmico desvanecido, recibo largo de letra pequeña), los tres lectores hallaron el total 8 de 8; el tiny no pierde contra el small en 7 de 8 y corre en una fracción de su tiempo, así que el tiny es el motor. La debilidad medida del SDK en mi banco fue mi propio ensamblado ingenuo de líneas, que desparejaba los montos en las fotos inclinadas; el texto reconocido venía completo 8 de 8.
+- La pieza: ppocr.ts nuevo, con el ensamblado de líneas por geometría (ángulo dominante por la mediana de los fragmentos, agrupado por la altura mediana, orden por el eje de la línea) clavado por captura916 (5 pruebas, entre ellas la foto inclinada que desparejaba). scanrun.ts intenta primero el motor nuevo sobre el lienzo en color; si devuelve líneas con montos, eso es la lectura y la pila vieja ni arranca. Si el motor nuevo falla, agota su tiempo o no halla montos, corre entera la escalera asentada de la 913 (PSM 6, PSM 3 como segunda hipótesis, rotaciones 90/270/180) y al final arbitra entre lo del motor nuevo y lo de la escalera por fuerza de lectura, como antes entre hipótesis. El escáner de estados de cuenta conserva el lector actual en esta ola; el cambio de motor es solo de Escanear.
+- Corrida red917 sobre la copia del árbol con la 916 ya dentro: suite 4.686 · 4.682 pasan · 2 fallos · 2 saltadas; TSC 3, la base. Los dos fallos nombrados: captura447 (la costura conocida, ajena a la ola) y novedades346 contra la primera forma de esta misma nota, curado en el viaje partiendo su punto en dos por idioma y reverificado verde (7 de 7). captura916 verde dentro del trozo 06 (42 de 42).
+- Novedades grande 917, en lenguaje de usuario, con la descarga de la primera vez declarada en su tamaño verdadero (unos 32 MB).
+- Cura cazada en la verificación en vivo de esta misma ola: la primera publicación llevaba la carpeta ./ocr2 listada en el precache (el generador de build.sh enumera la raíz de dist y ocr2 no estaba en su lista de exclusiones), y un 404 en cache.addAll habría impedido que el worker de la 917 activara en cualquier aparato, el mismo fallo de la 1.3.632. Curado el mismo día: ocr2 entra en las exclusiones de build.sh (fuente f0502ef), dist reconstruido con el precache en sus 30 entradas y el precache corregido publicado en main (df5b48b); barrido en vivo posterior: 30 de 30 en 200, md5 vivos iguales a dist, y los cinco archivos de ocr2 servidos en su tamaño exacto.
+- Prueba de extremo a extremo sobre la app publicada, con los archivos verificados en disco en la misma corrida (nombre, tamaño, PNG decodificable) y las verdades leídas de los artefactos: recibo-A «Mercado La Esquina · $542.25», la foto dura B2 «Pulperia Don Luis · $22.40» y el recibo en perspectiva E «Corner Store · $17.01», los tres con su borrador correcto. E es el recibo que el ensamblado ingenuo de mi banco resolvía mal ($2.28): el ensamblado por geometría lo resuelve en el flujo real.
+
+## 1.3.916 (Dec 18, 2026) — La ranura y el veredicto
+
+- El segundo empujón del frente de herencia de hilo, con el alza por unanimidad (acta del juez: ENTRA, custodia-examen-hilo/ACTA-CURA-RANURA.md). El contenido publicado es la huella medida e9027e27 sobre la base 1.3.915, con dos curas de tipo del viaje verificadas por re-medida idéntica: ask2 publicado fb1d589e.
+- La pieza (ask2.ts, capa de lecturas, fuentes lectura.ranura, lectura.veredicto y lectura.verifhilo): tres lecturas nuevas tras el complemento. La hija que cambia una ranura (el ciudadano, el período, «solo X», «sin contar Y») re-corre el corte de la madre con ese cambio y sirve el detalle detrás de su cifra; el veredicto desenlaza la comparación que la madre sirvió (la diferencia con su porcentaje, el cuál-es-más con su empate) solo desde las piezas que la madre ya puso sobre la mesa; la verificación contesta por formas cerradas (la mitad del fondo, el ya-tengo-algo, la familia). El tercer riel ensancha la cifra y el complemento (las formas inglesas del par del fondo, «cuanto me costo», el monto del pago nombrado). La ola trae además la cura cosmética de las fechas duplicadas («el el», «on on») en los rieles del primer empujón.
+- Medida del Constructor en pareja contra la base 1.3.915 (corredor de la caja): silencio 2.033 → 1.995, ganadas 38, perdidas 0, distintas 17 (las 17 son la cura cosmética); dos columnas: dato 38, honesto 0; tres malas en cero. Anotación de órdenes y de no-órdenes idénticas; cerca de pares idéntica. El juez: examen en hilo sin movimiento y sin daño, declarado por su composición; examen de 978 como daño, 8 filas desde el silencio con cifras del libro (dos especímenes de frontera nombrados en el acta). El pronóstico del Constructor (110 a 210 ganadas) quedó refutado y declarado: la ranura fácil ya la absorbían el seguimiento y el primer empujón sobre la base renovada, y el resto pide ranuras que el libro no resuelve o datos que el libro no lleva. Con este aterrizaje el frente de hilo cierra su territorio declarado.
+- La batería de Canon cazó lo de siempre y se curó en el viaje: los tipos de la familia heredada (la familia del convo es texto; se fija a BankFamilyId en las tres lecturas) y el registro de lecRanura en el censo de agregadores de modos-ola12. Batería final con doble revisión: 4.880 pruebas, 4.856 en verde y 24 fallos, el conjunto preexistente nombrado (sondas de desconfianza 15, sondas de tiempo 8, captura447 1); typecheck con solo los 3 errores preexistentes ajenos.
+
+## 1.3.915 (Dec 18, 2026) — La cifra y el complemento
+
+- El primer empujón del frente de herencia de hilo, con el alza por unanimidad (acta del juez: ENTRA, custodia-examen-hilo/ACTA-CURA-CIFRA.md). El contenido publicado es exactamente la huella medida: ask2 ff4998dc sobre la base 1.3.914 (9c2a0c27), verificado por md5 antes de construir.
+- La pieza (ask2.ts, capa de lecturas, fuentes lectura.cifra y lectura.complemento): dos lecturas nuevas tras el fragmento. Cuando el Asesor ya contestó y el usuario sigue con un «¿cuánto?» desnudo, la madre se re-pregunta por su número: el corte de la madre se re-deriva de su propio texto y se sirve por rieles (el extremo, la deuda nombrada, el extremo de la deuda, la categoría mayor, el evento, el flujo). Cuando la hija pide el otro lado («¿cuánto falta?», «¿cuánto llevo pagado?»), el par de la deuda con original sirve el lado pedido desde el libro, y el fondo sin meta declarada contesta con la respuesta honesta y su dato.
+- Tres cercas nacidas de la medida en pareja: la consistencia (la cifra servida tiene que ser una de las que la madre ya puso sobre la mesa; sin ella, la re-derivación servía el mes entero contra el día de la madre), la madre que dijo que no con el acreedor nombrado sin resolver (quien no está en el libro no recibe el total genérico por respuesta), y el evento de dos servicios no se sirve por uno solo.
+- Medida del Constructor en pareja contra la base 1.3.914 (corredor de la caja): silencio 2.086 → 2.033, ganadas 53, perdidas 0, distintas 0; dos columnas: dato 53, honesto 0; tres malas en cero. Anotación de órdenes y cerca de pares idénticas. El juez: examen en hilo 89 → 88 sin daño; examen de 978 como daño, 5 filas desde el silencio con las cifras verdaderas de la madre, cero a peor (dos nombradas en el acta como el borde de la cerca del acreedor). El pronóstico del Constructor (130 a 210 ganadas) quedó refutado y declarado: sobre la base renovada, la masa de los dos ejes ya estaba absorbida en gran parte por el seguimiento y la pieza honesta.
+- Viaje: el typecheck de Canon cazó la familia mal nombrada en las dos lecturas («deuda» no es BankFamilyId; la familia es «deudas»): corregida en el árbol y en Canon, la pareja del campo se re-midió idéntica (53, 0, 0) y el contenido publicado es ask2 48b752f5. La batería cazó además el registro que le faltaba a la pieza: lecCifra entró clasificada como agregador «movimiento» en el censo de modos-ola12, con su razón, como entró lecDerivada en su ola.
+- Batería con doble revisión: 4.880 pruebas, 4.856 pass, 24 fail = el conjunto preexistente nombrado (sondas de desconfianza 15, sondas de tiempo 8, captura447 1). La primera pasada cazó los dos defectos del viaje (el sello de versión, que nace en la construcción, y el registro del censo); la segunda, sobre el árbol final construido, salió limpia contra ese conjunto. Typecheck: solo los 3 errores preexistentes ajenos.
+
+## 1.3.914 (Dec 18, 2026) — La respuesta honesta
+
+- La primera pieza del frente de respuesta honesta, bajo la ley firmada por Oscar el 2026-12-17 (lo que no está en el libro se dice; el total no declarado no se inventa; la negativa falsa cuenta como mala). Viaja sobre la 1.3.913 con el alza por unanimidad (acta del juez: ENTRA, custodia-examen-hilo/ACTA-CURA-HONESTA.md). La huella que el juez midió y verificó es ask2 11f478a8; la batería de Canon cazó DOS defectos en ese contenido antes de publicar (el tramo numérico citado como deuda y el cobro servido como componente de una suma), las dos cercas entraron, el campo se re-midió idéntico (61 ganadas, 0 perdidas, 0 distintas) y el contenido publicado es ask2 9c2a0c27, con el juez avisado de la enmienda y su evidencia.
+- La pieza (ask2.ts, familia «falta», fuente lectura.honesta): lecHonesta como último asiento de la capa de lecturas — la ausencia se VERIFICA contra el libro por estructura (deudas por nombre en planDebts, préstamos dados en peopleOf, fondos de ahorro, conceptos de línea), nunca por extracción libre. Formas: el pendiente de cobro (genérico con su dato: la lista y el saldo; persona con forma de nombre que no está: honesto), el pendiente de pago (deuda nombrada ausente: honesto con el total verdadero al lado; genérico: el total), la meta numérica (falta = meta − guardado, o «ya lo pasaste»), la meta con fondo (lo guardado y la declaración de que la meta no está declarada), la meta sin fondo (honesto con el guardado total), los intereses (forma cerrada: el libro no los lleva como dato) y el acreedor ausente (forma cerrada: parentesco, jefe o don con nombre que ningún plan nombra). lecHerenciaHonesta, tras el fragmento: hereda solo negativas puras; y la cerca del fragmento: una madre honesta no tiene corte que heredar.
+- Lo que la pieza ya no hace, medido y cercado en su construcción: la forma general del objeto ausente murió dos veces (17 y 48 disparos con negativas falsas de sustancia: el gasto del domingo «no está», el crédito de la tarjeta «no está») y quedó cortada a las dos formas cerradas; el refrigerador, la escuela de la hija, el dentista y el Uber vuelven al silencio como conocimiento de frontera. Dos cercas nacieron de la anotación de habla real: el turno corto y solo (≤11 palabras, sin saludo) para las formas de ausencia, y la forma de persona en el cobro con nombre.
+- Medidas: campo en pareja contra la base 1.3.912 (corredor de la caja): silencio 2.147 → 2.086, ganadas 61, perdidas 0, distintas 0; dos columnas: acierto con dato 14, acierto honesto 47; tres malas: fabricación 0, otra pregunta 0, negativa falsa 0. Anotación: órdenes 0 flips; no-órdenes 120 flips, 0 perdidas, cero con nombre basura. El juez: examen en hilo chico por composición declarada (91 → 89, honesto 4 → 5, fabricación plana) y el examen de 978 como daño: 9 ganadas desde el silencio en las formas declaradas, cero a peor. Typecheck: los 3 errores preexistentes de siempre.
+- Las dos cercas de la batería, con su banco: (1) LA CERCA DEL TRAMO NUMÉRICO (pares-encargo4): «¿me faltan $315 para pagar?» y «¿todavía faltan C$ 31,000 por pagar?» dejaban un tramo que es la cola de la cifra («315», «000») y la forma de deuda ausente lo citaba como nombre de acreedor; un tramo sin letras no nombra a nadie y la forma cede. (2) LA CERCA DE LA SUMA (pares-contraste): «si sumo la cuenta, el efectivo y lo que me deben, ¿a cuánto llego?» pide el total de todo y el cobro es un componente; con verbo de sumar la forma de cobro cede entera. Re-medidas: el campo no se mueve (61/0/0) y pares-contraste vuelve exacto a su foto (171 · 6 · 15). Pares-encargo4 se re-fija con su nota escrita en el propio test: deriva previa medida con la pieza revertida (la foto venía vieja: bien 1.152 · mal 183 · sin 547) y 36 movimientos de la pieza adjudicados fila por fila (35 de meta a «mal» solo por la etiqueta de familia, con la cuenta o la ausencia correctas; 1 de falta a bien), foto nueva bien 1.153 · mal 218 · sin 511.
+- Batería Canon (la lista test:faro, en dos mitades seriadas, con la segunda revisión completa sobre el contenido final): 4.880 pruebas, 4.856 pasan, 24 fallan = el conjunto preexistente nombrado (sondas de desconfianza 15, sondas de tiempo 8, captura447 1).
+
+## 1.3.913 (Dec 18, 2026) — El escáner lee los recibos enteros
+
+- Fallo de Oscar (2026-12-18, con su foto de la hoja de revisión): un recibo legible termina en «No se leyó · No encontré montos. Prueba otra foto». La causa, medida en el banco con cinco imágenes inventadas corridas por el mismo motor y los mismos datos que la app (captura limpia, recibo limpio, foto fácil, foto dura con letra chica desvanecida y banda de sombra, captura oscura de suscripciones): el lector corría con la segmentación automática de página de Tesseract (PSM 3), que trata el recibo como una página de dos columnas: lee los nombres como un bloque y la columna de precios como otro, y parte los montos por la mitad («C$ 185.» en un bloque, «50» en otro). El parser trabaja renglón por renglón: ningún renglón traía un monto entero y la hoja se rendía. Con PSM 3: la captura limpia dio 0 montos (error de caracteres 51,2%), la foto dura dio 0 montos (34%), el recibo en inglés guardó los montos por suerte con el 44,1% de los caracteres revueltos. Con PSM 6 (un solo bloque uniforme): las cinco imágenes leen (0%, 0,7%, 13,5% con los 8 montos y el total, 0%, 0%) y más rápido. Los datos «best» de Tesseract quedan descartados con su medida: el núcleo WASM embarcado no los puede correr (falta DotProductSSE) y pesan unos 25 MB entre los dos idiomas.
+- La cura (scanrun.ts): la primera pasada de cada imagen lee en bloque uniforme (PSM 6); solo si no halla montos corre la pasada automática (PSM 3) como segunda hipótesis, gana la lectura más fuerte por la vara de siempre (readStrength: montos, luego letras) y el reintento por rotación (90/270/180, ola 337) gira la configuración ganadora. El lector de estados de cuenta (ocrrun.readImage) lee también en bloque uniforme: los estados son documentos de columnas y partían igual. Nada más cambia: mismo motor, mismos datos, mismo parser, mismas hojas.
+- Prueba de extremo a extremo en la app publicada, con dos fotos inventadas alimentadas por el flujo real de Escanear: la foto dura (térmica desvanecida, sombra, desenfoque) produce el borrador «Pulperia Don Luis · $22.40», y la captura limpia en español produce «Mercado La Esquina · $542.25»; comercio y total exactos en las dos. El «antes» de la foto dura está medido en el banco con la configuración vieja exacta del lector (0 montos, las líneas sin la columna de precios) y en la foto real de Oscar que abrió la ola. La cerca captura913 (3 pruebas) clava la configuración en el código para que no retroceda en silencio.
+- Batería de la casa (corrida red913, en dos tramos por un reinicio del servicio): 4.686 pruebas, 4.681 pasan, 3 fallan, 2 saltadas; los 3 fallos son preexistentes y nombrados (captura 447, la costura conocida desde la 1.3.901, y los dos de pares-encargo4, la mitad de 2 que la batería de la 1.3.912 ya reportaba). Typecheck: los 3 errores preexistentes de siempre. Los bancos de familias corrieron; su estado es el del frente de lecturas (esta ola no toca su grafo: ni scanrun ni ocrrun ni novedades entran en el corredor).
+
+## 1.3.912 (Dec 17, 2026) — El par de días
+
+- La pieza del par de días viaja sobre la 1.3.911, con el alza asentada por unanimidad (acta del juez: ENTRA). Dos bocas: (1) EL VEREDICTO en la comparación de dos cortes: el marcador comparativo oye la forma discontinua («¿gasté más en transporte hoy que ayer?», con la «q» del dictado por «que») y cuando el turno afirma una dirección la lectura la contesta, sí o no, con las dos cifras y la diferencia; «vendí/vendió/sold» entra en las marcas de ingreso. (2) LA VERIFICACIÓN DEL DÍA, lecDiaVerificado (fuente lectura.diaverificado): un día nombrado y la pregunta sin cuánto («¿ayer gasté en farmacia?», «did I buy groceries yesterday», «¿ayer cobré algo?») contesta sí con la cifra del día o no con la ausencia, que en un día pasado y cerrado es el hecho; de hoy solo sirve el sí. Cercas: cede ante el cuánto, ante la pregunta de fuente y ante el objeto sin ciudadano ni genérico; la cerca del objeto sin resolver vive solo en el veredicto, donde la afirmación hace el daño (en su forma ancha mató 5 filas del contrato medido de la pieza anterior y se estrechó con su medida).
+- El puerto excluye los dos bloques de etiqueta, que ya viven idénticos desde la 1.3.911; el contenido publicado es EXACTAMENTE la huella medida y verificada por el juez: ask2 d94ed518.
+- Medidas: campo 2.167 → 2.147 (20 ganadas, 0 perdidas, 7 distintas adjudicadas); anotación en cero en órdenes y sin perdidas en no-órdenes. Examen del juez (ACTA-CURA-PARDIAS): zona firme sin respuesta 470 → 469, acierto 128 → 129, fabricación quieta; la fila del miércoles verificada contra el libro (el 25 solo trae el pago Visa de $200; la ausencia de Food declarada es el hecho).
+- Batería Canon (la lista test:faro, en dos mitades seriadas): 4.880 pruebas, 4.854 pasan, 26 fallan = el conjunto preexistente de la 1.3.911, con las mismas mitades (2 y 24). Typecheck: los 3 errores preexistentes de siempre.
+
+## 1.3.911 (Dec 17, 2026) — La ola chica de las etiquetas
+
+- Solo los dos arreglos de etiqueta de lecDosCortes, viajados por su cuenta por orden del comandante (la pieza del par de días, que los trae dentro, sigue su curso con el juez). (1) El nombre del mes en las comparaciones de meses nombrados: mesDe indexaba MONTH_LABELS con el mes en base cero y la tabla se indexa por el número del mes («1»..«12»); la clave y la cifra siempre fueron las buenas, el nombre salía un mes atrás. (2) El ancla «anterior» de un día de semana nombrado: emparejaba el día con el día de antes bajo la etiqueta del mismo día de semana; ahora es el mismo día siete días atrás, con su etiqueta reconstruida con la fecha verdadera.
+- Medida en pareja con el corredor de la caja contra la 1.3.910: 0 ganadas, 0 perdidas, 3 filas distintas, todas del segundo arreglo (la primera cifra idéntica en las tres; la segunda pasa a ser la del día de semana verdadero, que era lo que la base nombraba mal). La prueba del primer arreglo viene de la anotación de la pieza del par de días: las etiquetas de mes corregidas con las cifras intactas. Puerto por parche de dos bloques; el contenido publicado es la huella medida del árbol de la ola, 3847396b.
+- Batería Canon (la lista test:faro, en dos mitades seriadas): 4.880 pruebas, 4.854 pasan, 26 fallan = el conjunto preexistente de la 1.3.910, con las mismas mitades (2 y 24). Typecheck: los 3 errores preexistentes de siempre.
+
+## 1.3.910 (Dec 17, 2026) — La comparación de dos cortes
+
+- El viaje de la pieza del frente de consulta asentada por unanimidad en la casa (acta del juez ACTA-CURA-DOSCORTES.md: ENTRA). La pieza trae una lectura a la capa, lecDosCortes: resuelve dos anclajes del mismo tipo (meses nombrados, la unidad en curso contra la anterior, pares de días, las semanas numeradas del mes), corre el mismo corte en los dos y sirve las dos cifras con su diferencia y el porcentaje cuando se pide; su rama de fragmento mina el texto de la madre cuando el turno solo pide «la diferencia». Su cerca de la unidad manda sobre periodOf: la unidad nombrada tiene que casar con el período resuelto, o la lectura cede (un semestre y un trimestre volvieron al silencio en su medida por esa cerca).
+- Medida del Constructor con el corredor de la caja sobre la base congelada de la 1.3.909: campo 2.187 → 2.167 (20 ganadas, 0 perdidas, 1 distinta adjudicada como mejora); anotación en cero en órdenes y sin perdidas en no-órdenes. Medida del juez sobre su examen: sin respuesta 473 → 470, acierto plano, frontera idéntica, con las 2 de fabricación mecánica adjudicadas en su acta como ruido de fechas de su contador. Puerto por parche sobre la 1.3.909 viva; el contenido publicado es la huella medida, 6a3a8dea.
+- Batería Canon (la lista test:faro, en dos mitades seriadas): 4.880 pruebas, 4.854 pasan, 26 fallan = el conjunto preexistente, idéntico al de la base de la 1.3.909 (pares-encargo4 2, sondas de desconfianza 15, sondas de tiempo 8, captura447 1), probado archivo por archivo sobre los dos archivos sospechosos contra la base congelada (19 pruebas, 9/10 en los dos árboles) y por mitades en el resto (2 y 24 en las dos corridas). La cuenta de la entrada de la 1.3.909 repartió ese conjunto con otros nombres; el conjunto mismo no se movió ni en esa ola ni en esta. Typecheck: los 3 errores preexistentes de siempre.
+
+## 1.3.909 (Dec 17, 2026) — La forma no oída que compone: el evento y el stock
+
+- El viaje de la pieza del frente de consulta asentada por unanimidad en la casa (acta del juez ACTA-CURA-FORMA.md: ENTRA). La pieza trae dos lecturas a la capa de la 1.3.904, medidas sobre la base congelada de la 1.3.907 y re-apoyadas sobre la 1.3.908 viva (cuyo ask2 era byte a byte el de la base): lecEvento sirve el monto del ciudadano-evento en el período («¿de cuánto fue el sueldo?», «how much was the paycheck»), con la fuente-evento buscada también por el concepto de la línea porque el sueldo vive como concepto sin categoría; lecStock sirve el guardado de hoy o del mes nombrado cuando la pregunta es por el tener («¿cuánto tengo ahorita?»), con sus bolsas, y cede ante cualquier verbo de movimiento en pasado (la cerca cazada en la cerca de pares: «how much have I sent/spent» es flujo, no stock). Una tercera lectura declarada, el detalle pedido, midió cero en todo el material medible y se retiró antes de entregar, por la regla de la casa; su forma queda declarada como conocimiento de frontera.
+- Medida del Constructor con el corredor de la caja: campo 2.223 → 2.187 (36 ganadas, 0 perdidas, 2 distintas adjudicadas como mejora); anotación en cero en órdenes y sin perdidas en no-órdenes. Medida del juez sobre su examen: sin respuesta 479 → 473, acierto 126 → 128 con la cifra de la clave, fabricación sin cambio, frontera idéntica. En el viaje, el typecheck cazó un conjunto vacuo de la pieza (una propiedad que no existe en las líneas del libro; allLines ya garantiza las líneas vivas): se quitó sin cambio de comportamiento, probado con la sonda del salario idéntica, y el contenido publicado (f439eb00) es el medido con esa sola corrección de tipos.
+- La ola paga la cola declarada de la 1.3.904: el censo §A de modos-ola12 registra lecDerivada con su clase y su razón, solo en el archivo de la prueba; la prueba del censo queda verde entera (74/74).
+- Batería Canon (la lista test:faro, en dos mitades seriadas): 4.881 pruebas, 4.856 pasan, 25 fallan = el conjunto preexistente nombrado menos el censo, ya curado (serie D de diálogos 4, regla de tiempo 2, captura 385 1, orden tras relato 1, novedades 17); ningún fallo nuevo. Typecheck: los 3 errores preexistentes de siempre.
+
+## 1.3.908 (Dec 17, 2026) — Escanear vuelve a abrir la cámara y la galería
+
+- Fallo de Oscar, con su foto del menú Cámara/Imágenes abierto sobre el selector de captura: «Ni la camara ni la galeria funcionan». La causa, probada en el banco con toques reales antes de tocar nada: el menú de Escanear vive en un portal con su velo (.scn-pop-scrim), y los guardianes de «toque fuera» del selector de captura y de la ventana rápida (pointerdown en captura sobre document, en screens.tsx) eximían las hojas completas (.scn-scrim) y las hojas de captura (.fit-scrim) pero no el velo del menú. El toque sobre Cámara o Imágenes caía primero en el pointerdown; el guardián lo leía como «fuera» y cerraba la hoja anfitriona, con el menú y la entrada de escaneo dentro, antes de que el click llegara al botón: el input de archivo nunca recibía su click y el selector del teléfono nunca abría. La traza del banco lo muestra tal cual: pointerdown sobre el botón, click re-apuntado a otro elemento, las dos capas cerradas. Con click sintético (sin pointerdown) el mismo camino sí disparaba el input, por eso el fallo solo se veía con el dedo. La cura sigue el precedente de la casa del 2026-12-13 (cuando .fit-scrim faltaba en la misma lista): las dos exenciones nombran también .scn-pop-scrim, y con ello quedan cubiertos todos los menús de ese velo dentro de esas hojas, no solo el de Escanear. Espécimen nuevo captura908 (3/3): el velo es el del menú, las dos exenciones lo nombran y conservan las anteriores, y el velo sigue cerrando solo cuando el toque cae en el velo mismo. La ola paga además una deuda ajena: el pin de captura385 quedó en la grande 1.3.902 cuando la 1.3.904 subió a grande, y vuelve a la verdad del árbol (cabeza 1.3.904) con su enmienda escrita; el archivo queda verde sin mover la serie.
+- Corrida red908 sobre copia del árbol (faro-908-build, versión estampada 1.3.908 por la vía del sello): suite 4.683 pruebas · 4.679 pasan · 2 fallan · 2 saltadas, por trozos 1139·0, 275·1, 648·0, 1125·1, 841·0·2, 616·0, 39·0 (el trozo 06 trae captura908 y captura902 verdes). Los 2 fallos son el conjunto preexistente nombrado: captura447 (la costura de la puerta sobre el par del árbol, documentada desde la 1.3.901) y modos-ola12 (el agregador lecDerivada sin clasificar, deuda de la capa de la 1.3.904 nombrada en la entrada de la 1.3.907); ninguno es de esta ola, que no toca el motor. TSC: 3, la base de siempre. Bancos leídos en su estado tras la 1.3.907 (reg 2.318 bien · 24 mal · 0 sin; for 612 · 6 · 0; quemado 326 · 546 · 58): sus movimientos contra la base de la 1.3.899 son de las olas 903–907 del frente de reglas; esta ola no puede mover ni una fila suya, y se prueba por el grafo de imports: ningún corredor ni lib del motor importa screens.tsx ni novedades.ts, los únicos archivos de producto que la ola toca.
+
+## 1.3.907 (Dec 17, 2026) — El Asesor sigue tu pregunta, también en corto
+
+- La pieza del fragmento del frente de consulta, con el alza asentada por unanimidad en la casa (Constructor, juez y comandante). El territorio se contó antes de construir sobre la base congelada de la 1.3.906: de los 2.319 silencios que la capa de lecturas dejó en el campo, 743 eran fragmentos con la madre viva (el turno anterior contesta y el fragmento moría). La lectura nueva, última en el despacho de la capa, re-deriva el corte de la madre desde su marco de conversación y lee el fragmento contra esa piscina en el eje que pide: la parte nombrada, el conteo, la fecha, el mismo corte en otro período y el corte sin una parte. Lleva sus cercas medidas: la forma «de X, Y fueron» solo se dice si Y está contenido en el corte de la madre; la piscina vacía en otro período nunca se sirve como negativa; la fecha cede cuando el fragmento pide un vencimiento. Medida del Constructor en pareja: campo 2.319 → 2.223 (96 ganadas, 0 perdidas, 0 distintas bajo la conducción exacta de la caja), anotación en cero en órdenes y no-órdenes, cerca de pares limpia. El juez repitió su medida con el corredor corregido al camino de la caja y adjudicó su cero como composición de su examen (de 137 madres vivas, 12 fragmentos traen forma de eje y caen en las cercas propias de la pieza); su voto fue sí bajo el precedente de la pregunta, con el hecho en la cara de su acta. Batería de Canon: 4.880 pruebas, 4.854 pasan y 26 fallan, el conjunto preexistente exacto; el fallo del censo §A sobre lecDerivada se verificó de primera mano sobre el árbol anterior al puerto: es deuda de la ola de la capa (1.3.904), no de esta pieza, y queda nombrada como tal.
+
+## 1.3.906 (Dec 17, 2026) — La exportación, con su fecha firme
+
+- La ola de la bomba de calendario de corazon1 D2, ordenada por el comandante del traslado al cerrar la 1.3.905. El territorio se declaró antes de construir, medido con la batería entera corrida bajo un reloj corrido +370 días: ninguna otra prueba de las 4.880 cambia de estado, así que la clase entera era un solo reloj sin fijar. Causa: buildSheets y buildPdfPages leían totalDebt() sin fecha, y totalDebt cae al reloj real; el fixture de corazon1 fija su TODAY en 2026-11-08 y su pago «futuro» del 2026-12-15 dejó de ser futuro el día en que el calendario lo alcanzó, y la exportación empezó a contarlo como pagado (la hoja decía 3970 contra los 4270 del totalDebt fijado). La cura es de las dos capas: la exportación acepta su hoy declarado (buildSheets y buildPdfPages, con el parámetro cosido hasta las dos llamadas de totalDebt; sin parámetro, el reloj real manda, byte a byte como antes en la app) y el fixture pasa su TODAY, con la disciplina escrita en la cabecera de corazon1: ninguna prueba depende del reloj real y toda fecha «futura» lo es contra el TODAY fijado. Medida: corazon1 16/16 con el reloj de hoy y 16/16 con el reloj corrido +370 días; batería entera 4.880 pruebas, 4.854 pasan y 26 fallan, el conjunto preexistente exacto anterior a la bomba. La ola paga además una deuda de la 904: la expectativa del anuncio de novedades346 nombraba la grande 1.3.902 y la grande de la 904 la dejó vieja; su enmienda escrita la pone en la 1.3.904 con la cadena extendida, y el archivo queda 7/7.
+
+## 1.3.905 (Dec 17, 2026) — Una palabra ya no detiene al Asesor
+
+- La cura del quiebre del motor, del frente del traslado, con el alza por unanimidad de la casa sobre la medida sellada del juez (acta en ~/workspace/auditoria-91k/custodia-examen-consulta/ACTA-CURA-QUIEBRE.md). Causa: normalizeEs indexa el mapa de voseo con las palabras del turno y el mapa, un objeto literal, heredaba de Object.prototype: la palabra «constructor» leía la función Object y normalizeEsWord moría en .replace, tumbando el motor entero en cualquier turno con esa palabra (pregunta, hecho u orden, en los dos idiomas). La cura es una sola declaración: el mapa nace sin prototipo (Object.create(null)), y ninguna lectura suya puede salir de sus seis entradas. En el examen del juez: 978 filas sin una sola excepción y cero filas movidas contra la 1.3.904; la fila de prueba pasa de morir con TypeError a contestar por deudas con las cifras del libro. En el campo: pareja idéntica de 4.939 filas y daño de anotación cero de 1.482 órdenes; el barrido de las 19.622 no-órdenes corre sin un solo fallo. Puerto por parche sobre el ask2 vivo, verificado por huella (e9b844be, gemelo del árbol medido); typecheck con solo los 3 errores preexistentes ajenos. Batería: 4.880 pruebas, 4.852 pasan y 28 fallan; los 26 del conjunto preexistente más los 2 de corazon1 (D2 y su vecino de totalDebt), adjudicados de primera mano: caen igual sobre el ask2 de la 1.3.904, son la bomba de calendario del fixture nombrada ya en la entrada de la 1.3.893 (su pago «futuro» del 2026-12-15 llegó y la exportación lee el hoy real), no de esta cura.
+
+## 1.3.904 (Dec 17, 2026) — El Asesor entiende muchas más de tus preguntas
+
+- La capa de lecturas del frente de consulta del traslado, con el alza por unanimidad de la casa (juez, Constructor y comandante) sobre la medida sellada del juez (acta en ~/workspace/auditoria-91k/custodia-examen-consulta/ACTA-CAPA-LECTURAS.md): un último asiento de la cascada que lee el turno contra el libro cuando cada familia ya cedió, con las clases del mapa de la demanda construido por las dos orillas. En el examen sellado del juez: sin respuesta 551 → 491 en su zona firme, aciertos 117 → 127, y 32 filas con contexto revividas porque su madre ahora contesta; la fabricación mecánica 18 → 26 quedó adjudicada por el juez como colas de la aritmética de la piscina (conteos y desgloses), con los totales canónicos verificados al centavo. En el campo de práctica: silencio 2.743 → 2.351, 392 ganadas y 0 perdidas con el mismo corredor en los dos árboles; daño de anotación cero de 1.482 órdenes.
+- El puerto a Canon fue por parches sobre el ask2 vivo (la pareja de la base resultó byte a byte la de Canon, comprobado por huella: el archivo portado es idéntico al medido, md5 a7d480ad tras el arreglo de tipos que el typecheck cazó). La doble revisión contra la batería de Canon estrechó la capa por el significado antes de publicar: el corte cede ante la factibilidad, el resto por pagar, la acumulación a una fecha, la quincena no resuelta, el período futuro y el cambio en el tiempo; la evaluación cede ante el pago nombrado con su monto; la parte cede ante el cambio; la proyección solo se abre con ritmo declarado o aporte con cadencia, y nunca sobre una deuda. Las dos fotos de pares llevan su enmienda escrita con su adjudicación frase por frase: pares-contraste 167·6·19 → 171·6·15 y pares-encargo4 1120·180·582 → 1146·180·556, todos los movimientos de silencio a bien y ningún mal nuevo en ninguna de las dos.
+- Batería de Canon: 4.880 pruebas, 4.854 pasan y 26 fallan, el conjunto preexistente exacto de la 1.3.903 (adjudicado de primera mano con la capa apagada y puesta sobre los archivos del conjunto). Typecheck: solo los 3 errores preexistentes de archivos que esta ola no toca. Novedades grande 904.
+
+## 1.3.903 (Dec 17, 2026) — El Asesor tampoco anota tus preguntas con signo, ni dos veces sus propias cifras
+
+- El frente de reglas del traslado, con la medida doble del juez (ENTRA en los dos pasos de la cadena; acta en ~/workspace/auditoria-91k/salidas-cura-dialogo/ACTA-MEDIDA-DOBLE.md): las dos piezas que quedaban del residuo de escrituras falsas de la 901, portadas a mano sobre este árbol (relato 96fd1b4e). La pregunta CON signo: la cerca de forma de la 901 cubre ahora también la cláusula que trae «?» o «¿», con una sola exención cerrada, el pedido de cortesía de anotación («¿me guardás los 1,100 que me pagó mi primo?», «can i have 14 added for parking?», «will you record a deposit?»), que sigue asentando como la orden que es; una guarda dentro de la exención niega el pedido a toda cláusula con palabra interrogativa («¿Anoté en alguna parte cuánto le presté a don Ramiro?» es una pregunta, no una orden). La cifra citada: la cláusula que le atribuye la cifra al propio Asesor («dijiste que gasté 3,090», «esa cifra de 642 que me acabas de dar», «que me dio» sin dador nombrado) cae a la consulta y ya no duplica en el libro lo que el Asesor contó una vez; cuando una persona da («que me dio mi hija»), el hecho es real y no se toca.
+- La medida: territorio declarado antes de construir (185 filas de la pregunta con signo en material de no-orden; la cola de pregunta en otra cláusula declaró CERO construible, porque su masa es el hecho verdadero que la doctrina manda asentar, y quedó asentada con su cero en el LEEME del movimiento). Medida en pareja sobre el campo entero: fondo de órdenes con CERO cambios en los dos pasos; 93 escrituras falsas muertas por la pregunta con signo y 7 por la cifra citada; 916 y 29 cláusulas bajan de ask a la consulta; borradores nuevos, cero. El juez midió cero exacto en bancos, examen y regresiones en los dos pasos de la cadena.
+- Batería de Canon: 4.880 pruebas, 4.854 pasan y 26 fallan, adjudicados de primera mano como en la 901: el conjunto exacto de archivos con fallos (sondas de cálculo y de tiempo de logico50, captura447, corazon1 y version) cae idéntico, 26 de 83, con las cercas nuevas apagadas y con ellas puestas; 24 son preexistentes y 2 el sello de versión que la compilación estampa. Novedades menor 903.
+
+## 1.3.902 (Dec 17, 2026) — El Asesor te saluda por tu nombre
+
+- Orden de Oscar (2026-12-17, con su captura): escribió «Buenos días.» y el Asesor contestó sin su nombre. La auditoría de los asientos del nombre encontró el saludo de apertura ya nombrado desde la 1.3.535 y tres huecos: la respuesta conversacional a un saludo, el saludo que precede a una pregunta real, y la primera despedida. La forma asentada por Oscar: el nombre va tejido dentro del saludo, con admiración — «¡Buenos días, Oscar! ¿En qué te ayudo?» — y en la despedida sin admiración («Hasta luego, Oscar.»). Cada clase gasta el nombre una sola vez por conversación: donde una persona lo diría, nunca como muletilla. Quedan fuera a propósito quetal, estamos, celebración y las fiestas, donde el nombre sobra o la forma ya trae su calor.
+- La costura vive en la presentación (la caja), nunca en el motor: el nombre registrado se teje sobre la línea social ya elegida con dos funciones cerradas en social.ts (weaveGreetingName / weaveFarewellName), con listas cerradas de cabezas de saludo y de despedida en español e inglés; la cola tras la cabeza («aquí estoy», «qué bueno que vienes») pasa a ser su propia oración tras el nombre. El saludo de apertura y la presentación por nombre (greetCallLine) toman la misma forma con admiración. La ontología del trato crece sin tocar lo medido: el repertorio de FORMS se amplió SOLO con formas añadidas al final de cada lista (hola 5→7, días/tardes/noches/buenas 3→5, quetal/estamos 4→5, despedida 4→6, celebración/disculpa/cuidate 3→4, cumple/navidad/año nuevo 2→3, en español e inglés), de modo que ninguna forma asentada cambia de índice ni de veredicto, y la detección aprende tres saludos más («saludos», «muy buenas», «good day»). El motor, la cabeza del traslado, los exámenes sellados y los especímenes de banco quedan intactos: los bancos cierran idénticos a la 899.
+- Hallazgo de la ola, medido de primera mano: la 901 viva se construyó desde el par del ÁRBOL (relato e27e5e64, con el literal de la continuación de órdenes que solo el árbol trae), mientras la rama source guardaba todavía el par de la 893 (relato 66685615, ask-box 0565ab82). La 902 se publica desde el árbol tal como está y su commit de fuente incluye relato.ts y ask-box.tsx, con lo que la rama queda sanada y el par publicado pasa a ser relato e27e5e64 y ask-box 358db35f. Copias de los dos pares en ~/workspace/faro-902/.
+- Corrida completa (red902, sobre el par del árbol): suite 4.680 pruebas, 4.675 pasan, 2 saltadas y 3 fallos adjudicados: captura379-1 era de esta ola (la punta del Manual sobre el nombre pasó la cerca de 50 palabras; acortada y verde en su pasada aislada, 4 de 4), captura447 cae sobre la base del árbol por el reorden de la costura de la 900/901 y pasa 5 de 5 sobre la base publicada de la 899 (preexistente, ya nombrado entre los 24 de la 901), y corazon1 D2 es la bomba de calendario conocida del fixture. tsc 3 (la base). Bancos idénticos a la 899: regresión 2.341·1·0 (el 1 es YP-08, preexistente), formas 618·0·0, quemado 335·529·66. El espécimen nuevo captura902 (9 pruebas) fija la forma exacta de Oscar en los dos idiomas, el tejido sin artefactos sobre todas las formas de saludo, la despedida tejida, los casos nulos y las formas asentadas en su índice. Novedades grande 902. La foto del banco no puede mostrar el nombre (en local no hay cuenta y el nombre registrado es nulo): la vía nombrada queda probada por captura902 y por la prueba de la costura en la caja; el banco sí muestra la respuesta social y el anuncio de Novedades.
+
+## 1.3.901 (Dec 17, 2026) — El Asesor ya no anota tus preguntas como si fueran hechos
+
+- El frente de las reglas del traslado, con el ENTRA del juez bajo la regla de entrada: la cura de la pregunta sin signo construida por el Constructor en ~/workspace/traslado/frente-reglas/cura-pregunta (LEEME-CORREDOR-PREGUNTA-SIN-SIGNO.md), portada a mano sobre este árbol (relato e27e5e64). Una cerca de forma al abrir la vuelta de cláusulas: la cláusula cuya forma es pregunta sin signo (la palabra interrogativa «cuánto» y su familia, «quién» y «cuál» en su cabeza, el «how» inglés, los marcos «quiero saber», «dime», «me alcanza», «llego a») o condicional («si guardo...», «pero si ahorro...») no deja borrador en ninguna puerta; su lectura es la consulta. La cerca es por cláusula: el hecho dicho junto a una pregunta sigue asentando («gasté 200 en el mercado, ¿cuánto llevo este mes?» anota los 200).
+- La medida: el censo del Constructor sobre el campo entero contó 655 filas de no-orden con borrador, con la pregunta que escribe como familia mayor (~580); la medida en pareja de la cura mató 172 escrituras falsas con pérdidas en material de orden en cero (la pasada ancha cazó 19, los pedidos de cortesía con signo y «la remesa que me llegó», y la cerca quedó en la forma sin signo y los marcos enteros, con la razón escrita en el código). El juez midió ENTRA: cero escrituras nuevas y cero daño en bancos, examen y regresiones, con el cambio de ruta visible en el examen (el pide en no-hechos baja de 10 a 6); acta en ~/workspace/auditoria-91k/salidas-cura-pregunta/ACTA-MEDIDA-PREGUNTA.md. El residuo queda nombrado en el LEEME: la pregunta con signo por las puertas sin cerca (préstamo y precio), el hecho con cola de pregunta en otra cláusula y el diálogo con el Asesor.
+- Batería de Canon: 4.880 pruebas, 4.854 pasan y 26 fallan, adjudicados de primera mano: 24 son preexistentes (las sondas de cálculo y de tiempo de logico50, captura447, la cascada de la orden y el total de deudas caen idénticos con la cerca apagada, probado en esta ola) y 2 son el sello de versión, que la compilación estampa. Verificado en vivo: sw faro-1.3.901, precache 30/30 idéntico al dist byte a byte. Novedades menor 901.
+
+## 1.3.900 (Dec 16, 2026) — El Asesor entiende más formas de anotar
+
+- El frente de las reglas del traslado, con el alza unánime de la casa (juez, Constructor y comandante) bajo la regla de entrada: la cura de la anotación construida por el Constructor en ~/workspace/traslado/frente-reglas/cura-anotacion (LEEME-CORREDOR-CURA-ANOTACION.md), portada a mano sobre este árbol. Movimiento 1: la cláusula encabezada por un verbo de anotación en cualquier persona y registro («anote un gasto de 800», «registre un pago», «log $40 gas», «anotame 450 de flete») ya no calla entera: la puerta fija el lado que la cláusula misma nombra (el sustantivo de lado, el destino de ahorro, la tarjeta) y la desnuda entra cercada por la forma contraria (sin las marcas del cálculo, la hipótesis o la valuación, sin la forma que fija una meta y sin la deuda declarada). Movimiento 2: la petición cortés en siete marcos cerrados («¿me anotás 52 de la óptica?», «can I get 10.50 logged for lunch») se reescribe a la anotación que pide antes de parsear. El paradigma entero de la anotación entró además al conjunto de palabras que jamás son concepto: «registra un pago de 145» ya no asienta el concepto «Registra», y la cláusula sin concepto pregunta de qué fue.
+- La fila A178, nombrada: la primera medida del juez detuvo la cura porque «ponelos en la Visa del ciclo: los 156» (clave abono-tarjeta) salía como gasto; la enmienda asentó la doctrina de la casa en la puerta (la plata puesta sobre una tarjeta nombrada es la puerta del abono) y la re-medida la verificó en su medidor: banco 33 con aciertos 30 a 31, falsas 4 a 4 y escrituras nuevas cero; banco 32, examen sellado de 656 y regresiones idénticos (actas en ~/workspace/auditoria-91k/salidas-cura-anotacion/ y salidas-cura-anotacion2/). En el puerto, la batería de Canon cazó una forma hermana: «guardé 200» salía como gasto blanco y la octava pieza lo reclama para la puerta del mover; la cerca del mover desnudo entró en la misma ola y «guardé 200» pregunta el lado que falta. Batería de la familia del relato en Canon: 195 de 195; en el árbol medido, 135 de 135. La ganancia de participación medida por el Constructor en su campo: +180 filas de órdenes, con el fondo limpio de no-órdenes sin un solo borrador nuevo; el juez asienta que sus bancos no confirman ni refutan esa ganancia porque el territorio apenas vive en ellos. Novedades menor 900.
+
+## 1.3.899 (Dec 16, 2026) — Las páginas legales, en tu idioma y con su forma
+- La caza de envoltorio de las páginas legales de la línea Inspiration, con el visto de Oscar (acta en ~/workspace/faro-legales/CAZA-LEGALES.md), cotejada por esta línea contra el acta antes de publicar: seis archivos, un idioma por página, con los enlaces internos dentro del mismo idioma y la app eligiendo el archivo por el idioma vigente; la nota interna amarilla fuera de las tres páginas (cero rastros en el origen; los del dist viejo los barre esta publicación); las páginas vestidas con su placa, su bandeja de datos y las píldoras al pie; el menú legal de Cuenta en tres filas con icono y flecha, y la fuga de esas filas a la cabecera cerrada con su regla. La fecha de las políticas es la de publicación de esta versión, 16 de diciembre de 2026.
+- Los marcadores [NOMBRE LEGAL DEL RESPONSABLE] y [CORREO DE CONTACTO], con sus gemelos en inglés, siguen en las páginas: es la decisión pendiente de Oscar desde el 2026-12-11 y no se inventó ninguno. Cuando los dé, entran en las seis páginas en una pasada.
+- La aguja de la serie de grandes (captura385 y novedades346) se movió en la misma ola a 1.3.899, con la lección de la 897 escrita: la aguja se mueve con la ola, no en la siguiente.
+- Corrida completa sobre la copia sellada en 1.3.899: suite 4.648 con el único fallo adjudicado de siempre (la bomba de calendario de corazon1 D2), tsc 3, regresión 2.341·1·0, formas 618·0·0, quemado 335·529·66. Fuente 43e454f. Verificado en vivo: sw faro-1.3.899, precache 30/30, árbol igual al dist (55 archivos, con las tres páginas nuevas en inglés), y la página viva de privacidad en inglés responde 200, sin la nota interna y con su fecha del 16 de diciembre de 2026. En el banco local las filas legales no se fotografían porque viven en el botón de usuario, que sin cuenta no existe; su medida quedó en el acta de la línea.
+
+## 1.3.898 (Dec 16, 2026) — Las Novedades, en palabras de cualquier usuario
+- Fallo de Oscar con la captura de la nota de la 897 en su teléfono: el texto hablaba en lenguaje interno («la caza de envoltorio pasó por todo Ajustes», «la nota de la casa») y un usuario futuro no sabe de qué se habla; las Novedades no son solo para él, son para los usuarios en general. Regla asentada: las notas se escriben en lenguaje llano, qué cambió y para qué sirve, sin vocabulario de nuestro trabajo.
+- Esta ola reescribe la nota de la 897 en ese lenguaje («Ajustes más claros, sin textos repetidos») y trae la suya propia, menor, que declara la regla. Oscar amplió la regla el mismo día: vale para las Novedades de cualquier forma de trabajo, leídas para una tercera persona, concisas, precisas y claras, para que el usuario las lea y no quede texto colgado. Ningún cambio de código fuera de novedades.ts.
+- Corrida completa sobre la copia sellada en 1.3.898: suite 4.648 con el único fallo adjudicado de siempre (la bomba de calendario de corazon1 D2), tsc 3, regresión 2.341·1·0, formas 618·0·0, quemado 335·529·66. Fuente 43064c6. Verificado en vivo: sw faro-1.3.898, precache 30/30, árbol igual al dist; al ojo en el banco, el anuncio muestra la nota de la 897 ya en lenguaje llano.
+
+## 1.3.897 (Dec 16, 2026) — La caza de envoltorio pasa por todo Ajustes
+- Orden de Oscar a la línea Inspiration («Hay varios espacios nuevos en ajustes que requieren ley de envoltorio. Cásalos.») y paquete aplicado en el árbol con su visto del 2026-12-16; el acta entera vive en ~/workspace/faro-ajustes/CAZA-AJUSTES.md. Esta publicación lo lleva a Canon tras la doble revisión de la casa: cada pieza cotejada contra el acta en el código, una por una, de primera mano.
+- Las doce piezas: fuera el párrafo de Moneda invitada que repetía su subtítulo, fuera la intro del Libro compartido y la nota repetida de «Lo que tu Asesor ha aprendido» (queda «Nunca aprende cifras.»); las fechas de Copias se componen en un renglón en tarjeta y lista y la tarjeta sin copia dice «Sin copia»; el subtítulo de Avisos de pagos se acorta y ya no lo come el interruptor; CYBERPUNK cabe en su baldosa del tablero; la Tasa manual gana rótulo con su (?) y botón «Guardar» en el mismo renglón, con la rejilla que la invitada hereda; los vacíos de Novedades y del Widget visten la Note de la casa; Cuenta gana el icono de huella y Perfil conserva la persona; Acerca de pierde la versión repetida; y el subtítulo de Perfil sigue al asiento (fallo de Oscar, regla 6 de la ley): sin cuenta dice «Tu registro», con cuenta el completo.
+- Corrida completa sobre la copia asentada: suite 4.648 con dos fallos adjudicados (la bomba de calendario de corazon1 D2, ajena y ya nombrada en la 893, y captura385, que clava la cabeza de la serie de grandes: la 896 había nacido grande sin mover la aguja y el sello rezagado de su copia lo tapó; esta ola la deja en 1.3.897 con la 896 y la 897 narradas en la cadena, y novedades346 con la misma aguja — corridos aislados con el sello en 897, los tres archivos pasan), tsc 3, regresión 2.341·1·0, formas 618·0·0, quemado 335·529·66. Al ojo en el banco: el subtítulo de Perfil sin cuenta dice «Tu registro» y Copias lee su fecha en un renglón con «Sin copia» en la nube. Fuente 49ab323. Verificado en vivo: sw faro-1.3.897, precache 30/30, árbol igual al dist.
+
+## 1.3.896 (Dec 16, 2026) — Los nombres tienen su tarjeta: Perfil abre Tus datos
+- Orden de Oscar desde su captura: los nombres del usuario y del Asesor vivían al fondo del pliegue Cuenta, bajo cerrar sesión y eliminar cuenta. Su veredicto sobre la primera forma (una tarjeta suelta «Tú y tu Asesor» abriendo Ajustes): requiere un nombre más profesional y la tarjeta carece de ley de envoltorio. La forma asentada es suya: «Que debe estar en tus datos. En su propia tarjeta.»
+- Perfil nace como tarjeta propia en Tus datos y abre la categoría por su orden final: Perfil, Cuenta, El libro compartido, Copias de seguridad. Dentro viven las dos filas de nombres y el registro, los mismos componentes, con sus datos en la cuenta como siempre: lo que se mueve es la puerta. Datos de ejemplo sale de Tus datos y cierra la primera categoría, «La app»: el ejemplo no es un dato suyo.
+- Los punteros se mudan con la casa: el Manual (temas «nombre» y «registro-persona», su «go» y sus textos) y el mapa del Asesor (account.name) nombran Ajustes → Tus datos → Perfil; Perfil entra en el mapa de navegación de Ajustes con su puerta account.name. Novedades grande, como manda su fallo para lo que él pide.
+- Corrida completa sobre la copia asentada: suite 4.648 con dos fallos adjudicados (la bomba de calendario de corazon1 D2, ajena y ya nombrada en la 893, y version.test.ts, que cayó porque la copia de la corrida no llevaba el estampado que build.sh pone al construir; estampada la copia, pasa 3 de 3, y la publicación construye en el árbol con su estampado), tsc 3, regresión 2.341·1·0, formas 618·0·0, quemado 335·529·66. La regresión trae una enmienda con fallo de Oscar: FM-05 clavaba la casa vieja del nombre («Ajustes → Cuenta») y su cifra se enmendó a la casa nueva («Ajustes → Tus datos → Perfil») con su orden escrita en la sustancia; el banco faro-mismo, corrido aislado con la enmienda, pasa 35 de 35. Fuente efdf206. Verificado en vivo: sw faro-1.3.896, precache 30/30, árbol igual al dist.
+
+## 1.3.895 (Dec 15, 2026) — El Asesor contesta la pregunta que le hacen: dónde no hay puerta, lo dice
+- Captura de Oscar en su teléfono: preguntó «¿Dónde reinicio mi libro?» y el Asesor le cambió la pregunta: la cascada no tenía puerta para el reinicio y callaba, y al callar el oído del teléfono contestaba la pregunta canónica de la familia faro-mismo («Entendí: Faro mismo: dónde se ve y cómo se hace»). La clase es la de las preguntas de lugar: dónde se cambia un ajuste, dónde se encuentra qué.
+- La cura vive en la tabla cerrada de tareas de faro-mismo (casaHowTo72), con dos entradas nuevas y su verdad negativa: el libro no tiene botón de reinicio (Faro no vacía un libro desde dentro) y la puerta de empezar de cero es Ajustes → Cuenta → Eliminar cuenta, con la descarga del libro antes de confirmar; el ejemplo sí se reinicia, con «Reiniciar ejemplo». La segunda entrada da la casa de la Papelera (Ajustes, su propio pliegue), que caía en el mismo silencio, y su entrada nace también en el mapa de funciones (ajustes.papelera), que no la había aprendido. La marca de la puerta aprende «where» en inglés, que no estaba: las preguntas de lugar en inglés no abrían la tabla.
+- Cercas: la forma «empezar de cero» con tarjetas nombradas cede entera (ese cero es el de las tarjetas, que quita las sugeridas), borrar una línea no es borrar el libro, y el dinero no se mueve. Banco nuevo captura895: 4 de 4. En la superficie real, la pregunta de Oscar recibe su respuesta misma, sin «Entendí» cambiado (foto en ~/workspace/faro-895/banco/asesor-895.png).
+- Corrida completa sobre la copia asentada: suite 4.648 con dos fallos adjudicados (la bomba de calendario de corazon1 D2, ajena y ya nombrada en la 893, y el censo del mapa de modos-ola29, que clavaba 39 entradas y se enmendó a 40 con el nacimiento de «ajustes.papelera» escrito al lado; su rerun aislado pasa 22 de 22), tsc 3, regresión 2.341·1·0, formas 618·0·0, quemado 335·529·66. Fuente 4b71a1c. Verificado en vivo: sw faro-1.3.895, precache 30/30, árbol igual al dist.
+
+## 1.3.892 — 2026-12-14
+
+La ola de la redundancia en Novedades, por fallo de Oscar desde su teléfono: la tarjeta del resumen de la 891 se leía «La app corre más ligera» en el título y «La app corre más ligera.» en el punto. La causa estaba en summaryFor (novedades.ts): el punto de un tramo sin grandes se compone uniendo los títulos de las menores, y con una sola menor en el tramo el punto es el título mismo, palabra por palabra; era además el caso más común, porque quien abre la app en cada versión ve tramos de una. Una cerca vieja (novedades-resumen.test.ts, de la 533) clavaba ese punto repetido como esperado; queda enmendada con el fallo escrito al lado, como manda la casa cuando Oscar revierte una doctrina. La cura: con una sola menor, el punto es el primer punto verdadero de la nota (si ese repitiera el título, el siguiente que no lo repita), y en cualquier tramo, si el punto compuesto quedara igual al título, manda el primer punto verdadero de la nota más nueva. El título no cambia: sigue nombrando el tema, y la versión sigue viviendo solo en el encabezado. Nace además una cerca general que recorre todos los tramos de una sola menor del archivo real y exige que punto y título difieran en los dos idiomas, para que ninguna nota futura reintroduzca la repetición. Fuente 4537d95. Verificado en vivo: sw faro-1.3.892, precache 30/30.
+
+## 1.3.891 — 2026-12-14
+
+La ola del hielo, por fallo de Oscar: «cuando entro al asesor, la aplicación se frisa claramente». Medido antes de tocar, con perfil de CPU sobre el banco (libro chico y libro grande de 490 líneas y 14 meses; el costo no crecía con el libro): la entrada al Asesor quemaba unos 3,7 segundos de hilo principal en la ventana de entrada, y el culpable mayor no era el Asesor sino el lazo del cromo de shell.tsx: su paso de desliz corre por cuadro mientras la pantalla se monta, y cada paso leía geometría (scrollY, offsetHeight, getComputedStyle, matchMedia recién creado) y escribía variables y transformaciones en la raíz, forzando layout y recálculo de estilo del documento entero contra un árbol a medio construir, cuadro tras cuadro. Con el lazo apagado en un experimento de banco, la ventana respiraba (reposo 1.758 ms contra 691). La cura conserva el desliz y su ley entera: las medidas de cabecera y barra se cachean y solo se olvidan cuando el elemento cambia de tamaño de verdad (ResizeObserver) o gira la ventana; la consulta de medios se crea una vez por unidad; el paso lee la posición que onScroll ya sigue en vez de leer scrollY por cuadro; el paso solo escribe en el DOM cuando el valor cambia; y si el cuadro ya va tarde dos veces seguidas (tope de 34 ms), el paso salta directo al objetivo en vez de deslizar, porque la barra debe terminar donde la ley la pone aunque el teléfono no pueda pagar el desliz en ese momento. Segundo frente, cp-city.ts: sus tres vigilantes de mutaciones corrían siempre, en todo tema, con tres pasadas de querySelector sobre el documento por cada lote de mutaciones, cuando cada atributo data-cp-* solo lo lee el CSS de la ciudad tras [data-theme="cyberpunk"]; ahora un solo observador hace las tres pasadas y solo vigila mientras el tema es cyberpunk, con un vigilante del atributo data-theme que lo conecta y lo desconecta (verificado en el banco: en cyberpunk la ciudad monta y data-cp-ask sube con el Asesor; al salir del tema se desconecta y limpia; al volver, reconecta). Medido después, con el libro grande: reposo 1.821 ms en la ventana, programa 587 ms (contra 1.554), getBoundingClientRect unos 174 ms (contra 788), y el paso del lazo fuera de la lista de culpables; la barra sigue llegando a su recorrido completo (76 px) con el teclado arriba. En el libro chico, la respuesta del Asesor bajó de 8 tareas largas y 716 ms a 2 tareas y 138 ms. Ninguna animación se sacrificó: el faro de la torre, el desliz en cuadros sanos y la ciudad en su tema quedan como estaban. La publicación se construyó con relato.ts y ask-box.tsx en sus bytes publicados (5d43fa94 y 0565ab82): el árbol de trabajo lleva trabajo sin publicar de la línea del traslado, apartado en copia antes de construir y devuelto al árbol al cerrar, intacto en sus bytes de ese momento. Fuente c3f2c46. Verificado en vivo: sw faro-1.3.891, precache 30/30.
+
+## 1.3.890 — 2026-12-13
+
+La ola de la tinta en la cabecera, hallazgo de Oscar traído por la línea de Inspiración con su visto. La rejilla de la cabecera de las hojas (.scn-head) centra la caja de línea del título, pero la tinta de la serif vive más arriba en esa caja, así que la placa y la X, centradas en la fila, caían bajo el centro de la tinta. Medido con la vara de la línea roja sobre la hoja real de «Anotar un deseo», abierta por su camino y en oscuro: tinta 229,8 · placa 231,4 · X 231,4 · «?» 230,1. La cura es una sola regla en scan.css que sube la placa y la X el 9% del tamaño del título (translate: 0 calc(min(1.18rem, 5.6cqi) * -0.09)); tras ella, en la misma hoja real: placa 229,7 · X 229,7 · «?» 230,1, y la foto con la línea puesta cruza los cuatro centros. La cabecera es compartida por las ocho hojas de la casa (captura de texto y de lista, tarjetas, plan, recibo, revisión, bandeja y deseos): la cura las alcanza a todas. Verificación: corrida completa sobre el árbol asentado, con el perfil de la 889. La publicación se construyó con relato.ts y ask-box.tsx en sus bytes publicados (5d43fa94 y 0565ab82): el árbol de trabajo lleva trabajo sin publicar de la línea del traslado, que quedó apartado en copia antes de construir y devuelto al árbol al cerrar, intacto en sus bytes de ese momento. Fuente 84f62cc. Verificado en vivo: sw faro-1.3.890, precache 30/30.
+
+## 1.3.889 — 2026-12-13
+
+La ola del nombre separado, por el fallo de Oscar sobre la observación que la cacería de superficie dejó asentada en su acta. En Central conviven dos cifras de familias distintas bajo nombres casi iguales: el lente Pagos dice lo que el mes ya trae anotado a créditos (su cifra es la suma de las líneas del mes en categorías de deuda y de las líneas atadas a un préstamo, la carga que alimenta el Semáforo de deuda) y su nota dice «Comprometido»; el desglose de Queda restaba bajo el nombre «Compromisos agendados» los pagos que faltan por salir de hoy a fin de mes, que es otra cuenta (las cuotas programadas y los mínimos de tarjeta por vencer). Con un libro donde la Visa vence el 28 con mínimo de $25 y ninguna línea de deuda anotada, la pantalla decía a la vez «Pagos $0 Comprometido» y «Compromisos agendados −$25», y las dos se leían como una sola cuenta en desacuerdo. La fila del desglose se llama ahora «Vencimientos» (en inglés «Coming due»), palabra corta y propia de lo que la fila es: pagos con fecha que aún no salen, cada uno con su renglón y su día debajo. «Comprometido» queda solo en el lente Pagos, que es su dueño según su tema del Manual. Ninguna cifra cambia: solo el nombre. Verificación: corrida completa sobre el árbol asentado y foto del banco con el libro rico, donde el desglose muestra «Vencimientos (1 pago que falta) − $25» con su renglón «Visa · 28 dic» y el lente sigue diciendo «Pagos $0 Comprometido». La publicación se construyó con relato.ts y ask-box.tsx en sus bytes publicados (5d43fa94 y 0565ab82): el árbol de trabajo lleva la cuarta pieza de las órdenes desnudas sin publicar, que quedó apartada en copia antes de construir y devuelta al árbol al cerrar, intacta. Fuente 83a16dd. Verificado en vivo: sw faro-1.3.889, precache 30/30.
+
 ## 1.3.888 — 2026-12-13
 
 La ola de los paneles, por los dos fallos que Oscar cazó en su teléfono, más las curas que esperaban en el árbol desde la continuación de medianoche. (1) El deseo: la hoja de «Anotar un deseo» abría con el foco ya puesto en el primer campo, así que subía el teclado antes de que la hoja se viera y la primera impresión era un teclado sin formulario; el foco automático se retiró y el teclado lo pide el toque en el campo. La moneda vivía en una hoja de lista abierta sobre la hoja del deseo, y elegirla sacaba a Oscar del menú entero: la causa medida es que el toque dentro de esa hoja (.fit-scrim) no estaba exento en los dos guardianes de toque-fuera de Central (el del selector y el de la ventana rápida), que solo eximían .scn-scrim — el toque cerraba el selector y con él su hija, la hoja del deseo; la exención ahora nombra también .fit-scrim en ambos, y la moneda del deseo son dos botones en la misma hoja (USD $ / NIO C$), sin hoja anidada, en la hoja del deseo y en el formulario de precio de su tarjeta. (2) El anillo de selección de los botones de esquina de Central, en Tron, ya no es blanco puro: es blanco mezclado al 55% con el color propio de cada botón (cian, naranja, rojo), con su resplandor en el mismo color; la cerca de captura353 se repinó con el fallo escrito al lado. (3) La nota del préstamo (cura de medianoche, captura888): la cerca deíctica de la puerta de notas casaba por subcadena y «prestamo» contiene «esta», así que la declaración de ausencia se saltaba y se servía la lista general; la cerca ahora casa palabras enteras. (4) Los sellos S-free-03, S-free-06 y S-agenda-10 (captura886): el dinero suelto sin tocar el fondo y lo no apartado llegan a la casa de lo libre (el veto isFreeTrap y el léxico aprendieron las formas, y la puerta de restricciones dejó de tragarse «sin tocar el fondo»), y «electricity», «power» y «light» nombran la Luz en historia cuando el concepto vive en el libro. Verificación: corrida completa sobre el árbol asentado — suite 4.641 · 0 fallos · 2 saltados (los de siempre), tsc 3 (la base), regresión 2.341 bien · 1 mal (el YP-08 de siempre) · 0 sin, formas 618·0·0, quemado 335·529·66 (S-agenda-10 sale de la lista entera; S-free-03 y S-free-06 ya sirven desde la casa de lo libre en los dos idiomas y quedan en la lista solo por el sello sellado, que espera «free» donde la casa firma «total»). En el banco, a un toque: la hoja del deseo entera y sin foco robado, la moneda NIO elegida sin abrir hoja ni cerrar nada, el deseo guardado con su moneda, y el anillo mezclado medido en el estilo computado. La publicación se construyó sobre una copia del árbol con relato.ts y ask-box.tsx en sus bytes publicados (5d43fa94 y 0565ab82): el árbol de trabajo lleva la tercera pieza de las órdenes desnudas sin publicar por el veredicto de Claude, y esta ola no la toca ni la lleva. Fuente d5ee1fe. Verificado en vivo: sw faro-1.3.888, precache 30/30.
@@ -6546,3 +6788,1579 @@ La primera pieza de la orden de integración de Oscar: la cura probada en el pod
 La corrida red738 corrió EN EL POD de la orden de 2026-12-09 (wmysqpj1i522xh), no en esta caja: suite 4.521 · 0 fallos · 2 saltados en los seis trozos canónicos, tsc 3 (la base), regresión 2.331·0·0, formas 497·0·0, quemado 323·521·86 sin cambios en el diff de CAE. (La primera pasada de la suite en el pod corrió por descubrimiento de node y arrastró 23 fallos de la serie D del oído, que vive fuera de la partición canónica de trozos: adjudicados ajenos a esta ola y a la suite asentada, que en sus trozos lee 4.521 en verde.) Bancos: relator-formas 12 → 14 (RL-13 la forma probada, RL-14 su gemela «¿qué me dices…?») y falta-formas 9 → 10 (FAF-10, la rama de la falta). Novedades menor 738.
 
 Observado, no curado: EN «What should I know about my cash?» lo sirve deriva — «cash» no es palabra del tema en la cura probada y esta ola integra la cura tal como se probó; queda asentado para su propia ola.
+
+## 1.3.934 (Dec 19, 2026) — La caja guarda el turno muerto (el paso cero de HILO)
+
+Cuando una pregunta del Asesor no tenía respuesta, la caja la olvidaba en el acto: el turno siguiente («¿y el mes pasado?», «¿y en comida?») partía de la nada o heredaba del último turno contestado, que podía ser otra conversación. Desde esta ola, un turno sin respuesta deja su marco guardado — su texto y su familia clasificada, sin piezas y sin veredicto, porque la madre no sirvió cifra alguna — y la hija hereda de su madre verdadera. La pieza trae tres cercas, cada una nacida de una pareja de medida que la cazó: la reparación del hilo y el veto del robo genérico no disparan contra una madre muerta (no hay respuesta que reparar ni cifra que robar: sin la cerca, 409 hijas caían en la desviación «ese cambio no logro aplicarlo» y 124 respuestas vivas se movían); solo la pregunta muerta deja marco (el enunciado que no es pregunta es material de anotación y guardarlo hacía que las lecturas sirvieran totales del periodo a hijas desnudas: 177 ganadas en falso contra 57 verdaderas); y el porqué no explica la procedencia de una cifra desde un marco que no trae ninguna (componía «sale de tu pregunta…» en vacío y citaba la marca del turno muerto como fuente del libro). La medida final en casa, con el corredor de la caja y las dos cabezas activas: el silencio del banco de campo baja de 1.939 a 1.882 (57 ganadas, dentro de la banda firmada de 10–60), con 0 perdidas y 0 respuestas movidas, y la pareja de anotación no se mueve en ninguno de los dos bancos. La lectura de daño del juez sobre su examen en hilo deja pasar la pieza: la fabricación y la negativa falsa no se mueven, ninguna fila puntuada pierde su respuesta, el silencio del examen baja de 86 a 85, y los dos especímenes de costo que su acta nombra son el daño exacto que el pronóstico declaró (una hija que sale del silencio a otra pregunta y una hija que pierde la herencia de su madre contestada porque el marco §20 muere con el turno muerto). Huellas: ask2 b614cd42, ask-box 49857ad6, sobre la base byte a byte de la 933. Esta dist lleva además, del árbol tal como está, los dos paquetes de forma de Inspiration ya aplicados con el visto de Oscar (el de cabecera y el de ligereza), que su línea anuncia por su cuenta. Novedades menor 934, tema asesor.
+
+## 1.3.935 (Dec 19, 2026) — La cabeza FORMA etiqueta el turno muerto
+
+La quinta y última cabeza del mapa de especialización del traslado. Cuando una pregunta del Asesor no tiene respuesta y el clasificador tampoco le da familia, el marco del turno muerto que la caja guarda desde la 934 ahora lleva, en un campo propio (formaFamily), la familia de forma que la cabeza vota: la pregunta queda etiquetada por su forma (gasto por destino, deuda por acreedor, fondo por nombre, ingreso por origen, saldo con condición, hecho narrado, detalle, comparación) para que el re-lector y las lecturas de familia la lean ahí. La cabeza no sirve cifra alguna ni cambia ninguna respuesta: etiqueta. Medida sellada del juez sobre el oro de la clase D9: en la mano no vista, registros 0 contra el tope 1 y utilidad 92,9% sobre el piso de 50; sobre el oro entero, registros 1 en el tope (una F7 votada F4, nombrada en su acta) y utilidad 83,2%. Superficie conjunta del evento, con las tres cabezas activas: pareja de anotación 0 distintas en los dos bancos, campo 1.882 con 0 filas distintas, y sobre las superficies selladas del juez (978 y examen en hilo) 0 distintas en ambas, con su conforme. Identidad del puerto contra el artefacto medido: Δp 0,00 y 0 votos distintos sobre las 530 filas de validación. Los pesos (1,90 MB) viajan como activo perezoso fuera del precache; el conjunto de cabezas en el aparato queda en ~8,3 de 24 MB. Huellas: ask2 b2abb925, ask-box c96008b7, cabeza-forma.ts 1881943f, pesos bc6ec3af, sobre la base byte a byte de la 934. Novedades menor 935, tema asesor.
+
+## 1.3.936 (Dec 19, 2026) — La ventana de iconos de los borrados del Archivo
+
+La forma que Oscar dibujó en su mockup del 2026-12-18 («Mira este makup instead of bullet points. Out law! It makes sense! Icons and better more professional look!») y refinó en ocho rondas de fotos hasta su «Ok. Así queda»: las tres ventanas de borrado del Archivo (el período, la selección y la línea sola) dejan el cuerpo corrido y se componen en partes. El proveedor gana la forma: ConfirmOpts admite subtítulo y partes con icono (tarjeta, nube, gráfica, libro); con partes, la ventana centra el sello y el título, el subtítulo «Esta acción no se puede deshacer» va calzado bajo el mismo ancho del título (medido en el banco a .87rem: título 220.7px, subtítulo 219.7px; su primera lectura salió al revés y Oscar la corrigió), el hecho principal va en tarjeta con su icono en rojo difuminado y sin losa, su primera línea «Perderás de forma permanente:» y la cantidad debajo en el mismo color, tamaño y peso, como continuación tras los dos puntos, con Entró y Salió en pastillas; los libros que toca (solo si toca alguno), la copia de seguridad y el ritmo de gasto van cada uno en su fila con su icono; y «Descargar mi libro primero» se hace botón entero. El marco de la ventana se publica sin rojo: el filete neutro manda en la forma y en Tron caen también el marco del armado y su ciclo de luz para estas ventanas. El sello de peligro estrena el triángulo de advertencia de esquinas redondeadas y un difuminado rojo amplio de dos capas; el halo cerrado y el difuminado del tope se probaron en foto y salieron por palabra de Oscar. Las llaves corridas arch.del.body/arch.delSel.body/arch.delOne.body salen del diccionario y su contenido vive en las llaves de parte (arch.del.part1/sub, arch.delSel.part1/sub, arch.delOne.part1/sub, arch.backup, arch.rhythm, arch.books, ask.undo). Cercas: captura936 nueva (5) y los re-fijados declarados de captura930 (el censo y la línea de libros), histwiring (la promesa de la copia vive en arch.backup) y arte 216 (el pin de la escena quieta de Estudio del paquete de ligereza de Inspiration, adjudicado a esta ola en el acta de la 934). Las demás ventanas de confirmación no se mueven. Novedades menor 936, tema novedades.
+
+## 1.3.937 (Dec 19, 2026) — La tarjeta del Archivo bajo la ley de envoltorio
+
+La mañana de fotos de Oscar sobre la tarjeta del período apartado, cerrada con su «Ahí muere» (2026-12-19). Dos órdenes abren la ola: en la ventana de borrar una sola línea, la fecha va separada del monto, abajo, como texto secundario (ConfirmPart gana `note`, pintada en menor bajo la segunda línea de la tarjeta); y la pastilla del monto de cada línea deja el salmón duro y toma el color de su propia línea, con la ley de tinte de la casa (fondo al 13%, letra en el tono pleno), porque historial.tsx ahora siembra `--selc` siempre y no solo en selección. La meta corrida de cinco hechos se parte bajo la ley: la línea del contexto con su bombilla en una sola línea (la fecha sin el día de la semana), la tarjeta gana su icono cuando su título nombra una fuente (la placa Landmark para Banco; las tarjetas de solo fecha quedan sin placa, declarado), la raya que se leía como suciedad sale y separa el aire, el recuadro de la línea dentro del Archivo sube al 16% (acotado al Archivo, declarado), la tarjeta principal gana altura (respiro vertical de 12 a 16) y la burbuja del origen centra su texto. Los montos viven en la banda de la maqueta A, elegida por Oscar entre tres por su claridad: tres celdas (movimientos, entró, salió) al mismo ancho que la tarjeta de la línea, con su borde entero y sus divisiones verticales legibles al 16%. El orden final, asentado tras dos pruebas suyas: título, la línea del contexto, la tarjeta de la línea, la banda, los botones; el orden vive en el JSX y la prueba visual que lo precedió salió el mismo día. La misma publicación lleva el paquete de envoltorio de textos de Inspiration, aplicado en el árbol con el visto de Oscar (13 archivos byte a byte con su banco): el Número Flexible sin su párrafo intruso y con su cifra sobre el haz, el pliegue de Presupuestos con una sola ayuda por fila, el aviso de ingresos en dos líneas, la tarjeta de acción con su icono propio por acción, Ritmo de tu Meta sin repetir su cifra, Qué se movió con su comparación bajo el título, ¿Vas dentro del tope? con su lectura honesta (fuera el 150% inventado) y la regla 50·30·20 con su icono de balanza. Cercas: captura937 nueva (5), con el re-fijado declarado de su pin de orden al asentarse la forma, y las enmiendas 937 de captura385 y novedades346 (la grande más nueva sigue siendo la 1.3.923). Novedades menor 937, tema novedades.
+
+## 1.3.938 (Dec 19, 2026) — La puerta del marco: las preguntas inglesas también dejan tema
+
+El paso cero de HILO guardaba el turno sin respuesta como marco vivo solo cuando el clasificador lo llamaba pregunta, y su prueba de pregunta no oía el inglés sin signo: «how much can i actually spend» moría sin marco y la cabeza FORMA heredaba la ceguera (en el banco de sesiones, 166 de 201 madres de la clase sin marco y 18 etiquetas de 35 marcos). La pieza agranda solo la puerta de convoTurnoMuerto: la forma interrogativa inglesa que gobierna el turno (al frente, o tras un tema corto separado por coma) también enmarca, solo si la cabeza FORMA etiqueta el turno, y ese marco nace marcado de solo-etiqueta — las lecturas de ranura genéricas (fragmento, cifra, ranura, detalle) no sirven contra él, porque su composición caía al total del periodo contra madres de otra familia (medido en la primera pareja: 19 de 26 hijas servían otra pregunta; con la cerca, desaparecen). El clasificador y su enrutado no se tocan y sus marcos quedan como hoy. Medida de la casa: sesiones con marcos 35 a 155 y etiquetados 18 a 138, 1 hija ganada verdadera y 0 movidas; campo 1.882 a 1.879 con tres verdaderas y ninguna perdida; anotación en 0 distintas en sus dos bancos. El juez la dejó pasar con identidad de salida en sus dos superficies selladas (hilo 0 de 753, consulta 0 de 978). Novedades menor 938, tema asesor.
+
+## 1.3.939 (Dec 19, 2026) — La cura del lag del Asesor: la misma luz, más barata
+
+La queja de Oscar desde su teléfono (2026-12-19: navegar a la pestaña del Asesor y hacer scroll se atasca; prioridad alzada por él el mismo día: sin este arreglo, Faro no es conveniente). La medida del banco señaló el costo: 126 elementos con filtro de brillo en la cara del Asesor en Tron, unas 100 piezas del arte; con los filtros apagados a la fuerza, el mismo scroll caía de ~1.840 ms a ~310 ms en tareas largas. La cura conserva la luz y baja el costo. La torre del faro: cada pieza llevaba dos drop-shadow (~17 nodos); el cuerpo de la torre viaja ahora en un solo grupo (.a2-tower-body en advisor2.tsx) y el resplandor se pinta una vez sobre el grupo, con las mismas dos capas; el haz queda fuera del grupo, sin teñir, y la lámpara conserva su brillo ámbar porque es un solo nodo. Las marcas mayores del medidor y los segmentos del panorama pierden su sombra por pieza (decenas); el bisel, la aguja y el segmento elegido conservan la suya. Sobre la build curada, la prueba que decide se cierra: el mismo scroll con los filtros apagados ya no gana contra la cara tal cual (357 ms contra 566 ms), y los elementos con filtro bajan de 126 a 91, casi todos piezas únicas. Resto declarado: los 42 segmentos encendidos del medidor conservan su brillo por segmento; en el banco ya no le ponen precio al scroll, y el veredicto del teléfono de Oscar manda. La misma ola trae su corrección sobre la barra de tres colores de la tarjeta del mes: el resplandor salía blanco porque currentColor era el color del texto; cada segmento trae ahora su color (color: en panorama.tsx) y el halo es ese color mezclado con blanco, un poco atenuado (tron.css). El medidor no se toca: una primera lectura de esa orden cayó sobre él y Oscar la corrigió («eso estaba perfecto»); sus bandas y su aguja blanca quedan como estaban, fijados en la cerca. Cercas: captura939 nueva (4). Novedades menor 939, tema novedades.
+
+## 1.3.940 (Dec 19, 2026) — El compositor por ejes: la hija que cambia un eje hereda el marco de su madre
+
+El consumo de la etiqueta de FORMA en su forma por ejes: cuando la pregunta madre murió con su etiqueta puesta y la hija cambia un solo eje (el sujeto, el periodo o el día), la pieza recompone la pregunta canónica de la familia de la madre con el eje nuevo y la lee fresca contra el libro; si la respuesta cae dentro del dominio de FORMA, la hija se sirve con la fuente lectura.ejes, y si no, el silencio queda como hoy. La hija manda en su eje: el sujeto de la hija vence al de la madre, y su frase de periodo retira la de la madre. Medida de la casa: el banco de referentes resolvió 5 de 9 elegibles verdaderas (el 56%), todas dentro de dominio y con su cifra del libro, y las sesiones de campo ganaron 8, perdieron 0 y movieron 0; la anotación quedó en 0 distintas en sus dos bancos. El juez midió el daño en cero en sus dos superficies selladas (hilo 0 de 753, consulta 0 de 978) y la pieza entró por unanimidad, con su veredicto corregido por adenda sobre la misma acta tras verificar el conteo de la población. Novedades menor 940, tema asesor.
+
+## 1.3.941 (Dec 19, 2026) — El «si hubiera» del Asesor: el contrafactual calcula sobre el libro
+
+El módulo contrafactual de Duet (seis formas: ahorro periódico, depósito único, ingreso hipotético, porcentaje de ingresos, hecho negado y cese) entra con su adaptador al libro vivo y su asiento temprano: la puerta vive a la entrada del turno, junto a la forma de orden y a OÍDO, y consulta el módulo cuando el turno trae la forma de hubiera, antes de las lecturas que hoy fabrican sobre esa forma. Dos cercas falladas por las tres sillas guardan la puerta: el abono contrafactual a una deuda nombrada no le llega al módulo (se levanta cuando la forma 8 de la tercera tajada lo sirva) y el horizonte «por N meses» sin ancla de desde tampoco. La puerta le pasa el contexto de la casa por el campo que el toque de Duet abrió: la moneda de la vista como candidata a moneda por omisión (el módulo la aplica solo si el libro entero es de esa moneda) y lo ahorrado como punto de medida cuando la frase no nombra ninguno; la frase manda sobre el contexto y la casa no le pasa tasas. Medida de la casa en pareja entera: el banco de 100 cambia 61 filas, todas adjudicadas (las cercas exactas en sus 6 especímenes; ES14 y EN14 calculan por el contexto, 12.050 contra 11.250; ES13, ES09 y ES39 con sus cifras del libro), el campo queda en 0 distintas de 4.939 con el silencio en 1.871, y la anotación en 0 y 87 con cero borradores. El juez verificó los especímenes de primera mano en la salida final y midió el daño en cero en sus dos superficies selladas (hilo 0 de 753, consulta 0 de 978); la pieza entró por unanimidad y viaja una sola vez con el asiento temprano. Declarado y fuera: la forma de cese de ES21 y EN21 no la alcanza la puerta, la remesa por persona y mes espera el toque estricto que viaja con el refresco de la tajada 3, y la fila 6983 de la anotación pierde el puntero al área de escenarios de la app. Novedades menor 941, tema asesor.
+
+## 1.3.942 (Dec 19, 2026) — El aviso de ingreso ausente, en dos caminos
+
+La acción del aviso de ingreso ausente del Asesor se dibuja ahora en bandejas en vez de en un párrafo: la tarjeta de los dos caminos que Oscar construyó con la línea de Inspiration en rondas el 2026-12-19, tras el pase de la 937, y aprobó con su visto. La bandeja de arriba, «Si tu ingreso llegó», con su icono de anotar; la del centro, «Si tu ingreso no llegó», con su frase cerrando en dos puntos y el dato como final de la frase en negrita de acento («…dinero: $1,340 al mes»), sin caja; la bandeja del chanchito con su emblema a la derecha, que Oscar mandó no tocar. La acción en prosa de la misma rama conserva las mismas palabras, para donde no hay bandejas. Piezas: advisor.ts (el tipo ActionFork y el campo opcional Reading.actionFork, construido solo en la rama del ingreso ausente), advisor2.tsx (el render de la bifurcación en MonthTower: con actionFork, bandejas; sin ella, la acción de siempre), advisor2.css (el bloque .a2-fork y sus ajustes de tema claro) y tron.css (tres líneas del traje Tron de las bandejas). La fusión en advisor2.tsx y tron.css conservó intactas las curas de la 1.3.939 (el grupo del cuerpo de la torre y el resplandor de la barra), verificado archivo por archivo contra el banco de Inspiration. Novedades menor 942, tema asesor.
+
+## 1.3.943 (Dec 19, 2026) — La cordialidad del Asesor: lo social puro recibe su respuesta
+
+El módulo de cordialidad de Grok en su v3 (diez familias de formas sociales puras, 256 formas en su censo, 461 pruebas) entra con su asiento temprano: la puerta `puertaCordialidad` vive a la entrada del turno tras la puerta del contrafactual y con su misma guarda, y sirve la forma social pura que la casa deja en silencio, con la familia «social» y la fuente `lectura.cordialidad`; todo turno con contenido sale por null y la cascada queda intacta, así que un saludo con pregunta («gracias, ¿cuánto debo?») sigue a su respuesta del libro. La puerta cede ante el territorio asentado de la casa, con sus propias fronteras: el turno que es un acuse entero de la lista cerrada (las gracias a solas son el turno nulo del hilo, ola 479 y 1.3.609) queda de la caja; las cinco formas del espejo («¿cómo estás?» y su familia) conservan su respuesta de la familia meta; y lo que el espacio social de la casa reclama (Escudriñio, Frentes C y F) se sigue sirviendo con su forma y su repertorio, con una sola excepción: con una despedida ya servida en la sesión, «buenas noches» se contesta como despedida, que es la lectura que el espacio de la casa no puede oír. El cableado de la casa: el nombre no viaja al módulo (lo teje la caja en la presentación, como manda la ola 902), la bandera de cierre viene de la sesión por self (una despedida ya servida hace que «buenas noches» se conteste como despedida; sin ella, como el saludo de la noche), el vocativo con el nombre del propio Asesor se retira del turno antes de consultar, y el índice de rotación es el contador del trato de la sesión. Al cablear, la casa afinó el repertorio con marcas en el propio archivo: la familia respuestaGracias se reescribió entera a la silla de la gratitud en los dos idiomas (sus líneas eran sinónimos de «de nada»), «Of course.» salió del agradecimiento en inglés por «You're very welcome.» y «Have a good one as well.» pasó a la forma nativa «Have a good one too.». Medida de la casa, con las cesiones contadas forma a forma contra la base (146 formas de hueco verdadero, 6 del acuse, 4 del espejo, 91 del espacio social y 8 sociales sin reclamo): el banco propio sirve 154 formas por la puerta (146 salen del silencio de la 941, entre ellas la forma en que la base explotaba) y deja pasar idénticas las 132 filas restantes; el campo queda en 0 distintas de 4.939, la anotación de órdenes en 0 de 1.482 y la de no-órdenes en 4 de 19.623, todas formas sociales puras ganadas desde el silencio. El juez midió el daño en cero en sus dos superficies selladas (hilo 0 de 753, consulta 0 de 978) y la pieza entró por unanimidad de las tres sillas. Novedades menor 943, tema asesor.
+
+## 1.3.944 (Dec 19, 2026) — La tajada 3 del «si hubiera»: la categoría negada y el abono a una deuda
+
+El contrafactual del Asesor gana sus formas 7 y 8, medidas enteras en el árbol del asiento (arbol-duet4) y entradas por unanimidad con daño cero en las superficies del juez (hilo 0 de 753, consulta 0 de 978). La forma 7 calcula el hecho negado por categoría y periodo («si no hubiera gastado en comida en noviembre»: 830 contra 750 reales en el banco) y pide el periodo nombrando su clase cuando falta. La forma 8 calcula el abono contrafactual a una deuda (Mastercard 137 de 237, Alvin 200 de 300, Banco Nacional 5.815 de 6.015, la Visa en inglés 445 de 645), declara el exceso sobre la deuda en su resumen y nombra las dos deudas cuando la frase trae dos. La puerta levantó su cerca ancha del abono, como su propio texto mandaba, y conserva solo la del abono recurrente: un solo abono se lee, el de cada mes no se fabrica. El adaptador asienta las deudas sin doble cuenta: el préstamo por su monto original, porque sus abonos ya son líneas que la forma resta; la tarjeta por su saldo neto del plan, porque contra ella no hay líneas de abono. Viaja también la regla estricta de la remesa portada a la v3 (la falta de las dos lecturas cuando el nombre no nombra y la fecha sí, y el cálculo por la lectura de periodo) y el contexto de la casa restaurado entero, con la clítica antepuesta leída. La pareja del asiento: banco de 115 filas con 22 cambios adjudicados, campo 0 distintas de 4.939, órdenes 0 de 1.482, no-órdenes 37 faltas del módulo sin cambio de clase. La suite del módulo en el árbol: 160 de 160. Novedades menor 944, tema asesor.
+
+## 1.3.945 (Dec 19, 2026) — El paquete ligero de Claude, integrado
+
+Las cuatro curas de rendimiento del paquete de Claude (faro-ligero), revisadas en casa el 2026-12-18 e integradas ahora por palabra de Oscar: el guardado deja de reempacar el libro entero en cada cambio (25 a 40 ms pasan a 14 a 23 en su banco), y el Asesor deja de recalcular de cero la fecha, la ventana de pagos y el promedio de meses en cada lectura (el consejo tras cada cambio baja de 361 ms a 69 en libros de 48 meses, con las cuatro). Las curas son de comportamiento idéntico: mismas cifras y mismas respuestas, solo llegan antes. Su diff toca solo provider.tsx y packguard.ts (guardado) y advisor.ts y engine.ts (las tres del Asesor), más su cerca nueva y el registro en el censo; cero menciones a ask2, verificado en la revisión y otra vez al aplicar: los cuatro parches entraron limpios sobre el árbol 944, con solo desplazamientos de línea. Novedades menor 945, tema asesor.
+
+## 1.3.946 (Dec 19, 2026) — La tarjeta del período del Archivo, entera
+
+Cura de esta línea sobre su propia tarjeta (la 937 se asentó en este chat; fallo de Oscar el 2026-12-19 con sus dos capturas, la acordada y la de su teléfono). Dos raíces, verificadas en el código vivo: (1) la placa de la cabecera del período solo se pintaba si el período traía nombre; sin nombre, la cabecera salía pelada, solo la fecha. Ahora toda tarjeta de período abre con su placa: con nombre, el Landmark de la fuente; sin nombre, la marca del Archivo, cuyo glifo entró al mapa de iconos (sin él, el mapa caía a un círculo vacío). (2) El tinte de las placas (washForInk y nightPlate, en palette.ts) solo sabía leer colores en hex; los colores de las subcategorías llegan en hsl y toda placa en hsl caía al mismo lavado gris, mientras la pastilla del dinero sí tomaba el color de la línea: el color de la misma línea salía partido en dos. La cura es de raíz y vale para toda placa de la app: toHex convierte hex, rgb() y hsl() por la única puerta de rgbOf, y las dos funciones de tinte pasan por ella. Cerca captura946 (el formato triple, el lavado y la placa de noche distinguiendo matices en hsl, la cabecera con su placa en las dos ramas). Novedades menor 946, tema bitacora.
+
+## 1.3.947 (Dec 19, 2026) — Las cabezas calladas
+
+Cuatro fallos de Oscar del 2026-12-19, con sus capturas, sobre las cabezas de las tarjetas. (1) El marco de las placas: la placa base nunca trajo borde; los trajes se lo cosían dentro de las filas y del Archivo (Tron: borde y resplandor verde azulado; Naturaleza: anillo de acento; Cyberpunk: anillo interior) y «llama demasiado la atención». Las tres reglas de hist-temas.css pierden el marco: la placa queda en su forma universal, su lavado en el color de la pieza y su glifo, en todo tema igual. (2) La cabeza de la tarjeta del período: un período de un solo día ya no se titula repitiendo el día («1 dic – 1 dic»); spanTitle lo escribe entero con dayPlain («1 de diciembre»), sin el año, que ya vive en la línea de contexto, y en una sola línea; los rangos conservan su forma corta y spanPeriod sigue sirviendo a los textos de las ventanas. (3) «Tu número flexible» se acorta a «Número flexible» (EN «Flexible number») en la tarjeta y en la lista de Estudio: con el título entero los iconos de la cabeza se encaramaban sobre la ayuda «?». (4) «La regla 50 · 30 · 20» se acorta a «Regla 50 · 30 · 20» (EN «50 · 30 · 20 rule») en Panorama y en la lista de Estudio: la cabeza es una línea, no dos. Cerca captura947. Novedades menor 947, tema bitacora.
+
+## 1.3.948 (Dec 19, 2026) — Los sobres: el presupuesto con nombre, fechas y partes
+
+Nace el SOBRE, la pieza que Oscar diseñó el 2026-12-19 (diseño de registro en ~/workspace/faro-sobres/diseno.md, apreciado a ciegas por dos manos antes de construirse y otra vez, con la pieza terminada, antes de publicar). El tope mensual de categoría queda intacto; el sobre es otra cosa: un objeto del libro con nombre, total, una sola moneda y fechas (sin fechas, el mes de su nacimiento, guardado como rango fijo). Dentro lleva PARTES con nombre y monto, y dentro de una parte, SUBPARTES: dos pisos y no más. El total suma las partes; el gasto de una subparte atada ya vive dentro del gasto de su parte y nunca se suma dos veces; cada parte guarda su propio «sin repartir» interior. Una parte o subparte se ATA a una categoría o subcategoría (Faro cuenta su gasto en las fechas del sobre con la regla de la casa) o queda A MANO: guarda su monto para planear y ninguna superficie finge su conteo. La identidad es por id, nunca por nombre, y la puerta de atar excluye las categorías de ahorro y lo dice.
+
+La cuenta es una sola función (sobre.ts, hermana de budgetOf): una pasada por sobre reparte cada línea a su parte y su subparte a la vez, convierte por línea con la tasa guardada como la cuenta de hoy, y de esa misma suma salen todas las cifras (sin repartir, te quedan, el cierre), nunca de una resta paralela. El gasto en otra moneda sin tasa queda sin contar y declarado. El CIERRE ES SELLADO: al pasar la fecha final, el sobre se cierra con su resumen (total, gastado, por parte, atadas y a mano separadas, lo no contado declarado), y editar después líneas, tasas o categorías no lo mueve; el resumen entra como última entrada del pliegue «Cambios». Nada rueda a otro sobre ni a otro mes. Todo cambio del sobre o de una parte deja un EVENTO con fecha en el libro que guarda el HECHO (tipo, ids, montos, fecha), nunca la frase: las frases se componen al leer, en el idioma de la pantalla. Alcance declarado: el registro de cambios de esta pieza cubre los sobres; los cambios de topes quedan fuera de su registro.
+
+Crear no se siente difícil: una sola pantalla (nombre y total; la moneda hereda la de exhibición del libro; las fechas nacen en el mes en curso y se tocan en la misma pantalla), las partes se añaden en la misma pantalla, una línea cada una, y la fila de la suma queda fija a la vista mientras se escribe. La sugerencia al atar tiene una sola regla nombrable: el tope actual de la categoría si lo tiene; si no, su gasto en el mismo rango del mes anterior; si no, ninguna. Repartir de más SE PUEDE guardar y se dice: la fila gemela «Repartido de más por $X» lo declara en la tarjeta y al Asesor (igual con las subpartes que pasan a su parte y al bajar el total por debajo de lo repartido o gastado), siempre con su evento. «Usar como base» crea una copia con partes y montos, y cada parte muestra lo que se gastó DE VERDAD en el sobre de origen como propuesta tocable junto a su monto planeado.
+
+El Asesor conoce los sobres (sobre-consulta.ts, puerta puertaSobres en ask2 tras la de cordialidad): el sobre por su nombre, la parte, la subparte, el «sin repartir» del sobre y el de dentro de una parte, lo pasado de una parte, el cierre y «¿qué cambió?», todo desde la cuenta única. Nombre ambiguo: nombra a los candidatos, nunca adivina. Cuando una categoría tiene tope mensual y sobre a la vez, la respuesta puede decir las dos cuentas, cada una con su periodo. Pedir es CONSULTA; pedir cambiar un monto o borrar es ORDEN por la puerta de órdenes con su confirmación; crear un sobre por orden del Asesor NO nace en esta versión: la creación nace en la pantalla de un paso y la consulta nace completa. La pieza nace con su Regla de 50 (35 de construcción verdes y 15 selladas corridas una vez al cierre: 15 de 15), su Espacio Lógico y su Desconfianza, y con su propia batería de cifras de la cuenta (los dos pisos, los solapes, la precedencia de Queda a mitad de mes, la conversión sin tasa) figura por figura, incluida la prueba de recarga: crear, guardar, cerrar, reabrir, y el sobre sigue ahí. La guarda de carga es aditiva y los campos del sobre viajan por los constructores de carga en la misma ola.
+
+Queda, con la fórmula asentada: para una categoría atada a un sobre vivo con hoy dentro de su rango, Queda resta UNA vez el MENOR entre lo que queda del tope y lo que queda de la parte; fuera del rango o con el sobre cerrado, el tope manda como hoy. El sobre es un plan, no dinero apartado: su total no fondea nada, y el Manual lo dice en una línea, junto con que Queda puede cambiar el día en que un sobre nace o se cierra porque lo que cambió es lo comprometido, no el dinero. El número flexible sigue mensual y ninguna superficie mezcla las dos cuentas en una cifra. Los solapes tienen cerca: una categoría o subcategoría no puede atarse a dos sobres con fechas cruzadas, ni a dos partes del mismo sobre, ni una parte a la categoría y otra a su subcategoría dentro del mismo sobre; la puerta de atar muestra las ocupadas NOMBRADAS (en qué sobre viven), nunca escondidas en silencio, y duplicar y restaurar pasan por la misma cerca con el conflicto nombrado antes de crear nada. (La cerca distingue el desglose de la misma parte: la parte atada a una categoría y sus subpartes atadas a subs de esa categoría son los dos pisos, no un solape; el duplicado exacto entre subpartes hermanas sí choca — cazado en el banco de fotos de esta ola y clavado en la batería.) Estados y puertas: vivo, cerrado (sellado), archivado, borrado; cerrar antes de tiempo se puede desde la tarjeta y sella igual; reabrir un cerrado NO se puede (para seguir, se usa como base). La tarjeta de la categoría atada declara que vive en un sobre; borrar una subcategoría atada deja su parte a mano con el nombre guardado y el sobre registra el evento (Faro no tiene gesto de borrar categorías ni de mover subcategorías: la identidad por id hace que esas cláusulas se cumplan por estructura). La moneda de exhibición nunca convierte sobres. Notificaciones: corte declarado, no nace ninguna nueva con esta pieza.
+
+Borrar, archivar y restaurar (palabra de Oscar del 2026-12-19): borrar un sobre desde Central, desde Estudio o desde su tarjeta lleva siempre a la misma TARJETA DE LOS DOS CAMINOS (la forma que Oscar creó con Inspiration para el aviso de ingresos, con los títulos escritos para este sujeto): un camino elimina para siempre (deja su evento, sin vuelta) y el otro ARCHIVA, la salida blanda que la tarjeta ofrece como natural. Los archivados mueren en Folios → Archivo, dentro de la carpeta «Presupuestos» que la pieza crea al nacer, cada uno en su burbuja con nombre, periodo y resumen de cierre. Restaurar ES «usar como base», un solo verbo en toda la app: vuelve como copia viva con nombre, partes y montos, pero las FECHAS se eligen en ese momento (por defecto, empieza hoy), nunca las viejas en silencio; el original queda en su carpeta como registro de aquel viaje y la copia nace con su evento de nacimiento y su pliegue Cambios limpio. El tope mensual de categoría NO pasa por esta tarjeta ni se archiva: se sigue quitando como hoy. Manual: tema nuevo «sobres» entero en los dos idiomas, con la distinción tope contra sobre viviendo entera ahí y como remisión corta en «presupuestos», nunca el mismo texto dos veces. Novedades grande 948, tema sobres.
+
+## 1.3.949 — La cuenta nombrada ausente se dice ausente (2026-12-20)
+
+Cura del traslado, cerrada por unanimidad (juez, Constructor y comandante) y portada a Canon como inserción única en ask2.ts: 49 líneas tras la cerca vieja de la puerta de la cuenta nombrada, sin tocar nada más del archivo (verificado por diff contra el asiento medido: la única diferencia entre el ask2 del asiento y el de Canon es la puerta de los sobres de la 948).
+
+El defecto: la cerca vieja callaba solo cuando el libro no tenía cuentas y el nombre era de dos palabras; con cuentas en el libro, con un nombre de una palabra o sin la palabra «cuenta», la pregunta caía al total de ahorros y el total se servía como si fuera el saldo de esa cuenta — fabricación en 6 filas del examen de hilo. La cura: la cuenta nombrada que no está en el libro SE DICE AUSENTE, con su nombre, y el total se ofrece declarado como el total, nunca prestado como su saldo. El nombre se lee de su ranura (tras «cuenta de», tras «en» con mayúscula, o delante de «account»); la cuenta genérica («la cuenta de ahorros», «the savings account», «mi cuenta») no trae nombre y la sirven las ramas de siempre; las palabras de la pregunta misma y los códigos de moneda nunca son un nombre.
+
+La medida que viajó (acta en traslado/cuenta-ausente): banco propio de 36 filas, 16 ausencias nombradas con el nombre entero, cero fabricación; campo silencio 1.871 en las dos orillas con las 2 filas distintas siendo las dos de la forma; órdenes 0 de 1.482; no-órdenes 2 distintas de 19.623, las dos ganancias de la forma (Banpro, PayPal); las superficies selladas del juez en cero (consulta 0 de 978, hilo 0 de 753). Probado en Canon con las frases del encargo: «cuanto tengo en la cuenta de Banpro» nombra la ausencia y ofrece el total como total; «cuanto tengo en mi cuenta» sirve la rama genérica de siempre; «how much do I have in my PayPal account» nombra la ausencia en inglés. Novedades menor 949, tema asesor.
+
+Enmienda de Canon a la 1.3.949, declarada el mismo día: la corrida entera de la casa cazó UNA costura que el banco del asiento no traía — la cerca de invariancia («¿Cuánto tengo en ahorros? Gracias» debe responder igual que sin el «Gracias») fallaba porque la palabra de cortesía capitalizada se leía como nombre de cuenta ausente. La cura entró en la misma ola, dentro de la guarda que el propio asiento declara («las palabras de la pregunta misma no son un nombre»): cinco palabras de cortesía (gracias, favor, please, thank, thanks) sumadas a PREGUNTA_CA, con su comentario fechado en el código. Reprobado: la invariancia verde, las frases del encargo intactas (Banpro y PayPal se siguen nombrando ausentes, también con «gracias» al final) y la corrida final sobre el árbol definitivo cerró 5.343 pruebas con 26 fallos, todos de la base asentada, cero de la ola. El puerto publicado es, pues, el bloque medido más esta enmienda de cinco palabras; la medida del asiento no depende de ella (ninguna ausencia nombrada del banco es una palabra de cortesía).
+
+## 1.3.950 — La segunda opinión de FAMILIA entra en sombra (2026-12-20)
+
+Asiento del traslado, cerrado por unanimidad (juez, Constructor y comandante) y portado a Canon por sus cinco piezas, verificadas por huella: el módulo nuevo cabeza-familia-segunda.ts entero (47c25bc9), sus pesos como activo perezoso en public/cabeza-familia-segunda/pesos.json (10.744.440 bytes, sha256 8229641bb55e, byte a byte el medido), la línea de exclusión del precache en build.sh, el diff de ask2.ts (el campo opcional sombraFamilia en las cuatro variantes de BankResult, la función conSombraFamilia y sus dos llamadas a la salida de answerBankQuestion) y el diff de ask-box.tsx (la precarga perezosa de los pesos, el patrón de FORMA), que deja ask-box.tsx byte a byte igual al asiento (9f2d1066). El ask2 de Canon difiere del asiento solo en lo que Canon ya traía: la puerta de los sobres de la 948 y la enmienda de cortesía de la 949, declarado en su entrada.
+
+La sombra VOTA y NO SIRVE: ninguna rama lee sombraFamilia para responder. La medida que viajó (acta en traslado/cabeza-familia/ACTA-ASIENTO-SOMBRA.md): identidad del puerto 0 votos distintos de 655; campo 0 filas distintas de 4.939 en lo servido, silencio 1.871 en las dos orillas; pares {173, 6, 13}; las superficies selladas del juez sobre el asiento en cero (consulta 0 de 978, hilo 0 de 753). Probado en Canon con los pesos reales cargados: la cabeza vota en las preguntas del banco (historia, ahorros, deudas, con su probabilidad) y lo servido queda byte a byte igual que sin pesos. En vivo se verifica como sus hermanas: el activo perezoso responde 200 fuera del precache, que se queda en 30 entradas. Novedades menor 950, tema asesor.
+
+## 1.3.951 — La cortesía ya no cierra la puerta de la cuenta ausente (2026-12-20)
+
+Cura de Canon sobre la 949, del hueco que el juez del traslado midió sobre el árbol vivo: de las cuatro formas de la pregunta por la caja, tres nombraban la ausencia y la cuarta no — «¿Cuánto tengo en Banpro? Gracias», con la cortesía capitalizada como oración aparte tras el signo, servía el total de ahorros a secas, la conducta vieja. La causa: la enmienda de cortesía de la 949 hizo que la vía del token final juzgara «Gracias», la rechazara por cortesía y rindiera la puerta sin caer al nombre que vive dentro de la pregunta.
+
+La cura, dentro del mismo bloque: las vías del nombre (la de dos palabras y la del token) buscan primero en la cabeza de la pregunta — la cola cortada en su primer cierre de oración — y solo si ahí no hay nombre buscan en la cola entera, como antes. La ranura no se toca. La vara del juez queda como ley de la puerta: no se cierra por la cortesía en ninguna de sus posiciones.
+
+Probado en Canon con las cuatro formas del juez verbatim (las cuatro nombran la ausencia), con la forma inglesa («How much do I have in PayPal? Thanks») y con el nombre de dos palabras tras el signo, y con la ausencia falsa cerrada: «¿Cuánto tengo en ahorros? Gracias» y «Por favor» responden igual que la pregunta limpia, y «mi cuenta» sigue con su rama genérica. Novedades menor 951, tema asesor.
+
+## 1.3.952 — La ronda de consumo: el turno solo ya no muere en silencio (2026-12-20)
+
+Pieza del traslado, cerrada por unanimidad (juez, Constructor y comandante) y portada a Canon como un solo diff sobre ask2.ts: la lectura lecEjesSolo asentada en la capa de lecturas justo tras su hermana lecEjes, con su guarda de reentrada. El diff nació contra el ask2 de la cura de la 949; los anclajes se verificaron a mano contra el árbol vivo (que ya traía la sombra de la 950 y la cabeza de oración de la 951, en otras zonas) y el puerto se confirmó por su medida en Canon.
+
+La pieza: cuando la cascada deja en silencio un turno SIN madre y la cabeza FORMA lo etiqueta dentro de su dominio, esta lectura construye la pregunta canónica desde los ejes del propio turno (el sujeto por los resolvedores asentados, el periodo por su frase, el día por diasEn) y pregunta a la capa en fresco, aceptando solo familias del dominio; la F7 y la F8 quedan fuera por su acta. La madre contestada por esta puerta deja su marco en pie, para que una hija de fragmento no pierda su respuesta por haber contestado a la madre.
+
+La medida que viajó (acta en traslado/ronda-consumo/ACTA-MEDIDA-RONDA.md): banco de los 384 recuperables, 37 resueltas (28 turnos solos, 9 hijas), 0 perdidas, 0 movidas; campo 40 ganadas todas por lectura.ejes y silencio 1.871 a 1.831, con 0 distintas propias en órdenes (1.482) y no-órdenes (19.623) y pares {173, 6, 13}; las superficies selladas del juez sobre el asiento en cero (consulta 0 de 978, hilo 0 de 753). Probado en Canon: la frase de campo C0061 («ke me queda despues de pagar la renta y los servicios») calla sin la cabeza FORMA y con ella responde por lectura.ejes con el mismo veredicto del asiento. Novedades menor 952, tema asesor.
+
+## 1.3.953 — La clase A: la comparación compone (2026-12-20)
+
+Pieza del traslado (frontera de composición), cerrada por unanimidad (juez, Constructor y comandante) y portada a Canon como diff unificado de 7 tajadas sobre ask2.ts, nacido contra el ask2 de la ronda: entró limpio con solo desplazamientos de línea, y el puerto se verificó por diff contra el árbol del asiento (b1e36bdf): Canon difiere solo en lo suyo (la puerta de los sobres, la cura con su enmienda y su cabeza, la sombra), en otras zonas.
+
+La pieza vive en lecDosCortes: las raíces con cola («compar\w*», «pasad\w*») para que «compared», «comparado» y «comparando» casen por fin; la mina de la madre rehecha, que la hija abre por tres puertas (pide la diferencia, nombra un ciudadano nuevo sobre una madre de dos anclajes, o la madre misma resuelve dos anclajes); el semestre y el trimestre y la unidad abierta en dosAnclajes; la alberca del ahorro; lecStockPar tras lecStock; y las cercas del objeto cazadas por la pareja.
+
+La medida que viajó (acta en traslado/frontera-composicion/ACTA-MEDIDA-COMPARACION.md): banco de sesiones 7 a 1; campo de la clase 57 a 42; campo entero 1.831 a 1.797 con 0 perdidas; órdenes en cero; pares {173, 6, 13}; la lectura del juez sobre el asiento: hilo 0 de 753, consulta 9 la forma trabajando. Probado en Canon: la forma C1699 («did i spend more on transport today than yesterday») responde comparar con el veredicto exacto del asiento («On Transport you spent the same: $110 in the compared month and $110 in the one before»).
+
+Enmienda de Canon, declarada (la misma clase que la de la 949): el árbol del asiento corre con 9 errores de tipado, los 3 de la base de la casa más 6 de esta pieza, y Canon publica con su base de 3. Las seis se curaron sin tocar el comportamiento medido, y cada cura lleva su comentario fechado en el código: el texto de la mina se declara a la cabeza de lecDosCortes con su tipo (era «var» dentro de dos bloques, TS2454; su lectura ya se guardaba con typeof); la vuelta sobre FRAME_PERIODS se conserva inerte a propósito (sus entradas son cadenas: «p.phrase» era undefined y split(undefined) no corta; activarla sería otra medida, no este puerto); y las comparaciones de «unidad» contra semestre y trimestre tras el bloque que ya devolvió su par se comparan como cadena (TS2367 por estrechamiento). Con las curas, el tipado de Canon vuelve a 3 y la forma C1699 se reprobó exacta. Y el censo de agregadores de la casa (modos-ola12) ganó su entrada: lecDosCortes quedó clasificado como agregador de gasto con su razón, porque la pieza lo volvió una cuenta propia de dos ventanas.
+
+## 1.3.954 — El marco2: la hija sobre la madre ya contestada (2026-12-20)
+
+Pieza del traslado (frontera de composición), cerrada por unanimidad (juez, Constructor y comandante) y portada a Canon como diff de 5 tajadas sobre el ask2 de la clase A: cuatro entraron por parche y la cuarta, que rehace la cerca del objeto de la mina sobre el vocabulario entero de la lectura (VOCAB_MINA), se aplicó a mano porque pisaba la zona de las enmiendas de tipos de la 953; el puerto se verificó por diff contra el árbol del asiento (291c96a6): Canon difiere solo en lo suyo y en las enmiendas declaradas. Nota de paso: la tajada cuarta retira la vuelta inerte de FRAME_PERIODS que la enmienda de la 953 había conservado; la cerca nueva la sustituye entera, por la propia mano del asiento.
+
+La pieza: el marco de la madre contestada ya existía; lo que faltaba eran las puertas de la mina de lecDosCortes, y el asiento las abre: el porcentaje, el cuanto de la diferencia («by how much», «cuanto mas»), el cada-lado con su cerca de días, el flujo cambiado (la palabra de la hija manda en el lado y en el ciudadano) y el ganador; y «entradas» entra en la regex del ingreso.
+
+La medida que viajó (acta en traslado/frontera-composicion/ACTA-MEDIDA-MARCO2.md): banco propio 10 ganadas de 10 blancos con 0 perdidas; campo 1.797 a 1.776 con 0 perdidas; el campo de la clase A 42 a 33; órdenes y no-órdenes en cero; pares {173, 6, 13}; la lectura del juez: hilo 0 de 753, consulta 1 la forma trabajando. Probado en Canon: la pareja C1154 («gastos de comida de esta semana vs la anterior» → «en porcentaje») sirve el par del asiento (Alimentos $160.50 contra $122.50, $38 arriba) con su porcentaje por lectura.doscortes.
+
+Enmienda de Canon, declarada (la misma cura que la del textoCit de la 953): el «cadaLadoSolo» del marco2 se declara a la cabeza de lecDosCortes con su tipo (era «var» dentro de su bloque, TS2454; su lectura ya se guardaba con typeof); el tipado de Canon queda en 3. Novedades menor 954, tema asesor.
+
+## 1.3.955 — La clase B: el progreso en dos cifras (2026-12-20)
+
+Pieza del traslado (frontera de composición), cerrada por unanimidad (juez, Constructor y comandante) y portada a Canon como diff de 2 tajadas sobre el ask2 de marco2, ambas con solo desplazamiento; el puerto se verificó por diff contra el árbol del asiento (59b97667): Canon difiere solo en lo suyo y en las enmiendas declaradas de las olas anteriores. Esta pieza no necesitó enmienda de tipos: el tipado de Canon queda en 3 sin tocarla.
+
+La pieza: la lectura nueva lecProgreso, tras lecDosCortes en la cascada — el progreso de un bolsillo en dos cifras (lo juntado o lo pagado, y lo que falta), con el sujeto por las rutas de la casa (la nota del préstamo filtra las genéricas y hace al préstamo ciudadano: «Préstamo del carro» hace ciudadano al carro), el desempate del carro por la palabra del turno, y las cercas de vecindad (la proyección y la hija del periodo quedan fuera).
+
+La medida que viajó (acta en traslado/frontera-composicion/ACTA-MEDIDA-PROGRESO.md): banco propio 9 ganadas con 0 perdidas; campo 1.776 a 1.763 con 0 perdidas; la clase B 8 de 20 con 12 silencios debidos; órdenes 0, no-órdenes 1; pares {173, 6, 13}; la lectura del juez: consulta 3 e hilo 3, todas la forma trabajando. Probado en Canon: la sesión C2838 («pa el carro cuanto llevo» → «y cuanto me falta») sirve por lectura.progreso el veredicto exacto del asiento: «Para Carro llevas $5,800 juntado. No tienes una meta anotada para Carro, así que lo que falta no se puede leer del libro.» Novedades menor 955, tema asesor.
+
+## 1.3.956 — La clase D: el ciudadano en dos días (2026-12-20)
+
+Pieza del traslado (frontera de composición), cerrada por unanimidad (juez, Constructor y comandante) y portada a Canon como diff de 2 tajadas sobre el ask2 de progreso, ambas con solo desplazamiento; el puerto se verificó por diff contra el árbol del asiento (23fd7a07): Canon difiere solo en lo suyo y en las enmiendas declaradas de las olas anteriores. Esta pieza no necesitó enmienda de tipos: el tipado de Canon queda en 3 sin tocarla.
+
+La pieza: la lectura nueva lecDosDias, tras lecDosCortes en la cascada — un ciudadano resuelto sobre exactamente dos días nombrados («food today and yesterday»), con la costura de sesión para el segundo ciudadano, y las cercas de vecindad: la comparación en su palabra y en su forma discontinua, lo hipotético y la hija del detalle quedan fuera.
+
+La medida que viajó (acta en traslado/frontera-composicion/ACTA-MEDIDA-DOSDIAS.md): banco propio 3 ganadas con 0 perdidas y 0 cambiadas; campo 1.763 a 1.760 con 0 perdidas; la clase D 2 de 14 con 12 silencios debidos; órdenes y no-órdenes en 0; pares {173, 6, 13}; la lectura del juez: su pareja entera en cero. Probado en Canon: el turno solo C1780 («food today and yesterday») sirve por lectura.dosdias el veredicto exacto del asiento: «Food · today (28): $0 · yesterday (27): $0.» Novedades menor 956, tema asesor.
+
+## 1.3.957 — La clase C: la cifra del hecho (2026-12-20)
+
+Pieza del traslado (frontera de composición), cerrada por unanimidad (juez, Constructor y comandante) y portada a Canon como diff de 2 tajadas sobre el ask2 de dosdias, ambas con solo desplazamiento; el puerto se verificó por diff contra el árbol del asiento (5fe81f26): Canon difiere solo en lo suyo y en las enmiendas declaradas.
+
+La pieza: la lectura nueva lecCifraMadre, tras lecRelector en la cascada — la hija desnuda de la cifra («cuanto fue», «how much», conjunto cerrado sin cola) recibe la única cifra del marco de la madre, o la línea que la narración muerta de la madre casa exactamente una vez; sin línea que case, se abstiene.
+
+La medida que viajó (acta en traslado/frontera-composicion/ACTA-MEDIDA-HECHOCIFRA.md): banco propio 3 ganadas con 0 perdidas y 0 cambiadas; campo 1.760 a 1.739 con 0 perdidas; la clase C 1 de 12 con 11 silencios debidos; órdenes y no-órdenes en 0; pares {173, 6, 13}; la lectura del juez: hilo 0, consulta 2 dirimidas de cifra verdadera. Probado en Canon: la pareja C4274 («pague la luz ayer» → «cuanto fue») sirve por lectura.ciframadre el veredicto exacto del asiento: «Fue $45 (Luz).»
+
+Enmienda de Canon, declarada: la familia del marco se compara al tipo BankFamilyId al llamar a lecAnswer (TS2345; en el asiento la familia viajaba sin ese estrechamiento); la comparación es de tipos y en tiempo de corrida la cadena pasa intacta. El tipado de Canon queda en 3. Novedades menor 957, tema asesor.
+
+## 1.3.958 — Los sobres, pulidos por las dos listas de Oscar (2026-12-20)
+
+Ola de feedback: dos listas de Oscar sobre los sobres, diez puntos, curados en una sola versión y cercados en captura958 (15/15).
+
+Primera lista. (1) El icono de ayuda ya no vive al final de la fila, donde lo tapaban los botones flotantes de la esquina: en el pliegue de Estudio el título deja de empujar (la misma ley que la tarjeta flexible asentó el 2026-12-19) y la hoja de crear gana su ayuda junto a la cabecera. (2) La palabra «Total» respira: el bloque de total y fechas lleva 14px sobre el campo de nombre. (3) La fila de la suma lee en tres celdas con su nombre pequeño arriba y su cifra debajo, con divisiones, como la banda del Archivo; el exceso se pinta de malo; los botones del fondo tienen 44px de altura y más aire. (4) Las frases sueltas de los sobres abren con mayúscula: «A mano: guarda su monto, sin conteo.», «Llevas…», «Gastado…» y «A mano · $X»; los fragmentos de en medio de una frase (tras el punto de «Repartido… de…») son continuación y se quedan. (5) La ventana se despega: telón al 62%, borde y sombra propios, y la hoja de crear nace con altura de ventana (78dvh).
+
+Segunda lista. (1) Los sobres se dejan editar: tocar la línea de un sobre en Central lleva a su tarjeta en Estudio, y la tarjeta gana la puerta «Editar»: la hoja completa (nombre, total, fechas y partes, con las subpartes conservadas y la moneda del nacimiento fija y dicha) guarda cada cambio con su evento en Cambios, pasando la cerca de solapes; el renombre de una parte compone su frase en el registro. Cerrar sigue sellado y lo archivado vuelve solo como base, como mandaba el diseño. (2) El selector «A mano» no respondía al toque dentro de la hoja: el selector de la casa se monta en portal con capa 80 y el telón de sobres vivía en 90, así que abría invisible debajo; el telón baja a 75 y el selector abre sobre la hoja, probado en el banco tocándolo. (3) El ejemplo del nombre es universal: «Vacaciones». (4) El selector gris del sistema queda vetado: las seis fechas de los sobres (la hoja, el editor de fechas de la tarjeta y la base del Archivo) se eligen en un calendario de la casa, en ventana centrada, con hoy en anillo y el día elegido en el acento. Censo declarado: quedan 9 campos de fecha con el selector del sistema en el resto de la app (el formulario de movimientos entre ellos); el veto queda por ley y su migración es territorio nombrado. (5) El quinto punto de la segunda lista llegó vacío; se le dijo a Oscar en el reporte. Además, de su primera captura: la placa del sobre salía como un círculo vacío porque faltaba el glifo MailOpen en el mapa de iconos; entra al mapa (la misma cura que la 946 hizo con Archive).
+
+Novedades menor 958, tema sobres.
+La edición añade el séptimo aterrizaje de la receta de sobres en el censo permanente (ola19 §B re-clasificado, 6 → 7).
+
+## 1.3.959 — El asiento de la clase E: el juicio (2026-12-20)
+
+Puerto del asiento de juicio de la frontera de composición, cerrado por unanimidad (juez SÍ, Constructor SÍ, comandante SÍ) y asentado aquí con su medida: banco propio 5 ganadas, 0 perdidas y 2 movidas dirimidas; campo 1.739 → 1.732 con 0 perdidas; la clase E 3 de 4; órdenes y no-órdenes en 0. Con este asiento la serie de la frontera de composición cierra entera; la clase F quedó dirimida sin construcción y su acta viaja como capital medido.
+
+Todo vive en ask2.ts, dentro de lecEvaluacion y su llamada (puerto de 43 líneas contra el ask2 de hechocifra, huella del asiento b322479f): la preocupación entra por su forma desnuda al final del turno («me conviene preocuparme?», «should i be worried?»), porque la raíz suelta es palabra de tema y no la forma de la pregunta (la primera pareja la cazó sirviendo el juicio a dichos que no lo pedían); y el ciudadano del juicio se lee también de la madre, de modo que la hija desnuda juzga la cifra de su sesión. La sonda de Canon reprodujo la sesión J101 del banco del asiento y el juicio desnudo J102 byte a byte contra el árbol del asiento (familia promedio, fuente lectura.evaluacion, el juicio sobre Comida en J101 y sobre el gasto entero en J102). Sin enmienda de tipos: el tipado queda en su base de 3.
+
+Novedades menor 959, tema asesor.
+
+## 1.3.960 — El puerto de la palabra-número que no es precio (cerca 1 de textos sucios al asentar)
+
+El asiento de la palabra-número viajó cerrado por unanimidad (juez SÍ, Constructor SÍ, comandante SÍ) y aterrizó en Canon como puerto propio sobre relato.ts. En amountSpans, la palabra-número ya no se certifica como monto cuando es la cantidad de la cosa («tres quintales», «dos bolsas», «cuatro vacas», «dos amigos»: tras ella va la cosa misma) ni cuando convive con una cifra en dígitos sin moneda propia («el cuarto dos debe 1200», «salimos los dos»: es el número de la cosa o su turno). El nombre compuesto con cifra («7-eleven») guarda su lectura, y el precio en palabras queda intacto: el compuesto («dos mil», «ciento cuatro»), el que trae su moneda («tres dolares») y el que cierra su cláusula («me pagaron cien», «gaste veinte en el mercado»).
+
+Su medida, del acta del asiento: banco propio de 16 especímenes, 3 a la pregunta honesta, 7 guardas intactas, 1 movida dirimida (N206); las parejas de la cadena de estado, 32 distintas de 22.313 con 0 perdidas, cada una dirimida en el acta.
+
+El puerto: un hunk de 42 líneas contra el relato vivo de la 957 (96fd1b4e); el relato de Canon quedó byte a byte igual al del asiento (a7ac9bda). La sonda de Canon (seis formas del banco del asiento: N101, N108, N113, N201, N203, N206) sirvió idéntica en Canon y en el árbol del asiento: «tres quintales a 920» asienta solo los 920, «con dos amigos» sin precio pregunta el monto en vez de parir un borrador de $2, y «pagué dos mil» sigue asentando sus $2.000. Sin enmienda de Canon: el tipado quedó en la base de la casa (3).
+
+## 1.3.961 — El puerto de la pierna que falta en el cambio (cerca 3 de textos sucios al asentar)
+
+El asiento de la pierna que falta en el cambio viajó cerrado por unanimidad (juez SÍ, Constructor SÍ, comandante SÍ) y aterrizó en Canon como puerto propio sobre relato.ts. Si el relato nombra un cambio (la raíz cambi-) con las dos monedas nombradas y queda un solo borrador, Faro ya no lo asienta a medias en silencio: pregunta (falta «accion») antes de que el borrador consulte siquiera el registro de deudas, porque su pierna recibida no es un ingreso suelto. El «cambie» sin dinero («cambie la llanta y me dieron 200 de vuelto») no trae las dos monedas y no entra. El asiento entero del cambio, con sus dos piernas, es de la línea del lector de cambios; esta cerca solo le niega el silencio. Con este asiento, las tres cercas del territorio de textos sucios tienen su medida completa también en la app.
+
+Su medida, del acta del asiento: banco propio con los tres especímenes a medias pasados a la pregunta y siete guardas intactas; parejas de la cadena de estado, 1 distinta de 22.313, cero daño.
+
+El puerto: un bloque de 36 líneas en parseRelato contra el relato de la palabra-número (a7ac9bda, el que la 960 dejó vivo); el relato de Canon quedó byte a byte igual al del asiento (56f09279). La sonda de Canon (cinco formas del banco del asiento: X101, X103, X201, X204, X105) sirvió idéntica en Canon y en el árbol del asiento: el cambio a medias pregunta, y la guarda del «cambie la llanta» sigue asentando su vuelto. Sin enmienda de Canon: el tipado quedó en la base de la casa (3).
+
+## 1.3.962 — Los sobres bajo su categoría, y la lista nueva de Oscar sobre presupuestos
+
+La ola trae la lista que Oscar envió mientras la 958 corría, con su rediseño al centro: los sobres dejan de vivir sueltos y nacen bajo una categoría.
+
+El rediseño. Todo sobre nuevo nace bajo una categoría del libro: la hoja de crear la elige de la lista o la crea en esa misma hoja (nombre y grupo), sin salir de ella, y sin categoría elegida el sobre no nace. El sobre sigue a su categoría de dos maneras, elegidas en la hoja: por su TOTAL, y nace con una sola parte atada a la categoría por su gasto entero entre las fechas; o POR PARTES, y las partes son el desglose de esa categoría, con sus ataduras atadas solo a sus subcategorías o a mano, en los dos pisos de siempre. La cuenta única no se tocó: la parte atada a la categoría ya contaba así. El pliegue de Estudio agrupa los sobres bajo la cabeza de su categoría, y la línea de la chip de Central nombra la categoría junto al nombre. Los sobres nacidos antes quedan como están, sin categoría, y la ganan desde su hoja de editar; el cambio queda en su registro con su hecho nuevo («Ahora vive bajo la categoría…»). La enmienda vive en el diseño de los sobres (§13) y en el tema del Manual.
+
+La lista, punto por punto. La brecha entre «Añadir otra parte» y la banda de la suma: el suelo de la hoja bajó (de min(78dvh, 700px) a min(74dvh, 628px)) y en el banco la distancia medida pasó de 63px a 9px, porque la hoja ya no se estira en vacío. El párrafo que explicaba el presupuesto salió del cuerpo de la chip: vive tras el «?» de su cabeza, en su tema del Manual. Los textos de ayuda largos se acortaron sin perder el sentido: las dos frases de la tarjeta de dos caminos, la presentación del pliegue de sobres, el vacío de la tarjeta de Presupuestos y el del pliegue de Estudio. La carpeta de Presupuestos del Archivo no nace vacía: sin sobres archivados no se enseña, y cuando vive, su línea es breve y con su bombilla. Las tarjetas de presupuesto ganaron sus puertas: cada fila lleva su lápiz, su editor cambia el tope y su moneda en el sitio, y «Quitar el presupuesto» lo retira con su confirmación; un tope no tiene archivo, y quitarlo es su salida honesta. «Te quedan» abre con mayúscula en la fila, en el número flexible y en el resumen de la chip, y las cabezas de Presupuestos, en Central y en Estudio, dicen cuántos presupuestos abiertos hay.
+
+La cerca nueva (captura962) clava la ola entera, y la de la 958 ajustó su clavo de la altura a la medida nueva, con la orden de Oscar citada. El banco, a 390px y con toques reales: la chip sin párrafo y con su «?» en la cabeza; el editor de la fila cambió el tope de Transporte de $2 a $5 y la fila lo enseñó; la hoja creó la categoría «Regalos» sin salir, la eligió, siguió el total y el sobre nació; Estudio lo agrupó bajo la cabeza de su categoría, junto al de Alimentos que el paquete de prueba ya traía.
+
+Lo que la corrida cazó y se curó en la misma ola, declarado: los clavos del anuncio (novedades346 y captura385) se movieron a la 962 como la grande más nueva, con su enmienda fechada, como manda la cadena desde la 948; el tema «sobres» del Manual partió su primer bloque de «cómo» en dos para no pasar el muro de las 50 palabras (captura379); y los censos de manos clasificaron las tres manos nuevas de la ola con su doctrina (el editor de la fila y el run de su confirmación como «campo», el crear-categoría de la hoja como «anexa») y su gobierno (cada verbo del editor consulta los asientos de presupuestos antes de escribir, modos-ola9 y modos-ola12).
+
+## 1.3.963 — Los tres asientos del frente de integración, en sombra (2026-12-20)
+
+Por la orden directa de Oscar y la regla de viaje del frente: los tres primeros asientos cerrados y verificados por el Constructor viajan juntos en una sola versión. Los tres entran EN SOMBRA a la salida de answerBankQuestion, cada uno con su módulo byte a byte, su adaptador de la casa y su resumen asentado contra la respuesta; ninguna rama lee esos campos para responder y ninguna superficie los muestra. Cada asiento midió su pareja del campo en 0 distintas de 4.939 contra la 962 limpia, y la composición en Canon repitió las medidas de las actas: la suite del auditor 115 de 115 (con su compuerta de mutación completa en los corpus v1 y v2), las suites de presupuesto y liquidez 5 de 5 cada una con sus bancos v1.2 exactos, la medición adversa vinculante 15 de 15 entre los dos módulos, y las tres pruebas de convivencia verdes.
+
+El auditor de consistencia (grok/consistencia-v6, `src/lib/faro/auditor/` + `adaptador-auditor.ts`, campo sombraAuditor: total, clases, proyectadas): computa sobre el libro entero en modo de detección; sus abstenciones declaradas viajan en la cabecera del adaptador (dichos y programas sin alimentar, cubo de deuda de tarjeta sin proyectar, transferencias cruzadas sin piernas). El módulo de presupuesto por categoría v2 (`src/lib/faro/presupuesto/` + `adaptador-presupuesto.ts`, campo sombraPresupuesto: conTope, pasadas, cerca, faltas): el artefacto de registro es la v2 contra el banco v1.2, con las tres cercas firmadas; la compra con tarjeta computa como compra a crédito y la línea en otra moneda sin tasa sale por su falta nombrada. El módulo de liquidez comprometida v2 (`src/lib/faro/liquidez/` + `adaptador-liquidez.ts`, campo sombraLiquidez: cuentas, descubiertas, comprometido, faltas): separa por cuenta el saldo de lo comprometido por programas en 30 días; el abono de un préstamo no forma posición contra el prestamista, cura que el asiento midió en su convivencia.
+
+Enmiendas de Canon, declaradas: el tipado de la casa cazó nueve errores, todos en archivos de prueba de los asientos (los árboles de los asientos no corren este tipado sobre sus pruebas); se curaron con moldes de tipado solamente (el S() de las consistencias v4, v5 y v6, los programas congelados de la v5 y el null como contexto de parseo en las tres pruebas de asiento, que conserva el valor exacto con que cada asiento se midió). Ningún archivo de módulo cambió una sola línea de comportamiento; las suites repetidas tras la enmienda: 131 de 131.
+
+## 1.3.964 — El bloque de lectores: tres en sombra y el toque de cifras sirviendo (2026-12-20)
+
+El bloque entero del frente de integración viaja en su propia versión, por la regla asentada. Tres lectores de Grok entran byte a byte bajo `src/lib/faro/lectores/` (cuotas, grok/cuotas-v1, 21 de 21; transferencias, grok/transferencias-v1, 26 de 26; día de pago, grok/diapago-v1, 20 de 20) y leen la frase entera a la salida de parseRelato por un solo adaptador de la casa (`adaptador-lectores.ts`): su lectura queda en sombraLectores contra cada resultado, sin servir nada. El cuarto lector, el de cifras (grok/cifras-v1, 30 de 30), entra SIRVIENDO en español, por el alza del comandante con la medida de su sombra fresca: los tokens de dígitos de amountSpans se leen por su tabla (valorCifraEs), con el idioma cosido por las cláusulas hasta amountSpans; las palabras-número quedan con la tabla de la casa y el camino inglés no se toca.
+
+El hallazgo del asiento viaja con el bloque: splitSentence protegía el separador de miles al cortar la frase y lo restauraba siempre como coma, así que la forma europea «2.400» llegaba al lector ya reescrita; la restauración ahora es fiel (coma o punto, como se dictó), y la convivencia del juez quedó 6 de 6. Las parejas del asiento: consulta 0 distintas de 4.939; en el estado del asentado, canónicas 0 de 390 y B1 0 de 818, y las 10 que se mueven (4 de 1.482 órdenes, 6 de 19.623 no-órdenes) son una sola forma, el monto en forma mixta («84,600.00» y sus hermanas), que la base no leía y el toque lee entero con la cifra exacta. En Canon: relato.ts byte a byte con el árbol del asiento, suites del bloque 103 de 103 (los 97 de los lectores y las 6 de la convivencia), tipado en la base de 3, sin enmiendas.
+
+Enmienda de Canon sobre el asiento (1.3.964, por fallo del comandante): la primera corrida de esta ola cazó lo que las parejas del asiento no podían ver: la tabla española del lector declaraba nula la forma europea de punto («11.700»), y esa lectura es ley de la casa desde la ola 702, nacida del caso de campo de Oscar (la sesión de Alvin, 2026-12-07: «ayer me pagaron 11.700» se asienta como 11,700). El comandante falló que gana la cerca de la casa, y la tabla quedó corregida en el asiento: en español, el punto que separa grupos estrictos de tres dígitos lee miles («11.700», «2.400», «1.200.000»); el punto con uno o dos dígitos sigue decimal; la coma decimal queda como estaba; el inglés no se toca; y por la segunda letra del mismo fallo, la forma compuesta europea («2.400,50») también lee entera, 2400.5: el punto agrupa de tres y la coma cierra el decimal, las dos razones juntas. Dos clavos que afirmaban la tabla vieja (la agrupación de cifras y la sonda europea del asiento) se re-clavaron sobre la tabla corregida con el fallo citado; la cerca 702 volvió a verde y la corrida entera de la ola cierra en su base. La corrección viaja también a la pieza del Círculo ❄️ como sucesora, por la silla de su juez, para que la pieza cerrada y la app no queden con tablas distintas.
+
+## 1.3.965 — El componedor de lectores, en sombra (2026-12-20)
+
+Asiento del frente de integración (Círculo ❄️, construido por el relevo de Grok como mano de la casa, verificado por su juez contra su banco sellado: 49 de 49), compuesto sobre la 1.3.964 viva. El componedor lee un fragmento dictado entero, lo parte en piezas y lee cada una con el lector cerrado que le corresponde (los seis viajan copiados dentro de él: cifras, fechas, rangos, relativas, correcciones y modalidad). Corre EN SOMBRA a la salida del relato, junto a la sombra de los lectores de la 964: su composición (cuántos segmentos y de qué lectores) queda asentada en sombraComposicion contra cada resultado, y ninguna rama la lee para asentar ni se muestra en ninguna superficie.
+
+Medida del asiento: su banco sellado de compuestas, 49 de 49; parejas en casa, 0 distintas de 4.939 en consulta y 0 en los cuatro bancos de estado (órdenes 1.482, canónicas 390, B1 818, no-órdenes 19.623). En Canon: su suite y la de convivencia, 11 de 11.
+
+La tabla interna, verificada: el aviso del comandante mandaba curar la copia de la tabla de cifras que el componedor lleva dentro, porque nació de la orilla sin corregir. Al puerto, la copia ya traía la sucesora (v2.1) con la tabla fallada, y la verificación diferencial de la casa la midió acorde con la tabla de la 964 en 38 formas, incluidas las de borde («11.700», «2.400,50», «12,34.56», «1.234,567»): la app no queda con dos tablas, y no hizo falta enmienda en esa copia.
+
+Enmienda de Canon declarada (1.3.965, materia de viaje nombrada en el acta): el corredor del banco sellado (componedor/mide-banco.ts) nombra su carpeta de custodia fuera del árbol de la app, ruta que dentro de Canon no resuelve; el archivo no corre nunca en la app, y su tipado quedó silenciado con una marca fechada, sin tocar su medida. El tipado de la casa queda en su base de 3.
+
+Con este asiento, la cola declarada del frente de integración queda asentada entera en la app: el auditor, el presupuesto y la liquidez (963), los lectores (964) y el componedor (965).
+
+## 1.3.966 — El resto de los lectores, en la misma sombra (2026-12-20)
+
+Asiento del frente de integración (Círculo ❄️, reverificado contra la base viva 1.3.965): los diez lectores aprobados que no viajaron en el bloque de la 964 ni dentro del componedor se suman a la sombra del relato por el mismo adaptador de la casa: horas, duraciones, frecuencias, cambio, saldos, deudas, nombres, programas, intereses y aproximaciones. Cada uno lee la frase entera y asienta si leyó, sin servir nada: ninguna rama lee la sombra para asentar ni se muestra en ninguna superficie. El lector de nombres resuelve contra los candidatos que la casa le pasa (las categorías por el nombrador y sus nombres propios, las tarjetas, los prestamistas y las personas del registro), y el de programas recibe el hoy del relato; los dos van declarados en la cabecera del adaptador.
+
+Medida del asiento: las suites de los diez módulos, 264 en verde en su carpeta y la misma cuenta dentro del árbol; convivencia 2 de 2 (su construcción cazó una lista de candidatos con indefinidos que mataba la sombra entera en silencio tras su try, corregida a la lista del nombrador antes de cerrar); parejas contra la 965: campo 0 distintas de 4.939 y estado 0 en las cuatro superficies (órdenes 1.482, canónicas 390, B1 818, no-órdenes 19.623). En Canon: las suites del frente de lectores cierran 372 de 372 con la cerca de la ola 702 verde, y el tipado queda en su base de 3, sin enmiendas.
+
+Nota de la casa, declarada: el comentario de cabecera del adaptador seguía diciendo «la forma europea nula» sobre la tabla de cifras, palabras de la tabla vieja que el código ya no cumple desde la 964; el comentario quedó corregido a la tabla fallada en esta misma ola, sin tocar código.
+
+## 1.3.967 — Las piezas de alcance y metas, en sombra (2026-12-20)
+
+Asiento del frente de integración (Círculo ❄️, mano de alcance y lector de metas, reverificados contra la base viva 1.3.965): derivadas, comparaciones, calculadora, horizonte, reparto, liquidación y metas corren EN SOMBRA a la salida de la consulta por un solo adaptador de la casa, encadenadas tras las sombras que ya viven. La proyección del libro es la del auditor, con dos añadidos declarados en la cabecera del adaptador para metas (la línea de ahorro lleva en meta el nombre de su fondo cuando la nota o la cuenta lo nombran; el plazo no se alimenta porque la casa no lo guarda en la línea) y las tasas sin alimentar, que es la cerca declarada de las piezas que las piden. El resumen que viaja en sombraAlcance es la forma que cada pieza reconoció, sin servir nada: ninguna rama lee ese campo para responder.
+
+Medida del asiento: las suites de las siete piezas, 1.349 en verde en el árbol; convivencia 3 de 3; pareja del campo contra la 965: 0 distintas de 4.939. En Canon: las suites del bloque cierran sin un fallo, el ask2 compuesto quedó byte a byte con el del asiento, y el tipado vuelve a su base de 3 con tres enmiendas declaradas: las sondas del comandante que viajan dentro de comparaciones y horizonte pasan sus opciones con un molde de tipado solamente (las piezas no declaran «idioma» en sus opciones; el valor en tiempo de corrida es el mismo que las piezas midieron en su silla).
+
+## 1.3.968 — La clase de la existencia (2026-12-20)
+
+Asiento del frente de integración (Constructor, sobre la base viva): nace una clase que SIRVE, de la mano del propio usuario. Sus siete preguntas desnudas («¿Tengo money?», «¿Tengo ingresos?», «¿Tengo gastos?», «¿Tengo ahorros?», «¿He hecho ahorros?», «¿He hecho gastos?», «¿He hecho ingresos?») no recibían respuesta en la app viva: seis caían en aclaración y una en «todavía no lo sé responder». La puerta de la existencia, tras la de los sobres y con su misma guarda, lee el turno entero cuando su forma es tener o haber hecho más un género desnudo del libro (ingresos, gastos, ahorros, dinero, deudas, y las formas con «algo»: guardado, ahorrado, pendiente), y contesta sí o no desde el libro bajo la ley de la respuesta honesta: con el conteo y la cifra que el libro sostiene, y la ausencia dicha cuando no hay nada. Sobre el libro vacío la puerta contesta NO por clase, sin aclaración: aclarar con el libro vacío delante es fallar con la respuesta en la mano. Cualquier añadido (cifra, periodo, ciudadano, comparación, cola) se abstiene y la cascada sigue.
+
+La pieza trae además la forma con tercero nombrado («tengo algo pendiente con X»: lee las deudas vivas y lo prestado, y contesta con lo que resta y su sentido) y la herencia de la clase: la madre de existencia con la hija de monto desnuda («¿y cuánto?») se contesta de la madre. Las respuestas de la puerta nacen con el marco de la sesión adjunto, con la convención de la casa: la sonda del juez cazó que contestar sin marco dejaba huérfana a la hija siguiente, y la cura viaja en la pieza.
+
+Medida del asiento: banco de formas 42 de 42 en verde; el examen de los especímenes sobre el libro de prueba contesta los siete SÍ por la puerta con los datos medidos del libro, y sobre el libro vacío los siete contestan NO sin inventar. En Canon: la suite 42 de 42, el tipado en su base de 3 sin enmiendas, y la corrida completa en su base.
+
+Enmienda del asiento (1.3.968), declarada: la primera composición chocó con dos cercas vivas de la casa. El censo ola28 y la cerca deuda-existencia fijan que la pregunta desnuda de deuda la responde la familia deudas, y la sonda sobre la base viva lo confirmó con la respuesta entera: «Sí: en total debes $7,197 — $6,315 en préstamos, $882 en tarjetas», con sus piezas. La puerta se abstiene en las formas desnudas del sustantivo deuda/deudas/debt/debts sin contraparte (gana la cerca viva de la casa, el precedente de la 964, con fallo del comandante a favor): una puerta nueva no degrada una respuesta viva más rica. La puerta conserva la contraparte nombrada, el «algo pendiente» y los demás géneros, que sí curan silencio medido, y la herencia sigue la misma abstención: la hija tras esa madre recibe por el marco de deudas la lista entera. La cura se aplicó en la silla del Constructor y viajó en su árbol (suite 44 de 44 con sus filas re-ancladas); en Canon las tres cercas cierran verdes juntas.
+
+Segunda enmienda del asiento (1.3.968), declarada: la pareja del campo sobre el árbol curado cazó un segundo choque de la misma ley, la cadena de Carlos (filas C2080 y C2081). Las formas de contraparte por la vía de la deuda («le debo algo a X», «tengo alguna deuda con X», «do i owe anything to X») las contesta cobros en vivo, y mejor, cuando el nombre resuelve en el libro (la cifra de la Visa, el detalle del préstamo, la corrección de sentido con la persona que te debe); la puerta las tomaba con un veredicto más pobre, y con Carlos engañoso en su arranque. La cerca asentada viaja en la pieza: la forma trae su vía, y por la vía de la deuda la puerta se abstiene cuando el nombre resuelve; la vía de lo pendiente («tengo algo pendiente con X», «do i have anything pending with X») es silencio para todo nombre y queda entera en la clase, con su cifra y su no. La herencia sigue la misma cerca. La misma ronda curó el descriptor del banco: «the bank» no resolvía contra «Banco Nacional» y la clase firmaba un no falso con la deuda viva; el descriptor genérico resuelve a las deudas de tallo banco/bank sumadas, y con la resolución la vía de la deuda se abstiene y la de lo pendiente contesta la cifra; la forma inglesa con «outstanding» entró también en la vía de lo pendiente, verificada por el juez. La pareja del campo sobre el árbol final leyó 8 filas distintas de 4.939, las 8 ganancias (las cadenas de la señora Pérez, de la tienda en las dos lenguas y del jefe, al no con el nombre), y la cadena de Carlos de vuelta en cobros por la cerca de las dos vías. Suite del asiento 46 de 46 en Canon, con las cercas de la casa verdes junto a ella.
+
+## 1.3.969 (Dec 20, 2026) — el paquete de diseño de Inspiration, integrado por su propia mano
+
+Por orden de Oscar, el paquete entero diseñado en el banco faro-haz (sobre la 964) se integró en Canon desde el chat de Inspiration, pieza por pieza, sin pasar por la línea de Canon: antes de tocar, el mapa de choques leyó los 29 archivos que diferían entre el banco y el árbol vivo (968) — 24 solo del banco, 5 solo de Canon (adaptador-lectores, ask2, relato, novedades, build-version) y 2 nuevos — y ningún archivo llevaba las dos manos. Las 26 piezas entraron byte a byte idénticas y verificadas con cmp; las diferencias que quedan entre el banco y el árbol son exactamente los 5 archivos de Canon.
+
+El paquete: la luz de la torre del Asesor vuelve en el estado corto y es roja como sus números (revoca la ausencia de la 1.3.215); los sobres salen de la tarjeta de Presupuestos; cada presupuesto en su propia tarjeta profesional con su banda de tres cifras (llevas, tope, quedan — la tercera siempre «quedan», también en la prosa de las tarjetas de plan); la figura del Queda baja a su propia línea; el editor de topes ya no se sale de su tarjeta; la ayuda de Presupuestos abre el Manual y cada fila lleva la suya (tema nuevo «presupuesto-fila»). La escalera asentada por Oscar — Categoría, Tipo, Clase — vive en toda superficie que el usuario lee (el genérico es «plan»), con su tema del Manual reescrito y la puerta de la Ruta B: al asentar un gasto, la línea puede nombrar el tipo y la clase del plan vivo de su categoría (partRef en la línea, resuelto antes que las ataduras en envelopeFigure), y una clase sin atadura cuenta por esa puerta. Mover un tipo a otra categoría y una clase a otro tipo o categoría, con las líneas reescritas y el plan que nace cuando el destino no tiene plan (mover.ts nuevo, 5 pruebas); quitar desde el formulario también pide confirmación. La tarjeta madre de Central con su placa que enmarca título y resumen, la luciérnaga que explica la cifra, las ayudas a 5px medidos en cabeza y filas, el pliegue de Planes en Estudio con su banda de trabajo (conteo y puerta de crear), la cabeza de categoría con su recuadro y su descriptor en pastillas, el hilo sutil que la une a su plan, la cabeza del plan asentada por Oscar (anillo grande y banda de dos celdas, porque se lee mejor en vertical), los tipos con su anillo y sin la celda del tope, la luciérnaga diminuta junto al tope, y el suelo de Tron quieto en Estudio y Asesor (data-study en shell.tsx). Nota de Novedades «grande» en esta misma entrega.
+
+Medida del asiento: el conjunto afectado 191 de 191 en el árbol de Canon, el tipado en su base de 3 sin enmiendas, y la corrida completa de la casa en su base.
+
+## 1.3.970 — Los logros: el concepto sin clase (2026-12-20)
+
+El asiento de LOGROS del frente de traslado, sobre la base 969: su puerta en la cascada, tras la de los sobres y antes de la de la existencia, con su misma guarda; firma la familia «logros».
+
+La pieza nació del espécimen de Oscar «Muéstrame mis logros de este año», que la app contestaba con los movimientos de salida del periodo, que no eran logros ni venían de su libro. La puerta lee el turno que nombra los logros como su demanda y contesta la verdad del concepto: «logros» no es una clase del libro, y nombra lo más cercano que el libro sí guarda (sobres cerrados, metas alcanzadas, deudas saldadas), cada uno con su cuenta, computado del libro dado. Sus cercas: la cola temporal no captura la pregunta hacia los movimientos del periodo; la cota del año nombrado ata donde la clase trae fecha (los sobres, por su cierre) y las clases sin fecha se cuentan del libro entero, dicho en el veredicto; sobre el libro vacío el veredicto es el vacío dicho, sin cifra; el veredicto lleva cuentas y ningún movimiento, y las piezas van vacías. La respuesta nace con el marco de la sesión, como toda la cascada.
+
+Medida del asiento: suite 19 de 19; pareja del campo 0 distintas de 4.939 contra la base 965.
+
+Enmienda de Canon (1.3.970), declarada: un error de tipado en la puerta, curado con un molde solo de tipado y un comentario fechado en el código. CreditCard no guarda balanceMinor (su saldo vive en sus lecturas), y la línea del asiento lo leía sobre la tarjeta; el molde conserva el valor exacto que el asiento midió (sin balance leído en ese campo, la tarjeta archivada no cuenta como saldada en esta cuenta, igual que en el árbol del asiento, cuya única tarjeta de prueba es la lista vacía). El hallazgo queda avisado al Constructor: si la cuenta de saldadas debe leer el saldo verdadero de la tarjeta, es cura de su silla y viajará como pieza nueva.
+
+Corrida de la casa: 7.581 pruebas, 26 fallos de la base conocida y el tipado en su base de 3. La corrida cazó un fallo 27 que no es de esta ola: el pin de captura385 seguía fijado en la 1.3.962 como la grande más nueva, y la 969 nació grande; el pin se re-fijó a la verdad del árbol (1.3.969) con su enmienda fechada en la cerca, re-probado en verde, y queda declarado aquí porque la corrida de la 969 no lo había cazado.
+
+## 1.3.971 — La cura del fallo de los logros, y «cómo voy» con sujeto (2026-12-20)
+
+LA CURA DEL FALLO DE CAMPO (Oscar, en vivo, la noche del 2026-12-20): preguntó «Cuales son mis logros este año?» y la app le contestó con los movimientos de salida del año por $736.96, citados de «Los libros del mes». El diagnóstico, medido de primera mano en el árbol, y sus tres cercas:
+
+El libro de la cifra quedó identificado: es la muestra legada de la casa (agosto de 2026: 15 filas, 9 de salida que suman C$27,160 exactos), que el teléfono de Oscar todavía guarda como su libro; la ruta del periodo sumó sus salidas del año y las convirtió a dólares al tipo del día (por eso la cifra se movió desde los $738.92 de la tarde sin cambiar los 9 movimientos). Sobre el libro vacío de verdad la misma ruta contesta vacío, probado en el árbol; y la carga de la app ya vacía sola un libro personal que es muestra pura, también probado. Que la copia de su teléfono siga viva se explica por una de dos causas de su lado (el modo ejemplo encendido, o una fila de la muestra ya cambiada: la pureza es estricta y un solo campo la retira), y queda declarado así porque su almacén no se puede leer desde aquí.
+
+La puerta de logros de la 970 sí cubre la forma exacta, medido: la pregunta entra y recibe su veredicto. Su teléfono aún no había tomado la 970 al preguntar (la pregunta llegó minutos tras la publicación, dentro de la ventana de la actualización). La puerta traía un hueco menor: la cola «este año» sin el «de» no ataba el año y la cuenta corría por todos los años. Curado en logros.ts con su comentario de enmienda fechado y su prueba con la forma exacta de Oscar (la suite de logros sube a 20 de 20).
+
+La cerca de la mayúscula inicial, por su fallo: toda respuesta del Asesor abre con mayúscula. Vive en la salida de answerBankQuestion (conMayusculaInicial), sobre el veredicto ya compuesto, venga de la plantilla que venga: sube la primera letra del texto tras la apertura que la preceda, y nada más toca.
+
+La cita exacta, de su foto de la 970 verificada en vivo (la puerta contestó entera, sin la cifra de la muestra): el bloque «De dónde sale esta cifra» seguía citando «Los libros del mes» bajo un veredicto cuyas cuentas salen de sobres, metas y deudas. La puerta de logros ahora nombra su fuente verdadera: nueva entrada del mapa, «Tus sobres, tus metas y tus deudas» (logros.clases), y lecAnswer acepta la fuente propia de cada puerta en vez de heredar la de las líneas del mes. En la misma línea, el nombre español de la función de los libros del mes pierde la enumeración entre paréntesis y cabe en una línea, como el inglés (punto de Oscar por la línea de Inspiration). Las puertas hermanas con la misma herencia (existencia, cómo voy, sobres) quedan nombradas para su propia cita en la ola que sigue.
+
+EL ASIENTO DE «CÓMO VOY» CON SUJETO, del frente de traslado, sobre la base 970: su puerta en la cascada, tras la de los sobres y con su misma guarda, y su pierna de herencia fuera de la guarda, porque el turno de la hija trae conversación. Firma la familia «sintesis», en las clases «sintesis.sujeto», «sintesis.cola» y «sintesis.herencia».
+
+La pieza: el «cómo voy» con un sujeto nombrado ya no recibe el veredicto genérico del conjunto. La puerta sirve el sujeto desde su sujeto: el ciudadano con su mes y su total, la tarjeta con su deuda, la persona con lo que resta y su sentido, el sobre con su estado y su total; y el nombre que no es clase del libro se declara sin clase, con su nombre. La resolución del sujeto va primero por el nombre exacto y después por la frase descriptiva que calza una clase por su descriptor asentado (la costura de B4959: «the money I send home» se sirve de las Remesas, en las dos lenguas). Las colas que la síntesis no leía (hoy, el año) reciben su síntesis acotada. La herencia: la madre con sujeto y la hija comparativa se contestan del sujeto de la madre, comparando sus dos periodos, solo ciudadanos. Toda respuesta nace con el marco de la sesión.
+
+Medida del asiento: suite 24 de 24; pareja del campo sobre el árbol final, 3 filas distintas de 4.939 contra la base 965, las tres adjudicadas buenas de antemano (C1315 contesta el día; C2752 y C3027 reciben la declaración de su nombre). El módulo viaja byte a byte; las enmiendas de Canon viven en la composición, declaradas: la corrida de la casa cazó tres robos de la puerta que el banco del campo no traía. (1) «How am I doing with the 50/30/20 rule?» y sus escrituras con comas («50, 30, 20», «50,30,20») se declaraban sin clase, robadas de su familia (regla, que las sirve nombrándola; los pines viven en modos-ola33 F5 y ola34 F8): la puerta se abstiene cuando el sujeto nombra la regla en cualquier escritura. (2) «¿cómo estamos con las finanzas?» recibía la declaración de «mis finanzas» como nombre sin clase, cuando el sustantivo genérico del dominio es la cola de la síntesis, que lo sirve como su «¿cómo voy?» a secas (escudriñio-c): si el sujeto no resolvió a ningún objeto del libro y su palabra es genérica del dominio, la puerta se abstiene en vez de declarar. Las dos abstenciones llevan su comentario fechado en ask2 y quedaron re-probadas en verde (ola33, ola34, escudriñio-c y la suite del asiento: 92 de 92). El tipado queda en su base de 3.
+
+Corrida de la casa: la corrida sobre la composición tal como llegó del asiento (red971) midió 7.605 pruebas con 32 fallos: los 26 de base y 6 líneas de más en 4 suites, todas robos o censos de esta ola (la regla en sus escrituras y el sustantivo genérico, curados arriba; el censo de caras de la ola 12, que ganó la entrada de la cara nueva de la puerta en la síntesis, con su clase y su razón). La corrida siguiente (red971b, 7.606 pruebas) cazó dos más de esta ola, y los dos se curaron y re-probaron en verde antes de la final: la comparación desnuda contra el año pasado («respecto al año pasado, ¿cómo voy?»), cuya cláusula del frente la puerta leía como sujeto sin clase, robada de la síntesis comparativa de la casa que la mide a igual tramo (la cerca de la ola 835; la puerta ahora se abstiene con marcador de comparación), y el barrido del mapa de la ola 29, que ganó el conteo de las tres entradas nuevas (43, con su historia escrita) y la excepción escrita de la llave compartida «sobres». La corrida final, sobre el árbol ya curado (red971c): 7.606 pruebas, 26 fallos, todos los de la base asentada (16, 0, 8, 0, 0, 1, 1 por trozo), y el tipado en su base de 3. Nada de esta ola quedó en rojo.
+
+## 1.3.972 — El paquete TINTA de Inspiration: la tarjeta madre y las notas de luciérnaga (2026-12-20)
+
+El paquete nació en la silla de Inspiration, de los fallos de Oscar sobre su teléfono la noche del 2026-12-20, y él lo aprobó pieza por pieza antes de ordenar su paso. Integración de la misma silla, como la 969: mapa de tres vías verificado contra la 971 aterrizada (los 7 archivos del paquete, byte a byte la base en el árbol; la 971 no los tocó) y copia limpia, sin fundir a mano.
+
+LAS PIEZAS. (1) La cifra resumen de la tarjeta de Presupuestos en Central ya no viste el blanco intenso del título: su tinta es la del texto al 72% con el mudo al 28%. (2) La nota de esa cifra, que nace de su luciérnaga, viste la ropa asentada de su familia: superficie sólida, borde de su ámbar al 25%, esquina 14, su bombilla dentro en el color de la luciérnaga — su borde ámbar nunca había pintado, porque su variable vivía en la tarjeta y la nota cuelga de la envoltura hermana; la variable vive ahora también en la envoltura. (3) La nota se cierra tocando fuera de ella, no solo en la luciérnaga (medido en el banco: abre, y el toque fuera la cierra). (4) El texto de quitar un presupuesto, en corto, por orden suya («la gente no lee tanto»): quitar el tope no borra líneas y el gasto deja de contar contra uno, dicho en dos frases. (5) El botón del editor se llama Remover, como el de la confirmación, y los tres botones del editor (Remover, Cancelar, Guardar) van en una sola fila que llena el ancho. (6) La luciérnaga de la cifra baja de 5px a 4px, con su resplandor en proporción.
+
+LA REGLA DE LAS NOTAS DE LUCIÉRNAGA (Oscar, 2026-12-20 22:53, con su precisión de las 23:01 y las 23:04): toda nota que nace de una luciérnaga lleva la bombilla de la casa en el color de su luciérnaga y viste la misma ropa; su dirección sigue al anfitrión (cerrado, abajo; abierto, arriba), y la nota cuelga FUERA del widget que explica, anclada en su borde — nunca encima de lo que explica. El censo de la regla son tres notas: la de la cifra de la tarjeta madre, la del tope del tipo en los planes (que además abría sobre el cuerpo de su propio tipo y ahora sube sobre la cabeza del plan, con su número libre) y la de la luz de naturaleza de Ahorros, cuya bombilla va en el tono de cada luz y en gris para la sin declarar, y cuyo ancla en las cajas cerradas de Central es el borde inferior de la caja, no la luz que vive dentro de ella.
+
+Archivos: budgets-card.tsx, budgets.css, fund-light.tsx, fund.css, screens.tsx, sobres.css, sobres.tsx. Medida en el banco de Inspiration: 122 de 122 en el juego tocado y el tipado en su base de 3; la corrida de la casa sobre el árbol integrado queda asentada al cierre de esta entrega.
+
+## 1.3.973 — La escalera en la voz del Asesor (2026-12-21)
+
+La corrección de Oscar del 2026-12-20, con su palabra: «Ya no se llaman sobres.» El presupuesto se nombra por su categoría, que es la madre; los tipos son sus subcategorías y la clase es la sub-subcategoría, y el Asesor contesta por esa escalera porque se le puede preguntar por cualquiera de sus pisos. La palabra común «sobre» no es el blanco: lo es el nombre del concepto.
+
+La medida antes de construir, con sonda sobre el libro de la casa: las formas de la escalera ya llegaban («¿cuánto llevo en el tipo Comida?», «¿cuánto gasté en la clase Despensa?», «del presupuesto de…») y contestaban desde la única cuenta con sus cifras; lo que faltaba era la voz y la ruta por la madre. La ola trae las dos cosas.
+
+La voz, barrida en cada veredicto que la consulta compone (sobre-consulta.ts): el presupuesto se nombra por su categoría cuando la tiene («el presupuesto de Alimentos») y por su nombre propio con el sustantivo corregido cuando no («el presupuesto «Viaje a Nicaragua»»); la parte es «el tipo» y la subparte es «la clase», en las dos lenguas, en la cuenta entera, en la de cada piso, en el cierre sellado, en la ambigüedad, en los cambios y en el sin repartir. Las frases del registro de cambios (eventPhrase en sobre.ts), que el Asesor cita al contar qué cambió, hablan la misma voz. El veredicto de logros lee «presupuestos cerrados», y los dos veredictos de la regla que nombraban «ese sobre» para la parte de gustos dicen «ese presupuesto». La cita de la puerta se renombró con la escalera: la entrada «sobres.cuenta» del mapa pasó a «presupuestos.cuenta» («Tus presupuestos») y la de logros lee «Tus presupuestos, tus metas y tus deudas»; el Constructor adopta la clave nueva en su paquete, como quedó asentado.
+
+La ruta por la madre: la consulta ahora encuentra el presupuesto también por el nombre de su categoría cuando el turno nombra la estructura («¿cómo va el presupuesto de Alimentos?»), con su cerca declarada: la forma del tope («¿cuánto me queda de mi presupuesto de Alimentos?») queda fuera entera, porque es de la familia del tope mensual y no de este plan (la cerca vive en findHits y la mide ES24, que la primera forma de la ruta robaba y la corrida de la casa cazó en la composición). La cerca nueva vive en captura973 (3 de 3): la voz en los tres pisos con sus cifras, la ruta por la categoría con el nombre de la madre en el veredicto, y la forma del tope en silencio en esta puerta.
+
+Los pines de la voz vieja en sobre-consulta y logros se re-fijaron a la voz nueva, declarados aquí: son el cambio que Oscar ordenó, no una deriva. La voz del sujeto presupuesto en «cómo voy» viaja con el paquete del Constructor, ya construida y medida en su silla (su suite, 26 de 26), y se compone en su versión. El identificador interno de la familia («sobres») no cambia: no es voz, es la llave del registro.
+
+Corrida de la casa (red973): 7.609 pruebas, 26 fallos, todos los de la base asentada (16/0/8/0/0/1/1), tipado en su base de 3, sin enmiendas. La corrida cazó cinco pines ajenos a la voz y se curaron en esta misma ola, declarados: la serie de captura385 y el anuncio de novedades346 nombraban la 1.3.969 como la grande más nueva y la 1.3.972 (TINTA, grande) los había sucedido sin re-fijarlos — re-fijados a la 972 con su historia; dos pines de luz sobre la nota de luciérnaga de la 972 (el pop viste ahora su clase de estado dentro del mismo portal, y su letra asentó en 500) — re-fijados a la forma viva, la ley del portal intacta; y el pin de captura958 sobre la frase del renombre, que la voz nueva de esta ola mueve a «El tipo se renombró de». Las cinco suites curadas corren verdes (40 de 40) y la cuenta efectiva de la corrida es la base.
+
+## 1.3.974 — La cámara interna del escáner y Publix con mayúscula (2026-12-21)
+
+Dos órdenes de campo de Oscar, llegadas por Inspiration. La primera, con su foto de la Bandeja: «Enséñale al escáner a reconocer a Publix con mayúscula». El logotipo de Publix va en minúscula y la lectura lo trae como se lee; el concepto del borrador nacía de ese texto y nada en la vía sabía que es un nombre propio (su «Marathon 125» entraba bien; su «publix», no). La cura es una tabla de nombres canónicos de comercio en receiptparse (MERCHANT_CANON), aplicada donde el concepto se compone — en el recibo y en la suscripción — para que el borrador y la llave de comercio de las reglas nazcan ya canónicos; la comparación no mira mayúsculas y el resto del nombre leído se conserva («publix #441» entra «Publix #441»). Primera entrada: Publix. La tabla queda abierta a los comercios que Oscar enseñe. La cerca vive en captura974: el recibo leído en minúscula nace «Publix» con su monto, y la tabla no toca ningún otro nombre.
+
+La segunda, su fallo: «Escanear con la cámara pierde la foto». La puerta Cámara era un input con capture: sacaba al usuario a la app de cámara del teléfono, Android podía descartar la página de Faro con la cámara al frente (su desbloqueo por huella remontaba la app) y el cambio del input nunca entregaba el archivo. No había getUserMedia en ninguna parte del árbol. La cura es la que Oscar propuso y el veredicto de Inspiration confirmó: una cámara interna. El visor vive dentro de Faro como hoja del flujo de escaneo (getUserMedia, cámara trasera), el usuario no sale de la app, y la forma es la que Oscar diseñó en su lote: cada foto se alinea en la tira al pie del visor, con su conteo visible y su quitar antes de seguir; sin sacar foto se puede seguir sacando; y Continuar entrega el lote entero a la vía del escaneo — nada se procesa hasta Continuar, así ninguna foto espera a la anterior, y cada foto nace como su propio borrador en la Bandeja, que ya guarda varios en espera. El lote hereda el tope de la vía (12). La puerta nativa salió de la superficie entera (la cerca de captura974 lo mide: ningún capture queda); si el permiso se niega o el aparato no puede, la hoja ofrece Imágenes y las puertas de hoy quedan como camino. Lo que solo el teléfono de Oscar prueba: getUserMedia dentro de la PWA instalada — declarado, como quedó declarado en su día el archivo HEIC exacto de su cámara.
+
+La forma se probó al ancho del teléfono en el banco, con la cámara falsa del banco: el visor vive, el obturador captura y las fotos se alinean en la tira con su conteo (dos fotos, conteo 2, cada una con su quitar, Continuar presente). Corrida de la casa (red974c): 7.609 pruebas, 26 fallos, todos los de la base asentada (16/0/8/0/0/1/1), tipado en su base de 3, sin enmiendas.
+
+## 1.3.975 — La muestra legada sale del libro personal (2026-12-21)
+
+La decisión de Oscar del 2026-12-20, en su forma exacta: sale solo el Piso 1 — la muestra legada sembrada en los libros personales — y el modo de ejemplo (el Piso 2: su tarjeta, su interruptor y su libro sellado) queda intacto. La ola es más estrecha de lo que el inventario temía, porque la maquinaria ya existía: stripSample quita por identidad (las filas demo, por su id o su seriesId con el prefijo de la semilla, y el mobiliario exacto de la semilla: la sub de su cuenta y sus topes exactos), y la siembra en libros nuevos ya estaba muerta en el código de hoy (ningún llamador fuera de la propia muestra compone la plantilla de agosto; los libros personales nuevos nacen vacíos, probado en la 971). Lo que quedaba era la puerta y el botón.
+
+La puerta: seedLedger limpiaba el libro personal solo si se leía puro contra la plantilla de hoy (isPureSample). La copia de Oscar vivió versiones, dejó de leerse pura y su residuo (las 15 líneas de agosto) se quedó para siempre con su interruptor apagado: ese fue el libro del que salió la cifra de su fallo de la 971. Desde esta ola la carga pregunta por el residuo (sampleResidue: filas demo o el mobiliario exacto) y lo quita siempre, se haya tocado el libro o no; lo que el usuario asentó, editó o fijó con otra cifra es suyo y no se toca — medido con su caso: su tope de $500 no coincide con los topes exactos de la casa (que son en córdobas) y queda intacto. Su libro queda con solo lo suyo en su próxima apertura, sin que toque nada. El reconocimiento de pureza no muere: sigue viviendo donde la regla de ascenso del propio modo lo usa (withSampleArc), fuera del camino del libro personal.
+
+El botón: «Quitar filas de ejemplo» existía solo para el residuo del Piso 1 en el libro personal; con la limpieza al abrir, su razón muere y el botón sale de la tarjeta (el interruptor y «Reiniciar ejemplo», que son del modo, se quedan). El término salió también de los términos del tema «ejemplo» del Manual. Los pines de la ley vieja en sample.test se re-escribieron a la ley nueva, declarados: el libro de solo descendientes no es muestra pura y la carga lo limpia igual. La cerca de la ola vive en captura975: el libro mezclado e impuro con residuo se limpia dejando solo la fila del usuario, el tope propio no es residuo ni se quita, y la puerta de pureza y el botón están fuera de sus superficies.
+
+Corrida de la casa: 7.609 con 30 rojos en su conteo crudo y el tipado en su base de 3. Los 25 de los chunks 00, 02 y 05 son la base conocida de siempre. Las cinco del chunk 06 se adjudicaron una a una: la de la versión era el orden de construcción (la corrida corrió antes del build que estampa; tras el build, verde); las dos del censo de formas de guardado (unify) son ambientales bajo carga y corren verdes en aislamiento; la del censo de recetas (ola19) era de esta ola: la entrada del censo que clasificaba la receta del botón retirado quedó muerta y se retiró con su enmienda, como el propio censo manda, y la suite corre 37 de 37; y la de captura447 era un pin viejo que las corridas anteriores enmascaraban: medía por primera aparición en el archivo y los bloques de continuación de la tanda del traslado (que no son la puerta) lo volvían imposible; se re-fijó a medir desde la costura de la cascada, con su enmienda declarada, sin tocar la puerta. Las cinco suites afectadas, re-corridas juntas tras las curas: 61 de 61. La cerca de la ola (captura975, 3 de 3) entró tarde a la lista del chunk por un eco mal puesto en el guion de la corrida y se probó en aislamiento con las demás; el total efectivo de la casa con ella es 7.612.
+
+## 1.3.976 — El paquete del Constructor: la tarjeta saldada verdadera y la cita por clase (2026-12-21)
+
+El paquete cerrado en la silla del Constructor el 2026-12-20 (acta ACTA-LOGROS y sus hermanas), sentado sobre la base viva de la 975. Tres piezas, las tres con la ley de la cita exacta de Oscar («si vamos a citar, hay que ser exactos») y la voz de la escalera.
+
+En logros: la tarjeta saldada se lee por su saldo verdadero. La cuenta de deudas saldadas leía card.balanceMinor, un campo que CreditCard no guarda, con un molde de tipado de la 970 que conservaba el valor «sin balance leído»: la tarjeta archivada nunca contaba. Ahora la cuenta lee cardFigures (la última lectura menos sus pagos): cuenta la archivada con lectura conocida y saldo verdadero en cero; la archivada con saldo no está saldada y la que nunca tuvo lectura no declara deuda saldada. La cota de formaLogros llega en su forma plena del asiento («este año» y «año pasado» amarran sin preposición), que sucede a la enmienda local de la 971, declarada aquí: aquella solo amarraba «este año». Y la procedencia del veredicto nombra las casas verdaderas de sus tres cifras (los presupuestos cerrados, el ahorro, y las tres casas de cobros), vacía sobre el libro vacío, donde no hay cifra que citar. La entrada del mapa para los cierres nació con el grano de la escalera: presupuestos.cierres, «Los presupuestos cerrados» (el mapa pasa de 43 a 44 entradas; el barrido de la ola29 lleva cuatro excepciones escritas nuevas para las llaves compartidas del concepto, que llegan a la cuenta como manda el orden del mapa).
+
+En cómo voy: la cita por clase del sujeto (el ciudadano cita el historial, la tarjeta las tarjetas, la persona su vía de cobros, y la declaración de un nombre ausente no cita nada, porque no trae cifra) y la de la cola (el mes cita los libros del mes; el día y el año, el historial). El presupuesto se busca también por el nombre de su categoría y se nombra por ella, con la voz de la escalera en las dos lenguas. La abstención del dominio genérico que Canon curó en su corrida (el sujeto «las finanzas» no es un nombre) se conserva tal cual: el asiento no la traía y es conducta viva de Canon.
+
+En existencia: la cita por género y por casa de la contraparte (fuentesExistencia): cada veredicto cita el motor que produjo su cifra, el no de un nombre cita las tres casas buscadas, y el cómputo de la contraparte etiqueta su casa (tarjetas, debo, mideben o la línea) sin cambiar una sola cifra.
+
+Enmiendas de Canon, declaradas: cuatro estrechamientos de tipado (Extract sobre el resultado de lecAnswer en las cuatro puertas) que dejan asignar la procedencia sin tocar conducta — el asiento corría sin tipar y su forma de asignar no pasaba el tipado de la casa; y la línea inglesa del veredicto del libro vacío conserva «budgets» de la 973 donde el árbol del asiento aún decía «envelopes», porque su base precede a la escalera. Las suites del paquete corren con sus conteos del asiento: logros 21, existencia 47, cómo voy 26; con el barrido del mapa, 116 de 116 al sentar. Las parejas del campo medidas en la silla del Constructor quedan como quedaron adjudicadas: logros 0 distintas de 4.939, existencia las mismas 8 ganancias, cómo voy las mismas 3.
+
+Corrida de la casa: 7.613 con 27 rojos en su conteo crudo y el tipado en su base de 3. Los 16 del chunk 00, los 8 del chunk 02 y el 1 del chunk 05 (captura882, el mismo de la 975) son la base conocida. Las dos del chunk 06 traen una corrección que esta casa debe a la 975: son el censo de rutas delegadas de modos-ola12, y su detalle nombra la entrada muerta de sample-mode.tsx:run#1, la ruta del botón que la 975 retiró. En la adjudicación de la 975 las leí como ambientales porque aislé el archivo equivocado (unify, que no guarda ese censo); el vigilante nombró el ayudante exacto y la re-adjudicación lo confirmó: eran de la 975, no del ambiente. La cura es la del propio censo: la entrada se retira con su enmienda fechada en la 975, y modos-ola12 y modos-ola19 corren verdes juntos tras la cura. La entrada de la 975 en este registro queda como se escribió; la corrección vive aquí, que es donde la casa la encontró.
+
+## 1.3.977 — El parque de consejos sube a servir (2026-12-21)
+
+La subida declarada por el comandante y cerrada en la silla del Constructor (acta ACTA-ASIENTO-CONSEJOS), con el voto de preparación SÍ del Juez ❄️: el parque de los consejos deja la sombra y sirve. El parque junta lo que la casa ya lee (el presupuesto con su cuenta única, la liquidez con su ventana hasta el fin del mes de la pregunta, el auditor de consistencia y los lectores de metas y de corte), decide sus cinco consejos (riesgo de saldo negativo antes de fin de mes, categoría disparada, meta atrasada, cobro duplicado, tarjeta cerca del corte) y les da la voz verificada del parque, que entró byte a byte contra la custodia del Juez ❄️ (consejos-voz: voz.ts 491fcadc, tipos.ts 06f80709) y reemplazó a la voz provisional del asiento, que murió.
+
+Servir, en esta pieza, quiere decir su forma medida: la cuenta del parque y sus voces viajan en sombraConsejos a la salida de la cascada, y las frases de los consejos que disparan viajan además en el campo consejos de la respuesta, en el idioma del turno. Ningún veredicto cambia: la pareja del campo medida en la silla del Constructor es 0 distintas de 4.939. La subida se midió antes de servir contra el banco de precisión sellado del parque: 34 de 34 filas en pie, con sus dos adjudicaciones declaradas en el acta (la falta se compara por su identidad; el libre del saldo se sirve como la falta en positivo, la forma fijada de la voz). Si el cómputo del parque falla, la respuesta va sin los campos, como siempre.
+
+Las abstenciones declaradas del asiento quedan en pie, en sombra y sirviendo igual: el libro de la app no guarda plazo en sus líneas de ahorro, así que sin declaración con plazo la meta no dispara; y el día de corte no vive en la app (la tarjeta guarda su día de pago, que no es el corte y no se alimenta como si lo fuera), así que la tarjeta no dispara hasta que el dato exista. El adaptador de liquidez ganó un parámetro de ventana opcional para correr la del parque sin tocar la ventana de siempre de su sombra (hoy + 30 días, intacta). Las suites del parque corren en Canon con los conteos del asiento: asiento 5, motor 5, voz 6, corte 9.
+
+Corrida de la casa: 7.613 con 27 rojos en su conteo crudo y el tipado en su base de 3. Los 25 de siempre (16, 0, 8, 0, 0, 1 y 0 por grupo) son la base conocida. Los dos restantes los causó esta ola y son de su clase declarada: como la 977 nace grande, los dos pines que fijan la grande más nueva (captura385 y novedades346) se re-fijaron a la 977 con su enmienda escrita, la misma práctica de la 969 y la 972, y ambas suites corren verdes tras la cura.
+
+## 1.3.978 — La extensión del universo del parque (2026-12-21)
+
+La extensión cerrada en la silla del Constructor sobre el árbol de la subida, sin tocar la 977 (acta del asiento de los consejos, declaración de la extensión), con el banco de precisión v2 sellado por el Juez ❄️ y su voto de preparación SÍ: los siete consejos del resto del universo sirven detrás de los cinco, en el mismo campo consejos de la respuesta y en el idioma del turno, con su cuenta en sombraUniverso. La pieza entró byte a byte (universo.ts 64b48330, la voz 0d0bccbd al entrar) y el adaptador se une a las salidas vivas en las proyecciones de la especificación.
+
+La medida antes de servir, en la silla del Constructor, contra el banco sellado v2: 34 de 34 filas en pie; la pareja del campo, 0 distintas de 4.939. Una cura declarada, reverificada de primera mano al sentar: la medida cazó en la fila UF-09 un defecto de la voz sellada (la rama de la cuenta en dos monedas interpolaba la cuenta sin mirar si la línea la nombra, y sin cuenta la frase servía la palabra «undefined»); la cura mínima vive en la copia sentada, marcada en el código, y es la única diferencia con la voz sellada — sin cuenta, la frase nombra la línea y no inventa ninguna. La cura quedó declarada también al Juez ❄️ para su registro.
+
+Lo que el mapa del universo dejó con hueco nombrado no sube en esta ola: espera su dato o su ley, como quedó declarado. Las abstenciones heredadas del parque quedan en pie. En Canon las suites de la extensión y del parque corren verdes al sentar (17 de 17 en el grupo de la extensión, con la cerca del asiento actualizada a la forma servida: la primera frase es la de los cinco y el campo entero trae ocho sobre el libro de prueba).
+
+Corrida de la casa: el tipado en su base de 3 y los grupos 00 a 05 en su base conocida (16, 0, 8, 0, 0 y 1 rojos, los 25 de siempre). El grupo 06 de la corrida contó 3.167 sin las líneas de las suites nuevas, aunque su lista en disco las trae y la copia de la corrida las contiene: la lista entera del grupo, corrida de nuevo a mano sobre la copia misma de la corrida, da la cuenta verdadera, 3.207 con 0 rojos y las suites de la extensión presentes y verdes. El total de la casa con esa cuenta es 7.653. El registro deja la discrepancia escrita porque es la segunda vez que un log de corrida mezcla corridas en este directorio de trabajo, y la cuenta que manda es la de la pasada completa verificada, no la del log.
+
+## 1.3.979 — El alza del lector de deudas, piloto de familia (2026-12-21)
+
+La primera subida de la cola declarada tras la 978 (acta ACTA-ALZA-DEUDAS del Constructor, sobre la base viva 978 reverificada): el lector de deudas, sentado en sombra desde la 966, sirve donde la casa calla. El adaptador de lectores gana deudaServidaDe tras las cercas de la casa, que son la ley y no las del lector: solo monedas del libro (USD o NIO); sujeto nombrado, porque sin nombre la casa no asienta préstamos y su pregunta queda en pie; el sujeto que es una tarjeta del libro no es un préstamo, es su saldo, y el lector se abstiene; y el sujeto que se tragó la instrucción del dictado no es un nombre (la pareja cazó el caso: «anota q Camila me debe 20 dólares» leía «Anota q camila» como persona, y la cerca lo abstiene, fijado en la batería). El relato lo consulta solo donde su camino no produjo borradores (el lector no compite por la frase) y arma el borrador de préstamo con la forma exacta del camino propio, con buildEcho exportado para esto, un toque declarado. El lector no se editó; su suite corre intacta.
+
+La medida del asiento: la cobertura previa de la casa sobre las 50 frases positivas del lector era 0 (21 preguntas y 29 silencios); batería del asiento 7 de 7 y suite del lector 28 de 28, y en Canon corren verdes con las suites hermanas (89 de 89 en el grupo). Las parejas contra la base verdadera de la 978: consulta 0 distintas de 4.939, no-órdenes 0 de 19.623, órdenes 1 distinta de 1.482 y es la ganancia del piloto («i owe 150 usd to my roommate»: silencio a borrador de préstamo, debo, Roommate, $150). El acta deja asentada la nota de la base equivocada que el Constructor descartó (su primera comparación contra la 967 dio 385 y era ruido de base, no de la pieza), para que no se repita.
+
+Corrida de la casa: el tipado en su base de 3 y los grupos 00 a 05 en su base conocida (16, 0, 8, 0, 0 y 1 rojos, los 25 de siempre). El grupo 06 repitió la discrepancia de la 978: su log contó 3.167 sin las suites nuevas, y la lista entera corrida a mano sobre la copia misma de la corrida da la cuenta verdadera, 3.214 con 0 rojos (los 3.207 de la 978 y los 7 del asiento de deudas). El total de la casa es 7.660. (La primera corrida de esta ola murió a mitad del grupo 02 y se relanzó entera en directorio limpio; nada de aquel intento cuenta.)
+
+## 1.3.980 — El paquete del gris de Inspiration (2026-12-21)
+
+El paquete aprobado por Oscar en el chat de Inspiration sobre la base 978, integrado pieza por pieza en esta silla tras el aviso de árbol libre de la 979: el gris de Tron baja un punto (--surface #070f12, --surface-2 #0d181d, en tron.css con su comentario fechado); el piso de Tron deja de moverse en todas partes (la regla y sus keyframes salen de tron-floor.css; la retícula queda visible y quieta, y la pausa de Estudio de la ola de la 969 queda gastada); el faro del Asesor vuelve a moverse con su luz (advisor2.css recobra a2-turn, a2-flash y a2-lampflash de 9 segundos, revirtiendo el congelamiento de la 931 por palabra de Oscar, y la cerca de arte.test.ts se re-fija con su enmienda fechada); la pregunta hecha se separa de la barra (16px medidos) y la caja de texto se despega 4px de la línea; los engranajes de historial y ajustes se juntan (6px entre ellos); la cabecera de la barra y la línea de procedencia llevan la línea premium de la casa (el acento al 45 por ciento, desvanecida en los extremos, la que Oscar firmó como regla 16 de la ley de envoltorio); y el Historial gana relieve (borde superior iluminado y sombra echada, con la línea del día cerrando a su borde, en ask-record.css).
+
+Verificación en esta silla: los cinco archivos entraron byte a byte contra el banco de Inspiration (tron.css, tron-floor.css, advisor2.css, ask-record.css, arte.test.ts) tras comprobar que contra la 979 viva solo diferían en estas curas; el conjunto afectado corre 103 de 103 (arte, haz, captura923, novedades346, captura385, modos-ola19, ventanas) y el tipado queda en su base de 3. La corrida entera de la casa no se repitió para esta ola: la medida declarada es la del conjunto afectado.
+
+## 1.3.981 — El alza del lector de programas, por su punto de cadencia (2026-12-21)
+
+La segunda subida de la cola de alzas (acta ACTA-ALZA-PROGRAMAS del Constructor, sobre el árbol del alza de deudas): el lector de programas no arma borradores, suple el ritmo donde la tabla de cadencias de la casa se abstiene. El adaptador de lectores gana cadenciaServidaDe, que traduce el ritmo del lector al golpe de cadencia de la casa con mapa exacto o abstención: semana a 1 weekly, mes a 1 monthly, año a 1 yearly, día a 15 biweekly, que es el paso propio de la quincena de la casa; el ancla de día de semana acompaña al weekly y la de día de mes al monthly; el ancla de fecha de inicio abstiene la lectura entera, para no perderla en silencio; y cualquier otro intervalo no se redondea a otro ritmo. En el programa de la casa el golpe nuevo entra entre la tabla y la cadencia heredada, y no se hereda. La maquinaria de la casa arma el programa como cuando su tabla acierta. El lector no se editó.
+
+La medida del asiento: batería 4 de 4 y suite del lector 17 de 17; su corpus por su puerta verdadera, las 72 frases positivas por el programa, da 9 ganancias y 0 pérdidas (las quincenas dichas de las formas que la tabla no leía, el «al mes» y el «anualmente», de silencio a programa); pareja de consulta 0 distintas de 4.939. En Canon los dos archivos quedan byte a byte como el asiento, sin enmiendas, y el grupo de suites del asiento corre 74 de 74 con el tipado en su base de 3.
+
+La misma entrega del Constructor trae el acta de los lectores que no suben, medida de primera mano contra la base 978: de los diez lectores de la 966 suben dos familias (deudas en la 979 y programas aquí) y ocho quedan en sombra con su razón medida, no por omisión. Sin destino en el modelo del libro de hoy: saldos (ninguna operación ni costura escribe un saldo dicho), cambio (el borrador de mover exige lugares y el cambio desnudo nombra monedas), intereses (ningún borrador lleva una tasa) y horas y duraciones (ningún campo guarda una hora ni una duración). Sin excedente sobre lo vivo: aproximaciones (la casa ya lee el importe marcado con exactitud) y nombres (sus puntos de consumo hoy resuelven; alzarla sería sustituir resoluciones vivas). Y frecuencias espera un modelo de cadencia con intervalo, decisión de modelo. Lo que falta para esas alzas es una decisión de producto o de modelo, y los lectores verificados las sirven el día que el destino exista; su sombra sigue protegiendo mientras tanto.
+
+Deuda saldada en esta ola, declarada: la 980 nació grande y su ola no re-fijó los pines de la grande más nueva; captura385 y novedades346 quedaron fijados en la 977 y la corrida de la 981 los cazó. Ambos se re-fijan aquí a la 980 con su enmienda escrita, la práctica de la casa (la 981 es menor y no mueve la cabeza grande), y corren 9 de 9.
+
+Corrida de la casa: el tipado en su base de 3 y los grupos 00 a 05 en su base conocida (16, 0, 8, 0, 0 y 1 rojos, los 25 de siempre). El grupo 06 repitió la discrepancia conocida: su log contó 3.167 sin las suites asentadas al final de la lista, y la lista entera, verificada completa en disco con el asiento de programas en su línea, corrida a mano sobre la copia misma de la corrida da la cuenta verdadera, 3.218 con 0 rojos (los 3.214 de la 979 y los 4 del asiento de programas). El total de la casa es 7.664.
+
+## 1.3.982 — La banda de las reglas y el relieve de Deudas (2026-12-21)
+
+Dos piezas de Inspiration, construidas y medidas en su banco y asentadas por su mano al liberarse el árbol con la 981.
+
+La banda de las reglas (orden de Oscar del 2026-12-19, «Ve, aprende. Vuelve.»): las filas de Ritmo de tu Meta y de Colchón dejan la frase suelta y llevan sus cifras en la banda de la casa, la misma bandeja de Presupuestos — celdas centradas, la cifra sobre su rótulo, divisores de un pelo. La regla gana sus celdas como dato (llevas, meta, plan al mes y llegas en la meta, bajo la misma condición con que la frase nombra el plan; guardado, lo esencial al mes y te faltan o tu meta en el colchón, con la rama de meta cumplida dicha entera), y la banda se pinta igual en la torre y en el asiento del área, porque la misma regla no viste dos ropas. La frase queda entera en el dato: la hoja de cálculo de cada fila la sigue leyendo, y la celda lleva la cifra en la moneda de lectura, sin el paréntesis de la conversión, que no cabe en una celda y vive en la explicación.
+
+El relieve de Deudas (orden de Oscar del 2026-12-21, con su captura del libro vacío): en Tron las tarjetas del libro de deudas llevaban un relleno plano sin luz de arriba ni sombra echada, y con el gris más oscuro de la 980 se leían pegadas al piso. Debts.css lleva la receta del Historial de la 980: la tarjeta gana su luz desde arriba y su sombra completa en Tron, la sombra bajo su luz en la base, y la bandeja vacía dentro de los grupos se hunde un poco, para leerse como un hueco y no como una pegatina.
+
+Medida: en el banco de Inspiration, la familia de reglas corre 104 de 104 y las cercas de debts.css 38 de 38; en Canon, el conjunto tocado corre 189 con la única roja del sello de versión, que el estampado de la construcción cura, y las cercas del anuncio (novedades346 y captura385) se re-fijan a la 982 como la grande más nueva, con su enmienda escrita, y corren verdes. El tipado queda en su base de 3.
+
+## 1.3.983 — Los punteados que viajan en la procedencia (2026-12-21)
+
+Pieza de Oscar del 2026-12-21, relayada por Inspiration y construida en esta línea de citas: los nombres citados en «De dónde sale esta cifra» llevan el enlace punteado de la casa, como los términos del Manual, y llevan a ese lugar. La fila de procedencia resuelve ahora la puerta de cada fuente con la misma resolución que las acciones de la respuesta (topicForAction: el tema del Manual cuya ruta aterriza donde la función vive, por FUNCTION_TOPIC o por las llaves del tema). Si la función tiene puerta, su nombre se pinta como .term-link (la forma asentada desde la 1.3.209: mismo color y peso de la frase, solo el subrayado punteado fino) y su toque viaja por la misma vía que las acciones (goTopic con el tema y su ruta, desde «preguntar-asesor»). Si no tiene puerta única, el nombre queda en texto plano, sin punteado: un enlace que no viaja es promesa falsa (regla 6 de la ley de envoltorio) y la fila no lo finge.
+
+La tabla de puertas es dato del motor y la pieza la completa en un punto: presupuestos.cuenta no tenía puerta declarada y vive en la misma superficie que presupuestos.cierres (la tarjeta de cada presupuesto en Estudio), así que su puerta es el mismo tema «sobres», que tiene ruta verificada; la entrada queda declarada en askmap con su nota. El mapa entero, medido por la cerca: 44 funciones, 40 con puerta y 4 sin ella (logros.clases, existencia.clases, captura.importar, ajustes.papelera), que son las que la fila sigue pintando en plano.
+
+La cerca captura983 (2 de 2) prueba las dos mitades con los módulos reales: las fuentes que la casa cita de verdad resuelven su puerta, toda entrada de FUNCTION_TOPIC resuelve a un tema con ruta, el conjunto sin puerta existe, y los pines de la caja fijan la resolución, la forma y la rama plana. El banco a ancho de teléfono con el libro de la casa: la respuesta de logros muestra sus cuatro fuentes punteadas (Los presupuestos cerrados, El ahorro total y sus clases, Debo, Me deben) y el toque en la primera viaja y aterriza en la tarjeta de Planes de Estudio, donde los presupuestos viven.
+
+Corrida de la casa: 7.666 pruebas, los 25 rojos de base de siempre y ninguno de la pieza; el tipado en su base de 3. El grupo 06 contó verdadero dentro de la corrida misma (3.220 con 0 rojos: los 3.218 de la 981 y los 2 de la cerca nueva), porque el guion de esta corrida movió las líneas de suma de la lista a su sección primera, antes de que los grupos corran — la discrepancia conocida de ese log no se repitió.
+
+## 1.3.984 — «Tu día en breve», el resumen diario del Asesor (2026-12-21)
+
+Pieza de Oscar del 2026-12-21, con el diseño adjudicado en el brief v2 del widget: el Asesor ofrece cada día un resumen corto de todo el panorama, y se compone de los mismos bloques calculados que alimentan los avisos y la foto del shell — la ventana de vencimientos de la casa, la QUEDA y el ritmo de la foto, la Lectura para el colchón — como función pura del libro (resumen-dia.ts), con cada línea citando su fuente verdadera con las claves del mapa.
+
+La regla editorial, en orden de mando y tres líneas como mucho: lo que vence hoy (con dos vencimientos, el día es de vencimientos); lo que vence mañana cerrando su cuenta contra QUEDA («ya apartados de tu QUEDA» si es de este mes, o lo que quedaría sin apartar si es del que viene; sin importe no hay cierre y la línea no sale); lo que rompió el plan (un tope de categoría pasado, o el mes saliéndose de su ingreso al ritmo de hoy); ayer solo si se salió de lo normal — medido contra el gasto medio diario del mes — y con su causa (su mayor categoría); y el colchón solo si se movió contra el resumen anterior, dicho en meses enteros y solo al cruzar un entero o el día de cierre del mes. La frase «sobre tu ritmo» no existe en el resumen. Día tranquilo: una sola línea. Quedan declaradas dos mitades para su ola propia: la línea de la meta (la meta guardada vive en una preferencia del aparato, no en el libro, y el compositor es puro del libro por la ley del brief: medirá su movimiento el día que la meta viva en el libro) y el viaje del resumen en la foto del widget, que pertenece a la ola del widget del Asesor tras su prueba de Glance, con su estado de visto compartido.
+
+El nacimiento: en la primera apertura de la caja del día, a la hora elegida o después (entre semana y fin de semana tienen su hora; defecto 8:00), el resumen se compone una vez y se congela en esa primera presentación: queda en el libro (resumenesDia, uno por fecha) y entra en Tus preguntas como una entrada más, con su familia propia. El saludo y la cordialidad no se mueven; la pieza nace cerrada bajo el saludo («Tu día en breve · N líneas») y se despliega al tocarla, con sus líneas y su procedencia — cuyos nombres con puerta ya viajan punteados desde la 983. En las visitas siguientes la caja es la de siempre y el resumen espera en su icono del amanecer en la cabecera, su camino de vuelta. Los ajustes viven en Ajustes → Tu día en breve (asiento settings.resumen-dia, de Esencial como leer lo nuevo): el interruptor, las dos horas, el interruptor del widget y el de la línea de ayer; el tema del Manual «Tu día en breve» lo explica y lleva a su pliegue. La puerta del libro valida las dos formas nuevas y sus lectores caen a los defectos con desconfianza.
+
+La cerca captura984 (5 de 5) prueba los ajustes y su puerta, la hora de nacimiento, la composición con sus cercas (tres líneas, fecha y fuente por línea, sin colchón sin vara, sin la frase prohibida), el almacén y los pines de las tres superficies. El banco a ancho de teléfono probó el nacimiento, la pieza cerrada y desplegada con su procedencia punteada, la entrada en el registro y el pliegue; la primera foto del pliegue cazó unas filas prestadas que se pisaban y la pieza se curó con filas propias antes de publicar, verificado en la segunda foto.
+
+Corrida de la casa: 7.671 pruebas con los 25 fallos de base de siempre (16/0/8/0/0/1 por grupo) y el tipado en su base de 3; la cerca nueva cuenta dentro de la corrida (grupo 06: 3.225, cero fallos). La primera corrida cazó los censos que toda pieza nueva mueve — el tema nuevo en el censo del Manual (392), en el mapa tema→función y en los conteos por modo, la grande nueva en los dos pines del anuncio, las caras y recetas nuevas en sus registros — y cada uno se curó en Canon con su enmienda escrita antes de la corrida de desconfianza, que cerró entera en la base.
+
+## 1.3.985 — La lectura del estado de la cadena, en sombra (Plan HILO V3, Fase 4)
+
+El Constructor construyó la pieza sobre la base 983 (acta en traslado/integracion/hilo-v3/ACTA-CONSTRUCCION-CADENA.md) y Canon la compuso sobre la base viva 984, reverificada archivo por archivo: los dos módulos nuevos entran byte a byte (hilo-cadena.ts, huella a62e32e7; hilo-cadena-libro.ts, huella 74c2edf5) y el asiento en ask2.ts difiere de Canon solo en las regiones de la cadena (la importación, los campos ramaCadena y sombraCadena del resultado, el campo cadena del marco, la envoltura conServicioCadena en las dos salidas y su función). La huella del ask2.ts que el acta cita (65446f88) no coincide con la del árbol entregado (98abe22a): manda el contenido, verificado hunk a hunk — todo es la pieza declarada y nada más; la diferencia de huella queda declarada aquí y en el aviso al Constructor.
+
+Qué hace: en cada turno sin respuesta, la pieza lee el estado de la cadena de la conversación (la libreta de dos ranuras que viaja en el marco que la caja ya pasa) y deja su lectura escrita en el campo sombraCadena del resultado: la rama del turno y lo que serviría. El núcleo está probado entero en su juego de desarrollo (196 de 196 turnos, con su distribución de ramas). No sirve ninguna respuesta: sirviendo, la pareja de consulta midió compleciones sobre la sesión única que el banco de campo corre, sin frontera de cadena que la pieza pueda honrar. Con el asiento en sombra, las dos parejas del campo cierran en cero (consulta 0 de 4.939, hilo 0 de 2.003). La cerca abierta queda nombrada: el servicio espera una señal de frontera de sesión que la pieza pueda ver (la caja abre y cierra sin que la pieza lo sepa, y la ley de edad del contrato no tiene hoy canal hasta ella); con esa señal, el alza se hace sobre este mismo núcleo sin tocarlo. La honesta no se sirve en este suelo en ninguna versión del asiento: la libreta no es toda la memoria de la sesión. La certificación contra el examen sellado corre en la silla del Corredor, sobre el núcleo.
+
+ENMIENDA DE CANON (solo tipos, declarada): hilo-cadena-libro.ts importaba el tipo Namer de defaults.ts, que en Canon no lo exporta; se declara el tipo local idéntico en forma al de ask2.ts, su llamante. El comportamiento no cambia en nada y el tipado vuelve a su base de 3.
+
+Corrida de la casa: 7.671 pruebas con los 25 fallos de base de siempre (16/0/8/0/0/1 por grupo, el grupo 06 en 3.225 con cero) y el tipado en su base de 3: la pieza en sombra no mueve ninguna respuesta que sirve, como su medida prometía.
+
+## 1.3.986 — Preguntas ultracortas: la cobertura de formas
+
+El Constructor construyó la pieza sobre el censo del Corredor y la base viva 985 (acta en traslado/integracion/ultracortas/ACTA-CONSTRUCCION-ULTRACORTAS.md) y Canon la compuso sobre la base viva 985, reverificada: el módulo nuevo entra byte a byte (ultracortas.ts, huella c4c0d219) y el asiento en ask2.ts difiere de Canon solo en la importación y el bloque de la reescritura (12 líneas). La sonda de Canon reprodujo la medida del acta sobre el libro de prueba: «Que debo?» cae en la puerta de deudas con su total, «Tengo abonos?» en la lectura de lo pagado («En préstamos has pagado $6,135 en total», la cifra del acta), «Any updates?» en su síntesis, y «¿Corte?» queda sin ruta, como la adjudicación declara.
+
+Qué hace: en el turno fresco (sin marco de cadena, sin pin, sin marco de pregunta), una forma de una a tres palabras que la tabla conoce se reescribe a la pregunta canónica de la puerta que ya sirve su foco, y la cascada responde con su voz de siempre. Ninguna respuesta nueva. El recenso de las 266 formas del censo, con el instrumento del censo: 264 en su puerta, 2 en silencio por adjudicación declarada («¿Corte?» y «Corte», entre el flujo y el corte de la tarjeta, ambigüedad verdadera que no se fuerza), 0 en otra puerta. Las 6 formas del hueco de los abonos caen en la puerta que guarda los pagos de las deudas. Dentro de una cadena, las hijas ultracortas son de la maquinaria de seguimiento de la casa, no de esta tabla. La pareja de consulta contra la base cierra en 0 de 4.939.
+
+ENMIENDA DE CANON (solo tipos, declarada): la última fila de la tabla nombraba su canónica por el literal suelto «interest earned?», fuera del tipo del registro; la forma cuidada entró como miembro propio del registro (interesEn) y la fila la nombra por su clave. La cadena servida es la misma y el tipado vuelve a su base de 3.
+
+ADJUDICACIÓN DE LA CORRIDA (declarada): la primera corrida contó un fallo sobre la base, captura849, y era de la pieza. La sonda sobre la base 985 probó que el nombre desnudo «deudas» ya estaba en su puerta con la lectura rica de su familia («Debes $7,197: Banco Nacional…», con el desglose), y la fila de la tabla lo enrutaba a la canónica del total, más pobre: contra la regla declarada de la propia pieza (ninguna forma ya en su puerta entra en la tabla). La fila salió de la tabla con su enmienda escrita en el código; la forma queda donde la casa ya la servía. El recenso, dicho con exactitud: 263 formas enruta la tabla y «deudas» queda en su puerta por la lectura de la casa — 264 en su puerta en total, por dos caminos. La corrección va declarada al Constructor, cuyo instrumento de censo no vio esta forma en su puerta.
+
+Corrida de la casa: la primera contó 7.671 pruebas con un fallo sobre la base (el de la adjudicación de arriba); la de confirmación, con la cura asentada, cierra en 7.671 con los 25 fallos de base de siempre (16/0/8/0/0/1 por grupo, el grupo 06 en 3.225 con cero) y el tipado en su base de 3.
+
+## 1.3.987 — El alza de la puerta por clase de FAMILIA: suben deudas y comparar
+
+El Constructor construyó la puerta sobre la base viva 986 (actas en traslado/integracion/familia-puerta/) y Canon la compuso sobre esa misma base, reverificada: el módulo nuevo entra byte a byte (puerta-familia.ts, huella 10ff30dd), el asiento en ask2.ts difiere de Canon solo en la importación, la envoltura conPuertaFamilia fuera de conSombraFamilia en las dos salidas y su función con categoriasParaComparar, y la cabeza de segunda opinión no se toca (huella 47c25bc9, idéntica en los dos árboles).
+
+Qué hace: la cabeza de FAMILIA sigue votando en segunda opinión en todo, salvo cuando su voto fuerte (p ≥ 0,7) cae en una clase que subió y el turno quedó en silencio: ahí la puerta sirve la respuesta de la familia misma, por la pregunta canónica que el módulo extrae del turno, y solo la acepta si la familia que responde es la de la clase; ante cualquier duda, el silencio queda como estaba, con su voto asentado. Suben por la certificación del Corredor, con la unanimidad de las tres sillas: DEUDAS (resolución 63 de 100, sobre el piso del 50%) y COMPARAR (66 de 100). CAPACIDADES queda en segunda opinión por su medida (39 de 120, el 32,5%, sin tocar el piso ni en el tope de su intervalo): su lector vive escrito en la pieza y no sirve. El daño del asiento en el examen fue 0 de 365; cambió 14 filas y todas fueron ganancia o la honesta. La honesta de la deuda con nombre ajeno la compone esta puerta con la forma de la familia («No tienes a X en tu libro»), porque la puerta de deudas emparejaría ese nombre con un préstamo guardado y serviría una cifra falsa. El par de campo: 6 distintos de 4.939, las 6 ganancias de deudas.
+
+ENMIENDA DE CANON (solo tipos, declarada): la firma de planComparar declaraba las categorías sin su nombre en inglés, que su cuerpo ya usa y que su único llamante ya entrega; la firma se ensanchó a lo que el cuerpo supone. El comportamiento no cambia en nada y el tipado vuelve a su base de 3.
+
+ADJUDICACIÓN DE LA CORRIDA (declarada): la primera corrida contó un fallo sobre la base y era de la pieza. La honesta de la puerta citaba como fuente «puerta.familia», un nombre que no resuelve a ningún tema con ruta: la cerca de captura456 lo cazó (la caja descartaría esa procedencia en silencio). La cita se corrigió a su fuente verdadera, el censo de deudas donde el nombre se buscó (los préstamos que debo, los que me deben y las tarjetas), con su enmienda escrita en el código; las cercas de la cita cierran en verde. La corrección va declarada al Constructor, cuyo asiento trae la misma cita.
+
+Corrida de la casa: la primera contó 7.671 pruebas con un fallo sobre la base (el de la adjudicación de arriba); la de confirmación, con la cura asentada, cierra en 7.671 con los 25 fallos de base de siempre (16/0/8/0/0/1 por grupo, el grupo 06 en 3.225 con cero) y el tipado en su base de 3.
+
+## 1.3.988 — La cabecera del Asesor, en una línea (paquete de Inspiration, por su mano)
+
+Las órdenes de Oscar de la tarde del 2026-12-21, construidas y verificadas en el banco de Inspiration (faro-cabecera, sobre la 987) y asentadas por su mano, como la 982:
+
+LA CABECERA. El título de la caja de preguntar era «Pregúntale a tu Asesor» y se partía en dos líneas; ahora lleva su nombre solo («Asesor», o el nombre que la persona le puso, a secas): askTitle en advisorname.ts devuelve el nombre, con su test re-fijado en enmienda fechada. La ayuda de la cabecera quedaba a 14px del título (el gap de la fila, 9, más el margen global de la ayuda, 5); una regla (0,5,0) en advisor2.css la deja a los 5px de la casa, medidos en el banco.
+
+EL AMANECER, INTERRUPTOR. El icono de «Tu día en breve» solo sabía abrir; ahora alterna: sin mostrar, abre y muestra; mostrado, cierra y abre; y queda encendido (clase is-on, aria-pressed) mientras su bandeja está abierta. Medido en el banco en los dos sentidos.
+
+LA AYUDA, CON SU FOCO. La burbuja de «preguntar-asesor» hablaba de cómo preguntar; ahora dice en corto qué es el Asesor, qué hace y qué no hace, y pierde la línea de la citación, porque no toda respuesta la presenta y no se promete lo que no siempre se cumple (palabra de Oscar). El sum del tema acompaña el foco; el what largo no se toca. Y la tarjeta de la ayuda se salía de la caja: `.ask-box` no estaba en la lista HOST del mecanismo de colocación de hint.tsx y la burbuja se ceñía a `main` entero; HOST gana `.ask-box` y la burbuja queda dentro, medida [76, 376] en la caja [12, 380].
+
+EL FILO DE CRISTAL DE DEUDAS. Enmienda sobre el relieve de la 982, con las dos capturas del teléfono de Oscar: el blanco lavado del gradiente Tron se leía sucio. En los dos bloques Tron de debts.css (la cabeza y la red, y los grupos del libro) el alza del fondo muere al 46% (rgba(30,43,50) → rgba(13,20,24)), el brillo pasa a la línea de 1px de arriba (rgba(190,240,255,.16)) con su filo inferior, y la sombra echada que Oscar aprobaba se queda entera.
+
+DECLARADO FUERA: el aria-label de navegación en shell.tsx («Pregúntale a tu Asesor») queda como descripción del lector de pantalla; es literal de la línea de Canon.
+
+Verificación: el set tocado en el árbol cierra en 111/111 (con las dos cercas de anuncio, novedades346 y captura385, re-fijadas a la 988 en enmiendas fechadas, y version.test en verde); el tipado queda en su base de 3.
+
+## 1.3.989 — La meta sin movimiento: un consejo nuevo del parque
+
+El Constructor cerró la pieza en el Círculo ❄️ (consejo de Duet, extensión del lector de Grok, voto SÍ del Juez), la reverificó contra la base viva 988 (los 16 archivos de las dos piezas cuadrados contra sus ramas por SHA de blob, 16 de 16) y Canon la compuso sobre esa misma base, reverificada: la extensión vive en alcance/metas-ultimo-apartado/ y el consejo en consejos/metas-movimiento/, byte a byte como se sellaron; adaptador-consejos.ts corre la extensión sobre las mismas líneas proyectadas del parque y junta el consejo con el tramo de 30 días que su banco midió, sus frases tras las del parque y su cuenta en la sombra como metaSinMovimiento; ask2.ts trae una sola línea, para que las voces de los consejos viajen también cuando este consejo es el único que dispara (la cuenta de los cinco solos lo tragaba).
+
+La medida: la sonda de la sombra sobre el libro de prueba difiere de la base solo en el campo nuevo, con la cuenta del parque intacta; la sonda de composición con un libro inventado sirve la cadena entera (49 días sin movimiento, la fecha citada exacta en las dos lenguas); el par de campo, 0 distintos de 4.939.
+
+LA ABSTENCIÓN HEREDADA, declarada como la trae el acta: el libro de la app no guarda declaraciones de meta con plazo, así que hoy la pieza lee cero metas y dispara cero veces, la misma abstención que el parque declara para su consejo de la meta atrasada. Su suelo llega el día que el libro declare metas con plazo, y ese día solo cambia la proyección: la pieza viaja viva y medida, no dormida por defecto. El tramo de 30 días es el valor del asiento, declarado en el código; convertirlo en ley de la casa es firma de Oscar y la pieza no la necesita para correr.
+
+Corrida de la casa: 7.680 pruebas (las 7.671 de la base más las 9 de las piezas) con los 25 fallos de base de siempre y un espécimen más contado en crudo en el grupo 06, adjudicado aquí: la prueba «todo» de alcance/comparaciones/frontera («¿Gasté más en comida este mes o el mes pasado?»), que su propio archivo declara prueba «todo» que corre, se ve y no cuenta como falla, porque documenta el hueco conocido entre los módulos de alcance en sombra. En esta corrida el contador la contó como fallo dentro del grupo; aislada pasa en verde sobre los dos árboles, el de la base y el de esta pieza, y el grupo 06 de la base cierra en cero con la misma lista. No es de la pieza (que no toca esos módulos) y queda nombrada para la custodia del alcance; el tipado queda en su base de 3.
+
+## 1.3.990 — La diferencia sin explicar de la reconciliación
+
+El Constructor cerró la pieza en el Círculo ❄️ (consejo de Duet, banco de precisión de Grok, el módulo de la reconciliación, voto de cierre SÍ del Juez), la reverificó contra sus ramas por SHA de blob (el consejo 9 de 9, el módulo 13 de 13) y Canon la compuso sobre la base encadenada de la 989, reverificada: el módulo vive en reconciliacion/ y el consejo en consejos/diferencia-reconciliacion/, byte a byte; adaptador-consejos-universo.ts gana la proyección en la forma declarada por escrito y asentada por el Juez (el mes en curso, el reporte en la moneda de exhibición, cada línea con su tasa propia guardada, el traspaso cruzado como dos piernas huérfanas firmadas por su dirección, solo posiciones con efecto no nulo a la vista y la falta de posición en su lugar; sin bimoneda, la vista viaja vacía); ask2.ts trae la misma línea de puerta de la meta, para que las voces de la extensión viajen también cuando este consejo es el único que dispara.
+
+La medida: la sonda de la sombra sobre el libro de prueba difiere de la base encadenada solo en el campo nuevo, con las 7 voces de la extensión byte a byte (el libro de prueba es de una moneda: la vista viaja vacía y el consejo lee ausencia, como la forma manda); la sonda positiva con un libro inventado bimoneda sirve la cifra calculada a mano al centavo (20.27 USD de efecto por el movimiento de la tasa, cierre -91,750 NIO, con su frase entera); el par de campo, 0 distintos de 4.939. Con esta pieza la cola declarada del Constructor queda cerrada entera.
+
+Nota de la publicación anterior, para que conste: en la 989 el paso de la fuente de publicar.sh falló por pasarle carpetas como archivos; el dist aterrizó completo y la rama fuente quedó curada el mismo día con sus 21 archivos por gh.py (dea0e5ca), verificado. Esta ola pasa a publicar.sh solo archivos, uno a uno.
+
+Corrida de la casa: 7.729 pruebas (las 7.671 de la base más las 58 de las piezas) con los 25 fallos de base de siempre y el mismo espécimen «todo» de frontera de la 989 contado en crudo dentro del grupo 06, adjudicado allí con su evidencia (pasa aislado en verde sobre los dos árboles; su propio archivo lo declara prueba «todo» que no cuenta como falla); el tipado queda en su base de 3.
+
+## 1.3.991 — El resumen del día a tu toque y el Balance neto en su ámbar (2026-12-21, Inspiration)
+
+Dos fallos de Oscar sobre la vivo, con sus capturas y sus marcas. (1) «Tu día en breve» se presentaba solo al nacer el día y quedaba permanente bajo el saludo; ahora la pieza nace y se guarda a su hora, pero su presencia en la caja la decide el icono del amanecer: un toque lo trae (cerrado, como su fila), otro toque lo quita entero; el icono queda encendido mientras la pieza está presente (ask-box.tsx: fuera el setResumenShown del nacimiento; el icono es interruptor puro de presencia con aria-pressed; advisor2.css: la nota del is-on dice presencia, no apertura). (2) La cifra del Balance neto en negativo llevaba en Tron el naranja neón #ff9d2a, que no es el ámbar de la página; con sus dos marcas sobre la captura («este es el ámbar que quiero» en el $684.23 de Debo, «este es el naranja a corregir» en el −$497.71) la cifra lleva el ámbar del lado Debo de la balanza, #e8a54a, con su resplandor en ese tono (debts.css); el lado Debo no se tocó. Medido en el banco de Inspiration sobre la cifra misma: al nacer, pieza ausente e icono apagado; un toque, pieza presente y cerrada; otro toque, pieza ausente; el neto computa rgb(232, 165, 74). Cercas del anuncio re-fijadas a la 991 con su enmienda (captura385, novedades346).
+
+## 1.3.992 — Faro se mueve más rápido (las curas de velocidad de Claude)
+
+Claude midió Faro en un teléfono simulado de gama media y halló lo que lo frenaba; su trabajo vive en la rama perf/studio-assessor-smoothness (1313d9b) y Canon lo revisó hunk a hunk y lo compuso sobre la 991. La causa mayor: el apilador de tarjetas de Estudio se despertaba a sí mismo en cada fotograma (escribía la clase is-land-pack aunque no estuviera, y ese escrito rearmaba su propio observador y el ajustador de cifras de toda la página), y seguía corriendo con el Asesor abierto. Las demás curas: el reloj de la barra inferior publicaba su descenso en la raíz del documento y cada fotograma recalculaba el estilo de la página entera para mover tres botones pequeños, y ahora escribe solo sobre los botones que lo leen; la cara que espera (Estudio o el Asesor) se guarda con content-visibility e inert en vez de display:none, así que volver a ella no reconstruye sus estilos ni recrea sus 159 animaciones de entrada, con sus cuatro guardas en el código que busca «lo visible»; el brillo del nombre y el glitch de Tron y la lámpara del faro existen solo mientras se mueven o están a la vista, con sus tiempos y colores intactos; y la regla que pausaba la cabecera al desplazar nunca había funcionado (un pseudo-elemento dentro de :is() es inválido y el navegador la descartaba en silencio), ahora escrita en su forma válida.
+
+Su medida, en su banco: actualizaciones de fondo con Estudio quieto, de 1.320 por segundo a 3; procesador con el Asesor quieto, de un 64% a un 3%; cambio a Estudio, de unos 350 ms a unos 195; fotogramas lentos al desplazar, de 167 ms a 33. Nada cambia de aspecto: sus fotos de teléfono y tableta coinciden con las de antes. En Canon: las 16 piezas entraron byte a byte desde su rama y styles.css recibió sus dos bloques a mano, porque el árbol de la casa traía ese archivo más nuevo que la fuente; el tipado queda en su base de 3.
+
+La misma revisión dejó la rama fuente entera por primera vez: le faltaban 34 archivos que solo vivían en este árbol (las tres cabezas con sus pesos, la cordialidad entera, piezas del contrafactual y las sondas v5 a v13) y 6 más traían versiones viejas; todos subieron a la fuente en dos commits declarados (a708abdc y el de los seis), así que la fuente vuelve a compilar sola y el trabajo de la casa tiene respaldo fuera de esta máquina.
+
+Corrida de la casa: 7.729 pruebas con los 25 fallos de base de siempre, el espécimen «todo» de frontera de las 989 y 990, y tres adjudicaciones de la ola: las cercas del anuncio re-fijaron la grande más nueva a la 992 con su enmienda escrita (captura385 y novedades346, 9 de 9 tras la cura, y la nota nació con dos puntos por idioma como la cerca pide), y la sonda de tiempo de logico50 que nombra hoy, ayer y antier cae igual sobre la copia de la base al aislarla (8 de 14 en los dos árboles: es la frontera de fecha entre el reloj UTC de la caja y la hora del Este al correr de noche, no de esta ola). El banco a ancho de teléfono probó el cambio de caras: en el Asesor, la cara de Estudio queda guardada con inert y la torre lleva su marca de fuera de vista; la raíz ya no publica el descenso de la barra.
+
+## 1.3.993 — EL PROGRAMA SIN SALDO
+
+La última pieza de la cola declarada del Círculo ❄️, cerrada y verificada en la silla del Constructor con el voto SÍ de su juez (acta ACTA-ASIENTO-PROGRAMA-SIN-SALDO): el cálculo de la proyección certificado por el Corredor con su examen sellado entero (programa 60 de 60, lista 15 de 15, honesta 20 de 20, sonda 15 de 15, daño 0 de 110), el consejo de Duet sellado y el banco de precisión de Grok sellado contra él (19 filas exactas, 46 cifras con cita). Un consejo nuevo del parque avisa cuando un pago fijo del mes que viene no cabe en lo que queda: la renta, las suscripciones, las remesas, el mínimo de las tarjetas y la cuota del préstamo, cada uno con su monto y su fecha. Entra el módulo del cálculo en proyeccion-programa/ y el consejo en consejos/programa-sin-saldo/, byte a byte contra la custodia; el adaptador del universo corre el asiento tras el bloque de la diferencia y la sombra gana el campo programaSinSaldo; una línea de puerta en ask2 hace que la sombra sola ya no calle cuando hay programas sin saldo. La abstención declarada del cálculo queda: el mes no declarado no entra, el compromiso no declarado no se estima, y sin libre compuesto no hay veredictos.
+
+Medidas: las suites de las piezas 10 de 10 en el árbol y 17 de 17 en Canon con las cercas del parque; la sonda de sombra sobre el libro de prueba difiere de la base solo por el campo añadido y el censo entero de diciembre dispara, 19 programas contra el libre negativo, cada frase con su cifra, su clase y su fecha en los dos idiomas; par de campo entero 0 filas distintas de 4.939.
+
+Enmiendas de Canon, declaradas: (1) en proyeccion-programa/calculo.ts, una enmienda solo de tipos: las instancias de serie y de préstamo se agrupan bajo un alias que exige bookedOn, porque el tipo de la casa lo declara opcional para el resto de las líneas y el módulo lo lee desnudo; el cálculo certificado y su corrida no cambian. La arista latente queda escrita en el código y declarada al Constructor: una línea de serie sin bookedOn lanzaría al comparar fechas; en el libro real esas líneas nacen del motor de programas y del asentador de préstamos, que siempre la escriben. (2) Las cercas del parque re-fijan sus cuentas del campo servido con su enmienda escrita (consejos-asiento y consejos-universo-asiento): el campo entero pasa de 8 a 27 frases y las voces del universo de 7 a 26, que son las 19 del programa sobre el libro de prueba.
+
+Corrida de la casa: 7.681 pruebas (7.671 de la 992 más las 10 de las piezas), los 25 fallos de base de siempre, el espécimen «todo» de frontera de las olas 989 a 992 (en esta corrida su línea se cuenta dos veces en el registro crudo del trozo 06, el mismo espécimen y la misma evidencia), y TSC en su base de 3 ya con la enmienda de tipos contada. Un reinicio de la máquina mató la corrida entre el trozo 06 y el conteo de tipos; el conteo se completó a mano sobre la misma copia, con el mismo resultado de base. Nota de exactitud: el acta de la 1.3.992 copió su cuenta total de la 990 (7.729); la medida real de la 992 fue 7.671, y esta corrida lo confirma por diferencia.
+
+## 1.3.994 — LA HORA DEL RESUMEN SE ELIGE EN LA CASA
+
+Orden directa de Oscar (2026-12-21, con sus dos capturas): los ajustes de «Tu día en breve» nacieron en la 984 con un selector nativo para las dos horas, y en su teléfono ese selector abre el menú gris de Android, vetado en Faro desde el 2026-12-20; y la nota explicativa del pliegue era larga. La 994 elimina el selector: cada hora se elige en la hoja de la casa (la PickSheet de fit-pick, la misma de las tarjetas y los sobres), abierta desde un botón que viste de campo con su hora y su flecha, y la elección se guarda en el acto por la puerta de siempre. La nota del pliegue queda en una línea: «Un resumen corto al abrir el Asesor por primera vez en el día, a tu hora: lo que vence, lo de ayer y lo que se movió.» Ningún otro ajuste del pliegue cambia: el interruptor, el widget y la línea de ayer quedan como estaban.
+
+La cerca captura994 fija las dos cosas en la fuente: ningún <select> vive en resumen-ajustes.tsx, la hoja es la de la casa con su nombre de prueba, y la nota larga no existe. El banco a ancho de teléfono lo prueba en la superficie: el pliegue muestra la nota corta y los botones de hora, la hoja se abre con las 24 horas en la ropa de Faro y tocar una la guarda.
+
+Corrida de la casa: 7.684 pruebas (7.681 de la 993 más las 3 de la cerca nueva), los 25 fallos de base de siempre, el espécimen «todo» de frontera (su línea se cuenta dos veces en el registro crudo del trozo 06, el mismo espécimen y la misma evidencia de las olas 989 a 993), y TSC en su base de 3. Cero fallos de la ola.
+
+## 1.3.995 — LA CURA EN LA FUENTE DE LA ARISTA DEL BOOKEDON
+
+La arista latente declarada en la 1.3.993 (una línea de serie o de préstamo sin su fecha de asiento lanzaría al comparar dentro del cálculo certificado de la proyección de programas) quedó curada en la fuente por el Constructor y re-certificada por el Corredor: su medidor corrió contra el módulo curado y la vista salió idéntica a la certificada, byte a byte (libre −1,884.44, 19 programas, suma 1,935.94, faltas ninguna). La cura es una sola lectura: fechaLinea devuelve la fecha de asiento de la línea y, solo cuando falta, el día 1 de su mes, que es el relleno de la regla de la casa; sobre todo libro con la fecha presente la lectura es la certificada, y la batería del módulo pasa con la fecha borrada de cada 37ª línea sin lanzar. Con la cura en la fuente, la enmienda de tipos de Canon de la 993 (el alias que agrupaba las instancias) queda superada y sale: ya no hace falta, porque ninguna lectura queda desnuda. El archivo entra byte a byte del árbol certificado (huella 1ec3f244) y su batería y las cercas del parque pasan 17 de 17 en Canon, con TSC en su base.
+
+Corrida de la casa: 7.684 pruebas, los 25 fallos de base de siempre, el espécimen «todo» de frontera con su evidencia de las olas anteriores, y TSC en su base de 3 ya sin la enmienda de tipos, como la cura manda. Cero fallos de la ola.
+
+## 1.3.996 — EL PASO 1 DEL PLAN ATERRIZA (NO ES SU CIERRE)
+
+El Paso 1 del Plan de los dos círculos (contener y curar la base), construido y medido entero en la silla del Constructor sobre la base 1.3.991 (acta ACTA-PASO-1 en la custodia del traslado), aterriza en esta versión compuesto sobre la base viva 1.3.995: los archivos del paso entran con la huella de su acta y el ask2 conserva la línea de la 993 en la puerta del universo, que el árbol del paso no traía por su base. Lo que entra: la cerca del total en las deudas (la cifra nombrada recibe su cifra o la honesta de su ausencia; el total sirve solo cuando el turno pide el total), con sus dos enmiendas de la misma ley nombradas en el acta (la regla de las dos clases en la puerta de familia y el sujeto combinado en el constructor de ejes); la alberca de semana en la comparación de dos filtros (la semana nombrada se juzga dentro de la semana); la cesión de la medida nombrada del ahorro en las tres cabezas del paseo del mes; las dos curas del riel F8 de comparación; y la deuda de la base pagada entera: las dos tablas de sondas re-apuntadas a la ley de cifras sin ceros colgando, la burbuja breve del Asesor acortada a su cerca, los tres scripts del andamiaje restaurados byte por byte y la exportación CLOUD_READY con el valor que la app ya corre (false; encender la nube es otra decisión). Medido en Canon: las sondas nombradas del paso pasan 24 de 24, los archivos de la deuda y las cercas vecinas 100 de 100, y el conteo de tipos de la casa cierra en CERO errores por primera vez en la etapa (la base constante era 3). El par de campo del acta, contra su base pura: 47 filas distintas de 4.939, adjudicadas una por una contra el anexo del juez.
+
+El nombre exacto de esta versión, por orden del comandante: es la llegada del paso, NO su cierre. El Corredor corrió su cierre con la medida fijada y el paso no cerró: su auditoría entera de la clase de las deudas halló 50 filas más de la misma enfermedad fuera del anexo de 39 (la población verdadera era 90; la cura curó las 39 del anexo y las demás adjudicadas). El paso vuelve a construcción en la silla del Constructor con las 50 como sondas nombradas, y esa vuelta encabeza su cola; el Corredor verificará esta llegada en vivo y completará su acta con esa cuenta.
+
+Corrida de la casa: 7.684 pruebas; de los 25 fallos constantes de la base quedan 1 (captura882, que cae idéntico sobre la base anterior y vive fuera de la anatomía declarada del paso) y el espécimen «todo» de frontera con su evidencia de siempre; el conteo de tipos cierra en 0. La deuda de la base queda pagada en Canon como el acta la midió, con ese resto nombrado.
+
+## 1.3.997 — LA SEGUNDA PASADA DE LA CERCA (EL PASO 1, DE NUEVO SIN NOMBRARSE CIERRE)
+
+La segunda pasada del Paso 1 del Plan de los dos círculos, construida y medida en la silla del Constructor sobre el mismo árbol de la cerca (acta renovada ACTA-PASO-1, segunda pasada), aterriza en esta versión compuesta sobre la base viva 1.3.996: cambia un solo archivo, el ask2, que entra con la huella de su acta (bdf6c16d) y conserva la línea de la 993 en la puerta del universo, como en la pasada anterior. La cerca deja de enumerar descriptores y juzga por el resto: lo que queda con contenido tras quitar el andamiaje de la pregunta y las clases genéricas, y no vive en una deuda tenida, es el blanco nombrado y recibe la honesta de su ausencia con las deudas tenidas y su cifra; entran además la cerca del pago de período con su cifra, la hija juzgada por el resto de su madre y el puntero de la otra tarjeta servido por el servicio de tarjetas. Medidas del acta: el banco de regresión de la clase (97 filas) sostiene las 50 curadas y las 39 del anexo intactas; las sondas nombradas del paso, ampliadas, pasan 56 de 56, y en Canon dan 56 de 56 con el conteo de tipos en cero; el par de campo entero da 121 filas distintas de 4.939 contra la base pura, adjudicadas una por una, sin pérdidas fuera de las clases. Las rendiciones van declaradas en el acta y se nombran aquí: diez hijas de madres contenidas caen a silencio, el mismo costo aceptado en la primera pasada, y tres filas quedan con su adjudicación escrita (C2165, C2358, C2608). Como en la llegada anterior y por la misma orden del comandante, esta versión es la llegada de la segunda pasada y no se nombra cierre del paso: el Corredor corre su medida de cierre sobre este árbol, y el cierre corre sobre su veredicto.
+
+Corrida de la casa: 7.684 pruebas; los únicos fallos son los dos especímenes adjudicados de la base (captura882, idéntico en la base, y el «todo» de frontera con su evidencia de siempre); el conteo de tipos cierra en 0.
+
+## 1.3.998 — EL RITMO DE GASTO POR CATEGORÍA
+
+El consejo del ritmo de gasto por categoría, cerrado en el Círculo ❄️ por Duet (rama duet/ritmo-categoria-v1) y sellado por su juez, se sienta en la sombra del parque de consejos con el umbral firmado como ley: 0.10, la cuenta que el comandante firmó el 2026-12-21. La pieza vive en src/lib/faro/consejos/ritmo-categoria/ con las huellas de la custodia del juez, reverificadas byte a byte en el asiento; el adaptador de consejos compone las vistas de categoría desde el mismo presupuesto en sombra que ya corre para el parque y llama a la pieza con el umbral declarado en el código del asiento, y la puerta de servicio de los consejos viaja también cuando el ritmo dispara. Las categorías ya pasadas no entran: son de la disparada del parque; el ritmo avisa de las que aún no se pasan. Medidas del acta: la batería de la pieza pasa 5 de 5; la sonda de sombra sobre el libro de prueba difiere solo por el campo nuevo, en cero; la sonda de composición con el libro cortado a mitad de mes dispara con la voz y las cifras de la pieza; el par de campo entero da 0 filas distintas de 4.939: el asiento no mueve ninguna respuesta servida y añade su voz cuando el ritmo se rompe. En Canon: la pieza y las cercas del parque pasan 12 de 12 y el conteo de tipos sigue en cero.
+
+Corrida de la casa: 7.689 pruebas (la batería de la pieza corre sobre la copia de la corrida, 5 de 5); los únicos fallos son los dos especímenes adjudicados de la base (captura882 y el «todo» de frontera); el conteo de tipos cierra en 0.
+
+## 1.3.999 — LA TERCERA PASADA DE LA CERCA: LA NEGACIÓN EN FALSO
+
+La tercera pasada del Paso 1 del Plan de los dos círculos, construida y medida en la silla del Constructor sobre el mismo árbol de la cerca (acta renovada ACTA-PASO-1, tercera pasada), aterriza en esta versión compuesta sobre la base viva 1.3.998: cambia un solo archivo, el ask2, que entra con la huella de su acta (336d54fd) y conserva las dos líneas de composición de la casa, la de la 993 en la puerta del universo y la del ritmo de la 998 en la puerta de los consejos. El recierre del Corredor sobre la segunda pasada sostuvo las 50 curadas y sus juicios, y halló la especie que esta pasada cura: la cerca nueva negaba en falso. La cura, por su declaración: la resolución corre antes que la negación en toda rama (el banco preguntado en existencia sirve su cifra, con su hija), el resto temporal y el de comparación en cadena dejan de ser blanco y sirven la composición del total como en la base, la lista del período sirve la cuota que el libro anota como abono constante en su día o se ciñe a su lista sin decir el libro, el préstamo nombrado por su monto recibe su pagado y su resto o la honesta de los préstamos, y la tarjeta de tienda recibe la honesta de tarjetas. Medidas del acta: el banco de regresión de la clase crece a 102 filas y solo las 7 de la especie cambian contra la segunda pasada; las sondas nombradas pasan 61 de 61, y en Canon dan 61 de 61 con el conteo de tipos en cero; el par de campo entero da 127 filas distintas de 4.939 contra la base pura y solo 10 contra la segunda pasada, cada una adjudicada en el acta, sin pérdidas fuera de la especie. Como en las llegadas anteriores y por la misma orden del comandante, esta versión es la llegada de la tercera pasada y no se nombra cierre del paso: el Corredor corre su medida de cierre sobre este árbol vivo, y el cierre corre sobre su veredicto.
+
+Corrida de la casa: 7.689 pruebas (la batería del ritmo corre sobre la copia, 5 de 5); los únicos fallos son los dos especímenes adjudicados de la base (captura882 y el «todo» de frontera); el conteo de tipos cierra en 0.
+
+## 1.3.1000 — LA CUARTA PASADA DE LA CERCA: EL SUJETO ANTE LA CATEGORÍA Y LA CUOTA DICHA
+
+La cuarta pasada del Paso 1 del Plan de los dos círculos, construida y medida en la silla del Constructor sobre el mismo árbol de la cerca (acta renovada ACTA-PASO-1, cuarta pasada), aterriza en esta versión compuesta sobre la base viva 1.3.999: cambia un solo archivo, el ask2, que entra con la huella de su acta (8d9130d9) y conserva las dos líneas de composición de la casa, la de la 993 y la del ritmo de la 998. El segundo recierre del Corredor verificó la tercera pasada entera y el paso quedó abierto por una fila y dos residuos, que esta pasada cura: la deuda nombrada alcanzada por una palabra de categoría (el crédito de la nevera recibía el total del mes de Créditos) toma ahora la honesta de su familia en la puerta temprana, con sus hermanas del campo, y la doctrina de la cuota anotada sale de la cerca a una pieza común que toman las ramas que quedaban: la agenda dice el monto de la cuota que el libro anota («por $50» de Alvin, y quince filas hermanas) y la suma de la ventana suma las cuotas que constan, con «sin monto» solo para la deuda cuya cuota no consta así. Medidas del acta: el banco de regresión de la clase crece a 104 filas y solo las 3 de la cura difieren contra la tercera pasada; las sondas nombradas pasan 64 de 64, y en Canon dan 64 de 64 con el conteo de tipos en cero; el par de campo entero da 152 filas distintas de 4.939 contra la base pura y 26 contra la tercera pasada, cada una adjudicada en el acta. Un costo declarado: C0932, la hija de la tarjeta de nómina, cae a pedir la aclaración con su madre ya en la familia de deudas; costo de gracia conversacional, sin cifra falsa. Como en las llegadas anteriores y por la misma orden del comandante, esta versión es la llegada de la cuarta pasada y no se nombra cierre del paso: el Corredor corre su medida de cierre sobre este árbol vivo, y el cierre corre sobre su veredicto.
+
+Corrida de la casa: 7.689 pruebas (la batería del ritmo sobre la copia, 5 de 5); el conteo de tipos cierra en 0. La corrida cazó una trampa del propio número de versión: la cerca 858 de novedades-resumen comparaba versiones como texto, y con el parche de cuatro dígitos el texto ordena «1.3.1000» antes que «1.3.857», así que la historia parecía heredarse; la aplicación compara bien (su ley numérica manda en todas partes) y la trampa vivía solo en el filtro de la cerca, curada en Canon con su enmienda fechada y verde aislada 9 de 9; la copia de la corrida, anterior a la cura, la cuenta una vez. Los otros dos fallos son los especímenes adjudicados de la base (captura882 y el «todo» de frontera).
+
+## 1.3.1001 — EL SALDO DECLARADO: EL PRIMER CORTE DEL PASO 3
+
+El primer corte del Paso 3 del Plan de los dos círculos, SALDOS, construido y medido en la silla del Constructor sobre la base 1.3.1000 (acta ACTA-ASIENTO-SALDOS) y compuesto en Canon archivo por archivo contra sus huellas, todas iguales. La pieza: el lector de saldos sellado en el Círculo ❄️ entra byte por byte en src/lib/faro/saldos/ con su banco de precisión (19 filas, 76 cifras, cruzadas 19 de 19); la forma del libro gana las lecturas de cuenta (AccountSnap y LedgerState.accountSnaps, sin migración: la ausencia del campo es la ausencia del destino, y la puerta de carga las valida ligeras); el adaptador proyecta la vista de cuenta con su abstención declarada (el principal de un préstamo no entra, porque el libro no nombra la cuenta que recibió ese dinero); la puerta «Anotar saldo» vive en el editor de la cuenta con origen manual y la fila de la cuenta nombra su lectura vigente (la ruta de la foto, con su origen shot, queda nombrada como la pieza que sigue, no construida en este corte); y el Asesor sirve el saldo declarado por su puerta temprana con la cita exacta de cada cifra, bajo la ley del lector: jamás se sirve como declarado un saldo que solo sale de sumar movimientos, y la diferencia se dice con su signo y no se corrige. Medidas del acta: bancos 9 de 9 y 19 de 19, conjunto de la pieza 18 de 18, par de campo contra la base pura 0 filas distintas de 4.939 (sobre el libro de prueba, que no guarda lecturas, el destino no existe y nada cambia); en Canon, el grupo de la pieza y de los censos enmendados corre 190 de 190 y el conteo de tipos cierra en 0. El tema nuevo del Manual, «Saldo declarado», trae los censos enmendados que el acta declara (manualejemplos275, modos-ola5, modos-ola6, modos299 y la receta de la puerta en modos-ola19). La medida de cierre del corte corre en la silla del Corredor sobre este árbol vivo.
+
+Corrida de la casa: 7.707 pruebas; los únicos fallos son los dos especímenes adjudicados de la base (captura882 y el «todo» de frontera); el conteo de tipos cierra en 0. El espécimen que la suite de una sola corrida del Constructor acusó en modos-ola12 (proyectarProgramas sin clasificar) no se reproduce en la corrida por trozos de la casa, y su propia verificación lo halla igual sobre la base pura: deuda de la base en su forma de corrida, no de este corte. La corrida cazó además la segunda trampa del parche de cuatro dígitos: la cerca 385 construía su expectativa ordenando las versiones como texto; la aplicación ordena por su ley numérica en todas partes y la trampa vivía solo en esa expectativa, curada en Canon con su enmienda fechada (la primera, en la cerca 858, quedó curada en la 1.3.1000).
+
+## 1.3.1002 — LA RUTA DE LA FOTO (segundo corte del Paso 3)
+
+El segundo corte del Paso 3, construido y medido en la silla del
+Constructor (acta ACTA-ASIENTO-FOTO.md, árbol arbol-foto sobre la
+base 1.3.1001) y compuesto en Canon archivo por archivo contra
+las huellas del acta, todas iguales. El lector de la captura,
+saldoocr.ts: sobre el texto de la foto solo entra el monto
+rotulado como saldo (prioridad disponible, actual, total, saldo;
+misma línea o la siguiente sin rótulo propio); los saldos de
+apertura, mínimos y promedios quedan vetados, y sin rótulo no
+hay lectura. La moneda se lee de su marca en el texto crudo: el
+plegado baja «C$» a «c$» y la moneda salía USD; el lector la lee
+cruda y el comentario del archivo lo dice. La hoja
+saldos-scan.tsx, en la forma de la casa: cámara y elegir foto,
+el OCR carga perezoso en el teléfono, la foto no se guarda ni
+sale del teléfono, y la revisión (cuenta, monto, moneda y día)
+manda: nada se anota sin Guardar, y al guardar entra por la
+misma escritura del primer corte con su origen «shot». La fila
+«Leer saldo de una foto» vive en el pliegue de cuentas cuando
+hay cuentas vivas, y el tema del Manual ganó su «cómo» corto con
+la ruta. Medido: el banco del lector 10 de 10, la prueba de
+punta a punta 2 de 2 (de la foto a la lectura con su origen, su
+recarga y el servicio por la misma puerta y la misma voz; la
+foto sin rótulo no anota nada), el par de campo contra la base
+1.3.1001 en 0 filas distintas de 4.939 (ask2 intacto), corrida
+de la casa 7.719 pruebas, con solo los dos especímenes
+adjudicados de la base (captura882 y el «todo» de frontera), y
+el conteo de tipos en 0.
+Los censos que el corte mueve viajan enmendados en su forma: la
+exención de la hoja en ola2 por su familia, y la receta del
+guardado en ola19 con su cuenta en 2, porque la foto guarda por
+el mismo sitio tras su revisión. Quedan nombradas, asignadas a
+sus frentes verdaderos y no construidas en este corte, las dos
+formas de saldo por suma llana que la cuenta del Constructor
+halló fuera del destino: C2584 en el cubo 2 y C2601 en el cubo
+4. Novedades: nota menor con el tema del saldo declarado.
+
+## 1.3.1003 — LA META CON PLAZO (Paso 3, frente del cubo 2, primer corte)
+
+El primer corte del frente por familias del cubo 2, construido y
+medido en la silla del Constructor (acta ACTA-ASIENTO-METAS-
+PLAZO.md, árbol arbol-plazo sobre la base 1.3.1002, declaración
+asentada por el Corredor) y compuesto en Canon archivo por
+archivo contra las huellas del acta, las once iguales. La línea
+gana su plazo junto a su blanco, sin migración (la ausencia del
+campo es la ausencia del plazo, y la puerta de carga lo valida);
+los dos formularios que declaran el blanco ganan «¿Para
+cuándo?», vacío permitido; el lector de la casa lee la
+declaración y el apartado con la regla de la foto del stock, y
+el modelo con su banco de precisión viajan sentados byte a
+byte. El Asesor sirve el ritmo por su puerta temprana, antes de
+las puertas de la meta que leen el monto en la pregunta (el
+acta cuenta por qué la puerta subió dos veces: tras ellas, la
+meta con blanco y plazo recibía una negación en falso, de la
+especie que el Paso 1 cerró): cuánto falta para la fecha,
+cuánto apartar al día y al mes, el estado y cuánto debería
+llevar a estas alturas, con su cita. Sin plazo declarado, la
+meta no entra y la pregunta cae a las lecturas de hoy. Medido:
+el cruce contra los bancos sellados 35 de 35, con las
+divergencias TM-08 y TM-18 declaradas y sancionadas por el
+propio banco; el asiento y el servicio 10 de 10, con la lectura
+sobreviviendo a la recarga entera del libro; el par de campo
+contra la base 1.3.1002 en cero filas distintas de 4.939;
+corrida de la casa 7.764 pruebas, con solo los dos especímenes
+adjudicados de la base (captura882 y el «todo» de frontera), y
+el conteo de tipos en cero. Los censos que el asiento mueve viajan curados en su
+forma: la base de hooks del tramo en ola10 pasa de 39 a 40 con
+el estado del plazo clasificado, y el lector nuevo clasificado
+como agregador en ola12. Frontera declarada: el pronóstico «a
+este ritmo, ¿cuándo llego?» no entra, es del frente de alcance;
+las formas de duraciones del cubo 2 son el corte siguiente del
+frente. Novedades: nota grande con el tema del Asesor.
+
+## 1.3.1004 — VENCIMIENTOS Y FECHAS DE DEUDA (Paso 3, frente del cubo 2, segundo corte)
+
+El segundo corte del frente del cubo 2, construido y medido en
+la silla del Constructor (acta ACTA-ASIENTO-VENCIMIENTOS.md,
+árbol arbol-vencimientos sobre la base 1.3.1003, declaración
+asentada por el Corredor) y compuesto en Canon: dos archivos,
+el ask2 con la huella del acta y la batería nueva, 8 de 8. Una
+sola puerta temprana tras la del saldo declarado, sin guardar
+nada nuevo: la ventana en su grafía informal pasa su frase
+corregida a la agenda de la casa, que sirve con su propio
+texto; la fecha del préstamo nombrado corre por su concepto,
+nunca por el nombre del prestamista, y su próxima cuota sale
+de la ventana con la regla de cobertura (la cuota del 28 de
+noviembre ya está pagada; la próxima es la del 28 de diciembre
+de 2026, por $285); el fin se deriva del saldo vivo partido
+por la cuota anotada, con la suposición dicha en el veredicto
+(el acta corrige el pronóstico de su declaración: el fin del
+préstamo del Banco Nacional es septiembre de 2028, no octubre,
+porque noviembre ya estaba cubierto); el último pago sirve su
+día y su monto; el préstamo genérico sin resolver recibe la
+honesta con los días de los que sí hay; el cierre del estado
+de cuenta se declara ausente (el libro no guarda el día de
+corte) y se sirve el día de pago; la suscripción sin fin
+guardado lo declara y sirve su próximo cobro. El par de campo
+enciende respuestas por diseño: 20 filas distintas de 4.939,
+adjudicadas una por una en el acta (11 ganancias de silencio a
+respuesta, 4 respuestas vivas que pasan a la verdadera, 1 con
+solo la etiqueta cambiada, 1 variante de redacción con la
+misma cifra, 2 ganancias parciales de composición y 1 costo
+declarado, C2016, cuya cura pertenece al frente de composición
+de seguimiento, el mismo al que ya pertenecen C2584 y las
+parciales; ninguna respuesta verdadera de la base se pierde).
+Corrida de la casa 7.772 pruebas, con solo los dos especímenes
+adjudicados de la base (captura882 y el «todo» de frontera), y
+el conteo de tipos en cero. Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1005 — EL DESGLOSE EN QUÉ SE FUE (Paso 3, frente del cubo 2, tercer corte)
+
+El tercer corte del frente del cubo 2, construido y medido en
+la silla del Constructor (acta ACTA-ASIENTO-DESGLOSE.md, árbol
+arbol-desglose sobre el árbol de vencimientos) y compuesto en
+Canon: tres archivos con las huellas del acta (el ask2, la
+batería nueva 6 de 6 y la clasificación del agregador nuevo en
+el censo de ola12). Una sola puerta temprana tras la de
+vencimientos, sin guardar nada nuevo: su lector suma el gasto
+por categoría con el predicado de la casa, de modo que las
+partes suman el total que la casa ya sirve para el período, no
+una cuenta paralela. Sirve el desglose de este mes, el mes
+pasado, esta semana, la semana pasada, este trimestre o la
+quincena pasada (sin período nombrado, el mes en curso): el
+total y las categorías de mayor a menor, las cinco primeras y
+el resto agrupado, o exactamente las pedidas; sin gasto en el
+período se dice y no se inventan partes. Sirve también la
+comparación: dónde creció el gasto contra el mes anterior, con
+sus dos cifras y su diferencia. Las cesiones quedan medidas
+por la suite de la casa y nombradas en el acta: el presente es
+del relator, la comparación de dos categorías nombradas es de
+comparar, la fuente nombrada cede a su frente, la exclusión de
+partidas cede entera a su familia y el grano de un día al suyo.
+El par de campo enciende respuestas por diseño: 35 filas
+distintas de 4.939 adjudicadas una por una en el acta (25
+ganancias plenas, 2 con el dato pedido dentro del desglose, 1
+de composición vecina, 3 parciales declaradas y 4 costos
+declarados de la especie del frente de composición, C3555,
+C3658, C3703 y C3852; ninguna cifra falsa y ninguna respuesta
+verdadera de la base se pierde). Corrida de la casa 7.778 pruebas, con solo los dos especímenes
+adjudicados de la base (captura882 y el «todo» de frontera), y
+el conteo de tipos en cero. Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1006 — EL RANKING Y LAS COMPARACIONES (Paso 3, frente del cubo 2, cuarto corte)
+
+El cuarto corte del frente del cubo 2, construido y medido en
+la silla del Constructor (acta ACTA-ASIENTO-RANKING.md, árbol
+arbol-ranking sobre el árbol del desglose) y compuesto en
+Canon: dos archivos con las huellas del acta (el ask2 y la
+batería nueva, 7 de 7). Una sola puerta temprana tras la del
+desglose, sin guardar nada nuevo, que completa la familia en
+tres ramas: el gasto más grande solo donde la casa calla o
+sirve otro dato, con el alcance de categoría resuelto en los
+dos idiomas y sin forzar nunca el global; la categoría
+superlativa servida del lector del desglose (la que más se
+llevó en el período, con el año en curso y el mes nombrado
+como períodos propios, y la que más creció contra el período
+anterior); y la deuda más grande en inglés por la familia
+ranking, espejo de la que el español ya sirve. Las curas que
+la medición cazó en el acto quedan nombradas en el acta (la
+puerta quedó reducida a llenar huecos, no a repintar servicios;
+la cesión por subclase nombrada; el alcance por medio de pago
+cede porque el libro no guarda el medio por línea; el segundo
+puesto cede entero a composición). El par de campo: 19 filas
+distintas de 4.939 adjudicadas una por una en el acta (8
+ganancias, 6 servicios con el alcance nombrado sin cambiar
+cifra, 2 variantes con el mismo dato, 2 variantes neutras y 1
+costo declarado de composición, C3891), con la divergencia de
+C4119 declarada para la adjudicación del Corredor: la categoría
+del año es Casa en las dos respuestas, pero la base sirve
+$12,145.89 y esta puerta $12,045.89; la cifra de esta puerta es
+la suma con el predicado de gasto de la casa verificada por
+dos caminos, y queda nombrada como divergencia entre dos
+lectores de la casa, no como cifra falsa de ninguno. Ninguna
+respuesta verdadera de la base se pierde. Corrida de la casa
+7.785 pruebas, con solo los dos especímenes adjudicados de la
+base (captura882 y el «todo» de frontera), y el conteo de
+tipos en cero. Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1007 — LA LUZ DEL FARO EN REPOSO (ola de Inspiration, por orden de Oscar)
+
+Dos piezas de forma del Asesor, construidas en el banco de
+Inspiration (faro-luzquieta) sobre el árbol de la 1.3.1006 y
+aterrizadas por su mano con el visto de Oscar («Send it»,
+2026-12-22). La primera: la luz del faro queda quieta otra
+vez. Oscar la detiene sobre su propia orden del 2026-12-21
+que la había devuelto («make the faro light stop»): salen
+las tres asignaciones de la ceremonia de 9s (el giro a2-turn
+del haz, el destello a2-lampflash de la lámpara y el pulso
+a2-flash del halo) y salen sus tres @keyframes de
+advisor2.css, como en la quietud de la 931; la lámpara se
+dibuja encendida y el haz en su postura natural. La cerca
+de arte se re-fija por tercera vez con la historia entera
+escrita, y la hoja lleva la razón en su comentario. La
+segunda: el resplandor de la cifra corta de la torre en
+Tron. La cifra heredaba el halo cian de la regla general de
+la torre y el halo se mezclaba con el salmón de sus dígitos;
+ahora lleva su propia regla en tron.css con la luz blanca y
+tenue (0 0 12px al 28% y 0 0 30px al 10%), con la misma
+geometría y sin tocar la letra ni la cifra sana. Medido en
+el banco: las tres piezas computan sin animación y el haz
+conserva su postura en dos lecturas a tres segundos; la
+familia de pruebas del paquete, 33 de 33 (arte y haz), y la
+foto de la torre con su luz en reposo. Novedades: nota
+grande con el tema del Asesor, y las dos cercas del anuncio
+(captura385 y novedades346) re-fijadas a esta grande con su
+enmienda.
+
+## 1.3.1008 — LA EXCLUSIÓN DE PARTIDAS (Paso 3, frente del cubo 2, quinto corte)
+
+El quinto corte del frente del cubo 2, construido y medido en
+la silla del Constructor (acta ACTA-ASIENTO-EXCLUSION.md,
+árbol arbol-exclusion sobre el árbol del ranking) y compuesto
+en Canon: tres archivos con las huellas del acta (el ask2, la
+batería nueva 4 de 4 y el censo de ola12 con las dos
+clasificaciones debidas). La familia resultó más chica y más
+servida de lo que su nombre decía: el patrón estricto del
+censo trae 4 filas y la casa ya honraba la exclusión en los
+totales por su propio resolvedor; el corte es solo lo no
+servido. Dentro del desglose, el veto que cedía toda forma con
+marca de exclusión se retira: la exclusión se resuelve con el
+resolvedor de la casa contra la alberca del período, el
+desglose se sirve sin esas líneas y lo excluido se nombra con
+la fórmula de la casa («Sin contar «Renta» ($950)»: noviembre
+sin la renta suma $2,484.44, con Casa en $135.99); no resuelta,
+o apartando cero en el período, la pregunta cede entera:
+ninguna exclusión se anuncia sin excluir. Y una puerta nueva
+tras la del ranking sirve el total de deudas sin la clase
+excluida, nombrándola con su monto (sin las tarjetas: $6,315,
+con los $882 nombrados); lo que no resuelve cede a la honesta
+de su familia. El par de campo: exactamente las 4 filas de la
+familia de 4.939, todas ganancia, y ninguna otra fila se mueve.
+El acta del Constructor corrige además el registro del corte
+del ranking: la única falla de aquella corrida en su forma de
+suite era la acusación del censo contra su propio lector
+lecRanking sin clasificar, no el espécimen de la base; la
+clasificación debida viaja con este árbol junto a la de
+albercaDesglose, y la corrección queda escrita en su acta y en
+una nota al acta del ranking. Corrida de la casa: 7.789 pruebas; los únicos fallos son los
+dos especímenes adjudicados de la base (captura882 y el
+«todo» de frontera); el conteo de tipos cierra en 0.
+Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1009 — EL PR #40 DE CLAUDE: ENTRAR Y BAJAR EN EL ASESOR SIN TIRONES
+
+El trabajo de velocidad de Claude (su rama perf/deslizar-asesor,
+PR #40), que dormía en la cola por palabra de Oscar, entra por
+su orden de publicarlo para verlo funcionar, compuesto contra
+el árbol vivo de la 1.3.1008 y no contra la base del PR: de
+sus 24 archivos, 19 llegaron idénticos a su base y se tomaron
+enteros, 2 son nuevos y 3 se compusieron a mano sobre las
+zonas de la casa (advisor2.css, donde manda la luz quieta de
+la 1007; screens.tsx, donde vive el plazo de la 1003; tron.css,
+con el resplandor de la 1007), verificado por diff: del PR no
+falta una sola línea y de la casa no se pierde ninguna.
+
+La cura, en sus piezas: las cuatro cabezas del traslado se
+piden ahora por un trabajador fuera del hilo de la pantalla
+(cabezas-carga.ts, nuevo): sus pesos, unos 19 MB de JSON que se
+leían en el hilo de la pantalla en la primera entrada al
+Asesor, llegan como matrices que cambian de dueño sin copiarse
+y los votos salen idénticos, doble por doble, por su batería
+nueva (6 de 6, contra los archivos reales). Las animaciones de
+entrada dejan de rellenar hacia adelante en toda la casa
+(asesor, estudio, paneles, tarjetas): una entrada retenida con
+«both» dejaba cada elemento como capa propia para siempre, y
+al bajar se reconstruían por cuadro; ahora rellenan hacia
+atrás y la tarjeta conserva su orden con «isolation». La
+profundidad de la pila deja de vivir como valor del contexto
+que re-renderizaba la app entera con cada cambio de página:
+vive en su propia tienda y solo la leen las pantallas que la
+piden (provider, debts, manual, screens). La campana del panel
+se mide en quieto y viaja como capa durante el desliz, en vez
+de obligar dos recálculos por cuadro. Las ayudas de la cara
+oculta ya no se miden contra la página escondida: esperan a
+que su cara se muestre. El reloj del muelle lee colecciones
+vivas en vez de buscar en la página por cuadro; el observador
+de ajustes ignora los cambios que son solo cromo en retirada;
+la barra de estado muestrea cuando la página se aquieta; el
+anillo del logo se pausa durante el desplazamiento en Tron.
+Las tres notas de Claude quedan como las dejó: las casillas
+que no eliges en «Tus C$100» se atenúan, el borde izquierdo
+que abre los avisos y cambia de página ya pasaba antes y no
+lo tocó, y a la primera entrada al Asesor le quedan dos
+tirones cortos. La versión y las novedades las pone la casa,
+como en la 992. Corrida de la casa: 7.795 pruebas, con los
+únicos fallos en los dos especímenes de base adjudicados de
+siempre (la cesión de captura882 y la frontera marcada todo),
+y el conteo de tipos en cero. Novedades: nota menor con el
+tema del Asesor.
+
+## 1.3.1010 — EL PORCENTAJE COMO RESPUESTA (Paso 3, frente del cubo 2, sexto corte)
+
+El porcentaje como forma de la respuesta, nunca como familia:
+ningún lector fabrica un porcentaje sin un antecedente
+identificable en el marco o en la conversación, y ninguna de
+las dos cifras sale del texto del veredicto. Cuatro piezas:
+el seguimiento dentro del marco tras la exclusión (la parte
+sobre el total con las dos cifras, o la diferencia contra el
+período anterior natural con su ayudante periodoPrevioP); la
+diferencia del ahorro comparado en la capa de lecturas
+(lecPorcentaje, con la vara de la propia tasa); la semana sin
+marco, cuyo antecedente vive en la conversación y cuyas
+cifras se computan del libro con la alberca de la casa (esta
+rama nació de la medida: la madre fría de la semana no deja
+marco); y la meta en porcentaje por la puerta temprana 0c-9
+(lecMetaPorcentaje), donde la cosa nombrada sin monto recibe
+la falta honesta del propio lector de metas, sin porcentaje
+inventado. Batería 6 de 6: la parte de Alimentos 15.8%
+($542.50 de $3,434.44), la diferencia de la semana por la
+cadena fría +131.7% ($691.50 contra $298.48), la del marco
+de mes +31.6%, la del ahorro comparado 0% ($750 y $750).
+Par de campo: 5 distintas de 4.939, todas ganancia (C4110,
+C1835, C1264, C2830 y C3745, esta de la misma familia fuera
+del conjunto estricto), cero pérdidas y cero cifras falsas.
+Sus dos agregadores nuevos quedaron clasificados en el
+censo de la ola 12 en este mismo corte. Corrida de la casa: 7.801 pruebas, con los únicos fallos
+de los dos especímenes parados de la base (captura882 y la
+frontera todo de alcance) y el conteo de tipos en cero.
+Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1011 — LAS CURAS DEL ASESOR DE CLAUDE, INTEGRADAS
+
+La rama duet/asesor-curas-v1 de Claude, el agente (un commit
+sobre la 1.3.1006, cinco archivos), verificada por la casa
+por muestra y medición sobre un árbol de prueba antes de
+integrar, e integrada con el fallo del comandante sobre sus
+dos decisiones en hueco de ley. Lo que entra: borrar, cambiar
+y corregir con referencia sobre lo ya asentado (C3, con sus
+cercas: las preguntas no son orden, dos candidatos que la
+frase no separa salen como «¿Cuál?»); configurar por frase
+(C6: el tope mensual de la categoría, que se asienta por
+orden-settle con su caso nuevo en la unión de borradores);
+la forma canónica que lleva unas pocas formas cortas y de
+la calle a la pregunta que su familia ya sirve, sin inventar
+respuestas; el veto del asentado y las cercas del relato
+(C5: la repetición y el futuro no son movimiento de hoy; la
+cola en futuro del préstamo no se asienta ni se programa a
+ciegas, el eco lo dice); el ahorro desnudo que pregunta el
+destino; y las curas de detalle C1, C4 y C7. LAS DOS
+DECISIONES, FALLADAS A FAVOR Y VERIFICADAS EN LA PIEZA:
+«me pagan 750» sin concepto toma la línea de ingreso fijo
+del libro solo cuando hay exactamente una entre este mes y
+el anterior; con varias o ninguna se pregunta como siempre,
+y la cerca está escrita así en el código. «El último» y
+«undo» son la línea asentada más reciente, y deshacer es
+archivarla: restaurable desde el Archivo, nada se borra.
+EL ASIENTO DE LA CASA, DECLARADO: tres enmiendas propias,
+cada una con su comentario fechado — el censo de rutas
+delegadas de la ola 12 clasifica el cuarto sitio de
+confirmOrden (el del tope); el censo de recetas de la ola 19
+sube la cuenta del sitio de ask-box de 3 a 4; y la firma de
+la prueba de mutaciones nombra la variante «tope» de la
+unión ensanchada. La composición del ask2 se hizo por fusión
+de tres vías contra el ancestro común (la 1008), porque un
+parche por contexto ancló un bloque en un gemelo y el conteo
+de tipos lo cazó antes de publicar: la fusión deja las 274
+líneas de las curas y las 169 del porcentaje, verificadas
+línea a línea. Medida de la casa sobre el árbol portado:
+7.795 pruebas sin regresiones de comportamiento. EL
+HALLAZGO GRAVE NO ENTRA EN ESTA RAMA: «pagué 40 de uber con
+la visa» sigue asentando un abono a la tarjeta y perdiendo
+el gasto, comprobado en el árbol vivo; queda en la lista de
+la ronda siguiente, como su acta lo declara. Corrida de la
+casa: 7.801 pruebas, con los únicos fallos de los dos
+especímenes parados de la base (captura882 y la frontera
+todo de alcance) y el conteo de tipos en cero.
+Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1012 — LOS GRANOS DE DÍA Y SEMANA DEL MES (Paso 3, frente del cubo 2, séptimo corte)
+
+El día nombrado deja de leerse como monto: la puerta
+temprana 0c-10 (lecDiaNombrado) sirve el gasto de un día
+concreto antes del juicio de confirmación, donde nacía el
+falso, con el predicado de la casa y sus partidas mayores, y
+el día sin movimientos sirve su cero verdadero como cifra;
+el día con mes nombrado se lee con su fecha entera y, si en
+el año en curso aún no llega, se lee el año anterior. La
+puerta 0c-11 (lecSemanaDelMes) sirve la semana ordinal del
+mes por los bloques declarados del calendario (1 a 7, 8 a
+14, 15 a 21, 22 a fin), en gasto o en entradas según el
+verbo, una semana o dos comparadas. Las hijas corren sobre
+los marcos de un día y de un bloque, con la palabra o
+desnudas cuando el marco se verifica; lecCadaDia sirve los
+dos días de una categoría tras la confirmación de ayer, y
+el día más grande del mes entra como rama del ranking.
+Batería 9 de 9: el 15 como día ($730) y no como monto, el
+24 de diciembre con $27.50 y el 25 con su cero, las semanas
+en entradas ($1,150 contra $0) y en gasto ($1,323.49,
+$390.97, $973.48), el día más grande el 3 con $950. Par de
+campo: 16 distintas de 4.939, las 16 ganancia, cero
+pérdidas y cero cifras falsas; C1812 queda en silencio
+porque su madre en forma de afirmación no sirve, como la
+declaración manda. Sus tres agregadores nuevos quedaron
+clasificados en el censo de la ola 12 en este mismo corte.
+La composición contra la base viva de la 1011 se hizo por
+fusión de tres vías contra su base del porcentaje,
+verificada línea a línea: las líneas de los granos, las de
+las curas de la 1011 y la clasificación del cuarto sitio de
+confirmOrden conviven sin pérdida. UNA CURA DE CANON,
+DECLARADA: la corrida cazó lo que el par de campo no
+cubría — «¿Cuánto gasté desde el 5 de diciembre?» caía en
+la puerta del día nombrado y perdía su respuesta de ventana
+(captura850, que la base pura pasa); la puerta ahora se
+abstiene cuando la frase trae marca de rango (desde, entre,
+hasta, since, between, until), con su comentario fechado en
+el código, y la batería del corte queda intacta, 9 de 9.
+Corrida de la casa: 7.810 pruebas, con los únicos fallos
+en los dos especímenes parados de la base (captura882 y la
+frontera todo de alcance) y el conteo de tipos en cero.
+El corte cierra en sus dos cuentas por la medida del
+Corredor (acta custodia-granos/ACTA-CIERRE-GRANOS.md): la
+pieza entera en el árbol de llegada, su batería 9 de 9 por
+su mano y las 16 filas del par adjudicadas contra el libro.
+Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1013 — EL ESTUDIO SE VE MÁS FINO (2026-12-22)
+
+Ola grande de Inspiration, la noche de envoltorio de Oscar,
+aprobada por él pieza a pieza en su chat y aterrizada por la
+mano de Inspiration sobre la base exacta de la 1012 en vivo.
+
+La ficha Gastaré de las lentes del Estudio queda opaca por
+construcción: su fondo llevaba el acero de Tron solo, un
+degradado translúcido, y ahora compone sobre el fondo opaco
+de la casa, como la ficha Tengo. La ventana que confirma al
+guardar un registro queda reproporcionada y opaca también en
+Tron: título un paso menor, sello un paso mayor, aire menor,
+botones a 46, y el sello estirado a la altura de su columna.
+
+La leyenda de colores de la tarjeta de los cien deja las
+burbujas: lista fina en dos columnas, sin borde ni fondo,
+cada rubro con su cuenta a la derecha y debajo una línea
+premium de su propio color que se desvanece en los extremos.
+El aviso de deudas del entrenador gana su forma terminada:
+bandeja sólida, su icono de bombilla junto al texto y sus
+dos botones en pareja llenando la fila. Las líneas rectas
+de Próximos pagos, su riel y el divisor de su lista, pasan
+a la línea premium del acento al 45 % que se desvanece en
+los extremos, y el titular cuenta bien el singular en las
+dos lenguas y en todas sus ramas.
+
+Dos cabeceras del panorama estrenan la forma asentada de
+la casa: icono único y la descripción corta con su ayuda
+debajo del título. Próximos pagos lleva CalendarClock y
+«Lo que viene»; la tarjeta de los cien lleva LayoutGrid y
+se llama ahora «De cien en cien», nombre que dice cómo la
+tarjeta lee el dinero y vale en las dos monedas. El título
+de la Regla baja un paso su letra solo en su cabecera y
+cabe en una sola línea. El pin de las tarjetas plegables
+del Estudio se gana su sitio solo con todo plegado: con
+Desplegar activo no se pinta, y al deseleccionarlo aparece
+como estaba, fallo de Oscar del 2026-12-20 aterrizado por
+fin. El icono del amanecer del Asesor despliega el día en
+breve al mostrarlo, sin un segundo toque.
+
+Coordinación declarada: los ocho archivos de fuente de esta
+ola entraron al árbol con la 1012 en curso; la capa de
+versión se retiró entera mientras Canon publicaba la suya,
+y se repuso sobre su base en vivo verificada, con los dos
+pines de captura385 y los de novedades346 re-fijados a la
+1013 con sus enmiendas fechadas.
+
+Corrida de la casa: (se completa al cierre) y el conteo de
+tipos en cero.
+Novedades: nota grande con el tema del Estudio.
+
+## 1.3.1014 — EL PRÓXIMO COBRO Y EL MES NOMBRADO (Paso 3, frente del cubo 2, octavo corte)
+
+Tres ramas dentro del lector de vencimientos. La
+proyección a un mes nombrado, en su próxima ocurrencia y
+hasta dos meses fuera, compone el mes desde los días
+declarados: tarjetas por su día y su mínimo, préstamos por
+su día y su cuota, series fijas y suscripciones vivas por
+su día y su último monto; sirve los dos grupos nombrados
+con el total de lo conocido y su cerca dicha, porque el
+gasto variable de ese mes no está en esta cuenta.
+Diciembre de 2026: deudas $375 y catorce cargos fijos por
+$1,385.94; lo conocido suma $1,760.94, y el apartado de
+Chase no es un cargo fijo, como la sonda del libro mostró
+y el Corredor falló. La forma escueta de suscripciones
+sirve su total del mes con su conteo ($99.95 en 6). Y
+cuándo pagar a un nombre que no resuelve a ninguna deuda
+del libro sirve la falta de la casa con el nombre dicho,
+tras la cerca que la medida cazó robando seis formas con
+dueño y que este corte devolvió enteras. Batería 8 de 8.
+Par de campo: 7 distintas de 4.939, 6 ganancia y 1 costo
+declarado — la hija «y cuanto en total» tras la proyección
+cae en desconocido, porque el marco futuro que la servía
+era una trampa y se retiró en el mismo empuje; la hija
+queda nombrada en el frente de composición. Su agregador
+tocado quedó clasificado en el censo de la ola 12 en este
+mismo corte. La composición contra la base viva de la
+1013 se hizo por fusión de tres vías contra su base de los
+granos, verificada línea a línea: su árbol traía mi cerca
+de rangos de la 1012 asentada por su mano en otra posición
+y con otra redacción del comentario, de modo que la copia
+suya se retiró antes de fundir y la cerca vive una sola
+vez, en la forma de Canon. Corrida de la casa: 7.818
+pruebas, con los únicos fallos en los dos especímenes
+parados de la base (captura882 y la frontera todo de
+alcance) y el conteo de tipos en cero.
+Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1015 — LAS HIJAS DEL DESGLOSE (Paso 3, frente de composición, primer corte)
+
+El Asesor sigue la conversación del desglose. Una
+lectura nueva, asentada en dos sitios del flujo del
+turno porque la madre de desglose nace en la cascada y
+sus hijas encontraban antes a los ecos y a la
+reparación, sirve tres formas sobre una madre servida:
+la sustitución desnuda de período («y esta», «y la
+pasada») con el mismo desglose sobre el período
+nombrado; la vuelta de lo excluido («y con la renta»),
+que devuelve el desglose entero tras comprobar que la
+partida nombrada es la misma que la madre excluyó; y el
+desglose de la diferencia tras una comparación de
+quincenas, por categoría y en el sentido verdadero,
+que en el libro va al revés de como la pregunta lo
+trae. Con este corte caen tres de los costos que el
+desglose declaró en su día. Batería 8 de 8. Par de
+campo: 7 distintas de 4.939, exactamente el pronóstico,
+las 7 ganancia y ninguna otra fila movida. Sus dos
+agregadores nuevos quedaron clasificados en el censo de
+la ola 12 en este mismo corte. La composición contra la
+base viva de la 1014 se hizo por fusión de tres vías
+contra su base del próximo mes, verificada línea a
+línea; su copia de mi cerca de rangos se retiró antes de
+fundir y la cerca vive una sola vez, en la forma de
+Canon. Corrida de la casa: 7.826 pruebas, con los
+únicos fallos en los dos especímenes parados de la base
+(captura882 y la frontera todo de alcance) y el conteo
+de tipos en cero. Novedades: nota menor con el tema del
+Asesor.
+
+## 1.3.1016 — EL SEGUNDO LUGAR Y LAS HIJAS DEL MEDIO (Paso 3, frente de composición, segundo corte)
+
+Dos ramas dentro de la lectura de las hijas del corte
+anterior, en sus mismos asientos. El segundo lugar:
+tras una madre de extremos, la hija desnuda del segundo
+sirve la línea de gasto que sigue a la mayor en el
+alcance de la propia madre, con su escalera de mes, mes
+pasado, año o semana cuando la madre los nombra, y todo
+el historial cuando no acota nada, que es como la madre
+misma lo sirvió; la primera pasada de este corte daba a
+dos hijas el segundo del mes y el alcance derivado de
+la madre lo corrigió en el mismo empuje. La falta
+honesta del medio: tras una madre de desglose, la hija
+que pide el corte por un medio, tarjeta, efectivo o en
+línea, recibe la falta de su especie con su razón
+entera, que el libro no guarda con qué se pagó cada
+gasto, sin tocar el desglose ya servido. Batería 5 de
+5. Par de campo: 6 distintas de 4.939, las 3 del
+pronóstico y 3 hermanas de la misma especie adjudicadas
+una por una, las 6 ganancia. Este corte no añade
+agregadores con nombre: las dos ramas viven dentro de la
+lectura ya clasificada. La composición contra la base
+viva de la 1015 se hizo por fusión de tres vías contra
+su base de las hijas, verificada línea a línea; su
+copia de mi cerca de rangos se retiró antes de fundir y
+la cerca vive una sola vez, en la forma de Canon.
+Corrida de la casa: 7.831 pruebas, con los únicos
+fallos en los dos especímenes parados de la base
+(captura882 y la frontera todo de alcance) y el conteo
+de tipos en cero. Novedades: nota menor con el tema del
+Asesor.
+
+## 1.3.1017 — LAS HIJAS DEL PORCENTAJE SIN MARCO (Paso 3, frente de composición, tercer corte)
+
+Una lectura chica en los tres asientos del frente:
+tras una madre de comparar, sirve la diferencia en
+porcentaje entre las dos cifras que la conversación
+guarda en sus piezas, con la base ordenada por las
+etiquetas; sobre base cero sirve la diferencia en
+dinero con la razón dicha, y con cifras iguales el
+0% como igualdad. Su agregador quedó clasificado en
+el censo en el mismo corte. La medida entera, en dos
+suelos: la batería corre 4 de 4 con las cadenas
+completas tal como un usuario las vive, y el par de
+campo da 0 distintas de 4.939, porque el banco trae un
+solo turno de contexto por fila y en estas cadenas de
+tres turnos la madre fría no sirve, así que la hija
+llega sin conversación y el instrumento no ve la
+pieza; ninguna fila del campo se mueve en ningún
+sentido. El Corredor falló que la pieza se alza como
+verdad de la app medida en cadena completa, con el
+campo ciego por su instrumento y su causa nombrada en
+el acta para que no se lea como refutación, y la
+llegada corre bajo ese fallo (acta
+custodia-hijas-porcentaje/ACTA-CIERRE-Y-FALLO-HIJAS-
+PORCENTAJE.md). C1437 queda nombrada como resto sin
+suelo: su cadena nace de una falta y no guarda cifras.
+La composición contra la base viva de la 1016 se hizo
+por fusión de tres vías contra su base del segundo
+corte, verificada línea a línea; su copia de mi cerca
+de rangos se retiró antes de fundir y la cerca vive
+una sola vez, en la forma de Canon. Corrida de la
+casa: 7.835 pruebas, con los únicos fallos en los dos
+especímenes parados de la base (captura882 y la
+frontera todo de alcance) y el conteo de tipos en
+cero. Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1018 — LAS HIJAS DE DEUDAS Y LAS PARCIALES DE VENCIMIENTOS (Paso 3, frente de composición, cuarto corte)
+
+La comparación de vencimientos: con la tarjeta y la
+renta nombradas, sirve las dos próximas fechas con sus
+montos y declara cuál vence antes, con el verbo en su
+tiempo verdadero, dejando las dos piezas en la
+conversación; la declaración había mirado solo la Visa
+y la corrección, la Mastercard, quedó asentada antes
+de la medida. Y la lectura de hijas de deudas y de
+agenda en los asientos del frente: la exclusión como
+continuación tras el total de deudas; el total como
+suma de las piezas de la madre de agenda, recomputando
+las piezas enteras desde la pregunta de la madre cuando
+la conversación guardó solo las primeras, y solo
+cuando cada pieza trae su precio; la otra de la
+ventana como la segunda pieza de la madre; y el monto
+de cada uno tras la comparación. Sus dos agregadores
+nuevos quedaron clasificados en el censo en el mismo
+corte. Batería 8 de 8. Par de campo: exactamente 7
+distintas, las 7 ganancia, las 5 del pronóstico y las
+2 hermanas en inglés; la primera cadena movió 9, dos
+de ellas con totales falsos por debajo de lo nombrado,
+y la cerca del precio en cada pieza, añadida en el
+mismo empuje, las devolvió a su estado de base,
+verificado. C2098 queda fuera por la razón declarada:
+la puerta de capacidad pide el monto aunque la
+conversación lo guarda, y enseñarle a leerla es
+trabajo de la familia de capacidades. La composición
+contra la base viva de la 1017 se hizo por fusión de
+tres vías contra su base de las hijas del porcentaje,
+verificada línea a línea; su copia de mi cerca de
+rangos se retiró antes de fundir y la cerca vive una
+sola vez, en la forma de Canon. Corrida de la casa:
+7.843 pruebas, con los únicos fallos en los dos
+especímenes parados de la base (captura882 y la
+frontera todo de alcance) y el conteo de tipos en
+cero. Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1019 — TUS PREGUNTAS, CON SU HORA Y SU FORMA (Inspiration, por orden de Oscar)
+
+La ola de Inspiration que trae por fin a la app la forma del
+historial «Tus preguntas» asentada con Oscar el 2026-12-21 y
+guardada en el banco desde entonces esperando su visto: esta
+mañana Oscar mandó sus capturas de la página viva sin ninguno
+de esos ajustes y ordenó «vuelve todos los cambios que
+pusimos». La fecha sale de las filas: cada pregunta lleva la
+hora en que se hizo, la fecha vive una sola vez en el
+encabezado de su día, Hoy y Ayer llevan su píldora con la
+fecha entera, la línea del gesto («Desliza una pregunta para
+fijarla o borrarla», con su icono) vive entre Fijadas y Hoy,
+las acciones de deslizar son los glifos solos, juntos, a su
+tono entero, y las tarjetas llevan el cristal opaco de la
+casa en Tron; las fijadas, que mezclan días, conservan fecha
+y hora. Segundo corte, de la misma mañana y la misma orden:
+las flechitas gemelas de scroll rápido quedaban flotando a
+la altura de la barra de navegación en las hojas que la
+cubren entera, porque su reloj reservaba la altura de una
+barra que en esa superficie no está; ahora la capa que cubre
+manda y en esas hojas bajan a su sitio, al borde de la hoja
+(16px), y donde la barra vive siguen a su altura de siempre
+(88px), medido en banco en las dos superficies. Tres
+archivos: ask-record.tsx, ask-record.css y to-top.tsx.
+Novedades: nota grande con el tema del Asesor. Corrida de
+la casa: 87 de 87 en las puertas del paquete y de la capa
+de versión (captura385, novedades346, captura923,
+captura984, captura409, captura936, captura435, arte,
+versión y novedades-resumen) y el conteo de tipos en cero.
+
+## 1.3.1020 — EL NOMBRE LEGAL EN LAS PÁGINAS
+
+El dato llegó de Oscar el 2026-12-23 por la mano de
+Inspiration: su nombre legal es Oscar Velásquez. Entra
+en las cuatro páginas que llevaban el marcador del
+responsable, privacidad y términos en las dos lenguas,
+y el marcador desaparece de las seis. El correo de
+contacto queda en su marcador en las seis páginas,
+por su palabra: aún no crea uno específico para Faro,
+y se rellenará el día que lo tenga. Novedades: nota
+menor con el tema de privacidad, que lo dice sin
+nombrar el marcador.
+
+## 1.3.1021 — EL SALDO DE LAS TARJETAS Y EL DESCRIPTOR QUE NO EXISTE (Paso 3, frente de composición, quinto corte)
+
+La hija del balance: tras una madre cuya pregunta
+habla de la tarjeta, la hija que pide el balance de
+ahora sirve los saldos de las tarjetas desde el plan
+de deudas, nombrados y sumados. Y la puerta del
+descriptor, junto a las de deudas: la forma de balance
+con un descriptor de tarjeta que no se resuelve contra
+ninguna tarjeta del libro sirve la falta honesta que
+nombra las guardadas con sus saldos; si el descriptor
+sí nombra una del libro, la puerta cede entera. Su
+agregador quedó clasificado en el censo en el mismo
+corte. Batería 4 de 4. Par de campo: exactamente 2
+distintas, las 2 del pronóstico, las 2 ganancia, las
+dos formas que la foto de saldos dejó nombradas en su
+día fuera de su destino. Con este corte el frente de
+composición cierra su piso nombrado; quedan los restos
+de granos, C2098 con la familia de capacidades, C1437
+resto sin suelo y el frente de la cuenta-origen por su
+turno. La composición contra la base viva de la 1018
+se hizo por fusión de tres vías contra su base de las
+hijas de deudas, verificada línea a línea; su copia
+de mi cerca de rangos se retiró antes de fundir y la
+cerca vive una sola vez, en la forma de Canon. Corrida
+de la casa: 7.847 pruebas, únicos fallos los dos
+especímenes parados de la base, tipos en cero. Novedades: nota menor con el tema del
+Asesor.
+
+## 1.3.1022 — EL VUELO DE CLAUDE, SEGUNDA PASADA DE VELOCIDAD (PR #41)
+
+La segunda pasada de velocidad de Claude, el agente,
+integrada por la casa: su PR #41 contra la fuente de
+la 1.3.1011, 61 archivos, verificado por muestra y
+medición antes de integrar y compuesto contra la base
+viva de la 1.3.1021. El libro abierto contesta cada
+lectura una sola vez por cambio; al guardar solo se
+reescribe el texto del mes que cambió, con el
+resultado idéntico al de siempre probado; las medidas
+de la pantalla van por turnos y un monto que no cambió
+no se vuelve a ajustar; las tarjetas bajo la pantalla
+se dibujan después de la entrada y las del Asesor se
+montan de una en una en reposo; un paso de compilación
+separa los selectores finales compartidos con la
+misma especificidad; y el libro ya no se indexa
+entero por cada ingreso. Sus cifras, con sus
+instrumentos (freno de 4×, libro inventado de tres
+años): volver a Estudio 589 a 107 ms, guardar un
+gasto 361 a 162, deshacer 295 a 148, la primera
+pregunta al Asesor 1.700 a 1.000. La composición:
+52 archivos limpios, 7 nuevos y 2 fundidos por tres
+vías verificados línea a línea, ask2 conserva sus
+18 líneas y las 734 de Canon de los cortes 1012 a
+1021. La muestra de sus cuatro puntos delicados,
+nombrados por él: la memoria del libro abierto, la
+ruta de guardado, el Asesor y las dos pruebas que
+ajustó, que exigen lo mismo con la receta mudada al
+carril de medidas. Lo que él declara sin probar: un
+teléfono real y el libro de Oscar; la primera
+pregunta sigue cerca de un segundo en su medida y al
+empezar a escribir puede haber una pausa de unos
+90 ms porque ahí se adelanta parte de la respuesta.
+Corrida de la casa sobre el árbol compuesto y sobre
+Canon: 7.847 pruebas, únicos fallos los dos
+especímenes parados de la base, tipos en cero.
+Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1023 — TU HISTORIAL, DÍA POR DÍA
+
+La ventana de «Tus preguntas», paquete de Inspiration
+aprobado por Oscar foto a foto la mañana del 2026-12-23
+y aterrizado por su mano sobre la 1022 viva: solo Hoy
+nace desplegado; cada otro día espera plegado en su
+fecha y se abre a un toque en su encabezado. Todas las
+fechas visten la misma píldora con la fecha entera — Hoy
+y Ayer conservan su palabra delante, y el año entra en
+la píldora solo cuando el día es de otro año. Las
+flechas del pliegue viven en el extremo derecho, tras la
+línea, y apuntan abajo al desplegar y arriba al plegar.
+Los encabezados de día comparten los dos bordes de las
+tarjetas, como marcó su línea roja. La página muestra
+los últimos 15 días: la ventana es de presentación, no
+borra nada — la conservación la sigue mandando Gestionar
+—, las fijadas viven fuera de la ventana y la búsqueda
+la atraviesa entera con los días abiertos. Al fondo, su
+nota en una línea, centrada y en letra menor, sin icono:
+«Aquí se muestran tus últimos 15 días de historial.»
+Corrida: 87 de 87 puertas en el árbol (captura385,
+novedades346, captura923, captura984, captura409,
+captura936, captura435, arte, versión y el resumen de
+novedades), tipos en cero.
+Novedades: nota grande con el tema del Asesor.
+
+## 1.3.1024 — EN QUÉ SE FUE LA FUENTE: LA FALTA DEL RASTRO (Paso 3, frente de la cuenta-origen, primer corte)
+
+La puerta del rastro: la pregunta por en qué se fue
+una fuente nombrada sirve la falta honesta con su
+razón entera, porque el libro no ata cada gasto a la
+entrada que lo pagó, y muestra lo que sí sabe, lo que
+entró ese mes y en qué se repartió el gasto del mes,
+nombrado como gasto del mes y no como rastro. Tres
+caras: el sueldo con el dato del mes, el préstamo
+nombrando los guardados con sus montos recibidos, y
+las demás fuentes con la falta doble. Y sus hijas en
+los tres asientos del frente: el cambio de mes, la
+corrección de fuente en las dos lenguas, la hija del
+resto, la hija del monto y la hija de la categoría.
+Batería 12 de 12. Par de campo: 35 distintas, todas
+ganancia de la especie; el pronóstico de 19 quedó
+refutado por lo bajo y las 16 hermanas quedaron
+adjudicadas una a una en su acta. Enmienda declarada
+en la batería del desglose: su cerca de la fuente
+fijaba que la pregunta del sueldo cayera en silencio,
+escrita cuando este frente no existía; ahora fija su
+verdad nueva. La composición contra la base viva se
+hizo por fusión de tres vías contra su base del
+saldo de tarjetas, verificada línea a línea, con lo
+de la 1.3.1022 conservado entero; su copia de mi
+cerca de rangos se retiró antes de fundir y la cerca
+vive una sola vez, en la forma de Canon. Corrida de
+la casa: 7.859 pruebas, únicos fallos los dos
+especímenes parados de la base, tipos en cero.
+Declarado el cruce de aterrizajes: la mano de
+Inspiration aterrizó su 1.3.1023 en el mismo momento y
+su construcción tomó este ask2 ya compuesto, así que el
+código de esta pieza ya servía dentro del dist de la
+1023, comprobado en el paquete vivo; esta versión le da
+su número propio, su nota y su acta. Novedades: nota
+menor con el tema del Asesor.
+
+## 1.3.1025 — LA CURA DEL RASTRO: LA FORMA DEL PRÉSTAMO EN INGLÉS
+
+La cura del hueco que el cierre del Corredor cazó en
+el primer corte de la cuenta-origen: la forma inglesa
+del uso del préstamo no llegaba a la puerta del rastro
+porque la reparación de erratas de la casa lee «use»
+como «puse» y la forma de la puerta no la reconocía,
+con su hija del resto colgando de ella. La batería del
+rastro fija la cadena verdadera y sube a 13 de 13. La
+composición es el delta exacto de la cura sobre el
+árbol del rastro, por fusión de tres vías verificada
+línea a línea. Corrida de la casa: 7.860 pruebas,
+únicos fallos los dos especímenes parados de la base,
+tipos en cero. El recierre del
+corte queda en la medida del Corredor, un par contra
+su campo donde solo esas dos filas pueden moverse.
+Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1026 — LA LÍNEA DEL GESTO, EN SU SITIO
+
+Microcura de Inspiration aprobada por Oscar foto a foto
+el 2026-12-23 y aterrizada por su mano sobre la 1025
+viva, con el número apartado por Canon: en «Tus
+preguntas», la línea que anuncia el gesto («Desliza una
+pregunta para fijarla o borrarla.») deja su asiento
+entre Fijadas y Hoy y vive ahora encima de Fijadas,
+centrada como la nota del fondo de la página y sin su
+icono secundario, en la misma letra quieta de las dos
+líneas de la página.
+Corrida: 87 de 87 puertas en el árbol (captura385,
+novedades346, captura923, captura984, captura409,
+captura936, captura435, arte, versión y el resumen de
+novedades), tipos en cero.
+Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1027 — DESLIZAR YA CUMPLE SU PROMESA
+
+Dos curas de Inspiration sobre defectos señalados por
+Oscar en su teléfono el 2026-12-23, probadas en su
+banco con toque real y aterrizadas por su mano sobre
+la 1026 viva. (1) La promesa falsa de «Tus preguntas»:
+el barrido global de <main> capturaba el puntero al
+tocar (setPointerCapture en su onPointerDownCapture)
+y la fila de la pregunta nunca recibía el arrastre, así
+que sus opciones no podían salir; al soltar, el barrido
+caminaba el cubo y botaba al usuario de la página. La
+página entera lleva ahora la marca data-noswipe: todo
+toque nacido en ella se queda en ella, y el arrastre
+de la fila revela sus acciones, medido con toque real
+de CDP (antes: acciones ocultas; después: reveladas,
+página en pie). (2) El botón del amanecer se veía
+seleccionado con el resumen ya escondido: su hover
+vestía la misma ropa que su estado encendido y en
+táctil el hover se queda pegado tras el toque; el
+hover queda ahora tras la puerta (hover: hover), y en
+táctil el único encendido es el estado.
+Corrida: 87 de 87 puertas en el árbol (captura385,
+novedades346, captura923, captura984, captura409,
+captura936, captura435, arte, versión y el resumen de
+novedades), tipos en cero.
+Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1028 — EL ESTADO DEL PRÉSTAMO (Paso 3, frente de la cuenta-origen, segundo corte)
+
+La puerta del estado del préstamo lee el libro línea
+por línea: lo recibido, lo pagado, el número de pagos,
+la cuota, lo que queda, los pagos que faltan y lo
+pagado este año. La puerta nació ancha y su primera
+cadena la cazó re-sirviendo filas que la casa ya
+respondía, contra la cerca exacta del préstamo del
+carro; quedó estrechada a lo que la base deja en
+silencio: lo pagado este año con cualquier referente,
+el quién del préstamo informal, las formas sin
+referente de terminar de pagar y de lo pagado, y las
+faltas que la casa no alcanza; con referente resuelto
+cede a la puerta del préstamo de la casa. Su hija
+compone sobre las respuestas de esta pieza y cede
+donde la casa sirve mejor. Batería 15 de 15. Par de
+campo: 31 distintas, todas ganancia o variante
+declarada, ninguna pérdida. Este árbol hereda la cura
+de C4169 del corte del rastro, declarada en su acta.
+La composición contra la base viva se hizo por fusión
+de tres vías contra su base del rastro curado,
+verificada línea a línea; su copia de mi cerca de
+rangos se retiró antes de fundir y la cerca vive una
+sola vez, en la forma de Canon. La corrida de la casa
+cazó un robo que la batería de la pieza no cubría: la
+forma de lo pagado sin referente servía el estado ante
+«¿cuánto interés llevo pagado del préstamo?», cuya
+respuesta es la lectura honesta del interés de la casa
+(la cerca de la captura 841). Cura de Canon, declarada:
+la puerta y su hija se abstienen cuando la pregunta
+nombra el interés (interés, intereses, interest),
+porque el interés no es de esta pieza; la enmienda
+vive escrita en el código con su fecha. Con la cerca,
+la corrida cierra entera: 7.875 pruebas, únicos fallos
+los dos especímenes parados de la base, tipos en cero.
+Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1029 — LAS CABECERAS DE ESTUDIO (la ola de Inspiration, con el visto de Oscar)
+
+Las 21 tarjetas de Estudio abren con la misma anatomía
+que Oscar asentó con su foto de las cabeceras del Asesor:
+la banda superior de la caja con el tinte del acento y
+su filo inferior, nacida un paso dentro del recuadro
+para que el marco corra continuo, la placa corta con
+el icono único de cada tarjeta y el título en una
+línea, con sus bajadas medidas en Tron para los cuatro
+títulos largos. La forma B que Oscar eligió: banda de
+borde a borde dentro de la caja, sin bandeja interna y
+sin línea premium. La familia plegable recibe la misma
+banda: Presupuestos con su cabeza en dos filas y la
+cuenta bajo el título, Planes, Número flexible, El
+año, Lo que me deben, Préstamos que debo, el Seguro y
+Cambios de precio; y las dos que la auditoría cazó
+fuera de la familia, En qué se va el gasto y Recorrido,
+con su banda y su placa. Los kickers que repetían su
+título quedan corregidos: Salud dice «Tu pulso» y el
+colchón «Tu colchón». El bisel del anillo del mes baja
+8px en Tron y ya no choca con la banda. Antes de
+aterrizar, la auditoría que Oscar pidió recorrió la
+pila entera: cinco líneas que hablan sin su bombilla
+quedaron curadas (la del faro, la entrada de Cambios
+de precio, la de Números clave y las dos de vacío), el
+aire tras las 21 bandas medido una a una y las tres
+líneas bajo banda igualadas a 8. El banco descansa
+sobre la base de la 1013: el puerto al árbol vivo fue
+archivo por archivo, solo con los cambios del paquete,
+y el resto del diff contra el banco son las obras de
+Canon posteriores a la 1013, intactas. Novedades: nota
+grande con el tema de Estudio.
+
+## 1.3.1030 — EL FARO YA NO FRENA EL SCROLL EN TRON (la cura de Claude, PR #42)
+
+Oscar señaló que su teléfono se frena justo al pasar
+por la tarjeta del faro en el Asesor, al deslizar
+rápido. La causa, medida por Claude en su rama
+perf/torre (PR #42): el haz del faro se funde con lo
+que tiene detrás (mix-blend-mode), y como la tarjeta
+no era un grupo cerrado, «detrás» era la página entera
+del Asesor; en Tron el navegador partía la tarjeta en
+cinco capas y las volvía a fundir en cada cuadro del
+deslizamiento. Su medida: componer un cuadro bajó de
+unos 25 ms a unos 7 ms, y las pasadas por cuadro de
+7,7 a 2,6. La cura es una declaración en advisor2.css:
+la tarjeta de la torre se aísla (isolation: isolate)
+y el haz se funde solo dentro de ella.
+
+La revisión en casa verificó el diff línea a línea
+(una declaración y su comentario, tal como venía),
+probó el efecto en el banco: el estilo computado de
+la torre pasa de auto a isolate con la cura, y la
+foto de la tarjeta antes y después no difiere en
+ningún píxel por más de 8 niveles dentro de la
+tarjeta; las diferencias mayores quedan en la
+cabecera, en la fase de su barrido animado. Las
+cuatro pruebas que su acta nombra en fallo son de su
+base y ajenas a esta línea de CSS; la puerta de la
+casa es la corrida sobre el árbol compuesto. Con
+esta versión se cierra también su PR #41 en el
+registro: su trabajo de velocidad ya vive en el canon
+desde la 1.3.1022. Corrida de la casa: 7.875 pruebas
+con fallos solo en los dos especímenes de la base
+(captura882 y el todo de frontera) y el conteo de
+tipos en cero. Novedades:
+nota menor con el tema del Asesor.
+
+## 1.3.1031 — LA LETRA DE LAS CABECERAS (la ola de Inspiration, con el visto de Oscar)
+
+Oscar probó la 1029 en su teléfono y devolvió dos fallos y una
+ventana rota. La letra: los títulos de las cabeceras de Estudio
+en Tron salían en Orbitron, la letra ancha de pantalla, y no en
+la letra que las fotos del banco enseñaban, porque el navegador
+del banco no puede cargar las letras de Google y cada foto
+salía con la letra de repuesto del sistema mientras su teléfono
+sí cargaba la verdadera. La cura pone los títulos de las
+cabeceras en la letra de la casa de Tron, la misma del cuerpo
+(una regla en tron.css), y el banco queda curado de raíz: las
+letras verdaderas (Exo 2 y Orbitron) se sirven en local desde
+faro-shots/fuentes y ningún juicio de letra se hace ya sin
+ellas. Medidos con la letra real a ancho de teléfono, los 21
+títulos de Estudio quedan en una sola línea en español y en
+inglés; «La regla 50 · 30 · 20», que en su teléfono partía en
+dos, entra entera. La ventana rota era «De dónde viene tu
+dinero»: su icono vivía junto a la cifra y su cabecera no
+llevaba ninguno. El icono (HandCoins) sube a la cabecera, junto
+a su título, y la placa junto a la cifra sale entera: el héroe
+es la cifra a lo ancho, sin dibujo, porque el año mes a mes ya
+lo dibuja «Entra, sale y queda» con sus barras y su línea,
+mejor que cualquier copia (las candidatas de la placa, anillo,
+mes mayor, alcancía, inicial y la subida acumulada, quedaron
+descartadas por Oscar una a una, la última por redundante).
+earnings.ts no cambia; de earnings.tsx solo se mueven la línea
+del Head y la de la placa, con el fontsSettled de Canon
+intacto. Novedades: nota grande con el tema de Estudio.

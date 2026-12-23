@@ -221,9 +221,20 @@ test("346 · el anuncio: una sola tarjeta, la grande más nueva sin ver", () => 
   // desplegado, los días plegados en su fecha, 15 días a la
   // vista y la búsqueda entera) también nace GRANDE: la
   // grande más nueva pasa a ser la 1023.
-  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.1023");
+  // ENMIENDA 1.3.1029: la 1029 (Las cabeceras de Estudio,
+  // de Inspiration: la banda con su placa y su icono único
+  // en las 21 tarjetas, los títulos en una línea y las
+  // bombillas de las líneas que explican) también nace
+  // GRANDE: la grande más nueva pasa a ser la 1029.
+  // ENMIENDA 1.3.1031: la 1031 (La letra de las cabeceras,
+  // de Inspiration: los títulos de Estudio dejan el Orbitron
+  // por la letra de la casa y quedan en una línea, y la
+  // tarjeta de Ganancias gana su icono junto al título y
+  // pierde la placa junto a la cifra) también nace GRANDE:
+  // la grande más nueva pasa a ser la 1031.
+  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.1031");
   // Desde la 342 (menor): la grande más nueva del tramo es una sola, no una pila.
-  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.1023");
+  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.1031");
   // El tramo (seen, current] no incluye lo ya visto ni lo futuro.
   const tramo = newsBetween("1.3.340", "1.3.344").map((n) => n.version);
   assert.deepEqual(tramo, ["1.3.344", "1.3.343", "1.3.342"]);

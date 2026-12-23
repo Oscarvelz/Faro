@@ -382,6 +382,12 @@ html[data-theme="tron"][data-hidden] *, html[data-theme="tron"][data-hidden] *::
 [data-theme="tron"] .num { font-family: "Exo 2", var(--font-sans); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
 [data-theme="tron"] .brand-word { font-family: var(--t-display); font-weight: 700; letter-spacing: .2em; font-size: 1.35rem; }
 [data-theme="tron"] :is(.card h2, .stat-head h2, .coach h2) { font-family: var(--t-display); font-weight: 500; font-size: 1.05rem; letter-spacing: .08em; text-transform: uppercase; line-height: 1.3; }
+/* Las cabeceras de Estudio dejan el Orbitron (Oscar, 2026-12-23:
+   «no quiero este font viejo; quiero el de tus fotos»): sus títulos
+   van en la letra de la casa de Tron, la misma del cuerpo, para que
+   la foto del banco y el teléfono enseñen la misma letra y el
+   título quepa en su línea. */
+[data-theme="tron"] :is(.pano-head, .band-head) h2 { font-family: var(--font-serif); }
 [data-theme="tron"] :is(.lens-kicker, .desk-bar em, .ridge-head strong, .hub-name, .stat-break, .seg-label) { font-family: var(--t-display); font-weight: 500; }
 [data-theme="tron"] .seg-label { letter-spacing: .04em; font-size: .92em; }
 

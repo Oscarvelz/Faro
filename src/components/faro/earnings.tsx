@@ -43,9 +43,13 @@ export function EarningsStudy() {
   const monthAbbr = (i: number) => new Date(ui.year, i, 1).toLocaleDateString(lang === "en" ? "en-US" : "es-NI", { month: "narrow" });
   return (
     <section ref={box} className="card pano-card ea-study" data-section="time" data-anchor="study-earnings">
-      <Head kicker={L(lang, `Ganancias\u00a0·\u00a0${ui.year}`, `Earnings\u00a0·\u00a0${ui.year}`)} title={L(lang, "De dónde viene tu dinero", "Where your money comes from")} topic="estudio-ganancias" />
+      <Head icon={<HandCoins />} kicker={L(lang, `Ganancias\u00a0·\u00a0${ui.year}`, `Earnings\u00a0·\u00a0${ui.year}`)} title={L(lang, "De dónde viene tu dinero", "Where your money comes from")} topic="estudio-ganancias" />
       <div className="pp-hero is-study ea-hero">
-        <span className="pp-pic ea-pic" aria-hidden><HandCoins /></span>
+        {/* El icono subió a la cabecera, junto a su título (Oscar,
+            2026-12-23), y la placa junto a la cifra salió entera:
+            el héroe es la cifra a lo ancho, sin dibujo, porque el
+            año mes a mes ya lo dibuja «Entra, sale y queda» con sus
+            barras y su línea, mejor que cualquier copia aquí. */}
         <div className="pp-hero-text">
           <em>{L(lang, "Entró en el año", "Came in this year")}</em>
           <strong className="num">{fmt(e.total)}</strong>
