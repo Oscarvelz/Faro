@@ -7958,3 +7958,41 @@ casa: 7.835 pruebas, con los únicos fallos en los dos
 especímenes parados de la base (captura882 y la
 frontera todo de alcance) y el conteo de tipos en
 cero. Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1018 — LAS HIJAS DE DEUDAS Y LAS PARCIALES DE VENCIMIENTOS (Paso 3, frente de composición, cuarto corte)
+
+La comparación de vencimientos: con la tarjeta y la
+renta nombradas, sirve las dos próximas fechas con sus
+montos y declara cuál vence antes, con el verbo en su
+tiempo verdadero, dejando las dos piezas en la
+conversación; la declaración había mirado solo la Visa
+y la corrección, la Mastercard, quedó asentada antes
+de la medida. Y la lectura de hijas de deudas y de
+agenda en los asientos del frente: la exclusión como
+continuación tras el total de deudas; el total como
+suma de las piezas de la madre de agenda, recomputando
+las piezas enteras desde la pregunta de la madre cuando
+la conversación guardó solo las primeras, y solo
+cuando cada pieza trae su precio; la otra de la
+ventana como la segunda pieza de la madre; y el monto
+de cada uno tras la comparación. Sus dos agregadores
+nuevos quedaron clasificados en el censo en el mismo
+corte. Batería 8 de 8. Par de campo: exactamente 7
+distintas, las 7 ganancia, las 5 del pronóstico y las
+2 hermanas en inglés; la primera cadena movió 9, dos
+de ellas con totales falsos por debajo de lo nombrado,
+y la cerca del precio en cada pieza, añadida en el
+mismo empuje, las devolvió a su estado de base,
+verificado. C2098 queda fuera por la razón declarada:
+la puerta de capacidad pide el monto aunque la
+conversación lo guarda, y enseñarle a leerla es
+trabajo de la familia de capacidades. La composición
+contra la base viva de la 1017 se hizo por fusión de
+tres vías contra su base de las hijas del porcentaje,
+verificada línea a línea; su copia de mi cerca de
+rangos se retiró antes de fundir y la cerca vive una
+sola vez, en la forma de Canon. Corrida de la casa:
+7.843 pruebas, con los únicos fallos en los dos
+especímenes parados de la base (captura882 y la
+frontera todo de alcance) y el conteo de tipos en
+cero. Novedades: nota menor con el tema del Asesor.
