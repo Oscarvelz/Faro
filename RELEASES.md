@@ -8186,3 +8186,84 @@ tipos en cero. El recierre del
 corte queda en la medida del Corredor, un par contra
 su campo donde solo esas dos filas pueden moverse.
 Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1026 — LA LÍNEA DEL GESTO, EN SU SITIO
+
+Microcura de Inspiration aprobada por Oscar foto a foto
+el 2026-12-23 y aterrizada por su mano sobre la 1025
+viva, con el número apartado por Canon: en «Tus
+preguntas», la línea que anuncia el gesto («Desliza una
+pregunta para fijarla o borrarla.») deja su asiento
+entre Fijadas y Hoy y vive ahora encima de Fijadas,
+centrada como la nota del fondo de la página y sin su
+icono secundario, en la misma letra quieta de las dos
+líneas de la página.
+Corrida: 87 de 87 puertas en el árbol (captura385,
+novedades346, captura923, captura984, captura409,
+captura936, captura435, arte, versión y el resumen de
+novedades), tipos en cero.
+Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1027 — DESLIZAR YA CUMPLE SU PROMESA
+
+Dos curas de Inspiration sobre defectos señalados por
+Oscar en su teléfono el 2026-12-23, probadas en su
+banco con toque real y aterrizadas por su mano sobre
+la 1026 viva. (1) La promesa falsa de «Tus preguntas»:
+el barrido global de <main> capturaba el puntero al
+tocar (setPointerCapture en su onPointerDownCapture)
+y la fila de la pregunta nunca recibía el arrastre, así
+que sus opciones no podían salir; al soltar, el barrido
+caminaba el cubo y botaba al usuario de la página. La
+página entera lleva ahora la marca data-noswipe: todo
+toque nacido en ella se queda en ella, y el arrastre
+de la fila revela sus acciones, medido con toque real
+de CDP (antes: acciones ocultas; después: reveladas,
+página en pie). (2) El botón del amanecer se veía
+seleccionado con el resumen ya escondido: su hover
+vestía la misma ropa que su estado encendido y en
+táctil el hover se queda pegado tras el toque; el
+hover queda ahora tras la puerta (hover: hover), y en
+táctil el único encendido es el estado.
+Corrida: 87 de 87 puertas en el árbol (captura385,
+novedades346, captura923, captura984, captura409,
+captura936, captura435, arte, versión y el resumen de
+novedades), tipos en cero.
+Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1028 — EL ESTADO DEL PRÉSTAMO (Paso 3, frente de la cuenta-origen, segundo corte)
+
+La puerta del estado del préstamo lee el libro línea
+por línea: lo recibido, lo pagado, el número de pagos,
+la cuota, lo que queda, los pagos que faltan y lo
+pagado este año. La puerta nació ancha y su primera
+cadena la cazó re-sirviendo filas que la casa ya
+respondía, contra la cerca exacta del préstamo del
+carro; quedó estrechada a lo que la base deja en
+silencio: lo pagado este año con cualquier referente,
+el quién del préstamo informal, las formas sin
+referente de terminar de pagar y de lo pagado, y las
+faltas que la casa no alcanza; con referente resuelto
+cede a la puerta del préstamo de la casa. Su hija
+compone sobre las respuestas de esta pieza y cede
+donde la casa sirve mejor. Batería 15 de 15. Par de
+campo: 31 distintas, todas ganancia o variante
+declarada, ninguna pérdida. Este árbol hereda la cura
+de C4169 del corte del rastro, declarada en su acta.
+La composición contra la base viva se hizo por fusión
+de tres vías contra su base del rastro curado,
+verificada línea a línea; su copia de mi cerca de
+rangos se retiró antes de fundir y la cerca vive una
+sola vez, en la forma de Canon. La corrida de la casa
+cazó un robo que la batería de la pieza no cubría: la
+forma de lo pagado sin referente servía el estado ante
+«¿cuánto interés llevo pagado del préstamo?», cuya
+respuesta es la lectura honesta del interés de la casa
+(la cerca de la captura 841). Cura de Canon, declarada:
+la puerta y su hija se abstienen cuando la pregunta
+nombra el interés (interés, intereses, interest),
+porque el interés no es de esta pieza; la enmienda
+vive escrita en el código con su fecha. Con la cerca,
+la corrida cierra entera: 7.875 pruebas, únicos fallos
+los dos especímenes parados de la base, tipos en cero.
+Novedades: nota menor con el tema del Asesor.
