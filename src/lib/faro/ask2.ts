@@ -32856,6 +32856,155 @@ function lecHijaPorcentaje(c: Ctx, folded: string, convo?: ConvoFrame | null): B
   };
 }
 
+/* EL RASTRO DE LA FUENTE (frente de la cuenta-origen, primer
+ * corte, 2026-12-23): el libro no ata cada gasto a la entrada
+ * que lo pagó, y de la mayoría de las fuentes nombradas ni
+ * siquiera guarda la entrada. La falta honesta con su razón
+ * entera y el dato verdadero más cercano, por cara. */
+type FuenteRastro = { clave: string; es: string; en: string; de: string };
+function fuenteRastroEn(folded: string): FuenteRastro | null {
+  if (/\b(sueldo|salario|salary|paycheck)\b/.test(folded)) return { clave: "sueldo", es: "el sueldo", en: "the paycheck", de: "del sueldo" };
+  if (/\b(prestamo|prestamos|loan|loans)\b/.test(folded)) return { clave: "prestamo", es: "el préstamo", en: "the loan", de: "del préstamo" };
+  if (/\b(beca|becas|scholarship)\b/.test(folded)) return { clave: "beca", es: "la beca", en: "the scholarship", de: "de la beca" };
+  if (/\b(herencia|inheritance)\b/.test(folded)) return { clave: "herencia", es: "la herencia", en: "the inheritance", de: "de la herencia" };
+  if (/\b(aguinaldo|christmas bonus|bono|bonus)\b/.test(folded)) return { clave: "bono", es: "el bono", en: "the bonus", de: "del bono" };
+  if (/\b(remesa|remesas|remittance|remittances)\b/.test(folded)) return { clave: "remesa", es: "la remesa", en: "the remittance", de: "de la remesa" };
+  if (/\b(venta|ventas|sale|sales)\b/.test(folded)) return { clave: "venta", es: "la venta", en: "the sale", de: "de la venta" };
+  return null;
+}
+function esPreguntaRastro(folded: string): boolean {
+  return /(en q se|en que se|se me fue|se fue|where did|what did i (use|spend)|what happened to)/.test(folded);
+}
+const MESES_RASTRO: [string, string][] = [["enero", "01"], ["febrero", "02"], ["marzo", "03"], ["abril", "04"], ["mayo", "05"], ["junio", "06"], ["julio", "07"], ["agosto", "08"], ["septiembre", "09"], ["octubre", "10"], ["noviembre", "11"], ["diciembre", "12"], ["january", "01"], ["february", "02"], ["march", "03"], ["april", "04"], ["may", "05"], ["june", "06"], ["july", "07"], ["august", "08"], ["september", "09"], ["october", "10"], ["november", "11"], ["december", "12"]];
+const NOMBRE_MES_RASTRO = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const NOMBRE_MES_RASTRO_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function mesNombradoRastro(c: Ctx, folded: string, siguiente = false): { key: string; num: number } | null {
+  for (const [nombre, mm] of MESES_RASTRO) {
+    if (new RegExp(`\\b${nombre}\\b`).test(folded)) {
+      const num = Number(mm);
+      const [ay, am] = c.key.split("-").map(Number);
+      /* De pie, el mes nombrado es su última ocurrencia; como
+       * hija que cambia de mes, el mes que sigue en el ciclo
+       * (diciembre tras noviembre) es el de este año. */
+      const anio = siguiente && (num === am + 1 || (am === 12 && num === 1)) ? ay : num > am ? ay - 1 : ay;
+      return { key: `${anio}-${mm}`, num };
+    }
+  }
+  return null;
+}
+function servirRastro(c: Ctx, fuente: FuenteRastro, mes: { key: string; num: number } | null): BankResult {
+  const razon = L(c.lang, "Tu libro no ata cada gasto a la entrada que lo pagó, así que su rastro no se puede seguir línea por línea.", "Your book doesn't tie each expense to the income that paid for it, so its trail can't be followed line by line.");
+  if (fuente.clave === "prestamo") {
+    const prestamos = loansOf(c.state).map((l) => `${l.lender} (${c.money(l.amountMinor)})`).join(" · ");
+    return {
+      kind: "answer", family: "deudas",
+      verdict: L(c.lang, `Tu libro guarda ${prestamos ? `estos préstamos: ${prestamos}, con sus pagos anotados` : "tus préstamos con sus pagos anotados"}, pero no ata ningún gasto a ese dinero. ${razon}`, `Your book holds ${prestamos ? `these loans: ${prestamos}, with their payments recorded` : "your loans with their payments recorded"}, but it doesn't tie any expense to that money. ${razon}`),
+      pieces: [], note: null, source: ["central.pagos"], lines: 0,
+    };
+  }
+  if (fuente.clave !== "sueldo") {
+    return {
+      kind: "answer", family: "historia",
+      verdict: L(c.lang, `No tengo ninguna entrada anotada como ${fuente.es} en tu libro. Y aun cuando una entrada existe, ${razon.charAt(0).toLowerCase() + razon.slice(1)}`, `I don't have any income recorded as ${fuente.en} in your book. And even when income does come in, ${razon.charAt(0).toLowerCase() + razon.slice(1)}`),
+      pieces: [], note: null, source: ["central.gastare"], lines: 0,
+    };
+  }
+  const key = mes?.key ?? c.key;
+  const num = mes?.num ?? Number(c.key.slice(5, 7));
+  const nombreMes = c.lang === "en" ? NOMBRE_MES_RASTRO_EN[num - 1] : NOMBRE_MES_RASTRO[num - 1];
+  let salario = 0;
+  for (const l of c.state.months[key]?.lines ?? []) {
+    if (!l.active || l.rest) continue;
+    if (!String(l.kind).startsWith("income")) continue;
+    if (!foldQ(l.concept).includes("salario")) continue;
+    const v = inView(l, c.state.settings.display, c.state.settings.rateE4);
+    if (v) salario += Math.abs(v);
+  }
+  if (salario <= 0) {
+    return {
+      kind: "answer", family: "historia",
+      verdict: L(c.lang, `De ${nombreMes} no tengo salario anotado en tu libro. ${razon}`, `For ${nombreMes} I don't have any salary recorded in your book. ${razon}`),
+      pieces: [], note: null, source: ["central.gastare"], lines: 0,
+    };
+  }
+  const p: PeriodoDesg = { etiqueta: nombreMes, etiquetaEn: nombreMes, desde: `${key}-01`, hasta: key === c.key ? c.today : `${key}-31`, meses: [key] };
+  const d = desgloseDe(c, p);
+  const top = d.por.slice(0, 3).map(([id, v]) => `${c.names.cat(id)} ${c.money(v)}`).join(" · ");
+  return {
+    kind: "answer", family: "historia",
+    verdict: L(c.lang,
+      `${razon} Lo que sí muestra: en ${nombreMes} entraron ${c.money(salario)} de salario, y el gasto de ${nombreMes} fue ${c.money(d.total)}${top ? `, repartido así: ${top} y el resto en otras categorías` : ""}. Eso es el gasto del mes, no el rastro de ese sueldo.`,
+      `${razon} What it does show: in ${nombreMes}, ${c.money(salario)} came in as salary, and ${nombreMes}'s spending was ${c.money(d.total)}${top ? `, spread like this: ${top} and the rest in other categories` : ""}. That is the month's spending, not that paycheck's trail.`),
+    pieces: [], note: null, source: ["central.gastare"], lines: 0,
+  };
+}
+function lecRastroFuente(c: Ctx, folded: string): BankResult | null {
+  const fuente = fuenteRastroEn(folded);
+  if (!fuente || !esPreguntaRastro(folded)) return null;
+  return servirRastro(c, fuente, mesNombradoRastro(c, folded));
+}
+function lecHijaRastro(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
+  if (!convo?.question) return null;
+  const madre = foldQ(convo.question);
+  const fuenteMadre = fuenteRastroEn(madre);
+  if (!fuenteMadre || !esPreguntaRastro(madre)) return null;
+  const mes = mesNombradoRastro(c, folded, true);
+  if (mes && folded.split(/\s+/).length <= 5 && !fuenteRastroEn(folded)) return servirRastro(c, fuenteMadre, mes);
+  /* La corrección nombra la fuente vieja y la nueva («not
+   * inheritance, the bonus», «no era herencia, lo del bono»):
+   * manda la última distinta de la de la madre. */
+  if (/(wait|not|no era|mejor|rather|perdon|sorry)/.test(folded)) {
+    const claves: FuenteRastro[] = [];
+    for (const parte of folded.split(/\s+/)) { const f = fuenteRastroEn(parte); if (f) claves.push(f); }
+    const nueva = [...claves].reverse().find((f) => f.clave !== fuenteMadre.clave);
+    if (nueva) return servirRastro(c, nueva, null);
+  }
+  /* LA HIJA DEL MONTO (cazada por la primera cadena): tras la
+   * madre del rastro, «cuanto era» pide el monto de la fuente;
+   * el libro lo tiene para el sueldo y el préstamo, y para las
+   * demás fuentes la falta lo dice. */
+  if (/^(y |and )?(cuanto era|cuanto fue|how much was it|how much was that|cuanto es)\??$/.test(folded.trim())) {
+    if (fuenteMadre.clave === "sueldo") return servirRastro(c, fuenteMadre, mesNombradoRastro(c, madre));
+    if (fuenteMadre.clave === "prestamo") return servirRastro(c, fuenteMadre, null);
+    return {
+      kind: "answer", family: "historia",
+      verdict: L(c.lang,
+        `${fuenteMadre.de.charAt(0).toUpperCase() + fuenteMadre.de.slice(1)} no tengo ningún monto anotado: no hay ninguna entrada con ese nombre en tu libro.`,
+        `I don't have any amount recorded for ${fuenteMadre.en}: there is no income under that name in your book.`),
+      pieces: [], note: null, source: ["central.gastare"], lines: 0,
+    };
+  }
+  /* LA HIJA DE LA CATEGORÍA (cazada por la primera cadena):
+   * tras la madre del rastro, «and on food» pide la parte de
+   * una categoría; se sirve la cifra del mes de esa categoría
+   * con la razón del rastro dicha en corto, sin leerla como
+   * parte de la fuente. */
+  {
+    const cat = categoriaPorNombreRank(c, folded);
+    if (cat && folded.split(/\s+/).length <= 6 && !fuenteRastroEn(folded)) {
+      const d = desgloseDe(c, periodoDesglose(c, "este mes"));
+      const v = d.por.find(([id]) => id === cat)?.[1] ?? 0;
+      return {
+        kind: "answer", family: "historia",
+        verdict: L(c.lang,
+          `De ${fuenteMadre.es} no se puede separar: tu libro no ata los gastos a su fuente. En ${c.names.cat(cat)} este mes salieron ${c.money(v)}.`,
+          `It can't be separated from ${fuenteMadre.en}: your book doesn't tie expenses to their source. On ${c.names.cat(cat)} this month, ${c.money(v)} went out.`),
+        pieces: [], note: null, source: ["central.gastare"], lines: 0,
+      };
+    }
+  }
+  if (/(queda algo|any left|is there any left|queda|sobra|left over|how much.*left|is left|whats left|cuanto me queda)/.test(folded) && folded.split(/\s+/).length <= 7) {
+    return {
+      kind: "answer", family: "historia",
+      verdict: L(c.lang,
+        `Tu libro no guarda un resto por fuente: lleva tus cuentas en total, no cada entrada por separado, así que no puedo decirte cuánto queda de ${fuenteMadre.es}.`,
+        `Your book doesn't keep a remainder per source: it tracks your accounts as a whole, not each income separately, so I can't tell you how much of ${fuenteMadre.en} is left.`),
+      pieces: [], note: null, source: ["central.gastare"], lines: 0,
+    };
+  }
+  return null;
+}
+
 /* LAS HIJAS DE DEUDAS Y DE LA AGENDA (frente de composición,
  * cuarto corte, 2026-12-23): la exclusión como continuación
  * tras el total de deudas (el núcleo de la exclusión sin su
@@ -34669,7 +34818,7 @@ function capaLecturas(state: LedgerState, key: string, lang: Lang, names: Namer,
     ?? lecEjesSolo(c, folded, convo ?? null, raw)
     ?? lecVerifHilo(c, folded, convo ?? null)
     ?? lecHerenciaHonesta(c, folded, convo ?? null)
-    ?? lecHijaDesglose(c, folded, convo ?? null) ?? lecHijaPorcentaje(c, folded, convo ?? null) ?? lecHijasDeudas(c, folded, convo ?? null)
+    ?? lecHijaDesglose(c, folded, convo ?? null) ?? lecHijaPorcentaje(c, folded, convo ?? null) ?? lecHijasDeudas(c, folded, convo ?? null) ?? lecHijaRastro(c, folded, convo ?? null)
     ?? lecCadaDia(c, folded, convo ?? null)
     ?? lecPorcentaje(c, folded, convo ?? null)
     ?? lecHonesta(c, folded, convo ?? null);
@@ -34944,7 +35093,7 @@ function answerBankQuestionInner(
    * contra lo pedido. La lectura solo sirve sus formas
    * declaradas sobre una madre de desglose; lo demás sigue. */
   if (!pin && convo) {
-    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
+    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaRastro(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
     if (hijaD) return withConvo(hijaD, raw);
   }
   // LA MONEDA SE OYE · EL ECO CONVERSOR (puerto de la Rama Agente,
@@ -35748,7 +35897,7 @@ function answerBankQuestionInner(
    * sirve sus formas declaradas: la sustitución de período, la
    * vuelta de lo excluido y el desglose de la diferencia. */
   if (single.kind === "unknown" && convo && !pin && followUpShaped(raw)) {
-    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
+    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaRastro(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
     if (hijaD) return withConvo(hijaD, raw);
   }
   if (single.kind === "unknown" && convo && !sinReparacion && !pin && followUpShaped(raw) && !esPregunta678) {
@@ -37497,6 +37646,15 @@ function answerSingle(
   {
     const dt = lecDescriptorTarjeta(c, folded);
     if (dt) return dt;
+  }
+  // 0c-8c · EL RASTRO DE LA FUENTE (frente de la cuenta-origen,
+  // primer corte, 2026-12-23): «en q se fue el sueldo» caía en
+  // silencio. El libro no ata cada gasto a su fuente, así que
+  // lo servible es la falta honesta con su razón y el dato
+  // verdadero más cercano, por cara de la fuente.
+  {
+    const rf = lecRastroFuente(c, folded);
+    if (rf) return rf;
   }
   // 0c-9 · EL PORCENTAJE DE LA META (Paso 3, frente del cubo 2,
   // sexto corte, 2026-12-22): la meta nombrada con monto sirve

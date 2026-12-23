@@ -75,8 +75,12 @@ describe("desglose · el servicio de la familia", () => {
     if (q.kind === "answer") assert.ok(q.verdict.includes("$2,444.46"), q.verdict);
   });
   test("las fronteras ceden: la fuente a su frente y el día al suyo", () => {
+    /* Enmienda del frente de la cuenta-origen (2026-12-23): la
+     * fuente ya tiene frente; la pregunta la sirve la falta
+     * del rastro, no el desglose, y esta cerca ahora lo fija. */
     const s = pregunta(libroPrueba(), "en q se fue el sueldo");
-    assert.equal(s.kind, "unknown");
+    assert.equal(s.kind, "answer");
+    if (s.kind === "answer") assert.ok(s.verdict.includes("no ata cada gasto") && !s.verdict.includes("en 10 categorías"), s.verdict);
     const d = pregunta(libroPrueba(), "en q se fue el dinero el martes");
     assert.equal(d.kind, "answer");
     if (d.kind === "answer") assert.ok(!d.verdict.includes("en 10 categorías"), d.verdict);

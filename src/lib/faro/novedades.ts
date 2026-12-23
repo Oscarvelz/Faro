@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1024",
+    date: "2026-12-23",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor te dice lo que tu libro no ata",
+      en: "The Advisor tells you what your book does not tie",
+    },
+    points: {
+      es: [
+        "Si preguntas «¿en qué se me fue el sueldo?», tu Asesor ahora te responde con honestidad: tu libro no ata cada gasto a la entrada que lo pagó, y te muestra lo que sí sabe, lo que entró ese mes y en qué se repartió el gasto del mes.",
+      ],
+      en: [
+        "If you ask “what did my salary go on?”, your Advisor now answers honestly: your book does not tie each expense to the income that paid it, and it shows you what it does know, what came in that month and how the month's spending was spread.",
+      ],
+    },
+  },
+  {
     version: "1.3.1023",
     date: "2026-12-23",
     level: "grande",
