@@ -32723,6 +32723,112 @@ function herenciaExistencia(c: Ctx, convo: ConvoFrame, rawPregunta: string): Ban
  * de la madre recibe las dos cifras — ayer y hoy — de esa
  * categoría, computadas del libro; las piezas del veredicto de
  * la madre no traen las dos y no se leen. */
+/* ── LAS HIJAS DEL DESGLOSE (Paso 3, frente de composición,
+ * primer corte, 2026-12-23) ───────────────────────────────────
+ * La madre de desglose no deja marco: sus hijas viajan por la
+ * conversación. Tres formas: la sustitución desnuda de período
+ * («y esta», «y la pasada», «and this month») sirve el mismo
+ * desglose sobre el período nombrado; la vuelta («y con la
+ * renta») sirve el desglose entero de la madre, sin la
+ * exclusión; y tras una comparación de quincenas, «en qué se
+ * fue la diferencia» desglosa la diferencia por categoría, en
+ * el sentido en que la diferencia vaya. La madre ha de ser de
+ * desglose por su forma y la hija ha de ser la sustitución o
+ * la vuelta, desnuda: nada más entra por esta puerta. */
+function periodoDesgloseHija(c: Ctx, frase: string): PeriodoDesg {
+  if (frase === "esta quincena") {
+    const dia = Number(c.today.slice(8, 10));
+    return { etiqueta: "esta quincena", etiquetaEn: "this pay period", desde: dia > 15 ? `${c.key}-16` : `${c.key}-01`, hasta: c.today, meses: [c.key] };
+  }
+  return periodoDesglose(c, frase);
+}
+
+function servirDesgloseHija(c: Ctx, p: PeriodoDesg): BankResult {
+  const { por, total } = desgloseDe(c, p);
+  const etiq = L(c.lang, p.etiqueta, p.etiquetaEn);
+  const nombre = (id: string) => c.names.cat(id);
+  if (!total) return {
+    kind: "answer", family: "historia",
+    verdict: L(c.lang, `En ${etiq} no tienes gasto anotado: no hay desglose que dar.`, `You have no spending recorded in ${etiq}: there's no breakdown to give.`),
+    pieces: [], note: null, source: ["central.gastare"], lines: 0,
+  };
+  const visibles = por.slice(0, 5);
+  const resto = por.slice(5);
+  const restoMinor = resto.reduce((a, [, v]) => a + v, 0);
+  const lista = visibles.map(([id, v]) => `${nombre(id)} ${c.money(v)}`).join(", ")
+    + (resto.length ? L(c.lang, `, y el resto (${c.money(restoMinor)}) en ${resto.length} categorías más`, `, and the rest (${c.money(restoMinor)}) across ${resto.length} more categories`) : "");
+  return {
+    kind: "answer", family: "historia",
+    verdict: L(c.lang, `En ${etiq} gastaste ${c.money(total)} en ${por.length} categorías: ${lista}.`, `${etiq === "this month" ? "This month" : etiq} you spent ${c.money(total)} across ${por.length} categories: ${lista}.`),
+    pieces: [{ label: L(c.lang, "El total", "The total"), minor: total }, ...visibles.map(([id, v]) => ({ label: nombre(id), minor: v }))],
+    note: null, source: ["central.gastare"], lines: 0,
+  };
+}
+
+function lecHijaDesglose(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
+  if (!convo?.question) return null;
+  const madre = foldQ(convo.question);
+  const nombre = (id: string) => c.names.cat(id);
+  /* El desglose de la diferencia entre quincenas. */
+  if (convo.family === "comparar" && /\bquincena\b/.test(madre) && /\b(en q(ue)? se (me )?fue la diferencia|where did the difference go)\b/.test(folded)) {
+    const dia = Number(c.today.slice(8, 10));
+    const actual = desgloseDe(c, periodoDesgloseHija(c, "esta quincena"));
+    const previo = desgloseDe(c, { etiqueta: "la quincena pasada", etiquetaEn: "last pay period", desde: `${c.key}-01`, hasta: `${c.key}-${String(Math.min(dia - 15, 15)).padStart(2, "0")}`, meses: [c.key] });
+    const difTotal = actual.total - previo.total;
+    if (!difTotal) return null;
+    const mapaA = new Map(actual.por);
+    const mapaP = new Map(previo.por);
+    const ids = [...new Set([...mapaA.keys(), ...mapaP.keys()])];
+    const enActual = difTotal > 0;
+    const partes = ids.map((id) => ({ id, dif: (mapaA.get(id) ?? 0) - (mapaP.get(id) ?? 0) })).filter((x) => (enActual ? x.dif > 0 : x.dif < 0)).sort((a, b) => Math.abs(b.dif) - Math.abs(a.dif)).slice(0, 4);
+    if (!partes.length) return null;
+    const lista = partes.map((x) => `${nombre(x.id)} (${c.money(Math.abs(x.dif))})`).join(", ");
+    return {
+      kind: "answer", family: "historia",
+      verdict: enActual
+        ? L(c.lang, `La diferencia de ${c.money(difTotal)} a favor de esta quincena (${c.money(actual.total)} contra ${c.money(previo.total)}) se fue sobre todo en: ${lista}.`, `The ${c.money(difTotal)} difference in this pay period's favor (${c.money(actual.total)} against ${c.money(previo.total)}) went mostly to: ${lista}.`)
+        : L(c.lang, `La diferencia va al revés de como la pregunta la trae: esta quincena gastaste ${c.money(-difTotal)} menos que la pasada (${c.money(actual.total)} contra ${c.money(previo.total)}), y esa diferencia está sobre todo en lo que la pasada tuvo y esta no: ${lista}.`, `The difference runs the other way from how the question brings it: this pay period you spent ${c.money(-difTotal)} less than the last (${c.money(actual.total)} against ${c.money(previo.total)}), and that difference sits mostly in what the last one had and this one doesn't: ${lista}.`),
+      pieces: partes.map((x) => ({ label: nombre(x.id), minor: Math.abs(x.dif) })), note: null, source: ["central.gastare"], lines: 0,
+    };
+  }
+  if (convo.family !== "historia") return null;
+  const formaMadre = /\b(en q(ue)? se (me )?(fue|fueron)|en que se (me )?(fue|fueron)|where did (my |the )?(money|it) go|where did it go|se me fue el dinero|se fue el dinero)\b/.test(madre);
+  if (!formaMadre) return null;
+  /* La vuelta de lo excluido: la misma partida, otra vez dentro. */
+  if (/\b(sin contar|not counting|without|excluyendo|except)\b/.test(madre) && /^\s*(y\s+|and\s+)?(con|with)\b/.test(folded)) {
+    const p = periodoDesglose(c, madre);
+    const alberca = albercaDesglose(c, p);
+    const deMadre = exclusionIn(c.state, c.names, madre, alberca, otherNamer(c.state, c.lang));
+    /* La hija trae «con», no la marca de exclusión: se le da al
+     * resolvedor la forma que su contrato espera, con la
+     * partida que la hija nombra tras el «con». */
+    const segHija = folded.replace(/^\s*(y\s+|and\s+)?(con|with)\s+/, "");
+    const deHija = segHija ? exclusionIn(c.state, c.names, c.lang === "en" ? `not counting ${segHija}` : `sin contar ${segHija}`, alberca, otherNamer(c.state, c.lang)) : null;
+    if (!deMadre || !deHija) return null;
+    const suma = (fn: (l: Line) => boolean) => alberca.filter((l) => fn(l)).reduce((a, l) => a + (inView(l, c.state.settings.display, c.state.settings.rateE4) ?? 0), 0);
+    if (!suma(deMadre.fn) || suma(deMadre.fn) !== suma(deHija.fn)) return null;
+    return servirDesgloseHija(c, p);
+  }
+  /* La sustitución desnuda de período. */
+  const mSub = folded.match(/^\s*(y\s+|and\s+)?(esta|este|la pasada|el pasado|la anterior|el anterior|la otra|el otro|este mes|el mes pasado|esta semana|la semana pasada|esta quincena|la quincena pasada|this one|this month|last month|this week|last week|the other one|the other)\s*\??\s*$/);
+  if (!mSub) return null;
+  const dir = mSub[2];
+  let frase: string | null = null;
+  if (/\b(este mes|this month)\b/.test(dir)) frase = "este mes";
+  else if (/\b(mes pasado|last month)\b/.test(dir)) frase = "mes pasado";
+  else if (/\b(esta semana|this week)\b/.test(dir)) frase = "esta semana";
+  else if (/\b(semana pasada|last week)\b/.test(dir)) frase = "semana pasada";
+  else if (dir === "esta quincena") frase = "esta quincena";
+  else if (dir === "la quincena pasada") frase = "quincena pasada";
+  else {
+    const sustantivo = /\bquincena\b/.test(madre) ? "quincena" : /\b(semana|week)\b/.test(madre) ? "semana" : "mes";
+    const esActual = /^(esta|este|this one|this)\b/.test(dir);
+    frase = sustantivo === "quincena" ? (esActual ? "esta quincena" : "quincena pasada") : sustantivo === "semana" ? (esActual ? "esta semana" : "semana pasada") : (esActual ? "este mes" : "mes pasado");
+  }
+  if (!frase) return null;
+  return servirDesgloseHija(c, periodoDesgloseHija(c, frase));
+}
+
 function lecCadaDia(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
   if (!convo || convo.family !== "confirmacion") return null;
   if (!/\b(ayer|yesterday)\b/.test(convo.periodPhrase ?? "")) return null;
@@ -34325,6 +34431,7 @@ function capaLecturas(state: LedgerState, key: string, lang: Lang, names: Namer,
     ?? lecEjesSolo(c, folded, convo ?? null, raw)
     ?? lecVerifHilo(c, folded, convo ?? null)
     ?? lecHerenciaHonesta(c, folded, convo ?? null)
+    ?? lecHijaDesglose(c, folded, convo ?? null)
     ?? lecCadaDia(c, folded, convo ?? null)
     ?? lecPorcentaje(c, folded, convo ?? null)
     ?? lecHonesta(c, folded, convo ?? null);
@@ -34592,6 +34699,15 @@ function answerBankQuestionInner(
     if (/(que asum|que supuest|con que supuest|sin (ese|el) supuesto|sin asumir|what did you assume|what assumption|without that assumption)/.test(rawGate)) {
       return supuestosResult(state, convo, lang, /(sin (ese|el) supuesto|sin asumir|without that assumption)/.test(rawGate), askFrame ?? null);
     }
+  }
+  /* LAS HIJAS DEL DESGLOSE (frente de composición, primer
+   * corte, 2026-12-23): antes de los ecos — un eco sin
+   * sustitución aplicable repetiría el desglose de la madre
+   * contra lo pedido. La lectura solo sirve sus formas
+   * declaradas sobre una madre de desglose; lo demás sigue. */
+  if (!pin && convo) {
+    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
+    if (hijaD) return withConvo(hijaD, raw);
   }
   // LA MONEDA SE OYE · EL ECO CONVERSOR (puerto de la Rama Agente,
   // 2026-11-24): el seguimiento desnudo de moneda («¿y en dólares?»,
@@ -35386,6 +35502,17 @@ function answerBankQuestionInner(
    * capa misma, más abajo, con el texto verdadero de la madre. */
   const convoMuerto = !!convo && Array.isArray(convo.source) && convo.source.some((s) => s === "caja.turno-muerto");
   const sinReparacion = convoDeCapa || convoMuerto;
+  /* LAS HIJAS DEL DESGLOSE (frente de composición, primer
+   * corte, 2026-12-23): la madre de desglose nace en la
+   * cascada, no en la capa, así que su hija desnuda caería en
+   * la reparación sin que ninguna lectura la oyera. La lectura
+   * de la hija se prueba aquí, antes de la sustitución, y solo
+   * sirve sus formas declaradas: la sustitución de período, la
+   * vuelta de lo excluido y el desglose de la diferencia. */
+  if (single.kind === "unknown" && convo && !pin && followUpShaped(raw)) {
+    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
+    if (hijaD) return withConvo(hijaD, raw);
+  }
   if (single.kind === "unknown" && convo && !sinReparacion && !pin && followUpShaped(raw) && !esPregunta678) {
     return repairResult(convo, lang, askFrame ?? null, self?.callIndex ?? 0, raw, today);
   }

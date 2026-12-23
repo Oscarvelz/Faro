@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1015",
+    date: "2026-12-23",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor sigue la conversación del desglose",
+      en: "The Advisor follows the breakdown conversation",
+    },
+    points: {
+      es: [
+        "Si preguntas en qué se te fue el dinero y luego dices «¿y esta quincena?» o «¿y con la renta?», tu Asesor ahora sigue la conversación y te da ese desglose, no el mismo de antes.",
+      ],
+      en: [
+        "If you ask where your money went and then say “and this fortnight?” or “and with rent?”, your Advisor now follows the conversation and gives you that breakdown, not the same one as before.",
+      ],
+    },
+  },
+  {
     version: "1.3.1014",
     date: "2026-12-23",
     level: "menor",
