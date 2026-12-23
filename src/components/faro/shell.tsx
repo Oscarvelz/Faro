@@ -245,10 +245,10 @@ function StudyFaces({ section }: { section: SectionId }) {
     // la casa) no se tocan. Sin esto, mostrar de nuevo repetía la
     // coreografía entera y el cambio pesaba casi como el montaje.
     const settle = () => {
-      for (const a of el.getAnimations({ subtree: true })) {
-        const it = a.effect?.getComputedTiming().iterations;
-        if (it !== Infinity && a.playState !== "finished") { try { a.finish(); } catch { /* ya terminó */ } }
-      }
+      // Primero se pregunta por todas y después se cierran: preguntar entre cierre y cierre recolocaba la página entera
+      // cada vez, unas 160 veces al abrir Estudio (0,9 s en un teléfono modesto).
+      const running = el.getAnimations({ subtree: true }).filter((a) => a.effect?.getComputedTiming().iterations !== Infinity && a.playState !== "finished");
+      for (const a of running) { try { a.finish(); } catch { /* ya terminó */ } }
     };
     const raf = requestAnimationFrame(settle);
     const late = window.setTimeout(settle, 140);

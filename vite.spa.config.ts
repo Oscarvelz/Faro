@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
+import cssLlano from "./scripts/css-llano.mjs";
 
 const r = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 
@@ -16,6 +17,6 @@ export default defineConfig({
       { find: "@", replacement: r("./src") },
     ],
   },
-  plugins: [tailwindcss(), viteReact()],
+  plugins: [tailwindcss(), viteReact(), cssLlano()],
   build: { outDir: "../dist", emptyOutDir: true, assetsDir: "", chunkSizeWarningLimit: 4000 },
 });
