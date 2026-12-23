@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1010",
+    date: "2026-12-22",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor también contesta en porcentaje",
+      en: "The Advisor also answers in percentages",
+    },
+    points: {
+      es: [
+        "Tu Asesor ahora también te contesta en porcentaje cuando se lo pides: qué parte del mes es un gasto, cuánto cambió un período contra el anterior y cuánto cambió lo que apartaste.",
+      ],
+      en: [
+        "Your Advisor now also answers in percentages when you ask: what part of the month a spend is, how much a period changed against the one before, and how much what you set aside changed.",
+      ],
+    },
+  },
+  {
     version: "1.3.1009",
     date: "2026-12-22",
     level: "menor",

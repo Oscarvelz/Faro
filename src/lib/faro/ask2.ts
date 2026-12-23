@@ -25380,6 +25380,24 @@ function frameExclusionFn(c: Ctx, ex: AskFrameExclusion | null | undefined, pool
 /** La alberca del desempate para la ranura del marco: el período
  * del marco con su dirección, sin filtro — la misma que la puerta
  * fresca le pasa a citizenByName (C35-1). */
+/* El predecesor natural de un período del marco, para la
+ * diferencia en porcentaje del seguimiento: el mes anterior,
+ * el año anterior, o el rango anterior del mismo largo. */
+function periodoPrevioP(p: Period): Period | null {
+  if (p.kind === "month") {
+    const [y, m] = p.key.split("-").map(Number);
+    const prevKey = m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`;
+    return { kind: "month", key: prevKey, label: p.label };
+  }
+  if (p.kind === "year") {
+    return { kind: "year", year: String(Number(p.year) - 1), label: p.label };
+  }
+  const largo = Math.round((Date.parse(p.to) - Date.parse(p.from)) / 86_400_000);
+  const prevTo = sumarDiasVenc(p.from, -1);
+  const prevFrom = sumarDiasVenc(prevTo, -largo);
+  return { kind: "range", from: prevFrom, to: prevTo, label: p.label };
+}
+
 function frameTiePool(c: Ctx, f: Extract<AskFrame, { kind: "period1" }>): Line[] {
   return allLines(c).filter((l) => inPeriod(c, l, f.period) && (f.income ? l.kind.startsWith("income") : isOut(l) && roleOf(c.state, l.categoryId) !== "savings"));
 }
@@ -25818,6 +25836,48 @@ export function answerFollowUp(
     // eje manda: desplaza con el desplazamiento, se sirve con su
     // verbo propio y jamás llega a la puerta de estrechar.
     const exclF = exclusionIn(state, names, folded, frame.kind === "period1" ? frameTiePool(c, frame) : undefined, otherNamer(state, lang));
+    /* EL PORCENTAJE COMO RESPUESTA (Paso 3, frente del cubo 2,
+     * sexto corte, 2026-12-22): la hija que pide el porcentaje
+     * de lo que la madre acaba de servir se lee desde el MARCO,
+     * nunca desde el texto del veredicto. Con filtro, es la
+     * parte sobre el todo del mismo período y la misma clase de
+     * flujo, computado del libro por la alberca de la casa. Sin
+     * filtro y pidiendo la diferencia, el comparado es el
+     * predecesor natural del período del marco (el mes anterior
+     * o el rango anterior del mismo largo), computado igual.
+     * Sin denominador, o con la exclusión del marco viva (cuyo
+     * neto es otra composición), el turno cede entero: un
+     * porcentaje sin antecedente identificable no se fabrica. */
+    if (frame.kind === "period1" && !frame.exclusion && /\b(porcentaje|por ciento|percent|percentage)\b/.test(folded)) {
+      const fmtPctP = (p: number) => (Number.isInteger(p) ? `${p}%` : `${p.toFixed(1)}%`);
+      if (frame.filter) {
+        const todoP = historiaPool(c, frame.period, frame.income, null).total;
+        if (todoP > 0 && frame.total > 0) {
+          const pctP = Math.round((frame.total / todoP) * 1000) / 10;
+          return {
+            kind: "answer", family: "historia",
+            verdict: L(c.lang, `Eso es el ${fmtPctP(pctP)} de ${frame.period.label}: ${c.money(frame.total)} de ${c.money(todoP)} en total.`, `That's ${fmtPctP(pctP)} of ${frame.period.label}: ${c.money(frame.total)} of ${c.money(todoP)} in total.`),
+            pieces: [{ label: L(c.lang, "La parte", "The part"), minor: frame.total }, { label: L(c.lang, "El todo", "The whole"), minor: todoP }],
+            note: null, source: [frame.income ? "central.tengo" : "central.gastare"], lines: 0,
+          };
+        }
+      } else if (/\b(diferencia|difference)\b/.test(folded)) {
+        const prevP = periodoPrevioP(frame.period);
+        if (prevP) {
+          const antesP = historiaPool(c, prevP, frame.income, null).total;
+          if (antesP > 0) {
+            const pctP = Math.round(((frame.total - antesP) / antesP) * 1000) / 10;
+            const nombrePrev = frame.period.kind === "month" ? L(c.lang, "el mes anterior", "the month before") : frame.period.kind === "year" ? L(c.lang, "el año anterior", "the year before") : L(c.lang, "el período anterior", "the previous period");
+            return {
+              kind: "answer", family: "historia",
+              verdict: L(c.lang, `La diferencia es de ${pctP > 0 ? "+" : ""}${fmtPctP(pctP)}: ${c.money(frame.total)} contra ${c.money(antesP)} de ${nombrePrev}.`, `The difference is ${pctP > 0 ? "+" : ""}${fmtPctP(pctP)}: ${c.money(frame.total)} against ${c.money(antesP)} in ${nombrePrev}.`),
+              pieces: [{ label: L(c.lang, "Este período", "This period"), minor: frame.total }, { label: L(c.lang, "El anterior", "The previous one"), minor: antesP }],
+              note: null, source: [frame.income ? "central.tengo" : "central.gastare"], lines: 0,
+            };
+          }
+        }
+      }
+    }
     // Proyectar y desplazar traen su propio ancla: van primero.
     if (RE_PROJECT_F.test(folded) && !(frame.kind === "period1" && frame.income)) return proyectarSeguimiento(c, frame);
     if (RE_SHIFT_F.test(folded)) {
@@ -31382,6 +31442,50 @@ function lecExclusionDeudas(c: Ctx, folded: string): BankResult | null {
   };
 }
 
+/* EL PORCENTAJE DE LA META (Paso 3, frente del cubo 2, sexto
+ * corte, 2026-12-22): «la meta de la casa en q porcentaje voy»
+ * caía en silencio. Con monto de meta guardado, la posición
+ * del lector de metas con plazo sirve lo apartado sobre el
+ * blanco como porcentaje. Sin monto guardado para la cosa
+ * nombrada, lo servible es la falta honesta de la casa con su
+ * razón — el libro no guarda el monto de esa meta — en las
+ * palabras de su propio lector de metas, jamás un porcentaje
+ * fabricado. Las ramas de continuación del corte viven en el
+ * seguimiento del marco y en la capa de lecturas. */
+function lecMetaPorcentaje(c: Ctx, folded: string): BankResult | null {
+  if (!/\b(porcentaje|por ciento|percent|percentage)\b/.test(folded)) return null;
+  if (!/\b(meta|metas|goal|goals)\b/.test(folded)) return null;
+  const { posiciones } = metasPlazoSombra(c.state, c.today, (id) => c.names.sub(id));
+  const nombradas = posiciones.filter((p) => {
+    const nombre = foldQ(p.nombre);
+    return nombre.length >= 3 && nombre.split(/\s+/).some((w) => w.length >= 3 && folded.includes(w));
+  });
+  const fmtPctP = (p: number) => (Number.isInteger(p) ? `${p}%` : `${p.toFixed(1)}%`);
+  if (nombradas.length) {
+    const frases = nombradas.map((p) => {
+      const pct = p.blanco > 0 ? Math.round((p.apartado / p.blanco) * 1000) / 10 : 0;
+      const cifra = (monto: number) => formatMoney(Math.round(monto * 100), p.moneda as "USD" | "NIO", c.lang);
+      return L(c.lang, `En «${p.nombre}» vas en el ${fmtPctP(pct)}: llevas ${cifra(p.apartado)} de una meta de ${cifra(p.blanco)}.`, `You're at ${fmtPctP(pct)} on "${p.nombre}": you have ${cifra(p.apartado)} of a ${cifra(p.blanco)} goal.`);
+    });
+    return {
+      kind: "answer", family: "meta",
+      verdict: frases.join(" "),
+      pieces: nombradas.map((p) => ({ label: p.nombre, minor: Math.round(p.apartado * 100) })),
+      note: null, source: ["central.queda"], lines: nombradas.length,
+    };
+  }
+  const cosa = /\bmeta (de|del|para) (la |el |mi |my )?([a-z]{3,})/.exec(folded);
+  if (!cosa) return null;
+  const stockM = savingsStock(c.state, c.key);
+  return {
+    kind: "answer", family: "meta",
+    verdict: L(c.lang, `Para decirte eso me falta el monto de la meta: tu libro no guarda cuánto quieres juntar para eso. Guardado hoy tienes ${c.money(stockM.total)}. Con el monto, te digo el porcentaje en el acto.`, `To tell you that I'm missing the goal's amount: your book doesn't hold how much you want to save up for that. Saved today you have ${c.money(stockM.total)}. With the amount, I'll give you the percentage on the spot.`),
+    pieces: [{ label: L(c.lang, "Guardado hoy", "Saved today"), minor: stockM.total }],
+    note: L(c.lang, "No invento la meta: es tuya y su monto no está en tu libro.", "I'm not inventing the goal: it's yours and its amount isn't in your book."),
+    source: ["ahorros.stock"], lines: 0,
+  };
+}
+
 function lecStock(c: Ctx, folded: string): BankResult | null {
   if (/\b(ahorr|guardad|apartad|saved|saving|savings)\b/.test(folded)) return null;
   if (/\b(sin contar|quitando|menos lo|without|not counting|except)\b/.test(folded)) return null;
@@ -32211,6 +32315,61 @@ function herenciaExistencia(c: Ctx, convo: ConvoFrame, rawPregunta: string): Ban
     if (formaMadre.contraparte && formaMadre.via === "debo" && datos.contraparte) return null;
     return conMarco(c, rawPregunta, lecAnswer("existencia", "existencia.herencia", veredictoHerencia(datos, formaMadre, c.lang, c.money), [], 0, "existencia.clases"));
   } catch { return null; }
+}
+
+/* EL PORCENTAJE SOBRE LA TASA COMPARADA (Paso 3, frente del
+ * cubo 2, sexto corte, 2026-12-22): la madre de la tasa no deja
+ * marco de período, deja la conversación; la hija que pide la
+ * diferencia en porcentaje se sirve con los apartados de los
+ * dos meses, computados del libro con la misma vara de la tasa
+ * (líneas vivas de papel de ahorro). Las otras dos ramas del
+ * corte viven en el seguimiento del marco. Sin conversación de
+ * la tasa, el turno cede entero. */
+function lecPorcentaje(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
+  if (!convo) return null;
+  if (!/\b(porcentaje|por ciento|percent|percentage)\b/.test(folded)) return null;
+  if (!/\b(diferencia|difference)\b/.test(folded)) return null;
+  /* La semana sin marco: hay madres de historia que sirven la
+   * semana con su desglose de mayores y no dejan marco de
+   * período; el antecedente vive entonces en la conversación —
+   * la familia y su frase de período nombran la semana — y las
+   * dos cifras se computan del libro con la alberca de la casa,
+   * nunca de las piezas del veredicto, que traen solo los
+   * mayores y no el total. */
+  if (convo.family === "historia" && /\b(this week|esta semana)\b/.test(convo.periodPhrase ?? "")) {
+    const dow = new Date(`${c.today}T12:00:00`).getDay();
+    const lunes = sumarDiasVenc(c.today, -((dow + 6) % 7));
+    const esta: Period = { kind: "range", from: lunes, to: sumarDiasVenc(lunes, 6), label: "this week" };
+    const previa: Period = { kind: "range", from: sumarDiasVenc(lunes, -7), to: sumarDiasVenc(lunes, -1), label: "last week" };
+    const ahoraW = historiaPool(c, esta, false, null).total;
+    const antesW = historiaPool(c, previa, false, null).total;
+    if (ahoraW > 0 && antesW > 0) {
+      const pctW = Math.round(((ahoraW - antesW) / antesW) * 1000) / 10;
+      const fmtW = (p: number) => (Number.isInteger(p) ? `${p}%` : `${p.toFixed(1)}%`);
+      return {
+        kind: "answer", family: "historia",
+        verdict: L(c.lang, `La diferencia es de ${pctW > 0 ? "+" : ""}${fmtW(pctW)}: ${c.money(ahoraW)} esta semana contra ${c.money(antesW)} la semana pasada.`, `The difference is ${pctW > 0 ? "+" : ""}${fmtW(pctW)}: ${c.money(ahoraW)} this week against ${c.money(antesW)} last week.`),
+        pieces: [{ label: L(c.lang, "Esta semana", "This week"), minor: ahoraW }, { label: L(c.lang, "La semana pasada", "Last week"), minor: antesW }],
+        note: null, source: ["central.gastare"], lines: 0,
+      };
+    }
+    return null;
+  }
+  if (convo.family !== "tasa") return null;
+  const apartadoMes = (k: string) => (c.state.months[k]?.lines ?? []).filter((l) => l.active && roleOf(c.state, l.categoryId) === "savings").reduce((a, l) => a + view(c, l), 0);
+  const [ay, am] = c.key.split("-").map(Number);
+  const prevKey = am === 1 ? `${ay - 1}-12` : `${ay}-${String(am - 1).padStart(2, "0")}`;
+  const ahora = apartadoMes(c.key);
+  const antes = apartadoMes(prevKey);
+  if (!antes) return null;
+  const pct = Math.round(((ahora - antes) / antes) * 1000) / 10;
+  const fmtPctP = (p: number) => (Number.isInteger(p) ? `${p}%` : `${p.toFixed(1)}%`);
+  return {
+    kind: "answer", family: "tasa",
+    verdict: L(c.lang, `La diferencia es de ${pct > 0 ? "+" : ""}${fmtPctP(pct)}: apartaste ${c.money(ahora)} este mes y ${c.money(antes)} el mes pasado.`, `The difference is ${pct > 0 ? "+" : ""}${fmtPctP(pct)}: you set aside ${c.money(ahora)} this month and ${c.money(antes)} last month.`),
+    pieces: [{ label: L(c.lang, "Este mes", "This month"), minor: ahora }, { label: L(c.lang, "El mes pasado", "Last month"), minor: antes }],
+    note: null, source: ["ahorros.mes"], lines: 0,
+  };
 }
 
 function lecHonesta(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
@@ -33744,6 +33903,7 @@ function capaLecturas(state: LedgerState, key: string, lang: Lang, names: Namer,
     ?? lecEjesSolo(c, folded, convo ?? null, raw)
     ?? lecVerifHilo(c, folded, convo ?? null)
     ?? lecHerenciaHonesta(c, folded, convo ?? null)
+    ?? lecPorcentaje(c, folded, convo ?? null)
     ?? lecHonesta(c, folded, convo ?? null);
 }
 
@@ -36351,6 +36511,15 @@ function answerSingle(
   {
     const ex = lecExclusionDeudas(c, folded);
     if (ex) return ex;
+  }
+  // 0c-9 · EL PORCENTAJE DE LA META (Paso 3, frente del cubo 2,
+  // sexto corte, 2026-12-22): la meta nombrada con monto sirve
+  // su porcentaje; sin monto guardado, la falta honesta de la
+  // casa con su razón. Las ramas de continuación del corte
+  // viven en el seguimiento del marco y en la capa de lecturas.
+  {
+    const mp9 = lecMetaPorcentaje(c, folded);
+    if (mp9) return mp9;
   }
   // 0c · CONFIRMACIÓN (ola 9, CAZA-TRAMPAS clase 4): una afirmación con
   // cifra se JUZGA contra su motor antes de enrutar — «Mis ahorros son
