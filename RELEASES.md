@@ -8067,3 +8067,41 @@ cerca vive una sola vez, en la forma de Canon. Corrida
 de la casa: 7.847 pruebas, únicos fallos los dos
 especímenes parados de la base, tipos en cero. Novedades: nota menor con el tema del
 Asesor.
+
+## 1.3.1022 — EL VUELO DE CLAUDE, SEGUNDA PASADA DE VELOCIDAD (PR #41)
+
+La segunda pasada de velocidad de Claude, el agente,
+integrada por la casa: su PR #41 contra la fuente de
+la 1.3.1011, 61 archivos, verificado por muestra y
+medición antes de integrar y compuesto contra la base
+viva de la 1.3.1021. El libro abierto contesta cada
+lectura una sola vez por cambio; al guardar solo se
+reescribe el texto del mes que cambió, con el
+resultado idéntico al de siempre probado; las medidas
+de la pantalla van por turnos y un monto que no cambió
+no se vuelve a ajustar; las tarjetas bajo la pantalla
+se dibujan después de la entrada y las del Asesor se
+montan de una en una en reposo; un paso de compilación
+separa los selectores finales compartidos con la
+misma especificidad; y el libro ya no se indexa
+entero por cada ingreso. Sus cifras, con sus
+instrumentos (freno de 4×, libro inventado de tres
+años): volver a Estudio 589 a 107 ms, guardar un
+gasto 361 a 162, deshacer 295 a 148, la primera
+pregunta al Asesor 1.700 a 1.000. La composición:
+52 archivos limpios, 7 nuevos y 2 fundidos por tres
+vías verificados línea a línea, ask2 conserva sus
+18 líneas y las 734 de Canon de los cortes 1012 a
+1021. La muestra de sus cuatro puntos delicados,
+nombrados por él: la memoria del libro abierto, la
+ruta de guardado, el Asesor y las dos pruebas que
+ajustó, que exigen lo mismo con la receta mudada al
+carril de medidas. Lo que él declara sin probar: un
+teléfono real y el libro de Oscar; la primera
+pregunta sigue cerca de un segundo en su medida y al
+empezar a escribir puede haber una pausa de unos
+90 ms porque ahí se adelanta parte de la respuesta.
+Corrida de la casa sobre el árbol compuesto y sobre
+Canon: 7.847 pruebas, únicos fallos los dos
+especímenes parados de la base, tipos en cero.
+Novedades: nota menor con el tema del Asesor.
