@@ -7891,3 +7891,35 @@ Canon. Corrida de la casa: 7.826 pruebas, con los
 (captura882 y la frontera todo de alcance) y el conteo
 de tipos en cero. Novedades: nota menor con el tema del
 Asesor.
+
+## 1.3.1016 — EL SEGUNDO LUGAR Y LAS HIJAS DEL MEDIO (Paso 3, frente de composición, segundo corte)
+
+Dos ramas dentro de la lectura de las hijas del corte
+anterior, en sus mismos asientos. El segundo lugar:
+tras una madre de extremos, la hija desnuda del segundo
+sirve la línea de gasto que sigue a la mayor en el
+alcance de la propia madre, con su escalera de mes, mes
+pasado, año o semana cuando la madre los nombra, y todo
+el historial cuando no acota nada, que es como la madre
+misma lo sirvió; la primera pasada de este corte daba a
+dos hijas el segundo del mes y el alcance derivado de
+la madre lo corrigió en el mismo empuje. La falta
+honesta del medio: tras una madre de desglose, la hija
+que pide el corte por un medio, tarjeta, efectivo o en
+línea, recibe la falta de su especie con su razón
+entera, que el libro no guarda con qué se pagó cada
+gasto, sin tocar el desglose ya servido. Batería 5 de
+5. Par de campo: 6 distintas de 4.939, las 3 del
+pronóstico y 3 hermanas de la misma especie adjudicadas
+una por una, las 6 ganancia. Este corte no añade
+agregadores con nombre: las dos ramas viven dentro de la
+lectura ya clasificada. La composición contra la base
+viva de la 1015 se hizo por fusión de tres vías contra
+su base de las hijas, verificada línea a línea; su
+copia de mi cerca de rangos se retiró antes de fundir y
+la cerca vive una sola vez, en la forma de Canon.
+Corrida de la casa: 7.831 pruebas, con los únicos
+fallos en los dos especímenes parados de la base
+(captura882 y la frontera todo de alcance) y el conteo
+de tipos en cero. Novedades: nota menor con el tema del
+Asesor.
