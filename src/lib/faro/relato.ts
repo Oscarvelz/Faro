@@ -38,6 +38,7 @@ import { lentOf, lentState, personKey } from "./debts.ts";
 import { loansOf, loanState } from "./loans.ts";
 import { duesWindow } from "./dues.ts";
 import { lineDate, normalizeEs, parseWordNumber, repairAgentText } from "./ask2.ts";
+import { marcaConfigurar, marcaEditar } from "./orden.ts";
 import { displayName, type makeNamer } from "./defaults.ts";
 import { foldQ } from "./lexicon.ts";
 import { convertMinor, formatMoney } from "./money.ts";
@@ -240,6 +241,18 @@ export const FIGURADO_SEED: Array<{ phrase: string; kind: FiguraKind }> = [
 export const MODISMO_SEED: Array<{ phrase: string; concept: string; categoryId: string }> = [
   { phrase: "pollo con tajadas", concept: "Pollo con tajadas", categoryId: "f-alimentos" },
   { phrase: "tajadas", concept: "Tajadas", categoryId: "f-alimentos" },
+  /* C1 · D1 (2026-12-22): las comidas del día se ubican en Alimentos;
+   * sin categoría, el gasto asentado no aparecía después en «¿cuánto
+   * en comida?». El concepto se escribe limpio (también el desliz
+   * «almuezo»). */
+  { phrase: "lunch", concept: "Almuerzo", categoryId: "f-alimentos" },
+  { phrase: "almuerzo", concept: "Almuerzo", categoryId: "f-alimentos" },
+  { phrase: "almuezo", concept: "Almuerzo", categoryId: "f-alimentos" },
+  { phrase: "desayuno", concept: "Desayuno", categoryId: "f-alimentos" },
+  { phrase: "breakfast", concept: "Desayuno", categoryId: "f-alimentos" },
+  { phrase: "cena", concept: "Cena", categoryId: "f-alimentos" },
+  { phrase: "dinner", concept: "Cena", categoryId: "f-alimentos" },
+  { phrase: "groceries", concept: "Súper", categoryId: "f-alimentos" },
 ];
 const TENS = new Set(["veinte", "treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]);
 const UNITS = new Set(["uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]);
@@ -265,6 +278,9 @@ function verbOf(toks: string[]): Verb | null {
      * cerca de liquidación, 2026-11-26). Los demás espejos
      * (gave me, sent me) esperan su espécimen. */
     if ((toks[i] === "paid" || toks[i] === "pays") && toks[i + 1] === "me") return "ingreso";
+    /* C1 (2026-12-22): «got paid 750» es la paga que entró, no un
+     * gasto llamado «Got». */
+    if ((toks[i] === "got" || toks[i] === "get" || toks[i] === "gets") && toks[i + 1] === "paid") return "ingreso";
   }
   for (const t of toks) {
     if (MOVER.has(t)) return "mover";
@@ -280,7 +296,8 @@ function verbOf(toks: string[]): Verb | null {
  * pago», el verbo pegado al nombre. */
 const ME_PAGO = new Set(["pago", "abono", "deposito", "ingreso", "dio", "transfirio"]);
 function isVerbToken(toks: string[], i: number): boolean {
-  return ALL_VERBS.has(toks[i]) || (i > 0 && toks[i - 1] === "me" && ME_PAGO.has(toks[i]));
+  return ALL_VERBS.has(toks[i]) || (i > 0 && toks[i - 1] === "me" && ME_PAGO.has(toks[i]))
+    || ((toks[i] === "got" || toks[i] === "get" || toks[i] === "gets") && toks[i + 1] === "paid");
 }
 
 /* ---------------- tokens y montos con posición ---------------- */
@@ -558,10 +575,17 @@ const GENERIC: Array<{ re: RegExp; kind: "acct" | "bolsillo" }> = [
  *  («el banco», «el colchón») solo resuelve si hay UN candidato —
  *  con dos o ninguno, la respuesta es "amb": se pregunta, no se adivina. */
 function resolvePlace(phrase: string, places: RelatoPlace[]): RelatoPlace | "amb" | null {
-  const clean = phrase.replace(/\b(el|la|los|las|mi|mis|my|the|de|del|desde|a|al|hacia|para|from|to|into)\b/g, " ").replace(/\s+/g, " ").trim();
+  /* LAS CURAS DEL ASESOR · C4 (2026-12-22): la etiqueta se
+   * limpia con las mismas palabras vacías que la frase («la
+   * cuenta del banco» contra «Cuenta del banco» no casaba), y el
+   * Spanglish del bolsillo de emergencia (emergency fund) se lee
+   * como el bolsillo de emergencia. El genérico sigue igual: con
+   * dos candidatos pregunta. */
+  const vacias = /\b(el|la|los|las|mi|mis|my|the|de|del|desde|a|al|hacia|para|from|to|into|toward|towards|en|in)\b/g;
+  const clean = phrase.replace(vacias, " ").replace(/\bemergency\b/g, "emergencia").replace(/\bemergencias\b/g, "emergencia").replace(/\s+/g, " ").trim();
   if (!clean) return null;
   const named = places.filter((p) => {
-    const lab = foldQ(p.label);
+    const lab = foldQ(p.label).replace(vacias, " ").replace(/\s+/g, " ").trim();
     return lab === clean || ` ${clean} `.includes(` ${lab} `) || ` ${lab} `.includes(` ${clean} `);
   });
   if (named.length === 1) return named[0];
@@ -938,7 +962,10 @@ function moverClause(toks: string[], clause: string, date: string, dayTok: Reado
   if (!spans.length) return { ask: askResult(lang, "monto") };
   const text = toks.join(" ");
   const both = text.match(/(?:de|del|desde|from)\s+(.+?)\s+(?:a|al|hacia|para|to|into)\s+(.+)$/);
-  const onlyTo = !both ? text.match(/(?:a|al|hacia|para|to|into)\s+(.+)$/) : null;
+  /* C4 (2026-12-22): «toward», «en» y «in» también nombran el
+   * destino del mover («put 150 toward my emergency fund», «puse
+   * 60 en el emergency fund»). */
+  const onlyTo = !both ? text.match(/(?:\ba|\bal|hacia|para|\bto|into|towards?|\ben|\bin)\s+(.+)$/) : null;
   const onlyFrom = !both && !onlyTo ? text.match(/(?:de|del|desde|from)\s+(.+)$/) : null;
   /* LA CONTINUACIÓN DE LUGAR (tanda del traslado, 2026-12-13):
    * el lado forzado es el que la respuesta nombró cuando esta
@@ -975,6 +1002,11 @@ function moverClause(toks: string[], clause: string, date: string, dayTok: Reado
       to = ft;
     } else to = t;
     const ff = ladoForzado(forcedBox?.fromText);
+    /* (Revisado el mismo día: la casa guarda «mover sin origen:
+     * pregunta el origen, no lo adivina» — relato E1 y la caza del
+     * imperativo. Asumir el saldo sería un valor por defecto que la
+     * ley no da; el origen se sigue preguntando. Quedan las otras
+     * dos curas de C4: la etiqueta limpia y «toward/en/in».) */
     if (!ff) return { ask: askResult(lang, "origen") };
     from = ff;
   } else if (onlyFrom) {
@@ -1444,6 +1476,10 @@ function agentProtect(state: LedgerState, names: Namer): Set<string> {
   }
   for (const it of state.structure.catalog) { add(names.catalog(it.id)); if (it.customName) add(it.customName); }
   for (const p of state.remitPeople ?? []) add(p.name);
+  /* C7 (2026-12-22): el habla de la calle para nombrar a una persona
+   * no se «repara» a otra palabra («compa» salía «compra» y el
+   * préstamo quedaba con concepto «Compra renta»). */
+  for (const w of ["compa", "compas", "pana", "panas", "bro", "brother", "cuate", "cuates", "mae", "chero", "chera", "broder", "carnal"]) out.add(w);
   return out;
 }
 function agentFold(state: LedgerState, lang: Lang, names: Namer, raw: string): string {
@@ -1909,6 +1945,46 @@ export function parseRelato(
   state: LedgerState, key: string, lang: Lang, names: Namer, raw: string, today: string,
   forced?: RelatoForced,
 ): RelatoResult {
+  /* LAS CURAS DEL ASESOR · C3, EL VETO DEL ASENTADO (2026-12-22;
+   * pieza 1 de la 1.20 y marcas de la 8.0.2): la frase con marca de
+   * borrar o de «cambia X a N» pide tocar lo que ya existe; jamás
+   * sale como borrador nuevo (un «sí» escribiría lo contrario de lo
+   * pedido). El relato se abstiene y la orden la oye. Con forzado
+   * (una continuación) el relato corre como siempre. */
+  if (!forced && marcaEditar(raw)) return { kind: "unknown", figures: [] };
+  /* C6, LA CERCA DE CONFIGURAR (2026-12-22; pieza 4 de la 1.20 y ley
+   * del destino de Oscar): presupuesto, budget, límite, tope o cap
+   * junto a un monto no es un movimiento: nunca sale borrador de
+   * gasto «Presupuesto». La orden lo oye como configuración. */
+  if (!forced && marcaConfigurar(raw)) return { kind: "unknown", figures: [] };
+  /* C5, LA PUERTA DEL CONTRATO 4 (2026-12-22): la frase con marca de
+   * repetición («every month», «cada mes», «todos los meses») y sin
+   * verbo de lo ya hecho, o con un verbo de futuro («me pagan»,
+   * «pagaré», «get paid» con ancla de futuro), no es un movimiento
+   * de hoy: el relato se abstiene y el programa la oye. */
+  if (!forced) {
+    const fz = foldQ(raw);
+    const tz = tokenize(fz);
+    const repite = /\b(cada|every|todos los|todas las)\s+(mes|meses|semana|semanas|quincena|quincenas|ano|anos|month|months|week|weeks|year|years)\b|\b(mensual|semanal|quincenal|monthly|weekly|biweekly)\b/.test(fz);
+    const yaHecho = tz.some((t) => GASTO.has(t) || INGRESO.has(t) || MOVER.has(t));
+    const futuro = tz.some((t) => PROG_FUTURO.has(t)) || (/\b(get|getting|will get)\s+paid\b/.test(fz) && /\b(next|tomorrow|on|in|friday|monday|tuesday|wednesday|thursday|saturday|sunday)\b/.test(fz));
+    if ((repite && !yaHecho) || futuro) return { kind: "unknown", figures: [] };
+  }
+  /* C5 · C7 (2026-12-22): «mi compa me prestó 300 para la renta y se
+   * los voy a pagar en dos semanas» — lo hecho (el préstamo de hoy,
+   * contrato 7) se asienta; la cola en futuro es del contrato 4 y NO
+   * se asienta ni se programa a ciegas: el eco lo dice. */
+  if (!forced) {
+    const fz = foldQ(raw);
+    const cola = fz.match(/^(.*\d.*?)\s*,?\s+(?:y|and)\s+(?:se\s+l[oa]s?\s+|le\s+|les\s+|te\s+|i'?ll\s+|i\s+will\s+)?(?:voy|vamos|va|van|pay (?:it|them|him|her) back|devolver)\b.*$/);
+    if (cola) {
+      const cabeza = parseRelatoInterno(state, key, lang, names, cola[1], today);
+      if (cabeza.kind === "drafts") {
+        const aviso = L(lang, "Lo que vas a pagar después no lo programé: dímelo aparte, con su fecha.", "I didn't schedule what you'll pay later: tell me separately, with its date.");
+        return { ...cabeza, echo: `${cabeza.echo}\n\n${aviso}` };
+      }
+    }
+  }
   const rInterno = parseRelatoInterno(state, key, lang, names, raw, today, forced);
   /* LA ALZA DEL LECTOR DE DEUDAS (piloto de familia,
    * Constructor 2026-12-21): donde el camino de la casa
@@ -1980,6 +2056,32 @@ function parseRelatoInterno(
   const places = placesOf(state, names);
   const idx = filingIndex(state, key, names);
   const foodCat = state.structure.categories.some((cat) => cat.id === "f-alimentos") ? "f-alimentos" : "";
+
+  /* LAS CURAS DEL ASESOR · C4, EL AHORRO DESNUDO (2026-12-22, ley
+   * del ahorro de Oscar, 2026-12-12): «guarda 60» a secas sella
+   * ahorro con la meta faltante — imperativo, el monto pegado al
+   * verbo fuerte, sin concepto de gasto. Lo mismo el reporte en
+   * primera persona sin destino («ahorré 50 este mes», «saved 75
+   * today»): es dinero que se queda suyo bajo un nombre que la
+   * frase no dio. La salida es la pregunta del destino (la
+   * consulta de meta faltante), con su continuación de siempre;
+   * si la continuación trae el bolsillo, el borrador es el
+   * apartado desde el saldo. Nada se asienta sin bolsillo. */
+  {
+    const m = folded.match(/^(?:guarda|guardame|guarde|ahorra|ahorrame|ahorre|ahore|aparta|apartame|aparte|saved|save|set aside)\s+(\$?\d+(?:[.,]\d{1,2})?)\s*(?:dolares|dollars|cordobas|pesos|usd|nio|bucks)?\s*(?:este mes|esta semana|hoy|today|this month|this week)?$/);
+    if (m) {
+      const toksA = tokenize(folded);
+      const spansA = amountSpans(toksA, new Set<number>(), state.settings.display, lang);
+      if (spansA.length === 1) {
+        const destino = forced?.toText ? resolvePlace(forced.toText, places) : null;
+        if (destino && destino !== "amb" && destino.kind === "bolsillo") {
+          const drafts: RelatoDraft[] = [{ op: "mover", amountMinor: spansA[0].minor, currency: spansA[0].currency, concept: "", categoryId: "", subId: "", from: null, to: destino, date: today, clause: folded, duplicate: null }];
+          return { kind: "drafts", drafts, echo: buildEcho(lang, drafts), figures: [], projected: null };
+        }
+        return askResult(lang, "destino");
+      }
+    }
+  }
 
   // El verbo de cabecera («hoy pagué: luz 45, agua 30») manda sobre las
   // cláusulas que no traen el suyo.
@@ -2809,13 +2911,24 @@ export type ProgramaResult =
   | { kind: "ask"; question: string; missing: "concepto" | "cuando" | "tarjeta" }
   | { kind: "unknown" };
 
-const PROG_VERBS = new Set(["programa", "programar", "programame", "programalo", "programala", "agenda", "agendame", "agendalo", "recuerdame", "recordame", "recuerda", "apunta", "anota", "schedule", "remind"]);
+const PROG_VERBS = new Set(["programa", "programar", "programame", "programalo", "programala", "agenda", "agendame", "agendalo", "recuerdame", "recordame", "recuerda", "apunta", "anota", "schedule", "remind",
+  /* LAS CURAS DEL ASESOR · C5 (2026-12-22): el voseo y el habla de la
+   * calle del recordatorio («acuérdame», «acordame», «avisame», «que
+   * se me acuerde»). */
+  "acuerdame", "acordame", "acuerdate", "avisame", "avisarme", "recordarme", "acuerde", "reminder"]);
 const PROG_GASTO = new Set(["pagar", "pague", "paga", "pago", "gastar", "gaste", "gasta", "comprar", "compre", "compra", "pay", "paid",
   /* El futuro dicho como hecho (ola del punto y el temporizador,
    * puerto 1.3.459): «gastaré 500 el próximo mes» trae el verbo en
    * futuro y su ancla; «spend» es el presente inglés del gasto. */
   "pagare", "gastare", "comprare", "spend"]);
-const PROG_INGRESO = new Set(["entra", "entran", "cobrar", "cobro", "cobre", "recibir", "recibo", "recibe", "depositan", "ingresa", "ingresan", "enters", "receive"]);
+const PROG_INGRESO = new Set(["entra", "entran", "cobrar", "cobro", "cobre", "recibir", "recibo", "recibe", "depositan", "ingresa", "ingresan", "enters", "receive",
+  /* C5 (2026-12-22): «me pagan», «me depositan», «cobraré», «recibiré»
+   * son la paga que entra, nunca un gasto («el viernes me pagan 750»
+   * salía gasto semanal «Pagan»). «get paid» se oye por su bigrama. */
+  "pagan", "pagaran", "depositaran", "cobrare", "recibire", "llega", "llegan"]);
+/** C5: los verbos de futuro dichos como hecho, que con un día suelto
+ * («pagaré 50 de internet el 15») programan una sola vez. */
+const PROG_FUTURO = new Set(["pagare", "gastare", "comprare", "cobrare", "recibire", "pagan", "pagaran", "depositan", "depositaran", "abonare"]);
 /** Salida = todo lo que no es ingreso (el mismo criterio de ask2). */
 function isOut(l: Line): boolean { return !l.kind.startsWith("income"); }
 const CAD_WORDS = new Set(["cada", "mes", "meses", "semana", "semanas", "quincena", "quincenas", "ano", "anos", "dia", "dias", "todos", "todas", "los", "las", "el", "la", "de", "del", "en", "mensual", "semanal", "quincenal", "anual", "monthly", "weekly", "every", "month", "months", "week", "weeks", "on", "the", "of", "a", "al", "por"]);
@@ -2848,7 +2961,17 @@ function cadenceOf(toks: string[]): CadHit | null {
   else if (/(cada|every)\s+(ano|anos|year|years)\b/.test(text) || /\b(anual|yearly)\b/.test(text)) cadence = "yearly";
   let weekday: number | null = null;
   for (const t of toks) if (t in WEEKDAY) { weekday = WEEKDAY[t]; break; }
-  if (weekday !== null && !cadence) cadence = "weekly";
+  /* C5 (2026-12-22; ley del día suelto de Oscar, 2026-12-12: el día
+   * de la semana hereda el marco de la frase): «el viernes» a secas
+   * es UNA vez, el próximo viernes; la repetición pide su marca
+   * («cada viernes», «todos los viernes», «los viernes», «on
+   * fridays»). Antes, todo día de semana salía semanal. */
+  const plural = /\b(los|todos los|on)\s+(lunes|martes|miercoles|jueves|viernes|sabados|domingos|mondays|tuesdays|wednesdays|thursdays|fridays|saturdays|sundays)\b/.test(text) || /\b(mondays|tuesdays|wednesdays|thursdays|fridays|saturdays|sundays|sabados|domingos)\b/.test(text);
+  // El plural cuenta como repetición semanal solo sin multiplicador: «every two
+  // Fridays» no cabe en las cadencias de la casa y se abstiene, como antes.
+  const multiplica = /\b(two|dos|2|other|otro|tres|three|3)\s+(lunes|martes|miercoles|jueves|viernes|sabados|domingos|mondays|tuesdays|wednesdays|thursdays|fridays|saturdays|sundays)\b/.test(text);
+  if (weekday === null && !multiplica) for (const t of toks) { const sing = t.replace(/s$/, ""); if (sing in WEEKDAY && t !== sing) { weekday = WEEKDAY[sing]; break; } }
+  if (weekday !== null && !cadence) cadence = plural ? "weekly" : "once";
   let dayOfMonth: number | null = null;
   const dm = /(?:el dia|el|dia)\s*(\d{1,2})\b/.exec(text);
   if (dm) dayOfMonth = Number(dm[1]);
@@ -2871,6 +2994,15 @@ function firstDateOf(hit: CadHit, today: string): string {
   if (hit.monthDay) {
     const cand = isoOf(y, hit.monthDay.m, hit.monthDay.d);
     return cand >= today ? cand : isoOf(y + 1, hit.monthDay.m, hit.monthDay.d);
+  }
+  if (hit.cadence === "once" && hit.weekday !== null) {
+    const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+    const delta = (hit.weekday - dow + 7) % 7 || 7;
+    return addDaysIso(today, delta);
+  }
+  if (hit.cadence === "once" && hit.dayOfMonth !== null) {
+    const cand = isoOf(y, m, hit.dayOfMonth);
+    return cand >= today ? cand : isoOf(m === 12 ? y + 1 : y, m === 12 ? 1 : m + 1, hit.dayOfMonth);
   }
   if (hit.cadence === "weekly" && hit.weekday !== null) {
     const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
@@ -3084,6 +3216,18 @@ export function parsePrograma(
     if (cadenceOf(toks)) inheritedCad = cadenceOf(toks);
     const anchorDate = !cadenceOf(toks) && !inheritedCad && futureOnce ? anchor.date : null;
     if (!cad && futureOnce) cad = { cadence: "once", dayOfMonth: null, weekday: null, monthDay: null };
+    /* C5 (2026-12-22, contrato 4: la orden con marca de futuro se
+     * programa): el futuro dicho con un día del mes suelto («pagaré 50
+     * de internet el 15») es una sola vez, el próximo día 15. */
+    if (!cad && (toks.some((t) => PROG_FUTURO.has(t)) || tokenize(foldQ(raw)).some((t) => PROG_FUTURO.has(t)))) {
+      const dm0 = /(?:el dia|el|on the)\s*(\d{1,2})(?:st|nd|rd|th)?\b/.exec(clause);
+      if (dm0) cad = { cadence: "once", dayOfMonth: Number(dm0[1]), weekday: null, monthDay: null };
+    }
+    /* C5 · C7 (2026-12-22): el préstamo con una cola de futuro («me
+     * prestó 300 … y se los voy a pagar en dos semanas») no se
+     * programa como gasto: el préstamo es del contrato 7 y su pago
+     * futuro, del contrato 4. La puerta del programa se abstiene. */
+    if (toks.some((t) => PREST_TOK.has(t))) continue;
     const isProg = toks.some((t) => PROG_VERBS.has(t)) || cad !== null;
     if (!isProg) continue;
     /* LA CURA DE LAS 12 · VÍA 1: el movimiento de otro
@@ -3095,16 +3239,36 @@ export function parsePrograma(
     const fence = new Set<number>(anchor.timeToks);
     if (dayM) fence.add(toks.indexOf(dayM[1]));
     const spans = amountSpans(toks, fence, state.settings.display, lang);
-    const op: ProgramaDraft["op"] = toks.some((t) => PROG_INGRESO.has(t)) ? "ingreso" : "gasto";
+    const op: ProgramaDraft["op"] = toks.some((t) => PROG_INGRESO.has(t)) || /\b(get|getting|gets|will get)\s+paid\b/.test(clause) ? "ingreso" : "gasto";
     const used = new Set<number>();
     spans.forEach((s) => { for (let i = s.start; i < s.end; i++) used.add(i); });
     toks.forEach((t, i) => {
       if (used.has(i)) return;
-      if (PROG_VERBS.has(t) || PROG_GASTO.has(t) || PROG_INGRESO.has(t) || CAD_WORDS.has(t) || CUR_WORDS.has(t) || STOP.has(t) || t === "ll" || t === "re" || t === "ve" || (dayM && t === dayM[1]) || (cad.monthDay && (t === String(cad.monthDay.d))) || t in WEEKDAY || MESES_ES.includes(t) || MESES_EN.includes(t) || anchor.timeToks.has(i)) used.add(i);
+      if (PROG_VERBS.has(t) || PROG_GASTO.has(t) || PROG_INGRESO.has(t) || t === "get" || t === "getting" || t === "next" || t === "proximo" || t === "proxima" || t === "se" || t === "que" || t === "acuerde" || t === "ponelo" || t === "ponlo" || t === "para" || CAD_WORDS.has(t) || CUR_WORDS.has(t) || STOP.has(t) || t === "ll" || t === "re" || t === "ve" || (dayM && t === dayM[1]) || (cad.monthDay && (t === String(cad.monthDay.d))) || t in WEEKDAY || MESES_ES.includes(t) || MESES_EN.includes(t) || anchor.timeToks.has(i)) used.add(i);
     });
-    const residual = toks.filter((_, i) => !used.has(i)).join(" ").trim();
+    let residual = toks.filter((_, i) => !used.has(i)).join(" ").trim();
+    /* C5 (2026-12-22): «me pagan 750» sin decir qué: si el libro tiene
+     * UNA sola línea de ingreso fijo (la paga), es esa; con varias o
+     * ninguna, se pregunta como siempre. Lo mío, declarado. */
+    if (!residual && op === "ingreso") {
+      const fijos = new Map<string, string>();
+      for (const mk of [key, prevKeyOf(key)]) for (const l of state.months[mk]?.lines ?? []) if (l.active && l.kind === "income-fixed") fijos.set(foldQ(l.concept), l.concept);
+      if (fijos.size === 1) residual = foldQ([...fijos.values()][0]);
+    }
     if (!residual) { ask = { kind: "ask", missing: "concepto", question: L(lang, "¿Qué es lo que programo? Nómbrame el pago o el ingreso y lo dejo programado.", "What am I scheduling? Name the payment or the income and I'll schedule it.") }; continue; }
-    const filed = filingFor(residual, clause, idx, foodCat);
+    let filed = filingFor(residual, clause, idx, foodCat);
+    /* C5 (2026-12-22): la remesa programada («todos los meses le mando
+     * 170 a mi mamá») se ubica en la línea de remesa del libro para esa
+     * persona, si existe; si no, queda como la ubica la casa. */
+    if (toks.some((t) => SEND_VERBS.has(t))) {
+      const kin = toks.find((t) => KIN_WORDS.has(t));
+      if (kin) {
+        for (const mk of [key, prevKeyOf(key)]) {
+          const l = (state.months[mk]?.lines ?? []).find((x) => x.active && /remesas/.test(x.categoryId) && foldQ(x.concept).split(/[^a-z]+/).includes(kin));
+          if (l) { filed = { concept: l.concept, categoryId: l.categoryId, subId: l.subId }; break; }
+        }
+      }
+    }
     const first = spans[0];
     /* EL ABONO PROGRAMADO (1.3.488, el defecto declarado por la
      * línea del banco tras la 482): la cláusula que nombra una

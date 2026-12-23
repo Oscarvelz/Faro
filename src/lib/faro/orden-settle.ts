@@ -40,6 +40,13 @@ export function applyOrdenDraft(state: LedgerState, order: OrdenDraft): LedgerSt
       });
       return { ...state, months: { ...state.months, [order.monthKey]: { lines } } };
     }
+    case "tope": {
+      // LAS CURAS DEL ASESOR · C6 (2026-12-22): el tope mensual de la
+      // categoría, la misma cifra que budgets.ts lee (capMinor en su
+      // capCurrency). Solo esa categoría cambia.
+      const categories = state.structure.categories.map((c) => (c.id === order.categoryId ? { ...c, capMinor: order.toMinor, capCurrency: order.currency } : c));
+      return { ...state, structure: { ...state.structure, categories } };
+    }
     case "ajuste": {
       const v = order.value;
       switch (order.setting) {

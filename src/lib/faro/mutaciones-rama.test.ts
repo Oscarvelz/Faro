@@ -98,6 +98,10 @@ function sigOrden(r: ReturnType<typeof parseOrden>): string {
     if (o.op === "archivar") return `order:archivar:${o.lineId}`;
     if (o.op === "corregir-monto") return `order:corregir-monto:${o.lineId}:${o.fromMinor}->${o.toMinor}`;
     if (o.op === "corregir-fecha") return `order:corregir-fecha:${o.lineId}:${o.fromDate}->${o.toDate}`;
+    // ENMIENDA DE CANON (1.3.1011): las curas del Asesor de Claude
+    // ensanchan la unión de borradores con la variante «tope» (C6);
+    // la firma la nombra y la rama del ajuste queda estrechada.
+    if (o.op === "tope") return `order:tope:${o.categoryId}:${o.fromMinor}->${o.toMinor}:${o.currency}`;
     return `order:ajuste:${o.setting}:${String(o.value)}`;
   }
   if (r.kind === "found") return `found[${r.hits.map((h) => `${h.where}:${foldQ(h.label)}`).join("|")}]`;
