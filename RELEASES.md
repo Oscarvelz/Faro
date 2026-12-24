@@ -8625,3 +8625,73 @@ de la casa: 7.875 pruebas; fallan solo los tres
 especímenes declarados (captura882, la frontera y
 la YearCard), ninguno de esta cura; tipos en cero.
 Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1039 — EL CORTE SUCESOR DE LA RUTA (confirmar y corregir)
+
+Si dictas un préstamo con su monto, el Asesor te lo
+repite y te pregunta si lo asienta antes de
+guardarlo; si corriges la cifra, la corrección
+manda; y ya responde cuánto te han devuelto y
+cuánto has prestado en total. Es el corte sucesor
+de la ruta del estado dictado, construido contra el
+acta de cierre del examen sellado de la Fase 2, en
+cinco clases: la edad de la sesión la juzga también
+el motor al leer; la corrección enmienda el borrador
+o el acto asentado que coincide en operación y
+entidad, y se sirve con su eco; el dictado con monto
+que abre la sesión nace como borrador y pide su
+confirmación antes de asentarse, con dos cercas
+medidas en el campo y declaradas en el acta (la
+confirmación solo nace al abrir la sesión y exige
+monto presente); el eco en su forma declarada; y las
+especies de frío de la familia del estado del
+préstamo: lo devuelto de los préstamos dados, el
+total prestado y el pagado impersonal con referente.
+Medida del Constructor: baterías 37 de 37 en corrida
+conjunta, desarrollo 40 de 40 en corrección y 40 de
+40 en confirmación, par de campo 48 distintas con 0
+pérdidas (38 confirmaciones, 4 de frío, 6 hijas de lo
+más reciente); par total sin hilo 161 distintas. Las
+4 pérdidas paradas del pegamento (C4235, C4376,
+C4857, C4384) quedan nombradas para su propio
+frente; el pegamento no se tocó. Composición en
+Canon por fusión de tres vías contra el árbol de la
+Fase 4 curada, multiconjunto exacto y el enhebrado
+de la capa Casa intacto; grupo de la casa 90 de 90 y
+tipos en cero, sin enmiendas de Canon.
+Corrida de la casa: 7.897 pruebas (la corrida murió en el chunk 06 por un reinicio y se retomó en la misma copia); fallan solo los tres especímenes declarados (captura882, la frontera y la YearCard), ninguno de este corte; tipos en cero.
+Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1041 — PAGAR CON LA TARJETA NO ES PAGAR LA TARJETA
+
+Cura del hallazgo grave que quedó abierto en la
+1.3.1011 (el más grave de la segunda ronda de
+Claude, el agente): «pagué 40 de uber con la visa»
+asentaba un abono de $40 a la tarjeta Visa, el
+gasto de Uber se perdía y el pago a la tarjeta
+nunca ocurrió; la misma forma en inglés caía
+igual. El mecanismo, medido de primera mano sobre
+el código vivo: la puerta del abono (cardClause en
+relato.ts) ya traía la cerca del medio para la
+palabra genérica («con la tarjeta» sigue siendo
+gasto), pero cuando la tarjeta se nombra por su
+nombre la cerca nunca corría y la puerta resolvía
+la tarjeta nombrada como objeto del pago. La
+enmienda (declarada en el código con su comentario
+fechado) extiende la misma cerca al token que
+nombra la tarjeta resuelta (su nombre, su red o
+sus últimos 4): precedido de «con»/«with» a una o
+dos palabras, la tarjeta es el medio y manda la
+cláusula simple. Los abonos verdaderos quedan
+intactos («le pagué 40 a la visa», «pagué 40 de
+la visa», «deposité 200 a la tarjeta visa» siguen
+siendo abono, fijados en la batería nueva
+captura1041). Forma observada y declarada: el
+gasto se asienta con el medio en el concepto
+(«Uber visa»), la misma forma que la casa ya
+producía con «gasté 40 en uber con la visa»; el
+gasto existe y su eco lo muestra para corregirlo.
+Grupo de la familia del relato: 576 de 576, tipos
+en cero.
+Corrida de la casa: 7.901 pruebas (la corrida murió dos veces por reinicios y se retomó en la misma copia); tipos en cero; fallos: los tres especímenes parados (captura882, la frontera, la YearCard), tres del chunk 06 que quedan en adjudicación de Canon (ayudas breves, mayúsculas en superficies, captura 962) y cuatro de la ola 1040 de Inspiration, tres de ellos curados por su mano en la 1042. Esta ola viajó publicada dentro de la 1.3.1042 de Inspiration, que la tomó completa del árbol bajo el protocolo de publicación.
+Novedades: nota menor con el tema del Asesor.
