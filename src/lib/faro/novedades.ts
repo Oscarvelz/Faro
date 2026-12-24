@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1037",
+    date: "2026-12-24",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "La memoria de la conversación corta a su hora",
+      en: "The conversation's memory ends on time",
+    },
+    points: {
+      es: [
+        "Lo que el Asesor recuerda de lo que acabas de dictar dura lo que dura la conversación: si pasa más de media hora en silencio, esa memoria se cierra al llegar tu siguiente pregunta y nada se responde de un dictado ya viejo.",
+      ],
+      en: [
+        "What the Advisor remembers from what you just dictated lasts as long as the conversation does: after more than half an hour of silence, that memory closes when your next question arrives and nothing is answered from an old dictation.",
+      ],
+    },
+  },
+  {
     version: "1.3.1036",
     date: "2026-12-24",
     level: "menor",

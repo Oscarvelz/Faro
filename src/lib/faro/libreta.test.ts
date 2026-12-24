@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { answerBankQuestion } from "./ask2";
-import { aplicarTurno, sesionVacia, type SesionHilo } from "./libreta";
+import { alPreguntar, aplicarTurno, sesionVacia, type SesionHilo } from "./libreta";
 import { makeNamer } from "./defaults";
 import { HOY_PRUEBA, KEY_PRUEBA, libroPrueba } from "./libro-prueba";
 
@@ -85,4 +85,32 @@ test("la ley de edad: pasada la frontera, el acto ya no responde", () => {
   hilo = aplicarTurno(hilo, "cuanto fue", "2026-11-28T12:45:00.000Z");
   const r = answerBankQuestion(state, KEY_PRUEBA, "es", names, "cuanto fue", ctx as any, HOY_PRUEBA, undefined, undefined, [], null, null, undefined, hilo);
   assert.equal(r.kind, "unknown");
+});
+
+test("la edad se juzga al preguntar: tras 45 minutos la primera pregunta no toca el acto", () => {
+  /* La sonda del Juez ❄️: sin el juicio al preguntar, la
+   * primera pregunta tras el silencio se serviría del acto
+   * una vez, porque aplicarTurno corre tras la respuesta.
+   * Orden real del cableado: alPreguntar antes de
+   * preguntar, aplicarTurno después de responder. */
+  const state = libroPrueba();
+  const names = makeNamer(state.structure, "es");
+  const ctx = { ledger: state, lang: "es", today: HOY_PRUEBA, display: "USD" as const, makeId: () => "q1", now: `${HOY_PRUEBA}T12:00:00.000Z` };
+  let hilo: SesionHilo = sesionVacia();
+  hilo = aplicarTurno(hilo, "le preste 300 a mi hermano el martes", "2026-11-28T12:00:00.000Z");
+  hilo = alPreguntar(hilo, "2026-11-28T12:45:00.000Z");
+  const r = answerBankQuestion(state, KEY_PRUEBA, "es", names, "cuanto me ha devuelto", ctx as any, HOY_PRUEBA, undefined, undefined, [], null, null, undefined, hilo);
+  assert.ok(!(r.kind === "answer" && r.verdict.includes("Del préstamo a tu hermano")), "con alPreguntar la sesión expirada no sirve el acto");
+});
+
+test("el eco en inglés no carga la preposición en el nombre", () => {
+  /* La segunda sonda del Juez ❄️: «i lent 200 to my brother
+   * on tuesday» daba «From the loan to your brother on from
+   * tuesday». */
+  const r = cadena(["i lent 200 to my brother on tuesday", "how much has he paid me back"], "en");
+  assert.equal(r.kind, "answer");
+  if (r.kind === "answer") {
+    assert.match(r.verdict, /brother/, "el eco nombra al hermano");
+    assert.doesNotMatch(r.verdict, /brother on\b/, "sin la preposición tragada");
+  }
 });

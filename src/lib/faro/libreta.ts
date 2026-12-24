@@ -81,7 +81,7 @@ function personaEn(f: string): { clave: string; texto: string } | undefined {
   if (!m) return undefined;
   const clave = PERSONAS_CLAVE[m[1]];
   if (!clave) return undefined;
-  const texto = m[2] && !DIAS_SEMANA.includes(m[2]) && !/^(el|la|los|las)$/.test(m[2]) ? `${m[1]} ${m[2]}` : m[1];
+  const texto = m[2] && !DIAS_SEMANA.includes(m[2]) && !/^(el|la|los|las|on|in|at|the|a|an|from|to|of)$/.test(m[2]) ? `${m[1]} ${m[2]}` : m[1];
   return { clave, texto };
 }
 
@@ -152,6 +152,19 @@ export function esCancelacion(raw: string): boolean {
  * pila cuando la persona sigue adelante: para leer, el acto
  * está; escribir el libro sigue siendo de la casa) y la
  * pregunta pendiente que se guarda o se completa. */
+/* La ley de edad se aplica TAMBIÉN al preguntar, antes de
+ * que el motor lea la sesión: la muerte por tiempo no puede
+ * esperar a aplicarTurno (que corre tras la respuesta),
+ * porque la primera pregunta tras un silencio largo se
+ * serviría del acto una vez con la sesión aún no cruzada.
+ * Orden del cableado: alPreguntar antes de preguntar,
+ * aplicarTurno después de responder. */
+export function alPreguntar(s: SesionHilo, ahoraIso: string): SesionHilo {
+  if (!s.ultimoTurnoEn) return s;
+  const gap = (Date.parse(ahoraIso) - Date.parse(s.ultimoTurnoEn)) / 60000;
+  return Number.isFinite(gap) && gap > FRONTERA_MIN ? sesionVacia() : s;
+}
+
 export function aplicarTurno(s: SesionHilo, raw: string, ahoraIso: string, opts?: { respondido?: boolean }): SesionHilo {
   const out: SesionHilo = { version: 1, actos: [...s.actos], borrador: s.borrador, preguntaPendiente: s.preguntaPendiente, ultimoTurnoEn: ahoraIso };
   if (s.ultimoTurnoEn) {
