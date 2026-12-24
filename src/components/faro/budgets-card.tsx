@@ -30,7 +30,7 @@ const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
  * tarjeta NACE solo si hay al menos un tope fijado: sin topes no hay
  * tarjeta ni pliegue.
  */
-export function BudgetRows({ rows, lang, names, total, card, partsOf }: { rows: BudgetFigure[]; lang: Lang; names: { cat: (id: string) => string }; total?: number; card?: boolean; partsOf?: Map<string, EnvelopeFigure> }) {
+export function BudgetRows({ rows, lang, names, total, card, plates, partsOf }: { rows: BudgetFigure[]; lang: Lang; names: { cat: (id: string) => string }; total?: number; card?: boolean; plates?: boolean; partsOf?: Map<string, EnvelopeFigure> }) {
   /* Con UN solo presupuesto en el libro, la cifra se dice «Quedan»,
    * sin el «te» (Oscar, 2026-12-20): el «te» es para el total de
    * varios. La misma palabra manda en la fila y en la cabeza. */
@@ -89,7 +89,7 @@ export function BudgetRows({ rows, lang, names, total, card, partsOf }: { rows: 
         return (
           <div key={f.cat.id} className={`bud-row${card ? " is-card" : ""}`} data-anchor="budgets-row" style={{ ["--rowc" as string]: color }}>
             <div className="bud-top">
-              {card ? <PiecePlate small color={color} icon={namedIconFor(f.cat)} /> : <span className="bud-dot" style={{ background: color }} aria-hidden />}
+              {card || plates ? <PiecePlate small color={color} icon={namedIconFor(f.cat)} /> : <span className="bud-dot" style={{ background: color }} aria-hidden />}
               {/* UNA sola ayuda por fila. En la tarjeta de la chip la
                   ayuda de la fila es SU tema («presupuesto-fila», el
                   área de la categoría), no el texto de la cabecera

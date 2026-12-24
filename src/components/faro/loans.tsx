@@ -6,7 +6,8 @@
  */
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Note } from "./finish";
-import { ChevronDown, Landmark, Plus } from "lucide-react";
+import { ChevronDown, CreditCard, Landmark, Plus } from "lucide-react";
+import { hueForId, initials } from "./people";
 import { useFaro } from "./provider";
 import { FieldTip } from "./ui";
 import { Hint } from "./hint";
@@ -641,8 +642,8 @@ export function LoansStudy() {
   const cardSum = cardTotals(ledger);
   // 1.3.107: cards are loans too: they join the rows and the pending total.
   const rows = ledger ? [
-    ...loansOf(ledger).filter((l) => !l.archived).map((l) => ({ id: l.id, name: l.lender, left: convertMinor(loanState(ledger, l).left, l.currency, display, rate) })),
-    ...cardsOf(ledger).map((c) => ({ id: c.id, name: c.name, left: convertMinor(cardFigures(ledger, c).balance, c.currency, display, rate) })).filter((r) => r.left > 0),
+    ...loansOf(ledger).filter((l) => !l.archived).map((l) => ({ id: l.id, name: l.lender, left: convertMinor(loanState(ledger, l).left, l.currency, display, rate), card: false })),
+    ...cardsOf(ledger).map((c) => ({ id: c.id, name: c.name, left: convertMinor(cardFigures(ledger, c).balance, c.currency, display, rate), card: true })).filter((r) => r.left > 0),
   ].sort((a, b) => b.left - a.left).slice(0, 6) : [];
   const peak = Math.max(...rows.map((r) => r.left), 1);
   const whole = Math.max(sums.paid + sums.left, 1);
@@ -662,8 +663,8 @@ export function LoansStudy() {
         {interestPaidTotal(ledger) > 0 ? <div><em>{t("cobro.loan.intpaid")}</em><strong className="num">{fmt(interestPaidTotal(ledger))}</strong></div> : null}
       </div>
       {rows.map((r) => (
-        <div key={r.id} className="share">
-          <span className="share-name">{r.name}</span>
+        <div key={r.id} className="share has-pic" style={{ ["--acc" as string]: r.card ? "#8b6fd8" : hueForId(r.id) }}>
+          <span className="share-name"><span className="share-pic" aria-hidden>{r.card ? <CreditCard /> : initials(r.name)}</span>{r.name}</span>
           <span className="num">{fmt(r.left)}</span>
           <div className="bar-track"><div className="bar-fill tone-4" style={{ width: `${Math.max(r.left > 0 ? 6 : 0, (r.left / peak) * 100)}%` }} /></div>
         </div>

@@ -1,7 +1,7 @@
 import "./panorama.css";
 import { Note } from "./finish";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { ArrowDownRight, ArrowLeftRight, ArrowUpRight, CalendarClock, CalendarRange, ChevronDown, ChevronRight, CircleHelp, Eye, HeartPulse, Hourglass, LayoutGrid, Lightbulb, Scale, Sparkles, X } from "lucide-react";
+import { Anchor, ArrowDownRight, ArrowLeftRight, ArrowUpRight, CalendarClock, CalendarRange, ChevronDown, ChevronRight, CircleHelp, CreditCard, Eye, HeartPulse, Hourglass, LayoutGrid, Lightbulb, Receipt, Scale, Shield, Sparkles, Wallet, X } from "lucide-react";
 import { useLayer } from "@/lib/manual/back";
 import { useFaro } from "@/components/faro/provider";
 import { readCoach, SCORE_WEIGHTS, type Coach, type CoachLine, type Pillar, type Tone } from "@/lib/faro/coach";
@@ -647,10 +647,25 @@ export function AgendaCard({ coach }: { coach: Coach }) {
   );
 }
 
+// Cada pilar con su cara (Oscar, 2026-12-23): su icono por factor,
+// un solo color para todos, el cian de la casa, el mismo de la
+// placa de la cabecera y de las barras llenas. El factor sin datos
+// queda en pizarra, y se enciende en cian cuando ya tiene datos.
+// (La cerdita salió: Ahorro lleva la billetera, mínima, de la casa.)
+const PILLAR_ICON: Record<string, typeof Receipt> = {
+  spend: Receipt,
+  save: Wallet,
+  debt: CreditCard,
+  cushion: Shield,
+  steady: Anchor,
+};
+
 function PillarRow({ pillar, open, onToggle }: { pillar: Pillar; open: boolean; onToggle: () => void }) {
+  const Icon = PILLAR_ICON[pillar.id] ?? Receipt;
   return (
     <div className={`pano-pillar${open ? " is-open" : ""}`}>
       <button type="button" aria-expanded={open} onClick={onToggle}>
+        <span className="pano-pillar-pic" style={{ ["--acc" as string]: pillar.value === "—" ? "var(--muted)" : "var(--accent)" }} aria-hidden><Icon /></span>
         <span className="pano-pillar-name">{pillar.label}</span>
         <span className="pano-pillar-track"><b className={`is-${pillar.tone}`} style={{ width: `${pillar.score}%`, background: toneVar[pillar.tone] }} /></span>
         <span className="pano-pillar-val">{pillar.value}</span>

@@ -5,6 +5,7 @@ import type { CashSankey, StudyBoard } from "@/lib/faro/engine";
 import { Hint } from "./hint";
 import { useFaro } from "./provider";
 import { swapVisible, visibleOrder } from "@/lib/faro/studyorder";
+import { PiecePlate } from "./fit-pick";
 
 /** Each Estudio card's manual topic: its (?) sits on the card's own title line. */
 const FOLD_TOPIC: Record<string, string> = {
@@ -584,7 +585,7 @@ export function StatFold({ id, children }: { id: string; children: ReactNode }) 
 }
 
 type Point = { key: string; label: string; income: number; expense: number };
-type Slice = { id: string; name: string; value: number; minor: number; color: string };
+type Slice = { id: string; name: string; value: number; minor: number; color: string; icon?: string };
 type Detail = { id: string; title: string; amount: string };
 
 function pathFrom(values: Array<number | null>, x: (i: number) => number, y: (n: number) => number) {
@@ -1225,7 +1226,7 @@ export function StudyCharts({
           return (
             <button key={s.id} type="button" className={`share ${on ? "is-on" : ""}`} aria-pressed={on} onClick={() => onPick(s.id)}>
               <span className="share-name">
-                <i className="sw" style={{ background: s.color }} />
+                {s.icon ? <PiecePlate small color={s.color} icon={s.icon} /> : <i className="sw" style={{ background: s.color }} />}
                 {s.name}
               </span>
               <span className="num">{minorTotal > 0 ? `${Math.round((s.minor / minorTotal) * 100)}%` : "—"} · {money(s.minor)}</span>
@@ -1240,7 +1241,10 @@ export function StudyCharts({
           <div className="where-top">
             <h3>{copy.top}</h3>
             {board.top.map((row) => (
-              <p key={row.name}><span>{row.name}</span><strong className="num">{money(row.minor)}</strong></p>
+              <div key={row.name} className="where-top-row">
+                <p><span>{row.name}</span><strong className="num">{money(row.minor)}</strong></p>
+                <div className="bar-track"><div className="bar-fill" style={{ width: `${Math.max(4, (row.minor / topMax) * 100)}%`, background: "var(--accent)" }} /></div>
+              </div>
             ))}
             {copy.topMore ? <p className="otros-note">{copy.topMore}</p> : null}
           </div>

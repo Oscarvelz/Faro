@@ -50,6 +50,30 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1033",
+    date: "2026-12-23",
+    level: "grande",
+    topic: "estudio",
+    title: {
+      es: "El Estudio se lee con iconos",
+      en: "The Study reads with icons",
+    },
+    points: {
+      es: [
+        "Ganancias: cada fuente de ingreso lleva su propio icono y su color según de dónde viene el dinero, con su parte del total junto al nombre y el importe a la derecha.",
+        "La salud de tu dinero, lo que te deben, tus préstamos y el año muestran ahora un icono en cada fila, con el color de su rubro o de su persona.",
+        "Presupuestos se presenta en su tarjeta completa: cada presupuesto con su icono, su barra y sus tres cifras, llevas, tope y te quedan.",
+        "En «En qué se va el gasto», cada rubro lleva su icono y las líneas más grandes muestran su peso con una barra.",
+      ],
+      en: [
+        "Earnings: every income source now carries its own icon and color for where the money comes from, with its share of the total beside its name and the amount on the right.",
+        "Your money health, what you are owed, your loans and the year now show an icon on every row, in the color of its category or its person.",
+        "Budgets now appears in its full card: each budget with its icon, its bar and its three figures, spent, cap and left.",
+        "In “Where the money goes”, each category carries its icon and the biggest lines show their weight with a bar.",
+      ],
+    },
+  },
+  {
     version: "1.3.1032",
     date: "2026-12-23",
     level: "menor",

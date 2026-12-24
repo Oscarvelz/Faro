@@ -2,20 +2,27 @@
 .ea-study { container-type: inline-size; --ea: #2f8f86; --ea-ink: color-mix(in oklab, #2f8f86 80%, var(--fg)); }
 html:is([data-theme="ion-noche"], [data-theme="oscuro"], [data-theme="oled"], [data-theme="tinta"], [data-theme="humo"], [data-theme="bosque"], [data-theme="oceano"], [data-theme="naturaleza"], [data-theme="sunset"], [data-theme="ion"], [data-theme="cyberpunk"]) .ea-study { --ea: #4cc2b4; --ea-ink: #6fd3c6; }
 html[data-theme="tron"] .ea-study { --ea: #3fd6f5; --ea-ink: #3fd6f5; }
-.ea-pic { color: var(--ea-ink); background: color-mix(in oklab, var(--ea) 14%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ea) 26%, transparent); }
-html[data-theme="tron"] .ea-pic { color: #3fd6f5; }
-.ea-bars li { --pp: color-mix(in oklab, var(--ea) 55%, var(--muted)); }
-.ea-bars li[data-src="rewards"] { --pp: var(--ea); }
-.ea-bars li[data-src="other"] { --pp: color-mix(in oklab, var(--fg) 30%, transparent); }
-.ea-name { display: inline-flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; overflow-wrap: normal; font-size: min(.94rem, 4.4cqi); }
-.ea-name svg { width: 14px; height: 14px; color: var(--ea-ink); flex: none; }
-.ea-bars li[data-src="rewards"] .ea-name, .ea-bars li[data-src="rewards"] b { color: var(--ea-ink); }
-.ea-bars b { font-size: min(.94rem, 4.4cqi); }
-.ea-bars li { grid-template-columns: minmax(0, 1fr) auto; }
-.ea-bars li i { grid-column: 1; align-self: center; }
-.ea-pct { grid-column: 2; justify-self: end; font-size: min(.74rem, 3.5cqi); color: var(--muted); line-height: 1; }
-html[data-theme="tron"] .ea-bars b { color: #3fd6f5; text-shadow: 0 0 10px rgb(63 214 245 / 30%); }
-html[data-theme="tron"] .ea-bars li[data-src="other"] i { background: linear-gradient(90deg, rgb(63 214 245 / 45%) calc(var(--w) * 100%), rgb(63 214 245 / 10%) 0); }
+/* Las fuentes como filas propias (mockup que Oscar trajo,
+   2026-12-23): cada fuente su tarjeta con su icono en placa, su
+   color, su pastilla de porcentaje junto al nombre, el importe a
+   la derecha y su barra debajo. El héroe queda limpio. */
+.ea-study { --ea-gold: #b97e14; }
+html:is([data-theme="ion-noche"], [data-theme="oscuro"], [data-theme="oled"], [data-theme="tinta"], [data-theme="humo"], [data-theme="bosque"], [data-theme="oceano"], [data-theme="naturaleza"], [data-theme="sunset"], [data-theme="ion"], [data-theme="cyberpunk"]) .ea-study { --ea-gold: #e8a838; }
+html[data-theme="tron"] .ea-study { --ea-gold: #f5b942; }
+.ea-srcs { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.ea-src { --acc: var(--ea); display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; grid-template-areas: "pic main amt" "pic bar bar"; column-gap: 8px; row-gap: 7px; align-items: center; padding: 9px 11px; border-radius: 14px; background: color-mix(in oklab, var(--acc) 5%, var(--surface)); border: 1px solid color-mix(in oklab, var(--acc) 18%, transparent); }
+.ea-src[data-kind="abonos"] { --acc: var(--ea-gold); }
+.ea-src-pic { grid-area: pic; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; color: var(--acc); background: color-mix(in oklab, var(--acc) 14%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--acc) 30%, transparent); }
+.ea-src-pic svg { width: 19px; height: 19px; }
+.ea-src-main { grid-area: main; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ea-src-name { font-weight: 650; font-size: min(.88rem, 4.15cqi); letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ea-src-pct { flex: none; font-size: min(.7rem, 3.3cqi); font-weight: 650; color: var(--acc); background: color-mix(in oklab, var(--acc) 14%, transparent); border: 1px solid color-mix(in oklab, var(--acc) 35%, transparent); padding: 2px 7px; border-radius: 999px; line-height: 1.35; }
+.ea-src-amt { grid-area: amt; font-size: min(.98rem, 4.6cqi); }
+.ea-src[data-kind="abonos"] .ea-src-amt { color: var(--ea-gold); }
+.ea-src-bar { grid-area: bar; display: block; height: 6px; border-radius: 999px; background: color-mix(in oklab, var(--acc) 16%, transparent); overflow: hidden; }
+.ea-src-bar u { display: block; height: 100%; width: calc(var(--w) * 100%); border-radius: 999px; background: var(--acc); }
+html[data-theme="tron"] .ea-src { border-radius: 12px; }
+html[data-theme="tron"] .ea-src-bar u { box-shadow: 0 0 8px color-mix(in oklab, var(--acc) 60%, transparent); }
 .ea-rw { display: grid; gap: 6px; margin-top: 14px; padding: 10px 12px; border-radius: 14px; background: color-mix(in oklab, var(--ea) 8%, transparent); border: 1px solid color-mix(in oklab, var(--ea) 24%, transparent); }
 html[data-theme="tron"] .ea-rw { border-radius: 9px; background: rgba(17, 22, 25, .95); border-color: rgba(63, 214, 245, .3); box-shadow: 0 0 12px -6px rgba(63, 214, 245, .6); }
 .ea-rw p { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; white-space: nowrap; }

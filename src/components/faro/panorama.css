@@ -52,6 +52,7 @@
 .stat-head.band-head { align-items: center; justify-content: flex-start; }
 .stat-head.band-head .hist-nav { margin-left: auto; }
 .stat-fold > .card > .band-head { padding-right: 56px; }
+.pw-band { display: flex; align-items: center; gap: 12px; }
 /* La línea que habla justo bajo la banda respira: pegada al borde de la
    cabecera se veía sin aire (marca de Oscar, 2026-12-23). El margen de la
    línea misma se apaga en esta fila para que el icono y el texto sigan
@@ -94,6 +95,7 @@
 .pano-kicker { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--muted); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
 .pano-kicker svg { width: 13px; height: 13px; color: var(--accent); }
 .pano-lead { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+
 .pano-lead-row { display: flex; gap: 8px; align-items: flex-start; }
 .pano-lead-row.is-rule .pano-lead { font-size: 0.88rem; }
 .pano-lead-sub { margin: 3px 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--muted); opacity: .85; }
@@ -266,14 +268,16 @@
 .pano-health { display: grid; gap: 10px; }
 .pano-pillars { display: grid; }
 .pano-pillar + .pano-pillar { border-top: 1px solid var(--line); }
-.pano-pillar > button { width: 100%; min-height: 50px; display: grid; grid-template-columns: 86px minmax(0, 1fr) 16px; grid-template-areas: "name track chev" "name val chev"; gap: 2px 10px; align-items: center; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
+.pano-pillar > button { width: 100%; min-height: 50px; display: grid; grid-template-areas: "pic name track chev" "pic name val chev"; gap: 2px 10px; align-items: center; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
+.pano-pillar-pic { grid-area: pic; width: 30px; height: 30px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; color: var(--acc, var(--muted)); background: color-mix(in oklab, var(--acc, var(--muted)) 13%, transparent); border: 1px solid color-mix(in oklab, var(--acc, var(--muted)) 45%, transparent); }
+.pano-pillar-pic svg { width: 17px; height: 17px; }
 .pano-pillar-name { grid-area: name; font-weight: 600; font-size: 0.9rem; }
 .pano-pillar-track { grid-area: track; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
 .pano-pillar-track b { display: block; height: 100%; border-radius: 999px; animation: pano-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards; transform-origin: left; }
 .pano-pillar-val { grid-area: val; font-size: 0.76rem; color: var(--muted); }
 .pano-pillar > button svg { grid-area: chev; width: 16px; height: 16px; color: var(--faint); transition: transform 0.2s; }
 .pano-pillar.is-open > button svg { transform: rotate(180deg); }
-.pano-pillar-more { display: grid; gap: 6px; padding: 0 0 12px; animation: pano-in 0.2s ease both; }
+.pano-pillar-more { display: grid; gap: 6px; padding: 0 0 12px 40px; animation: pano-in 0.2s ease both; }
 .pano-pillar-more p { margin: 0; font-size: 0.88rem; line-height: 1.45; }
 .pano-tip { color: var(--muted); font-size: 0.82rem !important; }
 
@@ -416,13 +420,13 @@
 
 /* Checks rows (Nov 3): the label column is as wide as the longest label (subgrid keeps every track aligned),
    so "Estabilidad" never runs into its bar. With large text in a narrow box the meta line goes under the label. */
-.pano-pillars { container-type: inline-size; grid-template-columns: minmax(86px, max-content) minmax(0, 1fr) 16px; column-gap: 10px; }
+.pano-pillars { container-type: inline-size; grid-template-columns: 30px minmax(86px, max-content) minmax(0, 1fr) 16px; column-gap: 10px; }
 .pano-pillar { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
 .pano-pillar > button { grid-column: 1 / -1; grid-template-columns: subgrid; }
 .pano-pillar-more { grid-column: 1 / -1; }
 .pano-pillar-name { min-width: 0; }
 @container (max-width: 17em) {
   .pano-pillar { grid-template-columns: minmax(0, 1fr); }
-  .pano-pillar > button { grid-template-columns: minmax(0, 1fr) 16px; grid-template-areas: "name chev" "track chev" "val chev"; row-gap: 4px; padding: 8px 0; }
+  .pano-pillar > button { grid-template-columns: 30px minmax(0, 1fr) 16px; grid-template-areas: "pic name chev" "pic track chev" "pic val chev"; row-gap: 4px; padding: 8px 0; }
 }
 .pano-due-list li svg.pano-due-mark { width: 18px; height: 18px; border-radius: 5px; color: inherit; }

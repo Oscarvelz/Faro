@@ -6,7 +6,7 @@ import { fontsSettled } from "./measure-lane";
 import { Hint } from "./hint";
 import "./earnings.css";
 import { useLayoutEffect, useRef } from "react";
-import { HandCoins, Star } from "lucide-react";
+import { Briefcase, CircleDollarSign, Coins, Gift, HandCoins, House, Inbox, Landmark, Star, Store, TrendingUp } from "lucide-react";
 import { shortName } from "./cards";
 import { useFaro } from "./provider";
 import { Head } from "./panorama";
@@ -14,6 +14,31 @@ import { CardArt } from "./card-art";
 import { earningsBySource } from "@/lib/faro/earnings";
 
 const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
+
+// Cada fuente con su identidad (Oscar, 2026-12-23): su icono y su
+// color según de dónde viene el dinero, para que una lista con
+// entradas de muchos lados no se vea repetida ni genérica. Las
+// clases conocidas calzan por el nombre de la fuente, en las dos
+// lenguas; lo que no calza rota por colores de reserva con la
+// moneda por cara, así dos fuentes distintas nunca comparten cara
+// ni color dentro de la misma lista.
+type SrcKind = { kind: string; Icon: typeof Briefcase; acc: string };
+const KIND_RULES: { re: RegExp; kind: string; Icon: typeof Briefcase; acc: string }[] = [
+  { re: /salario|sueldo|nomina|trabajo|empleo|salary|payroll|wage/, kind: "work", Icon: Briefcase, acc: "var(--ea)" },
+  { re: /pension|jubil|retiro|seguro social|social security/, kind: "pension", Icon: Landmark, acc: "#43b581" },
+  { re: /renta|alquiler|arrend|rent/, kind: "rent", Icon: House, acc: "#e07840" },
+  { re: /venta|negocio|tienda|puesto|sales|business|store|shop/, kind: "sales", Icon: Store, acc: "#e06c9f" },
+  { re: /interes|interest|dividendo|dividend|rendimiento/, kind: "yield", Icon: TrendingUp, acc: "#5b9bd5" },
+  { re: /regalo|gift|donac/, kind: "gift", Icon: Gift, acc: "#e35d6a" },
+];
+const SPARE_ACCS = ["#4ac2c2", "#a8c256", "#d9734f", "#6f7bd8"];
+function kindOf(s: { id: string; rewards?: boolean }, spare: number): SrcKind {
+  if (s.rewards) return { kind: "rewards", Icon: Star, acc: "#8b6fd8" };
+  if (s.id === "lent") return { kind: "abonos", Icon: Inbox, acc: "var(--ea-gold)" };
+  if (s.id === "otros") return { kind: "other", Icon: CircleDollarSign, acc: "#8fa3b8" };
+  for (const r of KIND_RULES) if (r.re.test(s.id)) return { kind: r.kind, Icon: r.Icon, acc: r.acc };
+  return { kind: "misc", Icon: Coins, acc: SPARE_ACCS[spare % SPARE_ACCS.length] };
+}
 
 export function hasEarnings(state: Parameters<typeof earningsBySource>[0], year: number) {
   return earningsBySource(state, year).total > 0;
@@ -45,26 +70,32 @@ export function EarningsStudy() {
     <section ref={box} className="card pano-card ea-study" data-section="time" data-anchor="study-earnings">
       <Head icon={<HandCoins />} kicker={L(lang, `Ganancias\u00a0·\u00a0${ui.year}`, `Earnings\u00a0·\u00a0${ui.year}`)} title={L(lang, "De dónde viene tu dinero", "Where your money comes from")} topic="estudio-ganancias" />
       <div className="pp-hero is-study ea-hero">
-        {/* El icono subió a la cabecera, junto a su título (Oscar,
-            2026-12-23), y la placa junto a la cifra salió entera:
-            el héroe es la cifra a lo ancho, sin dibujo, porque el
-            año mes a mes ya lo dibuja «Entra, sale y queda» con sus
-            barras y su línea, mejor que cualquier copia aquí. */}
+        {/* El icono vive en la cabecera, junto a su título, y el
+            héroe queda limpio: la vida de la tarjeta está en las
+            filas de las fuentes (mockup que Oscar trajo,
+            2026-12-23). */}
         <div className="pp-hero-text">
           <em>{L(lang, "Entró en el año", "Came in this year")}</em>
           <strong className="num">{fmt(e.total)}</strong>
           {e.rewards.minor > 0 ? <span>{L(lang, `${pct(e.rewards.minor)} vino de tus tarjetas`, `${pct(e.rewards.minor)} came from your cards`)}</span> : null}
         </div>
       </div>
-      <ul className="pp-bars ea-bars">
-        {e.sources.map((s) => (
-          <li key={s.id} data-src={s.rewards ? "rewards" : s.id === "otros" ? "other" : undefined} style={{ ["--w" as string]: String(Math.max(0.04, s.minor / top)) }}>
-            <span className="pp-bar-name ea-name">{s.rewards ? <Star aria-hidden /> : null}{s.name}</span>
-            <b className="num">{fmt(s.minor)}</b>
-            <i aria-hidden />
-            <small className="num ea-pct">{pct(s.minor)}</small>
-          </li>
-        ))}
+      <ul className="ea-srcs">
+        {(() => {
+          let spare = 0;
+          return e.sources.map((s) => {
+            const k = kindOf(s, spare);
+            if (k.kind === "misc") spare += 1;
+            return (
+              <li key={s.id} className="ea-src" data-kind={k.kind} style={{ ["--w" as string]: String(Math.max(0.04, s.minor / top)), ["--acc" as string]: k.acc }}>
+                <span className="ea-src-pic" aria-hidden><k.Icon /></span>
+                <span className="ea-src-main"><span className="ea-src-name">{s.name}</span><span className="ea-src-pct num">{pct(s.minor)}</span></span>
+                <b className="num ea-src-amt">{fmt(s.minor)}</b>
+                <i className="ea-src-bar" aria-hidden><u /></i>
+              </li>
+            );
+          });
+        })()}
       </ul>
       {e.rewards.minor > 0 ? (
         <div className="ea-rw" data-anchor="study-earnings-rewards">

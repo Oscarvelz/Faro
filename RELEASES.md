@@ -8364,3 +8364,83 @@ descartadas por Oscar una a una, la última por redundante).
 earnings.ts no cambia; de earnings.tsx solo se mueven la línea
 del Head y la de la placa, con el fontsSettled de Canon
 intacto. Novedades: nota grande con el tema de Estudio.
+
+## 1.3.1032 — EL TOTAL RECIBIDO Y EL BRUTO (tercer corte de la cuenta-origen)
+
+El Asesor ya dice con franqueza cuando un total no se
+puede saber. La forma «recibido» del estado del
+préstamo y su hija de lo depositado; la hija del total
+tras la madre del rastro del sueldo; la puerta del
+total de una fuente (asiento 0c-8e) sirve la falta del
+total de una fuente sin líneas de ingreso, con su
+hija, y la hija del bruto sirve la falta con el sueldo
+anotado como entró ($1.150 por pago, $2.300 el mes en
+el libro de prueba): el libro no guarda descuentos ni
+montos brutos. Acta del asiento:
+traslado/integracion/total-recibido/ACTA-ASIENTO-TOTAL-RECIBIDO.md.
+Su medida: batería 11 de 11 y par de campo 40
+distintas, todas ganancia; el Corredor cerró su medida
+con su par en 34 distintas, las 34 ganancia (acta en
+custodia-total-recibido).
+
+La composición en Canon fue por fusión de tres vías
+contra el árbol del estado del préstamo, con la copia
+de mi cerca de la 1012 retirada de su ask2 antes de
+fundir (la cerca vive una sola vez) y mi cerca del
+interés de la 1.3.1028 conservada en su forma de Canon
+(el único conflicto de la fusión fue el comentario de
+esa cerca; el código es el mismo). ENMIENDA DE CANON
+declarada: tres cercas de remesa de su batería medían
+contra un árbol sin la puerta de dirección de remesas
+de la casa (remesasDireccionAnswer, que en Canon sirve
+«cuanto recibí de la remesa» y sus hermanas con su
+falta de ingreso nombrado, antes en la cascada); las
+cercas quedaron re-fijadas en total-recibido.test.ts
+a la cascada verdadera de Canon, con su comentario
+fechado, y la pieza no se tocó. Grupo de la casa
+39 de 39 y tipos en cero. Corrida de la casa: 7.886
+pruebas, únicos fallos los dos especímenes parados de
+la base y tipos en cero (la batería de la pieza entró
+a la copia tras el chunk 06 por una línea de eco al
+final de la corrida y se corrió aislada sobre la misma
+copia: 11 de 11). Novedades: nota menor con el tema
+del Asesor y la línea del acta.
+
+## 1.3.1033 — EL ESTUDIO SE LEE CON ICONOS (la ola de Inspiration, con el visto de Oscar)
+
+Oscar trajo el mockup de Ganancias y lo falló línea por línea
+en el banco de Inspiration: el héroe queda limpio y cada fuente
+de ingreso es su propia fila con su placa, su icono y su color
+según de dónde viene el dinero (salario, pensión, renta,
+ventas, intereses, regalos; los abonos en oro, las recompensas
+con su estrella, y lo que no calza rota por colores de reserva
+con la moneda por cara, para que dos fuentes nunca compartan
+cara en la misma lista). Su pastilla de porcentaje va junto al
+nombre y el importe a la derecha, con su barra debajo.
+
+La misma ley se llevó a las demás tarjetas que la auditoría de
+Oscar marcó planas: la salud de tu dinero gana una placa por
+factor con un solo cian para todos (la billetera en Ahorro; el
+factor sin datos queda en pizarra y se enciende cuando tiene
+datos); lo que me deben y los préstamos llevan la placa de
+iniciales con el color de la persona (la tarjeta con su icono
+en violeta); el año viste cada destino con la placa de su rubro
+(la luz con su rayo, la comida con su carrito, y la pieza manda
+sobre el nombre cuando trae cara propia), su tira cierra cada
+fila entera con la celda ancha leyendo más grande, su título
+crece un poco y su selector se alineó medido con la columna de
+GASTO de la tira; «En qué se va el gasto» gana el icono de cada
+rubro en su leyenda y el peso en barra de las líneas más
+grandes; Presupuestos se presenta en Estudio en su tarjeta
+madre, la forma aprobada el 2026-12-20. Las tablas de Deben y
+Préstamos bajan 10px tras su track de pendiente, que respira.
+
+Dos curas de raíz en la misma ola: la etiqueta «A dónde fue»
+no se movía con sus márgenes porque una regla del Manual la
+dejaba en línea (manual.css); su regla propia la pone en bloque
+y el hueco medido es el ordenado, 12px. Y la cabecera de la
+página de personas gana el icono que el puerto de la 1029
+había dejado en el banco.
+
+Puertas de la casa: 87 de 87 y tipos en cero. Novedades:
+nota grande con el tema del Estudio.

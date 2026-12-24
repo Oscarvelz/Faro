@@ -14,7 +14,7 @@ import { PinnedNotices } from "./panel";
 import { quedaFigure } from "@/lib/faro/queda";
 import { LogbookAnnouncementCard } from "./bitacora";
 import type { AreaId } from "@/lib/faro/area-advice";
-import { PeopleAdviceCard, PeopleBox, PeopleStudy } from "./people";
+import { PeopleAdviceCard, PeopleBox, PeopleStudy, hueForId, initials } from "./people";
 import { ActivityLog, Note } from "./finish";
 import { SampleRow } from "./sample-mode";
 import { PresentacionesCard } from "./presentacion";
@@ -5151,6 +5151,28 @@ export function SubsReadOnly() {
 /** 1.3.149: the year as a report — Estudio's «El año» fold. Every figure comes from yearReport
  *  (lib/faro/year.ts), which composes the monthly engine, so the year is the months added up.
  *  Savings at year end is shown in Oscar's three types: Retiro, Emergencia, Metas y otros bolsillos. */
+/** La cara de un destino del año cuando la pieza no trae una
+ *  propia o trae la genérica del dinero: su glifo sale de su
+ *  nombre, en las dos lenguas (Oscar, 2026-12-23: Arroz y Luz
+ *  llevaban el mismo billete, seguidos; la luz lleva su rayo y
+ *  la comida su carrito, y ninguna fila hereda la cara por
+ *  defecto pudiendo tener la suya). */
+function yearDestGlyph(name: string): string {
+  const f = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  if (/luz|electric|energi|power/.test(f)) return "Zap";
+  if (/arroz|comida|alimento|mercado|despensa|super|food|grocer|rice/.test(f)) return "ShoppingCart";
+  if (/internet|wifi/.test(f)) return "Wifi";
+  if (/telefono|celular|phone/.test(f)) return "Phone";
+  if (/\bgas\b/.test(f)) return "Flame";
+  if (/transporte|carro|auto|transport/.test(f)) return "Car";
+  if (/farmacia|salud|health/.test(f)) return "Pill";
+  if (/seguro|insurance/.test(f)) return "Shield";
+  if (/ahorro|savings/.test(f)) return "Wallet";
+  if (/abono|prestamo|deuda|loan|debt/.test(f)) return "Landmark";
+  if (/remesa|remittance/.test(f)) return "Send";
+  return "Banknote";
+}
+
 export function YearCard() {
   const { session, lang, fmt, t, ui, setMonth, names } = useFaro();
   const years = session ? yearsWithData(session.ledger) : [];
@@ -5162,7 +5184,7 @@ export function YearCard() {
   const peak = Math.max(...r.top.map((s) => s.minor), 1);
   return (
     <section className="card">
-      <div className="stat-head band-head">
+      <div className="stat-head band-head year-head">
         <span className="pano-mark"><CalendarDays aria-hidden /></span>
         <h2 className="serif text-2xl lab-head">{t("study.year.title")}<Hint topic="estudio-ano" fitParent /></h2>
         <span className="hist-nav">
@@ -5171,28 +5193,54 @@ export function YearCard() {
           <button type="button" className="hist-btn" aria-label={t("study.year.next")} disabled={at >= years.length - 1} onClick={() => setPick(years[at + 1]!)}><ChevronRight /></button>
         </span>
       </div>
-      <p className="num serif text-3xl">{fmt(r.net)}</p>
-      <div className="span-facts">
-        <div><em>{t("study.in")}</em><strong className="num">{fmt(r.income)}</strong></div>
-        <div><em>{t("study.out")}</em><strong className="num">{fmt(r.expense)}</strong></div>
-        {/* Ola 12 (BR12-5b): con apartado en el año, la misma tarjeta nombra
-            su descomposición — Gasto + Apartado = Sale — para que el «Sale»
-            del año se pueda reconciliar sin salir de la tarjeta. */}
-        {r.savedFlow > 0 ? <div><em>{t("study.year.gasto")}</em><strong className="num">{fmt(r.spend)}</strong></div> : null}
-        {r.savedFlow > 0 ? <div><em>{t("study.year.apartado")}</em><strong className="num">{fmt(r.savedFlow)}</strong></div> : null}
-        {r.remittance > 0 ? <div><em>{t("study.year.remit")}</em><strong className="num">{fmt(r.remittance)}</strong></div> : null}
-        {r.interestPaid > 0 ? <div><em>{t("cobro.loan.intpaid")}</em><strong className="num">{fmt(r.interestPaid)}</strong></div> : null}
-      </div>
+      <p className="num serif text-3xl year-net">{fmt(r.net)}</p>
+      {/* La tira nunca deja una fila coja (Oscar, 2026-12-23: «se ve
+          sin terminar»): las celdas se cuentan antes de pintar y la
+          última se estira sobre las columnas que queden, para que
+          cada fila de la tabla cierre entera. */}
+      {(() => {
+        const cells: { k: string; label: string; val: number }[] = [
+          { k: "in", label: t("study.in"), val: r.income },
+          { k: "out", label: t("study.out"), val: r.expense },
+        ];
+        /* Ola 12 (BR12-5b): con apartado en el año, la misma tarjeta nombra
+           su descomposición — Gasto + Apartado = Sale — para que el «Sale»
+           del año se pueda reconciliar sin salir de la tarjeta. */
+        if (r.savedFlow > 0) {
+          cells.push({ k: "gasto", label: t("study.year.gasto"), val: r.spend });
+          cells.push({ k: "apartado", label: t("study.year.apartado"), val: r.savedFlow });
+        }
+        if (r.remittance > 0) cells.push({ k: "remit", label: t("study.year.remit"), val: r.remittance });
+        if (r.interestPaid > 0) cells.push({ k: "int", label: t("cobro.loan.intpaid"), val: r.interestPaid });
+        const rem = cells.length % 3;
+        return (
+          <div className="span-facts">
+            {cells.map((c, i) => {
+              const wide = rem !== 0 && i === cells.length - 1;
+              return (
+                <div key={c.k} className={wide ? "is-wide" : undefined} style={wide ? { gridColumn: `span ${4 - rem}` } : undefined}><em>{c.label}</em><strong className="num">{fmt(c.val)}</strong></div>
+              );
+            })}
+          </div>
+        );
+      })()}
       {r.top.length ? (
         <>
           <p className="lab-head year-sub">{t("study.year.top")}</p>
-          {r.top.map((s) => (
-            <div key={s.id} className="share">
-              <span className="share-name">{s.name}</span>
-              <span className="num">{fmt(s.minor)}</span>
-              <div className="bar-track"><div className="bar-fill tone-4" style={{ width: `${Math.max(s.minor > 0 ? 6 : 0, (s.minor / peak) * 100)}%`, background: s.color }} /></div>
-            </div>
-          ))}
+          {r.top.map((s) => {
+            const st = session.ledger.structure;
+            const piece = st.categories.find((c) => c.id === s.id) ?? st.purchases.find((p) => p.id === s.id);
+            const own = piece ? namedIconFor(piece) : null;
+            const kw = yearDestGlyph(s.name);
+            const iconName = own && own !== "Banknote" && own !== "PiggyBank" ? own : kw !== "Banknote" ? kw : (own ?? kw);
+            return (
+              <div key={s.id} className="share has-pic" style={{ ["--acc" as string]: s.color }}>
+                <span className="share-name"><PiecePlate color={s.color} icon={iconName} />{s.name}</span>
+                <span className="num">{fmt(s.minor)}</span>
+                <div className="bar-track"><div className="bar-fill tone-4" style={{ width: `${Math.max(s.minor > 0 ? 6 : 0, (s.minor / peak) * 100)}%`, background: s.color }} /></div>
+              </div>
+            );
+          })}
         </>
       ) : null}
       <p className="lab-head year-sub">{t("study.year.saved")}</p>
@@ -5478,14 +5526,14 @@ export function Study() {
       {earnAny && has("study.income-sources") ? <StatFold id="earnings"><EarningsStudy /></StatFold> : null}
       {pricesAny && has("study.prices") ? <StatFold id="prices"><PriceWatchStudy /></StatFold> : null}
       {board?.envelopes.length && has("study.budget-caps") ? <StatFold id="plan"><LimitsCard rows={board.envelopes} /></StatFold> : null}
-      {has("study.budgets") ? <StatFold id="budgets"><section className="card bud-card is-study"><div className="bud-head band-head is-stack"><span className="pano-mark"><Wallet aria-hidden /></span><div className="band-txt"><h2 className="serif">{es ? "Presupuestos" : "Budgets"}</h2><div className="band-sub">{budgetRows.length ? <span className="bud-count num">{budgetRows.length} {es ? (budgetRows.length === 1 ? "abierto" : "abiertos") : "open"}</span> : null}<Hint topic="presupuestos" /></div></div><BudgetsShowCentralPill /></div>{budgetRows.length ? <BudgetRows rows={budgetRows} lang={lang} names={names} /> : <div className="pano-lead-row"><span className="pano-lead-ico" aria-hidden><Lightbulb /></span><p className="bud-empty">{es ? "Todavía no tienes presupuestos." : "You have no budgets yet."}</p></div>}</section></StatFold> : null}
+      {has("study.budgets") ? <StatFold id="budgets"><section className="card bud-card is-study"><div className="bud-head band-head is-stack"><span className="pano-mark"><Wallet aria-hidden /></span><div className="band-txt"><h2 className="serif">{es ? "Presupuestos" : "Budgets"}</h2><div className="band-sub">{budgetRows.length ? <span className="bud-count num">{budgetRows.length} {es ? (budgetRows.length === 1 ? "abierto" : "abiertos") : "open"}</span> : null}<Hint topic="presupuestos" /></div></div><BudgetsShowCentralPill /></div>{budgetRows.length ? <BudgetRows rows={budgetRows} lang={lang} names={names} card /> : <div className="pano-lead-row"><span className="pano-lead-ico" aria-hidden><Lightbulb /></span><p className="bud-empty">{es ? "Todavía no tienes presupuestos." : "You have no budgets yet."}</p></div>}</section></StatFold> : null}
       {has("study.budgets") ? <StatFold id="flex"><FlexCard /></StatFold> : null}
       {has("study.budgets") ? <StatFold id="sobres"><SobresFold /></StatFold> : null}
       {numerosAny && has("study.key-numbers") ? <StatFold id="numeros"><KeyNumbers items={insights} /></StatFold> : null}
       <StudyCharts
         points={points}
         compare={compare}
-        slices={foldSlices(slices, 8, lang, session ? colorFor(session.ledger.structure, "otros") : "#c5c1b8").map((s) => ({ id: s.id, name: s.name, value: s.minor / 100, minor: s.minor, color: s.color }))}
+        slices={foldSlices(slices, 8, lang, session ? colorFor(session.ledger.structure, "otros") : "#c5c1b8").map((s) => { const st = session?.ledger.structure; const piece = st ? (st.categories.find((c) => c.id === s.id) ?? st.purchases.find((p) => p.id === s.id)) : undefined; return { id: s.id, name: s.name, value: s.minor / 100, minor: s.minor, color: s.color, icon: piece ? namedIconFor(piece) : undefined }; })}
         activeKey={activeKey}
         incomeLabel={t("study.in")}
         expenseLabel={t("study.out")}
@@ -5566,8 +5614,8 @@ export function Study() {
             <div><em>{t("cobro.rate")}</em><strong className="num">{fmt(owedRateSum)}</strong></div>
           </div>
           {owedPeople.length ? owedPeople.map((row) => (
-            <div key={row.id} className="share">
-              <span className="share-name">{row.person}</span>
+            <div key={row.id} className="share has-pic" style={{ ["--acc" as string]: hueForId(row.id) }}>
+              <span className="share-name"><span className="share-pic" aria-hidden>{initials(row.person)}</span>{row.person}</span>
               <span className="num">{fmt(row.left)}</span>
               <div className="bar-track"><div className="bar-fill tone-4" style={{ width: `${Math.max(row.left > 0 ? 6 : 0, (row.left / owedPeak) * 100)}%` }} /></div>
             </div>

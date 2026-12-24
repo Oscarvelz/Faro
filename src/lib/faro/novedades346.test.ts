@@ -232,9 +232,15 @@ test("346 · el anuncio: una sola tarjeta, la grande más nueva sin ver", () => 
   // tarjeta de Ganancias gana su icono junto al título y
   // pierde la placa junto a la cifra) también nace GRANDE:
   // la grande más nueva pasa a ser la 1031.
-  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.1031");
+  // ENMIENDA 1.3.1033: la 1033 (El Estudio se lee con
+  // iconos, de Inspiration: Ganancias con su identidad por
+  // fuente y las tarjetas de Estudio con su placa en cada
+  // fila, Presupuestos en su tarjeta madre) también nace
+  // GRANDE: la grande más nueva pasa a ser la 1033. La 1032
+  // nació menor y no entra.
+  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.1033");
   // Desde la 342 (menor): la grande más nueva del tramo es una sola, no una pila.
-  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.1031");
+  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.1033");
   // El tramo (seen, current] no incluye lo ya visto ni lo futuro.
   const tramo = newsBetween("1.3.340", "1.3.344").map((n) => n.version);
   assert.deepEqual(tramo, ["1.3.344", "1.3.343", "1.3.342"]);

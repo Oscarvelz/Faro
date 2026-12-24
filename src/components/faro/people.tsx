@@ -1,6 +1,6 @@
 import "./people.css";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Cake, Gift, Pencil, Plus, Trash2, UserPlus, X } from "lucide-react";
+import { Cake, Gift, Pencil, Plus, Trash2, UserPlus, Users, X } from "lucide-react";
 import { formatMoney, parseAmount, uid } from "@/lib/faro/money";
 import { upsertLine } from "@/lib/faro/reducer";
 import { dayLabel, fusePerson, mergeContacts, nameKey, OCCASIONS, occasionName, occasionsOf, peopleAdvice, peopleOf, personLines, personName, personTotals, spendByPerson, todayIso, upcoming, type Occasion } from "@/lib/faro/people";
@@ -18,11 +18,18 @@ const L = (lang: Lang, es: string, en: string) => (lang === "en" ? en : es);
 const HUES = ["#d0679a", "#3f8fd2", "#d08a2e", "#4fa37a", "#8d6ad8", "#c9564a", "#2fa3a8", "#a8862f"];
 export function personHue(p: Person): string {
   if (p.color) return p.color;
+  return hueForId(p.id);
+}
+
+/** El mismo color de la paleta de personas, desde un id suelto:
+ *  las filas de Estudio (deudores, prestamistas) llevan la cara y
+ *  el color que la persona ya tiene en su página. */
+export function hueForId(id: string): string {
   let h = 0;
-  for (const c of p.id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   return HUES[h % HUES.length];
 }
-const initials = (name: string) => name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase() ?? "").join("") || "?";
+export const initials = (name: string) => name.replace(/\s*\([^)]*\)\s*/g, " ").trim().split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase() ?? "").join("") || "?";
 
 function when(days: number, lang: Lang) {
   if (days === 0) return L(lang, "hoy", "today");
@@ -497,7 +504,7 @@ export function PeopleStudy() {
   const top = data.rows[0]?.minor ?? 0;
   return (
     <section className="card pano-card pp-study" data-section="spend" data-anchor="study-people">
-      <Head kicker={L(lang, `Regalos\u00a0·\u00a0${ui.year}`, `Gifts\u00a0·\u00a0${ui.year}`)} title={L(lang, "Gasto por persona", "Spending by person")} topic="estudio-personas" />
+      <Head icon={<Users />} kicker={L(lang, `Regalos\u00a0·\u00a0${ui.year}`, `Gifts\u00a0·\u00a0${ui.year}`)} title={L(lang, "Gasto por persona", "Spending by person")} topic="estudio-personas" />
       <div className="pp-hero is-study">
         <span className="pp-pic" aria-hidden><Gift /></span>
         <div className="pp-hero-text">
