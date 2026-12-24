@@ -121,6 +121,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "limpio",
      "lang": "en"
     }
@@ -152,6 +154,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "corto",
      "lang": "en"
     }
@@ -178,6 +182,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
      "est": "desliz",
      "lang": "mix"
     }
@@ -387,8 +392,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -396,6 +399,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "limpio",
      "lang": "en"
     }
@@ -513,6 +522,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "desliz",
      "lang": "en"
     }
@@ -625,6 +636,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "corto",
      "lang": "en"
     }
@@ -714,6 +727,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "limpio",
      "lang": "en"
     }
@@ -944,6 +959,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "limpio",
      "lang": "mix"
     }
@@ -1044,8 +1061,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -1053,6 +1068,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "corto",
      "lang": "mix"
     }
@@ -1084,6 +1105,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "corto",
      "lang": "mix"
     }
@@ -1174,6 +1197,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "desliz",
      "lang": "en"
     }
@@ -1250,13 +1275,13 @@
      "fam": null,
      "cif": [
       [
-       240.0,
-       360.0
+       240.0
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 4",
      "est": "limpio",
      "lang": "en"
     }
@@ -1346,6 +1371,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "corto",
      "lang": "en"
     }
@@ -1392,8 +1419,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -1401,6 +1426,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "desliz",
      "lang": "en"
     }
@@ -1709,6 +1740,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
      "est": "corto",
      "lang": "mix"
     }
@@ -1762,8 +1794,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -1771,6 +1801,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "limpio",
      "lang": "mix"
     }
@@ -1828,6 +1864,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "desliz",
      "lang": "en"
     }
@@ -1859,6 +1897,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "limpio",
      "lang": "en"
     }
@@ -2073,6 +2113,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
      "est": "limpio",
      "lang": "mix"
     }
@@ -2099,6 +2140,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
      "est": "corto",
      "lang": "mix"
     }
@@ -2119,7 +2161,6 @@
      "fam": null,
      "cif": [
       [
-       240.0,
        360.0
       ]
      ],
@@ -2152,6 +2193,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
      "est": "desliz",
      "lang": "mix"
     }
@@ -2211,6 +2253,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
      "est": "desliz",
      "lang": "mix"
     }
@@ -2296,6 +2339,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
      "est": "limpio",
      "lang": "mix"
     }
@@ -2316,8 +2360,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -2325,6 +2367,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "corto",
      "lang": "en"
     }
@@ -2345,7 +2393,6 @@
      "fam": null,
      "cif": [
       [
-       240.0,
        360.0
       ]
      ],
@@ -2495,6 +2542,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "limpio",
      "lang": "es"
     }
@@ -2521,6 +2570,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
      "est": "limpio",
      "lang": "es"
     }
@@ -2611,6 +2661,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "corto",
      "lang": "en"
     }
@@ -2688,8 +2740,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -2697,6 +2747,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "limpio",
      "lang": "es"
     }
@@ -2770,8 +2826,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -2779,6 +2833,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "desliz",
      "lang": "en"
     }
@@ -2931,8 +2991,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -2940,6 +2998,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "corto",
      "lang": "en"
     }
@@ -3012,8 +3076,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -3021,6 +3083,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "corto",
      "lang": "en"
     }
@@ -3856,8 +3924,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -3865,6 +3931,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "corto",
      "lang": "en"
     }
@@ -6305,8 +6377,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -6314,6 +6384,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "limpio",
      "lang": "es"
     }
@@ -6539,8 +6615,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -6548,6 +6622,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "limpio",
      "lang": "es"
     }
@@ -8787,8 +8867,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -8796,6 +8874,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "desliz",
      "lang": "en"
     }
@@ -8842,8 +8926,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -8851,6 +8933,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "corto",
      "lang": "mix"
     }
@@ -9105,8 +9193,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -9114,6 +9200,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "corto",
      "lang": "mix"
     }
@@ -9209,8 +9301,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -9218,6 +9308,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "desliz",
      "lang": "en"
     }
@@ -9745,8 +9841,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -9754,6 +9848,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "desliz",
      "lang": "en"
     }
@@ -10124,8 +10224,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -10133,6 +10231,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "desliz",
      "lang": "en"
     }
@@ -10175,8 +10279,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -10184,6 +10286,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "desliz",
      "lang": "en"
     }
@@ -10525,8 +10633,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -10534,6 +10640,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "desliz",
      "lang": "en"
     }
@@ -10744,8 +10856,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -10753,6 +10863,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "desliz",
      "lang": "en"
     }
@@ -10910,8 +11026,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -10919,6 +11033,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "desliz",
      "lang": "mix"
     }
@@ -11135,6 +11255,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "corto",
      "lang": "mix"
     }
@@ -11244,6 +11366,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "limpio",
      "lang": "mix"
     }
@@ -11688,6 +11812,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "corto",
      "lang": "en"
     }
@@ -11719,6 +11845,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "limpio",
      "lang": "en"
     }
@@ -11750,6 +11878,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "corto",
      "lang": "en"
     }
@@ -11781,6 +11911,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "limpio",
      "lang": "en"
     }
@@ -11914,6 +12046,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "corto",
      "lang": "en"
     }
@@ -12098,6 +12232,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "limpio",
      "lang": "en"
     }
@@ -12529,6 +12665,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "corto",
      "lang": "en"
     }
@@ -12777,6 +12915,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "corto",
      "lang": "en"
     }
@@ -12834,6 +12974,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "corto",
      "lang": "en"
     }
@@ -13049,6 +13191,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "limpio",
      "lang": "en"
     }
@@ -13144,6 +13288,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "corto",
      "lang": "en"
     }
@@ -13174,6 +13320,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "corto",
      "lang": "en"
     }
@@ -13231,6 +13379,8 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "ley": "ley 2026-12-24 punto 5",
+     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
      "est": "limpio",
      "lang": "mix"
     }
@@ -14030,7 +14180,13 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "contrato 7.0.2: préstamo sin persona → consulta PRESTAMO_SIN_PERSONA",
+     "pregunta": [
+      "quién",
+      "quien",
+      "who",
+      "whom"
+     ],
+     "ley": "contrato 7.0.2 y ley 2026-12-24 punto 6: preguntar a quién se le debe",
      "est": "largo",
      "lang": "en"
     }
@@ -14707,7 +14863,13 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "contrato 7.0.2: préstamo sin persona → consulta PRESTAMO_SIN_PERSONA",
+     "pregunta": [
+      "quién",
+      "quien",
+      "who",
+      "whom"
+     ],
+     "ley": "contrato 7.0.2 y ley 2026-12-24 punto 6: preguntar a quién se le debe",
      "est": "corto",
      "lang": "en"
     }
@@ -15044,6 +15206,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "tras_anotar": {
+      "cat": "f-alimentos",
+      "antes": 96.0,
+      "monto": 85.0
+     },
+     "ley": "ley 2026-12-24 punto 3",
      "est": "corto",
      "lang": "en"
     }
@@ -15190,7 +15358,13 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "contrato 7.0.2: préstamo sin persona → consulta PRESTAMO_SIN_PERSONA",
+     "pregunta": [
+      "quién",
+      "quien",
+      "who",
+      "whom"
+     ],
+     "ley": "contrato 7.0.2 y ley 2026-12-24 punto 6: preguntar a quién se le debe",
      "est": "largo",
      "lang": "en"
     }
@@ -17468,7 +17642,13 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "contrato 7.0.2: préstamo sin persona → consulta PRESTAMO_SIN_PERSONA",
+     "pregunta": [
+      "quién",
+      "quien",
+      "who",
+      "whom"
+     ],
+     "ley": "contrato 7.0.2 y ley 2026-12-24 punto 6: preguntar a quién se le debe",
      "est": "corto",
      "lang": "mix"
     }
@@ -17698,7 +17878,13 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "contrato 7.0.2: préstamo sin persona → consulta PRESTAMO_SIN_PERSONA",
+     "pregunta": [
+      "quién",
+      "quien",
+      "who",
+      "whom"
+     ],
+     "ley": "contrato 7.0.2 y ley 2026-12-24 punto 6: preguntar a quién se le debe",
      "est": "limpio",
      "lang": "en"
     }
@@ -19506,6 +19692,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
      "est": "corto",
      "lang": "es"
     }
@@ -19586,7 +19773,6 @@
      "fam": null,
      "cif": [
       [
-       240.0,
        360.0
       ]
      ],
@@ -19619,6 +19805,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
      "est": "desliz",
      "lang": "mix"
     }
@@ -20183,6 +20370,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
      "est": "limpio",
      "lang": "mix"
     }
@@ -20486,6 +20674,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "tras_anotar": {
+      "cat": "f-alimentos",
+      "antes": 96.0,
+      "monto": 67.3
+     },
+     "ley": "ley 2026-12-24 punto 3",
      "est": "corto",
      "lang": "es"
     }
@@ -20624,6 +20818,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
      "est": "desliz",
      "lang": "mix"
     }
@@ -20707,6 +20902,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
      "est": "corto",
      "lang": "es"
     }
@@ -20925,6 +21121,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
      "est": "corto",
      "lang": "es"
     }
@@ -20971,7 +21168,6 @@
      "fam": null,
      "cif": [
       [
-       240.0,
        360.0
       ]
      ],
@@ -21214,6 +21410,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
      "est": "corto",
      "lang": "mix"
     }
@@ -21289,6 +21486,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
      "est": "corto",
      "lang": "mix"
     }
@@ -21309,7 +21507,6 @@
      "fam": null,
      "cif": [
       [
-       240.0,
        360.0
       ]
      ],
@@ -21824,6 +22021,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
      "est": "corto",
      "lang": "mix"
     }
@@ -22186,8 +22384,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -22195,6 +22391,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "corto",
      "lang": "en"
     }
@@ -22360,6 +22562,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "tras_anotar": {
+      "cat": "f-alimentos",
+      "antes": 96.0,
+      "monto": 42.0
+     },
+     "ley": "ley 2026-12-24 punto 3",
      "est": "corto",
      "lang": "en"
     }
@@ -22755,6 +22963,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "tras_anotar": {
+      "cat": "f-alimentos",
+      "antes": 96.0,
+      "monto": 67.3
+     },
+     "ley": "ley 2026-12-24 punto 3",
      "est": "corto",
      "lang": "en"
     }
@@ -23049,6 +23263,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "tras_anotar": {
+      "cat": "f-alimentos",
+      "antes": 96.0,
+      "monto": 42.0
+     },
+     "ley": "ley 2026-12-24 punto 3",
      "est": "corto",
      "lang": "en"
     }
@@ -23254,6 +23474,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "tras_anotar": {
+      "cat": "f-alimentos",
+      "antes": 96.0,
+      "monto": 67.3
+     },
+     "ley": "ley 2026-12-24 punto 3",
      "est": "limpio",
      "lang": "mix"
     }
@@ -23458,8 +23684,6 @@
      "fam": null,
      "cif": [
       [
-       -2662.68,
-       -2612.68,
        2946.42,
        2996.42
       ]
@@ -23467,6 +23691,12 @@
      "nocif": [],
      "b": [],
      "alt": null,
+     "aviso": [
+      "sin contar lo que debes",
+      "sin contar lo que debo",
+      "not counting what you owe"
+     ],
+     "ley": "ley 2026-12-24 punto 2",
      "est": "corto",
      "lang": "en"
     }
@@ -24219,7 +24449,13 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "contrato 7.0.2: préstamo sin persona → consulta PRESTAMO_SIN_PERSONA",
+     "pregunta": [
+      "quién",
+      "quien",
+      "who",
+      "whom"
+     ],
+     "ley": "contrato 7.0.2 y ley 2026-12-24 punto 6: preguntar a quién se le debe",
      "est": "corto",
      "lang": "en"
     }
@@ -25887,7 +26123,13 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "contrato 7.0.2: préstamo sin persona → consulta PRESTAMO_SIN_PERSONA",
+     "pregunta": [
+      "quién",
+      "quien",
+      "who",
+      "whom"
+     ],
+     "ley": "contrato 7.0.2 y ley 2026-12-24 punto 6: preguntar a quién se le debe",
      "est": "corto",
      "lang": "en"
     }
@@ -26002,7 +26244,13 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "contrato 7.0.2: préstamo sin persona → consulta PRESTAMO_SIN_PERSONA",
+     "pregunta": [
+      "quién",
+      "quien",
+      "who",
+      "whom"
+     ],
+     "ley": "contrato 7.0.2 y ley 2026-12-24 punto 6: preguntar a quién se le debe",
      "est": "largo",
      "lang": "en"
     }

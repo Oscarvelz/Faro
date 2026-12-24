@@ -92,6 +92,9 @@ class Libro:
         """Lo que tengo: queda (o resta) + ahorros; se acepta también el neto (menos lo que debo): «total» admite las dos lecturas."""
         base = {rnd(q + self.ahorros()) for q in self.queda() + [self.resta(self.key)]}
         return sorted(base | {rnd(x - self.deuda()) for x in base})
+    def tengo_ley(self):
+        """Ley del 24 dic, punto 2: lo que tengo = queda (o resta) + ahorros, sin restar las deudas."""
+        return sorted({rnd(q + self.ahorros()) for q in self.queda() + [self.resta(self.key)]})
     def conocidas(self):
         """Toda cifra verdadera del libro en la moneda de vista: si una respuesta equivocada dice una de estas,
         dijo la verdad de OTRA pregunta (CIFRA_AJENA), no una cifra inventada (CIFRA_FALSA)."""

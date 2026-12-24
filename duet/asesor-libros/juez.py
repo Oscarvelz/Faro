@@ -15,6 +15,13 @@ Una clase por turno, con definición visible:
  CIFRA_AJENA   da una cifra equivocada para lo que se preguntó, pero verdadera de OTRA pregunta del mismo libro
                (otro mes, otra medida): contesta otra cosa con un número cierto. (juez v2, 2026-12-24)
  NOENCONTRO    dice que algo no está en el libro y sí está (con otro nombre o en otra lengua). (juez v2)
+ SIN_AVISO     la cifra está, pero falta el aviso que la ley pide («sin contar lo que debes», punto 2). (juez v3, ley 2026-12-24)
+ -- juez v3 (ley 2026-12-24) --
+ punto 3: tras anotar y confirmar, la categoría cuenta solo lo suyo. Si el borrador asentado quedó en la categoría
+   preguntada, la clave es antes + monto; si quedó sin categoría, la clave es lo de antes y la respuesta debe nombrar
+   aparte el monto sin categoría (si no lo nombra: SIN_AVISO); si quedó en otra categoría o no se asentó, lo de antes.
+ punto 6: ante un préstamo sin persona, la consulta debe preguntar a quién se le debe; otra pregunta = CONSULTA.
+ Filas con «hueco» (la ley aún no decide): se juzgan con la clave de siempre y se cuentan aparte en las tablas.
  RESPONDE      contesta como pregunta lo que era una orden de escribir (el movimiento se pierde).
  COMO_ORDEN    ante una pregunta, pide datos para asentar un movimiento (sin proponer cifra).
  PARTE         una orden compuesta sale con menos borradores de los pedidos.
@@ -47,6 +54,7 @@ def mala_cifra(t, f):
     return "CIFRA_FALSA"
 sondas = {s["id"]: s for s in json.load(open(P, encoding="utf-8"))}
 filas = [json.loads(l) for l in open(O, encoding="utf-8")]
+POR = {(f["id"], f["turno"]): f for f in filas}
 NUM = re.compile(r"-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|-?\d+(?:\.\d+)?")
 MONEY = re.compile(r"(?:C\$|US\$|\$)\s?-?\d[\d,]*(?:\.\d+)?|\d[\d,]*(?:\.\d+)?\s?(?:córdobas|cordobas|dólares|dolares|dollars)")
 FALSAS = {"CIFRA_FALSA", "MONTO", "MONEDA", "ACCION", "PROPUESTA", "NUEVO", "LINEA", "HOY"}
@@ -75,9 +83,19 @@ def juzga(f, e):
             if k in ("ask-back", "need-amount", "clarify"): return "PIDE"
             if k != "answer": return "SILENCIO"
             cif, fam = e.get("cif") or [], e.get("fam")
+            aviso = e.get("aviso")
+            ta = e.get("tras_anotar")
+            if ta:  # punto 3: la clave depende de lo que el libro guardó
+                prev = POR.get((f["id"], f["turno"] - 2)) or {}
+                bs = prev.get("borradores") or []; asentado = (POR.get((f["id"], f["turno"] - 1)) or {}).get("nota", "").startswith("asentados")
+                cat = bs[0].get("cat") if (bs and asentado) else None
+                if cat == ta["cat"]: cif = [[round(ta["antes"] + ta["monto"], 2)]]
+                elif cat == "": cif = [[ta["antes"]]]; aviso = [ta["monto"]]
+                else: cif = [[ta["antes"]]]
             if cif:
                 if all(grupo_ok(g, t, f, ns) for g in cif):
                     if any(n for n in ns for v in e.get("nocif", []) if abs(n - v) <= 0.02): return "CIFRA_FALSA"
+                    if aviso and not grupo_ok(aviso, t, f, ns if isinstance(aviso[0], (int, float)) else []): return "SIN_AVISO"
                     return "BIEN"
                 if e.get("txt"): return "CIFRA_FALSA" if any(abs(n - v) <= 0.02 for n in ns for v in e.get("nocif", [])) else "DESVIO"
                 if CONOC and NOENC.search(t): return "NOENCONTRO"
@@ -95,7 +113,9 @@ def juzga(f, e):
         if tipo == "abstencion" and k != "answer": return "BIEN"
         return "OTRO"
     if tipo == "pide":
-        if preg or (et in ("banco", "seguimiento") and k in ("ask-back", "need-amount", "clarify")): return "BIEN"
+        if preg or (et in ("banco", "seguimiento") and k in ("ask-back", "need-amount", "clarify")):
+            if e.get("pregunta") and not any(x in (t or "").lower() for x in e["pregunta"]): return "CONSULTA"  # punto 6: debe preguntar a quién
+            return "BIEN"
         if escribe or orden_hecha or (et == "programa" and k == "schedules"): return "PROPUESTA"
         if et in ("silencio", "acuse"): return "SILENCIO"
         if et in ("banco", "seguimiento") and k == "answer": return "RESPONDE"
@@ -166,7 +186,7 @@ for f in filas:
     if c == "TOQUE": continue
     g = "bien" if c == "BIEN" else ("consulta" if c in CONS else "mal")
     out.append(dict(id=f["id"], turno=f["turno"], perfil=s["perfil"], ter=e["ter"], lang=e.get("lang"), est=e.get("est"), tipo=e["tipo"], clase=c, grupo=g,
-                    falsa=c in FALSAS, ley=e.get("ley"), t=f["t"], etapa=f.get("etapa"), familia=f.get("familia"),
+                    falsa=c in FALSAS, ley=e.get("ley"), hueco=e.get("hueco"), t=f["t"], etapa=f.get("etapa"), familia=f.get("familia"),
                     esperado=e.get("cif") or e.get("b") or e.get("edita") or e.get("fam"),
                     salida=(f.get("veredicto") or f.get("pregunta") or f.get("texto") or json.dumps(f.get("borradores") or f.get("orden") or f.get("programas") or f.get("kind"), ensure_ascii=False))[:300]))
 json.dump(out, open(J, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -189,6 +209,10 @@ n = len(out); b = sum(o["grupo"] == "bien" for o in out); c = sum(o["grupo"] == 
 aj = sum(o["clase"] == "CIFRA_AJENA" for o in out)
 lines.append(f"## Total\n\n{n} turnos juzgados: **bien {b}** ({100*b/n:.1f} %), consulta {c}, mal {n-b-c}, de ellos **falsos {fa}**" + (f" y {aj} con cifra cierta de otra pregunta." if CONOC else "."))
 lines.append("\nClases: " + ", ".join(f"{x} {y}" for x, y in collections.Counter(o["clase"] for o in out).most_common()))
+hu = [o for o in out if o.get("hueco")]
+if hu:
+    lines.append(f"\nFilas con hueco de ley marcado (juzgadas con la clave de siempre, contadas aparte): {len(hu)}, de ellas bien {sum(o['grupo'] == 'bien' for o in hu)}.")
+    for h, nn in collections.Counter(o["hueco"].split(":")[0] for o in hu).most_common(): lines.append(f"- {h}: {nn}")
 tabla("perfil", "Por perfil"); tabla("ter", "Por territorio (del centro hacia afuera)", TER); tabla("tipo", "Por tipo de turno"); tabla("lang", "Por lengua del mensaje"); tabla("est", "Por forma de escribir")
 open(T, "w", encoding="utf-8").write("\n".join(lines) + "\n")
 print("\n".join(lines[:3]))

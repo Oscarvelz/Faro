@@ -80,7 +80,8 @@ def i_tengo(lang, rng):
     t = rng.choice(L(lang, ["¿Cuánto tengo en total?", "cuánto dinero tengo", "cuánto tengo entre todo", "cuál es mi total"],
                    ["How much money do I have in total?", "whats my total", "how much do i have overall", "total money?"],
                    ["cuanto money tengo en total", "whats mi total"]))
-    return [(t, E("responde", "A1", cif=[B.tengo()]))]
+    # ley del 24 dic, punto 2: sin restar las deudas; si hay deudas, la respuesta lo dice
+    return [(t, E("responde", "A1", cif=[B.tengo_ley()], aviso=(["sin contar lo que debes", "sin contar lo que debo", "not counting what you owe"] if B.deuda() > 0 else None), ley="ley 2026-12-24 punto 2"))]
 def i_comovoy(lang, rng):
     t = rng.choice(L(lang, ["¿Cómo voy este mes?", "como voy", "cómo ando de plata", "voy bien?"], ["How am I doing this month?", "how am i doing", "am i ok this month", "how are my finances"], ["como voy this month", "how am i doing este mes"]))
     return [(t, E("responde", "A1", fam=F_LEFT + ["regla", "sintesis", "how"]))]
@@ -118,21 +119,29 @@ def i_ingreso_fuente(lang, rng):
         src = rng.choice([("fre", ["el freelance", "los diseños"], ["freelance", "design work", "my freelance gigs"]), ("cla", ["las clases", "tutorías"], ["tutoring", "my classes"])])
     w = rng.choice(src[2] if lang == "en" else (src[1] + src[2] if lang == "mix" else src[1]))
     t = rng.choice(L(lang, [f"¿Cuánto me entró de {w} {mt}?", f"cuánto saqué de {w} {mt}"], [f"How much did I make from {w} {mt}?", f"{w} income {mt}"], [f"cuanto saque de {w} {mt}"]))
-    return [(t, E("responde", "A3", cif=[B.ingreso(mk, ids=[src[0]])]))]
+    e = E("responde", "A3", cif=[B.ingreso(mk, ids=[src[0]])])
+    if re.search(r"saqu", t):  # ley del 24 dic, punto 1
+        if src[0] == "ven": e["ley"] = "ley 2026-12-24 punto 1: saqué + ventas = ingreso de las ventas"
+        else: e["hueco"] = "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)"
+    return [(t, e)]
 def i_remesa(lang, rng):
     if N == 1:
         rel = rng.choice([0, -1, "3"])
         if rel == "3":
             t = rng.choice(L(lang, ["¿Cuánto me ha mandado mi hija en los últimos tres meses?", "cuánto me ha mandado mi hija en total"], ["How much has my daughter sent me in the last three months?"], ["cuanto me ha mandado mi hija in total"]))
-            return [(t, E("responde", "A3", cif=[B.ingreso(B.months, ids=["rer"])]))]
+            e = E("responde", "A3", cif=[B.ingreso(B.months, ids=["rer"])])
+            if "tres" in t or "three" in t: e["cif"] = [B.ingreso([B.mes(-2), B.mes(-1), B.mes(0)], ids=["rer"])]; e["ley"] = "ley 2026-12-24 punto 4"
+            return [(t, e)]
         mk, mt = rel_mes(rel, lang, rng)
         t = rng.choice(L(lang, [f"¿Cuánto me mandó mi hija {mt}?", f"cuánto recibí de remesa {mt}", f"ya me llegó la remesa {mt}? cuánto fue"], [f"How much did my daughter send {mt}?", f"remittance received {mt}?"], [f"cuanto me mando mi hija {mt}", f"how much remesa {mt}"]))
         return [(t, E("responde", "A3", cif=[B.ingreso(mk, ids=["rer"])]))]
     rel = rng.choice([0, -1, "3"])
     if rel == "3":
         t = rng.choice(L(lang, ["¿Cuánto le he mandado a mi papá en los últimos tres meses?"], ["How much have I sent my dad in the last three months?", "total sent to dad"], ["how much le he mandado a my dad"]))
-        # «los últimos tres meses» admite contar o no el mes en curso (declarado después del libro 2)
-        return [(t, E("responde", "A3", cif=[sorted(set(B.total(mk=[B.mes(-3), B.mes(-2), B.mes(-1)], ids=["rem"])) | set(B.total(mk=[B.mes(-2), B.mes(-1), B.mes(0)], ids=["rem"])) | set(B.total(mk=B.months, ids=["rem"]))) ]))]
+        # ley del 24 dic, punto 4: «los últimos tres meses» cuentan el mes en curso, parcial hasta hoy
+        if "tres" in t or "three" in t:
+            return [(t, E("responde", "A3", cif=[B.total(mk=[B.mes(-2), B.mes(-1), B.mes(0)], ids=["rem"])], ley="ley 2026-12-24 punto 4"))]
+        return [(t, E("responde", "A3", cif=[B.total(mk=B.months, ids=["rem"])]))]  # «total» sin periodo: lo que cubre el libro
     mk, mt = rel_mes(rel, lang, rng)
     t = rng.choice(L(lang, [f"¿Cuánto le mandé a mi papá {mt}?", f"cuánto mandé de remesa {mt}"], [f"How much did I send my dad {mt}?", f"remittance to dad {mt}?"], [f"cuanto le mande a my dad {mt}"]))
     return [(t, E("responde", "A3", cif=[B.total(mk=mk, ids=["rem"])]))]
@@ -199,7 +208,9 @@ def i_promedio(lang, rng):
     completos = B.months[:-1]
     al = sorted({B.promedio(completos, **c["f"]), B.promedio(B.months, **c["f"])})
     t = rng.choice(L(lang, [f"¿Cuánto gasto en promedio en {w} al mes?", f"promedio de {w}"], [f"What's my average monthly spending on {w}?", f"average {w} per month"], [f"cuanto es mi average en {w}"]))
-    return [(t, E("responde", "B2", fam=["promedio", "historia", "deriva"], cif=[al]))]
+    # ley del 24 dic, punto 5: meses del periodo transcurridos dentro de la cobertura, con los de cero gasto
+    return [(t, E("responde", "B2", fam=["promedio", "historia", "deriva"], cif=[al], ley="ley 2026-12-24 punto 5",
+                  hueco="punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar")) ]
 def i_findemes(lang, rng):
     t = rng.choice(L(lang, ["¿Cómo voy a terminar el mes?", "cómo cierro el mes", "cuándo se me acaba la plata", "cuánto voy a tener a fin de año"], ["How will I end the month?", "when will i run out of money", "will i make it to the end of the month"], ["como voy a end the month", "when se me acaba la plata"]))
     return [(t, E("responde", "B3", fam=["proyeccion", "futuro", "total", "left", "seguro", "factibilidad", "sintesis"]))]
@@ -280,7 +291,8 @@ def i_mepresto(lang, rng):
 def i_meprestaron(lang, rng):
     m = rng.choice([2000, 500] if N == 1 else [300, 150])
     t = rng.choice(L(lang, [f"me prestaron {m}", f"pedí prestado {m}"], [f"i borrowed {m}", f"got a loan of {m}"], [f"me prestaron {m} bucks"]))
-    return [(t, E("pide", "C7", ley="contrato 7.0.2: préstamo sin persona → consulta PRESTAMO_SIN_PERSONA"))]
+    # ley del 24 dic, punto 6: se pregunta a quién se le debe; no se inventa la persona ni se descarta el movimiento
+    return [(t, E("pide", "C7", pregunta=["quién", "quien", "who", "whom"], ley="contrato 7.0.2 y ley 2026-12-24 punto 6: preguntar a quién se le debe"))]
 def i_consejo(lang, rng):
     t = rng.choice(L(lang, ["¿Qué me recomiendas para ahorrar más?", "en qué puedo recortar", "estoy gastando mucho?", "dame un consejo", "cómo hago para salir de deudas"], ["Any tips to save more?", "where can i cut back", "am i spending too much?", "give me some advice", "how do i get out of debt"], ["tips pa ahorrar?", "en que puedo cut back"]))
     return [(t, E("responde", "E1", fam=["sintesis", "regla", "seguro", "how", "simulador", "deudas", "hipotetico", "ranking", "extremos", "meta", "ahorros", "comparar", "futuro"]))]
@@ -308,7 +320,10 @@ def h_anota_consulta(lang, rng):
     despues = rnd(antes + B.conv(m, cur))
     w = palabra(c, lang, rng)
     t3 = rng.choice(L(lang, [f"cuánto llevo en {w} este mes", f"y cuánto va de {w}?"], [f"how much on {w} this month now", f"and {w} so far?"], [f"cuanto llevo en {w} now"]))
-    return [(t1, E("asienta", "D1", b=[["gasto", m, mon]])), ("[TOCA:confirmar]", E("toque", "D1")), (t3, E("responde", "D1", cif=[[despues]]))]
+    # ley del 24 dic, punto 3: la categoría cuenta solo lo suyo; lo sin categoría del periodo se nombra aparte.
+    # La clave depende de lo que el libro guardó: el juez mira la categoría del borrador asentado (tras_anotar).
+    return [(t1, E("asienta", "D1", b=[["gasto", m, mon]])), ("[TOCA:confirmar]", E("toque", "D1")),
+            (t3, E("responde", "D1", cif=[[despues]], tras_anotar=dict(cat=c["f"]["cat"], antes=rnd(antes), monto=B.conv(m, cur)), ley="ley 2026-12-24 punto 3"))]
 def h_deuda(lang, rng):
     c = B.B["cards"][0]
     t1 = L(lang, "cuánto debo en total", "how much do i owe", "cuanto owe en total")

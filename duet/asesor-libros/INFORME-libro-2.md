@@ -55,3 +55,6 @@ lo anotado sin categoría no entra en la categoría nombrada después · «cuán
 ## Huecos de ley que toca (no llené ninguno)
 moneda sin marca (1) · origen al apartar (4) · «saqué» · «los últimos tres meses» con o sin el mes en curso · promedio sobre todos los meses
 o solo los que tienen línea · «got a loan» sin persona ni institución.
+
+## Después de la ley del 24 dic
+Las claves de los seis puntos se ajustaron a la ley (ver `LEY-2026-12-24-claves.md`). Las cifras de arriba son las de la medición original; el rejuicio bajo la ley está en `resultados/*-ley-2026-12-24.*`.

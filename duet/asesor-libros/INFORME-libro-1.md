@@ -56,3 +56,6 @@ Cambios después de ver la salida (todos declarados, ninguno toca una cifra plan
 ## Huecos de ley que esta corrida toca (no llené ninguno)
 moneda de un monto sin marca (1) · origen al apartar (4) · «saqué» = ganancia o retiro · «total que tengo» = con o sin deudas ·
 ¿lo apartado es gasto? (acepté las dos) · ¿lo anotado sin categoría entra en la categoría que la persona nombra después?
+
+## Después de la ley del 24 dic
+Las claves de los seis puntos se ajustaron a la ley (ver `LEY-2026-12-24-claves.md`). Las cifras de arriba son las de la medición original; el rejuicio bajo la ley está en `resultados/*-ley-2026-12-24.*`.
