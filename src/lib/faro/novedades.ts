@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1049",
+    date: "2026-12-24",
+    level: "menor",
+    topic: "estudio",
+    title: {
+      es: "La app se mueve más ligera",
+      en: "The app moves lighter",
+    },
+    points: {
+      es: [
+        "Volver a Estudio y moverte entre pantallas cuesta menos: las tarjetas que quedan fuera de la pantalla esperan sin dibujarse, los brillos de Central y de Cyberpunk se mueven solo cuando su dibujo cambia, y las fechas se forman una sola vez. Nada cambia de sitio: todo se ve igual y llega antes.",
+      ],
+      en: [
+        "Going back to Study and moving between screens costs less: the cards below the screen wait without being drawn, the Central and Cyberpunk shines move only when their picture changes, and dates are formed just once. Nothing moves from its place: everything looks the same and arrives sooner.",
+      ],
+    },
+  },
+  {
     version: "1.3.1048",
     date: "2026-12-24",
     level: "menor",

@@ -31,7 +31,13 @@ export function startBrandFlourish() {
       // Nothing to show on a header that has slid away.
       const words = [...document.querySelectorAll<HTMLElement>(".brand-word")].filter((el) => !el.closest(".top-chrome.is-away"));
       for (const el of words) el.setAttribute(f.attr, "");
-      window.setTimeout(() => { for (const el of words) el.removeAttribute(f.attr); }, f.lasts + 60);
+      const end = () => {
+        // A scroll holds the shimmer still (styles.css): it ends when it has really ended, never cut half way.
+        const shining = words.some((el) => el.getAnimations().some((a) => (a as CSSAnimation).animationName === "word-shine" && a.playState !== "finished"));
+        if (shining) window.setTimeout(end, 400);
+        else for (const el of words) el.removeAttribute(f.attr);
+      };
+      window.setTimeout(end, f.lasts + 60);
     };
     window.setTimeout(play, f.first);
   }

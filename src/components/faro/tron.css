@@ -428,14 +428,15 @@ html[data-theme="tron"][data-hidden] *, html[data-theme="tron"][data-hidden] *::
 /* Motion: the Grid floor streams toward you; the money bar is scanned now and then. */
 [data-theme="tron"] body::after { animation: tron-floor 5s linear infinite; }
 @keyframes tron-floor { from { background-position: center 0; } to { background-position: center 44px; } }
-[data-theme="tron"] .desk-bar { position: relative; }
+[data-theme="tron"] .desk-bar { position: relative; overflow: clip; }
 [data-theme="tron"] .desk-bar::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(100deg, transparent 40%, rgba(160, 240, 255, .16) 50%, transparent 60%) no-repeat;
-  background-size: 250% 100%; background-position: 160% 0;
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 250%; pointer-events: none;
+  background: linear-gradient(100deg, transparent 40%, rgba(160, 240, 255, .16) 50%, transparent 60%);
+  transform: translateX(-96%);
   animation: tron-scan 8s ease-in-out 2s infinite;
 }
-@keyframes tron-scan { 0%, 70% { background-position: 160% 0; } 100% { background-position: -60% 0; } }
+/* Moves the layer (compositor), not the background, which repainted the bar 60 times a second. Same path as before. */
+@keyframes tron-scan { 0%, 70% { transform: translateX(-96%); } 100% { transform: translateX(36%); } }
 
 /* Touch: a ring of light answers every press. */
 [data-theme="tron"] :is(.btn, .icon-btn, .nav-btn, .seg button, .lens, .spend-bubble, .pano-waffle button):active {

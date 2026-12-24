@@ -3,6 +3,7 @@ import {
   Archive, ArrowLeftRight, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, History, Lightbulb, Pencil, Plus, RotateCcw, Split, Trash2, X,
 } from "lucide-react";
 import { useFaro } from "./provider";
+import { dateFmt } from "@/lib/faro/datefmt";
 import { Hint } from "./hint";
 import { ListPick, PiecePlate, PickSheet } from "./fit-pick";
 import { movePartToCategory, moveSubToPart } from "@/lib/faro/mover";
@@ -60,7 +61,7 @@ const addDays = (iso: string, n: number): string => {
 const daysBetween = (a: string, b: string): number =>
   Math.round((Date.parse(`${b}T12:00:00`) - Date.parse(`${a}T12:00:00`)) / 86400000);
 const fmtDay = (lang: string, iso: string): string =>
-  new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" }).format(new Date(`${iso.slice(0, 10)}T12:00:00`)).replace(".", "");
+  dateFmt(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" }).format(new Date(`${iso.slice(0, 10)}T12:00:00`)).replace(".", "");
 const fmtRange = (lang: string, from: string, to: string): string =>
   from === to ? fmtDay(lang, from) : `${fmtDay(lang, from)} – ${fmtDay(lang, to)}`;
 /* ---------- el calendario de la casa ----------
@@ -81,7 +82,7 @@ export function SobDateField({ value, onChange, anchor, marks }: { value: string
     ...Array.from({ length: lead }, () => null),
     ...Array.from({ length: daysInMonth }, (_, i) => `${cursor}-${pad2(i + 1)}`),
   ];
-  const monthName = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { month: "long", year: "numeric" }).format(new Date(`${cursor}-01T12:00:00`));
+  const monthName = dateFmt(lang === "en" ? "en-US" : "es-NI", { month: "long", year: "numeric" }).format(new Date(`${cursor}-01T12:00:00`));
   const move = (d: number) => {
     const dt = new Date(cy, cm - 1 + d, 1);
     setCursor(`${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}`);

@@ -20,6 +20,7 @@
 // Attributes only (data-*), never class or style on body or html: spa/fit.ts, native.ts and statusbar.ts observe those.
 import "./cyberpunk-vivo.css";
 import { isScreenSwitch } from "./cp-switch";
+import { startCpTicks } from "./cp-ticks";
 
 const ENTRANCES = new Set(["study-in", "study-in-back", "ring-in", "ring-in-back", "cp-ship-burst", "cp-tab-burst", "cp-pair-burst", "cp-vault-burst"]);
 
@@ -37,6 +38,7 @@ export function cpShellLive(): () => void {
 
 export function mountCpCity() {
   if (typeof document === "undefined") return;
+  startCpTicks();
   const html = document.documentElement;
   const isCity = () => html.getAttribute("data-theme") === "cyberpunk";
   let scan: HTMLElement | null = null;
