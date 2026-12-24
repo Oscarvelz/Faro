@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1035",
+    date: "2026-12-23",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "Cambiar de fuente y el sueldo en dos periodos",
+      en: "Switching sources and the salary over two periods",
+    },
+    points: {
+      es: [
+        "Si preguntas por una fuente y luego cambias a otra («¿y de las ventas?»), o pides dos fuentes por separado, el Asesor responde de la fuente nueva con su nombre; y el sueldo de los dos últimos periodos se compara con los pagos reales: si no hubo aumento, lo dice sin inventarlo.",
+      ],
+      en: [
+        "If you ask about one source and then switch to another (\"and from sales?\"), or ask for two sources separately, the Advisor answers about the new source by its name; and the salary of the last two periods is compared against the real payments: if there was no raise, it says so without inventing one.",
+      ],
+    },
+  },
+  {
     version: "1.3.1034",
     date: "2026-12-23",
     level: "grande",

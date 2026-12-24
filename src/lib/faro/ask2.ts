@@ -33136,7 +33136,7 @@ function faltaTotalFuente(c: Ctx, f: FuenteRastro): BankResult {
   return {
     kind: "answer", family: "historia",
     verdict: L(c.lang,
-      `No tienes anotado ningún ingreso de ${f.es}: no entró dinero de esa fuente en tu libro.${extra}`,
+      `No tienes anotado ningún ingreso ${f.de}: no entró dinero de esa fuente en tu libro.${extra}`,
       `You have no income recorded from ${f.en}: no money came in from that source in your book.${extra}`),
     pieces: [], note: null, source: ["central.gastare"], lines: 0,
   };
@@ -33199,6 +33199,121 @@ function lecHijaBruto(c: Ctx, folded: string, convo?: ConvoFrame | null): BankRe
       `Your book records the salary as it came in: ${c.money(porPago)} per payment, ${c.money(suma)} this month. It doesn't record deductions or a gross amount, so the salary before deductions is not in your book.`),
     pieces: [], note: null, source: ["central.gastare"], lines: 0,
   };
+}
+/* LAS HIJAS DE CAMBIO DE FUENTE Y EL SUELDO EN DOS PERIODOS
+ * (cuarto corte del frente de la cuenta-origen, 2026-12-23):
+ * el cambio desnudo de fuente o de periodo en la hija sirve
+ * la falta de la fuente sin suelo; el «por separado» nombra
+ * cada fuente de la madre; y el sueldo en dos periodos se
+ * lee de los pagos reales. */
+const FUENTES_NOMBRADAS: { re: RegExp; clave: string; es: string; en: string }[] = [
+  { re: /\b(aguinaldo|christmas bonus|bono|bonus)\b/, clave: "bono", es: "el bono", en: "the bonus" },
+  { re: /\b(utilidad|utilidades|profit sharing)\b/, clave: "utilidad", es: "las utilidades", en: "the profit sharing" },
+  { re: /\b(venta|ventas|sale|sales)\b/, clave: "venta", es: "la venta", en: "the sale" },
+  { re: /\b(beca|becas|scholarship)\b/, clave: "beca", es: "la beca", en: "the scholarship" },
+  { re: /\b(remesa|remesas|remittance|remittances)\b/, clave: "remesa", es: "la remesa", en: "the remittance" },
+  { re: /\b(herencia|inheritance)\b/, clave: "herencia", es: "la herencia", en: "the inheritance" },
+];
+function fuentesSinSueloEn(c: Ctx, folded: string): { clave: string; es: string; en: string }[] {
+  const out: { clave: string; es: string; en: string }[] = [];
+  for (const f of FUENTES_NOMBRADAS) {
+    if (!f.re.test(folded)) continue;
+    const claves = CONCEPTOS_FUENTE[f.clave] ?? [f.clave];
+    let suelo = false;
+    for (const m of Object.values(c.state.months)) for (const l of m.lines) {
+      if (!l.active || l.rest || !String(l.kind).includes("income")) continue;
+      if (claves.some((k) => new RegExp(`\\b${k}\\b`).test(foldQ(l.concept)))) suelo = true;
+    }
+    if (!suelo) {
+      /* El nombre que sirve es la palabra que la persona usó:
+       * aguinaldo cuando dijo aguinaldo, bono cuando dijo bono. */
+      if (f.clave === "bono" && /\baguinaldo\b/.test(folded)) out.push({ clave: f.clave, es: "el aguinaldo", en: "the christmas bonus" });
+      else out.push({ clave: f.clave, es: f.es, en: f.en });
+    }
+  }
+  return out;
+}
+function lecHijaCambioFuente(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
+  if (!convo?.question) return null;
+  const madre = foldQ(convo.question);
+  const palabras = folded.split(/\s+/).filter(Boolean).length;
+  /* Por separado: la madre nombró dos fuentes sin suelo y
+   * la hija pide cada una por su nombre. */
+  if (/(por separado|separately)/.test(folded)) {
+    const fs = fuentesSinSueloEn(c, madre);
+    if (fs.length >= 2) {
+      const esN = fs.map((f) => f.es).join(" ni ");
+      const enN = fs.map((f) => f.en).join(" or ");
+      return {
+        kind: "answer", family: "historia",
+        verdict: L(c.lang,
+          `Ni ${esN} están anotados como ingreso en tu libro: no entró dinero de esas fuentes, ni por separado ni juntas.`,
+          `Neither ${enN} is recorded as income in your book: no money came in from those sources, separately or together.`),
+        pieces: [], note: null, source: ["central.gastare"], lines: 0,
+      };
+    }
+    return null;
+  }
+  /* Ni verbos de envío (el lado enviado de la remesa lo
+   * sirve la casa) ni formas de comparación (las sirve el
+   * comparar de la casa, también sobre ventas asentadas como
+   * gasto): esta hija es solo el cambio de fuente. */
+  if (/(mande|mandar|sent|envie|enviar|cual|which|mas vendi|sold more|mejor|better)/.test(folded)) return null;
+  /* El cambio desnudo de fuente: la hija nombra otra fuente
+   * sin suelo en pocas palabras y sirve su falta. */
+  const fHija = fuenteSinSuelo(c, folded);
+  if (fHija && palabras <= 5) return faltaTotalFuente(c, fHija);
+  /* El cambio de día o de periodo sobre la madre de una
+   * fuente sin suelo: la falta vale para todo periodo. Solo
+   * la forma inglesa: la hija española con forma de cambio
+   * («y los domingos», «y este mes nomas») la reclama el
+   * lector del porque de la casa, medido en el par. La
+   * remesa queda fuera: su cambio de periodo es ambiguo con
+   * el lado enviado, que la casa sirve por años. */
+  const fMadre = fuenteSinSuelo(c, madre);
+  if (fMadre && fMadre.clave !== "remesa" && palabras <= 6 && /^(and\b|the|this|last)/.test(folded) && /(sunday|saturday|week|month|year|before)/.test(folded)) return faltaTotalFuente(c, fMadre);
+  return null;
+}
+function pagosSalario(c: Ctx): number[] {
+  const filas: { k: string; f: string; v: number }[] = [];
+  for (const [k, m] of Object.entries(c.state.months)) for (const l of m.lines) {
+    if (!l.active || l.rest || !String(l.kind).includes("income")) continue;
+    if (!foldQ(l.concept).includes("salario")) continue;
+    const v = inView(l, c.state.settings.display, c.state.settings.rateE4);
+    if (v > 0) filas.push({ k, f: l.bookedOn ?? `${k}-01`, v });
+  }
+  filas.sort((a, b) => (a.k + a.f).localeCompare(b.k + b.f));
+  return filas.map((x) => x.v);
+}
+function servirSueldoDosPeriodos(c: Ctx): BankResult | null {
+  const pagos = pagosSalario(c);
+  if (pagos.length < 2) return null;
+  const ultimo = pagos[pagos.length - 1], previo = pagos[pagos.length - 2];
+  const verdict = ultimo === previo
+    ? L(c.lang,
+      `Cobraste lo mismo en los dos periodos: ${c.money(previo)} por pago antes y ${c.money(ultimo)} en el último pago. No hay un aumento anotado.`,
+      `You were paid the same in both periods: ${c.money(previo)} per payment before and ${c.money(ultimo)} on the last payment. There is no raise recorded.`)
+    : L(c.lang,
+      `El pago anterior fue de ${c.money(previo)} y el último de ${c.money(ultimo)}: la diferencia es de ${c.money(Math.abs(ultimo - previo))} por pago.`,
+      `The previous payment was ${c.money(previo)} and the last one ${c.money(ultimo)}: the difference is ${c.money(Math.abs(ultimo - previo))} per payment.`);
+  return { kind: "answer", family: "historia", verdict, pieces: [], note: null, source: ["central.gastare"], lines: 0 };
+}
+function lecSueldoDosPeriodos(c: Ctx, folded: string): BankResult | null {
+  if (!/\b(sueldo|salario|salary|paycheck)\b/.test(folded)) return null;
+  /* Solo la forma de DOS periodos comparados: nombrar un
+   * periodo solo («in the April pay period») pide ese
+   * periodo, no la comparación, y cede entero. */
+  if (!/(last pay period and|pay period and this|periodo pasado y|dos periodos|two periods)/.test(folded)) return null;
+  return servirSueldoDosPeriodos(c);
+}
+function lecHijaAumento(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
+  if (!convo?.question) return null;
+  /* Solo la forma inglesa: el «hubo aumento?» español lo
+   * sirve la maquinaria de seguimiento de la casa sobre su
+   * comparación; el «did i get a raise» caía en silencio. */
+  if (!/\braise\b/.test(folded)) return null;
+  if (!/\b(sueldo|salario|salary|paycheck)\b/.test(foldQ(convo.question))) return null;
+  return servirSueldoDosPeriodos(c);
 }
 function servirAmbosPrestamos(c: Ctx, forma: string, enAnios = false): BankResult {
   const todos = prestamosDelLibro(c);
@@ -35121,7 +35236,7 @@ function capaLecturas(state: LedgerState, key: string, lang: Lang, names: Namer,
     ?? lecEjesSolo(c, folded, convo ?? null, raw)
     ?? lecVerifHilo(c, folded, convo ?? null)
     ?? lecHerenciaHonesta(c, folded, convo ?? null)
-    ?? lecHijaDesglose(c, folded, convo ?? null) ?? lecHijaPorcentaje(c, folded, convo ?? null) ?? lecHijasDeudas(c, folded, convo ?? null) ?? lecHijaRastro(c, folded, convo ?? null) ?? lecHijaPrestamo(c, folded, convo ?? null) ?? lecHijaBruto(c, folded, convo ?? null) ?? lecHijaTotalFuente(c, folded, convo ?? null)
+    ?? lecHijaDesglose(c, folded, convo ?? null) ?? lecHijaPorcentaje(c, folded, convo ?? null) ?? lecHijasDeudas(c, folded, convo ?? null) ?? lecHijaRastro(c, folded, convo ?? null) ?? lecHijaPrestamo(c, folded, convo ?? null) ?? lecHijaBruto(c, folded, convo ?? null) ?? lecHijaTotalFuente(c, folded, convo ?? null) ?? lecHijaCambioFuente(c, folded, convo ?? null) ?? lecHijaAumento(c, folded, convo ?? null)
     ?? lecCadaDia(c, folded, convo ?? null)
     ?? lecPorcentaje(c, folded, convo ?? null)
     ?? lecHonesta(c, folded, convo ?? null);
@@ -35396,7 +35511,7 @@ function answerBankQuestionInner(
    * contra lo pedido. La lectura solo sirve sus formas
    * declaradas sobre una madre de desglose; lo demás sigue. */
   if (!pin && convo) {
-    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaRastro(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPrestamo(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaBruto(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaTotalFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
+    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaRastro(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPrestamo(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaBruto(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaTotalFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaCambioFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaAumento(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
     if (hijaD) return withConvo(hijaD, raw);
   }
   // LA MONEDA SE OYE · EL ECO CONVERSOR (puerto de la Rama Agente,
@@ -36200,7 +36315,7 @@ function answerBankQuestionInner(
    * sirve sus formas declaradas: la sustitución de período, la
    * vuelta de lo excluido y el desglose de la diferencia. */
   if (single.kind === "unknown" && convo && !pin && followUpShaped(raw)) {
-    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaRastro(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPrestamo(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaBruto(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaTotalFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
+    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaRastro(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPrestamo(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaBruto(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaTotalFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaCambioFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaAumento(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
     if (hijaD) return withConvo(hijaD, raw);
   }
   if (single.kind === "unknown" && convo && !sinReparacion && !pin && followUpShaped(raw) && !esPregunta678) {
@@ -37974,6 +38089,13 @@ function answerSingle(
   {
     const tf = lecTotalFuente(c, folded);
     if (tf) return tf;
+  }
+  // 0c-8f · EL SUELDO EN DOS PERIODOS (Paso 3, frente de la
+  // cuenta-origen, cuarto corte, 2026-12-23): el sueldo del
+  // periodo pasado y este se lee de los pagos reales.
+  {
+    const sdp = lecSueldoDosPeriodos(c, folded);
+    if (sdp) return sdp;
   }
   // 0c-9 · EL PORCENTAJE DE LA META (Paso 3, frente del cubo 2,
   // sexto corte, 2026-12-22): la meta nombrada con monto sirve
