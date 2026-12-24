@@ -508,6 +508,18 @@ describe("ola2 · cerca estructural: todo componente de cara nombra al sistema d
     // vive tras la puerta de bank-settings, que sí nombra el
     // sistema, como su hermana stmt-scan.
     "saldos-scan.tsx",
+    // ENMIENDA 1.3.1047 (Oscar, 2026-12-24, palabra expresa sobre la
+    // ventana de Enviar a): remesas.tsx VUELVE a los exentos, contra
+    // la enmienda de la Ola 3. El SendPanel ya no lee remit.for: por
+    // orden de Oscar, en ESTA ventana el Destinatario se muestra y se
+    // guarda en todo modo y con cualquier categoría («debe haber una
+    // forma de que el asesor no se pierda» — y la forma que mandó es
+    // que la ventana no lo esconda); la desviación de Cara C3-2 está
+    // declarada también en el comentario del propio panel. El editor
+    // de línea conserva sus cercas intactas. Sus monturas viven tras
+    // caras que sí nombran el sistema (instruments por
+    // tools.converter-send, Estudio por la suya).
+    "remesas.tsx",
     "passive-folios.tsx", "to-top.tsx", "ui.tsx",
     "panel.tsx", "papelera-fold.tsx", "queda-card.tsx", "bitacora-v2.tsx", "ask-record.tsx",
     "sobres.tsx",

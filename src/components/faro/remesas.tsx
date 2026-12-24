@@ -4,7 +4,9 @@ import { useMemo, useState } from "react";
 import { useFaro } from "./provider";
 import { Head } from "./panorama";
 import { FieldTip } from "./ui";
-import { ThemeSelect } from "./line-form";
+import { PickButton, PickSheet, PiecePlate } from "./fit-pick";
+import { categoryColor } from "@/lib/faro/colors";
+import { namedIconFor } from "@/lib/faro/faces";
 import { plainLine } from "./people";
 import { importToast } from "./bank-dock";
 import { useLayer } from "@/lib/manual/back";
@@ -12,8 +14,9 @@ import { dateFmt } from "@/lib/faro/datefmt";
 import { convertMinor, formatMoney, formatRate } from "@/lib/faro/money";
 import { deleteLine, upsertLine } from "@/lib/faro/reducer";
 import { remitTrend } from "@/lib/faro/remesas";
-import { isRemitCat, remitPeopleOf } from "@/lib/faro/remit-people";
-import { RemitPeople, RemitToField } from "./remit-people";
+import { remitPeopleOf } from "@/lib/faro/remit-people";
+import { RemitFace, RemitPeople, RemitToField } from "./remit-people";
+import { Lock, Send, UserRound, Waves } from "lucide-react";
 import type { Currency, Group } from "@/lib/faro/types";
 
 const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
@@ -22,30 +25,33 @@ const todayIso = () => { const d = new Date(); return `${todayKey()}-${String(d.
 
 /** Cambio → "Enviar a": the converted amount (or the typed one) becomes one expense line in the chosen book and category, this month. */
 export function SendPanel({ fromMinor, from, toMinor, to, onDone }: { fromMinor: number; from: Currency; toMinor: number; to: Currency; onDone: () => void }) {
-  const { session, lang, names, commit, commitGuarded, has } = useFaro();
+  const { session, lang, names, commit, commitGuarded } = useFaro();
   useLayer(true, onDone);
   const state = session!.ledger;
   const rate = state.settings.rateE4;
   const [group, setGroup] = useState<Group>(() => (localStorage.getItem("faro-send-group") === "fixed" ? "fixed" : "variable"));
   const [money, setMoney] = useState<Currency>(to);
   const cats = useMemo(() => state.structure.categories.filter((c) => !c.hidden && c.group === group).sort((a, b) => a.order - b.order), [state.structure, group]);
-  const options = cats.map((c) => ({ value: c.id, label: names.cat(c.id) }));
   const pick = (g: Group) => {
     const list = state.structure.categories.filter((c) => !c.hidden && c.group === g);
     const saved = localStorage.getItem(`faro-send-cat-${g}`);
     return (list.find((c) => c.id === saved) ?? list.find((c) => c.role === "remittance") ?? list[0])?.id ?? "";
   };
   const [cat, setCat] = useState(() => pick(group));
+  const [catOpen, setCatOpen] = useState(false);
+  const catObj = cats.find((c) => c.id === cat);
   // 1.3.118: Remesas → Para: who the money goes to (optional). Starts on the last person used here, if they still exist.
   const [toWho, setToWho] = useState(() => { const last = localStorage.getItem("faro-send-to") ?? ""; return remitPeopleOf(state).some((p) => p.id === last) ? last : ""; });
-  const remit = !!cat && isRemitCat(state, cat);
-  // Ola 3 (Cara C3-2): el destinatario es dato de Ritmo (remit.for) — el
-  // campo lleva su puerta Y el camino de guardado la respeta: sin la
-  // puerta, ninguna línea nace con `to`, ni siquiera desde el recuerdo
-  // («la última persona usada») que el estado inicial trae. Guardar la
-  // conversión como gasto se queda (fallo 37); el destinatario, no.
-  const canFor = has("remit.for");
-  const toName = canFor && remit && toWho ? remitPeopleOf(state).find((p) => p.id === toWho)?.name ?? "" : "";
+  // LA PERSONA, SIEMPRE EN ESTA VENTANA (Oscar, 2026-12-24, sobre su
+  // foto: «no tiene la opción de añadir aquí el nombre de la persona a
+  // la que envió»): esta ventana ES el envío, y nombrar a quién va es
+  // su punto. Las dos cercas viejas (solo categoría de remesa, y la
+  // puerta remit.for de Ritmo) la dejaban sin campo en su uso diario;
+  // su palabra las retira de ESTE panel. El editor de líneas conserva
+  // las suyas. Y el selector es el directorio unido: la persona del
+  // Registro y la de Remesas son la misma (el puente, remit-people.ts).
+  const toPerson = toWho ? remitPeopleOf(state).find((p) => p.id === toWho) ?? null : null;
+  const toName = toPerson?.name ?? "";
   const amount = money === from ? fromMinor : toMinor;
   const other = money === from ? toMinor : fromMinor;
   const otherCur: Currency = money === "USD" ? "NIO" : "USD";
@@ -55,7 +61,7 @@ export function SendPanel({ fromMinor, from, toMinor, to, onDone }: { fromMinor:
     const monthKey = todayKey();
     localStorage.setItem("faro-send-group", group);
     localStorage.setItem(`faro-send-cat-${group}`, cat);
-    if (canFor && remit) localStorage.setItem("faro-send-to", toName ? toWho : "");
+    localStorage.setItem("faro-send-to", toName ? toWho : "");
     const usd = money === "USD" ? amount : convertMinor(amount, "NIO", "USD", rate);
     const nio = money === "NIO" ? amount : convertMinor(amount, "USD", "NIO", rate);
     const note = L(lang, `Desde Cambio: ${formatMoney(usd, "USD", lang)} = ${formatMoney(nio, "NIO", lang)} a C$${formatRate(rate)} por US$`, `From Exchange: ${formatMoney(usd, "USD", lang)} = ${formatMoney(nio, "NIO", lang)} at C$${formatRate(rate)} per US$`);
@@ -68,30 +74,67 @@ export function SendPanel({ fromMinor, from, toMinor, to, onDone }: { fromMinor:
   };
   return (
     <div className="ah-form sc-form slip-apply cv-send" data-test="cv-send">
+      {/* LA CABECERA DE VERDAD (Oscar, 2026-12-24: «está pobre en su
+          cabecera. Y está demasiado pequeño»): placa con el avión de
+          enviar, el título como título, la persona elegida con su
+          cara a la derecha, y la cifra como héroe debajo. */}
+      <div className="cv-send-head">
+        <span className="cv-send-plate"><Send aria-hidden /></span>
+        <span className="cv-send-title">{L(lang, "Enviar a", "Send to")}<FieldTip topic="cambio-enviar" /></span>
+        {toPerson ? <span className="cv-send-who"><RemitFace person={toPerson} size="sm" /><span>{toPerson.name}</span></span> : null}
+      </div>
       <div className="cv-send-sum">
-        <span className="lab-head cv-send-kick">{L(lang, "Enviar a", "Send to")}<FieldTip topic="cambio-enviar" /></span>
         <strong className="num cv-send-amt" data-test="cv-send-amt">{formatMoney(amount, money, lang)}</strong>
-        <small className="num">= {formatMoney(other, otherCur, lang)} · 1 US$ = C${formatRate(rate)}</small>
+        {/* SIN LA TASA (Oscar, 2026-12-24): esta ventana solo existe
+            dentro del centro de conversiones — su única puerta es el
+            Cambio, y la calculadora llega a ella por el mismo Cambio —
+            así que la tasa ya está en pantalla arriba y repetirla aquí
+            sobra. Lo que se queda es la equivalencia del monto («=
+            $100»), que sí dice algo nuevo. Si un día nace otra puerta
+            de envío fuera del Cambio, la tasa vuelve en esa puerta,
+            que es donde haría falta. */}
+        <span className="cv-send-eq">
+          <b className="num">= {formatMoney(other, otherCur, lang)}</b>
+        </span>
       </div>
       <div className="ah-grid">
+        <RemitToField unified value={toWho} onChange={setToWho} />
         <div className="label is-wide">
-          <span className="lab-head">{L(lang, "Libro", "Book")}</span>
-          <div className="ah-sign" role="radiogroup" aria-label={L(lang, "Libro", "Book")}>
+          <span className="lab-head">{L(lang, "Libro", "Book")}<FieldTip topic="libros" /></span>
+          <div className="ah-sign cv-book" role="radiogroup" aria-label={L(lang, "Libro", "Book")}>
             {(["fixed", "variable"] as const).map((g) => (
-              <button key={g} type="button" role="radio" data-test={`cv-send-${g}`} aria-checked={group === g} aria-pressed={group === g} onClick={() => { setGroup(g); setCat(pick(g)); }}>{g === "fixed" ? L(lang, "Fijo", "Fixed") : "Variable"}</button>
+              <button key={g} type="button" role="radio" data-test={`cv-send-${g}`} aria-checked={group === g} aria-pressed={group === g} onClick={() => { setGroup(g); setCat(pick(g)); }}>{g === "fixed" ? <Lock aria-hidden /> : <Waves aria-hidden />}{g === "fixed" ? L(lang, "Fijo", "Fixed") : "Variable"}</button>
             ))}
           </div>
         </div>
-        <div className="label is-wide">
-          <span className="lab-head">{L(lang, "Categoría", "Category")}</span>
-          <ThemeSelect value={cat} onChange={setCat} options={options} />
-        </div>
-        {canFor && remit ? <RemitToField value={toWho} onChange={setToWho} /> : null}
-        <div className="label is-wide">
-          <span className="lab-head">{L(lang, "Moneda", "Currency")}</span>
-          <div className="ah-sign" role="radiogroup" aria-label={L(lang, "Moneda", "Currency")}>
-            <button type="button" role="radio" aria-checked={money === "USD"} aria-pressed={money === "USD"} onClick={() => setMoney("USD")}>{L(lang, "Dólares", "Dollars")}</button>
-            <button type="button" role="radio" aria-checked={money === "NIO"} aria-pressed={money === "NIO"} onClick={() => setMoney("NIO")}>Córdobas</button>
+        {/* LA TABLETA AL LADO DE LA CATEGORÍA (Oscar, 2026-12-24, sobre
+            sus dos recortes: «es innecesario ese espacio para categorías
+            y para hacer la selección de moneda»): la categoría deja su
+            fila entera por un botón compacto que abre su hoja, y la
+            moneda deja sus dos botones de palabra por la tableta de
+            signos ($ | C$) en un solo marco, su celda elegida teñida
+            del color de Remesas. Una fila hace el trabajo de dos. */}
+        <div className="cv-send-pair">
+          <div className="label">
+            <span className="lab-head">{L(lang, "Categoría", "Category")}<FieldTip topic="f-categoria" /></span>
+            <PickButton test="cv-cat-pick" open={catOpen} onOpen={() => setCatOpen(true)} mark={catObj ? <PiecePlate small color={categoryColor(catObj.id, catObj.color)} icon={namedIconFor(catObj)} /> : <UserRound />} text={cat ? names.cat(cat) : ""} placeholder={L(lang, "Categoría", "Category")} />
+            {catOpen ? (
+              <PickSheet
+                test="cv-cat-sheet"
+                title={L(lang, "Categoría", "Category")}
+                value={cat}
+                items={cats.map((c) => ({ id: c.id, label: names.cat(c.id), mark: <PiecePlate small color={categoryColor(c.id, c.color)} icon={namedIconFor(c)} />, color: categoryColor(c.id, c.color) }))}
+                onClose={() => setCatOpen(false)}
+                onPick={(id) => { setCat(id); setCatOpen(false); }}
+              />
+            ) : null}
+          </div>
+          <div className="label">
+            <span className="lab-head">{L(lang, "Moneda", "Currency")}<FieldTip topic="f-moneda" /></span>
+            <div className="cv-cur-tab" role="radiogroup" aria-label={L(lang, "Moneda", "Currency")}>
+              <button type="button" role="radio" aria-checked={money === "USD"} className={money === "USD" ? "is-on" : undefined} onClick={() => setMoney("USD")}>$</button>
+              <button type="button" role="radio" aria-checked={money === "NIO"} className={money === "NIO" ? "is-on" : undefined} onClick={() => setMoney("NIO")}>C$</button>
+            </div>
           </div>
         </div>
       </div>

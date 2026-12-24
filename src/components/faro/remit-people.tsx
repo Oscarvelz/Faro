@@ -17,8 +17,8 @@ import { PickButton, PickSheet } from "./fit-pick";
 import { useLayer } from "@/lib/manual/back";
 import { dateFmt } from "@/lib/faro/datefmt";
 import { formatMoney, uid } from "@/lib/faro/money";
-import { addRemitPerson, colorRemitPerson, dropRemitPeople, iconRemitPerson, initialsOf, remitByPerson, remitHistory, remitHue, remitNameKey, remitPeopleOf, renameRemitPerson, type Pair, type RemitRow } from "@/lib/faro/remit-people";
-import type { Currency, RemitPerson } from "@/lib/faro/types";
+import { addLinkedRemitPerson, addRemitPerson, colorRemitPerson, dropRemitPeople, iconRemitPerson, initialsOf, personDirectory, remitByPerson, remitHistory, remitHue, remitNameKey, remitPeopleOf, renameRemitPerson, type Pair, type RemitRow } from "@/lib/faro/remit-people";
+import type { Currency, Person, RemitPerson } from "@/lib/faro/types";
 
 const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
 
@@ -46,6 +46,16 @@ function usePeopleOps() {
       commitGuarded((s) => addRemitPerson(s, name, id).state, L(lang, `Nueva persona ${name}`, `New person ${name}`));
       return id;
     },
+    /** EL PUENTE (Oscar, 2026-12-24): elegir a alguien del Registro crea
+     * su persona de Remesas YA enlazada (pid), o completa el enlace de
+     * la que ya existía con su nombre. Una sola Carmen en todo Faro. */
+    addLinked: (person: Person): string => {
+      if (!session) return "";
+      const same = remitPeopleOf(session.ledger).find((p) => remitNameKey(p.name) === remitNameKey(person.name));
+      const id = same?.id ?? `rp-${uid().slice(0, 8)}`;
+      if (!same || same.pid !== person.id) commitGuarded((s) => addLinkedRemitPerson(s, person, id).state, L(lang, `Nueva persona ${person.name}`, `New person ${person.name}`));
+      return id;
+    },
     drop: (ids: string[]) => commitGuarded((s) => dropRemitPeople(s, ids), L(lang, "Borrar personas de Remesas", "Delete remittance people")),
     rename: (id: string, name: string) => commitGuarded((s) => renameRemitPerson(s, id, name), name),
     color: (id: string, hex: string) => commitGuarded((s) => colorRemitPerson(s, id, hex), hex),
@@ -54,25 +64,41 @@ function usePeopleOps() {
   };
 }
 
-/** "Para" / "To": the picker for a Remesas line. Optional; empty = "Sin persona". */
-export function RemitToPick({ value, onChange, test = "rp-pick" }: { value: string; onChange: (id: string) => void; test?: string }) {
+/** "Para" / "To": the picker for a Remesas line. Optional; empty = "Sin persona".
+ *  With `unified` (el puente de Oscar, 2026-12-24), the sheet lists ONE
+ *  directory: the people of Remesas and the people of the Registro by
+ *  name key, so the Carmen of the Registro is right there to pick, and
+ *  picking her creates her remittance person already bridged (pid). */
+export function RemitToPick({ value, onChange, test = "rp-pick", unified = false }: { value: string; onChange: (id: string) => void; test?: string; unified?: boolean }) {
   const { session, lang, has } = useFaro();
   const [open, setOpen] = useState(false);
   const ops = usePeopleOps();
   const people = remitPeopleOf(session?.ledger);
   const cur = people.find((p) => p.id === value) ?? null;
+  const directory = unified && session ? personDirectory(session.ledger) : null;
+  const items = directory
+    ? directory.map((e) => e.remit
+      ? { id: e.remit.id, label: e.remit.name, mark: <RemitFace person={e.remit} size="sm" />, color: remitHue(e.remit) }
+      : { id: `reg:${e.person!.id}`, label: e.person!.name, mark: <RemitFace person={{ id: e.person!.id, name: e.person!.name, ...(e.person!.color ? { color: e.person!.color } : {}) }} size="sm" />, color: remitHue({ id: e.person!.id, name: e.person!.name, ...(e.person!.color ? { color: e.person!.color } : {}) }) })
+    : people.map((p) => ({ id: p.id, label: p.name, mark: <RemitFace person={p} size="sm" />, color: remitHue(p) }));
   return (
     <>
       <PickButton test={test} open={open} onOpen={() => setOpen(true)} mark={cur ? <RemitFace person={cur} size="sm" /> : <UserRound />} text={cur?.name ?? ""} placeholder={L(lang, "Sin persona", "No person")} />
       {open ? (
         <PickSheet
           test="rp-sheet"
-          title={L(lang, "Para quién", "Sent to")}
+          title={unified ? L(lang, "Destinatario", "Recipient") : L(lang, "Para quién", "Sent to")}
           value={value}
           none={L(lang, "Sin persona", "No person")}
-          items={people.map((p) => ({ id: p.id, label: p.name, mark: <RemitFace person={p} size="sm" />, color: remitHue(p) }))}
+          items={items}
           onClose={() => setOpen(false)}
-          onPick={(id) => { onChange(id); setOpen(false); }}
+          onPick={(id) => {
+            if (id.startsWith("reg:")) {
+              const person = directory?.find((e) => e.person?.id === id.slice(4))?.person;
+              if (person) { onChange(ops.addLinked(person)); setOpen(false); return; }
+            }
+            onChange(id); setOpen(false);
+          }}
           // Ola 16 (Cara G3, en vivo): el manage de esta hoja se
           // entregaba SIN PUERTA en los tres modos — su asiento
           // (remit.manage, Completo) existía en el registro desde su
@@ -95,13 +121,17 @@ export function RemitToPick({ value, onChange, test = "rp-pick" }: { value: stri
   );
 }
 
-/** The labelled field, ready for an editor grid (Cambio "Enviar a" and the Fijos/Variables line editor). */
-export function RemitToField({ value, onChange, className = "label is-wide" }: { value: string; onChange: (id: string) => void; className?: string }) {
+/** The labelled field, ready for an editor grid (Cambio "Enviar a" and the Fijos/Variables line editor).
+ *  En la ventana de Enviar a (unified) el rótulo es «Destinatario»
+ *  (Oscar, 2026-12-24: «Para y Enviar a ya comparten el mismo
+ *  significado» — el título ya dice Enviar a; el campo nombra a la
+ *  persona). En el editor de línea queda «Para», su casa. */
+export function RemitToField({ value, onChange, className = "label is-wide", unified = false }: { value: string; onChange: (id: string) => void; className?: string; unified?: boolean }) {
   const { lang } = useFaro();
   return (
     <div className={`${className} rp-field`} data-f="to">
-      <span className="lab-head">{L(lang, "Para", "To")}<FieldTip topic="f-para" /></span>
-      <RemitToPick value={value} onChange={onChange} />
+      <span className="lab-head">{unified ? L(lang, "Destinatario", "Recipient") : L(lang, "Para", "To")}<FieldTip topic="f-para" /></span>
+      <RemitToPick value={value} onChange={onChange} unified={unified} />
     </div>
   );
 }

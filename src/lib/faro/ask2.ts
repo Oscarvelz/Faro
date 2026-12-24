@@ -79,7 +79,7 @@ import { acuseSolo } from "./acuse.ts";
 import { cleanAdvisorName, defaultAdvisorName, renameAskBack, renameQuestion } from "./advisorname.ts";
 import { greetingPrefixOf, socialKindOf, socialLine } from "./social.ts";
 import { ageOn, dateText, ownAgeDeclaredOf, ownBirthdateOf, parseDatePhrase, personByRelation, personHasRealName, personSaveQuestion, relationFromText, relationWord, type PersonSave } from "./person-registry.ts";
-import { nextBirthday } from "./people.ts";
+import { nextBirthday, personTotals } from "./people.ts";
 import { makeNamer } from "./defaults.ts";
 import { guideOf, readCoach } from "./coach.ts";
 import { aliasIn, describeLearned, frequentAliases, type LearnedAlias } from "./asklearn.ts";
@@ -101,7 +101,7 @@ import { foldQ, parseQuestion } from "./lexicon.ts";
 import { convertMinor, formatGuest, formatMoney, formatRate, fromGuestMinor, guestDef, toGuestMinor } from "./money.ts";
 import { askRecordOf, dateLabelOfDay } from "./askrecord.ts";
 import { QUESTION_BANK } from "./questionbank.ts";
-import { remitByPerson, remitHistory, recipientName, remitPeopleOf, dateOf } from "./remit-people.ts";
+import { remitByPerson, remitHistory, recipientName, remitPeopleOf, dateOf, linkedPersonOf } from "./remit-people.ts";
 import { isRemitLine } from "./remesas.ts";
 import { savingsStock } from "./savings.ts";
 import { quedaFigure } from "./queda.ts";
@@ -7027,6 +7027,20 @@ function remesaPersonaAnswer(c: Ctx, folded: string): BankResult | null {
       pieces: [{ label: person.name, minor: total }], note: null, source: ["remesas.personas"], lines: mine.length, actions: reportDoor(c, "remesas.personas", "Verlo en Remesas", "See it in Remittances"),
     };
   }
+  /* EL PUENTE DICHO EN VOZ ALTA (Oscar, 2026-12-24): si esta persona
+   * es también una del Registro (el puente de remit-people.ts, por
+   * pid o por la clave del nombre), la respuesta lo dice: la Carmen
+   * del envío y la del registro son la misma, y el Asesor no se
+   * pierde entre dos fichas. Con gasto suyo en el Registro, su cifra
+   * va en la misma frase. Sin pareja en el Registro, nada se añade:
+   * la respuesta queda como siempre. */
+  const bridgeP = linkedPersonOf(c.state, person);
+  const bridgeGift = bridgeP ? personTotals(c.state, bridgeP, c.display, c.state.settings.rateE4) : null;
+  const bridgeTxt = bridgeP
+    ? L(c.lang,
+      `Es la misma ${bridgeP.name} de tu registro de personas${bridgeGift && bridgeGift.count > 0 ? `, donde van ${c.money(bridgeGift.total)} en gastos con su nombre` : ""}.`,
+      `This is the same ${bridgeP.name} from your people registry${bridgeGift && bridgeGift.count > 0 ? `, where ${c.money(bridgeGift.total)} of spending carries their name` : ""}.`)
+    : "";
   const { rows } = remitByPerson(c.state, c.key);
   const row = vRow723 ?? rows.find((r) => r.id === person.id);
   const disp = (p: { usd: number; nio: number }) => (c.display === "USD" ? p.usd : p.nio);
@@ -7034,7 +7048,7 @@ function remesaPersonaAnswer(c: Ctx, folded: string): BankResult | null {
     return {
       kind: "answer", family: "remesas",
       verdict: L(c.lang, `No hay envíos a ${person.name} anotados: en tu libro no hay ni una remesa con su nombre.`, `No sends to ${person.name} are recorded: your book doesn't hold a single remittance under their name.`),
-      pieces: [], note: null, source: ["remesas.personas"], lines: 0, actions: reportDoor(c, "remesas.personas", "Verlo en Remesas", "See it in Remittances"),
+      pieces: [], note: bridgeTxt || null, source: ["remesas.personas"], lines: 0, actions: reportDoor(c, "remesas.personas", "Verlo en Remesas", "See it in Remittances"),
     };
   }
   const scope = /este ano|this year/.test(folded) ? "year" : /este mes|this month/.test(folded) ? "month" : "all";
@@ -7061,7 +7075,7 @@ function remesaPersonaAnswer(c: Ctx, folded: string): BankResult | null {
       ? L(c.lang, `A ${person.name} le has mandado ${c.money(disp(pair))} en total: ${row.count} envío${row.count === 1 ? "" : "s"} anotados${eachTxt}, el último el ${row.last ? fmtFecha(c, row.last) : "—"}.`, `You've sent ${person.name} ${c.money(disp(pair))} in total: ${row.count} recorded send${row.count === 1 ? "" : "s"}${eachTxt}, the last on ${row.last ? fmtFecha(c, row.last) : "—"}.`)
       : L(c.lang, `A ${person.name} le has mandado ${c.money(disp(pair))} ${scopeWord} (${scopeCount} envío${scopeCount === 1 ? "" : "s"}). Su último envío fue el ${row.last ? fmtFecha(c, row.last) : "—"}.`, `You've sent ${person.name} ${c.money(disp(pair))} ${scopeWord} (${scopeCount} send${scopeCount === 1 ? "" : "s"}). Their last send was on ${row.last ? fmtFecha(c, row.last) : "—"}.`),
     pieces: [{ label: person.name, minor: disp(pair) }],
-    note: scope === "all" ? L(c.lang, `Este año van ${c.money(disp(row.year))} y este mes ${c.money(disp(row.month))}.`, `This year it's ${c.money(disp(row.year))} and this month ${c.money(disp(row.month))}.`) : null,
+    note: [scope === "all" ? L(c.lang, `Este año van ${c.money(disp(row.year))} y este mes ${c.money(disp(row.month))}.`, `This year it's ${c.money(disp(row.year))} and this month ${c.money(disp(row.month))}.`) : "", bridgeTxt].filter(Boolean).join(" ") || null,
     source: ["remesas.personas"], lines: row.count, actions: reportDoor(c, "remesas.personas", "Verlo en Remesas", "See it in Remittances"),
   };
 }

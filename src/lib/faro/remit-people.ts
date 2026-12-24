@@ -4,7 +4,7 @@
 // minor units.
 import { convertMinor } from "./money.ts";
 import { isRemitLine } from "./remesas.ts";
-import type { LedgerState, Line, RemitPerson } from "./types";
+import type { LedgerState, Line, Person, RemitPerson } from "./types";
 
 export const NO_ONE = "";
 
@@ -27,6 +27,60 @@ export function addRemitPerson(state: LedgerState, name: string, id: string, col
   const same = list.find((p) => remitNameKey(p.name) === remitNameKey(clean));
   if (same || !clean) return { state, id: same?.id ?? "" };
   return { state: { ...state, remitPeople: [...list, { id, name: clean, ...(color ? { color } : {}) }] }, id };
+}
+
+/* ------------------------------------------------------------------ */
+/* EL PUENTE DE LA PERSONA (Oscar, 2026-12-24): «envío Money a       */
+/* Carmen, y Carmen me debe 300. Es la misma persona. Debe haber     */
+/* una forma de que el asesor no se pierda.» La forma es la clave    */
+/* del nombre: las dos listas (Remesas y el Registro) se leen como   */
+/* UN directorio, y la persona de Remesas guarda en pid el id de su  */
+/* pareja del Registro. Nada se fusiona ni se borra: cada lista      */
+/* sigue siendo la suya, y el puente dice quién es quién.            */
+/* ------------------------------------------------------------------ */
+
+/** The registry people (ledger.people), without the archived ones. */
+export function registryPeopleOf(state: LedgerState | null | undefined): Person[] {
+  return (state?.people ?? []).filter((p) => !p.archived);
+}
+
+/** The registry person a remittance person is the same human as: by the stored bridge (pid) first, then by name key. */
+export function linkedPersonOf(state: LedgerState, rp: RemitPerson): Person | null {
+  const reg = registryPeopleOf(state);
+  if (rp.pid) { const byId = reg.find((p) => p.id === rp.pid); if (byId) return byId; }
+  const key = remitNameKey(rp.name);
+  return reg.find((p) => remitNameKey(p.name) === key) ?? null;
+}
+
+/** One directory entry per human, by name key: the remittance person and the registry person of the same name are ONE entry. */
+export type DirectoryEntry = { key: string; name: string; remit?: RemitPerson; person?: Person };
+export function personDirectory(state: LedgerState): DirectoryEntry[] {
+  const byKey = new Map<string, DirectoryEntry>();
+  for (const rp of remitPeopleOf(state)) {
+    const key = remitNameKey(rp.name);
+    const e = byKey.get(key) ?? { key, name: rp.name };
+    e.remit = rp; byKey.set(key, e);
+  }
+  for (const p of registryPeopleOf(state)) {
+    const key = remitNameKey(p.name);
+    const e = byKey.get(key) ?? { key, name: p.name };
+    e.person = p; byKey.set(key, e);
+  }
+  return [...byKey.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** Adds a remittance person bridged to a registry person (pid set). Same name as an existing one = that one, and the bridge is completed on it if missing. */
+export function addLinkedRemitPerson(state: LedgerState, person: Person, id: string): { state: LedgerState; id: string } {
+  const list = remitPeopleOf(state);
+  const key = remitNameKey(person.name);
+  const same = list.find((p) => remitNameKey(p.name) === key);
+  if (same) {
+    if (same.pid === person.id) return { state, id: same.id };
+    return { state: { ...state, remitPeople: list.map((p) => (p.id === same.id ? { ...p, pid: person.id } : p)) }, id: same.id };
+  }
+  const clean = person.name.trim().slice(0, 40);
+  if (!clean) return { state, id: "" };
+  return { state: { ...state, remitPeople: [...list, { id, name: clean, pid: person.id, ...(person.color ? { color: person.color } : {}) }] }, id };
 }
 
 export function renameRemitPerson(state: LedgerState, id: string, name: string): LedgerState {

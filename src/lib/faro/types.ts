@@ -785,7 +785,14 @@ export type Settings = {
 export type WidgetPin = { c: string; s: string; store?: string };
 
 /** 1.3.118: a remittance recipient: a name, an optional colour and Faro icon. The money stays in normal lines (`line.to`). */
-export type RemitPerson = { id: string; name: string; color?: string; icon?: string };
+export type RemitPerson = { id: string; name: string; color?: string; icon?: string;
+  /** EL PUENTE DE LA PERSONA (Oscar, 2026-12-24): cuando esta persona de
+   * Remesas es la misma que una del Registro (ledger.people), pid guarda
+   * su id allí. La identidad es una: la Carmen del envío y la Carmen
+   * que debe son la misma persona, y el Asesor lo dice. El puente se
+   * tiende por la clave del nombre (remitNameKey) al crearla o al
+   * elegirla; sin pareja en el Registro, el campo no nace. */
+  pid?: string };
 
 export type SubPreset = { id: string; name?: string; icon?: string };
 

@@ -50,6 +50,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1047",
+    date: "2026-12-24",
+    level: "grande",
+    topic: "cambio-enviar",
+    title: {
+      es: "Enviar a, con su destinatario",
+      en: "Send to, with its recipient",
+    },
+    points: {
+      es: [
+        "La ventana de Enviar a creció: cabecera con su placa, la cifra en grande y el campo Destinatario siempre a la vista, con la categoría que sea.",
+        "La gente de Remesas y la de tu registro de personas son ahora una sola lista: la misma persona en todo Faro, y el Asesor lo sabe cuando te responde.",
+        "La categoría y la moneda se eligen en una sola fila: la categoría con su icono y la moneda en su tableta de signos.",
+      ],
+      en: [
+        "The Send to window grew: a header with its plate, the amount in large type and the Recipient field always in view, whatever the category.",
+        "The Remittances people and your people registry are now one list: the same person across Faro, and the Advisor knows it when it answers you.",
+        "Category and currency are picked in a single row: the category with its icon and the currency in its sign tablet.",
+      ],
+    },
+  },
+  {
     version: "1.3.1046",
     date: "2026-12-24",
     level: "grande",

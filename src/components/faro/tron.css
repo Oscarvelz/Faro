@@ -834,6 +834,10 @@ html[data-theme="tron"] .lenses .lens[aria-pressed="true"] { overflow: visible; 
 [data-theme="tron"] .cv-row.is-to .cv-cur b { color: #ff9d2a; text-shadow: 0 0 8px rgba(255, 157, 42, .6); }
 [data-theme="tron"] .cv-cur b { font-family: var(--t-display); font-weight: 600; letter-spacing: .06em; font-size: .95rem; }
 [data-theme="tron"] .cv-cur small { font-family: var(--t-display); text-transform: uppercase; letter-spacing: .12em; font-size: .56rem; color: #7fa9b5; }
+/* La tableta de moneda de Enviar a, con el color exacto de la tableta
+   que Oscar mandó de su app (2026-12-24): el naranja del «a» del
+   Cambio, pleno en el signo y teñido en el relleno. */
+[data-theme="tron"] .cv-cur-tab button.is-on { background: color-mix(in oklab, #ff9d2a 20%, transparent); color: #ff9d2a; }
 [data-theme="tron"] .cv-in, [data-theme="tron"] .cv-out { font-family: "Exo 2", system-ui, sans-serif; font-weight: 600; letter-spacing: .01em; }
 [data-theme="tron"] .cv-in { color: #eafbff; caret-color: #3fd6f5; }
 [data-theme="tron"] .cv-out { color: #ffd9a8; text-shadow: 0 0 12px rgba(255, 157, 42, .45); }

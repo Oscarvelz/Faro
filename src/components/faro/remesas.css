@@ -2,10 +2,51 @@
 .tree-kick-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .tree-restore { width: 24px; height: 24px; }
 
-.cv-send-sum { display: grid; gap: 2px; min-width: 0; }
+.cv-send-sum { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; margin-top: -6px; }
+.cv-send-eq { text-align: right; flex: none; }
+.cv-send-eq b { font-size: 1rem; font-weight: 650; white-space: nowrap; }
 .cv-send-kick { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .cv-send-amt { font-size: 1.6rem; line-height: 1.1; font-weight: 680; letter-spacing: -.02em; white-space: nowrap; color: var(--fg); }
-.cv-send-sum small { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+
+/* LA VENTANA DE ENVIAR A, MÁS GRANDE Y CON CABECERA (Oscar, 2026-12-24:
+   «está pobre en su cabecera. Y está demasiado pequeño»): la ventana
+   crece en relleno, aire y cifra, y su cabeza lleva placa, título y
+   la persona elegida con su cara. El color es el de Remesas (--rm). */
+.cv-send { --rm: #d98a5f; gap: 16px; padding: 20px 18px 18px; }
+.cv-send-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.cv-send-plate { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--rm); background: color-mix(in oklab, var(--rm) 14%, transparent); border: 1px solid color-mix(in oklab, var(--rm) 38%, transparent); }
+.cv-send-plate svg { width: 20px; height: 20px; }
+.cv-send-title { flex: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 1.22rem; font-weight: 680; letter-spacing: -.01em; color: var(--fg); }
+.cv-send-who { flex: 1 1 auto; margin-left: auto; display: inline-flex; align-items: center; justify-content: flex-end; gap: 7px; min-width: 0; font-weight: 620; color: var(--fg); }
+.cv-send-who > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cv-send .cv-send-amt { font-size: 2.05rem; }
+.cv-send .ah-actions .btn { min-height: 50px; }
+
+/* LA TABLETA AL LADO DE LA CATEGORÍA (Oscar, 2026-12-24): una fila
+   hace el trabajo de dos — la categoría en un botón compacto que
+   abre su hoja, y la moneda en la tableta de signos en un solo
+   marco, con su celda elegida teñida del color de Remesas. */
+/* AIRE ENTRE LOS GRUPOS (Oscar, 2026-12-24): Libro y Categoría bajan
+   un poquito de entre ellos y del Destinatario — la rejilla de esta
+   ventana respira con 5 px más entre filas que la de la casa. */
+.cv-send .ah-grid { row-gap: 17px; }
+
+/* EL LIBRO CON SUS ICONOS DE LA CASA (Oscar, 2026-12-24): el candado
+   de Fijos y las olas de Variables, los mismos de sus tarjetas, para
+   que la ventana se vea cohesiva con el resto de la app. */
+.cv-book button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.cv-book button svg { width: 17px; height: 17px; flex: none; }
+
+.cv-send-pair { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; }
+/* Su alto es el de una tableta, no el de un campo (Oscar, 2026-12-24:
+   «no hay razón de que las monedas tengan ese alto»), y su celda
+   elegida lleva el estilo y el color de la tableta que él mandó de
+   su app: el relleno cálido translúcido y el signo en su naranja
+   pleno. */
+.cv-cur-tab { display: inline-grid; grid-template-columns: 1fr 1fr; min-height: 36px; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; background: color-mix(in oklab, var(--surface-2) 40%, transparent); }
+.cv-cur-tab button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: .95rem; font-weight: 700; padding: 0 13px; cursor: pointer; }
+.cv-cur-tab button + button { border-left: 1px solid var(--line); }
+.cv-cur-tab button.is-on { background: color-mix(in oklab, var(--bud) 22%, transparent); color: var(--bud); }
 .cv-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .cv-actions .cv-send-open { order: 2; justify-content: center; min-height: 44px; gap: 8px; }
 .cv-actions .btn { width: 100%; min-width: 0; white-space: nowrap; }
