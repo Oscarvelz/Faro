@@ -560,7 +560,7 @@ html:root[data-theme="cyberpunk"] .stat-fold .pp-bars .pp-bar-name { font-weight
 @keyframes cp-cells-charge { 0% { opacity: .45; } 30% { opacity: 1; filter: brightness(1.5); } 60% { opacity: .6; } 100% { opacity: 1; filter: none; } }
 @keyframes cp-needle-power { 0% { opacity: 0; } 40% { opacity: 1; } 55% { opacity: .3; } 70%, 100% { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
-  html:root[data-theme="cyberpunk"] :is(.pano-pillar-track b, .stat-fold .share .bar-fill, .stat-fold .pp-bars i) { animation: cp-cells-power .6s steps(8, end) both; }
+  html:root[data-theme="cyberpunk"] :is(.pano-pillar-track b, .stat-fold .share .bar-fill, .stat-fold .pp-bars i) { animation: cp-cells-power .6s steps(8, end) backwards; } /* its end is its rest: no layer held (see cp-stream) */
   html:root[data-theme="cyberpunk"] .pano-pillar.is-open .pano-pillar-track b { animation: cp-cells-charge .45s steps(1) 1 both; }
   html:root[data-theme="cyberpunk"] .pano-dial:not(.t-speedo)::after, html:root[data-theme="cyberpunk"] .pano-dial:not(.t-speedo)::before { animation: cp-needle-power .7s steps(1) .35s both; }
   html:root[data-theme="cyberpunk"] .pano-dial:not(.t-speedo) .pano-dial-arc { animation-timing-function: steps(10, end); }

@@ -189,7 +189,9 @@ html[data-theme="cyberpunk"] .bar-fill::after {
   html[data-theme="cyberpunk"] .swipe-pane :is(.lab-head, .fold-btn h2) { animation: cp-head-in .36s steps(1) 1; }
   html[data-theme="cyberpunk"] .ask .ask-title { animation: cp-head-in .36s steps(1) .06s 1; }
   html[data-theme="cyberpunk"] .theme-swatch.swatch-cyberpunk[aria-pressed="true"] strong { animation: cp-head-in .42s steps(1) 1; }
-  html[data-theme="cyberpunk"] .bar-fill::after { animation: cp-stream 1.1s cubic-bezier(.3, .6, .4, 1) .25s 1 both; }
+  /* `backwards`, not `both`: it ends outside the bar either way, but a held end kept a layer per bar for good — and in a card
+     with cut corners every one is masked again on each frame of a scroll. */
+  html[data-theme="cyberpunk"] .bar-fill::after { animation: cp-stream 1.1s cubic-bezier(.3, .6, .4, 1) .25s 1 backwards; }
   html[data-theme="cyberpunk"] .lenses .lens[aria-pressed="true"]::before { animation: cp-tick-chase-lens 2.4s steps(1, end) infinite; }
   html[data-theme="cyberpunk"] .desk-bar::after { animation: cp-tick-chase-desk 2.4s steps(1, end) infinite; }
   /* The field takes one scan of signal light across its face as it focuses (its caret is already signal yellow). */

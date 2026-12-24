@@ -38,3 +38,29 @@ test("el brillo de la barra de Central mueve su capa, no su fondo", () => {
 test("los nombres de mes y las fechas de los sobres usan el formateador guardado", () => {
   for (const f of ["src/lib/faro/i18n.ts", "src/components/faro/sobres.tsx"]) assert.doesNotMatch(read(f), /new Intl\.DateTimeFormat/, f);
 });
+
+test("Cyberpunk: una animación que ya terminó no se queda con una capa", () => {
+  for (const name of ["cp-stream", "cp-cells-power", "pano-pop"]) {
+    const uses = css.match(new RegExp(`animation:[^;}]*${name}[^;}]*`, "g")) ?? [];
+    assert.ok(uses.length, name);
+    for (const use of uses) assert.doesNotMatch(use, /\b(both|forwards)\b/, use);
+  }
+});
+
+test("Cyberpunk: el reloj de los tics conoce a todos los que mueve y está dado de alta", () => {
+  const clock = read(FARO + "cp-ticks.ts");
+  for (const name of ["cp-brand-a", "cp-brand-b", "cp-ship-idle", "cp-tab-idle", "cp-tick-chase-desk", "cp-tick-chase-lens", "cp-hazard-march"]) {
+    assert.ok(clock.includes(`"${name}"`), name);
+    assert.match(css, new RegExp(`@keyframes ${name}\\b`), name);
+  }
+  assert.match(read(FARO + "cp-city.ts"), /startCpTicks\(\);/);
+});
+
+test("Cyberpunk: el reloj despierta justo en el siguiente cambio de dibujo", async () => {
+  const { cutsOf, nextCut } = await import("../src/components/faro/cp-ticks.ts");
+  const cuts = cutsOf([0, 0.9, 0.91, 0.93, 0.95, 1], 7000);
+  assert.deepEqual(cuts.map(Math.round), [0, 6300, 6370, 6510, 6650]);
+  assert.equal(nextCut(0, 1820, 7000, cuts), 1820);
+  assert.equal(nextCut(1820.1, 1820, 7000, cuts), 8120);
+  assert.equal(Math.round(nextCut(1820 + 6651, 1820, 7000, cuts)), 8820);
+});
