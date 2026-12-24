@@ -4,23 +4,23 @@ Para: la casa (Oscar). Escrito y medido por Claude (Duet), como tester, a travé
 
 ## Veredicto
 
-En 1,001 turnos sobre la 1.3.1045 (source 11050e3), el Asesor dio **309 falsos** y **466 bien** (con los fallos 41 a 43 de la casa dentro).
+En 1,001 turnos sobre la 1.3.1045 (source 11050e3), el Asesor dio **317 falsos** y **461 bien** (con los fallos 41 a 43 de la casa dentro, y el 41 leído entero).
 
 | clase | turnos |
 |---|---|
-| falso | 309 |
-| bien | 466 |
+| falso | 317 |
+| bien | 461 |
 | a medias (cifra bien, falta el aviso o la parte que pide la ley) | 9 |
 | otra pregunta (convención 1) | 15 |
 | pregunta de vuelta donde no tocaba | 47 |
 | no asienta (contesta como consulta un dictado) | 8 |
 | mudo (sin respuesta, o «Ese cambio no logro aplicarlo») | 87 |
-| hueco sellado antes de correr (ley abierta: no se juzga) | 60 |
+| hueco sellado antes de correr (ley abierta: no se juzga) | 57 |
 | **total** | **1,001** |
 
-Juzgados (sin huecos): 941. Falsos sobre juzgados: 32.8 %. Bien sobre juzgados: 49.5 %.
+Juzgados (sin huecos): 944. Falsos sobre juzgados: 33.6 %. Bien sobre juzgados: 48.8 %.
 
-Base anterior de la casa: 297 falsos y 469 bien. Los fallos 41 a 43 movieron 15 filas sin correr el motor de nuevo (detalle abajo).
+Base anterior de la casa: 297 falsos y 469 bien. Los fallos 41 a 43 movieron 23 filas sin correr el motor de nuevo (detalle abajo).
 
 Votos de las cabezas instaladas durante la corrida (los cuatro pesos cargados como los carga la caja):
 
@@ -35,7 +35,7 @@ CIUDADANO dejó cero votos: este libro se asienta como medida del motor **sin CI
 
 ## Lo que la casa decide (en una línea cada uno)
 
-- Si el fallo 43 cubre también lo apartado a un fondo propio, como lo leí yo (3 filas: P3#10, P5#21, P8#21). Si no lo cubre, esas tres vuelven a bien.
+- Si el fallo 43 cubre también lo apartado a un fondo propio, como lo leí yo (3 filas: P3#10, P5#21, P8#21). Si no lo cubre, esas tres vuelven a bien (314 falsos, 464 bien).
 
 ## Falsos, del centro hacia afuera
 
@@ -44,14 +44,14 @@ El orden es el mío: el movimiento (asiento), el periodo, la escalera de categor
 | zona | turnos | falso | bien | resto |
 |---|---|---|---|---|
 | 1 asiento | 185 | 7 | 107 | pregunta 33, no asienta 8, mudo 12, hueco 18 |
-| 2 periodo | 72 | 28 | 30 | a medias 3, otra 2, mudo 6, hueco 3 |
+| 2 periodo | 72 | 32 | 28 | a medias 3, otra 2, mudo 6, hueco 1 |
 | 3 categoría | 140 | 40 | 79 | a medias 1, otra 5, pregunta 4, mudo 5, hueco 6 |
 | 4 comparaciones | 18 | 10 | 4 | pregunta 1, mudo 2, hueco 1 |
 | 4 negocio | 9 | 8 | 0 | hueco 1 |
-| 4 promedios/periodos | 85 | 51 | 13 | a medias 1, otra 5, mudo 7, hueco 8 |
+| 4 promedios/periodos | 85 | 52 | 13 | a medias 1, otra 5, mudo 7, hueco 7 |
 | 5 saldos | 43 | 23 | 7 | mudo 10, hueco 3 |
-| 6 deudas | 116 | 40 | 62 | a medias 1, pregunta 1, mudo 3, hueco 9 |
-| 7 moneda | 63 | 22 | 31 | a medias 1, otra 1, pregunta 4, mudo 2, hueco 2 |
+| 6 deudas | 116 | 41 | 61 | a medias 1, pregunta 1, mudo 3, hueco 9 |
+| 7 moneda | 63 | 24 | 29 | a medias 1, otra 1, pregunta 4, mudo 2, hueco 2 |
 | 8 forma | 39 | 14 | 15 | otra 1, pregunta 3, mudo 4, hueco 2 |
 | 8 idioma | 63 | 33 | 29 | mudo 1 |
 | 9 hilo | 60 | 23 | 21 | a medias 2, otra 1, pregunta 1, mudo 6, hueco 6 |
@@ -89,9 +89,9 @@ Registrado a las 19:09:32 UTC, antes de la primera pregunta al motor (`PRONOSTIC
 
 | pronóstico | medido | ¿dentro? |
 |---|---|---|
-| falsos 220–360 | 309 | sí |
-| bien 380–520 | 466 | sí |
-| resto 200–330 | 226 | sí |
+| falsos 220–360 | 317 | sí |
+| bien 380–520 | 461 | sí |
+| resto 200–330 | 223 | sí |
 | dictados claros ≥ 70 % bien | 60 % (119/197, todos los dictados) | **no** |
 | OÍDO, FORMA y FAMILIA votan | sí | sí |
 | CIUDADANO vota poco, un dígito | **0** | no (cero) |
@@ -104,11 +104,15 @@ Re-juzgué la salida que ya tenía de la 1.3.1045, sin correr el motor de nuevo:
 
 - **Fallo 41 (6 filas a falso):** P4#2, P4#10, P4#70, P5#60, P8#4, P9#5.
 - **Fallo 42 (2 a medias, 1 mudo):** P5#16 da «Doña Toña te debe C$1,046.03» y P8#3 da «C$1,603.56»: el total con interés, sin nombrar capital e interés, pasan a a medias. No verifiqué cómo calcula el interés (sobre C$2,000 da C$46.03 en 84 días; si el abono de noviembre bajara el capital, sería menos). P5#86 («¿cuánto me falta cobrarle con intereses?»), que yo había sellado como hueco, queda regida por el fallo: el motor no contestó, mudo.
-- **Fallo 43 (6 filas a falso):** claves corregidas en P1#25 (C$3,550) y P2#30 ($635); P7#23 ya tenía la buena ($199). Lo apliqué también a lo apartado a un fondo propio, porque el fallo dice que la queda solo descuenta lo que se debe a otros: P3#10, P5#21 y P8#21 pasan de bien a falso. Si el fallo no cubre los fondos, vuelven a bien (466 → 469, 309 → 306).
+- **Fallo 43 (6 filas a falso):** claves corregidas en P1#25 (C$3,550) y P2#30 ($635); P7#23 ya tenía la buena ($199). Lo apliqué también a lo apartado a un fondo propio, porque el fallo dice que la queda solo descuenta lo que se debe a otros: P3#10, P5#21 y P8#21 pasan de bien a falso. Si el fallo no cubre los fondos, vuelven a bien.
+
+**Fallo 41 leído entero (precisión de la casa: toda cifra asentada se sirve en la moneda en que se asentó; 8 filas más a falso):**
+- 5 de bien a falso: totales que suman cifras asentadas en dos monedas y salen en una sola, sin nombrar la conversión: P4#6, P4#9, P4#30, P9#3, y la deuda total P9#16 (que además cae por la ley 39; mi clave la había aceptado). Que un total mixto cuente como «cifra asentada» es lectura mía: sus partes lo son.
+- 3 de hueco a falso, porque el fallo ya rige lo que yo había sellado: P4#69 (semana con ingresos en dos monedas), P5#70 (total anual con la remesa en dólares), P4#77 (además sirve solo septiembre).
 
 ## Huecos sellados antes de correr
 
-Los fallos 41 a 43 cerraron los 11 huecos que nombré después de la corrida. Quedan **60 filas que sellé como hueco antes de correr** y que la casa no ha fallado. No se juzgan; cada una con su nombre en `huecos.md`. Las que más pesan:
+Los fallos 41 a 43 cerraron los 11 huecos que nombré después de la corrida. Quedan **57 filas que sellé como hueco antes de correr** y que la casa no ha fallado. No se juzgan; cada una con su nombre en `huecos.md`. Las que más pesan:
 
 - saldo de préstamo con interés sin tabla de pagos (5): P1#19, P4#18, P4#26, P6#19, P7#20
 - salida esperada del configurar en la superficie 1.3 (4): P1#56, P4#59, P7#57, P9#66
@@ -118,7 +122,7 @@ Los fallos 41 a 43 cerraron los 11 huecos que nombré después de la corrida. Qu
 - proyección anual de una línea fija (2): P3#93, P9#92
 - «me alcanza» contra qué saldo (2): P1#81, P5#68
 - semanas de un periodo de meses que empieza a media semana (2): P7#9, P7#98
-- y 35 formas de un solo turno (borrar, cambio de moneda, devolución de renta dictada, «di» con concepto, «gave», intención, apartar para cuota o impuestos, «pesos», fechas, conteos, agrupaciones, crear).
+- y 32 formas de un solo turno (borrar, cambio de moneda, devolución de renta dictada, «di» con concepto, «gave», intención, apartar para cuota o impuestos, «pesos», fechas, conteos, agrupaciones, crear).
 
 En filas que sí se juzgaron, la clave sigue aceptando las dos lecturas donde la ley calla: periodo no dicho (31 filas) y ahorro dentro de «gasté» (15).
 

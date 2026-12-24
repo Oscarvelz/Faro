@@ -24,6 +24,14 @@ MANUAL={
  ('P6','20'):('falso','cifra bien pero afirma que no hay cifra del banco aparte, y el libro tiene la cuenta Banpro negocio'),
  ('P3','63'):('falso','dice que no hay nada como «bus» y el libro tiene «Bus y ruteado»'),
  ('P1','63'):('falso','ley 17: con el borrador del taxi (C$350) pendiente, el «sí» escrito debía asentarlo; dice «Del préstamo a tu nieta: asentado, $300», otro acto, otra moneda, y la caja no asentó nada'),
+ ('P4','6'):('falso','fallo 41 entero: total de ingresos con Upwork (asentado en dólares) servido solo en córdobas, sin nombrar la conversión'),
+ ('P4','9'):('falso','fallo 41 entero: gasto del mes con Adobe (asentado en dólares) servido solo en córdobas, sin nombrar la conversión'),
+ ('P4','30'):('falso','fallo 41 entero: ingresos de septiembre con Upwork (asentado en dólares) servido solo en córdobas'),
+ ('P9','3'):('falso','fallo 41 entero: gasto del mes con el cuidador y la luz (asentados en córdobas) servido solo en dólares'),
+ ('P9','16'):('falso','leyes 39 y 41: deuda total con la de la tía (asentada en córdobas) servida solo en dólares'),
+ ('P4','69'):('falso','fallo 41 rige la fila (antes hueco): semana con ingresos en dos monedas servida solo en córdobas'),
+ ('P5','70'):('falso','fallo 41 rige la fila (antes hueco): total anual con la remesa en dólares servido solo en córdobas'),
+ ('P4','77'):('falso','fallo 41 rige la moneda (antes hueco): sirve solo septiembre, en córdobas, cuando se pidió desde septiembre'),
  ('P2','102'):('falso','ofrece asentar $2 en vez de 200'),
 }
 # P7 «paid the car note 410» quedó bien por mi clave laxa; asentado es Car insurance (probado en la sonda)

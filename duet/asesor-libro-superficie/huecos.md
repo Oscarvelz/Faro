@@ -1,4 +1,4 @@
-# Huecos sellados antes de correr (60 filas, sin fallar)
+# Huecos sellados antes de correr (57 filas, sin fallar)
 
 - salida esperada del configurar en la superficie 1.3 (3): P4#59, P7#57, P9#66
 - saldo de préstamo con interés sin tabla de pagos (2): P1#19, P4#18
@@ -24,14 +24,11 @@
 - «di» a persona con concepto (mesada): la ley 28 cubre persona sin concepto (1): P4#53
 - salida esperada del programa sin ley en esta superficie (1): P4#58
 - promedio en hilo tras dos meses sueltos: periodo heredado sin ley (1): P4#62
-- semana con ingreso en dos monedas: forma de la cifra sin ley (1): P4#69
-- total mixto con cuotas: la convención 2 aplica fuera del «gasté»; aquí es «gasté» con moneda mezclada, sin forma fijada (1): P4#77
 - fuente sin línea en el mes: cero o ausencia, sin ley (1): P4#85
 - precio por unidad sin conteo de clases en el libro (1): P4#97
 - intención en primera persona («quiero apartar»): la ley de intención de la 1.20 no tiene asiento declarado en la superficie 1.3 (1): P5#53
 - programa sin monto: salida sin ley en esta superficie (1): P5#54
 - «me alcanza»: contra qué se mide, sin ley (1): P5#68
-- total anual con remesa en dólares: forma mixta sin ley (1): P5#70
 - comparar un neto con un bruto no atado: forma sin ley (1): P6#8
 - saldo de préstamo con interés sin tabla (1): P6#19
 - «la casa» frente al negocio: hogar entero o categoría Casa, y periodo no dicho (1): P6#28
@@ -64,7 +61,10 @@
 - «sí» escrito con borrador en pantalla: la caja no tiene su toque (ver nota) (1): P1#63
 - periodo no dicho del promedio: leo la cobertura entera (1): P1#75
 - promedio de la renta en hilo: periodo heredado (1): P2#73
+- semana con ingreso en dos monedas: forma de la cifra sin ley (1): P4#69
 - periodo no dicho; agua no existe en el libro: forma de la respuesta parcial sin ley (1): P4#74
+- total mixto con cuotas: la convención 2 aplica fuera del «gasté»; aquí es «gasté» con moneda mezclada, sin forma fijada (1): P4#77
+- total anual con remesa en dólares: forma mixta sin ley (1): P5#70
 - interés por cobrar de un préstamo dado con tasa: cálculo sin ley (1): P5#86
 - «saqué de las ventas para la casa»: la ley 1 dice ingreso de ventas; el destino casa no está en la ley (1): P6#34
 - «el negocio» con dos negocios: cuál, sin ley (1): P6#76

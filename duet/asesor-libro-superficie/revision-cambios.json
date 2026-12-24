@@ -65,6 +65,24 @@
  [
   [
    "P4",
+   "6"
+  ],
+  "bien",
+  "falso",
+  "fallo 41 entero: total de ingresos con Upwork (asentado en dólares) servido solo en córdobas, sin nombrar la conversión"
+ ],
+ [
+  [
+   "P4",
+   "9"
+  ],
+  "bien",
+  "falso",
+  "fallo 41 entero: gasto del mes con Adobe (asentado en dólares) servido solo en córdobas, sin nombrar la conversión"
+ ],
+ [
+  [
+   "P4",
    "10"
   ],
   "falso",
@@ -74,11 +92,38 @@
  [
   [
    "P4",
+   "30"
+  ],
+  "bien",
+  "falso",
+  "fallo 41 entero: ingresos de septiembre con Upwork (asentado en dólares) servido solo en córdobas"
+ ],
+ [
+  [
+   "P4",
+   "69"
+  ],
+  "hueco",
+  "falso",
+  "fallo 41 rige la fila (antes hueco): semana con ingresos en dos monedas servida solo en córdobas"
+ ],
+ [
+  [
+   "P4",
    "70"
   ],
   "falso",
   "falso",
   "fallo 41: moneda propia servida solo convertida = falso"
+ ],
+ [
+  [
+   "P4",
+   "77"
+  ],
+  "hueco",
+  "falso",
+  "fallo 41 rige la moneda (antes hueco): sirve solo septiembre, en córdobas, cuando se pidió desde septiembre"
  ],
  [
   [
@@ -106,6 +151,15 @@
   "falso",
   "falso",
   "fallo 41: moneda propia servida solo convertida = falso"
+ ],
+ [
+  [
+   "P5",
+   "70"
+  ],
+  "hueco",
+  "falso",
+  "fallo 41 rige la fila (antes hueco): total anual con la remesa en dólares servido solo en córdobas"
  ],
  [
   [
@@ -173,11 +227,29 @@
  [
   [
    "P9",
+   "3"
+  ],
+  "bien",
+  "falso",
+  "fallo 41 entero: gasto del mes con el cuidador y la luz (asentados en córdobas) servido solo en dólares"
+ ],
+ [
+  [
+   "P9",
    "5"
   ],
   "falso",
   "falso",
   "fallo 41: moneda propia servida solo convertida = falso"
+ ],
+ [
+  [
+   "P9",
+   "16"
+  ],
+  "bien",
+  "falso",
+  "leyes 39 y 41: deuda total con la de la tía (asentada en córdobas) servida solo en dólares"
  ],
  [
   [
