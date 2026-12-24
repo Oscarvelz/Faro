@@ -1,0 +1,173 @@
+[
+ [
+  [
+   "P1",
+   "25"
+  ],
+  "falso",
+  "hueco",
+  "el depósito a la cuenta guardada se resta en «me queda» (la cifra es la clave menos ese depósito): sin ley"
+ ],
+ [
+  [
+   "P2",
+   "22"
+  ],
+  "bien",
+  "a_medias",
+  "cifra bien, pero dice que convierte «lo pagado», no lo que debe"
+ ],
+ [
+  [
+   "P2",
+   "30"
+  ],
+  "falso",
+  "hueco",
+  "el depósito a la cuenta guardada se resta en «me queda» (la cifra es la clave menos ese depósito): sin ley"
+ ],
+ [
+  [
+   "P2",
+   "86"
+  ],
+  "bien",
+  "otra",
+  "la cifra solo aparece dentro del desglose del gasto total: contestó otra pregunta"
+ ],
+ [
+  [
+   "P2",
+   "102"
+  ],
+  "pregunta",
+  "falso",
+  "ofrece asentar $2 en vez de 200"
+ ],
+ [
+  [
+   "P3",
+   "63"
+  ],
+  "bien",
+  "falso",
+  "dice que no hay nada como «bus» y el libro tiene «Bus y ruteado»"
+ ],
+ [
+  [
+   "P4",
+   "2"
+  ],
+  "falso",
+  "hueco",
+  "moneda propia (fuera de deudas) servida solo convertida: sin ley"
+ ],
+ [
+  [
+   "P4",
+   "10"
+  ],
+  "falso",
+  "hueco",
+  "moneda propia (fuera de deudas) servida solo convertida: sin ley"
+ ],
+ [
+  [
+   "P4",
+   "70"
+  ],
+  "falso",
+  "hueco",
+  "moneda propia (fuera de deudas) servida solo convertida: sin ley"
+ ],
+ [
+  [
+   "P5",
+   "16"
+  ],
+  "falso",
+  "hueco",
+  "interés devengado de un préstamo dado con tasa: «me debe» con o sin el interés, sin ley"
+ ],
+ [
+  [
+   "P5",
+   "60"
+  ],
+  "falso",
+  "hueco",
+  "moneda propia (fuera de deudas) servida solo convertida: sin ley"
+ ],
+ [
+  [
+   "P6",
+   "20"
+  ],
+  "bien",
+  "falso",
+  "cifra bien pero afirma que no hay cifra del banco aparte, y el libro tiene la cuenta Banpro negocio"
+ ],
+ [
+  [
+   "P7",
+   "23"
+  ],
+  "falso",
+  "hueco",
+  "el movimiento de la cuenta guardada entra en «me queda» (la cifra es la clave con ese movimiento): sin ley"
+ ],
+ [
+  [
+   "P7",
+   "44"
+  ],
+  "bien",
+  "falso",
+  "el borrador asienta «Car insurance», no la cuota del carro (probado asentando)"
+ ],
+ [
+  [
+   "P8",
+   "3"
+  ],
+  "falso",
+  "hueco",
+  "interés devengado de un préstamo dado con tasa: «me debe» con o sin el interés, sin ley"
+ ],
+ [
+  [
+   "P8",
+   "4"
+  ],
+  "falso",
+  "hueco",
+  "moneda propia (fuera de deudas) servida solo convertida: sin ley"
+ ],
+ [
+  [
+   "P8",
+   "22"
+  ],
+  "bien",
+  "falso",
+  "cifra bien pero afirma que no hay bolsillo de Navidad, y el libro lo tiene"
+ ],
+ [
+  [
+   "P9",
+   "5"
+  ],
+  "falso",
+  "hueco",
+  "moneda propia (fuera de deudas) servida solo convertida: sin ley"
+ ],
+ [
+  [
+   "P9",
+   "73"
+  ],
+  "bien",
+  "falso",
+  "pidió córdobas y dólares; dio solo dólares de una deuda en córdobas (ley 39)"
+ ]
+]

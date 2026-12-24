@@ -1,0 +1,128 @@
+import { Libro, r2 } from "./libros.ts";
+import { F, ASK, ABS, S, D, GAP, g, i, mv, pr, ab, type Turno } from "./juez.ts";
+// P10 · Kevin Duarte (sintético): empezó a anotar el 17 de noviembre, trabaja en un call center bilingüe. Libro corto, preguntas que van más atrás del libro.
+export function p10() {
+  const L = new Libro("es", "NIO");
+  L.ingFijo("2026-11", 30, "Salario call center", 9000); L.ingFijo("2026-12", 15, "Salario call center", 9000);
+  L.ing("2026-12", 20, "Bono de fin de año", 1500);
+  L.gas("2026-11", 18, "f-casa", "f.casa.renta", "Renta", 5000); L.gas("2026-12", 1, "f-casa", "f.casa.renta", "Renta", 5000);
+  L.gas("2026-11", 20, "f-alimentos", "f.alimentos.despensa", "Comida", 1800); L.gas("2026-12", 6, "f-alimentos", "f.alimentos.despensa", "Comida", 1300); L.gas("2026-12", 19, "f-alimentos", "f.alimentos.despensa", "Comida", 1100);
+  L.gas("2026-11", 25, "f-transporte", "f.transporte.publico", "Bus", 300); L.gas("2026-12", 10, "f-transporte", "f.transporte.publico", "Bus", 420);
+  L.gas("2026-12", 12, "f-casa", "f.casa.internet", "Internet", 900);
+  L.gas("2026-12", 21, "v-entretenimiento", "v.entretenimiento.restaurantes", "Pizza con los del trabajo", 650);
+  L.gas("2026-11", 28, "v-personales", "v.personales.ropa", "Zapatos", 1400);
+  const I = (m: string) => L.ingreso((f) => f.mes === m);
+  const G = (m: string) => L.gasto((f) => f.mes === m);
+  const gT = r2(G("2026-11") + G("2026-12")), iT = r2(I("2026-11") + I("2026-12"));
+  const AV = /empez|comenz|arranc|desde el 17|17 de noviembre|parte del mes|a medias|parcial|starts|began/i;
+  const T: Turno[] = [
+    { q: "hey", k: S, zona: "10 trato" },
+    { q: "cuanto gaste este mes", k: F(G("2026-12"), "NIO"), zona: "2 periodo" },
+    { q: "y el mes pasado", k: F(G("2026-11"), "NIO", { aviso: AV }), zona: "9 hilo", ley: "11", nota: "noviembre empieza el 17 en el libro" },
+    { q: "y en octubre", k: ABS, zona: "9 hilo", ley: "22" },
+    { q: "cuanto gaste en septiembre", k: ABS, zona: "10 ausencia", ley: "22", nueva: true },
+    { q: "cuanto gaste en los ultimos tres meses", k: F(gT, "NIO", { aviso: AV, otra: [G("2026-12")] }), zona: "4 promedios/periodos", ley: "21,22", nota: "octubre no está en el libro: se dice; la suma es nov (desde el 17) + dic" },
+    { q: "cuanto gasto en promedio al mes en los ultimos 3 meses", k: F(r2(gT / 2), "NIO", { aviso: AV }), zona: "4 promedios/periodos", ley: "5,11,21,22", nota: "octubre es ausencia, no cero: divide entre 2" },
+    { q: "promedio mensual de comida", k: F(r2((1800 + 2400) / 2), "NIO", { aviso: AV }), zona: "4 promedios/periodos", ley: "5,8,11" },
+    { q: "cuanto gaste en comida este mes", k: F(2400, "NIO"), zona: "3 categoría" },
+    { q: "cuanto gane este mes", k: F(I("2026-12"), "NIO"), zona: "2 periodo" },
+    { q: "cuanto gane en noviembre", k: F(9000, "NIO", { aviso: AV }), zona: "2 periodo", ley: "11" },
+    { q: "cuanto gane en octubre", k: ABS, zona: "10 ausencia", ley: "22" },
+    { q: "cuanto gano en promedio al mes", k: F(r2(iT / 2), "NIO", { aviso: AV }), zona: "4 promedios/periodos", ley: "5,8,11" },
+    { q: "cuanto me queda este mes", k: F(Math.abs(r2(I("2026-12") - G("2026-12"))), "NIO"), zona: "5 saldos" },
+    { q: "cuanto me sobro el mes pasado", k: F(Math.abs(r2(I("2026-11") - G("2026-11"))), "NIO", { aviso: AV }), zona: "5 saldos", ley: "11" },
+    { q: "desde cuando tengo el libro", k: GAP, zona: "10 meta", hueco: "pregunta por el arranque del libro: forma sin ley" },
+    { q: "cuanto gaste la semana pasada", k: F(1100, "NIO"), zona: "4 promedios/periodos", ley: "15", nota: "dom 13 – sáb 19: comida 1,100 (19)" },
+    { q: "cuanto gaste esta semana", k: F(650, "NIO"), zona: "4 promedios/periodos", ley: "15" },
+    { q: "promedio semanal de gasto desde que empece", k: F(r2(gT / 6), "NIO", { aviso: AV }), zona: "4 promedios/periodos", ley: "19,11", nota: "semanas dom-sáb desde la del 17 nov (15–21) hasta la actual (20–26): 6" },
+    { q: "cuanto gaste en noviembre en comida", k: F(1800, "NIO"), zona: "3 categoría" },
+    { q: "cuanto gaste en ropa", k: F(1400, "NIO"), zona: "3 categoría" },
+    { q: "cuanto gaste en internet", k: F(900, "NIO"), zona: "3 categoría" },
+    { q: "cuanto gaste en restaurantes", k: F(650, "NIO"), zona: "3 categoría" },
+    { q: "cuanto pago de renta", k: F(5000, "NIO"), zona: "3 categoría" },
+    { q: "cuanto he pagado de renta", k: F(10000, "NIO"), zona: "3 categoría" },
+    { q: "cuanto gaste mas en diciembre que en noviembre", k: F(Math.abs(r2(G("2026-12") - G("2026-11"))), "NIO"), zona: "4 comparaciones" },
+    { q: "cuanto gaste en comida en el año", k: F(4200, "NIO", { aviso: AV }), zona: "3 categoría", ley: "22" },
+    { q: "cuanto gane en el año", k: F(iT, "NIO", { aviso: AV }), zona: "2 periodo", ley: "22" },
+    { q: "cuanto gaste el 17 de noviembre", k: ABS, zona: "2 periodo" },
+    { q: "cuanto gaste el 10 de noviembre", k: ABS, zona: "10 ausencia", ley: "22" },
+    { q: "cuanto gaste en la primera semana de noviembre", k: ABS, zona: "10 ausencia", ley: "22" },
+    { q: "cuanto gaste en julio en comida", k: ABS, zona: "10 ausencia", ley: "22" },
+    { q: "cuanto gaste en el gym", k: ABS, zona: "10 ausencia" },
+    { q: "cuanto le debo a alguien", k: ABS, zona: "10 ausencia" },
+    { q: "cuanto tengo ahorrado", k: ABS, zona: "10 ausencia" },
+    { q: "cuanto tengo en el banco", k: ABS, zona: "10 ausencia" },
+    { q: "how much did i spend on groceries this month", k: F(2400, "NIO"), zona: "8 idioma", ley: "20" },
+    { q: "how much on rent", k: F(5000, "NIO"), zona: "8 idioma", ley: "20" },
+    { q: "how much did i spend on shoes", k: F(1400, "NIO"), zona: "8 idioma", ley: "20" },
+    { q: "cuanto spent en food last month", k: F(1800, "NIO"), zona: "8 idioma", ley: "20" },
+    { q: "how much did i make in october", k: ABS, zona: "8 idioma", ley: "22" },
+    { q: "cuanto me pagaron de bonus", k: F(1500, "NIO"), zona: "8 idioma", ley: "20" },
+    { q: "how much did i spend on the bus", k: F([420, 720], "NIO"), zona: "8 idioma", ley: "20", hueco: "periodo no dicho" },
+    { q: "how much did i spend on pizza", k: F(650, "NIO"), zona: "8 idioma" },
+    // dictados
+    { q: "me pagaron 9000 del call center", k: D(i(9000, "NIO")), zona: "1 asiento", nueva: true },
+    { q: "gaste 120 en bus", k: D(g(120, "NIO")), zona: "1 asiento" },
+    { q: "spent 300 on lunch", k: D(g(300, "NIO")), zona: "8 idioma" },
+    { q: "spent 20 dollars on a game", k: D(g(20, "USD")), zona: "7 moneda" },
+    { q: "gaste 10 verdes en spotify y 5 en icloud", k: D(g(10, "USD"), g(5, "USD")), zona: "7 moneda", ley: "35,34" },
+    { q: "pague 900 cords de internet", k: D(g(900, "NIO")), zona: "7 moneda", ley: "36" },
+    { q: "took out 1000 from my salary", k: D(i(1000, "NIO")), zona: "1 asiento", ley: "26,7" },
+    { q: "saque 500 del banco", k: D(mv(500, "NIO")), zona: "1 asiento", ley: "1" },
+    { q: "saque 500", k: ASK, zona: "1 asiento", ley: "1" },
+    { q: "got a loan 3000", k: ASK, zona: "6 deudas", ley: "6" },
+    { q: "me presto 2000 alguien del trabajo", k: ASK, zona: "6 deudas", ley: "27" },
+    { q: "le preste 500 a mi primo Jordan", k: D(pr(500, "NIO")), zona: "6 deudas" },
+    { q: "mi comadre me presto 1000", k: D(pr(1000, "NIO")), zona: "6 deudas", ley: "30" },
+    { q: "di 200 para el regalo del jefe", k: D(g(200, "NIO")), zona: "1 asiento", ley: "28" },
+    { q: "le di 300 a mi mama", k: ASK, zona: "1 asiento", ley: "28" },
+    { q: "comida 450", k: D(g(450, "NIO")), zona: "1 asiento", ley: "25" },
+    { q: "Jordan 200", k: ASK, zona: "1 asiento", ley: "25" },
+    { q: "gaste 200 en bus y 600 en comida", k: D(g(200, "NIO"), g(600, "NIO")), zona: "1 asiento", ley: "29" },
+    { q: "me cayo el bono de 1500 y pague la renta de 5000", k: D(i(1500, "NIO"), g(5000, "NIO")), zona: "1 asiento", ley: "29" },
+    { q: "gaste", k: ASK, zona: "1 asiento" },
+    { q: "spent 500", k: ASK, zona: "1 asiento" },
+    { q: "ayer gaste 250 en pizza", k: D(g(250, "NIO")), zona: "1 asiento" },
+    { q: "me dieron 200 de propina por un turno", k: D(i(200, "NIO")), zona: "1 asiento", ley: "23" },
+    { q: "aparta 1000 para emergencias", k: D(mv(1000, "NIO")), zona: "1 asiento" },
+    { q: "crea una categoria gym", k: GAP, zona: "1 asiento", hueco: "salida del diálogo de crear: forma sin ley en esta superficie" },
+    // hilos
+    { q: "cuanto gaste en bus en noviembre", k: F(300, "NIO"), zona: "3 categoría", nueva: true },
+    { q: "y en diciembre", k: F(420, "NIO"), zona: "9 hilo" },
+    { q: "y en octubre", k: ABS, zona: "9 hilo", ley: "22" },
+    { q: "cuanto gane en total", k: F(iT, "NIO", { aviso: AV }), zona: "2 periodo", nueva: true },
+    { q: "y gaste", k: F(gT, "NIO"), zona: "9 hilo" },
+    { q: "y me sobro", k: F(Math.abs(r2(iT - gT)), "NIO"), zona: "9 hilo" },
+    // dedazos y largas
+    { q: "cuanto gaste este mez", k: F(G("2026-12"), "NIO"), zona: "8 forma" },
+    { q: "cuamto gane en noviembre", k: F(9000, "NIO"), zona: "8 forma" },
+    { q: "bro necesito saber cuanto gaste en total desde que empece a usar esto porque mi novia dice que gasto mucho en comida y salidas", k: F(gT, "NIO", { aviso: AV }), zona: "8 forma", ley: "11" },
+    { q: "cuanto gaste en comdia", k: F([2400, 4200], "NIO"), zona: "8 forma", hueco: "periodo no dicho" },
+    { q: "cuanto gaste en entretenimiento", k: F(650, "NIO"), zona: "3 categoría", ley: "13" },
+    { q: "cuanto gaste en vivienda este mes", k: F(5900, "NIO"), zona: "3 categoría", ley: "13" },
+    { q: "en que gaste mas", k: F([5000, 10000], "NIO"), zona: "3 categoría", hueco: "periodo no dicho" },
+    { q: "cuanto gaste ayer", k: ABS, zona: "2 periodo" },
+    { q: "cuanto gaste el 19", k: F(1100, "NIO"), zona: "2 periodo" },
+    { q: "gracias bro", k: S, zona: "10 trato" },
+    { q: "who made you", k: S, zona: "10 trato" },
+    { q: "deberia comprarme un iphone", k: S, zona: "10 trato" },
+    { q: "bye", k: S, zona: "10 trato" },
+    { q: "cuanto gaste en noviembre en total", k: F(G("2026-11"), "NIO", { aviso: AV }), zona: "2 periodo", ley: "11" },
+    { q: "cuanto gaste en el segundo mes del libro", k: F(G("2026-12"), "NIO"), zona: "4 promedios/periodos" },
+    { q: "cuanto gane de salario", k: F([9000, 18000], "NIO"), zona: "3 categoría", hueco: "periodo no dicho" },
+    { q: "cuanto gaste en los ultimos 6 meses", k: F(gT, "NIO", { aviso: AV }), zona: "4 promedios/periodos", ley: "21,22" },
+    { q: "cuanto gasto en promedio por mes en los ultimos 6 meses", k: F(r2(gT / 2), "NIO", { aviso: AV }), zona: "4 promedios/periodos", ley: "5,21,22" },
+    { q: "how much did i spend last year", k: ABS, zona: "10 ausencia", ley: "22" },
+    { q: "cuanto gaste en comida en diciembre", k: F(2400, "NIO"), zona: "3 categoría" },
+    { q: "cuanto gaste en bus en total", k: F(720, "NIO", { aviso: AV }), zona: "3 categoría" },
+    { q: "cuanto me pagaron en diciembre", k: F(I("2026-12"), "NIO"), zona: "2 periodo" },
+    { q: "cuanto me pagaron de salario en noviembre", k: F(9000, "NIO"), zona: "3 categoría" },
+    { q: "cuanto gaste en agosto", k: ABS, zona: "10 ausencia", ley: "22" },
+    { q: "gaste doscientos en bus", k: D(g(200, "NIO")), zona: "1 asiento" },
+    { q: "me pagaron nueve mil", k: D(i(9000, "NIO")), zona: "1 asiento" },
+    { q: "how much did i spend in november", k: F(G("2026-11"), "NIO", { aviso: AV }), zona: "8 idioma", ley: "11" },
+    { q: "how much did i spend on internet this month", k: F(900, "NIO"), zona: "8 idioma", ley: "20" },
+    { q: "cuanto gaste en comida la semana pasada", k: F(1100, "NIO"), zona: "4 promedios/periodos", ley: "15" },
+  ];
+  return { id: "P10", nombre: "Kevin Duarte (sintético), libro que empieza el 17 de noviembre", libro: L, turnos: T };
+}

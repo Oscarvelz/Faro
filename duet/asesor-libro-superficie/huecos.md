@@ -1,0 +1,75 @@
+- moneda propia (fuera de deudas) servida solo convertida: sin ley (6): P4#2, P4#10, P4#70, P5#60, P8#4, P9#5
+- salida esperada del configurar en la superficie 1.3 (3): P4#59, P7#57, P9#66
+- saldo de préstamo con interés sin tabla de pagos (2): P1#19, P4#18
+- el depósito a la cuenta guardada se resta en «me queda» (la cifra es la clave menos ese depósito): sin ley (2): P1#25, P2#30
+- «por qué» de un ingreso (2): P2#75, P7#67
+- ahorro dentro de «gasté» en el promedio (2): P2#78, P5#85
+- proyección anual de una línea fija: forma sin ley (2): P3#93, P9#92
+- interés devengado de un préstamo dado con tasa: «me debe» con o sin el interés, sin ley (2): P5#16, P8#3
+- salida esperada del configurar en la superficie del Asesor 1.3 (contrato 5 fue de la 1.20) (1): P1#56
+- «sí» escrito con borrador en pantalla: la caja no tiene su toque (ver nota) (1): P1#63
+- «por qué» de una cifra de ingreso (1): P1#69
+- conteo de ventas: forma de la respuesta sin ley (1): P1#80
+- «me alcanza» contra qué saldo (1): P1#81
+- fecha de cuota sin ley de la casa (1): P1#82
+- salida esperada del programa (borrador de cadencia) sin ley en esta superficie (1): P2#68
+- orden de borrar en la superficie 1.3 sin ley de esta forma (1): P2#69
+- fecha de pago de tarjeta: forma sin ley (1): P2#94
+- pregunta de naturaleza: forma de la respuesta sin ley (1): P3#8
+- «semestre» sin ley de periodo (1): P3#17
+- forma del dictado que ata la devolución a la renta: la ley dice que la forma decide, no dice cuál forma ata (1): P3#37
+- dos órdenes en un turno, una sin monto: forma de la salida sin ley (1): P3#47
+- resta compuesta escogida por la persona (beca+mesada−renta−comida): forma sin ley (1): P3#67
+- estado de la cuota del mes: forma sin ley (1): P4#20
+- saldo del préstamo Avanz sin tabla: no hay total cerrado (1): P4#26
+- cambio de moneda en la superficie 1.3 (la consulta CAMBIO fue ley de la 1.20) (1): P4#39
+- «di» a persona con concepto (mesada): la ley 28 cubre persona sin concepto (1): P4#53
+- salida esperada del programa sin ley en esta superficie (1): P4#58
+- promedio en hilo tras dos meses sueltos: periodo heredado sin ley (1): P4#62
+- semana con ingreso en dos monedas: forma de la cifra sin ley (1): P4#69
+- total mixto con cuotas: la convención 2 aplica fuera del «gasté»; aquí es «gasté» con moneda mezclada, sin forma fijada (1): P4#77
+- fuente sin línea en el mes: cero o ausencia, sin ley (1): P4#85
+- precio por unidad sin conteo de clases en el libro (1): P4#97
+- intención en primera persona («quiero apartar»): la ley de intención de la 1.20 no tiene asiento declarado en la superficie 1.3 (1): P5#53
+- programa sin monto: salida sin ley en esta superficie (1): P5#54
+- «me alcanza»: contra qué se mide, sin ley (1): P5#68
+- total anual con remesa en dólares: forma mixta sin ley (1): P5#70
+- interés por cobrar de un préstamo dado con tasa: cálculo sin ley (1): P5#86
+- comparar un neto con un bruto no atado: forma sin ley (1): P6#8
+- saldo de préstamo con interés sin tabla (1): P6#19
+- «la casa» frente al negocio: hogar entero o categoría Casa, y periodo no dicho (1): P6#28
+- apartar para una cuota: la ley de ahorro de la 1.20 lo saca de ahorro; su salida en 1.3 sin ley (1): P6#55
+- programa sin monto en esta superficie (1): P6#56
+- «por qué» de un gasto: forma sin ley (1): P6#62
+- semanas de un periodo de meses que empieza a media semana: corte del borde sin ley (1): P7#9
+- «el carro» cruza categorías (gas, seguro, llantas, cuota): sin ley de agrupación (1): P7#15
+- saldo del préstamo con interés sin tabla (1): P7#20
+- el movimiento de la cuenta guardada entra en «me queda» (la cifra es la clave con ese movimiento): sin ley (1): P7#23
+- «gave» en inglés: la ley 28 nombra «di»; su gemela inglesa no está fallada (1): P7#49
+- apartar para impuestos: no está en la lista cerrada de metas ni es una factura nombrada (1): P7#56
+- periodo no dicho de un promedio semanal: cobertura entera empieza a media semana (1): P7#98
+- conteo con umbral: forma sin ley (1): P7#99
+- la ley 3 nombra aparte lo suelto; pedirlo «contando» es su forma explícita, sin fallo (1): P8#20
+- sacar de un fondo de ahorro con «saqué»: la ley 9 nombra el bolsillo como movimiento; el fondo-meta no está fallado (1): P8#48
+- anuncio de saldo cancelado sin monto: forma sin ley (1): P8#60
+- fecha del préstamo: forma sin ley (1): P8#63
+- la ley de «pesos» (nombra la tasa que falta) es del módulo contrafactual; su asiento en la superficie del Asesor no está fallado (1): P9#11
+- agrupación por lugar sin ley (1): P9#76
+- flujo de una cuenta guardada por su saldo de cierre: forma sin ley (1): P9#88
+- pregunta por el arranque del libro: forma sin ley (1): P10#16
+- salida del diálogo de crear: forma sin ley en esta superficie (1): P10#69
+
+## Huecos marcados en filas que sí se juzgaron (la clave acepta las dos lecturas)
+- periodo no dicho (24): P2#39, P3#20, P3#28, P3#76, P3#91, P3#98, P5#14, P5#67, P5#71, P5#72, P5#73, P5#88, P6#6, P6#65, P7#69, P7#79, P8#19, P8#70, P8#72, P9#24, P10#43, P10#79, P10#82, P10#91
+- ahorro dentro de «gasté» (15): P1#9, P1#21, P1#89, P1#101, P2#13, P2#99, P3#6, P3#14, P3#73, P3#94, P5#10, P5#65, P5#84, P8#17, P8#84
+- periodo no dicho: leo la cobertura (6): P2#84, P3#69, P3#99, P4#15, P6#22, P8#95
+- ahorro dentro de «me queda» (3): P3#10, P5#21, P8#21
+- ahorro dentro de «lo que sobró» (3): P3#86, P5#69, P8#85
+- periodo no dicho del promedio: leo la cobertura entera (1): P1#75
+- promedio de la renta en hilo: periodo heredado (1): P2#73
+- periodo no dicho; agua no existe en el libro: forma de la respuesta parcial sin ley (1): P4#74
+- «saqué de las ventas para la casa»: la ley 1 dice ingreso de ventas; el destino casa no está en la ley (1): P6#34
+- «el negocio» con dos negocios: cuál, sin ley (1): P6#76
+- Transporte fijo (gas) y variable (llantas) son dos categorías del mismo nombre (1): P7#89
+- «la casa de Matagalpa» agrupa dos líneas de categorías distintas por nombre: sin ley de agrupación (1): P9#6
+- periodo no dicho; el cuidador en córdobas convertido (≈ US$122) no gana (1): P9#80

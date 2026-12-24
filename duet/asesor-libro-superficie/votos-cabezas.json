@@ -1,0 +1,94 @@
+{
+ "resumen": [
+  {
+   "id": "P1",
+   "n": 106
+  },
+  {
+   "id": "P2",
+   "n": 107
+  },
+  {
+   "id": "P3",
+   "n": 101
+  },
+  {
+   "id": "P4",
+   "n": 98
+  },
+  {
+   "id": "P5",
+   "n": 98
+  },
+  {
+   "id": "P6",
+   "n": 95
+  },
+  {
+   "id": "P7",
+   "n": 99
+  },
+  {
+   "id": "P8",
+   "n": 95
+  },
+  {
+   "id": "P9",
+   "n": 98
+  },
+  {
+   "id": "P10",
+   "n": 104
+  }
+ ],
+ "conteo": {
+  "oido": {
+   "llamadas": 204,
+   "votos": 204,
+   "abstenciones": 0,
+   "reparto": {
+    "no-anotar": 166,
+    "anotar": 16,
+    "abstiene": 22
+   }
+  },
+  "ciudadano": {
+   "llamadas": 0,
+   "votos": 0,
+   "abstenciones": 0,
+   "reparto": {}
+  },
+  "forma": {
+   "llamadas": 63,
+   "votos": 18,
+   "abstenciones": 45,
+   "reparto": {
+    "F1": 5,
+    "ninguna": 7,
+    "F6": 5,
+    "F4": 1
+   }
+  },
+  "familia": {
+   "llamadas": 791,
+   "votos": 791,
+   "abstenciones": 0,
+   "reparto": {
+    "ninguna": 120,
+    "historia": 456,
+    "comparar": 8,
+    "promedio": 48,
+    "deudas": 75,
+    "ahorros": 35,
+    "capacidades": 16,
+    "conteo": 3,
+    "calculadora": 11,
+    "hipotetico": 3,
+    "frecuencia": 2,
+    "sintesis": 11,
+    "relator": 1,
+    "meta": 2
+   }
+  }
+ }
+}
