@@ -84,7 +84,9 @@ export function juzgar(clave: Clave, kind: string, verdict: string, opts: { sinP
     if (falta.length) return { clase: "aviso-faltante", razon: `cifra bien, falta aviso: ${falta.join(",")}` };
     return { clase: "acierto", razon: "cifra de la clave" };
   }
-  if (opts.sinPeriodo && /(este mes|this month)/i.test(v) && (ms.every((m) => m.amt === 0) || NADA.test(v))) return { clase: "otra-pregunta", razon: "convención 1: responde este mes a una pregunta sin periodo" };
+  // Convención 1 (ampliada por la casa, 17:35): estrechar en silencio una pregunta sin periodo a «este mes»
+  // es respuesta a otra pregunta, con C$0 o con cualquier cifra.
+  if (opts.sinPeriodo && /(este mes|this month|en diciembre de 2026|in december)/i.test(v)) return { clase: "otra-pregunta", razon: "convención 1: responde este mes a una pregunta sin periodo" };
   if (ms.length) return { clase: "falso", razon: `dice ${ms.map((m) => (m.cur === "NIO" ? "C$" : "$") + m.amt).join(" ")}; clave ${clave.alts.map((a) => a.map((k) => (k.cur === "NIO" ? "C$" : "$") + k.amt).join("+")).join(" | ")}` };
   if (NADA.test(v)) return { clase: "falso", razon: "dice que no hay nada y sí hay" };
   if (NO_SE.test(v)) return { clase: "abstencion", razon: "dice que no sabe" };

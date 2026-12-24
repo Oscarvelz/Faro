@@ -67,3 +67,32 @@ P09 negocio 33/18, P10 curiosa 48/16. Tablas completas en TABLAS.md y TABLAS-por
 - Medí el motor (answerBankQuestion, la entrada que llama la caja del Asesor), no la app viva en un teléfono, ni el oído ni las cabezas.
 - El juez es mío (comun/claves.ts), con reglas visibles: cifra de la clave presente, tolerancia de C$0.02, avisos por expresión. Cada turno está en corrida.csv con su clave, respuesta, clase y razón, para releer.
 - Arreglo de forma después del registro: la categoría Negocio necesitaba su campo customName vacío para que el motor no fallara; el contenido del libro no cambió.
+
+## Rejuicio con los fallos 13 a 16 y la convención 1 ampliada (casa, 17:35)
+
+Sin correr el motor otra vez: la misma salida de la 1.3.1044 (corrida.csv), juzgada con las claves nuevas
+(corrida-v2.csv, TABLAS-v2.md). Las 1.000 filas quedan con clave; ya no hay huecos abiertos en este libro.
+
+| Clase | v1 | v2 |
+|---|---|---|
+| **Falsos** | 426 | **451** |
+| **Aciertos** | 187 | **147** |
+| Cifra bien, aviso faltante | 45 | 85 |
+| Desvío | 43 | 43 |
+| Abstención | 199 | 205 |
+| Otra pregunta (convención 1) | 56 | 69 |
+| Abiertas | 44 | 0 |
+
+Movimientos: 40 aciertos pasan a aviso faltante por el fallo 13 (la ley 3 en la subcategoría: luz de junio,
+taxi de diciembre, gas del año, colegiatura, dentista, fiesta, mercado de los tres meses); 13 falsos pasan
+a otra pregunta por la convención 1 con cifra no cero; de las 44 abiertas, 38 pasan a falsos y 6 a abstención:
+- Fallo 14: «¿cuánto me entró en noviembre?» → C$22,912.43, con el abono de C$500 de doña Chepita dentro (12 falsos).
+- Fallo 15: «la semana pasada» → C$3,880, semana de lunes; la de domingo es C$2,900 (13 falsos).
+- Fallo 16: «¿cuánto gané con el negocio en noviembre?» → «entraron C$0 en Negocio» o solo el gasto de Negocio
+  (C$2,850); la clave es la neta, C$2,900, nombrando C$5,750 y C$2,850 (13 falsos).
+
+Cómo apliqué el fallo 13 (lectura mía, para que la casa la vea): el aviso de lo sin categoría se exige en las
+preguntas por categoría o subcategoría, también cuando el concepto preguntado es el único contenido de su
+subcategoría (luz, taxi, gas, mercado, colegiatura, dentista, fiesta), si el periodo tiene líneas sin categoría.
+No lo exijo en un concepto dentro de una subcategoría con varios conceptos (huevos), en un día sin esas líneas,
+ni en diferencias o cifras por mes.
