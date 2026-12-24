@@ -8695,3 +8695,66 @@ Grupo de la familia del relato: 576 de 576, tipos
 en cero.
 Corrida de la casa: 7.901 pruebas (la corrida murió dos veces por reinicios y se retomó en la misma copia); tipos en cero; fallos: los tres especímenes parados (captura882, la frontera, la YearCard), tres del chunk 06 que quedan en adjudicación de Canon (ayudas breves, mayúsculas en superficies, captura 962) y cuatro de la ola 1040 de Inspiration, tres de ellos curados por su mano en la 1042. Esta ola viajó publicada dentro de la 1.3.1042 de Inspiration, que la tomó completa del árbol bajo el protocolo de publicación.
 Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1043 — LA ADJUDICACIÓN DEL CHUNK 06
+
+La corrida red1041 de Canon sobre el árbol
+fusionado con la 1040 (7.901 pruebas, tipos en
+cero) dejó 10 fallos; tres eran los especímenes
+parados (captura882, la frontera, la YearCard),
+tres los curó Inspiration dentro de la 1042, y
+cuatro quedaron en adjudicación de Canon. Esta
+ola los cierra, uno por uno, medidos en
+aislamiento sobre el árbol vivo:
+
+(1) ayudabreve: la burbuja del tema
+«presupuestos» creció a 34 palabras con las olas
+de Planes; la burbuja es una frase, no un párrafo
+(cerca de 26). La burbuja nueva dice lo mismo en
+26 palabras en español y 25 en inglés, y nombra
+el ciclo, que es la cuenta que corre desde la
+1042.
+
+(2) captura962: la banda del plan en
+budgets-card llevaba una «te quedan» suelta en
+minúscula; lleva ahora la forma asentada de la
+ola 962, «Te quedan» / «Left», como su superficie
+hermana.
+
+(3) modos-ola12, la firma de conducta G13-3: los
+dos guardados del tope (saveEdit y saveBudget)
+esparcían el parcial «cycle» después del
+elemento vivo, y la doctrina de la casa manda que
+ningún esparcido posterior pise al vivo. El
+parcial se nombra ahora campo a campo
+(capCycleWeeks, capCycleStart, capResetDay);
+el comportamiento es idéntico, campo a campo.
+
+(4) modos-ola19: budgets-card ganó dos
+aterrizajes con la ola de Planes (el orden de
+las estimaciones y el de los planes, cada uno en
+su commit) y la tabla quedó reclasificada con su
+comentario fechado: la cuenta pasa de 5 a 7.
+
+(5) mutaciones, la onda hostil: 7 promesas rotas,
+todas de la familia de presupuesto y todas sobre
+las palabras nuevas — «estimción», «etsimación»,
+«estimasión», «estiate», «etsimate» caían fuera
+de la puerta o en otra familia. La cerca aprendió
+las palabras en la 1040, pero el vocabulario del
+reparador de erratas no las recibió, y una errata
+solo se repara hacia una palabra que el
+vocabulario defiende (así entraron «presupuesto»
+y «budget» en la 1.3.519). Entran «estimacion»,
+«estimaciones», «estimate» y «estimates» con su
+comentario fechado; la onda hostil cierra en 0
+roturas.
+
+Verificación: ayudabreve, captura962 y
+modos-ola12 verdes con solo los dos especímenes
+parados de ola12 en pie; mutaciones y ola19,
+39 de 39 con 0 roturas; grupo de cordura
+(captura456, hilo, libreta) 33 de 33; tipos en
+cero.
+Corrida de la casa: 7.901 pruebas, tipos en cero; fallos únicos los tres especímenes parados (captura882, la frontera, la YearCard). La primera forma de la burbuja nueva dejó el nombre inglés desnudo ante nombres286; curado con el nombre marcado y el chunk 01 recorrido limpio sobre el árbol final (1.142 de 1.142).
+Novedades: nota menor con el tema del Asesor.
