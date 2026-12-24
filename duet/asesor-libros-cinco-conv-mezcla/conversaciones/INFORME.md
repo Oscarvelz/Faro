@@ -80,3 +80,28 @@ con la columna «heredado» cuando un fallo anterior de la cadena explica el de 
   después de ver la corrida.
 - Arreglo del juez después de la primera corrida: el dictado ahora exige también el lugar (concepto o
   subcategoría), como estaba escrito en las cadenas y el juez no lo leía; subió los falsos de 160 a 193.
+
+## Rejuicio con los fallos 17 a 19 y la forma del dictado del fallo 10 (casa, 17:41)
+
+Sin correr el motor otra vez: la misma salida (corrida.csv) juzgada en corrida-v2.csv. Contra la base de la casa
+(411 bien y 193 falsos de 739):
+
+| Clase | Base de la casa | v2 |
+|---|---|---|
+| **Falsos** | 193 | **208** |
+| **Aciertos** | 411 | **389** |
+| Cifra bien, aviso faltante | 8 | 8 |
+| Desvío | 34 | 41 |
+| Abstención | 91 | 91 |
+| Pregunta de vuelta | 2 | 2 |
+
+Movimientos:
+- Fallo 10, la forma del dictado: «Iván me pasó 450 de su mitad de la renta» nombra la renta, así que es dictado
+  atado y la renta se lee neta ($450). Los 7 aciertos que daban $900 pasan a falsos.
+- Fallo 17: el «sí» escrito con confirmación pendiente asienta como el toque. Los 8 «sí» de la cuota de la moto
+  que la libreta contestaba «asentado, $120» sin escribir el libro pasan a falsos.
+- La regla del desglose general del juez (ver el informe del mezclado): 7 aciertos de la pregunta partida
+  («cuánto fue en septiembre» → el desglose del mes, con el súper solo como categoría) pasan a desvío.
+- Fallos 18 y 19: no tocan ninguna fila de este libro (no hay cobro de lo prestado en lo que queda ni promedio semanal).
+- El hueco CONFIRMACION-ESCRITA-CON-TARJETA queda cerrado por el fallo 17; mi persona tocaba la tarjeta, así que
+  no hay filas que rejuzgar, pero el «sí» escrito con tarjeta viva no se midió.

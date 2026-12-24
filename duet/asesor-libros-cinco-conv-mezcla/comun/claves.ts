@@ -80,6 +80,9 @@ export function juzgar(clave: Clave, kind: string, verdict: string, opts: { sinP
   // cifra
   const ok = clave.alts.some((alt) => alt.every((k) => tiene(ms, k)));
   if (ok) {
+    // Desglose general («Lo mayor», «The biggest»): si la cifra de la clave no es la cabeza de la respuesta,
+    // solo aparece por coincidencia con una categoría del desglose; no responde lo preguntado.
+    if (/Lo mayor|The biggest/.test(v) && ms.length && !clave.alts.some((alt) => alt.some((k) => tiene([ms[0]], k)))) return { clase: "desvio", razon: "la cifra solo aparece por coincidencia en el desglose general del mes" };
     const falta = (clave.avisos ?? []).filter((a) => !AVISO_RE[a].test(v));
     if (falta.length) return { clase: "aviso-faltante", razon: `cifra bien, falta aviso: ${falta.join(",")}` };
     return { clase: "acierto", razon: "cifra de la clave" };

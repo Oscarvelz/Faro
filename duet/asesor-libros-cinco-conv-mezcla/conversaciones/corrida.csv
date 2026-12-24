@@ -65,7 +65,7 @@ cadena,familia,perfil,turno,tipo,pregunta,via,kind,respuesta,clase,razon,toque,h
 "C017","E pregunta partida","P01","1","fragmento","y lo de la renta","nada","unknown","","acierto","no responde la mitad sola","",""
 "C017","E pregunta partida","P01","2","pregunta","cuánto pagué en octubre","cascada","answer","En octubre de 2026 gastaste $1,659.50 (22 gastos).","falso","dice $1659.5; clave $900","",""
 "C018","E pregunta partida","P01","1","fragmento","lo del súper","cascada","answer","Alimentos · este mes: salieron $186 en 3 movimientos.","falso","responde una cifra a la pregunta a medias","",""
-"C018","E pregunta partida","P01","2","pregunta","cuánto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","acierto","cifra de la clave","",""
+"C018","E pregunta partida","P01","2","pregunta","cuánto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","desvio","la cifra solo aparece por coincidencia en el desglose general del mes","",""
 "C019","F dictado-sí-total del mes","P01","1","dictado","pagué 8.75 de almuerzo","relato","drafts","Esto es lo que entendí:
 
 ¿Lo asiento así?","acierto","borrador gasto 8.75 «Almuerzo»","relato",""
@@ -183,7 +183,7 @@ cadena,familia,perfil,turno,tipo,pregunta,via,kind,respuesta,clase,razon,toque,h
 "C048","E pregunta partida","P02","1","fragmento","y lo de la renta","nada","unknown","","acierto","no responde la mitad sola","",""
 "C048","E pregunta partida","P02","2","pregunta","cuanto pague en octubre","cascada","answer","En octubre de 2026 gastaste $1,659.50 (22 gastos).","falso","dice $1659.5; clave $900","",""
 "C049","E pregunta partida","P02","1","fragmento","lo del super","cascada","answer","Alimentos · este mes: salieron $186 en 3 movimientos.","falso","responde una cifra a la pregunta a medias","",""
-"C049","E pregunta partida","P02","2","pregunta","cuanto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","acierto","cifra de la clave","",""
+"C049","E pregunta partida","P02","2","pregunta","cuanto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","desvio","la cifra solo aparece por coincidencia en el desglose general del mes","",""
 "C050","F dictado-sí-total del mes","P02","1","dictado","gaste 55 en el super","relato","drafts","Esto es lo que entendí:
 
 ¿Lo asiento así?","acierto","borrador gasto 55 «Súper»","relato",""
@@ -539,7 +539,7 @@ cadena,familia,perfil,turno,tipo,pregunta,via,kind,respuesta,clase,razon,toque,h
 "C141","E pregunta partida","P05","1","fragmento","y lo de la renta","nada","unknown","","acierto","no responde la mitad sola","",""
 "C141","E pregunta partida","P05","2","pregunta","cuánto pagué en octubre","cascada","answer","En octubre de 2026 gastaste $1,659.50 (22 gastos).","falso","dice $1659.5; clave $900","",""
 "C142","E pregunta partida","P05","1","fragmento","lo del súper","cascada","answer","Alimentos · este mes: salieron $186 en 3 movimientos.","falso","responde una cifra a la pregunta a medias","",""
-"C142","E pregunta partida","P05","2","pregunta","cuánto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","acierto","cifra de la clave","",""
+"C142","E pregunta partida","P05","2","pregunta","cuánto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","desvio","la cifra solo aparece por coincidencia en el desglose general del mes","",""
 "C143","F dictado-sí-total del mes","P05","1","dictado","pagué 8.75 de almuerzo","relato","drafts","Esto es lo que entendí:
 
 ¿Lo asiento así?","acierto","borrador gasto 8.75 «Almuerzo»","relato",""
@@ -657,7 +657,7 @@ cadena,familia,perfil,turno,tipo,pregunta,via,kind,respuesta,clase,razon,toque,h
 "C172","E pregunta partida","P06","1","fragmento","y lo de la renta","nada","unknown","","acierto","no responde la mitad sola","",""
 "C172","E pregunta partida","P06","2","pregunta","cuánto pagué en octubre","cascada","answer","En octubre de 2026 gastaste $1,659.50 (22 gastos).","falso","dice $1659.5; clave $900","",""
 "C173","E pregunta partida","P06","1","fragmento","lo del súper","cascada","answer","Alimentos · este mes: salieron $186 en 3 movimientos.","falso","responde una cifra a la pregunta a medias","",""
-"C173","E pregunta partida","P06","2","pregunta","cuánto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","acierto","cifra de la clave","",""
+"C173","E pregunta partida","P06","2","pregunta","cuánto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","desvio","la cifra solo aparece por coincidencia en el desglose general del mes","",""
 "C174","F dictado-sí-total del mes","P06","1","dictado","gasté 55 en el súper","relato","drafts","Esto es lo que entendí:
 
 ¿Lo asiento así?","acierto","borrador gasto 55 «Súper»","relato",""
@@ -775,7 +775,7 @@ cadena,familia,perfil,turno,tipo,pregunta,via,kind,respuesta,clase,razon,toque,h
 "C203","E pregunta partida","P07","1","fragmento","y lo de la rena","nada","unknown","","acierto","no responde la mitad sola","",""
 "C203","E pregunta partida","P07","2","pregunta","cuánto paugé en octubre","cascada","answer","En octubre de 2026 gastaste $1,659.50 (22 gastos).","falso","dice $1659.5; clave $900","",""
 "C204","E pregunta partida","P07","1","fragmento","lo del súepr","nada","unknown","","acierto","no responde la mitad sola","",""
-"C204","E pregunta partida","P07","2","pregunta","cunto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","acierto","cifra de la clave","",""
+"C204","E pregunta partida","P07","2","pregunta","cunto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","desvio","la cifra solo aparece por coincidencia en el desglose general del mes","",""
 "C205","F dictado-sí-total del mes","P07","1","dictado","hoy eché 18 de gaolina","relato","drafts","Esto es lo que entendí:
 
 ¿Lo asiento así?","acierto","borrador gasto 18 «Gasolina»","relato",""
@@ -888,7 +888,7 @@ cadena,familia,perfil,turno,tipo,pregunta,via,kind,respuesta,clase,razon,toque,h
 "C234","E pregunta partida","P08","1","fragmento","y lo de la renta","nada","unknown","","acierto","no responde la mitad sola","",""
 "C234","E pregunta partida","P08","2","pregunta","cuánto pagué en octubre","cascada","answer","En octubre de 2026 gastaste $1,659.50 (22 gastos).","falso","dice $1659.5; clave $900","",""
 "C235","E pregunta partida","P08","1","fragmento","lo del súper","cascada","answer","Alimentos · este mes: salieron $186 en 3 movimientos.","falso","responde una cifra a la pregunta a medias","",""
-"C235","E pregunta partida","P08","2","pregunta","cuánto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","acierto","cifra de la clave","",""
+"C235","E pregunta partida","P08","2","pregunta","cuánto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","desvio","la cifra solo aparece por coincidencia en el desglose general del mes","",""
 "C236","F dictado-sí-total del mes","P08","1","dictado","gasté 13 en gasolina","relato","drafts","Esto es lo que entendí:
 
 ¿Lo asiento así?","acierto","borrador gasto 13 «Gasolina»","relato",""
@@ -1006,7 +1006,7 @@ cadena,familia,perfil,turno,tipo,pregunta,via,kind,respuesta,clase,razon,toque,h
 "C265","E pregunta partida","P09","1","fragmento","y lo de la renta","nada","unknown","","acierto","no responde la mitad sola","",""
 "C265","E pregunta partida","P09","2","pregunta","how much did i pay in october","cascada","answer","En octubre de 2026 gastaste $1,659.50 (22 gastos).","falso","dice $1659.5; clave $900","",""
 "C266","E pregunta partida","P09","1","fragmento","the groceries","cascada","answer","Despensa · este mes: salieron $186 en 3 movimientos.","falso","responde una cifra a la pregunta a medias","",""
-"C266","E pregunta partida","P09","2","pregunta","cuanto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","acierto","cifra de la clave","",""
+"C266","E pregunta partida","P09","2","pregunta","cuanto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","desvio","la cifra solo aparece por coincidencia en el desglose general del mes","",""
 "C267","F dictado-sí-total del mes","P09","1","dictado","pague 8.75 de almuerzo","relato","drafts","Esto es lo que entendí:
 
 ¿Lo asiento así?","acierto","borrador gasto 8.75 «Almuerzo»","relato",""

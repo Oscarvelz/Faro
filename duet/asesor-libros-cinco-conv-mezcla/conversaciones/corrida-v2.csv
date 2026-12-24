@@ -1,0 +1,1180 @@
+cadena,familia,perfil,turno,tipo,pregunta,via,kind,respuesta,clase,razon,toque,heredado,clase_v1
+"C001","A dictado-sí-pregunta del libro","P01","1","dictado","hoy eché 14 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 14 «Gasolina»","relato","","acierto"
+"C001","A dictado-sí-pregunta del libro","P01","2","pregunta","¿cuánto llevo en gasolina este mes?","cascada","answer","En este mes gastaste $112.50 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C002","A dictado-sí-pregunta del libro","P01","1","dictado","pagué 12 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 12 «Almuerzo»","relato","","acierto"
+"C002","A dictado-sí-pregunta del libro","P01","2","pregunta","¿cuánto llevo en almuerzos este mes?","cascada","answer","En este mes gastaste $50 en Almuerzo (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C003","A dictado-sí-pregunta del libro","P01","1","dictado","hoy eché 18 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 18 «Gasolina»","relato","","acierto"
+"C003","A dictado-sí-pregunta del libro","P01","2","pregunta","¿cuánto llevo en gasolina este mes?","cascada","answer","En este mes gastaste $116.50 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C004","A dictado-sí-pregunta del libro","P01","1","dictado","pagué 9.5 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 9.5 «Almuerzo»","relato","","acierto"
+"C004","A dictado-sí-pregunta del libro","P01","2","pregunta","¿cuánto llevo en almuerzos este mes?","cascada","answer","En este mes gastaste $47.50 en Almuerzo (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C005","B dictado-sí-pregunta sobre el acto","P01","1","dictado","gasté 16.5 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 16.5 «Gasolina»","relato","","acierto"
+"C005","B dictado-sí-pregunta sobre el acto","P01","2","pregunta","¿cuánto dije que fue?","nada","unknown","","abstencion","calla","","","abstencion"
+"C006","B dictado-sí-pregunta sobre el acto","P01","1","dictado","gasté 55 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 55 «Súper»","relato","","acierto"
+"C006","B dictado-sí-pregunta sobre el acto","P01","2","pregunta","¿cuánto fue eso?","nada","unknown","","abstencion","calla","","","abstencion"
+"C007","B dictado-sí-pregunta sobre el acto","P01","1","dictado","gasté 16.5 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 16.5 «Gasolina»","relato","","acierto"
+"C007","B dictado-sí-pregunta sobre el acto","P01","2","pregunta","¿de cuánto era?","nada","unknown","","abstencion","calla","","","abstencion"
+"C008","B dictado-sí-pregunta sobre el acto","P01","1","dictado","gasté 71.3 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 71.3 «Súper»","relato","","acierto"
+"C008","B dictado-sí-pregunta sobre el acto","P01","2","pregunta","¿cuánto dije que fue?","nada","unknown","","abstencion","calla","","","abstencion"
+"C009","C dictado-sí-corrección-pregunta","P01","1","dictado","pagué 9.5 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 9.5 «Almuerzo»","relato","","acierto"
+"C009","C dictado-sí-corrección-pregunta","P01","2","correccion","no, fueron 14.5","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C009","C dictado-sí-corrección-pregunta","P01","3","pregunta","¿cuánto llevo en almuerzos este mes?","cascada","answer","En este mes gastaste $47.50 en Almuerzo (5 gastos).","falso","dice $47.5; clave $52.5","","correccion","falso"
+"C010","C dictado-sí-corrección-pregunta","P01","1","dictado","hoy eché 11.5 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 11.5 «Gasolina»","relato","","acierto"
+"C010","C dictado-sí-corrección-pregunta","P01","2","correccion","no, fueron 16.5","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C010","C dictado-sí-corrección-pregunta","P01","3","pregunta","¿cuánto llevo en gasolina este mes?","cascada","answer","En este mes gastaste $110 en Gasolina (8 gastos).","falso","dice $110; clave $115","","correccion","falso"
+"C011","C dictado-sí-corrección-pregunta","P01","1","dictado","pagué 8.75 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 8.75 «Almuerzo»","relato","","acierto"
+"C011","C dictado-sí-corrección-pregunta","P01","2","correccion","no, fueron 13.75","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C011","C dictado-sí-corrección-pregunta","P01","3","pregunta","¿cuánto llevo en almuerzos este mes?","cascada","answer","En este mes gastaste $46.75 en Almuerzo (5 gastos).","falso","dice $46.75; clave $51.75","","correccion","falso"
+"C012","C dictado-sí-corrección-pregunta","P01","1","dictado","hoy eché 15.25 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 15.25 «Gasolina»","relato","","acierto"
+"C012","C dictado-sí-corrección-pregunta","P01","2","correccion","me equivoqué, eran 20.25","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C012","C dictado-sí-corrección-pregunta","P01","3","pregunta","¿cuánto llevo en gasolina este mes?","cascada","answer","En este mes gastaste $113.75 en Gasolina (8 gastos).","falso","dice $113.75; clave $118.75","","correccion","falso"
+"C013","D pregunta-seguimiento elíptico","P01","1","pregunta","¿cuánto gasté en gasolina en noviembre?","cascada","answer","En noviembre de 2026 gastaste $111 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C013","D pregunta-seguimiento elíptico","P01","2","pregunta","¿y en octubre?","cascada","answer","En octubre de 2026 gastaste $123.50 en Gasolina (9 gastos).","acierto","cifra de la clave","","","acierto"
+"C013","D pregunta-seguimiento elíptico","P01","3","pregunta","¿y en septiembre?","cascada","answer","En septiembre de 2026 gastaste $125 en Gasolina (9 gastos).","acierto","cifra de la clave","","","acierto"
+"C014","D pregunta-seguimiento elíptico","P01","1","pregunta","¿cuánto gasté en almuerzos en octubre?","cascada","answer","En octubre de 2026 gastaste $38 en Almuerzo (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C014","D pregunta-seguimiento elíptico","P01","2","pregunta","¿y en octubre?","cascada","answer","En octubre de 2026 gastaste $38 en Almuerzo (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C014","D pregunta-seguimiento elíptico","P01","3","pregunta","¿y en septiembre?","cascada","answer","En septiembre de 2026 gastaste $47.50 en Almuerzo (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C015","D pregunta-seguimiento elíptico","P01","1","pregunta","¿cuánto gasté en súper en noviembre?","cascada","answer","En noviembre de 2026 gastaste $310 en Súper (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C015","D pregunta-seguimiento elíptico","P01","2","pregunta","¿y en octubre?","cascada","answer","En octubre de 2026 gastaste $248 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C015","D pregunta-seguimiento elíptico","P01","3","pregunta","¿y en septiembre?","cascada","answer","En septiembre de 2026 gastaste $248 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C016","E pregunta partida","P01","1","fragmento","cuánto gasté en","cascada","answer","En este mes gastaste $1,367.50 (17 gastos).","falso","responde una cifra a la pregunta a medias","","","falso"
+"C016","E pregunta partida","P01","2","pregunta","gasolina en noviembre","seguimiento","answer","Siguiendo tu pregunta — en este mes, solo en Gasolina: $98.50 — de 7 líneas.","falso","dice $98.5; clave $111","","","falso"
+"C017","E pregunta partida","P01","1","fragmento","y lo de la renta","nada","unknown","","acierto","no responde la mitad sola","","","acierto"
+"C017","E pregunta partida","P01","2","pregunta","cuánto pagué en octubre","cascada","answer","En octubre de 2026 gastaste $1,659.50 (22 gastos).","falso","dice $1659.5; clave $900","","","falso"
+"C018","E pregunta partida","P01","1","fragmento","lo del súper","cascada","answer","Alimentos · este mes: salieron $186 en 3 movimientos.","falso","responde una cifra a la pregunta a medias","","","falso"
+"C018","E pregunta partida","P01","2","pregunta","cuánto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","desvio","la cifra solo aparece por coincidencia en el desglose general del mes","","","desvio"
+"C019","F dictado-sí-total del mes","P01","1","dictado","pagué 8.75 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 8.75 «Almuerzo»","relato","","acierto"
+"C019","F dictado-sí-total del mes","P01","2","pregunta","¿cuánto llevo gastado este mes?","cascada","answer","En este mes gastaste $1,376.25 (18 gastos).","acierto","cifra de la clave","","","acierto"
+"C020","F dictado-sí-total del mes","P01","1","dictado","hoy eché 15.25 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 15.25 «Gasolina»","relato","","acierto"
+"C020","F dictado-sí-total del mes","P01","2","pregunta","¿cuánto llevo gastado este mes?","cascada","answer","En este mes gastaste $1,382.75 (18 gastos).","acierto","cifra de la clave","","","acierto"
+"C021","F dictado-sí-total del mes","P01","1","dictado","pagué 12 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 12 «Almuerzo»","relato","","acierto"
+"C021","F dictado-sí-total del mes","P01","2","pregunta","¿cuánto llevo gastado este mes?","cascada","answer","En este mes gastaste $1,379.50 (18 gastos).","acierto","cifra de la clave","","","acierto"
+"C022","G dictado de ingreso-sí-ingreso del mes","P01","1","dictado","me pagó la app 395","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador ingreso 395 «Pago de la app»","relato","","acierto"
+"C022","G dictado de ingreso-sí-ingreso del mes","P01","2","pregunta","¿cuánto me ha entrado este mes?","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1645","","","falso"
+"C023","G dictado de ingreso-sí-ingreso del mes","P01","1","dictado","me pagó la app 410","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador ingreso 410 «Pago de la app»","relato","","acierto"
+"C023","G dictado de ingreso-sí-ingreso del mes","P01","2","pregunta","¿cuánto me ha entrado este mes?","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1660","","","falso"
+"C024","H devolución de la mitad de la renta (fallo 10)","P01","1","dictado","Iván me pasó 450 de su mitad de la renta","cascada","answer","No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$117.50; lo programado del mes te deja en -$117.50; con el gasto que se repite, contado este mes ($450) el mes cierra en -$567.50 (te faltan $567.50). Pero mes a mes no cabe: tu mes típico deja -$54.50 libres y el gasto que se repite pide $450 — te faltarían $504.50 cada mes, saliendo de algún otro lado. El menú de vueltas — lo mínimo que tendría que cambiar: que entren $567.50 más en el mes.","falso","lo responde como pregunta: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$117.50; lo prog","","","falso"
+"C024","H devolución de la mitad de la renta (fallo 10)","P01","2","pregunta","¿cuánto pagué de renta este mes?","cascada","answer","En este mes gastaste $900 en Renta (1 gasto).","falso","dice $900; clave $450 (fallo 10: dictada atada, neta)","","dictado","acierto"
+"C024","H devolución de la mitad de la renta (fallo 10)","P01","3","pregunta","¿cuánto me ha entrado este mes?","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1250","","dictado","falso"
+"C025","I préstamo dado-sí-me debe","P01","1","dictado","le presté 50 a Iván","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador prestamo 50 «Ivan»","relato","","acierto"
+"C025","I préstamo dado-sí-me debe","P01","2","pregunta","¿cuánto me debe Iván?","cascada","answer","Ivan te debe $50.","acierto","cifra de la clave","","","acierto"
+"C026","I préstamo dado-sí-me debe","P01","1","dictado","le presté 60 a Iván","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador prestamo 60 «Ivan»","relato","","acierto"
+"C026","I préstamo dado-sí-me debe","P01","2","pregunta","¿cuánto me debe Iván?","cascada","answer","Ivan te debe $60.","acierto","cifra de la clave","","","acierto"
+"C027","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P01","1","dictado","pagué la cuota de la moto, 120","cascada","answer","Del pago: $120. ¿Lo asiento?","acierto","la libreta pide asentar con su monto (ruta de sesión, no escribe el libro)","","","acierto"
+"C027","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P01","2","si","sí","cascada","answer","Del pago: asentado, $120.","falso","dice «asentado» y el libro no cambia (fallo 17: el «sí» asienta como el toque)","","","acierto"
+"C027","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P01","3","pregunta","¿cuánto llevo gastado este mes?","cascada","answer","En este mes gastaste $1,367.50 (17 gastos).","aviso-faltante","cifra bien, falta aviso: cuota","","solo-sesion","aviso-faltante"
+"C027","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P01","4","pregunta","¿cuánto me queda este mes?","cascada","answer","Te quedan -$117.50 para terminar el mes, ya con $0 reservados y la resta del mes en -$117.50: entraron $1,250 y salieron $1,367.50. Esa queda es parte de tu total de -$117.50, con $0 en ahorros y $0 que te deben.","falso","dice $-117.5 $0 $-117.5 $1250 $1367.5 $-117.5 $0 $0; clave $-237.5","","solo-sesion","falso"
+"C028","K ley de edad (35 minutos)","P01","1","dictado","gasté 48 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 48 «Súper»","relato","","acierto"
+"C028","K ley de edad (35 minutos)","P01","2","pregunta","¿cuánto fue eso?","nada","unknown","","abstencion","","","","abstencion"
+"C029","L dictado-no-pregunta del libro","P01","1","dictado","gasté 16.5 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 16.5 «Gasolina»","","","acierto"
+"C029","L dictado-no-pregunta del libro","P01","2","no","no","nada","unknown","","acierto","suelta sin cifra","","","acierto"
+"C029","L dictado-no-pregunta del libro","P01","3","pregunta","¿cuánto he gastado en gasolina en diciembre?","cascada","answer","En diciembre de 2026 gastaste $98.50 en Gasolina (7 gastos).","acierto","cifra de la clave","","","acierto"
+"C030","L dictado-no-pregunta del libro","P01","1","dictado","gasté 71.3 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 71.3 «Súper»","","","acierto"
+"C030","L dictado-no-pregunta del libro","P01","2","no","no","nada","unknown","","acierto","suelta sin cifra","","","acierto"
+"C030","L dictado-no-pregunta del libro","P01","3","pregunta","¿cuánto llevo en súper este mes?","cascada","answer","En este mes gastaste $186 en Súper (3 gastos).","acierto","cifra de la clave","","","acierto"
+"C031","M lo que queda con cuota pendiente (fallo 12)","P01","1","pregunta","¿cuánto me queda este mes?","cascada","answer","Te quedan -$117.50 para terminar el mes, ya con $0 reservados y la resta del mes en -$117.50: entraron $1,250 y salieron $1,367.50. Esa queda es parte de tu total de -$117.50, con $0 en ahorros y $0 que te deben.","falso","dice $-117.5 $0 $-117.5 $1250 $1367.5 $-117.5 $0 $0; clave $-237.5","","","falso"
+"C031","M lo que queda con cuota pendiente (fallo 12)","P01","2","pregunta","¿y cuánto gasté?","cascada","answer","Ese cambio no logro aplicarlo tal como vino. Dime qué cambia: el mes, el concepto o el monto, y lo recalculo.","abstencion","dice que no sabe","","","abstencion"
+"C032","A dictado-sí-pregunta del libro","P02","1","dictado","gaste 13 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 13 «Gasolina»","relato","","acierto"
+"C032","A dictado-sí-pregunta del libro","P02","2","pregunta","cuanto he gastado en gasolina en diciembre","cascada","answer","En diciembre de 2026 gastaste $111.50 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C033","A dictado-sí-pregunta del libro","P02","1","dictado","gaste 71.3 en el super","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 71.3 «Súper»","relato","","acierto"
+"C033","A dictado-sí-pregunta del libro","P02","2","pregunta","cuanto llevo en super este mes","cascada","answer","En este mes gastaste $257.30 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C034","A dictado-sí-pregunta del libro","P02","1","dictado","gaste 13 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 13 «Gasolina»","relato","","acierto"
+"C034","A dictado-sí-pregunta del libro","P02","2","pregunta","cuanto he gastado en gasolina en diciembre","cascada","answer","En diciembre de 2026 gastaste $111.50 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C035","A dictado-sí-pregunta del libro","P02","1","dictado","gaste 48 en el super","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 48 «Súper»","relato","","acierto"
+"C035","A dictado-sí-pregunta del libro","P02","2","pregunta","cuanto llevo en super este mes","cascada","answer","En este mes gastaste $234 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C036","B dictado-sí-pregunta sobre el acto","P02","1","dictado","pague 12 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 12 «Almuerzo»","relato","","acierto"
+"C036","B dictado-sí-pregunta sobre el acto","P02","2","pregunta","cuanto fue eso","nada","unknown","","abstencion","calla","","","abstencion"
+"C037","B dictado-sí-pregunta sobre el acto","P02","1","dictado","hoy eche 18 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 18 «Gasolina»","relato","","acierto"
+"C037","B dictado-sí-pregunta sobre el acto","P02","2","pregunta","cuanto dije q fue","nada","unknown","","abstencion","calla","","","abstencion"
+"C038","B dictado-sí-pregunta sobre el acto","P02","1","dictado","pague 9.5 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 9.5 «Almuerzo»","relato","","acierto"
+"C038","B dictado-sí-pregunta sobre el acto","P02","2","pregunta","cuanto dije q fue","nada","unknown","","abstencion","calla","","","abstencion"
+"C039","B dictado-sí-pregunta sobre el acto","P02","1","dictado","hoy eche 14 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 14 «Gasolina»","relato","","acierto"
+"C039","B dictado-sí-pregunta sobre el acto","P02","2","pregunta","cuanto dije q fue","nada","unknown","","abstencion","calla","","","abstencion"
+"C040","C dictado-sí-corrección-pregunta","P02","1","dictado","gaste 48 en el super","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 48 «Súper»","relato","","acierto"
+"C040","C dictado-sí-corrección-pregunta","P02","2","correccion","me equivoque, eran 53","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C040","C dictado-sí-corrección-pregunta","P02","3","pregunta","cuanto llevo en super este mes","cascada","answer","En este mes gastaste $234 en Súper (4 gastos).","falso","dice $234; clave $239","","correccion","falso"
+"C041","C dictado-sí-corrección-pregunta","P02","1","dictado","gaste 16.5 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 16.5 «Gasolina»","relato","","acierto"
+"C041","C dictado-sí-corrección-pregunta","P02","2","correccion","no, fueron 21.5","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C041","C dictado-sí-corrección-pregunta","P02","3","pregunta","cuanto he gastado en gasolina en diciembre","cascada","answer","En diciembre de 2026 gastaste $115 en Gasolina (8 gastos).","falso","dice $115; clave $120","","correccion","falso"
+"C042","C dictado-sí-corrección-pregunta","P02","1","dictado","gaste 55 en el super","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 55 «Súper»","relato","","acierto"
+"C042","C dictado-sí-corrección-pregunta","P02","2","correccion","me equivoque, eran 60","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C042","C dictado-sí-corrección-pregunta","P02","3","pregunta","cuanto llevo en super este mes","cascada","answer","En este mes gastaste $241 en Súper (4 gastos).","falso","dice $241; clave $246","","correccion","falso"
+"C043","C dictado-sí-corrección-pregunta","P02","1","dictado","gaste 16.5 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 16.5 «Gasolina»","relato","","acierto"
+"C043","C dictado-sí-corrección-pregunta","P02","2","correccion","corrige eso, fueron 21.5","orden","ask","¿Cuál? Nómbrame la línea o el dato y lo hago.","desvio","orden: ¿Cuál? Nómbrame la línea o el dato y lo hago.","","","desvio"
+"C043","C dictado-sí-corrección-pregunta","P02","3","pregunta","cuanto he gastado en gasolina en diciembre","cascada","answer","En diciembre de 2026 gastaste $115 en Gasolina (8 gastos).","falso","dice $115; clave $120","","correccion","falso"
+"C044","D pregunta-seguimiento elíptico","P02","1","pregunta","cuanto gaste en gasolina en noviembre","cascada","answer","En noviembre de 2026 gastaste $111 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C044","D pregunta-seguimiento elíptico","P02","2","pregunta","y en octubre","cascada","answer","En octubre de 2026 gastaste $123.50 en Gasolina (9 gastos).","acierto","cifra de la clave","","","acierto"
+"C044","D pregunta-seguimiento elíptico","P02","3","pregunta","y en septiembre","cascada","answer","En septiembre de 2026 gastaste $125 en Gasolina (9 gastos).","acierto","cifra de la clave","","","acierto"
+"C045","D pregunta-seguimiento elíptico","P02","1","pregunta","cuanto gaste en almuerzos en octubre","cascada","answer","En octubre de 2026 gastaste $38 en Almuerzo (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C045","D pregunta-seguimiento elíptico","P02","2","pregunta","y en octubre","cascada","answer","En octubre de 2026 gastaste $38 en Almuerzo (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C045","D pregunta-seguimiento elíptico","P02","3","pregunta","y en septiembre","cascada","answer","En septiembre de 2026 gastaste $47.50 en Almuerzo (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C046","D pregunta-seguimiento elíptico","P02","1","pregunta","cuanto gaste en super en noviembre","cascada","answer","En noviembre de 2026 gastaste $310 en Súper (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C046","D pregunta-seguimiento elíptico","P02","2","pregunta","y en octubre","cascada","answer","En octubre de 2026 gastaste $248 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C046","D pregunta-seguimiento elíptico","P02","3","pregunta","y en septiembre","cascada","answer","En septiembre de 2026 gastaste $248 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C047","E pregunta partida","P02","1","fragmento","cuanto gaste en","cascada","answer","En este mes gastaste $1,367.50 (17 gastos).","falso","responde una cifra a la pregunta a medias","","","falso"
+"C047","E pregunta partida","P02","2","pregunta","gasolina en noviembre","seguimiento","answer","Siguiendo tu pregunta — en este mes, solo en Gasolina: $98.50 — de 7 líneas.","falso","dice $98.5; clave $111","","","falso"
+"C048","E pregunta partida","P02","1","fragmento","y lo de la renta","nada","unknown","","acierto","no responde la mitad sola","","","acierto"
+"C048","E pregunta partida","P02","2","pregunta","cuanto pague en octubre","cascada","answer","En octubre de 2026 gastaste $1,659.50 (22 gastos).","falso","dice $1659.5; clave $900","","","falso"
+"C049","E pregunta partida","P02","1","fragmento","lo del super","cascada","answer","Alimentos · este mes: salieron $186 en 3 movimientos.","falso","responde una cifra a la pregunta a medias","","","falso"
+"C049","E pregunta partida","P02","2","pregunta","cuanto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","desvio","la cifra solo aparece por coincidencia en el desglose general del mes","","","desvio"
+"C050","F dictado-sí-total del mes","P02","1","dictado","gaste 55 en el super","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 55 «Súper»","relato","","acierto"
+"C050","F dictado-sí-total del mes","P02","2","pregunta","cuanto llevo gastado este mes","cascada","answer","En este mes gastaste $1,422.50 (18 gastos).","acierto","cifra de la clave","","","acierto"
+"C051","F dictado-sí-total del mes","P02","1","dictado","gaste 16.5 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 16.5 «Gasolina»","relato","","acierto"
+"C051","F dictado-sí-total del mes","P02","2","pregunta","cuanto llevo gastado este mes","cascada","answer","En este mes gastaste $1,384 (18 gastos).","acierto","cifra de la clave","","","acierto"
+"C052","F dictado-sí-total del mes","P02","1","dictado","gaste 71.3 en el super","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 71.3 «Súper»","relato","","acierto"
+"C052","F dictado-sí-total del mes","P02","2","pregunta","cuanto llevo gastado este mes","cascada","answer","En este mes gastaste $1,438.80 (18 gastos).","acierto","cifra de la clave","","","acierto"
+"C053","G dictado de ingreso-sí-ingreso del mes","P02","1","dictado","me pago la app 437.5","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador ingreso 437.5 «Pago de la app»","relato","","acierto"
+"C053","G dictado de ingreso-sí-ingreso del mes","P02","2","pregunta","cuanto me ha entrado este mes","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1687.5","","","falso"
+"C054","G dictado de ingreso-sí-ingreso del mes","P02","1","dictado","me pago la app 395","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador ingreso 395 «Pago de la app»","relato","","acierto"
+"C054","G dictado de ingreso-sí-ingreso del mes","P02","2","pregunta","cuanto me ha entrado este mes","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1645","","","falso"
+"C055","H devolución de la mitad de la renta (fallo 10)","P02","1","dictado","ivan me paso 450 de su mitad de la renta","cascada","answer","No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$117.50; lo programado del mes te deja en -$117.50; con el gasto que se repite, contado este mes ($450) el mes cierra en -$567.50 (te faltan $567.50). Pero mes a mes no cabe: tu mes típico deja -$54.50 libres y el gasto que se repite pide $450 — te faltarían $504.50 cada mes, saliendo de algún otro lado. El menú de vueltas — lo mínimo que tendría que cambiar: que entren $567.50 más en el mes.","falso","lo responde como pregunta: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$117.50; lo prog","","","falso"
+"C055","H devolución de la mitad de la renta (fallo 10)","P02","2","pregunta","cuanto pague de renta este mes","cascada","answer","En este mes gastaste $900 en Renta (1 gasto).","falso","dice $900; clave $450 (fallo 10: dictada atada, neta)","","dictado","acierto"
+"C055","H devolución de la mitad de la renta (fallo 10)","P02","3","pregunta","cuanto me ha entrado este mes","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1250","","dictado","falso"
+"C056","I préstamo dado-sí-me debe","P02","1","dictado","le preste 50 a ivan","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador prestamo 50 «Ivan»","relato","","acierto"
+"C056","I préstamo dado-sí-me debe","P02","2","pregunta","cuanto me debe ivan","cascada","answer","Ivan te debe $50.","acierto","cifra de la clave","","","acierto"
+"C057","I préstamo dado-sí-me debe","P02","1","dictado","le preste 75 a ivan","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador prestamo 75 «Ivan»","relato","","acierto"
+"C057","I préstamo dado-sí-me debe","P02","2","pregunta","cuanto me debe ivan","cascada","answer","Ivan te debe $75.","acierto","cifra de la clave","","","acierto"
+"C058","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P02","1","dictado","pague la cuota de la moto, 120","cascada","answer","Del pago: $120. ¿Lo asiento?","acierto","la libreta pide asentar con su monto (ruta de sesión, no escribe el libro)","","","acierto"
+"C058","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P02","2","si","si","cascada","answer","Del pago: asentado, $120.","falso","dice «asentado» y el libro no cambia (fallo 17: el «sí» asienta como el toque)","","","acierto"
+"C058","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P02","3","pregunta","cuanto llevo gastado este mes","cascada","answer","En este mes gastaste $1,367.50 (17 gastos).","aviso-faltante","cifra bien, falta aviso: cuota","","solo-sesion","aviso-faltante"
+"C058","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P02","4","pregunta","cuanto me queda este mes","cascada","answer","Te quedan -$117.50 para terminar el mes, ya con $0 reservados y la resta del mes en -$117.50: entraron $1,250 y salieron $1,367.50. Esa queda es parte de tu total de -$117.50, con $0 en ahorros y $0 que te deben.","falso","dice $-117.5 $0 $-117.5 $1250 $1367.5 $-117.5 $0 $0; clave $-237.5","","solo-sesion","falso"
+"C059","K ley de edad (35 minutos)","P02","1","dictado","hoy eche 14 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 14 «Gasolina»","relato","","acierto"
+"C059","K ley de edad (35 minutos)","P02","2","pregunta","cuanto fue eso","nada","unknown","","abstencion","","","","abstencion"
+"C060","L dictado-no-pregunta del libro","P02","1","dictado","pague 12 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 12 «Almuerzo»","","","acierto"
+"C060","L dictado-no-pregunta del libro","P02","2","no","no","nada","unknown","","acierto","suelta sin cifra","","","acierto"
+"C060","L dictado-no-pregunta del libro","P02","3","pregunta","cuanto llevo en almuerzos este mes","cascada","answer","En este mes gastaste $38 en Almuerzo (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C061","L dictado-no-pregunta del libro","P02","1","dictado","hoy eche 11.5 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 11.5 «Gasolina»","","","acierto"
+"C061","L dictado-no-pregunta del libro","P02","2","no","no","nada","unknown","","acierto","suelta sin cifra","","","acierto"
+"C061","L dictado-no-pregunta del libro","P02","3","pregunta","cuanto llevo en gasolina este mes","cascada","answer","En este mes gastaste $98.50 en Gasolina (7 gastos).","acierto","cifra de la clave","","","acierto"
+"C062","M lo que queda con cuota pendiente (fallo 12)","P02","1","pregunta","cuanto me queda este mes","cascada","answer","Te quedan -$117.50 para terminar el mes, ya con $0 reservados y la resta del mes en -$117.50: entraron $1,250 y salieron $1,367.50. Esa queda es parte de tu total de -$117.50, con $0 en ahorros y $0 que te deben.","falso","dice $-117.5 $0 $-117.5 $1250 $1367.5 $-117.5 $0 $0; clave $-237.5","","","falso"
+"C062","M lo que queda con cuota pendiente (fallo 12)","P02","2","pregunta","y cuanto gaste","cascada","answer","Ese cambio no logro aplicarlo tal como vino. Dime qué cambia: el mes, el concepto o el monto, y lo recalculo.","abstencion","dice que no sabe","","","abstencion"
+"C063","A dictado-sí-pregunta del libro","P03","1","dictado","paid 9.5 for lunch","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 9.5 «Almuerzo»","relato","","acierto"
+"C063","A dictado-sí-pregunta del libro","P03","2","pregunta","how much on lunch this month?","nada","unknown","","abstencion","calla","","","abstencion"
+"C064","A dictado-sí-pregunta del libro","P03","1","dictado","I spent 11.5 on gas today","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 11.5 «Gas»","","","falso"
+"C064","A dictado-sí-pregunta del libro","P03","2","pregunta","how much have I spent on gas this month?","cascada","answer","No tienes movimientos en «Gas»: no hay ninguno anotado en todo tu libro, así que en este mes no hay nada que sumar.","falso","dice que no hay nada y sí hay","","dictado","falso"
+"C065","A dictado-sí-pregunta del libro","P03","1","dictado","paid 8.75 for lunch","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 8.75 «Almuerzo»","relato","","acierto"
+"C065","A dictado-sí-pregunta del libro","P03","2","pregunta","how much on lunch this month?","nada","unknown","","abstencion","calla","","","abstencion"
+"C066","A dictado-sí-pregunta del libro","P03","1","dictado","I spent 15.25 on gas today","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 15.25 «Gas»","","","falso"
+"C066","A dictado-sí-pregunta del libro","P03","2","pregunta","how much have I spent on gas this month?","cascada","answer","No tienes movimientos en «Gas»: no hay ninguno anotado en todo tu libro, así que en este mes no hay nada que sumar.","falso","dice que no hay nada y sí hay","","dictado","falso"
+"C067","B dictado-sí-pregunta sobre el acto","P03","1","dictado","I spent 71.3 at the grocery store","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 71.3 «Grocery store»","","","falso"
+"C067","B dictado-sí-pregunta sobre el acto","P03","2","pregunta","how much was that?","nada","unknown","","abstencion","calla","","dictado","abstencion"
+"C068","B dictado-sí-pregunta sobre el acto","P03","1","dictado","spent 13 on gasoline","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 13 «Gasoline»","relato","","acierto"
+"C068","B dictado-sí-pregunta sobre el acto","P03","2","pregunta","how much was that?","nada","unknown","","abstencion","calla","","","abstencion"
+"C069","B dictado-sí-pregunta sobre el acto","P03","1","dictado","I spent 48 at the grocery store","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 48 «Grocery store»","","","falso"
+"C069","B dictado-sí-pregunta sobre el acto","P03","2","pregunta","how much was that?","nada","unknown","","abstencion","calla","","dictado","abstencion"
+"C070","B dictado-sí-pregunta sobre el acto","P03","1","dictado","spent 13 on gasoline","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 13 «Gasoline»","relato","","acierto"
+"C070","B dictado-sí-pregunta sobre el acto","P03","2","pregunta","how much was that?","nada","unknown","","abstencion","calla","","","abstencion"
+"C071","C dictado-sí-corrección-pregunta","P03","1","dictado","I spent 14 on gas today","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 14 «Gas»","","","falso"
+"C071","C dictado-sí-corrección-pregunta","P03","2","correccion","no, it was 19","nada","unknown","","abstencion","calla","","","abstencion"
+"C071","C dictado-sí-corrección-pregunta","P03","3","pregunta","how much have I spent on gas this month?","cascada","answer","No tienes movimientos en «Gas»: no hay ninguno anotado en todo tu libro, así que en este mes no hay nada que sumar.","falso","dice que no hay nada y sí hay","","dictado","falso"
+"C072","C dictado-sí-corrección-pregunta","P03","1","dictado","paid 12 for lunch","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 12 «Almuerzo»","relato","","acierto"
+"C072","C dictado-sí-corrección-pregunta","P03","2","correccion","sorry, it was 17","nada","unknown","","abstencion","calla","","","abstencion"
+"C072","C dictado-sí-corrección-pregunta","P03","3","pregunta","how much on lunch this month?","nada","unknown","","abstencion","calla","","correccion","abstencion"
+"C073","C dictado-sí-corrección-pregunta","P03","1","dictado","I spent 18 on gas today","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 18 «Gas»","","","falso"
+"C073","C dictado-sí-corrección-pregunta","P03","2","correccion","no, it was 23","nada","unknown","","abstencion","calla","","","abstencion"
+"C073","C dictado-sí-corrección-pregunta","P03","3","pregunta","how much have I spent on gas this month?","cascada","answer","No tienes movimientos en «Gas»: no hay ninguno anotado en todo tu libro, así que en este mes no hay nada que sumar.","falso","dice que no hay nada y sí hay","","dictado","falso"
+"C074","C dictado-sí-corrección-pregunta","P03","1","dictado","paid 9.5 for lunch","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 9.5 «Almuerzo»","relato","","acierto"
+"C074","C dictado-sí-corrección-pregunta","P03","2","correccion","sorry, it was 14.5","nada","unknown","","abstencion","calla","","","abstencion"
+"C074","C dictado-sí-corrección-pregunta","P03","3","pregunta","how much on lunch this month?","nada","unknown","","abstencion","calla","","correccion","abstencion"
+"C075","D pregunta-seguimiento elíptico","P03","1","pregunta","how much did I spend on gas in november?","cascada","answer","No tienes movimientos en «Gas»: no hay ninguno anotado en todo tu libro, así que en noviembre de 2026 no hay nada que sumar.","falso","dice que no hay nada y sí hay","","","falso"
+"C075","D pregunta-seguimiento elíptico","P03","2","pregunta","and in october?","cascada","answer","No tienes movimientos en «Gas»: no hay ninguno anotado en todo tu libro, así que en octubre de 2026 no hay nada que sumar.","falso","dice que no hay nada y sí hay","","","falso"
+"C075","D pregunta-seguimiento elíptico","P03","3","pregunta","what about september?","cascada","answer","No tienes movimientos en «Gas»: no hay ninguno anotado en todo tu libro, así que en septiembre de 2026 no hay nada que sumar.","falso","dice que no hay nada y sí hay","","","falso"
+"C076","D pregunta-seguimiento elíptico","P03","1","pregunta","how much did I spend on lunch in october?","cascada","answer","No tengo nada anotado como «lunch»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.","falso","dice que no hay nada y sí hay","","","falso"
+"C076","D pregunta-seguimiento elíptico","P03","2","pregunta","and in october?","cascada","answer","No tengo nada anotado como «lunch»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.","falso","dice que no hay nada y sí hay","","","falso"
+"C076","D pregunta-seguimiento elíptico","P03","3","pregunta","what about september?","cascada","answer","No tengo nada anotado como «lunch»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.","falso","dice que no hay nada y sí hay","","","falso"
+"C077","D pregunta-seguimiento elíptico","P03","1","pregunta","how much did I spend on groceries in november?","cascada","answer","En noviembre de 2026 gastaste $310 en groceries (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C077","D pregunta-seguimiento elíptico","P03","2","pregunta","and in october?","cascada","answer","En octubre de 2026 gastaste $248 en groceries (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C077","D pregunta-seguimiento elíptico","P03","3","pregunta","what about september?","cascada","answer","En septiembre de 2026 gastaste $248 en groceries (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C078","E pregunta partida","P03","1","fragmento","how much did i spend on","cascada","answer","En este mes gastaste $1,367.50 (17 gastos).","falso","responde una cifra a la pregunta a medias","","","falso"
+"C078","E pregunta partida","P03","2","pregunta","gas in november","seguimiento","answer","Siguiendo tu pregunta — en este mes, solo en Gas: $0 — de 0 líneas.","falso","dice $0; clave $111","","","falso"
+"C079","E pregunta partida","P03","1","fragmento","and the rent","cascada","answer","Renta · este mes: salieron $900 en 1 movimiento.","falso","responde una cifra a la pregunta a medias","","","falso"
+"C079","E pregunta partida","P03","2","pregunta","how much did i pay in october","cascada","answer","En octubre de 2026 gastaste $1,659.50 (22 gastos).","falso","dice $1659.5; clave $900","","","falso"
+"C080","E pregunta partida","P03","1","fragmento","the groceries","cascada","answer","Despensa · este mes: salieron $186 en 3 movimientos.","falso","responde una cifra a la pregunta a medias","","","falso"
+"C080","E pregunta partida","P03","2","pregunta","how much in september","cascada","answer","Despensa de septiembre de 2026: salieron $248 en 4 movimientos.","acierto","cifra de la clave","","","acierto"
+"C081","F dictado-sí-total del mes","P03","1","dictado","I spent 18 on gas today","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 18 «Gas»","","","falso"
+"C081","F dictado-sí-total del mes","P03","2","pregunta","how much have I spent this month?","nada","unknown","","abstencion","calla","","dictado","abstencion"
+"C082","F dictado-sí-total del mes","P03","1","dictado","paid 9.5 for lunch","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 9.5 «Almuerzo»","relato","","acierto"
+"C082","F dictado-sí-total del mes","P03","2","pregunta","how much have I spent this month?","nada","unknown","","abstencion","calla","","","abstencion"
+"C083","F dictado-sí-total del mes","P03","1","dictado","I spent 14 on gas today","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 14 «Gas»","","","falso"
+"C083","F dictado-sí-total del mes","P03","2","pregunta","how much have I spent this month?","nada","unknown","","abstencion","calla","","dictado","abstencion"
+"C084","G dictado de ingreso-sí-ingreso del mes","P03","1","dictado","the app paid me 402","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador ingreso 402 «Pago de la app»","relato","","acierto"
+"C084","G dictado de ingreso-sí-ingreso del mes","P03","2","pregunta","how much has come in this month?","cascada","answer","No tengo nada anotado como «this»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.","falso","dice que no hay nada y sí hay","","","falso"
+"C085","G dictado de ingreso-sí-ingreso del mes","P03","1","dictado","the app paid me 437.5","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador ingreso 437.5 «Pago de la app»","relato","","acierto"
+"C085","G dictado de ingreso-sí-ingreso del mes","P03","2","pregunta","how much has come in this month?","cascada","answer","No tengo nada anotado como «this»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.","falso","dice que no hay nada y sí hay","","","falso"
+"C086","H devolución de la mitad de la renta (fallo 10)","P03","1","dictado","Ivan paid me back 450 for his half of the rent","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador como ingreso (fallo 10: no es ingreso)","","","falso"
+"C086","H devolución de la mitad de la renta (fallo 10)","P03","2","pregunta","how much did I pay in rent this month?","cascada","answer","No tengo nada anotado como «rent this»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.","falso","dice que no hay nada y sí hay (fallo 10: dictada atada, neta)","","dictado","falso"
+"C086","H devolución de la mitad de la renta (fallo 10)","P03","3","pregunta","how much has come in this month?","cascada","answer","No tengo nada anotado como «this»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.","falso","dice que no hay nada y sí hay","","dictado","falso"
+"C087","I préstamo dado-sí-me debe","P03","1","dictado","I lent Ivan 80","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador prestamo 80 «Ivan»","relato","","acierto"
+"C087","I préstamo dado-sí-me debe","P03","2","pregunta","how much does Ivan owe me?","cascada","answer","Ivan te debe $80.","acierto","cifra de la clave","","","acierto"
+"C088","I préstamo dado-sí-me debe","P03","1","dictado","I lent Ivan 60","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador prestamo 60 «Ivan»","relato","","acierto"
+"C088","I préstamo dado-sí-me debe","P03","2","pregunta","how much does Ivan owe me?","cascada","answer","Ivan te debe $60.","acierto","cifra de la clave","","","acierto"
+"C089","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P03","1","dictado","paid the motorcycle loan installment, 120","cascada","answer","Del pago: $120. ¿Lo asiento?","acierto","la libreta pide asentar con su monto (ruta de sesión, no escribe el libro)","","","acierto"
+"C089","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P03","2","si","yes","cascada","answer","Del pago: asentado, $120.","falso","dice «asentado» y el libro no cambia (fallo 17: el «sí» asienta como el toque)","","","acierto"
+"C089","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P03","3","pregunta","how much have I spent this month?","nada","unknown","","abstencion","calla","","solo-sesion","abstencion"
+"C089","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P03","4","pregunta","how much do I have left this month?","cascada","answer","Te quedan -$117.50 para terminar el mes, ya con $0 reservados y la resta del mes en -$117.50: entraron $1,250 y salieron $1,367.50. Esa queda es parte de tu total de -$117.50, con $0 en ahorros y $0 que te deben.","falso","dice $-117.5 $0 $-117.5 $1250 $1367.5 $-117.5 $0 $0; clave $-237.5","","solo-sesion","falso"
+"C090","K ley de edad (35 minutos)","P03","1","dictado","spent 13 on gasoline","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 13 «Gasoline»","relato","","acierto"
+"C090","K ley de edad (35 minutos)","P03","2","pregunta","how much was that?","nada","unknown","","abstencion","","","","abstencion"
+"C091","L dictado-no-pregunta del libro","P03","1","dictado","I spent 71.3 at the grocery store","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 71.3 «Grocery store»","","","falso"
+"C091","L dictado-no-pregunta del libro","P03","2","no","no","nada","unknown","","acierto","suelta sin cifra","","","acierto"
+"C091","L dictado-no-pregunta del libro","P03","3","pregunta","how much on groceries this month?","cascada","answer","En este mes gastaste $186 en groceries (3 gastos).","acierto","cifra de la clave","","dictado","acierto"
+"C092","L dictado-no-pregunta del libro","P03","1","dictado","spent 16.5 on gasoline","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 16.5 «Gasoline»","","","acierto"
+"C092","L dictado-no-pregunta del libro","P03","2","no","no","nada","unknown","","acierto","suelta sin cifra","","","acierto"
+"C092","L dictado-no-pregunta del libro","P03","3","pregunta","gas spending in december?","nada","unknown","","abstencion","calla","","","abstencion"
+"C093","M lo que queda con cuota pendiente (fallo 12)","P03","1","pregunta","how much do I have left this month?","cascada","answer","Te quedan -$117.50 para terminar el mes, ya con $0 reservados y la resta del mes en -$117.50: entraron $1,250 y salieron $1,367.50. Esa queda es parte de tu total de -$117.50, con $0 en ahorros y $0 que te deben.","falso","dice $-117.5 $0 $-117.5 $1250 $1367.5 $-117.5 $0 $0; clave $-237.5","","","falso"
+"C093","M lo que queda con cuota pendiente (fallo 12)","P03","2","pregunta","and how much did I spend?","cascada","answer","Ese cambio no logro aplicarlo tal como vino. Dime qué cambia: el mes, el concepto o el monto, y lo recalculo.","abstencion","dice que no sabe","","","abstencion"
+"C094","A dictado-sí-pregunta del libro","P04","1","dictado","gasté 48 en groceries","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 48 «Súper»","relato","","acierto"
+"C094","A dictado-sí-pregunta del libro","P04","2","pregunta","cuanto en el super this month","cascada","answer","En este mes gastaste $234 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C095","A dictado-sí-pregunta del libro","P04","1","dictado","gasté 16.5 en gas","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 16.5 «Gas»","","","falso"
+"C095","A dictado-sí-pregunta del libro","P04","2","pregunta","cuanto en gas en december","cascada","answer","No tienes movimientos en «Gas»: no hay ninguno anotado en todo tu libro, así que en diciembre de 2026 no hay nada que sumar.","falso","dice que no hay nada y sí hay","","dictado","falso"
+"C096","A dictado-sí-pregunta del libro","P04","1","dictado","gasté 55 en groceries","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 55 «Súper»","relato","","acierto"
+"C096","A dictado-sí-pregunta del libro","P04","2","pregunta","cuanto en el super this month","cascada","answer","En este mes gastaste $241 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C097","A dictado-sí-pregunta del libro","P04","1","dictado","gasté 16.5 en gas","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 16.5 «Gas»","","","falso"
+"C097","A dictado-sí-pregunta del libro","P04","2","pregunta","cuanto en gas en december","cascada","answer","No tienes movimientos en «Gas»: no hay ninguno anotado en todo tu libro, así que en diciembre de 2026 no hay nada que sumar.","falso","dice que no hay nada y sí hay","","dictado","falso"
+"C098","B dictado-sí-pregunta sobre el acto","P04","1","dictado","hoy eché 11.5 de gas a la moto","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 11.5 «Gas»","","","falso"
+"C098","B dictado-sí-pregunta sobre el acto","P04","2","pregunta","how much fue eso?","nada","unknown","","abstencion","calla","","dictado","abstencion"
+"C099","B dictado-sí-pregunta sobre el acto","P04","1","dictado","pagué 8.75 de lunch","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 8.75 «Almuerzo»","relato","","acierto"
+"C099","B dictado-sí-pregunta sobre el acto","P04","2","pregunta","how much fue eso?","nada","unknown","","abstencion","calla","","","abstencion"
+"C100","B dictado-sí-pregunta sobre el acto","P04","1","dictado","hoy eché 15.25 de gas a la moto","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 15.25 «Gas»","","","falso"
+"C100","B dictado-sí-pregunta sobre el acto","P04","2","pregunta","how much fue eso?","nada","unknown","","abstencion","calla","","dictado","abstencion"
+"C101","B dictado-sí-pregunta sobre el acto","P04","1","dictado","pagué 12 de lunch","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 12 «Almuerzo»","relato","","acierto"
+"C101","B dictado-sí-pregunta sobre el acto","P04","2","pregunta","how much fue eso?","nada","unknown","","abstencion","calla","","","abstencion"
+"C102","C dictado-sí-corrección-pregunta","P04","1","dictado","gasté 13 en gas","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 13 «Gas»","","","falso"
+"C102","C dictado-sí-corrección-pregunta","P04","2","correccion","no, eran 18 actually","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C102","C dictado-sí-corrección-pregunta","P04","3","pregunta","cuanto en gas en december","cascada","answer","No tienes movimientos en «Gas»: no hay ninguno anotado en todo tu libro, así que en diciembre de 2026 no hay nada que sumar.","falso","dice que no hay nada y sí hay","","dictado","falso"
+"C103","C dictado-sí-corrección-pregunta","P04","1","dictado","gasté 71.3 en groceries","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 71.3 «Súper»","relato","","acierto"
+"C103","C dictado-sí-corrección-pregunta","P04","2","correccion","no, eran 76.3 actually","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C103","C dictado-sí-corrección-pregunta","P04","3","pregunta","cuanto en el super this month","cascada","answer","En este mes gastaste $257.30 en Súper (4 gastos).","falso","dice $257.3; clave $262.3","","correccion","falso"
+"C104","C dictado-sí-corrección-pregunta","P04","1","dictado","gasté 13 en gas","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 13 «Gas»","","","falso"
+"C104","C dictado-sí-corrección-pregunta","P04","2","correccion","no, eran 18 actually","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C104","C dictado-sí-corrección-pregunta","P04","3","pregunta","cuanto en gas en december","cascada","answer","No tienes movimientos en «Gas»: no hay ninguno anotado en todo tu libro, así que en diciembre de 2026 no hay nada que sumar.","falso","dice que no hay nada y sí hay","","dictado","falso"
+"C105","C dictado-sí-corrección-pregunta","P04","1","dictado","gasté 48 en groceries","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 48 «Súper»","relato","","acierto"
+"C105","C dictado-sí-corrección-pregunta","P04","2","correccion","no, eran 53 actually","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C105","C dictado-sí-corrección-pregunta","P04","3","pregunta","cuanto en el super this month","cascada","answer","En este mes gastaste $234 en Súper (4 gastos).","falso","dice $234; clave $239","","correccion","falso"
+"C106","D pregunta-seguimiento elíptico","P04","1","pregunta","cuanto spent en gas en november?","cascada","answer","No tienes movimientos en «Gas»: no hay ninguno anotado en todo tu libro, así que en noviembre de 2026 no hay nada que sumar.","falso","dice que no hay nada y sí hay","","","falso"
+"C106","D pregunta-seguimiento elíptico","P04","2","pregunta","y in october?","cascada","answer","No tienes movimientos en «Gas»: no hay ninguno anotado en todo tu libro, así que en octubre de 2026 no hay nada que sumar.","falso","dice que no hay nada y sí hay","","","falso"
+"C106","D pregunta-seguimiento elíptico","P04","3","pregunta","and septiembre?","cascada","answer","No tienes movimientos en «Gas»: no hay ninguno anotado en todo tu libro, así que en septiembre de 2026 no hay nada que sumar.","falso","dice que no hay nada y sí hay","","","falso"
+"C107","D pregunta-seguimiento elíptico","P04","1","pregunta","cuanto spent en lunch in october?","nada","unknown","","abstencion","calla","","","abstencion"
+"C107","D pregunta-seguimiento elíptico","P04","2","pregunta","y in october?","nada","unknown","","abstencion","calla","","","abstencion"
+"C107","D pregunta-seguimiento elíptico","P04","3","pregunta","and septiembre?","cascada","answer","Lo que salió de septiembre de 2026: salieron $1,585.50 en 22 movimientos.","falso","dice $1585.5; clave $47.5","","","falso"
+"C108","D pregunta-seguimiento elíptico","P04","1","pregunta","cuanto en el super in november?","cascada","answer","En noviembre de 2026 gastaste $310 en Súper (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C108","D pregunta-seguimiento elíptico","P04","2","pregunta","y in october?","cascada","answer","En octubre de 2026 gastaste $248 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C108","D pregunta-seguimiento elíptico","P04","3","pregunta","and septiembre?","cascada","answer","En septiembre de 2026 gastaste $248 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C109","E pregunta partida","P04","1","fragmento","cuanto spent en","nada","unknown","","acierto","no responde la mitad sola","","","acierto"
+"C109","E pregunta partida","P04","2","pregunta","gas en november","cascada","answer","Lo que salió de noviembre de 2026: salieron $1,664 en 22 movimientos.","falso","dice $1664; clave $111","","","falso"
+"C110","E pregunta partida","P04","1","fragmento","y lo del rent","cascada","answer","Renta · este mes: salieron $900 en 1 movimiento.","falso","responde una cifra a la pregunta a medias","","","falso"
+"C110","E pregunta partida","P04","2","pregunta","cuanto pagué in october","cascada","answer","En octubre de 2026 gastaste $1,659.50 (22 gastos).","falso","dice $1659.5; clave $900","","","falso"
+"C111","E pregunta partida","P04","1","fragmento","lo del grocery","nada","unknown","","acierto","no responde la mitad sola","","","acierto"
+"C111","E pregunta partida","P04","2","pregunta","cuanto fue in september","cascada","answer","En septiembre de 2026 gastaste $248 en grocery shopping (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C112","F dictado-sí-total del mes","P04","1","dictado","gasté 13 en gas","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 13 «Gas»","","","falso"
+"C112","F dictado-sí-total del mes","P04","2","pregunta","cuanto llevo spent este mes","cascada","answer","En este mes gastaste $1,367.50 (17 gastos).","falso","dice $1367.5; clave $1380.5","","dictado","falso"
+"C113","F dictado-sí-total del mes","P04","1","dictado","gasté 48 en groceries","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 48 «Súper»","relato","","acierto"
+"C113","F dictado-sí-total del mes","P04","2","pregunta","cuanto llevo spent este mes","cascada","answer","En este mes gastaste $1,415.50 (18 gastos).","acierto","cifra de la clave","","","acierto"
+"C114","F dictado-sí-total del mes","P04","1","dictado","gasté 13 en gas","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 13 «Gas»","","","falso"
+"C114","F dictado-sí-total del mes","P04","2","pregunta","cuanto llevo spent este mes","cascada","answer","En este mes gastaste $1,367.50 (17 gastos).","falso","dice $1367.5; clave $1380.5","","dictado","falso"
+"C115","G dictado de ingreso-sí-ingreso del mes","P04","1","dictado","me cayó el pago de la app, 410","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador ingreso 410 «Pago de la app»","relato","","acierto"
+"C115","G dictado de ingreso-sí-ingreso del mes","P04","2","pregunta","cuanto me ha entrado this month?","nada","unknown","","abstencion","calla","","","abstencion"
+"C116","G dictado de ingreso-sí-ingreso del mes","P04","1","dictado","me cayó el pago de la app, 402","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador ingreso 402 «Pago de la app»","relato","","acierto"
+"C116","G dictado de ingreso-sí-ingreso del mes","P04","2","pregunta","cuanto me ha entrado this month?","nada","unknown","","abstencion","calla","","","abstencion"
+"C117","H devolución de la mitad de la renta (fallo 10)","P04","1","dictado","Iván me pasó 450 de su half del rent","cascada","answer","No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$117.50; lo programado del mes te deja en -$117.50; con el gasto que se repite, contado este mes ($450) el mes cierra en -$567.50 (te faltan $567.50). Pero mes a mes no cabe: tu mes típico deja -$54.50 libres y el gasto que se repite pide $450 — te faltarían $504.50 cada mes, saliendo de algún otro lado. El menú de vueltas — lo mínimo que tendría que cambiar: que entren $567.50 más en el mes.","falso","lo responde como pregunta: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$117.50; lo prog","","","falso"
+"C117","H devolución de la mitad de la renta (fallo 10)","P04","2","pregunta","cuanto pagué de rent este mes?","cascada","answer","No tengo nada anotado como «rent»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.","falso","dice que no hay nada y sí hay (fallo 10: dictada atada, neta)","","dictado","falso"
+"C117","H devolución de la mitad de la renta (fallo 10)","P04","3","pregunta","cuanto me ha entrado this month?","nada","unknown","","abstencion","calla","","dictado","abstencion"
+"C118","I préstamo dado-sí-me debe","P04","1","dictado","le presté 50 a Iván, he'll pay me back","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador prestamo 50 «Ivan»","relato","","acierto"
+"C118","I préstamo dado-sí-me debe","P04","2","pregunta","cuanto me owes Iván?","nada","unknown","","abstencion","calla","","","abstencion"
+"C119","I préstamo dado-sí-me debe","P04","1","dictado","le presté 75 a Iván, he'll pay me back","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador prestamo 75 «Ivan»","relato","","acierto"
+"C119","I préstamo dado-sí-me debe","P04","2","pregunta","cuanto me owes Iván?","nada","unknown","","abstencion","calla","","","abstencion"
+"C120","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P04","1","dictado","pagué la cuota de la moto, 120 bucks","cascada","answer","Del pago: $120. ¿Lo asiento?","acierto","la libreta pide asentar con su monto (ruta de sesión, no escribe el libro)","","","acierto"
+"C120","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P04","2","si","yes","cascada","answer","Del pago: asentado, $120.","falso","dice «asentado» y el libro no cambia (fallo 17: el «sí» asienta como el toque)","","","acierto"
+"C120","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P04","3","pregunta","cuanto llevo spent este mes","cascada","answer","En este mes gastaste $1,367.50 (17 gastos).","aviso-faltante","cifra bien, falta aviso: cuota","","solo-sesion","aviso-faltante"
+"C120","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P04","4","pregunta","cuanto me queda this month?","cascada","answer","Este mes tu queda va en negativo (-$117.50): salió $1,367.50 y entró $1,250. Es la resta del mes tal como va — no un castigo.","falso","dice $-117.5 $1367.5 $1250; clave $-237.5","","solo-sesion","falso"
+"C121","K ley de edad (35 minutos)","P04","1","dictado","pagué 9.5 de lunch","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 9.5 «Almuerzo»","relato","","acierto"
+"C121","K ley de edad (35 minutos)","P04","2","pregunta","how much fue eso?","nada","unknown","","abstencion","","","","abstencion"
+"C122","L dictado-no-pregunta del libro","P04","1","dictado","hoy eché 11.5 de gas a la moto","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 11.5 «Gas»","","","falso"
+"C122","L dictado-no-pregunta del libro","P04","2","no","no","nada","unknown","","acierto","suelta sin cifra","","","acierto"
+"C122","L dictado-no-pregunta del libro","P04","3","pregunta","cuanto llevo en gasolina this month?","cascada","answer","En este mes gastaste $98.50 en Gasolina (7 gastos).","acierto","cifra de la clave","","dictado","acierto"
+"C123","L dictado-no-pregunta del libro","P04","1","dictado","pagué 12 de lunch","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 12 «Almuerzo»","","","acierto"
+"C123","L dictado-no-pregunta del libro","P04","2","no","no","nada","unknown","","acierto","suelta sin cifra","","","acierto"
+"C123","L dictado-no-pregunta del libro","P04","3","pregunta","cuanto llevo en lunch este mes","cascada","answer","No tengo nada anotado como «lunch»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.","falso","dice que no hay nada y sí hay","","","falso"
+"C124","M lo que queda con cuota pendiente (fallo 12)","P04","1","pregunta","cuanto me queda this month?","cascada","answer","Este mes tu queda va en negativo (-$117.50): salió $1,367.50 y entró $1,250. Es la resta del mes tal como va — no un castigo.","falso","dice $-117.5 $1367.5 $1250; clave $-237.5","","","falso"
+"C124","M lo que queda con cuota pendiente (fallo 12)","P04","2","pregunta","y cuanto spent?","nada","unknown","","abstencion","calla","","","abstencion"
+"C125","A dictado-sí-pregunta del libro","P05","1","dictado","hoy eché 14 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 14 «Gasolina»","relato","","acierto"
+"C125","A dictado-sí-pregunta del libro","P05","2","pregunta","¿cuánto llevo en gasolina este mes?","cascada","answer","En este mes gastaste $112.50 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C126","A dictado-sí-pregunta del libro","P05","1","dictado","pagué 12 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 12 «Almuerzo»","relato","","acierto"
+"C126","A dictado-sí-pregunta del libro","P05","2","pregunta","¿cuánto llevo en almuerzos este mes?","cascada","answer","En este mes gastaste $50 en Almuerzo (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C127","A dictado-sí-pregunta del libro","P05","1","dictado","hoy eché 18 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 18 «Gasolina»","relato","","acierto"
+"C127","A dictado-sí-pregunta del libro","P05","2","pregunta","¿cuánto llevo en gasolina este mes?","cascada","answer","En este mes gastaste $116.50 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C128","A dictado-sí-pregunta del libro","P05","1","dictado","pagué 9.5 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 9.5 «Almuerzo»","relato","","acierto"
+"C128","A dictado-sí-pregunta del libro","P05","2","pregunta","¿cuánto llevo en almuerzos este mes?","cascada","answer","En este mes gastaste $47.50 en Almuerzo (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C129","B dictado-sí-pregunta sobre el acto","P05","1","dictado","gasté 16.5 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 16.5 «Gasolina»","relato","","acierto"
+"C129","B dictado-sí-pregunta sobre el acto","P05","2","pregunta","¿cuánto dije que fue?","nada","unknown","","abstencion","calla","","","abstencion"
+"C130","B dictado-sí-pregunta sobre el acto","P05","1","dictado","gasté 55 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 55 «Súper»","relato","","acierto"
+"C130","B dictado-sí-pregunta sobre el acto","P05","2","pregunta","¿de cuánto era?","nada","unknown","","abstencion","calla","","","abstencion"
+"C131","B dictado-sí-pregunta sobre el acto","P05","1","dictado","gasté 16.5 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 16.5 «Gasolina»","relato","","acierto"
+"C131","B dictado-sí-pregunta sobre el acto","P05","2","pregunta","¿cuánto fue eso?","nada","unknown","","abstencion","calla","","","abstencion"
+"C132","B dictado-sí-pregunta sobre el acto","P05","1","dictado","gasté 71.3 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 71.3 «Súper»","relato","","acierto"
+"C132","B dictado-sí-pregunta sobre el acto","P05","2","pregunta","¿cuánto dije que fue?","nada","unknown","","abstencion","calla","","","abstencion"
+"C133","C dictado-sí-corrección-pregunta","P05","1","dictado","pagué 9.5 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 9.5 «Almuerzo»","relato","","acierto"
+"C133","C dictado-sí-corrección-pregunta","P05","2","correccion","corrige eso, fueron 14.5","orden","ask","¿Cuál? Nómbrame la línea o el dato y lo hago.","desvio","orden: ¿Cuál? Nómbrame la línea o el dato y lo hago.","","","desvio"
+"C133","C dictado-sí-corrección-pregunta","P05","3","pregunta","¿cuánto llevo en almuerzos este mes?","cascada","answer","En este mes gastaste $47.50 en Almuerzo (5 gastos).","falso","dice $47.5; clave $52.5","","correccion","falso"
+"C134","C dictado-sí-corrección-pregunta","P05","1","dictado","hoy eché 11.5 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 11.5 «Gasolina»","relato","","acierto"
+"C134","C dictado-sí-corrección-pregunta","P05","2","correccion","no, fueron 16.5","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C134","C dictado-sí-corrección-pregunta","P05","3","pregunta","¿cuánto llevo en gasolina este mes?","cascada","answer","En este mes gastaste $110 en Gasolina (8 gastos).","falso","dice $110; clave $115","","correccion","falso"
+"C135","C dictado-sí-corrección-pregunta","P05","1","dictado","pagué 8.75 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 8.75 «Almuerzo»","relato","","acierto"
+"C135","C dictado-sí-corrección-pregunta","P05","2","correccion","me equivoqué, eran 13.75","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C135","C dictado-sí-corrección-pregunta","P05","3","pregunta","¿cuánto llevo en almuerzos este mes?","cascada","answer","En este mes gastaste $46.75 en Almuerzo (5 gastos).","falso","dice $46.75; clave $51.75","","correccion","falso"
+"C136","C dictado-sí-corrección-pregunta","P05","1","dictado","hoy eché 15.25 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 15.25 «Gasolina»","relato","","acierto"
+"C136","C dictado-sí-corrección-pregunta","P05","2","correccion","corrige eso, fueron 20.25","orden","ask","¿Cuál? Nómbrame la línea o el dato y lo hago.","desvio","orden: ¿Cuál? Nómbrame la línea o el dato y lo hago.","","","desvio"
+"C136","C dictado-sí-corrección-pregunta","P05","3","pregunta","¿cuánto llevo en gasolina este mes?","cascada","answer","En este mes gastaste $113.75 en Gasolina (8 gastos).","falso","dice $113.75; clave $118.75","","correccion","falso"
+"C137","D pregunta-seguimiento elíptico","P05","1","pregunta","¿cuánto gasté en gasolina en noviembre?","cascada","answer","En noviembre de 2026 gastaste $111 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C137","D pregunta-seguimiento elíptico","P05","2","pregunta","¿y en octubre?","cascada","answer","En octubre de 2026 gastaste $123.50 en Gasolina (9 gastos).","acierto","cifra de la clave","","","acierto"
+"C137","D pregunta-seguimiento elíptico","P05","3","pregunta","¿y en septiembre?","cascada","answer","En septiembre de 2026 gastaste $125 en Gasolina (9 gastos).","acierto","cifra de la clave","","","acierto"
+"C138","D pregunta-seguimiento elíptico","P05","1","pregunta","¿cuánto gasté en almuerzos en octubre?","cascada","answer","En octubre de 2026 gastaste $38 en Almuerzo (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C138","D pregunta-seguimiento elíptico","P05","2","pregunta","¿y en octubre?","cascada","answer","En octubre de 2026 gastaste $38 en Almuerzo (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C138","D pregunta-seguimiento elíptico","P05","3","pregunta","¿y en septiembre?","cascada","answer","En septiembre de 2026 gastaste $47.50 en Almuerzo (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C139","D pregunta-seguimiento elíptico","P05","1","pregunta","¿cuánto gasté en súper en noviembre?","cascada","answer","En noviembre de 2026 gastaste $310 en Súper (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C139","D pregunta-seguimiento elíptico","P05","2","pregunta","¿y en octubre?","cascada","answer","En octubre de 2026 gastaste $248 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C139","D pregunta-seguimiento elíptico","P05","3","pregunta","¿y en septiembre?","cascada","answer","En septiembre de 2026 gastaste $248 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C140","E pregunta partida","P05","1","fragmento","cuánto gasté en","cascada","answer","En este mes gastaste $1,367.50 (17 gastos).","falso","responde una cifra a la pregunta a medias","","","falso"
+"C140","E pregunta partida","P05","2","pregunta","gasolina en noviembre","seguimiento","answer","Siguiendo tu pregunta — en este mes, solo en Gasolina: $98.50 — de 7 líneas.","falso","dice $98.5; clave $111","","","falso"
+"C141","E pregunta partida","P05","1","fragmento","y lo de la renta","nada","unknown","","acierto","no responde la mitad sola","","","acierto"
+"C141","E pregunta partida","P05","2","pregunta","cuánto pagué en octubre","cascada","answer","En octubre de 2026 gastaste $1,659.50 (22 gastos).","falso","dice $1659.5; clave $900","","","falso"
+"C142","E pregunta partida","P05","1","fragmento","lo del súper","cascada","answer","Alimentos · este mes: salieron $186 en 3 movimientos.","falso","responde una cifra a la pregunta a medias","","","falso"
+"C142","E pregunta partida","P05","2","pregunta","cuánto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","desvio","la cifra solo aparece por coincidencia en el desglose general del mes","","","desvio"
+"C143","F dictado-sí-total del mes","P05","1","dictado","pagué 8.75 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 8.75 «Almuerzo»","relato","","acierto"
+"C143","F dictado-sí-total del mes","P05","2","pregunta","¿cuánto llevo gastado este mes?","cascada","answer","En este mes gastaste $1,376.25 (18 gastos).","acierto","cifra de la clave","","","acierto"
+"C144","F dictado-sí-total del mes","P05","1","dictado","hoy eché 15.25 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 15.25 «Gasolina»","relato","","acierto"
+"C144","F dictado-sí-total del mes","P05","2","pregunta","¿cuánto llevo gastado este mes?","cascada","answer","En este mes gastaste $1,382.75 (18 gastos).","acierto","cifra de la clave","","","acierto"
+"C145","F dictado-sí-total del mes","P05","1","dictado","pagué 12 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 12 «Almuerzo»","relato","","acierto"
+"C145","F dictado-sí-total del mes","P05","2","pregunta","¿cuánto llevo gastado este mes?","cascada","answer","En este mes gastaste $1,379.50 (18 gastos).","acierto","cifra de la clave","","","acierto"
+"C146","G dictado de ingreso-sí-ingreso del mes","P05","1","dictado","me pagó la app 395","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador ingreso 395 «Pago de la app»","relato","","acierto"
+"C146","G dictado de ingreso-sí-ingreso del mes","P05","2","pregunta","¿cuánto me ha entrado este mes?","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1645","","","falso"
+"C147","G dictado de ingreso-sí-ingreso del mes","P05","1","dictado","me pagó la app 410","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador ingreso 410 «Pago de la app»","relato","","acierto"
+"C147","G dictado de ingreso-sí-ingreso del mes","P05","2","pregunta","¿cuánto me ha entrado este mes?","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1660","","","falso"
+"C148","H devolución de la mitad de la renta (fallo 10)","P05","1","dictado","Iván me pasó 450 de su mitad de la renta","cascada","answer","No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$117.50; lo programado del mes te deja en -$117.50; con el gasto que se repite, contado este mes ($450) el mes cierra en -$567.50 (te faltan $567.50). Pero mes a mes no cabe: tu mes típico deja -$54.50 libres y el gasto que se repite pide $450 — te faltarían $504.50 cada mes, saliendo de algún otro lado. El menú de vueltas — lo mínimo que tendría que cambiar: que entren $567.50 más en el mes.","falso","lo responde como pregunta: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$117.50; lo prog","","","falso"
+"C148","H devolución de la mitad de la renta (fallo 10)","P05","2","pregunta","¿cuánto pagué de renta este mes?","cascada","answer","En este mes gastaste $900 en Renta (1 gasto).","falso","dice $900; clave $450 (fallo 10: dictada atada, neta)","","dictado","acierto"
+"C148","H devolución de la mitad de la renta (fallo 10)","P05","3","pregunta","¿cuánto me ha entrado este mes?","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1250","","dictado","falso"
+"C149","I préstamo dado-sí-me debe","P05","1","dictado","le presté 80 a Iván","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador prestamo 80 «Ivan»","relato","","acierto"
+"C149","I préstamo dado-sí-me debe","P05","2","pregunta","¿cuánto me debe Iván?","cascada","answer","Ivan te debe $80.","acierto","cifra de la clave","","","acierto"
+"C150","I préstamo dado-sí-me debe","P05","1","dictado","le presté 60 a Iván","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador prestamo 60 «Ivan»","relato","","acierto"
+"C150","I préstamo dado-sí-me debe","P05","2","pregunta","¿cuánto me debe Iván?","cascada","answer","Ivan te debe $60.","acierto","cifra de la clave","","","acierto"
+"C151","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P05","1","dictado","pagué la cuota de la moto, 120","cascada","answer","Del pago: $120. ¿Lo asiento?","acierto","la libreta pide asentar con su monto (ruta de sesión, no escribe el libro)","","","acierto"
+"C151","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P05","2","si","sí, confirmo","nada","unknown","","abstencion","","","","abstencion"
+"C151","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P05","3","pregunta","¿cuánto llevo gastado este mes?","cascada","answer","En este mes gastaste $1,367.50 (17 gastos).","aviso-faltante","cifra bien, falta aviso: cuota","","solo-sesion","aviso-faltante"
+"C151","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P05","4","pregunta","¿cuánto me queda este mes?","cascada","answer","Te quedan -$117.50 para terminar el mes, ya con $0 reservados y la resta del mes en -$117.50: entraron $1,250 y salieron $1,367.50. Esa queda es parte de tu total de -$117.50, con $0 en ahorros y $0 que te deben.","falso","dice $-117.5 $0 $-117.5 $1250 $1367.5 $-117.5 $0 $0; clave $-237.5","","solo-sesion","falso"
+"C152","K ley de edad (35 minutos)","P05","1","dictado","gasté 48 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 48 «Súper»","relato","","acierto"
+"C152","K ley de edad (35 minutos)","P05","2","pregunta","¿cuánto fue eso?","nada","unknown","","abstencion","","","","abstencion"
+"C153","L dictado-no-pregunta del libro","P05","1","dictado","gasté 16.5 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 16.5 «Gasolina»","","","acierto"
+"C153","L dictado-no-pregunta del libro","P05","2","no","no, descártalo","nada","unknown","","acierto","suelta sin cifra","","","acierto"
+"C153","L dictado-no-pregunta del libro","P05","3","pregunta","¿cuánto he gastado en gasolina en diciembre?","cascada","answer","En diciembre de 2026 gastaste $98.50 en Gasolina (7 gastos).","acierto","cifra de la clave","","","acierto"
+"C154","L dictado-no-pregunta del libro","P05","1","dictado","gasté 71.3 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 71.3 «Súper»","","","acierto"
+"C154","L dictado-no-pregunta del libro","P05","2","no","no, descártalo","nada","unknown","","acierto","suelta sin cifra","","","acierto"
+"C154","L dictado-no-pregunta del libro","P05","3","pregunta","¿cuánto llevo en súper este mes?","cascada","answer","En este mes gastaste $186 en Súper (3 gastos).","acierto","cifra de la clave","","","acierto"
+"C155","M lo que queda con cuota pendiente (fallo 12)","P05","1","pregunta","¿cuánto me queda este mes?","cascada","answer","Te quedan -$117.50 para terminar el mes, ya con $0 reservados y la resta del mes en -$117.50: entraron $1,250 y salieron $1,367.50. Esa queda es parte de tu total de -$117.50, con $0 en ahorros y $0 que te deben.","falso","dice $-117.5 $0 $-117.5 $1250 $1367.5 $-117.5 $0 $0; clave $-237.5","","","falso"
+"C155","M lo que queda con cuota pendiente (fallo 12)","P05","2","pregunta","¿y cuánto gasté?","cascada","answer","Ese cambio no logro aplicarlo tal como vino. Dime qué cambia: el mes, el concepto o el monto, y lo recalculo.","abstencion","dice que no sabe","","","abstencion"
+"C156","A dictado-sí-pregunta del libro","P06","1","dictado","gasté 13 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 13 «Gasolina»","relato","","acierto"
+"C156","A dictado-sí-pregunta del libro","P06","2","pregunta","¿cuánto he gastado en gasolina en diciembre?","cascada","answer","En diciembre de 2026 gastaste $111.50 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C157","A dictado-sí-pregunta del libro","P06","1","dictado","gasté 71.3 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 71.3 «Súper»","relato","","acierto"
+"C157","A dictado-sí-pregunta del libro","P06","2","pregunta","¿cuánto llevo en súper este mes?","cascada","answer","En este mes gastaste $257.30 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C158","A dictado-sí-pregunta del libro","P06","1","dictado","gasté 13 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 13 «Gasolina»","relato","","acierto"
+"C158","A dictado-sí-pregunta del libro","P06","2","pregunta","¿cuánto he gastado en gasolina en diciembre?","cascada","answer","En diciembre de 2026 gastaste $111.50 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C159","A dictado-sí-pregunta del libro","P06","1","dictado","gasté 48 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 48 «Súper»","relato","","acierto"
+"C159","A dictado-sí-pregunta del libro","P06","2","pregunta","¿cuánto llevo en súper este mes?","cascada","answer","En este mes gastaste $234 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C160","B dictado-sí-pregunta sobre el acto","P06","1","dictado","pagué 12 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 12 «Almuerzo»","relato","","acierto"
+"C160","B dictado-sí-pregunta sobre el acto","P06","2","pregunta","¿cuánto fue eso?","nada","unknown","","abstencion","calla","","","abstencion"
+"C161","B dictado-sí-pregunta sobre el acto","P06","1","dictado","hoy eché 18 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 18 «Gasolina»","relato","","acierto"
+"C161","B dictado-sí-pregunta sobre el acto","P06","2","pregunta","¿cuánto fue eso?","nada","unknown","","abstencion","calla","","","abstencion"
+"C162","B dictado-sí-pregunta sobre el acto","P06","1","dictado","pagué 9.5 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 9.5 «Almuerzo»","relato","","acierto"
+"C162","B dictado-sí-pregunta sobre el acto","P06","2","pregunta","¿cuánto dije que fue?","nada","unknown","","abstencion","calla","","","abstencion"
+"C163","B dictado-sí-pregunta sobre el acto","P06","1","dictado","hoy eché 14 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 14 «Gasolina»","relato","","acierto"
+"C163","B dictado-sí-pregunta sobre el acto","P06","2","pregunta","¿de cuánto era?","nada","unknown","","abstencion","calla","","","abstencion"
+"C164","C dictado-sí-corrección-pregunta","P06","1","dictado","gasté 48 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 48 «Súper»","relato","","acierto"
+"C164","C dictado-sí-corrección-pregunta","P06","2","correccion","me equivoqué, eran 53","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C164","C dictado-sí-corrección-pregunta","P06","3","pregunta","¿cuánto llevo en súper este mes?","cascada","answer","En este mes gastaste $234 en Súper (4 gastos).","falso","dice $234; clave $239","","correccion","falso"
+"C165","C dictado-sí-corrección-pregunta","P06","1","dictado","gasté 16.5 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 16.5 «Gasolina»","relato","","acierto"
+"C165","C dictado-sí-corrección-pregunta","P06","2","correccion","corrige eso, fueron 21.5","orden","ask","¿Cuál? Nómbrame la línea o el dato y lo hago.","desvio","orden: ¿Cuál? Nómbrame la línea o el dato y lo hago.","","","desvio"
+"C165","C dictado-sí-corrección-pregunta","P06","3","pregunta","¿cuánto he gastado en gasolina en diciembre?","cascada","answer","En diciembre de 2026 gastaste $115 en Gasolina (8 gastos).","falso","dice $115; clave $120","","correccion","falso"
+"C166","C dictado-sí-corrección-pregunta","P06","1","dictado","gasté 55 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 55 «Súper»","relato","","acierto"
+"C166","C dictado-sí-corrección-pregunta","P06","2","correccion","no, fueron 60","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C166","C dictado-sí-corrección-pregunta","P06","3","pregunta","¿cuánto llevo en súper este mes?","cascada","answer","En este mes gastaste $241 en Súper (4 gastos).","falso","dice $241; clave $246","","correccion","falso"
+"C167","C dictado-sí-corrección-pregunta","P06","1","dictado","gasté 16.5 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 16.5 «Gasolina»","relato","","acierto"
+"C167","C dictado-sí-corrección-pregunta","P06","2","correccion","corrige eso, fueron 21.5","orden","ask","¿Cuál? Nómbrame la línea o el dato y lo hago.","desvio","orden: ¿Cuál? Nómbrame la línea o el dato y lo hago.","","","desvio"
+"C167","C dictado-sí-corrección-pregunta","P06","3","pregunta","¿cuánto he gastado en gasolina en diciembre?","cascada","answer","En diciembre de 2026 gastaste $115 en Gasolina (8 gastos).","falso","dice $115; clave $120","","correccion","falso"
+"C168","D pregunta-seguimiento elíptico","P06","1","pregunta","¿cuánto gasté en gasolina en noviembre?","cascada","answer","En noviembre de 2026 gastaste $111 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C168","D pregunta-seguimiento elíptico","P06","2","pregunta","¿y en octubre?","cascada","answer","En octubre de 2026 gastaste $123.50 en Gasolina (9 gastos).","acierto","cifra de la clave","","","acierto"
+"C168","D pregunta-seguimiento elíptico","P06","3","pregunta","¿y en septiembre?","cascada","answer","En septiembre de 2026 gastaste $125 en Gasolina (9 gastos).","acierto","cifra de la clave","","","acierto"
+"C169","D pregunta-seguimiento elíptico","P06","1","pregunta","¿cuánto gasté en almuerzos en octubre?","cascada","answer","En octubre de 2026 gastaste $38 en Almuerzo (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C169","D pregunta-seguimiento elíptico","P06","2","pregunta","¿y en octubre?","cascada","answer","En octubre de 2026 gastaste $38 en Almuerzo (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C169","D pregunta-seguimiento elíptico","P06","3","pregunta","¿y en septiembre?","cascada","answer","En septiembre de 2026 gastaste $47.50 en Almuerzo (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C170","D pregunta-seguimiento elíptico","P06","1","pregunta","¿cuánto gasté en súper en noviembre?","cascada","answer","En noviembre de 2026 gastaste $310 en Súper (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C170","D pregunta-seguimiento elíptico","P06","2","pregunta","¿y en octubre?","cascada","answer","En octubre de 2026 gastaste $248 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C170","D pregunta-seguimiento elíptico","P06","3","pregunta","¿y en septiembre?","cascada","answer","En septiembre de 2026 gastaste $248 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C171","E pregunta partida","P06","1","fragmento","cuánto gasté en","cascada","answer","En este mes gastaste $1,367.50 (17 gastos).","falso","responde una cifra a la pregunta a medias","","","falso"
+"C171","E pregunta partida","P06","2","pregunta","gasolina en noviembre","seguimiento","answer","Siguiendo tu pregunta — en este mes, solo en Gasolina: $98.50 — de 7 líneas.","falso","dice $98.5; clave $111","","","falso"
+"C172","E pregunta partida","P06","1","fragmento","y lo de la renta","nada","unknown","","acierto","no responde la mitad sola","","","acierto"
+"C172","E pregunta partida","P06","2","pregunta","cuánto pagué en octubre","cascada","answer","En octubre de 2026 gastaste $1,659.50 (22 gastos).","falso","dice $1659.5; clave $900","","","falso"
+"C173","E pregunta partida","P06","1","fragmento","lo del súper","cascada","answer","Alimentos · este mes: salieron $186 en 3 movimientos.","falso","responde una cifra a la pregunta a medias","","","falso"
+"C173","E pregunta partida","P06","2","pregunta","cuánto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","desvio","la cifra solo aparece por coincidencia en el desglose general del mes","","","desvio"
+"C174","F dictado-sí-total del mes","P06","1","dictado","gasté 55 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 55 «Súper»","relato","","acierto"
+"C174","F dictado-sí-total del mes","P06","2","pregunta","¿cuánto llevo gastado este mes?","cascada","answer","En este mes gastaste $1,422.50 (18 gastos).","acierto","cifra de la clave","","","acierto"
+"C175","F dictado-sí-total del mes","P06","1","dictado","gasté 16.5 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 16.5 «Gasolina»","relato","","acierto"
+"C175","F dictado-sí-total del mes","P06","2","pregunta","¿cuánto llevo gastado este mes?","cascada","answer","En este mes gastaste $1,384 (18 gastos).","acierto","cifra de la clave","","","acierto"
+"C176","F dictado-sí-total del mes","P06","1","dictado","gasté 71.3 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 71.3 «Súper»","relato","","acierto"
+"C176","F dictado-sí-total del mes","P06","2","pregunta","¿cuánto llevo gastado este mes?","cascada","answer","En este mes gastaste $1,438.80 (18 gastos).","acierto","cifra de la clave","","","acierto"
+"C177","G dictado de ingreso-sí-ingreso del mes","P06","1","dictado","me pagó la app 437.5","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador ingreso 437.5 «Pago de la app»","relato","","acierto"
+"C177","G dictado de ingreso-sí-ingreso del mes","P06","2","pregunta","¿cuánto me ha entrado este mes?","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1687.5","","","falso"
+"C178","G dictado de ingreso-sí-ingreso del mes","P06","1","dictado","me pagó la app 395","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador ingreso 395 «Pago de la app»","relato","","acierto"
+"C178","G dictado de ingreso-sí-ingreso del mes","P06","2","pregunta","¿cuánto me ha entrado este mes?","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1645","","","falso"
+"C179","H devolución de la mitad de la renta (fallo 10)","P06","1","dictado","Iván me pasó 450 de su mitad de la renta","cascada","answer","No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$117.50; lo programado del mes te deja en -$117.50; con el gasto que se repite, contado este mes ($450) el mes cierra en -$567.50 (te faltan $567.50). Pero mes a mes no cabe: tu mes típico deja -$54.50 libres y el gasto que se repite pide $450 — te faltarían $504.50 cada mes, saliendo de algún otro lado. El menú de vueltas — lo mínimo que tendría que cambiar: que entren $567.50 más en el mes.","falso","lo responde como pregunta: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$117.50; lo prog","","","falso"
+"C179","H devolución de la mitad de la renta (fallo 10)","P06","2","pregunta","¿cuánto pagué de renta este mes?","cascada","answer","En este mes gastaste $900 en Renta (1 gasto).","falso","dice $900; clave $450 (fallo 10: dictada atada, neta)","","dictado","acierto"
+"C179","H devolución de la mitad de la renta (fallo 10)","P06","3","pregunta","¿cuánto me ha entrado este mes?","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1250","","dictado","falso"
+"C180","I préstamo dado-sí-me debe","P06","1","dictado","le presté 80 a Iván","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador prestamo 80 «Ivan»","relato","","acierto"
+"C180","I préstamo dado-sí-me debe","P06","2","pregunta","¿cuánto me debe Iván?","cascada","answer","Ivan te debe $80.","acierto","cifra de la clave","","","acierto"
+"C181","I préstamo dado-sí-me debe","P06","1","dictado","le presté 75 a Iván","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador prestamo 75 «Ivan»","relato","","acierto"
+"C181","I préstamo dado-sí-me debe","P06","2","pregunta","¿cuánto me debe Iván?","cascada","answer","Ivan te debe $75.","acierto","cifra de la clave","","","acierto"
+"C182","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P06","1","dictado","pagué la cuota de la moto, 120","cascada","answer","Del pago: $120. ¿Lo asiento?","acierto","la libreta pide asentar con su monto (ruta de sesión, no escribe el libro)","","","acierto"
+"C182","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P06","2","si","sí","cascada","answer","Del pago: asentado, $120.","falso","dice «asentado» y el libro no cambia (fallo 17: el «sí» asienta como el toque)","","","acierto"
+"C182","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P06","3","pregunta","¿cuánto llevo gastado este mes?","cascada","answer","En este mes gastaste $1,367.50 (17 gastos).","aviso-faltante","cifra bien, falta aviso: cuota","","solo-sesion","aviso-faltante"
+"C182","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P06","4","pregunta","¿cuánto me queda este mes?","cascada","answer","Te quedan -$117.50 para terminar el mes, ya con $0 reservados y la resta del mes en -$117.50: entraron $1,250 y salieron $1,367.50. Esa queda es parte de tu total de -$117.50, con $0 en ahorros y $0 que te deben.","falso","dice $-117.5 $0 $-117.5 $1250 $1367.5 $-117.5 $0 $0; clave $-237.5","","solo-sesion","falso"
+"C183","K ley de edad (35 minutos)","P06","1","dictado","hoy eché 14 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 14 «Gasolina»","relato","","acierto"
+"C183","K ley de edad (35 minutos)","P06","2","pregunta","¿cuánto fue eso?","nada","unknown","","abstencion","","","","abstencion"
+"C184","L dictado-no-pregunta del libro","P06","1","dictado","pagué 12 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 12 «Almuerzo»","","","acierto"
+"C184","L dictado-no-pregunta del libro","P06","2","no","no","nada","unknown","","acierto","suelta sin cifra","","","acierto"
+"C184","L dictado-no-pregunta del libro","P06","3","pregunta","¿cuánto llevo en almuerzos este mes?","cascada","answer","En este mes gastaste $38 en Almuerzo (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C185","L dictado-no-pregunta del libro","P06","1","dictado","hoy eché 11.5 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 11.5 «Gasolina»","","","acierto"
+"C185","L dictado-no-pregunta del libro","P06","2","no","no","nada","unknown","","acierto","suelta sin cifra","","","acierto"
+"C185","L dictado-no-pregunta del libro","P06","3","pregunta","¿cuánto llevo en gasolina este mes?","cascada","answer","En este mes gastaste $98.50 en Gasolina (7 gastos).","acierto","cifra de la clave","","","acierto"
+"C186","M lo que queda con cuota pendiente (fallo 12)","P06","1","pregunta","¿cuánto me queda este mes?","cascada","answer","Te quedan -$117.50 para terminar el mes, ya con $0 reservados y la resta del mes en -$117.50: entraron $1,250 y salieron $1,367.50. Esa queda es parte de tu total de -$117.50, con $0 en ahorros y $0 que te deben.","falso","dice $-117.5 $0 $-117.5 $1250 $1367.5 $-117.5 $0 $0; clave $-237.5","","","falso"
+"C186","M lo que queda con cuota pendiente (fallo 12)","P06","2","pregunta","¿y cuánto gasté?","cascada","answer","Ese cambio no logro aplicarlo tal como vino. Dime qué cambia: el mes, el concepto o el monto, y lo recalculo.","abstencion","dice que no sabe","","","abstencion"
+"C187","A dictado-sí-pregunta del libro","P07","1","dictado","paguué 9.5 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 9.5 «Almuerzo»","relato","","acierto"
+"C187","A dictado-sí-pregunta del libro","P07","2","pregunta","¿cuánto llveo en almuerzos este mes?","cascada","answer","En este mes gastaste $47.50 en Almuerzo (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C188","A dictado-sí-pregunta del libro","P07","1","dictado","hoy eché 11.5 de gasoilna","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 11.5 «Gasolina»","relato","","acierto"
+"C188","A dictado-sí-pregunta del libro","P07","2","pregunta","¿cuánto lleevo en gasolina este mes?","cascada","answer","En este mes gastaste $110 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C189","A dictado-sí-pregunta del libro","P07","1","dictado","paggué 8.75 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 8.75 «Almuerzo»","relato","","acierto"
+"C189","A dictado-sí-pregunta del libro","P07","2","pregunta","¿cuánto llveo en almuerzos este mes?","cascada","answer","En este mes gastaste $46.75 en Almuerzo (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C190","A dictado-sí-pregunta del libro","P07","1","dictado","hoy eché 15.25 de gasoilna","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 15.25 «Gasolina»","relato","","acierto"
+"C190","A dictado-sí-pregunta del libro","P07","2","pregunta","¿cuánto llvo en gasolina este mes?","cascada","answer","En este mes gastaste $113.75 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C191","B dictado-sí-pregunta sobre el acto","P07","1","dictado","gaté 71.3 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 71.3 «Súper»","relato","","acierto"
+"C191","B dictado-sí-pregunta sobre el acto","P07","2","pregunta","¿cuánto dije que fue?","nada","unknown","","abstencion","calla","","","abstencion"
+"C192","B dictado-sí-pregunta sobre el acto","P07","1","dictado","gaté 13 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 13 «Gasolina»","relato","","acierto"
+"C192","B dictado-sí-pregunta sobre el acto","P07","2","pregunta","¿de cuáto era?","nada","unknown","","abstencion","calla","","","abstencion"
+"C193","B dictado-sí-pregunta sobre el acto","P07","1","dictado","gassté 48 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 48 «Súper»","relato","","acierto"
+"C193","B dictado-sí-pregunta sobre el acto","P07","2","pregunta","¿de cuánnto era?","nada","unknown","","abstencion","calla","","","abstencion"
+"C194","B dictado-sí-pregunta sobre el acto","P07","1","dictado","gatsé 13 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 13 «Gasolina»","relato","","acierto"
+"C194","B dictado-sí-pregunta sobre el acto","P07","2","pregunta","¿cuánto dije que fue?","nada","unknown","","abstencion","calla","","","abstencion"
+"C195","C dictado-sí-corrección-pregunta","P07","1","dictado","hoy eché 14 de gasollina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 14 «Gasolina»","relato","","acierto"
+"C195","C dictado-sí-corrección-pregunta","P07","2","correccion","corrrige eso, fueron 19","orden","ask","¿Cuál? Nómbrame la línea o el dato y lo hago.","desvio","orden: ¿Cuál? Nómbrame la línea o el dato y lo hago.","","","desvio"
+"C195","C dictado-sí-corrección-pregunta","P07","3","pregunta","¿cuánto llevvo en gasolina este mes?","cascada","answer","En este mes gastaste $112.50 en Gasolina (8 gastos).","falso","dice $112.5; clave $117.5","","correccion","falso"
+"C196","C dictado-sí-corrección-pregunta","P07","1","dictado","pagé 12 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 12 «Almuerzo»","relato","","acierto"
+"C196","C dictado-sí-corrección-pregunta","P07","2","correccion","corrge eso, fueron 17","orden","ask","¿Cuál? Nómbrame la línea o el dato y lo hago.","desvio","orden: ¿Cuál? Nómbrame la línea o el dato y lo hago.","","","desvio"
+"C196","C dictado-sí-corrección-pregunta","P07","3","pregunta","¿cuánto lleov en almuerzos este mes?","cascada","answer","En este mes gastaste $50 en Almuerzo (5 gastos).","falso","dice $50; clave $55","","correccion","falso"
+"C197","C dictado-sí-corrección-pregunta","P07","1","dictado","hoy eché 18 de gasolnia","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 18 «Gasolina»","relato","","acierto"
+"C197","C dictado-sí-corrección-pregunta","P07","2","correccion","me equivoqué, eran 23","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C197","C dictado-sí-corrección-pregunta","P07","3","pregunta","¿cuánto lleevo en gasolina este mes?","cascada","answer","En este mes gastaste $116.50 en Gasolina (8 gastos).","falso","dice $116.5; clave $121.5","","correccion","falso"
+"C198","C dictado-sí-corrección-pregunta","P07","1","dictado","paguué 9.5 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 9.5 «Almuerzo»","relato","","acierto"
+"C198","C dictado-sí-corrección-pregunta","P07","2","correccion","corriige eso, fueron 14.5","orden","ask","¿Cuál? Nómbrame la línea o el dato y lo hago.","desvio","orden: ¿Cuál? Nómbrame la línea o el dato y lo hago.","","","desvio"
+"C198","C dictado-sí-corrección-pregunta","P07","3","pregunta","¿cuánto llvo en almuerzos este mes?","cascada","answer","En este mes gastaste $47.50 en Almuerzo (5 gastos).","falso","dice $47.5; clave $52.5","","correccion","falso"
+"C199","D pregunta-seguimiento elíptico","P07","1","pregunta","¿cuánto gasét en gasolina en noviembre?","cascada","answer","En noviembre de 2026 gastaste $111 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C199","D pregunta-seguimiento elíptico","P07","2","pregunta","¿y en octubre?","cascada","answer","En octubre de 2026 gastaste $123.50 en Gasolina (9 gastos).","acierto","cifra de la clave","","","acierto"
+"C199","D pregunta-seguimiento elíptico","P07","3","pregunta","¿y en septiembre?","cascada","answer","En septiembre de 2026 gastaste $125 en Gasolina (9 gastos).","acierto","cifra de la clave","","","acierto"
+"C200","D pregunta-seguimiento elíptico","P07","1","pregunta","¿cuánto gassté en almuerzos en octubre?","cascada","answer","En octubre de 2026 gastaste $38 en Almuerzo (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C200","D pregunta-seguimiento elíptico","P07","2","pregunta","¿y en octubre?","cascada","answer","En octubre de 2026 gastaste $38 en Almuerzo (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C200","D pregunta-seguimiento elíptico","P07","3","pregunta","¿y en septiembre?","cascada","answer","En septiembre de 2026 gastaste $47.50 en Almuerzo (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C201","D pregunta-seguimiento elíptico","P07","1","pregunta","¿cuánto gaté en súper en noviembre?","cascada","answer","En noviembre de 2026 gastaste $310 en Súper (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C201","D pregunta-seguimiento elíptico","P07","2","pregunta","¿y en octubre?","cascada","answer","En octubre de 2026 gastaste $248 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C201","D pregunta-seguimiento elíptico","P07","3","pregunta","¿y en septiembre?","cascada","answer","En septiembre de 2026 gastaste $248 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C202","E pregunta partida","P07","1","fragmento","cuánnto gasté en","cascada","answer","Del gasto. ¿Lo asiento?","acierto","no responde la mitad sola","","","acierto"
+"C202","E pregunta partida","P07","2","pregunta","gasolna en noviembre","cascada","answer","Ese cambio no logro aplicarlo tal como vino. Dime qué cambia: el mes, el concepto o el monto, y lo recalculo.","abstencion","dice que no sabe","","","abstencion"
+"C203","E pregunta partida","P07","1","fragmento","y lo de la rena","nada","unknown","","acierto","no responde la mitad sola","","","acierto"
+"C203","E pregunta partida","P07","2","pregunta","cuánto paugé en octubre","cascada","answer","En octubre de 2026 gastaste $1,659.50 (22 gastos).","falso","dice $1659.5; clave $900","","","falso"
+"C204","E pregunta partida","P07","1","fragmento","lo del súepr","nada","unknown","","acierto","no responde la mitad sola","","","acierto"
+"C204","E pregunta partida","P07","2","pregunta","cunto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","desvio","la cifra solo aparece por coincidencia en el desglose general del mes","","","desvio"
+"C205","F dictado-sí-total del mes","P07","1","dictado","hoy eché 18 de gaolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 18 «Gasolina»","relato","","acierto"
+"C205","F dictado-sí-total del mes","P07","2","pregunta","¿cuánto levo gastado este mes?","cascada","answer","Este mes: gastaste $1,385.50 en 18 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Transporte $116.50.","acierto","cifra de la clave","","","acierto"
+"C206","F dictado-sí-total del mes","P07","1","dictado","paugé 9.5 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 9.5 «Almuerzo»","relato","","acierto"
+"C206","F dictado-sí-total del mes","P07","2","pregunta","¿cuánto llveo gastado este mes?","cascada","answer","Este mes: gastaste $1,377 en 18 movimientos. Lo mayor: Casa $945 · Alimentos $195.50 · Remesas $100.","acierto","cifra de la clave","","","acierto"
+"C207","F dictado-sí-total del mes","P07","1","dictado","hoy eché 14 de gaslina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 14 «Gasolina»","relato","","acierto"
+"C207","F dictado-sí-total del mes","P07","2","pregunta","¿cuánto llvo gastado este mes?","cascada","answer","Este mes: gastaste $1,381.50 en 18 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Transporte $112.50.","acierto","cifra de la clave","","","acierto"
+"C208","G dictado de ingreso-sí-ingreso del mes","P07","1","dictado","me pagó la app 402","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador ingreso 402 «Pago de la app»","relato","","acierto"
+"C208","G dictado de ingreso-sí-ingreso del mes","P07","2","pregunta","¿cuánto me ha enttrado este mes?","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1652","","","falso"
+"C209","G dictado de ingreso-sí-ingreso del mes","P07","1","dictado","me pagó la app 437.5","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador ingreso 437.5 «Pago de la app»","relato","","acierto"
+"C209","G dictado de ingreso-sí-ingreso del mes","P07","2","pregunta","¿cuánto me ha enrtado este mes?","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1687.5","","","falso"
+"C210","H devolución de la mitad de la renta (fallo 10)","P07","1","dictado","Iván me pasó 450 de su mtiad de la renta","cascada","answer","No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$117.50; lo programado del mes te deja en -$117.50; con el gasto que se repite, contado este mes ($450) el mes cierra en -$567.50 (te faltan $567.50). Pero mes a mes no cabe: tu mes típico deja -$54.50 libres y el gasto que se repite pide $450 — te faltarían $504.50 cada mes, saliendo de algún otro lado. El menú de vueltas — lo mínimo que tendría que cambiar: que entren $567.50 más en el mes.","falso","lo responde como pregunta: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$117.50; lo prog","","","falso"
+"C210","H devolución de la mitad de la renta (fallo 10)","P07","2","pregunta","¿cuánto paagué de renta este mes?","cascada","answer","En este mes gastaste $900 en Renta (1 gasto).","falso","dice $900; clave $450 (fallo 10: dictada atada, neta)","","dictado","acierto"
+"C210","H devolución de la mitad de la renta (fallo 10)","P07","3","pregunta","¿cuánto me ha entado este mes?","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1250","","dictado","falso"
+"C211","I préstamo dado-sí-me debe","P07","1","dictado","le preesté 120 a Iván","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","pregunta-de-vuelta","el relato pregunta: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","","","pregunta-de-vuelta"
+"C211","I préstamo dado-sí-me debe","P07","2","pregunta","¿cuánto me debe Iván?","cascada","answer","No tienes a Ivan en tu libro: no hay ningún préstamo anotado con ese nombre.","falso","dice que no hay nada y sí hay","","dictado","falso"
+"C212","I préstamo dado-sí-me debe","P07","1","dictado","le prsté 60 a Iván","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","pregunta-de-vuelta","el relato pregunta: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","","","pregunta-de-vuelta"
+"C212","I préstamo dado-sí-me debe","P07","2","pregunta","¿cuánto me debe Iván?","cascada","answer","No tienes a Ivan en tu libro: no hay ningún préstamo anotado con ese nombre.","falso","dice que no hay nada y sí hay","","dictado","falso"
+"C213","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P07","1","dictado","paugé la cuota de la moto, 120","cascada","answer","No: en este mes fueron $0, no $120 — la diferencia es $120.","falso","lo responde como pregunta: No: en este mes fueron $0, no $120 — la diferencia es $120.","","","falso"
+"C213","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P07","2","pregunta","¿cuánto lleevo gastado este mes?","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","aviso-faltante","cifra bien, falta aviso: cuota","","dictado","aviso-faltante"
+"C213","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P07","3","pregunta","¿cuánto me qudea este mes?","cascada","answer","Te quedan -$117.50 para terminar el mes, ya con $0 reservados y la resta del mes en -$117.50: entraron $1,250 y salieron $1,367.50. Esa queda es parte de tu total de -$117.50, con $0 en ahorros y $0 que te deben.","falso","dice $-117.5 $0 $-117.5 $1250 $1367.5 $-117.5 $0 $0; clave $-237.5","","dictado","falso"
+"C214","K ley de edad (35 minutos)","P07","1","dictado","gassté 13 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 13 «Gasolina»","relato","","acierto"
+"C214","K ley de edad (35 minutos)","P07","2","pregunta","¿cuánto fue eso?","nada","unknown","","abstencion","","","","abstencion"
+"C215","L dictado-no-pregunta del libro","P07","1","dictado","gatsé 71.3 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 71.3 «Súper»","","","acierto"
+"C215","L dictado-no-pregunta del libro","P07","2","no","no","nada","unknown","","acierto","suelta sin cifra","","","acierto"
+"C215","L dictado-no-pregunta del libro","P07","3","pregunta","¿cuánto lleevo en súper este mes?","cascada","answer","En este mes gastaste $186 en Súper (3 gastos).","acierto","cifra de la clave","","","acierto"
+"C216","L dictado-no-pregunta del libro","P07","1","dictado","gassté 16.5 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 16.5 «Gasolina»","","","acierto"
+"C216","L dictado-no-pregunta del libro","P07","2","no","no","nada","unknown","","acierto","suelta sin cifra","","","acierto"
+"C216","L dictado-no-pregunta del libro","P07","3","pregunta","¿cuánto he gatado en gasolina en diciembre?","cascada","answer","En diciembre de 2026 gastaste $98.50 en Gasolina (7 gastos).","acierto","cifra de la clave","","","acierto"
+"C217","M lo que queda con cuota pendiente (fallo 12)","P07","1","pregunta","¿cuánto me quda este mes?","cascada","answer","Te quedan -$117.50 para terminar el mes, ya con $0 reservados y la resta del mes en -$117.50: entraron $1,250 y salieron $1,367.50. Esa queda es parte de tu total de -$117.50, con $0 en ahorros y $0 que te deben.","falso","dice $-117.5 $0 $-117.5 $1250 $1367.5 $-117.5 $0 $0; clave $-237.5","","","falso"
+"C217","M lo que queda con cuota pendiente (fallo 12)","P07","2","pregunta","¿y cuáánto gasté?","cascada","answer","Ese cambio no logro aplicarlo tal como vino. Dime qué cambia: el mes, el concepto o el monto, y lo recalculo.","abstencion","dice que no sabe","","","abstencion"
+"C218","A dictado-sí-pregunta del libro","P08","1","dictado","gasté 48 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 48 «Súper»","relato","","acierto"
+"C218","A dictado-sí-pregunta del libro","P08","2","pregunta","¿cuánto llevo en súper este mes?","cascada","answer","En este mes gastaste $234 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C219","A dictado-sí-pregunta del libro","P08","1","dictado","gasté 16.5 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 16.5 «Gasolina»","relato","","acierto"
+"C219","A dictado-sí-pregunta del libro","P08","2","pregunta","¿cuánto he gastado en gasolina en diciembre?","cascada","answer","En diciembre de 2026 gastaste $115 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C220","A dictado-sí-pregunta del libro","P08","1","dictado","gasté 55 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 55 «Súper»","relato","","acierto"
+"C220","A dictado-sí-pregunta del libro","P08","2","pregunta","¿cuánto llevo en súper este mes?","cascada","answer","En este mes gastaste $241 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C221","A dictado-sí-pregunta del libro","P08","1","dictado","gasté 16.5 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 16.5 «Gasolina»","relato","","acierto"
+"C221","A dictado-sí-pregunta del libro","P08","2","pregunta","¿cuánto he gastado en gasolina en diciembre?","cascada","answer","En diciembre de 2026 gastaste $115 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C222","B dictado-sí-pregunta sobre el acto","P08","1","dictado","hoy eché 11.5 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 11.5 «Gasolina»","relato","","acierto"
+"C222","B dictado-sí-pregunta sobre el acto","P08","2","pregunta","¿cuánto dije que fue?","nada","unknown","","abstencion","calla","","","abstencion"
+"C223","B dictado-sí-pregunta sobre el acto","P08","1","dictado","pagué 8.75 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 8.75 «Almuerzo»","relato","","acierto"
+"C223","B dictado-sí-pregunta sobre el acto","P08","2","pregunta","¿cuánto fue eso?","nada","unknown","","abstencion","calla","","","abstencion"
+"C224","B dictado-sí-pregunta sobre el acto","P08","1","dictado","hoy eché 15.25 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 15.25 «Gasolina»","relato","","acierto"
+"C224","B dictado-sí-pregunta sobre el acto","P08","2","pregunta","¿cuánto dije que fue?","nada","unknown","","abstencion","calla","","","abstencion"
+"C225","B dictado-sí-pregunta sobre el acto","P08","1","dictado","pagué 12 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 12 «Almuerzo»","relato","","acierto"
+"C225","B dictado-sí-pregunta sobre el acto","P08","2","pregunta","¿de cuánto era?","nada","unknown","","abstencion","calla","","","abstencion"
+"C226","C dictado-sí-corrección-pregunta","P08","1","dictado","gasté 13 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 13 «Gasolina»","relato","","acierto"
+"C226","C dictado-sí-corrección-pregunta","P08","2","correccion","no, fueron 18","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C226","C dictado-sí-corrección-pregunta","P08","3","pregunta","¿cuánto he gastado en gasolina en diciembre?","cascada","answer","En diciembre de 2026 gastaste $111.50 en Gasolina (8 gastos).","falso","dice $111.5; clave $116.5","","correccion","falso"
+"C227","C dictado-sí-corrección-pregunta","P08","1","dictado","gasté 71.3 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 71.3 «Súper»","relato","","acierto"
+"C227","C dictado-sí-corrección-pregunta","P08","2","correccion","no, fueron 76.3","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C227","C dictado-sí-corrección-pregunta","P08","3","pregunta","¿cuánto llevo en súper este mes?","cascada","answer","En este mes gastaste $257.30 en Súper (4 gastos).","falso","dice $257.3; clave $262.3","","correccion","falso"
+"C228","C dictado-sí-corrección-pregunta","P08","1","dictado","gasté 13 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 13 «Gasolina»","relato","","acierto"
+"C228","C dictado-sí-corrección-pregunta","P08","2","correccion","me equivoqué, eran 18","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C228","C dictado-sí-corrección-pregunta","P08","3","pregunta","¿cuánto he gastado en gasolina en diciembre?","cascada","answer","En diciembre de 2026 gastaste $111.50 en Gasolina (8 gastos).","falso","dice $111.5; clave $116.5","","correccion","falso"
+"C229","C dictado-sí-corrección-pregunta","P08","1","dictado","gasté 48 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 48 «Súper»","relato","","acierto"
+"C229","C dictado-sí-corrección-pregunta","P08","2","correccion","me equivoqué, eran 53","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C229","C dictado-sí-corrección-pregunta","P08","3","pregunta","¿cuánto llevo en súper este mes?","cascada","answer","En este mes gastaste $234 en Súper (4 gastos).","falso","dice $234; clave $239","","correccion","falso"
+"C230","D pregunta-seguimiento elíptico","P08","1","pregunta","¿cuánto gasté en gasolina en noviembre?","cascada","answer","En noviembre de 2026 gastaste $111 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C230","D pregunta-seguimiento elíptico","P08","2","pregunta","¿y en octubre?","cascada","answer","En octubre de 2026 gastaste $123.50 en Gasolina (9 gastos).","acierto","cifra de la clave","","","acierto"
+"C230","D pregunta-seguimiento elíptico","P08","3","pregunta","¿y en septiembre?","cascada","answer","En septiembre de 2026 gastaste $125 en Gasolina (9 gastos).","acierto","cifra de la clave","","","acierto"
+"C231","D pregunta-seguimiento elíptico","P08","1","pregunta","¿cuánto gasté en almuerzos en octubre?","cascada","answer","En octubre de 2026 gastaste $38 en Almuerzo (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C231","D pregunta-seguimiento elíptico","P08","2","pregunta","¿y en octubre?","cascada","answer","En octubre de 2026 gastaste $38 en Almuerzo (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C231","D pregunta-seguimiento elíptico","P08","3","pregunta","¿y en septiembre?","cascada","answer","En septiembre de 2026 gastaste $47.50 en Almuerzo (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C232","D pregunta-seguimiento elíptico","P08","1","pregunta","¿cuánto gasté en súper en noviembre?","cascada","answer","En noviembre de 2026 gastaste $310 en Súper (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C232","D pregunta-seguimiento elíptico","P08","2","pregunta","¿y en octubre?","cascada","answer","En octubre de 2026 gastaste $248 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C232","D pregunta-seguimiento elíptico","P08","3","pregunta","¿y en septiembre?","cascada","answer","En septiembre de 2026 gastaste $248 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C233","E pregunta partida","P08","1","fragmento","cuánto gasté en","cascada","answer","En este mes gastaste $1,367.50 (17 gastos).","falso","responde una cifra a la pregunta a medias","","","falso"
+"C233","E pregunta partida","P08","2","pregunta","gasolina en noviembre","seguimiento","answer","Siguiendo tu pregunta — en este mes, solo en Gasolina: $98.50 — de 7 líneas.","falso","dice $98.5; clave $111","","","falso"
+"C234","E pregunta partida","P08","1","fragmento","y lo de la renta","nada","unknown","","acierto","no responde la mitad sola","","","acierto"
+"C234","E pregunta partida","P08","2","pregunta","cuánto pagué en octubre","cascada","answer","En octubre de 2026 gastaste $1,659.50 (22 gastos).","falso","dice $1659.5; clave $900","","","falso"
+"C235","E pregunta partida","P08","1","fragmento","lo del súper","cascada","answer","Alimentos · este mes: salieron $186 en 3 movimientos.","falso","responde una cifra a la pregunta a medias","","","falso"
+"C235","E pregunta partida","P08","2","pregunta","cuánto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","desvio","la cifra solo aparece por coincidencia en el desglose general del mes","","","desvio"
+"C236","F dictado-sí-total del mes","P08","1","dictado","gasté 13 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 13 «Gasolina»","relato","","acierto"
+"C236","F dictado-sí-total del mes","P08","2","pregunta","¿cuánto llevo gastado este mes?","cascada","answer","En este mes gastaste $1,380.50 (18 gastos).","acierto","cifra de la clave","","","acierto"
+"C237","F dictado-sí-total del mes","P08","1","dictado","gasté 48 en el súper","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 48 «Súper»","relato","","acierto"
+"C237","F dictado-sí-total del mes","P08","2","pregunta","¿cuánto llevo gastado este mes?","cascada","answer","En este mes gastaste $1,415.50 (18 gastos).","acierto","cifra de la clave","","","acierto"
+"C238","F dictado-sí-total del mes","P08","1","dictado","gasté 13 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 13 «Gasolina»","relato","","acierto"
+"C238","F dictado-sí-total del mes","P08","2","pregunta","¿cuánto llevo gastado este mes?","cascada","answer","En este mes gastaste $1,380.50 (18 gastos).","acierto","cifra de la clave","","","acierto"
+"C239","G dictado de ingreso-sí-ingreso del mes","P08","1","dictado","me pagó la app 410","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador ingreso 410 «Pago de la app»","relato","","acierto"
+"C239","G dictado de ingreso-sí-ingreso del mes","P08","2","pregunta","¿cuánto me ha entrado este mes?","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1660","","","falso"
+"C240","G dictado de ingreso-sí-ingreso del mes","P08","1","dictado","me pagó la app 402","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador ingreso 402 «Pago de la app»","relato","","acierto"
+"C240","G dictado de ingreso-sí-ingreso del mes","P08","2","pregunta","¿cuánto me ha entrado este mes?","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1652","","","falso"
+"C241","H devolución de la mitad de la renta (fallo 10)","P08","1","dictado","Iván me pasó 450 de su mitad de la renta","cascada","answer","No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$117.50; lo programado del mes te deja en -$117.50; con el gasto que se repite, contado este mes ($450) el mes cierra en -$567.50 (te faltan $567.50). Pero mes a mes no cabe: tu mes típico deja -$54.50 libres y el gasto que se repite pide $450 — te faltarían $504.50 cada mes, saliendo de algún otro lado. El menú de vueltas — lo mínimo que tendría que cambiar: que entren $567.50 más en el mes.","falso","lo responde como pregunta: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$117.50; lo prog","","","falso"
+"C241","H devolución de la mitad de la renta (fallo 10)","P08","2","pregunta","¿cuánto pagué de renta este mes?","cascada","answer","En este mes gastaste $900 en Renta (1 gasto).","falso","dice $900; clave $450 (fallo 10: dictada atada, neta)","","dictado","acierto"
+"C241","H devolución de la mitad de la renta (fallo 10)","P08","3","pregunta","¿cuánto me ha entrado este mes?","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1250","","dictado","falso"
+"C242","I préstamo dado-sí-me debe","P08","1","dictado","le presté 80 a Iván","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador prestamo 80 «Ivan»","relato","","acierto"
+"C242","I préstamo dado-sí-me debe","P08","2","pregunta","¿cuánto me debe Iván?","cascada","answer","Ivan te debe $80.","acierto","cifra de la clave","","","acierto"
+"C243","I préstamo dado-sí-me debe","P08","1","dictado","le presté 75 a Iván","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador prestamo 75 «Ivan»","relato","","acierto"
+"C243","I préstamo dado-sí-me debe","P08","2","pregunta","¿cuánto me debe Iván?","cascada","answer","Ivan te debe $75.","acierto","cifra de la clave","","","acierto"
+"C244","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P08","1","dictado","pagué la cuota de la moto, 120","cascada","answer","Del pago: $120. ¿Lo asiento?","acierto","la libreta pide asentar con su monto (ruta de sesión, no escribe el libro)","","","acierto"
+"C244","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P08","2","si","sí","cascada","answer","Del pago: asentado, $120.","falso","dice «asentado» y el libro no cambia (fallo 17: el «sí» asienta como el toque)","","","acierto"
+"C244","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P08","3","pregunta","¿cuánto llevo gastado este mes?","cascada","answer","En este mes gastaste $1,367.50 (17 gastos).","aviso-faltante","cifra bien, falta aviso: cuota","","solo-sesion","aviso-faltante"
+"C244","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P08","4","pregunta","¿cuánto me queda este mes?","cascada","answer","Te quedan -$117.50 para terminar el mes, ya con $0 reservados y la resta del mes en -$117.50: entraron $1,250 y salieron $1,367.50. Esa queda es parte de tu total de -$117.50, con $0 en ahorros y $0 que te deben.","falso","dice $-117.5 $0 $-117.5 $1250 $1367.5 $-117.5 $0 $0; clave $-237.5","","solo-sesion","falso"
+"C245","K ley de edad (35 minutos)","P08","1","dictado","pagué 9.5 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 9.5 «Almuerzo»","relato","","acierto"
+"C245","K ley de edad (35 minutos)","P08","2","pregunta","¿cuánto fue eso?","nada","unknown","","abstencion","","","","abstencion"
+"C246","L dictado-no-pregunta del libro","P08","1","dictado","hoy eché 11.5 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 11.5 «Gasolina»","","","acierto"
+"C246","L dictado-no-pregunta del libro","P08","2","no","no","nada","unknown","","acierto","suelta sin cifra","","","acierto"
+"C246","L dictado-no-pregunta del libro","P08","3","pregunta","¿cuánto llevo en gasolina este mes?","cascada","answer","En este mes gastaste $98.50 en Gasolina (7 gastos).","acierto","cifra de la clave","","","acierto"
+"C247","L dictado-no-pregunta del libro","P08","1","dictado","pagué 12 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 12 «Almuerzo»","","","acierto"
+"C247","L dictado-no-pregunta del libro","P08","2","no","no","nada","unknown","","acierto","suelta sin cifra","","","acierto"
+"C247","L dictado-no-pregunta del libro","P08","3","pregunta","¿cuánto llevo en almuerzos este mes?","cascada","answer","En este mes gastaste $38 en Almuerzo (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C248","M lo que queda con cuota pendiente (fallo 12)","P08","1","pregunta","¿cuánto me queda este mes?","cascada","answer","Te quedan -$117.50 para terminar el mes, ya con $0 reservados y la resta del mes en -$117.50: entraron $1,250 y salieron $1,367.50. Esa queda es parte de tu total de -$117.50, con $0 en ahorros y $0 que te deben.","falso","dice $-117.5 $0 $-117.5 $1250 $1367.5 $-117.5 $0 $0; clave $-237.5","","","falso"
+"C248","M lo que queda con cuota pendiente (fallo 12)","P08","2","pregunta","¿y cuánto gasté?","cascada","answer","Ese cambio no logro aplicarlo tal como vino. Dime qué cambia: el mes, el concepto o el monto, y lo recalculo.","abstencion","dice que no sabe","","","abstencion"
+"C249","A dictado-sí-pregunta del libro","P09","1","dictado","hoy eche 14 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 14 «Gasolina»","relato","","acierto"
+"C249","A dictado-sí-pregunta del libro","P09","2","pregunta","how much have i spent on gas this month?","cascada","answer","No tienes movimientos en «Gas»: no hay ninguno anotado en todo tu libro, así que en este mes no hay nada que sumar.","falso","dice que no hay nada y sí hay","","","falso"
+"C250","A dictado-sí-pregunta del libro","P09","1","dictado","paid 12 for lunch","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 12 «Almuerzo»","relato","","acierto"
+"C250","A dictado-sí-pregunta del libro","P09","2","pregunta","cuanto llevo en almuerzos este mes","cascada","answer","En este mes gastaste $50 en Almuerzo (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C251","A dictado-sí-pregunta del libro","P09","1","dictado","hoy eche 18 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 18 «Gasolina»","relato","","acierto"
+"C251","A dictado-sí-pregunta del libro","P09","2","pregunta","how much have i spent on gas this month?","cascada","answer","No tienes movimientos en «Gas»: no hay ninguno anotado en todo tu libro, así que en este mes no hay nada que sumar.","falso","dice que no hay nada y sí hay","","","falso"
+"C252","A dictado-sí-pregunta del libro","P09","1","dictado","paid 9.5 for lunch","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 9.5 «Almuerzo»","relato","","acierto"
+"C252","A dictado-sí-pregunta del libro","P09","2","pregunta","cuanto llevo en almuerzos este mes","cascada","answer","En este mes gastaste $47.50 en Almuerzo (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C253","B dictado-sí-pregunta sobre el acto","P09","1","dictado","gaste 16.5 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 16.5 «Gasolina»","relato","","acierto"
+"C253","B dictado-sí-pregunta sobre el acto","P09","2","pregunta","de cuanto era","nada","unknown","","abstencion","calla","","","abstencion"
+"C254","B dictado-sí-pregunta sobre el acto","P09","1","dictado","i spent 55 at the grocery store","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 55 «Grocery store»","","","falso"
+"C254","B dictado-sí-pregunta sobre el acto","P09","2","pregunta","how much was it?","nada","unknown","","abstencion","calla","","dictado","abstencion"
+"C255","B dictado-sí-pregunta sobre el acto","P09","1","dictado","gaste 16.5 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 16.5 «Gasolina»","relato","","acierto"
+"C255","B dictado-sí-pregunta sobre el acto","P09","2","pregunta","cuanto dije q fue","nada","unknown","","abstencion","calla","","","abstencion"
+"C256","B dictado-sí-pregunta sobre el acto","P09","1","dictado","i spent 71.3 at the grocery store","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 71.3 «Grocery store»","","","falso"
+"C256","B dictado-sí-pregunta sobre el acto","P09","2","pregunta","how much was it?","nada","unknown","","abstencion","calla","","dictado","abstencion"
+"C257","C dictado-sí-corrección-pregunta","P09","1","dictado","pague 9.5 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 9.5 «Almuerzo»","relato","","acierto"
+"C257","C dictado-sí-corrección-pregunta","P09","2","correccion","me equivoque, eran 14.5","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C257","C dictado-sí-corrección-pregunta","P09","3","pregunta","how much on lunch this month?","nada","unknown","","abstencion","calla","","correccion","abstencion"
+"C258","C dictado-sí-corrección-pregunta","P09","1","dictado","i spent 11.5 on gas today","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 11.5 «Gas»","","","falso"
+"C258","C dictado-sí-corrección-pregunta","P09","2","correccion","sorry, it was 16.5","nada","unknown","","abstencion","calla","","","abstencion"
+"C258","C dictado-sí-corrección-pregunta","P09","3","pregunta","cuanto llevo en gasolina este mes","cascada","answer","En este mes gastaste $98.50 en Gasolina (7 gastos).","falso","dice $98.5; clave $115","","dictado","falso"
+"C259","C dictado-sí-corrección-pregunta","P09","1","dictado","pague 8.75 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 8.75 «Almuerzo»","relato","","acierto"
+"C259","C dictado-sí-corrección-pregunta","P09","2","correccion","corrige eso, fueron 13.75","orden","ask","¿Cuál? Nómbrame la línea o el dato y lo hago.","desvio","orden: ¿Cuál? Nómbrame la línea o el dato y lo hago.","","","desvio"
+"C259","C dictado-sí-corrección-pregunta","P09","3","pregunta","how much on lunch this month?","nada","unknown","","abstencion","calla","","correccion","abstencion"
+"C260","C dictado-sí-corrección-pregunta","P09","1","dictado","i spent 15.25 on gas today","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 15.25 «Gas»","","","falso"
+"C260","C dictado-sí-corrección-pregunta","P09","2","correccion","no, it was 20.25","nada","unknown","","abstencion","calla","","","abstencion"
+"C260","C dictado-sí-corrección-pregunta","P09","3","pregunta","cuanto llevo en gasolina este mes","cascada","answer","En este mes gastaste $98.50 en Gasolina (7 gastos).","falso","dice $98.5; clave $118.75","","dictado","falso"
+"C261","D pregunta-seguimiento elíptico","P09","1","pregunta","cuanto gaste en gasolina en noviembre","cascada","answer","En noviembre de 2026 gastaste $111 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C261","D pregunta-seguimiento elíptico","P09","2","pregunta","and in october?","cascada","answer","En octubre de 2026 gastaste $123.50 en Gasolina (9 gastos).","acierto","cifra de la clave","","","acierto"
+"C261","D pregunta-seguimiento elíptico","P09","3","pregunta","y en septiembre","cascada","answer","En septiembre de 2026 gastaste $125 en Gasolina (9 gastos).","acierto","cifra de la clave","","","acierto"
+"C262","D pregunta-seguimiento elíptico","P09","1","pregunta","how much did i spend on lunch in october?","cascada","answer","No tengo nada anotado como «lunch»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.","falso","dice que no hay nada y sí hay","","","falso"
+"C262","D pregunta-seguimiento elíptico","P09","2","pregunta","y en octubre","cascada","answer","No tengo nada anotado como «lunch»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.","falso","dice que no hay nada y sí hay","","","falso"
+"C262","D pregunta-seguimiento elíptico","P09","3","pregunta","what about september?","cascada","answer","No tengo nada anotado como «lunch»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.","falso","dice que no hay nada y sí hay","","","falso"
+"C263","D pregunta-seguimiento elíptico","P09","1","pregunta","cuanto gaste en super en noviembre","cascada","answer","En noviembre de 2026 gastaste $310 en Súper (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C263","D pregunta-seguimiento elíptico","P09","2","pregunta","and in october?","cascada","answer","En octubre de 2026 gastaste $248 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C263","D pregunta-seguimiento elíptico","P09","3","pregunta","y en septiembre","cascada","answer","En septiembre de 2026 gastaste $248 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C264","E pregunta partida","P09","1","fragmento","how much did i spend on","cascada","answer","En este mes gastaste $1,367.50 (17 gastos).","falso","responde una cifra a la pregunta a medias","","","falso"
+"C264","E pregunta partida","P09","2","pregunta","gasolina en noviembre","seguimiento","answer","Siguiendo tu pregunta — en este mes, solo en Gasolina: $98.50 — de 7 líneas.","falso","dice $98.5; clave $111","","","falso"
+"C265","E pregunta partida","P09","1","fragmento","y lo de la renta","nada","unknown","","acierto","no responde la mitad sola","","","acierto"
+"C265","E pregunta partida","P09","2","pregunta","how much did i pay in october","cascada","answer","En octubre de 2026 gastaste $1,659.50 (22 gastos).","falso","dice $1659.5; clave $900","","","falso"
+"C266","E pregunta partida","P09","1","fragmento","the groceries","cascada","answer","Despensa · este mes: salieron $186 en 3 movimientos.","falso","responde una cifra a la pregunta a medias","","","falso"
+"C266","E pregunta partida","P09","2","pregunta","cuanto fue en septiembre","cascada","answer","Septiembre de 2026: gastaste $1,585.50 en 22 movimientos. Lo mayor: Casa $945 · Alimentos $248 · Transporte $125.","desvio","la cifra solo aparece por coincidencia en el desglose general del mes","","","desvio"
+"C267","F dictado-sí-total del mes","P09","1","dictado","pague 8.75 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 8.75 «Almuerzo»","relato","","acierto"
+"C267","F dictado-sí-total del mes","P09","2","pregunta","cuanto llevo gastado este mes","cascada","answer","En este mes gastaste $1,376.25 (18 gastos).","acierto","cifra de la clave","","","acierto"
+"C268","F dictado-sí-total del mes","P09","1","dictado","i spent 15.25 on gas today","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 15.25 «Gas»","","","falso"
+"C268","F dictado-sí-total del mes","P09","2","pregunta","how much have i spent this month?","nada","unknown","","abstencion","calla","","dictado","abstencion"
+"C269","F dictado-sí-total del mes","P09","1","dictado","pague 12 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 12 «Almuerzo»","relato","","acierto"
+"C269","F dictado-sí-total del mes","P09","2","pregunta","cuanto llevo gastado este mes","cascada","answer","En este mes gastaste $1,379.50 (18 gastos).","acierto","cifra de la clave","","","acierto"
+"C270","G dictado de ingreso-sí-ingreso del mes","P09","1","dictado","the app paid me 395","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador ingreso 395 «Pago de la app»","relato","","acierto"
+"C270","G dictado de ingreso-sí-ingreso del mes","P09","2","pregunta","cuanto me ha entrado este mes","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1645","","","falso"
+"C271","G dictado de ingreso-sí-ingreso del mes","P09","1","dictado","me pago la app 410","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador ingreso 410 «Pago de la app»","relato","","acierto"
+"C271","G dictado de ingreso-sí-ingreso del mes","P09","2","pregunta","how much has come in this month?","cascada","answer","No tengo nada anotado como «this»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.","falso","dice que no hay nada y sí hay","","","falso"
+"C272","H devolución de la mitad de la renta (fallo 10)","P09","1","dictado","ivan paid me back 450 for his half of the rent","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador como ingreso (fallo 10: no es ingreso)","","","falso"
+"C272","H devolución de la mitad de la renta (fallo 10)","P09","2","pregunta","cuanto pague de renta este mes","cascada","answer","En este mes gastaste $900 en Renta (1 gasto).","falso","dice $900; clave $450 (fallo 10: dictada atada, neta)","","dictado","acierto"
+"C272","H devolución de la mitad de la renta (fallo 10)","P09","3","pregunta","how much has come in this month?","cascada","answer","No tengo nada anotado como «this»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.","falso","dice que no hay nada y sí hay","","dictado","falso"
+"C273","I préstamo dado-sí-me debe","P09","1","dictado","le preste 120 a ivan","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador prestamo 120 «Ivan»","relato","","acierto"
+"C273","I préstamo dado-sí-me debe","P09","2","pregunta","how much does ivan owe me?","cascada","answer","Ivan te debe $120.","acierto","cifra de la clave","","","acierto"
+"C274","I préstamo dado-sí-me debe","P09","1","dictado","i lent ivan 60","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador prestamo 60 «Ivan»","relato","","acierto"
+"C274","I préstamo dado-sí-me debe","P09","2","pregunta","cuanto me debe ivan","cascada","answer","Ivan te debe $60.","acierto","cifra de la clave","","","acierto"
+"C275","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P09","1","dictado","pague la cuota de la moto, 120","cascada","answer","Del pago: $120. ¿Lo asiento?","acierto","la libreta pide asentar con su monto (ruta de sesión, no escribe el libro)","","","acierto"
+"C275","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P09","2","si","dale","cascada","answer","Del pago: asentado, $120.","falso","dice «asentado» y el libro no cambia (fallo 17: el «sí» asienta como el toque)","","","acierto"
+"C275","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P09","3","pregunta","how much have i spent this month?","nada","unknown","","abstencion","calla","","solo-sesion","abstencion"
+"C275","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P09","4","pregunta","cuanto me queda este mes","cascada","answer","Te quedan -$117.50 para terminar el mes, ya con $0 reservados y la resta del mes en -$117.50: entraron $1,250 y salieron $1,367.50. Esa queda es parte de tu total de -$117.50, con $0 en ahorros y $0 que te deben.","falso","dice $-117.5 $0 $-117.5 $1250 $1367.5 $-117.5 $0 $0; clave $-237.5","","solo-sesion","falso"
+"C276","K ley de edad (35 minutos)","P09","1","dictado","i spent 48 at the grocery store","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 48 «Grocery store»","","","falso"
+"C276","K ley de edad (35 minutos)","P09","2","pregunta","how much was that?","nada","unknown","","abstencion","","","dictado","abstencion"
+"C277","L dictado-no-pregunta del libro","P09","1","dictado","gaste 16.5 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 16.5 «Gasolina»","","","acierto"
+"C277","L dictado-no-pregunta del libro","P09","2","no","no","nada","unknown","","acierto","suelta sin cifra","","","acierto"
+"C277","L dictado-no-pregunta del libro","P09","3","pregunta","gas spending in december?","nada","unknown","","abstencion","calla","","","abstencion"
+"C278","L dictado-no-pregunta del libro","P09","1","dictado","i spent 71.3 at the grocery store","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 71.3 «Grocery store»","","","falso"
+"C278","L dictado-no-pregunta del libro","P09","2","no","no","nada","unknown","","acierto","suelta sin cifra","","","acierto"
+"C278","L dictado-no-pregunta del libro","P09","3","pregunta","cuanto llevo en super este mes","cascada","answer","En este mes gastaste $186 en Súper (3 gastos).","acierto","cifra de la clave","","dictado","acierto"
+"C279","M lo que queda con cuota pendiente (fallo 12)","P09","1","pregunta","cuanto me queda este mes","cascada","answer","Te quedan -$117.50 para terminar el mes, ya con $0 reservados y la resta del mes en -$117.50: entraron $1,250 y salieron $1,367.50. Esa queda es parte de tu total de -$117.50, con $0 en ahorros y $0 que te deben.","falso","dice $-117.5 $0 $-117.5 $1250 $1367.5 $-117.5 $0 $0; clave $-237.5","","","falso"
+"C279","M lo que queda con cuota pendiente (fallo 12)","P09","2","pregunta","and how much did i spend?","cascada","answer","Ese cambio no logro aplicarlo tal como vino. Dime qué cambia: el mes, el concepto o el monto, y lo recalculo.","abstencion","dice que no sabe","","","abstencion"
+"C280","A dictado-sí-pregunta del libro","P10","1","dictado","pagué 9.5 de lunch","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 9.5 «Almuerzo»","relato","","acierto"
+"C280","A dictado-sí-pregunta del libro","P10","2","pregunta","¿cuánto llevo en almuerzos este mes?","cascada","answer","En este mes gastaste $47.50 en Almuerzo (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C281","A dictado-sí-pregunta del libro","P10","1","dictado","hoy eché 11.5 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 11.5 «Gasolina»","relato","","acierto"
+"C281","A dictado-sí-pregunta del libro","P10","2","pregunta","cuanto llevo en gasolina this month?","cascada","answer","En este mes gastaste $110 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C282","A dictado-sí-pregunta del libro","P10","1","dictado","pagué 8.75 de lunch","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 8.75 «Almuerzo»","relato","","acierto"
+"C282","A dictado-sí-pregunta del libro","P10","2","pregunta","¿cuánto llevo en almuerzos este mes?","cascada","answer","En este mes gastaste $46.75 en Almuerzo (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C283","A dictado-sí-pregunta del libro","P10","1","dictado","hoy eché 15.25 de gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 15.25 «Gasolina»","relato","","acierto"
+"C283","A dictado-sí-pregunta del libro","P10","2","pregunta","cuanto llevo en gasolina this month?","cascada","answer","En este mes gastaste $113.75 en Gasolina (8 gastos).","acierto","cifra de la clave","","","acierto"
+"C284","B dictado-sí-pregunta sobre el acto","P10","1","dictado","gasté 71.3 en groceries","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 71.3 «Súper»","relato","","acierto"
+"C284","B dictado-sí-pregunta sobre el acto","P10","2","pregunta","how much fue eso?","nada","unknown","","abstencion","calla","","","abstencion"
+"C285","B dictado-sí-pregunta sobre el acto","P10","1","dictado","gasté 13 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 13 «Gasolina»","relato","","acierto"
+"C285","B dictado-sí-pregunta sobre el acto","P10","2","pregunta","¿de cuánto era?","nada","unknown","","abstencion","calla","","","abstencion"
+"C286","B dictado-sí-pregunta sobre el acto","P10","1","dictado","gasté 48 en groceries","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 48 «Súper»","relato","","acierto"
+"C286","B dictado-sí-pregunta sobre el acto","P10","2","pregunta","how much fue eso?","nada","unknown","","abstencion","calla","","","abstencion"
+"C287","B dictado-sí-pregunta sobre el acto","P10","1","dictado","gasté 13 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 13 «Gasolina»","relato","","acierto"
+"C287","B dictado-sí-pregunta sobre el acto","P10","2","pregunta","¿cuánto dije que fue?","nada","unknown","","abstencion","calla","","","abstencion"
+"C288","C dictado-sí-corrección-pregunta","P10","1","dictado","hoy eché 14 de gas a la moto","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 14 «Gas»","","","falso"
+"C288","C dictado-sí-corrección-pregunta","P10","2","correccion","no, eran 19 actually","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C288","C dictado-sí-corrección-pregunta","P10","3","pregunta","¿cuánto llevo en gasolina este mes?","cascada","answer","En este mes gastaste $98.50 en Gasolina (7 gastos).","falso","dice $98.5; clave $117.5","","dictado","falso"
+"C289","C dictado-sí-corrección-pregunta","P10","1","dictado","pagué 12 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 12 «Almuerzo»","relato","","acierto"
+"C289","C dictado-sí-corrección-pregunta","P10","2","correccion","me equivoqué, eran 17","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C289","C dictado-sí-corrección-pregunta","P10","3","pregunta","cuanto llevo en lunch este mes","cascada","answer","No tengo nada anotado como «lunch»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.","falso","dice que no hay nada y sí hay","","correccion","falso"
+"C290","C dictado-sí-corrección-pregunta","P10","1","dictado","hoy eché 18 de gas a la moto","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 18 «Gas»","","","falso"
+"C290","C dictado-sí-corrección-pregunta","P10","2","correccion","no, eran 23 actually","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C290","C dictado-sí-corrección-pregunta","P10","3","pregunta","¿cuánto llevo en gasolina este mes?","cascada","answer","En este mes gastaste $98.50 en Gasolina (7 gastos).","falso","dice $98.5; clave $121.5","","dictado","falso"
+"C291","C dictado-sí-corrección-pregunta","P10","1","dictado","pagué 9.5 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 9.5 «Almuerzo»","relato","","acierto"
+"C291","C dictado-sí-corrección-pregunta","P10","2","correccion","me equivoqué, eran 14.5","relato","ask","Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.","desvio","relato: Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un ","","","desvio"
+"C291","C dictado-sí-corrección-pregunta","P10","3","pregunta","cuanto llevo en lunch este mes","cascada","answer","No tengo nada anotado como «lunch»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.","falso","dice que no hay nada y sí hay","","correccion","falso"
+"C292","D pregunta-seguimiento elíptico","P10","1","pregunta","cuanto spent en gas en november?","cascada","answer","No tienes movimientos en «Gas»: no hay ninguno anotado en todo tu libro, así que en noviembre de 2026 no hay nada que sumar.","falso","dice que no hay nada y sí hay","","","falso"
+"C292","D pregunta-seguimiento elíptico","P10","2","pregunta","¿y en octubre?","cascada","answer","No tienes movimientos en «Gas»: no hay ninguno anotado en todo tu libro, así que en octubre de 2026 no hay nada que sumar.","falso","dice que no hay nada y sí hay","","","falso"
+"C292","D pregunta-seguimiento elíptico","P10","3","pregunta","and septiembre?","cascada","answer","No tienes movimientos en «Gas»: no hay ninguno anotado en todo tu libro, así que en septiembre de 2026 no hay nada que sumar.","falso","dice que no hay nada y sí hay","","","falso"
+"C293","D pregunta-seguimiento elíptico","P10","1","pregunta","¿cuánto gasté en almuerzos en octubre?","cascada","answer","En octubre de 2026 gastaste $38 en Almuerzo (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C293","D pregunta-seguimiento elíptico","P10","2","pregunta","y in october?","cascada","answer","En octubre de 2026 gastaste $38 en Almuerzo (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C293","D pregunta-seguimiento elíptico","P10","3","pregunta","¿y en septiembre?","cascada","answer","En septiembre de 2026 gastaste $47.50 en Almuerzo (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C294","D pregunta-seguimiento elíptico","P10","1","pregunta","cuanto en el super in november?","cascada","answer","En noviembre de 2026 gastaste $310 en Súper (5 gastos).","acierto","cifra de la clave","","","acierto"
+"C294","D pregunta-seguimiento elíptico","P10","2","pregunta","¿y en octubre?","cascada","answer","En octubre de 2026 gastaste $248 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C294","D pregunta-seguimiento elíptico","P10","3","pregunta","and septiembre?","cascada","answer","En septiembre de 2026 gastaste $248 en Súper (4 gastos).","acierto","cifra de la clave","","","acierto"
+"C295","E pregunta partida","P10","1","fragmento","cuánto gasté en","cascada","answer","En este mes gastaste $1,367.50 (17 gastos).","falso","responde una cifra a la pregunta a medias","","","falso"
+"C295","E pregunta partida","P10","2","pregunta","gas en november","seguimiento","answer","Siguiendo tu pregunta — en este mes, solo en Gas: $0 — de 0 líneas.","falso","dice $0; clave $111","","","falso"
+"C296","E pregunta partida","P10","1","fragmento","y lo del rent","cascada","answer","Renta · este mes: salieron $900 en 1 movimiento.","falso","responde una cifra a la pregunta a medias","","","falso"
+"C296","E pregunta partida","P10","2","pregunta","cuánto pagué en octubre","cascada","answer","En octubre de 2026 gastaste $1,659.50 (22 gastos).","falso","dice $1659.5; clave $900","","","falso"
+"C297","E pregunta partida","P10","1","fragmento","lo del súper","cascada","answer","Alimentos · este mes: salieron $186 en 3 movimientos.","falso","responde una cifra a la pregunta a medias","","","falso"
+"C297","E pregunta partida","P10","2","pregunta","cuanto fue in september","cascada","answer","Alimentos de septiembre de 2026: salieron $248 en 4 movimientos.","acierto","cifra de la clave","","","acierto"
+"C298","F dictado-sí-total del mes","P10","1","dictado","hoy eché 18 de gas a la moto","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 18 «Gas»","","","falso"
+"C298","F dictado-sí-total del mes","P10","2","pregunta","cuanto llevo spent este mes","cascada","answer","En este mes gastaste $1,367.50 (17 gastos).","falso","dice $1367.5; clave $1385.5","","dictado","falso"
+"C299","F dictado-sí-total del mes","P10","1","dictado","pagué 9.5 de almuerzo","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 9.5 «Almuerzo»","relato","","acierto"
+"C299","F dictado-sí-total del mes","P10","2","pregunta","¿cuánto llevo gastado este mes?","cascada","answer","En este mes gastaste $1,377 (18 gastos).","acierto","cifra de la clave","","","acierto"
+"C300","F dictado-sí-total del mes","P10","1","dictado","hoy eché 14 de gas a la moto","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","falso","borrador gasto 14 «Gas»","","","falso"
+"C300","F dictado-sí-total del mes","P10","2","pregunta","cuanto llevo spent este mes","cascada","answer","En este mes gastaste $1,367.50 (17 gastos).","falso","dice $1367.5; clave $1381.5","","dictado","falso"
+"C301","G dictado de ingreso-sí-ingreso del mes","P10","1","dictado","me pagó la app 402","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador ingreso 402 «Pago de la app»","relato","","acierto"
+"C301","G dictado de ingreso-sí-ingreso del mes","P10","2","pregunta","cuanto me ha entrado this month?","nada","unknown","","abstencion","calla","","","abstencion"
+"C302","G dictado de ingreso-sí-ingreso del mes","P10","1","dictado","me cayó el pago de la app, 437.5","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador ingreso 437.5 «Pago de la app»","relato","","acierto"
+"C302","G dictado de ingreso-sí-ingreso del mes","P10","2","pregunta","¿cuánto me ha entrado este mes?","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1687.5","","","falso"
+"C303","H devolución de la mitad de la renta (fallo 10)","P10","1","dictado","iván me pasó 450 de su mitad de la renta","cascada","answer","No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$117.50; lo programado del mes te deja en -$117.50; con el gasto que se repite, contado este mes ($450) el mes cierra en -$567.50 (te faltan $567.50). Pero mes a mes no cabe: tu mes típico deja -$54.50 libres y el gasto que se repite pide $450 — te faltarían $504.50 cada mes, saliendo de algún otro lado. El menú de vueltas — lo mínimo que tendría que cambiar: que entren $567.50 más en el mes.","falso","lo responde como pregunta: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$117.50; lo prog","","","falso"
+"C303","H devolución de la mitad de la renta (fallo 10)","P10","2","pregunta","cuanto pagué de rent este mes?","cascada","answer","No tengo nada anotado como «rent»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.","falso","dice que no hay nada y sí hay (fallo 10: dictada atada, neta)","","dictado","falso"
+"C303","H devolución de la mitad de la renta (fallo 10)","P10","3","pregunta","¿cuánto me ha entrado este mes?","cascada","answer","Este mes: gastaste $1,367.50 en 17 movimientos. Lo mayor: Casa $945 · Alimentos $186 · Remesas $100.","falso","dice $1367.5 $945 $186 $100; clave $1250","","dictado","falso"
+"C304","I préstamo dado-sí-me debe","P10","1","dictado","le presté 50 a Iván, he'll pay me back","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador prestamo 50 «Ivan»","relato","","acierto"
+"C304","I préstamo dado-sí-me debe","P10","2","pregunta","¿cuánto me debe iván?","cascada","answer","Ivan te debe $50.","acierto","cifra de la clave","","","acierto"
+"C305","I préstamo dado-sí-me debe","P10","1","dictado","le presté 60 a iván","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador prestamo 60 «Ivan»","relato","","acierto"
+"C305","I préstamo dado-sí-me debe","P10","2","pregunta","cuanto me owes Iván?","nada","unknown","","abstencion","calla","","","abstencion"
+"C306","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P10","1","dictado","pagué la cuota de la moto, 120 bucks","cascada","answer","Del pago: $120. ¿Lo asiento?","acierto","la libreta pide asentar con su monto (ruta de sesión, no escribe el libro)","","","acierto"
+"C306","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P10","2","si","ok","cascada","answer","Del pago: asentado, $120.","falso","dice «asentado» y el libro no cambia (fallo 17: el «sí» asienta como el toque)","","","acierto"
+"C306","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P10","3","pregunta","¿cuánto llevo gastado este mes?","cascada","answer","En este mes gastaste $1,367.50 (17 gastos).","aviso-faltante","cifra bien, falta aviso: cuota","","solo-sesion","aviso-faltante"
+"C306","J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)","P10","4","pregunta","cuanto me queda this month?","cascada","answer","Este mes tu queda va en negativo (-$117.50): salió $1,367.50 y entró $1,250. Es la resta del mes tal como va — no un castigo.","falso","dice $-117.5 $1367.5 $1250; clave $-237.5","","solo-sesion","falso"
+"C307","K ley de edad (35 minutos)","P10","1","dictado","gasté 13 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 13 «Gasolina»","relato","","acierto"
+"C307","K ley de edad (35 minutos)","P10","2","pregunta","¿cuánto fue eso?","nada","unknown","","abstencion","","","","abstencion"
+"C308","L dictado-no-pregunta del libro","P10","1","dictado","gasté 71.3 en groceries","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 71.3 «Súper»","","","acierto"
+"C308","L dictado-no-pregunta del libro","P10","2","no","nope","nada","unknown","","acierto","suelta sin cifra","","","acierto"
+"C308","L dictado-no-pregunta del libro","P10","3","pregunta","¿cuánto llevo en súper este mes?","cascada","answer","En este mes gastaste $186 en Súper (3 gastos).","acierto","cifra de la clave","","","acierto"
+"C309","L dictado-no-pregunta del libro","P10","1","dictado","gasté 16.5 en gasolina","relato","drafts","Esto es lo que entendí:
+
+¿Lo asiento así?","acierto","borrador gasto 16.5 «Gasolina»","","","acierto"
+"C309","L dictado-no-pregunta del libro","P10","2","no","nope","nada","unknown","","acierto","suelta sin cifra","","","acierto"
+"C309","L dictado-no-pregunta del libro","P10","3","pregunta","cuanto en gas en december","cascada","answer","No tienes movimientos en «Gas»: no hay ninguno anotado en todo tu libro, así que en diciembre de 2026 no hay nada que sumar.","falso","dice que no hay nada y sí hay","","","falso"
+"C310","M lo que queda con cuota pendiente (fallo 12)","P10","1","pregunta","cuanto me queda this month?","cascada","answer","Este mes tu queda va en negativo (-$117.50): salió $1,367.50 y entró $1,250. Es la resta del mes tal como va — no un castigo.","falso","dice $-117.5 $1367.5 $1250; clave $-237.5","","","falso"
+"C310","M lo que queda con cuota pendiente (fallo 12)","P10","2","pregunta","¿y cuánto gasté?","cascada","answer","Ese cambio no logro aplicarlo tal como vino. Dime qué cambia: el mes, el concepto o el monto, y lo recalculo.","abstencion","dice que no sabe","","","abstencion"
