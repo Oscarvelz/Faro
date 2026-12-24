@@ -8594,6 +8594,8 @@ brother on tuesday» ya no nombra «brother on».
 Batería de la libreta 10 de 10 (la sonda del juez es
 prueba); el campo v2 es idéntico al v1, 117
 distintas, y ask2 no se tocó. Grupo de la casa 63 de
-63 y tipos en cero. Corrida de la casa: (se completa
-al cierre). Novedades: nota menor con el tema del
+63 y tipos en cero. Corrida de la casa: 7.875 pruebas;
+fallan solo los tres especímenes declarados
+(captura882, la frontera y la YearCard de las olas
+de Estudio), ninguno de esta adenda; tipos en cero. Novedades: nota menor con el tema del
 Asesor.
