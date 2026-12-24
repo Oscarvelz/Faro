@@ -1,0 +1,17 @@
+import type { Perfil } from "../../lib/perfil.ts";
+import { P01 } from "./p01-marisol.ts";
+import { P02 } from "./p02-ernesto.ts";
+import { P03 } from "./p03-valeria.ts";
+import { P04 } from "./p04-contadora.ts";
+import { P05 } from "./p05-planificador.ts";
+import { P06 } from "./p06-dicta.ts";
+import { P07 } from "./p07-esceptico.ts";
+import { P08 } from "./p08-vecina.ts";
+import { P09 } from "./p09-tarjeta.ts";
+import { P10 } from "./p10-fronteras.ts";
+export const PERFILES: Perfil[] = [P01, P02, P03, P04, P05, P06, P07, P08, P09, P10];
+import { MAS01, MAS02, MAS03 } from "./mas-a.ts";
+import { MAS04, MAS05, MAS06 } from "./mas-b.ts";
+import { MAS07, MAS08, MAS09, MAS10 } from "./mas-c.ts";
+P01.hilos.push(...MAS01); P02.hilos.push(...MAS02); P03.hilos.push(...MAS03); P04.hilos.push(...MAS04); P05.hilos.push(...MAS05);
+P06.hilos.push(...MAS06); P07.hilos.push(...MAS07); P08.hilos.push(...MAS08); P09.hilos.push(...MAS09); P10.hilos.push(...MAS10);

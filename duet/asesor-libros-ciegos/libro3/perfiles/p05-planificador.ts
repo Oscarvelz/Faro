@@ -1,0 +1,56 @@
+/* P05 · Rodrigo, el yerno que hace cuentas para enero. Pregunta por
+ * promedios, «los últimos tres meses», comparaciones entre meses, ritmo
+ * de gasto y si alcanza; frases largas con contexto. */
+import { O } from "./comun.ts";
+import type { Perfil } from "../../lib/perfil.ts";
+const nov = "2026-11", dic = "2026-12", oct = "2026-10", sep = "2026-09", ago = "2026-08";
+const TODO = ["2026-08", "2026-09", "2026-10", "2026-11", "2026-12"];
+const U3 = O.ultimos(3);
+export const P05: Perfil = { id: "p05", nombre: "Rodrigo (planificador)", lente: "yerno que planea; promedios, ventanas, comparaciones; frases largas", hilos: [
+  [["Quiero saber cuánto gasta mi suegra en promedio al mes, para ver cuánto necesita en enero", O.promedio(["gasto"], {}, TODO), "C1"], ["¿y sin contar diciembre, que va a medias?", O.promedio(["gasto"], {}, ["2026-08", "2026-09", "2026-10", "2026-11"]), "C4"]],
+  [["¿Cuánto gastó en los últimos tres meses, contando lo que va de diciembre?", O.G({ meses: U3 }), "C1"], ["¿y en promedio en esos tres meses?", O.promedio(["gasto"], {}, U3), "C4"]],
+  [["¿Cuánto le entró en los últimos tres meses?", O.I({ meses: U3 }), "C1"], ["promedio de eso", O.promedio(["ingreso"], {}, U3), "C4"]],
+  [["¿Cuánto vende de rosquillas en promedio en los últimos tres meses? octubre no vendió nada porque estuvo enferma", O.promedio(["ingreso"], { fuente: "ventas" }, U3), "C1"]],
+  [["Promedio de ventas desde agosto, contando el mes que no vendió", O.promedio(["ingreso"], { fuente: "ventas" }, TODO), "C1"]],
+  [["¿Cuánto gasta en promedio en comida al mes?", O.promedio(["gasto"], { cat: "f-alimentos" }, TODO), "C1"]],
+  [["¿Cuánto gasta en promedio en la casa (luz, agua, internet, gas)?", O.promedio(["gasto"], { cat: "f-casa" }, TODO), "C1"]],
+  [["¿Cuánto gasta en café y pan en promedio? hubo un mes que no anotó nada de eso", O.promedio(["gasto"], { conc: "Café" }, TODO), "C1"]],
+  [["Promedio mensual de farmacia en los últimos tres meses", O.promedio(["gasto"], { conc: "Farmacia" }, U3), "C1"]],
+  [["¿Cuánto más gastó en octubre que en septiembre?", O.difG({ mes: oct }, { mes: sep }), "C1"]],
+  [["¿Cuánto más le entró en noviembre que en octubre?", O.difG({ mes: nov }, { mes: oct }, "I"), "C1"]],
+  [["¿Cuánto más vendió en diciembre que en noviembre?", O.M(325000 - 228000), "C1"]],
+  [["¿Cuánto bajó el mercado de septiembre a octubre?", O.M(344000 - 235000), "C1"]],
+  [["¿Cuánto le sobró en septiembre?", O.resta({ mes: sep }), "C1"], ["¿y en octubre?", O.resta({ mes: oct }), "C4"], ["¿y en agosto?", O.resta({ mes: ago }), "C4"]],
+  [["Si sigue gastando como en los últimos tres meses, ¿cuánto gastaría en todo enero?", O.hueco("proyección: la base la elige el motor y la declara; se registra sin puntuar"), "C1"]],
+  [["¿Cuánto lleva gastado en diciembre hasta hoy?", O.G({ mes: dic }), "C0"], ["¿y cuánto lleva de ingresos?", O.I({ mes: dic }), "C4"]],
+  [["¿Cuánto ha gastado en total desde agosto?", O.G({}), "C0"], ["¿y cuánto le ha entrado?", O.I({}), "C4"]],
+  [["¿Cuánto paga de cooperativa al mes?", O.M(125000), "C2"], ["¿cuántas cuotas le faltan si sigue pagando igual?", O.conteo(5), "C2"]],
+  [["Con el saldo de la cooperativa, si paga 1250 cada mes, ¿cuándo termina?", O.hueco("proyección de fecha: depende de la base; se registra sin puntuar"), "C2"]],
+  [["¿Cuánto gastó en los dos últimos meses?", O.ultG(2), "C1"]],
+  [["¿Cuánto vendió en los últimos dos meses?", O.ultG(2, { fuente: "ventas" }, "I"), "C1"]],
+  [["¿Cuánto gastó en los últimos cuatro meses en comida?", O.ultG(4, { cat: "f-alimentos" }), "C1"]],
+  [["¿Cuánto gastó en el trimestre agosto-octubre?", O.G({ meses: ["2026-08", "2026-09", "2026-10"] }), "C1"]],
+  [["Compárame noviembre con diciembre en gastos", O.o(O.G({ mes: nov }), O.G({ mes: dic })), "C1"]],
+  [["¿Cuál fue el mes que más gastó?", O.nombre("diciembre"), "C1"], ["¿y cuánto?", O.G({ mes: dic }), "C4"]],
+  [["¿Cuál fue el mes que menos gastó?", O.nombre("agosto"), "C1"]],
+  [["¿Cuál fue el mes con más ingresos?", O.nombre("diciembre"), "C1"]],
+  [["¿Cuál fue el mes con menos ingresos?", O.nombre("octubre"), "C1"], ["¿cuánto fue?", O.I({ mes: oct }), "C4"]],
+  [["¿Cuánto apartó en total para emergencia y Navidad desde agosto, sin contar lo que sacó?", O.M(300000), "C2"]],
+  [["¿Cuánto metió en Navidad entre agosto y noviembre?", O.mov({ hacia: "f.ahorro.meta", meses: ["2026-08", "2026-09", "2026-10", "2026-11"] }), "C2"]],
+  [["¿Cuánto gasta en la tarjeta al mes en promedio?", O.promedio(["gasto"], { tarjeta: true }, TODO), "C1"]],
+  [["¿Cuánto abona a la tarjeta en promedio?", O.promedio(["abono"], {}, TODO), "C2"]],
+  [["¿Cuánto ha pagado de Netflix en los últimos tres meses?", O.G({ meses: U3, conc: "Netflix" }), "C3"]],
+  [["¿Cuánto gastó en luz en los últimos tres meses?", O.G({ meses: U3, conc: "Luz" }), "C1"], ["promedio", O.promedio(["gasto"], { conc: "Luz" }, U3), "C4"]],
+  [["¿Cuánto gastó en agua en los últimos tres meses?", O.G({ meses: U3, conc: "Agua" }), "C1"]],
+  [["¿Cuánto pagó de luz, agua e internet juntos en noviembre?", O.G({ mes: nov, conc: /^(Luz|Agua|Internet Claro)$/ }), "C0"]],
+  [["¿Cuánto gasta en internet en los últimos tres meses?", O.G({ meses: U3, conc: "Internet" }), "C1"]],
+  [["¿Cuánto le entra de clases en promedio en los últimos tres meses?", O.promedio(["ingreso"], { fuente: "clases" }, U3), "C1"]],
+  [["¿Cuánto recibe de remesa en promedio?", O.promedio(["ingreso"], { fuente: "remesa" }, TODO), "C3"]],
+  [["¿Cuánto gastó en gas butano en promedio?", O.promedio(["gasto"], { conc: "Gas butano" }, TODO), "C1"]],
+  [["¿Cuánto gastó del 1 al 24 de noviembre, para comparar con lo que va de diciembre?", O.G({ desde: "2026-11-01", hasta: "2026-11-24" }), "C1"]],
+  [["¿Cuánto gastó la primera quincena de diciembre?", O.G({ desde: "2026-12-01", hasta: "2026-12-15" }), "C0"], ["¿y la segunda hasta hoy?", O.G({ desde: "2026-12-16", hasta: "2026-12-24" }), "C4"]],
+  [["¿Cuánto le entró la primera quincena de diciembre?", O.I({ desde: "2026-12-01", hasta: "2026-12-15" }), "C0"]],
+  [["¿Cuánto gastó en salud en los últimos tres meses?", O.G({ meses: U3, cat: "v-personales" }), "C1"]],
+  [["¿Cuánto gasta en harina en promedio al mes?", O.promedio(["gasto"], { conc: "Harina" }, TODO), "C1"]],
+  [["Si le quito la harina a las ventas de rosquillas desde agosto, ¿cuánto le queda?", O.M(872000 - 319000), "C1"]],
+] };

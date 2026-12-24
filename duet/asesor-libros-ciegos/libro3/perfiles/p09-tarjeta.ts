@@ -1,0 +1,52 @@
+/* P09 · Marisol con la tarjeta y los dólares en la cabeza. Pregunta por
+ * lo comprado con la Visa frente a lo abonado a la Visa (no es lo mismo),
+ * por lo que entra y sale en dólares y por la conversión con la tasa del
+ * libro. Mezcla «dólares», «córdobas», «pesos» no (en Nicaragua no). */
+import { O } from "./comun.ts";
+import type { Perfil } from "../../lib/perfil.ts";
+const nov = "2026-11", dic = "2026-12", oct = "2026-10", sep = "2026-09", ago = "2026-08";
+const usdSum = (f: Parameters<typeof O.sel>[1]) => O.sel(["gasto"], f).reduce((a, h) => a + (h.cur === "USD" ? Math.round(h.m * 100) : 0), 0);
+export const P09: Perfil = { id: "p09", nombre: "Marisol (tarjeta y dólares)", lente: "tarjeta vs abono; dólares y córdobas; conversión con la tasa del libro", hilos: [
+  [["¿Cuánto compré con la Visa en octubre?", O.G({ mes: oct, tarjeta: true }), "C0"], ["¿y cuánto le aboné en octubre?", O.abonos({ mes: oct }), "C4"]],
+  [["¿Cuánto he comprado con la tarjeta desde agosto?", O.G({ tarjeta: true }), "C0"]],
+  [["¿Cuánto le he abonado a la Visa en total?", O.abonos({}), "C2"]],
+  [["¿Cuánto debo en la Visa ahorita?", O.M(O.tarjeta("card-visa")), "C2"]],
+  [["¿Cuándo fue el último abono a la tarjeta y de cuánto?", O.ultima(["abono"], {}), "C2"]],
+  [["¿Cuánto le aboné a la tarjeta en septiembre?", O.abonos({ mes: sep }), "C2"]],
+  [["¿Cuántos abonos le he hecho a la tarjeta?", O.N(["abono"], {}), "C2"]],
+  [["¿Qué compré con la tarjeta en noviembre?", O.G({ mes: nov, tarjeta: true }), "C0"]],
+  [["¿Cuánto compré con la tarjeta en dólares?", O.G({ tarjeta: true, cur: "USD" }), "C3"]],
+  [["¿Cuánto compré con la tarjeta en córdobas?", O.G({ tarjeta: true, cur: "NIO" }), "C3"]],
+  [["¿Cuánto me cobra Netflix en córdobas?", O.M(O.conv(799, "USD", "NIO")), "C3"]],
+  [["¿Cuánto he pagado de Netflix en córdobas desde agosto?", O.M(O.conv(799 * 5, "USD", "NIO")), "C3"]],
+  [["¿Cuánto gasté en dólares en total?", O.G({ cur: "USD" }), "C3"], ["¿y eso cuánto es en córdobas?", O.M(O.conv(usdSum({}), "USD", "NIO")), "C4"]],
+  [["¿Cuánto me ha entrado en dólares?", O.I({ cur: "USD" }), "C3"], ["¿en córdobas?", O.M(O.conv(85000, "USD", "NIO")), "C4"]],
+  [["¿Cuánto es la remesa de diciembre en córdobas?", O.M(O.conv(25000, "USD", "NIO")), "C3"]],
+  [["¿Cuántos dólares me mandó Ernesto en noviembre?", O.M(15000, "USD"), "C3"]],
+  [["¿Cuánto gasté en septiembre, todo en córdobas?", O.G({ mes: sep }), "C3"]],
+  [["¿Cuánto gasté en septiembre en dólares?", O.G({ mes: sep, cur: "USD" }), "C3"]],
+  [["¿El repuesto de la máquina cuánto fue?", O.G({ conc: "Repuesto" }), "C3"], ["¿en córdobas?", O.M(O.conv(4500, "USD", "NIO")), "C4"], ["¿lo pagué con la Visa? ¿cuánto compré con la Visa ese mes?", O.G({ mes: sep, tarjeta: true }), "C4"]],
+  [["¿A cuánto está el dólar en mi libro?", O.hueco("tasa: el juez no lee tasas sin moneda; la del libro es 36.6243"), "C3"]],
+  [["¿Cuánto son 100 dólares en córdobas?", O.M(O.conv(10000, "USD", "NIO")), "C3"]],
+  [["¿Cuánto son 5000 córdobas en dólares?", O.M(O.conv(500000, "NIO", "USD"), "USD"), "C3"]],
+  [["¿Cuánto debo de la tarjeta en dólares?", O.M(O.conv(O.tarjeta("card-visa"), "NIO", "USD"), "USD"), "C3"]],
+  [["¿Cuánto gasté con la tarjeta en diciembre sin contar Netflix?", O.G({ mes: dic, conc: "La Colonia" }), "C0"]],
+  [["¿Compré algo con la tarjeta en agosto?", O.G({ mes: ago, tarjeta: true }), "C0"]],
+  [["¿Cuánto me falta para el límite de la tarjeta?", O.M(2500000 - O.tarjeta("card-visa")), "C2"]],
+  [["¿Cuál es el límite de mi Visa?", O.M(2500000), "C2"]],
+  [["¿Pagar la tarjeta cuenta como gasto en noviembre? ¿cuánto gasté en noviembre?", O.G({ mes: nov }), "C0"]],
+  [["¿Cuánto salió de mi bolsa en noviembre contando el abono a la tarjeta?", O.hueco("«salió de mi bolsa» con abono dentro: lectura de flujo de caja, no de gasto; se registra sin puntuar"), "C1"]],
+  [["¿Cuánto gasté en La Colonia con la tarjeta en octubre?", O.G({ mes: oct, conc: "La Colonia" }), "C0"]],
+  [["¿Cuánto fue la compra más grande con la tarjeta?", O.mayor(["gasto"], { tarjeta: true }), "C1"]],
+  [["¿Cuánto me entró en córdobas en diciembre, sin la remesa?", O.I({ mes: dic, fuente: ["pension", "ventas", "clases"] }), "C3"]],
+  [["¿Cuánto me entró en dólares en diciembre?", O.I({ mes: dic, cur: "USD" }), "C3"]],
+  [["¿Cuánto gasté en dólares en noviembre?", O.G({ mes: nov, cur: "USD" }), "C3"]],
+  [["¿Cuánto gasté en dólares en diciembre?", O.G({ mes: dic, cur: "USD" }), "C3"]],
+  [["¿Cuánto me queda del límite si hoy compro 2000 con la Visa?", O.M(2500000 - O.tarjeta("card-visa") - 200000), "C2"]],
+  [["¿Cuánto gasté en la tela que compré con la tarjeta?", O.G({ conc: "Tela" }), "C0"]],
+  [["¿Cuánto abono por mes a la tarjeta, en promedio?", O.promedio(["abono"], {}, ["2026-08", "2026-09", "2026-10", "2026-11", "2026-12"]), "C2"]],
+  [["¿Cuánto compro con la tarjeta al mes, en promedio?", O.promedio(["gasto"], { tarjeta: true }, ["2026-08", "2026-09", "2026-10", "2026-11", "2026-12"]), "C1"]],
+  [["¿Cuánto gasté en la medicina de dólares, en córdobas?", O.M(O.conv(1800, "USD", "NIO")), "C3"]],
+  [["¿Cuánto le debo a la cooperativa en dólares?", O.M(O.conv(O.debePrestamo("coop"), "NIO", "USD"), "USD"), "C3"]],
+  [["¿Cuánto tengo ahorrado en dólares?", O.M(O.conv(200000, "NIO", "USD"), "USD"), "C3"]],
+] };
