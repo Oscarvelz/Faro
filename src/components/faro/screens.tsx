@@ -6,7 +6,7 @@ import { FoldEndArrow } from "./fold-end";
 import { useTabletOne as useTabletOneAA } from "./book-side";
 import { DueAlertsCard } from "./due-alerts";
 import { BirthdayCards } from "./birthday-card";
-import { BudgetsChip, BudgetRows, BudgetsShowCentralPill, FlexCard } from "./budgets-card";
+import { BudgetsChip, BudgetRows, BudgetsShowCentralPill, FlexCard, orderBudgetFigures } from "./budgets-card";
 import { SobresFold } from "./sobres";
 import { envelopesOf, untieDead } from "@/lib/faro/sobre";
 import { QuedaDetail } from "./queda-card";
@@ -48,7 +48,7 @@ import { ResumenDiaManager } from "@/components/faro/resumen-ajustes";
 import { WaitlistSection, WishEntry, WishSheet } from "@/components/faro/waitlist";
 import { ProjectionSection } from "@/components/faro/projection";
 import { useMasonry, usePinchZoom } from "@/components/faro/pinch";
-import { RotateCcw, Languages, Fingerprint, FolderTree, SlidersHorizontal, Keyboard, Hand, Hourglass, HandCoins, Umbrella, Lightbulb, Lock, LockOpen, ShieldCheck, UserRound, ArrowDownLeft, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Check, ChevronDown, ChevronUp, CreditCard, Eraser, Eye, EyeOff, Filter, Gauge, GraduationCap, GripVertical, Image as ImageIcon, Info, Landmark, ListChecks, ClipboardList, Minus, Palette, Pencil, Pin, Plus, Repeat2, Search, Send, Settings as Gear, Smartphone, Sparkles, Trash2, Users, Wallet, X, FoldVertical, UnfoldVertical, Star, History, Sunrise } from "lucide-react";
+import { RotateCcw, Languages, Fingerprint, FolderTree, SlidersHorizontal, Keyboard, Hand, Hourglass, HandCoins, Umbrella, Lightbulb, Lock, LockOpen, ShieldCheck, UserRound, ArrowDownLeft, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Check, ChevronDown, ChevronUp, CreditCard, Eraser, Eye, EyeOff, Filter, Gauge, GraduationCap, GripVertical, Image as ImageIcon, Info, Landmark, ListChecks, ClipboardList, Minus, Palette, Pencil, Pin, Plus, Repeat2, Search, Send, Settings as Gear, Smartphone, Sparkles, Trash2, Users, Wallet, X, FoldVertical, UnfoldVertical, Star, History, Sunrise, WalletCards } from "lucide-react";
 import { APK_URL, androidBrowser, inAndroidApp, nativeCanPickContactName, nativePickContactName } from "@/spa/native";
 import { WidgetCard, WIDGET_REFRESH } from "./widget-host";
 import { AccountLocalNote, NameRow, UserButton } from "@/lib/auth/gates";
@@ -4354,17 +4354,26 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
           </div>
           </div>
         ) : null}
-        {/* REDISEÑO (2026-12-05): la chip de Presupuestos, en Central,
-            directamente debajo de los chips de Ahorros y encima de
-            Tus cuentas. En el modo de enfoque de Ahorros no se monta:
-            su casa es la vista entera. */}
-        {!focus ? <BudgetsChip /> : null}
         {accountsOpen || !focus ? (
           <div className={focus === "save" ? "vault-block" : "vault-pass"} style={focus === "save" ? { order: blockAt("accounts") } : undefined}>
             {focus === "save" && vaultSort ? blockArrows("accounts") : null}
           <div data-anchor="vault-accounts" className={`save-more${focus === "save" && banksFold ? " is-folded" : ""}`} onClick={() => { if (focus === "save" && banksFold) toggleBanksFold(); }}>
             <div className={`save-ledger-head${focus === "save" ? " is-tab" : ""}`} onClick={(event) => { if (focus === "save") { event.stopPropagation(); toggleBanksFold(); } else if (!focus) toggleAccounts(); }}>
-              <strong className="lab-head">{focusedAccount ? focusedAccount.name : !focus ? t("save.accounts.band") : t("save.accounts.all")}<Hint topic="cuentas" /></strong>
+              {/* ICONO PROPIO (Oscar, 2026-12-23): «Tus cuentas» era
+                  la única cabeza de su familia sin placa. La suya es
+                  la cartera con las tarjetas fuera: ni el banco de
+                  AHORROS ni la cartera sola de Presupuestos, que ya
+                  tienen dueño. (La bóveda se probó primero y él
+                  pidió buscar uno mejor.) */}
+              <span className="save-more-plate"><WalletCards aria-hidden /></span>
+              {/* EL LOOK DE PRESUPUESTOS (Oscar, 2026-12-23): con
+                  más de una cuenta, el número va debajo del título,
+                  como el «4 este mes» de la ficha — y sin repetir la
+                  palabra «cuentas», que el título ya la dice. */}
+              <span className="save-more-text">
+                <strong className="lab-head">{focusedAccount ? focusedAccount.name : !focus ? t("save.accounts.band") : t("save.accounts.all")}<Hint topic="cuentas" /></strong>
+                {accountRows.length > 1 ? <span className="save-more-sub">{accountRows.length} {t("save.accounts.inTotal")}</span> : null}
+              </span>
               <span className="row">
                 {!focus ? (
                   <span onClick={(e) => e.stopPropagation()}>
@@ -4377,11 +4386,16 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
                   <button type="button" className={`icon-btn ledger-fold${banksFold ? "" : " is-open"}`} aria-label={t("study.fold")} aria-expanded={!banksFold} onClick={(event) => { event.stopPropagation(); toggleBanksFold(); }}>
                     <ChevronDown className="size-4" />
                   </button>
-                ) : (
-                  <button type="button" className="fold-pin" aria-label={t("study.pin")} aria-pressed={accountsPin} onClick={(event) => { event.stopPropagation(); toggleAccountsPin(); }}><Pin /></button>
-                )}
+                ) : null}
               </span>
             </div>
+            {/* EL PIN A LA ESQUINA (Oscar, 2026-12-24): la chincheta
+                sale de la fila de la cabeza y se sienta chiquitita
+                sobre la esquina de la barra, para que el monto
+                descanse hasta la derecha. */}
+            {!focus ? (
+              <button type="button" className="fold-pin save-corner-pin" aria-label={t("study.pin")} aria-pressed={accountsPin} onClick={(event) => { event.stopPropagation(); toggleAccountsPin(); }}><Pin /></button>
+            ) : null}
             {focus === "save" && !banksFold ? (
               <button type="button" className="fold-pin vault-corner-pin" aria-label={t("study.pin")} aria-pressed={banksPin} onClick={toggleBanksPin}><Pin /></button>
             ) : null}
@@ -4571,6 +4585,14 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
           </div>
           </div>
         ) : null}
+        {/* LA CHIP BAJO TUS CUENTAS (Oscar, 2026-12-23): la chip de
+            Presupuestos va DEBAJO de Tus cuentas: Tus cuentas es de
+            la familia de Ahorros y se queda con los suyos; la chip
+            no se interpone en medio. (Sustituye al asiento del
+            rediseño del 2026-12-05, que la ponía encima de Tus
+            cuentas.) En el modo de enfoque de Ahorros no se monta:
+            su casa es la vista entera. */}
+        {!focus ? <BudgetsChip /> : null}
         {focus === "save" && has("vault.monthly-setaside") ? (
           <div className="vault-block" style={{ order: blockAt("flow") }}>
             {vaultSort ? blockArrows("flow") : null}
@@ -5345,7 +5367,7 @@ export function Study() {
   // línea nunca cuenten dos verdades del mismo mes.
   const activePoint = points.find((p) => p.key === activeKey);
   const board = session ? studyBoard(session.ledger, `${ui.year}-${String(ui.month).padStart(2, "0")}`, lang, names) : null;
-  const budgetRows = session ? budgetFigures(session.ledger, `${ui.year}-${String(ui.month).padStart(2, "0")}`) : [];
+  const budgetRows = session ? orderBudgetFigures(budgetFigures(session.ledger, `${ui.year}-${String(ui.month).padStart(2, "0")}`), session.ledger.settings.budgetOrder) : [];
   const sankey = session ? cashSankey(session.ledger, `${ui.year}-${String(ui.month).padStart(2, "0")}`, lang, names) : { nodes: [], links: [] };
   const parts = summary
     ? [
@@ -5481,8 +5503,8 @@ export function Study() {
         { id: "rule", label: es ? "Regla 50 · 30 · 20" : "50 · 30 · 20 rule", section: "general" },
         { id: "plan", label: es ? "¿Vas dentro del tope?" : "Within your limits?", section: "general" },
         { id: "budgets", label: es ? "Presupuestos" : "Budgets", section: "general" },
-        { id: "flex", label: es ? "Número flexible" : "Flexible number", section: "general" },
         { id: "sobres", label: es ? "Planes" : "Plans", section: "general" },
+        { id: "flex", label: es ? "Número flexible" : "Flexible number", section: "general" },
         { id: "movers", label: es ? "Qué se movió" : "What moved", section: "general" },
         { id: "time", label: es ? "Entra, sale y queda" : "In, out and left", section: "time" },
         { id: "earnings", label: es ? "De dónde viene tu dinero" : "Where your money comes from", section: "time" },
@@ -5526,9 +5548,15 @@ export function Study() {
       {earnAny && has("study.income-sources") ? <StatFold id="earnings"><EarningsStudy /></StatFold> : null}
       {pricesAny && has("study.prices") ? <StatFold id="prices"><PriceWatchStudy /></StatFold> : null}
       {board?.envelopes.length && has("study.budget-caps") ? <StatFold id="plan"><LimitsCard rows={board.envelopes} /></StatFold> : null}
-      {has("study.budgets") ? <StatFold id="budgets"><section className="card bud-card is-study"><div className="bud-head band-head is-stack"><span className="pano-mark"><Wallet aria-hidden /></span><div className="band-txt"><h2 className="serif">{es ? "Presupuestos" : "Budgets"}</h2><div className="band-sub">{budgetRows.length ? <span className="bud-count num">{budgetRows.length} {es ? (budgetRows.length === 1 ? "abierto" : "abiertos") : "open"}</span> : null}<Hint topic="presupuestos" /></div></div><BudgetsShowCentralPill /></div>{budgetRows.length ? <BudgetRows rows={budgetRows} lang={lang} names={names} card /> : <div className="pano-lead-row"><span className="pano-lead-ico" aria-hidden><Lightbulb /></span><p className="bud-empty">{es ? "Todavía no tienes presupuestos." : "You have no budgets yet."}</p></div>}</section></StatFold> : null}
-      {has("study.budgets") ? <StatFold id="flex"><FlexCard /></StatFold> : null}
+      {has("study.budgets") ? <StatFold id="budgets"><section className="card bud-card is-study"><div className="bud-head band-head is-stack"><span className="pano-mark"><Wallet aria-hidden /></span><div className="band-txt"><h2 className="serif">{es ? "Presupuestos" : "Budgets"}</h2><div className="band-sub">{budgetRows.length ? <span className="bud-count num">{budgetRows.length} {es ? (budgetRows.length === 1 ? "abierto" : "abiertos") : "open"}</span> : null}<Hint topic="presupuestos" /></div></div><BudgetsShowCentralPill /></div>{/* LA LÍNEA DE ESTIMACIONES TAMBIÉN AQUÍ (Oscar, 2026-12-24): la misma línea que la ficha de Central lleva sobre sus estimaciones — rótulo, su ayuda y la raya — abre también la lista de Estudio, para que las dos superficies hablen igual. Sin el botón de orden: ese vive en la ficha. */}
+      {budgetRows.length ? <div className="bud-sec-head"><span>{es ? "Estimaciones" : "Estimates"}</span><Hint topic="presupuestos" /><i aria-hidden /></div> : null}
+      {budgetRows.length ? <BudgetRows rows={budgetRows} lang={lang} names={names} card /> : <div className="pano-lead-row"><span className="pano-lead-ico" aria-hidden><Lightbulb /></span><p className="bud-empty">{es ? "Todavía no tienes presupuestos." : "You have no budgets yet."}</p></div>}</section></StatFold> : null}
+      {/* PLANES SIGUE A PRESUPUESTOS (Oscar, 2026-12-23): el
+          pliegue de Planes va directo bajo el de Presupuestos,
+          antes del Número flexible. Solo orden; la forma de la
+          tarjeta de Estudio no se toca. */}
       {has("study.budgets") ? <StatFold id="sobres"><SobresFold /></StatFold> : null}
+      {has("study.budgets") ? <StatFold id="flex"><FlexCard /></StatFold> : null}
       {numerosAny && has("study.key-numbers") ? <StatFold id="numeros"><KeyNumbers items={insights} /></StatFold> : null}
       <StudyCharts
         points={points}

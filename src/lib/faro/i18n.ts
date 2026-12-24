@@ -1,4 +1,3 @@
-import { dateFmt } from "./datefmt";
 import type { Lang } from "./types";
 
 const es: Record<string, string> = {
@@ -367,6 +366,7 @@ const es: Record<string, string> = {
   "save.accounts": "Cuentas",
   "save.accounts.all": "Todas las cuentas",
   "save.accounts.band": "Tus cuentas",
+  "save.accounts.inTotal": "en total",
   "save.accounts.one": "Esta cuenta",
   "save.accountName": "Nombre",
   "save.accountIcon": "Icono de la cuenta",
@@ -1518,6 +1518,7 @@ const en: Record<string, string> = {
   "save.accounts": "Accounts",
   "save.accounts.all": "All accounts",
   "save.accounts.band": "Your accounts",
+  "save.accounts.inTotal": "in total",
   "save.accounts.one": "This account",
   "save.accountName": "Name",
   "save.accountIcon": "Account icon",
@@ -2310,7 +2311,7 @@ export function translate(lang: Lang, key: string): string {
 
 export function monthName(lang: Lang, month: number, short = false): string {
   const d = new Date(2026, month - 1, 1);
-  return dateFmt(lang === "en" ? "en-US" : "es-NI", {
+  return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", {
     month: short ? "short" : "long",
   }).format(d);
 }

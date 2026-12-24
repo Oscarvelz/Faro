@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ChevronRight, CircleDashed, Lightbulb, Pencil, Repeat, Split, Wallet, Waves, X, Zap } from "lucide-react";
+import { ArrowUpDown, CalendarDays, Check, ChevronDown, ChevronRight, ChevronUp, CircleDashed, Hourglass, Lightbulb, Pencil, Pin, Plus, Repeat, Repeat2, Split, Wallet, Waves, X, Zap } from "lucide-react";
 import { useFaro } from "./provider";
 import { Hint } from "./hint";
 import { budgetFigures, type BudgetFigure } from "@/lib/faro/budgets";
@@ -8,14 +8,36 @@ import type { Lang } from "@/lib/faro/types";
 import { categoryColor } from "@/lib/faro/colors";
 import { namedIconFor } from "@/lib/faro/faces";
 import { ListPick, PiecePlate } from "./fit-pick";
+import { SobreCreateSheet, envelopeColor, shortName } from "./sobres";
 import { roleOf } from "@/lib/faro/engine";
 import { formatMoney, parseAmount } from "@/lib/faro/money";
 import { todayIso } from "@/lib/faro/loans";
 import { findTopic } from "@/lib/manual/topics";
-import { envelopeFigure, envelopesOf, type EnvelopeFigure } from "@/lib/faro/sobre";
+import { envelopeFigure, envelopesOf, liveEnvelopesOf, type EnvelopeFigure } from "@/lib/faro/sobre";
 import "./budgets.css";
 
 const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
+
+/* EL ORDEN DE LAS FILAS (Oscar, 2026-12-23): dos pisos. La base es
+ * el orden manual de la persona si lo puso (el icono de orden de la
+ * cabecera de cada grupo), y si no, el orden de entrada. Sobre la
+ * base manda la regla de los pasados: el que se pasa de su tope
+ * gana las primeras filas de su grupo, peor primero; y al dejar de
+ * estar pasado (si el tope sube) vuelve solo a su lugar de la base.
+ * Nada de esto se guarda: se calcula de las cifras en cada pintada. */
+function byManualOrder<T>(items: T[], order: string[] | undefined, idOf: (x: T) => string): T[] {
+  if (!order?.length) return items;
+  const pos = new Map(order.map((id, i) => [id, i]));
+  return [...items].sort((a, b) => (pos.get(idOf(a)) ?? Number.MAX_SAFE_INTEGER) - (pos.get(idOf(b)) ?? Number.MAX_SAFE_INTEGER));
+}
+function oversFirst<T>(items: T[], overOf: (x: T) => number): T[] {
+  const overs = items.filter((x) => overOf(x) > 0).sort((a, b) => overOf(b) - overOf(a));
+  if (!overs.length) return items;
+  return [...overs, ...items.filter((x) => overOf(x) <= 0)];
+}
+export function orderBudgetFigures(rows: BudgetFigure[], order?: string[]): BudgetFigure[] {
+  return oversFirst(byManualOrder(rows, order, (f) => f.cat.id), (f) => f.overMinor);
+}
 
 /**
  * EL PRESUPUESTO (1.3.522, diseño aprobado por Oscar) — la tarjeta de
@@ -443,15 +465,20 @@ export function FlexCard() {
  * budgets.ts) y menos las que ya tienen tope (esas se ven en los
  * renglones y se cambian en su tarjeta). */
 export function BudgetsChip() {
-  const { session, lang, names, has, commit } = useFaro();
+  const { session, lang, names, has, commit, setUi } = useFaro();
   const [open, setOpen] = useState<boolean>(() => {
     try { return localStorage.getItem("faro-budgets-chip-open") === "1"; } catch { return false; }
   });
   const [adding, setAdding] = useState(false);
+  const [addOpen, setAddOpen] = useState(false);
+  const [creatingPlan, setCreatingPlan] = useState(false);
   const [pick, setPick] = useState("");
   const [amt, setAmt] = useState("");
   const [cur, setCur] = useState("");
   const [figPop, setFigPop] = useState(false);
+  const [moreBudgets, setMoreBudgets] = useState(false);
+  const [morePlans, setMorePlans] = useState(false);
+  const [ordering, setOrdering] = useState<null | "bud" | "plan">(null);
   const chipWrapRef = useRef<HTMLDivElement>(null);
   /* La nota de la luciérnaga se cierra tocando fuera de ella
    * (Oscar, 2026-12-20): no solo desde la luciérnaga misma. La
@@ -470,8 +497,89 @@ export function BudgetsChip() {
   if (!session || !has("central.budgets")) return null;
   if (session.ledger.settings.budgetsCardHidden) return null;
   const rows = budgetFigures(session.ledger, todayIso().slice(0, 7));
-  const shown = rows.slice(0, 3);
-  const more = rows.length - shown.length;
+  /* EL REPARTO DEL ESPACIO EN LA CHIP (Oscar, 2026-12-23): los
+   * presupuestos sencillos se enseñan sueltos hasta 3, y el resto
+   * se pliega en un grupo que dice cuántos más van dentro; los
+   * planes se enseñan sueltos hasta 2, con su propio pliegue. Y
+   * la regla se mueve con el contenido: si ya hay 2 planes
+   * sueltos, los presupuestos sueltos bajan a 2, para que la
+   * tarjeta no crezca sin fin. */
+  const livePlans = liveEnvelopesOf(session.ledger);
+  const budLimit = livePlans.length >= 2 ? 2 : 3;
+  /* El orden de enseñar: la base manual (o de entrada) con los
+   * pasados flotando al principio de su grupo (orderBudgetFigures
+   * y oversFirst, arriba). El pliegue corta sobre ese orden. */
+  const baseRows = byManualOrder(rows, session.ledger.settings.budgetOrder, (f) => f.cat.id);
+  const dispRows = oversFirst(baseRows, (f) => f.overMinor);
+  const shown = dispRows.slice(0, budLimit);
+  const more = dispRows.length - shown.length;
+  const basePlans = byManualOrder(livePlans, session.ledger.settings.planOrder, (e) => e.id);
+  const planFigOf = new Map(basePlans.map((e) => [e.id, envelopeFigure(session.ledger, e)]));
+  const dispPlans = oversFirst(basePlans, (e) => planFigOf.get(e.id)?.overMinor ?? 0);
+  const shownPlans = dispPlans.slice(0, 2);
+  const foldedPlans = dispPlans.slice(2);
+  const moveIn = (ids: string[], idx: number, dir: -1 | 1): string[] | null => {
+    const j = idx + dir;
+    if (j < 0 || j >= ids.length) return null;
+    const next = [...ids];
+    [next[idx], next[j]] = [next[j], next[idx]];
+    return next;
+  };
+  const moveBud = (idx: number, dir: -1 | 1) => {
+    const next = moveIn(baseRows.map((f) => f.cat.id), idx, dir);
+    if (next) commit((s) => ({ ...s, settings: { ...s.settings, budgetOrder: next } }), L(lang, "Orden de las estimaciones", "Estimates order"));
+  };
+  const movePlan = (idx: number, dir: -1 | 1) => {
+    const next = moveIn(basePlans.map((e) => e.id), idx, dir);
+    if (next) commit((s) => ({ ...s, settings: { ...s.settings, planOrder: next } }), L(lang, "Orden de los planes", "Plans order"));
+  };
+  const orderBtn = (which: "bud" | "plan") => (
+    <button type="button" className={`bud-ord-btn${ordering === which ? " is-on" : ""}`} data-anchor={`budgets-order-${which}`} aria-pressed={ordering === which} aria-label={which === "bud" ? L(lang, "Ordenar las estimaciones", "Order the estimates") : L(lang, "Ordenar los planes", "Order the plans")} onClick={() => setOrdering(ordering === which ? null : which)}>
+      {ordering === which ? <Check /> : <ArrowUpDown />}
+    </button>
+  );
+  const moveBtns = (idx: number, count: number, move: (i: number, d: -1 | 1) => void) => (
+    <span className="bud-ord-moves">
+      <button type="button" disabled={idx === 0} aria-label={L(lang, "Subir", "Move up")} onClick={() => move(idx, -1)}><ChevronUp /></button>
+      <button type="button" disabled={idx === count - 1} aria-label={L(lang, "Bajar", "Move down")} onClick={() => move(idx, 1)}><ChevronDown /></button>
+    </span>
+  );
+  const goStudy = () => {
+    setUi({ section: "stats" });
+    window.setTimeout(() => window.dispatchEvent(new CustomEvent("faro-open", { detail: "sobres" })), 60);
+  };
+  const planRow = (env: (typeof livePlans)[number]) => {
+    const fig = envelopeFigure(session.ledger, env);
+    const tot = Math.max(env.totalMinor, fig.spentMinor);
+    const wPct = tot > 0 ? (fig.spentMinor / tot) * 100 : 0;
+    const capStop = fig.overMinor > 0 && fig.spentMinor > 0 ? (env.totalMinor / fig.spentMinor) * 100 : undefined;
+    const left = fig.overMinor > 0 ? -fig.overMinor : fig.leftMinor;
+    return (
+      <button key={env.id} type="button" className="bud-plan-card" data-anchor="budgets-plan-go" onClick={goStudy} style={{ "--rowc": envelopeColor(env.id) } as React.CSSProperties}>
+        <span className="bud-plan-top">
+          <PiecePlate small color={envelopeColor(env.id)} icon="Split" />
+          <span className="bud-plan-name">{shortName(env.name)}{env.categoryId ? <span className="bud-plan-cat"> · {names.cat(env.categoryId)}</span> : null}</span>
+        </span>
+        {/* LA FORMA DE LA TARJETA SENCILLA, CON SU LOOK (Oscar,
+            2026-12-23): el plan también tiene tope y también va
+            camino de terminarse, así que enseña lo mismo que la
+            tarjeta de arriba — llevas, tope, te quedan, con su
+            barra en su color — y su diferencia va al pie: el
+            desglose, cuántos tipos lleva. */}
+        <span className="bud-track bud-plan-track" aria-hidden>
+          <b style={{ width: `${Math.max(2, wPct)}%`, ...(capStop !== undefined ? ({ "--capstop": `${capStop}%` } as React.CSSProperties) : {}) }} />
+        </span>
+        <span className="bud-band bud-plan-band">
+          <span className="bud-cell"><b className="num">{formatMoney(fig.spentMinor, env.currency, lang)}</b><span>{L(lang, "llevas", "spent")}</span></span>
+          <span className="bud-cell"><b className="num">{formatMoney(env.totalMinor, env.currency, lang)}</b><span>{L(lang, "tope", "cap")}</span></span>
+          <span className="bud-cell"><b className="num">{formatMoney(left, env.currency, lang)}</b><span>{L(lang, "te quedan", "you have left")}</span></span>
+        </span>
+        {env.parts.length ? (
+          <span className="bud-plan-parts">{env.parts.length} {env.parts.length === 1 ? L(lang, "tipo", "type") : L(lang, "tipos", "types")}</span>
+        ) : null}
+      </button>
+    );
+  };
   /* El reparto de cada categoría: su primer sobre vivo con partes,
    * contado por la misma cuenta de los sobres (sobre.ts). La chip
    * lo enseña dentro de la tarjeta de su categoría (Oscar,
@@ -483,10 +591,35 @@ export function BudgetsChip() {
       partsOf.set(e.categoryId, envelopeFigure(session.ledger, e));
     }
   }
-  const toggle = () => { setFigPop(false); setOpen((v) => {
+  const toggle = () => { setFigPop(false); if (chipPin) return; setOpen((v) => {
     try { localStorage.setItem("faro-budgets-chip-open", v ? "0" : "1"); } catch { /* sin memoria: se queda como está */ }
     return !v;
   }); };
+  /* LA CHINCHETA DE LA FICHA (Oscar, 2026-12-24): su pin
+   * chiquitito en la esquina, como el de «Tus cuentas». Fijada,
+   * la ficha se queda abierta y el toque de la cabeza no la
+   * cierra: la fijación manda sobre el toque. */
+  const [chipPin, setChipPin] = useState<boolean>(() => {
+    try { return localStorage.getItem("faro-budgets-chip-pin") === "1"; } catch { return false; }
+  });
+  const openShown = chipPin || open;
+  const toggleChipPin = () => {
+    setChipPin((on) => {
+      const next = !on;
+      try { localStorage.setItem("faro-budgets-chip-pin", next ? "1" : "0"); } catch { /* sin memoria: se queda como está */ }
+      if (next) setOpen(true);
+      return next;
+    });
+  };
+  /* EL BOTONCITO DE MÁS (Oscar, 2026-12-23, con su detalle de
+   * las 23:41): las dos puertas de crear salen del cuerpo de la
+   * ficha y viven en la ventana emergente del «+», junto a la
+   * flecha de despliegue. El «+» NO abre la ficha: abre solo su
+   * ventana, con las dos puertas de una vez, y se queda en su
+   * sitio, abra o no abra la ficha. El segundo toque elige cuál
+   * presupuesto nace. Son 2 clics y él lo sabe: lo que compra es
+   * sacar los botones del cuerpo y que crear no despliegue nada. */
+  const toggleAdd = () => { setFigPop(false); setAddOpen((v) => !v); };
   const addable = session.ledger.structure.categories.filter((c) => roleOf(session.ledger.structure, c.id) !== "savings" && !(c.capMinor !== undefined && c.capMinor > 0));
   const picked = pick && addable.some((c) => c.id === pick) ? pick : (addable[0]?.id ?? "");
   const curEff = (cur === "NIO" || cur === "USD") ? cur : session.ledger.settings.display;
@@ -499,6 +632,7 @@ export function BudgetsChip() {
     setAmt("");
     setPick("");
     setAdding(false);
+    setAddOpen(false);
   };
   const addForm = (
     <div className="bud-add">
@@ -535,7 +669,7 @@ export function BudgetsChip() {
     : `${rows.length} ${L(lang, "este mes", "this month")}`;
   return (
     <div className="bud-chip-wrap" ref={chipWrapRef}>
-    <div className={`bud-chip${open ? " is-open" : ""}`} data-anchor="budgets-chip">
+    <div className={`bud-chip${openShown ? " is-open" : ""}`} data-anchor="budgets-chip">
       {/* El párrafo que explicaba el presupuesto salió del cuerpo
           (Oscar, 1.3.962): vive tras el «?» de la cabeza, en su tema
           del Manual, y la chip vacía enseña solo su puerta. */}
@@ -546,7 +680,7 @@ export function BudgetsChip() {
           capa entera bajo la cara y la cara no toma toques salvo en
           la ayuda: la cabeza entera sigue plegando. */}
       <div className="bud-chip-headrow">
-        <button type="button" className="bud-chip-bar" aria-expanded={open} onClick={toggle} aria-label={L(lang, "Presupuestos", "Budgets")} />
+        <button type="button" className="bud-chip-bar" aria-expanded={openShown} onClick={toggle} aria-label={L(lang, "Presupuestos", "Budgets")} />
         <div className="bud-chip-face">
           {/* La cabeza en el formato de la casa (Oscar, 2026-12-20):
               la placa enmarca al título y a su línea de estado
@@ -567,29 +701,96 @@ export function BudgetsChip() {
               <span className="bud-chip-sum num">{summary}</span>
             )}
           </div>
-          <ChevronDown aria-hidden className={open ? "fold-chev is-open" : "fold-chev"} />
+          <button type="button" className={addOpen ? "bud-chip-plus is-open" : "bud-chip-plus"} data-anchor="budgets-add-plus" aria-expanded={addOpen} aria-label={L(lang, "Crear: una estimación o un plan", "Create: an estimate or a plan")} onClick={toggleAdd}>
+            <Plus aria-hidden />
+          </button>
+          {/* SIN FLECHA (Oscar, 2026-12-23): la cabecera no lleva
+              flechita de despliegue — «Tus cuentas» se despliega
+              sin ella, tocando la cabeza, y esta ficha igual. El
+              sitio que la flecha ocupaba lo tiene el «+», y la
+              cabeza se ve menos llena. */}
         </div>
       </div>
-      {open ? (
+      {openShown ? (
         <div className="bud-chip-body">
           {rows.length ? (
             <>
-              <BudgetRows rows={shown} lang={lang} names={names} total={rows.length} card partsOf={partsOf} />
-              {more > 0 ? (
-                <p className="bud-chip-more">{L(lang, `y ${more} más en Estudio`, `and ${more} more in Study`)}</p>
-              ) : null}
+              {/* LA CABECERA DE ESTIMACIONES (Oscar, 2026-12-23):
+                  bajo la cabecera de Presupuestos, su propia
+                  cabecera con su ayuda, que dice qué son: un tipo
+                  de presupuesto, como los planes, con nombre
+                  propio para no confundirlos. */}
+              <div className="bud-sec-head">
+                <span>{L(lang, "Estimaciones", "Estimates")}</span>
+                <Hint topic="presupuestos" />
+                <i aria-hidden />
+                {orderBtn("bud")}
+              </div>
+              {ordering === "bud" ? (
+                <div className="bud-ord-list">
+                  {baseRows.map((f, i) => (
+                    <div key={f.cat.id} className="bud-ord-row">
+                      <PiecePlate small color={categoryColor(f.cat.id, f.cat.color)} icon={namedIconFor(f.cat)} />
+                      <span className="bud-ord-name">{names.cat(f.cat.id)}</span>
+                      {f.overMinor > 0 ? <span className="bud-ord-over">{L(lang, "pasado", "over")}</span> : null}
+                      {moveBtns(i, baseRows.length, moveBud)}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <>
+                  <BudgetRows rows={shown} lang={lang} names={names} total={rows.length} card partsOf={partsOf} />
+                  {more > 0 ? (
+                    <>
+                      <button type="button" className="bud-chip-foldhead" data-anchor="budgets-more-budgets" aria-expanded={moreBudgets} onClick={() => setMoreBudgets((v) => !v)}>
+                        <span>{L(lang, `${more} ${more === 1 ? "estimación" : "estimaciones"} más`, `${more} more ${more === 1 ? "estimate" : "estimates"}`)}</span>
+                        <ChevronDown aria-hidden className={moreBudgets ? "fold-chev is-open" : "fold-chev"} />
+                      </button>
+                      {moreBudgets ? <BudgetRows rows={dispRows.slice(budLimit)} lang={lang} names={names} total={rows.length} card partsOf={partsOf} /> : null}
+                    </>
+                  ) : null}
+                </>
+              )}
             </>
           ) : null}
-          {adding ? addForm : addable.length ? (
-            <button type="button" className="bud-chip-cta bud-add-door" data-anchor="budgets-add" onClick={() => setAdding(true)}>
-              {rows.length ? L(lang, "Añadir un presupuesto", "Add a budget") : L(lang, "Poner mi primer presupuesto", "Set my first budget")}
-            </button>
+          {livePlans.length ? (
+            <div className="bud-chip-plans">
+              {/* EL DIVISOR DE PLANES (Oscar, 2026-12-23): su
+                  propia cabecera con su línea, para que el grupo
+                  no pase desapercibido bajo las estimaciones. */}
+              <div className="bud-sec-head">
+                <span>{L(lang, "Planes", "Plans")}</span>
+                <Hint topic="sobres" />
+                <i aria-hidden />
+                {orderBtn("plan")}
+              </div>
+              {ordering === "plan" ? (
+                <div className="bud-ord-list">
+                  {basePlans.map((e, i) => (
+                    <div key={e.id} className="bud-ord-row">
+                      <PiecePlate small color={envelopeColor(e.id)} icon="Split" />
+                      <span className="bud-ord-name">{shortName(e.name)}</span>
+                      {(planFigOf.get(e.id)?.overMinor ?? 0) > 0 ? <span className="bud-ord-over">{L(lang, "pasado", "over")}</span> : null}
+                      {moveBtns(i, basePlans.length, movePlan)}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <>
+                  {shownPlans.map(planRow)}
+                  {foldedPlans.length ? (
+                    <>
+                      <button type="button" className="bud-chip-foldhead" data-anchor="budgets-more-plans" aria-expanded={morePlans} onClick={() => setMorePlans((v) => !v)}>
+                        <span>{L(lang, `${foldedPlans.length} ${foldedPlans.length === 1 ? "plan" : "planes"} más`, `${foldedPlans.length} more ${foldedPlans.length === 1 ? "plan" : "plans"}`)}</span>
+                        <ChevronDown aria-hidden className={morePlans ? "fold-chev is-open" : "fold-chev"} />
+                      </button>
+                      {morePlans ? foldedPlans.map(planRow) : null}
+                    </>
+                  ) : null}
+                </>
+              )}
+            </div>
           ) : null}
-          {/* Los sobres ya no viven en esta chip (Oscar, 2026-12-20):
-              son subordinados de las categorías y aquí tenían sección
-              y puerta de crear propias, fuera de toda categoría. Su
-              casa es el pliegue de Estudio, agrupados bajo su
-              categoría; esta tarjeta queda solo de presupuestos. */}
         </div>
       ) : null}
     </div>
@@ -597,6 +798,9 @@ export function BudgetsChip() {
         envoltorio (el lugar lo asentó Oscar, 2026-12-20: «el
         lugar no es el problema, es la tarjeta»): lo que cambia
         en esta vuelta es la tarjeta misma, no su sitio. */}
+    <button type="button" className="fold-pin bud-chip-pin" data-anchor="budgets-pin" aria-label={L(lang, "Fijar abierta", "Pin open")} aria-pressed={chipPin} onClick={toggleChipPin}>
+      <Pin aria-hidden />
+    </button>
     {figPop && rows.length === 1 ? (
       <div className="bud-sum-pop" role="note">
         <span className="bud-sum-ico"><Lightbulb aria-hidden /></span>
@@ -607,6 +811,52 @@ export function BudgetsChip() {
         </span>
       </div>
     ) : null}
+    {/* LA VENTANA DEL «+» (Oscar, 2026-12-23): hija del
+        envoltorio, como la nota de la luciérnaga — la ficha
+        recorta su interior y la ventana tiene que flotar sobre
+        ella. Enseña las dos puertas de una vez, separadas; la de
+        la estimación cambia la ventana por su formulario; la del
+        plan abre su hoja y la ventana se recoge. La ficha no se
+        abre ni se cierra por ella. */}
+    {addOpen || adding ? (
+      <div className="bud-add-pop">
+        {adding ? addForm : (
+          /* LAS DOS FICHAS DE CREAR (Oscar, 2026-12-23): una
+             debajo de la otra, en el mismo orden en que aparecen
+             al abrir Presupuestos — primero la estimación, luego
+             el plan — y cada puerta con su línea corta debajo,
+             que dice qué es. La ayuda entera vive en el Manual y
+             en las ayudas de la ficha; esta es solo la cortita. */
+          /* LA FORMA DE GEMINI (Oscar, 2026-12-23): cada puerta es
+             su propia ficha dentro de la ventana — botón grande con
+             su icono, la línea corta debajo y una pastilla al pie.
+             La pastilla NO repite la línea (su corrección sobre el
+             dibujo): dice lo que la línea no dice — la estimación
+             queda vigente; el plan lleva su propio plazo. */
+          <div className="bud-add-opts">
+            {addable.length ? (
+              <div className="bud-add-opt">
+                <button type="button" className="bud-chip-cta bud-add-door" data-anchor="budgets-add" onClick={() => setAdding(true)}>
+                  <Plus aria-hidden />
+                  {rows.length ? L(lang, "Añadir una estimación", "Add an estimate") : L(lang, "Mi primera estimación", "My first estimate")}
+                </button>
+                <p className="bud-add-note">{L(lang, "Un tope mensual por categoría, sin desglose.", "A monthly cap per category, no breakdown.")}</p>
+                <span className="bud-add-tag"><Repeat2 aria-hidden />{L(lang, "Siempre vigente", "Stays in force")}</span>
+              </div>
+            ) : null}
+            <div className="bud-add-opt">
+              <button type="button" className="bud-chip-cta bud-add-door" data-anchor="budgets-add-plan" onClick={() => { setAddOpen(false); setCreatingPlan(true); }}>
+                <CalendarDays aria-hidden />
+                {L(lang, "Añadir un plan", "Add a plan")}
+              </button>
+              <p className="bud-add-note">{L(lang, "Nombre, fechas y desglose en tipos y clases.", "Name, dates; broken into types and classes.")}</p>
+              <span className="bud-add-tag"><Hourglass aria-hidden />{L(lang, "Con su propio plazo", "Its own time span")}</span>
+            </div>
+          </div>
+        )}
+      </div>
+    ) : null}
+    {creatingPlan ? <SobreCreateSheet birthKind="created" onClose={() => setCreatingPlan(false)} /> : null}
     </div>
   );
 }

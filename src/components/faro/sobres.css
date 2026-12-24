@@ -53,6 +53,11 @@
 .sob-sheet-head.is-create h2 { flex: none; }
 .sob-sheet-head.is-create .sob-x { margin-left: auto; }
 .sob-sheet-body { overflow-y: auto; padding: 4px 16px 12px; flex: 1; }
+/* EL AIRE ENTRE SECCIONES (Oscar, 2026-12-24): «Categoría»
+   quedaba pegada al campo de arriba; cada rótulo de sección
+   que sigue a otro bloque baja un poquitito, con el mismo
+   aire en toda la hoja. */
+.sob-sheet-body > .label ~ .label { margin-top: 6px; }
 .sob-sheet-actions { display: flex; justify-content: flex-end; gap: 10px; padding: 12px 16px 16px; border-top: 1px solid var(--line, rgba(127, 127, 127, .25)); }
 .sob-sheet-actions .bud-quiet-btn, .sob-sheet-actions .bud-chip-cta { min-height: 44px; padding-left: 18px; padding-right: 18px; }
 /* Total y fechas van APILADOS: a ancho de teléfono las dos fechas
@@ -182,7 +187,7 @@
 .sob-parts-list { margin-top: 6px; }
 .sob-part { border-top: 1px solid var(--line, rgba(127, 127, 127, .18)); padding: 10px 0 8px; }
 .sob-part-top { display: flex; align-items: center; gap: 8px; }
-.sob-part-name { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0; background: none; border: none; color: inherit; cursor: pointer; padding: 0; text-align: left; }
+button.sob-part-name { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0; background: none; border: none; color: inherit; cursor: pointer; padding: 0; text-align: left; }
 .sob-part-title { font-weight: 600; font-size: .95rem; }
 .sob-part-tie { font-size: .78rem; color: var(--muted); }
 .sob-chev { width: 15px; height: 15px; color: var(--muted); flex: none; }
@@ -262,6 +267,28 @@ html[data-figs="lead"] .sob-cell:last-child b { font-size: 1.22rem; font-weight:
 .sob-move { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; font-size: .87rem; color: var(--fg); background: none; border: none; cursor: pointer; }
 .sob-move svg { width: 14px; height: 14px; }
 .sob-add-part { margin-top: 10px; border: 1px dashed var(--line, rgba(127, 127, 127, .35)); border-radius: 12px; padding: 10px; }
+/* EL AIRE DE LAS ACCIONES (Oscar, 2026-12-23, sobre su foto):
+   Cancelar y Añadir rozaban el borde de la caja de la atadura,
+   y Añadir casi se montaba sobre él. La fila respira: 12px
+   entre la atadura y los botones, como el resto del formulario. */
+.sob-add-part .bud-add-actions { margin-top: 12px; }
+/* EL HILO DE LA CLASE (Oscar, 2026-12-23): del tipo cuelga un
+   hilito — una raya fina a la altura de su placa — y debajo,
+   separado del cuerpo de edición, vive la puerta de la clase
+   nueva con su formulario. El toque en el tipo abre su edición;
+   la clase nace aquí, en el hilo. */
+.sob-thread { margin: 2px 0 4px 19px; border-left: 1px solid var(--line, rgba(127, 127, 127, .3)); padding: 6px 0 2px 12px; }
+.sob-thread-door { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 4px 2px; cursor: pointer; font: inherit; font-size: .88rem; font-weight: 600; color: var(--accent); }
+/* LA RECOMENDACIÓN AL TOPE (Oscar, 2026-12-23): donde la
+   puerta de añadir se retira al llegar a 10, una línea con su
+   icono secundario dice el máximo y el camino que sigue. */
+.sob-cap-note { display: flex; align-items: flex-start; gap: 6px; font-size: .82rem; line-height: 1.4; color: var(--muted); padding: 4px 2px; }
+.sob-cap-note svg { flex: none; width: 13px; height: 13px; margin-top: 2px; color: var(--bud); }
+.sob-thread-door svg { width: 14px; height: 14px; }
+.sob-thread .sob-add-sub { margin-top: 2px; }
+.sob-thread-acts { flex: 1 1 100%; display: flex; justify-content: flex-end; gap: 8px; align-items: center; }
+.sob-thread .bud-quiet-btn { margin-left: 0; }
+.sob-part-name-edit { display: block; margin-bottom: 10px; }
 .sob-doors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .sob-doors .bud-quiet-btn { display: inline-flex; align-items: center; gap: 6px; }
 .sob-doors svg { width: 14px; height: 14px; }
@@ -291,8 +318,38 @@ html[data-figs="lead"] .sob-cell:last-child b { font-size: 1.22rem; font-weight:
 .sob-restore .arch-acts { margin-top: 8px; }
 
 /* ——— 1.3.962: el sobre bajo su categoría ——— */
-.sob-mode { display: inline-flex; border: 1px solid color-mix(in srgb, var(--bud) 45%, transparent); border-radius: 9px; overflow: hidden; }
-.sob-mode button { padding: .45rem .9rem; cursor: pointer; font: inherit; font-size: .9rem; font-weight: 600; color: var(--muted, #57534e); background: transparent; border: 0; min-height: 40px; }
+/* EL MODO, A TODO EL ANCHO Y POR LA MITAD (Oscar, 2026-12-24):
+   el control se quedaba corto a la izquierda, medido por su
+   texto, con todo el lado derecho de la fila vacío. Ahora
+   llena la fila y se parte en dos mitades exactas, como la
+   selección de moneda. */
+.sob-mode { display: grid; grid-template-columns: 1fr 1fr; width: 100%; border: 1px solid color-mix(in srgb, var(--bud) 45%, transparent); border-radius: 9px; overflow: hidden; }
+.sob-mode button { padding: .45rem .9rem; text-align: center; cursor: pointer; font: inherit; font-size: .9rem; font-weight: 600; color: var(--muted, #57534e); background: transparent; border: 0; min-height: 40px; }
+.sob-mode button + button { border-left: 1px solid color-mix(in srgb, var(--bud) 30%, transparent); }
+/* LA VENTANA DE LOS DOS MODOS (Oscar, 2026-12-24): el dibujo
+   que enseña qué es contar por su total y qué es por tipos,
+   tras el icono de ayuda del rótulo, sin selección marcada.
+   El ejemplo es el del Manual — Vacaciones, $1,000 — para
+   que la app enseñe una sola figura en todas partes. */
+.sob-modes { background: var(--surface, #fff); color: var(--fg); width: min(360px, 94vw); max-height: 92dvh; overflow-y: auto; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--fg) 22%, transparent); box-shadow: 0 18px 50px rgba(0, 0, 0, .5); padding: 14px; }
+.sob-modes-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.sob-modes-head strong { flex: 1; font-size: 1rem; }
+.sob-modes-ico { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: var(--bud); background: color-mix(in srgb, var(--bud) 13%, transparent); border: 1px solid color-mix(in srgb, var(--bud) 38%, transparent); }
+.sob-modes-ico svg { width: 18px; height: 18px; }
+.sob-modes-plan { margin: 0 0 10px; font-size: .86rem; color: var(--muted); line-height: 1.4; }
+.sob-modes-panel { border: 1px solid var(--line, rgba(127, 127, 127, .3)); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+.sob-modes-t { display: block; font-weight: 700; font-size: .92rem; margin-bottom: 8px; }
+.sob-modes-panel p { margin: 8px 0 0; font-size: .84rem; color: var(--muted); line-height: 1.4; }
+.sob-modes-bar { display: block; height: 10px; border-radius: 999px; background: color-mix(in srgb, var(--fg) 12%, transparent); overflow: hidden; }
+.sob-modes-bar i { display: block; height: 100%; border-radius: 999px; background: var(--bud); }
+.sob-modes-row { display: grid; grid-template-columns: 108px 1fr; align-items: center; gap: 10px; margin-top: 6px; font-size: .82rem; }
+.sob-modes-acts { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 2px; }
+.sob-modes-acts .bud-chip-cta { min-height: 40px; padding-left: 18px; padding-right: 18px; }
+/* EL ICONO DE AYUDA TRAS EL RÓTULO DEL MODO (Oscar, 2026-12-24):
+   la misma «?» pequeña de la casa, en la línea del rótulo. */
+.sob-mode-head { display: flex; align-items: center; gap: 6px; }
+.sob-modes-btn { flex: none; width: 20px; height: 20px; min-height: 20px; display: grid; place-items: center; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; }
+.sob-modes-btn svg { width: 15px; height: 15px; }
 .sob-mode button.is-on { color: var(--bud); background: color-mix(in srgb, var(--bud) 14%, transparent); }
 .sob-newcat { display: grid; gap: 8px; margin-top: 8px; }
 /* La cabecera de la categoría, en el formato de la casa

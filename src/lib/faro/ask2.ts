@@ -24804,7 +24804,7 @@ function presupuestoAnswer(c: Ctx, folded: string): BankResult | null {
    * donde sus gemelas con «tope» y «budget» firmaban. La palabra
    * entra con su borde: «cap» suelta, nunca dentro de otra
    * («capacidad» no es un tope). */
-  if (!/(presupuest|budget|\btope\b|\btopes\b|\bcaps?\b)/.test(folded)) return null;
+  if (!/(presupuest|estimaci|budget|estimat|\btope\b|\btopes\b|\bcaps?\b)/.test(folded)) return null;
   /* OLA 650 (examen sellado, clase de abstenciones): TRES
    * MARCOS QUE NO SON LA LECTURA DE MIS TOPES. El presupuesto
    * DEL GOBIERNO es un dato del mundo y recibía mi lista de
@@ -24818,7 +24818,7 @@ function presupuestoAnswer(c: Ctx, folded: string): BankResult | null {
    * Estructura, no de esta familia. */
   if (/(del gobierno|del estado|del pais|government)/.test(folded)) return null;
   if (namedMonthNotCurrent(folded, c.key) !== null) return null;
-  if (/(?:^|[¿¡]\s*)(ponme|pone|pon|fijame|fija|fijar|crea|crear|agrega|set|put|create|add)\b[^?]{0,30}(tope|presupuesto|budget|\bcap\b)/.test(folded)) return null;
+  if (/(?:^|[¿¡]\s*)(ponme|pone|pon|fijame|fija|fijar|crea|crear|agrega|set|put|create|add)\b[^?]{0,30}(tope|presupuesto|estimacion|budget|estimate|\bcap\b)/.test(folded)) return null;
   const figs = budgetFigures(c.state, c.key);
   const hit = filterHitOf(c, folded);
   const fm = (minor: number, cur: Currency) => formatMoney(minor, cur, c.lang);
@@ -24849,8 +24849,8 @@ function presupuestoAnswer(c: Ctx, folded: string): BankResult | null {
   const figVerdict = (f: BudgetFigure): string => {
     const label = c.names.cat(f.cat.id);
     return f.over
-      ? L(c.lang, `Te pasaste de tu presupuesto de ${label}: llevas ${fm(f.spentMinor, f.capCurrency)} de ${fm(f.capMinor, f.capCurrency)} este mes — pasado por ${fm(f.overMinor, f.capCurrency)}.`, `You're over your ${label} budget: you've spent ${fm(f.spentMinor, f.capCurrency)} of ${fm(f.capMinor, f.capCurrency)} this month — over by ${fm(f.overMinor, f.capCurrency)}.`)
-      : L(c.lang, `De tu presupuesto de ${label} te quedan ${fm(f.leftMinor, f.capCurrency)}: llevas ${fm(f.spentMinor, f.capCurrency)} de ${fm(f.capMinor, f.capCurrency)} este mes.`, `You have ${fm(f.leftMinor, f.capCurrency)} left of your ${label} budget: you've spent ${fm(f.spentMinor, f.capCurrency)} of ${fm(f.capMinor, f.capCurrency)} this month.`);
+      ? L(c.lang, `Te pasaste de tu estimación de ${label}: llevas ${fm(f.spentMinor, f.capCurrency)} de ${fm(f.capMinor, f.capCurrency)} este mes — pasado por ${fm(f.overMinor, f.capCurrency)}.`, `You're over your ${label} estimate: you've spent ${fm(f.spentMinor, f.capCurrency)} of ${fm(f.capMinor, f.capCurrency)} this month — over by ${fm(f.overMinor, f.capCurrency)}.`)
+      : L(c.lang, `De tu estimación de ${label} te quedan ${fm(f.leftMinor, f.capCurrency)}: llevas ${fm(f.spentMinor, f.capCurrency)} de ${fm(f.capMinor, f.capCurrency)} este mes.`, `You have ${fm(f.leftMinor, f.capCurrency)} left of your ${label} estimate: you've spent ${fm(f.spentMinor, f.capCurrency)} of ${fm(f.capMinor, f.capCurrency)} this month.`);
   };
   const figPiece = (f: BudgetFigure): { label: string; minor: number } | null => {
     if (f.capCurrency === c.display) return { label: c.names.cat(f.cat.id), minor: f.spentMinor };
@@ -24875,7 +24875,7 @@ function presupuestoAnswer(c: Ctx, folded: string): BankResult | null {
     const label = hit?.desc ? hit.desc.label : c.names.cat(namedCat.id);
     return {
       kind: "answer", family: "presupuesto",
-      verdict: L(c.lang, `No tienes presupuesto fijado para ${label}: tu libro no guarda ningún tope todavía. Lo que sí consta: llevas ${c.money(sum)} en ${label} este mes.`, `You have no budget set for ${label}: your book doesn't keep any cap yet. What is recorded: you've spent ${c.money(sum)} on ${label} this month.`),
+      verdict: L(c.lang, `No tienes estimación fijada para ${label}: tu libro no guarda ningún tope todavía. Lo que sí consta: llevas ${c.money(sum)} en ${label} este mes.`, `You have no estimate set for ${label}: your book doesn't keep any cap yet. What is recorded: you've spent ${c.money(sum)} on ${label} this month.`),
       pieces: sum > 0 ? [{ label, minor: sum }] : [],
       note: L(c.lang, "El dato que falta es el tope: hoy el libro no lo guarda en ninguna categoría.", "The missing datum is the cap: today the book doesn't keep one for any category."),
       source: ["libros.lineas"], lines: hit ? monthLines.filter(hit.fn).length : 0,
@@ -24914,7 +24914,7 @@ function presupuestoAnswer(c: Ctx, folded: string): BankResult | null {
       const label = hit.desc.label;
       return {
         kind: "answer", family: "presupuesto",
-        verdict: L(c.lang, `No tienes presupuesto fijado para ${label}: tu libro no guarda ningún tope todavía. Lo que sí consta: llevas ${c.money(sum)} en ${label} este mes.`, `You have no budget set for ${label}: your book doesn't keep any cap yet. What is recorded: you've spent ${c.money(sum)} on ${label} this month.`),
+        verdict: L(c.lang, `No tienes estimación fijada para ${label}: tu libro no guarda ningún tope todavía. Lo que sí consta: llevas ${c.money(sum)} en ${label} este mes.`, `You have no estimate set for ${label}: your book doesn't keep any cap yet. What is recorded: you've spent ${c.money(sum)} on ${label} this month.`),
         pieces: sum > 0 ? [{ label, minor: sum }] : [],
         note: L(c.lang, "El dato que falta es el tope: hoy el libro no lo guarda en ninguna categoría.", "The missing datum is the cap: today the book doesn't keep one for any category."),
         source: ["libros.lineas"], lines: monthLines.filter(hit.fn).length,
@@ -24924,7 +24924,7 @@ function presupuestoAnswer(c: Ctx, folded: string): BankResult | null {
   if (!figs.length) {
     return {
       kind: "answer", family: "presupuesto",
-      verdict: L(c.lang, "No tienes presupuesto fijado: tu libro no guarda ningún tope todavía — ni por categoría ni para el mes.", "You have no budget set: your book doesn't keep any cap yet — not per category and not for the month."),
+      verdict: L(c.lang, "No tienes estimación fijada: tu libro no guarda ningún tope todavía — ni por categoría ni para el mes.", "You have no estimate set: your book doesn't keep any cap yet — not per category and not for the month."),
       pieces: [],
       note: L(c.lang, "El dato que falta es el tope: hoy el libro no lo guarda en ninguna categoría.", "The missing datum is the cap: today the book doesn't keep one for any category."),
       source: ["libros.lineas"], lines: 0,
@@ -24939,7 +24939,7 @@ function presupuestoAnswer(c: Ctx, folded: string): BankResult | null {
     if (!overs.length) {
       return {
         kind: "answer", family: "presupuesto",
-        verdict: L(c.lang, `No te has pasado de ningún presupuesto este mes: ${figs.map((f) => `en ${c.names.cat(f.cat.id)} te quedan ${fm(f.leftMinor, f.capCurrency)}`).join("; ")}.`, `You haven't gone over any budget this month: ${figs.map((f) => `${c.names.cat(f.cat.id)} has ${fm(f.leftMinor, f.capCurrency)} left`).join("; ")}.`),
+        verdict: L(c.lang, `No te has pasado de ninguna estimación este mes: ${figs.map((f) => `en ${c.names.cat(f.cat.id)} te quedan ${fm(f.leftMinor, f.capCurrency)}`).join("; ")}.`, `You haven't gone over any estimate this month: ${figs.map((f) => `${c.names.cat(f.cat.id)} has ${fm(f.leftMinor, f.capCurrency)} left`).join("; ")}.`),
         pieces, note: null, source: ["libros.lineas"], lines: 0,
       };
     }
@@ -24952,7 +24952,7 @@ function presupuestoAnswer(c: Ctx, folded: string): BankResult | null {
   }
   return {
     kind: "answer", family: "presupuesto",
-    verdict: L(c.lang, `Tienes ${figs.length === 1 ? "un presupuesto fijado" : `${figs.length} presupuestos fijados`}: ${figs.map((f) => f.over ? `${c.names.cat(f.cat.id)} va pasado por ${fm(f.overMinor, f.capCurrency)}` : `a ${c.names.cat(f.cat.id)} le quedan ${fm(f.leftMinor, f.capCurrency)}`).join("; ")}.`, `You have ${figs.length === 1 ? "one budget set" : `${figs.length} budgets set`}: ${figs.map((f) => f.over ? `${c.names.cat(f.cat.id)} is over by ${fm(f.overMinor, f.capCurrency)}` : `${c.names.cat(f.cat.id)} has ${fm(f.leftMinor, f.capCurrency)} left`).join("; ")}.`),
+    verdict: L(c.lang, `Tienes ${figs.length === 1 ? "una estimación fijada" : `${figs.length} estimaciones fijadas`}: ${figs.map((f) => f.over ? `${c.names.cat(f.cat.id)} va pasado por ${fm(f.overMinor, f.capCurrency)}` : `a ${c.names.cat(f.cat.id)} le quedan ${fm(f.leftMinor, f.capCurrency)}`).join("; ")}.`, `You have ${figs.length === 1 ? "one estimate set" : `${figs.length} estimates set`}: ${figs.map((f) => f.over ? `${c.names.cat(f.cat.id)} is over by ${fm(f.overMinor, f.capCurrency)}` : `${c.names.cat(f.cat.id)} has ${fm(f.leftMinor, f.capCurrency)} left`).join("; ")}.`),
     pieces, note: null, source: ["libros.lineas"], lines: 0,
   };
 }

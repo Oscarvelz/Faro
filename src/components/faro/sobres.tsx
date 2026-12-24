@@ -1,7 +1,6 @@
-import { dateFmt } from "@/lib/faro/datefmt";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  Archive, ArrowLeftRight, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, History, Lightbulb, Pencil, Plus, RotateCcw, Split, Trash2, X,
+  Archive, ArrowLeftRight, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, History, Lightbulb, Pencil, Plus, RotateCcw, Split, Trash2, X,
 } from "lucide-react";
 import { useFaro } from "./provider";
 import { Hint } from "./hint";
@@ -61,7 +60,7 @@ const addDays = (iso: string, n: number): string => {
 const daysBetween = (a: string, b: string): number =>
   Math.round((Date.parse(`${b}T12:00:00`) - Date.parse(`${a}T12:00:00`)) / 86400000);
 const fmtDay = (lang: string, iso: string): string =>
-  dateFmt(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" }).format(new Date(`${iso.slice(0, 10)}T12:00:00`)).replace(".", "");
+  new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" }).format(new Date(`${iso.slice(0, 10)}T12:00:00`)).replace(".", "");
 const fmtRange = (lang: string, from: string, to: string): string =>
   from === to ? fmtDay(lang, from) : `${fmtDay(lang, from)} – ${fmtDay(lang, to)}`;
 /* ---------- el calendario de la casa ----------
@@ -81,7 +80,7 @@ export function SobDateField({ value, onChange, anchor }: { value: string; onCha
     ...Array.from({ length: lead }, () => null),
     ...Array.from({ length: daysInMonth }, (_, i) => `${cursor}-${pad2(i + 1)}`),
   ];
-  const monthName = dateFmt(lang === "en" ? "en-US" : "es-NI", { month: "long", year: "numeric" }).format(new Date(`${cursor}-01T12:00:00`));
+  const monthName = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-NI", { month: "long", year: "numeric" }).format(new Date(`${cursor}-01T12:00:00`));
   const move = (d: number) => {
     const dt = new Date(cy, cm - 1 + d, 1);
     setCursor(`${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}`);
@@ -254,6 +253,15 @@ export function CambiosFold({ state, env, lang }: { state: LedgerState; env: Env
   );
 }
 
+/* EL TOPE DEL PLAN (Oscar, 2026-12-23): 10 tipos por plan y
+ * 10 clases por tipo. No es una jaula: es el punto donde el
+ * desglose deja de leerse. Al llegar, la puerta de añadir se
+ * retira y en su lugar la recomendación: al tope de tipos,
+ * desglosar con clases; al tope de clases, un plan nuevo. El
+ * Manual lo dice en voz alta, junto a «Dos pisos y no más». */
+export const MAX_PARTS = 10;
+export const MAX_SUBS = 10;
+
 /* ---------- la pantalla de crear: una sola visita ---------- */
 
 type PartDraft = { id: string; name: string; amount: string; tie?: EnvelopeTie; originSpent?: number | null; subs?: EnvelopeSub[] };
@@ -266,7 +274,7 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
    * sobre vivo y guarda sus cambios con sus eventos. */
   editing?: Envelope;
 }) {
-  const { session, lang, names, commit, confirm } = useFaro();
+  const { session, lang, names, commit, confirm, openManual } = useFaro();
   const state = session?.ledger ?? null;
   const today = todayIso();
   const base = useMemo(() => {
@@ -298,6 +306,15 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
     !!e?.categoryId && e.parts.length === 1 && e.parts[0].tie?.kind === "cat" && e.parts[0].tie.categoryId === e.categoryId;
   const [catId, setCatId] = useState(editing?.categoryId ?? base?.categoryId ?? "");
   const [mode, setMode] = useState<"total" | "partes">(esTotalDe(editing ?? base) || (!editing && !base) ? "total" : "partes");
+  /* EL DIAGRAMA DE LOS DOS MODOS, TRAS EL ICONO DE AYUDA
+   * (Oscar, 2026-12-24, su forma final de esa noche): el icono
+   * pequeño tras el rótulo «Cómo cuenta el plan» abre la
+   * ventana del dibujo — los dos modos explicados en figura,
+   * SIN selección marcada: solo dice qué significa cada
+   * selección de abajo — y la ventana lleva su puerta al
+   * Manual. Su primera forma (salir sola una vez al día al
+   * elegir un modo) quedó sustituida por esta la misma noche. */
+  const [modesOpen, setModesOpen] = useState(false);
   const [newCatOpen, setNewCatOpen] = useState(false);
   const [newCatName, setNewCatName] = useState("");
   const [newCatGroup, setNewCatGroup] = useState<"fixed" | "variable">("variable");
@@ -437,8 +454,11 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
             )}
           </div>
           <div className="label">
-            <span className="lab-head">{L(lang, "Cómo lo sigue", "How it follows it")}</span>
-            <span className="sob-mode" role="group" aria-label={L(lang, "Cómo lo sigue", "How it follows it")}>
+            <span className="sob-mode-head">
+              <span className="lab-head">{L(lang, "Cómo cuenta el plan", "How the plan counts it")}</span>
+              <button type="button" className="ftip-btn sob-modes-btn" data-anchor="sobre-modos-door" aria-label={L(lang, "Qué significa cada modo, en un dibujo", "What each mode means, in a drawing")} onClick={() => setModesOpen(true)}><CircleHelp aria-hidden /></button>
+            </span>
+            <span className="sob-mode" role="group" aria-label={L(lang, "Cómo cuenta el plan", "How the plan counts it")}>
               <button type="button" data-anchor="sobre-mode-total" className={mode === "total" ? "is-on" : ""} onClick={() => setMode("total")}>{L(lang, "El total", "The total")}</button>
               <button type="button" data-anchor="sobre-mode-partes" className={mode === "partes" ? "is-on" : ""} onClick={() => setMode("partes")}>{L(lang, "Por tipos", "By types")}</button>
             </span>
@@ -510,9 +530,13 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
                 ) : null}
               </div>
             ))}
+            {parts.length >= MAX_PARTS ? (
+              <span className="sob-cap-note" data-anchor="sobre-cap-types-sheet"><Lightbulb aria-hidden />{L(lang, "Ya son 10 tipos, el máximo de un plan. Para desglosar más, crea clases dentro de un tipo.", "That is 10 types, a plan's most. To break down further, create classes inside a type.")}</span>
+            ) : (
             <button type="button" className="sob-add-line" data-anchor="sobre-add-part" onClick={() => setParts((ps) => [...ps, { id: newEnvelopeId(), name: "", amount: "" }])}>
               <Plus aria-hidden />{L(lang, "Añadir otro tipo", "Add another type")}
             </button>
+            )}
           </div>
           ) : null}
           {fenceMsg ? <p className="sob-warn">{fenceMsg}</p> : null}
@@ -531,6 +555,34 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
           </button>
         </div>
       </div>
+      {modesOpen ? (
+        <div className="sob-scrim" role="presentation" onClick={() => setModesOpen(false)}>
+          <div className="sob-modes" role="dialog" aria-modal="true" data-anchor="sobre-modos" onClick={(e) => e.stopPropagation()}>
+            <div className="sob-modes-head">
+              <span className="sob-modes-ico"><Split aria-hidden /></span>
+              <strong>{L(lang, "Dos maneras de contar", "Two ways to count")}</strong>
+              <button type="button" className="sob-x" aria-label={L(lang, "Cerrar", "Close")} onClick={() => setModesOpen(false)}><X aria-hidden /></button>
+            </div>
+            <p className="sob-modes-plan">{L(lang, "Un plan «Vacaciones» de $1,000 sobre la categoría Viajes, de las dos maneras:", "A $1,000 “Vacation” plan on the Travel category, both ways:")}</p>
+            <div className="sob-modes-panel">
+              <span className="sob-modes-t">{L(lang, "Por su total", "By its total")}</span>
+              <span className="sob-modes-bar"><i style={{ width: "72%" }} /></span>
+              <p>{L(lang, "Cuenta todo el gasto de la categoría entre las fechas, sin desglose.", "It counts all of the category's spending between the dates, with no breakdown.")}</p>
+            </div>
+            <div className="sob-modes-panel">
+              <span className="sob-modes-t">{L(lang, "Por tipos", "By types")}</span>
+              <span className="sob-modes-row"><span>{L(lang, "Comida", "Food")} · $400</span><span className="sob-modes-bar"><i style={{ width: "40%" }} /></span></span>
+              <span className="sob-modes-row"><span>{L(lang, "Hotel", "Hotel")} · $300</span><span className="sob-modes-bar"><i style={{ width: "30%" }} /></span></span>
+              <span className="sob-modes-row"><span>{L(lang, "Gustos", "Treats")} · $300</span><span className="sob-modes-bar"><i style={{ width: "30%" }} /></span></span>
+              <p>{L(lang, "Cada tipo cuenta su parte, y el plan suma sus tipos.", "Each type counts its share, and the plan adds up its types.")}</p>
+            </div>
+            <div className="sob-modes-acts">
+              <button type="button" className="hint-more" data-anchor="sobre-modos-manual" onClick={() => { setModesOpen(false); openManual("sobres"); }}>{L(lang, "Más en el manual →", "More in the manual →")}</button>
+              <button type="button" className="bud-chip-cta" data-anchor="sobre-modos-ok" onClick={() => setModesOpen(false)}>{L(lang, "Entendido", "Got it")}</button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -648,6 +700,24 @@ function PartRow({ state, env, pf, lang, names, expanded, onToggle }: {
   const [subName, setSubName] = useState("");
   const [subAmt, setSubAmt] = useState("");
   const [subTie, setSubTie] = useState<EnvelopeTie | undefined>(undefined);
+  /* EL HILO DE LA CLASE (Oscar, 2026-12-23): el formulario de la
+   * clase nueva cuelga del tipo por su hilo, fuera del cuerpo de
+   * edición; y el nombre del tipo se edita en su cuerpo, con su
+   * borrador sincronizado al nombre guardado. */
+  const [addingSub, setAddingSub] = useState(false);
+  const [nameDraft, setNameDraft] = useState(part.name);
+  const [nameSeen, setNameSeen] = useState(part.name);
+  if (part.name !== nameSeen) { setNameSeen(part.name); setNameDraft(part.name); }
+  const savePartName = () => {
+    const nm = nameDraft.trim();
+    if (!nm) { setNameDraft(part.name); return; }
+    if (nm === part.name) return;
+    patchEnv(
+      (e) => ({ ...e, parts: e.parts.map((p) => (p.id === part.id ? { ...p, name: nm } : p)) }),
+      makeEvent(env, "renamed", { at: today, partId: part.id, partName: nm, fromName: part.name, toName: nm }),
+      nm,
+    );
+  };
   const patchEnv = (fn: (e: Envelope) => Envelope, ev: EnvelopeEvent | null, label: string) =>
     commit((s) => ({
       ...s,
@@ -673,6 +743,7 @@ function PartRow({ state, env, pf, lang, names, expanded, onToggle }: {
     const nm = subName.trim() || (subTie ? (subTie.kind === "cat" ? names.cat(subTie.categoryId) : names.sub(subTie.subId)) : "");
     const minor = parseAmount(subAmt) ?? 0;
     if (!nm || minor <= 0) return;
+    if (part.subs.length >= MAX_SUBS) return;
     const sub = { id: newEnvelopeId(), name: nm, amountMinor: minor, tie: subTie };
     patchEnv(
       (e) => ({ ...e, parts: e.parts.map((p) => (p.id === part.id ? { ...p, subs: [...p.subs, sub] } : p)) }),
@@ -810,13 +881,45 @@ function PartRow({ state, env, pf, lang, names, expanded, onToggle }: {
       )}
       {expanded ? (
         <div className="sob-part-body">
-          {/* EL ENVOLTORIO DEL TIPO ABIERTO (Oscar, 2026-12-20):
-              cada zona con su borde, para que se vea dónde termina
-              qué. La lista de clases y su resto viven en UNA bandeja
-              (el resto es el pie de la lista, no una caja suelta
-              entre la lista y el formulario); el formulario de la
-              clase nueva lleva la suya; la atadura y las acciones
-              cierran, cada una en su sitio. */}
+          {/* EL TIPO ABIERTO ES SU EDICIÓN (Oscar, 2026-12-23):
+              tocar un tipo abre la edición de ese tipo — su nombre,
+              su atadura y sus acciones — y no el menú de clases.
+              Debajo va su desglose en UNA bandeja (el resto es el
+              pie de la lista, no una caja suelta). La clase nueva
+              ya no nace dentro del tipo como una muñeca rusa: nace
+              en el hilo que cuelga del tipo, fuera de este cuerpo.
+              (El envoltorio por zonas es de Oscar, 2026-12-20.) */}
+          <label className="label sob-part-name-edit">
+            <span className="lab-head">{L(lang, "Nombre del tipo", "Type name")}</span>
+            <input
+              className="field" value={nameDraft}
+              onChange={(e) => setNameDraft(e.target.value)}
+              onBlur={savePartName}
+              onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }}
+            />
+          </label>
+          <div className="sob-part-tie-edit">
+            <span className="lab-head">{L(lang, "Atadura del tipo", "The type's tie")}</span>
+            <TiePick
+              state={state} lang={lang} names={names} value={part.tie}
+              onChange={(tie) => patchEnv(
+                (e) => ({ ...e, parts: e.parts.map((p) => (p.id === part.id ? { ...p, tie } : p)) }),
+                makeEvent(env, "tie", { at: today, partId: part.id, partName: part.name }),
+                part.name,
+              )}
+              range={{ from: env.from, to: env.to, envelopeId: env.id }}
+              selfEnvelopeId={env.id} selfPartId={part.id}
+              envCurrency={env.currency}
+            />
+          </div>
+          <div className="sob-part-actions">
+            {/* SOLO EL VERBO (Oscar, 2026-12-23): «Mover» y «Quitar»
+                a secas — las ventanas de cada acción ya dicen que
+                es el tipo lo que se mueve o se quita; repetirlo
+                aquí sobra. */}
+            <button type="button" className="sob-move" onClick={() => setMovePick(true)}><ArrowLeftRight aria-hidden />{L(lang, "Mover", "Move")}</button>
+            <button type="button" className="sob-remove" onClick={removePart}><Trash2 aria-hidden />{L(lang, "Quitar", "Remove")}</button>
+          </div>
           <div className="sob-subs">
           {pf.subs.map((sf) => (
             <div key={sf.sub.id} className="sob-sub-row">
@@ -844,6 +947,16 @@ function PartRow({ state, env, pf, lang, names, expanded, onToggle }: {
             <b className="num">{pf.unassignedMinor >= 0 ? formatMoney(pf.unassignedMinor, env.currency, lang) : `${L(lang, "de más por", "over by")} ${formatMoney(-pf.unassignedMinor, env.currency, lang)}`}</b>
           </div>
           </div>
+        </div>
+      ) : null}
+      {/* EL HILO DE LA CLASE (Oscar, 2026-12-23): del tipo cuelga
+          un hilito y debajo, separado, vive la puerta «Añadir
+          clase» con su formulario. La clase ya no nace escondida
+          dentro de la edición del tipo. Al abrir el formulario con
+          el tipo cerrado, el tipo se abre: la clase nueva cae en
+          su bandeja, a la vista. */}
+      <div className="sob-thread">
+        {addingSub ? (
           <div className="sob-add-sub">
             <input className="field sob-add-name" value={subName} onChange={(e) => setSubName(e.target.value)} placeholder={L(lang, "Nueva clase", "New class")} />
             <input className="field num sob-add-amt" inputMode="decimal" value={subAmt} onChange={(e) => setSubAmt(e.target.value)} placeholder="0.00" />
@@ -855,28 +968,19 @@ function PartRow({ state, env, pf, lang, names, expanded, onToggle }: {
               envCurrency={env.currency}
               onSuggest={(minor) => setSubAmt(String(minor / 100))}
             />
-            <button type="button" className="bud-quiet-btn" data-anchor="sobre-add-sub" onClick={addSub}>{L(lang, "Añadir", "Add")}</button>
+            <span className="sob-thread-acts">
+              <button type="button" className="bud-quiet-btn" onClick={() => setAddingSub(false)}>{L(lang, "Cancelar", "Cancel")}</button>
+              <button type="button" className="bud-chip-cta" data-anchor="sobre-add-sub" onClick={addSub}>{L(lang, "Añadir", "Add")}</button>
+            </span>
           </div>
-          <div className="sob-part-tie-edit">
-            <span className="lab-head">{L(lang, "Atadura del tipo", "The type's tie")}</span>
-            <TiePick
-              state={state} lang={lang} names={names} value={part.tie}
-              onChange={(tie) => patchEnv(
-                (e) => ({ ...e, parts: e.parts.map((p) => (p.id === part.id ? { ...p, tie } : p)) }),
-                makeEvent(env, "tie", { at: today, partId: part.id, partName: part.name }),
-                part.name,
-              )}
-              range={{ from: env.from, to: env.to, envelopeId: env.id }}
-              selfEnvelopeId={env.id} selfPartId={part.id}
-              envCurrency={env.currency}
-            />
-          </div>
-          <div className="sob-part-actions">
-            <button type="button" className="sob-move" onClick={() => setMovePick(true)}><ArrowLeftRight aria-hidden />{L(lang, "Mover el tipo", "Move the type")}</button>
-            <button type="button" className="sob-remove" onClick={removePart}><Trash2 aria-hidden />{L(lang, "Quitar el tipo", "Remove the type")}</button>
-          </div>
-        </div>
-      ) : null}
+        ) : part.subs.length >= MAX_SUBS ? (
+          <span className="sob-cap-note" data-anchor="sobre-cap-classes"><Lightbulb aria-hidden />{L(lang, "Ya son 10 clases, el máximo de un tipo. Para seguir desglosando, crea un plan nuevo.", "That is 10 classes, a type's most. To keep breaking down, create a new plan.")}</span>
+        ) : (
+          <button type="button" className="sob-thread-door" data-anchor="sobre-add-sub-door" onClick={() => { setAddingSub(true); if (!expanded) onToggle(); }}>
+            <Plus aria-hidden />{L(lang, "Añadir clase", "Add a class")}
+          </button>
+        )}
+      </div>
       {movePick ? (
         <PickSheet
           test="sobre-move-cat"
@@ -1036,6 +1140,7 @@ export function SobreCard({ env }: { env: Envelope }) {
     const nm = npName.trim() || (npTie ? (npTie.kind === "cat" ? names.cat(npTie.categoryId) : names.sub(npTie.subId)) : "");
     const minor = parseAmount(npAmt) ?? 0;
     if (!nm || minor <= 0) return;
+    if (env.parts.length >= MAX_PARTS) return;
     const part: EnvelopePart = { id: newEnvelopeId(), name: nm, amountMinor: minor, tie: npTie, subs: [] };
     patchEnv(
       (e) => ({ ...e, parts: [...e.parts, part] }),
@@ -1152,6 +1257,8 @@ export function SobreCard({ env }: { env: Envelope }) {
             <button type="button" className="bud-chip-cta" data-anchor="sobre-add-part-save" onClick={addPart}>{L(lang, "Añadir", "Add")}</button>
           </div>
         </div>
+      ) : env.parts.length >= MAX_PARTS ? (
+        <span className="sob-cap-note" data-anchor="sobre-cap-types"><Lightbulb aria-hidden />{L(lang, "Ya son 10 tipos, el máximo de un plan. Para desglosar más, crea clases dentro de un tipo.", "That is 10 types, a plan's most. To break down further, create classes inside a type.")}</span>
       ) : (
         <button type="button" className="sob-add-line" data-anchor="sobre-add-part-door" onClick={() => setAddingPart(true)}>
           <Plus aria-hidden />{L(lang, "Añadir un tipo", "Add a type")}

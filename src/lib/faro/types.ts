@@ -644,6 +644,16 @@ export type Settings = {
    * en Ajustes (asiento settings.wait-time, Ritmo); la lista, en el
    * Asesor (advisor.waitlist, Esencial). */
   waitHours?: number;
+  /** EL ORDEN MANUAL DE LA FICHA (Oscar, 2026-12-23): los ids en el
+   * orden que la persona puso con el icono de orden de cada cabecera
+   * de grupo de la ficha de Presupuestos — budgetOrder para las
+   * estimaciones (ids de categoría) y planOrder para los planes (ids
+   * de sobre). Cada grupo se ordena por su lado. Ausente = el orden
+   * de entrada. Los pasados de su tope mandan sobre este orden: van
+   * primero siempre, y al dejar de estar pasados (si el tope sube)
+   * vuelven solos a su lugar de aquí. */
+  budgetOrder?: string[];
+  planOrder?: string[];
   savingsGoalPct: number;
   /** La postura ante la naturaleza de los fondos NUEVOS (modelo de ahorros, 1.3.288):
    *  "ask" = preguntar en cada fondo; "balance" = todo nace como parte del saldo;

@@ -549,8 +549,44 @@ html:is([data-theme="oscuro"], [data-theme="oled"], [data-theme="naturaleza"], [
    esta familia en todo el archivo (bolsillos, palanca, segmentos, barras
    de los libros) — pesa 560: presente sin gritar. */
 .save-tools strong { font-weight: 560; }
-.save-more { position: relative; display: grid; gap: 8px; margin: 8px 2px 2px; padding: 14px 12px 12px; border-radius: 24px; border: 1px solid color-mix(in oklab, white 30%, var(--line)); background: linear-gradient(180deg, color-mix(in oklab, white 12%, var(--surface)), var(--surface) 84px); box-shadow: inset 0 1px 0 color-mix(in oklab, white 46%, transparent); overflow: visible; animation: shop-from-gear .42s cubic-bezier(.16, 1, .3, 1); }
+/* LAS ESQUINAS DE LA FAMILIA (Oscar, 2026-12-23): «Tus cuentas»
+   deja la pastilla (24px en una barra de 64 se leía redonda) y toma
+   las esquinas de los bolsillos Meta, Retiro y Emergencia: 14px. */
+.save-more { position: relative; display: grid; gap: 8px; margin: 8px 2px 2px; padding: 14px 12px 12px; border-radius: 14px; border: 1px solid color-mix(in oklab, white 30%, var(--line)); background: linear-gradient(180deg, color-mix(in oklab, white 12%, var(--surface)), var(--surface) 84px); box-shadow: inset 0 1px 0 color-mix(in oklab, white 46%, transparent); overflow: visible; animation: shop-from-gear .42s cubic-bezier(.16, 1, .3, 1); }
 .save-more.is-folded { cursor: pointer; }
+/* LA PLACA DE «TUS CUENTAS» (Oscar, 2026-12-23): su icono propio,
+   la bóveda, en el tinte de su familia de Ahorro y al tamaño de
+   las placas vecinas; su cabeza se centra para recibirla. */
+/* A LA IMAGEN DE LA FICHA (Oscar, 2026-12-24, precisión
+   absoluta): la cabeza de «Tus cuentas» toma la geometría
+   entera de la cara de Presupuestos — la placa en el mismo
+   punto (x=40), el mismo ancho de placa (38) y el mismo ancho
+   de placa a texto (11). */
+.save-more .save-ledger-head { align-items: center; justify-content: flex-start; gap: 11px; padding-left: 0; }
+/* EL EJE DEL MÁS (Oscar, 2026-12-24): el monto se corre 5px a
+   la izquierda, para que el número comience donde comienza el
+   botón «+» de la ficha de abajo. */
+.save-more .save-ledger-head > .row { margin-left: auto; padding-right: 5px; }
+/* EL TEXTO EN DOS PISOS (Oscar, 2026-12-23): título y, debajo,
+   el conteo — el mismo look del texto de la ficha de
+   Presupuestos. */
+.save-more-text { display: grid; gap: 1px; min-width: 0; }
+/* EL CONTEO, AL TAMAÑO DE PRESUPUESTOS (Oscar, 2026-12-24): la
+   sub de la ficha corre a .9rem; esta toma el mismo tamaño, un
+   poco más arriba y un poco más a la derecha, pegada al título. */
+.save-more-sub { font-size: .9rem; font-weight: 500; color: var(--muted, #57534e); margin: -3px 0 0 3px; }
+/* EL TÍTULO, UNA PEQUEÑEZA MENOS (Oscar, 2026-12-24): corría a
+   1.15rem y se veía grande; toma el 1.02rem del nombre de la
+   ficha de Presupuestos. */
+.save-more .lab-head { font-size: 1.02rem; }
+/* LA CHINCHETA DE LA ESQUINA (Oscar, 2026-12-24): chiquitita,
+   sentada sobre la esquina de la barra, fuera de la fila. */
+/* EL EJE DEL MÁS (Oscar, 2026-12-24): también esta chincheta
+   se centra sobre el centro del «+» de Presupuestos. */
+.save-more .fold-pin.save-corner-pin { position: absolute; top: -8px; right: 15px; z-index: 2; width: 18px; height: 18px; min-width: 18px; }
+.save-more .fold-pin.save-corner-pin svg { width: 10px; height: 10px; }
+.save-more-plate { flex: none; width: 38px; height: 48px; border-radius: 11px; display: grid; place-items: center; color: var(--sav, #894ed6); background: color-mix(in oklab, var(--sav, #894ed6) 13%, transparent); border: 1px solid color-mix(in oklab, var(--sav, #894ed6) 38%, transparent); }
+.save-more-plate svg { width: 18px; height: 18px; }
 .save-ledger-head.is-tab { cursor: pointer; }
 .vault-corner-pin { position: absolute; top: -8px; right: 10px; z-index: 2; }
 .save-accounts { display: grid; gap: 6px; }
@@ -1536,7 +1572,7 @@ html .save-band.is-records .span-cut { margin-top: 0; }
   .vault-lever-read > div .vault-mark > * { flex: none; white-space: nowrap; }
 }
 html .save-band.is-records .save-ledger,
-html .save-band.is-records .save-more { margin: 0; border-radius: 24px; border: 1px solid color-mix(in oklab, white 30%, var(--line)); background: linear-gradient(180deg, color-mix(in oklab, white 12%, var(--surface)), var(--surface) 84px); box-shadow: inset 0 1px 0 color-mix(in oklab, white 46%, transparent); overflow: hidden; }
+html .save-band.is-records .save-more { margin: 0; border-radius: 14px; border: 1px solid color-mix(in oklab, white 30%, var(--line)); background: linear-gradient(180deg, color-mix(in oklab, white 12%, var(--surface)), var(--surface) 84px); box-shadow: inset 0 1px 0 color-mix(in oklab, white 46%, transparent); overflow: hidden; }
 html .save-band.is-records .save-ledger { border-color: color-mix(in oklab, var(--seg, white) 42%, var(--line)); background: linear-gradient(180deg, color-mix(in oklab, var(--seg, white) 26%, var(--surface)) 0%, color-mix(in oklab, var(--seg, white) 8%, var(--surface)) 46%, var(--surface) 100%); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--seg, white) 38%, transparent); }
 html .save-band.is-records .save-more { overflow: visible; animation: none; }
 html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"], [data-theme="ion"]) .save-band.is-records {
@@ -2299,8 +2335,6 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, .app-frame *::-webkit-scrollba
    skip [inert] or .is-face-away. Older WebViews fall back to display: none. */
 .is-face-away { display: none; }
 @supports (content-visibility: hidden) { .is-face-away { display: block; content-visibility: hidden; } }
-/* A card below the screen waits a few frames to be drawn (late-cards.ts). */
-[data-late] { content-visibility: hidden; contain-intrinsic-block-size: var(--late-h, 360px); }
 
 /* Brand mark: a warm lamp, still. Its breathing, glow pulse, beam sweep
    and name shimmer ran forever on every screen and were frozen on

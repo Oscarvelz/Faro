@@ -50,6 +50,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1040",
+    date: "2026-12-24",
+    level: "grande",
+    topic: "sobres",
+    title: {
+      es: "Planes a tu manera, presupuestos más claros",
+      en: "Plans your way, clearer budgets",
+    },
+    points: {
+      es: [
+        "Ahora puedes crear un plan desde la ficha de Presupuestos de Central, con el botón «+»: eliges entre una estimación sencilla, un tope mensual por categoría, o un plan con nombre, fechas propias y su desglose en tipos y clases.",
+        "Los planes llevan hasta 10 tipos y cada tipo hasta 10 clases; al llegar al tope, Faro te propone el siguiente paso. El Manual explica los planes con un ejemplo dibujado, paso a paso.",
+        "Lo que se pasa de su tope sube al principio de la lista, y en Central puedes ordenar tus estimaciones y tus planes a mano. El Asesor ya entiende y responde también con la palabra «estimación».",
+      ],
+      en: [
+        "You can now create a plan from the Budgets chip on Central, with the «+» button: choose between a simple estimate, a monthly cap per category, or a plan with its own name, dates and a breakdown into types and classes.",
+        "Plans hold up to 10 types and each type up to 10 classes; at the cap, Faro suggests the next step. The Manual explains plans with a drawn example, step by step.",
+        "Anything over its cap rises to the top of the list, and on Central you can order your estimates and your plans by hand. The Advisor now understands and answers with the word “estimate” too.",
+      ],
+    },
+  },
+  {
     version: "1.3.1039",
     date: "2026-12-24",
     level: "menor",
