@@ -8482,3 +8482,120 @@ ninguna pantalla en esta versión, así que su diálogo curado
 vive en el código y no en el paquete; el diálogo que sí
 viaja es el de remover el presupuesto, verificado en los
 bytes vivos.
+
+## 1.3.1035 — LAS HIJAS DE CAMBIO DE FUENTE Y EL SUELDO EN DOS PERIODOS (cuarto corte de la cuenta-origen)
+
+Si preguntas por una fuente y luego cambias a otra
+(«¿y de las ventas?»), o pides dos fuentes por
+separado, el Asesor responde de la fuente nueva con
+su nombre; y el sueldo de los dos últimos periodos se
+compara con los pagos reales: si no hubo aumento, lo
+dice sin inventarlo. Una cura de texto viaja dentro:
+la falta del total del tercer corte decía «ingreso de
+el bono» y ahora sirve «del bono» (filas C0397, C0196,
+C0372). Acta del asiento:
+traslado/integracion/hijas-cambio-fuente/ACTA-ASIENTO-HIJAS-CAMBIO-FUENTE.md.
+Su medida: batería 9 de 9 y par de campo 13 distintas,
+todas ganancia, contra el campo del total recibido.
+
+La composición en Canon fue por fusión de tres vías
+contra el árbol del total recibido, con la copia de
+mi cerca de la 1012 retirada de su ask2 antes de
+fundir (la cerca vive una sola vez); multiconjunto
+exacto y sin conflictos. Grupo de la casa 48 de 48 y
+tipos en cero. Por el fallo de Oscar del 2026-12-23
+(«Que Canon aparte su ola, Tinta salga como 1034 y la
+suya como 1035»), la ola quedó apartada del árbol
+mientras la 1034 de Tinta aterrizaba, y se sentó de
+nuevo sobre la 1034 verificada sin recomponer: los
+archivos que Tinta tocó (el tema del Manual y
+budgets-card.tsx) no se cruzan con esta pieza.
+Declarado de la corrida: el chunk 06 trae un fallo de
+YearCard en modos-ola12 que NO es de esta ola: se
+reproduce idéntico sobre el árbol sin ella (la tarjeta
+del año entró con las olas de Estudio de la 1033) y
+queda asentado como espécimen del árbol vivo, a la
+espera de su frente. Corrida de la casa: 7.875
+pruebas, tipos en cero; los fallos son captura882, la
+frontera de siempre y el espécimen de YearCard
+declarado arriba. Novedades: nota menor con el tema
+del Asesor y la línea del acta.
+
+## 1.3.1036 — LA LIBRETA DEL HILO (Fase 4 de la ruta del estado dictado, cubo 3)
+
+Si dictas un préstamo o un envío y luego preguntas
+por él, el Asesor responde de lo que acabas de
+dictar; y si tu pregunta quedó partida en dos
+mensajes, la junta y la responde. La pieza es la
+libreta de la sesión (src/lib/faro/libreta.ts):
+guarda los actos dictados de la conversación y la
+pregunta que quedó pendiente, con su ley de edad de
+30 minutos atada a la cerca viva desde la 918. Acta
+del asiento:
+traslado/integracion/ruta-estado-dictado/ACTA-ASIENTO-FASE-4.md.
+Su medida: batería 8 de 8 y par de campo A/B de 117
+distintas (18 servidas del acto, 85 de silencio a
+respuesta, 14 variantes nombradas para el par del
+Corredor, 0 respuestas perdidas a falta); la deriva
+sin sesión es cero. La regla (c) se construyó, se
+midió (movía 567 filas) y se retiró en su silla; no
+viaja.
+
+La llegada es trabajo de Canon, declarado en el
+acta: la caja guarda la sesión, la pasa como último
+argumento de la cascada y registra cada turno con
+aplicarTurno tras la respuesta. Por el fallo de la
+casa sobre el punto que el Juez del hielo dejó
+abierto, la frontera de edad se aplica ADEMÁS a la
+entrada del turno, con la marca del turno que llega
+y antes de servir su pregunta: con el orden
+contrario, la primera pregunta tras un silencio
+mayor de 30 minutos se serviría una vez de un acto
+ya muerto. La repetición desde el Historial no
+alimenta la sesión: no es un turno vivo.
+
+Dos enmiendas de Canon, declaradas: (1) el árbol del
+Constructor no trae la capa Casa de las curas de la
+1011 que Canon sienta entre la entrada pública y la
+cascada; el hilo la atraviesa con un parámetro más en
+su firma y en sus dos llamadas, sin tocar su
+comportamiento (la fusión ingenua lo dejaba sin
+enhebrar y la batería del hilo lo cazó). (2) El
+cableado de la caja lleva el comentario del fallo de
+la frontera a la entrada. Grupo de la casa 62 de 62
+y tipos en cero. Corrida de la casa: 7.883 pruebas,
+tipos en cero; los fallos son captura882, la frontera
+de siempre y el espécimen de YearCard declarado en
+la 1035, ninguno de esta pieza. Declarado: la línea
+de la batería nueva cayó tras el bucle en el guion
+de la corrida y el chunk 06 corrió sin ella; la
+batería se corrió aislada sobre la misma copia, 8 de
+8, y el total la incluye. Novedades: nota menor con
+el tema del Asesor y la línea del acta.
+
+## 1.3.1037 — LA FRONTERA A LA ENTRADA (adenda de llegada de la Fase 4)
+
+Lo que el Asesor recuerda de lo que acabas de dictar
+dura lo que dura la conversación: si pasa más de
+media hora en silencio, esa memoria se cierra al
+llegar tu siguiente pregunta y nada se responde de
+un dictado ya viejo. Es la adenda de llegada de la
+Fase 4: tras la verificación del Juez ❄️, el
+comandante falló el orden definitivo del cableado y
+la libreta ganó su propia puerta de entrada,
+alPreguntar(sesion, ahora), que aplica la frontera
+de edad cuando el turno llega, antes de que el motor
+lea la sesión; aplicarTurno sigue tras la respuesta.
+La comprobación a mano que la 1036 puso en la caja
+quedó sustituida por esa puerta. La misma adenda
+cura el eco en inglés: la guarda de personaEn cubre
+las preposiciones inglesas y «i lent 200 to my
+brother on tuesday» ya no nombra «brother on».
+Batería de la libreta 10 de 10 (la sonda del juez es
+prueba); el campo v2 es idéntico al v1, 117
+distintas, y ask2 no se tocó. Grupo de la casa 63 de
+63 y tipos en cero. Corrida de la casa: 7.875 pruebas;
+fallan solo los tres especímenes declarados
+(captura882, la frontera y la YearCard de las olas
+de Estudio), ninguno de esta adenda; tipos en cero. Novedades: nota menor con el tema del
+Asesor.
