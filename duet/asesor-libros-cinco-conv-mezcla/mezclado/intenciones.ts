@@ -1,3 +1,5 @@
+// Fallo 20 (casa, 17:48): el asiento nombrado en la otra lengua se encuentra cuando el concepto vive en el libro;
+// si el puente cae entre dos conceptos distintos, se pregunta. Cada puente de estas claves cae en un solo concepto.
 // Intenciones del libro mezclado, con claves desde la verdad de cada mitad (12 fallos, 16 con los de la casa de
 // las 17:35, y las dos convenciones). Boca en spanglish de principio a fin.
 import { mitadA, mitadB, HOY, type Mitad } from "./libros.ts";

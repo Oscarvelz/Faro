@@ -58,12 +58,16 @@ la B calla más (174 abstenciones).
 13. **La app en inglés con preguntas en español**: la mitad A desvía 59 veces (respuestas que hablan de otra cosa).
 14. **Inglés llano contra asientos en español** (P03 en la B): 16 silencios de 50.
 
-## Huecos de ley, abiertos y nombrados
+## Huecos de ley
 
-Ninguno nuevo que cambie una clave. Una pregunta que dejo a la casa: **SINONIMO-ENTRE-LENGUAS** — ¿debe el Asesor
-casar la palabra de una lengua con el asiento escrito en la otra («gasolina» ↔ Gas, «coffee» ↔ Café)? Mis claves
-asumen que sí (la persona pregunta por lo suyo) y cuentan la ausencia como falso; si la casa dice que no,
-65 falsos pasan a otra clase.
+El único que dejé abierto (SINONIMO-ENTRE-LENGUAS) quedó dirimido por la casa como **fallo 20** (17:48): el Asesor
+encuentra el asiento nombrado en la otra lengua cuando el concepto vive en el libro en una de las dos; servir la
+falta es negativa falsa. Lo que no vive en el libro en ninguna lengua es falta honesta, y si el puente cae entre
+dos conceptos distintos del libro, se pregunta. Mis claves ya lo asumían: los 65 quedan como falsos de esa especie.
+Revisé cada puente de las claves (gasolina ↔ Gas, súper ↔ Groceries, café ↔ Coffee, renta ↔ Rent, celular ↔ Phone
+bill, comer afuera y restaurantes ↔ Eating out, tutorías ↔ Tutoring; gas ↔ Gasolina, groceries ↔ Súper, coffee ↔
+Café, eating out ↔ Comida fuera, rent ↔ Renta, salary ↔ Salario, gym ↔ Gimnasio): cada uno cae en un solo concepto
+de su libro, así que ninguna clave pasa a preguntar. Nada se mueve.
 
 ## Lo que no verifiqué
 
