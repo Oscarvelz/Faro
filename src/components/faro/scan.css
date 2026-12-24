@@ -358,6 +358,8 @@ img.scn-mk { object-fit: cover; }
 .scn-go:disabled { opacity: .45; cursor: default; }
 .scn-cam-view { position: relative; margin: 12px 14px 0; border-radius: 18px; overflow: hidden; background: #000; aspect-ratio: 3 / 4; max-height: 52dvh; }
 .scn-cam-view video { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Hasta el primer cuadro el visor queda en negro: sin esto Android estira ahí su botón gris de reproducir. */
+.scn-cam-view:not([data-live]) video { opacity: 0; }
 .scn-cam-start { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: .9rem; }
 .scn-cam-strip { display: flex; gap: 8px; padding: 10px 14px 0; overflow-x: auto; }
 .scn-cam-thumb { position: relative; flex: none; width: 52px; height: 64px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
@@ -370,4 +372,5 @@ img.scn-mk { object-fit: cover; }
 .scn-shutter:active { transform: scale(.93); }
 .scn-shutter:disabled { opacity: .4; cursor: default; }
 .scn-cam-blocked { padding: 18px 16px 20px; display: grid; gap: 14px; justify-items: start; }
+.scn-cam-ways { display: flex; flex-wrap: wrap; gap: 10px; }
 .scn-cam-blocked p { margin: 0; color: var(--muted); line-height: 1.5; }
