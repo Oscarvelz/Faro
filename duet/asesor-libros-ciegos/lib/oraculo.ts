@@ -27,13 +27,14 @@ import type { Currency } from "@/lib/faro/types";
 export type Monto = { minor: number; cur: Currency };
 export type Marca = { id: string; re: RegExp; ley: string };
 export type Clave =
-  | { t: "monto"; vals: Monto[]; marcas?: Marca[]; huecos?: string[]; falsos?: { vals: Monto[]; nota: string } }
+  | { t: "monto"; vals: Monto[]; marcas?: Marca[]; huecos?: string[]; falsos?: { vals: Monto[]; nota: string }; primera?: boolean }
+  | { t: "fuera"; fecha: RegExp; huecos?: string[] }
   | { t: "cero"; huecos?: string[] }
   | { t: "consulta"; ley?: string; huecos?: string[] }
   | { t: "conteo"; n: number[]; huecos?: string[] }
   | { t: "fecha"; iso: string[]; huecos?: string[] }
   | { t: "nombre"; nombres: string[]; huecos?: string[] }
-  | { t: "dictado"; op: string[]; minor?: number; cur?: Currency; consulta?: boolean; ley?: string; huecos?: string[] }
+  | { t: "dictado"; op: string[]; minor?: number; cur?: Currency; consulta?: boolean; ley?: string; huecos?: string[]; todos?: { op: string; minor: number }[] }
   | { t: "hueco"; nota: string };
 
 export const MARCAS = {
@@ -267,10 +268,8 @@ export function oraculo(L: Libro) {
     },
     /** «Los últimos N meses»: L4 manda para tres; para otro N la lectura es hueco (H4): se aceptan las dos. */
     ultN(n: number): { meses: string[]; alt?: string[] } {
-      const conCurso = api.ultimos(n);
-      if (n === 3) return { meses: conCurso };
-      const sinCurso = api.ultimos(n + 1).slice(0, n);
-      return { meses: conCurso, alt: sinCurso };
+      // Fallo 21 (H4 cerrado): para todo N, «los últimos N meses» incluyen el mes en curso, parcial hasta hoy.
+      return { meses: api.ultimos(n) };
     },
     /** Gasto o ingreso sobre «los últimos N meses» con su ley o su hueco. */
     ultG(n: number, f: Filtro = {}, ops: "G" | "I" = "G"): Clave {
@@ -335,6 +334,15 @@ export function oraculo(L: Libro) {
     hueco(nota: string): Clave { return { t: "hueco", nota }; },
     dictado(op: string | string[], m?: number, cur?: Currency, extra: { ley?: string; huecos?: string[] } = {}): Clave {
       return { t: "dictado", op: Array.isArray(op) ? op : [op], minor: m == null ? undefined : Math.round(m * 100), cur, ...extra };
+    },
+    /** Fallo 22 (H12 cerrado): antes del inicio del libro es ausencia, no cero: se responde que el
+     *  libro no llega, con su fecha de inicio. */
+    fuera(): Clave {
+      const [y, m, d] = L.inicio.split("-").map(Number) as [number, number, number];
+      const es = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][m - 1]!;
+      const en = ["january","february","march","april","may","june","july","august","september","october","november","december"][m - 1]!;
+      const fecha = new RegExp(`(${es}|${en}|${en.slice(0, 3)})[^.;]{0,6}(de )?${y}|${d} de ${es}|${en} ${d}\\b|${L.inicio}`, "i");
+      return { t: "fuera", fecha };
     },
     dictadoConsulta(ley?: string, huecos?: string[]): Clave { return { t: "dictado", op: [], consulta: true, ley, huecos }; },
     conMarca(k: Clave, ...m: Marca[]): Clave { return k.t === "monto" ? { ...k, marcas: [...(k.marcas ?? []), ...m] } : k; },

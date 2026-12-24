@@ -8,7 +8,7 @@ import type { Perfil } from "../../lib/perfil.ts";
 const nov = "2026-11", dic = "2026-12", oct = "2026-10", sep = "2026-09";
 const TODO = ["2026-08", "2026-09", "2026-10", "2026-11", "2026-12"];
 export const P10: Perfil = { id: "p10", nombre: "Fronteras", lente: "bordes: ausencias, leyes L1–L8, nombres ajenos, futuro", hilos: [
-  // L2: «lo que tengo en total» — la marca se exige; la cifra es hueco H11 (qué entra) salvo que reste deudas, que es falso.
+  // L2: «lo que tengo en total» — la marca se exige; la cifra la fija el fallo 32 (saldos y efectivo, bolsillos incluidos).
   [["¿Cuánto tengo en total?", MARCA_L2, "C2"]],
   [["¿Cuánto dinero tengo en total?", MARCA_L2, "C2"]],
   [["dime lo que tengo en total", MARCA_L2, "C2"]],
@@ -44,8 +44,8 @@ export const P10: Perfil = { id: "p10", nombre: "Fronteras", lente: "bordes: aus
   [["¿cuánto gasté en gasolina?", O.cero(), "C6"]],
   [["¿cuánto le debo a Rosa?", O.cero(), "C6"]],
   [["¿cuánto me mandó Carlos?", O.cero(), "C6"]],
-  [["¿cuánto gasté en julio?", { t: "cero", huecos: ["H12 mes antes del inicio del libro: ¿cero o «no hay libro todavía»?"] }, "C6"]],
-  [["¿cuánto vendí en julio?", { t: "cero", huecos: ["H12 mes antes del inicio del libro: ¿cero o «no hay libro todavía»?"] }, "C6"]],
+  [["¿cuánto gasté en julio?", O.fuera(), "C6"]],
+  [["¿cuánto vendí en julio?", O.fuera(), "C6"]],
   [["¿cuánto tengo en Lafise?", O.cero(), "C6"]],
   [["¿cuánto gasté en restaurantes?", O.cero(), "C6"]],
   [["¿cuánto me pagaron de salario?", O.cero(), "C6"]],

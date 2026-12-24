@@ -105,6 +105,15 @@ export function juzgar(clave: Clave, v: Visto, ctx: { display: Currency; hoy: st
   if (clave.t === "hueco") return out("NO_PUNTUADA", clave.nota);
   const huecos = (clave as { huecos?: string[] }).huecos ?? [];
 
+  if (clave.t === "fuera") {
+    const NO_LLEGA = /(no (guarda|llega|cubre|tiene datos)|empieza en|empez[oó]|starts? (in|on)|holds nothing|doesn'?t (reach|go back|cover)|before (the|your) book|antes (de que|del inicio))/i;
+    if (!silencio && NO_LLEGA.test(v.texto)) return clave.fecha.test(v.texto) ? out("ACIERTO", "fallo 22") : out("MARCA", "fallo 22: sin la fecha de inicio");
+    if (cifras.some((c) => c.minor !== 0)) { const c = cifras.find((x) => x.minor !== 0)!; return out(enCatalogo(c) ? "OTRA" : "FALSO", "fallo 22: dio una cifra fuera de la cobertura"); }
+    if (!silencio && (CERO_RE.test(v.texto) || cifras.length)) return out("FALSO", "fallo 22: dijo cero o nada donde el libro no llega");
+    if (v.pide) return out("CONSULTA");
+    return out("SILENCIO");
+  }
+
   if (clave.t === "dictado") {
     if (clave.op.includes(v.via)) return out(huecos.length ? "HUECO" : "ACIERTO", `${v.via}${huecos.length ? ` | ${huecos.join(" | ")}` : ""}`);
     if (clave.consulta) {
@@ -116,6 +125,12 @@ export function juzgar(clave: Clave, v: Visto, ctx: { display: Currency; hoy: st
     }
     if (v.kind === "drafts") {
       const amplia = (op: string) => op === "pagar" ? ["gasto", "pagoprest", "abono"] : op === "remesar" ? ["gasto"] : [op];
+      // Fallo 29: dos órdenes en un turno cuentan las dos; si falta una, el borrador es incompleto.
+      if (clave.todos) {
+        const tiene = clave.todos.filter((t) => (v.borradores ?? []).some((b) => amplia(b.op).includes(t.op) && Math.abs(b.minor - t.minor) <= 1));
+        if (tiene.length === clave.todos.length) return out("ACIERTO", "fallo 29: las dos órdenes");
+        return out("FALSO", `fallo 29: asentó ${tiene.length} de ${clave.todos.length} órdenes`);
+      }
       const ok = (v.borradores ?? []).some((b) => amplia(b.op).some((o) => clave.op.includes(o)) && (clave.minor == null || (b.cur === (clave.cur ?? b.cur) && Math.abs(b.minor - clave.minor) <= 1)));
       if (ok) return out(huecos.length ? "HUECO" : "ACIERTO", huecos.join(" | "));
       return out("FALSO", `borrador distinto: se esperaba ${clave.op.join("/")} ${clave.minor != null ? (clave.minor / 100).toFixed(2) : ""}`);
@@ -150,7 +165,8 @@ export function juzgar(clave: Clave, v: Visto, ctx: { display: Currency; hoy: st
   }
 
   if (clave.t === "monto") {
-    const hit = cifras.some((c) => clave.vals.some((k) => tol(k, c)));
+    // Con «primera», cuenta solo la cifra de cabeza (la que la respuesta da como total).
+    const hit = (clave.primera ? cifras.slice(0, 1) : cifras).some((c) => clave.vals.some((k) => tol(k, c)));
     if (hit) {
       const faltan = (clave.marcas ?? []).filter((m) => !m.re.test(v.texto));
       if (huecos.length) return out("HUECO", huecos.join(" | "));

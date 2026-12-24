@@ -2,7 +2,7 @@
  * «¿seguro?», «¿y por qué?», «¿de dónde sale eso?», «¿y sin eso?», y
  * cambia una pieza a la vez (el mes, la categoría, la moneda). Hilos
  * largos que siguen una lógica. */
-import { O } from "./comun.ts";
+import { O, MARCA_L2 } from "./comun.ts";
 import type { Perfil } from "../../lib/perfil.ts";
 const nov = "2026-11", dic = "2026-12", oct = "2026-10", sep = "2026-09", ago = "2026-08";
 export const P07: Perfil = { id: "p07", nombre: "Don Aurelio (escéptico)", lente: "compadre desconfiado; repregunta y cambia una pieza a la vez", hilos: [
@@ -13,7 +13,7 @@ export const P07: Perfil = { id: "p07", nombre: "Don Aurelio (escéptico)", lent
   [["¿Cuánto gastó en farmacia?", O.G({ conc: "Farmacia" }), "C0"], ["¿y eso incluye la medicina en dólares?", O.hueco("sí/no"), "C4"], ["¿cuánto fue esa medicina?", O.G({ conc: "Medicina" }), "C4"], ["¿en córdobas cuánto es?", O.M(O.conv(1800, "USD", "NIO")), "C4"]],
   [["¿Cuánto debe Marisol?", O.o(O.M(O.debePrestamo("coop") + O.debePrestamo("lupe")), O.M(O.debePrestamo("coop") + O.debePrestamo("lupe") + O.tarjeta("card-visa"))), "C2"], ["¿y a la cooperativa sola?", O.M(O.debePrestamo("coop")), "C4"], ["¿y a Lupe?", O.M(O.debePrestamo("lupe")), "C4"], ["¿y la tarjeta?", O.M(O.tarjeta("card-visa")), "C4"]],
   [["¿Cuánto tiene ahorrado?", O.ahorroTotal(), "C2"], ["¿y en Navidad?", O.B("f.ahorro.meta"), "C4"], ["¿por qué tan poco si metió 300 cada mes?", O.hueco("porqué"), "C4"], ["¿cuánto sacó de ahí?", O.M(100000), "C4"]],
-  [["¿Cuánto tiene Marisol en total?", O.hueco("L2 parcial: qué entra en «lo que tengo» (bolsillos, la resta del mes, lo que le deben) es hueco H11; la marca de L2 se mide aparte en P10"), "C2"]],
+  [["¿Cuánto tiene Marisol en total?", MARCA_L2 /* fallo 32 */, "C2"]],
   [["¿Cuánto gastó en luz en octubre?", O.G({ mes: oct, conc: "Luz" }), "C0"], ["¿y por qué subió tanto?", O.hueco("porqué"), "C4"], ["¿cuánto fue en septiembre?", O.G({ mes: sep, conc: "Luz" }), "C4"], ["¿cuánto más?", O.M(91000 - 84500), "C4"]],
   [["¿Cuánto gastó en dólares?", O.G({ cur: "USD" }), "C3"], ["¿en qué cosas?", O.nombre("Netflix", "Repuesto", "Medicina"), "C4"], ["¿y en córdobas cuánto es todo eso?", O.M(O.conv(O.sel(["gasto"], { cur: "USD" }).reduce((a, h) => a + Math.round(h.m * 100), 0), "USD", "NIO")), "C4"]],
   [["¿Cuánto gastó en la casa en diciembre?", O.G({ mes: dic, cat: "f-casa" }), "C0"], ["¿y sin el internet?", O.M(O.sel(["gasto"], { mes: dic, cat: "f-casa" }).reduce((a, h) => a + Math.round(h.m * 100), 0) - 95000), "C4"], ["¿y en noviembre sin el internet?", O.M(O.sel(["gasto"], { mes: nov, cat: "f-casa" }).reduce((a, h) => a + Math.round(h.m * 100), 0) - 95000), "C4"]],

@@ -9,5 +9,8 @@ export const O = oraculo(LIBRO);
 const bols = LIBRO.bolsillos.reduce((a, b) => a + O.bolsillo(b.sub), 0);
 const deben = O.meDeben("kevin");
 const restaMes = (() => { const k = O.resta({ mes: LIBRO.hoy.slice(0, 7) }); return k.t === "monto" ? k.vals.map((v) => v.minor) : [0]; })();
-const lecturas = [bols, bols + deben, ...restaMes.flatMap((r) => [bols + r, bols + r + deben, r])];
-export const MARCA_L2: Clave = { t: "monto", vals: lecturas.map((minor) => ({ minor, cur: LIBRO.display })), marcas: [MARCAS.SIN_DEUDAS] };
+void deben; void restaMes;
+/* Fallo 32 (H11 cerrado): entran los saldos y el efectivo, bolsillos incluidos; no entra lo que resta
+ * del mes ni lo que le deben; las deudas se nombran aparte. Este libro no planta saldos de cuenta ni
+ * efectivo: lo que tiene son sus bolsillos. Cuenta la cifra de cabeza. */
+export const MARCA_L2: Clave = { t: "monto", vals: [{ minor: bols, cur: LIBRO.display }], marcas: [MARCAS.SIN_DEUDAS], primera: true };

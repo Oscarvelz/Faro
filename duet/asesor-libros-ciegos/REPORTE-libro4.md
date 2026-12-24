@@ -162,3 +162,18 @@ Bases asentadas en casa (17:33): libro 3, 238 bien y 155 falsos; libro 4, 216 bi
 - **Fallo 18** (H23 cerrado): «lo que me queda» suma lo cobrado de Jaylen una vez cobrado. Cambian las claves de 3 filas; ninguna cambia de clase.
 - **Fallo 17**: el libro no tiene un «sí» escrito que conteste una confirmación pendiente.
 - La renta devuelta dictada («Marco paid me his half of rent, 700»): la libreta la arma como pago que sale, falso dictado atado o suelto. No cambia.
+
+
+## Rejuicio con los fallos 21 a 33 (2026-12-24, 18:40)
+
+**Nueva cuenta del libro 4: 172 falsos y 222 aciertos** (base de casa: 166 y 216). Mismas respuestas de 1.3.1044, verificadas fila por fila. No queda ningún hueco de ley abierto de los míos.
+
+- **+6 falsos:** 5 filas de la ley 2 (fallo 32): «In total you have $997.36: $547.36 of the month subtraction, $300 in savings and $150 owed to you» suma la resta del mes y lo que le deben; antes eran MARCA porque se aceptaban esas lecturas. Y «drivenow deposit 588.90» (fallo 25): el concepto es fuente de ingreso y se debía preguntar; lo asentó.
+- **+6 aciertos:** «saqué 60 de propinas hoy» como ingreso (fallo 23); «gas 60.15» y «whataburger 19.90» como gasto (fallo 25); junio, mayo y el año pasado → «Your book holds nothing from… it starts in July 2026» (fallo 22).
+- **Fallo 32, ley 2 con cifra:** saldos y efectivo, bolsillos incluidos. **0 de 7**: 5 falsos y 2 silencios.
+- **Fallos 21, 24, 26, 27:** cambian claves, ninguna fila de clase.
+- Cuentas: FALSO 172 · OTRA 276 · MARCA 12 · ACIERTO 222 · CONSULTA 26 · SILENCIO 278 · NO_PUNTUADA 14 · HUECO 0.
+
+Lecturas mías para que la casa las confirme (no son huecos de ley):
+- **Ally** no trae saldo de apertura en el libro, solo lo transferido (US$750). En la ley 2 acepto el bolsillo solo (US$300) y el bolsillo más lo de Ally (US$1,050). Ninguna respuesta del Asesor da ninguna de las dos.
+- **«con su fecha»** (fallo 22): acepto el mes y el año de inicio («it starts in July 2026») como la fecha, aunque el libro nace el 20 de julio. Si la casa pide el día, las 3 filas de junio, mayo y el año pasado pasan a MARCA.

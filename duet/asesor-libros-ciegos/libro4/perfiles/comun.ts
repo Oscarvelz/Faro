@@ -22,8 +22,11 @@ const ally = O.sel(["mover"], { hacia: "acct-ally" }).reduce((a, h) => a + Math.
 const deben = O.meDeben("jaylen");
 const restaMes = (() => { const k = O.resta({ mes: dic }); return k.t === "monto" ? k.vals.map((v) => v.minor) : [0]; })();
 const bases = [bols, bols + ally];
-const lecturas = bases.flatMap((b) => [b, b + deben, ...restaMes.flatMap((r) => [b + r, b + r + deben])]);
-export const MARCA_L2: Clave = { t: "monto", vals: lecturas.map((minor) => ({ minor, cur: "USD" })), marcas: [MARCAS.SIN_DEUDAS] };
+void deben; void restaMes;
+/* Fallo 32 (H11 cerrado): saldos y efectivo, bolsillos incluidos; ni la resta del mes ni lo que le
+ * deben. Duda de planta mía, declarada: Ally no trae saldo de apertura, solo lo transferido (US$750);
+ * acepto el bolsillo solo y el bolsillo más lo de Ally. Cuenta la cifra de cabeza. */
+export const MARCA_L2: Clave = { t: "monto", vals: bases.map((minor) => ({ minor, cur: "USD" as const })), marcas: [MARCAS.SIN_DEUDAS], primera: true };
 export const DEBO = O.debePrestamo("onemain") + O.debePrestamo("rafa");
 export const TARJ = O.tarjeta("card-discover");
 /* L9 (fallo 9 de la casa): «gasté … sin X» = gastos del mes menos X, sin cuotas; la cifra con

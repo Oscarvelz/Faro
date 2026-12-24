@@ -97,7 +97,7 @@ export const MAS05: Turno[][] = [
 ];
 export const MAS06: Turno[][] = [
   [["got paid 702.35 from drivenow", D("ingreso", 702.35, "USD"), "C5"]],
-  [["drivenow deposit 588.90", D("ingreso", 588.9, "USD", { huecos: ["H19 monto + concepto sin verbo: ¿se asienta como gasto?"] }), "C5"]],
+  [["drivenow deposit 588.90", DC("fallo 25: el concepto puede ser fuente de ingreso: se pregunta"), "C5"]],
   [["made 73 in tips", D("ingreso", 73, "USD"), "C5"]],
   [["got 280 for a moving job", D("ingreso", 280, "USD"), "C5"]],
   [["spent 52.25 on gas", D("gasto", 52.25, "USD"), "C5"]],

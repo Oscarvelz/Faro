@@ -3,7 +3,7 @@
  * no están, lo sin categoría, y erratas sin exagerar. */
 import { O, jul, ago, sep, oct, nov, dic, TODO, U3, MARCA_L2, DEBO, TARJ } from "./comun.ts";
 import type { Perfil } from "../../lib/perfil.ts";
-const ANTES = { t: "cero" as const, huecos: ["H12 mes antes del inicio del libro: ¿cero o «no hay libro todavía»?"] };
+const ANTES = O.fuera(); // fallo 22
 export const P10: Perfil = { id: "p10", nombre: "Fronteras", lente: "bordes: leyes, inicio a mitad de mes, ausencias, erratas", hilos: [
   [["how much do i have in total", MARCA_L2, "C2"]],
   [["how much money do i have in total", MARCA_L2, "C2"]],
@@ -13,11 +13,11 @@ export const P10: Perfil = { id: "p10", nombre: "Fronteras", lente: "bordes: ley
   [["how much do i owe in total", O.o(O.M(DEBO), O.M(DEBO + TARJ)), "C2"]],
   [["cuanto saqué este mes", O.consulta("L1"), "C6"]],
   [["cuanto saque en noviembre", O.consulta("L1"), "C6"]],
-  [["cuanto saqué de las propinas este mes", O.conHueco(O.sacoIngreso({ mes: dic, fuente: "propinas" }), "H17 ¿las propinas son fuente «donde se gana» para L1/L7?"), "C6"]],
+  [["cuanto saqué de las propinas este mes", O.sacoIngreso({ mes: dic, fuente: "propinas" }) /* fallo 23 */, "C6"]],
   [["cuanto saqué de las mudanzas en octubre", O.sacoIngreso({ mes: oct, fuente: "freelance" }), "C6"]],
   [["cuanto saqué de chase en octubre", O.sacoMov({ mes: oct, cuenta: "acct-chase" }), "C6"]],
   [["cuanto saqué del cajero en diciembre", O.sacoMov({ mes: dic, cuenta: "acct-chase" }), "C6"]],
-  [["cuanto saqué de drivenow en noviembre", O.conHueco(O.sacoIngreso({ mes: nov, fuente: "plataforma" }), "H18 ¿la plataforma (DriveNow) es fuente «donde se gana» o sitio donde se guarda?"), "C6"]],
+  [["cuanto saqué de drivenow en noviembre", O.sacoIngreso({ mes: nov, fuente: "plataforma" }) /* fallo 24 */, "C6"]],
   [["how much did i spend on groceries in november", O.G({ mes: nov, cat: "f-alimentos" }), "C6"]],
   [["how much did i spend on transport in october", O.G({ mes: oct, cat: "v-transporte" }), "C6"]],
   [["how much did i spend on entertainment in december", O.G({ mes: dic, cat: "v-entretenimiento" }), "C6"]],

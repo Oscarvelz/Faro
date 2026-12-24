@@ -23,3 +23,4 @@ Notas (2026-12-24, libro 4):
 - Fallos 10 a 12 y convenciones 1 y 2 de la casa (17:20) dentro de las claves y del juez; ver la última sección de cada reporte.
 - Fallos 13 a 16 y la convención 1 ampliada (17:35) dentro de las claves donde tocan; ver la última sección de cada reporte.
 - Fallos 17 a 19 (17:41): el 18 cierra H23 en `resta`; el 19 trae `promedioSemanal` (domingo a sábado, semanas a medias nombradas).
+- Fallos 21 a 33 (18:40): claves `fuera` (antes del inicio), `todos` (dos órdenes) y `primera` (cifra de cabeza, ley 2 con el fallo 32). No queda hueco de ley abierto de los míos.

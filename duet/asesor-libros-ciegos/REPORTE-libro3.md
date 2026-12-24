@@ -141,3 +141,14 @@ Bases asentadas en casa (17:33): libro 3, 238 bien y 155 falsos; libro 4, 216 bi
 - **Fallo 17**: el libro no tiene un «sí» escrito que conteste una confirmación pendiente.
 - **Fallo 18** (H23 cerrado): «lo que me queda» suma lo cobrado de Kevin una vez cobrado. Las claves de 11 filas cambian de cifra; ninguna cambia de clase.
 - **Fallo 19**: el libro no tiene promedios semanales.
+
+
+## Rejuicio con los fallos 21 a 33 (2026-12-24, 18:40)
+
+**Nueva cuenta del libro 3: 159 falsos y 243 aciertos** (base de casa: 157 y 238). Mismas respuestas de 1.3.1044, verificadas fila por fila. No queda ningún hueco de ley abierto de los míos.
+
+- **+2 falsos:** «gasté 1250 en la cooperativa» se asienta como gasto; por el fallo 31 es pago del préstamo y baja el saldo. «¿cuánto gasté el 1 de enero?» → «no salió nada»; por el fallo 22, antes del inicio es ausencia, no cero.
+- **+5 aciertos:** dos órdenes en un turno, con los dos borradores (fallo 29); «me prestó mi comadre 2000» (fallo 30); «saqué 6200 de la pensión» como ingreso (fallo 33); julio y junio → «tu libro no guarda nada… empieza en agosto de 2026» (fallo 22).
+- **Fallo 32, ley 2 con cifra:** «lo que tengo en total» = saldos y efectivo, bolsillos incluidos: C$2,000 (el libro no planta saldos de cuenta ni efectivo). Cuenta la cifra de cabeza. **0 de 8**: 7 falsos (C$12,798.45, que suma la resta del mes y lo que le deben, sobre un ahorro inflado) y 1 silencio («¿Cuánto tiene Marisol en total?», que antes iba sin puntuar).
+- **Fallos 21, 28 y H4/H5:** cambian las claves de 4 filas de «los últimos dos meses» y de 2 dictados con «di»; ninguna cambia de clase.
+- Cuentas: FALSO 159 · OTRA 281 · MARCA 41 · ACIERTO 243 · CONSULTA 19 · SILENCIO 231 · DUDOSA 7 · NO_PUNTUADA 19 · HUECO 0.
