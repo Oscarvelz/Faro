@@ -8758,3 +8758,56 @@ parados de ola12 en pie; mutaciones y ola19,
 cero.
 Corrida de la casa: 7.901 pruebas, tipos en cero; fallos únicos los tres especímenes parados (captura882, la frontera, la YearCard). La primera forma de la burbuja nueva dejó el nombre inglés desnudo ante nombres286; curado con el nombre marcado y el chunk 01 recorrido limpio sobre el árbol final (1.142 de 1.142).
 Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1044 — EL SEGUNDO CORTE SUCESOR DE LA RUTA DEL ESTADO DICTADO
+
+El borrador nace ahora en todo dictado: las dos
+cercas del primer corte sucesor (solo al abrir
+la sesión, solo con monto) quedan retiradas en
+el asiento y en aplicarTurno, y todo turno que
+el reconocedor lee como dictado abre su borrador
+y recibe su turno de confirmación. El eco trae
+la entidad dentro (el nombre tal como se dictó,
+aunque no resuelva a ninguna clave), la edad
+corta en la frontera exacta de los 30 en los dos
+sitios y la sesión que expira deja su lápida: la
+pregunta que el acto muerto habría servido
+recibe la falta por edad que lo nombra, sin su
+cifra y sin caer al total del libro. La regla de
+oro manda sobre las lecturas del acto: la venta
+dictada ya no responde por el préstamo, el
+apartado ni el gasto del súper. Y la familia del
+estado del préstamo gana sus dos lectores: la
+falta por devolver con nombre (la cifra que le
+falta a esa persona, con lo prestado y lo
+devuelto) y el total vendido (lecTotalVendido,
+puerta 0c-8e, con la cerca de la forma por día).
+
+Medida del Constructor, declarada en su acta
+(ACTA-ASIENTO-CORTE-SUCESOR-2): baterías del
+corte 42 de 42; desarrollo, gemelos de
+corrección 40 de 40, flujo de confirmación 40 de
+40 y estudio de entrelazadas 24 de 24; campo 167
+distintas contra el v4 del primer corte,
+adjudicadas una a una (133 la huella del
+contrato, 5 pérdidas nombradas del flujo sin
+monto declaradas como costo, 29 ganancias y
+formas plenas); par total sin hilo 280
+distintas. Composición de Canon: libreta y sus
+baterías al por mayor con las huellas
+verificadas; ask2 por fusión de tres vías sin
+conflictos, multiset exacto (sus 78 líneas
+presentes, las 348 de Canon intactas, la cerca
+de 1012 una sola vez); la entrada del censo de
+lecTotalVendido se insertó a mano en el
+modos-ola12 de Canon, porque el de su árbol no
+trae la entrada confirmOrden#4 de la casa. Sin
+enmiendas de Canon. Grupo del corte en Canon:
+69 de 69, tipos en cero. El examen de esta
+versión lo escribe el Relevo de Grok, lo sella
+el Juez ❄️ y corre una vez al cierre de la fase
+por orden del comandante; el Corredor cierra la
+medida en su silla.
+Corrida de la casa: 7.906 pruebas, tipos en cero; fallos únicos los tres especímenes parados (captura882, la frontera, la YearCard y el censo de ola12 en su forma parada).
+Novedades: nota menor con el tema del Asesor, la
+línea del acta textual.
