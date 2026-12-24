@@ -9097,3 +9097,48 @@ arregla la cámara: hasta que el APK nuevo
 llegue, la pantalla lo dice y ofrece
 Imágenes, como la dejó Claude.
 Corrida: 7.921 pruebas, tipos en cero; el mismo conjunto de fallos que la 1049, sitio por sitio (los cuatro parados y las seis deudas de la 1047); ninguno de esta ola.
+
+## 1.3.1052 — LAS CUATRO CURAS DE CAMPO DE INSPIRATION
+
+El paquete de Inspiration del 2026-12-24
+(~/workspace/faro-curas-2026-12-24/, con su
+CURAS.md), ordenado por Oscar y probado en
+su banco, integrado en Canon cuando le llegó
+el turno, detrás del PR #44. Los tres
+archivos enteros (budgets.css, sobres.tsx,
+budgets-card.tsx) entran al por mayor; el
+diff contra el árbol de la 1051 son solo las
+cuatro curas, leído por mi mano línea por
+línea, y las cuatro quedaron verificadas en
+mi banco con sus escenarios y su pack antes
+de publicar:
+
+1. La luciérnaga se escondía bajo Ahorros:
+.bud-box ya no recorta su interior y se alza
+con :has(.bud-sum-pop) mientras la nota
+vive. En mi banco: la nota flota 47 px sobre
+la caja y en su centro manda la nota.
+2. El calendario de fechas era una prisión:
+el campo vive en un <label> que reenviaba el
+toque del scrim a su botón y lo reabría;
+ahora el scrim lleva preventDefault, un
+pointerdown en captura cierra tocando fuera
+del calendario y de su botón, y useLayer
+hace que el botón de atrás lo cierre
+primero. En mi banco: el toque fuera cierra
+el calendario y la hoja queda.
+3. Cancelar la hoja del plan mataba la
+ventana de añadir: SobreCreateSheet gana
+onCreated y capa propia; cancelar devuelve
+las puertas tal como quedaron y guardar cae
+en la ficha. En mi banco: tras cancelar, la
+ventana y las puertas están; y la cadena de
+atrás va calendario, hoja, puertas.
+4. Las burbujitas «Siempre vigente» y «Con
+su propio plazo» más altas: 132 por 19, el
+texto intacto.
+
+Sin enmiendas de Canon. La verificación de
+vuelta a Inspiration va con los números en
+vivo de esta versión, como quedó asentado.
+Corrida: 7.921 pruebas, tipos en cero; el mismo conjunto de fallos que la 1051, sitio por sitio (los cuatro parados y las seis deudas de la 1047); ninguno de esta ola.
