@@ -8469,3 +8469,16 @@ tocaron, como se falló en su día.
 Puertas de la casa: 87 de 87 y tipos en cero (la corrida de
 tipos de la 1033 cubre el árbol; esta ola toca solo textos).
 Novedades: nota grande con el tema de Presupuestos.
+
+Segunda pasada de la misma ola, por la verificación en
+vivo: el Manual nombraba el botón con el verbo retirado en
+el tema de la fila de Presupuestos («Quitar el
+presupuesto»); queda nombrado «Remover el presupuesto»,
+con su verbo. Los demás «quitar» del Manual nombran otras
+acciones y se quedan, como se falló en diciembre. Y una
+verdad del árbol que la verificación dejó escrita: la
+tarjeta de Central de budgets-card.tsx no está montada en
+ninguna pantalla en esta versión, así que su diálogo curado
+vive en el código y no en el paquete; el diálogo que sí
+viaja es el de remover el presupuesto, verificado en los
+bytes vivos.
