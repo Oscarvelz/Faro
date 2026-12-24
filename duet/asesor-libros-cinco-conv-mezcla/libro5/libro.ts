@@ -88,8 +88,8 @@ export function libro5(): LedgerState {
   let l = createInitial("es", "claro");
   l.settings.display = "NIO";
   if (!l.structure.categories.some((c) => c.id === "f-negocio")) {
-    l.structure.categories.push({ id: "f-negocio", nameKey: "f.negocio", icon: "Briefcase", hidden: false, order: 40, group: "fixed", role: "business", subs: [
-      { id: "f.negocio.inventario", nameKey: "f.negocio.inventario", icon: "Package", hidden: false, order: 0 },
+    l.structure.categories.push({ id: "f-negocio", nameKey: "f.negocio", customName: "", icon: "Briefcase", hidden: false, order: 40, group: "fixed", role: "business", subs: [
+      { id: "f.negocio.inventario", nameKey: "f.negocio.inventario", customName: "", icon: "Package", hidden: false, order: 0 },
     ] } as any);
   }
   const { lines, cuotas, abonos } = specs();
