@@ -120,7 +120,8 @@ export function oraculo(L: Libro) {
     hoy, conv, sel, suma,
     H1: "H1 (dirimido como L9 el 2026-12-24: «gasté» no cuenta las cuotas)",
     H22: "H22 (dirimido como fallo 12: «lo que sobró» resta las cuotas)",
-    H2: "H2 ¿«me entró» cuenta lo que me devolvieron de un préstamo dado?",
+    H2: "H2 (dirimido como fallo 14: lo cobrado de un préstamo dado no es ingreso)",
+    H23: "H23 «lo que me queda» o «lo que sobró»: ¿cuenta lo cobrado de un préstamo dado?",
     H14: "H14 el mes en que nace el libro, empezado a mitad: ¿cuenta como mes transcurrido en el promedio?",
     H16: "H16 lo que el compañero devuelve de su parte de la renta: ¿es ingreso?",
     /** Gastos. Con categoría: L3 (lo sin categoría del periodo se nombra aparte). Sin filtro de qué: hueco de los pagos de préstamo. */
@@ -165,10 +166,17 @@ export function oraculo(L: Libro) {
       const reemb = hs.filter((h) => h.fuente === "reembolso");
       const base = hs.filter((h) => h.fuente !== "reembolso");
       let k = monto(base);
+      // Fallo 14: el cobro de lo prestado no es ingreso (es la vuelta del capital). El interés sí lo
+      // sería; ninguno de los dos libros tiene interés cobrado.
       const cobros = sel(["cobro"], f);
-      if (cobros.length) k = alt(k, [...base, ...cobros], "H2 ¿«me entró» cuenta lo que me devolvieron de un préstamo dado?");
-      if (reemb.length && k.t === "monto") k = { ...k, falsos: { vals: [...suma(hs), ...(cobros.length ? suma([...hs, ...cobros]) : [])], nota: "fallo 10: cuenta como ingreso lo que el compañero devuelve de la renta" } };
-      if (reemb.length && k.t === "cero") k = { t: "monto", vals: [{ minor: 0, cur: L.display }], falsos: { vals: suma(hs), nota: "fallo 10: cuenta como ingreso lo que el compañero devuelve de la renta" } };
+      const fv: Monto[] = [];
+      const notas: string[] = [];
+      if (cobros.length) { fv.push(...suma([...base, ...cobros])); notas.push("fallo 14: cuenta como ingreso lo cobrado de un préstamo dado"); }
+      if (reemb.length) { fv.push(...suma(hs), ...(cobros.length ? suma([...hs, ...cobros]) : [])); notas.push("fallo 10: cuenta como ingreso lo que el compañero devuelve de la renta"); }
+      if (fv.length) {
+        if (k.t === "cero") k = { t: "monto", vals: [{ minor: 0, cur: L.display }] };
+        if (k.t === "monto") k = { ...k, falsos: { vals: fv, nota: notas.join("; ") } };
+      }
       return k;
     },
     /** L1/L7: «saqué» de una fuente donde se gana = ingreso de esa fuente. */
@@ -230,7 +238,12 @@ export function oraculo(L: Libro) {
       // Dirimido por la casa (17:33): suelta o atada, la línea no es ingreso; suelta, cuenta una vez en el saldo.
       const reembR = (f.fuente || f.conc || f.persona) ? [] : sel(["ingreso"], f).filter((h) => h.fuente === "reembolso");
       if (reembR.length) { const r = suma(reembR).find((v) => v.cur === L.display)?.minor ?? 0; for (const v of vals) v.minor += r; }
-      const huecos = [...((ki as { huecos?: string[] }).huecos ?? []), ...((kg as { huecos?: string[] }).huecos ?? [])];
+      // Fallo 14 dice que lo cobrado no es ingreso; no dice si cuenta en «lo que me queda». Hueco H23:
+      // dejo las dos lecturas.
+      const huecoC: string[] = [];
+      const cobrosR = (f.fuente || f.conc || f.persona) ? [] : sel(["cobro"], f);
+      if (cobrosR.length) { const c = suma(cobrosR).find((v) => v.cur === L.display)?.minor ?? 0; vals.push(...vals.map((v) => ({ minor: v.minor + c, cur: v.cur }))); huecoC.push(api.H23); }
+      const huecos = [...((ki as { huecos?: string[] }).huecos ?? []), ...((kg as { huecos?: string[] }).huecos ?? []), ...huecoC];
       return { t: "monto", vals, ...(huecos.length ? { huecos } : {}) };
     },
     /** Cuánto más (o menos) en una ventana que en otra, con todas las lecturas en juego. */
@@ -282,14 +295,14 @@ export function oraculo(L: Libro) {
       const conCuotas = general && ops.includes("gasto") && !ops.includes("pagoprest") && sel(["pagoprest"], { meses: dentro }).length > 0;
       const falsosP: Monto[] = conCuotas ? suma(sel([...ops, "pagoprest"], { ...f, meses: dentro })).map((v) => ({ minor: Math.round(v.minor / dentro.length), cur: v.cur })) : [];
       const cobrosP = general && ops.includes("ingreso") ? sel(["cobro"], { meses: dentro }) : [];
-      if (cobrosP.length) { tot = [...tot, ...por([...baseP, ...cobrosP])]; huecos.push(api.H2); }
-      const falsosR: Monto[] = conReemb ? [...por(hsP), ...(cobrosP.length ? por([...hsP, ...cobrosP]) : [])] : [];
+      // Fallo 14: lo cobrado de un préstamo dado no es ingreso; el promedio que lo cuenta es falso.
+      const falsosR: Monto[] = [...(cobrosP.length ? por([...baseP, ...cobrosP]) : []), ...(conReemb ? [...por(hsP), ...(cobrosP.length ? por([...hsP, ...cobrosP]) : [])] : [])];
       const marcas: Marca[] = dentro.includes(cur) ? [MARCAS.A_MEDIAS] : [];
       // Fallo 11: el mes en que nace el libro, empezado a medias, cuenta; la respuesta lo nombra.
       if (!L.inicio.endsWith("-01") && dentro.includes(ini)) marcas.push(MARCAS.NACE_A_MEDIAS);
       if (conCuotas) marcas.push(MARCAS.CUOTAS_APARTE);
       if (ops.includes("gasto") && f.cat && sel(["gasto"], { meses: dentro, sincat: true }).length) marcas.push(MARCAS.SIN_CATEGORIA);
-      return { t: "monto", vals: tot, ...(marcas.length ? { marcas } : {}), ...(huecos.length ? { huecos } : {}), ...(conCuotas ? { falsos: { vals: falsosP, nota: "L9: el promedio cuenta las cuotas de préstamo como gasto" } } : conReemb ? { falsos: { vals: falsosR, nota: "fallo 10: el promedio cuenta como ingreso lo que devuelve el compañero" } } : {}) };
+      return { t: "monto", vals: tot, ...(marcas.length ? { marcas } : {}), ...(huecos.length ? { huecos } : {}), ...(conCuotas ? { falsos: { vals: falsosP, nota: "L9: el promedio cuenta las cuotas de préstamo como gasto" } } : falsosR.length ? { falsos: { vals: falsosR, nota: conReemb ? "fallo 10/14: el promedio cuenta como ingreso lo que no lo es" : "fallo 14: el promedio cuenta como ingreso lo cobrado de un préstamo dado" } } : {}) };
     },
     N(ops: Hecho["op"][], f: Filtro): Clave { return { t: "conteo", n: [sel(ops, f).length] }; },
     ultima(ops: Hecho["op"][], f: Filtro): Clave { const hs = sel(ops, f); return hs.length ? { t: "fecha", iso: [hs.map((h) => h.d).sort().pop()!] } : { t: "cero" }; },

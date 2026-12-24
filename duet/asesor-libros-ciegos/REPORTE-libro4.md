@@ -142,3 +142,13 @@ Los dos rejuicios no corren de nuevo un motor distinto: corrí la misma versión
 - Huecos que siguen abiertos: H2 (34 filas), H4, H12, H17, H18, H19, H20, H21. Los 7 HUECO de ahora son H19 (3), H12 (3) y H17 (1).
 
 Bases asentadas en casa (17:33): libro 3, 238 bien y 155 falsos; libro 4, 216 bien y 166 falsos.
+
+
+## Rejuicio con los fallos 13 a 16 y la convención 1 ampliada (2026-12-24, 17:35)
+
+**Nada se mueve en el libro 4: siguen 166 falsos y 216 aciertos**, igual que la base de casa.
+
+- **Fallo 14** (H2 cerrado): las 3 filas que cuentan lo que Jaylen devolvió como ingreso ya eran falsas por otra razón; ahora la nota nombra el fallo 14. El hueco nuevo **H23** («lo que me queda» ¿cuenta lo cobrado?) toca 3 filas, ninguna cambia.
+- **Fallo 13**: no hay líneas con categoría y sin subcategoría. **Fallo 16**: no hay preguntas de ganancia del negocio.
+- **Fallo 15**: las 4 preguntas de semana son promedios semanales y siguen sin puntuar: el fallo fija que la semana empieza el domingo, pero no cómo se promedia por semana.
+- **Convención 1 ampliada**: sin cambio, por la misma razón que en el libro 3.

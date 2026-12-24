@@ -1,6 +1,6 @@
 # Libro 3 · La casa de Doña Marisol — reporte de la medición
 
-**Veredicto: el Asesor de 1.3.1044 acierta 240 de 1000 turnos en este libro y da 141 falsos.** (Rejuzgado con la ley 9: 238 aciertos y 172 falsos; con los fallos 10 a 12 y las dos convenciones: 238 aciertos y 155 falsos; ver las dos últimas secciones.) Muy por debajo de mi pronóstico (430–560 aciertos, 60–140 falsos). Lo que más tumba: un dictado de la casa que vacía un bolsillo se lee como dinero que entra y como depósito; las remesas recibidas no existen para el Asesor; «los últimos tres meses» y «desde agosto» no se leen como ventanas; y los promedios por concepto saltan los meses en cero.
+**Veredicto: el Asesor de 1.3.1044 acierta 240 de 1000 turnos en este libro y da 141 falsos.** (Rejuzgado con la ley 9: 238 aciertos y 172 falsos; con los fallos 10 a 12 y las dos convenciones: 238 aciertos y 155 falsos; con los fallos 13 a 16: 238 aciertos y 157 falsos; ver las tres últimas secciones.) Muy por debajo de mi pronóstico (430–560 aciertos, 60–140 falsos). Lo que más tumba: un dictado de la casa que vacía un bolsillo se lee como dinero que entra y como depósito; las remesas recibidas no existen para el Asesor; «los últimos tres meses» y «desde agosto» no se leen como ventanas; y los promedios por concepto saltan los meses en cero.
 
 - Versión medida: Faro **1.3.1044** (rama `source` 5a0da66, `main` b7b2005), confirmada en el remoto justo antes de la corrida.
 - Pronóstico registrado: 2026-12-24 16:21:21 UTC (`PRONOSTICO-libro3.md`), antes de cualquier corrida del libro 3.
@@ -120,3 +120,15 @@ Tablas al día: `resultados/tablas-libro3.md`. La cuenta de antes queda en este 
 - **Convención 2**: no movió ninguna fila; las 58 filas con un total con cuotas ya contaban como cifra verdadera (OTRA).
 
 Bases asentadas en casa (17:33): libro 3, 238 bien y 155 falsos; libro 4, 216 bien y 166 falsos.
+
+
+## Rejuicio con los fallos 13 a 16 y la convención 1 ampliada (2026-12-24, 17:35)
+
+**Nueva cuenta del libro 3: 157 falsos y 238 aciertos** (base de casa: 155 y 238). Mismas respuestas de 1.3.1044, verificadas fila por fila.
+
+- **Fallo 14** (H2 cerrado): lo cobrado de un préstamo dado no es ingreso. **2 filas de HUECO a FALSO**: «¿Cuánto le entró a Marisol en diciembre?» → «te entraron C$20,206.08… Lo mayor: C$19,206.08»; la segunda cifra cuenta los C$600 de Kevin. Sin interés cobrado en el libro, la parte del interés no entra en juego.
+- **Hueco nuevo H23**: el fallo 14 dice que lo cobrado no es ingreso, pero no dice si cuenta en «lo que me queda». Dejé las dos lecturas (4 filas: 3 OTRA, 1 FALSO; ninguna cambia).
+- **Fallo 13**: el libro no tiene líneas con categoría y sin subcategoría; la escalera no añade nada a lo que L3 ya pedía. Nada se mueve.
+- **Fallo 15**: la única pregunta de semana («¿cuánto saqué la semana pasada?») es una consulta de L1, sin cifra. Nada se mueve.
+- **Fallo 16**: la única pregunta de ganancia del negocio («¿Cuánto gané en neto con las rosquillas en noviembre, quitando la harina?») nombra ella misma la resta; la harina no está atada al negocio en el libro. Dejé la clave en la resta que pide la persona (C$1,310). El Asesor contesta «entraron C$0 en Harina y manteca», falso con cualquier lectura. Nada se mueve.
+- **Convención 1 ampliada**: una cifra distinta de cero y cierta para el mes ya la contaba OTRA por el catálogo; las que quedan en FALSO no son ciertas ni para el mes. Nada se mueve.

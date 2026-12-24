@@ -21,3 +21,4 @@ Notas (2026-12-24, libro 4):
 - `SIN_CUOTAS=1` antes del corredor saca del catálogo de cifras verdaderas el total con cuotas. Sirve solo para medir la sensibilidad que declaran los reportes; las cuentas oficiales corren sin esa variable.
 - `resultados/libro4-corrida1-…` y `libro4-corrida2-…` guardan las corridas anteriores a las correcciones que declara `REPORTE-libro4.md`.
 - Fallos 10 a 12 y convenciones 1 y 2 de la casa (17:20) dentro de las claves y del juez; ver la última sección de cada reporte.
+- Fallos 13 a 16 y la convención 1 ampliada (17:35) dentro de las claves donde tocan; ver la última sección de cada reporte.

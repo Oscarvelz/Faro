@@ -46,13 +46,13 @@
 
 ## Huecos de ley tocados (filas cuya clave los nombra)
 
-- H2: 35 filas
 - H4: 2 filas
 - H12: 8 filas
 - H17: 3 filas
 - H18: 2 filas
 - H19: 8 filas
 - H20: 2 filas
+- H23: 3 filas
 
 ## Marca de ley que faltó (filas MARCA)
 
