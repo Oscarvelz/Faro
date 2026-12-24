@@ -47,6 +47,7 @@
  *    seguía contando entre las no nacidas.)
  */
 import { bookMode, readAdvisor, type BookMode } from "./advisor.ts";
+import { actoDelDictado, completarPregunta, esPreguntaCompleta, responderDelActo, type SesionHilo } from "./libreta.ts";
 import { cabezaOidoVota } from "./cabeza-oido.ts";
 import { cabezaCiudadanoLista, cabezaCiudadanoResuelve, type CiudadanoLibro } from "./cabeza-ciudadano.ts";
 import { cabezaFormaVota } from "./cabeza-forma.ts";
@@ -35307,9 +35308,48 @@ function answerBankQuestionInner(
   convo?: ConvoFrame | null,
   askFrame?: AskFrame | null,
   self?: AskSelf,
+  hilo?: SesionHilo | null,
 ): BankResult {
   const withConvo = (r: BankResult, sourceRaw: string): BankResult =>
     r.kind === "answer" && !("convo" in r) ? { ...r, convo: buildConvoFrame(state, key, names, sourceRaw, today, r) } : r;
+  /* LA LIBRETA DEL HILO (Fase 4 de la ruta del estado
+   * dictado, contrato de la Fase 3): con sesión presente,
+   * tres reglas corren antes que la cascada; sin sesión,
+   * este bloque no existe y la cascada queda como estaba.
+   * La sesión la aplica el llamador con aplicarTurno de la
+   * libreta; aquí solo se lee. */
+  if (hilo) {
+    /* (a) Llenar la pregunta pendiente: solo cuando la
+     * cola NO se basta a sí misma (preguntada sola no
+     * responde) y la pregunta juntada sí responde. Si la
+     * cola responde sola, no hay partida que llenar y el
+     * turno sigue su curso normal. */
+    if (hilo.preguntaPendiente && !actoDelDictado(raw)) {
+      const sola = answerBankQuestionInner(state, key, lang, names, raw, parseCtx, today, pin, mode, learned, null, null, self, null);
+      if (sola.kind !== "answer") {
+        const completa = completarPregunta(hilo.preguntaPendiente, raw);
+        const r = answerBankQuestionInner(state, key, lang, names, completa, parseCtx, today, pin, mode, learned, null, null, self, null);
+        if (r.kind === "answer") return r;
+      }
+    }
+    /* (b) La pregunta sobre el acto se sirve de la
+     * libreta, con su eco: solo la forma corta y anafórica,
+     * sin ámbito del libro (mes, total, semana), que es de
+     * los lectores del libro. */
+    if (!actoDelDictado(raw) && !/\b(mes|month|semana|week|ano|year|total|history|historial)\b/.test(foldQ(raw))) {
+      const delActo = responderDelActo(hilo, raw, lang);
+      const fuenteActo = delActo?.familia === "deudas" ? "central.pagos" : "central.gastare";
+      if (delActo) return { kind: "answer", family: delActo.familia as BankFamilyId, verdict: delActo.verdict, pieces: [], note: null, source: [fuenteActo], lines: 0 };
+    }
+    /* La regla de la pregunta completa por sí sola NO se
+     * sienta en esta pieza: medida en el campo, preferir la
+     * respuesta sola siempre que exista mueve 567 filas, la
+     * mayoría hijas legítimas cuya forma completa también
+     * responde sin contexto con otra lectura. Su forma
+     * medida es la de los gemelos (la conversación AJENA no
+     * cambia la respuesta), y entra como regla propia con
+     * esa medida delante, no como preferencia ciega. */
+  }
   // OLA 21 · ¿POR QUÉ? — la procedencia se despliega (MYCIN: WHY/HOW).
   // Se juzga ANTES del seguimiento: «¿por qué?» no cambia un eje,
   // interroga la cuenta anterior. La puerta es estrecha a propósito:
@@ -36760,13 +36800,14 @@ export function answerBankQuestion(
   convo?: ConvoFrame | null,
   askFrame?: AskFrame | null,
   self?: AskSelf,
+  hilo?: SesionHilo | null,
 ): BankResult {
-  const r = answerBankQuestionCasa(state, key, lang, names, raw, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+  const r = answerBankQuestionCasa(state, key, lang, names, raw, parseCtx, today, pin, mode, learned, convo, askFrame, self, hilo);
   const cambioFallido = r.kind === "answer" && r.family === "porque" && /(no logro aplicarlo|can't apply that change|no logro aplicarlo con palabras|apply that change in words)/.test(r.verdict ?? "");
   if ((r.kind === "unknown" || cambioFallido) && convo?.question && !self?.elipsisHecha) {
     const full = elipsisDelHilo(convo.question, raw);
     if (full) {
-      const rf = answerBankQuestionCasa(state, key, lang, names, full, parseCtx, today, pin, mode, learned, convo, askFrame, { ...(self ?? {}), elipsisHecha: true } as AskSelf);
+      const rf = answerBankQuestionCasa(state, key, lang, names, full, parseCtx, today, pin, mode, learned, convo, askFrame, { ...(self ?? {}), elipsisHecha: true } as AskSelf, hilo);
       /* Si la pregunta completa solo halla «nada anotado como…», la
        * reparación de la casa (su conteo y su puerta) se queda. */
       const sinRegistro = rf.kind === "answer" && /(nada anotado como|nothing recorded as|no tengo nada anotado)/i.test(rf.verdict ?? "");
@@ -36789,6 +36830,11 @@ function answerBankQuestionCasa(
   convo?: ConvoFrame | null,
   askFrame?: AskFrame | null,
   self?: AskSelf,
+  // ENMIENDA DE CANON (1.3.1036): la capa Casa de la casa (de las
+  // curas del Asesor, 1.3.1011) se sienta entre la entrada pública y
+  // la cascada; el hilo de la libreta la atraviesa sin tocarla, igual
+  // que en el árbol del Constructor la entrada llama directo.
+  hilo?: SesionHilo | null,
 ): BankResult {
   /* LAS CURAS DEL ASESOR (2026-12-22): la forma de la calle corre
    * primero en su forma canónica; si esa no contesta, la original
@@ -36802,7 +36848,7 @@ function answerBankQuestionCasa(
   }
   const mem = memoryAnswer(state, lang, raw, today);
   if (mem) return conMayusculaInicial(conSombraUniverso(conSombraConsejos(conSombraAlcance(conServicioCadena(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conPuertaFamilia(conSombraFamilia(mem, convo, raw), state, key, lang, names, raw, parseCtx, today, convo), state, today, names), state, key, names), state, today, names), state, key, today, names, raw, lang, parseCtx, convo), state, today, names, raw, lang), state, key, today, names, lang), state, key, today, names, lang));
-  const r0 = answerBankQuestionInner(state, key, lang, names, raw, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+  const r0 = answerBankQuestionInner(state, key, lang, names, raw, parseCtx, today, pin, mode, learned, convo, askFrame, self, hilo);
   let r = r0;
   if (r.kind !== "unknown" && "family" in r) {
     const mother = SUBLABEL_MOTHER[r.family as string];

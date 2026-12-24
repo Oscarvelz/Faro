@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1036",
+    date: "2026-12-24",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor recuerda lo que acabas de dictar",
+      en: "The Advisor remembers what you just dictated",
+    },
+    points: {
+      es: [
+        "Si dictas un préstamo o un envío y luego preguntas por él, el Asesor responde de lo que acabas de dictar; y si tu pregunta quedó partida en dos mensajes, la junta y la responde.",
+      ],
+      en: [
+        "If you dictate a loan or a remittance and then ask about it, the Advisor answers from what you just dictated; and if your question was split across two messages, it joins it and answers it.",
+      ],
+    },
+  },
+  {
     version: "1.3.1035",
     date: "2026-12-23",
     level: "menor",

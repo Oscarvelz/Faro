@@ -72,6 +72,7 @@ import { takeTurn } from "@/lib/faro/turns";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Compass, CreditCard, Flag, History, Hourglass, LogIn, LogOut, PiggyBank, Scale, Send, Settings, Shield, Sunrise, ThumbsDown, ThumbsUp, Wallet, X } from "lucide-react";
 import { answerBankQuestion, preparaRespuesta, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, convoTurnoMuerto, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
+import { aplicarTurno, sesionVacia, type SesionHilo } from "@/lib/faro/libreta";
 import { pedirCabezas } from "@/lib/faro/cabezas-carga";
 import { appendEntry, askRecordOf, entryDateLabel, entryFromResult, latestOfKey } from "@/lib/faro/askrecord";
 import type { AskEntry } from "@/lib/faro/types";
@@ -181,6 +182,12 @@ export function AskBox() {
   // misma entrada no suene dos veces seguidas con la misma forma.
   const tratoCount = useRef(0);
   const greetSpentRef = useRef(false);
+  // LA LIBRETA DE LA SESIÓN (1.3.1036, Fase 4 de la ruta del estado
+  // dictado): la caja guarda la SesionHilo de la conversación, la pasa
+  // como último argumento de la cascada y registra cada turno con
+  // aplicarTurno tras la respuesta. Sin este cableado la pieza es
+  // inerte; la ley de edad de la libreta gobierna la frontera.
+  const hiloRef = useRef<SesionHilo>(sesionVacia());
   // OLA 902: el nombre tejido en el trato — el primer saludo de la
   // conversación y la primera despedida lo llevan, una vez cada
   // uno; la conversación que sigue no lo repite (no muletilla).
@@ -696,11 +703,28 @@ export function AskBox() {
     const patterns = askPatternsOf(session.ledger);
     // OLA 27 (Familia 9, F27-2): el seguimiento recibe LOS MISMOS
     // patrones que la cascada — su ctx ya no nace con learned vacío.
+    // LA FRONTERA DE LA SESIÓN SE APLICA A LA ENTRADA (fallo de la
+    // casa, 1.3.1036): la edad de la libreta se juzga con la marca del
+    // turno que llega ANTES de servir su pregunta, no tras la
+    // respuesta — con el orden contrario, la primera pregunta tras un
+    // silencio mayor de 30 minutos se serviría una vez de un acto ya
+    // muerto, y esa herencia es la que la ruta existe para matar. El
+    // valor es el de la cerca viva desde 1.3.918 y el FRONTERA_MIN de
+    // la libreta; aplicarTurno vuelve a juzgarla al registrar, con el
+    // mismo resultado.
+    if (hiloRef.current.ultimoTurnoEn) {
+      const gapMin = (Date.now() - Date.parse(hiloRef.current.ultimoTurnoEn)) / 60000;
+      if (Number.isFinite(gapMin) && gapMin > 30) hiloRef.current = sesionVacia();
+    }
     const fu = pin ? null : answerFollowUp(session.ledger, key, lang, names, clean, ctx(), todayLocal(), frame, mode, patterns);
     // OLA 32 (Familia 4, Q32-4): la caja enhebra también su marco §20
     // vivo a la cascada — el turno del «¿por qué?» lo devuelve intacto
     // (porqueResult lo conserva), en vez de cerrarlo con r.frame ?? null.
-    let r = fu ?? answerBankQuestion(session.ledger, key, lang, names, clean, ctx(), todayLocal(), pin, mode, patterns, convo, frame, { advisorName, greetPending: greet != null && !greetSpentRef.current, callIndex: nameCallCount.current + tratoCount.current, cierreCordial: namedFarewellRef.current });
+    let r = fu ?? answerBankQuestion(session.ledger, key, lang, names, clean, ctx(), todayLocal(), pin, mode, patterns, convo, frame, { advisorName, greetPending: greet != null && !greetSpentRef.current, callIndex: nameCallCount.current + tratoCount.current, cierreCordial: namedFarewellRef.current }, hiloRef.current);
+    // LA LIBRETA (1.3.1036): el turno queda registrado con su respuesta
+    // antes de cualquier salida temprana — el acto dictado entra en la
+    // pila aunque el turno siga por la puerta del relato o de la orden.
+    hiloRef.current = aplicarTurno(hiloRef.current, clean, new Date().toISOString(), { respondido: r.kind === "answer" });
     if (!fu && r.kind === "answer" && r.family === "social") tratoCount.current += 1;
     /* LA CURA V2: la cascada no tuvo respuesta; el borrador de la
      * puerta desnuda, guardado arriba, se presenta ahora. */
