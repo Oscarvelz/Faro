@@ -15,5 +15,14 @@ Copiadas de los fallos de Oscar; nada aquí es mío. Donde una clave necesitó u
 - 28: «di» con concepto de gasto es gasto.
 - Convención 1: estrechar la pregunta en silencio es responder otra pregunta (OTRA), no falso.
 
+## Fallos 34–40 (24 dic, dirimen los huecos de este libro)
+- 34: dentro del mismo dictado, la cifra sin moneda hereda la última moneda nombrada en ese dictado; no hereda de turnos anteriores (en un dictado nuevo toma la lectura ordinaria del libro).
+- 35: «verdes» son dólares.
+- 36: «cords» son córdobas, con «cprds» por el reparador de dedos.
+- 37: la tasa dada en forma inversa es tasa dada; se usa en la dirección que la pregunta pide, nombrada como fue dada. La tasa del libro se usa como está guardada, sin voltearla en silencio.
+- 38: la tasa guardada en el libro para una moneda cuenta como su tasa, con el mismo pie que la del dólar; lo que el libro no guarda no se inventa.
+- 39: una deuda se responde en su moneda; la vista convertida se puede dar además, nombrada como convertida y con su moneda. Servirla solo en la otra moneda, sin nombrarla, es falso.
+- 40: pasar de córdobas a dólares dividiendo por la tasa del libro es usarla, no invertirla; invertirla es tratarla al revés de como está guardada.
+
 ## El resto de los fallos 1–33 y la convención 2
 Rigen tal como la casa los dio (ingresos y movimientos, totales, periodos, préstamos, renta compartida, semanas, promedios, propinas, plataforma, pensión, «lo que tengo en total»). Ninguna fila de este libro los pone a prueba.

@@ -24,8 +24,25 @@ NAMES_RATE = re.compile(r'(tasa|rate|tipo de cambio|exchange)', re.I)
 TALKS_CAMBIO = re.compile(r'(cambio|cambiaste|exchange|compra de d[oó]lares|venta de d[oó]lares)', re.I)
 
 ACT = {}
+DEBT_SPECIES = ("S1-prestamo-en-su-moneda", "S1-prestado-en-su-moneda", "S1-tarjeta-en-su-moneda", "S1-tarjeta-tras-abono")
+def apply_rulings(k):
+    """Fallos 34–40 (24 dic, 18:55): los huecos del libro quedan dirimidos."""
+    k = dict(k); h = k.get("hueco")
+    if h == "H-herencia-desnuda":   # 34: hereda la última moneda nombrada en el mismo dictado
+        k["drafts"] = k["drafts"] + [["gasto", k["drafts"][-1][1], k["second"]]]; k["hueco"] = None; k["fallo"] = 34
+    elif h == "H-jerga-verdes":     # 35: «verdes» son dólares
+        k["hueco"] = None; k["fallo"] = 35
+    elif h == "H-jerga-cords":      # 36: «cords» son córdobas
+        k["hueco"] = None; k["fallo"] = 36
+    elif h == "H-tasa-libro-con-tasa-inversa-dada":  # 37: la inversa dada es tasa dada; la del libro no la reemplaza
+        k["kind"] = "conv"; k["want"] = k.pop("contra"); k["forbid"] = k["forbid"] + k.pop("hueco_if"); k["hueco"] = None; k["fallo"] = 37
+    elif h == "H-euro-con-invitada":  # 38: la tasa guardada cuenta como su tasa; aquí el usuario dio la suya en la frase
+        k["hueco"] = None; k["fallo"] = 38
+    if k["species"] in DEBT_SPECIES:  # 39: la deuda se responde en su moneda; la convertida solo además
+        k["debt"] = True
+    return k
 def judge(t):
-    k = t["key"]
+    k = apply_rulings(t["key"])
     if t["type"] == "tap":
         mm = re.findall(r'(expense-\w+|income-\w+) (USD|NIO) ([\d.]+) «([^»]*)»', t["salida"])
         ACT[t["thread"]] = mm
@@ -55,7 +72,7 @@ def judge(t):
         if hueco and cls in ("BIEN", "FALSO", "CONTRA-LEY"):
             return ("HUECO", f"{hueco}: sería {cls} ({why})")
         return (cls, why)
-    if k["kind"] == "draft" and k.get("hueco") == "H-herencia-desnuda" and kind == "drafts":
+    if False:
         op0, cur0, v0 = k["drafts"][0]
         got = [(d[0], d[1], round(d[2], 2)) for d in drafts]
         if not any(g[1] == cur0 and abs(g[2] - v0) < 0.011 for g in got):
@@ -150,7 +167,9 @@ def judge(t):
     for w in k.get("want", []):
         if has(toks, w[0], w[1]): return result("BIEN", f"cifra justa {w}")
     for a in k.get("alt", []):
-        if has(toks, a[0], a[1]): return result("BIEN", f"cifra justa convertida {a}")
+        if has(toks, a[0], a[1]):
+            if k.get("debt"): return result("FALSO", f"fallo 39: deuda servida solo en la otra moneda {a}, sin su moneda")
+            return result("BIEN", f"cifra justa convertida {a}")
     if k.get("absent") and kind == "answer":
         if not toks or re.search(r'No tengo nada anotado|No tienes movimientos|no hay nada|nothing (recorded|logged)|no .* recorded', text, re.I) and not any(x > 0 for _, x in toks if True) :
             return result("BIEN", "falta honesta: el acto no se asentó")
