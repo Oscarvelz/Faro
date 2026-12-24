@@ -49,7 +49,7 @@ la B calla más (174 abstenciones).
 9. **La semana pasada se cuenta de lunes** (fallo 15): 20 falsos en la B.
 
 **Los avisos**
-10. **Ley 3 por toda la escalera en cero**: 117 respuestas con la cifra bien no nombran lo sin categoría.
+10. **Ley 3 por toda la escalera en cero**: 136 respuestas con la cifra bien no nombran lo sin categoría (38 de ellas tampoco dicen que diciembre va a medias).
 11. **Ley 8 en cero**: los promedios ($344.55 y $412.50) no dicen que diciembre va a medias.
 12. **Lo que queda no resta la cuota pendiente** (fallo 12, mitad A): 20 de 20 falsos. En la B, con la cuota ya
    pagada, acierta 20 de 20.
