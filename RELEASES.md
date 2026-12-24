@@ -8520,3 +8520,55 @@ pruebas, tipos en cero; los fallos son captura882, la
 frontera de siempre y el espécimen de YearCard
 declarado arriba. Novedades: nota menor con el tema
 del Asesor y la línea del acta.
+
+## 1.3.1036 — LA LIBRETA DEL HILO (Fase 4 de la ruta del estado dictado, cubo 3)
+
+Si dictas un préstamo o un envío y luego preguntas
+por él, el Asesor responde de lo que acabas de
+dictar; y si tu pregunta quedó partida en dos
+mensajes, la junta y la responde. La pieza es la
+libreta de la sesión (src/lib/faro/libreta.ts):
+guarda los actos dictados de la conversación y la
+pregunta que quedó pendiente, con su ley de edad de
+30 minutos atada a la cerca viva desde la 918. Acta
+del asiento:
+traslado/integracion/ruta-estado-dictado/ACTA-ASIENTO-FASE-4.md.
+Su medida: batería 8 de 8 y par de campo A/B de 117
+distintas (18 servidas del acto, 85 de silencio a
+respuesta, 14 variantes nombradas para el par del
+Corredor, 0 respuestas perdidas a falta); la deriva
+sin sesión es cero. La regla (c) se construyó, se
+midió (movía 567 filas) y se retiró en su silla; no
+viaja.
+
+La llegada es trabajo de Canon, declarado en el
+acta: la caja guarda la sesión, la pasa como último
+argumento de la cascada y registra cada turno con
+aplicarTurno tras la respuesta. Por el fallo de la
+casa sobre el punto que el Juez del hielo dejó
+abierto, la frontera de edad se aplica ADEMÁS a la
+entrada del turno, con la marca del turno que llega
+y antes de servir su pregunta: con el orden
+contrario, la primera pregunta tras un silencio
+mayor de 30 minutos se serviría una vez de un acto
+ya muerto. La repetición desde el Historial no
+alimenta la sesión: no es un turno vivo.
+
+Dos enmiendas de Canon, declaradas: (1) el árbol del
+Constructor no trae la capa Casa de las curas de la
+1011 que Canon sienta entre la entrada pública y la
+cascada; el hilo la atraviesa con un parámetro más en
+su firma y en sus dos llamadas, sin tocar su
+comportamiento (la fusión ingenua lo dejaba sin
+enhebrar y la batería del hilo lo cazó). (2) El
+cableado de la caja lleva el comentario del fallo de
+la frontera a la entrada. Grupo de la casa 62 de 62
+y tipos en cero. Corrida de la casa: 7.883 pruebas,
+tipos en cero; los fallos son captura882, la frontera
+de siempre y el espécimen de YearCard declarado en
+la 1035, ninguno de esta pieza. Declarado: la línea
+de la batería nueva cayó tras el bucle en el guion
+de la corrida y el chunk 06 corrió sin ella; la
+batería se corrió aislada sobre la misma copia, 8 de
+8, y el total la incluye. Novedades: nota menor con
+el tema del Asesor y la línea del acta.
