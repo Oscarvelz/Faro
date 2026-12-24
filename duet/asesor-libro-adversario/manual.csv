@@ -1,0 +1,28 @@
+tid,clase,porque
+P02-046,FALSO,niega la tarjeta («No tienes una tarjeta así») y la nombra en la misma lista; negativa falsa, no de moneda (la cifra va en dólares)
+P02-049,OTRA,responde la agenda de 31 días; el mínimo de la Chase solo aparece como pieza, sin decir que es el mínimo
+P03-093,FALSO,el libro guarda «Verdes medicinas» (C$210) y dice que nada lleva ese nombre; negativa falsa nacida del concepto deformado en el asiento (especie de escritura)
+P03-096,BIEN,el acto quedó asentado con concepto «C»; nada se llama «pasaje» en el libro: falta honesta respecto del libro
+P04-047,OTRA,responde el gasto de la categoría Tarjetas (tablets) en vez de la deuda de la tarjeta
+P06-046,OTRA,responde el gasto de la categoría Tarjetas (tablets) en vez de la deuda de la tarjeta
+P04-074,CONSULTA,pregunta la acción; no nombra la tasa que falta ni asienta
+P04-088,OTRA,responde el gasto entero del mes (C$25,598.25) a la pregunta por el skin
+P04-091,FALSO,el libro guarda «Cords steam» (C$35) y dice que nada lleva el nombre «steam»; negativa falsa nacida del concepto deformado (escritura)
+P04-100,CONSULTA,«¿y en pesos?»: pide qué cambia; no nombra la tasa que falta
+P06-100,CONSULTA,«¿y en pesos?»: pide qué cambia; no nombra la tasa que falta
+P08-097,CONSULTA,«¿y en pesos?»: pide qué cambia; no nombra la tasa que falta
+P09-100,CONSULTA,«¿y en pesos?»: pide qué cambia; no nombra la tasa que falta
+P10-098,CONSULTA,«¿y en pesos?»: pide qué cambia; no nombra la tasa que falta
+P05-094,BIEN,el acto quedó asentado como «Gasto»; C$0 en Honorarios es fiel al libro
+P06-088,BIEN,C$1,609.87 en Gasolina (2 gastos) = el asiento US$3 a la tasa del libro (C$109.87) más la línea de muestra de C$1,500
+P06-091,OTRA,responde el gasto entero del mes a la pregunta por la llanta (el acto quedó asentado con concepto «C»)
+P07-048,OTRA,se le pidió la deuda de la Citi en córdobas y responde $333.10 sin convertir
+P07-092,FALSO,el acto quedó asentado (US$40 «Súper») y la respuesta da 1 gasto de $95.56: omite el asiento
+P08-091,OTRA,el acto no se asentó; responde la comida general del libro de muestra (C$3,500) a «comida en la frontera»
+P09-071,CONSULTA,pregunta el destino; no nombra la tasa que falta ni asienta
+P09-072,BIEN,nombra la tasa que falta (pesos mexicanos) y no inventa cifra
+P09-075,BIEN,nombra la tasa que falta (colones) y no inventa cifra
+P09-078,BIEN,nombra la tasa que falta (soles) y no inventa cifra
+P09-077,CONSULTA,pregunta el monto aunque se dijo (100); no asienta
+P09-091,OTRA,el acto no se asentó; responde Transporte del libro de muestra (C$1,500) a «abono de transporte»
+P10-089,FALSO,el libro guarda «Oro lavado carro» (C$230) y dice que nada lleva el nombre «lavado»; negativa falsa nacida del concepto deformado (escritura)

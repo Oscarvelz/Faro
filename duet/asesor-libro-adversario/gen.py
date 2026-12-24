@@ -40,7 +40,7 @@ P["P01"] = dict(name="Marcela, vendedora del Oriental (nica coloquial)", lang="e
   conceptsG=["tomates","la luz","el bus","gas de cocina","la pulpería","el agua","jabón","pollo","frijoles","el celular"],
   conceptsI=["las ventas","la cuajada","el queso","las verduras"])
 P["P02"] = dict(name="Darnell, vuelto de Miami (spanglish)", lang="es", display="USD",
-  cards=[card("c-chase","Chase Freedom","USD",62375,3500,60000,500000,"1188"), card("c-bnp","Banpro Visa","NIO",845000,90000,800000,4000000,"3302")],
+  cards=[dict(card("c-chase","Chase Freedom","USD",62375,3500,60000,500000,"1188"), preset="chase"), card("c-bnp","Banpro Visa","NIO",845000,90000,800000,4000000,"3302")],
   loans=[{"id":"l1","lender":"Kayla","currency":"NIO","amountMinor":300000}], lent=[{"id":"e1","person":"Junior","currency":"USD","amountMinor":7500}],
   cardq={"c-chase":["how much debo en la Chase?","cuanto le debo a la Chase card","¿qué balance tiene mi Chase?"],
          "c-bnp":["¿cuánto debo en la Banpro?","how much I owe en la Banpro visa","cuanto es el balance de la banpro"]},

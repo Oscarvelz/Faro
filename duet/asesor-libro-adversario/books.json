@@ -53,7 +53,8 @@
     "minMinor": 3500,
     "statementMinor": 60000,
     "limitMinor": 500000,
-    "last4": "1188"
+    "last4": "1188",
+    "preset": "chase"
    },
    {
     "id": "c-bnp",

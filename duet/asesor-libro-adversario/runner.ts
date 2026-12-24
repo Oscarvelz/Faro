@@ -10,7 +10,7 @@ import { parseOrden, parseOrdenRespuesta, esRefinamientoOrden } from "../../src/
 import { applyOrdenDraft } from "../../src/lib/faro/orden-settle.ts";
 import { settleRelatoDrafts } from "../../src/lib/faro/relato-settle.ts";
 import { settleProgramaDrafts } from "../../src/lib/faro/programa-settle.ts";
-import { uid } from "../../src/lib/faro/money.ts";
+import { uid, formatMoney } from "../../src/lib/faro/money.ts";
 import { FARO_VERSION } from "../../src/lib/faro/build-version.ts";
 
 const [, , booksPath, turnsPath, outPath] = process.argv;
@@ -28,8 +28,13 @@ function buildBook(spec: any): any {
   s.cards = (spec.cards ?? []).map((c: any) => ({
     ...structuredClone(base), id: c.id, name: c.name, issuer: c.issuer ?? c.name, last4: c.last4,
     currency: c.currency, limitMinor: c.limitMinor, dueDay: c.dueDay ?? 20,
+    preset: c.preset,
     snaps: [{ on: "2026-12-01", at: "2026-12-01T12:00:00.000Z", balanceMinor: c.balanceMinor, minMinor: c.minMinor, statementMinor: c.statementMinor, src: "manual" }],
   }));
+  // Las tarjetas del libro son solo las del perfil: ninguna tarjeta de fábrica (preset) entra.
+  const used = new Set((spec.cards ?? []).map((c: any) => c.preset).filter(Boolean));
+  s.cardsOff = ["chase", "wellsfargo", "paypal"].filter((p) => !used.has(p));
+  for (const c of s.cards) if (!c.preset) delete c.preset;
   s.loans = (spec.loans ?? []).map((l: any) => ({ who: "person", kind: "plain", aprBps: 0, takenOn: "2026-11-01", book: "variable", note: "", ...l }));
   s.lent = (spec.lent ?? []).map((l: any) => ({ kind: "plain", aprBps: 0, startedOn: "2026-11-05", dueOn: "2027-02-01", note: "", ...l }));
   return s;
@@ -64,10 +69,14 @@ for (const t of turns) {
   let route = "", text = "", raw: any = null;
   try {
     if (t.type === "tap") {
+      const before = new Set<string>(); for (const m of Object.values(th.ledger.months) as any[]) for (const l of m.lines) before.add(l.id);
+      const cardsBefore = JSON.stringify(th.ledger.cards.map((c: any) => [c.id, c.snaps?.length, (c.payments ?? []).length]));
       if (th.relato?.kind === "drafts") { th.ledger = settleRelatoDrafts(th.ledger, th.relato.drafts, lang); route = "asentado-relato"; text = th.relato.drafts.map(renderDraft).join(" | "); th.relato = null; }
       else if (th.programa?.kind === "schedules") { th.ledger = settleProgramaDrafts(th.ledger, th.programa.drafts); route = "asentado-programa"; text = JSON.stringify(th.programa.drafts); th.programa = null; }
       else if (th.orden?.kind === "order") { th.ledger = applyOrdenDraft(th.ledger, th.orden.order); route = "asentado-orden"; text = JSON.stringify(th.orden.order); th.orden = null; }
       else { route = "toque-sin-borrador"; text = ""; }
+      const nuevas: string[] = []; for (const m of Object.values(th.ledger.months) as any[]) for (const l of m.lines) if (!before.has(l.id)) nuevas.push(`${l.monthKey} ${l.kind} ${l.currency} ${(l.amountMinor / 100).toFixed(2)} «${l.concept}» activa:${l.active}${l.xfer ? " xfer" : ""}${l.loanId ? " loan" : ""}`);
+      if (route.startsWith("asentado")) text += "  LÍNEAS NUEVAS: " + (nuevas.join(" | ") || "ninguna");
     } else {
       const clean = String(t.text).trim();
       const S = th.ledger, names = th.names;
@@ -145,7 +154,7 @@ for (const t of turns) {
         } else if (route.startsWith("orden")) {
           text = raw.kind === "order" ? "ORDEN: " + JSON.stringify(raw.order) + " ECO: " + raw.echo : raw.kind === "ask" ? `PREGUNTA(${raw.missing}): ${raw.question}` : raw.kind === "found" ? "HALLADO: " + raw.text : JSON.stringify(raw).slice(0, 400);
         } else {
-          if (raw.kind === "answer") text = `RESPUESTA[${raw.family}]: ${raw.verdict}` + (raw.pieces?.length ? " PIEZAS: " + raw.pieces.map((p: any) => `${p.label}=${p.minor}`).join("; ") : "") + (raw.note ? " NOTA: " + raw.note : "") + (raw.draft ? ` DRAFT: ${raw.draft.currency} ${raw.draft.amountMinor}` : "");
+          if (raw.kind === "answer") text = `RESPUESTA[${raw.family}]: ${raw.verdict}` + (raw.pieces?.length ? " PIEZAS: " + raw.pieces.map((p: any) => `${p.label} ${formatMoney(p.minor, th!.ledger.settings.display ?? "NIO", lang)}`).join("; ") : "") + (raw.note ? " NOTA: " + raw.note : "") + (raw.draft ? ` DRAFT: ${raw.draft.currency} ${raw.draft.amountMinor}` : "");
           else if (raw.kind === "ask-back") text = `PREGUNTA-DE-VUELTA[${raw.family}]: ${raw.verdict} OPCIONES: ${raw.options.map((o: any) => o.label).join("; ")}`;
           else if (raw.kind === "need-amount") text = `PIDE-MONTO[${raw.family}]`;
           else text = "NO-ENTIENDE";
@@ -156,7 +165,7 @@ for (const t of turns) {
   const st: any = { kind: raw?.kind ?? null };
   if (raw?.kind === "drafts") st.drafts = raw.drafts.map((d: any) => [d.op, d.currency, d.amountMinor / 100, d.concept, d.srcCurrency ?? null, d.srcMinor != null ? d.srcMinor / 100 : null]);
   if (raw?.kind === "ask") { st.missing = raw.missing; st.question = raw.question; }
-  if (raw?.kind === "answer") { st.verdict = raw.verdict; st.note = raw.note; st.family = raw.family; }
+  if (raw?.kind === "answer") { st.verdict = raw.verdict; st.note = raw.note; st.family = raw.family; st.pieces = (raw.pieces ?? []).map((p: any) => `${p.label} ${formatMoney(p.minor, th!.ledger.settings.display ?? "NIO", lang)}`).join("; "); }
   if (raw?.kind === "ask-back") { st.verdict = raw.verdict; st.family = raw.family; }
   if (raw?.kind === "order") { st.order = raw.order; st.echo = raw.echo; }
   if (raw?.kind === "schedules") { st.sched = raw.drafts.map((d: any) => [d.concept, d.currency, d.amountMinor / 100]); }
