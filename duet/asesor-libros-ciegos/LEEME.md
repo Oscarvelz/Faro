@@ -20,3 +20,4 @@ Notas (2026-12-24, libro 4):
 - Las claves llevan nueve leyes: las ocho de la casa de las 15:57 (L8 con las precisiones de las 16:16) y el fallo 9 de las 16:49 («gasté» no cuenta las cuotas; si hay cuotas en el periodo, se nombran aparte). En la clave, `falsos` guarda la cifra con cuotas: el juez la cuenta FALSO.
 - `SIN_CUOTAS=1` antes del corredor saca del catálogo de cifras verdaderas el total con cuotas. Sirve solo para medir la sensibilidad que declaran los reportes; las cuentas oficiales corren sin esa variable.
 - `resultados/libro4-corrida1-…` y `libro4-corrida2-…` guardan las corridas anteriores a las correcciones que declara `REPORTE-libro4.md`.
+- Fallos 10 a 12 y convenciones 1 y 2 de la casa (17:20) dentro de las claves y del juez; ver la última sección de cada reporte.

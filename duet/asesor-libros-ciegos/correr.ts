@@ -208,6 +208,12 @@ for (const p of PERFILES) {
       if ((f.clase === "ACIERTO" || f.clase === "HUECO") && /\b(make|made|earn|income|payout|tips|gan[oóé]|cobr|ingres)/i.test(texto) && /\byou spent\b/i.test(v.texto)) { f.clase = "OTRA" as never; f.nota = "coincidencia: leyó gasto en una pregunta de ingreso"; }
       if ((f.clase === "ACIERTO" || f.clase === "HUECO") && /promedio|average|per month/i.test(texto) && /this month|este mes/i.test(v.texto) && !/average|promedio|a month|al mes/i.test(v.texto)) { f.clase = "OTRA" as never; f.nota = "coincidencia: dio el mes en curso, no un promedio"; }
       if (f.clase === "ACIERTO" && /L6/.test(ct) && /loan to |préstamo a /i.test(v.texto)) { f.clase = "FALSO" as never; f.nota = "inventa persona y dirección (préstamo dado)"; }
+      // CONVENCIÓN 1 de la casa (17:20): «$0 este mes» ante una pregunta sin periodo no es falso de
+      // cifra: es respuesta a otra pregunta, contada en su clase con su nombre propio.
+      const PERIODO = /\b(this|last|next|past) (\d+ |two |three |few )?(months?|years?|weeks?)|\b(este|el) (mes|año|semana)|[uú]ltimos? (\d+ |dos |tres )?(meses|mes|semanas)|mes pasado|año pasado|semana pasada|\b(today|hoy|yesterday|ayer|tonight|so far|hasta hoy|right now|ahora|since|desde|ago|hace|q[1-4]|quarter|trimestre|week|semana|year|año)\b|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\b|\b\d{1,2}(st|nd|rd|th)?\b/i;
+      const CERO_MES = /((en|in) este mes|in this month|this month)[^.;]{0,40}(C?\$0(\.00)?\b)|C?\$0(\.00)? came in this month/i;
+      const AHORRO = /took out of savings|sacaste de ahorros/i; // el defecto ahí es de concepto (L1), no de periodo
+      if (f.clase === "FALSO" && CERO_MES.test(v.texto) && !AHORRO.test(v.texto) && !PERIODO.test(texto)) { f.clase = "OTRA" as never; f.nota = "convención 1: $0 de este mes ante pregunta sin periodo"; }
       cuenta[p.id]![f.clase] = (cuenta[p.id]![f.clase] ?? 0) + 1;
       filas.push([quien, p.id, String(hi + 1), String(ti + 1), clase, texto, claveTxt(clave), v.via, v.kind, v.texto.replace(/\s+/g, " "), f.cifras, f.clase, f.nota]);
     });

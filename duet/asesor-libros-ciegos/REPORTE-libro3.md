@@ -1,6 +1,6 @@
 # Libro 3 · La casa de Doña Marisol — reporte de la medición
 
-**Veredicto: el Asesor de 1.3.1044 acierta 240 de 1000 turnos en este libro y da 141 falsos.** (Rejuzgado con la ley 9: 238 aciertos y 172 falsos; ver la última sección.) Muy por debajo de mi pronóstico (430–560 aciertos, 60–140 falsos). Lo que más tumba: un dictado de la casa que vacía un bolsillo se lee como dinero que entra y como depósito; las remesas recibidas no existen para el Asesor; «los últimos tres meses» y «desde agosto» no se leen como ventanas; y los promedios por concepto saltan los meses en cero.
+**Veredicto: el Asesor de 1.3.1044 acierta 240 de 1000 turnos en este libro y da 141 falsos.** (Rejuzgado con la ley 9: 238 aciertos y 172 falsos; con los fallos 10 a 12 y las dos convenciones: 238 aciertos y 155 falsos; ver las dos últimas secciones.) Muy por debajo de mi pronóstico (430–560 aciertos, 60–140 falsos). Lo que más tumba: un dictado de la casa que vacía un bolsillo se lee como dinero que entra y como depósito; las remesas recibidas no existen para el Asesor; «los últimos tres meses» y «desde agosto» no se leen como ventanas; y los promedios por concepto saltan los meses en cero.
 
 - Versión medida: Faro **1.3.1044** (rama `source` 5a0da66, `main` b7b2005), confirmada en el remoto justo antes de la corrida.
 - Pronóstico registrado: 2026-12-24 16:21:21 UTC (`PRONOSTICO-libro3.md`), antes de cualquier corrida del libro 3.
@@ -108,3 +108,13 @@ Ontología del tester: C0 cifra directa · C1 derivada · C2 estado · C3 moneda
 - El retiro de bolsillo como movimiento (fallo de la casa): mis claves ya lo leían así. No cambia ninguna fila.
 
 Tablas al día: `resultados/tablas-libro3.md`. La cuenta de antes queda en este reporte y en el historial de la rama (a2fe8af).
+
+
+## Rejuicio con los fallos 10 a 12 y las dos convenciones (2026-12-24, 17:20)
+
+**Nueva cuenta del libro 3: 155 falsos y 238 aciertos** (antes 172 y 238). Mismas respuestas, verificadas fila por fila.
+
+- **Convención 1**: «C$0 en este mes» ante pregunta sin periodo pasa de FALSO a OTRA: **17 filas** («¿Cuánto gasté en el regalo de Valeria?» → «En este mes gastaste C$0»). En 5 de ellas la dirección también va al revés (la pensión leída como gasto, Netflix como ingreso). Las respuestas de «saqué» leído como retiro de ahorro siguen falsas: su defecto es de concepto (L1).
+- **Fallos 10 y 11**: no tocan este libro (no hay compañero que devuelva, y el libro nace el 1 de agosto).
+- **Fallo 12**: «lo que sobró» resta las cuotas ya pagadas. No queda cuota de diciembre sin pagar al 24. Ninguna fila cambió de clase.
+- **Convención 2**: no movió ninguna fila; las 58 filas con un total con cuotas ya contaban como cifra verdadera (OTRA).

@@ -1,6 +1,6 @@
 # Libro 4 · Danny, chofer en Houston — reporte de la medición
 
-**Veredicto: el Asesor de 1.3.1044 da 163 falsos y 213 aciertos de 1000 turnos en este libro.** Con la ley 9 dentro de las claves. Sin la ley 9 serían 134 falsos. Lo que más tumba: lo que entra por la plataforma, las mudanzas y la parte de la renta de Marco se contesta como gasto («you spent $0 on DriveNow payout»); las palabras en español de un usuario que habla spanglish no se ubican en un libro en inglés; «saqué» se lee como retiro de ahorro; y todo gasto del mes cuenta las cuotas de OneMain y del tío Rafa.
+**Veredicto: el Asesor de 1.3.1044 da 163 falsos y 213 aciertos de 1000 turnos en este libro.** (Rejuzgado con los fallos 10 a 12 y las dos convenciones: 166 falsos y 216 aciertos; ver la última sección.) Con la ley 9 dentro de las claves. Sin la ley 9 serían 134 falsos. Lo que más tumba: lo que entra por la plataforma, las mudanzas y la parte de la renta de Marco se contesta como gasto («you spent $0 on DriveNow payout»); las palabras en español de un usuario que habla spanglish no se ubican en un libro en inglés; «saqué» se lee como retiro de ahorro; y todo gasto del mes cuenta las cuotas de OneMain y del tío Rafa.
 
 - Versión medida: Faro **1.3.1044** (rama `source` 5a0da66, `main` b7b2005), confirmada en el remoto antes de cada corrida.
 - Pronóstico registrado: 2026-12-24 16:39:20 UTC (`PRONOSTICO-libro4.md`), antes de la primera corrida.
@@ -116,3 +116,27 @@ Los dos rejuicios no corren de nuevo un motor distinto: corrí la misma versión
 - Los patrones aprendidos y el nombre del Asesor van vacíos.
 - El préstamo de OneMain lo planté con la receta de préstamos de la casa (`addLoan`, `payLoan`). Si la app guarda los préstamos de entidad de otra forma, las filas de OneMain se releen.
 - El juez es mío. El constructor no certifica su propio trabajo: la casa puede releer cualquier fila en el CSV.
+
+
+## Rejuicio con los fallos 10 a 12 y las dos convenciones (2026-12-24, 17:20)
+
+**Nueva cuenta del libro 4: 166 falsos y 216 aciertos** (antes 163 y 213). Mismo Asesor 1.3.1044, sin correr un motor nuevo: corrí la misma versión solo para rejuzgar y las 1000 respuestas salen idénticas, fila por fila.
+
+| clase | antes | ahora |
+|---|---|---|
+| FALSO | 163 | **166** |
+| OTRA | 263 | 275 |
+| MARCA | 15 | 17 |
+| ACIERTO | 213 | **216** |
+| CONSULTA de más | 26 | 26 |
+| SILENCIO | 275 | 275 |
+| HUECO | 27 | 7 |
+| NO_PUNTUADA | 18 | 18 |
+
+- **Fallo 10** (H16 cerrado): lo que Marco devuelve no es ingreso. Los ingresos que lo cuentan pasan a falsos: **15 filas de HUECO a FALSO** («cuanto gane en noviembre» → «$3,272.50 came in»; sin lo de Marco son US$2,572.50). El dictado «Marco paid me his half of rent, 700» sigue falso: la libreta lo arma como pago que sale, y ningún borrador del motor lo ata a la renta.
+- **Fallo 10, lectura mía de «cuando el libro lo ata»**: planté lo de Marco como línea suelta, con su persona, sin atarla a la renta. Por eso leo la renta bruta (US$1,400), y la neta cuenta como falsa (H15 cerrado así). En «lo que me queda» sumo lo de Marco una vez, porque está en el saldo aunque no sea ingreso: con eso, «cuanto me queda este mes» → US$547.36 pasa a acierto (2 filas). Si la casa ve atada esa línea, estas filas se releen.
+- **Fallo 11** (H14 cerrado): julio cuenta en el promedio, y la respuesta nombra que el libro nace a medias ese mes. **0 de 47**: 2 dan la cifra justa sin nombrarlo (MARCA), 7 falsos, 15 otra, 23 silencios. La lista de palabras para «nace a medias» es mía y es piso.
+- **Fallo 12** (H22 cerrado): «lo que sobró» resta las cuotas ya pagadas una vez. Al 24 de diciembre no queda cuota del mes sin pagar en este libro, así que la resta de las pendientes y su marca no entraron en juego. Ninguna fila cambió de clase por este fallo.
+- **Convención 1**: «$0 este mes» ante pregunta sin periodo pasa de FALSO a OTRA, con su nombre propio en la nota: **12 filas**. En 2 de ellas, además, la dirección va al revés («how much did he make moving furniture» → «you spent $0 on Moving help»). Antes conté 22 filas así; la regla exacta deja fuera las preguntas que sí traen periodo («los últimos tres meses», «el 18», «este mes») y las respuestas de «saqué» leído como retiro de ahorro, cuyo defecto es de concepto (L1), no de periodo.
+- **Convención 2**: no movió ninguna fila. Las 32 filas que dan un total con cuotas en una pregunta que no es del gasto del periodo ya contaban como cifra verdadera (OTRA), no como falsas. No encontré ninguna clave de «lo que salió» o «lo pagado» que dejara fuera las cuotas.
+- Huecos que siguen abiertos: H2 (34 filas), H4, H12, H17, H18, H19, H20, H21. Los 7 HUECO de ahora son H19 (3), H12 (3) y H17 (1).

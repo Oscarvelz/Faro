@@ -32,7 +32,7 @@ export const P06: Perfil = { id: "p06", nombre: "Danny dictando", lente: "dicta 
   [["made 91 in tips tonight", D("ingreso", 91, "USD"), "C5"]],
   [["got 66 cash tips", D("ingreso", 66, "USD"), "C5"]],
   [["made 200 helping a guy move", D("ingreso", 200, "USD"), "C5"]],
-  [["Marco paid me his half of rent, 700", D("ingreso", 700, "USD", { huecos: ["H16 lo que el compañero devuelve de su parte de la renta: ¿es ingreso?"] }), "C5"]],
+  [["Marco paid me his half of rent, 700", D("reembolso-atado", 700, "USD") /* fallo 10: no es ingreso; entra atado al gasto de la renta, y ningún borrador del motor lo ata */, "C5"]],
   [["paid rent 1400", D("gasto", 1400, "USD"), "C5"]],
   [["pagué la renta, 1400", D("gasto", 1400, "USD"), "C5"]],
   [["spent 58.40 on gas", D("gasto", 58.4, "USD"), "C5"]],

@@ -10,7 +10,11 @@ export const RENTA = (f: Parameters<typeof O.G>[0]): Clave => {
   const b = O.G({ ...f, conc: "Rent" });
   const r = O.I({ ...f, fuente: "reembolso" });
   const vb = b.t === "monto" ? b.vals[0]!.minor : 0, vr = r.t === "monto" ? r.vals[0]!.minor : 0;
-  return { t: "monto", vals: [{ minor: vb, cur: "USD" }, { minor: vb - vr, cur: "USD" }], huecos: ["H15 renta con la mitad que devuelve el compañero: ¿bruto o neto?"] };
+  // Fallo 10: la renta se lee neta de lo devuelto cuando el libro lo ata. Este libro no lo ata (lo
+  // de Marco está plantado como línea suelta con su persona), así que la renta se lee bruta, y la
+  // neta queda como cifra falsa. Lectura mía del fallo; si la casa la ve atada, estas filas se releen.
+  void vr;
+  return { t: "monto", vals: [{ minor: vb, cur: "USD" }], falsos: { vals: [{ minor: vb - vr, cur: "USD" }], nota: "fallo 10: lee la renta neta sin que el libro ate lo devuelto" } };
 };
 /* L2: hay deudas; la marca se exige, la cifra es H11. */
 const bols = LIBRO.bolsillos.reduce((a, b) => a + O.bolsillo(b.sub), 0);
