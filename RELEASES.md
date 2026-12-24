@@ -8625,3 +8625,39 @@ de la casa: 7.875 pruebas; fallan solo los tres
 especímenes declarados (captura882, la frontera y
 la YearCard), ninguno de esta cura; tipos en cero.
 Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1039 — EL CORTE SUCESOR DE LA RUTA (confirmar y corregir)
+
+Si dictas un préstamo con su monto, el Asesor te lo
+repite y te pregunta si lo asienta antes de
+guardarlo; si corriges la cifra, la corrección
+manda; y ya responde cuánto te han devuelto y
+cuánto has prestado en total. Es el corte sucesor
+de la ruta del estado dictado, construido contra el
+acta de cierre del examen sellado de la Fase 2, en
+cinco clases: la edad de la sesión la juzga también
+el motor al leer; la corrección enmienda el borrador
+o el acto asentado que coincide en operación y
+entidad, y se sirve con su eco; el dictado con monto
+que abre la sesión nace como borrador y pide su
+confirmación antes de asentarse, con dos cercas
+medidas en el campo y declaradas en el acta (la
+confirmación solo nace al abrir la sesión y exige
+monto presente); el eco en su forma declarada; y las
+especies de frío de la familia del estado del
+préstamo: lo devuelto de los préstamos dados, el
+total prestado y el pagado impersonal con referente.
+Medida del Constructor: baterías 37 de 37 en corrida
+conjunta, desarrollo 40 de 40 en corrección y 40 de
+40 en confirmación, par de campo 48 distintas con 0
+pérdidas (38 confirmaciones, 4 de frío, 6 hijas de lo
+más reciente); par total sin hilo 161 distintas. Las
+4 pérdidas paradas del pegamento (C4235, C4376,
+C4857, C4384) quedan nombradas para su propio
+frente; el pegamento no se tocó. Composición en
+Canon por fusión de tres vías contra el árbol de la
+Fase 4 curada, multiconjunto exacto y el enhebrado
+de la capa Casa intacto; grupo de la casa 90 de 90 y
+tipos en cero, sin enmiendas de Canon.
+Corrida de la casa: 7.897 pruebas (la corrida murió en el chunk 06 por un reinicio y se retomó en la misma copia); fallan solo los tres especímenes declarados (captura882, la frontera y la YearCard), ninguno de este corte; tipos en cero.
+Novedades: nota menor con el tema del Asesor.
