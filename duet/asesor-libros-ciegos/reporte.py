@@ -29,6 +29,7 @@ print(ley("L3 categoría con lo sin categoría aparte", lambda r: 'SIN_CATEGORIA
 print(ley("L4 «últimos tres meses»", lambda r: re.search(r'[uú]ltimos (tres|3) meses|last (three|3) months|[uú]ltimo trimestre', r['pregunta'], re.I) is not None))
 print(ley("L5/L8 promedios con el mes a medias", lambda r: 'A_MEDIAS' in r['clave']))
 print(ley("L6 «got a loan» sin persona (consulta)", lambda r: 'L6' in r['clave'] and 'consulta' in r['clave']))
+print(ley("L9 «gasté» sin cuotas, cuotas nombradas aparte", lambda r: "CUOTAS_APARTE" in r["clave"] or "L9" in r["nota"]))
 print()
 print("## Huecos de ley tocados (filas cuya clave los nombra)\n")
 hc = collections.Counter()

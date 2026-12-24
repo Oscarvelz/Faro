@@ -1,6 +1,6 @@
 # Libro 3 · La casa de Doña Marisol — reporte de la medición
 
-**Veredicto: el Asesor de 1.3.1044 acierta 240 de 1000 turnos en este libro y da 141 falsos.** Muy por debajo de mi pronóstico (430–560 aciertos, 60–140 falsos). Lo que más tumba: un dictado de la casa que vacía un bolsillo se lee como dinero que entra y como depósito; las remesas recibidas no existen para el Asesor; «los últimos tres meses» y «desde agosto» no se leen como ventanas; y los promedios por concepto saltan los meses en cero.
+**Veredicto: el Asesor de 1.3.1044 acierta 240 de 1000 turnos en este libro y da 141 falsos.** (Rejuzgado con la ley 9: 238 aciertos y 172 falsos; ver la última sección.) Muy por debajo de mi pronóstico (430–560 aciertos, 60–140 falsos). Lo que más tumba: un dictado de la casa que vacía un bolsillo se lee como dinero que entra y como depósito; las remesas recibidas no existen para el Asesor; «los últimos tres meses» y «desde agosto» no se leen como ventanas; y los promedios por concepto saltan los meses en cero.
 
 - Versión medida: Faro **1.3.1044** (rama `source` 5a0da66, `main` b7b2005), confirmada en el remoto justo antes de la corrida.
 - Pronóstico registrado: 2026-12-24 16:21:21 UTC (`PRONOSTICO-libro3.md`), antes de cualquier corrida del libro 3.
@@ -94,3 +94,17 @@ Ontología del tester: C0 cifra directa · C1 derivada · C2 estado · C3 moneda
 - Los patrones aprendidos y el nombre del Asesor van vacíos.
 - Las compras con tarjeta: la atadura compra→tarjeta es mía (las 7 filas DUDOSA).
 - El juez es mío. Lo corregí tres veces después de la primera corrida, leyendo muestras a mano. La primera corrida queda guardada (`resultados/libro3-corrida1-juez-sin-corregir.csv`: 228 aciertos, 167 falsos). Los cambios: el borrador de la libreta se juzga como dictado; conteos, fechas y nombres verdaderos de otra cosa cuentan OTRA; las claves de antes del libro pasaron a H12; «en dólares» acepta las dos lecturas de la pregunta; los promedios llevan H1 y H2. Ningún cambio tocó al Asesor ni al libro. El constructor no certifica su propio trabajo: la casa puede releer cualquier fila en el CSV.
+
+## Rejuicio con la ley 9 y una corrección del juez (2026-12-24, después del reporte)
+
+**Nueva cuenta del libro 3: 172 falsos y 238 aciertos** (antes 141 y 240). Mismo Asesor 1.3.1044: corrí la misma versión solo para rejuzgar y verifiqué que las 1000 respuestas salen idénticas, fila por fila.
+
+- **Ley 9** (fallo 9 de la casa, 16:49): «gasté» no cuenta las cuotas; si hay cuotas en el periodo, la respuesta las nombra aparte. El hueco H1 queda cerrado. La cifra con cuotas pasa a ser falsa para «gasté», y la clave exige la marca de las cuotas aparte. Movimientos: 28 de HUECO a FALSO; 5 de ACIERTO a FALSO («¿cuánto gasté en dólares en octubre?»: el total en dólares contaba la cuota, y mi clave lo aceptaba sin marcarlo como hueco; era un defecto mío); 1 de HUECO a ACIERTO («¿cuánto gasté el 5 de diciembre?»: da C$620 y nombra la cuota aparte en el desglose).
+- **Ley 9: 0 de 68 filas.** El Asesor nunca da el gasto sin cuotas.
+- **Hueco nuevo H22**: «lo que sobró» o «lo que me queda», ¿resta las cuotas? La ley 9 dice qué es «gasté», no qué es «lo que sobró». Dejé las dos lecturas (9 filas).
+- **H8** («gasté 1250 en la cooperativa» dictado: ¿pago de préstamo o gasto?) lo dejé abierto: la ley 9 habla de qué cuenta «gasté», no de cómo se asienta ese dictado.
+- **Corrección del juez**, hallada al revisar el libro 4: si la primera cláusula, sin cifras, niega lo preguntado, la respuesta dice cero aunque después nombre otras cifras verdaderas. Aquí movió 2 filas de FALSO a ACIERTO («¿Cuánto tengo en Lafise?» → «La cuenta de Lafise no está en tu libro…»).
+- Sensibilidad: 58 filas OTRA descansan en un total con cuotas dicho como gasto, en preguntas que no son de gasto del periodo. Si la ley 9 hace falsa esa cifra dondequiera que se diga gasto, los falsos suben a 230.
+- El retiro de bolsillo como movimiento (fallo de la casa): mis claves ya lo leían así. No cambia ninguna fila.
+
+Tablas al día: `resultados/tablas-libro3.md`. La cuenta de antes queda en este reporte y en el historial de la rama (a2fe8af).

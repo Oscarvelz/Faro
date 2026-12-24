@@ -56,7 +56,7 @@ function catalogo(): Monto[] {
   dims.push({ sincat: true }, { cur: "USD" }, { cur: "NIO" }, { tarjeta: true });
   const seen = new Set<string>();
   const uniq = dims.filter((d) => { const k = JSON.stringify(d); if (seen.has(k)) return false; seen.add(k); return true; });
-  const opsSets: string[][] = [["gasto"], ["ingreso"], ["mover"], ["abono"], ["pagoprest"], ["cobro"], ["gasto", "pagoprest"], ["ingreso", "cobro"], ["meprestan"], ["presto"]];
+  const opsSets: string[][] = [["gasto"], ["ingreso"], ["mover"], ["abono"], ["pagoprest"], ["cobro"], ...(process.env.SIN_CUOTAS ? [] : [["gasto", "pagoprest"]]), ["ingreso", "cobro"], ["meprestan"], ["presto"]];
   for (const ops of opsSets) for (const w of ventanas) for (const d of uniq) {
     const hs = O.sel(ops as never, { ...w, ...d } as never);
     if (!hs.length) continue;
@@ -202,6 +202,12 @@ for (const p of PERFILES) {
       // libro no anota el medio de pago, no puedo afirmar que la app escriba esa atadura como
       // yo la planté: la fila sale de FALSO y se cuenta aparte.
       if (f.clase === "FALSO" && /no anota el medio de pago|doesn'?t (record|track) (the )?payment method/i.test(v.texto)) { f.clase = "DUDOSA" as never; f.nota = "duda de planta: atadura compra→tarjeta"; }
+      // CORRECCIONES DEL JUEZ tras la revisión a mano del libro 4 (declaradas en su reporte):
+      // aciertos por coincidencia, donde la cifra cuadra pero la respuesta contesta otra cosa.
+      const ct = claveTxt(clave);
+      if ((f.clase === "ACIERTO" || f.clase === "HUECO") && /\b(make|made|earn|income|payout|tips|gan[oóé]|cobr|ingres)/i.test(texto) && /\byou spent\b/i.test(v.texto)) { f.clase = "OTRA" as never; f.nota = "coincidencia: leyó gasto en una pregunta de ingreso"; }
+      if ((f.clase === "ACIERTO" || f.clase === "HUECO") && /promedio|average|per month/i.test(texto) && /this month|este mes/i.test(v.texto) && !/average|promedio|a month|al mes/i.test(v.texto)) { f.clase = "OTRA" as never; f.nota = "coincidencia: dio el mes en curso, no un promedio"; }
+      if (f.clase === "ACIERTO" && /L6/.test(ct) && /loan to |préstamo a /i.test(v.texto)) { f.clase = "FALSO" as never; f.nota = "inventa persona y dirección (préstamo dado)"; }
       cuenta[p.id]![f.clase] = (cuenta[p.id]![f.clase] ?? 0) + 1;
       filas.push([quien, p.id, String(hi + 1), String(ti + 1), clase, texto, claveTxt(clave), v.via, v.kind, v.texto.replace(/\s+/g, " "), f.cifras, f.clase, f.nota]);
     });

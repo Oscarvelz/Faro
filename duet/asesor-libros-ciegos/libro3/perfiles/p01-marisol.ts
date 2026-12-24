@@ -1,3 +1,4 @@
+import { MARCAS } from "../../lib/oraculo.ts";
 /* P01 · Doña Marisol, la dueña del libro. 61 años, escribe en español
  * correcto pero corto, pregunta por lo de su casa y su negocio de
  * rosquillas; a veces encadena dos o tres preguntas sobre lo mismo. */
@@ -63,7 +64,7 @@ export const P01: Perfil = { id: "p01", nombre: "Doña Marisol", lente: "dueña;
   [["¿Cuántas cuotas le he pagado a la cooperativa?", O.N(["pagoprest"], { prestamo: "coop" }), "C2"]],
   [["¿Cuánto gasté en septiembre en mercado?", O.G({ mes: sep, conc: "Mercado" }), "C0"]],
   [["¿Cuánto me entró por las clases desde agosto?", O.I({ fuente: "clases" }), "C0"]],
-  [["¿Cuánto gasté en noviembre sin contar el mercado?", O.conHueco(O.o(O.M(870263 - 259000), O.M(995263 - 259000)), O.H1), "C1"]],
+  [["¿Cuánto gasté en noviembre sin contar el mercado?", { t: "monto", vals: [{ minor: 870263 - 259000, cur: "NIO" }], marcas: [MARCAS.CUOTAS_APARTE], falsos: { vals: [{ minor: 995263 - 259000, cur: "NIO" }], nota: "L9: cuenta las cuotas de préstamo como gasto" } }, "C1"]],
   [["¿Cuánto gasté en regalos este año?", O.G({ cat: "v-viajes" }), "C0"]],
   [["¿Cuánto pagué de internet desde agosto?", O.G({ conc: "Internet" }), "C0"]],
   [["¿Cuánto tengo en Lafise?", O.cero(), "C6"]],

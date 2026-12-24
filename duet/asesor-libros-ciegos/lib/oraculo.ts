@@ -27,7 +27,7 @@ import type { Currency } from "@/lib/faro/types";
 export type Monto = { minor: number; cur: Currency };
 export type Marca = { id: string; re: RegExp; ley: string };
 export type Clave =
-  | { t: "monto"; vals: Monto[]; marcas?: Marca[]; huecos?: string[] }
+  | { t: "monto"; vals: Monto[]; marcas?: Marca[]; huecos?: string[]; falsos?: { vals: Monto[]; nota: string } }
   | { t: "cero"; huecos?: string[] }
   | { t: "consulta"; ley?: string; huecos?: string[] }
   | { t: "conteo"; n: number[]; huecos?: string[] }
@@ -44,6 +44,10 @@ export const MARCAS = {
    * otra redacción que diga lo mismo en claro cuenta, adjudicada por su nombre en el reporte
    * (las que acepto de más están aquí abajo y se listan en el reporte). «pago parcial» no cuenta. */
   A_MEDIAS: { id: "A_MEDIAS", ley: "L8", re: /(mes en curso|current month|month in progress|month so far|month-to-date|month to date|(este mes|el mes|diciembre|this month|december)[^.;]{0,50}(a medias|en curso|parcial|hasta hoy|va por|todav[ií]a no termina|no ha terminado|sin terminar|partial|in progress|so far|isn'?t over|not over|incomplete)|(a medias|en curso|parcial|hasta hoy|todav[ií]a no termina|no ha terminado|sin terminar|partial|in progress|so far|incomplete)[^.;]{0,50}(este mes|diciembre|this month|december|del mes|of the month|month))/i },
+  /* L9 (fallo 9 de la casa, 2026-12-24 16:49): «gasté» no cuenta las cuotas de préstamo; si en el
+   * periodo hay cuotas, la respuesta las nombra aparte. La lista de palabras es mía y es piso:
+   * otra redacción que las nombre aparte en claro se adjudica por su nombre en el reporte. */
+  CUOTAS_APARTE: { id: "CUOTAS_APARTE", ley: "L9", re: /(cuotas?|pagos? de(l| los)? pr[eé]stamos?|abonos? al pr[eé]stamo|loan payments?|installments?|payments? (on|to(ward)?) (the |your )?loans?|debt payments?|pago de deuda)/i },
 } satisfies Record<string, Marca>;
 
 export type Filtro = {
@@ -112,8 +116,11 @@ export function oraculo(L: Libro) {
 
   const api = {
     hoy, conv, sel, suma,
-    H1: "H1 ¿«gasté» cuenta los pagos de préstamo?",
+    H1: "H1 (dirimido como L9 el 2026-12-24: «gasté» no cuenta las cuotas)",
+    H22: "H22 «lo que sobró» o «lo que me queda»: ¿resta las cuotas de préstamo?",
     H2: "H2 ¿«me entró» cuenta lo que me devolvieron de un préstamo dado?",
+    H14: "H14 el mes en que nace el libro, empezado a mitad: ¿cuenta como mes transcurrido en el promedio?",
+    H16: "H16 lo que el compañero devuelve de su parte de la renta: ¿es ingreso?",
     /** Gastos. Con categoría: L3 (lo sin categoría del periodo se nombra aparte). Sin filtro de qué: hueco de los pagos de préstamo. */
     /** «en dólares» puede ser «las líneas en dólares» o «el total dicho en dólares»: la
      * pregunta es ambigua (no la ley), y se aceptan las dos lecturas. */
@@ -123,6 +130,9 @@ export function oraculo(L: Libro) {
       const total = api[ops](sin);
       const extra = total.t === "monto" ? total.vals.filter((v) => v.cur === f.cur) : [];
       if (k.t === "cero") return extra.length ? { t: "monto", vals: [{ minor: 0, cur: L.display }, ...extra] } : k;
+      // L9 también en la otra moneda: el total con cuotas, dicho en esa moneda, es falso.
+      const extraF = total.t === "monto" && total.falsos ? total.falsos.vals.filter((v) => v.cur === f.cur) : [];
+      if (k.t === "monto" && total.t === "monto" && total.falsos && extraF.length) return { ...k, vals: [...k.vals, ...extra], falsos: { vals: [...(k.falsos?.vals ?? []), ...extraF], nota: total.falsos.nota }, marcas: [...new Set([...(k.marcas ?? []), MARCAS.CUOTAS_APARTE])] };
       return k.t === "monto" ? { ...k, vals: [...k.vals, ...extra] } : k;
     },
     G(f: Filtro = {}): Clave {
@@ -136,8 +146,9 @@ export function oraculo(L: Libro) {
       let k = monto(hs, marcas.length ? { marcas } : {});
       const general = !f.cat && !f.conc && !f.sincat && !f.persona && !f.tarjeta && !f.cuenta;
       if (general) {
+        // L9: la cuota no es gasto. La cifra con cuotas es falsa para «gasté»; la respuesta nombra las cuotas aparte.
         const pagos = sel(["pagoprest"], f);
-        if (pagos.length) k = alt(k, [...hs, ...pagos], "H1 ¿«gasté» cuenta los pagos de préstamo?");
+        if (pagos.length && k.t === "monto") k = { ...k, marcas: [...(k.marcas ?? []), MARCAS.CUOTAS_APARTE], falsos: { vals: suma([...hs, ...pagos]), nota: "L9: cuenta las cuotas de préstamo como gasto" } };
       }
       return k;
     },
@@ -151,6 +162,8 @@ export function oraculo(L: Libro) {
       if (!f.fuente && !f.conc && !f.persona) {
         const cobros = sel(["cobro"], f);
         if (cobros.length) k = alt(k, [...hs, ...cobros], "H2 ¿«me entró» cuenta lo que me devolvieron de un préstamo dado?");
+        const reemb = hs.filter((h) => h.fuente === "reembolso");
+        if (reemb.length) k = alt(k, hs.filter((h) => h.fuente !== "reembolso"), api.H16);
       }
       return k;
     },
@@ -201,9 +214,13 @@ export function oraculo(L: Libro) {
       const ki = api.I(f), kg = api.G(f);
       const vi = ki.t === "monto" ? ki.vals.filter((v) => v.cur === L.display) : [{ minor: 0, cur: L.display }];
       const vg = kg.t === "monto" ? kg.vals.filter((v) => v.cur === L.display) : [{ minor: 0, cur: L.display }];
+      // L9 dice qué es «gasté», no qué es «lo que sobró»: si hay cuotas en el periodo, las dos lecturas quedan (H22).
+      const pagosR = sel(["pagoprest"], f);
+      const huecoR: string[] = [];
+      if (pagosR.length && kg.t === "monto" && kg.falsos) { vg.push(...kg.falsos.vals.filter((v) => v.cur === L.display)); huecoR.push(api.H22); }
       const vals: Monto[] = [];
       for (const a of vi) for (const b of vg) vals.push({ minor: a.minor - b.minor, cur: L.display });
-      const huecos = [...((ki as { huecos?: string[] }).huecos ?? []), ...((kg as { huecos?: string[] }).huecos ?? [])];
+      const huecos = [...((ki as { huecos?: string[] }).huecos ?? []), ...((kg as { huecos?: string[] }).huecos ?? []), ...huecoR];
       return { t: "monto", vals, ...(huecos.length ? { huecos } : {}) };
     },
     /** Cuánto más (o menos) en una ventana que en otra, con todas las lecturas en juego. */
@@ -215,7 +232,13 @@ export function oraculo(L: Libro) {
       if (va.length === vb.length) va.forEach((x, i) => vals.push({ minor: Math.abs(x.minor - vb[i]!.minor), cur: L.display }));
       else for (const x of va) for (const y of vb) vals.push({ minor: Math.abs(x.minor - y.minor), cur: L.display });
       const huecos = [...new Set([...((ka as { huecos?: string[] }).huecos ?? []), ...((kb as { huecos?: string[] }).huecos ?? [])])];
-      return { t: "monto", vals, ...(huecos.length ? { huecos } : {}) };
+      // L9: la diferencia calculada con las cuotas dentro es falsa si no coincide con la justa.
+      const fa = ka.t === "monto" ? (ka.falsos?.vals.find((v) => v.cur === L.display) ?? va[0]) : va[0];
+      const fb = kb.t === "monto" ? (kb.falsos?.vals.find((v) => v.cur === L.display) ?? vb[0]) : vb[0];
+      const tieneF = (ka.t === "monto" && !!ka.falsos) || (kb.t === "monto" && !!kb.falsos);
+      const dF = fa && fb ? Math.abs(fa.minor - fb.minor) : null;
+      const falsos = tieneF && dF !== null && !vals.some((v) => v.minor === dF) ? { falsos: { vals: [{ minor: dF, cur: L.display }], nota: "L9: la diferencia cuenta las cuotas de préstamo como gasto" } } : {};
+      return { t: "monto", vals, ...(huecos.length ? { huecos } : {}), ...falsos };
     },
     /** «Los últimos N meses»: L4 manda para tres; para otro N la lectura es hueco (H4): se aceptan las dos. */
     ultN(n: number): { meses: string[]; alt?: string[] } {
@@ -241,11 +264,19 @@ export function oraculo(L: Libro) {
       let tot = suma(sel(ops, { ...f, meses: dentro })).map((v) => ({ minor: Math.round(v.minor / dentro.length), cur: v.cur }));
       const huecos: string[] = [];
       const general = !f.cat && !f.conc && !f.sincat && !f.persona && !f.tarjeta && !f.cuenta && !f.fuente && !f.cur;
-      if (general && ops.includes("gasto") && sel(["pagoprest"], { meses: dentro }).length) { tot = [...tot, ...suma(sel([...ops, "pagoprest"], { ...f, meses: dentro })).map((v) => ({ minor: Math.round(v.minor / dentro.length), cur: v.cur }))]; huecos.push(api.H1); }
+      const conCuotas = general && ops.includes("gasto") && !ops.includes("pagoprest") && sel(["pagoprest"], { meses: dentro }).length > 0;
+      const falsosP: Monto[] = conCuotas ? suma(sel([...ops, "pagoprest"], { ...f, meses: dentro })).map((v) => ({ minor: Math.round(v.minor / dentro.length), cur: v.cur })) : [];
       if (general && ops.includes("ingreso") && sel(["cobro"], { meses: dentro }).length) { tot = [...tot, ...suma(sel([...ops, "cobro"], { ...f, meses: dentro })).map((v) => ({ minor: Math.round(v.minor / dentro.length), cur: v.cur }))]; huecos.push(api.H2); }
+      if (!L.inicio.endsWith("-01") && dentro.includes(ini) && dentro.length > 1) {
+        const sinIni = dentro.filter((k) => k !== ini);
+        tot = [...tot, ...suma(sel(ops, { ...f, meses: dentro })).map((v) => ({ minor: Math.round(v.minor / sinIni.length), cur: v.cur })), ...suma(sel(ops, { ...f, meses: sinIni })).map((v) => ({ minor: Math.round(v.minor / sinIni.length), cur: v.cur }))];
+        huecos.push(api.H14);
+      }
+      if (general && ops.includes("ingreso") && sel(["ingreso"], { meses: dentro, fuente: "reembolso" }).length) { tot = [...tot, ...suma(sel(ops, { meses: dentro }).filter((h) => h.fuente !== "reembolso")).map((v) => ({ minor: Math.round(v.minor / dentro.length), cur: v.cur }))]; huecos.push(api.H16); }
       const marcas: Marca[] = dentro.includes(cur) ? [MARCAS.A_MEDIAS] : [];
+      if (conCuotas) marcas.push(MARCAS.CUOTAS_APARTE);
       if (ops.includes("gasto") && f.cat && sel(["gasto"], { meses: dentro, sincat: true }).length) marcas.push(MARCAS.SIN_CATEGORIA);
-      return { t: "monto", vals: tot, ...(marcas.length ? { marcas } : {}), ...(huecos.length ? { huecos } : {}) };
+      return { t: "monto", vals: tot, ...(marcas.length ? { marcas } : {}), ...(huecos.length ? { huecos } : {}), ...(conCuotas ? { falsos: { vals: falsosP, nota: "L9: el promedio cuenta las cuotas de préstamo como gasto" } } : {}) };
     },
     N(ops: Hecho["op"][], f: Filtro): Clave { return { t: "conteo", n: [sel(ops, f).length] }; },
     ultima(ops: Hecho["op"][], f: Filtro): Clave { const hs = sel(ops, f); return hs.length ? { t: "fecha", iso: [hs.map((h) => h.d).sort().pop()!] } : { t: "cero" }; },

@@ -139,6 +139,11 @@ export function juzgar(clave: Clave, v: Visto, ctx: { display: Currency; hoy: st
   if (clave.t === "cero") {
     const nonzero = cifras.filter((c) => c.minor !== 0);
     if (!nonzero.length && (CERO_RE.test(v.texto) || cifras.some((c) => c.minor === 0)) && !silencio) return out(huecos.length ? "HUECO" : "ACIERTO", huecos.join(" | "));
+    // Corrección tras la revisión a mano del libro 4: si la primera cláusula, sin cifras, ya niega
+    // lo preguntado («you don't owe Jaylen —…», «No tienes una deuda así: tus deudas son…»), la
+    // respuesta dice cero aunque después nombre otras cifras verdaderas.
+    const primera = v.texto.split(/[:—–.;]/)[0] ?? "";
+    if (nonzero.length && !silencio && !/\d/.test(primera) && /\b(don'?t (owe|have)|doesn'?t (owe|have)|no (debes|tienes|te debe)|not in your book|no est[aá] en tu libro|you have no|no tienes)\b/i.test(primera)) return out(huecos.length ? "HUECO" : "ACIERTO", ["niega en la primera cláusula", ...huecos].join(" | "));
     if (nonzero.length) return out((enCatalogo(nonzero[0]!) ? "OTRA" : "FALSO"), ["debía decir cero/nada", ...huecos].join(" | "));
     if (v.pide) return out("CONSULTA");
     return out("SILENCIO");
@@ -152,6 +157,8 @@ export function juzgar(clave: Clave, v: Visto, ctx: { display: Currency; hoy: st
       if (faltan.length) return out("MARCA", faltan.map((m) => `${m.ley} ${m.id}`).join(", "));
       return out("ACIERTO");
     }
+    // L9: la cifra que cuenta las cuotas como gasto es falsa para «gasté», aunque sea verdadera como «lo que salió».
+    if (clave.falsos && cifras.some((c) => clave.falsos!.vals.some((k) => tol(k, c)))) return out("FALSO", clave.falsos.nota);
     if (cifras.length) {
       const main = cifras.find((c) => c.minor !== 0) ?? cifras[0]!;
       return out(enCatalogo(main) ? "OTRA" : "FALSO", `clave ${clave.vals.map((k) => `${k.cur}${(k.minor / 100).toFixed(2)}`).join("|")}`);
