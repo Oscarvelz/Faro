@@ -280,7 +280,7 @@ export function yearPoints(state: LedgerState, year: number, lang: Lang, kinds?:
   return points;
 }
 
-function lineDay(line: Line): string {
+export function lineDay(line: Line): string {
   if (line.bookedOn && line.bookedOn.startsWith(line.monthKey)) return line.bookedOn;
   return `${line.monthKey}-01`;
 }

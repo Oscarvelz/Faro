@@ -99,9 +99,18 @@
 .sob-cal-week { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 4px; }
 .sob-cal-week span { text-align: center; font-size: .72rem; color: var(--muted); padding: 4px 0; }
 .sob-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
-.sob-cal-day { min-height: 40px; border: 1px solid transparent; background: none; color: var(--fg); font: inherit; font-size: .92rem; border-radius: 999px; cursor: pointer; }
+.sob-cal-day { position: relative; min-height: 40px; border: 1px solid transparent; background: none; color: var(--fg); font: inherit; font-size: .92rem; border-radius: 999px; cursor: pointer; }
+/* LA MARCA DE OTRO REINICIO (Oscar, 2026-12-24): un punto ámbar
+   bajo el número dice que ese día también se reinicia otra
+   estimación; la línea bajo la rejilla nombra quién y qué días,
+   sin abarrotar la celda. */
+.sob-cal-dot { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: var(--bud, #e8a33d); }
+.sob-cal-day.is-sel .sob-cal-dot { background: var(--accent-fg, #fff); }
+.sob-cal-marks { margin: 8px 2px 0; font-size: .78rem; line-height: 1.45; color: var(--muted, #57534e); }
+.sob-cal-marks u { text-underline-offset: 2px; }
 .sob-cal-day.is-today { border-color: color-mix(in srgb, var(--fg) 45%, transparent); }
 .sob-cal-day.is-sel { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
+.sob-cal-day.is-peek { border-color: var(--bud, #e8a33d); background: color-mix(in srgb, var(--bud, #e8a33d) 14%, transparent); }
 
 /* La tarjeta de los dos caminos */
 .sob-fork { padding-bottom: 4px; }

@@ -26,14 +26,14 @@ export type FlexFigures = {
 
 const empty = (): FlexGroup => ({ cap: 0, spent: 0, left: 0, count: 0 });
 
-export function flexFigures(state: LedgerState, key: string): FlexFigures {
+export function flexFigures(state: LedgerState, key: string, onDay?: string): FlexFigures {
   const out: FlexFigures = { fixed: empty(), nonmonthly: empty(), flexible: empty(), unclassified: 0, flexibleNumber: 0 };
   // Las cifras de cada presupuesto vienen en la moneda de su tope; los
   // grupos se suman en la moneda de exhibición del libro (la conversión
   // es la de la casa, con la tasa del libro), para no mezclar monedas
   // entre categorías — cazado por la desconfianza, 2026-12-05.
   const { display, rateE4 } = state.settings;
-  for (const f of budgetFigures(state, key)) {
+  for (const f of budgetFigures(state, key, onDay)) {
     const cls = f.cat.flexClass;
     if (!cls) { out.unclassified += 1; continue; }
     const g = out[cls];

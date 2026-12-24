@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpDown, CalendarDays, Check, ChevronDown, ChevronRight, ChevronUp, CircleDashed, Hourglass, Lightbulb, Pencil, Pin, Plus, Repeat, Repeat2, Split, Wallet, Waves, X, Zap } from "lucide-react";
 import { useFaro } from "./provider";
 import { Hint } from "./hint";
-import { budgetFigures, type BudgetFigure } from "@/lib/faro/budgets";
+import { budgetFigures, capCycleWeeksOf, capResetDayOf, type BudgetFigure } from "@/lib/faro/budgets";
 import { flexFigures } from "@/lib/faro/flex";
-import type { Lang } from "@/lib/faro/types";
+import type { Lang, LedgerState } from "@/lib/faro/types";
 import { categoryColor } from "@/lib/faro/colors";
 import { namedIconFor } from "@/lib/faro/faces";
 import { ListPick, PiecePlate } from "./fit-pick";
-import { SobreCreateSheet, envelopeColor, shortName } from "./sobres";
+import { SobDateField, SobreCreateSheet, envelopeColor, shortName } from "./sobres";
 import { roleOf } from "@/lib/faro/engine";
 import { formatMoney, parseAmount } from "@/lib/faro/money";
 import { todayIso } from "@/lib/faro/loans";
@@ -25,6 +25,108 @@ const L = (lang: string, es: string, en: string) => (lang === "en" ? en : es);
  * gana las primeras filas de su grupo, peor primero; y al dejar de
  * estar pasado (si el tope sube) vuelve solo a su lugar de la base.
  * Nada de esto se guarda: se calcula de las cifras en cada pintada. */
+const FULL_MONTHS_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const FULL_MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** Una fecha con el mes nombrado completo (Oscar, 2026-12-24:
+ * «enero», no «ene»): «5 de enero de 2027» / "January 5, 2027". */
+function fullDay(iso: string, lang: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return lang === "en" ? `${FULL_MONTHS_EN[(m ?? 1) - 1]} ${d}, ${y}` : `${d} de ${FULL_MONTHS_ES[(m ?? 1) - 1]} de ${y}`;
+}
+
+/** El día de reinicio que el formulario acepta: 2 a 31 se guarda;
+ * el 1 o cualquier cosa fuera de rango vuelve la cuenta al mes de
+ * calendario, y el campo se guarda ausente (budgets.ts manda). */
+function parseResetDay(v: string): number | undefined {
+  const n = Number.parseInt(v, 10);
+  return Number.isFinite(n) && n >= 2 && n <= 31 ? n : undefined;
+}
+
+/** LAS MARCAS DEL CALENDARIO DE ARRANQUE (Oscar, 2026-12-24):
+ * los días en que OTRA estimación se reinicia, para que el
+ * calendario de elegir el arranque avise de las coincidencias.
+ * Cubre catorce meses a cada lado del mes del arranque: fuera de
+ * esa ventana el calendario simplemente no marca. */
+function resetMarks(state: LedgerState, names: { cat: (id: string) => string }, excludeId: string | undefined, aroundIso: string): Map<string, string[]> {
+  const marks = new Map<string, string[]>();
+  const add = (iso: string, name: string) => { const a = marks.get(iso) ?? []; if (!a.includes(name)) a.push(name); marks.set(iso, a); };
+  const dim = (y: number, m: number) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const [ay, am] = (aroundIso || "").slice(0, 7).split("-").map(Number);
+  if (!ay || !am) return marks;
+  for (const cat of state.structure.categories) {
+    if (cat.id === excludeId) continue;
+    if (cat.capMinor === undefined || !Number.isFinite(cat.capMinor) || cat.capMinor <= 0) continue;
+    const name = names.cat(cat.id);
+    if (!name) continue;
+    const weeks = capCycleWeeksOf(cat);
+    if (weeks > 0 && cat.capCycleStart) {
+      const sParts = cat.capCycleStart.split("-").map(Number);
+      const startDay = Date.UTC(sParts[0], sParts[1] - 1, sParts[2]) / 86400000;
+      const period = 7 * weeks;
+      const winFrom = Date.UTC(ay, am - 1 - 14, 1) / 86400000;
+      const winTo = Date.UTC(ay, am - 1 + 14, 1) / 86400000;
+      const k0 = Math.ceil((winFrom - startDay) / period);
+      for (let t = startDay + k0 * period; t < winTo; t += period) add(new Date(t * 86400000).toISOString().slice(0, 10), name);
+    } else {
+      const d = capResetDayOf(cat);
+      for (let i = -14; i <= 14; i++) {
+        const dt = new Date(Date.UTC(ay, am - 1 + i, 1));
+        const y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1;
+        add(`${y}-${String(m).padStart(2, "0")}-${String(Math.min(d, dim(y, m))).padStart(2, "0")}`, name);
+      }
+    }
+  }
+  return marks;
+}
+
+/** EL REINICIO DE LA ESTIMACIÓN, EN SUS DOS MODOS (Oscar,
+ * 2026-12-24): cada mes en su día, o por semanas desde un
+ * arranque. El bloque es el mismo en el formulario de crear y en
+ * el editor de la fila: un conmutador de modo y la línea de su
+ * modo, sin más puesta que esa. */
+type CycleMode = "mes" | "sem";
+function CycleFields({ lang, mode, setMode, day, setDay, weeks, setWeeks, start, setStart, anchorPfx, marks }: {
+  lang: Lang; mode: CycleMode; setMode: (m: CycleMode) => void;
+  day: string; setDay: (v: string) => void;
+  weeks: number; setWeeks: (n: number) => void;
+  start: string; setStart: (iso: string) => void;
+  anchorPfx: string; marks?: Map<string, string[]>;
+}) {
+  return (
+    <>
+      <span className="bud-add-curs bud-cycle-modes" role="group" aria-label={L(lang, "Cómo se reinicia", "How it resets")}>
+        <button type="button" className={mode === "mes" ? "is-on" : ""} onClick={() => setMode("mes")}>{L(lang, "Cada mes", "Monthly")}</button>
+        <button type="button" className={mode === "sem" ? "is-on" : ""} onClick={() => setMode("sem")}>{L(lang, "Por semana", "Weekly")}</button>
+      </span>
+      {mode === "mes" ? (
+        <span className="bud-day-line">
+          <span className="bud-day-lab">{L(lang, "Se reinicia el día", "Resets on day")}</span>
+          <input className="field num bud-day-input" data-anchor={`${anchorPfx}-day`} inputMode="numeric" maxLength={2} value={day} onChange={(e) => setDay(e.target.value.replace(/[^0-9]/g, ""))} />
+          <span className="bud-day-note">{L(lang, "El 1 es el mes de siempre; pon otro día si tu ciclo corre desde ahí.", "1 is the usual month; set another day if your cycle runs from there.")}</span>
+        </span>
+      ) : (
+        <>
+          <span className="bud-day-line">
+            <span className="bud-day-lab">{L(lang, "Cada", "Every")}</span>
+            <span className="bud-add-curs bud-curs-4" role="group" aria-label={L(lang, "Semanas del ciclo", "Weeks in the cycle")}>
+              {[1, 2, 3, 4].map((n) => (
+                <button key={n} type="button" className={weeks === n ? "is-on" : ""} onClick={() => setWeeks(n)}>{n}</button>
+              ))}
+            </span>
+            <span className="bud-day-lab">{L(lang, "semanas", "weeks")}</span>
+          </span>
+          <span className="bud-day-line">
+            <span className="bud-day-lab">{L(lang, "Un ciclo empieza el", "A cycle starts on")}</span>
+            <SobDateField value={start} onChange={setStart} anchor={`${anchorPfx}-start`} marks={marks} />
+          </span>
+          <span className="bud-day-line"><span className="bud-day-note">{L(lang, "El ciclo corre en bloques desde ese día.", "The cycle runs in blocks from that day.")}</span></span>
+        </>
+      )}
+    </>
+  );
+}
+
 function byManualOrder<T>(items: T[], order: string[] | undefined, idOf: (x: T) => string): T[] {
   if (!order?.length) return items;
   const pos = new Map(order.map((id, i) => [id, i]));
@@ -57,7 +159,7 @@ export function BudgetRows({ rows, lang, names, total, card, plates, partsOf }: 
    * sin el «te» (Oscar, 2026-12-20): el «te» es para el total de
    * varios. La misma palabra manda en la fila y en la cabeza. */
   const leftWord = (total ?? rows.length) === 1 ? L(lang, "Quedan", "Left") : L(lang, "Te quedan", "You have left");
-  const { commit, confirm, has } = useFaro();
+  const { commit, confirm, has, session } = useFaro();
   /* El editor de la fila vive bajo los asientos de presupuestos:
    * su puerta los consulta aquí, y cada verbo del editor los
    * vuelve a consultar antes de escribir — sin asiento de
@@ -78,18 +180,33 @@ export function BudgetRows({ rows, lang, names, total, card, plates, partsOf }: 
   const toggleParts = (id: string) => setOpenParts((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const [amt, setAmt] = useState("");
   const [cur, setCur] = useState("");
+  /* EL REINICIO (Oscar, 2026-12-24): el editor trae el modo de la
+   * estimación y lo guarda con el tope; el modo que no se elige se
+   * guarda ausente, y el 1 o un día fuera de rango vuelve la
+   * cuenta al mes de calendario. */
+  const [day, setDay] = useState("1");
+  const [mode, setMode] = useState<CycleMode>("mes");
+  const [weeks, setWeeks] = useState(2);
+  const [start, setStart] = useState("");
   const openEdit = (f: BudgetFigure) => {
     setEditId(f.cat.id);
     setAmt(String(f.capMinor / 100));
     setCur(f.capCurrency);
+    setDay(String(f.resetDay));
+    setMode(f.cycleWeeks > 0 ? "sem" : "mes");
+    setWeeks(f.cycleWeeks > 0 ? f.cycleWeeks : 2);
+    setStart(f.cycleStart ?? todayIso());
   };
   const saveEdit = (f: BudgetFigure) => {
     if (!seatOk()) return;
     const minor = parseAmount(amt);
     if (minor === null || minor <= 0) return;
     const currency = cur === "NIO" || cur === "USD" ? cur : f.capCurrency;
+    const cycle = mode === "sem"
+      ? { capCycleWeeks: weeks, capCycleStart: start || todayIso(), capResetDay: undefined }
+      : { capResetDay: parseResetDay(day), capCycleWeeks: undefined, capCycleStart: undefined };
     commit(
-      (s) => ({ ...s, structure: { ...s.structure, categories: s.structure.categories.map((c) => (c.id === f.cat.id ? { ...c, capMinor: minor, capCurrency: currency } : c)) } }),
+      (s) => ({ ...s, structure: { ...s.structure, categories: s.structure.categories.map((c) => (c.id === f.cat.id ? { ...c, capMinor: minor, capCurrency: currency, ...cycle } : c)) } }),
       L(lang, `Presupuesto en ${names.cat(f.cat.id)}`, `Budget on ${names.cat(f.cat.id)}`));
     setEditId(null);
   };
@@ -100,7 +217,7 @@ export function BudgetRows({ rows, lang, names, total, card, plates, partsOf }: 
       body: L(lang, "Se remueve solo el tope: la categoría queda sin presupuesto y su gasto sigue en tus libros.", "Only the cap is removed: the category is left with no budget and its spending stays in your books."),
       yes: L(lang, "Remover", "Remove"),
       run: () => commit(
-        (s) => ({ ...s, structure: { ...s.structure, categories: s.structure.categories.map((c) => (c.id === f.cat.id ? { ...c, capMinor: undefined, capCurrency: undefined } : c)) } }),
+        (s) => ({ ...s, structure: { ...s.structure, categories: s.structure.categories.map((c) => (c.id === f.cat.id ? { ...c, capMinor: undefined, capCurrency: undefined, capResetDay: undefined, capCycleWeeks: undefined, capCycleStart: undefined } : c)) } }),
         L(lang, `Presupuesto removido de ${names.cat(f.cat.id)}`, `Budget removed from ${names.cat(f.cat.id)}`)),
     });
   };
@@ -213,6 +330,7 @@ export function BudgetRows({ rows, lang, names, total, card, plates, partsOf }: 
                 </div>
               );
             })() : null}
+            {f.cycleWeeks > 0 ? <p className="bud-note">{L(lang, `Tu ciclo se reinicia cada ${f.cycleWeeks === 1 ? "semana" : `${f.cycleWeeks} semanas`}: el próximo reinicio es el ${fullDay(f.cycleTo, lang)}.`, `Your cycle resets every ${f.cycleWeeks === 1 ? "week" : `${f.cycleWeeks} weeks`}: the next reset is on ${fullDay(f.cycleTo, lang)}.`) } <Hint topic="presupuestos" /></p> : f.resetDay > 1 ? <p className="bud-note">{L(lang, `Tu ciclo se reinicia el día ${f.resetDay} de cada mes.`, `Your cycle resets on day ${f.resetDay} of each month.`)} <Hint topic="presupuestos" /></p> : null}
             {f.converted ? <p className="bud-note">{L(lang, `Convertido con la tasa anotada en tu libro: ${(f.rateE4 / 10000).toFixed(4).replace(/\.?0+$/, "")} córdobas por dólar.`, `Converted at the rate recorded in your book: ${(f.rateE4 / 10000).toFixed(4).replace(/\.?0+$/, "")} córdobas per dollar.`)}</p> : null}
             {f.uncounted.map((u) => (
               <p key={u.currency} className="bud-note">{L(lang, `Sin contar: ${formatMoney(u.minor, u.currency, lang)} en ${u.currency === "NIO" ? "córdobas" : "dólares"} — tu libro no trae una tasa anotada para convertirlos.`, `Not counted: ${formatMoney(u.minor, u.currency, lang)} in ${u.currency === "NIO" ? "córdobas" : "dollars"} — your book holds no recorded rate to convert them.`)}</p>
@@ -226,6 +344,7 @@ export function BudgetRows({ rows, lang, names, total, card, plates, partsOf }: 
                     <button type="button" className={(cur || f.capCurrency) === "NIO" ? "is-on" : ""} onClick={() => setCur("NIO")}>C$</button>
                   </span>
                 </span>
+                <CycleFields lang={lang} mode={mode} setMode={setMode} day={day} setDay={setDay} weeks={weeks} setWeeks={setWeeks} start={start} setStart={setStart} anchorPfx="budgets-row" marks={session ? resetMarks(session.ledger, names, f.cat.id, start || todayIso()) : undefined} />
                 <span className="bud-add-actions">
                   <button type="button" className="bud-quiet-btn" data-anchor="budgets-row-remove" onClick={() => removeCap(f)}>{L(lang, "Remover", "Remove")}</button>
                   <button type="button" className="bud-quiet-btn" onClick={() => setEditId(null)}>{L(lang, "Cancelar", "Cancel")}</button>
@@ -370,7 +489,7 @@ export function BudgetsCard() {
 export function FlexCard() {
   const { session, lang, key } = useFaro();
   if (!session) return null;
-  const f = flexFigures(session.ledger, key);
+  const f = flexFigures(session.ledger, key, todayIso());
   const cur = session.ledger.settings.display;
   const fmt = (n: number) => formatMoney(n, cur, lang);
   // Cada grupo con su icono propio y prístino, en su pastilla tintada
@@ -475,6 +594,10 @@ export function BudgetsChip() {
   const [pick, setPick] = useState("");
   const [amt, setAmt] = useState("");
   const [cur, setCur] = useState("");
+  const [day, setDay] = useState("1");
+  const [mode, setMode] = useState<CycleMode>("mes");
+  const [weeks, setWeeks] = useState(2);
+  const [start, setStart] = useState(() => todayIso());
   const [figPop, setFigPop] = useState(false);
   const [moreBudgets, setMoreBudgets] = useState(false);
   const [morePlans, setMorePlans] = useState(false);
@@ -496,7 +619,7 @@ export function BudgetsChip() {
   }, [figPop]);
   if (!session || !has("central.budgets")) return null;
   if (session.ledger.settings.budgetsCardHidden) return null;
-  const rows = budgetFigures(session.ledger, todayIso().slice(0, 7));
+  const rows = budgetFigures(session.ledger, todayIso().slice(0, 7), todayIso());
   /* EL REPARTO DEL ESPACIO EN LA CHIP (Oscar, 2026-12-23): los
    * presupuestos sencillos se enseñan sueltos hasta 3, y el resto
    * se pliega en un grupo que dice cuántos más van dentro; los
@@ -626,11 +749,18 @@ export function BudgetsChip() {
   const saveBudget = () => {
     const minor = parseAmount(amt);
     if (!picked || minor === null || minor <= 0) return;
+    const cycle = mode === "sem"
+      ? { capCycleWeeks: weeks, capCycleStart: start || todayIso(), capResetDay: undefined }
+      : { capResetDay: parseResetDay(day), capCycleWeeks: undefined, capCycleStart: undefined };
     commit(
-      (s) => ({ ...s, structure: { ...s.structure, categories: s.structure.categories.map((c) => (c.id === picked ? { ...c, capMinor: minor, capCurrency: curEff } : c)) } }),
+      (s) => ({ ...s, structure: { ...s.structure, categories: s.structure.categories.map((c) => (c.id === picked ? { ...c, capMinor: minor, capCurrency: curEff, ...cycle } : c)) } }),
       L(lang, `Presupuesto en ${names.cat(picked)}`, `Budget on ${names.cat(picked)}`));
     setAmt("");
     setPick("");
+    setDay("1");
+    setMode("mes");
+    setWeeks(2);
+    setStart(todayIso());
     setAdding(false);
     setAddOpen(false);
   };
@@ -658,6 +788,10 @@ export function BudgetsChip() {
           </span>
         </span>
       </label>
+      <div className="label">
+        <span className="lab-head">{L(lang, "Reinicio", "Reset")}</span>
+        <CycleFields lang={lang} mode={mode} setMode={setMode} day={day} setDay={setDay} weeks={weeks} setWeeks={setWeeks} start={start} setStart={setStart} anchorPfx="budgets-add" marks={session ? resetMarks(session.ledger, names, pick || undefined, start) : undefined} />
+      </div>
       <div className="bud-add-actions">
         <button type="button" className="bud-quiet-btn" onClick={() => setAdding(false)}>{L(lang, "Cancelar", "Cancel")}</button>
         <button type="button" className="bud-chip-cta" data-anchor="budgets-add-save" onClick={saveBudget}>{L(lang, "Añadir", "Add")}</button>

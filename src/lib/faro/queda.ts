@@ -81,7 +81,7 @@ export function quedaFigure(state: LedgerState, key: string, lang: Lang, today: 
   // sumarlas crudas mezclaba monedas. Cada resto se convierte a la moneda
   // de exhibición con la tasa del libro, como hace la ventana de pagos.
   const { display, rateE4 } = state.settings;
-  const figures = budgetFigures(state, key);
+  const figures = budgetFigures(state, key, today);
   const leftByCat = new Map<string, number>();
   for (const f of figures) {
     const left = convertMinor(f.capMinor - f.spentMinor, f.capCurrency, display, rateE4);

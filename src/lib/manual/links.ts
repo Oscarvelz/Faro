@@ -55,6 +55,7 @@ export const LINKS: Record<string, string> = {
   Queda: "queda", Left: "queda",
   "El presupuesto de una categoría": "presupuestos", "A category's budget": "presupuestos",
   "Los sobres": "sobres", Envelopes: "sobres", // 1.3.948 — el sobre y su distinción del tope se enlazan entre temas
+  "La estimación sencilla": "presupuestos", "The simple estimate": "presupuestos", // 1.3.1042 — el tema se llama por su título desde la ola de Planes (1.3.1040); presupuesto-fila y sobres lo enlazan por ese nombre
   "Tipos y clases: el plan de una categoría": "sobres", "Types and classes: a category's plan": "sobres", // 1.3.969 — el tema se llama por su escalera desde la integración del paquete de diseño
   "Si apartas": "si-apartas", "If you set aside": "si-apartas",
   "Dónde vive tu ahorro": "donde-vive", "Where your savings live": "donde-vive",

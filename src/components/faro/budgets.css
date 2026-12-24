@@ -253,14 +253,18 @@
 .bud-chip {
   --bud: #e8a33d;
   position: relative;
-  /* UN POCO MÁS CERCA DE «TUS CUENTAS» (Oscar, 2026-12-23):
-     la ficha sube unos puntos hacia su familia de Ahorro,
-     sin pegarse: 12 → 6. */
-  margin-top: 6px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--bud) 5%, transparent), color-mix(in oklab, var(--fg, #1c1917) 3%, transparent) 55%);
-  border: 1px solid color-mix(in srgb, var(--bud) 45%, var(--line, rgba(127, 127, 127, 0.35)));
-  border-radius: 20px;
-  box-shadow: inset 0 2px 8px rgb(0 0 0 / .13);
+  /* EL MARCO DE «TUS CUENTAS» (Oscar, 2026-12-24): no hay razón
+     para que la ventana de Presupuestos no sea igual a la de Tus
+     cuentas — el mismo radio (14), el mismo borde, el mismo fondo
+     y la misma luz de arriba; el ámbar se queda en la placa y en
+     el «+», que son la identidad de la ficha. Y UN PELÍN MÁS
+     ARRIBA (el mismo día): el margen con su hermana baja de 6
+     a 4, tras el 12 → 6 del 2026-12-23. Un pelín, no un salto. */
+  margin-top: 4px;
+  background: linear-gradient(180deg, color-mix(in oklab, white 12%, var(--surface)), var(--surface) 84px);
+  border: 1px solid color-mix(in oklab, white 30%, var(--line));
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 color-mix(in oklab, white 46%, transparent);
   overflow: hidden;
 }
 /* La cabeza de la chip en dos capas (Oscar, 2026-12-20): el botón
@@ -325,7 +329,15 @@
  * (Oscar, 2026-12-20, con su imagen de guía): el dinero que se
  * reporta baja un registro, hacia el tono quieto de su línea de
  * estado, conservando su peso y su tamaño de cifra. */
-.bud-chip-sum.is-fig { pointer-events: auto; background: none; border: 0; cursor: pointer; font: inherit; color: color-mix(in oklab, var(--fg, #1c1917) 72%, var(--muted, #57534e) 28%); font-weight: 650; font-size: .98rem; display: inline-flex; align-items: flex-start; gap: 3px; padding: 0; }
+/* EL TOQUE DE LA CIFRA ES SOLO LA CIFRA (Oscar, 2026-12-24): el
+   botón de la suma es hijo de la columna de texto y se estiraba a
+   todo su ancho, así que tocar el centro de la ficha para
+   desplegarla abría la ventana de la cifra sin querer. Con
+   align-self: flex-start el botón se recoge a sus glifos: el toque
+   de Firefly vive exactamente sobre el número, y el resto de la
+   cara despliega. El relleno con margen negativo le da un respiro
+   al dedo sin mover nada de su sitio. */
+.bud-chip-sum.is-fig { pointer-events: auto; background: none; border: 0; cursor: pointer; font: inherit; color: color-mix(in oklab, var(--fg, #1c1917) 72%, var(--muted, #57534e) 28%); font-weight: 650; font-size: .98rem; display: inline-flex; align-items: flex-start; gap: 3px; padding: 3px 5px; margin: -3px -5px; align-self: flex-start; }
 .bud-fly { width: 4px; height: 4px; border-radius: 50%; background: var(--bud); box-shadow: 0 0 4px 1px color-mix(in oklab, var(--bud) 55%, transparent); margin-top: 2px; flex: none; }
 /* La ventanita de la luciérnaga sale ARRIBA de la cabeza (Oscar,
  * 2026-12-20): abajo cubría los números de los presupuestos; arriba
@@ -496,6 +508,17 @@
 .bud-chip-wrap:has(.bud-add-pop) { z-index: 8; }
 .bud-add { margin-top: .6rem; display: grid; gap: .55rem; }
 .bud-add .label { margin: 0; }
+/* EL DÍA DE REINICIO en los formularios (Oscar, 2026-12-24): una
+   línea breve — la etiqueta o el campo corto, y la nota de una
+   línea que dice qué es el 1. */
+.bud-day-line { display: flex; gap: 8px; align-items: center; }
+/* EL CONMUTADOR DE MODO DEL REINICIO y el contador de semanas:
+   la misma voz segmentada de la moneda, con su ancho propio. */
+.bud-cycle-modes { min-width: 176px; margin: 2px 0 6px; }
+.bud-add-curs.bud-curs-4 { grid-template-columns: repeat(4, 1fr); min-width: 116px; }
+.bud-day-input { flex: 0 0 64px; width: 64px; text-align: center; }
+.bud-day-lab { font-size: 13.5px; }
+.bud-day-note { font-size: 12.5px; line-height: 1.4; opacity: 0.75; }
 .bud-add-line { display: flex; gap: 8px; align-items: stretch; }
 .bud-add-line .field { flex: 1; min-width: 0; }
 /* LA MONEDA, PARTIDA POR LA MITAD (Oscar, 2026-12-24): el

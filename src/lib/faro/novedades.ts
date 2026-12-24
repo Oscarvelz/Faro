@@ -50,6 +50,46 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1042",
+    date: "2026-12-24",
+    level: "grande",
+    topic: "presupuestos",
+    title: {
+      es: "El reinicio de tus estimaciones, a tu manera",
+      en: "Your estimates reset, your way",
+    },
+    points: {
+      es: [
+        "Cada estimación puede reiniciarse el día del mes que elijas, o por semana: cada 1 a 4 semanas desde el día que fijes. La cuenta corre en ese ciclo en Central, en Estudio y en el Asesor.",
+        "Al elegir el día de arranque en el calendario, los días en que se reinicia otra estimación llevan un punto, y al tocar uno te dice cuál es antes de fijarlo.",
+        "La ficha de Presupuestos estrena el marco de Tus cuentas, y su cifra abre su ventana solo cuando la tocas a ella.",
+      ],
+      en: [
+        "Each estimate can reset on the day of the month you choose, or by the week: every 1 to 4 weeks from the day you set. The count runs on that cycle on Central, in Estudio and in the Advisor.",
+        "When you pick the start day in the calendar, days when another estimate resets carry a dot, and tapping one tells you which it is before you set it.",
+        "The Budgets chip wears the same frame as Your accounts, and its figure opens its window only when you tap the figure itself.",
+      ],
+    },
+  },
+  {
+    version: "1.3.1041",
+    date: "2026-12-24",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "Pagar con la tarjeta ya no es pagar la tarjeta",
+      en: "Paying with the card is no longer paying the card",
+    },
+    points: {
+      es: [
+        "Si cuentas un gasto que pagaste con una tarjeta nombrándola, como «pagué 40 de uber con la visa», el Asesor asienta el gasto; antes lo tomaba como un pago a la tarjeta y el gasto se perdía.",
+      ],
+      en: [
+        "If you tell of an expense you paid with a named card, like “I paid 40 for uber with the visa”, the Advisor posts the expense; before, it took it as a payment to the card and the expense was lost.",
+      ],
+    },
+  },
+  {
     version: "1.3.1040",
     date: "2026-12-24",
     level: "grande",

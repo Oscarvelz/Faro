@@ -67,9 +67,10 @@ const fmtRange = (lang: string, from: string, to: string): string =>
  * El selector gris del sistema queda vetado (Oscar, 1.3.958):
  * las fechas de los sobres se eligen en un calendario con el
  * vestido de Faro, en ventana centrada como manda la casa. */
-export function SobDateField({ value, onChange, anchor }: { value: string; onChange: (iso: string) => void; anchor?: string }) {
+export function SobDateField({ value, onChange, anchor, marks }: { value: string; onChange: (iso: string) => void; anchor?: string; marks?: Map<string, string[]> }) {
   const { lang } = useFaro();
   const [open, setOpen] = useState(false);
+  const [peeked, setPeeked] = useState<string | null>(null);
   const [cursor, setCursor] = useState(value.slice(0, 7));
   const today = todayIso();
   const cy = Number(cursor.slice(0, 4)), cm = Number(cursor.slice(5, 7));
@@ -84,16 +85,27 @@ export function SobDateField({ value, onChange, anchor }: { value: string; onCha
   const move = (d: number) => {
     const dt = new Date(cy, cm - 1 + d, 1);
     setCursor(`${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}`);
+    setPeeked(null);
+  };
+  /* EL TOQUE EN UN DÍA MARCADO (Oscar, 2026-12-24): el primer
+   * toque no fija el día: dice qué categoría se mide ahí, para
+   * que la coincidencia se elija sabiendo. El segundo toque en el
+   * mismo día lo fija. Sin marcas, el toque fija como siempre. */
+  const pickDay = (iso: string) => {
+    if (marks && marks.has(iso) && peeked !== iso) { setPeeked(iso); return; }
+    onChange(iso);
+    setOpen(false);
+    setPeeked(null);
   };
   const week = lang === "es" ? ["L", "M", "X", "J", "V", "S", "D"] : ["S", "M", "T", "W", "T", "F", "S"];
   return (
     <>
-      <button type="button" className="field sob-date-btn" data-anchor={anchor} onClick={() => { setCursor(value.slice(0, 7)); setOpen(true); }}>
+      <button type="button" className="field sob-date-btn" data-anchor={anchor} onClick={() => { setCursor(value.slice(0, 7)); setPeeked(null); setOpen(true); }}>
         <span>{fmtDay(lang, value)} {value.slice(0, 4)}</span>
         <CalendarDays aria-hidden />
       </button>
       {open ? (
-        <div className="sob-scrim" role="presentation" onClick={() => setOpen(false)}>
+        <div className="sob-scrim" role="presentation" onClick={() => { setOpen(false); setPeeked(null); }}>
           <div className="sob-cal" role="dialog" aria-modal="true" data-anchor="sobre-cal" onClick={(e) => e.stopPropagation()}>
             <div className="sob-cal-head">
               <button type="button" className="sob-x" aria-label={L(lang, "Mes anterior", "Previous month")} onClick={() => move(-1)}><ChevronLeft aria-hidden /></button>
@@ -104,8 +116,34 @@ export function SobDateField({ value, onChange, anchor }: { value: string; onCha
             <div className="sob-cal-grid">
               {cells.map((iso, i) => (iso === null
                 ? <span key={i} />
-                : <button key={i} type="button" className={`sob-cal-day num${iso === value ? " is-sel" : ""}${iso === today ? " is-today" : ""}`} onClick={() => { onChange(iso); setOpen(false); }}>{Number(iso.slice(8))}</button>))}
+                : <button key={i} type="button" className={`sob-cal-day num${iso === value ? " is-sel" : ""}${iso === today ? " is-today" : ""}${iso === peeked ? " is-peek" : ""}`} onClick={() => pickDay(iso)}>{Number(iso.slice(8))}{marks && marks.has(iso) ? <span className="sob-cal-dot" aria-hidden /> : null}</button>))}
             </div>
+            {(() => {
+              // LA CUENTA DEL MES Y EL DÍA TOCADO (Oscar,
+              // 2026-12-24): sin toque, la línea cuenta cuántas
+              // categorías se miden en el mes abierto; con un día
+              // marcado tocado, la línea nombra la categoría de
+              // ese día y avisa que otro toque lo fija.
+              if (!marks) return null;
+              if (peeked && marks.has(peeked)) {
+                const ns = marks.get(peeked) ?? [];
+                const d = Number(peeked.slice(8));
+                const ord = d % 100 >= 11 && d % 100 <= 13 ? "th" : (["th", "st", "nd", "rd"][d % 10] ?? "th");
+                // EL NOMBRE PROPIO VA SUBRAYADO (Oscar, 2026-12-24):
+                // la categoría nombrada se subraya en la línea.
+                const nameNodes = ns.flatMap((n, i) => [
+                  i > 0 ? (i === ns.length - 1 ? L(lang, " y ", " and ") : ", ") : "",
+                  <u key={`${n}-${i}`}>{n}</u>,
+                ]);
+                return lang === "en"
+                  ? <p className="sob-cal-marks">{nameNodes} also reset{ns.length > 1 ? "" : "s"} on the {d}{ord}. Tap the day again to set it.</p>
+                  : <p className="sob-cal-marks">El {d} también se {ns.length > 1 ? "reinician" : "reinicia"} {nameNodes}. Toca el día otra vez para fijarlo.</p>;
+              }
+              const names = new Set<string>();
+              for (const [iso, ns] of marks) { if (iso.startsWith(cursor)) for (const n of ns) names.add(n); }
+              if (names.size === 0) return null;
+              return <p className="sob-cal-marks">{names.size === 1 ? L(lang, "1 categoría se mide en este mes", "1 category is measured this month") : L(lang, `${names.size} categorías se miden en este mes`, `${names.size} categories are measured this month`)}</p>;
+            })()}
           </div>
         </div>
       ) : null}

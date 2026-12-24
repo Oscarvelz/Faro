@@ -59,14 +59,14 @@ describe("presupuesto-cerca · la ausencia dicha, nunca la queda disfrazada", ()
       assert.equal(r.kind, "answer", q);
       if (r.kind !== "answer") continue;
       assert.equal(r.family, "presupuesto", `${q} → ${r.family}`);
-      assert.ok(r.verdict.includes("No tienes presupuesto fijado"), `${q} → ${r.verdict}`);
+      assert.ok(r.verdict.includes("No tienes estimación fijada"), `${q} → ${r.verdict}`);
     }
     for (const q of EN) {
       const r = ask(ledger, q, "en");
       assert.equal(r.kind, "answer", q);
       if (r.kind !== "answer") continue;
       assert.equal(r.family, "presupuesto", `${q} → ${r.family}`);
-      assert.ok(r.verdict.includes("no budget set"), `${q} → ${r.verdict}`);
+      assert.ok(r.verdict.includes("no estimate set"), `${q} → ${r.verdict}`);
     }
   });
 

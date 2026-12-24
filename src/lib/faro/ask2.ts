@@ -24819,7 +24819,7 @@ function presupuestoAnswer(c: Ctx, folded: string): BankResult | null {
   if (/(del gobierno|del estado|del pais|government)/.test(folded)) return null;
   if (namedMonthNotCurrent(folded, c.key) !== null) return null;
   if (/(?:^|[¿¡]\s*)(ponme|pone|pon|fijame|fija|fijar|crea|crear|agrega|set|put|create|add)\b[^?]{0,30}(tope|presupuesto|estimacion|budget|estimate|\bcap\b)/.test(folded)) return null;
-  const figs = budgetFigures(c.state, c.key);
+  const figs = budgetFigures(c.state, c.key, c.today);
   const hit = filterHitOf(c, folded);
   const fm = (minor: number, cur: Currency) => formatMoney(minor, cur, c.lang);
   // La categoría nombrada: por su golpe de ciudadano, o por el
@@ -24846,11 +24846,23 @@ function presupuestoAnswer(c: Ctx, folded: string): BankResult | null {
     for (const u of f.uncounted) parts.push(L(c.lang, `No conté ${fm(u.minor, u.currency)} de ${c.names.cat(f.cat.id)}: están en ${u.currency === "NIO" ? "córdobas" : "dólares"} y tu libro no trae una tasa anotada para convertirlos — sin tasa no invento la cifra.`, `I didn't count ${fm(u.minor, u.currency)} of ${c.names.cat(f.cat.id)}: they're in ${u.currency === "NIO" ? "córdobas" : "dollars"} and your book holds no recorded rate to convert them — with no rate I don't invent the figure.`));
     return parts.length ? parts.join(" ") : null;
   };
+  /* EL PERIODO QUE LA VOZ NOMBRA (Oscar, 2026-12-24): con día de
+   * reinicio propio, la estimación no corre «este mes» sino su
+   * ciclo, y la voz lo dice con su fecha de arranque; sin día
+   * propio, el mes de calendario de siempre. */
+  const periodOf = (f: BudgetFigure): string => {
+    if (f.cycleWeeks <= 0 && f.resetDay <= 1) return L(c.lang, "este mes", "this month");
+    // La fecha se dice con fmtFecha, la cara de la casa: MESES_ES
+    // es tabla de lectura (trae «setiembre» junto a «septiembre»)
+    // y usada para mostrar corría el nombre un mes desde octubre.
+    return L(c.lang, `en tu ciclo desde el ${fmtFecha(c, f.cycleFrom)}`, `in your cycle since ${fmtFecha(c, f.cycleFrom)}`);
+  };
+  const soFar = (fs: BudgetFigure[]): string => (fs.every((f) => f.cycleWeeks <= 0 && f.resetDay <= 1) ? L(c.lang, "este mes", "this month") : L(c.lang, "por ahora", "so far"));
   const figVerdict = (f: BudgetFigure): string => {
     const label = c.names.cat(f.cat.id);
     return f.over
-      ? L(c.lang, `Te pasaste de tu estimación de ${label}: llevas ${fm(f.spentMinor, f.capCurrency)} de ${fm(f.capMinor, f.capCurrency)} este mes — pasado por ${fm(f.overMinor, f.capCurrency)}.`, `You're over your ${label} estimate: you've spent ${fm(f.spentMinor, f.capCurrency)} of ${fm(f.capMinor, f.capCurrency)} this month — over by ${fm(f.overMinor, f.capCurrency)}.`)
-      : L(c.lang, `De tu estimación de ${label} te quedan ${fm(f.leftMinor, f.capCurrency)}: llevas ${fm(f.spentMinor, f.capCurrency)} de ${fm(f.capMinor, f.capCurrency)} este mes.`, `You have ${fm(f.leftMinor, f.capCurrency)} left of your ${label} estimate: you've spent ${fm(f.spentMinor, f.capCurrency)} of ${fm(f.capMinor, f.capCurrency)} this month.`);
+      ? L(c.lang, `Te pasaste de tu estimación de ${label}: llevas ${fm(f.spentMinor, f.capCurrency)} de ${fm(f.capMinor, f.capCurrency)} ${periodOf(f)} — pasado por ${fm(f.overMinor, f.capCurrency)}.`, `You're over your ${label} estimate: you've spent ${fm(f.spentMinor, f.capCurrency)} of ${fm(f.capMinor, f.capCurrency)} ${periodOf(f)} — over by ${fm(f.overMinor, f.capCurrency)}.`)
+      : L(c.lang, `De tu estimación de ${label} te quedan ${fm(f.leftMinor, f.capCurrency)}: llevas ${fm(f.spentMinor, f.capCurrency)} de ${fm(f.capMinor, f.capCurrency)} ${periodOf(f)}.`, `You have ${fm(f.leftMinor, f.capCurrency)} left of your ${label} estimate: you've spent ${fm(f.spentMinor, f.capCurrency)} of ${fm(f.capMinor, f.capCurrency)} ${periodOf(f)}.`);
   };
   const figPiece = (f: BudgetFigure): { label: string; minor: number } | null => {
     if (f.capCurrency === c.display) return { label: c.names.cat(f.cat.id), minor: f.spentMinor };
@@ -24939,7 +24951,7 @@ function presupuestoAnswer(c: Ctx, folded: string): BankResult | null {
     if (!overs.length) {
       return {
         kind: "answer", family: "presupuesto",
-        verdict: L(c.lang, `No te has pasado de ninguna estimación este mes: ${figs.map((f) => `en ${c.names.cat(f.cat.id)} te quedan ${fm(f.leftMinor, f.capCurrency)}`).join("; ")}.`, `You haven't gone over any estimate this month: ${figs.map((f) => `${c.names.cat(f.cat.id)} has ${fm(f.leftMinor, f.capCurrency)} left`).join("; ")}.`),
+        verdict: L(c.lang, `No te has pasado de ninguna estimación ${soFar(figs)}: ${figs.map((f) => `en ${c.names.cat(f.cat.id)} te quedan ${fm(f.leftMinor, f.capCurrency)}`).join("; ")}.`, `You haven't gone over any estimate ${soFar(figs)}: ${figs.map((f) => `${c.names.cat(f.cat.id)} has ${fm(f.leftMinor, f.capCurrency)} left`).join("; ")}.`),
         pieces, note: null, source: ["libros.lineas"], lines: 0,
       };
     }

@@ -323,7 +323,7 @@ export function responderSobre(
     const catId = part.tie?.categoryId;
     if (catId) {
       const cat = state.structure.categories.find((c) => c.id === catId);
-      const bf = cat ? budgetOf(state, cat, opts.today.slice(0, 7)) : null;
+      const bf = cat ? budgetOf(state, cat, opts.today.slice(0, 7), opts.today) : null;
       if (bf && part.tie?.kind === "cat") {
         const capTxt = L(lang,
           ` Y aparte: ${names.cat(catId)} tiene su tope mensual de ${money(bf.capMinor, bf.capCurrency, lang)}, del que este mes te quedan ${money(bf.leftMinor, bf.capCurrency, lang)}. Son dos cuentas distintas: el tope es del mes y el tipo es del presupuesto, en sus fechas.`,

@@ -99,6 +99,23 @@ export type Category = Named & {
    * funciona igual. */
   capMinor?: number;
   capCurrency?: string;
+  /** EL DÍA DE REINICIO DE LA ESTIMACIÓN (Oscar, 2026-12-24): el día
+   * del mes en que la cuenta de esta estimación vuelve a cero, para
+   * quien su ciclo corre desde otra fecha. Ausente o 1
+   * = el mes de calendario de siempre. La cuenta es una sola
+   * (budgets.ts): el ciclo que contiene hoy, del día de reinicio de
+   * un mes al mismo día del siguiente, con el día pegado al fin del
+   * mes en los meses cortos. Aditivo, como capMinor. */
+  capResetDay?: number;
+  /** EL CICLO POR SEMANAS (Oscar, 2026-12-24): la estimación también
+   * puede correr en bloques de semanas (1 a 4) desde un día de
+   * arranque, para un ciclo que no es
+   * el mes. capCycleWeeks manda sobre capResetDay cuando los dos
+   * viven; capCycleStart es un arranque (un día en que un ciclo
+   * empieza) y los ciclos teselan el tiempo en los dos sentidos
+   * desde él. Ausentes = el modo mensual de arriba. Aditivos. */
+  capCycleWeeks?: number;
+  capCycleStart?: string;
   /** LA CLASE FLEXIBLE (cosecha del chat de Inspiración): cómo se
    *  comporta el gasto de esta categoría según la persona — «fixed» lo
    *  que sale igual cada mes, «nonmonthly» lo que sale fuerte algunos

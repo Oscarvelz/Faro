@@ -5367,7 +5367,7 @@ export function Study() {
   // línea nunca cuenten dos verdades del mismo mes.
   const activePoint = points.find((p) => p.key === activeKey);
   const board = session ? studyBoard(session.ledger, `${ui.year}-${String(ui.month).padStart(2, "0")}`, lang, names) : null;
-  const budgetRows = session ? orderBudgetFigures(budgetFigures(session.ledger, `${ui.year}-${String(ui.month).padStart(2, "0")}`), session.ledger.settings.budgetOrder) : [];
+  const budgetRows = session ? orderBudgetFigures(budgetFigures(session.ledger, `${ui.year}-${String(ui.month).padStart(2, "0")}`, `${ui.year}-${String(ui.month).padStart(2, "0")}` === todayIso().slice(0, 7) ? todayIso() : `${ui.year}-${String(ui.month).padStart(2, "0")}-01`), session.ledger.settings.budgetOrder) : [];
   const sankey = session ? cashSankey(session.ledger, `${ui.year}-${String(ui.month).padStart(2, "0")}`, lang, names) : { nodes: [], links: [] };
   const parts = summary
     ? [
