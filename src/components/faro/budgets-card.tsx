@@ -74,12 +74,12 @@ export function BudgetRows({ rows, lang, names, total, card, plates, partsOf }: 
   const removeCap = (f: BudgetFigure) => {
     if (!seatOk()) return;
     confirm({
-      title: L(lang, `Quitar el presupuesto de «${names.cat(f.cat.id)}»`, `Remove the budget on "${names.cat(f.cat.id)}"`),
-      body: L(lang, "El presupuesto se quita: la categoría queda sin tope y su gasto deja de contar contra uno. Sus líneas no se borran.", "The budget is removed: the category is left with no cap and its spending stops counting against one. Its lines are not deleted."),
+      title: L(lang, `Remover el presupuesto de «${names.cat(f.cat.id)}»`, `Remove the budget on "${names.cat(f.cat.id)}"`),
+      body: L(lang, "Se remueve solo el tope: la categoría queda sin presupuesto y su gasto sigue en tus libros.", "Only the cap is removed: the category is left with no budget and its spending stays in your books."),
       yes: L(lang, "Remover", "Remove"),
       run: () => commit(
         (s) => ({ ...s, structure: { ...s.structure, categories: s.structure.categories.map((c) => (c.id === f.cat.id ? { ...c, capMinor: undefined, capCurrency: undefined } : c)) } }),
-        L(lang, `Presupuesto quitado de ${names.cat(f.cat.id)}`, `Budget removed from ${names.cat(f.cat.id)}`)),
+        L(lang, `Presupuesto removido de ${names.cat(f.cat.id)}`, `Budget removed from ${names.cat(f.cat.id)}`)),
     });
   };
   return (
@@ -254,14 +254,14 @@ export function BudgetsCard() {
   const rows = budgetFigures(session.ledger, key);
   const hide = () => {
     confirm({
-      title: L(lang, "Quitar la tarjeta de Central", "Remove the card from Central"),
+      title: L(lang, "Remover la tarjeta de Central", "Remove the card from Central"),
       body: L(lang,
         "Los topes no se tocan y el pliegue de Presupuestos en Estudio queda: desde él puedes volver a mostrar la tarjeta cuando quieras.",
         "Your caps are untouched and the Budgets fold in Study stays: from there you can show the card again whenever you want."),
-      yes: L(lang, "Quitar la tarjeta", "Remove the card"),
+      yes: L(lang, "Remover la tarjeta", "Remove the card"),
       run: () => commit(
         (s) => ({ ...s, settings: { ...s.settings, budgetsCardHidden: true } }),
-        L(lang, "Tarjeta de Presupuestos quitada de Central", "Budgets card removed from Central")),
+        L(lang, "Tarjeta de Presupuestos removida de Central", "Budgets card removed from Central")),
     });
   };
   // La puerta permanente (fallo de Oscar, 2026-12-02): Presupuestos es

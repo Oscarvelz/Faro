@@ -50,6 +50,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1034",
+    date: "2026-12-23",
+    level: "grande",
+    topic: "presupuestos",
+    title: {
+      es: "Un solo verbo: Remover",
+      en: "One verb: Remove",
+    },
+    points: {
+      es: [
+        "Los diálogos de Presupuestos hablan un solo verbo de principio a fin: Remover, en el título, en el cuerpo, en el botón y en el aviso.",
+        "El diálogo de remover un presupuesto dice solo lo que cambia y lo que se queda: se remueve solo el tope, la categoría queda sin presupuesto y su gasto sigue en tus libros.",
+      ],
+      en: [
+        "The Budgets dialogs speak one verb from start to finish: Remove, in the title, in the body, in the button and in the notice.",
+        "The dialog for removing a budget says only what changes and what stays: only the cap is removed, the category is left with no budget and its spending stays in your books.",
+      ],
+    },
+  },
+  {
     version: "1.3.1033",
     date: "2026-12-23",
     level: "grande",

@@ -8444,3 +8444,28 @@ había dejado en el banco.
 
 Puertas de la casa: 87 de 87 y tipos en cero. Novedades:
 nota grande con el tema del Estudio.
+
+
+## 1.3.1034 — UN SOLO VERBO: REMOVER (la ola de Inspiration, con el visto de Oscar)
+
+El barrido de TINTA que esperaba en el banco desde el
+2026-12-21, publicado por orden de Oscar de no quedarse con
+nada aprobado. Los dos diálogos de Presupuestos que aún
+decían «Quitar» hablan ahora un solo verbo de principio a
+fin, como manda la ley de la casa: remover el presupuesto
+de una categoría (título, botón Remover y aviso
+«Presupuesto removido de») y remover la tarjeta de Central
+(título, botón «Remover la tarjeta» y su aviso).
+
+El cuerpo del primero es el texto afirmativo fallado por
+Oscar el 2026-12-21: dice solo lo que cambia y lo que se
+queda, sin nombrar el borrado para negarlo: «Se remueve
+solo el tope: la categoría queda sin presupuesto y su
+gasto sigue en tus libros». El cuerpo del segundo ya era
+afirmativo y no se tocó. Los demás «quitar» de la app son
+de otras acciones (el Manual, el zoom, las fotos) y no se
+tocaron, como se falló en su día.
+
+Puertas de la casa: 87 de 87 y tipos en cero (la corrida de
+tipos de la 1033 cubre el árbol; esta ola toca solo textos).
+Novedades: nota grande con el tema de Presupuestos.
