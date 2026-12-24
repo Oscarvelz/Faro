@@ -591,6 +591,9 @@ export function BudgetsChip() {
   const [adding, setAdding] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [creatingPlan, setCreatingPlan] = useState(false);
+  /* Si la hoja del plan cerró porque guardó (lo marca su
+   * onCreated): cancelar no debe resucitar la ventana. */
+  const planSavedRef = useRef(false);
   const [pick, setPick] = useState("");
   const [amt, setAmt] = useState("");
   const [cur, setCur] = useState("");
@@ -985,7 +988,13 @@ export function BudgetsChip() {
         arriba); aquí solo aparece cuando la ficha está cerrada,
         bajo ella, como siempre desde el 2026-12-23. */}
     {!openShown ? addPop : null}
-    {creatingPlan ? <SobreCreateSheet birthKind="created" onClose={() => setCreatingPlan(false)} /> : null}
+    {/* CANCELAR VUELVE A LAS PUERTAS (Oscar, 2026-12-24): «cuando
+        le doy a cancelar no debería cerrarse la ventana para
+        añadir: debería estar a donde quedó». La hoja avisa si
+        cerró porque guardó (onCreated): guardar cae en la ficha;
+        cancelar, la equis, el fondo o el botón de atrás devuelven
+        la ventana de las puertas tal como quedó. */}
+    {creatingPlan ? <SobreCreateSheet birthKind="created" onCreated={() => { planSavedRef.current = true; }} onClose={() => { setCreatingPlan(false); if (!planSavedRef.current) setAddOpen(true); planSavedRef.current = false; }} /> : null}
     </div>
   );
 }

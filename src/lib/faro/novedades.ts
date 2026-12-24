@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1052",
+    date: "2026-12-24",
+    level: "menor",
+    topic: "presupuestos",
+    title: {
+      es: "Cuatro arreglos de campo en Presupuestos",
+      en: "Four field fixes in Budgets",
+    },
+    points: {
+      es: [
+        "La nota de la ficha ya no se esconde bajo Ahorros y se lee entera. El calendario de fechas se cierra tocando fuera, sin obligarte a elegir una fecha, y el botón de atrás lo cierra primero. Cancelar la hoja de un plan te devuelve a la ventana de añadir, tal como quedó. Y las etiquetas «Siempre vigente» y «Con su propio plazo» respiran un poco más alto.",
+      ],
+      en: [
+        "The card's note no longer hides under Savings and reads in full. The date calendar closes with a tap outside, without forcing you to pick a date, and the back button closes it first. Canceling a plan's sheet returns you to the add window, just as you left it. And the “Always in force” and “With its own term” labels breathe a little taller.",
+      ],
+    },
+  },
+  {
     version: "1.3.1051",
     date: "2026-12-24",
     level: "grande",

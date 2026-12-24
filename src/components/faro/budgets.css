@@ -336,7 +336,14 @@
    se le dio, por su palabra del mismo día: «quiero el diseño que ya
    me diste con la caja separada de la caja de ahorros… solo tráelo
    de vuelta». */
-.bud-box { display: grid; gap: 10px; margin-top: -4px; padding: 22px 12px; border-radius: 18px; border: 1px solid color-mix(in oklab, var(--bud) 42%, var(--line)); background: var(--surface); overflow: hidden; }
+.bud-box { display: grid; gap: 10px; margin-top: -4px; padding: 22px 12px; border-radius: 18px; border: 1px solid color-mix(in oklab, var(--bud) 42%, var(--line)); background: var(--surface); }
+/* LA NOTA DE LA LUCIÉRNAGA CRUZA EL BORDE (Oscar, 2026-12-24): la
+   nota flota sobre la cabeza de la ficha y sobresale de la caja
+   hacia arriba; con la caja recortando su interior la nota nacía
+   escondida bajo la banda de Ahorros. La caja no recorta, y
+   mientras la nota vive, la caja entera se alza sobre la banda
+   para que la nota se lea sobre ella. */
+.bud-box:has(.bud-sum-pop) { position: relative; z-index: 9; }
 .bud-chip-wrap { position: relative; --bud: #e8a33d; }
 
 /* CON UN SOLO PRESUPUESTO, la cabeza enseña solo su cifra, sin la
@@ -534,7 +541,7 @@
 /* MÁS CHICAS Y DEL MISMO LARGO (Oscar, 2026-12-24): la fuente
    y el cuerpo bajan para que no roben protagonismo, y las dos
    fichas al pie comparten un mismo largo mínimo. */
-.bud-add-tag { display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 132px; margin-top: 7px; padding: 1px 6px; border: 1px solid var(--line, rgba(127, 127, 127, 0.35)); border-radius: 6px; font-size: .60rem; line-height: 1.15; font-weight: 600; color: var(--muted, #57534e); }
+.bud-add-tag { display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 132px; margin-top: 7px; padding: 3px 6px; border: 1px solid var(--line, rgba(127, 127, 127, 0.35)); border-radius: 6px; font-size: .60rem; line-height: 1.15; font-weight: 600; color: var(--muted, #57534e); }
 /* EL ICONO SOBRE LA LÍNEA (Oscar, 2026-12-24): medido, el
    icono de cada fichita corría 0.9px por debajo del centro de
    su texto; sube ese punto y los dos centros son uno. */

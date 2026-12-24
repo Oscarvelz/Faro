@@ -3,6 +3,7 @@ import {
   Archive, ArrowLeftRight, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, History, Lightbulb, Pencil, Plus, RotateCcw, Split, Trash2, X,
 } from "lucide-react";
 import { useFaro } from "./provider";
+import { useLayer } from "@/lib/manual/back";
 import { dateFmt } from "@/lib/faro/datefmt";
 import { Hint } from "./hint";
 import { ListPick, PiecePlate, PickSheet } from "./fit-pick";
@@ -98,15 +99,42 @@ export function SobDateField({ value, onChange, anchor, marks }: { value: string
     setOpen(false);
     setPeeked(null);
   };
+  /* SALIR DEL CALENDARIO SIN ELEGIR (Oscar, 2026-12-24): «se
+   * siente como una prisión: si toco afuera me debería dejar
+   * afuera, pero me obliga a tocar una fecha». La causa, medida
+   * en el banco: el campo vive dentro de un <label> y el click
+   * sobre el scrim se reenviaba por defecto al botón del campo,
+   * que reabría el calendario en el mismo toque; el scrim ya
+   * lleva su preventDefault. Y el cierre además va por la vía
+   * probada de la casa, la misma de la nota de la luciérnaga:
+   * pointerdown en captura, fuera del calendario y de mi botón.
+   * El botón de atrás del teléfono cierra el calendario
+   * primero, como capa que es. */
+  const btnRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      const el = e.target as Element;
+      /* Dentro del calendario o de MI botón no se cierra; el
+       * botón de la OTRA fecha sí cierra este (el suyo abre el
+       * propio con su click): dos calendarios nunca conviven. */
+      if (el.closest(".sob-cal") || (btnRef.current && btnRef.current.contains(el))) return;
+      setOpen(false);
+      setPeeked(null);
+    };
+    document.addEventListener("pointerdown", onDown, true);
+    return () => document.removeEventListener("pointerdown", onDown, true);
+  }, [open ]);
+  useLayer(open, () => { setOpen(false); setPeeked(null); });
   const week = lang === "es" ? ["L", "M", "X", "J", "V", "S", "D"] : ["S", "M", "T", "W", "T", "F", "S"];
   return (
     <>
-      <button type="button" className="field sob-date-btn" data-anchor={anchor} onClick={() => { setCursor(value.slice(0, 7)); setPeeked(null); setOpen(true); }}>
+      <button ref={btnRef} type="button" className="field sob-date-btn" data-anchor={anchor} onClick={() => { setCursor(value.slice(0, 7)); setPeeked(null); setOpen(true); }}>
         <span>{fmtDay(lang, value)} {value.slice(0, 4)}</span>
         <CalendarDays aria-hidden />
       </button>
       {open ? (
-        <div className="sob-scrim" role="presentation" onClick={() => { setOpen(false); setPeeked(null); }}>
+        <div className="sob-scrim" role="presentation" onClick={(e) => { /* El preventDefault importa: el campo vive dentro de un <label> y el click sobre el scrim, al ser su acción por defecto, se reenviaba al botón del campo y REABRÍA el calendario en el mismo toque (la prisión de Oscar, 2026-12-24). */ e.preventDefault(); setOpen(false); setPeeked(null); }}>
           <div className="sob-cal" role="dialog" aria-modal="true" data-anchor="sobre-cal" onClick={(e) => e.stopPropagation()}>
             <div className="sob-cal-head">
               <button type="button" className="sob-x" aria-label={L(lang, "Mes anterior", "Previous month")} onClick={() => move(-1)}><ChevronLeft aria-hidden /></button>
@@ -305,15 +333,24 @@ export const MAX_SUBS = 10;
 
 type PartDraft = { id: string; name: string; amount: string; tie?: EnvelopeTie; originSpent?: number | null; subs?: EnvelopeSub[] };
 
-export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
+export function SobreCreateSheet({ origin, birthKind, onClose, editing, onCreated }: {
   origin?: Envelope;
   birthKind: "created" | "restored";
   onClose: () => void;
   /** El modo de editar (1.3.958): la misma hoja abre sobre un
    * sobre vivo y guarda sus cambios con sus eventos. */
   editing?: Envelope;
+  /** Aviso de guardado (Oscar, 2026-12-24): la hoja llama esto
+   * solo cuando cierra PORQUE guardó (crear o editar), nunca al
+   * cancelar; quien la abrió decide así a dónde cae cada salida:
+   * cancelar vuelve a donde estaba, guardar cae en la vista. */
+  onCreated?: () => void;
 }) {
   const { session, lang, names, commit, confirm, openManual } = useFaro();
+  /* La hoja es una capa: el botón de atrás del teléfono la
+   * cierra un paso, como las demás hojas de la casa (Oscar,
+   * 2026-12-24: «ir para atrás debería naturalmente cerrarla»). */
+  useLayer(true, onClose);
   const state = session?.ledger ?? null;
   const today = todayIso();
   const base = useMemo(() => {
@@ -434,6 +471,7 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
           envelopeEvents: [...envelopeEventsOf(s), ...evs],
         }), cleanName);
       }
+      onCreated?.();
       onClose();
       return;
     }
@@ -442,6 +480,7 @@ export function SobreCreateSheet({ origin, birthKind, onClose, editing }: {
       envelopes: [...envelopesOf(s), candidate],
       envelopeEvents: [...envelopeEventsOf(s), makeEvent(candidate, birthKind, { at: today })],
     }), cleanName);
+    onCreated?.();
     onClose();
   };
   return (
