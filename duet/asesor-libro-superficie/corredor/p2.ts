@@ -62,7 +62,7 @@ export function p2() {
     { q: "cuanto llevo para el viaje a Nicaragua", k: F(400, "USD"), zona: "5 saldos" },
     { q: "cuanto tengo en total", k: F(2120, "USD", { aviso: /sin contar lo que debes|without counting|not counting|sin restar/i }), zona: "5 saldos", ley: "2,32" },
     { q: "lo que tengo en total menos lo que debo", k: F(1080, "USD"), zona: "5 saldos", ley: "2" },
-    { q: "how much do I have left this month", k: F([Math.abs(r2(iDic - gDic - 200)), Math.abs(r2(iDic - gDic - 200 - 100))], "USD"), zona: "5 saldos", ley: "12", hueco: "ahorro dentro de «me queda»" },
+    { q: "how much do I have left this month", k: F(Math.abs(r2(iDic - gDic - 200)), "USD"), zona: "5 saldos", ley: "12,43" },
     { q: "cuanto gane en trabajitos", k: F(550, "USD"), zona: "3 categoría" },
     { q: "cuanto gane en trabajitos en octubre", k: F(300, "USD"), zona: "3 categoría" },
     { q: "how much did I make in august", k: ABS, zona: "10 ausencia", ley: "22" },

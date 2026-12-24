@@ -48,7 +48,7 @@ export function p8() {
     { q: "cuanto gaste en comida en diciembre", k: F(4600, "NIO"), zona: "3 categoría" },
     { q: "cuanto gaste en masa y cerdo", k: F([2000, r2(1400 + 1600 + 1800 + 2000)], "NIO"), zona: "3 categoría", ley: "3", hueco: "periodo no dicho" },
     { q: "cuanto gaste en comida este mes contando la masa", k: GAP, zona: "3 categoría", ley: "3", hueco: "la ley 3 nombra aparte lo suelto; pedirlo «contando» es su forma explícita, sin fallo" },
-    { q: "cuanto me queda este mes", k: F([Math.abs(r2(I("2026-12") + 2500 - G("2026-12") - 500)), Math.abs(r2(I("2026-12") + 2500 - G("2026-12") - 500 - 1000))], "NIO"), zona: "5 saldos", ley: "18", hueco: "ahorro dentro de «me queda»", nota: "los cobros (1,000 + 1,500) cuentan en lo que me queda" },
+    { q: "cuanto me queda este mes", k: F(Math.abs(r2(I("2026-12") + 2500 - G("2026-12") - 500)), "NIO"), zona: "5 saldos", ley: "18,43", nota: "los cobros (1,000 + 1,500) cuentan en lo que me queda" },
     { q: "cuanto tengo ahorrado para navidad", k: F(4000, "NIO"), zona: "5 saldos" },
     { q: "cuanto tengo en total", k: F(4000, "NIO", { aviso: /sin contar lo que debes|sin restar|no resta/i }), zona: "5 saldos", ley: "2,32", nota: "lo que me deben no entra (32)" },
     { q: "cuanto gasto en promedio en comida los ultimos 3 meses", k: F(r2((3900 + 4100 + 4600) / 3), "NIO", { aviso: /parcial|en curso|hasta hoy|a medias|este mes van|partial|in progress|so far|current week/i }), zona: "4 promedios/periodos", ley: "5,8,21" },

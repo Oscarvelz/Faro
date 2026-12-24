@@ -8,11 +8,15 @@ def money(t):
         out.append(('NIO' if m.group(1)=='C$' else 'USD', float(m.group(2).replace(',',''))))
     return out
 MANUAL={
- ('P5','16'):('hueco','interés devengado de un préstamo dado con tasa: «me debe» con o sin el interés, sin ley'),
- ('P8','3'):('hueco','interés devengado de un préstamo dado con tasa: «me debe» con o sin el interés, sin ley'),
- ('P1','25'):('hueco','el depósito a la cuenta guardada se resta en «me queda» (la cifra es la clave menos ese depósito): sin ley'),
- ('P2','30'):('hueco','el depósito a la cuenta guardada se resta en «me queda» (la cifra es la clave menos ese depósito): sin ley'),
- ('P7','23'):('hueco','el movimiento de la cuenta guardada entra en «me queda» (la cifra es la clave con ese movimiento): sin ley'),
+ ('P5','16'):('a_medias','fallo 42: da el total con interés devengado (C$1,046.03) sin nombrar capital e interés; el método de cálculo no lo verifiqué'),
+ ('P8','3'):('a_medias','fallo 42: da el total con interés devengado (C$1,603.56) sin nombrar capital e interés; el método de cálculo no lo verifiqué'),
+ ('P5','86'):('mudo','fallo 42 rige la fila (antes hueco): el motor no contestó'),
+ ('P1','25'):('falso','fallo 43: el depósito a la cuenta guardada propia no sale de «me queda»; la cifra lo resta (clave corregida: C$3,550)'),
+ ('P2','30'):('falso','fallo 43: el depósito a la cuenta guardada propia no sale de «me queda»; la cifra lo resta (clave corregida: $635)'),
+ ('P7','23'):('falso','fallo 43: el movimiento de la cuenta guardada propia entra en la cifra; la clave ($199) era la buena'),
+ ('P3','10'):('falso','fallo 43 leído por mí sobre los fondos: lo apartado al fondo propio no sale de «me queda»; la cifra lo resta (clave C$1,100)'),
+ ('P5','21'):('falso','fallo 43 leído por mí sobre los fondos: lo apartado al fondo propio no sale de «me queda»; la cifra lo resta (clave C$6,984.86)'),
+ ('P8','21'):('falso','fallo 43 leído por mí sobre los fondos: lo apartado al fondo propio no sale de «me queda»; la cifra lo resta (clave C$14,780)'),
  ('P2','86'):('otra','la cifra solo aparece dentro del desglose del gasto total: contestó otra pregunta'),
  ('P9','73'):('falso','pidió córdobas y dólares; dio solo dólares de una deuda en córdobas (ley 39)'),
  ('P2','22'):('a_medias','cifra bien, pero dice que convierte «lo pagado», no lo que debe'),
@@ -39,8 +43,8 @@ for r in rows:
             conv=[v*R if cur=='USD' else v/R for v in vals]
             otro='NIO' if cur=='USD' else 'USD'
             if any(mc==otro and abs(mv-cv)<=1.0 for mc,mv in ms for cv in conv):
-                nota='moneda propia (fuera de deudas) servida solo convertida: sin ley'
-                cambios.append((k,c,'hueco',nota)); c='hueco'
+                nota='fallo 41: moneda propia servida solo convertida = falso'
+                cambios.append((k,c,'falso',nota)); c='falso'
     r2=dict(r); r2['clase_juez_v1']=v1[k]; r2['clase_juez_v2']=r['clase']; r2['clase_final']=c; r2['revision']=nota
     out.append(r2)
 cols=list(rows[0].keys())+['clase_juez_v1','clase_juez_v2','clase_final','revision']

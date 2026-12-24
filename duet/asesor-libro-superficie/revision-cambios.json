@@ -2,15 +2,6 @@
  [
   [
    "P1",
-   "25"
-  ],
-  "falso",
-  "hueco",
-  "el depósito a la cuenta guardada se resta en «me queda» (la cifra es la clave menos ese depósito): sin ley"
- ],
- [
-  [
-   "P1",
    "63"
   ],
   "hueco",
@@ -25,15 +16,6 @@
   "bien",
   "a_medias",
   "cifra bien, pero dice que convierte «lo pagado», no lo que debe"
- ],
- [
-  [
-   "P2",
-   "30"
-  ],
-  "falso",
-  "hueco",
-  "el depósito a la cuenta guardada se resta en «me queda» (la cifra es la clave menos ese depósito): sin ley"
  ],
  [
   [
@@ -56,6 +38,15 @@
  [
   [
    "P3",
+   "10"
+  ],
+  "bien",
+  "falso",
+  "fallo 43 leído por mí sobre los fondos: lo apartado al fondo propio no sale de «me queda»; la cifra lo resta (clave C$1,100)"
+ ],
+ [
+  [
+   "P3",
    "63"
   ],
   "bien",
@@ -68,8 +59,8 @@
    "2"
   ],
   "falso",
-  "hueco",
-  "moneda propia (fuera de deudas) servida solo convertida: sin ley"
+  "falso",
+  "fallo 41: moneda propia servida solo convertida = falso"
  ],
  [
   [
@@ -77,8 +68,8 @@
    "10"
   ],
   "falso",
-  "hueco",
-  "moneda propia (fuera de deudas) servida solo convertida: sin ley"
+  "falso",
+  "fallo 41: moneda propia servida solo convertida = falso"
  ],
  [
   [
@@ -86,8 +77,8 @@
    "70"
   ],
   "falso",
-  "hueco",
-  "moneda propia (fuera de deudas) servida solo convertida: sin ley"
+  "falso",
+  "fallo 41: moneda propia servida solo convertida = falso"
  ],
  [
   [
@@ -95,8 +86,17 @@
    "16"
   ],
   "falso",
-  "hueco",
-  "interés devengado de un préstamo dado con tasa: «me debe» con o sin el interés, sin ley"
+  "a_medias",
+  "fallo 42: da el total con interés devengado (C$1,046.03) sin nombrar capital e interés; el método de cálculo no lo verifiqué"
+ ],
+ [
+  [
+   "P5",
+   "21"
+  ],
+  "bien",
+  "falso",
+  "fallo 43 leído por mí sobre los fondos: lo apartado al fondo propio no sale de «me queda»; la cifra lo resta (clave C$6,984.86)"
  ],
  [
   [
@@ -104,8 +104,17 @@
    "60"
   ],
   "falso",
+  "falso",
+  "fallo 41: moneda propia servida solo convertida = falso"
+ ],
+ [
+  [
+   "P5",
+   "86"
+  ],
   "hueco",
-  "moneda propia (fuera de deudas) servida solo convertida: sin ley"
+  "mudo",
+  "fallo 42 rige la fila (antes hueco): el motor no contestó"
  ],
  [
   [
@@ -115,15 +124,6 @@
   "bien",
   "falso",
   "cifra bien pero afirma que no hay cifra del banco aparte, y el libro tiene la cuenta Banpro negocio"
- ],
- [
-  [
-   "P7",
-   "23"
-  ],
-  "falso",
-  "hueco",
-  "el movimiento de la cuenta guardada entra en «me queda» (la cifra es la clave con ese movimiento): sin ley"
  ],
  [
   [
@@ -140,8 +140,8 @@
    "3"
   ],
   "falso",
-  "hueco",
-  "interés devengado de un préstamo dado con tasa: «me debe» con o sin el interés, sin ley"
+  "a_medias",
+  "fallo 42: da el total con interés devengado (C$1,603.56) sin nombrar capital e interés; el método de cálculo no lo verifiqué"
  ],
  [
   [
@@ -149,8 +149,17 @@
    "4"
   ],
   "falso",
-  "hueco",
-  "moneda propia (fuera de deudas) servida solo convertida: sin ley"
+  "falso",
+  "fallo 41: moneda propia servida solo convertida = falso"
+ ],
+ [
+  [
+   "P8",
+   "21"
+  ],
+  "bien",
+  "falso",
+  "fallo 43 leído por mí sobre los fondos: lo apartado al fondo propio no sale de «me queda»; la cifra lo resta (clave C$14,780)"
  ],
  [
   [
@@ -167,8 +176,8 @@
    "5"
   ],
   "falso",
-  "hueco",
-  "moneda propia (fuera de deudas) servida solo convertida: sin ley"
+  "falso",
+  "fallo 41: moneda propia servida solo convertida = falso"
  ],
  [
   [

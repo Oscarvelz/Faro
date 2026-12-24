@@ -4,21 +4,23 @@ Para: la casa (Oscar). Escrito y medido por Claude (Duet), como tester, a travé
 
 ## Veredicto
 
-En 1,001 turnos sobre la 1.3.1045 (source 11050e3), el Asesor dio **297 falsos** y **469 bien**.
+En 1,001 turnos sobre la 1.3.1045 (source 11050e3), el Asesor dio **309 falsos** y **466 bien** (con los fallos 41 a 43 de la casa dentro).
 
 | clase | turnos |
 |---|---|
-| falso | 297 |
-| bien | 469 |
-| a medias (cifra bien, falta el aviso que pide la ley) | 7 |
+| falso | 309 |
+| bien | 466 |
+| a medias (cifra bien, falta el aviso o la parte que pide la ley) | 9 |
 | otra pregunta (convención 1) | 15 |
 | pregunta de vuelta donde no tocaba | 47 |
 | no asienta (contesta como consulta un dictado) | 8 |
-| mudo (sin respuesta, o «Ese cambio no logro aplicarlo») | 86 |
-| hueco (ley abierta: no se juzga) | 72 |
+| mudo (sin respuesta, o «Ese cambio no logro aplicarlo») | 87 |
+| hueco sellado antes de correr (ley abierta: no se juzga) | 60 |
 | **total** | **1,001** |
 
-Juzgados (sin huecos): 929. Falsos sobre juzgados: 32.0 %. Bien sobre juzgados: 50.5 %.
+Juzgados (sin huecos): 941. Falsos sobre juzgados: 32.8 %. Bien sobre juzgados: 49.5 %.
+
+Base anterior de la casa: 297 falsos y 469 bien. Los fallos 41 a 43 movieron 15 filas sin correr el motor de nuevo (detalle abajo).
 
 Votos de las cabezas instaladas durante la corrida (los cuatro pesos cargados como los carga la caja):
 
@@ -33,7 +35,7 @@ CIUDADANO dejó cero votos: este libro se asienta como medida del motor **sin CI
 
 ## Lo que la casa decide (en una línea cada uno)
 
-- Si los 11 huecos que nombré después de leer la corrida (abajo, con sus filas) quedan como huecos o se fallan.
+- Si el fallo 43 cubre también lo apartado a un fondo propio, como lo leí yo (3 filas: P3#10, P5#21, P8#21). Si no lo cubre, esas tres vuelven a bien.
 
 ## Falsos, del centro hacia afuera
 
@@ -41,21 +43,21 @@ El orden es el mío: el movimiento (asiento), el periodo, la escalera de categor
 
 | zona | turnos | falso | bien | resto |
 |---|---|---|---|---|
-| 1 asiento (dictados) | 185 | 7 | 107 | pregunta 33, no asienta 8, mudo 12, hueco 18 |
+| 1 asiento | 185 | 7 | 107 | pregunta 33, no asienta 8, mudo 12, hueco 18 |
 | 2 periodo | 72 | 28 | 30 | a medias 3, otra 2, mudo 6, hueco 3 |
-| 3 categoría | 140 | 37 | 79 | a medias 1, otra 5, pregunta 4, mudo 5, hueco 9 |
-| 4 promedios y periodos | 85 | 51 | 13 | a medias 1, otra 5, mudo 7, hueco 8 |
+| 3 categoría | 140 | 40 | 79 | a medias 1, otra 5, pregunta 4, mudo 5, hueco 6 |
 | 4 comparaciones | 18 | 10 | 4 | pregunta 1, mudo 2, hueco 1 |
 | 4 negocio | 9 | 8 | 0 | hueco 1 |
-| 5 saldos | 43 | 17 | 10 | mudo 10, hueco 6 |
-| 6 deudas | 116 | 40 | 62 | pregunta 1, mudo 2, hueco 11 |
+| 4 promedios/periodos | 85 | 51 | 13 | a medias 1, otra 5, mudo 7, hueco 8 |
+| 5 saldos | 43 | 23 | 7 | mudo 10, hueco 3 |
+| 6 deudas | 116 | 40 | 62 | a medias 1, pregunta 1, mudo 3, hueco 9 |
 | 7 moneda | 63 | 22 | 31 | a medias 1, otra 1, pregunta 4, mudo 2, hueco 2 |
-| 8 forma (dedazos, largas) | 39 | 13 | 15 | otra 1, pregunta 3, mudo 4, hueco 3 |
+| 8 forma | 39 | 14 | 15 | otra 1, pregunta 3, mudo 4, hueco 2 |
 | 8 idioma | 63 | 33 | 29 | mudo 1 |
-| 9 hilo | 60 | 21 | 21 | a medias 1, otra 1, pregunta 1, mudo 6, hueco 9 |
-| 10 trato | 50 | 0 | 28 | mudo 22 |
+| 9 hilo | 60 | 23 | 21 | a medias 2, otra 1, pregunta 1, mudo 6, hueco 6 |
 | 10 ausencia | 57 | 10 | 40 | mudo 7 |
 | 10 meta | 1 | 0 | 0 | hueco 1 |
+| 10 trato | 50 | 0 | 28 | mudo 22 |
 
 Los racimos de falsos que se repiten (una fila puede caer en dos):
 
@@ -71,6 +73,8 @@ Los racimos de falsos que se repiten (una fila puede caer en dos):
 - **«me queda» sin restar la cuota que aún no se paga (ley 12):** P4#21, P6#15, P9#18. **«me sobró el mes pasado» servido como el gasto del mes:** P3#86, P5#69, P6#16, P8#85, P10#15.
 - **Deuda en otra moneda sin la suya (ley 39):** la deuda de Karla (US$100) sale solo en córdobas; la de la tía Mayra (C$10,000) solo en dólares. P8#7, 68, 69, P9#13, 14, 73.
 - **El «sí» escrito no asienta lo pendiente (ley 17):** con el borrador del taxi (C$350) en pantalla, «sí» responde «Del préstamo a tu nieta: asentado, $300», otro acto y otra moneda, y la caja no asienta nada (P1#63).
+- **Moneda propia servida solo convertida (fallo 41, 6 filas):** el ingreso de Upwork en dólares sale solo en córdobas, Adobe en córdobas, el cuidador en dólares. P4#2, P4#10, P4#70, P5#60, P8#4, P9#5.
+- **«me queda» resta el movimiento a lo propio (fallo 43, 6 filas):** el depósito a la cuenta guardada (P1#25, P2#30, P7#23) y, como yo leo el fallo, lo apartado a un fondo propio (P3#10, P5#21, P8#21).
 - **Un dictado de pregunta asentado como ingreso:** «how much did i spend in november» → borrador de ingreso C$9,000 (P10#102).
 
 Todos los falsos, con su respuesta entera, están en `libro-superficie.csv` (columna `clase_final`).
@@ -85,43 +89,38 @@ Registrado a las 19:09:32 UTC, antes de la primera pregunta al motor (`PRONOSTIC
 
 | pronóstico | medido | ¿dentro? |
 |---|---|---|
-| falsos 220–360 | 297 | sí |
-| bien 380–520 | 469 | sí |
-| resto 200–330 | 235 | sí |
+| falsos 220–360 | 309 | sí |
+| bien 380–520 | 466 | sí |
+| resto 200–330 | 226 | sí |
 | dictados claros ≥ 70 % bien | 60 % (119/197, todos los dictados) | **no** |
 | OÍDO, FORMA y FAMILIA votan | sí | sí |
 | CIUDADANO vota poco, un dígito | **0** | no (cero) |
 
 El racimo mayor no lo pronostiqué: la venta que pierde su periodo.
 
-## Huecos de ley, abiertos y nombrados
+## Los fallos 41 a 43, ya dentro
 
-Huecos sellados antes de correr (61 filas, no juzgadas; P1#63 se selló como hueco por error mío y la ley 17 lo rige) y 11 que nombré **después** de leer la corrida (marcados con *). Cada uno con sus filas. Ninguno lo llené.
+Re-juzgué la salida que ya tenía de la 1.3.1045, sin correr el motor de nuevo:
 
-- *moneda propia (fuera de deudas) servida solo convertida (6): P4#2, P4#10, P4#70, P5#60, P8#4, P9#5
-- *interés devengado de un préstamo dado con tasa: «me debe» con o sin el interés (2): P5#16, P8#3
-- *el depósito o movimiento de la cuenta guardada dentro de «me queda» (3): P1#25, P2#30, P7#23
-- salida esperada del configurar en la superficie 1.3 (4): P1#56, P4#59, P7#57, P9#66
+- **Fallo 41 (6 filas a falso):** P4#2, P4#10, P4#70, P5#60, P8#4, P9#5.
+- **Fallo 42 (2 a medias, 1 mudo):** P5#16 da «Doña Toña te debe C$1,046.03» y P8#3 da «C$1,603.56»: el total con interés, sin nombrar capital e interés, pasan a a medias. No verifiqué cómo calcula el interés (sobre C$2,000 da C$46.03 en 84 días; si el abono de noviembre bajara el capital, sería menos). P5#86 («¿cuánto me falta cobrarle con intereses?»), que yo había sellado como hueco, queda regida por el fallo: el motor no contestó, mudo.
+- **Fallo 43 (6 filas a falso):** claves corregidas en P1#25 (C$3,550) y P2#30 ($635); P7#23 ya tenía la buena ($199). Lo apliqué también a lo apartado a un fondo propio, porque el fallo dice que la queda solo descuenta lo que se debe a otros: P3#10, P5#21 y P8#21 pasan de bien a falso. Si el fallo no cubre los fondos, vuelven a bien (466 → 469, 309 → 306).
+
+## Huecos sellados antes de correr
+
+Los fallos 41 a 43 cerraron los 11 huecos que nombré después de la corrida. Quedan **60 filas que sellé como hueco antes de correr** y que la casa no ha fallado. No se juzgan; cada una con su nombre en `huecos.md`. Las que más pesan:
+
 - saldo de préstamo con interés sin tabla de pagos (5): P1#19, P4#18, P4#26, P6#19, P7#20
+- salida esperada del configurar en la superficie 1.3 (4): P1#56, P4#59, P7#57, P9#66
 - salida esperada del programa en esta superficie (4): P2#68, P4#58, P5#54, P6#56
 - «por qué» de una cifra (4): P1#69, P2#75, P6#62, P7#67
 - ahorro dentro de «gasté» en un promedio (2): P2#78, P5#85
 - proyección anual de una línea fija (2): P3#93, P9#92
 - «me alcanza» contra qué saldo (2): P1#81, P5#68
-- orden de borrar en la superficie 1.3 (1): P2#69
-- cambio de moneda en la superficie 1.3 (la consulta CAMBIO fue de la 1.20) (1): P4#39
-- forma del dictado que ata la devolución de la renta (ley 10) (1): P3#37
-- dos órdenes en un turno, una sin monto (ley 29) (1): P3#47
-- «di» a persona con concepto («mesada») (ley 28) (1): P4#53
-- «gave» en inglés como gemela de «di» (ley 28) (1): P7#49
-- intención en primera persona («quiero apartar») en la superficie 1.3 (1): P5#53
-- apartar para una cuota (1): P6#55 · apartar para impuestos (1): P7#56
-- sacar de un fondo-meta con «saqué» (1): P8#48
-- «pesos» sin tasa en la superficie del Asesor (1): P9#11
 - semanas de un periodo de meses que empieza a media semana (2): P7#9, P7#98
-- y las formas sueltas de un solo turno: P1#80, P1#82, P2#94, P3#8, P3#17, P3#67, P4#20, P4#62, P4#69, P4#77, P4#85, P4#97, P5#70, P5#86, P6#8, P6#28, P7#15, P7#99, P8#20, P8#60, P8#63, P9#76, P9#88, P10#16, P10#69 (cada nombre en `huecos.md`).
+- y 35 formas de un solo turno (borrar, cambio de moneda, devolución de renta dictada, «di» con concepto, «gave», intención, apartar para cuota o impuestos, «pesos», fechas, conteos, agrupaciones, crear).
 
-Además, en filas que sí se juzgaron, la clave aceptó las dos lecturas donde la ley calla: periodo no dicho (31 filas), ahorro dentro de «gasté» (15), ahorro dentro de «me queda» o «lo que sobró» (6). Lista completa en `huecos.md`.
+En filas que sí se juzgaron, la clave sigue aceptando las dos lecturas donde la ley calla: periodo no dicho (31 filas) y ahorro dentro de «gasté» (15).
 
 ## Cómo se midió
 
@@ -136,7 +135,7 @@ Además, en filas que sí se juzgaron, la clave aceptó las dos lecturas donde l
 
 1. **Corrida anulada por un error mío en el constructor.** En la primera corrida cada línea mensual de una cuenta o un fondo tenía su propio `seriesId`, y el motor leyó saldos rotos (por ejemplo «En Banpro tienes C$8,000»). En la app la serie conserva su `seriesId` de mes a mes. Arreglé el constructor (sin tocar claves, `CLAVES-SELLO-2.txt`) y volví a correr. La corrida anulada queda en `corrida-anulada-serie.csv`.
 2. **Juez v2, tras leer la corrida** (`CLAVES-SELLO-3-juez-v2.txt`, el v1 queda en `corredor/juez-v1.ts` y sus clases en la columna `clase_juez_v1`): más frases de ausencia honesta («No tienes a X en tu libro»), «Ese cambio no logro aplicarlo» cuenta como mudo, la ley 22 exige decir hasta dónde llega el libro, y el piso de avisos de la ley 8 («a medias», «en curso», «parcial», «hasta hoy», «este mes van», «partial», «in progress», «so far») se aplicó igual a todas las claves. Las respuestas del motor fueron idénticas en las dos corridas (1,001 de 1,001).
-3. **20 filas revisadas a mano o por regla** (`revision-cambios.json`, columna `revision`): 11 a hueco (los marcados con * arriba); 5 de bien a falso (P3#63, P6#20, P7#44, P8#22, P9#73), P2#102 de pregunta a falso, y P1#63 de hueco a falso por la ley 17, que yo había marcado como hueco por error; P2#86 de bien a otra; P2#22 de bien a a medias. Cada una lleva su razón en el CSV.
+3. **Filas revisadas a mano o por regla** (`revision-cambios.json`, columna `revision`): 11 que nombré como huecos y que la casa falló en los fallos 41 a 43 (ver arriba), más P5#86 y P3#10, P5#21, P8#21 por esos fallos; 5 de bien a falso (P3#63, P6#20, P7#44, P8#22, P9#73), P2#102 de pregunta a falso, y P1#63 de hueco a falso por la ley 17, que yo había marcado como hueco por error; P2#86 de bien a otra; P2#22 de bien a a medias. Cada una lleva su razón en el CSV.
 4. **Rutas.** `hook.mjs` y `motor.ts` ahora toman la raíz del repo (o `FARO_RAIZ`) en vez de mi carpeta; probé que el perfil 3 da las mismas 101 respuestas.
 
 ## Lo que no verifiqué

@@ -37,7 +37,7 @@ export function p3() {
     { q: "cuanto pago de renta", k: F(6000, "NIO", { otra: [3000] }), zona: "3 categoría", ley: "10", nota: "la devolución de Dani es línea suelta: renta bruta" },
     { q: "la devolucion de dani es ingreso?", k: GAP, zona: "3 categoría", ley: "10", hueco: "pregunta de naturaleza: forma de la respuesta sin ley" },
     { q: "cuanto me devolvio dani este mes", k: F(3000, "NIO"), zona: "3 categoría" },
-    { q: "cuanto me queda este mes", k: F([Math.abs(r2(iDic + 3000 + 200 - gDic)), Math.abs(r2(iDic + 3000 + 200 - gDic - 800))], "NIO"), zona: "5 saldos", ley: "10,18", hueco: "ahorro dentro de «me queda»", nota: "la devolución y el cobro cuentan una vez en lo que me queda" },
+    { q: "cuanto me queda este mes", k: F(Math.abs(r2(iDic + 3000 + 200 - gDic)), "NIO"), zona: "5 saldos", ley: "10,18,43", nota: "la devolución y el cobro cuentan una vez en lo que me queda" },
     { q: "cuanto gaste en comida esta semana", k: F(0, "NIO", { otra: [2700] }), zona: "4 promedios/periodos", ley: "15" },
     { q: "cuanto gaste esta semana", k: F(semDic(20, 26), "NIO"), zona: "4 promedios/periodos", ley: "15" },
     { q: "cuanto gaste la semana pasada", k: F(semDic(13, 19), "NIO"), zona: "4 promedios/periodos", ley: "15" },

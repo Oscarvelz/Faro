@@ -47,7 +47,7 @@ export function p1() {
     { q: "cuanto tengo en Banpro", k: F(11000, "NIO"), zona: "5 saldos" },
     { q: "cuanto llevo ahorrado en emergencia", k: F(2000, "NIO"), zona: "5 saldos" },
     { q: "cuanto tengo en total", k: F(13000, "NIO", { aviso: /sin contar lo que debes|sin restar|no resta|without/i }), zona: "5 saldos", ley: "2,32" },
-    { q: "cuanto me queda este mes", k: F([Math.abs(r2(vDic - G("2026-12") - 1500)), Math.abs(r2(vDic - GA("2026-12") - 1500))], "NIO"), zona: "5 saldos", ley: "12", hueco: "ahorro dentro de «me queda»" },
+    { q: "cuanto me queda este mes", k: F(Math.abs(r2(vDic - G("2026-12") - 1500)), "NIO"), zona: "5 saldos", ley: "12,43" },
     { q: "gane mas este mes o el pasado", k: F([vDic, vNov], "NIO"), zona: "4 comparaciones" },
     { q: "cuanto mas vendi en octubre que en septiembre", k: F(r2(vOct - vSep), "NIO"), zona: "4 comparaciones" },
     { q: "cuanto vendi el 12 de diciembre", k: F(5900, "NIO"), zona: "2 periodo" },

@@ -47,7 +47,7 @@ export function p5() {
     { q: "¿Cuánto llevo ahorrado para la Navidad?", k: F(2400, "NIO"), zona: "5 saldos" },
     { q: "¿Y en la de emergencia?", k: F(1600, "NIO"), zona: "9 hilo" },
     { q: "¿Cuánto tengo en total, mijo?", k: F(4000, "NIO"), zona: "5 saldos", ley: "32", nota: "solo los dos fondos; lo que le deben no entra" },
-    { q: "¿Cuánto me queda de este mes?", k: F([Math.abs(r2(conv("2026-12") - gDic)), Math.abs(r2(conv("2026-12") - gDic - 1000))], "NIO"), zona: "5 saldos", hueco: "ahorro dentro de «me queda»" },
+    { q: "¿Cuánto me queda de este mes?", k: F(Math.abs(r2(conv("2026-12") - gDic)), "NIO"), zona: "5 saldos", ley: "43" },
     { q: "¿Gasté más en noviembre o en diciembre?", k: F([gNov, gDic], "NIO"), zona: "4 comparaciones" },
     { q: "¿Cuánto más gasté en comida en diciembre que en noviembre?", k: F(800, "NIO"), zona: "4 comparaciones" },
     { q: "¿Cuánto gasté en regalos?", k: F(1800, "NIO"), zona: "3 categoría" },
