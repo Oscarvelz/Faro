@@ -174,6 +174,8 @@ Bases asentadas en casa (17:33): libro 3, 238 bien y 155 falsos; libro 4, 216 bi
 - **Fallos 21, 24, 26, 27:** cambian claves, ninguna fila de clase.
 - Cuentas: FALSO 172 · OTRA 276 · MARCA 12 · ACIERTO 222 · CONSULTA 26 · SILENCIO 278 · NO_PUNTUADA 14 · HUECO 0.
 
-Lecturas mías para que la casa las confirme (no son huecos de ley):
-- **Ally** no trae saldo de apertura en el libro, solo lo transferido (US$750). En la ley 2 acepto el bolsillo solo (US$300) y el bolsillo más lo de Ally (US$1,050). Ninguna respuesta del Asesor da ninguna de las dos.
-- **«con su fecha»** (fallo 22): acepto el mes y el año de inicio («it starts in July 2026») como la fecha, aunque el libro nace el 20 de julio. Si la casa pide el día, las 3 filas de junio, mayo y el año pasado pasan a MARCA.
+Lecturas mías, confirmadas por la casa (18:51); las cuentas quedan como están:
+- **Ally** no trae saldo de apertura en el libro, solo lo transferido (US$750). En la ley 2 acepto el bolsillo solo (US$300) y el bolsillo más lo de Ally (US$1,050). Ninguna respuesta del Asesor da ninguna de las dos. Confirmado: son las dos composiciones que el fallo 32 admite sobre sus líneas.
+- **«con su fecha»** (fallo 22): acepto el mes y el año de inicio («it starts in July 2026») como la fecha, aunque el libro nace el 20 de julio. Confirmado: basta el mes y el año; la casa no pide el día, y las 3 filas quedan como están.
+
+Bases asentadas en casa (18:51): libro 3, 243 bien y 159 falsos; libro 4, 222 bien y 172 falsos; ningún hueco de ley abierto.

@@ -152,3 +152,5 @@ Bases asentadas en casa (17:33): libro 3, 238 bien y 155 falsos; libro 4, 216 bi
 - **Fallo 32, ley 2 con cifra:** «lo que tengo en total» = saldos y efectivo, bolsillos incluidos: C$2,000 (el libro no planta saldos de cuenta ni efectivo). Cuenta la cifra de cabeza. **0 de 8**: 7 falsos (C$12,798.45, que suma la resta del mes y lo que le deben, sobre un ahorro inflado) y 1 silencio («¿Cuánto tiene Marisol en total?», que antes iba sin puntuar).
 - **Fallos 21, 28 y H4/H5:** cambian las claves de 4 filas de «los últimos dos meses» y de 2 dictados con «di»; ninguna cambia de clase.
 - Cuentas: FALSO 159 · OTRA 281 · MARCA 41 · ACIERTO 243 · CONSULTA 19 · SILENCIO 231 · DUDOSA 7 · NO_PUNTUADA 19 · HUECO 0.
+
+Bases asentadas en casa (18:51): libro 3, 243 bien y 159 falsos; libro 4, 222 bien y 172 falsos; ningún hueco de ley abierto.
