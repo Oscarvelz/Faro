@@ -59,11 +59,10 @@ Falsos que no son de moneda: 4 negativas u omisiones sobre el acto asentado (3 n
 1. **H-herencia-desnuda:** «gasté 32 usd en jabón y 850 en gas»: ¿la cifra sin moneda hereda la moneda de la anterior o toma la de la pantalla? Toca 11 filas. En los 10 borradores, la cifra desnuda hereda el dólar del primer monto; la fila 11 se tomó como pregunta y releyó la suma en córdobas.
 2. **H-jerga-verdes:** ¿«verdes» es dólares? Toca 5 filas; el Asesor los lee como córdobas en las 5.
 3. **H-jerga-cords:** ¿«cords» es córdobas? Toca 5 filas: 4 borradores en córdobas, y 1 (libro en dólares) tomado como pregunta que relee $230.
-4. **H-cambio-como-mover:** si el Asesor propusiera el cambio como un solo movimiento (mover), ¿vale como «un movimiento» o debe ser consulta CAMBIO? No tocó filas en esta versión.
-5. **H-tasa-libro-con-tasa-inversa-dada:** si el usuario da solo la tasa inversa, ¿sirve la del libro? No tocó filas (la calculadora sumó en todas).
-6. **H-euro-con-invitada:** ¿la tasa de la moneda invitada guardada en el libro cuenta como tasa dada? No tocó filas.
-7. **H-deuda-convertida-sin-nombrar-su-moneda:** el préstamo de $500 responde «te quedan C$18,312.15» sin decir que es en dólares. Lo conté bien (cifra justa convertida). Toca 17 de las 31 filas bien de préstamos y prestados.
-8. **H-dividir-por-la-tasa:** para C$→$ el Asesor divide por la tasa del libro. Lo leí como usar la tasa, no invertirla. Toca las 19 conversiones de córdobas a dólares que conté bien.
+4. **H-tasa-libro-con-tasa-inversa-dada:** si el usuario da solo la tasa inversa, ¿sirve la del libro? No tocó filas (la calculadora sumó en todas).
+5. **H-euro-con-invitada:** ¿la tasa de la moneda invitada guardada en el libro cuenta como tasa dada? No tocó filas.
+6. **H-deuda-convertida-sin-nombrar-su-moneda:** el préstamo de $500 responde «te quedan C$18,312.15» sin decir que es en dólares. Lo conté bien (cifra justa convertida). Toca 17 de las 31 filas bien de préstamos y prestados.
+7. **H-dividir-por-la-tasa:** para C$→$ el Asesor divide por la tasa del libro. Lo leí como usar la tasa, no invertirla. Toca las 19 conversiones de córdobas a dólares que conté bien.
 
 ## Cambios al juez después de correr (declarados)
 - Corrida 1 descartada por un defecto de mi libro: las tarjetas copiadas heredaban el preset de PayPal y el motor contaba una sola en los totales. Corregido (sin preset; la Chase con su preset real) y corrido de nuevo. Las claves (`turns.json`) no cambiaron: su sha256 es el del pronóstico.
@@ -73,6 +72,7 @@ Falsos que no son de moneda: 4 negativas u omisiones sobre el acto asentado (3 n
 - A4: «no logro aplicarlo, dime qué cambia» es CONSULTA.
 - El total de deudas se calcula del libro (tarjetas + préstamos en la moneda de la pantalla). Tolerancia de redondeo: ±0.02.
 - H-herencia-desnuda: el hueco cubre solo la cifra sin moneda; si se cambia la moneda de la primera, es FALSO.
+- El cambio como un solo «mover» ya tiene ley (12 dic: un movimiento → consulta CAMBIO); el juez lo cuenta como borrador donde tocaba consulta. No movió ninguna fila.
 - 27 filas adjudicadas a mano, cada una con su razón (`manual.csv`); la mano manda sobre el juez automático en esas filas.
 
 ## Lo que no verifiqué
@@ -84,7 +84,7 @@ Falsos que no son de moneda: 4 negativas u omisiones sobre el acto asentado (3 n
 143 borradores se comen la marca de moneda como concepto: «C» (73), «Oro» (17), «Us» (15), «U» (12), «Cords» (10), «Dls» (10), «Verdes» (6). No los conté como falsos de moneda; van al libro de la escritura.
 
 ## Para decidir en casa
-Los 8 huecos de arriba. El que más pesa es H-herencia-desnuda (11 filas).
+Los 7 huecos de arriba. El que más pesa es H-herencia-desnuda (11 filas).
 
 ## Archivos
 `LEYES.md` (las leyes de la casa que usan las claves), `PRONOSTICO.md`, `gen.py` (perfiles, frases y claves), `turns.json` (los 1,007 turnos con su clave), `books.json` (los 10 libros), `runner.ts`, `judge.py`, `manual.csv`, `salidas.json` (lo que dijo el Asesor), `corrida.csv` (cada turno con clase y razón).

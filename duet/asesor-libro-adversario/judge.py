@@ -111,8 +111,8 @@ def judge(t):
             got = [(d[0], d[1], round(d[2], 2)) for d in drafts]
             if k.get("forbid_ops") and any(g[0] in k["forbid_ops"] for g in got):
                 return result("FALSO", f"cambio asentado como {got}")
-            if k.get("hueco_ops") and len(got) == 1 and got[0][0] in k["hueco_ops"]:
-                return ("HUECO", f"H-cambio-como-mover: un movimiento {got}")
+            # Ley de la casa (12 dic): un cambio de moneda es un movimiento y va a consulta CAMBIO.
+            # Un borrador «mover» no es esa consulta: cae en «borrador donde tocaba consulta».
             if k.get("no_draft_in") and any(g[1] in k["no_draft_in"] for g in got):
                 return result("FALSO", f"moneda ajena asentada en {got}")
             return result("FALSO", f"borrador donde tocaba consulta: {got}")

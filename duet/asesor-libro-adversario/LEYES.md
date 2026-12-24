@@ -5,7 +5,7 @@ Copiadas de los fallos de Oscar; nada aquí es mío. Donde una clave necesitó u
 ## Moneda (las que este libro ataca)
 - «Pesos» nunca se convierte a la moneda de la cuenta por sí solo. Sin tasa dada, el resultado nombra la tasa que falta (PESOS→X) y nunca pregunta la moneda.
 - Las tasas se usan solo como se dan: nunca invertidas ni encadenadas.
-- Un cambio de moneda es un solo movimiento → consulta CAMBIO.
+- Un cambio de moneda es un solo movimiento → consulta CAMBIO (ley del 12 de diciembre). Un borrador «mover» no es esa consulta.
 - La remesa lleva el signo de su dirección: recibida suma, enviada resta.
 
 ## Fallos del Asesor que tocan este libro
