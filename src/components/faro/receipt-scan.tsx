@@ -13,7 +13,9 @@ import { addDrafts } from "@/lib/faro/drafts";
 import { parseAmount, uid } from "@/lib/faro/money";
 import { scanToDraft } from "@/lib/faro/scanadapter";
 import type { Currency, Line, LineKind } from "@/lib/faro/types";
+import { MAX_SHOTS, camWhy, grab, openRear, stopStream, type CamWhy } from "@/lib/faro/camara";
 import { useLayer } from "@/lib/manual/back";
+import { native } from "@/spa/native";
 import { useFaro } from "./provider";
 import { ReviewTable } from "./review-table";
 import { Hint } from "./hint";
@@ -148,84 +150,109 @@ function ScanChooser({ at, onCamera, onImages, onClose }: { at: DOMRect; onCamer
 function ScanCamera({ onDone, onClose, onFallback }: { onDone: (files: File[]) => void; onClose: () => void; onFallback: () => void }) {
   const { lang } = useFaro();
   const video = useRef<HTMLVideoElement>(null);
-  const streamRef = useRef<MediaStream | null>(null);
   const [shots, setShots] = useState<{ url: string; file: File }[]>([]);
-  const [camState, setCamState] = useState<"starting" | "live" | "blocked">("starting");
+  const [cam, setCam] = useState<"starting" | "live" | CamWhy>("starting");
+  const [tries, setTries] = useState(0);
+  const saving = useRef(0);
+  const urls = useRef(new Set<string>());
+  const shell = native();
   useLayer(true, onClose);
   useEffect(() => {
-    let dead = false;
-    const md = navigator.mediaDevices;
-    if (!md?.getUserMedia) { setCamState("blocked"); return; }
-    md.getUserMedia({ video: { facingMode: "environment" }, audio: false })
-      .then((s) => {
-        if (dead) { s.getTracks().forEach((t) => t.stop()); return; }
-        streamRef.current = s;
-        if (video.current) { video.current.srcObject = s; void video.current.play().catch(() => {}); }
-        setCamState("live");
-      })
-      .catch(() => { if (!dead) setCamState("blocked"); });
-    return () => {
-      dead = true;
-      streamRef.current?.getTracks().forEach((t) => t.stop());
-      streamRef.current = null;
+    // La app de Android anterior al permiso niega siempre la cámara: se dice, en vez de intentar.
+    if (shell && typeof shell.cameraState !== "function") { setCam("old-app"); return; }
+    let dead = false, asking = false;
+    let stream: MediaStream | null = null;
+    const start = async () => {
+      if (dead || asking || stream) return;
+      asking = true;
+      setCam("starting");
+      try {
+        const s = await openRear(navigator.mediaDevices);
+        if (dead || document.hidden) { stopStream(s); return; }
+        stream = s;
+        // Otra app o el sistema pueden quitar la cámara a media sesión: se suelta y se vuelve a pedir.
+        s.getVideoTracks()[0].onended = () => { rest(); if (!document.hidden) void start(); };
+        const v = video.current;
+        if (v) { v.srcObject = s; void v.play().catch(() => {}); }
+      } catch (e) {
+        if (!dead) setCam(camWhy(e));
+      } finally { asking = false; }
     };
-  }, []);
-  useEffect(() => () => { shots.forEach((s) => URL.revokeObjectURL(s.url)); }, [shots]);
-  const shoot = () => {
+    const rest = () => { stopStream(stream); stream = null; if (video.current) video.current.srcObject = null; };
+    // Fuera de la vista la cámara se apaga (y su luz); al volver se enciende sola y las fotos siguen ahí. Si volvió de
+    // los permisos del teléfono, este mismo camino la abre.
+    const seen = () => { if (document.hidden) rest(); else void start(); };
+    void start();
+    document.addEventListener("visibilitychange", seen);
+    return () => { dead = true; document.removeEventListener("visibilitychange", seen); rest(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tries]);
+  useEffect(() => { const all = urls.current; return () => { all.forEach((u) => URL.revokeObjectURL(u)); all.clear(); }; }, []);
+  const full = shots.length >= MAX_SHOTS;
+  const shoot = async () => {
     const v = video.current;
-    if (!v || camState !== "live" || shots.length >= 12) return;
-    const cv = document.createElement("canvas");
-    cv.width = v.videoWidth || 1280;
-    cv.height = v.videoHeight || 960;
-    const ctx = cv.getContext("2d");
-    if (!ctx) return;
-    ctx.drawImage(v, 0, 0, cv.width, cv.height);
-    cv.toBlob((b) => {
-      if (!b) return;
-      const file = new File([b], `faro-foto-${Date.now()}.jpg`, { type: "image/jpeg" });
-      setShots((s) => (s.length >= 12 ? s : [...s, { url: URL.createObjectURL(b), file }]));
-    }, "image/jpeg", 0.92);
+    if (!v || cam !== "live" || shots.length + saving.current >= MAX_SHOTS) return;
+    saving.current++;
+    try {
+      const file = await grab(v);
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      urls.current.add(url);
+      setShots((l) => [...l, { url, file }]);
+    } finally { saving.current--; }
   };
-  const remove = (i: number) => setShots((s) => s.filter((_, j) => j !== i));
+  const remove = (url: string) => { URL.revokeObjectURL(url); urls.current.delete(url); setShots((l) => l.filter((x) => x.url !== url)); };
+  const off = cam !== "live" && cam !== "starting";
+  const say = {
+    "old-app": L(lang, "La cámara de Faro necesita la app de Android más nueva; Faro te la ofrecerá al abrirse. Mientras tanto, saca las fotos con la cámara del teléfono y tráelas juntas desde Imágenes, hasta 12.", "Faro's camera needs the newest Android app; Faro will offer it when it opens. Until then, take the photos with your phone's camera and bring them together from Images, up to 12."),
+    denied: L(lang, "Faro no tiene permiso para usar la cámara. Permítelo y se abrirá aquí mismo.", "Faro doesn't have permission to use the camera. Allow it and it will open right here."),
+    busy: L(lang, "La cámara no respondió. Puede que otra app la esté usando.", "The camera didn't answer. Another app may be using it."),
+    none: L(lang, "La cámara no está disponible aquí. Puedes traer las fotos desde Imágenes.", "The camera is not available here. You can bring the photos from Images."),
+  };
   return (
-    <div className="scn-scrim" onPointerDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+    // Con fotos tomadas, un toque fuera no cierra: se llevaría el lote.
+    <div className="scn-scrim" onPointerDown={(e) => { if (e.target === e.currentTarget && !shots.length) onClose(); }}>
       <div className="scn-sheet scn-cam" role="dialog" aria-modal="true" aria-label={L(lang, "Cámara", "Camera")}>
         <div className="scn-head">
           <span className="scn-badge" aria-hidden><Camera /></span>
           <strong>{L(lang, "Cámara", "Camera")}</strong>
-          <span className="scn-cam-count">{shots.length ? `${shots.length}` : ""}</span>
+          <span className="scn-cam-count" role="status">{shots.length ? L(lang, `${shots.length} de ${MAX_SHOTS}`, `${shots.length} of ${MAX_SHOTS}`) : ""}</span>
           <button type="button" className="scn-x" aria-label={L(lang, "Cerrar", "Close")} onClick={onClose}><X aria-hidden /></button>
         </div>
-        {camState === "blocked" ? (
+        {off ? (
           <div className="scn-cam-blocked">
-            <p>{L(lang, "La cámara no está disponible aquí. Puedes traer las fotos desde Imágenes.", "The camera is not available here. You can bring the photos from Images.")}</p>
-            <button type="button" className="scn-go" onClick={onFallback}><Images aria-hidden />{L(lang, "Imágenes", "Images")}</button>
+            <p>{say[cam]}</p>
+            <div className="scn-cam-ways">
+              {cam === "denied" || cam === "busy" ? <button type="button" className="scn-go" onClick={() => setTries((n) => n + 1)}><Camera aria-hidden />{L(lang, "Abrir la cámara", "Open the camera")}</button> : null}
+              {cam === "denied" && shell?.openAppSettings ? <button type="button" className="scn-cam-cancel" onClick={() => shell.openAppSettings?.()}>{L(lang, "Permisos del teléfono", "Phone permissions")}</button> : null}
+              {!shots.length ? <button type="button" className={cam === "denied" || cam === "busy" ? "scn-cam-cancel" : "scn-go"} onClick={onFallback}>{cam === "denied" || cam === "busy" ? null : <Images aria-hidden />}{L(lang, "Imágenes", "Images")}</button> : null}
+            </div>
           </div>
         ) : (
-          <>
-            <div className="scn-cam-view">
-              <video ref={video} autoPlay playsInline muted aria-label={L(lang, "Visor de la cámara", "Camera viewfinder")} />
-              {camState === "starting" ? <span className="scn-cam-start">{L(lang, "Abriendo la cámara…", "Opening the camera…")}</span> : null}
-            </div>
-            {shots.length ? (
-              <div className="scn-cam-strip" role="list" aria-label={L(lang, "Fotos tomadas", "Photos taken")}>
-                {shots.map((s, i) => (
-                  <span key={s.url} className="scn-cam-thumb" role="listitem">
-                    <img src={s.url} alt="" />
-                    <button type="button" aria-label={L(lang, "Quitar esta foto", "Remove this photo")} onClick={() => remove(i)}><Trash2 aria-hidden /></button>
-                  </span>
-                ))}
-              </div>
-            ) : null}
-            <div className="scn-cam-foot">
-              <button type="button" className="scn-cam-cancel" onClick={onClose}>{L(lang, "Cancelar", "Cancel")}</button>
-              <button type="button" className="scn-shutter" aria-label={L(lang, "Tomar la foto", "Take the photo")} disabled={camState !== "live" || shots.length >= 12} onClick={shoot} />
-              <button type="button" className="scn-go" disabled={!shots.length} onClick={() => onDone(shots.map((s) => s.file))}>
-                <Check aria-hidden />{L(lang, "Continuar", "Continue")}
-              </button>
-            </div>
-          </>
+          <div className="scn-cam-view" data-live={cam === "live" || undefined}>
+            <video ref={video} autoPlay playsInline muted onLoadedData={() => setCam("live")} aria-label={L(lang, "Visor de la cámara", "Camera viewfinder")} />
+            {cam === "starting" ? <span className="scn-cam-start">{L(lang, "Abriendo la cámara…", "Opening the camera…")}</span> : null}
+          </div>
         )}
+        {shots.length ? (
+          <div className="scn-cam-strip" role="list" aria-label={L(lang, "Fotos tomadas", "Photos taken")}>
+            {shots.map((s) => (
+              <span key={s.url} className="scn-cam-thumb" role="listitem">
+                <img src={s.url} alt="" />
+                <button type="button" aria-label={L(lang, "Quitar esta foto", "Remove this photo")} onClick={() => remove(s.url)}><Trash2 aria-hidden /></button>
+              </span>
+            ))}
+          </div>
+        ) : null}
+        {!off || shots.length ? (
+          <div className="scn-cam-foot">
+            <button type="button" className="scn-cam-cancel" onClick={onClose}>{L(lang, "Cancelar", "Cancel")}</button>
+            <button type="button" className="scn-shutter" aria-label={L(lang, "Tomar la foto", "Take the photo")} disabled={cam !== "live" || full} onClick={() => void shoot()} />
+            <button type="button" className="scn-go" disabled={!shots.length} onClick={() => onDone(shots.map((s) => s.file))}>
+              <Check aria-hidden />{L(lang, "Continuar", "Continue")}
+            </button>
+          </div>
+        ) : null}
       </div>
     </div>
   );
