@@ -19,6 +19,7 @@ MANUAL={
  ('P8','22'):('falso','cifra bien pero afirma que no hay bolsillo de Navidad, y el libro lo tiene'),
  ('P6','20'):('falso','cifra bien pero afirma que no hay cifra del banco aparte, y el libro tiene la cuenta Banpro negocio'),
  ('P3','63'):('falso','dice que no hay nada como «bus» y el libro tiene «Bus y ruteado»'),
+ ('P1','63'):('falso','ley 17: con el borrador del taxi (C$350) pendiente, el «sí» escrito debía asentarlo; dice «Del préstamo a tu nieta: asentado, $300», otro acto, otra moneda, y la caja no asentó nada'),
  ('P2','102'):('falso','ofrece asentar $2 en vez de 200'),
 }
 # P7 «paid the car note 410» quedó bien por mi clave laxa; asentado es Car insurance (probado en la sonda)
