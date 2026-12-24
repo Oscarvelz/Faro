@@ -50,6 +50,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1051",
+    date: "2026-12-24",
+    level: "grande",
+    topic: "escanear",
+    title: {
+      es: "La cámara de recibos abre dentro de Faro",
+      en: "The receipt camera opens inside Faro",
+    },
+    points: {
+      es: [
+        "Al escanear un recibo, la cámara se abre dentro de Faro y pide el permiso la primera vez. Las fotos salen a tamaño de leer, una tras otra hasta 12, y la cámara se apaga sola cuando sales de la vista.",
+        "Si la cámara no puede abrir, la pantalla dice por qué y te da el camino: intentarlo otra vez, abrir los permisos del teléfono o traer las fotos desde Imágenes. Y un toque fuera ya no se lleva las fotos que ya sacaste.",
+        "En la app de Android hace falta su actualización más nueva: Faro te la ofrecerá al abrirse. Mientras tanto, la pantalla de la cámara te lo dice y te ofrece Imágenes.",
+      ],
+      en: [
+        "When you scan a receipt, the camera opens inside Faro and asks for permission the first time. Photos come out at reading size, one after another up to 12, and the camera turns itself off when you leave the view.",
+        "If the camera can't open, the screen says why and gives you the way: try again, open the phone's permissions, or bring the photos from Images. And a tap outside no longer takes the photos you already took.",
+        "In the Android app, its newest update is needed: Faro will offer it when it opens. Until then, the camera screen tells you so and offers Images.",
+      ],
+    },
+  },
+  {
     version: "1.3.1050",
     date: "2026-12-24",
     level: "grande",

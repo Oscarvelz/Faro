@@ -68,6 +68,10 @@ export type FaroNativeBridge = {
   /** 1.3.148: the Ajustes → Avisos row — the phone's real notification-permission state, and re-asking for it. */
   notifyState?(): string;
   requestNotify?(): void;
+  /** The receipt camera: the phone's real CAMERA permission ("granted" | "denied"), and the app's own system page to
+   *  grant it. Absent on shells that never answer getUserMedia: there the camera cannot open and the page says so. */
+  cameraState?(): string;
+  openAppSettings?(): void;
   /** 1.3.150: the Ajustes → battery card — whether the phone exempts Faro from battery optimisation, and asking for it. */
   battExempt?(): string;
   battAsk?(): string;

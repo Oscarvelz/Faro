@@ -9,6 +9,7 @@ import android.content.ContentValues
 import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.graphics.Color
 import android.hardware.biometrics.BiometricManager
 import android.hardware.biometrics.BiometricPrompt
@@ -66,6 +67,8 @@ class MainActivity : Activity() {
     private var bottomDark = true
     private var fileCb: ValueCallback<Array<Uri>>? = null
     private var camUri: Uri? = null
+    /** The page's camera request (getUserMedia), waiting for the user's answer to the phone's permission dialog. */
+    private var camAsk: PermissionRequest? = null
     @Volatile private var trusted = false
     @Volatile private var pageReady = false
     private var lastBack = 0L
@@ -97,6 +100,9 @@ class MainActivity : Activity() {
         private const val RQ_CONTACTS = 9
         /** 1.3.276: el pick único de un nombre para un campo (beneficiarios del seguro). */
         private const val RQ_CONTACT_NAME = 10
+        /** Runtime CAMERA permission: for the page's viewfinder, and for a file input with capture. */
+        private const val RQ_CAM_VIEW = 13
+        private const val RQ_CAM_FILE = 14
         private const val AUTH = BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL
         private const val REPO_RELEASES = "https://api.github.com/repos/Oscarvelz/Faro/releases?per_page=30"
     }
@@ -167,6 +173,19 @@ class MainActivity : Activity() {
             }
         }
         web.webChromeClient = object : WebChromeClient() {
+            // Without this answer WebView refuses every getUserMedia: the receipt camera said "not available" on each
+            // phone. Only Faro's page, and only the picture: never the microphone.
+            override fun onPermissionRequest(r: PermissionRequest) {
+                val video = PermissionRequest.RESOURCE_VIDEO_CAPTURE
+                if (!trusted || r.origin.scheme != "https" || r.origin.host != "oscarvelz.github.io" || video !in r.resources) { r.deny(); return }
+                if (hasCamera()) { r.grant(arrayOf(video)); return }
+                camAsk?.let { old -> runCatching { old.deny() } }
+                camAsk = r
+                requestPermissions(arrayOf(android.Manifest.permission.CAMERA), RQ_CAM_VIEW)
+            }
+            override fun onPermissionRequestCanceled(r: PermissionRequest) { if (camAsk === r) camAsk = null }
+            // WebView's own poster is a big grey play button, stretched over the viewfinder while the camera opens.
+            override fun getDefaultVideoPoster(): Bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)
             override fun onShowFileChooser(v: WebView, cb: ValueCallback<Array<Uri>>, p: FileChooserParams): Boolean {
                 fileCb?.onReceiveValue(null); fileCb = cb
                 return try { pickFiles(p); true } catch (e: Exception) { fileCb = null; false }
@@ -253,19 +272,40 @@ class MainActivity : Activity() {
 
     /* ---------- files: camera, pictures, any file ---------- */
 
+    private fun hasCamera() = checkSelfPermission(android.Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
+
+    override fun onRequestPermissionsResult(rq: Int, perms: Array<out String>, res: IntArray) {
+        super.onRequestPermissionsResult(rq, perms, res)
+        when (rq) {
+            RQ_CAM_VIEW -> {
+                val r = camAsk ?: return
+                camAsk = null
+                runCatching { if (hasCamera()) r.grant(arrayOf(PermissionRequest.RESOURCE_VIDEO_CAPTURE)) else r.deny() }
+            }
+            RQ_CAM_FILE -> {
+                val ok = hasCamera() && runCatching { takePhoto() }.isSuccess
+                if (!ok) { fileCb?.onReceiveValue(null); fileCb = null }
+            }
+        }
+    }
+
+    private fun takePhoto() {
+        val dir = File(cacheDir, "camera").apply { mkdirs() }
+        dir.listFiles()?.forEach { if (System.currentTimeMillis() - it.lastModified() > 86_400_000L) it.delete() }
+        val f = File(dir, "Faro-${System.currentTimeMillis()}.jpg")
+        val uri = FileProvider.getUriForFile(this, "com.oscarvelz.faro.files", f)
+        camUri = uri
+        val cam = Intent(MediaStore.ACTION_IMAGE_CAPTURE).putExtra(MediaStore.EXTRA_OUTPUT, uri)
+            .addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        startActivityForResult(cam, RQ_CAMERA)
+    }
+
     private fun pickFiles(p: WebChromeClient.FileChooserParams) {
         val accept = p.acceptTypes.flatMap { it.split(',') }.map { it.trim().lowercase() }.filter { it.isNotEmpty() }
         val imagesOnly = accept.isNotEmpty() && accept.all { it.startsWith("image/") || it in setOf(".jpg", ".jpeg", ".png", ".webp", ".heic") }
         val multiple = p.mode == WebChromeClient.FileChooserParams.MODE_OPEN_MULTIPLE
         if (p.isCaptureEnabled && imagesOnly) {
-            val dir = File(cacheDir, "camera").apply { mkdirs() }
-            dir.listFiles()?.forEach { if (System.currentTimeMillis() - it.lastModified() > 86_400_000L) it.delete() }
-            val f = File(dir, "Faro-${System.currentTimeMillis()}.jpg")
-            val uri = FileProvider.getUriForFile(this, "com.oscarvelz.faro.files", f)
-            camUri = uri
-            val cam = Intent(MediaStore.ACTION_IMAGE_CAPTURE).putExtra(MediaStore.EXTRA_OUTPUT, uri)
-                .addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            startActivityForResult(cam, RQ_CAMERA)
+            if (hasCamera()) takePhoto() else requestPermissions(arrayOf(android.Manifest.permission.CAMERA), RQ_CAM_FILE)
             return
         }
         val intent = if (imagesOnly && Build.VERSION.SDK_INT >= 33) {
@@ -498,6 +538,16 @@ class MainActivity : Activity() {
             runOnUiThread {
                 if (Build.VERSION.SDK_INT >= 33) requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 12)
             }
+        }
+
+        // The receipt camera: the phone's real permission state, and the door to the app's own system page for when
+        // the user refused it for good (Android stops showing the dialog). Its presence also tells the page that this
+        // shell answers getUserMedia; shells before it cannot open the camera at all.
+        @JavascriptInterface fun cameraState(): String = if (trusted && hasCamera()) "granted" else "denied"
+
+        @JavascriptInterface fun openAppSettings() {
+            if (!trusted) return
+            runOnUiThread { runCatching { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))) } }
         }
 
         // Ola 8 (1.3.388): la billetera por notificaciones. noticesState lee el permiso de

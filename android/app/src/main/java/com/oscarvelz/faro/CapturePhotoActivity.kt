@@ -2,17 +2,20 @@ package com.oscarvelz.faro
 
 import android.app.Activity
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
+import android.widget.Toast
 import androidx.core.content.FileProvider
 import java.io.File
 
 /**
  * 1.3.408: la cámara del widget. El tercer botón de la cabecera («Fotografiar
  * un recibo») levanta esta actividad-isla, que no tiene interfaz propia: abre
- * la cámara del teléfono (ACTION_IMAGE_CAPTURE — sin permiso CAMERA, como
- * declara el manifiesto) con la foto destinada a la carpeta `camera/` de la
+ * la cámara del teléfono (ACTION_IMAGE_CAPTURE; como el manifiesto declara
+ * CAMERA para el visor de Faro, Android exige concederlo también aquí y la
+ * isla lo pide primero) con la foto destinada a la carpeta `camera/` de la
  * caché (la ruta que file_paths.xml ya expone por FileProvider).
  *
  * Al volver con foto, la entrega a MainActivity por la puerta de siempre —
@@ -37,6 +40,19 @@ class CapturePhotoActivity : Activity() {
             photoUri = savedInstanceState.getString(KEY_URI)?.let { Uri.parse(it) }
             return // el resultado llega a onActivityResult como siempre
         }
+        if (checkSelfPermission(android.Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) openCamera()
+        else requestPermissions(arrayOf(android.Manifest.permission.CAMERA), REQ_PERM)
+    }
+
+    override fun onRequestPermissionsResult(rq: Int, perms: Array<out String>, res: IntArray) {
+        super.onRequestPermissionsResult(rq, perms, res)
+        if (rq != REQ_PERM) return
+        if (checkSelfPermission(android.Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) { openCamera(); return }
+        Toast.makeText(this, "Faro necesita el permiso de cámara para fotografiar el recibo.", Toast.LENGTH_LONG).show()
+        finish()
+    }
+
+    private fun openCamera() {
         val dir = File(cacheDir, "camera").apply { mkdirs() }
         val file = File(dir, "recibo-${System.currentTimeMillis()}.jpg")
         val uri = runCatching { FileProvider.getUriForFile(this, "com.oscarvelz.faro.files", file) }.getOrNull()
@@ -72,6 +88,7 @@ class CapturePhotoActivity : Activity() {
 
     companion object {
         private const val REQ_CAMERA = 408
+        private const val REQ_PERM = 409
         private const val KEY_URI = "photoUri"
         const val EXTRA_HINT = "faro.hint"
     }
