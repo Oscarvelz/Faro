@@ -8844,3 +8844,80 @@ escritura, viene detrás en su propia versión.
 Corrida de la casa: 7.914 pruebas, tipos en cero; fallos únicos los tres especímenes parados (captura882, la frontera, la YearCard y el censo de ola12 en su forma parada).
 Novedades: nota menor con el tema del Asesor, la
 línea del acta textual.
+
+## 1.3.1048 — LA ESCRITURA DEL LIBRO (frente de los libros de Duet, corte 2)
+
+El segundo corte del frente de los libros: lo
+que el Asesor asienta cuando le dictan. Apartar
+dinero del sueldo o de una cuenta es movimiento
+y ya no se anota como ingreso (la línea que
+decide es dónde nace el dinero, no dónde se
+guarda: fallos 1 y 7 de la ley del frente);
+borrar dando la referencia completa ya no
+pregunta de más; un límite mensual ya no se
+convierte en un gasto; y recibir un préstamo
+sin decir de quién va a consulta: se pregunta
+antes de anotarlo y no se inventa la persona
+(fallo 6).
+
+Medida del Constructor, declarada en su acta
+(ACTA-CORTE-2-ESCRITURA): batería de la
+escritura 7 de 7 (con la de la moneda, 15 de
+15); par de campo 0 de 4.939 contra el árbol de
+la moneda; su corrida con solo los dos
+especímenes parados de la base; tipos en cero.
+Composición de Canon: su base es el árbol de la
+moneda y los dos archivos que toca viven en el
+árbol resultante idénticos a esa base (relato
+75130b15 y orden ea0ef957 comprobados contra el
+vivo tras la 1046 y la 1047, que no los tocaron),
+copia al por mayor con las huellas verificadas
+(relato b90e95b7, orden de07eda4, batería
+96f81857); ask2 y moneda.test intactos del
+corte 1; la pieza sin enmiendas de Canon.
+Enmienda de Canon a una cerca de la casa,
+declarada: captura385 re-fija su pin de la
+grande más nueva a la 1.3.1047, con su
+comentario ENMIENDA 1.3.1048 (las grandes de
+la 1046 y la 1047 movieron la expectativa de
+novedades346 pero no este pin; la corrida lo
+cazó en el chunk 02 y la cerca corre limpia
+sobre el árbol final, 9 de 9 con
+novedades346). Y queda declarado un
+espécimen de la ola 1047: modos-ola9
+§A-quater acusa el asiento remit.for, sin
+mecanismo desde que la ventana de Enviar a
+nueva retiró su último consumidor (vive solo
+en mode.ts y en un comentario); el
+diagnóstico viene verificado por la mano de
+Inspiration, la decisión de cerca es de su
+ventana y la cura viaja en su próxima ola,
+no en esta. Grupo del corte en Canon: 102 de
+102 (escritura y moneda 15, familia del
+relato y la orden 87), tipos en cero.
+Corrida de la casa: 7.921 pruebas, tipos en
+cero; 10 fallos, ninguno de esta ola (grupo
+del corte 102 de 102 y par de campo del
+Constructor 0 de 4.939): los cuatro
+especímenes parados de la base (captura882,
+la frontera E12-1, la YearCard y el censo de
+agregadores de ola12) y seis deudas de la
+ola 1047 de Inspiration sobre el árbol
+fusionado, nombradas una a una: modos-ola9
+§A-quater y modos-ola1 acusan el asiento
+remit.for sin consumidor; captura379 acusa
+las dos líneas-muro del tema nuevo
+«cambio-enviar» (72 y 66 palabras);
+modos-ola3 (C3-2) acusa que el panel de
+envío lee el asiento del destinatario; y
+los censos de ola12 (brazo C) y ola19 (§B)
+acusan la ruta y la receta nuevas del
+puente (addLinked y addLinkedRemitPerson)
+sin clasificar. Sus curas viajan en la
+próxima ola de Inspiration, como la del
+asiento remit.for ya aceptada por su mano;
+la deuda de pin de captura385, de las
+grandes 1046 y 1047, quedó curada en esta
+composición y su cerca corre limpia.
+Novedades: nota menor con el tema del Asesor, la
+línea del acta textual.
