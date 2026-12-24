@@ -8572,3 +8572,28 @@ de la corrida y el chunk 06 corrió sin ella; la
 batería se corrió aislada sobre la misma copia, 8 de
 8, y el total la incluye. Novedades: nota menor con
 el tema del Asesor y la línea del acta.
+
+## 1.3.1037 — LA FRONTERA A LA ENTRADA (adenda de llegada de la Fase 4)
+
+Lo que el Asesor recuerda de lo que acabas de dictar
+dura lo que dura la conversación: si pasa más de
+media hora en silencio, esa memoria se cierra al
+llegar tu siguiente pregunta y nada se responde de
+un dictado ya viejo. Es la adenda de llegada de la
+Fase 4: tras la verificación del Juez ❄️, el
+comandante falló el orden definitivo del cableado y
+la libreta ganó su propia puerta de entrada,
+alPreguntar(sesion, ahora), que aplica la frontera
+de edad cuando el turno llega, antes de que el motor
+lea la sesión; aplicarTurno sigue tras la respuesta.
+La comprobación a mano que la 1036 puso en la caja
+quedó sustituida por esa puerta. La misma adenda
+cura el eco en inglés: la guarda de personaEn cubre
+las preposiciones inglesas y «i lent 200 to my
+brother on tuesday» ya no nombra «brother on».
+Batería de la libreta 10 de 10 (la sonda del juez es
+prueba); el campo v2 es idéntico al v1, 117
+distintas, y ask2 no se tocó. Grupo de la casa 63 de
+63 y tipos en cero. Corrida de la casa: (se completa
+al cierre). Novedades: nota menor con el tema del
+Asesor.
