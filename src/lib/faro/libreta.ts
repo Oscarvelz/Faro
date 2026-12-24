@@ -38,11 +38,16 @@ export interface SesionHilo {
   actos: ActoV1[];
   borrador: ActoV1 | null;
   preguntaPendiente: string | null;
+  /* El flujo del contrato (corte sucesor, clase 3): el
+   * borrador dictado espera su confirmación; el «sí» lo
+   * asienta, el «no» lo suelta, y nada lo asienta en
+   * silencio. */
+  esperaConfirmacion?: boolean;
   ultimoTurnoEn: string | null;
 }
 
 export function sesionVacia(): SesionHilo {
-  return { version: 1, actos: [], borrador: null, preguntaPendiente: null, ultimoTurnoEn: null };
+  return { version: 1, actos: [], borrador: null, preguntaPendiente: null, esperaConfirmacion: false, ultimoTurnoEn: null };
 }
 
 const FRONTERA_MIN = 30;
@@ -183,23 +188,64 @@ export function alPreguntar(s: SesionHilo, ahoraIso: string): SesionHilo {
   return Number.isFinite(gap) && gap > FRONTERA_MIN ? sesionVacia() : s;
 }
 
+/* El «sí» y el «no» del flujo de confirmación: turnos
+ * cortos y enteros, nunca el arranque de una pregunta. */
+export function esAfirmacion(raw: string): boolean {
+  const f = plegar(raw).replace(/[.!¡¿?]+$/g, "").trim();
+  return /^(si|dale|ok|correcto|confirmo|asi es|eso|va|yes|yeah|correct|confirm|thats right|that's right)$/.test(f);
+}
+export function esNegacion(raw: string): boolean {
+  const f = plegar(raw).replace(/[.!¡¿?]+$/g, "").trim();
+  return /^(no|no lo|descarta|descartalo|cancelalo|nope|not that|drop it)$/.test(f);
+}
+
 export function aplicarTurno(s: SesionHilo, raw: string, ahoraIso: string, opts?: { respondido?: boolean }): SesionHilo {
-  const out: SesionHilo = { version: 1, actos: [...s.actos], borrador: s.borrador, preguntaPendiente: s.preguntaPendiente, ultimoTurnoEn: ahoraIso };
+  const out: SesionHilo = { version: 1, actos: [...s.actos], borrador: s.borrador, preguntaPendiente: s.preguntaPendiente, esperaConfirmacion: s.esperaConfirmacion ?? false, ultimoTurnoEn: ahoraIso };
   if (s.ultimoTurnoEn) {
     const gap = (Date.parse(ahoraIso) - Date.parse(s.ultimoTurnoEn)) / 60000;
     if (Number.isFinite(gap) && gap > FRONTERA_MIN) return aplicarTurno(sesionVacia(), raw, ahoraIso, opts);
   }
-  if (esCancelacion(raw)) { out.borrador = null; out.preguntaPendiente = null; return out; }
+  if (esCancelacion(raw)) { out.borrador = null; out.preguntaPendiente = null; out.esperaConfirmacion = false; return out; }
+  /* La corrección enmienda en el sitio: el borrador si lo
+   * hay, si no el último acto de la pila. No empuja acto
+   * nuevo ni toca la pendiente. */
+  const enmendado = enmiendaDe(out, raw);
+  if (enmendado) {
+    if (out.borrador) out.borrador = enmendado;
+    else if (out.actos.length) out.actos[out.actos.length - 1] = enmendado;
+    return out;
+  }
   const acto = actoDelDictado(raw);
   if (acto) {
-    if (out.borrador) out.actos.push(out.borrador);
+    /* El dictado nuevo suelta el borrador anterior sin
+     * asentar (nunca fue confirmado) y deja el suyo en la
+     * libreta. La espera de confirmación solo nace cuando
+     * el dictado ABRE la sesión: a mitad de cadena el acto
+     * se guarda por el camino de lectura de siempre, sin
+     * secuestrar el turno siguiente con un «sí» esperado. */
     out.borrador = acto;
+    /* La espera además exige MONTO: un dictado sin monto
+     * («pagué la luz ayer») o una pregunta con forma de
+     * enunciado que el reconocedor lee como acto no es
+     * asentable, y su turno lo sirve la cascada. */
+    out.esperaConfirmacion = s.ultimoTurnoEn === null && acto.monto != null;
     out.preguntaPendiente = null;
     return out;
   }
-  /* Todo turno que no es acto promueve el borrador a la
-   * pila: la persona siguió adelante y el acto queda como
-   * referente de lectura de la cadena. */
+  /* El flujo de confirmación: con un borrador en espera,
+   * el «sí» lo asienta en la pila y el «no» lo suelta;
+   * cualquier otro turno lo deja pendiente, sin asentar
+   * en silencio. */
+  if (out.esperaConfirmacion && out.borrador) {
+    if (esAfirmacion(raw)) { out.actos.push(out.borrador); out.borrador = null; out.esperaConfirmacion = false; return out; }
+    if (esNegacion(raw)) { out.borrador = null; out.esperaConfirmacion = false; return out; }
+    if (out.preguntaPendiente) { out.preguntaPendiente = null; return out; }
+    if (esFragmento(raw) && opts?.respondido === false) out.preguntaPendiente = raw.trim();
+    return out;
+  }
+  /* Sin espera de confirmación, el turno que no es acto
+   * promueve el borrador a la pila (el camino de lectura
+   * de la Fase 4 para sesiones sin el flujo). */
   if (out.borrador) { out.actos.push(out.borrador); out.borrador = null; }
   if (out.preguntaPendiente) {
     /* La cola llegó: la pendiente se completa y se suelta. */
@@ -313,6 +359,80 @@ export function responderDelActo(s: SesionHilo, preguntaRaw: string, lang: "es" 
     return { familia: acto.familia, verdict: es ? `${eco}: fueron ${dinero(acto.monto.valor)}.` : `${eco}: it was ${dinero(acto.monto.valor)}.` };
   }
   return null;
+}
+
+/* LA CORRECCIÓN QUE ENMIENDA (corte sucesor, clase 2).
+ * La corrección de lectura al instante del orden
+ * unificado: el turno que abre con su marca («no,»,
+ * «mejor dicho», «en realidad», «corrijo», «perdón»;
+ * «no,», «actually», «i mean», «sorry») enmienda el acto
+ * al que apunta: el borrador si lo hay, si no el acto
+ * asentado más reciente. Se enmienda el monto («fueron
+ * 400»), el día («fue el lunes») y la persona («a mi
+ * hermana») en sus formas. La función es pura: devuelve
+ * el acto enmendado; el asiento lo sirve y aplicarTurno
+ * lo asienta. */
+const MARCA_CORRECCION = /^(no|perdon|mejor dicho|en realidad|corrijo|actually|i mean|sorry)\b[,:]?\s*/;
+const DIAS_TODOS = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+
+export function actoAEnmendar(s: SesionHilo): ActoV1 | null {
+  if (s.borrador) return s.borrador;
+  return s.actos.length ? s.actos[s.actos.length - 1] : null;
+}
+
+export function enmiendaDe(s: SesionHilo, raw: string): ActoV1 | null {
+  const f = plegar(raw);
+  if (!MARCA_CORRECCION.test(f)) return null;
+  const acto = actoAEnmendar(s);
+  if (!acto) return null;
+  const resto = f.replace(MARCA_CORRECCION, "");
+  const out: ActoV1 = { ...acto, monto: acto.monto ? { ...acto.monto } : undefined, periodo: acto.periodo ? { ...acto.periodo } : undefined };
+  let toco = false;
+  const mDia = resto.match(new RegExp(`\\b(?:fue|era|es|was) (?:el |on )?(${DIAS_TODOS.join("|")})\\b`));
+  if (mDia) { out.periodo = { dia: mDia[1] }; toco = true; }
+  const mPer = resto.match(/\b(?:a|to) (?:mi |my )?([a-z]+)\b/);
+  if (mPer && PERSONAS_CLAVE[mPer[1]] && !mDia) { out.persona = PERSONAS_CLAVE[mPer[1]]; out.personaTexto = mPer[1]; toco = true; }
+  const monto = montoEn(resto);
+  if (monto !== undefined && !mDia && !mPer) { out.monto = { valor: monto, rol: acto.monto?.rol ?? "pago" }; toco = true; }
+  return toco ? out : null;
+}
+
+/* El veredicto de la corrección servida: el eco del acto
+ * enmendado y la pieza corregida. */
+export function veredictoEnmienda(antes: ActoV1, enmendado: ActoV1, lang: "es" | "en"): { verdict: string; familia: string } {
+  const eco = ecoDe(enmendado, lang);
+  const es = lang === "es";
+  if (enmendado.monto && antes.monto?.valor !== enmendado.monto.valor) {
+    return { familia: enmendado.familia, verdict: es ? `${eco}: fueron ${dinero(enmendado.monto.valor)}.` : `${eco}: it was ${dinero(enmendado.monto.valor)}.` };
+  }
+  if (enmendado.periodo?.dia && antes.periodo?.dia !== enmendado.periodo.dia) {
+    return { familia: enmendado.familia, verdict: es ? `${eco}: fue el ${enmendado.periodo.dia}.` : `${eco}: it was on ${enmendado.periodo.dia}.` };
+  }
+  if (enmendado.monto) return { familia: enmendado.familia, verdict: es ? `${eco}: fueron ${dinero(enmendado.monto.valor)}.` : `${eco}: it was ${dinero(enmendado.monto.valor)}.` };
+  return { familia: enmendado.familia, verdict: es ? `${eco}: queda corregido.` : `${eco}: corrected.` };
+}
+
+/* El turno de confirmación del dictado (clase 3): el
+ * acto con su eco, su monto y la pregunta de asiento, en
+ * la forma que la declaración del corte fija. */
+export function veredictoConfirmacion(acto: ActoV1, lang: "es" | "en"): { verdict: string; familia: string } {
+  const eco = ecoDe(acto, lang);
+  const es = lang === "es";
+  const monto = acto.monto ? (es ? `: ${dinero(acto.monto.valor)}` : `: ${dinero(acto.monto.valor)}`) : "";
+  return { familia: acto.familia, verdict: es ? `${eco}${monto}. ¿Lo asiento?` : `${eco}${monto}. Shall I record it?` };
+}
+
+export function veredictoAsentado(acto: ActoV1, lang: "es" | "en"): { verdict: string; familia: string } {
+  const eco = ecoDe(acto, lang);
+  const es = lang === "es";
+  const monto = acto.monto ? (es ? `, ${dinero(acto.monto.valor)}` : `, ${dinero(acto.monto.valor)}`) : "";
+  return { familia: acto.familia, verdict: es ? `${eco}: asentado${monto}.` : `${eco}: recorded${monto}.` };
+}
+
+export function veredictoSoltado(acto: ActoV1, lang: "es" | "en"): { verdict: string; familia: string } {
+  const eco = ecoDe(acto, lang);
+  const es = lang === "es";
+  return { familia: acto.familia, verdict: es ? `${eco}: no lo asiento; queda fuera.` : `${eco}: not recorded; left out.` };
 }
 
 /* La pregunta partida: el fragmento guardado y su cola se

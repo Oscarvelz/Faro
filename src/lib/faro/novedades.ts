@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1039",
+    date: "2026-12-24",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "Dictar, confirmar y corregir",
+      en: "Dictate, confirm and correct",
+    },
+    points: {
+      es: [
+        "Si dictas un préstamo con su monto, el Asesor te lo repite y te pregunta si lo asienta antes de guardarlo; si corriges la cifra, la corrección manda; y ya responde cuánto te han devuelto y cuánto has prestado en total.",
+      ],
+      en: [
+        "If you dictate a loan with its amount, the Advisor repeats it back and asks whether to settle it before saving it; if you correct the figure, the correction rules; and it now answers how much you have been paid back and how much you have lent in total.",
+      ],
+    },
+  },
+  {
     version: "1.3.1038",
     date: "2026-12-24",
     level: "menor",

@@ -27,6 +27,47 @@ function cadena(preguntas: string[], lang: "es" | "en" = "es") {
   return r;
 }
 
+test("el flujo del borrador: el dictado pide confirmación, el sí asienta, el no suelta", () => {
+  /* Corte sucesor, clase 3, en sus cuatro formas. */
+  const r1 = cadena(["le preste 500 a mi hermano el martes"]);
+  assert.equal(r1.kind, "answer");
+  if (r1.kind === "answer") {
+    assert.match(r1.verdict, /¿Lo asiento\?/, "el dictado devuelve su turno de confirmación");
+    assert.match(r1.verdict, /Del préstamo a tu hermano del martes/, "con su eco primero");
+  }
+  const r2 = cadena(["le preste 500 a mi hermano el martes", "si", "cuanto fue"]);
+  assert.equal(r2.kind, "answer");
+  if (r2.kind === "answer") assert.ok(r2.verdict.includes("$500"), "tras el sí, la pregunta sirve el acto asentado");
+  const r3 = cadena(["le preste 500 a mi hermano el martes", "no", "cuanto fue"]);
+  assert.ok(!(r3.kind === "answer" && r3.verdict.includes("Del préstamo a tu hermano")), "tras el no, el acto soltado no se sirve");
+  const r4 = cadena(["le preste 500 a mi hermano el martes", "cuanto fue"]);
+  assert.equal(r4.kind, "answer");
+  if (r4.kind === "answer") assert.ok(r4.verdict.includes("$500"), "la pregunta sobre el borrador sirve sin asentarlo");
+});
+
+test("la corrección enmienda el acto: los gemelos cierran en la cifra corregida", () => {
+  /* Corte sucesor, clase 2: dictar X, corregir a Y,
+   * preguntar — se sirve Y, nunca la cifra anterior. */
+  const r1 = cadena(["le preste 500 a mi hermano el martes", "no, fueron 400", "cuanto fue"]);
+  assert.equal(r1.kind, "answer");
+  if (r1.kind === "answer") {
+    assert.ok(r1.verdict.includes("$400"), "la cifra corregida");
+    assert.ok(!r1.verdict.includes("$500"), "nunca la anterior");
+  }
+  /* La corrección servida en su propio turno. */
+  const r2 = cadena(["le preste 500 a mi hermano el martes", "no, fueron 400"]);
+  assert.equal(r2.kind, "answer");
+  if (r2.kind === "answer") assert.ok(r2.verdict.includes("$400"), "el turno de corrección sirve la enmienda");
+  /* Sobre el acto ya asentado (tras el sí). */
+  const r3 = cadena(["le preste 500 a mi hermano el martes", "si", "mejor dicho 450", "cuanto fue"]);
+  assert.equal(r3.kind, "answer");
+  if (r3.kind === "answer") assert.ok(r3.verdict.includes("$450"), "la enmienda cae también sobre la pila");
+  /* En inglés. */
+  const r4 = cadena(["i lent 500 to my brother on tuesday", "no, it was 400", "how much was it"], "en");
+  assert.equal(r4.kind, "answer");
+  if (r4.kind === "answer") assert.ok(r4.verdict.includes("$400"), "the corrected figure, in English");
+});
+
 test("el acto y su pregunta: cuánto fue el préstamo dictado", () => {
   const r = cadena(["le preste 500 a mi hermano el martes", "cuanto fue"]);
   assert.equal(r.kind, "answer");
@@ -49,7 +90,10 @@ test("las devoluciones se suman de la pila: nada todavía", () => {
 });
 
 test("las devoluciones se suman de la pila: una devolución asentada", () => {
-  const r = cadena(["le preste 500 a mi hermano el martes", "mi hermano me devolvio 200", "cuanto me a devuelto"]);
+  /* El flujo del contrato: cada dictado se confirma con
+   * su «sí» antes del siguiente; sin confirmar, el
+   * dictado nuevo suelta el borrador anterior. */
+  const r = cadena(["le preste 500 a mi hermano el martes", "si", "mi hermano me devolvio 200", "si", "cuanto me a devuelto"]);
   assert.equal(r.kind, "answer");
   if (r.kind === "answer") {
     assert.ok(r.verdict.includes("$200"), r.verdict);
@@ -85,6 +129,21 @@ test("la ley de edad: pasada la frontera, el acto ya no responde", () => {
   hilo = aplicarTurno(hilo, "cuanto fue", "2026-11-28T12:45:00.000Z");
   const r = answerBankQuestion(state, KEY_PRUEBA, "es", names, "cuanto fue", ctx as any, HOY_PRUEBA, undefined, undefined, [], null, null, undefined, hilo);
   assert.equal(r.kind, "unknown");
+});
+
+test("la edad se juzga al leer en el motor: sin alPreguntar del arnés, el acto tampoco se sirve", () => {
+  /* Corte sucesor, clase 1: el asiento expira la sesión
+   * con el reloj del contexto (parseCtx.now). Un arnés
+   * que entrega la sesión cruda tras un hueco de 45
+   * minutos no sirve el acto ni una vez: el motor lo
+   * juzga al leer, no depende del orden de llamada. */
+  const state = libroPrueba();
+  const names = makeNamer(state.structure, "es");
+  const ctx = { ledger: state, lang: "es", today: HOY_PRUEBA, display: "USD" as const, makeId: () => "q1", now: "2026-11-28T12:45:00.000Z" };
+  let hilo: SesionHilo = sesionVacia();
+  hilo = aplicarTurno(hilo, "le preste 300 a mi hermano el martes", "2026-11-28T12:00:00.000Z");
+  const r = answerBankQuestion(state, KEY_PRUEBA, "es", names, "cuanto me ha devuelto", ctx as any, HOY_PRUEBA, undefined, undefined, [], null, null, undefined, hilo);
+  assert.ok(!(r.kind === "answer" && r.verdict.includes("Del préstamo a tu hermano")), "el motor expira al leer: el acto no se sirve");
 });
 
 test("la edad se juzga al preguntar: tras 45 minutos la primera pregunta no toca el acto", () => {
@@ -127,7 +186,7 @@ test("las cercas del cierre: ningún pago se sirve como resto debido", () => {
   /* Y el resto computable sí se sirve: préstamo dictado
    * menos devolución dictada, del mismo referente — el
    * resto computado, no el monto del pago. */
-  const r4 = cadena(["le preste 500 a mi hermano el martes", "mi hermano me devolvio 200", "cuanto me debe todavia"]);
+  const r4 = cadena(["le preste 500 a mi hermano el martes", "si", "mi hermano me devolvio 200", "si", "cuanto me debe todavia"]);
   assert.equal(r4.kind, "answer");
   if (r4.kind === "answer") {
     assert.match(r4.verdict, /\$300/, "el resto computado del préstamo");

@@ -47,7 +47,7 @@
  *    seguía contando entre las no nacidas.)
  */
 import { bookMode, readAdvisor, type BookMode } from "./advisor.ts";
-import { actoDelDictado, completarPregunta, esPreguntaCompleta, responderDelActo, type SesionHilo } from "./libreta.ts";
+import { actoAEnmendar, actoDelDictado, alPreguntar, completarPregunta, enmiendaDe, esAfirmacion, esNegacion, esPreguntaCompleta, responderDelActo, veredictoAsentado, veredictoConfirmacion, veredictoEnmienda, veredictoSoltado, type SesionHilo } from "./libreta.ts";
 import { cabezaOidoVota } from "./cabeza-oido.ts";
 import { cabezaCiudadanoLista, cabezaCiudadanoResuelve, type CiudadanoLibro } from "./cabeza-ciudadano.ts";
 import { cabezaFormaVota } from "./cabeza-forma.ts";
@@ -88,7 +88,7 @@ import { functionOfQuestion, FARO_FUNCTION_MAP } from "./askmap.ts";
 import { cardFigures, cardsOf, storedCards } from "./cards.ts";
 import { categoryColor, colorForLine } from "./colors.ts";
 import { namedIconFor, subIconFor } from "./faces.ts";
-import { payoffPlan, monthAhead, peopleOf, lentOf, lentState, simulatePlan, planDebts, netBalance, totalDebt, lineDebtLines, type PlanRun } from "./debts.ts";
+import { payoffPlan, monthAhead, peopleOf, lentOf, lentState, lentTotals, simulatePlan, planDebts, netBalance, totalDebt, lineDebtLines, type PlanRun } from "./debts.ts";
 import { loanPays, loansOf, loanState } from "./loans.ts";
 import { duesWindow, nextDueDayOn } from "./dues.ts";
 import { readProjection, freeAt, dayName } from "./projection.ts";
@@ -33105,6 +33105,13 @@ function servirEstadoPrestamo(c: Ctx, t: { loan: Loan; e: EstadoPrestamo }, form
 }
 function formaEstadoPrestamo(folded: string): string | null {
   if (/\b(a quien|who)\b/.test(folded) && /\b(deb|owe|prestamo|loan)\b/.test(folded)) return "quien";
+  /* CORTE SUCESOR, CLASE 5 (las especies de frío del acta
+   * de cierre del examen): lo devuelto y el total
+   * prestado viven sobre los préstamos DADOS (lent), no
+   * sobre los recibidos; sus formas se reconocen antes
+   * que las del préstamo. */
+  if (/(cuanto|cuanta|how much).*(he prestado|preste|have i lent|did i lend)/.test(folded)) return "total-prestado";
+  if (/(cuanto|cuanta|how much).*(devuelto|devuelv|devolvio|paid back|given back|returned)/.test(folded)) return "devuelto";
   if (/(cuanto|how much).*(pagado|he pagado|paid|put toward|aportado)/.test(folded)) return /(este ano|this year)/.test(folded) ? "pagado-anio" : "pagado";
   if (/(cuantas cuotas|how many payments|cuantos pagos|cuantos anos|how many years)/.test(folded)) return "faltan";
   if (/(cual es la cuota|whats the installment|what is the payment|cuanto es la cuota|whats the payment|de cuanto es la cuota)/.test(folded)) return "cuota";
@@ -33321,7 +33328,50 @@ function servirAmbosPrestamos(c: Ctx, forma: string, enAnios = false): BankResul
   const partes = todos.map((t) => servirEstadoPrestamo(c, t, forma, enAnios).verdict);
   return { kind: "answer", family: "deudas", verdict: L(c.lang, `Tienes dos préstamos. ${partes.join(" ")}`, `You have two loans. ${partes.join(" ")}`), pieces: todos.map((t) => ({ label: t.loan.lender, minor: t.e.quedan })), note: null, source: ["central.pagos"], lines: 0 };
 }
+/* EL TOTAL PRESTADO (clase 5): sobre los préstamos
+ * dados del libro (lentTotals): cuánto se dio, cuánto
+ * volvió y cuánto queda, dicho entero. Sin préstamos
+ * dados, la falta honesta. */
+function servirTotalPrestado(c: Ctx): BankResult {
+  const t = lentTotals(c.state, c.today);
+  if (!t.count) return { kind: "answer", family: "deudas", verdict: L(c.lang, "No tienes préstamos dados anotados: no consta que hayas prestado dinero a nadie en tu libro.", "You have no loans given recorded: your book does not show money lent to anyone."), pieces: [], note: null, source: ["cobros.mideben"], lines: 0 };
+  return { kind: "answer", family: "deudas", verdict: L(c.lang, `Has prestado ${c.money(t.lent)} en total: te han devuelto ${c.money(t.paid)} y te quedan ${c.money(t.left)} por cobrar.`, `You have lent ${c.money(t.lent)} in total: ${c.money(t.paid)} has been paid back and ${c.money(t.left)} is still owed to you.`), pieces: [], note: null, source: ["cobros.mideben"], lines: 0 };
+}
+
+/* LO DEVUELTO (clase 5): la devolución vive en los
+ * préstamos dados. Con la persona nombrada y en los
+ * dados, se sirve su devolución; sin persona, el total
+ * devuelto de los dados; si el nombre es un préstamo
+ * que el usuario PAGA, se dice la dirección verdadera
+ * con su cifra, sin invertirla. */
+function servirDevueltoSegun(c: Ctx, folded: string): BankResult | null {
+  const dados = lentOf(c.state).filter((l) => !l.archived);
+  for (const l of dados) {
+    if (new RegExp(`\\b${foldQ(l.person)}\\b`).test(folded)) {
+      const f = lentState(c.state, l, c.today);
+      return { kind: "answer", family: "deudas", verdict: L(c.lang, `${l.person} te ha devuelto ${c.money(f.paid)} de los ${c.money(l.amountMinor)} que le prestaste; te quedan ${c.money(f.left)}.`, `${l.person} has paid you back ${c.money(f.paid)} of the ${c.money(l.amountMinor)} you lent; ${c.money(f.left)} still left.`), pieces: [{ label: l.person, minor: f.left }], note: null, source: ["cobros.mideben"], lines: 0 };
+    }
+  }
+  const ref = prestamoReferente(c, folded);
+  if (ref && ref !== "falta") {
+    const e = ref.e;
+    return { kind: "answer", family: "deudas", verdict: L(c.lang, `Con ${e.lender} el préstamo lo pagas tú: llevas pagados ${c.money(e.pagado)} de ${c.money(e.recibido)} y te quedan ${c.money(e.quedan)}; no es un préstamo que te devuelvan.`, `With ${e.lender} the loan is one you pay: you have paid ${c.money(e.pagado)} of ${c.money(e.recibido)} and ${c.money(e.quedan)} is left; it is not a loan being paid back to you.`), pieces: [], note: null, source: ["central.pagos"], lines: 0 };
+  }
+  if (ref === "falta") return faltaPrestamo(c);
+  if (dados.length) {
+    const t = lentTotals(c.state, c.today);
+    return { kind: "answer", family: "deudas", verdict: L(c.lang, `Te han devuelto ${c.money(t.paid)} de los ${c.money(t.lent)} que has prestado; te quedan ${c.money(t.left)} por cobrar.`, `You have been paid back ${c.money(t.paid)} of the ${c.money(t.lent)} you lent; ${c.money(t.left)} is still owed to you.`), pieces: [], note: null, source: ["cobros.mideben"], lines: 0 };
+  }
+  return null;
+}
+
 function lecEstadoPrestamo(c: Ctx, folded: string): BankResult | null {
+  /* CLASE 5 primero: el total prestado y lo devuelto no
+   * llevan la palabra «préstamo» y viven en otra
+   * estructura; la puerta los sirve antes de su cerca. */
+  const formaPre = formaEstadoPrestamo(folded);
+  if (formaPre === "total-prestado") return servirTotalPrestado(c);
+  if (formaPre === "devuelto") return servirDevueltoSegun(c, folded);
   if (!/\b(prestamo|prestamos|loan|loans)\b/.test(folded)) return null;
   /* ENMIENDA DE CANON (1.3.1028): el interés no es de esta
    * puerta. La pregunta por el interés la sirve la lectura
@@ -33357,6 +33407,11 @@ function lecEstadoPrestamo(c: Ctx, folded: string): BankResult | null {
    * informal, que la casa leía al revés (lo prestado por él). */
   if (ref) {
     if (forma === "quien" && /\b(personal|informal)\b/.test(folded)) return servirEstadoPrestamo(c, ref, forma);
+    /* CLASE 5: el pagado IMPERSONAL («cuánto se ha pagado
+     * del préstamo del carro») no lo sirve la puerta de la
+     * casa y caía en el lector de la categoría, que servía
+     * su cifra por la del préstamo. Esta puerta lo sirve. */
+    if (forma === "pagado" && /\bse ha pagado\b/.test(folded)) return servirEstadoPrestamo(c, ref, forma);
     return null;
   }
   /* Sin referente: solo las formas que la base deja en
@@ -35319,6 +35374,47 @@ function answerBankQuestionInner(
    * La sesión la aplica el llamador con aplicarTurno de la
    * libreta; aquí solo se lee. */
   if (hilo) {
+    /* LA EDAD SE JUZGA AL LEER (corte sucesor, clase 1):
+     * la sesión se expira aquí, con el reloj del contexto
+     * (parseCtx.now), antes de cualquier servicio. La ley
+     * no depende ya del orden del arnés que llama: un
+     * arnés que no invoque alPreguntar a la entrada no
+     * sirve el acto ni una vez tras el hueco, porque el
+     * motor lo juzga al leer. */
+    hilo = alPreguntar(hilo, parseCtx.now);
+    const servirLibreta = (v: { verdict: string; familia: string }): BankResult => {
+      const fuente = v.familia === "deudas" ? "central.pagos" : "central.gastare";
+      return withConvo({ kind: "answer", family: v.familia as BankFamilyId, verdict: v.verdict, pieces: [], note: null, source: [fuente], lines: 0 }, raw);
+    };
+    /* (c2) LA CORRECCIÓN QUE ENMIENDA (corte sucesor,
+     * clase 2): el turno de corrección sirve el acto
+     * enmendado con su eco; aplicarTurno asienta la
+     * enmienda en el sitio. */
+    const enmendado = enmiendaDe(hilo, raw);
+    if (enmendado) {
+      const antes = actoAEnmendar(hilo);
+      if (antes) return servirLibreta(veredictoEnmienda(antes, enmendado, lang));
+    }
+    /* (c3) EL FLUJO DEL BORRADOR (clase 3): con un
+     * borrador en espera de confirmación, el «sí» sirve
+     * el asentado y el «no» sirve el soltado; el dictado
+     * nuevo sirve su turno de confirmación. El asiento y
+     * la suelta los hace aplicarTurno; aquí se sirve la
+     * forma. */
+    if (hilo.esperaConfirmacion && hilo.borrador) {
+      if (esAfirmacion(raw)) return servirLibreta(veredictoAsentado(hilo.borrador, lang));
+      if (esNegacion(raw)) return servirLibreta(veredictoSoltado(hilo.borrador, lang));
+    }
+    /* El turno de confirmación solo abre el flujo cuando
+     * el dictado ABRE la sesión (ultimoTurnoEn nulo: ningún
+     * turno aplicado aún). Un dictado a mitad de cadena no
+     * secuestra el turno: la cascada lo lee como siempre lo
+     * leyó y la libreta lo guarda por aplicarTurno, sin la
+     * espera. Medido en el campo: sin esta cerca, 220 filas
+     * se movían, la mayoría preguntas con forma de dictado
+     * que la casa responde del libro. */
+    const actoNuevo = actoDelDictado(raw);
+    if (actoNuevo && actoNuevo.monto != null && hilo.ultimoTurnoEn === null) return servirLibreta(veredictoConfirmacion(actoNuevo, lang));
     /* (a) Llenar la pregunta pendiente: solo cuando la
      * cola NO se basta a sí misma (preguntada sola no
      * responde) y la pregunta juntada sí responde. Si la
