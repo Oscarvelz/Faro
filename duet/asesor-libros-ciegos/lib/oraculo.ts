@@ -48,8 +48,10 @@ export const MARCAS = {
    * periodo hay cuotas, la respuesta las nombra aparte. La lista de palabras es mía y es piso:
    * otra redacción que las nombre aparte en claro se adjudica por su nombre en el reporte. */
   CUOTAS_APARTE: { id: "CUOTAS_APARTE", ley: "L9", re: /(cuotas?|pagos? de(l| los)? pr[eé]stamos?|abonos? al pr[eé]stamo|loan payments?|installments?|payments? (on|to(ward)?) (the |your )?loans?|debt payments?|pago de deuda)/i },
+  /* Fallo 19: la semana en curso va a medias y se nombra. Lista mía, piso. */
+  SEMANA_A_MEDIAS: { id: "SEMANA_A_MEDIAS", ley: "F19", re: /((esta semana|la semana|this week|current week|the week)[^.;]{0,50}(a medias|en curso|parcial|hasta hoy|sin terminar|partial|in progress|so far|incomplete|isn'?t over|not over)|(a medias|en curso|parcial|partial|in progress|incomplete)[^.;]{0,30}(semana|week)|week-to-date|week so far)/i },
   /* Fallo 11: el mes en que nace el libro, empezado a medias, se nombra. Lista mía, piso. */
-  NACE_A_MEDIAS: { id: "NACE_A_MEDIAS", ley: "F11", re: /((empez|naci|nace|inici|arranc|abri|start|began|begin|open)[^.;]{0,60}(a medias|a mitad|mitad de|partial|mid-?|halfway|part of|on the \d|el \d|july \d|\d+ de julio)|(julio|july|first month|primer mes)[^.;]{0,40}(a medias|parcial|partial|incomplete|incompleto|only from|solo desde|from the \d|desde el \d))/i },
+  NACE_A_MEDIAS: { id: "NACE_A_MEDIAS", ley: "F11", re: /((empez|naci|nace|inici|arranc|abri|start|began|begin|open)[^.;]{0,60}(a medias|a mitad|mitad de|partial|mid-?|halfway|part of|on the \d|el \d|july \d|\d+ de julio)|(julio|july|first month|primer mes|first week|primera semana)[^.;]{0,40}(a medias|parcial|partial|incomplete|incompleto|only from|solo desde|from the \d|desde el \d))/i },
 } satisfies Record<string, Marca>;
 
 export type Filtro = {
@@ -121,7 +123,7 @@ export function oraculo(L: Libro) {
     H1: "H1 (dirimido como L9 el 2026-12-24: «gasté» no cuenta las cuotas)",
     H22: "H22 (dirimido como fallo 12: «lo que sobró» resta las cuotas)",
     H2: "H2 (dirimido como fallo 14: lo cobrado de un préstamo dado no es ingreso)",
-    H23: "H23 «lo que me queda» o «lo que sobró»: ¿cuenta lo cobrado de un préstamo dado?",
+    H23: "H23 (dirimido como fallo 18: lo cobrado cuenta en «lo que me queda» una vez cobrado)",
     H14: "H14 el mes en que nace el libro, empezado a mitad: ¿cuenta como mes transcurrido en el promedio?",
     H16: "H16 lo que el compañero devuelve de su parte de la renta: ¿es ingreso?",
     /** Gastos. Con categoría: L3 (lo sin categoría del periodo se nombra aparte). Sin filtro de qué: hueco de los pagos de préstamo. */
@@ -238,11 +240,11 @@ export function oraculo(L: Libro) {
       // Dirimido por la casa (17:33): suelta o atada, la línea no es ingreso; suelta, cuenta una vez en el saldo.
       const reembR = (f.fuente || f.conc || f.persona) ? [] : sel(["ingreso"], f).filter((h) => h.fuente === "reembolso");
       if (reembR.length) { const r = suma(reembR).find((v) => v.cur === L.display)?.minor ?? 0; for (const v of vals) v.minor += r; }
-      // Fallo 14 dice que lo cobrado no es ingreso; no dice si cuenta en «lo que me queda». Hueco H23:
-      // dejo las dos lecturas.
+      // Fallo 18 (H23 cerrado): lo cobrado de un préstamo dado cuenta en «lo que me queda» una vez
+      // cobrado, porque entra al saldo; lo que aún le deben no cuenta.
       const huecoC: string[] = [];
       const cobrosR = (f.fuente || f.conc || f.persona) ? [] : sel(["cobro"], f);
-      if (cobrosR.length) { const c = suma(cobrosR).find((v) => v.cur === L.display)?.minor ?? 0; vals.push(...vals.map((v) => ({ minor: v.minor + c, cur: v.cur }))); huecoC.push(api.H23); }
+      if (cobrosR.length) { const c = suma(cobrosR).find((v) => v.cur === L.display)?.minor ?? 0; for (const v of vals) v.minor += c; }
       const huecos = [...((ki as { huecos?: string[] }).huecos ?? []), ...((kg as { huecos?: string[] }).huecos ?? []), ...huecoC];
       return { t: "monto", vals, ...(huecos.length ? { huecos } : {}) };
     },
@@ -303,6 +305,18 @@ export function oraculo(L: Libro) {
       if (conCuotas) marcas.push(MARCAS.CUOTAS_APARTE);
       if (ops.includes("gasto") && f.cat && sel(["gasto"], { meses: dentro, sincat: true }).length) marcas.push(MARCAS.SIN_CATEGORIA);
       return { t: "monto", vals: tot, ...(marcas.length ? { marcas } : {}), ...(huecos.length ? { huecos } : {}), ...(conCuotas ? { falsos: { vals: falsosP, nota: "L9: el promedio cuenta las cuotas de préstamo como gasto" } } : falsosR.length ? { falsos: { vals: falsosR, nota: conReemb ? "fallo 10/14: el promedio cuenta como ingreso lo que no lo es" : "fallo 14: el promedio cuenta como ingreso lo cobrado de un préstamo dado" } } : {}) };
+    },
+    /** Fallo 19: el promedio semanal divide entre las semanas del periodo dentro de la cobertura,
+     *  de domingo a sábado (fallo 15); la semana en curso y la del nacimiento del libro cuentan como
+     *  transcurridas, en el numerador y en el divisor, y la respuesta nombra que van a medias. */
+    promedioSemanal(ops: Hecho["op"][], f: Filtro): Clave {
+      const dom = (iso: string) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - d.getUTCDay()); return d; };
+      const a = dom(L.inicio), b = dom(hoy);
+      const semanas = Math.round((b.getTime() - a.getTime()) / (7 * 864e5)) + 1;
+      const tot = suma(sel(ops, f)).map((v) => ({ minor: Math.round(v.minor / semanas), cur: v.cur }));
+      const marcas: Marca[] = [MARCAS.SEMANA_A_MEDIAS];
+      if (new Date(L.inicio + "T12:00:00Z").getUTCDay() !== 0) marcas.push(MARCAS.NACE_A_MEDIAS);
+      return { t: "monto", vals: tot, marcas };
     },
     N(ops: Hecho["op"][], f: Filtro): Clave { return { t: "conteo", n: [sel(ops, f).length] }; },
     ultima(ops: Hecho["op"][], f: Filtro): Clave { const hs = sel(ops, f); return hs.length ? { t: "fecha", iso: [hs.map((h) => h.d).sort().pop()!] } : { t: "cero" }; },

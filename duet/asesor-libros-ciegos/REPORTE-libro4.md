@@ -152,3 +152,13 @@ Bases asentadas en casa (17:33): libro 3, 238 bien y 155 falsos; libro 4, 216 bi
 - **Fallo 13**: no hay líneas con categoría y sin subcategoría. **Fallo 16**: no hay preguntas de ganancia del negocio.
 - **Fallo 15**: las 4 preguntas de semana son promedios semanales y siguen sin puntuar: el fallo fija que la semana empieza el domingo, pero no cómo se promedia por semana.
 - **Convención 1 ampliada**: sin cambio, por la misma razón que en el libro 3.
+
+
+## Rejuicio con los fallos 17 a 19 (2026-12-24, 17:41)
+
+**Falsos y aciertos no se mueven en el libro 4: siguen 166 y 216**, igual que la base de casa. Mismas respuestas, verificadas fila por fila.
+
+- **Fallo 19**: las 4 preguntas de promedio semanal pasan de no puntuadas a puntuadas. Clave: lo de la plataforma desde el inicio entre 23 semanas de domingo a sábado (del 19 de julio a la semana en curso) = **US$451.61**; la gasolina = **US$41.93**; la respuesta debe nombrar que la semana en curso y la del nacimiento del libro van a medias (lista de palabras mía, piso). **0 de 4**: 3 silencios y 1 OTRA («cuanto gasto en promedio en gasolina por semana» → el promedio mensual general, US$2,263.18). Cuentas: OTRA 276, SILENCIO 278, NO_PUNTUADA 14.
+- **Fallo 18** (H23 cerrado): «lo que me queda» suma lo cobrado de Jaylen una vez cobrado. Cambian las claves de 3 filas; ninguna cambia de clase.
+- **Fallo 17**: el libro no tiene un «sí» escrito que conteste una confirmación pendiente.
+- La renta devuelta dictada («Marco paid me his half of rent, 700»): la libreta la arma como pago que sale, falso dictado atado o suelto. No cambia.

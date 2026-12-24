@@ -37,7 +37,7 @@ export const P08: Perfil = { id: "p08", nombre: "Danny planeando", lente: "prome
   [["how much did i make nov 1 to nov 24", O.I({ desde: "2026-11-01", hasta: "2026-11-24" }), "C1"]],
   [["how much did drivenow pay in august and september together", O.I({ meses: [ago, sep], fuente: "plataforma" }), "C0"]],
   [["how much did i spend in august and september together", O.G({ meses: [ago, sep] }), "C0"]],
-  [["cuanto gasto en promedio en gasolina por semana", O.hueco("promedio semanal sin ley"), "C1"]],
+  [["cuanto gasto en promedio en gasolina por semana", O.promedioSemanal(["gasto"], { cat: "f-transporte/f.transporte.gasolina" }), "C1"]],
   [["how much does gas cost per fill up on average", O.M(Math.round(O.sel(["gasto"], { conc: "Shell" }).reduce((a, h) => a + Math.round(h.m * 100), 0) / 18)), "C1"]],
   [["average drivenow payout", O.M(Math.round(1038700 / 17)), "C1"]],
   [["how much do i spend on fixed stuff, rent insurance phone, per month", O.M(140000 + 16500 + 5500), "C1"]],

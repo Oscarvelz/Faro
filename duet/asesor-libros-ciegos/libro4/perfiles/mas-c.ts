@@ -48,7 +48,7 @@ export const MAS08: Turno[][] = [
   [["promedio de comida afuera los ultimos tres meses", O.promedio(["gasto"], { cat: "v-entretenimiento/v.entretenimiento.restaurantes" }, U3), "C1"]],
   [["how much did i spend on gas sept to nov", O.G({ meses: [sep, oct, nov], conc: "Shell" }), "C1"]],
   [["how much did i make sept to nov", O.I({ meses: [sep, oct, nov] }), "C1"]],
-  [["average weekly gas", O.hueco("promedio semanal sin ley"), "C1"]],
+  [["average weekly gas", O.promedioSemanal(["gasto"], { cat: "f-transporte/f.transporte.gasolina" }), "C1"]],
   [["how much did i spend on the car in q4, gas and repairs", O.G({ meses: [oct, nov, dic], conc: /^(Shell gas|Brake job|Alternator|New tires)$/ }), "C1"]],
   [["average remittance per month since august", O.promedio(["gasto"], { persona: "Mom" }, [ago, sep, oct, nov, dic]), "C1"]],
   [["how much did i spend on food, groceries and eating out, the last three months", O.G({ meses: U3, conc: /^(H-E-B|Whataburger|Pappasito's|Taco Cabana)$/ }), "C1"]],

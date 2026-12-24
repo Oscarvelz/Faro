@@ -132,3 +132,12 @@ Bases asentadas en casa (17:33): libro 3, 238 bien y 155 falsos; libro 4, 216 bi
 - **Fallo 15**: la única pregunta de semana («¿cuánto saqué la semana pasada?») es una consulta de L1, sin cifra. Nada se mueve.
 - **Fallo 16**: la única pregunta de ganancia del negocio («¿Cuánto gané en neto con las rosquillas en noviembre, quitando la harina?») nombra ella misma la resta; la harina no está atada al negocio en el libro. Dejé la clave en la resta que pide la persona (C$1,310). El Asesor contesta «entraron C$0 en Harina y manteca», falso con cualquier lectura. Nada se mueve.
 - **Convención 1 ampliada**: una cifra distinta de cero y cierta para el mes ya la contaba OTRA por el catálogo; las que quedan en FALSO no son ciertas ni para el mes. Nada se mueve.
+
+
+## Rejuicio con los fallos 17 a 19 (2026-12-24, 17:41)
+
+**Nada se mueve en el libro 3: siguen 157 falsos y 238 aciertos**, igual que la base de casa. Mismas respuestas, verificadas fila por fila.
+
+- **Fallo 17**: el libro no tiene un «sí» escrito que conteste una confirmación pendiente.
+- **Fallo 18** (H23 cerrado): «lo que me queda» suma lo cobrado de Kevin una vez cobrado. Las claves de 11 filas cambian de cifra; ninguna cambia de clase.
+- **Fallo 19**: el libro no tiene promedios semanales.

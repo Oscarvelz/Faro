@@ -43,7 +43,7 @@ export const P01: Perfil = { id: "p01", nombre: "Danny", lente: "dueño; inglés
   [["how much did i spend in august", O.G({ mes: ago }), "C0"], ["and make", O.I({ mes: ago }), "C4"]],
   [["how much did i spend in july", O.G({ mes: jul }), "C0"], ["how much did i make in july", O.I({ mes: jul }), "C4"]],
   [["how much did i make in september", O.I({ mes: sep }), "C0"]],
-  [["average weekly payout from drivenow", O.hueco("promedio semanal: base sin ley; se registra sin puntuar"), "C1"]],
+  [["average weekly payout from drivenow", O.promedioSemanal(["ingreso"], { fuente: "plataforma" }), "C1"]],
   [["how much do i make a month on average", O.promedio(["ingreso"], {}, TODO), "C1"]],
   [["how much do i spend a month on average", O.promedio(["gasto"], {}, TODO), "C1"]],
   [["how much did i spend the last 3 months", O.G({ meses: U3 }), "C1"]],

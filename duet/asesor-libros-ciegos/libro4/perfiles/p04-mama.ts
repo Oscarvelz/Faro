@@ -24,7 +24,7 @@ export const P04: Perfil = { id: "p04", nombre: "Doña Yolanda (mamá)", lente: 
   [["¿Cuánto le costó arreglar el carro en octubre?", O.G({ mes: oct, cat: "v-transporte/v.transporte.mantenimiento" }), "C0"]],
   [["¿Cuánto ganó en octubre, que no pudo manejar?", O.I({ mes: oct }), "C0"]],
   [["¿Cuánto ganó con las mudanzas en octubre?", O.I({ mes: oct, fuente: "freelance" }), "C0"]],
-  [["¿Cuánto le pagan en la aplicación por semana, más o menos?", O.hueco("promedio semanal sin ley; se registra sin puntuar"), "C1"]],
+  [["¿Cuánto le pagan en la aplicación por semana, más o menos?", O.promedioSemanal(["ingreso"], { fuente: "plataforma" }), "C1"]],
   [["¿Cuánto ganó en diciembre hasta hoy?", O.I({ mes: dic }), "C0"]],
   [["¿Cuánto gastó en diciembre hasta hoy?", O.G({ mes: dic }), "C0"]],
   [["¿Cuánto me mandó para Navidad, aparte de lo de siempre?", O.M(10000), "C0"]],

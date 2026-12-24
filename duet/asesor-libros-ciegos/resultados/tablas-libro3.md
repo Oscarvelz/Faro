@@ -54,7 +54,6 @@
 - H11: 2 filas
 - H12: 10 filas
 - H13: 2 filas
-- H23: 4 filas
 
 ## Marca de ley que faltó (filas MARCA)
 
