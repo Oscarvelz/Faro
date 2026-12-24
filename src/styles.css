@@ -2335,6 +2335,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, .app-frame *::-webkit-scrollba
    skip [inert] or .is-face-away. Older WebViews fall back to display: none. */
 .is-face-away { display: none; }
 @supports (content-visibility: hidden) { .is-face-away { display: block; content-visibility: hidden; } }
+/* A card below the screen waits a few frames to be drawn (late-cards.ts). Lost once in 1.3.1040; scripts/velocidad.test.mjs guards it. */
+[data-late] { content-visibility: hidden; contain-intrinsic-block-size: var(--late-h, 360px); }
 
 /* Brand mark: a warm lamp, still. Its breathing, glow pulse, beam sweep
    and name shimmer ran forever on every screen and were frozen on
@@ -2353,6 +2355,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, .app-frame *::-webkit-scrollba
 /* The shimmer lasts 3.08s of every 14s. It is only an animation while it moves (brand-flourish.ts sets data-shine): as an
    infinite one it asked the main thread for a new frame all day long, since background-position cannot run on the compositor. */
 .brand-word[data-shine] { animation: word-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) both 0.15s, word-shine 3.08s ease-in-out 1; }
+/* A scroll that starts while it shines holds it still: it repaints on the main thread. brand-flourish.ts ends it when it ends. */
+html[data-scrolling] .brand-word[data-shine] { animation-play-state: running, paused; }
 @keyframes lamp-in { from { opacity: 0; transform: translateY(5px) scale(0.92); } to { opacity: 1; transform: none; } }
 @keyframes word-in { from { opacity: 0; letter-spacing: 0.02em; filter: blur(3px); } to { opacity: 1; filter: none; } }
 @keyframes lamp-breathe { 0%, 100% { opacity: 0.88; } 50% { opacity: 1; } }
@@ -2597,12 +2601,14 @@ html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-t
   opacity: .75;
 }
 html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"]) .desk-bar::after {
-  content: ""; position: absolute; z-index: 0; inset: 0; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(100deg, transparent 40%, rgb(255 255 255 / .75) 50%, transparent 60%) no-repeat;
-  background-size: 250% 100%; background-position: 160% 0;
+  content: ""; position: absolute; z-index: 0; inset: 0 auto 0 0; width: 250%; pointer-events: none;
+  background: linear-gradient(100deg, transparent 40%, rgb(255 255 255 / .75) 50%, transparent 60%);
+  transform: translateX(-96%);
   animation: day-sheen 9s ease-in-out 2.5s infinite;
 }
-@keyframes day-sheen { 0%, 72% { background-position: 160% 0; } 100% { background-position: -60% 0; } }
+/* The light crosses by moving its layer (compositor), not its background: that repainted the bar 60 times a second all day,
+   even during the 72% of the cycle in which nothing shows. Same path: 160% → -60% of a 250% background. */
+@keyframes day-sheen { 0%, 72% { transform: translateX(-96%); } 100% { transform: translateX(36%); } }
 html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"]) .desk-bar > * { position: relative; z-index: 1; }
 html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"]) .desk-bar > :not(:first-child) {
   padding-left: 12px; border-left: 1px solid color-mix(in oklab, var(--fg) 9%, transparent);
