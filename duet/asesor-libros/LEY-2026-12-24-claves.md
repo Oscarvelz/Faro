@@ -37,3 +37,18 @@ Total: libro 1, 45 claves cambian y 31 se confirman; libro 2, 44 cambian (39 por
 
 Rejuicio de la salida de 1.3.1040 con estas claves (sin correr el motor): libro 1 601 → **592** (9 promedios sin el aviso);
 libro 2 635 → **628** (6 sin el aviso, 1 que ahora da una cifra de otra pregunta). Falsos sin cambio: 55 y 48.
+
+## El aviso del promedio (Oscar, 16:16 UTC)
+La lista queda, con dos precisiones de la casa, ya en el juez:
+1. La palabra cuenta solo atada al mes en curso (misma frase que «este mes», «this month», «mes en curso», «current month»); «pago parcial» no cuenta.
+2. La lista es piso: otra redacción que lo diga en claro se adjudica por su nombre en `ajustes-aviso.json`, que solo aplica si la salida es idéntica.
+
+Adjudicaciones por nombre sobre la salida de 1.3.1040 (9):
+- 6 del libro 1 (P03-054, 057, 060, 063, 080, 086): «… medido sobre 3 meses anotados, no solo este. **Este mes van** C$…». Cuentan como aviso:
+  «este mes van» es la forma española de «so far this month». Es la adjudicación más abierta al veto de la casa.
+- 3 que daban el gasto de este mes, no un promedio, con una cifra igual al promedio porque el monto es fijo (libro 1 P03-045; libro 2 P05-005, P05-079):
+  pasan de SIN_AVISO a CIFRA_AJENA. No cambian el conteo de bien.
+- Sin aviso quedan: «measured over 4 recorded months» y «medido sobre 3 meses anotados» sin decir que este mes va a medias.
+
+Rejuicio de la salida de 1.3.1040 (sin correr el motor): libro 1 592 → **598**; libro 2 **628** sin cambio. Falsos sin cambio: 55 y 48.
+La regla atada al mes no movió ningún turno en esta salida: ninguna respuesta de promedio usaba una palabra de la lista.

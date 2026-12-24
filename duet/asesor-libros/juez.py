@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """juez.py — juzga cada turno contra la verdad plantada. Escrito por Claude el 2026-12-24.
-Uso: python3 juez.py <preguntas.json> <salida.jsonl> <juicio.json> <tablas.md> [libro.json]
+Uso: python3 juez.py <preguntas.json> <salida.jsonl> <juicio.json> <tablas.md> [libro.json] [ajustes-aviso.json]
 Con el libro (juez v2), una cifra equivocada se separa en AJENA (cierta de otra pregunta) o FALSA (cierta de nada).
 
 Una clase por turno, con definición visible:
@@ -20,6 +20,10 @@ Una clase por turno, con definición visible:
  punto 3: tras anotar y confirmar, la categoría cuenta solo lo suyo. Si el borrador asentado quedó en la categoría
    preguntada, la clave es antes + monto; si quedó sin categoría, la clave es lo de antes y la respuesta debe nombrar
    aparte el monto sin categoría (si no lo nombra: SIN_AVISO); si quedó en otra categoría o no se asentó, lo de antes.
+ punto 5 (aviso, Oscar 16:16): la palabra del aviso cuenta solo atada al mes en curso (en la misma frase que «este mes»,
+   «this month», «mes en curso», «current month»); suelta en otro sentido («pago parcial») no cuenta. La lista es piso: otra
+   redacción que lo diga en claro se adjudica por su nombre en `ajustes-aviso.json` (id:turno → clase y motivo; solo aplica
+   si la salida es idéntica a la adjudicada).
  punto 6: ante un préstamo sin persona, la consulta debe preguntar a quién se le debe; otra pregunta = CONSULTA.
  Filas con «hueco» (la ley aún no decide): se juzgan con la clave de siempre y se cuentan aparte en las tablas.
  RESPONDE      contesta como pregunta lo que era una orden de escribir (el movimiento se pierde).
@@ -49,6 +53,14 @@ def dinero(t, f):
     for p in f.get("piezas") or []:
         m = re.search(r"(-?[\d.]+)$", p); vs += [abs(float(m.group(1)))] if m else []
     return vs
+AJ = json.load(open(sys.argv[6], encoding="utf-8")) if len(sys.argv) > 6 else {}
+MES_RE = r"(?:este mes|esta mes|mes en curso|this month|current month|month so far|el mes)"
+def aviso_mes(av, t):
+    """El aviso del punto 5: una palabra de la lista en la misma frase que el mes en curso; «pago parcial» no cuenta."""
+    for frase in re.split(r"[.;:!?\n]|—", (t or "").lower()):
+        if re.search(r"pagos? parcial", frase): frase = re.sub(r"pagos? parcial(?:es)?", "", frase)
+        if any(w in frase for w in av) and (re.search(MES_RE, frase) or "mes en curso" in frase or "current month" in frase): return True
+    return False
 def mala_cifra(t, f):
     if CONOC and any(abs(v - c) <= 0.02 for v in dinero(t, f) for c in CONOC): return "CIFRA_AJENA"
     return "CIFRA_FALSA"
@@ -95,7 +107,8 @@ def juzga(f, e):
             if cif:
                 if all(grupo_ok(g, t, f, ns) for g in cif):
                     if any(n for n in ns for v in e.get("nocif", []) if abs(n - v) <= 0.02): return "CIFRA_FALSA"
-                    if aviso and not grupo_ok(aviso, t, f, ns if isinstance(aviso[0], (int, float)) else []): return "SIN_AVISO"
+                    if aviso and e.get("aviso_mes") and not aviso_mes(aviso, t): return "SIN_AVISO"
+                    if aviso and not e.get("aviso_mes") and not grupo_ok(aviso, t, f, ns if isinstance(aviso[0], (int, float)) else []): return "SIN_AVISO"
                     return "BIEN"
                 if e.get("txt"): return "CIFRA_FALSA" if any(abs(n - v) <= 0.02 for n in ns for v in e.get("nocif", [])) else "DESVIO"
                 if CONOC and NOENC.search(t): return "NOENCONTRO"
@@ -184,9 +197,14 @@ for f in filas:
     s = sondas[f["id"]]; e = s["turns"][f["turno"] - 1]["e"]
     c = juzga(f, e)
     if c == "TOQUE": continue
+    aj = AJ.get(f"{f['id']}:{f['turno']}")
+    motivo_aj = None
+    if aj:
+        if (f.get("veredicto") or "") == aj["salida"]: c, motivo_aj = aj["clase"], aj["motivo"]
+        else: motivo_aj = "ajuste no aplica: la salida cambió"
     g = "bien" if c == "BIEN" else ("consulta" if c in CONS else "mal")
     out.append(dict(id=f["id"], turno=f["turno"], perfil=s["perfil"], ter=e["ter"], lang=e.get("lang"), est=e.get("est"), tipo=e["tipo"], clase=c, grupo=g,
-                    falsa=c in FALSAS, ley=e.get("ley"), hueco=e.get("hueco"), t=f["t"], etapa=f.get("etapa"), familia=f.get("familia"),
+                    falsa=c in FALSAS, ley=e.get("ley"), hueco=e.get("hueco"), ajuste=motivo_aj, t=f["t"], etapa=f.get("etapa"), familia=f.get("familia"),
                     esperado=e.get("cif") or e.get("b") or e.get("edita") or e.get("fam"),
                     salida=(f.get("veredicto") or f.get("pregunta") or f.get("texto") or json.dumps(f.get("borradores") or f.get("orden") or f.get("programas") or f.get("kind"), ensure_ascii=False))[:300]))
 json.dump(out, open(J, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

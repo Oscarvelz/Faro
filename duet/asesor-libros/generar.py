@@ -210,8 +210,7 @@ def i_promedio(lang, rng):
     t = rng.choice(L(lang, [f"¿Cuánto gasto en promedio en {w} al mes?", f"promedio de {w}"], [f"What's my average monthly spending on {w}?", f"average {w} per month"], [f"cuanto es mi average en {w}"]))
     # ley del 24 dic, punto 5: meses del periodo transcurridos dentro de la cobertura, con los de cero gasto
     return [(t, E("responde", "B2", fam=["promedio", "historia", "deriva"], cif=[al], ley="ley 2026-12-24 punto 5 (15:57)",
-                  aviso=["a medias", "en curso", "parcial", "partial", "in progress", "so far", "hasta hoy"],
-                  hueco="punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía")) ]
+                  aviso=["a medias", "en curso", "parcial", "partial", "in progress", "so far", "hasta hoy"], aviso_mes=True)) ]  # lista: piso (Oscar 16:16)
 def i_findemes(lang, rng):
     t = rng.choice(L(lang, ["¿Cómo voy a terminar el mes?", "cómo cierro el mes", "cuándo se me acaba la plata", "cuánto voy a tener a fin de año"], ["How will I end the month?", "when will i run out of money", "will i make it to the end of the month"], ["como voy a end the month", "when se me acaba la plata"]))
     return [(t, E("responde", "B3", fam=["proyeccion", "futuro", "total", "left", "seguro", "factibilidad", "sintesis"]))]

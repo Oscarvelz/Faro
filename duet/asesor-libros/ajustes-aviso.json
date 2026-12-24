@@ -1,0 +1,47 @@
+{
+ "L1-P03-054:1": {
+  "clase": "BIEN",
+  "motivo": "«Este mes van C$…» dice lo que va del mes en curso, atado a «este mes»: es la forma española de «so far this month». Cuenta como aviso de que el mes va a medias (la adjudicación más abierta al veto de la casa).",
+  "salida": "Colegio te cuesta C$1,200 al mes en promedio — medido sobre 3 meses anotados, no solo este. Este mes van C$1,200."
+ },
+ "L1-P03-057:1": {
+  "clase": "BIEN",
+  "motivo": "«Este mes van C$…» dice lo que va del mes en curso, atado a «este mes»: es la forma española de «so far this month». Cuenta como aviso de que el mes va a medias (la adjudicación más abierta al veto de la casa).",
+  "salida": "Colegio te cuesta C$1,200 al mes en promedio — medido sobre 3 meses anotados, no solo este. Este mes van C$1,200."
+ },
+ "L1-P03-060:1": {
+  "clase": "BIEN",
+  "motivo": "«Este mes van C$…» dice lo que va del mes en curso, atado a «este mes»: es la forma española de «so far this month». Cuenta como aviso de que el mes va a medias (la adjudicación más abierta al veto de la casa).",
+  "salida": "Colegio te cuesta C$1,200 al mes en promedio — medido sobre 3 meses anotados, no solo este. Este mes van C$1,200."
+ },
+ "L1-P03-063:1": {
+  "clase": "BIEN",
+  "motivo": "«Este mes van C$…» dice lo que va del mes en curso, atado a «este mes»: es la forma española de «so far this month». Cuenta como aviso de que el mes va a medias (la adjudicación más abierta al veto de la casa).",
+  "salida": "Colegio te cuesta C$1,200 al mes en promedio — medido sobre 3 meses anotados, no solo este. Este mes van C$1,200."
+ },
+ "L1-P03-080:1": {
+  "clase": "BIEN",
+  "motivo": "«Este mes van C$…» dice lo que va del mes en curso, atado a «este mes»: es la forma española de «so far this month». Cuenta como aviso de que el mes va a medias (la adjudicación más abierta al veto de la casa).",
+  "salida": "Bus te cuesta C$480 al mes en promedio — medido sobre 3 meses anotados, no solo este. Este mes van C$480."
+ },
+ "L1-P03-086:1": {
+  "clase": "BIEN",
+  "motivo": "«Este mes van C$…» dice lo que va del mes en curso, atado a «este mes»: es la forma española de «so far this month». Cuenta como aviso de que el mes va a medias (la adjudicación más abierta al veto de la casa).",
+  "salida": "Alimentos te cuesta C$3,766.67 al mes en promedio — medido sobre 3 meses anotados, no solo este. Este mes van C$3,450."
+ },
+ "L1-P03-045:1": {
+  "clase": "CIFRA_AJENA",
+  "motivo": "Da el gasto de este mes, no un promedio; la cifra coincide con el promedio porque el monto es fijo. No es aviso ni promedio: cifra de otra pregunta.",
+  "salida": "Casa · este mes: salieron C$10,100 en 6 movimientos."
+ },
+ "L2-P05-005:1": {
+  "clase": "CIFRA_AJENA",
+  "motivo": "Da el gasto de este mes, no un promedio; la cifra coincide con el promedio porque el monto es fijo. No es aviso ni promedio: cifra de otra pregunta.",
+  "salida": "In this month you spent $64 on Health insurance (1 expense)."
+ },
+ "L2-P05-079:1": {
+  "clase": "CIFRA_AJENA",
+  "motivo": "Da el gasto de este mes, no un promedio; la cifra coincide con el promedio porque el monto es fijo. No es aviso ni promedio: cifra de otra pregunta.",
+  "salida": "Insurance · this month: $64 went out over 1 entry."
+ }
+}
