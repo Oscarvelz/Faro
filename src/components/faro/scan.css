@@ -275,12 +275,21 @@ img.scn-mk { object-fit: cover; }
 /* La bandeja (Ola 1): la tarjeta de Central y su hoja — la misma materia
    de las tarjetas de la casa, con el acento de la familia de captura. */
 .tray-card {
-  --scn: #72b4b2; display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 10px; padding: 10px 12px; border-radius: 16px;
+  /* SUBIDA EN DOS TOQUES (Oscar, 2026-12-24, en el paquete de la
+     caja de Presupuestos): cuando la bitácora aparece encima, el
+     hueco entre ella y la Bandeja se veía demasiado ancho; la
+     ventana sube de 10 a -3 para que el hueco no se lea tan ancho. */
+  --scn: #72b4b2; display: flex; align-items: center; gap: 10px; width: 100%; margin-top: -3px; padding: 10px 12px; border-radius: 16px;
   background: color-mix(in oklab, var(--fg) 4%, var(--surface)); border: 1px solid color-mix(in oklab, var(--scn) 35%, var(--line));
   color: var(--fg); font: inherit; text-align: left; cursor: pointer; transition: transform .12s, background-color .15s;
 }
 .tray-card:active { transform: scale(.99); }
-.tray-ic { flex: none; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: color-mix(in oklab, var(--scn) 16%, transparent); color: var(--scn); }
+/* LA PLACA ALARGADA, COMO SUS HERMANAS (Oscar, 2026-12-24): la de
+   Bandeja era la única placa cuadrada de la familia; se alarga como
+   la de Tus cuentas (38 × 48) y la de Presupuestos (38, estirada al
+   par título y estado): 38 de ancho y estirada a la altura de su
+   par de textos. */
+.tray-ic { flex: none; align-self: stretch; width: 38px; height: auto; border-radius: 11px; display: grid; place-items: center; background: color-mix(in oklab, var(--scn) 16%, transparent); color: var(--scn); }
 .tray-ic svg { width: 18px; height: 18px; }
 .tray-txt { flex: 1 1 auto; min-width: 0; display: grid; gap: 1px; }
 .tray-txt strong { font-size: min(.95rem, 4.4cqi); font-weight: 620; }

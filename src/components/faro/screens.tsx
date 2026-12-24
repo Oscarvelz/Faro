@@ -4585,14 +4585,11 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
           </div>
           </div>
         ) : null}
-        {/* LA CHIP BAJO TUS CUENTAS (Oscar, 2026-12-23): la chip de
-            Presupuestos va DEBAJO de Tus cuentas: Tus cuentas es de
-            la familia de Ahorros y se queda con los suyos; la chip
-            no se interpone en medio. (Sustituye al asiento del
-            rediseño del 2026-12-05, que la ponía encima de Tus
-            cuentas.) En el modo de enfoque de Ahorros no se monta:
-            su casa es la vista entera. */}
-        {!focus ? <BudgetsChip /> : null}
+        {/* LA CHIP YA NO VIVE AQUÍ (Oscar, 2026-12-24): la chip de
+            Presupuestos salió de la banda de Ahorros — tiene su
+            propia caja, justo debajo de esta banda, que no depende
+            de la de ahorros. Su asiento viejo (bajo Tus cuentas,
+            del 2026-12-23) queda sustituido por esta salida. */}
         {focus === "save" && has("vault.monthly-setaside") ? (
           <div className="vault-block" style={{ order: blockAt("flow") }}>
             {vaultSort ? blockArrows("flow") : null}
@@ -4703,6 +4700,19 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
           </div>
         ) : null}
       </section>
+      {/* LA CAJA PROPIA DE PRESUPUESTOS (Oscar, 2026-12-24): «la caja
+          de ahorros no debe incluir también a presupuestos…
+          presupuestos tiene su propia caja, que no depende de la
+          caja de ahorros». La chip vive ahora en su banda, con su
+          ámbito ámbar, en el mismo sitio de la columna donde la
+          banda de Ahorros la dejaba: justo debajo de ella. En los
+          modos de enfoque no se monta, como antes: su casa es la
+          vista entera. */}
+      {!focus ? (
+        <section className="bud-box" data-anchor="desk-budgets" aria-label={t("desk.budgets")}>
+          <BudgetsChip />
+        </section>
+      ) : null}
       {/* 1.3.122 tablet: the Asesor for whatever Central has picked (a card, an open pocket), else the month. */}
       {!focus && tabletOneAA && has("area.bars-6m") ? <AreaAdvisor area={deskArea} label={deskArea === "subs" ? (lang === "en" ? "Payments" : "Pagos") : undefined} onLeave={() => { lensReturn = lens === "all" ? null : { depth, lens }; }} /> : null}
       {/* 1.3.542 (Oscar, con fotos): sin ficha encendida, la lista de los

@@ -261,10 +261,22 @@
      ARRIBA (el mismo día): el margen con su hermana baja de 6
      a 4, tras el 12 → 6 del 2026-12-23. Un pelín, no un salto. */
   margin-top: 4px;
-  background: linear-gradient(180deg, color-mix(in oklab, white 12%, var(--surface)), var(--surface) 84px);
-  border: 1px solid color-mix(in oklab, white 30%, var(--line));
+  /* EL GRIS FUERA DEL CRISTAL (Oscar, 2026-12-24): el acabado de
+     cristal de esta ficha llevaba blanco — el velo de arriba al 12
+     y la luz del borde al 46 — y ese blanco se leía como una línea
+     GRIS pegada bajo el marco ámbar. «El gris es el problema con
+     el acabado de cristal.» El cristal de la ficha se queda, pero
+     su luz es de su familia: el velo y la luz del borde van en
+     ámbar, y el ámbar queda como el único protagonista. */
+  background: linear-gradient(180deg, color-mix(in oklab, var(--bud) 9%, var(--surface)), var(--surface) 84px);
+  /* EL MARCO LLEVA ÁMBAR (Oscar, 2026-12-24, en Inspiration): la
+     línea de la ficha es el ámbar de la pieza que él aprobó y
+     mandó traer de vuelta, medido contra su imagen (mediana
+     173/133/74): la mezcla al 70 da esa misma mediana en la foto
+     del banco. */
+  border: 1px solid color-mix(in oklab, var(--bud) 70%, var(--line));
   border-radius: 14px;
-  box-shadow: inset 0 1px 0 color-mix(in oklab, white 46%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--bud) 38%, transparent);
   overflow: hidden;
 }
 /* La cabeza de la chip en dos capas (Oscar, 2026-12-20): el botón
@@ -317,6 +329,14 @@
  * var(--bud) sin que la variable la alcanzara — la nota salía
  * sin borde y, al teñir su fondo con el mismo ámbar, sin fondo.
  * La variable se declara aquí para que madre e hija la compartan. */
+/* LA CAJA PROPIA DE PRESUPUESTOS (Oscar, 2026-12-24): la banda que
+   envuelve a la chip, hermana de la de Ahorros y no su inquilina —
+   la misma caja de la casa (su rejilla, su relleno, su radio) con el
+   ámbito ámbar de su familia en el borde. Traída de vuelta tal como
+   se le dio, por su palabra del mismo día: «quiero el diseño que ya
+   me diste con la caja separada de la caja de ahorros… solo tráelo
+   de vuelta». */
+.bud-box { display: grid; gap: 10px; margin-top: -4px; padding: 22px 12px; border-radius: 18px; border: 1px solid color-mix(in oklab, var(--bud) 42%, var(--line)); background: var(--surface); overflow: hidden; }
 .bud-chip-wrap { position: relative; --bud: #e8a33d; }
 
 /* CON UN SOLO PRESUPUESTO, la cabeza enseña solo su cifra, sin la
@@ -471,12 +491,25 @@
    flujo, debajo de la ficha y con su margen: la banda la
    contiene entera y entre su caja y el fin de la banda queda
    el pequeño gap que él pidió, en los dos estados. */
-.bud-add-pop { position: relative; margin: 10px 8px 0; z-index: 8; background: linear-gradient(var(--surface, var(--panel, #10161a)), var(--surface, var(--panel, #10161a))), var(--bg, #0b0f0c); border: 1px solid color-mix(in oklab, var(--bud) 35%, var(--line, rgba(127, 127, 127, 0.35))); border-radius: 10px; padding: 12px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 14px 30px -12px rgba(0, 0, 0, .5); }
+.bud-add-pop { position: relative; margin: 10px 8px 0; z-index: 8; background: linear-gradient(var(--surface, var(--panel, #10161a)), var(--surface, var(--panel, #10161a))), var(--bg, #0b0f0c); border: 1px solid color-mix(in oklab, var(--bud) 16%, var(--line, rgba(127, 127, 127, 0.35))); border-radius: 10px; padding: 12px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 14px 30px -12px rgba(0, 0, 0, .5); }
+/* SIN LÍNEAS: AIRE (Oscar, 2026-12-24): ni la luz potente ni las
+   líneas premium sobre la ventana — fuera las dos líneas; la
+   separación la hace el aire, unos píxeles más de margen vertical
+   entre la primera ficha y el encabezado y entre la segunda y el
+   rótulo de ESTIMACIONES (el relleno de la ventana en su asiento
+   del cuerpo, abajo). El diseño se ve más pulido y menos rígido. */
+/* LA VENTANA DENTRO DEL CUERPO, AL ANCHO DE LAS TARJETAS (Oscar,
+   2026-12-24): cuando la ficha está abierta, la ventana va primera
+   en el cuerpo y sus dos fichas de crear miden lo mismo que la
+   tarjeta de Casa y la del plan — el ancho entero del cuerpo, sin
+   el estrechamiento de los márgenes de su asiento de fuera. El
+   marco se reduce a sus rayas de arriba y de abajo. */
+.bud-chip-body .bud-add-pop { margin: 2px 0 8px; padding: 10px 0 0; border: 0; border-radius: 0; background: linear-gradient(180deg, color-mix(in oklab, var(--bud) 4%, var(--surface)), color-mix(in oklab, black 9%, var(--surface)) 55%, color-mix(in oklab, black 2%, var(--surface))); box-shadow: inset 0 1px 5px rgba(0, 0, 0, .38); }
 /* LAS FICHAS DE CREAR, APILADAS (Oscar, 2026-12-23): la ventana
    baja unos puntos para no quedar montada sobre la ficha, y las
    dos puertas van una debajo de la otra, a todo el ancho, cada
    una con su línea corta de ayuda debajo. */
-.bud-add-opts { display: grid; gap: 10px; min-width: 0; }
+.bud-add-opts { display: grid; gap: 7px; min-width: 0; }
 /* CADA PUERTA, SU FICHA (la forma de Gemini, Oscar, 2026-12-23):
    la ventana lleva dos fichas interiores, cada una con su botón
    grande, su línea y su pastilla. CAJA CUADRADA (Oscar,
@@ -484,7 +517,8 @@
    10px, en la misma familia que los botones (9px) — y con
    min-width en cero, para que la línea que no parte no empuje
    la ficha fuera de la ventana. */
-.bud-add-opt { border: 1px solid color-mix(in oklab, var(--fg, #fff) 10%, var(--line, rgba(127, 127, 127, 0.35))); border-radius: 10px; padding: 9px 10px; background: color-mix(in srgb, var(--bud) 4%, transparent); min-width: 0; }
+.bud-add-opt { position: relative; border: 1px solid color-mix(in oklab, var(--bud) 16%, var(--line, rgba(127, 127, 127, 0.35))); border-radius: 10px; padding: 9px 10px; background: color-mix(in srgb, var(--bud) 4%, transparent); min-width: 0; }
+
 /* EL PUNTO DULCE DE LA ALTURA (Oscar, 2026-12-24): las fichas
    de Gemini lucen más finas; el botón baja de 52 a 44 y los
    aires se aprietan un punto, sin llegar a flacas. */
@@ -500,11 +534,11 @@
 /* MÁS CHICAS Y DEL MISMO LARGO (Oscar, 2026-12-24): la fuente
    y el cuerpo bajan para que no roben protagonismo, y las dos
    fichas al pie comparten un mismo largo mínimo. */
-.bud-add-tag { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 148px; margin-top: 7px; padding: 1px 7px; border: 1px solid var(--line, rgba(127, 127, 127, 0.35)); border-radius: 8px; font-size: .66rem; font-weight: 600; color: var(--muted, #57534e); }
+.bud-add-tag { display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 132px; margin-top: 7px; padding: 1px 6px; border: 1px solid var(--line, rgba(127, 127, 127, 0.35)); border-radius: 6px; font-size: .60rem; line-height: 1.15; font-weight: 600; color: var(--muted, #57534e); }
 /* EL ICONO SOBRE LA LÍNEA (Oscar, 2026-12-24): medido, el
    icono de cada fichita corría 0.9px por debajo del centro de
    su texto; sube ese punto y los dos centros son uno. */
-.bud-add-tag svg { width: 10px; height: 10px; transform: translateY(-1px); }
+.bud-add-tag svg { width: 9px; height: 9px; transform: translateY(-1px); }
 .bud-chip-wrap:has(.bud-add-pop) { z-index: 8; }
 .bud-add { margin-top: .6rem; display: grid; gap: .55rem; }
 .bud-add .label { margin: 0; }

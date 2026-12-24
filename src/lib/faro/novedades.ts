@@ -50,6 +50,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1050",
+    date: "2026-12-24",
+    level: "grande",
+    topic: "presupuestos",
+    title: {
+      es: "Presupuestos tiene su propio espacio",
+      en: "Budgets get their own space",
+    },
+    points: {
+      es: [
+        "Presupuestos ya no vive dentro de Ahorros: tiene su propia caja, justo debajo, con su marco ámbar.",
+        "Al tocar el +, las opciones de añadir aparecen primero, arriba del panel y al ancho completo: primero la estimación, luego el plan.",
+        "La Bandeja quedó un poco más arriba y su icono se alargó como el de las demás tarjetas.",
+      ],
+      en: [
+        "Budgets no longer live inside Savings: they have their own box, right below, with their amber frame.",
+        "When you tap +, the add options appear first, at the top of the panel and at full width: the estimate first, then the plan.",
+        "The Tray moved up a little and its icon stretched like the other cards'.",
+      ],
+    },
+  },
+  {
     version: "1.3.1049",
     date: "2026-12-24",
     level: "menor",

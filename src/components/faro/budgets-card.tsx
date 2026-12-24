@@ -798,6 +798,40 @@ export function BudgetsChip() {
       </div>
     </div>
   );
+  /* LA VENTANA DEL «+», UNA SOLA CON DOS ASIENTOS (Oscar,
+     2026-12-24): con la ficha abierta, la ventana va PRIMERO
+     dentro del cuerpo — «la puerta va arriba y toda la
+     información que no es requerida pasa abajo» — al ancho de
+     las tarjetas de arriba. Con la ficha cerrada conserva su
+     asiento de siempre bajo la ficha, porque el «+» no la abre
+     (su ley del 2026-12-23 no se toca). La misma ventana, dos
+     asientos según el estado de la ficha. */
+  const addPop = addOpen || adding ? (
+    <div className="bud-add-pop">
+      {adding ? addForm : (
+        <div className="bud-add-opts">
+          {addable.length ? (
+            <div className="bud-add-opt">
+              <button type="button" className="bud-chip-cta bud-add-door" data-anchor="budgets-add" onClick={() => setAdding(true)}>
+                <Plus aria-hidden />
+                {rows.length ? L(lang, "Añadir una estimación", "Add an estimate") : L(lang, "Mi primera estimación", "My first estimate")}
+              </button>
+              <p className="bud-add-note">{L(lang, "Un tope mensual por categoría, sin desglose.", "A monthly cap per category, no breakdown.")}</p>
+              <span className="bud-add-tag"><Repeat2 aria-hidden />{L(lang, "Siempre vigente", "Stays in force")}</span>
+            </div>
+          ) : null}
+          <div className="bud-add-opt">
+            <button type="button" className="bud-chip-cta bud-add-door" data-anchor="budgets-add-plan" onClick={() => { setAddOpen(false); setCreatingPlan(true); }}>
+              <CalendarDays aria-hidden />
+              {L(lang, "Añadir un plan", "Add a plan")}
+            </button>
+            <p className="bud-add-note">{L(lang, "Nombre, fechas y desglose en tipos y clases.", "Name, dates; broken into types and classes.")}</p>
+            <span className="bud-add-tag"><Hourglass aria-hidden />{L(lang, "Con su propio plazo", "Its own time span")}</span>
+          </div>
+        </div>
+      )}
+    </div>
+  ) : null;
   const summary = rows.length === 0
     ? L(lang, "Ninguno", "None")
     : `${rows.length} ${L(lang, "este mes", "this month")}`;
@@ -847,6 +881,7 @@ export function BudgetsChip() {
       </div>
       {openShown ? (
         <div className="bud-chip-body">
+          {addPop}
           {rows.length ? (
             <>
               {/* LA CABECERA DE ESTIMACIONES (Oscar, 2026-12-23):
@@ -945,51 +980,11 @@ export function BudgetsChip() {
         </span>
       </div>
     ) : null}
-    {/* LA VENTANA DEL «+» (Oscar, 2026-12-23): hija del
-        envoltorio, como la nota de la luciérnaga — la ficha
-        recorta su interior y la ventana tiene que flotar sobre
-        ella. Enseña las dos puertas de una vez, separadas; la de
-        la estimación cambia la ventana por su formulario; la del
-        plan abre su hoja y la ventana se recoge. La ficha no se
-        abre ni se cierra por ella. */}
-    {addOpen || adding ? (
-      <div className="bud-add-pop">
-        {adding ? addForm : (
-          /* LAS DOS FICHAS DE CREAR (Oscar, 2026-12-23): una
-             debajo de la otra, en el mismo orden en que aparecen
-             al abrir Presupuestos — primero la estimación, luego
-             el plan — y cada puerta con su línea corta debajo,
-             que dice qué es. La ayuda entera vive en el Manual y
-             en las ayudas de la ficha; esta es solo la cortita. */
-          /* LA FORMA DE GEMINI (Oscar, 2026-12-23): cada puerta es
-             su propia ficha dentro de la ventana — botón grande con
-             su icono, la línea corta debajo y una pastilla al pie.
-             La pastilla NO repite la línea (su corrección sobre el
-             dibujo): dice lo que la línea no dice — la estimación
-             queda vigente; el plan lleva su propio plazo. */
-          <div className="bud-add-opts">
-            {addable.length ? (
-              <div className="bud-add-opt">
-                <button type="button" className="bud-chip-cta bud-add-door" data-anchor="budgets-add" onClick={() => setAdding(true)}>
-                  <Plus aria-hidden />
-                  {rows.length ? L(lang, "Añadir una estimación", "Add an estimate") : L(lang, "Mi primera estimación", "My first estimate")}
-                </button>
-                <p className="bud-add-note">{L(lang, "Un tope mensual por categoría, sin desglose.", "A monthly cap per category, no breakdown.")}</p>
-                <span className="bud-add-tag"><Repeat2 aria-hidden />{L(lang, "Siempre vigente", "Stays in force")}</span>
-              </div>
-            ) : null}
-            <div className="bud-add-opt">
-              <button type="button" className="bud-chip-cta bud-add-door" data-anchor="budgets-add-plan" onClick={() => { setAddOpen(false); setCreatingPlan(true); }}>
-                <CalendarDays aria-hidden />
-                {L(lang, "Añadir un plan", "Add a plan")}
-              </button>
-              <p className="bud-add-note">{L(lang, "Nombre, fechas y desglose en tipos y clases.", "Name, dates; broken into types and classes.")}</p>
-              <span className="bud-add-tag"><Hourglass aria-hidden />{L(lang, "Con su propio plazo", "Its own time span")}</span>
-            </div>
-          </div>
-        )}
-      </div>
-    ) : null}
+    {/* LA VENTANA DEL «+» EN SU ASIENTO DE FICHA CERRADA: con la
+        ficha abierta vive dentro del cuerpo, primero (addPop,
+        arriba); aquí solo aparece cuando la ficha está cerrada,
+        bajo ella, como siempre desde el 2026-12-23. */}
+    {!openShown ? addPop : null}
     {creatingPlan ? <SobreCreateSheet birthKind="created" onClose={() => setCreatingPlan(false)} /> : null}
     </div>
   );

@@ -8695,3 +8695,342 @@ Grupo de la familia del relato: 576 de 576, tipos
 en cero.
 Corrida de la casa: 7.901 pruebas (la corrida murió dos veces por reinicios y se retomó en la misma copia); tipos en cero; fallos: los tres especímenes parados (captura882, la frontera, la YearCard), tres del chunk 06 que quedan en adjudicación de Canon (ayudas breves, mayúsculas en superficies, captura 962) y cuatro de la ola 1040 de Inspiration, tres de ellos curados por su mano en la 1042. Esta ola viajó publicada dentro de la 1.3.1042 de Inspiration, que la tomó completa del árbol bajo el protocolo de publicación.
 Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1043 — LA ADJUDICACIÓN DEL CHUNK 06
+
+La corrida red1041 de Canon sobre el árbol
+fusionado con la 1040 (7.901 pruebas, tipos en
+cero) dejó 10 fallos; tres eran los especímenes
+parados (captura882, la frontera, la YearCard),
+tres los curó Inspiration dentro de la 1042, y
+cuatro quedaron en adjudicación de Canon. Esta
+ola los cierra, uno por uno, medidos en
+aislamiento sobre el árbol vivo:
+
+(1) ayudabreve: la burbuja del tema
+«presupuestos» creció a 34 palabras con las olas
+de Planes; la burbuja es una frase, no un párrafo
+(cerca de 26). La burbuja nueva dice lo mismo en
+26 palabras en español y 25 en inglés, y nombra
+el ciclo, que es la cuenta que corre desde la
+1042.
+
+(2) captura962: la banda del plan en
+budgets-card llevaba una «te quedan» suelta en
+minúscula; lleva ahora la forma asentada de la
+ola 962, «Te quedan» / «Left», como su superficie
+hermana.
+
+(3) modos-ola12, la firma de conducta G13-3: los
+dos guardados del tope (saveEdit y saveBudget)
+esparcían el parcial «cycle» después del
+elemento vivo, y la doctrina de la casa manda que
+ningún esparcido posterior pise al vivo. El
+parcial se nombra ahora campo a campo
+(capCycleWeeks, capCycleStart, capResetDay);
+el comportamiento es idéntico, campo a campo.
+
+(4) modos-ola19: budgets-card ganó dos
+aterrizajes con la ola de Planes (el orden de
+las estimaciones y el de los planes, cada uno en
+su commit) y la tabla quedó reclasificada con su
+comentario fechado: la cuenta pasa de 5 a 7.
+
+(5) mutaciones, la onda hostil: 7 promesas rotas,
+todas de la familia de presupuesto y todas sobre
+las palabras nuevas — «estimción», «etsimación»,
+«estimasión», «estiate», «etsimate» caían fuera
+de la puerta o en otra familia. La cerca aprendió
+las palabras en la 1040, pero el vocabulario del
+reparador de erratas no las recibió, y una errata
+solo se repara hacia una palabra que el
+vocabulario defiende (así entraron «presupuesto»
+y «budget» en la 1.3.519). Entran «estimacion»,
+«estimaciones», «estimate» y «estimates» con su
+comentario fechado; la onda hostil cierra en 0
+roturas.
+
+Verificación: ayudabreve, captura962 y
+modos-ola12 verdes con solo los dos especímenes
+parados de ola12 en pie; mutaciones y ola19,
+39 de 39 con 0 roturas; grupo de cordura
+(captura456, hilo, libreta) 33 de 33; tipos en
+cero.
+Corrida de la casa: 7.901 pruebas, tipos en cero; fallos únicos los tres especímenes parados (captura882, la frontera, la YearCard). La primera forma de la burbuja nueva dejó el nombre inglés desnudo ante nombres286; curado con el nombre marcado y el chunk 01 recorrido limpio sobre el árbol final (1.142 de 1.142).
+Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1044 — EL SEGUNDO CORTE SUCESOR DE LA RUTA DEL ESTADO DICTADO
+
+El borrador nace ahora en todo dictado: las dos
+cercas del primer corte sucesor (solo al abrir
+la sesión, solo con monto) quedan retiradas en
+el asiento y en aplicarTurno, y todo turno que
+el reconocedor lee como dictado abre su borrador
+y recibe su turno de confirmación. El eco trae
+la entidad dentro (el nombre tal como se dictó,
+aunque no resuelva a ninguna clave), la edad
+corta en la frontera exacta de los 30 en los dos
+sitios y la sesión que expira deja su lápida: la
+pregunta que el acto muerto habría servido
+recibe la falta por edad que lo nombra, sin su
+cifra y sin caer al total del libro. La regla de
+oro manda sobre las lecturas del acto: la venta
+dictada ya no responde por el préstamo, el
+apartado ni el gasto del súper. Y la familia del
+estado del préstamo gana sus dos lectores: la
+falta por devolver con nombre (la cifra que le
+falta a esa persona, con lo prestado y lo
+devuelto) y el total vendido (lecTotalVendido,
+puerta 0c-8e, con la cerca de la forma por día).
+
+Medida del Constructor, declarada en su acta
+(ACTA-ASIENTO-CORTE-SUCESOR-2): baterías del
+corte 42 de 42; desarrollo, gemelos de
+corrección 40 de 40, flujo de confirmación 40 de
+40 y estudio de entrelazadas 24 de 24; campo 167
+distintas contra el v4 del primer corte,
+adjudicadas una a una (133 la huella del
+contrato, 5 pérdidas nombradas del flujo sin
+monto declaradas como costo, 29 ganancias y
+formas plenas); par total sin hilo 280
+distintas. Composición de Canon: libreta y sus
+baterías al por mayor con las huellas
+verificadas; ask2 por fusión de tres vías sin
+conflictos, multiset exacto (sus 78 líneas
+presentes, las 348 de Canon intactas, la cerca
+de 1012 una sola vez); la entrada del censo de
+lecTotalVendido se insertó a mano en el
+modos-ola12 de Canon, porque el de su árbol no
+trae la entrada confirmOrden#4 de la casa. Sin
+enmiendas de Canon. Grupo del corte en Canon:
+69 de 69, tipos en cero. El examen de esta
+versión lo escribe el Relevo de Grok, lo sella
+el Juez ❄️ y corre una vez al cierre de la fase
+por orden del comandante; el Corredor cierra la
+medida en su silla.
+Corrida de la casa: 7.906 pruebas, tipos en cero; fallos únicos los tres especímenes parados (captura882, la frontera, la YearCard y el censo de ola12 en su forma parada).
+Novedades: nota menor con el tema del Asesor, la
+línea del acta textual.
+
+## 1.3.1045 — LA MONEDA (frente de los libros de Duet, corte 1)
+
+La moneda manda sobre cada monto. En el relato,
+el «$» nombra USD en amountSpans (con la «c»
+pegada para el C$); en el Asesor, «dollars»
+entra en amountsIn y la decisión entera vive en
+verbAmounts: la declinación honesta de «pesos»
+queda en la mesa sin convertirse como si fueran
+córdobas, y las preguntas servidas de una
+tarjeta se responden en la moneda de la tarjeta,
+con los agregados convertidos a la moneda de la
+vista. Es el primer corte del frente abierto
+sobre las clases que Duet el real midió con sus
+libros plantados, con la ley dirimida por el
+comandante (la línea que decide es dónde nace el
+dinero, no dónde se guarda).
+
+Medida del Constructor, declarada en su acta
+(ACTA-CORTE-1-MONEDA): batería de la moneda 8 de
+8; par de campo 0 de 4.939; su suite con solo la
+pareja parada de la base, comprobada idéntica
+sobre el vivo 1044. Composición de Canon: su
+base es el árbol vivo 1044 (relato trae la cura
+de la 1041 y ask2 la cerca de 1012 una sola vez y
+el vocabulario de la 1043), copia al por mayor
+con las huellas verificadas; sin enmiendas de
+Canon. Grupo del corte en Canon: 76 de 76,
+tipos en cero. El corte 2 del frente, la
+escritura, viene detrás en su propia versión.
+Corrida de la casa: 7.914 pruebas, tipos en cero; fallos únicos los tres especímenes parados (captura882, la frontera, la YearCard y el censo de ola12 en su forma parada).
+Novedades: nota menor con el tema del Asesor, la
+línea del acta textual.
+
+## 1.3.1048 — LA ESCRITURA DEL LIBRO (frente de los libros de Duet, corte 2)
+
+El segundo corte del frente de los libros: lo
+que el Asesor asienta cuando le dictan. Apartar
+dinero del sueldo o de una cuenta es movimiento
+y ya no se anota como ingreso (la línea que
+decide es dónde nace el dinero, no dónde se
+guarda: fallos 1 y 7 de la ley del frente);
+borrar dando la referencia completa ya no
+pregunta de más; un límite mensual ya no se
+convierte en un gasto; y recibir un préstamo
+sin decir de quién va a consulta: se pregunta
+antes de anotarlo y no se inventa la persona
+(fallo 6).
+
+Medida del Constructor, declarada en su acta
+(ACTA-CORTE-2-ESCRITURA): batería de la
+escritura 7 de 7 (con la de la moneda, 15 de
+15); par de campo 0 de 4.939 contra el árbol de
+la moneda; su corrida con solo los dos
+especímenes parados de la base; tipos en cero.
+Composición de Canon: su base es el árbol de la
+moneda y los dos archivos que toca viven en el
+árbol resultante idénticos a esa base (relato
+75130b15 y orden ea0ef957 comprobados contra el
+vivo tras la 1046 y la 1047, que no los tocaron),
+copia al por mayor con las huellas verificadas
+(relato b90e95b7, orden de07eda4, batería
+96f81857); ask2 y moneda.test intactos del
+corte 1; la pieza sin enmiendas de Canon.
+Enmienda de Canon a una cerca de la casa,
+declarada: captura385 re-fija su pin de la
+grande más nueva a la 1.3.1047, con su
+comentario ENMIENDA 1.3.1048 (las grandes de
+la 1046 y la 1047 movieron la expectativa de
+novedades346 pero no este pin; la corrida lo
+cazó en el chunk 02 y la cerca corre limpia
+sobre el árbol final, 9 de 9 con
+novedades346). Y queda declarado un
+espécimen de la ola 1047: modos-ola9
+§A-quater acusa el asiento remit.for, sin
+mecanismo desde que la ventana de Enviar a
+nueva retiró su último consumidor (vive solo
+en mode.ts y en un comentario); el
+diagnóstico viene verificado por la mano de
+Inspiration, la decisión de cerca es de su
+ventana y la cura viaja en su próxima ola,
+no en esta. Grupo del corte en Canon: 102 de
+102 (escritura y moneda 15, familia del
+relato y la orden 87), tipos en cero.
+Corrida de la casa: 7.921 pruebas, tipos en
+cero; 10 fallos, ninguno de esta ola (grupo
+del corte 102 de 102 y par de campo del
+Constructor 0 de 4.939): los cuatro
+especímenes parados de la base (captura882,
+la frontera E12-1, la YearCard y el censo de
+agregadores de ola12) y seis deudas de la
+ola 1047 de Inspiration sobre el árbol
+fusionado, nombradas una a una: modos-ola9
+§A-quater y modos-ola1 acusan el asiento
+remit.for sin consumidor; captura379 acusa
+las dos líneas-muro del tema nuevo
+«cambio-enviar» (72 y 66 palabras);
+modos-ola3 (C3-2) acusa que el panel de
+envío lee el asiento del destinatario; y
+los censos de ola12 (brazo C) y ola19 (§B)
+acusan la ruta y la receta nuevas del
+puente (addLinked y addLinkedRemitPerson)
+sin clasificar. Sus curas viajan en la
+próxima ola de Inspiration, como la del
+asiento remit.for ya aceptada por su mano;
+la deuda de pin de captura385, de las
+grandes 1046 y 1047, quedó curada en esta
+composición y su cerca corre limpia.
+Novedades: nota menor con el tema del Asesor, la
+línea del acta textual.
+
+## 1.3.1049 — LA VELOCIDAD DE CLAUDE (PR #43)
+
+El PR #43 de Claude, el agente, compuesto en
+Canon por la vía de la casa: muestra y
+medición, no pasada entera. Su trabajo, en
+dos tandas sobre la 1.3.1046: el barrido
+general (552e455) y el reloj de Cyberpunk
+(f2a78a0).
+
+La muestra, verificada por mi mano sobre el
+árbol vivo de la 1048: ocho de los nueve
+archivos que toca llegan byte-idénticos a
+su base de la 1046 (solo tron.css difiere,
+por la ola 1047, y se compuso a tres vías
+sin conflictos, con el multiconjunto exacto:
+todas sus líneas y todas las de la 1047
+presentes); y su diagnóstico se comprueba
+en el árbol: la regla [data-late] no está en
+styles.css (cuenta 0: la 1040 la perdió en
+silencio, como él dijo), e i18n y sobres
+forman sus fechas con el formateador crudo,
+una y dos veces, existiendo datefmt en el
+árbol. De sus tres puntos de vigilancia:
+(1) las tres piezas perdidas de la 1040 son
+las que él nombra, verificadas ausentes una
+a una; su cerca nueva las ata desde hoy.
+(2) La opacidad base de .pano-agenda > i
+sube de 0.9 a 1, como él mismo lo señaló:
+entra como él la dejó. (3) Queda como ley
+de la casa desde esta ola: todo ornamento
+sin fin de Cyberpunk que no sea transform u
+opacity se registra en cp-ticks.ts, y su
+cerca lo hace cumplir para los siete
+nombres conocidos.
+
+Lo que entra: la regla [data-late]
+restaurada (las tarjetas de abajo esperan
+sin dibujarse, y volver a Estudio vuelve a
+costar lo suyo); el barrido de Central mueve
+su capa en vez de repintar su fondo
+(tron-scan y day-sheen, el mismo camino); el
+brillo del nombre se sostiene mientras se
+desliza y termina cuando termina; las
+fechas de i18n y de sobres usan el
+formateador guardado de la casa (dateFmt);
+las animaciones de Cyberpunk que ya
+terminaron dejan de quedarse con una capa
+por barra (cp-stream, cp-cells-power y
+pano-pop pasan de both a backwards); y el
+reloj nuevo cp-ticks.ts mueve la franja, el
+logo, el tic de la pestaña y los puntos solo
+cuando su dibujo cambia (Estudio en reposo,
+medido por él: de 108 a 32 ms de trabajo por
+segundo). Su cerca scripts/velocidad.test.mjs
+entra entera y corre en Canon: 8 de 8. Grupo
+de la casa sobre el árbol compuesto: 13 de
+13, tipos en cero.
+Corrida de la casa: 7.921 pruebas, tipos en
+cero; 10 fallos, el mismo conjunto sitio por
+sitio que la corrida de la 1048: los cuatro
+especímenes parados y las seis deudas de la
+ola 1047 cuyas curas viajan en la próxima
+ola de Inspiration. Ningún fallo nuevo de
+esta composición, y la cerca de velocidad
+del propio PR corre verde dentro de la
+suite.
+
+## 1.3.1050 — LA CAJA PROPIA DE PRESUPUESTOS (Inspiration, por el protocolo)
+
+El paquete de Presupuestos de Inspiration,
+aprobado por Oscar pieza por pieza en su
+chat el 2026-12-24 y publicado por su mano
+bajo el protocolo (Canon parado y confirmado,
+árbol quieto en la 1049).
+
+La chip de Presupuestos sale de la banda de
+Ahorros y vive en su propia caja, justo
+debajo: la caja viste el marco de acero de
+la casa en Tron, separada del ámbar de la
+ficha por aire (22 arriba y abajo). El marco
+de la ficha lleva el ámbar medido contra la
+imagen que Oscar aprobó (la mezcla al 70 da
+su misma mediana, 173/133/74), y el cristal
+de la ficha pierde el blanco: su velo y su
+luz de borde van en ámbar, sin la línea gris.
+La ventana del «+», con la ficha abierta, va
+primera dentro del cuerpo al ancho entero de
+las tarjetas (310, como la de Casa y la del
+plan), sobre una bandeja hundida que termina
+en el borde de la tarjeta del plan; sin
+líneas premium, la separación la hace el
+aire. Las dos pastillas de la ventana miden
+lo mismo (132 por 15), con el texto más
+pequeño y centrado y las esquinas cuadradas
+(radio 6, la versión que Oscar dejó). La
+Bandeja sube de 10 a -3 con la bitácora
+encima y su placa se alarga como las de sus
+hermanas (38, estirada). Novedades grande,
+tema «presupuestos»; el pin de novedades346
+se mueve a la 1050 con su enmienda.
+
+Cercas de la ola, corridas por mi mano sobre
+el árbol integrado: 1.414 pruebas en cuatro
+grupos; los únicos fallos son el conjunto
+nombrado de siempre (las seis deudas de la
+ola 1047 en siete pruebas y el espécimen
+parado de YearCard, más el muro de
+captura379, la tercera deuda), sin ningún
+fallo nuevo de este paquete. Tipos en cero.
+Las curas de las seis deudas viajan en la
+próxima ola de Inspiration, como quedó
+asentado en la 1048.
