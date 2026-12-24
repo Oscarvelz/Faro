@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1048",
+    date: "2026-12-24",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor entiende mejor lo que le dictas",
+      en: "The Advisor understands your dictation better",
+    },
+    points: {
+      es: [
+        "El Asesor entiende mejor lo que le dictas: apartar dinero de tu sueldo o de tu cuenta ya no se anota como un ingreso, borrar dando la referencia completa ya no pregunta de más, un límite mensual ya no se convierte en un gasto, y si recibes un préstamo sin decir de quién, te lo pregunta antes de anotarlo.",
+      ],
+      en: [
+        "The Advisor understands what you dictate better: setting money aside from your salary or your account is no longer posted as income, deleting with the full reference no longer asks extra questions, a monthly limit no longer becomes an expense, and if you receive a loan without saying from whom, it asks you before posting it.",
+      ],
+    },
+  },
+  {
     version: "1.3.1047",
     date: "2026-12-24",
     level: "grande",

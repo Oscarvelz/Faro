@@ -115,7 +115,12 @@ function stripWords(text: string, words: string[]): string {
 const BORRAR_RE = /\b(borra|borralo|borrala|borrar|borre|borrame|elimina|eliminalo|eliminala|eliminar|elimine|quita|quitalo|quitala|quitar|quite|quitame|delete|remove|undo|deshaz|deshace|deshacer)\b/;
 const CAMBIAR_RE = /\b(cambia|cambiala|cambialo|cambiar|cambie|change|edit|edita|editar|modifica|modificar|modify|fix|update|actualiza)\b/;
 const CONFIG_NOUN_RE = /\b(presupuesto|presupuestos|budget|budgets|limite|limites|limit|limits|tope|topes|cap|meta|metas|goal|goals|categoria|categorias|category|categories|moneda|idioma|modo|tasa|currency|language|mode|rate|alerta|alertas|aviso|avisos|alert|alerts|recordatorio|reminder)\b/;
-const REF_VACIAS = new Set(["el", "la", "los", "las", "lo", "un", "una", "de", "del", "a", "al", "en", "que", "the", "an", "of", "my", "mi", "mis", "to", "on", "for", "y", "and", "por", "favor", "please", "este", "esta", "this", "mes", "month", "gasto", "gastos", "expense", "expenses", "ingreso", "ingresos", "income", "linea", "line", "movimiento", "entry", "one", "uno", "monto", "registro", "anotado", "anote", "ese", "esa", "eso", "it", "that", "hoy", "today", "ayer", "yesterday", "pasado", "last", "ultimo", "ultima", "fue", "era", "eran", "fueron", "was", "were", "no", "not", "sino", "but", "dia", "day", "solo", "only"]);
+const REF_VACIAS = new Set(["el", "la", "los", "las", "lo", "un", "una", "de", "del", "a", "al", "en", "que", "the", "an", "of", "my", "mi", "mis", "to", "on", "for", "y", "and", "por", "favor", "please", "este", "esta", "this", "mes", "month", "gasto", "gastos", "expense", "expenses", "ingreso", "ingresos", "income", "linea", "line", "movimiento", "entry", "one", "uno", "monto", "registro", "anotado", "anote", "ese", "esa", "eso", "it", "that", "hoy", "today", "ayer", "yesterday", "pasado", "last", "ultimo", "ultima", "fue", "era", "eran", "fueron", "was", "were", "no", "not", "sino", "but", "dia", "day", "solo", "only",
+  /* EL FRENTE DE LOS LIBROS (2026-12-24): los días de semana son
+   * palabras de REFERENCIA (el filtro del día de candidatos los
+   * usa), nunca de concepto: dentro de los tokens del concepto
+   * rompían el filtro y la referencia entera caía a «¿Cuál?». */
+  "lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]);
 const REF_SINON: Record<string, string> = { gas: "gasolina", restaurant: "restaurante", coffee: "cafe", rent: "renta", mom: "mama", mother: "mama", madre: "mama", groceries: "super", grocery: "super", water: "agua", light: "luz", electricity: "luz", salary: "salario", paycheck: "salario", brother: "hermano", remittance: "remesa" };
 function refToks(text: string): string[] {
   return text.split(/[^a-z0-9ñ]+/).filter((w) => w && !REF_VACIAS.has(w) && !/^\d/.test(w)).map((w) => REF_SINON[w] ?? w);
@@ -130,7 +135,7 @@ export function marcaEditar(raw: string): boolean {
   return false;
 }
 type Cand = { line: Line; monthKey: string };
-function candidatos(state: LedgerState, names: Namer, key: string, folded: string, amounts: { minor: number }[], today: string): { cands: Cand[]; porRef: boolean } {
+function candidatos(state: LedgerState, names: Namer, key: string, folded: string, amounts: { minor: number }[], today: string): { cands: Cand[]; porRef: boolean; sinRef?: Cand[] } {
   const keys = Object.keys(state.months).sort().reverse();
   const esteMes = /\b(este mes|this month)\b/.test(folded);
   const mesPasado = /\b(mes pasado|last month|el mes anterior)\b/.test(folded);
@@ -164,12 +169,42 @@ function candidatos(state: LedgerState, names: Namer, key: string, folded: strin
     if (!hit.length) return { cands: [], porRef: true };
     cands = hit; porRef = true;
   }
-  if (amounts.length) {
-    const byAmt = cands.filter(({ line }) => amounts.some((a) => a.minor === line.amountMinor));
+  /* EL FRENTE DE LOS LIBROS (2026-12-24) · LA REFERENCIA ENTERA:
+   * el día de la referencia (el numerado tras «del/día» o «on
+   * the», y el día de semana nombrado) filtra como filtran el
+   * concepto y el monto: la referencia se usa ENTERA. Y cuando un
+   * filtro de la referencia (el día o el monto) no casa con
+   * ningún candidato del concepto, la falta se DECLARA con lo que
+   * sí hay (sinRef): la orden no archiva otra línea en silencio
+   * ignorando el pedazo de referencia que no casó. */
+  let sinRef: Cand[] | undefined;
+  const refNombrada = toks.length > 0;
+  const diaNumM = folded.match(/\bdel\s+(\d{1,2})\b/) ?? folded.match(/\bdia\s+(\d{1,2})\b/) ?? folded.match(/\bon the\s+(\d{1,2})(?:st|nd|rd|th)?\b/) ?? folded.match(/\bthe\s+(\d{1,2})(?:st|nd|rd|th)\b/);
+  const diaNum = diaNumM ? Number(diaNumM[1]) : null;
+  const DIA_SEM: Record<string, number> = { domingo: 0, sunday: 0, lunes: 1, monday: 1, martes: 2, tuesday: 2, miercoles: 3, wednesday: 3, jueves: 4, thursday: 4, viernes: 5, friday: 5, sabado: 6, saturday: 6 };
+  const diaSemTok = folded.split(/[^a-zñ]+/).find((t) => t in DIA_SEM);
+  const diaSem = diaSemTok ? DIA_SEM[diaSemTok] : null;
+  /* El número del día también lo lee el lector de montos como
+   * monto («del 9» → 900): cuando es el ÚNICO monto de la frase
+   * y trae la forma del día, es el día, no el monto. */
+  const amountsRef = diaNum != null && amounts.length === 1 && amounts[0].minor === diaNum * 100 ? [] : amounts;
+  if ((diaNum != null && diaNum >= 1 && diaNum <= 31 && !amountsRef.some((a) => a.minor === diaNum * 100)) || diaSem != null) {
+    const byDay = cands.filter(({ line }) => {
+      const b = line.bookedOn ?? "";
+      if (!b) return false;
+      if (diaSem != null) return new Date(b + "T12:00:00Z").getUTCDay() === diaSem;
+      return Number(b.slice(8, 10)) === diaNum;
+    });
+    if (byDay.length) { cands = byDay; porRef = true; }
+    else if (cands.length) sinRef = cands;
+  }
+  if (amountsRef.length) {
+    const byAmt = cands.filter(({ line }) => amountsRef.some((a) => a.minor === line.amountMinor));
     if (byAmt.length) { cands = byAmt; porRef = true; }
+    else if (cands.length && !sinRef && (refNombrada || diaNum != null || diaSem != null)) sinRef = cands;
   }
   cands = [...cands].sort((a, b) => (b.line.bookedOn ?? "").localeCompare(a.line.bookedOn ?? ""));
-  return { cands, porRef };
+  return { cands, porRef, sinRef };
 }
 /** Entre los candidatos, el que la frase señala: el más reciente si
  * los demás son del mismo concepto en otros días; dos del mismo día
@@ -377,9 +412,19 @@ export function parseOrden(
   if (BORRAR_RE.test(folded) && !CONFIG_NOUN_RE.test(folded)) {
     const resto = folded.replace(BORRAR_RE, " ");
     const amounts = amountsIn(resto, state.settings.display);
-    const { cands, porRef } = candidatos(state, names, key, resto, amounts, today);
+    const { cands, porRef, sinRef } = candidatos(state, names, key, resto, amounts, today);
     const ultimo = /\b(ultimo|ultima|last|lo ultimo)\b/.test(resto) || /\bundo\b/.test(folded) || /\bdeshaz|deshacer\b/.test(folded);
     if (!porRef && !ultimo) return askTarget();
+    /* EL FRENTE DE LOS LIBROS (2026-12-24): la referencia entera
+     * que no casa se declara, no se sustituye: si el monto o el
+     * día nombrados no casan con ningún candidato del concepto,
+     * la orden dice lo que sí hay y no archiva otra línea en su
+     * lugar. «¿Cuál?» queda para la referencia que de verdad no
+     * separa a los que sí casan. */
+    if (sinRef && !ultimo) {
+      const hay = [...sinRef].sort((a, b) => (b.line.bookedOn ?? "").localeCompare(a.line.bookedOn ?? "")).slice(0, 3).map((c) => `«${c.line.concept}» - ${money(c.line.amountMinor, c.line.currency)}${c.line.bookedOn ? `, ${fmtDay(c.line.bookedOn, lang)}` : ""}`).join("; ");
+      return { kind: "note", text: L(lang, `No encuentro en tu libro un movimiento que case con esa referencia entera. Lo que sí hay de eso: ${hay}. No borro otro en su lugar: dime cuál de esos, o revisa el monto o el día.`, `I can't find a movement in your book that matches that whole reference. What does exist for it: ${hay}. I won't delete another one in its place: tell me which of those, or check the amount or the day.`) };
+    }
     const pick = ultimo && !refToks(resto).length && !amounts.length ? (cands[0] ?? null) : elegir(cands);
     if (pick === "amb" || pick === null) return askTarget();
     const l = pick.line;

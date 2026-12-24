@@ -1228,8 +1228,17 @@ function prestClause(
   lang: Lang, def: Currency = "USD",
 ): ClauseOut | undefined {
   const viV = toks.findIndex((t) => PREST_TOK.has(t));
-  const viN = toks.findIndex((t) => PREST_NOUN.has(t));
-  if (viV < 0 && viN < 0) return undefined;
+  let viN = toks.findIndex((t) => PREST_NOUN.has(t));
+  /* EL FRENTE DE LOS LIBROS (2026-12-24): «pedí prestado» nombra
+   * el préstamo recibido sin el sustantivo, por su frase entera:
+   * la puerta lo oye con el índice en «prestado». «He prestado»
+   * sin «pedí» delante no es esta forma y no entra. */
+  if (viV < 0 && viN < 0) {
+    const pediI = toks.indexOf("pedi");
+    const prestadoI = toks.indexOf("prestado");
+    if (pediI >= 0 && prestadoI > pediI) viN = prestadoI;
+    else return undefined;
+  }
   /* LA SÉPTIMA PIEZA: la forma del nombre no reclama la cláusula
    * con verbo de pago: «pagué el préstamo» es el gasto de canon
    * que salda la deuda (su guarda asentada lo dice: el
@@ -1241,8 +1250,17 @@ function prestClause(
    * dicen el «me» antes del nombre o un verbo de ingreso de la
    * cláusula (recibí, cobré): el préstamo es recibido y el lado
    * es debo. Sin esos marcadores y con persona, es dado. */
+  /* EL FRENTE DE LOS LIBROS (2026-12-24): «got a loan» y «pedí
+   * un préstamo» son el préstamo RECIBIDO: «got» y «pedí» no
+   * viven en ningún conjunto de esta puerta y la forma caía al
+   * residuo — el lado salía «me-deben» y «Got»/«Pedi» quedaba por
+   * persona. Con «got/get/pedí» antes del nombre del préstamo,
+   * el lado es debo, y sin prestamista nombrado la puerta
+   * pregunta quién prestó (la consulta del fallo 6 del frente),
+   * sin inventar la persona ni descartar el movimiento. */
+  const gotLoan = viV < 0 && (PREST_NOUN.has(vt) || vt === "prestado") && toks.slice(0, vi).some((t) => t === "got" || t === "get" || t === "pedi");
   const debo = (vi > 0 && toks[vi - 1] === "me") || vt === "borrowed" || ((vt === "lent" || vt === "loaned") && toks[vi + 1] === "me")
-    || (viV < 0 && (toks.slice(0, vi).includes("me") || toks.some((t) => INGRESO.has(t))));
+    || (viV < 0 && (toks.slice(0, vi).includes("me") || toks.some((t) => INGRESO.has(t)))) || gotLoan;
   const spans = amountSpans(toks, dayTok, def, lang);
   const used = new Set<number>();
   spans.forEach((s) => { for (let i = s.start; i < s.end; i++) used.add(i); });
@@ -1253,6 +1271,10 @@ function prestClause(
    * de la cláusula (recibí, cobré) no es la persona: se marca
    * usado para que no caiga en el residuo como nombre. */
   if (viV < 0) toks.forEach((t, i) => { if (isVerbToken(toks, i)) used.add(i); });
+  /* EL FRENTE DE LOS LIBROS: el «got/get/pedí» y su artículo
+   * tampoco son la persona: se marcan usados y la persona sale
+   * del residuo de verdad («from the bank» → «bank»). */
+  if (gotLoan) toks.forEach((t, i) => { if (i < vi && (t === "got" || t === "get" || t === "pedi" || t === "a" || t === "an" || t === "the" || t === "un" || t === "una")) used.add(i); });
   toks.forEach((t, i) => { if (FRAME.has(t) || CUR_WORDS.has(t) || dayTok.has(i)) used.add(i); });
   // La persona: en «yo presté» manda lo que sigue a «a/to»; en
   // «me prestaron» es el sujeto que queda en el residuo.
@@ -1916,6 +1938,18 @@ function anotacionGate(toks: string[], clauseText: string, hasAmount: boolean, l
     const ci = toks.findIndex((t) => t === "tarjeta" || t === "tarjetas" || t === "card" || t === "cards" || t === "visa" || t === "mastercard" || t === "amex" || t === "discover");
     if (ci > 0 && (toks[ci - 1] === "en" || toks[ci - 1] === "a" || toks[ci - 2] === "en" || toks[ci - 2] === "a")) return "abono";
   }
+  /* EL FRENTE DE LOS LIBROS (2026-12-24) · LA FUENTE GOBERNADA:
+   * la marca de ingreso gobernada por «de/del/from» nombra el
+   * ORIGEN del dinero, no su lado, cuando el verbo de la cláusula
+   * es de APARTAR (guardar en esta puerta; save): «guarda 500 del
+   * sueldo» es un apartado, un movimiento, no un ingreso. La
+   * puerta cede (null) y la cláusula sigue a la puerta del mover
+   * de la rama desnuda, que pregunta el lado que falte. La marca
+   * sin gobierno («guarda el sueldo de 500») no es esta forma y
+   * sigue su camino. */
+  if ((head === "guarda" || head === "guarde" || head === "guardar" || head === "save" || head === "saves" || head === "saved")
+    && toks.some((t, j) => ANOTA_INGRESO.has(t) && (toks[j - 1] === "de" || toks[j - 1] === "del" || toks[j - 1] === "from"
+      || ((toks[j - 2] === "de" || toks[j - 2] === "del" || toks[j - 2] === "from") && ["la", "el", "los", "las", "the", "my", "mi", "su", "un", "una"].includes(toks[j - 1]))))) return null;
   for (const t of toks) {
     if (ANOTA_INGRESO.has(t)) return "ingreso";
     if (ANOTA_GASTO.has(t)) return "gasto";
@@ -2626,6 +2660,39 @@ function parseRelatoInterno(
             continue;
           }
         }
+        /* EL FRENTE DE LOS LIBROS (2026-12-24) · LA FUENTE
+         * GOBERNADA EN LA RAMA DESNUDA: el verbo de APARTAR
+         * (guardar, apartar, reservar; save, aside) con la fuente
+         * gobernada por «de/del/from» («aparta 500 del sueldo»,
+         * «guarda 500 de la venta») y el verbo de SACAR o RETIRAR
+         * con el sitio de guarda gobernado («saqué 500 de la
+         * cuenta», «retiré 200 del bolsillo») son MOVIMIENTO: la
+         * marca de ingreso de la fuente los asentaba como ingreso
+         * por la puerta de la señal, y la pregunta desnuda de la
+         * acción no es su casa. La puerta del mover los oye y
+         * pregunta el lado que falte, como hace con sus formas de
+         * siempre. «Saqué» con fuente de GANANCIA gobernada no es
+         * esta forma: dónde nace el dinero decide y queda ingreso
+         * (el fallo 7 del frente), y la marca sin gobierno tampoco
+         * («el sueldo de 500» sigue su camino). */
+        {
+          const APARTAR_T = ["guarda", "guarde", "guardar", "guardo", "aparta", "aparte", "apartar", "aparto", "reserva", "reserve", "reservar", "reservo", "save", "saves", "saved", "aside"];
+          const SACAR_T = ["saca", "saque", "sacar", "saco", "sacas", "retira", "retire", "retirar", "retiro", "retiras", "toma", "tome", "tomar", "tomo", "agarra", "agarre", "agarrar", "took", "take", "withdrew", "withdraw"];
+          const SITIO_G = new Set(["cuenta", "cuentas", "account", "accounts", "banco", "bancos", "bank", "banks", "bolsillo", "bolsillos", "pocket", "pockets", "caja", "cartera", "wallet", "efectivo", "cash"]);
+          const gob = (set: Set<string>) => toks.some((t, j) => set.has(t) && (toks[j - 1] === "de" || toks[j - 1] === "del" || toks[j - 1] === "from"
+            || ((toks[j - 2] === "de" || toks[j - 2] === "del" || toks[j - 2] === "from") && ["la", "el", "los", "las", "the", "my", "mi", "su", "un", "una"].includes(toks[j - 1]))));
+          const esApartar = toks.some((t) => APARTAR_T.includes(t)) && (gob(ANOTA_INGRESO) || gob(SITIO_G));
+          const esSacar = toks.some((t) => SACAR_T.includes(t)) && gob(SITIO_G);
+          if (esApartar || esSacar) {
+            const movOut = moverClause(toks, clauseText, date, timeToks, places, lang, defCur, forcedBox);
+            if (movOut) {
+              if ("ask" in movOut) return movOut.ask;
+              drafts.push(...movOut.drafts); otherDraftCount += movOut.drafts.length;
+              if (timeToks.size === 0 && dayTok < 0 && movOut.drafts.length) lastUnanchored = drafts.length - 1;
+              continue;
+            }
+          }
+        }
         /* LA CURA V2 · LA SEÑAL AJENA (2026-12-13): si la cláusula
          * trae señal de remesa (verbo de envío o persona) o de
          * tarjeta y su puerta dedicada ya se abstuvo, la rama
@@ -3220,6 +3287,15 @@ export function parsePrograma(
   /* LA GUARDA DE LOS 13: el reposo con su cola de día
    * tampoco se programa. */
   if (!folded.includes("?") && esReposoOCharla(tokenize(folded), /\d/.test(folded), placesOf(state, names), state)) return { kind: "unknown" };
+  /* EL FRENTE DE LOS LIBROS (2026-12-24): la forma del LÍMITE
+   * («monthly limit of 250 on fuel», «pon un límite mensual de
+   * 250 en gasolina») es de la puerta del tope de la orden — su
+   * marca es marcaConfigurar, la misma que el relato respeta a
+   * su entrada — y esta puerta corre ANTES que la orden en el
+   * orden de la caja: sin esta cerca, la forma se volvía un
+   * gasto programado. Aquí cede entera y la orden fija el tope
+   * con su ley. */
+  if (marcaConfigurar(raw)) return { kind: "unknown" };
   const idx = filingIndex(state, key, names);
   const foodCat = state.structure.categories.some((cat) => cat.id === "f-alimentos") ? "f-alimentos" : "";
   const hasProgVerb = tokenize(folded).some((t) => PROG_VERBS.has(t));
