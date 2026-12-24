@@ -1,18 +1,17 @@
 import { useMemo } from "react";
 import { SCORE_WEIGHTS, type Coach } from "@/lib/faro/coach";
-import { formatMoney } from "@/lib/faro/money";
-import { envelopesOf } from "@/lib/faro/sobre";
 import { useCoach } from "./panorama";
-import { useFaro } from "./provider";
 
 /**
  * 1.3.420 — LAS FIGURAS DEL MANUAL (fallo de Oscar, 2026-11-22 13:53):
  * el Manual tiene la habitación entera, así que donde el caso lo amerita
- * DICE MÁS Y MUESTRA MÁS: la explicación también se dibuja, con los
- * números reales del libro de quien lee — nunca una ilustración genérica.
- * El banco no dibuja: declara; este es el registro de qué tema lleva qué
- * figura. La primera: la salud, con el mismo motor (coach) y la misma
- * escala que la tarjeta de ayuda de Estudio — una sola verdad, dos casas.
+ * DICE MÁS Y MUESTRA MÁS: la explicación también se dibuja. La salud
+ * se dibuja con los números reales del libro de quien lee, porque su
+ * tema es su nota; el plan se dibuja con el ejemplo asentado, porque
+ * su tema es el concepto (fallo de Oscar, 2026-12-24). El banco no
+ * dibuja: declara; este es el registro de qué tema lleva qué figura.
+ * La primera: la salud, con el mismo motor (coach) y la misma escala
+ * que la tarjeta de ayuda de Estudio — una sola verdad, dos casas.
  */
 const FIGURE_FOR: Record<string, "health" | "plan"> = { salud: "health", sobres: "plan" };
 
@@ -26,60 +25,46 @@ export function ManualFigure({ topicId, lang }: { topicId: string; lang: "es" | 
 /**
  * El plan, dibujado (orden de Oscar, 2026-12-23): la explicación de
  * qué es cada piso se entiende mejor en un diagrama que en párrafos.
- * Con un plan vivo en el libro, la figura dibuja ESE plan, con sus
- * nombres y sus montos; sin plan vivo, dibuja el ejemplo del propio
- * tema («Vacaciones»), declarado en su rótulo.
+ * La figura enseña el concepto con el ejemplo asentado que Oscar
+ * aprobó («Vacaciones»), SIEMPRE: este es el Manual y no tiene por
+ * qué estar subordinado a los datos de quien lee (fallo de Oscar,
+ * 2026-12-24, al ver su plan vivo dibujado con un solo tipo, sin
+ * sus clases y sin declarar lo no repartido). La rama del plan vivo
+ * salió entera; la figura de la salud no se toca, porque su tema sí
+ * es la nota de quien lee.
  */
 function PlanFigure({ lang }: { lang: "es" | "en" }) {
-  const { session, names } = useFaro();
-  const state = session?.ledger ?? null;
   const en = lang === "en";
-  const live = state ? envelopesOf(state).find((e) => e.state === "live") : undefined;
-  const data = live
-    ? {
-        real: true,
-        name: live.name,
-        total: formatMoney(live.totalMinor, live.currency, lang),
-        cat: live.categoryId ? names.cat(live.categoryId) : null,
-        parts: live.parts.slice(0, 3).map((p) => ({
-          name: p.name,
-          amount: formatMoney(p.amountMinor, live.currency, lang),
-          subs: p.subs.slice(0, 3).map((s) => ({ name: s.name, amount: formatMoney(s.amountMinor, live.currency, lang) })),
-        })),
-      }
-    : {
-        real: false,
-        name: en ? "Vacation" : "Vacaciones",
-        total: "$1,000",
-        cat: en ? "Travel" : "Viajes",
-        parts: [
-          {
-            name: en ? "Food" : "Comida",
-            amount: "$400",
-            subs: [
-              { name: en ? "Restaurant" : "Restaurante", amount: "$150" },
-              { name: en ? "Home" : "Casa", amount: "$250" },
-            ],
-          },
-          { name: en ? "Treats" : "Gustos", amount: "$300", subs: [] },
-          { name: "Hotel", amount: "$300", subs: [] },
+  const data = {
+    name: en ? "Vacation" : "Vacaciones",
+    total: "$1,000",
+    cat: en ? "Travel" : "Viajes",
+    parts: [
+      {
+        name: en ? "Food" : "Comida",
+        amount: "$400",
+        subs: [
+          { name: en ? "Restaurant" : "Restaurante", amount: "$150" },
+          { name: en ? "Home" : "Casa", amount: "$250" },
         ],
-      };
+      },
+      { name: en ? "Treats" : "Gustos", amount: "$300", subs: [] as { name: string; amount: string }[] },
+      { name: "Hotel", amount: "$300", subs: [] as { name: string; amount: string }[] },
+    ],
+  };
   return (
     <figure className="mn-fig" aria-label={en ? "A plan, drawn" : "Un plan, dibujado"}>
-      <figcaption className="mn-fig-cap">{data.real ? (en ? "Your plan, from inside" : "Tu plan, por dentro") : en ? "A plan, from inside" : "Un plan, por dentro"}</figcaption>
+      <figcaption className="mn-fig-cap">{en ? "A plan, from inside" : "Un plan, por dentro"}</figcaption>
       <div className="mn-plan">
         <div className="mn-plan-head">
           <span className="mn-plan-k">Plan</span>
           <b>{data.name}</b>
           <span className="mn-plan-amt">{data.total}</span>
         </div>
-        {data.cat ? (
-          <div className="mn-plan-cat">
-            <span className="mn-plan-k">{en ? "Category" : "Categoría"}</span>
-            <span>{data.cat}</span>
-          </div>
-        ) : null}
+        <div className="mn-plan-cat">
+          <span className="mn-plan-k">{en ? "Category" : "Categoría"}</span>
+          <span>{data.cat}</span>
+        </div>
         {data.parts.map((p) => (
           <div key={p.name} className="mn-plan-part">
             <div className="mn-plan-row">
@@ -98,13 +83,9 @@ function PlanFigure({ lang }: { lang: "es" | "en" }) {
         ))}
       </div>
       <p className="mn-fig-note">
-        {data.real
-          ? en
-            ? "Two floors and no more: types inside the plan, classes inside a type. A class's spending already lives inside its type's: it is never counted twice."
-            : "Dos pisos y no más: tipos dentro del plan y clases dentro de un tipo. El gasto de una clase ya vive dentro del de su tipo: nunca se cuenta dos veces."
-          : en
-            ? "Count it this way: the types add up to the plan, $400 + $300 + $300 = $1,000. The classes already live inside their type: $150 + $250 are Food's $400, not added on top."
-            : "Cuéntalo así: los tipos suman el plan, $400 + $300 + $300 = $1,000. Las clases ya viven dentro de su tipo: $150 + $250 son los $400 de Comida, no se suman encima."}
+        {en
+          ? "Count it this way: the types add up to the plan, $400 + $300 + $300 = $1,000. The classes already live inside their type: $150 + $250 are Food's $400, not added on top."
+          : "Cuéntalo así: los tipos suman el plan, $400 + $300 + $300 = $1,000. Las clases ya viven dentro de su tipo: $150 + $250 son los $400 de Comida, no se suman encima."}
       </p>
     </figure>
   );

@@ -50,6 +50,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1046",
+    date: "2026-12-24",
+    level: "grande",
+    topic: "sobres",
+    title: {
+      es: "El ejemplo del plan, siempre el mismo",
+      en: "The plan example, always the same",
+    },
+    points: {
+      es: [
+        "La figura del plan en el Manual ahora muestra siempre el ejemplo asentado, completo: sus tipos suman el plan y sus clases viven dentro de su tipo.",
+        "Tu plan sigue siendo tuyo: la figura enseña el concepto y ya no se mezcla con tus datos.",
+      ],
+      en: [
+        "The plan figure in the Manual now always shows the settled example, complete: its types add up to the plan and its classes live inside their type.",
+        "Your plan stays yours: the figure teaches the concept and no longer mixes with your data.",
+      ],
+    },
+  },
+  {
     version: "1.3.1045",
     date: "2026-12-24",
     level: "menor",
