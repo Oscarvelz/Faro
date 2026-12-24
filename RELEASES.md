@@ -8811,3 +8811,36 @@ medida en su silla.
 Corrida de la casa: 7.906 pruebas, tipos en cero; fallos únicos los tres especímenes parados (captura882, la frontera, la YearCard y el censo de ola12 en su forma parada).
 Novedades: nota menor con el tema del Asesor, la
 línea del acta textual.
+
+## 1.3.1045 — LA MONEDA (frente de los libros de Duet, corte 1)
+
+La moneda manda sobre cada monto. En el relato,
+el «$» nombra USD en amountSpans (con la «c»
+pegada para el C$); en el Asesor, «dollars»
+entra en amountsIn y la decisión entera vive en
+verbAmounts: la declinación honesta de «pesos»
+queda en la mesa sin convertirse como si fueran
+córdobas, y las preguntas servidas de una
+tarjeta se responden en la moneda de la tarjeta,
+con los agregados convertidos a la moneda de la
+vista. Es el primer corte del frente abierto
+sobre las clases que Duet el real midió con sus
+libros plantados, con la ley dirimida por el
+comandante (la línea que decide es dónde nace el
+dinero, no dónde se guarda).
+
+Medida del Constructor, declarada en su acta
+(ACTA-CORTE-1-MONEDA): batería de la moneda 8 de
+8; par de campo 0 de 4.939; su suite con solo la
+pareja parada de la base, comprobada idéntica
+sobre el vivo 1044. Composición de Canon: su
+base es el árbol vivo 1044 (relato trae la cura
+de la 1041 y ask2 la cerca de 1012 una sola vez y
+el vocabulario de la 1043), copia al por mayor
+con las huellas verificadas; sin enmiendas de
+Canon. Grupo del corte en Canon: 76 de 76,
+tipos en cero. El corte 2 del frente, la
+escritura, viene detrás en su propia versión.
+Corrida de la casa: 7.914 pruebas, tipos en cero; fallos únicos los tres especímenes parados (captura882, la frontera, la YearCard y el censo de ola12 en su forma parada).
+Novedades: nota menor con el tema del Asesor, la
+línea del acta textual.
