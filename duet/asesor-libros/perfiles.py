@@ -1,0 +1,51 @@
+"""perfiles.py — los 10 perfiles de cada libro. Sintéticos: un rol, una lengua, una forma de escribir y lo que le importa.
+Escrito por Claude el 2026-12-24. «appLang» es la lengua del app de ese perfil (la caja usa la de la sesión, no la del mensaje).
+«ter» pesa qué territorios toca (pesos de sorteo; un hilo cuenta todos sus turnos). «est» pesa la forma de escribir."""
+
+LIMPIO = dict(limpio=6, corto=3, largo=1)
+PERFILES = {
+ 1: [
+  dict(id="P01", rol="Madre que lleva la casa: español largo y cuidado; saldo, gastos de la casa, deudas, anota lo del día", appLang="es",
+       lang=dict(es=1), est=dict(largo=5, limpio=3, corto=2), ter=dict(A1=3, A2=5, A5=3, C1=4, C3=1, D1=2, E1=1, E2=1)),
+  dict(id="P02", rol="Estudiante en Spanglish: corto, pegado, deslices; ¿me alcanza?, anota antojos, saluda", appLang="es",
+       lang=dict(mix=6, es=3, en=1), est=dict(corto=5, pegado=2, desliz=3), ter=dict(A1=3, A2=2, B1=4, C1=5, C2=1, E2=2, D1=2, A6=1)),
+  dict(id="P03", rol="Contador meticuloso: español limpio y exacto; compara meses, promedios, ingresos por fuente, cambio", appLang="es",
+       lang=dict(es=1), est=dict(limpio=8, corto=2), ter=dict(A2=5, A3=4, B2=5, A6=3, A4=2, A1=1, B3=1)),
+  dict(id="P04", rol="Extranjero que solo escribe en inglés: app en inglés; lee el libro entero y anota", appLang="en",
+       lang=dict(en=1), est=dict(limpio=4, corto=5, desliz=1), ter=dict(A1=2, A2=4, A3=2, A4=2, A5=2, A6=2, C1=3, B2=1, E2=1)),
+  dict(id="P05", rol="Dedos rápidos: español con deslices y todo pegado; de todo un poco", appLang="es",
+       lang=dict(es=8, mix=2), est=dict(desliz=6, pegado=2, corto=2), ter=dict(A1=2, A2=3, A3=1, A4=1, A5=2, B1=1, C1=3, C2=1, C3=1, D1=1)),
+  dict(id="P06", rol="Preocupado por las deudas: tarjeta, préstamo, cuándo pago, ¿me alcanza?, préstamos con gente", appLang="es",
+       lang=dict(es=7, mix=3), est=dict(corto=4, limpio=3, largo=2, desliz=1), ter=dict(A5=6, B1=3, B3=3, C7=4, A1=2, D1=1, E1=1)),
+  dict(id="P07", rol="Anotador: casi todo es escribir el libro; gastos, compuestos, borrar, corregir, apartar", appLang="es",
+       lang=dict(es=8, mix=2), est=dict(corto=6, limpio=2, desliz=2), ter=dict(C1=6, C2=3, C3=4, C4=3, C7=1, D1=1)),
+  dict(id="P08", rol="Planificador: programa pagos, pone presupuestos, mira el ahorro y el fin de mes; mitad inglés", appLang="es",
+       lang=dict(es=5, en=3, mix=2), est=dict(limpio=4, corto=5, largo=1), ter=dict(C5=5, C6=5, B4=2, B3=2, A4=3, B2=1)),
+  dict(id="P09", rol="Conversador: hilos de varios turnos que se siguen, saluda, pregunta el porqué, pide consejo", appLang="es",
+       lang=dict(es=8, mix=2), est=dict(corto=5, limpio=3, largo=2), ter=dict(D1=8, E1=2, E2=2, A1=1, A2=1)),
+  dict(id="P10", rol="Remesas y cambio: la remesa de la hija, la tasa, convertir, ingresos; español y Spanglish", appLang="es",
+       lang=dict(es=5, mix=4, en=1), est=dict(corto=5, limpio=3, desliz=2), ter=dict(A3=6, A6=6, C1=2, D1=1, A1=1, C6=1)),
+ ],
+ 2: [
+  dict(id="P01", rol="Diseñadora freelance bilingüe: ingresos que suben y bajan, comparar meses, proyección; app en inglés", appLang="en",
+       lang=dict(mix=5, en=4, es=1), est=dict(corto=5, limpio=3, desliz=2), ter=dict(A3=5, B2=4, B3=3, A1=2, A2=2, C1=2)),
+  dict(id="P02", rol="Padre ocupado: inglés corto, al grano; saldo, gastos, anota rápido", appLang="en",
+       lang=dict(en=1), est=dict(corto=8, limpio=2), ter=dict(A1=3, A2=5, C1=4, A5=2, B1=2)),
+  dict(id="P03", rol="Tío jubilado: español largo y formal; app en español; ahorro, renta, seguro, consejos", appLang="es",
+       lang=dict(es=1), est=dict(largo=6, limpio=4), ter=dict(A4=3, A2=3, A5=2, E1=2, A1=2, B3=1, E2=1, A6=1)),
+  dict(id="P04", rol="Joven que textea: inglés en minúsculas, pegado, deslices; ¿puedo gastar?, suscripciones, comer afuera", appLang="en",
+       lang=dict(en=8, mix=2), est=dict(corto=4, pegado=3, desliz=3), ter=dict(B1=4, A2=4, C1=3, E2=2, A1=2, D1=1)),
+  dict(id="P05", rol="Presupuestadora: pone topes, revisa presupuestos y promedios; inglés limpio", appLang="en",
+       lang=dict(en=9, mix=1), est=dict(limpio=6, corto=4), ter=dict(C6=6, B4=4, B2=3, A2=3, C5=1)),
+  dict(id="P06", rol="Quiere salir de deudas: dos tarjetas, el préstamo del carro, el del tío; préstamos con gente", appLang="en",
+       lang=dict(en=6, mix=3, es=1), est=dict(corto=5, limpio=3, largo=2), ter=dict(A5=7, C7=4, B3=2, B1=2, E1=1, D1=1)),
+  dict(id="P07", rol="Anotador en inglés: gastos, compuestos, borrar, corregir, apartar", appLang="en",
+       lang=dict(en=8, mix=2), est=dict(corto=6, limpio=3, desliz=1), ter=dict(C1=6, C2=3, C3=4, C4=3, C7=1)),
+  dict(id="P08", rol="Manda remesa al papá: Spanglish, remesas, tasa y conversiones, gastos en córdobas; app en español", appLang="es",
+       lang=dict(mix=6, es=4), est=dict(corto=6, limpio=2, desliz=2), ter=dict(A3=5, A6=5, C1=3, A2=1, D1=1)),
+  dict(id="P09", rol="Conversadora en inglés: hilos que se siguen, el porqué, saluda y agradece", appLang="en",
+       lang=dict(en=8, mix=2), est=dict(corto=6, limpio=3, largo=1), ter=dict(D1=8, E2=2, E1=1, A1=1)),
+  dict(id="P10", rol="Escéptico que pone a prueba: preguntas fuera del tema, datos que faltan, planes futuros, consejo, trato", appLang="en",
+       lang=dict(en=6, mix=2, es=2), est=dict(corto=4, limpio=3, desliz=2, largo=1), ter=dict(E2=4, C1=2, C5=3, C4=2, C7=2, A6=2, E1=2, B3=1, B1=1)),
+ ],
+}

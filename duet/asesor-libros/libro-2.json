@@ -1,0 +1,40 @@
+{
+  "nombre": "Libro 2 · independiente en dólares",
+  "nota": "Sintético, escrito por Claude el 2026-12-24 para medir al Asesor. Ninguna persona real. Moneda de vista dólares; cuatro meses, el último a medias.",
+  "appLang": "en",
+  "display": "USD",
+  "rateE4": 366200,
+  "today": "2026-12-09",
+  "key": "2026-12",
+  "months": ["2026-09", "2026-10", "2026-11", "2026-12"],
+  "emergencyMonths": 6,
+  "customSubs": [{"cat": "f-ahorro", "id": "f.ahorro.cuenta", "name": "Savings account"}],
+  "lines": [
+    {"id": "fre", "kind": "income-variable", "concept": "Freelance design", "cur": "USD", "day": {"2026-09": 8, "2026-10": 7, "2026-11": 10, "2026-12": 6}, "amt": {"2026-09": 1250, "2026-10": 980, "2026-11": 1430, "2026-12": 640}},
+    {"id": "cla", "kind": "income-fixed", "concept": "Tutoring", "cur": "USD", "day": 1, "amt": 320},
+    {"id": "ren", "kind": "expense-fixed", "concept": "Rent", "cur": "USD", "day": 1, "amt": 520, "cat": "f-casa", "sub": "f.casa.renta", "recurring": true},
+    {"id": "int", "kind": "expense-fixed", "concept": "Internet", "cur": "USD", "day": 4, "amt": 38, "cat": "f-casa", "sub": "f.casa.internet"},
+    {"id": "cel", "kind": "expense-fixed", "concept": "Phone plan", "cur": "USD", "day": 12, "amt": 25, "cat": "f-casa", "sub": "f.casa.celular"},
+    {"id": "sup", "kind": "expense-fixed", "concept": "Groceries", "cur": "USD", "day": 5, "amt": {"2026-09": 240, "2026-10": 265, "2026-11": 228, "2026-12": 96}, "cat": "f-alimentos", "sub": "f.alimentos.despensa"},
+    {"id": "gas", "kind": "expense-fixed", "concept": "Gasoline", "cur": "USD", "day": 15, "amt": 70, "cat": "f-transporte", "sub": "f.transporte.gasolina"},
+    {"id": "seg", "kind": "expense-fixed", "concept": "Health insurance", "cur": "USD", "day": 3, "amt": 64, "cat": "f-seguros", "sub": "f.seguros.medico"},
+    {"id": "nfx", "kind": "expense-fixed", "concept": "Netflix", "cur": "USD", "day": 2, "amt": 15.49, "cat": "v-entretenimiento", "sub": "v.entretenimiento.tv"},
+    {"id": "spo", "kind": "expense-fixed", "concept": "Spotify", "cur": "USD", "day": 2, "amt": 11.99, "cat": "v-entretenimiento", "sub": "v.entretenimiento.tv"},
+    {"id": "res", "kind": "expense-variable", "concept": "Restaurants", "cur": "USD", "day": {"2026-09": 20, "2026-10": 20, "2026-11": 20, "2026-12": 7}, "amt": {"2026-09": 72, "2026-10": 118, "2026-11": 85, "2026-12": 34}, "cat": "v-entretenimiento", "sub": "v.entretenimiento.restaurantes"},
+    {"id": "gym", "kind": "expense-fixed", "concept": "Gym", "cur": "USD", "day": 1, "amt": 30, "cat": "v-personales", "sub": "v.personales.salud"},
+    {"id": "rop", "kind": "expense-variable", "concept": "Clothes", "cur": "USD", "day": 28, "amt": {"2026-11": 140}, "cat": "v-personales", "sub": "v.personales.ropa"},
+    {"id": "caf", "kind": "expense-variable", "concept": "Coffee", "cur": "NIO", "day": {"2026-09": 14, "2026-10": 14, "2026-11": 14, "2026-12": 8}, "amt": {"2026-09": 280, "2026-10": 280, "2026-11": 280, "2026-12": 150}, "cat": "v-hormiga", "sub": "v.hormiga.cafe"},
+    {"id": "rem", "kind": "expense-fixed", "concept": "Remittance to Dad", "cur": "USD", "day": 10, "amt": 120, "cat": "f-remesas", "sub": "f.remesas.envios", "to": "papa"},
+    {"id": "vet", "kind": "expense-variable", "concept": "Vet", "cur": "USD", "day": 22, "amt": {"2026-10": 95}, "cat": "v-mascotas", "sub": "v.mascotas.vet"},
+    {"id": "ret", "kind": "expense-fixed", "concept": "Retirement fund", "cur": "USD", "day": 2, "amt": 150, "cat": "f-ahorro", "sub": "f.ahorro.retiro", "fund": "saldo", "fundHost": "f.ahorro.cuenta", "ahorro": "retiro"},
+    {"id": "cta", "kind": "expense-fixed", "concept": "Savings account", "cur": "USD", "day": 1, "amt": {"2026-12": 0}, "cat": "f-ahorro", "sub": "f.ahorro.cuenta", "balance": 2400, "ahorro": "cuenta"}
+  ],
+  "cards": [
+    {"id": "visa", "name": "Visa Oro", "network": "visa", "last4": "8820", "cur": "USD", "limit": 2000, "dueDay": 18, "balance": 412.30, "min": 35, "snapOn": "2026-12-01"},
+    {"id": "mc", "name": "Mastercard", "network": "mastercard", "last4": "1907", "cur": "USD", "limit": 700, "dueDay": 24, "balance": 96.80, "min": 15, "snapOn": "2026-12-01"}
+  ],
+  "loans": [
+    {"id": "auto", "lender": "Banco", "who": "entity", "amount": 4800, "cur": "USD", "takenOn": "2026-03-01", "dueDay": 20},
+    {"id": "tio", "lender": "Tío Ernesto", "who": "person", "amount": 300, "cur": "USD", "takenOn": "2026-11-02", "dueDay": 0}
+  ]
+}

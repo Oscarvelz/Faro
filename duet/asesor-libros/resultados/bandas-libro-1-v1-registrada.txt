@@ -1,0 +1,23 @@
+Total 59.2 % (banda 55–72): en banda
+Falsos 126 (banda 30–90): PEOR
+A1: 73 % (banda 70–95) en banda
+A2: 66 % (banda 60–90) en banda
+A3: 50 % (banda 50–80) en banda
+A4: 80 % (banda 60–90) en banda
+A5: 45 % (banda 60–90) PEOR
+A6: 51 % (banda 55–85) PEOR
+B1: 74 % (banda 70–95) en banda
+B2: 59 % (banda 40–75) en banda
+B3: 36 % (banda 70–95) PEOR
+B4: 53 % (banda 70–100) PEOR
+C1: 72 % (banda 55–80) en banda
+C2: 31 % (banda 50–85) PEOR
+C3: 64 % (banda 45–80) en banda
+C4: 10 % (banda 30–70) PEOR
+C5: 81 % (banda 40–75) MEJOR
+C6: 9 % (banda 40–80) PEOR
+C7: 73 % (banda 40–75) en banda
+D1: 57 % (banda 50–75) en banda
+E1: 40 % (banda 60–90) PEOR
+E2: 79 % (banda 60–90) en banda
+11 de 20 territorios en banda
