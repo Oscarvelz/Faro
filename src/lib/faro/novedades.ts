@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1038",
+    date: "2026-12-24",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "Dictar sin confusiones",
+      en: "Dictating without mix-ups",
+    },
+    points: {
+      es: [
+        "El Asesor ya no confunde la fecha con una cantidad ni un pago con lo que falta por pagar cuando le dictas tus movimientos.",
+      ],
+      en: [
+        "The Advisor no longer mistakes a date for an amount or a payment for what is still owed when you dictate your movements to it.",
+      ],
+    },
+  },
+  {
     version: "1.3.1037",
     date: "2026-12-24",
     level: "menor",

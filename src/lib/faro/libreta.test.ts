@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { answerBankQuestion } from "./ask2";
-import { alPreguntar, aplicarTurno, sesionVacia, type SesionHilo } from "./libreta";
+import { actoDelDictado, alPreguntar, aplicarTurno, sesionVacia, type SesionHilo } from "./libreta";
 import { makeNamer } from "./defaults";
 import { HOY_PRUEBA, KEY_PRUEBA, libroPrueba } from "./libro-prueba";
 
@@ -101,6 +101,63 @@ test("la edad se juzga al preguntar: tras 45 minutos la primera pregunta no toca
   hilo = alPreguntar(hilo, "2026-11-28T12:45:00.000Z");
   const r = answerBankQuestion(state, KEY_PRUEBA, "es", names, "cuanto me ha devuelto", ctx as any, HOY_PRUEBA, undefined, undefined, [], null, null, undefined, hilo);
   assert.ok(!(r.kind === "answer" && r.verdict.includes("Del préstamo a tu hermano")), "con alPreguntar la sesión expirada no sirve el acto");
+});
+
+test("las cercas del cierre del Corredor: el día no es monto y la pregunta no es acto", () => {
+  /* C3580: «el dia 15 en q gaste» fabricaba «Del gasto:
+   * fueron $15» leyendo el día como monto. */
+  assert.equal(actoDelDictado("el dia 15 en q gaste"), null);
+  const r = cadena(["el dia 15 en q gaste", "y cuanto"]);
+  assert.ok(!(r.kind === "answer" && r.verdict.includes("Del gasto")), "sin acto fabricado");
+  /* C2429: una pregunta con «paid» no se vuelve acto. */
+  assert.equal(actoDelDictado("on the 5000 loan how much have i paid so far"), null);
+});
+
+test("las cercas del cierre: ningún pago se sirve como resto debido", () => {
+  /* C4258 y C4623: tras dictar un pago, «cuánto debo
+   * todavía» no recibe el monto del pago: sin el total
+   * del préstamo en el acto, la pieza cede. */
+  const r1 = cadena(["le pague 600 a don ramon del prestamo", "cuanto le debo todavia"]);
+  assert.ok(!(r1.kind === "answer" && /Del pago: fueron \$600/.test(r1.verdict)), "el pago no es el resto");
+  const r2 = cadena(["paid don ramon 600 on the loan", "how much do i still owe him now"], "en");
+  assert.ok(!(r2.kind === "answer" && /From the payment: it was \$600/.test(r2.verdict)), "the payment is not the remainder");
+  /* C4606: el pago de la tarjeta tampoco es su resto. */
+  const r3 = cadena(["hey paid 800 on the card", "how much do i still owe on it"], "en");
+  assert.ok(!(r3.kind === "answer" && /From the payment: it was \$800/.test(r3.verdict)), "the card payment is not its remainder");
+  /* Y el resto computable sí se sirve: préstamo dictado
+   * menos devolución dictada, del mismo referente — el
+   * resto computado, no el monto del pago. */
+  const r4 = cadena(["le preste 500 a mi hermano el martes", "mi hermano me devolvio 200", "cuanto me debe todavia"]);
+  assert.equal(r4.kind, "answer");
+  if (r4.kind === "answer") {
+    assert.match(r4.verdict, /\$300/, "el resto computado del préstamo");
+    assert.doesNotMatch(r4.verdict, /fueron \$200/, "no el monto de la devolución");
+  }
+});
+
+test("las cercas del cierre: el saldo previo nunca se sirve del acto", () => {
+  /* C4244 y C4611: «cuánto me quedaba antes de eso» no
+   * recibe el monto del gasto; la libreta no lleva saldo
+   * corrido. */
+  const r1 = cadena(["gaste 250 en el super el sabado", "y cuanto me quedaba antes de eso"]);
+  assert.ok(!(r1.kind === "answer" && /Del gasto: fueron \$250/.test(r1.verdict)), "el gasto no es el saldo previo");
+  const r2 = cadena(["spent 250 on groceries saturday", "and how much did i have before that"], "en");
+  assert.ok(!(r2.kind === "answer" && /From the expense: it was \$250/.test(r2.verdict)), "the expense is not the prior balance");
+});
+
+test("el pronombre inglés sigue a la persona y la moneda pedida se nombra", () => {
+  /* C4931: «lent my sister 800» recibía «he». */
+  const r1 = cadena(["lent my sister 800", "when and how much has she paid back"], "en");
+  assert.equal(r1.kind, "answer");
+  if (r1.kind === "answer") {
+    assert.match(r1.verdict, /she has not paid/, "pronombre de la hermana");
+    assert.match(r1.verdict, /sister/, "el eco la nombra");
+  }
+  /* C4229: pedir pesos sobre un acto en dólares nombra
+   * la moneda y no inventa el cambio. */
+  const r2 = cadena(["le mande 200 dolares a mi mama el viernes", "cuanto fue en pesos"]);
+  assert.equal(r2.kind, "answer");
+  if (r2.kind === "answer") assert.match(r2.verdict, /cambio a pesos no lo tengo/, "sin conversión inventada");
 });
 
 test("el eco en inglés no carga la preposición en el nombre", () => {

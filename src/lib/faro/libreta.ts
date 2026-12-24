@@ -59,7 +59,15 @@ function diaEn(f: string): string | undefined {
 }
 
 function montoEn(f: string): number | undefined {
-  const m = f.match(/\$?\s*(\d[\d.,]*)\s*(dolares|dollars|pesos)?/);
+  /* Cerca del Corredor (cierre de la Fase 4): ningún número
+   * de día o de fecha se lee como monto del acto. Se
+   * retiran las formas de fecha antes de buscar la cifra:
+   * «el dia 15», «day 3», «on the 5th», «el 15 de
+   * noviembre». */
+  const sinFecha = f
+    .replace(/\b(el dia|dia|day|on the|the)\s+\d{1,2}(st|nd|rd|th)?\b/g, " ")
+    .replace(/\b\d{1,2}\s+de\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b/g, " ");
+  const m = sinFecha.match(/\$?\s*(\d[\d.,]*)\s*(dolares|dollars|pesos)?/);
   if (!m) return undefined;
   const v = Number(m[1].replace(/,/g, ""));
   return Number.isFinite(v) && v > 0 ? v : undefined;
@@ -77,6 +85,10 @@ function personaEn(f: string): { clave: string; texto: string } | undefined {
    * devolvio…» nombra a la persona sin preposición. */
   const sujeto = f.match(/^(?:oye\s+)?(?:mi|my)\s+([a-z]+)\b/);
   if (sujeto && PERSONAS_CLAVE[sujeto[1]]) return { clave: PERSONAS_CLAVE[sujeto[1]], texto: sujeto[1] };
+  /* El posesivo en cualquier parte: «lent my sister 800»
+   * nombra a la persona sin preposición ni apertura. */
+  const posesivo = f.match(/\b(?:mi|my)\s+([a-z]+)\b/);
+  if (posesivo && PERSONAS_CLAVE[posesivo[1]]) return { clave: PERSONAS_CLAVE[posesivo[1]], texto: posesivo[1] };
   const m = f.match(/\b(?:a|de|para|to|from)\s+(?:mi\s+|my\s+)?([a-z]+)(?:\s+([a-z]+))?/);
   if (!m) return undefined;
   const clave = PERSONAS_CLAVE[m[1]];
@@ -91,10 +103,16 @@ function personaEn(f: string): { clave: string; texto: string } | undefined {
 export function actoDelDictado(raw: string): ActoV1 | null {
   const f = plegar(raw);
   if (/\?/.test(raw) || /^(cuanto|cuando|cual|como|hay|tengo|puedo|what|how|when|which|did|do|is|are)\b/.test(f)) return null;
+  /* Una pregunta no se vuelve acto por llevar el verbo en
+   * pasado: «on the 5000 loan how much have i paid so far»
+   * trae «paid» y es pregunta entera (espécimen C2429 del
+   * cierre del Corredor). Y un fragmento de pregunta
+   * («el dia 15 en q gaste», C3580) tampoco es dictado. */
+  if (/\b(how much|how many|cuanto|cuanta|cuantos|cuando|cual|en q|en que)\b/.test(f)) return null;
   const monto = montoEn(f);
   const dia = diaEn(f);
   const persona = personaEn(f);
-  const base: ActoV1 = { version: 1, operacion: "otro", familia: "historia", moneda: "USD", texto: raw.trim() };
+  const base: ActoV1 = { version: 1, operacion: "otro", familia: "historia", moneda: /\bpesos\b/.test(f) ? "NIO" : "USD", texto: raw.trim() };
   if (dia) base.periodo = { dia };
   if (persona) { base.persona = persona.clave; base.personaTexto = persona.texto; }
 
@@ -240,6 +258,10 @@ export function responderDelActo(s: SesionHilo, preguntaRaw: string, lang: "es" 
   if (!acto) return null;
   const eco = ecoDe(acto, lang);
   const es = lang === "es";
+  /* El pronombre inglés sigue a la persona del acto
+   * (defecto nombrado en el cierre del Corredor sobre
+   * C4931: «lent my sister 800» recibía «he»). */
+  const pron = acto.persona && ["hermana", "mama", "prima", "cunada", "sobrina", "abuela", "amiga", "hija"].includes(acto.persona) ? "she" : "he";
   /* Las devoluciones se suman de la pila, del mismo
    * referente: actos de devolución de la misma persona. */
   if (/\b(devolvio|devolvieron|devuelto|regreso|paid back)\b/.test(f) && acto.operacion === "prestar" && acto.monto) {
@@ -247,18 +269,47 @@ export function responderDelActo(s: SesionHilo, preguntaRaw: string, lang: "es" 
     const total = devs.reduce((acc, a) => acc + (a.monto?.valor ?? 0), 0);
     if (/\b(todo|todos|all|everything|completo)\b/.test(f) || /\bya\b/.test(f)) {
       const falta = acto.monto.valor - total;
-      if (falta <= 0) return { familia: "deudas", verdict: es ? `${eco}: te devolvió todo, ${dinero(acto.monto.valor)}.` : `${eco}: he paid it all back, ${dinero(acto.monto.valor)}.` };
-      if (total === 0) return { familia: "deudas", verdict: es ? `${eco}: todavía no te ha devuelto nada; el préstamo fue de ${dinero(acto.monto.valor)}.` : `${eco}: he has not paid anything back yet; the loan was ${dinero(acto.monto.valor)}.` };
-      return { familia: "deudas", verdict: es ? `${eco}: todavía no todo; te ha devuelto ${dinero(total)} de ${dinero(acto.monto.valor)}.` : `${eco}: not all yet; he has paid back ${dinero(total)} of ${dinero(acto.monto.valor)}.` };
+      if (falta <= 0) return { familia: "deudas", verdict: es ? `${eco}: te devolvió todo, ${dinero(acto.monto.valor)}.` : `${eco}: ${pron} paid it all back, ${dinero(acto.monto.valor)}.` };
+      if (total === 0) return { familia: "deudas", verdict: es ? `${eco}: todavía no te ha devuelto nada; el préstamo fue de ${dinero(acto.monto.valor)}.` : `${eco}: ${pron} has not paid anything back yet; the loan was ${dinero(acto.monto.valor)}.` };
+      return { familia: "deudas", verdict: es ? `${eco}: todavía no todo; te ha devuelto ${dinero(total)} de ${dinero(acto.monto.valor)}.` : `${eco}: not all yet; ${pron} has paid back ${dinero(total)} of ${dinero(acto.monto.valor)}.` };
     }
     return { familia: "deudas", verdict: total === 0
-      ? (es ? `${eco}: todavía no te ha devuelto nada; el préstamo fue de ${dinero(acto.monto.valor)}.` : `${eco}: he has not paid anything back yet; the loan was ${dinero(acto.monto.valor)}.`)
-      : (es ? `${eco}: te ha devuelto ${dinero(total)} de ${dinero(acto.monto.valor)}.` : `${eco}: he has paid back ${dinero(total)} of ${dinero(acto.monto.valor)}.`) };
+      ? (es ? `${eco}: todavía no te ha devuelto nada; el préstamo fue de ${dinero(acto.monto.valor)}.` : `${eco}: ${pron} has not paid anything back yet; the loan was ${dinero(acto.monto.valor)}.`)
+      : (es ? `${eco}: te ha devuelto ${dinero(total)} de ${dinero(acto.monto.valor)}.` : `${eco}: ${pron} has paid back ${dinero(total)} of ${dinero(acto.monto.valor)}.`) };
   }
   if (/\b(cuando|when)\b/.test(f) && acto.periodo?.dia) {
     return { familia: acto.familia, verdict: es ? `${eco}: fue el ${acto.periodo.dia}.` : `${eco}: it was on ${acto.periodo.dia}.` };
   }
+  /* Cercas del cierre del Corredor (Fase 4). El saldo
+   * previo («cuánto me quedaba antes de eso», «how much
+   * did i have before that») nunca se sirve: la libreta
+   * no lleva saldo corrido. */
+  if (/\b(antes de|before that|before this|quedaba antes|tenia antes|did i have before)\b/.test(f)) return null;
+  /* El resto debido: ningún monto de pago se sirve como
+   * resto. Solo se sirve cuando el resto se puede
+   * computar de los actos: un préstamo dictado del mismo
+   * referente menos sus devoluciones y pagos dictados.
+   * Sin el total del préstamo en el acto, la pieza cede
+   * y la falta honesta de la base responde. */
+  if (/\b(todavia|aun|still|owe|owed|owing|debo|debe|quedan|falta|faltan|left|remaining)\b/.test(f) || /\bcuanto queda\b/.test(f)) {
+    const pila = [...s.actos, ...(s.borrador ? [s.borrador] : [])];
+    const prestamo = acto.persona ? pila.find((a) => a.operacion === "prestar" && a.persona === acto.persona && a.monto) : undefined;
+    if (!prestamo?.monto) return null;
+    const pagado = pila.filter((a) => (a.devolucion || a.operacion === "pagar") && a.persona === acto.persona).reduce((acc, a) => acc + (a.monto?.valor ?? 0), 0);
+    const resto = prestamo.monto.valor - pagado;
+    if (resto < 0) return null;
+    const ecoP = ecoDe(prestamo, lang);
+    return { familia: "deudas", verdict: es ? `${ecoP}: todavía debe ${dinero(resto)} de ${dinero(prestamo.monto.valor)}.` : `${ecoP}: ${dinero(resto)} is still owed of ${dinero(prestamo.monto.valor)}.` };
+  }
   if (/\b(cuanto|cuanta|how much)\b/.test(f) && acto.monto) {
+    /* La conversión de moneda no se inventa: si la
+     * pregunta pide otra moneda que la del acto, se sirve
+     * el monto con su moneda nombrada y se dice que el
+     * cambio no se tiene (parciales C4229 y C4596). */
+    const pidePesos = /\b(pesos|cordobas|nio)\b/.test(f);
+    const pideDolares = /\b(dolares|dollars|usd)\b/.test(f);
+    if (pidePesos && acto.moneda === "USD") return { familia: acto.familia, verdict: es ? `${eco}: fueron ${dinero(acto.monto.valor)} dólares; el cambio a pesos no lo tengo.` : `${eco}: it was ${dinero(acto.monto.valor)} dollars; I don't have the exchange to pesos.` };
+    if (pideDolares && acto.moneda !== "USD") return { familia: acto.familia, verdict: es ? `${eco}: fueron ${acto.monto.valor} pesos; el cambio a dólares no lo tengo.` : `${eco}: it was ${acto.monto.valor} pesos; I don't have the exchange to dollars.` };
     return { familia: acto.familia, verdict: es ? `${eco}: fueron ${dinero(acto.monto.valor)}.` : `${eco}: it was ${dinero(acto.monto.valor)}.` };
   }
   return null;
