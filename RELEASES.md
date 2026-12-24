@@ -8921,3 +8921,70 @@ grandes 1046 y 1047, quedó curada en esta
 composición y su cerca corre limpia.
 Novedades: nota menor con el tema del Asesor, la
 línea del acta textual.
+
+## 1.3.1049 — LA VELOCIDAD DE CLAUDE (PR #43)
+
+El PR #43 de Claude, el agente, compuesto en
+Canon por la vía de la casa: muestra y
+medición, no pasada entera. Su trabajo, en
+dos tandas sobre la 1.3.1046: el barrido
+general (552e455) y el reloj de Cyberpunk
+(f2a78a0).
+
+La muestra, verificada por mi mano sobre el
+árbol vivo de la 1048: ocho de los nueve
+archivos que toca llegan byte-idénticos a
+su base de la 1046 (solo tron.css difiere,
+por la ola 1047, y se compuso a tres vías
+sin conflictos, con el multiconjunto exacto:
+todas sus líneas y todas las de la 1047
+presentes); y su diagnóstico se comprueba
+en el árbol: la regla [data-late] no está en
+styles.css (cuenta 0: la 1040 la perdió en
+silencio, como él dijo), e i18n y sobres
+forman sus fechas con el formateador crudo,
+una y dos veces, existiendo datefmt en el
+árbol. De sus tres puntos de vigilancia:
+(1) las tres piezas perdidas de la 1040 son
+las que él nombra, verificadas ausentes una
+a una; su cerca nueva las ata desde hoy.
+(2) La opacidad base de .pano-agenda > i
+sube de 0.9 a 1, como él mismo lo señaló:
+entra como él la dejó. (3) Queda como ley
+de la casa desde esta ola: todo ornamento
+sin fin de Cyberpunk que no sea transform u
+opacity se registra en cp-ticks.ts, y su
+cerca lo hace cumplir para los siete
+nombres conocidos.
+
+Lo que entra: la regla [data-late]
+restaurada (las tarjetas de abajo esperan
+sin dibujarse, y volver a Estudio vuelve a
+costar lo suyo); el barrido de Central mueve
+su capa en vez de repintar su fondo
+(tron-scan y day-sheen, el mismo camino); el
+brillo del nombre se sostiene mientras se
+desliza y termina cuando termina; las
+fechas de i18n y de sobres usan el
+formateador guardado de la casa (dateFmt);
+las animaciones de Cyberpunk que ya
+terminaron dejan de quedarse con una capa
+por barra (cp-stream, cp-cells-power y
+pano-pop pasan de both a backwards); y el
+reloj nuevo cp-ticks.ts mueve la franja, el
+logo, el tic de la pestaña y los puntos solo
+cuando su dibujo cambia (Estudio en reposo,
+medido por él: de 108 a 32 ms de trabajo por
+segundo). Su cerca scripts/velocidad.test.mjs
+entra entera y corre en Canon: 8 de 8. Grupo
+de la casa sobre el árbol compuesto: 13 de
+13, tipos en cero.
+Corrida de la casa: 7.921 pruebas, tipos en
+cero; 10 fallos, el mismo conjunto sitio por
+sitio que la corrida de la 1048: los cuatro
+especímenes parados y las seis deudas de la
+ola 1047 cuyas curas viajan en la próxima
+ola de Inspiration. Ningún fallo nuevo de
+esta composición, y la cerca de velocidad
+del propio PR corre verde dentro de la
+suite.
