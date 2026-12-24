@@ -8405,3 +8405,118 @@ a la copia tras el chunk 06 por una línea de eco al
 final de la corrida y se corrió aislada sobre la misma
 copia: 11 de 11). Novedades: nota menor con el tema
 del Asesor y la línea del acta.
+
+## 1.3.1033 — EL ESTUDIO SE LEE CON ICONOS (la ola de Inspiration, con el visto de Oscar)
+
+Oscar trajo el mockup de Ganancias y lo falló línea por línea
+en el banco de Inspiration: el héroe queda limpio y cada fuente
+de ingreso es su propia fila con su placa, su icono y su color
+según de dónde viene el dinero (salario, pensión, renta,
+ventas, intereses, regalos; los abonos en oro, las recompensas
+con su estrella, y lo que no calza rota por colores de reserva
+con la moneda por cara, para que dos fuentes nunca compartan
+cara en la misma lista). Su pastilla de porcentaje va junto al
+nombre y el importe a la derecha, con su barra debajo.
+
+La misma ley se llevó a las demás tarjetas que la auditoría de
+Oscar marcó planas: la salud de tu dinero gana una placa por
+factor con un solo cian para todos (la billetera en Ahorro; el
+factor sin datos queda en pizarra y se enciende cuando tiene
+datos); lo que me deben y los préstamos llevan la placa de
+iniciales con el color de la persona (la tarjeta con su icono
+en violeta); el año viste cada destino con la placa de su rubro
+(la luz con su rayo, la comida con su carrito, y la pieza manda
+sobre el nombre cuando trae cara propia), su tira cierra cada
+fila entera con la celda ancha leyendo más grande, su título
+crece un poco y su selector se alineó medido con la columna de
+GASTO de la tira; «En qué se va el gasto» gana el icono de cada
+rubro en su leyenda y el peso en barra de las líneas más
+grandes; Presupuestos se presenta en Estudio en su tarjeta
+madre, la forma aprobada el 2026-12-20. Las tablas de Deben y
+Préstamos bajan 10px tras su track de pendiente, que respira.
+
+Dos curas de raíz en la misma ola: la etiqueta «A dónde fue»
+no se movía con sus márgenes porque una regla del Manual la
+dejaba en línea (manual.css); su regla propia la pone en bloque
+y el hueco medido es el ordenado, 12px. Y la cabecera de la
+página de personas gana el icono que el puerto de la 1029
+había dejado en el banco.
+
+Puertas de la casa: 87 de 87 y tipos en cero. Novedades:
+nota grande con el tema del Estudio.
+
+
+## 1.3.1034 — UN SOLO VERBO: REMOVER (la ola de Inspiration, con el visto de Oscar)
+
+El barrido de TINTA que esperaba en el banco desde el
+2026-12-21, publicado por orden de Oscar de no quedarse con
+nada aprobado. Los dos diálogos de Presupuestos que aún
+decían «Quitar» hablan ahora un solo verbo de principio a
+fin, como manda la ley de la casa: remover el presupuesto
+de una categoría (título, botón Remover y aviso
+«Presupuesto removido de») y remover la tarjeta de Central
+(título, botón «Remover la tarjeta» y su aviso).
+
+El cuerpo del primero es el texto afirmativo fallado por
+Oscar el 2026-12-21: dice solo lo que cambia y lo que se
+queda, sin nombrar el borrado para negarlo: «Se remueve
+solo el tope: la categoría queda sin presupuesto y su
+gasto sigue en tus libros». El cuerpo del segundo ya era
+afirmativo y no se tocó. Los demás «quitar» de la app son
+de otras acciones (el Manual, el zoom, las fotos) y no se
+tocaron, como se falló en su día.
+
+Puertas de la casa: 87 de 87 y tipos en cero (la corrida de
+tipos de la 1033 cubre el árbol; esta ola toca solo textos).
+Novedades: nota grande con el tema de Presupuestos.
+
+Segunda pasada de la misma ola, por la verificación en
+vivo: el Manual nombraba el botón con el verbo retirado en
+el tema de la fila de Presupuestos («Quitar el
+presupuesto»); queda nombrado «Remover el presupuesto»,
+con su verbo. Los demás «quitar» del Manual nombran otras
+acciones y se quedan, como se falló en diciembre. Y una
+verdad del árbol que la verificación dejó escrita: la
+tarjeta de Central de budgets-card.tsx no está montada en
+ninguna pantalla en esta versión, así que su diálogo curado
+vive en el código y no en el paquete; el diálogo que sí
+viaja es el de remover el presupuesto, verificado en los
+bytes vivos.
+
+## 1.3.1035 — LAS HIJAS DE CAMBIO DE FUENTE Y EL SUELDO EN DOS PERIODOS (cuarto corte de la cuenta-origen)
+
+Si preguntas por una fuente y luego cambias a otra
+(«¿y de las ventas?»), o pides dos fuentes por
+separado, el Asesor responde de la fuente nueva con
+su nombre; y el sueldo de los dos últimos periodos se
+compara con los pagos reales: si no hubo aumento, lo
+dice sin inventarlo. Una cura de texto viaja dentro:
+la falta del total del tercer corte decía «ingreso de
+el bono» y ahora sirve «del bono» (filas C0397, C0196,
+C0372). Acta del asiento:
+traslado/integracion/hijas-cambio-fuente/ACTA-ASIENTO-HIJAS-CAMBIO-FUENTE.md.
+Su medida: batería 9 de 9 y par de campo 13 distintas,
+todas ganancia, contra el campo del total recibido.
+
+La composición en Canon fue por fusión de tres vías
+contra el árbol del total recibido, con la copia de
+mi cerca de la 1012 retirada de su ask2 antes de
+fundir (la cerca vive una sola vez); multiconjunto
+exacto y sin conflictos. Grupo de la casa 48 de 48 y
+tipos en cero. Por el fallo de Oscar del 2026-12-23
+(«Que Canon aparte su ola, Tinta salga como 1034 y la
+suya como 1035»), la ola quedó apartada del árbol
+mientras la 1034 de Tinta aterrizaba, y se sentó de
+nuevo sobre la 1034 verificada sin recomponer: los
+archivos que Tinta tocó (el tema del Manual y
+budgets-card.tsx) no se cruzan con esta pieza.
+Declarado de la corrida: el chunk 06 trae un fallo de
+YearCard en modos-ola12 que NO es de esta ola: se
+reproduce idéntico sobre el árbol sin ella (la tarjeta
+del año entró con las olas de Estudio de la 1033) y
+queda asentado como espécimen del árbol vivo, a la
+espera de su frente. Corrida de la casa: 7.875
+pruebas, tipos en cero; los fallos son captura882, la
+frontera de siempre y el espécimen de YearCard
+declarado arriba. Novedades: nota menor con el tema
+del Asesor y la línea del acta.
