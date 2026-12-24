@@ -8988,3 +8988,112 @@ ola de Inspiration. Ningún fallo nuevo de
 esta composición, y la cerca de velocidad
 del propio PR corre verde dentro de la
 suite.
+
+## 1.3.1050 — LA CAJA PROPIA DE PRESUPUESTOS (Inspiration, por el protocolo)
+
+El paquete de Presupuestos de Inspiration,
+aprobado por Oscar pieza por pieza en su
+chat el 2026-12-24 y publicado por su mano
+bajo el protocolo (Canon parado y confirmado,
+árbol quieto en la 1049).
+
+La chip de Presupuestos sale de la banda de
+Ahorros y vive en su propia caja, justo
+debajo: la caja viste el marco de acero de
+la casa en Tron, separada del ámbar de la
+ficha por aire (22 arriba y abajo). El marco
+de la ficha lleva el ámbar medido contra la
+imagen que Oscar aprobó (la mezcla al 70 da
+su misma mediana, 173/133/74), y el cristal
+de la ficha pierde el blanco: su velo y su
+luz de borde van en ámbar, sin la línea gris.
+La ventana del «+», con la ficha abierta, va
+primera dentro del cuerpo al ancho entero de
+las tarjetas (310, como la de Casa y la del
+plan), sobre una bandeja hundida que termina
+en el borde de la tarjeta del plan; sin
+líneas premium, la separación la hace el
+aire. Las dos pastillas de la ventana miden
+lo mismo (132 por 15), con el texto más
+pequeño y centrado y las esquinas cuadradas
+(radio 6, la versión que Oscar dejó). La
+Bandeja sube de 10 a -3 con la bitácora
+encima y su placa se alarga como las de sus
+hermanas (38, estirada). Novedades grande,
+tema «presupuestos»; el pin de novedades346
+se mueve a la 1050 con su enmienda.
+
+Cercas de la ola, corridas por mi mano sobre
+el árbol integrado: 1.414 pruebas en cuatro
+grupos; los únicos fallos son el conjunto
+nombrado de siempre (las seis deudas de la
+ola 1047 en siete pruebas y el espécimen
+parado de YearCard, más el muro de
+captura379, la tercera deuda), sin ningún
+fallo nuevo de este paquete. Tipos en cero.
+Las curas de las seis deudas viajan en la
+próxima ola de Inspiration, como quedó
+asentado en la 1048.
+
+## 1.3.1051 — LA CÁMARA ABRE DENTRO DE FARO (PR #44)
+
+El PR #44 de Claude, el agente, compuesto en
+Canon por la vía de la casa: muestra y
+medición. La causa, dicha por él y
+comprobada en el código: la app de Android
+nunca contestaba cuando la página pedía la
+cámara (WebView sin onPermissionRequest
+niega siempre), así que el visor de la 974
+no podía abrir dentro de la app y la cámara
+decía «no disponible» en cada teléfono.
+
+La muestra: su base es el source de la 1050
+y los siete archivos que toca llegan
+byte-idénticos a esa base en el árbol vivo;
+los dos nuevos (src/lib/faro/camara.ts y
+scripts/camara.test.mjs) entran enteros.
+Composición al por mayor, sin enmiendas de
+Canon. Sus cercas en Canon: camara.test.mjs
+y velocidad.test.mjs, 14 de 14; tipos en
+cero; los pines de la grande re-fijados a la
+1051 en captura385 y novedades346 con sus
+enmiendas.
+
+Lo que entra, en sus dos mitades. La del
+teléfono (android/): el manifiesto declara
+CAMERA como permiso no requerido por el
+hardware; MainActivity contesta el pedido de
+la página solo para la página de Faro, solo
+la imagen y tras el diálogo del teléfono
+(nunca el micrófono, y su cerca lo ata); las
+dos puertas que usan la cámara del sistema
+(el visor y la isla del widget) piden el
+permiso antes, y la isla pierde el
+noHistory que le impedía recibir la foto; el
+puente gana cameraState y openAppSettings
+para que la página distinga la negativa del
+cascarón viejo. La de la página: camara.ts
+abre la trasera a tamaño de leer con su
+repuesto, nombra la causa de cada fallo
+(denied, busy, none, old-app) y nunca
+entrega una foto negra; la hoja dice la
+causa con su camino (reintentar, permisos
+del teléfono o Imágenes), apaga la cámara al
+salir de la vista y la reenciende al volver,
+y un toque fuera ya no se lleva un lote de
+fotos tomadas. Su cerca scripts/camara.test.mjs
+guarda las dos mitades y entra entera.
+
+Los dos pesos nombrados de la pieza,
+asentados: la construcción con Gradle no
+corre en esta máquina (no hay JDK ni SDK
+aquí); su prueba de la casa es el job build
+de android.yml sobre el push a source, leído
+por mi mano en la API al aterrizar, y el job
+release espera la aprobación de Oscar en el
+entorno release antes de firmar el APK, como
+está construido el flujo. La página sola no
+arregla la cámara: hasta que el APK nuevo
+llegue, la pantalla lo dice y ofrece
+Imágenes, como la dejó Claude.
+Corrida: 7.921 pruebas, tipos en cero; el mismo conjunto de fallos que la 1049, sitio por sitio (los cuatro parados y las seis deudas de la 1047); ninguno de esta ola.
