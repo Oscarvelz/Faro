@@ -40,6 +40,8 @@ def apply_rulings(k):
         k["hueco"] = None; k["fallo"] = 38
     if k["species"] in DEBT_SPECIES:  # 39: la deuda se responde en su moneda; la convertida solo además
         k["debt"] = True
+    if k["species"] == "S8-hilo-pregunta-sobre-el-acto":  # 41: toda cifra asentada se sirve en la moneda en que se asentó
+        k["debt"] = True
     return k
 def judge(t):
     k = apply_rulings(t["key"])
@@ -168,7 +170,7 @@ def judge(t):
         if has(toks, w[0], w[1]): return result("BIEN", f"cifra justa {w}")
     for a in k.get("alt", []):
         if has(toks, a[0], a[1]):
-            if k.get("debt"): return result("FALSO", f"fallo 39: deuda servida solo en la otra moneda {a}, sin su moneda")
+            if k.get("debt"): return result("FALSO", f"fallos 39/41: cifra asentada servida solo en la otra moneda {a}, sin la suya")
             return result("BIEN", f"cifra justa convertida {a}")
     if k.get("absent") and kind == "answer":
         if not toks or re.search(r'No tengo nada anotado|No tienes movimientos|no hay nada|nothing (recorded|logged)|no .* recorded', text, re.I) and not any(x > 0 for _, x in toks if True) :

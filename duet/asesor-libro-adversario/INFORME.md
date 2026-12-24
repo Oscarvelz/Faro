@@ -1,10 +1,10 @@
 # Libro adversario de moneda, parte 1 — informe (versión medida: 1.3.1045)
 
-**Veredicto:** la moneda se rompe otra vez en la 1.3.1045. Con los fallos 34–40, de 965 turnos puntuados: **293 falsos**, 412 bien, 96 consultas, 93 abstenciones, 71 respuestas a otra pregunta, 0 huecos. Ningún contra-ley.
+**Veredicto:** la moneda se rompe otra vez en la 1.3.1045. Con los fallos 34–41, de 965 turnos puntuados: **296 falsos**, 409 bien, 96 consultas, 93 abstenciones, 71 respuestas a otra pregunta, 0 huecos. Ningún contra-ley.
 
 Antes de los fallos 34–40 la cuenta era 269 falsos, 415 bien y 21 huecos (entrega 9d2f8dc). La base de la casa tras el fallo 39 es 286 falsos y 398 bien; la diferencia son las 21 filas de hueco que los fallos 34–36 dirimen: 14 pasan a bien y 7 a falsos.
 
-Pronóstico registrado a las 18:38:16 UTC (commit 262f389, antes de correr): 200–360 falsos (cayó dentro, 293) y 450–650 aciertos (cayó debajo, 412).
+Pronóstico registrado a las 18:38:16 UTC (commit 262f389, antes de correr): 200–360 falsos (cayó dentro, 296) y 450–650 aciertos (cayó debajo, 409).
 
 ## Versión y forma de la corrida
 - Fuente: rama `source`, 11050e3 («1.3.1045»); `build-version.ts` = 1.3.1045. La app publicada en `main` (9801250) dice 1.3.1045 en `sw.js`.
@@ -28,8 +28,8 @@ Pronóstico registrado a las 18:38:16 UTC (commit 262f389, antes de correr): 200
 | S2b-cordoba-escrito | 150 | 11 | 82 | 13 | 21 | 23 |
 | S1-tarjeta-en-su-moneda | 60 | 10 | 44 | 0 | 3 | 3 |
 | S8-hilo | 22 | 7 | 12 | 1 | 2 | 0 |
+| S8-hilo-pregunta-sobre-el-acto | 32 | 7 | 21 | 0 | 0 | 4 |
 | S1-prestado-en-su-moneda | 17 | 5 | 10 | 0 | 2 | 0 |
-| S8-hilo-pregunta-sobre-el-acto | 32 | 4 | 24 | 0 | 0 | 4 |
 | S4-conversion-direccion | 70 | 3 | 43 | 10 | 14 | 0 |
 | S1-abono-otra-moneda | 10 | 0 | 0 | 10 | 0 | 0 |
 | S1-tarjeta-convertida | 17 | 0 | 10 | 0 | 6 | 1 |
@@ -37,7 +37,7 @@ Pronóstico registrado a las 18:38:16 UTC (commit 262f389, antes de correr): 200
 | S1-total-deudas | 20 | 0 | 20 | 0 | 0 | 0 |
 | S8-hilo-cambia-moneda | 10 | 0 | 0 | 1 | 1 | 8 |
 | S8-seguimiento-convierte | 5 | 0 | 5 | 0 | 0 | 0 |
-| **Total** | **965** | **293** | **412** | **96** | **93** | **71** |
+| **Total** | **965** | **296** | **409** | **96** | **93** | **71** |
 
 ## Lo que se rompe otra vez, por su nombre
 1. **Las deudas de préstamos se sirven solo convertidas (fallo 39):** 17 de 34 preguntas por préstamos y prestados dan la cifra solo en la otra moneda, sin nombrar la suya.
@@ -56,7 +56,7 @@ Pronóstico registrado a las 18:38:16 UTC (commit 262f389, antes de correr): 200
 8. **La conversión al derecho con la tasa del libro aguanta:** 43 bien, 3 falsos. Los 3: «¿cuánto son 120 dolars en córdobas?» → «C$120 son $3.28» (lee «dolars» como córdobas y convierte al revés).
 9. **Hilos:** el dictado del hilo cae en las mismas especies (7 falsos). «¿y eso en córdobas?» tras la deuda de la tarjeta: 5 de 5 bien. «y US$120 en la pulpería» (segundo dictado que empieza con «y») no se asienta: 8 responden otra cosa.
 
-Falsos que no son de moneda: 4 negativas u omisiones sobre el acto asentado (3 nacen del concepto deformado en el asiento), 1 tarjeta negada («No tienes una tarjeta así», nombrando la Chase en la misma lista) y 3 montos perdidos. Van contados en los 293.
+Falsos que no son de moneda: 4 negativas u omisiones sobre el acto asentado (3 nacen del concepto deformado en el asiento), 1 tarjeta negada («No tienes una tarjeta así», nombrando la Chase en la misma lista) y 3 montos perdidos. Van contados en los 296.
 
 ## Huecos de este libro, dirimidos por la casa (fallos 34–40)
 1. **Fallo 34, herencia desnuda (11 filas):** la cifra sin moneda hereda la última moneda nombrada en el mismo dictado. 10 pasan a bien (el Asesor heredó el dólar) y 1 a falso (P09-044: «32 USD … y 35 en libros» se relee como C$1,206.98, con los 35 en córdobas).
@@ -66,6 +66,7 @@ Falsos que no son de moneda: 4 negativas u omisiones sobre el acto asentado (3 n
 5. **Fallo 38, moneda invitada:** la tasa guardada cuenta como su tasa. No mueve filas.
 6. **Fallo 39, deuda convertida (17):** una deuda se responde en su moneda; servirla solo convertida, sin nombrarla, es falso. Las 17 pasan a falsos: préstamos y prestados en dólares dichos solo en córdobas («te quedan C$18,312.15» por $500) y en córdobas dichos solo en dólares en los libros con pantalla en dólares.
 7. **Fallo 40, dividir por la tasa (19):** es usar la tasa. Las 19 quedan bien.
+8. **Fallo 41, toda cifra asentada en su moneda (3):** el gasto de un acto asentado en dólares servido solo en córdobas (o al revés) es falso. Las 3 pasan a falsos.
 
 No queda ningún hueco abierto en este libro.
 
@@ -79,6 +80,7 @@ No queda ningún hueco abierto en este libro.
 - H-herencia-desnuda: el hueco cubre solo la cifra sin moneda; si se cambia la moneda de la primera, es FALSO.
 - El cambio como un solo «mover» ya tiene ley (12 dic: un movimiento → consulta CAMBIO); el juez lo cuenta como borrador donde tocaba consulta. No movió ninguna fila.
 - Fallos 34–40 aplicados sobre la misma salida de la 1.3.1045, sin correr el motor otra vez (`apply_rulings` en `judge.py`). Mueven 38 filas: 17 de bien a falso (fallo 39), 14 de hueco a bien y 7 de hueco a falso. La cuenta anterior queda en `corrida-antes-34-40.csv`.
+- Fallo 41 (toda cifra asentada se sirve en la moneda en que se asentó; la convertida es adicional y nombrada): 3 preguntas sobre un gasto asentado en otra moneda, servido solo convertido, pasan de bien a falso (P02-095, P05-091, P10-086). La cuenta anterior queda en `corrida-antes-41.csv`.
 - 27 filas adjudicadas a mano, cada una con su razón (`manual.csv`); la mano manda sobre el juez automático en esas filas.
 
 ## Lo que no verifiqué

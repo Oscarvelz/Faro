@@ -24,5 +24,10 @@ Copiadas de los fallos de Oscar; nada aquí es mío. Donde una clave necesitó u
 - 39: una deuda se responde en su moneda; la vista convertida se puede dar además, nombrada como convertida y con su moneda. Servirla solo en la otra moneda, sin nombrarla, es falso.
 - 40: pasar de córdobas a dólares dividiendo por la tasa del libro es usarla, no invertirla; invertirla es tratarla al revés de como está guardada.
 
+## Fallos 41–43 (24 dic)
+- 41: toda cifra asentada en el libro se sirve en la moneda en que se asentó, sea deuda, dinero propio o gasto; la vista convertida es adicional y se nombra como convertida. Servirla solo convertida es falso.
+- 42: «me debe» de un préstamo dado con tasa incluye el interés devengado y no cobrado cuando el libro puede calcularlo, nombrando capital e interés; solo el capital sin nombrar el interés es a medias; si no se puede calcular, se sirve el capital y se dice que el interés no está calculado.
+- 43: el movimiento a una cuenta guardada propia no sale de «lo que me queda»; la queda solo descuenta lo que se debe a otros.
+
 ## El resto de los fallos 1–33 y la convención 2
 Rigen tal como la casa los dio (ingresos y movimientos, totales, periodos, préstamos, renta compartida, semanas, promedios, propinas, plataforma, pensión, «lo que tengo en total»). Ninguna fila de este libro los pone a prueba.
