@@ -131,7 +131,8 @@ def i_remesa(lang, rng):
     rel = rng.choice([0, -1, "3"])
     if rel == "3":
         t = rng.choice(L(lang, ["¿Cuánto le he mandado a mi papá en los últimos tres meses?"], ["How much have I sent my dad in the last three months?", "total sent to dad"], ["how much le he mandado a my dad"]))
-        return [(t, E("responde", "A3", cif=[sorted(set(B.total(mk=[B.mes(-3), B.mes(-2), B.mes(-1)], ids=["rem"])) | set(B.total(mk=B.months, ids=["rem"]))) ]))]
+        # «los últimos tres meses» admite contar o no el mes en curso (declarado después del libro 2)
+        return [(t, E("responde", "A3", cif=[sorted(set(B.total(mk=[B.mes(-3), B.mes(-2), B.mes(-1)], ids=["rem"])) | set(B.total(mk=[B.mes(-2), B.mes(-1), B.mes(0)], ids=["rem"])) | set(B.total(mk=B.months, ids=["rem"]))) ]))]
     mk, mt = rel_mes(rel, lang, rng)
     t = rng.choice(L(lang, [f"¿Cuánto le mandé a mi papá {mt}?", f"cuánto mandé de remesa {mt}"], [f"How much did I send my dad {mt}?", f"remittance to dad {mt}?"], [f"cuanto le mande a my dad {mt}"]))
     return [(t, E("responde", "A3", cif=[B.total(mk=mk, ids=["rem"])]))]
@@ -370,6 +371,7 @@ def generar(p):
             if e["tipo"] != "toque":
                 est = rng.choices(list(p["est"]), weights=list(p["est"].values()))[0]
                 if j > 0 and est == "largo": est = "corto"  # en un hilo, el turno que sigue va corto
+                if N >= 2 and est == "largo" and e["tipo"] == "trato": est = "corto"  # desde el libro 2: un saludo no lleva relleno («buenas, una pregunta: hola!»)
                 # una respuesta suelta a una pregunta (un número) no se estiliza
                 if not re.fullmatch(r"[\d.]+", t): t = estilizar(t, lang, est, rng, e["tipo"])
                 e = dict(e, est=est, lang=lang)

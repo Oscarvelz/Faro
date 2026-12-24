@@ -36,7 +36,7 @@ if len(sys.argv) > 5:
     sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
     from verdad import Libro
     CONOC = Libro(sys.argv[5]).conocidas()
-NOENC = re.compile(r"no (?:tengo nada anotado|tienes nada anotado|está en tu libro|tienes una deuda así|tienes .{1,40} en tu libro)|you don't have|isn't in your book|nothing (?:recorded|logged)|no encuentro", re.I)
+NOENC = re.compile(r"no (?:tengo nada anotado|tienes nada anotado|está en tu libro|tienes una deuda así|tienes .{1,40} en tu libro)|you don't have|isn't in your book|nothing (?:recorded|logged)|no encuentro|no veo ingresos|i see no income", re.I)
 def dinero(t, f):
     vs = [abs(float(re.sub(r"[^\d.]", "", m.replace(",", "")) or 0)) for m in MONEY.findall(t or "")]
     for p in f.get("piezas") or []:
