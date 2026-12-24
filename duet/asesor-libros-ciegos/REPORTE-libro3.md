@@ -118,3 +118,5 @@ Tablas al día: `resultados/tablas-libro3.md`. La cuenta de antes queda en este 
 - **Fallos 10 y 11**: no tocan este libro (no hay compañero que devuelva, y el libro nace el 1 de agosto).
 - **Fallo 12**: «lo que sobró» resta las cuotas ya pagadas. No queda cuota de diciembre sin pagar al 24. Ninguna fila cambió de clase.
 - **Convención 2**: no movió ninguna fila; las 58 filas con un total con cuotas ya contaban como cifra verdadera (OTRA).
+
+Bases asentadas en casa (17:33): libro 3, 238 bien y 155 falsos; libro 4, 216 bien y 166 falsos.

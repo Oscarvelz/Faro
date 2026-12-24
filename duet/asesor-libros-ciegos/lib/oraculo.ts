@@ -227,6 +227,7 @@ export function oraculo(L: Libro) {
       for (const a of vi) for (const b of vgR) vals.push({ minor: a.minor - b.minor, cur: L.display });
       // Fallo 10 dice que lo que devuelve el compañero no es ingreso, pero sí está en el saldo: lo libre
       // lo cuenta una vez, como vuelta del gasto. Por eso aquí se suma, aunque no entre en «gané».
+      // Dirimido por la casa (17:33): suelta o atada, la línea no es ingreso; suelta, cuenta una vez en el saldo.
       const reembR = (f.fuente || f.conc || f.persona) ? [] : sel(["ingreso"], f).filter((h) => h.fuente === "reembolso");
       if (reembR.length) { const r = suma(reembR).find((v) => v.cur === L.display)?.minor ?? 0; for (const v of vals) v.minor += r; }
       const huecos = [...((ki as { huecos?: string[] }).huecos ?? []), ...((kg as { huecos?: string[] }).huecos ?? [])];

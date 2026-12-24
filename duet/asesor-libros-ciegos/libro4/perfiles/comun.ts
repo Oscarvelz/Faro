@@ -12,7 +12,7 @@ export const RENTA = (f: Parameters<typeof O.G>[0]): Clave => {
   const vb = b.t === "monto" ? b.vals[0]!.minor : 0, vr = r.t === "monto" ? r.vals[0]!.minor : 0;
   // Fallo 10: la renta se lee neta de lo devuelto cuando el libro lo ata. Este libro no lo ata (lo
   // de Marco está plantado como línea suelta con su persona), así que la renta se lee bruta, y la
-  // neta queda como cifra falsa. Lectura mía del fallo; si la casa la ve atada, estas filas se releen.
+  // neta queda como cifra falsa. Confirmado por la casa (17:33): el atado manda solo sobre el neteo.
   void vr;
   return { t: "monto", vals: [{ minor: vb, cur: "USD" }], falsos: { vals: [{ minor: vb - vr, cur: "USD" }], nota: "fallo 10: lee la renta neta sin que el libro ate lo devuelto" } };
 };
