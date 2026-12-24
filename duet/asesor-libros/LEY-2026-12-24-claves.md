@@ -45,7 +45,7 @@ La lista queda, con dos precisiones de la casa, ya en el juez:
 
 Adjudicaciones por nombre sobre la salida de 1.3.1040 (9):
 - 6 del libro 1 (P03-054, 057, 060, 063, 080, 086): «… medido sobre 3 meses anotados, no solo este. **Este mes van** C$…». Cuentan como aviso:
-  «este mes van» es la forma española de «so far this month». Es la adjudicación más abierta al veto de la casa.
+  «este mes van» es la forma española de «so far this month». Dirimido por la casa: cuenta (Oscar, 16:19).
 - 3 que daban el gasto de este mes, no un promedio, con una cifra igual al promedio porque el monto es fijo (libro 1 P03-045; libro 2 P05-005, P05-079):
   pasan de SIN_AVISO a CIFRA_AJENA. No cambian el conteo de bien.
 - Sin aviso quedan: «measured over 4 recorded months» y «medido sobre 3 meses anotados» sin decir que este mes va a medias.
