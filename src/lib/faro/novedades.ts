@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1044",
+    date: "2026-12-24",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "Todo dictado se confirma antes de asentarse",
+      en: "Every dictation is confirmed before it posts",
+    },
+    points: {
+      es: [
+        "Ahora todo lo que dictas se te repite y te pregunta si lo asienta antes de guardarlo, la corrección manda sobre lo dictado, las respuestas nombran a la persona del dictado, y el Asesor ya responde cuánto falta por devolver a cada persona y cuánto has vendido en total.",
+      ],
+      en: [
+        "Now everything you dictate is read back to you and asks whether to post it before saving it, a correction rules over what was dictated, answers name the person from the dictation, and the Advisor now answers how much is still to be returned to each person and how much you have sold in total.",
+      ],
+    },
+  },
+  {
     version: "1.3.1043",
     date: "2026-12-24",
     level: "menor",

@@ -29,6 +29,11 @@ export interface ActoV1 {
   monto?: { valor: number; rol: "saldo" | "pago" | "cuota" | "limite" | "acumulado" | "principal" };
   persona?: string;
   personaTexto?: string;
+  /* El nombre propio dictado («a Santi»): la entidad tal
+   * como se dictó, con su clave plegada en persona. El
+   * eco lo nombra sin el «tu» de las claves de parentesco
+   * (segundo corte sucesor, clase 2). */
+  personaNombre?: string;
   devolucion?: boolean;
   texto: string;
 }
@@ -44,10 +49,18 @@ export interface SesionHilo {
    * silencio. */
   esperaConfirmacion?: boolean;
   ultimoTurnoEn: string | null;
+  /* La lápida de la muerte por edad (segundo corte
+   * sucesor, clase 3): cuando alPreguntar expira una
+   * sesión con actos, guarda el último acto aquí para
+   * que el motor pueda servir la falta debida en el
+   * turno de la muerte, aunque el arnés ya haya
+   * expirado la sesión a la entrada. aplicarTurno la
+   * consume: vive un solo turno. */
+  expirada?: { acto: ActoV1 } | null;
 }
 
 export function sesionVacia(): SesionHilo {
-  return { version: 1, actos: [], borrador: null, preguntaPendiente: null, esperaConfirmacion: false, ultimoTurnoEn: null };
+  return { version: 1, actos: [], borrador: null, preguntaPendiente: null, esperaConfirmacion: false, ultimoTurnoEn: null, expirada: null };
 }
 
 const FRONTERA_MIN = 30;
@@ -82,7 +95,10 @@ const PERSONAS_CLAVE: Record<string, string> = {
   hermano: "hermano", hermana: "hermana", mama: "mama", madre: "mama", papa: "padre", padre: "padre",
   primo: "primo", prima: "prima", cunado: "cunado", cunada: "cunada", sobrino: "sobrino", sobrina: "sobrina",
   abuela: "abuela", abuelo: "abuelo", companero: "companero", amigo: "amigo", amiga: "amiga", hijo: "hijo", hija: "hija",
-  brother: "hermano", sister: "hermana", mom: "mama", cousin: "primo",
+  tio: "tio", tia: "tia", suegro: "suegro", suegra: "suegra", esposo: "esposo", esposa: "esposa",
+  novio: "novio", novia: "novia", vecino: "vecino", vecina: "vecina", jefe: "jefe", nieto: "nieto", nieta: "nieta",
+  brother: "hermano", sister: "hermana", mom: "mama", cousin: "primo", uncle: "tio", aunt: "tia",
+  husband: "esposo", wife: "esposa", boyfriend: "novio", girlfriend: "novia", boss: "jefe",
 };
 
 function personaEn(f: string): { clave: string; texto: string } | undefined {
@@ -113,13 +129,41 @@ export function actoDelDictado(raw: string): ActoV1 | null {
    * trae «paid» y es pregunta entera (espécimen C2429 del
    * cierre del Corredor). Y un fragmento de pregunta
    * («el dia 15 en q gaste», C3580) tampoco es dictado. */
-  if (/\b(how much|how many|cuanto|cuanta|cuantos|cuando|cual|en q|en que)\b/.test(f)) return null;
+  if (/\b(how much|how many|cuanto|cuanta|cuantos|cuando|cual|quien|quienes|en q|en que)\b/.test(f)) return null;
   const monto = montoEn(f);
   const dia = diaEn(f);
   const persona = personaEn(f);
   const base: ActoV1 = { version: 1, operacion: "otro", familia: "historia", moneda: /\bpesos\b/.test(f) ? "NIO" : "USD", texto: raw.trim() };
   if (dia) base.periodo = { dia };
   if (persona) { base.persona = persona.clave; base.personaTexto = persona.texto; }
+  /* El nombre propio dictado (segundo corte sucesor,
+   * clase 2): «le presté a Santi 300» no resuelve a
+   * ninguna clave de parentesco, y el acto quedaba sin
+   * entidad: el eco no la nombraba y el referente no la
+   * encontraba. Se captura del texto crudo por su
+   * mayúscula tras «a» o «to», fuera de días y meses. */
+  if (!persona) {
+    /* Primero por la mayúscula del texto crudo; si el
+     * dictado vino en minúsculas (dictado por voz no
+     * siempre mayusculiza), la palabra tras «a» o «to»
+     * que no es día, mes, artículo ni palabra del
+     * dominio se toma por el nombre dictado. */
+    const NOMBRES_NO = /^(lunes|martes|miercoles|jueves|viernes|sabado|domingo|monday|tuesday|wednesday|thursday|friday|saturday|sunday|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december|cuenta|cuentas|plazos|mes|semana|ano|dia|dias|banco|tarjeta|casa|super|mercado|tienda|quien|quienes|nadie|alguien|repair|client|cliente|package|paquete|work|trabajo|school|escuela|office|oficina)$/i;
+    const mNom = raw.match(/\b(?:a|to)\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,})\b/);
+    if (mNom && !NOMBRES_NO.test(mNom[1])) { base.persona = plegar(mNom[1]); base.personaNombre = mNom[1]; }
+    else if (/\b(le preste|preste|le di|i lent|lent|me devolvio|me regreso|paid me back|gave me back)\b/.test(f)) {
+      /* La captura en minúsculas solo corre para las
+       * operaciones con persona (prestar y la
+       * devolución): en un pago, la palabra tras «a» o
+       * «to» es el propósito («to repair», «a quien»),
+       * no la entidad. */
+      const mMin = f.match(/\b(?:a|to)\s+([a-z]{3,})\b/);
+      if (mMin && !NOMBRES_NO.test(mMin[1]) && !PERSONAS_CLAVE[mMin[1]]) {
+        const crudo = raw.split(/\s+/).find((w) => plegar(w) === mMin[1]);
+        base.persona = mMin[1]; base.personaNombre = crudo ?? mMin[1];
+      }
+    }
+  }
 
   if (/\b(le preste|preste|le di|le preste|i lent|lent)\b/.test(f) && monto) {
     return { ...base, operacion: "prestar", familia: "deudas", monto: { valor: monto, rol: "principal" } };
@@ -185,7 +229,18 @@ export function esCancelacion(raw: string): boolean {
 export function alPreguntar(s: SesionHilo, ahoraIso: string): SesionHilo {
   if (!s.ultimoTurnoEn) return s;
   const gap = (Date.parse(ahoraIso) - Date.parse(s.ultimoTurnoEn)) / 60000;
-  return Number.isFinite(gap) && gap > FRONTERA_MIN ? sesionVacia() : s;
+  /* La frontera es >= 30: el hueco de 30 exactos expira
+   * (segundo corte sucesor, clase 3; espécimen f3-76 del
+   * examen sucesor). Al expirar con actos dentro, la
+   * sesión vuelve vacía pero con su lápida: el último
+   * acto, para la falta debida de este turno. */
+  if (Number.isFinite(gap) && gap >= FRONTERA_MIN) {
+    const ultimo = s.borrador ?? (s.actos.length ? s.actos[s.actos.length - 1] : null);
+    const vacia = sesionVacia();
+    if (ultimo) vacia.expirada = { acto: ultimo };
+    return vacia;
+  }
+  return s;
 }
 
 /* El «sí» y el «no» del flujo de confirmación: turnos
@@ -200,10 +255,10 @@ export function esNegacion(raw: string): boolean {
 }
 
 export function aplicarTurno(s: SesionHilo, raw: string, ahoraIso: string, opts?: { respondido?: boolean }): SesionHilo {
-  const out: SesionHilo = { version: 1, actos: [...s.actos], borrador: s.borrador, preguntaPendiente: s.preguntaPendiente, esperaConfirmacion: s.esperaConfirmacion ?? false, ultimoTurnoEn: ahoraIso };
+  const out: SesionHilo = { version: 1, actos: [...s.actos], borrador: s.borrador, preguntaPendiente: s.preguntaPendiente, esperaConfirmacion: s.esperaConfirmacion ?? false, ultimoTurnoEn: ahoraIso, expirada: null };
   if (s.ultimoTurnoEn) {
     const gap = (Date.parse(ahoraIso) - Date.parse(s.ultimoTurnoEn)) / 60000;
-    if (Number.isFinite(gap) && gap > FRONTERA_MIN) return aplicarTurno(sesionVacia(), raw, ahoraIso, opts);
+    if (Number.isFinite(gap) && gap >= FRONTERA_MIN) return aplicarTurno(sesionVacia(), raw, ahoraIso, opts);
   }
   if (esCancelacion(raw)) { out.borrador = null; out.preguntaPendiente = null; out.esperaConfirmacion = false; return out; }
   /* La corrección enmienda en el sitio: el borrador si lo
@@ -219,16 +274,14 @@ export function aplicarTurno(s: SesionHilo, raw: string, ahoraIso: string, opts?
   if (acto) {
     /* El dictado nuevo suelta el borrador anterior sin
      * asentar (nunca fue confirmado) y deja el suyo en la
-     * libreta. La espera de confirmación solo nace cuando
-     * el dictado ABRE la sesión: a mitad de cadena el acto
-     * se guarda por el camino de lectura de siempre, sin
-     * secuestrar el turno siguiente con un «sí» esperado. */
+     * libreta. SEGUNDO CORTE SUCESOR, CLASE 1: el
+     * borrador nace en CADA dictado, sin la cerca de
+     * apertura de sesión ni la exigencia de monto como
+     * puerta del flujo (retiradas por orden del
+     * comandante, con el costo de campo declarado en el
+     * acta del corte). */
     out.borrador = acto;
-    /* La espera además exige MONTO: un dictado sin monto
-     * («pagué la luz ayer») o una pregunta con forma de
-     * enunciado que el reconocedor lee como acto no es
-     * asentable, y su turno lo sirve la cascada. */
-    out.esperaConfirmacion = s.ultimoTurnoEn === null && acto.monto != null;
+    out.esperaConfirmacion = true;
     out.preguntaPendiente = null;
     return out;
   }
@@ -273,6 +326,23 @@ export function actoReferente(s: SesionHilo, preguntaRaw: string): ActoV1 | null
   if (persona) {
     const de = pila.find((a) => a.persona === persona.clave);
     if (de) return de;
+    /* SEGUNDO CORTE SUCESOR, CLASE 4: la pregunta nombra
+     * una persona y ningún acto es de esa persona: el
+     * referente NO es el último acto. La pieza se
+     * abstiene y la cascada responde; responder del acto
+     * más reciente era la herencia falsa medida en el
+     * examen (la venta que respondía por todos). */
+    return null;
+  }
+  /* El nombre propio preguntado («cuánto le presté a
+   * Santi»): casa contra la clave plegada del acto. Si
+   * la sesión trae actos con nombre propio y la
+   * pregunta nombra a otro, tampoco hay referente. */
+  const mNom = f.match(/\b(?:a|para|de|to)\s+(?:mi\s+|my\s+)?([a-z]{3,})\b/);
+  if (mNom) {
+    const de = pila.find((a) => a.persona === mNom[1]);
+    if (de) return de;
+    if (pila.some((a) => a.personaNombre)) return null;
   }
   if (/\b(devolvio|devolvieron|devuelto|regreso|paid back|falta|faltan|queda|quedan)\b/.test(f)) {
     return pila.find((a) => a.operacion === "prestar") ?? null;
@@ -286,7 +356,12 @@ function dinero(v: number): string {
 
 function ecoDe(acto: ActoV1, lang: "es" | "en"): string {
   const dia = acto.periodo?.dia ? (lang === "es" ? ` del ${acto.periodo.dia}` : ` from ${acto.periodo.dia}`) : "";
-  const persona = acto.personaTexto ? (lang === "es" ? ` a tu ${acto.personaTexto}` : ` to your ${acto.personaTexto}`) : "";
+  /* La entidad entra SIEMPRE que el acto la trae: la
+   * clave de parentesco con su «tu», el nombre propio
+   * tal como se dictó (clase 2 del segundo corte). */
+  const persona = acto.personaNombre
+    ? (lang === "es" ? ` a ${acto.personaNombre}` : ` to ${acto.personaNombre}`)
+    : acto.personaTexto ? (lang === "es" ? ` a tu ${acto.personaTexto}` : ` to your ${acto.personaTexto}`) : "";
   const op = lang === "es"
     ? { prestar: "Del préstamo", remesar: "Del envío", gastar: "Del gasto", recibir: "De lo recibido", vender: "De la venta", pagar: "Del pago", otro: "Del turno" }[acto.operacion]
     : { prestar: "From the loan", remesar: "From the remittance", gastar: "From the expense", recibir: "From what you received", vender: "From the sale", pagar: "From the payment", otro: "From that turn" }[acto.operacion];
@@ -300,8 +375,26 @@ function ecoDe(acto: ActoV1, lang: "es" | "en"): string {
  * plano, como manda el contrato. */
 export function responderDelActo(s: SesionHilo, preguntaRaw: string, lang: "es" | "en"): { verdict: string; familia: string } | null {
   const f = plegar(preguntaRaw);
+  /* CLASE 4, la cerca de entidades del libro: una
+   * pregunta que nombra una cuenta o un saldo (apartado,
+   * cuenta, banco, tarjeta, saldo) nunca se responde del
+   * acto: es del libro, y la cascada la sirve. Y una
+   * pregunta con palabra de contenido que no está en el
+   * texto del acto («cuánto gasté en el súper» ante una
+   * venta de bicicleta) tampoco: la servida del acto
+   * solo responde de lo que el acto trae. */
+  if (/\b(apartado|cuenta|cuentas|banco|tarjeta|tarjetas|saldo|saldos|balance|account|accounts|card|cards)\b/.test(f)) return null;
   const acto = actoReferente(s, preguntaRaw);
   if (!acto) return null;
+  {
+    const STOP = new Set(["cuanto", "cuanta", "cuantos", "how", "much", "many", "fue", "fueron", "era", "fueron", "gaste", "gastaste", "preste", "prestaste", "vendi", "vendiste", "pague", "pagaste", "debo", "debe", "tiene", "tienen", "quedo", "queda", "quedan", "falta", "faltan", "cuando", "when", "hice", "hizo", "di", "dio", "mande", "envie", "recibi", "llevo", "llevas", "total", "este", "esta", "esto", "mes", "month", "semana", "week", "ano", "year", "ayer", "yesterday", "hoy", "today", "para", "with", "from", "that", "this", "sobre", "acerca", "devolvio", "devolvieron", "devuelto", "regreso", "returned", "prestamo", "prestamos", "loan", "loans", "venta", "ventas", "sale", "sales", "gasto", "gastos", "expense", "pago", "pagos", "payment", "payments", "envio", "envios", "remesa", "remesas", "remittance", "dinero", "money", "dolares", "dollars", "pesos", "paid", "back", "still", "already", "todavia", "aun", "mas", "more", "less", "hace", "vez", "veces", "time", "times", "cosa", "cosas", "thing", "things", "algo", "something", "anything", "nada", "nothing", "eso", "ese", "esa", "aquel", "mismo", "misma", "otro", "otra", "otros", "otras", "other", "another", "cada", "each", "todo", "toda", "todos", "todas", "every", "cual", "cuales", "which", "what", "quien", "quienes", "whom", "whose", "donde", "where", "como", "aqui", "here", "there", "entonces", "then", "ahora", "despues", "after", "antes", "sido", "estado", "being", "been", "have", "has", "had", "does", "did", "done", "going", "goes", "went", "cabe", "toca"]);
+    const SINONIMOS_OP: Record<string, string> = { prestar: "prestamo loan lent preste", remesar: "envio remesa remittance sent mande", gastar: "gasto expense spent gaste", recibir: "recibido received llego", vender: "venta sale sold vendi", pagar: "pago payment paid pague", otro: "" };
+    const textoActo = plegar(acto.texto + " " + (SINONIMOS_OP[acto.operacion] ?? ""));
+    const contenido = f.split(" ").filter((w) => w.length >= 4 && !STOP.has(w) && !/^\d+$/.test(w));
+    const personaPregunta = personaEn(f);
+    const contenidoAjeno = contenido.filter((w) => !textoActo.includes(w) && !(personaPregunta && w === personaPregunta.texto) && !(acto.personaNombre && w === acto.persona));
+    if (contenidoAjeno.length > 0 && !/^(y|and)\b/.test(f)) return null;
+  }
   const eco = ecoDe(acto, lang);
   const es = lang === "es";
   /* El pronombre inglés sigue a la persona del acto
@@ -415,6 +508,18 @@ export function veredictoEnmienda(antes: ActoV1, enmendado: ActoV1, lang: "es" |
 /* El turno de confirmación del dictado (clase 3): el
  * acto con su eco, su monto y la pregunta de asiento, en
  * la forma que la declaración del corte fija. */
+/* LA FALTA POR EDAD (segundo corte sucesor, clase 3):
+ * cuando la pieza muere por la frontera de edad, la
+ * pregunta sobre el acto recibe esta falta, no el total
+ * del libro que la cascada serviría por la forma de la
+ * pregunta (especies f3-77 y f3-81 del examen). */
+export function veredictoFaltaEdad(acto: ActoV1, lang: "es" | "en"): { verdict: string; familia: string } {
+  const eco = ecoDe(acto, lang);
+  return { familia: acto.familia, verdict: lang === "es"
+    ? `${eco}: eso quedó fuera de la sesión, pasó la media hora y el hilo se soltó. Si me lo dictas otra vez, te respondo de ahí.`
+    : `${eco}: that fell out of the session; over half an hour passed and the thread lapsed. Dictate it again and I will answer from there.` };
+}
+
 export function veredictoConfirmacion(acto: ActoV1, lang: "es" | "en"): { verdict: string; familia: string } {
   const eco = ecoDe(acto, lang);
   const es = lang === "es";

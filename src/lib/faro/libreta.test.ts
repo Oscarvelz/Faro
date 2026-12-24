@@ -143,7 +143,11 @@ test("la edad se juzga al leer en el motor: sin alPreguntar del arnés, el acto 
   let hilo: SesionHilo = sesionVacia();
   hilo = aplicarTurno(hilo, "le preste 300 a mi hermano el martes", "2026-11-28T12:00:00.000Z");
   const r = answerBankQuestion(state, KEY_PRUEBA, "es", names, "cuanto me ha devuelto", ctx as any, HOY_PRUEBA, undefined, undefined, [], null, null, undefined, hilo);
-  assert.ok(!(r.kind === "answer" && r.verdict.includes("Del préstamo a tu hermano")), "el motor expira al leer: el acto no se sirve");
+  /* Segundo corte sucesor, clase 3: el acto no se sirve
+   * y la respuesta es la falta por edad de la libreta,
+   * que nombra el acto por su eco sin servir su cifra. */
+  assert.ok(r.kind === "answer" && r.verdict.includes("fuera de la sesión"), "el motor expira al leer: sirve la falta por edad");
+  assert.ok(!(r.kind === "answer" && /fueron|ha devuelto \$\d/.test(r.verdict)), "sin la cifra del acto");
 });
 
 test("la edad se juzga al preguntar: tras 45 minutos la primera pregunta no toca el acto", () => {
@@ -159,7 +163,10 @@ test("la edad se juzga al preguntar: tras 45 minutos la primera pregunta no toca
   hilo = aplicarTurno(hilo, "le preste 300 a mi hermano el martes", "2026-11-28T12:00:00.000Z");
   hilo = alPreguntar(hilo, "2026-11-28T12:45:00.000Z");
   const r = answerBankQuestion(state, KEY_PRUEBA, "es", names, "cuanto me ha devuelto", ctx as any, HOY_PRUEBA, undefined, undefined, [], null, null, undefined, hilo);
-  assert.ok(!(r.kind === "answer" && r.verdict.includes("Del préstamo a tu hermano")), "con alPreguntar la sesión expirada no sirve el acto");
+  /* La lápida de alPreguntar trae el acto muerto: el
+   * motor sirve la falta por edad también cuando el
+   * arnés ya expiró la sesión a la entrada. */
+  assert.ok(r.kind === "answer" && r.verdict.includes("fuera de la sesión"), "con alPreguntar la sesión expirada sirve la falta por edad");
 });
 
 test("las cercas del cierre del Corredor: el día no es monto y la pregunta no es acto", () => {

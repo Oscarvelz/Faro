@@ -47,7 +47,7 @@
  *    seguía contando entre las no nacidas.)
  */
 import { bookMode, readAdvisor, type BookMode } from "./advisor.ts";
-import { actoAEnmendar, actoDelDictado, alPreguntar, completarPregunta, enmiendaDe, esAfirmacion, esNegacion, esPreguntaCompleta, responderDelActo, veredictoAsentado, veredictoConfirmacion, veredictoEnmienda, veredictoSoltado, type SesionHilo } from "./libreta.ts";
+import { actoAEnmendar, actoDelDictado, alPreguntar, completarPregunta, enmiendaDe, esAfirmacion, esNegacion, esPreguntaCompleta, responderDelActo, veredictoAsentado, veredictoConfirmacion, veredictoEnmienda, veredictoFaltaEdad, veredictoSoltado, type SesionHilo } from "./libreta.ts";
 import { cabezaOidoVota } from "./cabeza-oido.ts";
 import { cabezaCiudadanoLista, cabezaCiudadanoResuelve, type CiudadanoLibro } from "./cabeza-ciudadano.ts";
 import { cabezaFormaVota } from "./cabeza-forma.ts";
@@ -33134,7 +33134,7 @@ function formaEstadoPrestamo(folded: string): string | null {
    * sobre los recibidos; sus formas se reconocen antes
    * que las del préstamo. */
   if (/(cuanto|cuanta|how much).*(he prestado|preste|have i lent|did i lend)/.test(folded)) return "total-prestado";
-  if (/(cuanto|cuanta|how much).*(devuelto|devuelv|devolvio|paid back|given back|returned)/.test(folded)) return "devuelto";
+  if (/(cuanto|cuanta|how much).*(devuelto|devolv|paid back|given back|returned)/.test(folded)) return "devuelto";
   if (/(cuanto|how much).*(pagado|he pagado|paid|put toward|aportado)/.test(folded)) return /(este ano|this year)/.test(folded) ? "pagado-anio" : "pagado";
   if (/(cuantas cuotas|how many payments|cuantos pagos|cuantos anos|how many years)/.test(folded)) return "faltan";
   if (/(cual es la cuota|whats the installment|what is the payment|cuanto es la cuota|whats the payment|de cuanto es la cuota)/.test(folded)) return "cuota";
@@ -33202,6 +33202,33 @@ function lecTotalFuente(c: Ctx, folded: string): BankResult | null {
   if (!f) return null;
   if (!formaTotalRecibido(folded, f.clave)) return null;
   return faltaTotalFuente(c, f);
+}
+/* EL TOTAL VENDIDO (segundo corte sucesor, clase 6):
+ * «cuánto he vendido» no lo servía nadie: con líneas de
+ * venta en el libro se sirve su total; sin ninguna, la
+ * falta de la fuente, que ya existe. Las líneas de
+ * venta son las de ingreso cuyo concepto nombra la
+ * venta; el total es el del libro entero, que es lo que
+ * la forma pregunta. */
+function lecTotalVendido(c: Ctx, folded: string): BankResult | null {
+  if (!/(cuanto|how much).*(vendido|vendi|vendidas|vendidos|sold)/.test(folded) && !/^(cuanto vendi|how much did i sell)\b/.test(folded)) return null;
+  if (/\b(interes|interest)\b/.test(folded)) return null;
+  /* La forma por día («cuánto vendí cada día») es la
+   * dialéctica del banco para los ingresos del día, no
+   * el total de ventas: la cerca es la misma que la
+   * puerta del total recibido usa para esa forma. */
+  if (/(cada dia|por dia|per day|each day|hoy|ayer|today|yesterday)/.test(folded)) return null;
+  let total = 0; let n = 0;
+  for (const m of Object.values(c.state.months)) for (const l of m.lines) {
+    if (!l.active || l.rest || !String(l.kind).includes("income")) continue;
+    if (!/\b(venta|ventas|sale|sales|sold)\b/.test(foldQ(l.concept))) continue;
+    total += l.amountMinor; n++;
+  }
+  if (!n) {
+    const f = fuenteSinSuelo(c, folded) ?? { clave: "venta", es: "la venta", en: "the sale", de: "de la venta" } as FuenteRastro;
+    return faltaTotalFuente(c, f);
+  }
+  return { kind: "answer", family: "historia", verdict: L(c.lang, `Has vendido ${c.money(total)} en total (${n} venta${n === 1 ? "" : "s"} anotada${n === 1 ? "" : "s"}).`, `You have sold ${c.money(total)} in total (${n} recorded sale${n === 1 ? "" : "s"}).`), pieces: [], note: null, source: ["central.gastare"], lines: n };
 }
 function lecHijaTotalFuente(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
   if (!convo?.question) return null;
@@ -33369,11 +33396,21 @@ function servirTotalPrestado(c: Ctx): BankResult {
  * con su cifra, sin invertirla. */
 function servirDevueltoSegun(c: Ctx, folded: string): BankResult | null {
   const dados = lentOf(c.state).filter((l) => !l.archived);
+  /* LA FALTA POR DEVOLVER CON NOMBRE (segundo corte
+   * sucesor, clase 6): la forma del resto («cuánto le
+   * falta por devolver a Carlos») sirve lo que queda
+   * del préstamo dado, no lo ya devuelto. */
+  const pideFalta = /\b(falta|faltan|queda|quedan|left|still|owe|owed)\b/.test(folded);
   for (const l of dados) {
     if (new RegExp(`\\b${foldQ(l.person)}\\b`).test(folded)) {
       const f = lentState(c.state, l, c.today);
+      if (pideFalta) return { kind: "answer", family: "deudas", verdict: L(c.lang, `A ${l.person} le faltan por devolver ${c.money(f.left)} de los ${c.money(l.amountMinor)} que le prestaste; te ha devuelto ${c.money(f.paid)}.`, `${l.person} still has to pay back ${c.money(f.left)} of the ${c.money(l.amountMinor)} you lent; ${c.money(f.paid)} paid back so far.`), pieces: [{ label: l.person, minor: f.left }], note: null, source: ["cobros.mideben"], lines: 0 };
       return { kind: "answer", family: "deudas", verdict: L(c.lang, `${l.person} te ha devuelto ${c.money(f.paid)} de los ${c.money(l.amountMinor)} que le prestaste; te quedan ${c.money(f.left)}.`, `${l.person} has paid you back ${c.money(f.paid)} of the ${c.money(l.amountMinor)} you lent; ${c.money(f.left)} still left.`), pieces: [{ label: l.person, minor: f.left }], note: null, source: ["cobros.mideben"], lines: 0 };
     }
+  }
+  if (pideFalta && dados.length) {
+    const t = lentTotals(c.state, c.today);
+    if (t.count) return { kind: "answer", family: "deudas", verdict: L(c.lang, `Faltan por devolver ${c.money(t.left)} de los ${c.money(t.lent)} que has prestado; te han devuelto ${c.money(t.paid)}.`, `${c.money(t.left)} is still to be paid back of the ${c.money(t.lent)} you lent; ${c.money(t.paid)} paid back so far.`), pieces: [], note: null, source: ["cobros.mideben"], lines: 0 };
   }
   const ref = prestamoReferente(c, folded);
   if (ref && ref !== "falta") {
@@ -35404,6 +35441,35 @@ function answerBankQuestionInner(
      * arnés que no invoque alPreguntar a la entrada no
      * sirve el acto ni una vez tras el hueco, porque el
      * motor lo juzga al leer. */
+    /* LA FALTA POR EDAD (segundo corte sucesor, clase
+     * 3): si la sesión muere por la frontera en ESTE
+     * turno y la pregunta se habría servido del acto, la
+     * respuesta es la falta de la libreta, no el total
+     * del libro que la cascada daría por la forma de la
+     * pregunta. Dos caminos: el arnés ya expiró la
+     * sesión a la entrada y la lápida trae el acto; o la
+     * sesión llega viva y el hueco se juzga aquí, antes
+     * de expirar. */
+    if (hilo.expirada?.acto) {
+      const actoMuerto = hilo.expirada.acto;
+      const previa = responderDelActo({ version: 1, actos: [actoMuerto], borrador: null, preguntaPendiente: null, esperaConfirmacion: false, ultimoTurnoEn: null }, raw, lang);
+      /* La fuente se computa en una variable: el censo
+       * de captura456 lee la primera cadena literal de
+       * cada source y un ternario dentro la falsearía. */
+      const fuenteFalta = previa?.familia === "deudas" ? "central.pagos" : "central.gastare";
+      if (previa) return { kind: "answer", family: previa.familia as BankFamilyId, verdict: veredictoFaltaEdad(actoMuerto, lang).verdict, pieces: [], note: null, source: [fuenteFalta], lines: 0 };
+    }
+    if (hilo.ultimoTurnoEn !== null && (hilo.actos.length > 0 || hilo.borrador)) {
+      const gapMin = (Date.parse(parseCtx.now) - Date.parse(hilo.ultimoTurnoEn)) / 60000;
+      if (Number.isFinite(gapMin) && gapMin >= 30) {
+        const previa = responderDelActo(hilo, raw, lang);
+        if (previa) {
+          const actoMuerto = [...hilo.actos, ...(hilo.borrador ? [hilo.borrador] : [])].slice(-1)[0];
+          const fuenteFalta2 = previa.familia === "deudas" ? "central.pagos" : "central.gastare";
+          if (actoMuerto) return { kind: "answer", family: previa.familia as BankFamilyId, verdict: veredictoFaltaEdad(actoMuerto, lang).verdict, pieces: [], note: null, source: [fuenteFalta2], lines: 0 };
+        }
+      }
+    }
     hilo = alPreguntar(hilo, parseCtx.now);
     const servirLibreta = (v: { verdict: string; familia: string }): BankResult => {
       const fuente = v.familia === "deudas" ? "central.pagos" : "central.gastare";
@@ -35428,16 +35494,15 @@ function answerBankQuestionInner(
       if (esAfirmacion(raw)) return servirLibreta(veredictoAsentado(hilo.borrador, lang));
       if (esNegacion(raw)) return servirLibreta(veredictoSoltado(hilo.borrador, lang));
     }
-    /* El turno de confirmación solo abre el flujo cuando
-     * el dictado ABRE la sesión (ultimoTurnoEn nulo: ningún
-     * turno aplicado aún). Un dictado a mitad de cadena no
-     * secuestra el turno: la cascada lo lee como siempre lo
-     * leyó y la libreta lo guarda por aplicarTurno, sin la
-     * espera. Medido en el campo: sin esta cerca, 220 filas
-     * se movían, la mayoría preguntas con forma de dictado
-     * que la casa responde del libro. */
+    /* SEGUNDO CORTE SUCESOR, CLASE 1: el turno de
+     * confirmación nace en CADA dictado que el
+     * reconocedor lee como acto, abra o no abra la
+     * sesión. La cerca de apertura y la exigencia de
+     * monto como puerta del flujo se retiraron por
+     * orden del comandante; el costo medido en el campo
+     * se declara en el acta del corte. */
     const actoNuevo = actoDelDictado(raw);
-    if (actoNuevo && actoNuevo.monto != null && hilo.ultimoTurnoEn === null) return servirLibreta(veredictoConfirmacion(actoNuevo, lang));
+    if (actoNuevo) return servirLibreta(veredictoConfirmacion(actoNuevo, lang));
     /* (a) Llenar la pregunta pendiente: solo cuando la
      * cola NO se basta a sí misma (preguntada sola no
      * responde) y la pregunta juntada sí responde. Si la
@@ -38254,6 +38319,8 @@ function answerSingle(
   {
     const tf = lecTotalFuente(c, folded);
     if (tf) return tf;
+    const tv = lecTotalVendido(c, folded);
+    if (tv) return tv;
   }
   // 0c-8f · EL SUELDO EN DOS PERIODOS (Paso 3, frente de la
   // cuenta-origen, cuarto corte, 2026-12-23): el sueldo del
